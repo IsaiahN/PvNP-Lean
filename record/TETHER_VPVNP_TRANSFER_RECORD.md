@@ -11961,3 +11961,13 @@ tau(12) value) for the run-200 guess-2 test (the sqrt(2)-growth curve predicts ~
 instruments note: the zero-cut sweep delivered eight rungs (s=11..18) in the hours the
 old serial path needed for one.
 - No P vs NP claim. Circle unchanged.
+
+RUN 225 - THE LADDER'S LAST STRAIGHTAWAY: s=19 landed integral at nu* = 20.0, EXACTLY the
+s+1 track value - the TENTH consecutive on-track rung since the island (s=13..19), the
+fractional half-lags (s=10, 12) still the only deviations on the entire n=12 ladder. THE
+PROCESS-TREE: the sweep is down to ONE worker - s=20 is the sole remaining rung, and it is
+the ceiling-decision: WITNESS means the window extends past 20 (the sweep gets re-ranged,
+the hunt continues); COLLAPSE means THE CEILING DATUM lands - the tau(12) value for the
+run-200 guess-2 test (the sqrt(2)-growth curve predicts ~24, the recorded sequence 6, 13,
+?). Either way the next landing resolves a pre-registered guess.
+- No P vs NP claim. Circle unchanged.
