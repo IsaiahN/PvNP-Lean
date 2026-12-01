@@ -12096,3 +12096,13 @@ power saturates) - now watchable per-rung as the ceiling nears. THE LADDER STATE
 all WITNESS, A 67..166, nu* 10..22 - tau(12) >= 22. THE GUESS-2 TEST: the sqrt(2)-curve
 predicts ~24; the collapse inside s=22..28 confirms it, past 28 falsifies it.
 - No P vs NP claim. Circle unchanged.
+
+RUN 234 - THE TRACK EXTENDS TO THE GUESS-2'S EDGE: s=22 landed WITNESS at nu* = 23.0,
+EXACTLY the s+1 track value - the THIRTEENTH consecutive on-track rung. tau(12) >= 23.
+THE NEXT RUNG IS DECISIVE: the sqrt(2)-curve predicts the ceiling at ~24 - the s=23
+verdict either confirms (a collapse at 23-24 lands the tau datum on the curve) or pushes
+past it (tau >= 24, the guess falsified at the 24-rung). THE SIGNAL-REVISION (the honest
+self-correction): the run-233's growth-acceleration claim was PREMATURE - the per-rung
+A-growth rates fluctuate (6, 18, 12, 4 across s=19..22) - the rate is NOISE, not a clean
+approach-signature; the watchable signal is the verdict itself.
+- No P vs NP claim. Circle unchanged.
