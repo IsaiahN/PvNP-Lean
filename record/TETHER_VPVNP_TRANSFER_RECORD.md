@@ -11364,3 +11364,26 @@ RUN 197 PARTIAL - THE s=12 ASSEMBLY'S SUPPORTING LEMMAS VERIFIED (the scratch):
    (the covered <= the sum of the loads - the fold-pointwise-monotone lemma), the covered = 25
    (the coverage at the 18 weighted points), and the assembly (25 <= 24 -> False).
  - No P vs NP claim.
+
+RUN 197 (extended partial) - THE UNION-BOUND'S LEMMA-CHAIN IN PROGRESS:
+ - VERIFIED THIS BEAT: patOf_10_surj (the length-parameterized induction + the digit-lemmas by
+   omega + the rw-chains); allW12_cover (the scan's coverage: the fuel-induction + the
+   binary-tree halves + the ih's lo/j/bounds-application); termSat_len_ne (the Ne-form + the
+   ih's a-argument). THE SCRATCH: LeanReceipts/LeanReceipts/ScratchS.lean (the consolidated).
+ - IN PROGRESS (the precise error-states): the union-bound's lemma-chain -
+   (a) foldl_add_gen (the acc-additivity): the intro-acc fixed; the omega fails on the final
+       arith (the +h pr-position: (acc + h pr) + X = acc + (h pr + X) - the +-assoc - the
+       ring-sized residue);
+   (b) foldl_acc_mono: the pointwise-hypothesis form fixed (h : forall pr, f pr <= g pr);
+       the nil-case fixed (exact hle); the cons-case: the hshift-chain identified (the
+       same-acc foldl_acc_mono + the accumulator-shift lemma - the foldl's acc-monotone with
+       the non-negative increments - the lemma to write);
+   (c) foldl_le_of_pointwise: the ih's acc-args fixed (ih (acc + f pr) (the pointwise-rest));
+       the hshift's foldl_acc_mono-call needs the h-argument (the pointwise's restriction);
+   (d) the covered-split: the pointwise-OR + the fold-add + the linarith - assembled, pending
+       (a)-(c);
+   (e) the receipt: coveredW12 = 25 (the coverage at the 18 weighted points), the summed
+       loads <= 12 * 2 = 24 (the length + the per-term bound), 25 <= 24 -> False.
+ - THE NEXT BEAT: (a)-(c)'s foldl-arithmetic completion (the lemma-chain: the acc-shift, the
+   +-assoc), then (d)-(e)'s assembly -> the full n=10 WITNESS receipt at the top rung.
+ - No P vs NP claim.
