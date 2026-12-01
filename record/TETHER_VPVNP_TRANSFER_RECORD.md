@@ -11971,3 +11971,35 @@ the hunt continues); COLLAPSE means THE CEILING DATUM lands - the tau(12) value 
 run-200 guess-2 test (the sqrt(2)-growth curve predicts ~24, the recorded sequence 6, 13,
 ?). Either way the next landing resolves a pre-registered guess.
 - No P vs NP claim. Circle unchanged.
+
+RUN 226 - THE SWEEP COMPLETED: ALL TWELVE RUNGS (s=9..20) WITNESS - the window REFUSES to
+close at the first range. s=20 landed nu* = 21.0, EXACTLY the s+1 track value - the
+ELEVENTH consecutive on-track rung (s=13..20), the fractional half-lags (s=10, 12) still
+the only deviations on the ladder. CONSEQUENCE: tau(12) >= 21 - the ceiling is at least 21,
+STILL consistent with the run-200 guess-2 curve (the sqrt(2)-growth predicts ~24) but the
+test is now PENDING past the range's end. THE RE-RANGE: the sweep relaunched at s=21..28
+(the same zero-cut machinery; the A-sets grow ~3.5 points/rung, so the solvers slow
+proportionally - the wave-times stretch but the cut holds). The n=14 launch queues behind
+the ceiling's landing (the guess-2 test has priority - it is the second pre-registered
+falsifiable, and the fourth window sharpens every curve at once).
+- No P vs NP claim. Circle unchanged.
+
+RUN 227 - THE INDUCTION SCAFFOLDING IS IN (rule-agnostic, compiling clean): the long-pole's
+first layer laid. IN Statement.lean now:
+ - offSeparated / MutuallySep: the certificate's packing-structure definitions (the
+   OFF-separation as the differing-position relation);
+ - TrackInv: THE TRACK INVARIANT'S FORMAL STATEMENT, Stratum-I form - for every rung s
+   there exist n and a mutually OFF-separated certificate of ON points (the lengths = n,
+   the satisfiable labels) such that every s-term DNF errs on some certificate point;
+   the fractional half-lag is the Stratum-II side and is NOT formalized here (the LP
+   quantity, a separate layer);
+ - shapeOf_double_neg (CORRECTED): the double-negation WRAPS the shape (.neg (.neg
+   (shapeOf f))) - the shape does not collapse; the VALUE does;
+ - satF_neg_neg: the value-level parity lemma - the even-depth towers carry the inner
+   satisfiability, the catalogs' empirical law (runs 203/219) now a kernel-checked lemma.
+ THE ERROR-LEDGER (the honest path): the first draft had three defects the kernel caught -
+ the a[i]? syntax's unresolved GetElem? instance, the List.get? name absent in this Lean
+ version, and a WRONG lemma statement (the shape-collapse confusion: the shape wraps,
+ the value collapses) - all fixed and the build green. THE QUEUE: the rule-guess session
+ fills the placeholder; the induction then has its spine.
+- No P vs NP claim. Circle unchanged.
