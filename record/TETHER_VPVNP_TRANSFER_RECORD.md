@@ -11902,3 +11902,18 @@ it and its rungs landed in the persistence-file): THE n=12 SWEEP'S FIRST THREE R
  - IN FLIGHT: the sweep's remaining rungs (s=12..20 - the ceiling-hunt, the tau(12) datum
    for the guess-2 test); the catalog's entry-order (run 219) awaits the n=12 comparison.
 - No P vs NP claim. Circle unchanged.
+
+RUN 221 - THE ZONE CONFIRMED AND IT HAS A SHAPE: the sweep's rungs s=12 and s=13 landed:
+   s=12: WITNESS, nu* = 12.5 - FRACTIONAL;
+   s=13: WITNESS, nu* = 14.0 - integral.
+THE n=12 STRATA-SEQUENCE SO FAR: s=9 integral (10.0), s=10 FRACTIONAL (10.5), s=11 integral
+(12.0), s=12 FRACTIONAL (12.5), s=13 integral (14.0). THE FRACTIONAL RUNGS FIRE AT EVEN s
+(10, 12), THE INTEGRAL AT ODD (9, 11, 13) - A PARITY STRUCTURE, first appearance in the
+record. THE TESTABLE PREDICTION: s=14 lands FRACTIONAL (nu* = 14.5) if the parity holds -
+the sweep will decide within hours. THE CROSS-N COINCIDENCE: the n=12 s=12 datum (12.5)
+EQUALS the n=10 s=12 datum (12.5) - either a coincidence of the dyadic scale or the first
+cross-window invariant of Stratum II; both readings priced, neither claimed. THE MODEL
+UPDATE: the strata-model's boundary is not a line and not a static zone - it is a
+PERIODIC STRUCTURE inside the window. The interleaving falsifies any single-transition
+reading (the run-220 revision, sharpened).
+- No P vs NP claim. Circle unchanged.
