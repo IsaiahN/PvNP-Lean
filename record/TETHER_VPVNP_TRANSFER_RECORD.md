@@ -11348,3 +11348,19 @@ RUN 196 CLOSE - THE WEIGHTED SCAN KERNEL-CERTIFIED (the fractional regime's Lean
    union-bound lemma (the covered weight >= sum(w) when the cubes cover all the weighted
    points), and the receipt assembly (12 admissible cubes x load 2 = 24 < 25 = the total).
  - No P vs NP claim.
+
+
+RUN 197 PARTIAL - THE s=12 ASSEMBLY'S SUPPORTING LEMMAS VERIFIED (the scratch):
+ - patOf_10_surj: every 10-length Lit-list is patOf 10 m for some m - the length-parameterized
+   induction (the per-digit mod/div lemmas digit_mod/digit_div by omega; the digit-cases by the
+   rw-chains + the litOf evaluation; the +0-normalization note: the zero-case's m is 3*m2 + 0,
+   normalized to 3*m2 by simp). THE KEY LEMMA connecting the arbitrary DNF terms to the scanned
+   patterns.
+ - allW12_cover: allW12 fuel lo = true -> every j in [lo, lo + 2^fuel) has wCheck12 j = true -
+   the fuel-induction with the binary-tree halves (Bool.and_eq_true_iff + the omega-split).
+ - termSat_len_ne: the length-mismatched term covers nothing (the load-0 case's groundwork).
+ - THE REMAINING for the full s=12 WITNESS receipt: the term-load-bound (the admissible term ->
+   load <= 2 via the surjectivity + the scan-cover + the decide-extraction), the union-bound
+   (the covered <= the sum of the loads - the fold-pointwise-monotone lemma), the covered = 25
+   (the coverage at the 18 weighted points), and the assembly (25 <= 24 -> False).
+ - No P vs NP claim.
