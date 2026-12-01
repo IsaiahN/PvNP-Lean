@@ -11800,3 +11800,24 @@ so the binding constraint is CPU, not memory. THE FIXES:
  - KILLED: the 4h-timeout straggler + the 2-worker test sweep (the clean kills; the
    persistence means nothing was lost).
 - No P vs NP claim. Circle unchanged.
+
+RUN 216 - THE SPEED-UP CENSUS (the user asked: GPU VRAM? - the honest answer, and the real
+levers): THE HARDWARE TRUTH: NO usable compute-GPU on this box - no NVIDIA (no CUDA), the
+AMD R7 350X is the 2015-era GCN-3.0 that ROCm does not support, the Intel chip is
+integrated. The GPU route is genuinely closed here, not just unconfigured. THE BOX: 60 GB
+RAM / 4 logical cores - the CPU is the binding constraint.
+ - THE LIVE LEVERS: (1) the 5-worker parallel-sweep (running: the rungs s=9..20 as
+   independent subprocesses); (2) the numpy-vectorization of the pipeline's mass-ops
+   (the pattern-space scans, the covers/errs/admissibility) across the 4 cores; (3) THE
+   n=14 CAMPAIGN NOW FEASIBLE (the 60 GB fits its sparse form, ~2.6 GB per worker) - the
+   FOURTH point on the strata-curve.
+ - SUBAGENT LAUNCHED (ses_dcda6a0b5ffeznMjQNn6MoyLu9): rung_n14.py - the n=14 campaign with
+   the VECTORIZED pattern-space (the bitmasked pattern-encoding, the chunked incidence
+   builds, the scalar-cross-checks at n=12), the same greedy/LP/MILP interface, the
+   smoke-test + the memory-profile. Prep done while the n=12 sweep grinds.
+ - THE MOVE-4 SUBAGENT (ses_dcdae7a75ffeuJwm7ZGhCmz5r7): the EF-checker prototype, still
+   working.
+ - THE DISCIPLINE-NOTE: the LP/MILP dual-weights need EXACT optima (the certificate-data) -
+   GPU first-order LP methods are approximate and do not qualify; the HiGHS solves stay on
+   CPU. The GPU would only ever accelerate the mass bit-ops, and there is no GPU to use.
+- No P vs NP claim. Circle unchanged.
