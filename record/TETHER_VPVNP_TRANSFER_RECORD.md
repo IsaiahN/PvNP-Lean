@@ -11220,3 +11220,27 @@ RUN 191 CLOSE - RUNG FIVE: THE SECOND PIPELINE RE-USE, THE PATTERN HOLDS:
    collision (renamed Cert5).
  - THE LADDER: rungs 1-5 CLOSED; rung 6 next; the Move-2 sequence is the artifact to watch.
  - No P vs NP claim. The four premises stay frontier-priced. Circle unchanged.
+
+RUN 192 CLOSE - THE n=8 LADDER COMPLETE: THE CEILING CERTIFIED FROM BOTH SIDES:
+ - THE COLLAPSE: the greedy at s=6 rebuilt the 32-point rung-five set and the MILP then found
+   a 6-term DNF correct on ALL 256 inputs: [01******, 1*101000, 10*001**, 100*****,
+   1110001*, 11101*00]. errs = [] - it classifies SAT_8 entirely.
+ - THE LEAN RECEIPT (Rung6.lean): receipt_collapse8 : ReceiptCollapse8 - kernel-checked by
+   reduction over all 256 inputs (rfl, the receipt7 technique), axioms [propext] ALONE - the
+   purest receipt in the artifact.
+ - THE EXACTNESS (the composition): the minimum DNF size for SAT_8 is EXACTLY 6 -
+   (a) above: receipt_collapse8 (six achieve it); (b) below: receipt_rung5 (a fully-correct
+   5-term DNF would be correct on Cert5, contradicting the rung-five receipt). The fixed-n
+   ladder terminates, exactly as the certified per-k trichotomy predicted: the rungs are a
+   measurement window, not an ascent.
+ - THE TRICHOTOMY INSTANTIATED at n=8: WITNESS receipts at s = 1..5 (the sets 3, 5, 6, 10+2,
+   10 points), COLLAPSE at s = 6. The per-k table now has a fully-certified column.
+ - THE MOVE-2 SEQUENCE CLOSES AT n=8: the integral dual weights 3, 4, 5, 6 hit the ceiling at
+   the (s+1)-separated invariant - the packing number alpha of the co-coverability hypergraph
+   reached 6, then the cover caught up. The general-s program continues at growing n: the
+   n=10 window (the min DNF there is 13 - twelve WITNESS rungs before the ceiling) is the
+   next extraction campaign, and the Move-3 induction (the separated-packing growth) is the
+   closed-form hunt's live edge.
+ - THE REPO/PAGES: published (the status board: the n=8 ceiling CLOSED, the exactness row
+   CLOSED, the n=10 window IN PROGRESS). Rung6.lean + CheckRung6.lean in lean/.
+ - No P vs NP claim. The four premises stay frontier-priced. Circle unchanged.

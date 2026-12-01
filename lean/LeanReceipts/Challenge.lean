@@ -20,7 +20,11 @@ nu* = 5 > 4; the generated 5-points/4-cubes pigeonhole).
 PROVEN (see Rung5.lean): receipt_rung5 - rung five, kernel-certified, propext + Quot.sound
 (the dual certificate: six pairwise OFF-separated ON points of Cert5, integral weights,
 nu* = 6 > 5; the generated 6-points/5-cubes pigeonhole).
-CLAIMED, OPEN: rung six (the s=6 extraction) - the next LP/MILP beat.
+PROVEN (see Rung6.lean): receipt_collapse8 - the n=8 CEILING, kernel-certified, propext
+only (the 6-term DNF correct on all 256 inputs; with receipt_rung5 the minimum DNF size
+for SAT_8 is exactly 6 - the fixed-n ladder terminates, as the trichotomy predicts).
+CLAIMED, OPEN: the n=10 window (the rungs at n=10 up to its 13-term ceiling) and the
+general-s program at growing n.
 -/
 theorem claimed_receipt7 : Receipt7 := by sorry
 theorem claimed_receipt8 : Receipt8 := by sorry

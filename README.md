@@ -20,8 +20,9 @@ Last updated: 30 Nov 2026 (run 190 in flight)
 | WITNESS n = 10 (balanced, 59,049 patterns) | **CLOSED (proven)** | 30 Nov 2026, 15:47 | 30 Nov 2026, 16:02 | [Solution.lean](lean/LeanReceipts/Solution.lean) |
 | WITNESS n = 12 (chunked certification) | **CLOSED (proven)** | 30 Nov 2026, 13:56 | 30 Nov 2026, 17:00 | [Chunk12.lean](lean/LeanReceipts/Chunk12.lean) |
 | Rung 4: 10-point set vs 4-term DNFs, n = 8 | **CLOSED (proven)** | 1 Dec 2026 | 1 Dec 2026 | [Rung4.lean](lean/LeanReceipts/Rung4.lean) |
-| Rung 5: certificate subset vs 5-term DNFs, n = 8 | **CLOSED (proven)** | 1 Dec 2026 | 1 Dec 2026 | [Rung5.lean](lean/LeanReceipts/Rung5.lean) |
-| Rung 6: the s = 6 extraction | **IN PROGRESS** (the LP/MILP pipeline) | | | [runs/extraction/](runs/extraction/) |
+| Rung 5 (the n=8 WITNESS ceiling): certificate subset vs 5-term DNFs | **CLOSED (proven)** | 1 Dec 2026 | 1 Dec 2026 | [Rung5.lean](lean/LeanReceipts/Rung5.lean) |
+| Rung 6 / the n=8 ceiling: SAT_8 has a 6-term DNF (COLLAPSE) | **CLOSED (proven)** | 1 Dec 2026 | 1 Dec 2026 | [Rung6.lean](lean/LeanReceipts/Rung6.lean) |
+| The minimum DNF size for SAT_8 is exactly 6 (both sides certified) | **CLOSED (proven)** | 1 Dec 2026 | 1 Dec 2026 | [Rung6.lean](lean/LeanReceipts/Rung6.lean) + [Rung5.lean](lean/LeanReceipts/Rung5.lean) |
 | The general-s step (a uniform antichecker generator) | **OPEN, frontier-priced** | open problems | | |
 | EF not p-bounded; S1_2-provable anticheckers; E-hardness; OWFs | **OPEN, frontier-priced** | open problems | | |
 | P = NP or P != NP | **OPEN** | n/a | n/a | n/a |

@@ -21,6 +21,7 @@ lean_files = [
     'LeanReceipts/LeanReceipts/Rung3.lean',
     'LeanReceipts/LeanReceipts/Rung4.lean',
     'LeanReceipts/LeanReceipts/Rung5.lean',
+    'LeanReceipts/LeanReceipts/Rung6.lean',
     'LeanReceipts/LeanReceipts/Chunk12.lean',
     'LeanReceipts/LeanReceipts/Challenge.lean',
     'LeanReceipts/lakefile.toml',
@@ -30,6 +31,7 @@ lean_files = [
     'LeanReceipts/CheckRung3.lean',
     'LeanReceipts/CheckRung4.lean',
     'LeanReceipts/CheckRung5.lean',
+    'LeanReceipts/CheckRung6.lean',
 ]
 import glob, os
 for extra in glob.glob('LeanReceipts/scripts/*.lean'):

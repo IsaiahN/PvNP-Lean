@@ -318,3 +318,22 @@ rung-two machinery plus the generated 6/5 pigeonhole. -/
 def ReceiptRung5 : Prop :=
   ∀ p1 p2 p3 p4 p5 : List Lit, p1.length = 8 → p2.length = 8 → p3.length = 8 → p4.length = 8 →
     p5.length = 8 → ¬ Correct5 p1 p2 p3 p4 p5
+
+/-! ### The n=8 COLLAPSE receipt (the fixed-n ceiling, run 192) -/
+
+/-- The 6-term DNF from run 192's MILP cover: correct on all 256 inputs. -/
+def dnf8n (n : Nat) : Bool :=
+  let s := bitsOf 8 n
+  termSat [Lit.zero, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any] s ||
+  termSat [Lit.one, Lit.any, Lit.one, Lit.zero, Lit.one, Lit.zero, Lit.zero, Lit.zero] s ||
+  termSat [Lit.one, Lit.zero, Lit.any, Lit.zero, Lit.zero, Lit.one, Lit.any, Lit.any] s ||
+  termSat [Lit.one, Lit.zero, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any] s ||
+  termSat [Lit.one, Lit.one, Lit.one, Lit.zero, Lit.zero, Lit.zero, Lit.one, Lit.any] s ||
+  termSat [Lit.one, Lit.one, Lit.one, Lit.zero, Lit.one, Lit.any, Lit.zero, Lit.zero] s
+
+/-- The finite check over all 256 inputs. -/
+def check8full : Bool := (List.range 256).all (fun n => dnf8n n == satOfBits (bitsOf 8 n))
+
+/-- COLLAPSE at n=8: SAT_8 has a 6-term DNF. With ReceiptRung5 (no 5-term DNF is correct
+on Cert5), the minimum DNF size for SAT_8 is exactly 6: the n=8 ladder terminates. -/
+def ReceiptCollapse8 : Prop := check8full = true

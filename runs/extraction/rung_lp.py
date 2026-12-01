@@ -113,6 +113,7 @@ for step in range(80):
     errs = [x for x in inputs if (any(covers(p, x) for p in cover)) != (T[x] == 1)]
     if not errs:
         verdict = 'COLLAPSE'
+        print('THE FULL-CORRECT', S, '-TERM DNF:', cover)
         break
     print("step", step, "| A size", len(A), "| nu* =", round(nu, 3), "| cover", len(cover), "terms | adding", errs[0])
     A.append(errs[0])
