@@ -12106,3 +12106,12 @@ self-correction): the run-233's growth-acceleration claim was PREMATURE - the pe
 A-growth rates fluctuate (6, 18, 12, 4 across s=19..22) - the rate is NOISE, not a clean
 approach-signature; the watchable signal is the verdict itself.
 - No P vs NP claim. Circle unchanged.
+
+RUN 235 - THE CLEANUP BATCH STARTS: ScratchS.lean -> Rung12Assembly.lean (the s=12 WITNESS
+receipt's proof-file renamed - the receipt-layer's naming honest). VERIFIED: the module
+builds clean (exit 0), CheckS12's axiom-footprint re-printed (no_correct_12_dnf +
+load12_le_2: [propext, Classical.choice, Quot.sound]; coveredW12_eq_25: [propext,
+Quot.sound]) - the rename touched nothing semantically. The historical stamps keep the
+old name (the honest history). NEXT in the batch: the ReceiptRung12w-def upgrade, the
+Classical-choice hygiene-pass.
+- No P vs NP claim. Circle unchanged.
