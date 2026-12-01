@@ -12115,3 +12115,16 @@ Quot.sound]) - the rename touched nothing semantically. The historical stamps ke
 old name (the honest history). NEXT in the batch: the ReceiptRung12w-def upgrade, the
 Classical-choice hygiene-pass.
 - No P vs NP claim. Circle unchanged.
+
+RUN 236 - GUESS-2 FALSIFIED AT THE BOUND; THE +1-SHIFT OBSERVED: s=23 and s=24 landed
+WITNESS at nu* = 24.0 and 25.0 - both EXACTLY on the s+1 track (the fourteenth and
+fifteenth consecutive) - so tau(12) >= 25, PASSING the sqrt(2)-curve's prediction (~24).
+The run-200 guess-2 is FALSIFIED at the bound. THE OBSERVED PATTERN (priced, not claimed):
+the recorded ceilings sit +1 ABOVE the sqrt(2)-curve - n=10: recorded 13 vs curve 12;
+n=12: >= 25 vs 24 - but the n=8 base (6, no shift) counters a naive +1 correction, so the
+candidate-replacement (curve+1 for n>=10) needs the tau(14) datum. THE SIGNAL-NOTE: the
+A-growth slowed sharply at s=24 (+11 then +2 - the 183-point set) - a possible ceiling
+precursor, noisy, priced. THE LADDER: s=9..24 all WITNESS, the track fifteenth-straight.
+THE QUEUE: the s=25..28 rungs continue the tau-hunt (the bound climbs); the range
+completion fires n=14 regardless (the run-231 policy).
+- No P vs NP claim. Circle unchanged.
