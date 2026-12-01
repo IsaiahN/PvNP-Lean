@@ -11950,3 +11950,14 @@ STAGGERING (which shape-clusters force the half-lag, and which added point repai
 not a departure. THE PROVENANCE: the user read the table directly and asked "did you not
 skip" - the catch precedes any formal statement of it in the record.
 - No P vs NP claim. Circle unchanged.
+
+RUN 224 - THE TRACK INVARIANT EXTENDS: the sweep's s=16, 17, 18 landed integral at nu* =
+17.0, 18.0, 19.0 - each EXACTLY the s+1 track value. The invariant's record: NINE straight
+on-track rungs since the island (s=13 through s=18), the fractional half-lag (s=10, 12)
+the only deviations on the ladder - and even those preserve the pair-average. THE LADDER
+STATE: s=9..18 all WITNESS (A sizes 48..79, ON 48..75, OFF 19..51); the s=19 and s=20 rungs
+are the sweep's LAST - one of them carries THE CEILING DATUM (the first COLLAPSE, the
+tau(12) value) for the run-200 guess-2 test (the sqrt(2)-growth curve predicts ~24). The
+instruments note: the zero-cut sweep delivered eight rungs (s=11..18) in the hours the
+old serial path needed for one.
+- No P vs NP claim. Circle unchanged.
