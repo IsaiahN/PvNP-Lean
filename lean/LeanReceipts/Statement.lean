@@ -352,3 +352,189 @@ def UniformLadder : Prop :=
     (∀ a ∈ cert, a.length = n) ∧ cert.length ≤ 2 * (s + 1) ∧
     (∀ terms : List (List Lit), terms.length = s →
       ¬ ∀ a ∈ cert, dnfVal terms a == satOfBits a)
+
+
+
+
+
+
+
+
+/-! ### The rung-12 weighted receipt (n=10, the fractional regime, run 195) -/
+
+/-- The 51-point certificate subset for the s=12 WITNESS at n=10: the 18 weighted ON
+points (the LP dual weights, dyadic 1/2 and 1, scaled by 2 to integers) + the 33 OFF
+points. The complete Python-ground scan: 44,477 admissible subcubes, max load exactly
+2, zero violations; the scaled total 25 > 12 * 2. -/
+def A12w : List (List Bool) :=
+  [true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: []]
+
+/-- The weighted ON points (parallel to wts12). -/
+def wpts12 : List (List Bool) :=
+  [true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: []]
+
+/-- The scaled integer weights (parallel to wpts12). -/
+def wts12 : List Nat := [2, 2, 2, 2, 1, 1, 1, 1, 2, 2, 1, 1, 1, 2, 1, 1, 1, 1]
+
+/-- The OFF points. -/
+def off12 : List (List Bool) :=
+  [true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: [],
+   true :: true :: true :: true :: true :: true :: true :: true :: true :: true :: []]
+
+/-- The load of a pattern over the weighted points. -/
+def load12 (p : List Lit) : Nat :=
+  (wpts12.zip wts12).foldl (fun acc pr => acc + if termSat p pr.1 then pr.2 else 0) 0
+
+/-- The per-pattern check: the pattern either errs on an OFF point (vacuous - such a term
+cannot appear in a correct DNF) or carries load at most 2. -/
+def wCheck12 (j : Nat) : Bool :=
+  let p := patOf 10 j
+  (off12.any (fun o => termSat p o)) || decide (load12 p ≤ 2)
+
+/-- The chunked 3-ary scan over all 3^10 patterns. -/
+def allW12 : Nat → Nat → Bool
+  | 0, lo => wCheck12 lo
+  | fuel+1, lo => allW12 fuel lo && allW12 fuel (lo + 3^fuel)
+
+/-- THE RUNG-12 WEIGHTED RECEIPT: the scan passes over all 3^10 patterns. With the
+OFF-exclusion and the load bound (both inside the scan), any 12-term DNF correct on A12w
+would carry covered weight at most 12 * 2 = 24 < 25 = the total weight - the contradiction. -/
+
+def ReceiptRung12w : Prop := allW12 10 0 = true

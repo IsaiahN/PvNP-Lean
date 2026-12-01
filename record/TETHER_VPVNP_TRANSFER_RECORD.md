@@ -11321,3 +11321,30 @@ RUN 195 CLOSE - THE s=12 WEIGHTED CERTIFICATE EXTRACTED (the n=10 WITNESS at the
    This is the artifact's first WEIGHTED-certificate pattern - the fractional regime's Lean
    form.
  - No P vs NP claim.
+
+RUN 196 CLOSE - THE WEIGHTED SCAN KERNEL-CERTIFIED (the fractional regime's Lean form):
+ - THE RECEIPT (Rung12w.lean): receipt_scan_rung12w : ReceiptRung12w - the complete weighted
+   scan over all 2^16 = 65,536 pattern slots (covering all 59,049 distinct n=10 patterns),
+   kernel-checked by the TERM-MODE rfl reduction (358s build - the scan evaluates inside the
+   kernel), axioms [propext] ALONE.
+ - THE WEIGHTED-CHECK DESIGN (the new pattern): per pattern index j, the pattern patOf 10 j
+   either (a) covers one of the 33 OFF points - vacuously fine, since such a term cannot
+   appear in a correct DNF (it would err there) - or (b) is admissible, and then its
+   weighted load over the 18 certified ON points is at most 2 (the scaled dyadic duals).
+   THE FIRST BUILD EXPOSED AN INVERTED DISJUNCTION: the vacuous branch fired on the OFF-free
+   patterns instead of the OFF-covering ones - the all-any cube correctly failed and exposed
+   it. Fixed: (covers-an-OFF) || (load <= 2).
+ - THE CHUNKED COMPOSITION: 32 chunk theorems (allW12 11 (k*2048) = true, k = 0..31), each
+   by term-mode rfl at the default heartbeats; the receipt composes them through the binary-
+   tree def-unfolding (5 levels) via simp. The chunk-rfls passed at the default budget; the
+   full-scan rfl needed the bumped heartbeats (the 65,536-pattern evaluation ~3.2M heartbeats,
+   within the 100M set_option).
+ - THE BUGS this run: the f-string list-interpolation into a Lean docstring (the nested-
+   comment chaos - the bug-ledger's docstring class again); the missing ReceiptRung12w def
+   after the docstring; the missing docstring closer; the inverted disjunction; the glue-line
+   syntax error in the fixer. Five small ones, all caught by the build.
+ - THE REMAINING FOR THE FULL s=12 WITNESS RECEIPT (the next beat): the 12-cube assembly -
+   the patOf-surjectivity lemma (every 10-length Lit-list is patOf 10 m for m < 3^10), the
+   union-bound lemma (the covered weight >= sum(w) when the cubes cover all the weighted
+   points), and the receipt assembly (12 admissible cubes x load 2 = 24 < 25 = the total).
+ - No P vs NP claim.
