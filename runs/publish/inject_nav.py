@@ -6,6 +6,7 @@ from pathlib import Path
 def sidebar(active):
     links = [
         ('index.html', 'Hub', '◈'),
+        ('why.html', 'Why', '✦'),
         ('literature_graph.html', 'Literature Graph', '▤'),
         ('p_np_venn.html', 'Venn', '◍'),
         ('proto_instrument.html', 'Proto Instrument', '◔'),
@@ -13,8 +14,7 @@ def sidebar(active):
         ('census.html', 'Census', '▦'),
         ('receipts.html', 'Receipts', '✓'),
         ('truth_table.html', 'Truth Table', '⊞'),
-        ('reversers.html', 'Reversers', '⇄'),
-        ('why.html', 'Why', '✦'),
+        ('reversers.html', 'Reversers', '⇄'),,
     ]
     rows = []
     for href, label, ico in links:

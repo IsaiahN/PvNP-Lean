@@ -55,47 +55,56 @@ HUB = """<!DOCTYPE html>
       <span style="color:var(--text-muted);font-size:0.78rem">no proof exists in either direction in this repository; rungs 1-3 of the ladder are kernel-closed; rung 4 is in progress</span>
     </div>
     <div class="grid">
-      <a class="card" href="literature_graph.html">
-        <h2><span class="tag map">Map</span> Literature Graph</h2>
-        <p>The L0-L5 map of the literature: frames, the surviving shape, the eight inclusion rules, the excluded routes, and the import ledger with provenance.</p>
-      </a>
-      <a class="card" href="p_np_venn.html">
-        <h2><span class="tag map">Map</span> P / NP Venn</h2>
-        <p>The grounded Euler-Venn map of the problem space: what is known, what is conditional, what is located, what is unentered.</p>
-      </a>
-      <a class="card" href="proto_instrument.html">
-        <h2><span class="tag map">Map</span> Proto Instrument</h2>
-        <p>Operations on an already-registered failing residual: the instrument view of the open edge.</p>
-      </a>
-      <a class="card" href="receipts.html">
-        <h2><span class="tag doc">Lean</span> The Receipts</h2>
-        <p>Eight kernel-certified receipts and what each one says. The claimed-not-proven frontier is visible by design in Challenge.lean.</p>
-      </a>
-      <a class="card" href="record.html">
-        <h2><span class="tag doc">Record</span> The Derivation Record</h2>
-        <p>All stamped runs: what was found, what was wrong, what would reverse it. Runs 106-190 plus the early lineage.</p>
-      </a>
-      <a class="card" href="census.html">
-        <h2><span class="tag doc">Census</span> Theorem Classes</h2>
-        <p>The class and rank census over the traversed literature, with the per-run addenda.</p>
-      </a>
-      <a class="card" href="truth_table.html">
-        <h2><span class="tag data">Data</span> The Truth Table</h2>
-        <p>The per-k trichotomy: WITNESS, GAP, COLLAPSE. The two leaves are the two receipts; GAP is where we stand.</p>
-      </a>
-      <a class="card" href="reversers.html">
-        <h2><span class="tag data">Data</span> Reversers and Flags</h2>
-        <p>The downgrade discipline: conditional implications, agent true-flags, analogies and convergence are filters, never receipts.</p>
-      </a>
       <a class="card" href="why.html">
         <h2><span class="tag doc">Why</span> Why This Program Exists</h2>
         <p>The deep why: the toy ladder instead of direct attacks, the machine-checked receipts, the circling discipline, and the part that is just true.</p>
       </a>
+
+      <a class="card" href="receipts.html">
+        <h2><span class="tag doc">Lean</span> The Receipts</h2>
+        <p>Eight kernel-certified receipts and what each one says. The claimed-not-proven frontier is visible by design in Challenge.lean.</p>
+      </a>
+
+      <a class="card" href="record.html">
+        <h2><span class="tag doc">Record</span> The Derivation Record</h2>
+        <p>All stamped runs: what was found, what was wrong, what would reverse it. Runs 106-190 plus the early lineage.</p>
+      </a>
+
+      <a class="card" href="census.html">
+        <h2><span class="tag doc">Census</span> Theorem Classes</h2>
+        <p>The class and rank census over the traversed literature, with the per-run addenda.</p>
+      </a>
+
+      <a class="card" href="literature_graph.html">
+        <h2><span class="tag map">Map</span> Literature Graph</h2>
+        <p>The L0-L5 map of the literature: frames, the surviving shape, the eight inclusion rules, the excluded routes, and the import ledger with provenance.</p>
+      </a>
+
+      <a class="card" href="p_np_venn.html">
+        <h2><span class="tag map">Map</span> P / NP Venn</h2>
+        <p>The grounded Euler-Venn map of the problem space: what is known, what is conditional, what is located, what is unentered.</p>
+      </a>
+
+      <a class="card" href="proto_instrument.html">
+        <h2><span class="tag map">Map</span> Proto Instrument</h2>
+        <p>Operations on an already-registered failing residual: the instrument view of the open edge.</p>
+      </a>
+
+      <a class="card" href="truth_table.html">
+        <h2><span class="tag data">Data</span> The Truth Table</h2>
+        <p>The per-k trichotomy: WITNESS, GAP, COLLAPSE. The two leaves are the two receipts; GAP is where we stand.</p>
+      </a>
+
+      <a class="card" href="reversers.html">
+        <h2><span class="tag data">Data</span> Reversers and Flags</h2>
+        <p>The downgrade discipline: conditional implications, agent true-flags, analogies and convergence are filters, never receipts.</p>
+      </a>
+
       <a class="card" href="https://github.com/IsaiahN/PvNP-Lean">
         <h2><span class="tag data">Repo</span> The Repository</h2>
         <p>The Lean package, the run data, and the record - the same content as this site, in source form.</p>
       </a>
-    </div>
+
     <footer>
       The master derivation record is TETHER_VPVNP_TRANSFER_RECORD.md (record/ in the repository).
       The Lean package builds with `lake build` and the axiom checks print [propext, Quot.sound]
