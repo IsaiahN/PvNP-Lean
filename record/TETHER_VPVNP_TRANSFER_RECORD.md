@@ -11244,3 +11244,18 @@ RUN 192 CLOSE - THE n=8 LADDER COMPLETE: THE CEILING CERTIFIED FROM BOTH SIDES:
  - THE REPO/PAGES: published (the status board: the n=8 ceiling CLOSED, the exactness row
    CLOSED, the n=10 window IN PROGRESS). Rung6.lean + CheckRung6.lean in lean/.
  - No P vs NP claim. The four premises stay frontier-priced. Circle unchanged.
+
+RUN 193 CLOSE - THE INTEGRATION BEAT + THE n=10 CAMPAIGN LAUNCHED:
+ - THE CONSOLIDATED INTEGRATION (the runs 190-192): the census addendum (the bug, the LP/MILP
+   pivot, rungs 4-5 proven, the n=8 ceiling from both sides), the HTML ledger row (the
+   kernel-certified rungs 4-5 + the ceiling + the exactness), the SVG footer (the ladder line:
+   n=8 COMPLETE, the n=10 window next). VALIDATED: SVG 320 elements / 0 outside labels (the
+   getBBox criterion - the footer overflowed by 130px after the ladder extension and was
+   trimmed back inside the canvas, 327 chars), the PNG re-rendered, the L2 ledger cells 3,170
+   (fresh count, criterion stated), the new row present. ONE console error found and fixed:
+   the injected nav referenced assets/pvnp.css which was missing at the master level - the
+   asset copied, the error cleared.
+ - THE n=10 CAMPAIGN: launched in the background (the LP/MILP pipeline at n=10, 3^10 = 59,049
+   patterns per step, the ladder s=1..13 expected: WITNESS up to 12, COLLAPSE at 13 per the
+   recorded min-DNF). The results land as run 194.
+ - No P vs NP claim.

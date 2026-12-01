@@ -6,7 +6,7 @@
 > Open items are priced, not held. This file is the glanceable status board; the full derivation
 > history lives in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 
-Last updated: 30 Nov 2026 (run 190 in flight)
+Last updated: 01 Dec 2026 (run 190 in flight)
 
 | Question | Status | Created | Last modified | Proof |
 |---|---|---|---|---|

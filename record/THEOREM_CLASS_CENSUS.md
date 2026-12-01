@@ -5046,3 +5046,33 @@ Circle unchanged.
  - The ladder: rungs 1-3 PROVEN; rung 4 next; the top rung priced at the frontier. The
    rungs do not stack into a Boolean receipt (the sharp-threshold fact stands).
 Circle unchanged.
+
+
+## Automation runs 190-192: rung four proven, rung five proven, the n=8 ceiling certified (30 Nov - 1 Dec 2026)
+ - Bug 7 (found, fixed, retracted): max_patterns_avoiding's leftmost-star-first recursion
+   enumerated only prefix-ordered patterns (16 of 5,921 admissible at n=8 with 3 off points),
+   producing a false WITNESS verdict at rung 4. The hand-verified 4-term DNF
+   [*1******, 10000000, 10100100, 10101000] is correct on the premature 8-point set. Rungs 1-3
+   receipts unaffected (complete-scan certificates). Fixed to the complete 3^n enumeration.
+ - THE LP/MILP PIVOT: the brute backtracking was killed at 44 CPU-minutes; replaced by the
+   fractional-packing LP (max sum(w) s.t. every admissible cube carries weight <= 1) - nu* > s
+   certifies WITNESS by weak duality AND yields the dual weight vector in one solve; the
+   integer-cover MILP handles the continue-case. scipy HiGHS.
+ - RUNG FOUR PROVEN (Rung4.lean): receipt_rung4, axioms [propext, Quot.sound]. The 10-point
+   certificate subset (5 pairwise OFF-separated ON points + 5 OFF points); nu* = 5 > 4 with
+   integral weights; the generated 5-points/4-cubes pigeonhole.
+ - RUNG FIVE PROVEN (Rung5.lean): receipt_rung5, axioms [propext, Quot.sound]. The 10-point
+   certificate subset (6 pairwise OFF-separated ON points + 4 OFF points); nu* = 6 > 5. The
+   rung-5 separated set is NOT nested in rung 4's - the invariant is the packing number
+   alpha >= s+1 of the co-coverability hypergraph.
+ - THE MOVE-2 SEQUENCE: 3, 4, 5, 6 - the dual weights integral at every rung; the certificate
+   at rung s is (s+1) mutually OFF-separated ON points.
+ - THE n=8 CEILING (Rung6.lean): the greedy at s=6 rebuilt the 32-point set and the MILP found
+   a 6-term DNF correct on ALL 256 inputs ([01******, 1*101000, 10*001**, 100*****, 1110001*,
+   11101*00]). receipt_collapse8, axioms [propext] alone. WITH receipt_rung5: the minimum DNF
+   size for SAT_8 is EXACTLY 6 - the fixed-n ladder terminates from both sides, as the
+   certified per-k trichotomy predicted.
+ - THE LADDER STATE: n=8 COMPLETE (WITNESS s=1..5, COLLAPSE s=6); the n=10 window next (the
+   min DNF there is 13); the general-s program's Move-3 induction candidate: the separated-
+   packing number grows by at least one per rung.
+Circle unchanged.
