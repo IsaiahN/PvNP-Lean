@@ -11722,3 +11722,34 @@ publish_repo + the sized-SVG attributes + the banner-dedup. VALIDATED: the SVG 3
 (withRoot) / 0 outside labels / 0 console errors / 13px icons / one banner x ten pages.
 THEOREM_CLASS_CENSUS.md carries the run-210-211 section (the receipt + the provenance +
 shape_analysis + reversers). No P vs NP claim. Circle unchanged.
+
+RUN 212 - THE SITE-STANDARDIZATION PASS (the user's seven items, all landed):
+ - THE WIDTHS: one formula everywhere - calc(93.5vw - the sidebar) = the hub's 85vw + 10%,
+   with the collapsed and mobile variants - the doc-pages' old 95%-max-width retired.
+   VERIFIED in the browser: the record and the hub render at IDENTICAL widths (777px = 777px
+   at the test-viewport).
+ - THE HEADERS: every page's h1 = 1.8rem + the 1px rule underneath (the border-form of the
+   hr); the doc-pages get a real h1 (the record had none - its title was an h2; the
+   converter now prepends the uniform h1 to every doc-page).
+ - THE COLORS: the token-block was ALREADY the pathfinder-palette (the same Serendipity
+   design-language: the amber accent #f0a050, the navies, Inter/JetBrains Mono) - the
+   mismatch was (a) the stale local assets-copy (fixed in run 211) and (b) the graph-pages'
+   hardcoded legacy-palettes: 707 hex-colors remapped across the graph-page, the venn, the
+   proto-instrument and the SVG (the gold #d8a23a -> the amber #f0a050, the brights -> the
+   token-colors, the pale-tints -> the family-lights, the dark-navies -> the bg-tokens).
+ - THE RECORD'S FORMATTING: the h2 section-rules, the inline-code styling (the bg + mono +
+   border), the pre-blocks, the blockquotes - the record/census/receipts now delineate.
+ - THE EM-DASHES: purged from every page (~890) + a convert-time guard so the sources'
+   dashes never render again. No em-dashes on the Pages.
+ - THE RENAME: literature_graph.html -> problem_space_graph.html - the file, the nav-label
+   (Problem Space Graph), the page-title/h1, the hub-card, the inject/scrub/publish
+   references, the README links.
+ - THE EXPLAINER (the user's big-item): the problem-space-graph page now opens with the
+   thought-experiment's history: the keys-could-be-anywhere-in-the-world experiment, the six
+   levels (L0 World, L1 Continents, L2 Countries, L3 Frontier, L4 Node worksheet, L5 Ladder
+   rungs) that organized the early view - and the honest note that the geographic analogue
+   was stripped for the final record so the graph could be organized into navigable
+   components.
+ - VALIDATED: 0 console errors on the graph/record/hub; one banner x ten pages; the
+   sized-icons; the uniform-h1s.
+- No P vs NP claim. Circle unchanged.

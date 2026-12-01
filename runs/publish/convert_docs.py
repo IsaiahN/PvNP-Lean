@@ -108,6 +108,10 @@ def md_to_html(md):
 def page(src_md, title, out_name, active):
     md = Path(src_md).read_text(encoding='utf-8', errors='replace')
     body = md_to_html(md)
+    # every doc-page gets a uniform h1 (the h1 + the rule underneath), with the
+    # md's own first heading demoted if it duplicates the title
+    display = title.split(' - ')[0] if ' - ' in title else title
+    body = '<h1>' + inline(display) + '</h1>\n' + body
     Path(out_name).write_text(
         TEMPLATE.format(title=title, nav=nav(active), body=body),
         encoding='utf-8')
