@@ -1,0 +1,260 @@
+/-!
+# LeanReceipts / Statement — definitions and receipt statements (no proofs)
+
+The toy SAT_n encoding from the tether record (runs 177/180):
+Encoding: FALSE = [F,F], a = [F,T,F], b = [F,T,T], NOT E = [T,F] ++ E,
+AND E F = [T,T,F] ++ E ++ F, OR E F = [T,T,T] ++ E ++ F (prefix-free).
+A bit string decodes to the first complete formula that is a prefix of it;
+failed decodes label the input not-satisfiable.
+
+SCOPE: toy receipts (a proxy circuit class, explicit small encodings). Not P vs NP.
+-/
+
+inductive Form where
+  | fls
+  | va
+  | vb
+  | neg (f : Form)
+  | conj (f g : Form)
+  | disj (f g : Form)
+
+def evalF : Form → Bool → Bool → Bool
+  | .fls, _, _ => false
+  | .va, x, _ => x
+  | .vb, _, y => y
+  | .neg f, x, y => ! evalF f x y
+  | .conj f g, x, y => evalF f x y && evalF g x y
+  | .disj f g, x, y => evalF f x y || evalF g x y
+
+/-- Satisfiability over the two variables (all four assignments). -/
+def satF (f : Form) : Bool :=
+  evalF f false false || evalF f false true || evalF f true false || evalF f true true
+
+/-- Prefix decode with explicit fuel (structural; fuel = input length suffices). -/
+def parseLenF : Nat → List Bool → Option (Form × Nat)
+  | 0, _ => none
+  | _ + 1, false :: false :: rest => some (.fls, 2)
+  | _ + 1, false :: true :: false :: rest => some (.va, 3)
+  | _ + 1, false :: true :: true :: rest => some (.vb, 3)
+  | fuel + 1, true :: false :: rest =>
+      match parseLenF fuel rest with
+      | some (f, k) => some (Form.neg f, k + 2)
+      | none => none
+  | fuel + 1, true :: true :: false :: rest =>
+      match parseLenF fuel rest with
+      | some (f, k) =>
+          match parseLenF fuel (rest.drop k) with
+          | some (g, m) => some (Form.conj f g, k + m + 3)
+          | none => none
+      | none => none
+  | fuel + 1, true :: true :: true :: rest =>
+      match parseLenF fuel rest with
+      | some (f, k) =>
+          match parseLenF fuel (rest.drop k) with
+          | some (g, m) => some (Form.disj f g, k + m + 3)
+          | none => none
+      | none => none
+  | _ + 1, _ => none
+
+def parseLen (s : List Bool) : Option (Form × Nat) := parseLenF s.length s
+
+/-- The language: SAT_n(x) = 1 iff x decodes to a satisfiable formula. -/
+def satOfBits (s : List Bool) : Bool :=
+  match parseLen s with
+  | some (f, _) => satF f
+  | none => false
+
+/-- MSB-first bit representation. -/
+def bitsOf (width : Nat) (n : Nat) : List Bool :=
+  (List.range width).map (fun i => (n / 2 ^ (width - 1 - i)) % 2 == 1)
+
+/-- The all-false list. -/
+def zeros (n : Nat) : List Bool := List.replicate n false
+
+@[simp] theorem zeros_length (n : Nat) : (zeros n).length = n := by simp [zeros, List.replicate]
+
+/-! ### DNF circuits (the proxy class) -/
+
+inductive Lit where
+  | zero | one | any
+
+def litSat : Lit → Bool → Bool
+  | .zero, false => true
+  | .zero, true => false
+  | .one, true => true
+  | .one, false => false
+  | .any, _ => true
+
+def termSat : List Lit → List Bool → Bool
+  | [], [] => true
+  | l :: ls, b :: bs => litSat l b && termSat ls bs
+  | _, _ => false
+
+/-- A multi-term DNF's classification: disjunction over its terms. -/
+def dnfVal (terms : List (List Lit)) (s : List Bool) : Bool :=
+  terms.any (fun t => termSat t s)
+
+/-- All subcube patterns over n bits (all 1-term DNFs): 3^n patterns. -/
+def subcubes : Nat → List (List Lit)
+  | 0 => [[]]
+  | n + 1 => (subcubes n).flatMap
+      (fun p => [Lit.zero :: p, Lit.one :: p, Lit.any :: p])
+
+/-- MSB-first bits of the var-a point / FALSE / NOT-FALSE at width n. -/
+def ptA (n : Nat) : List Bool := false :: true :: List.replicate (n - 3) false ++ [false]
+-- note: '010' ++ zeros (n-3); written to keep heads concrete
+
+/-! ### The n=7 COLLAPSE receipt object -/
+
+/-- The 3-term DNF recovered by the record's Quine-McCluskey run (run 177): `01*****`,
+`100****`, `10*001*`. -/
+def dnf7 (n : Nat) : Bool :=
+  let s := bitsOf 7 n
+  termSat [Lit.zero, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any] s ||
+  termSat [Lit.one, Lit.zero, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any] s ||
+  termSat [Lit.one, Lit.zero, Lit.any, Lit.zero, Lit.zero, Lit.one, Lit.any] s
+
+def check7 : Bool := (List.range 128).all (fun n => dnf7 n == satOfBits (bitsOf 7 n))
+
+/-! ### The n=8 WITNESS receipt object (3-point antichecker vs 1-term DNFs) -/
+
+def A8 : List (List Bool) := [bitsOf 8 64, bitsOf 8 0, bitsOf 8 128]
+
+def check8 : Bool := (subcubes 8).all (fun p => (A8.any (fun a => !(termSat p a == satOfBits a))))
+
+/-- The certified s=2 wall: the covering pair `*1******` / `1*******` is correct on all of A8
+(so A8 is NOT an antichecker vs 2-term DNFs - certified positively). -/
+def s2wall : Bool :=
+  (A8.all (fun a => dnfVal
+    [[Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+     [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]] a
+    == satOfBits a))
+
+/-! ### The n=10 receipts -/
+
+/-- The 13-term DNF from the record's Quine-McCluskey run at n=10. -/
+def dnf10 (n : Nat) : Bool :=
+  let s := bitsOf 10 n
+  termSat [Lit.zero, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any] s ||
+  termSat [Lit.one, Lit.zero, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any] s ||
+  termSat [Lit.one, Lit.zero, Lit.any, Lit.zero, Lit.zero, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any] s ||
+  termSat [Lit.any, Lit.one, Lit.any, Lit.zero, Lit.one, Lit.any, Lit.zero, Lit.one, Lit.any, Lit.any] s ||
+  termSat [Lit.one, Lit.any, Lit.one, Lit.zero, Lit.one, Lit.zero, Lit.zero, Lit.any, Lit.any, Lit.any] s ||
+  termSat [Lit.one, Lit.any, Lit.one, Lit.one, Lit.zero, Lit.zero, Lit.zero, Lit.zero, Lit.any, Lit.any] s ||
+  termSat [Lit.any, Lit.one, Lit.one, Lit.zero, Lit.zero, Lit.zero, Lit.one, Lit.any, Lit.any, Lit.any] s ||
+  termSat [Lit.any, Lit.one, Lit.one, Lit.zero, Lit.any, Lit.one, Lit.zero, Lit.zero, Lit.any, Lit.any] s ||
+  termSat [Lit.one, Lit.zero, Lit.any, Lit.any, Lit.one, Lit.zero, Lit.zero, Lit.zero, Lit.any, Lit.any] s ||
+  termSat [Lit.any, Lit.one, Lit.any, Lit.zero, Lit.one, Lit.any, Lit.one, Lit.zero, Lit.zero, Lit.zero] s ||
+  termSat [Lit.one, Lit.zero, Lit.any, Lit.one, Lit.any, Lit.zero, Lit.one, Lit.any, Lit.zero, Lit.zero] s ||
+  termSat [Lit.any, Lit.one, Lit.one, Lit.any, Lit.zero, Lit.zero, Lit.one, Lit.any, Lit.zero, Lit.zero] s ||
+  termSat [Lit.any, Lit.one, Lit.any, Lit.one, Lit.zero, Lit.zero, Lit.zero, Lit.zero, Lit.one, Lit.any] s
+
+def check10 : Bool := (List.range 1024).all (fun n => dnf10 n == satOfBits (bitsOf 10 n))
+
+def A10 : List (List Bool) := [bitsOf 10 256, bitsOf 10 0, bitsOf 10 512]
+
+def litOf : Nat → Lit := fun j =>
+  match j % 3 with
+  | 0 => Lit.zero
+  | 1 => Lit.one
+  | _ => Lit.any
+
+/-- Subcube pattern j over w bits: the base-3 digits of j (LSB first). -/
+def patOf : Nat → Nat → List Lit
+  | 0, _ => []
+  | w + 1, j => litOf (j % 3) :: patOf w (j / 3)
+
+def patCheck10 (j : Nat) : Bool :=
+  let p := patOf 10 j
+  (A10.any (fun a => !(termSat p a == satOfBits a)))
+
+/-- Balanced check of 2^fuel consecutive patterns (depth = fuel, not the count). -/
+def allPat : Nat → Nat → Bool
+  | 0, lo => patCheck10 lo
+  | fuel + 1, lo => allPat fuel lo && allPat fuel (lo + 2 ^ fuel)
+
+/-! ### The n=12 objects (chunked certification) -/
+
+def A12 : List (List Bool) := [bitsOf 12 1024, bitsOf 12 0, bitsOf 12 2048]
+
+def patCheck12 (j : Nat) : Bool :=
+  let p := patOf 12 j
+  (A12.any (fun a => !(termSat p a == satOfBits a)))
+
+def allPat12 : Nat → Nat → Bool
+  | 0, lo => patCheck12 lo
+  | fuel + 1, lo => allPat12 fuel lo && allPat12 fuel (lo + 2 ^ fuel)
+
+/-! ### The canonical 3-point antichecker (every n >= 4) -/
+
+/-- The canonical 3-point antichecker for strings of length k+4: `a` = '0100' ++ rest,
+FALSE = '0000' ++ rest, NOT-FALSE = '1000' ++ rest (rest = k zeros). No arithmetic in the
+definitions - the points carry four concrete heads so every parser arm fires definitionally. -/
+def A3set (k : Nat) : List (List Bool) :=
+  [false :: true :: false :: false :: List.replicate k false,
+   false :: false :: false :: false :: List.replicate k false,
+   true :: false :: false :: false :: List.replicate k false]
+
+/-! ### The receipt statements (what Solution.lean proves) -/
+
+/-- COLLAPSE at n=7: SAT_7 has a 3-term DNF. -/
+def Receipt7 : Prop := check7 = true
+
+/-- WITNESS at n=8: 3 points kill every 1-term DNF. -/
+def Receipt8 : Prop := check8 = true
+
+/-- The s=2 wall at n=8: the covering pair is correct on A8. -/
+def ReceiptS2Wall : Prop := s2wall = true
+
+/-- COLLAPSE at n=10: SAT_10 has a 13-term DNF. -/
+def Receipt10 : Prop := check10 = true
+
+/-- WITNESS at n=10: 3 points kill every 1-term DNF (balanced check, 2^16 patterns). -/
+def Receipt10w : Prop := allPat 16 0 = true
+
+/-- THE GENERAL RECEIPT: for every k, every 1-term DNF pattern of length k+4 errs on one of
+the three canonical points. PROVEN by case analysis; no enumeration. -/
+def ReceiptGeneral : Prop :=
+  ∀ (k : Nat) (p : List Lit), p.length = k + 4 →
+    ∃ a ∈ A3set k, !(termSat p a == satOfBits a) = true
+
+/-! ### The rung-two claim (OPEN in this artifact - proof in progress) -/
+
+/-- The 5-point antichecker set (record run 186's extraction at n=8, s=2):
+a='01000000' ON, FALSE OFF, NOT-FALSE ON, OFF2='10100000' OFF, a2='10100100' ON. -/
+def A5 : List (List Bool) :=
+  [false :: true :: List.replicate 6 false,
+   List.replicate 8 false,
+   true :: List.replicate 7 false,
+   true :: false :: true :: List.replicate 5 false,
+   true :: false :: true :: false :: false :: true :: List.replicate 2 false]
+
+/-- A 2-term DNF (two subcubes) correct on all of A5. -/
+def Correct2 (p1 p2 : List Lit) : Prop := ∀ a ∈ A5, dnfVal [p1, p2] a == satOfBits a
+
+/-- RUNG TWO: no 2-term DNF is correct on A5 - via the DUAL certificate: the uniform measure
+on the 3 ON points (M=1: every admissible subcube covers at most one ON point; total mass 3 > 2;
+a 2-cover would give mass at most 2 - contradiction). CLAIMED, proof in progress (Rung2.lean). -/
+def ReceiptRung2 : Prop := ∀ p1 p2 : List Lit, p1.length = 8 → p2.length = 8 → ¬ Correct2 p1 p2
+
+/-! ### The rung-three claim (Python-ground certified; the Lean proof is the next rung) -/
+
+/-- The rung-three antichecker set (the record's run-189 extraction at n=8, s=3): A6 = A5 plus
+a3 = '10101000' (the fourth ON point; the SAME two OFF points as rung two). -/
+def A6 : List (List Bool) :=
+  [false :: true :: List.replicate 6 false,
+   List.replicate 8 false,
+   true :: List.replicate 7 false,
+   true :: false :: true :: List.replicate 5 false,
+   true :: false :: true :: false :: false :: true :: List.replicate 2 false,
+   true :: false :: true :: false :: true :: List.replicate 3 false]
+
+/-- A 3-term DNF (three subcubes) correct on all of A6. -/
+def Correct3 (p1 p2 p3 : List Lit) : Prop := ∀ a ∈ A6, dnfVal [p1, p2, p3] a == satOfBits a
+
+/-- RUNG THREE: no 3-term DNF is correct on A6 - via the DUAL certificate: the uniform measure
+on the 4 ON points (M=1: every subcube avoiding the two OFF points covers at most one ON point;
+total mass 4 > 3; a 3-cover would give mass at most 3). Python-ground-certified by the complete
+6,561-cube scan; the Lean proof is the rung-two machinery (geo_gen) plus a 12-leaf pigeonhole. -/
+def ReceiptRung3 : Prop :=
+  ∀ p1 p2 p3 : List Lit, p1.length = 8 → p2.length = 8 → p3.length = 8 → ¬ Correct3 p1 p2 p3

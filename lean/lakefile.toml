@@ -1,0 +1,6 @@
+name = "LeanReceipts"
+version = "0.1.0"
+defaultTargets = ["LeanReceipts"]
+
+[[lean_lib]]
+name = "LeanReceipts"

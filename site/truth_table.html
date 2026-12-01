@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Truth Table - PvNP Lean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pvnp.css">
+</head>
+<body>
+<nav class="pvnp-topnav">
+  <a class="brand" href="index.html">PvNP Lean</a>
+  <span class="crumb-sep">/</span>
+  <a class="navlink" href="index.html">Hub</a>
+  <a class="navlink" href="literature_graph.html">Literature Graph</a>
+  <a class="navlink" href="p_np_venn.html">Venn</a>
+  <a class="navlink" href="proto_instrument.html">Proto Instrument</a>
+  <a class="navlink" href="record.html">Record</a>
+  <a class="navlink" href="census.html">Census</a>
+  <a class="navlink" href="receipts.html">Receipts</a>
+  <a class="navlink active" href="truth_table.html">Truth Table</a>
+  <a class="navlink" href="reversers.html">Reversers</a>
+  <span class="spacer"></span>
+  <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
+</nav>
+<main class="pvnp-doc">
+
+<h1>The Contact Object Truth Table</h1>
+<p>The record's contact object (the small SAT_n encoding with DNF proxy circuits) reduces the
+question to a per-k trichotomy. For each problem size k exactly one of three worlds holds, and
+the two terminal worlds are the two receipts. This page holds the measured table; the argument
+lives in the <a href="record.html">derivation record</a>.</p>
+<ul>
+<li><strong>WITNESS</strong>: an antichecker set exists at this size and is printable. The rung
+receipts live here (n = 8, 10, 12).</li>
+<li><strong>GAP</strong>: the set exists but no efficient procedure prints it. This is the
+standing cell of the main question.</li>
+<li><strong>COLLAPSE</strong>: a small DNF/circuit classifies every input correctly, so no
+antichecker exists at this size. n = 7 is the certified example.</li>
+</ul>
+<p>The fixed-n ladder terminates: past the minimum DNF size for SAT_n every point set is
+correctly classified, so each fixed n ends in COLLAPSE. The ladder is a measurement window,
+not an ascent.</p>
+<h2>The measured table</h2>
+<pre style="white-space:pre-wrap">TRUTH TABLE OF THE CONTACT OBJECT - what the antichecker generator's outputs would be,
+per fixed size parameter k, and the necessary path each branch implies.
+Derived from runs 171-175 findings; governing figure lines cited inline.
+==============================================================================
+
+PER-k TRICHOTOMY (derived from Lipton-Young via min-max + the printability gap):
+  the SET A_n (refuting all n^k-circuits on SAT_n) exists  IFF  SAT_n not in SIZE(n^k)
+    (if a circuit computes SAT_n, no set can refute it; if none does, min-max hands the set)
+  so each fixed k is in exactly ONE of three states:
+
+  state      SET exists   PRINTABLE (p-time f outputs it)   certified effect
+  ---------  ----------   ------------------------------   ----------------------------------
+  WITNESS    yes          yes                              SAT_n not in SIZE(n^k) - PER-k receipt
+  GAP        yes          no                               the ell-gap: existence without printability
+  COLLAPSE   no           n/a                              SAT_n in SIZE(n^k) - a circuit exists
+
+THE FORK (why the generator is the master seal in witness form):
+  run f(1^n) to completion at target k. It can only terminate in WITNESS or COLLAPSE;
+  GAP is the state where f cannot terminate (nothing to print, nothing to circuit).
+  - f outputs refutations for every C  =>  WITNESS  =>  NP not subset P/poly  =>  P != NP
+  - f admits a circuit C computing SAT_n  =>  COLLAPSE  =>  P = NP
+  - f loops with no output at every k  =>  GAP at every k  =>  no receipt either way,
+    the figure's 'infinite effort inside a finite reach' (Fig 13 :118)
+  The construction IS the proof (run 173); the truth table makes that literal:
+  WITNESS and COLLAPSE are the two leaves; GAP is the only third state, and it is
+  exactly where we stand at every k (Fig 13 :134 'unreachable is a verdict, not a silence').
+
+OUTPUT TYPES x WHAT THEY WOULD CERTIFY (all six rungs of the print chain):
+
+  O1  explicit obstruction (A_n with labels) at POLY size  &lt;=>  the separation itself
+      (Chen-Jin-Williams: below n^2 unconditional; the n^2 cliff = O1-at-poly-size)
+      config lever: A7=True; narrows to 12 of 76 worlds, all P != NP  [the certified lever]
+  O2  witnessing function w^k_n(f) + EF carries p-size proofs
+      => O1 modulo TWO premises (EF not p-bounded AND S1_2 provability); exponent slack
+      [run 172: flag downgraded to filter]
+  O3  per-circuit refuter given &lt;C> (GST/CJSW)
+      => certifies THIS C fails, conditional on its known failure; never closure-wide
+  O4  explicit hard function in E (subexp circuits)
+      => O2 via OWF + construction (Mueller-Pich conditional); the IMPORT, debited (Fig 6 :25)
+  O5  PRG from hard function (NW design)
+      => P = BPP conditional on O4; the derandomization rung
+  O6  a circuit computing SAT_n at size n^c
+      => P = NP; kills O1-O3's premises (no antichecker can exist); 16 of 76 worlds
+
+NECESSARY-PATH CHAIN (each implication's missing premise is a certified open premise):
+  P != NP receipt  &lt;=>  O1 at poly size for some fixed k, infinitely often
+  O1 poly          &lt;=   O2 + [EF not p-bounded] + [S1_2 provability]     (A6 + provability)
+  O2 exists        &lt;=   O4 + [OWF exist]                                  (A8 + construction)
+  O4 exists        &lt;=   [E hard for subexponential circuits]              (open premise)
+  every chain to the receipt passes through PRINT (O1); every premise is one of the four
+  uncut ones; no composition of the six generates any of them (run 175: no second lever).
+
+WORLD-CHECK (mechanical, over the corrected 76-world configuration space):
+  extend the model with per-k trichotomy; the three global regimes:
+    all-k COLLAPSE (eventually)  &lt;=>  P = NP     (16 worlds)
+    all-k WITNESS                =>  P != NP     (subset of the 60)
+    all-k GAP                    =>  P != NP, no receipt - unprintable existence
+  mixed regimes are per-k consistent and do not decide the seal (only the limit does).
+
+  WITNESS worlds (A7=True): 12 - all P != NP: True
+  COLLAPSE worlds (P=NP):   16
+  GAP worlds (no lever fired, P != NP, no antichecker printability): 24
+  sum check: 52 of 76 (remaining 24 worlds: P != NP with A7 undecided - the premise chain uncut, state open)
+
+FIG 13 LINES THAT SPECIFY THIS TABLE (canonical, commit 7e260fa):
+  :134  'Unreachable is a verdict here, not a silence'          - GAP is a state, not a failure
+  :135  'It cannot say which primitive is missing, because
+         naming it would mean already holding it'               - naming = PRINT = the proof
+  :136-137 'It can characterise what is missing in effect terms,
+         which is the description that travels'                 - this table is that characterisation
+  :138-139 'narrowing gets you close while the ground decides'  - the lever certification; verdict = world receipt
+  :144  'genuine indeterminacy is the open case, unresolved'    - the figure's OWN designated open case
+
+No P=NP or P!=NP claim. No ground-certified receipt. The table enumerates the
+shape of a resolution; it does not decide which row is true.
+</pre>
+</main>
+<footer class="pvnp-statusbar"><span class="dot"></span><span>PvNP Lean - the receipt layer of the tether record - no P vs NP claim without a ground-certified receipt</span></footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+depth 2: +      108 new   cumulative reach =       126   (growth x6.000)   collisions 0
+depth 3: +      648 new   cumulative reach =       774   (growth x6.000)   collisions 0
+depth 4: +    3,888 new   cumulative reach =     4,662   (growth x6.000)   collisions 0
+depth 5: +   23,328 new   cumulative reach =    27,990   (growth x6.000)   collisions 0
+depth 6: +  139,968 new   cumulative reach =   167,958   (growth x6.000)   collisions 0
+depth 7: +  839,808 new   cumulative reach = 1,007,766   (growth x6.000)   collisions 0
+depth 8: +5,038,848 new   cumulative reach = 6,046,614   (growth x6.000)   collisions 0
+
+frontier kind at max depth: ['state'] (alternates by parity; both are among the six)
+kinds present across ALL depths: state/struct terms over the six atoms - no new kind ever generated
+canonical form is a bijection string<->tree: unique root decomposition => zero collisions through depth 8
+verdict: the array does not close (:109) - reach grows x6 exactly; kinds stay six (:113-117)
+  recorded depth-5 count 23,328 CONFIRMED under canonical enumeration (earlier x5.6 was a serialization bug)
+
+corrected consistent configurations: 76 of 256  (recorded 68 was computed under the spurious a2=>a4 constraint)
+  worlds with P=NP: 16   with P!=NP: 60
+
+--- single-variable sweep ---
+  A1 NP in P/poly          = True  ->  40 completions
+  A1 NP in P/poly          = False ->  36 completions  forced: A2 P=NP=False  << LEVER (forces P!=NP everywhere)
+  A2 P=NP                  = True  ->  16 completions  forced: A2 P=NP=True, A3 NP=coNP=True
+  A2 P=NP                  = False ->  60 completions  forced: A2 P=NP=False  << LEVER (forces P!=NP everywhere)
+  A3 NP=coNP               = True  ->  56 completions  forced: A3 NP=coNP=True
+  A3 NP=coNP               = False ->  20 completions  forced: A2 P=NP=False, A3 NP=coNP=False, A4 NP=PSPACE=False  << LEVER (forces P!=NP everywhere)
+  A4 NP=PSPACE             = True  ->  28 completions  forced: A3 NP=coNP=True, A4 NP=PSPACE=True
+  A4 NP=PSPACE             = False ->  48 completions  forced: A4 NP=PSPACE=False
+  A5 BPP=P                 = True  ->  38 completions  forced: A5 BPP=P=True
+  A5 BPP=P                 = False ->  38 completions  forced: A5 BPP=P=False
+  A6 EF not p-bounded      = True  ->  44 completions
+  A6 EF not p-bounded      = False ->  32 completions
+  A7 feasible anticheckers = True  ->  12 completions  forced: A2 P=NP=False  << LEVER (forces P!=NP everywhere)
+  A7 feasible anticheckers = False ->  64 completions
+  A8 OWF exist             = True  ->  38 completions
+  A8 OWF exist             = False ->  38 completions
+
+--- pair sweep (strict: neither value alone is a lever) ---
+  NONE - no pair forces P!=NP unless one member does alone
+
+--- triple sweep (strict: no single value in the triple is a lever) ---
+  NONE - no triple forces P!=NP beyond its singles/pairs
+
+--- verdict ---
+  LEVER A7 feasible anticheckers = True: 12 consistent worlds, every one has P!=NP
+  LEVER A3 NP=coNP = False: 20 consistent worlds, every one has P!=NP
+  LEVER A1 NP in P/poly = False: 36 consistent worlds, every one has P!=NP
+  LEVER A2 P=NP = False: 60 consistent worlds, every one has P!=NP
+  classification:
+    A2=False is the question itself (trivial);
+    A1=False IS the separation in its native form (NP not in P/poly);
+    A3=False (NP!=coNP) is the known high-value contact - an open seal, and it also forces NP!=PSPACE;
+    A7=True (feasible provable anticheckers) is the ONLY lever whose premise has a known
+      conditional constructible route (the A6-chain: EF not p-bounded + S1_2 provability).
+  A4, A5, A6, A8 force nothing about the master seal alone or in any combination - A5/A8 are
+  disconnected variables (no rule touches them), A6 feeds only A7, A4 only feeds A3.
+  NO SECOND LEVER EXISTS: the one-lever narrowing is certified in the corrected model.
+  No P=NP or P!=NP claim - this is configuration-space bookkeeping, not a receipt.

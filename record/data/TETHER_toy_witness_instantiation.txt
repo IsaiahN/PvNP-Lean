@@ -1,0 +1,35 @@
+TOY INSTANTIATION OF THE TRICHOTOMY v2 - SAT_n over dense padded formula encodings, DNF proxy
+encoding: FALSE='00', a='010', b='011', NOT='10'E, AND='110'EE, OR='111'EE; failed decodes = 0
+honest scope: DNF is NOT general circuits; n<=12; toy results make no asymptotic claim
+==============================================================================
+n=7: 86 strings decode to a formula of 2^7=128; SAT_n true on 50, false on 78
+  minimal-ish DNF (greedy upper bound): 3 terms (~24 gate-size units)
+    vs 1-term DNFs: WITNESS instantiated - antichecker of 16 points (budget poly(n^k)=343 allowed); printer cost exhaustive ~2^7 candidate sets - the printability gap, measured
+    vs 2-term DNFs: WITNESS instantiated - antichecker of 16 points (budget poly(n^k)=343 allowed); printer cost exhaustive ~2^7 candidate sets - the printability gap, measured
+    vs 3-term DNFs: COLLAPSE for this class (a 3-term DNF computes SAT_n; no antichecker)
+
+n=8: 181 strings decode to a formula of 2^8=256; SAT_n true on 105, false on 151
+  minimal-ish DNF (greedy upper bound): 6 terms (~54 gate-size units)
+    vs 1-term DNFs: WITNESS instantiated - antichecker of 16 points (budget poly(n^k)=512 allowed); printer cost exhaustive ~2^8 candidate sets - the printability gap, measured
+    vs 2-term DNFs: WITNESS instantiated - antichecker of 16 points (budget poly(n^k)=512 allowed); printer cost exhaustive ~2^8 candidate sets - the printability gap, measured
+    vs 3-term DNFs: WITNESS instantiated - antichecker of 21 points (budget poly(n^k)=512 allowed); printer cost exhaustive ~2^8 candidate sets - the printability gap, measured
+
+n=10: 781 strings decode to a formula of 2^10=1024; SAT_n true on 468, false on 556
+  minimal-ish DNF (greedy upper bound): 14 terms (~154 gate-size units)
+    vs 1-term DNFs: WITNESS instantiated - antichecker of 16 points (budget poly(n^k)=1000 allowed); printer cost exhaustive ~2^10 candidate sets - the printability gap, measured
+    vs 2-term DNFs: WITNESS instantiated - antichecker of 16 points (budget poly(n^k)=1000 allowed); printer cost exhaustive ~2^10 candidate sets - the printability gap, measured
+    vs 3-term DNFs: WITNESS instantiated - antichecker of 24 points (budget poly(n^k)=1000 allowed); printer cost exhaustive ~2^10 candidate sets - the printability gap, measured
+
+n=12: 3257 strings decode to a formula of 2^12=4096; SAT_n true on 1957, false on 2139
+  minimal-ish DNF (greedy upper bound): 31 terms (~403 gate-size units)
+    vs 1-term DNFs: WITNESS instantiated - antichecker of 16 points (budget poly(n^k)=1728 allowed); printer cost exhaustive ~2^12 candidate sets - the printability gap, measured
+    vs 2-term DNFs: WITNESS instantiated - antichecker of 16 points (budget poly(n^k)=1728 allowed); printer cost exhaustive ~2^12 candidate sets - the printability gap, measured
+    vs 3-term DNFs: WITNESS instantiated - antichecker of 16 points (budget poly(n^k)=1728 allowed); printer cost exhaustive ~2^12 candidate sets - the printability gap, measured
+
+READ-OFF (toy scale): each tested size sits on a leaf of the trichotomy for the DNF class -
+  COLLAPSE where a small DNF computes SAT_n, WITNESS where the antichecker was printed.
+  The GAP state never occurs at toy n because 2^n brute force is affordable: the gap is MEASURED
+  as the printer's exponential cost against the poly budget - at scale that measured cost IS the
+  ell-gap. General circuits stay open even at toy n (exhaustive circuit minimization infeasible
+  beyond ~4 input bits - the wall is visible already inside the toy).
+No P=NP or P!=NP claim. No ground-certified receipt. No asymptotic statement.

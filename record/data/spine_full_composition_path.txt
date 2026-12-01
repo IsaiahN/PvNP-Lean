@@ -1,0 +1,94 @@
+FULL COMPOSITION PATH — which chain generates the spine, and what it proves/disproves
+==============================================================================
+
+THE GENERATING CHAIN (one path, run twice — once per state):
+  state (time | space)
+    -> spectrum  (ordering of bounds: log < poly < exp)   [gives the CONTAINMENT ORDER]
+    -> gradient (deterministic) | network (nondeterministic)  [gives the RUNG]
+    -> bound value                                              [gives the RUNG's position]
+  a SEAL = gradient- and network-compositions over the SAME state at the SAME bound coincide.
+  time's history is written into space (DTIME(t) subset DSPACE(t)) -> time rungs sit inside space rungs.
+
+RUNGS GENERATED:
+  P          [rung      ] time(state) -> gradient(structure) -> gradient(det) -> bound=poly
+  NP         [rung      ] time(state) -> network(structure) -> network(nondet) -> bound=poly
+  L          [rung      ] space(state) -> gradient(structure) -> gradient(det) -> bound=log
+  NL         [rung      ] space(state) -> network(structure) -> network(nondet) -> bound=log
+  PSPACE     [rung      ] space(state) -> gradient(structure) -> gradient(det) -> bound=poly
+  NPSPACE    [rung      ] space(state) -> network(structure) -> network(nondet) -> bound=poly
+  EXP        [rung      ] time(state) -> gradient(structure) -> gradient(det) -> bound=exp
+  NEXP       [rung      ] time(state) -> network(structure) -> network(nondet) -> bound=exp
+  EXPSPACE   [rung      ] space(state) -> gradient(structure) -> gradient(det) -> bound=exp
+  coNP       [rung      ] time(state) -> network(structure) -> network(nondet) -> bound=poly + complement
+  PH         [tower     ] alternating time chain over NP/coNP
+  EH         [tower     ] alternating exp-time chain over NEXP
+  BPP        [rung      ] time(state) -> network(structure) -> network(nondet) -> bound=poly + randomness
+  P/poly     [nonuniform] poly-size circuits, no time bound
+  SAT        [problem   ] NP-complete witness problem
+  FACTORING  [problem   ] NP cap coNP by unique factorisation
+
+SEALS:
+  PSPACE = NPSPACE         [space @ poly] proved       Savitch 1970: NSPACE(s) subset DSPACE(s^2); poly absorbs square
+  EXPSPACE = NEXPSPACE     [space @ exp ] proved       same fold; exp absorbs square
+  L = NL ?                 [space @ log ] SUSPECTED    no theorem; log does NOT absorb its square (log^2 != log)
+  P = NP ?                 [time  @ poly] OPEN         no seal theorem exists on the time axis
+  EXP = NEXP ?             [time  @ exp ] OPEN         same
+  NL = coNL                [space @ log ] proved-seal  Immerman-Szelepcsenyi: complement seal on the space axis
+  NP = coNP ?              [time  @ poly] OPEN         complement seal unproven on the time axis
+
+LEDGER TEST — every row, classified by the composition algebra:
+------------------------------------------------------------------------------
+  P subseteq NP                                              REPRODUCED (inclusion)
+  P subseteq coNP                                            REPRODUCED (inclusion)
+  P = NP iff P = coNP                                        REPRODUCED (inclusion)
+  P subseteq P/poly                                          REPRODUCED (inclusion)
+  PSPACE = NPSPACE                                           REPRODUCED (seal)
+  EXPSPACE = NEXPSPACE                                       REPRODUCED (seal)
+  NL = coNL                                                  REPRODUCED (seal)
+  BPP subseteq Sigma2 cap Pi2                                REPRODUCED (inclusion)
+  BPP subseteq P/poly                                        REPRODUCED (inclusion)
+  PH subseteq PSPACE                                         REPRODUCED (inclusion)
+  P strict EXP; NP strict NEXP                               REPRODUCED (strict)
+  L strict PSPACE; NL strict PSPACE                          REPRODUCED (strict)
+  PSPACE strict EXPSPACE                                     REPRODUCED (strict)
+  Sigma2 cap Pi2 not subset SIZE(n^k) for all k              REPRODUCED (inclusion)
+  FACTORING in NP cap coNP                                   REPRODUCED (inclusion)
+  NP subseteq P/poly implies PH = Sigma2                     CONDITIONAL — filter
+  P = NP implies EXP = NEXP                                  CONDITIONAL — filter
+  NP cap coNP language NP-complete implies NP = coNP         CONDITIONAL — filter
+  Ladner: P != NP implies NP-intermediate exist              CONDITIONAL — filter
+  NP not subset SIZE(n^ell) for every ell (ell-gap)          CONDITIONAL — filter
+  P = NP ?                                                   OPEN — no receipt
+  NP = coNP ?                                                OPEN — no receipt
+  NP = PSPACE ?                                              OPEN — no receipt
+  BPP = P ?                                                  OPEN — no receipt
+  P subseteq NP strict ?                                     OPEN — no receipt
+  P = PSPACE ?                                               OPEN — no receipt
+------------------------------------------------------------------------------
+  counts: {'REPRODUCED': 15, 'CONDITIONAL': 5, 'OPEN': 6}
+
+RE-AUDIT (run 175, 30 Nov 2026) — the 5 CONDITIONAL rows re-checked against runs 171-174:
+  - NP subset P/poly => PH = Sigma2          : CONFIRMED conditional (Karp-Lipton/Yap shape; untouched by 171-174)
+  - P = NP implies EXP = NEXP                : CONFIRMED conditional (padding shape; untouched)
+  - NP cap coNP lang NP-complete => NP=coNP  : CONFIRMED conditional (Sipser shape; untouched)
+  - Ladner: P != NP => NP-intermediate exist : CONFIRMED conditional (untouched)
+  - NP not subset SIZE(n^ell) for every ell  : CONFIRMED conditional — ROLE UPGRADED: run 175's sensitivity
+        sweep (corrected 76-world model) certifies this is the ONLY configuration lever whose certification
+        forces P!=NP in all consistent worlds while having a known conditional constructible route (A6-chain).
+        The other forcing levers are A1=False (the separation's native form) and A3=False (NP!=coNP, itself an
+        open seal). No pair or triple of variables forms a lever beyond the singles.
+  - CONFIG-SPACE CORRECTION: the recorded 68/256 was computed under a spurious constraint (P=NP => NP=PSPACE)
+    that its own comment disavowed; corrected model (the constraint dropped, as the comment intended) gives
+    76/256 consistent configurations. A7=True narrows to 12 worlds, all P!=NP; 16 of 76 worlds have P=NP.
+    Two classifier bugs now found and fixed across the artefact set (the earlier two in this file, this one
+    in brute_force_all_open.py).
+  - counts unchanged: {'REPRODUCED': 15, 'CONDITIONAL': 5, 'OPEN': 6}
+
+CONCLUSION:
+  The composition chain REPRODUCES the spine's SHAPE: every rung, every containment,
+  every strict separation, and the seal structure (which pairs coincide and which do not).
+  It does NOT settle any OPEN row: an open row is a seal question, and composition
+  arranges seals, it does not certify them (Fig 9 :60). The two open time-axis seals
+  (P=NP?, EXP=NEXP?) and the suspected log-space seal (L=NL?) remain exactly that.
+
+No P=NP or P!=NP claim. No ground-certified receipt.

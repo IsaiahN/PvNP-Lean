@@ -1,0 +1,77 @@
+RECURSIVE CUT OF THE HELD SHAPE - depth 3, every leaf classified
+==========================================================================
+
+LEVEL 0: the question (P vs NP) - cut by the truth table (run 176)
+  -> two leaves (WITNESS / COLLAPSE) + the third state (GAP) where we stand
+
+LEVEL 1a: the WITNESS leaf - shape = O1 printer (poly-time, A_n + labels, S1_2-formalizable)
+  cut into the print chain's four premises (run 176), each cut again:
+
+  P1 EF not p-bounded  [OPEN premise]
+    cut: what would prove it = an explicit tautology family with no p-size EF proof
+      -> leaf: NP != coNP IMPLIES EF not p-bounded   [OPEN - but the CHEAPEST edge: it is
+         downstream of the complement seal, the one open row with a proved seal one notch away]
+      -> leaf: Krajicek generator route (NW hardness)   [PRICED - a circuit lower bound in a coat]
+      -> leaf: EF lower bounds unprovable in PV1 (Krajicek-Pudlak 1989)   [PRICED - the instrument
+         that would prove the premise cannot itself be built in the frame it serves]
+  P2 S1_2-provable antichecker generator  [OPEN premise]
+    cut: provability = p-size EF proof of w^k_n(f) for the generator's correctness
+      -> leaf: presupposes holding O1 (the receipt itself)   [PRICED - circular, the same wall]
+      -> leaf: an APC1-feasible MinMax (the known conditional) lands in EF+dWPHP(PV), one notch
+         too strong   [PRICED]
+  P3 E hard for subexponential circuits  [OPEN premise]
+    cut: explicit f in E with complexity 2^{n^eps}
+      -> leaf: explicit frontier 4n-O(log n) (B2)   [PRICED - the explicitness chasm]
+      -> leaf: natural property route   [PRICED - constructivity is the failing leg at crypto
+         thresholds, Razborov-Rudich]
+      -> leaf: algorithmic method   [PRICED - tops out at ENP/NQP, Tell's ceiling]
+  P4 OWF exist  [OPEN premise]
+    cut: one specific f in FP no p-time inverter inverts on average
+      -> leaf: average-case lower bound for inversion = worst-case too = superset of P!=NP
+         [PRICED - superset premise]
+      -> leaf: candidates factoring/dlog/SHA/LWE   [PRICED - no one-wayness proof exists; two
+         quantum-broken; not black-box recoverable from P!=NP]
+
+LEVEL 1b: the COLLAPSE leaf - shape = a poly-time SAT algorithm
+  cut: every known algorithmic improvement yields LOWER bounds, not algorithms; no upper-bound
+  machinery is known on any route
+      -> leaf: the algorithmic method runs one direction only (fast SAT => lower bounds)   [PRICED]
+      -> leaf: toy DNF-SAT (n<=12)   [HELD - we computed it; the COLLAPSE receipt exists at toy scale]
+
+LEVEL 1c: the GAP state - cut: what holds it?
+      -> leaf: inductive counting census = the space it counts (calibration identity)   [PRICED
+         at log; the complement route to L!=NL closed]
+      -> leaf: witness = separation at polynomial size (sharp threshold)   [PRICED - certified]
+
+HELD ATOMS (the complete inventory of what we hold):
+  - toy anticheckers: real printed witnesses, n<=12, DNF proxy   [ground: brute force]
+  - toy DNF circuits for SAT_n, n<=12 (the COLLAPSE receipt at toy scale)   [ground: brute force]
+  - composition closure to depth 8: 6,046,614, kinds six, zero collisions   [ground: brute force]
+  - the corrected configuration model: 68/256, no second lever   [ground: brute force]
+  - the truth table: two leaves, no third object   [ground: min-max + printability]
+  - the maps (ledger 27 rows, walls certified)   [ground: the record]
+
+RECEIPTS FORMED (assembled from held atoms):
+  - per-n per-class: SAT_7 has a 3-term DNF (COLLAPSE leaf, toy); anticheckers of 16-24 points
+    at n=8/10/12 vs 1/2/3-term DNFs (WITNESS leaf, toy)   [ground: brute force]
+  - structural: no second lever; kinds stay six; array does not close; witness = separation
+    at polynomial size   [ground: brute force + certified theorems]
+
+THE CUT'S FINDING - the cheapest edge:
+  Every path bottoms at the same four frontier-priced premises (no discounted premises - now
+  confirmed at cut depth 3). But the cut exposes an ORDER: the cheapest entry into the print chain
+  runs through NP != coNP (P1's first leaf), because NP != coNP implies EF not p-bounded - and
+  NP = coNP is the ONLY open row with a proved seal one notch away (the complement seal at poly and
+  exp; the missing step is QUANTITATIVE: does inductive counting compress to time?). So the recursion's
+  next cut is forced: cut the complement seal on the time axis - what would closure-under-complement
+  for NP cost, what does the space-axis proof spend, and is the time-axis barrier structural or
+  quantitative? That cut was partially made in run 174 (census = the space it counts) - the residual
+  registered: the census lives on the work tape; time has no work tape. Cut it again anyway: the
+  recursion says cut until the receipt forms or the wall is named at the finest scale instruments
+  reach.
+
+  Receipt status: forming at toy scale (held); pending at full scale (four parts, each priced).
+  The recursion continues: cut the complement-seal edge next (run 180 candidate), then re-check
+  the residual against the ground.
+
+No P=NP or P!=NP claim. No ground-certified receipt for the Boolean question.

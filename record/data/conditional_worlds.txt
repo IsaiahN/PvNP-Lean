@@ -1,0 +1,46 @@
+BRUTE-FORCE OF THE CONDITIONAL CONFIGURATION SPACE
+======================================================================
+premises: A1:NP subseteq P/poly | A2:P=NP | A3:NP=coNP | A5:EF not p-bounded | A6:feasible anticheckers | A7:OWF exist
+
+WORLD GROUP: P = NP  (Algorithmica)  (4 configurations)
+   - NP in P/poly, NP=coNP, OWF exist
+   - NP in P/poly, NP=coNP, no OWF
+   - NP in P/poly, NP=coNP, OWF exist
+   - NP in P/poly, NP=coNP, no OWF
+
+WORLD GROUP: P != NP  (20 configurations)
+   - NP in P/poly, NP=coNP, OWF exist
+   - NP in P/poly, NP=coNP, no OWF
+   - NP in P/poly, NP=coNP, OWF exist
+   - NP in P/poly, NP=coNP, no OWF
+   - NP in P/poly, NP!=coNP, OWF exist
+   - NP in P/poly, NP!=coNP, no OWF
+   - NP in P/poly, NP!=coNP, OWF exist
+   - NP in P/poly, NP!=coNP, no OWF
+   - NP escapes P/poly, NP=coNP, ELL-GAP REALIZED (P!=NP witnessed), OWF exist
+   - NP escapes P/poly, NP=coNP, ELL-GAP REALIZED (P!=NP witnessed), no OWF
+   - NP escapes P/poly, NP=coNP, OWF exist
+   - NP escapes P/poly, NP=coNP, no OWF
+   - NP escapes P/poly, NP=coNP, OWF exist
+   - NP escapes P/poly, NP=coNP, no OWF
+   - NP escapes P/poly, NP!=coNP, ELL-GAP REALIZED (P!=NP witnessed), OWF exist
+   - NP escapes P/poly, NP!=coNP, ELL-GAP REALIZED (P!=NP witnessed), no OWF
+   - NP escapes P/poly, NP!=coNP, OWF exist
+   - NP escapes P/poly, NP!=coNP, no OWF
+   - NP escapes P/poly, NP!=coNP, OWF exist
+   - NP escapes P/poly, NP!=coNP, no OWF
+
+Impagliazzo's five worlds are exactly this enumeration, coarser:
+  Algorithmica (P=NP) | Heuristica (worst-hard, avg-easy) | Pessiland (avg-hard, no OWF)
+  Minicrypt (OWF, no public key) | Cryptomania (public key)
+
+WHY THE BRUTE FORCE CANNOT PICK ONE:
+  Baker-Gill-Solovay built oracles realizing both P=NP and P!=NP; every configuration above
+  is oracle-consistent. So the enumeration returns the SHAPE of the possibility space,
+  not a verdict (Fig 9 :60).
+
+THE ONE LEVER: A6 (feasible provable anticheckers for SAT). If A6 is certified, then
+  A1 and A2 are forced FALSE - the ell-gap's realization would PROVE P != NP. That is
+  the only configuration variable whose certification settles the master seal.
+
+No P=NP or P!=NP claim. No ground-certified receipt.

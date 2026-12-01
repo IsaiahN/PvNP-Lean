@@ -1,0 +1,19 @@
+THE COMPLEMENT AT TOY SCALE - the NO-label asymmetry made concrete (run 180, room 4 local half)
+==========================================================================
+n=8: SAT_n DNF terms = 6   UNSAT_n (complement) DNF terms = 10
+  cost of the complement at toy scale: a table flip - the complement witness is HELD
+  (a lookup), not a proof: both certificates fit because the table fits
+n=10: SAT_n DNF terms = 14   UNSAT_n (complement) DNF terms = 21
+  cost of the complement at toy scale: a table flip - the complement witness is HELD
+  (a lookup), not a proof: both certificates fit because the table fits
+n=12: SAT_n DNF terms = 32   UNSAT_n (complement) DNF terms = 44
+  cost of the complement at toy scale: a table flip - the complement witness is HELD
+  (a lookup), not a proof: both certificates fit because the table fits
+
+AT SCALE the table IS the problem: the complement witness becomes a PROOF (a refutation), and
+the proved wall at the resolution level (Haken: Tseitin refutations exponential) is the first
+certified price on the complement certificate. The YES label carries its witness (a satisfying
+assignment - polynomially checkable); the NO label carries nothing at scale unless short UNSAT
+certificates exist for the chosen points - the complement witness is INSIDE the antichecker object.
+An NP-VERIFIABLE antichecker presupposes short UNSAT certificates for its NO points - a partial
+p-bounded proof system. No P=NP or P!=NP claim; no asymptotic claim from toy n.

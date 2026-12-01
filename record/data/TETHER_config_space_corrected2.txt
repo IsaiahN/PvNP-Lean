@@ -1,0 +1,37 @@
+corrected-again configuration space: 68 of 256 consistent (run 175: 76; the a8=>not-a2
+  constraint removes 8 worlds where OWFs exist alongside P=NP - those were model bugs by omission)
+  worlds with P=NP: 8   with P!=NP: 60
+
+--- single-variable sweep (corrected-again model) ---
+  A1 NP in P/poly          = True  ->  32 completions
+  A1 NP in P/poly          = False ->  36 completions  forced: A2 P=NP=False  << LEVER (forces P!=NP everywhere)
+  A2 P=NP                  = True  ->   8 completions  forced: A2 P=NP=True, A3 NP=coNP=True
+  A2 P=NP                  = False ->  60 completions  forced: A2 P=NP=False  << LEVER (forces P!=NP everywhere)
+  A3 NP=coNP               = True  ->  48 completions  forced: A3 NP=coNP=True
+  A3 NP=coNP               = False ->  20 completions  forced: A2 P=NP=False, A3 NP=coNP=False, A4 NP=PSPACE=False  << LEVER (forces P!=NP everywhere)
+  A4 NP=PSPACE             = True  ->  24 completions  forced: A3 NP=coNP=True, A4 NP=PSPACE=True
+  A4 NP=PSPACE             = False ->  44 completions  forced: A4 NP=PSPACE=False
+  A5 BPP=P                 = True  ->  34 completions  forced: A5 BPP=P=True
+  A5 BPP=P                 = False ->  34 completions  forced: A5 BPP=P=False
+  A6 EF not p-bounded      = True  ->  40 completions
+  A6 EF not p-bounded      = False ->  28 completions
+  A7 feasible anticheckers = True  ->  12 completions  forced: A2 P=NP=False  << LEVER (forces P!=NP everywhere)
+  A7 feasible anticheckers = False ->  56 completions
+  A8 OWF exist             = True  ->  30 completions  forced: A2 P=NP=False  << LEVER (forces P!=NP everywhere)
+  A8 OWF exist             = False ->  38 completions
+
+--- pair/triple sweep (strict) ---
+  pair levers beyond singles: NONE
+  triple levers beyond singles/pairs: 0
+
+--- verdict ---
+  LEVER A7 feasible anticheckers = True: 12 worlds, all P!=NP
+  LEVER A3 NP=coNP = False: 20 worlds, all P!=NP
+  LEVER A8 OWF exist = True: 30 worlds, all P!=NP
+  LEVER A1 NP in P/poly = False: 36 worlds, all P!=NP
+  LEVER A2 P=NP = False: 60 worlds, all P!=NP
+  classification (unchanged in substance, corrected in counts):
+    A8=True is now ALSO a lever - but it is the SUPERSET premise: importing OWF existence imports
+    the conclusion (P!=NP) PLUS an unproven cryptographic atom; the debit eats the route (Fig 6 :25).
+    A7=True remains the sole lever with an ITEMIZED construction cost (the print chain).
+  No P=NP or P!=NP claim - configuration-space bookkeeping, not a receipt.

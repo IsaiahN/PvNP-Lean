@@ -1,0 +1,51 @@
+BRUTE-FORCE COMPOSITION CLOSURE — canonical Fig 13, commit 7e260fa
+========================================================================
+Origin (irreducible six): space, time, energy, spectrum, gradient, network
+States: ['space', 'time', 'energy']   Structures: ['spectrum', 'gradient', 'network']
+
+RULE: compose across kinds only; two states never bond directly;
+      a structure's term depends on which state it is bonded to (:74-76).
+
+Depth-1 pairings (3 states x 3 structures, both orders) = 18 cells
+   1. (space○spectrum)
+   2. (spectrum○space)
+   3. (space○gradient)
+   4. (gradient○space)
+   5. (space○network)
+   6. (network○space)
+   7. (time○spectrum)
+   8. (spectrum○time)
+   9. (time○gradient)
+  10. (gradient○time)
+  11. (time○network)
+  12. (network○time)
+  13. (energy○spectrum)
+  14. (spectrum○energy)
+  15. (energy○gradient)
+  16. (gradient○energy)
+  17. (energy○network)
+  18. (network○energy)
+
+DEPTH EXPANSION (each composition becomes an operand for the next, :107-109)
+  depth 2: + 108 new compositions   cumulative reach =   126
+  depth 3: + 648 new compositions   cumulative reach =   774
+  depth 4: +3888 new compositions   cumulative reach =  4662
+  depth 5: +23328 new compositions   cumulative reach = 27990
+
+After depth 5: 27990 distinct compositions (array does not close, :109).
+Members (KINDS) present: energy, gradient, network, space, spectrum, time
+New kinds generated: NONE — composition only rearranges the six (:115-117).
+
+STRATUM READ-OFF (why the next strata exist in the state they do):
+  - The closure alternates state/structure by construction (:86-87), so every
+    turn changes kind. This is the recursion; the remainder re-enters (:88-89).
+  - Because no new kind appears, the reach is finite (six) while arrangements
+    are unbounded (:113-118). Strata differ by WHICH structure is bonded to
+    WHICH state, not by new members (:76 — gradient over space != over time).
+  - A composition that settles becomes an atom for the next stratum (:109-110),
+    so each stratum re-derives at a new bound with the prior seal as head start.
+
+BOUNDARY: this enumerates the FIGURE's composition algebra over its six terms.
+It does NOT derive PSPACE=NPSPACE or any complexity fact — those are world
+results (Savitch), corroborated by the figure, not produced by it (Fig 9 :60).
+No P=NP or P!=NP claim. No ground-certified receipt.
