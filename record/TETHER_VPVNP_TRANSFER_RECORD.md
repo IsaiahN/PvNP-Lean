@@ -11610,3 +11610,26 @@ RUN 207 - THE SCAN-DEF CORRECTION, CERTIFIED (the run-195 receipt's plumbing mad
    partial scan; the receipt's bridging runs through the 32 chunks (the full [0, 65536) =
    2^16 scan), not the partial def. The def-upgrade is queued as a cleanup beat.
  - No P vs NP claim. Circle unchanged.
+
+RUN 208 - THE DATA-DEFECT (the run-195 receipt's second defect, found and fixed):
+ - THE FINDING: the w12 certificate's Lean-encoding was PLACEHOLDER - all 18 "ON points" were
+   the identical literal [true x 10], and same for the 33 OFF points. The scan machinery was
+   certified, but over a skeleton, not the certificate.
+ - THE ROOT: gen_rung12w.py rendered bits as ("true" if b else "false") where b is a STRING
+   CHARACTER of the point-string - and the char '0' is truthy in Python. Every bit of every
+   point rendered true. THE DATA WAS ALWAYS IN THE JSON (rung12_certificate.json: the 57
+   on-points, the 33 off-points, the scaled weights, total 25); the renderer flattened it.
+ - THE FIX: the renderer compares b == '1'; the scan-offset fix (2^fuel) carried into the gen;
+   regenerated - the 18 distinct weighted ON points + the 33 distinct OFF points verified in
+   Statement.lean against the JSON; A12w restructured to wpts12 ++ off12.
+ - THE SCOPE-FIX: the chunk-theorems' set_option ... in-lines consumed each other's scope
+   (the first in applies only to the second set_option) - most chunks ran at the default
+   200k heartbeats and timed out. File-scoped options (no in) now cover all chunks.
+ - THE FULL s=12 ASSEMBLY IS WRITTEN AND COMPILING: the foldl-kit (the union-bound),
+   covered_split, covered_le_sum, the scan-bridging (the cover-lemma + the 32-chunk assembly +
+   the bounded surjectivity), load12_le_2, coveredW12_eq_25, and no_correct_12_dnf (the final
+   25 <= 24 -> False). The re-certification against the REAL data is in flight.
+ - THE HONESTY-NOTE: run-195's receipt_scan_rung12w certified machinery over placeholder-data;
+   the record corrects that claim here. The certificate's certificate-content is unchanged:
+   the Python ground data was always the real thing.
+ - No P vs NP claim. Circle unchanged.
