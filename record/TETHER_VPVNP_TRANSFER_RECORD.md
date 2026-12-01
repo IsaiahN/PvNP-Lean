@@ -11917,3 +11917,20 @@ UPDATE: the strata-model's boundary is not a line and not a static zone - it is 
 PERIODIC STRUCTURE inside the window. The interleaving falsifies any single-transition
 reading (the run-220 revision, sharpened).
 - No P vs NP claim. Circle unchanged.
+
+RUN 222 - THE PARITY FALSIFIED; THE STRUCTURE IS AN ISLAND: the sweep's s=14 and s=15
+landed INTEGRAL (nu* = 15.0, 16.0 - the s+1 form, zero half-weights) - the parity-guess
+(from run 221's own data, fractional at even s 10 and 12) died on its first test, exactly
+as the discipline requires. THE REVISED STRUCTURE: the n=12 ladder is NOT periodic - the
+fractional rungs form a LOCALIZED ISLAND: Stratum I (s=1-9) -> the island (s=10: 10.5 with
+5 half-weights; s=11: 12.0 INTEGRAL inside the island; s=12: 12.5 with 11 half-weights) ->
+Stratum I RESUMES (s=13: 14.0, s=14: 15.0, s=15: 16.0). THE MECHANISM VISIBLE IN THE
+WEIGHT-VECTORS: each fractional rung's half-weights concentrate on a DIFFERENT shape-family
+cluster - the s=10 halves sit in the 1010100.. tower neighborhood, the s=12 halves in the
+1011001.. cluster - the core/boundary decomposition (guess 3) now has its DATA: the
+boundary is not a rank of points but a family-localized configuration. THE OPEN QUESTION
+SHARPENED: why does the island appear mid-ladder at n=12 (the n=10 island was TERMINAL,
+at s=12 of a 13-window)? The n=14 campaign (queued) becomes the decisive fourth point:
+is the island a general mid-ladder phenomenon, a function of the window-length, or a
+scale-boundary artifact?
+- No P vs NP claim. Circle unchanged.
