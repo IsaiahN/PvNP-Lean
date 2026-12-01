@@ -291,3 +291,18 @@ html.pvnp-page body { padding-bottom: 40px !important; }
 .pvnp-statusbar .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
 
 @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ── Sidebar GitHub rail-links (the pathfinder rail-link style) ── */
+.pvnp-sidebar .rail-link-title {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-muted); padding: 6px 10px 4px;
+}
+.pvnp-sidebar .rail-link {
+  display: flex; align-items: center; gap: 8px; padding: 5px 10px;
+  color: var(--text-secondary); font-size: 0.76rem; text-decoration: none;
+  border-radius: var(--radius-sm); white-space: nowrap;
+}
+.pvnp-sidebar .rail-link svg { width: 13px; height: 13px; fill: currentColor; flex: 0 0 auto; }
+.pvnp-sidebar .rail-link:hover { color: var(--accent); background: var(--bg-hover); text-decoration: none; }
+html.pvnp-collapsed .pvnp-sidebar .rail-link,
+html.pvnp-collapsed .pvnp-sidebar .rail-link-title { display: none; }

@@ -11387,3 +11387,20 @@ RUN 197 (extended partial) - THE UNION-BOUND'S LEMMA-CHAIN IN PROGRESS:
  - THE NEXT BEAT: (a)-(c)'s foldl-arithmetic completion (the lemma-chain: the acc-shift, the
    +-assoc), then (d)-(e)'s assembly -> the full n=10 WITNESS receipt at the top rung.
  - No P vs NP claim.
+
+RUN 198 PARTIAL - THE s=12 ASSEMBLY: TWO OMEGA-FAILS REMAIN, THE FIXES PRECISE:
+ - THE PROGRESS: the scratch's load-bound (the admissible term -> the load <= 2 via the
+   surjectivity + the scan-cover + the decide-extraction) and the covered-split (the OR-split
+   per point lifted through the fold) are STRUCTURALLY IN PLACE; the union-bound's
+   terms-induction is stated.
+ - THE REMAINING (the omega-fails at the fold-arithmetic): the foldl_acc_mono's generalizing
+   acc acc2 applied (the ih's both-accumulator form) - the cons-case's omega still fails (the
+   counterexample: the foldl-atoms vs the acc-atoms - the ih's hstep's chain needs the
+   acc-shift lemma (the foldl's monotone in the accumulator with the non-negative increments)
+   written explicitly); the foldl_le_of_pointwise's hstep (acc + f pr <= acc2 + g pr) needs the
+   acc2's scope-fix (the generalizing's acc2-shadowing).
+ - THE n=12 CAMPAIGN: relaunching with the fixed rung_n12.py (the sparse-incidence's
+   transpose-fix for the MILP + the fast incidence-build via the stars' product: 3^12 total
+   cover-slots, linear in the pattern count). The campaign: the background runner, the results
+   land as run 199.
+ - No P vs NP claim.
