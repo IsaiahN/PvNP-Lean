@@ -182,6 +182,6 @@ PrintAxioms prints each receipt's axiom list; the honest profile is `[propext, Q
 The figures and the method this record runs on (the Tether figures and WATSON) are cited in the
 record. Nothing here is a claim about the world; everything is either machine-checked, measured
 at the Python ground, or explicitly marked as open and priced. When a result was wrong, the
-record says so and keeps the retraction (run 190 retracts run 190's first extraction verdict).
+record says so and keeps the retraction (run 190 retracted its own first extraction verdict).
 The status header at the top of this file is the single source of truth for what is open and
 what is closed.
