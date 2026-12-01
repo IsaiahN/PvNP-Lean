@@ -20,6 +20,14 @@ def sidebar(active):
     for href, label, ico in links:
         cls = 'navlink active' if href == active else 'navlink'
         rows.append(f'  <a class="{cls}" href="{href}"><span class="ico">{ico}</span><span class="label">{label}</span></a>')
+    banner = ('<div class="pvnp-banner" id="pvnp-banner">\n'
+              '  <span class="q">P = NP ?</span>\n'
+              '  <span class="a">OPEN - ACTIVELY WORKED</span>\n'
+              '  <span class="spill closed">CLOSED: RUNGS 1-5 + n=8 CEILING</span>\n'
+              '  <span class="spill data">CLOSED: n=10 COLLAPSE (MIN DNF 13)</span>\n'
+              '  <span class="spill progress">CURRENT: S=12 WITNESS ASSEMBLY</span>\n'
+              '  <span class="note">no proof exists in either direction in this repository - every closed row links its machine-checked proof</span>\n'
+              '</div>\n')
     return ('<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>\n'
             '<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>\n'
             '<nav class="pvnp-sidebar" id="pvnp-sidebar">\n'

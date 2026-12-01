@@ -107,6 +107,7 @@ html.pvnp-collapsed .pvnp-sidebar .side-foot .pvnp-status-pill { font-size: 0.52
 /* content shift for pages that opt in (the injected script sets html.pvnp-page) */
 html.pvnp-page body {
   padding-left: calc(var(--pvnp-nav-w) + 24px) !important;
+  padding-top: 58px !important;
   background: var(--bg-primary);
   color: var(--text-secondary);
 }
@@ -245,7 +246,10 @@ html.pvnp-page.pvnp-collapsed body { padding-left: calc(var(--pvnp-nav-w-c) + 24
   color: var(--text-secondary);
   padding: 40px 22px 70px;
 }
-.pvnp-hub .hub-inner { max-width: 980px; margin: 0 auto; }
+.pvnp-hub .hub-inner {
+  width: calc(85vw - var(--pvnp-nav-w, 240px)); max-width: none; margin: 0 auto;
+}
+html.pvnp-collapsed .pvnp-hub .hub-inner { width: calc(85vw - var(--pvnp-nav-w-c, 56px)); }
 .pvnp-hub h1 {
   color: var(--text-primary); font-size: 1.8rem; letter-spacing: -0.01em; margin-bottom: 6px;
 }
@@ -258,7 +262,7 @@ html.pvnp-page.pvnp-collapsed body { padding-left: calc(var(--pvnp-nav-w-c) + 24
 .pvnp-hub .status-banner .q { font-family: Georgia, serif; font-size: 1.15rem; color: var(--text-primary); }
 .pvnp-hub .status-banner .a { font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
 .pvnp-hub .grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
 }
 .pvnp-hub a.card {
   display: block; background: var(--bg-card); border: 1px solid var(--border);
@@ -306,3 +310,49 @@ html.pvnp-page body { padding-bottom: 40px !important; }
 .pvnp-sidebar .rail-link:hover { color: var(--accent); background: var(--bg-hover); text-decoration: none; }
 html.pvnp-collapsed .pvnp-sidebar .rail-link,
 html.pvnp-collapsed .pvnp-sidebar .rail-link-title { display: none; }
+
+/* the status-banner's status pills */
+.pvnp-hub .spill {
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 100px; white-space: nowrap;
+}
+.pvnp-hub .spill.closed { background: var(--green-bg); color: var(--green); border: 1px solid rgba(74, 222, 128, 0.25); }
+.pvnp-hub .spill.data { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(96, 165, 250, 0.25); }
+.pvnp-hub .spill.progress { background: var(--accent-subtle); color: var(--accent); border: 1px solid var(--accent-border); }
+
+
+/* ── Fixed status banner (injected on every page) ── */
+.pvnp-banner {
+  position: fixed; top: 0; left: var(--pvnp-nav-w, 240px); right: 0; z-index: 260;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  min-height: 44px; padding: 6px 18px;
+  background: var(--bg-secondary); border-bottom: 1px solid var(--border);
+  font-family: var(--font-sans); font-size: 0.7rem;
+}
+html.pvnp-collapsed .pvnp-banner { left: var(--pvnp-nav-w-c, 56px); }
+.pvnp-banner .q { font-weight: 800; letter-spacing: 0.04em; color: var(--text-primary); white-space: nowrap; }
+.pvnp-banner .a { font-weight: 700; letter-spacing: 0.04em; color: var(--accent); white-space: nowrap; }
+.pvnp-banner .spill {
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 100px; white-space: nowrap;
+}
+.pvnp-banner .spill.closed { background: var(--green-bg); color: var(--green); border: 1px solid rgba(74, 222, 128, 0.25); }
+.pvnp-banner .spill.data { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(96, 165, 250, 0.25); }
+.pvnp-banner .spill.progress { background: var(--accent-subtle); color: var(--accent); border: 1px solid var(--accent-border); }
+.pvnp-banner .note { margin-left: auto; color: var(--text-muted); font-size: 0.66rem; }
+
+/* the hub grid's responsive fallbacks */
+@media (max-width: 1100px) { .pvnp-hub .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .pvnp-hub .grid { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .pvnp-hub .hub-inner { width: 92vw; } }
+
+/* the mobile drawer: full-height, scrollable, and the hamburger stays clickable above it */
+@media (max-width: 900px) {
+  .pvnp-sidebar {
+    top: 0; height: 100dvh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    z-index: 335;
+  }
+  .pvnp-hamburger { z-index: 340; }
+  .pvnp-banner { left: 0; padding-left: 58px; overflow-x: auto; flex-wrap: nowrap; }
+  .pvnp-banner .note { display: none; }
+}

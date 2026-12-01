@@ -49,11 +49,6 @@ HUB = """<!DOCTYPE html>
   <div class="hub-inner">
     <h1>PvNP Lean</h1>
     <p class="hub-sub">The receipt layer of the tether record: a ladder of small statements about SAT and DNF proxy circuits, each either machine-checked in Lean 4 or explicitly priced. 190 stamped runs. Nothing here claims P = NP either way.</p>
-    <div class="status-banner">
-      <span class="q">P = NP ?</span>
-      <span class="a">OPEN - actively worked</span>
-      <span style="color:var(--text-muted);font-size:0.78rem">no proof exists in either direction in this repository; rungs 1-3 of the ladder are kernel-closed; rung 4 is in progress</span>
-    </div>
     <div class="grid">
       <a class="card" href="why.html">
         <h2><span class="tag doc">Why</span> Why This Program Exists</h2>
@@ -104,6 +99,8 @@ HUB = """<!DOCTYPE html>
         <h2><span class="tag data">Repo</span> The Repository</h2>
         <p>The Lean package, the run data, and the record - the same content as this site, in source form.</p>
       </a>
+
+    </div>
 
     <footer>
       The master derivation record is TETHER_VPVNP_TRANSFER_RECORD.md (record/ in the repository).
