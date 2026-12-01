@@ -15,6 +15,7 @@
 <nav class="pvnp-sidebar" id="pvnp-sidebar">
   <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
   <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
+  <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
   <a class="navlink" href="literature_graph.html"><span class="ico">▤</span><span class="label">Literature Graph</span></a>
   <a class="navlink" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
   <a class="navlink" href="proto_instrument.html"><span class="ico">◔</span><span class="label">Proto Instrument</span></a>
@@ -23,7 +24,6 @@
   <a class="navlink" href="receipts.html"><span class="ico">✓</span><span class="label">Receipts</span></a>
   <a class="navlink" href="truth_table.html"><span class="ico">⊞</span><span class="label">Truth Table</span></a>
   <a class="navlink" href="reversers.html"><span class="ico">⇄</span><span class="label">Reversers</span></a>
-  <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
   <div class="side-sep"></div>
   <div class="rail-link-title">GitHub</div>
   <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Repository ↗</a>
@@ -14626,6 +14626,223 @@
 <p>   +-assoc), then (d)-(e)'s assembly -&gt; the full n=10 WITNESS receipt at the top rung.</p>
 <ul>
 <li>No P vs NP claim.</li>
+</ul>
+<p>RUN 198 PARTIAL - THE s=12 ASSEMBLY: TWO OMEGA-FAILS REMAIN, THE FIXES PRECISE:</p>
+<ul>
+<li>THE PROGRESS: the scratch's load-bound (the admissible term -&gt; the load &lt;= 2 via the</li>
+</ul>
+<p>   surjectivity + the scan-cover + the decide-extraction) and the covered-split (the OR-split</p>
+<p>   per point lifted through the fold) are STRUCTURALLY IN PLACE; the union-bound's</p>
+<p>   terms-induction is stated.</p>
+<ul>
+<li>THE REMAINING (the omega-fails at the fold-arithmetic): the foldl_acc_mono's generalizing</li>
+</ul>
+<p>   acc acc2 applied (the ih's both-accumulator form) - the cons-case's omega still fails (the</p>
+<p>   counterexample: the foldl-atoms vs the acc-atoms - the ih's hstep's chain needs the</p>
+<p>   acc-shift lemma (the foldl's monotone in the accumulator with the non-negative increments)</p>
+<p>   written explicitly); the foldl_le_of_pointwise's hstep (acc + f pr &lt;= acc2 + g pr) needs the</p>
+<p>   acc2's scope-fix (the generalizing's acc2-shadowing).</p>
+<ul>
+<li>THE n=12 CAMPAIGN: relaunching with the fixed rung_n12.py (the sparse-incidence's</li>
+</ul>
+<p>   transpose-fix for the MILP + the fast incidence-build via the stars' product: 3^12 total</p>
+<p>   cover-slots, linear in the pattern count). The campaign: the background runner, the results</p>
+<p>   land as run 199.</p>
+<ul>
+<li>No P vs NP claim.</li>
+</ul>
+<p>RUN 199 - THE STRATA REFRAME (the user correction, applied to the program's framing):</p>
+<ul>
+<li>THE CORRECTION: the integral-to-fractional transition at n=10 s=12 is NOT a complication.</li>
+</ul>
+<p>   It is a TRANSFORMATION denoting a NEW STRATUM. The rung-ladder's certificates stratify by</p>
+<p>   kind, and the transitions between strata are the named boundaries of the structure - the</p>
+<p>   same relationship the spine's strata bore to its recursive determination.</p>
+<ul>
+<li>THE STRATA MODEL (the formal hypothesis the program now carries):</li>
+</ul>
+<p>   * STRATUM I (the separated-packing stratum): the certificates are (s+1) mutually</p>
+<p>     OFF-separated ON points, integral dual weights, alpha &gt;= s+1. The recursion: one more</p>
+<p>     separated point per rung. VERIFIED: n=8 s=1..5; n=10 s=1..11 - eleven rungs.</p>
+<p>   * STRATUM II (the fractional-packing stratum): the certificates are weighted assignments,</p>
+<p>     nu* &gt; s with genuinely fractional weights (nu* = 12.5 at n=10 s=12 - the first datum,</p>
+<p>     the separated set only 7 points of weight 1). The recursion: TBD - the stratum's own</p>
+<p>     structure is the open question.</p>
+<p>   * THE TRANSITION: the named boundary between the strata. The data so far: n=8: Stratum I</p>
+<p>     covers s=1..5 (the ceiling at 6 - the window closes before Stratum II opens); n=10:</p>
+<p>     Stratum I covers s=1..11, Stratum II opens at s=12 (the window closes at 13). The</p>
+<p>     transition's position as a function of n: a two-point curve - the n=12 campaign is the</p>
+<p>     third point, in flight.</p>
+<ul>
+<li>THE MOVE-3 SHARPENING: the UniformLadder's proof-obligations decompose by stratum:</li>
+</ul>
+<p>   (i) Stratum I's recursion-proof (the separated-packing growth under the greedy's</p>
+<p>       OFF-growth); (ii) the transition's characterization (where and why Stratum I ends -</p>
+<p>       the alpha saturation); (iii) Stratum II's recursion (the weights' redistribution rule);</p>
+<p>       (iv) the UniformLadder assembly (the strata-union's statement).</p>
+<ul>
+<li>THE TERMINOLOGY FIX: the record's earlier "the pattern broke" / "complication" language is</li>
+</ul>
+<p>   downgraded to the pre-reframe phrasing. The strata model is the standing interpretation</p>
+<p>   until falsified - and it is falsifiable: the n=12 campaign's strata-boundary is the</p>
+<p>   prediction-test (the Stratum II's depth at n=12 vs the curve from the two points).</p>
+<ul>
+<li>THE n=12 CAMPAIGN: relaunched with the fixed solver (the sparse-incidence's transpose +</li>
+</ul>
+<p>   the fast stars'-product build). Running. The results land as run 200.</p>
+<ul>
+<li>No P vs NP claim. Circle unchanged.</li>
+</ul>
+<p>RUN 200 - THE STRATA GUESSES PRE-REGISTERED (the spine-style: the guess, the prediction, the</p>
+<p>falsification - BEFORE the n=12 data arrives; the guesses are FILTERS/priced-hypotheses, not</p>
+<p>verdicts):</p>
+<ul>
+<li>GUESS 1 (the Stratum-I depth-curve): the two known points fit EXACTLY on the line</li>
+</ul>
+<p>   depth(n) = 3n - 19: n=8 -&gt; 5 (verified), n=10 -&gt; 11 (verified). PREDICTION: the n=12</p>
+<p>   campaign's Stratum I extends to s &lt;= 17 (i.e., the dual weights stay integral with the</p>
+<p>   separated sets (s+1) through s=17). FALSIFIED if: the n=12 rungs go fractional earlier or</p>
+<p>   later. THE TEST IS ALREADY RUNNING.</p>
+<ul>
+<li>GUESS 2 (the min-DNF ceiling-curve): tau(n) ~ 6 * 2^((n-8)/2), i.e., the sqrt(2)-scaling</li>
+</ul>
+<p>   per added bit: n=8 -&gt; 6 (verified), n=10 -&gt; 12.97 ~ 13 (verified). PREDICTION: the n=12</p>
+<p>   ceiling at tau ~ 24 (the 6 * 4). FALSIFIED if: the n=12 ceiling lands materially away</p>
+<p>   from 24. (The curve is the sqrt(2)^n growth - the DNF-proxy's characteristic exponent.)</p>
+<ul>
+<li>GUESS 3 (the Stratum-II's structure): the fractional weights are BOUNDARY-PAIR weights:</li>
+</ul>
+<p>   the 1/2-weight points at n=10 s=12 are the points whose separation-cost is shared by the</p>
+<p>   pairs - the half-separable boundary between the fully-separated core (the weight-1 points)</p>
+<p>   and the cover-saturated region. PREDICTION: the Stratum-II's certificates decompose as</p>
+<p>   (an integral separated core) + (a fractional boundary layer), with the boundary layer's</p>
+<p>   thickness growing as the window closes. FALSIFIED if: the s=12 weights' structure shows</p>
+<p>   no such core/boundary decomposition.</p>
+<ul>
+<li>GUESS 4 (the strata-union): UniformLadder's proof-shape: the Stratum-I recursion (the</li>
+</ul>
+<p>   +1-separated-point growth) carries the claim up to the transition; the Stratum-II recursion</p>
+<p>   (the boundary-layer's thickness-rule) carries it to the ceiling; the UniformLadder's</p>
+<p>   2(s+1)-point bound is met INSIDE Stratum I and needs the fractional relaxation inside</p>
+<p>   Stratum II. PREDICTION: the UniformLadder's proof decomposes as the strata-union. Not</p>
+<p>   falsifiable until the strata recursions are proven - this is the SHAPE-guess.</p>
+<ul>
+<li>THE DISCIPLINE: these are priced hypotheses (FILTERS), pre-registered before the n=12</li>
+</ul>
+<p>   data. The run-200-results stamp records the fit or the falsification for each.</p>
+<ul>
+<li>No P vs NP claim. Circle unchanged.</li>
+</ul>
+<p>RUN 201 - THE COMPLEMENT-HYPOTHESIS (the user's): the antichecker's strata complement the</p>
+<p>spine's strata. ASSESSED AGAINST THE SPINE'S COMPOSITION-PATH (record/data/spine_full_</p>
+<p>composition_path.txt). THE HYPOTHESIS HAS A REAL FORMAL SKELETON - two of them:</p>
+<ul>
+<li>(1) THE LP-DUALITY COMPLEMENT: the antichecker's strata index the PACKING side (nu*, the</li>
+</ul>
+<p>   witness resistance); the min-DNF sequence indexes the COVERING side (tau: 3, 6, 13). These</p>
+<p>   are LP-duals: nu* &lt;= tau* &lt;= tau at every measured point. The spine's strata (the class</p>
+<p>   levels P, NP, L, NL, ...) order the CONTAINMENTS; the antichecker's strata measure the</p>
+<p>   certificate-resistance at each level. THE COMPLEMENT: the two sides of the same</p>
+<p>   duality - the packing side and the covering side. THIS IS MACHINE-CHECKABLE at every</p>
+<p>   measured point (the LP solves both sides).</p>
+<ul>
+<li>(2) THE SEAL ANALOGUE: the spine's SEAL = the gradient- and network-compositions</li>
+</ul>
+<p>   coinciding (PSPACE = NPSPACE: proved; P = NP: open - no seal on the time axis). THE</p>
+<p>   ANTICHECKER'S EXACT ANALOGUE: the greedy's certificate coinciding with the LP's optimum.</p>
+<p>   Stratum I IS the seal holding: the greedy's (s+1)-separated sets are the LP's integral</p>
+<p>   optima - the greedy and the LP agree at every one of the eleven rungs. Stratum II is the</p>
+<p>   seal breaking: at n=10 s=12 the LP's optimum (12.5) strictly exceeds the greedy's</p>
+<p>   integral packing (7) - the greedy and the LP part company, exactly as the spine's</p>
+<p>   gradient/network pair parts company where the resource does not absorb its square.</p>
+<ul>
+<li>THE SPINE'S OWN TABLE PREDICTS THE SHAPE: the seals hold where the resource absorbs its</li>
+</ul>
+<p>   square (poly, exp - space), fail where it does not (log, time). The antichecker's</p>
+<p>   Stratum-I/II boundary: the integrality's absorption-point - where the greedy's discrete</p>
+<p>   growth (the +1 point per rung) is absorbed into the LP's fractional optimum. The</p>
+<p>   transition's position as a function of n is the analogue of "does the resource absorb its</p>
+<p>   square" - the question that separates the proved seals from the open ones on the spine.</p>
+<ul>
+<li>THE FALSIFIABLE FORM: if the complement-hypothesis holds, the n=12 campaign's strata</li>
+</ul>
+<p>   boundary should sit at the integrality's exhaustion point (the last rung where the greedy's</p>
+<p>   certificate is the LP's integral optimum), NOT merely where the dual weights stop being</p>
+<p>   integral - i.e., the boundary is where the GREEDY and the LP part company, not where the</p>
+<p>   weights stop being integers. The n=12 data decides.</p>
+<ul>
+<li>STANDING DISCIPLINE: the complement-hypothesis is a FILTER (a structural analogy), not a</li>
+</ul>
+<p>   verdict. But it is the strongest kind of filter: it makes the same prediction twice, from</p>
+<p>   two independent directions (the LP-duality and the seal-structure).</p>
+<ul>
+<li>No P vs NP claim. Circle unchanged.</li>
+</ul>
+<p>RUN 202 PARTIAL - THE n=12 CAMPAIGN RUNNING + THE s=12 ASSEMBLY'S OMEGA-RESIDUE:</p>
+<ul>
+<li>THE n=12 CAMPAIGN (the fixed solver, running): SAT_12 ON 1957 OFF 2139; s=1: WITNESS</li>
+</ul>
+<p>   (nu* = 2 &gt; 1, the separated pair); s=2: WITNESS (nu* = 3 &gt; 2, the separated triple). THE</p>
+<p>   (s+1)-SEPARATED PATTERN'S THIRD-SCALE DATA BEGINS. The campaign streams per-rung; the</p>
+<p>   results land as the run-200-series stamps.</p>
+<ul>
+<li>THE s=12 ASSEMBLY'S OMEGA-RESIDUE (the precise shapes):</li>
+</ul>
+<p>   (a) the foldl_acc_mono's cons-case: the omega's counterexample exposes that the goal after</p>
+<p>       the foldl_cons-unfold (the foldl f (acc + f pr) rest &lt;= the foldl g (acc2 + g pr) rest)</p>
+<p>       does NOT follow from (acc &lt;= acc2) + (f pr &lt;= g pr) + the ih alone - the ih's</p>
+<p>       acc-parameters are the FIXED acc/acc2, not the shifted ones. THE FIX: the ih's</p>
+<p>       acc-generalization (induction l generalizing acc acc2) - applied, and the omega STILL</p>
+<p>       fails at the same shape: the residue is the accumulator-shift lemma (the foldl's</p>
+<p>       monotone in the accumulator given the non-negative increments) - the lemma to write</p>
+<p>       explicitly (the ih's cross-application alone does not carry it).</p>
+<p>   (b) the foldl_le_of_pointwise's cons-case: the same residue at the pointwise-form's scale.</p>
+<p>   THE LESSON: the foldl-arithmetic needs the accumulator-shift lemma as its OWN lemma</p>
+<p>   (the non-negative increments + the acc &lt;= acc2 -&gt; the foldl f acc rest &lt;= the foldl g acc2</p>
+<p>   rest) - the induction's ih alone cannot supply the shift.</p>
+<ul>
+<li>THE NEXT BEAT: write the accumulator-shift lemma (the foldl's monotone-in-acc), re-run the</li>
+</ul>
+<p>   chain, then the covered = 25 and the receipt-assembly -&gt; the full n=10 WITNESS receipt at</p>
+<p>   s=12.</p>
+<ul>
+<li>No P vs NP claim.</li>
+</ul>
+<p>RUN 203 - THE SHAPE-STRATA VISIBLE (the user's strata-hunch, confirmed at the n=8 catalog):</p>
+<ul>
+<li>THE CATALOG (catalog_shapes.py): every extracted point tagged by the formula-shape (the</li>
+</ul>
+<p>   parse-tree's structure). THE PATTERN: each rung's new points are the next FORMULA-SHAPE</p>
+<p>   FAMILY the previous cover could not classify:</p>
+<p>     s=1: the atoms (V ON, F OFF) + N(F) ON;</p>
+<p>     s=2: the double-negations N(N(F)) OFF, N(N(V)) ON;</p>
+<p>     s=3: the triple-negation N(N(N(F))) ON;</p>
+<p>     s=4: the BINARY CONNECTIVES ENTER (A(F,F) OFF, A(V,F) OFF, O(F,V) ON) + the FAIL-family</p>
+<p>          (the failed decodes, label OFF);</p>
+<p>     s=5: the binary orderings' rest (A(F,V) OFF, O(F,F) OFF, O(V,F) ON);</p>
+<p>     s=6: COLLAPSE - not a shape-family: the cover catches up.</p>
+<ul>
+<li>THE STRUCTURAL NOTES: (i) the negation-towers alternate ON/OFF by parity, and the</li>
+</ul>
+<p>   even-towers collapse value-wise (N(N(X)) has X's value), so only the ODD towers are ever</p>
+<p>   new; (ii) the failed-decodes (the unparsable encodings) enter at s=4 as the OFF-family -</p>
+<p>   the toy's label-0 regime's second family; (iii) the binary connectives enter AFTER the</p>
+<p>   negation towers exhaust, not before.</p>
+<ul>
+<li>THE CONSTRUCTION-RULE CANDIDATE (the closed-form hunt's first concrete guess): the</li>
+</ul>
+<p>   rung-(s+1)'s new points = the next shape-family's instances, padded to the encoding. THE</p>
+<p>   TEST: the rule should predict the n=10 rungs' new shapes without running the cover - the</p>
+<p>   prediction-check is mechanical (the catalog at n=10 vs the rule's output).</p>
+<ul>
+<li>THE STRATA-MODEL GAINS ITS SECOND AXIS: the strata are indexed BOTH by the certificate-</li>
+</ul>
+<p>   kind (the integral/fractional packing - the run-199 model) AND by the shape-family (the</p>
+<p>   atoms / the towers / the binaries / the fails). The two indexings' relation: the shape-</p>
+<p>   families' entry-order drives the packing-number's growth - the recursive determination's</p>
+<p>   candidate mechanism.</p>
+<ul>
+<li>No P vs NP claim. Circle unchanged.</li>
 </ul>
 </main>
 <footer class="pvnp-statusbar"><span class="dot"></span><span>PvNP Lean - the receipt layer of the tether record - no P vs NP claim without a ground-certified receipt</span></footer>
