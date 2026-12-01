@@ -11858,3 +11858,26 @@ launches when the n=12 sweep's window closes (the 4-core box: one campaign at a 
 the strata-curve then has FOUR points: the depth-guess and the ceiling-guess become
 four-point curves. The jsonl persists per-rung as before.
 - No P vs NP claim. Circle unchanged.
+
+RUN 219 - THE SHAPE-CATALOG COMPLETE (the construction-rule's prediction-check data, landed
+in minutes on the zero-cut MILP - the 10-hour backtracking search replaced; the exact
+answers identical): the n=10 catalog s=1..12, ALL-WITNESS, A 11 -> 90, min-cover 2 -> 13.
+ - THE GROUND-TRUTH CONFIRMATION: the catalog's s=12 set = 90 of 90 points IDENTICAL to the
+   certified s=12 receipt's certificate (rung12_certificate.json: the 57 ON + the 33 OFF) -
+   the greedy's determinism verified against the certified ground.
+ - THE ENTRY-ORDER AT n=10 (the construction-rule's raw material):
+     s=1: the atoms (V, F, N(F));
+     s=2-4: the negation-towers (N(V) -> N(N(V)) -> N(N(N(F))) -> N(N(N(V))), reaching
+       depth 4 by s=8);
+     s=4-5: the negated-AND family N(A(..)) + the FAIL-family;
+     s=6-8: the bare-AND family (A(V,V), A(F,F), ...) + the AND-of-negations A(N(F),..);
+     s=9-11: the OR family (O(..) - the LAST connective to enter);
+     s=12: the negated-OR composites N(O(..)).
+   THE ARC: {atoms} -> {towers} -> {negated-ANDs} -> {bare-ANDs} -> {ORs} -> {negated-ORs}
+   - the families enter in the formula-complexity order, the SAME arc the n=8 catalog
+   showed (run 203), stretched to the wider window. THE INVARIANT: the entry-order's
+   shape is window-independent - the construction-rule's first hard datum.
+ - THE RECEIPT-LINKAGE: the min-cover sequence 2..13 at n=10 matches the recorded rung
+   data; the s=12 cell (min cover 13 = the recorded min DNF 13) is the certified receipt's
+   own number.
+- No P vs NP claim. Circle unchanged.
