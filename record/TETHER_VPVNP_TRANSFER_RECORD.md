@@ -11134,3 +11134,47 @@ RUN 189 VALIDATION ADDENDUM (the honest re-measurement):
    icon-only collapsed mode, off-canvas drawer with a hamburger under 900px, content shift via
    the pvnp-page marker. The repo layout: site/ renamed to docs/ (the Pages convention); the
    sync script updated; the status pill (P ?= NP: OPEN) rides in the sidebar foot on every page.
+
+RUN 190 CLOSE - RUNG FOUR: THE BUG, THE LP/MILP PIVOT, THE EXTRACTION, THE LEAN PROOF:
+ - BUG 7 (found, fixed, retracted): the first s=4 greedy emitted a false WITNESS verdict at
+   8 points. Root cause: max_patterns_avoiding's leftmost-star-first recursion enumerated only
+   prefix-ordered patterns (16 of 5,921 admissible ones), so find_cover missed real covers.
+   The hand-verified 4-term DNF [*1******, 10000000, 10100100, 10101000] is correct on the
+   premature set (verify_rung4_bug.py). RUNGS 1-3 UNAFFECTED: their certificates were the
+   complete 3^n scans, which never used that function. The fix: the complete 3^n enumeration
+   in run177_toy_witness.py.
+ - THE PIVOT: the brute backtracking greedy was killed at 44 CPU-minutes (exponential in the
+   complete pattern set). Replaced by the LP/MILP architecture (rung4_lp.py, scipy HiGHS):
+   per greedy step, solve the FRACTIONAL PACKING LP (max sum(w) s.t. every admissible cube
+   carries weight <= 1). nu* > s => WITNESS by weak duality, WITH the dual weight vector
+   (Move 2's data) - one solve, both the cover-checker and the certificate. Otherwise the
+   integer cover MILP finds the covering (or proves none exists). The whole extraction ran
+   in seconds.
+ - THE EXTRACTION: the greedy converged at 23 points (18 ON, 5 OFF). THE DUAL CERTIFICATE:
+   nu* = 5.0 > 4 with INTEGRAL weights - five ON points pairwise non-co-coverable
+   (a='01000000', b='10000001', a2='10100100', a3='10101000', a4='11100010'): every subcube
+   covering two contains an OFF point. The five OFF points: FALSE, OFF2='10100000',
+   OFF3='00000100', OFF4='00001000', OFF5='11000000'. THE CERTIFICATE SUBSET: the 10 points
+   (5 ON + 5 OFF) - the other 13 are unnecessary for this certificate. Validation swept:
+   A5 nu*=3>2, A6 nu*=4>3, A7(premature) nu*=4<=4 - all three stories confirmed by LP duality.
+ - THE MOVE-2 DATA (the weight sequence): rung 2 weights {1,1,1}; rung 3 {1,1,1,1}; rung 4
+   {1,1,1,1,1} on the certified subset - the fractional solutions are INTEGRAL at every rung:
+   the certificate at rung s is (s+1) pairwise OFF-separated ON points. THE INVARIANT
+   CANDIDATE for the general-s induction: the separated-packing number grows by at least one
+   per rung. This replaces the broken M=1 pattern (which died at the premature rung 4).
+ - THE LEAN PROOF (Rung4.lean, 1,314 generated lines): the ten pairwise geometry lemmas (three
+   reused from Rung2/Rung3, seven new via geo_gen - each pair's OFF target is FIXED because
+   co-covering cubes are subcubes of the tightest cube, which covers the target); the ten
+   membership facts; dnf_split4 (the four-cube disjunction); one parameterized err lemma;
+   the generated 5-points/4-cubes pigeonhole tree. receipt_rung4 : ReceiptRung4 -
+   kernel-checked, axioms [propext, Quot.sound] (CheckRung4.lean). Statement.lean carries
+   A7/Correct4/ReceiptRung4. Challenge.lean's frontier moved to rung five.
+ - THE REPO/PAGES: published through publish_repo.py --push (github.com/IsaiahN/PvNP-Lean;
+   GitHub Pages live at isaiahn.github.io/PvNP-Lean from main /docs). The README status board
+   flipped: rung 4 CLOSED with the proof link; rung 5 IN PROGRESS. The responsive left-sidebar
+   navigation shipped and verified (expand/collapse persisted, mobile drawer, the border-box
+   fix for the 17px overlap, the page backgrounds fixed).
+ - THE LADDER: rungs 1-4 CLOSED; rung 5 next (the LP/MILP pipeline is the standard tool); the
+   general-s step: the invariant candidate is the separated-packing growth - the closed-form
+   hunt has its first clean pattern.
+ - No P vs NP claim. The four premises stay frontier-priced. Circle unchanged.

@@ -19,7 +19,8 @@ Last updated: 30 Nov 2026 (run 190 in flight)
 | COLLAPSE n = 10 (a 13-term DNF) | **CLOSED (proven)** | 30 Nov 2026, 15:47 | 30 Nov 2026, 16:02 | [Solution.lean](lean/LeanReceipts/Solution.lean) |
 | WITNESS n = 10 (balanced, 59,049 patterns) | **CLOSED (proven)** | 30 Nov 2026, 15:47 | 30 Nov 2026, 16:02 | [Solution.lean](lean/LeanReceipts/Solution.lean) |
 | WITNESS n = 12 (chunked certification) | **CLOSED (proven)** | 30 Nov 2026, 13:56 | 30 Nov 2026, 17:00 | [Chunk12.lean](lean/LeanReceipts/Chunk12.lean) |
-| Rung 4: the s = 4 extraction | **IN PROGRESS** (a machinery bug was found and fixed; the cover search now runs through the LP/MILP solver) | 30 Nov 2026, 17:20 | 1 Dec 2026 | [runs/verification/](runs/verification/) |
+| Rung 4: 10-point set vs 4-term DNFs, n = 8 | **CLOSED (proven)** | 1 Dec 2026 | 1 Dec 2026 | [Rung4.lean](lean/LeanReceipts/Rung4.lean) |
+| Rung 5: the s = 5 extraction | **IN PROGRESS** (the LP/MILP pipeline is now the standard tool) | | | [runs/extraction/](runs/extraction/) |
 | The general-s step (a uniform antichecker generator) | **OPEN, frontier-priced** | open problems | | |
 | EF not p-bounded; S1_2-provable anticheckers; E-hardness; OWFs | **OPEN, frontier-priced** | open problems | | |
 | P = NP or P != NP | **OPEN** | n/a | n/a | n/a |

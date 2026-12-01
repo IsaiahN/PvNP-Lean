@@ -14,7 +14,10 @@ PROVEN (see Rung2.lean): receipt_rung2 - rung two, kernel-certified, propext + Q
 PROVEN (see Rung3.lean): receipt_rung3 - rung three, kernel-certified, propext + Quot.sound
 (the dual certificate: the uniform measure on the 4 ON points of A6, M = 1, mass 4 > 3; the
 4-points/3-cubes pigeonhole).
-CLAIMED, OPEN: rung four (the s=4 extraction) - the next Python beat grounds its statement.
+PROVEN (see Rung4.lean): receipt_rung4 - rung four, kernel-certified, propext + Quot.sound
+(the dual certificate: five pairwise OFF-separated ON points of A7, integral weights,
+nu* = 5 > 4; the generated 5-points/4-cubes pigeonhole).
+CLAIMED, OPEN: rung five (the s=5 extraction) - the next LP/MILP beat.
 -/
 theorem claimed_receipt7 : Receipt7 := by sorry
 theorem claimed_receipt8 : Receipt8 := by sorry

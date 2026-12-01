@@ -258,3 +258,33 @@ total mass 4 > 3; a 3-cover would give mass at most 3). Python-ground-certified 
 6,561-cube scan; the Lean proof is the rung-two machinery (geo_gen) plus a 12-leaf pigeonhole. -/
 def ReceiptRung3 : Prop :=
   ∀ p1 p2 p3 : List Lit, p1.length = 8 → p2.length = 8 → p3.length = 8 → ¬ Correct3 p1 p2 p3
+
+/-! ### The rung-four claim (LP-certified at the Python ground; the Lean proof is this rung) -/
+
+/-- The rung-four antichecker set (the record's run-190 LP certificate at n=8, s=4):
+five certified ON points (a, b='10000001', a2, a3, a4='11100010') that are pairwise
+non-co-coverable, plus the five OFF points their pair-geometry routes to (FALSE,
+OFF2='10100000', OFF3='00000100', OFF4='00001000', OFF5='11000000'). -/
+def A7 : List (List Bool) :=
+  [false :: true :: List.replicate 6 false,
+   true :: false :: false :: false :: false :: false :: false :: true :: [],
+   List.replicate 8 false,
+   true :: false :: true :: List.replicate 5 false,
+   true :: false :: true :: false :: false :: true :: List.replicate 2 false,
+   true :: false :: true :: false :: true :: List.replicate 3 false,
+   false :: false :: false :: true :: List.replicate 4 false,
+   false :: false :: false :: false :: true :: List.replicate 3 false,
+   true :: true :: true :: false :: false :: false :: true :: false :: [],
+   true :: true :: List.replicate 6 false]
+
+/-- A 4-term DNF (four subcubes) correct on all of A7. -/
+def Correct4 (p1 p2 p3 p4 : List Lit) : Prop := ∀ a ∈ A7, dnfVal [p1, p2, p3, p4] a == satOfBits a
+
+/-- RUNG FOUR: no 4-term DNF is correct on A7 - the dual certificate: the five certified ON
+points are pairwise non-co-coverable (every subcube covering two contains an OFF point), so
+four cubes cover at most four of them: 4 < 5. LP-certified at the Python ground (nu* = 5.0,
+integral dual weights); the Lean proof is the rung-two machinery plus the generated 5/4
+pigeonhole. -/
+def ReceiptRung4 : Prop :=
+  ∀ p1 p2 p3 p4 : List Lit, p1.length = 8 → p2.length = 8 → p3.length = 8 → p4.length = 8 →
+    ¬ Correct4 p1 p2 p3 p4
