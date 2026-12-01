@@ -11404,3 +11404,34 @@ RUN 198 PARTIAL - THE s=12 ASSEMBLY: TWO OMEGA-FAILS REMAIN, THE FIXES PRECISE:
    cover-slots, linear in the pattern count). The campaign: the background runner, the results
    land as run 199.
  - No P vs NP claim.
+
+RUN 199 - THE STRATA REFRAME (the user correction, applied to the program's framing):
+ - THE CORRECTION: the integral-to-fractional transition at n=10 s=12 is NOT a complication.
+   It is a TRANSFORMATION denoting a NEW STRATUM. The rung-ladder's certificates stratify by
+   kind, and the transitions between strata are the named boundaries of the structure - the
+   same relationship the spine's strata bore to its recursive determination.
+ - THE STRATA MODEL (the formal hypothesis the program now carries):
+   * STRATUM I (the separated-packing stratum): the certificates are (s+1) mutually
+     OFF-separated ON points, integral dual weights, alpha >= s+1. The recursion: one more
+     separated point per rung. VERIFIED: n=8 s=1..5; n=10 s=1..11 - eleven rungs.
+   * STRATUM II (the fractional-packing stratum): the certificates are weighted assignments,
+     nu* > s with genuinely fractional weights (nu* = 12.5 at n=10 s=12 - the first datum,
+     the separated set only 7 points of weight 1). The recursion: TBD - the stratum's own
+     structure is the open question.
+   * THE TRANSITION: the named boundary between the strata. The data so far: n=8: Stratum I
+     covers s=1..5 (the ceiling at 6 - the window closes before Stratum II opens); n=10:
+     Stratum I covers s=1..11, Stratum II opens at s=12 (the window closes at 13). The
+     transition's position as a function of n: a two-point curve - the n=12 campaign is the
+     third point, in flight.
+ - THE MOVE-3 SHARPENING: the UniformLadder's proof-obligations decompose by stratum:
+   (i) Stratum I's recursion-proof (the separated-packing growth under the greedy's
+       OFF-growth); (ii) the transition's characterization (where and why Stratum I ends -
+       the alpha saturation); (iii) Stratum II's recursion (the weights' redistribution rule);
+       (iv) the UniformLadder assembly (the strata-union's statement).
+ - THE TERMINOLOGY FIX: the record's earlier "the pattern broke" / "complication" language is
+   downgraded to the pre-reframe phrasing. The strata model is the standing interpretation
+   until falsified - and it is falsifiable: the n=12 campaign's strata-boundary is the
+   prediction-test (the Stratum II's depth at n=12 vs the curve from the two points).
+ - THE n=12 CAMPAIGN: relaunched with the fixed solver (the sparse-incidence's transpose +
+   the fast stars'-product build). Running. The results land as run 200.
+ - No P vs NP claim. Circle unchanged.
