@@ -11498,3 +11498,26 @@ composition_path.txt). THE HYPOTHESIS HAS A REAL FORMAL SKELETON - two of them:
    verdict. But it is the strongest kind of filter: it makes the same prediction twice, from
    two independent directions (the LP-duality and the seal-structure).
  - No P vs NP claim. Circle unchanged.
+
+RUN 202 PARTIAL - THE n=12 CAMPAIGN RUNNING + THE s=12 ASSEMBLY'S OMEGA-RESIDUE:
+ - THE n=12 CAMPAIGN (the fixed solver, running): SAT_12 ON 1957 OFF 2139; s=1: WITNESS
+   (nu* = 2 > 1, the separated pair); s=2: WITNESS (nu* = 3 > 2, the separated triple). THE
+   (s+1)-SEPARATED PATTERN'S THIRD-SCALE DATA BEGINS. The campaign streams per-rung; the
+   results land as the run-200-series stamps.
+ - THE s=12 ASSEMBLY'S OMEGA-RESIDUE (the precise shapes):
+   (a) the foldl_acc_mono's cons-case: the omega's counterexample exposes that the goal after
+       the foldl_cons-unfold (the foldl f (acc + f pr) rest <= the foldl g (acc2 + g pr) rest)
+       does NOT follow from (acc <= acc2) + (f pr <= g pr) + the ih alone - the ih's
+       acc-parameters are the FIXED acc/acc2, not the shifted ones. THE FIX: the ih's
+       acc-generalization (induction l generalizing acc acc2) - applied, and the omega STILL
+       fails at the same shape: the residue is the accumulator-shift lemma (the foldl's
+       monotone in the accumulator given the non-negative increments) - the lemma to write
+       explicitly (the ih's cross-application alone does not carry it).
+   (b) the foldl_le_of_pointwise's cons-case: the same residue at the pointwise-form's scale.
+   THE LESSON: the foldl-arithmetic needs the accumulator-shift lemma as its OWN lemma
+   (the non-negative increments + the acc <= acc2 -> the foldl f acc rest <= the foldl g acc2
+   rest) - the induction's ih alone cannot supply the shift.
+ - THE NEXT BEAT: write the accumulator-shift lemma (the foldl's monotone-in-acc), re-run the
+   chain, then the covered = 25 and the receipt-assembly -> the full n=10 WITNESS receipt at
+   s=12.
+ - No P vs NP claim.
