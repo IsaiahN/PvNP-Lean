@@ -11934,3 +11934,19 @@ at s=12 of a 13-window)? The n=14 campaign (queued) becomes the decisive fourth 
 is the island a general mid-ladder phenomenon, a function of the window-length, or a
 scale-boundary artifact?
 - No P vs NP claim. Circle unchanged.
+
+RUN 223 - THE TRACK INVARIANT (the user's catch, from reading the value-table directly):
+"did you not skip?" - YES: the deltas are the structure. The fractional rungs pay +0.5
+(a HALF-STEP BEHIND the (s+1) track) and the integral rung immediately after pays +1.5
+(the catch-up) - each pair nets exactly +2 over two rungs, so the total nu*-growth through
+the island is EXACTLY the +1-per-rung track: nu*(13) - nu*(9) = 4 = s(13) - s(9); nu*(15)
+= s+1 on track; the n=10 fractional rung (12.5 at s=12) sits the same half-step behind its
+track (13). THE FORMALIZATION: nu* <= s+1 at every measured rung, with the fractional rungs
+at exactly s+1 - 0.5 and every integral rung ON the track. THE MODEL REVISION: the island
+is a STAGGERED STAIRCASE, not a detour - the packing never leaves its growth law, it lags
+locally by exactly half, tied to the shape-clusters in the w-vectors, and the next rung's
+added point repairs the lag. The construction-rule's target sharpens again: explain the
+STAGGERING (which shape-clusters force the half-lag, and which added point repairs it),
+not a departure. THE PROVENANCE: the user read the table directly and asked "did you not
+skip" - the catch precedes any formal statement of it in the record.
+- No P vs NP claim. Circle unchanged.
