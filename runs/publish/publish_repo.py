@@ -1,0 +1,106 @@
+"""The repo sync + publish mechanism. Run this after every substantial Lean update:
+  python publish_repo.py            -> sync everything into PvNP-Lean/ and commit locally
+  python publish_repo.py --push     -> also push to GitHub (creates the repo via the API if
+                                       a stored github.com credential exists)
+"""
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import build_repo  # re-copies lean/, record/, runs/ from the masters
+import scrub_repo_html  # re-copies literature_graph.html into site/ and scrubs the RH row
+
+ROOT = Path(r'C:\Users\Admin\Desktop\decode')
+REPO = ROOT / 'PvNP-Lean'
+
+# ---------- the site pages ----------
+site_files = ['index.html', 'literature_graph.html', 'p_np_venn.html', 'proto_instrument.html',
+              'record.html', 'census.html', 'receipts.html', 'truth_table.html', 'reversers.html']
+for f in site_files:
+    src = ROOT / f
+    if src.exists():
+        dst = REPO / 'docs' / f
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        # literature_graph.html arrives pre-scrubbed via scrub_repo_html; copy the others raw
+        if f != 'literature_graph.html':
+            shutil.copy2(src, dst)
+css_src = ROOT / 'pvnp.css'
+css_dst = REPO / 'docs' / 'assets' / 'pvnp.css'
+css_dst.parent.mkdir(parents=True, exist_ok=True)
+shutil.copy2(css_src, css_dst)
+print('docs synced')
+
+# ---------- touch the README stamp ----------
+readme = REPO / 'README.md'
+s = readme.read_text(encoding='utf-8')
+import datetime
+stamp = 'Last updated: ' + datetime.date.today().strftime('%d %b %Y')
+import re
+s = re.sub(r'Last updated: .*', stamp + ' (run 190 in flight)', s, count=1)
+readme.write_text(s, encoding='utf-8')
+print('README stamp:', stamp)
+
+# ---------- git ----------
+def git(*args, cwd=REPO):
+    r = subprocess.run(['git', *args], cwd=cwd, capture_output=True, text=True)
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+if not (REPO / '.git').exists():
+    print(git('init', '-b', 'main')[1])
+    print(git('branch', '--show-current')[1])
+
+print(git('add', '-A')[1] or 'staged')
+import datetime
+msg = 'Sync ' + datetime.date.today().strftime('%Y-%m-%d') + ': the receipt layer, the run data, the record, and the site (rungs 1-4 kernel-certified; rung 5 in flight)'
+code, out = git('commit', '-m', msg)
+print(out or 'nothing to commit')
+
+if '--push' in sys.argv:
+    # the stored github.com credential (Windows credential manager), if any.
+    # GCM can pop interactive auth in a headless shell - force non-interactive and
+    # tolerate the exit code as long as the password line appears.
+    import os
+    env = {**os.environ, 'GCM_INTERACTIVE': 'never', 'GIT_TERMINAL_PROMPT': '0'}
+    cred_in = 'protocol=https\nhost=github.com\n\n'
+    try:
+        r = subprocess.run(['git', 'credential', 'fill'], input=cred_in,
+                           capture_output=True, text=True, env=env, timeout=60)
+    except subprocess.TimeoutExpired:
+        print('credential fill timed out')
+        sys.exit(0)
+    token = None
+    for line in (r.stdout + '\n' + r.stderr).splitlines():
+        if line.startswith('password='):
+            token = line.split('=', 1)[1]
+    if not token:
+        print('NO stored github.com credential: create the repo manually or install gh, '
+              'then add the remote and push.')
+        sys.exit(0)
+    import json
+    import urllib.request
+    req = urllib.request.Request(
+        'https://api.github.com/user/repos',
+        data=json.dumps({'name': 'PvNP-Lean',
+                         'description': 'The receipt layer of the tether record: Lean-certified '
+                                        'rung receipts for the SAT-vs-DNF ladder. P vs NP: OPEN.',
+                         'private': False}).encode(),
+        headers={'Authorization': 'Bearer ' + token,
+                 'Accept': 'application/vnd.github+json',
+                 'User-Agent': 'pvnp-lean-sync'})
+    try:
+        with urllib.request.urlopen(req) as resp:
+            print('repo created:', json.loads(resp.read()).get('full_name'))
+    except Exception as e:
+        print('repo create result:', e)
+    # the user name for the remote URL
+    req2 = urllib.request.Request('https://api.github.com/user',
+                                  headers={'Authorization': 'Bearer ' + token,
+                                           'User-Agent': 'pvnp-lean-sync'})
+    with urllib.request.urlopen(req2) as resp:
+        user = json.loads(resp.read())['login']
+    remote = f'https://{user}:{token}@github.com/{user}/PvNP-Lean.git'
+    git('remote', 'remove', 'origin')
+    print(git('remote', 'add', 'origin', remote)[1] or 'remote set')
+    print(git('push', '-u', 'origin', 'main')[1])
+    print('pushed to', f'https://github.com/{user}/PvNP-Lean')
