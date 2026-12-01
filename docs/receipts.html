@@ -93,6 +93,34 @@
 <p>   The extraction: the deterministic restart-0 greedy at s=3 (the 5-point predecessor still</p>
 <p>   admitted the 3-cover ['01****<strong>', '100</strong>*<strong>', '101001</strong>'] - a3 breaks it).</p>
 <p>   Kernel-certified, axioms [propext, Quot.sound].</p>
+<ol>
+<li><code>receipt_rung4</code> — <strong>WITNESS at n=8, rung four</strong>: no 4-term DNF is correct on the 10-point</li>
+</ol>
+<p>   set A7 (5 pairwise OFF-separated ON points + the 5 OFF points their geometry routes to).</p>
+<p>   The LP/MILP pipeline's first receipt: the fractional-packing LP certified nu* = 5 &gt; 4 with</p>
+<p>   integral dual weights; the Lean proof: ten pairwise geometry lemmas via geo_gen plus the</p>
+<p>   generated 5-points/4-cubes pigeonhole. Kernel-certified, axioms [propext, Quot.sound].</p>
+<ol>
+<li><code>receipt_rung5</code> — <strong>WITNESS at n=8, rung five</strong>: no 5-term DNF is correct on the 10-point</li>
+</ol>
+<p>   set Cert5 (6 pairwise OFF-separated ON points + 4 OFF points). nu* = 6 &gt; 5, integral</p>
+<p>   weights; the generated 6-points/5-cubes pigeonhole. Kernel-certified, axioms</p>
+<p>   [propext, Quot.sound].</p>
+<ol>
+<li><code>receipt_collapse8</code> — <strong>COLLAPSE at n=8 (the ceiling)</strong>: SAT_8 has a 6-term DNF, correct</li>
+</ol>
+<p>   on all 256 inputs. With receipt_rung5: the minimum DNF size for SAT_8 is EXACTLY 6 - the</p>
+<p>   fixed-n ladder terminates, as the per-k trichotomy predicts. Kernel-certified, axioms</p>
+<p>   [propext] alone - the purest receipt in the artifact.</p>
+<ol>
+<li><code>receipt_scan_rung12w</code> — <strong>the weighted scan (n=10, s=12)</strong>: the complete weighted scan</li>
+</ol>
+<p>   over all 2^16 = 65,536 pattern slots (covering all 59,049 distinct n=10 patterns). The</p>
+<p>   fractional regime's first Lean-certified component: the dyadic dual weights (0, 1/2, 1)</p>
+<p>   scaled by 2 to integers; 18 weighted ON points carry total 25; every admissible subcube</p>
+<p>   carries at most 2 (max load exactly 2, zero violations at the Python ground). The 12-cube</p>
+<p>   assembly (the patOf-surjectivity + the union-bound) is in progress.</p>
+<p>   Kernel-certified, axioms [propext] alone.</p>
 <h3>Scope honesty (the hard rule)</h3>
 <p>These are toy receipts: a proxy circuit class (DNF terms), explicit small encodings.</p>
 <p>They are NOT, and do not bear on, P vs NP. The four premises of the real witness</p>

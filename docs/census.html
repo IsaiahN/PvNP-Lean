@@ -4984,6 +4984,68 @@
 </ul>
 <p>   rungs do not stack into a Boolean receipt (the sharp-threshold fact stands).</p>
 <p>Circle unchanged.</p>
+<h3>Automation runs 190-192: rung four proven, rung five proven, the n=8 ceiling certified (30 Nov - 1 Dec 2026)</h3>
+<ul>
+<li>Bug 7 (found, fixed, retracted): max_patterns_avoiding's leftmost-star-first recursion</li>
+</ul>
+<p>   enumerated only prefix-ordered patterns (16 of 5,921 admissible at n=8 with 3 off points),</p>
+<p>   producing a false WITNESS verdict at rung 4. The hand-verified 4-term DNF</p>
+<p>   [*1******, 10000000, 10100100, 10101000] is correct on the premature 8-point set. Rungs 1-3</p>
+<p>   receipts unaffected (complete-scan certificates). Fixed to the complete 3^n enumeration.</p>
+<ul>
+<li>THE LP/MILP PIVOT: the brute backtracking was killed at 44 CPU-minutes; replaced by the</li>
+</ul>
+<p>   fractional-packing LP (max sum(w) s.t. every admissible cube carries weight &lt;= 1) - nu* &gt; s</p>
+<p>   certifies WITNESS by weak duality AND yields the dual weight vector in one solve; the</p>
+<p>   integer-cover MILP handles the continue-case. scipy HiGHS.</p>
+<ul>
+<li>RUNG FOUR PROVEN (Rung4.lean): receipt_rung4, axioms [propext, Quot.sound]. The 10-point</li>
+</ul>
+<p>   certificate subset (5 pairwise OFF-separated ON points + 5 OFF points); nu* = 5 &gt; 4 with</p>
+<p>   integral weights; the generated 5-points/4-cubes pigeonhole.</p>
+<ul>
+<li>RUNG FIVE PROVEN (Rung5.lean): receipt_rung5, axioms [propext, Quot.sound]. The 10-point</li>
+</ul>
+<p>   certificate subset (6 pairwise OFF-separated ON points + 4 OFF points); nu* = 6 &gt; 5. The</p>
+<p>   rung-5 separated set is NOT nested in rung 4's - the invariant is the packing number</p>
+<p>   alpha &gt;= s+1 of the co-coverability hypergraph.</p>
+<ul>
+<li>THE MOVE-2 SEQUENCE: 3, 4, 5, 6 - the dual weights integral at every rung; the certificate</li>
+</ul>
+<p>   at rung s is (s+1) mutually OFF-separated ON points.</p>
+<ul>
+<li>THE n=8 CEILING (Rung6.lean): the greedy at s=6 rebuilt the 32-point set and the MILP found</li>
+</ul>
+<p>   a 6-term DNF correct on ALL 256 inputs ([01******, 1*101000, 10*001<strong>, 100</strong>***, 1110001*,</p>
+<p>   11101*00]). receipt_collapse8, axioms [propext] alone. WITH receipt_rung5: the minimum DNF</p>
+<p>   size for SAT_8 is EXACTLY 6 - the fixed-n ladder terminates from both sides, as the</p>
+<p>   certified per-k trichotomy predicted.</p>
+<ul>
+<li>THE LADDER STATE: n=8 COMPLETE (WITNESS s=1..5, COLLAPSE s=6); the n=10 window next (the</li>
+</ul>
+<p>   min DNF there is 13); the general-s program's Move-3 induction candidate: the separated-</p>
+<p>   packing number grows by at least one per rung.</p>
+<p>Circle unchanged.</p>
+<h3>Automation run 194: the n=10 ladder COMPLETE - the fractional transition found (1 Dec 2026)</h3>
+<ul>
+<li>The LP/MILP campaign ran the FULL n=10 ladder: WITNESS s=1..12 (the sets 11 to 90 points,</li>
+</ul>
+<p>   ON/OFF 10/1 to 57/33), COLLAPSE at s=13 - the MILP re-derived the 13-term DNF independently</p>
+<p>   (matching the recorded receipt10). THE MINIMUM DNF SIZE FOR SAT_10 IS EXACTLY 13 (both</p>
+<p>   sides: the s=12 WITNESS at the 90-point set bounds below; the 13-term DNF bounds above).</p>
+<ul>
+<li>THE MOVE-2 FINDING: the dual weights are INTEGRAL through s=11 ({2,3,...,12} - the</li>
+</ul>
+<p>   separated sets exactly (s+1) at every rung), then FRACTIONAL at s=12: nu* = 12.5 (the</p>
+<p>   separated set only 7 points of weight 1). The transition from integral to fractional duals</p>
+<p>   is the boundary of the simple (s+1)-separated certificate. The weak-duality certification</p>
+<p>   is unaffected (nu* = 12.5 &gt; 12), but the Lean form of the s=12 receipt needs the rational-</p>
+<p>   weight mass argument.</p>
+<ul>
+<li>The campaign validated the pipeline at 3^10 = 59,049 patterns per step and the per-k</li>
+</ul>
+<p>   trichotomy at a second problem size: WITNESS s=1..12, COLLAPSE s=13.</p>
+<p>Circle unchanged.</p>
 </main>
 <footer class="pvnp-statusbar"><span class="dot"></span><span>PvNP Lean - the receipt layer of the tether record - no P vs NP claim without a ground-certified receipt</span></footer>
 </body>

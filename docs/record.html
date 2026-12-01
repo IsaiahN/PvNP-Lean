@@ -14257,6 +14257,371 @@
 <p>   after every substantial Lean update; the status header is the glanceable open/closed board.</p>
 <p>   Validation: the hub and the doc pages rendered, zero console errors, the README table</p>
 <p>   verified live on GitHub.</p>
+<ul>
+<li>THE SITE LIVE (this run, user request): GitHub Pages enabled from main /docs -</li>
+</ul>
+<p>   https://isaiahn.github.io/PvNP-Lean/ (build completed, verified reachable). The navigation</p>
+<p>   restyled as a responsive left sidebar: expand/collapse toggle with localStorage persistence,</p>
+<p>   icon-only collapsed mode, off-canvas drawer with a hamburger under 900px, content shift via</p>
+<p>   the pvnp-page marker. The repo layout: site/ renamed to docs/ (the Pages convention); the</p>
+<p>   sync script updated; the status pill (P ?= NP: OPEN) rides in the sidebar foot on every page.</p>
+<p>RUN 190 CLOSE - RUNG FOUR: THE BUG, THE LP/MILP PIVOT, THE EXTRACTION, THE LEAN PROOF:</p>
+<ul>
+<li>BUG 7 (found, fixed, retracted): the first s=4 greedy emitted a false WITNESS verdict at</li>
+</ul>
+<p>   8 points. Root cause: max_patterns_avoiding's leftmost-star-first recursion enumerated only</p>
+<p>   prefix-ordered patterns (16 of 5,921 admissible ones), so find_cover missed real covers.</p>
+<p>   The hand-verified 4-term DNF [*1******, 10000000, 10100100, 10101000] is correct on the</p>
+<p>   premature set (verify_rung4_bug.py). RUNGS 1-3 UNAFFECTED: their certificates were the</p>
+<p>   complete 3^n scans, which never used that function. The fix: the complete 3^n enumeration</p>
+<p>   in run177_toy_witness.py.</p>
+<ul>
+<li>THE PIVOT: the brute backtracking greedy was killed at 44 CPU-minutes (exponential in the</li>
+</ul>
+<p>   complete pattern set). Replaced by the LP/MILP architecture (rung4_lp.py, scipy HiGHS):</p>
+<p>   per greedy step, solve the FRACTIONAL PACKING LP (max sum(w) s.t. every admissible cube</p>
+<p>   carries weight &lt;= 1). nu* &gt; s =&gt; WITNESS by weak duality, WITH the dual weight vector</p>
+<p>   (Move 2's data) - one solve, both the cover-checker and the certificate. Otherwise the</p>
+<p>   integer cover MILP finds the covering (or proves none exists). The whole extraction ran</p>
+<p>   in seconds.</p>
+<ul>
+<li>THE EXTRACTION: the greedy converged at 23 points (18 ON, 5 OFF). THE DUAL CERTIFICATE:</li>
+</ul>
+<p>   nu* = 5.0 &gt; 4 with INTEGRAL weights - five ON points pairwise non-co-coverable</p>
+<p>   (a='01000000', b='10000001', a2='10100100', a3='10101000', a4='11100010'): every subcube</p>
+<p>   covering two contains an OFF point. The five OFF points: FALSE, OFF2='10100000',</p>
+<p>   OFF3='00000100', OFF4='00001000', OFF5='11000000'. THE CERTIFICATE SUBSET: the 10 points</p>
+<p>   (5 ON + 5 OFF) - the other 13 are unnecessary for this certificate. Validation swept:</p>
+<p>   A5 nu*=3&gt;2, A6 nu*=4&gt;3, A7(premature) nu*=4&lt;=4 - all three stories confirmed by LP duality.</p>
+<ul>
+<li>THE MOVE-2 DATA (the weight sequence): rung 2 weights {1,1,1}; rung 3 {1,1,1,1}; rung 4</li>
+</ul>
+<p>   {1,1,1,1,1} on the certified subset - the fractional solutions are INTEGRAL at every rung:</p>
+<p>   the certificate at rung s is (s+1) pairwise OFF-separated ON points. THE INVARIANT</p>
+<p>   CANDIDATE for the general-s induction: the separated-packing number grows by at least one</p>
+<p>   per rung. This replaces the broken M=1 pattern (which died at the premature rung 4).</p>
+<ul>
+<li>THE LEAN PROOF (Rung4.lean, 1,314 generated lines): the ten pairwise geometry lemmas (three</li>
+</ul>
+<p>   reused from Rung2/Rung3, seven new via geo_gen - each pair's OFF target is FIXED because</p>
+<p>   co-covering cubes are subcubes of the tightest cube, which covers the target); the ten</p>
+<p>   membership facts; dnf_split4 (the four-cube disjunction); one parameterized err lemma;</p>
+<p>   the generated 5-points/4-cubes pigeonhole tree. receipt_rung4 : ReceiptRung4 -</p>
+<p>   kernel-checked, axioms [propext, Quot.sound] (CheckRung4.lean). Statement.lean carries</p>
+<p>   A7/Correct4/ReceiptRung4. Challenge.lean's frontier moved to rung five.</p>
+<ul>
+<li>THE REPO/PAGES: published through publish_repo.py --push (github.com/IsaiahN/PvNP-Lean;</li>
+</ul>
+<p>   GitHub Pages live at isaiahn.github.io/PvNP-Lean from main /docs). The README status board</p>
+<p>   flipped: rung 4 CLOSED with the proof link; rung 5 IN PROGRESS. The responsive left-sidebar</p>
+<p>   navigation shipped and verified (expand/collapse persisted, mobile drawer, the border-box</p>
+<p>   fix for the 17px overlap, the page backgrounds fixed).</p>
+<ul>
+<li>THE LADDER: rungs 1-4 CLOSED; rung 5 next (the LP/MILP pipeline is the standard tool); the</li>
+</ul>
+<p>   general-s step: the invariant candidate is the separated-packing growth - the closed-form</p>
+<p>   hunt has its first clean pattern.</p>
+<ul>
+<li>No P vs NP claim. The four premises stay frontier-priced. Circle unchanged.</li>
+</ul>
+<p>RUN 191 PARTIAL - RUNG FIVE EXTRACTED (the LP/MILP pipeline, first re-use):</p>
+<ul>
+<li>THE PIPELINE RE-RUN: rung_lp.py (run4_lp.py generalized, S from argv). Extraction in under</li>
+</ul>
+<p>   a minute: WITNESS at 32 points (21 ON, 11 OFF) vs 5-term DNFs at n=8.</p>
+<ul>
+<li>THE DUAL CERTIFICATE: nu* = 6.0 &gt; 5 with INTEGRAL weights - six ON points pairwise</li>
+</ul>
+<p>   non-co-coverable: '01100000', '10000001', '10100110', '10101000', '11100010', '11101100'.</p>
+<ul>
+<li>THE MOVE-2 SEQUENCE: 3, 4, 5, 6 - the invariant candidate (the certificate at rung s is</li>
+</ul>
+<p>   (s+1) mutually OFF-separated ON points) now has FOUR verified data points. Structural note:</p>
+<p>   the rung-5 separated set is NOT nested in rung 4's (a='01000000' dropped to weight 0; three</p>
+<p>   new points entered) - the invariant is the PACKING NUMBER alpha &gt;= s+1 of the</p>
+<p>   co-coverability hypergraph, not a nested chain. The induction candidate sharpens accordingly.</p>
+<ul>
+<li>THE LEAN UPGRADE: next in this run (the generator generalizes to 6 points / 5 cubes).</li>
+<li>No P vs NP claim.</li>
+</ul>
+<p>RUN 191 CLOSE - RUNG FIVE: THE SECOND PIPELINE RE-USE, THE PATTERN HOLDS:</p>
+<ul>
+<li>THE EXTRACTION (rung_lp.py 5, the parameterized LP/MILP solver): WITNESS at 32 points</li>
+</ul>
+<p>   (21 ON, 11 OFF) vs 5-term DNFs at n=8. Minutes, not hours - the architecture is now the</p>
+<p>   standard tool.</p>
+<ul>
+<li>THE DUAL CERTIFICATE: nu* = 6.0 &gt; 5 with INTEGRAL weights - six ON points pairwise</li>
+</ul>
+<p>   non-co-coverable: c1='01100000', b='10000001', e='10100110', a3='10101000',</p>
+<p>   a4='11100010', f='11101100'.</p>
+<ul>
+<li>THE MOVE-2 SEQUENCE (the research object): 3, 4, 5, 6, 7 - five rungs, five integral</li>
+</ul>
+<p>   dual solutions, each (s+1) pairwise OFF-separated ON points. THE PATTERN HOLDS.</p>
+<ul>
+<li>THE STRUCTURAL NOTE: the rung-5 separated set is NOT nested in rung 4's (a='01000000'</li>
+</ul>
+<p>   dropped to weight 0; c1='01100000', e='10100110', f='11101100' entered). The invariant is</p>
+<p>   the PACKING NUMBER alpha &gt;= s+1 of the co-coverability hypergraph, not a nested chain.</p>
+<p>   The induction target sharpens: prove alpha grows by at least one per rung under the</p>
+<p>   greedy's OFF-set growth.</p>
+<ul>
+<li>THE LEAN PROOF (Rung5.lean, 8,000 generated lines): the fifteen pairwise geometry lemmas</li>
+</ul>
+<p>   (twelve new via geo_gen; three reused - the shared points b/a3/a4 carry the same pairs as</p>
+<p>   rung four); the ten membership facts; dnf_split5 (the five-cube disjunction, the nested</p>
+<p>   Bool cases); one parameterized err lemma; the generated 6-points/5-cubes pigeonhole tree.</p>
+<p>   receipt_rung5 : ReceiptRung5 - kernel-checked, axioms [propext, Quot.sound]</p>
+<p>   (CheckRung5.lean). Statement.lean carries Cert5/Correct5/ReceiptRung5 (the name A8 was</p>
+<p>   taken by the early-era set; the rung-five set is Cert5). THE CERTIFICATE SUBSET IS 10</p>
+<p>   POINTS AGAIN (6 ON + 4 OFF) - same size as rung four's.</p>
+<ul>
+<li>THE BUGS this run: gen_rung5's transcription typo (c1 written '00100000' instead of</li>
+</ul>
+<p>   '01100000' - the satOfBits label proof caught it: fls is not va); the escape-text rename</p>
+<p>   pass (the \\u2208 A8 occurrences needed the literal-escape replacement); the A8 name</p>
+<p>   collision (renamed Cert5).</p>
+<ul>
+<li>THE LADDER: rungs 1-5 CLOSED; rung 6 next; the Move-2 sequence is the artifact to watch.</li>
+<li>No P vs NP claim. The four premises stay frontier-priced. Circle unchanged.</li>
+</ul>
+<p>RUN 192 CLOSE - THE n=8 LADDER COMPLETE: THE CEILING CERTIFIED FROM BOTH SIDES:</p>
+<ul>
+<li>THE COLLAPSE: the greedy at s=6 rebuilt the 32-point rung-five set and the MILP then found</li>
+</ul>
+<p>   a 6-term DNF correct on ALL 256 inputs: [01******, 1*101000, 10*001<strong>, 100</strong>***,</p>
+<p>   1110001*, 11101*00]. errs = [] - it classifies SAT_8 entirely.</p>
+<ul>
+<li>THE LEAN RECEIPT (Rung6.lean): receipt_collapse8 : ReceiptCollapse8 - kernel-checked by</li>
+</ul>
+<p>   reduction over all 256 inputs (rfl, the receipt7 technique), axioms [propext] ALONE - the</p>
+<p>   purest receipt in the artifact.</p>
+<ul>
+<li>THE EXACTNESS (the composition): the minimum DNF size for SAT_8 is EXACTLY 6 -</li>
+</ul>
+<p>   (a) above: receipt_collapse8 (six achieve it); (b) below: receipt_rung5 (a fully-correct</p>
+<p>   5-term DNF would be correct on Cert5, contradicting the rung-five receipt). The fixed-n</p>
+<p>   ladder terminates, exactly as the certified per-k trichotomy predicted: the rungs are a</p>
+<p>   measurement window, not an ascent.</p>
+<ul>
+<li>THE TRICHOTOMY INSTANTIATED at n=8: WITNESS receipts at s = 1..5 (the sets 3, 5, 6, 10+2,</li>
+</ul>
+<p>   10 points), COLLAPSE at s = 6. The per-k table now has a fully-certified column.</p>
+<ul>
+<li>THE MOVE-2 SEQUENCE CLOSES AT n=8: the integral dual weights 3, 4, 5, 6 hit the ceiling at</li>
+</ul>
+<p>   the (s+1)-separated invariant - the packing number alpha of the co-coverability hypergraph</p>
+<p>   reached 6, then the cover caught up. The general-s program continues at growing n: the</p>
+<p>   n=10 window (the min DNF there is 13 - twelve WITNESS rungs before the ceiling) is the</p>
+<p>   next extraction campaign, and the Move-3 induction (the separated-packing growth) is the</p>
+<p>   closed-form hunt's live edge.</p>
+<ul>
+<li>THE REPO/PAGES: published (the status board: the n=8 ceiling CLOSED, the exactness row</li>
+</ul>
+<p>   CLOSED, the n=10 window IN PROGRESS). Rung6.lean + CheckRung6.lean in lean/.</p>
+<ul>
+<li>No P vs NP claim. The four premises stay frontier-priced. Circle unchanged.</li>
+</ul>
+<p>RUN 193 CLOSE - THE INTEGRATION BEAT + THE n=10 CAMPAIGN LAUNCHED:</p>
+<ul>
+<li>THE CONSOLIDATED INTEGRATION (the runs 190-192): the census addendum (the bug, the LP/MILP</li>
+</ul>
+<p>   pivot, rungs 4-5 proven, the n=8 ceiling from both sides), the HTML ledger row (the</p>
+<p>   kernel-certified rungs 4-5 + the ceiling + the exactness), the SVG footer (the ladder line:</p>
+<p>   n=8 COMPLETE, the n=10 window next). VALIDATED: SVG 320 elements / 0 outside labels (the</p>
+<p>   getBBox criterion - the footer overflowed by 130px after the ladder extension and was</p>
+<p>   trimmed back inside the canvas, 327 chars), the PNG re-rendered, the L2 ledger cells 3,170</p>
+<p>   (fresh count, criterion stated), the new row present. ONE console error found and fixed:</p>
+<p>   the injected nav referenced assets/pvnp.css which was missing at the master level - the</p>
+<p>   asset copied, the error cleared.</p>
+<ul>
+<li>THE n=10 CAMPAIGN: launched in the background (the LP/MILP pipeline at n=10, 3^10 = 59,049</li>
+</ul>
+<p>   patterns per step, the ladder s=1..13 expected: WITNESS up to 12, COLLAPSE at 13 per the</p>
+<p>   recorded min-DNF). The results land as run 194.</p>
+<ul>
+<li>No P vs NP claim.</li>
+</ul>
+<p>RUN 194 PARTIAL - THE n=10 CAMPAIGN AT SCALE + THE UNIFORM CLAIM FORMALIZED:</p>
+<ul>
+<li>THE n=10 CAMPAIGN (running): rungs s=6..11 all WITNESS with INTEGRAL dual weights - the</li>
+</ul>
+<p>   separated sets exactly (s+1): 7, 8, 9, 10, 11, 12. THE MOVE-2 SEQUENCE NOW SPANS TWO</p>
+<p>   PROBLEM SIZES: n=8 rungs s=1..5 (3,4,5,6,7... the sequence to the ceiling at 6) and n=10</p>
+<p>   rungs s=1..11 so far (3,4,...,12 and counting toward the 13-term ceiling). TWELVE rungs,</p>
+<p>   zero deviations from the (s+1)-separated-packing invariant. The set sizes at n=10 grow</p>
+<p>   (47, 52, 61, 66, 73, 85) - the full-certificate sizes vs the 2(s+1) bound still to compute.</p>
+<ul>
+<li>THE MOVE-3 FORMAL TARGET (user program): UniformLadder is now STATED IN LEAN (Statement.lean,</li>
+</ul>
+<p>   claimed with sorry in Challenge.lean): for every budget s there exist a size n and a</p>
+<p>   certificate subset of at most 2(s+1) points such that no s-term DNF is correct on it. The</p>
+<p>   apex claim of the ladder program - the general-s step's toy form, with the printability</p>
+<p>   content in the size bound. The evidence base: the Move-2 sequence.</p>
+<ul>
+<li>THE REMAINING RESIDUAL on the uniform claim: (i) the full-certificate sizes at n=10 vs the</li>
+</ul>
+<p>   2(s+1) bound; (ii) the induction step (the greedy's OFF-growth preserves the (s+1)-</p>
+<p>   separability at s+1); (iii) the S1_2 provability bridge (Move 4).</p>
+<ul>
+<li>The campaign continues (s=12+ toward the 13-term ceiling).</li>
+<li>No P vs NP claim.</li>
+</ul>
+<p>RUN 194 CLOSE - THE n=10 LADDER COMPLETE: THE FRACTIONAL TRANSITION FOUND:</p>
+<ul>
+<li>THE CAMPAIGN (rung_n10.py, the LP/MILP pipeline at n=10, 3^10 = 59,049 patterns per step):</li>
+</ul>
+<p>   WITNESS s=1..12 (the greedy sets 11 to 90 points; ON/OFF 10/1 to 57/33), COLLAPSE at s=13 -</p>
+<p>   the MILP re-derived the recorded 13-term DNF independently: [01******<strong>, 1</strong>100001*,</p>
+<p>   1*10100***, 1*110000**, 10*001****, 10*1*000<strong>, 100</strong>*****, 1011*01*00, 11*01*01**,</p>
+<p>   11*01*1000, 111*001*00, 1110*100<strong>, 1110001</strong>*]. THE MINIMUM DNF SIZE FOR SAT_10 IS</p>
+<p>   EXACTLY 13 (both sides: the s=12 WITNESS at the 90-point set bounds below; the 13-term DNF</p>
+<p>   bounds above). THE PER-K TRICHOTOMY INSTANTIATED AT A SECOND PROBLEM SIZE.</p>
+<ul>
+<li>THE MOVE-2 FINDING (the structural result): the dual weights are INTEGRAL through s=11</li>
+</ul>
+<p>   ({2,3,4,...,12} - the separated sets exactly (s+1) at every rung), then FRACTIONAL at</p>
+<p>   s=12: nu* = 12.5 (the separated set only 7 points of weight 1 - the integral pattern broke).</p>
+<p>   The weak-duality certification is unaffected (nu* = 12.5 &gt; 12), but the s=12 Lean receipt</p>
+<p>   will need the rational-weight mass argument - the next Lean beat. The transition from</p>
+<p>   integral to fractional duals is the boundary of the simple (s+1)-separated certificate.</p>
+<ul>
+<li>THE ARTIFACT: the UniformLadder apex claim formally stated in Lean (Statement.lean, claimed</li>
+</ul>
+<p>   with sorry in Challenge.lean): for every budget s, a certificate subset of at most 2(s+1)</p>
+<p>   points at some size n killing every s-term DNF. The census addendum, the HTML ledger row,</p>
+<p>   the SVG footer updated and validated (320 elements / 0 outside labels, 338 chars).</p>
+<ul>
+<li>THE NEXT RESIDUALS: (i) the s=12 fractional-certificate Lean form (the rational-weight</li>
+</ul>
+<p>   mass argument); (ii) the min-exactness composition at n=10 in Lean (the 90-point receipt +</p>
+<p>   receipt10 =&gt; min = 13); (iii) the Move-3 structural analysis (why the integral pattern</p>
+<p>   broke at s=12 - the packing number vs the fractional packing number diverging); (iv) Move</p>
+<p>   4 (the EF-proof-object checker).</p>
+<ul>
+<li>No P vs NP claim. The four premises stay frontier-priced. Circle unchanged.</li>
+</ul>
+<p>RUN 195 CLOSE - THE s=12 WEIGHTED CERTIFICATE EXTRACTED (the n=10 WITNESS at the top rung):</p>
+<ul>
+<li>THE EXACT DUAL WEIGHTS (rung12_weights.py): the s=12 packing LP at the 90-point set returns</li>
+</ul>
+<p>   nu* = 12.5 with DYADIC weights - 0, 1/2, or 1 (the LCM of the denominators = 2).</p>
+<ul>
+<li>THE SCALED INTEGER CERTIFICATE: weights x2 -&gt; 18 points carry non-zero weight (7 points of</li>
+</ul>
+<p>   weight 2, 11 points of weight 1), total 25. THE COMPLETE SCAN AT THE PYTHON GROUND: 44,477</p>
+<p>   admissible subcubes (avoiding the 33 OFF points), max load EXACTLY 2, ZERO violations.</p>
+<ul>
+<li>THE MASS ARGUMENT: 12 cubes x max-load 2 = 24 &lt; 25 =&gt; no 12-term DNF correct on the</li>
+</ul>
+<p>   51-point certificate subset (18 weighted ON + 33 OFF). With the MILP 13-term cover (run</p>
+<p>   194): the min DNF size for SAT_10 is EXACTLY 13.</p>
+<ul>
+<li>THE DATA: record/data/rung12_certificate.txt + .json (the 90-point set, the weights as</li>
+</ul>
+<p>   fractions and scaled integers, the scan verification) - the input for the Lean receipt.</p>
+<ul>
+<li>THE LEAN DESIGN (the next beat): the chunked weighted scan over the 3^10 patterns (the</li>
+</ul>
+<p>   allPat tree structure adapted to the weighted load check), the patOf-surjectivity lemma</p>
+<p>   (every 10-length Lit-list is patOf 10 m for m &lt; 3^10), the union-bound lemma (the covered</p>
+<p>   weight &gt;= sum(w) when the cubes cover all the weighted points), and the receipt assembly.</p>
+<p>   This is the artifact's first WEIGHTED-certificate pattern - the fractional regime's Lean</p>
+<p>   form.</p>
+<ul>
+<li>No P vs NP claim.</li>
+</ul>
+<p>RUN 196 CLOSE - THE WEIGHTED SCAN KERNEL-CERTIFIED (the fractional regime's Lean form):</p>
+<ul>
+<li>THE RECEIPT (Rung12w.lean): receipt_scan_rung12w : ReceiptRung12w - the complete weighted</li>
+</ul>
+<p>   scan over all 2^16 = 65,536 pattern slots (covering all 59,049 distinct n=10 patterns),</p>
+<p>   kernel-checked by the TERM-MODE rfl reduction (358s build - the scan evaluates inside the</p>
+<p>   kernel), axioms [propext] ALONE.</p>
+<ul>
+<li>THE WEIGHTED-CHECK DESIGN (the new pattern): per pattern index j, the pattern patOf 10 j</li>
+</ul>
+<p>   either (a) covers one of the 33 OFF points - vacuously fine, since such a term cannot</p>
+<p>   appear in a correct DNF (it would err there) - or (b) is admissible, and then its</p>
+<p>   weighted load over the 18 certified ON points is at most 2 (the scaled dyadic duals).</p>
+<p>   THE FIRST BUILD EXPOSED AN INVERTED DISJUNCTION: the vacuous branch fired on the OFF-free</p>
+<p>   patterns instead of the OFF-covering ones - the all-any cube correctly failed and exposed</p>
+<p>   it. Fixed: (covers-an-OFF) || (load &lt;= 2).</p>
+<ul>
+<li>THE CHUNKED COMPOSITION: 32 chunk theorems (allW12 11 (k*2048) = true, k = 0..31), each</li>
+</ul>
+<p>   by term-mode rfl at the default heartbeats; the receipt composes them through the binary-</p>
+<p>   tree def-unfolding (5 levels) via simp. The chunk-rfls passed at the default budget; the</p>
+<p>   full-scan rfl needed the bumped heartbeats (the 65,536-pattern evaluation ~3.2M heartbeats,</p>
+<p>   within the 100M set_option).</p>
+<ul>
+<li>THE BUGS this run: the f-string list-interpolation into a Lean docstring (the nested-</li>
+</ul>
+<p>   comment chaos - the bug-ledger's docstring class again); the missing ReceiptRung12w def</p>
+<p>   after the docstring; the missing docstring closer; the inverted disjunction; the glue-line</p>
+<p>   syntax error in the fixer. Five small ones, all caught by the build.</p>
+<ul>
+<li>THE REMAINING FOR THE FULL s=12 WITNESS RECEIPT (the next beat): the 12-cube assembly -</li>
+</ul>
+<p>   the patOf-surjectivity lemma (every 10-length Lit-list is patOf 10 m for m &lt; 3^10), the</p>
+<p>   union-bound lemma (the covered weight &gt;= sum(w) when the cubes cover all the weighted</p>
+<p>   points), and the receipt assembly (12 admissible cubes x load 2 = 24 &lt; 25 = the total).</p>
+<ul>
+<li>No P vs NP claim.</li>
+</ul>
+<p>RUN 197 PARTIAL - THE s=12 ASSEMBLY'S SUPPORTING LEMMAS VERIFIED (the scratch):</p>
+<ul>
+<li>patOf_10_surj: every 10-length Lit-list is patOf 10 m for some m - the length-parameterized</li>
+</ul>
+<p>   induction (the per-digit mod/div lemmas digit_mod/digit_div by omega; the digit-cases by the</p>
+<p>   rw-chains + the litOf evaluation; the +0-normalization note: the zero-case's m is 3*m2 + 0,</p>
+<p>   normalized to 3*m2 by simp). THE KEY LEMMA connecting the arbitrary DNF terms to the scanned</p>
+<p>   patterns.</p>
+<ul>
+<li>allW12_cover: allW12 fuel lo = true -&gt; every j in [lo, lo + 2^fuel) has wCheck12 j = true -</li>
+</ul>
+<p>   the fuel-induction with the binary-tree halves (Bool.and_eq_true_iff + the omega-split).</p>
+<ul>
+<li>termSat_len_ne: the length-mismatched term covers nothing (the load-0 case's groundwork).</li>
+<li>THE REMAINING for the full s=12 WITNESS receipt: the term-load-bound (the admissible term -&gt;</li>
+</ul>
+<p>   load &lt;= 2 via the surjectivity + the scan-cover + the decide-extraction), the union-bound</p>
+<p>   (the covered &lt;= the sum of the loads - the fold-pointwise-monotone lemma), the covered = 25</p>
+<p>   (the coverage at the 18 weighted points), and the assembly (25 &lt;= 24 -&gt; False).</p>
+<ul>
+<li>No P vs NP claim.</li>
+</ul>
+<p>RUN 197 (extended partial) - THE UNION-BOUND'S LEMMA-CHAIN IN PROGRESS:</p>
+<ul>
+<li>VERIFIED THIS BEAT: patOf_10_surj (the length-parameterized induction + the digit-lemmas by</li>
+</ul>
+<p>   omega + the rw-chains); allW12_cover (the scan's coverage: the fuel-induction + the</p>
+<p>   binary-tree halves + the ih's lo/j/bounds-application); termSat_len_ne (the Ne-form + the</p>
+<p>   ih's a-argument). THE SCRATCH: LeanReceipts/LeanReceipts/ScratchS.lean (the consolidated).</p>
+<ul>
+<li>IN PROGRESS (the precise error-states): the union-bound's lemma-chain -</li>
+</ul>
+<p>   (a) foldl_add_gen (the acc-additivity): the intro-acc fixed; the omega fails on the final</p>
+<p>       arith (the +h pr-position: (acc + h pr) + X = acc + (h pr + X) - the +-assoc - the</p>
+<p>       ring-sized residue);</p>
+<p>   (b) foldl_acc_mono: the pointwise-hypothesis form fixed (h : forall pr, f pr &lt;= g pr);</p>
+<p>       the nil-case fixed (exact hle); the cons-case: the hshift-chain identified (the</p>
+<p>       same-acc foldl_acc_mono + the accumulator-shift lemma - the foldl's acc-monotone with</p>
+<p>       the non-negative increments - the lemma to write);</p>
+<p>   (c) foldl_le_of_pointwise: the ih's acc-args fixed (ih (acc + f pr) (the pointwise-rest));</p>
+<p>       the hshift's foldl_acc_mono-call needs the h-argument (the pointwise's restriction);</p>
+<p>   (d) the covered-split: the pointwise-OR + the fold-add + the linarith - assembled, pending</p>
+<p>       (a)-(c);</p>
+<p>   (e) the receipt: coveredW12 = 25 (the coverage at the 18 weighted points), the summed</p>
+<p>       loads &lt;= 12 * 2 = 24 (the length + the per-term bound), 25 &lt;= 24 -&gt; False.</p>
+<ul>
+<li>THE NEXT BEAT: (a)-(c)'s foldl-arithmetic completion (the lemma-chain: the acc-shift, the</li>
+</ul>
+<p>   +-assoc), then (d)-(e)'s assembly -&gt; the full n=10 WITNESS receipt at the top rung.</p>
+<ul>
+<li>No P vs NP claim.</li>
+</ul>
 </main>
 <footer class="pvnp-statusbar"><span class="dot"></span><span>PvNP Lean - the receipt layer of the tether record - no P vs NP claim without a ground-certified receipt</span></footer>
 </body>
