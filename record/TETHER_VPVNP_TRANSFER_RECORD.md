@@ -11259,3 +11259,21 @@ RUN 193 CLOSE - THE INTEGRATION BEAT + THE n=10 CAMPAIGN LAUNCHED:
    patterns per step, the ladder s=1..13 expected: WITNESS up to 12, COLLAPSE at 13 per the
    recorded min-DNF). The results land as run 194.
  - No P vs NP claim.
+
+RUN 194 PARTIAL - THE n=10 CAMPAIGN AT SCALE + THE UNIFORM CLAIM FORMALIZED:
+ - THE n=10 CAMPAIGN (running): rungs s=6..11 all WITNESS with INTEGRAL dual weights - the
+   separated sets exactly (s+1): 7, 8, 9, 10, 11, 12. THE MOVE-2 SEQUENCE NOW SPANS TWO
+   PROBLEM SIZES: n=8 rungs s=1..5 (3,4,5,6,7... the sequence to the ceiling at 6) and n=10
+   rungs s=1..11 so far (3,4,...,12 and counting toward the 13-term ceiling). TWELVE rungs,
+   zero deviations from the (s+1)-separated-packing invariant. The set sizes at n=10 grow
+   (47, 52, 61, 66, 73, 85) - the full-certificate sizes vs the 2(s+1) bound still to compute.
+ - THE MOVE-3 FORMAL TARGET (user program): UniformLadder is now STATED IN LEAN (Statement.lean,
+   claimed with sorry in Challenge.lean): for every budget s there exist a size n and a
+   certificate subset of at most 2(s+1) points such that no s-term DNF is correct on it. The
+   apex claim of the ladder program - the general-s step's toy form, with the printability
+   content in the size bound. The evidence base: the Move-2 sequence.
+ - THE REMAINING RESIDUAL on the uniform claim: (i) the full-certificate sizes at n=10 vs the
+   2(s+1) bound; (ii) the induction step (the greedy's OFF-growth preserves the (s+1)-
+   separability at s+1); (iii) the S1_2 provability bridge (Move 4).
+ - The campaign continues (s=12+ toward the 13-term ceiling).
+ - No P vs NP claim.

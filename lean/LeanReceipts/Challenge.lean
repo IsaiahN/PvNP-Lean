@@ -25,6 +25,9 @@ only (the 6-term DNF correct on all 256 inputs; with receipt_rung5 the minimum D
 for SAT_8 is exactly 6 - the fixed-n ladder terminates, as the trichotomy predicts).
 CLAIMED, OPEN: the n=10 window (the rungs at n=10 up to its 13-term ceiling) and the
 general-s program at growing n.
+CLAIMED, OPEN (the Move-3 formal target): UniformLadder - for every budget s, a certificate
+subset of at most 2(s+1) points at some size n killing every s-term DNF. The apex claim of
+the ladder program; the (s+1)-separated-packing data is its evidence base.
 -/
 theorem claimed_receipt7 : Receipt7 := by sorry
 theorem claimed_receipt8 : Receipt8 := by sorry
@@ -32,3 +35,8 @@ theorem claimed_receipt_s2wall : ReceiptS2Wall := by sorry
 theorem claimed_receipt10 : Receipt10 := by sorry
 theorem claimed_receipt10w : Receipt10w := by sorry
 theorem claimed_receipt_general : ReceiptGeneral := by sorry
+
+/-- THE UNIFORM LADDER CLAIM (the Move-3 formal target): for every budget s, a
+certificate subset of at most 2(s+1) points at some size n killing every s-term DNF. The
+apex claim of the ladder program. -/
+theorem claimed_uniform_ladder : UniformLadder := by sorry

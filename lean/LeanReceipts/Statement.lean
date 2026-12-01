@@ -337,3 +337,18 @@ def check8full : Bool := (List.range 256).all (fun n => dnf8n n == satOfBits (bi
 /-- COLLAPSE at n=8: SAT_8 has a 6-term DNF. With ReceiptRung5 (no 5-term DNF is correct
 on Cert5), the minimum DNF size for SAT_8 is exactly 6: the n=8 ladder terminates. -/
 def ReceiptCollapse8 : Prop := check8full = true
+
+/-! ### The uniform ladder claim (the Move-3 formal target, OPEN) -/
+
+/-- THE UNIFORM LADDER CLAIM: for every budget s there exist a problem size n and a
+certificate subset of at most 2(s+1) points such that no s-term DNF is correct on it.
+The measured data: n=8 runs s=1..5 (the sets 3, 5, 6, 10, 10 points - all within the bound);
+n=10 runs s=1..11 so far (the separated sets 7..12 - the full-certificate sizes still to
+compute). This is the general-s step's toy form: the printability content is the size bound.
+The Move-2 sequence (the integral dual weights 3, 4, 5, 6, 7, ... and the (s+1)-separated
+packing at every measured rung) is the evidence base; the proof is the open frontier. -/
+def UniformLadder : Prop :=
+  ∀ s : Nat, ∃ (n : Nat) (cert : List (List Bool)),
+    (∀ a ∈ cert, a.length = n) ∧ cert.length ≤ 2 * (s + 1) ∧
+    (∀ terms : List (List Lit), terms.length = s →
+      ¬ ∀ a ∈ cert, dnfVal terms a == satOfBits a)
