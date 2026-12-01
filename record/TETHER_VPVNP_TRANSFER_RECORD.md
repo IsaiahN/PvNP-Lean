@@ -12036,3 +12036,23 @@ dividend): the entry-order's arc CONFIRMED AT THE THIRD WINDOW:
    that stall pay half and add no new family; the rungs that add families run clean) -
    the rule-guess session's next observation to explain.
 - No P vs NP claim. Circle unchanged.
+
+RUN 230 - THE RULE-GUESS SESSION, STRUCTURED OPENING: the family-entry table E(n, f) - the
+first rung where each shape-family appears at each window - assembled across all three
+windows. THE TABLE: n=8 (tau=6): atoms at s=1, towers at s=2-3, the AND/OR mix at s=4-5,
+FAIL at 5, COLLAPSE at 6. n=10 (tau=13): atoms 1, towers 2, N(ANDs) 4, bare-ANDs 6, ORs 9,
+negated-ORs 12. n=12 (tau>=21): atoms+towers by <=9 (the pre-resume batch), N(ANDs) 10-13,
+negated-ORs 14, bare-ANDs 15-20. THE FIRST CANDIDATE RULE (priced, not claimed):
+   GUESS-A: the family-entry points are TAU-RELATIVE - E(n, f) = tau(n) - offset(f), with
+   the offsets per family (n=10's: atoms 12, towers 11, N(ANDs) 9, bare-ANDs 7, ORs 4,
+   negated-ORs 1). The test: the n=8 offsets (tau=6: towers at tau-4, the AND/OR mix at
+   tau-2) must match the n=10 offsets' pattern - they do NOT yet (the n=8 window's small
+   families coarse together) - the candidate is PARTIALLY consistent, needs the n=14
+   datum to break the tie. GUESS-B: the entries are n-linear per family - under-determined
+   on two precise windows. GUESS-C (the mechanism): a family enters at the smallest s
+   where its representative shapes' cover-need exceeds s - circular as stated, needs the
+   representative-extraction to sharpen. THE NEXT MOVES: (1) the tau(12) datum from the
+   re-ranged sweep completes the third window's offsets; (2) the n=14 window gives the
+   third precise E-row - the two candidate fits then face their first real tests. THE
+   SESSION REMAINS OPEN - the user's read of the tables is the joint part.
+- No P vs NP claim. Circle unchanged.
