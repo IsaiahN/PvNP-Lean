@@ -12069,3 +12069,20 @@ THE RANGE COMPLETES, collapse or not - the fourth window's value (the E-table's 
 test, the fourth point on the depth/ceiling/track curves) exceeds tau(12)'s exact value.
 The old gate (n=14 waits for the ceiling) is retired.
 - No P vs NP claim. Circle unchanged.
+
+RUN 232 - THE BISECTION POLICY (the user's proposal, adopted with the two-goal split): the
+rung-verdict is self-contained per-s (the greedy re-derives from empty) and MONOTONE in s
+(WITNESS below the ceiling, COLLAPSE above) - the bisection predicate is valid. THE SPLIT:
+ - GOAL A (the tau VALUE, the guess-2 test): the current range s=21..28 already delivers
+   it - no collapse by 28 falsifies the sqrt(2)-guess's ~24 (tau >= 29). The bisection
+   accelerates only the bracket-widening: single cheap probes at s=36, s=44, ... on
+   range-completion if the range comes back all-WITNESS, until the bracket is tight.
+ - GOAL B (the ladder as DATA, the rule-session): the bisection's probes are sparse
+   samples and the high-s probes are the EXPENSIVE solves - the rule needs the contiguous
+   rungs (the shape-entry points and the staggering live in the sequence), so the gaps
+   fill in linearly AFTER the bracket is known, and the fill's depth is gated on the
+   rule's actual need (the post-island Stratum-I tail, not the full 21+ range).
+ THE POLICY: on the range s=21..28's completion: all-WITNESS => two probe-solves (s=36,
+ s=44 as needed) for the bracket; the n=14 launch fires on range-completion regardless
+ (the run-231 policy unchanged); the gap-fill is data-priority-gated.
+- No P vs NP claim. Circle unchanged.
