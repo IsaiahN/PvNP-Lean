@@ -11128,3 +11128,9 @@ RUN 189 VALIDATION ADDENDUM (the honest re-measurement):
    after every substantial Lean update; the status header is the glanceable open/closed board.
    Validation: the hub and the doc pages rendered, zero console errors, the README table
    verified live on GitHub.
+ - THE SITE LIVE (this run, user request): GitHub Pages enabled from main /docs -
+   https://isaiahn.github.io/PvNP-Lean/ (build completed, verified reachable). The navigation
+   restyled as a responsive left sidebar: expand/collapse toggle with localStorage persistence,
+   icon-only collapsed mode, off-canvas drawer with a hamburger under 900px, content shift via
+   the pvnp-page marker. The repo layout: site/ renamed to docs/ (the Pages convention); the
+   sync script updated; the status pill (P ?= NP: OPEN) rides in the sidebar foot on every page.

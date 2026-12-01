@@ -8,21 +8,25 @@
 
 Last updated: 30 Nov 2026 (run 190 in flight)
 
-| Question | Status | Proof |
-|---|---|---|
-| P vs NP | **OPEN** (no claim, no receipt, no crossing) | n/a |
-| Rung 1: 3-point antichecker vs 1-term DNFs, every n >= 4 | **CLOSED (proven)** | [Solution.lean](lean/LeanReceipts/Solution.lean) |
-| Rung 2: 5-point set vs 2-term DNFs, n = 8 | **CLOSED (proven)** | [Rung2.lean](lean/LeanReceipts/Rung2.lean) |
-| Rung 3: 6-point set vs 3-term DNFs, n = 8 | **CLOSED (proven)** | [Rung3.lean](lean/LeanReceipts/Rung3.lean) |
-| The s = 2 wall (a 2-term DNF correct on the 3-point set) | **CLOSED (proven)** | [Solution.lean](lean/LeanReceipts/Solution.lean) |
-| COLLAPSE n = 7 (SAT_7 has a 3-term DNF) | **CLOSED (proven)** | [Solution.lean](lean/LeanReceipts/Solution.lean) |
-| COLLAPSE n = 10 (a 13-term DNF) | **CLOSED (proven)** | [Solution.lean](lean/LeanReceipts/Solution.lean) |
-| WITNESS n = 10 (balanced, 59,049 patterns) | **CLOSED (proven)** | [Solution.lean](lean/LeanReceipts/Solution.lean) |
-| WITNESS n = 12 (chunked certification) | **CLOSED (proven)** | [Chunk12.lean](lean/LeanReceipts/Chunk12.lean) |
-| Rung 4: the s = 4 extraction | **IN PROGRESS** (a machinery bug was found and fixed; re-extraction running) | [runs/verification/](runs/verification/) |
-| The general-s step (a uniform antichecker generator) | **OPEN, frontier-priced** | open problems |
-| EF not p-bounded; S1_2-provable anticheckers; E-hardness; OWFs | **OPEN, frontier-priced** | open problems |
-| P = NP or P != NP | **OPEN** | n/a |
+| Question | Status | Created | Last modified | Proof |
+|---|---|---|---|---|
+| P vs NP | **OPEN** (no claim, no receipt, no crossing) | n/a | n/a | n/a |
+| Rung 1: 3-point antichecker vs 1-term DNFs, every n >= 4 | **CLOSED (proven)** | 30 Nov 2026, 15:47 | 30 Nov 2026, 16:02 | [Solution.lean](lean/LeanReceipts/Solution.lean) |
+| Rung 2: 5-point set vs 2-term DNFs, n = 8 | **CLOSED (proven)** | 30 Nov 2026, 14:28 | 30 Nov 2026, 20:08 | [Rung2.lean](lean/LeanReceipts/Rung2.lean) |
+| Rung 3: 6-point set vs 3-term DNFs, n = 8 | **CLOSED (proven)** | 30 Nov 2026, 20:13 | 30 Nov 2026, 20:13 | [Rung3.lean](lean/LeanReceipts/Rung3.lean) |
+| The s = 2 wall (a 2-term DNF correct on the 3-point set) | **CLOSED (proven)** | 30 Nov 2026, 15:47 | 30 Nov 2026, 16:02 | [Solution.lean](lean/LeanReceipts/Solution.lean) |
+| COLLAPSE n = 7 (SAT_7 has a 3-term DNF) | **CLOSED (proven)** | 30 Nov 2026, 15:47 | 30 Nov 2026, 16:02 | [Solution.lean](lean/LeanReceipts/Solution.lean) |
+| COLLAPSE n = 10 (a 13-term DNF) | **CLOSED (proven)** | 30 Nov 2026, 15:47 | 30 Nov 2026, 16:02 | [Solution.lean](lean/LeanReceipts/Solution.lean) |
+| WITNESS n = 10 (balanced, 59,049 patterns) | **CLOSED (proven)** | 30 Nov 2026, 15:47 | 30 Nov 2026, 16:02 | [Solution.lean](lean/LeanReceipts/Solution.lean) |
+| WITNESS n = 12 (chunked certification) | **CLOSED (proven)** | 30 Nov 2026, 13:56 | 30 Nov 2026, 17:00 | [Chunk12.lean](lean/LeanReceipts/Chunk12.lean) |
+| Rung 4: the s = 4 extraction | **IN PROGRESS** (a machinery bug was found and fixed; the cover search now runs through the LP/MILP solver) | 30 Nov 2026, 17:20 | 1 Dec 2026 | [runs/verification/](runs/verification/) |
+| The general-s step (a uniform antichecker generator) | **OPEN, frontier-priced** | open problems | | |
+| EF not p-bounded; S1_2-provable anticheckers; E-hardness; OWFs | **OPEN, frontier-priced** | open problems | | |
+| P = NP or P != NP | **OPEN** | n/a | n/a | n/a |
+
+The Created and Last modified columns are the file-system times of the proof source that
+carries the receipt (NTFS creation and last-write, read by the sync script on every publish),
+so they cannot drift from the artifact.
 
 What "CLOSED (proven)" means here: the statement is compiled and checked by the Lean 4 kernel
 (pure core, version 4.36.0), with the axiom profile `[propext, Quot.sound]` printed by the
