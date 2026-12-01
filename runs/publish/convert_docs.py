@@ -42,6 +42,16 @@ def md_to_html(md):
     def close_lists():
         while list_stack:
             out.append('</' + list_stack.pop() + '>')
+    table_rows = []
+    def flush_table():
+        if not table_rows:
+            return
+        head = table_rows[0]
+        thead = '<thead><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in head) + '</tr></thead>'
+        tbody = ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>'
+                        for r in table_rows[1:])
+        out.append('<table>' + thead + '<tbody>' + tbody + '</tbody></table>')
+        table_rows.clear()
     for raw in md.split('\n'):
         if raw.strip().startswith('```'):
             if in_code:
@@ -53,6 +63,8 @@ def md_to_html(md):
         if in_code:
             code_buf.append(raw); continue
         s = raw.rstrip()
+        if not (s.strip().startswith('|') and '|' in s.strip()[1:]):
+            flush_table()
         if not s.strip():
             close_lists(); continue
         if s.startswith('---') and set(s.strip()) <= {'-'}:
@@ -79,16 +91,16 @@ def md_to_html(md):
             out.append('<li>' + inline(m.group(1)) + '</li>')
             continue
         if s.strip().startswith('|') and '|' in s.strip()[1:]:
-            close_lists()
             cells = [c.strip() for c in s.strip().strip('|').split('|')]
             if all(re.fullmatch(r':?-{2,}:?', c) for c in cells):
                 continue
-            if not out or '<tr>' not in out[-1] and '</thead>' not in out[-3 if len(out) >= 3 else -1:]:
-                pass
-            out.append('<table><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in cells) + '</tr></table>')
+            if not table_rows:
+                close_lists()
+            table_rows.append(cells)
             continue
         close_lists()
         out.append('<p>' + inline(s) + '</p>')
+    flush_table()
     close_lists()
     return '\n'.join(out)
 

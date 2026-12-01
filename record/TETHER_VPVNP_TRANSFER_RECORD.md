@@ -11567,3 +11567,14 @@ RUN 204 - THE SITE'S BANNER + LAYOUT PASS (the user's requests, all landed and p
  - NOTE: the why page is a doc page (no cards) - the card-grid work applies to the hub.
  - The n=12 campaign and the n=10 shape-catalog still streaming in the background.
  - No P vs NP claim. Circle unchanged.
+
+RUN 205 - THE HEARTBEAT BEAT: the queue-item (c) - the s=12 receipt's assembly. The named
+missing piece: the accumulator-shift lemma, rebuilt as the clean two-lemma chain:
+  (A) foldl_acc_mono: the foldl is monotone in its accumulator (the same f);
+  (B) foldl_le_of_pointwise: the pointwise domination at the same accumulator;
+  (C) the combination: acc <= acc2 -> the foldl f acc <= the foldl g acc2.
+The earlier both-accumulator single-lemma form was the wrong factorization - the omega's
+counterexamples showed the ih cannot carry the shifted accumulators directly; the chain
+factorization is the fix. The n=12 campaign at s=5 (integral, (s+1)-separated: nu* = 6 > 5)
+and the n=10 shape-catalog continue in the background.
+- No P vs NP claim.
