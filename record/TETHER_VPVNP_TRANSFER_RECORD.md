@@ -11521,3 +11521,30 @@ RUN 202 PARTIAL - THE n=12 CAMPAIGN RUNNING + THE s=12 ASSEMBLY'S OMEGA-RESIDUE:
    chain, then the covered = 25 and the receipt-assembly -> the full n=10 WITNESS receipt at
    s=12.
  - No P vs NP claim.
+
+RUN 203 - THE SHAPE-STRATA VISIBLE (the user's strata-hunch, confirmed at the n=8 catalog):
+ - THE CATALOG (catalog_shapes.py): every extracted point tagged by the formula-shape (the
+   parse-tree's structure). THE PATTERN: each rung's new points are the next FORMULA-SHAPE
+   FAMILY the previous cover could not classify:
+     s=1: the atoms (V ON, F OFF) + N(F) ON;
+     s=2: the double-negations N(N(F)) OFF, N(N(V)) ON;
+     s=3: the triple-negation N(N(N(F))) ON;
+     s=4: the BINARY CONNECTIVES ENTER (A(F,F) OFF, A(V,F) OFF, O(F,V) ON) + the FAIL-family
+          (the failed decodes, label OFF);
+     s=5: the binary orderings' rest (A(F,V) OFF, O(F,F) OFF, O(V,F) ON);
+     s=6: COLLAPSE - not a shape-family: the cover catches up.
+ - THE STRUCTURAL NOTES: (i) the negation-towers alternate ON/OFF by parity, and the
+   even-towers collapse value-wise (N(N(X)) has X's value), so only the ODD towers are ever
+   new; (ii) the failed-decodes (the unparsable encodings) enter at s=4 as the OFF-family -
+   the toy's label-0 regime's second family; (iii) the binary connectives enter AFTER the
+   negation towers exhaust, not before.
+ - THE CONSTRUCTION-RULE CANDIDATE (the closed-form hunt's first concrete guess): the
+   rung-(s+1)'s new points = the next shape-family's instances, padded to the encoding. THE
+   TEST: the rule should predict the n=10 rungs' new shapes without running the cover - the
+   prediction-check is mechanical (the catalog at n=10 vs the rule's output).
+ - THE STRATA-MODEL GAINS ITS SECOND AXIS: the strata are indexed BOTH by the certificate-
+   kind (the integral/fractional packing - the run-199 model) AND by the shape-family (the
+   atoms / the towers / the binaries / the fails). The two indexings' relation: the shape-
+   families' entry-order drives the packing-number's growth - the recursive determination's
+   candidate mechanism.
+ - No P vs NP claim. Circle unchanged.
