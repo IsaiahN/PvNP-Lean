@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why This Program Exists - PvNP Lean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pvnp.css">
+</head>
+<body>
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+<nav class="pvnp-sidebar" id="pvnp-sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
+  <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
+  <a class="navlink" href="literature_graph.html"><span class="ico">▤</span><span class="label">Literature Graph</span></a>
+  <a class="navlink" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
+  <a class="navlink" href="proto_instrument.html"><span class="ico">◔</span><span class="label">Proto Instrument</span></a>
+  <a class="navlink" href="record.html"><span class="ico">≡</span><span class="label">Record</span></a>
+  <a class="navlink" href="census.html"><span class="ico">▦</span><span class="label">Census</span></a>
+  <a class="navlink" href="receipts.html"><span class="ico">✓</span><span class="label">Receipts</span></a>
+  <a class="navlink" href="truth_table.html"><span class="ico">⊞</span><span class="label">Truth Table</span></a>
+  <a class="navlink" href="reversers.html"><span class="ico">⇄</span><span class="label">Reversers</span></a>
+  <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
+  <div class="side-sep"></div>
+  <div class="side-foot">
+    <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
+  </div>
+</nav>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
+<main class="pvnp-doc">
+<h2>Why this program exists</h2>
+<h3>Why a toy ladder instead of attacking P vs NP directly</h3>
+<p>Because direct attacks have a track record: every known technique dies on one of the certified</p>
+<p>walls (relativization, natural proofs, algebrization). The record's approach is to stop trying</p>
+<p>to prove the big thing and start building the small things that must be true if the big thing</p>
+<p>is true. If P is not equal to NP, then antichecker sets exist and are printable at every scale,</p>
+<p>so we build the smallest ones we can and measure how they grow. If P equals NP, then small</p>
+<p>DNFs or circuits compute SAT at sizes where we can check exhaustively, and we would find</p>
+<p>COLLAPSE receipts. Either way, the toy tells the truth, because everything in it is</p>
+<p>machine-checked.</p>
+<h3>Why Lean</h3>
+<p>Because the failure mode of this kind of work is not being wrong. It is thinking you are right.</p>
+<p>Agent flags like "constructs_set_A=true" appeared in this lineage's history and had to be</p>
+<p>downgraded to filters. A claim that is not machine-checked is a filter, never a verdict. Lean's</p>
+<p>kernel is the one judge in the loop that cannot be sweet-talked. That is the hard rule of this</p>
+<p>record, and it exists because the record caught itself making unverifiable claims more than</p>
+<p>once.</p>
+<h3>Why the s=12 assembly specifically</h3>
+<p>The honest certificate for the top n=10 rung is fractional: the first time the simple</p>
+<p>"separated points" pattern broke. Two things follow. First, the artifact needs the</p>
+<p>weighted-scan tool regardless: every future rung in a fractional regime will need it, and</p>
+<p>building it once, in Lean, is infrastructure; the alternative is the ladder stopping at the</p>
+<p>integrality boundary. Second, the boundary itself is data: the integral pattern held for eleven</p>
+<p>rungs and broke where the LP said it must. Any closed-form proof of the general-s claim (the</p>
+<p>geometric-series-style "uniform template") has to explain that transition, not just the clean</p>
+<p>part. You cannot write an induction that skips the place where its own invariant changed form.</p>
+<h3>Why keep circling</h3>
+<p>The figure-discipline this record runs on says: the residual either shrinks or the wall gets</p>
+<p>located more precisely, and neither of those is a reason to stop. The only stopping condition</p>
+<p>is an actual ground-certified receipt for the Boolean question. Saturation-feeling is</p>
+<p>explicitly not a verdict. The circle also protects against the opposite failure: quietly</p>
+<p>drifting into claims the evidence does not carry.</p>
+<h3>The part that is just true</h3>
+<p>This program probably does not resolve P vs NP. What it does: produces a body of</p>
+<p>machine-checked statements about exactly where the small-scale barriers sit, a reusable</p>
+<p>proof-machinery library (geo_gen, the weighted scan, the chunked certification), and a public</p>
+<p>record where every wrong turn is kept and labeled. If someone ever proves P not equal to NP</p>
+<p>through an antichecker-style argument, this is the workshop where the machinery and the honesty</p>
+<p>discipline already exist. If someone proves P equals NP, the COLLAPSE receipts at n=7, 8 and 10</p>
+<p>are the kind of object they would scale from.</p>
+<p>That is the why: not to win, but to make sure that if the win is reachable from here, everything</p>
+<p>between here and there is already built and already true.</p>
+</main>
+<footer class="pvnp-statusbar"><span class="dot"></span><span>PvNP Lean - the receipt layer of the tether record - no P vs NP claim without a ground-certified receipt</span></footer>
+</body>
+</html>

@@ -16,7 +16,7 @@ REPO = ROOT / 'PvNP-Lean'
 
 # ---------- the site pages ----------
 site_files = ['index.html', 'literature_graph.html', 'p_np_venn.html', 'proto_instrument.html',
-              'record.html', 'census.html', 'receipts.html', 'truth_table.html', 'reversers.html']
+              'record.html', 'census.html', 'receipts.html', 'truth_table.html', 'reversers.html', 'why.html']
 for f in site_files:
     src = ROOT / f
     if src.exists():
