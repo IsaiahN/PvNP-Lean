@@ -41,7 +41,7 @@ P vs NP. The point is to have a place where every step is either machine-checked
 priced, so that nothing quietly becomes a claim.
 
 The master derivation record (190 numbered runs, each stamped with what was found, what was
-wrong, and what would reverse it) is in `record/`. The interactive maps are in `site/`.
+wrong, and what would reverse it) is in `record/`. The interactive maps are in `docs/`.
 
 ## What has been proven (the novel parts)
 
@@ -152,7 +152,7 @@ PvNP-Lean/
 │   └── lakefile.toml, lean-toolchain
 ├── runs/                the run data: extraction, generation, closure, verification scripts
 ├── record/              the master derivation record, the census, the notices, the data files
-└── site/                the interactive maps and the converted documents (cross-linked)
+└── docs/                the interactive maps and the converted documents (cross-linked; served by GitHub Pages)
 ```
 
 ## Verify
@@ -169,13 +169,13 @@ PrintAxioms prints each receipt's axiom list; the honest profile is `[propext, Q
 
 ## The maps and documents
 
-- [Literature graph](site/literature_graph.html): the L0-L5 map of the literature and the import ledger.
-- [P vs NP Venn](site/p_np_venn.html): the grounded Euler-Venn map of the problem space.
-- [Proto instrument](site/proto_instrument.html): the failing-residual instrument.
-- [The record](site/record.html): all 190 runs, stamped.
-- [The census](site/census.html): theorem classes and ranks.
-- [The truth table](site/truth_table.html): the per-k trichotomy data.
-- [The receipts](site/receipts.html): the Lean artifact guide.
+- [Literature graph](docs/literature_graph.html): the L0-L5 map of the literature and the import ledger.
+- [P vs NP Venn](docs/p_np_venn.html): the grounded Euler-Venn map of the problem space.
+- [Proto instrument](docs/proto_instrument.html): the failing-residual instrument.
+- [The record](docs/record.html): all 190 runs, stamped.
+- [The census](docs/census.html): theorem classes and ranks.
+- [The truth table](docs/truth_table.html): the per-k trichotomy data.
+- [The receipts](docs/receipts.html): the Lean artifact guide.
 
 ## A note on honesty
 

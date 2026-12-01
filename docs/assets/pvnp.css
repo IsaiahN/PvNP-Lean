@@ -41,7 +41,91 @@
   --transition: 0.2s ease;
 }
 
-/* ── Shared top navigation (injected into every page) ── */
+/* ── Shared left sidebar navigation (injected into every page) ── */
+:root {
+  --pvnp-nav-w: 208px;
+  --pvnp-nav-w-c: 54px;
+}
+.pvnp-sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--pvnp-nav-w);
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 12px 8px 10px;
+  font-family: var(--font-sans);
+  z-index: 300;
+  overflow-x: hidden; overflow-y: auto;
+  transition: width 0.18s ease, transform 0.18s ease;
+}
+.pvnp-sidebar .brand {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: 0.9rem; color: var(--accent);
+  text-decoration: none; padding: 4px 10px 12px; white-space: nowrap;
+}
+.pvnp-sidebar .brand:hover { color: var(--accent-hover); }
+.pvnp-sidebar .brand .brand-mark {
+  width: 22px; height: 22px; flex: 0 0 22px; display: flex; align-items: center; justify-content: center;
+  background: var(--accent-subtle); border: 1px solid var(--accent-border);
+  border-radius: 5px; color: var(--accent); font-size: 0.8rem;
+}
+.pvnp-sidebar .side-sep { border-top: 1px solid var(--border); margin: 6px 4px; flex: 0 0 auto; }
+.pvnp-sidebar .navlink {
+  display: flex; align-items: center; gap: 9px;
+  color: var(--text-secondary); text-decoration: none;
+  font-size: 0.79rem; padding: 7px 10px; border-radius: var(--radius-sm);
+  white-space: nowrap; transition: var(--transition);
+}
+.pvnp-sidebar .navlink .ico { width: 16px; flex: 0 0 16px; text-align: center; color: var(--text-muted); font-size: 0.82rem; }
+.pvnp-sidebar .navlink:hover { background: var(--bg-hover); color: var(--text-primary); }
+.pvnp-sidebar .navlink:hover .ico { color: var(--accent); }
+.pvnp-sidebar .navlink.active { background: var(--accent-subtle); color: var(--accent); font-weight: 600; }
+.pvnp-sidebar .navlink.active .ico { color: var(--accent); }
+.pvnp-sidebar .side-foot { margin-top: auto; padding: 8px 4px 2px; }
+.pvnp-sidebar .side-foot .pvnp-status-pill { display: inline-block; }
+.pvnp-sidebar .collapse-btn {
+  align-self: flex-end; background: none; border: none; color: var(--text-muted);
+  cursor: pointer; font-size: 0.85rem; padding: 4px 8px; border-radius: var(--radius-sm);
+  line-height: 1;
+}
+.pvnp-sidebar .collapse-btn:hover { color: var(--accent); background: var(--bg-hover); }
+
+/* collapsed (desktop): icons only */
+html.pvnp-collapsed .pvnp-sidebar { width: var(--pvnp-nav-w-c); }
+html.pvnp-collapsed .pvnp-sidebar .label,
+html.pvnp-collapsed .pvnp-sidebar .brand .label { display: none; }
+html.pvnp-collapsed .pvnp-sidebar .navlink { justify-content: center; padding: 8px 4px; }
+html.pvnp-collapsed .pvnp-sidebar .side-foot { text-align: center; }
+html.pvnp-collapsed .pvnp-sidebar .side-foot .pvnp-status-pill { font-size: 0.52rem; padding: 2px 4px; }
+
+/* content shift for pages that opt in (the injected script sets html.pvnp-page) */
+html.pvnp-page body { padding-left: var(--pvnp-nav-w) !important; }
+html.pvnp-page.pvnp-collapsed body { padding-left: var(--pvnp-nav-w-c) !important; }
+
+/* mobile: off-canvas drawer + hamburger */
+.pvnp-hamburger {
+  position: fixed; top: 8px; left: 8px; z-index: 320;
+  background: var(--bg-secondary); border: 1px solid var(--border); color: var(--accent);
+  border-radius: var(--radius-sm); font-size: 1rem; line-height: 1;
+  width: 34px; height: 32px; cursor: pointer; display: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+}
+.pvnp-sidebar-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 290; display: none;
+}
+@media (max-width: 900px) {
+  html.pvnp-page body { padding-left: 0 !important; }
+  .pvnp-sidebar { transform: translateX(-102%); width: var(--pvnp-nav-w); box-shadow: 8px 0 30px rgba(0,0,0,0.5); }
+  html.pvnp-collapsed .pvnp-sidebar { width: var(--pvnp-nav-w); }
+  html.pvnp-collapsed .pvnp-sidebar .label,
+  html.pvnp-collapsed .pvnp-sidebar .brand .label { display: inline; }
+  html.pvnp-collapsed .pvnp-sidebar .navlink { justify-content: flex-start; }
+  body.pvnp-nav-open .pvnp-sidebar { transform: none; }
+  body.pvnp-nav-open .pvnp-sidebar-backdrop { display: block; }
+  .pvnp-hamburger { display: block; }
+}
+
+/* ── Legacy horizontal top navigation (kept for compatibility) ── */
 .pvnp-topnav {
   background: var(--bg-secondary);
   border-bottom: 1px solid var(--border);

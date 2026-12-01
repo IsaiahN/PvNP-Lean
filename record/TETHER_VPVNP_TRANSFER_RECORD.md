@@ -11113,3 +11113,18 @@ RUN 189 VALIDATION ADDENDUM (the honest re-measurement):
    Statement, Rung2, Rung3, Solution, Challenge (the sorry warnings are the designed
    claimed-not-proven frontier), Chunk12, PrintAxioms all compile against the updated
    Statement. The artifact is fully synced through run 189.
+ - THE REPOSITORY (user request, this run): the work is published at
+   github.com/IsaiahN/PvNP-Lean (created via the stored git credential; main pushed; verified
+   reachable). STRUCTURE: README.md (the glanceable status board: P ?= NP OPEN, every receipt
+   closed/open with links to the Lean files), lean/ (the package + the axiom checkers),
+   runs/ (35 scripts organized: toy, extraction, generators, closures, verification, build),
+   record/ (the master record, the census, the notices, the route packages, the data files),
+   site/ (the hub + the three maps + the five converted documents, cross-linked with the
+   pathfinder-lifted theme: dark tokens, amber accent, Inter/JetBrains Mono). THE RIEMANN
+   MATERIAL: moved OUT of the main directory to Desktop/riemann-archive/ (the project folder
+   + GRH_note.txt); the dedicated RH ledger row scrubbed from the repo copy of the literature
+   graph (the master keeps its history). THE SYNC MECHANISM: publish_repo.py re-copies the
+   masters into the repo, re-scrubs, re-stamps the status line, commits and pushes - run it
+   after every substantial Lean update; the status header is the glanceable open/closed board.
+   Validation: the hub and the doc pages rendered, zero console errors, the README table
+   verified live on GitHub.

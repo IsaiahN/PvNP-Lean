@@ -10,21 +10,41 @@
 <link rel="stylesheet" href="assets/pvnp.css">
 </head>
 <body>
-<nav class="pvnp-topnav">
-  <a class="brand" href="index.html">PvNP Lean</a>
-  <span class="crumb-sep">/</span>
-  <a class="navlink" href="index.html">Hub</a>
-  <a class="navlink" href="literature_graph.html">Literature Graph</a>
-  <a class="navlink" href="p_np_venn.html">Venn</a>
-  <a class="navlink" href="proto_instrument.html">Proto Instrument</a>
-  <a class="navlink active" href="record.html">Record</a>
-  <a class="navlink" href="census.html">Census</a>
-  <a class="navlink" href="receipts.html">Receipts</a>
-  <a class="navlink" href="truth_table.html">Truth Table</a>
-  <a class="navlink" href="reversers.html">Reversers</a>
-  <span class="spacer"></span>
-  <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+<nav class="pvnp-sidebar" id="pvnp-sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
+  <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
+  <a class="navlink" href="literature_graph.html"><span class="ico">▤</span><span class="label">Literature Graph</span></a>
+  <a class="navlink" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
+  <a class="navlink" href="proto_instrument.html"><span class="ico">◔</span><span class="label">Proto Instrument</span></a>
+  <a class="navlink" href="record.html"><span class="ico">≡</span><span class="label">Record</span></a>
+  <a class="navlink" href="census.html"><span class="ico">▦</span><span class="label">Census</span></a>
+  <a class="navlink" href="receipts.html"><span class="ico">✓</span><span class="label">Receipts</span></a>
+  <a class="navlink" href="truth_table.html"><span class="ico">⊞</span><span class="label">Truth Table</span></a>
+  <a class="navlink" href="reversers.html"><span class="ico">⇄</span><span class="label">Reversers</span></a>
+  <div class="side-sep"></div>
+  <div class="side-foot">
+    <button class="collapse-btn" id="pvnp-collapse" title="Collapse or expand navigation">⟨</button>
+    <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
+  </div>
 </nav>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
 <main class="pvnp-doc">
 <h2>Record — Tether derivation on transferring VP≠VNP to Boolean P vs NP</h2>
 <h3>BST SEARCH OVER CANDIDATE INVARIANTS (2026-11-26)</h3>
@@ -14220,6 +14240,23 @@
 <p>   Statement, Rung2, Rung3, Solution, Challenge (the sorry warnings are the designed</p>
 <p>   claimed-not-proven frontier), Chunk12, PrintAxioms all compile against the updated</p>
 <p>   Statement. The artifact is fully synced through run 189.</p>
+<ul>
+<li>THE REPOSITORY (user request, this run): the work is published at</li>
+</ul>
+<p>   github.com/IsaiahN/PvNP-Lean (created via the stored git credential; main pushed; verified</p>
+<p>   reachable). STRUCTURE: README.md (the glanceable status board: P ?= NP OPEN, every receipt</p>
+<p>   closed/open with links to the Lean files), lean/ (the package + the axiom checkers),</p>
+<p>   runs/ (35 scripts organized: toy, extraction, generators, closures, verification, build),</p>
+<p>   record/ (the master record, the census, the notices, the route packages, the data files),</p>
+<p>   site/ (the hub + the three maps + the five converted documents, cross-linked with the</p>
+<p>   pathfinder-lifted theme: dark tokens, amber accent, Inter/JetBrains Mono). THE RIEMANN</p>
+<p>   MATERIAL: moved OUT of the main directory to Desktop/riemann-archive/ (the project folder</p>
+<p>   + GRH_note.txt); the dedicated RH ledger row scrubbed from the repo copy of the literature</p>
+<p>   graph (the master keeps its history). THE SYNC MECHANISM: publish_repo.py re-copies the</p>
+<p>   masters into the repo, re-scrubs, re-stamps the status line, commits and pushes - run it</p>
+<p>   after every substantial Lean update; the status header is the glanceable open/closed board.</p>
+<p>   Validation: the hub and the doc pages rendered, zero console errors, the README table</p>
+<p>   verified live on GitHub.</p>
 </main>
 <footer class="pvnp-statusbar"><span class="dot"></span><span>PvNP Lean - the receipt layer of the tether record - no P vs NP claim without a ground-certified receipt</span></footer>
 </body>
