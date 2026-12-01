@@ -84,7 +84,7 @@
 .pvnp-sidebar .navlink.active .ico { color: var(--accent); }
 .pvnp-sidebar .side-foot {
   margin-top: auto; padding: 10px 10px 4px;
-  display: flex; align-items: center; justify-content: space-between; gap: 9px;
+  display: flex; align-items: center; justify-content: flex-start; gap: 9px;
 }
 .pvnp-sidebar .side-foot .pvnp-status-pill { display: inline-block; }
 .pvnp-sidebar .collapse-btn {
@@ -282,10 +282,12 @@ html.pvnp-page.pvnp-collapsed body { padding-left: calc(var(--pvnp-nav-w-c) + 24
 
 /* ── Status bar (optional bottom strip on document pages) ── */
 .pvnp-statusbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 250;
   border-top: 1px solid var(--border); background: var(--bg-secondary);
   color: var(--text-muted); font-family: var(--font-mono); font-size: 0.66rem;
   padding: 6px 16px; display: flex; gap: 8px; align-items: center;
 }
+html.pvnp-page body { padding-bottom: 40px !important; }
 .pvnp-statusbar .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
 
 @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

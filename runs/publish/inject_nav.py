@@ -26,7 +26,6 @@ def sidebar(active):
             + '\n'.join(rows) + '\n'
             '  <div class="side-sep"></div>\n'
             '  <div class="side-foot">\n'
-            '    <button class="collapse-btn" id="pvnp-collapse" title="Collapse or expand navigation">⟨</button>\n'
             '    <span class="pvnp-status-pill open">P ?= NP: OPEN</span>\n'
             '  </div>\n'
             '</nav>\n'
