@@ -28,7 +28,8 @@ def sidebar(active):
               '  <span class="spill progress">CURRENT: S=12 WITNESS ASSEMBLY</span>\n'
               '  <span class="note">no proof exists in either direction in this repository - every closed row links its machine-checked proof</span>\n'
               '</div>\n')
-    return ('<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>\n'
+    return (banner
+            + '<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>\n'
             '<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>\n'
             '<nav class="pvnp-sidebar" id="pvnp-sidebar">\n'
             '  <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>\n'
