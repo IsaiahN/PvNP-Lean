@@ -11578,3 +11578,19 @@ counterexamples showed the ih cannot carry the shifted accumulators directly; th
 factorization is the fix. The n=12 campaign at s=5 (integral, (s+1)-separated: nu* = 6 > 5)
 and the n=10 shape-catalog continue in the background.
 - No P vs NP claim.
+
+RUN 206 - THE ACCUMULATOR-SHIFT CLOSED (the named missing piece, kernel-checked): ScratchS.lean
+COMPILES CLEAN (exit 0). The foldl-arithmetic kit, as built:
+  foldl_add_acc (the foldl is linear in the accumulator) -> foldl_acc_mono (monotone in the
+  accumulator, same f) -> foldl_le_of_pointwise (the pointwise domination) -> foldl_sum_add
+  (the 0-sum add-identity) -> or_split -> covered_split (coveredW12 (t::rest) <= load12 t +
+  coveredW12 rest) -> covered_le_sum (THE UNION-BOUND: coveredW12 terms <= the sum of the
+  loads, by the terms-induction). THE KEY MOVES: (i) the show-anchor - the goal rewritten into
+  the hypothesis's exact syntax (defeq via List.any_cons) so the omega-atoms match BY
+  CONSTRUCTION (the bound-variable names are syntactic for omega: fun t vs fun x defeated it
+  twice); (ii) Nat.zero_add (the generic zero_add is Mathlib); (iii) coveredW12_nil via
+  foldl_add_if_false (the 4096-step simp-eval was the wrong route). DELETED: allW12_cover (its
+  2^fuel-statement does not match the 3-ary def's gapped coverage - unprovable as written,
+  never compiled - and not on the union-bound's critical path) and the duplicate patOf_10_surj
+  (already in Rung12w). NEXT: coveredW12_eq_25 + the load-bound -> the s=12 assembly.
+- No P vs NP claim.
