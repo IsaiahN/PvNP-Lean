@@ -105,3 +105,4 @@ if __name__ == '__main__':
     page('THEOREM_CLASS_CENSUS.md', 'The Theorem Class Census - PvNP Lean', 'census.html', 'census')
     page('LeanReceipts/README.md', 'The Lean Receipts - PvNP Lean', 'receipts.html', 'receipts')
     page('reverser_flag_notice.md', 'Reversers and Flag Discipline - PvNP Lean', 'reversers.html', 'rev')
+    page('WHY.md', 'Why This Program Exists - PvNP Lean', 'why.html', 'why')

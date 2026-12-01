@@ -183,6 +183,30 @@ PrintAxioms prints each receipt's axiom list; the honest profile is `[propext, Q
 - [The census](docs/census.html): theorem classes and ranks.
 - [The truth table](docs/truth_table.html): the per-k trichotomy data.
 - [The receipts](docs/receipts.html): the Lean artifact guide.
+- [Why this program exists](docs/why.html): the deep why, in full.
+
+## Why this program exists
+
+The short version: not to win, but to make sure that if the win is reachable from here,
+everything between here and there is already built and already true.
+
+- **Why a toy ladder instead of direct attacks:** every known technique for P vs NP dies on a
+  certified wall (relativization, natural proofs, algebrization). So the record builds the
+  small things that must be true if the big thing is true, and measures how they grow. If
+  P != NP, antichecker sets exist and are printable at every scale. If P = NP, small DNFs
+  compute SAT at checkable sizes. Either way the toy tells the truth, because everything in it
+  is machine-checked.
+- **Why Lean:** the failure mode of this work is not being wrong; it is thinking you are right.
+  A claim that is not machine-checked is a filter, never a verdict. Lean's kernel is the one
+  judge that cannot be sweet-talked.
+- **Why the ladder's shape matters:** the rungs are rehearsals of the WITNESS leaf; the
+  COLLAPSE receipts (n=7, n=8) are rehearsals of the other leaf; and the place where the
+  certificate's form changes (the integral-to-fractional transition at s=12) is data any
+  closed-form proof must explain.
+- **Why keep circling:** the residual either shrinks or the wall gets located more precisely.
+  Neither is a reason to stop. The only stopping condition is a ground-certified receipt.
+
+The full statement: [Why this program exists](docs/why.html).
 
 ## A note on honesty
 

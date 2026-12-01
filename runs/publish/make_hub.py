@@ -87,6 +87,10 @@ HUB = """<!DOCTYPE html>
         <h2><span class="tag data">Data</span> Reversers and Flags</h2>
         <p>The downgrade discipline: conditional implications, agent true-flags, analogies and convergence are filters, never receipts.</p>
       </a>
+      <a class="card" href="why.html">
+        <h2><span class="tag doc">Why</span> Why This Program Exists</h2>
+        <p>The deep why: the toy ladder instead of direct attacks, the machine-checked receipts, the circling discipline, and the part that is just true.</p>
+      </a>
       <a class="card" href="https://github.com/IsaiahN/PvNP-Lean">
         <h2><span class="tag data">Repo</span> The Repository</h2>
         <p>The Lean package, the run data, and the record - the same content as this site, in source form.</p>

@@ -13,7 +13,8 @@ def sidebar(active):
         ('census.html', 'Census', '▦'),
         ('receipts.html', 'Receipts', '✓'),
         ('truth_table.html', 'Truth Table', '⊞'),
-        ('reversers.html', 'Reversers', '⇄'),
+        ('reversers.html', 'Reversers', '⇄',
+        ('why.html', 'Why', '✦')),
     ]
     rows = []
     for href, label, ico in links:
