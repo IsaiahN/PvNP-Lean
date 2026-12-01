@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P / NP — grounded Euler–Venn map</title>
+<title>P / NP  -  grounded Euler - Venn map</title>
 <style>
-  body{background:#070b14;color:#cfe4f7;font-family:system-ui,sans-serif;margin:0;padding:18px 24px 60px}
-  h1{font-size:21px;margin:0 0 4px;color:#e6f0fa}
-  h2{font-size:15px;color:#9fd8ff;margin:18px 0 7px}
-  .sub{font-size:11.5px;color:#93a7bd;margin:0 0 8px}
-  .warn{font-size:11px;color:#d9a1a1;margin:0 0 12px}
-  .panel{background:#0e1726;border:1px solid #27405e;border-radius:10px;padding:12px 16px;margin-bottom:14px}
+  body{background:#0d0f14;color:#93c5fd;font-family:system-ui,sans-serif;margin:0;padding:18px 24px 60px}
+  h1{font-size:21px;margin:0 0 4px;color:#93c5fd}
+  h2{font-size:15px;color:#93c5fd;margin:18px 0 7px}
+  .sub{font-size:11.5px;color:#9aa0b0;margin:0 0 8px}
+  .warn{font-size:11px;color:#fca5a5;margin:0 0 12px}
+  .panel{background:#0f1117;border:1px solid #242836;border-radius:10px;padding:12px 16px;margin-bottom:14px}
   svg{width:100%;height:auto;display:block}
   table{border-collapse:collapse;width:100%;font-size:11px}
-  th{text-align:left;color:#9fd8ff;border-bottom:1px solid #3a3560;padding:5px}
-  td{border-bottom:1px solid #1b2940;padding:5px;vertical-align:top}
-  .proven{color:#9fd8a8}.cond{color:#d8a23a}.open{color:#ffb0b0}.eq{color:#c0b0ea}
-  .legend{font-size:11px;color:#93a7bd;margin-top:8px}
-  button{background:#142239;color:#cfe4f7;border:1px solid #3b6ea8;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:11px;margin-right:5px}
-  button.on{background:#1d3b5c;border-color:#6cc6ff;color:#fff}
+  th{text-align:left;color:#93c5fd;border-bottom:1px solid #242836;padding:5px}
+  td{border-bottom:1px solid #242836;padding:5px;vertical-align:top}
+  .proven{color:#86efac}.cond{color:#f0a050}.open{color:#fca5a5}.eq{color:#c084fc}
+  .legend{font-size:11px;color:#9aa0b0;margin-top:8px}
+  button{background:#1a1d27;color:#93c5fd;border:1px solid #60a5fa;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:11px;margin-right:5px}
+  button.on{background:#1d3b5c;border-color:#60a5fa;color:#fff}
   tr.hide{display:none}
 </style>
 <link rel="stylesheet" href="assets/pvnp.css">
@@ -77,6 +77,15 @@
 
 <button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
 <div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
 <div class="pvnp-banner" id="pvnp-banner">
   <span class="q">P = NP ?</span>
   <span class="a">OPEN - ACTIVELY WORKED</span>
@@ -91,7 +100,7 @@
   <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
   <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
   <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
-  <a class="navlink" href="literature_graph.html"><span class="ico">▤</span><span class="label">Literature Graph</span></a>
+  <a class="navlink" href="problem_space_graph.html"><span class="ico">▤</span><span class="label">Problem Space Graph</span></a>
   <a class="navlink active" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
   <a class="navlink" href="proto_instrument.html"><span class="ico">◔</span><span class="label">Proto Instrument</span></a>
   <a class="navlink" href="record.html"><span class="ico">≡</span><span class="label">Record</span></a>
@@ -493,8 +502,56 @@
   if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
 })();
 </script>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
 
-<h1>P, NP and subclasses — Euler / Venn map of what is proved</h1>
+<h1>P, NP and subclasses  -  Euler / Venn map of what is proved</h1>
 <p class="sub">Solid = proved. Dashed = conditional or open. Nested spine is an Euler diagram (inclusion); the lens panel is a genuine Venn overlap. This is a lineage artefact, not a theorem. Ground decides atoms; the diagram only records what has a receipt.</p>
 <p class="warn">No P=NP or P≠NP claim. Strictness of P ⊆ NP is open; the four open premises remain uncut.</p>
 
@@ -503,20 +560,20 @@
   <p class="sub">Everything here is drawn from the 23-row relation ledger. Solid = proved. Dashed = open. Zoom is held at level 1: only P, NP, coNP and PSPACE. No deeper subclasses, no conditional arrows on the picture.</p>
   <svg viewBox="0 0 900 400" role="img" aria-label="zoom 1 Venn of P NP coNP inside PSPACE">
     <rect x="30" y="25" width="840" height="330" rx="16" fill="none" stroke="#6a6a8a" stroke-width="1.6"/>
-    <text x="50" y="48" font-family="system-ui,sans-serif" font-size="12" fill="#dff1ff">PSPACE  (NP ⊆ PSPACE proved; PH ⊆ PSPACE proved)</text>
-    <ellipse cx="360" cy="215" rx="215" ry="128" fill="none" stroke="#4fd18b" stroke-width="1.8"/>
-    <ellipse cx="540" cy="215" rx="215" ry="128" fill="none" stroke="#6cc6ff" stroke-width="1.8"/>
-    <text x="250" y="108" font-family="system-ui,sans-serif" font-size="13" fill="#d6ffe6">NP</text>
-    <text x="612" y="108" font-family="system-ui,sans-serif" font-size="13" fill="#dff1ff">coNP</text>
-    <ellipse cx="450" cy="215" rx="96" ry="60" fill="none" stroke="#d8a23a" stroke-width="2"/>
-    <text x="450" y="212" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#ffe9bd">P</text>
+    <text x="50" y="48" font-family="system-ui,sans-serif" font-size="12" fill="#93c5fd">PSPACE  (NP ⊆ PSPACE proved; PH ⊆ PSPACE proved)</text>
+    <ellipse cx="360" cy="215" rx="215" ry="128" fill="none" stroke="#4ade80" stroke-width="1.8"/>
+    <ellipse cx="540" cy="215" rx="215" ry="128" fill="none" stroke="#60a5fa" stroke-width="1.8"/>
+    <text x="250" y="108" font-family="system-ui,sans-serif" font-size="13" fill="#86efac">NP</text>
+    <text x="612" y="108" font-family="system-ui,sans-serif" font-size="13" fill="#93c5fd">coNP</text>
+    <ellipse cx="450" cy="215" rx="96" ry="60" fill="none" stroke="#f0a050" stroke-width="2"/>
+    <text x="450" y="212" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#fdba74">P</text>
     <text x="450" y="230" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#c8ae7a">FACTORING here too</text>
-    <g font-family="system-ui,sans-serif" font-size="11" fill="#ffb0b0">
+    <g font-family="system-ui,sans-serif" font-size="11" fill="#fca5a5">
       <text x="120" y="300">1. NP ⊆ P ?  dashed border</text>
       <text x="120" y="318">2. coNP ⊆ P ?  dashed border</text>
       <text x="120" y="336">3. NP = coNP ?  lens not decidable</text>
     </g>
-    <g stroke="#ffb0b0" stroke-width="1.4" stroke-dasharray="6 5" fill="none">
+    <g stroke="#fca5a5" stroke-width="1.4" stroke-dasharray="6 5" fill="none">
       <path d="M 355 153 A 96 60 0 0 0 355 277"/>
       <path d="M 545 153 A 96 60 0 0 1 545 277"/>
     </g>
@@ -527,204 +584,204 @@
       <tr><td>P ⊆ NP</td><td class="proved">proved: P ⊆ NP; P ∩ NP = P</td><td>the reverse inclusion NP ⊆ P is open</td></tr>
       <tr><td>P ⊆ coNP</td><td class="proved">proved: P closed under complement</td><td>the reverse inclusion coNP ⊆ P is open</td></tr>
       <tr><td>NP = coNP</td><td class="proved">FACTORING ∈ NP ∩ coNP (not NP-complete unless NP=coNP)</td><td>no certified language in NP \ coNP or coNP \ NP</td></tr>
-      <tr><td>P = NP vs P = coNP</td><td class="eq">proved equivalence: P = NP iff P = coNP; P ≠ NP iff P ≠ coNP</td><td>which side holds — the equivalence is symmetric, the verdict is not</td></tr>
+      <tr><td>P = NP vs P = coNP</td><td class="eq">proved equivalence: P = NP iff P = coNP; P ≠ NP iff P ≠ coNP</td><td>which side holds  -  the equivalence is symmetric, the verdict is not</td></tr>
       <tr><td>NP ⊆ P/poly</td><td class="cond">Karp-Lipton: would collapse PH to Σ₂</td><td>premise unproved; collapse is conditional only</td></tr>
       <tr><td>392 opened closures</td><td class="proved">all returned constructs_set_A = false, no crossing</td><td>search that finds nothing is never a proof of absence</td></tr>
     </tbody>
   </table>
-  <div class="legend">Coverage fixes the whole spine and both proved inclusions. It leaves exactly three borders open, and two of them move together: P = NP iff P = coNP. "Lack of" means no witness was found in 392 closures; the ledger itself records those four premises as uncut. The regions are symmetric but the proof problems are not: P = NP has a findable witness (a polynomial-time algorithm for SAT), while P ≠ NP is a universal negative over all algorithms and requires a lower-bound proof. Fig 8 :39 — "So a search that finds nothing is never a proof of absence." Fig 9 :60 — "Use filters for the budget and witnesses for the verdict. Never let a filter hand you a verdict."</div>
+  <div class="legend">Coverage fixes the whole spine and both proved inclusions. It leaves exactly three borders open, and two of them move together: P = NP iff P = coNP. "Lack of" means no witness was found in 392 closures; the ledger itself records those four premises as uncut. The regions are symmetric but the proof problems are not: P = NP has a findable witness (a polynomial-time algorithm for SAT), while P ≠ NP is a universal negative over all algorithms and requires a lower-bound proof. Fig 8 :39  -  "So a search that finds nothing is never a proof of absence." Fig 9 :60  -  "Use filters for the budget and witnesses for the verdict. Never let a filter hand you a verdict."</div>
 </div>
 
 <div class="panel">
-  <h2>1 · The nested spine — outer structure (interior opened in ZOOM 2)</h2>
+  <h2>1 · The nested spine  -  outer structure (interior opened in ZOOM 2)</h2>
   <p class="sub">The seals are the boundaries; the rungs between two seals are one stratum with one ground. <b>Teal = certified seal</b> (one G per stratum); <b>blue dashed = time rung</b> (no seal); <b>amber dashed = suspected boundary</b>. Everything inside the PSPACE seal is removed here because ZOOM 2 opens it in full detail.</p>
   <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
     <svg viewBox="0 0 900 420" role="img" aria-label="outer nested spine down to PSPACE seal" style="flex:2 1 560px;min-width:0">
       <g fill="none" stroke-linejoin="round">
-        <ellipse cx="450" cy="210" rx="415" ry="200" stroke="#4fd18b" stroke-width="3"/>
-        <ellipse cx="450" cy="210" rx="355" ry="168" stroke="#6cc6ff" stroke-width="1.8" stroke-dasharray="7 5"/>
-        <ellipse cx="450" cy="210" rx="300" ry="138" stroke="#6cc6ff" stroke-width="1.8" stroke-dasharray="7 5"/>
-        <ellipse cx="450" cy="210" rx="248" ry="112" stroke="#4fd18b" stroke-width="3"/>
+        <ellipse cx="450" cy="210" rx="415" ry="200" stroke="#4ade80" stroke-width="3"/>
+        <ellipse cx="450" cy="210" rx="355" ry="168" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="7 5"/>
+        <ellipse cx="450" cy="210" rx="300" ry="138" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="7 5"/>
+        <ellipse cx="450" cy="210" rx="248" ry="112" stroke="#4ade80" stroke-width="3"/>
       </g>
-      <g font-family="system-ui,sans-serif" font-size="12" fill="#dff1ff" text-anchor="middle">
-        <text x="450" y="30" fill="#9fffc0">EXPSPACE = NEXPSPACE — SEALED</text>
-        <text x="450" y="70" fill="#9fd8ff">NEXP — time rung, no seal</text>
-        <text x="450" y="108" fill="#9fd8ff">EXP — time rung, no seal</text>
-        <text x="450" y="146" fill="#9fffc0">PSPACE = NPSPACE — SEALED (Savitch 1970)</text>
+      <g font-family="system-ui,sans-serif" font-size="12" fill="#93c5fd" text-anchor="middle">
+        <text x="450" y="30" fill="#86efac">EXPSPACE = NEXPSPACE  -  SEALED</text>
+        <text x="450" y="70" fill="#93c5fd">NEXP  -  time rung, no seal</text>
+        <text x="450" y="108" fill="#93c5fd">EXP  -  time rung, no seal</text>
+        <text x="450" y="146" fill="#86efac">PSPACE = NPSPACE  -  SEALED (Savitch 1970)</text>
       </g>
-      <g font-family="system-ui,sans-serif" font-size="10.5" fill="#93a7bd" text-anchor="middle">
-        <text x="450" y="196">INTERIOR REMOVED — OPENED IN ZOOM 2</text>
+      <g font-family="system-ui,sans-serif" font-size="10.5" fill="#9aa0b0" text-anchor="middle">
+        <text x="450" y="196">INTERIOR REMOVED  -  OPENED IN ZOOM 2</text>
         <text x="450" y="216">NP, P, NL, L  ·  polyL, log³, log²</text>
-        <text x="450" y="236" fill="#ffe9bd">suspected L = NL boundary and its G? live in ZOOM 2</text>
+        <text x="450" y="236" fill="#fdba74">suspected L = NL boundary and its G? live in ZOOM 2</text>
       </g>
-      <g font-family="system-ui,sans-serif" font-size="11" fill="#c0b0ea">
-        <circle cx="855" cy="210" r="11" fill="#0e1726" stroke="#4fd18b" stroke-width="2"/><text x="855" y="214" text-anchor="middle">G</text>
-        <circle cx="698" cy="210" r="11" fill="#0e1726" stroke="#4fd18b" stroke-width="2"/><text x="698" y="214" text-anchor="middle">G</text>
+      <g font-family="system-ui,sans-serif" font-size="11" fill="#c084fc">
+        <circle cx="855" cy="210" r="11" fill="#0f1117" stroke="#4ade80" stroke-width="2"/><text x="855" y="214" text-anchor="middle">G</text>
+        <circle cx="698" cy="210" r="11" fill="#0f1117" stroke="#4ade80" stroke-width="2"/><text x="698" y="214" text-anchor="middle">G</text>
       </g>
     </svg>
-    <div style="flex:1 1 240px;min-width:210px;font-size:11px;line-height:1.5;color:#93a7bd;background:#0b1320;border:1px solid #27405e;border-radius:8px;padding:10px 12px">
-      <div style="color:#9fd8ff;font-weight:600;margin-bottom:6px">SIDE NOTES</div>
-      <div style="color:#ffb0b0">P ⊊ EXP — time hierarchy.</div>
-      <div style="color:#ffb0b0">L ⊊ PSPACE — space hierarchy.</div>
-      <div style="color:#ffb0b0">PSPACE ⊊ EXPSPACE — space hierarchy.</div>
-      <div style="color:#ffb0b0">NP ⊊ NEXPTIME — time hierarchy.</div>
-      <div style="color:#d8a23a">EXP vs PSPACE — OPEN.</div>
-      <div style="color:#d8a23a">EXP vs NEXP — OPEN (no time-axis seal).</div>
-      <div style="color:#9fd8ff">EH = Σₖ^EXP sits between NEXP and EXPSPACE, analogue of PH inside PSPACE.</div>
-      <div style="color:#d8a23a">At least one of P⊊NP, NP⊊PSPACE, PSPACE⊊EXP is strict — which is open.</div>
-      <div style="color:#d8a23a">At least one of L⊊NL, NL⊊P, P⊊NP, NP⊊PSPACE is strict — which is open.</div>
-      <div style="margin-top:8px;color:#9fffc0">STRATUM A — one ground: NEXP, EXP between the EXPSPACE and PSPACE seals.</div>
-      <div style="color:#c0b0ea">G = one GM + Ground per stratum, on the seal. Rungs have no G.</div>
+    <div style="flex:1 1 240px;min-width:210px;font-size:11px;line-height:1.5;color:#9aa0b0;background:#0b1320;border:1px solid #242836;border-radius:8px;padding:10px 12px">
+      <div style="color:#93c5fd;font-weight:600;margin-bottom:6px">SIDE NOTES</div>
+      <div style="color:#fca5a5">P ⊊ EXP  -  time hierarchy.</div>
+      <div style="color:#fca5a5">L ⊊ PSPACE  -  space hierarchy.</div>
+      <div style="color:#fca5a5">PSPACE ⊊ EXPSPACE  -  space hierarchy.</div>
+      <div style="color:#fca5a5">NP ⊊ NEXPTIME  -  time hierarchy.</div>
+      <div style="color:#f0a050">EXP vs PSPACE  -  OPEN.</div>
+      <div style="color:#f0a050">EXP vs NEXP  -  OPEN (no time-axis seal).</div>
+      <div style="color:#93c5fd">EH = Σₖ^EXP sits between NEXP and EXPSPACE, analogue of PH inside PSPACE.</div>
+      <div style="color:#f0a050">At least one of P⊊NP, NP⊊PSPACE, PSPACE⊊EXP is strict  -  which is open.</div>
+      <div style="color:#f0a050">At least one of L⊊NL, NL⊊P, P⊊NP, NP⊊PSPACE is strict  -  which is open.</div>
+      <div style="margin-top:8px;color:#86efac">STRATUM A  -  one ground: NEXP, EXP between the EXPSPACE and PSPACE seals.</div>
+      <div style="color:#c084fc">G = one GM + Ground per stratum, on the seal. Rungs have no G.</div>
     </div>
   </div>
-  <div class="legend">L⊆NL⊆P⊆NP⊆PSPACE⊆EXP⊆NEXP⊆EXPSPACE is proved. The teal ellipses are the certified seals. The interior of PSPACE is intentionally omitted here — it is drawn at full resolution in ZOOM 2 (panel 1b), including NP, P, NL, L, polyL, log³, log² and the suspected L=NL boundary. Above EXPSPACE infinitely many further seals exist (2EXPSPACE=N2EXPSPACE, …) — Fig 4 :33-34 "there is no top." No P=NP or P≠NP claim.</div>
+  <div class="legend">L⊆NL⊆P⊆NP⊆PSPACE⊆EXP⊆NEXP⊆EXPSPACE is proved. The teal ellipses are the certified seals. The interior of PSPACE is intentionally omitted here  -  it is drawn at full resolution in ZOOM 2 (panel 1b), including NP, P, NL, L, polyL, log³, log² and the suspected L=NL boundary. Above EXPSPACE infinitely many further seals exist (2EXPSPACE=N2EXPSPACE, …)  -  Fig 4 :33-34 "there is no top." No P=NP or P≠NP claim.</div>
 </div>
 
 <div class="panel">
-  <h2>1b · ZOOM 2 — the bottom of the spine, opened (what was missing)</h2>
-  <p class="sub">The old spine drew L directly inside PSPACE, hiding the log stack. The circles below are the rungs inside ONE stratum — seals bound strata, not rungs. <b>Blue dashed = time rungs (NP, P, NL)</b>; <b>grey = space rungs (polyL, log³, log²)</b>; <b>teal = certified seal</b>; <b>amber dashed = suspected boundary</b>. One G per stratum on its seal; rungs have no G. Radii across the two kinds assert no containment.</p>
+  <h2>1b · ZOOM 2  -  the bottom of the spine, opened (what was missing)</h2>
+  <p class="sub">The old spine drew L directly inside PSPACE, hiding the log stack. The circles below are the rungs inside ONE stratum  -  seals bound strata, not rungs. <b>Blue dashed = time rungs (NP, P, NL)</b>; <b>grey = space rungs (polyL, log³, log²)</b>; <b>teal = certified seal</b>; <b>amber dashed = suspected boundary</b>. One G per stratum on its seal; rungs have no G. Radii across the two kinds assert no containment.</p>
   <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
     <svg viewBox="0 0 900 500" role="img" aria-label="opened log space stack inside PSPACE" style="flex:2 1 560px;min-width:0">
       <g fill="none" stroke-linejoin="round">
-        <ellipse cx="450" cy="245" rx="405" ry="212" stroke="#4fd18b" stroke-width="3"/>
-        <ellipse cx="450" cy="245" rx="405" ry="212" stroke="#4fd18b" stroke-width="1" opacity="0.5" transform="translate(0,5)"/>
-        <ellipse cx="450" cy="245" rx="320" ry="166" stroke="#6cc6ff" stroke-width="1.8" stroke-dasharray="7 5"/>
-        <ellipse cx="450" cy="245" rx="275" ry="143" stroke="#8a8aaa" stroke-width="1.4"/>
+        <ellipse cx="450" cy="245" rx="405" ry="212" stroke="#4ade80" stroke-width="3"/>
+        <ellipse cx="450" cy="245" rx="405" ry="212" stroke="#4ade80" stroke-width="1" opacity="0.5" transform="translate(0,5)"/>
+        <ellipse cx="450" cy="245" rx="320" ry="166" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="7 5"/>
+        <ellipse cx="450" cy="245" rx="275" ry="143" stroke="#6b7280" stroke-width="1.4"/>
         <ellipse cx="450" cy="245" rx="235" ry="122" stroke="#9a9aba" stroke-width="1.4"/>
-        <ellipse cx="450" cy="245" rx="200" ry="104" stroke="#6cc6ff" stroke-width="1.8" stroke-dasharray="7 5"/>
+        <ellipse cx="450" cy="245" rx="200" ry="104" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="7 5"/>
         <ellipse cx="450" cy="245" rx="165" ry="86" stroke="#9a9aba" stroke-width="1.4"/>
-        <ellipse cx="450" cy="245" rx="120" ry="60" stroke="#d8a23a" stroke-width="1.8" stroke-dasharray="7 5"/>
-        <ellipse cx="450" cy="245" rx="62" ry="28" stroke="#6cc6ff" stroke-width="1.6"/>
+        <ellipse cx="450" cy="245" rx="120" ry="60" stroke="#f0a050" stroke-width="1.8" stroke-dasharray="7 5"/>
+        <ellipse cx="450" cy="245" rx="62" ry="28" stroke="#60a5fa" stroke-width="1.6"/>
       </g>
-      <g font-family="system-ui,sans-serif" font-size="11" fill="#dff1ff" text-anchor="middle">
-        <text x="450" y="44" fill="#9fffc0">PSPACE = NPSPACE — SEALED: STRATUM B, ONE GROUND</text>
-        <text x="450" y="88" fill="#9fd8ff">NP — time rung</text>
+      <g font-family="system-ui,sans-serif" font-size="11" fill="#93c5fd" text-anchor="middle">
+        <text x="450" y="44" fill="#86efac">PSPACE = NPSPACE  -  SEALED: STRATUM B, ONE GROUND</text>
+        <text x="450" y="88" fill="#93c5fd">NP  -  time rung</text>
         <text x="450" y="112">polyL = ∪ₖ DSPACE(logᵏ n)</text>
         <text x="450" y="136">DSPACE(log³ n)</text>
-        <text x="450" y="156" fill="#9fd8ff">P — time rung</text>
-        <text x="450" y="176" fill="#d8a23a">DSPACE(log² n) — Savitch lands here</text>
-        <text x="450" y="200" fill="#ffb0b0">NL = NSPACE(log n)</text>
+        <text x="450" y="156" fill="#93c5fd">P  -  time rung</text>
+        <text x="450" y="176" fill="#f0a050">DSPACE(log² n)  -  Savitch lands here</text>
+        <text x="450" y="200" fill="#fca5a5">NL = NSPACE(log n)</text>
         <text x="450" y="232">L = DSPACE(log n)</text>
-      <text x="450" y="218" font-size="9.5" fill="#ffe9bd" text-anchor="middle">= ? suspected seam</text>
+      <text x="450" y="218" font-size="9.5" fill="#fdba74" text-anchor="middle">= ? suspected seam</text>
       </g>
-      <g font-family="system-ui,sans-serif" font-size="11" fill="#c0b0ea">
-        <circle cx="838" cy="290" r="10" fill="#0e1726" stroke="#4fd18b" stroke-width="2"/><text x="838" y="294" text-anchor="middle">G</text>
-        <circle cx="521" cy="290" r="10" fill="#0e1726" stroke="#d8a23a" stroke-width="2" stroke-dasharray="4 3"/><text x="521" y="294" text-anchor="middle" fill="#ffe9bd">G?</text>
+      <g font-family="system-ui,sans-serif" font-size="11" fill="#c084fc">
+        <circle cx="838" cy="290" r="10" fill="#0f1117" stroke="#4ade80" stroke-width="2"/><text x="838" y="294" text-anchor="middle">G</text>
+        <circle cx="521" cy="290" r="10" fill="#0f1117" stroke="#f0a050" stroke-width="2" stroke-dasharray="4 3"/><text x="521" y="294" text-anchor="middle" fill="#fdba74">G?</text>
       </g>
     </svg>
-    <div style="flex:1 1 240px;min-width:210px;font-size:11px;line-height:1.5;color:#93a7bd;background:#0b1320;border:1px solid #27405e;border-radius:8px;padding:10px 12px">
-      <div style="color:#9fd8ff;font-weight:600;margin-bottom:6px">SIDE NOTES</div>
-      <div style="color:#ffb0b0">OPEN SEAM: DSPACE(log n) = NSPACE(log n) ? — directed reachability is NL-complete.</div>
-      <div style="color:#ffb0b0">Savitch: NL ⊆ L² — log n → log² n lands inside B.</div>
-      <div style="color:#9fffc0">SEALED: PSPACE = NPSPACE; EXPSPACE = NEXPSPACE.</div>
-      <div style="color:#d8a23a">NL = coNL by complement (Immerman–Szelepcsényi).</div>
-      <div style="color:#9fd8ff">Time chain inside PSPACE: L ⊆ NL ⊆ P ⊆ NP ⊆ PH — no seal.</div>
-      <div style="color:#9fd8ff">P ⊊ EXP proved; EXP vs NEXP still open.</div>
-      <div style="margin-top:8px;color:#ffe9bd">Within a chain containment is proved; across the two kinds it is not.</div>
+    <div style="flex:1 1 240px;min-width:210px;font-size:11px;line-height:1.5;color:#9aa0b0;background:#0b1320;border:1px solid #242836;border-radius:8px;padding:10px 12px">
+      <div style="color:#93c5fd;font-weight:600;margin-bottom:6px">SIDE NOTES</div>
+      <div style="color:#fca5a5">OPEN SEAM: DSPACE(log n) = NSPACE(log n) ?  -  directed reachability is NL-complete.</div>
+      <div style="color:#fca5a5">Savitch: NL ⊆ L²  -  log n → log² n lands inside B.</div>
+      <div style="color:#86efac">SEALED: PSPACE = NPSPACE; EXPSPACE = NEXPSPACE.</div>
+      <div style="color:#f0a050">NL = coNL by complement (Immerman - Szelepcsényi).</div>
+      <div style="color:#93c5fd">Time chain inside PSPACE: L ⊆ NL ⊆ P ⊆ NP ⊆ PH  -  no seal.</div>
+      <div style="color:#93c5fd">P ⊊ EXP proved; EXP vs NEXP still open.</div>
+      <div style="margin-top:8px;color:#fdba74">Within a chain containment is proved; across the two kinds it is not.</div>
     </div>
   </div>
   <div class="legend">The log stack is real and strictly increasing; polyL, log³ and log² all sit inside the PSPACE seal, so they belong to stratum B. These bands are rungs inside one ground, not strata. Savitch lands in log², still inside B. The dashed amber boundary L = NL is suspected, not certified. No P=NP or P≠NP claim: seals are on the space axis and the time axis stays open at every scale.</div>
 </div>
 
 <div class="panel">
-  <h2>1c · The cadence corrected — strata, not rungs</h2>
+  <h2>1c · The cadence corrected  -  strata, not rungs</h2>
   <p class="sub">The seals are the boundaries; the rungs between two seals are <b>one stratum with one ground</b>. Each sealed equivalence becomes the atom for the next stratum, so the same recursive step repeats. A <b>thick teal band = certified seal</b> (one ground); a <b>dashed amber band = suspected seal</b> (not a verdict). G marks the stratum's GM + Ground; the small rungs are seats, not separate strata.</p>
   <svg viewBox="0 0 900 540" role="img" aria-label="strata bands between seals">
     <g font-family="system-ui,sans-serif">
-      <rect x="40" y="20" width="820" height="130" rx="12" fill="#101c2b" stroke="#4fd18b" stroke-width="3"/>
-      <text x="60" y="42" font-size="12" fill="#9fffc0">STRATUM A — ground: EXPSPACE = NEXPSPACE  ·  SEALED</text>
-      <circle cx="806" cy="40" r="11" fill="#0e1726" stroke="#4fd18b" stroke-width="2"/><text x="806" y="44" text-anchor="middle" font-size="11" fill="#9fffc0">G</text>
-      <g font-size="10.5" fill="#dff1ff">
-        <rect x="70" y="58" width="170" height="28" rx="5" fill="#0e1726" stroke="#6cc6ff" stroke-dasharray="6 4"/><text x="80" y="77">NEXP — time</text>
-        <rect x="252" y="58" width="170" height="28" rx="5" fill="#0e1726" stroke="#6cc6ff" stroke-dasharray="6 4"/><text x="262" y="77">EXP — time</text>
-        <rect x="434" y="58" width="170" height="28" rx="5" fill="#0e1726" stroke="#8a8aaa"/><text x="444" y="77">E = DTIME(2^O(n))</text>
-        <rect x="616" y="58" width="170" height="28" rx="5" fill="#0e1726" stroke="#8a8aaa"/><text x="626" y="77">NE</text>
-        <rect x="70" y="94" width="220" height="28" rx="5" fill="#0e1726" stroke="#8a8aaa"/><text x="80" y="113">ESPACE = DSPACE(2^O(n))</text>
-        <rect x="302" y="94" width="220" height="28" rx="5" fill="#0e1726" stroke="#6cc6ff" stroke-dasharray="6 4"/><text x="312" y="113">Σₖ^EXP / EH — time</text>
-        <rect x="534" y="94" width="220" height="28" rx="5" fill="#0e1726" stroke="#8a8aaa"/><text x="544" y="113">DSPACE(2^{n^k}) ladder</text>
+      <rect x="40" y="20" width="820" height="130" rx="12" fill="#1a1d27" stroke="#4ade80" stroke-width="3"/>
+      <text x="60" y="42" font-size="12" fill="#86efac">STRATUM A  -  ground: EXPSPACE = NEXPSPACE  ·  SEALED</text>
+      <circle cx="806" cy="40" r="11" fill="#0f1117" stroke="#4ade80" stroke-width="2"/><text x="806" y="44" text-anchor="middle" font-size="11" fill="#86efac">G</text>
+      <g font-size="10.5" fill="#93c5fd">
+        <rect x="70" y="58" width="170" height="28" rx="5" fill="#0f1117" stroke="#60a5fa" stroke-dasharray="6 4"/><text x="80" y="77">NEXP  -  time</text>
+        <rect x="252" y="58" width="170" height="28" rx="5" fill="#0f1117" stroke="#60a5fa" stroke-dasharray="6 4"/><text x="262" y="77">EXP  -  time</text>
+        <rect x="434" y="58" width="170" height="28" rx="5" fill="#0f1117" stroke="#6b7280"/><text x="444" y="77">E = DTIME(2^O(n))</text>
+        <rect x="616" y="58" width="170" height="28" rx="5" fill="#0f1117" stroke="#6b7280"/><text x="626" y="77">NE</text>
+        <rect x="70" y="94" width="220" height="28" rx="5" fill="#0f1117" stroke="#6b7280"/><text x="80" y="113">ESPACE = DSPACE(2^O(n))</text>
+        <rect x="302" y="94" width="220" height="28" rx="5" fill="#0f1117" stroke="#60a5fa" stroke-dasharray="6 4"/><text x="312" y="113">Σₖ^EXP / EH  -  time</text>
+        <rect x="534" y="94" width="220" height="28" rx="5" fill="#0f1117" stroke="#6b7280"/><text x="544" y="113">DSPACE(2^{n^k}) ladder</text>
       </g>
-      <text x="70" y="138" font-size="10" fill="#93a7bd">blue dashed = time rungs (no seal) · grey = space rungs · ESPACE=NESPACE sealed by Savitch</text>
+      <text x="70" y="138" font-size="10" fill="#9aa0b0">blue dashed = time rungs (no seal) · grey = space rungs · ESPACE=NESPACE sealed by Savitch</text>
 
-      <rect x="40" y="162" width="820" height="228" rx="12" fill="#101c2b" stroke="#4fd18b" stroke-width="3"/>
-      <text x="60" y="184" font-size="12" fill="#9fffc0">STRATUM B — ground: PSPACE = NPSPACE  ·  SEALED (Savitch 1970)</text>
-      <circle cx="806" cy="182" r="11" fill="#0e1726" stroke="#4fd18b" stroke-width="2"/><text x="806" y="186" text-anchor="middle" font-size="11" fill="#9fffc0">G</text>
-      <g font-size="10.5" fill="#dff1ff">
-        <rect x="70" y="202" width="150" height="28" rx="5" fill="#0e1726" stroke="#6a6a8a"/><text x="80" y="221">PH</text>
-        <rect x="232" y="202" width="150" height="28" rx="5" fill="#0e1726" stroke="#6a6a8a"/><text x="242" y="221">NP</text>
-        <rect x="394" y="202" width="150" height="28" rx="5" fill="#0e1726" stroke="#6a6a8a"/><text x="404" y="221">P</text>
-        <rect x="70" y="240" width="170" height="28" rx="5" fill="#0e1726" stroke="#8a8aaa"/><text x="80" y="259">polyL</text>
-        <rect x="252" y="240" width="170" height="28" rx="5" fill="#0e1726" stroke="#8a8aaa"/><text x="262" y="259">DSPACE(log³ n)</text>
-        <rect x="434" y="240" width="170" height="28" rx="5" fill="#0e1726" stroke="#8a8aaa"/><text x="444" y="259">DSPACE(log² n)</text>
+      <rect x="40" y="162" width="820" height="228" rx="12" fill="#1a1d27" stroke="#4ade80" stroke-width="3"/>
+      <text x="60" y="184" font-size="12" fill="#86efac">STRATUM B  -  ground: PSPACE = NPSPACE  ·  SEALED (Savitch 1970)</text>
+      <circle cx="806" cy="182" r="11" fill="#0f1117" stroke="#4ade80" stroke-width="2"/><text x="806" y="186" text-anchor="middle" font-size="11" fill="#86efac">G</text>
+      <g font-size="10.5" fill="#93c5fd">
+        <rect x="70" y="202" width="150" height="28" rx="5" fill="#0f1117" stroke="#6a6a8a"/><text x="80" y="221">PH</text>
+        <rect x="232" y="202" width="150" height="28" rx="5" fill="#0f1117" stroke="#6a6a8a"/><text x="242" y="221">NP</text>
+        <rect x="394" y="202" width="150" height="28" rx="5" fill="#0f1117" stroke="#6a6a8a"/><text x="404" y="221">P</text>
+        <rect x="70" y="240" width="170" height="28" rx="5" fill="#0f1117" stroke="#6b7280"/><text x="80" y="259">polyL</text>
+        <rect x="252" y="240" width="170" height="28" rx="5" fill="#0f1117" stroke="#6b7280"/><text x="262" y="259">DSPACE(log³ n)</text>
+        <rect x="434" y="240" width="170" height="28" rx="5" fill="#0f1117" stroke="#6b7280"/><text x="444" y="259">DSPACE(log² n)</text>
       </g>
-      <text x="630" y="222" font-size="10" fill="#93a7bd">PH, NP, P = time rungs</text>
-      <text x="630" y="260" font-size="10" fill="#93a7bd">polyL, log³, log² = space rungs</text>
-      <text x="70" y="292" font-size="10.5" fill="#93a7bd">ALL six sit inside the PSPACE seal — one ground, no seal among them</text>
-      <text x="70" y="316" font-size="10.5" fill="#9fd8ff">Savitch lands in DSPACE(log² n) — the gap stays inside stratum B</text>
-      <text x="70" y="340" font-size="10.5" fill="#9fd8ff">zoom 2 (1b) draws exactly these rungs nested inside PSPACE = NPSPACE</text>
-      <text x="70" y="370" font-size="10.5" fill="#c0b0ea">Savitch's seal is the atom handed down from Stratum A</text>
-      <text x="70" y="390" font-size="10" fill="#93a7bd">also here (not drawn): PH, coNP, PP, #P, BPP, NC, P/poly — see overlap lens</text>
+      <text x="630" y="222" font-size="10" fill="#9aa0b0">PH, NP, P = time rungs</text>
+      <text x="630" y="260" font-size="10" fill="#9aa0b0">polyL, log³, log² = space rungs</text>
+      <text x="70" y="292" font-size="10.5" fill="#9aa0b0">ALL six sit inside the PSPACE seal  -  one ground, no seal among them</text>
+      <text x="70" y="316" font-size="10.5" fill="#93c5fd">Savitch lands in DSPACE(log² n)  -  the gap stays inside stratum B</text>
+      <text x="70" y="340" font-size="10.5" fill="#93c5fd">zoom 2 (1b) draws exactly these rungs nested inside PSPACE = NPSPACE</text>
+      <text x="70" y="370" font-size="10.5" fill="#c084fc">Savitch's seal is the atom handed down from Stratum A</text>
+      <text x="70" y="390" font-size="10" fill="#9aa0b0">also here (not drawn): PH, coNP, PP, #P, BPP, NC, P/poly  -  see overlap lens</text>
 
-      <rect x="40" y="402" width="820" height="120" rx="12" fill="#1a160e" stroke="#d8a23a" stroke-width="2.5" stroke-dasharray="9 6"/>
-      <text x="60" y="424" font-size="12" fill="#ffe9bd">STRATUM C — suspected seal: DSPACE(log n) = NSPACE(log n) ?  ·  NOT CERTIFIED (open)</text>
-      <circle cx="806" cy="422" r="11" fill="#0e1726" stroke="#d8a23a" stroke-width="2"/><text x="806" y="426" text-anchor="middle" font-size="11" fill="#ffe9bd">G?</text>
-      <g font-size="10.5" fill="#dff1ff">
-        <rect x="70" y="442" width="210" height="28" rx="5" fill="#0e1726" stroke="#6cc6ff"/><text x="80" y="461">L = DSPACE(log n)</text>
-        <rect x="292" y="442" width="210" height="28" rx="5" fill="#0e1726" stroke="#d8a23a" stroke-dasharray="5 3"/><text x="302" y="461">NL = NSPACE(log n)</text>
+      <rect x="40" y="402" width="820" height="120" rx="12" fill="#1a160e" stroke="#f0a050" stroke-width="2.5" stroke-dasharray="9 6"/>
+      <text x="60" y="424" font-size="12" fill="#fdba74">STRATUM C  -  suspected seal: DSPACE(log n) = NSPACE(log n) ?  ·  NOT CERTIFIED (open)</text>
+      <circle cx="806" cy="422" r="11" fill="#0f1117" stroke="#f0a050" stroke-width="2"/><text x="806" y="426" text-anchor="middle" font-size="11" fill="#fdba74">G?</text>
+      <g font-size="10.5" fill="#93c5fd">
+        <rect x="70" y="442" width="210" height="28" rx="5" fill="#0f1117" stroke="#60a5fa"/><text x="80" y="461">L = DSPACE(log n)</text>
+        <rect x="292" y="442" width="210" height="28" rx="5" fill="#0f1117" stroke="#f0a050" stroke-dasharray="5 3"/><text x="302" y="461">NL = NSPACE(log n)</text>
       </g>
-      <text x="520" y="461" font-size="10.5" fill="#ffb0b0">the suspected pair — if it seals, C closes</text>
-      <text x="60" y="490" font-size="10.5" fill="#9fffc0">ORIGIN OF THE MAP: DSPACE(log n) / NSPACE(log n) is the floor because it is IRREDUCIBLE — no arrangement of the other terms yields it.</text>
-      <text x="60" y="506" font-size="10" fill="#ffe9bd">Fig 13 :41-44 "Each is indivisible... no route... A generating set must not contain what its own members produce."</text>
+      <text x="520" y="461" font-size="10.5" fill="#fca5a5">the suspected pair  -  if it seals, C closes</text>
+      <text x="60" y="490" font-size="10.5" fill="#86efac">ORIGIN OF THE MAP: DSPACE(log n) / NSPACE(log n) is the floor because it is IRREDUCIBLE  -  no arrangement of the other terms yields it.</text>
+      <text x="60" y="506" font-size="10" fill="#fdba74">Fig 13 :41-44 "Each is indivisible... no route... A generating set must not contain what its own members produce."</text>
 
-      <g stroke="#4fd18b" stroke-width="1.6" fill="none">
+      <g stroke="#4ade80" stroke-width="1.6" fill="none">
         <path d="M 450 150 L 450 162"/><path d="M 444 156 L 450 162 L 456 156"/>
         <path d="M 450 390 L 450 402"/><path d="M 444 396 L 450 402 L 456 396"/>
       </g>
-      <text x="470" y="158" font-size="10" fill="#9fffc0">settled seal becomes atom for next stratum</text>
-      <text x="470" y="398" font-size="10" fill="#ffe9bd">suspected boundary — recursion continues but seal unproved</text>
+      <text x="470" y="158" font-size="10" fill="#86efac">settled seal becomes atom for next stratum</text>
+      <text x="470" y="398" font-size="10" fill="#fdba74">suspected boundary  -  recursion continues but seal unproved</text>
     </g>
   </svg>
-  <div class="legend">Cadence: seals, not rungs, are the delimiters. Stratum A (EXPSPACE=NEXPSPACE) holds NEXP, EXP. Stratum B (PSPACE=NPSPACE) holds ALL rungs nested inside that seal in zoom 2 — PH, NP, P on the time axis AND polyL, DSPACE(log³ n), DSPACE(log² n) on the space axis; Savitch lands inside B. Stratum C is the suspected L=NL boundary pair only. One G per stratum, on its seal; rungs carry no G. Fig 12 :103-104 "A settled molecule becomes an atom for whatever composes over it"; Fig 4 :33-36 "there is no top and no infinite regress." No P=NP or P!=NP claim: the time rungs stay unsealed and the bottom seal is open.</div>
+  <div class="legend">Cadence: seals, not rungs, are the delimiters. Stratum A (EXPSPACE=NEXPSPACE) holds NEXP, EXP. Stratum B (PSPACE=NPSPACE) holds ALL rungs nested inside that seal in zoom 2  -  PH, NP, P on the time axis AND polyL, DSPACE(log³ n), DSPACE(log² n) on the space axis; Savitch lands inside B. Stratum C is the suspected L=NL boundary pair only. One G per stratum, on its seal; rungs carry no G. Fig 12 :103-104 "A settled molecule becomes an atom for whatever composes over it"; Fig 4 :33-36 "there is no top and no infinite regress." No P=NP or P!=NP claim: the time rungs stay unsealed and the bottom seal is open.</div>
 </div>
 
 <div class="panel">
-  <h2>1d · The two kinds — states and structures (Fig 13 governs)</h2>
-  <p class="sub">Fig 13 :74-76: "Everything else is a composition across the two kinds, never within one. <b>Two states never bond directly. It is not space-time but space, a structure, time.</b>" So P and NP (time states) cannot bond directly to the PSPACE rungs (space states) — a structure must sit between. Fig 13 :4-5: no rank, two kinds in lockstep, neither senior.</p>
+  <h2>1d · The two kinds  -  states and structures (Fig 13 governs)</h2>
+  <p class="sub">Fig 13 :74-76: "Everything else is a composition across the two kinds, never within one. <b>Two states never bond directly. It is not space-time but space, a structure, time.</b>" So P and NP (time states) cannot bond directly to the PSPACE rungs (space states)  -  a structure must sit between. Fig 13 :4-5: no rank, two kinds in lockstep, neither senior.</p>
   <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
     <svg viewBox="0 0 900 290" role="img" aria-label="state structure state chain" style="flex:2 1 560px;min-width:0">
       <g font-family="system-ui,sans-serif" font-size="11">
-        <rect x="40" y="40" width="220" height="60" rx="10" fill="#101c2b" stroke="#6cc6ff" stroke-width="2"/>
-        <text x="150" y="66" text-anchor="middle" fill="#9fd8ff">TIME — a STATE</text>
-        <text x="150" y="86" text-anchor="middle" fill="#dff1ff">P · NP · EXP · NEXP</text>
-        <rect x="340" y="40" width="220" height="60" rx="10" fill="#1a160e" stroke="#d8a23a" stroke-width="2" stroke-dasharray="7 5"/>
-        <text x="450" y="66" text-anchor="middle" fill="#ffe9bd">STRUCTURE — between</text>
-        <text x="450" y="86" text-anchor="middle" fill="#dff1ff">spectrum · gradient · network</text>
-        <rect x="640" y="40" width="220" height="60" rx="10" fill="#101c2b" stroke="#4fd18b" stroke-width="2"/>
-        <text x="750" y="66" text-anchor="middle" fill="#9fffc0">SPACE — a STATE</text>
-        <text x="750" y="86" text-anchor="middle" fill="#dff1ff">L · NL · polyL · PSPACE</text>
-        <g stroke="#93a7bd" stroke-width="1.6" fill="none">
+        <rect x="40" y="40" width="220" height="60" rx="10" fill="#1a1d27" stroke="#60a5fa" stroke-width="2"/>
+        <text x="150" y="66" text-anchor="middle" fill="#93c5fd">TIME  -  a STATE</text>
+        <text x="150" y="86" text-anchor="middle" fill="#93c5fd">P · NP · EXP · NEXP</text>
+        <rect x="340" y="40" width="220" height="60" rx="10" fill="#1a160e" stroke="#f0a050" stroke-width="2" stroke-dasharray="7 5"/>
+        <text x="450" y="66" text-anchor="middle" fill="#fdba74">STRUCTURE  -  between</text>
+        <text x="450" y="86" text-anchor="middle" fill="#93c5fd">spectrum · gradient · network</text>
+        <rect x="640" y="40" width="220" height="60" rx="10" fill="#1a1d27" stroke="#4ade80" stroke-width="2"/>
+        <text x="750" y="66" text-anchor="middle" fill="#86efac">SPACE  -  a STATE</text>
+        <text x="750" y="86" text-anchor="middle" fill="#93c5fd">L · NL · polyL · PSPACE</text>
+        <g stroke="#9aa0b0" stroke-width="1.6" fill="none">
           <path d="M 260 70 L 340 70"/><path d="M 254 65 L 260 70 L 254 75"/>
           <path d="M 560 70 L 640 70"/><path d="M 554 65 L 560 70 L 554 75"/>
         </g>
-        <text x="450" y="128" text-anchor="middle" font-size="10.5" fill="#c0b0ea">Fig 13 :76 — a gradient over space and one over time are DIFFERENT terms</text>
-        <text x="450" y="146" text-anchor="middle" font-size="10.5" fill="#c0b0ea">because which state it is bonded to is part of what it is.</text>
-        <g font-size="10.5" fill="#dff1ff">
+        <text x="450" y="128" text-anchor="middle" font-size="10.5" fill="#c084fc">Fig 13 :76  -  a gradient over space and one over time are DIFFERENT terms</text>
+        <text x="450" y="146" text-anchor="middle" font-size="10.5" fill="#c084fc">because which state it is bonded to is part of what it is.</text>
+        <g font-size="10.5" fill="#93c5fd">
           <text x="60" y="184">spectrum = ordering of bounds (L ⊂ L² ⊂ L³ ⊂ polyL ⊂ PSPACE)</text>
           <text x="60" y="206">gradient = spendable difference (Savitch square log n → log² n; the round-trip gap)</text>
           <text x="60" y="228">network = reductions and influence travelling between problems</text>
-          <text x="60" y="258" fill="#ffb0b0">REVERSER: "space-time" fused as one substance — two kinds collapsed into one list (Fig 13 :37)</text>
+          <text x="60" y="258" fill="#fca5a5">REVERSER: "space-time" fused as one substance  -  two kinds collapsed into one list (Fig 13 :37)</text>
         </g>
       </g>
     </svg>
-    <div style="flex:1 1 240px;min-width:210px;font-size:11px;line-height:1.5;color:#93a7bd;background:#0b1320;border:1px solid #27405e;border-radius:8px;padding:10px 12px">
-      <div style="color:#9fd8ff;font-weight:600;margin-bottom:6px">THE SIX TERMS (Fig 13)</div>
-      <div>STATES — what a system is at a moment: space, time, energy.</div>
-      <div>STRUCTURES — how those quantities are arranged: spectrum, gradient, network.</div>
-      <div style="margin-top:8px;color:#9fffc0">Each step acts on one kind and yields the other; that alternation is the recursion (Fig 13 :29-32).</div>
-      <div style="color:#d8a23a">The problem lives in the minimum set: space and time are both states, so their relation needs a structure.</div>
-      <div style="color:#ffb0b0">No P=NP or P≠NP claim. This is the governing architecture, not a receipt.</div>
+    <div style="flex:1 1 240px;min-width:210px;font-size:11px;line-height:1.5;color:#9aa0b0;background:#0b1320;border:1px solid #242836;border-radius:8px;padding:10px 12px">
+      <div style="color:#93c5fd;font-weight:600;margin-bottom:6px">THE SIX TERMS (Fig 13)</div>
+      <div>STATES  -  what a system is at a moment: space, time, energy.</div>
+      <div>STRUCTURES  -  how those quantities are arranged: spectrum, gradient, network.</div>
+      <div style="margin-top:8px;color:#86efac">Each step acts on one kind and yields the other; that alternation is the recursion (Fig 13 :29-32).</div>
+      <div style="color:#f0a050">The problem lives in the minimum set: space and time are both states, so their relation needs a structure.</div>
+      <div style="color:#fca5a5">No P=NP or P≠NP claim. This is the governing architecture, not a receipt.</div>
     </div>
   </div>
-  <div class="legend">Fig 13 :74-76 is the rule the map now follows: compositions cross the two kinds, never stay within one. Two states (time and space) never bond directly; a structure mediates. The time-axis seals stay open, the space-axis seals are certified — not because one is senior, but because the structure bonded to each is a different term. No claim of P=NP or P≠NP.</div>
+  <div class="legend">Fig 13 :74-76 is the rule the map now follows: compositions cross the two kinds, never stay within one. Two states (time and space) never bond directly; a structure mediates. The time-axis seals stay open, the space-axis seals are certified  -  not because one is senior, but because the structure bonded to each is a different term. No claim of P=NP or P≠NP.</div>
 </div>
 
 <div class="panel">
@@ -733,50 +790,50 @@
   <svg viewBox="0 0 900 860" role="img" aria-label="arrangement chain with proved relations" style="width:100%;height:auto;display:block">
     <g font-family="system-ui,sans-serif">
       <!-- spectrum spine -->
-      <line x1="450" y1="120" x2="450" y2="560" stroke="#d8a23a" stroke-width="2"/>
-      <text x="450" y="112" text-anchor="middle" font-size="10" fill="#d8a23a">SPECTRUM (ordering of bounds)</text>
-      <text x="450" y="150" text-anchor="middle" fill="#d8a23a" font-size="11">exp</text>
-      <text x="450" y="310" text-anchor="middle" fill="#d8a23a" font-size="11">poly</text>
-      <text x="450" y="420" text-anchor="middle" fill="#d8a23a" font-size="11">log</text>
+      <line x1="450" y1="120" x2="450" y2="560" stroke="#f0a050" stroke-width="2"/>
+      <text x="450" y="112" text-anchor="middle" font-size="10" fill="#f0a050">SPECTRUM (ordering of bounds)</text>
+      <text x="450" y="150" text-anchor="middle" fill="#f0a050" font-size="11">exp</text>
+      <text x="450" y="310" text-anchor="middle" fill="#f0a050" font-size="11">poly</text>
+      <text x="450" y="420" text-anchor="middle" fill="#f0a050" font-size="11">log</text>
 
       <!-- ===== TIME LANE (left) ===== -->
-      <text x="150" y="96" text-anchor="middle" fill="#9fd8ff" font-size="11" font-weight="600">TIME — a state</text>
-      <circle cx="150" cy="150" r="28" fill="#101c2b" stroke="#6cc6ff" stroke-width="1.8" stroke-dasharray="6 4"/>
-      <text x="150" y="154" text-anchor="middle" fill="#dff1ff">EXP</text>
-      <circle cx="300" cy="150" r="28" fill="#101c2b" stroke="#6cc6ff" stroke-width="1.8" stroke-dasharray="6 4"/>
-      <text x="300" y="154" text-anchor="middle" fill="#dff1ff">NEXP</text>
-      <circle cx="150" cy="300" r="28" fill="#101c2b" stroke="#6cc6ff" stroke-width="1.8" stroke-dasharray="6 4"/>
-      <text x="150" y="304" text-anchor="middle" fill="#dff1ff">P</text>
-      <circle cx="300" cy="300" r="28" fill="#101c2b" stroke="#6cc6ff" stroke-width="1.8" stroke-dasharray="6 4"/>
-      <text x="300" y="304" text-anchor="middle" fill="#dff1ff">NP</text>
-      <circle cx="150" cy="390" r="24" fill="#101c2b" stroke="#6cc6ff" stroke-width="1.6" stroke-dasharray="5 4"/>
-      <text x="150" y="394" text-anchor="middle" fill="#dff1ff">BPP</text>
-      <circle cx="300" cy="390" r="24" fill="#101c2b" stroke="#6cc6ff" stroke-width="1.6" stroke-dasharray="5 4"/>
-      <text x="300" y="394" text-anchor="middle" fill="#dff1ff">coNP</text>
-      <circle cx="225" cy="225" r="26" fill="#101c2b" stroke="#6cc6ff" stroke-width="1.6" stroke-dasharray="5 4"/>
-      <text x="225" y="229" text-anchor="middle" fill="#dff1ff">PH</text>
+      <text x="150" y="96" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="600">TIME  -  a state</text>
+      <circle cx="150" cy="150" r="28" fill="#1a1d27" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <text x="150" y="154" text-anchor="middle" fill="#93c5fd">EXP</text>
+      <circle cx="300" cy="150" r="28" fill="#1a1d27" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <text x="300" y="154" text-anchor="middle" fill="#93c5fd">NEXP</text>
+      <circle cx="150" cy="300" r="28" fill="#1a1d27" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <text x="150" y="304" text-anchor="middle" fill="#93c5fd">P</text>
+      <circle cx="300" cy="300" r="28" fill="#1a1d27" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <text x="300" y="304" text-anchor="middle" fill="#93c5fd">NP</text>
+      <circle cx="150" cy="390" r="24" fill="#1a1d27" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <text x="150" y="394" text-anchor="middle" fill="#93c5fd">BPP</text>
+      <circle cx="300" cy="390" r="24" fill="#1a1d27" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <text x="300" y="394" text-anchor="middle" fill="#93c5fd">coNP</text>
+      <circle cx="225" cy="225" r="26" fill="#1a1d27" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <text x="225" y="229" text-anchor="middle" fill="#93c5fd">PH</text>
 
       <!-- ===== SPACE LANE (right) ===== -->
-      <text x="700" y="96" text-anchor="middle" fill="#9fffc0" font-size="11" font-weight="600">SPACE — a state</text>
-      <circle cx="700" cy="150" r="34" fill="#101c2b" stroke="#4fd18b" stroke-width="3"/>
-      <text x="700" y="146" text-anchor="middle" fill="#9fffc0">EXPSPACE</text>
-      <text x="700" y="162" text-anchor="middle" fill="#9fffc0">= NEXPSPACE</text>
-      <circle cx="700" cy="300" r="34" fill="#101c2b" stroke="#4fd18b" stroke-width="3"/>
-      <text x="700" y="296" text-anchor="middle" fill="#9fffc0">PSPACE</text>
-      <text x="700" y="312" text-anchor="middle" fill="#9fffc0">= NPSPACE</text>
-      <circle cx="630" cy="400" r="24" fill="#101c2b" stroke="#6cc6ff" stroke-width="1.8"/>
-      <text x="630" y="404" text-anchor="middle" fill="#dff1ff">L</text>
-      <circle cx="775" cy="400" r="24" fill="#101c2b" stroke="#d8a23a" stroke-width="2" stroke-dasharray="6 4"/>
-      <text x="775" y="404" text-anchor="middle" fill="#ffe9bd">NL</text>
-      <ellipse cx="700" cy="400" rx="105" ry="58" fill="none" stroke="#d8a23a" stroke-width="1.5" stroke-dasharray="8 6"/>
-      <text x="700" y="478" text-anchor="middle" fill="#ffe9bd" font-size="10">L = NL ?  suspected - log does not absorb the square</text>
+      <text x="700" y="96" text-anchor="middle" fill="#86efac" font-size="11" font-weight="600">SPACE  -  a state</text>
+      <circle cx="700" cy="150" r="34" fill="#1a1d27" stroke="#4ade80" stroke-width="3"/>
+      <text x="700" y="146" text-anchor="middle" fill="#86efac">EXPSPACE</text>
+      <text x="700" y="162" text-anchor="middle" fill="#86efac">= NEXPSPACE</text>
+      <circle cx="700" cy="300" r="34" fill="#1a1d27" stroke="#4ade80" stroke-width="3"/>
+      <text x="700" y="296" text-anchor="middle" fill="#86efac">PSPACE</text>
+      <text x="700" y="312" text-anchor="middle" fill="#86efac">= NPSPACE</text>
+      <circle cx="630" cy="400" r="24" fill="#1a1d27" stroke="#60a5fa" stroke-width="1.8"/>
+      <text x="630" y="404" text-anchor="middle" fill="#93c5fd">L</text>
+      <circle cx="775" cy="400" r="24" fill="#1a1d27" stroke="#f0a050" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="775" y="404" text-anchor="middle" fill="#fdba74">NL</text>
+      <ellipse cx="700" cy="400" rx="105" ry="58" fill="none" stroke="#f0a050" stroke-width="1.5" stroke-dasharray="8 6"/>
+      <text x="700" y="478" text-anchor="middle" fill="#fdba74" font-size="10">L = NL ?  suspected - log does not absorb the square</text>
 
       <!-- nonuniform -->
-      <circle cx="700" cy="560" r="30" fill="#101c2b" stroke="#c0b0ea" stroke-width="1.8" stroke-dasharray="7 5"/>
-      <text x="700" y="564" text-anchor="middle" fill="#c0b0ea">P/poly</text>
+      <circle cx="700" cy="560" r="30" fill="#1a1d27" stroke="#c084fc" stroke-width="1.8" stroke-dasharray="7 5"/>
+      <text x="700" y="564" text-anchor="middle" fill="#c084fc">P/poly</text>
 
       <!-- ===== PROVED RELATIONS AS ARROWS ===== -->
-      <g stroke="#9fd8a8" stroke-width="1.6" fill="none">
+      <g stroke="#86efac" stroke-width="1.6" fill="none">
         <path d="M 178 300 L 268 300"/><path d="M 262 295 L 268 300 L 262 305"/>
         <path d="M 178 150 L 268 150"/><path d="M 262 145 L 268 150 L 262 155"/>
         <path d="M 660 400 L 745 400"/><path d="M 739 395 L 745 400 L 739 405"/>
@@ -791,13 +848,13 @@
         <path d="M 174 404 C 380 500, 540 520, 668 556"/>
         <path d="M 174 380 C 240 372, 200 360, 205 356"/>
       </g>
-      <g stroke="#d9a1a1" stroke-width="1.6" fill="none">
+      <g stroke="#fca5a5" stroke-width="1.6" fill="none">
         <path d="M 247 352 C 420 460, 540 500, 668 546"/>
       </g>
-      <g font-size="9.5" fill="#9fd8a8">
+      <g font-size="9.5" fill="#86efac">
         <text x="205" y="292">⊆</text>
         <text x="205" y="142">⊆</text>
-        <text x="700" y="396" text-anchor="middle" fill="#ffe9bd">⊆</text>
+        <text x="700" y="396" text-anchor="middle" fill="#fdba74">⊆</text>
         <text x="196" y="366">⊆</text>
         <text x="120" y="230">P ⊊ EXP</text>
         <text x="316" y="230">NP ⊊ NEXP</text>
@@ -809,13 +866,13 @@
         <text x="330" y="522">BPP ⊆ P/poly</text>
         <text x="186" y="352">BPP ⊆ Σ₂∩Π₂</text>
       </g>
-      <g font-size="9.5" fill="#d9a1a1">
-        <text x="420" y="486">Σ₂∩Π₂ ⊄ SIZE(n^k) ∀k — Kannan 1982 (proved unconditional)</text>
+      <g font-size="9.5" fill="#fca5a5">
+        <text x="420" y="486">Σ₂∩Π₂ ⊄ SIZE(n^k) ∀k  -  Kannan 1982 (proved unconditional)</text>
       </g>
-      <g font-size="9.5" fill="#93a7bd">
+      <g font-size="9.5" fill="#9aa0b0">
         <text x="40" y="440">P = NP ⟺ P = coNP  (proved equivalence; which side holds is open)</text>
-        <text x="740" y="452" fill="#d8a23a">NL = coNL — proved complement seal</text>
-        <text x="620" y="446" text-anchor="middle" fill="#ffe9bd" font-size="9.5">FACTORING ∈ NP∩coNP</text>
+        <text x="740" y="452" fill="#f0a050">NL = coNL  -  proved complement seal</text>
+        <text x="620" y="446" text-anchor="middle" fill="#fdba74" font-size="9.5">FACTORING ∈ NP∩coNP</text>
       </g>
 
       <!-- spectrum containment arrows -->
@@ -825,17 +882,17 @@
       </g>
 
       <!-- seals legend -->
-      <text x="40" y="640" fill="#9fffc0" font-size="10.5">SEALS (merged circles): PSPACE=NPSPACE and EXPSPACE=NEXPSPACE by Savitch 1970; NL=coNL by Immerman-Szelepcsenyi. Suspected: L=NL (log does not absorb the square).</text>
-      <text x="40" y="662" fill="#ffb0b0" font-size="10.5">OPEN SEALS (open circles): P=NP? and NP=coNP? at time/poly; EXP=NEXP? at time/exp. No time-axis seal theorem exists.</text>
-      <text x="40" y="686" fill="#c0b0ea" font-size="10.5">THE OPEN ROWS, SORTED BY THE SHARP-THRESHOLD THEOREM (witness = separation at polynomial size):</text>
-      <text x="40" y="704" fill="#ffb0b0" font-size="10.5">  PROTECTED: P=NP? and P subseteq NP strict? - no argument-shaped proof exists; the receipt must be constructed as an artefact.</text>
-      <text x="40" y="722" fill="#c0b0ea" font-size="10.5">  NOT TOUCHED: NP=PSPACE? - a cross-state seal; no barrier theorem yet dictates what shape its proof must take.</text>
-      <text x="40" y="740" fill="#9fffc0" font-size="10.5">  PARTIALLY CLOSED: NP=coNP? - the only open row with a proved seal one notch away (space-axis complement seal at poly/exp); the missing step is QUANTITATIVE, not structural.</text>
-      <text x="40" y="758" fill="#c0b0ea" font-size="10.5">  RECLASSIFIED: BPP=P? - its contact (hard function in E) is the same Kabanets-Cai object in a different role; not an independent question.</text>
-      <text x="40" y="780" fill="#93a7bd" font-size="10.5">THREE LINES OF WORK REMAIN: (1) artefact work = the proof itself; (2) quantitative work on the log-space complement seal; (3) cross-state work on P=PSPACE.</text>
-      <text x="40" y="800" fill="#93a7bd" font-size="10.5">Every arrow above carries a world receipt (Savitch, hierarchy theorems, Immerman-Szelepcsenyi, Sipser-Gacs-Lautemann, Adleman, Kannan, AKS). The chain arranges them; it does not certify them (Fig 9 :60).</text>
-      <text x="40" y="822" fill="#ffb0b0" font-size="10.5">REVERSERS: fusing the two states into "space-time"; reading a seal the composition did not certify.</text>
-      <text x="40" y="844" fill="#93a7bd" font-size="10.5">No P=NP or P!=NP claim. No ground-certified receipt.</text>
+      <text x="40" y="640" fill="#86efac" font-size="10.5">SEALS (merged circles): PSPACE=NPSPACE and EXPSPACE=NEXPSPACE by Savitch 1970; NL=coNL by Immerman-Szelepcsenyi. Suspected: L=NL (log does not absorb the square).</text>
+      <text x="40" y="662" fill="#fca5a5" font-size="10.5">OPEN SEALS (open circles): P=NP? and NP=coNP? at time/poly; EXP=NEXP? at time/exp. No time-axis seal theorem exists.</text>
+      <text x="40" y="686" fill="#c084fc" font-size="10.5">THE OPEN ROWS, SORTED BY THE SHARP-THRESHOLD THEOREM (witness = separation at polynomial size):</text>
+      <text x="40" y="704" fill="#fca5a5" font-size="10.5">  PROTECTED: P=NP? and P subseteq NP strict? - no argument-shaped proof exists; the receipt must be constructed as an artefact.</text>
+      <text x="40" y="722" fill="#c084fc" font-size="10.5">  NOT TOUCHED: NP=PSPACE? - a cross-state seal; no barrier theorem yet dictates what shape its proof must take.</text>
+      <text x="40" y="740" fill="#86efac" font-size="10.5">  PARTIALLY CLOSED: NP=coNP? - the only open row with a proved seal one notch away (space-axis complement seal at poly/exp); the missing step is QUANTITATIVE, not structural.</text>
+      <text x="40" y="758" fill="#c084fc" font-size="10.5">  RECLASSIFIED: BPP=P? - its contact (hard function in E) is the same Kabanets-Cai object in a different role; not an independent question.</text>
+      <text x="40" y="780" fill="#9aa0b0" font-size="10.5">THREE LINES OF WORK REMAIN: (1) artefact work = the proof itself; (2) quantitative work on the log-space complement seal; (3) cross-state work on P=PSPACE.</text>
+      <text x="40" y="800" fill="#9aa0b0" font-size="10.5">Every arrow above carries a world receipt (Savitch, hierarchy theorems, Immerman-Szelepcsenyi, Sipser-Gacs-Lautemann, Adleman, Kannan, AKS). The chain arranges them; it does not certify them (Fig 9 :60).</text>
+      <text x="40" y="822" fill="#fca5a5" font-size="10.5">REVERSERS: fusing the two states into "space-time"; reading a seal the composition did not certify.</text>
+      <text x="40" y="844" fill="#9aa0b0" font-size="10.5">No P=NP or P!=NP claim. No ground-certified receipt.</text>
     </g>
   </svg>
 </div>
@@ -843,33 +900,33 @@
 <div class="panel">
   <h2>2 · The overlap lens (a true Venn: NP, coNP, PH, BPP, P/poly, PSPACE)</h2>
   <svg viewBox="0 0 900 470" role="img" aria-label="Venn overlap of NP coNP PH BPP">
-    <rect x="30" y="30" width="840" height="400" rx="18" fill="none" stroke="#6a6a8a" stroke-width="1.6"/>      <text x="40" y="802" fill="#ffb0b0" font-size="10.5">RECURSIVE CUT (run 179): the cheapest edge into the print chain runs through NP=coNP? - the only open row with a proved seal one notch away (complement seal at poly/exp); the missing step is QUANTITATIVE.</text>
-      <text x="40" y="824" fill="#93a7bd" font-size="10.5">THE RECURSION: shape - ground-check - residual - re-shape; stop only when the ground certifies (indiscernibility is not identity - the record keeps the stop honest).</text>
+    <rect x="30" y="30" width="840" height="400" rx="18" fill="none" stroke="#6a6a8a" stroke-width="1.6"/>      <text x="40" y="802" fill="#fca5a5" font-size="10.5">RECURSIVE CUT (run 179): the cheapest edge into the print chain runs through NP=coNP? - the only open row with a proved seal one notch away (complement seal at poly/exp); the missing step is QUANTITATIVE.</text>
+      <text x="40" y="824" fill="#9aa0b0" font-size="10.5">THE RECURSION: shape - ground-check - residual - re-shape; stop only when the ground certifies (indiscernibility is not identity - the record keeps the stop honest).</text>
       
-    <text x="48" y="52" font-family="system-ui,sans-serif" font-size="12" fill="#dff1ff">PSPACE (PH ⊆ PSPACE; PP ⊆ PSPACE)</text>
-    <ellipse cx="450" cy="245" rx="330" ry="160" fill="none" stroke="#c0b0ea" stroke-width="1.6"/>
-    <text x="450" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#c0b0ea">PH  (Σ₂ ∩ Π₂ level marked by BPP)</text>
-    <ellipse cx="370" cy="250" rx="185" ry="120" fill="none" stroke="#4fd18b" stroke-width="1.8"/>
-    <ellipse cx="530" cy="250" rx="185" ry="120" fill="none" stroke="#6cc6ff" stroke-width="1.8"/>
-    <text x="300" y="145" font-family="system-ui,sans-serif" font-size="12" fill="#d6ffe6">NP = Σ₁</text>
-    <text x="600" y="145" font-family="system-ui,sans-serif" font-size="12" fill="#dff1ff">coNP = Π₁</text>
-    <ellipse cx="450" cy="250" rx="62" ry="44" fill="none" stroke="#d8a23a" stroke-width="1.6" stroke-dasharray="5 4"/>
-    <text x="450" y="256" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#ffe9bd">P ⊆ NP∩coNP</text>
-    <ellipse cx="450" cy="345" rx="100" ry="38" fill="none" stroke="#9fd8a8" stroke-width="1.6"/>
-    <text x="450" y="351" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#9fd8a8">BPP ⊆ Σ₂∩Π₂</text>
-    <ellipse cx="700" cy="300" rx="150" ry="95" fill="none" stroke="#d9a1a1" stroke-width="1.6" stroke-dasharray="6 5"/>
-    <text x="700" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#ffb0b0">P/poly</text>
+    <text x="48" y="52" font-family="system-ui,sans-serif" font-size="12" fill="#93c5fd">PSPACE (PH ⊆ PSPACE; PP ⊆ PSPACE)</text>
+    <ellipse cx="450" cy="245" rx="330" ry="160" fill="none" stroke="#c084fc" stroke-width="1.6"/>
+    <text x="450" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#c084fc">PH  (Σ₂ ∩ Π₂ level marked by BPP)</text>
+    <ellipse cx="370" cy="250" rx="185" ry="120" fill="none" stroke="#4ade80" stroke-width="1.8"/>
+    <ellipse cx="530" cy="250" rx="185" ry="120" fill="none" stroke="#60a5fa" stroke-width="1.8"/>
+    <text x="300" y="145" font-family="system-ui,sans-serif" font-size="12" fill="#86efac">NP = Σ₁</text>
+    <text x="600" y="145" font-family="system-ui,sans-serif" font-size="12" fill="#93c5fd">coNP = Π₁</text>
+    <ellipse cx="450" cy="250" rx="62" ry="44" fill="none" stroke="#f0a050" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <text x="450" y="256" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#fdba74">P ⊆ NP∩coNP</text>
+    <ellipse cx="450" cy="345" rx="100" ry="38" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    <text x="450" y="351" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#86efac">BPP ⊆ Σ₂∩Π₂</text>
+    <ellipse cx="700" cy="300" rx="150" ry="95" fill="none" stroke="#fca5a5" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <text x="700" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#fca5a5">P/poly</text>
     <g font-family="system-ui,sans-serif" font-size="10.5">
-      <text x="45" y="392" fill="#d8a23a">dashed P lens: P ⊆ NP∩coNP proved; equality NP∩coNP = P open.</text>
-      <text x="45" y="408" fill="#d8a23a">dashed P/poly: NP ⊆ P/poly open; if true, PH = Σ₂ (Karp–Lipton 1980).</text>
-      <text x="45" y="424" fill="#9fd8a8">Factoring ∈ NP∩coNP, so factoring is not NP-complete unless NP=coNP.</text>
+      <text x="45" y="392" fill="#f0a050">dashed P lens: P ⊆ NP∩coNP proved; equality NP∩coNP = P open.</text>
+      <text x="45" y="408" fill="#f0a050">dashed P/poly: NP ⊆ P/poly open; if true, PH = Σ₂ (Karp - Lipton 1980).</text>
+      <text x="45" y="424" fill="#86efac">Factoring ∈ NP∩coNP, so factoring is not NP-complete unless NP=coNP.</text>
     </g>
   </svg>
-  <div class="legend">NP and coNP are drawn as overlapping peer ellipses; BPP sits in the Σ₂∩Π₂ lens by Sipser–Gács–Lautemann (1983), strengthened to BPP ⊆ MA ⊆ S₂ᵖ ⊆ Σ₂∩Π₂. BPP ⊆ P/poly by Adleman.</div>
+  <div class="legend">NP and coNP are drawn as overlapping peer ellipses; BPP sits in the Σ₂∩Π₂ lens by Sipser - Gács - Lautemann (1983), strengthened to BPP ⊆ MA ⊆ S₂ᵖ ⊆ Σ₂∩Π₂. BPP ⊆ P/poly by Adleman.</div>
 </div>
 
 <div class="panel">
-  <h2>3 · Relation ledger — status, source, reverser</h2>
+  <h2>3 · Relation ledger  -  status, source, reverser</h2>
   <div>
     <button id="all" class="on" onclick="flt('all')">all</button>
     <button id="proven" onclick="flt('proven')">proved</button>
@@ -879,22 +936,22 @@
   <table id="t">
     <thead><tr><th>relation</th><th>status</th><th>source / reason</th><th>reverser</th></tr></thead>
     <tbody>
-      <tr data-s="proven"><td>P ⊆ NP</td><td class="proven">proved</td><td>verifier ignores the certificate</td><td>none — definitional</td></tr>
-      <tr data-s="proven"><td>P ⊆ coNP</td><td class="proven">proved</td><td>P closed under complement</td><td>none — definitional</td></tr>
-      <tr data-s="proven"><td>P = NP ⟺ P = coNP</td><td class="eq">proved equivalence</td><td>P closed under complement: if P=NP then NP=coNP=P; if P=coNP then complement of any L in NP lies in P, so L is in P</td><td>none — definitional; which side holds is open</td></tr>
-      <tr data-s="proven"><td>P ⊆ P/poly</td><td class="proven">proved</td><td>unroll poly-time machine into poly-size circuits</td><td>none — definitional</td></tr>
+      <tr data-s="proven"><td>P ⊆ NP</td><td class="proven">proved</td><td>verifier ignores the certificate</td><td>none  -  definitional</td></tr>
+      <tr data-s="proven"><td>P ⊆ coNP</td><td class="proven">proved</td><td>P closed under complement</td><td>none  -  definitional</td></tr>
+      <tr data-s="proven"><td>P = NP ⟺ P = coNP</td><td class="eq">proved equivalence</td><td>P closed under complement: if P=NP then NP=coNP=P; if P=coNP then complement of any L in NP lies in P, so L is in P</td><td>none  -  definitional; which side holds is open</td></tr>
+      <tr data-s="proven"><td>P ⊆ P/poly</td><td class="proven">proved</td><td>unroll poly-time machine into poly-size circuits</td><td>none  -  definitional</td></tr>
       <tr data-s="proven"><td>PSPACE = NPSPACE</td><td class="eq">proved equality</td><td>Savitch 1970, NSPACE(S) ⊆ DSPACE(S²)</td><td>a poly-space nondeterministic algorithm outside PSPACE</td></tr>
       <tr data-s="proven"><td>EXPSPACE = NEXPSPACE</td><td class="eq">proved equality</td><td>Savitch 1970</td><td>same</td></tr>
-      <tr data-s="proven"><td>NL = coNL</td><td class="eq">proved equality</td><td>Immerman 1987 / Szelepcsényi 1988</td><td>none — theorem</td></tr>
+      <tr data-s="proven"><td>NL = coNL</td><td class="eq">proved equality</td><td>Immerman 1987 / Szelepcsényi 1988</td><td>none  -  theorem</td></tr>
       <tr data-s="proven"><td>BPP ⊆ Σ₂ ∩ Π₂</td><td class="proven">proved</td><td>Sipser 1983 / Gács 1983 / Lautemann 1983</td><td>stronger BPP ⊆ MA ⊆ S₂ᵖ also proved</td></tr>
-      <tr data-s="proven"><td>BPP ⊆ P/poly</td><td class="proven">proved</td><td>Adleman's theorem</td><td>none — theorem</td></tr>
-      <tr data-s="proven"><td>PH ⊆ PSPACE</td><td class="proven">proved</td><td>alternating poly-time ⊆ PSPACE</td><td>none — theorem</td></tr>
-      <tr data-s="proven"><td>P ⊊ EXP; NP ⊊ NEXP</td><td class="proven">proved strict</td><td>time hierarchy theorem</td><td>none — theorem</td></tr>
-      <tr data-s="proven"><td>L ⊊ PSPACE; NL ⊊ PSPACE</td><td class="proven">proved strict</td><td>space hierarchy + Savitch</td><td>none — theorem</td></tr>
-      <tr data-s="proven"><td>PSPACE ⊊ EXPSPACE</td><td class="proven">proved strict</td><td>space hierarchy theorem</td><td>none — theorem</td></tr>
-      <tr data-s="proven"><td>Σ₂∩Π₂ ⊄ SIZE(n^k) for all k</td><td class="proven">proved unconditional</td><td>Kannan 1982</td><td>none — theorem</td></tr>
-      <tr data-s="proven"><td>FACTORING ∈ NP∩coNP</td><td class="proven">proved</td><td>unique factorisation; PRIMES ∈ P (AKS 2002)</td><td>none — theorem</td></tr>
-      <tr data-s="conditional"><td>NP ⊆ P/poly ⇒ PH = Σ₂</td><td class="cond">conditional implication</td><td>Karp–Lipton 1980, Sipser's improvement</td><td>PH ≠ Σ₂ would refute the premise</td></tr>
+      <tr data-s="proven"><td>BPP ⊆ P/poly</td><td class="proven">proved</td><td>Adleman's theorem</td><td>none  -  theorem</td></tr>
+      <tr data-s="proven"><td>PH ⊆ PSPACE</td><td class="proven">proved</td><td>alternating poly-time ⊆ PSPACE</td><td>none  -  theorem</td></tr>
+      <tr data-s="proven"><td>P ⊊ EXP; NP ⊊ NEXP</td><td class="proven">proved strict</td><td>time hierarchy theorem</td><td>none  -  theorem</td></tr>
+      <tr data-s="proven"><td>L ⊊ PSPACE; NL ⊊ PSPACE</td><td class="proven">proved strict</td><td>space hierarchy + Savitch</td><td>none  -  theorem</td></tr>
+      <tr data-s="proven"><td>PSPACE ⊊ EXPSPACE</td><td class="proven">proved strict</td><td>space hierarchy theorem</td><td>none  -  theorem</td></tr>
+      <tr data-s="proven"><td>Σ₂∩Π₂ ⊄ SIZE(n^k) for all k</td><td class="proven">proved unconditional</td><td>Kannan 1982</td><td>none  -  theorem</td></tr>
+      <tr data-s="proven"><td>FACTORING ∈ NP∩coNP</td><td class="proven">proved</td><td>unique factorisation; PRIMES ∈ P (AKS 2002)</td><td>none  -  theorem</td></tr>
+      <tr data-s="conditional"><td>NP ⊆ P/poly ⇒ PH = Σ₂</td><td class="cond">conditional implication</td><td>Karp - Lipton 1980, Sipser's improvement</td><td>PH ≠ Σ₂ would refute the premise</td></tr>
       <tr data-s="conditional"><td>P = NP ⇒ EXP = NEXP</td><td class="cond">conditional implication</td><td>padding argument (Goldberg lecture notes)</td><td>EXP ≠ NEXP would refute P = NP</td></tr>
       <tr data-s="conditional"><td>NP ∩ coNP language NP-complete ⇒ NP = coNP</td><td class="cond">conditional implication</td><td>Aaronson survey Prop. 9</td><td>NP ≠ coNP makes FACTORING not NP-complete</td></tr>
       <tr data-s="conditional"><td>Ladner: P ≠ NP ⇒ NP-intermediate languages exist</td><td class="cond">conditional implication</td><td>Ladner 1975</td><td>P = NP ⇒ no NP-intermediate languages</td></tr>
@@ -902,7 +959,7 @@
       <tr data-s="open"><td>P = NP ?</td><td class="open">open</td><td>Clay Millennium; no receipt in this lineage</td><td>ground-certified receipt</td></tr>
       <tr data-s="open"><td>NP = coNP ?</td><td class="open">open</td><td>P = NP ⇒ NP = coNP; converse unknown</td><td>ground-certified receipt</td></tr>
       <tr data-s="open"><td>NP = PSPACE ?</td><td class="open">open</td><td>no proof either way</td><td>ground-certified receipt</td></tr>
-      <tr data-s="open"><td>BPP = P ?</td><td class="open">open</td><td>conjectured; Sipser–Lautemann is weaker</td><td>ground-certified receipt</td></tr>
+      <tr data-s="open"><td>BPP = P ?</td><td class="open">open</td><td>conjectured; Sipser - Lautemann is weaker</td><td>ground-certified receipt</td></tr>
       <tr data-s="open"><td>P ⊆ NP strict ?</td><td class="open">open</td><td>four open premises uncut in this lineage</td><td>EF-not-p-bounded / feasible antichecker / E-hard / adaptive gap</td></tr>
     </tbody>
   </table>
@@ -911,8 +968,8 @@
 <div class="panel">
   <h2>4 · What the diagram cannot draw</h2>
   <p class="sub">A Venn picture shows where a proof would land, not what is there. The four premises are overlapping conditions (Fig 9 :54-58), not nested regions; the corner where all four hold is a specific compound, not a harder case of any one. It remains uncrossed. No P=NP or P≠NP claim.</p>
-  <p class="sub">The three possible arrangements have been compared to cell-fusion states — separate cells, a heterokaryon with two nuclei, a synkaryon with one fused nucleus — and to single-core, multithreaded and multicore processors. Those analogies classify the outcomes accurately; they do not select one. In biology the functional test is culture under double selection and watch the progeny: a heterokaryon segregates, a synkaryon breeds true. The corresponding test here is a polynomial-time algorithm for SAT, or a proof that none exists. Analogies are filters; only a ground-certified witness is a verdict. Fig 9 :60.</p>
-  <p class="sub">Sources: Kabanets lecture notes (hierarchy); Trevisan CS254 lecture 4 (BPP ⊆ Σ₂); TU Dresden CT2019 lecture 23 (Sipser–Gács–Lautemann); TAMU CSCE-637 (Karp–Lipton); Beame lecture 10 (Kannan); Aaronson survey (NP∩coNP, Ladner); Watson, <i>Complexity in Computer Science</i> (2026); Wikipedia complexity-class / time-hierarchy articles.</p>
+  <p class="sub">The three possible arrangements have been compared to cell-fusion states  -  separate cells, a heterokaryon with two nuclei, a synkaryon with one fused nucleus  -  and to single-core, multithreaded and multicore processors. Those analogies classify the outcomes accurately; they do not select one. In biology the functional test is culture under double selection and watch the progeny: a heterokaryon segregates, a synkaryon breeds true. The corresponding test here is a polynomial-time algorithm for SAT, or a proof that none exists. Analogies are filters; only a ground-certified witness is a verdict. Fig 9 :60.</p>
+  <p class="sub">Sources: Kabanets lecture notes (hierarchy); Trevisan CS254 lecture 4 (BPP ⊆ Σ₂); TU Dresden CT2019 lecture 23 (Sipser - Gács - Lautemann); TAMU CSCE-637 (Karp - Lipton); Beame lecture 10 (Kannan); Aaronson survey (NP∩coNP, Ladner); Watson, <i>Complexity in Computer Science</i> (2026); Wikipedia complexity-class / time-hierarchy articles.</p>
 </div>
 
 
@@ -920,7 +977,7 @@
   <h2>5 · Where the traversal stands (run 118, 29 Nov 2026)</h2>
   <p class="sub">One composition, eight inclusion rules, four open premises, no terminal receipt. 118 runs logged; 392 differing closures opened; every one returned constructs_set_A = false with no crossing. Nothing here settles P vs NP.</p>
   <p class="sub">What the last stretch established: a checker certificate is issued from inside the frame it grades (runs 115-116). The frame sits behind a membrane on another stratum; only output crosses down, and the ground maintainers mechanisms stay hidden. A maintainer inside the machine with power to alter the result is the circularity (run 117). Crossings are inward/outward between frames in a web, never upward/downward in a rank hierarchy; the parents ground does not name the childs checker (Fig 13 :4, Fig 8 :27-31).</p>
-  <p class="sub">Run 118 tested reach in a web from four directions: percolation (a finite cluster looks infinite from inside), graph reachability (path existence, a preorder not a ranking), sheaf gluing (the obstruction lives in the overlaps, outside any single patch), and belief revision (the record grows while reachable conclusions fall). Reach is adjacency, nonmonotone against a monotone record; depth and genuine absence look the same from inside. Two claimed topological/categorical P!=NP proofs were downgraded to filters: neither supplies a certified antichecker set A. Fig 9 :60 — filters for the budget, witnesses for the verdict.</p>
+  <p class="sub">Run 118 tested reach in a web from four directions: percolation (a finite cluster looks infinite from inside), graph reachability (path existence, a preorder not a ranking), sheaf gluing (the obstruction lives in the overlaps, outside any single patch), and belief revision (the record grows while reachable conclusions fall). Reach is adjacency, nonmonotone against a monotone record; depth and genuine absence look the same from inside. Two claimed topological/categorical P!=NP proofs were downgraded to filters: neither supplies a certified antichecker set A. Fig 9 :60  -  filters for the budget, witnesses for the verdict.</p>
   <p class="sub">Four premises remain uncut: EF not p-bounded; a feasible/S¹₂-provable antichecker generator for SAT; E hard for subexponential-size circuits; an adaptive ℓ-gap reduction. Search that finds nothing is never a proof of absence, and convergence is corroboration, not a verdict.</p>
 </div>
 

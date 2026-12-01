@@ -24,7 +24,7 @@
   <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
   <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
   <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
-  <a class="navlink" href="literature_graph.html"><span class="ico">▤</span><span class="label">Literature Graph</span></a>
+  <a class="navlink" href="problem_space_graph.html"><span class="ico">▤</span><span class="label">Problem Space Graph</span></a>
   <a class="navlink" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
   <a class="navlink" href="proto_instrument.html"><span class="ico">◔</span><span class="label">Proto Instrument</span></a>
   <a class="navlink" href="record.html"><span class="ico">≡</span><span class="label">Record</span></a>
@@ -59,14 +59,14 @@
 })();
 </script>
 <main class="pvnp-doc">
-<h2>Theorem-class census — classes only (BULK HARVEST, PROVISIONAL)</h2>
+<h2>Theorem-class census  -  classes only (BULK HARVEST, PROVISIONAL)</h2>
 <p><strong>Scope:</strong> 831 unique arXiv records from 30 <code>cs.CC</code> queries, deduplicated. Ten multi-label</p>
 <p>keyword classes. Zenodo was reachable but size-capped from this environment, so this is</p>
-<p><strong>one closure</strong>, not two witnesses (Fig 2 :31 — two scrapes of the same corpus are one pool).</p>
+<p><strong>one closure</strong>, not two witnesses (Fig 2 :31  -  two scrapes of the same corpus are one pool).</p>
 <p><strong>Status:</strong> every row is a MEASUREMENT of what text mentions, not what a theorem settles.</p>
 <p>No class draws a boundary until its sources are opened and the METHOD/12 worksheet is</p>
 <p>filled. Boundary statuses below are provisional hypotheses about where to cut, not rulings.</p>
-<table><thead><tr><th>class</th><th>papers</th><th>effect — what you would see if this class paid</th><th>what it closes</th><th>what it leaves open</th><th>provisional cut status</th></tr></thead><tbody><tr><td><code>CIRCUIT_LOWER_BOUND</code></td><td>404</td><td>an explicit function needs circuit size above a bound</td><td>small-circuit claims for that function</td><td>the specific function, bound and model</td><td>capability — cut by model</td></tr><tr><td><code>CONDITIONAL_IMPLICATION</code></td><td>285</td><td>one statement yields another under a stated premise</td><td>nothing unconditionally</td><td>every premise</td><td>conditional — do not count as excluded</td></tr><tr><td><code>FINE_GRAINED</code></td><td>259</td><td>a fine-grained assumption yields a bound for a specific problem</td><td>fast algorithms under SETH/ETH</td><td>routes not using that assumption</td><td>conditional — assumption-dependent</td></tr><tr><td><code>AVERAGE_CASE_SAMPLING</code></td><td>219</td><td>a hard distribution is sampled, or a sampler dominates an ensemble</td><td>reductions violating domination</td><td>the sampler complexity and the ell-gap</td><td>live — overlaps the frontier</td></tr><tr><td><code>PROOF_COMPLEXITY</code></td><td>166</td><td>tautologies need proofs above a size bound in a named system</td><td>p-boundedness of that system</td><td>the implication to Boolean circuits</td><td>exclusion + conditional</td></tr><tr><td><code>ARITHMETIC_VPVNP</code></td><td>149</td><td>an algebraic lower bound transfers or fails to transfer</td><td>algebraic transfer routes</td><td>non-algebrizing routes</td><td>transfer excluded; algebraic ground held</td></tr><tr><td><code>CONSTRUCTIVE_REFUTER</code></td><td>131</td><td>an explicit witness certifies a separation</td><td>nonconstructive-only claims</td><td>feasibility and NP-verifiability</td><td>live — supplies NO-instances</td></tr><tr><td><code>BARRIER</code></td><td>124</td><td>a proof attempt fails for a stated structural reason</td><td>whole proof families at once</td><td>routes outside the barrier class</td><td>exclusion class — cut first</td></tr><tr><td><code>CRYPTO</code></td><td>86</td><td>a cryptographic primitive yields a separation</td><td>unconditional claims</td><td>the primitive's assumption</td><td>conditional</td></tr><tr><td><code>ANTICHECKER_META</code></td><td>39</td><td>an explicit NO-instance / adversary is constructed for a solver</td><td>the "unknown antichecker" node</td><td>EF-efficiency and worst-case AH</td><td>live — the frontier itself</td></tr></tbody></table>
+<table><thead><tr><th>class</th><th>papers</th><th>effect  -  what you would see if this class paid</th><th>what it closes</th><th>what it leaves open</th><th>provisional cut status</th></tr></thead><tbody><tr><td><code>CIRCUIT_LOWER_BOUND</code></td><td>404</td><td>an explicit function needs circuit size above a bound</td><td>small-circuit claims for that function</td><td>the specific function, bound and model</td><td>capability  -  cut by model</td></tr><tr><td><code>CONDITIONAL_IMPLICATION</code></td><td>285</td><td>one statement yields another under a stated premise</td><td>nothing unconditionally</td><td>every premise</td><td>conditional  -  do not count as excluded</td></tr><tr><td><code>FINE_GRAINED</code></td><td>259</td><td>a fine-grained assumption yields a bound for a specific problem</td><td>fast algorithms under SETH/ETH</td><td>routes not using that assumption</td><td>conditional  -  assumption-dependent</td></tr><tr><td><code>AVERAGE_CASE_SAMPLING</code></td><td>219</td><td>a hard distribution is sampled, or a sampler dominates an ensemble</td><td>reductions violating domination</td><td>the sampler complexity and the ell-gap</td><td>live  -  overlaps the frontier</td></tr><tr><td><code>PROOF_COMPLEXITY</code></td><td>166</td><td>tautologies need proofs above a size bound in a named system</td><td>p-boundedness of that system</td><td>the implication to Boolean circuits</td><td>exclusion + conditional</td></tr><tr><td><code>ARITHMETIC_VPVNP</code></td><td>149</td><td>an algebraic lower bound transfers or fails to transfer</td><td>algebraic transfer routes</td><td>non-algebrizing routes</td><td>transfer excluded; algebraic ground held</td></tr><tr><td><code>CONSTRUCTIVE_REFUTER</code></td><td>131</td><td>an explicit witness certifies a separation</td><td>nonconstructive-only claims</td><td>feasibility and NP-verifiability</td><td>live  -  supplies NO-instances</td></tr><tr><td><code>BARRIER</code></td><td>124</td><td>a proof attempt fails for a stated structural reason</td><td>whole proof families at once</td><td>routes outside the barrier class</td><td>exclusion class  -  cut first</td></tr><tr><td><code>CRYPTO</code></td><td>86</td><td>a cryptographic primitive yields a separation</td><td>unconditional claims</td><td>the primitive's assumption</td><td>conditional</td></tr><tr><td><code>ANTICHECKER_META</code></td><td>39</td><td>an explicit NO-instance / adversary is constructed for a solver</td><td>the "unknown antichecker" node</td><td>EF-efficiency and worst-case AH</td><td>live  -  the frontier itself</td></tr></tbody></table>
 <h3>Recursive cut order (how to use this)</h3>
 <ol>
 <li><strong>Cut <code>BARRIER</code> first.</strong> It is the only class that excludes whole families regardless of</li>
@@ -80,7 +80,7 @@
 <ol>
 <li><strong>Split <code>CONDITIONAL_IMPLICATION</code>, <code>FINE_GRAINED</code> and <code>CRYPTO</code> into premise-ledger rows.</strong></li>
 </ol>
-<p>   They are proved implications with unproved premises — excluded *only under* their assumptions,</p>
+<p>   They are proved implications with unproved premises  -  excluded *only under* their assumptions,</p>
 <p>   never counted as unconditional exclusions.</p>
 <ol>
 <li><strong>Zoom into the live three:</strong> <code>ANTICHECKER_META</code> (39), <code>AVERAGE_CASE_SAMPLING</code> (219) and</li>
@@ -92,11 +92,11 @@
 </ol>
 <p>   (AC0, monotone, depth, formula, general) before treating any row as an exclusion.</p>
 <h3>Deeper cut: CIRCUIT_LOWER_BOUND by model (2026-11-27)</h3>
-<p>Question: are we ready to go beyond countries? Answer: <strong>no</strong> — but one country</p>
+<p>Question: are we ready to go beyond countries? Answer: <strong>no</strong>  -  but one country</p>
 <p>was partitioned. Keyword partition of the 404 circuit-lower-bound records by model</p>
 <p>(multi-label; counts overlap):</p>
-<table><thead><tr><th>model</th><th>hits</th><th>what it closes / leaves</th></tr></thead><tbody><tr><td>general circuits</td><td>151</td><td>the live sub-country — hard bounds here are the relevant capability</td></tr><tr><td>quantum / other</td><td>73</td><td>no Boolean crossing; TOOL only</td></tr><tr><td>AC0 / constant depth</td><td>57</td><td>model-specific; does not transfer to general circuits</td></tr><tr><td>monotone</td><td>55</td><td>model-specific; does not transfer</td></tr><tr><td>formula / branching program</td><td>39</td><td>model-specific; partial transfer only</td></tr><tr><td>depth hierarchy</td><td>17</td><td>model-specific</td></tr></tbody></table>
-<p>This is still a MEASUREMENT — no paper body was opened, so the country gate stays</p>
+<table><thead><tr><th>model</th><th>hits</th><th>what it closes / leaves</th></tr></thead><tbody><tr><td>general circuits</td><td>151</td><td>the live sub-country  -  hard bounds here are the relevant capability</td></tr><tr><td>quantum / other</td><td>73</td><td>no Boolean crossing; TOOL only</td></tr><tr><td>AC0 / constant depth</td><td>57</td><td>model-specific; does not transfer to general circuits</td></tr><tr><td>monotone</td><td>55</td><td>model-specific; does not transfer</td></tr><tr><td>formula / branching program</td><td>39</td><td>model-specific; partial transfer only</td></tr><tr><td>depth hierarchy</td><td>17</td><td>model-specific</td></tr></tbody></table>
+<p>This is still a MEASUREMENT  -  no paper body was opened, so the country gate stays</p>
 <p>AMBER. But it removes the excuse "404 papers = one unexplored country": the class</p>
 <p>is now six sub-countries, four of which are model-specific and cannot by themselves</p>
 <p>answer the Boolean question.</p>
@@ -109,18 +109,18 @@
 <ul>
 <li>the generic barrier families (25 "barrier to lower bounds" hits and 2</li>
 </ul>
-<p>  meta-complexity hits) are marked *open individually* — not explored;</p>
+<p>  meta-complexity hits) are marked *open individually*  -  not explored;</p>
 <ul>
 <li>the four rejected claimant preprints were rejected by matching to prior claims,</li>
 </ul>
-<p>  not by opening each source — their rejection is provisional;</p>
+<p>  not by opening each source  -  their rejection is provisional;</p>
 <ul>
 <li>conditional implications (285), fine-grained (259) and crypto (86) are split</li>
 </ul>
 <p>  into premise-ledger rows but not individually verified.</p>
 <p>The correct next cut is to open the top candidates inside those four live classes</p>
 <p>and the generic barrier families. Until that is done, the residual shape is known</p>
-<p>but the descent is not earned — the L2 and L4 gates say exactly this.</p>
+<p>but the descent is not earned  -  the L2 and L4 gates say exactly this.</p>
 <h3>What this does not measure</h3>
 <ul>
 <li>It does not measure whether a theorem is true, correctly named, or relevant.</li>
@@ -133,14 +133,14 @@
 <p>Every class-level status is reversible by an opened paper whose theorem crosses it, or by a</p>
 <p>checker receipt. Until then the statuses are where to look, not what is true.</p>
 <hr>
-<h2>Barrier cut tree — deeper cut within the classes</h2>
+<h2>Barrier cut tree  -  deeper cut within the classes</h2>
 <p>The <code>BARRIER</code> class has 124 keyword hits. Mining them by named family yields ten barrier</p>
 <p>families. <strong>A keyword hit is not a barrier theorem.</strong> Each row below is typed by whether its</p>
 <p>source was opened, is held from the prior record, or is a candidate to reject.</p>
-<table><thead><tr><th>barrier family</th><th>hits</th><th>EXCLUDES</th><th>LEAVES OPEN</th><th>status</th></tr></thead><tbody><tr><td>Relativization (Baker–Gill–Solovay 1975)</td><td>38</td><td>diagonalization proofs that relativize</td><td>non-relativizing routes</td><td>named + prior record; Fig 6 :23</td></tr><tr><td>Natural proofs (Razborov–Rudich 1994)</td><td>31</td><td>constructive + large + useful properties under a PRG</td><td>non-natural properties</td><td>named + prior record; Fig 13 :115</td></tr><tr><td>generic "barrier to lower bounds"</td><td>25</td><td>nothing until opened</td><td>everything</td><td>PROVISIONAL — open individually</td></tr><tr><td>proof-complexity barriers</td><td>10</td><td>p-boundedness of a named system</td><td>the Boolean implication</td><td>mixed; EF specifically OPEN</td></tr><tr><td>derandomization barriers</td><td>8</td><td>natural-proof-style derandomization routes</td><td>non-constructive routes</td><td>conditional on PRG assumption</td></tr><tr><td>Algebrization (Aaronson–Wigderson 2009)</td><td>6</td><td>algebrizing algebra→bits transfer</td><td>non-algebrizing routes</td><td>source opened; Fig 6 :23</td></tr><tr><td>GCT occurrence obstructions</td><td>5</td><td>occurrence-obstruction route</td><td>non-occurrence GCT</td><td>prior record: excluded</td></tr><tr><td>algebraic natural proofs</td><td>5</td><td>algebraic proof strategies lacking a circuit bridge</td><td>other algebraic routes</td><td>prior record: excluded</td></tr><tr><td>meta-complexity barriers</td><td>2</td><td>nothing until opened</td><td>everything</td><td>PROVISIONAL</td></tr><tr><td>coAM / nonadaptive barrier (TR26-052)</td><td>2</td><td>parametric-honest nonadaptive reduction to GapLearn</td><td>ADAPTIVE reduction only SUGGESTED, not constructed; Avoid route also closed by AM∩coAM (STOC 2026)</td><td>source opened; in live shape</td></tr></tbody></table>
-<p>Also in the harvest: the <strong>Pich–Santhanam barrier</strong> (JACM 2026) — excludes dropping the</p>
+<table><thead><tr><th>barrier family</th><th>hits</th><th>EXCLUDES</th><th>LEAVES OPEN</th><th>status</th></tr></thead><tbody><tr><td>Relativization (Baker - Gill - Solovay 1975)</td><td>38</td><td>diagonalization proofs that relativize</td><td>non-relativizing routes</td><td>named + prior record; Fig 6 :23</td></tr><tr><td>Natural proofs (Razborov - Rudich 1994)</td><td>31</td><td>constructive + large + useful properties under a PRG</td><td>non-natural properties</td><td>named + prior record; Fig 13 :115</td></tr><tr><td>generic "barrier to lower bounds"</td><td>25</td><td>nothing until opened</td><td>everything</td><td>PROVISIONAL  -  open individually</td></tr><tr><td>proof-complexity barriers</td><td>10</td><td>p-boundedness of a named system</td><td>the Boolean implication</td><td>mixed; EF specifically OPEN</td></tr><tr><td>derandomization barriers</td><td>8</td><td>natural-proof-style derandomization routes</td><td>non-constructive routes</td><td>conditional on PRG assumption</td></tr><tr><td>Algebrization (Aaronson - Wigderson 2009)</td><td>6</td><td>algebrizing algebra→bits transfer</td><td>non-algebrizing routes</td><td>source opened; Fig 6 :23</td></tr><tr><td>GCT occurrence obstructions</td><td>5</td><td>occurrence-obstruction route</td><td>non-occurrence GCT</td><td>prior record: excluded</td></tr><tr><td>algebraic natural proofs</td><td>5</td><td>algebraic proof strategies lacking a circuit bridge</td><td>other algebraic routes</td><td>prior record: excluded</td></tr><tr><td>meta-complexity barriers</td><td>2</td><td>nothing until opened</td><td>everything</td><td>PROVISIONAL</td></tr><tr><td>coAM / nonadaptive barrier (TR26-052)</td><td>2</td><td>parametric-honest nonadaptive reduction to GapLearn</td><td>ADAPTIVE reduction only SUGGESTED, not constructed; Avoid route also closed by AM∩coAM (STOC 2026)</td><td>source opened; in live shape</td></tr></tbody></table>
+<p>Also in the harvest: the <strong>Pich - Santhanam barrier</strong> (JACM 2026)  -  excludes dropping the</p>
 <p>hypothesis of a concrete proof-system→circuit implication; source opened; breakthrough-equivalent.</p>
-<h3>Rejected candidates — no boundary drawn</h3>
+<h3>Rejected candidates  -  no boundary drawn</h3>
 <p>These preprints surfaced as barrier-class hits but mirror proof claims already rejected in</p>
 <p><code>TETHER_VPVNP_TRANSFER_RECORD.md</code>. They are <strong>not</strong> certified barriers and draw no edges:</p>
 <ul>
@@ -168,7 +168,7 @@
 <ul>
 <li><strong>Cut conditionally:</strong> <code>FINE_GRAINED</code>, <code>CRYPTO</code>, and the rest of <code>CONDITIONAL_IMPLICATION</code></li>
 </ul>
-<p>  — excluded only under their stated premises, never unconditionally.</p>
+<p>   -  excluded only under their stated premises, never unconditionally.</p>
 <ul>
 <li><strong>Surviving the cut:</strong> <code>ANTICHECKER_META</code> (39), <code>CONSTRUCTIVE_REFUTER</code> (131), the adaptive</li>
 </ul>
@@ -185,21 +185,21 @@
 <p>METHOD/13 step 6 was applied twice: when the circle stopped shrinking, the move was</p>
 <p>an import, not more scraping. The two new closures opened this run:</p>
 <ul>
-<li><strong>Learning-theoretic boosting</strong> — ECCC TR26-052 Section 1.3 only *suggests* adaptive</li>
+<li><strong>Learning-theoretic boosting</strong>  -  ECCC TR26-052 Section 1.3 only *suggests* adaptive</li>
 </ul>
 <p>  reductions; every NP-hardness reduction in that paper is nonadaptive. Schapire 1990,</p>
-<p>  Freund–Schapire 2012, Feldman 2010, Kalai–Kanade 2009 are learning algorithms, not</p>
-<p>  complexity-theoretic gap reductions. HN21 is Hirahara–Nanashima (FOCS 2021), whose</p>
-<p>  agnostic boosting has a cubic hypothesis-size blowup; GK23 is Goldberg–Kabanets</p>
+<p>  Freund - Schapire 2012, Feldman 2010, Kalai - Kanade 2009 are learning algorithms, not</p>
+<p>  complexity-theoretic gap reductions. HN21 is Hirahara - Nanashima (FOCS 2021), whose</p>
+<p>  agnostic boosting has a cubic hypothesis-size blowup; GK23 is Goldberg - Kabanets</p>
 <p>  (CCC 2023). No concrete adaptive reduction closing ℓ/polylog ℓ vs O(ℓ) was found.</p>
 <p>  Reverser: exhibit one that evades the coAM barrier and the cubic blowup.</p>
 <ul>
-<li><strong>Interactive-proof / iEF</strong> — arXiv:2405.02232 lands at <code>#P ⊈ FP/poly</code>, hence</li>
+<li><strong>Interactive-proof / iEF</strong>  -  arXiv:2405.02232 lands at <code>#P ⊈ FP/poly</code>, hence</li>
 </ul>
 <p>  <code>PSPACE ⊈ P/poly</code>, <strong>not</strong> NP vs P/poly. Blockers: a #P-powerful LFKN sum-check</p>
 <p>  prover; soundness must be efficiently provable in iEF; <code>iEF^{tt(h)}</code> is only</p>
-<p>  conditionally Cook–Reckhow; no EF→iEF magnification is known. An unconditional</p>
-<p>  strengthening would trigger the Pich–Santhanam barrier (NEXP ⊄ P/poly). Reverser:</p>
+<p>  conditionally Cook - Reckhow; no EF→iEF magnification is known. An unconditional</p>
+<p>  strengthening would trigger the Pich - Santhanam barrier (NEXP ⊄ P/poly). Reverser:</p>
 <p>  an explicit Taut protocol with an NP-only prover, iEF-proved soundness, iEF-proved</p>
 <p>  average-case hardness, and a superpolynomial lower bound for that system.</p>
 <p>Neither import shrinks the circle. FINE_GRAINED was re-anchored in run 1 (bounded-width</p>
@@ -208,72 +208,72 @@
 <h3>Imports from differing closures (2026-11-28, automation run 3)</h3>
 <p>Three more closures were opened after the circle failed to shrink twice:</p>
 <ul>
-<li><strong>SAT certificate engineering</strong> — DRAT-trim, SAT Competition 2023, FRAT,</li>
+<li><strong>SAT certificate engineering</strong>  -  DRAT-trim, SAT Competition 2023, FRAT,</li>
 </ul>
-<p>  cake_lpr, CakeML, the 200 TB Pythagorean-Triples certificate, Buss–Thapen</p>
-<p>  RAT⁻ separations, Cook–Reckhow framing. A receipt here is a per-instance,</p>
+<p>  cake_lpr, CakeML, the 200 TB Pythagorean-Triples certificate, Buss - Thapen</p>
+<p>  RAT⁻ separations, Cook - Reckhow framing. A receipt here is a per-instance,</p>
 <p>  polynomial-time-checkable derivation log ending in the empty clause. It</p>
 <p>  audits one formula's UNSAT; it is not p-boundedness and gives no circuit</p>
 <p>  lower bound. Reverser: a single proof system with polynomial-size receipts</p>
 <p>  for all UNSAT plus feasible interpolation.</p>
 <ul>
-<li><strong>Formalization libraries</strong> — cslib-frontier (MCSP, GapMCSP, MCSP in NP,</li>
+<li><strong>Formalization libraries</strong>  -  cslib-frontier (MCSP, GapMCSP, MCSP in NP,</li>
 </ul>
-<p>  P/NP/coNP, Cook–Levin), Complexitylib magnification, Mathlib</p>
+<p>  P/NP/coNP, Cook - Levin), Complexitylib magnification, Mathlib</p>
 <p>  formal-conjectures, Isabelle AFP, Coq ITP 2021, DeepMind formal-conjectures.</p>
 <p>  Statements are formalized; NONE of the four residual premises is</p>
 <p>  (EF not p-bounded, feasible antichecker, E hard subexp, adaptive ell-gap),</p>
 <p>  nor half-Levin witness extraction or the EF bridge bound. Terminal receipt</p>
 <p>  requires the exact Boolean statement with zero sorries/axioms plus all four</p>
-<p>  premises discharged separately — not found.</p>
+<p>  premises discharged separately  -  not found.</p>
 <ul>
-<li><strong>Proof-complexity monographs</strong> — Cook–Nguyen, Arora–Barak, Krajíček's</li>
+<li><strong>Proof-complexity monographs</strong>  -  Cook - Nguyen, Arora - Barak, Krajíček's</li>
 </ul>
-<p>  feasible interpolation and τ-formulas, Grochow–Pitassi IPS, Pich–Santhanam</p>
+<p>  feasible interpolation and τ-formulas, Grochow - Pitassi IPS, Pich - Santhanam</p>
 <p>  Proposition 1, iEF and quantified C-Frege disjunctions. No unconditional</p>
 <p>  implication from proof lower bounds to unrestricted Boolean circuit lower</p>
 <p>  bounds exists. The known bridges point the other way (circuit → proof via</p>
 <p>  feasible interpolation), land at algebraic circuits (IPS → VP≠VNP), or are</p>
-<p>  conditional (iEF → #P ⊈ FP/poly). Cook–Reckhow is an equivalence with</p>
+<p>  conditional (iEF → #P ⊈ FP/poly). Cook - Reckhow is an equivalence with</p>
 <p>  NP = coNP, not a circuit bridge.</p>
 <p>All three report crosses_residual = false. The circle is unchanged: one</p>
 <p>composition, eight inclusion rules, four open premises, no terminal receipt.</p>
 <h3>Foundational originals: attribution corrections (2026-11-28, run 4)</h3>
-<p>Opened originals, not surveys: Cook 1971, Levin 1973, Karp 1972, Razborov–Rudich</p>
-<p>1994/1997, Aaronson–Wigderson 2009, Lipton–Young 1994/2002, Feige–Kilian 1997,</p>
+<p>Opened originals, not surveys: Cook 1971, Levin 1973, Karp 1972, Razborov - Rudich</p>
+<p>1994/1997, Aaronson - Wigderson 2009, Lipton - Young 1994/2002, Feige - Kilian 1997,</p>
 <p>Levin 1986. Corrections to earlier map labels:</p>
 <ul>
-<li><strong>Antichecker</strong> is Lipton–Young (STOC 1994 / SICOMP 2002), not Feige–Kilian;</li>
+<li><strong>Antichecker</strong> is Lipton - Young (STOC 1994 / SICOMP 2002), not Feige - Kilian;</li>
 </ul>
-<p>  Feige–Kilian's actual paper is refereed games (STOC 1997). Set existence is</p>
+<p>  Feige - Kilian's actual paper is refereed games (STOC 1997). Set existence is</p>
 <p>  conditional on hardness at size s, not ZFC-unconditional.</p>
 <ul>
 <li><strong>Levin domination</strong> is Levin 1986 (SIAM J. Comput. 15(1)), not Levin 1973;</li>
 </ul>
 <p>  Levin 1973 universal search problems are a separate unmapped object.</p>
 <ul>
-<li><strong>Algebrization</strong> (Aaronson–Wigderson) is asymmetric for inclusions vs</li>
+<li><strong>Algebrization</strong> (Aaronson - Wigderson) is asymmetric for inclusions vs</li>
 </ul>
 <p>  separations and contains no VP/VNP/permanent/algebra-to-bits transfer claim;</p>
 <p>  the map's earlier transfer wording was an extrapolation. The barrier half</p>
 <p>  ("any P vs NP resolution needs non-algebrizing techniques") is verified.</p>
 <ul>
-<li><strong>Range avoidance / Missing-String</strong> is not a Lipton–Young object; the</li>
+<li><strong>Range avoidance / Missing-String</strong> is not a Lipton - Young object; the</li>
 </ul>
 <p>  correct object is the antichecker.</p>
 <p>Unmapped named objects from the originals: Cook's {DNF tautologies} and</p>
 <p>proof-procedure complexity; Karp's 21 problems and polynomial-depth backtrack</p>
 <p>search; Levin 1973 universal search problems and (r,p,s) reductions; RR's</p>
 <p>AC0-natural proofs and unconditional discrete-log boundary; AW's non-k-algebrizing</p>
-<p>theorem and stronger target list; Feige–Kilian refereed games.</p>
+<p>theorem and stronger target list; Feige - Kilian refereed games.</p>
 <p>Reverser: an opened original proving any of the corrected attributions wrong</p>
-<p>(e.g. Feige–Kilian authoring the antichecker theorem, or AW stating a VP≠VNP</p>
+<p>(e.g. Feige - Kilian authoring the antichecker theorem, or AW stating a VP≠VNP</p>
 <p>transfer). None was found. The circle is unchanged.</p>
 <h3>Automation run 5: three constructive closures (2026-11-28)</h3>
 <p>Opened because they could plausibly construct the explicit NO-instance A or</p>
 <p>realize the sampling gap:</p>
 <ul>
-<li><strong>Pseudorandomness / extractors</strong> — Trevisan weak designs, Guruswami-Umans-</li>
+<li><strong>Pseudorandomness / extractors</strong>  -  Trevisan weak designs, Guruswami-Umans-</li>
 </ul>
 <p>  Vadhan condensers, Reingold-Shaltiel-Wigderson, Umans hitting sets, Vadhan</p>
 <p>  survey, Lipton-Young original, Pich 2022. Explicit extractors and condensers</p>
@@ -281,14 +281,14 @@
 <p>  not the ell/polylog(ell) vs O(ell) sampling gap. Lipton-Young antichecker</p>
 <p>  verification is Sigma_2^P, not NP. No explicit NP-verifiable A.</p>
 <ul>
-<li><strong>Coding / LTC / PCP</strong> — Annals 2026 c^3-LTC, left-right Cayley complexes,</li>
+<li><strong>Coding / LTC / PCP</strong>  -  Annals 2026 c^3-LTC, left-right Cayley complexes,</li>
 </ul>
 <p>  Error Correction Zoo, univariate sumcheck, Thaler sum-check, PCP soundness.</p>
 <p>  Explicit locally testable codes exist; local self-correction and witness-</p>
 <p>  preserving reductions are generic extraction patterns, not a residual-specific</p>
 <p>  half-Levin extraction and not an explicit NO-instance set A.</p>
 <ul>
-<li><strong>Quantum complexity</strong> — MIP*=RE, Raz-Tal oracle BQP not in PH, quantum PCP,</li>
+<li><strong>Quantum complexity</strong>  -  MIP*=RE, Raz-Tal oracle BQP not in PH, quantum PCP,</li>
 </ul>
 <p>  QCPH random-oracle separations. Results are computability-level (RE) or</p>
 <p>  oracle-relative; quantum PCP is open; targets are halting and correlation</p>
@@ -340,10 +340,10 @@
 <p>Opened Goldreich-Levin 1989, Goldwasser-Micali, GMR/GMW zero knowledge,</p>
 <p>GGSW witness encryption (ePrint 2013/258 full paper), Gentry-Lewko-Waters</p>
 <p>2014, and BGIRSVY obfuscation. GL decodes a full witness from a 1/2+epsilon</p>
-<p>inner-product predictor, presuming the predictor — not a half-Levin step for</p>
+<p>inner-product predictor, presuming the predictor  -  not a half-Levin step for</p>
 <p>the residual. Witness encryption promises correctness given a witness and</p>
 <p>semantic security ONLY when x is NOT in L; the definition is explicitly silent</p>
-<p>when x is in L but the decrypter knows no witness — exactly the residual case.</p>
+<p>when x is in L but the decrypter knows no witness  -  exactly the residual case.</p>
 <p>Obfuscation and ZK are hiding/impossibility results. No source supplies an</p>
 <p>NP-verifiable antichecker set A, a witness-extraction step, or a P vs NP crossing.</p>
 <p>supplies_witness_step = false, constructs_set_A = false. Reverser: an actual</p>
@@ -352,7 +352,7 @@
 <h3>Automation run 7: cryptography, information theory, optimization (2026-11-28)</h3>
 <p>Cryptography originals: Goldreich-Levin decodes a full witness from a</p>
 <p>1/2+epsilon inner-product predictor (not a half-Levin step); witness encryption</p>
-<p>is explicitly silent for x in L without a witness — the residual case.</p>
+<p>is explicitly silent for x in L without a witness  -  the residual case.</p>
 <p>Obfuscation/ZK are hiding or impossibility results. No A, no crossing.</p>
 <p>Information theory / statistics: rate-distortion, property testing and</p>
 <p>hypothesis-testing exponents are statistical/query machinery; the O2P range-</p>
@@ -367,7 +367,7 @@
 <p>Opened Valiant 1979 (#P, permanent completeness), Toda's theorem and Fortnow's</p>
 <p>simple proof (PH contained in BPP^oplus P contained in P^#P), #SAT completeness,</p>
 <p>FP=FNP iff P=NP, approximate counting. These are containments, completeness and</p>
-<p>conditional equivalences — not separations, not explicit NO-instance sets, and</p>
+<p>conditional equivalences  -  not separations, not explicit NO-instance sets, and</p>
 <p>not the ell/polylog(ell) vs O(ell) sampling gap.</p>
 <p>constructs_set_A = false, crosses_to_P_vs_NP = false. Reverser: a ground receipt</p>
 <p>turning a containment/completeness fact into an explicit NP-verifiable A, a</p>
@@ -649,7 +649,7 @@
 <p>Database theory: conjunctive queries (NP-complete combined, AC0 data, CSP</p>
 <p>equivalence), Datalog (P/EXPTIME-complete), CSP dichotomy presupposing P != NP</p>
 <p>for NP-intermediate cases, and worst-case optimal joins with an ell_1-to-ell_infinity</p>
-<p>input-statistic runtime parameter — not the sampling ell-gap. No A, no crossing.</p>
+<p>input-statistic runtime parameter  -  not the sampling ell-gap. No A, no crossing.</p>
 <p>Both: constructs_set_A = false, crosses_to_P_vs_NP = false. Reversers named;</p>
 <p>none found. Circle unchanged.</p>
 <h3>Automation run 18, part 1: streaming / sketching / sampling (2026-11-28)</h3>
@@ -732,7 +732,7 @@
 <p>Pich-Santhanam and Perez-Guijarro's BPP/samp separation. All fine-grained bounds</p>
 <p>are conditional (a faster edit distance would refute SETH; P != NP is a standing</p>
 <p>assumption). The only genuine sampling-advice separation found is BPP/samp</p>
-<p>strictly inside P/poly over labeled training sets — randomized learning, not</p>
+<p>strictly inside P/poly over labeled training sets  -  randomized learning, not</p>
 <p>NP-verifiable anticheckers over SAT truth tables, and no ell^{1-o(1)} vs O(ell)</p>
 <p>gap. Feasible anticheckers remain an assumption, with feasible witnessing</p>
 <p>functions explicitly open.</p>
@@ -1196,7 +1196,7 @@
 <p>Fechner's logarithmic psychophysics, Stevens' power law (exponent 0.3-2.0), the</p>
 <p>Rasch/IRT latent-trait model and Tversky-Kahneman heuristics and biases. SHAPE</p>
 <p>CHECK: SDT's criterion is a decision-axis threshold on overlapping distributions,</p>
-<p>a domain-internal statistical decision device, NOT a verifier shape — no SAT</p>
+<p>a domain-internal statistical decision device, NOT a verifier shape  -  no SAT</p>
 <p>instance, no polynomial-size witness, no acceptance check, no advice length;</p>
 <p>Stevens' exponent and IRT difficulty/discrimination are measurement parameters.</p>
 <p>No explicit NP-verifiable A, no ell-gap, no Boolean crossing.</p>
@@ -1324,7 +1324,7 @@
 <p>Opened Popper's falsification and critical rationalism, Lakatos's negative/positive</p>
 <p>heuristics and protective belt, Kuhn's paradigms/anomalies/revolutions, Hempelian HD</p>
 <p>disconfirmation and truthlikeness (Tichy-Miller defect). SHAPE CHECK: 'reverser'-like</p>
-<p>language is methodological only — potential falsifiers, modus tollens redirection</p>
+<p>language is methodological only  -  potential falsifiers, modus tollens redirection</p>
 <p>into an auxiliary belt, paradigm replacement, disconfirmation as logical</p>
 <p>inconsistency, truth-content vs falsity-content over sentences. No explicit NP-</p>
 <p>verifiable antichecker set over SAT truth tables, no ell-gap, no Boolean crossing.</p>
@@ -1431,7 +1431,7 @@
 <p>control and continuous auditing. SHAPE CHECK: FASB verifiability is consensus of</p>
 <p>knowledgeable observers about faithful representation; PCAOB audit evidence is</p>
 <p>information supporting an opinion; materiality, assurance and threshold tests are</p>
-<p>domain-internal to financial reporting — none is a polynomial-time witness verifier</p>
+<p>domain-internal to financial reporting  -  none is a polynomial-time witness verifier</p>
 <p>or antichecker over SAT truth tables. No explicit NP-verifiable A, no ell-gap, no</p>
 <p>Boolean crossing.</p>
 <p>constructs_set_A = false, crosses_to_P_vs_NP = false. Reverser: an accounting result</p>
@@ -1453,7 +1453,7 @@
 <p>voter theorem (Black/Downs), rent-seeking (Tullock/Krueger), Olson's collective</p>
 <p>action and politics-as-exchange. The "set" is a constitution, "calculus" is</p>
 <p>individual-choice calculus, "complexity" is institutional structure, "rent" is</p>
-<p>welfare dissipation, and A is Arrow/alternatives — all domain-internal vocabulary;</p>
+<p>welfare dissipation, and A is Arrow/alternatives  -  all domain-internal vocabulary;</p>
 <p>politics-as-exchange reverses a model of government, not a complexity claim. No</p>
 <p>explicit NP-verifiable A, no ell-gap, no Boolean crossing.</p>
 <p>constructs_set_A = false, crosses_to_P_vs_NP = false. Reverser: a public-choice</p>
@@ -1705,7 +1705,7 @@
 <p>Laban movement analysis, Merce Cunningham's chance choreography and Schechner's</p>
 <p>performance studies. The only Boolean-looking surfaces are Laban's paired effort</p>
 <p>polarities (2^3 = 8 effort actions) and Cunningham's I-Ching 64 hexagrams (2^6) with</p>
-<p>coin/card chance operations — movement notation and choreographic decision devices,</p>
+<p>coin/card chance operations  -  movement notation and choreographic decision devices,</p>
 <p>not SAT encodings or verifiers; Brecht's Not/But is dramaturgical, not Boolean</p>
 <p>negation. No explicit NP-verifiable A, no ell-gap, no Boolean crossing.</p>
 <p>constructs_set_A = false, crosses_to_P_vs_NP = false. Reverser: a performance-studies</p>
@@ -1896,7 +1896,7 @@
 <p>deconstruction, Bakhtin's dialogism, Frye's archetypes and Miller's genre as social</p>
 <p>action. These are genre/tropology/reading frameworks; Barthes refuses single</p>
 <p>decipherment, Derrida explicitly cannot be a fixed decision procedure, Bakhtin rejects</p>
-<p>closed rules, and genre theory denies fixed taxonomies — structurally incompatible with</p>
+<p>closed rules, and genre theory denies fixed taxonomies  -  structurally incompatible with</p>
 <p>a finite exhaustively enumerated truth-table set. No explicit NP-verifiable A, no</p>
 <p>ell-gap, no Boolean crossing.</p>
 <p>constructs_set_A = false, crosses_to_P_vs_NP = false. Reverser: a literary-theory result</p>
@@ -1962,7 +1962,7 @@
 <p>arbitrary f truth tables and conditional (QCMA subset BQC[poly], or EF not p-bounded</p>
 <p>plus S^1_2-provability); Lucy Ham's CSP gap is conditional on P!=NP; Aaronson's survey</p>
 <p>documents the barriers. The homological P!=NP claim (arXiv 2510.17829) is an unreviewed</p>
-<p>preprint already recorded as unverified — not a receipt. No explicit NP-verifiable A,</p>
+<p>preprint already recorded as unverified  -  not a receipt. No explicit NP-verifiable A,</p>
 <p>no ell-gap, no receipted Boolean crossing.</p>
 <p>constructs_set_A = false, crosses_to_P_vs_NP = false. Reverser: none; CC&lt;-PC conditional</p>
 <p>and the separation preprint unverified. Circle unchanged.</p>
@@ -2211,7 +2211,7 @@
 <p>in Lean 4" claim and renamed; no repo/code (GitHub 404); named expert refutation (Baez)</p>
 <p>of load-bearing theorems and the undefined "computational topology"; OpenAlex not</p>
 <p>accepted/published, 0 citations/reviews; local lineage found Thm 4.1 begs the question.</p>
-<p>Not withdrawn but not validated — no receipt.</p>
+<p>Not withdrawn but not validated  -  no receipt.</p>
 <p>Solver's Paradox arXiv 2511.14665: author's v2 WITHDRAWS v1's P vs NP structural</p>
 <p>obstruction and concedes the construction relativizes; v2 survives as a Rocq-mechanized</p>
 <p>purely syntactic diagonal/certification hierarchy explicitly NOT separating SAT from a</p>
@@ -2297,7 +2297,7 @@
 <p>Opened natural/synthetic fibers, spinning kinematics, weaving/Jacquard, dye chemistry,</p>
 <p>fiber-microscopy identification and Raman imaging. Material/process descriptions; computing</p>
 <p>contacts are borrowed terminology (GPU "warp"), Jacquard punched cards and image-processing</p>
-<p>Boolean OR/deep-learning classifiers — all engineering/metaphor, not complexity reductions;</p>
+<p>Boolean OR/deep-learning classifiers  -  all engineering/metaphor, not complexity reductions;</p>
 <p>fiber identification is an empirical specimen classifier, not an NP verifier. No explicit</p>
 <p>NP-verifiable A, no ell-gap, no Boolean crossing.</p>
 <p>constructs_set_A = false, crosses_to_P_vs_NP = false. Reverser: empirical identification is</p>
@@ -2334,7 +2334,7 @@
 <p>Opened Skopos/functionalism, Nida's dynamic/formal equivalence, Venuti's</p>
 <p>domestication/foreignization, Lefevere's rewriting/patronage, fidelity vs loyalty and BLEU</p>
 <p>evaluation. "Equivalence"/"verification"/"evaluation" mean ST-TT semantic-pragmatic</p>
-<p>correspondence, Skopos adequacy and BLEU n-gram closeness to human references — not logical</p>
+<p>correspondence, Skopos adequacy and BLEU n-gram closeness to human references  -  not logical</p>
 <p>equivalence, proof checking or satisfiability; rewriting/ideology are literary-cultural</p>
 <p>constraints. No explicit NP-verifiable A, no ell-gap, no Boolean crossing.</p>
 <p>constructs_set_A = false, crosses_to_P_vs_NP = false. Reverser: translation quality is not</p>
@@ -2445,7 +2445,7 @@
 <ul>
 <li>Pathology / clinical lab: ISO 15189/CLSI method verification, DAIDS/Gleason grading,</li>
 </ul>
-<p>   immunopositive/negative binary — diagnostic, not NP. No A.</p>
+<p>   immunopositive/negative binary  -  diagnostic, not NP. No A.</p>
 <p>All four: constructs_set_A = false, crosses_to_P_vs_NP = false. Reversers named; none fired.</p>
 <p>Circle unchanged.</p>
 <h3>Automation run 61: four verification/authentication false-friend closures (2026-11-29)</h3>
@@ -2551,7 +2551,7 @@
 <li>Parasitology: biology; frontier antichecker material conditional/unproved. No A.</li>
 <li>Anesthesiology / pain: clinical monitoring (BIS/MAC), spinal gating, neural transmission, PK</li>
 </ul>
-<p>   models — none computational. No A.</p>
+<p>   models  -  none computational. No A.</p>
 <ul>
 <li>Gerontology: epigenetic clocks/frailty indices clinical statistics; hallmarks biological. No A.</li>
 <li>International law: verification = inspection/compliance monitoring (IAEA/OPCW/CTBT/ICJ),</li>
@@ -2687,7 +2687,7 @@
 <ul>
 <li>Chromatography: resolution Rs peak disengagement, identification spectral-library matching,</li>
 </ul>
-<p>   deconvolution unmixing, l&lt;&lt;n NMF rank gap — all signal predicates/empirical, not ell-gap. No A.</p>
+<p>   deconvolution unmixing, l&lt;&lt;n NMF rank gap  -  all signal predicates/empirical, not ell-gap. No A.</p>
 <ul>
 <li>Bioacoustics: no SAT/NP/verifier terms; dolphin click types A-G pattern classes, not anticheckers.</li>
 </ul>
@@ -2706,7 +2706,7 @@
 <ul>
 <li>Energy markets: clearing = bid settlement; some clearing algorithms NP-complete and unit</li>
 </ul>
-<p>   commitment MILP — conditional hardness classifications, no verifier/antichecker. No A.</p>
+<p>   commitment MILP  -  conditional hardness classifications, no verifier/antichecker. No A.</p>
 <ul>
 <li>Lexicography: validation editorial (attestation, corpus, review, Senseval annotation); semantic</li>
 </ul>
@@ -2725,7 +2725,7 @@
 <ul>
 <li>Forensic documents/graphology: ACE-V peer review, psychometric validity (graphology near-zero),</li>
 </ul>
-<p>   biometric classifier — no formal verifier. No A.</p>
+<p>   biometric classifier  -  no formal verifier. No A.</p>
 <ul>
 <li>Emergency logistics: richest in-closure hardness (NP-hard p-median, coNP-hard robust verification</li>
 </ul>
@@ -2749,7 +2749,7 @@
 <ul>
 <li>Technical communication: editorial proofreading, usability testing, peer review, DITA XML</li>
 </ul>
-<p>   specialization constraints — not NP constraints. No A.</p>
+<p>   specialization constraints  -  not NP constraints. No A.</p>
 <p>All four: constructs_set_A = false, crosses_to_P_vs_NP = false. Reversers named; none fired.</p>
 <p>Circle unchanged.</p>
 <h3>Automation run 77: four law/mineral/ice/soil false-friend closures (2026-11-29)</h3>
@@ -2815,7 +2815,7 @@
 </ul>
 <p>   antichecker sources out-of-closure conditional. No A.</p>
 <ul>
-<li>Cosmetic science: challenge tests, HPLC/SPF assays, PBTK verification, patch testing — formulation</li>
+<li>Cosmetic science: challenge tests, HPLC/SPF assays, PBTK verification, patch testing  -  formulation</li>
 </ul>
 <p>   and safety science, not NP verification. No A.</p>
 <ul>
@@ -2854,7 +2854,7 @@
 </ul>
 <p>   computational toxicology molecular screening not SAT search. No A.</p>
 <ul>
-<li>Wildlife forensics: DNA barcoding, STR/Bayesian population assignment, isotopic provenance —</li>
+<li>Wildlife forensics: DNA barcoding, STR/Bayesian population assignment, isotopic provenance  - </li>
 </ul>
 <p>   forensic statistics not NP verification. No A.</p>
 <ul>
@@ -2903,7 +2903,7 @@
 <p>Circle unchanged.</p>
 <h3>Automation run 85: four chemistry/divination/biology specimens false-friend closures (2026-11-29)</h3>
 <ul>
-<li>Coffee science: cupping defect classification, origin/adulteration, roast colorimetry — coffee</li>
+<li>Coffee science: cupping defect classification, origin/adulteration, roast colorimetry  -  coffee</li>
 </ul>
 <p>   chemistry/QC statistical, not NP verification. No A.</p>
 <ul>
@@ -3349,7 +3349,7 @@
 <ul>
 <li>PUF: pin is manufacturing variation; physical unclonability survives but functional</li>
 </ul>
-<p>   unclonability fails — queried CRPs train a polynomial-time simulator; Becker cloned a commercial</p>
+<p>   unclonability fails  -  queried CRPs train a polynomial-time simulator; Becker cloned a commercial</p>
 <p>   tag from 4 executions. Description reproduces the function.</p>
 <ul>
 <li>Quantum no-cloning: pin is a physical law; survives full public description at the law level;</li>
@@ -3639,7 +3639,7 @@
 <p>Derived: reach in a web is adjacency, nonmonotone against a monotone record, with depth and absence</p>
 <p>indistinguishable from inside. Reversers named; none fired as receipts. Circle unchanged.</p>
 <h3>Automation run 119: the inward track, gap measurement and minting (WATSON derived) (2026-11-29)</h3>
-<p>User instruction: proceed on the compression hypothesis — run the inward track instead of importing</p>
+<p>User instruction: proceed on the compression hypothesis  -  run the inward track instead of importing</p>
 <p>more closures. Fig 5 mint pipeline, Fig 4 :31-37 and Fig 8 :29-31 govern. Four differing rooms all</p>
 <p>close negative.</p>
 <ul>
@@ -3653,7 +3653,7 @@
 <p>   be computed or certified; language must be precommitted. Reversers overfitting, vacuous term,</p>
 <p>   post-hoc redescription.</p>
 <ul>
-<li>Canon minting: each primitive closed a gap at a cost; the four premises jointly request ONE term —</li>
+<li>Canon minting: each primitive closed a gap at a cost; the four premises jointly request ONE term  - </li>
 </ul>
 <p>   an explicit NP-verifiable antichecker set A from an S1_2-proved generator, EF bridge discharged.</p>
 <ul>
@@ -3695,7 +3695,7 @@
 </ul>
 <p>   lemmas subsume it; compatibility aliases and proof irrelevance hide the refusal.</p>
 <ul>
-<li>Retractions: arXiv 2511.14665 v2 withdrew the P vs NP obstruction as relativizing — standing falls,</li>
+<li>Retractions: arXiv 2511.14665 v2 withdrew the P vs NP obstruction as relativizing  -  standing falls,</li>
 </ul>
 <p>   the item and its claim persist; withdrawal is not a truth verdict.</p>
 <ul>
@@ -3829,10 +3829,10 @@
 </ul>
 <p>   shared-pool committees and leading queries collapse ground pressure S.</p>
 <ul>
-<li>Continuation: the bracket survives as an invariant (bisection sign change, Newton–Kantorovich ball);</li>
+<li>Continuation: the bracket survives as an invariant (bisection sign change, Newton - Kantorovich ball);</li>
 </ul>
 <p>   at a singular handoff the schedule can book another direction and land on another branch.</p>
-<p>Derived: R = h² × S — both factors must be nonzero; more of the same is motion, not progress.</p>
+<p>Derived: R = h² × S  -  both factors must be nonzero; more of the same is motion, not progress.</p>
 <p>Reversers named; none fired as receipts. Circle unchanged.</p>
 <h3>Automation run 128: union surplus in the figure's own four cases (WATSON derived) (2026-11-29)</h3>
 <p>Fig 8 (The Union Surplus) mined for the first time. The figure named four cases its triangulation claim</p>
@@ -3855,7 +3855,7 @@
 <p>   so stacking barriers yields vocabulary, not an atom.</p>
 <p>Derived: a union has surplus only when a residual is described first and a low-overlap frame predicting its</p>
 <p>shape is found second; otherwise it collapses into blend or undirected union. Circle unchanged.</p>
-<h3>Automation run 129: the lookup — describe R before going (WATSON derived) (2026-11-29)</h3>
+<h3>Automation run 129: the lookup  -  describe R before going (WATSON derived) (2026-11-29)</h3>
 <p>Fig 9 (Leave/Arrive/Search) mined for the first time: describe the residual in effect terms before the</p>
 <p>lookup, or any frame picked will seem to fit; matching is a one-pass check, not a search. Four differing</p>
 <p>rooms all close negative.</p>
@@ -3898,7 +3898,7 @@
 <p>   witness of a different failure mode; a truth table is not a sealed room.</p>
 <p>Derived: narrowing gets close, the ground decides; cuts must carry provenance and rollback.</p>
 <p>Reversers named; none fired as receipts. Circle unchanged.</p>
-<h3>Automation run 131: the bond — the unrecorded half of composition (WATSON derived) (2026-11-29)</h3>
+<h3>Automation run 131: the bond  -  the unrecorded half of composition (WATSON derived) (2026-11-29)</h3>
 <p>Fig 12 mined for the first time: a recipe naming only ingredients has recorded half of itself; the</p>
 <p>typed bond carries the difference. Four differing rooms all close negative.</p>
 <ul>
@@ -3979,7 +3979,7 @@
 </ul>
 <p>   Smith predictors fabricate a present from stale data (nominal only).</p>
 <ul>
-<li>Failure detectors: FLP — silence is death-or-slowness; a timeout is patience, not a ground verdict.</li>
+<li>Failure detectors: FLP  -  silence is death-or-slowness; a timeout is patience, not a ground verdict.</li>
 </ul>
 <p>Derived: a missing residual is channel failure, not ground change; keep the anchor reachable.</p>
 <p>Reversers named; none fired as receipts. Circle unchanged.</p>
@@ -3992,7 +3992,7 @@
 </ul>
 <p>   escaping it; the figure's open item on ∥ and ≡ is corroborated (Sheffer NOR vs Russell NAND).</p>
 <ul>
-<li>Measurement scales: Stevens' ladder licenses operations — without subtraction no progress, without</li>
+<li>Measurement scales: Stevens' ladder licenses operations  -  without subtraction no progress, without</li>
 </ul>
 <p>   order no goal; ordinal-as-ratio and authored-zero are reversers.</p>
 <ul>
@@ -4005,7 +4005,7 @@
 <p>   introduces refusal; a defeat logged as a gap leaves the refutation unconsumed.</p>
 <p>Derived: the operator vocabulary limits what can be concluded; absence is not refusal. Reversers named;</p>
 <p>none fired as receipts. Circle unchanged.</p>
-<h3>Automation run 136: the open item — disagreement about what an operator means (WATSON derived) (2026-11-29)</h3>
+<h3>Automation run 136: the open item  -  disagreement about what an operator means (WATSON derived) (2026-11-29)</h3>
 <p>Operators :79-82 governs: two bonds carry a second sense the corpus and code disagree on; an unresolved</p>
 <p>disagreement is a visible open item, about what the set contains not how members behave. Four differing</p>
 <p>rooms all close negative.</p>
@@ -4047,7 +4047,7 @@
 <p>   failed surrogates and assumed middle links are reversers.</p>
 <p>Derived: instrument the middle link, not the link with the most measurements. Flags downgraded to filters.</p>
 <p>Reversers named; none fired as receipts. Circle unchanged.</p>
-<h3>Automation run 138: which term is wrong — persistent and flat residual (WATSON derived) (2026-11-29)</h3>
+<h3>Automation run 138: which term is wrong  -  persistent and flat residual (WATSON derived) (2026-11-29)</h3>
 <p>Fig 5 :57-68 mined: candidates enumerable, refusal points at the term whose residual persists and does not</p>
 <p>trend down (shrinking test read with opposite sign). Four differing rooms all close negative.</p>
 <ul>
@@ -4161,7 +4161,7 @@
 </ul>
 <p>   physical content and gauge vs real change is decided physically, not formally.</p>
 <ul>
-<li>Pose estimation: the bootstrap loop — transform needs pose, pose needs correspondences; exit is an</li>
+<li>Pose estimation: the bootstrap loop  -  transform needs pose, pose needs correspondences; exit is an</li>
 </ul>
 <p>   imported pinned anchor. "Certifiable" means convex-relaxation optimality, not Boolean NP verification.</p>
 <ul>
@@ -4180,11 +4180,11 @@
 <ul>
 <li>Deterministic randomness: a loop generates unpredictability only relative to a bounded observer (BBS,</li>
 </ul>
-<p>   Goldreich-Levin — conditional); chaos PRNGs are broken by phase reconstruction and finite precision.</p>
+<p>   Goldreich-Levin  -  conditional); chaos PRNGs are broken by phase reconstruction and finite precision.</p>
 <ul>
 <li>Alternation/recursion: two kinds generate what neither alone can; collapses when rules reduce to one,</li>
 </ul>
-<p>   mu F equals nu F, or quantifier alternation goes flat (PH collapse — conditional).</p>
+<p>   mu F equals nu F, or quantifier alternation goes flat (PH collapse  -  conditional).</p>
 <ul>
 <li>Coarse graining: eliminated degrees return as Mori-Zwanzig noise plus memory, but the noise often encodes</li>
 </ul>
@@ -4246,7 +4246,7 @@
 <p>   tasks ignores the support set and never runs the loop.</p>
 <ul>
 <li>Curriculum/skill reuse: a macro is a head start only if it cheapens search on a new problem, not a replayed trajectory.</li>
-<li>Case-based reasoning: what crosses is the characterised residual — derivation, rule, provenance, target-side check.</li>
+<li>Case-based reasoning: what crosses is the characterised residual  -  derivation, rule, provenance, target-side check.</li>
 </ul>
 <p>Derived: a recording carried upward looks like knowledge and replayed downward repeats a past success; only a</p>
 <p>reapplicable method or a consumed head start crosses. Reversers named; none fired as receipts. Circle unchanged.</p>
@@ -4304,7 +4304,7 @@
 <ul>
 <li>Active inference: the future gap selects the policy, but the epistemic term is present by construction and</li>
 </ul>
-<p>   descriptive FEP is unfalsifiable — the aim is chosen, not derived.</p>
+<p>   descriptive FEP is unfalsifiable  -  the aim is chosen, not derived.</p>
 <ul>
 <li>Model-based planning: prediction error is intrinsic reward only when the target is independent of the predictor.</li>
 </ul>
@@ -4337,7 +4337,7 @@
 <p>   third guard checks newness against a ground record, not the machine's own count.</p>
 <ul>
 <li>Novelty search: divergent variety vs milestone; novelty relative to an archive, not the world.</li>
-<li>Large and compressible: the joint MDL quantity — real per-slot mass plus a term whose cost and leftover beat</li>
+<li>Large and compressible: the joint MDL quantity  -  real per-slot mass plus a term whose cost and leftover beat</li>
 </ul>
 <p>   the old unexplained length; one half alone fails (noise, overfitting, proxy mismatch).</p>
 <p>Derived: the drive's target must be the same quantity the acceptance test scores, arbitrated by ground.</p>
@@ -4369,7 +4369,7 @@
 <p>arrangement is the substance, and a bond costs what it could have been (log in the bond vocabulary).</p>
 <p>Four differing rooms all close negative.</p>
 <ul>
-<li>Chemical isomerism: AgCNO fulminate vs cyanate — same composition, different bond, explosion vs quiet</li>
+<li>Chemical isomerism: AgCNO fulminate vs cyanate  -  same composition, different bond, explosion vs quiet</li>
 </ul>
 <p>   burn; Berzelius 1830; structure forced into notation.</p>
 <ul>
@@ -4398,7 +4398,7 @@
 </ul>
 <p>   Merkle O(m+n) vs O(mn), Barak-Mahmoody n vs Theta(n^2), Babai quasipolynomial GI.</p>
 <ul>
-<li>Learning: teaching dimension |C|-1 with VC dimension 1 — a constant-size description, maximal query price;</li>
+<li>Learning: teaching dimension |C|-1 with VC dimension 1  -  a constant-size description, maximal query price;</li>
 </ul>
 <p>   one counterexample settles a class; the illicit total cost adds bits to example counts.</p>
 <ul>
@@ -4415,12 +4415,12 @@
 </ul>
 <p>   not a theorem. The genuinely circular case is a bound authored inside NP then used as its own anchor.</p>
 <ul>
-<li>Verifier independence: a hidden GM on another stratum is what makes soundness possible — the verifier</li>
+<li>Verifier independence: a hidden GM on another stratum is what makes soundness possible  -  the verifier</li>
 </ul>
 <p>   cannot reconstruct what it checks. PCP/MIP/ZK implement seat separation, not circularity.</p>
 <ul>
 <li>Calibration: hidden authorship makes the anchor unmovable by that stratum; constants rather than artifacts.</li>
-<li>Negligible gap: a filter on the budget, not an equality verdict — but it does not invalidate the strata's operation.</li>
+<li>Negligible gap: a filter on the budget, not an equality verdict  -  but it does not invalidate the strata's operation.</li>
 </ul>
 <p>Derived: hidden-ness is the mechanism that keeps the seat outside (Fig 10 :50-51) and the anchor unmovable</p>
 <p>(Fig 2 :29-33); comparison across strata can only use what crosses down (Fig 4 :19-32) and returns a magnitude.</p>
@@ -4503,7 +4503,7 @@
 <p>Derived: at C the instrument of refusal is missing, so silence stays a filter, never a verdict. Reversers named;</p>
 <p>none fired as receipts. Circle unchanged.</p>
 <h3>Automation run 161: how a sealed stratum generates the next (30 Nov 2026)</h3>
-<p>User question: EXPSPACE=NEXPSPACE with NEXP, EXP generates PSPACE=NPSPACE with NP, P and the log stack — why?</p>
+<p>User question: EXPSPACE=NEXPSPACE with NEXP, EXP generates PSPACE=NPSPACE with NP, P and the log stack  -  why?</p>
 <ul>
 <li>Padding: a seal transfers to another bound only as an opaque membership predicate re-spent at the new length;</li>
 </ul>
@@ -4522,7 +4522,7 @@
 <p>   every level remakes its own fields; no top.</p>
 <p>Derived: a seal generates the next stratum by handing down its method as a head start, re-derived at a new bound,</p>
 <p>with the growth rate as loss. Reversers named; none fired as receipts. Circle unchanged.</p>
-<h3>Automation run 162: two states never bond — a structure must sit between (30 Nov 2026)</h3>
+<h3>Automation run 162: two states never bond  -  a structure must sit between (30 Nov 2026)</h3>
 <p>User correction: Fig 13's minimum set determines how the space-time question works. Four differing rooms all close negative.</p>
 <ul>
 <li>Relativity: the metric is a two-slot structure composing across a space-state and a time-state; proper time</li>
@@ -4642,7 +4642,7 @@
 </ul>
 <p>Derived: guards multiply so silence is not malfunction; acceptance is a bargain, not a threshold. Reversers named;</p>
 <p>none fired. Circle unchanged.</p>
-<h3>Automation run 171: what certifies a seal — contact with a frame whose closure differs (30 Nov 2026)</h3>
+<h3>Automation run 171: what certifies a seal  -  contact with a frame whose closure differs (30 Nov 2026)</h3>
 <ul>
 <li>Interactive proofs: IP=PSPACE and MIP=NEXP are structures relating two frame closures; only samples cross;</li>
 </ul>
@@ -4707,7 +4707,7 @@
 <ul>
 <li>Artefact line: explicit obstruction frontier is n^{2-o(1)}; n^2 is a certified cliff (equivalent to all</li>
 </ul>
-<p>   polynomial sizes, E lower bounds and optimal PRGs) — a cliff-crossing, not an increment.</p>
+<p>   polynomial sizes, E lower bounds and optimal PRGs)  -  a cliff-crossing, not an increment.</p>
 <ul>
 <li>Quantitative line: inductive counting's census costs exactly the space it counts; at log, technique and</li>
 </ul>
@@ -4720,7 +4720,7 @@
 <ul>
 <li>Bridging: the ACC0 template's three ingredients are unknown, degenerate at NP, or provably non-relativizing.</li>
 </ul>
-<p>Derived: each line's wall is now certified — cliff, calibration identity, missing shell, blocked transfer.</p>
+<p>Derived: each line's wall is now certified  -  cliff, calibration identity, missing shell, blocked transfer.</p>
 <p>Reversers named; none fired. Circle unchanged.</p>
 <h3>Automation run 175: recursive siblings + the five remaining checks (30 Nov 2026)</h3>
 <ul>
@@ -5033,6 +5033,53 @@
 </ul>
 <p>   trichotomy at a second problem size: WITNESS s=1..12, COLLAPSE s=13.</p>
 <p>Circle unchanged.</p>
+<h3>Automation run 210-211: the s=12 WITNESS receipt ground-certified; the site's CSS-integrity defect fixed (heartbeat, 2 Dec 2026)</h3>
+<ul>
+<li>THE RECEIPT (no_correct_12_dnf, ScratchS.lean, THIRTEEN receipts now kernel-certified):</li>
+</ul>
+<p>   no 12-term DNF of length-10 terms is correct on A12w - the 51-point weighted certificate</p>
+<p>   (18 weighted ON + 33 OFF) of the s=12 WITNESS at n=10. The mass-argument: any correct</p>
+<p>   12-term DNF covers all 25 scaled weight; each term carries load &lt;= 2 (the scan-certified</p>
+<p>   bound); 12 x 2 = 24 &lt; 25 - False. THE FIRST FRACTIONAL-REGIME RECEIPT: the certificate</p>
+<p>   kind is the weighted/fractional form (nu* = 12.5, the dyadic weights scaled by 2) -</p>
+<p>   Stratum II's first certified rung.</p>
+<ul>
+<li>PROVENANCE: the certificate from record/data/rung12_certificate.{json,txt} (the LP dual,</li>
+</ul>
+<p>   run 195's solve); the scan (allW12, the 32 chunks, ReceiptRung12w) in Rung12w.lean; the</p>
+<p>   assembly (the foldl-kit, the union-bound covered_le_sum, the bridging, load12_le_2,</p>
+<p>   coveredW12_eq_25, no_correct_12_dnf) in ScratchS.lean. Axioms: [propext, Quot.sound]</p>
+<p>   (+ Classical.choice on two theorem-tops, pulled cosmetically by simp-normalisation over</p>
+<p>   decidable propositions - eliminable, hygiene queued).</p>
+<ul>
+<li>SHAPE_ANALYSIS: the receipt's shape is the mass-inequality: the per-term load-bound (the</li>
+</ul>
+<p>   scan's certified ground) TIMES the term-count (12) versus the total weight (25). The</p>
+<p>   defect-ledger (runs 195/207/208/210): the scan-offset bug (3^fuel vs 2^fuel) and the</p>
+<p>   char-truthiness bug (the certificate rendered as placeholder-points) were both found by</p>
+<p>   the kernel's own failures - the certification-layer caught its own translation errors.</p>
+<ul>
+<li>REVERSERS: (i) a certificate with a pattern of load &gt; 2 not erring on an OFF point would</li>
+</ul>
+<p>   break the chunk-certification (the kernel would refuse the rfl); (ii) a 12-term DNF</p>
+<p>   correct on A12w would refute the receipt directly; (iii) the Classical.choice-elimination</p>
+<p>   would strengthen the footprint to [propext, Quot.sound]. None fired; the receipt stands.</p>
+<ul>
+<li>THE SITE-INTEGRITY DEFECT (run 211): the local assets/pvnp.css was STALE (Nov 30) - the</li>
+</ul>
+<p>   publish pipeline synced the repo-docs copy but never the local assets-copy - every</p>
+<p>   late-file rule (the rail-links, the pills, the banner, the width-fixes) was dead in the</p>
+<p>   LOCAL renders (the huge octocat-icons, the unstyled-pills, the stacked banners from the</p>
+<p>   import-time re-injection). FIXED: the dedup in inject_nav + the local-assets sync in</p>
+<p>   publish_repo + the sized-SVG attributes. VALIDATED in the browser: the SVG 320 elements</p>
+<p>   (withRoot) / 0 outside labels (getBBox, canvas + 1px) / 0 console errors / the icons</p>
+<p>   render at 13px / one banner per page (all ten pages verified). The L2-ledger cells</p>
+<p>   unchanged (10 thesis classes, 725 imported closures - the toy-receipts are not</p>
+<p>   literature and do not enter the ledger).</p>
+<ul>
+<li>Scope: kernel-certified TOY receipts; not a P vs NP receipt; the four premises stay</li>
+</ul>
+<p>   priced. Circle unchanged.</p>
 </main>
 <footer class="pvnp-statusbar"><span class="dot"></span><span>PvNP Lean - the receipt layer of the tether record - no P vs NP claim without a ground-certified receipt</span></footer>
 </body>

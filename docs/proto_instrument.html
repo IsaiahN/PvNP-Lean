@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proto-instrument — operations on an already-registered failing residual</title>
+<title>Proto-instrument  -  operations on an already-registered failing residual</title>
 <style>
-  body{background:#070b14;color:#cfe4f7;font-family:system-ui,sans-serif;margin:0;padding:18px 24px 60px}
-  h1{font-size:21px;margin:0 0 5px;color:#e6f0fa}
-  h2{font-size:15px;color:#9fd8ff;margin:18px 0 7px}
-  .sub{font-size:11.5px;color:#93a7bd;margin:0 0 8px;line-height:1.5}
-  .warn{font-size:11px;color:#d9a1a1;margin:0 0 12px}
-  .panel{background:#0e1726;border:1px solid #27405e;border-radius:10px;padding:12px 16px;margin-bottom:14px}
+  body{background:#0d0f14;color:#93c5fd;font-family:system-ui,sans-serif;margin:0;padding:18px 24px 60px}
+  h1{font-size:21px;margin:0 0 5px;color:#93c5fd}
+  h2{font-size:15px;color:#93c5fd;margin:18px 0 7px}
+  .sub{font-size:11.5px;color:#9aa0b0;margin:0 0 8px;line-height:1.5}
+  .warn{font-size:11px;color:#fca5a5;margin:0 0 12px}
+  .panel{background:#0f1117;border:1px solid #242836;border-radius:10px;padding:12px 16px;margin-bottom:14px}
   table{border-collapse:collapse;width:100%;font-size:11px}
-  th{text-align:left;color:#9fd8ff;border-bottom:1px solid #3a3560;padding:6px;vertical-align:top}
-  td{border-bottom:1px solid #1b2940;padding:6px;vertical-align:top}
-  .shape{color:#c0b0ea}.coord{color:#9fd8ff}.bound{color:#d8a23a}.rev{color:#ffb0b0}.got{color:#9fd8a8}
-  .fig{font-size:11px;color:#9ec8e8;line-height:1.55;margin:4px 0}
-  button{background:#142239;color:#cfe4f7;border:1px solid #3b6ea8;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:11px;margin-right:5px}
-  button.on{background:#1d3b5c;border-color:#6cc6ff;color:#fff}
+  th{text-align:left;color:#93c5fd;border-bottom:1px solid #242836;padding:6px;vertical-align:top}
+  td{border-bottom:1px solid #242836;padding:6px;vertical-align:top}
+  .shape{color:#c084fc}.coord{color:#93c5fd}.bound{color:#f0a050}.rev{color:#fca5a5}.got{color:#86efac}
+  .fig{font-size:11px;color:#93c5fd;line-height:1.55;margin:4px 0}
+  button{background:#1a1d27;color:#93c5fd;border:1px solid #60a5fa;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:11px;margin-right:5px}
+  button.on{background:#1d3b5c;border-color:#60a5fa;color:#fff}
   tr.hide{display:none}
-  .contract{background:#1b1733;border:1px solid #5a4d92;border-radius:7px;padding:10px 14px;font-size:11.5px;color:#c0b0ea;line-height:1.6}
+  .contract{background:#1b1733;border:1px solid #5a4d92;border-radius:7px;padding:10px 14px;font-size:11.5px;color:#c084fc;line-height:1.6}
 </style>
 <link rel="stylesheet" href="assets/pvnp.css">
 </head>
@@ -77,6 +77,15 @@
 
 <button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
 <div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
 <div class="pvnp-banner" id="pvnp-banner">
   <span class="q">P = NP ?</span>
   <span class="a">OPEN - ACTIVELY WORKED</span>
@@ -91,7 +100,7 @@
   <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
   <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
   <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
-  <a class="navlink" href="literature_graph.html"><span class="ico">▤</span><span class="label">Literature Graph</span></a>
+  <a class="navlink" href="problem_space_graph.html"><span class="ico">▤</span><span class="label">Problem Space Graph</span></a>
   <a class="navlink" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
   <a class="navlink active" href="proto_instrument.html"><span class="ico">◔</span><span class="label">Proto Instrument</span></a>
   <a class="navlink" href="record.html"><span class="ico">≡</span><span class="label">Record</span></a>
@@ -493,8 +502,56 @@
   if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
 })();
 </script>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
 
-<h1>Proto-instrument — an operation on a residual that is already registering</h1>
+<h1>Proto-instrument  -  an operation on a residual that is already registering</h1>
 <p class="warn">No P=NP or P≠NP claim. This instrument returns a SHAPE, never a name (Fig 6 :133). A conditional implication, an agent true-flag, a structural analogue or convergence is a FILTER, not a verdict (Fig 9 :60).</p>
 
 <div class="panel">
@@ -511,8 +568,8 @@
   <table>
     <thead><tr><th>condition</th><th>test</th><th>reverser</th></tr></thead>
     <tbody>
-      <tr><td>registered</td><td>a stable, repeatable deviation is already in an existing measurement — an edge exists to extend from</td><td class="rev">nothing ever registered at any resolution: no edge (Fig 8 :40)</td></tr>
-      <tr><td>risky inversion</td><td>theory turns the residual into a determinate coordinate or window, not a name</td><td class="rev">mere redescription — saving the phenomena, an epithet that is not a pointer</td></tr>
+      <tr><td>registered</td><td>a stable, repeatable deviation is already in an existing measurement  -  an edge exists to extend from</td><td class="rev">nothing ever registered at any resolution: no edge (Fig 8 :40)</td></tr>
+      <tr><td>risky inversion</td><td>theory turns the residual into a determinate coordinate or window, not a name</td><td class="rev">mere redescription  -  saving the phenomena, an epithet that is not a pointer</td></tr>
       <tr><td>independent registration</td><td>falsifiable, then wins a reading not contained in the original residual</td><td class="rev">theory-laden observation, or ad hoc retuning after each failed check (Vulcan)</td></tr>
       <tr><td>extendable edge</td><td>an instrument or pointing operation can actually act on the residual</td><td class="rev">a sharpening that only re-describes the same data (upsampling, relabeling)</td></tr>
       <tr><td>declared bound</td><td>the null states what it excludes under a declared threshold, as TOST excludes effects beyond ±Δ</td><td class="rev">an unbound null: absence of a reading promoted into evidence of absence</td></tr>
@@ -538,10 +595,10 @@
       <tr data-s="registered"><td>arXiv 2511.14665 v1</td><td class="bound">withdrawn claim</td><td>v1 claimed a structural Boolean obstruction; v2 withdrew it as relativizing and kept a Rocq mechanization of a diagonal/certification hierarchy</td><td class="bound">withdrawal reason: representation and diagonalization hold for every oracle</td><td class="coord">a non-relativizing route to the claimed obstruction</td><td class="rev">treating withdrawal as a refutation of the claim; treating v2 content as a verdict</td></tr>
       <tr data-s="registered"><td>Agent true-flags (run 105, run 123)</td><td class="bound">downgraded flags</td><td>flags set true for constructs_set_A or crossing, but the underlying constructions were conditional or police the boundary</td><td class="bound">unconditional, ground-certified, explicit A over SAT truth tables</td><td class="coord">a generator whose construction and EF bridge are proved, not assumed</td><td class="rev">promoting a flag to a verdict; a conditional A such as arXiv 1706.04582</td></tr>
       <tr data-s="target"><td>EF not p-bounded</td><td class="coord">premise target</td><td>conditional: EF not p-bounded together with a feasible antichecker generator implies separation</td><td class="bound">must be discharged unconditionally</td><td class="coord">an explicit lower bound on EF proof size for the witnessing formulas</td><td class="rev">assuming the premise and reporting the implication as a result</td></tr>
-      <tr data-s="target"><td>Feasible antichecker generator</td><td class="coord">premise target</td><td>S1_2 proves a p-time function generates anticheckers for SAT — stated as an assumption in Pich–Santhanam</td><td class="bound">an explicit NP-verifiable A over SAT truth tables, generator total in a weak system</td><td class="coord">a checkable object with provenance and a receipt, not a new axiom</td><td class="rev">the CCC 2026 Condition 2 assumption; existential min-max with no generator</td></tr>
-      <tr data-s="target"><td>E hard for subexponential circuits</td><td class="coord">premise target</td><td>S1_2 proves a concrete E function hard to approximate by subexponential-size circuits — conditional</td><td class="bound">unconditional circuit lower bound</td><td class="coord">a proved lower bound surviving the barriers above</td><td class="rev">conditional implication presented as a separation</td></tr>
+      <tr data-s="target"><td>Feasible antichecker generator</td><td class="coord">premise target</td><td>S1_2 proves a p-time function generates anticheckers for SAT  -  stated as an assumption in Pich - Santhanam</td><td class="bound">an explicit NP-verifiable A over SAT truth tables, generator total in a weak system</td><td class="coord">a checkable object with provenance and a receipt, not a new axiom</td><td class="rev">the CCC 2026 Condition 2 assumption; existential min-max with no generator</td></tr>
+      <tr data-s="target"><td>E hard for subexponential circuits</td><td class="coord">premise target</td><td>S1_2 proves a concrete E function hard to approximate by subexponential-size circuits  -  conditional</td><td class="bound">unconditional circuit lower bound</td><td class="coord">a proved lower bound surviving the barriers above</td><td class="rev">conditional implication presented as a separation</td></tr>
       <tr data-s="target"><td>Adaptive ℓ-gap reduction</td><td class="coord">premise target</td><td>the ell^{1-o(1)} versus O(ell) advice-of-sampling gap characterizes Pessiland, not Boolean P vs NP, and is conditional</td><td class="bound">an unconditional gap in the Boolean frame</td><td class="coord">a realized gap whose source and destination are both the SAT frame</td><td class="rev">importing the Pessiland gap as the Boolean gap; constant-ell one-regime fit</td></tr>
-      <tr data-s="operation"><td>Deplete</td><td class="got">operation on residual</td><td>STED keeps the diffraction-limited spot and removes its outer region — an operation on the worse instrument&apos;s own residual</td><td class="bound">remove authored prior, keep measured signal</td><td class="coord">what remains after subtracting the prior is checkable against ground</td><td class="rev">removing the signal along with the prior; a result that only re-describes the input</td></tr>
+      <tr data-s="operation"><td>Deplete</td><td class="got">operation on residual</td><td>STED keeps the diffraction-limited spot and removes its outer region  -  an operation on the worse instrument&apos;s own residual</td><td class="bound">remove authored prior, keep measured signal</td><td class="coord">what remains after subtracting the prior is checkable against ground</td><td class="rev">removing the signal along with the prior; a result that only re-describes the input</td></tr>
       <tr data-s="operation"><td>Gate</td><td class="got">operation on residual</td><td>TOST excludes effects beyond a declared ±Δ; a null with a bound is a reading, one without is absence</td><td class="bound">declare the threshold before the run</td><td class="coord">the bound that the residual must cross to count as unresolved</td><td class="rev">p greater than alpha read as no effect; an unpowered sensor</td></tr>
       <tr data-s="operation"><td>Fuse</td><td class="got">operation on residual</td><td>multi-frame super-resolution and triangulation combine residuals with independent evidence pools</td><td class="bound">frames must not draw on the same evidence</td><td class="coord">agreement that carries information because the frames are independent</td><td class="rev">many readers of one report; correlated observations counted as independent</td></tr>
       <tr data-s="operation"><td>Correct</td><td class="got">operation on residual</td><td>sensorless adaptive optics reads the wavefront error out of the degraded image itself</td><td class="bound">the error must be visible in the residual</td><td class="coord">a correction derived from what the worse instrument already returned</td><td class="rev">a correction imported from a description of the target rather than from the residual</td></tr>
@@ -552,7 +609,7 @@
 <div class="panel">
   <h2>4 · Output contract</h2>
   <div class="contract">
-    Fig 6 :133-138: the instrument reports that it lacks something rather than producing an answer anyway. Unreachable is a verdict here, not a silence. It cannot say which primitive is missing, because naming it would mean already holding it. What it can do is narrow: say the question is not one question and must be split before it is searched again; characterise what is missing in effect terms, which is the description that travels to a frame that may hold it; and say the answer is out of reach with the library as it stands, so something has to be imported before it is asked again. Fig 9 :60: filters for the budget, witnesses for the verdict — never let a filter hand you a verdict.
+    Fig 6 :133-138: the instrument reports that it lacks something rather than producing an answer anyway. Unreachable is a verdict here, not a silence. It cannot say which primitive is missing, because naming it would mean already holding it. What it can do is narrow: say the question is not one question and must be split before it is searched again; characterise what is missing in effect terms, which is the description that travels to a frame that may hold it; and say the answer is out of reach with the library as it stands, so something has to be imported before it is asked again. Fig 9 :60: filters for the budget, witnesses for the verdict  -  never let a filter hand you a verdict.
   </div>
   <p class="sub">Every row above is a filter or a target, never a verdict. The four premises remain uncut; no ground-certified receipt exists. This instrument sharpens the question; it does not answer it.</p>
 </div>

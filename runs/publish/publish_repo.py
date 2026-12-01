@@ -15,7 +15,7 @@ ROOT = Path(r'C:\Users\Admin\Desktop\decode')
 REPO = ROOT / 'PvNP-Lean'
 
 # ---------- the site pages ----------
-site_files = ['index.html', 'literature_graph.html', 'p_np_venn.html', 'proto_instrument.html',
+site_files = ['index.html', 'problem_space_graph.html', 'p_np_venn.html', 'proto_instrument.html',
               'record.html', 'census.html', 'receipts.html', 'truth_table.html', 'reversers.html', 'why.html']
 for f in site_files:
     src = ROOT / f
@@ -23,7 +23,7 @@ for f in site_files:
         dst = REPO / 'docs' / f
         dst.parent.mkdir(parents=True, exist_ok=True)
         # literature_graph.html arrives pre-scrubbed via scrub_repo_html; copy the others raw
-        if f != 'literature_graph.html':
+        if f != 'problem_space_graph.html':
             shutil.copy2(src, dst)
 css_src = ROOT / 'pvnp.css'
 css_dst = REPO / 'docs' / 'assets' / 'pvnp.css'

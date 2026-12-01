@@ -70,8 +70,8 @@ HUB = """<!DOCTYPE html>
         <p>The class and rank census over the traversed literature, with the per-run addenda.</p>
       </a>
 
-      <a class="card" href="literature_graph.html">
-        <h2><span class="tag map">Map</span> Literature Graph</h2>
+      <a class="card" href="problem_space_graph.html">
+        <h2><span class="tag map">Map</span> Problem Space Graph</h2>
         <p>The L0-L5 map of the literature: frames, the surviving shape, the eight inclusion rules, the excluded routes, and the import ledger with provenance.</p>
       </a>
 

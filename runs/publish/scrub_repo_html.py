@@ -1,8 +1,8 @@
 import shutil
 from pathlib import Path
 
-shutil.copy2('literature_graph.html', r'PvNP-Lean\docs\literature_graph.html')
-repo = Path(r'PvNP-Lean\docs\literature_graph.html')
+shutil.copy2('problem_space_graph.html', r'PvNP-Lean\docs\problem_space_graph.html')
+repo = Path(r'PvNP-Lean\docs\problem_space_graph.html')
 s = repo.read_text(encoding='utf-8')
 key = '["Analytic number theory / Riemann hypothesis closure'
 i = s.find(key)

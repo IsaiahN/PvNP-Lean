@@ -1,13 +1,13 @@
 """Inject the responsive left-sidebar navigation into the master HTML pages (idempotent:
 an existing pvnp-topnav block is REPLACED). Also scrubs the Riemann-hypothesis ledger row
-from the REPO copy of literature_graph.html (the master keeps its history)."""
+from the REPO copy of problem_space_graph.html (the master keeps its history)."""
 from pathlib import Path
 
 def sidebar(active):
     links = [
         ('index.html', 'Hub', '◈'),
         ('why.html', 'Why', '✦'),
-        ('literature_graph.html', 'Literature Graph', '▤'),
+        ('problem_space_graph.html', 'Problem Space Graph', '▤'),
         ('p_np_venn.html', 'Venn', '◍'),
         ('proto_instrument.html', 'Proto Instrument', '◔'),
         ('record.html', 'Record', '≡'),
@@ -104,12 +104,12 @@ def inject(path, active):
             s = link + s
     p.write_text(s, encoding='utf-8')
 
-inject('literature_graph.html', 'literature_graph.html')
+inject('problem_space_graph.html', 'problem_space_graph.html')
 inject('p_np_venn.html', 'p_np_venn.html')
 inject('proto_instrument.html', 'proto_instrument.html')
 
 # ---------- the RH row scrub in the REPO copy only (docs/ now) ----------
-repo = Path(r'PvNP-Lean\docs\literature_graph.html')
+repo = Path(r'PvNP-Lean\docs\problem_space_graph.html')
 if repo.exists():
     s = repo.read_text(encoding='utf-8')
     key = '["Analytic number theory / Riemann hypothesis closure'

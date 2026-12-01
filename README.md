@@ -177,7 +177,7 @@ PrintAxioms prints each receipt's axiom list; the honest profile is `[propext, Q
 
 ## The maps and documents
 
-- [Literature graph](docs/literature_graph.html): the L0-L5 map of the literature and the import ledger.
+- [Literature graph](docs/problem_space_graph.html): the L0-L5 map of the literature and the import ledger.
 - [P vs NP Venn](docs/p_np_venn.html): the grounded Euler-Venn map of the problem space.
 - [Proto instrument](docs/proto_instrument.html): the failing-residual instrument.
 - [The record](docs/record.html): all 190 runs, stamped.

@@ -31,6 +31,7 @@ TEMPLATE = """<!DOCTYPE html>
 """
 
 def inline(t):
+    t = t.replace('\u2014', ' - ').replace('\u2013', ' - ')
     t = H.escape(t, quote=False)
     t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
     t = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', t)

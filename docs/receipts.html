@@ -24,7 +24,7 @@
   <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
   <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
   <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
-  <a class="navlink" href="literature_graph.html"><span class="ico">▤</span><span class="label">Literature Graph</span></a>
+  <a class="navlink" href="problem_space_graph.html"><span class="ico">▤</span><span class="label">Problem Space Graph</span></a>
   <a class="navlink" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
   <a class="navlink" href="proto_instrument.html"><span class="ico">◔</span><span class="label">Proto Instrument</span></a>
   <a class="navlink" href="record.html"><span class="ico">≡</span><span class="label">Record</span></a>
@@ -59,47 +59,47 @@
 })();
 </script>
 <main class="pvnp-doc">
-<h2>LeanReceipts — our receipt artifact</h2>
+<h2>LeanReceipts  -  our receipt artifact</h2>
 <p>The tether record's own receipt-generation pipeline, in the VP-VNP artifact discipline:</p>
 <p>claims and proofs separated, axiom purity machine-checked, the gap between claimed and</p>
 <p>proven visible by design.</p>
 <h3>What is claimed vs proven</h3>
 <ul>
-<li><strong>Statement.lean</strong> — definitions (the toy SAT encoding, DNF circuits, antichecker sets)</li>
+<li><strong>Statement.lean</strong>  -  definitions (the toy SAT encoding, DNF circuits, antichecker sets)</li>
 </ul>
 <p>  and the receipt statements. Imports nothing but Lean core.</p>
 <ul>
-<li><strong>Solution.lean</strong> — the proofs. What is PROVEN.</li>
-<li><strong>Rung2.lean</strong> — rung two's proof: the dual certificate (the uniform measure on the 3 ON</li>
+<li><strong>Solution.lean</strong>  -  the proofs. What is PROVEN.</li>
+<li><strong>Rung2.lean</strong>  -  rung two's proof: the dual certificate (the uniform measure on the 3 ON</li>
 </ul>
 <p>  points, M = 1, mass 3 &gt; 2) as <code>Pointwise3</code>/<code>stepSat</code>/<code>geo_gen</code> + the 8-case pigeonhole.</p>
 <p>  PROVEN, kernel-certified.</p>
 <ul>
-<li><strong>Challenge.lean</strong> — the proven statements with <code>sorry</code> in their place, mirroring the</li>
+<li><strong>Challenge.lean</strong>  -  the proven statements with <code>sorry</code> in their place, mirroring the</li>
 </ul>
 <p>  frontier. What is CLAIMED. The gap between Challenge and Solution/Rung2 is the artifact's</p>
 <p>  honest frontier (currently: rung three).</p>
 <ul>
-<li><strong>Chunk12.lean</strong> — the n=12 witness by chunked certification (16 x 2^16 balanced checks).</li>
+<li><strong>Chunk12.lean</strong>  -  the n=12 witness by chunked certification (16 x 2^16 balanced checks).</li>
 </ul>
 <h3>The receipts (all kernel-certified, dual grounds agreeing with Python brute force)</h3>
 <ol>
-<li><code>receipt7</code>   — COLLAPSE at n=7: SAT_7 has a 3-term DNF.</li>
-<li><code>receipt8</code>   — WITNESS at n=8: 3 points kill every 1-term DNF (6,561 patterns).</li>
-<li><code>receipt10</code>  — COLLAPSE at n=10: 13-term DNF (1,024 inputs).</li>
-<li><code>receipt10w</code> — WITNESS at n=10: 3 points kill every 1-term DNF (59,049 patterns, balanced).</li>
-<li><code>receipt_s2wall</code> — the s=2 wall at n=8: the covering pair that kills the 3-point set.</li>
-<li><code>receipt_general</code> — <strong>WITNESS for every n &gt;= 4</strong>: the canonical 3-point antichecker,</li>
+<li><code>receipt7</code>    -  COLLAPSE at n=7: SAT_7 has a 3-term DNF.</li>
+<li><code>receipt8</code>    -  WITNESS at n=8: 3 points kill every 1-term DNF (6,561 patterns).</li>
+<li><code>receipt10</code>   -  COLLAPSE at n=10: 13-term DNF (1,024 inputs).</li>
+<li><code>receipt10w</code>  -  WITNESS at n=10: 3 points kill every 1-term DNF (59,049 patterns, balanced).</li>
+<li><code>receipt_s2wall</code>  -  the s=2 wall at n=8: the covering pair that kills the 3-point set.</li>
+<li><code>receipt_general</code>  -  <strong>WITNESS for every n &gt;= 4</strong>: the canonical 3-point antichecker,</li>
 </ol>
 <p>   PROVEN by case analysis (five miss-cases + the covering case). No enumeration.</p>
 <ol>
-<li><code>receipt_rung2</code> — <strong>WITNESS at n=8, rung two</strong>: no 2-term DNF is correct on the 5-point</li>
+<li><code>receipt_rung2</code>  -  <strong>WITNESS at n=8, rung two</strong>: no 2-term DNF is correct on the 5-point</li>
 </ol>
 <p>   set A5. The dual certificate: every subcube avoiding the OFF points covers at most one ON</p>
 <p>   point (M = 1), total mass 3 &gt; 2; a 2-cover would give mass at most 2. Kernel-certified,</p>
 <p>   axioms [propext, Quot.sound].</p>
 <ol>
-<li><code>receipt_rung3</code> — <strong>WITNESS at n=8, rung three</strong>: no 3-term DNF is correct on the 6-point</li>
+<li><code>receipt_rung3</code>  -  <strong>WITNESS at n=8, rung three</strong>: no 3-term DNF is correct on the 6-point</li>
 </ol>
 <p>   set A6 (= A5 plus a3 = '10101000'; the SAME two OFF points). The dual certificate: M = 1</p>
 <p>   over all 6,113 admissible subcubes, total mass 4 &gt; 3; the 4-points/3-cubes pigeonhole.</p>
@@ -107,26 +107,26 @@
 <p>   admitted the 3-cover ['01****<strong>', '100</strong>*<strong>', '101001</strong>'] - a3 breaks it).</p>
 <p>   Kernel-certified, axioms [propext, Quot.sound].</p>
 <ol>
-<li><code>receipt_rung4</code> — <strong>WITNESS at n=8, rung four</strong>: no 4-term DNF is correct on the 10-point</li>
+<li><code>receipt_rung4</code>  -  <strong>WITNESS at n=8, rung four</strong>: no 4-term DNF is correct on the 10-point</li>
 </ol>
 <p>   set A7 (5 pairwise OFF-separated ON points + the 5 OFF points their geometry routes to).</p>
 <p>   The LP/MILP pipeline's first receipt: the fractional-packing LP certified nu* = 5 &gt; 4 with</p>
 <p>   integral dual weights; the Lean proof: ten pairwise geometry lemmas via geo_gen plus the</p>
 <p>   generated 5-points/4-cubes pigeonhole. Kernel-certified, axioms [propext, Quot.sound].</p>
 <ol>
-<li><code>receipt_rung5</code> — <strong>WITNESS at n=8, rung five</strong>: no 5-term DNF is correct on the 10-point</li>
+<li><code>receipt_rung5</code>  -  <strong>WITNESS at n=8, rung five</strong>: no 5-term DNF is correct on the 10-point</li>
 </ol>
 <p>   set Cert5 (6 pairwise OFF-separated ON points + 4 OFF points). nu* = 6 &gt; 5, integral</p>
 <p>   weights; the generated 6-points/5-cubes pigeonhole. Kernel-certified, axioms</p>
 <p>   [propext, Quot.sound].</p>
 <ol>
-<li><code>receipt_collapse8</code> — <strong>COLLAPSE at n=8 (the ceiling)</strong>: SAT_8 has a 6-term DNF, correct</li>
+<li><code>receipt_collapse8</code>  -  <strong>COLLAPSE at n=8 (the ceiling)</strong>: SAT_8 has a 6-term DNF, correct</li>
 </ol>
 <p>   on all 256 inputs. With receipt_rung5: the minimum DNF size for SAT_8 is EXACTLY 6 - the</p>
 <p>   fixed-n ladder terminates, as the per-k trichotomy predicts. Kernel-certified, axioms</p>
 <p>   [propext] alone - the purest receipt in the artifact.</p>
 <ol>
-<li><code>receipt_scan_rung12w</code> — <strong>the weighted scan (n=10, s=12)</strong>: the complete weighted scan</li>
+<li><code>receipt_scan_rung12w</code>  -  <strong>the weighted scan (n=10, s=12)</strong>: the complete weighted scan</li>
 </ol>
 <p>   over all 2^16 = 65,536 pattern slots (covering all 59,049 distinct n=10 patterns). The</p>
 <p>   fractional regime's first Lean-certified component: the dyadic dual weights (0, 1/2, 1)</p>
@@ -143,7 +143,7 @@
 <pre><code>lake build
 lake env lean scripts/PrintAxioms.lean</code></pre>
 <p>Expected: the build reports <code>sorry</code> warnings from Challenge.lean only; PrintAxioms names</p>
-<p>only standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) — <code>Quot.sound</code> appears</p>
+<p>only standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>)  -  <code>Quot.sound</code> appears</p>
 <p>only in the general proof (through <code>List.replicate</code>'s membership machinery).</p>
 </main>
 <footer class="pvnp-statusbar"><span class="dot"></span><span>PvNP Lean - the receipt layer of the tether record - no P vs NP claim without a ground-certified receipt</span></footer>
