@@ -11548,3 +11548,22 @@ RUN 203 - THE SHAPE-STRATA VISIBLE (the user's strata-hunch, confirmed at the n=
    families' entry-order drives the packing-number's growth - the recursive determination's
    candidate mechanism.
  - No P vs NP claim. Circle unchanged.
+
+RUN 204 - THE SITE'S BANNER + LAYOUT PASS (the user's requests, all landed and pushed):
+ - THE STATUS BANNER ON EVERY PAGE: the banner (P = NP ? | OPEN - ACTIVELY WORKED | the pills:
+   CLOSED RUNGS 1-5 + n=8 CEILING / CLOSED n=10 COLLAPSE (MIN DNF 13) / CURRENT S=12 WITNESS
+   ASSEMBLY | the no-proof note) is now injected by inject_nav.sidebar() itself - one source of
+   truth, fixed at the top of the content area on every page (the hub included, its in-flow
+   copy removed to avoid doubling). The pill content is the status-board's glanceable form;
+   kept current by the publish stamp.
+ - THE HUB: the grid is 4 cards wide (the responsive fallbacks: 2 cols <=1100px, 1 col
+   <=640px); the hub width is calc(85vw - the sidebar) (at least the 85-percent floor the user
+   asked for; the collapsed-sidebar variant included).
+ - THE MOBILE SIDEBAR FIX: the drawer is full-height (100dvh), scrollable, z-order fixed (the
+   hamburger 340 above the drawer 335 above the backdrop 290 - closable both ways); the
+   banner on mobile clears the hamburger and scrolls horizontally (the note hidden).
+ - THE FOOTER FIX: the earlier hub-reorder had dropped the grid's closing div (the footer
+   floated as a grid item) - restored; the footer sits below the cards.
+ - NOTE: the why page is a doc page (no cards) - the card-grid work applies to the hub.
+ - The n=12 campaign and the n=10 shape-catalog still streaming in the background.
+ - No P vs NP claim. Circle unchanged.
