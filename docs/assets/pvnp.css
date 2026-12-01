@@ -106,11 +106,11 @@ html.pvnp-collapsed .pvnp-sidebar .side-foot .pvnp-status-pill { font-size: 0.52
 
 /* content shift for pages that opt in (the injected script sets html.pvnp-page) */
 html.pvnp-page body {
-  padding-left: var(--pvnp-nav-w) !important;
+  padding-left: calc(var(--pvnp-nav-w) + 24px) !important;
   background: var(--bg-primary);
   color: var(--text-secondary);
 }
-html.pvnp-page.pvnp-collapsed body { padding-left: var(--pvnp-nav-w-c) !important; }
+html.pvnp-page.pvnp-collapsed body { padding-left: calc(var(--pvnp-nav-w-c) + 24px) !important; }
 
 /* mobile: off-canvas drawer + hamburger */
 .pvnp-hamburger {
