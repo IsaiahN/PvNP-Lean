@@ -11464,3 +11464,37 @@ verdicts):
  - THE DISCIPLINE: these are priced hypotheses (FILTERS), pre-registered before the n=12
    data. The run-200-results stamp records the fit or the falsification for each.
  - No P vs NP claim. Circle unchanged.
+
+RUN 201 - THE COMPLEMENT-HYPOTHESIS (the user's): the antichecker's strata complement the
+spine's strata. ASSESSED AGAINST THE SPINE'S COMPOSITION-PATH (record/data/spine_full_
+composition_path.txt). THE HYPOTHESIS HAS A REAL FORMAL SKELETON - two of them:
+ - (1) THE LP-DUALITY COMPLEMENT: the antichecker's strata index the PACKING side (nu*, the
+   witness resistance); the min-DNF sequence indexes the COVERING side (tau: 3, 6, 13). These
+   are LP-duals: nu* <= tau* <= tau at every measured point. The spine's strata (the class
+   levels P, NP, L, NL, ...) order the CONTAINMENTS; the antichecker's strata measure the
+   certificate-resistance at each level. THE COMPLEMENT: the two sides of the same
+   duality - the packing side and the covering side. THIS IS MACHINE-CHECKABLE at every
+   measured point (the LP solves both sides).
+ - (2) THE SEAL ANALOGUE: the spine's SEAL = the gradient- and network-compositions
+   coinciding (PSPACE = NPSPACE: proved; P = NP: open - no seal on the time axis). THE
+   ANTICHECKER'S EXACT ANALOGUE: the greedy's certificate coinciding with the LP's optimum.
+   Stratum I IS the seal holding: the greedy's (s+1)-separated sets are the LP's integral
+   optima - the greedy and the LP agree at every one of the eleven rungs. Stratum II is the
+   seal breaking: at n=10 s=12 the LP's optimum (12.5) strictly exceeds the greedy's
+   integral packing (7) - the greedy and the LP part company, exactly as the spine's
+   gradient/network pair parts company where the resource does not absorb its square.
+ - THE SPINE'S OWN TABLE PREDICTS THE SHAPE: the seals hold where the resource absorbs its
+   square (poly, exp - space), fail where it does not (log, time). The antichecker's
+   Stratum-I/II boundary: the integrality's absorption-point - where the greedy's discrete
+   growth (the +1 point per rung) is absorbed into the LP's fractional optimum. The
+   transition's position as a function of n is the analogue of "does the resource absorb its
+   square" - the question that separates the proved seals from the open ones on the spine.
+ - THE FALSIFIABLE FORM: if the complement-hypothesis holds, the n=12 campaign's strata
+   boundary should sit at the integrality's exhaustion point (the last rung where the greedy's
+   certificate is the LP's integral optimum), NOT merely where the dual weights stop being
+   integral - i.e., the boundary is where the GREEDY and the LP part company, not where the
+   weights stop being integers. The n=12 data decides.
+ - STANDING DISCIPLINE: the complement-hypothesis is a FILTER (a structural analogy), not a
+   verdict. But it is the strongest kind of filter: it makes the same prediction twice, from
+   two independent directions (the LP-duality and the seal-structure).
+ - No P vs NP claim. Circle unchanged.
