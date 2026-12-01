@@ -32,14 +32,16 @@ shutil.copy2(css_src, css_dst)
 print('docs synced')
 
 # ---------- touch the README stamp ----------
+# The note below is the glanceable status-line's tail: keep it current per run.
+STAMP_NOTE = 'run 197: the weighted scan kernel-certified; the s=12 assembly in the Lean endgame'
 readme = REPO / 'README.md'
 s = readme.read_text(encoding='utf-8')
 import datetime
-stamp = 'Last updated: ' + datetime.date.today().strftime('%d %b %Y')
 import re
-s = re.sub(r'Last updated: .*', stamp + ' (run 190 in flight)', s, count=1)
+stamp = 'Last updated: ' + datetime.date.today().strftime('%d %b %Y')
+s = re.sub(r'Last updated: .*', stamp + ' (' + STAMP_NOTE + ')', s, count=1)
 readme.write_text(s, encoding='utf-8')
-print('README stamp:', stamp)
+print('README stamp:', stamp, '-', STAMP_NOTE)
 
 # ---------- git ----------
 def git(*args, cwd=REPO):

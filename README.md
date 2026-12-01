@@ -6,7 +6,7 @@
 > Open items are priced, not held. This file is the glanceable status board; the full derivation
 > history lives in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 
-Last updated: 01 Dec 2026 (run 190 in flight)
+Last updated: 01 Dec 2026 (run 197: the weighted scan kernel-certified; the s=12 assembly in the Lean endgame)
 
 | Question | Status | Created | Last modified | Proof |
 |---|---|---|---|---|
