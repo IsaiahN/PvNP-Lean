@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 sys.path.insert(0, '.')
-from convert_docs import nav, TEMPLATE
+from convert_docs import nav, TEMPLATE, md_to_html
 
 tt = Path('TETHER_contact_object_truth_table.txt').read_text(encoding='utf-8', errors='replace')
 
@@ -20,13 +20,9 @@ standing cell of the main question.</li>
 <li><strong>COLLAPSE</strong>: a small DNF/circuit classifies every input correctly, so no
 antichecker exists at this size. n = 7 is the certified example.</li>
 </ul>
-<p>The fixed-n ladder terminates: past the minimum DNF size for SAT_n every point set is
-correctly classified, so each fixed n ends in COLLAPSE. The ladder is a measurement window,
-not an ascent.</p>
-<h2>The measured table</h2>
 """
 
-body = intro + '<pre style="white-space:pre-wrap">' + tt.replace('<', '&lt;') + '</pre>'
+body = intro + md_to_html(tt)
 Path('truth_table.html').write_text(
     TEMPLATE.format(title='The Truth Table - PvNP Lean', nav=nav('truth'), body=body),
     encoding='utf-8')

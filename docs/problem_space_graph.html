@@ -149,6 +149,20 @@
   .drung.open{border-color:#f0a050;color:#fdba74}
   .drung.warn{border-color:#5a4d92;color:#c084fc}
   .drung.keys{border-color:#4ade80;color:#86efac}
+
+/* -- the field-rows (the rung/panel detail-lines): the aligned bordered table-look -- */
+.f {
+  display: flex; align-items: baseline;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 8px 10px; margin: 0;
+}
+.f:first-of-type { border-top: none; }
+.f b {
+  flex: 0 0 190px; color: var(--accent, #f0a050); font-size: 0.66rem; font-weight: 700;
+  letter-spacing: 0.07em; text-transform: uppercase; padding-right: 14px;
+}
+.f span { color: #e8eaed; font-size: 0.88rem; line-height: 1.6; }
+.f:hover { background: rgba(255,255,255,0.03); }
 </style>
 <link rel="stylesheet" href="assets/pvnp.css">
 </head>
@@ -218,6 +232,9 @@
 
 <button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
 <div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
 <div class="pvnp-banner" id="pvnp-banner">
   <span class="q">P = NP ?</span>
   <span class="a">OPEN - ACTIVELY WORKED</span>
@@ -250,6 +267,22 @@
     <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
   </div>
 </nav>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
 <script>
 (function () {
   var root = document.documentElement;
