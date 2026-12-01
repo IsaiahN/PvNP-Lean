@@ -104,7 +104,11 @@ html.pvnp-collapsed .pvnp-sidebar .side-foot { flex-direction: column; gap: 8px;
 html.pvnp-collapsed .pvnp-sidebar .side-foot .pvnp-status-pill { font-size: 0.52rem; padding: 2px 4px; }
 
 /* content shift for pages that opt in (the injected script sets html.pvnp-page) */
-html.pvnp-page body { padding-left: var(--pvnp-nav-w) !important; }
+html.pvnp-page body {
+  padding-left: var(--pvnp-nav-w) !important;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+}
 html.pvnp-page.pvnp-collapsed body { padding-left: var(--pvnp-nav-w-c) !important; }
 
 /* mobile: off-canvas drawer + hamburger */
