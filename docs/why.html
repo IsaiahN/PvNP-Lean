@@ -48,46 +48,16 @@
 <main class="pvnp-doc">
 <h2>Why this program exists</h2>
 <h3>Why a toy ladder instead of attacking P vs NP directly</h3>
-<p>Because direct attacks have a track record: every known technique dies on one of the certified</p>
-<p>walls (relativization, natural proofs, algebrization). The record's approach is to stop trying</p>
-<p>to prove the big thing and start building the small things that must be true if the big thing</p>
-<p>is true. If P is not equal to NP, then antichecker sets exist and are printable at every scale,</p>
-<p>so we build the smallest ones we can and measure how they grow. If P equals NP, then small</p>
-<p>DNFs or circuits compute SAT at sizes where we can check exhaustively, and we would find</p>
-<p>COLLAPSE receipts. Either way, the toy tells the truth, because everything in it is</p>
-<p>machine-checked.</p>
+<p>Because direct attacks have a track record: every known technique dies on one of the certified walls (relativization, natural proofs, algebrization). The record's approach is to stop trying to prove the big thing and start building the small things that must be true if the big thing is true. If P is not equal to NP, then antichecker sets exist and are printable at every scale, so we build the smallest ones we can and measure how they grow. If P equals NP, then small DNFs or circuits compute SAT at sizes where we can check exhaustively, and we would find COLLAPSE receipts. Either way, the toy tells the truth, because everything in it is machine-checked.</p>
 <h3>Why Lean</h3>
-<p>Because the failure mode of this kind of work is not being wrong. It is thinking you are right.</p>
-<p>Agent flags like "constructs_set_A=true" appeared in this lineage's history and had to be</p>
-<p>downgraded to filters. A claim that is not machine-checked is a filter, never a verdict. Lean's</p>
-<p>kernel is the one judge in the loop that cannot be sweet-talked. That is the hard rule of this</p>
-<p>record, and it exists because the record caught itself making unverifiable claims more than</p>
-<p>once.</p>
+<p>Because the failure mode of this kind of work is not being wrong. It is thinking you are right. Agent flags like "constructs_set_A=true" appeared in this lineage's history and had to be downgraded to filters. A claim that is not machine-checked is a filter, never a verdict. Lean's kernel is the one judge in the loop that cannot be sweet-talked. That is the hard rule of this record, and it exists because the record caught itself making unverifiable claims more than once.</p>
 <h3>Why the s=12 assembly specifically</h3>
-<p>The honest certificate for the top n=10 rung is fractional: the first time the simple</p>
-<p>"separated points" pattern broke. Two things follow. First, the artifact needs the</p>
-<p>weighted-scan tool regardless: every future rung in a fractional regime will need it, and</p>
-<p>building it once, in Lean, is infrastructure; the alternative is the ladder stopping at the</p>
-<p>integrality boundary. Second, the boundary itself is data: the integral pattern held for eleven</p>
-<p>rungs and broke where the LP said it must. Any closed-form proof of the general-s claim (the</p>
-<p>geometric-series-style "uniform template") has to explain that transition, not just the clean</p>
-<p>part. You cannot write an induction that skips the place where its own invariant changed form.</p>
+<p>The honest certificate for the top n=10 rung is fractional: the first time the simple "separated points" pattern broke. Two things follow. First, the artifact needs the weighted-scan tool regardless: every future rung in a fractional regime will need it, and building it once, in Lean, is infrastructure; the alternative is the ladder stopping at the integrality boundary. Second, the boundary itself is data: the integral pattern held for eleven rungs and broke where the LP said it must. Any closed-form proof of the general-s claim (the geometric-series-style "uniform template") has to explain that transition, not just the clean part. You cannot write an induction that skips the place where its own invariant changed form.</p>
 <h3>Why keep circling</h3>
-<p>The figure-discipline this record runs on says: the residual either shrinks or the wall gets</p>
-<p>located more precisely, and neither of those is a reason to stop. The only stopping condition</p>
-<p>is an actual ground-certified receipt for the Boolean question. Saturation-feeling is</p>
-<p>explicitly not a verdict. The circle also protects against the opposite failure: quietly</p>
-<p>drifting into claims the evidence does not carry.</p>
+<p>The figure-discipline this record runs on says: the residual either shrinks or the wall gets located more precisely, and neither of those is a reason to stop. The only stopping condition is an actual ground-certified receipt for the Boolean question. Saturation-feeling is explicitly not a verdict. The circle also protects against the opposite failure: quietly drifting into claims the evidence does not carry.</p>
 <h3>The part that is just true</h3>
-<p>This program probably does not resolve P vs NP. What it does: produces a body of</p>
-<p>machine-checked statements about exactly where the small-scale barriers sit, a reusable</p>
-<p>proof-machinery library (geo_gen, the weighted scan, the chunked certification), and a public</p>
-<p>record where every wrong turn is kept and labeled. If someone ever proves P not equal to NP</p>
-<p>through an antichecker-style argument, this is the workshop where the machinery and the honesty</p>
-<p>discipline already exist. If someone proves P equals NP, the COLLAPSE receipts at n=7, 8 and 10</p>
-<p>are the kind of object they would scale from.</p>
-<p>That is the why: not to win, but to make sure that if the win is reachable from here, everything</p>
-<p>between here and there is already built and already true.</p>
+<p>This program probably does not resolve P vs NP. What it does: produces a body of machine-checked statements about exactly where the small-scale barriers sit, a reusable proof-machinery library (geo_gen, the weighted scan, the chunked certification), and a public record where every wrong turn is kept and labeled. If someone ever proves P not equal to NP through an antichecker-style argument, this is the workshop where the machinery and the honesty discipline already exist. If someone proves P equals NP, the COLLAPSE receipts at n=7, 8 and 10 are the kind of object they would scale from.</p>
+<p>That is the why: not to win, but to make sure that if the win is reachable from here, everything between here and there is already built and already true.</p>
 </main>
 <footer class="pvnp-statusbar"><span class="dot"></span><span>PvNP Lean - the receipt layer of the tether record - no P vs NP claim without a ground-certified receipt</span></footer>
 </body>
