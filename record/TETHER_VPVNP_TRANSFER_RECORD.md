@@ -11839,3 +11839,22 @@ S1_2-provability premise now has its certificate-INSTRUMENT; the premise's DISCH
 real size-question) stays frontier-priced. Verified by the main session: the exit-0, the
 demos' outputs read directly.
 - No P vs NP claim. Circle unchanged.
+
+RUN 218 - THE n=14 CAMPAIGN IS READY (the subagent built it, the main session verified):
+rung_n14.py - the fourth window's campaign, VECTORIZED. THE DESIGN: the 3^14 = 4,782,969
+patterns encoded as two uint32 bitmasks each (the fixed-0 and the fixed-1 positions), built
+by the vectorized base-3 decode in 2.2s; the covers-semantics as the two-bitwise-op sweep
+(21-63 ms per covers-column over the 4.78M patterns); the chunked bit-packed incidence
+builder - the full 4.78M x 16384 matrix (78 GB dense) is NEVER materialized, the peak RSS
+is 176 MB (the 45x under the 8 GB budget). THE EXACT-SOLVER INTERFACE PRESERVED: the
+packing-LP via linprog, the integer-cover via milp over the scipy-sparse, with one exact
+pre-reduction (the zero-rows/columns - the patterns covering no ON point cannot enter an
+optimal basis) that turns the 4.78M-row LP into a <= k*2^14-row one. THE CROSS-CHECK: the
+vectorized covers verified against the scalar covers() at n=12 - 100,000 random (pattern,
+point) pairs: 0 mismatches; 10,000 roundtrips: 0; 10,000 packed entries: 0. THE SMOKE
+(verified by the main session, exit 0): s=1: WITNESS (nu* = 2.0 > 1), s=2: WITNESS
+(nu* = 3.0), the pattern holding at the fourth scale. THE QUEUE: the full n=14 sweep
+launches when the n=12 sweep's window closes (the 4-core box: one campaign at a time) -
+the strata-curve then has FOUR points: the depth-guess and the ceiling-guess become
+four-point curves. The jsonl persists per-rung as before.
+- No P vs NP claim. Circle unchanged.
