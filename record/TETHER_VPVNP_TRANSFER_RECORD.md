@@ -11435,3 +11435,32 @@ RUN 199 - THE STRATA REFRAME (the user correction, applied to the program's fram
  - THE n=12 CAMPAIGN: relaunched with the fixed solver (the sparse-incidence's transpose +
    the fast stars'-product build). Running. The results land as run 200.
  - No P vs NP claim. Circle unchanged.
+
+RUN 200 - THE STRATA GUESSES PRE-REGISTERED (the spine-style: the guess, the prediction, the
+falsification - BEFORE the n=12 data arrives; the guesses are FILTERS/priced-hypotheses, not
+verdicts):
+ - GUESS 1 (the Stratum-I depth-curve): the two known points fit EXACTLY on the line
+   depth(n) = 3n - 19: n=8 -> 5 (verified), n=10 -> 11 (verified). PREDICTION: the n=12
+   campaign's Stratum I extends to s <= 17 (i.e., the dual weights stay integral with the
+   separated sets (s+1) through s=17). FALSIFIED if: the n=12 rungs go fractional earlier or
+   later. THE TEST IS ALREADY RUNNING.
+ - GUESS 2 (the min-DNF ceiling-curve): tau(n) ~ 6 * 2^((n-8)/2), i.e., the sqrt(2)-scaling
+   per added bit: n=8 -> 6 (verified), n=10 -> 12.97 ~ 13 (verified). PREDICTION: the n=12
+   ceiling at tau ~ 24 (the 6 * 4). FALSIFIED if: the n=12 ceiling lands materially away
+   from 24. (The curve is the sqrt(2)^n growth - the DNF-proxy's characteristic exponent.)
+ - GUESS 3 (the Stratum-II's structure): the fractional weights are BOUNDARY-PAIR weights:
+   the 1/2-weight points at n=10 s=12 are the points whose separation-cost is shared by the
+   pairs - the half-separable boundary between the fully-separated core (the weight-1 points)
+   and the cover-saturated region. PREDICTION: the Stratum-II's certificates decompose as
+   (an integral separated core) + (a fractional boundary layer), with the boundary layer's
+   thickness growing as the window closes. FALSIFIED if: the s=12 weights' structure shows
+   no such core/boundary decomposition.
+ - GUESS 4 (the strata-union): UniformLadder's proof-shape: the Stratum-I recursion (the
+   +1-separated-point growth) carries the claim up to the transition; the Stratum-II recursion
+   (the boundary-layer's thickness-rule) carries it to the ceiling; the UniformLadder's
+   2(s+1)-point bound is met INSIDE Stratum I and needs the fractional relaxation inside
+   Stratum II. PREDICTION: the UniformLadder's proof decomposes as the strata-union. Not
+   falsifiable until the strata recursions are proven - this is the SHAPE-guess.
+ - THE DISCIPLINE: these are priced hypotheses (FILTERS), pre-registered before the n=12
+   data. The run-200-results stamp records the fit or the falsification for each.
+ - No P vs NP claim. Circle unchanged.
