@@ -72,6 +72,8 @@ data_txt = [
     'conditional_worlds.txt',
     'spine_full_composition_path.txt',
     'svg_footer_archive.txt',
+    'rung12_certificate.txt',
+    'rung12_certificate.json',
 ]
 for f in set(data_txt):
     if (SRC / f).exists():
