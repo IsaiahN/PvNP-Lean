@@ -57,8 +57,10 @@ def inject(path, active):
         s = s[:start] + sidebar(active) + s[end:]
         print('replaced legacy topnav:', path)
     elif 'pvnp-sidebar' in s:
-        print('already has sidebar:', path)
-        return
+        i2 = s.find('<nav class="pvnp-sidebar"')
+        i2e = s.find('</nav>', i2) + len('</nav>')
+        s = s[:i2] + sidebar(active) + s[i2e:]
+        print('sidebar refreshed:', path)
     else:
         low = s.lower()
         i = low.find('<body')
