@@ -12003,3 +12003,18 @@ first layer laid. IN Statement.lean now:
  the value collapses) - all fixed and the build green. THE QUEUE: the rule-guess session
  fills the placeholder; the induction then has its spine.
 - No P vs NP claim. Circle unchanged.
+
+RUN 228 - THE INDUCTION'S FIRST ATOM, KERNEL-CHECKED (the parallel-work track, rule-agnostic):
+ - offSeparated_symm: the OFF-separation is symmetric (differing positions differ both ways);
+ - sep_extend: adding one point that is OFF-separated from every existing point PRESERVES
+   mutual separation - the four-case extension, the mechanical core of step 2's
+   separation-preservation. Every rung-extension in the construction-rule's induction will
+   invoke this joint: once the rule says WHICH point to add and proves it separated, the
+   per-rung growth is a one-line sep_extend application.
+ THE PARALLEL-PLAY'S LEDGER: this was built while the CPU-bound sweeps grind (the n=12
+ re-range hunting the ceiling at s=21..28) - the Lean side is CPU-light and rides alongside.
+ THE SCAFFOLD'S STATE: TrackInv formal + MutuallySep + offSeparated + the symmetry + the
+ extension-atom + the shape/value parity lemmas - the rule-agnostic layer of step 2 is
+ now standing. What remains for the induction: the rule itself (the guess-session), its
+ separation-proof (the rule-specific half), and the assembly.
+- No P vs NP claim. Circle unchanged.

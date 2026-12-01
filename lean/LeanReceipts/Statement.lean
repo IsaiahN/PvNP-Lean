@@ -521,3 +521,24 @@ theorem shapeOf_double_neg (f : Form) :
 families - the catalogs' empirical law, runs 203/219). -/
 theorem satF_neg_neg (f : Form) : satF (.neg (.neg f)) = satF f := by
   cases f <;> simp [satF, evalF]
+
+/-- The OFF-separation is symmetric: differing positions differ both ways. -/
+theorem offSeparated_symm {a b : List Bool} (h : offSeparated a b) : offSeparated b a := by
+  obtain ⟨i, hi⟩ := h
+  exact ⟨i, Ne.symm hi⟩
+
+/-- THE INDUCTION'S ATOM (the mechanical core of step 2's separation-preservation,
+rule-agnostic): adding one point that is OFF-separated from every existing point
+preserves mutual separation. Every rung-extension in the construction-rule's induction
+will invoke this joint - it is what makes the per-rung growth a one-line application. -/
+theorem sep_extend (cert : List (List Bool)) (h : MutuallySep cert) (a : List Bool)
+    (ha : ∀ b ∈ cert, offSeparated a b) : MutuallySep (a :: cert) := by
+  intro x hx y hy hne
+  simp only [List.mem_cons] at hx hy
+  rcases hx with rfl | hxc
+  · rcases hy with rfl | hyc
+    · exact absurd rfl hne
+    · exact ha y hyc
+  · rcases hy with rfl | hyc
+    · exact offSeparated_symm (ha x hxc)
+    · exact h x hxc y hyc hne
