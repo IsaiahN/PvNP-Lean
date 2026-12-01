@@ -11712,3 +11712,13 @@ the artifact. THE FULL PROVENANCE:
  - THE README: the s=12 row CLOSED; THIRTEEN receipts kernel-certified.
 - No P vs NP claim. Circle unchanged. THE TERMINATION-CONDITION IS NOT MET (this receipt is
   a rung on the antichecker-ladder, not a P=NP/P!=NP Boolean).
+
+RUN 211 - THE SITE-INTEGRITY DEFECT CLOSED (the user's screenshot caught it): the local
+assets/pvnp.css was stale (Nov 30) - the publish synced the repo-docs copy but never the
+local assets-copy - every late-file rule (the rail-links, the pills, the banner) was dead in
+the local renders: the huge octocat-icons, the unstyled-pills, and the stacked banners (the
+inject_nav import-time re-injection - now deduped). FIXED: the local-assets sync in
+publish_repo + the sized-SVG attributes + the banner-dedup. VALIDATED: the SVG 320 elements
+(withRoot) / 0 outside labels / 0 console errors / 13px icons / one banner x ten pages.
+THEOREM_CLASS_CENSUS.md carries the run-210-211 section (the receipt + the provenance +
+shape_analysis + reversers). No P vs NP claim. Circle unchanged.

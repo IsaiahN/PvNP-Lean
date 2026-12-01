@@ -29,6 +29,9 @@ css_src = ROOT / 'pvnp.css'
 css_dst = REPO / 'docs' / 'assets' / 'pvnp.css'
 css_dst.parent.mkdir(parents=True, exist_ok=True)
 shutil.copy2(css_src, css_dst)
+# the LOCAL assets-copy too: the pages load assets/pvnp.css, and a stale local copy
+# silently kills every late-file rule (the rail-links, the pills, the banner)
+shutil.copy2(css_src, ROOT / 'assets' / 'pvnp.css')
 print('docs synced')
 
 # ---------- touch the README stamp ----------

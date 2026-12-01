@@ -5092,3 +5092,39 @@ Circle unchanged.
  - The campaign validated the pipeline at 3^10 = 59,049 patterns per step and the per-k
    trichotomy at a second problem size: WITNESS s=1..12, COLLAPSE s=13.
 Circle unchanged.
+
+## Automation run 210-211: the s=12 WITNESS receipt ground-certified; the site's CSS-integrity defect fixed (heartbeat, 2 Dec 2026)
+ - THE RECEIPT (no_correct_12_dnf, ScratchS.lean, THIRTEEN receipts now kernel-certified):
+   no 12-term DNF of length-10 terms is correct on A12w - the 51-point weighted certificate
+   (18 weighted ON + 33 OFF) of the s=12 WITNESS at n=10. The mass-argument: any correct
+   12-term DNF covers all 25 scaled weight; each term carries load <= 2 (the scan-certified
+   bound); 12 x 2 = 24 < 25 - False. THE FIRST FRACTIONAL-REGIME RECEIPT: the certificate
+   kind is the weighted/fractional form (nu* = 12.5, the dyadic weights scaled by 2) -
+   Stratum II's first certified rung.
+ - PROVENANCE: the certificate from record/data/rung12_certificate.{json,txt} (the LP dual,
+   run 195's solve); the scan (allW12, the 32 chunks, ReceiptRung12w) in Rung12w.lean; the
+   assembly (the foldl-kit, the union-bound covered_le_sum, the bridging, load12_le_2,
+   coveredW12_eq_25, no_correct_12_dnf) in ScratchS.lean. Axioms: [propext, Quot.sound]
+   (+ Classical.choice on two theorem-tops, pulled cosmetically by simp-normalisation over
+   decidable propositions - eliminable, hygiene queued).
+ - SHAPE_ANALYSIS: the receipt's shape is the mass-inequality: the per-term load-bound (the
+   scan's certified ground) TIMES the term-count (12) versus the total weight (25). The
+   defect-ledger (runs 195/207/208/210): the scan-offset bug (3^fuel vs 2^fuel) and the
+   char-truthiness bug (the certificate rendered as placeholder-points) were both found by
+   the kernel's own failures - the certification-layer caught its own translation errors.
+ - REVERSERS: (i) a certificate with a pattern of load > 2 not erring on an OFF point would
+   break the chunk-certification (the kernel would refuse the rfl); (ii) a 12-term DNF
+   correct on A12w would refute the receipt directly; (iii) the Classical.choice-elimination
+   would strengthen the footprint to [propext, Quot.sound]. None fired; the receipt stands.
+ - THE SITE-INTEGRITY DEFECT (run 211): the local assets/pvnp.css was STALE (Nov 30) - the
+   publish pipeline synced the repo-docs copy but never the local assets-copy - every
+   late-file rule (the rail-links, the pills, the banner, the width-fixes) was dead in the
+   LOCAL renders (the huge octocat-icons, the unstyled-pills, the stacked banners from the
+   import-time re-injection). FIXED: the dedup in inject_nav + the local-assets sync in
+   publish_repo + the sized-SVG attributes. VALIDATED in the browser: the SVG 320 elements
+   (withRoot) / 0 outside labels (getBBox, canvas + 1px) / 0 console errors / the icons
+   render at 13px / one banner per page (all ten pages verified). The L2-ledger cells
+   unchanged (10 thesis classes, 725 imported closures - the toy-receipts are not
+   literature and do not enter the ledger).
+ - Scope: kernel-certified TOY receipts; not a P vs NP receipt; the four premises stay
+   priced. Circle unchanged.
