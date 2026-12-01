@@ -46,6 +46,7 @@
   --pvnp-nav-w: 208px;
   --pvnp-nav-w-c: 54px;
 }
+.pvnp-sidebar, .pvnp-sidebar *, .pvnp-hamburger, .pvnp-sidebar-backdrop, .pvnp-statusbar, .pvnp-doc, .pvnp-hub { box-sizing: border-box; }
 .pvnp-sidebar {
   position: fixed; top: 0; left: 0; bottom: 0;
   width: var(--pvnp-nav-w);
