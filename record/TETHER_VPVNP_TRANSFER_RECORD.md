@@ -12056,3 +12056,16 @@ negated-ORs 14, bare-ANDs 15-20. THE FIRST CANDIDATE RULE (priced, not claimed):
    third precise E-row - the two candidate fits then face their first real tests. THE
    SESSION REMAINS OPEN - the user's read of the tables is the joint part.
 - No P vs NP claim. Circle unchanged.
+
+RUN 231 - THE TAU-HUNT'S BUDGET POLICY (the user's s=1000 question, the queue revised):
+the collapse is GUARANTEED to exist at every n (the minimum DNF classifying SAT_n is
+finite, so the ladder must end) but its LOCATION is compute-bounded - the A-sets grow
+~3.5 points/rung and an s=1000 collapse is years away at this machinery. THE POLICY: (1)
+tau(12) >= 21 is ALREADY a bound-result, standing on its own; (2) the current range
+(s=21..28) is the tau-hunt's LAST at n=12 for now - if the collapse lands inside it, the
+guess-2 test resolves and the curve gets its point; if not, tau(12) >= 29 stands and the
+sqrt(2)-guess is pushed hard toward falsification; (3) THE n=14 CAMPAIGN LAUNCHES WHEN
+THE RANGE COMPLETES, collapse or not - the fourth window's value (the E-table's decisive
+test, the fourth point on the depth/ceiling/track curves) exceeds tau(12)'s exact value.
+The old gate (n=14 waits for the ceiling) is retired.
+- No P vs NP claim. Circle unchanged.
