@@ -11768,3 +11768,14 @@ RUN 213 - THE RUNG-PANEL + THE TRUTH-TABLE FIXES (the user's items, pushed 3de3a
    (make_hub) renders through the converter's table-support. VERIFIED: 6 tables / 33 rows /
    7 sections / 0 pre-blocks.
  - 0 console errors. No P vs NP claim. Circle unchanged.
+
+RUN 214 - THE n=12 CAMPAIGN: THE FIRST WINDOW-TIMEOUT + THE RESUME (the campaign's engineering
+maturity): the run hit the 4h wall-time at s=8 - the last completed rung: WITNESS (nu* = 9 >
+8), A size 60 (ON 43, OFF 17) - STRATUM I HOLDS THROUGH EIGHT RUNGS at the third scale, all
+integral, all (s+1)-separated, zero exceptions. THE ENGINEERING FIXES: (a) the start-arg
+(the resume at any s - the greedy is self-contained per-s: the A-set re-derives from empty,
+so the resume is sound with no state carried); (b) the per-rung persistence
+(record/data/rung_n12_results.jsonl - every completed rung lands on disk with its A-set and
+the weight-vector, so future kills lose nothing). RELAUNCHED from s=9. The pre-registered
+depth-guess (3n - 19 = 17 at n=12) has eight consistent points; the boundary is 9+ rungs away
+if the guess holds. No P vs NP claim. Circle unchanged.
