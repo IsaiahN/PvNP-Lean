@@ -17,7 +17,10 @@ PROVEN (see Rung3.lean): receipt_rung3 - rung three, kernel-certified, propext +
 PROVEN (see Rung4.lean): receipt_rung4 - rung four, kernel-certified, propext + Quot.sound
 (the dual certificate: five pairwise OFF-separated ON points of A7, integral weights,
 nu* = 5 > 4; the generated 5-points/4-cubes pigeonhole).
-CLAIMED, OPEN: rung five (the s=5 extraction) - the next LP/MILP beat.
+PROVEN (see Rung5.lean): receipt_rung5 - rung five, kernel-certified, propext + Quot.sound
+(the dual certificate: six pairwise OFF-separated ON points of Cert5, integral weights,
+nu* = 6 > 5; the generated 6-points/5-cubes pigeonhole).
+CLAIMED, OPEN: rung six (the s=6 extraction) - the next LP/MILP beat.
 -/
 theorem claimed_receipt7 : Receipt7 := by sorry
 theorem claimed_receipt8 : Receipt8 := by sorry

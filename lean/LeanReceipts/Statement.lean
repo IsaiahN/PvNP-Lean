@@ -288,3 +288,33 @@ pigeonhole. -/
 def ReceiptRung4 : Prop :=
   ∀ p1 p2 p3 p4 : List Lit, p1.length = 8 → p2.length = 8 → p3.length = 8 → p4.length = 8 →
     ¬ Correct4 p1 p2 p3 p4
+
+/-! ### The rung-five claim (LP-certified at the Python ground; the Lean proof is this rung) -/
+
+/-- The rung-five antichecker set (the record's run-191 LP certificate at n=8, s=5):
+six certified ON points (c1='00100000', b='10000001', e='10100110', a3='10101000',
+a4='11100010', f='11101100') pairwise non-co-coverable, plus the four OFF points their
+pair-geometry routes to (FALSE, OFF2, OFF6='11100000', OFF11='10101100'). -/
+def Cert5 : List (List Bool) :=
+  [false :: true :: true :: false :: false :: false :: false :: false :: [],
+   true :: false :: false :: false :: false :: false :: false :: true :: [],
+   true :: false :: true :: false :: false :: true :: false :: false :: [],
+   true :: false :: true :: false :: true :: false :: false :: false :: [],
+   true :: true :: true :: false :: false :: false :: true :: false :: [],
+   true :: true :: true :: false :: true :: true :: false :: false :: [],
+   false :: false :: false :: false :: false :: false :: false :: false :: [],
+   true :: false :: true :: false :: false :: false :: false :: false :: [],
+   true :: true :: true :: false :: false :: false :: false :: false :: [],
+   true :: false :: true :: false :: true :: true :: false :: false :: []]
+
+/-- A 5-term DNF (five subcubes) correct on all of Cert5. -/
+def Correct5 (p1 p2 p3 p4 p5 : List Lit) : Prop :=
+  ∀ a ∈ Cert5, dnfVal [p1, p2, p3, p4, p5] a == satOfBits a
+
+/-- RUNG FIVE: no 5-term DNF is correct on Cert5 - the dual certificate: the six certified ON
+points are pairwise non-co-coverable, so five cubes cover at most five of them: 5 < 6.
+LP-certified at the Python ground (nu* = 6.0, integral dual weights); the Lean proof is the
+rung-two machinery plus the generated 6/5 pigeonhole. -/
+def ReceiptRung5 : Prop :=
+  ∀ p1 p2 p3 p4 p5 : List Lit, p1.length = 8 → p2.length = 8 → p3.length = 8 → p4.length = 8 →
+    p5.length = 8 → ¬ Correct5 p1 p2 p3 p4 p5

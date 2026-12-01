@@ -11178,3 +11178,45 @@ RUN 190 CLOSE - RUNG FOUR: THE BUG, THE LP/MILP PIVOT, THE EXTRACTION, THE LEAN 
    general-s step: the invariant candidate is the separated-packing growth - the closed-form
    hunt has its first clean pattern.
  - No P vs NP claim. The four premises stay frontier-priced. Circle unchanged.
+
+RUN 191 PARTIAL - RUNG FIVE EXTRACTED (the LP/MILP pipeline, first re-use):
+ - THE PIPELINE RE-RUN: rung_lp.py (run4_lp.py generalized, S from argv). Extraction in under
+   a minute: WITNESS at 32 points (21 ON, 11 OFF) vs 5-term DNFs at n=8.
+ - THE DUAL CERTIFICATE: nu* = 6.0 > 5 with INTEGRAL weights - six ON points pairwise
+   non-co-coverable: '01100000', '10000001', '10100110', '10101000', '11100010', '11101100'.
+ - THE MOVE-2 SEQUENCE: 3, 4, 5, 6 - the invariant candidate (the certificate at rung s is
+   (s+1) mutually OFF-separated ON points) now has FOUR verified data points. Structural note:
+   the rung-5 separated set is NOT nested in rung 4's (a='01000000' dropped to weight 0; three
+   new points entered) - the invariant is the PACKING NUMBER alpha >= s+1 of the
+   co-coverability hypergraph, not a nested chain. The induction candidate sharpens accordingly.
+ - THE LEAN UPGRADE: next in this run (the generator generalizes to 6 points / 5 cubes).
+ - No P vs NP claim.
+
+RUN 191 CLOSE - RUNG FIVE: THE SECOND PIPELINE RE-USE, THE PATTERN HOLDS:
+ - THE EXTRACTION (rung_lp.py 5, the parameterized LP/MILP solver): WITNESS at 32 points
+   (21 ON, 11 OFF) vs 5-term DNFs at n=8. Minutes, not hours - the architecture is now the
+   standard tool.
+ - THE DUAL CERTIFICATE: nu* = 6.0 > 5 with INTEGRAL weights - six ON points pairwise
+   non-co-coverable: c1='01100000', b='10000001', e='10100110', a3='10101000',
+   a4='11100010', f='11101100'.
+ - THE MOVE-2 SEQUENCE (the research object): 3, 4, 5, 6, 7 - five rungs, five integral
+   dual solutions, each (s+1) pairwise OFF-separated ON points. THE PATTERN HOLDS.
+ - THE STRUCTURAL NOTE: the rung-5 separated set is NOT nested in rung 4's (a='01000000'
+   dropped to weight 0; c1='01100000', e='10100110', f='11101100' entered). The invariant is
+   the PACKING NUMBER alpha >= s+1 of the co-coverability hypergraph, not a nested chain.
+   The induction target sharpens: prove alpha grows by at least one per rung under the
+   greedy's OFF-set growth.
+ - THE LEAN PROOF (Rung5.lean, 8,000 generated lines): the fifteen pairwise geometry lemmas
+   (twelve new via geo_gen; three reused - the shared points b/a3/a4 carry the same pairs as
+   rung four); the ten membership facts; dnf_split5 (the five-cube disjunction, the nested
+   Bool cases); one parameterized err lemma; the generated 6-points/5-cubes pigeonhole tree.
+   receipt_rung5 : ReceiptRung5 - kernel-checked, axioms [propext, Quot.sound]
+   (CheckRung5.lean). Statement.lean carries Cert5/Correct5/ReceiptRung5 (the name A8 was
+   taken by the early-era set; the rung-five set is Cert5). THE CERTIFICATE SUBSET IS 10
+   POINTS AGAIN (6 ON + 4 OFF) - same size as rung four's.
+ - THE BUGS this run: gen_rung5's transcription typo (c1 written '00100000' instead of
+   '01100000' - the satOfBits label proof caught it: fls is not va); the escape-text rename
+   pass (the \\u2208 A8 occurrences needed the literal-escape replacement); the A8 name
+   collision (renamed Cert5).
+ - THE LADDER: rungs 1-5 CLOSED; rung 6 next; the Move-2 sequence is the artifact to watch.
+ - No P vs NP claim. The four premises stay frontier-priced. Circle unchanged.

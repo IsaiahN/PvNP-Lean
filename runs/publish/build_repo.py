@@ -20,6 +20,7 @@ lean_files = [
     'LeanReceipts/LeanReceipts/Rung2.lean',
     'LeanReceipts/LeanReceipts/Rung3.lean',
     'LeanReceipts/LeanReceipts/Rung4.lean',
+    'LeanReceipts/LeanReceipts/Rung5.lean',
     'LeanReceipts/LeanReceipts/Chunk12.lean',
     'LeanReceipts/LeanReceipts/Challenge.lean',
     'LeanReceipts/lakefile.toml',
@@ -28,6 +29,7 @@ lean_files = [
     'LeanReceipts/CheckRung2.lean',
     'LeanReceipts/CheckRung3.lean',
     'LeanReceipts/CheckRung4.lean',
+    'LeanReceipts/CheckRung5.lean',
 ]
 import glob, os
 for extra in glob.glob('LeanReceipts/scripts/*.lean'):
@@ -77,11 +79,11 @@ print('record + data copied')
 # ---------- runs ----------
 run_map = {
     'extraction': ['extract_A8.py', 'extract_n10.py', 'rung3_extract.py', 'rung4_extract.py',
-                   'rung4_lp.py', 'probe177.py'],
+                   'rung4_lp.py', 'rung_lp.py', 'probe177.py'],
     'toy': ['run177_toy_witness.py', 'brute_force_all_open.py', 'brute_force_composition.py', 'brute_force_conditionals.py'],
     'generators': ['gen_rung2.py', 'gen_rung2_v2.py', 'gen_rung2_v3.py', 'gen_rung2_v4.py', 'gen_rung2_v5.py',
                    'gen_rung2_v6.py', 'gen_rung2_v8.py', 'gen_rung2_v9.py', 'gen_rung2_v10.py',
-                   'gen_rung2_final.py', 'gen_rung3.py', 'gen_rung4.py'],
+                   'gen_rung2_final.py', 'gen_rung3.py', 'gen_rung4.py', 'gen_rung5.py', 'make_rung_lp.py'],
     'closures': ['close_run18.py', 'close_run180.py', 'close_run181.py', 'close_run182.py', 'close_run183.py',
                  'close_run184.py', 'close_run185.py', 'close_run186_completion.py', 'close_ladder_beat.py',
                  'close_run189.py', 'close_run190.py'],
