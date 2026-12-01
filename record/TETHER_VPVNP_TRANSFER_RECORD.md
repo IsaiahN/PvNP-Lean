@@ -11753,3 +11753,18 @@ RUN 212 - THE SITE-STANDARDIZATION PASS (the user's seven items, all landed):
  - VALIDATED: 0 console errors on the graph/record/hub; one banner x ten pages; the
    sized-icons; the uniform-h1s.
 - No P vs NP claim. Circle unchanged.
+
+RUN 213 - THE RUNG-PANEL + THE TRUTH-TABLE FIXES (the user's items, pushed 3de3a72):
+ - THE RUNG-DETAIL PANEL (the problem-space-graph's rung-pages): the loose field-divs
+   restyled to the aligned bordered rows (the 190px amber-labels-column + the value-column,
+   the 1px top-rules, the hover-tint) - the CSS-only fix through the shared .f-class, so the
+   SAME clean layout applies to all four detail-panels (the rung, the node-worksheet, the
+   country-dossier x2) at once. VERIFIED: 7 field-rows, the borders live.
+ - THE TRUTH-TABLE'S MEASURED SECTION: the ASCII-art pre-block rebuilt as proper markdown
+   tables - SIX tables now: the per-k trichotomy, the measured ladder (REFRESHED with the
+   live data: the 13 certified rungs across n=8/10/12, the s=12 fractional datum nu* = 12.5,
+   the receipt-links), the output types O1-O6, the necessary-path chain, the world-check,
+   the figure-lines. The generator (run176_truth_table.py) emits the md-tables; the renderer
+   (make_hub) renders through the converter's table-support. VERIFIED: 6 tables / 33 rows /
+   7 sections / 0 pre-blocks.
+ - 0 console errors. No P vs NP claim. Circle unchanged.
