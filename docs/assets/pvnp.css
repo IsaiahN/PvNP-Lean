@@ -179,7 +179,7 @@ html.pvnp-page.pvnp-collapsed body { padding-left: calc(var(--pvnp-nav-w-c) + 24
 
 /* ── Document pages (record, census, receipts, truth table) ── */
 .pvnp-doc {
-  max-width: 80%;
+  max-width: 95%;
   margin: 26px auto 60px;
   padding: 0 22px;
   font-family: var(--font-sans);
