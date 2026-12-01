@@ -126,7 +126,7 @@ html.pvnp-page.pvnp-collapsed body { padding-left: calc(var(--pvnp-nav-w-c) + 24
   position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 290; display: none;
 }
 @media (max-width: 900px) {
-  html.pvnp-page body { padding-left: 0 !important; }
+  html.pvnp-page body { padding-left: 0 !important; padding-top: 58px !important; }
   .pvnp-sidebar { transform: translateX(-102%); width: var(--pvnp-nav-w); box-shadow: 8px 0 30px rgba(0,0,0,0.5); }
   html.pvnp-collapsed .pvnp-sidebar { width: var(--pvnp-nav-w); }
   html.pvnp-collapsed .pvnp-sidebar .label,
