@@ -11881,3 +11881,24 @@ answers identical): the n=10 catalog s=1..12, ALL-WITNESS, A 11 -> 90, min-cover
    data; the s=12 cell (min cover 13 = the recorded min DNF 13) is the certified receipt's
    own number.
 - No P vs NP claim. Circle unchanged.
+
+RUN 220 - THE DEPTH-GUESS FALSIFIED (the crash cost nothing - the sweep's processes survived
+it and its rungs landed in the persistence-file): THE n=12 SWEEP'S FIRST THREE RUNGS:
+   s=9:  WITNESS, nu* = 10.0  - integral (Stratum I);
+   s=10: WITNESS, nu* = 10.5  - FRACTIONAL (Stratum II opens at n=12 s=10);
+   s=11: WITNESS, nu* = 12.0  - integral again (the strata INTERLEAVE at n=12!).
+ - THE FALSIFICATION: the pre-registered depth-guess (run 200: depth = 3n - 19, predicting
+   Stratum I to s <= 17 at n=12) is DEAD - the observed depth-curve is 5 (n=8), 11 (n=10),
+   9 (n=12): NON-MONOTONE. The revision work is open; the falsifiability discipline worked
+   exactly as designed - the guess was priced, the data killed it, the record keeps both.
+ - THE NEW STRUCTURE: the strata INTERLEAVE at n=12 (integral, fractional, integral) - the
+   boundary is not a single transition line but a ZONE. The run-200 guess-3 (the core/
+   boundary decomposition) gets sharper: the fractional-datum's weight 10.5 = the dyadic
+   half (the same signature as n=10's 12.5), sitting between two integral rungs.
+ - THE SURVIVAL LEDGER: the crash killed the session, not the work - the sweep's
+   subprocesses survived (the OS children), the persistence-file held every completed rung,
+   the git head carried runs through 219. The recovery census: the record intact, the
+   catalog intact (12 rungs), the n=14 smoke intact, the heartbeat automation ACTIVE.
+ - IN FLIGHT: the sweep's remaining rungs (s=12..20 - the ceiling-hunt, the tau(12) datum
+   for the guess-2 test); the catalog's entry-order (run 219) awaits the n=12 comparison.
+- No P vs NP claim. Circle unchanged.
