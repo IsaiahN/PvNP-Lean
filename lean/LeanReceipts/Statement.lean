@@ -564,7 +564,7 @@ def wCheck12 (j : Nat) : Bool :=
 /-- The chunked 3-ary scan over all 3^10 patterns. -/
 def allW12 : Nat → Nat → Bool
   | 0, lo => wCheck12 lo
-  | fuel+1, lo => allW12 fuel lo && allW12 fuel (lo + 3^fuel)
+  | fuel+1, lo => allW12 fuel lo && allW12 fuel (lo + 2^fuel)
 
 /-- THE RUNG-12 WEIGHTED RECEIPT: the scan passes over all 3^10 patterns. With the
 OFF-exclusion and the load bound (both inside the scan), any 12-term DNF correct on A12w

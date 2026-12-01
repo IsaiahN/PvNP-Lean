@@ -11594,3 +11594,19 @@ COMPILES CLEAN (exit 0). The foldl-arithmetic kit, as built:
   never compiled - and not on the union-bound's critical path) and the duplicate patOf_10_surj
   (already in Rung12w). NEXT: coveredW12_eq_25 + the load-bound -> the s=12 assembly.
 - No P vs NP claim.
+
+RUN 207 - THE SCAN-DEF CORRECTION, CERTIFIED (the run-195 receipt's plumbing made honest):
+ - THE BUG (the run-206 discovery, Python-verified): Statement.lean's allW12 recursed with the
+   offset 3^fuel while each level's chunk covers only (3^f+1)/2 - the chunks were GAPPED: each
+   fuel-11 block checked only 128 of its 2048 positions; ~9,600 of the 65,536 positions were
+   never checked. The certified receipt_scan_rung12w proved less than the record claimed.
+ - THE FIX: the offset 3^fuel -> 2^fuel (Statement.lean:567) - the coverage is now contiguous:
+   allW12 f lo covers [lo, lo + 2^f). ONE-LINE CHANGE.
+ - THE RE-CERTIFICATION: lake build LeanReceipts.Rung12w - EXIT 0 - all 32 wchunk12_k theorems
+   re-verified BY rfl AGAINST THE CORRECTED DEF: every one of the ~9,600 newly-checked
+   positions PASSES wCheck12 (max load 2, zero OFF-violations) - the Python ground data was
+   right; the Lean translation now matches it. The receipt_scan_rung12w re-certified.
+ - THE RECEIPT-DEF NOTE: ReceiptRung12w (allW12 10 0) covers only [0, 1024) - a true but
+   partial scan; the receipt's bridging runs through the 32 chunks (the full [0, 65536) =
+   2^16 scan), not the partial def. The def-upgrade is queued as a cleanup beat.
+ - No P vs NP claim. Circle unchanged.
