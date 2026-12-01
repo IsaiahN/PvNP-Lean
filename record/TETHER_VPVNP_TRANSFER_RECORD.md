@@ -11277,3 +11277,28 @@ RUN 194 PARTIAL - THE n=10 CAMPAIGN AT SCALE + THE UNIFORM CLAIM FORMALIZED:
    separability at s+1); (iii) the S1_2 provability bridge (Move 4).
  - The campaign continues (s=12+ toward the 13-term ceiling).
  - No P vs NP claim.
+
+RUN 194 CLOSE - THE n=10 LADDER COMPLETE: THE FRACTIONAL TRANSITION FOUND:
+ - THE CAMPAIGN (rung_n10.py, the LP/MILP pipeline at n=10, 3^10 = 59,049 patterns per step):
+   WITNESS s=1..12 (the greedy sets 11 to 90 points; ON/OFF 10/1 to 57/33), COLLAPSE at s=13 -
+   the MILP re-derived the recorded 13-term DNF independently: [01********, 1**100001*,
+   1*10100***, 1*110000**, 10*001****, 10*1*000**, 100*******, 1011*01*00, 11*01*01**,
+   11*01*1000, 111*001*00, 1110*100**, 1110001***]. THE MINIMUM DNF SIZE FOR SAT_10 IS
+   EXACTLY 13 (both sides: the s=12 WITNESS at the 90-point set bounds below; the 13-term DNF
+   bounds above). THE PER-K TRICHOTOMY INSTANTIATED AT A SECOND PROBLEM SIZE.
+ - THE MOVE-2 FINDING (the structural result): the dual weights are INTEGRAL through s=11
+   ({2,3,4,...,12} - the separated sets exactly (s+1) at every rung), then FRACTIONAL at
+   s=12: nu* = 12.5 (the separated set only 7 points of weight 1 - the integral pattern broke).
+   The weak-duality certification is unaffected (nu* = 12.5 > 12), but the s=12 Lean receipt
+   will need the rational-weight mass argument - the next Lean beat. The transition from
+   integral to fractional duals is the boundary of the simple (s+1)-separated certificate.
+ - THE ARTIFACT: the UniformLadder apex claim formally stated in Lean (Statement.lean, claimed
+   with sorry in Challenge.lean): for every budget s, a certificate subset of at most 2(s+1)
+   points at some size n killing every s-term DNF. The census addendum, the HTML ledger row,
+   the SVG footer updated and validated (320 elements / 0 outside labels, 338 chars).
+ - THE NEXT RESIDUALS: (i) the s=12 fractional-certificate Lean form (the rational-weight
+   mass argument); (ii) the min-exactness composition at n=10 in Lean (the 90-point receipt +
+   receipt10 => min = 13); (iii) the Move-3 structural analysis (why the integral pattern
+   broke at s=12 - the packing number vs the fractional packing number diverging); (iv) Move
+   4 (the EF-proof-object checker).
+ - No P vs NP claim. The four premises stay frontier-priced. Circle unchanged.

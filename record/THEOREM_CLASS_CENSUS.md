@@ -5076,3 +5076,19 @@ Circle unchanged.
    min DNF there is 13); the general-s program's Move-3 induction candidate: the separated-
    packing number grows by at least one per rung.
 Circle unchanged.
+
+
+## Automation run 194: the n=10 ladder COMPLETE - the fractional transition found (1 Dec 2026)
+ - The LP/MILP campaign ran the FULL n=10 ladder: WITNESS s=1..12 (the sets 11 to 90 points,
+   ON/OFF 10/1 to 57/33), COLLAPSE at s=13 - the MILP re-derived the 13-term DNF independently
+   (matching the recorded receipt10). THE MINIMUM DNF SIZE FOR SAT_10 IS EXACTLY 13 (both
+   sides: the s=12 WITNESS at the 90-point set bounds below; the 13-term DNF bounds above).
+ - THE MOVE-2 FINDING: the dual weights are INTEGRAL through s=11 ({2,3,...,12} - the
+   separated sets exactly (s+1) at every rung), then FRACTIONAL at s=12: nu* = 12.5 (the
+   separated set only 7 points of weight 1). The transition from integral to fractional duals
+   is the boundary of the simple (s+1)-separated certificate. The weak-duality certification
+   is unaffected (nu* = 12.5 > 12), but the Lean form of the s=12 receipt needs the rational-
+   weight mass argument.
+ - The campaign validated the pipeline at 3^10 = 59,049 patterns per step and the per-k
+   trichotomy at a second problem size: WITNESS s=1..12, COLLAPSE s=13.
+Circle unchanged.
