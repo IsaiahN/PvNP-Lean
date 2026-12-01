@@ -11302,3 +11302,22 @@ RUN 194 CLOSE - THE n=10 LADDER COMPLETE: THE FRACTIONAL TRANSITION FOUND:
    broke at s=12 - the packing number vs the fractional packing number diverging); (iv) Move
    4 (the EF-proof-object checker).
  - No P vs NP claim. The four premises stay frontier-priced. Circle unchanged.
+
+RUN 195 CLOSE - THE s=12 WEIGHTED CERTIFICATE EXTRACTED (the n=10 WITNESS at the top rung):
+ - THE EXACT DUAL WEIGHTS (rung12_weights.py): the s=12 packing LP at the 90-point set returns
+   nu* = 12.5 with DYADIC weights - 0, 1/2, or 1 (the LCM of the denominators = 2).
+ - THE SCALED INTEGER CERTIFICATE: weights x2 -> 18 points carry non-zero weight (7 points of
+   weight 2, 11 points of weight 1), total 25. THE COMPLETE SCAN AT THE PYTHON GROUND: 44,477
+   admissible subcubes (avoiding the 33 OFF points), max load EXACTLY 2, ZERO violations.
+ - THE MASS ARGUMENT: 12 cubes x max-load 2 = 24 < 25 => no 12-term DNF correct on the
+   51-point certificate subset (18 weighted ON + 33 OFF). With the MILP 13-term cover (run
+   194): the min DNF size for SAT_10 is EXACTLY 13.
+ - THE DATA: record/data/rung12_certificate.txt + .json (the 90-point set, the weights as
+   fractions and scaled integers, the scan verification) - the input for the Lean receipt.
+ - THE LEAN DESIGN (the next beat): the chunked weighted scan over the 3^10 patterns (the
+   allPat tree structure adapted to the weighted load check), the patOf-surjectivity lemma
+   (every 10-length Lit-list is patOf 10 m for m < 3^10), the union-bound lemma (the covered
+   weight >= sum(w) when the cubes cover all the weighted points), and the receipt assembly.
+   This is the artifact's first WEIGHTED-certificate pattern - the fractional regime's Lean
+   form.
+ - No P vs NP claim.
