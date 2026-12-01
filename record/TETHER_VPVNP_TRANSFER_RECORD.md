@@ -11633,3 +11633,14 @@ RUN 208 - THE DATA-DEFECT (the run-195 receipt's second defect, found and fixed)
    the record corrects that claim here. The certificate's certificate-content is unchanged:
    the Python ground data was always the real thing.
  - No P vs NP claim. Circle unchanged.
+
+RUN 209 - THE BEAT: the n=12 campaign advances INTEGRAL through s=7 (nu* = 8 > 7, the
+(s+1)-separated pattern, the third scale): Stratum I now verified at THIRTEEN rungs across
+three problem-sizes (n=8 s=1..5, n=10 s=1..11, n=12 s=1..7-so-far) - the 3n-19 depth-guess's
+prediction (integral to s~17 at n=12) remains consistent with no exception. The n=10
+shape-catalog grinds (its output is pipe-buffered; the result lands at completion). THE
+DECISIVE GATE: the s=12 receipt's re-certification build (the 32 chunk-evals over the REAL
+certificate-data, the file-scoped heartbeat-budgets) - in flight; the full assembly chain
+(the union-bound + the bridging + load12_le_2 + coveredW12_eq_25 + no_correct_12_dnf) is
+written and compiles - waiting on the chunks.
+- No P vs NP claim. Circle unchanged.
