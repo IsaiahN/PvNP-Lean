@@ -11779,3 +11779,24 @@ so the resume is sound with no state carried); (b) the per-rung persistence
 the weight-vector, so future kills lose nothing). RELAUNCHED from s=9. The pre-registered
 depth-guess (3n - 19 = 17 at n=12) has eight consistent points; the boundary is 9+ rungs away
 if the guess holds. No P vs NP claim. Circle unchanged.
+
+RUN 215 - THE CAMPAIGN GOES PARALLEL (the user asked: multithreading? multiagents? - the
+honest-targeting): THE HARDWARE CENSUS: 60 GB RAM (44.7 available) but only 4 logical cores -
+so the binding constraint is CPU, not memory. THE FIXES:
+ - THE PARALLEL-SWEEP (rung_n12_par.py): the greedy is self-contained per-s, so the rungs
+   s = 9..20 run as INDEPENDENT SUBPROCESSES (each the proven single-mode path; the
+   in-process pool fought the Windows-spawn's exec'd-globals and was replaced), a wave-queue
+   at 5 concurrent (the 4 cores + 1). THE WALL-TIME COLLAPSE: the remaining window was
+   10-40 serial hours; now it is roughly (12 rungs / 5 workers) x the slowest-rung-time.
+   Every rung persists to record/data/rung_n12_results.jsonl on completion - nothing is
+   lost on kills, and the weight-vectors accumulate as Move-2's closed-form data.
+ - THE 60GB LEVERAGE NOTED: the dense-incidence matrix for n=12 (~8.3 GB) now FITS - and
+   more importantly, AN n=14 CAMPAIGN IS FEASIBLE on this box (its sparse form ~2.6GB per
+   worker) - the fourth point on the strata-curve is queued behind the n=12 boundary.
+ - THE SUBAGENT (launched, session ses_dcdae7a75ffeuJwm7ZGhCmz5r7): the Move-4 prototype -
+   the EF-proof-object checker (ef_checker.py): the minimal serializable EF-derivation
+   format, the structural rule-checker with the truth-table tautology-verification, and the
+   self-corrupting demos. The S1_2-provability premise becomes a certificate-question.
+ - KILLED: the 4h-timeout straggler + the 2-worker test sweep (the clean kills; the
+   persistence means nothing was lost).
+- No P vs NP claim. Circle unchanged.
