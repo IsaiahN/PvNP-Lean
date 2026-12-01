@@ -11821,3 +11821,21 @@ RAM / 4 logical cores - the CPU is the binding constraint.
    GPU first-order LP methods are approximate and do not qualify; the HiGHS solves stay on
    CPU. The GPU would only ever accelerate the mass bit-ops, and there is no GPU to use.
 - No P vs NP claim. Circle unchanged.
+
+RUN 217 - MOVE 4 PROTOTYPE: THE EF-PROOF-OBJECT CHECKER EXISTS (the subagent built it, the
+main session verified): ef_checker.py - single file, pure stdlib, exit 0, the self-tests
+24/24. THE CERTIFICATE-QUESTION MECHANIZED: check_proof(obj) -> (ok, reason) - the minimal
+serializable EF-derivation format (the sequents over the named atoms; the tautology-axioms
+instance-checked by the truth-table with the fail-closed 16-atom cap; the strict conservative
+extension-discipline: the freshness, the single-definition, no self-reference; MP the bare-
+theorem form + CUT; every line recomputed and demanded exactly). THE DEMOS: (a) a valid
+derivation (the extension-atom x := (a & b), the taut + the MP + the weak + the cut) -
+ACCEPTED; (b1) a wrong extension-equation - REJECTED with the precise-line-reason; (b2) a
+cut on a non-sequent - REJECTED. THE HONEST SCOPE: the instrument certifies the proof-
+OBJECT's well-formedness only - no S1_2 translation, no proof-size accounting (the actual
+open premise, EF not-p-bounded, is a SIZE statement - the checker does not touch it), and
+per reverser_flag_notice.md the output is a filter, never a verdict. THE QUEUE-UPDATE: the
+S1_2-provability premise now has its certificate-INSTRUMENT; the premise's DISCHARGE (the
+real size-question) stays frontier-priced. Verified by the main session: the exit-0, the
+demos' outputs read directly.
+- No P vs NP claim. Circle unchanged.
