@@ -12018,3 +12018,21 @@ RUN 228 - THE INDUCTION'S FIRST ATOM, KERNEL-CHECKED (the parallel-work track, r
  now standing. What remains for the induction: the rule itself (the guess-session), its
  separation-proof (the rule-specific half), and the assembly.
 - No P vs NP claim. Circle unchanged.
+
+RUN 229 - THE RULE-GUESS SESSION'S OPENING MOVE (the n=12 shape-catalog extracted from the
+persisted A-sets, ZERO solver cost - the campaigns' persistence paying its first analytic
+dividend): the entry-order's arc CONFIRMED AT THE THIRD WINDOW:
+   atoms (V/F/N(F)) -> the negation-towers (through depth 4 by s=9) -> the negated-AND
+   family N(A(..)) (s=10-13) -> the bare-AND family (s=15-20, A(V,V) entering at 15, the
+   A(N(F),..) composites after) -> the negated-OR composites N(O(..)) (s=14, 20) -> with
+   the bare-OR family not yet entered by s=20. THE SAME ORDER the n=10 catalog showed
+   (atoms -> towers -> N(A)s -> A s -> O s -> N(O)s) and the n=8 catalog before it -
+   THREE windows, ONE arc, window-independent. THE BOUNDARY-SHIFT DATA (the rule's
+   material): the family-entry points STRETCH with n - the n=10 arc completes by s=12
+   (the 13-window), the n=12 arc is still incomplete at s=20 (the 21+-window) - the
+   stretch-factor ~1.6x, the rule's first quantitative problem: the entry-points as a
+   function of n. THE ISLAND-CONNECTION: the s=13 rung (the island's integral interior)
+   added ZERO new shapes - the staggering and the shape-entry are COUPLED (the rungs
+   that stall pay half and add no new family; the rungs that add families run clean) -
+   the rule-guess session's next observation to explain.
+- No P vs NP claim. Circle unchanged.
