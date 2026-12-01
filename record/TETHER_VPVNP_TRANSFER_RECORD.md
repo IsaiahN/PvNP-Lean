@@ -11644,3 +11644,71 @@ certificate-data, the file-scoped heartbeat-budgets) - in flight; the full assem
 (the union-bound + the bridging + load12_le_2 + coveredW12_eq_25 + no_correct_12_dnf) is
 written and compiles - waiting on the chunks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 210 - THE S=12 WITNESS RECEIPT: GROUND-CERTIFIED. The first fractional-regime receipt in
+the artifact. THE FULL PROVENANCE:
+ - THE STATEMENT (no_correct_12_dnf, ScratchS.lean): there is no 12-term DNF of length-10
+   terms correct on A12w - the 51-point weighted certificate (18 weighted ON points + 33 OFF
+   points) of the s=12 WITNESS at n=10. Equivalently: any 12-term DNF correct on A12w would
+   carry covered weight at most 12 x 2 = 24 < 25 = the total scaled weight - False.
+ - THE CHAIN (every link kernel-checked): (1) THE SCAN: the corrected allW12 (the 2^fuel
+   offsets) over the REAL certificate-data - the 32 chunks (wchunk12_0..31) each rfl-certified
+   over 2,048 real pattern-checks: every pattern j in [0, 65536) either errs on an OFF point
+   or carries load <= 2 (wcheck12_of_lt via allW12_cover + wchunk12_key). (2) THE BRIDGING:
+   patOf_10_bounded (every length-10 term has a pattern-index < 3^10 = 59049 < 65536) ->
+   load12_le_2 (an OFF-free term carries load <= 2). (3) THE ACCOUNTING: the foldl-kit
+   (foldl_add_acc / foldl_acc_mono / foldl_le_of_pointwise / foldl_sum_add) -> covered_split
+   -> covered_le_sum (THE UNION-BOUND). (4) THE MASS: coveredW12_eq_25 (a correct DNF covers
+   all 25 scaled weight; dnfVal IS the any-sat, so the correctness on the ON-points is the
+   all-covered-condition) + map_load12_le + the assembly 25 <= 24 -> False.
+ - THE DATA: record/data/rung12_certificate.{json,txt} - the LP dual certificate at s=12, the
+   dyadic weights (0, 1/2, 1) scaled by 2; nu* = 12.5 (the first Stratum-II datum).
+ - THE AXIOMS: coveredW12_eq_25: [propext, Quot.sound]; no_correct_12_dnf and load12_le_2:
+   [propext, Classical.choice, Quot.sound] - the Classical.choice is pulled cosmetically by
+   the simp-normalisation (simpa/absurd-args); every proposition in the chain is
+   Bool/Nat-decidable, so the choice-axiom does no real work and is eliminable with a
+   tactic-hygiene pass (queued as cleanup). HONEST FOOTPRINT AS STATED.
+ - THE DEFECT-LEDGER (this receipt's path to honesty): run-195 certified the scan-machinery
+   over placeholder-data (the char-truthiness bug); run-207 fixed the scan-offset; run-208
+   restored the real certificate-points; run-210 = the receipt over the REAL data, certified.
+ - THE STRATA-MODEL: Stratum II now has its first CERTIFIED rung (the certificate-kind:
+   the weighted/fractional form, nu* = 12.5). The pre-registered guesses (1) and (2) get
+   their n=12 test as the campaign continues; guess (3) (the core/boundary decomposition)
+   is now FORMALIZABLE against a certified Stratum-II receipt.
+ - THE README: the s=12 row CLOSED; THIRTEEN receipts kernel-certified.
+- No P vs NP claim. Circle unchanged. THE TERMINATION-CONDITION IS NOT MET (this receipt is
+  a rung on the antichecker-ladder, not a P=NP/P!=NP Boolean).
+
+RUN 210 - THE S=12 WITNESS RECEIPT: GROUND-CERTIFIED. The first fractional-regime receipt in
+the artifact. THE FULL PROVENANCE:
+ - THE STATEMENT (no_correct_12_dnf, ScratchS.lean): there is no 12-term DNF of length-10
+   terms correct on A12w - the 51-point weighted certificate (18 weighted ON points + 33 OFF
+   points) of the s=12 WITNESS at n=10. Equivalently: any 12-term DNF correct on A12w would
+   carry covered weight at most 12 x 2 = 24 < 25 = the total scaled weight - False.
+ - THE CHAIN (every link kernel-checked): (1) THE SCAN: the corrected allW12 (the 2^fuel
+   offsets) over the REAL certificate-data - the 32 chunks (wchunk12_0..31) each rfl-certified
+   over 2,048 real pattern-checks: every pattern j in [0, 65536) either errs on an OFF point
+   or carries load <= 2 (wcheck12_of_lt via allW12_cover + wchunk12_key). (2) THE BRIDGING:
+   patOf_10_bounded (every length-10 term has a pattern-index < 3^10 = 59049 < 65536) ->
+   load12_le_2 (an OFF-free term carries load <= 2). (3) THE ACCOUNTING: the foldl-kit
+   (foldl_add_acc / foldl_acc_mono / foldl_le_of_pointwise / foldl_sum_add) -> covered_split
+   -> covered_le_sum (THE UNION-BOUND). (4) THE MASS: coveredW12_eq_25 (a correct DNF covers
+   all 25 scaled weight; dnfVal IS the any-sat, so the correctness on the ON-points is the
+   all-covered-condition) + map_load12_le + the assembly 25 <= 24 -> False.
+ - THE DATA: record/data/rung12_certificate.{json,txt} - the LP dual certificate at s=12, the
+   dyadic weights (0, 1/2, 1) scaled by 2; nu* = 12.5 (the first Stratum-II datum).
+ - THE AXIOMS: coveredW12_eq_25: [propext, Quot.sound]; no_correct_12_dnf and load12_le_2:
+   [propext, Classical.choice, Quot.sound] - the Classical.choice is pulled cosmetically by
+   the simp-normalisation (simpa/absurd-args); every proposition in the chain is
+   Bool/Nat-decidable, so the choice-axiom does no real work and is eliminable with a
+   tactic-hygiene pass (queued as cleanup). HONEST FOOTPRINT AS STATED.
+ - THE DEFECT-LEDGER (this receipt's path to honesty): run-195 certified the scan-machinery
+   over placeholder-data (the char-truthiness bug); run-207 fixed the scan-offset; run-208
+   restored the real certificate-points; run-210 = the receipt over the REAL data, certified.
+ - THE STRATA-MODEL: Stratum II now has its first CERTIFIED rung (the certificate-kind:
+   the weighted/fractional form, nu* = 12.5). The pre-registered guesses (1) and (2) get
+   their n=12 test as the campaign continues; guess (3) (the core/boundary decomposition)
+   is now FORMALIZABLE against a certified Stratum-II receipt.
+ - THE README: the s=12 row CLOSED; THIRTEEN receipts kernel-certified.
+- No P vs NP claim. Circle unchanged. THE TERMINATION-CONDITION IS NOT MET (this receipt is
+  a rung on the antichecker-ladder, not a P=NP/P!=NP Boolean).

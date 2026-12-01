@@ -33,7 +33,7 @@ print('docs synced')
 
 # ---------- touch the README stamp ----------
 # The note below is the glanceable status-line's tail: keep it current per run.
-STAMP_NOTE = 'run 197: the weighted scan kernel-certified; the s=12 assembly in the Lean endgame'
+STAMP_NOTE = 'THIRTEEN Lean receipts kernel-certified; rungs 1-5 + the n=8 ceiling CLOSED; the n=10 ladder CLOSED at the Python ground (WITNESS to s=12, COLLAPSE at 13); the s=12 WITNESS receipt (the fractional regime, no 12-term DNF correct on A12w) CLOSED: the scan + the full mass-assembly certified'
 readme = REPO / 'README.md'
 s = readme.read_text(encoding='utf-8')
 import datetime

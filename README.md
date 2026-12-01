@@ -6,7 +6,7 @@
 > Open items are priced, not held. This file is the glanceable status board; the full derivation
 > history lives in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 
-Last updated: 01 Dec 2026 (run 197: the weighted scan kernel-certified; the s=12 assembly in the Lean endgame)
+Last updated: 01 Dec 2026 (THIRTEEN Lean receipts kernel-certified; rungs 1-5 + the n=8 ceiling CLOSED; the n=10 ladder CLOSED at the Python ground (WITNESS to s=12, COLLAPSE at 13); the s=12 WITNESS receipt (the fractional regime, no 12-term DNF correct on A12w) CLOSED: the scan + the full mass-assembly certified)
 
 | Question | Status | Created | Last modified | Proof |
 |---|---|---|---|---|
@@ -23,6 +23,7 @@ Last updated: 01 Dec 2026 (run 197: the weighted scan kernel-certified; the s=12
 | Rung 5 (the n=8 WITNESS ceiling): certificate subset vs 5-term DNFs | **CLOSED (proven)** | 1 Dec 2026 | 1 Dec 2026 | [Rung5.lean](lean/LeanReceipts/Rung5.lean) |
 | Rung 6 / the n=8 ceiling: SAT_8 has a 6-term DNF (COLLAPSE) | **CLOSED (proven)** | 1 Dec 2026 | 1 Dec 2026 | [Rung6.lean](lean/LeanReceipts/Rung6.lean) |
 | The minimum DNF size for SAT_8 is exactly 6 (both sides certified) | **CLOSED (proven)** | 1 Dec 2026 | 1 Dec 2026 | [Rung6.lean](lean/LeanReceipts/Rung6.lean) + [Rung5.lean](lean/LeanReceipts/Rung5.lean) |
+| The s = 12 WITNESS (the fractional regime, n = 10): no 12-term DNF of length-10 terms is correct on the 51-point weighted certificate A12w (18 weighted ON points, total scaled weight 25; every pattern either errs on an OFF point or carries load <= 2; 25 > 12 * 2 = 24) | **CLOSED (proven)** | 2 Dec 2026 | 2 Dec 2026 | [ScratchS.lean](lean/LeanReceipts/ScratchS.lean) + [Rung12w.lean](lean/LeanReceipts/Rung12w.lean) |
 | The general-s step (a uniform antichecker generator) | **OPEN, frontier-priced** | open problems | | |
 | EF not p-bounded; S1_2-provable anticheckers; E-hardness; OWFs | **OPEN, frontier-priced** | open problems | | |
 | P = NP or P != NP | **OPEN** | n/a | n/a | n/a |
