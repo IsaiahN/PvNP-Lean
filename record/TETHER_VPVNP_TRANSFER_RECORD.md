@@ -12086,3 +12086,13 @@ rung-verdict is self-contained per-s (the greedy re-derives from empty) and MONO
  s=44 as needed) for the bracket; the n=14 launch fires on range-completion regardless
  (the run-231 policy unchanged); the gap-fill is data-priority-gated.
 - No P vs NP claim. Circle unchanged.
+
+RUN 233 - THE TRACK EXTENDS INTO THE RE-RANGE; THE GROWTH-RATE SIGNAL APPEARS: s=21 landed
+WITNESS at nu* = 22.0, EXACTLY the s+1 track value - the TWELFTH consecutive on-track rung.
+THE NEW SIGNAL: the A-set's growth rate is RISING - ~6 points/rung at s=17-18, then +18
+(s=19->20) and +12 (s=20->21). An accelerating A-growth approaching the ceiling is the
+plausible mechanism signature (the greedy extracts harder points faster as the cover's
+power saturates) - now watchable per-rung as the ceiling nears. THE LADDER STATE: s=9..21
+all WITNESS, A 67..166, nu* 10..22 - tau(12) >= 22. THE GUESS-2 TEST: the sqrt(2)-curve
+predicts ~24; the collapse inside s=22..28 confirms it, past 28 falsifies it.
+- No P vs NP claim. Circle unchanged.
