@@ -13114,3 +13114,29 @@ hunts). THE NEXT PREDICTION (pre-registered, a FILTER): at n=16 the AND-class
 shift should be +9 again (or the law breaks visibly); the OR-class split
 +13/+14 should persist; any new wrapper deeper than N^6 should enter at E=k.
 - No P vs NP claim. Circle unchanged.
+
+RUN 290 - THE G-CELL SKELETON LANDED (the beat's light-side execution, class-level):
+WATSON applied (Fig 3 dependency-order + Fig 9 :60 FILTERS): the beat's light slot
+went to the Song's circuit-column instantiation over the Lupanov session - the
+G-cell sits upstream of the paper-sketch -> conversion-farm stream, and the run-278
+convergence (chain + song + granularity-law = one work-list) already decided it.
+LANDED: record/data/song_circuit_forms.md - the run-278 blocks 3+4 in one document:
+- BLOCK 3: R^circ_s instantiated - TQ-1 resolved INTO A CANDIDATE (a FILTER, not a
+  result): the dual WEIGHT-OBJECT over a finite test-set W_n (weights, not loci),
+  with R1 defeat / R2 poly-checkability / R3 the pairwise incompatibility (the
+  toy's off-separated mirror) / R4 the one-increment extendability. The testable
+  candidates live on the RESTRICTED sub-instruments (monotone = Razborov's proven
+  dual precedent; AC0 = the switching-lemma shape); the general instrument named
+  the terminal venue and left EMPTY by design (the natural-proofs boundary,
+  structural not rhetorical). Three pre-registered predictions P1-P3.
+- BLOCK 4: L1-L5 circuit-forms, keyed to the body's blocks (L2(ii)=B1's mirror,
+  L2(iii)=B2's mirror, L1's correctness-half=B3-analog, L3=T1's gate-currency
+  re-run, L4=the technique-plateau + the NO-NEW-LOWER-BOUNDS AC0 calibration
+  test, L5=the meta-lemma). THE RUN-289 FOLD: the top-structure refinement (AND
+  +9 / AND-NEG1 +11 / OR polarity-split) is the L1 stratification blueprint.
+- THE FALSIFIER TABLE: per-candidate, pre-registered; the G-cell stays honestly
+  named (testable now, not closed); the C-cells stay [UNTESTED]; the n<=5
+  catalog wall carried.
+THE HEAVY-SIDE (the chain): the R12A rebuild in its deep phase, lean ~32.5 GB
+at the last census, matched to the active shell - the single heavy, on-track.
+- No P vs NP claim. Circle unchanged.
