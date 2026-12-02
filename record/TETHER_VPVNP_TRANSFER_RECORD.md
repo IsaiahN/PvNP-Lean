@@ -12818,3 +12818,27 @@ stamp before the push): the DNF-to-circuits crossing's candidate method:
    brute-force minimum. THE FALSIFIABLE TEST - the Substrate-Invariance conjecture's
    layer-3 method's kernel-checked testbed extended to the third substrate.
 - No P vs NP claim. Circle unchanged.
+
+RUN 275 - THE STEP-6 ATTACK-MAP CORRECTION (the user's challenge, the honest re-frame):
+the run-274's framing CONFLATED two targets: (1) proving the KRW composition-conjecture
+(the depth-arithmetic's general theorem, decades open - NOT our immediate target) and
+(2) STEP 6's METHOD-DEVELOPMENT (lifting the certificate-argument across the DNF-to-
+circuit gap - OUR target). THE CORRECTED ATTACK-MAP: the composition-library IS the
+attack's first concrete vehicle - (i) THE CIRCUIT-SIDE'S STRUCTURE-CATALOG: the
+library's signatures and tallies are the circuit-substrate's shape-data - the
+equivalent of the toy's shape-catalogs on the third substrate (the Substrate-Invariance
+frame's missing circuit-column's data-generator); (ii) THE CERTIFICATE'S DUAL-OBJECT
+(TQ-1's candidate): the library's reduced-signatures are the dual-object's construction
+machinery's raw material; (iii) THE COMPOSITION-ARITHMETIC'S VALIDATION: the toy-scale
+ground (the n<=5 circuit substrate) where the library's decompositions are checked
+against the brute-force minimum - the falsifiable validation; (iv) THE BRIDGE: what
+(i)-(iii) feed. THE KRW'S CORRECTED ROLE: the OPTIONAL theory-ladder on top - if the
+composition-depth-arithmetic is ever proven, the library's tallies inherit a
+complexity-theoretic reading for free; UNTIL THEN the library stands on its own
+empirical legs: toy-validated, tally-driven, short-circuit-pruned. THE HONEST
+RE-STATEMENT: the proposal does not break the KRW wall; it DOES open the step-6
+attack's first concrete front - the circuit-side window the Substrate-Invariance
+frame's song-column has been missing. THE STATUS-CHANGE: step 6 moves from "untouched"
+to "the first attack-vehicle designed, the validation route specified, the toy-ground
+identified".
+- No P vs NP claim. Circle unchanged.
