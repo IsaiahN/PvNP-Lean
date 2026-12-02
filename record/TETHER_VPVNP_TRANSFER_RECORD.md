@@ -13012,3 +13012,14 @@ GRANULARITY AUDIT: no instance-level overreach detected - the chain's items are
 class-level (the rebuild, the window's completion, the probe's class-window). THE
 STAMP: the chain grinding, the queue's order held, the next beat monitors.
 - No P vs NP claim. Circle unchanged.
+
+RUN 283 - THE CHAIN'S R12A-REBUILD PHASE GRINDING: the lean's at 2.9 GB - the
+Mathlib-environment's first R12A build recompiling under the new dependency tree (the
+first Mathlib-environment build's heavier load - the expected first-build cost; the
+subsequent builds cache). The chain's order holds: the R12A rebuild -> the CheckS12's
+acceptance test -> the tree-build -> the n=14's s=31/32 rungs -> the n=16 probe. THE
+TANDEM-PASS: the chain's sequential form IS the memory-budget's compliance; the
+CPU-light main-session work (the rule-confirm session) runs alongside. THE
+GRANULARITY AUDIT: clean - the chain's items are class-level. THE STAMP: the chain
+grinding, the next beat monitors.
+- No P vs NP claim. Circle unchanged.
