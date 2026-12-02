@@ -13032,3 +13032,15 @@ chain grinding, the next beat monitors. THE RULE-CONFIRM SESSION (the CPU-light
 main-session work, runs alongside): queued for the next beat's opening - the
 four-window test's data is complete.
 - No P vs NP claim. Circle unchanged.
+
+RUN 285 - THE CHAIN'S R12A-REBUILD PHASE CONTINUES DEEP: the lean's at 47.5 GB (the
+growth from 4.2 GB - the Mathlib-environment's recompile at its deepest phase, the
+expected first-build pattern's peak). The zombie-scan's NOTE: the lean's 47.5 GB is
+an ACTIVE LEGITIMATE BUILD (the parent shell matches, the chain's phase-1) - the
+7 GB threshold's size-only flag DOES NOT fire; the active-shell-matching check is
+the deciding factor (the run-270's refinement). THE CHAIN'S ORDER HOLDS. THE
+TANDEM-PASS: clean. THE GRANULARITY AUDIT: clean - class-level. THE STAMP: the
+chain grinding at its peak, the next beat monitors. THE RULE-CONFIRM SESSION (the
+CPU-light main-session work): queued for the next beat's opening - the four-window
+test's data is complete.
+- No P vs NP claim. Circle unchanged.
