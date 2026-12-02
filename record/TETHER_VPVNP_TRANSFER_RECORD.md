@@ -13554,3 +13554,28 @@ n=14 are a NEW lag-spectrum datum beyond the record's halves-and-thirds note
 WEIGHTS' denominator classes are a separate census - the quarters here are
 the first observed). THE RELAUNCH (sh_237ddb3cd001hygUM5maQEuvHg).
 - No P vs NP claim. Circle unchanged.
+
+RUN 313 - THE PRE-REGISTERED TEST CONFIRMED AT ALL SEVEN RUNGS (the JSON banked):
+record/data/region_width_n14_v2_filters.json BANKED (251.9 s, 4,000
+mutants/rung, all 31 rungs s=1..30, the quarter-weight machinery live). THE
+VERDICT: THE RUN-309 S4 READING'S PRE-REGISTERED PREDICTION CONFIRMED - the
+width collapses at n=14's hit-rungs EXACTLY as predicted: s=14 (0.0060), 16
+(0.0013), 18 (0.0000), 19 (0.0003), 24 (0.0000), 28 (0.0000), 30 (0.0000) -
+all seven of the predicted rungs {14-19, 24, 28, 30} with the three
+wide rungs inside the zone being the INTEGRAL rungs (15: 0.8103, 17: 0.7730)
+- the degraded/integral ALTERNATION visible in the width profile, matching
+the track law's staggered-pair structure (S4b's alternation clause). THE
+TWO-WINDOW REGULARITY: n=12 (the collapses at 10, 12, 24 = the island's
+fractionals + the second bite) and n=14 (the collapses at the seven hit-rungs)
+- the same law: the certificate-region vanishes at the degraded rungs and is
+wide at the integral ones. THE MECHANISM HOLDING AT BOTH WINDOWS: pass_C4
+~1.0 while pass_C5 collapses at the hits - the flat s+1 threshold bites
+exactly where the weight-1 core thins (the fractional mass). THE HONESTY
+LEDGER (the reading's new status): the S4-reading is now a TESTED PREDICTION
+(two windows, Monte-Carlo, the printable C5 sub-case) - still a FILTER per
+the discipline (not a proof; the exact-LP upper side and the full invariant
+stay open), but the pre-registered next-window test PASSED - the first
+predict-then-confirm cycle in the region-width program. THE COSMETIC: the
+printed summary header says n=12 (a hardcoded title line) - the JSON's n
+field is 14 (correct); noted for the next instrument pass.
+- No P vs NP claim. Circle unchanged.
