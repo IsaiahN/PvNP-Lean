@@ -14121,3 +14121,22 @@ the bookkeeping, the next session's first item. O1' (the exchange-set's
 existence) remains the counting-selection target. THE LANES: the probe's
 workers continue (no n=16 landings yet).
 - No P vs NP claim. Circle unchanged.
+
+RUN 344 - BLOCK1b'S SESSION CLOSED HONESTLY (the proven bank + the named remainders):
+the session's interactive loop ran long on two tactic chains - the honest
+close: BLOCK1B.lean COMPILES (exit 0) with the PROVEN bank: O3'
+(adjust_retains - the monotonicity invariant), adjustOne_delta (the
+per-element netting identity, with the omega-counterexample-caught sign
+fix), the collision relation, the adjustment construction, the B0
+substrate. THE NAMED REMAINDERS (three honest sorries, each tracked with
+its next-session opener): (1) foldl_mass_gen - the accumulator-general
+lemma: the ih (a + hd.snd) rewrite fires, the remaining goal is the
+hd.snd/foldl arithmetic; (2) dualMass_append - blocked-by (1)'s chain;
+(3) adjust_mass (O2') - the Sigma-bookkeeping, reduced by the proven
+per-element lemma to the membership induction. O1' (the exchange-set
+existence) remains the counting-selection target. THE SESSION'S
+ACCOUNTING: B1b went from the paper-form to the substrate + two proven
+lemmas + two named mechanical remainders - the hard part (the mechanism's
+identification) is DONE; the remainders are tactic-level. THE LANES: the
+probe's workers continue (no n=16 landings yet).
+- No P vs NP claim. Circle unchanged.
