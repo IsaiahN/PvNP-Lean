@@ -12741,3 +12741,52 @@ connective-count, the atom-count). THE TWO LAW-CANDIDATES THE TABLE EXPOSES:
  shapes entered late or not-yet at n=14's s<=22 range; the n=14's depth-wrapped shapes
  are the distinct-entry shapes) - the reconciliation needs the n=14's deeper rungs.
 - No P vs NP claim. Circle unchanged.
+
+RUN 272 - THE SONG'S SUBSTRATE-FREE STATEMENT DELIVERED AND INTEGRATED (the subagent's
+deliverable, the restart-casualty's replacement, verified): record/data/song_statement.md
+- the Track Invariant's generalization in the ABSTRACT vocabulary (no DNF, no points, no
+cubes - the placeholders: the resistance objects, the cover-structures, the budget
+parameter). THE FIVE CLAUSES with the formal-ish statements, the empirical anchors, the
+three-instrument instantiation rows, and the transcription-lemma forms (L1-L5, each
+keyed to the body-draft's block-forecast): S1 the entry-budgets E(n,f) = tau(n) -
+offset(f) (the two-track rule, the window-independent order, the offsets governed by
+the recursive-definition-depth law); S2 the nu* <= s+1 with the degraded rungs at
+s+1 - m/q (the halves at n=12, the thirds at n=14's second bite - the lag-spectrum's
+quantization in the observed form); S3 the bounded-yield (the T1 verdict folded in:
+the interior t = 0.59/-0.48, the level 8.5 -> 10.31); S4 the island's start near-linear
+in n (s0(12)=10, s0(14)=14); S5 the structure-predicates substrate-invariant, the sizes
+the instrument's own (the T1's flat-shape/stepping-level split as the first measured
+instance). THE INSTANTIATION TABLE: 11 of 15 cells carry record data or candidate
+forms; THE GAPS NAMED: the S1-circuit is the SOLE G-cell (the survey's falsifier-warning
+carried); the S1-DNF/S4-DNF are R-through-encoding (the lockstep coupling); every
+circuit C-cell cites its TQ number and its toy-scale test. THE HONESTY LEDGER: the
+1/2^k restriction flagged as unsupported (only 1/2 and 2/3 observed); the two-point
+island-scaling priced; the ramp-contamination catch noted; the natural-proofs boundary
+stated as the standing constraint on the hunt.
+- No P vs NP claim. Circle unchanged.
+
+RUN 273 - THE WEB CURATION PASS 3 INTEGRATED (the subagent's deliverable, verified: the
+JSON validated, the counts cross-checked 10+12+101=123): THE TIER-COUNTS: tier-1 (the
+directly-evaluable) = 10, ALL THIS PROGRAM'S OWN kernel-certified/LP-campaign receipts
+(confirming pass 2's finding: only the toy's own proofs are literally about the toy's
+objects); tier-2 (the translation-needed, each a flagged HYPOTHESIS) = 12; tier-3
+(the structural/contextual/conditional) = 101. THE TOP-5 DEPLOYABLE FILTERS: (1) the
+per-term load <= 2 x 12 = 24 < 25 - the fractional-regime's arithmetic; (2) the
+weak-duality mass >= s+1 with the regime-window - "this IS C3, theorem-typed";
+(3) the alpha-co-coverability invariant's literal form; (4) the canonical-antichecker's
+1-term case analysis as a Lean type on the generator's output; (5) the min-DNF
+ladder-anchors (SAT7=3, SAT8=6, SAT10=13, both sides). THE PROJECTED REGION-WIDTH
+(falsifiable): the interior 0.62-0.755 -> 0.45-0.60; the boundaries 0.354/0.364 ->
+0.25-0.32 (the C2-capped); the mean 0.670 -> ~0.52 +- 0.06, the visible-conditioned
+0.572 -> ~0.41 - the honest ceiling: the INVISIBLE-SWAP FLOOR at 0.226 bounds every
+object-level web. THE GAP-LIST (8 items) - THE CONVERGENCE FINDING: the web's gaps are
+the BODY-DRAFT'S BLOCKS AND THE FRAMES' ITEMS: G1 the invisible-swap killer (the
+dual-object constraint - TQ-2's unproven candidate), G2 the exact-nu*-upper certificate
+(= the trackinv draft's block B1), G3 the explicit finite-n cover bound (the run-269
+Lupanov-selection argument, unformalized), G4 no satellite constrains the depth-wrapping
+law, G5 no degeneracy-rank theorem predicts the island's recurring stalls, G6 no
+split-range satellite caps the boundaries, G7 coding's rate/distance bound absent,
+G8 the explicit-function side empty beyond our own receipts. THE CONVERGENCE READS:
+the web's missing satellites are precisely the program's next formalization targets -
+the constraint-web and the proof-body are the same work-list.
+- No P vs NP claim. Circle unchanged.
