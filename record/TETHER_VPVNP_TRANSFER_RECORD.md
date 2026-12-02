@@ -13676,3 +13676,23 @@ next light slots. THE HEAVY LANE: the n=16 probe continues (one worker deep in
 a long rung at the last census); the def-upgrade + R12A bundle stays
 sequenced.
 - No P vs NP claim. Circle unchanged.
+
+RUN 319 - THE GROUP-A CHECK'S HONEST OUTCOME (F-T2-07 DOWNGRADED, F-T2-08 CONSISTENT):
+THE PROXY-DESIGN PASS over the satellites' full entries: the Tseitin
+anti-correlation (proof-hard <=> circuit-easy) needs FAMILY-DIVERSE data -
+families where the two sides diverge - and the toy's families are all
+SAT_n-encodings, with the run-241 lockstep showing the toy's two sides DID NOT
+diverge at n=12: the toy verifies the COUPLING, not the anti-correlation.
+F-T2-07 DOWNGRADED to Group D (the family-diverse generator = the named
+instrument, a Tseitin-style toy-family build). F-T2-08 (the BSW
+one-directional predictor): the toy-side is satisfied STRUCTURALLY (the
+certificates are constructive, the DNF-side tracks); the falsifier (a DNF-hard
+family with only constructive certificates) has no toy instance yet - the
+discriminating instance awaits the same generator. THE AUDIT's BOTTOM LINE
+updated: ONE filter data-checkable NOW (F-T2-09's measure-chain harness - the
+next light item); the rest as classified. THE HONESTY NOTE: this is a
+negative-space result that SHARPENS the tier-2 layer rather than inflating it
+- the audit's Group-A verdict was reduced by the proxy design, the opposite of
+overclaiming. THE HEAVY LANE: the n=16 probe continues (no rungs landed yet -
+the early rungs are long).
+- No P vs NP claim. Circle unchanged.
