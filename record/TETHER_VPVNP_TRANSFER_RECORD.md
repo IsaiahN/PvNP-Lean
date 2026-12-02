@@ -12975,3 +12975,25 @@ RUN 280 - THE FULL-AUTONOMY BEAT EXECUTED: the granularity-law's audit + the lau
  the Track-2 laws); (6) the Lupanov-selection session; (7) the composition-library's
  extensions; (8) the web's tier-1 filter deployment; (9) the paper-sketch sessions.
 - No P vs NP claim. Circle unchanged.
+
+RUN 281 - THE FULL-AUTONOMY BEAT EXECUTED: the granularity-audit + the heavy launch.
+ (1) THE GRANULARITY AUDIT: the n=16 probe's FULL-ladder-range was instance-level
+     overreach - PROMOTED to the ISLAND-REGION probe (the s=16..24 class-window, the
+     depth-law's actual test-content). The composition-library's extensions are
+     CLASS-level (the library's growth toward the n=5 completion) - PROMOTED to the
+     next Layer-3 front. The rule-confirm's session is CLASS-level (the four-window
+     comparison) - PROMOTED to the main-session's next work.
+ (2) THE LAUNCH: THE N=16 ISLAND-REGION PROBE EXECUTED (the heavy launch, the
+     memory-budget's check passed: the ~10 GB of tracked processes against the 60 GB
+     box - the 43M-pattern mask builds fit the free tier). The probe: s=16..24, the
+     depth-law's INDEPENDENT TEST (the predicted wrapper-depth ~3, the island
+     ~s=16-24), the background shell running.
+ (3) THE ZOMBIE SCAN: the lean's at 3.3/4.9 GB are the active builds (the tree-proof
+     and the Mathlib chain) - the under-threshold, the parent-shells matching. The
+     n=14's s=31/32 relaunch running (the python's 460/424 MB workers).
+ THE QUEUE'S REARRANGED ORDER: (1) the n=14's s=31/32 (running); (2) the n=16 probe
+ (running); (3) the Mathlib chain (running); (4) the tree-proof (running); (5) the
+ rule-confirm session (the main-session's next); (6) the Lupanov-selection; (7) the
+ composition-library's extensions; (8) the tier-1 filter deployment; (9) the
+ paper-sketch sessions.
+- No P vs NP claim. Circle unchanged.
