@@ -13782,3 +13782,22 @@ the def-upgrade's own edit introduced a build-order bug that two build
 attempts caught - the output-reading discipline working (the error line named
 the identifier and the order).
 - No P vs NP claim. Circle unchanged.
+
+RUN 325 - THE ACCEPTANCE TEST IS GREEN (the def-upgraded core verified):
+THE BUNDLE COMPLETED: Rung12Assembly built in 2.8 SECONDS (23 jobs - the whole
+cascade: the upgraded Statement -> the C-files -> the composition at 806ms ->
+R12A) and CheckS12 RAN: THE AXIOM-FOOTPRINT PRINTOUT MATCHES THE DOCUMENTED
+ACCEPTANCE EXACTLY - no_correct_12_dnf (the s=12 WITNESS headliner) and
+load12_le_2 carry [propext, Classical.choice, Quot.sound] (the documented
+Classical.choice sites); allW12_cover, wcheck12_of_lt, foldl_le_of_pointwise,
+covered_split, coveredW12_eq_25 carry [propext, Quot.sound]. BUNDLE-EXIT: 0.
+THE MEANING: the 13-receipt core now carries the FULL 65,536-slot scan
+statement (the def-upgrade's math item, pending since run 267, EXECUTED),
+kernel-certified, with the acceptance footprint intact. THE FIX-ERA PAYOFF:
+the cascade that once cost hours of 47 GB climbs took UNDER A MINUTE total.
+THE N=16 PROBE RELAUNCHED (sh_238638c6d001eEeD8b9r0PPx0C):
+python rung_npar.py 1 25 5 16 - the s=1..24 full sweep, 5 workers, NPAR
+reaching every child (the run-322 fix) - the five pre-registered predictions
+(P-1..P-5) stand ready. THE QUEUE: the F-T2-09 harness (running), the Pages
+check (slow), then B1's paper-form (the Phase-II opener).
+- No P vs NP claim. Circle unchanged.
