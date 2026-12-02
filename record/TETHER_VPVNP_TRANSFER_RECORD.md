@@ -13058,3 +13058,26 @@ THE TANDEM-PASS: the in-progress list empty - the tandem-question moot until the
 chain's relaunch. THE GRANULARITY AUDIT: clean - the chain's items are class-level.
 THE STAMP: the chain dead, the needs-relaunch flagged, the commands on the record.
 - No P vs NP claim. Circle unchanged.
+
+RUN 287 - THE DIAGNOSIS CORRECTION + THE CHAIN RELAUNCHED:
+THE IMPORT-CENSUS (the check that changed the picture): NO LeanReceipts module
+imports Mathlib - Statement.lean imports nothing, Rung12w -> Statement,
+Rung12Assembly -> Rung12w, CheckS12 -> Rung12Assembly. The lakefile's Mathlib
+require (rev v4.36.0, the lockstep pin) is DEAD WEIGHT for the current build:
+lake compiles only our four modules, zero Mathlib. CORRECTION of the run-286-era
+leak theory: the 47.5 GB lean was NOT a Mathlib recompile - it was our own
+receipt chain's kernel-eval (the Rung12w chunk-tree + the R12A assembly's
+load12_le_2/no_correct_12_dnf compute), inherently deep and memory-heavy. THE
+IMPORT-SPLIT IS UNNECESSARY for this build (it remains the right architecture
+when the Mathlib body-blocks actually exist - none do yet).
+THE ZOMBIE SCAN: clean (no python/lake/lean processes).
+THE CHAIN RELAUNCHED (background shell sh_2370f9f87001Ipf0e9lWefrVop, PID 17228):
+  lake +leanprover/lean4:v4.36.0 build LeanReceipts.Rung12Assembly
+  lake env lean LeanReceipts/CheckS12.lean
+  lake +leanprover/lean4:v4.36.0 build LeanReceipts.Rung12w
+  python rung_n14.py 31 33 2
+  python rung_npar.py 16 25 3 16
+ONE HEAVY AT A TIME in the single shell (the restart-storm's lesson, load-bearing).
+THE INVENTORY: {the chain: RUNNING x I x RUNNING x heavy x class-level}. The
+light tracks (the rule-confirm, the Lupanov-selection) stay CPU-light-side.
+- No P vs NP claim. Circle unchanged.
