@@ -13947,3 +13947,22 @@ LP-structure route per the run-332 correction). THE LANES: the n=16 probe's
 workers deep (no rung landings yet); the F-T2-09 harness grinding (63.6
 CPU-min - the DT recursion is slow but light).
 - No P vs NP claim. Circle unchanged.
+
+RUN 334 - B1a BANKED (the unit-extension's mechanical half, kernel-certified):
+LeanReceipts/LeanReceipts/Block1.lean COMPILED (exit 0, light build, ~6
+interactive iterations): B1a_extension PROVEN - the CONDITIONAL
+unit-extension: given the old dual's feasibility AND the slack condition
+(every non-erring cube covering p carries load <= cap - wp), the extended
+dual extendW wps p wp is feasible AND the mass gains exactly wp
+(loadW_extend proven as the sub-lemma: the load gains wp on the p-covering
+cubes, unchanged elsewhere; the mass half via B0's extendW_mass). THE
+DECOMPOSITION'S VALUE: the mechanical half is DONE; the open mechanism
+(B1b - the slack condition's guarantee from the selection structure) is
+ISOLATED as the named hypothesis - the LP-structure work's exact target,
+with the empirical side already banked (the run-332 delta census: +1.00 at
+every integral step, 0 misses). THE HONESTY: B1b is NOT proven - the slack
+guarantee is where the real content lives; the Lean file carries it as the
+hypothesis, not as a claim. THE LANES: the probe's workers deep (no n=16
+rungs yet); the harness at ~80 CPU-min (the DT recursion slow - the
+revision call if it exceeds ~2h more).
+- No P vs NP claim. Circle unchanged.
