@@ -12149,3 +12149,17 @@ the E-table's decisive test (the family-entry stretch), the fourth point on the 
 ceiling/track curves, and the island-question's answer (mid-ladder-general or
 window-specific). The n=12 hunt's s=26+ extension queues behind the n=14's completion.
 - No P vs NP claim. Circle unchanged.
+
+RUN 239 - THE FOURTH WINDOW OPENS CLEAN: the n=14 sweep's first ten rungs (s=3..12) landed
+ALL WITNESS, ALL INTEGRAL, ALL EXACTLY the s+1 track value - TEN more on-track rungs, the
+track-invariant's record now TWENTY-FIVE total. THE ISLAND-QUESTION'S FIRST ANSWER: the
+n=12 island (s=10-12) does NOT reproduce at n=14 through s=12 - the fractional zone is
+NOT a fixed early-window feature; if it scales with n (the n=12 island sat near the
+midpoint of a 21+ window), the n=14 island should arrive around s=12-16 - THE EXTENSION
+(s=13..22) IS THE ISLAND-HUNT, launched immediately. THE OTHER CURVES: the depth-curve
+gets its fourth point (n=14: >= 12, no fractional through 12 - the 3n-19 ghost predicts
+23, far ahead, unfalsifiable at this range); the A-growth at n=14 runs ~+8/rung (HIGHER
+than n=12's ~3.5 - the growth-rate scales with n, a candidate rule-ingredient). The
+E-table's n=14 row extraction next (the shape-families from the persisted A-sets - the
+solver-free extraction, as at n=12).
+- No P vs NP claim. Circle unchanged.
