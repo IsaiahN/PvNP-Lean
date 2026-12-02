@@ -12179,3 +12179,22 @@ must come from restrictions and function structure; the method transfers, the da
 changes character. The termination condition is unchanged: a ground-certified receipt
 through this lineage, in whichever branch the truth-table resolves.
 - No P vs NP claim. Circle unchanged.
+
+RUN 241 - THE SUBSTRATE-INVARIANCE CONJECTURE (the user's formulation, sharpened and
+stamped): the recursion pattern observed in the toy is NOT substrate-bound. THE MECHANISM:
+all three substrates (the formulas, the antichecker certificates, the circuits) represent
+the SAME recursively-defined object - the SAT_n classification under the toy's encoding -
+so the pattern belongs to the problem, not to any representation. "Different substrates,
+similar models or patterns" - the pattern is the problem's own recursive definition,
+reflected three ways. THE EVIDENCE HELD: the layer-1/layer-2 coupling is ALREADY OBSERVED
+in persisted data (the stall-rungs added zero new shape-families; the family-adding rungs
+ran clean - the formula-side and the antichecker-side recursions moved in lockstep at
+n=12), and the Track Invariant held unchanged across four window-sizes - a substrate-
+invariance datum in hand. THE PRECISE FORM (the honest distinction): the recursion
+STRUCTURE is conjectured substrate-invariant; the SIZE scaling is substrate-dependent
+(the circuits compress representations - the parity lesson) - "similar patterns" means
+the structure, not the gate counts. THE LAYER-3 TEST: when the circuit work opens, look
+for the same recursion signature (the family-ordering, the staggered growth, the track
+law's analog) inside restriction arguments and function composition. If the structure
+repeats across the third substrate, the program's method has its unified statement.
+- No P vs NP claim. Circle unchanged.
