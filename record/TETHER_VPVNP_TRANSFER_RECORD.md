@@ -13490,3 +13490,29 @@ the f-string variants (double-quoted keys) patched (patch_remeasure3.py);
 width_all4 count now 0 in the v2; the re-run launched
 (sh_237d0e538001qqhFb26SEKtoGH) - the JSON bank on completion.
 - No P vs NP claim. Circle unchanged.
+
+RUN 309 - THE RE-MEASURE BANKED (the C5 finding, permanent):
+record/data/region_width_n12_v2_filters.json BANKED (151.7 s, deterministic,
+4,000 mutants/rung, 17 rungs s=9..25). THE NUMBERS:
+- THE MEAN width_all5 = 0.5577 (vs the run-264 cheap-web mean 0.670 at the
+  same instrument family) - the tier-1 printable mass filter TIGHTENS the
+  web's pin by ~17 percent overall.
+- THE VISIBLE-CLASS mean = 0.4760 (vs the run-264 visible-conditioned 0.572).
+- THE C5-BINDING RUNGS ARE EXACTLY THE DEGRADED RUNGS: s=10 (width 0.0010),
+  s=12 (width 0.0000, the TIGHTEST rung), s=24 (width 0.0095) - the island's
+  fractional rungs and the second bite; at every one, pass_C5 collapses
+  (0.001/0.000/0.011) while pass_C4 stays 1.000 - the flat s+1 threshold is
+  the binding constraint ONLY at the constraint-hits. THE LOOSEST rung s=21
+  (0.754, an integral rung) - the structure is a SHARP CONTRAST, not a
+  gradient: the certificate-region vanishes AT the hits and is wide
+  everywhere else. THE S4 READING (a FILTER, stated honestly): the
+  constraint-hits are where the certificate is (nearly) UNIQUE - the web's
+  pin and the track law's degraded zones coincide, consistent with the
+  island-as-constraint-hit frame; the pre-registered test: the same
+  re-measure at n=14 (when the campaign lands its rungs) must show the
+  collapse at n=14's hit-rungs (14-19, 24, 28, 30) or the reading is
+  falsified. THE HONESTY LEDGER: C5 is the PRINTABLE sub-case of the
+  alpha-invariant (the HYPOTHESIS-flagged filter); the exact-LP upper side
+  stays outside MC budget (carried); the width's dual reading (genuine
+  certificate-degeneracy vs web weakness) carried from the original's note.
+- No P vs NP claim. Circle unchanged.
