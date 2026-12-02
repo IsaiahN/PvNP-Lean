@@ -12252,3 +12252,56 @@ MET; the E-row extraction (solver-free from the persisted A-sets) is the remaini
 and starts immediately - THE FOURTH WINDOW'S DATA IS COMPLETE FOR THE RULE-GUESS SESSION.
 The n=14 extension's remaining rungs (s=18..22) run as bonus data, no longer gating.
 - No P vs NP claim. Circle unchanged.
+
+RUN 245 - THE RULE-COMMITMENT VIA WATSON (the user's correction honored: no taste - the
+method derives, I execute):
+
+QUESTION: what form governs the family-entry points E(n, f) - the construction-rule's
+candidate?
+
+DOMAIN CENSUS: R = per-rung scalars at per-window scale. Domains: (a) the toy's data
+(actors: the rungs; currency: nu* and the entry-points; anchor: the persistence jsonls -
+four windows held); (b) the tether figures (actors: the method lines; currency: the
+discipline; anchor: figtext); (c) the world: covering-code theory (actors: K_q(n,R)
+codes; currency: covering radius and size; anchor: the sphere-covering bound). Order:
+figures -> data -> world.
+
+TETHER (primary, verbatim): Fig 13 :136-137 "It can characterise what is missing in
+effect terms, which is the description that travels" -> the rule's FORM is an
+effect-characterisation: what the current cover CANNOT say, named by family. Fig 9 :60
+(the filter line) -> the rule-candidate is a FILTER until its pre-registered predictions
+are tested. Fig 13 :138-139 "narrowing gets you close while the ground decides" -> the
+commitment narrows; the rungs' verdicts decide. No figure line fixes the rule's
+numerical form: that is the data's domain. triangulated (the three lines agree on the
+method), with the numerical form an acknowledged gap for the data to fill.
+
+WORLD (secondary, each source read):
+- Cohen, Honkala, Litsyn, Lobstein, "Covering Codes" (Elsevier 1997), per the ECC Zoo
+  and Wikipedia entries: the minimum covering size K_q(n,R) is "a very hard problem...
+  only upper and lower bounds are known with a large gap" -> predicts our tau-hunt's
+  bounds-shape is structural, not accidental; CORROBORATES the bound-first policy.
+- The sphere-covering bound (Cohen et al., Thm 6.1.2): K >= 2^n / |B_R| - the volume-
+  ratio lower bound -> predicts our tau-curve has a volume-ratio analogue; NOTED as the
+  guess-2 replacement-hunt's first tool.
+- Marosi (arXiv 2608.19872, 2026): the SDP lower bounds with exact-rational
+  certificates, checked by standalone programs -> predicts our bound-method can be
+  made certificate-exact; CORROBORATES the kernel-checking discipline.
+- The NP-hardness of the covering radius (McLoughlin 1984) -> CORROBORATES the MILP's
+  necessity (no greedy shortcut exists in general).
+- Chee, Etzion, Ta, Vu (Springer 2025), covering SEQUENCES: consecutive n-tuples
+  forming a covering code -> the structural analogue of our ladder's rung-sequence;
+  NOTES the covering-sequence upper bounds are construction-driven - the same shape as
+  our entry-point problem.
+
+VERDICT (from the figures, the data and the corroboration triangulated): COMMIT THE
+TWO-TRACK RULE-CANDIDATE:
+  TRACK 1 (the form): the tau-relative-offset law - E(n, f) = tau(n) - offset(f) - the
+  working hypothesis; its pre-registered test: the tau(12) datum (>= 26 known) completes
+  the third window's offsets; the n=14 row is the first INDEPENDENT test.
+  TRACK 2 (the mechanism): the representative-extraction - each family f has a minimum
+  representative whose cover-need is the entry-mechanism; the sharpened form of Fig 13
+  :136-137's effect-characterisation.
+The commitment is a filter per Fig 9 :60; it reverses on the first falsified prediction.
+Cost if wrong: the two-track work (bounded, hours); undoable: yes, by record.
+Reversed by: the n=14 E-row or the tau-landing contradicting the offset-law.
+- No P vs NP claim. Circle unchanged.
