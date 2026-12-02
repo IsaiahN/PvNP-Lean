@@ -12198,3 +12198,24 @@ for the same recursion signature (the family-ordering, the staggered growth, the
 law's analog) inside restriction arguments and function composition. If the structure
 repeats across the third substrate, the program's method has its unified statement.
 - No P vs NP claim. Circle unchanged.
+
+RUN 242 - THE INSTRUMENT-CONSTRAINTS FRAME (the user's analogy, formalized and stamped):
+the recursion-pattern is the SONG; each substrate is an INSTRUMENT with its own
+constraint-set; what the record observes is the song AS THAT INSTRUMENT CAN PLAY IT.
+The invariant belongs to the composition; the transcription belongs to the instrument.
+THE IMMEDIATE EXPLANATORY WIN: the island is a CONSTRAINT-HIT, not an anomaly - the n=12
+window played the track-song with forced half-notes at s=10-12 (the phrase that
+instrument could not render cleanly there) and recovered; the n=14 window has not
+reached that phrase yet (clean through s=12). "Decay and transformation per
+sub-stratum" is exactly the observed mechanism. THE WORK-ITEM CREATED: the
+CONSTRAINTS-CATALOG per substrate - the toy's parse-tree encoding (prefix-decoded,
+depth-bounded), the DNF instrument (flat, two-layer, no reuse - the kazoo for parity:
+forced enumeration), the circuit instrument (unrestricted fan-out and nesting - the
+piano: polyphonic, reuse-everything), the certificate instrument (its constraint is the
+cover-geometry of star-patterns). THE INDUCTION'S SHAPE UNDER THIS FRAME: the per-rung
+rule is the song's next phrase TRANSCRIBED INTO the running instrument's constraints -
+which explains why the family-entry points stretch with n (a bigger instrument has more
+room before its limits bite) and why the arc's order is invariant (the composition does
+not change). The formal target: the song's substrate-free statement plus the
+per-substrate transcription lemmas.
+- No P vs NP claim. Circle unchanged.
