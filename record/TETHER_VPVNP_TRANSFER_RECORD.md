@@ -13816,3 +13816,22 @@ THE QUEUE: the probe's rungs land into the five pre-registered tests; then
 Phase II opens (the gate is now OPEN - the acceptance test green at run 325):
 B1's paper-form is the next authored item.
 - No P vs NP claim. Circle unchanged.
+
+RUN 327 - THE STRATEGIC DECISION (the user's call, confirmed and adopted):
+STOP THE LADDER AT n=16. THE RATIONALE (the Granularity Law's own logic): the
+window extensions are instance-class work (per-n sweeps of the same laws); the
+BODY is the class-level/full-case work - the preservation theorems hold for
+EVERY n by induction over the ladder's structure, so more windows add
+confirmation, not generality. THE PLAN: (1) the n=16 probe finishes (already
+computing; the five pre-registered tests fire on arrival) - THEN the window
+work STOPS; (2) PHASE II OPENS: B1 (the unit-extension) -> B2 (the stall) ->
+B3 (the selection) -> B4-B5 (the closure) - the body, ~9-15 sessions; (3) the
+sketches -> the conversion farm -> the receipts become substantial; (4) THE
+COME-BACK-LATER LIST: the windows beyond n=16 (n=18+), the circuit-column's
+deeper instantiation, the family-diverse generator - the instruments are
+built, returning is cheap. THE HONEST CAVEAT (carried): with the windows
+frozen, the laws' scaling evidence stays at 3+1 windows - the track law and
+the width law remain FILTERS with the falsifiers named; the body is precisely
+what upgrades them. THE QUEUE RE-POINTED: no new window launches after n=16;
+B1's paper-form is the next authored item on the record.
+- No P vs NP claim. Circle unchanged.
