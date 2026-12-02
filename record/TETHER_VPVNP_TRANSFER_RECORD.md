@@ -12375,3 +12375,26 @@ a theorem-level object); the physics says the CONSTANTS kill the engineering (10
 operations). Asymptotics and physics agree on the wall's existence but measure it in
 different units - the theory's units are the ones the premises are written in.
 - No P vs NP claim. Circle unchanged.
+
+RUN 251 - THE CORRAL-AND-TRIANGULATE ARCHITECTURE (the user's design, formalized and
+stamped): for the beyond-edge cases (the n=10M class - physically incomputable anywhere):
+ (1) CORRAL: the case is pinned by its complexity CATEGORY - the census (run 249) gives
+     the E-time/PSPACE-space fence, the coNP-form verification shape - the answer must be
+     an object of that shape;
+ (2) TRIANGULATE: the answer's SHAPE is cross-checked against the ensemble of proven
+     rules from the other domains - the sphere-covering volume bounds, the
+     inapproximability constraints (the Feige-type), the LP-duality structure, the
+     track-law and family-arc invariants - each theorem one satellite, the answer where
+     the readings intersect;
+ (3) THE GENERATOR'S PROOF BY EASY-CHECK: the generator emits the predicted shape and the
+     check is against the INDEPENDENT theorems, not against the ladder - the
+     non-circularity move; and the ensemble check is MACHINE-CHECKABLE: each theorem's
+     constraint compiles to a Lean-checkable type or invariant - the generator's output
+     is typed by the theorem-web, checked by construction, at any n.
+ THE TRAP NAMED HONESTLY: shape-constraints constrain the shape, not the instance - one
+ theorem's fence is wide. THE FIX: the triangulation taken seriously - many independent
+ constraints from different domains jointly pinning tighter than any single one; the
+ GPS logic. AND the terminal verifier remains the theorem: the Lean loop-body covers
+ the instance-level claims beyond the computable edge, the theorem-web corroborates the
+ shape-level claims around it.
+- No P vs NP claim. Circle unchanged.
