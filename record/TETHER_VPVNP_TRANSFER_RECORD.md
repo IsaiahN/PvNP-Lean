@@ -13733,3 +13733,24 @@ the DT recursion are the slow parts. THE OUTPUT: record/data/
 measure_chain_toy.json. THE SEQUENCING: R12A + the def-upgrade stay behind
 the probe.
 - No P vs NP claim. Circle unchanged.
+
+RUN 322 - THE NPAR BUG FIXED (the child-spawn) + THE BUNDLE LAUNCHED:
+THE CHAIN COMPLETED - AND ITS TAIL EXPOSED THE BUG: the "n=16 probe" output
+showed SAT_14 counts and the malformed VECTOR BUILD banner - the rung_npar.py
+CHILD-SPAWN (line 386-387) passed only (k, k+1) to the rung children, so every
+child defaulted to NPAR=14: THE N=16 PROBE COMPUTED N=14 RUNGS SILENTLY (the
+same bug class the record caught at the first n=16 launch - the parameterization
+not reaching the rung level). THE N=14 RECORD: VERIFIED INTACT (33 rows = 31 +
+today's two extension landings; NO s=16..24 duplicates; the verdicts match the
+originals - no contamination). THE FIXES (3): the banner N-honest; the
+malformed f-string banner fixed; THE CHILD-SPAWN NOW PASSES W=1 AND NPAR. THE
+n=16 RELAUNCH: sequenced behind the bundle (the memory-budget).
+THE BUNDLE LAUNCHED (sh_238541b90001n8JYTngZIzhyYZ): THE DEF-UPGRADE APPLIED
+(Statement:486's ReceiptRung12w := the full 32-AND scan - the 65,536-slot
+statement; Rung12w.lean's receipt_scan_rung12w aliased to the banked And-chain,
+zero new kernel-evals) -> the rebuild chain: Statement -> C0-C7 (parallel) ->
+composition -> R12A -> CheckS12 (the acceptance test, the override carried).
+THE SAFETY (from the run-295 proof read): no_correct_12_dnf does not reference
+the def - the upgrade touches no proof obligation; the F-T1-07 tier-1 filter's
+alias strengthens automatically to the full scan.
+- No P vs NP claim. Circle unchanged.

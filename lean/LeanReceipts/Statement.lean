@@ -483,7 +483,39 @@ def allW12 : Nat → Nat → Bool
 OFF-exclusion and the load bound (both inside the scan), any 12-term DNF correct on A12w
 would carry covered weight at most 12 * 2 = 24 < 25 = the total weight - the contradiction. -/
 
-def ReceiptRung12w : Prop := allW12 10 0 = true
+def ReceiptRung12w : Prop :=
+    (allW12 11 0 = true)
+      ∧ (allW12 11 2048 = true)
+      ∧ (allW12 11 4096 = true)
+      ∧ (allW12 11 6144 = true)
+      ∧ (allW12 11 8192 = true)
+      ∧ (allW12 11 10240 = true)
+      ∧ (allW12 11 12288 = true)
+      ∧ (allW12 11 14336 = true)
+      ∧ (allW12 11 16384 = true)
+      ∧ (allW12 11 18432 = true)
+      ∧ (allW12 11 20480 = true)
+      ∧ (allW12 11 22528 = true)
+      ∧ (allW12 11 24576 = true)
+      ∧ (allW12 11 26624 = true)
+      ∧ (allW12 11 28672 = true)
+      ∧ (allW12 11 30720 = true)
+      ∧ (allW12 11 32768 = true)
+      ∧ (allW12 11 34816 = true)
+      ∧ (allW12 11 36864 = true)
+      ∧ (allW12 11 38912 = true)
+      ∧ (allW12 11 40960 = true)
+      ∧ (allW12 11 43008 = true)
+      ∧ (allW12 11 45056 = true)
+      ∧ (allW12 11 47104 = true)
+      ∧ (allW12 11 49152 = true)
+      ∧ (allW12 11 51200 = true)
+      ∧ (allW12 11 53248 = true)
+      ∧ (allW12 11 55296 = true)
+      ∧ (allW12 11 57344 = true)
+      ∧ (allW12 11 59392 = true)
+      ∧ (allW12 11 61440 = true)
+      ∧ (allW12 11 63488 = true)
 
 /-! ### The Track Invariant's Stratum-I formalization + the shape-layer lemmas
 (the rule-agnostic scaffolding for Move 3's induction, run 227). -/

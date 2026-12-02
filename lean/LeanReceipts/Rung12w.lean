@@ -24,7 +24,11 @@ set_option maxRecDepth 1000000
 
 /-- THE RUNG-12 WEIGHTED RECEIPT: the composed scan, kernel-certified by the chunk
 composition (the file-split version: the chunks live in Rung12wC0..C7). -/
-theorem receipt_scan_rung12w : ReceiptRung12w := rfl
+theorem receipt_scan_rung12w : ReceiptRung12w :=
+  -- THE DEF-UPGRADE ALIAS (run 322): the def now IS the 32-AND this
+  -- file's Full-form names; the banked And-intro chain proves it with
+  -- zero kernel-evals.
+  receipt_scan_rung12w_full
 
 /-- THE UPGRADED RECEIPT (the conjunction form, run 267): the full scan stated as the 32
 chunk-theorems AND-composed - the definition side-steps the tree-unfolding problem

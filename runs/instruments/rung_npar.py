@@ -60,7 +60,7 @@ for i in range(N_IN):
     t = parse_prefix(x)
     T[x] = (1 if satisfiable(t) else 0) if t is not None else 0
 Tarr = np.array([T[x] for x in inputs], dtype=np.int8)
-print("SAT_14: ON", int(Tarr.sum()), "OFF", N_IN - int(Tarr.sum()), flush=True)
+print(f"SAT_{N}: ON {int(Tarr.sum())} OFF {N_IN - int(Tarr.sum())}", flush=True)
 
 os.makedirs('record/data', exist_ok=True)
 
@@ -366,7 +366,7 @@ if __name__ == '__main__':
     _mat_s = _t.perf_counter() - _t0
     del _M0, _f
     _cur, _peak = rss_mb()
-    print(f"VECTOR BUILD n=%d: % (n,) if False else 'VECTOR BUILD n=14:' {N_PAT:,} patterns -> two uint32 bitmasks (Z, O) in {T_MASKS:.2f}s | "
+    print(f"VECTOR BUILD n={N}: {N_PAT:,} patterns -> two uint32 bitmasks (Z, O) in {T_MASKS:.2f}s | "
           f"covers-column sweep {_col_ms:.1f} ms | 4-point chunked incidence {_mat_s:.2f}s | "
           f"RSS {_cur:.0f} MB, PEAK {_peak:.0f} MB", flush=True)
 
@@ -383,8 +383,10 @@ if __name__ == '__main__':
         while pending or running:
             while pending and len(running) < W:
                 k = pending.pop(0)
+                # THE RUN-322 FIX: the children MUST receive NPAR (they defaulted
+                # to 14 - the n=16 probe's launch computed n=14 rungs silently).
                 p = subprocess.Popen([_sys.executable, os.path.abspath(_sys.argv[0]),
-                                      str(k), str(k + 1)], env=env)
+                                      str(k), str(k + 1), '1', str(NPAR)], env=env)
                 running.append((k, p))
             still = []
             for k, p in running:
