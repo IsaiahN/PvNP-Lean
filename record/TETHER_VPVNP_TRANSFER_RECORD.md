@@ -14001,3 +14001,21 @@ build - its NP-hardness is literature's own fact). THE REVISED RUN RELAUNCHED
 slow part but bounded. THE QUEUE: B1b (the LP-structure work) is the next
 session's head.
 - No P vs NP claim. Circle unchanged.
+
+RUN 337 - THE SELF-TEST CAUGHT THE HARNESS (the discipline working, the finding banked):
+THE "VIOLATION" DECODED: the F-T2-09 revised run completed and reported
+deg <= C VIOLATED at BOTH toy n (n=12: deg=12 > C=11; n=14: deg=14 > C=13).
+THE DECODE: NOT a chain violation - the harness's check included an
+INEQUALITY THAT IS NOT A THEOREM: deg <= C does NOT hold in general (the
+literature's known separations have degree exceeding certificate
+complexity). The self-test CORRECTLY fired - on MY wrong assumption. THE
+FINDING (real data, banked in measure_chain_toy.json): SAT_n's degree
+EXCEEDS its certificate complexity at both toy windows - a genuine
+separation instance on the toy's own function: the profile s=bs=9, deg=12,
+C=11 (n=12) and s=bs=10, deg=14, C=13 (n=14). THE FIX: the checkable
+sub-chain corrected to s <= bs <= deg (the proven inequalities); C reported
+separately with no claimed position; the separation flagged as the datum.
+THE REVISED RUN RELAUNCHED (sh_238d89795001VmUvsaHk3ypHyH). THE LESSON ON
+THE RECORD: the self-test class works - it caught the harness's own wrong
+assumption exactly as the Yao-sandwich class is designed to.
+- No P vs NP claim. Circle unchanged.
