@@ -14064,3 +14064,25 @@ census - the adjustment rule's empirical shape is the data the proof must
 match. THE HONESTY: the census is DESCRIPTIVE - the mechanism's shape as
 recorded, not a proof; B1b's Lean work pins the rule the census reveals.
 - No P vs NP claim. Circle unchanged.
+
+RUN 341 - B1b'S PAPER-FORM LANDED (the mechanism read from the data):
+THE DUAL-DIFF CENSUS BANKED + block1b_paper_form.md LANDED - the constructive
+adjustment rule B1b needs, read from the record's own w-maps: (F1) the
+SUPPORT IS MONOTONE - depart = 0 in all 49 observed steps, the certificate
+only grows (a structural invariant strengthening B3: the rule never drops);
+(F2) the integral mechanism: enter 1-3 points at weight 1 + a symmetric
+(0<->1) exchange set netting exactly +1; (F3) the fractional mechanism (the
+stall's signature, visible directly at n=14's s=13->14): points enter at
+HALF-weight while existing units DEMOTE to halves, the repair step promoting
+them back. THE REFRAME: B1b's proof obligations become (O1') the
+exchange-set's existence (the counting-selection argument applies - B3's
+machinery), (O2') the mass arithmetic identity, (O3') the monotonicity
+invariant. THE RELATION: B1a (banked) consumes the ADJUSTED dual - after the
+demotions the colliding cubes' loads drop, buying the slack p's unit needs;
+B1a + the adjustment rule = the unit-extension theorem, complete on paper.
+THE FALSIFIER: a step with net < +1 at an integral rung - the record has
+zero; every new rung continues the standing test. THE LEAN ROUTE: Block1b =
+the enter/demote/promote operations on the B0 machinery + O1'-O3', est.
+2-3 sessions, the census validating every ingredient first. THE LANES: the
+probe's workers continue (no n=16 landings yet).
+- No P vs NP claim. Circle unchanged.
