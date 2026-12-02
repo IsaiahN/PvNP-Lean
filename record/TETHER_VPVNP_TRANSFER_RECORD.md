@@ -13717,3 +13717,19 @@ the verification lands with its notification. THE CADENCE (standing): every
 beat's stamp pushes the FULL dynamic tree - the GitHub history is now the
 program's complete timestamped archive.
 - No P vs NP claim. Circle unchanged.
+
+RUN 321 - THE F-T2-09 MEASURE-CHAIN HARNESS BUILT + LAUNCHED (the sole data-checkable tier-2 filter):
+THE ZOMBIE SCAN: clean - the n=16 probe's workers deep in the first rungs (41/37
+CPU-min; no rung landings yet - consistent with the 43M-pattern computations).
+THE LIGHT EXECUTION: measure_chain_toy.py - the inv-017 chain (s <= bs <= deg
+<= D <= C) deployed as the consistency SELF-TEST on the toy's function SAT_n
+(the Yao-sandwich class: the chain is PROVEN, so any violation catches a
+harness bug), and the measured profile itself is NEW structural data (the
+toy's function's complexity coordinates: the sensitivity, the block
+sensitivity, the Fourier degree, the exact DT depth via memoized recursion,
+the certificate complexity - at n=12 and n=14 from the run177 machinery).
+LAUNCHED (sh_2384ad982001FV6QBP9uVeJSh1) - the block-sensitivity packing and
+the DT recursion are the slow parts. THE OUTPUT: record/data/
+measure_chain_toy.json. THE SEQUENCING: R12A + the def-upgrade stay behind
+the probe.
+- No P vs NP claim. Circle unchanged.
