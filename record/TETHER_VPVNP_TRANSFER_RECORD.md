@@ -12238,3 +12238,17 @@ substrate-free statement (the Track Invariant's generalization draft - the invar
 without DNF in it, the transcription-lemmas' target). The truth-table discipline is
 unchanged: no claim without a ground-certified receipt through this lineage.
 - No P vs NP claim. Circle unchanged.
+
+RUN 244 - THE ISLAND ARRIVED AT n=14; THE WINDOW'S SUFFICIENCY MET: the n=14 extension
+delivered the scaling-verdict - the fractional island REPRODUCED: s=14 fractional (14.5),
+s=15 integral (16.0), s=16 fractional (16.5), s=17 integral (18.0) - THE STAGGERED-PAIR
+STRUCTURE of the track-invariant, reproduced at the fourth window. THE POSITION-SCALING
+DATA (the rule's first quantitative law-candidate): the island's start moved s=10 (at
+n=12) -> s=14 (at n=14) - near-linear in n, and AT the n-value itself at n=14 (the n=12
+island started at n-2, the n=14 at n - two points, priced). THE TRACK-INVARIANT'S RECORD:
+twenty-five+ rungs across four windows, zero violations - the pairs netting exactly the
++1 track everywhere. THE WINDOW'S SUFFICIENCY (the run-243 criteria): the island-verdict
+MET; the E-row extraction (solver-free from the persisted A-sets) is the remaining item
+and starts immediately - THE FOURTH WINDOW'S DATA IS COMPLETE FOR THE RULE-GUESS SESSION.
+The n=14 extension's remaining rungs (s=18..22) run as bonus data, no longer gating.
+- No P vs NP claim. Circle unchanged.
