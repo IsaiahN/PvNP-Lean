@@ -13754,3 +13754,19 @@ THE SAFETY (from the run-295 proof read): no_correct_12_dnf does not reference
 the def - the upgrade touches no proof obligation; the F-T1-07 tier-1 filter's
 alias strengthens automatically to the full scan.
 - No P vs NP claim. Circle unchanged.
+
+RUN 323 - THE BEAT: THE BUNDLE'S CASCADE VERIFIED LIVE + THE N=16 RELAUNCH PREPPED:
+THE ZOMBIE SCAN: clean - the bundle's four lean processes at the C-FILE profile
+(0.7-1.5 GB each, the split working), all matched; the harness (14.5 CPU-min)
+and the Pages check matched. THE CASCADE LIVE: Statement rebuilt WITH THE
+UPGRADED DEF (13:57), C4-C7 banked fresh (14:03-14:04) - the def-upgrade's
+trace-invalidation cascade is proceeding exactly per the run-322 plan; C0-C3 +
+composition + R12A + CheckS12 follow.
+THE PREP: the n=16 relaunch command FIXED AND READY:
+  python rung_npar.py 1 25 5 16
+(the s=1..24 full sweep, 5 workers, NPAR=16 - the form the run-266 note
+names; the child-spawn fix carries NPAR to every rung; the P-4 island-start
+prediction needs the ladder from s=1). THE MEMORY: the n=16 masks ~350 MB x
+workers per the run-266 note - light against the box; the launch waits only
+for the bundle's completion (the sequencing).
+- No P vs NP claim. Circle unchanged.
