@@ -12529,3 +12529,25 @@ TRANSCRIPTION-QUESTIONS (the Layer-3's material):
  every technique, Tell's ceiling), the explicit 2^n/n witness, the no-proof-to-circuit
  bridge. ALL census-tagged as curation pointers, not kernel checks, per run 253's filter.
 - No P vs NP claim. Circle unchanged.
+
+RUN 258 - THE WEB CURATION PASS 2 INTEGRATED (the subagent's deliverable, verified): the
+satellite-library TYPED AND NORMALIZED - record/data/web_satellites.json (123 entries,
+each with the category/statement/provenance/constraint-type/quantitative-form/strength/
+conditional-flag) + the summary (web_satellites_summary.md). THE PER-CATEGORY COUNTS:
+class-membership 37, structural-invariants 19, duality 17, entropy 14, circuit-bounds
+12, volume-bounds 11, inapproximability 10, coding 3 (the thinnest). THE RESULT THAT
+MATTERS: THE FOUR STRONGEST SATELLITES OVERALL ARE THIS PROGRAM'S OWN KERNEL-CERTIFIED
+RECEIPTS - the min-DNF-exactly-6 and 13 (both sides), the canonical-antichecker
+(forall-k, no enumeration), the fractional-regime mass receipt (nu* = 12.5), the
+weak-duality rung certificates - HONESTLY MARKED as this program's Lean receipts, not
+literature imports, per the census's own ledger discipline. The toy's kernel-certified
+proofs outrank the imported literature as shape-pins. THE HONESTY LEDGER: 27 entries
+conditional-flagged and never counted as unconditional pins; the thin categories named
+(coding: 3 entries, no quantitative rate usable as a cube-cover constraint;
+inapproximability: the proven ones are algorithm-upper-bounds, not lower-shaped pins;
+duality: 17 unconditional survivors of 145 keyword hits); the attribution corrections
+respected (the Lipton-Young attribution, the Levin 1986, the Furst-Saxe-Sipser, the
+AW-without-VP/VNP). THE WEB'S ARCHITECTURE STATE: the satellites are typed; the
+region-width calibration is building; the far-tier deployment waits only for the
+calibration's verdict.
+- No P vs NP claim. Circle unchanged.
