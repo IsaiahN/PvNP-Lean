@@ -14105,3 +14105,19 @@ exists (the collision structure + the adjustment operation + O3'), O1'
 remain; the census validates every ingredient. THE LANES: the probe's
 workers continue (no n=16 landings yet - the deep rungs grinding).
 - No P vs NP claim. Circle unchanged.
+
+RUN 343 - BLOCK1b ADVANCED (the per-element delta identity PROVEN):
+the interactive session closed adjustOne_delta - the per-element netting
+identity kernel-checked: (adjustOne's snd) + (the signed delta) = the old
+weight, for all three cases (the demoted: 0 + x.snd = x.snd; the promoted:
+(old + dp) + (-dp) = old; the untouched: identity). THE SESSION'S CATCH:
+omega's counterexample exposed a SIGN ERROR in my delta definition (the
+demoted branch had -x.snd; the identity needs +x.snd) - the arithmetic
+self-test working at the Lean level, the fix immediate. THE STATE:
+adjust_retains (O3') PROVEN; adjustOne_delta PROVEN; the remaining named
+sorry: adjust_mass's Sigma-bookkeeping (the foldl/membership induction over
+the disjoint demote/promote classes) - the per-element lemma reduces it to
+the bookkeeping, the next session's first item. O1' (the exchange-set's
+existence) remains the counting-selection target. THE LANES: the probe's
+workers continue (no n=16 landings yet).
+- No P vs NP claim. Circle unchanged.

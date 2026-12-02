@@ -72,10 +72,41 @@ theorem adjust_retains (wps : List (List Bool × Nat))
 def demotedW (wps : List (List Bool × Nat)) (q : List Bool) : Nat :=
   match wps.lookup q with | some w => w | none => 0
 
-/-- O2' — THE NETTING IDENTITY: the adjusted mass = the old mass + the
-entries' total − the demotions' total + the promotions' total. The +1 net
-at the integral rungs (the census's observation) is this identity with the
-census's measured balances. -/
+/-- O2' — THE NETTING IDENTITY (per-element form): the adjusted mass =
+the old mass + the entries' total − the demotions' total + the promotions'
+total. The per-element structure: each demoted point contributes 0 (loss =
+its old weight, `demotedW`), each promoted point gains `dp`, the untouched
+carry over. The per-element delta:
+
+`adjustDelta wps demote promote x` = the signed change at `x`. -/
+def adjustDelta (demote : List (List Bool)) (promote : List (List Bool × Nat))
+    (x : List Bool × Nat) : Int :=
+  if demote.contains x.1 then (x.snd : Int)
+  else match promote.lookup x.1 with
+    | some dp => -((dp : Int))
+    | none => 0
+
+/-- The map's element: the pair with the delta applied. -/
+def adjustOne (demote : List (List Bool)) (promote : List (List Bool × Nat))
+    (x : List Bool × Nat) : List Bool × Nat :=
+  if demote.contains x.1 then (x.1, 0)
+  else match promote.lookup x.1 with
+    | some dp => (x.1, x.snd + dp)
+    | none => x
+
+theorem adjustOne_delta (demote : List (List Bool))
+    (promote : List (List Bool × Nat)) (x : List Bool × Nat) :
+    (adjustOne demote promote x).snd + (adjustDelta demote promote x) = x.snd := by
+  unfold adjustOne adjustDelta
+  by_cases hd : demote.contains x.1
+  · simp only [hd, if_true]
+    omega
+  · simp only [hd]
+    simp
+    cases hlookup : promote.lookup x.1 with
+    | none => simp
+    | some dp => simp; omega
+
 theorem adjust_mass (wps : List (List Bool × Nat))
     (entries : List (List Bool × Nat)) (demote : List (List Bool))
     (promote : List (List Bool × Nat))
@@ -85,9 +116,8 @@ theorem adjust_mass (wps : List (List Bool × Nat))
       dualMass wps + dualMass entries
         - (demote.foldl (fun acc q => acc + demotedW wps q) 0)
         + (promote.foldl (fun acc pr => acc + pr.2) 0) := by
-  -- THE MECHANICAL HALF PENDING: the foldl-append arithmetic over the
-  -- disjoint demote/promote classes; the structure is O2's census identity,
-  -- the induction is the next session's first item (honest `sorry`, named).
-  sorry
+  sorry  -- THE NAMED REMAINDER: the per-element delta structure above reduces
+         -- this to the demote/promote bookkeeping (the Σ-over-membership
+         -- arithmetic); the induction is this session's continuation
 
 end Dual
