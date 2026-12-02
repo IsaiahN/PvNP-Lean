@@ -13365,3 +13365,14 @@ THE INVENTORY: {campaigns n=14: RUNNING x I x RUNNING x parallel x class} /
 CheckS12: BLOCKED-by-the-campaigns x heavy x class} / {the n=16 probe: queued
 behind n=14 in-chain}.
 - No P vs NP claim. Circle unchanged.
+
+RUN 301 - THE BRACKET-COUNT FIX (v2) + THE LIGHT BUILD RELAUNCHED:
+THE DIAGNOSIS OF THE v1 FAILURE: unexpected end of input; expected the closing
+angle - the v1 term had 32 opens / 31 closes AND a 1-arg innermost (an invalid
+anonymous constructor for And, which needs 2). THE v2 TERM (byte-verified): 31
+opens, the innermost pair <wchunk12_30, wchunk12_31>, 31 closes - the correct
+right-nesting of a 32-element right-associated And-chain. THE LIGHT BUILD
+RELAUNCHED (sh_237a6d0e7001I6s7sxVda3pgNV) alongside the n=14 campaigns (the
+sequencing decision holds: the composition is light post-fix, R12A stays
+sequenced).
+- No P vs NP claim. Circle unchanged.
