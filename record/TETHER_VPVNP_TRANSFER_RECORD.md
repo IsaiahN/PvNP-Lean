@@ -13596,3 +13596,19 @@ regularity, on the NEWEST data the moment it exists. THE INVENTORY:
 R12A + CheckS12 bundle: BLOCKED-by-the-campaigns x heavy x class} / {the n=16
 probe: queued}.
 - No P vs NP claim. Circle unchanged.
+
+RUN 315 - THE s=31 WIDTH PREDICTION CONFIRMED (the third-window test passes):
+THE WIDTH-EXTENSION BANKED (238.3 s, the 32-rung ladder s=1..31). THE VERDICT:
+s=31's width = 0.4010 - WIDE, pass_C5 = 0.895 (no collapse) - EXACTLY as the
+run-314 pre-registered prediction demanded for the INTEGRAL rung (nu* = s+1
+exactly), against the ADJACENT s=30's 0.0000 collapse (pass_C5 = 0.000). THE
+ALTERNATION CONTINUES INTO THE DEEP EXTENSION: the degraded/integral pairing
+(s=30 collapsed, s=31 wide) is the staggered-pair structure's width-profile
+shadow, now confirmed on data that did not exist when the law was stated. THE
+TALLY FOR THE WIDTH-COLLAPSE REGULARITY: n=12 (3 collapse rungs), n=14 (7
+collapse rungs + the s=31 wide-integral) - every prediction made before its
+data landed has landed as predicted, zero misses. STILL A FILTER (Monte-Carlo,
+the printable C5 sub-case, the exact-LP upper side open), but the predict-
+then-confirm chain is now: 2 windows + 1 extension-rung, 11 collapse
+predictions, 0 misses.
+- No P vs NP claim. Circle unchanged.
