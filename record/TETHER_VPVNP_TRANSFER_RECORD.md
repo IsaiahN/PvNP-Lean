@@ -13966,3 +13966,21 @@ hypothesis, not as a claim. THE LANES: the probe's workers deep (no n=16
 rungs yet); the harness at ~80 CPU-min (the DT recursion slow - the
 revision call if it exceeds ~2h more).
 - No P vs NP claim. Circle unchanged.
+
+RUN 335 - C2 QUEUED (the user's call, confirmed) + THE HEARTBEAT UPDATED:
+THE DECISION: C2's restricted-model harness (monotone/AC0 at n<=5) QUEUED as
+the NEVER-IDLE FILLER - priority 4 in the beat's order, behind the body's
+chain (B1b -> B2 -> B3-B5) and ahead of idle-waiting. THE RATIONALE
+(WATSON-compact): Fig 3's dependency order puts the harness downstream of the
+body, but the never-idle-wait rule + the come-back economics make it the
+right filler: it GATES every Step-3 test (the G-cell's R^circ_s candidate is
+untestable without it), it is independent of the body, and it is light (the
+n<=5 enumeration). THE SPEC: keyed to the G-cell skeleton's section 1
+(R1 defeat / R2 poly-checkability / R3 the pairwise incompatibility / R4 the
+one-increment rule; the natural-proofs boundary structural). THE HEARTBEAT:
+regenerated (aut_238c1ab40001cgsL3Qyyq7XC52, first fire 16:15:46-06:00) with
+the C2 item inserted + the harness-revision trigger named (the F-T2-09
+instrument: kill-and-revise if it exceeds ~2 more hours without output).
+THE LANES: the probe's workers deep in the n=16 rungs (no landings yet);
+the harness at ~84 CPU-min.
+- No P vs NP claim. Circle unchanged.
