@@ -13530,3 +13530,14 @@ next-window prediction is being tested NOW, before the s=31/32 rungs land.
 LAUNCHED (sh_237dcde18001l6ioFOWRxKoxm5). THE CAMPAIGNS: still running (69.3
 CPU-min each at the last census) - the heavy lane untouched.
 - No P vs NP claim. Circle unchanged.
+
+RUN 311 - THE N=14 INSTRUMENT'S HEAD FIX + THE RELAUNCH:
+THE BUG: the n=14 parameterization swapped the toy-head source to rung_n14.py,
+whose own line 45 is a split AT the marker - the extraction ended mid-string
+(the unterminated-literal crash). THE FIX: rung_n14.py itself extracts the toy
+machinery from run177_toy_witness.py (length-general, the same head the n=12
+instrument uses) - the n=14 instrument reverted to that source; the N=14
+T-table build (f-string format), the n=14 data source, and the OUT file stay.
+THE RELAUNCH (sh_237dd5a70001Z4UCICe71PbOxQ): the pre-registered C5-collapse
+test at n=14, 4,000 mutants/rung, all 31 rungs s=1..30.
+- No P vs NP claim. Circle unchanged.
