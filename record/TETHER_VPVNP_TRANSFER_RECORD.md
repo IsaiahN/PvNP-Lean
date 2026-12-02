@@ -13435,3 +13435,23 @@ THE INVENTORY: {campaigns: RUNNING x I x RUNNING x parallel x class} /
 {R12A+CheckS12: BLOCKED-by-campaigns x heavy x class} / {region-width
 re-measure: READY-NOW x II x next-light-slot x light x category}.
 - No P vs NP claim. Circle unchanged.
+
+RUN 305 - THE REGION-WIDTH RE-MEASURE LAUNCHED (the deployment's stated purpose):
+THE INSTRUMENT V2 BUILT (region_width_remeasure.py, a copy-patch of the
+run-252 instrument - the original record untouched): the constraint web gains
+C5 = THE TIER-1 PRINTABLE MASS FILTER (F_T1_03/F_T1_05_chk's form: a pairwise
+OFF-separated ON family of size >= s+1 - the FLAT threshold from the certified
+filters, vs C4's rung-specific core threshold). The honest semantics: at rungs
+where s+1 <= the core size, C5 is IMPLIED by C4 (no added power, recorded as
+such); where s+1 > the core size, C5 is a REAL tightening - the re-measure
+quantifies exactly the marginal pin-power the tier-1 deployment adds. THE RUN:
+4,000 mutants/rung (reduced resolution vs the original 20,000 - a third
+worker, sequenced against the two campaign workers on the 4-core box), all 17
+rungs s=9..25, same seed discipline. THE OUTPUT:
+record/data/region_width_n12_v2_filters.json (width_all5 + the pass_C5 columns).
+THE HONESTY: C5 is the printable sub-case of the alpha-invariant (the
+HYPOTHESIS-flagged filter) - the re-measure reads the PRINTABLE form's power,
+not the full invariant's; the tier-1 filters that pin DNF-candidates and
+value-claims (F-T1-02/06/07/08/09) do not bind the A'-mutant web (their
+candidates are not A'-sets) and are recorded as such, not inflated.
+- No P vs NP claim. Circle unchanged.
