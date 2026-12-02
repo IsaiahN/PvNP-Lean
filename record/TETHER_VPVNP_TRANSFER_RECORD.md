@@ -14086,3 +14086,22 @@ the enter/demote/promote operations on the B0 machinery + O1'-O3', est.
 2-3 sessions, the census validating every ingredient first. THE LANES: the
 probe's workers continue (no n=16 landings yet).
 - No P vs NP claim. Circle unchanged.
+
+RUN 342 - BLOCK1b PART 1 BANKED (the adjustment rule's substrate, kernel-checked):
+LeanReceipts/LeanReceipts/Block1b.lean COMPILED (exit 0, ~6 interactive
+iterations - the dot-notation/CWD/Unicode-minus class of fixes, the session
+loop's known costs): the COLLISION relation formalized (the two points
+sharing an admissible cube - the demote trigger's structure); the ADJUSTMENT
+construction (the census's enter/demote/promote mechanism as explicit list
+transformations); **O3' adjust_retains PROVEN** (kernel-checked - the
+monotonicity invariant: the adjusted dual RETAINS every old point, the
+support never departs, matching the census's depart=0 across all 49
+observed steps); O2' (the netting identity) STATED with ONE honest named
+sorry - the foldl-append arithmetic over the disjoint demote/promote
+classes, the next session's first item. THE HONESTY LEDGER: the sorry is
+named and tracked - no silent gaps. THE SESSION'S B1b STATE: the substrate
+exists (the collision structure + the adjustment operation + O3'), O1'
+(the exchange-set's existence - the counting-selection target) and O2'
+remain; the census validates every ingredient. THE LANES: the probe's
+workers continue (no n=16 landings yet - the deep rungs grinding).
+- No P vs NP claim. Circle unchanged.
