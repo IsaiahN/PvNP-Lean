@@ -13315,3 +13315,32 @@ five dies AND the failsafe build still peaks, the diagnosis session gets the
 next slot (an isolated minimal-file bisection: the rfl alone vs the simp alone,
 two tiny files, two data points).
 - No P vs NP claim. Circle unchanged.
+
+RUN 299 - THE BISECTION LANDED THE HOG + THE SIMP REPLACEMENT + THE OVERRIDE CATCH:
+THE BISECTION (the class-level diagnosis instrument, two tiny probes, real data):
+- PROBE B1 (the rfl alone, ReceiptRung12w := allW12 10 0 = true): PEAK 1.3 GB,
+  COMPLETED exit 0 - the rfl is INNOCENT; the slot-scaling model vindicated.
+- PROBE B2 (the simp alone, the 32-AND conjunction proof): PEAK 37.5 GB and
+  still climbing at the kill (exit -1 = killed mid-run) - THE HOG IS THE SIMP
+  over the 32-conjunct goal. The composition's 34-49 GB mystery: SOLVED.
+THE FIX (applied): Rung12w.lean's receipt_scan_rung12w_full rewritten from the
+simp to the RIGHT-NESTED AND-INTRO CHAIN (<wchunk12_0, <wchunk12_1, ...>> -
+32 And.intro, a tiny proof term, no evaluation, no simp). The rfl kept (B1
+proved it cheap). NOTE: the first generation of the term was malformed (32
+prefix-< instead of right-nesting) - caught and fixed before launch.
+THE TOOLCHAIN-MISMATCH CATCH (the invisible failure mode, now named): the
+CheckS12 and probe invocations ran `lake env lean` WITHOUT the
++leanprover/lean4:v4.36.0 override - elan silently fell back to the BROKEN
+v4.37.0-rc1 default (the record's standing warning, confirmed live in the
+process census). EVERY lake-env step in today's chains was doomed REGARDLESS
+of the builds. THE STANDING COMMAND FORM UPGRADED: EVERY lake invocation -
+build AND env - carries the override (the relaunched chain has it everywhere).
+ALSO: attempt #5 was killed CONTROLLED at 49.8 GB (past every completed peak,
+thrashing - 7.5 CPU-min in ~20 wall-min); my premature kill of the first B1
+re-run (mistaking the ~26 s elan startup for the run-296 wedge) noted as the
+watchdog's calibration: the wedge signature is 0 CPU AND >90 s idle, not just
+0 CPU.
+ATTEMPT SIX LAUNCHED (sh_2379b83a4001b0Gdo7Jm0JGkBh): composition (now the
+And-intro build - expected peak ~2-5 GB) -> R12A -> CheckS12 (override!) ->
+n=14 -> n=16.
+- No P vs NP claim. Circle unchanged.
