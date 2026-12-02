@@ -13210,3 +13210,23 @@ then the n=16 probe - one heavy at a time.
 THE LIGHT SIDE: the web tier-1 filter deployment (READY-NOW, category-level) is
 the next light slot, sequenced behind the beats as they come.
 - No P vs NP claim. Circle unchanged.
+
+RUN 294 - THE TIER-1 FILTER DEPLOYMENT AUTHORED + THE BEAT:
+THE CHAIN: the R12A build in its deep phase, lean at 36 GB, matched to the active
+shell, single heavy - the known-achievable profile (it banked at this shape
+yesterday 21:01). The memory-budget rule held the light items: NOTHING launches
+into the deep phase.
+LANDED: LeanReceipts/LeanReceipts/Filters.lean - the web's TEN tier-1 filters
+deployed as Lean-checkable types in ONE class-level file, per the
+web_filters_deploy.json certifications: SEVEN receipt-aliases (F-T1-01 =
+ReceiptGeneral verbatim; F-T1-03 = the four rung receipts; F-T1-06-no5 =
+ReceiptCollapse8; F-T1-07-no12 = ReceiptRung12w; F-T1-08 = Receipt7) + the
+checker forms (F-T1-01's emitted-shape antichecker; F-T1-02's load-bound
+flagger; F-T1-03's printable mass-checker; F-T1-04's regime-window on the
+scaled nu2; F-T1-05's MutuallySep sub-case; F-T1-09's no-free-lunch floor;
+F-T1-10's Yao sandwich self-test). THE HONESTY: the four hypothesis-flagged
+filters carry the flag in place; the two witness-side wirings (F-T1-06/07's
+exists-halves) are recorded as PENDING, not fabricated. THE BUILD: queued
+behind the R12A completion (imports only the built Statement - seconds once the
+slot opens); the region-width re-measure rides after.
+- No P vs NP claim. Circle unchanged.
