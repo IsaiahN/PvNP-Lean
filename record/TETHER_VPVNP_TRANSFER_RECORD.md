@@ -13171,3 +13171,28 @@ THE CHAIN RELAUNCHED (sh_23732276f001ABLaxgmqtnDT4l): R12A build (now through
 the C-files) -> CheckS12 -> Rung12w -> n=14 s=31/32 -> n=16 probe, one heavy at
 a time.
 - No P vs NP claim. Circle unchanged.
+
+RUN 292 - THE BEAT: THE SPLIT WORKING IN PARALLEL + THE LUPANOV-SELECTION SESSION:
+THE ZOMBIE SCAN: clean - four lean processes (1.5-5 GB each) + two lake drivers,
+ALL matched to the active chain shell, every peak under the ~7 GB threshold, ~20
+GB of 56 total. THE FILE-SPLIT'S BONUS OBSERVED LIVE: lake builds the
+independent C-modules IN PARALLEL (4 concurrent small-peak processes) instead of
+one 47 GB peak - faster AND safer, the split's second win.
+THE LIGHT EXECUTION: the Lupanov-selection session LANDED
+(record/data/lupanov_selection_session.md) - the record's Next-Move item 3, one
+lemma form covering BOTH consumption sites (class-level per the granularity
+law): the counting-selection lemma (|invalid| < |total| => a valid increment
+exists AND a fixed enumeration finds it at index <= the count bound, cost
+|F| x check-cost), consumed by the body's B3 (the toy rule's
+selection-correctness, the sparsity datum as the count bound's empirical shadow)
+and by the G-cell's P3 (the constructive R4 increment, the Lupanov-type block
+counting as the circuit-side source). The Mathlib mature layer assigned per run
+269's corrections (LP duality -> B1; Fintype/Finset -> the count arithmetic; the
+imports stay ISOLATED in the dual-lake architecture; the file-split generalizes
+to the body-blocks: one block, one file, one banked .olean). Three
+pre-registered predictions PS-1/2/3 with the falsifier named.
+THE INVENTORY: the chain RUNNING (the C-file phase, all banked per file); the
+rule-confirm DONE (289); the G-cell skeleton DONE (290); the Lupanov session
+DONE (292); next light slots: the paper-sketch sessions (gated on the chain's
+receipts landing) and the web tier-1 filter deployment (READY-NOW, category).
+- No P vs NP claim. Circle unchanged.
