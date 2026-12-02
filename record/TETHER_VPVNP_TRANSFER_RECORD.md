@@ -13853,3 +13853,25 @@ stands between the empirical laws and the general case; the frontier beyond
 (the circuit substrate, the scaling) is research the general case enables,
 not ladder-grinding.
 - No P vs NP claim. Circle unchanged.
+
+RUN 329 - B1 STARTED (the paper-form landed) + THE n=16 ETA:
+THE ANSWER TO THE USER'S QUESTION (nothing blocks B1-B5): the gate opened at
+run 325; the prerequisites are all in place (the body draft's C3 structure,
+the du-012 weak-duality satellite, the banked Statement scaffolding); the
+not-done status was queue sequencing only - and per the adopted strategy
+(runs 327-328) the sequencing IS B1-first now. THE n=16 ETA (honest): the
+s=1..24 sweep at 5 workers, each rung ~3-9x the n=14 cost; rungs land
+PROGRESSIVELY (each row appends on completion - the first within the hour,
+the full sweep ~5-16 h) - AND THE PROBE DOES NOT BLOCK THE BODY (the lanes
+are parallel: ~5 GB of probe vs B1's light elaboration).
+LANDED: record/data/block1_paper_form.md - B1's precise paper-form: the
+statement (the integral case: nu*(A_s + p) >= nu*(A_s) + 1 for separated p),
+THREE obligations (O1 the cube-separation feasibility - the real content, O2
+arithmetic, O3 the dyadic form needing no integrality assumption), THE CORE
+MOVE NAMED: B1 needs only the WEAK-duality direction on the extended system
+(an exhibited extended dual of mass s+2 certifies the >= claim) - the strong
+direction is NOT needed, halving B1's estimate to 2-3 sessions. THE
+FALSIFIER: the mutant machinery's exact dual-feasibility check pre-tests the
+claim empirically before the Lean block. THE LEAN PLAN: Block1.lean on the
+banked offSeparated scaffolding.
+- No P vs NP claim. Circle unchanged.
