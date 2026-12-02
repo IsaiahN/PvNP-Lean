@@ -13801,3 +13801,18 @@ reaching every child (the run-322 fix) - the five pre-registered predictions
 (P-1..P-5) stand ready. THE QUEUE: the F-T2-09 harness (running), the Pages
 check (slow), then B1's paper-form (the Phase-II opener).
 - No P vs NP claim. Circle unchanged.
+
+RUN 326 - GITHUB PAGES CONFIRMED LIVE (the user's ask, complete):
+https://isaiahn.github.io/PvNP-Lean/ - status BUILT, source main /docs, public
+(the 409 on the enable POST = already enabled; the wedged run had succeeded
+before its credential-fill hang - the non-interactive env rerun confirmed).
+THE SITE PIPELINE (standing): every stamp's push syncs the docs/ pages + the
+receipt layer + the record, and Pages serves them - the site updates per beat
+automatically from here. THE BEAT'S STATE: the n=16 probe RUNNING - five
+workers at ~1 GB each (the run-266 note's memory prediction confirmed live),
+all matched; the F-T2-09 harness running (26.3 CPU-min); the zombie scan
+clean (the wedged Pages check killed and replaced by the clean rerun).
+THE QUEUE: the probe's rungs land into the five pre-registered tests; then
+Phase II opens (the gate is now OPEN - the acceptance test green at run 325):
+B1's paper-form is the next authored item.
+- No P vs NP claim. Circle unchanged.
