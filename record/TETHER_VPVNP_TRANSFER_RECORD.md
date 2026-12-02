@@ -13044,3 +13044,17 @@ chain grinding at its peak, the next beat monitors. THE RULE-CONFIRM SESSION (th
 CPU-light main-session work): queued for the next beat's opening - the four-window
 test's data is complete.
 - No P vs NP claim. Circle unchanged.
+
+RUN 286 - THE CHAIN KILLED (the restart's casualty - the empty tail, the no-processes):
+the chain's R12A-rebuild phase's partial progress was LOST (the kernel-eval's
+non-persistent state - the expected loss per the per-rung persistence lesson). THE
+NEEDS-RELAUNCH: the chain's full sequence (the R12A rebuild -> the CheckS12 ->
+the tree-build -> the n=14's s=31/32 -> the n=16 probe) - the single-shell
+sequential form per the restart-storm's lesson. THE RELAUNCH COMMAND:
+  cd LeanReceipts; lake +leanprover/lean4:v4.36.0 build LeanReceipts.Rung12Assembly;
+  lake env lean LeanReceipts/CheckS12.lean; lake build LeanReceipts.Rung12w;
+  cd ..; python rung_n14.py 31 33 2; python rung_npar.py 16 25 3 16
+THE TANDEM-PASS: the in-progress list empty - the tandem-question moot until the
+chain's relaunch. THE GRANULARITY AUDIT: clean - the chain's items are class-level.
+THE STAMP: the chain dead, the needs-relaunch flagged, the commands on the record.
+- No P vs NP claim. Circle unchanged.
