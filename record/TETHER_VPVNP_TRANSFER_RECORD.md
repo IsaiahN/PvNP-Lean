@@ -14019,3 +14019,19 @@ THE REVISED RUN RELAUNCHED (sh_238d89795001VmUvsaHk3ypHyH). THE LESSON ON
 THE RECORD: the self-test class works - it caught the harness's own wrong
 assumption exactly as the Yao-sandwich class is designed to.
 - No P vs NP claim. Circle unchanged.
+
+RUN 338 - THE LEDGER CAPTURED IN THE HEARTBEAT (the overnight track, the user's ask):
+the beat regenerated (aut_238dbbe6b001tLfbNUCTjJEhoa, first fire 16:44:14-06:00)
+with the ENTIRE A-E LEDGER embedded verbatim: A = the body's chain (A1 = B1b
+the only open item, with the banked scaffolding named; A2-A6 sequential with
+their already-banked prerequisites listed - sep_extend kernel-certified, the
+base cases certified, the nu* census banked); B = the farm as the DEMONSTRATED
+loop (B0/B1a the proof, ~1 block/session, volume not novelty); C = the circuit
+substrate riding A (C1 = the toy-side halves ARE A1-A4; C2 = the never-idle
+filler with the R^circ spec keyed; C3 = the no-new-lower-bounds calibration;
+C4 = the falsifier tests; the wall named); D = the parked list with the
+DO-NOT-TOUCH-OVERNIGHT flag; E = the termination clause. THE OVERNIGHT-SPECIFIC
+ORDERS: the probe's rungs fire their P-tests on arrival (the instrument named,
+the five tests enumerated); the harness's corrected check banks on completion;
+the beats advance the A-chain's highest workable item, never idle-wait.
+- No P vs NP claim. Circle unchanged.

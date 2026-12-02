@@ -5,8 +5,9 @@
   "degree": 12,
   "dt_depth": "deferred",
   "certificate_complexity": 11,
-  "chain": "9 <= 9 <= 12 <= D(deferred) <= 11",
-  "chain_ok": false
+  "deg_gt_C_separation": true,
+  "chain": "9 <= 9 <= 12  [C = 11 separate; D deferred]",
+  "chain_ok": true
  },
  "n=14": {
   "sensitivity": 10,
@@ -14,9 +15,10 @@
   "degree": 14,
   "dt_depth": "deferred",
   "certificate_complexity": 13,
-  "chain": "10 <= 10 <= 14 <= D(deferred) <= 13",
-  "chain_ok": false
+  "deg_gt_C_separation": true,
+  "chain": "10 <= 10 <= 14  [C = 13 separate; D deferred]",
+  "chain_ok": true
  },
- "violations": 2,
+ "violations": 0,
  "note": "F-T2-09's chain deployed as the consistency self-test (the Yao-sandwich class); the measured profile is the toy's function's complexity coordinates. No P vs NP claim."
 }
