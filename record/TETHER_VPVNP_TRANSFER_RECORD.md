@@ -13409,3 +13409,29 @@ unblocked-in-principle; the campaign sequencing still gates the heavy items.
 THE STATE: R12A sequenced behind the running n=14 campaigns; the composition
 BANKED (28 s); the campaigns RUNNING.
 - No P vs NP claim. Circle unchanged.
+
+RUN 304 - THE BEAT: THE STRAY KILLED + THE DEF-UPGRADE PREPPED:
+THE ZOMBIE SCAN: the two n=14 campaign workers healthy at 29.4 CPU-min each
+(~620 MB total, matched shell); ONE stray killed (python 21324, 103 MB, 0.1
+CPU-min, orphaned by the killed B1 probe shell - the no-matching-shell rule).
+THE PREP (the pending math item, now unblocked by the composition's bank): THE
+RECEPTRUNG12W-DEF UPGRADE, exact form ready - Statement:486's
+def ReceiptRung12w : Prop := allW12 10 0 = true (1,024 of the 65,536 slots)
+becomes the FULL 32-AND conjunction (the same Prop the Rung12w.lean
+ReceiptRung12wFull names), and Rung12w.lean's receipt_scan_rung12w then proves
+it by ALIASING the banked And-intro chain (receipt_scan_rung12w_full) - no new
+kernel-eval anywhere. THE SAFETY (verified from the R12A proof read,
+run 295): no_correct_12_dnf and wcheck12_of_lt do NOT reference the def - the
+upgrade touches no downstream proof obligation; the cascade is trace
+invalidation only (the C-files rebuild cheap, the composition rebuilds in
+28 s, R12A rebuilds anyway). THE BONUS: the tier-1 filter F-T1-07_no12's alias
+ReceiptRung12w then points at the FULL scan - the deployment strengthens
+automatically. THE SEQUENCING: the edit is READY-NOT-APPLIED - it lands WITH
+the R12A chain (the def-upgrade edit, then the rebuild chain: C-files ->
+composition -> R12A -> CheckS12), AFTER the campaigns clear (the memory
+budget).
+THE INVENTORY: {campaigns: RUNNING x I x RUNNING x parallel x class} /
+{def-upgrade: READY-NOT-APPLIED x I x BLOCKED-by-campaigns x light x class} /
+{R12A+CheckS12: BLOCKED-by-campaigns x heavy x class} / {region-width
+re-measure: READY-NOW x II x next-light-slot x light x category}.
+- No P vs NP claim. Circle unchanged.
