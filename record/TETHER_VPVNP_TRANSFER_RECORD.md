@@ -13464,3 +13464,23 @@ set - the rows with 'w' (s=9..25) - with the drift note in the code. THE
 RELAUNCH (sh_237cbe5c7001PwqL8JRrhWk1z7): 4,000 mutants/rung, 17 rungs, the C5
 flat-threshold constraint live.
 - No P vs NP claim. Circle unchanged.
+
+RUN 307 - THE RE-MEASURE'S FINDING (pre-bank) + THE SUMMARY-BLOCK FIX:
+THE PRE-BANK DATA (the first full MC pass printed all 17 rungs before the
+output-write crashed on two missed width_all4 refs in the summary block):
+THE C5 FINDING IS REAL AND STRUCTURED - the region width COLLAPSES TO ~0 at
+exactly s=10, 12, and 24 (widths 0.0010/0.0000/0.0095, visible-widths
+0.0003/0.0000/0.0076) - THE ISLAND'S FRACTIONAL RUNGS (s=10, 12 = n=12's
+island) AND THE SECOND BITE (s=24). At the integral rungs the width matches
+the C4-era (~0.71-0.75) - C5 (the tier-1 printable mass filter, the flat s+1
+threshold) BITES EXACTLY WHERE THE CONSTRAINT-HITS LIVE: the web pins hardest
+at the degraded rungs, the S4-consistent structure (the constraint-hits are
+where the instrument cannot play cleanly, and now measurable as the
+certificate-region's near-vanishing). THE MECHANISM: at the fractional rungs
+the weight-1 core is SMALL (the mass sits in fractional weights), so the flat
+s+1 threshold EXCEEDS the core size - C5 stops being C4-implied and becomes
+the binding constraint. THE FIX: the two summary-block refs patched
+(patch_remeasure2.py); the deterministic re-run launched
+(sh_237ce7432001kn1ajPC6adwoar) for the JSON bank
+(record/data/region_width_n12_v2_filters.json).
+- No P vs NP claim. Circle unchanged.
