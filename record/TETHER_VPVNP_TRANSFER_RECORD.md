@@ -13344,3 +13344,24 @@ ATTEMPT SIX LAUNCHED (sh_2379b83a4001b0Gdo7Jm0JGkBh): composition (now the
 And-intro build - expected peak ~2-5 GB) -> R12A -> CheckS12 (override!) ->
 n=14 -> n=16.
 - No P vs NP claim. Circle unchanged.
+
+RUN 300 - THE BEAT: THE ASCII-BRACKET CATCH + THE FIX + THE CAMPAIGNS RUNNING:
+THE CATCH: attempt six's Lean phases FAILED FAST, not cleared - the generated
+And-intro term used ASCII < / > (Lean parses < as the less-than operator:
+Rung12w.lean:66:57 unexpected token) - the composition, CheckS12, and the
+Rung12w rebuild all errored, and the chain rolled into the python campaigns.
+THE FIX: the term's brackets rewritten to the unicode angle-bracket pair,
+verified byte-exact in the file (32 opens, 31 closes, right-nested).
+THE CAMPAIGNS: rung_n14.py 31 33 2 IS RUNNING (2 workers, ~9.5 CPU-min each,
+~400 MB total - light footprint) - the n=14 s=31/32 rungs, the twice-killed
+item, finally getting clean air.
+THE SEQUENCING DECISION (the memory-budget, applied with the B-probe data): the
+composition build with the And-intro fix is a LIGHT item now (B1 1.3 GB + the
+tiny proof term - the expected peak ~2-5 GB) - LAUNCHED alongside the
+campaigns (sh_237a5f787001gzCmFg1Vi471Jh). R12A (the REAL remaining heavy,
+peak unmeasured) stays SEQUENCED behind the campaigns - the rule holds.
+THE INVENTORY: {campaigns n=14: RUNNING x I x RUNNING x parallel x class} /
+{composition rebuild: RUNNING x I x RUNNING x light x class} / {R12A +
+CheckS12: BLOCKED-by-the-campaigns x heavy x class} / {the n=16 probe: queued
+behind n=14 in-chain}.
+- No P vs NP claim. Circle unchanged.
