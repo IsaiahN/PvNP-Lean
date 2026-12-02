@@ -13928,3 +13928,22 @@ the LP-structure route's precise Lean form (Block1.lean's target), then B2's
 paper-form. THE LANES: the n=16 probe's workers deep (no rung landings yet -
 the early rungs are long); the F-T2-09 harness still grinding (50+ CPU-min).
 - No P vs NP claim. Circle unchanged.
+
+RUN 333 - B0 BANKED (the body's first Lean block: the formalization substrate):
+LeanReceipts/LeanReceipts/Block0.lean COMPILED (exit 0, light build) - the
+n-generic scaled-integer dual framework, kernel-checked: covers / errsOn /
+admissible / loadW (the receipts' foldl form generalized; the s=12 WITNESS's
+scan semantics carried EXACTLY - the erring cubes = the excluded class, the
+load bound binding only on the OFF-free admissible cubes), dualFeasible (the
+Prop form) + dualFeasibleScan (the decidable scan form), dualMass, extendW,
+and B1_goal (the unit-extension's STATEMENT shape - the existential over the
+extended dual). THE MASS-ARITHMETIC LEMMA extendW_mass PROVEN (kernel-checked;
+the foldl_append route). THE INTERACTIVE LOOP: four compile iterations
+(the dot-notation foldl inference, the omega goals closed by simp) - the
+session loop the B-blocks live in. THE ROLE: B0 is the substrate B1-B3's
+statements stand on - B1's next session pins the re-solve mechanism's Lean
+form against this framework (the constructive adjustment or the direct
+LP-structure route per the run-332 correction). THE LANES: the n=16 probe's
+workers deep (no rung landings yet); the F-T2-09 harness grinding (63.6
+CPU-min - the DT recursion is slow but light).
+- No P vs NP claim. Circle unchanged.
