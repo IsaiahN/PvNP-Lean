@@ -12633,3 +12633,18 @@ RUN 264 - THE LAG-SPECTRUM WIDENS TO THIRDS; THE REGION-WIDTH CALIBRATION INTEGR
      repeatable at any held ground, with the self-caught-bug note (the inverted
      containment test caught by the calibration self-test - the discipline working).
 - No P vs NP claim. Circle unchanged.
+
+RUN 265 - THE SERVER-RESTART RECOVERY (the census, the relaunches): the restart cost
+NOTHING: the record held runs 263-264 (both stamps landed pre-kill), the Rung12w
+full-scan edit survived, all 30 n=14 rungs persisted (s=1..30 - the ladder's fourth
+window holds thirty rungs). THE RELAUNCHES: (1) the mega-rfl build resumed (the
+65,536-check kernel eval for the ReceiptRung12wFull upgrade); (2) the n=14 rungs
+s=31/32 relaunched sequential (2 workers - the memory-pressure diagnosis: the s=31/32
+failures were the numpy allocation errors under the transient system memory pressure -
+the simultaneous subagent-scripts colliding with the sweep's workers; the sequential
+2-worker form avoids the collision). THE DATA-YIELD RECORDED (the run-263-era, held in
+the jsonls): the n=14's s=23..30 rungs - s=23i, s=24f (24.5), s=25i, s=26i, s=27i,
+s=28f (28.33 - THE THIRD-LAG), s=29i (30.0), s=30f (30.5) - the island's second bite
+with the lag-spectrum widening to thirds (the run-264's finding). tau(14) >= 31 pending
+the relaunch's rungs.
+- No P vs NP claim. Circle unchanged.
