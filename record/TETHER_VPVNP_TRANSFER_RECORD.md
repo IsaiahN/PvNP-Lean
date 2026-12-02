@@ -13023,3 +13023,12 @@ CPU-light main-session work (the rule-confirm session) runs alongside. THE
 GRANULARITY AUDIT: clean - the chain's items are class-level. THE STAMP: the chain
 grinding, the next beat monitors.
 - No P vs NP claim. Circle unchanged.
+
+RUN 284 - THE CHAIN'S R12A-REBUILD PHASE CONTINUES: the lean's at 4.2 GB (the growth from
+2.9 GB - the Mathlib-environment's recompile deepening, the expected first-build pattern).
+The chain's order holds. THE TANDEM-PASS: clean - the chain's sequential form IS the
+memory-budget's compliance. THE GRANULARITY AUDIT: clean - class-level. THE STAMP: the
+chain grinding, the next beat monitors. THE RULE-CONFIRM SESSION (the CPU-light
+main-session work, runs alongside): queued for the next beat's opening - the
+four-window test's data is complete.
+- No P vs NP claim. Circle unchanged.
