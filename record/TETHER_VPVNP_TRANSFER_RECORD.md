@@ -13516,3 +13516,17 @@ record/data/region_width_n12_v2_filters.json BANKED (151.7 s, deterministic,
   stays outside MC budget (carried); the width's dual reading (genuine
   certificate-degeneracy vs web weakness) carried from the original's note.
 - No P vs NP claim. Circle unchanged.
+
+RUN 310 - THE PRE-REGISTERED C5-COLLAPSE TEST LAUNCHED AT n=14:
+THE BEAT'S LIGHT ITEM (class-level, the falsification test for the run-309 S4
+reading): the region-width re-measure parameterized to the n=14 window
+(region_width_n14_remeasure.py) - the SAME instrument, the n=14 toy
+instantiation (the campaign's own head), all 31 rows s=1..30 (all carry dual
+vectors - verified), 4,000 mutants/rung. THE PRE-REGISTERED PREDICTION (from
+run 309): the width must COLLAPSE at n=14's hit-rungs (14-19, 24, 28, 30) or
+the S4 reading (the web pins hardest at the constraint-hits) is FALSIFIED.
+This is the FILTER discipline live: the run-309 reading was a filter, and its
+next-window prediction is being tested NOW, before the s=31/32 rungs land.
+LAUNCHED (sh_237dcde18001l6ioFOWRxKoxm5). THE CAMPAIGNS: still running (69.3
+CPU-min each at the last census) - the heavy lane untouched.
+- No P vs NP claim. Circle unchanged.
