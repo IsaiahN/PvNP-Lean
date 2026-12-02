@@ -12551,3 +12551,21 @@ AW-without-VP/VNP). THE WEB'S ARCHITECTURE STATE: the satellites are typed; the
 region-width calibration is building; the far-tier deployment waits only for the
 calibration's verdict.
 - No P vs NP claim. Circle unchanged.
+
+RUN 260 - THE CLASSICAL-HYGIENE PASS: THREE ROUNDS, THE RESIDUAL DOCUMENTED, THE CHASE
+PAUSED PER VALUE: (1) round 1: the absurd-arg's simp replaced with the constructive
+intro/rw/Bool.noConfusion - build green, footprint UNCHANGED (the suspect was innocent);
+(2) round 2: the BISECTION found the culprit lemma - patOf_10_bounded (every other
+intermediate is CLEAN: allW12_cover, wcheck12_of_lt, foldl_le_of_pointwise,
+covered_split: [propext, Quot.sound] only); (3) round 3: the patOf_10_bounded's
+dissection - the simp-at-hlen calls replaced (the explicit List.length_nil rw + the
+length_cons/omega forms), the zero-case's simp replaced with the EXPLICIT digit-rewrites
+(the rw [patOf, hdm, hdv, hm2] + rfl - build green), the one/any cases simp-only'd -
+THE CHOICE REMAINS. THE RESIDUAL SOURCE: inside the gen-block's elaboration context
+(the induction's motive or the patOf-unfold's interaction) - the chase needs a
+dedicated session, the cosmetic value does not justify the beats now. THE STANDING:
+the receipt's footprint [propext, Classical.choice, Quot.sound] is DOCUMENTED and
+honest (the run-210 note); the hygiene-pass's ledger is three rounds of real
+attempts. THE VALUE CALL: the TrackInv preservation-body draft is the higher-value
+item - the mission's next main-session block.
+- No P vs NP claim. Circle unchanged.
