@@ -13455,3 +13455,12 @@ not the full invariant's; the tier-1 filters that pin DNF-candidates and
 value-claims (F-T1-02/06/07/08/09) do not bind the A'-mutant web (their
 candidates are not A'-sets) and are recorded as such, not inflated.
 - No P vs NP claim. Circle unchanged.
+
+RUN 306 - THE RE-MEASURE'S DATA-DRIFT FIX + THE RELAUNCH:
+THE CRASH: the v2 died on RungCal's assert - the ladder has gained rows
+without dual weight vectors since run 264 (the s>=26 sweep rows). THE FIX
+(applied to the v2 only): the calibration set stays the ORIGINAL's comparability
+set - the rows with 'w' (s=9..25) - with the drift note in the code. THE
+RELAUNCH (sh_237cbe5c7001PwqL8JRrhWk1z7): 4,000 mutants/rung, 17 rungs, the C5
+flat-threshold constraint live.
+- No P vs NP claim. Circle unchanged.
