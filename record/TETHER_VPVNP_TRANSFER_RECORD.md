@@ -12398,3 +12398,22 @@ stamped): for the beyond-edge cases (the n=10M class - physically incomputable a
  the instance-level claims beyond the computable edge, the theorem-web corroborates the
  shape-level claims around it.
 - No P vs NP claim. Circle unchanged.
+
+RUN 252 - THE TIER-LADDER VALIDATION ARCHITECTURE (the user's test-spectrum, adopted with
+the sharpening): the theorem-web is tested on the LADDER OF Ns: the brute-provable tier
+(n<14 - the banked ground, the calibration set), the compute-verifiable tier (n=20 - the
+last tier where the INSTANCE is checkable), the theorem-triangulated tiers (n=30..10M -
+the web pins the shape, the induction covers the instances). THE SHARPENING (the honest
+discipline): the web pins the REGION; "it IS the answer" is three separately-checked
+claims: (1) THE WEB'S PIN-POWER IS MEASURABLE - at n<14, where the actuals are held, the
+constraint-web's solution-region width is CALIBRATED against the true answers; that
+calibration licenses the web's trust at the far tiers - the new instrument: the
+region-width metric. (2) THE PER-N CHECKS ARE NOT THE ALL-N CLAIM - the web triangulates
+at the sampled N; the EVERY-N-and-S claim is the induction's job (the loop-body), with
+the web as the independent corroboration at the sampled points. (3) THE ENSEMBLE GROWS
+WITH THE TIERS - each new theorem (the sphere-bound, the inapproximability, the duality,
+the arc) is another satellite, and the region-width metric says when the ensemble is
+sharp enough to certify the next tier. THE PROGRAM SHAPE: calibrate the web's pin-power
+on the held ground -> test on the compute edge -> deploy the web + induction for the far
+tiers. The same falsification discipline, scaled.
+- No P vs NP claim. Circle unchanged.
