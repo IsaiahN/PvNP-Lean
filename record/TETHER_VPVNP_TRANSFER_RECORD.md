@@ -13484,3 +13484,9 @@ the binding constraint. THE FIX: the two summary-block refs patched
 (sh_237ce7432001kn1ajPC6adwoar) for the JSON bank
 (record/data/region_width_n12_v2_filters.json).
 - No P vs NP claim. Circle unchanged.
+
+RUN 308 - THE LAST TWO REFS PATCHED + THE DETERMINISTIC RE-RUN:
+the f-string variants (double-quoted keys) patched (patch_remeasure3.py);
+width_all4 count now 0 in the v2; the re-run launched
+(sh_237d0e538001qqhFb26SEKtoGH) - the JSON bank on completion.
+- No P vs NP claim. Circle unchanged.
