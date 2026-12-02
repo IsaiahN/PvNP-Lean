@@ -12913,3 +12913,19 @@ THE RELAUNCH COMMANDS (the user decides the sequencing):
   python rung_n14.py 31 33 2
   python rung_npar.py 16 25 3 16
 - No P vs NP claim. Circle unchanged.
+
+RUN 279 - THE INVENTORY+TANDEM BEAT: the zombie-scan clean (no processes - the restart
+killed all work, no orphans); the RAM-census's ctypes call still broken post-restart
+(minor, noted); the CheckS12's acceptance test still failing on the stale-olean
+incompatible-header - THE Rung12Assembly's EXPLICIT REBUILD IS THE FIRST RELAUNCH
+(lake +leanprover/lean4:v4.36.0 build LeanReceipts.Rung12Assembly). THE INVENTORY:
+ALL in-flight tracks remain killed by the restarts - the in-progress list is EMPTY.
+THE NEEDS-RELAUNCH QUEUE (the run-278's stamped commands, unchanged): (1) the
+Rung12Assembly's rebuild; (2) the Mathlib chain (the update + the build); (3) the
+tree-proof's build; (4) the n=14's s=31/32 rungs; (5) the n=16 probe. THE
+TANDEM-OPTIMIZATION: the in-progress list empty = the tandem-question moot; the
+follow-ups prepped (the run-278's stamped commands); the launchable-now: all five
+relaunches in the sequenced order (the tree-build first - the memory-light). THE
+THINK-AHEAD: the n=14's s=31/32 complete the window to s=32; the n=16 probe validates
+the depth-law; the paper-sketch sessions queue after. THE USER decides the sequencing.
+- No P vs NP claim. Circle unchanged.
