@@ -12305,3 +12305,15 @@ The commitment is a filter per Fig 9 :60; it reverses on the first falsified pre
 Cost if wrong: the two-track work (bounded, hours); undoable: yes, by record.
 Reversed by: the n=14 E-row or the tau-landing contradicting the offset-law.
 - No P vs NP claim. Circle unchanged.
+
+RUN 246 - THE PIPELINE CAPACITY UPDATE (the user's correction): the subagent-farm's ceiling
+is 20 concurrent, working fine - not the 4-5 staged estimate. THE CONSEQUENCE: the
+conversion-farm's throughput is spec-bound, not capacity-bound. THE UPDATED PIPELINE for
+the post-sketch phase: the spine-holder writes the block-specs (each: the exact statement,
+the hint, the acceptance test = the build), the farm (10-20 concurrent) executes the
+conversion blocks in parallel, the kernel-check is automated (the lake build per block),
+the spine's serial part is only the dependency-ordered blocks and the review. THE
+HONEST-BOTTLENECK SHIFT: from farm-capacity to SPEC-WRITING QUALITY (a bad spec wastes a
+subagent-run) and to the discovery-blocks (the math-gaps - the spine's job). The 30-50
+block estimate stands; the serial-week estimate compresses further with this ceiling.
+- No P vs NP claim. Circle unchanged.
