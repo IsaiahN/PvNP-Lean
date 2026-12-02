@@ -12663,3 +12663,36 @@ heavy builds (the kernel mega-evals) and the memory-heavy campaigns (the n=16's
 multi-GB masks) do not run simultaneously; the queue order: the tree-proof build ->
 the n=14's s=31/32 relaunch -> the n=16 smoke retry -> the full n=16 campaign.
 - No P vs NP claim. Circle unchanged.
+
+RUN 268 - THE ZOMBIE PROCESS DIAGNOSIS (the memory-events' true root cause, found and
+killed): an ORPHANED lean build process was holding a 30.5 GB working set - the crashed
+mega-rfl's kernel evaluation, left running when its parent shells died in the server
+restarts. It explains EVERYTHING: the numpy allocation failures (the s=31/32 rungs, the
+n=16 smoke), the 98 percent memory load, and possibly both server restarts. KILLED; the
+python interpreter recovered immediately (the thread-creation errors cleared). THE
+RELAUNCHES on the freed 30.5 GB: (1) the tree-proof build (the 31-explicit-rw form);
+(2) the n=14's s=31/32 rungs; (3) the n=16 smoke retry. THE OPERATIONS LESSON: the
+background builds that crash leave orphaned kernels - the process-census (not just the
+memory-census) is part of the recovery checklist. The zombie's memory signature (the
+30.5 GB working set) would have been visible in the earlier censuses had the process
+list been checked alongside the RAM counters - the lesson is stamped.
+- No P vs NP claim. Circle unchanged.
+
+RUN 269 - THE MATHLIB DECISION (the user's correction, the re-weighing): the terminology
+untangled first - Mathlib is FREE and open-source; the program's "Mathlib-free" design
+meant WITHOUT the Mathlib DEPENDENCY (a compile-speed and control choice for the early
+toy proofs), not anything about cost - the wording was misleading and is corrected.
+THE RE-WEIGHING: the preservation-argument's candidate content (the Lupanov-flavored
+counting-selection, the user's pointer) needs MATURE mathematics - counting arguments,
+probability structure, LP-duality formalism - which Mathlib has formalized at
+professional grade over years. Hand-building those atoms reimplements that badly and
+slowly; the subagent-farm parallelizes our work but not its quality. THE DECISION:
+IMPORT MATHLIB. The costs (the large initial build, the version-lock discipline, the
+existing receipts re-verifying under the new environment) are one-time-ish and the
+re-verification of the 13 receipts is the acceptance test (they use only core features
+and should be unchanged). THE BENEFITS: the mature counting/probability/duality layer
+the Lupanov-selection argument needs, plus the LP-duality and probability formalism
+the conversion-farm's body-blocks will reach for. THE SEQUENCE: the Mathlib import ->
+the receipts' re-verification (the acceptance test) -> the Lupanov-selection argument
+session -> the formalization sprint.
+- No P vs NP claim. Circle unchanged.
