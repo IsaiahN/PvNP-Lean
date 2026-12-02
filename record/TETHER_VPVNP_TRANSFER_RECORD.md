@@ -13612,3 +13612,32 @@ the printable C5 sub-case, the exact-LP upper side open), but the predict-
 then-confirm chain is now: 2 windows + 1 extension-rung, 11 collapse
 predictions, 0 misses.
 - No P vs NP claim. Circle unchanged.
+
+RUN 316 - THE n=14 EXTENSION COMPLETE (tau(14) >= 33) + THE n=16 PRE-REGISTRATIONS:
+THE LANDING: n=14's s=32 rung = WITNESS (nu* = 33.0 > 32) - tau(14) >= 33.
+BOTH extension rungs landed INTEGRAL (nu* = s+1 exactly at s=31 AND s=32) -
+the second bite's zone exited cleanly and the integral regime continued; the
+twice-killed item is COMPLETE, zero losses thanks to the split architecture.
+THE CHAIN ROLLED INTO ITS LAST PHASE: the n=16 probe (rung_npar 16 25 3 16,
+3 workers + the orchestrator, all matched to the chain shell - zombie scan
+clean). THE MEMORY-BUDGET RULING: the def-upgrade + R12A + CheckS12 bundle is
+UNBLOCKED by the campaigns' completion but the n=16 probe is itself the
+memory-heavy campaign now (its past simultaneous launch triggered a restart) -
+R12A STAYS SEQUENCED behind it.
+THE n=16 PRE-REGISTRATIONS (stated BEFORE the probe's data, per the FILTER
+discipline - the predictions that would CONFIRM or FALSIFY the law-set):
+(P-1) THE WIDTH-COLLAPSE: the hit-zone predicted ~s=16-24 (the run-254
+near-linear scaling from s0(12)=10=n-2, s0(14)=14=n); the width must collapse
+there and stay wide at the integral rungs - the alternation clause included.
+(P-2) THE TRACK LAW: nu* <= s+1 with the small-denominator lags; the observed
+denominator classes extend the census (halves, thirds, quarters at n=14's
+duals) - ANY new denominator class is the datum; a lag with a LARGE denominator
+(growing q) is the track law's FALSIFIER.
+(P-3) THE TRACK-2 SHIFT-LAW: the AND-class entry-shift stays +9 (or the law
+breaks visibly) and the OR-polarity split (13/14) persists; the island-clamp
+(the E-floor at the hit rungs) should reappear at n=16's hit-zone.
+(P-4) THE ISLAND-START: s0(16) in ~16-18 (the near-linear law's third point -
+the two-point law priced; the third point is its first real test).
+(P-5) THE CEILING: the probe covers s=25..3 (the arg order as recorded) - any
+COLLAPSE in the covered range is the window's tau-bound datum.
+- No P vs NP claim. Circle unchanged.
