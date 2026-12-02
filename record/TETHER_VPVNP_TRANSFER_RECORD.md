@@ -12929,3 +12929,28 @@ relaunches in the sequenced order (the tree-build first - the memory-light). THE
 THINK-AHEAD: the n=14's s=31/32 complete the window to s=32; the n=16 probe validates
 the depth-law; the paper-sketch sessions queue after. THE USER decides the sequencing.
 - No P vs NP claim. Circle unchanged.
+
+RUN 278 - THE STEP-6 CHAIN'S RE-FRAME (the user's "remember our fix" hunt, the record's
+answer): the four-block chain (the library's-build -> the validation -> the dual-object
+-> the bridge) was framed with its HEAD ALREADY CLOSED and its tail mis-framed at
+instance-level. THE FINDINGS:
+ (1) BLOCKS 1-2 ARE CLOSED: the library's-build and the validation landed at run 276
+     (the 38,686 witnesses, the zero eval-mismatches, the 269-signature dense library,
+     the n<=5 toy-ground's validation) - the composition-library's instrumented design
+     was the fix for the chain's head, delivered before the chain listed them pending.
+ (2) THE GRANULARITY LAW'S PROMOTION FIXES THE TAIL: the dual-object (block 3) was
+     framed instance-level (TQ-1's bespoke minimal-weight hard distribution) - THE
+     PROMOTED FORM: the dual-object is the SONG'S RESISTANCE-OBJECT (R_s) instantiated
+     on the circuit substrate - the song's abstract vocabulary's deliberately-neutral
+     placeholder, already written. The transcription-lemma L2's circuit-form is the
+     construction. THE BRIDGE (block 4) was framed as a single undefined crossing -
+     THE PROMOTED FORM: the bridge is the SONG'S TRANSCRIPTION-LEMMAS L1-L5's
+     circuit-forms, keyed to the body-draft's blocks exactly as the song's section 3
+     specifies.
+ (3) THE CHAIN'S CORRECTED STATE: blocks 1-2 closed; blocks 3-4 = the SONG'S
+     CIRCUIT-COLUMN INSTANTIATION - the sole G-cell the song's table honestly names.
+ THE CONVERGENCE: the chain, the song's instantiation-table, and the Granularity Law
+ all point at ONE work-list - the circuit-column's instantiation. The hunting-back
+ confirmed: our fix was already in the record twice - the composition-library's build
+ (the head) and the song's abstract statements (the tail's class-level embedding).
+- No P vs NP claim. Circle unchanged.
