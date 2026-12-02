@@ -12790,3 +12790,31 @@ G8 the explicit-function side empty beyond our own receipts. THE CONVERGENCE REA
 the web's missing satellites are precisely the program's next formalization targets -
 the constraint-web and the proof-body are the same work-list.
 - No P vs NP claim. Circle unchanged.
+
+RUN 274 - THE COMPOSITION-LIBRARY PROPOSAL (re-stamped: the restart killed the original
+stamp before the push): the DNF-to-circuits crossing's candidate method:
+ - THE PROPOSAL: the recursive-condensation library - the reducible-but-unique circuit
+   chain-sequences with the reduced-Boolean signatures (reduced-b1{and|or|XOR}
+   reduced-b2{...} ... = ?), composable; the short-circuiting rules on the gate +
+   reduction-output pairs; the tally-and-promote cache; the ADAPTIVE CAP (the total DFS
+   chain-depth as the cap, the divisor TCD/N chosen by the recurrence-count of that kind
+   - the anti-magic-number design).
+ - THE LITERATURE MAPPING: THE COMPOSITION-ARITHMETIC = THE KRW COMPOSITION CONJECTURE's
+   toy-instrumented form (the survey's section 1(e): the strongest shape-coincidence with
+   the weakest epistemic footing - THE CORE MECHANISM IS A DECADES-OLD UNPROVEN
+   CONJECTURE; the proposal instruments it at toy scale, it does not break the wall);
+   THE SHORT-CIRCUITING = CONSTANT PROPAGATION (the compiler-theory classic, sound);
+   THE LIBRARY'S SHARED-STRUCTURE = THE BDD MECHANISM (the canonical shared-subgraph
+   representation - the composition-library is the BDD's sharing generalized to
+   chain-fragments); THE TALLY-AND-PROMOTE = MEMOIZATION (the DP standard, sound);
+   THE ADAPTIVE CAP = adaptive partitioning (the BDD's sharing-count is the
+   recurrence-measure's analogue).
+ - THE PAPADIMITROU POINTER ADOPTED: the Computational Complexity text's DNF-vs-circuit
+   reductions chapter = the survey's next read (the reductions inventory).
+ - THE TOY-TESTABLE ROUTE: the composition-library's mechanics are buildable and
+   validatable against the brute-force circuits at the toy's range (the n<=5 ground -
+   the census's entry: the minimum-circuit catalogs complete only at n=4): build the
+   library, check every small circuit's composition-decomposition against the
+   brute-force minimum. THE FALSIFIABLE TEST - the Substrate-Invariance conjecture's
+   layer-3 method's kernel-checked testbed extended to the third substrate.
+- No P vs NP claim. Circle unchanged.
