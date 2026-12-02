@@ -12329,3 +12329,26 @@ integral at s+1 (the pairs netting +1 everywhere). The A-sets grow ~+11/rung at 
 extension runs to s=22; the island's exit (where the alternation stops and the clean
 track resumes) is the datum that completes the scaling-law's shape.
 - No P vs NP claim. Circle unchanged.
+
+RUN 248 - THE DEEP-PREDICTION VALIDATION PROTOCOL (the user's design, adopted and stamped):
+THE SENSITIVITY LEMMA (identified in the known math): deterministic recursions amplify
+early deviations - Lyapunov/error-amplification in dynamical systems, LP sensitivity
+theory in optimization. THE VALIDATOR: a rule with small systematic bias diverges from
+the true ladder at depth; CONVERSELY, matching deep checkpoints rules out small-bias
+explanations - the deep-match is hard to fake. THE PROTOCOL:
+ (1) the committed rule (two-track, run 245) PREDICTS the deep windows: the E-rows, the
+     nu*-sequences, the island positions for n=16, 18, and the structural fingerprint
+     (the format and segments) for beyond;
+ (2) the actuals COMPUTE feasibly: n=16 (43M patterns, ~344MB bitmasks - hours), n=18
+     (~387M, feasible), n=20 (~3.5B, ~28GB - borderline against 60 GB);
+ (3) the MATCH validates (strong evidence, hard to fake under the sensitivity lemma);
+     the MISMATCH falsifies instantly - the falsification loop at depth.
+THE EPISTEMICS (honest): deep-match + sensitivity is NOT formal proof - the proof is the
+Lean loop-body (the one-step argument, run by induction); the two COMPOSE: validation
+now, certification in parallel. THE COMPLEXITY-CLASS PRE-WORK: the toy's decision
+problem (does an s-DNF classify A) is NP-hard via the covering-radius analogue and in
+EXPTIME by enumeration - decades of known technique constrain the answer's shape as
+checksum material. THE IMMEDIATE EXECUTABLE: the committed rule's first deep test is
+n=16's E-row and nu*-sequence (the vectorized builder handles it) - queued after the
+n=14 island-exit hunt completes.
+- No P vs NP claim. Circle unchanged.
