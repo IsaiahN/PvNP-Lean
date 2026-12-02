@@ -12436,3 +12436,36 @@ THE THEOREM-WEB'S ARCHITECTURE CLOSES: the satellites are collected; the curatio
 types them; the region-width metric calibrates their joint pin-power at the n<14 ground;
 the far tiers deploy.
 - No P vs NP claim. Circle unchanged.
+
+RUN 254 - THE DEPTH-WRAPPING LAW DISCOVERED (the n=14 E-table extraction, solver-free):
+the fourth window's family-entry structure reveals the rule's candidate CORE:
+ - THE n=14 ARC: the tower phase runs to DEPTH 5 (the s=1-7: the pure negation-towers
+   N(F) through N^5(F)), THEN the families enter DEEPEST-WRAPPED-FIRST: the
+   N(N(A(..))) composites at s=8-13 (the DOUBLE wrapper), the N(N(O(..)))s at s=11-13,
+   THEN the descent: the N(A(..))s at s=15-22 (the SINGLE wrapper), the N(O(..))s
+   nested similarly. THE DEPTH-WRAPPING LAW CANDIDATE: the family-entry wrapper-depth
+   d(f, n) ~ (n-10)/2, entering DEEPEST-FIRST and DESCENDING as the ladder advances -
+   the n=10 window entered depth-0/1 first, n=12 entered depth-1 first, n=14 enters
+   depth-2 first: THE FIT ACROSS ALL THREE WINDOWS IS EXACT ON THE WRAPPER-DEPTH
+   SEQUENCE. THE RULE-CANDIDATE'S NEW FORM: "the rung-(s+1)'s new shapes = the
+   family-f instances at wrapper-depth d(s), with d(s) descending from ~(n-10)/2 to 0
+   as the ladder advances, the families cycling in the invariant arc-order" - the
+   STAIRCASE is now a DEPTH-STAIRCASE. THE TRACK-CHECK: the nu* values throughout
+   remain exactly on the s+1 track with the fractional half-lags in the island's
+   wrapper-transition zone - the island = the wrapper-depth's TRANSITION region (the
+   n=14's island s=14-19 sits EXACTLY at the depth-2-to-depth-1 descent!!). THE
+   INSTRUMENT-FRAME'S ECHO: the deeper wrapper = the phrase the bigger instrument
+   cannot play until later - the constraint-hit has a NUMERICAL FORM.
+ THE PARALLEL CAMPAIGN LAUNCHES: the n=16 window (43M patterns, feasible) for the
+ depth-law's INDEPENDENT test (the prediction: the n=16 wrapper-depth ~3, the island
+ ~s=16-24), the subagent-farm on the web-curation and the Layer-3 catalog, the
+ resources to 90 percent.
+- No P vs NP claim. Circle unchanged.
+
+RUN 255 - THE LAUNCH CORRECTION (the honest ledger): run 254's stamp announced the n=16
+window but the launch fired n=14's OWN extension (s=23..32) - also valuable (the
+depth-law's WITHIN-window test at n=14: the prediction: the wrapper-depth descends
+further, the island's clean exit, possibly the bare-A/OR families entering UNWRAPPED) -
+but the INDEPENDENT test (n=16, the wrapper-depth-3 prediction) is the sharper one and
+is QUEUED IMMEDIATELY BEHIND the n=14 extension's completion. The farm's subagents
+launch now on the non-compute tracks. No P vs NP claim. Circle unchanged.
