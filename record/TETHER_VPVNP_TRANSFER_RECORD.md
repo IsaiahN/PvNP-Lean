@@ -12352,3 +12352,26 @@ checksum material. THE IMMEDIATE EXECUTABLE: the committed rule's first deep tes
 n=16's E-row and nu*-sequence (the vectorized builder handles it) - queued after the
 n=14 island-exit hunt completes.
 - No P vs NP claim. Circle unchanged.
+
+RUN 249 - THE COMPLEXITY CATEGORIZATION OF THE LADDER (the user's push, the census):
+THE QUANTITIES: the pattern space = 3^n; the input-point space = 2^n; the ladder's
+rung-count = s; the A-set description = poly(s*n) bits.
+THE CLASS TABLE for the ladder at n=10000, s=10000:
+ - THE PER-RUNG VERDICT (does A resist every s-term DNF?): time = Theta(3^n * poly) =
+   2^Theta(n) = the single-exponential class E (DTIME(2^O(n))); the resistance-claim is
+   coNP-form (a classifying DNF is the poly-checkable counterexample-witness);
+ - THE PER-RUNG SOLVE (does an s-cover exist?): NP-HARD (the set-cover analogue,
+   McLoughlin-corroborated); the cover itself is the poly-checkable witness;
+ - THE FULL LADDER RUN (s rungs): time = 2^Theta(n) (still E - the rung-count is
+   polynomial in the picture); space = poly(s*n) => PSPACE. NOT 2-EXPTIME, NOT BPP -
+   the ladder is single-exponential-time, polynomial-space.
+THE CLASS CONNECTION THAT MATTERS: E is EXACTLY the neighborhood of the program's
+fourth premise (E hard for subexponential-size circuits). The toy ladder does not
+merely resemble that premise's territory - it RUNS inside E. The toy's verification
+problem lives in the same class as the premise we need discharged.
+THE HONEST REVISION OF "PHYSICALLY IMPOSSIBLE": the class labels say WHAT SHAPE of
+computation n=10000 is (single-exponential time, poly space - theoretically finite,
+a theorem-level object); the physics says the CONSTANTS kill the engineering (10^4771
+operations). Asymptotics and physics agree on the wall's existence but measure it in
+different units - the theory's units are the ones the premises are written in.
+- No P vs NP claim. Circle unchanged.
