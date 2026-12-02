@@ -12317,3 +12317,15 @@ HONEST-BOTTLENECK SHIFT: from farm-capacity to SPEC-WRITING QUALITY (a bad spec 
 subagent-run) and to the discovery-blocks (the math-gaps - the spine's job). The 30-50
 block estimate stands; the serial-week estimate compresses further with this ceiling.
 - No P vs NP claim. Circle unchanged.
+
+RUN 247 - THE ISLAND'S INTERIOR ALTERNATES AT n=14; THE WIDTH SCALES: s=18 landed
+FRACTIONAL (18.5) - the n=14 island's sequence so far: 14f/15i/16f/17i/18f - the
+ALTERNATION inside the island, mirroring the n=12 island's own opening (10f/11i/12f).
+THE CANDIDATE LAW (priced): the island is an ALTERNATING-INTERIOR ZONE whose start and
+width both scale with n - the n=12 island ran 3 rungs deep, the n=14's is 5+ and
+counting. The track-invariant holds throughout: every fractional rung at s+1-0.5, every
+integral at s+1 (the pairs netting +1 everywhere). The A-sets grow ~+11/rung at n=14
+(150 points at s=18) - the growth-rate scales with n as noted. THE WINDOW-CLOSURE: the
+extension runs to s=22; the island's exit (where the alternation stops and the clean
+track resumes) is the datum that completes the scaling-law's shape.
+- No P vs NP claim. Circle unchanged.
