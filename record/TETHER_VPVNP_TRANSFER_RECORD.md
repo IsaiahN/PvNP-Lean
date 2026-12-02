@@ -13641,3 +13641,16 @@ the two-point law priced; the third point is its first real test).
 (P-5) THE CEILING: the probe covers s=25..3 (the arg order as recorded) - any
 COLLAPSE in the covered range is the window's tau-bound datum.
 - No P vs NP claim. Circle unchanged.
+
+RUN 317 - THE BEAT: THE P-1 HARNESS PREPPED + THE PROBE MONITORED:
+THE ZOMBIE SCAN: clean - the n=16 orchestrator + a ROTATING worker set (the
+early workers finished their rungs; fresh spawns took the next ones), all
+matched, ~1.1 GB total. THE PROBE IS CYCLING THROUGH RUNGS.
+THE LIGHT EXECUTION (the prep audit's item): the P-1 test harness BUILT
+(region_width_n16_remeasure.py - the width instrument parameterized to n=16,
+same machinery, the quarter-capable weight classes carried) - READY to launch
+the moment the n=16 rungs land; the P-1 prediction (the hit-zone ~s=16-24
+collapse + the alternation) gets tested on arrival, zero lag between data and
+test. THE SEQUENCING: R12A + the def-upgrade stay behind the probe (the
+memory-budget; the probe's per-rung pattern-space phase is the heavy part).
+- No P vs NP claim. Circle unchanged.
