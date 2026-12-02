@@ -13081,3 +13081,13 @@ ONE HEAVY AT A TIME in the single shell (the restart-storm's lesson, load-bearin
 THE INVENTORY: {the chain: RUNNING x I x RUNNING x heavy x class-level}. The
 light tracks (the rule-confirm, the Lupanov-selection) stay CPU-light-side.
 - No P vs NP claim. Circle unchanged.
+
+RUN 288 - THE HEARTBEAT RESTARTED AT THE 20-MIN CADENCE (the user's request):
+the 10-min beat (aut_236c545a30012Y37SYEVDz5UkA, 8 firings, all clean) deleted;
+the 20-min beat created in its place: aut_23712dd660017zx8kTQad6RW9o, trigger
+every-20-minutes tz America/Chicago, same prompt (the full-autonomy beat: the
+zombie-scan, the full-schema inventory, the tandem-optimization + the
+granularity audit, the priority-rearrangement + execution, the stamp; NO
+auto-launches beyond the beat's own authority; the memory-budget's rules the
+only constraint), delivered to this session. THE FIRST FIRE: 08:25:12-06:00.
+- No P vs NP claim. Circle unchanged.
