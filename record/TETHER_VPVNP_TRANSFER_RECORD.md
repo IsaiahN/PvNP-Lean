@@ -13654,3 +13654,25 @@ collapse + the alternation) gets tested on arrival, zero lag between data and
 test. THE SEQUENCING: R12A + the def-upgrade stay behind the probe (the
 memory-budget; the probe's per-rung pattern-space phase is the heavy part).
 - No P vs NP claim. Circle unchanged.
+
+RUN 318 - THE TIER-2 TRANSLATION AUDIT (the light item, class-level):
+record/data/tier2_translation_audit.md - the web's 12 translation-needed
+filters classified by check-form at the n<=14 ground: GROUP A (DATA-CHECKABLE
+NOW): F-T2-09 (the measure chain s<=bs<=deg<=D<=C as a consistency self-test
+on the toy's ON-set indicator - the harness is the next light build) and
+F-T2-07/F-T2-08 jointly (the Tseitin anti-correlation + the BSW
+one-directional predictor, one analysis pass over the persisted shape-entry
+data). GROUP B (STANDING DISCIPLINE, 4): F-T2-04 (the program's constructions
+COMPLIANT by construction - the receipts are per-window), F-T2-05/06 (the
+Cook-Reckhow/Czerner ceilings - instantiated by the HARD RULE), F-T2-10 +
+F-T2-03 (the scope pins). GROUP C (SCOPE-DEPLOYABLE, 2): F-T2-01 (the parity
+filter - fires on the first parity-side claim), F-T2-11 (the GL lower filter
+- fires on predictor claims). GROUP D (INSTRUMENT-NEEDED, 2): F-T2-02 (the
+Shannon-Lupanov DNF-volume count - the naive enumeration explodes; the
+counting instrument is a named future build), F-T2-12 (the DP separation -
+the least toy-shaped). THE BOTTOM LINE: the tier-2 layer adds no heavy work -
+its checkable half rides persisted data; the two Group-A items are the queue's
+next light slots. THE HEAVY LANE: the n=16 probe continues (one worker deep in
+a long rung at the last census); the def-upgrade + R12A bundle stays
+sequenced.
+- No P vs NP claim. Circle unchanged.
