@@ -13579,3 +13579,20 @@ predict-then-confirm cycle in the region-width program. THE COSMETIC: the
 printed summary header says n=12 (a hardcoded title line) - the JSON's n
 field is 14 (correct); noted for the next instrument pass.
 - No P vs NP claim. Circle unchanged.
+
+RUN 314 - THE s=31 RUNG LANDED (tau(14) >= 32) + THE WIDTH-EXTENSION LAUNCHED:
+THE LANDING: n=14's s=31 rung = WITNESS (nu* = 32.0 > 31) - the ceiling bound
+extends: tau(14) >= 32. THE VALUE: nu* = 32.0 EXACTLY = s+1 - an INTEGRAL rung,
+no lag, on-track (the track law holds at the deep extension). THE ONE REMAINING
+WORKER (89 CPU-min) grinds s=32 - the twice-killed item's final rung.
+THE LIGHT EXECUTION: the n=14 width-instrument RE-LAUNCHED over the extended
+ladder (sh_237eed8520010HBJDpNsuqPLP3) - the s=31 row auto-loads; THE
+PRE-REGISTERED PREDICTION for the new rung: s=31 is INTEGRAL (nu* = s+1
+exactly), so the C5-collapse law predicts a WIDE width at s=31 (the collapses
+live at the degraded rungs only) - a third-window test of the two-window
+regularity, on the NEWEST data the moment it exists. THE INVENTORY:
+{campaigns: RUNNING x I (s=32 in flight) x RUNNING x heavy x class} /
+{width-extension: RUNNING x II x RUNNING x light x class} / {the def-upgrade +
+R12A + CheckS12 bundle: BLOCKED-by-the-campaigns x heavy x class} / {the n=16
+probe: queued}.
+- No P vs NP claim. Circle unchanged.
