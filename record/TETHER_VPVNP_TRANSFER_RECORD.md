@@ -13984,3 +13984,20 @@ instrument: kill-and-revise if it exceeds ~2 more hours without output).
 THE LANES: the probe's workers deep in the n=16 rungs (no landings yet);
 the harness at ~84 CPU-min.
 - No P vs NP claim. Circle unchanged.
+
+RUN 336 - THE HARNESS REVISION EXECUTED (the pre-named trigger fired):
+THE ZOMBIE SCAN: clean - the probe's workers deep in the n=16 rungs (up to
+~2.5 GB each, all matched, no landings yet - the early rungs are the longest).
+THE TRIGGER: the F-T2-09 harness crossed the pre-named threshold (98 CPU-min,
+no output - the exact-DT recursion is impractically slow: the memoization
+keys are the point-tuples, the recursion exponential in practice). THE
+REVISION (per the pre-named plan): the harness killed and revised - the FAST
+FOUR (sensitivity, block sensitivity, degree, certificate complexity) run
+now; D (the exact DT depth) DEFERRED as the chain's named member with the
+honest note (deg <= D <= C is the literature's own proven inequality, not
+independently verified here; the exact-D instrument is the named future
+build - its NP-hardness is literature's own fact). THE REVISED RUN RELAUNCHED
+(sh_238d50085001AqU6WN63rIUuqy) - the block-sensitivity packing remains the
+slow part but bounded. THE QUEUE: B1b (the LP-structure work) is the next
+session's head.
+- No P vs NP claim. Circle unchanged.
