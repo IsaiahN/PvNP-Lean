@@ -13292,3 +13292,26 @@ chunk-derived form needs no eval. The R12A build follows the composition's
 bank in the same lake invocation.
 THE MEMORY BUDGET: 34 of 56 GB, one heavy, matched shell - compliant.
 - No P vs NP claim. Circle unchanged.
+
+RUN 298 - THE SEVENTH CRASH + ATTEMPT FIVE + THE FAILSAFE STANDING:
+THE CRASH: the seventh restart killed the composition build at 34 GB - the
+composition phase's FOURTH death. THE ACCOUNT: zero chunk-work losses held (the
+eight C-files + Statement remain banked across every kill today); the
+composition itself remains the one unbankable unit at the current split.
+THE DECISION (full authority): attempt FIVE launched with the SAME command
+(sh_2378c3421001j2OTakT4Ny9Yup, PID 1456) - the composition is ~70 percent
+through its known-completable 47.5 GB profile and yesterday it DID complete at
+this profile (Rung12w banked before R12A's 21:01 landing); the restart-storm is
+a window problem, not an impossibility. THE FAILSAFE (prepped, NOT applied -
+editing the file mid-build would invalidate the running trace): the one-line
+chunk-derived replacement of the composition's rfl
+(have key : allW12 11 0 = allW12 10 0 && allW12 10 1024 := rfl;
+ exact (Bool.and_eq_true _ _).1 (key ▸ wchunk12_0)-form, no kernel-eval) -
+executes on a FIFTH composition death, with the caveat recorded: the
+slot-scaling evidence (the C-files at <=5 GB per 8192 slots) does NOT predict
+the composition's 34 GB from its 1024-slot rfl, so the true hog inside the
+composition is NOT yet identified - the failsafe may not fix it; if attempt
+five dies AND the failsafe build still peaks, the diagnosis session gets the
+next slot (an isolated minimal-file bisection: the rfl alone vs the simp alone,
+two tiny files, two data points).
+- No P vs NP claim. Circle unchanged.
