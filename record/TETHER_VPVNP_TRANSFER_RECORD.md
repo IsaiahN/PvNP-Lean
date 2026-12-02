@@ -13908,3 +13908,23 @@ THE INVENTORY: {the pre-test: RUNNING x I->II bridge x RUNNING x light x
 class} / {the probe + the harness: RUNNING, monitored} / {Block1.lean: next
 on the pre-test's verdict}.
 - No P vs NP claim. Circle unchanged.
+
+RUN 332 - B1'S EMPIRICAL CYCLE COMPLETE (the naive form falsified, the re-solve form confirmed):
+THE PRE-TEST DID ITS JOB BEFORE ANY LEAN BLOCK: the naive extension (the
+frozen weights, p added at 1) is FALSIFIED - 0/65 feasible on the record's
+actual rule-selections (the merge cubes of p with the support are admissible,
+violating feasibility everywhere). THE V2 PRE-TEST (the nu* census - the
+re-solve form, the body draft's own word): CONFIRMED - every integral->
+integral step is EXACTLY delta = +1.00 (25+ instances across n=12 and n=14,
+zero violations); every fractional step is +0.5 REPAIRED (+1.5/+1.0 next, the
+pair-net +1/rung); NO delta ever <= 0. B1'S PAPER-FORM CORRECTED: the
+mechanism is the re-solve (the extended system's optimum), the construction
+route is the ADJUSTMENT or the direct LP-structure route - the naive addition
+is off the table. THE BODY'S DISCIPLINE WORKING: the empirical pre-test
+caught the wrong mechanism for free (the falsifier fired on the FORMULATION,
+not on the claim - the claim's re-solve form stands supported). THE QUEUE:
+B1's statement is now pinned on the corrected mechanism; the next items:
+the LP-structure route's precise Lean form (Block1.lean's target), then B2's
+paper-form. THE LANES: the n=16 probe's workers deep (no rung landings yet -
+the early rungs are long); the F-T2-09 harness still grinding (50+ CPU-min).
+- No P vs NP claim. Circle unchanged.

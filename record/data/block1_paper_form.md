@@ -24,23 +24,28 @@ I.e. **ν*(A_s ∪ {p}) ≥ ν*(A_s) + 1** — the packing gains a full unit per
 separated addition. This is C3's integral case; B2 handles the fractional case
 (the stall).
 
-## 2. THE PROOF ROUTE (three obligations)
+## 2. THE PROOF ROUTE (three obligations) — CORRECTED BY THE PRE-TEST (run 332)
 
-- **(O1) the feasibility side:** the extended weight-vector w' = w ∪ {p ↦ 1} stays
-  feasible — every admissible cube Q ∋ p carries w'(Q) ≤ 1. The mechanism per the
-  body draft: the cube-adjacency structure of the toy's separated points — p's
-  addition requires the cubes containing p to have carried no other weight. The
-  obligation reduces to a **cube-separation property**: for every support point q
-  and every admissible cube Q containing both p and q, w(q) must be absorbed.
-  *The precise toy-form of this property is B1's first sub-lemma (to be pinned
-  against the actual cube definition in Statement.lean — the tightest-cube merge
-  machinery of the calibration instrument is the guide).*
-- **(O2) the mass side:** Σw' = Σw + 1 ≥ s+2 — arithmetic, trivial.
-- **(O3) the integrality at the measured rungs:** the toy's measured duals are
-  dyadic (halves; thirds and quarters observed at the deep rungs) — the lemma's
-  statement is the ≥ form (no integrality assumption needed); the exact-s+2
-  landing is the track law's own prediction, checked by B2's stall-condition
-  outside the hits.
+**The pre-test's catch (the empirical cycle, complete):** the NAIVE extension
+(w frozen, p added at weight 1) is **FALSIFIED** — 0/65 feasible on the record's
+actual rule-selections (the merge cubes of p with the support are admissible,
+so the frozen-weight combo violates feasibility everywhere). The correct
+mechanism is the body draft's own word: **RE-SOLVING** — the claim is about the
+extended system's optimum, not the frozen extension.
+
+**The re-solve form's empirical support (the v2 pre-test, the nu* census):**
+- every integral→integral step: **Δν* = +1.00 exactly** (25+ instances,
+  n=12 s=13..25 and n=14's clean runs — zero violations);
+- every fractional step: Δ = +0.5, **repaired** (+1.5/+1.0 next) — the
+  pair-net +1/rung average, B2's exact territory;
+- **no delta ever ≤ 0** — the packing never shrinks.
+
+- **(O1) the feasibility side (the corrected form):** B1 must CONSTRUCT the
+  extended dual by ADJUSTMENT — the weights re-solved on the extended system —
+  or prove the bound directly from the LP structure: the separation condition
+  buys the re-weighting room. The naive-addition construction is off the table.
+- **(O2) the mass side:** unchanged (arithmetic).
+- **(O3)** unchanged (the ≥ form needs no integrality).
 
 ## 3. THE PROOF ROUTE'S CORE MOVE (LP duality)
 
