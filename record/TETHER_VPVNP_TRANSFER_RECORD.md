@@ -12136,3 +12136,16 @@ SIXTEENTH consecutive) - tau(12) >= 26, the falsification-margin over the sqrt(2
 then +20). THE LADDER: s=9..25 all WITNESS. THE QUEUE: the s=26..28 rungs finish the
 range, then n=14 fires per the run-231 policy regardless.
 - No P vs NP claim. Circle unchanged.
+
+RUN 238 - THE 4-HOUR WALL HIT; THE FOURTH WINDOW LAUNCHES: the re-ranged sweep landed
+s=21..25 (ALL WITNESS, all on the s+1 track - the sixteenth straight at s=25) before the
+wall-time killed the s=26..28 workers mid-solve (nothing partial persists - the per-rung
+persistence only records completions, so nothing was corrupted). tau(12) >= 26 STANDS as
+the bound; the sqrt(2)-falsification (run 236, the margin +2 and widening) is recorded.
+THE POLICY EXECUTED (run 231's spirit): the tau(12) hunt's exact value is deprioritized -
+THE n=14 CAMPAIGN LAUNCHES NOW (rung_n14.py, the vectorized fourth window, s=3..12, 5
+workers, persisting to record/data/rung_n14_results.jsonl). THE FOURTH WINDOW'S VALUE:
+the E-table's decisive test (the family-entry stretch), the fourth point on the depth/
+ceiling/track curves, and the island-question's answer (mid-ladder-general or
+window-specific). The n=12 hunt's s=26+ extension queues behind the n=14's completion.
+- No P vs NP claim. Circle unchanged.
