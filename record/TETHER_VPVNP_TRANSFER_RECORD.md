@@ -12954,3 +12954,24 @@ instance-level. THE FINDINGS:
  confirmed: our fix was already in the record twice - the composition-library's build
  (the head) and the song's abstract statements (the tail's class-level embedding).
 - No P vs NP claim. Circle unchanged.
+
+RUN 280 - THE FULL-AUTONOMY BEAT EXECUTED: the granularity-law's audit + the launches.
+ (1) THE GRANULARITY AUDIT: the Track-2's laws (the flat-shift, the wrapper-invariance)
+     are CLASS-level (the across-window entries) and their VERIFICATION is the
+     class-level test (the four-window comparison) - PROMOTED to the rule-confirm's
+     session. The n=16 probe's FULL-ladder-range was INSTANCE-level overreach - PROMOTED
+     to the ISLAND-REGION probe (the s=16..24 class-window). The composition-library's
+     extensions are CLASS-level (the library's growth toward the n=5 completion) -
+     PROMOTED to the next Layer-3 front.
+ (2) THE LAUNCHES: the n=14's s=31/32 relaunch EXECUTED (the light sequential 2-worker
+     form, the background); the n=16 probe QUEUED per the memory-budget (the Mathlib's
+     build is alive and holding the RAM); the tree-proof and the Mathlib builds
+     MONITORED (the legit running processes - the lean's under the 7 GB threshold).
+ (3) THE ZOMBIE SCAN: clean - the lean's at 1879/3890 MB are the active builds, the
+     threshold's exemption (the parent-shells match).
+ THE QUEUE'S REARRANGED ORDER: (1) the n=14's s=31/32 (running); (2) the Mathlib
+ acceptance test (the lean's verdict); (3) the tree-proof's verdict; (4) the n=16
+ probe (after the memory clears); (5) the rule-confirm session (the four-window test +
+ the Track-2 laws); (6) the Lupanov-selection session; (7) the composition-library's
+ extensions; (8) the web's tier-1 filter deployment; (9) the paper-sketch sessions.
+- No P vs NP claim. Circle unchanged.
