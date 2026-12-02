@@ -13770,3 +13770,15 @@ prediction needs the ladder from s=1). THE MEMORY: the n=16 masks ~350 MB x
 workers per the run-266 note - light against the box; the launch waits only
 for the bundle's completion (the sequencing).
 - No P vs NP claim. Circle unchanged.
+
+RUN 324 - THE ALIAS-ORDER FIX (v2) + THE BUNDLE RELAUNCHED:
+THE BUG: my def-upgrade alias edit placed receipt_scan_rung12w (referencing
+receipt_scan_rung12w_full) BEFORE the Full-form's definition - Lean needs
+definition-before-use within a file. THE FIX: the alias block moved AFTER the
+Full-form's proof (v2). THE BUNDLE RELAUNCHED
+(sh_238633fc5001vgJDZ5B3p9r4Ax): the composition rebuilds (fast - the banked
+C-files carry), then R12A, then CheckS12 (the acceptance test). THE HONESTY:
+the def-upgrade's own edit introduced a build-order bug that two build
+attempts caught - the output-reading discipline working (the error line named
+the identifier and the order).
+- No P vs NP claim. Circle unchanged.
