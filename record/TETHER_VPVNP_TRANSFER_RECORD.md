@@ -12469,3 +12469,32 @@ further, the island's clean exit, possibly the bare-A/OR families entering UNWRA
 but the INDEPENDENT test (n=16, the wrapper-depth-3 prediction) is the sharper one and
 is QUEUED IMMEDIATELY BEHIND the n=14 extension's completion. The farm's subagents
 launch now on the non-compute tracks. No P vs NP claim. Circle unchanged.
+
+RUN 256 - THE RESTRICTION-SURVEY INTEGRATED (the subagent's deliverable, verified: 449
+lines, full structure, real provenance - Hastad 1986/1998, Razborov 1985/1987,
+Nechiporuk 1966, KRW 1995, Barrington 1989, Razborov-Rudich 1994, Shannon/Lupanov, and
+more). THE RANKED VERDICT - the three techniques whose recursion-structure looks closest
+to the program's signature: (1) GATE ELIMINATION - the literal ladder T(n) >= T(n-1) +
+yield(n), the quantized per-rung growth matching S3, with a brute-forceable toy-experiment
+candidate; (2) HASTAD'S SWITCHING LEMMA - the depth-minus-one-per-restriction with the
+two-regime parameter split, mirroring S3/S2 though its staggering is geometric not
+alternating; (3) THE KRW COMPOSITION LADDER - the object itself is a +1-per-rung ladder
+in the depth coordinate, the KW-game the closest existing third substrate, but its
+per-rung accrual is the unproven conjecture-content. THE THREE CRITICAL FINDINGS:
+ (i) THE NATURAL-PROOFS BOUNDARY APPLIES TO US: the program's signature-hunt on the
+     circuit substrate is exactly the efficiently-computable natural property
+     Razborov-Rudich 1994 blocks - THE LAYER-3 HUNT MUST TARGET RESTRICTED MODELS (as
+     all six methods do) or live on the explicit-function side. This sharpens the
+     run-240 caveat into a standing constraint.
+ (ii) BARRINGTON'S THEOREM AS THE CONTROL: the literature's own realization of the
+     parity-lesson (the structure survives, the size collapses) - the S5 caution is
+     mandatory and the survey enforces it.
+ (iii) THE FAMILY-ARC (S1) HAS ALMOST NO TOOLKIT ANALOG - only Nechiporuk's
+     restricted-subfunction census touches family shape, with no ordering dynamics -
+     the survey's built-in falsifier-warning against over-committing the
+     Substrate-Invariance Conjecture.
+ THE DELIVERABLE: record/data/layer3_restriction_survey.md with the layer-3 test
+ checklist T1-T5 (the small falsifiable probes per run 241's charter, each with its
+ falsifier stated). THE NEXT: the gate-elimination toy-experiment (the brute-forceable
+ per-variable-yield at the toy's n-range) is the first T-item candidate.
+- No P vs NP claim. Circle unchanged.
