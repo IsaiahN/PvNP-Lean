@@ -13091,3 +13091,26 @@ granularity audit, the priority-rearrangement + execution, the stamp; NO
 auto-launches beyond the beat's own authority; the memory-budget's rules the
 only constraint), delivered to this session. THE FIRST FIRE: 08:25:12-06:00.
 - No P vs NP claim. Circle unchanged.
+
+RUN 289 - THE RULE-CONFIRM SESSION LANDED (the light-side class-level confirm):
+the Track-2 laws tested against track2_shape_entries.json (85 shapes, the
+windows n=10/12/14). THE VERDICTS:
+- LAW B (WRAPPER-DEPTH SHAPE-INVARIANCE): CONFIRMED EXACTLY, 0 violations in
+  85 - the shape-parameters are window-invariant, only the entry-rung moves.
+- LAW A (FLAT-SHIFT): CONFIRMED EXACTLY in REFINED form - the families are the
+  TOP-STRUCTURE classes, not the raw naked-AND/NF split: AND = +9 spread 0
+  (6/6); AND-NEG1 = +11 spread 0 (2/2); OR = +13/+14 split by first-arg
+  polarity (a NEW regularity, the same polarity-split shape as AND-NEG1).
+- THE n=12 ISLAND-CLAMP DISCOVERED as a data-law: 21 pure-wrapper shapes all
+  enter at exactly E9 at n=12 - the island floor is a VISIBILITY CLAMP; raw
+  12->14 comparisons are confounded, clamp-excision restores uniformity.
+- THE DEPTH-LAW CONFIRMED on the pure chains: N^k(F) enters at E=k at n=14
+  (linear in depth); N^4(F) n10:E8 -> n14:E4 - deeper-wrapped enters EARLIER
+  as n grows (the record's depth-law, now with a clean instance).
+PERSISTED: record/data/rule_confirm_track2_verdict.json (+ the two scripts
+rule_confirm_track2.py / _b.py). THE GRANULARITY AUDIT: class-level throughout
+(the laws are per-class claims tested on the full window-data, not per-shape
+hunts). THE NEXT PREDICTION (pre-registered, a FILTER): at n=16 the AND-class
+shift should be +9 again (or the law breaks visibly); the OR-class split
++13/+14 should persist; any new wrapper deeper than N^6 should enter at E=k.
+- No P vs NP claim. Circle unchanged.
