@@ -14048,3 +14048,19 @@ check fixed, the data banked) - the Group-A item CLOSED. THE QUEUE: B1b
 (the A-chain's head) is the next session's work; the C2 filler queued.
 THE LANES: the probe's workers continue (the overnight P-tests armed).
 - No P vs NP claim. Circle unchanged.
+
+RUN 340 - B1b'S OPENING MOVE: THE DUAL-DIFF CENSUS LAUNCHED (the mechanism's empirical form):
+THE ZOMBIE SCAN: clean - the probe's five workers grinding (up to ~3 GB each,
+no n=16 rung landings yet - the rungs are the longest computations the
+program has run). THE A-CHAIN ADVANCE (A1's first concrete work item): the
+record's per-rung dual weight-maps contain the re-solve mechanism's data
+DIRECTLY - the diff of consecutive pairs IS what the +1 re-solve did. THE
+CENSUS (b1b_dual_diff.py, launched sh_238eeaa76001yCuoVKHFIIIbh2): for every
+consecutive rung pair at n=12 and n=14: the entered support points with
+their entering weights, the departed points, the persisting points' weight
+changes - the mechanism's shape, class-level (the whole ladder in one pass).
+THE FEED: B1b's paper-form (the mechanism's constructive rule) reads the
+census - the adjustment rule's empirical shape is the data the proof must
+match. THE HONESTY: the census is DESCRIPTIVE - the mechanism's shape as
+recorded, not a proof; B1b's Lean work pins the rule the census reveals.
+- No P vs NP claim. Circle unchanged.
