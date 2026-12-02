@@ -13390,3 +13390,22 @@ running n=14 campaigns (the memory-budget rule; the restart band is lean
 compile-check LAUNCHED (sh_237a793b9001uxbLwlxudAhy8M) - it imports only the
 banked Statement, needs no R12A, expected ~1-2 GB for seconds-to-minutes.
 - No P vs NP claim. Circle unchanged.
+
+RUN 303 - THE TIER-1 FILTER DEPLOYMENT IS LIVE (exit 0):
+Filters.lean compiled clean against the banked Statement - ALL TEN web filters
+now exist as Lean-checkable types: SEVEN receipt-aliases (F-T1-01 =
+ReceiptGeneral verbatim; F-T1-03 = the four rung receipts; F-T1-06-no5 =
+ReceiptCollapse8; F-T1-07-no12 = ReceiptRung12w - NOW BANKED via the
+composition; F-T1-08 = Receipt7) + the checker forms (the emitted-shape
+antichecker; the load-bound flagger; the mass-checker; the regime-window; the
+separation sub-case; the no-free-lunch floor; the Yao sandwich self-test).
+THE FIX ON THE WAY: the first check caught the Prop-vs-Bool mismatch
+(MutuallySep is a Prop with an unbounded-exists relation, no decide instance) -
+fixed with the bounded Bool mirrors offSeparatedB / mutSepB (the printable
+forms, the Prop versions stay the formal targets). One cosmetic linter warning
+(the unused h binder in anticheckTriple) noted for the next pass.
+THE REGION-WIDTH RE-MEASURE (the deployment's stated purpose) is now
+unblocked-in-principle; the campaign sequencing still gates the heavy items.
+THE STATE: R12A sequenced behind the running n=14 campaigns; the composition
+BANKED (28 s); the campaigns RUNNING.
+- No P vs NP claim. Circle unchanged.
