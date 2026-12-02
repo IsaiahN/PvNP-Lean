@@ -13196,3 +13196,17 @@ rule-confirm DONE (289); the G-cell skeleton DONE (290); the Lupanov session
 DONE (292); next light slots: the paper-sketch sessions (gated on the chain's
 receipts landing) and the web tier-1 filter deployment (READY-NOW, category).
 - No P vs NP claim. Circle unchanged.
+
+RUN 293 - THE SPLIT'S FIRST CRASH TEST PASSED + THE CHAIN RESUMED:
+THE RESTART: the server restarted again (the fifth event), the chain shell
+cancelled - AND THE SPLIT DELIVERED EXACTLY AS DESIGNED: ALL EIGHT C-FILES
+BANKED (.oleans written 8:47-8:54 AM) before the tree died. THE PER-CRASH LOSS:
+ZERO chunk work - the crash cost only the composition + R12A phases that had not
+started. THE BOX: healthy (50.3 GB free), zombie scan clean (no processes).
+THE CHAIN RELAUNCHED (sh_23758611a001U3ef90W6GsD15D, PID 8728): lake SKIPS all
+eight banked C-files and resumes at the Rung12w composition (cheap), then the
+R12A build (the remaining heavy), then CheckS12, then the n=14 s=31/32 rungs,
+then the n=16 probe - one heavy at a time.
+THE LIGHT SIDE: the web tier-1 filter deployment (READY-NOW, category-level) is
+the next light slot, sequenced behind the beats as they come.
+- No P vs NP claim. Circle unchanged.
