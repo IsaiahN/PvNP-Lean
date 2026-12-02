@@ -12569,3 +12569,14 @@ honest (the run-210 note); the hygiene-pass's ledger is three rounds of real
 attempts. THE VALUE CALL: the TrackInv preservation-body draft is the higher-value
 item - the mission's next main-session block.
 - No P vs NP claim. Circle unchanged.
+
+RUN 261 - TWO LADDERS LAND; A SECOND FRACTIONAL ZONE APPEARS AT n=14: (1) the n=12 hunt's
+s=26 landed WITNESS at nu* = 27.0, on-track (the SEVENTEENTH consecutive) - tau(12) >= 27;
+(2) the n=14 extension's first four rungs: s=23 integral (24.0), s=24 FRACTIONAL (24.5),
+s=25 integral (26.0), s=26 integral (27.0) - a SECOND fractional rung at s=24, well after
+the first island's exit (s=20-22 clean). THE CANDIDATE REVISION (priced): the island is
+not a single zone but a recurring constraint-hit pattern - the instrument's limits bite
+REPEATEDLY as the ladder climbs, with the bites' spacing as the law-candidate. The
+track-invariant holds everywhere. The depth-law's within-window test awaits the s=23+
+shape-extraction.
+- No P vs NP claim. Circle unchanged.
