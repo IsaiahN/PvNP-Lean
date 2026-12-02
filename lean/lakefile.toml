@@ -4,3 +4,11 @@ defaultTargets = ["LeanReceipts"]
 
 [[lean_lib]]
 name = "LeanReceipts"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+git = "https://github.com/leanprover-community/mathlib4"
+# THE LOCKSTEP PIN (run 270): the Mathlib tags match the Lean versions - the v4.36.0
+# tag pins the toolchain-matched Mathlib release (the no-rc-jump, no-toolchain change).

@@ -12696,3 +12696,48 @@ the conversion-farm's body-blocks will reach for. THE SEQUENCE: the Mathlib impo
 the receipts' re-verification (the acceptance test) -> the Lupanov-selection argument
 session -> the formalization sprint.
 - No P vs NP claim. Circle unchanged.
+
+RUN 270 - THE T1 GATE-ELIMINATION EXPERIMENT INTEGRATED (the Layer-3 test checklist's
+first item executed, the subagent's deliverable verified): the yield-profile experiment
+- THE VERDICT: BOUNDED. The decisive interior fits (conditioning on the post-ramp rungs
+- the caught-artifact: the first run returned GROWING and the ramp-sensitivity check
+collapsed it, the guard built into the script): the per-rung yield flat in s at BOTH
+windows (t = 0.59 and -0.48, statistically indistinguishable from zero), the mean LEVEL
+stepping up with n (8.5 -> 10.3, the ratio 1.21) - THE SUBSTRATE-INVARIANCE CONJECTURE'S
+PREDICTED SPLIT, read at the toy's side: the structure invariant (the bounded flat
+quantum), the size substrate-dependent (the level scales with n). THE T1 VERDICT: PASS
+on the probe's terms, with the two recorded qualifications (the two-window limit; the
+coin's amplitude is a different currency - the A-points, not the gates). THE BONUS
+NEGATIVE: the island-falsifier FIRED on the yield coordinate - the island lives in the
+nu*-staggering, NOT in the yield profile (the longest low-yield zones are the opening
+ramps, not the interior islands). THE ZOMBIE-SCAN REFINEMENT (the live application):
+the tree-build's lean process at 45.9 GB working set EXCEEDS the 7 GB threshold but is
+an ACTIVE LEGITIMATE BUILD (the kernel's tree-eval) - the scan's rule refines to: the
+threshold + the active-shell-matching check (the orphan test is the no-parent test, not
+the size alone); the size signals, the parentage decides.
+- No P vs NP claim. Circle unchanged.
+
+RUN 271 - THE TRACK-2 REPRESENTATIVE-EXTRACTION'S DATA LANDED (the mechanism-candidate's
+table, persisted to record/data/track2_shape_entries.json): the per-SHAPE first-entry
+rungs across the windows with the structural parameters (the wrapper-depth, the
+connective-count, the atom-count). THE TWO LAW-CANDIDATES THE TABLE EXPOSES:
+ (1) THE FLAT-SHIFT LAW: the naked-AND family's entries shift by a CONSTANT across the
+     windows - A(F,F): E=6 at n=10, E=15 at n=12; A(F,V): 8 -> 17; A(V,F): 6 -> 15;
+     A(V,V): 6 -> 15 - THE SHIFT IS ~+9 UNIFORMLY across the naked-AND shapes. The
+     N(F)-argument shapes shift by ~+11 (A(N(F),F): 8 -> 19) - the shift's dependence
+     on the shape's own wrapper-depth is the refinement question.
+ (2) THE WRAPPER-DEPTH'S SHAPE-INVARIANCE: every shape's wrapper-depth is IDENTICAL
+     across the windows (A(F,N(F)): wrapD=1 at n=10 AND n=12) - the wrapper-depth is a
+     SHAPE property, invariant; what shifts is the E (the entry-rung). The law's
+     refined form: "the wrapper-depth is the shape's fixed parameter; the entry-rung
+     shifts with the window by a shape-dependent constant."
+ THE COMPARISON TO THE DEPTH-WRAPPING LAW (run 254): the two laws are COMPLEMENTARY -
+ the depth-wrapping law described the n=14 window's DEEPER-wrapped entries (the
+ N(N(A..))s at n=14 vs the N(A..)s at n=12 - the NEW-shape families entering at depth);
+ the Track-2 table shows the SAME-shape families' entries shifting by constants across
+ n=10/12. The reconciliation: the new families enter DEEPER-wrapped as n grows (the
+ depth-law), while the already-entered families' entries shift by ~constant (the
+ Track-2 law). THE HONEST GAP: the n=14's rows in the table are sparse (the naked
+ shapes entered late or not-yet at n=14's s<=22 range; the n=14's depth-wrapped shapes
+ are the distinct-entry shapes) - the reconciliation needs the n=14's deeper rungs.
+- No P vs NP claim. Circle unchanged.
