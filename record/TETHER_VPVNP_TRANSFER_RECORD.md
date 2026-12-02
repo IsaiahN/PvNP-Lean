@@ -13255,3 +13255,21 @@ the rebuild proceeds regardless (the trace is content-hashed).
 QUEUED: the Filters.lean compile-check (behind the deep phase); the CheckS12
 acceptance test (in-chain); the n=14/n=16 campaigns (in-chain).
 - No P vs NP claim. Circle unchanged.
+
+RUN 296 - THE WEDGE CAUGHT AND CLEARED + THE FOURTH RELAUNCH:
+THE WEDGE (a new failure mode, distinct from the restarts): the third
+relaunch's lake spawned at 09:34:55 and sat IDLE for minutes - 0 CPU minutes,
+no lean process ever launched, no lock artifacts, the manifest intact. THE
+DIAGNOSIS: a startup-wedge (not a memory event, not a restart) - the build
+pipeline stalled before its first compilation. THE ACTION: the wedged lake
+pair (the elan shim + the toolchain lake) and the parent shell force-killed;
+the field verified empty; the chain RELAUNCHED clean
+(sh_237686fbd001A1cGEMtXlYQ751, PID 6700) - the FOURTH attempt on the R12A
+phase, with all eight C-files + Statement banked and zero losses held across
+the wedge.
+THE FAILURE-MODE LEDGER (today): 6 restarts (lean >30 GB deep phases) + 1
+startup-wedge (lake idle) - the ledger's lesson: relaunches are CHEAP now (the
+split), so neither mode loses work; the watchdog question (a beat-level idle
+check: lake alive + no lean spawned + 0 CPU => kill-and-relaunch) is now a
+standing check in the beats.
+- No P vs NP claim. Circle unchanged.
