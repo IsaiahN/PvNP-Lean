@@ -6,7 +6,7 @@
 > Open items are priced, not held. This file is the glanceable status board; the full derivation
 > history lives in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 
-Last updated: 01 Dec 2026 (THIRTEEN Lean receipts kernel-certified; rungs 1-5 + the n=8 ceiling CLOSED; the n=10 ladder CLOSED at the Python ground (WITNESS to s=12, COLLAPSE at 13); the s=12 WITNESS receipt (the fractional regime, no 12-term DNF correct on A12w) CLOSED: the scan + the full mass-assembly certified)
+Last updated: 02 Dec 2026 (THIRTEEN Lean receipts kernel-certified; rungs 1-5 + the n=8 ceiling CLOSED; the n=10 ladder CLOSED at the Python ground (WITNESS to s=12, COLLAPSE at 13); the s=12 WITNESS receipt (the fractional regime, no 12-term DNF correct on A12w) CLOSED: the scan + the full mass-assembly certified)
 
 | Question | Status | Created | Last modified | Proof |
 |---|---|---|---|---|

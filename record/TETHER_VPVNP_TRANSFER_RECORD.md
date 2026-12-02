@@ -12648,3 +12648,18 @@ s=28f (28.33 - THE THIRD-LAG), s=29i (30.0), s=30f (30.5) - the island's second 
 with the lag-spectrum widening to thirds (the run-264's finding). tau(14) >= 31 pending
 the relaunch's rungs.
 - No P vs NP claim. Circle unchanged.
+
+RUN 266-267 - THE MEMORY DIAGNOSIS AND THE MEGA-RFL'S RETIREMENT (the second server
+restart's cause identified): the memory-census caught the box at 98 PERCENT MEMORY LOAD,
+0.7 GB available - THE MEGA-RFL IS THE KILLER: the 65,536-check kernel eval's stack drove
+the box into OOM territory, which is what triggered both server restarts (the n=14's
+s=31/32 and the n=16 smoke's allocation failures were the same pressure's casualties).
+THE DECISION: the mega-rfl is RETIRED PERMANENTLY (the box's safety outranks the
+one-line elegance) - the block removed from Rung12w.lean. THE FALLBACK DEPLOYED: the
+CHUNK-TREE PROOF written (allW12 16 0 unfolds five levels to the 32 chunk-theorems
+AND-composed - the receipt_scan_rung12w_full theorem in the tree form), the build
+running. THE SEQUENCING LESSON: the memory-budget is now a managed resource - the
+heavy builds (the kernel mega-evals) and the memory-heavy campaigns (the n=16's
+multi-GB masks) do not run simultaneously; the queue order: the tree-proof build ->
+the n=14's s=31/32 relaunch -> the n=16 smoke retry -> the full n=16 campaign.
+- No P vs NP claim. Circle unchanged.
