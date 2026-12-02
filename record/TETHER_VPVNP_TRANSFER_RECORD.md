@@ -12498,3 +12498,34 @@ per-rung accrual is the unproven conjecture-content. THE THREE CRITICAL FINDINGS
  falsifier stated). THE NEXT: the gate-elimination toy-experiment (the brute-forceable
  per-variable-yield at the toy's n-range) is the first T-item candidate.
 - No P vs NP claim. Circle unchanged.
+
+RUN 257 - THE CIRCUIT CONSTRAINTS-CATALOG INTEGRATED (the subagent's deliverable, verified:
+the ability-sheet with the 12-proven-bound inventory + 4 open/conditional). THE
+TRANSCRIPTION-QUESTIONS (the Layer-3's material):
+ - TQ-1 (the certificate-set A): the POINT-SET antichecker CANNOT lift - the circuits may
+   err on a few points, the reuse carries weight. THE CANDIDATE: A_circuit = a DUAL
+   OBJECT - the minimal-weight hard distribution / LP-dual packing, NOT a point-set. THE
+   OBSTACLE cited honestly: a p-bounded circuit-NO-certificate would embed a partial
+   p-bounded proof system, and the proof/circuit hardness anti-correlate in known families.
+ - TQ-2 (the rung-s cover): the naive reading dies at the n=4 catalog wall. THE
+   STRUCTURAL CANDIDATE: THE RUNG IS A RESTRICTION ROUND - the switching lemma IS a
+   rung-law: each restriction plays the song one layer flatter. THE FRAME'S CONFIRMATION
+   in the literature's own structure.
+ - TQ-3 (the track law): the switching lemma's reciprocal-exponent staircase (1, 1/2,
+   1/3, ...) is ALREADY a staggered staircase in the depth parameter - candidate (c):
+   the track law transcribes into a DIFFERENT quantity entirely - live and consistent
+   with run 241's structure-vs-size distinction.
+ - TQ-4 (the island): the circuit-side island = a TECHNIQUE-PLATEAU - three echoes: the
+   AC0 exponent half-steps (the proven calibration ground!), the monotone non-transfer
+   wall, the natural-proofs barrier as the widest island. THE QUESTION: is there a
+   computable island-function i(T,n), testable by transcribing the switching-lemma
+   constants against the known AC0 sharpness - NO NEW LOWER BOUNDS NEEDED.
+ THE PROVEN-BOUND INVENTORY (12): Shannon/Lupanov counting, parity not-in-AC0 (the
+ switching lemma), the AC0 depth hierarchy, Smolensky MOD_p, Razborov's monotone clique,
+ Krapchenko's parity formula-size, the explicit record 4n-O(log n) (Mishra-Santhanam
+ 2026), Williams NEXP not-in-ACC0, the toy-scale minimum-circuit catalogs (n=4 complete),
+ Razborov-Rudich (proven-conditional), the Karchmer-Wigderson games. THE OPEN/CONDITIONAL
+ (4): the SAT-vs-superlinear circuits, the E-hardness premise (the program's O4 - ABOVE
+ every technique, Tell's ceiling), the explicit 2^n/n witness, the no-proof-to-circuit
+ bridge. ALL census-tagged as curation pointers, not kernel checks, per run 253's filter.
+- No P vs NP claim. Circle unchanged.
