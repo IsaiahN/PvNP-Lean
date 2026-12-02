@@ -13835,3 +13835,21 @@ the width law remain FILTERS with the falsifiers named; the body is precisely
 what upgrades them. THE QUEUE RE-POINTED: no new window launches after n=16;
 B1's paper-form is the next authored item on the record.
 - No P vs NP claim. Circle unchanged.
+
+RUN 328 - THE STRATEGY SHARPENED (the user's point, adopted as the framing):
+THE LADDER CANNOT BE FINISHED BY EXTENSION - infinitely many windows exist; no
+finite sweep completes the toy ground. THE ONLY COMPLETION ROUTE IS THE
+GENERAL CASE: the one-step statement (A_s with P1-P3 => the extension A_{s+1}
+with C1-C3) proven ONCE in Lean covers all n and all s (the Granularity Law at
+maximum: infinitely many per-case checks are impossible; the class-level
+argument is the only finish). THE CONCRETE FORM: B1+B2+B3 prove the step, B5
+closes the loop => the track law holds at every rung in every window forever,
+zero further sweeps; the base cases are already kernel-certified (the s=1
+receipts - the induction's floor exists); the width-collapse law upgrades the
+same way (a lemma about the constraint web, not a per-window fact). THE
+SHARPENED PLAN: the n=16 probe = the LAST instrument run on the ladder side;
+after it, the finite Lean-block list (B1-B5, ~9-15 sessions) is ALL that
+stands between the empirical laws and the general case; the frontier beyond
+(the circuit substrate, the scaling) is research the general case enables,
+not ladder-grinding.
+- No P vs NP claim. Circle unchanged.
