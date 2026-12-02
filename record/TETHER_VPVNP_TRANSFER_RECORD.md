@@ -12128,3 +12128,11 @@ precursor, noisy, priced. THE LADDER: s=9..24 all WITNESS, the track fifteenth-s
 THE QUEUE: the s=25..28 rungs continue the tau-hunt (the bound climbs); the range
 completion fires n=14 regardless (the run-231 policy).
 - No P vs NP claim. Circle unchanged.
+
+RUN 237 - THE MARGIN WIDENS: s=25 landed WITNESS at nu* = 26.0, on the s+1 track (the
+SIXTEENTH consecutive) - tau(12) >= 26, the falsification-margin over the sqrt(2)-curve's
+~24 now +2 and GROWING (the +1 at the s=24's landing, +2 now). The A-set hit 203 points
+(118 ON / 85 OFF) - the solvers' heaviest rung so far, the growth-rate noisy again (+2
+then +20). THE LADDER: s=9..25 all WITNESS. THE QUEUE: the s=26..28 rungs finish the
+range, then n=14 fires per the run-231 policy regardless.
+- No P vs NP claim. Circle unchanged.
