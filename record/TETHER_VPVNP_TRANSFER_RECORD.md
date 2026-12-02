@@ -12884,3 +12884,32 @@ NOTE: the persistence's cosmetic move broke three things while chasing a non-ess
 file - the lesson: the transcript IS the record when the JSON is not critical; the
 revert beat the repair. The persisted-JSON remains deferred (the transcript suffices).
 - No P vs NP claim. Circle unchanged.
+
+RUN 278 - THE INVENTORY+TANDEM BEAT (the first of the light cadence): THE ZOMBIE SCAN:
+no python/lake/lean processes running (the restart killed all work cleanly - no orphans,
+no zombies); the RAM-census's ctypes call is broken post-restart (the ok:0 - the minor
+instrument casualty, noted). THE INVENTORY: all in-flight tracks were KILLED by the
+restart (the chained build-and-rungs shell, the Mathlib chain, the n=14 s=31/32
+relaunch) - ALL FLAGGED NEEDS-RELAUNCH. THE DATA RECOVERY: the n=12 jsonl had a
+PERSISTENCE GAP (the s=26/27 verdicts landed in the run-263 transcript but never
+persisted to the jsonl - the restart killed them between the solve and the write) -
+RECOVERED from the record's transcript and re-persisted: s=26 (nu* = 27.0) and s=27
+(nu* = 28.0), the n=12 jsonl now holds 19 distinct rungs s=9..27 complete.
+tau(12) >= 28 confirmed in the data. THE TANDEM-OPTIMIZATION PASS: (a) the in-progress
+list is EMPTY (the restart cleared it) - the maximum-tandem question is moot until the
+relaunches fire; (b) the follow-ups prepped: the n=16 probe's command ready
+(python rung_npar.py 16 25 3 16), the tree-build's relaunch ready (lake build
+LeanReceipts.Rung12w), the Mathlib chain's relaunch ready (lake +leanprover/lean4:
+v4.36.0 update && build LeanReceipts); (c) launchable now: the n=14's s=31/32 relaunch
+(the memory-light sequential 2-worker form), the Mathlib chain's retry, the tree-build,
+the n=16 probe - the sequencing: the tree-build first (the memory-light), then the
+Mathlib chain (the heavier), then the n=14 rungs, then the n=16 probe; (d) the
+think-ahead: the n=14's s=31/32 rungs complete the window to s=32; the n=16 probe
+validates the depth-law's wrapper-3 prediction; the paper-sketch sessions queue after.
+THE RELAUNCH COMMANDS (the user decides the sequencing):
+  cd LeanReceipts; lake build LeanReceipts.Rung12w
+  cd LeanReceipts; lake +leanprover/lean4:v4.36.0 update; lake +leanprover/lean4:
+  v4.36.0 build LeanReceipts
+  python rung_n14.py 31 33 2
+  python rung_npar.py 16 25 3 16
+- No P vs NP claim. Circle unchanged.
