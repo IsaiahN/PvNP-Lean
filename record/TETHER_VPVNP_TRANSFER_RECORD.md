@@ -13696,3 +13696,24 @@ negative-space result that SHARPENS the tier-2 layer rather than inflating it
 overclaiming. THE HEAVY LANE: the n=16 probe continues (no rungs landed yet -
 the early rungs are long).
 - No P vs NP claim. Circle unchanged.
+
+RUN 320 - THE TIMESTAMPING GAP CLOSED (the user's requirement, fully met):
+THE AUDIT FINDING: the repo's record/data was STALE (newest file Dec 1, 09:16)
+- build_repo.py's copy lists were HARDCODED from an early era: two days of
+landings (the C-splits, Rung12Assembly, Filters.lean, all of record/data's
+JSON/JSONL/MD, every instrument) were silently EXCLUDED from the pushes - the
+pushes themselves succeeded, but they pushed a stale tree. THE FIX (class-level,
+dynamic): build_repo.py rewritten with GLOB lists (every LeanReceipts module +
+check + probe, EVERY record/data file, EVERY top-level instrument script) - new
+artifacts land on every future sync with no list maintenance. THE VERIFY: 38
+data files (was ~16), 28 lean modules, the full instrument archive; today's
+landings confirmed in the repo tree. THE COMMIT MESSAGE: now carries the full
+timestamp + the record's latest run number ('Sync 2026-12-02 13:36 (run 319)')
+- the per-commit timestamping; the push landed as d564b1e. THE STAMP_NOTE on
+the README updated to the current state (was frozen in the rung-5 era). THE
+PAGES: the enable/status check running (enable_pages.py, background) - the
+docs/ folder syncs on every push, so once enabled the site updates per stamp;
+the verification lands with its notification. THE CADENCE (standing): every
+beat's stamp pushes the FULL dynamic tree - the GitHub history is now the
+program's complete timestamped archive.
+- No P vs NP claim. Circle unchanged.
