@@ -12219,3 +12219,22 @@ room before its limits bite) and why the arc's order is invariant (the compositi
 not change). The formal target: the song's substrate-free statement plus the
 per-substrate transcription lemmas.
 - No P vs NP claim. Circle unchanged.
+
+RUN 243 - THE WINDOW-CLOSURE POLICY (the user's question, the criteria declared): the bigger
+n/s hunts stop when the RULE-SESSION's data is sufficient, not when the ladders exhaust.
+THE SUFFICIENCY CRITERIA FOR n=14: (1) the E-table's fourth row extracted solver-free from
+the persisted A-sets; (2) the island's verdict at n=14 (arrived or absent through the
+arc's expected range s=13..22). BOTH land with the current extension. THE STOP-POINT: the
+s=13..22 extension is the LAST n=14 range for now - tau(14)'s exact value is explicitly
+not a goal (the same budget-policy as tau(12)); further rungs at bigger n shift to
+background-testing the rule after it is written. THE SIMULTANEOUS MOVE (the user's wish,
+endorsed): the Layer-3 substrate work opens CPU-light alongside the sweeps: (a) the
+circuit instrument's CONSTRAINTS-CATALOG (the formal ability-sheet: the circuits-as-DAGs
+model, the size/depth/fan-in definitions, the toy's SAT_n stated as a circuit-computed
+function - the substrate's rule-sheet per the Instrument-Constraints frame); (b) the
+restriction-argument survey (the Layer-3 pattern-hunting's data-source: what the known
+techniques assume and where the song-analog signature should appear); (c) the song's
+substrate-free statement (the Track Invariant's generalization draft - the invariant
+without DNF in it, the transcription-lemmas' target). The truth-table discipline is
+unchanged: no claim without a ground-certified receipt through this lineage.
+- No P vs NP claim. Circle unchanged.
