@@ -12580,3 +12580,24 @@ REPEATEDLY as the ladder climbs, with the bites' spacing as the law-candidate. T
 track-invariant holds everywhere. The depth-law's within-window test awaits the s=23+
 shape-extraction.
 - No P vs NP claim. Circle unchanged.
+
+RUN 262 - THE TRACK INVARIANT'S PRESERVATION-BODY DRAFTED (the paper-sketch's first
+section, the gate before formalization - record/data/trackinv_body_draft.md): the
+one-step statement made precise (P1-P3 to C1-C3, the loop closing on the certified
+base), the argument drafted part by part:
+ - C1 (separation): MECHANICAL - sep_extend reduces it to the rule's one-step selection
+   check, and the cube's sparsity (|A_s| << 2^n) covers the existence side; the rule's
+   selection check is polynomial per candidate.
+ - C2 (label): trivial by the rule's domain.
+ - C3 (the track step): THE REAL CONTENT, two sub-cases: (i) the integral case - THE
+   UNIT-EXTENSION LEMMA-candidate: if the dual solution assigns mass s+1 and p is
+   OFF-separated from all A_s points, the re-solve yields >= s+2 on the track
+   (provable by LP-duality structure - the weak direction already a satellite, du-012;
+   the strong direction is the new formalization work); (ii) the fractional case - the
+   stall's characterization IS the transition lemma (the next checklist item).
+ THE BLOCK-FORECAST (revised with the draft): B1 the unit-extension (3-5 sessions), B2
+ the island-condition (2-4), B3 the selection-correctness (2-3), B4 the assembly (1-2),
+ B5 the loop-closure (1) - ~9-15 SESSIONS total, tightening the 15-25 block-estimate.
+ THE FALSIFIERS NAMED: a separation failure at a reachable rung, a track violation
+ outside the island, a unit-extension failure outside the stall-condition.
+- No P vs NP claim. Circle unchanged.
