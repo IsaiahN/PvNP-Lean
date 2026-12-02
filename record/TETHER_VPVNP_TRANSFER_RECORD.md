@@ -13875,3 +13875,18 @@ FALSIFIER: the mutant machinery's exact dual-feasibility check pre-tests the
 claim empirically before the Lean block. THE LEAN PLAN: Block1.lean on the
 banked offSeparated scaffolding.
 - No P vs NP claim. Circle unchanged.
+
+RUN 330 - THE HEARTBEAT REWRITTEN (the user's ask: clear, prioritized):
+the muddled generic beat deleted (aut_23712dd660017zx8kTQad6RW9o); the new
+beat created: aut_2387ed633001kQ8efzpj3qa0I5, 20-min cadence, FIRST FIRE
+15:02:46-06:00. THE NEW PROMPT'S SHAPE (crisp, priority-ordered): THE ONE
+PRIORITY = Phase II (the body B1-B5, the general case); the ladder CLOSED at
+n=16 (no new window work - the come-back-later list named); THE QUEUE in
+order (B1's next steps: the empirical pre-test, then Block1.lean; B2-B5;
+then the sketches -> the farm); THE RUNNING LANES monitored, not duplicated
+(the probe, the harness); THE STANDING RULES compressed to four (the memory
+budget + the wedge signature, the toolchain override, the granularity law,
+the no-claim rule); THE PER-BEAT ACTIONS: zombie scan -> tail-check ->
+advance the highest fitting queue item -> stamp+push. THE TERMINATION
+CLAUSE unchanged.
+- No P vs NP claim. Circle unchanged.
