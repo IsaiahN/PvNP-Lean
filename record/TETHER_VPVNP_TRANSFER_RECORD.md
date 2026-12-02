@@ -13230,3 +13230,28 @@ exists-halves) are recorded as PENDING, not fabricated. THE BUILD: queued
 behind the R12A completion (imports only the built Statement - seconds once the
 slot opens); the region-width re-measure rides after.
 - No P vs NP claim. Circle unchanged.
+
+RUN 295 - THE SIXTH CRASH + THE THIRD RELAUNCH + THE R12A-PEAK DIAGNOSIS:
+THE CRASH: the server restarted again (the sixth event), the chain shell
+cancelled during the R12A deep phase (lean at 36 GB). THE RECOVERY ACCOUNT: all
+eight C-files + Statement still banked; zero chunk work lost AGAIN - the split
+has now absorbed two crashes with zero losses. THE CHAIN RELAUNCHED
+(sh_23764fa65001qzGWCA1I9miIva, PID 12628): C-files skipped, composition ->
+R12A (the third attempt today) -> CheckS12 -> n=14 -> n=16.
+THE R12A-PEAK DIAGNOSIS (the file read, the honest correction): Rung12Assembly
+is 387 lines of PURE TACTIC arithmetic - no_correct_12_dnf's proof (read in
+full, lines 355-387) is the mass argument as foldl-lemmas + decide + omega, NO
+kernel-eval, NO mega-rfl. CORRECTION of my earlier suspicion: the run-267
+conjunction-form upgrade does NOT apply to R12A's peak - the 36-47 GB is the
+elaborator's own growth over the tactic file (the decide/omega/simp proof-term
+accumulation). The build is KNOWN-ACHIEVABLE (it banked yesterday 21:01 at this
+profile); it needs an unbroken window, and the restart-storm is the only
+obstacle. No structural fix is available for the R12A file itself short of a
+real split - held in reserve, not executed (the restarts may clear first).
+THE STALENESS QUESTION (why R12A rebuilds at all): Statement.olean is 7:12 AM
+today vs R12A's bank yesterday 21:01 - the decode dir is NOT a git repo (the
+publish repo is separate), so the 7:12 edit's content is unverified locally;
+the rebuild proceeds regardless (the trace is content-hashed).
+QUEUED: the Filters.lean compile-check (behind the deep phase); the CheckS12
+acceptance test (in-chain); the n=14/n=16 campaigns (in-chain).
+- No P vs NP claim. Circle unchanged.
