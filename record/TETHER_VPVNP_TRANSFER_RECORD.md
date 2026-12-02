@@ -13273,3 +13273,22 @@ split), so neither mode loses work; the watchdog question (a beat-level idle
 check: lake alive + no lean spawned + 0 CPU => kill-and-relaunch) is now a
 standing check in the beats.
 - No P vs NP claim. Circle unchanged.
+
+RUN 297 - THE BEAT: THE COMPOSITION IDENTIFIED AS THE DEEP HOG (the honest correction):
+THE WATCHDOG-CHECK PASS: the fourth relaunch is HEALTHY - the lean spawned
+09:40:27, now 34.4 GB with 5 CPU-minutes (the wedge's 0-CPU signature absent).
+THE IDENTITY (via the command line): the 34 GB lean is elaborating
+LeanReceipts/Rung12w.lean - THE COMPOSITION FILE. CORRECTION of the run-291
+premise: the composition, NOT the C-file chunks, is the deep-phase hog (the
+eight C-files all banked at <=5 GB peaks; the composition climbs past 34 GB).
+The composition is ALSO the known-completable unit (it banked yesterday 21:01
+at the 47.5 GB profile). THE DECISION (full authority): LET IT RUN - it is
+34/47.5 through its known-completable climb; killing now discards the climb
+for no structural gain. THE PREPPED FIX (executes only if this attempt dies):
+replace the composition's receipt_scan_rung12w := rfl with a chunk-derived
+proof (allW12 11 0 = allW12 10 0 && allW12 10 1024 = true via wchunk12_0 +
+Bool.and_eq_true) - the rfl's kernel-eval is the suspected hog; the
+chunk-derived form needs no eval. The R12A build follows the composition's
+bank in the same lake invocation.
+THE MEMORY BUDGET: 34 of 56 GB, one heavy, matched shell - compliant.
+- No P vs NP claim. Circle unchanged.
