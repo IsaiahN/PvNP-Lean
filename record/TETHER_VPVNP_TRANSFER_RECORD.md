@@ -14035,3 +14035,16 @@ ORDERS: the probe's rungs fire their P-tests on arrival (the instrument named,
 the five tests enumerated); the harness's corrected check banks on completion;
 the beats advance the A-chain's highest workable item, never idle-wait.
 - No P vs NP claim. Circle unchanged.
+
+RUN 339 - THE F-T2-09 FILTER'S DATA COMPLETE AND CORRECT (the landing):
+the corrected harness completed (both windows): the sub-chain s <= bs <= deg
+OK at n=12 (9 <= 9 <= 12) and n=14 (10 <= 10 <= 14); C SEPARATE (11, 13 -
+no claimed position, the honest form); the deg > C separation instances
+FLAGGED as the datum (True at both); the JSON banked
+(record/data/measure_chain_toy.json - the toy's function's measured
+complexity coordinates). THE TIER-2 FILTER'S STATUS: deployed, executed, and
+self-corrected (the deg<=C wrong assumption caught by the self-test, the
+check fixed, the data banked) - the Group-A item CLOSED. THE QUEUE: B1b
+(the A-chain's head) is the next session's work; the C2 filler queued.
+THE LANES: the probe's workers continue (the overnight P-tests armed).
+- No P vs NP claim. Circle unchanged.
