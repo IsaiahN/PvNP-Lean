@@ -12417,3 +12417,22 @@ sharp enough to certify the next tier. THE PROGRAM SHAPE: calibrate the web's pi
 on the held ground -> test on the compute edge -> deploy the web + induction for the far
 tiers. The same falsification discipline, scaled.
 - No P vs NP claim. Circle unchanged.
+
+RUN 253 - THE THEOREM-WEB'S CURATION SCAN, FIRST PASS (the user's read confirmed: the
+library likely already holds what the ensemble needs - THE SCAN AGREES): the census
+(5130 lines, 725 imported closures) carries 361 constraint-shaped hits across the
+satellite-categories: class-membership 125, duality-structure 145, volume/counting-bounds
+29, structural-invariants 23, circuit-lower-bounds 23, entropy/information 10,
+inapproximability 6. THE STANDOUTS ALREADY VISIBLE: (a) the census carries the
+CIRCUIT_LOWER_BOUND-BY-MODEL cut (the AC0/monotone/depth/formula/general hierarchy) -
+the model-hierarchy the web needs is ALREADY STRUCTURED; (b) the Shannon/Lupanov
+counting entry (the classic circuit-size volume-bound - the sphere-bound's circuit-side
+cousin); (c) the #P/approximate-counting containments; (d) a 3/2-inapproximability
+entry with its conditional; (e) the entropy/information-theoretic rows. THE CURATION
+DISCIPLINE: the census entries are STATUS-TAGGED - the web-satellites are the entries
+with PROVEN status (the filter: research-grade claims stay out until verified), so the
+next pass extracts the proven entries per satellite-category with their exact provenance.
+THE THEOREM-WEB'S ARCHITECTURE CLOSES: the satellites are collected; the curation
+types them; the region-width metric calibrates their joint pin-power at the n<14 ground;
+the far tiers deploy.
+- No P vs NP claim. Circle unchanged.
