@@ -12601,3 +12601,35 @@ base), the argument drafted part by part:
  THE FALSIFIERS NAMED: a separation failure at a reachable rung, a track violation
  outside the island, a unit-extension failure outside the stall-condition.
 - No P vs NP claim. Circle unchanged.
+
+RUN 263 - BOTH LADDERS ADVANCE IN LOCKSTEP: the n=12 hunt landed s=27 (nu* = 28.0,
+on-track, tau(12) >= 28 - the eighteenth consecutive); the n=14 extension landed s=26
+(nu* = 27.0 on-track) and s=27 (tau(14) >= 28) - the clean stretches continue on both
+ladders post-island. THE SIMULTANEOUS-TREND NOTE: the two windows' track-values are
+nearly synchronized (the n=14's nu* tracks ~1 below n=12's at the same s - the depth-
+law's echo in the track-arithmetic). THE DEF-UPGRADE ATTEMPT NEXT: the ReceiptRung12w
+full-scan form (allW12 16 0 = true - the 65,536-check mega-rfl) - the kernel-eval
+attempt in the background, the chunk-tree fallback ready.
+- No P vs NP claim. Circle unchanged.
+
+RUN 264 - THE LAG-SPECTRUM WIDENS TO THIRDS; THE REGION-WIDTH CALIBRATION INTEGRATED:
+ (1) THE n=14 SWEEP's s=28 landed FRACTIONAL at nu* = 28.333 - a THIRD-lag, not a half:
+     the lag over the s+1 track is 0.667 (the halves at n=12's island, the thirds here)
+     - the staggered staircase's lag-spectrum is QUANTIZED in unit fractions (the
+     dyadic-halves then the thirds), the candidate law: the lag's denominator tracks
+     the constraint-cluster's packing-degeneracy rank. PRICED, not claimed. The
+     track-invariant's inequality side (nu* <= s+1) holds - 28.33 <= 29.
+ (2) THE REGION-WIDTH CALIBRATION INTEGRATED (the subagent's deliverable, verified):
+     record/data/region_width_n12.json - the pin-power metric calibrated at n=12: the
+     MEAN cheap-web region-width 0.670, the boundary rungs TIGHT (s=9: 0.354, s=25:
+     0.364), the interior loose (0.62-0.75); the decomposition: the ~23 percent
+     structural floor (the invisible swaps - the zero-weight ON-to-ON swaps) + the
+     genuine certificate-degeneracy (the verdict tolerates many A-sets); the
+     visible-swap-conditioned mean 0.572, the boundaries 0.12-0.19 - THE SHARPEST PINS
+     HELD. THE VERDICT: the cheap-web pins the verdict MODERATELY (not certifying
+     alone at 0.67); the gap between 0.67 and the visible-boundary 0.12 QUANTIFIES the
+     missing satellites' required pin-power - the web's curation (the 123 satellites,
+     run 258) is the follow-up's supply. THE METHODOLOGY: demonstrated end-to-end,
+     repeatable at any held ground, with the self-caught-bug note (the inverted
+     containment test caught by the calibration self-test - the discipline working).
+- No P vs NP claim. Circle unchanged.
