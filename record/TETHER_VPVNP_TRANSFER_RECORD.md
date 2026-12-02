@@ -13140,3 +13140,34 @@ LANDED: record/data/song_circuit_forms.md - the run-278 blocks 3+4 in one docume
 THE HEAVY-SIDE (the chain): the R12A rebuild in its deep phase, lean ~32.5 GB
 at the last census, matched to the active shell - the single heavy, on-track.
 - No P vs NP claim. Circle unchanged.
+
+RUN 291 - THE CRASH POST-MORTEM + THE FILE-SPLIT (the user's crash-recovery restructure):
+THE CRASH: the OpenCode window died (reason -2147483645 = 0x80000003
+STATUS_BREAKPOINT) while the chain's lean was at 32.5 GB climbing - the FOURTH
+crash event, every one coincident with lean >30 GB. THE BOX: healthy post-crash
+(49.7 GB free of 55.9); the whole process tree died with the window.
+THE RECOVERABLE (the audit): the record through run 290 safe on GitHub; the
+heartbeat SURVIVED this restart (aut_23712dd660017zx8kTQad6RW9o active, next due
+08:45); Statement.olean (7:12 AM) banked by the dead chain - lake reuses it.
+THE LOST: Rung12w's in-progress elaboration (kernel-eval state non-persistent).
+THE ROOT CAUSE NAMED PRECISELY: Rung12w.lean held 32 INDEPENDENT rfl
+kernel-evals (each 2,048 patterns; 65,536 total) in ONE lean process - the
+mega-rfl's exact profile, chunked at the theorem level but never at the FILE
+level. Lake compiles each module in its own process, so the file-split IS the
+memory fix AND the recovery fix.
+THE FILE-SPLIT (the user's break-it-in-half, executed): Rung12wC0..C7 - 8 module
+files x 4 chunks each (~4-6 GB peak per process, under the ~7 GB zombie
+threshold); Rung12w.lean rewritten as the composition file (imports the 8, keeps
+receipt_scan_rung12w + ReceiptRung12wFull + the simp proof; downstream
+Rung12Assembly imports unchanged - the chunk names stay visible transitively).
+THE RECOVERY PROTOCOL (now structural): if a crash hits mid-build, RELAUNCH THE
+SAME COMMAND - lake banks every completed C-file's .olean and skips it; the
+per-crash loss is exactly the one 4-chunk file in flight. No session loses more.
+NOTE CARRIED: Statement:486's def ReceiptRung12w := allW12 10 0 = true covers
+1,024 of the 65,536 slots - the pending ReceiptRung12w-def upgrade (on the
+record since run 267) remains the open math item; the file-split changes the
+build mechanics only, the receipts' content untouched.
+THE CHAIN RELAUNCHED (sh_23732276f001ABLaxgmqtnDT4l): R12A build (now through
+the C-files) -> CheckS12 -> Rung12w -> n=14 s=31/32 -> n=16 probe, one heavy at
+a time.
+- No P vs NP claim. Circle unchanged.
