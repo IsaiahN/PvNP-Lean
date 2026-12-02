@@ -12842,3 +12842,28 @@ frame's song-column has been missing. THE STATUS-CHANGE: step 6 moves from "unto
 to "the first attack-vehicle designed, the validation route specified, the toy-ground
 identified".
 - No P vs NP claim. Circle unchanged.
+
+RUN 276 - THE COMPOSITION-LIBRARY'S TOY-BUILD: DATA LANDED (the step-6 attack-vehicle's
+first execution, the subagent's script repaired and run - the witness-builder's 5-tuple
+vs 4-tuple contract bug fixed with the XOR-derived new-function id, then the tuple-key
+form's single-added-function derivation; TWO runs, the second re-verified the first):
+THE NUMBERS:
+ - THE n=3 ENUMERATION: COMPLETE (256/256 functions, the layers 5, 2.1s) - the exact
+   size-histogram: min-gates 0:3, 1:13, 2:43, 3:112, 4:73, 5:12 - THE MEASURED
+   CIRCUIT-SIZE DISTRIBUTION at n=3 (the Shannon/Lupanov analogue's toy-form).
+ - THE n=4 ENUMERATION: partial to the memory-guard (16,665 of 65,536 covered, the
+   layers 5, 24.3s) - the histogram: 0:4, 1:23, 2:127, 3:691, 4:3181, 5:12639.
+ - THE n=5 ENUMERATION: the TCD/N-time-projection cap fired AS DESIGNED (21,765 of
+   4.29B covered, the layers 4, 28.4s) - the histogram: 0:5, 1:36, 2:281, 3:2335,
+   4:19108 - the ADAPTIVE CAP (the user's anti-magic-number design) validated in
+   operation: the projection-driven stop, the memory-guard alternative.
+ - THE WITNESSES: 38,686 witness circuits rebuilt (256 + 16,665 + 21,765) with ZERO
+   eval mismatches - the library's witnesses are EXACT.
+ - THE LIBRARY: 269 distinct chain-signatures, 264 PROMOTED (the appearing in >= 2
+   distinct circuits), 163,091 chain-instances tallied - THE COMPRESSION: ~600 uses
+   per promoted signature. The composition-library is DENSE.
+ THE REPORT-TAIL BUG: the script's final report crashed on a divide-by-zero (the
+ strict-subset ratio's zero-denominator) AFTER printing the composition-tests' header -
+ the data through the n=3 ground-complete line is captured in the transcripts; the
+ report's remainder and the persisted-JSON output are the repair items.
+- No P vs NP claim. Circle unchanged.
