@@ -13376,3 +13376,17 @@ RELAUNCHED (sh_237a6d0e7001I6s7sxVda3pgNV) alongside the n=14 campaigns (the
 sequencing decision holds: the composition is light post-fix, R12A stays
 sequenced).
 - No P vs NP claim. Circle unchanged.
+
+RUN 302 - THE COMPOSITION BANKED IN 28 SECONDS (the fix's complete vindication):
+Rung12w.lean built in 28 s (21 jobs, exit 0) - against the 34-49 GB hour-long
+climbs and SIX deaths across today's attempts. THE RETIRED PHASE: the
+composition's deep-hog mystery is closed end-to-end (the bisection identified
+the simp as the 37.5 GB hog; the right-nested And-intro chain replaced it; two
+term-generation defects - ASCII brackets, then the 32/31 count with a 1-arg
+innermost - caught and fixed before the bank). THE BANK: Rung12w.olean EXISTS.
+THE STATE: R12A (the remaining heavy, peak unmeasured) SEQUENCED behind the
+running n=14 campaigns (the memory-budget rule; the restart band is lean
+>30 GB regardless of companions). THE LIGHT SLOT: the Filters.lean
+compile-check LAUNCHED (sh_237a793b9001uxbLwlxudAhy8M) - it imports only the
+banked Statement, needs no R12A, expected ~1-2 GB for seconds-to-minutes.
+- No P vs NP claim. Circle unchanged.
