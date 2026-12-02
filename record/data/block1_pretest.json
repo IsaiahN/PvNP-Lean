@@ -1,0 +1,7 @@
+{
+ "test": "B1's O1 empirical pre-test (the extended-dual feasibility on the rule's actual selections)",
+ "integral_ok": 0,
+ "integral_fail": 14,
+ "fractional_fail_steps": 2,
+ "note": "integral failures = B1-falsifier candidates; fractional failures = B2's stall data (expected). No P vs NP claim."
+}

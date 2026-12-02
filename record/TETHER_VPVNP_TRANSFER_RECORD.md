@@ -13890,3 +13890,21 @@ the no-claim rule); THE PER-BEAT ACTIONS: zombie scan -> tail-check ->
 advance the highest fitting queue item -> stamp+push. THE TERMINATION
 CLAUSE unchanged.
 - No P vs NP claim. Circle unchanged.
+
+RUN 331 - THE BEAT: B1'S EMPIRICAL PRE-TEST LAUNCHED (the queue head advancing):
+THE ZOMBIE SCAN: clean - the n=16 probe's six workers rotating (all matched,
+light), the harness grinding (50.6 CPU-min); no n=16 rung landings yet.
+THE EXECUTION: block1_pretest.py launched (sh_2389201a3001wxjg3LMCIBJ9lY) -
+B1's O1 feasibility side tested on the RECORD'S ACTUAL RULE-SELECTIONS: for
+each rung pair (s, s+1), the extended dual w + {p -> 1} (p = the next rung's
+new ON point) checked against the exact minimal-combos feasibility (the
+calibration method, the /12 weight grid - quarters included). THE READ: at
+INTEGRAL steps, full feasibility = B1-SUPPORT, any failure = a B1-FALSIFIER
+CANDIDATE (pre-registered before the Lean block - the discipline's
+predict-then-confirm on the body's first block); at FRACTIONAL steps,
+failures are EXPECTED (B2's stall-zone data - the island's shape-clusters
+forcing the half-weights). THE OUTPUT: record/data/block1_pretest.json.
+THE INVENTORY: {the pre-test: RUNNING x I->II bridge x RUNNING x light x
+class} / {the probe + the harness: RUNNING, monitored} / {Block1.lean: next
+on the pre-test's verdict}.
+- No P vs NP claim. Circle unchanged.
