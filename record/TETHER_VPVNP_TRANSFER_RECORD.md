@@ -13541,3 +13541,16 @@ T-table build (f-string format), the n=14 data source, and the OUT file stay.
 THE RELAUNCH (sh_237dd5a70001Z4UCICe71PbOxQ): the pre-registered C5-collapse
 test at n=14, 4,000 mutants/rung, all 31 rungs s=1..30.
 - No P vs NP claim. Circle unchanged.
+
+RUN 312 - THE QUARTER-WEIGHT EXTENSION + THE RELAUNCH:
+THE CATCH: the n=14 duals carry QUARTER weights (0.25) - unsnappable under the
+instrument's halves/thirds classes, and the w*6 exact-codes system breaks on
+them (0.25*6 = 1.5, not integral). THE FIX (the n=14 instrument only): snap's
+denominator set extended to (2, 3, 4, 6) and the exact-codes system moved from
+w*6 to w*12 (every observed denominator divides 12; the feasibility
+machinery's valuations follow). NOTE FOR THE RECORD: quarter dual-weights at
+n=14 are a NEW lag-spectrum datum beyond the record's halves-and-thirds note
+(the record's honest note covered the LAG spectrum 1/2, 2/3; the DUAL
+WEIGHTS' denominator classes are a separate census - the quarters here are
+the first observed). THE RELAUNCH (sh_237ddb3cd001hygUM5maQEuvHg).
+- No P vs NP claim. Circle unchanged.
