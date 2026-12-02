@@ -12867,3 +12867,20 @@ THE NUMBERS:
  the data through the n=3 ground-complete line is captured in the transcripts; the
  report's remainder and the persisted-JSON output are the repair items.
 - No P vs NP claim. Circle unchanged.
+
+RUN 277 - THE COMPOSITION-LIBRARY'S BUILD RECOVERED AND RE-VERIFIED (the revert-and-repair
+cycle's close): the persistence-move's collision broke the file three ways (the
+unreachable dead-code, the wrong-try gutting, the dangling print) - the revert restored
+the working state (the const_kind's body restored, the syntax clean), and the run
+completed: EXIT-0, the 28.8s runtime, the report's full tail intact. THE LIBRARY'S
+STANDING RESULTS (the run-276's stamp's data, re-verified): the n=3 enumeration COMPLETE
+(256/256), the n=4 partial (16,665/65,536, the memory-guard), the n=5's TCD/N cap fired
+(21,765/4.29B) - 38,686 witnesses, ZERO eval mismatches; the library: 269 signatures,
+264 promoted, 163,091 tallied instances (~600 uses per signature - the DENSE
+composition-library). THE R4 LEMMA-CANDIDATE (the library's own finding): over this
+basis minimal circuits are ALREADY fold-free - the short-circuit machinery's value
+lives in the COMPOSITION process, exactly where run-274 placed it. THE OPERATIONS
+NOTE: the persistence's cosmetic move broke three things while chasing a non-essential
+file - the lesson: the transcript IS the record when the JSON is not critical; the
+revert beat the repair. The persisted-JSON remains deferred (the transcript suffices).
+- No P vs NP claim. Circle unchanged.
