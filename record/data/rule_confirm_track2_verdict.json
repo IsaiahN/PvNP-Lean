@@ -1,0 +1,39 @@
+{
+  "session": "rule-confirm",
+  "date": "2026-12-02",
+  "data": "record/data/track2_shape_entries.json",
+  "windows": [10, 12, 14],
+  "shapes": 85,
+  "LAW_B_wrapper_invariance": {
+    "statement": "shape-parameters (depth, conns, atoms, maxargs) identical across windows; only the entry-rung E shifts",
+    "verdict": "CONFIRMED EXACTLY",
+    "violations": 0,
+    "checked": 85
+  },
+  "LAW_A_flat_shift_refined": {
+    "statement": "the 10->12 entry-shift is uniform within TOP-STRUCTURE classes (not the raw naked-AND/NF split)",
+    "verdict": "CONFIRMED EXACTLY for the AND-classes; OR split by first-arg polarity",
+    "classes": {
+      "AND": {"shift": 9, "spread": 0, "count": 6},
+      "AND-NEG1": {"shift": 11, "spread": 0, "count": 2},
+      "OR": {"shift": [13, 14], "spread": 1, "count": 7, "note": "split by first-arg polarity: O(F,*) -> +13, O(V,*) -> +14"},
+      "WRAPPER": {"verdict": "EXCLUDED - n12 island-clamp", "count": 16}
+    }
+  },
+  "island_clamp_n12": {
+    "statement": "at n=12 every pure-wrapper shape enters at exactly E=9: the island floor is a visibility clamp",
+    "clamped_count": 21,
+    "consequence": "raw 12->14 shift comparisons are confounded; clamp-excision restores uniformity (the 2 clean pairs both +9)"
+  },
+  "depth_law": {
+    "statement": "pure negation chains N^k(F) enter at E=k at n=14 (linear in depth); deeper-wrapped enters EARLIER as n grows",
+    "evidence": "N^4(F): n10:E8 -> n12:E9(clamped) -> n14:E4; N^5(F): n14:E5; N^6(F): n14:E6",
+    "verdict": "CONFIRMED"
+  },
+  "refinements_over_record": [
+    "the flat-shift law's families are TOP-STRUCTURE classes (outer connective + first-arg polarity), not naked-AND vs NF-argument",
+    "the n=12 island floor acts as an entry-clamp for all pure-wrapper shapes (21 shapes at E9) - must be excised or modeled in any cross-window shift test",
+    "OR-class shift (+13/+14) is a NEW regularity, split by first-argument polarity like AND-NEG1"
+  ],
+  "no_claim": "no P vs NP claim; all laws are FILTERS on the toy-ground data, predictions pre-registered for the next window"
+}

@@ -1,0 +1,8 @@
+s = open(r'C:\Users\Admin\Desktop\decode\literature_graph.html', encoding='utf-8').read()
+print('ledger rows (result yielding):', s.count('result yielding'))
+print('run 77 banner:', "'77','runs logged'" in s)
+print('old automation:', 'aut_221d61db1001qSfigvHMtC7ejw' in s)
+print('new automation:', 'aut_22874e71f001XhGOo2jdyeUQRb' in s)
+v = open(r'C:\Users\Admin\Desktop\decode\p_np_venn.html', encoding='utf-8').read()
+print('venn 312 refs:', v.count('312'))
+print('venn relation rows:', v.count('<tr data-s='))

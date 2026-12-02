@@ -1,0 +1,87 @@
+{
+  "experiment": "layer3_t1_gate_elim \u2014 yield-profile signature comparison",
+  "status": "SIGNATURE-COMPARISON EXPERIMENT [HYPOTHESIS]; not a proof; no P vs NP claim; circle unchanged",
+  "verdict_rules": "pre-declared in script header",
+  "results": {
+    "12": {
+      "s_first": 9,
+      "s_last": 25,
+      "A_first": 67,
+      "A_last": 203,
+      "overall_rate_per_rung": 8.5,
+      "yield_mean": 8.5,
+      "yield_max": 20.0,
+      "yield_min": 2.0,
+      "yield_std": 4.94,
+      "yield_cv": 0.581,
+      "yield_max_over_mean": 2.353,
+      "trend_intercept": 1.997,
+      "trend_slope_b": 0.3941,
+      "trend_t_stat": 1.54,
+      "interior_cut_s": 14,
+      "interior_slope_b": 0.3182,
+      "interior_t_stat": 0.59,
+      "on_yield_slope": 0.2529,
+      "onfrac_yield_slope": 0.001068,
+      "windowed_local_rate": [
+        {
+          "s": 9,
+          "rate": 6.5
+        },
+        {
+          "s": 15,
+          "rate": 10.0
+        }
+      ],
+      "low_yield_zone": {
+        "start": 10,
+        "width": 1
+      },
+      "verdict": "NEEDS-MORE-DATA (interior s>=14 agrees)"
+    },
+    "14": {
+      "s_first": 1,
+      "s_last": 30,
+      "A_first": 3,
+      "A_last": 302,
+      "overall_rate_per_rung": 10.31,
+      "yield_mean": 10.31,
+      "yield_max": 23.0,
+      "yield_min": 2.0,
+      "yield_std": 6.001,
+      "yield_cv": 0.582,
+      "yield_max_over_mean": 2.231,
+      "trend_intercept": 5.655,
+      "trend_slope_b": 0.3103,
+      "trend_t_stat": 2.55,
+      "interior_cut_s": 10,
+      "interior_slope_b": -0.106,
+      "interior_t_stat": -0.48,
+      "on_yield_slope": 0.1325,
+      "onfrac_yield_slope": 0.002433,
+      "windowed_local_rate": [
+        {
+          "s": 1,
+          "rate": 4.0
+        },
+        {
+          "s": 7,
+          "rate": 12.833
+        },
+        {
+          "s": 13,
+          "rate": 11.167
+        },
+        {
+          "s": 19,
+          "rate": 11.667
+        }
+      ],
+      "low_yield_zone": {
+        "start": 1,
+        "width": 4
+      },
+      "verdict": "GROWING (significant rising trend + heavy right tail) (FULL-WINDOW, RAMP-CONTAMINATED -> decisive: BOUNDED (slope non-positive) on s>=10)"
+    }
+  }
+}

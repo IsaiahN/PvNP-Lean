@@ -1,0 +1,391 @@
+{
+  "pass": 3,
+  "title": "Web curation pass 3 - the deployment-ready filter set",
+  "date": "2 Dec 2026",
+  "inputs": [
+    "record/data/web_satellites.json (123 typed satellites, pass 2, run 258)",
+    "record/data/web_satellites_summary.md (pass-2 summary: counts, strongest, thin)",
+    "TETHER_VPVNP_TRANSFER_RECORD.md runs 251-258 (corral-and-triangulate; each theorem's constraint compiles to a Lean-checkable type or invariant)",
+    "TETHER_VPVNP_TRANSFER_RECORD.md run 264 (the region-width calibration: cheap-web mean 0.670, visible-conditioned 0.572, boundary rungs 0.118/0.190)",
+    "record/data/trackinv_body_draft.md (the preservation body C1-C3; filters serve C3's unit-extension and the packing side)",
+    "record/data/region_width_n12.json (per-rung pass rates; interior rungs C3-bound, boundary rungs C2-bound)"
+  ],
+  "absent_inputs": {
+    "song_statement.md": "does not exist in the repository (glob over **/song_statement.md: no match). Not read; no content assumed."
+  },
+  "run_attribution_note": "The task context attributed the region-width numbers to runs 251-258; the calibration is actually stamped run 264 in the record. The numbers used here (0.670 / 0.572 / 0.118-0.190) are run 264's, read from record/data/region_width_n12.json. No content was invented to reconcile this.",
+  "method": "From the 123 satellites, extract every PROVEN (conditional=false) entry whose quantitative_form is expressible as a checkable filter on the toy's objects (bit-strings of {0,1}^n, DNF terms, admissible-cube covers, A-sets, nu* values). Tier 1 = directly evaluable on toy data. Tier 2 = needs a translation step (each translation is a HYPOTHESIS until checked against the n<14 ground). Tier 3 = structural/contextual or conditional - never deployable pins. Only conditional=false entries count as deployable pins.",
+  "tier_counts": {
+    "tier1_directly_evaluable": 10,
+    "tier2_translation_needed": 12,
+    "tier3_structural_or_conditional": 101,
+    "total": 123,
+    "tier3_composition": "101 = 74 proven-but-not-object-checkable + 27 conditional",
+    "per_category": {
+      "class-membership": { "tier1": 0, "tier2": 0, "tier3": 37 },
+      "duality-structure": { "tier1": 3, "tier2": 3, "tier3": 11 },
+      "volume/counting-bounds": { "tier1": 4, "tier2": 2, "tier3": 5 },
+      "structural-invariants": { "tier1": 3, "tier2": 3, "tier3": 13 },
+      "circuit-lower-bounds": { "tier1": 0, "tier2": 1, "tier3": 11 },
+      "inapproximability": { "tier1": 0, "tier2": 1, "tier3": 9 },
+      "entropy/information": { "tier1": 0, "tier2": 2, "tier3": 12 },
+      "coding": { "tier1": 0, "tier2": 0, "tier3": 3 }
+    }
+  },
+  "tier1_filters": [
+    {
+      "filter_id": "F-T1-01",
+      "satellite_id": "inv-013-canonical-antichecker",
+      "category": "structural-invariants",
+      "certification": "kernel-certified Lean receipt (census run 185), axioms [propext, Quot.sound], proven by case analysis - no enumeration",
+      "formal_predicate": "forall (k : Nat) (P : 1-term DNF pattern of length k+4), exists c in {canon0, canon1, canon2}, P(c) <> label(c)",
+      "toy_parameters": { "n": "any (all k)", "s": "n/a", "evaluated_on": "every 1-term shape the generator emits, against the 3-point canonical triple" },
+      "expected_pin": "excludes any 1-term length-(k+4) pattern claimed correct on the canonical triple; the universal-k form subsumes every per-n antichecker receipt; the seed type for any multi-term generalization",
+      "cost": "near-zero (the receipt is a type; deployment is a type-check on emitted shapes)",
+      "hypothesis_flag": false,
+      "hypothesis_note": "the predicate IS the satellite's literal form on the toy's objects - no translation"
+    },
+    {
+      "filter_id": "F-T1-02",
+      "satellite_id": "inv-014-load-bound-mass",
+      "category": "structural-invariants",
+      "certification": "kernel-certified receipt no_correct_12_dnf (census run 210); per-term load <= 2 scan-certified",
+      "formal_predicate": "forall (D : t-term DNF, t <= 12, terms of length 10), correct_on(A12w, D) = false -- because per-term load <= 2 on the 25 scaled weight gives 2t <= 24 < 25",
+      "toy_parameters": { "n": "12-window", "s": "the fractional-regime receipt (nu* = 12.5)", "evaluated_on": "the 51-point weighted set A12w (18 weighted ON + 33 OFF), total weight 25" },
+      "expected_pin": "excludes any 12-term-or-fewer DNF claim in the fractional regime; general form: any t-term claim with t < ceil(total_weight / max_load) is rejected by load arithmetic alone",
+      "cost": "O(|A| * t) scan per candidate",
+      "hypothesis_flag": true,
+      "hypothesis_note": "the receipt is certified at A12w specifically; the load<=2 ceiling as a GENERAL per-family law is a HYPOTHESIS until re-checked on the n<14 ground and at the n=14 extension rungs"
+    },
+    {
+      "filter_id": "F-T1-03",
+      "satellite_id": "du-012-rung2-dual-certificate",
+      "category": "duality-structure",
+      "certification": "kernel-certified Lean receipts Rung2-Rung5.lean (census runs 186/187, 189-192), axioms [propext, Quot.sound]",
+      "formal_predicate": "at rung s on candidate A': exists dual weight-vector w with (forall admissible cube Q avoiding OFF(A'), w(Q) <= 1) and sum(w) >= s+1 -- the weak-duality packing mass; M = 1, mass s+1 > s at every rung",
+      "toy_parameters": { "n": "any (deployed at n=12, s=9..25 in the calibration; receipts at rungs 1-5)", "s": "all rungs", "evaluated_on": "the candidate A-sets' admissible-cube system" },
+      "expected_pin": "excludes candidates whose lower-certificate mass falls below s+1 or whose exhibited weight-vector violates cube-feasibility; this IS the C3 constraint of the calibration, now typed by the theorem",
+      "cost": "the C3 machinery already built and run (region_width_n12.json)",
+      "hypothesis_flag": false,
+      "hypothesis_note": "already deployed informally as C3; pass 3's contribution is the typing (the constraint is the theorem's literal form)"
+    },
+    {
+      "filter_id": "F-T1-04",
+      "satellite_id": "du-013-fractional-dual-transition",
+      "category": "duality-structure",
+      "certification": "LP/MILP campaign run 194 (census run 194)",
+      "formal_predicate": "regime(s): dual weights integral through s <= 11 (separated sets exactly s+1 at every rung), fractional at s = 12 with nu* = 12.5 > 12 (only 7 points of weight 1) -- predicate: nu*(A') >= s+1 AND nu*(A') in {s+1} if s <= 11, nu*(A') >= s+0.5 with fractional support if s >= 12, at the certified window",
+      "toy_parameters": { "n": "10-window (90-point set)", "s": "1..13", "evaluated_on": "the LP dual of the candidate's cover system" },
+      "expected_pin": "excludes integral pinning at fractional rungs and fractional claims at integral rungs; converts C3's two-value check {s+1, s+0.5} into a regime-aware value-window per rung-kind",
+      "cost": "LP re-solve at toy sizes (the run-194 machinery)",
+      "hypothesis_flag": true,
+      "hypothesis_note": "the transition is certified at the n=10 window (integral s<=11, fractional s=12); its GENERALIZATION as a regime law across windows and rungs is a HYPOTHESIS - the n=14 island structure (runs 261, 264-265: recurring fractional bites at s=24, s=28) is the test ground"
+    },
+    {
+      "filter_id": "F-T1-05",
+      "satellite_id": "inv-012-packing-alpha-invariant",
+      "category": "structural-invariants",
+      "certification": "kernel-certified Rung4/Rung5.lean receipts (census runs 190-192)",
+      "formal_predicate": "alpha(H_cocov(A')) >= s+1 where H_cocov is the co-coverability (OFF-separated) hypergraph on the ON points of the candidate A'",
+      "toy_parameters": { "n": "any toy n", "s": "the rung's index", "evaluated_on": "the candidate's ON-point set (exact at toy sizes; conservative greedy lower bound at the calibration's 20k-mutant scale)" },
+      "expected_pin": "excludes ON-sets whose separated packing number is below s+1 (degenerate ON-clusters); upgrades C4 from 'size >= observed weight-1 core' to the invariant's literal form",
+      "cost": "greedy multi-start packing lower bound (already C4's method) or exact at small sets",
+      "hypothesis_flag": true,
+      "hypothesis_note": "the receipts certify alpha >= s+1 at rungs 4-5; the claim that it holds at EVERY rung of every window is the track law's packing side - HYPOTHESIS until swept on the n<14 ground (the calibration's next step)"
+    },
+    {
+      "filter_id": "F-T1-06",
+      "satellite_id": "vo-006-min-dnf-sat8-exact-6",
+      "category": "volume/counting-bounds",
+      "certification": "kernel-certified Rung6.lean receipt_collapse8 + receipt_rung5 (census run 192), both sides",
+      "formal_predicate": "(forall D : 5-term DNF, correct_on_256(D) = false) AND (exists D : 6-term DNF, correct_on_256(D) = true) -- minDNF(SAT_8) = 6 exactly",
+      "toy_parameters": { "n": 8, "s": 6, "evaluated_on": "all 256 inputs of {0,1}^8" },
+      "expected_pin": "excludes any shape-claim at n=8 with min-DNF < 6 (WITNESS side, nu* > s certificates) or > 6 (COLLAPSE side); anchors any interpolation formula for minDNF(n) at n=8",
+      "cost": "O(256 * 6) evaluations - trivial",
+      "hypothesis_flag": false,
+      "hypothesis_note": "literal, both sides certified"
+    },
+    {
+      "filter_id": "F-T1-07",
+      "satellite_id": "vo-007-min-dnf-sat10-exact-13",
+      "category": "volume/counting-bounds",
+      "certification": "LP/MILP campaign run 194, matching recorded receipt10; both sides",
+      "formal_predicate": "(forall D : 12-term DNF, correct_on_90pt(D) = false) AND (exists D : 13-term DNF, correct(D) = true) -- minDNF(SAT_10) = 13 exactly",
+      "toy_parameters": { "n": 10, "s": 13, "evaluated_on": "the 90-point certificate set (WITNESS s=1..12), full 1024-input check for COLLAPSE" },
+      "expected_pin": "excludes any shape-claim at n=10 with min-DNF < 13 or > 13; second anchor of the ladder (with F-T1-06: the pair (8,6),(10,13) any minDNF(n) law must pass through)",
+      "cost": "O(90 * 13) on the witness side - trivial",
+      "hypothesis_flag": false,
+      "hypothesis_note": "literal, both sides certified"
+    },
+    {
+      "filter_id": "F-T1-08",
+      "satellite_id": "vo-008-antichecker-witness-rungs",
+      "category": "volume/counting-bounds",
+      "certification": "run 177 computation; rungs 1-3 PROVEN in Lean (runs 189, 183), rungs 4-5 (runs 190-192), n=12 chunk-certified (run 186)",
+      "formal_predicate": "minDNF(SAT_7) = 3 (n=7 COLLAPSE: a 3-term DNF is correct on all 128 inputs, hence no antichecker exists at n=7); WITNESS leaves at n in {8,10,12} carry 16-24-point certificates against poly(n^k) budgets",
+      "toy_parameters": { "n": "7 (collapse), 8/10/12 (witness)", "s": "3 at n=7", "evaluated_on": "all 2^n inputs at n=7; the candidate certificate sets at n in {8,10,12}" },
+      "expected_pin": "excludes any antichecker-claim at n=7; bounds the certificate-size class at the witness ns; the printability-gap measurement excludes poly-budget claims below 16 points at the witness ns",
+      "cost": "trivial at n=7 (128 inputs); certificate-size check O(1)",
+      "hypothesis_flag": false,
+      "hypothesis_note": "literal (computed + Lean-proven at the named rungs)"
+    },
+    {
+      "filter_id": "F-T1-09",
+      "satellite_id": "vo-009-no-free-lunch",
+      "category": "volume/counting-bounds",
+      "certification": "Wolpert (census run 111) - literature-proven",
+      "formal_predicate": "after m labeled examples (an A-set with |A| = m on {0,1}^n), the number of functions consistent with A is 2^(2^n - m) -- predicate: any candidate claiming 'the m-point A-set determines the target function' is rejected unless m = 2^n (or, within a hypothesis class H, unless |H consistent with A| = 1)",
+      "toy_parameters": { "n": "any toy n", "s": "n/a", "evaluated_on": "the candidate A-sets' example counts" },
+      "expected_pin": "excludes unique-determination claims from partial data; LOW pin-power (a floor, not a discrimination), near-zero cost",
+      "cost": "O(1) arithmetic on |A|",
+      "hypothesis_flag": true,
+      "hypothesis_note": "the satellite's recorded form is 2^(n-m) over a 2^n-sized class; the toy's cube form is 2^(2^n - m) over the full function space - the re-instantiation is a HYPOTHESIS about which class the toy filters (both forms evaluable; the deployed predicate uses the cube form)"
+    },
+    {
+      "filter_id": "F-T1-10",
+      "satellite_id": "du-014-yao-minimax",
+      "category": "duality-structure",
+      "certification": "von Neumann 1928; Yao 1977 (census run 13, part 2) - literature-proven",
+      "formal_predicate": "the weak-duality sandwich: for any candidate dual weight-vector w and any admissible cover C of the OFF points, sum of packed weights <= nu*(A) <= |C| -- evaluated exactly at toy sizes",
+      "toy_parameters": { "n": "any toy n", "s": "any rung", "evaluated_on": "the candidate's exhibited duals and covers" },
+      "expected_pin": "a consistency/self-test filter: any candidate whose exhibited cover and dual contradict the sandwich is rejected (impossible by LP duality - catches solver/MC errors, the calibration's self-caught-bug class); pin-power low, cost low; the ENABLING lemma for F-T1-03 and F-T1-04",
+      "cost": "O(|A| + |C|) per check",
+      "hypothesis_flag": false,
+      "hypothesis_note": "the LP-duality sandwich is machinery, literal on the toy's cover system"
+    }
+  ],
+  "tier2_filters": [
+    {
+      "filter_id": "F-T2-01",
+      "satellite_id": "ci-002-ac0-lower-bounds",
+      "proven_form": "AC0 depth-d needs 2^{Omega(n^{1/(d-1)})} size for parity (Hastad switching lemma)",
+      "toy_translation_HYPOTHESIS": "a DNF is depth-2 AC0: at depth 2 the form gives exponential term-count for parity - toy filter: no s-term DNF with s < 2^(n-1) computes parity on all of {0,1}^n; evaluable by direct check (evaluate the candidate DNF on 2^n inputs)",
+      "would_exclude": "shape-claims asserting a small DNF computes the parity-type pattern",
+      "check_step": "verify the depth-2 instantiation on the toy at n=8,10 (the exact parity-DNF bound 2^(n-1) terms is the classical corollary - confirm it is what the satellite's asymptotic form licenses before deploying)",
+      "status": "HYPOTHESIS - not deployed"
+    },
+    {
+      "filter_id": "F-T2-02",
+      "satellite_id": "vo-001-shannon-lupanov",
+      "proven_form": "(1+o(1))*2^n/n circuit size both sides (non-explicit)",
+      "toy_translation_HYPOTHESIS": "the DNF-volume form: count the distinct functions realized by s-term DNFs of length-L patterns on {0,1}^n; if the count < 2^(2^n)/2 then some function needs > s terms - evaluable by enumeration at n=8 (<= 3^8 patterns, small s)",
+      "would_exclude": "claims that every function of the cube is reachable at small s (a volume floor on minDNF's growth)",
+      "check_step": "enumerate and count at n=8; compare against the certified anchors minDNF(8)=6, minDNF(10)=13",
+      "status": "HYPOTHESIS - not deployed"
+    },
+    {
+      "filter_id": "F-T2-03",
+      "satellite_id": "vo-005-exact-circuit-catalogs",
+      "proven_form": "exact minimum-circuit catalogs complete only at n=4 (verified at n=5)",
+      "toy_translation_HYPOTHESIS": "a certification-scope filter: candidate claims at n <= 4 are subject to exact-catalog checking; claims beyond n=4 are outside certified exact-catalog ground - constrains claim scope, not objects",
+      "would_exclude": "over-claims of exact optimality beyond n=4",
+      "check_step": "none needed (scope rule)",
+      "status": "HYPOTHESIS - not deployed"
+    },
+    {
+      "filter_id": "F-T2-04",
+      "satellite_id": "du-002-anti-checker-hypothesis-false",
+      "proven_form": "no uniform efficiently-generatable antichecker family (unconditional refutation, Cor 61/62, locality barrier); only an average-case version holds by random sampling",
+      "toy_translation_HYPOTHESIS": "the web's OWN antichecker constructions must be non-uniform/per-n or accept the average-case version - a live constraint on the program's construction strategy: any generator emitting a single uniform antichecker family is excluded",
+      "would_exclude": "uniform-family generator claims",
+      "check_step": "audit the run-177 instantiation (vo-008) against the locality barrier's uniformity condition",
+      "status": "HYPOTHESIS - not deployed"
+    },
+    {
+      "filter_id": "F-T2-05",
+      "satellite_id": "du-008-cook-reckhow-iff",
+      "proven_form": "p-bounded proof system for TAUT exists iff NP = coNP",
+      "toy_translation_HYPOTHESIS": "the toy's A-set + verifier is a partial proof system on the point set: a p-bounded NO-certificate for the toy's candidate class would embed a p-bounded TAUT-type system - the top-rung equivalence sets the ceiling on what a cheap NO-certificate filter can prove",
+      "would_exclude": "claims that a cheap uniform NO-certificate exists at scale",
+      "check_step": "state the embedding precisely on the toy's candidate class before any deployment",
+      "status": "HYPOTHESIS - not deployed"
+    },
+    {
+      "filter_id": "F-T2-06",
+      "satellite_id": "du-011-czerner-asymmetry",
+      "proven_form": "an NP-verifiable antichecker contains a partial p-bounded proof system inside its own point set",
+      "toy_translation_HYPOTHESIS": "the toy's A-sets (which ARE NP-verifiable point sets) embed partial proof systems - filter: any candidate A-set's embedded system must not be p-bounded unless the corresponding easiness holds; the NO label has no witness at scale for free",
+      "would_exclude": "free-NO-witness claims",
+      "check_step": "formalize 'embedded system' for the toy's point sets",
+      "status": "HYPOTHESIS - not deployed"
+    },
+    {
+      "filter_id": "F-T2-07",
+      "satellite_id": "inv-010-tseitin-anticorrelation",
+      "proven_form": "proof-hardness and circuit-hardness ANTI-correlated in known families; per-family invariant, no uniform extraction",
+      "toy_translation_HYPOTHESIS": "on the toy's families: certificate-width (proof-side) and DNF-size (circuit-side) should anti-correlate per family - a checkable regularity on the toy's family data (the shape catalogs at n=12,14)",
+      "would_exclude": "candidate laws claiming positive proof/circuit correlation on the toy",
+      "check_step": "compute the two quantities per family on the existing shape_catalog jsonls and test the anticorrelation sign",
+      "status": "HYPOTHESIS - not deployed"
+    },
+    {
+      "filter_id": "F-T2-08",
+      "satellite_id": "inv-011-bsw-width-certificate",
+      "proven_form": "certificate-easiness forces circuit-easiness ONLY for constructive certificates (width DP, propagation)",
+      "toy_translation_HYPOTHESIS": "the toy's certificates are constructive: deployable as a one-directional predictor - constructive-certificate families at rung s should predict DNF-easiness nearby; a family hard on the DNF side with only constructive certificates would falsify the toy-translation",
+      "would_exclude": "claims of existential-certificate easiness",
+      "check_step": "classify the toy's per-family certificates constructive/existential and test the prediction on the n<14 ground",
+      "status": "HYPOTHESIS - not deployed"
+    },
+    {
+      "filter_id": "F-T2-09",
+      "satellite_id": "inv-017-decision-tree-relations",
+      "proven_form": "s <= bs <= deg <= D <= C; bs <= s^2 (the internal measure chain)",
+      "toy_translation_HYPOTHESIS": "applied to the toy's ON-set indicator at (n, rung): compute sensitivity, block sensitivity, degree, deterministic complexity, certificate complexity and check the chain - a consistency filter on any candidate's claimed measure values",
+      "would_exclude": "measure-value claims violating the chain (weak: the chain is always true - pin-power only against miscomputed/claimed values)",
+      "check_step": "implement the five measures on the toy's indicator at n=8,10 and validate against the exact minima (F-T1-06/07)",
+      "status": "HYPOTHESIS - not deployed"
+    },
+    {
+      "filter_id": "F-T2-10",
+      "satellite_id": "ia-009-l0-np-hard",
+      "proven_form": "l0 minimization is NP-hard for general A, y; l1 efficient under RIP/UUP",
+      "toy_translation_HYPOTHESIS": "the toy's min-DNF problem IS an l0-type problem (minimum term-count explaining the labeled set): at scale, no poly-time optimality witness for min-DNF on general-structure inputs - a claim-scope filter, not a data filter",
+      "would_exclude": "shortcut-optimality-certificate claims at general structure",
+      "check_step": "verify the reduction's structure maps onto the toy's cover system (the toy's structure may sit in the RIP-like easy regime - which would itself be a finding)",
+      "status": "HYPOTHESIS - not deployed"
+    },
+    {
+      "filter_id": "F-T2-11",
+      "satellite_id": "en-003-goldreich-levin",
+      "proven_form": "predictor advantage 1/2 + eps implies witness decodable",
+      "toy_translation_HYPOTHESIS": "on the toy: a predictor of the ON-label with agreement 1/2 + eps on the cube recovers the target via the GL minority-corrected queries - deployable as a lower filter: recovery claims from agreement < 1/2 are excluded",
+      "would_exclude": "sub-1/2-agreement recovery claims",
+      "check_step": "implement GL on the toy's ON-set at n=8 and check the query count against the certified minima",
+      "status": "HYPOTHESIS - not deployed"
+    },
+    {
+      "filter_id": "F-T2-12",
+      "satellite_id": "en-006-dp-threshold-gaps",
+      "proven_form": "private threshold learning needs Omega(l log*|X|) samples vs O(l) non-private; DP sampling/learning tradeoffs",
+      "toy_translation_HYPOTHESIS": "the closest proven shape to the ell-vs-O(l) gap (pass-2 summary): re-express as a sample-complexity separation on the toy's A-sets - identifying the ON-set's structure from limited samples should need more samples than the OFF-side under the toy's analogue of the privacy constraint",
+      "would_exclude": "sample-symmetric learning claims",
+      "check_step": "define the toy's analogue of the privacy/access constraint FIRST (currently undefined - the translation is blocked until the toy substrate exists)",
+      "status": "HYPOTHESIS - not deployed (substrate missing)"
+    }
+  ],
+  "tier3_rollup": {
+    "count": 101,
+    "composition": "74 proven-but-structural + 27 conditional (never deployable pins)",
+    "conditional_ids": [
+      "cl-023", "cl-028", "cl-031", "cl-034", "cl-035", "cl-036",
+      "ci-009", "ci-011", "ci-012",
+      "du-003", "du-004", "du-005", "du-006", "du-007", "du-015", "du-016",
+      "inv-002", "inv-008",
+      "ia-001", "ia-005", "ia-006", "ia-007", "ia-008",
+      "en-002", "en-010", "en-011",
+      "cd-003"
+    ],
+    "note": "du-001 (Lipton-Young) is flagged conditional=false in the satellite file but its own note says the set existence is conditional on hardness at size s; tiered tier-3 here (superseded at toy scale by the program's own receipts F-T1-01/05/08). The barrier satellites (inv-003 relativization, inv-004 algebrization, inv-005 Pich-Santhanam, inv-006 Kabanets-Cai, inv-007 constructivity, en-004 black-box barrier) are tier-3 as object-filters but carry roadmap force - see the gap list.",
+    "class_membership_verdict": "all 37 tier-3: class facts (PH subsets, dichotomies, completeness) constrain the web's class-tier vocabulary, not the toy's bit-strings/DNF/covers - zero deployable filters, consistent with pass 2's 'converts best' being about proven-ness, not object-shape"
+  },
+  "deployment_plan": {
+    "binding_constraint_analysis": "From region_width_n12.json: width_all4 ~= pass_C3 at the interior rungs (s=10..24: C3 is the binding constraint at 14 of 17 rungs; C1/C2 pass at 1.0 there and C4 at 0.82-1.0). At the boundary rungs (s=9, s=25) C2 binds (pass_C2 = 0.487/0.494 - the ON/OFF split-ranges). Therefore: tier-1 filters that strengthen C3/C4 attack the binding constraint in the interior; NO satellite in the 123 tightens the split-ranges, so boundary improvement is structurally limited (gap-list item G6).",
+    "wave_1_zero_cost_already_certified": {
+      "filters": ["F-T1-01", "F-T1-06", "F-T1-07", "F-T1-08"],
+      "action": "compile the four kernel-certified receipts as Lean types on the generator's output (run 251's 'the generator's output is typed by the theorem-web'): 1-term shapes type-check against the canonical antichecker; min-DNF claims type-check against (8,6),(10,13),(7,3)",
+      "pin_per_cost": "highest in the set - the receipts are already certified; deployment is a type-check",
+      "projected_effect": "no region-width change by itself (the calibration's mutation class never emits these shapes) - this wave's value is the far-tier typing, not the n=12 width"
+    },
+    "wave_2_cheap_scans": {
+      "filters": ["F-T1-02", "F-T1-05", "F-T1-03", "F-T1-10"],
+      "action": "re-run the region-width calibration at n=12 with the constraint set C1-C5: C3 typed by F-T1-03, C4 upgraded to the packing-alpha form (F-T1-05), plus the load-arithmetic check (F-T1-02) and the duality self-test (F-T1-10)",
+      "pin_per_cost": "high - all four are O(|A| * t) or O(1) scans on candidates; C3 and C4 are the binding constraints",
+      "projected_effect": "the interior rungs' C3 slack (pass 0.62-0.74) is the direct target"
+    },
+    "wave_3_regime_upgrade": {
+      "filters": ["F-T1-04"],
+      "action": "replace C3's two-value check {s+1, s+0.5} with the regime-aware value-window (integral s<=11, fractional s>=12 at the certified window; the n=14 island structure as the generalization test)",
+      "pin_per_cost": "medium - cheap, but the regime law's generalization is exactly what the n<14 check must confirm first",
+      "projected_effect": "removes the fractional-rung slack (s=12: 0.630, s=24: 0.620 - the two loosest interior rungs are both fractional/transition)"
+    },
+    "wave_4_translation_hypotheses": {
+      "filters": ["F-T2-01 through F-T2-12"],
+      "action": "each tier-2 filter's check_step runs against the n<14 held ground BEFORE deployment; only survivors enter the web",
+      "pin_per_cost": "unknown until checked - the honesty rule: no tier-2 filter deploys on its translation alone"
+    },
+    "projected_region_width": {
+      "baseline_run264": { "mean_width_all4": 0.670, "mean_visible_conditioned": 0.572, "boundary_rungs": [0.118, 0.190], "mean_invisible_swap_fraction": 0.226 },
+      "projection_basis": "ESTIMATE, not a result. Interior width is C3-bound; if the wave-2/3 filters cut the interior C3 pass-rate from ~0.70 to the C2-style ~0.50 and tighten C4 from ~0.86 to ~0.75, the composed interior width falls by roughly a third; boundary rungs are C2-bound and move little.",
+      "projected": {
+        "interior_rungs_s10_s24": "0.62-0.755 today -> 0.45-0.60 projected",
+        "boundary_rungs_s9_s25": "0.354/0.364 today -> 0.25-0.32 projected (limited by C2; without a split-range satellite they barely move)",
+        "mean_width_all4": "0.670 -> ~0.52 +/- 0.06 (a 15-22% reduction)",
+        "mean_visible_conditioned": "0.572 -> ~0.41 +/- 0.06 (a ~28% reduction)"
+      },
+      "honest_ceiling": "the invisible-swap floor (mean 0.226, range 0.19-0.27 per rung) bounds EVERY object-level filter web: ~23% of mutants are zero-weight ON-to-ON swaps that no constraint of the current object classes can see (the calibration's own decomposition). The projected 0.52 mean sits ~0.29 above the floor; closing BELOW ~0.30 requires the dual-object constraint (gap G1), which no satellite provides. Reaching the visible-boundary sharpness (0.12-0.19) everywhere is the calibration's stretch target, not the projection.",
+      "verification": "the projection is falsified/confirmed by re-running region_width_n12 with the compiled wave-2/3 filters; the n<14 held ground is the acceptance test. No region-width number here is a measurement."
+    }
+  },
+  "gap_list": {
+    "description": "shape-constraints the toy needs that NO satellite in the 123 covers - the web's development roadmap",
+    "items": [
+      {
+        "id": "G1",
+        "name": "the invisible-swap killer (the weight-carrying dual object)",
+        "need": "a constraint that sees the ~23% zero-weight ON-to-ON swaps - the structural floor of the calibration",
+        "closest_satellite": "none; run 257 TQ-2's candidate (A_circuit = a minimal-weight hard distribution / LP-dual packing, NOT a point-set) is the design, unproven",
+        "missing_theorem": "a proven lower bound on the number of DISTINCT (s+1)-separated certificate sets, or a uniqueness/essential-structure theorem for the dual optimum (non-degeneracy of the nu*-optimal set)"
+      },
+      {
+        "id": "G2",
+        "name": "the exact-nu* upper certificate at scale",
+        "need": "C3 checks only the LOWER side (an exhibited dual vector); no cheap UPPER-side filter (a matching cover) exists",
+        "closest_satellite": "du-012 (weak duality only); du-014 gives the sandwich but the upper arm needs the candidate's own cover",
+        "missing_theorem": "an integrality or combinatorial-structure theorem for the toy's cover LP (trackinv_body_draft.md block B1 - the strong-duality direction is the largest single Lean block; no literature satellite supplies it)"
+      },
+      {
+        "id": "G3",
+        "name": "an explicit finite-n cover/counting lower bound",
+        "need": "the volume category's counting bounds are circuit-side and non-explicit; the toy needs an explicit min-cover bound on the cube at finite n >= 12",
+        "closest_satellite": "vo-001 (non-explicit, circuit-side), vo-005 (stops at n=4), F-T1-06/07 (exact but only at n=8,10)",
+        "missing_theorem": "the Lupanov-selection-style argument named in run 269 (the Mathlib-import motivation) - unformalized; the bridge from (8,6),(10,13) to a formula at general n"
+      },
+      {
+        "id": "G4",
+        "name": "per-family ordering dynamics (the depth-wrapping law has no satellite)",
+        "need": "the family-arc S1 and the depth-wrapping law (run 254: wrapper-depth d(f,n) ~ (n-10)/2, deepest-first descent) have NO constraining theorem",
+        "closest_satellite": "ci-002's switching-lemma staircase is the nearest structure (still untranscribed, tier-2); run 256 finding (iii): 'the family-arc has almost no toolkit analog'",
+        "missing_theorem": "any proven statement with an ordering/staircase constraint on restricted-model families"
+      },
+      {
+        "id": "G5",
+        "name": "the island / constraint-hit characterization",
+        "need": "the recurring fractional stalls (the +0.5 and +0.333 lags, runs 261, 264-265) have no predictive law - when does the packing degenerate?",
+        "closest_satellite": "du-013 records ONE transition (s=12) but states no law; the lag-denominator-vs-degeneracy-rank candidate (run 264) is priced, not proven",
+        "missing_theorem": "a degeneracy-rank theorem for the packing polytope of the toy's cover system (polytope degeneracy structure - absent from all 8 categories)"
+      },
+      {
+        "id": "G6",
+        "name": "a split-range (boundary-tightening) satellite",
+        "need": "the boundary rungs are C2-bound (the ON/OFF split-ranges); the projected boundary improvement is structurally capped without a new constraint class",
+        "closest_satellite": "none - no satellite in the 123 constrains the ON/OFF count split of a certificate set",
+        "missing_theorem": "any theorem pinning the admissible ON:OFF ratio of an (s+1)-separated certificate (a spectral/density-type statement on the cube)"
+      },
+      {
+        "id": "G7",
+        "name": "coding-shaped cube-cover constraints",
+        "need": "the toy's OFF-separation is distance-like: the certificate sets are code-like objects, but the coding category (3 satellites, the thinnest) offers no quantitative rate/distance/query tradeoff usable as a cover constraint",
+        "closest_satellite": "cd-001 (explicit LTCs - existence, no toy-usable bound)",
+        "missing_theorem": "a finite-geometric packing/covering bound instantiated on {0,1}^n at toy scales (the sphere-covering volume bound the record already names as the wanted satellite - still unlanded)"
+      },
+      {
+        "id": "G8",
+        "name": "explicit hard-function witnesses beyond the toy's own receipts",
+        "need": "shape-EXCLUSION at n >= 12 needs explicit lower-bound forms; the literature's explicit bounds (ci-004: 4n-O(log n) over B2) are circuit-side and vacuous at toy n",
+        "closest_satellite": "the program's own F-T1-06/07 are the only explicit exact entries (pass 2's finding: 'the explicit-function side is empty')",
+        "missing_theorem": "any explicit-function lower bound whose quantity transcribes to term-count or cover-size at toy scales"
+      }
+    ]
+  },
+  "honesty_ledger": [
+    "Only conditional=false entries count as deployable pins: the 22 tier-1/tier-2 filters are all from unconditional entries; all 27 conditional satellites sit in tier 3 and none is counted.",
+    "du-001's own note ('set existence is conditional on hardness at size s') is respected: tiered tier-3 despite its conditional=false flag.",
+    "All 10 tier-1 filters are this program's own kernel-certified/LP-campaign receipts (pass 2's finding: the toy's kernel-certified proofs outrank imported literature as shape-pins) - with du-014 and vo-009 the two literature-proven exceptions, deployed as machinery/floor respectively.",
+    "Every tier-2 toy-form is labeled HYPOTHESIS; no tier-2 filter deploys without passing its check_step on the n<14 ground.",
+    "All region-width projections are ESTIMATES from the calibration's binding-constraint structure; none is a measurement. The verification is the filter-web re-run of region_width.",
+    "The invisible-swap floor (mean 0.226) is the calibration's own decomposition, honestly carried as the ceiling on any object-level web.",
+    "song_statement.md does not exist; no content was assumed from it.",
+    "No other file was modified. No P vs NP claim anywhere in this deliverable."
+  ]
+}

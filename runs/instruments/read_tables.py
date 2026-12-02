@@ -1,0 +1,5 @@
+s = open(r'C:\Users\Admin\AppData\Local\Temp\opencode\figtext.txt', encoding='utf-8').read()
+i = s.find('=== Figure - Operators Table')
+j = s.find('=== Figure_10')
+open(r'C:\Users\Admin\Desktop\decode\tables_extract.txt', 'w', encoding='utf-8').write(s[i:j])
+print('extracted', j - i, 'chars')
