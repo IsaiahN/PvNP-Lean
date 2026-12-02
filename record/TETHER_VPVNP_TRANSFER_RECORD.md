@@ -12163,3 +12163,19 @@ than n=12's ~3.5 - the growth-rate scales with n, a candidate rule-ingredient). 
 E-table's n=14 row extraction next (the shape-families from the persisted A-sets - the
 solver-free extraction, as at n=12).
 - No P vs NP claim. Circle unchanged.
+
+RUN 240 - THE THIRD LAYER RECOGNIZED (the user's insight, stamped): the program's recursion-
+pattern method has THREE instances, and the user connected them: (1) the certificate-ladder
+(the rule-guess, the track-invariant, the entry-order arc - the layer being formalized);
+(2) the shape-strata (the families' recursive entry-order, window-independent - confirmed
+at three windows); (3) THE CIRCUIT LAYER (step 6's wall): the circuit-complexity growth of
+SAT_n is the same question one model up, and brute force is hopeless there - the only
+known routes to circuit lower bounds are structural and recursive (restrictions,
+gate-elimination, composition). THE CLAIM (priced): the method that works on layer 1 -
+find the recursion pattern instead of brute-forcing - is the only known shape of attack
+on layer 3, and the toy's role is the method's kernel-checked testbed. THE HONEST CAVEAT:
+the material differs - layer 1's patterns are observable in enumerable catalogs, layer 3's
+must come from restrictions and function structure; the method transfers, the data-source
+changes character. The termination condition is unchanged: a ground-certified receipt
+through this lineage, in whichever branch the truth-table resolves.
+- No P vs NP claim. Circle unchanged.
