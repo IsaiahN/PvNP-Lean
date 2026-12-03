@@ -16638,3 +16638,26 @@ sweep grinding. One incident disclosed by K5: a PowerShell edit
 briefly double-encoded the UTF-8; restored losslessly (byte-level
 verified) before the final compile.
 - No P vs NP claim. Circle unchanged.
+
+RUN 460 - THE PRICED FRONTIER ITEM STARTED (the last big parallel
+ticket): Subagent K6 SPAWNED (ses_dc1abebfcffefYtgJzC6pxsdcA): the
+LP-DUALITY FORMALIZATION - the fractional stall-side's honest
+completion. THE BRIEF'S SHAPE: (1) Mathlib's LP machinery first
+(grep for Farkas/weak-duality/saddle in v4.36.0; if absent, the
+finite Farkas lemma proven as its own deliverable); (2) the CS
+extraction at the fractional optimum (the covering LP's primal-dual
+pair: the dual certificate's existence FROM the optimality
+structure - the piece certificate_mass_net consumed, now legally
+fed); (3) stall_failure_explained_lp (the section-8 list with
+hAntiMult replaced by the optimality premise); (4) THE HONEST CRUX
+BUILT IN: the falsifier-anatomy check - if any of the three
+falsifier instances SATISFIES the new optimality premise while
+stallCond fails, THE PREMISE IS WRONG (named immediately). THE
+SESSION'S LEDGER: K6 (the LP formalization) + N12N10 (the class
+proof) + S2SWEEP (the census gate) + the sweep - FOUR tracks; DOCS2
+landed (the artifact current). THE MAP AFTER THIS SPAWN: the toy
+body's remaining pieces are ALL in flight or gated (the sweep ->
+step 2; K6 -> the fractional stall-side; N12N10 -> the class proof;
+S2SWEEP -> BR3-d); the bridge's s-climb is machinery; the frontier
+is S3.
+- No P vs NP claim. Circle unchanged.
