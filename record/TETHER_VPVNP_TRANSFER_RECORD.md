@@ -15153,3 +15153,24 @@ location-census running in background (the recursive *.py listing) - the
 victory lap's harness (the narrowed s=16..24 sweep + the full A-set
 reruns) builds on the found instrument. THE STATE: run 400 reached.
 - No P vs NP claim. Circle unchanged.
+
+RUN 401 - THE VICTORY LAP LAUNCHED (the narrowed n=16 sweep s=16..24):
+THE DATA-LOSS BUG FOUND AND FIXED FIRST: rung_npar.py line 274 opened the
+LITERAL file 'OUTPATH' instead of the variable OUTPATH - the children's
+JSONL rows went into a file named OUTPATH in cwd (which never existed
+afterward) - THE ROOT CAUSE of the rung_n16_results.jsonl never
+existing (the salvage parsed the orchestrator's stdout as the
+workaround, salvage_n16.py's hardcoded shell-out path confirms it). THE
+FIX: open(OUTPATH, ...) - one edit, kernel of the whole rerun's value.
+THE LAUNCH: python rung_npar.py 16 25 5 16 (9 rungs s=16..24, 5
+concurrent workers, n=16 = 43M patterns ~350MB masks/child), the output
+Tee'd to runs/instruments/victory_lap_n16_sweep.log, the JSONL now
+lands at runs/instruments/record/data/rung_n16_results.jsonl (the full
+A-sets + the weights + the supports PERSIST this time - the come-back
+item's rerun resolves). THE SCOPE: s=16..19 re-runs (the salvage's
+rows lacked the full A-sets) + s=20..24 (the never-run remainder) =
+the FULL narrowed sweep per the user's victory-lap decision. THE
+WATCH: the memory profile (5 children x ~350MB masks + the incidence
+builds ~ the earlier probe's envelope), the beat's zombie scan kills
+any stale children.
+- No P vs NP claim. Circle unchanged.
