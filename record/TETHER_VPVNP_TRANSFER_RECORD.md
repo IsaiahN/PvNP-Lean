@@ -15254,3 +15254,33 @@ bridge's paper-form (the substrate ladder, the lift mechanism, THE
 BARRIERS POLICING - relativization/natural proofs/algebrization keyed
 to the specific mechanisms, the incremental receipt ladder).
 - No P vs NP claim. Circle unchanged.
+
+RUN 406 - SUBAGENT I LANDED (THE BRIDGE'S PAPER-FORM BANKED, STEP 4'S
+PLAN) + SUBAGENT J SPAWNED (THE TRACKINVC STEP'S LEAN WORK, STEP 2
+STARTS IN PARALLEL WITH G):
+I's deliverable VERIFIED: bridge_circuit_substrate_paper_form.md (235
+lines, zero em-dashes, the only P-=-NP string is the header's NO-claim
+disclaimer, the DEPRIORITIZED items fenced out). THE SUBSTRATE LADDER:
+S0 (the s-term DNF, width-free) -> S1 (the s-size DNF circuit) -> S2
+(s-size AC0 depth-3, the switching lemma as the undeployed calibration)
+-> S3 (s-size general De Morgan DAG circuits, THE HONEST TARGET, the
+census-shaped receipts only; breaks the LP machinery) with S4 (TC0)
+named and deprioritized - one receipt class per rung, never skipping.
+THE BARRIERS (one line each): relativization NOT crossed (no oracle
+quantification/diagonalization anywhere); natural proofs REAL AND NAMED
+(the constructive exposure via H-CONSTR, the largeness checked per
+rung, the plan stays on S0-S2, at S3 the deliverable is a witness-set
+statement for a fixed language never a function-property - the drift
+toward the property form is itself a falsifier; Kabanets-Cai respected
+via H-UNIF); algebrization: the exposure is the LP ARM (Route A) -
+LP-only receipts above S1 do not bank as structural findings, and
+Block2's named remainder sits EXACTLY on this exposure. THE FIRST RUNG
+ALREADY BANKED: BR1-rung-one = ReceiptGeneral (kernel-proven at every
+width). SUBAGENT J SPAWNED (ses_dc3130aeeffe8pfJd5QFh9Mx0X): Block5c.lean
+(the condition-F predicate + E(rest)'s formalization + errsSet_nonempty
+(the pointwise restatement of the resistance clause - likely a short
+proof) + the step's theorem stated with the precise lifting obligation
++ the TowerBallShape filter definition). THE PARALLEL LEDGER: G (B2's
+LP) + J (the TrackInvC's Lean) in flight; the n=16 sweep detached
+(healthy, no verdict rows yet - the LP grind).
+- No P vs NP claim. Circle unchanged.
