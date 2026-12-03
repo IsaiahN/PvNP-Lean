@@ -16160,3 +16160,32 @@ Block2's remainder sits exactly on this exposure - CONFIRMED BY THE
 FALSIFICATION PATTERN ITSELF). STILL IN FLIGHT: BR3-c-alpha, the
 sweep holding.
 - No P vs NP claim. Circle unchanged.
+
+RUN 443 - TWO MORE PREPS CLAIMED (the gated work made instant): (1)
+SUBAGENT D16 SPAWNED (ses_dc1f86bcbffe2eQvTSJ5rgt01y): d16_analyzer.py
+- the n=16 A-set analyzer (the tower-depth law per row: 2k_deep(s)
+vs s; the ON-count law vs the forcing corollary; the per-point
+adjacency datum replacing the dead whole-ball reading; the F1-F6
+cross-check inline; the cover-dependent pin-frontier check
+flag-gated and SWEEP-SAFE - never contends with the sweep's LP
+cycles); runs NOW in JSONL-only mode so the moment rows land the
+beat just re-runs it. (2) SUBAGENT BETA-PREP SPAWNED
+(ses_dc1f86bc9ffeEKw94yOKf4ReuD): BR3-c-beta's two independent
+pieces - (a) WeakDual.lean: THE GENERIC COUNTING LEMMA fully proven
+(the pipeline's reusable core: the pairwise-witness form -> the
+<= 1-per-term form via the cube-convexity glue -> the counting
+conclusion: s terms x weight <= 1 cover mass <= s < W leaving an
+unfired core point as the err) + the WeakDualCert packaging; (b)
+weak_dual_pairs.py: the pair-witness harness at the FIRST RUNG (n=14,
+s=32, the tau(14) >= 33 edge): the core + the weights from the
+banked rows, the (p,q,o) triples over the A-set's OFF members, the
+uncovered pairs' small-MILP verification (the dual weights'
+optimality <=> no admissible term covers weight >= 2 - the LP
+duality's certificate form, VERIFIED not solver-trusted). THE
+PARALLEL LEDGER NOW: K4 (the anti-multiplicity premise) + BR3-c-alpha
+(the unrestricted class) + D16 + BETA-PREP + the sweep - FIVE
+tracks, all independent. EVERYTHING ELSE GATED: the selection attack
+on the sweep's rows (D16 makes the check instant), BR3-c-beta's Lean
+assembly on BETA-PREP's bank, BR3-d on the depth-3 census, step 5 on
+step 4.
+- No P vs NP claim. Circle unchanged.
