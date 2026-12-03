@@ -14617,3 +14617,19 @@ remaining work is ONE tactic-bookkeeping pass = the Mathlib gateway's
 session. Block1b COMPILES (exit 0). THE LANES: the probe's workers
 continue (no n=16 landings yet - the sweep ~27h in, the rungs extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 374 - FOLDL_SPLIT PROVEN (the bridge's core tool COMPLETE, kernel-checked):
+the instance-ORDER fix closed the cons-case: the k2-shift's failing
+instance REMOVED (the k2-gen's instance subsumes it - the shift-k2's
+rw was aborting the chain before the k1-gen could fire); the order:
+the ih's rewrite -> the k1-shift -> the k1-gen -> the k2-gen -> omega.
+Block1b COMPILES (exit 0). THE FOLDL-TOOLKIT'S BANK (ALL PROVEN):
+foldl_mass_gen, foldl_gen, foldl_shift, foldl_split - the bridge's core
+tool's arithmetic COMPLETE kernel-checked. THE BRIDGE'S REMAINING: the
+membership bookkeeping (the split's parts vs the lists' sums - the
+foldl_split's consumption) and O1'. THE BODY'S CHAIN: B1's arithmetic +
+the bridge's arithmetic in Lean; the bookkeeping and O1' remain, then
+B1 assembles (A2). THE LANES: the probe's workers continue (no n=16
+landings yet - the sweep ~28h in, the rungs extreme; the tau_lit census
+grinding).
+- No P vs NP claim. Circle unchanged.
