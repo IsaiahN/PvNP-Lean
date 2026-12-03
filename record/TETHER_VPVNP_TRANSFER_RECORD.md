@@ -15284,3 +15284,12 @@ proof) + the step's theorem stated with the precise lifting obligation
 LP) + J (the TrackInvC's Lean) in flight; the n=16 sweep detached
 (healthy, no verdict rows yet - the LP grind).
 - No P vs NP claim. Circle unchanged.
+
+RUN 407 - THE MONITORING BEAT: the detached sweep healthy - the 5
+children grinding (CPUmin 5.4 -> 12.8 over the window; the memory
+910 -> 1178 MB/child as the A-sets build; ~6.3 GB total, inside the
+budget); zero zombies; no verdict rows yet (the n=16 LP cycles are
+long - the salvage's own rows took comparable time). THE SUBAGENTS: G
+(B2's LP extraction) and J (Block5c's condition-F work) in flight -
+independent files, no compile-race. The proofs' bank intact.
+- No P vs NP claim. Circle unchanged.
