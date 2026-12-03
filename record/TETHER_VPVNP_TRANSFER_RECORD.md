@@ -15352,3 +15352,41 @@ TRADE-OFF BANKED: the ~45 CPU-min x 5 children of LP progress discarded
 in exchange for the bounded envelope; the rung cycle-count bound (the
 1200-step cap) unchanged; the 9-rung sweep now 3 batches of 3.
 - No P vs NP claim. Circle unchanged.
+
+RUN 411 - SUBAGENT G LANDED: THE SECOND KERNEL-REFUTATION OF THE SESSION
+(B2's SOUNDNESS HALF REFUTED AS STATED, the falsifier machine-checked):
+stall_failure_explained is REFUTABLE AS WRITTEN - G delivered the
+kernel-checked counterexample (stall_failure_refuted, Block2 line 771):
+n=4, cap=2, s=2, M=5 (2*5 = 2*(2*2+1) - the fractional rung holds),
+p=0000 fresh, the support 1000:2 + 0011:1 + 0101:1 + 0110:1 - ALL
+hypotheses hold (hfeas, hfrac, hp, hwell, hcol, htight: the unique live
+p-cube *000 loads exactly 2 = cap, each escape has zero live p-cubes)
+- YET stallCond FAILS: demote 1000 (the budget D=2), promote each
+escape by 1 (P=3) - all four clauses pass, the extended dual is
+feasible with mass M+2. THE BLOCKER CHAIN NAMED PRECISELY: htight
+carries complementary slackness ONLY ON COLLISION CUBES - a support
+point whose admissible cubes ALL carry slack promotes for free; the
+pairwise OFF-separation keeps the promotions unshared; the tight
+p-cube's demotion budget (cap=2) cannot cover three free promotions
+(3). THE MISSING PREMISE: FULL CS (every support point carries a tight
+admissible cube) - EXACTLY the docstring's escape structure (ii), the
+slack-promotion escape; the O1' machinery does not deliver it.
+COROLLARY: the docstring's stall_from_no_full_gain route is unsound as
+a reduction FROM THESE HYPOTHESES (the lemma itself stays banked and
+proven as an implication). THE FILE STATE: Block2 compiles exit 0 (796
+lines); the original sorry remains (the statement byte-identical,
+annotated falsified); section-5 added FULLY PROVEN (zero new sorries):
+LitBetween + termSat_inter (cube-convexity), the nine
+between-certificates, loadW_ce/ceAdj/map_ceAdj, termSat_off_false,
+offHit_false, ceFeasible/ceWellFormed/ceTight/ceStallNeg,
+stall_failure_refuted. SUBAGENT K SPAWNED
+(ses_dc2dd080bffeq0VjZQSlOq7M8r): the full-CS restatement
+(stall_failure_explained_fullCS - the budget argument: each tight
+cube's load change <= 0 under post-feasibility, the promotion-to-tight
+transfer, the mass-net <= 0 contradiction; the vocabulary-gap check:
+whether adding p is in the adjustment vocabulary; the honest
+refinement = the NEW theorem carries hfullCS). THE BODY'S PATTERN NOW
+EXPLICIT: the kernel-checks have REFUTED TWO banked statements this
+session (TrackInv's all-SAT clause; B2's collision-only CS) - the
+objective arbiter is doing its job at the statements' weakest joints.
+- No P vs NP claim. Circle unchanged.

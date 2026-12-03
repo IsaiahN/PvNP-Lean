@@ -28,10 +28,15 @@ O1′ slack side, named explicitly per the paper's exchange-set target).
 THE TWO HALVES (the paper-form's §1/§4):
 - **(the soundness half)** `stall_failure_explained`: at a fractional rung
   (the measured ν* = s + 1/2, formalized as the scaled mass ratio
-  2·M = cap·(2s+1)), the stall-condition HOLDS. The proof route:
-  (i) the LP-duality's complementary-slackness extraction [THE SORRY —
-  the body's deepest step, the remainder named in place]; (ii) the
-  localization core `stall_from_no_full_gain` [BANKED, proven].
+  2·M = cap·(2s+1)), the stall-condition HOLDS. **REFUTED AS STATED (this
+  pass): the kernel-checked falsifier `stall_failure_refuted` (§5) exhibits
+  an instance satisfying every hypothesis whose stallCond FAILS — the
+  hypotheses carry complementary slackness only on the collision cubes
+  (`htight`), leaving the slack-promotion escape open. The sorry stands
+  with the precise blocker named; the statement is untouched.** The
+  localization core `stall_from_no_full_gain` [BANKED, proven] is sound as
+  an implication; the falsified step is the CS extraction's hypothesis
+  delivery.
 - **(the completeness half)** `no_stall_outside`: outside the condition,
   the unit-extension SUCCEEDS — the witness is the adjustment rule's
   construction itself, verified by the B1b arithmetic [PROVEN].
@@ -39,6 +44,9 @@ THE TWO HALVES (the paper-form's §1/§4):
 THE FALSIFIERS (the paper-form's §5, standing): a fractional rung outside
 the characterized condition (an unexplained stall); an integral rung
 inside the condition (a missed stall); a lag with a growing denominator.
+**The first falsifier is now MACHINE-CHECKED against the soundness half's
+stated hypotheses (§5: `stall_failure_refuted`)** — the stated hypothesis
+set does not force the stall-condition.
 
 Unit convention: the entering point p carries THE UNIT wp = 1 (B1's +1,
 the paper's "+1/rung"); the scaled-integer weights and cap follow B0.
@@ -424,7 +432,12 @@ LP-duality's complementary-slackness extraction — from (a) the old
 dual's feasibility, (b) the fractional mass ratio 2·M = cap·(2s+1),
 (c) the collision cubes' tightness, (d) the freshness/well-formedness,
 conclude the MEASURED STALL: no feasible extended dual reaches mass
-M + 1 (then `stall_from_no_full_gain` closes stallCond). The work: the
+M + 1 (then `stall_from_no_full_gain` closes stallCond). **REFUTED AS
+STATED (this pass): §5's `stall_failure_refuted` (kernel-checked)
+satisfies every hypothesis above and violates the conclusion — `htight`
+carries complementary slackness only on the collision cubes, so the
+slack-promotion escape (ii) is NOT excluded; the sorry stands with the
+blocker named in place.** The intended work: the
 extended LP's optimum via complementary slackness — at the fractional
 optimum the collision cluster's demote/promote exchange budget is forced
 to zero (the census's F3 half-entry + unit-demotion mechanism). Two
@@ -434,7 +447,7 @@ hwell + the exact-cube argument); (ii) the slack-promotion escape
 (promoting non-collided points whose covering cubes carry slack — the
 O1′ counting-selection target: the exchange-set's existence fails
 exactly at the collision cluster's degeneracy, the run-264 candidate's
-dyadic rank-2 zone). -/
+dyadic rank-2 zone; §5 exhibits a concrete instance where it succeeds). -/
 theorem stall_failure_explained (off : List (List Bool)) (wps : List (List Bool × Nat))
     (cap : Nat) (p : List Bool) (s : Nat)
     (hcap : 1 ≤ cap)
@@ -448,11 +461,336 @@ theorem stall_failure_explained (off : List (List Bool)) (wps : List (List Bool 
       admissible t off = true → covers t q = true → covers t p = true →
       loadW t wps = cap) :
     stallCond off wps cap p := by
-  -- THE NAMED REMAINDER: the complementary-slackness extraction (the
-  -- route is stated in the docstring: fractional ν* + tightness ⟹ the
-  -- measured stall ⟹ stallCond via stall_from_no_full_gain). The LP
-  -- work routes to the Mathlib gateway's session (the body's deepest
-  -- block; est. 3–5 sessions per the paper-form's §6).
+  -- THE NAMED REMAINDER — precisely characterized (this pass): the
+  -- statement is REFUTED as written. The kernel-checked falsifier
+  -- `stall_failure_refuted` (§5 below) exhibits an instance satisfying
+  -- EVERY hypothesis of this theorem — the fractional rung cap = 2,
+  -- M = 5 = 2·(2·2+1) (s = 2); fresh p = 0000; well-formed support
+  -- {1000:2, 0011:1, 0101:1, 0110:1}; OFF = {0001, 0010, 0100}; the
+  -- collision via 1000; tightness on the unique live p-cube {*,0,0,0} —
+  -- whose stall-condition FAILS: the adjustment (demote 1000; promote
+  -- 0011/0101/0110 by 1 each) passes all four clauses (the mass nets
+  -- 2 ≤ 3; every p-covering admissible cube drops to 0 ≤ cap−1; every
+  -- other admissible cube stays ≤ cap). THE BLOCKED SUB-STEP, NAMED:
+  -- `htight` carries complementary slackness ONLY on the collision
+  -- cubes, so a support point whose admissible cubes all carry slack
+  -- (here each of 0011/0101/0110 — every admissible cube covering it
+  -- loads 1 < cap) promotes for free, and the tight p-cube's demotion
+  -- budget (2) cannot cover three free promotions (3). Closing this
+  -- sorry as stated is impossible; it would take the premise the
+  -- LP-duality extraction delivers but the Lean hypotheses do not
+  -- carry — full CS: EVERY support point carries a tight admissible
+  -- cube (the docstring's escape (ii) is NOT excluded by the stated
+  -- hypotheses). The statement is left untouched (no weakening, no
+  -- added hypotheses); §5's falsifier is the block's deliverable.
   sorry
+
+/-! ## §5 — THE MACHINE-CHECKED FALSIFIER of the soundness half's stated form
+
+The stated hypotheses of `stall_failure_explained` do NOT force the
+stall-condition. The instance below satisfies EVERY hypothesis — cap = 2,
+M = 5 = 2·(2·2+1) (the fractional rung s = 2), fresh entering point
+p = 0000, well-formed support {1000:2, 0011:1, 0101:1, 0110:1},
+OFF = {0001, 0010, 0100}, a genuine collision via 1000, tightness on the
+unique live p-cube {*,0,0,0} — and yet the stall-condition FAILS: the
+adjustment (demote 1000; promote 0011, 0101, 0110 by 1 each) satisfies all
+four stallCond clauses (the mass nets: 2 ≤ 3; every p-covering admissible
+cube drops to 0 ≤ cap−1; every other admissible cube stays ≤ cap).
+
+THE BLOCKED SUB-STEP, NAMED PRECISELY: `htight` carries complementary
+slackness ONLY on the collision cubes, so a support point whose admissible
+cubes all carry SLACK (here each of 0011/0101/0110 — every admissible cube
+covering it loads 1 < cap) promotes for free; the tight p-cube's demotion
+budget (2) cannot cover three free promotions (3). The docstring's escape
+(ii) — the slack-promotion escape — is therefore NOT excluded by the
+stated hypotheses; closing the sorry as stated would take the premise the
+LP-duality extraction delivers but the Lean hypotheses do not carry:
+full CS — EVERY support point carries a tight admissible cube. The
+statement is left untouched (no weakening, no added hypotheses); this
+kernel-checked falsifier is the block's deliverable. **No P vs NP claim.** -/
+
+/-- The pointwise-between predicate: `o` sits between `q` and `q'`
+positionwise (the cons-shape forces the equal lengths). -/
+inductive LitBetween : List Bool → List Bool → List Bool → Prop where
+  | nil : LitBetween [] [] []
+  | cons {a b c : Bool} {as bs cs : List Bool} :
+      (c = a ∨ c = b) → LitBetween as bs cs → LitBetween (a :: as) (b :: bs) (c :: cs)
+
+/-- THE CUBE-CONVEXITY LEMMA: a cube covering two points covers every
+point between them (positionwise) — the falsifier's pair-facts consume it. -/
+theorem termSat_inter (t : List Lit) : ∀ {q q' o : List Bool},
+    termSat t q = true → termSat t q' = true → LitBetween q q' o → termSat t o = true := by
+  induction t with
+  | nil =>
+    intro q q' o h1 _ hint
+    cases hint with
+    | nil => rfl
+    | cons _ _ => simp [termSat] at h1
+  | cons l ts ih =>
+    intro q q' o h1 h2 hint
+    cases hint with
+    | nil => simp [termSat] at h1
+    | cons hc hint' =>
+      simp only [termSat] at h1 h2 ⊢
+      simp at h1 h2
+      obtain ⟨hl1, ht1⟩ := h1
+      obtain ⟨hl2, ht2⟩ := h2
+      rcases hc with rfl | rfl
+      · simp [hl1, ih ht1 ht2 hint']
+      · simp [hl2, ih ht1 ht2 hint']
+
+/-- The falsifier's instance (n = 4; the bits as Bools, `true` = 1). -/
+def ceP : List Bool := [false, false, false, false]
+def ceE : List Bool := [true, false, false, false]
+def ceZ1 : List Bool := [false, false, true, true]
+def ceZ2 : List Bool := [false, true, false, true]
+def ceZ3 : List Bool := [false, true, true, false]
+def ceO1 : List Bool := [false, false, false, true]
+def ceO2 : List Bool := [false, false, true, false]
+def ceO3 : List Bool := [false, true, false, false]
+def ceOff : List (List Bool) := [ceO1, ceO2, ceO3]
+def ceWps : List (List Bool × Nat) := [(ceE, 2), (ceZ1, 1), (ceZ2, 1), (ceZ3, 1)]
+def ceDemote : List (List Bool) := [ceE]
+def cePromote : List (List Bool × Nat) := [(ceZ1, 1), (ceZ2, 1), (ceZ3, 1)]
+
+theorem ceO1_mem : ceO1 ∈ ceOff := by simp [ceOff]
+theorem ceO2_mem : ceO2 ∈ ceOff := by simp [ceOff]
+theorem ceO3_mem : ceO3 ∈ ceOff := by simp [ceOff]
+
+theorem notE_off : ¬ (ceE ∈ ceOff) := by decide
+theorem notZ1_off : ¬ (ceZ1 ∈ ceOff) := by decide
+theorem notZ2_off : ¬ (ceZ2 ∈ ceOff) := by decide
+theorem notZ3_off : ¬ (ceZ3 ∈ ceOff) := by decide
+theorem notZ1_demote : ¬ (ceZ1 ∈ ceDemote) := by decide
+theorem notZ2_demote : ¬ (ceZ2 ∈ ceDemote) := by decide
+theorem notZ3_demote : ¬ (ceZ3 ∈ ceDemote) := by decide
+
+theorem lookupE : List.lookup ceE cePromote = none := by decide
+theorem containsZ1 : ceDemote.contains ceZ1 = false := by decide
+theorem containsZ2 : ceDemote.contains ceZ2 = false := by decide
+theorem containsZ3 : ceDemote.contains ceZ3 = false := by decide
+
+/-- The nine between-certificates (one cons-step per position). -/
+theorem interE1 : LitBetween ceE ceZ1 ceO1 :=
+  LitBetween.cons (Or.inr rfl) (LitBetween.cons (Or.inl rfl) (LitBetween.cons (Or.inl rfl) (LitBetween.cons (Or.inr rfl) LitBetween.nil)))
+theorem interE2 : LitBetween ceE ceZ2 ceO3 :=
+  LitBetween.cons (Or.inr rfl) (LitBetween.cons (Or.inr rfl) (LitBetween.cons (Or.inl rfl) (LitBetween.cons (Or.inl rfl) LitBetween.nil)))
+theorem interE3 : LitBetween ceE ceZ3 ceO2 :=
+  LitBetween.cons (Or.inr rfl) (LitBetween.cons (Or.inl rfl) (LitBetween.cons (Or.inr rfl) (LitBetween.cons (Or.inl rfl) LitBetween.nil)))
+theorem inter12 : LitBetween ceZ1 ceZ2 ceO1 :=
+  LitBetween.cons (Or.inl rfl) (LitBetween.cons (Or.inl rfl) (LitBetween.cons (Or.inr rfl) (LitBetween.cons (Or.inl rfl) LitBetween.nil)))
+theorem inter13 : LitBetween ceZ1 ceZ3 ceO2 :=
+  LitBetween.cons (Or.inl rfl) (LitBetween.cons (Or.inl rfl) (LitBetween.cons (Or.inl rfl) (LitBetween.cons (Or.inr rfl) LitBetween.nil)))
+theorem inter23 : LitBetween ceZ2 ceZ3 ceO3 :=
+  LitBetween.cons (Or.inl rfl) (LitBetween.cons (Or.inl rfl) (LitBetween.cons (Or.inl rfl) (LitBetween.cons (Or.inr rfl) LitBetween.nil)))
+theorem interZ1P : LitBetween ceZ1 ceP ceO1 :=
+  LitBetween.cons (Or.inl rfl) (LitBetween.cons (Or.inl rfl) (LitBetween.cons (Or.inr rfl) (LitBetween.cons (Or.inl rfl) LitBetween.nil)))
+theorem interZ2P : LitBetween ceZ2 ceP ceO1 :=
+  LitBetween.cons (Or.inl rfl) (LitBetween.cons (Or.inr rfl) (LitBetween.cons (Or.inl rfl) (LitBetween.cons (Or.inl rfl) LitBetween.nil)))
+theorem interZ3P : LitBetween ceZ3 ceP ceO2 :=
+  LitBetween.cons (Or.inl rfl) (LitBetween.cons (Or.inr rfl) (LitBetween.cons (Or.inl rfl) (LitBetween.cons (Or.inl rfl) LitBetween.nil)))
+
+/-- The instance's load, as the four coverage-terms. -/
+theorem loadW_ce (t : List Lit) :
+    loadW t ceWps = (if termSat t ceE then 2 else 0)
+      + (if termSat t ceZ1 then 1 else 0)
+      + (if termSat t ceZ2 then 1 else 0)
+      + (if termSat t ceZ3 then 1 else 0) := by
+  unfold loadW ceWps
+  simp [List.foldl_cons, List.foldl_nil]
+
+/-- The adjusted assignment's map-part. -/
+theorem map_ceAdj : ceWps.map (adjustOne ceDemote cePromote)
+    = [(ceE, 0), (ceZ1, 2), (ceZ2, 2), (ceZ3, 2)] := by
+  decide
+
+/-- The adjusted assignment's load: 1000 demoted to 0, the three escapes
+promoted to 2. -/
+theorem loadW_ceAdj (t : List Lit) :
+    loadW t (adjust ceWps [] ceDemote cePromote)
+      = (if termSat t ceE then 0 else 0)
+        + (if termSat t ceZ1 then 2 else 0)
+        + (if termSat t ceZ2 then 2 else 0)
+        + (if termSat t ceZ3 then 2 else 0) := by
+  unfold adjust
+  rw [loadW_append, map_ceAdj]
+  have hnil : loadW t ([] : List (List Bool × Nat)) = 0 := rfl
+  rw [hnil, Nat.add_zero]
+  unfold loadW
+  simp [List.foldl_cons, List.foldl_nil]
+
+theorem ifZero (t : List Lit) : (if termSat t ceE then 0 else 0) = 0 := by
+  split <;> rfl
+
+theorem false_of_ne_true {b : Bool} (h : ¬ (b = true)) : b = false := by
+  cases b with
+  | false => rfl
+  | true => exact absurd rfl h
+
+/-- Admissible cubes cover no OFF point. -/
+theorem termSat_off_false (t : List Lit)
+    (ht : admissible t ceOff = true) : ∀ o ∈ ceOff, ¬ (termSat t o = true) := by
+  simp only [admissible, errsOn] at ht
+  have hany : ceOff.any (fun x => termSat t x) = false := by
+    cases hany : ceOff.any (fun x => termSat t x) with
+    | false => rfl
+    | true => rw [hany] at ht; simp at ht
+  intro o ho hb
+  have hmem : ceOff.any (fun x => termSat t x) = true := by
+    simp only [List.any_eq_true]
+    exact ⟨o, ho, hb⟩
+  rw [hmem] at hany
+  exact absurd hany (by simp)
+
+/-- THE PAIR-EXCLUSION: a cube covering two of the instance's points that
+bracket an OFF point errs on that OFF point — so it is inadmissible. -/
+theorem offHit_false (t : List Lit) (q q' o : List Bool)
+    (ho : o ∈ ceOff) (hint : LitBetween q q' o)
+    (h1 : termSat t q = true) (h2 : termSat t q' = true)
+    (hmem : ∀ x ∈ ceOff, ¬ (termSat t x = true)) : False :=
+  absurd (termSat_inter t h1 h2 hint) (hmem o ho)
+
+/-- hfeas for the instance. -/
+theorem ceFeasible : ∀ t : List Lit, admissible t ceOff = true → loadW t ceWps ≤ 2 := by
+  intro t ht
+  have hmem := termSat_off_false t ht
+  rw [loadW_ce t]
+  by_cases hE : termSat t ceE = true
+  · have r1 : termSat t ceZ1 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE ceZ1 ceO1 ceO1_mem interE1 hE hc hmem
+    have r2 : termSat t ceZ2 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE ceZ2 ceO3 ceO3_mem interE2 hE hc hmem
+    have r3 : termSat t ceZ3 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE ceZ3 ceO2 ceO2_mem interE3 hE hc hmem
+    simp [hE, r1, r2, r3]
+  · have rE : termSat t ceE = false := false_of_ne_true hE
+    by_cases h1 : termSat t ceZ1 = true
+    · have r2 : termSat t ceZ2 = false :=
+        false_of_ne_true fun hc => offHit_false t ceZ1 ceZ2 ceO1 ceO1_mem inter12 h1 hc hmem
+      have r3 : termSat t ceZ3 = false :=
+        false_of_ne_true fun hc => offHit_false t ceZ1 ceZ3 ceO2 ceO2_mem inter13 h1 hc hmem
+      simp [rE, h1, r2, r3]
+    · have r1 : termSat t ceZ1 = false := false_of_ne_true h1
+      by_cases h2 : termSat t ceZ2 = true
+      · have r3 : termSat t ceZ3 = false :=
+          false_of_ne_true fun hc => offHit_false t ceZ2 ceZ3 ceO3 ceO3_mem inter23 h2 hc hmem
+        simp [rE, r1, h2, r3]
+      · have r2 : termSat t ceZ2 = false := false_of_ne_true h2
+        by_cases h3 : termSat t ceZ3 = true
+        · simp [rE, r1, r2, h3]
+        · have r3 : termSat t ceZ3 = false := false_of_ne_true h3
+          simp [rE, r1, r2, r3]
+
+theorem ceWellFormed : ∀ x ∈ ceWps, x.1 ∉ ceOff := by
+  intro x hx
+  simp [ceWps] at hx
+  rcases hx with rfl | rfl | rfl | rfl
+  · exact notE_off
+  · exact notZ1_off
+  · exact notZ2_off
+  · exact notZ3_off
+
+/-- htight for the instance: the unique live p-cube {*,0,0,0} is at cap. -/
+theorem ceTight : ∀ q : List Bool, q ∈ ceWps.map Prod.fst → ∀ t : List Lit,
+    admissible t ceOff = true → covers t q = true → covers t ceP = true →
+    loadW t ceWps = 2 := by
+  intro q hq t ht hq1 hq2
+  simp only [covers] at hq1 hq2
+  have hmem := termSat_off_false t ht
+  simp [ceWps] at hq
+  rcases hq with rfl | rfl | rfl | rfl
+  · have r1 : termSat t ceZ1 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE ceZ1 ceO1 ceO1_mem interE1 hq1 hc hmem
+    have r2 : termSat t ceZ2 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE ceZ2 ceO3 ceO3_mem interE2 hq1 hc hmem
+    have r3 : termSat t ceZ3 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE ceZ3 ceO2 ceO2_mem interE3 hq1 hc hmem
+    rw [loadW_ce t]
+    simp [hq1, r1, r2, r3]
+  · exact (offHit_false t ceZ1 ceP ceO1 ceO1_mem interZ1P hq1 hq2 hmem).elim
+  · exact (offHit_false t ceZ2 ceP ceO1 ceO1_mem interZ2P hq1 hq2 hmem).elim
+  · exact (offHit_false t ceZ3 ceP ceO2 ceO2_mem interZ3P hq1 hq2 hmem).elim
+
+/-- THE WITNESS'S NEGATION: the adjustment (demote 1000; promote each
+escape by 1) passes all four stallCond clauses. -/
+theorem ceStallNeg : ¬ stallCond ceOff ceWps 2 ceP := by
+  intro hcon
+  refine hcon ⟨ceDemote, cePromote, ?_, ?_, ?_, ?_⟩
+  · -- the disjointness: 1000 is demoted and unpromoted; the escapes
+    -- are promoted and undemoted
+    intro x hx hcon'
+    simp [ceWps] at hx
+    rcases hx with rfl | rfl | rfl | rfl
+    · simp [lookupE] at hcon'
+    · exact notZ1_demote (List.contains_iff_mem.mp hcon'.1)
+    · exact notZ2_demote (List.contains_iff_mem.mp hcon'.1)
+    · exact notZ3_demote (List.contains_iff_mem.mp hcon'.1)
+  · -- the mass nets: the demotion budget 2 ≤ the promotion total 3
+    have hD : demotedPartNat ceDemote ceWps = 2 := by decide
+    have hP : promotedPartNat cePromote ceWps = 3 := by decide
+    omega
+  · -- the headroom: every p-covering admissible cube is {*,0,0,0} or
+    -- finer, and the only support on it (1000) is demoted to 0
+    intro t ht hcov
+    simp only [covers] at hcov
+    have hmem := termSat_off_false t ht
+    rw [loadW_ceAdj t, ifZero t]
+    have r1 : termSat t ceZ1 = false :=
+      false_of_ne_true fun hc => offHit_false t ceZ1 ceP ceO1 ceO1_mem interZ1P hc hcov hmem
+    have r2 : termSat t ceZ2 = false :=
+      false_of_ne_true fun hc => offHit_false t ceZ2 ceP ceO1 ceO1_mem interZ2P hc hcov hmem
+    have r3 : termSat t ceZ3 = false :=
+      false_of_ne_true fun hc => offHit_false t ceZ3 ceP ceO2 ceO2_mem interZ3P hc hcov hmem
+    simp [r1, r2, r3]
+  · -- the slack: at most one escape per admissible cube (pairwise
+    -- exclusion), each promoted to 2 ≤ cap
+    intro t ht hnc
+    have hmem := termSat_off_false t ht
+    rw [loadW_ceAdj t, ifZero t]
+    by_cases h1 : termSat t ceZ1 = true
+    · have r2 : termSat t ceZ2 = false :=
+        false_of_ne_true fun hc => offHit_false t ceZ1 ceZ2 ceO1 ceO1_mem inter12 h1 hc hmem
+      have r3 : termSat t ceZ3 = false :=
+        false_of_ne_true fun hc => offHit_false t ceZ1 ceZ3 ceO2 ceO2_mem inter13 h1 hc hmem
+      simp [h1, r2, r3]
+    · have r1 : termSat t ceZ1 = false := false_of_ne_true h1
+      by_cases h2 : termSat t ceZ2 = true
+      · have r3 : termSat t ceZ3 = false :=
+          false_of_ne_true fun hc => offHit_false t ceZ2 ceZ3 ceO3 ceO3_mem inter23 h2 hc hmem
+        simp [r1, h2, r3]
+      · have r2 : termSat t ceZ2 = false := false_of_ne_true h2
+        by_cases h3 : termSat t ceZ3 = true
+        · simp [r1, r2, h3]
+        · have r3 : termSat t ceZ3 = false := false_of_ne_true h3
+          simp [r1, r2, r3]
+
+/-- **THE MACHINE-CHECKED FALSIFIER**: an instance satisfying EVERY
+hypothesis of `stall_failure_explained` whose `stallCond` FAILS. The
+soundness half's stated form is refutable; see §5's comment for the
+precise blocker. -/
+theorem stall_failure_refuted :
+    ∃ (off : List (List Bool)) (wps : List (List Bool × Nat)) (cap : Nat)
+        (p : List Bool) (s : Nat),
+      (1 ≤ cap) ∧
+      (∀ t : List Lit, admissible t off = true → loadW t wps ≤ cap) ∧
+      (2 * dualMass wps = cap * (2 * s + 1)) ∧
+      (p ∉ wps.map Prod.fst ∧ p ∉ off) ∧
+      (∀ x ∈ wps, x.1 ∉ off) ∧
+      (∃ q : List Bool, q ∈ wps.map Prod.fst ∧ ∃ t : List Lit,
+        collide t off q p = true) ∧
+      (∀ q : List Bool, q ∈ wps.map Prod.fst → ∀ t : List Lit,
+        admissible t off = true → covers t q = true → covers t p = true →
+        loadW t wps = cap) ∧
+      ¬ stallCond off wps cap p := by
+  refine ⟨ceOff, ceWps, 2, ceP, 2, by norm_num, ceFeasible, ?_, ?_, ceWellFormed, ?_, ceTight,
+    ceStallNeg⟩
+  · have hM : dualMass ceWps = 5 := by decide
+    omega
+  · refine ⟨?_, ?_⟩
+    · intro hc
+      exact absurd hc (by decide)
+    · intro hc
+      exact absurd hc (by decide)
+  · refine ⟨ceE, by simp [ceWps], [Lit.any, Lit.zero, Lit.zero, Lit.zero], by decide⟩
 
 end Dual
