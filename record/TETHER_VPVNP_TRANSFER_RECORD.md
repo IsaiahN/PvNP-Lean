@@ -14447,3 +14447,21 @@ formulas are the fan-out-free subclass; the full DAG count is the v2's
 next item. THE LANES: the probe's workers continue (no n=16 landings yet
 - the sweep is extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 363 - THE EXPRESSIBILITY FINDING (the R1's vacuously-strong defeat, the v3 scope named):
+the C2 harness's second datum: the toy's target function SAT_5 is
+NON-MONOTONE (verified: the bit-flip upward-decrease exists) and NO
+monotone formula in any stratum (sizes 0-3) computes it exactly - THE
+MONOTONE STRATUM EXCLUDES THE TARGET ENTIRELY. THE CONSEQUENCE (the
+R^circ_s's first structural datum): mu = uniform DEFEATS every monotone
+formula at every size (the R1's defeat vacuously-strong - the restricted
+family cannot even EXPRESS the target). THE SCOPE UPDATE: the harness's
+v3 = the {AND2, OR2, NOT} basis (the leaf-negations - the family that
+expresses the non-monotone targets; the AC0-style restricted class the
+natural-proofs boundary permits). THE HONESTY: the vacuously-strong
+defeat is a SCOPE datum (the family's expressiveness gap), not a
+lower-bound datum - the interesting R1 checks begin with the expressive
+family. THE LANES: the probe's workers continue (no n=16 landings yet -
+~17h into the sweep, the CPU counts climbing steadily - computing, not
+wedged).
+- No P vs NP claim. Circle unchanged.

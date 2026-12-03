@@ -6,7 +6,7 @@
 > Open items are priced, not held. This file is the glanceable status board; the full derivation
 > history lives in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 
-Last updated: 02 Dec 2026 (THIRTEEN Lean receipts kernel-certified (tau(14) >= 33: the n=14 extension complete, s=31/32 both integral WITNESS); the composition banked in 28s after the simp-hog bisection (the And-intro fix); the tier-1 filter deployment LIVE (10 web filters as Lean types); the region-width collapse law confirmed at two windows + one extension rung (11 predictions, 0 misses); the n=16 probe running with 5 pre-registered predictions)
+Last updated: 03 Dec 2026 (THIRTEEN Lean receipts kernel-certified (tau(14) >= 33: the n=14 extension complete, s=31/32 both integral WITNESS); the composition banked in 28s after the simp-hog bisection (the And-intro fix); the tier-1 filter deployment LIVE (10 web filters as Lean types); the region-width collapse law confirmed at two windows + one extension rung (11 predictions, 0 misses); the n=16 probe running with 5 pre-registered predictions)
 
 | Question | Status | Created | Last modified | Proof |
 |---|---|---|---|---|
