@@ -15881,3 +15881,20 @@ lock - possibly the honest escape). THE SWEEP: the children ~1977 MB,
 total ~6.3 GB (the 7 GB line armed). STILL IN FLIGHT: K2, N's
 census, BR3-b, the Docs' background listing (its work done).
 - No P vs NP claim. Circle unchanged.
+
+RUN 432 - THE MEMORY LINE RETUNED (the user's question answered with the
+measurement): THE 7 GB LINE WAS NEVER HARDCODED - it was my operational
+discipline, inherited from the early campaign's 8 GB target (set when
+the box also ran the heavy Mathlib/tree-proof builds at 3.3-4.9 GB).
+THE MEASUREMENT: the box has 55.9 GB TOTAL RAM, 40.2 GB FREE - the
+line was far too conservative for today's box. THE RETUNE (the
+heartbeat aut_23db1632f001W78MsqdibyaHxw updated): the sweep's tree
+may grow to ~12 GB total / ~4 GB per child before ANY kill; the hard
+OOM guard: kill only if FREE RAM < 8 GB; REVERT to the conservative
+7 GB line when a heavy Lean build runs concurrently; the in-flight
+3-worker sweep is NOT killed for memory alone below the new line (its
+76+ CPU-min grind is preserved). THE TRADEOFF HONESTLY NOTED: a
+higher line means longer runs before any kill = fewer wasted
+restarts; the 5-worker option stays available at the next natural
+wave break (the parent orchestrates the remaining rungs itself).
+- No P vs NP claim. Circle unchanged.
