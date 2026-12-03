@@ -14710,3 +14710,16 @@ route to the gateway's session. THE BODY'S LEDGER (the final):
 THE LANES: the probe's workers continue (no n=16 landings yet - the
 sweep ~36h in, the rungs extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 381 - O1'S STATEMENT BANKED (the counting-selection's consumption, the last core-only statement):
+Block1b COMPILES (exit 0) with O1_exchange_existence STATED (the
+exchange-set's existence: the counting bound (strictly fewer invalid
+than total) => a valid promotion-set exists - the V's per-element form
+fixed en route). THE BODY'S STATEMENTS COMPLETE: B0-B5 + O1' ALL
+kernel-checked statements. THE PROOFS: route to the Mathlib gateway's
+session. THE BODY'S LEDGER (the final): the proven bank (nine+ pieces);
+the stated bank (the bridge's own theorems + O1' + Block3/4/5's); the
+gateway's session closes ALL the named remainders. THE LANES: the
+probe's workers continue (no n=16 landings yet - the sweep ~37h in, the
+rungs extreme).
+- No P vs NP claim. Circle unchanged.

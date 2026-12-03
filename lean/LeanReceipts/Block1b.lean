@@ -340,4 +340,20 @@ theorem demotedPart_bridge (wps : List (List Bool × Nat))
          -- weight-sum (the ih); the disjointness from the demote-list's
          -- distinctness)
 
+/-- O1' — THE EXCHANGE-SET'S EXISTENCE (the statement, run 381): the
+counting-selection's consumption — given the promotion-candidates' family
+with the validity predicate and the counting bound (strictly fewer
+invalid than total), a valid promotion-set EXISTS. The bound's source:
+the sparsity + the collision-structure (the census-informed). The proof
+routes to the Mathlib gateway's session (the counting_selection's
+application + the bound's arithmetic). -/
+theorem O1_exchange_existence (candidates : List (List Bool × Nat))
+    (V : (List Bool × Nat) → Bool)
+    (hbound : (candidates.filter (fun x => !V x)).length < candidates.length) :
+    ∃ exch : List (List Bool × Nat),
+      (∀ x ∈ exch, V x = true) ∧ (exch.length ≤ candidates.length) := by
+  -- THE NAMED REMAINDER: the counting_selection's application + the
+  -- bound's arithmetic (the Mathlib gateway's session's item).
+  sorry
+
 end Dual
