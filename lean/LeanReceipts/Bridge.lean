@@ -264,7 +264,7 @@ theorem certInvCirc_of_certInvC {s n : Nat} {cert : List (List Bool)}
 
 /-- **RUNG ONE of the corrected invariant, transported to S1:** the canonical
 3-point antichecker (`A3set`, the paper-form BR1's banked object — uniform
-length, mutually OFF-separated, mixed ON/OFF: one ON point, two OFF) with
+length, mutually OFF-separated, mixed ON/OFF: two ON points, one OFF (the kernel-verified label census: va ON, fls OFF, NOT fls ON - ReceiptA3.lean)) with
 the circuit's evaluation. -/
 theorem trackInvCirc_one : TrackInvCirc 1 := by
   obtain ⟨n, cert, h1, h2, h3⟩ := Closure.trackInvC_one
@@ -480,7 +480,7 @@ width-(k+4) patterns errs on one of the three canonical points. This is
 quantifier is already width-free (no window ceiling: k is arbitrary) —
 restated in the circuit vocabulary with the evaluation rewritten along
 `evalDNFC_eq_dnfVal`. The certificate is the corrected form: uniform length
-k+4, mutually OFF-separated, mixed ON/OFF (one ON point, two OFF). The
+k+4, mutually OFF-separated, mixed ON/OFF (two ON points, one OFF - the kernel-verified labels, ReceiptA3.lean). The
 window receipts (Receipt8 at n = 8, Receipt10w at n = 10) are the fixed-n
 decidable instances of this same schema; the ∀k form is the banked one and
 is what BR2 transports. -/

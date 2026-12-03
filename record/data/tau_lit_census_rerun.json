@@ -1,0 +1,14 @@
+{
+ "instrument": "PvNP-Lean/runs/instruments/tau_lit_census.py",
+ "rerun_of": "run 366 (the run-364b finding)",
+ "date": "2026-12-03",
+ "result": "REPRODUCED - the rerun matches the prior bank exactly; no script error, no fix needed",
+ "tau_lit": {
+  "n=3": {"tau_lit": 1, "hit_stratum_formula_count": 17},
+  "n=4": {"tau_lit": 5, "hit_stratum_formula_count": 119099123},
+  "n=5": {"tau_lit": 4, "hit_stratum_formula_count": 8081083}
+ },
+ "depth_law": "tau_lit(3) = 1, tau_lit(4) = 5, tau_lit(5) = 4 - NON-MONOTONE in n (confirmed, unchanged)",
+ "method": "For each n in {3,4,5}: the first size-stratum of the {AND2, OR2, NOT}-basis family (the literal leaves: x_i and NOT x_i at the inputs, size = internal gate count) containing a formula whose truth table equals the toy's SAT_n exactly (early-exit at the first hit-stratum; cap 8 strata never reached - the hit lands first). Enumeration via monotone_harness.py's lit_formulas_of_size / eval_lit_formula (which exec's the run177 toy machinery: parse_prefix / satisfiable) over all 2^n inputs; the hit-stratum count is the number of formulas enumerated before the first exact match. The census is the R^circ_s mu-defeat ceiling's scaling datum: the mu-object defeats the size-s formulas vacuously for s < tau_lit(n), non-vacuously from s = tau_lit(n).",
+ "note": "The rerun is a clean reproduction of the banked run-364b/366 finding: tau_lit(3) = 1, tau_lit(4) = 5, tau_lit(5) = 4 - the depth law stays NON-MONOTONE in n (tau_lit DROPS from 5 to 4 as n goes 4 -> 5); no monotone law in s or n may be assumed when pricing the blown-up receipts (the BR3 paper-form's standing warning; the flattening constant is checked per stratum, never extrapolated). Falsifier not fired: no tau_lit value flipped under the rerun. FILTERS-level instrument reading only: the census measures the toy's restricted-model ground and PROVES nothing about circuits at scale. There is NO P = NP and NO P != NP claim of any kind here or downstream."
+}

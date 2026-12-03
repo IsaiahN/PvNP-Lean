@@ -16038,3 +16038,29 @@ discipline applied; BR3-d: the depth-3 condition-F analogue, the
 TrackInvAC0 step-form). STILL IN FLIGHT: K3 (the direct route), N's
 census; the sweep holding.
 - No P vs NP claim. Circle unchanged.
+
+RUN 439 - SUBAGENT N FULLY LANDED (both tasks) + THE COMMENT SLIP FIXED
+BY THE MAIN: (1) THE S0 RE-PRICED DATUM: the A3set refutation VERIFIED
+AND EXPANDED - the label census is KERNEL-CORRECTED: A3set k decodes
+to TWO ON POINTS + ONE OFF (va ON, fls OFF, NOT fls ON) - the
+one-ON-two-OFF gloss in Bridge.lean's rung-one comments WAS A COMMENT
+SLIP (the Main fixed 2 occurrences + the kernel-verified labels
+noted; Bridge recompiled exit 0); the refutation banked sorry-free
+(defeats_A3set_2: the two exact ON-point cubes are correct on all
+three points - three concrete simp computations, no enumeration).
+THE FLOOR MOVES: Route A's rung one at w=1 dies on A3set (any cert
+with <= 2 distinct ON points is defeated by the two exact cubes) - to
+w=0 (where ReceiptGeneral holds - ALREADY BANKED as
+a3set_rich_resists_const in BR3-b) or to larger certificates (the
+BR3-c-beta weak-duality pipeline's territory). (2) THE TAU_LIT CENSUS
+REPRODUCED EXACTLY: 1 (17 formulas), 5 (119,099,123 formulas!), 4
+(8,081,083) - the non-monotone law CONFIRMED UNCHANGED; the
+hit-stratum counts are NEW data (the n=4 size-5 stratum's 119M
+formulas explains the 90+ CPU-min grind); banked as
+tau_lit_census_rerun.json (the clean bank, the method note, the
+standing warning for the blown-up receipts: no monotone law in s or
+w may be assumed). THE COMBINED IMPLICATION: the S0 frontier's floor
++ the non-monotone warning = the pricing discipline's empirical
+mandate. THE LANES: BR3-c/d pricing in flight; K3 (the direct route)
+in flight; the sweep holding (~4.6 GB); the falsifier watch armed.
+- No P vs NP claim. Circle unchanged.
