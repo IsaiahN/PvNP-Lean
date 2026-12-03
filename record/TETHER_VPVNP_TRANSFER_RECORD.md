@@ -14328,3 +14328,19 @@ stand between B1 and the assembly; B2's paper-form now banked.
 THE LANES: the probe's workers continue (no n=16 landings yet - ~11h into
 the sweep, the rungs are extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 356 - B3'S PAPER-FORM LANDED (the selection-correctness, the body's lightest block):
+record/data/block3_paper_form.md - the counting-selection lemma's Lean
+shape: the existence half (the filter's cardinality: strictly fewer invalid
+than total => some valid) + the find half (the fixed enumeration's index) -
+kernel-cost TRIVIAL (the List.filter arithmetic). THE TOY'S INSTANTIATION:
+the pool = the ON points not in A_s; V = the label + the separation + the
+SLACK half (the O1' exchange-set's existence CONSUMED as the bound's input
+- the honest decomposition: B3 composes the bounds, it does not carry O1');
+the count bound's source: the sparsity + the O1' counting argument, the
+halves COMPOSING via the union-bound arithmetic. THE FALSIFIER: the
+intersection empty despite each half's bound. THE LEAN ROUTE: Block3 est.
+3 sessions (the B-blocks' lightest). THE LANES: the probe's workers
+continue (no n=16 landings yet - ~12h into the sweep, the rungs are
+extreme).
+- No P vs NP claim. Circle unchanged.
