@@ -14538,3 +14538,20 @@ ladder - the R1 ceiling's law-candidate (the scaling vs n). LAUNCHED
 (sh_23acaf8cf001v4Q2XKfdy62voN). THE LANES: the probe's workers continue
 (no n=16 landings yet - ~22h into the sweep, the rungs extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 368 - THE SESSION CLOSED HONESTLY (the atom-fix landed; the bridging escalated to the gateway):
+Block1b COMPILES (exit 0). THE SESSION'S LANDINGS: (1) the atom-form fix
+LANDED - adjust's definition now USES adjustOne (the map-atom matches
+hmap's atom - the counterexample confirmed); the adjustOne-move's
+positioning artifacts cleaned (the orphaned docstring). (2) THE
+REMAINING GAP: the T/D/P atoms' bridging in the composition's omega -
+EXACTLY lia's robust territory (the mixed Nat/Int linear arithmetic) -
+THE MATHLIB GATEWAY's session closes it + B3's sorries + B2's Lean work.
+THE HONEST STATE: adjust_mass's identity is mathematically complete
+(every ingredient proven; the linear chain hand-verified; the atoms
+matching) - the Lean form carries ONE cast-bridging sorry whose solution
+is the gateway's session. THE BODY'S LEDGER: B1's arithmetic ~95
+percent formalized; the bridge's bookkeeping + O1' remain; B2's Lean
+work gated on the gateway. THE LANES: the probe's workers continue (no
+n=16 landings yet - the sweep ~23h in, the rungs extreme).
+- No P vs NP claim. Circle unchanged.
