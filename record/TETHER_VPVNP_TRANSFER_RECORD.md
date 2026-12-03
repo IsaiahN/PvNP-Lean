@@ -15084,3 +15084,13 @@ half - a REAL potential gap, flagged for the precise naming if it
 resists). THE LEDGER: B0/B1b/B2(1 LP remainder)/B3/B4 all compiling;
 B5 = the last sorry in flight.
 - No P vs NP claim. Circle unchanged.
+
+RUN 397 - THE MONITORING BEAT: the zombie scan clean (no python/lean/lake
+persisting); Subagent F (B5's trackInv_all, ses_dc35d8b15ffeMZN30EbfsjiQfP)
+in flight - Block5 unchanged (the 1 named sorry, the file untouched - the
+subagent's analysis phase: the TrackInvD decision + the DNF-resistance
+gap analysis before the tactic work, per the brief's honesty demand).
+THE LEDGER UNCHANGED: B0/B1b/B3/B4 zero-sorry; B2's 1 named LP remainder;
+B5 in flight. The next beat: F's landing check (the invariant-form
+decision + the gap analysis are the report's core).
+- No P vs NP claim. Circle unchanged.
