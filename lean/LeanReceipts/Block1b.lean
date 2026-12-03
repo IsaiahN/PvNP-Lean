@@ -414,50 +414,236 @@ theorem adjust_mass (wps : List (List Bool × Nat))
   omega
 
 
-/-- THE Q-MATCH LEMMA (run 377, the demote-side bridge's core): the foldl
-over wps with the q-match's weight-sum equals the lookup's weight — the
-PAIRWISE distinctness (the toy's cert invariant, the easy-inherit form)
-makes the q-match unique. -/
+/-! ## THE Σ-BRIDGE SECTION (the q-match, the demote-side bridge, O1') —
+CLOSED in this pass (zero sorries). Two banked API notes:
+(1) The q-match's distinctness is the NO-DUPLICATE-PROJECTIONS form
+(`List.Nodup` of `wps.map Prod.fst`): the bare pairwise form
+`hpair : ∀ x ∈ wps, ∀ y ∈ wps, x.1 = y.1 → x = y` is strictly too weak —
+it holds vacuously for `[(q, 5), (q, 5)]` (both entries are equal pairs,
+so the hypothesis never fires), where the fold sums 10 but the lookup
+returns 5. The eraseDups-length form used by demotedPart_bridge is
+equivalent (see nodup_of_eraseDups_length below).
+(2) The List-API consumed: List.lookup_cons, List.nodup_cons,
+List.mem_filter, List.length_filter_le, List.filter_eq_self,
+List.length_filter_eq_length_iff, List.eraseDups_cons,
+List.contains_iff_mem, beq_iff_eq. -/
+
+/-- The dedup never grows the list. -/
+theorem length_eraseDups_le {α : Type} [BEq α] :
+    ∀ (l : List α), l.eraseDups.length ≤ l.length := by
+  intro l
+  induction l with
+  | nil => simp
+  | cons a as ih =>
+    rw [List.eraseDups_cons]
+    simp only [List.length_cons]
+    have h1 := List.length_filter_le (fun b => !b == a) as
+    have h2 := ih (as.filter (fun b => !b == a))
+    omega
+
+/-- The eraseDups-length form and the `List.Nodup` form of distinctness
+coincide: a list whose dedup keeps its length has no duplicates. -/
+theorem nodup_of_eraseDups_length {α : Type} [BEq α] [LawfulBEq α] :
+    ∀ (l : List α), l.eraseDups.length = l.length → l.Nodup := by
+  intro l
+  induction l with
+  | nil => intro _; simp
+  | cons a as ih =>
+    intro h
+    rw [List.eraseDups_cons] at h
+    simp only [List.length_cons] at h
+    -- h : (as.filter (fun b => !b == a)).eraseDups.length + 1 = as.length + 1
+    have h2 := length_eraseDups_le (as.filter (fun b => !b == a))
+    have h3 := List.length_filter_le (fun b => !b == a) as
+    have hlen : (as.filter (fun b => !b == a)).eraseDups.length = as.length := by omega
+    have hall : ∀ b ∈ as, (!b == a) = true := by
+      rw [← List.length_filter_eq_length_iff]
+      omega
+    have hamem : a ∉ as := by
+      intro hm
+      have hbad := hall a hm
+      simp at hbad
+    have hFeq : as.filter (fun b => !b == a) = as := (List.filter_eq_self).mp hall
+    rw [hFeq] at hlen
+    rw [List.nodup_cons]
+    exact ⟨hamem, ih hlen⟩
+
+/-- The demoted weight's cons-recursion (the lookup's first-match structure). -/
+theorem demotedW_cons (x : List Bool × Nat) (tl : List (List Bool × Nat)) (q : List Bool) :
+    demotedW (x :: tl) q = if x.1 = q then x.snd else demotedW tl q := by
+  unfold demotedW
+  rw [List.lookup_cons]
+  cases hb : (q == x.1) with
+  | true =>
+    have h : x.1 = q := (beq_iff_eq.mp hb).symm
+    simp [h]
+  | false =>
+    have h : x.1 ≠ q := by
+      intro h'
+      rw [h'] at hb
+      simp at hb
+    simp [h]
+
+/-- The demoted weight of an absent key is 0. -/
+theorem demotedW_none (wps : List (List Bool × Nat)) (q : List Bool)
+    (h : q ∉ wps.map Prod.fst) : demotedW wps q = 0 := by
+  induction wps with
+  | nil => simp [demotedW]
+  | cons x tl ih =>
+    rw [List.map_cons] at h
+    rw [demotedW_cons]
+    have hx : x.1 ≠ q := by
+      intro h'
+      exact h (by rw [h']; exact List.mem_cons_self)
+    rw [if_neg hx]
+    refine ih ?_
+    intro h'
+    exact h (List.mem_cons_of_mem _ h')
+
+/-- THE Q-MATCH LEMMA (the demote-side bridge's core): the foldl over wps
+with the q-match's weight-sum equals the lookup's weight — the
+no-duplicate-projections form makes the q-match unique (see the
+Σ-bridge section's note for why the bare pairwise form cannot state
+this). -/
 theorem qMatch_sum (wps : List (List Bool × Nat)) (q : List Bool)
-    (hpair : ∀ x, x ∈ wps → ∀ y, y ∈ wps → x.1 = y.1 → x = y) :
+    (hnd : (wps.map Prod.fst).Nodup) :
     (wps.foldl (fun acc x => acc + (if x.1 = q then x.snd else 0)) 0)
       = demotedW wps q := by
-  -- THE NAMED REMAINDER (run 377): the core-only List-API bookkeeping -
-  -- the SAME class as B3's sorries (the membership/lookup arithmetic;
-  -- by_contra/push_neg/finset-sums are Mathlib-only). TRIVIAL with a
-  -- future Mathlib import decision. The STATEMENT is the banked content
-  -- (the pairwise distinctness's form, the induction's structure banked
-  -- in the session's history).
-  sorry
+  induction wps with
+  | nil => simp [demotedW]
+  | cons x tl ih =>
+    simp only [List.map_cons, List.nodup_cons] at hnd
+    obtain ⟨hxmem, hnd'⟩ := hnd
+    simp only [List.foldl_cons, Nat.zero_add]
+    rw [demotedW_cons]
+    by_cases hxq : x.1 = q
+    · rw [if_pos hxq, if_pos hxq,
+        foldl_gen (fun z => if z.1 = q then z.snd else 0) tl x.snd, ih hnd']
+      have hzero : q ∉ tl.map Prod.fst := by rw [← hxq]; exact hxmem
+      rw [demotedW_none tl q hzero]
+      simp
+    · rw [if_neg hxq, if_neg hxq]
+      exact ih hnd'
 
-/-- THE DEMOTE-SIDE BRIDGE (run 376): the demoted part equals the
-demote-list's weight-sum - the foldl_split's consumption. -/
+/-- The q-match lemma, Int-typed (the demote-side bridge's consumption). -/
+theorem qMatch_sumInt (wps : List (List Bool × Nat)) (q : List Bool)
+    (hnd : (wps.map Prod.fst).Nodup) :
+    (wps.foldl (fun acc x => acc + (if x.1 = q then (x.snd : Int) else 0)) (0 : Int))
+      = ((demotedW wps q : Nat) : Int) := by
+  induction wps with
+  | nil => simp [demotedW]
+  | cons x tl ih =>
+    simp only [List.map_cons, List.nodup_cons] at hnd
+    obtain ⟨hxmem, hnd'⟩ := hnd
+    simp only [List.foldl_cons, Int.zero_add]
+    rw [demotedW_cons]
+    by_cases hxq : x.1 = q
+    · rw [if_pos hxq, if_pos hxq,
+        foldl_int_gen (fun z => if z.1 = q then (z.snd : Int) else 0) tl x.snd, ih hnd']
+      have hzero : q ∉ tl.map Prod.fst := by rw [← hxq]; exact hxmem
+      rw [demotedW_none tl q hzero]
+      simp
+    · rw [if_neg hxq, if_neg hxq]
+      exact ih hnd'
+
+/-- The demoted part's cons-recursion. -/
+theorem demotedPart_cons (demote : List (List Bool)) (y : List Bool × Nat)
+    (tl : List (List Bool × Nat)) :
+    demotedPart demote (y :: tl)
+      = (if demote.contains y.1 then (y.snd : Int) else 0) + demotedPart demote tl := by
+  unfold demotedPart
+  simp only [List.foldl_cons, Int.zero_add]
+  rw [foldl_int_gen (fun z => if demote.contains z.1 then (z.snd : Int) else 0) tl
+    (if demote.contains y.1 then (y.snd : Int) else 0)]
+
+/-- The demoted part over an empty demote-list is 0. -/
+theorem demotedPart_nil (wps : List (List Bool × Nat)) :
+    demotedPart ([] : List (List Bool)) wps = 0 := by
+  induction wps with
+  | nil => rfl
+  | cons y tl ih =>
+    rw [demotedPart_cons]
+    simp [ih]
+
+/-- The demoted part's cons-split: adjoining `q` to the demote-list adds
+exactly the q-match's weight-sum (Int-form), provided `q` is not already
+in the demote-tail (the per-element pointwise split + the ih compose). -/
+theorem demotedPart_cons_split (wps : List (List Bool × Nat)) (q : List Bool)
+    (ds : List (List Bool)) (hq : q ∉ ds) :
+    demotedPart (q :: ds) wps
+      = demotedPart ds wps
+        + (wps.foldl (fun acc x => acc + (if x.1 = q then (x.snd : Int) else 0)) (0 : Int)) := by
+  induction wps with
+  | nil => simp [demotedPart]
+  | cons y tl ih =>
+    have hsplit : (if (q :: ds).contains y.1 then (y.snd : Int) else 0)
+        = (if ds.contains y.1 then (y.snd : Int) else 0)
+          + (if y.1 = q then (y.snd : Int) else 0) := by
+      by_cases h1 : ds.contains y.1 = true
+      · have hm : y.1 ∈ ds := List.contains_iff_mem.mp h1
+        by_cases h2 : y.1 = q
+        · subst h2
+          exact hq hm
+        · simp [h1, h2, List.contains_cons]
+      · by_cases h2 : y.1 = q
+        · simp [h1, h2, List.contains_cons, beq_iff_eq]
+        · simp [h1, h2, Ne.symm h2, List.contains_cons, beq_iff_eq]
+    unfold demotedPart at ih ⊢
+    simp only [List.foldl_cons, Int.zero_add] at ih ⊢
+    rw [hsplit]
+    have hA : List.foldl (fun acc z => acc + (if (q :: ds).contains z.1 then (z.snd : Int) else 0))
+        ((if ds.contains y.1 then (y.snd : Int) else 0) + (if y.1 = q then (y.snd : Int) else 0)) tl
+      = ((if ds.contains y.1 then (y.snd : Int) else 0) + (if y.1 = q then (y.snd : Int) else 0))
+        + List.foldl (fun acc z => acc + (if (q :: ds).contains z.1 then (z.snd : Int) else 0)) 0 tl :=
+      foldl_int_gen _ _ _
+    have hB : List.foldl (fun acc z => acc + (if ds.contains z.1 then (z.snd : Int) else 0))
+        (if ds.contains y.1 then (y.snd : Int) else 0) tl
+      = (if ds.contains y.1 then (y.snd : Int) else 0)
+        + List.foldl (fun acc z => acc + (if ds.contains z.1 then (z.snd : Int) else 0)) 0 tl :=
+      foldl_int_gen _ _ _
+    have hC : List.foldl (fun acc z => acc + (if z.1 = q then (z.snd : Int) else 0))
+        (if y.1 = q then (y.snd : Int) else 0) tl
+      = (if y.1 = q then (y.snd : Int) else 0)
+        + List.foldl (fun acc z => acc + (if z.1 = q then (z.snd : Int) else 0)) 0 tl :=
+      foldl_int_gen _ _ _
+    omega
+
+/-- THE DEMOTE-SIDE BRIDGE: the demoted part equals the demote-list's
+weight-sum — the induction over demote consumes the cons-split (the
+pointwise per-element split) and the q-match lemma (Int-form); the
+demote-list's own distinctness (the banked eraseDups-length form, via
+nodup_of_eraseDups_length) gives the head-not-in-tail disjointness. -/
 theorem demotedPart_bridge (wps : List (List Bool × Nat))
     (demote : List (List Bool))
     (hwdist : (wps.map Prod.fst).eraseDups.length = wps.length)
     (hddist : demote.eraseDups.length = demote.length) :
     (demotedPart demote wps : Int)
       = ((demote.foldl (fun acc q => acc + demotedW wps q) 0 : Nat) : Int) := by
-  sorry  -- THE NAMED REMAINDER: the demote-side's induction (the cons
-         -- case: the foldl_split's application with k1 = the q-match's
-         -- weight-sum (the q-match lemma) and k2 = the demote'-contains's
-         -- weight-sum (the ih); the disjointness from the demote-list's
-         -- distinctness)
+  have hnodupW : (wps.map Prod.fst).Nodup :=
+    nodup_of_eraseDups_length (by rw [List.length_map]; exact hwdist)
+  induction demote with
+  | nil => simp [demotedPart_nil]
+  | cons q ds ih =>
+    have hq : q ∉ ds := (List.nodup_cons.mp (nodup_of_eraseDups_length hddist)).1
+    rw [demotedPart_cons_split wps q ds hq, qMatch_sumInt wps q hnodupW]
+    simp only [List.foldl_cons, Nat.zero_add]
+    rw [foldl_gen (fun q' => demotedW wps q') ds (demotedW wps q), ih]
+    push_cast
+    omega
 
-/-- O1' — THE EXCHANGE-SET'S EXISTENCE (the statement, run 381): the
-counting-selection's consumption — given the promotion-candidates' family
-with the validity predicate and the counting bound (strictly fewer
-invalid than total), a valid promotion-set EXISTS. The bound's source:
-the sparsity + the collision-structure (the census-informed). The proof
-routes to the Mathlib gateway's session (the counting_selection's
-application + the bound's arithmetic). -/
+/-- O1' — THE EXCHANGE-SET'S EXISTENCE (run 381): given the promotion-
+candidates' family with the validity predicate and the counting bound
+(strictly fewer invalid than total), a valid promotion-set EXISTS —
+exch := the valid-filter of the candidates; every member passes V by
+List.mem_filter, and the length never exceeds the candidates' (the
+bound hbound is the census's counting argument, not needed for the
+existence itself). -/
 theorem O1_exchange_existence (candidates : List (List Bool × Nat))
     (V : (List Bool × Nat) → Bool)
     (hbound : (candidates.filter (fun x => !V x)).length < candidates.length) :
     ∃ exch : List (List Bool × Nat),
       (∀ x ∈ exch, V x = true) ∧ (exch.length ≤ candidates.length) := by
-  -- THE NAMED REMAINDER: the counting_selection's application + the
-  -- bound's arithmetic (the Mathlib gateway's session's item).
-  sorry
+  refine ⟨candidates.filter (fun x => V x), fun x hx => (List.mem_filter.mp hx).2,
+    List.length_filter_le (fun x => V x) candidates⟩
 
 end Dual

@@ -14990,3 +14990,18 @@ composition's mass-identity doesn't consume the totalDelta-bridge (the
 split's parts suffice) — the bridge's role narrows to the bookkeeping's
 own statement.
 - No P vs NP claim. Circle unchanged.
+
+RUN 393 - THE STATUS BEAT (the subagent C in flight, the 3 membership-bridges grinding):
+THE ZOMBIE SCAN: clean - one python (the subagent C's Lean-check process,
+transient). THE CENSUS: Block1b compiles (exit 0, no errors) with THREE
+sorries remaining (the q-match's, the demotedPart_bridge's,
+O1_exchange_existence's) - Subagent C's territory, in flight. THE
+TOTALDELTA_BRIDGE: ABSORBED by the subagent B's work (the
+totalDelta_split's bespoke inner induction + the hTD's non-use discovery
+collapsed the bridge's role - the bookkeeping's own statement no longer
+needed as a separate theorem). THE BODY'S LEDGER: 10 of 13 closed
+(A's 2 + B's 5 + the split's bonus + the toolkit's 3); the remaining 3 =
+Subagent C's; then B4's 1 + B5's 1; then the assembly chain (2a -> 2b ->
+2d -> the general case). THE PARALLEL LEDGER: Subagent C in flight;
+Subagent D (B2's sub-splits) queued after C.
+- No P vs NP claim. Circle unchanged.
