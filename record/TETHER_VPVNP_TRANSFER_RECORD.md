@@ -14309,3 +14309,22 @@ in Lean; the bookkeeping and O1' remain, then B1 assembles (A2).
 THE LANES: the probe's workers continue (no n=16 landings yet - the sweep
 is ~10h in).
 - No P vs NP claim. Circle unchanged.
+
+RUN 355 - B2'S PAPER-FORM LANDED (the island-condition lemma, the hard half):
+record/data/block2_paper_form.md - the stall's characterization: the
+BICONDITIONAL's two halves (the soundness: at the fractional rungs the
+characterized condition HOLDS - the LP-duality's complementary-slackness
+argument; the completeness: outside the condition the adjustment SUCCEEDS -
+riding O1'), the stall-condition's predicate in the B0/B1b vocabulary (the
+collision-cluster's degeneracy: NO demote/promote classes absorb the unit
+without violating the cube-cap), the quantization's source tied to the
+run-264 degeneracy-rank candidate (the F3 mechanism's half-demotion form),
+the three falsifiers pre-registered (the unexplained stall; the missed
+stall; the growing-denominator lag - the P-2 standing test). THE LEAN
+ROUTE: Block2's stallCond predicate + the two halves, est. 3-5 sessions
+(the deepest block). THE CHAIN'S STATE: B1's arithmetic complete (eight
+proven pieces); the bridge's bookkeeping + O1' + B1b's paper-form (run 341)
+stand between B1 and the assembly; B2's paper-form now banked.
+THE LANES: the probe's workers continue (no n=16 landings yet - ~11h into
+the sweep, the rungs are extreme).
+- No P vs NP claim. Circle unchanged.
