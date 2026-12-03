@@ -14681,3 +14681,16 @@ B3's two sorries, the q-match's, the demote-side bridge's. THE LANES:
 the probe's workers continue (no n=16 landings yet - the sweep ~33h in,
 the rungs extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 379 - B4'S STATEMENT BANKED (the one-step theorem's shapes, kernel-checked):
+Block4.lean COMPILES (exit 0) - the one-step theorem's STATEMENT banked:
+the CertHyps structure (the P1-P3 shapes) + the ExtConcls structure (the
+C1-C3 shapes) + the one_step theorem's statement (the wiring's named
+remainder: the proofs route to the Mathlib gateway's session - the C1's
+sep_extend application + the C3's B1-arithmetic application + the
+fractional case's B2 block). THE BODY'S LEDGER: the statements banked
+B1-B5 (B5's paper-form run 359); the Lean forms: B0/B1/B1b's arithmetic
+(the proven bank), Block3's statements, Block4's statement (this run) -
+the proofs route to the gateway. THE LANES: the probe's workers continue
+(no n=16 landings yet - the sweep ~35h in, the rungs extreme).
+- No P vs NP claim. Circle unchanged.
