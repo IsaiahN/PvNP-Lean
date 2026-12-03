@@ -15484,3 +15484,20 @@ K's report's verdict on the vocabulary gap); when L lands -> BR3
 priced; when the sweep's rows land -> the falsifier watch decides
 step 2's spawn.
 - No P vs NP claim. Circle unchanged.
+
+RUN 417 - THE MEMORY LINE FIRED AGAIN - THE 2-WORKER RELAUNCH (the
+pre-registered discipline, second execution): the 3 children grew
+1813 -> 2552 MB each in one beat (total ~8.1 GB > the 7.5 GB line; a
+child > 2.5 GB) - killed the tree (zero rows lost, none landed) and
+relaunched DETACHED at 2 workers (the ~5.5-6.5 GB envelope). THE
+GROWTH DIAGNOSIS: monotone with the A-set build-out + the LP cycles'
+allocator churn (the flag-cache is capped at ~306 MB; the incidence
+builds are transient but Python does not fully return them); the rungs
+at n=16 are simply SLOW (70 CPU-min without resolution - consistent
+with the salvage's own long grind). THE STANDING QUESTION FOR THE NEXT
+BEATS: whether the 2-worker children resolve rungs before the same
+growth curve bites - if the pattern repeats, the fallback is the
+per-rung serialized launch (1 worker, the rung resolved or the
+memory-capped kill per rung, the rows persisted per rung - the
+OUTPATH fix makes per-rung persistence safe now).
+- No P vs NP claim. Circle unchanged.

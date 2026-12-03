@@ -5,7 +5,8 @@ open Dual
 
 namespace Dual
 
-/-- The adjustOne/adjustOneNat body-identity (the same construction). -/
+/-! ### the adjustOne atoms -/
+
 theorem adjustOne_eq_adjustOneNat (demote : List (List Bool))
     (promote : List (List Bool × Nat)) (x : List Bool × Nat) :
     adjustOne demote promote x = adjustOneNat demote promote x := rfl
@@ -19,22 +20,19 @@ theorem adjustOne_point (demote : List (List Bool)) (promote : List (List Bool �
     | none => rfl
     | some dp => rfl
 
-/-- The demoted mass landing on cube `t`: the summed weights of the
-support entries `t` covers whose point is demoted (the budget argument's
-per-cube demotion bookkeeping). -/
+/-! ### the per-cube load bookkeeping -/
+
+/-- The demoted mass landing on cube `t`. -/
 def demotedLoadOn (demote : List (List Bool)) (t : List Lit)
     (wps : List (List Bool × Nat)) : Nat :=
   wps.foldl (fun acc x => acc + (if termSat t x.1 && demote.contains x.1 then x.2 else 0)) 0
 
-/-- The promoted mass landing on cube `t`: the summed promotion amounts of
-the support entries `t` covers (the budget argument's per-cube promotion
-bookkeeping). -/
+/-- The promoted mass landing on cube `t`. -/
 def promotedLoadOn (promote : List (List Bool × Nat)) (t : List Lit)
     (wps : List (List Bool × Nat)) : Nat :=
   wps.foldl (fun acc x =>
     acc + (if termSat t x.1 then promotedPartAt promote x else 0)) 0
 
-/-- The fold's cons-step for `loadW`. -/
 theorem loadW_cons (t : List Lit) (x : List Bool × Nat) (tl : List (List Bool × Nat)) :
     loadW t (x :: tl) = (if termSat t x.1 then x.2 else 0) + loadW t tl := by
   unfold loadW
@@ -43,14 +41,12 @@ theorem loadW_cons (t : List Lit) (x : List Bool × Nat) (tl : List (List Bool �
       (0 + (if termSat t x.1 then x.2 else 0))]
   simp
 
-/-- The fold's cons-step over a mapped list. -/
 theorem loadW_map_cons (t : List Lit) (f : List Bool × Nat → List Bool × Nat)
     (x : List Bool × Nat) (tl : List (List Bool × Nat)) :
     loadW t ((x :: tl).map f) = (if termSat t (f x).1 then (f x).2 else 0) + loadW t (tl.map f) := by
   simp only [List.map_cons]
   exact loadW_cons t (f x) (tl.map f)
 
-/-- The fold's cons-step for `demotedLoadOn`. -/
 theorem demotedLoadOn_cons (demote : List (List Bool)) (t : List Lit)
     (x : List Bool × Nat) (tl : List (List Bool × Nat)) :
     demotedLoadOn demote t (x :: tl)
@@ -62,7 +58,6 @@ theorem demotedLoadOn_cons (demote : List (List Bool)) (t : List Lit)
       (0 + (if termSat t x.1 && demote.contains x.1 then x.2 else 0))]
   simp
 
-/-- The fold's cons-step for `promotedLoadOn`. -/
 theorem promotedLoadOn_cons (promote : List (List Bool × Nat)) (t : List Lit)
     (x : List Bool × Nat) (tl : List (List Bool × Nat)) :
     promotedLoadOn promote t (x :: tl)
@@ -74,11 +69,7 @@ theorem promotedLoadOn_cons (promote : List (List Bool × Nat)) (t : List Lit)
       (0 + (if termSat t x.1 then promotedPartAt promote x else 0))]
   simp
 
-/-- **THE PER-CUBE LOAD-CHANGE IDENTITY** (the budget argument's sub-lemma (a)):
-under the demote/promote disjointness, the adjusted units-free load plus the
-demoted mass landing on `t` equals the old load plus the promoted mass landing
-on `t` — the exact per-cube bookkeeping (each covered entry's weight drop is
-the demotion, each rise is the promotion). -/
+/-- THE PER-CUBE LOAD-CHANGE IDENTITY (the budget argument's sub-lemma (a)). -/
 theorem loadW_adjust_parts (t : List Lit) (wps : List (List Bool × Nat))
     (demote : List (List Bool)) (promote : List (List Bool × Nat))
     (hdisj : ∀ x ∈ wps, ¬ (demote.contains x.1 = true ∧ ∃ dp, promote.lookup x.1 = some dp)) :
@@ -120,4 +111,334 @@ theorem loadW_adjust_parts (t : List Lit) (wps : List (List Bool × Nat))
         promotedLoadOn_cons promote t x tl]
     omega
 
+/-- The demotion transfer (sub-lemma (c), demote side). -/
+theorem demotedLoadOn_cons_self (demote : List (List Bool)) (t : List Lit)
+    (wps : List (List Bool × Nat)) (x : List Bool × Nat)
+    (hsat : termSat t x.1 = true) (hdem : demote.contains x.1 = true) :
+    demotedPartAt demote x ≤ demotedLoadOn demote t (x :: wps) := by
+  rw [demotedLoadOn_cons demote t x wps]
+  have h1 : (if termSat t x.1 && demote.contains x.1 then x.2 else 0)
+      = demotedPartAt demote x := by
+    unfold demotedPartAt
+    rw [hsat, hdem]
+    rfl
+  omega
+
+theorem demotedLoadOn_ge (demote : List (List Bool)) (t : List Lit)
+    (wps : List (List Bool × Nat)) (x : List Bool × Nat) (hx : x ∈ wps)
+    (hsat : termSat t x.1 = true) (hdem : demote.contains x.1 = true) :
+    demotedPartAt demote x ≤ demotedLoadOn demote t wps := by
+  induction wps with
+  | nil => exact absurd hx (by simp)
+  | cons y tl ih =>
+    by_cases hyx : x = y
+    · rw [hyx] at hsat hdem ⊢
+      exact demotedLoadOn_cons_self demote t tl y hsat hdem
+    · rw [demotedLoadOn_cons demote t y tl]
+      rcases List.mem_cons.mp hx with h1 | h2
+      · exact absurd h1 hyx
+      · have ih' := ih h2
+        omega
+
+/-- The promotion transfer (sub-lemma (c), promote side). -/
+theorem promotedLoadOn_cons_self (promote : List (List Bool × Nat)) (t : List Lit)
+    (wps : List (List Bool × Nat)) (x : List Bool × Nat)
+    (hsat : termSat t x.1 = true) :
+    promotedPartAt promote x ≤ promotedLoadOn promote t (x :: wps) := by
+  rw [promotedLoadOn_cons promote t x wps]
+  have h1 : (if termSat t x.1 then promotedPartAt promote x else 0)
+      = promotedPartAt promote x := by
+    rw [hsat]; rfl
+  omega
+
+theorem promotedLoadOn_ge (promote : List (List Bool × Nat)) (t : List Lit)
+    (wps : List (List Bool × Nat)) (x : List Bool × Nat) (hx : x ∈ wps)
+    (hsat : termSat t x.1 = true) :
+    promotedPartAt promote x ≤ promotedLoadOn promote t wps := by
+  induction wps with
+  | nil => exact absurd hx (by simp)
+  | cons y tl ih =>
+    by_cases hyx : x = y
+    · rw [hyx] at hsat ⊢
+      exact promotedLoadOn_cons_self promote t tl y hsat
+    · rw [promotedLoadOn_cons promote t y tl]
+      rcases List.mem_cons.mp hx with h1 | h2
+      · exact absurd h1 hyx
+      · have ih' := ih h2
+        omega
+
+/-- THE PER-TIGHT-CUBE BUDGET, p-covering case (sub-lemma (b)). -/
+theorem tight_cube_budget_cov (t : List Lit) (wps : List (List Bool × Nat))
+    (demote : List (List Bool)) (promote : List (List Bool × Nat)) (cap : Nat)
+    (hcap : 1 ≤ cap)
+    (hdisj : ∀ x ∈ wps, ¬ (demote.contains x.1 = true ∧ ∃ dp, promote.lookup x.1 = some dp))
+    (htight : loadW t wps = cap)
+    (hcl : loadW t (adjust wps [] demote promote) ≤ cap - 1) :
+    promotedLoadOn promote t wps + 1 ≤ demotedLoadOn demote t wps := by
+  have h := loadW_adjust_parts t wps demote promote hdisj
+  omega
+
+/-- THE PER-TIGHT-CUBE BUDGET, non-covering case (sub-lemma (b)). -/
+theorem tight_cube_budget_nocov (t : List Lit) (wps : List (List Bool × Nat))
+    (demote : List (List Bool)) (promote : List (List Bool × Nat)) (cap : Nat)
+    (hcap : 1 ≤ cap)
+    (hdisj : ∀ x ∈ wps, ¬ (demote.contains x.1 = true ∧ ∃ dp, promote.lookup x.1 = some dp))
+    (htight : loadW t wps = cap)
+    (hsl : loadW t (adjust wps [] demote promote) ≤ cap) :
+    promotedLoadOn promote t wps ≤ demotedLoadOn demote t wps := by
+  have h := loadW_adjust_parts t wps demote promote hdisj
+  omega
+
+/-! ### the fold helpers -/
+
+theorem foldl_sum_congr {α : Type} (l : List α) (g h : α → Nat)
+    (hgh : ∀ x ∈ l, g x = h x) :
+    List.foldl (fun acc x => acc + g x) 0 l = List.foldl (fun acc x => acc + h x) 0 l := by
+  induction l with
+  | nil => rfl
+  | cons y tl ih =>
+    simp only [List.foldl_cons]
+    rw [foldl_gen g tl (0 + g y), foldl_gen h tl (0 + h y), hgh y (by simp),
+      ih (fun x hx => hgh x (List.mem_cons_of_mem _ hx))]
+
+theorem foldl_sum_mono {α : Type} (l : List α) (g h : α → Nat)
+    (hgh : ∀ x ∈ l, g x ≤ h x) :
+    List.foldl (fun acc x => acc + g x) 0 l ≤ List.foldl (fun acc x => acc + h x) 0 l := by
+  induction l with
+  | nil => simp
+  | cons y tl ih =>
+    have hy := hgh y (by simp)
+    have hIH : List.foldl (fun acc x => acc + g x) 0 tl
+        ≤ List.foldl (fun acc x => acc + h x) 0 tl :=
+      ih (fun x hx => hgh x (List.mem_cons_of_mem _ hx))
+    simp only [List.foldl_cons]
+    rw [foldl_gen g tl (0 + g y), foldl_gen h tl (0 + h y)]
+    omega
+
+theorem foldl_sum_scale {α : Type} (c : Nat) (k : α → Nat) (l : List α) :
+    List.foldl (fun acc x => acc + c * k x) 0 l = c * List.foldl (fun acc x => acc + k x) 0 l := by
+  induction l with
+  | nil => rfl
+  | cons y tl ih =>
+    simp only [List.foldl_cons]
+    rw [foldl_gen (fun x => c * k x) tl (0 + c * k y), foldl_gen k tl (0 + k y), ih,
+      Nat.mul_add]
+    simp [Nat.zero_add]
+
+/-- The accumulator-shift for the SPLIT-shaped fold (the integrand written
+`acc + k1 x + k2 x`). -/
+theorem foldl_split_gen {α : Type} (k1 k2 : α → Nat) (l : List α) (a : Nat) :
+    List.foldl (fun acc x => acc + k1 x + k2 x) a l
+      = a + List.foldl (fun acc x => acc + k1 x + k2 x) 0 l := by
+  induction l generalizing a with
+  | nil => simp
+  | cons y tl ih =>
+    simp only [List.foldl_cons]
+    rw [ih ((a + k1 y) + k2 y), ih ((0 + k1 y) + k2 y)]
+    omega
+
+/-- The pointwise congruence for SPLIT-shaped folds. -/
+theorem foldl_sum_congr2 {α : Type} (l : List α) (k1 k2 h1 h2 : α → Nat)
+    (hgh : ∀ x ∈ l, k1 x + k2 x = h1 x + h2 x) :
+    List.foldl (fun acc x => acc + k1 x + k2 x) 0 l
+      = List.foldl (fun acc x => acc + h1 x + h2 x) 0 l := by
+  induction l with
+  | nil => rfl
+  | cons y tl ih =>
+    have hy := hgh y (by simp)
+    have hIH := ih (fun x hx => hgh x (List.mem_cons_of_mem _ hx))
+    have hL : List.foldl (fun acc x => acc + k1 x + k2 x) 0 (y :: tl)
+        = ((0 + k1 y) + k2 y) + List.foldl (fun acc x => acc + k1 x + k2 x) 0 tl := by
+      simp only [List.foldl_cons]
+      rw [foldl_split_gen k1 k2 tl ((0 + k1 y) + k2 y)]
+    have hR : List.foldl (fun acc x => acc + h1 x + h2 x) 0 (y :: tl)
+        = ((0 + h1 y) + h2 y) + List.foldl (fun acc x => acc + h1 x + h2 x) 0 tl := by
+      simp only [List.foldl_cons]
+      rw [foldl_split_gen h1 h2 tl ((0 + h1 y) + h2 y)]
+    rw [hL, hR]
+    omega
+
+/-! ### the weighted cube-family machinery -/
+
+/-- The weighted fold: the family `lam` of (cube, weight) pairs, integrated
+against the cube-function `f`. -/
+def wsum (f : List Lit → Nat) (lam : List (List Lit × Nat)) : Nat :=
+  lam.foldl (fun acc pr => acc + pr.2 * f pr.1) 0
+
+/-- The cube-function: 1 on cubes covering `v`, 0 elsewhere. -/
+def covIntegrand (v : List Bool) (t : List Lit) : Nat := if termSat t v then 1 else 0
+
+/-- The cube-function: 1 on cubes covering `p`. -/
+def pIntegrand (p : List Bool) (t : List Lit) : Nat := if termSat t p then 1 else 0
+
+/-- The cube-function: the constant `c`. -/
+def constIntegrand (c : Nat) (t : List Lit) : Nat := c
+
+/-- The cube-function: the pointwise sum. -/
+def addIntegrand (f g : List Lit → Nat) (t : List Lit) : Nat := f t + g t
+
+/-- The cube-function: the pointwise scale. -/
+def scaleIntegrand (c : Nat) (f : List Lit → Nat) (t : List Lit) : Nat := c * f t
+
+/-- The cube-function: the adjusted units-free load. -/
+def adjLoadOf (wps : List (List Bool × Nat)) (demote : List (List Bool))
+    (promote : List (List Bool × Nat)) (t : List Lit) : Nat :=
+  loadW t (adjust wps [] demote promote)
+
+/-- The cube-function: the old load. -/
+def oldLoadOf (wps : List (List Bool × Nat)) (t : List Lit) : Nat := loadW t wps
+
+/-- THE Λ-FUNCTION of a weighted cube family: the total family weight landing
+on the point `v` (the certificate's coverage coefficient). -/
+def wLambda (lam : List (List Lit × Nat)) (v : List Bool) : Nat := wsum (covIntegrand v) lam
+
+/-- THE P-UNIT: the total family weight on p-covering cubes. -/
+def wPunit (lam : List (List Lit × Nat)) (p : List Bool) : Nat := wsum (pIntegrand p) lam
+
+/-- THE FAMILY WEIGHT: the total weight of the cube family. -/
+def wTotal (lam : List (List Lit × Nat)) : Nat :=
+  lam.foldl (fun acc pr => acc + pr.2) 0
+
+theorem wsum_cons (f : List Lit → Nat) (lam : List (List Lit × Nat)) (pr : List Lit × Nat) :
+    wsum f (pr :: lam) = pr.2 * f pr.1 + wsum f lam := by
+  unfold wsum
+  simp only [List.foldl_cons]
+  rw [foldl_gen (fun pr' => pr'.2 * f pr'.1) lam (0 + pr.2 * f pr.1)]
+  simp
+
+theorem wsum_add (f g : List Lit → Nat) (lam : List (List Lit × Nat)) :
+    wsum (addIntegrand f g) lam = wsum f lam + wsum g lam := by
+  induction lam with
+  | nil => rfl
+  | cons pr tl ih =>
+    rw [wsum_cons (addIntegrand f g) tl pr, wsum_cons f tl pr, wsum_cons g tl pr, ih]
+    have h1 : addIntegrand f g pr.1 = f pr.1 + g pr.1 := rfl
+    rw [h1, Nat.mul_add]
+    ring
+
+theorem wsum_congr (f g : List Lit → Nat) (lam : List (List Lit × Nat))
+    (hfg : ∀ pr ∈ lam, f pr.1 = g pr.1) :
+    wsum f lam = wsum g lam := by
+  induction lam with
+  | nil => rfl
+  | cons pr tl ih =>
+    rw [wsum_cons f tl pr, wsum_cons g tl pr,
+        ih (fun y hy => hfg y (by simp [hy])), hfg pr (by simp)]
+
+theorem wsum_scale (c : Nat) (f : List Lit → Nat) (lam : List (List Lit × Nat)) :
+    wsum (scaleIntegrand c f) lam = c * wsum f lam := by
+  induction lam with
+  | nil => rfl
+  | cons pr tl ih =>
+    rw [wsum_cons (scaleIntegrand c f) tl pr, wsum_cons f tl pr, ih]
+    have h1 : scaleIntegrand c f pr.1 = c * f pr.1 := rfl
+    rw [h1, Nat.mul_left_comm, Nat.mul_add]
+
+theorem wsum_const (c : Nat) (lam : List (List Lit × Nat)) :
+    wsum (constIntegrand c) lam = c * wTotal lam := by
+  induction lam with
+  | nil => rfl
+  | cons pr tl ih =>
+    have hw : wTotal (pr :: tl) = pr.2 + wTotal tl := by
+      unfold wTotal
+      simp only [List.foldl_cons]
+      rw [foldl_gen (fun pr' => pr'.2) tl (0 + pr.2)]
+      simp
+    rw [wsum_cons (constIntegrand c) tl pr, ih, hw]
+    have h1 : constIntegrand c pr.1 = c := rfl
+    rw [h1, Nat.mul_add, Nat.mul_comm pr.2 c]
+
+/-- The weighted-fold interchange: the family-integrated load over `l`
+equals the entry-fold with the Λ-coefficients (the two folds commute). -/
+theorem wsum_loadW (lam : List (List Lit × Nat)) (l : List (List Bool × Nat)) :
+    wsum (oldLoadOf l) lam
+      = l.foldl (fun acc x => acc + x.2 * wLambda lam x.1) 0 := by
+  induction l with
+  | nil =>
+    rw [wsum_congr (oldLoadOf []) (constIntegrand 0) lam (fun pr _ => rfl),
+      wsum_const 0 lam, Nat.zero_mul]
+    rfl
+  | cons x tl ih =>
+    have hpt : ∀ (t : List Lit), oldLoadOf (x :: tl) t
+        = addIntegrand (scaleIntegrand x.2 (covIntegrand x.1)) (oldLoadOf tl) t := by
+      intro t
+      unfold oldLoadOf addIntegrand scaleIntegrand covIntegrand
+      rw [loadW_cons t x tl]
+      cases hb : termSat t x.1 <;> simp [hb]
+    rw [wsum_congr (oldLoadOf (x :: tl))
+        (addIntegrand (scaleIntegrand x.2 (covIntegrand x.1)) (oldLoadOf tl)) lam
+        (fun pr _ => hpt pr.1),
+      wsum_add (scaleIntegrand x.2 (covIntegrand x.1)) (oldLoadOf tl) lam]
+    have h2 : wsum (scaleIntegrand x.2 (covIntegrand x.1)) lam = x.2 * wLambda lam x.1 := by
+      unfold wLambda
+      rw [wsum_scale x.2 (covIntegrand x.1) lam]
+    rw [h2, ih]
+    simp only [List.foldl_cons]
+    rw [foldl_gen (fun y => y.2 * wLambda lam y.1) tl (0 + x.2 * wLambda lam x.1)]
+    simp
+
+/-- The map-fold rearrangement. -/
+theorem fold_loadW_map (lam : List (List Lit × Nat)) (f : List Bool × Nat → List Bool × Nat)
+    (l : List (List Bool × Nat)) :
+    (l.map f).foldl (fun acc y => acc + y.2 * wLambda lam y.1) 0
+      = l.foldl (fun acc x => acc + (f x).2 * wLambda lam (f x).1) 0 := by
+  induction l with
+  | nil => rfl
+  | cons x tl ih =>
+    simp only [List.map_cons, List.foldl_cons]
+    rw [foldl_gen (fun y => y.2 * wLambda lam y.1) (tl.map f) (0 + (f x).2 * wLambda lam (f x).1),
+        foldl_gen (fun z => (f z).2 * wLambda lam (f z).1) tl (0 + (f x).2 * wLambda lam (f x).1),
+        ih]
+
+/-- THE LIFTED PER-CUBE LOAD-CHANGE IDENTITY (the certificate chain's core
+bridge). -/
+theorem wsum_adjust_parts (lam : List (List Lit × Nat)) (wps : List (List Bool × Nat))
+    (demote : List (List Bool)) (promote : List (List Bool × Nat))
+    (hdisj : ∀ x ∈ wps, ¬ (demote.contains x.1 = true ∧ ∃ dp, promote.lookup x.1 = some dp)) :
+    wsum (adjLoadOf wps demote promote) lam
+      + wps.foldl (fun acc x => acc + demotedPartAt demote x * wLambda lam x.1) 0
+      = wsum (oldLoadOf wps) lam
+        + wps.foldl (fun acc x => acc + promotedPartAt promote x * wLambda lam x.1) 0 := by
+  have hmap : ∀ (t : List Lit), adjLoadOf wps demote promote t
+      = oldLoadOf (wps.map (adjustOne demote promote)) t := by
+    intro t
+    unfold adjLoadOf oldLoadOf
+    rw [show adjust wps [] demote promote = wps.map (adjustOne demote promote) ++ [] from rfl]
+    simp
+  rw [wsum_congr (adjLoadOf wps demote promote)
+      (oldLoadOf (wps.map (adjustOne demote promote))) lam (fun pr _ => hmap pr.1),
+    wsum_loadW lam (wps.map (adjustOne demote promote)),
+    fold_loadW_map lam (adjustOne demote promote) wps,
+    wsum_loadW lam wps]
+  rw [foldl_sum_congr wps
+      (fun x => (adjustOne demote promote x).2 * wLambda lam (adjustOne demote promote x).1)
+      (fun x => (adjustOne demote promote x).2 * wLambda lam x.1)
+      (fun x _ => by rw [adjustOne_point demote promote x])]
+  have hpt2 : ∀ x ∈ wps,
+      (adjustOne demote promote x).2 * wLambda lam x.1
+        + demotedPartAt demote x * wLambda lam x.1
+        = x.2 * wLambda lam x.1 + promotedPartAt promote x * wLambda lam x.1 := by
+    intro x hx
+    have hid : (adjustOneNat demote promote x).2 + demotedPartAt demote x
+        = x.2 + promotedPartAt promote x :=
+      adjustOneNat_id demote promote x (hdisj x hx)
+    rw [← adjustOne_eq_adjustOneNat] at hid
+    calc (adjustOne demote promote x).2 * wLambda lam x.1
+          + demotedPartAt demote x * wLambda lam x.1
+        = ((adjustOne demote promote x).2 + demotedPartAt demote x) * wLambda lam x.1 :=
+          (Nat.add_mul _ _ _).symm
+      _ = (x.2 + promotedPartAt promote x) * wLambda lam x.1 := by rw [hid]
+      _ = x.2 * wLambda lam x.1 + promotedPartAt promote x * wLambda lam x.1 :=
+          Nat.add_mul _ _ _
+  rw [← foldl_split (fun x => (adjustOne demote promote x).2 * wLambda lam x.1)
+        (fun x => demotedPartAt demote x * wLambda lam x.1) wps 0,
+    ← foldl_split (fun x => x.2 * wLambda lam x.1)
+        (fun x => promotedPartAt promote x * wLambda lam x.1) wps 0,
+    foldl_sum_congr2 wps
+      (fun x => (adjustOne demote promote x).2 * wLambda lam x.1)
+      (fun x => demotedPartAt demote x * wLambda lam x.1)
+      (fun x => x.2 * wLambda lam x.1)
+      (fun x => promotedPartAt promote x * wLambda lam x.1) hpt2]
+
 end Dual
+
