@@ -14884,3 +14884,28 @@ SUFFICIENT; the tactic-work is the body's real remaining cost. THE
 COUNTERMEASURE (the next beats): one closure per beat (the focused
 authoring); the B3 session's structure banked for the re-attempt.
 - No P vs NP claim. Circle unchanged.
+
+RUN 387 - THE HEARTBEAT UPDATED TO THE PARALLEL LEDGER (the user's decision, the ask executed):
+the old beat deleted (aut_23be6d32d00102NCadrLvnU5B1); the new beat created:
+aut_23c12efac0018f9SkFcRQAMhYX, 20-min cadence, first fire 07:43:23-06:00.
+THE NEW PROMPT'S SHAPE (the parallel plan embedded):
+- THE STATE HEADER: the gateway COMPLETE; the Mathlib tactics available;
+  the n=16 SUSPENDED; the statements complete; the proven bank intact.
+- THE ONE PRIORITY: THE CLOSURES PARALLELIZED via subagents - the
+  closures are INDEPENDENT FILES (no merge conflicts); the MAIN session =
+  the orchestration + the compile-checks; the kernel-checks = the
+  objective arbiter.
+- THE PARALLEL PLAN: Subagent A = B3's two (the banked structure); B =
+  B1b's lia-cluster (5 sorries - the lia's exact territory); C = B1b's
+  membership bridges (the foldl_split's consumption + the
+  pairwise-distinctness forms); D (after A/B/C) = B2's sub-splits; the
+  MAIN = the orchestration + the lake-build serialization.
+- THE CLOSURE RULES: the author-compile-iterate loop; the stall rule
+  (>3 passes => the named remainder + move on); the cast-form pitfalls
+  named (the ((...:Nat):Int) double-casts; the (0 + x) accumulators);
+  each subagent's brief: the file + the sorries' lines + the banked
+  structure's location.
+- AFTER THE CLOSURES: 2a -> 2b -> 2d -> THE GENERAL CASE; then the
+  victory lap; then the frontier.
+- THE STANDING RULES compressed; the TERMINATION unchanged.
+- No P vs NP claim. Circle unchanged.
