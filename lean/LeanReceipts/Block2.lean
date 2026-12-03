@@ -3194,4 +3194,650 @@ theorem stall_failure_explained_antiMult (off : List (List Bool)) (wps : List (L
   have hviol := hcov tc hadmc hpsat
   omega
 
+/-! ## §9 — THE FRACTIONAL RUNGS' PAIRING PREMISE (the stall-side's FINAL
+premise form; the fractional case CLOSED — and the closure EXPOSES the
+premise as VACUOUS at the fractional rungs)
+
+§8 closed the soundness half under the anti-multiplicity premise
+(`stall_failure_explained_antiMult`), and its header left the data question
+open: at the fractional rungs the pairing-cube geometry is 2-pointed, so the
+anti-mult choice (a partition into singleton tight cubes) does not exist.
+THE DATA (record/data/antimult_check.json, the one fractional rung
+(12,10), ν* = 10.5): 3 of the 12 support points are half-weight and own NO
+private tight cube; the tight-cube multiplicity histogram is
+{1: 5816, 2: 272} — every tight cube covering a half-weight point carries
+EXACTLY two half-weight points (half + half = cap = 1; a unit point would
+overload it to 1.5, so the pairing cubes are half+half only). The
+pairing-graph instrument (PvNP-Lean/runs/instruments/pairing_graph.py;
+banked as record/data/pairing_graph_n12s10.json) banks the decisive
+structure:
+
+- THE PAIRING GRAPH G (the vertices = the 12 support points; the edges = the
+  2-pointed tight cubes' support pairs): 3 edges, ALL among the three
+  half-weight points — a TRIANGLE (one component of size 3; one independent
+  cycle, E−V+C = 3−12+10 = 1). G is NOT a forest: the charge-tree premise
+  FAILS as a graph datum.
+- THE MULTIPLICITY PROFILE n(d): the 9 unit points have n = 0 (their tight
+  cubes are all private — 1-pointed); the half-weight points have
+  n = 224/96/224, each pairing with BOTH other half-points.
+- THE CHOICE-LEVEL ENUMERATION (exhaustive): every tight cube covering a
+  half-point is half+half, so ANY full-CS tight choice maps each half-point
+  to a cube pairing it with exactly one OTHER half-point — a fixed-point-
+  free self-map of a 3-element set, which ALWAYS carries a directed cycle.
+  All 2 full-CS partner assignments are enumerated; both carry a directed
+  3-cycle. THE PAIRING-FOREST PREMISE IS UNSATISFIABLE AT THIS RUNG,
+  exhaustively.
+
+§9 FORMALIZES the premise honestly in the two statable forms and closes the
+fractional case by PROVING the premise self-refutes at EVERY fractional
+rung (kernel-checked, in general — not just the banked rung):
+
+- THE RANKING FORM `pairRank` (§9's hPairForest): the pairing relation
+  d ~ d' := d' ∈ T(d) ∧ d' ≠ d admits a ranking r with r d' < r d along
+  every edge — on a finite support the cleanest statable acyclicity form.
+  The List-based no-cycle predicate `pairNoCycle` (the task's suggested
+  shape: no cycle d1 ~ d2 ~ … ~ dk ~ d1 with all distinct) is stated
+  alongside; `pairRank_noCycle` banks ranking → no-cycle.
+- **THE FLATNESS THEOREM `pairRank_flat`**: under the pairing premise the
+  support is FLAT — every positive weight equals cap. The route: a positive
+  sub-cap entry e (0 < w(e) < cap) is PAIRING-OBLIGATED — its tight cube
+  loads cap = w(e) + (the rest), so the rest is positive mass riding OTHER
+  entries, and any such partner d has 0 < w(d) ≤ cap − w(e) < cap (a
+  cap-weight partner would overload the cube: w(e) + w(d) ≤ the tight load
+  = cap) — so the positive sub-cap entries are closed under the pairing,
+  and a finite nonempty set closed under fixed-point-free edges carries a
+  cycle: the RANK-MINIMAL obligated entry's partner has strictly smaller
+  rank, contradicting the minimality. No choice function is needed — the
+  minimality IS the forest's well-founded measure at work.
+- **THE THEOREM `stall_failure_explained_pairing`** — the §8 hypothesis list
+  with hAntiMult REPLACED by (hfullCS + hPairForest) — CLOSED, no sorry:
+  the pairing premise forces the flat support (`pairRank_flat`), the flat
+  mass is a cap-multiple (`dualMass_flat`: M = k·cap), and the fractional
+  rung's parity (hfrac: 2·M = cap·(2s+1), 1 ≤ cap) forces 2·k = 2·s+1 —
+  impossible. THE CLOSURE IS HONEST BUT EXPOSING: the hypothesis set is
+  UNSATISFIABLE at every fractional rung — the pairing-forest premise, like
+  the anti-mult premise (§8), cannot hold at a fractional rung, so the
+  theorem is closed-but-vacuous THERE. This matches the banked data exactly
+  (the directed 3-cycle among the three half-weight points at (12,10)).
+  The one honest addition to the §8 hypothesis list is `hnd` (the support's
+  Nodup — the same convention as §8's packaged count↔pair equivalence:
+  duplicate support entries break the obligation's mass-gap accounting, and
+  no falsifier instance has duplicates).
+- THE CHARGE MACHINERY (banked for the NEXT premise): `pairLeaf_rise_zero`
+  (the leaf lemma: a promoted entry whose chosen tight cube covers no
+  demoted entry is unpaid — strictly +1 on the p-covering cubes) and
+  `pairRank_charge_bound` (the per-node budget: rise + the p-unit ≤ the
+  demoted mass riding the chosen cube). THE NAMED REMAINDER the pairing
+  premise does NOT deliver: a demote-side multiplicity bound (the
+  in-degree collapse) — the ranking says nothing about how many chosen
+  cubes may cover ONE demoted point (the star regime), and without it the
+  charge arithmetic terminates in the consistent regime D = P ∧ K = 0 (the
+  same wall §8's weakening note hit). The next premise must bind the
+  DEMOTE-SIDE charge.
+
+THE WEAKENING NOTE: `stallAntiMultHyp_pairForest` shows the §8 premise
+delivers the §9 premise (under the singleton collapse NO pairing edge
+exists, so a constant ranking works) — formally a weakening, but at the
+fractional rungs BOTH are vacuous (anti-mult by the (12,10)-shaped data;
+pairing by `pairRank_flat` + the parity). **No P vs NP claim.** -/
+
+/-! ### the pairing relation and the acyclicity premise -/
+
+/-- THE PAIRING STEP: `d'` is `d`'s pairing partner under the full-CS
+choice `T` — `T d` (d's chosen tight cube) covers `d'`, a DISTINCT support
+point. -/
+def pairStep (T : List Bool → List Lit) (wps : List (List Bool × Nat))
+    (d d' : List Bool) : Prop :=
+  d ∈ wps.map Prod.fst ∧ d' ∈ wps.map Prod.fst ∧ d ≠ d' ∧ termSat (T d) d' = true
+
+/-- **THE PAIRING PREMISE — RANKING FORM** (§9's hPairForest): the pairing
+relation's graph is ACYCLIC, formalized as a ranking strictly decreasing
+along every pairing edge — on a finite support the cleanest statable
+acyclicity form (the List-based no-cycle predicate `pairNoCycle` is stated
+alongside; `pairRank_noCycle` banks ranking → no-cycle). -/
+def pairRank (T : List Bool → List Lit) (wps : List (List Bool × Nat)) : Prop :=
+  ∃ r : List Bool → Nat, ∀ d d' : List Bool, pairStep T wps d d' → r d' < r d
+
+/-- **THE PAIRING-FOREST HYPOTHESIS** (the §9 packaged premise — the §8
+hypothesis-slot's new occupant: a full-CS tight choice whose pairing graph
+is acyclic). -/
+def stallPairForestHyp (off : List (List Bool)) (wps : List (List Bool × Nat))
+    (cap : Nat) : Prop :=
+  ∃ T : List Bool → List Lit, tightChoiceOf T off wps cap ∧ pairRank T wps
+
+/-- THE WEAKENING, formally genuine: the §8 anti-multiplicity premise
+delivers the §9 pairing-forest premise — under the singleton collapse NO
+pairing edge exists at all, so the constant ranking works. -/
+theorem stallAntiMultHyp_pairForest (off : List (List Bool))
+    (wps : List (List Bool × Nat)) (cap : Nat) (h : stallAntiMultHyp off wps cap) :
+    stallPairForestHyp off wps cap := by
+  obtain ⟨T, hchoice, hcount⟩ := h
+  have hpair := antiMult_count_to_pair T wps hcount
+  refine ⟨T, hchoice, ⟨fun _ => 0, ?_⟩⟩
+  intro d d' ⟨hd, hd', hne, hsat⟩
+  have hself : termSat (T d') d' = true := (hchoice d' hd').2.1
+  exact absurd (hpair d' d d' hd' hd hd' hsat hself) hne
+
+/-! ### the List-based no-cycle form (the task's suggested shape) -/
+
+/-- The last element of a list (the cycle-form's wrap endpoint). -/
+def lastOf : List (List Bool) → List Bool
+  | [] => []
+  | [b] => b
+  | _ :: b :: rest => lastOf (b :: rest)
+
+theorem lastOf_singleton (b : List Bool) : lastOf [b] = b := rfl
+
+theorem lastOf_cons_cons (a b : List Bool) (rest : List (List Bool)) :
+    lastOf (a :: b :: rest) = lastOf (b :: rest) := rfl
+
+theorem lastOf_mem (b : List Bool) :
+    ∀ l : List (List Bool), lastOf (b :: l) ∈ b :: l := by
+  intro l
+  induction l with
+  | nil => rw [lastOf_singleton]; exact List.mem_cons_self
+  | cons d tl ih =>
+    rw [lastOf_cons_cons]
+    exact List.mem_cons_of_mem _ ih
+
+/-- The chain predicate: `c → l[0] → l[1] → …` — each step covered by the
+current node's chosen cube. -/
+def pairChainTo (T : List Bool → List Lit) (c : List Bool) :
+    List (List Bool) → Prop
+  | [] => True
+  | d :: tl => termSat (T c) d = true ∧ pairChainTo T d tl
+
+/-- The full chain out of `a` through `l` (the empty chain is False — a
+cycle always has ≥ 2 distinct nodes, the wrap's ≠ closing it). -/
+def pairChain (T : List Bool → List Lit) (a : List Bool) (l : List (List Bool)) :
+    Prop :=
+  match l with
+  | [] => False
+  | b :: rest => termSat (T a) b = true ∧ pairChainTo T b rest
+
+/-- **THE LIST-CYCLE FORM**: a directed pairing cycle over the support —
+distinct nodes `a, l[0], …, lastOf l`, chained `a → l[0] → … → lastOf l`,
+wrapped `lastOf l → a`, with `lastOf l ≠ a`. -/
+def IsPairCycle (T : List Bool → List Lit) (wps : List (List Bool × Nat))
+    (a : List Bool) (l : List (List Bool)) : Prop :=
+  a ∈ wps.map Prod.fst ∧ (∀ d ∈ l, d ∈ wps.map Prod.fst) ∧ (a :: l).Nodup ∧
+    pairChain T a l ∧ termSat (T (lastOf l)) a = true ∧ lastOf l ≠ a
+
+/-- **THE PAIRING PREMISE — NO-CYCLE FORM**: no directed pairing cycle over
+the support. -/
+def pairNoCycle (T : List Bool → List Lit) (wps : List (List Bool × Nat)) : Prop :=
+  ∀ a l, ¬ IsPairCycle T wps a l
+
+/-- THE RANKING'S DESCENT along a chain (the forest's well-founded measure
+at work). -/
+theorem pairChainTo_rank_desc (T : List Bool → List Lit)
+    (wps : List (List Bool × Nat)) {r : List Bool → Nat}
+    (hr : ∀ d d' : List Bool, pairStep T wps d d' → r d' < r d) :
+    ∀ c : List Bool, c ∈ wps.map Prod.fst →
+      ∀ l : List (List Bool), (∀ e ∈ l, e ∈ wps.map Prod.fst) → l.Nodup → c ∉ l →
+        pairChainTo T c l → l ≠ [] → r (lastOf (c :: l)) < r c := by
+  intro c hc l
+  induction l generalizing c with
+  | nil => intro _ _ _ _ hne; exact absurd rfl hne
+  | cons d tl ih =>
+    intro hmem hnd hne hchain _
+    simp only [pairChainTo] at hchain
+    obtain ⟨hsat, hrest⟩ := hchain
+    have hmemd : d ∈ wps.map Prod.fst := hmem d (List.mem_cons_self)
+    have hcd : c ≠ d := by
+      intro hcc
+      apply hne
+      rw [hcc]
+      exact List.mem_cons_self
+    have hstep : r d < r c := hr c d ⟨hc, hmemd, hcd, hsat⟩
+    cases tl with
+    | nil =>
+      rw [lastOf_cons_cons, lastOf_singleton]
+      exact hstep
+    | cons e tl' =>
+      obtain ⟨hdnot, hndtl⟩ := List.nodup_cons.mp hnd
+      have h1 : r (lastOf (d :: e :: tl')) < r d :=
+        ih d hmemd (fun y hy => hmem y (List.mem_cons_of_mem _ hy)) hndtl hdnot hrest
+          (List.cons_ne_nil e tl')
+      rw [lastOf_cons_cons]
+      omega
+
+/-- THE RANKING'S DESCENT along a full chain. -/
+theorem pairChain_rank_desc (T : List Bool → List Lit)
+    (wps : List (List Bool × Nat)) {r : List Bool → Nat}
+    (hr : ∀ d d' : List Bool, pairStep T wps d d' → r d' < r d) :
+    ∀ a : List Bool, a ∈ wps.map Prod.fst →
+      ∀ l : List (List Bool), (∀ e ∈ l, e ∈ wps.map Prod.fst) → (a :: l).Nodup →
+        pairChain T a l → r (lastOf (a :: l)) < r a := by
+  intro a ha l hmem hnd hchain
+  cases l with
+  | nil => simp [pairChain] at hchain
+  | cons b rest =>
+    simp only [pairChain] at hchain
+    obtain ⟨hsat, hrest⟩ := hchain
+    have hbmem : b ∈ wps.map Prod.fst := hmem b (List.mem_cons_self)
+    have hab : a ≠ b := by
+      intro hcc
+      apply (List.nodup_cons.mp hnd).1
+      rw [hcc]
+      exact List.mem_cons_self
+    have hstep : r b < r a := hr a b ⟨ha, hbmem, hab, hsat⟩
+    by_cases hrest0 : rest = []
+    · subst hrest0
+      rw [lastOf_cons_cons, lastOf_singleton]
+      exact hstep
+    · obtain ⟨hbnot, hndrest⟩ := List.nodup_cons.mp hnd
+      obtain ⟨hbnot2, hndrest2⟩ := List.nodup_cons.mp hndrest
+      have h1 : r (lastOf (b :: rest)) < r b :=
+        pairChainTo_rank_desc T wps hr b hbmem rest
+          (fun y hy => hmem y (List.mem_cons_of_mem _ hy)) hndrest2 hbnot2 hrest hrest0
+      rw [lastOf_cons_cons]
+      omega
+
+/-- **RANKING → NO-CYCLE** (the two premise forms connect). -/
+theorem pairRank_noCycle (T : List Bool → List Lit) (wps : List (List Bool × Nat))
+    (hrank : pairRank T wps) : pairNoCycle T wps := by
+  obtain ⟨r, hr⟩ := hrank
+  intro a l hcyc
+  obtain ⟨ha, hmem, hnd, hchain, hwrap, hne⟩ := hcyc
+  have hA : r (lastOf (a :: l)) < r a :=
+    pairChain_rank_desc T wps hr a ha l hmem hnd hchain
+  have hmemL : lastOf (a :: l) ∈ a :: l := lastOf_mem a l
+  have hsupL : lastOf (a :: l) ∈ wps.map Prod.fst := by
+    rcases List.mem_cons.mp hmemL with h1 | h2
+    · rw [h1]; exact ha
+    · exact hmem (lastOf (a :: l)) h2
+  have hB : r a < r (lastOf (a :: l)) :=
+    hr (lastOf (a :: l)) a ⟨hsupL, ha, hne, hwrap⟩
+  omega
+
+/-! ### the pairing-obligation structure — THE FLATNESS THEOREM -/
+
+/-- The zero-contribution load: entries that are uncovered or weight-zero
+contribute nothing. -/
+theorem loadW_zero_of_others (t : List Lit) (wps : List (List Bool × Nat))
+    (h : ∀ y ∈ wps, termSat t y.1 = false ∨ y.2 = 0) : loadW t wps = 0 := by
+  unfold loadW
+  refine foldl_zero_of_zero _ wps ?_
+  intro y hy
+  cases ht : termSat t y.1 with
+  | false => simp [ht]
+  | true =>
+    have hy0 : y.2 = 0 := by
+      rcases h y hy with h1 | h2
+      · exact absurd h1 (by simp [ht])
+      · exact h2
+    simp [ht, hy0]
+
+/-- The load isolates a single entry: on a Nodup-points support, when no
+other entry is covered with positive weight, the load is just that entry's
+own contribution. -/
+theorem loadW_single_of_others_zero (t : List Lit) (wps : List (List Bool × Nat))
+    (e : List Bool × Nat) (he : e ∈ wps) (hnd : (wps.map Prod.fst).Nodup)
+    (h : ∀ y ∈ wps, y = e ∨ termSat t y.1 = false ∨ y.2 = 0) :
+    loadW t wps = (if termSat t e.1 then e.2 else 0) := by
+  induction wps with
+  | nil => exact absurd he (by simp)
+  | cons z tl ih =>
+    by_cases hze : z = e
+    · subst hze
+      -- no other entry shares e's point (Nodup), so all of tl contributes 0
+      have hpt : ∀ y ∈ tl, y.1 ≠ e.1 := by
+        intro y hy hc
+        exact (List.nodup_cons.mp hnd).1
+          (by rw [hc]; exact List.mem_map_of_mem (f := Prod.fst) hy)
+      have h0 : loadW t tl = 0 := by
+        refine loadW_zero_of_others t tl ?_
+        intro y hy
+        rcases h y (List.mem_cons_of_mem _ hy) with h1 | h2 | h3
+        · have hyy : y.1 = e.1 := by rw [h1]
+          exact absurd hyy (hpt y hy)
+        · exact Or.inl h2
+        · exact Or.inr h3
+      rw [loadW_cons t e tl, h0]
+      omega
+    · have hz0 : (if termSat t z.1 then z.2 else 0) = 0 := by
+        rcases h z (List.mem_cons_self) with h1 | h2 | h3
+        · exact absurd h1 hze
+        · simp [h2]
+        · cases ht : termSat t z.1 with
+          | false => simp [ht]
+          | true => simp [ht, h3]
+      have hem : e ∈ tl := by
+        rcases List.mem_cons.mp he with h1 | h2
+        · exact absurd h1 hze
+        · exact h2
+      have hndtl : (tl.map Prod.fst).Nodup := (List.nodup_cons.mp hnd).2
+      have h' : ∀ y ∈ tl, y = e ∨ termSat t y.1 = false ∨ y.2 = 0 :=
+        fun y hy => h y (List.mem_cons_of_mem _ hy)
+      rw [loadW_cons t z tl, hz0, Nat.zero_add]
+      exact ih hem hndtl h'
+
+/-- THE OTHER-MASS EXTRACTION: a covered entry whose weight falls short of
+its cube's load forces another covered positive-weight entry. -/
+theorem exists_other_covered_pos (t : List Lit) (wps : List (List Bool × Nat))
+    (e : List Bool × Nat) (he : e ∈ wps) (hnd : (wps.map Prod.fst).Nodup)
+    (hsat : termSat t e.1 = true) (hlt : e.2 < loadW t wps) :
+    ∃ y, y ∈ wps ∧ y ≠ e ∧ termSat t y.1 = true ∧ 0 < y.2 := by
+  by_contra hNo
+  have hdisj : ∀ y ∈ wps, y = e ∨ termSat t y.1 = false ∨ y.2 = 0 := by
+    intro y hy
+    by_cases h1 : y = e
+    · exact Or.inl h1
+    · by_cases h2 : termSat t y.1 = true
+      · by_cases h3 : 0 < y.2
+        · exact absurd ⟨hy, h1, h2, h3⟩ hNo
+        · have hy0 : y.2 = 0 := by omega
+          exact Or.inr (Or.inr hy0)
+      · cases hb : termSat t y.1 with
+        | false => exact Or.inr (Or.inl hb)
+        | true => exact absurd hb h2
+  have h1 := loadW_single_of_others_zero t wps e he hnd hdisj
+  simp only [hsat, if_true] at h1
+  rw [h1] at hlt
+  omega
+
+/-- THE FINITE MINIMUM: a nonempty list's entries admit a rank-minimal one
+(the forest's well-founded measure, constructively). -/
+theorem exists_min_rank {α : Type} (f : α → Nat) :
+    ∀ l : List α, l ≠ [] → ∃ m, m ∈ l ∧ ∀ y ∈ l, f m ≤ f y := by
+  intro l
+  induction l with
+  | nil => intro hne; exact absurd rfl hne
+  | cons a tl ih =>
+    intro _
+    by_cases htl : tl = []
+    · subst htl
+      refine ⟨a, List.mem_cons_self, ?_⟩
+      intro y hy
+      rcases List.mem_cons.mp hy with rfl | h2
+      · exact Nat.le_refl _
+      · exact absurd h2 (by simp)
+    · obtain ⟨m, hm, hmin⟩ := ih htl
+      by_cases hle : f a ≤ f m
+      · refine ⟨a, List.mem_cons_self, ?_⟩
+        intro y hy
+        rcases List.mem_cons.mp hy with rfl | h2
+        · exact Nat.le_refl _
+        · exact Nat.le_trans hle (hmin y h2)
+      · refine ⟨m, List.mem_cons_of_mem _ hm, ?_⟩
+        intro y hy
+        rcases List.mem_cons.mp hy with rfl | h2
+        · omega
+        · exact hmin y h2
+
+/-- A Nodup image separates distinct members (the support's
+no-duplicate-points convention at work). -/
+theorem ne_of_nodup_map {α : Type} {β : Type} [DecidableEq β] (f : α → β) :
+    ∀ l : List α, (l.map f).Nodup → ∀ a ∈ l, ∀ b ∈ l, a ≠ b → f a ≠ f b := by
+  intro l
+  induction l with
+  | nil => intro _ a ha; exact absurd ha (by simp)
+  | cons z tl ih =>
+    intro hnd a ha b hb hab
+    have hndtl : (tl.map f).Nodup := (List.nodup_cons.mp hnd).2
+    have hznot : f z ∉ tl.map f := (List.nodup_cons.mp hnd).1
+    rcases List.mem_cons.mp ha with ha' | hatl <;>
+      rcases List.mem_cons.mp hb with hb' | hbtl
+    · exact absurd (ha'.trans hb'.symm) hab
+    · rw [ha']
+      intro hEq
+      have hzm : f z ∈ tl.map f := by
+        rw [hEq]; exact List.mem_map_of_mem (f := f) hbtl
+      exact absurd hzm hznot
+    · rw [hb']
+      intro hEq
+      have hzm : f z ∈ tl.map f := by
+        rw [← hEq]; exact List.mem_map_of_mem (f := f) hatl
+      exact absurd hzm hznot
+    · exact ih hndtl a hatl b hbtl hab
+
+/-- **THE FLATNESS THEOREM**: the pairing-forest premise forces a flat
+support — every POSITIVE weight equals the cap. The route: a positive
+sub-cap entry is pairing-obligated (its tight cube's load cap = its own
+weight + positive mass riding OTHER entries, and each such partner's weight
+is again positive sub-cap — a cap-weight partner would overload the cube:
+w(e) + w(d) ≤ the tight load = cap), so the positive sub-cap entries are
+closed under the pairing; a finite nonempty set closed under fixed-point-
+free edges carries a cycle, and the RANK-MINIMAL obligated entry's partner
+has strictly smaller rank — contradicting the minimality. -/
+theorem pairRank_flat (T : List Bool → List Lit) (off : List (List Bool))
+    (wps : List (List Bool × Nat)) (cap : Nat)
+    (hchoice : tightChoiceOf T off wps cap)
+    (hnd : (wps.map Prod.fst).Nodup)
+    (hrank : pairRank T wps) :
+    ∀ x ∈ wps, 0 < x.2 → x.2 = cap := by
+  obtain ⟨r, hr⟩ := hrank
+  intro x hx hpos
+  by_contra hne
+  have hxsup : x.1 ∈ wps.map Prod.fst := List.mem_map_of_mem (f := Prod.fst) hx
+  obtain ⟨hadm, hcvx, hl⟩ := hchoice x.1 hxsup
+  have hcvx' : termSat (T x.1) x.1 = true := hcvx
+  have hxle : x.2 ≤ loadW (T x.1) wps := by
+    have h1 := foldl_sum_single (fun y => if termSat (T x.1) y.1 then y.2 else 0) wps x hx
+    rw [hcvx'] at h1
+    exact h1
+  have hxlt : x.2 < cap := by omega
+  -- the obligated set: the positive sub-cap entries
+  set S : List (List Bool × Nat) :=
+    wps.filter (fun e => decide (0 < e.2 ∧ e.2 < cap)) with hSdef
+  have hSmem : ∀ e ∈ S, e ∈ wps ∧ 0 < e.2 ∧ e.2 < cap := by
+    intro e he
+    obtain ⟨hem, hdec⟩ := List.mem_filter.mp he
+    exact ⟨hem, by simpa using hdec⟩
+  have hxS : x ∈ S := List.mem_filter.mpr ⟨hx, by simp [hxlt, hpos]⟩
+  obtain ⟨e0, he0S, he0min⟩ := exists_min_rank (fun e => r e.1) S
+    (fun hnil => by rw [hnil] at hxS; simp at hxS)
+  obtain ⟨he0, he0pos, he0lt⟩ := hSmem e0 he0S
+  have he0sup : e0.1 ∈ wps.map Prod.fst := List.mem_map_of_mem (f := Prod.fst) he0
+  obtain ⟨hadm0, hcv0, hl0⟩ := hchoice e0.1 he0sup
+  have hcv0' : termSat (T e0.1) e0.1 = true := hcv0
+  -- the obligation: another covered positive entry, again positive sub-cap
+  obtain ⟨y, hy, hyne, hysat, hypos⟩ :=
+    exists_other_covered_pos (T e0.1) wps e0 he0 hnd hcv0' (by rw [hl0]; omega)
+  have htwo : (if termSat (T e0.1) e0.1 then e0.2 else 0)
+      + (if termSat (T e0.1) y.1 then y.2 else 0) ≤ loadW (T e0.1) wps := by
+    unfold loadW
+    exact foldl_sum_two (fun z => if termSat (T e0.1) z.1 then z.2 else 0) wps e0 y he0 hy
+      (fun hc => hyne hc.symm)
+  have hy2lt : y.2 < cap := by
+    have h1 : (if termSat (T e0.1) e0.1 then e0.2 else 0) = e0.2 := by simp [hcv0']
+    have h2 : (if termSat (T e0.1) y.1 then y.2 else 0) = y.2 := by simp [hysat]
+    rw [h1, h2] at htwo
+    omega
+  have hyS : y ∈ S := List.mem_filter.mpr ⟨hy, by simp [hy2lt, hypos]⟩
+  have hy1ne : e0.1 ≠ y.1 :=
+    ne_of_nodup_map Prod.fst wps hnd e0 he0 y hy (fun hc => hyne hc.symm)
+  -- the partner has strictly smaller rank, contradicting the minimality
+  have hstep : r y.1 < r e0.1 :=
+    hr e0.1 y.1 ⟨he0sup, List.mem_map_of_mem (f := Prod.fst) hy, hy1ne, hysat⟩
+  have hmin : r e0.1 ≤ r y.1 := he0min y hyS
+  omega
+
+/-- THE FLAT MASS: a flat support's mass is a cap-multiple. -/
+theorem dualMass_flat (wps : List (List Bool × Nat)) (cap : Nat)
+    (h : ∀ x ∈ wps, 0 < x.2 → x.2 = cap) :
+    dualMass wps = cap * (wps.filter (fun x => decide (0 < x.2))).length := by
+  induction wps with
+  | nil => simp [dualMass]
+  | cons z tl ih =>
+    by_cases hz : 0 < z.2
+    · have hzc : z.2 = cap := h z (List.mem_cons_self) hz
+      have hlen : ((z :: tl).filter (fun x => decide (0 < x.2))).length
+          = (tl.filter (fun x => decide (0 < x.2))).length + 1 := by
+        simp [hz]
+      have hd : dualMass (z :: tl) = z.2 + dualMass tl := by
+        unfold dualMass
+        rw [List.foldl_cons, foldl_gen (fun pr => pr.2) tl (0 + z.2)]
+        simp
+      rw [hd, hzc, hlen, ih (fun y hy => h y (List.mem_cons_of_mem _ hy))]
+      omega
+    · have hz0 : z.2 = 0 := by omega
+      have hlen : ((z :: tl).filter (fun x => decide (0 < x.2))).length
+          = (tl.filter (fun x => decide (0 < x.2))).length := by
+        simp [hz]
+      have hd : dualMass (z :: tl) = z.2 + dualMass tl := by
+        unfold dualMass
+        rw [List.foldl_cons, foldl_gen (fun pr => pr.2) tl (0 + z.2)]
+        simp
+      rw [hd, hz0, hlen, ih (fun y hy => h y (List.mem_cons_of_mem _ hy))]
+      omega
+
+/-! ### the theorem under the pairing premise -/
+
+/-- **B2's SOUNDNESS HALF, FOURTH REPAIR** `stall_failure_explained_pairing`
+(proven, no sorry): at the fractional rung (the scaled mass ratio
+2·M = cap·(2s+1)), with complementary slackness carried in FULL (hfullCS)
+AND the pairing-forest premise `hpair` (§9's final form — the full-CS tight
+choice T whose pairing relation d ~ d' := d' ∈ T(d), d' ≠ d admits an
+acyclic graph), plus the support's Nodup (the same convention as §8's
+packaged count↔pair equivalence — duplicate support entries break the
+obligation's mass-gap accounting, and no falsifier instance has
+duplicates), the stall-condition HOLDS.
+
+THE CLOSURE IS HONEST BUT EXPOSING: the route is the FLATNESS THEOREM
+(`pairRank_flat` — the pairing premise forces every positive support weight
+to equal cap) + the FLAT-MASS parity (`dualMass_flat` — M = k·cap) + the
+fractional rung's parity (hfrac: 2·M = cap·(2s+1) forces 2·k = 2·s+1,
+impossible for 1 ≤ cap): the hypothesis set is UNSATISFIABLE at every
+fractional rung, so the theorem holds vacuously there — the pairing-forest
+premise, like the anti-mult premise (§8), cannot be the fractional rungs'
+closing premise. This matches the banked data exactly
+(record/data/pairing_graph_n12s10.json: the directed 3-cycle among the
+three half-weight points at (12,10), exhaustively forced over all full-CS
+partner assignments). THE NAMED REMAINDER for the NEXT premise: the charge
+machinery (`pairLeaf_rise_zero`, `pairRank_charge_bound`) shows the missing
+bind is a DEMOTE-SIDE multiplicity bound — the ranking says nothing about
+how many chosen cubes may cover one demoted point (the star regime), and
+without it the charge arithmetic terminates in the consistent regime
+D = P ∧ K = 0 (§8's weakening-note wall). Consumed: hcap, hfrac, hnd,
+hpair. Carried but unconsumed by this route: hfeas, hp, hwell, hcol,
+htight, hfullCS, s. **No P vs NP claim.** -/
+theorem stall_failure_explained_pairing (off : List (List Bool)) (wps : List (List Bool × Nat))
+    (cap : Nat) (p : List Bool) (s : Nat)
+    (hcap : 1 ≤ cap)
+    (hfeas : ∀ t : List Lit, admissible t off = true → loadW t wps ≤ cap)
+    (hfrac : 2 * dualMass wps = cap * (2 * s + 1))
+    (hp : p ∉ wps.map Prod.fst ∧ p ∉ off)
+    (hwell : ∀ x ∈ wps, x.1 ∉ off)
+    (hcol : ∃ q : List Bool, q ∈ wps.map Prod.fst ∧ ∃ t : List Lit,
+      collide t off q p = true)
+    (htight : ∀ q : List Bool, q ∈ wps.map Prod.fst → ∀ t : List Lit,
+      admissible t off = true → covers t q = true → covers t p = true →
+      loadW t wps = cap)
+    (hfullCS : ∀ q : List Bool, q ∈ wps.map Prod.fst → ∃ t : List Lit,
+      admissible t off = true ∧ covers t q = true ∧ loadW t wps = cap)
+    (hnd : (wps.map Prod.fst).Nodup)
+    (hpair : stallPairForestHyp off wps cap) :
+    stallCond off wps cap p := by
+  exfalso
+  obtain ⟨T, hchoice, hrank⟩ := hpair
+  have hflat := pairRank_flat T off wps cap hchoice hnd hrank
+  have hmass : dualMass wps
+      = cap * (wps.filter (fun x => decide (0 < x.2))).length :=
+    dualMass_flat wps cap hflat
+  -- the flat mass is a cap-multiple; the fractional rung's parity kills it
+  have h6 : 2 * (cap * (wps.filter (fun x => decide (0 < x.2))).length)
+      = cap * (2 * s + 1) := by
+    rw [← hmass]
+    exact hfrac
+  have h7 : cap * (2 * (wps.filter (fun x => decide (0 < x.2))).length)
+      = 2 * (cap * (wps.filter (fun x => decide (0 < x.2))).length) := by ring
+  have h8 : cap * (2 * (wps.filter (fun x => decide (0 < x.2))).length)
+      = cap * (2 * s + 1) := by rw [h7]; exact h6
+  have h9 : 2 * (wps.filter (fun x => decide (0 < x.2))).length = 2 * s + 1 :=
+    Nat.eq_of_mul_eq_mul_left hcap h8
+  omega
+
+/-! ### the charge machinery — banked for the NEXT premise -/
+
+/-- **THE PAIRING LEAF LEMMA** (the charge argument's leaf step): a promoted
+entry whose chosen tight cube covers no demoted entry is UNPAID — its rise
+is bounded by the (vanishing) demoted load on its own chosen cube, strictly
++1 on the p-covering cubes (the per-cube budgets, §6's sub-lemma (b)). This
+is `antiMult_rise_zero` with the §8 collapse weakened to a per-node
+hypothesis: the pairing premise does NOT deliver it (the star regime:
+several promoted points' chosen cubes may all cover one demoted point), so
+the NEXT premise must bind the demote-side charge. -/
+theorem pairLeaf_rise_zero (off : List (List Bool)) (wps : List (List Bool × Nat))
+    (cap : Nat) (p : List Bool) (demote : List (List Bool))
+    (promote : List (List Bool × Nat)) (T : List Bool → List Lit)
+    (hcap : 1 ≤ cap)
+    (hchoice : tightChoiceOf T off wps cap)
+    (hdisj : ∀ x ∈ wps, ¬ (demote.contains x.1 = true ∧ ∃ dp, promote.lookup x.1 = some dp))
+    (hcov : ∀ t : List Lit, admissible t off = true → covers t p = true →
+      loadW t (adjust wps [] demote promote) ≤ cap - 1)
+    (hslack : ∀ t : List Lit, admissible t off = true → covers t p = false →
+      loadW t (adjust wps [] demote promote) ≤ cap)
+    (x : List Bool × Nat) (hx : x ∈ wps)
+    (hLoneQ : ∀ y ∈ wps, termSat (T x.1) y.1 = true → demote.contains y.1 = false) :
+    promotedPartAt promote x = 0 := by
+  by_cases hp0 : promotedPartAt promote x = 0
+  · exact hp0
+  · exfalso
+    have hxsup : x.1 ∈ wps.map Prod.fst := List.mem_map_of_mem (f := Prod.fst) hx
+    obtain ⟨hadm, hcvx, hl⟩ := hchoice x.1 hxsup
+    have hpos : 0 < promotedPartAt promote x := by omega
+    obtain ⟨dp, hdp⟩ : ∃ dp, promote.lookup x.1 = some dp := by
+      unfold promotedPartAt at hpos
+      cases hlk : promote.lookup x.1 with
+      | none => rw [hlk] at hpos; simp at hpos
+      | some dp' => exact ⟨dp', rfl⟩
+    have hdem0 : demotedLoadOn demote (T x.1) wps = 0 := by
+      unfold demotedLoadOn
+      refine foldl_zero_of_zero _ wps ?_
+      intro y hy
+      cases hc : (termSat (T x.1) y.1 && demote.contains y.1) with
+      | false => rfl
+      | true =>
+        have hty : termSat (T x.1) y.1 = true := (Bool.and_eq_true_iff.mp hc).1
+        have hcy : demote.contains y.1 = false := hLoneQ y hy hty
+        rw [hcy] at hc
+        simp at hc
+    have hprog : promotedPartAt promote x ≤ promotedLoadOn promote (T x.1) wps :=
+      promotedLoadOn_ge promote (T x.1) wps x hx hcvx
+    cases hp : termSat (T x.1) p with
+    | true =>
+      have hb := tight_cube_budget_cov (T x.1) wps demote promote cap hcap hdisj hl
+        (hcov (T x.1) hadm hp)
+      omega
+    | false =>
+      have hb := tight_cube_budget_nocov (T x.1) wps demote promote cap hdisj hl
+        (hslack (T x.1) hadm hp)
+      omega
+
+/-- **THE PAIRING CHARGE BOUND** (the per-node budget): every support
+entry's rise, plus the p-unit on its p-covering chosen cube, is bounded by
+the demoted mass riding that cube — the charge tree's per-node inequality,
+the decomposition's step (i) + (iii)'s workhorse (the forest's
+well-founded measure is at work in `pairRank_flat`'s minimality argument). -/
+theorem pairRank_charge_bound (off : List (List Bool)) (wps : List (List Bool × Nat))
+    (cap : Nat) (p : List Bool) (demote : List (List Bool))
+    (promote : List (List Bool × Nat)) (T : List Bool → List Lit)
+    (hcap : 1 ≤ cap)
+    (hchoice : tightChoiceOf T off wps cap)
+    (hdisj : ∀ x ∈ wps, ¬ (demote.contains x.1 = true ∧ ∃ dp, promote.lookup x.1 = some dp))
+    (hcov : ∀ t : List Lit, admissible t off = true → covers t p = true →
+      loadW t (adjust wps [] demote promote) ≤ cap - 1)
+    (hslack : ∀ t : List Lit, admissible t off = true → covers t p = false →
+      loadW t (adjust wps [] demote promote) ≤ cap)
+    (x : List Bool × Nat) (hx : x ∈ wps) :
+    promotedPartAt promote x + (if termSat (T x.1) p then 1 else 0)
+      ≤ demotedLoadOn demote (T x.1) wps := by
+  have hxsup : x.1 ∈ wps.map Prod.fst := List.mem_map_of_mem (f := Prod.fst) hx
+  obtain ⟨hadm, hcvx, hl⟩ := hchoice x.1 hxsup
+  have hprog : promotedPartAt promote x ≤ promotedLoadOn promote (T x.1) wps :=
+    promotedLoadOn_ge promote (T x.1) wps x hx hcvx
+  cases hp : termSat (T x.1) p with
+  | true =>
+    have hb := tight_cube_budget_cov (T x.1) wps demote promote cap hcap hdisj hl
+      (hcov (T x.1) hadm hp)
+    have hunit : (if termSat (T x.1) p then 1 else 0) = 1 := by simp [hp]
+    omega
+  | false =>
+    have hb := tight_cube_budget_nocov (T x.1) wps demote promote cap hdisj hl
+      (hslack (T x.1) hadm hp)
+    have hunit : (if termSat (T x.1) p then 1 else 0) = 0 := by simp [hp]
+    omega
+
 end Dual

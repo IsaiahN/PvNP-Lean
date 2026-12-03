@@ -16495,3 +16495,21 @@ pipeline's first instance). N12N10 in flight (no file deltas yet -
 the harness extension + the two instances). K5 (the fractional
 pairing premise) in flight. The falsifier watch + D16 armed.
 - No P vs NP claim. Circle unchanged.
+
+RUN 455 - TWO MORE PREPS CLAIMED (the last gated lane opened + the public
+artifact refreshed): (1) Subagent S2SWEEP spawned
+(ses_dc1b582bbffemeEUaHXZ97zLeh): s2_sweep.py - THE BR3-D CENSUS
+INSTRUMENT (the depth-3 antichecker greedy at n=6, exact enumeration
+of the s-size support-w rich circuits; the LP/MILP over the
+enumerated class; the gate-structure placement data per cover - the
+S2 analogue of D1/D2's tail-pinning checks; the rows BR3-d is
+census-gated on - THE GATE OPENS THIS SESSION); (2) Subagent DOCS2
+spawned (ses_dc1b58298ffe5SK7xb06biedrv): the hub refresh (26 runs
+stale since 0d710cb: BR3-c-alpha, WeakDual, ReceiptTau14 - the
+notable card, ReceiptA3, the instruments, the data banks - additive
+only, the conventions mirrored, then the push). THE PARALLEL
+LEDGER: K5 + N12N10 + S2SWEEP + DOCS2 + the sweep - FIVE tracks.
+EVERYTHING ELSE GATED WITH THE GATES ARMED: the selection attack on
+the sweep's rows; the n=16 pipeline instances on the rows;
+BR3-d on S2SWEEP's rows; step 5 on step 4.
+- No P vs NP claim. Circle unchanged.

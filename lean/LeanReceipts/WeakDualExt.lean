@@ -77,6 +77,40 @@ theorem covers_inter3 : ∀ (t : List Lit) {p q r o : List Bool},
       · simp [hl3]
         exact ih ht1 ht2 ht3 h'
 
+/-! ## §E1b — betweenness symmetry (the instances' witness-reuse lemmas) -/
+
+/-- Pairwise betweenness is symmetric in its first two arguments. -/
+theorem Btwn_comm {p q o : List Bool} (h : Btwn p q o) : Btwn q p o := by
+  induction h with
+  | nil => exact Btwn.nil
+  | cons h' _ ih =>
+    refine Btwn.cons ?_ ih
+    rcases h' with rfl | rfl
+    · exact Or.inr rfl
+    · exact Or.inl rfl
+
+/-- 3-way betweenness is symmetric in its first two arguments. -/
+theorem Btwn3_comm12 {p q r o : List Bool} (h : Btwn3 p q r o) : Btwn3 q p r o := by
+  induction h with
+  | nil => exact Btwn3.nil
+  | cons h' _ ih =>
+    refine Btwn3.cons ?_ ih
+    rcases h' with rfl | rfl | rfl
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inr rfl)
+
+/-- 3-way betweenness is symmetric in its last two core arguments. -/
+theorem Btwn3_comm23 {p q r o : List Bool} (h : Btwn3 p q r o) : Btwn3 p r q o := by
+  induction h with
+  | nil => exact Btwn3.nil
+  | cons h' _ ih =>
+    refine Btwn3.cons ?_ ih
+    rcases h' with rfl | rfl | rfl
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inr rfl)
+    · exact Or.inr (Or.inl rfl)
+
 /-! ## §E2 — generic distinct-point extraction from Nodup lists -/
 
 /-- Two distinct members of a Nodup list of length ≥ 2. -/
