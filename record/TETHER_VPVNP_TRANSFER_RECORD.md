@@ -14847,3 +14847,23 @@ B5's closure. THE BODY'S LEDGER: the statements banked B0-B5 + O1';
 the proven bank intact; the closures' queue = the body's completion.
 THE LANES: the n=16 SUSPENDED (the victory lap); the census done.
 - No P vs NP claim. Circle unchanged.
+
+RUN 386 - THE HEARTBEAT UPDATED (the post-gateway ledger, the user's ask):
+the old beat deleted (aut_23bcc7004001TN7BZJ7BRe7Pd7); the new beat
+created: aut_23be6d32d00102NCadrLvnU5B1, 20-min cadence, first fire
+06:55:12-06:00. THE NEW PROMPT'S SHAPE (matching the post-gateway state):
+- THE STATE HEADER: the gateway COMPLETE (the cache-fetch landed, the
+  import verified, the project build landed); MATHLIB'S TACTICS AVAILABLE
+  in every session; the n=16 SUSPENDED (the victory lap); the
+  statements complete.
+- THE ONE PRIORITY: THE CLOSURES (the named remainders' proofs, easiest
+  first) - the queue in order: B3's two (the warm-up) -> B1b's
+  tactic-bookkeeping cluster (the lia + the simp-set) -> the bridges'
+  inductions -> B4's wiring -> B2's Lean block (the deepest) -> B5's
+  closure -> THE GENERAL CASE LANDS.
+- THE CLOSURE DISCIPLINE: the session loop (the author-compile-iterate);
+  the stall rule (>2 passes => name the remainder precisely, move on;
+  the gateway's tactics close the stalled ones later).
+- AFTER THE LANDING: the victory lap; then the frontier.
+- THE STANDING RULES compressed; the TERMINATION unchanged.
+- No P vs NP claim. Circle unchanged.
