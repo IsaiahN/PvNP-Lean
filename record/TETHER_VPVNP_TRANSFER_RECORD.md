@@ -15222,3 +15222,35 @@ corrected invariant's actual shape); 5 (the general receipt) after 4.
 THE DETACHED SWEEP: running (the parent spawned, the children in
 bootstrap at the launch check).
 - No P vs NP claim. Circle unchanged.
+
+RUN 405 - SUBAGENT H LANDED (THE TRACKINVC STEP'S PAPER-FORM BANKED) +
+SUBAGENT I SPAWNED (THE BRIDGE'S PAPER-FORM, STEP 4):
+H's deliverable VERIFIED: record/data/trackinvc_step_paper_form.md
+(191 lines, zero em-dashes, the toy-only header). THE ARGUMENT'S SHAPE
+(the paper's core): the step splits cleanly - the separation half is
+DONE (kernel-checked, one_step's c1 costs only p not-in cert) and the
+dual-mass half is a red herring (hext_of_mem fires for any distinct SAT
+point); THE WHOLE DIFFICULTY IS ONE CONDITION: writing the (s+1)-DNF as
+t :: rest, the pair (rest, t) defeats cert iff the new term t
+label-covers rest's errs-set E(rest) on cert (condition F), and the
+entering point p must misclassify EVERY such (F)-pair - ExtConcls
+carries no clause that sees E(rest) (the precise reason one_step cannot
+route the resistance half). THE HONEST WRINKLE: the A-set grows by MORE
+than one point per rung - the one-point one_step shape must either
+iterate under a strengthened intermediate invariant or re-cut as a
+batch lemma. THE STRONGEST ROUTE: ROUTE B (the tower + OFF-ball) - the
+decisive datum: nu* is INTEGRAL from s=15 (16..20); Route A's
+strictly-between premise survives ONLY at the single s=14 fractional
+stall, exactly not at the sweep's rungs. Central conjecture (a FILTER,
+not a theorem): the entering point is an OFF point from the ball
+adjacent to the tower's new tip. THE FALSIFIERS KEYED (F1-F6): the
+COLLAPSE row kills the step; the nu* plateau/regress; the OFF-ball's
+0.77-0.80 band degeneracy; the ON's +2-jump twice; the s_ref drift; the
+support-count stall. COST: 4-6 sessions (the resistance-transfer lemma
+is the deep half). IF THE STEP FAILS: the corrected invariant's precise
+rung-limit, a banked negative (the same honesty class as the TrackInv
+refutation). SUBAGENT I SPAWNED (ses_dc31ad003ffeHa8cQKQbrdo1e4): the
+bridge's paper-form (the substrate ladder, the lift mechanism, THE
+BARRIERS POLICING - relativization/natural proofs/algebrization keyed
+to the specific mechanisms, the incremental receipt ladder).
+- No P vs NP claim. Circle unchanged.
