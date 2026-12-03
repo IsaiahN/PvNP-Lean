@@ -660,6 +660,24 @@ theorem stall_failure_explained_fullCS (off : List (List Bool)) (wps : List (Lis
     hsup hprom hdem hpunit
   omega
 
+/-- The termSat length discipline: satisfaction forces the cube-lit list
+and the point to have equal lengths. -/
+theorem termSat_len_eq (t : List Lit) (b : List Bool) (h : termSat t b = true) :
+    t.length = b.length := by
+  induction t generalizing b with
+  | nil =>
+    cases b with
+    | nil => rfl
+    | cons _ _ => exact absurd h (Bool.not_eq_true _).mpr rfl
+  | cons l tl ih =>
+    cases b with
+    | nil => exact absurd h (Bool.not_eq_true _).mpr rfl
+    | cons b' bs =>
+      simp only [termSat, Bool.and_eq_true] at h
+      obtain ⟨h1, h2⟩ := h
+      simp only [List.length_cons]
+      exact congrArg Nat.succ (ih h2)
+
 /-- **THE FULL-CS HYPOTHESIS EXCLUDES THE FALSIFIER** (consistency check):
 the §5 instance (`ceOff`/`ceWps`/`ceP`) does NOT satisfy `hfullCS` — the
 escape points Z1 = 0011, Z2 = 0101, Z3 = 0110 own no tight admissible
@@ -676,16 +694,16 @@ theorem ceNoFullCS : ¬ (∀ q : List Bool, q ∈ ceWps.map Prod.fst → ∃ t :
   have hcov' : termSat t ceZ1 = true := hcov
   have hnoO := termSat_off_false t hadm
   cases t with
-  | nil => simp [termSat] at hcov'
+  | nil => exact absurd hcov' (fun hh => by have := termSat_len_eq _ _ hh; simp at this)
   | cons l1 t1 =>
     cases t1 with
-    | nil => simp [termSat] at hcov'
+    | nil => exact absurd hcov' (fun hh => by have := termSat_len_eq _ _ hh; simp at this)
     | cons l2 t2 =>
       cases t2 with
-      | nil => simp [termSat] at hcov'
+      | nil => exact absurd hcov' (fun hh => by have := termSat_len_eq _ _ hh; simp at this)
       | cons l3 t3 =>
         cases t3 with
-        | nil => simp [termSat] at hcov'
+        | nil => exact absurd hcov' (fun hh => by have := termSat_len_eq _ _ hh; simp at this)
         | cons l4 t4 =>
           cases t4 with
           | nil =>
@@ -716,8 +734,11 @@ theorem ceNoFullCS : ¬ (∀ q : List Bool, q ∈ ceWps.map Prod.fst → ∃ t :
                 have hZ3 : termSat t ceZ3 = false := by
                   simp only [termSat]; simp [litSat]
                 rw [loadW_ce t, hE, hZ2, hZ3] at hload
-                simp at hload
-          | cons _ _ => simp [termSat] at hcov'
+                simp [hcov'] at hload
+          | cons _ _ =>
+            exact absurd hcov' (fun hh => by
+              have := termSat_len_eq _ _ hh
+              simp at this)
 
 end Dual
 

@@ -15564,3 +15564,14 @@ class genuinely widens - depth-3, the switching lemma as the
 calibration instrument, the falsifiers re-keyed; the paper-form before
 the Lean work, per the granularity law).
 - No P vs NP claim. Circle unchanged.
+
+RUN 420 - THE MONITORING BEAT + THE GC PATCH'S CONFIRMATION: the children
+grew 1215 -> 1317 MB over the beat (CPUmin 14.7 -> 16.8) - the growth
+rate collapsed from ~740 MB/beat (the pre-patch churn) to ~100
+MB/beat (the A-set's genuine accumulation) - THE GC PATCH IS WORKING,
+the churn hypothesis confirmed; the total ~4.35 GB (comfortable), the
+plateau on track (the growth should flatten as the A-sets saturate
+toward the salvage's ~150-point cap). No verdict rows yet. Subagents
+K (B2's full-CS) + the BR3 pricing (the AC0/S2 rung's paper-form) in
+flight. The BR2 bank verified (Bridge.lean exit 0).
+- No P vs NP claim. Circle unchanged.
