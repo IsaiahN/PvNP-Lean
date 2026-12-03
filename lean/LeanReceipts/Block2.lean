@@ -40,9 +40,18 @@ THE TWO HALVES (the paper-form's §1/§4):
 - **THE REPAIRED RESTATEMENT (§6):** `stall_failure_explained_fullCS` adds
   the missing premise the refutation named — full complementary slackness
   (every support point carries a tight admissible cube, `hfullCS`) — and
-  is PROVEN modulo ONE named remainder (the Farkas-style dual
-  certificate's existence, `stall_dual_certificate_exists`); the proven
-  check `ceNoFullCS` confirms the hypothesis excludes §5's falsifier.
+  is stated with the Farkas-style dual certificate's existence
+  (`stall_dual_certificate_exists`) as its named remainder. **REFUTED
+  REMAINDER (§6½, this pass): the certificate's existence is FALSE as
+  stated — the kernel-checked falsifier
+  `stall_dual_certificate_exists_refuted` exhibits an instance satisfying
+  EVERY hypothesis (full CS included, at the fractional rung s = 2) with
+  NO certificate: the tight-cube-overlap multiplicity is REALIZABLE (a
+  demoted point inside the tight cubes of two promoted points whose
+  mutual cubes are OFF-blocked). The §6 proof route through the
+  certificate is dead; `ceNoFullCS` still confirms the hypothesis
+  excludes §5's falsifier, and the §6½ instance does NOT refute
+  `stall_failure_explained_fullCS` itself (it still stalls).**
 - **(the completeness half)** `no_stall_outside`: outside the condition,
   the unit-extension SUCCEEDS — the witness is the adjustment rule's
   construction itself, verified by the B1b arithmetic [PROVEN].
@@ -819,12 +828,15 @@ decomposed into (each PROVEN unless marked):
   (c): a promoted (demoted) entry's rise (drop) lands on every cube
   covering it — in particular on its own tight cube;
 - the Farkas-style dual certificate `stall_dual_certificate_exists` —
-  **THE NAMED REMAINDER (one honest sorry)**: a weighted family of tight
+  **THE NAMED REMAINDER, NOW REFUTED (§6½)**: a weighted family of tight
   admissible cubes covering every promoted point ≥ 1 and every demoted
-  point ≤ 1, with ≥ 1 unit on a p-covering cube; its existence is blocked
-  exactly by the tight-cube-overlap multiplicity (a demoted point inside
-  the tight cubes of two promoted points) — every counterexample
-  construction against it died on `hfeas`/`htight` walls;
+  point ≤ 1, with ≥ 1 unit on a p-covering cube. The kernel-checked
+  falsifier `stall_dual_certificate_exists_refuted` realizes the
+  tight-cube-overlap multiplicity under full CS (the §5 falsifier with
+  the third escape re-pointed to 0111: it gains tight cubes, satisfying
+  `hfullCS`, while the demoted 0111 sits in the tight cubes of BOTH
+  promoted escapes and no cube covers both escapes) — the certificate
+  does NOT exist there; the sorry stands, unprovable as stated;
 - the consumption `certificate_mass_net` (proven): certificate + the
   witness's clauses force `P + 1 ≤ D`, contradicting the mass-net clause;
 - the consistency check `ceNoFullCS` (proven): the §5 falsifier does NOT
@@ -1426,7 +1438,22 @@ points — the tight-cube-overlap multiplicity. Every counterexample
 construction attempted for the falsifier's shape died on `hfeas`/`htight`
 walls (the coarse cube covering a promoted cluster overloads), so the
 certificate is conjectured derivable from the stated hypotheses; proving
-it is the LP-duality extraction's remaining content. **No P vs NP claim.** -/
+it is the LP-duality extraction's remaining content. **REFUTED AS STATED
+(§6½, this pass):** the kernel-checked falsifier
+`stall_dual_certificate_exists_refuted` exhibits an instance satisfying
+EVERY hypothesis above — `hfeas`, `hp`, `hwell`, `hcol`, `htight`,
+`hfullCS`, `hdisj`, `hcov`, `hslack` — whose certificate does NOT exist
+(`fdNoCert`): the demoted point 0111 lies inside the tight cubes of BOTH
+promoted points 0011/0101 (each's tight cubes are exactly the 0111-pairing
+cubes `0*11`/`**11` resp. `01*1`/`*1*1`), and no cube covers both promoted
+points (every such cube contains the OFF point 0001), so any family
+covering both promoted points covers 0111 with weight ≥ 2 > 1. The
+natural candidate's failure mode is thus REALIZABLE under full CS; the
+certificate's existence needs a strictly stronger premise. The instance
+even sits at the fractional rung (2·M = 10 = cap·(2s+1), s = 2) — the
+parity does not rescue it. The statement is left untouched (no weakening,
+no added hypotheses); §6½'s falsifier is the block's deliverable.
+**No P vs NP claim.** -/
 theorem stall_dual_certificate_exists
     (off : List (List Bool)) (wps : List (List Bool × Nat)) (cap : Nat) (p : List Bool)
     (demote : List (List Bool)) (promote : List (List Bool × Nat))
@@ -1453,8 +1480,477 @@ theorem stall_dual_certificate_exists
       (1 ≤ wPunit lam p) := by
   -- THE NAMED REMAINDER: the certificate's existence — the tight-cube
   -- covering with the demotion-side ≤ 1 bound. Precisely characterized
-  -- above; see the docstring for the multiplicity obstruction.
+  -- above; see the docstring for the multiplicity obstruction. REFUTED
+  -- AS STATED: §6½ below kernel-checks an instance satisfying EVERY
+  -- hypothesis whose certificate does NOT exist.
   sorry
+
+/-! ### §6½ — THE MACHINE-CHECKED FALSIFIER of the certificate's existence
+
+**REFUTED AS STATED (this pass):** the Farkas-style dual certificate
+`stall_dual_certificate_exists` does NOT follow from the stated hypotheses —
+full complementary slackness included. The instance below is the §5
+falsifier with the third escape's last bit flipped (`ceZ3 = 0110 ↦
+fdZ3 = 0111`), which RESTORES full CS — every support point gains a tight
+admissible cube — while REALIZING the tight-cube-overlap multiplicity the
+docstring named as the blocker:
+
+- the demoted point `fdZ3 = 0111` (weight 1) lies inside the tight cubes of
+  BOTH promoted points: ceZ1 = 0011's load-2 admissible cubes are exactly
+  the 0111-pairing ones (`fd_cube_Z1`) and ceZ2 = 0101's likewise
+  (`fd_cube_Z2`);
+- ceZ1 and ceZ2 can never share a cube: every cube covering both contains
+  the OFF point 0001 (the positionwise-between kill, `inter12`);
+- so any certificate family covering both promoted points covers 0111 with
+  total family weight ≥ 2 > 1 — the demotion-side bound fails (`fdNoCert`).
+  No certificate exists.
+
+Every hypothesis is kernel-checked below: feasibility (`fdFeasible`),
+freshness + well-formedness, the collision via 1000 through the unique live
+p-cube `*000` (`fdCol`), tightness (`fdTight`), FULL complementary
+slackness (`fdFullCS`), the class disjointness (`fdDisj`), and BOTH witness
+clauses — headroom (`fdCov`) and slack (`fdSlack`). The instance even sits
+AT the fractional rung: 2·M = 10 = cap·(2s+1) with cap = 2, s = 2 (M = 5) —
+the parity does NOT rescue the certificate. And `stallCond` still HOLDS in
+the instance (every mass-netting adjustment violates the headroom or the
+slack clause: demoting only 1000 leaves `0*11` at adjusted load 2 + 1 = 3 >
+cap; demoting only 0111 leaves the live p-cube `*000` at 2 > cap − 1;
+demoting 1000 alone nets the mass 2 ≰ 2 while `0*11` sits at 3), so the §6
+restatement `stall_failure_explained_fullCS` is NOT refuted by this
+instance — but its proof route THROUGH the certificate is dead: the
+certificate's existence needs a premise strictly stronger than full CS
+(the tight-cube family's demoted-side disjointness — which is the
+certificate itself). **No P vs NP claim.** -/
+
+/-- The falsifier's third escape: 0111 (ceZ3 = 0110 with the last bit
+flipped), carrying weight 1 and DEMOTED. -/
+def fdZ3 : List Bool := [false, true, true, true]
+
+/-- The falsifier's support: 1000 at weight 2 (= cap), 0011/0101/0111 at
+weight 1 — the §5 falsifier's support with the third escape re-pointed. -/
+def fdWps : List (List Bool × Nat) := [(ceE, 2), (ceZ1, 1), (ceZ2, 1), (fdZ3, 1)]
+
+/-- The falsifier's demote class: 1000 and 0111. -/
+def fdDemote : List (List Bool) := [ceE, fdZ3]
+
+/-- The falsifier's promote class: 0011 and 0101, each by 1. -/
+def fdPromote : List (List Bool × Nat) := [(ceZ1, 1), (ceZ2, 1)]
+
+/-- The betweenness for the E–0111 pair through the OFF point 0001 (the
+feasibility kill for every cube covering both). -/
+theorem interEfd3 : LitBetween ceE fdZ3 ceO1 :=
+  LitBetween.cons (Or.inr rfl)
+    (LitBetween.cons (Or.inl rfl)
+      (LitBetween.cons (Or.inl rfl)
+        (LitBetween.cons (Or.inr rfl) LitBetween.nil)))
+
+/-- The betweenness for the 0111–p pair through the OFF point 0001 (the
+kill for every cube covering both — 0111 has NO admissible p-cube). -/
+theorem interfd3P : LitBetween fdZ3 ceP ceO1 :=
+  LitBetween.cons (Or.inl rfl)
+    (LitBetween.cons (Or.inr rfl)
+      (LitBetween.cons (Or.inr rfl)
+        (LitBetween.cons (Or.inl rfl) LitBetween.nil)))
+
+/-- The Bool-ite rewrite helpers (the falsifier's load arithmetic). -/
+theorem ite_true' {b : Bool} (h : b = true) {α : Type} (x y : α) :
+    (if b then x else y) = x := by
+  rw [h]; rfl
+
+theorem ite_false' {b : Bool} (h : b = false) {α : Type} (x y : α) :
+    (if b then x else y) = y := by
+  rw [h]; rfl
+
+/-- The falsifier's load, as the four coverage-terms. -/
+theorem loadW_fd (t : List Lit) :
+    loadW t fdWps = (if termSat t ceE then 2 else 0)
+      + (if termSat t ceZ1 then 1 else 0)
+      + (if termSat t ceZ2 then 1 else 0)
+      + (if termSat t fdZ3 then 1 else 0) := by
+  unfold loadW fdWps
+  simp [List.foldl_cons, List.foldl_nil]
+
+/-- The falsifier's adjusted assignment's map-part: 1000 and 0111 demoted
+to 0, 0011/0101 promoted to 2. -/
+theorem map_fdAdj : fdWps.map (adjustOne fdDemote fdPromote)
+    = [(ceE, 0), (ceZ1, 2), (ceZ2, 2), (fdZ3, 0)] := by
+  decide
+
+/-- The falsifier's adjusted load: the demotions zero out 1000/0111, the
+promotions lift 0011/0101 to 2. -/
+theorem loadW_fdAdj (t : List Lit) :
+    loadW t (adjust fdWps [] fdDemote fdPromote)
+      = (if termSat t ceE then 0 else 0)
+        + (if termSat t ceZ1 then 2 else 0)
+        + (if termSat t ceZ2 then 2 else 0)
+        + (if termSat t fdZ3 then 0 else 0) := by
+  unfold adjust
+  rw [loadW_append, map_fdAdj]
+  have hnil : loadW t ([] : List (List Bool × Nat)) = 0 := rfl
+  rw [hnil, Nat.add_zero]
+  unfold loadW
+  simp [List.foldl_cons, List.foldl_nil]
+
+/-- The falsifier's 0111 zero-branch (the adjusted load's 0111-term is 0
+either way). -/
+theorem fdZero3 (t : List Lit) : (if termSat t fdZ3 then 0 else 0) = 0 := by
+  split <;> rfl
+
+/-- hfeas for the falsifier. -/
+theorem fdFeasible : ∀ t : List Lit, admissible t ceOff = true → loadW t fdWps ≤ 2 := by
+  intro t ht
+  have hmem := termSat_off_false t ht
+  rw [loadW_fd t]
+  by_cases hE : termSat t ceE = true
+  · have r1 : termSat t ceZ1 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE ceZ1 ceO1 ceO1_mem interE1 hE hc hmem
+    have r2 : termSat t ceZ2 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE ceZ2 ceO3 ceO3_mem interE2 hE hc hmem
+    have r3 : termSat t fdZ3 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE fdZ3 ceO1 ceO1_mem interEfd3 hE hc hmem
+    rw [ite_true' hE, ite_false' r1, ite_false' r2, ite_false' r3]
+  · have rE : termSat t ceE = false := false_of_ne_true hE
+    by_cases h1 : termSat t ceZ1 = true
+    · by_cases h2 : termSat t ceZ2 = true
+      · exact (offHit_false t ceZ1 ceZ2 ceO1 ceO1_mem inter12 h1 h2 hmem).elim
+      · by_cases h3 : termSat t fdZ3 = true
+        · rw [ite_false' rE, ite_true' h1, ite_false' (false_of_ne_true h2), ite_true' h3]
+        · rw [ite_false' rE, ite_true' h1, ite_false' (false_of_ne_true h2),
+            ite_false' (false_of_ne_true h3)]
+          omega
+    · have r1 : termSat t ceZ1 = false := false_of_ne_true h1
+      by_cases h2 : termSat t ceZ2 = true
+      · by_cases h3 : termSat t fdZ3 = true
+        · rw [ite_false' rE, ite_false' r1, ite_true' h2, ite_true' h3]
+        · rw [ite_false' rE, ite_false' r1, ite_true' h2, ite_false' (false_of_ne_true h3)]
+          omega
+      · have r2 : termSat t ceZ2 = false := false_of_ne_true h2
+        by_cases h3 : termSat t fdZ3 = true
+        · rw [ite_false' rE, ite_false' r1, ite_false' r2, ite_true' h3]
+          omega
+        · rw [ite_false' rE, ite_false' r1, ite_false' r2, ite_false' (false_of_ne_true h3)]
+          omega
+
+/-- htight for the falsifier: the only admissible p-cubes are the exact
+p-cube `{0,0,0,0}` (load 0, covering no support point) and the live `*000`
+(load 2 = cap via 1000 alone; every other support point's p-cubes all
+contain the OFF point 0001). -/
+theorem fdTight : ∀ q : List Bool, q ∈ fdWps.map Prod.fst → ∀ t : List Lit,
+    admissible t ceOff = true → covers t q = true → covers t ceP = true →
+    loadW t fdWps = 2 := by
+  intro q hq t ht hq1 hq2
+  simp only [covers] at hq1 hq2
+  have hmem := termSat_off_false t ht
+  simp [fdWps] at hq
+  rcases hq with rfl | rfl | rfl | rfl
+  · have r1 : termSat t ceZ1 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE ceZ1 ceO1 ceO1_mem interE1 hq1 hc hmem
+    have r2 : termSat t ceZ2 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE ceZ2 ceO3 ceO3_mem interE2 hq1 hc hmem
+    have r3 : termSat t fdZ3 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE fdZ3 ceO1 ceO1_mem interEfd3 hq1 hc hmem
+    rw [loadW_fd t, ite_true' hq1, ite_false' r1, ite_false' r2, ite_false' r3]
+  · exact (offHit_false t ceZ1 ceP ceO1 ceO1_mem interZ1P hq1 hq2 hmem).elim
+  · exact (offHit_false t ceZ2 ceP ceO1 ceO1_mem interZ2P hq1 hq2 hmem).elim
+  · exact (offHit_false t fdZ3 ceP ceO1 ceO1_mem interfd3P hq1 hq2 hmem).elim
+
+/-- hfullCS for the falsifier — THE DIFFERENCE from §5: every support point
+now owns a tight admissible cube. 1000 owns `*000` (load 2); 0011 and 0111
+own `0*11` (covering both, load 2); 0101 owns `01*1` (covering 0101/0111,
+load 2). -/
+theorem fdFullCS : ∀ q : List Bool, q ∈ fdWps.map Prod.fst → ∃ t : List Lit,
+    admissible t ceOff = true ∧ covers t q = true ∧ loadW t fdWps = 2 := by
+  intro q hq
+  simp [fdWps] at hq
+  rcases hq with rfl | rfl | rfl | rfl
+  · exact ⟨[Lit.any, Lit.zero, Lit.zero, Lit.zero], by decide, by decide, by decide⟩
+  · exact ⟨[Lit.zero, Lit.any, Lit.one, Lit.one], by decide, by decide, by decide⟩
+  · exact ⟨[Lit.zero, Lit.one, Lit.any, Lit.one], by decide, by decide, by decide⟩
+  · exact ⟨[Lit.zero, Lit.any, Lit.one, Lit.one], by decide, by decide, by decide⟩
+
+/-- hcol for the falsifier: the collision via 1000 through the live p-cube
+`*000`. -/
+theorem fdCol : ∃ q : List Bool, q ∈ fdWps.map Prod.fst ∧ ∃ t : List Lit,
+    collide t ceOff q ceP = true :=
+  ⟨ceE, by simp [fdWps], [Lit.any, Lit.zero, Lit.zero, Lit.zero], by decide⟩
+
+/-- Well-formedness for the falsifier (the support never coincides with
+the OFF set). -/
+theorem fdWellFormed : ∀ x ∈ fdWps, x.1 ∉ ceOff := by
+  intro x hx
+  simp [fdWps] at hx
+  rcases hx with rfl | rfl | rfl | rfl
+  · exact notE_off
+  · exact notZ1_off
+  · exact notZ2_off
+  · decide
+
+/-- The class disjointness for the falsifier. -/
+theorem fdDisj : ∀ x ∈ fdWps,
+    ¬ (fdDemote.contains x.1 = true ∧ ∃ dp, fdPromote.lookup x.1 = some dp) := by
+  intro x hx
+  simp [fdWps] at hx
+  rcases hx with rfl | rfl | rfl | rfl
+  · rintro ⟨_, hdp⟩
+    rw [show fdPromote.lookup ceE = none from by decide] at hdp
+    simp at hdp
+  · rintro ⟨hc, _⟩
+    rw [show fdDemote.contains ceZ1 = false from by decide] at hc
+    exact absurd hc (by simp)
+  · rintro ⟨hc, _⟩
+    rw [show fdDemote.contains ceZ2 = false from by decide] at hc
+    exact absurd hc (by simp)
+  · rintro ⟨_, hdp⟩
+    rw [show fdPromote.lookup fdZ3 = none from by decide] at hdp
+    simp at hdp
+
+/-- The headroom clause for the falsifier: a p-covering admissible cube
+covers none of 0011/0101/0111 (each pairs with p through the OFF point
+0001) and 1000 is demoted to 0 — the adjusted load is 0 ≤ cap − 1. -/
+theorem fdCov : ∀ t : List Lit, admissible t ceOff = true → covers t ceP = true →
+    loadW t (adjust fdWps [] fdDemote fdPromote) ≤ 2 - 1 := by
+  intro t ht hcp
+  simp only [covers] at hcp
+  have hmem := termSat_off_false t ht
+  rw [loadW_fdAdj t, ifZero t, fdZero3 t]
+  have r1 : termSat t ceZ1 = false :=
+    false_of_ne_true fun hc => offHit_false t ceZ1 ceP ceO1 ceO1_mem interZ1P hc hcp hmem
+  have r2 : termSat t ceZ2 = false :=
+    false_of_ne_true fun hc => offHit_false t ceZ2 ceP ceO1 ceO1_mem interZ2P hc hcp hmem
+  rw [ite_false' r1, ite_false' r2]
+  omega
+
+/-- The slack clause for the falsifier: a non-p-covering admissible cube
+carries at most one of 0011/0101 (they exclude each other through the OFF
+point 0001), each at adjusted weight 2 ≤ cap; 1000/0111 are demoted to 0. -/
+theorem fdSlack : ∀ t : List Lit, admissible t ceOff = true → covers t ceP = false →
+    loadW t (adjust fdWps [] fdDemote fdPromote) ≤ 2 := by
+  intro t ht _hnc
+  have hmem := termSat_off_false t ht
+  rw [loadW_fdAdj t, ifZero t, fdZero3 t]
+  by_cases h1 : termSat t ceZ1 = true
+  · by_cases h2 : termSat t ceZ2 = true
+    · exact (offHit_false t ceZ1 ceZ2 ceO1 ceO1_mem inter12 h1 h2 hmem).elim
+    · rw [ite_true' h1, ite_false' (false_of_ne_true h2)]
+  · have r1 : termSat t ceZ1 = false := false_of_ne_true h1
+    by_cases h2 : termSat t ceZ2 = true
+    · rw [ite_false' r1, ite_true' h2]
+    · rw [ite_false' r1, ite_false' (false_of_ne_true h2)]
+      omega
+
+/-! #### THE MULTIPLICITY CORE — the certificate's blocker, realized
+
+An admissible cube of load 2 (= cap) covering 0011 cannot cover 1000 (the
+load would be 3) and cannot cover 0101 (the OFF point 0001 sits between
+them), so its only remaining weight-1 partner is the DEMOTED 0111 —
+symmetrically for 0101. Both promoted points' every tight cube therefore
+covers the same demoted point. -/
+
+theorem fd_cube_Z1 (t : List Lit) (hadm : admissible t ceOff = true)
+    (hL : loadW t fdWps = 2) (hsat : termSat t ceZ1 = true) :
+    termSat t ceE = false ∧ termSat t ceZ2 = false ∧ termSat t fdZ3 = true := by
+  have hmem := termSat_off_false t hadm
+  have hZ2 : termSat t ceZ2 = false := by
+    cases h2 : termSat t ceZ2 with
+    | false => rfl
+    | true => exact (offHit_false t ceZ1 ceZ2 ceO1 ceO1_mem inter12 hsat h2 hmem).elim
+  have hE : termSat t ceE = false := by
+    cases hE' : termSat t ceE with
+    | false => rfl
+    | true =>
+      rw [loadW_fd t, ite_true' hE', ite_true' hsat, ite_false' hZ2] at hL
+      cases hC : termSat t fdZ3 with
+      | true => rw [ite_true' hC] at hL; exact absurd hL (by omega)
+      | false => rw [ite_false' hC] at hL; exact absurd hL (by omega)
+  have h3 : termSat t fdZ3 = true := by
+    cases h3' : termSat t fdZ3 with
+    | true => rfl
+    | false =>
+      rw [loadW_fd t, ite_false' hE, ite_true' hsat, ite_false' hZ2, ite_false' h3'] at hL
+      exact absurd hL (by omega)
+  exact ⟨hE, hZ2, h3⟩
+
+theorem fd_cube_Z2 (t : List Lit) (hadm : admissible t ceOff = true)
+    (hL : loadW t fdWps = 2) (hsat : termSat t ceZ2 = true) :
+    termSat t ceE = false ∧ termSat t ceZ1 = false ∧ termSat t fdZ3 = true := by
+  have hmem := termSat_off_false t hadm
+  have hZ1 : termSat t ceZ1 = false := by
+    cases h1 : termSat t ceZ1 with
+    | false => rfl
+    | true => exact (offHit_false t ceZ1 ceZ2 ceO1 ceO1_mem inter12 h1 hsat hmem).elim
+  have hE : termSat t ceE = false := by
+    cases hE' : termSat t ceE with
+    | false => rfl
+    | true =>
+      rw [loadW_fd t, ite_true' hE', ite_true' hsat, ite_false' hZ1] at hL
+      cases hC : termSat t fdZ3 with
+      | true => rw [ite_true' hC] at hL; exact absurd hL (by omega)
+      | false => rw [ite_false' hC] at hL; exact absurd hL (by omega)
+  have h3 : termSat t fdZ3 = true := by
+    cases h3' : termSat t fdZ3 with
+    | true => rfl
+    | false =>
+      rw [loadW_fd t, ite_false' hE, ite_true' hsat, ite_false' hZ1, ite_false' h3'] at hL
+      exact absurd hL (by omega)
+  exact ⟨hE, hZ1, h3⟩
+
+/-! #### the foldl-extraction helpers for the certificate's Λ-function -/
+
+/-- A single member's contribution is absorbed by the foldl-sum. -/
+theorem foldl_sum_single {α : Type} (k : α → Nat) (l : List α) (a : α)
+    (ha : a ∈ l) : k a ≤ List.foldl (fun acc x => acc + k x) 0 l := by
+  induction l with
+  | nil => exact absurd ha (by simp)
+  | cons y tl ih =>
+    rcases List.mem_cons.mp ha with heq | htl
+    · rw [heq, List.foldl_cons, foldl_gen k tl (0 + k y)]
+      omega
+    · rw [List.foldl_cons, foldl_gen k tl (0 + k y)]
+      have h1 := ih htl
+      omega
+
+/-- Two DISTINCT members' contributions are jointly absorbed. -/
+theorem foldl_sum_two {α : Type} (k : α → Nat) (l : List α) :
+    ∀ a b : α, a ∈ l → b ∈ l → a ≠ b →
+      k a + k b ≤ List.foldl (fun acc x => acc + k x) 0 l := by
+  induction l with
+  | nil =>
+    intro a b ha _ _ 
+    exact absurd ha (by simp)
+  | cons y tl ih =>
+    intro a b ha hb hab
+    rcases List.mem_cons.mp ha with hea | hatl
+    · rcases List.mem_cons.mp hb with heb | hbtl
+      · exact absurd (hea.trans heb.symm) hab
+      · rw [hea, List.foldl_cons, foldl_gen k tl (0 + k y)]
+        have h1 := foldl_sum_single k tl b hbtl
+        omega
+    · rcases List.mem_cons.mp hb with heb | hbtl
+      · rw [heb, List.foldl_cons, foldl_gen k tl (0 + k y)]
+        have h1 := foldl_sum_single k tl a hatl
+        omega
+      · rw [List.foldl_cons, foldl_gen k tl (0 + k y)]
+        have h2 := ih a b hatl hbtl hab
+        omega
+
+/-- A positive foldl-sum has a positive member. -/
+theorem foldl_sum_pos {α : Type} (k : α → Nat) (l : List α)
+    (h : 1 ≤ List.foldl (fun acc x => acc + k x) 0 l) :
+    ∃ a ∈ l, 1 ≤ k a := by
+  induction l with
+  | nil => simp at h
+  | cons y tl ih =>
+    rw [List.foldl_cons, foldl_gen k tl (0 + k y)] at h
+    by_cases hy : 1 ≤ k y
+    · exact ⟨y, by simp, hy⟩
+    · have h' : 1 ≤ List.foldl (fun acc x => acc + k x) 0 tl := by omega
+      obtain ⟨a, ham, hka⟩ := ih h'
+      exact ⟨a, List.mem_cons_of_mem _ ham, hka⟩
+
+/-- THE Λ-EXTRACTION: a positive Λ has a covering member of weight ≥ 1. -/
+theorem wLambda_pos_member (lam : List (List Lit × Nat)) (v : List Bool)
+    (h : 1 ≤ wLambda lam v) :
+    ∃ pr ∈ lam, termSat pr.1 v = true ∧ 1 ≤ pr.2 := by
+  have h' : 1 ≤ List.foldl
+      (fun acc pr => acc + pr.2 * (if termSat pr.1 v then 1 else 0)) 0 lam := h
+  obtain ⟨pr, hmem, hk⟩ := foldl_sum_pos
+    (fun pr => pr.2 * (if termSat pr.1 v then 1 else 0)) lam h'
+  cases hts : termSat pr.1 v with
+  | false =>
+    rw [hts] at hk
+    simp at hk
+  | true =>
+    rw [hts] at hk
+    simp at hk
+    exact ⟨pr, hmem, hts, hk⟩
+
+/-- THE Λ-TWO-MEMBERS: two DISTINCT covering members' weights are jointly
+absorbed by the Λ-function. -/
+theorem wLambda_two_members (lam : List (List Lit × Nat)) (v : List Bool)
+    (pr1 pr2 : List Lit × Nat) (h1 : pr1 ∈ lam) (h2 : pr2 ∈ lam) (h12 : pr1 ≠ pr2)
+    (hs1 : termSat pr1.1 v = true) (hs2 : termSat pr2.1 v = true) :
+    pr1.2 + pr2.2 ≤ wLambda lam v := by
+  have h' := foldl_sum_two (fun pr => pr.2 * (if termSat pr.1 v then 1 else 0))
+    lam pr1 pr2 h1 h2 h12
+  have h2' : pr1.2 + pr2.2
+      ≤ pr1.2 * (if termSat pr1.1 v then 1 else 0)
+        + pr2.2 * (if termSat pr2.1 v then 1 else 0) := by
+    rw [hs1, hs2]
+    simp
+  exact Nat.le_trans h2' h'
+
+/-- THE CERTIFICATE'S NONEXISTENCE for the falsifier: any family of tight
+admissible cubes satisfying the Λ-bounds fails. The promoted points 0011
+and 0101 force covering members c1, c2 (weight ≥ 1 each); each covers the
+DEMOTED 0111 (`fd_cube_Z1`/`fd_cube_Z2`); the two members are DISTINCT (a
+cube covering both 0011 and 0101 contains the OFF point 0001 —
+inadmissible, contradicting the tightness clause); so Λ(0111) ≥ 1 + 1 = 2
+> 1 — the demotion-side bound fails. The p-unit clause is not even
+needed. -/
+theorem fdNoCert : ¬ ∃ lam : List (List Lit × Nat),
+    (∀ pr ∈ lam, admissible pr.1 ceOff = true ∧ loadW pr.1 fdWps = 2) ∧
+    (∀ x ∈ fdWps, promotedPartAt fdPromote x > 0 → 1 ≤ wLambda lam x.1) ∧
+    (∀ x ∈ fdWps, fdDemote.contains x.1 = true → wLambda lam x.1 ≤ 1) ∧
+    (1 ≤ wPunit lam ceP) := by
+  rintro ⟨lam, hsup, hprom, hdem, -⟩
+  have hΛ1 : 1 ≤ wLambda lam ceZ1 :=
+    hprom (ceZ1, 1) (by simp [fdWps]) (by decide)
+  obtain ⟨pr1, hm1, hsat1, hw1⟩ := wLambda_pos_member lam ceZ1 hΛ1
+  obtain ⟨hadm1, hL1⟩ := hsup pr1 hm1
+  obtain ⟨_, _, hfd3_1⟩ := fd_cube_Z1 pr1.1 hadm1 hL1 hsat1
+  have hΛ2 : 1 ≤ wLambda lam ceZ2 :=
+    hprom (ceZ2, 1) (by simp [fdWps]) (by decide)
+  obtain ⟨pr2, hm2, hsat2, hw2⟩ := wLambda_pos_member lam ceZ2 hΛ2
+  obtain ⟨hadm2, hL2⟩ := hsup pr2 hm2
+  obtain ⟨_, _, hfd3_2⟩ := fd_cube_Z2 pr2.1 hadm2 hL2 hsat2
+  have hne : pr1 ≠ pr2 := by
+    intro h12
+    rw [h12] at hsat1
+    exact offHit_false pr2.1 ceZ1 ceZ2 ceO1 ceO1_mem inter12 hsat1 hsat2
+      (termSat_off_false pr2.1 hadm2)
+  have hbound := wLambda_two_members lam fdZ3 pr1 pr2 hm1 hm2 hne hfd3_1 hfd3_2
+  have hdem3 : wLambda lam fdZ3 ≤ 1 :=
+    hdem (fdZ3, 1) (by simp [fdWps]) (by decide)
+  omega
+
+/-- **THE KERNEL-CHECKED FALSIFIER** of `stall_dual_certificate_exists`:
+the §6½ instance satisfies EVERY hypothesis of the certificate's existence
+— full complementary slackness included, at the fractional rung s = 2 —
+and admits NO certificate (`fdNoCert`). The certificate's existence is
+therefore NOT closable from the stated hypotheses; the §6 soundness-half
+repair needs a stronger premise (the tight-cube family's demoted-side
+disjointness — which is the certificate itself). **No P vs NP claim.** -/
+theorem stall_dual_certificate_exists_refuted :
+    ∃ (off : List (List Bool)) (wps : List (List Bool × Nat)) (cap : Nat)
+        (p : List Bool) (demote : List (List Bool))
+        (promote : List (List Bool × Nat)),
+      (1 ≤ cap) ∧
+      (∀ t : List Lit, admissible t off = true → loadW t wps ≤ cap) ∧
+      (p ∉ wps.map Prod.fst ∧ p ∉ off) ∧
+      (∀ x ∈ wps, x.1 ∉ off) ∧
+      (∃ q : List Bool, q ∈ wps.map Prod.fst ∧ ∃ t : List Lit,
+        collide t off q p = true) ∧
+      (∀ q : List Bool, q ∈ wps.map Prod.fst → ∀ t : List Lit,
+        admissible t off = true → covers t q = true → covers t p = true →
+        loadW t wps = cap) ∧
+      (∀ q : List Bool, q ∈ wps.map Prod.fst → ∃ t : List Lit,
+        admissible t off = true ∧ covers t q = true ∧ loadW t wps = cap) ∧
+      (∀ x ∈ wps, ¬ (demote.contains x.1 = true ∧ ∃ dp, promote.lookup x.1 = some dp)) ∧
+      (∀ t : List Lit, admissible t off = true → covers t p = true →
+        loadW t (adjust wps [] demote promote) ≤ cap - 1) ∧
+      (∀ t : List Lit, admissible t off = true → covers t p = false →
+        loadW t (adjust wps [] demote promote) ≤ cap) ∧
+      ¬ ∃ lam : List (List Lit × Nat),
+        (∀ pr ∈ lam, admissible pr.1 off = true ∧ loadW pr.1 wps = cap) ∧
+        (∀ x ∈ wps, promotedPartAt promote x > 0 → 1 ≤ wLambda lam x.1) ∧
+        (∀ x ∈ wps, demote.contains x.1 = true → wLambda lam x.1 ≤ 1) ∧
+        (1 ≤ wPunit lam p) := by
+  refine ⟨ceOff, fdWps, 2, ceP, fdDemote, fdPromote, by norm_num, fdFeasible, ⟨?_, ?_⟩,
+    fdWellFormed, fdCol, fdTight, fdFullCS, fdDisj, fdCov, fdSlack, fdNoCert⟩
+  · intro hc
+    exact absurd hc (by decide)
+  · intro hc
+    exact absurd hc (by decide)
 
 /-- **B2's SOUNDNESS HALF, REPAIRED** `stall_failure_explained_fullCS`
 (proven modulo the named certificate remainder): at the fractional rung
@@ -1472,7 +1968,13 @@ mass-net failure `P + 1 ≤ D`, contradicting the witness's mass-net clause
 tight-cube budgets, the promotion/demotion transfer bounds) is fully
 proven in this section; `stall_from_no_full_gain` is NOT needed (the
 fresh-point escape makes the all-feasible-assignments mass bound false —
-see the section comment). **No P vs NP claim.** -/
+see the section comment). STATUS NOTE (§6½, this pass): the certificate
+remainder this proof consumes is REFUTED as stated
+(`stall_dual_certificate_exists_refuted`), so this theorem's proof route
+is BLOCKED — the theorem itself is not refuted by the §6½ instance (that
+instance still satisfies `stallCond`, checked exhaustively), but closing
+it needs a route that does not run through the dual certificate's
+existence. **No P vs NP claim.** -/
 theorem stall_failure_explained_fullCS (off : List (List Bool)) (wps : List (List Bool × Nat))
     (cap : Nat) (p : List Bool) (s : Nat)
     (hcap : 1 ≤ cap)

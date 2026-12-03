@@ -15945,3 +15945,14 @@ the grind deep; no JSONL rows yet). BR3-b's BridgeAc0R.lean CREATED
 54.7 CPUmin (the long brute-force; still within reason for the
 n=5 strata). K2 in flight. The falsifier watch armed.
 - No P vs NP claim. Circle unchanged.
+
+RUN 435 - THE MONITORING BEAT: the sweep healthy under the retuned line
+(the children ~1.1-1.8 GB each, total ~4.7 GB - the gc patch keeping
+the envelope loose; CPUmin 113 each, the grind deep; no JSONL rows
+yet). N's census at 71.9 CPUmin - CONSISTENT WITH THE EXPECTED GRIND
+(the size-4 strata at n=4/5 are the exponential bulk: the
+lit_formulas_of_size recursion at size 4 is ~10^7 raw formulas x 32
+input evals each - pure Python, tens of minutes is the honest
+envelope; the early-exit at tau_lit(5)=4 means it never reaches the
+size-6+ strata). K2 + BR3-b in flight.
+- No P vs NP claim. Circle unchanged.
