@@ -81,20 +81,24 @@ def main():
     T = truth_table(n)
     on_count = sum(T.values())
     print(f"SAT_{n}: {on_count} ON / {(1 << n) - on_count} OFF inputs")
-    # the v1's honest scope: the enumeration's cost explodes past size 3-4
-    # (the dedup is the v2 item) - the size-strata census at the bounded sizes
-    for size in range(0, 3):
+    # the v2's coverage census (run 362): the DISTINCT truth-tables each
+    # size-stratum realizes - the R1 defeat-structure's first datum (the
+    # counting-volume shadow: the stratum's coverage < 2^n => some function
+    # needs > size gates - the Shannon-style counting at toy scale)
+    for size in range(0, 4):
         count = 0
-        distinct = set()
+        tables = set()
         for f in formulas_of_size(n, size):
             count += 1
-            bits = tuple(T[format(i, f"0{n}b")] for i in range(1 << n))
-            distinct.add((f, tuple(
-                eval_formula(f, format(i, f"0{n}b")) for i in range(1 << n))))
+            tables.add(tuple(
+                eval_formula(f, format(i, f"0{n}b")) for i in range(1 << n)))
+        space = 2 ** (1 << n)
         print(f"size {size}: {count} formulas enumerated, "
-              f"{len(distinct)} (formula, truth-table) pairs")
-    print("the v1 harness scaffold complete — the R-checks consume the "
-          "enumeration in v2")
+              f"{len(tables)} DISTINCT functions realized "
+              f"(the volume {len(tables)} of the function-space {space} - "
+              f"the fraction {len(tables) / space:.2e})")
+    print("the coverage census complete - the R1's counting-volume shadow "
+          "is the v2's first datum")
 
 
 if __name__ == "__main__":

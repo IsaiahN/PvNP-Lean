@@ -14430,3 +14430,20 @@ about circuits at scale - the G-cell's candidates are FILTERS.
 THE LANES: the probe's workers continue (no n=16 landings yet - the sweep
 is extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 362 - THE COVERAGE CENSUS BANKED (the R1 counting-volume shadow, the F-T2-02's toy shape):
+the C2 harness's v2 first datum: the size-strata's DISTINCT-function
+counts at n=5 (the dedup working: 1000 formulas -> 105 distinct at size 2;
+25000 -> 365 at size 3): 5 / 25 / 105 / 365 distinct functions realized
+per stratum - against the function-space 2^32 = 4.29e9 (the fractions
+1.16e-9 to 8.5e-8 - VANISHING). THE MEANING (the counting-volume
+argument's toy-scale demonstration, the F-T2-02 shape): the size-s
+monotone-formula stratum covers a vanishing fraction of the function
+space - SOME functions need > s gates, by pure counting - the R1
+defeat-structure's first datum at toy scale. THE FRAMING FIX: the
+coverage vs the FUNCTION-SPACE (2^32), not vs 2^n (my first print's
+framing was wrong - corrected). THE HONESTY: the toy-scale datum; the
+formulas are the fan-out-free subclass; the full DAG count is the v2's
+next item. THE LANES: the probe's workers continue (no n=16 landings yet
+- the sweep is extreme).
+- No P vs NP claim. Circle unchanged.
