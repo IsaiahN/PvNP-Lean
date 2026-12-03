@@ -440,5 +440,130 @@ theorem wsum_adjust_parts (lam : List (List Lit × Nat)) (wps : List (List Bool 
       (fun x => x.2 * wLambda lam x.1)
       (fun x => promotedPartAt promote x * wLambda lam x.1) hpt2]
 
+/-- **THE CERTIFICATE'S MASS-NET** (proven): the dual certificate plus the
+witness's headroom/slack clauses force the mass-net to FAIL strictly: the
+promoted part plus one is at most the demoted part. -/
+theorem certificate_mass_net (off : List (List Bool)) (wps : List (List Bool × Nat))
+    (cap : Nat) (p : List Bool) (demote : List (List Bool))
+    (promote : List (List Bool × Nat)) (lam : List (List Lit × Nat))
+    (hcap : 1 ≤ cap)
+    (hdisj : ∀ x ∈ wps, ¬ (demote.contains x.1 = true ∧ ∃ dp, promote.lookup x.1 = some dp))
+    (hcov : ∀ t : List Lit, admissible t off = true → covers t p = true →
+      loadW t (adjust wps [] demote promote) ≤ cap - 1)
+    (hslack : ∀ t : List Lit, admissible t off = true → covers t p = false →
+      loadW t (adjust wps [] demote promote) ≤ cap)
+    (hsup : ∀ pr ∈ lam, admissible pr.1 off = true ∧ loadW pr.1 wps = cap)
+    (hprom : ∀ x ∈ wps, promotedPartAt promote x > 0 → 1 ≤ wLambda lam x.1)
+    (hdem : ∀ x ∈ wps, demote.contains x.1 = true → wLambda lam x.1 ≤ 1)
+    (hpunit : 1 ≤ wPunit lam p) :
+    promotedPartNat promote wps + 1 ≤ demotedPartNat demote wps := by
+  -- the per-cube budget: every family cube's promotions (+ the p-unit on
+  -- p-covering cubes) are paid by its demotions
+  have hpc : ∀ pr ∈ lam,
+      pr.2 * adjLoadOf wps demote promote pr.1 + pr.2 * pIntegrand p pr.1 ≤ pr.2 * cap := by
+    intro pr hmem
+    obtain ⟨hadm, htight⟩ := hsup pr hmem
+    by_cases hz : pr.2 = 0
+    · have h1 : pr.2 * adjLoadOf wps demote promote pr.1 = 0 := by rw [hz]; rfl
+      have h2 : pr.2 * pIntegrand p pr.1 = 0 := by rw [hz]; rfl
+      have h3 : pr.2 * cap = 0 := by rw [hz]; rfl
+      omega
+    · by_cases hp : termSat pr.1 p = true
+      · have hcl := hcov pr.1 hadm hp
+        have hm1 : pr.2 * adjLoadOf wps demote promote pr.1 ≤ pr.2 * (cap - 1) :=
+          Nat.mul_le_mul_left _ hcl
+        have h2 : pr.2 * pIntegrand p pr.1 = pr.2 := by
+          unfold pIntegrand; rw [hp]; rfl
+        have hm2 : pr.2 * (cap - 1) + pr.2 = pr.2 * cap := by
+          have hc : cap - 1 + 1 = cap := by omega
+          rw [← Nat.mul_one pr.2, ← Nat.mul_add pr.2 (cap - 1) 1, hc]
+        omega
+      · have hpf : termSat pr.1 p = false := by
+          cases hpp : termSat pr.1 p with
+          | true => exact absurd hpp hp
+          | false => rfl
+        have hsl := hslack pr.1 hadm hpf
+        have hm1 : pr.2 * adjLoadOf wps demote promote pr.1 ≤ pr.2 * cap :=
+          Nat.mul_le_mul_left _ hsl
+        have h2 : pr.2 * pIntegrand p pr.1 = 0 := by
+          unfold pIntegrand
+          rw [hpf]; rfl
+        omega
+  -- fold the per-cube budget
+  have h2 : wsum (adjLoadOf wps demote promote) lam
+      = List.foldl (fun acc pr => acc + pr.2 * adjLoadOf wps demote promote pr.1) 0 lam := rfl
+  have h3 : wPunit lam p
+      = List.foldl (fun acc pr => acc + pr.2 * pIntegrand p pr.1) 0 lam := rfl
+  have h4 : List.foldl (fun acc pr => acc + (pr.2 * adjLoadOf wps demote promote pr.1
+        + pr.2 * pIntegrand p pr.1)) 0 lam
+      = wsum (adjLoadOf wps demote promote) lam + wPunit lam p := by
+    rw [foldl_split (fun pr => pr.2 * adjLoadOf wps demote promote pr.1)
+        (fun pr => pr.2 * pIntegrand p pr.1) lam 0, h2, h3]
+  have h5 : List.foldl (fun acc pr => acc + (pr.2 * adjLoadOf wps demote promote pr.1
+        + pr.2 * pIntegrand p pr.1)) 0 lam
+      ≤ List.foldl (fun acc pr => acc + pr.2 * cap) 0 lam :=
+    foldl_sum_mono lam
+      (fun pr => pr.2 * adjLoadOf wps demote promote pr.1 + pr.2 * pIntegrand p pr.1)
+      (fun pr => pr.2 * cap) hpc
+  have h6 : List.foldl (fun acc pr => acc + pr.2 * cap) 0 lam = cap * wTotal lam := by
+    rw [foldl_sum_congr lam (fun pr => pr.2 * cap) (fun pr => cap * pr.2)
+        (fun pr _ => Nat.mul_comm _ _),
+      foldl_sum_scale cap (fun pr => pr.2) lam]
+    rfl
+  have hB : wsum (adjLoadOf wps demote promote) lam + wPunit lam p ≤ cap * wTotal lam := by
+    rw [← h4]; exact Nat.le_trans h5 h6
+  -- the old-load side is the family's tight capacity
+  have hOld : wsum (oldLoadOf wps) lam = cap * wTotal lam := by
+    rw [wsum_congr (oldLoadOf wps) (constIntegrand cap) lam (fun pr _ => (hsup pr _).2),
+      wsum_const cap lam]
+  have hA := wsum_adjust_parts lam wps demote promote hdisj
+  rw [hOld] at hA
+  -- the pointwise entry bounds (the certificate's coverage conditions)
+  have hpw : ∀ x ∈ wps, promotedPartAt promote x
+      ≤ promotedPartAt promote x * wLambda lam x.1 := by
+    intro x hx
+    by_cases hp0 : promotedPartAt promote x = 0
+    · rw [hp0, Nat.zero_mul]
+    · have hpos : promotedPartAt promote x > 0 := by omega
+      have hΛ := hprom x hx hpos
+      have hmul := Nat.mul_le_mul_left (promotedPartAt promote x) hΛ
+      rw [Nat.mul_one] at hmul
+      omega
+  have hdw : ∀ x ∈ wps, demotedPartAt demote x * wLambda lam x.1
+      ≤ demotedPartAt demote x := by
+    intro x hx
+    by_cases hmem : demote.contains x.1 = true
+    · have hΛ := hdem x hx hmem
+      have hEq : demotedPartAt demote x = x.2 := by unfold demotedPartAt; rw [hmem]
+      rw [hEq]
+      have hmul := Nat.mul_le_mul_left x.2 hΛ
+      rw [Nat.mul_one] at hmul
+      omega
+    · have hb : demote.contains x.1 = false := by
+        cases hb' : demote.contains x.1 with
+        | true => exact absurd hb' hmem
+        | false => rfl
+      have hEq : demotedPartAt demote x = 0 := by unfold demotedPartAt; rw [hb]
+      rw [hEq, Nat.zero_mul]
+  have hPN : promotedPartNat promote wps
+      = wps.foldl (fun acc x => acc + promotedPartAt promote x) 0 wps := rfl
+  have hDN : demotedPartNat demote wps
+      = wps.foldl (fun acc x => acc + demotedPartAt demote x) 0 wps := rfl
+  have hP1 : promotedPartNat promote wps
+      ≤ wps.foldl (fun acc x => acc + promotedPartAt promote x * wLambda lam x.1) 0 wps := by
+    rw [hPN]
+    exact foldl_sum_mono wps (fun x => promotedPartAt promote x)
+      (fun x => promotedPartAt promote x * wLambda lam x.1) hpw
+  have hD1 : wps.foldl (fun acc x => acc + demotedPartAt demote x * wLambda lam x.1) 0 wps
+      ≤ demotedPartNat demote wps := by
+    rw [hDN]
+    exact foldl_sum_mono wps (fun x => demotedPartAt demote x * wLambda lam x.1)
+      (fun x => demotedPartAt demote x) hdw
+  have hmid : wps.foldl (fun acc x => acc + promotedPartAt promote x * wLambda lam x.1) 0 wps
+      + wPunit lam p
+      ≤ wps.foldl (fun acc x => acc + demotedPartAt demote x * wLambda lam x.1) 0 wps := by
+    omega
+  omega
+
 end Dual
 

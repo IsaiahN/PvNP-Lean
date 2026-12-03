@@ -15501,3 +15501,27 @@ per-rung serialized launch (1 worker, the rung resolved or the
 memory-capped kill per rung, the rows persisted per rung - the
 OUTPATH fix makes per-rung persistence safe now).
 - No P vs NP claim. Circle unchanged.
+
+RUN 418 - THE BANDWIDTH QUESTION ANSWERED WITH THE INSTRUMENT PATCH
+(the user's challenge - was 2 workers too small? THE HONEST ANALYSIS:
+the constraint was never the worker count - it was the per-child
+monotone growth, and the instrument had NO GARBAGE COLLECTION AT ALL:
+the LP-cycle churn (the transient incidence chunks, the CSR
+intermediates, the solver arrays) accumulated unreturned across the
+1200-step cap's cycles. THE CPU CEILING: 4 logical cores - each child
+is a single-threaded LP grind - so 3 workers was always the throughput
+sweet spot; the memory envelope was the only blocker). THE PATCH (three
+edits to rung_npar.py, semantics unchanged): (1) import gc; (2)
+gc.collect() at the TOP of each run_s loop iteration (catches the
+previous cycle's churn regardless of the continue paths); (3) the
+flag-cache cap 64 -> 32 (306 MB -> 153 MB). THE EXPECTED ENVELOPE: the
+children flatten near the masks ~400 MB + the cache ~153 MB + the live
+LP arrays ~0.5-1 GB => ~1.1-1.6 GB/child => 3 workers ~4-5.5 GB total -
+COMFORTABLY inside the budget, 1.5x the 2-worker throughput. THE
+RELAUNCH: the 2-worker run killed at seconds-old bootstrap (nothing
+lost), relaunched DETACHED at 3 workers with the patched instrument
+(one 1024 MB process at the 10s check). THE WATCH: if the children
+still grow monotone past ~2 GB/child by the next beats, the gc patch
+failed and the per-rung serialized fallback fires - but the churn
+hypothesis predicts the plateau.
+- No P vs NP claim. Circle unchanged.
