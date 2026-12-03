@@ -15061,3 +15061,26 @@ cons-to-append bridge + the hext's non-negativity route + the
 OFF-separation's honesty check flagged) + B5's closure (after B4) +
 B2's one LP remainder (the deepest, the gateways' tactics close later).
 - No P vs NP claim. Circle unchanged.
+
+RUN 396 - SUBAGENT E LANDED: B4'S ONE_STEP WIRING CLOSED (kernel-checked,
+ZERO refinements needed - both contingency routes unnecessary):
+Block4 compiles exit 0 with ZERO sorries. THE WIRING: (C1) the
+OFF-separation DERIVED not assumed - p not-in cert gives p =/= b, and the
+NEW helper offSeparated_of_ne (distinct Bool-lists differ at some index,
+proven by induction) turns it into offSeparated p b, then the NEW helper
+sep_extend_last (the append-one bridge for the cons-shaped sep_extend)
+lands MutuallySep (cert ++ [p]); (C2) one line hp.2; (C3) hext's witness
+verbatim + Nat.zero_le (the weights are Nat - the non-negativity clause
+is FREE, the hext-refinement route unneeded). THE B2-NOT-NEEDED FINDING:
+the one_step's statement is the integral existence-form - the hext
+hypothesis already carries the dual mass; the fractional routing lives
+in the paper-form's case analysis, not this theorem (recorded in the
+header). SUBAGENT F SPAWNED (ses_dc35d8b15ffeMZN30EbfsjiQfP): B5's
+trackInv_all - THE LAST STATEMENT. The brief's critical honesty check:
+TrackInv s does NOT include one_step's dual-mass p3 - the closure needs
+the strengthened-invariant decision (TrackInvD) AND the DNF-resistance
+gap analysis (ExtConcls's c1/c2/c3 does NOT carry the resistance-witness
+half - a REAL potential gap, flagged for the precise naming if it
+resists). THE LEDGER: B0/B1b/B2(1 LP remainder)/B3/B4 all compiling;
+B5 = the last sorry in flight.
+- No P vs NP claim. Circle unchanged.
