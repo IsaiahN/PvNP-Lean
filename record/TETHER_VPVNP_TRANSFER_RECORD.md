@@ -14694,3 +14694,19 @@ B1-B5 (B5's paper-form run 359); the Lean forms: B0/B1/B1b's arithmetic
 the proofs route to the gateway. THE LANES: the probe's workers continue
 (no n=16 landings yet - the sweep ~35h in, the rungs extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 380 - B5'S STATEMENT BANKED (the body's last statement, kernel-checked):
+Block5.lean COMPILES (exit 0) - the loop-closure theorem's STATEMENT
+banked (TrackInv for all s - the base cases + the step-case theorem's
+wiring; the proofs route to the Mathlib gateway's session). THE BODY'S
+STATEMENTS COMPLETE: B0-B5 ALL kernel-checked statements - the proofs
+route to the gateway's session. THE BODY'S LEDGER (the final):
+- The proven bank: B0's substrate, B1's arithmetic (eight pieces), B1a,
+  the toolkit's pieces, totalDelta_split, adjustOneNat_id
+- The stated bank: Block3's two, Block4's one_step, Block5's closure,
+  the bridge's two, the map-lift's, the composition's
+- The gateway's session: closes ALL the named remainders (the tactics +
+  the List-API + the LP-duality machinery)
+THE LANES: the probe's workers continue (no n=16 landings yet - the
+sweep ~36h in, the rungs extreme).
+- No P vs NP claim. Circle unchanged.
