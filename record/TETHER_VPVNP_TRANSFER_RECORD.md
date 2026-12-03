@@ -15956,3 +15956,44 @@ input evals each - pure Python, tens of minutes is the honest
 envelope; the early-exit at tau_lit(5)=4 means it never reaches the
 size-6+ strata). K2 + BR3-b in flight.
 - No P vs NP claim. Circle unchanged.
+
+RUN 436 - SUBAGENT K2 LANDED: THE FOURTH KERNEL-REFUTATION OF THE
+SESSION (verified: Block2.lean exit 0, 2107 lines/103233 bytes
+byte-exact restored after an encoding mishap - the project mirror
+saved it; the six new theorems sorry-free via the in-file
+Lean.collectAxioms check): stall_dual_certificate_exists is FALSE AS
+STATED - stall_dual_certificate_exists_refuted banks the concrete
+instance (ceZ3 = 0110 -> fdZ3 = 0111: the section-5 falsifier with the
+third escape's last bit flipped) satisfying ALL NINE hypotheses
+INCLUDING hfullCS AND the fractional rung (2M = 10 = cap(2s+1)) for
+which NO certificate exists - EXHAUSTIVELY confirmed (all 2^13
+weight-0/1 subsets and 4^13 weight-0..3 multisets of the 13 tight
+admissible cubes enumerated, none a certificate). THE MULTIPLICITY
+OBSTRUCTION REALIZED: every tight admissible cube covering 0011
+covers 0111 (not 1000: load 3; not 0101: the off point 0001 sits
+positionwise between); 0011 and 0101 can never share a cube (0001
+violates tightness) - any certificate family covering both promoted
+points covers 0111 with total weight >= 2 > 1 - the demotion-side
+bound fails (fdNoCert). THE PARITY CANNOT RESCUE IT (the falsifier
+sits AT the fractional rung - the falsity is rung-independent). THE
+CRITICAL NON-REFUTATION: stall_failure_explained_fullCS is NOT
+refuted - K2 checked exhaustively (all 256 demote/promote classes):
+no mass-netting adjustment passes headroom+slack on the instance, so
+stallCond holds and the instance still stalls - the THEOREM is true,
+its section-6 PROOF ROUTE through the certificate is dead. K's
+conjecture (derivable from the stated hypotheses) refuted; the
+earlier deaths on the hfeas/htight walls were real but the
+obstruction survives them. SUBAGENT K3 SPAWNED
+(ses_dc21e8bb5ffeNRtuHsDDwnjW7M): the DIRECT route - prove the
+theorem WITHOUT the certificate: by_contra on the witness, the
+per-point budget from the banked section-6 machinery, the p-unit's
+strict payment (drops >= rises + 2 on each p-covering tight cube via
+the headroom clause), the unforced-demotion dominance case-split, the
+attribution problem named as the honest crux; the fallback: name the
+TRUE intermediate weaker than the false certificate. THE SESSION'S
+LEDGER: FOUR kernel-refutations (TrackInv's all-SAT clause; B2's
+collision-only CS; A3set's rung-two; the Farkas certificate's
+derivability) - each sharpened the map before downstream consumed it.
+STILL IN FLIGHT: BR3-b, N's census; the sweep holding under the
+retuned line.
+- No P vs NP claim. Circle unchanged.
