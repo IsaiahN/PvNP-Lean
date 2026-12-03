@@ -15937,3 +15937,11 @@ A-SETS (when they land) decide the tower-depth law + feed the per-pair
 data. STILL IN FLIGHT: K2, N's census, BR3-b. The sweep's envelope
 holding under the retuned 12 GB line.
 - No P vs NP claim. Circle unchanged.
+
+RUN 434 - THE MONITORING BEAT: the sweep's children ~2045 MB each
+(total ~6.5 GB, well under the retuned 12 GB line; CPUmin 96 each -
+the grind deep; no JSONL rows yet). BR3-b's BridgeAc0R.lean CREATED
+(3:07 PM - the rich encoding's authoring underway). N's census at
+54.7 CPUmin (the long brute-force; still within reason for the
+n=5 strata). K2 in flight. The falsifier watch armed.
+- No P vs NP claim. Circle unchanged.
