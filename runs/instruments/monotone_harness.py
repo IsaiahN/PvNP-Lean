@@ -1,0 +1,101 @@
+"""THE RESTRICTED-MODEL HARNESS v1 (run 361) — the C2 filler, the G-cell's
+test ground at toy scale.
+
+SCOPE (honest, v1): the attempt-family = the MONOTONE FORMULAS (the
+fan-out-free circuit subclass) over the basis {AND2, OR2} with the variable
+leaves — the n<=5 toy ground (the catalog wall, constraints-catalog 3.3(d)).
+The full DAG-circuit family (the unrestricted fan-out) is the harness's v2.
+
+THE CHECKS (the G-cell skeleton's R1-R4, keyed to
+record/data/song_circuit_forms.md section 1):
+  the enumeration: all monotone formulas of size <= s over n variables;
+  the evaluation: each formula's truth table vs the toy's O (SAT_n via the
+  run177 machinery);
+  R1's shape: the size-s formulas' coverage of O (the defeat structure);
+  R2's shape: the poly-checkability (the evaluation is the check —
+  polynomial in the truth-table size by construction);
+  the mu-consistency: the candidate weight-assignments over the test-blocks
+  (the R^circ_s's weight-object form — the census-informed blocks).
+
+Output: the enumeration's census + the size-strata's coverage. THE HONESTY:
+this harness measures the toy's restricted-model ground; it PROVES nothing
+about circuits at scale — the G-cell's candidates are FILTERS. No P vs NP
+claim.
+"""
+import itertools
+import json
+import sys
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+
+# ---------- the toy machinery (the run177 head, length-general) ----------
+_src = Path("run177_toy_witness.py").read_text(encoding="utf-8")
+_head = _src.split('say("TOY INSTANTIATION')[0]
+_ns = {}
+import contextlib
+import io
+with contextlib.redirect_stdout(io.StringIO()):
+    exec(_head, _ns)
+parse_prefix, satisfiable = _ns["parse_prefix"], _ns["satisfiable"]
+
+
+def truth_table(n):
+    T = {}
+    for i in range(1 << n):
+        t = parse_prefix(format(i, f"0{n}b"))
+        T[format(i, f"0{n}b")] = (1 if satisfiable(t) else 0) if t is not None else 0
+    return T
+
+
+# ---------- the monotone-formula enumeration ----------
+# a formula: a nested tuple ('var', k) | ('and', f1, f2) | ('or', f1, f2)
+# the size: the gate count (the internal nodes)
+
+def eval_formula(f, bits):
+    kind = f[0]
+    if kind == "var":
+        return int(bits[f[1]])
+    if kind == "and":
+        return eval_formula(f[1], bits) & eval_formula(f[2], bits)
+    if kind == "or":
+        return eval_formula(f[1], bits) | eval_formula(f[2], bits)
+    raise ValueError(kind)
+
+
+def formulas_of_size(n, size):
+    """All monotone formulas with exactly `size` internal gates, over n vars."""
+    if size == 0:
+        for k in range(n):
+            yield ("var", k)
+        return
+    for sz1 in range(size):
+        sz2 = size - 1 - sz1
+        for f1 in formulas_of_size(n, sz1):
+            for f2 in formulas_of_size(n, sz2):
+                yield ("and", f1, f2)
+                yield ("or", f1, f2)
+
+def main():
+    n = 5
+    T = truth_table(n)
+    on_count = sum(T.values())
+    print(f"SAT_{n}: {on_count} ON / {(1 << n) - on_count} OFF inputs")
+    # the v1's honest scope: the enumeration's cost explodes past size 3-4
+    # (the dedup is the v2 item) - the size-strata census at the bounded sizes
+    for size in range(0, 3):
+        count = 0
+        distinct = set()
+        for f in formulas_of_size(n, size):
+            count += 1
+            bits = tuple(T[format(i, f"0{n}b")] for i in range(1 << n))
+            distinct.add((f, tuple(
+                eval_formula(f, format(i, f"0{n}b")) for i in range(1 << n))))
+        print(f"size {size}: {count} formulas enumerated, "
+              f"{len(distinct)} (formula, truth-table) pairs")
+    print("the v1 harness scaffold complete — the R-checks consume the "
+          "enumeration in v2")
+
+
+if __name__ == "__main__":
+    main()

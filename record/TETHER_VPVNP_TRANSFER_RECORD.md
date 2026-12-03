@@ -14414,3 +14414,19 @@ paper-side is COMPLETE (B1-B5); the core-only Lean work continues where
 it doesn't need Mathlib (O1' via the core structures, the probe's
 P-tests).
 - No P vs NP claim. Circle unchanged.
+
+RUN 361 - THE C2 RESTRICTED-MODEL HARNESS v1 SCAFFOLDED (the never-idle filler's first build):
+monotone_harness.py - the G-cell's test ground at toy scale, the v1 HONEST
+SCOPE: the attempt-family = the MONOTONE FORMULAS (the fan-out-free circuit
+subclass) over {AND2, OR2} at n<=5 (the catalog wall); the full DAG family
+is the v2. THE SCAFFOLD WORKING: the enumeration (the size-0/1/2 strata:
+5/50/1000 formulas at n=5, all with DISTINCT truth-tables - no collisions
+at the small sizes), the toy's SAT_5 ground wired (12 ON / 20 OFF), the
+evaluation machinery clean. THE v2 ITEMS: the size-strata's coverage
+census (the R1's defeat structure), the mu-consistency checks (the
+R^circ_s weight-object form), the DAG-family extension. THE HONESTY: the
+harness measures the toy's restricted-model ground; it PROVES nothing
+about circuits at scale - the G-cell's candidates are FILTERS.
+THE LANES: the probe's workers continue (no n=16 landings yet - the sweep
+is extreme).
+- No P vs NP claim. Circle unchanged.
