@@ -134,7 +134,7 @@ def main():
     # the v3: the LITERAL-leaves family's coverage (the expressive basis)
     print("the v3: the {AND2, OR2, NOT}-basis family (the literal leaves):")
     target = tuple(T[format(i, f"0{n}b")] for i in range(1 << n))
-    for size in range(0, 3):
+    for size in range(0, 5):
         count = 0
         tables = set()
         hit = False

@@ -14480,3 +14480,13 @@ enumeration + the dedup + the target-check per stratum) - the R1's
 defeat-structure's instrumentation is in place. THE LANES: the probe's
 workers continue (no n=16 landings yet - the sweep ~19h in).
 - No P vs NP claim. Circle unchanged.
+
+RUN 365 - THE V3 CENSUS EXTENDED TO SIZES 0-4 (launched, background):
+the v3 expressive basis's census now covers the sizes approaching the
+target's neighborhood (size 4's ~640K formulas x 32 evals - minutes).
+THE MEANING: the R1's defeat-structure's instrumentation extends toward
+the strata where SAT_5's expressibility becomes possible - the first
+real R1 checks' data. THE LANES: the probe's workers continue (no n=16
+landings yet - ~20h into the sweep, the rungs extreme); the body's
+Lean chain at the Mathlib gateway.
+- No P vs NP claim. Circle unchanged.
