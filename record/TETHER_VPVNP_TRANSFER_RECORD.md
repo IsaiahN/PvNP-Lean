@@ -14965,3 +14965,28 @@ closed (A's 2 + B's 5). Subagent C SPAWNED
 foldl-toolkit's proven pieces as the tools + the pairwise-distinctness
 forms). Subagent D (B2's sub-splits) queued after C.
 - No P vs NP claim. Circle unchanged.
+
+RUN 392 - SUBAGENT B LANDED: B1B'S LIA-CLUSTER CLOSED (the second parallel batch's landing, kernel-checked):
+Block1b compiles CLEAN (exit 0, no errors) with the lia-cluster's 5
+named sorries ALL PROVEN (plus a 6th bonus: totalDelta_split's bespoke
+inner induction — the pointwise decomposition + the foldl-split together
+with the disjointness riding along). THE CLOSURES (the subagent's
+report): (1) adjustDelta_decomp: the cases + the hdisj.elim (the
+type-matching worked as-is); (2) adjustOneNat_id: the direct-cases
+structure (the intermediate have dropped); (3) dualMass_map_adjustOne:
+the induction + the exact-form haves from the proven spines + push_cast
++ omega; (4) dualMass_map_lift: the same skeleton all-Nat + ONE extra
+pass for adjustOneNat_id's statement normalization (the omega can't
+identify a def-unfolded atom with its unfolded form — the lesson
+banked); (5) adjust_mass: unfold + dualMass_append + the rfl
+map-identity (adjustOne ≡ adjustOneNat, same body!) + dualMass_map_lift
+→ omega — hTD turns out UNUSED by this composition (renamed _hTD).
+THE MAIN'S COMPILE-CHECK: VERIFIED (the B1b-VERIFY: 0; the remaining 3
+sorries = exactly the membership-bridges cluster as specified ✓).
+THE TALLY: 10 of 13 closed (A's 2 + B's 5 + the split's bonus). THE
+REMAINING: the membership-bridges' 3 (Subagent C in flight) + B4's 1 +
+B5's 1. THE LESSON BANKED: the hTD's non-use discovered — the
+composition's mass-identity doesn't consume the totalDelta-bridge (the
+split's parts suffice) — the bridge's role narrows to the bookkeeping's
+own statement.
+- No P vs NP claim. Circle unchanged.

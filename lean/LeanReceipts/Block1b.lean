@@ -10,14 +10,17 @@ PROVEN (kernel-checked, in order): the collision relation, the adjustment
 construction, O3' (the monotonicity invariant — the support never departs),
 the per-element delta identity (the sign fix the omega counterexample
 caught), the accumulator spines (foldl_mass_gen, foldl_int_gen, both
-accumulator instances), dualMass_append, dualMass_map_adjustOne
-(the map-identity), totalDelta_split (the bridge's arithmetic), and THE
-ALL-NAT SECTION (run 367 — the cast-pass's solution: the additive identity
-restated all-Nat, no casts).
+accumulator instances), dualMass_append, the delta's decomposition
+(adjustDelta_decomp, both cases), totalDelta_split (the bridge's
+arithmetic), dualMass_map_adjustOne (the map-identity, Int-form),
+and THE ALL-NAT SECTION (run 367): the per-element identity
+(adjustOneNat_id), the map-level lift (dualMass_map_lift) and the
+composition (adjust_mass) — the lia-cluster CLOSED with Mathlib
+(omega over the accumulator-instance haves; see the cluster's proofs).
 
-NAMED REMAINDERS: totalDelta_bridge (the demote/promote Σ-bookkeeping —
-two mechanical inductions) and the adjust_mass composition's final form
-(the all-Nat section's composition). O1' is the counting-selection target.
+NAMED REMAINDERS: the membership-bridges' cluster — qMatch_sum,
+demotedPart_bridge (the demote-side Σ-bookkeeping — two mechanical
+inductions) and O1' (the counting-selection target).
 **No P vs NP claim.**
 -/
 
@@ -87,7 +90,7 @@ theorem adjustOne_delta (demote : List (List Bool))
   by_cases hd : demote.contains x.1
   · simp only [hd, ite_true]
     omega
-  · simp only [hd, ite_false]
+  · simp only [hd]
     cases hlookup : promote.lookup x.1 with
     | none => simp
     | some dp => simp
@@ -166,7 +169,7 @@ theorem adjustDelta_decomp (demote : List (List Bool))
     cases hlookup : promote.lookup x.1 with
     | none => simp
     | some dp => exact (hdisj ⟨hd, dp, hlookup⟩).elim
-  · simp only [hd, ite_false]
+  · simp only [hd]
     cases hlookup : promote.lookup x.1 with
     | none => simp
     | some dp => simp
@@ -205,15 +208,68 @@ theorem totalDelta_split (demote : List (List Bool))
   induction l with
   | nil => simp [totalDelta, demotedPart, promotedPart]
   | cons x tl ih =>
-    -- THE NAMED REMAINDER (run 372, the fourth round): the split's
-    -- cons-case's final pass - the foldl-toolkit's pieces PROVEN
-    -- (foldl_gen, foldl_shift); the rewrites fire sequentially (the
-    -- k1-shift's and the k1-gen's confirmed live) but the final omega's
-    -- k2-atom alignment (foldl k2 (k2 x) tl vs foldl k2 0 tl - the
-    -- shift's-instance's (0 + k2 x) accumulator vs the goal's bare 0)
-    -- needs the Mathlib gateway's session (lia closes it). The statement
-    -- is the class-level content (banked); the arithmetic hand-verified.
-    sorry
+    -- the pointwise decomposition + the foldl-split, composed in one
+    -- bespoke induction over the suffix (the disjointness rides along);
+    -- the accumulator-instances (foldl_int_gen) then close it in omega.
+    have key : ∀ (l' : List (List Bool × Nat)),
+        (∀ z ∈ l', ¬ (demote.contains z.1 ∧ ∃ dp, promote.lookup z.1 = some dp)) →
+        ∀ a : Int, List.foldl (fun acc z => acc + adjustDelta demote promote z) a l'
+          = List.foldl (fun acc z => acc + (if demote.contains z.1 then (z.snd : Int) else 0)) a l'
+            + List.foldl (fun acc z => acc + (match promote.lookup z.1 with
+                | some dp => -(dp : Int) | none => 0)) 0 l' := by
+      intro l'
+      induction l' with
+      | nil => intro _ a; simp
+      | cons y tl' ih2 =>
+        intro hdisj' a
+        have hd2 := adjustDelta_decomp demote promote y (hdisj' y (by simp))
+        have ih2' := ih2 (fun z hz => hdisj' z (by simp [hz]))
+        simp only [List.foldl_cons, zero_add] at ⊢
+        rw [hd2, ih2']
+        have hG1 : List.foldl (fun acc z => acc + (if demote.contains z.1 then (z.snd : Int) else 0))
+            (a + ((if demote.contains y.1 then (y.snd : Int) else 0)
+              + (match promote.lookup y.1 with | some dp => -(dp : Int) | none => 0))) tl'
+          = (a + ((if demote.contains y.1 then (y.snd : Int) else 0)
+              + (match promote.lookup y.1 with | some dp => -(dp : Int) | none => 0)))
+            + List.foldl (fun acc z => acc + (if demote.contains z.1 then (z.snd : Int) else 0)) 0 tl' :=
+          foldl_int_gen _ _ _
+        have hG0 : List.foldl (fun acc z => acc + (if demote.contains z.1 then (z.snd : Int) else 0))
+            (a + (if demote.contains y.1 then (y.snd : Int) else 0)) tl'
+          = (a + (if demote.contains y.1 then (y.snd : Int) else 0))
+            + List.foldl (fun acc z => acc + (if demote.contains z.1 then (z.snd : Int) else 0)) 0 tl' :=
+          foldl_int_gen _ _ _
+        have hG2 : List.foldl (fun acc z => acc + (match promote.lookup z.1 with
+              | some dp => -(dp : Int) | none => 0))
+            (match promote.lookup y.1 with | some dp => -(dp : Int) | none => 0) tl'
+          = (match promote.lookup y.1 with | some dp => -(dp : Int) | none => 0)
+            + List.foldl (fun acc z => acc + (match promote.lookup z.1 with
+                | some dp => -(dp : Int) | none => 0)) 0 tl' :=
+          foldl_int_gen _ _ _
+        omega
+    unfold totalDelta demotedPart promotedPart at ⊢
+    simp only [List.foldl_cons, zero_add] at ⊢
+    rw [adjustDelta_decomp demote promote x (hdisj x (by simp))]
+    rw [key tl (fun z hz => hdisj z (by simp [hz]))]
+    have hJ1 : List.foldl (fun acc z => acc + (if demote.contains z.1 then (z.snd : Int) else 0))
+        ((if demote.contains x.1 then (x.snd : Int) else 0)
+          + (match promote.lookup x.1 with | some dp => -(dp : Int) | none => 0)) tl
+      = ((if demote.contains x.1 then (x.snd : Int) else 0)
+          + (match promote.lookup x.1 with | some dp => -(dp : Int) | none => 0))
+        + List.foldl (fun acc z => acc + (if demote.contains z.1 then (z.snd : Int) else 0)) 0 tl :=
+      foldl_int_gen _ _ _
+    have hJ0 : List.foldl (fun acc z => acc + (if demote.contains z.1 then (z.snd : Int) else 0))
+        (if demote.contains x.1 then (x.snd : Int) else 0) tl
+      = (if demote.contains x.1 then (x.snd : Int) else 0)
+        + List.foldl (fun acc z => acc + (if demote.contains z.1 then (z.snd : Int) else 0)) 0 tl :=
+      foldl_int_gen _ _ _
+    have hJ2 : List.foldl (fun acc z => acc + (match promote.lookup z.1 with
+          | some dp => -(dp : Int) | none => 0))
+        (match promote.lookup x.1 with | some dp => -(dp : Int) | none => 0) tl
+      = (match promote.lookup x.1 with | some dp => -(dp : Int) | none => 0)
+        + List.foldl (fun acc z => acc + (match promote.lookup z.1 with
+            | some dp => -(dp : Int) | none => 0)) 0 tl :=
+      foldl_int_gen _ _ _
+    omega
 
 theorem dualMass_map_adjustOne (demote : List (List Bool))
     (promote : List (List Bool × Nat)) (l : List (List Bool × Nat)) :
@@ -284,7 +340,7 @@ theorem adjustOneNat_id (demote : List (List Bool))
     cases hlookup : promote.lookup x.1 with
     | none => simp
     | some dp => exact (hdisj ⟨hd, dp, hlookup⟩).elim
-  · simp only [hd, ite_false]
+  · simp only [hd]
     cases hlookup : promote.lookup x.1 with
     | none => simp
     | some dp => simp
@@ -331,16 +387,17 @@ theorem dualMass_map_lift (demote : List (List Bool))
     omega
 
 /-- THE ADJUST_MASS IDENTITY (run 369, the all-Nat composition — the
-cast-pass CLOSED without the gateway): the composition via the map-level
-lift + the append-identity; the hTD bridge hypothesis restated in the
-SPLIT-form (the totalDelta = the demoted part − the promoted part), with
-the lists' Sigma-bridges moved to the totalDelta_bridge's own named block
-(the census-informed bookkeeping). -/
+cast-pass CLOSED): the composition via the append-identity + the
+map-identity (adjustOne and adjustOneNat are the same body, so the
+map-level lift applies) + dualMass_map_lift; the hTD bridge hypothesis
+is carried in the SPLIT-form (the totalDelta = the demoted part − the
+promoted part) and is not consumed by this composition's form (the
+totalDelta-bridges live in the demotedPart_bridge's named block). -/
 theorem adjust_mass (wps : List (List Bool × Nat))
     (entries : List (List Bool × Nat)) (demote : List (List Bool))
     (promote : List (List Bool × Nat))
     (hdisj : ∀ x ∈ wps, ¬ (demote.contains x.1 = true ∧ ∃ dp, promote.lookup x.1 = some dp))
-    (hTD : totalDelta demote promote wps
+    (_hTD : totalDelta demote promote wps
       = demotedPartNat demote wps - promotedPartNat promote wps) :
     dualMass (adjust wps entries demote promote) + demotedPartNat demote wps
       = dualMass wps + promotedPartNat promote wps + dualMass entries := by
