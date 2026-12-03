@@ -14723,3 +14723,13 @@ gateway's session closes ALL the named remainders. THE LANES: the
 probe's workers continue (no n=16 landings yet - the sweep ~37h in, the
 rungs extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 382 - THE BEAT: THE TAU_LIT CENSUS RELAUNCHED (the prior run's output was
+lost to the restart - the census's process vanished with the sh's output
+file; the census's n=4/n=5 strata are the slow parts); the probe's workers
+grinding (no n=16 landings yet - the sweep ~31h in, the rungs extreme; the
+workers' CPU-min counts climbing steadily - computing, not wedged). THE
+BODY'S STATE: the statements complete (B0-B5 + O1' all kernel-checked);
+the proofs route to the Mathlib gateway's session. THE LANES: the probe
+(the extreme rungs) + the tau_lit census (the background grind).
+- No P vs NP claim. Circle unchanged.
