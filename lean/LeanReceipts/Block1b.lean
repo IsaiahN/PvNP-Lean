@@ -177,28 +177,32 @@ theorem dualMass_map_adjustOne (demote : List (List Bool))
     omega
 
 
-/-- THE ADJUST_MASS COMPOSITION (run 348): the adjustment's mass identity,
-composed from the PROVEN core (dualMass_append + dualMass_map_adjustOne)
-with the totalDelta-to-lists bridge as the named hypothesis (the
-Sigma-over-membership bookkeeping - the remaining block). The composition
-itself is mechanical. -/
+/-- THE ADJUST_MASS IDENTITY (run 350, the ADDITIVE form - no Nat-sub
+truncation): the adjusted mass plus the demote-list's sum equals the old
+mass plus the entries plus the promote-list's sum. THE HONEST
+DECOMPOSITION: the PROVEN half is dualMass_append + dualMass_map_adjustOne
+(kernel-checked); the hypothesis hTD IS the Sigma-bookkeeping block
+(totalDelta wps + the promote-sum = the demote-sum, under the distinctness
++ promote-in-wps hypotheses) - the named remainder. THE COMPOSITION: the
+map-identity + hTD = the goal, in two lines. -/
 theorem adjust_mass (wps : List (List Bool × Nat))
     (entries : List (List Bool × Nat)) (demote : List (List Bool))
     (promote : List (List Bool × Nat))
     (hTD : (totalDelta demote promote wps : Int)
-      = ((demote.foldl (fun acc q => acc + demotedW wps q) 0 : Nat) : Int)
-        - ((promote.foldl (fun acc pr => acc + pr.2) 0 : Nat) : Int)) :
-    dualMass (adjust wps entries demote promote) =
-      dualMass wps + dualMass entries
-        - (demote.foldl (fun acc q => acc + demotedW wps q) 0)
-        + (promote.foldl (fun acc pr => acc + pr.2) 0) := by
-  show dualMass ((wps.map (adjustOne demote promote)) ++ entries) = _
+      + ((promote.foldl (fun acc pr => acc + pr.2) 0 : Nat) : Int)
+      = ((demote.foldl (fun acc q => acc + demotedW wps q) 0 : Nat) : Int)) :
+    ((dualMass (adjust wps entries demote promote) : Nat) : Int)
+      + ((demote.foldl (fun acc q => acc + demotedW wps q) 0 : Nat) : Int)
+      = ((dualMass wps : Nat) : Int) + ((dualMass entries : Nat) : Int)
+        + ((promote.foldl (fun acc pr => acc + pr.2) 0 : Nat) : Int) := by
+  show (((dualMass ((wps.map (adjustOne demote promote)) ++ entries) : Nat) : Int)
+      + ((demote.foldl (fun acc q => acc + demotedW wps q) 0 : Nat) : Int)
+      = ((dualMass wps : Nat) : Int) + ((dualMass entries : Nat) : Int)
+        + ((promote.foldl (fun acc pr => acc + pr.2) 0 : Nat) : Int))
   rw [dualMass_append]
   have hmap : ((dualMass (wps.map (adjustOne demote promote)) : Nat) : Int)
       + (totalDelta demote promote wps : Int) = (dualMass wps : Int) :=
     by exact_mod_cast dualMass_map_adjustOne demote promote wps
-  -- hmap + hTD compose linearly: b + T = c and T = D - a give
-  -- b = c - D + a, exactly the goal after the d-cancellation.
   omega
 
 end Dual

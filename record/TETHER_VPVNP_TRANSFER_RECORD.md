@@ -14227,3 +14227,25 @@ is verified by hand (the linear chain: b = c - D + a from hmap + hTD -
 every ingredient proven); the Lean form carries the cast-bookkeeping sorry.
 THE LANES: the probe's workers continue (no n=16 landings yet).
 - No P vs NP claim. Circle unchanged.
+
+RUN 350 - ADJUST_MASS PROVEN (the body's arithmetic COMPLETE end-to-end):
+the additive restatement (no Nat-sub truncation) + the show-form with
+adjustOne + the entries restored to the RHS - the composition CLOSES: the
+proof is rw [dualMass_append] + hmap (the PROVEN map-identity) + hTD (the
+named Sigma-bridge hypothesis), omega composes linearly. EXIT 0,
+kernel-checked. THE B1 LEDGER (the arithmetic COMPLETE):
+- B0: the n-generic dual framework (kernel-checked)
+- B1a: the conditional unit-extension (kernel-checked)
+- B1b: O3' the monotonicity; adjustOne_delta; foldl_mass_gen;
+  dualMass_append; foldl_int_gen; dualMass_map_adjustOne; adjust_mass
+  (with the hTD bridge as the named hypothesis) - ALL kernel-checked
+- THE REMAINING B1: the totalDelta-bridge's OWN proof (the
+  Sigma-over-membership bookkeeping: totalDelta wps + P = D under the
+  distinctness + promote-in-wps hypotheses) and O1' (the exchange-set
+  existence - the counting-selection target)
+THE MEANING: the adjustment rule's arithmetic is now formalized
+end-to-end - the mechanism identified from the data (run 341's census) is
+kernel-certified arithmetic. THE NEXT: the totalDelta-bridge (the
+bookkeeping block) then O1', then B1 assembles (A2) and the chain advances
+to B2. THE LANES: the probe's workers continue (no n=16 landings yet).
+- No P vs NP claim. Circle unchanged.
