@@ -2725,7 +2725,7 @@ theorem demotedLoadOn_zero_of_weight_zero (demote : List (List Bool)) (t : List 
   intro y hy
   cases hc : (termSat t y.1 && demote.contains y.1) with
   | false => rfl
-  | true => exact h y hy (Bool.and_eq_true.mp hc).2
+  | true => exact h y hy (Bool.and_eq_true_iff.mp hc).2
 
 /-- **THE UNPAID-PROMOTION LEMMA** (the budget core under the anti-multiplicity
 premise): every promotion is unpaid. The collapse (`antiMult_lone`) forbids
@@ -2769,7 +2769,7 @@ theorem antiMult_rise_zero (off : List (List Bool)) (wps : List (List Bool × Na
       cases hc : (termSat (T x.1) y.1 && demote.contains y.1) with
       | false => rfl
       | true =>
-        have hcy : demote.contains y.1 = true := (Bool.and_eq_true.mp hc).2
+        have hcy : demote.contains y.1 = true := (Bool.and_eq_true_iff.mp hc).2
         have hty : termSat (T x.1) y.1 = false := by
           cases hno : termSat (T x.1) y.1 with
           | false => rfl
@@ -2781,7 +2781,7 @@ theorem antiMult_rise_zero (off : List (List Bool)) (wps : List (List Bool × Na
             exact absurd hnotdem (by decide)
         -- hc and hty are contradictory (the and's first conjunct is false)
         rw [hty] at hc
-        exact absurd hc (by decide)
+        exact absurd hc (by simp)
     have hprog : promotedPartAt promote x ≤ promotedLoadOn promote (T x.1) wps :=
       promotedLoadOn_ge promote (T x.1) wps x hx hcvx
     cases hp : termSat (T x.1) p with

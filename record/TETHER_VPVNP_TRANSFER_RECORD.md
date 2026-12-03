@@ -16357,3 +16357,49 @@ tower-depth data (D16's output). NO OTHER PREP EXISTS: the public
 artifact is current through 0d710cb + the stamps; the tau_lit
 reproduction banked; the D-checker/D16 instruments armed.
 - No P vs NP claim. Circle unchanged.
+
+RUN 450 - SUBAGENT K4 LANDED: STEP 1'S CLOSURE UNDER THE ANTI-MULTIPLICITY
+PREMISE (verified: Block2.lean exit 0, 3197 lines; the two pre-existing
+sorries untouched; every new section-8 theorem axiom-clean):
+stall_failure_explained_antiMult CLOSED FULLY, NO SORRY. THE PREMISE'S
+FINAL FORM: stallAntiMultHyp (the count form) + stallAntiMultHypPair
+(the pairwise form) + the equivalence (antiMult_count_to_pair
+unconditional; antiMult_pair_to_count under the support's Nodup via
+the new generic filter_le_one_of_pairwise); subsumes hfullCS
+(strictly stronger, independent of the refuted certificate). THE
+STRUCTURAL DISCOVERY (antiMult_lone): the owner's own cube covers
+it, so the all-support count <= 1 COLLAPSES TO A PARTITION - every
+chosen tight cube contains exactly its owner - much stronger than
+the charge-tree arithmetic aimed for, and WHY the theorem closes
+outright. THE ROUTE: the partition forbids any demoted mass on a
+promoted tight cube -> antiMult_rise_zero (every promotion unpaid,
+strictly +1 on p-covering cubes) -> P = 0 -> the mass-net clause
+forces D = 0 -> every demoted weight 0 -> the collision cube's load
+untouched (= cap via htight + loadW_adjust_parts) -> the witness's
+own headroom clause (<= cap - 1) contradicts 1 <= cap. THE
+EXCLUSIONS: BOTH VERIFIED (the 6.5 demotee 0111 rides two chosen
+cubes; the section-7 demotee rides all three escapes - the new
+gw_cube_Z1/Z2/Z3 bank the three-escape geometry). THE HONEST
+REJECTION BANKED: the weight-dominance candidate formalized
+(antiMultWeightBound) AND rejected - fdNoWeightBound shows it
+excludes 6.5 BUT stall_failure_weightBound_refuted shows the
+section-7 falsifier SATISFIES it and still stalls (it binds the
+count, not the charge: 3*3=9 pays P=9) - the kernel rejected the
+cheaper premise. THE HONEST WEAKENING NOTE: the witness-relative
+promoted-only variant excludes both falsifiers too but closes only
+to P + k <= D - it does not close by this route (documented).
+THE NON-VACUITY: stated as the data-question filter (do the tower +
+OFF-ball families admit a tight choice with singleton
+support-multiplicity? at fractional rungs the pairing-cube geometry
+is 2-3-pointed) - SUBAGENT NV SPAWNED
+(ses_dc1d89e1affe1kpmPiszgvQAbE): antimult_check.py - the
+private-tight-cube search per support point at the toy windows (the
+partition form makes the check cheap: a cube covers exactly {q} iff
+its covered support weight = wt(q)). STEP 1'S STATUS NOW: the
+soundness half CLOSED under the strengthened premise (the same
+honest shape as the TrackInvC repair: the refuted form -> the
+corrected form + the named filter); the fork: NV's verdict decides
+non-vacuous-at-the-toy-windows vs closed-but-vacuous (the next
+premise's datum). STILL IN FLIGHT: BR3-c-beta assembly (ReceiptTau14),
+N12N10 (the generality instances); the sweep grinding.
+- No P vs NP claim. Circle unchanged.
