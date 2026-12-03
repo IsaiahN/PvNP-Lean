@@ -15185,3 +15185,18 @@ open (the closure queue resolved: 12 proven + 1 refuted-marked; B2's LP
 remainder parked for the gateways' later pass). The proofs hold
 (terminal-shaped).
 - No P vs NP claim. Circle unchanged.
+
+RUN 403 - THE SWEEP KILLED AND RELAUNCHED DETACHED (the infrastructure
+lesson banked): the background shell's 600s timeout SIGTERMed the
+orchestrator parent AND the whole child tree (Windows console
+termination propagates) - the first victory-lap launch died at ~10 min
+with ZERO completed rungs and zero JSONL rows (no data lost - nothing
+had landed). THE RELAUNCH: Start-Process DETACHED (no console tie, the
+output redirected to victory_lap_n16_sweep.log/.err) - the sweep now
+survives the shells' timeouts; the beat's monitor reads the log +
+JSONL, never owns the process. THE FIRST SPANNS CONFIRMED: one python
+(763 MB, the parent's bootstrap) at the 8s check - the children spawn
+after the cross-check. THE QUEUE MECHANICS: the parent spawns s=16..20
+first, then s=21..24 as slots free - the detached parent completes the
+full s=16..24 range unattended.
+- No P vs NP claim. Circle unchanged.
