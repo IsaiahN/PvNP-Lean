@@ -15104,3 +15104,41 @@ B5:$LASTEXITCODE = 0 at the last completed pass (the one sorry = the
 named remainder). THE ENDGAME SHAPE: the closure's skeleton landed
 mostly-proven; the final component's tactic-pass in flight.
 - No P vs NP claim. Circle unchanged.
+
+RUN 399 - SUBAGENT F LANDED: THE BANKED TARGET REFUTED (the kernel-check's
+objective arbiter fired - a REAL mathematical catch, the body's most
+significant finding since the gateway): trackInv_all : forall s, TrackInv s
+is FALSE AS STATED, and Block5 now carries the kernel-checked PROOF of the
+negation. THE REFUTATION (trackInv_ge_one_false, verified exit 0): for
+every s >= 1, the all-any term (List.replicate n Lit.any, a legal 1-term
+DNF padded to s terms) evaluates TRUE on every point of any all-SAT
+uniform certificate (termSat_allAny + dnfVal_of_term_true), so the
+resistance clause fails - the all-SAT clause and the resistance clause
+are JOINTLY INCONSISTENT at s >= 1. not_trackInv_all derives the negation
+of the exact banked statement. THE INVARIANT-FORM DECISION (the
+honesty analysis resolved): (1) the dual-mass half was NEVER the blocker
+- certHyps_of_mem + hext_of_mem (proven) show one_step fires for any
+distinct SAT point; (2) the DNF-resistance half is REFUTABLE not merely
+underivable - the bug is TrackInv's ALL-SAT clause: the receipts' actual
+anticheckers (A8 includes the FALSE point; Receipt8/ReceiptGeneral) use
+MIXED ON/OFF sets - erring on an OFF point is exactly what resists
+all-any. THE HONEST POSITIVE CLOSURE: TrackInvC (the corrected invariant:
+uniform length + MutuallySep + resistance, all-SAT dropped) with
+trackInvC_one : TrackInvC 1 FULLY PROVEN (via Solution.lean's
+kernel-proven receipt_general + the length-mismatch route termSat_len_ne)
++ trackInv_zero : TrackInv 0 (the base case genuinely holds: the '1000'
+singleton vs the empty DNF). THE REMAINING GAP NAMED PRECISELY: the
+corrected invariant's step s -> s+1 needs the rule's actual selection
+argument - it exists only at the fixed widths (Rung2.lean's ReceiptRung2
+at n=8, Rung5.lean's ReceiptRung5), not for all s; ExtConcls carries no
+(s+1)-term-DNF statement and none could over the banked all-SAT form.
+THE FINAL STATE: Block5 exit 0; 1 sorry = the ANNOTATED FALSE MARKER on
+trackInv_all (the comment: nothing downstream may consume this theorem -
+it is false); zero sorries anywhere else; 12 new kernel-checked theorems
++ 1 def. THE BODY'S LEDGER SETTLES: B0/B1b/B3/B4 zero-sorry; B2's 1 named
+LP remainder; B5's 1 false-marker (not a gap); the old 13-remainder queue
+RESOLVED: 12 proven, 1 refuted-and-marked. THE COME-BACK LIST GROWS: the
+TrackInvC-step (the corrected invariant's all-s generalization) joins the
+n=18+ windows. THE VICTORY LAP (the user's decision, after the proofs):
+the proofs' state is now terminal-shaped - the sweep proceeds next beat.
+- No P vs NP claim. Circle unchanged.
