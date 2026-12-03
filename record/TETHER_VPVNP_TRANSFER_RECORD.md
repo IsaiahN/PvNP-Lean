@@ -16411,3 +16411,44 @@ run 450); NV (the non-vacuity check) in flight; BR3-c-beta
 assembly + N12N10 in their read/generation phases (no file deltas
 yet). The falsifier watch armed; D16 standing by.
 - No P vs NP claim. Circle unchanged.
+
+RUN 452 - SUBAGENT NV LANDED: THE NON-VACUITY FORK RESOLVED WITH A
+DECISIVE FINDING (verified: antimult_check.py exit 0 in 53.9s, 11
+runs, all reconstructions cross-checked against the banked rows -
+no drift; the bank at antimult_check.json): (1) TEN OF ELEVEN RUNGS:
+hAntiMult SATISFIABLE (the private-tight-cube fraction 1.00 at every
+integral rung across n=8/10/12 - STEP 1'S CLOSURE IS NON-VACUOUS AT
+EVERY INTEGRAL RUNG); (2) THE ONE FRACTIONAL RUNG (12,10), nu* =
+10.5: FAILS - 9/12 support points have private tight cubes; THE 3
+WITHOUT ARE PRECISELY THE THREE HALF-WEIGHT OWNERS
+(101100100100/101100001000/101100000101, w = 0.5 each) - each covered
+by many tight cubes (224/96/224) but EVERY ONE carries a second
+support member - THE DERIVABLE COROLLARY BITING EXACTLY AS EXPECTED:
+a private tight cube's load is exactly w(q), so a half-weight point
+CANNOT own one - its mass must be PAIRED to reach cap; the 272
+2-pointed tight cubes are the pairings among the three half-points
+and their unit-weight partners - THE PAIRING-CUBE STRUCTURE THE
+section-8 HEADER ANTICIPATED, OBSERVED IN THE DATA; full CS holds
+(fraction 1.00 - the premise is not the blocker); the geometry is
+2-POINTED (none 3-pointed at this window). THE CONSEQUENCE (the
+filter datum, not a proof): the anti-multiplicity premise is
+vacuous-safe at every integral rung but CLOSED-BUT-VACUOUS AT THE
+FRACTIONAL RUNG - the real certificate family there does NOT admit
+a partition tight choice; the fractional rung needs its next
+premise: THE PAIRING-CHARGE FORM (whatever weakens
+anti-multiplicity to the pairing structure - the bounded-multiplicity
+per support point rather than <= 1 chosen cube). SUBAGENT K5 SPAWNED
+(ses_dc2a69b5affeHJ4i0n4gFJbWqFdw): the fractional-rung premise -
+(1) THE ACYCLICITY DATUM FIRST (the python check: the pairing graph
+among the 12 support points via the 2-pointed cubes at (12,10) - a
+FOREST closes the augmenting argument, a CYCLE names the next
+obstruction), (2) the Lean premise (the pairing-charge form: the
+chosen cubes' member-sets sum to cap automatically (tightness); the
+charge tree over the pairing graph; the acyclicity (or the bounded-
+multiplicity-per-weight form) as the hypothesis), (3) the theorem at
+the fractional rungs under it. THE LADDER'S STEP-1 SHAPE NOW: the
+integral rungs closed + non-vacuous; the fractional rungs = the
+pairing structure (the last premise, the data-informed geometry
+banked). STILL IN FLIGHT: BR3-c-beta assembly (ReceiptTau14),
+N12N10; the sweep grinding.
+- No P vs NP claim. Circle unchanged.

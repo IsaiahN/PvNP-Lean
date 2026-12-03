@@ -1,0 +1,1083 @@
+{
+ "meta": {
+  "instrument": "antimult_check.py - the anti-multiplicity premise's non-vacuity check at the toy windows (the Block2 \u00a78 open data question)",
+  "premise": "stallAntiMultHyp: each support point lies in <= 1 CHOSEN tight cube; via antiMult_lone the partition form - every chosen tight cube contains exactly its owner",
+  "test": "a valid tight choice covering ALL support points with no support point in two chosen cubes exists IFF every support point q has a PRIVATE TIGHT cube (tight = its covered support weight = cap; private = it contains no other support point). Necessity: q's chosen cube's other support member would sit in two chosen cubes. Sufficiency: the private cubes are distinct (owners differ, each contains only its owner) and cover everything. Structural corollary (derivable): a private tight cube's load is exactly w(q), so it exists only if w(q) = cap.",
+  "cap_method": "cap = 1.0 in packing_lp's normalization (its constraint is b_ub = ones: every admissible pattern's covered support weight <= 1; nu* is the mass at that scale; the Lean scaled-integer cap is its lift, the receipt form 2*M = cap*(2s+1) with cap = 1 at the fractional rung). Sanity: cap_max_load_sanity = the max admissible-cube support load at the LP optimum, read back ~ cap.",
+  "reconstruction": "the bank d_checker_results.json stores sizes + cover events but NOT the A-sets or the weights w - the verbatim loop (packing_lp -> nu*>s ? WITNESS : integer_cover -> errs[0] append) is re-run per rung via d_checker's exec-head (build_masks / vec_covers_flags / admissible_mask reused) and CROSS-CHECKED vs the banked row (A_size, on, off, nu*, verdict); any mismatch aborts exit 1",
+  "rungs": [
+   "8,2",
+   "8,3",
+   "8,4",
+   "10,2",
+   "10,3",
+   "10,4",
+   "12,2",
+   "12,3",
+   "12,4",
+   "12,9",
+   "12,10"
+  ],
+  "fractional_rungs": [
+   "12,10"
+  ],
+  "honesty": "FILTER-check: per-rung EMPIRICAL data feeding the Block2 \u00a78 open data question, NOT a proof and NOT a non-vacuity proof; a FAILS verdict means the anti-mult theorem is closed-but-vacuous at that rung (the fractional rungs' next premise needed). No P vs NP claim anywhere.",
+  "runtime_total_s": 53.9
+ },
+ "runs": [
+  {
+   "n": 8,
+   "s": 2,
+   "verdict": "SATISFIABLE (hAntiMult HOLDS: every support point owns a private tight cube - the choice = one per owner, a partition)",
+   "cap": 1.0,
+   "cap_method": "cap = 1.0 in packing_lp's normalization (its constraint is b_ub = ones: every admissible pattern's covered support weight <= 1; nu* is the mass at that scale; the Lean scaled-integer cap is its lift, the receipt form 2*M = cap*(2s+1) with cap = 1 at the fractional rung). Sanity: cap_max_load_sanity = the max admissible-cube support load at the LP optimum, read back ~ cap.",
+   "cap_max_load_sanity": 1.0,
+   "nu_star": 3.0,
+   "mass_ratio_check": [
+    6.0,
+    "vs cap*(2s+1) =",
+    5.0
+   ],
+   "support_size": 3,
+   "zero_weight_on_points": 0,
+   "support": [
+    {
+     "point": "01000000",
+     "weight": 1.0
+    },
+    {
+     "point": "10000000",
+     "weight": 1.0
+    },
+    {
+     "point": "10100100",
+     "weight": 1.0
+    }
+   ],
+   "tight_cube_count": 320,
+   "tight_cube_multiplicity_hist": {
+    "1": 320
+   },
+   "full_cs_fraction": 1.0,
+   "private_tight_cube_fraction": 1.0,
+   "support_points_with_private_tight_cube": 3,
+   "blocked_owners": [],
+   "per_point": [
+    {
+     "point": "01000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 128,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "10000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 64,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "10100100",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 128,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    }
+   ],
+   "reconstruction_crosscheck": {
+    "A_size": true,
+    "on": true,
+    "off": true,
+    "verdict": true,
+    "nu_star": true
+   },
+   "elapsed_s": 0.1
+  },
+  {
+   "n": 8,
+   "s": 3,
+   "verdict": "SATISFIABLE (hAntiMult HOLDS: every support point owns a private tight cube - the choice = one per owner, a partition)",
+   "cap": 1.0,
+   "cap_method": "cap = 1.0 in packing_lp's normalization (its constraint is b_ub = ones: every admissible pattern's covered support weight <= 1; nu* is the mass at that scale; the Lean scaled-integer cap is its lift, the receipt form 2*M = cap*(2s+1) with cap = 1 at the fractional rung). Sanity: cap_max_load_sanity = the max admissible-cube support load at the LP optimum, read back ~ cap.",
+   "cap_max_load_sanity": 1.0,
+   "nu_star": 4.0,
+   "mass_ratio_check": [
+    8.0,
+    "vs cap*(2s+1) =",
+    7.0
+   ],
+   "support_size": 4,
+   "zero_weight_on_points": 0,
+   "support": [
+    {
+     "point": "01000000",
+     "weight": 1.0
+    },
+    {
+     "point": "10000000",
+     "weight": 1.0
+    },
+    {
+     "point": "10100100",
+     "weight": 1.0
+    },
+    {
+     "point": "10101000",
+     "weight": 1.0
+    }
+   ],
+   "tight_cube_count": 416,
+   "tight_cube_multiplicity_hist": {
+    "1": 416
+   },
+   "full_cs_fraction": 1.0,
+   "private_tight_cube_fraction": 1.0,
+   "support_points_with_private_tight_cube": 4,
+   "blocked_owners": [],
+   "per_point": [
+    {
+     "point": "01000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 128,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "10000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 64,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "10100100",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 96,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "10101000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 128,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    }
+   ],
+   "reconstruction_crosscheck": {
+    "A_size": true,
+    "on": true,
+    "off": true,
+    "verdict": true,
+    "nu_star": true
+   },
+   "elapsed_s": 0.1
+  },
+  {
+   "n": 8,
+   "s": 4,
+   "verdict": "SATISFIABLE (hAntiMult HOLDS: every support point owns a private tight cube - the choice = one per owner, a partition)",
+   "cap": 1.0,
+   "cap_method": "cap = 1.0 in packing_lp's normalization (its constraint is b_ub = ones: every admissible pattern's covered support weight <= 1; nu* is the mass at that scale; the Lean scaled-integer cap is its lift, the receipt form 2*M = cap*(2s+1) with cap = 1 at the fractional rung). Sanity: cap_max_load_sanity = the max admissible-cube support load at the LP optimum, read back ~ cap.",
+   "cap_max_load_sanity": 1.0,
+   "nu_star": 5.0,
+   "mass_ratio_check": [
+    10.0,
+    "vs cap*(2s+1) =",
+    9.0
+   ],
+   "support_size": 5,
+   "zero_weight_on_points": 0,
+   "support": [
+    {
+     "point": "01000000",
+     "weight": 1.0
+    },
+    {
+     "point": "10000000",
+     "weight": 1.0
+    },
+    {
+     "point": "10100100",
+     "weight": 1.0
+    },
+    {
+     "point": "10101000",
+     "weight": 1.0
+    },
+    {
+     "point": "11100010",
+     "weight": 1.0
+    }
+   ],
+   "tight_cube_count": 249,
+   "tight_cube_multiplicity_hist": {
+    "1": 249
+   },
+   "full_cs_fraction": 1.0,
+   "private_tight_cube_fraction": 1.0,
+   "support_points_with_private_tight_cube": 5,
+   "blocked_owners": [],
+   "per_point": [
+    {
+     "point": "01000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 64,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "10000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 32,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "10100100",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 20,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "10101000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 5,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "11100010",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 128,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    }
+   ],
+   "reconstruction_crosscheck": {
+    "A_size": true,
+    "on": true,
+    "off": true,
+    "verdict": true,
+    "nu_star": true
+   },
+   "elapsed_s": 0.2
+  },
+  {
+   "n": 10,
+   "s": 2,
+   "verdict": "SATISFIABLE (hAntiMult HOLDS: every support point owns a private tight cube - the choice = one per owner, a partition)",
+   "cap": 1.0,
+   "cap_method": "cap = 1.0 in packing_lp's normalization (its constraint is b_ub = ones: every admissible pattern's covered support weight <= 1; nu* is the mass at that scale; the Lean scaled-integer cap is its lift, the receipt form 2*M = cap*(2s+1) with cap = 1 at the fractional rung). Sanity: cap_max_load_sanity = the max admissible-cube support load at the LP optimum, read back ~ cap.",
+   "cap_max_load_sanity": 1.0,
+   "nu_star": 3.0,
+   "mass_ratio_check": [
+    6.0,
+    "vs cap*(2s+1) =",
+    5.0
+   ],
+   "support_size": 3,
+   "zero_weight_on_points": 0,
+   "support": [
+    {
+     "point": "0100000000",
+     "weight": 1.0
+    },
+    {
+     "point": "1000000000",
+     "weight": 1.0
+    },
+    {
+     "point": "1010010000",
+     "weight": 1.0
+    }
+   ],
+   "tight_cube_count": 1280,
+   "tight_cube_multiplicity_hist": {
+    "1": 1280
+   },
+   "full_cs_fraction": 1.0,
+   "private_tight_cube_fraction": 1.0,
+   "support_points_with_private_tight_cube": 3,
+   "blocked_owners": [],
+   "per_point": [
+    {
+     "point": "0100000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 512,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "1000000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 256,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "1010010000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 512,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    }
+   ],
+   "reconstruction_crosscheck": {
+    "A_size": true,
+    "on": true,
+    "off": true,
+    "verdict": true,
+    "nu_star": true
+   },
+   "elapsed_s": 0.1
+  },
+  {
+   "n": 10,
+   "s": 3,
+   "verdict": "SATISFIABLE (hAntiMult HOLDS: every support point owns a private tight cube - the choice = one per owner, a partition)",
+   "cap": 1.0,
+   "cap_method": "cap = 1.0 in packing_lp's normalization (its constraint is b_ub = ones: every admissible pattern's covered support weight <= 1; nu* is the mass at that scale; the Lean scaled-integer cap is its lift, the receipt form 2*M = cap*(2s+1) with cap = 1 at the fractional rung). Sanity: cap_max_load_sanity = the max admissible-cube support load at the LP optimum, read back ~ cap.",
+   "cap_max_load_sanity": 1.0,
+   "nu_star": 4.0,
+   "mass_ratio_check": [
+    8.0,
+    "vs cap*(2s+1) =",
+    7.0
+   ],
+   "support_size": 4,
+   "zero_weight_on_points": 0,
+   "support": [
+    {
+     "point": "0100000000",
+     "weight": 1.0
+    },
+    {
+     "point": "1000000000",
+     "weight": 1.0
+    },
+    {
+     "point": "1010010000",
+     "weight": 1.0
+    },
+    {
+     "point": "1010100000",
+     "weight": 1.0
+    }
+   ],
+   "tight_cube_count": 1664,
+   "tight_cube_multiplicity_hist": {
+    "1": 1664
+   },
+   "full_cs_fraction": 1.0,
+   "private_tight_cube_fraction": 1.0,
+   "support_points_with_private_tight_cube": 4,
+   "blocked_owners": [],
+   "per_point": [
+    {
+     "point": "0100000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 512,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "1000000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 256,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "1010010000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 384,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "1010100000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 512,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    }
+   ],
+   "reconstruction_crosscheck": {
+    "A_size": true,
+    "on": true,
+    "off": true,
+    "verdict": true,
+    "nu_star": true
+   },
+   "elapsed_s": 0.2
+  },
+  {
+   "n": 10,
+   "s": 4,
+   "verdict": "SATISFIABLE (hAntiMult HOLDS: every support point owns a private tight cube - the choice = one per owner, a partition)",
+   "cap": 1.0,
+   "cap_method": "cap = 1.0 in packing_lp's normalization (its constraint is b_ub = ones: every admissible pattern's covered support weight <= 1; nu* is the mass at that scale; the Lean scaled-integer cap is its lift, the receipt form 2*M = cap*(2s+1) with cap = 1 at the fractional rung). Sanity: cap_max_load_sanity = the max admissible-cube support load at the LP optimum, read back ~ cap.",
+   "cap_max_load_sanity": 1.0,
+   "nu_star": 5.0,
+   "mass_ratio_check": [
+    10.0,
+    "vs cap*(2s+1) =",
+    9.0
+   ],
+   "support_size": 5,
+   "zero_weight_on_points": 0,
+   "support": [
+    {
+     "point": "0100000000",
+     "weight": 1.0
+    },
+    {
+     "point": "1000000000",
+     "weight": 1.0
+    },
+    {
+     "point": "1010010000",
+     "weight": 1.0
+    },
+    {
+     "point": "1010100000",
+     "weight": 1.0
+    },
+    {
+     "point": "1011000000",
+     "weight": 1.0
+    }
+   ],
+   "tight_cube_count": 1568,
+   "tight_cube_multiplicity_hist": {
+    "1": 1568
+   },
+   "full_cs_fraction": 1.0,
+   "private_tight_cube_fraction": 1.0,
+   "support_points_with_private_tight_cube": 5,
+   "blocked_owners": [],
+   "per_point": [
+    {
+     "point": "0100000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 512,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "1000000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 256,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "1010010000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 192,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "1010100000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 96,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "1011000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 512,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    }
+   ],
+   "reconstruction_crosscheck": {
+    "A_size": true,
+    "on": true,
+    "off": true,
+    "verdict": true,
+    "nu_star": true
+   },
+   "elapsed_s": 0.4
+  },
+  {
+   "n": 12,
+   "s": 2,
+   "verdict": "SATISFIABLE (hAntiMult HOLDS: every support point owns a private tight cube - the choice = one per owner, a partition)",
+   "cap": 1.0,
+   "cap_method": "cap = 1.0 in packing_lp's normalization (its constraint is b_ub = ones: every admissible pattern's covered support weight <= 1; nu* is the mass at that scale; the Lean scaled-integer cap is its lift, the receipt form 2*M = cap*(2s+1) with cap = 1 at the fractional rung). Sanity: cap_max_load_sanity = the max admissible-cube support load at the LP optimum, read back ~ cap.",
+   "cap_max_load_sanity": 1.0,
+   "nu_star": 3.0,
+   "mass_ratio_check": [
+    6.0,
+    "vs cap*(2s+1) =",
+    5.0
+   ],
+   "support_size": 3,
+   "zero_weight_on_points": 0,
+   "support": [
+    {
+     "point": "010000000000",
+     "weight": 1.0
+    },
+    {
+     "point": "100000000000",
+     "weight": 1.0
+    },
+    {
+     "point": "101001000000",
+     "weight": 1.0
+    }
+   ],
+   "tight_cube_count": 5120,
+   "tight_cube_multiplicity_hist": {
+    "1": 5120
+   },
+   "full_cs_fraction": 1.0,
+   "private_tight_cube_fraction": 1.0,
+   "support_points_with_private_tight_cube": 3,
+   "blocked_owners": [],
+   "per_point": [
+    {
+     "point": "010000000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 2048,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "100000000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 1024,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101001000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 2048,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    }
+   ],
+   "reconstruction_crosscheck": {
+    "A_size": true,
+    "on": true,
+    "off": true,
+    "verdict": true,
+    "nu_star": true
+   },
+   "elapsed_s": 1.6
+  },
+  {
+   "n": 12,
+   "s": 3,
+   "verdict": "SATISFIABLE (hAntiMult HOLDS: every support point owns a private tight cube - the choice = one per owner, a partition)",
+   "cap": 1.0,
+   "cap_method": "cap = 1.0 in packing_lp's normalization (its constraint is b_ub = ones: every admissible pattern's covered support weight <= 1; nu* is the mass at that scale; the Lean scaled-integer cap is its lift, the receipt form 2*M = cap*(2s+1) with cap = 1 at the fractional rung). Sanity: cap_max_load_sanity = the max admissible-cube support load at the LP optimum, read back ~ cap.",
+   "cap_max_load_sanity": 1.0,
+   "nu_star": 4.0,
+   "mass_ratio_check": [
+    8.0,
+    "vs cap*(2s+1) =",
+    7.0
+   ],
+   "support_size": 4,
+   "zero_weight_on_points": 0,
+   "support": [
+    {
+     "point": "010000000000",
+     "weight": 1.0
+    },
+    {
+     "point": "100000000000",
+     "weight": 1.0
+    },
+    {
+     "point": "101001000000",
+     "weight": 1.0
+    },
+    {
+     "point": "101010000000",
+     "weight": 1.0
+    }
+   ],
+   "tight_cube_count": 6656,
+   "tight_cube_multiplicity_hist": {
+    "1": 6656
+   },
+   "full_cs_fraction": 1.0,
+   "private_tight_cube_fraction": 1.0,
+   "support_points_with_private_tight_cube": 4,
+   "blocked_owners": [],
+   "per_point": [
+    {
+     "point": "010000000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 2048,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "100000000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 1024,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101001000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 1536,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101010000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 2048,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    }
+   ],
+   "reconstruction_crosscheck": {
+    "A_size": true,
+    "on": true,
+    "off": true,
+    "verdict": true,
+    "nu_star": true
+   },
+   "elapsed_s": 2.0
+  },
+  {
+   "n": 12,
+   "s": 4,
+   "verdict": "SATISFIABLE (hAntiMult HOLDS: every support point owns a private tight cube - the choice = one per owner, a partition)",
+   "cap": 1.0,
+   "cap_method": "cap = 1.0 in packing_lp's normalization (its constraint is b_ub = ones: every admissible pattern's covered support weight <= 1; nu* is the mass at that scale; the Lean scaled-integer cap is its lift, the receipt form 2*M = cap*(2s+1) with cap = 1 at the fractional rung). Sanity: cap_max_load_sanity = the max admissible-cube support load at the LP optimum, read back ~ cap.",
+   "cap_max_load_sanity": 1.0,
+   "nu_star": 5.0,
+   "mass_ratio_check": [
+    10.0,
+    "vs cap*(2s+1) =",
+    9.0
+   ],
+   "support_size": 5,
+   "zero_weight_on_points": 0,
+   "support": [
+    {
+     "point": "010000000000",
+     "weight": 1.0
+    },
+    {
+     "point": "100000000000",
+     "weight": 1.0
+    },
+    {
+     "point": "101001000000",
+     "weight": 1.0
+    },
+    {
+     "point": "101010000000",
+     "weight": 1.0
+    },
+    {
+     "point": "101010100100",
+     "weight": 1.0
+    }
+   ],
+   "tight_cube_count": 7424,
+   "tight_cube_multiplicity_hist": {
+    "1": 7424
+   },
+   "full_cs_fraction": 1.0,
+   "private_tight_cube_fraction": 1.0,
+   "support_points_with_private_tight_cube": 5,
+   "blocked_owners": [],
+   "per_point": [
+    {
+     "point": "010000000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 2048,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "100000000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 1024,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101001000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 1536,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101010000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 768,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101010100100",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 2048,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    }
+   ],
+   "reconstruction_crosscheck": {
+    "A_size": true,
+    "on": true,
+    "off": true,
+    "verdict": true,
+    "nu_star": true
+   },
+   "elapsed_s": 3.6
+  },
+  {
+   "n": 12,
+   "s": 9,
+   "verdict": "SATISFIABLE (hAntiMult HOLDS: every support point owns a private tight cube - the choice = one per owner, a partition)",
+   "cap": 1.0,
+   "cap_method": "cap = 1.0 in packing_lp's normalization (its constraint is b_ub = ones: every admissible pattern's covered support weight <= 1; nu* is the mass at that scale; the Lean scaled-integer cap is its lift, the receipt form 2*M = cap*(2s+1) with cap = 1 at the fractional rung). Sanity: cap_max_load_sanity = the max admissible-cube support load at the LP optimum, read back ~ cap.",
+   "cap_max_load_sanity": 1.0,
+   "nu_star": 10.0,
+   "mass_ratio_check": [
+    20.0,
+    "vs cap*(2s+1) =",
+    19.0
+   ],
+   "support_size": 10,
+   "zero_weight_on_points": 2,
+   "support": [
+    {
+     "point": "010000000000",
+     "weight": 1.0
+    },
+    {
+     "point": "100000000000",
+     "weight": 1.0
+    },
+    {
+     "point": "101001000000",
+     "weight": 1.0
+    },
+    {
+     "point": "101010000000",
+     "weight": 1.0
+    },
+    {
+     "point": "101010100100",
+     "weight": 1.0
+    },
+    {
+     "point": "101010101000",
+     "weight": 1.0
+    },
+    {
+     "point": "101011100010",
+     "weight": 1.0
+    },
+    {
+     "point": "101011101100",
+     "weight": 1.0
+    },
+    {
+     "point": "101100010000",
+     "weight": 1.0
+    },
+    {
+     "point": "101100000100",
+     "weight": 1.0
+    }
+   ],
+   "tight_cube_count": 7448,
+   "tight_cube_multiplicity_hist": {
+    "1": 7448
+   },
+   "full_cs_fraction": 1.0,
+   "private_tight_cube_fraction": 1.0,
+   "support_points_with_private_tight_cube": 10,
+   "blocked_owners": [],
+   "per_point": [
+    {
+     "point": "010000000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 2048,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "100000000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 1024,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101001000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 768,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101010000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 384,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101010100100",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 240,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101010101000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 36,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101011100010",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 56,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101011101100",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 668,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101100010000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 1328,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101100000100",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 896,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    }
+   ],
+   "reconstruction_crosscheck": {
+    "A_size": true,
+    "on": true,
+    "off": true,
+    "verdict": true,
+    "nu_star": true
+   },
+   "elapsed_s": 18.6
+  },
+  {
+   "n": 12,
+   "s": 10,
+   "verdict": "FAILS (hAntiMult FAILS at this rung: 3/12 support points lack a private tight cube)",
+   "cap": 1.0,
+   "cap_method": "cap = 1.0 in packing_lp's normalization (its constraint is b_ub = ones: every admissible pattern's covered support weight <= 1; nu* is the mass at that scale; the Lean scaled-integer cap is its lift, the receipt form 2*M = cap*(2s+1) with cap = 1 at the fractional rung). Sanity: cap_max_load_sanity = the max admissible-cube support load at the LP optimum, read back ~ cap.",
+   "cap_max_load_sanity": 1.0,
+   "nu_star": 10.5,
+   "mass_ratio_check": [
+    21.0,
+    "vs cap*(2s+1) =",
+    21.0
+   ],
+   "support_size": 12,
+   "zero_weight_on_points": 3,
+   "support": [
+    {
+     "point": "010000000000",
+     "weight": 1.0
+    },
+    {
+     "point": "100000000000",
+     "weight": 1.0
+    },
+    {
+     "point": "101001000000",
+     "weight": 1.0
+    },
+    {
+     "point": "101010000000",
+     "weight": 1.0
+    },
+    {
+     "point": "101010100100",
+     "weight": 1.0
+    },
+    {
+     "point": "101010101000",
+     "weight": 1.0
+    },
+    {
+     "point": "101011100010",
+     "weight": 1.0
+    },
+    {
+     "point": "101011101100",
+     "weight": 1.0
+    },
+    {
+     "point": "101100010000",
+     "weight": 1.0
+    },
+    {
+     "point": "101100100100",
+     "weight": 0.5
+    },
+    {
+     "point": "101100001000",
+     "weight": 0.5
+    },
+    {
+     "point": "101100000101",
+     "weight": 0.5
+    }
+   ],
+   "tight_cube_count": 6088,
+   "tight_cube_multiplicity_hist": {
+    "1": 5816,
+    "2": 272
+   },
+   "full_cs_fraction": 1.0,
+   "private_tight_cube_fraction": 0.75,
+   "support_points_with_private_tight_cube": 9,
+   "blocked_owners": [
+    {
+     "point": "101100100100",
+     "weight": 0.5,
+     "tight_cubes_covering_it": 224,
+     "has_private_cube_non_tight": true
+    },
+    {
+     "point": "101100001000",
+     "weight": 0.5,
+     "tight_cubes_covering_it": 96,
+     "has_private_cube_non_tight": true
+    },
+    {
+     "point": "101100000101",
+     "weight": 0.5,
+     "tight_cubes_covering_it": 224,
+     "has_private_cube_non_tight": true
+    }
+   ],
+   "per_point": [
+    {
+     "point": "010000000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 2048,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "100000000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 1024,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101001000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 768,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101010000000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 384,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101010100100",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 144,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101010101000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 36,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101011100010",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 56,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101011101100",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 668,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101100010000",
+     "weight": 1.0,
+     "tight_cubes_covering_it": 688,
+     "has_tight_cube": true,
+     "has_private_tight_cube": true
+    },
+    {
+     "point": "101100100100",
+     "weight": 0.5,
+     "tight_cubes_covering_it": 224,
+     "has_tight_cube": true,
+     "has_private_tight_cube": false
+    },
+    {
+     "point": "101100001000",
+     "weight": 0.5,
+     "tight_cubes_covering_it": 96,
+     "has_tight_cube": true,
+     "has_private_tight_cube": false
+    },
+    {
+     "point": "101100000101",
+     "weight": 0.5,
+     "tight_cubes_covering_it": 224,
+     "has_tight_cube": true,
+     "has_private_tight_cube": false
+    }
+   ],
+   "reconstruction_crosscheck": {
+    "A_size": true,
+    "on": true,
+    "off": true,
+    "verdict": true,
+    "nu_star": true
+   },
+   "elapsed_s": 22.0
+  }
+ ]
+}
