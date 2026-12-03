@@ -123,3 +123,10 @@ if __name__ == '__main__':
     page('LeanReceipts/README.md', 'The Lean Receipts - PvNP Lean', 'receipts.html', 'receipts')
     page('reverser_flag_notice.md', 'Reversers and Flag Discipline - PvNP Lean', 'reversers.html', 'rev')
     page('WHY.md', 'Why This Program Exists - PvNP Lean', 'why.html', 'why')
+    # RUN 428: the session's new paper-forms as pages (the corrected-chain consolidation +
+    # the three session paper-forms). The Lean blocks live as lean/ source in the repo;
+    # the hub cards link them by their GitHub blob paths.
+    page('record/data/corrected_chain_paper_form.md', 'The Corrected Invariant Chain - PvNP Lean', 'corrected_chain.html', 'corrected_chain')
+    page('record/data/trackinvc_step_paper_form.md', 'The TrackInvC Step Argument - PvNP Lean', 'trackinvc_step.html', 'trackinvc_step')
+    page('record/data/bridge_circuit_substrate_paper_form.md', 'The Circuit Substrate Bridge - PvNP Lean', 'bridge_circuit_substrate.html', 'bridge_circuit_substrate')
+    page('record/data/bridge_br3_ac0_rung_paper_form.md', 'The BR3 AC0 Rung Pricing - PvNP Lean', 'bridge_br3_ac0_rung.html', 'bridge_br3_ac0_rung')

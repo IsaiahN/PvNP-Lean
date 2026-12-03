@@ -6,7 +6,7 @@
 > Open items are priced, not held. This file is the glanceable status board; the full derivation
 > history lives in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 
-Last updated: 03 Dec 2026 (THIRTEEN Lean receipts kernel-certified (tau(14) >= 33: the n=14 extension complete, s=31/32 both integral WITNESS); the composition banked in 28s after the simp-hog bisection (the And-intro fix); the tier-1 filter deployment LIVE (10 web filters as Lean types); the region-width collapse law confirmed at two windows + one extension rung (11 predictions, 0 misses); the n=16 probe running with 5 pre-registered predictions)
+Last updated: 03 Dec 2026 (the corrected invariant chain consolidated (TrackInv refuted kernel-side: the all-any term kills the all-SAT clause; TrackInvC proven at rungs 0 and 1; the step's structure banked with the exact condition-F biconditional; the conditional closure SelC + the Route B scaffold with the free radius datum 2k < n); THREE kernel-refutations banked this session (TrackInv's all-SAT clause, B2's collision-only CS + the full-CS repair, ResistsC A3set 2); the bridge's rungs: BR1 banked, BR2's S0->S1 transport banked, BR3-a's AC0 schema + the exact M1-kill banked, BR3-b in flight; the n=16 sweep running with the falsifier watch + the D-checker armed)
 
 | Question | Status | Created | Last modified | Proof |
 |---|---|---|---|---|

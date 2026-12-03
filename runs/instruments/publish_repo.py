@@ -16,7 +16,10 @@ REPO = ROOT / 'PvNP-Lean'
 
 # ---------- the site pages ----------
 site_files = ['index.html', 'problem_space_graph.html', 'p_np_venn.html', 'proto_instrument.html',
-              'record.html', 'census.html', 'receipts.html', 'truth_table.html', 'reversers.html', 'why.html']
+              'record.html', 'census.html', 'receipts.html', 'truth_table.html', 'reversers.html', 'why.html',
+              # RUN 428: the corrected-chain consolidation + the session's paper-form pages
+              'corrected_chain.html', 'trackinvc_step.html',
+              'bridge_circuit_substrate.html', 'bridge_br3_ac0_rung.html']
 for f in site_files:
     src = ROOT / f
     if src.exists():
@@ -36,7 +39,7 @@ print('docs synced')
 
 # ---------- touch the README stamp ----------
 # The note below is the glanceable status-line's tail: keep it current per run.
-STAMP_NOTE = 'THIRTEEN Lean receipts kernel-certified (tau(14) >= 33: the n=14 extension complete, s=31/32 both integral WITNESS); the composition banked in 28s after the simp-hog bisection (the And-intro fix); the tier-1 filter deployment LIVE (10 web filters as Lean types); the region-width collapse law confirmed at two windows + one extension rung (11 predictions, 0 misses); the n=16 probe running with 5 pre-registered predictions'
+STAMP_NOTE = "the corrected invariant chain consolidated (TrackInv refuted kernel-side: the all-any term kills the all-SAT clause; TrackInvC proven at rungs 0 and 1; the step's structure banked with the exact condition-F biconditional; the conditional closure SelC + the Route B scaffold with the free radius datum 2k < n); THREE kernel-refutations banked this session (TrackInv's all-SAT clause, B2's collision-only CS + the full-CS repair, ResistsC A3set 2); the bridge's rungs: BR1 banked, BR2's S0->S1 transport banked, BR3-a's AC0 schema + the exact M1-kill banked, BR3-b in flight; the n=16 sweep running with the falsifier watch + the D-checker armed"
 readme = REPO / 'README.md'
 s = readme.read_text(encoding='utf-8')
 import datetime

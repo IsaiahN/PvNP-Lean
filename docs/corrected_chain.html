@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Corrected Invariant Chain - PvNP Lean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pvnp.css">
+</head>
+<body>
+<div class="pvnp-banner" id="pvnp-banner">
+  <span class="q">P = NP ?</span>
+  <span class="a">OPEN - ACTIVELY WORKED</span>
+  <span class="spill closed">CLOSED: RUNGS 1-5 + n=8 CEILING</span>
+  <span class="spill data">CLOSED: n=10 COLLAPSE (MIN DNF 13)</span>
+  <span class="spill progress">CURRENT: S=12 WITNESS ASSEMBLY</span>
+  <span class="note">no proof exists in either direction in this repository - every closed row links its machine-checked proof</span>
+</div>
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+<nav class="pvnp-sidebar" id="pvnp-sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
+  <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
+  <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
+  <a class="navlink" href="problem_space_graph.html"><span class="ico">▤</span><span class="label">Problem Space Graph</span></a>
+  <a class="navlink" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
+  <a class="navlink" href="proto_instrument.html"><span class="ico">◔</span><span class="label">Proto Instrument</span></a>
+  <a class="navlink" href="record.html"><span class="ico">≡</span><span class="label">Record</span></a>
+  <a class="navlink" href="census.html"><span class="ico">▦</span><span class="label">Census</span></a>
+  <a class="navlink" href="receipts.html"><span class="ico">✓</span><span class="label">Receipts</span></a>
+  <a class="navlink" href="truth_table.html"><span class="ico">⊞</span><span class="label">Truth Table</span></a>
+  <a class="navlink" href="reversers.html"><span class="ico">⇄</span><span class="label">Reversers</span></a>
+  <div class="side-sep"></div>
+  <div class="rail-link-title">GitHub</div>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Repository ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/issues" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Issues ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/discussions" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Discussions ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean#readme" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> About and method ↗</a>
+  <div class="side-foot">
+    <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
+  </div>
+</nav>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
+<main class="pvnp-doc">
+<h1>The Corrected Invariant Chain</h1>
+<h2>C1 - THE CORRECTED INVARIANT CHAIN: the consolidation paper-form (run 428)</h2>
+<h3>the session's mathematical content as ONE document: the refutation, the corrected invariant, the step, the conditional closure, the Route B scaffold, the three kernel-refutations, the bridge's rungs, and the honest open map</h3>
+<p><strong>Provenance:</strong> Block5.lean's refutation (run 399: <code>trackInv_ge_one_false</code>); Subagent H's</p>
+<p>step paper-form (<code>trackinvc_step_paper_form.md</code>, run 405); Subagent J's Block5c.lean (run</p>
+<p>409); Subagent M's Block5d.lean (run 416); Subagent L's Bridge.lean (run 419); the BR3</p>
+<p>pricing (<code>bridge_br3_ac0_rung_paper_form.md</code>, run 421); Subagent K's Block2 section-6 (run</p>
+<p>422); Subagent O's Block5e.lean (run 425); Subagent BR3-a's BridgeAc0.lean + Subagent N's</p>
+<p>ReceiptA3.lean (run 427). This document consolidates the session's landings into one chain;</p>
+<p>each constituent keeps its own paper-form as the deeper source.</p>
+<p>**TOY-INVARIANT AND FILTER WORK ONLY: this is the toy encoding's certificate algebra</p>
+<p>(satOfBits / dnfVal / termSat / Lit / covers over fixed-width Bool lists) plus the</p>
+<p>FILTERS-level ladder plans over it. It is NOT a complexity claim. There is NO P = NP and NO</p>
+<p>P != NP claim of any kind here or downstream. Every model, frame, schema, measure and</p>
+<p>conjecture below is a FILTER - an instrument for reading the receipts, the sweep and the</p>
+<p>harnesses, never a claim about SAT or circuits. A rung that fails is a banked negative.**</p>
+<hr>
+<h3>1. THE CORRECTED INVARIANT CHAIN</h3>
+<h4>1.1 The kernel-refutation of TrackInv (run 399)</h4>
+<p>The banked loop-closure target <code>trackInv_all : forall s, TrackInv s</code> is FALSE AS STATED,</p>
+<p>with the kernel-checked proof of the negation (<code>trackInv_ge_one_false</code>,</p>
+<p><code>not_trackInv_all</code>). The mechanism: for every s &gt;= 1, TrackInv's all-SAT clause forces every</p>
+<p>certificate point to satisfy <code>satOfBits a = true</code>; the 1-term all-any DNF</p>
+<p><code>List.replicate n Lit.any</code> (padded with s-1 empty terms) evaluates TRUE on every uniform</p>
+<p>point (<code>termSat_allAny</code> + <code>dnfVal_of_term_true</code>), so the resistance clause</p>
+<p>"every s-term DNF errs on some certificate point" fails - the all-SAT clause and the</p>
+<p>resistance clause are JOINTLY INCONSISTENT at s &gt;= 1. The receipts never had that shape:</p>
+<p>Receipt8 / <code>receipt_general</code> use MIXED ON/OFF anticheckers (A8 contains the FALSE point</p>
+<p><code>bitsOf 8 0</code>), with resistance semantics "every pattern errs on SOME point of the set";</p>
+<p>erring on an OFF point is exactly what resists all-any. Block5 keeps the falsified statement</p>
+<p>as an annotated FALSE MARKER: nothing downstream may consume it.</p>
+<h4>1.2 TrackInvC, the corrected form (proven at rungs 0 and 1)</h4>
+<p>Dropping the all-SAT clause gives the corrected invariant, on the same vocabulary:</p>
+<pre><code>TrackInvC s := exists n cert,
+  (uniform: every a in cert has length n) /\ MutuallySep cert /\
+  (resistance: every terms-list with terms.length = s errs on some a in cert,
+   i.e. dnfVal terms a &lt;&gt; satOfBits a)</code></pre>
+<p>Proven floors, both base conventions:</p>
+<ul>
+<li><strong>Rung 0:</strong> <code>trackInv_zero</code> (TrackInv 0: the '1000' singleton vs the empty DNF, which</li>
+</ul>
+<p>  evaluates FALSE, so any SAT point resists) and <code>trackInvC_zero</code> (TrackInvC 0: the</p>
+<p>  singleton ON certificate ['0100'] at n = 4, banked honestly in Block5d - no TrackInvC 0</p>
+<p>  existed anywhere before);</p>
+<ul>
+<li><strong>Rung 1:</strong> <code>trackInvC_one : TrackInvC 1</code>, FULLY PROVEN via Solution.lean's</li>
+</ul>
+<p>  kernel-proven <code>receipt_general</code> (the canonical 3-point antichecker <code>A3set(k)</code>, the</p>
+<p>  length-mismatch route <code>termSat_len_ne</code>).</p>
+<p>The open work is THE STEP: rung s to rung s+1, for all s (section 1.3-1.5).</p>
+<h4>1.3 The step's structural half (Block5c, run 409)</h4>
+<p>Block5c.lean compiles exit 0 (501 lines, ONE sorry = the selection argument, axiom-audited).</p>
+<p>The wiring splits exactly:</p>
+<ul>
+<li><strong>(a) Separation - DONE, kernel-checked.</strong> <code>offSeparated_of_ne</code> derives the entering</li>
+</ul>
+<p>  point's OFF-separation from mere <code>p &lt;&gt; b</code> (distinct Bool-lists differ at some index);</p>
+<p>  <code>sep_extend_last</code> lifts it across the append; uniformity rides <code>hplen: p.length = n</code>.</p>
+<ul>
+<li><strong>(b) The resistance transfer - CLOSED OUTRIGHT.</strong> <code>errsSet</code> (E(rest), both membership</li>
+</ul>
+<p>  directions), <code>errsSet_nonempty</code> (the resistance clause restated pointwise), the</p>
+<p>  constructive dichotomy <code>defeats_or_witness</code>, then <code>resistsC_extend</code> -&gt; <code>certInvC_extend</code></p>
+<p>  -&gt; <code>trackInvC_step</code>: the rung-s clause + the (F)-pair misclassification of p imply the</p>
+<p>  rung-(s+1) clause for <code>cert ++ [p]</code>, concluding the ACTUAL <code>TrackInvC (s+1)</code>.</p>
+<ul>
+<li><strong>The condition-F biconditional, EXACT:</strong> <code>defPairF_coversE</code> +</li>
+</ul>
+<p>  <code>coversE_defeats_of_noOver</code> + <code>defeats_cons_iff</code>. The glosses: the no-over-coverage on</p>
+<p>  FALSE points; no unrepairable OFF-err left in E(rest). Writing the (s+1)-term DNF as</p>
+<p>  <code>t :: rest</code>, the pair (rest, t) defeats cert iff <code>termSat t a = satOfBits a</code> for every</p>
+<p>  <code>a in E(rest)</code> - t label-covers rest's errs-set.</p>
+<ul>
+<li><strong>The batch re-cut, STATED AND WIRED</strong> (no silent one-point assumption; the data's A-set</li>
+</ul>
+<p>  grows by MORE than one point per rung): <code>BatchNew</code>, <code>mutuallySep_append_batch</code>,</p>
+<p>  <code>certInvC_extend_batch</code>, <code>trackInvC_step_batch</code>.</p>
+<ul>
+<li><strong>Route B's data predicates</strong> (FILTERS, no proof obligations, falsifier-keyed F3/F4):</li>
+</ul>
+<p>  <code>IsTowerPoint</code>, <code>TowerSkeleton</code>, <code>OffBallBand</code> (the 0.77-0.80 band), <code>TowerBallShape</code>,</p>
+<p>  <code>BallAdj</code>, <code>TowerEnters</code>.</p>
+<ul>
+<li><strong>THE ONE REMAINING OBLIGATION (the sorry, precisely named):</strong></li>
+</ul>
+<p>  <code>trackInvC_step_exists</code> - the SELECTION argument: given <code>CertInvC s n cert</code>, exhibit p</p>
+<p>  with <code>p not-in cert</code>, <code>p.length = n</code>, misclassifying every (F)-pair. Nothing banked</p>
+<p>  carries it: <code>errsSet_nonempty</code> is strictly weaker (E(rest) nonempty only), and no clause</p>
+<p>  of the old invariant or <code>ExtConcls</code> sees E(rest).</p>
+<h4>1.4 The conditional forall-s closure (Block5d, run 416)</h4>
+<p>Block5d.lean compiles exit 0 (275 lines, ZERO real sorries; axiom profile</p>
+<p>propext/Quot.sound/Classical.choice only, no sorryAx):</p>
+<ul>
+<li><strong><code>B5D.SelC</code></strong> - the verbatim forall-closure of <code>trackInvC_step_exists</code>'s conclusion</li>
+</ul>
+<p>  (freshness + length + the misclassification of EVERY (F)-pair), with TWO PINS:</p>
+<p>  <code>selC_iff_step_exists_all</code> (SelC &lt;-&gt; the forall-closure of the named sorry's statement:</p>
+<p>  no more, no less) and <code>trackInvC_step_exists_of_sel</code> (the one-line plug-in per instance);</p>
+<ul>
+<li><strong>The induction:</strong> <code>trackInvC_all_conditional : SelC -&gt; forall s, TrackInvC s</code> - the</li>
+</ul>
+<p>  Nat.rec from 0, the step EXACTLY ONE LINE (obtain (n, cert) via <code>trackInvC_iff_body.mp</code>,</p>
+<p>  apply hsel, apply <code>trackInvC_step</code>); plus <code>trackInvC_all_from_one_conditional</code> (the</p>
+<p>  from-1 variant - BOTH base conventions plug in);</p>
+<ul>
+<li><strong>NO FAKED WITNESS:</strong> the conditionality lives in SelC, stated precisely;</li>
+<li><strong>The batch variant banked as the primary-parallel:</strong> <code>SelCBatch</code> +</li>
+</ul>
+<p>  <code>trackInvC_all_batch_conditional</code>, with the honesty wrinkle pinned: the batch selection</p>
+<p>  is NOT reducible to the one-point selection (the erring batch point may vary with the</p>
+<p>  (F)-pair) - BUT THE CONVERSE IS PROVEN (<code>selCBatch_of_selC</code>: the singleton batch</p>
+<p>  satisfies BatchNew - internal separation vacuous, cross-separation via</p>
+<p>  <code>offSeparated_of_ne</code>).</p>
+<h4>1.5 The Route B scaffold (Block5e, run 425)</h4>
+<p>Block5e.lean compiles exit 0 (459 lines; the THREE intended sorries are D1/D2/D3, the named</p>
+<p>structural helpers). The reduction: IF the sweep's data confirms the tower + OFF-ball shape</p>
+<p>(<code>TowerBallShape</code>) and the entering point is an OFF point from the ball adjacent to the</p>
+<p>tower's new tip (<code>TowerEnters</code>), THEN the selection reduces to per-instance misclassification.</p>
+<ul>
+<li><strong>The provable halves, kernel-clean:</strong> freshness + length are direct conjuncts of</li>
+</ul>
+<p>  <code>TowerEnters</code>; the OFF-side reorientation (<code>satOfBits p = false</code> turns the target into</p>
+<p>  "the pair says TRUE on p"); <strong>the radius data are FREE - no empirical input</strong></p>
+<p>  (<code>ball_radius_pos</code> + <code>ball_tail_diff</code>: freshness + head agreement + equal lengths force</p>
+<p>  <code>2 * k &lt; n</code> and exhibit the tail position - a derivability surprise, banked).</p>
+<ul>
+<li><strong>THE TRANSFER ENGINE:</strong> <code>termSat_congr</code> (a full-width term firing on the ON tip fires on</li>
+</ul>
+<p>  any point agreeing at every fixed-literal index) -&gt; <code>dnfVal_congr_ball</code> (a full-width</p>
+<p>  HEAD-LOCKED term-list saying TRUE on the ON tip says TRUE on every ball point - notably</p>
+<p>  the tower's alternation is NOT consumed, only <code>BallAdj</code> + the tip's ON-ness) -&gt;</p>
+<p>  <code>misclass_of_headLocked</code> (the (F)-pair =&gt; says TRUE on the tip =&gt; head-lock carries it to</p>
+<p>  p =&gt; the err); <code>headLocked_of_covering</code> (the packing-form -&gt; the head-lock form);</p>
+<p>  <code>towerEnters_batch</code> (the singleton batch, kernel-clean).</p>
+<ul>
+<li><strong>The deliverable:</strong> <code>towerEnters_selC</code> matching <code>trackInvC_step</code>'s hF VERBATIM +</li>
+</ul>
+<p>  <code>towerEnters_step</code> (concluding the ACTUAL <code>TrackInvC (s+1)</code>) + <code>step_exists_of_towerEnters</code></p>
+<ul>
+<li>ALL conditional ONLY on D1+D2 (or D3).</li>
+<li><strong>The three named helpers, each consuming ONE precise sweep datum:</strong></li>
+<li><strong>D1</strong> <code>tail_headLocked_of_shape</code>: the old s-term tail pins no literal at position</li>
+</ul>
+<blockquote>= 2k (falsifier: one WITNESS row whose tail term pins a tail literal);</blockquote>
+<ul>
+<li><strong>D2</strong> <code>repair_headLocked_of_shape</code>: the repairing term is head-locked (the</li>
+</ul>
+<p>    isodiametric half: a tail-pinned repair cube splits the ball);</p>
+<ul>
+<li><strong>D3</strong> <code>ball_radius_covering</code>: the union, packing form - every (F)-pair term is</li>
+</ul>
+<p>    <code>Lit.any</code> beyond the tower head.</p>
+<ul>
+<li><strong>The step-2 attack's shape, fully scaffolded:</strong> the sweep's rows land -&gt; D1/D2's datum</li>
+</ul>
+<p>  checked -&gt; the helpers proved or refuted -&gt; <code>towerEnters_selC</code> -&gt; SelC -&gt; ONE LINE to</p>
+<p>  <code>trackInvC_all_conditional</code>.</p>
+<h3>2. THE THREE KERNEL-REFUTATIONS (the session's honesty ledger)</h3>
+<p>The kernel-checks refuted THREE banked statements this session - each one was the map</p>
+<p>correcting itself before the downstream consumed it.</p>
+<ul>
+<li><strong>(i) TrackInv's all-SAT clause (run 399).</strong> Refuted: the all-SAT clause and the</li>
+</ul>
+<p>  resistance clause are jointly inconsistent at s &gt;= 1 (the all-any term, section 1.1).</p>
+<p>  Machine-checked form: <code>trackInv_ge_one_false</code> + <code>not_trackInv_all</code> (Block5). Repair:</p>
+<p>  TrackInvC (the all-SAT clause dropped, the mixed ON/OFF semantics the receipts actually</p>
+<p>  have), proven at 0 and 1; the falsified statement retained as an annotated FALSE MARKER.</p>
+<ul>
+<li><strong>(ii) B2's collision-only CS (run 411).</strong> Refuted: <code>stall_failure_explained</code> AS WRITTEN</li>
+<li>the kernel-checked counterexample (<code>stall_failure_refuted</code>, Block2 line 771): n = 4,</li>
+</ul>
+<p>  cap = 2, s = 2, M = 5 (2*5 = 2*(2*2+1), the fractional rung holds), p = 0000 fresh, the</p>
+<p>  support 1000:2 + 0011:1 + 0101:1 + 0110:1 - ALL hypotheses hold (hfeas, hfrac, hp, hwell,</p>
+<p>  hcol, htight) YET stallCond FAILS: demote 1000 (the budget D = 2), promote each escape by</p>
+<p>  1 (P = 3) - all four clauses pass, the extended dual is feasible with mass M + 2. THE</p>
+<p>  BLOCKER: <code>htight</code> carries complementary slackness ONLY ON COLLISION CUBES - a support</p>
+<p>  point whose admissible cubes ALL carry slack promotes for free; the pairwise</p>
+<p>  OFF-separation keeps the promotions unshared; D = 2 &lt; P = 3. THE MISSING PREMISE: FULL CS</p>
+<p>  (every support point carries a tight admissible cube) - exactly the docstring's escape</p>
+<p>  structure (ii), the slack-promotion escape. Machine-checked form: <code>stall_failure_refuted</code></p>
+<p>  + section-5's fully-proven vocabulary (LitBetween, termSat_inter, loadW_ce, ceFeasible /</p>
+<p>  ceWellFormed / ceTight / ceStallNeg). THE REPAIR (run 422, Subagent K):</p>
+<p>  <code>stall_failure_explained_fullCS</code> - the theorem now carries <code>hfullCS</code>, the budget argument</p>
+<p>  (each tight cube's promotions STRICTLY paid: <code>tight_cube_budget_cov</code> /</p>
+<p>  <code>tight_cube_budget_nocov</code>; <code>loadW_adjust_parts</code>; <code>demotedLoadOn_ge</code> /</p>
+<p>  <code>promotedLoadOn_ge</code>; <code>wsum_adjust_parts</code>; <code>certificate_mass_net</code>; omega against the</p>
+<p>  witness's D &lt;= P clause) - and the EXCLUSION CHECK <code>ceNoFullCS</code>: the section-5 falsifier</p>
+<p>  instance does NOT satisfy hfullCS (Z1 = 0011 owns no tight admissible cube), so the</p>
+<p>  repair genuinely excludes the machine-checked falsifier. Corollary: the docstring's</p>
+<p>  <code>stall_from_no_full_gain</code> route is unsound as a reduction FROM THESE HYPOTHESES (the</p>
+<p>  all-feasible mass bound is false even under full CS - the falsifier instance admits mass</p>
+<p>  7 &gt; 5); the witness is refuted DIRECTLY; the budget route does not consume hfrac</p>
+<p>  (flagged honestly - the parity belongs to the LP-duality extraction).</p>
+<ul>
+<li><strong>(iii) ResistsC (A3set k) 2 false forall k (run 427).</strong> Refuted: the 2-term DNF of the</li>
+</ul>
+<p>  two exact ON-point cubes (the banked s2wall pair shape *1****<strong> / 1</strong>***** at width</p>
+<p>  k+4) is correct on all three canonical points, FOR EVERY k. Machine-checked form:</p>
+<p>  ReceiptA3.lean (155 lines, zero sorries, exit 0). THE COHERENCE: the refutation MATCHES</p>
+<p>  BR3-a's forcing corollary exactly - resistance at rung s requires onCount &gt; s</p>
+<p>  (<code>certInvAC0_m1_forces_onCount</code>); A3set has 2 ON points, so rung-2 resistance is</p>
+<p>  impossible; the s2wall pair was already banked as the toy's own wall (Solution.lean).</p>
+<p>  THE RE-PRICING: BR3-b as priced (consuming <code>ResistsC A3set 2</code>) is DEAD-ON-ARRIVAL - the</p>
+<p>  priced receipt does not exist; the transport's consumed receipts are THE BANKED S0</p>
+<p>  RECEIPTS (receipt_rung2: A5 at n = 8 resists every 2-term DNF, onCount 3 &gt; 2; Rung5's),</p>
+<p>  and the transport needs BR3-a's R2 first (the truth-table middle gates, section 3).</p>
+<h3>3. THE BRIDGE'S RUNGS</h3>
+<ul>
+<li><strong>BR1 (the toy lift, BANKED).</strong> <code>ReceiptGeneral</code>: for every k and every pattern p with</li>
+</ul>
+<p>  <code>p.length = k + 4</code>, there is <code>a in A3set k</code> with <code>termSat p a &lt;&gt; satOfBits a</code> -</p>
+<p>  kernel-proven at EVERY width by case analysis, no enumeration. Rung one of the ladder</p>
+<p>  never waited for the step.</p>
+<ul>
+<li><strong>BR2 (the S0 -&gt; S1 transport, BANKED, run 419).</strong> Bridge.lean compiles exit 0, zero</li>
+</ul>
+<p>  sorries, every theorem a transport of banked material. (1) The size measure:</p>
+<p>  <code>dnfSize = terms.length</code> (the S1 definition verbatim; <code>size_measures_match</code> by rfl).</p>
+<p>  (2) The class match is an IFF with NO slack constant: <code>s0_s1_class_iff</code> (the encoding is</p>
+<p>  the identity on the data) - plus ONE precisely named REAL SLACK: the S0 quantifier admits</p>
+<p>  off-width terms; they are INERT (<code>termSat_offwidth_inert</code>, <code>dnfVal_eq_live</code>) and are</p>
+<p>  exactly the constant-false junk DNF, which has NO s-size circuit image (every full-width</p>
+<p>  term fires on its own cube); the two ends pinned (<code>resistsC_onPoint</code>: an S0-resisting</p>
+<p>  cert always carries an ON point; <code>resistsCirc_offPoint</code>: an S1-resisting cert always</p>
+<p>  carries an OFF point). (3) THE EVALUATION EQUIVALENCE UNCONDITIONAL: `termEvalC t a =</p>
+<p>  termSat t a<code> and </code>evalDNFC terms a = dnfVal terms a` for EVERY term list and input, no</p>
+<p>  side condition. (4) The headline <code>bridge_BR2_rung1</code>: for every k, every 1-size DNF-</p>
+<p>  circuit over width-(k+4) patterns errs on one of the three canonical points - THE WIDTH</p>
+<p>  UNBOUNDED. (5) The packaging: <code>ResistsCirc</code> / <code>CertInvCirc</code> / <code>TrackInvCirc</code> (the</p>
+<p>  G_S1^win(s) schema verbatim), <code>trackInvCirc_one</code> transports the banked base. NOT claimed:</p>
+<p>  the window -&gt; uniform-n lift and s &gt; 1 (the S0 frontier).</p>
+<ul>
+<li><strong>BR3-a (the AC0/S2 schema's first session, BANKED, run 427).</strong> BridgeAc0.lean exit 0,</li>
+</ul>
+<p>  zero sorries. (1) The encoding <code>Ac0Circ3</code>: bottom literal gates (positional reading,</p>
+<p>  polarity = the Lit), middle AND-gates over arbitrary literal lists, top OR - width-free</p>
+<p>  by construction, the wire-inert junk padding alive on the attacking side</p>
+<p>  (<code>evalAC0_eq_dnfVal_fullwidth</code>). (2) The TWO MEASURES pinned: <code>m1Size</code> (the S1 measure</p>
+<p>  re-used) and <code>ac0Size</code> = 1 + the middle-gate count (the GATE-COUNT DEFAULT); the schema</p>
+<p>  carries the measure as an explicit parameter. (3) The support-w fragment</p>
+<p>  (<code>midSupport_eq_termWidth</code>). (4) THE M1-KILL EXACT: <code>defeats_by_pointTerms</code> +</p>
+<p>  <code>ac0_m1_dead</code> - at <code>onCount &lt;= s</code> the point-term construction (one full-width term per ON</p>
+<p>  point, padded with wire-inert junk) is a depth-3 circuit CORRECT ON THE WHOLE</p>
+<p>  CERTIFICATE, so resistance is provably FALSE (general over the all-OFF case). (5) THE</p>
+<p>  FORCING COROLLARIES: <code>certInvAC0_m1_forces_onCount</code> - an M1-resisting cert has MORE than</p>
+<p>  s ON points; THE TOWER SHAPE IS FORCED BY THE KILL, consistent with the banked data</p>
+<p>  (A3set's 2 ON points vs its certified s = 2 wall). (6) The measure-parameterized schema</p>
+<p>  <code>ResistsAC0</code> / <code>CertInvAC0</code> / <code>TrackInvAC0</code> verbatim + the embedding transports + the</p>
+<p>  M1=&gt;S0/S1 resistance transports. THE FIVE NAMED REMAINDERS (R1-R5): the exact-fan-in</p>
+<p>  padding gap (F-BR3-1's live half: the kill does not fire at s &lt; onCount - the window</p>
+<p>  where the tower families sit), the richer middle layer (R2: OR-AND-OR not expressible in</p>
+<p>  the current encoding), the wire-&gt;typed normalization (R3), the converse transports (R4),</p>
+<p>  the depth-3 condition-F analogue (R5, BR3-d material).</p>
+<ul>
+<li><strong>BR3-b IN FLIGHT (run 427 spawn).</strong> The rich encoding FIRST (R2: a support-w middle gate</li>
+</ul>
+<p>  as an arbitrary w-wire function = the 2^w-term truth-table DNF), then the EXACT</p>
+<p>  flattening (<code>evalAC0 C = dnfVal (flatten C)</code>, <code>|flatten C| &lt;= s * 2^w</code>), then the</p>
+<p>  transport over the BANKED receipts at the blown-up sizes (receipt_rung2's A5: the n = 8</p>
+<p>  5-point set resisting every 2-term DNF, onCount 3 &gt; 2). The transport consumes, never</p>
+<p>  produces, the DNF receipts.</p>
+<ul>
+<li><strong>THE BR3 PRICING'S FINDINGS (run 421, the honest corrections).</strong> (1) The S1-measure is</li>
+</ul>
+<p>  PROVABLY DEAD at S2: under a top-fan-in-only measure, S2 = ALL Boolean functions at</p>
+<p>  s &gt;= 1 (the point-term DNF reads as a 1-top-fan-in depth-3 circuit), so G_S2^win(s) is</p>
+<p>  FALSE at every width - the M1-kill is itself BR3's first bankable object. (2) The</p>
+<p>  GATE-COUNT measure is honest: OR-OR-AND flattens one term per bottom gate (adds nothing</p>
+<p>  beyond the budget), but OR-AND-OR flattens at up to w^m per middle gate (exponential) -</p>
+<p>  the gap is real and large exactly there. (3) The SUPPORT-W FRAGMENT's exact price:</p>
+<p>  s * 2^w (a middle gate of support w is an arbitrary w-wire function, hence a 2^w-term</p>
+<p>  truth-table DNF); the word "approximated" is DISALLOWED - the resistance clause is</p>
+<p>  worst-case pointwise, so only EXACT flattening transports. (4) The minimal widening</p>
+<p>  exhibit: XOR on 2 wires is ONE support-2 middle gate and no 1-term DNF computes it.</p>
+<h3>4. THE OPEN ITEMS (the honest map)</h3>
+<ul>
+<li><strong>The Farkas certificate (step 1's last lemma, K2 in flight).</strong></li>
+</ul>
+<p>  <code>stall_dual_certificate_exists</code>: a weighted family of tight admissible cubes with</p>
+<p>  promoted &gt;= 1, demoted &lt;= 1, and &gt;= 1 unit on a p-covering cube. THE OBSTRUCTION: the</p>
+<p>  naive one-tight-cube-per-point sum fails on the demotion side at the TIGHT-CUBE-OVERLAP</p>
+<p>  MULTIPLICITY (a demoted point in two promoted points' tight cubes counts twice); K's</p>
+<p>  counterexample attempts all died on the hfeas/htight walls; the certificate is CONJECTURED</p>
+<p>  derivable via the consumption-matched form or the augmenting/reweighting argument on the</p>
+<p>  tight-cube hypergraph - the parity hfrac enters HERE.</p>
+<ul>
+<li><strong>The selection argument (step 2's selection half).</strong> <code>trackInvC_step_exists</code> (the named</li>
+</ul>
+<p>  sorry) + the conditional closure around it (SelC, section 1.4) + the Route B scaffold</p>
+<p>  (section 1.5) with the D1/D2/D3 data each keyed to its empirical datum. The instrument</p>
+<p>  gap noted: the WITNESS rows' cover TERMS are not printed by the orchestrator (only the</p>
+<p>  supports + nu*) - the D1/D2 checks need the D-checker or a covers-printing extension.</p>
+<ul>
+<li><strong>The falsifiers, ARMED.</strong> (1) F1-F6 (the trackinvc paper-form's set: the COLLAPSE row,</li>
+</ul>
+<p>  the nu* plateau/regress, the OFF-ball's 0.77-0.80 band, the ON +2-jumps, the s_ref drift,</p>
+<p>  the support-count stall) - <code>falsifier_watch.py</code> machine-checks them against the sweep's</p>
+<p>  JSONL per row, exit 1 on any fire (F2/F5 firing first means re-instrument, not</p>
+<p>  re-theorize). (2) F-BR3-1..4 (the BR3 pricing's set: the M1-kill's formalization gap,</p>
+<p>  the flattening-constant contradiction, the <code>ResistsC A3set 2</code> datum - now RESOLVED by</p>
+<p>  refutation (iii) -, the H-TRANS falsifier at depth 3). (3) The D-checker's verdicts</p>
+<p>  INCOMING: <code>d_checker.py</code> checks the tail-literal placement datum DIRECTLY at the toy</p>
+<p>  windows (n = 8/10/12, s = 2..4): the tower-head extracted from the actual A-set (the ON</p>
+<p>  points' longest common alternating prefix -&gt; k), each cover term's pinned literals</p>
+<p>  classified (head &lt; 2k vs tail &gt;= 2k), the per-(n,s) D1/D2/D3 verdicts + the JSON bank.</p>
+<ul>
+<li><strong>The gating map:</strong> step 2's attack waits on the sweep's rows (the falsifier watch</li>
+</ul>
+<p>  decides: the selection attack on all-clear, or the rung-limit datum on a fire); BR3-c/d</p>
+<p>  wait on BR3-b's landing + the falsifiers; the tau_lit law reformulation waits on the</p>
+<p>  s = 20-24 rows; step 5 waits on step 4. A failed item is a BANKED NEGATIVE: the rung,</p>
+<p>  the datum, the falsifier that fired, recorded here and in the record.</p>
+<p>*The circle is unchanged. Toy-invariant and filter work only - no P vs NP claim anywhere,</p>
+<p>and every model, frame, schema, measure and conjecture above is a FILTER on the receipts,</p>
+<p>the sweep and the harnesses, not a claim about SAT or circuits.*</p>
+</main>
+<footer class="pvnp-statusbar"><span class="dot"></span><span>PvNP Lean - the receipt layer of the tether record - no P vs NP claim without a ground-certified receipt</span></footer>
+</body>
+</html>

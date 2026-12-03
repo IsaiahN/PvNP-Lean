@@ -61,7 +61,7 @@
 <div class="pvnp-hub">
   <div class="hub-inner">
     <h1>PvNP Lean</h1>
-    <p class="hub-sub">The receipt layer of the tether record: a ladder of small statements about SAT and DNF proxy circuits, each either machine-checked in Lean 4 or explicitly priced. 190 stamped runs. Nothing here claims P = NP either way.</p>
+    <p class="hub-sub">The receipt layer of the tether record: a ladder of small statements about SAT and DNF proxy circuits, each either machine-checked in Lean 4 or explicitly priced. 428 stamped runs. Nothing here claims P = NP either way.</p>
     <div class="grid">
       <a class="card" href="why.html">
         <h2><span class="tag doc">Why</span> Why This Program Exists</h2>
@@ -75,7 +75,7 @@
 
       <a class="card" href="record.html">
         <h2><span class="tag doc">Record</span> The Derivation Record</h2>
-        <p>All stamped runs: what was found, what was wrong, what would reverse it. Runs 106-190 plus the early lineage.</p>
+        <p>All stamped runs: what was found, what was wrong, what would reverse it. Runs 106-428 plus the early lineage.</p>
       </a>
 
       <a class="card" href="census.html">
@@ -106,6 +106,56 @@
       <a class="card" href="reversers.html">
         <h2><span class="tag data">Data</span> Reversers and Flags</h2>
         <p>The downgrade discipline: conditional implications, agent true-flags, analogies and convergence are filters, never receipts.</p>
+      </a>
+
+      <a class="card" href="corrected_chain.html">
+        <h2><span class="tag doc">Chain</span> The Corrected Invariant Chain</h2>
+        <p>The session's consolidation paper-form: the TrackInv refutation, the corrected invariant TrackInvC, the step, the conditional closure, the Route B scaffold, the three kernel-refutations, the bridge's rungs, and the honest open map.</p>
+      </a>
+
+      <a class="card" href="trackinvc_step.html">
+        <h2><span class="tag doc">Paper</span> The TrackInvC Step Argument</h2>
+        <p>The corrected invariant's step from rung s to rung s+1: the condition-F biconditional, Route A vs Route B, the tower + OFF-ball, the falsifiers F1-F6.</p>
+      </a>
+
+      <a class="card" href="bridge_circuit_substrate.html">
+        <h2><span class="tag doc">Paper</span> The Circuit Substrate Bridge</h2>
+        <p>The substrate ladder S0 to S3, the lift mechanism with the named hypotheses H-ENC / H-TRANS / H-UNIF / H-CONSTR, the barriers policing, and the receipt ladder BR1-BR5.</p>
+      </a>
+
+      <a class="card" href="bridge_br3_ac0_rung.html">
+        <h2><span class="tag doc">Paper</span> The BR3 AC0 Rung Pricing</h2>
+        <p>S1 to S2 priced before any Lean work: the M1 catastrophe, the gate-count measure, the support-w fragment's exact s*2^w price, and the falsifiers F-BR3-1..4.</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/Block5c.lean">
+        <h2><span class="tag doc">Lean</span> Block5c - The Step's Structure</h2>
+        <p>The condition-F formalization: E(rest), the exact biconditional, the resistance transfer closed (trackInvC_step), the batch re-cut, and the one named selection sorry.</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/Block5d.lean">
+        <h2><span class="tag doc">Lean</span> Block5d - The Conditional Closure</h2>
+        <p>SelC and the forall-s closure: trackInvC_all_conditional (SelC -> forall s, TrackInvC s), both base conventions at 0 and 1, the batch variant and its non-reducibility wrinkle.</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/Block5e.lean">
+        <h2><span class="tag doc">Lean</span> Block5e - The Route B Scaffold</h2>
+        <p>The transfer engine (termSat_congr, dnfVal_congr_ball, misclass_of_headLocked), the free radius data 2k < n, and the three named helpers D1/D2/D3 each keyed to its empirical datum.</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/Bridge.lean">
+        <h2><span class="tag doc">Lean</span> Bridge - The S0 to S1 Transport</h2>
+        <p>BR2 banked: the unconditional eval equivalence, the IFF class match with the junk-DNF slack named, bridge_BR2_rung1 at unbounded width, the G_S1 schema packaging.</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/BridgeAc0.lean">
+        <h2><span class="tag doc">Lean</span> BridgeAc0 - The AC0 Schema</h2>
+        <p>BR3-a banked: the Ac0Circ3 encoding with the two measures pinned, the exact M1-kill (ac0_m1_dead), and the forcing corollaries - the tower shape forced by the kill.</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/ReceiptA3.lean">
+        <h2><span class="tag doc">Lean</span> ReceiptA3 - The A3set Wall Datum</h2>
+        <p>The third kernel-refutation: ResistsC (A3set k) 2 is false for every k - the two ON-point cubes are correct on all three canonical points; coherent with BR3-a's onCount > s.</p>
       </a>
 
       <a class="card" href="https://github.com/IsaiahN/PvNP-Lean">

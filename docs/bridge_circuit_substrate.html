@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Circuit Substrate Bridge - PvNP Lean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pvnp.css">
+</head>
+<body>
+<div class="pvnp-banner" id="pvnp-banner">
+  <span class="q">P = NP ?</span>
+  <span class="a">OPEN - ACTIVELY WORKED</span>
+  <span class="spill closed">CLOSED: RUNGS 1-5 + n=8 CEILING</span>
+  <span class="spill data">CLOSED: n=10 COLLAPSE (MIN DNF 13)</span>
+  <span class="spill progress">CURRENT: S=12 WITNESS ASSEMBLY</span>
+  <span class="note">no proof exists in either direction in this repository - every closed row links its machine-checked proof</span>
+</div>
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+<nav class="pvnp-sidebar" id="pvnp-sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
+  <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
+  <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
+  <a class="navlink" href="problem_space_graph.html"><span class="ico">▤</span><span class="label">Problem Space Graph</span></a>
+  <a class="navlink" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
+  <a class="navlink" href="proto_instrument.html"><span class="ico">◔</span><span class="label">Proto Instrument</span></a>
+  <a class="navlink" href="record.html"><span class="ico">≡</span><span class="label">Record</span></a>
+  <a class="navlink" href="census.html"><span class="ico">▦</span><span class="label">Census</span></a>
+  <a class="navlink" href="receipts.html"><span class="ico">✓</span><span class="label">Receipts</span></a>
+  <a class="navlink" href="truth_table.html"><span class="ico">⊞</span><span class="label">Truth Table</span></a>
+  <a class="navlink" href="reversers.html"><span class="ico">⇄</span><span class="label">Reversers</span></a>
+  <div class="side-sep"></div>
+  <div class="rail-link-title">GitHub</div>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Repository ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/issues" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Issues ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/discussions" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Discussions ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean#readme" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> About and method ↗</a>
+  <div class="side-foot">
+    <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
+  </div>
+</nav>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
+<main class="pvnp-doc">
+<h1>The Circuit Substrate Bridge</h1>
+<h2>B6 - THE BRIDGE: THE CIRCUIT SUBSTRATE INSTANTIATION - the paper-form (the body's step 4, the make-or-break item)</h2>
+<h3>lifting the toy ladder's window statements to the general model, substrate by substrate</h3>
+<p><strong>Provenance:</strong> <code>trackinvc_step_paper_form.md</code> (the corrected invariant's step argument, banked at</p>
+<p>the salvage run 383: Route B, the tower + OFF-ball route, condition (F), the falsifiers F1-F6) is</p>
+<p>the invariant-side's input; the bridge builds ON TOP of that shape and cites it as the step engine.</p>
+<p><code>Statement.lean</code> (TrackInvC / MutuallySep / offSeparated / satOfBits / termSat / dnfVal / subcubes)</p>
+<p>is the toy vocabulary being lifted. <code>monotone_harness.py</code> v1-v3 (runs 361-366: the coverage census</p>
+<p>5 / 25 / 105 / 365 distinct functions per stratum against the function-space 2^32; the SAT_5</p>
+<p>non-monotone expressibility finding; the monotone stratum excluding the target; the literal-leaves</p>
+<p>threshold tau_restricted = 4) is the existing bridge-instrument substrate, the v3 basis.</p>
+<p><code>Block2.lean</code> (admissible / loadW / collide / stallCond) is the stall-characterization's formal</p>
+<p>vocabulary; its window-specific and generalizing parts are split in section 3.</p>
+<p><code>web_filters_deploy.json</code> (tier 1 / tier 2) is the FILTERS discipline's operational form: every</p>
+<p>lift hypothesis below enters as a tier-2-shaped filter with a check_step on the held ground BEFORE</p>
+<p>it deploys.</p>
+<p>**FILTERS-LEVEL PLAN ONLY. There is NO P = NP claim and NO P != NP claim of any kind here or</p>
+<p>downstream; every schema, substrate and hypothesis below is a FILTER, an instrument for reading</p>
+<p>the receipts, never a claim about SAT or circuits. A rung that fails is a banked negative. The</p>
+<p>DEPRIORITIZED items are NOT re-opened: the vp-vnp algebraic artifact (kernel-verified as a receipt</p>
+<p>IN THE ALGEBRAIC FRAME only, deprioritized per the user's correction); the Riemann / GCT material</p>
+<p>(run 36 closed: no A, no crossing); MOVE 4 (run 217's EF-proof-object checker banked as a</p>
+<p>well-formedness instrument only, the size premise frontier-priced, the move parked).**</p>
+<hr>
+<h3>1. THE TARGET</h3>
+<p>The bridge must deliver a formal statement schema G_S(s), one per substrate S, with two properties.</p>
+<p><strong>(a) THE SOUNDNESS OF THE LIFT: the toy is a genuine instance.</strong> Setting the language to</p>
+<p><code>satOfBits</code> (the toy's prefix-decode window), the substrate to s-term DNFs (<code>List Lit</code> patterns,</p>
+<p><code>dnfVal</code> the evaluation), and the certificate to fixed-width Bool lists under <code>MutuallySep</code>, the</p>
+<p>DNF instance of G below IS <code>TrackInvC</code>'s shape: `exists n cert, (uniform lengths) /\</p>
+<p>MutuallySep cert /\ (resistance: every terms-list of length s errs on some a in cert, i.e.</p>
+<p>dnfVal terms a &lt;&gt; satOfBits a)<code>. The soundness anchor at rung one is </code>ReceiptGeneral`</p>
+<p>(kernel-proven by case analysis, no enumeration): the canonical 3-point antichecker <code>A3set(k)</code></p>
+<p>resists every 1-term pattern of length k+4 at EVERY width. The toy window's receipts are</p>
+<p>instances of the schema, not an analogy for it.</p>
+<p><strong>(b) THE COMPLEXITY-THEORETIC CONTENT at the general model.</strong> The DNF replaced by s-size</p>
+<p>circuits over the chosen substrate S; the toy's <code>satOfBits</code> replaced by the window language's</p>
+<p>own witnesses (the actual SAT language restricted to length-n encodings). The toy's</p>
+<p>prefix-decode is ONE encoding of that language; the encoding mismatch is a named hypothesis</p>
+<p>(H-ENC, section 3), never a silent identification.</p>
+<p><strong>The schema candidates, stated precisely:</strong></p>
+<ul>
+<li><code>G_S^win(s)</code> := exists n, exists cert, (uniform: every a in cert has a.length = n) /\</li>
+</ul>
+<p>  (packing: MutuallySep cert) /\</p>
+<p>  (resistance: every size-s circuit C over substrate S at width n errs on some a in cert,</p>
+<p>  evalCirc C a &lt;&gt; label a). The toy's TrackInvC quantifier.</p>
+<ul>
+<li><code>G_S^inf(s)</code> := for INFINITELY MANY n, the same body. The honest general-model form.</li>
+<li><code>G_S^all(s)</code> := forall n &gt;= n0, the same body. The full lift; the ladder's top.</li>
+</ul>
+<p>The window form is what the toy already proves per-rung (empirically to s = 19 pending kernel</p>
+<p>lift, provably at rungs 0-1); the lift direction (window to uniform-n) is NEW WORK at every</p>
+<p>rung, powered by the family structure of section 3, and the TrackInvC step argument (the</p>
+<p>trackinvc paper-form's Route B, condition (F)) is the invariant-side engine whose survival</p>
+<p>under each substrate change is exactly the transfer hypothesis H-TRANS.</p>
+<h3>2. THE SUBSTRATE CHOICE (the ladder)</h3>
+<p>The candidates for "s-size" on the general side, weakest to strongest:</p>
+<ul>
+<li><strong>S0, the s-term DNF, made width-free.</strong> The toy's own class with the length-mismatch route</li>
+</ul>
+<p>  (<code>termSat_len_ne</code>) removed: at general n every pattern has length n, so the toy's escape</p>
+<p>  hatch is a window artifact. The LP / antichecker machinery (the cover system, loadW, the</p>
+<p>  dual mass, Block1b/Block2's arithmetic) is DEFINED here and nowhere else.</p>
+<ul>
+<li><strong>S1, the s-size DNF circuit.</strong> The same class read as a circuit (a top OR of fan-in s over</li>
+</ul>
+<p>  ANDs of unbounded width). Same receipts, new reading; the bookkeeping rung.</p>
+<ul>
+<li><strong>S2, the s-size AC0 fragment, depth d fixed (d = 3 first).</strong> The switching lemma's shape</li>
+</ul>
+<p>  enters as calibration (tier-2 filter F-T2-01's toy translation, HYPOTHESIS, not deployed</p>
+<p>  until its check_step runs on the held ground).</p>
+<ul>
+<li><strong>S3, the s-size general circuit over {AND2, OR2, NOT}, unrestricted fan-out</strong> (the De</li>
+</ul>
+<p>  Morgan DAG class). What the P vs NP question actually quantifies over. NO proven dual</p>
+<p>  object exists here (<code>song_circuit_forms.md</code> section 1.1); receipts are census-shaped,</p>
+<p>  never claims.</p>
+<ul>
+<li><strong>S4, the TC0 fragments.</strong> Named for completeness, DEPRIORITIZED; no receipt class opened.</li>
+</ul>
+<p><strong>The honest trade-off:</strong> the DNF side (S0/S1) keeps the LP / dual-certificate machinery alive</p>
+<p>but does not quantify over what P vs NP quantifies over; the general-circuit side (S3) is the</p>
+<p>honest target and breaks the LP machinery (the admissible-cube cover system is DNF-specific).</p>
+<p>**THE RECOMMENDATION: the LADDER S0 -&gt; S1 -&gt; S2 -&gt; S3, one separate receipt class per rung,</p>
+<p>never skipping a rung, never claiming a rung's content at a rung above it.**</p>
+<h3>3. THE LIFT MECHANISM</h3>
+<p>A toy receipt is a fixed-window object: a specific SAT_n window's antichecker with a resistance</p>
+<p>clause against one substrate's s-size class. The lift to the general model adds exactly three</p>
+<p>things.</p>
+<p><strong>1. THE FAMILY STRUCTURE (uniform over n).</strong> The certificate is no longer a point set at one</p>
+<p>width; it is a family n |-&gt; cert_n. The toy's existing forall-k object (<code>ReceiptGeneral</code>'s</p>
+<p><code>A3set(k)</code>: four concrete heads plus the replicate tail, no arithmetic in the definitions) is</p>
+<p>the prototype of the family form; the salvage's tower + OFF-ball supports at n = 16 are the</p>
+<p>empirical candidate for the s &gt; 1 family's shape (per the trackinvc paper-form's section 3:</p>
+<p>an OFF point from the ball adjacent to the tower's new tip).</p>
+<p><strong>2. THE KERNEL-CHECKABLE FORM.</strong> A general-model receipt is a Lean statement schema:</p>
+<pre><code>def Lift_S (s : Nat) : Prop :=
+  forall (n : Nat) (C : CircS s n),
+    exists a : List Bool, a.length = n /\ certFamily n a /\
+      evalCirc C a &lt;&gt; label a</code></pre>
+<p><code>certFamily n</code> is the definitional certificate family (arithmetic-free where the canonical heads</p>
+<p>allow), <code>evalCirc</code> the substrate's evaluation; the kernel checks the instance, the FILTERS</p>
+<p>discipline checks the schema's hypotheses, neither stands in for the other.</p>
+<p><strong>3. THE NAMED HYPOTHESES (each a FILTER, tier-2-shaped, with a check_step before deployment):</strong></p>
+<ul>
+<li><strong>H-ENC (the encoding hypothesis):</strong> the toy's satOfBits window is a genuine encoding of the</li>
+</ul>
+<p>  window language. Until discharged, every receipt is a TOY-LANGUAGE receipt; the discharge is</p>
+<p>  itself a receipt class (BR5, section 5).</p>
+<ul>
+<li><strong>H-TRANS (the transfer hypothesis):</strong> the toy's tower + OFF-ball structure survives the</li>
+</ul>
+<p>  substrate change. The lift's central bet: Route B's forcing shape (the term that repairs the</p>
+<p>  tower's new tip leaves a free bit, and the free bit lands in the ball) is DNF-geometry; a</p>
+<p>  general circuit can cover the tip and the ball simultaneously. Falsifier: a substrate-census</p>
+<p>  row (the C2 harness's enumerate / dedup / target-check shape) exhibiting a size-s circuit</p>
+<p>  correct on the candidate family at a window where the DNF receipt stands.</p>
+<ul>
+<li><strong>H-UNIF (the nonuniformity hypothesis):</strong> the certificates are per-n, nonuniform advice; NO</li>
+</ul>
+<p>  uniform generation is claimed (F-T2-04's constraint: the web's own locality-barrier satellite</p>
+<p>  excludes a uniform efficiently-generatable antichecker family; only an average-case version</p>
+<p>  holds). Any candidate generator claim is barred outright.</p>
+<ul>
+<li><strong>H-CONSTR (the constructivity hypothesis):</strong> the certificate is an explicit point set and</li>
+</ul>
+<p>  the resistance check is poly-time in |cert| and the circuit's size (R2's checkability).</p>
+<p>  Carried openly; it is exactly the natural-proofs exposure, section 4.</p>
+<p><strong>Block2's vocabulary, split honestly:</strong></p>
+<ul>
+<li>WINDOW-SPECIFIC (does not generalize past S0/S1): <code>admissible</code> (the OFF-avoiding subcube</li>
+</ul>
+<p>  system), <code>covers</code>, <code>loadW</code>, <code>collide</code>, <code>stallCond</code>, the cap / scaled-integer conventions tied</p>
+<p>  to the rung-12 receipt's scale, and the fractional-rung framing 2*M = cap*(2s+1). The cover</p>
+<p>  LP these live in exists only where the attempt class is a term family.</p>
+<ul>
+<li>GENERALIZING (the shape survives the substrate change, wherever a cover-LP exists): the</li>
+</ul>
+<p>  mass-net bridge's form (the unit nets iff the promoted part covers the demoted part,</p>
+<p>  <code>mass_net_iff_parts</code>), the collision / degeneracy condition as a nonexistence predicate over</p>
+<p>  legal adjustments, the localization core (<code>stallCond_collides</code>: no collision means the empty</p>
+<p>  classes are a witness), and the falsifier structure. These transcribe to S0/S1 and partially</p>
+<p>  to S2; NOT to S3, where no cover-LP exists.</p>
+<h3>4. THE BARRIERS POLICING (the plan's own falsifier apparatus)</h3>
+<ul>
+<li><strong>RELATIVIZATION (Baker-Gill-Solovay; satellite inv-003).</strong> The receipts are concrete</li>
+</ul>
+<p>  point-set / circuit evaluations at explicit widths; no oracle access is quantified over and no</p>
+<p>  diagonalization step appears anywhere in the mechanism. Assessment: NOT CROSSED, and nothing</p>
+<p>  in the plan has the argument shape relativization excludes; the honest residual is that no</p>
+<p>  receipt here says anything about oracles, which is correct, because none is claimed to.</p>
+<ul>
+<li>**NATURAL PROOFS (Razborov-Rudich; satellites inv-006, inv-007, en-004; PRG-conditional).</li>
+</ul>
+<p>  THE EXPOSURE IS REAL AND NAMED.** The resistance property is (i) constructive (explicit cert,</p>
+<p>  poly-time check: H-CONSTR, and Williams's constructivity result blocks the nonconstructive</p>
+<p>  escape) and (ii) large in the direction that matters (whether the property holds for a random</p>
+<p>  function must be checked PER RUNG, not asserted). The plan's structure: the ladder lives on</p>
+<p>  RESTRICTED substrates (S0-S2) where the barrier does not apply to the substrate's smallness;</p>
+<p>  S3 is exactly where a constructive large useful property would break PRGs, so at S3 the</p>
+<p>  deliverable is a certificate statement about a FIXED language's witnesses, NOT a</p>
+<p>  distinguishing property over the function space, and any drift toward the property form is</p>
+<p>  itself a falsifier: a receipt at S3 phrased as a property of functions rather than a witness</p>
+<p>  set for the language is rejected at review. The Kabanets-Cai hinge (an efficient</p>
+<p>  hardness-certifying test IS an easy natural property; all four antichecker-generator routes</p>
+<p>  hit this wall) is respected by H-UNIF: no generator is claimed, so the hinge is not triggered.</p>
+<ul>
+<li><strong>ALGEBRIZATION (Aaronson-Wigderson; satellite inv-004). THE EXPOSURE IS THE LP ARM.</strong></li>
+</ul>
+<p>  LP-duality and complementary-slackness arguments are the canonical algebrizing class, and</p>
+<p>  the plan's Route A (the cover LP, nu*, the dual mass, Block2's machinery) is exactly that</p>
+<p>  class. The policing rule, a constraint on the receipt classes themselves: every general-model</p>
+<p>  receipt names WHICH arm carries it; a receipt resting only on the LP arm at any rung above</p>
+<p>  S1 is flagged algebrization-exposed and does not bank as a structural finding, only as an</p>
+<p>  instrument reading. Per the trackinvc paper-form's verdict, Route B (the combinatorial</p>
+<p>  forcing) carries the proof-load and Route A is the instrument and the fractional-rung</p>
+<p>  mechanism only. The B2 stall-characterization's named remainder (the complementary-slackness</p>
+<p>  extraction) sits exactly on this exposure and is marked accordingly.</p>
+<ul>
+<li><strong>PICH-SANTHANAM (inv-005, the hypothesis-drop exclusion).</strong> NOT TOUCHED: the plan drops no</li>
+</ul>
+<p>  hypothesis of a proof-system-to-circuit implication; no such implication appears anywhere in</p>
+<p>  the ladder.</p>
+<h3>5. THE INCREMENTAL RECEIPT LADDER (the concrete sub-goals, in order)</h3>
+<p>Numbered BR1-BR5 to avoid collision with the body's Block1-Block5.</p>
+<ul>
+<li><strong>BR1, THE TOY LIFT TO UNIFORM-n DNF-CIRCUITS (the width-free form).</strong> Statement: for every</li>
+</ul>
+<p>  s below a window's certified ceiling and every width n, a certificate family member of size</p>
+<p>  bounded per the uniform-ladder shape (at most 2(s+1) points, <code>UniformLadder</code>) such that no</p>
+<p>  s-term DNF of length-n patterns is correct on it. DEPENDS ON: the TrackInvC step's outcome</p>
+<p>  directly; the step's falsifiers F1-F6 apply verbatim underneath. Rung one does NOT wait for</p>
+<p>  the step: **BR1-rung-one is already banked, kernel-proven at every width: `forall (k : Nat)</p>
+<p>  (p : List Lit), p.length = k + 4 -&gt; exists a in A3set k, termSat p a &lt;&gt; satOfBits a`</p>
+<p>  (ReceiptGeneral).** FALSIFIER: a certified COLLAPSE row at a window (n = 7 kills every s &gt;= 3;</p>
+<p>  <code>ReceiptCollapse8</code> kills every s &gt;= 6): the ladder may not claim a rung at a window whose</p>
+<p>  certified collapse kills it.</p>
+<ul>
+<li><strong>BR2, THE MONOTONE-SUBSTRATE RECEIPT (the C2 harness's v3 basis).</strong> The banked data: the</li>
+</ul>
+<p>  coverage census at n = 5 (5 / 25 / 105 / 365 distinct functions per size stratum, fractions</p>
+<p>  of the function-space 2^32 vanishing); the expressibility finding (SAT_5 is NON-MONOTONE, no</p>
+<p>  monotone formula in any stratum computes it, the monotone stratum excludes the target</p>
+<p>  entirely). ROLE: the first substrate-CHANGE datum and the template for every later rung's</p>
+<p>  census form. HONEST SCOPE (run 363): the vacuously-strong defeat is a SCOPE datum, not a</p>
+<p>  lower-bound datum. FALSIFIER: a dedup or evaluation bug in the census machinery; an</p>
+<p>  instrument failure precedes any math failure (the trackinvc paper-form's F2/F5 rule).</p>
+<ul>
+<li><strong>BR3, THE NOT-GATES' INCLUSION (the literal-leaves family).</strong> The banked data: the {AND2,</li>
+</ul>
+<p>  OR2, NOT} census at n = 5, the expressibility threshold tau_restricted = 4 (size 4: 22.4M</p>
+<p>  formulas, 29696 distinct, SAT_5 EXPRESSIBLE, run 364b), and the tau_lit(n) census (the</p>
+<p>  non-monotone depth law: tau_lit(3) = 1, tau_lit(4) = 5, tau_lit(5) = 4). Statement form: the</p>
+<p>  R^circ_s honest ceiling, the mu-object defeats the size-s formulas for s &lt; tau_lit(n) (the</p>
+<p>  vacuous regime) and the non-vacuous tests begin at s = tau_lit(n). DEPENDS ON: BR1's</p>
+<p>  resistance schema. FALSIFIER: a tau_lit value flipping under the census's next-stratum</p>
+<p>  extension; no monotone law in s may be assumed (the trackinvc paper-form's section 4</p>
+<p>  compatibility condition).</p>
+<ul>
+<li><strong>BR4, THE GENERAL-CIRCUIT STATEMENT (S3).</strong> The schema G_CKT stated and CENSUSED at the toy</li>
+</ul>
+<p>  ground (n &lt;= 5, the catalog wall), never claimed: no proven dual object exists at S3, the</p>
+<p>  natural-proofs exposure is at its maximum here, and the deliverable is the census plus the</p>
+<p>  named exposure, not a bound. DEPENDS ON: BR1-BR3 landing the schema's clauses on the</p>
+<p>  restricted substrates. FALSIFIER: a size-s general circuit correct on the candidate family at</p>
+<p>  a window where the restricted receipts stand (the H-TRANS transfer failure, measured).</p>
+<ul>
+<li>**BR5, THE LANGUAGE DISCHARGE (H-ENC's transcription map, the toy language to the window</li>
+</ul>
+<p>  language at general n).** The lift's own honest gate; until it lands, every receipt is a</p>
+<p>  toy-language receipt. Named last because it is independent of the substrate order, not</p>
+<p>  because it is least.</p>
+<h3>6. WHAT THIS DOCUMENT DOES NOT CLAIM</h3>
+<ul>
+<li>This is a FILTERS-level plan. No P vs NP claim is made, implied, approached, or priced.</li>
+<li>The barriers may stop the whole ladder at any rung: natural proofs conditionally cap S3</li>
+</ul>
+<p>  (PRG-dependent), algebrization caps every LP-carried receipt above S1, and H-TRANS may fail</p>
+<p>  at the first substrate change. Any such stop is a BANKED NEGATIVE FINDING: the rung, the</p>
+<p>  substrate, the falsifier that fired, recorded in the record exactly as the TrackInv</p>
+<p>  refutation and the salvage's F1-F6 apparatus were.</p>
+<ul>
+<li>The window receipts stay window receipts: the n = 7 / n = 8 / n = 10 collapses and the</li>
+</ul>
+<p>  rung-one general receipt are the only kernel-banked objects the ladder stands on today.</p>
+<ul>
+<li>No uniform antichecker family, no generator, no proof-system implication, and no</li>
+</ul>
+<p>  DEPRIORITIZED item is re-opened.</p>
+<p>*The circle is unchanged. Toy-and-filter work only; every model, frame, schema and hypothesis</p>
+<p>above is a FILTER on the receipts, never a claim about SAT or circuits.*</p>
+</main>
+<footer class="pvnp-statusbar"><span class="dot"></span><span>PvNP Lean - the receipt layer of the tether record - no P vs NP claim without a ground-certified receipt</span></footer>
+</body>
+</html>
