@@ -15649,3 +15649,27 @@ THE LADDER: step 1 = one Farkas-certificate lemma from fully closed;
 step 3 banked conditional (M's SelC); step 4's BR2 banked + BR3-a in
 flight; step 2 awaits the sweep's data (the falsifier watch armed).
 - No P vs NP claim. Circle unchanged.
+
+RUN 423 - THE FULL-PARALLEL EXPANSION + THE HEARTBEAT UPDATED (the user's
+speed directive): TWO more prep items claimed (nothing in the remaining
+steps idle now). Subagent N (ses_dc28c2cbaffe8fpvV9kWxZYe6N): (1)
+ResistsC A3set 2 - the S0 re-priced datum the BR3 pricing identified
+(the exact-flattening transport CONSUMES it at rung one; prove OR
+refute - either is the datum); (2) the tau_lit census rerun (the
+pending loose end; the expected 1/5/4 - a mismatch is a finding),
+banked as tau_lit_census_rerun.json. Subagent O (ses_dc28c2cb8ffeBTvbbos0Zj4Ohj):
+Block5e.lean - THE ROUTE B PREP: TowerEnters => the SelC conclusion -
+the provable halves closed (freshness/length), the hard half
+(misclassification) decomposed into 1-3 named structural helpers, EACH
+CONSUMING A PRECISE EMPIRICAL DATUM the sweep must confirm (the ball's
+radius, the tip-adjacency) - when the sweep's data lands, each helper
+is confirmed-and-proved or refuted-and-banked. THE HEARTBEAT UPDATED:
+the old ladder-drive ledger deleted; the new beat
+aut_23d742bd50016Uh6y0JlY0RTPX (20-min, first fire 14:09) carries the
+FULL flight: K2 (the Farkas certificate - step 1's last lemma), O (the
+Route B prep), N (the S0 datum + the census), BR3-a (the AC0 schema),
+the sweep (the gc patch holding ~4.5 GB), the falsifier watch armed,
+the spawn rules (BR3-b gated on N's datum; the selection attack gated
+on the all-clear). THE PARALLEL LEDGER: FOUR subagents + the sweep in
+flight; the sweep untouched by subagents.
+- No P vs NP claim. Circle unchanged.
