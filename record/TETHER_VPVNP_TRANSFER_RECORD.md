@@ -15790,3 +15790,23 @@ the SAME fact read from both sides. (4) The sweep's envelope holding
 (the children ~1475 MB, total ~5 GB); N's census half still running;
 K2 + P in flight.
 - No P vs NP claim. Circle unchanged.
+
+RUN 428 - THE FINAL UNCLAIMED LANE CLAIMED (the docs/public-artifact
+consolidation): Subagent Docs spawned (ses_dc25c0d0fffeRJ00xC6FHBkisB):
+(1) the consolidation paper-form corrected_chain_paper_form.md - the
+session's new mathematical content as ONE document (the corrected
+invariant chain: the refutation -> TrackInvC -> the step -> the
+conditional closure -> the Route B scaffold; the three
+kernel-refutations as the honesty ledger; the bridge's rungs
+BR1/BR2/BR3-a/BR3-b + the pricing's findings; the open items map);
+(2) the Pages/hub update (the new blocks + paper-forms as entries
+following the existing conventions; additive only; the color scheme
+untouched; then publish_repo.py --push). THE COMPLETE PARALLEL
+LEDGER NOW: K2 (the Farkas certificate) + N (the census) + BR3-b
+(the rich encoding + the transport) + P (the D-checker) + Docs (the
+consolidation) + the sweep (the gc patch holding) - SIX tracks, all
+independent files/lanes. EVERYTHING ELSE IN THE LADDER IS GATED:
+step 2's attack on the sweep's data, BR3-c/d on BR3-b's landing +
+the falsifiers, step 5 on step 4, the tau_lit law reformulation on
+the s=20-24 rows. NO OTHER PREP EXISTS TO CLAIM.
+- No P vs NP claim. Circle unchanged.
