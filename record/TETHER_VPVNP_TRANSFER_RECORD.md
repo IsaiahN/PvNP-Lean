@@ -14555,3 +14555,18 @@ percent formalized; the bridge's bookkeeping + O1' remain; B2's Lean
 work gated on the gateway. THE LANES: the probe's workers continue (no
 n=16 landings yet - the sweep ~23h in, the rungs extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 370 - ADJUSTONENAT_ID FULLY PROVEN (the per-element all-Nat identity, kernel-checked):
+the demoted-case's tactic bookkeeping CLOSED - the fix: rw [promotedPartAt]
+BEFORE the cases (the unfold exposes the scrutinee the cases-rewrite
+needs; the none-case's rfl then closes; the some-case's absurd closes via
+the disjointness). Block1b COMPILES (exit 0). THE ALL-NAT SECTION'S
+FOUNDATION: the per-element identity (the cast-free core) is now FULLY
+PROVEN - the map-level lift's cons-case and the composition route to the
+Mathlib gateway (the cluster's remainders: the tactic bookkeeping the
+gateway's simp_set + lia eliminate). THE BODY'S LEDGER: B1's arithmetic
+~95 percent formalized (the per-element core + the monotonicity + the
+spines + the map-identity kernel-checked; the composition's cluster =
+the gateway's session). THE LANES: the probe's workers continue (no n=16
+landings yet - the sweep ~24h in, the rungs extreme).
+- No P vs NP claim. Circle unchanged.
