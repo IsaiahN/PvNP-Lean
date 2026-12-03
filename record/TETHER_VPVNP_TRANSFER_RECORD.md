@@ -15094,3 +15094,13 @@ THE LEDGER UNCHANGED: B0/B1b/B3/B4 zero-sorry; B2's 1 named LP remainder;
 B5 in flight. The next beat: F's landing check (the invariant-form
 decision + the gap analysis are the report's core).
 - No P vs NP claim. Circle unchanged.
+
+RUN 398 - THE MONITORING BEAT: Subagent F (B5) ACTIVELY ITERATING - Block5
+grew from 1131 to 11027 bytes (the TrackInvD's strengthening + the base
+case's construction authored); ONE sorry remaining (line 275 - the last
+component, mid-flight); the subagent's compile in background (the two
+lake processes = the active session's check, transient, not zombies).
+B5:$LASTEXITCODE = 0 at the last completed pass (the one sorry = the
+named remainder). THE ENDGAME SHAPE: the closure's skeleton landed
+mostly-proven; the final component's tactic-pass in flight.
+- No P vs NP claim. Circle unchanged.
