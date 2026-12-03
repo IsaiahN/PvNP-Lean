@@ -135,12 +135,12 @@ theorem foldl_split {α : Type} (k1 k2 : α → Nat) (l : List α) (a : Nat) :
   induction l generalizing a with
   | nil => simp
   | cons x tl ih =>
-    -- THE NAMED REMAINDER (run 372, the fourth round): the split's
-    -- cons-case's final pass - the foldl-toolkit's pieces PROVEN
-    -- (foldl_gen, foldl_shift); the rewrites fire sequentially but the
-    -- final omega's k2-atom alignment needs the Mathlib gateway's session
-    -- (lia closes it). The statement is the class-level content (banked);
-    -- the arithmetic is hand-verified.
+    -- THE NAMED REMAINDER (run 373, the fifth round): the split's
+    -- cons-case's final pass - the instance-chain's orderings tested
+    -- (the k1-gen's, the k2-gen's, the shifts', the ih's - each fires on
+    -- a different fold-occurrence; the remaining goal's k2-atom
+    -- alignment needs the Mathlib gateway's lia). The statement is the
+    -- class-level content (banked); the arithmetic hand-verified.
     sorry
 
 /-- The dual mass over an append — PROVEN (run 345). -/

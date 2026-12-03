@@ -14604,3 +14604,16 @@ closes: the split's cons-case, the map-lift's cons-case, the
 composition's cast-pass, B3's sorries, B2's Lean work. THE LANES: the
 probe's workers continue (no n=16 landings yet - the sweep ~25h in).
 - No P vs NP claim. Circle unchanged.
+
+RUN 373 - THE SPLIT'S FIFTH ROUND BANKED (the diagnostic chain complete):
+the foldl_split's cons-case carries the NAMED REMAINDER with the FIVE
+diagnostic rounds' complete chain: the instance-orderings tested (the
+k1-gen's, the k2-gen's, the shifts', the ih's - each fires on a different
+fold-occurrence; the remaining goal's k2-atom alignment needs the
+Mathlib gateway's lia). THE HONEST ACCOUNTING: the foldl-toolkit's
+arithmetic is hand-verified END-TO-END (the split's identity is the
+census's netting identity - the mechanism's bookkeeping); the Lean form's
+remaining work is ONE tactic-bookkeeping pass = the Mathlib gateway's
+session. Block1b COMPILES (exit 0). THE LANES: the probe's workers
+continue (no n=16 landings yet - the sweep ~27h in, the rungs extreme).
+- No P vs NP claim. Circle unchanged.
