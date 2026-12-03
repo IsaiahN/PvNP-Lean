@@ -15607,3 +15607,45 @@ inductive + the two measures (m1Size + ac0Size, the gate-count default)
 ResistsAC0/CertInvAC0/TrackInvAC0 schema + the DNF-embedding where it
 closes. NO receipts banked at BR3-a (per the pricing).
 - No P vs NP claim. Circle unchanged.
+
+RUN 422 - SUBAGENT K LANDED: THE FULL-CS EXTRACTION PROVEN (verified:
+Block2.lean exit 0, 1605 lines; TWO sorries: the section-4 falsified
+record untouched + ONE new named remainder) - STEP 1'S THEOREM BANKED
+CONDITIONAL: (1) THE SUB-LEMMA CHAIN ALL FULLY PROVEN (section-6, zero
+sorries in the chain): loadW_adjust_parts (the per-cube load-change
+identity under disjointness, per-entry via adjustOneNat_id, by fold
+induction), tight_cube_budget_cov/_nocov (a tight p-covering cube's
+promotions STRICTLY paid: promotedLoadOn + 1 <= demotedLoadOn; a tight
+non-covering cube's non-strictly), demotedLoadOn_ge/promotedLoadOn_ge
+(a rise/drop lands on EVERY covering cube, in particular its own tight
+cube), wsum_adjust_parts (the identity integrated against a weighted
+cube-family), certificate_mass_net (the consumption: a dual certificate
++ the witness's clauses force the STRICT mass-net failure - the
+Farkas-style inequality), stall_failure_explained_fullCS (the theorem:
+by_contra -> witness -> certificate -> omega against the witness's
+D <= P clause); (2) THE CONSISTENCY CHECK: ceNoFullCS - the section-5
+falsifier instance does NOT satisfy hfullCS (Z1 = 0011 owns no tight
+admissible cube) - THE REPAIR GENUINELY EXCLUDES THE MACHINE-CHECKED
+FALSIFIER; (3) THE VOCABULARY CHECK: NO GAP - adjust appends the (p,1)
+entry, the headroom clause needs no extra exclusion, hcol + htight
+deliver the tight p-cube; (4) stall_from_no_full_gain NOT usable
+(documented: the all-feasible mass bound is false even under full CS -
+the falsifier instance admits mass 7 > 5) - the witness refuted
+DIRECTLY; (5) THE BUDGET ROUTE DOES NOT CONSUME hfrac (flagged
+honestly - the parity belongs to the LP-duality extraction).
+THE ONE REMAINDER NAMED PRECISELY: stall_dual_certificate_exists - the
+Farkas certificate's existence (a weighted family of tight admissible
+cubes: promoted >= 1, demoted <= 1, >= 1 unit on a p-covering cube);
+THE OBSTRUCTION: the naive one-tight-cube-per-point sum fails on the
+demotion side at the tight-cube-overlap multiplicity (a demoted point
+in two promoted points' tight cubes counts twice); K's counterexample
+attempts all died on the hfeas/htight walls (the coarse cube overloads,
+the parity kills the mass) - the certificate CONJECTURED derivable.
+SUBAGENT K2 SPAWNED (ses_dc28f1f53ffeICAXlzHn1i8tEU): the certificate's
+existence - the TRUE LP-duality extraction (the overlap-multiplicity
+fix via the consumption-matched form or the augmenting/reweighting
+argument on the tight-cube hypergraph; the parity hfrac enters HERE).
+THE LADDER: step 1 = one Farkas-certificate lemma from fully closed;
+step 3 banked conditional (M's SelC); step 4's BR2 banked + BR3-a in
+flight; step 2 awaits the sweep's data (the falsifier watch armed).
+- No P vs NP claim. Circle unchanged.
