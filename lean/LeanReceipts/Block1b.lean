@@ -277,4 +277,33 @@ theorem adjust_mass (wps : List (List Bool × Nat))
     by exact_mod_cast dualMass_map_adjustOne demote promote wps
   omega
 
+
+/-- THE TOTALDELTA-BRIDGE (run 363): the totalDelta-to-lists identity - the
+hTD bridge's own statement, assembled from the PROVEN pieces
+(adjustDelta_decomp + totalDelta_split) via the membership bookkeeping.
+THE HYPOTHESES (the toy's cert invariants, all honest): the wps points'
+.1-distinctness; the demote-list's distinctness; the demote/promote
+disjointness per element; the promote-points within wps. THE NAMED
+REMAINDERS: the demote-side bridge (the filter-sum decomposition's
+induction) and the promote-side bridge (symmetric) - the identity's
+skeleton is stated; the two bridges are the mechanical inductions. -/
+theorem totalDelta_bridge (wps : List (List Bool × Nat))
+    (demote : List (List Bool)) (promote : List (List Bool × Nat))
+    (hwdist : (wps.map Prod.fst).eraseDups.length = wps.length)
+    (hddist : demote.eraseDups.length = demote.length)
+    (hdisj : ∀ x, x ∈ wps →
+      ¬ (demote.contains x.1 = true ∧ ∃ dp, promote.lookup x.1 = some dp))
+    (hpin : ∀ pr, pr ∈ promote → pr.1 ∈ (wps.map Prod.fst)) :
+    (totalDelta demote promote wps : Int)
+      + ((promote.foldl (fun acc pr => acc + pr.2) 0 : Nat) : Int)
+      = ((demote.foldl (fun acc q => acc + demotedW wps q) 0 : Nat) : Int) := by
+  -- THE NAMED REMAINDERS (run 363): the two membership bridges -
+  -- (the demote-side) demotedPart demote wps = the demote-list's sum:
+  --   the induction over demote with the filter-sum decomposition
+  --   (the q-match's sum + the demote'-membership's sum); the
+  --   wps-distinctness makes the q-match unique (= the lookup's weight).
+  -- (the promote-side) symmetric via promotedPart.
+  -- totalDelta_split then assembles: totalDelta = demotedPart + promotedPart.
+  sorry
+
 end Dual

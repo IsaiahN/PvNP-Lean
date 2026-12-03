@@ -14490,3 +14490,21 @@ real R1 checks' data. THE LANES: the probe's workers continue (no n=16
 landings yet - ~20h into the sweep, the rungs extreme); the body's
 Lean chain at the Mathlib gateway.
 - No P vs NP claim. Circle unchanged.
+
+RUN 363 - THE TOTALDELTA-BRIDGE STATED (the hTD bridge's own theorem, the skeleton banked):
+Block1b COMPILES (exit 0) with NINE theorems ALL PROVEN (zero sorries in
+the pre-bridge content: adjust_retains, adjustOne_delta, foldl_mass_gen,
+dualMass_append, adjustDelta_decomp, foldl_int_gen, dualMass_map_adjustOne,
+totalDelta_split, adjust_mass-with-the-hTD-hypothesis) + THE
+TOTALDELTA-BRIDGE STATED: the hTD bridge's own theorem (the totalDelta
++ the promote-sum = the demote-sum) under the toy's cert invariants
+(the wps .1-distinctness, the demote distinctness, the per-element
+disjointness, the promote-in-wps). THE NAMED REMAINDERS: the two
+membership bridges (the demote-side: the filter-sum decomposition's
+induction - the q-match unique by the distinctness; the promote-side
+symmetric) - totalDelta_split assembles them. THE BODY'S LEDGER: B1's
+arithmetic COMPLETE + the bridge STATED with two mechanical inductions
+named; O1' (the counting-selection consumption) follows; then B1
+assembles (A2) -> B2 -> B4 -> B5. THE LANES: the probe's workers continue
+(no n=16 landings yet - the sweep ~21h in, the rungs extreme).
+- No P vs NP claim. Circle unchanged.
