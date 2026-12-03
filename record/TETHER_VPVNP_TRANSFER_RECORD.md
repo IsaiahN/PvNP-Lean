@@ -15403,3 +15403,28 @@ total: the parent 400 MB + 3 children ~1813 MB each; CPUmin 38.7 each,
 the grind deep); zero zombies; no verdict rows yet. Subagent K (B2's
 full-CS extraction) in flight - the budget argument's Lean session.
 - No P vs NP claim. Circle unchanged.
+
+RUN 414 - THE PARALLEL/PREP EXPANSION (the user's speed directive): TWO
+subagents spawned + the falsifier auto-checker banked. Subagent L
+(ses_dc2bda379ffe3CSnoSjqIwYZP5): BR2 - the bridge's second rung (the
+s-term DNF receipts restated as the s-size DNF-CIRCUIT receipts,
+width-free; the transport = the encoding's equivalence
+evalDNFC-=-dnfVal + the class inclusions, from the banked S0 receipts;
+Bridge.lean, a NEW file). Subagent M (ses_dc2bda36effewIyUfs505G6Qsm):
+step 3's conditional closure (Block5d.lean, a NEW file:
+trackInvC_all_conditional - the Nat.rec with the selection argument as
+the honest hypothesis hsel wired through trackInvC_step; the batch
+variant too - when step 2 lands, the general case is a one-line
+instantiation). THE FALSIFIER WATCH BANKED:
+record/data/falsifier_watch.py - the trackinvc paper-form's F1-F6
+machine-checked against the JSONL per row (F1 the COLLAPSE, F2 the
+nu-plateau/nu<=s, F3 the OFF-band + the frozen ball, F4 the ON +2
+jumps, F5 the s_ref drift, F6 note: the support-count check rides the
+sep fields) - exit 1 on any fire; the beat runs it the moment rows
+land. The dry run: no JSONL yet (as expected). THE PARALLEL LEDGER: K
+(B2's full-CS) + L (BR2) + M (the conditional closure) in flight on
+THREE different files; the sweep's 3 workers grinding. THE
+DEPENDENCIES SHORTENED: step 3's Lean work is now pre-banked
+(conditional); BR2 proceeds without waiting for steps 1-3; the
+sweep's data meets a ready checker.
+- No P vs NP claim. Circle unchanged.
