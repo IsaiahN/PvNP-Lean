@@ -15821,3 +15821,34 @@ consolidation's Part 1 landed, the hub update likely in flight);
 BR3-b still in the read phase (BridgeAc0R.lean not yet created);
 N's census at 34.8 CPUmin (the long brute-force grind); K2 in flight.
 - No P vs NP claim. Circle unchanged.
+
+RUN 430 - SUBAGENT P LANDED: THE D-CHECKER'S VERDICTS - A REAL
+FALSIFICATION AT THE TOY WINDOWS (the instrument ran exit 0 in 83.5s,
+11 runs banked in d_checker_results.json, the rung_npar crosscheck 0
+mismatches): (1) D1/D2/D3 HOLD at the shallow rungs (8,2), (8,3),
+(10,2), (10,3), (12,2), (12,3), (12,4) - no cover term pins any
+literal at a tail position of the deepest tower; (2) D1/D2/D3
+FALSIFIED at the deeper rungs (8,4), (10,4), (12,9), (12,10) - the
+n=12 WITNESS rungs show 63 and 85 tail-pinned placements at 2k=10
+(terms pin positions 10-11, P=11 exceeds the deepest head); (3) THE
+ONE-NUMBER FORM: D1 holds at tower depth 2k iff 2k > P - the datum
+would need a 2k >= 12 head at n=12, which the A-set's ON points do
+NOT exhibit; (4) THE WHOLE-OFF-BALL READING NOT SUPPORTED (k_ball=0
+everywhere: at n=12/s=9 only 23/38 OFF points agree with the tip even
+at 2k=2) - B5c's BallAdj is per-entering-point, not whole-set (the
+paper-form's central conjecture's shape needs this refinement);
+(5) THE STRICT COMMON-PREFIX EXTRACTION AMBIGUOUS AT EVERY RUNG
+(L=0 - the first ON err is 01000..., F-relevant, flagged); (6) no
+rung collapsed; every rung resolved WITNESS (the nu* = s+1 pattern
+re-confirmed at the toy windows). THE HONEST CONSEQUENCE FOR STEP 2:
+the D1/D2 helpers AS FORMULATED (the head-lock at the deepest
+extracted tower) fail at the deeper rungs - the Route B scaffold
+needs the depth-conditional reformulation (the one-number form
+suggests the law-candidate: the pinning frontier P grows with the
+rung; the head-lock holds iff the certified tower depth exceeds it).
+FOLLOW-UP SENT TO O (the Block5e author): reformulate D1/D2/D3 in
+the data-matched conditional form. THE SWEEP: the children ~1977 MB
+(total ~6.3 GB, approaching the 7 GB line - the 2-worker relaunch
+armed for the next beat if it crosses); no JSONL rows yet. STILL IN
+FLIGHT: K2, N's census, BR3-b, Docs' hub half.
+- No P vs NP claim. Circle unchanged.
