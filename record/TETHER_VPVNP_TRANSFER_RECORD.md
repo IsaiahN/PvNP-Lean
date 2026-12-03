@@ -14794,3 +14794,25 @@ salvage banked. THE AWAITING: the user's go on the gateway session (the
 memory-budget's one-heavy rule: the census completes first - ~minutes at
 its current pace).
 - No P vs NP claim. Circle unchanged.
+
+RUN 386 - THE HEARTBEAT UPDATED (the user's ask: match the remaining work + the updates):
+the old beat deleted (aut_238dbbe6b001tLfbNUCTjJEhoa); the new beat created:
+aut_23bcc7004001TN7BZJ7BRe7Pd7, 20-min cadence, first fire 06:26:23-06:00.
+THE NEW PROMPT'S SHAPE (matching the current state):
+- THE STATE HEADER: the n=16 SUSPENDED (the salvage banked; the remainder on
+  the victory-lap list); the body's statements COMPLETE; the paper-forms
+  COMPLETE; the C2 harness banked; the tau_lit census possibly grinding
+  (leave alone).
+- THE ONE PRIORITY: the MATHLIB GATEWAY SESSION (the user's go required) -
+  THE SESSION'S SHAPE: the cache-fetch attempt FIRST (the collapse to
+  minutes), then the -j2 build (the crash-safety: the trace-banking + the
+  same-command relaunch), then the closures in sequence (B3's two, B1b's
+  cluster, the bridges, B4's wiring, B5's closure), then THE LANDING
+  (TrackInv for all s).
+- AFTER THE GATEWAY: B2's Lean block (the deepest); then the VICTORY LAP
+  (the narrowed sweep + the A-set reruns); then the frontier.
+- THE STANDING RULES compressed; the PER-BEAT actions updated (the
+  census's tail-check; the gateway's work per the go; the prep work if
+  awaiting).
+- THE TERMINATION clause unchanged.
+- No P vs NP claim. Circle unchanged.
