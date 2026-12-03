@@ -15200,3 +15200,25 @@ after the cross-check. THE QUEUE MECHANICS: the parent spawns s=16..20
 first, then s=21..24 as slots free - the detached parent completes the
 full s=16..24 range unattended.
 - No P vs NP claim. Circle unchanged.
+
+RUN 404 - THE USER'S REDIRECT BANKED (the beats drive steps 1-5; the
+n=16 sweep continues detached, untouched): two subagents spawned on the
+independent work-items. Subagent G (ses_dc31eedf7ffeGK1TeTbEDMUXFu):
+B2's LP remainder (stall_failure_explained - the complementary-slackness
+extraction; the full route in the brief: the measured-stall reduction
+via stall_from_no_full_gain, the exchange-budget mechanism, the two
+escape structures; the honesty rules: no weakening, no added
+hypotheses, and if it resists a PRECISE decomposition into named
+helper lemmas is a real deliverable). Subagent H
+(ses_dc31eedf4ffeh0BFWUi9FqIfbe): the TrackInvC step's paper-form
+(record/data/trackinvc_step_paper_form.md - the corrected invariant's
+step argument, both routes (the LP-side + the combinatorial side),
+the empirical constraints (the salvage's mixed ON/OFF + the nu*
+progression + the falsified island-start), the falsifiers keyed to the
+sweep's JSONL fields; no em-dashes; no claims). THE SEQUENCING (per the
+ladder): 1+2 in parallel now; 3 (B5's corrected closure) after both;
+4 (the bridge's paper-form) after H's landing (it must build on the
+corrected invariant's actual shape); 5 (the general receipt) after 4.
+THE DETACHED SWEEP: running (the parent spawned, the children in
+bootstrap at the launch check).
+- No P vs NP claim. Circle unchanged.

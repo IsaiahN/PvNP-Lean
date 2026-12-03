@@ -1,0 +1,14 @@
+SAT_16: ON 33609 OFF 31927
+VECTOR BUILD n=16: 43,046,721 patterns -> two uint32 bitmasks (Z, O) in 9.89s | covers-column sweep 166.2 ms | 4-point chunked incidence 1.26s | RSS 401 MB, PEAK 1057 MB
+CROSSCHECK n=12: 100000 (pattern,point) pairs vs scalar covers: 0 mismatches | index<->string roundtrip: 0 | 10000 packed-matrix entries: 0 mismatches -> OK
+THE PARALLEL SWEEP: s = 16..24, 5 concurrent workers
+SAT_16: ON 33609 OFF 31927
+SAT_16: ON 33609 OFF 31927
+SAT_16: ON 33609 OFF 31927
+SAT_16: ON 33609 OFF 31927
+SAT_16: ON 33609 OFF 31927
+VECTOR BUILD n=16: 43,046,721 patterns -> two uint32 bitmasks (Z, O) in 19.80s | covers-column sweep 413.4 ms | 4-point chunked incidence 3.20s | RSS 401 MB, PEAK 1057 MB
+VECTOR BUILD n=16: 43,046,721 patterns -> two uint32 bitmasks (Z, O) in 20.25s | covers-column sweep 452.1 ms | 4-point chunked incidence 3.12s | RSS 401 MB, PEAK 1057 MB
+VECTOR BUILD n=16: 43,046,721 patterns -> two uint32 bitmasks (Z, O) in 20.56s | covers-column sweep 507.7 ms | 4-point chunked incidence 3.03s | RSS 401 MB, PEAK 1057 MB
+VECTOR BUILD n=16: 43,046,721 patterns -> two uint32 bitmasks (Z, O) in 20.58s | covers-column sweep 510.1 ms | 4-point chunked incidence 2.90s | RSS 400 MB, PEAK 1057 MB
+VECTOR BUILD n=16: 43,046,721 patterns -> two uint32 bitmasks (Z, O) in 20.58s | covers-column sweep 529.2 ms | 4-point chunked incidence 2.98s | RSS 401 MB, PEAK 1057 MB
