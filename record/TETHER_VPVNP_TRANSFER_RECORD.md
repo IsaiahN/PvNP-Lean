@@ -15852,3 +15852,32 @@ the data-matched conditional form. THE SWEEP: the children ~1977 MB
 armed for the next beat if it crosses); no JSONL rows yet. STILL IN
 FLIGHT: K2, N's census, BR3-b, Docs' hub half.
 - No P vs NP claim. Circle unchanged.
+
+RUN 431 - SUBAGENT DOCS LANDED (BOTH PARTS) + THE REFORMULATION
+FOLLOW-UP SENT TO O: (1) THE CONSOLIDATION PAPER-FORM BANKED:
+corrected_chain_paper_form.md (284 lines, verified: zero dashes, zero
+claims, the NO-claim header) - the session's content as ONE document
+(the corrected-invariant chain, the three kernel-refutations as the
+honesty ledger, the bridge's rungs, the open items); (2) THE
+PAGES/HUB UPDATE LANDED: 4 new doc pages (corrected_chain,
+trackinvc_step, bridge_circuit_substrate, bridge_br3_ac0_rung) + 10
+new hub cards (the consolidation + 3 paper-forms + 6 Lean blocks) +
+the build scripts extended (convert_docs/make_hub/publish_repo's
+site_files + the README stamp) - VERIFIED zero broken structure, all
+hrefs resolve, the push LANDED (commit 0d710cb, the OPEN/no-claim
+discipline carried in the hub, the README, and the commit message);
+the d_checker's artifacts carried in by the build's dynamic sweep.
+(3) THE REFORMULATION FOLLOW-UP SENT TO O (ses_dc28c2cb8ffeBTvbbos0Zj4Ohj)
+- the D-checker's data drives the D1/D2 reformulation: D1' (the
+depth-conditional form, the certified head h as the hypothesis),
+the pinFrontier lemma-candidate (FILTERS-level, the honest candidate
+from P's data: P = 2,5,7,5,6,2,5,6,11,11 - no clean law invented),
+towerEnters_selC's conditionality restated (the precondition the
+n=12/s=9,10 data VIOLATE at every extractable head), and THE KEY
+QUESTION: does the deepest ON tower grow with the rung fast enough
+to keep 2k > P (the n=16 sweep's A-sets decide) - plus the
+batch-escape check (the SelCBatch form may evade the single-head
+lock - possibly the honest escape). THE SWEEP: the children ~1977 MB,
+total ~6.3 GB (the 7 GB line armed). STILL IN FLIGHT: K2, N's
+census, BR3-b, the Docs' background listing (its work done).
+- No P vs NP claim. Circle unchanged.
