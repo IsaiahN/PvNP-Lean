@@ -15341,3 +15341,14 @@ the Route B Lean attack. THE SWEEP: the children at 1611 MB each
 further; the kill-relaunch-at-3-workers decision fires if the total
 crosses ~9.5 GB or a child stalls). G still in flight (B2's LP).
 - No P vs NP claim. Circle unchanged.
+
+RUN 410 - THE MEMORY LINE FIRED: THE SWEEP KILLED AND RELAUNCHED AT 3
+WORKERS (the pre-registered decision executed): the children's memory
+grew monotone (910 -> 1178 -> 1531 -> 1611 -> 1874 MB/child, the total
+9.77 GB > the 9.5 GB kill line) with no plateau visible - killed the
+whole tree (zero rows lost: none had landed), relaunched DETACHED at 3
+workers (3 x ~2 GB + the parent ~ the 6.5-7 GB stable envelope). THE
+TRADE-OFF BANKED: the ~45 CPU-min x 5 children of LP progress discarded
+in exchange for the bounded envelope; the rung cycle-count bound (the
+1200-step cap) unchanged; the 9-rung sweep now 3 batches of 3.
+- No P vs NP claim. Circle unchanged.
