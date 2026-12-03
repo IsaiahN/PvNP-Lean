@@ -103,6 +103,44 @@ theorem foldl_mass_gen (l : List (List Bool × Nat)) (a : Nat) :
     rw [ih hd.snd]
     omega
 
+/-- THE K-PARAMETERIZED FOLDL (run 371): the general form (the
+foldl_split's RHS-folds' instances consume it). -/
+theorem foldl_gen {α : Type} (k : α → Nat) (l : List α) (a : Nat) :
+    List.foldl (fun acc x => acc + k x) a l =
+      a + List.foldl (fun acc x => acc + k x) 0 l := by
+  induction l generalizing a with
+  | nil => simp
+  | cons x tl ih =>
+    simp only [List.foldl_cons, Nat.zero_add]
+    rw [ih (a + k x)]
+    omega
+
+/-- THE FOLDL-SHIFT (run 371): the accumulator-shift — the foldl_split's
+cons-case's missing piece. -/
+theorem foldl_shift {α : Type} (k : α → Nat) (l : List α) (b d : Nat) :
+    List.foldl (fun acc x => acc + k x) (b + d) l
+      = List.foldl (fun acc x => acc + k x) b l + d := by
+  rw [foldl_gen k l (b + d), foldl_gen k l b]
+  omega
+
+/-- THE FOLDL-SPLIT (run 371, the bridge's core tool): the pointwise-additive
+foldl decomposes into the two folds — the filter-sum decomposition's core
+(the demote-side bridge's induction consumes it). The same pattern as
+foldl_mass_gen. -/
+theorem foldl_split {α : Type} (k1 k2 : α → Nat) (l : List α) (a : Nat) :
+    List.foldl (fun acc x => acc + k1 x + k2 x) a l
+      = List.foldl (fun acc x => acc + k1 x) a l
+        + List.foldl (fun acc x => acc + k2 x) 0 l := by
+  induction l generalizing a with
+  | nil => simp
+  | cons x tl ih =>
+    simp only [List.foldl_cons, Nat.zero_add] at *
+    rw [ih ((a + k1 x) + k2 x)]
+    rw [foldl_gen k1 tl (a + k1 x), foldl_gen k2 tl (k2 x),
+      foldl_shift k1 tl (a + k1 x) (k2 x)]
+    have hk1 := foldl_gen k1 tl (a + k1 x)
+    omega
+
 /-- The dual mass over an append — PROVEN (run 345). -/
 theorem dualMass_append (l1 l2 : List (List Bool × Nat)) :
     dualMass (l1 ++ l2) = dualMass l1 + dualMass l2 := by

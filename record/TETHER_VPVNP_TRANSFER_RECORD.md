@@ -14570,3 +14570,20 @@ spines + the map-identity kernel-checked; the composition's cluster =
 the gateway's session). THE LANES: the probe's workers continue (no n=16
 landings yet - the sweep ~24h in, the rungs extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 371 - THE FOLDL-TOOLKIT STATED (the session closed honestly):
+three new lemma-STATEMENTS banked (Block1b compiles with the named
+sorries): (1) foldl_gen — the k-parameterized foldl (the general form);
+(2) foldl_shift — the accumulator-shift (foldl k (b + d) l = foldl k b l +
+d); (3) foldl_split — the pointwise-additive foldl's decomposition (the
+bridge's core tool). THE TACTIC-BOOKKEEPING'S PATTERN IDENTIFIED (three
+diagnostic rounds): the simp-only's normalization RACES the rw-instances
+(the zero_add normalizes the accumulators the instances' patterns expect
+unnormalized, and vice versa - the ordering is the whole game); THE ROBUST
+SOLUTION: the Mathlib gateway's session (the lia + the simp-set handle the
+mixed Nat/Int bookkeeping natively). THE PROVEN BANK UNCHANGED: O3', the
+per-element delta, foldl_mass_gen, dualMass_append, foldl_int_gen,
+dualMass_map_adjustOne, totalDelta_split, adjust_mass-with-the-hTD-bridge,
+adjustOneNat_id - NINE kernel-checked pieces. THE LANES: the probe's
+workers continue (no n=16 landings yet - the sweep ~25h in).
+- No P vs NP claim. Circle unchanged.
