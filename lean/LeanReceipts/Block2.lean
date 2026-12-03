@@ -2441,4 +2441,754 @@ theorem stall_failure_explained_fullCS_refuted :
   · -- the fractional rung: 2·10 = 20 = 4·(2·2+1)
     rw [gwM]
 
+/-! ## §8 — THE ANTI-MULTIPLICITY CAPACITY PREMISE (the stall-side's THIRD
+repair)
+
+K3's named missing premise (§7's header), now formalized. The two falsifiers'
+geometry: a demoted point `d` sitting inside the chosen tight cubes of
+SEVERAL promoted points lets one drop unit δ_d serve several per-cube rise
+budgets — the drop is single-counted in `D` while absorbing multiple rises.
+
+THE FIRST CANDIDATE (the multiplicity-vs-weight form: a demoted point's
+tight-cube multiplicity among the PROMOTED support points ≤ its own weight)
+was checked against both falsifiers and REJECTED: at §7 (cap = 4) the
+demotee 0111's promoted-multiplicity is 3 = its weight, so the bound holds
+there while the escape still pays (the charged sum 3·3 = 9 covers P = 9) —
+the weight form binds the multiplicity COUNT, not the CHARGE. Kernel-checked
+below, both directions:
+- the weight form DOES exclude §6½ (`fdNoWeightBound`: 0111's
+  promoted-multiplicity is 2 > 1 = its weight), and
+- §7's falsifier SATISFIES the weight form
+  (`stall_failure_weightBound_refuted`: the instance carries a tight choice
+  whose demote-class weight bound holds, every full-CS hypothesis included,
+  at the fractional rung, and its stallCond still FAILS) — the weight form
+  is insufficient, kernel-checked.
+
+THE FINAL FORM (the charge-binding one): the tight-cube multiplicity of a
+support point `d` AMONG THE SUPPORT — #{q ∈ support : d ∈ T(q)} for the
+full-CS choice function T — is bounded by **1**. Stated BOTH ways and proven
+equivalent:
+- the COUNT form `antiMultCount`: for each support point, the filter of the
+  support by "its chosen tight cube covers d" has length ≤ 1;
+- the PAIRWISE form `antiMultPair`: no support point lies in two chosen
+  tight cubes.
+The equivalence: count → pairwise holds unconditionally; pairwise → count
+holds under the support's `Nodup` (`antiMult_pair_to_count`, packaged as
+`stallAntiMultHyp_count_of_pair`) — the two forms differ exactly on
+duplicate support entries, which no falsifier instance has.
+
+THE COLLAPSE (`antiMult_lone`): because the owner's own cube covers it
+(`covers (T d) d` from the tight choice), the all-support count ≤ 1 forces
+every chosen tight cube to contain EXACTLY ONE support point — its owner
+(the premise is strictly stronger than full CS, `stallAntiMultHyp_fullCS`).
+That is what kills the charge escape: a demoted point riding a promoted
+point's tight cube would make that cube 2-pointed, so NO demoted mass can
+ride any promoted tight cube (`antiMult_rise_zero`: every promotion is
+unpaid, its rise ≤ the zero demoted load on its own tight cube, both the
+strict p-covering budget and the non-strict one), the mass-net clause then
+forces P = D = 0, every demoted weight is zero, the collision cube's load is
+untouched (= cap), and the witness's own headroom clause (≤ cap − 1) closes
+the contradiction. The commissioned budget arithmetic — P ≤ Σ_d δ_d·n(d) ≤
+D with n(d) ≤ 1, and the p-unit's strict +1 per p-covering tight cube — is
+subsumed: under the collapse the charged sum is 0 outright.
+
+EXCLUSIONS (both falsifiers violate the premise; the small lemmas reuse the
+banked instance lemmas):
+- §6½ (`fdNoAntiMultPair`/`fdNoAntiMult`): every tight cube of 0011 and of
+  0101 covers 0111 (`fd_cube_Z1`/`fd_cube_Z2`) — the demotee rides two
+  chosen tight cubes;
+- §7 (`gwNoAntiMultPair`/`gwNoAntiMult`): every tight cube of 0011, 0101 and
+  0110 covers 0111 (`gw_cube_Z1`/`gw_cube_Z2`/`gw_cube_Z3`) — the demotee
+  rides three.
+
+THE THEOREM: `stall_failure_explained_antiMult` — the full-CS soundness half
+with `hfullCS` AUGMENTED by the anti-multiplicity premise (`hanti`, whose
+choice subsumes hfullCS) — is CLOSED, fully, no sorry. Consumed: hcap, hcol,
+htight, hanti, and the witness's four clauses. Carried but unconsumed by
+this route (as at §6, the parity note): hfeas, hfrac, hp, hwell, hfullCS.
+
+THE WEAKENING NOTE (honest scope): a witness-relative, demote-class-only
+weakening (each demoted point lies in at most one PROMOTED point's chosen
+tight cube) also excludes both falsifiers, but the budget under it closes
+only to P + k ≤ D against the mass-net's D ≤ P — the consistent terminal
+regime k = 0 ∧ P = D is not excluded by the arithmetic, so the weakening
+does not close the theorem by this route. The structural all-support form
+is what closes.
+
+THE NON-VACUITY DATA QUESTION (a filter for a later instrument; NOT decided
+here): do the tower + OFF-ball certificate families admit a tight choice
+whose support-multiplicity is singleton everywhere? Trivially satisfiable
+whenever every support weight equals cap (each tight cube then carries a
+single support point — any second point overloads it past cap), but at the
+fractional rungs the pairing-cube geometry (the §6½/§7 shape) is 2–3-pointed,
+so the verdict on the real rung families is open empirical data (the
+D-checker's d_checker_results.json A-sets; the LP-side tight-cube structure
+is the filter's input). **No P vs NP claim.** -/
+
+/-! ### the list-count helpers -/
+
+/-- Two DISTINCT members force a list's length past 2. -/
+theorem two_le_of_mem_of_ne {α : Type} [DecidableEq α] (a b : α) :
+    ∀ l : List α, a ∈ l → b ∈ l → a ≠ b → 2 ≤ l.length := by
+  intro l
+  induction l with
+  | nil => intro ha _ _; exact absurd ha (by simp)
+  | cons y tl ih =>
+    intro ha hb hab
+    rcases List.mem_cons.mp ha with rfl | hatl
+    · rcases List.mem_cons.mp hb with rfl | hbtl
+      · exact absurd rfl hab
+      · have hb1 : 1 ≤ tl.length := List.length_pos_of_mem hbtl
+        simp only [List.length_cons]
+        omega
+    · rcases List.mem_cons.mp hb with rfl | hbtl
+      · have ha1 : 1 ≤ tl.length := List.length_pos_of_mem hatl
+        simp only [List.length_cons]
+        omega
+      · have h2 := ih hatl hbtl hab
+        simp only [List.length_cons]
+        omega
+
+/-- A list of positive length has a member. -/
+theorem exists_mem_of_length_pos {α : Type} {l : List α} (h : 1 ≤ l.length) :
+    ∃ a : α, a ∈ l := by
+  cases l with
+  | nil => simp at h
+  | cons y tl => exact ⟨y, by simp⟩
+
+/-- A zero-length list is empty. -/
+theorem nil_of_length_zero {α : Type} {l : List α} (h : l.length = 0) : l = [] := by
+  cases l with
+  | nil => rfl
+  | cons y tl => simp [List.length_cons] at h
+
+/-- THE FILTER-COUNT BOUND: on a Nodup list, a pairwise-coincidence condition
+on the filter-passing members forces the filtered length ≤ 1. -/
+theorem filter_le_one_of_pairwise {α : Type} [DecidableEq α] (f : α → Bool) :
+    ∀ l : List α, l.Nodup →
+      (∀ a b : α, a ∈ l → b ∈ l → f a = true → f b = true → a = b) →
+      (l.filter f).length ≤ 1 := by
+  intro l
+  induction l with
+  | nil => simp
+  | cons y tl ih =>
+    intro hnd hpair
+    have hndtl : tl.Nodup := (List.nodup_cons.mp hnd).2
+    by_cases hf : f y = true
+    · rw [List.filter_cons_of_pos hf]
+      have hmem : ∀ b ∈ tl.filter f, False := by
+        intro b hb
+        have hbm : b ∈ tl := (List.mem_filter.mp hb).1
+        have hbf : f b = true := (List.mem_filter.mp hb).2
+        have hby : b = y :=
+          hpair b y (List.mem_cons_of_mem _ hbm) List.mem_cons_self hbf hf
+        rw [hby] at hbm
+        exact (List.nodup_cons.mp hnd).1 hbm
+      have hnil : tl.filter f = [] := by
+        by_cases hlen : 1 ≤ (tl.filter f).length
+        · obtain ⟨b, hbm⟩ := exists_mem_of_length_pos hlen
+          exact (hmem b hbm).elim
+        · exact nil_of_length_zero (by omega)
+      rw [hnil]
+      simp
+    · rw [List.filter_cons_of_neg hf]
+      exact ih hndtl (fun a b ha hb hfa hfb =>
+        hpair a b (List.mem_cons_of_mem _ ha) (List.mem_cons_of_mem _ hb) hfa hfb)
+
+/-! ### the premise, both forms -/
+
+/-- THE TIGHT-CHOICE STRUCTURE: the full-CS choice function — every support
+point maps to one of ITS tight admissible cubes. -/
+def tightChoiceOf (T : List Bool → List Lit) (off : List (List Bool))
+    (wps : List (List Bool × Nat)) (cap : Nat) : Prop :=
+  ∀ q : List Bool, q ∈ wps.map Prod.fst →
+    admissible (T q) off = true ∧ covers (T q) q = true ∧ loadW (T q) wps = cap
+
+/-- **THE ANTI-MULTIPLICITY PREMISE — COUNT FORM**: the tight-cube
+multiplicity of each support point among the support (the number of support
+points whose chosen tight cube covers it) is at most 1. -/
+def antiMultCount (T : List Bool → List Lit) (wps : List (List Bool × Nat)) : Prop :=
+  ∀ d : List Bool, d ∈ wps.map Prod.fst →
+    ((wps.map Prod.fst).filter (fun q => termSat (T q) d)).length ≤ 1
+
+/-- **THE ANTI-MULTIPLICITY PREMISE — PAIRWISE FORM**: no support point lies
+in two chosen tight cubes. -/
+def antiMultPair (T : List Bool → List Lit) (wps : List (List Bool × Nat)) : Prop :=
+  ∀ d q q' : List Bool, d ∈ wps.map Prod.fst → q ∈ wps.map Prod.fst →
+    q' ∈ wps.map Prod.fst → termSat (T q) d = true → termSat (T q') d = true →
+    q = q'
+
+/-- THE EQUIVALENCE, count → pairwise (unconditional). -/
+theorem antiMult_count_to_pair (T : List Bool → List Lit) (wps : List (List Bool × Nat))
+    (hcount : antiMultCount T wps) : antiMultPair T wps := by
+  intro d q q' hd hq hq' h1 h2
+  by_cases hne : q = q'
+  · exact hne
+  · exfalso
+    have m1 : q ∈ (wps.map Prod.fst).filter (fun r => termSat (T r) d) :=
+      List.mem_filter.mpr ⟨hq, h1⟩
+    have m2 : q' ∈ (wps.map Prod.fst).filter (fun r => termSat (T r) d) :=
+      List.mem_filter.mpr ⟨hq', h2⟩
+    have h2le := two_le_of_mem_of_ne q q'
+      ((wps.map Prod.fst).filter (fun r => termSat (T r) d)) m1 m2 (fun hc => hne hc)
+    have hle := hcount d hd
+    omega
+
+/-- THE EQUIVALENCE, pairwise → count (under the support's `Nodup` — the two
+forms differ exactly on duplicate support entries). -/
+theorem antiMult_pair_to_count (T : List Bool → List Lit) (wps : List (List Bool × Nat))
+    (hnd : (wps.map Prod.fst).Nodup) (hpair : antiMultPair T wps) : antiMultCount T wps := by
+  intro d hd
+  exact filter_le_one_of_pairwise (fun q => termSat (T q) d) (wps.map Prod.fst) hnd
+    (fun a b ha hb hfa hfb => hpair d a b hd ha hb hfa hfb)
+
+/-- **THE ANTI-MULTIPLICITY PREMISE** (the count form, packaged with the
+tight choice — the theorem's hypothesis shape). -/
+def stallAntiMultHyp (off : List (List Bool)) (wps : List (List Bool × Nat)) (cap : Nat) :
+    Prop :=
+  ∃ T : List Bool → List Lit,
+    tightChoiceOf T off wps cap ∧ antiMultCount T wps
+
+/-- The pairwise-form package. -/
+def stallAntiMultHypPair (off : List (List Bool)) (wps : List (List Bool × Nat)) (cap : Nat) :
+    Prop :=
+  ∃ T : List Bool → List Lit,
+    tightChoiceOf T off wps cap ∧ antiMultPair T wps
+
+/-- The packaged equivalence, count → pairwise. -/
+theorem stallAntiMultHyp_pair_of_count (off : List (List Bool))
+    (wps : List (List Bool × Nat)) (cap : Nat) (h : stallAntiMultHyp off wps cap) :
+    stallAntiMultHypPair off wps cap := by
+  obtain ⟨T, hc, hco⟩ := h
+  exact ⟨T, hc, antiMult_count_to_pair T wps hco⟩
+
+/-- The packaged equivalence, pairwise → count (under the support's `Nodup`). -/
+theorem stallAntiMultHyp_count_of_pair (off : List (List Bool))
+    (wps : List (List Bool × Nat)) (cap : Nat) (hnd : (wps.map Prod.fst).Nodup)
+    (h : stallAntiMultHypPair off wps cap) : stallAntiMultHyp off wps cap := by
+  obtain ⟨T, hc, hpa⟩ := h
+  exact ⟨T, hc, antiMult_pair_to_count T wps hnd hpa⟩
+
+/-- THE PACKAGED EQUIVALENCE (both forms, with the Nodup hypothesis). -/
+theorem stallAntiMultHyp_iff_pair (off : List (List Bool)) (wps : List (List Bool × Nat))
+    (cap : Nat) (hnd : (wps.map Prod.fst).Nodup) :
+    stallAntiMultHyp off wps cap ↔ stallAntiMultHypPair off wps cap :=
+  ⟨stallAntiMultHyp_pair_of_count off wps cap, stallAntiMultHyp_count_of_pair off wps cap hnd⟩
+
+/-- THE PREMISE SUBSUMES FULL CS: the anti-multiplicity premise's choice
+function delivers full complementary slackness. -/
+theorem stallAntiMultHyp_fullCS (off : List (List Bool)) (wps : List (List Bool × Nat))
+    (cap : Nat) (h : stallAntiMultHyp off wps cap) :
+    ∀ q : List Bool, q ∈ wps.map Prod.fst → ∃ t : List Lit,
+      admissible t off = true ∧ covers t q = true ∧ loadW t wps = cap := by
+  obtain ⟨T, hchoice, _⟩ := h
+  intro q hq
+  exact ⟨T q, (hchoice q hq).1, (hchoice q hq).2.1, (hchoice q hq).2.2⟩
+
+/-! ### the collapse — the premise's structural consequence -/
+
+/-- **THE SINGLETON-COVER COLLAPSE**: under the anti-multiplicity premise, a
+chosen tight cube covers NO support point other than its owner — the owner's
+own cube already covers it, so a second covering supporter would make the
+multiplicity ≥ 2. Given the tight choice, the premise is exactly the
+statement that the support's tight-cube coverage PARTITIONS into singletons. -/
+theorem antiMult_lone (T : List Bool → List Lit) (off : List (List Bool))
+    (wps : List (List Bool × Nat)) (cap : Nat)
+    (hchoice : tightChoiceOf T off wps cap) (hanti : antiMultCount T wps)
+    (x : List Bool × Nat) (hx : x ∈ wps) (q : List Bool) (hq : q ∈ wps.map Prod.fst)
+    (hcover : termSat (T q) x.1 = true) : x.1 = q := by
+  have hxsup : x.1 ∈ wps.map Prod.fst := List.mem_map_of_mem (f := Prod.fst) hx
+  have hself : termSat (T x.1) x.1 = true := (hchoice x.1 hxsup).2.1
+  by_cases hne : x.1 = q
+  · exact hne
+  · exfalso
+    have f1 : x.1 ∈ (wps.map Prod.fst).filter (fun r => termSat (T r) x.1) :=
+      List.mem_filter.mpr ⟨hxsup, hself⟩
+    have f2 : q ∈ (wps.map Prod.fst).filter (fun r => termSat (T r) x.1) :=
+      List.mem_filter.mpr ⟨hq, hcover⟩
+    have h2 := two_le_of_mem_of_ne q x.1
+      ((wps.map Prod.fst).filter (fun r => termSat (T r) x.1)) f2 f1
+      (fun hc => hne hc.symm)
+    have hle := hanti x.1 hxsup
+    omega
+
+/-! ### the budget helpers — the unpaid-promotion lemma -/
+
+/-- The demoted-load vanishing helper: if every demoted entry's weight is 0,
+no cube carries demoted mass. -/
+theorem demotedLoadOn_zero_of_weight_zero (demote : List (List Bool)) (t : List Lit)
+    (wps : List (List Bool × Nat))
+    (h : ∀ x ∈ wps, demote.contains x.1 = true → x.2 = 0) :
+    demotedLoadOn demote t wps = 0 := by
+  unfold demotedLoadOn
+  refine foldl_zero_of_zero _ wps ?_
+  intro y hy
+  by_cases hcy : demote.contains y.1 = true
+  · rw [hcy]
+    simp only [Bool.true_and]
+    rw [h y hy hcy]
+    split <;> rfl
+  · simp [show demote.contains y.1 = false from false_of_ne_true hcy]
+
+/-- **THE UNPAID-PROMOTION LEMMA** (the budget core under the anti-multiplicity
+premise): every promotion is unpaid. The collapse (`antiMult_lone`) forbids
+any demoted point from riding a promoted point's chosen tight cube (the
+owner is promoted, hence not demoted, by the class disjointness), so the
+demoted load on that tight cube is 0; the per-cube tight-cube budgets (§6's
+sub-lemma (b)) then force the rise to zero — strictly on the p-covering
+cubes (+1), non-strictly on the rest. -/
+theorem antiMult_rise_zero (off : List (List Bool)) (wps : List (List Bool × Nat))
+    (cap : Nat) (p : List Bool) (demote : List (List Bool))
+    (promote : List (List Bool × Nat)) (T : List Bool → List Lit)
+    (hcap : 1 ≤ cap)
+    (hchoice : tightChoiceOf T off wps cap)
+    (hanti : antiMultCount T wps)
+    (hdisj : ∀ x ∈ wps, ¬ (demote.contains x.1 = true ∧ ∃ dp, promote.lookup x.1 = some dp))
+    (hcov : ∀ t : List Lit, admissible t off = true → covers t p = true →
+      loadW t (adjust wps [] demote promote) ≤ cap - 1)
+    (hslack : ∀ t : List Lit, admissible t off = true → covers t p = false →
+      loadW t (adjust wps [] demote promote) ≤ cap)
+    (x : List Bool × Nat) (hx : x ∈ wps) :
+    promotedPartAt promote x = 0 := by
+  by_cases hp0 : promotedPartAt promote x = 0
+  · exact hp0
+  · exfalso
+    have hxsup : x.1 ∈ wps.map Prod.fst := List.mem_map_of_mem (f := Prod.fst) hx
+    obtain ⟨hadm, hcvx, hl⟩ := hchoice x.1 hxsup
+    have hpos : 0 < promotedPartAt promote x := by omega
+    obtain ⟨dp, hdp⟩ : ∃ dp, promote.lookup x.1 = some dp := by
+      unfold promotedPartAt at hpos
+      cases hlk : promote.lookup x.1 with
+      | none => rw [hlk] at hpos; simp at hpos
+      | some dp' => exact ⟨dp', hlk⟩
+    have hnotdem : demote.contains x.1 = false := by
+      cases hbc : demote.contains x.1 with
+      | false => rfl
+      | true => exact absurd ⟨hbc, dp, hdp⟩ (hdisj x hx)
+    have hdem0 : demotedLoadOn demote (T x.1) wps = 0 := by
+      unfold demotedLoadOn
+      refine foldl_zero_of_zero _ wps ?_
+      intro y hy
+      by_cases hcy : demote.contains y.1 = true
+      · have hno : termSat (T x.1) y.1 = false := by
+          cases hty : termSat (T x.1) y.1 with
+          | false => rfl
+          | true =>
+            have hy1 : y.1 = x.1 :=
+              antiMult_lone T off wps cap hchoice hanti y hy x.1 hxsup hty
+            rw [hy1] at hcy
+            rw [hcy] at hnotdem
+            simp at hnotdem
+        simp [hno]
+      · simp [show demote.contains y.1 = false from false_of_ne_true hcy]
+    have hprog : promotedPartAt promote x ≤ promotedLoadOn promote (T x.1) wps :=
+      promotedLoadOn_ge promote (T x.1) wps x hx hcvx
+    cases hp : termSat (T x.1) p with
+    | true =>
+      have hb := tight_cube_budget_cov (T x.1) wps demote promote cap hcap hdisj hl
+        (hcov (T x.1) hadm hp)
+      omega
+    | false =>
+      have hb := tight_cube_budget_nocov (T x.1) wps demote promote cap hdisj hl
+        (hslack (T x.1) hadm hp)
+      omega
+
+/-! ### the first candidate, rejected — the weight form, kernel-checked -/
+
+/-- THE FIRST CANDIDATE (rejected): the demote-class multiplicity-vs-weight
+form — a demoted point's tight-cube multiplicity among the PROMOTED support
+points is bounded by its own weight. This binds the multiplicity count, not
+the charge, and §7's falsifier survives it (`stall_failure_weightBound_refuted`
+below). -/
+def antiMultWeightBound (T : List Bool → List Lit) (wps : List (List Bool × Nat))
+    (demote : List (List Bool)) (promote : List (List Bool × Nat)) : Prop :=
+  ∀ d ∈ wps, demote.contains d.1 = true →
+    ((wps.map Prod.fst).filter (fun q =>
+        decide (0 < promotedPartAt promote q) && termSat (T q) d.1)).length ≤ d.2
+
+/-- The weight form, packaged with the tight choice. -/
+def stallWeightBoundHyp (off : List (List Bool)) (wps : List (List Bool × Nat)) (cap : Nat)
+    (demote : List (List Bool)) (promote : List (List Bool × Nat)) : Prop :=
+  ∃ T : List Bool → List Lit,
+    tightChoiceOf T off wps cap ∧ antiMultWeightBound T wps demote promote
+
+/-- **THE §6½ EXCLUSION by the weight form**: the §6½ falsifier violates it —
+the demoted 0111's promoted-multiplicity is 2 > 1 = its weight (every tight
+cube of 0011 and of 0101 covers 0111, `fd_cube_Z1`/`fd_cube_Z2`). -/
+theorem fdNoWeightBound : ¬ ∃ T : List Bool → List Lit,
+    tightChoiceOf T ceOff fdWps 2 ∧ antiMultWeightBound T fdWps fdDemote fdPromote := by
+  rintro ⟨T, hchoice, hwb⟩
+  have hΛ1 : termSat (T ceZ1) fdZ3 = true := by
+    obtain ⟨ha, hcv, hl⟩ := hchoice ceZ1 (by simp [fdWps])
+    exact (fd_cube_Z1 (T ceZ1) ha hl hcv).2.2
+  have hΛ2 : termSat (T ceZ2) fdZ3 = true := by
+    obtain ⟨ha, hcv, hl⟩ := hchoice ceZ2 (by simp [fdWps])
+    exact (fd_cube_Z2 (T ceZ2) ha hl hcv).2.2
+  have hp1 : 0 < promotedPartAt fdPromote ceZ1 := by decide
+  have hp2 : 0 < promotedPartAt fdPromote ceZ2 := by decide
+  have mZ1 : ceZ1 ∈ (fdWps.map Prod.fst).filter (fun q =>
+      decide (0 < promotedPartAt fdPromote q) && termSat (T q) fdZ3) :=
+    List.mem_filter.mpr ⟨by simp [fdWps], by simp [hp1, hΛ1]⟩
+  have mZ2 : ceZ2 ∈ (fdWps.map Prod.fst).filter (fun q =>
+      decide (0 < promotedPartAt fdPromote q) && termSat (T q) fdZ3) :=
+    List.mem_filter.mpr ⟨by simp [fdWps], by simp [hp2, hΛ2]⟩
+  have htwo := two_le_of_mem_of_ne ceZ1 ceZ2
+    ((fdWps.map Prod.fst).filter (fun q =>
+      decide (0 < promotedPartAt fdPromote q) && termSat (T q) fdZ3)) mZ1 mZ2 (by decide)
+  have hle := hwb (fdZ3, 1) (by simp [fdWps]) (by decide)
+  rw [show (fdZ3, 1).1 = fdZ3 from rfl] at hle
+  omega
+
+/-! #### the §7 instance's weight-form satisfaction (the insufficiency data) -/
+
+/-- The headroom clause for the §7 falsifier, standalone (the headroom
+sub-proof of `gwStallNeg`, banked as its own lemma for the weight-form
+refutation's hypothesis list). -/
+theorem gwCov : ∀ t : List Lit, admissible t ceOff = true → covers t ceP = true →
+    loadW t (adjust gwWps [] gwDemote gwPromote) ≤ 4 - 1 := by
+  intro t ht hcp
+  simp only [covers] at hcp
+  have hmem := termSat_off_false t ht
+  rw [loadW_gwAdj t, ifZero t, fdZero3 t]
+  have r1 : termSat t ceZ1 = false :=
+    false_of_ne_true fun hc => offHit_false t ceZ1 ceP ceO1 ceO1_mem interZ1P hc hcp hmem
+  have r2 : termSat t ceZ2 = false :=
+    false_of_ne_true fun hc => offHit_false t ceZ2 ceP ceO1 ceO1_mem interZ2P hc hcp hmem
+  have r3 : termSat t ceZ3 = false :=
+    false_of_ne_true fun hc => offHit_false t ceZ3 ceP ceO2 ceO2_mem interZ3P hc hcp hmem
+  simp [r1, r2, r3]
+
+/-- The slack clause for the §7 falsifier, standalone (the slack sub-proof of
+`gwStallNeg`). -/
+theorem gwSlack : ∀ t : List Lit, admissible t ceOff = true → covers t ceP = false →
+    loadW t (adjust gwWps [] gwDemote gwPromote) ≤ 4 := by
+  intro t ht _hnc
+  have hmem := termSat_off_false t ht
+  rw [loadW_gwAdj t, ifZero t, fdZero3 t]
+  by_cases h1 : termSat t ceZ1 = true
+  · have r2 : termSat t ceZ2 = false :=
+      false_of_ne_true fun hc => offHit_false t ceZ1 ceZ2 ceO1 ceO1_mem inter12 h1 hc hmem
+    have r3 : termSat t ceZ3 = false :=
+      false_of_ne_true fun hc => offHit_false t ceZ1 ceZ3 ceO2 ceO2_mem inter13 h1 hc hmem
+    simp [h1, r2, r3]
+  · have r1 : termSat t ceZ1 = false := false_of_ne_true h1
+    by_cases h2 : termSat t ceZ2 = true
+    · have r3 : termSat t ceZ3 = false :=
+        false_of_ne_true fun hc => offHit_false t ceZ2 ceZ3 ceO3 ceO3_mem inter23 h2 hc hmem
+      simp [r1, h2, r3]
+    · have r2 : termSat t ceZ2 = false := false_of_ne_true h2
+      by_cases h3 : termSat t ceZ3 = true
+      · simp [r1, r2, h3]
+      · have r3 : termSat t ceZ3 = false := false_of_ne_true h3
+        simp [r1, r2, r3]
+
+/-- The class disjointness for the §7 falsifier, standalone. -/
+theorem gwDisj : ∀ x ∈ gwWps,
+    ¬ (gwDemote.contains x.1 = true ∧ ∃ dp, gwPromote.lookup x.1 = some dp) := by
+  intro x hx
+  simp [gwWps] at hx
+  rcases hx with rfl | rfl | rfl | rfl | rfl
+  · rintro ⟨_, hdp⟩
+    rw [gwLookupE] at hdp
+    simp at hdp
+  · rintro ⟨hc, _⟩
+    exact absurd hc (by decide)
+  · rintro ⟨hc, _⟩
+    exact absurd hc (by decide)
+  · rintro ⟨hc, _⟩
+    exact absurd hc (by decide)
+  · rintro ⟨_, hdp⟩
+    rw [gwLookup3] at hdp
+    simp at hdp
+
+/-- The §7 instance's tight choice: E ↦ `*000`, 0011 ↦ `0*11`, 0101 ↦
+`01*1`, 0110 ↦ `011*`, 0111 ↦ `0*11`. -/
+def gwT : List Bool → List Lit := fun q =>
+  if q = ceE then [Lit.any, Lit.zero, Lit.zero, Lit.zero]
+  else if q = ceZ1 then [Lit.zero, Lit.any, Lit.one, Lit.one]
+  else if q = ceZ2 then [Lit.zero, Lit.one, Lit.any, Lit.one]
+  else if q = ceZ3 then [Lit.zero, Lit.one, Lit.one, Lit.any]
+  else [Lit.zero, Lit.any, Lit.one, Lit.one]
+
+/-- The tight choice is a full-CS choice (`tightChoiceOf`). -/
+theorem gwT_choice : tightChoiceOf gwT ceOff gwWps 4 := by
+  intro q hq
+  simp [gwWps] at hq
+  rcases hq with rfl | rfl | rfl | rfl | rfl
+  · exact ⟨by decide, by decide, by decide⟩
+  · exact ⟨by decide, by decide, by decide⟩
+  · exact ⟨by decide, by decide, by decide⟩
+  · exact ⟨by decide, by decide, by decide⟩
+  · exact ⟨by decide, by decide, by decide⟩
+
+/-- The §7 instance SATISFIES the weight form: the demoted 1000's
+promoted-multiplicity is 0 ≤ 4 and the demoted 0111's is 3 ≤ 3 — the bound
+holds exactly where the task's check put it, and the escape pays anyway. -/
+theorem gwWeightBound : antiMultWeightBound gwT gwWps gwDemote gwPromote := by
+  intro d hd _hdem
+  simp [gwWps] at hd
+  rcases hd with rfl | rfl | rfl | rfl | rfl
+  · decide
+  · decide
+  · decide
+  · decide
+  · decide
+
+/-- **THE KERNEL-CHECKED INSUFFICIENCY of the weight form**: the §7 falsifier
+satisfies EVERY hypothesis of the repaired soundness half — full CS included,
+at the fractional rung 2·M = 20 = 4·(2·2+1) — plus the weight-form premise,
+and its stall-condition still FAILS (`gwStallNeg`). The weight form binds
+the multiplicity count, not the charge: at this instance the demotee 0111's
+promoted-multiplicity is 3 = its weight, and the drop 3, single-counted in
+D, serves three rise budgets of 3 (the charged sum 3·3 = 9 pays P = 9). Any
+repair must bind the charge — §8's final form does. **No P vs NP claim.** -/
+theorem stall_failure_weightBound_refuted :
+    ∃ (off : List (List Bool)) (wps : List (List Bool × Nat)) (cap : Nat)
+        (p : List Bool) (s : Nat) (demote : List (List Bool))
+        (promote : List (List Bool × Nat)),
+      (1 ≤ cap) ∧
+      (∀ t : List Lit, admissible t off = true → loadW t wps ≤ cap) ∧
+      (2 * dualMass wps = cap * (2 * s + 1)) ∧
+      (p ∉ wps.map Prod.fst ∧ p ∉ off) ∧
+      (∀ x ∈ wps, x.1 ∉ off) ∧
+      (∃ q : List Bool, q ∈ wps.map Prod.fst ∧ ∃ t : List Lit,
+        collide t off q p = true) ∧
+      (∀ q : List Bool, q ∈ wps.map Prod.fst → ∀ t : List Lit,
+        admissible t off = true → covers t q = true → covers t p = true →
+        loadW t wps = cap) ∧
+      (∀ q : List Bool, q ∈ wps.map Prod.fst → ∃ t : List Lit,
+        admissible t off = true ∧ covers t q = true ∧ loadW t wps = cap) ∧
+      (∀ x ∈ wps, ¬ (demote.contains x.1 = true ∧ ∃ dp, promote.lookup x.1 = some dp)) ∧
+      (∀ t : List Lit, admissible t off = true → covers t p = true →
+        loadW t (adjust wps [] demote promote) ≤ cap - 1) ∧
+      (∀ t : List Lit, admissible t off = true → covers t p = false →
+        loadW t (adjust wps [] demote promote) ≤ cap) ∧
+      (∃ T : List Bool → List Lit,
+        tightChoiceOf T off wps cap ∧ antiMultWeightBound T wps demote promote) ∧
+      ¬ stallCond off wps cap p := by
+  refine ⟨ceOff, gwWps, 4, ceP, 2, gwDemote, gwPromote, by norm_num, gwFeasible, ?_, gwFresh,
+    gwWellFormed, gwCol, gwTight, gwFullCS, gwDisj, gwCov, gwSlack,
+    ⟨gwT, gwT_choice, gwWeightBound⟩, gwStallNeg⟩
+  · -- the fractional rung: 2·10 = 20 = 4·(2·2+1)
+    rw [gwM]; norm_num
+
+/-! ### the exclusions — both falsifiers violate the anti-multiplicity premise -/
+
+/-! #### THE §7 MULTIPLICITY CORE — the three-escape geometry, banked
+
+An admissible cube of load 4 (= cap) covering an escape cannot cover 1000
+(the load would be 5) and cannot cover a second escape (each escape pair
+brackets an OFF point: 0011–0101 via 0001, 0011–0110 via 0010, 0101–0110 via
+0100), so its only remaining weight is the DEMOTED 0111 (3) — every tight
+cube of every escape covers 0111. -/
+
+theorem gw_cube_Z1 (t : List Lit) (hadm : admissible t ceOff = true)
+    (hL : loadW t gwWps = 4) (hsat : termSat t ceZ1 = true) :
+    termSat t ceE = false ∧ termSat t ceZ2 = false ∧ termSat t ceZ3 = false ∧
+      termSat t fdZ3 = true := by
+  have hmem := termSat_off_false t hadm
+  have hE : termSat t ceE = false := by
+    cases hE' : termSat t ceE with
+    | false => rfl
+    | true =>
+      rw [loadW_gw t, ite_true' hE', ite_true' hsat] at hL
+      have b2 : (if termSat t ceZ2 then 1 else 0) ≤ 1 := by split <;> omega
+      have b3 : (if termSat t ceZ3 then 1 else 0) ≤ 1 := by split <;> omega
+      have b4 : (if termSat t fdZ3 then 3 else 0) ≤ 3 := by split <;> omega
+      omega
+  have hZ2 : termSat t ceZ2 = false :=
+    false_of_ne_true fun hc => offHit_false t ceZ1 ceZ2 ceO1 ceO1_mem inter12 hsat hc hmem
+  have hZ3 : termSat t ceZ3 = false :=
+    false_of_ne_true fun hc => offHit_false t ceZ1 ceZ3 ceO2 ceO2_mem inter13 hsat hc hmem
+  have h4 : termSat t fdZ3 = true := by
+    cases h4' : termSat t fdZ3 with
+    | true => rfl
+    | false =>
+      rw [loadW_gw t, ite_false' hE, ite_true' hsat, ite_false' hZ2, ite_false' hZ3,
+        ite_false' h4'] at hL
+      exact absurd hL (by omega)
+  exact ⟨hE, hZ2, hZ3, h4⟩
+
+theorem gw_cube_Z2 (t : List Lit) (hadm : admissible t ceOff = true)
+    (hL : loadW t gwWps = 4) (hsat : termSat t ceZ2 = true) :
+    termSat t ceE = false ∧ termSat t ceZ1 = false ∧ termSat t ceZ3 = false ∧
+      termSat t fdZ3 = true := by
+  have hmem := termSat_off_false t hadm
+  have hE : termSat t ceE = false := by
+    cases hE' : termSat t ceE with
+    | false => rfl
+    | true =>
+      rw [loadW_gw t, ite_true' hE', ite_true' hsat] at hL
+      have b1 : (if termSat t ceZ1 then 1 else 0) ≤ 1 := by split <;> omega
+      have b3 : (if termSat t ceZ3 then 1 else 0) ≤ 1 := by split <;> omega
+      have b4 : (if termSat t fdZ3 then 3 else 0) ≤ 3 := by split <;> omega
+      omega
+  have hZ1 : termSat t ceZ1 = false :=
+    false_of_ne_true fun hc => offHit_false t ceZ1 ceZ2 ceO1 ceO1_mem inter12 hc hsat hmem
+  have hZ3 : termSat t ceZ3 = false :=
+    false_of_ne_true fun hc => offHit_false t ceZ2 ceZ3 ceO3 ceO3_mem inter23 hsat hc hmem
+  have h4 : termSat t fdZ3 = true := by
+    cases h4' : termSat t fdZ3 with
+    | true => rfl
+    | false =>
+      rw [loadW_gw t, ite_false' hE, ite_false' hZ1, ite_true' hsat, ite_false' hZ3,
+        ite_false' h4'] at hL
+      exact absurd hL (by omega)
+  exact ⟨hE, hZ1, hZ3, h4⟩
+
+theorem gw_cube_Z3 (t : List Lit) (hadm : admissible t ceOff = true)
+    (hL : loadW t gwWps = 4) (hsat : termSat t ceZ3 = true) :
+    termSat t ceE = false ∧ termSat t ceZ1 = false ∧ termSat t ceZ2 = false ∧
+      termSat t fdZ3 = true := by
+  have hmem := termSat_off_false t hadm
+  have hE : termSat t ceE = false := by
+    cases hE' : termSat t ceE with
+    | false => rfl
+    | true =>
+      rw [loadW_gw t, ite_true' hE', ite_true' hsat] at hL
+      have b1 : (if termSat t ceZ1 then 1 else 0) ≤ 1 := by split <;> omega
+      have b2 : (if termSat t ceZ2 then 1 else 0) ≤ 1 := by split <;> omega
+      have b4 : (if termSat t fdZ3 then 3 else 0) ≤ 3 := by split <;> omega
+      omega
+  have hZ1 : termSat t ceZ1 = false :=
+    false_of_ne_true fun hc => offHit_false t ceZ1 ceZ3 ceO2 ceO2_mem inter13 hc hsat hmem
+  have hZ2 : termSat t ceZ2 = false :=
+    false_of_ne_true fun hc => offHit_false t ceZ2 ceZ3 ceO3 ceO3_mem inter23 hc hsat hmem
+  have h4 : termSat t fdZ3 = true := by
+    cases h4' : termSat t fdZ3 with
+    | true => rfl
+    | false =>
+      rw [loadW_gw t, ite_false' hE, ite_false' hZ1, ite_false' hZ2, ite_true' hsat,
+        ite_false' h4'] at hL
+      exact absurd hL (by omega)
+  exact ⟨hE, hZ1, hZ2, h4⟩
+
+/-- **THE §6½ EXCLUSION**: the §6½ falsifier violates the anti-multiplicity
+premise (pairwise form) — the demoted 0111 lies in the chosen tight cubes of
+BOTH promoted points 0011/0101 (reusing `fd_cube_Z1`/`fd_cube_Z2`). -/
+theorem fdNoAntiMultPair : ¬ ∃ T : List Bool → List Lit,
+    tightChoiceOf T ceOff fdWps 2 ∧ antiMultPair T fdWps := by
+  rintro ⟨T, hchoice, hpair⟩
+  have hΛ1 : termSat (T ceZ1) fdZ3 = true := by
+    obtain ⟨ha, hcv, hl⟩ := hchoice ceZ1 (by simp [fdWps])
+    exact (fd_cube_Z1 (T ceZ1) ha hl hcv).2.2
+  have hΛ2 : termSat (T ceZ2) fdZ3 = true := by
+    obtain ⟨ha, hcv, hl⟩ := hchoice ceZ2 (by simp [fdWps])
+    exact (fd_cube_Z2 (T ceZ2) ha hl hcv).2.2
+  have hne : ceZ1 = ceZ2 :=
+    hpair fdZ3 ceZ1 ceZ2 (by simp [fdWps]) (by simp [fdWps]) (by simp [fdWps]) hΛ1 hΛ2
+  exact absurd hne (by decide)
+
+/-- **THE §6½ EXCLUSION** (count form, via the unconditional equivalence). -/
+theorem fdNoAntiMult : ¬ stallAntiMultHyp ceOff fdWps 2 := by
+  unfold stallAntiMultHyp
+  rintro ⟨T, hchoice, hcount⟩
+  exact fdNoAntiMultPair ⟨T, hchoice, antiMult_count_to_pair T fdWps hcount⟩
+
+/-- **THE §7 EXCLUSION**: the §7 falsifier violates the anti-multiplicity
+premise (pairwise form) — the demoted 0111 lies in the chosen tight cubes of
+the promoted escapes (reusing `gw_cube_Z1`/`gw_cube_Z2`; the third escape's
+`gw_cube_Z3` banks the same geometry). -/
+theorem gwNoAntiMultPair : ¬ ∃ T : List Bool → List Lit,
+    tightChoiceOf T ceOff gwWps 4 ∧ antiMultPair T gwWps := by
+  rintro ⟨T, hchoice, hpair⟩
+  have hΛ1 : termSat (T ceZ1) fdZ3 = true := by
+    obtain ⟨ha, hcv, hl⟩ := hchoice ceZ1 (by simp [gwWps])
+    exact (gw_cube_Z1 (T ceZ1) ha hl hcv).2.2.2
+  have hΛ2 : termSat (T ceZ2) fdZ3 = true := by
+    obtain ⟨ha, hcv, hl⟩ := hchoice ceZ2 (by simp [gwWps])
+    exact (gw_cube_Z2 (T ceZ2) ha hl hcv).2.2.2
+  have hne : ceZ1 = ceZ2 :=
+    hpair fdZ3 ceZ1 ceZ2 (by simp [gwWps]) (by simp [gwWps]) (by simp [gwWps]) hΛ1 hΛ2
+  exact absurd hne (by decide)
+
+/-- **THE §7 EXCLUSION** (count form, via the unconditional equivalence). -/
+theorem gwNoAntiMult : ¬ stallAntiMultHyp ceOff gwWps 4 := by
+  unfold stallAntiMultHyp
+  rintro ⟨T, hchoice, hcount⟩
+  exact gwNoAntiMultPair ⟨T, hchoice, antiMult_count_to_pair T gwWps hcount⟩
+
+/-! ### the theorem under the premise -/
+
+/-- **B2's SOUNDNESS HALF, THIRD REPAIR** `stall_failure_explained_antiMult`
+(proven, no sorry): at the fractional rung (the scaled mass ratio
+2·M = cap·(2s+1)), with complementary slackness carried in FULL (hfullCS,
+the §6 repair's premise) AND the anti-multiplicity capacity premise `hanti`
+(§8's final form — the tight-cube multiplicity of every support point among
+the support is ≤ 1; its choice subsumes hfullCS, `stallAntiMultHyp_fullCS`),
+the stall-condition HOLDS.
+
+The proof route (the NOW-CLEAN budget, closed): the collapse
+(`antiMult_lone`) makes every chosen tight cube 1-pointed over the support,
+so no demoted mass can ride any promoted tight cube; `antiMult_rise_zero`
+then forces every promotion unpaid (rise ≤ 0 = its tight cube's demoted
+load, strictly +1 on the p-covering ones), the mass-net clause
+`demotedPartNat ≤ promotedPartNat` collapses to D = P = 0, every demoted
+weight is 0, and the collision cube t* (from hcol + htight, load = cap) is
+untouched by the adjustment — the witness's own headroom clause (≤ cap − 1)
+then contradicts cap ≥ 1. Consumed: hcap, hcol, htight, hanti and the
+witness's four clauses. Carried but unconsumed by this route (as at §6, the
+parity note): hfeas, hfrac, hp, hwell, hfullCS. **No P vs NP claim.** -/
+theorem stall_failure_explained_antiMult (off : List (List Bool)) (wps : List (List Bool × Nat))
+    (cap : Nat) (p : List Bool) (s : Nat)
+    (hcap : 1 ≤ cap)
+    (hfeas : ∀ t : List Lit, admissible t off = true → loadW t wps ≤ cap)
+    (hfrac : 2 * dualMass wps = cap * (2 * s + 1))
+    (hp : p ∉ wps.map Prod.fst ∧ p ∉ off)
+    (hwell : ∀ x ∈ wps, x.1 ∉ off)
+    (hcol : ∃ q : List Bool, q ∈ wps.map Prod.fst ∧ ∃ t : List Lit,
+      collide t off q p = true)
+    (htight : ∀ q : List Bool, q ∈ wps.map Prod.fst → ∀ t : List Lit,
+      admissible t off = true → covers t q = true → covers t p = true →
+      loadW t wps = cap)
+    (hfullCS : ∀ q : List Bool, q ∈ wps.map Prod.fst → ∃ t : List Lit,
+      admissible t off = true ∧ covers t q = true ∧ loadW t wps = cap)
+    (hanti : stallAntiMultHyp off wps cap) :
+    stallCond off wps cap p := by
+  unfold stallCond
+  intro hwit
+  obtain ⟨demote, promote, hdisj, hnet, hcov, hslack⟩ := hwit
+  obtain ⟨T, hchoice, hcount⟩ := hanti
+  -- THE UNPAID-PROMOTION CORE
+  have hrise0 : ∀ x ∈ wps, promotedPartAt promote x = 0 := fun x hx =>
+    antiMult_rise_zero off wps cap p demote promote T hcap hchoice hcount hdisj hcov hslack
+      x hx
+  have hPN : promotedPartNat promote wps
+      = wps.foldl (fun acc x => acc + promotedPartAt promote x) 0 := rfl
+  have hP0 : promotedPartNat promote wps = 0 := by
+    rw [hPN]
+    exact foldl_zero_of_zero _ wps (fun y hy => hrise0 y hy)
+  have hD0 : demotedPartNat demote wps = 0 := by omega
+  -- every demoted entry's weight is zero
+  have hDN : demotedPartNat demote wps
+      = wps.foldl (fun acc x => acc + demotedPartAt demote x) 0 := rfl
+  have hdemw0 : ∀ x ∈ wps, demote.contains x.1 = true → x.2 = 0 := by
+    intro x hx hc
+    have h1 : demotedPartAt demote x ≤ demotedPartNat demote wps := by
+      rw [hDN]
+      exact foldl_sum_single (fun y => demotedPartAt demote y) wps x hx
+    rw [hD0] at h1
+    simp [demotedPartAt, hc] at h1
+    omega
+  -- the collision cube is untouched by the adjustment
+  obtain ⟨qcol, hqcolsup, tc, hcol3⟩ := hcol
+  have h3 := hcol3
+  simp only [collide, Bool.and_eq_true] at h3
+  obtain ⟨hadmc, hqcsat, hpsat⟩ := h3
+  have htc : loadW tc wps = cap := htight qcol hqcolsup tc hadmc hqcsat hpsat
+  have hDload : demotedLoadOn demote tc wps = 0 :=
+    demotedLoadOn_zero_of_weight_zero demote tc wps hdemw0
+  have hPload : promotedLoadOn promote tc wps = 0 := by
+    unfold promotedLoadOn
+    refine foldl_zero_of_zero _ wps ?_
+    intro y hy
+    cases hts : termSat tc y.1 with
+    | false => simp [hts]
+    | true => rw [hts]; simp [hrise0 y hy]
+  have hadj := loadW_adjust_parts tc wps demote promote hdisj
+  rw [hDload, hPload, htc] at hadj
+  -- the witness's own headroom clause closes
+  have hviol := hcov tc hadmc hpsat
+  omega
+
 end Dual

@@ -16253,3 +16253,42 @@ one - the kernel-checks and the empirical falsifiers in lockstep,
 neither senior). STILL IN FLIGHT: K4, BR3-c-alpha, BETA-PREP; the
 sweep grinding (~5.9 GB, CPUmin 169); no JSONL rows yet.
 - No P vs NP claim. Circle unchanged.
+
+RUN 447 - SUBAGENT BR3-C-ALPHA LANDED (verified: BridgeUnrestricted.lean
+exit 0, kernel-checked, zero sorries, nothing existing touched) + THE
+HEARTBEAT AUDIT ANSWERED: (1) THE CONSTANT-GATE CRUX RESOLVED FROM
+patIdx's ACTUAL SEMANTICS: getD_offlen banked (a width-n input reads
+false on every wire >= n) -> the reachable rows are exactly the
+junk-bit-zero rows -> THE HONEST NORMALIZATION IS THE JUNK-ZERO
+PINNING (normRow), normalizeRich_eval holds for EVERY width-n input;
+THE PRICING'S OR-EXTENSION FORM IS NOT THE IDENTITY-COMPATIBLE FORM
+(the falsifier-shaped exhibit banked: wires=[0,10], tt=[f,t,f,f],
+n=8 is constant-FALSE on width-8 while its OR-extension is
+constant-TRUE - the kernel-arbiter discipline applied TO THE PRICING
+itself: the discrepancy exists only where the pricing's form is
+wrong, named openly, orExtendVal_eq_pinned proves the two coincide
+exactly under junk-consistency); (2) THE CONSTANT-GATE VERDICT: the
+unrestricted resistance is TRUE over the FULL CLASS WITH NO
+EXCLUSION (a constant-TRUE gate errs on every OFF point, and
+resistsC_offPoint proves any resisting cert carries an OFF point -
+the pricing's junk decision SURVIVES VERBATIM; the brief's worry was
+true only of all-ON certs, which no resisting cert is); (3) WHAT
+CLOSED: RR2 CLOSED (ResistsRichUnrestricted via normalize-then-
+flatten+pad - all five banked consumptions re-stated width-free);
+R3 CLOSED FULLY (err_embedDNF_of_resistsC_unrestricted - no width
+side condition on the attacking terms; the attack_junk exhibit's
+firing is honest, the typed reading was the artifact); R4 CLOSED
+(both measures, both directions, uniform certs); the dichotomy
+banked (positional + behavioral). ARM-FREE THROUGHOUT. RR1 + RR3
+carry forward. THE HEARTBEAT AUDIT: exactly ONE automation live -
+aut_23e16548e001Xv1YTucGsq2xFI (the ladder drive, 20-min, active,
+next fire 17:06, the runCount 0 shown because the beat deliveries
+route through the session not the automation's own counter) - all
+FIVE predecessors correctly deleted (the old-cadence ledger, the
+parallel ledger, the two ladder-drive revisions); the prompt
+carries the CURRENT state (run 445's five refutations, the bridge
+rungs, the direction protocol, the retuned memory budget, the
+armed instruments) - UP TO DATE. THE LADDER: BR3-c-BETA's assembly
+now unblocked (BETA-PREP still banking the core); BR3-d priced;
+K4 + BETA-PREP in flight; the sweep grinding.
+- No P vs NP claim. Circle unchanged.

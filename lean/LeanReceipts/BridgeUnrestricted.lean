@@ -171,14 +171,18 @@ theorem atIdx_replicate [Inhabited α] : ∀ (k : Nat) (x : α) (j : Nat), j < k
     | zero => rfl
     | succ j' =>
       show atIdx (List.replicate k x) j' = x
-      exact ih x j' (by simp only [List.length_replicate] at hj; omega)
+      exact ih x j' (by omega)
 
 /-- The total reader into a `take` agrees with the original list. -/
 theorem atIdx_take : ∀ (t : List Lit) (n j : Nat), j < (t.take n).length →
     atIdx (t.take n) j = atIdx t j := by
   intro t
   induction t with
-  | nil => intro n j hj; simp at hj
+  | nil =>
+    intro n j hj
+    have h0 : ([] : List Lit).take n = [] := by cases n <;> rfl
+    rw [h0] at hj
+    simp at hj
   | cons x xs ih =>
     intro n j hj
     cases n with
@@ -250,7 +254,7 @@ theorem normRow_lt : ∀ (ws : List Nat) (n r' : Nat),
     intro n r' hr'
     by_cases hw : w < n
     · have hf : (w :: ws).filter (fun i => i < n) = w :: ws.filter (fun i => i < n) := by
-        simp only [List.filter, hw]
+        simp [List.filter, hw]
       rw [hf, List.length_cons] at hr'
       have hih := ih n (r' % 2 ^ (ws.filter (fun i => i < n)).length)
         (Nat.mod_lt r' (Nat.two_pow_pos _))
@@ -268,7 +272,7 @@ theorem normRow_lt : ∀ (ws : List Nat) (n r' : Nat),
       rw [show (w :: ws).length = ws.length + 1 from rfl, hpow]
       omega
     · have hf : (w :: ws).filter (fun i => i < n) = ws.filter (fun i => i < n) := by
-        simp only [List.filter, hw]
+        simp [List.filter, hw]
       rw [hf] at hr'
       rw [normRow_cons, if_neg hw, Nat.zero_mul, Nat.zero_add, Nat.mod_eq_of_lt hr']
       refine Nat.lt_of_lt_of_le (ih n r' hr') ?_
@@ -286,9 +290,10 @@ theorem patIdx_all_ge_zero (a : List Bool) (n : Nat) (ha : a.length = n) :
     intro h
     have hw : n ≤ w := h w (by simp)
     show (if a.getD w false then 1 else 0) * 2 ^ ws.length + patIdx ws a = 0
-    rw [getD_offlen a w (by rw [ha]; omega), if_neg (by omega), Nat.zero_mul,
-      Nat.zero_add]
-    exact ih (fun i hi => h i (by simp [hi]))
+    have hbit : a.getD w false = false := getD_offlen a w (by rw [ha]; omega)
+    rw [hbit]
+    show (0 : Nat) * 2 ^ ws.length + patIdx ws a = 0
+    rw [Nat.zero_mul, Nat.zero_add, ih (fun i hi => h i (by simp [hi]))]
 
 /-- **THE ROW CORRESPONDENCE (the eval identity's core)**: on a
 width-n input the pattern index over the FULL support IS the junk-zero
@@ -305,7 +310,7 @@ theorem patIdx_normRow : ∀ (ws : List Nat) (n : Nat) (a : List Bool), a.length
         < 2 ^ (ws.filter (fun i => i < n)).length := patIdx_lt _ a
     by_cases hw : w < n
     · have hf : (w :: ws).filter (fun i => i < n) = w :: ws.filter (fun i => i < n) := by
-        simp only [List.filter, hw]
+        simp [List.filter, hw]
       rw [hf, normRow_cons, if_pos hw]
       cases hb : a.getD w false with
       | false =>
@@ -357,8 +362,9 @@ theorem patIdx_normRow : ∀ (ws : List Nat) (n : Nat) (a : List Bool), a.length
         show (if a.getD w false then 1 else 0) * 2 ^ ws.length + patIdx ws a
             = 1 * 2 ^ ws.length + normRow ws n (patIdx (ws.filter (fun i => i < n)) a)
         rw [hb, ih n a ha]
+        rfl
     · have hf : (w :: ws).filter (fun i => i < n) = ws.filter (fun i => i < n) := by
-        simp only [List.filter, hw]
+        simp [List.filter, hw]
       rw [hf, normRow_cons, if_neg hw, Nat.zero_mul, Nat.zero_add,
         Nat.mod_eq_of_lt hlt]
       have hge : n ≤ w := by omega
@@ -411,7 +417,7 @@ theorem normalizeRich_eval (n : Nat) (g : MidRich) (a : List Bool) (ha : a.lengt
       = (normalizeRich n g).tt.getD (patIdx (normalizeRich n g).wires a) false
   rw [normalizeRich_wires, normalizeRich_tt,
     getD_map_at _ _ _ (by rw [List.length_range]; exact patIdx_lt _ a),
-    atIdx_range _ _ (by rw [List.length_range]; exact patIdx_lt _ a),
+    atIdx_range _ _ (patIdx_lt _ a),
     patIdx_normRow g.wires n a ha]
 
 /-- The junk consistency condition, as the pricing defines it: every
@@ -451,11 +457,8 @@ theorem projBits_iff (ws : List Nat) (n r' r : Nat) : projBits ws n r' r = true 
     rw [List.mem_range] at hj
     by_cases hw : atIdx ws j < n
     · rw [if_pos hw]
-      have hh := h j hj hw
-      rw [hh]
-      rfl
+      exact decide_eq_true_iff.mpr (h j hj hw)
     · rw [if_neg hw]
-      rfl
 
 theorem projBits_normRow (ws : List Nat) (n r' : Nat) :
     projBits ws n r' (normRow ws n r') = true :=
@@ -495,7 +498,9 @@ theorem orExtendVal_eq_pinned (n : Nat) (g : MidRich) (hc : junkConsistent n g)
     have hb : r < 2 ^ g.wires.length := List.mem_range.mp hrange
     have hag := (projBits_iff g.wires n r' r).mp hproj
     have hval := hc r (normRow g.wires n r') hb hnorm_lt hag
-    simp [hval, hv]
+    show ¬(g.tt.getD r false = true)
+    rw [hval, hv]
+    simp
   | true =>
     rw [List.any_eq_true]
     exact ⟨normRow g.wires n r', hmem, hv⟩
@@ -569,9 +574,9 @@ theorem junk_gate_normalized (n : Nat) (g : MidRich) (hjunk : ∀ i ∈ g.wires,
       midEvalR (normalizeRich n g) a = g.tt.getD 0 false := by
   refine ⟨?_, ?_⟩
   · rw [normalizeRich_wires]
-    refine List.filter_eq_nil_iff.mpr (fun i hi => ?_)
-    exact decide_eq_false_iff_not.mpr (Nat.not_lt.mpr (hjunk i hi))
-  · rw [normalizeRich_eval n g a ha]
+    refine List.filter_eq_nil_iff.mpr (fun i hi hdec => ?_)
+    exact absurd (of_decide_eq_true hdec) (Nat.not_lt.mpr (hjunk i hi))
+  · rw [← normalizeRich_eval n g a ha]
     show g.tt.getD (patIdx g.wires a) false = g.tt.getD 0 false
     rw [patIdx_all_ge_zero a n ha g.wires hjunk]
 
@@ -613,7 +618,7 @@ theorem resistsC_offPoint {n : Nat} {cert : List (List Bool)} {s : Nat}
       show (List.replicate s (anyTerm n)).any (fun t => termSat t a) = true
       rw [List.any_eq_true]
       refine ⟨anyTerm n, ?_, anyTerm_fires n a (hunif a ha)⟩
-      exact List.mem_replicate.mpr ⟨rfl, hs⟩
+      exact List.mem_replicate.mpr ⟨by omega, rfl⟩
     rw [hval, hl] at hne
     simp at hne
 
@@ -748,7 +753,7 @@ theorem termGates_true_iff : ∀ (t : List Lit) (a : List Bool) (i : Nat),
   | cons x xs ih =>
     intro a i
     constructor
-    · intro h
+    · intro h j hj
       simp only [termGates, Bool.and_eq_true] at h
       cases j with
       | zero =>
@@ -789,6 +794,14 @@ def normGate (n : Nat) (t : List Lit) : List Lit :=
   if Lit.one ∈ t.drop n then junkGate n
   else t.take n ++ List.replicate (n - (t.take n).length) Lit.any
 
+/-- The wire reading's take/drop split at the width (the offset already
+normalized past the zero prefix). -/
+theorem termGates_split (t : List Lit) (a : List Bool) (n : Nat) :
+    termGates t a 0 =
+      (termGates (t.take n) a 0 && termGates (t.drop n) a (t.take n).length) := by
+  conv_lhs => rw [← List.take_append_drop n t]
+  rw [termGates_append, Nat.zero_add]
+
 /-- **THE PER-GATE EVAL IDENTITY (the dichotomy's exact form)**: on a
 width-n input, the wire reading of `t` IS the typed reading of
 `normGate n t`. -/
@@ -797,21 +810,18 @@ theorem normGate_eval (n : Nat) (t : List Lit) (a : List Bool) (ha : a.length = 
   show termGates t a 0 = termSat (normGate n t) a
   simp only [normGate]
   by_cases hj : Lit.one ∈ t.drop n
-  · rw [if_pos hj]
-    have hsplit : t = t.take n ++ t.drop n := List.take_append_drop n t
-    have hne : t.drop n ≠ [] := fun h0 => hj (by rw [h0]; simp)
+  · have hne : t.drop n ≠ [] := by
+      intro h0
+      rw [h0] at hj
+      simp at hj
     have hgt : n < t.length := by
-      have h2 : (t.drop n).length = t.length - n := List.length_drop n t
-      cases hdd : t.drop n with
-      | nil => exact absurd hdd hne
-      | cons y ys =>
-        have h3 : (t.drop n).length = (y :: ys).length := by rw [hdd]
-        simp only [List.length_cons, List.length_nil] at h3
-        omega
+      have h2 : (t.drop n).length = t.length - n := by rw [List.length_drop]
+      have h3 : 0 < (t.drop n).length := List.length_pos_of_mem hj
+      omega
     have htaken : (t.take n).length = n := by
       rw [List.length_take]; omega
-    rw [hsplit, termGates_append,
-      termGates_contains_one_past (t.drop n) a n (0 + (t.take n).length) ha
+    rw [if_pos hj, termGates_split t a n,
+      termGates_contains_one_past (t.drop n) a n (t.take n).length ha
         (by omega) hj]
     rw [Bool.and_false]
     symm
@@ -819,21 +829,20 @@ theorem normGate_eval (n : Nat) (t : List Lit) (a : List Bool) (ha : a.length = 
       show (List.replicate n Lit.any ++ [Lit.one]).length = n + 1
       simp
     exact termSat_offwidth_inert (junkGate n) a (by rw [h1, ha]; omega)
-  · rw [if_neg hj]
-    have hsplit : t = t.take n ++ t.drop n := List.take_append_drop n t
-    rw [hsplit, termGates_append]
-    have hlive : termGates (t.drop n) a (0 + (t.take n).length) = true := by
+  · rw [if_neg hj, termGates_split t a n]
+    have hlive : termGates (t.drop n) a (t.take n).length = true := by
       cases hd : t.drop n with
-      | nil => rw [hd]; rfl
+      | nil => rfl
       | cons y ys =>
-        have hlen' : (t.drop n).length = (y :: ys).length := by rw [hd]
         have hgt : n < t.length := by
-          have h2 : (t.drop n).length = t.length - n := List.length_drop n t
-          rw [List.length_cons, List.length_nil] at hlen'
+          have h2 : (t.drop n).length = t.length - n := by rw [List.length_drop]
+          rw [hd] at h2
+          simp only [List.length_cons] at h2
           omega
         have htaken : (t.take n).length = n := by
           rw [List.length_take]; omega
-        rw [htaken, Nat.zero_add]
+        rw [hd] at hj
+        rw [htaken]
         exact termGates_tail_true (y :: ys) a n n ha (by omega)
           (fun x hx h1 => hj (h1 ▸ hx))
     rw [hlive, Bool.and_true]
@@ -852,17 +861,18 @@ theorem normGate_eval (n : Nat) (t : List Lit) (a : List Bool) (ha : a.length = 
         rw [Nat.zero_add] at hp2
         exact hp2
       · rw [atIdx_append_right _ _ _ (by omega),
-          atIdx_replicate _ _ (by omega)]
-        simp [litGate]
+          atIdx_replicate (n - (t.take n).length) Lit.any
+            (j - (t.take n).length) (by omega)]
+        simp [litGate, litSat]
     · intro hall
+      have hall' := (termSat_len_true_iff _ a (by rw [hfull, ha])).mp hall
       refine (termGates_true_iff (t.take n) a 0).mpr ?_
       intro j hj
       rw [Nat.zero_add]
       have hlenle : (t.take n).length ≤ n := by rw [List.length_take]; omega
-      have hjn : j < n := by omega
-      have hj' := hall j hjn
-      rw [atIdx_append _ _ _ hj] at hj'
-      exact hj'
+      have hj2 := hall' j (by rw [hfull]; omega)
+      rw [atIdx_append _ _ _ hj] at hj2
+      exact hj2
 
 /-- **THE POSITIONAL DICHOTOMY (the deliverable's named form)**: every
 gate is either full-width (every literal reads a wire < n — in the
@@ -965,7 +975,8 @@ theorem resistsAC0m1_of_resistsCirc {n : Nat} {cert : List (List Bool)} {s : Nat
       rw [list_any_map (normGate n) (fun t => termSat t a) gs]
       exact list_any_congr _ _ gs (fun t _ => by
         rw [normGate_eval n t a (hunif a ha)])
-    obtain ⟨a, ha, hne⟩ := hc' _ (by rw [List.length_map]; exact hgs)
+    obtain ⟨a, ha, hne⟩ := hc' (gs.map (normGate n))
+      (by rw [List.length_map]; exact hgs)
     exact hne (hnorm a ha)
 
 /-- **R4 CLOSED (GATE-COUNT DIRECTION, S0 → S2)**: the banked S0
@@ -992,7 +1003,8 @@ theorem resistsAC0size_of_resistsC {n : Nat} {cert : List (List Bool)} {s : Nat}
       rw [list_any_map (normGate n) (fun t => termSat t a) gs]
       exact list_any_congr _ _ gs (fun t _ => by
         rw [normGate_eval n t a (hunif a ha)])
-    obtain ⟨a, ha, hne⟩ := h _ (by rw [List.length_map]; exact hgs)
+    obtain ⟨a, ha, hne⟩ := h (gs.map (normGate n))
+      (by rw [List.length_map]; exact hgs)
     exact hne (hnorm a ha)
 
 /-- The same gate-count transport from the S1 circuit form. -/

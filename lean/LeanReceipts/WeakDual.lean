@@ -87,8 +87,10 @@ theorem covers_inter : ∀ (t : List Lit) {q q' o : List Bool},
       obtain ⟨hl1, ht1⟩ := h1
       obtain ⟨hl2, ht2⟩ := h2
       rcases hc with rfl | rfl
-      · simp [hl1, ih ht1 ht2 h']
-      · simp [hl2, ih ht1 ht2 h']
+      · simp [hl1]
+        exact ih ht1 ht2 h'
+      · simp [hl2]
+        exact ih ht1 ht2 h'
 
 /-! ## §2 — the mass bookkeeping (List foldl sums over the core) -/
 
@@ -119,21 +121,8 @@ theorem foldl_add_congr {α : Type} {f g : α → Nat} (l : List α)
   | nil => intro _; rfl
   | cons x tl ih =>
     intro n
-    rw [List.foldl_cons, List.foldl_cons, h x (List.mem_cons_self x tl),
+    rw [List.foldl_cons, List.foldl_cons, h x (by simp),
       ih (fun a ha => h a (List.mem_cons_of_mem x ha)) (n + g x)]
-
-/-- foldl sums respect pointwise ≤ of the integrands. -/
-theorem foldl_add_le {α : Type} {f g : α → Nat} (l : List α)
-    (h : ∀ a ∈ l, f a ≤ g a) : ∀ (n : Nat),
-    l.foldl (fun acc a => acc + f a) n ≤ l.foldl (fun acc a => acc + g a) n := by
-  induction l with
-  | nil => intro n; exact Nat.le_refl n
-  | cons x tl ih =>
-    intro n
-    rw [List.foldl_cons, List.foldl_cons]
-    exact Nat.add_le_add (Nat.add_le_add (Nat.le_refl n)
-      (h x (List.mem_cons_self x tl)))
-      (ih (fun a ha => h a (List.mem_cons_of_mem x ha)) (n + f x))
 
 /-- A foldl sum from a nonzero start is the start plus the sum from 0. -/
 theorem foldl_add_start {α : Type} (f : α → Nat) (l : List α) : ∀ (n : Nat),
@@ -146,6 +135,20 @@ theorem foldl_add_start {α : Type} (f : α → Nat) (l : List α) : ∀ (n : Na
     simp
     omega
 
+/-- foldl sums respect pointwise ≤ of the integrands. -/
+theorem foldl_add_le {α : Type} {f g : α → Nat} (l : List α)
+    (h : ∀ a ∈ l, f a ≤ g a) : ∀ (n : Nat),
+    l.foldl (fun acc a => acc + f a) n ≤ l.foldl (fun acc a => acc + g a) n := by
+  induction l with
+  | nil => intro n; exact Nat.le_refl n
+  | cons x tl ih =>
+    intro n
+    rw [List.foldl_cons, List.foldl_cons,
+      foldl_add_start f tl (n + f x), foldl_add_start g tl (n + g x)]
+    have hx : f x ≤ g x := h x (by simp)
+    have h2 := ih (fun a ha => h a (List.mem_cons_of_mem x ha)) 0
+    omega
+
 /-- foldl sums distribute over a pointwise-sum integrand. -/
 theorem foldl_add_add {α : Type} (f g : α → Nat) (l : List α) :
     l.foldl (fun acc a => acc + (f a + g a)) 0
@@ -153,10 +156,9 @@ theorem foldl_add_add {α : Type} (f g : α → Nat) (l : List α) :
   induction l with
   | nil => rfl
   | cons x tl ih =>
-    rw [List.foldl_cons, List.foldl_cons, List.foldl_cons, ih,
-      foldl_add_start f tl (0 + f x), foldl_add_start g tl (0 + g x),
-      foldl_add_start (fun a => f a + g a) tl (0 + (f x + g x))]
-    simp
+    rw [List.foldl_cons, List.foldl_cons, List.foldl_cons,
+      foldl_add_start (fun a => f a + g a) tl (0 + (f x + g x)),
+      foldl_add_start f tl (0 + f x), foldl_add_start g tl (0 + g x), ih]
     omega
 
 /-- A foldl count integrand is the filter's length. -/
@@ -167,11 +169,16 @@ theorem foldl_count_eq_filter_length {α : Type} (p : α → Bool) (l : List α)
   | cons x tl ih =>
     cases hp : p x with
     | true =>
-      rw [List.foldl_cons, List.filter_cons_of_pos hp]
-      simp [hp, ih]
+      rw [List.foldl_cons, hp, List.filter_cons_of_pos hp,
+        foldl_add_start (fun a => if p a = true then 1 else 0) tl
+          (0 + if true = true then 1 else 0), ih]
+      simp
+      omega
     | false =>
-      rw [List.foldl_cons, List.filter_cons_of_neg hp]
-      simp [hp, ih]
+      rw [List.foldl_cons, List.filter_cons_of_neg (by simp [hp]),
+        foldl_add_start (fun a => if p a = true then 1 else 0) tl
+          (0 + if p x = true then 1 else 0), ih]
+      simp [hp]
 
 /-- A foldl sum of an integrand bounded by 1 is at most the list's length. -/
 theorem foldl_le_length {α : Type} (f : α → Nat) (l : List α)
@@ -180,18 +187,17 @@ theorem foldl_le_length {α : Type} (f : α → Nat) (l : List α)
   | nil => simp
   | cons x tl ih =>
     rw [List.foldl_cons, foldl_add_start f tl (0 + f x), List.length_cons]
-    have h1 : f x ≤ 1 := hf x (List.mem_cons_self x tl)
+    have h1 : f x ≤ 1 := hf x (by simp)
     have h2 := ih (fun a ha => hf a (List.mem_cons_of_mem x ha))
     omega
 
 /-- A foldl whose integrand is 0 on every member accumulates 0. -/
 theorem foldl_add_zero {α : Type} (l : List α) :
-    l.foldl (fun acc a => acc + 0) 0 = 0 := by
+    l.foldl (fun acc _a => acc + 0) 0 = 0 := by
   induction l with
   | nil => rfl
-  | cons x tl ih =>
+  | cons _x tl ih =>
     rw [List.foldl_cons, foldl_add_start (fun _ => (0 : Nat)) tl (0 + 0), ih]
-    rfl
 
 /-- THE COVERED-MASS BOUND: the mass a term-list's DNF fires on is at most the sum of
 the terms' individual loads (each core point counted once on the left, with
@@ -199,6 +205,7 @@ multiplicity on the right). -/
 theorem coveredMass_le_sum (core : List (List Bool)) (wt : List Bool → Nat) :
     ∀ (terms : List (List Lit)) (n : Nat), coveredMass terms core wt
       ≤ terms.foldl (fun acc t => acc + wtLoad t core wt) n := by
+  intro terms
   induction terms with
   | nil =>
     intro n
@@ -217,7 +224,7 @@ theorem coveredMass_le_sum (core : List (List Bool)) (wt : List Bool → Nat) :
       rw [dnfVal_cons]
       simp only [covers]
       by_cases h1 : termSat t a = true <;> by_cases h2 : dnfVal ts a = true <;>
-        simp [h1, h2] <;> omega
+        simp [h1, h2]
     have hstep : coveredMass (t :: ts) core wt
         ≤ wtLoad t core wt + coveredMass ts core wt := by
       have h1 := foldl_add_le core hpoint 0
@@ -245,7 +252,9 @@ theorem weak_dual_counting (core off : List (List Bool)) (wt : List Bool → Nat
   by_contra hcon
   have hfire : ∀ a ∈ core, dnfVal terms a = true := by
     intro a ha
-    have h1 : dnfVal terms a = satOfBits a := fun hne => hcon ⟨a, ha, hne⟩
+    have h1 : dnfVal terms a = satOfBits a := by
+      by_contra hne
+      exact hcon ⟨a, ha, hne⟩
     rw [h1, hon a ha]
   have hcovered : coveredMass terms core wt = wtMass core wt := by
     simp only [coveredMass, wtMass]
@@ -277,7 +286,7 @@ theorem two_distinct_covered (core : List (List Bool)) (t : List Lit) (hn : core
       simp at h2
     obtain ⟨b, hb⟩ := List.exists_mem_of_ne_nil rest hne
     have hx1 : x ∈ core.filter (fun a => covers t a) := by
-      rw [h]; exact List.mem_cons_self x rest
+      rw [h]; exact List.mem_cons_self
     have hb1 : b ∈ core.filter (fun a => covers t a) := by
       rw [h]; exact List.mem_cons_of_mem x hb
     refine ⟨x, b, (List.mem_filter.mp hx1).1, (List.mem_filter.mp hb1).1,
@@ -317,10 +326,10 @@ theorem wtLoad_le_one_of_pairs (core off : List (List Bool)) (wt : List Bool →
       ≤ core.foldl (fun acc a => acc + if covers t a = true then 1 else 0) 0 := by
     refine foldl_add_le core (fun a ha => ?_) 0
     by_cases hc : covers t a = true
-    · simp only [hc, if_true]
+    · simp [hc]
       have hw := hw1 a ha
       omega
-    · simp only [hc, if_false]
+    · simp [hc]
   by_contra hgt
   have h2 : 2 ≤ (core.filter (fun a => covers t a)).length := by omega
   obtain ⟨p, q, hpc, hqc, hcovp, hcovq, hpq⟩ := two_distinct_covered core t hn h2
@@ -343,7 +352,7 @@ theorem weak_dual_err (core off : List (List Bool)) (wt : List Bool → Nat) (s 
     (hmass : s < wtMass core wt) :
     ∃ a ∈ core, dnfVal terms a ≠ satOfBits a :=
   weak_dual_counting core off wt terms s hadm
-    (fun t _ => wtLoad_le_one_of_pairs core off wt t hn hw1 hpair) hon hlen hmass
+    (fun t hadm' => wtLoad_le_one_of_pairs core off wt t hn hw1 hpair hadm') hon hlen hmass
 
 /-- THE POLARITY GLUE (the resistance clause's content, proven once): a DNF correct on
 the whole certificate (the core plus the OFF set) consists of admissible terms only —
@@ -355,7 +364,7 @@ theorem admissible_of_correct (off core : List (List Bool)) (hoff : AllOff off)
   by_contra hna
   have hany : off.any (fun x => covers t x) = true := by
     cases h : off.any (fun x => covers t x) with
-    | true => exact h
+    | true => rfl
     | false =>
       exfalso
       have : admissible t off = true := by simp only [admissible, h, Bool.not_false]
