@@ -14293,3 +14293,19 @@ bank (O3', the per-element delta, the spines, the map-identity,
 adjust_mass with the hTD bridge). THE LANES: the probe's workers continue
 (no n=16 landings yet - the sweep is extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 354 - TOTALDELTA_SPLIT PROVEN (the bridge's arithmetic COMPLETE):
+the named remainder CLOSED - the cons-case restructured: the three
+cons-splits (h1/h2/h3) each proven via their foldl_int_gen instances after
+the Int.zero_add normalization (the structure that avoids the
+accumulator-mangling the earlier rounds fought), then the per-element
+decomposition's rewrite + the ih's rewrite + omega. Block1b COMPILES
+(exit 0). THE BRIDGE'S LEDGER: the delta's decomposition PROVEN (351);
+the totalDelta's split PROVEN (354). THE REMAINING BRIDGE: the
+membership bookkeeping (the split's parts vs the demote/promote LIST sums
+- the distinctness + the absence-handling) and O1' (the exchange-set
+existence). THE BODY'S CHAIN: B1's arithmetic + the bridge's arithmetic
+in Lean; the bookkeeping and O1' remain, then B1 assembles (A2).
+THE LANES: the probe's workers continue (no n=16 landings yet - the sweep
+is ~10h in).
+- No P vs NP claim. Circle unchanged.

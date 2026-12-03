@@ -222,14 +222,31 @@ theorem totalDelta_split (demote : List (List Bool))
   induction l with
   | nil => simp [totalDelta, demotedPart, promotedPart]
   | cons x tl ih =>
-    -- THE NAMED REMAINDER (run 353): the split's proof's tactic bookkeeping -
-    -- three diagnostic rounds banked: (1) the per-element decomposition fires;
-    -- (2) the ih2 bridge fires; (3) the residual: the h/k folds' accumulators
-    -- (0 + if/match) need the zero_add normalization BEFORE the foldl_int_gen
-    -- instances (the explicit instances' accumulator-forms must match the
-    -- goal's post-simp forms exactly). The statement, the defs, and the
-    -- decomposition are all correct; the arithmetic is hand-verified.
-    sorry
+    have h1 : totalDelta demote promote (x :: tl)
+        = adjustDelta demote promote x + totalDelta demote promote tl := by
+      simp only [totalDelta, List.foldl_cons, Int.zero_add]
+      exact foldl_int_gen (fun x => adjustDelta demote promote x) tl
+        (adjustDelta demote promote x)
+    have h2 : demotedPart demote (x :: tl)
+        = (if demote.contains x.1 then (x.snd : Int) else 0) + demotedPart demote tl := by
+      simp only [demotedPart, List.foldl_cons, Int.zero_add]
+      exact foldl_int_gen (fun x => (if demote.contains x.1 then (x.snd : Int) else 0)) tl
+        ((if demote.contains x.1 then (x.snd : Int) else 0))
+    have h3 : promotedPart promote (x :: tl)
+        = (match promote.lookup x.1 with
+            | some dp => -((dp : Int))
+            | none => 0) + promotedPart promote tl := by
+      simp only [promotedPart, List.foldl_cons, Int.zero_add]
+      exact foldl_int_gen (fun x => (match promote.lookup x.1 with
+        | some dp => -((dp : Int))
+        | none => 0)) tl
+        ((match promote.lookup x.1 with
+        | some dp => -((dp : Int))
+        | none => 0))
+    rw [h1, h2, h3]
+    rw [adjustDelta_decomp demote promote x (hdisj x (by simp))]
+    rw [ih (fun y hy => hdisj y (List.mem_cons_of_mem _ hy))]
+    omega
 
 
 /-- THE ADJUST_MASS IDENTITY (run 350, the ADDITIVE form - no Nat-sub
