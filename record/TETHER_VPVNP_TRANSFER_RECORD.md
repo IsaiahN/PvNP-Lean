@@ -14249,3 +14249,18 @@ kernel-certified arithmetic. THE NEXT: the totalDelta-bridge (the
 bookkeeping block) then O1', then B1 assembles (A2) and the chain advances
 to B2. THE LANES: the probe's workers continue (no n=16 landings yet).
 - No P vs NP claim. Circle unchanged.
+
+RUN 351 - THE TOTALDELTA-BRIDGE'S FIRST PIECE BANKED (the delta's decomposition):
+Block1b COMPILES (exit 0) with adjustDelta_decomp PROVEN (kernel-checked):
+under the demote/promote DISJOINTNESS (the census's own structure - the
+rule never demotes AND promotes the same point), the delta splits
+additively into the demoted-part (+x.snd) and the promoted-part (-dp) -
+the decomposition the totalDelta-bridge's Sigma arithmetic consumes. THE
+BRIDGE'S REMAINING PIECES: (1) the totalDelta's foldl-arithmetic over the
+decomposition (the split of the Sigma into the two parts); (2) the
+membership bookkeeping (the Sigma-over-wps-membership vs the
+demote/promote-list sums, under the distinctness + the absence-handling -
+demotedW's 0-for-absent already matches both sides). THE LANES: the
+probe's workers continue (no n=16 landings yet - ~6h into the sweep, the
+rungs are the program's longest computations).
+- No P vs NP claim. Circle unchanged.

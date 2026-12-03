@@ -127,6 +127,34 @@ def totalDelta (demote : List (List Bool)) (promote : List (List Bool × Nat)) :
     List (List Bool × Nat) → Int :=
   fun l => l.foldl (fun acc x => acc + adjustDelta demote promote x) 0
 
+/-- THE DELTA'S DECOMPOSITION (run 351, the totalDelta-bridge's first piece):
+under the demote/promote DISJOINTNESS (a point is never both), the delta
+splits additively into the demoted-part (+x.snd) and the promoted-part
+(-dp). THE DISJOINTNESS IS THE CENSUS'S OWN STRUCTURE (the rule never
+demotes AND promotes the same point). -/
+theorem adjustDelta_decomp (demote : List (List Bool))
+    (promote : List (List Bool × Nat)) (x : List Bool × Nat)
+    (hdisj : ¬ (demote.contains x.1 ∧ ∃ dp, promote.lookup x.1 = some dp)) :
+    adjustDelta demote promote x
+      = (if demote.contains x.1 then (x.snd : Int) else 0)
+        + (match promote.lookup x.1 with
+            | some dp => -((dp : Int))
+            | none => 0) := by
+  unfold adjustDelta
+  by_cases hd : demote.contains x.1
+  · simp only [hd, if_true]
+    -- the demoted case: the disjointness kills the promotion
+    have hprom : promote.lookup x.1 = none := by
+      cases hlookup : promote.lookup x.1 with
+      | none => rfl
+      | some dp =>
+        exact absurd ⟨hd, ⟨dp, hlookup⟩⟩ hdisj
+    rw [hprom]
+    simp
+  · simp only [hd, if_false]
+    cases hlookup : promote.lookup x.1 with
+    | none => simp [hlookup]
+    | some dp => simp [hlookup]
 /-- The Int-typed accumulator-general foldl (the totalDelta's arithmetic) -
 PROVEN (run 346): both accumulator instances' ih rewrites. -/
 theorem foldl_int_gen {α : Type} (w : α → Int) (l : List α) (a : Int) :
