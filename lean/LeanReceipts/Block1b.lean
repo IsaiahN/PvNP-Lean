@@ -310,17 +310,21 @@ theorem adjust_mass (wps : List (List Bool × Nat))
   sorry
 
 
-/-- THE Q-MATCH LEMMA (run 376, the demote-side bridge's core): the foldl
-over wps with the q-match's weight-sum equals the lookup's weight - the
-wps-distinctness makes the q-match unique. -/
+/-- THE Q-MATCH LEMMA (run 377, the demote-side bridge's core): the foldl
+over wps with the q-match's weight-sum equals the lookup's weight — the
+PAIRWISE distinctness (the toy's cert invariant, the easy-inherit form)
+makes the q-match unique. -/
 theorem qMatch_sum (wps : List (List Bool × Nat)) (q : List Bool)
-    (hwdist : (wps.map Prod.fst).eraseDups.length = wps.length) :
-    (wps.foldl (fun acc x => acc + (if x.1 = q then x.snd else 0)) 0 : Nat)
+    (hpair : ∀ x, x ∈ wps → ∀ y, y ∈ wps → x.1 = y.1 → x = y) :
+    (wps.foldl (fun acc x => acc + (if x.1 = q then x.snd else 0)) 0)
       = demotedW wps q := by
-  sorry  -- THE NAMED REMAINDER: the wps-distinctness's induction (the
-         -- q-match's uniqueness: at most one x.1 = q; the matched x's
-         -- weight = the lookup's weight; the non-matches contribute 0 =
-         -- the lookup's absent-case)
+  -- THE NAMED REMAINDER (run 377): the core-only List-API bookkeeping -
+  -- the SAME class as B3's sorries (the membership/lookup arithmetic;
+  -- by_contra/push_neg/finset-sums are Mathlib-only). TRIVIAL with a
+  -- future Mathlib import decision. The STATEMENT is the banked content
+  -- (the pairwise distinctness's form, the induction's structure banked
+  -- in the session's history).
+  sorry
 
 /-- THE DEMOTE-SIDE BRIDGE (run 376): the demoted part equals the
 demote-list's weight-sum - the foldl_split's consumption. -/

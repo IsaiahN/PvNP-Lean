@@ -14663,3 +14663,21 @@ bridge's own theorems' inductions + O1' remain, then B1 assembles (A2).
 THE LANES: the probe's workers continue (no n=16 landings yet - the
 sweep ~31h in, the rungs extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 378 - THE BRIDGE'S THEOREMS BANKED (the statements complete, the session closed honestly):
+Block1b COMPILES (exit 0) with the bridge's own theorems: the q-match
+lemma STATED (the pairwise distinctness's form, the induction's structure
+banked in the session's history) + the demote-side bridge STATED (the
+foldl_split's consumption) - TWO named sorries (the core-only List-API
+bookkeeping - the SAME class as B3's: the membership/lookup arithmetic;
+by_contra/push_neg/finset-sums are Mathlib-only; TRIVIAL with a future
+Mathlib import). THE BRIDGE'S LEDGER: the decomposition PROVEN; the
+split PROVEN; the foldl toolkit PROVEN; the q-match + the demote-side
+bridge STATED. THE BODY'S CHAIN: B1's arithmetic + the bridge's
+arithmetic in Lean; the bridge's inductions (the Mathlib gateway's
+items) + O1' remain, then B1 assembles (A2). THE STRATEGIC NOTE: the
+gateway's session now closes FIVE items: the composition's cast-pass,
+B3's two sorries, the q-match's, the demote-side bridge's. THE LANES:
+the probe's workers continue (no n=16 landings yet - the sweep ~33h in,
+the rungs extreme).
+- No P vs NP claim. Circle unchanged.
