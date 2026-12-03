@@ -14362,3 +14362,19 @@ assembly's inputs are paper-complete.
 THE LANES: the probe's workers continue (no n=16 landings yet - the
 sweep is extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 358 - B4'S PAPER-FORM LANDED (the step-case assembly's wiring map):
+record/data/block4_paper_form.md - the one-step theorem's statement (the
+P1-P3/C1-C3 shapes) + the WIRING MAP: (C1) fed by the kernel-certified
+sep_extend + B3's selection half; (C2) mechanical (B3's label clause);
+(C3-integral) fed by B1's KERNEL-COMPLETE arithmetic; (C3-fractional) fed
+by B2's stall-characterization. THE TWO-CASE STRUCTURE: the step splits by
+the rung-kind, each case composed from its block's theorem - the
+staggered-pair's arithmetic netting +1/rung. THE FALSIFIER: the
+composition's gap (the wiring's bug class); the pair-arithmetic failing to
+net (the census's 0-misses the empirical shadow). THE LEAN ROUTE: Block4
+est. 1-2 sessions AFTER A2's assembly and B2's Lean work - the wiring is
+mechanical once the inputs are theorems. THE PAPER-STATUS: B1 done, B2
+done, B3 done, B4 done - B5's closure form is the last paper item.
+THE LANES: the probe's workers continue (no n=16 landings yet).
+- No P vs NP claim. Circle unchanged.
