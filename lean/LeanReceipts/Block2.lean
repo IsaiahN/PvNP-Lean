@@ -2357,20 +2357,14 @@ theorem gwStallNeg : ¬ stallCond ceOff gwWps 4 ceP := by
     intro x hx hcon'
     simp [gwWps] at hx
     rcases hx with rfl | rfl | rfl | rfl | rfl
-    · rintro ⟨_, hdp⟩
-      rw [show List.lookup ceE gwPromote = none from gwLookupE] at hdp
-      simp at hdp
-    · rintro ⟨hc, _⟩
-      exact absurd hc (by decide)
-    · rintro ⟨hc, _⟩
-      exact absurd hc (by decide)
-    · rintro ⟨hc, _⟩
-      exact absurd hc (by decide)
-    · rintro ⟨_, hdp⟩
-      rw [show List.lookup fdZ3 gwPromote = none from gwLookup3] at hdp
-      simp at hdp
+    · simp [gwLookupE] at hcon'
+    · exact absurd hcon'.1 (by decide)
+    · exact absurd hcon'.1 (by decide)
+    · exact absurd hcon'.1 (by decide)
+    · simp [gwLookup3] at hcon'
   · -- the mass nets: the demotion budget 7 ≤ the promotion total 9
     rw [gwD, gwP]
+    omega
   · -- the headroom
     intro t ht hcov
     simp only [covers] at hcov
@@ -2446,6 +2440,5 @@ theorem stall_failure_explained_fullCS_refuted :
     gwWellFormed, gwCol, gwTight, gwFullCS, gwStallNeg⟩
   · -- the fractional rung: 2·10 = 20 = 4·(2·2+1)
     rw [gwM]
-    omega
 
 end Dual

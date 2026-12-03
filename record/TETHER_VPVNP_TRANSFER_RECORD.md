@@ -16111,3 +16111,52 @@ rows yet). BR3-c-alpha in its read phase (BridgeUnrestricted.lean not
 yet created - it has 4 files to absorb). K3 (the direct route) in
 flight. The falsifier watch armed.
 - No P vs NP claim. Circle unchanged.
+
+RUN 442 - SUBAGENT K3 LANDED: THE FIFTH KERNEL-REFUTATION - THE THEOREM
+ITSELF (verified: Block2.lean exit 0, 2444 lines; the two pre-existing
+sorries untouched; the new section-7 axiom-clean): THE DIRECT ROUTE
+TERMINATED IN A REFUTATION OF stall_failure_explained_fullCS ITSELF -
+stall_failure_explained_fullCS_refuted banks the cap=4 instance
+(§6½'s geometry with the weights and cap re-tuned: 1000 at weight
+4 = cap; 0111 at weight 3, its tight cubes 0*11/01*1/011* all at load
+4 = cap; THREE promoted escapes at rise 3): THE MULTIPLICITY PAYS -
+the drop 3 is SINGLE-COUNTED in D while serving THREE rise-forcing
+tight cubes; D = 4+3 = 7 <= P = 9; every per-cube budget holds (rises
+3 <= drops 3 on each tight cube; drop 4 >= rises 0 + 1 on *000 - the
+headroom clause paid); the fractional rung holds (2M = 20 =
+4(2*2+1)); stallCond FAILS. THE FULL-CS PREMISE IS INSUFFICIENT. THE
+MECHANISM NAMED: the certificate-free core is the per-point budget
+(full CS gives each promoted q a tight cube T(q); the slack clause on
+T(q) forces r_q <= drops on T(q); summing: P <= sum_d delta_d*n(d)
+where n(d) = d's tight-cube multiplicity among promoted points); the
+witness's mass-net is D <= P, so a mass-netting witness exists IFF
+THE MULTIPLICITY PAYS - the p-cube's forced drop carried by a demoted
+point sitting in several promoted tight cubes. §6½'s instance was
+exactly ONE UNIT SHORT (cap=2: n(0111)=2, delta=1, the p-cube point
+at weight=cap forces delta=2 - budget 2 <= 1*(2-1) fails); the same
+geometry at cap=4 with delta=3 makes it pay. THE MISSING PREMISE
+NAMED (not formalized by K3, deliberately): an ANTI-MULTIPLICITY
+CAPACITY hypothesis on the demote class - strictly stronger than
+full CS, independent of the certificate; "the certificate exists for
+the adjustments that matter" is ALSO false in the new instance (any
+cube family covering all three promoted points covers 0111 with
+weight >= 3 while the mass-net clause holds) - THE BLOCKER IS NOT A
+MISSING LEMMA BUT A MISSING PREMISE. SUBAGENT K4 SPAWNED
+(ses_dc200c11fffeElLRT5QyyCMZyf): the third repair iteration -
+formalize the anti-multiplicity premise (the candidate: hAntiMult -
+each demoted point lies in AT MOST ONE promoted point's chosen tight
+cube; both the count and the pairwise forms + the equivalence),
+VERIFY THE EXCLUSIONS (both falsifiers must fail it - at 6.5:
+0111's n=2 -> excluded; at 7: n=3 -> excluded), then the theorem
+under the premise: with n(d) <= 1 the charge tree becomes
+FOREST-LIKE (each drop charged at most once) - the budget may close
+by omega; the non-vacuity check stated as the filter (do the tower
+families satisfy it - the data question). THE SESSION'S LEDGER: FIVE
+kernel-refutations - the stall-side's hypotheses keep being
+insufficient, EACH REPAIR REVEALING THE NEXT ESCAPE; the map now
+prices exactly where the LP-duality's complementary-slackness
+structure is the content (the pricing's algebrization note:
+Block2's remainder sits exactly on this exposure - CONFIRMED BY THE
+FALSIFICATION PATTERN ITSELF). STILL IN FLIGHT: BR3-c-alpha, the
+sweep holding.
+- No P vs NP claim. Circle unchanged.
