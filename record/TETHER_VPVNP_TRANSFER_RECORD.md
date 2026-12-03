@@ -15810,3 +15810,14 @@ step 2's attack on the sweep's data, BR3-c/d on BR3-b's landing +
 the falsifiers, step 5 on step 4, the tau_lit law reformulation on
 the s=20-24 rows. NO OTHER PREP EXISTS TO CLAIM.
 - No P vs NP claim. Circle unchanged.
+
+RUN 429 - THE MONITORING BEAT: the sweep's children at ~1977 MB each
+(total ~6.3 GB - approaching the 7 GB line but under; CPUmin 76 each,
+the grind deep; no JSONL rows yet - the memory watch stays armed, the
+2-worker relaunch fires at the line). The landings-in-progress: P's
+d_checker.py WRITTEN (the instrument's authoring phase done, the
+runs next); Docs' corrected_chain_paper_form.md BANKED (the
+consolidation's Part 1 landed, the hub update likely in flight);
+BR3-b still in the read phase (BridgeAc0R.lean not yet created);
+N's census at 34.8 CPUmin (the long brute-force grind); K2 in flight.
+- No P vs NP claim. Circle unchanged.
