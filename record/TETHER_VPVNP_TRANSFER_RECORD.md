@@ -16334,3 +16334,26 @@ the mass the count, the witnesses the triples - ALL kernel-checked
 in the receipt file). STILL IN FLIGHT: K4 (the anti-multiplicity
 premise); the sweep grinding.
 - No P vs NP claim. Circle unchanged.
+
+RUN 449 - ONE MORE PREP CLAIMED: THE PIPELINE'S GENERALITY (the
+granularity law applied to the window->receipt machinery): Subagent
+N12N10 spawned (ses_dc1dccacfffe4UeXQuz6yY7P23): the pipeline's
+second and third instances - the harness extended to n=12 (the
+(12,9)/(12,10) WITNESS rows) and n=10 (the D-checker's (10,2)/(10,3)/
+(10,4) rungs, whichever carry the dual cores), the pair-witness
+JSONs banked, and ReceiptTau12.lean + ReceiptTau10.lean - the
+instances modeled on the ReceiptTau14 brief (which is assembling in
+a SEPARATE session, untouched). THE POINT: three independent
+instances (14, 12, 10) prove the window->receipt conversion is a
+CLASS not a one-off; the smaller windows are MUCH lighter (the
+A-sets ~38-60 points vs n=14's 339; the pattern spaces 531k/59k vs
+4.7M). THE HONESTY: the parser check runs FIRST at each window; an
+incomplete pair-coverage is the F-datum for that window (a finding,
+not a bug). THE PARALLEL LEDGER: K4 + BR3-c-beta-assembly +
+N12N10 + the sweep - FOUR tracks. THE GATES: the selection attack
+on the sweep's rows (D16 armed); BR3-d on the depth-3 census;
+step 5 on step 4; the depth-law reformulation on the n=16
+tower-depth data (D16's output). NO OTHER PREP EXISTS: the public
+artifact is current through 0d710cb + the stamps; the tau_lit
+reproduction banked; the D-checker/D16 instruments armed.
+- No P vs NP claim. Circle unchanged.

@@ -2723,12 +2723,9 @@ theorem demotedLoadOn_zero_of_weight_zero (demote : List (List Bool)) (t : List 
   unfold demotedLoadOn
   refine foldl_zero_of_zero _ wps ?_
   intro y hy
-  by_cases hcy : demote.contains y.1 = true
-  · rw [hcy]
-    simp only [Bool.true_and]
-    rw [h y hy hcy]
-    split <;> rfl
-  · simp [show demote.contains y.1 = false from false_of_ne_true hcy]
+  cases hc : (termSat t y.1 && demote.contains y.1) with
+  | false => rfl
+  | true => exact h y hy (Bool.and_eq_true.mp hc).2
 
 /-- **THE UNPAID-PROMOTION LEMMA** (the budget core under the anti-multiplicity
 premise): every promotion is unpaid. The collapse (`antiMult_lone`) forbids
@@ -2760,7 +2757,7 @@ theorem antiMult_rise_zero (off : List (List Bool)) (wps : List (List Bool × Na
       unfold promotedPartAt at hpos
       cases hlk : promote.lookup x.1 with
       | none => rw [hlk] at hpos; simp at hpos
-      | some dp' => exact ⟨dp', hlk⟩
+      | some dp' => exact ⟨dp', rfl⟩
     have hnotdem : demote.contains x.1 = false := by
       cases hbc : demote.contains x.1 with
       | false => rfl
@@ -2769,18 +2766,22 @@ theorem antiMult_rise_zero (off : List (List Bool)) (wps : List (List Bool × Na
       unfold demotedLoadOn
       refine foldl_zero_of_zero _ wps ?_
       intro y hy
-      by_cases hcy : demote.contains y.1 = true
-      · have hno : termSat (T x.1) y.1 = false := by
-          cases hty : termSat (T x.1) y.1 with
+      cases hc : (termSat (T x.1) y.1 && demote.contains y.1) with
+      | false => rfl
+      | true =>
+        have hcy : demote.contains y.1 = true := (Bool.and_eq_true.mp hc).2
+        have hty : termSat (T x.1) y.1 = false := by
+          cases hno : termSat (T x.1) y.1 with
           | false => rfl
           | true =>
             have hy1 : y.1 = x.1 :=
-              antiMult_lone T off wps cap hchoice hanti y hy x.1 hxsup hty
+              antiMult_lone T off wps cap hchoice hanti y hy x.1 hxsup hno
             rw [hy1] at hcy
             rw [hcy] at hnotdem
-            simp at hnotdem
-        simp [hno]
-      · simp [show demote.contains y.1 = false from false_of_ne_true hcy]
+            exact absurd hnotdem (by decide)
+        -- hc and hty are contradictory (the and's first conjunct is false)
+        rw [hty] at hc
+        exact absurd hc (by decide)
     have hprog : promotedPartAt promote x ≤ promotedLoadOn promote (T x.1) wps :=
       promotedLoadOn_ge promote (T x.1) wps x hx hcvx
     cases hp : termSat (T x.1) p with
@@ -2797,14 +2798,14 @@ theorem antiMult_rise_zero (off : List (List Bool)) (wps : List (List Bool × Na
 
 /-- THE FIRST CANDIDATE (rejected): the demote-class multiplicity-vs-weight
 form — a demoted point's tight-cube multiplicity among the PROMOTED support
-points is bounded by its own weight. This binds the multiplicity count, not
+entries is bounded by its own weight. This binds the multiplicity count, not
 the charge, and §7's falsifier survives it (`stall_failure_weightBound_refuted`
 below). -/
 def antiMultWeightBound (T : List Bool → List Lit) (wps : List (List Bool × Nat))
     (demote : List (List Bool)) (promote : List (List Bool × Nat)) : Prop :=
   ∀ d ∈ wps, demote.contains d.1 = true →
-    ((wps.map Prod.fst).filter (fun q =>
-        decide (0 < promotedPartAt promote q) && termSat (T q) d.1)).length ≤ d.2
+    (wps.filter (fun e =>
+        decide (0 < promotedPartAt promote e) && termSat (T e.1) d.1)).length ≤ d.2
 
 /-- The weight form, packaged with the tight choice. -/
 def stallWeightBoundHyp (off : List (List Bool)) (wps : List (List Bool × Nat)) (cap : Nat)
@@ -2824,17 +2825,17 @@ theorem fdNoWeightBound : ¬ ∃ T : List Bool → List Lit,
   have hΛ2 : termSat (T ceZ2) fdZ3 = true := by
     obtain ⟨ha, hcv, hl⟩ := hchoice ceZ2 (by simp [fdWps])
     exact (fd_cube_Z2 (T ceZ2) ha hl hcv).2.2
-  have hp1 : 0 < promotedPartAt fdPromote ceZ1 := by decide
-  have hp2 : 0 < promotedPartAt fdPromote ceZ2 := by decide
-  have mZ1 : ceZ1 ∈ (fdWps.map Prod.fst).filter (fun q =>
-      decide (0 < promotedPartAt fdPromote q) && termSat (T q) fdZ3) :=
+  have hp1 : 0 < promotedPartAt fdPromote (ceZ1, 1) := by decide
+  have hp2 : 0 < promotedPartAt fdPromote (ceZ2, 1) := by decide
+  have mZ1 : (ceZ1, 1) ∈ (fdWps.filter (fun e =>
+      decide (0 < promotedPartAt fdPromote e) && termSat (T e.1) fdZ3)) :=
     List.mem_filter.mpr ⟨by simp [fdWps], by simp [hp1, hΛ1]⟩
-  have mZ2 : ceZ2 ∈ (fdWps.map Prod.fst).filter (fun q =>
-      decide (0 < promotedPartAt fdPromote q) && termSat (T q) fdZ3) :=
+  have mZ2 : (ceZ2, 1) ∈ (fdWps.filter (fun e =>
+      decide (0 < promotedPartAt fdPromote e) && termSat (T e.1) fdZ3)) :=
     List.mem_filter.mpr ⟨by simp [fdWps], by simp [hp2, hΛ2]⟩
-  have htwo := two_le_of_mem_of_ne ceZ1 ceZ2
-    ((fdWps.map Prod.fst).filter (fun q =>
-      decide (0 < promotedPartAt fdPromote q) && termSat (T q) fdZ3)) mZ1 mZ2 (by decide)
+  have htwo := two_le_of_mem_of_ne (ceZ1, 1) (ceZ2, 1)
+    (fdWps.filter (fun e =>
+      decide (0 < promotedPartAt fdPromote e) && termSat (T e.1) fdZ3)) mZ1 mZ2 (by decide)
   have hle := hwb (fdZ3, 1) (by simp [fdWps]) (by decide)
   rw [show (fdZ3, 1).1 = fdZ3 from rfl] at hle
   omega
@@ -3184,9 +3185,9 @@ theorem stall_failure_explained_antiMult (off : List (List Bool)) (wps : List (L
     unfold promotedLoadOn
     refine foldl_zero_of_zero _ wps ?_
     intro y hy
-    cases hts : termSat tc y.1 with
-    | false => simp [hts]
-    | true => rw [hts]; simp [hrise0 y hy]
+    cases _hts : termSat tc y.1 with
+    | false => rfl
+    | true => exact hrise0 y hy
   have hadj := loadW_adjust_parts tc wps demote promote hdisj
   rw [hDload, hPload, htc] at hadj
   -- the witness's own headroom clause closes
