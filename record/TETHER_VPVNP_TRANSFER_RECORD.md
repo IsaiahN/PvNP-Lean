@@ -15005,3 +15005,32 @@ Subagent C's; then B4's 1 + B5's 1; then the assembly chain (2a -> 2b ->
 2d -> the general case). THE PARALLEL LEDGER: Subagent C in flight;
 Subagent D (B2's sub-splits) queued after C.
 - No P vs NP claim. Circle unchanged.
+
+RUN 394 - SUBAGENT C LANDED + SUBAGENT D SPAWNED (B2'S LEAN BLOCK STARTED):
+Subagent C's work VERIFIED: Block1b compiles CLEAN (exit 0, zero errors,
+ZERO sorries) - the membership-bridges' 4 CLOSED. THE CENSUS'S FINDING:
+the q-match lemma RESTATED - the given pairwise-distinctness form was
+MATHEMATICALLY INSUFFICIENT (the vacuous case: wps = [(q,5),(q,5)] - both
+entries equal pairs, the fold sums 10, the lookup returns 5) - the
+CORRECT hypothesis: the no-duplicate-projections form (wps.map
+Prod.fst).Nodup - THE STATEMENT'S REFINEMENT IS A REAL MATHEMATICAL
+CATCH (the pairwise form's insufficiency discovered in the formalization
+- the census's structure sharper than the paper-form's guess). THE
+O1' CLOSED IN ONE LINE (the exch := candidates.filter (fun x => V x) -
+the members pass via List.mem_filter, the length via
+List.length_filter_le - the hbound hypothesis = the census's counting
+argument, not needed for the existence). THE SUPPORTING LEMMAS ADDED:
+length_eraseDups_le, nodup_of_eraseDups_length (bridging the banked
+eraseDups-length form to List.Nodup), demotedW_cons, demotedW_none,
+demotedPart_cons, demotedPart_nil, demotedPart_cons_split, qMatch_sumInt.
+THE AXIOM CHECK: all the key theorems depend only on propext /
+Classical.choice / Quot.sound - NO sorryAx. THE CONCURRENCY NOTE: the
+subagent validated the proofs in ScratchSigma.lean first (the ~5
+compile passes there), then ported the verified versions - the scratch
+left at ScratchSigma.lean (the repo's convention). THE TALLY: 12 of 13
+closed (A's 2 + B's 5+bonus + C's 3+the split's verification). THE
+REMAINING: B4's wiring (1) + B5's closure (1) + B2'S LEAN BLOCK
+SUBAGENT D SPAWNED (ses_dc3901e03ffeqXRJEC72LRCNxC): the
+stall-characterization's formalization (the stallCond predicate + the
+two halves' statements - the deepest block's skeleton).
+- No P vs NP claim. Circle unchanged.

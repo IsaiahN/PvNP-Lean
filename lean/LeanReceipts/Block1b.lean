@@ -18,9 +18,14 @@ and THE ALL-NAT SECTION (run 367): the per-element identity
 composition (adjust_mass) — the lia-cluster CLOSED with Mathlib
 (omega over the accumulator-instance haves; see the cluster's proofs).
 
-NAMED REMAINDERS: the membership-bridges' cluster — qMatch_sum,
-demotedPart_bridge (the demote-side Σ-bookkeeping — two mechanical
-inductions) and O1' (the counting-selection target).
+ALL SORRIES CLOSED (this pass, zero remain): the Σ-bridge cluster —
+qMatch_sum (restated with the no-duplicate-projections `List.Nodup`
+form: the bare pairwise `hpair` form is strictly too weak — it holds
+vacuously for `[(q, 5), (q, 5)]` where the fold sums 10 but the lookup
+returns 5; see the Σ-bridge section's note), qMatch_sumInt,
+demotedPart_bridge (the banked eraseDups-length signatures kept, bridged
+via nodup_of_eraseDups_length), the demotedPart cons-split lemmas, and
+O1' (O1_exchange_existence — exch := the valid-filter).
 **No P vs NP claim.**
 -/
 
@@ -428,18 +433,30 @@ List.mem_filter, List.length_filter_le, List.filter_eq_self,
 List.length_filter_eq_length_iff, List.eraseDups_cons,
 List.contains_iff_mem, beq_iff_eq. -/
 
-/-- The dedup never grows the list. -/
+/-- The dedup never grows the list (induction on a length bound `n`,
+because the recursion `eraseDups (a :: as) = a :: (as.filter _).eraseDups`
+re-enters on a filtered — structurally smaller but not syntactic — tail). -/
 theorem length_eraseDups_le {α : Type} [BEq α] :
-    ∀ (l : List α), l.eraseDups.length ≤ l.length := by
-  intro l
-  induction l with
-  | nil => simp
-  | cons a as ih =>
-    rw [List.eraseDups_cons]
-    simp only [List.length_cons]
-    have h1 := List.length_filter_le (fun b => !b == a) as
-    have h2 := ih (as.filter (fun b => !b == a))
-    omega
+    ∀ (n : Nat) (l : List α), l.length ≤ n → l.eraseDups.length ≤ l.length := by
+  intro n
+  induction n with
+  | zero =>
+    intro l h
+    have h0 : l = [] := List.length_eq_zero_iff.mp (by omega)
+    subst h0
+    simp
+  | succ n ih =>
+    intro l h
+    match l with
+    | [] => simp
+    | a :: as =>
+      simp only [List.length_cons] at h
+      rw [List.eraseDups_cons]
+      simp only [List.length_cons]
+      have h1 := List.length_filter_le (fun b => !(b == a)) as
+      have h2 : (as.filter (fun b => !(b == a))).length ≤ n := by omega
+      have h3 := ih _ h2
+      omega
 
 /-- The eraseDups-length form and the `List.Nodup` form of distinctness
 coincide: a list whose dedup keeps its length has no duplicates. -/
@@ -452,18 +469,20 @@ theorem nodup_of_eraseDups_length {α : Type} [BEq α] [LawfulBEq α] :
     intro h
     rw [List.eraseDups_cons] at h
     simp only [List.length_cons] at h
-    -- h : (as.filter (fun b => !b == a)).eraseDups.length + 1 = as.length + 1
-    have h2 := length_eraseDups_le (as.filter (fun b => !b == a))
-    have h3 := List.length_filter_le (fun b => !b == a) as
-    have hlen : (as.filter (fun b => !b == a)).eraseDups.length = as.length := by omega
-    have hall : ∀ b ∈ as, (!b == a) = true := by
+    -- h : (as.filter (fun b => !(b == a))).eraseDups.length + 1 = as.length + 1
+    have h3 := List.length_filter_le (fun b => !(b == a)) as
+    have h2 : (as.filter (fun b => !(b == a))).eraseDups.length
+        ≤ (as.filter (fun b => !(b == a))).length :=
+      length_eraseDups_le as.length _ h3
+    have hlen : (as.filter (fun b => !(b == a))).eraseDups.length = as.length := by omega
+    have hall : ∀ b ∈ as, (!(b == a)) = true := by
       rw [← List.length_filter_eq_length_iff]
       omega
     have hamem : a ∉ as := by
       intro hm
       have hbad := hall a hm
       simp at hbad
-    have hFeq : as.filter (fun b => !b == a) = as := (List.filter_eq_self).mp hall
+    have hFeq : as.filter (fun b => !(b == a)) = as := (List.filter_eq_self).mpr hall
     rw [hFeq] at hlen
     rw [List.nodup_cons]
     exact ⟨hamem, ih hlen⟩
@@ -580,14 +599,31 @@ theorem demotedPart_cons_split (wps : List (List Bool × Nat)) (q : List Bool)
         = (if ds.contains y.1 then (y.snd : Int) else 0)
           + (if y.1 = q then (y.snd : Int) else 0) := by
       by_cases h1 : ds.contains y.1 = true
-      · have hm : y.1 ∈ ds := List.contains_iff_mem.mp h1
-        by_cases h2 : y.1 = q
-        · subst h2
-          exact hq hm
-        · simp [h1, h2, List.contains_cons]
       · by_cases h2 : y.1 = q
-        · simp [h1, h2, List.contains_cons, beq_iff_eq]
-        · simp [h1, h2, Ne.symm h2, List.contains_cons, beq_iff_eq]
+        · -- both matches fire: y.1 = q and y.1 ∈ ds → q ∈ ds, contra hq
+          have hm : y.1 ∈ ds := List.contains_iff_mem.mp h1
+          subst h2
+          exact absurd hm hq
+        · -- the ds-match fires, the q-match doesn't: y.snd = y.snd + 0
+          have hc : (q :: ds).contains y.1 = true :=
+            List.contains_iff_mem.mpr
+              (List.mem_cons.mpr (Or.inr (List.contains_iff_mem.mp h1)))
+          rw [if_pos hc, if_pos h1, if_neg h2]
+          ring
+      · by_cases h2 : y.1 = q
+        · -- the q-match fires (via the head): y.snd = 0 + y.snd
+          have hc : (q :: ds).contains y.1 = true :=
+            List.contains_iff_mem.mpr (List.mem_cons.mpr (Or.inl h2))
+          rw [if_pos hc, if_neg h1, if_pos h2]
+          ring
+        · -- neither fires: 0 = 0 + 0
+          have hc : ¬((q :: ds).contains y.1 = true) := by
+            intro hc'
+            rcases List.mem_cons.mp (List.contains_iff_mem.mp hc') with hmeq | hmem
+            · exact h2 hmeq
+            · exact h1 (List.contains_iff_mem.mpr hmem)
+          rw [if_neg hc, if_neg h1, if_neg h2]
+          ring
     unfold demotedPart at ih ⊢
     simp only [List.foldl_cons, Int.zero_add] at ih ⊢
     rw [hsplit]
@@ -620,14 +656,30 @@ theorem demotedPart_bridge (wps : List (List Bool × Nat))
     (demotedPart demote wps : Int)
       = ((demote.foldl (fun acc q => acc + demotedW wps q) 0 : Nat) : Int) := by
   have hnodupW : (wps.map Prod.fst).Nodup :=
-    nodup_of_eraseDups_length (by rw [List.length_map]; exact hwdist)
+    nodup_of_eraseDups_length (l := wps.map Prod.fst)
+      (by rw [List.length_map]; exact hwdist)
   induction demote with
   | nil => simp [demotedPart_nil]
   | cons q ds ih =>
-    have hq : q ∉ ds := (List.nodup_cons.mp (nodup_of_eraseDups_length hddist)).1
+    have hnodupD : (q :: ds).Nodup :=
+      nodup_of_eraseDups_length (l := q :: ds) hddist
+    have hq : q ∉ ds := (List.nodup_cons.mp hnodupD).1
+    -- the tail inherits the eraseDups-length condition (the head is fresh):
+    have hqne : ∀ b ∈ ds, (!(b == q)) = true := by
+      intro b hb
+      by_cases hbq : b = q
+      · exact absurd (by rw [← hbq]; exact hb) hq
+      · have hbne : (b == q) = false := beq_false_of_ne hbq
+        rw [hbne, Bool.not_false]
+    have hFeq : ds.filter (fun b => !(b == q)) = ds := (List.filter_eq_self).mpr hqne
+    have hddist' : ds.eraseDups.length = ds.length := by
+      rw [List.eraseDups_cons] at hddist
+      simp only [List.length_cons] at hddist
+      rw [hFeq] at hddist
+      omega
     rw [demotedPart_cons_split wps q ds hq, qMatch_sumInt wps q hnodupW]
     simp only [List.foldl_cons, Nat.zero_add]
-    rw [foldl_gen (fun q' => demotedW wps q') ds (demotedW wps q), ih]
+    rw [foldl_gen (fun q' => demotedW wps q') ds (demotedW wps q), ih hddist']
     push_cast
     omega
 
