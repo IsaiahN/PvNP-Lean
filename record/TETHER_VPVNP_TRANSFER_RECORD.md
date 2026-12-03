@@ -16452,3 +16452,38 @@ pairing structure (the last premise, the data-informed geometry
 banked). STILL IN FLIGHT: BR3-c-beta assembly (ReceiptTau14),
 N12N10; the sweep grinding.
 - No P vs NP claim. Circle unchanged.
+
+RUN 453 - SUBAGENT BR3-C-BETA-ASSEMBLY LANDED (verified by the MAIN:
+ReceiptTau14.lean exit 0, 1842 lines/224 KB, ZERO sorries, ZERO
+axioms, zero native_decide): THE FIRST PIPELINE INSTANCE BANKED - THE
+WINDOW->RECEIPT CONVERSION IS PROVEN MACHINERY. WHAT CLOSED: (1) THE
+DATA GENERATION (the generator script gen_tau14.py reading
+weak_dual_pairs_n14.json, emitting the List Bool literals: the
+33-point core, the 248 OFF, the 58 ON-extra = the full 339-point
+A14set, the all-1 weights, the 528 triples as btwnOk rfl-leaves
+keyed to 78 distinct OFF witnesses - 78 membership lemmas, one
+decide each); (2) THE CERTIFICATE LEMMAS ALL KERNEL-CHECKED
+(tau14_core_on/tau14_AllOff via decided .all checks,
+tau14_core_nodup, tau14_mass_eq = 33 by decide, THE BIG ONE:
+tau14_pairwise via ONE generic induction btwn_of_ok + the 33x33 case
+grid - 33 diagonal leaves + 1056 witness leaves, orientation-
+agnostic, no chunking needed); (3) THE ASSEMBLY: tau14_cert :
+WeakDualCert -> receipt_tau14 (every 32-term DNF errs on tau14A -
+the admissible case rides weak_dual_err_of_cert mass 33 > 32, the
+non-admissible case errs directly on the OFF member) +
+tau14_resistsC32 : B5C.ResistsC tau14A 32 - THE TAU(14) >= 33 EDGE
+NOW A LEAN RECEIPT; (4) THE S2 SIDE AT ALL FIVE EXACT CORNERS
+s*2^w = 32 (tau14_rich_16_1/_8_2/_4_3/_2_4/_1_5 - notably the
+support-5 single-gate class, unpriceable by any Ac0Circ3-shaped
+statement); the RR2 side-condition inherited, not closed here.
+THE HONESTY: the header carries the bank's provenance + every
+fact's re-check route; the subagent independently pre-verified the
+bank in Python (the parser mirror, the betweenness on all 528
+triples, the complete coverage, core subset on disjoint from off)
+BEFORE generating - and everything re-verified by the Lean kernel.
+NO SOLVER-TRUSTED NUMBERS ANYWHERE. THE LADDER'S CONSEQUENCE: the
+s-climb is REPEATABLE - each new window = the harness run + the
+assembly (the class proof completing via N12N10 in flight); the
+n=16 pipeline instances queue on the sweep's rows. STILL IN FLIGHT:
+K5 (the fractional pairing premise), N12N10; the sweep grinding.
+- No P vs NP claim. Circle unchanged.

@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "instrument": "pairing_graph.py - the fractional rungs' final premise's datum: the pairing graph's cycle structure at the one fractional rung in the data (Block2.lean \u00a79)",
+  "premise": "the full-CS tight choice T's pairing relation d ~ d' := d' in T(d) and d' != d; the \u00a79 candidate premise: the pairing graph is ACYCLIC (a forest on the support) - the charge argument's tree",
+  "reconstruction": "the verbatim loop re-run via d_checker's exec-head and CROSS-CHECKED vs the banked d_checker_results.json row (A_size, on, off, nu*, verdict) AND vs the banked antimult_check.json support + tight-cube rows; any mismatch aborts exit 1",
+  "rungs": [
+   "12,10"
+  ],
+  "honesty": "FILTER-check: EMPIRICAL data feeding the Block2 \u00a79 premise's form - NOT a proof and NOT a non-vacuity proof; a CYCLIC verdict means the charge-tree premise FAILS at the fractional rung (the cycle's shape is the next obstruction's datum); the choice-level enumeration makes the failure exhaustive at this rung when its preconditions hold. No P vs NP claim anywhere.",
+  "runtime_total_s": 20.6
+ },
+ "runs": [
+  {
+   "n": 12,
+   "s": 10,
+   "cap": 1.0,
+   "cap_method": "cap = 1.0 in packing_lp's normalization (its constraint is b_ub = ones: every admissible pattern's covered support weight <= 1; the Lean scaled-integer cap is its lift, the receipt form 2*M = cap*(2s+1) with cap = 1 at the fractional rung).",
+   "nu_star": 10.5,
+   "support_size": 12,
+   "support": [
+    {
+     "point": "010000000000",
+     "weight": 1.0
+    },
+    {
+     "point": "100000000000",
+     "weight": 1.0
+    },
+    {
+     "point": "101001000000",
+     "weight": 1.0
+    },
+    {
+     "point": "101010000000",
+     "weight": 1.0
+    },
+    {
+     "point": "101010100100",
+     "weight": 1.0
+    },
+    {
+     "point": "101010101000",
+     "weight": 1.0
+    },
+    {
+     "point": "101011100010",
+     "weight": 1.0
+    },
+    {
+     "point": "101011101100",
+     "weight": 1.0
+    },
+    {
+     "point": "101100010000",
+     "weight": 1.0
+    },
+    {
+     "point": "101100100100",
+     "weight": 0.5
+    },
+    {
+     "point": "101100001000",
+     "weight": 0.5
+    },
+    {
+     "point": "101100000101",
+     "weight": 0.5
+    }
+   ],
+   "half_weight_points": [
+    "101100100100",
+    "101100001000",
+    "101100000101"
+   ],
+   "unit_weight_points": [
+    "010000000000",
+    "100000000000",
+    "101001000000",
+    "101010000000",
+    "101010100100",
+    "101010101000",
+    "101011100010",
+    "101011101100",
+    "101100010000"
+   ],
+   "tight_cube_count": 6088,
+   "tight_cube_multiplicity_hist": {
+    "1": 5816,
+    "2": 272
+   },
+   "pairing_graph": {
+    "vertices": [
+     "010000000000",
+     "100000000000",
+     "101001000000",
+     "101010000000",
+     "101010100100",
+     "101010101000",
+     "101011100010",
+     "101011101100",
+     "101100010000",
+     "101100100100",
+     "101100001000",
+     "101100000101"
+    ],
+    "vertex_count": 12,
+    "edges": [
+     [
+      "101100000101",
+      "101100001000"
+     ],
+     [
+      "101100000101",
+      "101100100100"
+     ],
+     [
+      "101100001000",
+      "101100100100"
+     ]
+    ],
+    "edge_count": 3,
+    "edge_term_multiplicity": {
+     "101100000101+101100001000": 48,
+     "101100000101+101100100100": 176,
+     "101100001000+101100100100": 48
+    }
+   },
+   "cycle_structure": {
+    "components": [
+     [
+      "010000000000"
+     ],
+     [
+      "100000000000"
+     ],
+     [
+      "101001000000"
+     ],
+     [
+      "101010000000"
+     ],
+     [
+      "101010100100"
+     ],
+     [
+      "101010101000"
+     ],
+     [
+      "101011100010"
+     ],
+     [
+      "101011101100"
+     ],
+     [
+      "101100010000"
+     ],
+     [
+      "101100000101",
+      "101100001000",
+      "101100100100"
+     ]
+    ],
+    "component_count": 10,
+    "independent_cycles_E_minus_V_plus_C": 1,
+    "is_forest": false,
+    "is_tree": false,
+    "verdict": "CYCLIC (the pairing graph G is NOT a forest: 1 independent cycle(s) E-V+C = 3-12+10); AND the choice-level enumeration: ALL 2 full-CS partner assignments carry a directed pairing cycle among the 3 half-weight points (shapes: [3]) - the pairing-forest premise is UNSATISFIABLE at this rung, exhaustively"
+   },
+   "multiplicity_profile_n_of_d": {
+    "010000000000": {
+     "weight": 1.0,
+     "pairing_cubes_containing_it": 0,
+     "pairing_partners": [],
+     "kind": "unit"
+    },
+    "100000000000": {
+     "weight": 1.0,
+     "pairing_cubes_containing_it": 0,
+     "pairing_partners": [],
+     "kind": "unit"
+    },
+    "101001000000": {
+     "weight": 1.0,
+     "pairing_cubes_containing_it": 0,
+     "pairing_partners": [],
+     "kind": "unit"
+    },
+    "101010000000": {
+     "weight": 1.0,
+     "pairing_cubes_containing_it": 0,
+     "pairing_partners": [],
+     "kind": "unit"
+    },
+    "101010100100": {
+     "weight": 1.0,
+     "pairing_cubes_containing_it": 0,
+     "pairing_partners": [],
+     "kind": "unit"
+    },
+    "101010101000": {
+     "weight": 1.0,
+     "pairing_cubes_containing_it": 0,
+     "pairing_partners": [],
+     "kind": "unit"
+    },
+    "101011100010": {
+     "weight": 1.0,
+     "pairing_cubes_containing_it": 0,
+     "pairing_partners": [],
+     "kind": "unit"
+    },
+    "101011101100": {
+     "weight": 1.0,
+     "pairing_cubes_containing_it": 0,
+     "pairing_partners": [],
+     "kind": "unit"
+    },
+    "101100010000": {
+     "weight": 1.0,
+     "pairing_cubes_containing_it": 0,
+     "pairing_partners": [],
+     "kind": "unit"
+    },
+    "101100100100": {
+     "weight": 0.5,
+     "pairing_cubes_containing_it": 224,
+     "pairing_partners": [
+      "101100000101",
+      "101100001000"
+     ],
+     "kind": "half"
+    },
+    "101100001000": {
+     "weight": 0.5,
+     "pairing_cubes_containing_it": 96,
+     "pairing_partners": [
+      "101100000101",
+      "101100100100"
+     ],
+     "kind": "half"
+    },
+    "101100000101": {
+     "weight": 0.5,
+     "pairing_cubes_containing_it": 224,
+     "pairing_partners": [
+      "101100001000",
+      "101100100100"
+     ],
+     "kind": "half"
+    }
+   },
+   "choice_level_enumeration": {
+    "preconditions": {
+     "every_tight_cube_covering_a_half_point_is_half_plus_half": true,
+     "every_unit_points_tight_cube_is_private": true,
+     "every_half_point_has_an_observed_partner": true,
+     "every_half_point_has_a_tight_cube": true
+    },
+    "assignments_checked": 2,
+    "all_assignments_cyclic": true,
+    "cycle_shapes": [
+     3
+    ],
+    "sample_assignment": {
+     "f": {
+      "101100000101": "101100001000",
+      "101100001000": "101100100100",
+      "101100100100": "101100000101"
+     },
+     "directed_cycle": [
+      "101100000101",
+      "101100001000",
+      "101100100100",
+      "101100000101"
+     ]
+    }
+   },
+   "reconstruction_crosscheck": {
+    "A_size": true,
+    "on": true,
+    "off": true,
+    "verdict": true,
+    "nu_star": true,
+    "support": true,
+    "tight_cube_count": true,
+    "multiplicity_hist": true
+   }
+  }
+ ]
+}
