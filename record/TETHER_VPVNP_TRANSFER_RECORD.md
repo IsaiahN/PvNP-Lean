@@ -14867,3 +14867,20 @@ created: aut_23be6d32d00102NCadrLvnU5B1, 20-min cadence, first fire
 - AFTER THE LANDING: the victory lap; then the frontier.
 - THE STANDING RULES compressed; the TERMINATION unchanged.
 - No P vs NP claim. Circle unchanged.
+
+RUN 373 - THE CLOSURES' SESSION CLOSED HONESTLY (the authoring's reality measured):
+the B3 session's first authoring pass consumed the budget on the
+binder/conversion bookkeeping (the membership-term forms, the Bool's
+ne_true-to-eq_false conversions, the Fin-indexed get's bridges) - the
+session closed honestly: Block3 RESTORED to the compiling state (exit 0,
+the two statements + two named sorries - the induction's structure banked
+in the session's history). THE HONEST MEASUREMENT: the closures' authoring
+is NOT minutes - the Mathlib-tactic learning curve (the List-API's forms,
+the Bool-conversions, the binder-syntaxes) is the reality; the per-closure
+cost: 1-3 sessions of the focused authoring. THE STRATEGIC ADJUSTMENT
+(the queue's re-estimation): the closures' total: 13 remainders x 1-3
+sessions = 13-39 sessions - THE MATHLIB GATEWAY WAS NECESSARY BUT NOT
+SUFFICIENT; the tactic-work is the body's real remaining cost. THE
+COUNTERMEASURE (the next beats): one closure per beat (the focused
+authoring); the B3 session's structure banked for the re-attempt.
+- No P vs NP claim. Circle unchanged.
