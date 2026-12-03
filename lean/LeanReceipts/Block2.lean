@@ -3331,14 +3331,21 @@ theorem lastOf_singleton (b : List Bool) : lastOf [b] = b := rfl
 theorem lastOf_cons_cons (a b : List Bool) (rest : List (List Bool)) :
     lastOf (a :: b :: rest) = lastOf (b :: rest) := rfl
 
-theorem lastOf_mem (b : List Bool) :
-    ∀ l : List (List Bool), lastOf (b :: l) ∈ b :: l := by
+theorem lastOf_mem : ∀ (l : List (List Bool)) (b : List Bool),
+    lastOf (b :: l) ∈ b :: l := by
   intro l
   induction l with
-  | nil => rw [lastOf_singleton]; exact List.mem_cons_self
+  | nil => intro b; rw [lastOf_singleton]; exact List.mem_cons_self
   | cons d tl ih =>
+    intro b
     rw [lastOf_cons_cons]
-    exact List.mem_cons_of_mem _ ih
+    exact List.mem_cons_of_mem b (ih d)
+
+theorem lastOf_cons_ne (a : List Bool) (l : List (List Bool)) (h : l ≠ []) :
+    lastOf (a :: l) = lastOf l := by
+  cases l with
+  | nil => exact absurd rfl h
+  | cons d tl => rw [lastOf_cons_cons]
 
 /-- The chain predicate: `c → l[0] → l[1] → …` — each step covered by the
 current node's chosen cube. -/
@@ -3440,15 +3447,23 @@ theorem pairRank_noCycle (T : List Bool → List Lit) (wps : List (List Bool × 
   obtain ⟨r, hr⟩ := hrank
   intro a l hcyc
   obtain ⟨ha, hmem, hnd, hchain, hwrap, hne⟩ := hcyc
-  have hA : r (lastOf (a :: l)) < r a :=
-    pairChain_rank_desc T wps hr a ha l hmem hnd hchain
-  have hmemL : lastOf (a :: l) ∈ a :: l := lastOf_mem a l
-  have hsupL : lastOf (a :: l) ∈ wps.map Prod.fst := by
+  have hne0 : l ≠ [] := by
+    cases l with
+    | nil => simp [pairChain] at hchain
+    | cons _ _ => exact List.cons_ne_nil _ _
+  have hLO : lastOf (a :: l) = lastOf l := lastOf_cons_ne a l hne0
+  have hA : r (lastOf l) < r a := by
+    rw [← hLO]
+    exact pairChain_rank_desc T wps hr a ha l hmem hnd hchain
+  have hmemL : lastOf l ∈ a :: l := by
+    rw [← hLO]
+    exact lastOf_mem l a
+  have hsupL : lastOf l ∈ wps.map Prod.fst := by
     rcases List.mem_cons.mp hmemL with h1 | h2
     · rw [h1]; exact ha
-    · exact hmem (lastOf (a :: l)) h2
-  have hB : r a < r (lastOf (a :: l)) :=
-    hr (lastOf (a :: l)) a ⟨hsupL, ha, hne, hwrap⟩
+    · exact hmem (lastOf l) h2
+  have hB : r a < r (lastOf l) :=
+    hr (lastOf l) a ⟨hsupL, ha, hne, hwrap⟩
   omega
 
 /-! ### the pairing-obligation structure — THE FLATNESS THEOREM -/
@@ -3481,20 +3496,20 @@ theorem loadW_single_of_others_zero (t : List Lit) (wps : List (List Bool × Nat
   | cons z tl ih =>
     by_cases hze : z = e
     · subst hze
-      -- no other entry shares e's point (Nodup), so all of tl contributes 0
-      have hpt : ∀ y ∈ tl, y.1 ≠ e.1 := by
+      -- no other entry shares the point (Nodup), so all of tl contributes 0
+      have hpt : ∀ y ∈ tl, y.1 ≠ z.1 := by
         intro y hy hc
         exact (List.nodup_cons.mp hnd).1
-          (by rw [hc]; exact List.mem_map_of_mem (f := Prod.fst) hy)
+          (by rw [← hc]; exact List.mem_map_of_mem (f := Prod.fst) hy)
       have h0 : loadW t tl = 0 := by
         refine loadW_zero_of_others t tl ?_
         intro y hy
         rcases h y (List.mem_cons_of_mem _ hy) with h1 | h2 | h3
-        · have hyy : y.1 = e.1 := by rw [h1]
+        · have hyy : y.1 = z.1 := by rw [h1]
           exact absurd hyy (hpt y hy)
         · exact Or.inl h2
         · exact Or.inr h3
-      rw [loadW_cons t e tl, h0]
+      rw [loadW_cons t z tl, h0]
       omega
     · have hz0 : (if termSat t z.1 then z.2 else 0) = 0 := by
         rcases h z (List.mem_cons_self) with h1 | h2 | h3
@@ -3505,7 +3520,7 @@ theorem loadW_single_of_others_zero (t : List Lit) (wps : List (List Bool × Nat
           | true => simp [ht, h3]
       have hem : e ∈ tl := by
         rcases List.mem_cons.mp he with h1 | h2
-        · exact absurd h1 hze
+        · exact absurd h1.symm hze
         · exact h2
       have hndtl : (tl.map Prod.fst).Nodup := (List.nodup_cons.mp hnd).2
       have h' : ∀ y ∈ tl, y = e ∨ termSat t y.1 = false ∨ y.2 = 0 :=
@@ -3526,11 +3541,11 @@ theorem exists_other_covered_pos (t : List Lit) (wps : List (List Bool × Nat))
     · exact Or.inl h1
     · by_cases h2 : termSat t y.1 = true
       · by_cases h3 : 0 < y.2
-        · exact absurd ⟨hy, h1, h2, h3⟩ hNo
+        · exact absurd ⟨y, hy, h1, h2, h3⟩ hNo
         · have hy0 : y.2 = 0 := by omega
           exact Or.inr (Or.inr hy0)
       · cases hb : termSat t y.1 with
-        | false => exact Or.inr (Or.inl hb)
+        | false => exact Or.inr (Or.inl rfl)
         | true => exact absurd hb h2
   have h1 := loadW_single_of_others_zero t wps e he hnd hdisj
   simp only [hsat, if_true] at h1
@@ -3671,7 +3686,7 @@ theorem dualMass_flat (wps : List (List Bool × Nat)) (cap : Nat)
         rw [List.foldl_cons, foldl_gen (fun pr => pr.2) tl (0 + z.2)]
         simp
       rw [hd, hzc, hlen, ih (fun y hy => h y (List.mem_cons_of_mem _ hy))]
-      omega
+      ring
     · have hz0 : z.2 = 0 := by omega
       have hlen : ((z :: tl).filter (fun x => decide (0 < x.2))).length
           = (tl.filter (fun x => decide (0 < x.2))).length := by
@@ -3681,7 +3696,7 @@ theorem dualMass_flat (wps : List (List Bool × Nat)) (cap : Nat)
         rw [List.foldl_cons, foldl_gen (fun pr => pr.2) tl (0 + z.2)]
         simp
       rw [hd, hz0, hlen, ih (fun y hy => h y (List.mem_cons_of_mem _ hy))]
-      omega
+      ring
 
 /-! ### the theorem under the pairing premise -/
 
@@ -3832,12 +3847,12 @@ theorem pairRank_charge_bound (off : List (List Bool)) (wps : List (List Bool ×
   | true =>
     have hb := tight_cube_budget_cov (T x.1) wps demote promote cap hcap hdisj hl
       (hcov (T x.1) hadm hp)
-    have hunit : (if termSat (T x.1) p then 1 else 0) = 1 := by simp [hp]
+    show promotedPartAt promote x + 1 ≤ demotedLoadOn demote (T x.1) wps
     omega
   | false =>
     have hb := tight_cube_budget_nocov (T x.1) wps demote promote cap hdisj hl
       (hslack (T x.1) hadm hp)
-    have hunit : (if termSat (T x.1) p then 1 else 0) = 0 := by simp [hp]
+    show promotedPartAt promote x ≤ demotedLoadOn demote (T x.1) wps
     omega
 
 end Dual

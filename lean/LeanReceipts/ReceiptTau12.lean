@@ -159,159 +159,164 @@ theorem core_ReceiptTau12_nodup : core_ReceiptTau12.Nodup := by decide
 
 theorem core_ReceiptTau12_on : ∀ a ∈ core_ReceiptTau12, satOfBits a = true := by
   intro a ha
-  rcases ha with rfl | ha
+  simp only [core_ReceiptTau12] at ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  cases ha
+  simp at ha
 
 theorem off_ReceiptTau12_off : WeakDual.AllOff off_ReceiptTau12 := by
   intro o ho
-  rcases ho with rfl | ho
+  simp only [off_ReceiptTau12] at ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  cases ho
+  simp at ho
 
 theorem off_ReceiptTau12_sub : ∀ o ∈ off_ReceiptTau12, o ∈ A_ReceiptTau12 := by
   intro o ho
-  rcases ho with rfl | ho
+  simp only [off_ReceiptTau12] at ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  cases ho
+  simp at ho
 
 theorem core_ReceiptTau12_sub : ∀ a ∈ core_ReceiptTau12, a ∈ A_ReceiptTau12 := by
   intro a ha
-  rcases ha with rfl | ha
+  simp only [core_ReceiptTau12] at ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  cases ha
+  simp at ha
 
 theorem wt_ReceiptTau12_le1 : ∀ a ∈ core_ReceiptTau12, wt_ReceiptTau12 a ≤ 1 := by
   intro a ha
-  rcases ha with rfl | ha
+  simp only [core_ReceiptTau12] at ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  cases ha
+  simp at ha
 
 theorem wt_ReceiptTau12_mass : WeakDual.wtMass core_ReceiptTau12 wt_ReceiptTau12 = 10 := by decide
 
@@ -365,277 +370,288 @@ theorem pwit_8_9 : WeakDual.Btwn [true, false, true, true, false, false, false, 
 set_option maxHeartbeats 4000000 in
 theorem pair_data_0 : ∀ q ∈ core_ReceiptTau12, [false, true, true, false, false, false, false, false, false, false, false, false] ≠ q → ∃ o ∈ off_ReceiptTau12, WeakDual.Btwn [false, true, true, false, false, false, false, false, false, false, false, false] q o := by
   intro q hq hpq
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, pwit_0_1⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_0_2⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_0_3⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_0_4⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_0_5⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_0_6⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_0_7⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_0_8⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_0_9⟩
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem pair_data_1 : ∀ q ∈ core_ReceiptTau12, [true, false, false, false, false, false, true, false, false, false, false, false] ≠ q → ∃ o ∈ off_ReceiptTau12, WeakDual.Btwn [true, false, false, false, false, false, true, false, false, false, false, false] q o := by
   intro q hq hpq
-  rcases hq with rfl | hq
-  · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, (pwit_0_1).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_0_1)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_1_2⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_1_3⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, pwit_1_4⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, pwit_1_5⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, pwit_1_6⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, pwit_1_7⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_1_8⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_1_9⟩
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem pair_data_2 : ∀ q ∈ core_ReceiptTau12, [true, false, true, false, false, true, false, false, true, false, false, false] ≠ q → ∃ o ∈ off_ReceiptTau12, WeakDual.Btwn [true, false, true, false, false, true, false, false, true, false, false, false] q o := by
   intro q hq hpq
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_0_2).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_1_2).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_0_2)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_1_2)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_2_3⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_2_4⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, true, false, false, false], by decide, pwit_2_5⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, true, false, false, false, false, false, false], by decide, pwit_2_6⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, true, false, false, true, false, false, false], by decide, pwit_2_7⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_2_8⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_2_9⟩
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem pair_data_3 : ∀ q ∈ core_ReceiptTau12, [true, false, true, false, true, false, false, false, false, false, true, false] ≠ q → ∃ o ∈ off_ReceiptTau12, WeakDual.Btwn [true, false, true, false, true, false, false, false, false, false, true, false] q o := by
   intro q hq hpq
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_0_3).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_1_3).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_2_3).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_0_3)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_1_3)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_2_3)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, true, false], by decide, pwit_3_4⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, pwit_3_5⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, true, false], by decide, pwit_3_6⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, pwit_3_7⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_3_8⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_3_9⟩
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem pair_data_4 : ∀ q ∈ core_ReceiptTau12, [true, false, true, false, true, false, true, false, false, true, true, false] ≠ q → ∃ o ∈ off_ReceiptTau12, WeakDual.Btwn [true, false, true, false, true, false, true, false, false, true, true, false] q o := by
   intro q hq hpq
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_0_4).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (pwit_1_4).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_2_4).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, true, false], by decide, (pwit_3_4).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_0_4)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_1_4)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_2_4)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, true, false], by decide, (WeakDual.Btwn_comm pwit_3_4)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, pwit_4_5⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, true, false], by decide, pwit_4_6⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, true, true, false, false], by decide, pwit_4_7⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, true, false, false], by decide, pwit_4_8⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_4_9⟩
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem pair_data_5 : ∀ q ∈ core_ReceiptTau12, [true, false, true, false, true, false, true, false, true, false, false, false] ≠ q → ∃ o ∈ off_ReceiptTau12, WeakDual.Btwn [true, false, true, false, true, false, true, false, true, false, false, false] q o := by
   intro q hq hpq
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_0_5).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (pwit_1_5).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, true, false, false, false], by decide, (pwit_2_5).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (pwit_3_5).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (pwit_4_5).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_0_5)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_1_5)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, true, false, false, false], by decide, (WeakDual.Btwn_comm pwit_2_5)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_3_5)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_4_5)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, pwit_5_6⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, true, true, false, false], by decide, pwit_5_7⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_5_8⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_5_9⟩
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem pair_data_6 : ∀ q ∈ core_ReceiptTau12, [true, false, true, false, true, true, true, false, false, false, true, true] ≠ q → ∃ o ∈ off_ReceiptTau12, WeakDual.Btwn [true, false, true, false, true, true, true, false, false, false, true, true] q o := by
   intro q hq hpq
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_0_6).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (pwit_1_6).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, true, false, false, false, false, false, false], by decide, (pwit_2_6).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, true, false], by decide, (pwit_3_6).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, true, false], by decide, (pwit_4_6).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (pwit_5_6).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_0_6)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_1_6)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, true, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_2_6)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, true, false], by decide, (WeakDual.Btwn_comm pwit_3_6)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, true, false], by decide, (WeakDual.Btwn_comm pwit_4_6)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_5_6)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, true, true, false, false, false, false, false], by decide, pwit_6_7⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_6_8⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_6_9⟩
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem pair_data_7 : ∀ q ∈ core_ReceiptTau12, [true, false, true, false, true, true, true, false, true, true, false, false] ≠ q → ∃ o ∈ off_ReceiptTau12, WeakDual.Btwn [true, false, true, false, true, true, true, false, true, true, false, false] q o := by
   intro q hq hpq
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_0_7).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (pwit_1_7).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, true, false, false, true, false, false, false], by decide, (pwit_2_7).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (pwit_3_7).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, true, true, false, false], by decide, (pwit_4_7).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, true, true, false, false], by decide, (pwit_5_7).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, true, true, false, false, false, false, false], by decide, (pwit_6_7).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_0_7)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_1_7)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, true, false, false, true, false, false, false], by decide, (WeakDual.Btwn_comm pwit_2_7)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_3_7)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, true, true, false, false], by decide, (WeakDual.Btwn_comm pwit_4_7)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, true, true, false, false], by decide, (WeakDual.Btwn_comm pwit_5_7)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, true, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_6_7)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, true, false, false], by decide, pwit_7_8⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, pwit_7_9⟩
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem pair_data_8 : ∀ q ∈ core_ReceiptTau12, [true, false, true, true, false, false, false, false, false, true, false, false] ≠ q → ∃ o ∈ off_ReceiptTau12, WeakDual.Btwn [true, false, true, true, false, false, false, false, false, true, false, false] q o := by
   intro q hq hpq
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_0_8).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_1_8).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_2_8).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_3_8).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, true, false, false], by decide, (pwit_4_8).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_5_8).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_6_8).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, true, false, false], by decide, (pwit_7_8).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_0_8)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_1_8)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_2_8)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_3_8)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, true, false, false], by decide, (WeakDual.Btwn_comm pwit_4_8)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_5_8)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_6_8)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, true, false, false], by decide, (WeakDual.Btwn_comm pwit_7_8)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, true, false, false, false, true, false, true, false, false], by decide, pwit_8_9⟩
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem pair_data_9 : ∀ q ∈ core_ReceiptTau12, [true, false, true, true, false, false, false, true, false, false, false, false] ≠ q → ∃ o ∈ off_ReceiptTau12, WeakDual.Btwn [true, false, true, true, false, false, false, true, false, false, false, false] q o := by
   intro q hq hpq
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_0_9).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_1_9).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_2_9).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_3_9).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_4_9).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_5_9).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_6_9).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (pwit_7_9).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, true, false, false, false, true, false, true, false, false], by decide, (pwit_8_9).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_0_9)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_1_9)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_2_9)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_3_9)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_4_9)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_5_9)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_6_9)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm pwit_7_9)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, true, false, false, false, true, false, true, false, false], by decide, (WeakDual.Btwn_comm pwit_8_9)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem pair_data : ∀ p ∈ core_ReceiptTau12, ∀ q ∈ core_ReceiptTau12, p ≠ q → ∃ o ∈ off_ReceiptTau12, WeakDual.Btwn p q o := by
   intro p hp q hq hpq
-  rcases hp with rfl | hp
+  simp only [core_ReceiptTau12] at hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact pair_data_0 q hq hpq
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact pair_data_1 q hq hpq
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact pair_data_2 q hq hpq
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact pair_data_3 q hq hpq
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact pair_data_4 q hq hpq
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact pair_data_5 q hq hpq
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact pair_data_6 q hq hpq
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact pair_data_7 q hq hpq
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact pair_data_8 q hq hpq
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact pair_data_9 q hq hpq
-  cases hp
+  simp at hp
 
 theorem cert : WeakDual.WeakDualCert off_ReceiptTau12 core_ReceiptTau12 wt_ReceiptTau12 9 :=
   ⟨core_ReceiptTau12_on, core_ReceiptTau12_nodup, wt_ReceiptTau12_le1, pair_data, by decide⟩
@@ -802,189 +818,194 @@ theorem core_ReceiptTau12s10__nodup : core_ReceiptTau12s10_.Nodup := by decide
 
 theorem core_ReceiptTau12s10__on : ∀ a ∈ core_ReceiptTau12s10_, satOfBits a = true := by
   intro a ha
-  rcases ha with rfl | ha
+  simp only [core_ReceiptTau12s10_] at ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  cases ha
+  simp at ha
 
 theorem off_ReceiptTau12s10__off : WeakDual.AllOff off_ReceiptTau12s10_ := by
   intro o ho
-  rcases ho with rfl | ho
+  simp only [off_ReceiptTau12s10_] at ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  cases ho
+  simp at ho
 
 theorem off_ReceiptTau12s10__sub : ∀ o ∈ off_ReceiptTau12s10_, o ∈ A_ReceiptTau12s10_ := by
   intro o ho
-  rcases ho with rfl | ho
+  simp only [off_ReceiptTau12s10_] at ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  rcases ho with rfl | ho
+  rcases List.mem_cons.mp ho with rfl | ho
   · decide
-  cases ho
+  simp at ho
 
 theorem core_ReceiptTau12s10__sub : ∀ a ∈ core_ReceiptTau12s10_, a ∈ A_ReceiptTau12s10_ := by
   intro a ha
-  rcases ha with rfl | ha
+  simp only [core_ReceiptTau12s10_] at ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  cases ha
+  simp at ha
 
 theorem wt_ReceiptTau12s10__le2 : ∀ a ∈ core_ReceiptTau12s10_, wt_ReceiptTau12s10_ a ≤ 2 := by
   intro a ha
-  rcases ha with rfl | ha
+  simp only [core_ReceiptTau12s10_] at ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  cases ha
+  simp at ha
 
 theorem wt_ReceiptTau12s10__mass : WeakDual.wtMass core_ReceiptTau12s10_ wt_ReceiptTau12s10_ = 21 := by decide
 
@@ -1071,868 +1092,894 @@ theorem s10_twit_1_3_4 : WeakDual.Btwn3 [true, false, true, false, true, false, 
 theorem s10_twit_2_3_4 : WeakDual.Btwn3 [true, false, true, true, false, false, false, false, true, false, false, false] [true, false, true, true, false, false, true, false, false, true, false, false] [true, false, true, true, false, false, false, false, false, true, false, true] [true, false, true, true, false, false, true, false, true, false, false, true] := WeakDual.Btwn3.cons (by decide) (WeakDual.Btwn3.cons (by decide) (WeakDual.Btwn3.cons (by decide) (WeakDual.Btwn3.cons (by decide) (WeakDual.Btwn3.cons (by decide) (WeakDual.Btwn3.cons (by decide) (WeakDual.Btwn3.cons (by decide) (WeakDual.Btwn3.cons (by decide) (WeakDual.Btwn3.cons (by decide) (WeakDual.Btwn3.cons (by decide) (WeakDual.Btwn3.cons (by decide) (WeakDual.Btwn3.cons (by decide) (WeakDual.Btwn3.nil))))))))))))
 
 set_option maxHeartbeats 4000000 in
-theorem s10_pair_data_0 : ∀ q ∈ core_ReceiptTau12s10_, [false, true, false, true, false, false, false, false, false, false, false, false] ≠ q → wt_ReceiptTau12s10_ [false, true, false, true, false, false, false, false, false, false, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [false, true, false, true, false, false, false, false, false, false, false, false] q o := by
+theorem s10_pair_data_0 : ∀ q ∈ core_ReceiptTau12s10_, [false, true, false, true, false, false, false, false, false, false, false, false] ≠ q → wt_ReceiptTau12s10_ [false, true, false, true, false, false, false, false, false, false, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [false, true, false, true, false, false, false, false, false, false, false, false] q o := by
   intro q hq hpq hsum
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12s10_] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_0_1⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_0_2⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_0_3⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_0_4⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_0_5⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_0_6⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[false, false, false, true, false, false, false, false, false, false, false, false], by decide, s10_pwit_0_7⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_0_8⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_0_9⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[false, false, false, true, false, false, false, false, false, false, false, false], by decide, s10_pwit_0_10⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[false, false, false, true, false, false, false, false, false, false, false, false], by decide, s10_pwit_0_11⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[false, false, false, true, false, false, false, false, false, false, false, false], by decide, s10_pwit_0_12⟩
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
-theorem s10_pair_data_1 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, false, false, false, false, false, false, false, false, false, false] ≠ q → wt_ReceiptTau12s10_ [true, false, false, false, false, false, false, false, false, false, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, false, false, false, false, false, false, false, false, false, false] q o := by
+theorem s10_pair_data_1 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, false, false, false, false, false, false, false, false, false, false] ≠ q → wt_ReceiptTau12s10_ [true, false, false, false, false, false, false, false, false, false, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, false, false, false, false, false, false, false, false, false, false] q o := by
   intro q hq hpq hsum
-  rcases hq with rfl | hq
-  · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_0_1).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12s10_] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_0_1)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_1_2⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_1_3⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_1_4⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_1_5⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_1_6⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_1_7⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_1_8⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_1_9⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_1_10⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_1_11⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_1_12⟩
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
-theorem s10_pair_data_2 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, false, false, true, false, false, false, false, false, false] ≠ q → wt_ReceiptTau12s10_ [true, false, true, false, false, true, false, false, false, false, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, false, false, true, false, false, false, false, false, false] q o := by
+theorem s10_pair_data_2 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, false, false, true, false, false, false, false, false, false] ≠ q → wt_ReceiptTau12s10_ [true, false, true, false, false, true, false, false, false, false, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, false, false, true, false, false, false, false, false, false] q o := by
   intro q hq hpq hsum
-  rcases hq with rfl | hq
-  · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_0_2).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_1_2).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12s10_] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_0_2)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_1_2)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_2_3⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_2_4⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, true, false, false, false, false, false, false], by decide, s10_pwit_2_5⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, true, false, false, false, false, false, false], by decide, s10_pwit_2_6⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_2_7⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_2_8⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_2_9⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_2_10⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_2_11⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_2_12⟩
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
-theorem s10_pair_data_3 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, false, true, false, true, false, false, true, false, false] ≠ q → wt_ReceiptTau12s10_ [true, false, true, false, true, false, true, false, false, true, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, false, true, false, true, false, false, true, false, false] q o := by
+theorem s10_pair_data_3 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, false, true, false, true, false, false, true, false, false] ≠ q → wt_ReceiptTau12s10_ [true, false, true, false, true, false, true, false, false, true, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, false, true, false, true, false, false, true, false, false] q o := by
   intro q hq hpq hsum
-  rcases hq with rfl | hq
-  · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_0_3).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_1_3).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_2_3).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12s10_] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_0_3)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_1_3)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_2_3)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, s10_pwit_3_4⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, s10_pwit_3_5⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, true, true, false, false], by decide, s10_pwit_3_6⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_3_7⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, s10_pwit_3_8⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, s10_pwit_3_9⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_3_10⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, true, false, false, true, false, false], by decide, s10_pwit_3_11⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, true, false, false], by decide, s10_pwit_3_12⟩
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
-theorem s10_pair_data_4 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, false, true, false, true, false, true, false, false, false] ≠ q → wt_ReceiptTau12s10_ [true, false, true, false, true, false, true, false, true, false, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, false, true, false, true, false, true, false, false, false] q o := by
+theorem s10_pair_data_4 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, false, true, false, true, false, true, false, false, false] ≠ q → wt_ReceiptTau12s10_ [true, false, true, false, true, false, true, false, true, false, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, false, true, false, true, false, true, false, false, false] q o := by
   intro q hq hpq hsum
-  rcases hq with rfl | hq
-  · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_0_4).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_1_4).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_2_4).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (s10_pwit_3_4).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12s10_] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_0_4)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_1_4)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_2_4)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_3_4)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, s10_pwit_4_5⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, true, true, false, false], by decide, s10_pwit_4_6⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_4_7⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, s10_pwit_4_8⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, s10_pwit_4_9⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, true, false, false, false], by decide, s10_pwit_4_10⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, s10_pwit_4_11⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_4_12⟩
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
-theorem s10_pair_data_5 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, false, true, true, true, false, false, false, true, false] ≠ q → wt_ReceiptTau12s10_ [true, false, true, false, true, true, true, false, false, false, true, false] + wt_ReceiptTau12s10_ q ≥ 3 → → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, false, true, true, true, false, false, false, true, false] q o := by
+theorem s10_pair_data_5 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, false, true, true, true, false, false, false, true, false] ≠ q → wt_ReceiptTau12s10_ [true, false, true, false, true, true, true, false, false, false, true, false] + wt_ReceiptTau12s10_ q ≥ 3 → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, false, true, true, true, false, false, false, true, false] q o := by
   intro q hq hpq hsum
-  rcases hq with rfl | hq
-  · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_0_5).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_1_5).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, true, false, false, false, false, false, false], by decide, (s10_pwit_2_5).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (s10_pwit_3_5).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (s10_pwit_4_5).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12s10_] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_0_5)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_1_5)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, true, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_2_5)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_3_5)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_4_5)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, true, true, false, false, false, false, false], by decide, s10_pwit_5_6⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_5_7⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, s10_pwit_5_8⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, s10_pwit_5_9⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_5_10⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, s10_pwit_5_11⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_5_12⟩
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
-theorem s10_pair_data_6 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, false, true, true, true, false, true, true, false, false] ≠ q → wt_ReceiptTau12s10_ [true, false, true, false, true, true, true, false, true, true, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, false, true, true, true, false, true, true, false, false] q o := by
+theorem s10_pair_data_6 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, false, true, true, true, false, true, true, false, false] ≠ q → wt_ReceiptTau12s10_ [true, false, true, false, true, true, true, false, true, true, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, false, true, true, true, false, true, true, false, false] q o := by
   intro q hq hpq hsum
-  rcases hq with rfl | hq
-  · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_0_6).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_1_6).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, true, false, false, false, false, false, false], by decide, (s10_pwit_2_6).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, true, true, false, false], by decide, (s10_pwit_3_6).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, true, true, false, false], by decide, (s10_pwit_4_6).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, true, true, false, false, false, false, false], by decide, (s10_pwit_5_6).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12s10_] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_0_6)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_1_6)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, true, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_2_6)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, true, true, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_3_6)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, true, true, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_4_6)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, true, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_5_6)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_6_7⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, s10_pwit_6_8⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, s10_pwit_6_9⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, true, false, false, false], by decide, s10_pwit_6_10⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, true, false, true, false, true, true, false, false], by decide, s10_pwit_6_11⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, true, false, false], by decide, s10_pwit_6_12⟩
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
-theorem s10_pair_data_7 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, true, false, false, false, true, false, false, false, false] ≠ q → wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, true, false, false, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, true, false, false, false, true, false, false, false, false] q o := by
+theorem s10_pair_data_7 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, true, false, false, false, true, false, false, false, false] ≠ q → wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, true, false, false, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, true, false, false, false, true, false, false, false, false] q o := by
   intro q hq hpq hsum
-  rcases hq with rfl | hq
-  · exact ⟨[false, false, false, true, false, false, false, false, false, false, false, false], by decide, (s10_pwit_0_7).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_1_7).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_2_7).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_3_7).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_4_7).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_5_7).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_6_7).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12s10_] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[false, false, false, true, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_0_7)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_1_7)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_2_7)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_3_7)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_4_7)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_5_7)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_6_7)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_7_8⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_pwit_7_9⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, true, false, false, false, true, true, false, false, false], by decide, s10_pwit_7_10⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, true, false, false, false, true, false, true, false, false], by decide, s10_pwit_7_11⟩
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact ⟨[true, false, true, true, false, false, false, true, false, true, false, false], by decide, s10_pwit_7_12⟩
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
-theorem s10_pair_data_8 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, false, true, false, false, false, false, false, false, false] ≠ q → wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, false, true, false, false, false, false, false, false, false] q o := by
+theorem s10_pair_data_8 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, false, true, false, false, false, false, false, false, false] ≠ q → wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, false, true, false, false, false, false, false, false, false] q o := by
   intro q hq hpq hsum
-  rcases hq with rfl | hq
-  · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_0_8).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_1_8).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_2_8).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (s10_pwit_3_8).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (s10_pwit_4_8).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (s10_pwit_5_8).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (s10_pwit_6_8).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_7_8).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12s10_] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_0_8)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_1_8)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_2_8)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_3_8)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_4_8)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_5_8)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_6_8)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_7_8)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, false] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, true] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, false] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, true, false, false, false] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, false] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, true, false, false, true, false, false] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, false] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, false, true, false, true] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
-theorem s10_pair_data_9 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, false, true, false, false, false, false, false, false, true] ≠ q → wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, true] + wt_ReceiptTau12s10_ q ≥ 3 → → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, false, true, false, false, false, false, false, false, true] q o := by
+theorem s10_pair_data_9 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, false, true, false, false, false, false, false, false, true] ≠ q → wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, true] + wt_ReceiptTau12s10_ q ≥ 3 → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, false, true, false, false, false, false, false, false, true] q o := by
   intro q hq hpq hsum
-  rcases hq with rfl | hq
-  · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_0_9).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_1_9).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_2_9).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (s10_pwit_3_9).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (s10_pwit_4_9).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (s10_pwit_5_9).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (s10_pwit_6_9).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_7_9).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12s10_] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[false, false, false, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_0_9)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_1_9)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_2_9)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_3_9)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_4_9)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_5_9)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_6_9)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_7_9)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, true] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, false] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, true] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, true, false, false, false] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, true] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, true, false, false, true, false, false] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, true] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, false, true, false, true] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
-theorem s10_pair_data_10 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, true, false, false, false, false, true, false, false, false] ≠ q → wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, true, false, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, true, false, false, false, false, true, false, false, false] q o := by
+theorem s10_pair_data_10 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, true, false, false, false, false, true, false, false, false] ≠ q → wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, true, false, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, true, false, false, false, false, true, false, false, false] q o := by
   intro q hq hpq hsum
-  rcases hq with rfl | hq
-  · exact ⟨[false, false, false, true, false, false, false, false, false, false, false, false], by decide, (s10_pwit_0_10).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_1_10).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_2_10).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_3_10).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, true, false, false, false], by decide, (s10_pwit_4_10).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_5_10).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, true, false, false, false], by decide, (s10_pwit_6_10).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, true, false, false, false, true, true, false, false, false], by decide, (s10_pwit_7_10).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12s10_] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[false, false, false, true, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_0_10)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_1_10)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_2_10)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_3_10)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, true, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_4_10)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_5_10)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, true, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_6_10)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, true, false, false, false, true, true, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_7_10)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, true, false, false, false] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, false] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, true, false, false, false] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, true] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, true, false, false, false] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, true, false, false, true, false, false] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, true, false, false, false] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, false, true, false, true] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
-theorem s10_pair_data_11 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, true, false, false, true, false, false, true, false, false] ≠ q → wt_ReceiptTau12s10_ [true, false, true, true, false, false, true, false, false, true, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, true, false, false, true, false, false, true, false, false] q o := by
+theorem s10_pair_data_11 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, true, false, false, true, false, false, true, false, false] ≠ q → wt_ReceiptTau12s10_ [true, false, true, true, false, false, true, false, false, true, false, false] + wt_ReceiptTau12s10_ q ≥ 3 → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, true, false, false, true, false, false, true, false, false] q o := by
   intro q hq hpq hsum
-  rcases hq with rfl | hq
-  · exact ⟨[false, false, false, true, false, false, false, false, false, false, false, false], by decide, (s10_pwit_0_11).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_1_11).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_2_11).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, true, false, false, true, false, false], by decide, (s10_pwit_3_11).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (s10_pwit_4_11).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (s10_pwit_5_11).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, true, false, true, false, true, true, false, false], by decide, (s10_pwit_6_11).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, true, false, false, false, true, false, true, false, false], by decide, (s10_pwit_7_11).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12s10_] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[false, false, false, true, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_0_11)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_1_11)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_2_11)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, true, false, false, true, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_3_11)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_4_11)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_5_11)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, true, false, true, false, true, true, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_6_11)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, true, false, false, false, true, false, true, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_7_11)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, true, false, false, true, false, false] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, false] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, true, false, false, true, false, false] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, true] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, true, false, false, true, false, false] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, true, false, false, false] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, true, false, false, true, false, false] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, false, true, false, true] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
-theorem s10_pair_data_12 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, true, false, false, false, false, false, true, false, true] ≠ q → wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, false, true, false, true] + wt_ReceiptTau12s10_ q ≥ 3 → → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, true, false, false, false, false, false, true, false, true] q o := by
+theorem s10_pair_data_12 : ∀ q ∈ core_ReceiptTau12s10_, [true, false, true, true, false, false, false, false, false, true, false, true] ≠ q → wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, false, true, false, true] + wt_ReceiptTau12s10_ q ≥ 3 → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn [true, false, true, true, false, false, false, false, false, true, false, true] q o := by
   intro q hq hpq hsum
-  rcases hq with rfl | hq
-  · exact ⟨[false, false, false, true, false, false, false, false, false, false, false, false], by decide, (s10_pwit_0_12).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_1_12).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_2_12).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, true, false, false], by decide, (s10_pwit_3_12).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_4_12).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_pwit_5_12).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, false, false, false, false, false, false, true, false, false], by decide, (s10_pwit_6_12).comm⟩
-  rcases hq with rfl | hq
-  · exact ⟨[true, false, true, true, false, false, false, true, false, true, false, false], by decide, (s10_pwit_7_12).comm⟩
-  rcases hq with rfl | hq
+  simp only [core_ReceiptTau12s10_] at hq
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[false, false, false, true, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_0_12)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_1_12)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_2_12)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, true, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_3_12)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_4_12)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_5_12)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, false, false, false, false, false, false, true, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_6_12)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+  · exact ⟨[true, false, true, true, false, false, false, true, false, true, false, false], by decide, (WeakDual.Btwn_comm s10_pwit_7_12)⟩
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, false, true, false, true] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, false] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, false, true, false, true] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, false, true, false, false, false, false, false, false, true] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, false, true, false, true] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, true, false, false, false] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · have hw1 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, false, false, false, true, false, true] = 1 := by decide
     have hw2 : wt_ReceiptTau12s10_ [true, false, true, true, false, false, true, false, false, true, false, false] = 1 := by decide
     rw [hw1, hw2] at hsum
     omega
-  rcases hq with rfl | hq
+  rcases List.mem_cons.mp hq with rfl | hq
   · exact absurd rfl hpq
-  cases hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
-theorem s10_pair_data : ∀ p ∈ core_ReceiptTau12s10_, ∀ q ∈ core_ReceiptTau12s10_, p ≠ q → wt_ReceiptTau12s10_ p + wt_ReceiptTau12s10_ q ≥ 3 → → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn p q o := by
+theorem s10_pair_data : ∀ p ∈ core_ReceiptTau12s10_, ∀ q ∈ core_ReceiptTau12s10_, p ≠ q → wt_ReceiptTau12s10_ p + wt_ReceiptTau12s10_ q ≥ 3 → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn p q o := by
   intro p hp q hq hpq hsum
-  rcases hp with rfl | hp
+  simp only [core_ReceiptTau12s10_] at hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact s10_pair_data_0 q hq hpq hsum
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact s10_pair_data_1 q hq hpq hsum
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact s10_pair_data_2 q hq hpq hsum
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact s10_pair_data_3 q hq hpq hsum
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact s10_pair_data_4 q hq hpq hsum
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact s10_pair_data_5 q hq hpq hsum
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact s10_pair_data_6 q hq hpq hsum
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact s10_pair_data_7 q hq hpq hsum
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact s10_pair_data_8 q hq hpq hsum
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact s10_pair_data_9 q hq hpq hsum
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact s10_pair_data_10 q hq hpq hsum
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact s10_pair_data_11 q hq hpq hsum
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact s10_pair_data_12 q hq hpq hsum
-  cases hp
+  simp at hp
 
 set_option maxHeartbeats 4000000 in
 theorem s10_tri_data_0 : ∀ q ∈ core1_ReceiptTau12s10_, ∀ r ∈ core1_ReceiptTau12s10_, [true, false, true, false, true, false, false, false, false, false, false, false] ≠ q → [true, false, true, false, true, false, false, false, false, false, false, false] ≠ r → q ≠ r → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn3 [true, false, true, false, true, false, false, false, false, false, false, false] q r o := by
   intro q hq r hr hpq hpr hqr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
+  simp only [core1_ReceiptTau12s10_] at hq
+  simp only [core1_ReceiptTau12s10_] at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_0_1_2⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_0_1_3⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_0_1_4⟩
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_twit_0_1_2).comm23⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_0_1_2)⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_0_2_3⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_0_2_4⟩
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_twit_0_1_3).comm23⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_twit_0_2_3).comm23⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_0_1_3)⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_0_2_3)⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_0_3_4⟩
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_twit_0_1_4).comm23⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_twit_0_2_4).comm23⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_twit_0_3_4).comm23⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_0_1_4)⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_0_2_4)⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_0_3_4)⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        cases hr
-    cases hq
+        simp at hr
+    simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem s10_tri_data_1 : ∀ q ∈ core1_ReceiptTau12s10_, ∀ r ∈ core1_ReceiptTau12s10_, [true, false, true, false, true, false, false, false, false, false, false, true] ≠ q → [true, false, true, false, true, false, false, false, false, false, false, true] ≠ r → q ≠ r → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn3 [true, false, true, false, true, false, false, false, false, false, false, true] q r o := by
   intro q hq r hr hpq hpr hqr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
+  simp only [core1_ReceiptTau12s10_] at hq
+  simp only [core1_ReceiptTau12s10_] at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_twit_0_1_2).comm12⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_twit_0_1_3).comm12⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_twit_0_1_4).comm12⟩
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_0_1_2)⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_0_1_3)⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_0_1_4)⟩
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, ((s10_twit_0_1_2).comm12).comm23⟩
-        rcases hr with rfl | hr
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_1_2))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_1_2_3⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_1_2_4⟩
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, ((s10_twit_0_1_3).comm12).comm23⟩
-        rcases hr with rfl | hr
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_1_3))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_twit_1_2_3).comm23⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_1_2_3)⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_1_3_4⟩
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, ((s10_twit_0_1_4).comm12).comm23⟩
-        rcases hr with rfl | hr
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_1_4))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_twit_1_2_4).comm23⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_twit_1_3_4).comm23⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_1_2_4)⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_1_3_4)⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        cases hr
-    cases hq
+        simp at hr
+    simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem s10_tri_data_2 : ∀ q ∈ core1_ReceiptTau12s10_, ∀ r ∈ core1_ReceiptTau12s10_, [true, false, true, true, false, false, false, false, true, false, false, false] ≠ q → [true, false, true, true, false, false, false, false, true, false, false, false] ≠ r → q ≠ r → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn3 [true, false, true, true, false, false, false, false, true, false, false, false] q r o := by
   intro q hq r hr hpq hpr hqr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
+  simp only [core1_ReceiptTau12s10_] at hq
+  simp only [core1_ReceiptTau12s10_] at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, ((s10_twit_0_1_2).comm23).comm12⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_0_1_2))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_twit_0_2_3).comm12⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_twit_0_2_4).comm12⟩
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (((s10_twit_0_1_2).comm12).comm23).comm12⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_0_2_3)⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_0_2_4)⟩
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_1_2)))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_twit_1_2_3).comm12⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_twit_1_2_4).comm12⟩
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_1_2_3)⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_1_2_4)⟩
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, ((s10_twit_0_2_3).comm12).comm23⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, ((s10_twit_1_2_3).comm12).comm23⟩
-        rcases hr with rfl | hr
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_2_3))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_1_2_3))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, s10_twit_2_3_4⟩
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, ((s10_twit_0_2_4).comm12).comm23⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, ((s10_twit_1_2_4).comm12).comm23⟩
-        rcases hr with rfl | hr
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_2_4))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_1_2_4))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, (s10_twit_2_3_4).comm23⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, (WeakDual.Btwn3_comm23 s10_twit_2_3_4)⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        cases hr
-    cases hq
+        simp at hr
+    simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem s10_tri_data_3 : ∀ q ∈ core1_ReceiptTau12s10_, ∀ r ∈ core1_ReceiptTau12s10_, [true, false, true, true, false, false, true, false, false, true, false, false] ≠ q → [true, false, true, true, false, false, true, false, false, true, false, false] ≠ r → q ≠ r → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn3 [true, false, true, true, false, false, true, false, false, true, false, false] q r o := by
   intro q hq r hr hpq hpr hqr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
+  simp only [core1_ReceiptTau12s10_] at hq
+  simp only [core1_ReceiptTau12s10_] at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, ((s10_twit_0_1_3).comm23).comm12⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, ((s10_twit_0_2_3).comm23).comm12⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_0_1_3))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_0_2_3))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_twit_0_3_4).comm12⟩
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (((s10_twit_0_1_3).comm12).comm23).comm12⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_0_3_4)⟩
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_1_3)))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, ((s10_twit_1_2_3).comm23).comm12⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_1_2_3))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (s10_twit_1_3_4).comm12⟩
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (((s10_twit_0_2_3).comm12).comm23).comm12⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (((s10_twit_1_2_3).comm12).comm23).comm12⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_1_3_4)⟩
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_2_3)))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_1_2_3)))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, (s10_twit_2_3_4).comm12⟩
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, (WeakDual.Btwn3_comm12 s10_twit_2_3_4)⟩
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, ((s10_twit_0_3_4).comm12).comm23⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, ((s10_twit_1_3_4).comm12).comm23⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, ((s10_twit_2_3_4).comm12).comm23⟩
-        rcases hr with rfl | hr
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_3_4))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_1_3_4))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_2_3_4))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        cases hr
-    cases hq
+        simp at hr
+    simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem s10_tri_data_4 : ∀ q ∈ core1_ReceiptTau12s10_, ∀ r ∈ core1_ReceiptTau12s10_, [true, false, true, true, false, false, false, false, false, true, false, true] ≠ q → [true, false, true, true, false, false, false, false, false, true, false, true] ≠ r → q ≠ r → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn3 [true, false, true, true, false, false, false, false, false, true, false, true] q r o := by
   intro q hq r hr hpq hpr hqr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
+  simp only [core1_ReceiptTau12s10_] at hq
+  simp only [core1_ReceiptTau12s10_] at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, ((s10_twit_0_1_4).comm23).comm12⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, ((s10_twit_0_2_4).comm23).comm12⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, ((s10_twit_0_3_4).comm23).comm12⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_0_1_4))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_0_2_4))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_0_3_4))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (((s10_twit_0_1_4).comm12).comm23).comm12⟩
-        rcases hr with rfl | hr
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_1_4)))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, ((s10_twit_1_2_4).comm23).comm12⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, ((s10_twit_1_3_4).comm23).comm12⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_1_2_4))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_1_3_4))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (((s10_twit_0_2_4).comm12).comm23).comm12⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (((s10_twit_1_2_4).comm12).comm23).comm12⟩
-        rcases hr with rfl | hr
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_2_4)))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_1_2_4)))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, ((s10_twit_2_3_4).comm23).comm12⟩
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_2_3_4))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (((s10_twit_0_3_4).comm12).comm23).comm12⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (((s10_twit_1_3_4).comm12).comm23).comm12⟩
-        rcases hr with rfl | hr
-        · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, (((s10_twit_2_3_4).comm12).comm23).comm12⟩
-        rcases hr with rfl | hr
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_3_4)))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_1_3_4)))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_2_3_4)))⟩
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hqr
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpr
-        cases hr
-    rcases hq with rfl | hq
-      · rcases hr with rfl | hr
+        simp at hr
+    rcases List.mem_cons.mp hq with rfl | hq
+      · rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        rcases hr with rfl | hr
+        rcases List.mem_cons.mp hr with rfl | hr
         · exact absurd rfl hpq
-        cases hr
-    cases hq
+        simp at hr
+    simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem s10_tri_data_full : ∀ p ∈ core1_ReceiptTau12s10_, ∀ q ∈ core1_ReceiptTau12s10_, ∀ r ∈ core1_ReceiptTau12s10_, p ≠ q → p ≠ r → q ≠ r → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn3 p q r o := by
   intro p hp q hq r hr hpq hpr hqr
-  rcases hp with rfl | hp
+  simp only [core1_ReceiptTau12s10_] at hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact s10_tri_data_0 q hq r hr hpq hpr hqr
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact s10_tri_data_1 q hq r hr hpq hpr hqr
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact s10_tri_data_2 q hq r hr hpq hpr hqr
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact s10_tri_data_3 q hq r hr hpq hpr hqr
-  rcases hp with rfl | hp
+  rcases List.mem_cons.mp hp with rfl | hp
   · exact s10_tri_data_4 q hq r hr hpq hpr hqr
-  cases hp
+  simp at hp
 
 theorem s10_wt1_mem : ∀ a ∈ core_ReceiptTau12s10_, wt_ReceiptTau12s10_ a = 1 → a ∈ core1_ReceiptTau12s10_ := by
   intro a ha h1
-  rcases ha with rfl | ha
+  simp only [core_ReceiptTau12s10_] at ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · exact absurd h1 (by decide)
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · exact absurd h1 (by decide)
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · exact absurd h1 (by decide)
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · exact absurd h1 (by decide)
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · exact absurd h1 (by decide)
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · exact absurd h1 (by decide)
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · exact absurd h1 (by decide)
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · exact absurd h1 (by decide)
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  rcases ha with rfl | ha
+  rcases List.mem_cons.mp ha with rfl | ha
   · decide
-  cases ha
+  simp at ha
 
 theorem s10_tri_data : ∀ p ∈ core_ReceiptTau12s10_, ∀ q ∈ core_ReceiptTau12s10_, ∀ r ∈ core_ReceiptTau12s10_, p ≠ q → p ≠ r → q ≠ r →
     wt_ReceiptTau12s10_ p + wt_ReceiptTau12s10_ q ≤ 2 → wt_ReceiptTau12s10_ p + wt_ReceiptTau12s10_ r ≤ 2 → wt_ReceiptTau12s10_ q + wt_ReceiptTau12s10_ r ≤ 2 → wt_ReceiptTau12s10_ p + wt_ReceiptTau12s10_ q + wt_ReceiptTau12s10_ r ≥ 3 →

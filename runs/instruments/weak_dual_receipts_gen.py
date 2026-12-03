@@ -57,7 +57,7 @@ def permute_btwn(base_expr, src, dst):
     """src/dst 2-tuples of indices; a single comm suffices."""
     if list(src) == list(dst):
         return base_expr
-    return f"({base_expr}).comm"
+    return f"(WeakDual.Btwn_comm {base_expr})"
 
 
 def permute_btwn3(base_expr, src, dst):
@@ -72,7 +72,8 @@ def permute_btwn3(base_expr, src, dst):
             break
         for i in (0, 1):
             if cur != tgt and rank[cur[i]] > rank[cur[i + 1]]:
-                expr = f"({expr}).comm12" if i == 0 else f"({expr}).comm23"
+                expr = (f"(WeakDual.Btwn3_comm12 {expr})" if i == 0
+                       else f"(WeakDual.Btwn3_comm23 {expr})")
                 cur[i], cur[i + 1] = cur[i + 1], cur[i]
     assert cur == tgt, f"permutation failed {src} -> {dst}"
     return expr
@@ -83,9 +84,9 @@ def emit_mem_split(lines, hname, items, leaf_emitter, ind):
     per item (with a substituted to the item literal) plus a vacuous tail."""
     pad = "  " * ind
     for k, it in enumerate(items):
-        lines.append(f"{pad}rcases {hname} with rfl | {hname}")
+        lines.append(f"{pad}rcases List.mem_cons.mp {hname} with rfl | {hname}")
         leaf_emitter(lines, k, it, ind)
-    lines.append(f"{pad}cases {hname}")
+    lines.append(f"{pad}simp at {hname}")
 
 
 class Section:
@@ -183,7 +184,7 @@ class Section:
 
     def emit_pair_data(self):
         nA = len(self.coreA)
-        whyp = (f" → {self.wtname} {{}} + {self.wtname} q ≥ 3 →" if self.scaled else "")
+        whyp = (f" → {self.wtname} {{}} + {self.wtname} q ≥ 3" if self.scaled else "")
         for i in range(nA):
             pt = self.coreA[i]
             self.lines.append("set_option maxHeartbeats 4000000 in")
@@ -247,17 +248,17 @@ class Section:
             self.lines.append(f"  simp only [{self.core1N}] at hr")
             pad = "    "
             for jq in range(nL):
-                self.lines.append(f"{pad}rcases hq with rfl | hq")
+                self.lines.append(f"{pad}rcases List.mem_cons.mp hq with rfl | hq")
                 first = True
                 for k in range(nL):
                     if first:
-                        self.lines.append(f"{pad}  · rcases hr with rfl | hr")
+                        self.lines.append(f"{pad}  · rcases List.mem_cons.mp hr with rfl | hr")
                         first = False
                     else:
-                        self.lines.append(f"{pad}    rcases hr with rfl | hr")
+                        self.lines.append(f"{pad}    rcases List.mem_cons.mp hr with rfl | hr")
                     self.tri_leaf(self.lines, jq, k, 4, i)
-                self.lines.append(f"{pad}    cases hr")
-            self.lines.append(f"{pad}cases hq")
+                self.lines.append(f"{pad}    simp at hr")
+            self.lines.append(f"{pad}simp at hq")
             self.lines.append("")
         # the assembly over the light support
         self.lines.append("set_option maxHeartbeats 4000000 in")
@@ -468,23 +469,28 @@ def write_file(name, sections, out_path):
 
         w(f"theorem {S.coreN}_on : ∀ a ∈ {S.coreN}, satOfBits a = true := by")
         w("  intro a ha")
+        w(f"  simp only [{S.coreN}] at ha")
         emit_mem_split(L, "ha", S.coreA, trivial_leaf("decide"), 1)
         w("")
         w(f"theorem {S.offN}_off : WeakDual.AllOff {S.offN} := by")
         w("  intro o ho")
+        w(f"  simp only [{S.offN}] at ho")
         emit_mem_split(L, "ho", S.off, trivial_leaf("decide"), 1)
         w("")
         w(f"theorem {S.offN}_sub : ∀ o ∈ {S.offN}, o ∈ {S.AN} := by")
         w("  intro o ho")
+        w(f"  simp only [{S.offN}] at ho")
         emit_mem_split(L, "ho", S.off, trivial_leaf("decide"), 1)
         w("")
         w(f"theorem {S.coreN}_sub : ∀ a ∈ {S.coreN}, a ∈ {S.AN} := by")
         w("  intro a ha")
+        w(f"  simp only [{S.coreN}] at ha")
         emit_mem_split(L, "ha", S.coreA, trivial_leaf("decide"), 1)
         w("")
         w(f"theorem {S.wtname}_le{2 if S.scaled else 1} : ∀ a ∈ {S.coreN},"
           f" {S.wtname} a ≤ {2 if S.scaled else 1} := by")
         w("  intro a ha")
+        w(f"  simp only [{S.coreN}] at ha")
         emit_mem_split(L, "ha", S.coreA, trivial_leaf("decide"), 1)
         w("")
         w(f"theorem {S.wtname}_mass : WeakDual.wtMass {S.coreN} {S.wtname} ="

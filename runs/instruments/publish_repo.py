@@ -19,7 +19,9 @@ site_files = ['index.html', 'problem_space_graph.html', 'p_np_venn.html', 'proto
               'record.html', 'census.html', 'receipts.html', 'truth_table.html', 'reversers.html', 'why.html',
               # RUN 428: the corrected-chain consolidation + the session's paper-form pages
               'corrected_chain.html', 'trackinvc_step.html',
-              'bridge_circuit_substrate.html', 'bridge_br3_ac0_rung.html']
+              'bridge_circuit_substrate.html', 'bridge_br3_ac0_rung.html',
+              # RUN 456: the docs refresh - the B6 pricing paper-form paged
+              'bridge_br3cd_pricing.html']
 for f in site_files:
     src = ROOT / f
     if src.exists():
@@ -39,7 +41,7 @@ print('docs synced')
 
 # ---------- touch the README stamp ----------
 # The note below is the glanceable status-line's tail: keep it current per run.
-STAMP_NOTE = "the corrected invariant chain consolidated (TrackInv refuted kernel-side: the all-any term kills the all-SAT clause; TrackInvC proven at rungs 0 and 1; the step's structure banked with the exact condition-F biconditional; the conditional closure SelC + the Route B scaffold with the free radius datum 2k < n); THREE kernel-refutations banked this session (TrackInv's all-SAT clause, B2's collision-only CS + the full-CS repair, ResistsC A3set 2); the bridge's rungs: BR1 banked, BR2's S0->S1 transport banked, BR3-a's AC0 schema + the exact M1-kill banked, BR3-b in flight; the n=16 sweep running with the falsifier watch + the D-checker armed"
+STAMP_NOTE = "the docs refresh banked (the hub and the site current at run 456: the BR3-c/d pricing paper-form paged, the new Lean cards - BridgeUnrestricted BR3-c-alpha, WeakDual's generic counting lemma, ReceiptTau14 the first pipeline instance - and the instrument/data banks carried); the session's landings: BR3-b (the rich encoding, the five consumptions), the D-checker's depth-conditional verdicts, the four kernel-refutations (the full-CS certificate's nonexistence, the full-CS theorem itself, the weight form's insufficiency, the antiMult closure), the n=16 analyzer, BR3-c-alpha (the width-unrestricted side), the weak-duality core + the scaled extension, the non-vacuity fork (10 of 11 rungs satisfiable), and ReceiptTau14 - the tau(14) >= 33 edge a Lean receipt with the S2 side at five corners; the sweep + N12N10 + K5 in flight"
 readme = REPO / 'README.md'
 s = readme.read_text(encoding='utf-8')
 import datetime

@@ -6,7 +6,7 @@
 > Open items are priced, not held. This file is the glanceable status board; the full derivation
 > history lives in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 
-Last updated: 03 Dec 2026 (the corrected invariant chain consolidated (TrackInv refuted kernel-side: the all-any term kills the all-SAT clause; TrackInvC proven at rungs 0 and 1; the step's structure banked with the exact condition-F biconditional; the conditional closure SelC + the Route B scaffold with the free radius datum 2k < n); THREE kernel-refutations banked this session (TrackInv's all-SAT clause, B2's collision-only CS + the full-CS repair, ResistsC A3set 2); the bridge's rungs: BR1 banked, BR2's S0->S1 transport banked, BR3-a's AC0 schema + the exact M1-kill banked, BR3-b in flight; the n=16 sweep running with the falsifier watch + the D-checker armed)
+Last updated: 03 Dec 2026 (the docs refresh banked (the hub and the site current at run 456: the BR3-c/d pricing paper-form paged, the new Lean cards - BridgeUnrestricted BR3-c-alpha, WeakDual's generic counting lemma, ReceiptTau14 the first pipeline instance - and the instrument/data banks carried); the session's landings: BR3-b (the rich encoding, the five consumptions), the D-checker's depth-conditional verdicts, the four kernel-refutations (the full-CS certificate's nonexistence, the full-CS theorem itself, the weight form's insufficiency, the antiMult closure), the n=16 analyzer, BR3-c-alpha (the width-unrestricted side), the weak-duality core + the scaled extension, the non-vacuity fork (10 of 11 rungs satisfiable), and ReceiptTau14 - the tau(14) >= 33 edge a Lean receipt with the S2 side at five corners; the sweep + N12N10 + K5 in flight)
 
 | Question | Status | Created | Last modified | Proof |
 |---|---|---|---|---|
@@ -48,7 +48,7 @@ encodings, with s-term DNFs as the proxy circuit class. The point of the toy is 
 P vs NP. The point is to have a place where every step is either machine-checked or explicitly
 priced, so that nothing quietly becomes a claim.
 
-The master derivation record (190 numbered runs, each stamped with what was found, what was
+The master derivation record (456 numbered runs, each stamped with what was found, what was
 wrong, and what would reverse it) is in `record/`. The interactive maps are in `docs/`.
 
 ## What has been proven (the novel parts)
@@ -180,7 +180,7 @@ PrintAxioms prints each receipt's axiom list; the honest profile is `[propext, Q
 - [Literature graph](docs/problem_space_graph.html): the L0-L5 map of the literature and the import ledger.
 - [P vs NP Venn](docs/p_np_venn.html): the grounded Euler-Venn map of the problem space.
 - [Proto instrument](docs/proto_instrument.html): the failing-residual instrument.
-- [The record](docs/record.html): all 190 runs, stamped.
+- [The record](docs/record.html): all 456 runs, stamped.
 - [The census](docs/census.html): theorem classes and ranks.
 - [The truth table](docs/truth_table.html): the per-k trichotomy data.
 - [The receipts](docs/receipts.html): the Lean artifact guide.

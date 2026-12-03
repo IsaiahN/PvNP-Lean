@@ -16513,3 +16513,39 @@ EVERYTHING ELSE GATED WITH THE GATES ARMED: the selection attack on
 the sweep's rows; the n=16 pipeline instances on the rows;
 BR3-d on S2SWEEP's rows; step 5 on step 4.
 - No P vs NP claim. Circle unchanged.
+
+RUN 456 - THE DOCS REFRESH LANDED (subagent DOCS2): the public artifact
+brought current, additive only, 26 runs stale since 0d710cb/run 428 (runs
+429-455). WHAT LANDED: (1) the new doc page - the B6 paper-form
+bridge_br3cd_pricing_paper_form.md converted to bridge_br3cd_pricing.html by
+the existing converter (the one new paper-form not yet paged; the
+corrected-chain forms verified already paged at 428); (2) the new hub cards -
+BridgeUnrestricted (BR3-c-alpha: the junk-zero normalization normRow + the
+unrestricted transport + the Ac0Circ3 dichotomy closing R3/R4), WeakDual (the
+generic counting lemma, proven once, reused at every rung), ReceiptTau14 (THE
+NOTABLE CARD: the first pipeline instance - the tau(14) >= 33 edge as a Lean
+receipt from the 33-point ON core + the 528 pair-witness triples, mass 33 by
+decide, no solver-trusted numbers, riding BR3-b's transport to the S2 side at
+all five exact corners s*2^w = 32), the instrument/data-bank card
+(weak_dual_pairs_n10/12/14 + d_checker_results + d16_analyzer_results +
+antimult_check + tau_lit_census_rerun + pairing_graph_n12s10, with the
+instruments in runs/instruments), and the counts 428 -> 456; ReceiptA3's card
+verified current, no change needed; (3) the README stamp note refreshed (the
+session's landings, claim-free) + the two stale 190-run counts corrected;
+(4) the convention hardened so it survives: build_repo.py now copies
+lean/scripts/*.py (gen_tau14.py, ReceiptTau14's provenance generator, was
+silently dropped by the *.lean-only list) and the six instrument masters
+restored to the workspace root (d_checker, d16_analyzer, antimult_check,
+weak_dual_pairs, pairing_graph, weak_dual_receipts_gen lived repo-only -
+the dynamic sync glob would have gone blind on them); (5) verified: the page
+structure checks pass, the hub's local hrefs all resolve, zero em/en dashes
+anywhere in the new pages and banks, the repo copies synced by the dynamic
+globs, then publish_repo.py --push.
+- No P vs NP claim. Circle unchanged.
+
+RUN 456 - THE MONITORING BEAT: the sweep holding (the children
+1.9-2.0 GB each, total ~6.1 GB; CPUmin 236 each - the grind
+extremely deep; no JSONL rows yet). S2SWEEP in its read phase
+(s2_sweep.py not yet written); DOCS2 in flight; K5 + N12N10 in
+flight. The falsifier watch + D16 armed.
+- No P vs NP claim. Circle unchanged.

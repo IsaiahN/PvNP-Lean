@@ -130,3 +130,6 @@ if __name__ == '__main__':
     page('record/data/trackinvc_step_paper_form.md', 'The TrackInvC Step Argument - PvNP Lean', 'trackinvc_step.html', 'trackinvc_step')
     page('record/data/bridge_circuit_substrate_paper_form.md', 'The Circuit Substrate Bridge - PvNP Lean', 'bridge_circuit_substrate.html', 'bridge_circuit_substrate')
     page('record/data/bridge_br3_ac0_rung_paper_form.md', 'The BR3 AC0 Rung Pricing - PvNP Lean', 'bridge_br3_ac0_rung.html', 'bridge_br3_ac0_rung')
+    # RUN 456: the refresh pass. The B6 paper-form (BR3-c/BR3-d, the pricing after
+    # BR3-b's landing) was the one new paper-form not yet paged.
+    page('record/data/bridge_br3cd_pricing_paper_form.md', 'The BR3-c/d Pricing - PvNP Lean', 'bridge_br3cd_pricing.html', 'bridge_br3cd_pricing')

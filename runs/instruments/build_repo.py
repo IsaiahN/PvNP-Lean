@@ -37,6 +37,11 @@ if scripts.exists():
     for f in sorted(scripts.glob('*.lean')):
         cp(str(f.relative_to(SRC)), 'lean/scripts/' + f.name)
         count += 1
+    # RUN 456: the .py generators too (gen_tau14.py is ReceiptTau14.lean's provenance;
+    # the list was *.lean-only and silently dropped them)
+    for f in sorted(scripts.glob('*.py')):
+        cp(str(f.relative_to(SRC)), 'lean/scripts/' + f.name)
+        count += 1
 for f in ['lakefile.toml', 'lean-toolchain', 'README.md', 'lake-manifest.json']:
     if (lean_root / f).exists():
         cp('LeanReceipts/' + f, 'lean/' + f)
