@@ -15390,3 +15390,10 @@ EXPLICIT: the kernel-checks have REFUTED TWO banked statements this
 session (TrackInv's all-SAT clause; B2's collision-only CS) - the
 objective arbiter is doing its job at the statements' weakest joints.
 - No P vs NP claim. Circle unchanged.
+
+RUN 412 - THE MONITORING BEAT: the 3-worker relaunch holds the envelope -
+the parent 400 MB + 3 children ~1358 MB each (~4.5 GB total, well
+inside the budget; CPUmin 18.8 each, the grind healthy). Zero zombies.
+Subagent K (B2's full-CS restatement) in flight. No verdict rows yet
+(the rungs are deep in the LP cycles).
+- No P vs NP claim. Circle unchanged.
