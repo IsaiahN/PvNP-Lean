@@ -14525,3 +14525,16 @@ collisions heavy); the census's machinery scales. THE NEXT: the sizes
 4-5's strata are the mu-consistency's testing ground (the R2's
 poly-checkability + the R4's increment rule's data).
 - No P vs NP claim. Circle unchanged.
+
+RUN 366 - THE TAU_LIT(n) CENSUS LAUNCHED (the R1 ceiling's scaling datum):
+the class-level generalization of the run-364b finding: the target's
+literal-formula complexity tau_lit(n) per toy window (n = 3, 4, 5) - the
+first size-stratum containing SAT_n exactly (the early-exit on the hit).
+THE R^circ_S'S HONEST FORM: the mu defeats the size-s formulas for
+s < tau_lit(n) (the vacuous regime) and the non-vacuous tests begin at
+s = tau_lit(n) - the R1 ceiling IS the target's own restricted-complexity.
+THE SCALING DATA: the tau_lit(n) ladder is the toy's own complexity
+ladder - the R1 ceiling's law-candidate (the scaling vs n). LAUNCHED
+(sh_23acaf8cf001v4Q2XKfdy62voN). THE LANES: the probe's workers continue
+(no n=16 landings yet - ~22h into the sweep, the rungs extreme).
+- No P vs NP claim. Circle unchanged.
