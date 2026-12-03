@@ -14933,3 +14933,22 @@ pythons; the box's state: the two subagents' authoring sessions in
 flight via the subagent infrastructure). THE QUEUE: A (B3's two) and B
 (B1b's lia-cluster) in flight; C spawns after B; D after A/B/C.
 - No P vs NP claim. Circle unchanged.
+
+RUN 390 - SUBAGENT A LANDED: B3'S TWO CLOSURES PROVEN (the first parallel batch's landing, kernel-checked):
+Block3.lean compiles CLEAN (exit 0, zero errors/warnings) with BOTH
+theorems PROVEN — ZERO sorries, zero axioms. THE CLOSURES (3 compile
+passes total — under the 3-pass budget): (1) counting_selection: the
+banked by_contra skeleton + the push Not modernization (the push_neg's
+deprecation replaced) + the filter_eq_self's application; (2)
+counting_selection_find: Mathlib's direct Nat-indexed bridge
+(List.exists_mem_iff_getElem with the (p := ...) named argument — the
+Fin/List.mem_iff_get route SHORT-CIRCUITED — the higher-order predicate
+pinned explicitly). THE MAIN'S COMPILE-CHECK: VERIFIED (the B3-VERIFY:
+0 — the independent re-check ✓). THE PARALLEL LEDGER: Subagent A
+COMPLETE (2 closures); Subagent B in flight (the lia-cluster's 5);
+Subagent C queued (after B); Subagent D queued (after A/B/C). THE
+VICTORY-LAP'S SCOPE-NOTE: the B3 session's discovered fix-patterns
+(the membership-forms, the Bool conversions, the Fin bridges) were
+ALL subsumed by Mathlib's direct lemmas — the banked structure's
+value was the scaffold, the closures' actual cost: 3 passes.
+- No P vs NP claim. Circle unchanged.

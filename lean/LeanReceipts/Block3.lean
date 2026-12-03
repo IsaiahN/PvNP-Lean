@@ -11,12 +11,12 @@ enumeration FINDS one. The toy's instantiation (the pool + the validity
 predicate) is the consumption site; the O1′ exchange-set's existence is
 CONSUMED as the count-bound's input (the honest decomposition, run 356).
 
-**THE CLOSURE STATUS (run 373):** the existence-half's proof authored
-(the by_contra + the induction's structure — the binder/conversion
-bookkeeping remains: the membership-term forms, the Bool's ≠true→=false
-conversions); the find-half's proof authored (the destructure's form —
-the Fin-indexed get's bridge). Both carry NAMED sorries (the
-Mathlib-tactic session's iterations close them). **No P vs NP claim.**
+**THE CLOSURE STATUS (run 374):** BOTH theorems PROVEN — zero sorries.
+The existence-half: by_contra + push Not + List.filter_eq_self (the
+membership destructure + the Bool's ≠true→=false via simp). The
+find-half: counting_selection + List.exists_mem_iff_getElem (the
+Nat-indexed getElem bridge, the predicate pinned via (p := ...)).
+**No P vs NP claim.**
 -/
 
 set_option maxHeartbeats 100000000
@@ -28,18 +28,25 @@ invalid candidates than total ⟹ a valid candidate exists. -/
 theorem counting_selection {α : Type} (l : List α) (V : α → Bool)
     (hbound : (l.filter (fun x => !V x)).length < l.length) :
     ∃ x ∈ l, V x = true := by
-  -- THE NAMED REMAINDER (run 373): the proof's authoring session's
-  -- remainder — the by_contra + the induction's structure is banked in
-  -- the session's history (the membership-term forms + the Bool
-  -- conversions are the remaining bookkeeping).
-  sorry
+  by_contra hcon
+  push Not at hcon
+  -- hcon : ∀ x ∈ l, V x ≠ true
+  have hfilter : l.filter (fun x => !V x) = l := by
+    refine List.filter_eq_self.mpr ?_
+    intro a ha
+    have h1 : V a ≠ true := hcon a ha
+    simp at h1
+    simp [h1]
+  rw [hfilter] at hbound
+  exact absurd hbound (Nat.lt_irrefl l.length)
 
 /-- THE COUNTING-SELECTION'S FIND HALF: the fixed enumeration's index. -/
 theorem counting_selection_find {α : Type} (l : List α) (V : α → Bool)
     (hbound : (l.filter (fun x => !V x)).length < l.length) :
     ∃ (i : Nat) (h : i < l.length), V (l[i]'h) = true := by
   obtain ⟨x, hx_mem, hx_V⟩ := counting_selection l V hbound
-  obtain ⟨i, hi, hget⟩ := List.exists_mem_iff_getElem.mp ⟨x, hx_mem, hx_V⟩
+  obtain ⟨i, hi, hget⟩ :=
+    (List.exists_mem_iff_getElem (p := fun x => V x = true)).mp ⟨x, hx_mem, hx_V⟩
   exact ⟨i, hi, hget⟩
 
 end Sel
