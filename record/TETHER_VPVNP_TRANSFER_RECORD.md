@@ -14140,3 +14140,20 @@ lemmas + two named mechanical remainders - the hard part (the mechanism's
 identification) is DONE; the remainders are tactic-level. THE LANES: the
 probe's workers continue (no n=16 landings yet).
 - No P vs NP claim. Circle unchanged.
+
+RUN 345 - TWO NAMED SORRIES CLOSED (foldl_mass_gen + dualMass_append PROVEN):
+THE FIX (the last session's counterexample read correctly): the
+accumulator-general lemma needs BOTH accumulator instances' ih rewrites -
+ih (a + hd.snd) for the LHS and ih hd.snd for the RHS (after the
+Nat.zero_add normalization) - then omega closes. foldl_mass_gen PROVEN
+(kernel-checked). dualMass_append PROVEN (the append-identity via
+foldl_mass_gen's rewrite, kernel-checked). THE REMAINING B1b LEDGER:
+adjust_mass (O2')'s Sigma-bookkeeping - REDUCED by the proven
+append-identity to the map-part's bookkeeping (the per-element delta lemma
+banked; the membership induction the last mechanical piece); O1' (the
+exchange-set existence) - the counting-selection target. THE TALLY: B1b's
+proven pieces: O3' (the monotonicity), the per-element delta, the
+append-identity, the accumulator spine. THE LANES: the probe's workers
+continue (no n=16 landings yet - the rungs are the program's heaviest
+computations).
+- No P vs NP claim. Circle unchanged.

@@ -103,19 +103,24 @@ theorem adjustOne_delta (demote : List (List Bool))
     | some dp => simp; omega
 
 /-- The accumulator-general foldl lemma (the netting identity's induction
-spine). **NAMED REMAINDER** (run 344): the cons-case's tactic chain needs one
-more focused pass — the ih (a + hd.snd) rewrite fires, the remaining goal is
-the hd.snd/foldl arithmetic; the next session's opener. -/
+spine) — **PROVEN** (run 345). -/
 theorem foldl_mass_gen (l : List (List Bool × Nat)) (a : Nat) :
     List.foldl (fun acc pr => acc + pr.snd) a l =
       a + List.foldl (fun acc pr => acc + pr.snd) 0 l := by
-  sorry
+  induction l generalizing a with
+  | nil => simp
+  | cons hd tl ih =>
+    simp only [List.foldl_cons, Nat.zero_add]
+    rw [ih (a + hd.snd)]
+    rw [ih hd.snd]
+    omega
 
 /-- The dual mass over an append (O2''s first structural piece — the
-append-identity). Blocked-by foldl_mass_gen's chain. -/
+append-identity) — **PROVEN** (run 345, via foldl_mass_gen). -/
 theorem dualMass_append (l1 l2 : List (List Bool × Nat)) :
     dualMass (l1 ++ l2) = dualMass l1 + dualMass l2 := by
-  sorry
+  unfold dualMass
+  rw [List.foldl_append, foldl_mass_gen l2 (List.foldl (fun acc pr => acc + pr.snd) 0 l1)]
 
 /-- O2' — THE NETTING IDENTITY (the assembly). -/
 theorem adjust_mass (wps : List (List Bool × Nat))
