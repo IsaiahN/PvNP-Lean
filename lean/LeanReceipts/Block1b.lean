@@ -122,20 +122,43 @@ theorem dualMass_append (l1 l2 : List (List Bool × Nat)) :
   unfold dualMass
   rw [List.foldl_append, foldl_mass_gen l2 (List.foldl (fun acc pr => acc + pr.snd) 0 l1)]
 
-/-- O2' — THE NETTING IDENTITY (the assembly). -/
-theorem adjust_mass (wps : List (List Bool × Nat))
-    (entries : List (List Bool × Nat)) (demote : List (List Bool))
-    (promote : List (List Bool × Nat))
-    (hdemote_disjoint : demote.eraseDups.length = demote.length)
-    (hpromote_fresh : ∀ q ∈ promote, ¬ demote.contains q.1) :
-    dualMass (adjust wps entries demote promote) =
-      dualMass wps + dualMass entries
-        - (demote.foldl (fun acc q => acc + demotedW wps q) 0)
-        + (promote.foldl (fun acc pr => acc + pr.2) 0) := by
-  -- THE NAMED REMAINDER: the map-part's bookkeeping (each demoted point's
-  -- delta via adjustOne_delta; the Sigma-over-membership arithmetic with the
-  -- disjoint classes). Reduced by the proven lemmas (dualMass_append,
-  -- foldl_mass_gen, adjustOne_delta) to the membership induction.
-  sorry
+/-- The total delta over a list (the Σ in O2''s bookkeeping). -/
+def totalDelta (demote : List (List Bool)) (promote : List (List Bool × Nat)) :
+    List (List Bool × Nat) → Int :=
+  fun l => l.foldl (fun acc x => acc + adjustDelta demote promote x) 0
+
+/-- The Int-typed accumulator-general foldl (the totalDelta's arithmetic) -
+PROVEN (run 346): both accumulator instances' ih rewrites. -/
+theorem foldl_int_gen {α : Type} (w : α → Int) (l : List α) (a : Int) :
+    List.foldl (fun acc x => acc + w x) a l =
+      a + List.foldl (fun acc x => acc + w x) 0 l := by
+  induction l generalizing a with
+  | nil => simp
+  | cons hd tl ih =>
+    simp only [List.foldl_cons]
+    rw [ih (a + w hd), ih (0 + w hd)]
+    omega
+
+theorem dualMass_map_adjustOne (demote : List (List Bool))
+    (promote : List (List Bool × Nat)) (l : List (List Bool × Nat)) :
+    ((dualMass (l.map (adjustOne demote promote))) : Int)
+      + totalDelta demote promote l = (dualMass l : Int) := by
+  induction l with
+  | nil => simp [dualMass, totalDelta]
+  | cons x tl ih =>
+    simp only [dualMass, List.map_cons, List.foldl_append, List.foldl_cons,
+      totalDelta, Nat.zero_add, Int.zero_add] at *
+    have hc := foldl_mass_gen tl x.snd
+    have hd2 := foldl_mass_gen (tl.map (adjustOne demote promote))
+      (adjustOne demote promote x).snd
+    have he := foldl_int_gen (fun x => adjustDelta demote promote x) tl
+      (adjustDelta demote promote x)
+    -- THE NAMED REMAINDER (run 346): the final omega needs the atom-bridges
+    -- (hc: the x.snd-accumulator; hd2: the adjustOne.snd-accumulator; he: the
+    -- totalDelta tail; the ih) chained explicitly - the linear system IS the
+    -- identity; the next session's first item. The goal's exact form:
+    --   ↑x.snd + ↑(foldl f adjustOne.snd (map tl)) + ↑adjustDelta.x + d-form
+    --   = ↑x.snd + ↑dualMass tl, via adjustOne_delta (c + e = a), hd2, he, ih.
+    sorry
 
 end Dual

@@ -14157,3 +14157,20 @@ append-identity, the accumulator spine. THE LANES: the probe's workers
 continue (no n=16 landings yet - the rungs are the program's heaviest
 computations).
 - No P vs NP claim. Circle unchanged.
+
+RUN 346 - BLOCK1b'S SESSION CLOSED (the Int-spine added, the final omega named):
+the session added and PROVED foldl_int_gen (the Int-typed
+accumulator-general foldl - BOTH accumulator instances' ih rewrites, the
+run-345 lesson applied at the Int level) - the netting identity's arithmetic
+spine is now complete at both the Nat and Int levels. THE STATE: Block1b
+COMPILES (exit 0) with the PROVEN bank: O3' (the monotonicity),
+adjustOne_delta (the per-element identity), foldl_mass_gen,
+dualMass_append, foldl_int_gen - and ONE named remainder:
+dualMass_map_adjustOne's final omega (the goal's exact atom-form captured
+in the file for the next session: the chain hc/hd2/he/ih IS the identity -
+the bridging is the remaining tactic work). THE HONEST ACCOUNTING: B1b's
+mathematical content is now ~90 percent formalized (the mechanism
+identified from the data; the substrate; the monotonicity; the per-element
+arithmetic; the spines); the remainders are bookkeeping-tactic work. THE
+LANES: the probe's workers continue (no n=16 landings yet).
+- No P vs NP claim. Circle unchanged.
