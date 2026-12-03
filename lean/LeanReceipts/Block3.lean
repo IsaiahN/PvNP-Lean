@@ -38,8 +38,8 @@ theorem counting_selection {α : Type} (l : List α) (V : α → Bool)
 theorem counting_selection_find {α : Type} (l : List α) (V : α → Bool)
     (hbound : (l.filter (fun x => !V x)).length < l.length) :
     ∃ (i : Nat) (h : i < l.length), V (l[i]'h) = true := by
-  -- THE NAMED REMAINDER (run 373): the destructure's bridge (the
-  -- Fin-indexed get's form) — the next session's first pass.
-  sorry
+  obtain ⟨x, hx_mem, hx_V⟩ := counting_selection l V hbound
+  obtain ⟨i, hi, hget⟩ := List.exists_mem_iff_getElem.mp ⟨x, hx_mem, hx_V⟩
+  exact ⟨i, hi, hget⟩
 
 end Sel

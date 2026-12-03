@@ -14926,3 +14926,10 @@ THE QUEUE: Subagent C (B1b's membership bridges) spawns after B's
 completion (the same file - the write-serialization); Subagent D
 (B2's sub-splits) after A/B/C.
 - No P vs NP claim. Circle unchanged.
+
+RUN 389 - THE ZOMBIE SCAN (the beat's task 1): clean - zero python processes (the
+subagents' Lean-checks are the lake/lean invocations, not the persistent
+pythons; the box's state: the two subagents' authoring sessions in
+flight via the subagent infrastructure). THE QUEUE: A (B3's two) and B
+(B1b's lia-cluster) in flight; C spawns after B; D after A/B/C.
+- No P vs NP claim. Circle unchanged.

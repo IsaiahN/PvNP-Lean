@@ -1,4 +1,5 @@
 import LeanReceipts.Block0
+import Mathlib.Tactic
 
 /-!
 # B1b — THE ADJUSTMENT RULE: the substrate + the arithmetic + the bridge
