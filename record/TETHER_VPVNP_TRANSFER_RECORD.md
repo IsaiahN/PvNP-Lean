@@ -15293,3 +15293,13 @@ long - the salvage's own rows took comparable time). THE SUBAGENTS: G
 (B2's LP extraction) and J (Block5c's condition-F work) in flight -
 independent files, no compile-race. The proofs' bank intact.
 - No P vs NP claim. Circle unchanged.
+
+RUN 408 - THE MONITORING BEAT: the sweep's grind deepens - the children
+at CPUmin 27.9 (from 12.8), the memory 1531 MB/child (the A-sets +
+LP rows growing; ~8.1 GB total - AT the budget edge). THE WATCH SET:
+the salvage's own run survived this profile (the A-sizes capped
+~105-151 and the rows resolved); the kill-threshold next beat: any
+child over ~2.5 GB or the total over ~9 GB -> kill and relaunch at 3
+workers. No verdict rows yet. Subagents G + J in flight (Block5c.lean
+not yet created - J in its read/author phase).
+- No P vs NP claim. Circle unchanged.
