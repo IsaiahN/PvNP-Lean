@@ -61,7 +61,7 @@
 <div class="pvnp-hub">
   <div class="hub-inner">
     <h1>PvNP Lean</h1>
-    <p class="hub-sub">The receipt layer of the tether record: a ladder of small statements about SAT and DNF proxy circuits, each either machine-checked in Lean 4 or explicitly priced. 428 stamped runs. Nothing here claims P = NP either way.</p>
+    <p class="hub-sub">The receipt layer of the tether record: a ladder of small statements about SAT and DNF proxy circuits, each either machine-checked in Lean 4 or explicitly priced. 456 stamped runs. Nothing here claims P = NP either way.</p>
     <div class="grid">
       <a class="card" href="why.html">
         <h2><span class="tag doc">Why</span> Why This Program Exists</h2>
@@ -75,7 +75,7 @@
 
       <a class="card" href="record.html">
         <h2><span class="tag doc">Record</span> The Derivation Record</h2>
-        <p>All stamped runs: what was found, what was wrong, what would reverse it. Runs 106-428 plus the early lineage.</p>
+        <p>All stamped runs: what was found, what was wrong, what would reverse it. Runs 106-456 plus the early lineage.</p>
       </a>
 
       <a class="card" href="census.html">
@@ -126,6 +126,31 @@
       <a class="card" href="bridge_br3_ac0_rung.html">
         <h2><span class="tag doc">Paper</span> The BR3 AC0 Rung Pricing</h2>
         <p>S1 to S2 priced before any Lean work: the M1 catastrophe, the gate-count measure, the support-w fragment's exact s*2^w price, and the falsifiers F-BR3-1..4.</p>
+      </a>
+
+      <a class="card" href="bridge_br3cd_pricing.html">
+        <h2><span class="tag doc">Paper</span> The BR3-c/d Pricing</h2>
+        <p>B6: the rung's next increments priced after BR3-b - the width-unrestricted attacker BR3-c-alpha, the window-widening weak-duality pipeline BR3-c-beta, the depth-3 invariant side BR3-d, and the falsifiers for each.</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/BridgeUnrestricted.lean">
+        <h2><span class="tag doc">Lean</span> BridgeUnrestricted - BR3-c-alpha</h2>
+        <p>The width-unrestricted attacking side banked: the junk-zero normalization (normRow, the eval identity from patIdx's actual semantics), the transport with the richWidth side condition dropped, and the Ac0Circ3 full-width-or-junk dichotomy closing R3/R4.</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/WeakDual.lean">
+        <h2><span class="tag doc">Lean</span> WeakDual - The Counting Lemma</h2>
+        <p>The weak-duality pipeline's reusable core, proven once and reused at every rung: the certificate shape, the resistance-clause admissibility, the pairwise OFF witnesses into the load bound, and the generic counting lemma (s terms cover mass at most s &lt; W, so an ON core point is unfired).</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/ReceiptTau14.lean">
+        <h2><span class="tag doc">Lean</span> ReceiptTau14 - The First Pipeline Instance</h2>
+        <p>The window-widening receipt at the tau(14) edge, kernel-checked end to end from the harness bank (the 33-point core, the 528 pair-witness triples, mass 33 by decide): every 32-term DNF errs on the 339-point A-set - the tau(14) &gt;= 33 edge now a Lean receipt - riding the transport to the S2 side at all five exact corners s*2^w = 32. No solver-trusted numbers anywhere.</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/record/data">
+        <h2><span class="tag data">Data</span> The Instrument and Data Banks</h2>
+        <p>The harness banks behind the new receipts and rungs: weak_dual_pairs_n10/12/14.json (the dual-window sweeps), d_checker_results.json (the D1/D2/D3 depth-conditional verdicts), d16_analyzer_results.json (the n=16 A-set analyzer), antimult_check.json (the non-vacuity fork), tau_lit_census_rerun.json, and pairing_graph_n12s10.json - with the instruments (d_checker, d16_analyzer, antimult_check, weak_dual_pairs) in runs/instruments.</p>
       </a>
 
       <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/Block5c.lean">

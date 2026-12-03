@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The BR3-c/d Pricing - PvNP Lean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pvnp.css">
+</head>
+<body>
+<div class="pvnp-banner" id="pvnp-banner">
+  <span class="q">P = NP ?</span>
+  <span class="a">OPEN - ACTIVELY WORKED</span>
+  <span class="spill closed">CLOSED: RUNGS 1-5 + n=8 CEILING</span>
+  <span class="spill data">CLOSED: n=10 COLLAPSE (MIN DNF 13)</span>
+  <span class="spill progress">CURRENT: S=12 WITNESS ASSEMBLY</span>
+  <span class="note">no proof exists in either direction in this repository - every closed row links its machine-checked proof</span>
+</div>
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+<nav class="pvnp-sidebar" id="pvnp-sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
+  <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
+  <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
+  <a class="navlink" href="problem_space_graph.html"><span class="ico">▤</span><span class="label">Problem Space Graph</span></a>
+  <a class="navlink" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
+  <a class="navlink" href="proto_instrument.html"><span class="ico">◔</span><span class="label">Proto Instrument</span></a>
+  <a class="navlink" href="record.html"><span class="ico">≡</span><span class="label">Record</span></a>
+  <a class="navlink" href="census.html"><span class="ico">▦</span><span class="label">Census</span></a>
+  <a class="navlink" href="receipts.html"><span class="ico">✓</span><span class="label">Receipts</span></a>
+  <a class="navlink" href="truth_table.html"><span class="ico">⊞</span><span class="label">Truth Table</span></a>
+  <a class="navlink" href="reversers.html"><span class="ico">⇄</span><span class="label">Reversers</span></a>
+  <div class="side-sep"></div>
+  <div class="rail-link-title">GitHub</div>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Repository ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/issues" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Issues ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/discussions" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Discussions ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean#readme" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> About and method ↗</a>
+  <div class="side-foot">
+    <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
+  </div>
+</nav>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
+<main class="pvnp-doc">
+<h1>The BR3-c/d Pricing</h1>
+<h2>B6 / BR3-c + BR3-d - THE AC0/S2 RUNG'S NEXT INCREMENTS - the paper-form</h2>
+<h3>pricing the width-unrestricted attacker, the window widening, and the depth-3 invariant side, after BR3-b's landing</h3>
+<p><strong>Provenance:</strong> <code>LeanReceipts/BridgeAc0R.lean</code> (BR3-b, BANKED, verified exit 0) is the ground</p>
+<p>this document prices from: the <code>MidRich</code> encoding (the truth-table middle gates), the exact</p>
+<p>flattening (<code>flattenRich_eval</code>, <code>flattenRich_length_le</code>: <code>(flattenRich n c).length ≤ richSize c * 2 ^ w</code>),</p>
+<p>the transport (<code>resistsRich_of_resistsC</code>, the exact-form padding via the inert <code>junkTerm</code>),</p>
+<p>and the consumptions (<code>a5_rich_resists</code> at (1,1) 8, <code>a5_rich_resists_constGates</code> at (2,0) 8,</p>
+<p><code>cert5_rich_resists</code> at (1,2) 8, <code>cert5_rich_resists_support1</code> at (2,1) 8,</p>
+<p><code>a3set_rich_resists_const</code> at (1,0) ∀k), with the named remainders RR1-RR3.</p>
+<p><code>BridgeAc0.lean</code> (BR3-a) supplies the R1-R5 remainders and the <code>attack_junk_alive</code> finding.</p>
+<p><code>bridge_br3_ac0_rung_paper_form.md</code> is the rung's original pricing (Route A, the falsifiers</p>
+<p>F-BR3-1..4, the support-w fragment). <code>bridge_circuit_substrate_paper_form.md</code> §2/§4 supplies</p>
+<p>the ladder discipline (S2→S3, never skip a rung) and the barrier rules. <code>Block5c.lean</code></p>
+<p>(<code>CertInvC</code>, <code>ResistsC</code>, <code>defPairF</code>, <code>errsSet</code>, the step and batch lemmas) and <code>Block5d.lean</code></p>
+<p>(<code>SelC</code>, the conditional ∀s closure) supply the invariant-side vocabulary BR3-d must mirror.</p>
+<p><code>d_checker_results.json</code> supplies the D1/D2/D3 placement data (the depth-conditional D1'</p>
+<p>form, the pinFrontier); the sweep data are <code>rung_n14_results.jsonl</code> (33 rows, s = 1..32, all</p>
+<p>WITNESS), <code>rung_n16_salvage.json</code> (s = 14..19, WITNESS, supports printed), <code>rung_n12_results.jsonl</code>.</p>
+<p>**FILTERS-LEVEL PLAN ONLY. There is NO P = NP claim and NO P != NP claim of any kind here or</p>
+<p>downstream; every schema, measure and pipeline below is a FILTER, an instrument for reading</p>
+<p>the receipts, never a claim about SAT or circuits. A rung that fails is a banked negative.**</p>
+<hr>
+<h3>1. WHERE THE LADDER STANDS</h3>
+<p>Banked: BR1 (the toy lift, rung one kernel-proven at every width), BR2 (the S0→S1 transport),</p>
+<p>BR3-a (the measure decision: the M1-kill, the forcing corollaries, R1-R5), BR3-b (the rich</p>
+<p>encoding, the flattening, the transport, the five consumption instances).</p>
+<p><strong>The S2-side resistance EXISTS, but the window is thin.</strong> After BR3-b, a certificate</p>
+<p>(resistance at rung s) covers every rich circuit of richSize s with support w and full-width</p>
+<p>gates, for exactly the (s, w) with <code>s * 2^w ≤</code> the banked fan-in: A5 (banked at exactly 2)</p>
+<p>the corners (1, 1) and (2, 0); Cert5 (banked at exactly 5) up to (1, 2), the SUPPORT-2 SINGLE</p>
+<p>GATE (the XOR shape), and (2, 1); A3set k (banked at exactly 1, ∀k) the corner (1, 0) at</p>
+<p>every width k+4.</p>
+<p>The honest reading of the window, and why this is still a real rung: (i) the CLASS widened,</p>
+<p>genuinely: a support-2 gate computing XOR is priced at richSize 1, which NO <code>Ac0Circ3</code></p>
+<p>statement could price (an XOR is not an AND over literal lists); (ii) the transport is EXACT</p>
+<p>(pointwise eval identity, the padding the inert off-width <code>junkTerm</code>, no approximation); (iii)</p>
+<p>the receipts consumed are the BANKED ones (Rung2, Rung5, ReceiptGeneral), so every S2 clause</p>
+<p>above rests on kernel-checked S0 ground. The remainders RR1 (duplicate-support reduction),</p>
+<p>RR2 (the width-restricted attacking side), RR3 (the thin window) carry forward, priced in §2.</p>
+<h3>2. THE THREE CANDIDATE INCREMENTS, PRICED</h3>
+<h4>(a) BR3-c-α: the width-unrestricted attacking side (RR2, plus BR3-a's R3/R4)</h4>
+<p>The wire→typed normalization of attacking gates. Two sides:</p>
+<ul>
+<li><strong>The rich side (RR2).</strong> A <code>MidRich</code> gate reading a wire i ≥ n evaluates on a width-n input with that wire</li>
+</ul>
+<p>  constant <code>false</code>. Define <code>normalizeRich n g</code>: the live support <code>wires' = g.wires.filter (&lt; n)</code>, the table</p>
+<p>  restricted to the junk-consistent rows (every junk wire's row bit = false; each live row pattern</p>
+<p>  corresponds to EXACTLY one such row). Prove <code>midEvalR g a = midEvalR (normalizeRich n g) a</code> for</p>
+<p>  <code>a.length = n</code> (the row-correspondence: <code>patIdx</code> over the filtered support vs the full support with the</p>
+<p>  junk bits pinned false), the support bound and the Nodup preserved. Then <code>ResistsRich cert s w n</code> drops</p>
+<p>  its <code>richWidth n</code> side condition entirely: every rich circuit normalizes to a full-width one at the same</p>
+<p>  richSize and support.</p>
+<ul>
+<li><strong>The prefix side (R3/R4).</strong> An <code>Ac0Circ3</code> middle gate on a width-n input is a full-width-or-junk dichotomy:</li>
+</ul>
+<p>  a gate with a <code>Lit.one</code> literal past position n is constant-false there (the wire reads false, the AND</p>
+<p>  dies); otherwise the gate ≡ its length-n prefix (the tail's <code>any</code>/<code>zero</code> literals are satisfied or inert).</p>
+<p>  This closes R3 (<code>err_embedDNF_of_resistsC</code> without the width restriction) and R4 (the converse transports</p>
+<p>  at the embedding's sizes, both measures, on uniform certificates).</p>
+<p><strong>The junk decision (the increment's one design point).</strong> Bridge's <code>attack_junk_alive</code> finding: typed-inert</p>
+<p>junk FIRES in the wire reading. The normalization must decide: exclude junk gates by definition (a</p>
+<p>width-discipline on the class) or handle them in the transport. THE HONEST OPTION IS HANDLE IN THE TRANSPORT:</p>
+<p>a width-discipline would be silent narrowing of the attacked class (re-opened at every rung, exactly what</p>
+<p>the substrate discipline forbids), while the normalization is an eval identity, and the junk gates reduce</p>
+<p>to constant-false attackers, which the certificate's ON point already resists for free. The firing-junk</p>
+<p>exhibit of <code>attack_junk_alive</code> does not survive the normalization: it is a POSITIONAL reading artifact, and</p>
+<p>the dichotomy pins every positional gate to a full-width term or constant-false on width-n inputs.</p>
+<p><strong>What it buys:</strong> the transports at general n for the richer classes (the window→uniform step's first piece:</p>
+<p>the banked consumptions re-stated width-free, <code>richWidth</code> gone), and R3/R4 closed at the embedding's sizes.</p>
+<h4>(b) BR3-c-β: the window widening (RR3)</h4>
+<p>The banked receipts' fan-in bounds CAP the covered window (A5 at 2, Cert5 at 5, A3set at 1):</p>
+<p>widening means NEW S0 receipts at higher s. The sweep data exists:</p>
+<p><code>rung_n14_results.jsonl</code> runs s = 1..32, every row WITNESS with ν* = s+1.0 (the τ(14) ≥ 33</p>
+<p>datum); the n=16 salvage runs s = 14..19, all WITNESS (ν* = 14.5 at s = 14, then s+1.0),</p>
+<p>A-sets of 105..151 points with the supports printed; the n=12 ladder carries 19 rows.</p>
+<p><strong>The Lean formalization pipeline, stated as its shape.</strong> A sweep row's direct form (the</p>
+<p>A-set as a <code>List (List Bool)</code> literal plus a kernel-checked defeat of EVERY s-term DNF) is</p>
+<p>computationally infeasible at n = 16: the term space over 16 wires with s up to 19 is</p>
+<p>astronomically large, and <code>decide</code> cannot carry it. The honest option is the LP-DUALITY</p>
+<p>CERTIFICATE, F_T1_03's packing-mass form. The pipeline's exact shape:</p>
+<ol>
+<li>The A-set as a <code>List (List Bool)</code> literal (uniform at n, <code>MutuallySep</code> checked by the kernel).</li>
+<li>The dual weights: a weight function w over the A-set with total mass W &gt; s. The rows</li>
+</ol>
+<p>   already carry <code>w</code> maps, and the positive weight lives on a SMALL ON CORE (the rows' <code>sep</code></p>
+<p>   lists: 33 weight-1 ON points at the s = 32 rung), so the weight function is 1.0 on the</p>
+<p>   core and 0 elsewhere: finitely explicit data.</p>
+<ol>
+<li>THE LOAD LEMMA: every term covers weight ≤ 1. The kernel-checkable form: for each pair of</li>
+</ol>
+<p>   core points, an explicit OFF WITNESS inside their co-cube (the cube of their agreed</p>
+<p>   wires); any term covering both contains that co-cube, hence the OFF point, hence is not</p>
+<p>   admissible: finitely many explicit triples (p, q, o), each checked per-wire.</p>
+<ol>
+<li>THE COUNTING LEMMA (generic, proven ONCE, reused at every rung): s terms each covering</li>
+</ol>
+<p>   weight ≤ 1 cover mass ≤ s &lt; W, so some ON core point is unfired by the whole s-term DNF:</p>
+<p>   that point is the err point, <code>dnfVal terms a ≠ satOfBits a</code>.</p>
+<p>So a sweep row's <code>ν* &gt; s</code> verdict plus its dual weights becomes a Lean-checkable</p>
+<p>weak-duality receipt at (n, s): the receipt is the weight list + the pair-witness triples +</p>
+<p>the two lemmas, all kernel-checked. Price: one harness run (emit the pair-witness triples as</p>
+<p>JSON per rung), then 2-3 Lean sessions for the generic counting lemma and the first rung's</p>
+<p>instance (natural first rung: n = 14, s = 32, the τ(14) ≥ 33 edge; the A-set is 339 points,</p>
+<p>a large but finite literal).</p>
+<h4>(c) BR3-d: the depth-3 invariant side (BR3-a's R5)</h4>
+<p>The condition-F analogue at S2, with the GADGET = THE MIDDLE GATE. Block5c's <code>defPairF</code> is</p>
+<p>the pair (t, rest) where the new TERM t label-covers <code>errsSet rest cert</code>; the depth-3</p>
+<p>analogue <code>defPairF3</code> replaces the term by a rich middle gate g of support w, and</p>
+<p><code>coversE3 g rest cert := ∀ a ∈ errsSet rest cert, midEvalR g a = satOfBits a</code>. A gate's cover</p>
+<p>is a UNION-OF-SUBCUBES (the gate's true rows), not a subcube: the richer cover shape Item 1</p>
+<p>of the rung paper-form named. The step-form mirrors <code>certInvC_extend</code> verbatim with the class</p>
+<p>changed: from <code>CertInvAC0</code> (the rich measure) at s, appending a point p with the condition</p>
+<p>that no single-gate extension <code>(g, rest)</code> defeats the pair at p, to s+1. The closure</p>
+<p>packaging mirrors <code>Block5d.SelC</code>: <code>SelAC0</code> = the ∀-closure of the step's remaining</p>
+<p>obligation, HYPOTHESIS never discharged by construction, giving the conditional ∀s closure</p>
+<p>of <code>TrackInvAC0</code> at the rich measure.</p>
+<p><strong>What the D-checker's data says, and what BR3-d must respect.</strong></p>
+<p>(i) THE DEPTH-CONDITIONAL D1' FORM: the D1 placement datum is not unconditional; per the k-sweep it FALSIFIES</p>
+<p>below the rung's depth and HOLDS at k ≥ k0(n, s) (n = 12: s = 2 holds at k = 2, s = 3 at k = 3, s = 4 at</p>
+<p>k = 4). The invariant-side condition must be stated depth-conditionally: a placement lemma holds at depth ≥</p>
+<p>the tower tip's depth, never flat.</p>
+<p>(ii) THE PINFRONTIER: at the high rungs (n = 12, s = 9 and s = 10) D1 is FALSIFIED at EVERY sampled k ≤ 5,</p>
+<p>and the covers' max_pinned_position (11) EXCEEDS the tower's t_max (2·k_deep = 10): the covers pin wires</p>
+<p>beyond the tower tip's depth, the named escape shape any S2 placement condition must dodge, not just subcubes.</p>
+<p>(iii) THE PROXY STATUS: D2 is a proxy (the WITNESS resolution computes no cover, the (F)-pair's actual</p>
+<p>repairing term is not directly observable in-loop), and the D1/D2/D3 machinery samples loop-generated TERM</p>
+<p>covers only: NO DEPTH-3 SWEEP ROW EXISTS. The gate-level cover shapes are unsampled, so <code>defPairF3</code>'s</p>
+<p>condition discharge is exactly the missing census (Route B's enumerate / dedup / target-check template,</p>
+<p>BR2's). The tower extraction's strict common-prefix rule is reported AMBIGUOUS at these certificates</p>
+<p>(F-relevant); the usable depth datum is the k-sweep against the deepest ON tower point (tip).</p>
+<h3>3. THE BARRIERS CHECK (the substrate §4 discipline, per increment)</h3>
+<ul>
+<li><strong>Algebrization (the exposure is the LP arm; LP-only receipts above S1 do not bank as structural findings).</strong></li>
+</ul>
+<p>  BR3-c-β's weak-duality pipeline IS EXACTLY the LP arm, stated precisely: the solver's <code>ν* &gt; s</code> verdict is</p>
+<p>  NOT bankable data (solver-trusted); what banks is the EXPLICIT DUAL CERTIFICATE (the weight list, the</p>
+<p>  pair-witness triples, the mass arithmetic), each ingredient kernel-checked: the kernel check IS the</p>
+<p>  demediator, converting a solver-trusted verdict into a certificate-checkable receipt. With that demediation</p>
+<p>  the pipeline's receipts are LEGIT S2 receipts in the packing-mass tier (F_T1_03's shape): the duality</p>
+<p>  direction used is certificate-checkable, never solver-trusted. The arm is still NAMED and the exposure</p>
+<p>  carried openly: the receipt rests on the LP/packing arm above S1, so it banks as an S2 receipt WITH the</p>
+<p>  algebrization flag, and the composite S2 clause inherits the arm honestly: the TRANSPORT</p>
+<p>  (<code>resistsRich_of_resistsC</code>) is arm-free (class inclusion + the eval identity), so the S2 statement is only</p>
+<p>  as structural as the S0 receipt it consumes. BR3-c-α is arm-free throughout (normalization = eval</p>
+<p>  identities + bookkeeping, no LP anywhere). BR3-d is Route-B-shaped by construction (the combinatorial</p>
+<p>  forcing carries the load), matching the trackinvc verdict.</p>
+<ul>
+<li><strong>Natural proofs.</strong> Unchanged by all three: the resistance check is evaluation over explicit point sets</li>
+</ul>
+<p>  (H-CONSTR carried), the schema quantifies over explicit circuits and explicit certificates, never a</p>
+<p>  property over the function space (the property-drift check restated at S2 in the rung paper-form §4</p>
+<p>  carries verbatim). H-UNIF unchanged: per-n nonuniform certificates, no generator, the Kabanets-Cai hinge</p>
+<p>  not triggered.</p>
+<ul>
+<li><strong>Relativization / Pich-Santhanam.</strong> Not touched, as at the rung paper-form.</li>
+</ul>
+<h3>4. THE RECOMMENDATION</h3>
+<p><strong>BR3-c-α banks first: it is the cheapest honest increment.</strong> No new receipt is needed, every</p>
+<p>lemma is an eval identity or finite bookkeeping, it is arm-free, and its payoff is structural:</p>
+<p>RR2 closes, R3/R4 close, and every banked consumption instance re-states width-free (the</p>
+<p>window→uniform step's first piece). BR3-c-β is second (a harness run, large literals, and the</p>
+<p>named LP-arm flag even demediated). BR3-d is third and deepest (its step-form is statable</p>
+<p>now, but its condition's discharge is census-gated and the census does not exist).</p>
+<p><strong>BR3-c-α's first Lean session attempts, exactly:</strong> (1) <code>normalizeRich n g</code> + the eval</p>
+<p>identity <code>midEvalR g a = midEvalR (normalizeRich n g) a</code> on width-n inputs (the</p>
+<p>row-correspondence via the banked <code>patIdx</code> machinery); (2)</p>
+<p><code>resistsRich_of_resistsC_unrestricted</code>: the transport with the <code>richWidth n</code> side condition</p>
+<p>dropped; (3) the Ac0Circ3 dichotomy (<code>midEval g a = termSat (prefix n g) a</code> or `midEval g a =</p>
+<p>false` on width-n inputs) and the two transports closing R3/R4; (4) the banked consumptions</p>
+<p>re-stated width-free; (5) NO new receipt, NO new (s, w) corner.</p>
+<p><strong>What each does NOT claim.</strong> BR3-c-α: no new resistance anywhere (the same banked fan-in</p>
+<p>bounds, now width-free), nothing past the rich encoding and the embedding sizes, no S3</p>
+<p>content. BR3-c-β: no solver output banks; no receipt beyond the explicit dual certificate's</p>
+<p>rungs; the LP-arm flag is carried, not discharged. BR3-d: no unconditional step (the</p>
+<p>conditional form only, <code>SelAC0</code> a named hypothesis exactly as <code>SelC</code> is), no depth-3 receipt</p>
+<p>until the census exists, no claim that the placement data (a proxy, in-loop sampled) proves</p>
+<p>the step's condition. A failed rung is a banked negative, recorded here and in the record</p>
+<p>exactly as F1-F6 were.</p>
+<h3>5. THE COST / SESSIONS + THE FALSIFIERS</h3>
+<ul>
+<li><strong>BR3-c-α: 2 sessions.</strong> Session 1: the rich-side normalization + the unrestricted</li>
+</ul>
+<p>  transport (the row-correspondence is the risk: <code>patIdx</code> under support filtering, the junk</p>
+<p>  bits pinned false). Session 2: the prefix-side dichotomy + R3/R4 closed + the width-free</p>
+<p>  re-statements. Falsifier F-BR3-c-α-1: a normalized gate whose restricted table disagrees</p>
+<p>  with the original on some width-n input (the row correspondence failing), caught by the</p>
+<p>  eval identity's proof; instrument failure is checked before math failure (the F2/F5 rule).</p>
+<ul>
+<li><strong>BR3-c-β: 1 harness run + 2-3 sessions per rung receipt.</strong> The harness emits the</li>
+</ul>
+<p>  pair-witness triples; session 1 proves the generic counting lemma (once); sessions 2-3</p>
+<p>  state the first instance (n = 14, s = 32) with the A-set literal and the load lemma.</p>
+<p>  Falsifier F-BR3-c-β-1: a core pair whose co-cube contains no OFF point (the load lemma</p>
+<p>  dying at the chosen rung, the packing bound failing exactly there); a second falsifier is</p>
+<p>  the literal transcription (a point mistyped), caught by <code>MutuallySep</code>'s kernel check.</p>
+<ul>
+<li><strong>BR3-d: 2-3 sessions to state, open-ended to discharge.</strong> Session 1: <code>errsSet3</code>,</li>
+</ul>
+<p>  <code>coversE3</code>, <code>defPairF3</code>, the step lemma <code>certInvAC0_extend</code> at the rich measure; session 2:</p>
+<p>  <code>SelAC0</code> + the conditional ∀s closure (the <code>Block5d</code> packaging verbatim); session 3: the</p>
+<p>  depth-conditional placement statement D1' transcribed from the checker data (stated, never</p>
+<p>  claimed). Falsifier F-BR3-d-1 (the H-TRANS falsifier at depth 3): a single rich middle</p>
+<p>  gate of support w covering an errs-set that NO term covers, at a window where the DNF</p>
+<p>  receipt stands (the cover-shape escape realized); a second falsifier: a placement row</p>
+<p>  contradicting the depth-conditional D1' threshold k0(n, s) read off the checker.</p>
+<p>*The circle is unchanged. Toy-and-filter work only; every measure, schema, pipeline and</p>
+<p>placement datum above is a FILTER on the receipts, never a claim about SAT or circuits.*</p>
+</main>
+<footer class="pvnp-statusbar"><span class="dot"></span><span>PvNP Lean - the receipt layer of the tether record - no P vs NP claim without a ground-certified receipt</span></footer>
+</body>
+</html>
