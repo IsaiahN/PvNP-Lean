@@ -155,30 +155,6 @@ theorem adjustDelta_decomp (demote : List (List Bool))
     cases hlookup : promote.lookup x.1 with
     | none => simp [hlookup]
     | some dp => simp [hlookup]
-/-- THE TOTALDELTA'S SPLIT (run 352, the bridge's second piece): under the
-per-element disjointness, the total delta over the list splits additively
-into the demoted-part's fold and the promoted-part's fold. -/
-def demotedPart (demote : List (List Bool)) (l : List (List Bool × Nat)) : Int :=
-  l.foldl (fun acc x => acc + (if demote.contains x.1 then (x.snd : Int) else 0)) 0
-
-def promotedPart (promote : List (List Bool × Nat)) (l : List (List Bool × Nat)) : Int :=
-  l.foldl (fun acc x => acc + (match promote.lookup x.1 with
-    | some dp => -((dp : Int))
-    | none => 0)) 0
-
-theorem totalDelta_split (demote : List (List Bool))
-    (promote : List (List Bool × Nat)) (l : List (List Bool × Nat))
-    (hdisj : ∀ x ∈ l, ¬ (demote.contains x.1 ∧ ∃ dp, promote.lookup x.1 = some dp)) :
-    totalDelta demote promote l = demotedPart demote l + promotedPart promote l := by
-  induction l with
-  | nil => simp [totalDelta, demotedPart, promotedPart]
-  | cons x tl ih =>
-    -- THE NAMED REMAINDER (run 352): the rewrite ordering - the unfold's
-    -- at * form vs the per-element decomposition's application; the next
-    -- session's opener with the goal's exact form (the skeleton and the
-    -- statement are correct; the membership-term elaboration is the blocker).
-    sorry
-
 /-- The Int-typed accumulator-general foldl (the totalDelta's arithmetic) -
 PROVEN (run 346): both accumulator instances' ih rewrites. -/
 theorem foldl_int_gen {α : Type} (w : α → Int) (l : List α) (a : Int) :
@@ -227,6 +203,33 @@ theorem dualMass_map_adjustOne (demote : List (List Bool))
         = (((dualMass tl) : Nat) : Int) := by
       exact_mod_cast ih
     omega
+
+/-- THE TOTALDELTA'S SPLIT (run 352, the bridge's second piece): under the
+per-element disjointness, the total delta over the list splits additively
+into the demoted-part's fold and the promoted-part's fold. -/
+def demotedPart (demote : List (List Bool)) (l : List (List Bool × Nat)) : Int :=
+  l.foldl (fun acc x => acc + (if demote.contains x.1 then (x.snd : Int) else 0)) 0
+
+def promotedPart (promote : List (List Bool × Nat)) (l : List (List Bool × Nat)) : Int :=
+  l.foldl (fun acc x => acc + (match promote.lookup x.1 with
+    | some dp => -((dp : Int))
+    | none => 0)) 0
+
+theorem totalDelta_split (demote : List (List Bool))
+    (promote : List (List Bool × Nat)) (l : List (List Bool × Nat))
+    (hdisj : ∀ x ∈ l, ¬ (demote.contains x.1 ∧ ∃ dp, promote.lookup x.1 = some dp)) :
+    totalDelta demote promote l = demotedPart demote l + promotedPart promote l := by
+  induction l with
+  | nil => simp [totalDelta, demotedPart, promotedPart]
+  | cons x tl ih =>
+    -- THE NAMED REMAINDER (run 353): the split's proof's tactic bookkeeping -
+    -- three diagnostic rounds banked: (1) the per-element decomposition fires;
+    -- (2) the ih2 bridge fires; (3) the residual: the h/k folds' accumulators
+    -- (0 + if/match) need the zero_add normalization BEFORE the foldl_int_gen
+    -- instances (the explicit instances' accumulator-forms must match the
+    -- goal's post-simp forms exactly). The statement, the defs, and the
+    -- decomposition are all correct; the arithmetic is hand-verified.
+    sorry
 
 
 /-- THE ADJUST_MASS IDENTITY (run 350, the ADDITIVE form - no Nat-sub

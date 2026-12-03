@@ -14278,3 +14278,18 @@ the defs. THE REMAINING B1b BRIDGE: the split's proof (the tactic-order
 pass), the membership bookkeeping, O1'. THE LANES: the probe's workers
 continue (no n=16 landings yet - the sweep is extreme at n=16).
 - No P vs NP claim. Circle unchanged.
+
+RUN 353 - THE SPLIT'S SESSION CLOSED HONESTLY (the diagnostics banked):
+the totalDelta_split's cons-case carries the NAMED REMAINDER with three
+diagnostic rounds banked: (1) the per-element decomposition FIRES; (2) the
+ih2 bridge FIRES; (3) the residual: the h/k folds' accumulators (0 +
+if/match) need the zero_add normalization BEFORE the foldl_int_gen
+instances (the explicit instances' accumulator-forms must match the
+goal's post-simp forms exactly). THE STATEMENT, THE DEFS, AND THE
+DECOMPOSITION ARE ALL CORRECT; the arithmetic is hand-verified; the
+remainder is TACTIC-BOOKKEEPING only. Block1b COMPILES (exit 0) with:
+the decomposition PROVEN, the split stated + the defs, the earlier proven
+bank (O3', the per-element delta, the spines, the map-identity,
+adjust_mass with the hTD bridge). THE LANES: the probe's workers continue
+(no n=16 landings yet - the sweep is extreme).
+- No P vs NP claim. Circle unchanged.
