@@ -2104,4 +2104,348 @@ theorem ceNoFullCS : ¬ (∀ q : List Bool, q ∈ ceWps.map Prod.fst → ∃ t :
               simp only [ceZ1, List.length_cons, List.length_nil] at hlen
               omega))
 
+/-! ## §7 — THE DIRECT ROUTE'S TERMINUS: `stall_failure_explained_fullCS`
+IS FALSE AS STATED (this pass; the block's deliverable)
+
+The certificate route died at §6½ (the tight-cube-overlap multiplicity). The
+commissioned direct route — by_contra on the witness, no certificate — was
+worked to its terminus, and it terminates in a REFUTATION of the theorem
+itself, not a proof. The honest bookkeeping of the direct route's core
+inequality, derived here from the banked machinery (per-cube budgets +
+transfers, all §6-proven):
+
+- For each PROMOTED point q, full CS gives a tight cube T(q); the slack
+  clause (c) on T(q) forces q's rise to be paid by the demotions landing on
+  T(q): `promotedLoadOn promote T(q) ≤ demotedLoadOn demote T(q)`.
+  Summing over promoted q: **P ≤ Σ_d δ_d · n(d)**, where δ_d is d's drop and
+  n(d) = #{promoted q : d ∈ T(q)} — the tight-cube MULTIPLICITY of d.
+- The witness's mass-net clause is **D ≤ P**. So a mass-netting witness
+  needs Σ_d δ_d · n(d) ≥ D = Σ_d δ_d, i.e. the multiplicity must PAY: the
+  drops forced by the p-covering headroom (the p-unit's own +1) have to be
+  carried by demoted points sitting in SEVERAL promoted tight cubes.
+- §6½'s instance sits exactly one unit short: cap = 2, the tight cubes
+  {Z1, 0111}/{Z2, 0111} force n(0111) = 2 with δ = 1, and the p-cube's
+  unique support point 1000 carries weight = cap, so demoting it costs
+  δ = 2: the budget 2 ≤ 1·(2−1) fails — the stall.
+- §7's instance below BREAKS the budget the other way: cap = 4, the p-cube
+  point 1000 at weight 4 (= cap), the shared demoted point 0111 at weight 3
+  (so its tight cubes {Zi, 0111} carry 1 + 3 = 4 = cap and each promoted
+  rise is bounded by 3), and THREE promoted escapes (0011, 0101, 0110) at
+  rise 3. Then D = 4 + 3 = 7 ≤ P = 9: the multiplicity n(0111) = 3 with
+  δ = 3 pays 3·(3−1) = 6 ≥ cap = 4. EVERY per-cube budget holds (each
+  tight cube's rises 3 ≤ its drops 3; the p-cube's drop 4 ≥ its rises 0+1)
+  — but the global mass-net survives, because the drop 3 is single-counted
+  in D while serving three tight cubes. This is precisely the accounting
+  gap the Farkas certificate's demotion-side capacity clause (Λ(0111) ≤ 1)
+  was supposed to close — and here the certificate is unrealizable even
+  more strongly (any family covering all three promoted points covers
+  0111 with weight ≥ 3), so NO true intermediate of the certificate shape
+  exists: the theorem's hypothesis set is jointly consistent with the
+  stall-condition's FAILURE.
+
+The kernel-checked falsifier `stall_failure_explained_fullCS_refuted`
+below satisfies EVERY hypothesis of `stall_failure_explained_fullCS`
+(feasibility, the fractional rung 2·M = 20 = 4·(2·2+1) at s = 2, freshness,
+well-formedness, the collision via 1000 through `*000`, tightness, FULL
+complementary slackness) and violates its conclusion — the adjustment
+(demote 1000 and 0111; promote 0011/0101/0110 by 3 each) passes all four
+stallCond clauses. The geometry reuses §6½'s OFF set and betweenness kills
+wholesale; only the weights and cap change. Consequence: the §6 theorem's
+proof route is unfillable — not because a stronger lemma is missing, but
+because the statement is refutable. The named blocker, precisely: **the
+hypotheses carry no bound on a demoted support point's tight-cube
+multiplicity relative to its own weight**; any repair must ADD a premise
+(e.g. an anti-multiplicity capacity condition on the demote class — a
+premise stronger than full CS and independent of the certificate), not
+merely reroute the proof. **No P vs NP claim.** -/
+
+/-- The falsifier's support: 1000 at weight 4 (= cap), the three escapes
+0011/0101/0110 at weight 1, and the shared demoted point 0111 at weight 3 —
+the §6½ geometry with cap 4 and the multiplicity PAID. -/
+def gwWps : List (List Bool × Nat) := [(ceE, 4), (ceZ1, 1), (ceZ2, 1), (ceZ3, 1), (fdZ3, 3)]
+
+/-- The falsifier's demote class: 1000 and 0111. -/
+def gwDemote : List (List Bool) := [ceE, fdZ3]
+
+/-- The falsifier's promote class: 0011/0101/0110, each by 3. -/
+def gwPromote : List (List Bool × Nat) := [(ceZ1, 3), (ceZ2, 3), (ceZ3, 3)]
+
+/-- The falsifier's mass: 4 + 1 + 1 + 1 + 3 = 10 (the fractional rung's
+M; 2·M = 20 = cap·(2s+1) at cap = 4, s = 2). -/
+theorem gwM : dualMass gwWps = 10 := by decide
+
+/-- The falsifier's load, as the five coverage-terms. -/
+theorem loadW_gw (t : List Lit) :
+    loadW t gwWps = (if termSat t ceE then 4 else 0)
+      + (if termSat t ceZ1 then 1 else 0)
+      + (if termSat t ceZ2 then 1 else 0)
+      + (if termSat t ceZ3 then 1 else 0)
+      + (if termSat t fdZ3 then 3 else 0) := by
+  unfold loadW gwWps
+  simp [List.foldl_cons, List.foldl_nil]
+
+/-- The falsifier's adjusted assignment's map-part: 1000 and 0111 demoted
+to 0, 0011/0101/0110 promoted to 4. -/
+theorem map_gwAdj : gwWps.map (adjustOne gwDemote gwPromote)
+    = [(ceE, 0), (ceZ1, 4), (ceZ2, 4), (ceZ3, 4), (fdZ3, 0)] := by
+  decide
+
+/-- The falsifier's adjusted load: the demotions zero out 1000/0111, the
+promotions lift 0011/0101/0110 to 4. -/
+theorem loadW_gwAdj (t : List Lit) :
+    loadW t (adjust gwWps [] gwDemote gwPromote)
+      = (if termSat t ceE then 0 else 0)
+        + (if termSat t ceZ1 then 4 else 0)
+        + (if termSat t ceZ2 then 4 else 0)
+        + (if termSat t ceZ3 then 4 else 0)
+        + (if termSat t fdZ3 then 0 else 0) := by
+  unfold adjust
+  rw [loadW_append, map_gwAdj]
+  have hnil : loadW t ([] : List (List Bool × Nat)) = 0 := rfl
+  rw [hnil, Nat.add_zero]
+  unfold loadW
+  simp [List.foldl_cons, List.foldl_nil]
+
+theorem notfdZ3_off : ¬ (fdZ3 ∈ ceOff) := by decide
+
+/-- hfeas for the falsifier: 1000 excludes every escape and 0111 (the load
+would be 5); 0111 excludes any second escape (each pair brackets an OFF
+point: 0011–0101 via 0001, 0011–0110 via 0010, 0101–0110 via 0100); so an
+admissible cube carries 1000 alone (4), 0111 with at most one escape (4),
+one escape alone (1), or nothing — all ≤ cap = 4. -/
+theorem gwFeasible : ∀ t : List Lit, admissible t ceOff = true → loadW t gwWps ≤ 4 := by
+  intro t ht
+  have hmem := termSat_off_false t ht
+  rw [loadW_gw t]
+  by_cases hE : termSat t ceE = true
+  · have r1 : termSat t ceZ1 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE ceZ1 ceO1 ceO1_mem interE1 hE hc hmem
+    have r2 : termSat t ceZ2 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE ceZ2 ceO3 ceO3_mem interE2 hE hc hmem
+    have r3 : termSat t ceZ3 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE ceZ3 ceO2 ceO2_mem interE3 hE hc hmem
+    have r4 : termSat t fdZ3 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE fdZ3 ceO1 ceO1_mem interEfd3 hE hc hmem
+    simp [hE, r1, r2, r3, r4]
+  · have rE : termSat t ceE = false := false_of_ne_true hE
+    by_cases h4 : termSat t fdZ3 = true
+    · by_cases h1 : termSat t ceZ1 = true
+      · have r2 : termSat t ceZ2 = false :=
+          false_of_ne_true fun hc => offHit_false t ceZ1 ceZ2 ceO1 ceO1_mem inter12 h1 hc hmem
+        have r3 : termSat t ceZ3 = false :=
+          false_of_ne_true fun hc => offHit_false t ceZ1 ceZ3 ceO2 ceO2_mem inter13 h1 hc hmem
+        simp [rE, h1, r2, r3, h4]
+      · have r1 : termSat t ceZ1 = false := false_of_ne_true h1
+        by_cases h2 : termSat t ceZ2 = true
+        · have r3 : termSat t ceZ3 = false :=
+            false_of_ne_true fun hc => offHit_false t ceZ2 ceZ3 ceO3 ceO3_mem inter23 h2 hc hmem
+          simp [rE, r1, h2, r3, h4]
+        · have r2 : termSat t ceZ2 = false := false_of_ne_true h2
+          by_cases h3 : termSat t ceZ3 = true
+          · simp [rE, r1, r2, h3, h4]
+          · have r3 : termSat t ceZ3 = false := false_of_ne_true h3
+            simp [rE, r1, r2, r3, h4]
+    · have r4 : termSat t fdZ3 = false := false_of_ne_true h4
+      by_cases h1 : termSat t ceZ1 = true
+      · have r2 : termSat t ceZ2 = false :=
+          false_of_ne_true fun hc => offHit_false t ceZ1 ceZ2 ceO1 ceO1_mem inter12 h1 hc hmem
+        have r3 : termSat t ceZ3 = false :=
+          false_of_ne_true fun hc => offHit_false t ceZ1 ceZ3 ceO2 ceO2_mem inter13 h1 hc hmem
+        simp [rE, h1, r2, r3, r4]
+      · have r1 : termSat t ceZ1 = false := false_of_ne_true h1
+        by_cases h2 : termSat t ceZ2 = true
+        · have r3 : termSat t ceZ3 = false :=
+            false_of_ne_true fun hc => offHit_false t ceZ2 ceZ3 ceO3 ceO3_mem inter23 h2 hc hmem
+          simp [rE, r1, h2, r3, r4]
+        · have r2 : termSat t ceZ2 = false := false_of_ne_true h2
+          by_cases h3 : termSat t ceZ3 = true
+          · simp [rE, r1, r2, h3, r4]
+          · have r3 : termSat t ceZ3 = false := false_of_ne_true h3
+            simp [rE, r1, r2, r3, r4]
+
+theorem gwFresh : ceP ∉ gwWps.map Prod.fst ∧ ceP ∉ ceOff := by
+  refine ⟨?_, ?_⟩
+  · intro hc
+    exact absurd hc (by decide)
+  · intro hc
+    exact absurd hc (by decide)
+
+theorem gwWellFormed : ∀ x ∈ gwWps, x.1 ∉ ceOff := by
+  intro x hx
+  simp [gwWps] at hx
+  rcases hx with rfl | rfl | rfl | rfl | rfl
+  · exact notE_off
+  · exact notZ1_off
+  · exact notZ2_off
+  · exact notZ3_off
+  · exact notfdZ3_off
+
+/-- hcol for the falsifier: the collision via 1000 through the live p-cube
+`*000` (load 4 = cap). -/
+theorem gwCol : ∃ q : List Bool, q ∈ gwWps.map Prod.fst ∧ ∃ t : List Lit,
+    collide t ceOff q ceP = true :=
+  ⟨ceE, by simp [gwWps], [Lit.any, Lit.zero, Lit.zero, Lit.zero], by decide⟩
+
+/-- htight for the falsifier: an admissible p-cube covering 1000 covers no
+escape and no 0111 (each brackets 0001/0010/0100 with 1000), so its load is
+1000's 4 = cap; an admissible p-cube covering any other support point does
+not exist (each pairs with p = 0000 through an OFF point: 0011/0101/0111 via
+0001, 0110 via 0100). -/
+theorem gwTight : ∀ q : List Bool, q ∈ gwWps.map Prod.fst → ∀ t : List Lit,
+    admissible t ceOff = true → covers t q = true → covers t ceP = true →
+    loadW t gwWps = 4 := by
+  intro q hq t ht hq1 hq2
+  simp only [covers] at hq1 hq2
+  have hmem := termSat_off_false t ht
+  simp [gwWps] at hq
+  rcases hq with rfl | rfl | rfl | rfl | rfl
+  · have r1 : termSat t ceZ1 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE ceZ1 ceO1 ceO1_mem interE1 hq1 hc hmem
+    have r2 : termSat t ceZ2 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE ceZ2 ceO3 ceO3_mem interE2 hq1 hc hmem
+    have r3 : termSat t ceZ3 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE ceZ3 ceO2 ceO2_mem interE3 hq1 hc hmem
+    have r4 : termSat t fdZ3 = false :=
+      false_of_ne_true fun hc => offHit_false t ceE fdZ3 ceO1 ceO1_mem interEfd3 hq1 hc hmem
+    rw [loadW_gw t]
+    simp [hq1, r1, r2, r3, r4]
+  · exact (offHit_false t ceZ1 ceP ceO1 ceO1_mem interZ1P hq1 hq2 hmem).elim
+  · exact (offHit_false t ceZ2 ceP ceO1 ceO1_mem interZ2P hq1 hq2 hmem).elim
+  · exact (offHit_false t ceZ3 ceP ceO2 ceO2_mem interZ3P hq1 hq2 hmem).elim
+  · exact (offHit_false t fdZ3 ceP ceO1 ceO1_mem interfd3P hq1 hq2 hmem).elim
+
+/-- hfullCS for the falsifier — full complementary slackness holds here too:
+1000 owns `*000` (load 4); 0011 and 0111 own `0*11` (1 + 3 = 4); 0101 owns
+`01*1` (1 + 3 = 4); 0110 owns `011*` (1 + 3 = 4). -/
+theorem gwFullCS : ∀ q : List Bool, q ∈ gwWps.map Prod.fst → ∃ t : List Lit,
+    admissible t ceOff = true ∧ covers t q = true ∧ loadW t gwWps = 4 := by
+  intro q hq
+  simp [gwWps] at hq
+  rcases hq with rfl | rfl | rfl | rfl | rfl
+  · exact ⟨[Lit.any, Lit.zero, Lit.zero, Lit.zero], by decide, by decide, by decide⟩
+  · exact ⟨[Lit.zero, Lit.any, Lit.one, Lit.one], by decide, by decide, by decide⟩
+  · exact ⟨[Lit.zero, Lit.one, Lit.any, Lit.one], by decide, by decide, by decide⟩
+  · exact ⟨[Lit.zero, Lit.one, Lit.one, Lit.any], by decide, by decide, by decide⟩
+  · exact ⟨[Lit.zero, Lit.any, Lit.one, Lit.one], by decide, by decide, by decide⟩
+
+/-- THE FALSIFIER'S ADJUSTMENT: demote 1000 and 0111; promote 0011, 0101,
+0110 by 3 each. The demotion budget is 4 + 3 = 7; the promotion total is
+9 — the mass nets the entering unit with two units to spare. -/
+theorem gwD : demotedPartNat gwDemote gwWps = 7 := by decide
+
+theorem gwP : promotedPartNat gwPromote gwWps = 9 := by decide
+
+theorem gwLookupE : List.lookup ceE gwPromote = none := by decide
+
+theorem gwLookup3 : List.lookup fdZ3 gwPromote = none := by decide
+
+/-- THE STALL-CONDITION'S FAILURE for the falsifier: the adjustment passes
+all four stallCond clauses —
+- the disjointness (1000/0111 demoted and unpromoted; the escapes promoted
+  and undemoted);
+- the mass-net 7 ≤ 9;
+- the headroom: every admissible p-cube covers at most 1000 among the
+  support (each escape and 0111 pairs with p through an OFF point), and
+  1000 is demoted to 0 — the adjusted load is 0 ≤ cap − 1 = 3;
+- the slack: 1000/0111 contribute 0; the escapes exclude each other
+  pairwise (each pair brackets an OFF point), so at most one escape's
+  promoted 4 rides any admissible non-p-cube — 4 ≤ cap. -/
+theorem gwStallNeg : ¬ stallCond ceOff gwWps 4 ceP := by
+  intro hcon
+  refine hcon ⟨gwDemote, gwPromote, ?_, ?_, ?_, ?_⟩
+  · -- the disjointness
+    intro x hx hcon'
+    simp [gwWps] at hx
+    rcases hx with rfl | rfl | rfl | rfl | rfl
+    · rintro ⟨_, hdp⟩
+      rw [show List.lookup ceE gwPromote = none from gwLookupE] at hdp
+      simp at hdp
+    · rintro ⟨hc, _⟩
+      exact absurd hc (by decide)
+    · rintro ⟨hc, _⟩
+      exact absurd hc (by decide)
+    · rintro ⟨hc, _⟩
+      exact absurd hc (by decide)
+    · rintro ⟨_, hdp⟩
+      rw [show List.lookup fdZ3 gwPromote = none from gwLookup3] at hdp
+      simp at hdp
+  · -- the mass nets: the demotion budget 7 ≤ the promotion total 9
+    rw [gwD, gwP]
+  · -- the headroom
+    intro t ht hcov
+    simp only [covers] at hcov
+    have hmem := termSat_off_false t ht
+    rw [loadW_gwAdj t, ifZero t, fdZero3 t]
+    have r1 : termSat t ceZ1 = false :=
+      false_of_ne_true fun hc => offHit_false t ceZ1 ceP ceO1 ceO1_mem interZ1P hc hcov hmem
+    have r2 : termSat t ceZ2 = false :=
+      false_of_ne_true fun hc => offHit_false t ceZ2 ceP ceO1 ceO1_mem interZ2P hc hcov hmem
+    have r3 : termSat t ceZ3 = false :=
+      false_of_ne_true fun hc => offHit_false t ceZ3 ceP ceO2 ceO2_mem interZ3P hc hcov hmem
+    simp [r1, r2, r3]
+  · -- the slack
+    intro t ht hnc
+    have hmem := termSat_off_false t ht
+    rw [loadW_gwAdj t, ifZero t, fdZero3 t]
+    by_cases h1 : termSat t ceZ1 = true
+    · have r2 : termSat t ceZ2 = false :=
+        false_of_ne_true fun hc => offHit_false t ceZ1 ceZ2 ceO1 ceO1_mem inter12 h1 hc hmem
+      have r3 : termSat t ceZ3 = false :=
+        false_of_ne_true fun hc => offHit_false t ceZ1 ceZ3 ceO2 ceO2_mem inter13 h1 hc hmem
+      simp [h1, r2, r3]
+    · have r1 : termSat t ceZ1 = false := false_of_ne_true h1
+      by_cases h2 : termSat t ceZ2 = true
+      · have r3 : termSat t ceZ3 = false :=
+          false_of_ne_true fun hc => offHit_false t ceZ2 ceZ3 ceO3 ceO3_mem inter23 h2 hc hmem
+        simp [r1, h2, r3]
+      · have r2 : termSat t ceZ2 = false := false_of_ne_true h2
+        by_cases h3 : termSat t ceZ3 = true
+        · simp [r1, r2, h3]
+        · have r3 : termSat t ceZ3 = false := false_of_ne_true h3
+          simp [r1, r2, r3]
+
+/-- **THE KERNEL-CHECKED FALSIFIER** of `stall_failure_explained_fullCS`:
+the instance below satisfies EVERY hypothesis of the full-CS soundness half
+— cap = 4, mass M = 10 at the fractional rung 2·M = 20 = 4·(2·2+1) (s = 2),
+fresh entering point p = 0000, well-formed support
+{1000:4, 0011:1, 0101:1, 0110:1, 0111:3}, OFF = {0001, 0010, 0100}, a
+genuine collision via 1000 through `*000`, tightness, and FULL
+complementary slackness — and yet its stall-condition FAILS: the
+adjustment (demote 1000 and 0111; promote 0011/0101/0110 by 3 each) nets
+the mass (7 ≤ 9) while every p-covering admissible cube sits at 0 ≤ cap−1
+and every other admissible cube at ≤ cap (the escapes pairwise exclude
+each other, so no cube rides two promoted 4s). The tight-cube multiplicity
+of the demoted 0111 — it lies in the tight cube of EACH of the three
+promoted escapes (`0*11`, `01*1`, `011*`, each at load 4 = cap) — is what
+pays the p-cube's forced drop: the drop 3 is single-counted in the
+demotion budget while serving three rise-forcing cubes. The
+`stall_failure_explained_fullCS` statement is therefore REFUTED as stated;
+its §6 proof route (through the certificate, itself refuted at §6½) is
+unfillable, and no certificate-shaped intermediate can close it (any
+family covering all three promoted points covers 0111 with weight ≥ 3).
+Any repair must add a premise bounding the demote class's tight-cube
+multiplicity — a hypothesis strictly stronger than full CS. **No P vs NP
+claim.** -/
+theorem stall_failure_explained_fullCS_refuted :
+    ∃ (off : List (List Bool)) (wps : List (List Bool × Nat)) (cap : Nat)
+        (p : List Bool) (s : Nat),
+      (1 ≤ cap) ∧
+      (∀ t : List Lit, admissible t off = true → loadW t wps ≤ cap) ∧
+      (2 * dualMass wps = cap * (2 * s + 1)) ∧
+      (p ∉ wps.map Prod.fst ∧ p ∉ off) ∧
+      (∀ x ∈ wps, x.1 ∉ off) ∧
+      (∃ q : List Bool, q ∈ wps.map Prod.fst ∧ ∃ t : List Lit,
+        collide t off q p = true) ∧
+      (∀ q : List Bool, q ∈ wps.map Prod.fst → ∀ t : List Lit,
+        admissible t off = true → covers t q = true → covers t p = true →
+        loadW t wps = cap) ∧
+      (∀ q : List Bool, q ∈ wps.map Prod.fst → ∃ t : List Lit,
+        admissible t off = true ∧ covers t q = true ∧ loadW t wps = cap) ∧
+      ¬ stallCond off wps cap p := by
+  refine ⟨ceOff, gwWps, 4, ceP, 2, by norm_num, gwFeasible, ?_, gwFresh,
+    gwWellFormed, gwCol, gwTight, gwFullCS, gwStallNeg⟩
+  · -- the fractional rung: 2·10 = 20 = 4·(2·2+1)
+    rw [gwM]
+    omega
+
 end Dual

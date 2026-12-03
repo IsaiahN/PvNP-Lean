@@ -16103,3 +16103,11 @@ SEMANTICS, not the pricing's intent. STILL IN FLIGHT: K3 (the
 direct route), N's census done (the lanes emptying), the sweep
 holding.
 - No P vs NP claim. Circle unchanged.
+
+RUN 441 - THE MONITORING BEAT: the sweep at its healthiest yet (the
+children ~925-1030 MB each, total ~3.4 GB - the gc patch returning
+memory as the cycles churn; CPUmin 150 each, the grind deep; no JSONL
+rows yet). BR3-c-alpha in its read phase (BridgeUnrestricted.lean not
+yet created - it has 4 files to absorb). K3 (the direct route) in
+flight. The falsifier watch armed.
+- No P vs NP claim. Circle unchanged.
