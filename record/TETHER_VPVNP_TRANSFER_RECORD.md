@@ -15686,3 +15686,43 @@ lines, 10 sorries + one in-flight error at line 387 - the active
 authoring, untouched by the MAIN). K2 + BR3-a still in flight (no
 visible file deltas yet). No JSONL rows yet.
 - No P vs NP claim. Circle unchanged.
+
+RUN 425 - SUBAGENT O LANDED: THE ROUTE B PREP COMPLETE (verified: Block5e
+compiles exit 0, 459 lines; the THREE intended sorries are D1/D2/D3 -
+the named structural helpers; the earlier grep's extra hits are the
+docstring's sorry-references): THE DECOMPOSITION: (1) THE PROVABLE
+HALVES KERNEL-CLEAN: the freshness + length halves close free
+(TowerEnters carries them as conjuncts); termSat_congr (a full-width
+term firing on the ON tip fires on any point agreeing at every
+fixed-literal index); dnfVal_congr_ball (THE TRANSFER ENGINE: a
+full-width head-locked term-list saying TRUE on the ON tip says TRUE on
+the ball point - notably IsTowerPoint's alternation NOT consumed, only
+BallAdj + the tip's ON-ness); misclass_of_headLocked (the hard half
+CONDITIONALLY CLOSED: the (F)-pair => says TRUE on the tip =>
+head-lock carries it to p => TowerEnters' satOfBits p = false turns it
+into the err); ball_radius_pos + ball_tail_diff (THE RADIUS DATA ARE
+FREE - NO EMPIRICAL INPUT: freshness + head agreement + equal lengths
+force 2k < n and exhibit the tail position - the derivability surprise
+banked); headLocked_of_covering (the packing-form -> the head-lock
+form); towerEnters_batch (the singleton batch, kernel-clean);
+(2) THE DELIVERABLE: towerEnters_selC matching trackInvC_step's hF
+VERBATIM + towerEnters_step (concluding the ACTUAL TrackInvC (s+1)) +
+step_exists_of_towerEnters - ALL conditional ONLY on D1+D2 (or D3);
+(3) THE THREE NAMED HELPERS, EACH CONSUMING A PRECISE SWEEP DATUM: D1
+tail_headLocked_of_shape (the old s-term tail pins no literal at
+position >= 2k; the falsifier: one WITNESS row whose tail term pins a
+tail literal), D2 repair_headLocked_of_shape (the repairing term is
+head-locked; the isodiametric half: a tail-pinned repair cube splits
+the ball), D3 ball_radius_covering (the union, packing form: every
+(F)-pair term is Lit.any beyond the tower head). THE INSTRUMENT GAP
+NOTED: the WITNESS rows' cover TERMS are not printed by the
+orchestrator (only the supports + nu*) - the D1/D2 checks need either
+a covers-printing instrument extension or a small-window direct check
+(the toy windows s=2,3 at n=8/10 - a new light instrument, queued).
+THE STEP-2 ATTACK'S SHAPE IS NOW FULLY SCAFFOLDED: the sweep's rows
+land -> D1/D2's datum checked -> the helpers proved or refuted ->
+towerEnters_selC -> SelC -> ONE LINE to trackInvC_all_conditional.
+STILL IN FLIGHT: K2 (the Farkas certificate), N (the census half
+running), BR3-a (the AC0 schema). The sweep's envelope holding
+(~6.4 GB, the children just under the 2.5 GB line).
+- No P vs NP claim. Circle unchanged.
