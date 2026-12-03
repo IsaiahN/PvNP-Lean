@@ -14757,3 +14757,26 @@ decision executed): the n=16 SUSPENDED - the salvage banked; the
 remainder (s=20..24 + the full A-set reruns) = the victory-lap list;
 the CRITICAL PATH: the Mathlib gateway session -> the body's proofs.
 - No P vs NP claim. Circle unchanged.
+
+RUN 384 - THE PROOF-WORK RESUMED (the n=16 probe SUSPENDED per the user's decision - the
+sweep killed, the salvage banked (run 383), the remainder on the victory-lap list;
+ONE residual python (the tau_lit census grind - left to complete)). THE PROOF-WORK'S
+REMAINING MAP (the honest census): the Lean files' named sorries: Block1b (9: the
+adjustDelta_decomp's disjointness-case, the toolkit's bookkeeping cluster
+(dualMass_map_adjustOne, the map-lift, the composition, adjustOneNat_id's
+demoted-case, the totalDelta-bridge's two), the q-match, the demote-side bridge,
+O1'), Block3 (2: the counting-selection's two halves), Block4 (1: the one_step's
+wiring), Block5 (1: the closure) = 13 named remainders, ALL routed to the Mathlib
+gateway. THE ORDER OF WHAT REMAINS (the plain list):
+1. THE MATHLIB GATEWAY SESSION (the solo build - the 47GB-scale event): unblocks
+   every named remainder at once (the lia + the simp_set + the List-API + the
+   LP-duality machinery).
+2. THE GATEWAY'S CLOSURES IN SEQUENCE: B3's two (the trivial List-API lemmas);
+   B1b's nine (the tactic-bookkeeping cluster + the totalDelta-bridge's two
+   membership inductions); B4's one_step wiring; B5's closure wiring.
+3. THE GENERAL CASE LANDS: TrackInv for all s, all n (B5's theorem proven).
+4. B2'S LEAN BLOCK (the deepest - the stall-characterization's LP-duality
+   formalization; the paper-form banked run 355) - after the gateway (the LP
+   machinery needed).
+5. THE FRONTIER (the circuit substrate, the verification lap).
+- No P vs NP claim. Circle unchanged.
