@@ -14174,3 +14174,21 @@ identified from the data; the substrate; the monotonicity; the per-element
 arithmetic; the spines); the remainders are bookkeeping-tactic work. THE
 LANES: the probe's workers continue (no n=16 landings yet).
 - No P vs NP claim. Circle unchanged.
+
+RUN 347 - O2''S BOOKKEEPING CORE PROVEN (the body's biggest Lean landing yet):
+the final omega CLOSED via the explicit cast-normalized bridges (k1-k4:
+the per-element identity, the adjustOne.snd-accumulator bridge, the
+totalDelta-tail bridge, the ih's append-identity) - dualMass_map_adjustOne
+PROVEN (kernel-checked): the adjusted list's mass plus the total delta
+equals the old mass, for ANY demote/promote classes. THE B1b LEDGER NOW:
+O3' (the monotonicity) PROVEN; the per-element delta identity PROVEN;
+foldl_mass_gen PROVEN; dualMass_append PROVEN; foldl_int_gen PROVEN;
+dualMass_map_adjustOne PROVEN - SIX kernel-checked pieces, the adjustment
+rule's arithmetic COMPLETE. THE REMAINING B1b: the demote-LIST bookkeeping
+(the Sigma over the demote/promote lists vs the membership - the
+adjust_mass assembly on top of the proven core) and O1' (the exchange-set
+existence - the counting-selection target). THE BODY'S STATE: B1's
+mechanism is formalized and arithmetic-complete; the assembly is next.
+THE LANES: the probe's workers continue (no n=16 landings yet - the rungs
+are the program's longest computations).
+- No P vs NP claim. Circle unchanged.

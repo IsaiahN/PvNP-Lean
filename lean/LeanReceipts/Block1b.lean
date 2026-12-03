@@ -153,12 +153,27 @@ theorem dualMass_map_adjustOne (demote : List (List Bool))
       (adjustOne demote promote x).snd
     have he := foldl_int_gen (fun x => adjustDelta demote promote x) tl
       (adjustDelta demote promote x)
-    -- THE NAMED REMAINDER (run 346): the final omega needs the atom-bridges
-    -- (hc: the x.snd-accumulator; hd2: the adjustOne.snd-accumulator; he: the
-    -- totalDelta tail; the ih) chained explicitly - the linear system IS the
-    -- identity; the next session's first item. The goal's exact form:
-    --   ↑x.snd + ↑(foldl f adjustOne.snd (map tl)) + ↑adjustDelta.x + d-form
-    --   = ↑x.snd + ↑dualMass tl, via adjustOne_delta (c + e = a), hd2, he, ih.
-    sorry
+    -- THE EXPLICIT BRIDGES (the linear chain, hand-verified):
+    have k1 : (((adjustOne demote promote x).snd : Nat) : Int)
+        + (adjustDelta demote promote x : Int) = (x.snd : Int) :=
+      by exact_mod_cast adjustOne_delta demote promote x
+    have k2 : (((List.foldl (fun acc pr => acc + pr.snd)
+          (adjustOne demote promote x).snd
+          (List.map (adjustOne demote promote) tl)) : Nat) : Int)
+        = (((adjustOne demote promote x).snd : Nat) : Int)
+          + (((List.foldl (fun acc pr => acc + pr.snd) 0
+          (List.map (adjustOne demote promote) tl)) : Nat) : Int) :=
+      by exact_mod_cast hd2
+    have k3 : ((List.foldl (fun acc x => acc + adjustDelta demote promote x)
+          (adjustDelta demote promote x) tl) : Int)
+        = (adjustDelta demote promote x : Int)
+          + ((List.foldl (fun acc x => acc + adjustDelta demote promote x) 0 tl) : Int) :=
+      by exact_mod_cast he
+    have k4 : (((List.foldl (fun acc pr => acc + pr.snd) 0
+          (List.map (adjustOne demote promote) tl)) : Nat) : Int)
+        + ((List.foldl (fun acc x => acc + adjustDelta demote promote x) 0 tl) : Int)
+        = (((dualMass tl) : Nat) : Int) := by
+      exact_mod_cast ih
+    omega
 
 end Dual
