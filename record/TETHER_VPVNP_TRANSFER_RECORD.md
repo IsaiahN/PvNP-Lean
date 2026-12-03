@@ -15397,3 +15397,9 @@ inside the budget; CPUmin 18.8 each, the grind healthy). Zero zombies.
 Subagent K (B2's full-CS restatement) in flight. No verdict rows yet
 (the rungs are deep in the LP cycles).
 - No P vs NP claim. Circle unchanged.
+
+RUN 413 - THE MONITORING BEAT: the 3-worker envelope holds (~5.8 GB
+total: the parent 400 MB + 3 children ~1813 MB each; CPUmin 38.7 each,
+the grind deep); zero zombies; no verdict rows yet. Subagent K (B2's
+full-CS extraction) in flight - the budget argument's Lean session.
+- No P vs NP claim. Circle unchanged.
