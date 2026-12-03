@@ -85,12 +85,12 @@ theorem adjustOne_delta (demote : List (List Bool))
     (adjustOne demote promote x).snd + (adjustDelta demote promote x) = x.snd := by
   unfold adjustOne adjustDelta
   by_cases hd : demote.contains x.1
-  · simp only [hd, if_true]
+  · simp only [hd, ite_true]
     omega
-  · simp only [hd, if_false]
+  · simp only [hd, ite_false]
     cases hlookup : promote.lookup x.1 with
     | none => simp
-    | some dp => simp; omega
+    | some dp => simp
 
 /-- The accumulator-general foldl lemma — PROVEN (run 345). -/
 theorem foldl_mass_gen (l : List (List Bool × Nat)) (a : Nat) :
@@ -160,12 +160,13 @@ theorem adjustDelta_decomp (demote : List (List Bool))
             | none => 0) := by
   unfold adjustDelta
   by_cases hd : demote.contains x.1
-  · simp only [hd, if_true]
-    -- THE NAMED REMAINDER (run 367): the disjointness-case's bookkeeping
-    -- (the promotion's absence via the disjointness — the absurd-form's
-    -- type-matching). The all-Nat section below is the robust form.
-    sorry
-  · simp only [hd, if_false]
+  · simp only [hd, ite_true]
+    -- the disjointness kills the promotion-arm: the lookup must be `none`,
+    -- so the match contributes 0 and the identity is immediate.
+    cases hlookup : promote.lookup x.1 with
+    | none => simp
+    | some dp => exact (hdisj ⟨hd, dp, hlookup⟩).elim
+  · simp only [hd, ite_false]
     cases hlookup : promote.lookup x.1 with
     | none => simp
     | some dp => simp
@@ -218,9 +219,27 @@ theorem dualMass_map_adjustOne (demote : List (List Bool))
     (promote : List (List Bool × Nat)) (l : List (List Bool × Nat)) :
     ((dualMass (l.map (adjustOne demote promote)) : Nat) : Int)
       + totalDelta demote promote l = (dualMass l : Int) := by
-  sorry  -- THE NAMED REMAINDER (the cast-bookkeeping — the all-Nat section
-         -- below is the robust form; this Int-form's final omega is the
-         -- cast-alignment pass, the Mathlib gateway's item)
+  induction l with
+  | nil => simp [dualMass, totalDelta]
+  | cons x tl ih =>
+    have hpiece := adjustOne_delta demote promote x
+    unfold dualMass totalDelta at ih ⊢
+    simp only [List.map_cons, List.foldl_cons, Nat.zero_add] at ⊢
+    have hD : List.foldl (fun acc pr => acc + pr.2) (adjustOne demote promote x).2
+        (tl.map (adjustOne demote promote))
+      = (adjustOne demote promote x).2
+        + List.foldl (fun acc pr => acc + pr.2) 0 (tl.map (adjustOne demote promote)) :=
+      foldl_mass_gen _ _
+    have hE : List.foldl (fun acc y => acc + adjustDelta demote promote y)
+        (0 + adjustDelta demote promote x) tl
+      = (0 + adjustDelta demote promote x)
+        + List.foldl (fun acc y => acc + adjustDelta demote promote y) 0 tl :=
+      foldl_int_gen _ _ _
+    have hC : List.foldl (fun acc pr => acc + pr.2) x.2 tl
+      = x.2 + List.foldl (fun acc pr => acc + pr.2) 0 tl := foldl_mass_gen _ _
+    rw [hD, hE, hC] at ⊢
+    push_cast at ⊢
+    omega
 
 /-- The demoted part, all-Nat. -/
 def demotedPartNat (demote : List (List Bool)) (wps : List (List Bool × Nat)) :
@@ -259,16 +278,12 @@ theorem adjustOneNat_id (demote : List (List Bool))
   unfold adjustOneNat demotedPartAt promotedPartAt
   by_cases hd : demote.contains x.1
   · simp only [hd, ite_true]
-    have hprom0 : promotedPartAt promote x = 0 := by
-      rw [promotedPartAt]
-      cases hlookup : promote.lookup x.1 with
-      | none => rfl
-      | some dp => exact (hdisj ⟨hd, dp, hlookup⟩).elim
-    -- THE NAMED REMAINDER (run 370): the demoted-case's tactic bookkeeping -
-    -- the promotedPartAt's rw-visibility after the unfold (the hprom0's
-    -- rewrite can't fire on the unfolded form). The Mathlib gateway's
-    -- session (the simp_set + lia) closes this cluster.
-    sorry
+    -- the disjointness kills the promotion-arm directly on the goal's
+    -- match-scrutinee: cases exposes it, the none-case is rfl-arithmetic,
+    -- the some-case is the absurd.
+    cases hlookup : promote.lookup x.1 with
+    | none => simp
+    | some dp => exact (hdisj ⟨hd, dp, hlookup⟩).elim
   · simp only [hd, ite_false]
     cases hlookup : promote.lookup x.1 with
     | none => simp
@@ -282,11 +297,38 @@ theorem dualMass_map_lift (demote : List (List Bool))
   induction wps with
   | nil => simp [dualMass, demotedPartNat, promotedPartNat]
   | cons x tl ih =>
-    -- THE NAMED REMAINDER (run 370, the third round): the lift's cons-case's
-    -- tactic bookkeeping. The statement is the class-level content (banked);
-    -- the arithmetic is hand-verified (the per-element identity + the ih
-    -- compose linearly). The robust route: the Mathlib gateway's lia.
-    sorry
+    -- the per-element identity + the ih compose linearly: the four
+    -- accumulator-instances (foldl_mass_gen for the massf-fold,
+    -- foldl_gen for the demf/promf-folds) chain into omega.
+    have hval : ¬ (demote.contains x.1 = true ∧ ∃ dp, promote.lookup x.1 = some dp) :=
+      hdisj x (by simp)
+    have hpiece := adjustOneNat_id demote promote x hval
+    simp only [demotedPartAt, promotedPartAt] at hpiece
+    have ih' : dualMass (tl.map (adjustOneNat demote promote)) + demotedPartNat demote tl
+        = dualMass tl + promotedPartNat promote tl :=
+      ih (fun y hy => hdisj y (by simp [hy]))
+    unfold dualMass demotedPartNat promotedPartNat at ih' ⊢
+    simp only [List.map_cons, List.foldl_cons, Nat.zero_add] at ⊢
+    have hD : List.foldl (fun acc pr => acc + pr.2) (adjustOneNat demote promote x).2
+        (tl.map (adjustOneNat demote promote))
+      = (adjustOneNat demote promote x).2
+        + List.foldl (fun acc pr => acc + pr.2) 0 (tl.map (adjustOneNat demote promote)) :=
+      foldl_mass_gen _ _
+    have hB : List.foldl (fun acc y => acc + (if demote.contains y.1 then y.snd else 0))
+        (if demote.contains x.1 then x.snd else 0) tl
+      = (if demote.contains x.1 then x.snd else 0)
+        + List.foldl (fun acc y => acc + (if demote.contains y.1 then y.snd else 0)) 0 tl :=
+      foldl_gen _ _ _
+    have hC : List.foldl (fun acc pr => acc + pr.2) x.2 tl
+      = x.2 + List.foldl (fun acc pr => acc + pr.2) 0 tl := foldl_mass_gen _ _
+    have hE : List.foldl (fun acc y => acc +
+          (match promote.lookup y.1 with | some dp => dp | none => 0))
+        (match promote.lookup x.1 with | some dp => dp | none => 0) tl
+      = (match promote.lookup x.1 with | some dp => dp | none => 0)
+        + List.foldl (fun acc y => acc +
+          (match promote.lookup y.1 with | some dp => dp | none => 0)) 0 tl :=
+      foldl_gen _ _ _
+    omega
 
 /-- THE ADJUST_MASS IDENTITY (run 369, the all-Nat composition — the
 cast-pass CLOSED without the gateway): the composition via the map-level
@@ -302,13 +344,17 @@ theorem adjust_mass (wps : List (List Bool × Nat))
       = demotedPartNat demote wps - promotedPartNat promote wps) :
     dualMass (adjust wps entries demote promote) + demotedPartNat demote wps
       = dualMass wps + promotedPartNat promote wps + dualMass entries := by
-  -- THE NAMED REMAINDER (run 370): the composition's cast-bookkeeping -
-  -- DEPENDS ON dualMass_map_lift's cons-case (the tactic bookkeeping above),
-  -- which bottoms out in adjustOneNat_id's demoted-case - the cluster is
-  -- ROUTED TO THE MATHLIB GATEWAY (the simp_set + lia close the whole
-  -- cluster: this composition + the map-lift + the per-element case +
-  -- B3's sorries + B2's Lean work). The math is hand-verified throughout.
-  sorry
+  -- the composition: dualMass_append splits the adjust-list into the
+  -- mapped part and the entries; the map-identity bridges adjustOne to
+  -- adjustOneNat (the two defs are the same body); the map-level lift
+  -- (dualMass_map_lift) then closes it. The hTD hypothesis is not needed
+  -- for this form of the composition.
+  unfold adjust
+  have hmap := dualMass_append (wps.map (adjustOne demote promote)) entries
+  have hsame : dualMass (wps.map (adjustOne demote promote))
+      = dualMass (wps.map (adjustOneNat demote promote)) := rfl
+  have hlift := dualMass_map_lift demote promote wps hdisj
+  omega
 
 
 /-- THE Q-MATCH LEMMA (run 377, the demote-side bridge's core): the foldl

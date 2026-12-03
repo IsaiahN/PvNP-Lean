@@ -14952,3 +14952,16 @@ VICTORY-LAP'S SCOPE-NOTE: the B3 session's discovered fix-patterns
 ALL subsumed by Mathlib's direct lemmas — the banked structure's
 value was the scaffold, the closures' actual cost: 3 passes.
 - No P vs NP claim. Circle unchanged.
+
+RUN 391 - SUBAGENT B LANDED + SUBAGENT C SPAWNED (the parallel ledger's second landing):
+Subagent B's work VERIFIED: B1b compiles (exit 0) with only 4 sorries
+(down from 9 — the lia-cluster's 5 CLOSED: the composition's cast-pass,
+the map-identity's Int-form, the map-lift's cons-case, adjustOneNat_id's
+demoted-case, the decomposition's disjointness-case — the lia's
+mixed-cast bookkeeping closed them as predicted). THE TALLY: 7 of 13
+closed (A's 2 + B's 5). Subagent C SPAWNED
+(ses_dc3b58c64ffenc1YMIczt6b2Ps): the membership bridges' 4 remaining
+(the q-match, the demotedPart_bridge, the totalDelta_bridge's two — the
+foldl-toolkit's proven pieces as the tools + the pairwise-distinctness
+forms). Subagent D (B2's sub-splits) queued after C.
+- No P vs NP claim. Circle unchanged.
