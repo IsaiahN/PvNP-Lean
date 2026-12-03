@@ -51,20 +51,20 @@ is the form whose eval identity holds — this session banks the
 identity-compatible form and records the discrepancy openly.
 
 **THE CONSTANT-GATE CRUX, RESOLVED.** A fully-junk gate (every wire
-≥ n) normalizes to a CONSTANT gate: `wires = []`, `tt = [g.tt.getD 0
-false]` (`junk_gate_normalized`). If the constant is FALSE the gate is
-inert on width-n inputs (`junk_gate_harmless`); if TRUE it fires
-EVERYWHERE (`junk_const_true_fires`). A constant-TRUE gate errs on
-every OFF-labeled point, so it does NOT defeat resistance — it only
+≥ n) normalizes to a CONSTANT gate: `wires = []`, constant
+`g.tt.getD 0 false` (`junk_gate_normalized`). If the constant is FALSE
+the gate is inert on width-n inputs (`junk_gate_harmless`); if TRUE it
+fires EVERYWHERE (`junk_const_true_fires`). A constant-TRUE gate errs
+on every OFF-labeled point, so it does NOT defeat resistance — it only
 forces the certificate to carry an OFF point, and `resistsC_offPoint`
 proves `B5C.ResistsC cert (s·2^w)` at `s ≥ 1` forces exactly that (the
 all-any full-width term fires everywhere, so an all-ON certificate
 cannot resist). THE CRUX CLOSES CLEANLY: no class discipline is
 needed, the junk decision "handle in the transport" survives verbatim,
 and the unrestricted resistance is stated over the FULL class with NO
-exclusion. (The task-brief's worry — "a constant-TRUE circuit errs
-nowhere" — is true only of ALL-ON certificates, which no resisting
-`ResistsC` certificate is.)
+exclusion. (The brief's worry — "a constant-TRUE circuit errs nowhere"
+— is true only of ALL-ON certificates, which no resisting `ResistsC`
+certificate is.)
 
 §2. THE UNRESTRICTED TRANSPORT (closing RR2). `ResistsRichUnrestricted
 cert s w` = every rich circuit of richSize `s` with support ≤ `w` —
@@ -76,7 +76,7 @@ points the resistance clause quantifies over), then the normalized
 circuit is full-width (`normalizeRich_richWidth`) at the same richSize
 (`normalizeRich_size`) and support ≤ w (`normalizeRich_supportW`), so
 BR3-b's flattening + padding argument fires verbatim. The banked
-consumptions re-state width-free (§4).
+consumptions re-state width-free (§5).
 
 §3. THE AC0CIRC3 DICHOTOMY (BR3-a's R3/R4, the prefix side). On a
 width-n input a middle gate `t` reads wire `j` as `a.getD j false`; for
@@ -98,9 +98,10 @@ or ≡ a full-width term.
 §4. THE TRANSPORTS. `err_embedDNF_of_resistsC_unrestricted` closes R3
 (the unrestricted embedding transport: no width side condition on the
 attacking terms — the junk gates are handled IN the transport, they are
-just data `ResistsC` already quantifies over). `resistsAC0m1_of_resistsCirc`
-closes R4's M1 direction (typed circuit resistance ⇒ wire reading
-resistance, uniform certs); `resistsAC0size_of_resistsC` and
+just data `ResistsC` already quantifies over).
+`resistsAC0m1_of_resistsCirc` closes R4's M1 direction (typed circuit
+resistance ⇒ wire reading resistance, uniform certs);
+`resistsAC0size_of_resistsC` / `resistsAC0size_of_resistsCirc` and
 `resistsC_of_resistsAC0size` close R4's gate-count direction in both
 directions. The banked rich consumptions re-state width-free (§5).
 
@@ -115,6 +116,8 @@ is a banked negative.
 
 set_option maxHeartbeats 100000000
 
+deriving instance DecidableEq for Lit
+
 /-! ### 0. Small list helpers (the bookkeeping the identities consume) -/
 
 /-- `(l.map f).any p = l.any (fun x => p (f x))` — the any-through-map
@@ -124,12 +127,12 @@ theorem list_any_map {α β : Type} (f : α → β) (p : β → Bool) :
   intro l
   induction l with
   | nil => rfl
-  | cons x xs ih => simp only [List.map_cons, List.any_cons]; rw [ih]; rfl
+  | cons x xs ih => simp only [List.map_cons, List.any_cons, ih]
 
 /-- The any-through-pointwise congruence. -/
 theorem list_any_congr {α : Type} (f g : α → Bool) : ∀ l : List α,
     (∀ x ∈ l, f x = g x) → l.any f = l.any g := by
-  intro f g l
+  intro l
   induction l with
   | nil => intro _; rfl
   | cons x xs ih =>
@@ -156,17 +159,19 @@ theorem getD_map_at : ∀ (l : List Nat) (f : Nat → Bool) (j : Nat), j < l.len
       show (xs.map f).getD j' false = f (atIdx xs j')
       exact ih f j' (by simp only [List.length_cons] at hj; omega)
 
-/-- The total reader into a replicate: always the replicated value. -/
-theorem atIdx_replicate [Inhabited α] : ∀ (k : Nat) (x : α) (j : Nat),
+/-- The total reader into a replicate, in bounds: the replicated value. -/
+theorem atIdx_replicate [Inhabited α] : ∀ (k : Nat) (x : α) (j : Nat), j < k →
     atIdx (List.replicate k x) j = x := by
   intro k
   induction k with
-  | zero => intro x j; cases j <;> rfl
+  | zero => intro x j hj; simp at hj
   | succ k ih =>
-    intro x j
+    intro x j hj
     cases j with
     | zero => rfl
-    | succ j' => show atIdx (List.replicate k x) j' = x; exact ih x j'
+    | succ j' =>
+      show atIdx (List.replicate k x) j' = x
+      exact ih x j' (by simp only [List.length_replicate] at hj; omega)
 
 /-- The total reader into a `take` agrees with the original list. -/
 theorem atIdx_take : ∀ (t : List Lit) (n j : Nat), j < (t.take n).length →
@@ -184,7 +189,9 @@ theorem atIdx_take : ∀ (t : List Lit) (n j : Nat), j < (t.take n).length →
       | succ j' =>
         show atIdx (xs.take m) j' = atIdx xs j'
         have hj' : j' < (xs.take m).length := by
-          simp only [List.take_cons, List.length_cons] at hj
+          rw [List.length_take] at hj
+          rw [List.length_take]
+          simp only [List.length_cons] at hj
           omega
         exact ih m j' hj'
 
@@ -198,16 +205,18 @@ theorem nodup_filter_aux : ∀ (ws : List Nat) (p : Nat → Bool), ws.Nodup →
   | cons w ws ih =>
     intro h
     obtain ⟨hnot, hnod⟩ := List.nodup_cons.mp h
-    by_cases hw : p w
-    · have hf : (w :: ws).filter p = w :: ws.filter p := by
-        simp [List.filter, hw]
+    cases hw : p w with
+    | false =>
+      have hf : (w :: ws).filter p = ws.filter p := by
+        simp only [List.filter, hw]
+      rw [hf]
+      exact ih hnod
+    | true =>
+      have hf : (w :: ws).filter p = w :: ws.filter p := by
+        simp only [List.filter, hw]
       rw [hf]
       refine List.nodup_cons.mpr ⟨fun hm => hnot ?_, ih hnod⟩
       exact List.mem_of_mem_filter hm
-    · have hf : (w :: ws).filter p = ws.filter p := by
-        simp [List.filter, hw]
-      rw [hf]
-      exact ih hnod
 
 /-! ### 1. THE RICH-SIDE NORMALIZATION: `normRow`, `normalizeRich`,
 the eval identity, the bookkeeping -/
@@ -241,14 +250,11 @@ theorem normRow_lt : ∀ (ws : List Nat) (n r' : Nat),
     intro n r' hr'
     by_cases hw : w < n
     · have hf : (w :: ws).filter (fun i => i < n) = w :: ws.filter (fun i => i < n) := by
-        simp [List.filter, hw]
+        simp only [List.filter, hw]
       rw [hf, List.length_cons] at hr'
-      have hmod : r' % 2 ^ (ws.filter (fun i => i < n)).length
-          < 2 ^ (ws.filter (fun i => i < n)).length :=
-        Nat.mod_lt r' (Nat.two_pow_pos _)
-      have hih := ih n (r' % 2 ^ (ws.filter (fun i => i < n)).length) hmod
+      have hih := ih n (r' % 2 ^ (ws.filter (fun i => i < n)).length)
+        (Nat.mod_lt r' (Nat.two_pow_pos _))
       rw [normRow_cons, if_pos hw]
-      have hmodlt : r' % 2 ^ (ws.filter (fun i => i < n)).length < 2 ^ (ws.filter (fun i => i < n)).length := hmod
       have h1 : (r' / 2 ^ (ws.filter (fun i => i < n)).length) % 2 ≤ 1 :=
         Nat.le_of_lt_succ (Nat.mod_lt _ (by decide))
       have hprod : (r' / 2 ^ (ws.filter (fun i => i < n)).length) % 2 * 2 ^ ws.length
@@ -262,11 +268,27 @@ theorem normRow_lt : ∀ (ws : List Nat) (n r' : Nat),
       rw [show (w :: ws).length = ws.length + 1 from rfl, hpow]
       omega
     · have hf : (w :: ws).filter (fun i => i < n) = ws.filter (fun i => i < n) := by
-        simp [List.filter, hw]
+        simp only [List.filter, hw]
       rw [hf] at hr'
-      rw [normRow_cons, if_neg hw, Nat.zero_mul, Nat.zero_add,
-        Nat.mod_eq_of_lt hr']
-      exact ih n r' hr'
+      rw [normRow_cons, if_neg hw, Nat.zero_mul, Nat.zero_add, Nat.mod_eq_of_lt hr']
+      refine Nat.lt_of_lt_of_le (ih n r' hr') ?_
+      rw [show (w :: ws).length = ws.length + 1 from rfl]
+      exact Nat.pow_le_pow_right (by decide) (Nat.le_succ _)
+
+/-- A gate reading only wires ≥ n evaluates its pattern index to zero
+on width-n inputs (every read wire is past the end, `false`). -/
+theorem patIdx_all_ge_zero (a : List Bool) (n : Nat) (ha : a.length = n) :
+    ∀ ws : List Nat, (∀ i ∈ ws, n ≤ i) → patIdx ws a = 0 := by
+  intro ws
+  induction ws with
+  | nil => intro _; rfl
+  | cons w ws ih =>
+    intro h
+    have hw : n ≤ w := h w (by simp)
+    show (if a.getD w false then 1 else 0) * 2 ^ ws.length + patIdx ws a = 0
+    rw [getD_offlen a w (by rw [ha]; omega), if_neg (by omega), Nat.zero_mul,
+      Nat.zero_add]
+    exact ih (fun i hi => h i (by simp [hi]))
 
 /-- **THE ROW CORRESPONDENCE (the eval identity's core)**: on a
 width-n input the pattern index over the FULL support IS the junk-zero
@@ -283,7 +305,7 @@ theorem patIdx_normRow : ∀ (ws : List Nat) (n : Nat) (a : List Bool), a.length
         < 2 ^ (ws.filter (fun i => i < n)).length := patIdx_lt _ a
     by_cases hw : w < n
     · have hf : (w :: ws).filter (fun i => i < n) = w :: ws.filter (fun i => i < n) := by
-        simp [List.filter, hw]
+        simp only [List.filter, hw]
       rw [hf, normRow_cons, if_pos hw]
       cases hb : a.getD w false with
       | false =>
@@ -294,11 +316,13 @@ theorem patIdx_normRow : ∀ (ws : List Nat) (n : Nat) (a : List Bool), a.length
               + patIdx (ws.filter (fun i => i < n)) a = _
           rw [hb]; simp
         rw [hp, Nat.div_eq_of_lt hlt, Nat.zero_mod, Nat.zero_mul,
-          Nat.mod_eq_of_lt hlt]
+          Nat.mod_eq_of_lt hlt, Nat.zero_add]
         show (if a.getD w false then 1 else 0) * 2 ^ ws.length + patIdx ws a
             = normRow ws n (patIdx (ws.filter (fun i => i < n)) a)
-        rw [hb]; simp
-        rw [ih n a ha]
+        rw [hb]
+        show 0 * 2 ^ ws.length + patIdx ws a
+            = normRow ws n (patIdx (ws.filter (fun i => i < n)) a)
+        rw [Nat.zero_mul, Nat.zero_add, ih n a ha]
       | true =>
         have hp : patIdx (w :: ws.filter (fun i => i < n)) a
             = 2 ^ (ws.filter (fun i => i < n)).length
@@ -318,35 +342,33 @@ theorem patIdx_normRow : ∀ (ws : List Nat) (n : Nat) (a : List Bool), a.length
             rw [Nat.add_comm, Nat.one_mul]
           rw [h1, Nat.add_mul_div_right _ _ (Nat.two_pow_pos _),
             Nat.div_eq_of_lt hlt, Nat.zero_add]
+        have hmodr : (2 ^ (ws.filter (fun i => i < n)).length
+              + patIdx (ws.filter (fun i => i < n)) a)
+            % 2 ^ (ws.filter (fun i => i < n)).length
+            = patIdx (ws.filter (fun i => i < n)) a := by
+          have h1 : 2 ^ (ws.filter (fun i => i < n)).length
+              + patIdx (ws.filter (fun i => i < n)) a
+              = patIdx (ws.filter (fun i => i < n)) a
+                + 1 * 2 ^ (ws.filter (fun i => i < n)).length := by
+            rw [Nat.add_comm, Nat.one_mul]
+          rw [h1, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hlt]
         have hone : 1 % 2 = 1 := by decide
-        rw [hd, hone, Nat.add_mod_right, Nat.mod_eq_of_lt hlt]
-        show 1 * 2 ^ ws.length + patIdx ws a
+        rw [hd, hone, hmodr]
+        show (if a.getD w false then 1 else 0) * 2 ^ ws.length + patIdx ws a
             = 1 * 2 ^ ws.length + normRow ws n (patIdx (ws.filter (fun i => i < n)) a)
-        rw [ih n a ha]
+        rw [hb, ih n a ha]
     · have hf : (w :: ws).filter (fun i => i < n) = ws.filter (fun i => i < n) := by
-        simp [List.filter, hw]
+        simp only [List.filter, hw]
       rw [hf, normRow_cons, if_neg hw, Nat.zero_mul, Nat.zero_add,
-        Nat.mod_eq_of_lt hlt, ih n a ha]
+        Nat.mod_eq_of_lt hlt]
       have hge : n ≤ w := by omega
       have hbit : a.getD w false = false := getD_offlen a w (by rw [ha]; omega)
       show (if a.getD w false then 1 else 0) * 2 ^ ws.length + patIdx ws a
-          = patIdx ws a
-      rw [hbit]; simp
-
-/-- An all-junk support's junk-zero row of the zero pattern is zero. -/
-theorem normRow_all_junk_zero : ∀ (ws : List Nat) (n : Nat), (∀ i ∈ ws, n ≤ i) →
-    normRow ws n 0 = 0 := by
-  intro ws
-  induction ws with
-  | nil => intro _; rfl
-  | cons w ws ih =>
-    intro h
-    have hw : ¬ w < n := by
-      by_contra hlt
-      exact h w (by simp) (by omega)
-    have hws : ∀ i ∈ ws, n ≤ i := fun i hi => h i (by simp [hi])
-    rw [normRow_cons, if_neg hw, Nat.zero_mul, Nat.zero_add, Nat.zero_mod]
-    exact ih hws
+          = normRow ws n (patIdx (ws.filter (fun i => i < n)) a)
+      rw [hbit]
+      show 0 * 2 ^ ws.length + patIdx ws a
+          = normRow ws n (patIdx (ws.filter (fun i => i < n)) a)
+      rw [Nat.zero_mul, Nat.zero_add, ih n a ha]
 
 /-- **THE RESTRICTION** (the pricing's `normalizeRich n g`): the live
 support `wires' = g.wires.filter (< n)` (the order kept, Nodup
@@ -377,8 +399,7 @@ theorem normalizeRich_tt_getD (n : Nat) (g : MidRich) (r' : Nat)
     getD_map_at (List.range (2 ^ (g.wires.filter (fun i => i < n)).length))
       (fun r => g.tt.getD (normRow g.wires n r) false) r'
       (by rw [List.length_range]; exact hr'),
-    atIdx_range (2 ^ (g.wires.filter (fun i => i < n)).length) r'
-      (by rw [List.length_range]; exact hr')]
+    atIdx_range (2 ^ (g.wires.filter (fun i => i < n)).length) r' hr']
 
 /-- **THE EVAL IDENTITY (deliverable 1)**: the restriction preserves
 the gate's value on EVERY width-n input — the row correspondence
@@ -387,7 +408,7 @@ reads there). -/
 theorem normalizeRich_eval (n : Nat) (g : MidRich) (a : List Bool) (ha : a.length = n) :
     midEvalR g a = midEvalR (normalizeRich n g) a := by
   show g.tt.getD (patIdx g.wires a) false
-      = g.tt.getD (patIdx (normalizeRich n g).wires a) false
+      = (normalizeRich n g).tt.getD (patIdx (normalizeRich n g).wires a) false
   rw [normalizeRich_wires, normalizeRich_tt,
     getD_map_at _ _ _ (by rw [List.length_range]; exact patIdx_lt _ a),
     atIdx_range _ _ (by rw [List.length_range]; exact patIdx_lt _ a),
@@ -412,17 +433,29 @@ def projBits (ws : List Nat) (n r' r : Nat) : Bool :=
 theorem projBits_iff (ws : List Nat) (n r' r : Nat) : projBits ws n r' r = true ↔
     ∀ j : Nat, j < ws.length → atIdx ws j < n →
       rowBit ws.length r j = rowBit ws.length (normRow ws n r') j := by
-  rw [projBits, List.all_eq_true]
   constructor
   · intro h j hj hw
-    have hall := h j (List.mem_range.mpr hj)
-    rw [if_pos hw, decide_eq_true_iff] at hall
-    exact hall
-  · intro h j hj
+    have hall : (List.range ws.length).all (fun j =>
+        if atIdx ws j < n then
+          decide (rowBit ws.length r j = rowBit ws.length (normRow ws n r') j)
+        else true) = true := h
+    have hall' := (List.all_eq_true.mp hall) j (List.mem_range.mpr hj)
+    rw [if_pos hw] at hall'
+    exact of_decide_eq_true hall'
+  · intro h
+    show (List.range ws.length).all (fun j =>
+      if atIdx ws j < n then
+        decide (rowBit ws.length r j = rowBit ws.length (normRow ws n r') j)
+      else true) = true
+    refine List.all_eq_true.mpr (fun j hj => ?_)
     rw [List.mem_range] at hj
-    split
-    · next hw => rw [decide_eq_true_iff]; exact h j hj hw
-    · rfl
+    by_cases hw : atIdx ws j < n
+    · rw [if_pos hw]
+      have hh := h j hj hw
+      rw [hh]
+      rfl
+    · rw [if_neg hw]
+      rfl
 
 theorem projBits_normRow (ws : List Nat) (n r' : Nat) :
     projBits ws n r' (normRow ws n r') = true :=
@@ -460,10 +493,9 @@ theorem orExtendVal_eq_pinned (n : Nat) (g : MidRich) (hc : junkConsistent n g)
     intro r hr
     obtain ⟨hrange, hproj⟩ := List.mem_filter.mp hr
     have hb : r < 2 ^ g.wires.length := List.mem_range.mp hrange
-    have hag : ∀ j : Nat, j < g.wires.length → atIdx g.wires j < n →
-        rowBit g.wires.length r j = rowBit g.wires.length (normRow g.wires n r') j :=
-      projBits_iff _ _ _ _ |>.mp hproj
-    rw [hc r (normRow g.wires n r') hb hnorm_lt hag, hv]
+    have hag := (projBits_iff g.wires n r' r).mp hproj
+    have hval := hc r (normRow g.wires n r') hb hnorm_lt hag
+    simp [hval, hv]
   | true =>
     rw [List.any_eq_true]
     exact ⟨normRow g.wires n r', hmem, hv⟩
@@ -521,7 +553,8 @@ theorem normalizeRich_richWidth (n : Nat) (c : Ac0Rich) :
   intro g hg i hi
   obtain ⟨g0, _, rfl⟩ := List.mem_map.mp hg
   rw [normalizeRich_wires] at hi
-  exact (List.mem_filter.mp hi).2
+  have h2 := List.mem_filter.mp hi
+  exact of_decide_eq_true h2.2
 
 /-! #### The constant-gate crux (deliverable 5): resolved from patIdx -/
 
@@ -534,27 +567,20 @@ theorem junk_gate_normalized (n : Nat) (g : MidRich) (hjunk : ∀ i ∈ g.wires,
     (a : List Bool) (ha : a.length = n) :
     (normalizeRich n g).wires = [] ∧
       midEvalR (normalizeRich n g) a = g.tt.getD 0 false := by
-  refine ⟨by rw [normalizeRich_wires]; exact List.filter_eq_nil_iff.mpr
-    (fun i hi => not_not.mpr (fun h => hjunk i hi (by omega))), ?_⟩
-  rw [normalizeRich_eval n g a ha]
-  show g.tt.getD (patIdx g.wires a) false = g.tt.getD 0 false
-  have hpat : patIdx g.wires a = 0 := by
-    induction g.wires with
-    | nil => rfl
-    | cons w ws ih =>
-      have hw : n ≤ w := hjunk w (by simp)
-      show (if a.getD w false then 1 else 0) * 2 ^ ws.length + patIdx ws a = 0
-      rw [getD_offlen a w (by rw [ha]; omega), if_neg (by omega), Nat.zero_mul,
-        Nat.zero_add]
-      have hws : ∀ i ∈ ws, n ≤ i := fun i hi => hjunk i (by simp [hi])
-      exact ih hws
-  rw [hpat]
+  refine ⟨?_, ?_⟩
+  · rw [normalizeRich_wires]
+    refine List.filter_eq_nil_iff.mpr (fun i hi => ?_)
+    exact decide_eq_false_iff_not.mpr (Nat.not_lt.mpr (hjunk i hi))
+  · rw [normalizeRich_eval n g a ha]
+    show g.tt.getD (patIdx g.wires a) false = g.tt.getD 0 false
+    rw [patIdx_all_ge_zero a n ha g.wires hjunk]
 
 /-- The constant-FALSE junk gate: inert on every width-n input. -/
 theorem junk_gate_harmless (n : Nat) (g : MidRich) (hjunk : ∀ i ∈ g.wires, n ≤ i)
     (hfalse : g.tt.getD 0 false = false) (a : List Bool) (ha : a.length = n) :
     midEvalR (normalizeRich n g) a = false := by
-  rw [junk_gate_normalized n g hjunk a ha, hfalse]
+  have h := junk_gate_normalized n g hjunk a ha
+  rw [h.2, hfalse]
 
 /-- The constant-TRUE junk gate: fires on EVERY width-n input — it errs
 on every OFF-labeled certificate point, so it does not defeat
@@ -562,7 +588,8 @@ resistance (see `resistsC_offPoint`). -/
 theorem junk_const_true_fires (n : Nat) (g : MidRich) (hjunk : ∀ i ∈ g.wires, n ≤ i)
     (htrue : g.tt.getD 0 false = true) (a : List Bool) (ha : a.length = n) :
     midEvalR (normalizeRich n g) a = true := by
-  rw [junk_gate_normalized n g hjunk a ha, htrue]
+  have h := junk_gate_normalized n g hjunk a ha
+  rw [h.2, htrue]
 
 /-- **THE OFF POINT IS FORCED BY THE S0 RECEIPT AT A POSITIVE BUDGET:**
 a uniform certificate resisting every s-term DNF with `s ≥ 1` carries an
@@ -583,13 +610,10 @@ theorem resistsC_offPoint {n : Nat} {cert : List (List Bool)} {s : Nat}
   | true =>
     exfalso
     have hval : dnfVal (List.replicate s (anyTerm n)) a = true := by
-      cases s with
-      | zero => omega
-      | succ s' =>
-        show (anyTerm n :: List.replicate s' (anyTerm n)).any
-          (fun t => termSat t a) = true
-        rw [List.any_eq_true]
-        exact ⟨anyTerm n, by simp, anyTerm_fires n a (hunif a ha)⟩
+      show (List.replicate s (anyTerm n)).any (fun t => termSat t a) = true
+      rw [List.any_eq_true]
+      refine ⟨anyTerm n, ?_, anyTerm_fires n a (hunif a ha)⟩
+      exact List.mem_replicate.mpr ⟨rfl, hs⟩
     rw [hval, hl] at hne
     simp at hne
 
@@ -649,7 +673,7 @@ theorem resistsRich_unrestricted (n : Nat) (cert : List (List Bool)) (s w : Nat)
         rw [flattenRich_fullwidth n (normalizeRich_circuit n c) t ht]; simp),
       List.nil_append,
       ← flattenRich_eval n (normalizeRich_circuit n c) a (hunif a ha) hwidth',
-      normalizeRich_circuit_eval n c a (hunif a ha)]
+      ← normalizeRich_circuit_eval n c a (hunif a ha)]
     exact hcorr a ha
   exact hne hval
 
@@ -662,33 +686,29 @@ theorem termGates_append : ∀ (xs ys : List Lit) (a : List Bool) (i : Nat),
       (termGates xs a i && termGates ys a (i + xs.length)) := by
   intro xs
   induction xs with
-  | nil => intro ys a i; simp [termGates]
+  | nil => intro ys a i; rfl
   | cons x xs ih =>
     intro ys a i
-    simp only [List.cons_append, termGates]
+    simp only [List.cons_append, List.length_cons, termGates]
     rw [ih ys a (i + 1), Bool.and_assoc,
-      show i + 1 + xs.length = i + (xs.length + 1) from by omega]
+      show i + (xs.length + 1) = i + 1 + xs.length from by omega]
 
-/-- A `Lit.one` ANYWHERE in the gate kills the wire reading's AND
-(the wire it reads is `false` past the input's end — but the AND dies
-regardless of what the wire reads, since `litGate Lit.one b` needs `b`
-true and a killing literal only needs ITS wire to read false... the
-precise statement: the AND dies iff its `Lit.one` literal's wire reads
-`false`; for a tail past the width that is always the case). -/
-theorem termGates_contains_one : ∀ (t : List Lit) (a : List Bool) (i : Nat),
-    Lit.one ∈ t → termGates t a i = false := by
+/-- A `Lit.one` at a position ≥ n kills the wire reading's AND: the
+wire reads `false` past the input's end, and `Lit.one` refuses `false`. -/
+theorem termGates_contains_one_past : ∀ (t : List Lit) (a : List Bool) (n i : Nat),
+    a.length = n → n ≤ i → Lit.one ∈ t → termGates t a i = false := by
   intro t
   induction t with
-  | nil => intro a i h; simp at h
+  | nil => intro a n i _ _ h; simp at h
   | cons x xs ih =>
-    intro a i h
+    intro a n i ha hle h
+    show (litGate x (a.getD i false) && termGates xs a (i + 1)) = false
     rw [List.mem_cons] at h
     rcases h with rfl | h'
-    · show (litGate Lit.one (a.getD i false) && termGates xs a (i + 1)) = false
-      simp [litGate, litSat]
-    · show (litGate x (a.getD i false) && termGates xs a (i + 1)) = false
-      rw [ih a (i + 1) h']
-      simp
+    · have hbit : a.getD i false = false := getD_offlen a i (by rw [ha]; omega)
+      rw [hbit]
+      rfl
+    · rw [ih a n (i + 1) ha (by omega) h', Bool.and_false]
 
 /-- A tail past the width with no `Lit.one` is satisfied: every wire it
 reads is `false`, and `zero`/`any` accept `false`. -/
@@ -707,7 +727,7 @@ theorem termGates_tail_true : ∀ (t : List Lit) (a : List Bool) (n i : Nat),
       show (true && termGates xs a (i + 1)) = true
       rw [Bool.true_and]
       exact ih a n (i + 1) ha (by omega) (fun y hy => hall y (by simp [hy]))
-    | one => exact absurd rfl (hall x (by simp))
+    | one => exact absurd rfl (hall Lit.one (by simp))
     | any =>
       rw [hbit]
       show (true && termGates xs a (i + 1)) = true
@@ -728,26 +748,27 @@ theorem termGates_true_iff : ∀ (t : List Lit) (a : List Bool) (i : Nat),
   | cons x xs ih =>
     intro a i
     constructor
-    · intro h j hj
+    · intro h
+      simp only [termGates, Bool.and_eq_true] at h
       cases j with
       | zero =>
         show litGate x (a.getD (i + 0) false) = true
-        rw [Nat.zero_add]
-        exact (Bool.and_eq_true.mp h).1
+        rw [Nat.add_zero]
+        exact h.1
       | succ j' =>
         show litGate (atIdx xs j') (a.getD (i + (j' + 1)) false) = true
-        have hxs := (Bool.and_eq_true.mp h).2
-        have hrec := (ih a (i + 1)).mp hxs j' (by simp only [List.length_cons] at hj; omega)
+        have hrec := (ih a (i + 1)).mp h.2 j'
+          (by simp only [List.length_cons] at hj; omega)
         rw [show i + (j' + 1) = (i + 1) + j' from by omega]
         exact hrec
     · intro hall
       have h1 : litGate x (a.getD i false) = true := hall 0 (by simp)
-      have h2 : termGates xs a (i + 1) = true := by
-        refine (ih a (i + 1)).mpr ?_
-        intro j' hj'
-        exact hall (j' + 1) (by simp only [List.length_cons]; omega)
       show (litGate x (a.getD i false) && termGates xs a (i + 1)) = true
-      rw [h1, h2]; rfl
+      rw [h1, Bool.true_and]
+      refine (ih a (i + 1)).mpr ?_
+      intro j' hj'
+      rw [show (i + 1) + j' = i + (j' + 1) from by omega]
+      exact hall (j' + 1) (by simp only [List.length_cons]; omega)
 
 /-- The length of the live normalized term. -/
 theorem take_append_rep_length (n : Nat) (t : List Lit) :
@@ -774,17 +795,31 @@ width-n input, the wire reading of `t` IS the typed reading of
 theorem normGate_eval (n : Nat) (t : List Lit) (a : List Bool) (ha : a.length = n) :
     midEval t a = termSat (normGate n t) a := by
   show termGates t a 0 = termSat (normGate n t) a
+  simp only [normGate]
   by_cases hj : Lit.one ∈ t.drop n
-  · rw [normGate, if_pos hj]
+  · rw [if_pos hj]
     have hsplit : t = t.take n ++ t.drop n := List.take_append_drop n t
+    have hne : t.drop n ≠ [] := fun h0 => hj (by rw [h0]; simp)
+    have hgt : n < t.length := by
+      have h2 : (t.drop n).length = t.length - n := List.length_drop n t
+      cases hdd : t.drop n with
+      | nil => exact absurd hdd hne
+      | cons y ys =>
+        have h3 : (t.drop n).length = (y :: ys).length := by rw [hdd]
+        simp only [List.length_cons, List.length_nil] at h3
+        omega
+    have htaken : (t.take n).length = n := by
+      rw [List.length_take]; omega
     rw [hsplit, termGates_append,
-      termGates_contains_one (t.drop n) a (0 + (t.take n).length) hj]
-    simp
+      termGates_contains_one_past (t.drop n) a n (0 + (t.take n).length) ha
+        (by omega) hj]
+    rw [Bool.and_false]
+    symm
     have h1 : (junkGate n).length = n + 1 := by
       show (List.replicate n Lit.any ++ [Lit.one]).length = n + 1
       simp
     exact termSat_offwidth_inert (junkGate n) a (by rw [h1, ha]; omega)
-  · rw [normGate, if_neg hj]
+  · rw [if_neg hj]
     have hsplit : t = t.take n ++ t.drop n := List.take_append_drop n t
     rw [hsplit, termGates_append]
     have hlive : termGates (t.drop n) a (0 + (t.take n).length) = true := by
@@ -799,9 +834,8 @@ theorem normGate_eval (n : Nat) (t : List Lit) (a : List Bool) (ha : a.length = 
         have htaken : (t.take n).length = n := by
           rw [List.length_take]; omega
         rw [htaken, Nat.zero_add]
-        refine termGates_tail_true (y :: ys) a n n ha (by omega) ?_
-        intro x hx h1
-        exact hj (h1 ▸ hx)
+        exact termGates_tail_true (y :: ys) a n n ha (by omega)
+          (fun x hx h1 => hj (h1 ▸ hx))
     rw [hlive, Bool.and_true]
     refine bool_eq_of_true_iff ?_
     have hfull : (t.take n ++ List.replicate (n - (t.take n).length) Lit.any).length
@@ -813,22 +847,21 @@ theorem normGate_eval (n : Nat) (t : List Lit) (a : List Bool) (ha : a.length = 
       intro j hj
       rw [hfull] at hj
       by_cases hjp : j < (t.take n).length
-      · rw [atIdx_append _ _ _ hjp, Nat.zero_add]
-        exact hpos j hjp
-      · have hj2 : atIdx (t.take n ++ List.replicate (n - (t.take n).length) Lit.any) j
-            = Lit.any := by
-          rw [atIdx_append_right _ _ _ (by omega)]
-          exact atIdx_replicate (n - (t.take n).length) Lit.any
-            (j - (t.take n).length)
-        rw [hj2]
+      · rw [atIdx_append _ _ _ hjp]
+        have hp2 := hpos j hjp
+        rw [Nat.zero_add] at hp2
+        exact hp2
+      · rw [atIdx_append_right _ _ _ (by omega),
+          atIdx_replicate _ _ (by omega)]
         simp [litGate]
     · intro hall
       refine (termGates_true_iff (t.take n) a 0).mpr ?_
       intro j hj
+      rw [Nat.zero_add]
       have hlenle : (t.take n).length ≤ n := by rw [List.length_take]; omega
       have hjn : j < n := by omega
       have hj' := hall j hjn
-      rw [atIdx_append _ _ _ hj, Nat.zero_add] at hj'
+      rw [atIdx_append _ _ _ hj] at hj'
       exact hj'
 
 /-- **THE POSITIONAL DICHOTOMY (the deliverable's named form)**: every
@@ -858,14 +891,14 @@ theorem Ac0Circ3_gate_dichotomy (n : Nat) (t : List Lit) (a : List Bool)
   by_cases hj : Lit.one ∈ t.drop n
   · refine Or.inl ⟨hj, ?_⟩
     have h1 := normGate_eval n t a ha
-    rw [normGate, if_pos hj] at h1
+    simp only [normGate, if_pos hj] at h1
     have h2 : (junkGate n).length = n + 1 := by
       show (List.replicate n Lit.any ++ [Lit.one]).length = n + 1
       simp
     rw [h1, termSat_offwidth_inert (junkGate n) a (by rw [h2, ha]; omega)]
   · refine Or.inr ⟨hj, ?_⟩
     have h1 := normGate_eval n t a ha
-    rw [normGate, if_neg hj] at h1
+    simp only [normGate, if_neg hj] at h1
     exact h1
 
 /-- **THE EXHIBIT, NORMALIZED** (Bridge's `attack_junk_alive` re-read):
@@ -876,7 +909,7 @@ so no resistance can be defeated through it. -/
 theorem attack_junk_normalized :
     termSat (normGate 2 [Lit.zero]) [false, false] = true ∧
       termGates [Lit.zero] [false, false] 0 = true :=
-  ⟨by decide, attack_junk_alive.2⟩
+  ⟨rfl, attack_junk_alive.2⟩
 
 /-! ### 4. THE TRANSPORTS: R3 and R4 closed at the embedding's sizes -/
 
@@ -901,7 +934,7 @@ theorem err_embedDNF_of_resistsC_unrestricted {n : Nat} {cert : List (List Bool)
         = terms.any (fun g => midEval g a)
     rw [list_any_map (normGate n) (fun t => termSat t a) terms]
     exact list_any_congr _ _ terms (fun t _ => by
-      rw [normGate_eval n t a (hunif a ha)]; rfl)
+      rw [normGate_eval n t a (hunif a ha)])
   obtain ⟨a, ha, hne⟩ := h (terms.map (normGate n))
     (by rw [List.length_map]; exact hlen)
   exact hne (hnorm a ha)
@@ -931,7 +964,7 @@ theorem resistsAC0m1_of_resistsCirc {n : Nat} {cert : List (List Bool)} {s : Nat
           = gs.any (fun g => midEval g a)
       rw [list_any_map (normGate n) (fun t => termSat t a) gs]
       exact list_any_congr _ _ gs (fun t _ => by
-        rw [normGate_eval n t a (hunif a ha)]; rfl)
+        rw [normGate_eval n t a (hunif a ha)])
     obtain ⟨a, ha, hne⟩ := hc' _ (by rw [List.length_map]; exact hgs)
     exact hne (hnorm a ha)
 
@@ -958,7 +991,7 @@ theorem resistsAC0size_of_resistsC {n : Nat} {cert : List (List Bool)} {s : Nat}
           = gs.any (fun g => midEval g a)
       rw [list_any_map (normGate n) (fun t => termSat t a) gs]
       exact list_any_congr _ _ gs (fun t _ => by
-        rw [normGate_eval n t a (hunif a ha)]; rfl)
+        rw [normGate_eval n t a (hunif a ha)])
     obtain ⟨a, ha, hne⟩ := h _ (by rw [List.length_map]; exact hgs)
     exact hne (hnorm a ha)
 
@@ -1023,14 +1056,24 @@ theorem resistsC_of_resistsAC0size {n : Nat} {cert : List (List Bool)} {s : Nat}
         ++ terms.filter (fun t : List Lit => t.length = n)).length = s - 1 := by
       rw [List.length_append, List.length_replicate]
       omega
-    obtain ⟨a, ha, hne⟩ := h (Ac0Circ3.mk (List.replicate
+    have hac0 : ac0Size (Ac0Circ3.mk (List.replicate
         ((s - 1) - (terms.filter (fun t : List Lit => t.length = n)).length)
         (junkGate n)
-        ++ terms.filter (fun t : List Lit => t.length = n))) hpadlen
+        ++ terms.filter (fun t : List Lit => t.length = n))) = s := by
+      show 1 + (List.replicate
+        ((s - 1) - (terms.filter (fun t : List Lit => t.length = n)).length)
+        (junkGate n)
+        ++ terms.filter (fun t : List Lit => t.length = n)).length = s
+      rw [List.length_append, List.length_replicate]
+      omega
+    obtain ⟨a, ha, hne⟩ := h _ hac0
     refine ⟨a, ha, ?_⟩
     rw [dnfVal_eq_live n terms a (hunif a ha),
-      ← dnfVal_replicate_mem t₀ (terms.filter (fun t : List Lit => t.length = n)) a
-        ht₀mem ((s - 1) - (terms.filter (fun t : List Lit => t.length = n)).length),
+      ← evalAC0_eq_dnfVal_fullwidth
+        (terms.filter (fun t : List Lit => t.length = n)) a
+        (fun t ht => by
+          have hw : t.length = n := by simpa using (List.mem_filter.mp ht).2
+          rw [hw, hunif a ha]),
       ← evalAC0_pad_front n (terms.filter (fun t : List Lit => t.length = n))
         ((s - 1) - (terms.filter (fun t : List Lit => t.length = n)).length) a
         (hunif a ha)]
@@ -1051,11 +1094,13 @@ theorem a5_rich_resists_constGates_unrestricted : ResistsRichUnrestricted A5 2 0
 
 /-- Cert5's SUPPORT-2 SINGLE GATE corner (the XOR shape), width-free. -/
 theorem cert5_rich_resists_unrestricted : ResistsRichUnrestricted Cert5 1 2 :=
-  resistsRich_unrestricted 8 Cert5 1 2 cert5_uniform cert5_resistsC5
+  resistsRich_unrestricted 8 Cert5 1 2 cert5_uniform
+    (resistsC_monotone_down cert5_resistsC5 (by omega) (by omega) (by omega))
 
 /-- Cert5's `(2, 1)` corner, width-free. -/
 theorem cert5_rich_resists_support1_unrestricted : ResistsRichUnrestricted Cert5 2 1 :=
-  resistsRich_unrestricted 8 Cert5 2 1 cert5_uniform cert5_resistsC5
+  resistsRich_unrestricted 8 Cert5 2 1 cert5_uniform
+    (resistsC_monotone_down cert5_resistsC5 (by omega) (by omega) (by omega))
 
 /-- A3set k's `(1, 0)` corner at every width k+4 — now reading ANY
 wires (the unrestricted statement is itself width-free in `n`). -/

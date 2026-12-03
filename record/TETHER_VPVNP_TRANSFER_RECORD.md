@@ -16224,3 +16224,32 @@ crux in play). BETA-PREP in its read phase (WeakDual.lean not yet
 created). K4 (the anti-multiplicity premise) in flight. The
 falsifier watch armed; D16 standing by for the rows.
 - No P vs NP claim. Circle unchanged.
+
+RUN 446 - THE TETHER PROTOCOL WIRED (the user's standing instruction):
+the WATSON procedure loaded (the skill: the question in effect terms;
+the domain census; the TETHER search PRIMARY - the figures at
+github.com/IsaiahN/tether, cite Fig N :line verbatim; the world
+SECONDARY, corroboration only; triangulate; decide with the
+cost-if-wrong; record the lineage) + the README read (the figures =
+a recursive, domain-agnostic, self-consistent barrier theorem /
+metalaw; they outrank everything else in the repo). THE HEARTBEAT
+UPDATED (aut_23e16548e001Xv1YTucGsq2xFI): the DIRECTION PROTOCOL
+section added - when stalled on the same joint >2 beats or facing a
+direction question, RUN WATSON BEFORE CHOOSING; the rung-limit
+analyses ARE the barrier-theorem shape (Fig 6/8/9: what is
+unreachable from what we hold and what would have to be imported).
+THE MAPPING OBSERVED (recorded, striking): the campaign's
+discipline already mirrors the figures - the KERNEL is the ground
+(Fig 2/10/11: agreement is not evidence, the ground decides; our
+kernel-checks are exactly that); the FALSIFIER FIRINGS are verdicts
+not silence (Fig 9: unreachable, reported as unreachable - the
+island-start law's death, the multiplicity obstruction); CLOSURE IS
+IDEMPOTENT (Fig 8: no search however long adds an atom - the user's
+own point about the tau_lit grinds: the general case must be
+IMPORTED, the step's structure, not enumerated); THE BRIDGE RUNGS
+ARE IMPORTS (Fig 6: the only operator that moves the wall); THE
+LOCKSTEP (Fig 13: composition across the two kinds never within
+one - the kernel-checks and the empirical falsifiers in lockstep,
+neither senior). STILL IN FLIGHT: K4, BR3-c-alpha, BETA-PREP; the
+sweep grinding (~5.9 GB, CPUmin 169); no JSONL rows yet.
+- No P vs NP claim. Circle unchanged.
