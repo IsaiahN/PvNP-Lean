@@ -1,0 +1,12 @@
+import Mathlib.Tactic
+#check @Bool.or_eq_true_iff
+#check @Bool.and_eq_true_iff
+#check @Bool.or_eq_true
+#check @Bool.and_eq_true
+#check @beq_iff_eq
+#check @List.all_eq_true
+#check @List.mem_append
+#check @List.not_mem_nil
+#check @List.mem_cons
+#check @List.nodup_cons
+#check @Bool.or_comm

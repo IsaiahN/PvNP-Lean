@@ -16403,3 +16403,11 @@ non-vacuous-at-the-toy-windows vs closed-but-vacuous (the next
 premise's datum). STILL IN FLIGHT: BR3-c-beta assembly (ReceiptTau14),
 N12N10 (the generality instances); the sweep grinding.
 - No P vs NP claim. Circle unchanged.
+
+RUN 451 - THE MONITORING BEAT: the sweep holding (the children
+1.0-2.0 GB each, total ~5.3 GB; CPUmin 197 each - the grind very
+deep now; no JSONL rows yet). STEP 1 CLOSED (K4's antiMult theorem,
+run 450); NV (the non-vacuity check) in flight; BR3-c-beta
+assembly + N12N10 in their read/generation phases (no file deltas
+yet). The falsifier watch armed; D16 standing by.
+- No P vs NP claim. Circle unchanged.
