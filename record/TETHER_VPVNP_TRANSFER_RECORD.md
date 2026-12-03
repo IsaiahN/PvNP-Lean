@@ -14264,3 +14264,17 @@ demotedW's 0-for-absent already matches both sides). THE LANES: the
 probe's workers continue (no n=16 landings yet - ~6h into the sweep, the
 rungs are the program's longest computations).
 - No P vs NP claim. Circle unchanged.
+
+RUN 352 - THE TOTALDELTA-SPLIT STATED + THE SESSION CLOSED HONESTLY:
+the bridge's second piece STATED (totalDelta_split: under the per-element
+disjointness, the total delta over the list splits into the demotedPart
+fold + the promotedPart fold - the defs demotedPart/promotedPart banked)
+with ONE named sorry (the cons-case's rewrite ordering: the unfold's at *
+form vs the per-element decomposition's application - the
+membership-term elaboration is the blocker; the skeleton and the statement
+are correct). THE SESSION'S ACCOUNTING: B1b's bridge now has: the delta's
+decomposition PROVEN (adjustDelta_decomp, run 351) + the split STATED +
+the defs. THE REMAINING B1b BRIDGE: the split's proof (the tactic-order
+pass), the membership bookkeeping, O1'. THE LANES: the probe's workers
+continue (no n=16 landings yet - the sweep is extreme at n=16).
+- No P vs NP claim. Circle unchanged.
