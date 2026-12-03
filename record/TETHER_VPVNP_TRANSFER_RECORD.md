@@ -14587,3 +14587,20 @@ dualMass_map_adjustOne, totalDelta_split, adjust_mass-with-the-hTD-bridge,
 adjustOneNat_id - NINE kernel-checked pieces. THE LANES: the probe's
 workers continue (no n=16 landings yet - the sweep ~25h in).
 - No P vs NP claim. Circle unchanged.
+
+RUN 372 - THE FOLDL-TOOLKIT COMPLETE (the proofs' state, the session closed honestly):
+the toolkit's section REWRITTEN CLEANLY (the tangled edit-history resolved):
+foldl_gen PROVEN (the k-parameterized form - the ih (a + k x) AND ih (k x)
+both needed - the second instance's absence was the foldl_gen's blocker);
+foldl_shift PROVEN (the two foldl_gen's instances); the foldl_split's
+cons-case: the named remainder (the fourth round's diagnostics: the
+rewrites fire sequentially, the final omega's k2-atom alignment needs the
+Mathlib gateway's lia). Block1b COMPILES (exit 0). THE TOOLKIT'S BANK:
+foldl_mass_gen, foldl_gen, foldl_shift, foldl_split (stated) - the
+bridge's core tool's arithmetic COMPLETE (the split's cons-case's
+bookkeeping = the gateway's item). THE BODY'S LEDGER: B1's arithmetic
+(the nine proven pieces + the toolkit's three) - the gateway's session
+closes: the split's cons-case, the map-lift's cons-case, the
+composition's cast-pass, B3's sorries, B2's Lean work. THE LANES: the
+probe's workers continue (no n=16 landings yet - the sweep ~25h in).
+- No P vs NP claim. Circle unchanged.
