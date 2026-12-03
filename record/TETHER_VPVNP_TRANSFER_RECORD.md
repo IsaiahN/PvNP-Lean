@@ -14465,3 +14465,18 @@ family. THE LANES: the probe's workers continue (no n=16 landings yet -
 ~17h into the sweep, the CPU counts climbing steadily - computing, not
 wedged).
 - No P vs NP claim. Circle unchanged.
+
+RUN 364 - THE V3 EXPRESSIVE BASIS LANDED (the {AND2, OR2, NOT} family's first census):
+the literal-leaves family's coverage at n=5: size 0: 10 formulas (the
+10 literal leaves), 10 distinct functions; size 1: 200 formulas, 92
+distinct; size 2: 8000 formulas, 732 distinct - AND SAT_5 NOT expressible
+at sizes 0-2 (the target's formula-complexity exceeds the small strata -
+SAT_5's DNF needs ~12 minterm terms, the size ~55 - far beyond the small
+strata). THE R1 CHECK'S STATUS: the interesting defeats BEGIN at the
+strata where the family can express the target's NEIGHBORHOOD - the v3's
+next strata (sizes 3-5) are the census's next run. THE MEANING: the
+expressive family's volume-census is now measurable end-to-end (the
+enumeration + the dedup + the target-check per stratum) - the R1's
+defeat-structure's instrumentation is in place. THE LANES: the probe's
+workers continue (no n=16 landings yet - the sweep ~19h in).
+- No P vs NP claim. Circle unchanged.
