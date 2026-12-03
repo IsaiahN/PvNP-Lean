@@ -15450,3 +15450,37 @@ the bank+stamp+push. THE FALSIFIER WATCH'S PATH BUG FIXED (the dry
 run's decode/record/record/data miss -> parents[2] - now resolves
 correctly, verified). TERMINATION unchanged.
 - No P vs NP claim. Circle unchanged.
+
+RUN 416 - SUBAGENT M LANDED: STEP 3'S CONDITIONAL CLOSURE BANKED (verified:
+Block5d.lean compiles exit 0, 275 lines, ZERO real sorries - the 4
+grep hits are docstring references to Block5c's named selection sorry;
+axiom-checked: propext/Quot.sound/Classical.choice only, no sorryAx).
+WHAT BANKED: (1) B5D.SelC - the verbatim forall-closure of
+trackInvC_step_exists's conclusion (freshness + p.length = n + the
+misclassification of EVERY (F)-pair) with TWO PINS: selC_iff_step_exists_all
+(SelC <-> the forall-closure of the named sorry's statement - when step 2
+lands, SelC follows by that iff; no more, no less) +
+trackInvC_step_exists_of_sel (the one-line plug-in per instance);
+(2) THE 0-CASE BANKED HONESTLY (no TrackInvC 0 existed anywhere):
+trackInvC_zero - the singleton ON certificate ['0100'] at n=4, the
+empty 0-term DNF evaluates false, the point is SAT; (3) THE INDUCTION:
+trackInvC_all_conditional : SelC -> forall s, TrackInvC s - Nat.rec
+from 0, the step EXACTLY ONE LINE (obtain (n, cert) via
+trackInvC_iff_body.mp, apply hsel, apply trackInvC_step); +
+trackInvC_all_from_one_conditional (the from-1 variant, both base
+conventions plug in); (4) NO FAKED WITNESS (the conditionality lives
+in SelC, stated precisely); (5) THE BATCH VARIANT banked as the
+primary-parallel: SelCBatch + trackInvC_all_batch_conditional + the
+honesty wrinkle pinned: the batch selection is NOT reducible to the
+one-point selection (the erring batch point may vary with the (F)-pair)
+BUT THE CONVERSE IS PROVEN (selCBatch_of_selC: the singleton batch
+satisfies BatchNew - internal separation vacuous, cross-separation via
+offSeparated_of_ne). THE LADDER'S STATE: step 3's Lean work COMPLETE
+in its conditional form - the remaining conditional input is EXACTLY
+SelC = step 2's selection argument. THE FLIGHT: K (B2's full-CS) + L
+(BR2's transport) in flight; the sweep's 3 workers grinding (envelope
+held). THE SEQUENCING: when K lands -> step 1 done (pending
+K's report's verdict on the vocabulary gap); when L lands -> BR3
+priced; when the sweep's rows land -> the falsifier watch decides
+step 2's spawn.
+- No P vs NP claim. Circle unchanged.

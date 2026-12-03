@@ -19,6 +19,21 @@ theorem adjustOne_point (demote : List (List Bool)) (promote : List (List Bool �
     | none => rfl
     | some dp => rfl
 
+/-- The demoted mass landing on cube `t`: the summed weights of the
+support entries `t` covers whose point is demoted (the budget argument's
+per-cube demotion bookkeeping). -/
+def demotedLoadOn (demote : List (List Bool)) (t : List Lit)
+    (wps : List (List Bool × Nat)) : Nat :=
+  wps.foldl (fun acc x => acc + (if termSat t x.1 && demote.contains x.1 then x.2 else 0)) 0
+
+/-- The promoted mass landing on cube `t`: the summed promotion amounts of
+the support entries `t` covers (the budget argument's per-cube promotion
+bookkeeping). -/
+def promotedLoadOn (promote : List (List Bool × Nat)) (t : List Lit)
+    (wps : List (List Bool × Nat)) : Nat :=
+  wps.foldl (fun acc x =>
+    acc + (if termSat t x.1 then promotedPartAt promote x else 0)) 0
+
 /-- The fold's cons-step for `loadW`. -/
 theorem loadW_cons (t : List Lit) (x : List Bool × Nat) (tl : List (List Bool × Nat)) :
     loadW t (x :: tl) = (if termSat t x.1 then x.2 else 0) + loadW t tl := by
@@ -75,6 +90,9 @@ theorem loadW_adjust_parts (t : List Lit) (wps : List (List Bool × Nat))
   induction wps with
   | nil => rfl
   | cons x tl ih =>
+    have ih' : loadW t (tl.map (adjustOne demote promote)) + demotedLoadOn demote t tl
+        = loadW t tl + promotedLoadOn promote t tl :=
+      ih (fun y hy => hdisj y (by simp [hy])) (by unfold adjust; simp)
     have hval : ¬ (demote.contains x.1 = true ∧ ∃ dp, promote.lookup x.1 = some dp) :=
       hdisj x (by simp)
     have hpt := adjustOne_point demote promote x
