@@ -14211,3 +14211,19 @@ cast-pass pending) + the totalDelta-bridge (the Sigma bookkeeping, the
 named block) + O1' (the exchange-set existence). THE LANES: the probe's
 workers continue (no n=16 landings yet - the rungs are extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 349 - THE CAST-ALIGNMENT DIAGNOSED (the session closed with the data banked):
+the raw-composition attempt (hmap + hTD both raw, omega composing) FAILED -
+and the counterexample's atom-census is the DIAGNOSTIC: omega's fake
+solution contains ONLY the goal's four atoms (the promote-foldl, the
+map-mass, dualMass wps, dualMass entries) - THE T-ATOM AND THE
+DEMOTE-FOLDL ATOM ARE ABSENT - meaning omega did not RECOGNIZE hmap/hTD
+(their atom-forms mismatch the goal's: the ((...:Nat):Int) double-casts vs
+the goal's plain casts, or the snd/2 dot-forms). THE FIX (next session's
+opener, now with full data): restate hmap and hTD in the EXACT atom-forms
+the goal displays (or convert the whole identity to Nat with the signed
+deltas as Int-then-cast). THE HONEST STATE: the composition's mathematics
+is verified by hand (the linear chain: b = c - D + a from hmap + hTD -
+every ingredient proven); the Lean form carries the cast-bookkeeping sorry.
+THE LANES: the probe's workers continue (no n=16 landings yet).
+- No P vs NP claim. Circle unchanged.

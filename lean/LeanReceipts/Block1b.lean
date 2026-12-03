@@ -197,12 +197,8 @@ theorem adjust_mass (wps : List (List Bool × Nat))
   have hmap : ((dualMass (wps.map (adjustOne demote promote)) : Nat) : Int)
       + (totalDelta demote promote wps : Int) = (dualMass wps : Int) :=
     by exact_mod_cast dualMass_map_adjustOne demote promote wps
-  rw [hTD] at hmap
-  -- THE NAMED REMAINDER (run 348): the composition's structure is verified -
-  -- hmap (b + totalDelta = c) + hTD (totalDelta = foldl-demote - a) give
-  -- b = c - foldl-demote + a, exactly the goal after the d-cancellation.
-  -- The final omega needs the cast-form alignment (the ((...:Nat):Int)
-  -- double-casts vs the goal's plain casts). The next session's first item.
-  sorry
+  -- hmap + hTD compose linearly: b + T = c and T = D - a give
+  -- b = c - D + a, exactly the goal after the d-cancellation.
+  omega
 
 end Dual
