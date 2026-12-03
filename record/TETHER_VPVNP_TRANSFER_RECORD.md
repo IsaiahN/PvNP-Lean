@@ -16064,3 +16064,42 @@ w may be assumed). THE COMBINED IMPLICATION: the S0 frontier's floor
 mandate. THE LANES: BR3-c/d pricing in flight; K3 (the direct route)
 in flight; the sweep holding (~4.6 GB); the falsifier watch armed.
 - No P vs NP claim. Circle unchanged.
+
+RUN 440 - THE BR3-C/D PRICING LANDED (verified: 213 lines, zero
+em-dashes, the toy/filter header) + BR3-C-ALPHA SPAWNED: (1) THE
+RECOMMENDED FIRST INCREMENT: BR3-c-alpha (the width-unrestricted
+attacking side) - the cheapest honest rung: no new receipt, every
+lemma an eval identity or finite bookkeeping, arm-free; the junk
+decision RESOLVED IN THE PRICING: handle in the transport, not a
+class discipline (excluding junk gates = silent narrowing of the
+attacked class); (2) THE WEAK-DUALITY PIPELINE'S EXACT SHAPE
+(BR3-c-beta): the four pieces (the A-set as the List literal; the
+dual weights on the small ON core - the rows' sep lists, e.g. 33
+weight-1 ON points at the s=32 rung, mass 33 > s; the load lemma in
+kernel-checkable form - for each core pair an explicit OFF witness
+inside their co-cube so any term covering both is inadmissible, the
+finitely many triples each a per-wire check; the generic counting
+lemma proven once: s terms x weight <= 1 cover mass <= s < W leaving
+an unfired core point as the err). THE NATURAL FIRST RUNG: n=14,
+s=32, the tau(14) >= 33 edge. THE BARRIER NOTE STATED PRECISELY: the
+solver's nu* verdict never banks; the EXPLICIT DUAL CERTIFICATE is
+what banks; the kernel check is the demediator; the LP-arm flag
+carried openly. (3) BR3-D'S DATA NEEDS NAMED: the gadget = the
+middle gate (coversE3 via midEvalR - a union-of-subcubes cover, not
+a subcube), the step mirrors certInvC_extend packaged as SelAC0;
+three data constraints: the depth-conditional D1' form (never flat),
+the pinFrontier (the escape shape: the covers pinning wires beyond
+the tower tip's depth - to dodge), the proxy status (D2 a proxy; no
+depth-3 sweep row exists - defPairF3's discharge is census-gated,
+open). SUBAGENT BR3-C-ALPHA SPAWNED
+(ses_dc20c2831ffefMFbHHDYVu3V6T): BridgeUnrestricted.lean - the
+normalizeRich restriction + the eval identities + the unrestricted
+transport (closing RR2) + the Ac0Circ3 dichotomy (R3/R4 as far as
+closes). THE BRIEF'S HONEST CRUX: the constant-TRUE gate question
+(a support-0 constant-TRUE gate is correct everywhere - the
+unrestricted resistance at s >= 1 is false unless the normalization
+or the class discipline handles it) - RESOLVE FROM patIdx's ACTUAL
+SEMANTICS, not the pricing's intent. STILL IN FLIGHT: K3 (the
+direct route), N's census done (the lanes emptying), the sweep
+holding.
+- No P vs NP claim. Circle unchanged.
