@@ -16005,3 +16005,36 @@ yet). BR3-b's BridgeAc0R.lean GROWN to 52 KB (3:56 PM - the active
 authoring, the rich encoding substantial). N's census at 90 CPUmin
 (the long grind continues). K3 (the direct route) in flight.
 - No P vs NP claim. Circle unchanged.
+
+RUN 438 - SUBAGENT BR3-B LANDED (verified: BridgeAc0R.lean exit 0, no
+sorries, the standard axioms only) - THE FIRST S2-SIDE RESISTANCE
+INSTANCES BANKED: (1) THE R2 ENCODING EXTENSION: MidRich (a support-w
+middle gate as its truth table: distinct wires + tt.length =
+2^wires.length, eval via the MSB-first pattern index), Ac0Rich = OR
+over rich gates, richSize/richSupportW/richWidth; (2) THE EXACT
+FLATTENING PROVEN BOTH WAYS: flattenRich_eval (evalRich c a = dnfVal
+(flattenRich n c) a - the row-exactness + the wires-completeness
+congruence) + flattenRich_length_le (<= richSize * 2^w - the s*2^w
+price); (3) THE TRANSPORT: resistsRich_of_resistsC (ResistsC cert
+(s*2^w) -> ResistsRich cert s w n - the <=-padding discharged by
+Bridge's off-width inert junkTerm, hitting the EXACT form);
+(4) THE CONSUMPTIONS OVER THE BANKED RECEIPTS (the re-priced
+arithmetic): a5_rich_resists (A5 1 1 8 - the 1-gate support-1 class)
++ a5_rich_resists_constGates (A5 2 0 8); cert5_rich_resists (Cert5
+1 2 8 - THE SUPPORT-2 SINGLE GATE, THE XOR SHAPE BR3-A'S R2 NAMED,
+via the monotone-down consumption 1*2^2 = 4 <= 5) +
+cert5_rich_resists_support1 (Cert5 2 1 8); a3set_rich_resists_const
+(forall k - the transport at GENERAL n). THE NAMED REMAINDERS RR1-RR3:
+the duplicate-support reduction, the width-restricted attacking side,
+the thin window (s*2^w <= the banked fan-in). THE BRIDGE'S LADDER:
+BR1 ✓ BR2 ✓ BR3-a ✓ BR3-b ✓ - THE S2-SIDE RESISTANCE EXISTS (thin,
+but exact and kernel-checked). SUBAGENT BR3-CD-PRICING SPAWNED
+(ses_dc214244dffeeGGf7xXGsmYZ6s): the three candidate increments
+priced (BR3-c-alpha: the width-unrestricted attacking side; BR3-c-beta:
+the window widening via THE WEAK-DUALITY PIPELINE - a sweep row's nu*
+> s verdict + its dual weights -> a Lean-checkable weak-duality
+receipt, the kernel-check as the demediator - the algebrization
+discipline applied; BR3-d: the depth-3 condition-F analogue, the
+TrackInvAC0 step-form). STILL IN FLIGHT: K3 (the direct route), N's
+census; the sweep holding.
+- No P vs NP claim. Circle unchanged.
