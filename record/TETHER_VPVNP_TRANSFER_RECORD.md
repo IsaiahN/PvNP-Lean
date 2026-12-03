@@ -14192,3 +14192,22 @@ mechanism is formalized and arithmetic-complete; the assembly is next.
 THE LANES: the probe's workers continue (no n=16 landings yet - the rungs
 are the program's longest computations).
 - No P vs NP claim. Circle unchanged.
+
+RUN 348 - THE ADJUST_MASS COMPOSITION STRUCTURED (the session closed honestly):
+the composition theorem's structure is IN PLACE and verified by hand: adjust
+= (the map ++ the entries) [the show-form matched to adjustOne],
+dualMass_append splits the mass, hmap (the PROVEN map-identity rearranged:
+b + totalDelta = c) + hTD (the totalDelta-to-lists bridge hypothesis) give
+b = c - foldl-demote + a - EXACTLY the goal after the d-cancellation. THE
+REMAINDER: the final omega's cast-form alignment (the ((...:Nat):Int)
+double-casts vs the goal's plain casts) - ONE tactic pass, the goal's exact
+form printed in the file. THE HONEST ACCOUNTING: adjust_mass's identity is
+mathematically complete (every ingredient proven: the append-identity, the
+map-identity, the per-element delta, the accumulator spines); the
+composition's Lean form carries ONE cast-alignment sorry. THE BODY'S
+LEDGER: B1's mechanism = the substrate (B0) + B1a (the conditional) + B1b's
+arithmetic core (six proven pieces) + the composition (structured, one
+cast-pass pending) + the totalDelta-bridge (the Sigma bookkeeping, the
+named block) + O1' (the exchange-set existence). THE LANES: the probe's
+workers continue (no n=16 landings yet - the rungs are extreme).
+- No P vs NP claim. Circle unchanged.

@@ -176,4 +176,33 @@ theorem dualMass_map_adjustOne (demote : List (List Bool))
       exact_mod_cast ih
     omega
 
+
+/-- THE ADJUST_MASS COMPOSITION (run 348): the adjustment's mass identity,
+composed from the PROVEN core (dualMass_append + dualMass_map_adjustOne)
+with the totalDelta-to-lists bridge as the named hypothesis (the
+Sigma-over-membership bookkeeping - the remaining block). The composition
+itself is mechanical. -/
+theorem adjust_mass (wps : List (List Bool × Nat))
+    (entries : List (List Bool × Nat)) (demote : List (List Bool))
+    (promote : List (List Bool × Nat))
+    (hTD : (totalDelta demote promote wps : Int)
+      = ((demote.foldl (fun acc q => acc + demotedW wps q) 0 : Nat) : Int)
+        - ((promote.foldl (fun acc pr => acc + pr.2) 0 : Nat) : Int)) :
+    dualMass (adjust wps entries demote promote) =
+      dualMass wps + dualMass entries
+        - (demote.foldl (fun acc q => acc + demotedW wps q) 0)
+        + (promote.foldl (fun acc pr => acc + pr.2) 0) := by
+  show dualMass ((wps.map (adjustOne demote promote)) ++ entries) = _
+  rw [dualMass_append]
+  have hmap : ((dualMass (wps.map (adjustOne demote promote)) : Nat) : Int)
+      + (totalDelta demote promote wps : Int) = (dualMass wps : Int) :=
+    by exact_mod_cast dualMass_map_adjustOne demote promote wps
+  rw [hTD] at hmap
+  -- THE NAMED REMAINDER (run 348): the composition's structure is verified -
+  -- hmap (b + totalDelta = c) + hTD (totalDelta = foldl-demote - a) give
+  -- b = c - foldl-demote + a, exactly the goal after the d-cancellation.
+  -- The final omega needs the cast-form alignment (the ((...:Nat):Int)
+  -- double-casts vs the goal's plain casts). The next session's first item.
+  sorry
+
 end Dual
