@@ -15,3 +15,10 @@ import LeanReceipts.Block5e
 #print axioms B5E.tail_headLocked_of_shape
 #print axioms B5E.repair_headLocked_of_shape
 #print axioms B5E.ball_radius_covering
+#print axioms B5E.dnfVal_congr_head
+#print axioms B5E.misclass_of_headH
+#print axioms B5E.headLockedAt_h
+#print axioms B5E.hagree_of_ballAdj
+#print axioms B5E.selC_dataMatched_gen
+#print axioms B5E.towerEnters_selC_dataMatched
+#print axioms B5E.batchF_of_pairwiseData

@@ -78,6 +78,43 @@ instance (cert, s, n) — so when the sweep confirms the shape data, the
 selection argument reduces to confirming D1–D3's per-term literal
 placements.
 
+**POST-D-CHECKER REFORMULATION (the data-matched layer, banked at the
+end of this file):** the D-checker's verdicts are in (Subagent P's
+bank, record/data/d_checker_results.json — 11 runs, exit 0, the
+rung_npar crosscheck 0 mismatches), and they RESHAPE the datum:
+- **D-F1 FIRED**: the ABSOLUTE head-lock is dead — cover terms DO pin
+  tail literals at (8,4), (10,4), (12,9), (12,10) (63 and 85
+  tail-pinned placements at 2k = 10 at the n=12 WITNESS rungs; the
+  deepest pinned literal P = 11 EXCEEDS the deepest extracted head),
+  while D1/D2/D3 HOLD at (8,2), (8,3), (10,2), (10,3), (12,2), (12,3),
+  (12,4).
+- **THE ONE-NUMBER FORM** (P's finding): D1′ holds at tower depth 2k
+  iff `2k > P` — the datum would need a 2k ≥ 12 head at n = 12, which
+  the A-set's ON points do not exhibit.
+- **D-F2 FIRED**: the whole-OFF-ball reading is dead — k_ball = 0
+  everywhere (at n=12/s=9 only 23/38 OFF points agree with the tip even
+  at 2k = 2). `BallAdj` is PER-ENTERING-POINT, which is correct as
+  stated; the paper-form's single-ball picture is gone: the OFF
+  structure is NOT one ball.
+- Extraction: the strict common-prefix tower extraction is ambiguous at
+  every rung (L = 0 — the first ON err is `01000…`); the usable
+  extraction is the deepest `1010…` ON point — a valid tower witness
+  for every k ≤ k_deep.
+- No rung collapsed; every rung resolved WITNESS (the ν* = s+1 pattern
+  re-confirmed at the toy windows).
+THE REFORMULATED LAYER: the transfer engine re-parameterized to an
+ARBITRARY certified head h (`dnfVal_congr_head`, `misclass_of_headH` —
+the old k-forms stay as corollaries); the HYPOTHESIS-forms
+`TailHeadLockedH` (D1′) / `RepairHeadLockedH` (D2′) consuming the
+certified head datum; the data-matched wrappers `selC_dataMatched_gen`
+/ `towerEnters_selC_dataMatched`; the pinning-frontier block
+(`pinDepthOf` / `pinFrontierOf` / the `witnessCovers` slot /
+`pinFrontier` / `D1OneNumberLaw`); and the batch-escape observation
+`batchF_of_pairwiseData` (the per-pair form — see its doc for the
+verdict). **THE NEW KEY QUESTION: the TOWER-DEPTH LAW** — does the
+deepest ON tower grow with the rung fast enough to keep `2k > P`? (The
+n=16 sweep's A-sets decide.)
+
 **No P vs NP claim anywhere.**
 -/
 
@@ -146,25 +183,42 @@ theorem termSat_congr (t : List Lit) : ∀ (a p : List Bool),
           | any => exact litSat_any y
         simp only [termSat, hly, hts', Bool.true_and]
 
-/-- **THE DNF CONGRUENCE (PROVEN):** the misclassification transfer's
-engine. A full-width, head-locked term-list that says TRUE on the ON
-tower point a says TRUE on every ball point p around a. Head-locked =
-every term has length n and every fixed literal of every term sits
-inside the `2 * k` head. Note what is NOT needed: the alternation of
-`IsTowerPoint` never enters — the transfer consumes only the ball
-ADJACENCY (`BallAdj`, the entering point's head-agreement with the ON
-tip) plus the ON-ness of the tip (a ∈ cert, the pair defeats cert). -/
-theorem dnfVal_congr_ball (k n : Nat) (a p : List Bool) (terms : List (List Lit))
-    (ha : a.length = n) (hp : p.length = n) (hball : BallAdj p a k)
-    (hlock : ∀ u ∈ terms, u.length = n ∧ ∀ i : Nat, i < u.length → u[i]? ≠ some Lit.any → i < 2 * k)
+/-- **THE TRANSFER ENGINE, RE-PARAMETERIZED (PROVEN — post-D-checker):
+the ARBITRARY-HEAD form.** The D-checker's data require the head depth
+to be a free parameter — the CERTIFIED head h, not the entering point's
+adjacency depth 2k (at the n=12 WITNESS rungs the cover terms pin
+literals at positions 10–11 while the extractable heads stop at
+2k = 10). The engine takes the head depth h and the head-agreement at h
+as separate hypotheses. A full-width, h-head-locked term-list that says
+TRUE on the ON tower point a says TRUE on every point p agreeing with a
+on the first h bits. Note what is NOT needed: the alternation of
+`IsTowerPoint` never enters — the transfer consumes only the
+head-agreement plus the ON-ness of the tip (a ∈ cert, the pair defeats
+cert). -/
+theorem dnfVal_congr_head (h n : Nat) (a p : List Bool) (terms : List (List Lit))
+    (ha : a.length = n) (hp : p.length = n)
+    (hagree : ∀ i : Nat, i < h → p[i]? = a[i]?)
+    (hlock : ∀ u ∈ terms, u.length = n ∧ ∀ i : Nat, i < u.length → u[i]? ≠ some Lit.any → i < h)
     (hfire : dnfVal terms a = true) : dnfVal terms p = true := by
   obtain ⟨u, hu, hufire⟩ := List.any_eq_true.mp hfire
   obtain ⟨hul, hufix⟩ := hlock u hu
   have hufire' : termSat u p = true := by
     refine termSat_congr u a p (hul.trans ha.symm) (ha.trans hp.symm) ?_ hufire
     intro i hi hne
-    exact hball i (hufix i hi hne)
+    exact hagree i (hufix i hi hne)
   exact List.any_eq_true.mpr ⟨u, hu, hufire'⟩
+
+/-- **THE DNF CONGRUENCE (PROVEN — now the h := 2 * k instance of
+`dnfVal_congr_head`):** the k-form kept verbatim for the original
+assembly. A full-width, head-locked term-list that says TRUE on the ON
+tower point a says TRUE on every ball point p around a. Head-locked =
+every term has length n and every fixed literal of every term sits
+inside the `2 * k` head. -/
+theorem dnfVal_congr_ball (k n : Nat) (a p : List Bool) (terms : List (List Lit))
+    (ha : a.length = n) (hp : p.length = n) (hball : BallAdj p a k)
+    (hlock : ∀ u ∈ terms, u.length = n ∧ ∀ i : Nat, i < u.length → u[i]? ≠ some Lit.any → i < 2 * k)
+    (hfire : dnfVal terms a = true) : dnfVal terms p = true :=
+  dnfVal_congr_head (2 * k) n a p terms ha hp (fun i hi => hball i hi) hlock hfire
 
 /-- **THE MISCLASSIFICATION, CONDITIONALLY CLOSED (PROVEN):** the hard
 half's conditional form. For an (F)-pair (t, rest) — which by
@@ -273,7 +327,18 @@ WHAT THE SWEEP MUST CONFIRM (the datum this sorry consumes):
 HOW IT DIES (the rung-limit analysis): a single WITNESS row whose tail
 term pins a literal at a tail position `j ≥ 2k` refutes D1 — then the
 head-lock route closes and the misclassification must come from the
-covering-number analysis alone (D3's refutation branch). -/
+covering-number analysis alone (D3's refutation branch).
+
+EMPIRICAL STATUS (the D-checker, Subagent P's bank,
+record/data/d_checker_results.json): **FIRED — the ABSOLUTE form is
+FALSIFIED.** Cover terms DO pin tail literals at (8,4), (10,4), (12,9),
+(12,10) — 63 and 85 tail-pinned placements at 2k = 10 at the n=12
+WITNESS rungs; the deepest pinned literal P = 11 EXCEEDS the deepest
+extracted head. The datum HOLDS at (8,2), (8,3), (10,2), (10,3),
+(12,2), (12,3), (12,4). THE ONE-NUMBER FORM (P's finding): D1′ holds at
+tower depth 2k iff `2k > P`. The depth-conditional reformulation
+`TailHeadLockedH` (D1′, below) supersedes this statement; it is kept as
+the falsifier record. -/
 theorem tail_headLocked_of_shape (cert : List (List Bool)) (s n : Nat)
     (rest : List (List Lit)) (hrest : rest.length = s)
     (hcert : CertInvC s n cert) (hshape : TowerBallShape cert)
@@ -307,7 +372,14 @@ as D1, for the NEW term of each WITNESS row (the term that flips the
 errs-set to covered): all its fixed literals at positions < 2k.
 HOW IT DIES: a WITNESS row whose repairing term pins a tail literal —
 the rung-limit analysis then decides whether the (F)-pair survives with
-an off-ball-firing repair term. -/
+an off-ball-firing repair term.
+
+EMPIRICAL STATUS (the D-checker, Subagent P's bank): **FIRED — the
+ABSOLUTE form is FALSIFIED** at (8,4), (10,4), (12,9), (12,10) (see
+D1's status note for the placements and the one-number form `2k > P`);
+HOLDS at (8,2), (8,3), (10,2), (10,3), (12,2), (12,3), (12,4). The
+depth-conditional reformulation `RepairHeadLockedH` (D2′, below)
+supersedes this statement; it is kept as the falsifier record. -/
 theorem repair_headLocked_of_shape (cert : List (List Bool)) (s n : Nat)
     (t : List Lit) (rest : List (List Lit)) (hrest : rest.length = s)
     (hF : defPairF cert s t rest)
@@ -331,7 +403,14 @@ the new terms and the tail terms of the WITNESS rows (the union of
 D1's and D2's data). The radius datum `2 * k < n` is PROVEN here
 (`ball_radius_pos`); the tower depth `2k` and the placements are the
 empirical content.
-HOW IT DIES: any defeating pair with a tail-pinned literal. -/
+HOW IT DIES: any defeating pair with a tail-pinned literal.
+
+EMPIRICAL STATUS (the D-checker, Subagent P's bank): **FIRED — the
+ABSOLUTE form is FALSIFIED** at (8,4), (10,4), (12,9), (12,10); HOLDS
+at (8,2), (8,3), (10,2), (10,3), (12,2), (12,3), (12,4). Superseded by
+the depth-conditional layer (D1′ `TailHeadLockedH`, D2′
+`RepairHeadLockedH`, and the one-number candidate law `D1OneNumberLaw`,
+all below); kept as the falsifier record. -/
 theorem ball_radius_covering (cert : List (List Bool)) (s n : Nat) (a : List Bool) (k : Nat)
     (hcert : CertInvC s n cert) (hshape : TowerBallShape cert)
     (ha : a ∈ cert) (haT : satOfBits a = true) (htow : IsTowerPoint a k)
@@ -371,6 +450,17 @@ filters + the entering-point predicate, the `SelC` conclusion for
         (`misclass_of_headLocked`) carries the firing from the tip to
         the ball point p. The ball's radius (`ball_radius_pos`,
         `ball_tail_diff`) is PROVEN FREE from the filters.
+
+POST-D-CHECKER NOTE (the conditionality, restated): this assembly's
+D1 + D2 are the ABSOLUTE (2k-bound) forms — FALSIFIED at (8,4), (10,4),
+(12,9), (12,10). The data-matched precondition is
+`towerEnters_selC_dataMatched` below: D1′ (`TailHeadLockedH`) + D2′
+(`RepairHeadLockedH`) at the CERTIFIED head + the per-entering-point
+`BallAdj` (the correct reading — the whole-OFF-ball picture is dead,
+k_ball = 0 everywhere). The n=12/s=9,10 data violate the precondition
+at every extractable head (deepest head 2k = 10 < P = 11) — see
+`batchF_of_pairwiseData` for the precise batch escape and
+`D1OneNumberLaw` for the rung-limit question.
 -/
 theorem towerEnters_selC (cert : List (List Bool)) (s : Nat) (n : Nat) (p : List Bool)
     (hcert : CertInvC s n cert) (hshape : TowerBallShape cert) (hent : TowerEnters cert n p) :
@@ -455,5 +545,219 @@ theorem towerEnters_batch (cert : List (List Bool)) (n : Nat) (p : List Bool)
     rw [List.mem_singleton] at hq
     subst hq
     exact Step.offSeparated_of_ne (fun he => hfresh (by rw [he]; exact hb))
+
+/-! ### THE REFORMULATED LAYER (post-D-checker): the data-matched
+conditional form of the helpers
+
+The D-checker's verdicts (Subagent P's bank, 11 runs, exit 0, the
+rung_npar crosscheck 0 mismatches) reshape the head-lock datum:
+D1/D2/D3 HOLD at (8,2), (8,3), (10,2), (10,3), (12,2), (12,3), (12,4)
+and are FALSIFIED at (8,4), (10,4), (12,9), (12,10) — with the
+ONE-NUMBER FORM: D1′ holds at tower depth 2k iff `2k > P`
+(`pinFrontier`). This layer states the helpers in exactly that form:
+HYPOTHESES consuming the certified head datum (never proven from
+nothing), the transfer engine re-parameterized to an arbitrary head h,
+the data-matched wrapper, the pinning-frontier block, and the precise
+batch-escape observation. The kernel-clean content above is untouched;
+the absolute-form helpers are kept as the falsifier record. -/
+
+/-- **THE ARBITRARY-HEAD HEAD-LOCK (the re-parameterized predicate):**
+the certified head depth h is a PARAMETER — `HeadLockedAt n k u` is the
+h := 2 * k instance (pinned definitional below). -/
+def HeadLockedAtH (n h : Nat) (u : List Lit) : Prop :=
+  u.length = n ∧ ∀ i : Nat, i < u.length → u[i]? ≠ some Lit.any → i < h
+
+/-- The parameterization pin: the original k-form IS the h := 2 * k
+instance of the arbitrary-head form (definitional). -/
+theorem headLockedAt_h (n k : Nat) (u : List Lit) :
+    HeadLockedAt n k u ↔ HeadLockedAtH n (2 * k) u := Iff.rfl
+
+/-- **THE MISCLASSIFICATION AT AN ARBITRARY CERTIFIED HEAD (PROVEN):**
+the conditional hard half in the data-matched parameterization. For an
+(F)-pair (t, rest) whose terms are ALL head-locked at the certified
+head h (D1′ + D2′), and a point p agreeing with the ON tip a on the
+first h bits (the per-entering-point adjacency datum, read AT h), the
+pair errs on p. The old k-form `misclass_of_headLocked` is the
+h := 2 * k instance with the agreement supplied by `BallAdj`. -/
+theorem misclass_of_headH (cert : List (List Bool)) (s n h : Nat) (p a : List Bool)
+    (t : List Lit) (rest : List (List Lit))
+    (hA : a ∈ cert) (haT : satOfBits a = true) (halen : a.length = n) (hplen : p.length = n)
+    (hoff : satOfBits p = false) (hagree : ∀ i : Nat, i < h → p[i]? = a[i]?)
+    (hlock : ∀ u ∈ t :: rest, u.length = n ∧ ∀ i : Nat, i < u.length → u[i]? ≠ some Lit.any → i < h)
+    (hF : defPairF cert s t rest) :
+    dnfVal (t :: rest) p ≠ satOfBits p := by
+  have hfire : dnfVal (t :: rest) a = satOfBits a := hF.2 a hA
+  rw [haT] at hfire
+  have hp1 : dnfVal (t :: rest) p = true :=
+    dnfVal_congr_head h n a p (t :: rest) halen hplen hagree hlock hfire
+  rw [hoff, hp1]
+  exact fun h2 => Bool.noConfusion h2
+
+/-- **THE ADJACENCY-DEPTH BRIDGE (PROVEN):** the per-entering-point
+`BallAdj` at witness depth k supplies the head-agreement at ANY certified
+head h ≤ 2 * k — the depths compose, and this is exactly where the
+data bind: k_ball = 0 everywhere says the adjacency datum is SCARCE
+(at n=12/s=9 only 23/38 OFF points agree with the tip even at 2k = 2),
+so the certified head h must be served by an entering point whose
+adjacency depth reaches it. -/
+theorem hagree_of_ballAdj (p a : List Bool) (k h : Nat) (hball : BallAdj p a k)
+    (hle : h ≤ 2 * k) : ∀ i : Nat, i < h → p[i]? = a[i]? :=
+  fun i hi => hball i (by omega)
+
+/-- **STRUCTURAL HELPER D1′ — THE TAIL'S HEAD-LOCK AT THE CERTIFIED
+HEAD (HYPOTHESIS-FORM, NOT A THEOREM — the datum is empirical).**
+Parameterized by the witness depth k (head length 2 * k): every term of
+every s-term tail is full-width and fixes no literal at position
+≥ 2 * k. THE D-CHECKER'S VERDICT: HOLDS at (8,2), (8,3), (10,2),
+(10,3), (12,2), (12,3), (12,4); FALSIFIED at (8,4), (10,4), (12,9),
+(12,10). THE ONE-NUMBER FORM (P's finding): holds at 2k iff
+`2k > pinFrontier n s` (`D1OneNumberLaw` below). -/
+def TailHeadLockedH (s n k : Nat) : Prop :=
+  ∀ rest : List (List Lit), rest.length = s → ∀ u ∈ rest, HeadLockedAt n k u
+
+/-- **STRUCTURAL HELPER D2′ — THE REPAIRING TERM'S HEAD-LOCK AT THE
+CERTIFIED HEAD (HYPOTHESIS-FORM, NOT A THEOREM).** For every (F)-pair
+(whose new term label-covers `E(rest)` by `defPairF_coversE`), the new
+term is head-locked at the certified head. Same D-checker verdicts and
+the same one-number form as D1′. -/
+def RepairHeadLockedH (cert : List (List Bool)) (s n k : Nat) : Prop :=
+  ∀ (t : List Lit) (rest : List (List Lit)), rest.length = s →
+    defPairF cert s t rest → HeadLockedAt n k t
+
+/-- **THE DATA-MATCHED WRAPPER, ARBITRARY-HEAD FORM (PROVEN):** the
+target implication with the conditionality EXACTLY in the data-matched
+shape: D1′ + D2′ at the certified head h (the hypotheses), the
+per-entering-point head-agreement at h, and the OFF/freshness/uniformity
+halves read from the entering-point data. At h := 2 * k with the
+agreement from `BallAdj` this is `towerEnters_selC_dataMatched`; with h
+deeper than the entering point's adjacency depth, `hagree` must come
+from a deeper per-entering-point adjacency datum (the k_ball = 0 data
+say this is a BINDING constraint: adjacency at the certified head is
+scarce). -/
+theorem selC_dataMatched_gen (cert : List (List Bool)) (s n h : Nat) (p a : List Bool)
+    (hcert : CertInvC s n cert)
+    (hd1 : ∀ rest : List (List Lit), rest.length = s →
+      ∀ u ∈ rest, HeadLockedAtH n h u)
+    (hd2 : ∀ (t : List Lit) (rest : List (List Lit)), rest.length = s →
+      defPairF cert s t rest → HeadLockedAtH n h t)
+    (ha : a ∈ cert) (haT : satOfBits a = true)
+    (hfresh : p ∉ cert) (hplen : p.length = n) (hoff : satOfBits p = false)
+    (hagree : ∀ i : Nat, i < h → p[i]? = a[i]?) :
+    p ∉ cert ∧ p.length = n ∧
+      ∀ (t : List Lit) (rest : List (List Lit)), rest.length = s →
+        defPairF cert s t rest → dnfVal (t :: rest) p ≠ satOfBits p := by
+  refine ⟨hfresh, hplen, fun t rest hrest hF => ?_⟩
+  have hlock : ∀ u ∈ t :: rest, u.length = n ∧ ∀ i : Nat, i < u.length → u[i]? ≠ some Lit.any → i < h := by
+    intro u hu
+    rcases List.mem_cons.mp hu with hfl | hu'
+    · rw [hfl]; exact hd2 t rest hrest hF
+    · exact hd1 rest hrest u hu'
+  exact misclass_of_headH cert s n h p a t rest ha haT (hcert.1 a ha) hplen hoff hagree
+    hlock hF
+
+/-- **THE DATA-MATCHED WRAPPER, k-FORM (PROVEN):** the reformulated
+target at the data's own parameterization — the certified head datum is
+the witness depth k (head length 2 * k), D1′ + D2′ are the
+hypothesis-forms above, and the per-entering-point `BallAdj` (correct
+as stated: the OFF structure is NOT one ball) supplies the agreement at
+2 * k. This is the honest precondition the n=16 sweep tests; the
+n=12/s=9,10 data VIOLATE it at every extractable head (deepest head
+2 * k = 10 < P = 11). -/
+theorem towerEnters_selC_dataMatched (cert : List (List Bool)) (s : Nat) (n : Nat)
+    (p a : List Bool) (k : Nat)
+    (hcert : CertInvC s n cert)
+    (hd1 : TailHeadLockedH s n k) (hd2 : RepairHeadLockedH cert s n k)
+    (ha : a ∈ cert) (haT : satOfBits a = true)
+    (hfresh : p ∉ cert) (hplen : p.length = n) (hoff : satOfBits p = false)
+    (hball : BallAdj p a k) :
+    p ∉ cert ∧ p.length = n ∧
+      ∀ (t : List Lit) (rest : List (List Lit)), rest.length = s →
+        defPairF cert s t rest → dnfVal (t :: rest) p ≠ satOfBits p := by
+  refine ⟨hfresh, hplen, fun t rest hrest hF => ?_⟩
+  have hlock : ∀ u ∈ t :: rest, HeadLockedAt n k u := by
+    intro u hu
+    rcases List.mem_cons.mp hu with hfl | hu'
+    · rw [hfl]; exact hd2 t rest hrest hF
+    · exact hd1 rest hrest u hu'
+  exact misclass_of_headLocked cert s n p a k t rest ha haT (hcert.1 a ha) hplen hoff hball
+    hlock hF
+
+/-! #### The pinning-frontier block (FILTERS-level; the one-number datum) -/
+
+/-- The pin test (FILTERS, computable): a term PINS position i when its
+literal there is fixed (non-`any`). -/
+def optPin : Option Lit → Bool
+  | some Lit.any => false
+  | _ => true
+
+/-- The deepest position a single term pins (FILTERS, computable). -/
+def pinDepthOf (u : List Lit) : Nat :=
+  ((List.range u.length).filter (fun i => optPin u[i]?)).foldr Nat.max 0
+
+/-- The deepest position any term of a cover pins (FILTERS, computable)
+— the definitional content of "<the deepest position any s-cover term
+pins>". -/
+def pinFrontierOf (covers : List (List Lit)) : Nat :=
+  (covers.map pinDepthOf).foldr Nat.max 0
+
+/-- THE OPEN SLOT (FILTERS): the rung's WITNESS cover terms, as recorded
+in Subagent P's bank (record/data/d_checker_results.json). NOT populated
+in this artifact — `pinFrontier` consumes this slot and reads 0 until
+the D-checker's rows are loaded. -/
+def witnessCovers (_n _s : Nat) : List (List Lit) := []
+
+/-- **pinFrontier (FILTERS-level):** the deepest position any s-cover
+term pins at the rung (n, s) — the D-checker's one-number datum.
+OBSERVED MULTiset across the toy rungs (P's finding): 2, 5, 7, 5, 6, 2,
+5, 6, 11, 11 — with 11 at the n=12 WITNESS rungs, where 2k = 10: the
+deepest pinned literal EXCEEDS the deepest extracted head.
+THE HONESTY NOTE: NO GROWTH LAW IS STATED. The near-linear island-start
+law is the falsified cautionary precedent; the points do not support a
+clean law, so the only candidate form banked is the ONE-NUMBER LAW
+below (`D1OneNumberLaw`), which is a candidate, not a theorem. -/
+def pinFrontier (n s : Nat) : Nat := pinFrontierOf (witnessCovers n s)
+
+/-- **THE CANDIDATE LAW (FILTERS; stated, NOT proven):** the P data's
+one-number form — D1′ holds at tower depth 2k iff `2 * k > pinFrontier
+n s`. At n = 12 the datum would need a 2k ≥ 12 head, which the A-set's
+ON points do not exhibit (the deepest extracted head is 2k = 10).
+**THE NEW KEY QUESTION (the rung-limit question, now precise): does the
+deepest ON tower grow with the rung fast enough to keep `2 * k >
+pinFrontier n s`? The n = 16 sweep's A-sets decide.** Meaningful once
+the `witnessCovers` slot is populated from the D-checker's bank. -/
+def D1OneNumberLaw (s n : Nat) : Prop :=
+  ∀ k : Nat, TailHeadLockedH s n k ↔ 2 * k > pinFrontier n s
+
+/-! #### The batch-escape observation (the honest escape candidate) -/
+
+/-- **THE BATCH-ESCAPE OBSERVATION (PROVEN, the precise form).** The
+batch (F)-condition's point-existential sits INSIDE the per-pair
+quantifier, so the head-lock datum it consumes is PER-PAIR: for each
+(F)-pair, SOME OFF batch point + SOME head witness locking THAT pair's
+terms. **THE VERDICT: the batch form DOES structurally evade the
+single-head lock at the (F)-condition level** — the one-point form's
+precondition (one entering point + one head `2k > P` serving ALL pairs
+simultaneously, via `towerEnters_selC_dataMatched`) is strictly
+stronger; the erring point may vary per (F)-pair, so no single head
+must exclude the rung-wide pinning frontier. Whether per-pair
+(point, head) witnesses EXIST at the rungs where the one-point
+precondition fails (n=12/s=9,10) is the empirical question.
+CAVEAT (the B5D wrinkle, still binding): this observation discharges
+only the (F)-condition's shape; constructing the batch itself
+(`BatchNew`'s freshness/separation for the collected points) remains a
+separate obligation — the per-pair witnesses' points need not be
+mutually fresh/separable, and `B5D.selCBatch_of_selC`'s one-point
+reduction does not run backwards. -/
+theorem batchF_of_pairwiseData (cert : List (List Bool)) (s n : Nat)
+    (batch : List (List Bool)) (hcert : CertInvC s n cert) (hbat : BatchNew cert n batch)
+    (hpair : ∀ (t : List Lit) (rest : List (List Lit)), rest.length = s → defPairF cert s t rest →
+      ∃ p ∈ batch, satOfBits p = false ∧ ∃ a ∈ cert, satOfBits a = true ∧ ∃ k : Nat,
+        BallAdj p a k ∧ (∀ u ∈ t :: rest, HeadLockedAt n k u)) :
+    ∀ (t : List Lit) (rest : List (List Lit)), rest.length = s →
+      defPairF cert s t rest → ∃ p ∈ batch, dnfVal (t :: rest) p ≠ satOfBits p := by
+  intro t rest hrest hF
+  obtain ⟨p, hpb, hoff, a, ha, haT, k, hball, hlock⟩ := hpair t rest hrest hF
+  exact ⟨p, hpb, misclass_of_headLocked cert s n p a k t rest ha haT (hcert.1 a ha)
+    (hbat.1 p hpb).1 hoff hball hlock hF⟩
 
 end B5E

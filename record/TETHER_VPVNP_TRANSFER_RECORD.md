@@ -15898,3 +15898,42 @@ higher line means longer runs before any kill = fewer wasted
 restarts; the 5-worker option stays available at the next natural
 wave break (the parent orchestrates the remaining rungs itself).
 - No P vs NP claim. Circle unchanged.
+
+RUN 433 - SUBAGENT O'S REFORMULATION LANDED (verified: Block5e exit 0,
+763 lines from 459; the three remaining sorries are the OLD absolute
+helpers' falsifier records - EVERY new theorem kernel-clean, the
+reformulated helpers consumed as HYPOTHESES never sorry'd): (1) THE
+ENGINE RE-PARAMETERIZED: dnfVal_congr_head (the arbitrary certified
+head h + the agreement at h as a separate hypothesis - the old k-form
+survives verbatim as the h := 2k instance); misclass_of_headH (the
+conditional hard half at h); HeadLockedAtH + the definitional pin;
+(2) THE HYPOTHESIS-FORM HELPERS: TailHeadLockedH/RepairHeadLockedH
+(D1'/D2', parameterized by the witness depth k, each doc carrying the
+D-checker's verdicts: HOLDS at the 7 rungs, FALSIFIED at the 4);
+(3) THE WRAPPERS: selC_dataMatched_gen + towerEnters_selC_dataMatched
+(kernel-clean, the conditionality exactly D1' + D2' + the
+per-entering-point BallAdj) + hagree_of_ballAdj (the depth-composition
+bridge, with the k_ball = 0 binding-constraint note); (4)
+pinFrontier DEFINITIONAL AND COMPUTABLE (optPin/pinDepthOf/
+pinFrontierOf - literally the deepest position any s-cover term pins)
+with witnessCovers an EXPLICIT OPEN SLOT (reads 0 until P's bank rows
+are loaded - no per-rung map hardcoded, the 10 values do not determine
+an 11-rung mapping) + D1OneNumberLaw stated as the FILTERS-level form
+ONLY - NO GROWTH LAW STATED (the falsified island-start precedent);
+(5) THE BATCH-ESCAPE VERDICT: YES, STRUCTURALLY - PROVEN KERNEL-CLEAN
+AS batchF_of_pairwiseData: the batch (F)-condition's point-existential
+sits INSIDE the per-pair quantifier, so the consumed datum is
+PER-PAIR (for each (F)-pair, some OFF batch point + some head witness
+locking THAT PAIR'S terms) - NO SINGLE HEAD MUST EXCLUDE THE
+RUNG-WIDE FRONTIER; the one-point precondition is STRICTLY STRONGER.
+THE CAVEAT PINNED: this discharges only the (F)-condition shape -
+BatchNew's freshness/separation for the collected points remains a
+separate obligation (per-pair witnesses need not be mutually fresh).
+THE STEP-2 CONSEQUENCE: the D-falsifications at the deeper rungs do
+NOT kill Route B - the batch form is the honest escape; the
+selection-argument attack's target is now the BATCH form (the per-pair
+data + the BatchNew freshness/separation obligation). THE SWEEP'S
+A-SETS (when they land) decide the tower-depth law + feed the per-pair
+data. STILL IN FLIGHT: K2, N's census, BR3-b. The sweep's envelope
+holding under the retuned 12 GB line.
+- No P vs NP claim. Circle unchanged.
