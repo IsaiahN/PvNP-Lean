@@ -16571,3 +16571,18 @@ hrefs resolve, zero dashes, the byte-exact repo-copy match on 18
 artifacts - ALL OK. THE PARALLEL LEDGER: K5 + N12N10 + S2SWEEP +
 the sweep - FOUR tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 458 - THE HEARTBEAT REFRESHED (the user's audit request): the audit
+found FOUR stale counts since the last refresh (NV landed -> K5 in
+flight; BETA-PREP landed; the assembly landed -> ReceiptTau14
+banked; S2SWEEP/DOCS2 spawned after). THE NEW HEARTBEAT:
+aut_23e50a377001b1BPCHSdXbYNtJ (20-min, next fire 18:10) carries the
+CURRENT state: step 1's integral rungs closed + non-vacuous + K5's
+fractional premise in flight (the acyclicity datum first, the
+Lean premise second, the theorem third); the bridge's SIX banked
+rungs + ReceiptTau14's proven-machinery status + the s-climb
+repeatable; the lanes (N12N10's class proof, S2SWEEP's census
+gate -> BR3-d unblocks on its rows); the spawn rules per landing;
+the direction protocol; the disciplines. ALL FIVE predecessors
+deleted - ONE live heartbeat, fully current.
+- No P vs NP claim. Circle unchanged.

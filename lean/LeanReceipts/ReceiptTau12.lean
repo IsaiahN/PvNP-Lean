@@ -1604,335 +1604,335 @@ theorem s10_tri_data_0 : ∀ q ∈ core1_ReceiptTau12s10_, ∀ r ∈ core1_Recei
   intro q hq r hr hpq hpr hqr
   simp only [core1_ReceiptTau12s10_] at hq
   simp only [core1_ReceiptTau12s10_] at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact absurd rfl hpr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+      · exact absurd rfl hqr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_0_1_2⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_0_1_2⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_0_1_3⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_0_1_3⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_0_1_4⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_0_1_4⟩
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact absurd rfl hpr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_0_1_2)⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_0_1_2)⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+      · exact absurd rfl hqr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_0_2_3⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_0_2_3⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_0_2_4⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_0_2_4⟩
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact absurd rfl hpr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_0_1_3)⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_0_1_3)⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_0_2_3)⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_0_2_3)⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+      · exact absurd rfl hqr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_0_3_4⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_0_3_4⟩
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact absurd rfl hpr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_0_1_4)⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_0_1_4)⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_0_2_4)⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_0_2_4)⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_0_3_4)⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_0_3_4)⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+      · exact absurd rfl hqr
         simp at hr
-    simp at hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem s10_tri_data_1 : ∀ q ∈ core1_ReceiptTau12s10_, ∀ r ∈ core1_ReceiptTau12s10_, [true, false, true, false, true, false, false, false, false, false, false, true] ≠ q → [true, false, true, false, true, false, false, false, false, false, false, true] ≠ r → q ≠ r → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn3 [true, false, true, false, true, false, false, false, false, false, false, true] q r o := by
   intro q hq r hr hpq hpr hqr
   simp only [core1_ReceiptTau12s10_] at hq
   simp only [core1_ReceiptTau12s10_] at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact absurd rfl hqr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+      · exact absurd rfl hpr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_0_1_2)⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_0_1_2)⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_0_1_3)⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_0_1_3)⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_0_1_4)⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_0_1_4)⟩
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_1_2))⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_1_2))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+      · exact absurd rfl hpr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+      · exact absurd rfl hqr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_1_2_3⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_1_2_3⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_1_2_4⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_1_2_4⟩
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_1_3))⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_1_3))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+      · exact absurd rfl hpr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_1_2_3)⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_1_2_3)⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+      · exact absurd rfl hqr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_1_3_4⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, s10_twit_1_3_4⟩
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_1_4))⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_1_4))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+      · exact absurd rfl hpr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_1_2_4)⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_1_2_4)⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_1_3_4)⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 s10_twit_1_3_4)⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+      · exact absurd rfl hqr
         simp at hr
-    simp at hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem s10_tri_data_2 : ∀ q ∈ core1_ReceiptTau12s10_, ∀ r ∈ core1_ReceiptTau12s10_, [true, false, true, true, false, false, false, false, true, false, false, false] ≠ q → [true, false, true, true, false, false, false, false, true, false, false, false] ≠ r → q ≠ r → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn3 [true, false, true, true, false, false, false, false, true, false, false, false] q r o := by
   intro q hq r hr hpq hpr hqr
   simp only [core1_ReceiptTau12s10_] at hq
   simp only [core1_ReceiptTau12s10_] at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact absurd rfl hqr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_0_1_2))⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_0_1_2))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+      · exact absurd rfl hpr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_0_2_3)⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_0_2_3)⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_0_2_4)⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_0_2_4)⟩
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_1_2)))⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_1_2)))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+      · exact absurd rfl hqr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+      · exact absurd rfl hpr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_1_2_3)⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_1_2_3)⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_1_2_4)⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_1_2_4)⟩
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_2_3))⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_2_3))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_1_2_3))⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_1_2_3))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+      · exact absurd rfl hpr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+      · exact absurd rfl hqr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, s10_twit_2_3_4⟩
+      · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, s10_twit_2_3_4⟩
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_2_4))⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_2_4))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_1_2_4))⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_1_2_4))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+      · exact absurd rfl hpr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, (WeakDual.Btwn3_comm23 s10_twit_2_3_4)⟩
+      · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, (WeakDual.Btwn3_comm23 s10_twit_2_3_4)⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+      · exact absurd rfl hqr
         simp at hr
-    simp at hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem s10_tri_data_3 : ∀ q ∈ core1_ReceiptTau12s10_, ∀ r ∈ core1_ReceiptTau12s10_, [true, false, true, true, false, false, true, false, false, true, false, false] ≠ q → [true, false, true, true, false, false, true, false, false, true, false, false] ≠ r → q ≠ r → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn3 [true, false, true, true, false, false, true, false, false, true, false, false] q r o := by
   intro q hq r hr hpq hpr hqr
   simp only [core1_ReceiptTau12s10_] at hq
   simp only [core1_ReceiptTau12s10_] at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact absurd rfl hqr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_0_1_3))⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_0_1_3))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_0_2_3))⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_0_2_3))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+      · exact absurd rfl hpr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_0_3_4)⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_0_3_4)⟩
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_1_3)))⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_1_3)))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+      · exact absurd rfl hqr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_1_2_3))⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_1_2_3))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+      · exact absurd rfl hpr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_1_3_4)⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 s10_twit_1_3_4)⟩
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_2_3)))⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_2_3)))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_1_2_3)))⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_1_2_3)))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+      · exact absurd rfl hqr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+      · exact absurd rfl hpr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, (WeakDual.Btwn3_comm12 s10_twit_2_3_4)⟩
+      · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, (WeakDual.Btwn3_comm12 s10_twit_2_3_4)⟩
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_3_4))⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_3_4))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_1_3_4))⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_1_3_4))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_2_3_4))⟩
+      · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_2_3_4))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+      · exact absurd rfl hpr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+      · exact absurd rfl hqr
         simp at hr
-    simp at hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem s10_tri_data_4 : ∀ q ∈ core1_ReceiptTau12s10_, ∀ r ∈ core1_ReceiptTau12s10_, [true, false, true, true, false, false, false, false, false, true, false, true] ≠ q → [true, false, true, true, false, false, false, false, false, true, false, true] ≠ r → q ≠ r → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn3 [true, false, true, true, false, false, false, false, false, true, false, true] q r o := by
   intro q hq r hr hpq hpr hqr
   simp only [core1_ReceiptTau12s10_] at hq
   simp only [core1_ReceiptTau12s10_] at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact absurd rfl hqr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_0_1_4))⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_0_1_4))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_0_2_4))⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_0_2_4))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_0_3_4))⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_0_3_4))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+      · exact absurd rfl hpr
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_1_4)))⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_1_4)))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+      · exact absurd rfl hqr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_1_2_4))⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_1_2_4))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_1_3_4))⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_1_3_4))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+      · exact absurd rfl hpr
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_2_4)))⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_2_4)))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_1_2_4)))⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_1_2_4)))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+      · exact absurd rfl hqr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_2_3_4))⟩
+      · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 s10_twit_2_3_4))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+      · exact absurd rfl hpr
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_3_4)))⟩
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_0_3_4)))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_1_3_4)))⟩
+      · exact ⟨[true, false, true, false, false, false, false, false, false, false, false, false], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_1_3_4)))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_2_3_4)))⟩
+      · exact ⟨[true, false, true, true, false, false, true, false, true, false, false, true], by decide, (WeakDual.Btwn3_comm12 (WeakDual.Btwn3_comm23 (WeakDual.Btwn3_comm12 s10_twit_2_3_4)))⟩
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hqr
+      · exact absurd rfl hqr
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpr
+      · exact absurd rfl hpr
         simp at hr
-    rcases List.mem_cons.mp hq with rfl | hq
-      · rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+  rcases List.mem_cons.mp hq with rfl | hq
+    · rcases List.mem_cons.mp hr with rfl | hr
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         rcases List.mem_cons.mp hr with rfl | hr
-        · exact absurd rfl hpq
+      · exact absurd rfl hpq
         simp at hr
-    simp at hq
+  simp at hq
 
 set_option maxHeartbeats 4000000 in
 theorem s10_tri_data_full : ∀ p ∈ core1_ReceiptTau12s10_, ∀ q ∈ core1_ReceiptTau12s10_, ∀ r ∈ core1_ReceiptTau12s10_, p ≠ q → p ≠ r → q ≠ r → ∃ o ∈ off_ReceiptTau12s10_, WeakDual.Btwn3 p q r o := by
