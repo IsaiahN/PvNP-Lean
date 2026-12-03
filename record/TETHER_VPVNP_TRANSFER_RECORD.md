@@ -15746,3 +15746,47 @@ gc patch holding). The remaining gates: the sweep's rows -> the
 falsifier watch -> the selection attack OR the rung-limit datum;
 BR3-a + N's datum -> BR3-b; K2's landing -> step 1 closed.
 - No P vs NP claim. Circle unchanged.
+
+RUN 427 - TWO LANDINGS + THE THIRD KERNEL-REFUTATION OF THE SESSION:
+(1) SUBAGENT BR3-A LANDED (verified: BridgeAc0.lean exit 0, zero
+warnings/sorries, all three pieces): the Ac0Circ3 encoding (the two
+measures pinned: m1Size = the S1 measure re-used, ac0Size = the
+gate-count default; the support-w fragment; evalAC0_eq_dnfVal_fullwidth;
+the wire-inert junk padding), THE M1-KILL EXACT (defeats_by_pointTerms
++ ac0_m1_dead: at onCount <= s the point-term circuit is correct on
+cert - provably FALSE resistance; general over the all-OFF case),
+THE FORCING COROLLARIES (certInvAC0_m1_forces_onCount: an M1-resisting
+cert has MORE than s ON points; the gate-count version - THE TOWER
+SHAPE IS FORCED BY THE KILL, consistent with the banked data: A3set's
+2 ON points vs its certified s=2 wall), the measure-parameterized
+schema verbatim + the embedding transports + the M1=>S0/S1 resistance
+transports. THE FIVE NAMED REMAINDERS (R1-R5): the exact-fan-in
+padding gap (F-BR3-1's live half: the kill does not fire at s <
+onCount - THE WINDOW WHERE THE TOWER FAMILIES SIT), the richer middle
+layer (R2: OR-AND-OR not expressible in the current encoding), the
+wire->typed normalization (R3), the converse transports (R4), the
+depth-3 condition-F analogue (R5, BR3-d material).
+(2) SUBAGENT N'S LEAN HALF LANDED: THE THIRD KERNEL-REFUTATION:
+ResistsC (A3set k) 2 is FALSE FOR EVERY k - ReceiptA3.lean compiles
+clean (155 lines, zero sorries): the 2-term DNF of the two exact
+ON-point cubes (the banked s2wall pair shape *1******/1******* at
+width k+4) is correct on all three canonical points. THE COHERENCE:
+the refutation MATCHES BR3-a's forcing corollary exactly (resistance
+at rung s requires onCount > s; A3set has 2 ON points - the s2wall
+pair was already banked as the toy's own wall). (3) THE GATE DECISION:
+BR3-b AS PRICED (consuming ResistsC A3set 2) IS DEAD-ON-ARRIVAL - the
+priced receipt does not exist. THE HONEST RE-PRICING: the transport's
+consumed receipts = THE BANKED S0 RECEIPTS (receipt_rung2: A5 at n=8
+resists every 2-term DNF, onCount 3 > 2; Rung5's) - AND the transport
+needs BR3-a's R2 FIRST (the truth-table middle gates: a support-w
+middle gate as an arbitrary w-wire function = the 2^w-term
+truth-table DNF; the current encoding's middle gates are literal-ANDs
+only). SUBAGENT BR3-B SPAWNED: the R2 encoding extension + the exact
+flattening + the transport over the banked receipts at the blown-up
+sizes. THE PATTERN NOW EXPLICIT: three refutations (TrackInv, B2's CS,
+A3set's) - EACH ONE WAS THE MAP CORRECTING ITSELF before the
+downstream consumed it; the forcing corollary + the refutation are
+the SAME fact read from both sides. (4) The sweep's envelope holding
+(the children ~1475 MB, total ~5 GB); N's census half still running;
+K2 + P in flight.
+- No P vs NP claim. Circle unchanged.
