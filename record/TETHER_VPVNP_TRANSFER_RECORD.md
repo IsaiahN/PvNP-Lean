@@ -15034,3 +15034,30 @@ SUBAGENT D SPAWNED (ses_dc3901e03ffeqXRJEC72LRCNxC): the
 stall-characterization's formalization (the stallCond predicate + the
 two halves' statements - the deepest block's skeleton).
 - No P vs NP claim. Circle unchanged.
+
+RUN 395 - SUBAGENT D LANDED (B2'S LEAN BLOCK, kernel-checked) + SUBAGENT E SPAWNED (B4'S WIRING):
+Subagent D's work VERIFIED by the MAIN's compile-check: Block2
+compiles exit 0 with ONE intentional sorry (stall_failure_explained, line
+438 - the LP-duality complementary-slackness extraction, honestly named;
+the other two grep hits are docstring references). THE B2 BLOCK'S
+LANDING: (1) stallCond formalized on the B0/B1b structures (the NO
+demote/promote adjustment satisfying the three clauses: the mass-net +1,
+the p-covering headroom cap-1, the non-covering slack cap); (2)
+inCollisionSet + stallCond_collides (the condition forces a genuine
+collision - the empty classes otherwise a legal witness); (3) THE
+COMPLETENESS HALF PROVEN: no_stall_outside (the witness = the adjustment
+construction itself, via adjust_mass_parts + witness_feasible +
+loadW_adjust_entry); (4) the soundness's first layer PROVEN:
+stall_from_no_full_gain (the measured stall localizes to the collision
+structure); (5) the soundness's second layer (stall_failure_explained:
+the fractional nu* + the dual's structural hypotheses => stallCond) =
+THE ONE NAMED LP REMAINDER. Supporting lemmas: loadW_append,
+loadW_adjust_entry +/- cov/nocov, headroom_of_feasible,
+adjust_retains_entry, foldl_zero_of_zero, loadW_zero_of_no_cover,
+mass_net_iff_parts, demotedPartNat_le_mass. THE BODY'S LEDGER: 12 of 14
+kernel-checked-territory pieces landed; the remaining: B4's wiring
+(Subagent E spawned, ses_dc36b7588ffe1OTphmrgiGuSVP - the sep_extend's
+cons-to-append bridge + the hext's non-negativity route + the
+OFF-separation's honesty check flagged) + B5's closure (after B4) +
+B2's one LP remainder (the deepest, the gateways' tactics close later).
+- No P vs NP claim. Circle unchanged.
