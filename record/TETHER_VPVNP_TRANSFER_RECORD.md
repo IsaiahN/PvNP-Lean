@@ -15726,3 +15726,23 @@ STILL IN FLIGHT: K2 (the Farkas certificate), N (the census half
 running), BR3-a (the AC0 schema). The sweep's envelope holding
 (~6.4 GB, the children just under the 2.5 GB line).
 - No P vs NP claim. Circle unchanged.
+
+RUN 426 - THE LAST PREP ITEM CLAIMED + THE INTEGRATION BUILD: (1)
+Subagent P spawned (ses_dc268590dffe5zAfW2kB27PUVX): d_checker.py - the
+D1/D2 instrument gap closed (the n=16 sweep does not print the WITNESS
+rows' cover terms; the instrument checks the tail-literal placement
+datum DIRECTLY at the toy windows n=8/10/12, s=2..4: it extracts the
+tower-head from the actual A-set (the ON points' longest common
+alternating prefix -> k), classifies each cover term's pinned literals
+(head < 2k vs tail >= 2k), and outputs the per-(n,s) D1/D2/D3 verdicts
++ the JSON bank - the helpers' empirical data WITHOUT waiting for the
+slow sweep); (2) THE MAIN'S INTEGRATION BUILD: lake build over the
+WHOLE project exit 0 - the full session's bank (Block2's sections
+5/6, Block5b-e, Bridge, ReceiptA3) compiles as a unit, no cross-file
+drift. EVERYTHING IN THE REMAINING STEPS IS NOW CLAIMED OR BANKED:
+K2 (the Farkas certificate - step 1's last lemma), N (the census
+running), BR3-a (the AC0 schema), P (the D-checker), the sweep (the
+gc patch holding). The remaining gates: the sweep's rows -> the
+falsifier watch -> the selection attack OR the rung-limit datum;
+BR3-a + N's datum -> BR3-b; K2's landing -> step 1 closed.
+- No P vs NP claim. Circle unchanged.
