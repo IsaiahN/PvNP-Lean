@@ -14508,3 +14508,20 @@ named; O1' (the counting-selection consumption) follows; then B1
 assembles (A2) -> B2 -> B4 -> B5. THE LANES: the probe's workers continue
 (no n=16 landings yet - the sweep ~21h in, the rungs extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 364B - THE EXPRESSIBILITY THRESHOLD FOUND (the census's sizes 3-4 landed):
+the v3 census completed: size 3: 400K formulas, 5152 distinct functions,
+SAT_5 NOT expressible; **size 4: 22.4M formulas, 29696 distinct functions,
+SAT_5 EXPRESSIBLE: True** - THE TARGET'S LITERAL-FORMULA COMPLEXITY IS
+EXACTLY 4 GATES (the first stratum containing the target). THE R1's FIRST
+REAL DATUM: the mu-consistency's defeat is VACUOUS for s < 4 (the family
+cannot express the target) and NON-VACUOUS from s = 4 (the exact-computing
+formulas exist - the mu's defeat tests begin there). THE R^circ_s's HONEST
+FORM: the mu defeats the size-s formulas for s < tau_restricted where
+tau_restricted = the target's restricted-formula complexity (= 4 at n=5) -
+the R1's ceiling is the target's own complexity. THE DATA: the dedup
+worked at scale (22.4M -> 29696, the ratio ~756 - the structural
+collisions heavy); the census's machinery scales. THE NEXT: the sizes
+4-5's strata are the mu-consistency's testing ground (the R2's
+poly-checkability + the R4's increment rule's data).
+- No P vs NP claim. Circle unchanged.
