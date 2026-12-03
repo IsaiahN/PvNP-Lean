@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-DEFAULT = Path(__file__).resolve().parents[1] / "record" / "data" / "rung_n16_results.jsonl"
+DEFAULT = Path(__file__).resolve().parents[2] / "record" / "data" / "rung_n16_results.jsonl"
 path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
 if not path.exists():
     print(f"no JSONL at {path} - nothing to check yet")

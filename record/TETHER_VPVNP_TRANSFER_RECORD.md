@@ -15428,3 +15428,25 @@ DEPENDENCIES SHORTENED: step 3's Lean work is now pre-banked
 (conditional); BR2 proceeds without waiting for steps 1-3; the
 sweep's data meets a ready checker.
 - No P vs NP claim. Circle unchanged.
+
+RUN 415 - THE HEARTBEAT UPDATED TO THE LADDER DRIVE (the old
+parallel-closures ledger deleted - its 13-sorry queue is resolved; the
+new beat aut_23d4390be001CicyytnKfIxY4C, 20-min, first fire 13:16):
+THE NEW PROMPT'S SHAPE: (1) THE STATE: the old queue resolved (12
+proven, 2 kernel-refutations banked - TrackInv's all-SAT clause, B2's
+collision-only CS); (2) THE LADDER DRIVE: step 1 (K's full-CS
+extraction in flight), step 2's data (the detached 3-worker sweep +
+the falsifier_watch.py F1-F6 auto-checker - the beat runs it when the
+JSONL lands and records the verdict in the stamp; the selection-arg
+subagent spawns ONLY on all-clear), step 3 (M's conditional closure
+in flight - the general case pre-banked as a one-line instantiation),
+step 4 (L's BR2 transport rung in flight; BR3 priced after L), step 5
+gated; (3) THE DISCIPLINES: the kernel-refutation protocol (bank the
+counterexample, name the missing premise, restate - never delete a
+refuted statement), the memory watch (the new line: total > 7.5 GB ->
+2 workers), the hard rule, the stamps; (4) THE BEAT ORDER: the zombie
+scan -> the landings K/L/M + the next spawns -> the falsifier watch ->
+the bank+stamp+push. THE FALSIFIER WATCH'S PATH BUG FIXED (the dry
+run's decode/record/record/data miss -> parents[2] - now resolves
+correctly, verified). TERMINATION unchanged.
+- No P vs NP claim. Circle unchanged.
