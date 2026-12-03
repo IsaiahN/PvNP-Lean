@@ -14833,3 +14833,17 @@ wiring, B5's closure - the named remainders close with Mathlib's tactics
 VALUE: the root's lean-toolchain = v4.36.0 (the silent-fallback class
 dead). THE LANES: the n=16 SUSPENDED (the victory lap); the census done.
 - No P vs NP claim. Circle unchanged.
+
+RUN 385 - THE PROJECT BUILD LANDED (the gateway session COMPLETE):
+lake build EXIT 0 - the first full build against the Mathlib .oleans (our
+30 files compiled: the trace-checks + our modules - the Challenge.lean's
+sorries are the PRE-EXISTING named ones, not new). THE GATEWAY SESSION'S
+MILESTONE: the Mathlib import VERIFIED + the project build LANDED - the
+gateway OPEN end-to-end. THE CLOSURES' QUEUE (the next sessions):
+B3's two (the List-API lemmas - the Mathlib tactics now available:
+push_neg, the filter_eq lemmas, the lia); B1b's tactic-bookkeeping
+cluster (the lia + the simp-set); the bridges' inductions; B4's wiring;
+B5's closure. THE BODY'S LEDGER: the statements banked B0-B5 + O1';
+the proven bank intact; the closures' queue = the body's completion.
+THE LANES: the n=16 SUSPENDED (the victory lap); the census done.
+- No P vs NP claim. Circle unchanged.
