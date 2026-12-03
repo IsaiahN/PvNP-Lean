@@ -14780,3 +14780,17 @@ gateway. THE ORDER OF WHAT REMAINS (the plain list):
    machinery needed).
 5. THE FRONTIER (the circuit substrate, the verification lap).
 - No P vs NP claim. Circle unchanged.
+
+RUN 385 - THE BEAT: THE BOX CLEARED FOR THE GATEWAY (the probe suspended, the
+census grinding alone at 13 MB - left to complete). THE GATEWAY'S
+CONTINGENCY AUDIT COMPLETE (the prior beat): the trace-banking proven, the
+disk fits, the -j knob available, the pagefile present, the cache-fetch
+option identified. THE GATEWAY SESSION IS THE NEXT DECISION POINT - the
+user's call (the deliberate 47GB-scale build; the cache-fetch attempt
+first). THE BEAT'S WORK: the standing state banked - the body's statements
+complete (B0-B5 + O1' kernel-checked); the proofs route to the gateway;
+the paper-forms complete (B1-B5); the C2 harness v1-v3 banked; the
+salvage banked. THE AWAITING: the user's go on the gateway session (the
+memory-budget's one-heavy rule: the census completes first - ~minutes at
+its current pace).
+- No P vs NP claim. Circle unchanged.
