@@ -16586,3 +16586,55 @@ gate -> BR3-d unblocks on its rows); the spawn rules per landing;
 the direction protocol; the disciplines. ALL FIVE predecessors
 deleted - ONE live heartbeat, fully current.
 - No P vs NP claim. Circle unchanged.
+
+RUN 459 - SUBAGENT K5 LANDED: THE STALL-SIDE'S BOUNDARY MAPPED (verified:
+Block2.lean exit 0, 3858 lines; the new section-9 axiom-clean; the
+two standing sorries untouched): (1) THE DECISIVE DATUM: THE PAIRING
+GRAPH IS A TRIANGLE - 3 edges all among the three half-weight points,
+one independent cycle (E-V+C = 1); all 2 full-CS partner assignments
+enumerated, BOTH carry a directed 3-cycle - THE PAIRING-FOREST
+PREMISE IS UNSATISFIABLE AT (12,10), exhaustively at the choice
+level; the weight-structure corollaries verified not assumed (every
+tight cube covering a half-point is exactly half+half; every unit
+point's tight cube is private). (2) THE LEAN section-9: the pairing
+premise formalized as pairRank (the ranking form - the cleanest
+statable acyclicity; the List-based no-cycle shape alongside) +
+stall_failure_explained_pairing CLOSED, no sorry - BUT THE CLOSURE
+IS HONEST AND EXPOSING: THE FLATNESS THEOREM pairRank_flat
+(kernel-checked, GENERAL): the pairing premise forces a FLAT support
+- every positive weight = cap (a positive sub-cap entry is
+pairing-obligated, the obligated set closed under the fixed-point-
+free edges, the rank-minimal entry's partner strictly smaller rank -
+the well-founded measure at work) -> dualMass_flat (M = k*cap) + the
+fractional parity (2M = cap(2s+1) forces 2k = 2s+1, impossible) =>
+THE HYPOTHESIS SET IS UNSATISFIABLE AT EVERY FRACTIONAL RUNG - the
+theorem closed-but-vacuous there, MATCHING THE BANKED (12,10) DATUM
+EXACTLY. (3) THE NAMED REMAINDER FOR THE NEXT PREMISE (the charge
+machinery banked): pairLeaf_rise_zero + pairRank_charge_bound; what
+the ranking does NOT deliver: a DEMOTE-SIDE MULTIPLICITY BOUND - the
+star regime survives acyclicity, terminating in the consistent
+regime D = P and K = 0 (the section-8 weakening-note wall) - THE
+NEXT PREMISE MUST BIND THE DEMOTE-SIDE CHARGE = exactly the
+LP-duality's complementary-slackness content. THE BOUNDARY BANKED:
+the stall-side's soundness half is closed at the INTEGRAL rungs
+(non-vacuous, kernel-checked) and at the FRACTIONAL rungs the
+repair sequence has PROVEN (kernel-checked) that the anti-
+multiplicity/pairing family of premises is unsatisfiable - the
+fractional rungs require the full duality structure, not weaker
+premises - EXACTLY the pricing's algebrization note: Block2's
+remainder sits on the LP-arm exposure, and the falsification
+sequence has now PROVED the prediction's shape. THE STRATEGIC CALL
+(the ladder's own answer, no WATSON needed): the fractional-rung
+stall-side routes through the LP-DUALITY FORMALIZATION (the
+demote-side charge bound = the certificate content; priced 3-5
+sessions in the original queue - THE DEEPEST BLOCK, now the priced
+frontier item) while THE RECEIPTS route through the PIPELINE
+(banked - the tau14 receipt + the five corners carry the resistance
+at all rungs directly; the receipts never needed the stall-side).
+STEP 1'S HONEST SHAPE: the integral rungs done; the fractional
+stall-side = the named frontier item (the LP formalization); the
+ladder's receipts unaffected. STILL IN FLIGHT: N12N10, S2SWEEP; the
+sweep grinding. One incident disclosed by K5: a PowerShell edit
+briefly double-encoded the UTF-8; restored losslessly (byte-level
+verified) before the final compile.
+- No P vs NP claim. Circle unchanged.
