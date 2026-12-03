@@ -1,0 +1,38 @@
+{
+ "meta": {
+  "instrument": "d16_analyzer.py - the tower-depth law + D1'/D2' preconditions at n=16",
+  "mode": "jsonl-only",
+  "jsonl_path": "C:\\Users\\Admin\\Desktop\\decode\\record\\data\\rung_n16_results.jsonl",
+  "rows_read": 0,
+  "n": 16,
+  "reused_from_d_checker": "t_of / tower_extract / off_ball_profile (verbatim import)",
+  "pin_frontier": "NOT computable from the JSONL alone - the rows carry the supports/sep but not the cover terms; the --rerun mode recovers them (flag-gated, sweep-safe, one rung at a time, gc per cycle)",
+  "rerun_note": null,
+  "rerun_runs": [],
+  "d1p_precondition": {
+   "form": "D1' = TailHeadLockedH at the certified head h; the toy-window one-number form (d_checker): D1 holds at tower depth 2k iff 2k > P (P = the deepest literal any cover term pins)",
+   "two_k_deep_per_rung": {},
+   "status": "PENDING-COVERS",
+   "why": "the JSONL rows carry the supports/sep only, NOT the cover terms - P and the pinFrontier need the covers; use --rerun (sweep-safe gated) or the sweep's own cover recording when it lands",
+   "note": "the whole-ball reading is dead (d_checker: k_ball = 0 at the toy windows) - the live datum is the per-point k_ball in per_pair below"
+  },
+  "honesty": "FILTER-analyzer: per-rung EMPIRICAL structure feeding the Block5e helpers (D1' = TailHeadLockedH, the pinFrontier, batchF_of_pairwiseData); a sample of the (F)-pairs, not all; ambiguous tower extraction is flagged F-relevant. No P vs NP claim anywhere.",
+  "runtime_s": 0.0
+ },
+ "empty_run": true,
+ "status": "no JSONL yet at C:\\Users\\Admin\\Desktop\\decode\\record\\data\\rung_n16_results.jsonl (primary: C:\\Users\\Admin\\Desktop\\decode\\PvNP-Lean\\runs\\instruments\\record\\data\\rung_n16_results.jsonl | fallback: C:\\Users\\Admin\\Desktop\\decode\\record\\data\\rung_n16_results.jsonl) - nothing to check; the beat just re-runs this when the rows land",
+ "tower_depth_law": {
+  "per_s": {},
+  "verdict_so_far": "INSUFFICIENT ROWS (0 with a tower) - no trend yet"
+ },
+ "on_count_law": {
+  "per_s": {},
+  "verdict_so_far": "INSUFFICIENT ROWS - no trend yet"
+ },
+ "falsifier_watch": {
+  "fires": [],
+  "notes": [],
+  "checked": 0
+ },
+ "rows": []
+}

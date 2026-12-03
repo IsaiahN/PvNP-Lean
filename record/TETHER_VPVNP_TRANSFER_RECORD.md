@@ -16189,3 +16189,29 @@ on the sweep's rows (D16 makes the check instant), BR3-c-beta's Lean
 assembly on BETA-PREP's bank, BR3-d on the depth-3 census, step 5 on
 step 4.
 - No P vs NP claim. Circle unchanged.
+
+RUN 444 - SUBAGENT D16 LANDED (verified by the MAIN: the empty-run
+executes exit 0, the JSON banked, the honesty banner carried): THE
+N=16 A-SET ANALYZER IS ARMED - (1) the tower-depth extraction
+reused VERBATIM from d_checker (the deepest ON 1010 point ->
+2k_deep, the strict-prefix ambiguity flagged, the ON/OFF
+classification cross-checked against the row's own counts - never
+silently trusted); (2) THE TOWER-DEPTH LAW + the ON-count law per
+row (2k_deep(s) vs s; on(s) vs the forcing corollary's on > s);
+(3) THE D1' PRECONDITION reported PENDING-COVERS (the JSONL carries
+supports/sep but not the cover terms - the honesty note banked);
+(4) THE PER-PAIR BATCH DATA (the batch-escape's input): every OFF
+point's agreement-prefix with every ON tip + the per-point
+k_ball_point (the per-entering-point BallAdj datum at n=16); (5)
+THE F1-F6 WATCH INLINE (including F6's support-stall check); (6)
+THE RERUN MODE FLAG-GATED AND SWEEP-SAFE: the process-commandline
+probe detected the LIVE sweep child and correctly refused
+contention (verified live), one rung at a time + del ns + gc per
+cycle; (7) the dual-path JSONL watch covers wherever the OUTPATH
+lands. THE SMOKE TEST passed (a synthetic 2-row JSONL exercised
+the full path, the default run restored the clean empty shape).
+THE MOMENT THE SWEEP'S ROWS LAND: the beat re-runs D16 -> the
+tower-depth law's verdict + the per-pair data + F1-F6 in one
+command. STILL IN FLIGHT: K4, BR3-c-alpha, BETA-PREP; the sweep
+grinding (~3.4 GB).
+- No P vs NP claim. Circle unchanged.
