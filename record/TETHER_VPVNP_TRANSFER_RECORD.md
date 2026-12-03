@@ -15142,3 +15142,14 @@ TrackInvC-step (the corrected invariant's all-s generalization) joins the
 n=18+ windows. THE VICTORY LAP (the user's decision, after the proofs):
 the proofs' state is now terminal-shaped - the sweep proceeds next beat.
 - No P vs NP claim. Circle unchanged.
+
+RUN 400 - THE VICTORY LAP LAUNCHED (the user's decision executes - the
+proofs' state terminal-shaped, the 13-remainder queue resolved):
+the beat's zombie scan clean; the n=16 probe's tooling re-located (the
+salvage JSON re-read: the 6 rows s=14-19 all WITNESS with the nu* 14.5,
+16, 17, 18, 19, 20 and the A-sizes 105-151); the record/data .py census
+shows layer3_t1_gate_elim.py only - the probe's orchestrator/harness
+location-census running in background (the recursive *.py listing) - the
+victory lap's harness (the narrowed s=16..24 sweep + the full A-set
+reruns) builds on the found instrument. THE STATE: run 400 reached.
+- No P vs NP claim. Circle unchanged.
