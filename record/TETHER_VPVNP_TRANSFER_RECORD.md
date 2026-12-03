@@ -16661,3 +16661,39 @@ step 2; K6 -> the fractional stall-side; N12N10 -> the class proof;
 S2SWEEP -> BR3-d); the bridge's s-climb is machinery; the frontier
 is S3.
 - No P vs NP claim. Circle unchanged.
+
+RUN 461 - SUBAGENT S2SWEEP LANDED: THE BR3-D CENSUS GATE IS OPEN (verified:
+the bank at record/data/s2_sweep_results.json; exit 0, 15.1s, 6 runs;
+the fidelity checks 0 mismatches - the gate-level self-check shadows
+the banked flattenRich identity on every gate x every input + 2000
+sampled circuit-level checks + the head T re-derived): THE DEPTH-3
+ROWS: (1) ALL WITNESS, NO COLLAPSE - two WITNESS shapes, both exact
+at the window: the fractional one (nu* = 2 > 1 at s=1, the dual
+weights banked on the 2-point ON core) and the UNCOVERABLE-ON-POINT
+one at s=2,3 (at n=8 the uncoverable point IS the deepest tower
+point 10101000: no union of co-dimension-<=2 row-subcubes isolates
+it while dodging the 6 OFF points); (2) THE GATE STRUCTURES PER
+COVER EVENT: directly transcribable MidRich literals (the n=8
+step-15 cover: gate wires [0,1] tt 0100 OR [0,2] tt 0010 OR
+[0,5]/[0,4] tt 0001, richSize 2 - a gate's cover is a
+UNION-OF-SUBCUBES, the richer cover shape the pricing named); (3)
+THE PLACEMENT DATA: D1' falsified at every sampled k (2
+gate-placements read wires >= 6) AND THE PINFRONTIER ESCAPE REALIZED
+AT DEPTH 3 - 1 cover gate reads wire 7, past the tower tip's depth
+6 (the escape any S2 placement condition must dodge, realized in
+the data); (4) THE TOWER RE-APPEARS AT S2 (the n=8 ON set's 1010
+tower, tip 10101000, 2k_deep = 6; the strict-prefix extraction
+ambiguous as before). SUBAGENT BR3-D SPAWNED
+(ses_dc1aab73effe1aCcKQ63esQjJ2): Block5f.lean - the S2
+invariant-side's step machinery: errsSetAC0, the condition-F
+analogue (the gadget = the middle gate, coversE3 via midEvalR - a
+union-of-subcubes cover NOT a subcube; the biconditional as far as
+it closes), the placement condition (HeadLockedAtS2 - the honest
+dodge: exclude the beyond-tip-reading gates explicitly, per the
+rows' realized escape), the step (certInvAC0_extend mirroring
+Block5c's certInvC_extend + the S2 transfer engine
+evalRich_congr_head mirroring dnfVal_congr_head), the SelAC0
+packaging + the conditional closure. THE PARALLEL LEDGER: K6 (the
+LP formalization) + N12N10 + BR3-D + the sweep - FOUR tracks; the
+census gate no longer blocks anything.
+- No P vs NP claim. Circle unchanged.
