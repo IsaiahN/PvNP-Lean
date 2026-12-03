@@ -14733,3 +14733,27 @@ BODY'S STATE: the statements complete (B0-B5 + O1' all kernel-checked);
 the proofs route to the Mathlib gateway's session. THE LANES: the probe
 (the extreme rungs) + the tau_lit census (the background grind).
 - No P vs NP claim. Circle unchanged.
+
+RUN 383 - THE N=16 SALVAGE BANKED (the work saved, the findings major):
+THE USER'S QUESTION ANSWERED: the work IS saved - PARTIALLY. THE SALVAGE:
+record/data/rung_n16_salvage.json - 6 rows (s=14..19: the verdicts + the
+nu* values + the dual-weight supports) parsed from the orchestrator's
+stdout. THE LOSS: the s=1..13 rows - the launch chain's
+Select-Object -Last 30 filter discarded them (the stdout's earlier rows
+never reached the file). THE FULL A-SETS: not printed at all (only the
+supports) - the rerun is the come-back item. THE MAJOR FINDINGS:
+(1) THE ISLAND-START DATUM: s=14's WITNESS at nu* = 14.5 - FRACTIONAL -
+the island's first bite at n=16 starts at s=14 - the P-4 prediction
+(~16-18) OUTSIDE - the pre-registered falsifier FIRED with the negative
+result: the near-linear island-start law (s0(12)=10=n-2, s0(14)=14=n)
+predicted s0(16) ~16-18; the ACTUAL s0(16)=14 - the law BROKEN at n=16
+(the honest datum: the scaling law's third point falsified the
+near-linear form). (2) TAU(16) >= 20 (the s=19 WITNESS). (3) THE
+INTEGRAL REGIME: s=15-19 all nu* = s+1 EXACTLY - the track law's
+integral regime continues after the bite. (4) THE SWEEP'S REMAINDER:
+s=20..24 not computed (the kill at s=20's mid-computation) - the
+victory-lap item per the user's plan. THE STRATEGIC STATE (the user's
+decision executed): the n=16 SUSPENDED - the salvage banked; the
+remainder (s=20..24 + the full A-set reruns) = the victory-lap list;
+the CRITICAL PATH: the Mathlib gateway session -> the body's proofs.
+- No P vs NP claim. Circle unchanged.
