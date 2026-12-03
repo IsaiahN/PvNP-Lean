@@ -3476,13 +3476,13 @@ theorem loadW_zero_of_others (t : List Lit) (wps : List (List Bool × Nat))
   refine foldl_zero_of_zero _ wps ?_
   intro y hy
   cases ht : termSat t y.1 with
-  | false => simp [ht]
+  | false => simp
   | true =>
     have hy0 : y.2 = 0 := by
       rcases h y hy with h1 | h2
       · exact absurd h1 (by simp [ht])
       · exact h2
-    simp [ht, hy0]
+    simp [hy0]
 
 /-- The load isolates a single entry: on a Nodup-points support, when no
 other entry is covered with positive weight, the load is just that entry's
@@ -3516,8 +3516,8 @@ theorem loadW_single_of_others_zero (t : List Lit) (wps : List (List Bool × Nat
         · exact absurd h1 hze
         · simp [h2]
         · cases ht : termSat t z.1 with
-          | false => simp [ht]
-          | true => simp [ht, h3]
+          | false => simp
+          | true => simp [h3]
       have hem : e ∈ tl := by
         rcases List.mem_cons.mp he with h1 | h2
         · exact absurd h1.symm hze
@@ -3548,7 +3548,7 @@ theorem exists_other_covered_pos (t : List Lit) (wps : List (List Bool × Nat))
         | false => exact Or.inr (Or.inl rfl)
         | true => exact absurd hb h2
   have h1 := loadW_single_of_others_zero t wps e he hnd hdisj
-  simp only [hsat, if_true] at h1
+  simp only [hsat, ite_true] at h1
   rw [h1] at hlt
   omega
 

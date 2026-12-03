@@ -16549,3 +16549,25 @@ extremely deep; no JSONL rows yet). S2SWEEP in its read phase
 (s2_sweep.py not yet written); DOCS2 in flight; K5 + N12N10 in
 flight. The falsifier watch + D16 armed.
 - No P vs NP claim. Circle unchanged.
+
+RUN 457 - SUBAGENT DOCS2 LANDED (verified: the push e55a71c, the
+verification ALL OK): THE PUBLIC ARTIFACT REFRESHED THROUGH RUN 456
+- (1) the new doc page bridge_br3cd_pricing.html (the B6 paper-form,
+the one un-paged paper-form); (2) THE NEW HUB CARDS:
+BridgeUnrestricted (BR3-c-alpha), WeakDual (the counting lemma),
+ReceiptTau14 (THE NOTABLE CARD - the first pipeline instance: the
+tau(14) >= 33 edge as a Lean receipt, the 33-point core, the 528
+pair-witness triples, no solver-trusted numbers, the S2 side at all
+five corners), the BR3-c/d pricing (paper) + the instrument/data
+banks card (the six JSONs + the instruments); (3) the counts
+refreshed (456 stamped runs, Runs 106-456); (4) the README stamp
+note refreshed claim-free + two stale prose refs corrected; (5) THE
+CONVENTION HARDENED: lean/scripts/*.py now copied (gen_tau14.py was
+silently dropped by the *.lean-only list) + the six instrument
+masters restored to the workspace root (the dynamic sync glob had
+gone blind on them - the infrastructure catch banked); (6) the
+verification script verify_docs_456.py: the page structure, all
+hrefs resolve, zero dashes, the byte-exact repo-copy match on 18
+artifacts - ALL OK. THE PARALLEL LEDGER: K5 + N12N10 + S2SWEEP +
+the sweep - FOUR tracks.
+- No P vs NP claim. Circle unchanged.
