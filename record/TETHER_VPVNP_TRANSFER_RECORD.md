@@ -15303,3 +15303,41 @@ child over ~2.5 GB or the total over ~9 GB -> kill and relaunch at 3
 workers. No verdict rows yet. Subagents G + J in flight (Block5c.lean
 not yet created - J in its read/author phase).
 - No P vs NP claim. Circle unchanged.
+
+RUN 409 - SUBAGENT J LANDED: THE TRACKINVC STEP'S STRUCTURE FORMALIZED +
+THE RESISTANCE-TRANSFER CLOSED (verified: Block5c.lean compiles exit 0,
+501 lines, ONE sorry = the selection argument, axiom-audited):
+Block5c.lean (the NEW file, no existing file touched). WHAT CLOSED:
+(1) E(rest) formalized verbatim (errsSet + both membership directions,
+propext only); (2) THE KEY LEMMA PROVEN: errsSet_nonempty (the
+resistance clause restated pointwise, ResistsC verbatim); (3) BEYOND
+THE ASK - the resistance transfer CLOSED OUTRIGHT: defeats_or_witness
+(the constructive dichotomy) -> resistsC_extend (the rung-s clause +
+the F-pair misclassification of p => the rung-(s+1) clause for
+cert ++ [p]) -> certInvC_extend -> trackInvC_step FULLY CLOSED
+(concluding the ACTUAL TrackInvC (s+1); separation rides Block4's
+kernel-checked helpers verbatim; uniformity needs the necessary datum
+hplen: p.length = n - the paper-form section-4 wrinkle formalized);
+(4) the condition-F biconditional EXACT: defPairF_coversE +
+coversE_defeats_of_noOver + defeats_cons_iff (the glosses named: the
+no-over-coverage on FALSE points; no unrepairable OFF-err in E(rest));
+(5) the batch re-cut STATED AND WIRED (no silent one-point assumption):
+BatchNew, mutuallySep_append_batch, certInvC_extend_batch,
+trackInvC_step_batch; (6) Route B's data predicates (FILTERS, no proof
+obligations): IsTowerPoint, TowerSkeleton, OffBallBand (the 77-80
+band), TowerBallShape, BallAdj, TowerEnters - falsifier-keyed F3/F4.
+THE ONE REMAINING OBLIGATION (the sorry, precisely named):
+trackInvC_step_exists - the SELECTION argument: given CertInvC s n
+cert, exhibit p with p not-in cert, p.length = n, misclassifying every
+(F)-pair. NOTHING BANKED CARRIES IT: errsSet_nonempty (proven) is
+strictly weaker (E(rest) != [] only); no clause of the old invariant
+or ExtConcls sees E(rest). THE DEPENDENCY NOW EXPLICIT: the selection
+argument's viability is decided by Route B's empirical data - the
+sweep's verdicts + A-sets (the TowerEnters conjecture + the
+pre-registered falsifiers F1-F6). THE LADDER'S STATE: step 2's
+structural half DONE; its selection half awaits the sweep's data +
+the Route B Lean attack. THE SWEEP: the children at 1611 MB each
+(~8.5 GB total - OVER the 9 GB-watch line next beat if it grows
+further; the kill-relaunch-at-3-workers decision fires if the total
+crosses ~9.5 GB or a child stalls). G still in flight (B2's LP).
+- No P vs NP claim. Circle unchanged.
