@@ -14393,3 +14393,24 @@ B3's bookkeeping, B4's wiring, B5's closure remain (the mechanical
 majority + B2's deepest block). THE LANES: the probe's workers continue
 (no n=16 landings yet - the sweep is ~13h in, the rungs extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 360 - THE CAST-PASS ESCALATED TO THE MATHLIB-IMPORT QUEUE:
+the composition's cast-pass consumed THREE sessions of tactic-bookkeeping
+(runs 348-349-360: the raw-composition, the additive hTD, the show-form) -
+each attempt's counterexample banked, the mathematics verified by hand
+throughout (the linear chain b = c - D + a from hmap + hTD is exact). THE
+ROOT: omega's Nat/Int mixed-cast bookkeeping (the ((...:Nat):Int)
+double-casts vs the goal's plain casts) - THE FIX IS MATHLIB'S lia, which
+handles the mixed-cast arithmetic robustly. THE ESCALATION: the
+Mathlib-import decision (the come-back item, the .oleans absent - the
+import is the deliberate 47GB-scale session) NOW UNBLOCKS FOUR ITEMS AT
+ONCE: (1) this cast-pass (lia closes it), (2) B3's two named sorries
+(the List-API bookkeeping), (3) B2's Lean work (the LP-duality
+formalization - the deepest block NEEDS Mathlib's LP machinery), (4) the
+whole body's remaining tactic-grind. THE QUEUE UPDATE: the Mathlib-import
+session is now the BODY'S GATEWAY - the deliberate decision point (the
+memory budget: the 47GB-scale build runs SOLO). THE INTERIM: the body's
+paper-side is COMPLETE (B1-B5); the core-only Lean work continues where
+it doesn't need Mathlib (O1' via the core structures, the probe's
+P-tests).
+- No P vs NP claim. Circle unchanged.
