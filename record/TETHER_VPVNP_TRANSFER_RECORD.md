@@ -15997,3 +15997,11 @@ derivability) - each sharpened the map before downstream consumed it.
 STILL IN FLIGHT: BR3-b, N's census; the sweep holding under the
 retuned line.
 - No P vs NP claim. Circle unchanged.
+
+RUN 437 - THE MONITORING BEAT: the sweep healthy (the children
+1.2-1.8 GB each, total ~4.6 GB - the gc patch returning memory as
+the cycles churn; CPUmin 131 each, the grind deep; no JSONL rows
+yet). BR3-b's BridgeAc0R.lean GROWN to 52 KB (3:56 PM - the active
+authoring, the rich encoding substantial). N's census at 90 CPUmin
+(the long grind continues). K3 (the direct route) in flight.
+- No P vs NP claim. Circle unchanged.

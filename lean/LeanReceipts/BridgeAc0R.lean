@@ -109,7 +109,7 @@ theorem atIdx_mem [Inhabited α] : ∀ (l : List α) (j : Nat), j < l.length →
   | cons x xs ih =>
     intro j hj
     cases j with
-    | zero => exact Or.inl rfl
+    | zero => simp [atIdx_zero]
     | succ j' =>
       rw [List.mem_cons]
       exact Or.inr (ih j' (by simp only [List.length_cons] at hj; omega))
@@ -153,7 +153,10 @@ theorem atIdx_append_right [Inhabited β] : ∀ (xs ys : List β) (j : Nat),
     cases j with
     | zero => simp at hj
     | succ j' =>
-      show atIdx (xs ++ ys) j' = atIdx ys (j' - xs.length)
+      have hsub : j' + 1 - (x :: xs).length = j' - xs.length := by
+        simp only [List.length_cons]
+        omega
+      rw [hsub]
       exact ih ys j' (by simp only [List.length_cons] at hj; omega)
 
 /-- The reader into `List.range`. -/
@@ -164,7 +167,7 @@ theorem atIdx_range (n j : Nat) (hj : j < n) : atIdx (List.range n) j = j := by
     rw [List.range_succ]
     rcases Nat.lt_or_ge j m with hlt | hge
     · rw [atIdx_append (List.range m) [m] j
-        (by rw [List.length_range]; exact hlt), ih j hlt]
+        (by rw [List.length_range]; exact hlt), ih hlt]
     · have hjm : j = m := by omega
       have hlr : (List.range m).length = m := by rw [List.length_range]
       rw [atIdx_append_right (List.range m) [m] j (by rw [hlr]; omega),
@@ -380,7 +383,7 @@ theorem rowBit_patIdx (ws : List Nat) (a : List Bool) (j : Nat) (hj : j ∈ ws) 
           = (if a.getD w false then 1 else 0) * 2 ^ (posLoc ws' j) * 2 := by
         rw [Nat.pow_succ]; ring
       rw [hdv', hpow, Nat.add_mul_mod_self_right, h1]
-      have ih' := ih j hj'
+      have ih' := ih hj'
       unfold rowBit at ih'
       rw [← ih', h1]
 
@@ -448,9 +451,9 @@ theorem patIdx_eq_of_bits : ∀ (ws : List Nat) (a : List Bool) (r : Nat),
         have hb := hbits (j' + 1) (by
           have hlen : (w :: ws').length = ws'.length + 1 := rfl
           omega)
-        rw [atIdx_succ] at hb
+        rw [show (w :: ws').length = ws'.length + 1 from rfl, atIdx_succ] at hb
         unfold rowBit at hb
-        rw [show (ws'.length + 1) - 1 - (j' + 1) = ws'.length - 1 - j' from by omega] at hb
+        rw [show ws'.length + 1 - 1 - (j' + 1) = ws'.length - 1 - j' from by omega] at hb
         show rowBit ws'.length (r % 2 ^ ws'.length) j' = a.getD (atIdx ws' j') false
         unfold rowBit
         rw [mod_div_shuffle r (ws'.length - 1 - j') ws'.length hexp, hb]
@@ -463,7 +466,8 @@ theorem patIdx_eq_of_bits : ∀ (ws : List Nat) (a : List Bool) (r : Nat),
         exact Nat.mul_comm _ _
       rw [htail, ← hbit2]
       exact hdec
-    · have hone : r / 2 ^ ws'.length = 1 := by omega
+    · have hone : r / 2 ^ ws'.length = 1 :=
+        Nat.le_antisymm (Nat.le_of_lt_succ hlt1) (Nat.one_le_iff_ne_zero.mpr hz)
       have hbitnum : r / 2 ^ ws'.length = (if a.getD w false then 1 else 0) := by
         unfold rowBit at hb0
         rw [show (ws'.length + 1) - 1 - 0 = ws'.length from by omega] at hb0
@@ -478,9 +482,9 @@ theorem patIdx_eq_of_bits : ∀ (ws : List Nat) (a : List Bool) (r : Nat),
         have hb := hbits (j' + 1) (by
           have hlen : (w :: ws').length = ws'.length + 1 := rfl
           omega)
-        rw [atIdx_succ] at hb
+        rw [show (w :: ws').length = ws'.length + 1 from rfl, atIdx_succ] at hb
         unfold rowBit at hb
-        rw [show (ws'.length + 1) - 1 - (j' + 1) = ws'.length - 1 - j' from by omega] at hb
+        rw [show ws'.length + 1 - 1 - (j' + 1) = ws'.length - 1 - j' from by omega] at hb
         show rowBit ws'.length (r % 2 ^ ws'.length) j' = a.getD (atIdx ws' j') false
         unfold rowBit
         rw [mod_div_shuffle r (ws'.length - 1 - j') ws'.length hexp, hb]
@@ -574,11 +578,18 @@ def flatTerm (n : Nat) (ws : List Nat) (r : Nat) : List Lit :=
     (flatTerm n ws r).length = n := by
   simp [flatTerm]
 
-theorem flatTerm_at (n : Nat) (ws : List Nat) (r j : Nat) (hj : j < n) :
+theorem flatTerm_at (n : Nat) (ws : List Nat) (r j : Nat)
+    (hj : j < (flatTerm n ws r).length) :
     atIdx (flatTerm n ws r) j = pinWire ws r j := by
-  rw [flatTerm, atIdx_map, atIdx_range n j hj]
-  rw [List.length_range]
-  exact hj
+  have hlen : (flatTerm n ws r).length = n := flatTerm_length n ws r
+  rw [hlen] at hj
+  have hmap := atIdx_map (pinWire ws r) (List.range n) j
+    (by rw [List.length_range]; exact hj)
+  have hrng := atIdx_range n j hj
+  calc atIdx (flatTerm n ws r) j
+      = atIdx ((List.range n).map (fun i => pinWire ws r i)) j := rfl
+    _ = pinWire ws r (atIdx (List.range n) j) := hmap
+    _ = pinWire ws r j := by rw [hrng]
 
 /-- The typed termSat's position characterization on full-width terms —
 the small congruence engine (Block5e's `termSat_congr` shape, restated
@@ -608,19 +619,18 @@ theorem termSat_len_true_iff : ∀ (l : List Lit) (a : List Bool), l.length = a.
         omega
       constructor
       · intro hand j hj
-        rw [Bool.and_eq_true] at hand
+        simp only [termSat, Bool.and_eq_true] at hand
         cases j with
         | zero => exact hand.1
         | succ j' =>
           rw [atIdx_succ, List.getD_cons_succ]
           exact (ih bs hxs).mp hand.2 j' (by simp only [List.length_cons] at hj; omega)
       · intro hall
-        rw [Bool.and_eq_true]
+        simp only [termSat, Bool.and_eq_true]
         refine ⟨hall 0 (by simp), ?_⟩
         refine (ih bs hxs).mpr ?_
         intro j' hj'
-        rw [atIdx_succ, List.getD_cons_succ]
-        exact hall (j' + 1) (by simp only [List.length_cons] at hj'; omega)
+        exact hall (j' + 1) (by simp only [List.length_cons]; omega)
 
 /-- The gate's own row-term fires on the gate's firing input (the eval
 identity's forward half, per gate). -/
@@ -628,7 +638,7 @@ theorem flatTerm_fires (n : Nat) (g : MidRich) (a : List Bool) (ha : a.length = 
     (hval : midEvalR g a = true) :
     termSat (flatTerm n g.wires (patIdx g.wires a)) a = true := by
   refine (termSat_len_true_iff (flatTerm n g.wires (patIdx g.wires a)) a
-    (by rw [flatTerm_length]; exact ha.symm)).mp ?_
+    (by rw [flatTerm_length]; exact ha.symm)).mpr ?_
   intro j hj
   rw [flatTerm_at n g.wires (patIdx g.wires a) j hj]
   show litGate (pinWire g.wires (patIdx g.wires a) j) (a.getD j false) = true
@@ -662,8 +672,10 @@ theorem flatTerm_sound (n : Nat) (g : MidRich) (a : List Bool) (ha : a.length = 
     intro j' hj'
     have hij : atIdx g.wires j' ∈ g.wires := atIdx_mem g.wires j' hj'
     have hilt : atIdx g.wires j' < n := hwidth _ hij
-    have hpin := hpos (atIdx g.wires j') hilt
-    rw [flatTerm_at n g.wires r (atIdx g.wires j') hilt, pinWire_mem _ _ _ hij] at hpin
+    have hpin := hpos (atIdx g.wires j')
+      (by rw [flatTerm_length]; exact hilt)
+    rw [flatTerm_at n g.wires r (atIdx g.wires j')
+      (by rw [flatTerm_length]; exact hilt), pinWire_mem _ _ _ hij] at hpin
     have hkey : rowBit g.wires.length r (posLoc g.wires (atIdx g.wires j'))
         = a.getD (atIdx g.wires j') false := by
       by_contra hne
@@ -716,7 +728,11 @@ theorem flattenRich_eval (n : Nat) (c : Ac0Rich) (a : List Bool) (ha : a.length 
     have hval : termSat t a = true := by
       cases hb : termSat t a with
       | true => rfl
-      | false => exact absurd hb hne
+      | false =>
+        rw [hb] at hne
+        first
+          | exact hne
+          | exact absurd rfl hne
     rw [← hreq] at hval
     have h1 := flatTerm_sound n g a ha (hwidth g hgmem) r hr_lt hrtt hval
     rw [hall g hgmem] at h1
@@ -754,7 +770,8 @@ theorem map_sum_le : ∀ (gs : List MidRich) (w : Nat),
   | cons g gs ih =>
     intro w h
     have hmem : g ∈ g :: gs := by simp
-    have hle : 2 ^ g.wires.length ≤ 2 ^ w := Nat.pow_le_pow_right (h g hmem)
+    have hle : 2 ^ g.wires.length ≤ 2 ^ w :=
+      Nat.pow_le_pow_right (by decide) (h g hmem)
     have h2 := ih w (fun x hx => h x (by rw [List.mem_cons]; exact Or.inr hx))
     show 2 ^ g.wires.length + (gs.map (fun g => 2 ^ g.wires.length)).sum
         ≤ (gs.length + 1) * 2 ^ w
@@ -923,7 +940,7 @@ theorem resistsC_of_resistsFullwidth {n m : Nat} {cert : List (List Bool)}
 implies resisting s'-term DNFs for s' ≤ s (a member term duplicated fills
 the padding — the OR absorbs its own members). -/
 theorem resistsC_monotone_down {cert : List (List Bool)} {s s' : Nat}
-    (h : B5C.ResistsC cert s) (hs : 1 ≤ s) (hle : s' ≤ s) :
+    (h : B5C.ResistsC cert s) (hs : 1 ≤ s) (hs' : 1 ≤ s') (hle : s' ≤ s) :
     B5C.ResistsC cert s' := by
   intro terms hlen
   obtain ⟨t₀, ts, hterms⟩ : ∃ t₀ ts, terms = t₀ :: ts := by
@@ -1080,12 +1097,12 @@ REMAINDER R2 named) as ONE rich middle gate. No `Ac0Circ3` statement
 prices this class: an XOR is not an AND over literal lists. -/
 theorem cert5_rich_resists : ResistsRich Cert5 1 2 8 :=
   resistsRich_of_resistsC 8 Cert5 1 2 cert5_uniform
-    (resistsC_monotone_down cert5_resistsC5 (by omega) (by omega))
+    (resistsC_monotone_down cert5_resistsC5 (by omega) (by omega) (by omega))
 
 /-- The Cert5 consumption's second corner (`s, w) = (2, 1)`: `4 ≤ 5`. -/
 theorem cert5_rich_resists_support1 : ResistsRich Cert5 2 1 8 :=
   resistsRich_of_resistsC 8 Cert5 2 1 cert5_uniform
-    (resistsC_monotone_down cert5_resistsC5 (by omega) (by omega))
+    (resistsC_monotone_down cert5_resistsC5 (by omega) (by omega) (by omega))
 
 /-! #### 4c. The A3set consumption (the ∀k width-free receipt: the
 transport at general n) -/
