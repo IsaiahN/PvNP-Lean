@@ -15525,3 +15525,42 @@ still grow monotone past ~2 GB/child by the next beats, the gc patch
 failed and the per-rung serialized fallback fires - but the churn
 hypothesis predicts the plateau.
 - No P vs NP claim. Circle unchanged.
+
+RUN 419 - SUBAGENT L LANDED: BR2 BANKED - THE FIRST LADDER RUNG ABOVE S0
+(verified: Bridge.lean compiles exit 0, zero errors/warnings, zero
+sorries, nothing existing touched, every theorem a transport of banked
+material - no new conjectures): (1) THE SIZE MEASURE: dnfSize =
+terms.length (the paper-form section-2 S1 definition verbatim - the
+top OR's fan-in; the AND widths unmeasured, the gate-count alternative
+NOT formalized - the paper-form's measure is the OR fan-in, and it is
+definitionally the S0 term count, size_measures_match by rfl);
+(2) THE CLASS MATCH VERDICT: IFF, no slack constant - s0_s1_class_iff
+(the encoding is the identity on the data) - PLUS ONE PRECISELY NAMED
+REAL SLACK: the banked S0 quantifier admits off-width terms; they are
+inert (termSat_offwidth_inert via the banked termSat_len_ne) and pure
+bookkeeping (dnfVal_eq_live); the slack is EXACTLY the constant-false
+junk DNF, which has NO s-size circuit image (every full-width term
+fires on its own cube) - the two ends pinned (resistsC_onPoint:
+an S0-resisting cert always carries an ON point; resistsCirc_offPoint:
+an S1-resisting cert always carries an OFF point; the iff at the
+receipts' level on every cert with an ON point);
+(3) THE EVALUATION EQUIVALENCE UNCONDITIONAL: termEvalC t a = termSat
+t a and evalDNFC terms a = dnfVal terms a for EVERY term list and
+input, no side condition (the width-mismatch route baked into both);
+(4) THE HEADLINE: bridge_BR2_rung1 - for every k, every 1-size
+DNF-circuit over width-(k+4) patterns errs on one of the three
+canonical points - transported from the kernel-proven receipt_general,
+THE WIDTH UNBOUNDED, NO WINDOW CEILING; (5) the corrected-invariant
+packaging: ResistsCirc/CertInvCirc/TrackInvCirc (the paper-form's
+G_S1^win(s) verbatim), trackInvCirc_one transports the banked base;
+(6) NOT CLAIMED: the window->uniform-n lift and s > 1 remain the S0
+frontier (the selection remainder) - BR2 adds nothing to it, this rung
+is the transport. THE GC PATCH'S FIRST TEST: the 3 children at 1215 MB
+each (CPUmin 14.7) - the envelope holding; the next beats confirm the
+plateau (the patch's prediction: the growth flattens near the masks +
+cache + the live LP arrays). K still in flight (B2's full-CS). THE
+BR3 PRICING: spawning the AC0/S2 rung's paper-form subagent next (the
+class genuinely widens - depth-3, the switching lemma as the
+calibration instrument, the falsifiers re-keyed; the paper-form before
+the Lean work, per the granularity law).
+- No P vs NP claim. Circle unchanged.

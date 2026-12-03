@@ -16,3 +16,6 @@ example (demote : List (List Bool)) (wps : List (List Bool × Nat)) :
 
 example (promote : List (List Bool × Nat)) (wps : List (List Bool × Nat)) :
     promotedPartNat promote wps = wps.foldl (fun acc x => acc + promotedPartAt promote x) 0 := rfl
+
+#check @Dual.ceZ1
+#check @Dual.termSat_off_false

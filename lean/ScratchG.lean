@@ -464,19 +464,18 @@ theorem certificate_mass_net (off : List (List Bool)) (wps : List (List Bool × 
     intro pr hmem
     obtain ⟨hadm, htight⟩ := hsup pr hmem
     by_cases hz : pr.2 = 0
-    · have h1 : pr.2 * adjLoadOf wps demote promote pr.1 = 0 := by rw [hz]; rfl
-      have h2 : pr.2 * pIntegrand p pr.1 = 0 := by rw [hz]; rfl
-      have h3 : pr.2 * cap = 0 := by rw [hz]; rfl
-      omega
+    · simp [hz]
     · by_cases hp : termSat pr.1 p = true
       · have hcl := hcov pr.1 hadm hp
         have hm1 : pr.2 * adjLoadOf wps demote promote pr.1 ≤ pr.2 * (cap - 1) :=
           Nat.mul_le_mul_left _ hcl
         have h2 : pr.2 * pIntegrand p pr.1 = pr.2 := by
-          unfold pIntegrand; rw [hp]; rfl
+          unfold pIntegrand; simp [hp]
         have hm2 : pr.2 * (cap - 1) + pr.2 = pr.2 * cap := by
-          have hc : cap - 1 + 1 = cap := by omega
-          rw [← Nat.mul_one pr.2, ← Nat.mul_add pr.2 (cap - 1) 1, hc]
+          have h1 : pr.2 * (cap - 1) + pr.2 * 1 = pr.2 * (cap - 1 + 1) :=
+            (Nat.mul_add _ _ _).symm
+          rw [Nat.mul_one, show cap - 1 + 1 = cap from by omega] at h1
+          exact h1
         omega
       · have hpf : termSat pr.1 p = false := by
           cases hpp : termSat pr.1 p with
@@ -486,35 +485,43 @@ theorem certificate_mass_net (off : List (List Bool)) (wps : List (List Bool × 
         have hm1 : pr.2 * adjLoadOf wps demote promote pr.1 ≤ pr.2 * cap :=
           Nat.mul_le_mul_left _ hsl
         have h2 : pr.2 * pIntegrand p pr.1 = 0 := by
-          unfold pIntegrand
-          rw [hpf]; rfl
+          unfold pIntegrand; simp [hpf]
         omega
   -- fold the per-cube budget
-  have h2 : wsum (adjLoadOf wps demote promote) lam
-      = List.foldl (fun acc pr => acc + pr.2 * adjLoadOf wps demote promote pr.1) 0 lam := rfl
-  have h3 : wPunit lam p
-      = List.foldl (fun acc pr => acc + pr.2 * pIntegrand p pr.1) 0 lam := rfl
-  have h4 : List.foldl (fun acc pr => acc + (pr.2 * adjLoadOf wps demote promote pr.1
-        + pr.2 * pIntegrand p pr.1)) 0 lam
+  have h4 : wsum (addIntegrand (adjLoadOf wps demote promote) (pIntegrand p)) lam
       = wsum (adjLoadOf wps demote promote) lam + wPunit lam p := by
-    rw [foldl_split (fun pr => pr.2 * adjLoadOf wps demote promote pr.1)
-        (fun pr => pr.2 * pIntegrand p pr.1) lam 0, h2, h3]
-  have h5 : List.foldl (fun acc pr => acc + (pr.2 * adjLoadOf wps demote promote pr.1
-        + pr.2 * pIntegrand p pr.1)) 0 lam
+    rw [wsum_add (adjLoadOf wps demote promote) (pIntegrand p) lam]
+    rfl
+  have hpt : ∀ x ∈ lam, x.2 * (adjLoadOf wps demote promote x.1 + pIntegrand p x.1)
+      ≤ x.2 * cap := by
+    intro pr hmem
+    have hpc' := hpc pr hmem
+    rw [Nat.mul_add]
+    exact hpc'
+  have h5' : List.foldl (fun acc pr =>
+        acc + pr.2 * (addIntegrand (adjLoadOf wps demote promote) (pIntegrand p) pr.1)) 0 lam
       ≤ List.foldl (fun acc pr => acc + pr.2 * cap) 0 lam :=
     foldl_sum_mono lam
-      (fun pr => pr.2 * adjLoadOf wps demote promote pr.1 + pr.2 * pIntegrand p pr.1)
-      (fun pr => pr.2 * cap) hpc
+      (fun pr => pr.2 * (addIntegrand (adjLoadOf wps demote promote) (pIntegrand p) pr.1))
+      (fun pr => pr.2 * cap) hpt
+  have h5 : wsum (addIntegrand (adjLoadOf wps demote promote) (pIntegrand p)) lam
+      ≤ List.foldl (fun acc pr => acc + pr.2 * cap) 0 lam := h5'
   have h6 : List.foldl (fun acc pr => acc + pr.2 * cap) 0 lam = cap * wTotal lam := by
-    rw [foldl_sum_congr lam (fun pr => pr.2 * cap) (fun pr => cap * pr.2)
-        (fun pr _ => Nat.mul_comm _ _),
-      foldl_sum_scale cap (fun pr => pr.2) lam]
+    have hA1 : List.foldl (fun acc pr => acc + pr.2 * cap) 0 lam
+        = List.foldl (fun acc pr => acc + cap * pr.2) 0 lam :=
+      foldl_sum_congr lam (fun pr => pr.2 * cap) (fun pr => cap * pr.2)
+        (fun pr _ => Nat.mul_comm _ _)
+    have hA2 : List.foldl (fun acc pr => acc + cap * pr.2) 0 lam
+        = cap * List.foldl (fun acc pr => acc + pr.2) 0 lam :=
+      foldl_sum_scale cap (fun pr => pr.2) lam
+    rw [hA1, hA2]
     rfl
   have hB : wsum (adjLoadOf wps demote promote) lam + wPunit lam p ≤ cap * wTotal lam := by
-    rw [← h4]; exact Nat.le_trans h5 h6
+    rw [← h4, ← h6]; exact h5
   -- the old-load side is the family's tight capacity
   have hOld : wsum (oldLoadOf wps) lam = cap * wTotal lam := by
-    rw [wsum_congr (oldLoadOf wps) (constIntegrand cap) lam (fun pr _ => (hsup pr _).2),
+    rw [wsum_congr (oldLoadOf wps) (constIntegrand cap) lam
+        (fun pr hmem => (hsup pr hmem).2),
       wsum_const cap lam]
   have hA := wsum_adjust_parts lam wps demote promote hdisj
   rw [hOld] at hA
@@ -523,7 +530,7 @@ theorem certificate_mass_net (off : List (List Bool)) (wps : List (List Bool × 
       ≤ promotedPartAt promote x * wLambda lam x.1 := by
     intro x hx
     by_cases hp0 : promotedPartAt promote x = 0
-    · rw [hp0, Nat.zero_mul]
+    · simp [hp0]
     · have hpos : promotedPartAt promote x > 0 := by omega
       have hΛ := hprom x hx hpos
       have hmul := Nat.mul_le_mul_left (promotedPartAt promote x) hΛ
@@ -534,36 +541,183 @@ theorem certificate_mass_net (off : List (List Bool)) (wps : List (List Bool × 
     intro x hx
     by_cases hmem : demote.contains x.1 = true
     · have hΛ := hdem x hx hmem
-      have hEq : demotedPartAt demote x = x.2 := by unfold demotedPartAt; rw [hmem]
-      rw [hEq]
-      have hmul := Nat.mul_le_mul_left x.2 hΛ
+      have hmul := Nat.mul_le_mul_left (demotedPartAt demote x) hΛ
       rw [Nat.mul_one] at hmul
-      omega
-    · have hb : demote.contains x.1 = false := by
-        cases hb' : demote.contains x.1 with
-        | true => exact absurd hb' hmem
-        | false => rfl
-      have hEq : demotedPartAt demote x = 0 := by unfold demotedPartAt; rw [hb]
-      rw [hEq, Nat.zero_mul]
+      exact hmul
+    · unfold demotedPartAt
+      cases hbc : demote.contains x.1 with
+      | true => exact absurd hbc hmem
+      | false => simp
   have hPN : promotedPartNat promote wps
-      = wps.foldl (fun acc x => acc + promotedPartAt promote x) 0 wps := rfl
+      = wps.foldl (fun acc x => acc + promotedPartAt promote x) 0 := rfl
   have hDN : demotedPartNat demote wps
-      = wps.foldl (fun acc x => acc + demotedPartAt demote x) 0 wps := rfl
+      = wps.foldl (fun acc x => acc + demotedPartAt demote x) 0 := rfl
   have hP1 : promotedPartNat promote wps
-      ≤ wps.foldl (fun acc x => acc + promotedPartAt promote x * wLambda lam x.1) 0 wps := by
+      ≤ List.foldl (fun acc x => acc + promotedPartAt promote x * wLambda lam x.1) 0 wps := by
     rw [hPN]
     exact foldl_sum_mono wps (fun x => promotedPartAt promote x)
       (fun x => promotedPartAt promote x * wLambda lam x.1) hpw
-  have hD1 : wps.foldl (fun acc x => acc + demotedPartAt demote x * wLambda lam x.1) 0 wps
+  have hD1 : List.foldl (fun acc x => acc + demotedPartAt demote x * wLambda lam x.1) 0 wps
       ≤ demotedPartNat demote wps := by
     rw [hDN]
     exact foldl_sum_mono wps (fun x => demotedPartAt demote x * wLambda lam x.1)
       (fun x => demotedPartAt demote x) hdw
-  have hmid : wps.foldl (fun acc x => acc + promotedPartAt promote x * wLambda lam x.1) 0 wps
+  have hmid : List.foldl (fun acc x => acc + promotedPartAt promote x * wLambda lam x.1) 0 wps
       + wPunit lam p
-      ≤ wps.foldl (fun acc x => acc + demotedPartAt demote x * wLambda lam x.1) 0 wps := by
+      ≤ List.foldl (fun acc x => acc + demotedPartAt demote x * wLambda lam x.1) 0 wps := by
     omega
   omega
+
+/-- **THE DUAL CERTIFICATE'S EXISTENCE — THE NAMED REMAINDER of the full-CS
+repair** (honest sorry, precisely characterized): the Farkas-style
+certificate the budget argument consumes. A weighted family `lam` of
+cubes, every member TIGHT and admissible (weight-0 members excluded from
+the support obligation), such that
+- every PROMOTED entry's point is covered by total family weight ≥ 1,
+- every DEMOTED entry's point is covered by total family weight ≤ 1, and
+- at least one unit of family weight sits on a p-covering cube.
+
+Given the certificate, `certificate_mass_net` forces the strict mass-net
+failure `promotedPartNat promote wps + 1 ≤ demotedPartNat demote wps`,
+contradicting the witness's clause (b) — closing the restated soundness
+half. The existence itself is the deep combinatorial core: the natural
+candidate (one tight cube per promoted point via full CS, plus the tight
+collision cube `t*` that hcol + htight deliver) fails the demotion side
+exactly when a demoted point lies inside the tight cubes of two promoted
+points — the tight-cube-overlap multiplicity. Every counterexample
+construction attempted for the falsifier's shape died on `hfeas`/`htight`
+walls (the coarse cube covering a promoted cluster overloads), so the
+certificate is conjectured derivable from the stated hypotheses; proving
+it is the LP-duality extraction's remaining content. **No P vs NP claim.** -/
+theorem stall_dual_certificate_exists
+    (off : List (List Bool)) (wps : List (List Bool × Nat)) (cap : Nat) (p : List Bool)
+    (demote : List (List Bool)) (promote : List (List Bool × Nat))
+    (hcap : 1 ≤ cap)
+    (hfeas : ∀ t : List Lit, admissible t off = true → loadW t wps ≤ cap)
+    (hp : p ∉ wps.map Prod.fst ∧ p ∉ off)
+    (hwell : ∀ x ∈ wps, x.1 ∉ off)
+    (hcol : ∃ q : List Bool, q ∈ wps.map Prod.fst ∧ ∃ t : List Lit,
+      collide t off q p = true)
+    (htight : ∀ q : List Bool, q ∈ wps.map Prod.fst → ∀ t : List Lit,
+      admissible t off = true → covers t q = true → covers t p = true →
+      loadW t wps = cap)
+    (hfullCS : ∀ q : List Bool, q ∈ wps.map Prod.fst → ∃ t : List Lit,
+      admissible t off = true ∧ covers t q = true ∧ loadW t wps = cap)
+    (hdisj : ∀ x ∈ wps, ¬ (demote.contains x.1 = true ∧ ∃ dp, promote.lookup x.1 = some dp))
+    (hcov : ∀ t : List Lit, admissible t off = true → covers t p = true →
+      loadW t (adjust wps [] demote promote) ≤ cap - 1)
+    (hslack : ∀ t : List Lit, admissible t off = true → covers t p = false →
+      loadW t (adjust wps [] demote promote) ≤ cap) :
+    ∃ lam : List (List Lit × Nat),
+      (∀ pr ∈ lam, admissible pr.1 off = true ∧ loadW pr.1 wps = cap) ∧
+      (∀ x ∈ wps, promotedPartAt promote x > 0 → 1 ≤ wLambda lam x.1) ∧
+      (∀ x ∈ wps, demote.contains x.1 = true → wLambda lam x.1 ≤ 1) ∧
+      (1 ≤ wPunit lam p) := by
+  -- THE NAMED REMAINDER: the certificate's existence — the tight-cube
+  -- covering with the demotion-side ≤ 1 bound. Precisely characterized
+  -- above; see the docstring for the multiplicity obstruction.
+  sorry
+
+/-- **B2's SOUNDNESS HALF, REPAIRED** `stall_failure_explained_fullCS`
+(proven modulo the named certificate remainder): at the fractional rung
+(the scaled mass ratio 2·M = cap·(2s+1)), with complementary slackness
+carried in FULL — every support point owns a tight admissible cube
+(`hfullCS`, the exact premise Subagent G's machine-checked refutation
+`stall_failure_refuted` named as missing from the original statement) —
+the stall-condition HOLDS.
+
+The proof route: the witness's negation — given any demote/promote
+adjustment satisfying the four stallCond clauses, the dual certificate
+(the named remainder) yields, via `certificate_mass_net`, the strict
+mass-net failure `P + 1 ≤ D`, contradicting the witness's mass-net clause
+`D ≤ P`. The mechanical half (the per-cube load-change identity, the
+tight-cube budgets, the promotion/demotion transfer bounds) is fully
+proven in this section; `stall_from_no_full_gain` is NOT needed (the
+fresh-point escape makes the all-feasible-assignments mass bound false —
+see the section comment). **No P vs NP claim.** -/
+theorem stall_failure_explained_fullCS (off : List (List Bool)) (wps : List (List Bool × Nat))
+    (cap : Nat) (p : List Bool) (s : Nat)
+    (hcap : 1 ≤ cap)
+    (hfeas : ∀ t : List Lit, admissible t off = true → loadW t wps ≤ cap)
+    (hfrac : 2 * dualMass wps = cap * (2 * s + 1))
+    (hp : p ∉ wps.map Prod.fst ∧ p ∉ off)
+    (hwell : ∀ x ∈ wps, x.1 ∉ off)
+    (hcol : ∃ q : List Bool, q ∈ wps.map Prod.fst ∧ ∃ t : List Lit,
+      collide t off q p = true)
+    (htight : ∀ q : List Bool, q ∈ wps.map Prod.fst → ∀ t : List Lit,
+      admissible t off = true → covers t q = true → covers t p = true →
+      loadW t wps = cap)
+    (hfullCS : ∀ q : List Bool, q ∈ wps.map Prod.fst → ∃ t : List Lit,
+      admissible t off = true ∧ covers t q = true ∧ loadW t wps = cap) :
+    stallCond off wps cap p := by
+  unfold stallCond
+  intro hwit
+  obtain ⟨demote, promote, hdisj, hnet, hcov, hslack⟩ := hwit
+  obtain ⟨lam, hsup, hprom, hdem, hpunit⟩ :=
+    stall_dual_certificate_exists off wps cap p demote promote hcap hfeas hp hwell hcol
+      htight hfullCS hdisj hcov hslack
+  have hnet' := certificate_mass_net off wps cap p demote promote lam hcap hdisj hcov hslack
+    hsup hprom hdem hpunit
+  omega
+
+/-- **THE FULL-CS HYPOTHESIS EXCLUDES THE FALSIFIER** (consistency check):
+the §5 instance (`ceOff`/`ceWps`/`ceP`) does NOT satisfy `hfullCS` — the
+escape points Z1 = 0011, Z2 = 0101, Z3 = 0110 own no tight admissible
+cube. Witness: Z1. Any admissible cube covering Z1 fixes b3 = 1, b4 = 1
+(else it errs on 0001/0010) and b2 = 0 (else it errs on 0100); its load is
+Z1's unit 1 — Z1's tight-cube partners would have to share b3 = b4 = 1,
+and Z2 (b3 = 0) and Z3 (b4 = 0) do not — so the load is 1 ≠ cap = 2.
+This is exactly the slack-promotion escape the original statement left
+open. **No P vs NP claim.** -/
+theorem ceNoFullCS : ¬ (∀ q : List Bool, q ∈ ceWps.map Prod.fst → ∃ t : List Lit,
+    admissible t ceOff = true ∧ covers t q = true ∧ loadW t ceWps = 2) := by
+  intro h
+  obtain ⟨t, hadm, hcov, hload⟩ := h ceZ1 (by simp [ceWps])
+  have hcov' : termSat t ceZ1 = true := hcov
+  have hnoO := termSat_off_false t hadm
+  cases t with
+  | nil => simp [termSat] at hcov'
+  | cons l1 t1 =>
+    cases t1 with
+    | nil => simp [termSat] at hcov'
+    | cons l2 t2 =>
+      cases t2 with
+      | nil => simp [termSat] at hcov'
+      | cons l3 t3 =>
+        cases t3 with
+        | nil => simp [termSat] at hcov'
+        | cons l4 t4 =>
+          cases t4 with
+          | nil =>
+            have hO1 : termSat t ceO1 = false :=
+              false_of_ne_true (hnoO ceO1 ceO1_mem)
+            have hO2 : termSat t ceO2 = false :=
+              false_of_ne_true (hnoO ceO2 ceO2_mem)
+            simp only [termSat, Bool.and_true, Bool.and_eq_true] at hcov'
+            obtain ⟨hf1, hf2, hf3, hf4⟩ := hcov'
+            simp only [termSat] at hO1 hO2
+            cases l3 with
+            | zero => simp [litSat] at hf3
+            | any =>
+              rw [hf1, hf2, hf4] at hO1
+              simp [litSat] at hO1
+            | one =>
+              cases l4 with
+              | zero => simp [litSat] at hf4
+              | any =>
+                rw [hf1, hf2, hf3] at hO2
+                simp [litSat] at hO2
+              | one =>
+                -- every other support point is killed by the b3 = 1 / b4 = 1 bits
+                have hE : termSat t ceE = false := by
+                  simp only [termSat]; simp [litSat]
+                have hZ2 : termSat t ceZ2 = false := by
+                  simp only [termSat]; simp [litSat]
+                have hZ3 : termSat t ceZ3 = false := by
+                  simp only [termSat]; simp [litSat]
+                rw [loadW_ce t, hE, hZ2, hZ3] at hload
+                simp at hload
+          | cons _ _ => simp [termSat] at hcov'
 
 end Dual
 

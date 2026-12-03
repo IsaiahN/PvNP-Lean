@@ -125,15 +125,19 @@ def termGates : List Lit → List Bool → Nat → Bool
 
 /-- Positional helper: for `i < a.length`, the suffix `a.drop i` is the
 wire-`i` bit followed by the rest. -/
-theorem drop_eq_getD_cons (a : List Bool) (i : Nat) (hi : i < a.length) :
+theorem drop_eq_getD_cons : ∀ (a : List Bool) (i : Nat), i < a.length →
     a.drop i = a.getD i false :: a.drop (i + 1) := by
+  intro a
   induction a with
-  | nil => simp at hi
+  | nil => intro i hi; simp at hi
   | cons b bs ih =>
+    intro i hi
     cases i with
     | zero => simp
     | succ j =>
-      have hbs : j < bs.length := by have := hi; simp at this; omega
+      have hbs : j < bs.length := by
+        rw [List.length_cons] at hi
+        omega
       show bs.drop j = bs.getD j false :: bs.drop (j + 1)
       exact ih j hbs
 
@@ -148,37 +152,40 @@ theorem termGates_eq_termSat_drop (t : List Lit) : ∀ (a : List Bool) (i : Nat)
   | nil =>
     intro a i hi
     rw [termGates]
-    have hd : a.drop i = [] := by
-      rw [List.drop_eq_nil]
-      simp [hi]
+    have hle : a.length ≤ i := by
+      rw [List.length_nil] at hi
+      omega
+    have hd : a.drop i = [] := List.drop_eq_nil_of_le hle
     rw [hd]
     rfl
   | cons l ls ih =>
     intro a i hi
     cases a with
-    | nil => rw [List.length_nil] at hi; omega
+    | nil => exfalso; simp only [List.length_nil, List.length_cons] at hi; omega
     | cons b bs =>
-      have hlt : i < (b :: bs).length := by have := hi; simp at this; omega
-      obtain ⟨c, cs, hdrop⟩ : ∃ c cs, (b :: bs).drop i = c :: cs := by
-        cases hd : (b :: bs).drop i with
-        | nil =>
-          rw [List.drop_eq_nil] at hd
-          omega
-        | cons c cs => exact ⟨c, cs, hd⟩
-      have hh : ((b :: bs).drop i).head! = c := by rw [hdrop]; rfl
-      have hcs : cs = (b :: bs).drop (i + 1) := by
-        rw [drop_eq_getD_cons (b :: bs) i hlt, hdrop]
-        simp
-      rw [termGates, hh, termSat, hcs]
-      rw [litGate]
-      exact ih (b :: bs) (i + 1) (by have := hi; simp at this; omega)
+      have hlt : i < (b :: bs).length := by
+        simp only [List.length_cons] at hi ⊢
+        omega
+      have hne : (b :: bs).drop i ≠ [] := by
+        intro h0
+        have h1 : (b :: bs).length - i = 0 := by
+          rw [← List.length_drop, h0]
+          rfl
+        omega
+      obtain ⟨c, cs, hdrop⟩ := List.exists_cons_of_ne_nil hne
+      rw [drop_eq_getD_cons (b :: bs) i hlt] at hdrop
+      obtain ⟨hgetD, _⟩ : (b :: bs).getD i false = c ∧ cs = (b :: bs).drop (i + 1) := by
+        injection hdrop with h1 h2
+        exact ⟨h1, h2.symm⟩
+      rw [termGates, drop_eq_getD_cons (b :: bs) i hlt, termSat, hgetD, litGate]
+      rw [ih (b :: bs) (i + 1) (by simp only [List.length_cons] at hi ⊢; omega)]
 
 /-- The width-free agreement at the circuit's input wire (the form the
 transport consumes). -/
 theorem termGates_full (t : List Lit) (a : List Bool) (hlen : t.length = a.length) :
     termGates t a 0 = termSat t a := by
   have h := termGates_eq_termSat_drop t a 0 (by rw [hlen]; simp)
-  rwa [Nat.add_zero, List.drop_zero] at h
+  rwa [List.drop_zero] at h
 
 /-- **THE OFF-WIDTH SLACK, exhibited** (never papered over): off the
 full-width fragment the two gate readings differ — the typed gate is stuck
@@ -188,7 +195,7 @@ theorem offwidth_mismatch :
     termGates [Lit.zero] [false, false] 0 = true ∧
       termSat [Lit.zero] [false, false] = false := by
   refine ⟨?_, ?_⟩
-  · simp [termGates, litGate]
+  · simp [termGates, litGate, litSat]
   · simp [termSat, litSat]
 
 /-- The typed reading's off-width inertness (banked in Block5 as
@@ -215,8 +222,7 @@ theorem dnfVal_eq_live (n : Nat) (terms : List (List Lit)) (a : List Bool)
     · have hf : (t :: ts).filter (fun t : List Lit => t.length = n)
           = ts.filter (fun t : List Lit => t.length = n) := by
         simp [List.filter, hlen]
-      rw [hf, B5C.dnfVal_cons, B5C.dnfVal_cons,
-        termSat_offwidth_inert t a (by omega), Bool.false_or, ih]
+      rw [hf, B5C.dnfVal_cons, termSat_offwidth_inert t a (by omega), Bool.false_or, ih]
 
 /-! ### 4. The receipt transport, S0 → S1 (the rung's bank) -/
 
@@ -271,13 +277,14 @@ nothing (the OR is idempotent once `t` is already a disjunct). -/
 theorem dnfVal_mem_or (t : List Lit) (ts : List (List Lit)) (a : List Bool)
     (h : t ∈ ts) : (termSat t a || dnfVal ts a) = dnfVal ts a := by
   cases ht : termSat t a with
-  | false => rw [ht]; simp
+  | false => simp
   | true =>
     have hval : dnfVal ts a = true := by
       show ts.any (fun x => termSat x a) = true
       rw [List.any_eq_true]
       exact ⟨t, h, ht⟩
-    rw [ht, hval]
+    rw [hval]
+    rfl
 
 /-- Padding the front with copies of a member term never changes the
 classification — the ≤s → =s size bookkeeping (the OR absorbs its own
@@ -288,7 +295,7 @@ theorem dnfVal_replicate_mem (t : List Lit) (ts : List (List Lit)) (a : List Boo
   induction k with
   | zero => rfl
   | succ k ih =>
-    show dnfVal (t :: List.replicate k t ++ ts) a = dnfVal ts a
+    show dnfVal (t :: (List.replicate k t ++ ts)) a = dnfVal ts a
     rw [B5C.dnfVal_cons, ih, dnfVal_mem_or t ts a h]
 
 /-- **THE CONVERSE FORCE (the iff's S1 → S0 half, at the receipts' level):**
@@ -305,14 +312,15 @@ theorem resistsC_of_resistsCirc {n : Nat} {cert : List (List Bool)} {s : Nat}
     (h : ResistsCirc cert s) : B5C.ResistsC cert s := by
   intro terms hlen
   set live := terms.filter (fun t : List Lit => t.length = n) with hlive_def
+  have hsub : live.length ≤ terms.length := List.length_filter_le _ _
   by_cases hempty : live = []
   · -- the all-junk DNF: constant-false on the certificate; the ON point errs
     obtain ⟨a₀, ha₀, hlab⟩ := hon
     refine ⟨a₀, ha₀, ?_⟩
-    rw [dnfVal_eq_live n terms a₀ (hunif a₀ ha₀), hempty]
+    rw [dnfVal_eq_live n terms a₀ (hunif a₀ ha₀), ← hlive_def, hempty]
     simp [dnfVal, hlab]
   · -- the live remainder: pad to exactly s terms and transport
-    obtain ⟨t₀, ht₀mem⟩ := List.exists_mem_of_ne_nil hempty
+    obtain ⟨t₀, ht₀mem⟩ := List.exists_mem_of_ne_nil _ hempty
     have ht₀w : t₀.length = n := by simpa using (List.mem_filter.mp ht₀mem).2
     have hpadlen : (List.replicate (s - live.length) t₀ ++ live).length = s := by
       rw [List.length_append, List.length_replicate]
@@ -322,12 +330,11 @@ theorem resistsC_of_resistsCirc {n : Nat} {cert : List (List Bool)} {s : Nat}
       rw [List.mem_append] at ht
       rcases ht with ht | ht
       · rw [List.eq_of_mem_replicate ht]; exact ht₀w
-      · exact (List.mem_filter.mp ht).2
+      · simpa using (List.mem_filter.mp ht).2
     obtain ⟨a, ha, hne⟩ := h _ hpadlen
     refine ⟨a, ha, ?_⟩
-    rw [dnfVal_eq_live n terms a (hunif a ha),
-      ← dnfVal_replicate_mem t₀ live a ht₀mem (s - live.length),
-      ← evalDNFC_eq_dnfVal]
+    rw [dnfVal_eq_live n terms a (hunif a ha), ← hlive_def,
+      ← dnfVal_replicate_mem t₀ live a ht₀mem (s - live.length), ← evalDNFC_eq_dnfVal]
     exact hne
 
 /-- The certificate-level body's converse, with the same ON-point side
@@ -346,17 +353,21 @@ def junkTerm (n : Nat) : List Lit := if n = 1 then [Lit.zero, Lit.zero] else [Li
 
 theorem junkTerm_offwidth (n : Nat) (a : List Bool) (ha : a.length = n) :
     termSat (junkTerm n) a = false := by
-  unfold junkTerm
+  show termSat (if n = 1 then [Lit.zero, Lit.zero] else [Lit.zero]) a = false
   split
-  · exact termSat_offwidth_inert _ a (by simp; omega)
-  · exact termSat_offwidth_inert _ a (by simp; omega)
+  · next hn =>
+    exact termSat_offwidth_inert _ a
+      (by simp only [List.length_cons, List.length_nil]; omega)
+  · next hn =>
+    exact termSat_offwidth_inert _ a
+      (by simp only [List.length_cons, List.length_nil]; omega)
 
 /-- `false ≠ b` forces `b = true`. -/
 theorem satOfBits_eq_true_of_ne {a : List Bool} (h : (false : Bool) ≠ satOfBits a) :
     satOfBits a = true := by
   cases hl : satOfBits a with
   | false => rw [hl] at h; simp at h
-  | true => exact hl
+  | true => rfl
 
 /-- **THE ON POINT IS AUTOMATIC ON THE S0 SIDE:** a uniform certificate
 resisting every s-term DNF always carries an ON point — the all-junk DNF
@@ -382,8 +393,8 @@ theorem resistsC_onPoint {n : Nat} {cert : List (List Bool)} {s : Nat}
       | zero => simp [dnfVal]
       | succ k ih =>
         simp only [List.replicate]
-        rw [B5C.dnfVal_cons, junkTerm_offwidth n a ha, Bool.false_or, ih]
-    rwa [hv] at hne
+        rw [B5C.dnfVal_cons, junkTerm_offwidth n a (hunif a ha), Bool.false_or, ih]
+    rwa [hv (s' + 1)] at hne
 
 /-- The constant-TRUE 1-cube at width n (the all-any full-width term): the
 degenerate s-size circuit. -/
@@ -430,10 +441,9 @@ theorem resistsCirc_offPoint {n : Nat} {cert : List (List Bool)} {s : Nat}
   obtain ⟨a, ha, hne⟩ := hres _ hterms
   refine ⟨a, ha, ?_⟩
   have hval : evalDNFC (anyTerm n :: List.replicate (s - 1) (anyTerm n)) a = true := by
-    rw [evalDNFC, termEvalC_eq_termSat, anyTerm_fires n a (hunif a ha)]
-    rfl
+    simp [evalDNFC, termEvalC_eq_termSat, anyTerm_fires n a (hunif a ha)]
   cases hl : satOfBits a with
-  | false => exact hl
+  | false => rfl
   | true => rw [hval, hl] at hne; simp at hne
 
 /-! ### 7. No constant-false gate in the width-free class (the slack is real) -/
@@ -484,15 +494,16 @@ theorem bridge_BR2_rung1 : ∀ (k : Nat) (terms : List (List Lit)), terms.length
       cases ts with
       | nil => rfl
       | cons x xs =>
+        exfalso
         simp only [List.length_cons] at h1
         have h0 : (x :: xs).length = 0 := by omega
-        simp at h0
+        rw [List.length_cons] at h0
+        omega
     subst hts
     have hp : t.length = k + 4 := h2 t (by simp)
     obtain ⟨a, ha, herr⟩ := receipt_general k t hp
     refine ⟨a, ha, ?_⟩
-    rw [evalDNFC_eq_dnfVal, B5C.dnfVal_cons]
-    simp only [dnfVal, Bool.false_or]
+    rw [evalDNFC_eq_dnfVal, Closure.dnfVal_single]
     intro he
     rw [he] at herr
     simp at herr
