@@ -14378,3 +14378,18 @@ mechanical once the inputs are theorems. THE PAPER-STATUS: B1 done, B2
 done, B3 done, B4 done - B5's closure form is the last paper item.
 THE LANES: the probe's workers continue (no n=16 landings yet).
 - No P vs NP claim. Circle unchanged.
+
+RUN 359 - B5'S PAPER-FORM LANDED (the loop closure - THE BODY'S PAPER SIDE COMPLETE):
+record/data/block5_paper_form.md - the closure's statement (TrackInv(s)
+for all s via the standard induction, the existence-over-n keeping the
+step at the fixed-n level), the wiring (the base = the kernel-certified
+s=1 receipts' types; the step = B4's theorem at the same n), the honest
+scope (CERTIFIED: the track law for all s over the toy's objects; NOT
+certified: the circuit transfer, the scaling, any P vs NP claim), the
+falsifiers pre-registered. THE BODY'S PAPER-SIDE IS COMPLETE: B1-B5 all
+paper-formed - the Lean chain: B0/B1a/B1's arithmetic banked; the
+bridge's bookkeeping, O1', B1b's composition cast-pass, B2's Lean work,
+B3's bookkeeping, B4's wiring, B5's closure remain (the mechanical
+majority + B2's deepest block). THE LANES: the probe's workers continue
+(no n=16 landings yet - the sweep is ~13h in, the rungs extreme).
+- No P vs NP claim. Circle unchanged.
