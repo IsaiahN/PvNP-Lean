@@ -16487,3 +16487,11 @@ assembly (the class proof completing via N12N10 in flight); the
 n=16 pipeline instances queue on the sweep's rows. STILL IN FLIGHT:
 K5 (the fractional pairing premise), N12N10; the sweep grinding.
 - No P vs NP claim. Circle unchanged.
+
+RUN 454 - THE MONITORING BEAT: the sweep holding (the children
+1.3-1.7 GB each, total ~5.0 GB; CPUmin 217 each - the grind very
+deep; no JSONL rows yet). ReceiptTau14 banked (run 453 - the
+pipeline's first instance). N12N10 in flight (no file deltas yet -
+the harness extension + the two instances). K5 (the fractional
+pairing premise) in flight. The falsifier watch + D16 armed.
+- No P vs NP claim. Circle unchanged.

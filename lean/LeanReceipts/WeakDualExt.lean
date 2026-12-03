@@ -15,8 +15,8 @@ mass comparison 2·s < W. This file is that shape's reusable core, proven once:
 1. **The 3-way betweenness** `Btwn3` + the 3-cube-convexity lemma `covers_inter3`
    (the same induction as `covers_inter`, three points). The triple datum: an OFF
    point inside three core points' 3-way co-cube excludes any admissible cube
-   covering all three. On binary wires pairwise betweenness is not implied by the
-   triple case — the data supplies it explicitly (the harness banks it per triple).
+   covering all three. On binary wires the triple case does not follow from the
+   pairwise one — the data supplies it explicitly (the harness banks it per triple).
 2. **The scaled load lemma** `wtLoad_le_two`: weight ≤ 2 per point, every HEAVY pair
    (scaled weight sum ≥ 3) pairwise-bracketed, and every light triple (pairwise sums
    ≤ 2, total ≥ 3) carrying a `Btwn3` OFF witness ⇒ every admissible term covers
@@ -80,7 +80,7 @@ theorem covers_inter3 : ∀ (t : List Lit) {p q r o : List Bool},
 /-! ## §E2 — generic distinct-point extraction from Nodup lists -/
 
 /-- Two distinct members of a Nodup list of length ≥ 2. -/
-theorem two_distinct_of_nodup {α : Type} [BEq α] : ∀ (L : List α), L.Nodup → 2 ≤ L.length →
+theorem two_distinct_of_nodup {α : Type} : ∀ (L : List α), L.Nodup → 2 ≤ L.length →
     ∃ p q : α, p ∈ L ∧ q ∈ L ∧ p ≠ q := by
   intro L
   induction L with
@@ -96,7 +96,7 @@ theorem two_distinct_of_nodup {α : Type} [BEq α] : ∀ (L : List α), L.Nodup 
     exact ⟨x, b, List.mem_cons_self, List.mem_cons_of_mem x hb, fun hxb => hxr (hxb ▸ hb)⟩
 
 /-- Three distinct members of a Nodup list of length ≥ 3. -/
-theorem three_distinct_of_nodup {α : Type} [BEq α] : ∀ (L : List α), L.Nodup → 3 ≤ L.length →
+theorem three_distinct_of_nodup {α : Type} : ∀ (L : List α), L.Nodup → 3 ≤ L.length →
     ∃ p q r : α, p ∈ L ∧ q ∈ L ∧ r ∈ L ∧ p ≠ q ∧ p ≠ r ∧ q ≠ r := by
   intro L
   induction L with
@@ -108,7 +108,8 @@ theorem three_distinct_of_nodup {α : Type} [BEq α] : ∀ (L : List α), L.Nodu
       cases rest with
       | nil => simp at h3
       | cons b bs => simp at h3 ⊢; omega
-    obtain ⟨b, c, hb, hc, hbc⟩ := ih (List.nodup_cons.mp hn).2 hrest2
+    obtain ⟨b, c, hb, hc, hbc⟩ :=
+      two_distinct_of_nodup rest (List.nodup_cons.mp hn).2 hrest2
     refine ⟨x, b, c, List.mem_cons_self, List.mem_cons_of_mem x hb,
       List.mem_cons_of_mem x hc, ?_, ?_, ?_⟩
     · intro hxb
@@ -140,9 +141,7 @@ theorem foldl_mul_const {α : Type} (g : α → Nat) (k : Nat) (l : List α) :
     rw [List.foldl_cons, List.foldl_cons,
       foldl_add_start (fun a => k * g a) tl (0 + k * g x),
       foldl_add_start g tl (0 + g x), ih]
-    simp only [Nat.zero_add, zero_add]
-    rw [Nat.mul_add]
-    omega
+    ring
 
 /-- The scaled load decomposes over the weight-1 and weight-2 covered counts. -/
 theorem wtLoad_eq_counts (core : List (List Bool)) (wt : List Bool → Nat) (t : List Lit)
@@ -158,9 +157,9 @@ theorem wtLoad_eq_counts (core : List (List Bool)) (wt : List Bool → Nat) (t :
     have hle := hw a ha
     by_cases hc : covers t a = true
     · rcases (by omega : wt a = 0 ∨ wt a = 1 ∨ wt a = 2) with h0 | h1 | h2
-      · subst h0; simp [hc]
-      · subst h1; simp [hc]
-      · subst h2; simp [hc]
+      · rw [h0]; simp [hc]
+      · rw [h1]; simp [hc]
+      · rw [h2]; simp [hc]
     · simp [hc]
   rw [wtLoad, foldl_add_congr core hcongr 0,
     foldl_add_add (fun a => if covers t a && decide (wt a = 1) then 1 else 0)
@@ -175,6 +174,7 @@ theorem wtLoad_eq_counts (core : List (List Bool)) (wt : List Bool → Nat) (t :
 sum ≥ 3) pairwise-bracketed, and every light triple (pairwise sums ≤ 2, total ≥ 3)
 carrying a 3-way OFF witness ⇒ every admissible term covers scaled weight ≤ 2. -/
 theorem wtLoad_le_two (core off : List (List Bool)) (wt : List Bool → Nat) (t : List Lit)
+    (hn : core.Nodup)
     (hw : ∀ a ∈ core, wt a ≤ 2)
     (hheavy : ∀ p ∈ core, ∀ q ∈ core, p ≠ q → wt p + wt q ≥ 3 → ∃ o ∈ off, Btwn p q o)
     (htri3 : ∀ p ∈ core, ∀ q ∈ core, ∀ r ∈ core, p ≠ q → p ≠ r → q ≠ r →
@@ -184,11 +184,8 @@ theorem wtLoad_le_two (core off : List (List Bool)) (wt : List Bool → Nat) (t 
   -- the heavy-pair exclusion: two distinct covered points with weight sum ≥ 3
   -- cannot both be covered by an admissible term
   have hheavycontra : ∀ p ∈ core, ∀ q ∈ core, p ≠ q → wt p + wt q ≥ 3 →
-      covers t p = false ∨ covers t q = false := by
-    intro p hp q hq hpq hsum
-    by_contra hboth
-    simp at hboth
-    obtain ⟨hcovp, hcovq⟩ := hboth
+      covers t p = true → covers t q = true → False := by
+    intro p hp q hq hpq hsum hcovp hcovq
     obtain ⟨o, ho, hbt⟩ := hheavy p hp q hq hpq hsum
     have hcovo : covers t o = true := covers_inter t hcovp hcovq hbt
     have hany : off.any (fun x => covers t x) = true := List.any_eq_true.mpr ⟨o, ho, hcovo⟩
@@ -197,7 +194,6 @@ theorem wtLoad_le_two (core off : List (List Bool)) (wt : List Bool → Nat) (t 
     rw [hcon] at hadm
     exact Bool.noConfusion hadm
   -- weight-2 covered count ≤ 1
-  have hn := core.Nodup
   have hc2 : (core.filter (fun a => covers t a && decide (wt a = 2))).length ≤ 1 := by
     by_contra hge
     have h2 : 2 ≤ (core.filter (fun a => covers t a && decide (wt a = 2))).length := by omega
@@ -211,23 +207,19 @@ theorem wtLoad_le_two (core off : List (List Bool)) (wt : List Bool → Nat) (t 
     simp at hfp hfq
     obtain ⟨hcovp, hw2p⟩ := hfp
     obtain ⟨hcovq, hw2q⟩ := hfq
-    have hw2p' : wt p = 2 := by simpa using hw2p
-    have hw2q' : wt q = 2 := by simpa using hw2q
-    have := hheavycontra p hp q hq hpq (by rw [hw2p', hw2q']; omega)
-    rw [hcovp] at this
-    simp at this
+    exact hheavycontra p hp q hq hpq (by omega) hcovp hcovq
   -- a covered weight-2 point excludes all covered weight-1 points
   have hc2c1 : ∀ p ∈ core, wt p = 2 → covers t p = true →
       ∀ q ∈ core, wt q = 1 → covers t q = false := by
     intro p hp hw2p hcovp q hq hw1q
     have hpq : p ≠ q := by
       intro h0
-      rw [h0] at hw1q
+      subst h0
       omega
-    have := hheavycontra p hp q hq hpq (by rw [hw2p, hw1q]; omega)
-    cases this with
-    | inl h => rw [hcovp] at h; simp at h
-    | inr h => exact h
+    have hcontra := hheavycontra p hp q hq hpq (by omega) hcovp
+    cases hcq : covers t q with
+    | false => rfl
+    | true => exact absurd (hcontra hcq) (by simp)
   -- weight-1 covered count ≤ 2
   have hc1 : (core.filter (fun a => covers t a && decide (wt a = 1))).length ≤ 2 := by
     by_contra hge
@@ -245,12 +237,8 @@ theorem wtLoad_le_two (core off : List (List Bool)) (wt : List Bool → Nat) (t 
     obtain ⟨hcovp, hw1p⟩ := hfp
     obtain ⟨hcovq, hw1q⟩ := hfq
     obtain ⟨hcovr, hw1r⟩ := hfr
-    have hw1p' : wt p = 1 := by simpa using hw1p
-    have hw1q' : wt q = 1 := by simpa using hw1q
-    have hw1r' : wt r = 1 := by simpa using hw1r
     obtain ⟨o, ho, hbt⟩ := htri3 p hpc q hqc r hrc hpq hpr hqr
-      (by rw [hw1p', hw1q']; omega) (by rw [hw1p', hw1r']; omega)
-      (by rw [hw1q', hw1r']; omega) (by rw [hw1p', hw1q', hw1r']; omega)
+      (by omega) (by omega) (by omega) (by omega)
     have hcovo : covers t o = true := covers_inter3 t hcovp hcovq hcovr hbt
     have hany : off.any (fun x => covers t x) = true := List.any_eq_true.mpr ⟨o, ho, hcovo⟩
     have hcon : admissible t off = false := by
@@ -260,7 +248,7 @@ theorem wtLoad_le_two (core off : List (List Bool)) (wt : List Bool → Nat) (t 
   rw [wtLoad_eq_counts core wt t hw]
   by_cases h2z : (core.filter (fun a => covers t a && decide (wt a = 2))).length = 0
   · rw [h2z]
-    simp
+    simp only [Nat.mul_zero, add_zero]
     exact hc1
   · have h2ge : 1 ≤ (core.filter (fun a => covers t a && decide (wt a = 2))).length := by omega
     -- some weight-2 point is covered ⇒ no weight-1 point is covered
@@ -273,21 +261,23 @@ theorem wtLoad_le_two (core off : List (List Bool)) (wt : List Bool → Nat) (t 
         simp at h1ge
       obtain ⟨x, hx⟩ := List.exists_mem_of_ne_nil
         (core.filter (fun a => covers t a && decide (wt a = 1))) hmem1
+      have hxc : x ∈ core := (List.mem_filter.mp hx).1
       have hxf := (List.mem_filter.mp hx).2
       simp at hxf
       obtain ⟨hcovx, hw1x⟩ := hxf
-      have hw1x' : wt x = 1 := by simpa using hw1x
-      obtain ⟨p, q, hpm, hqm, hpq⟩ :=
-        two_distinct_of_nodup (core.filter (fun a => covers t a && decide (wt a = 2)))
-          (hn.filter (fun a => covers t a && decide (wt a = 2))) h2ge
-      have hp : p ∈ core := (List.mem_filter.mp hpm).1
-      have hfp := (List.mem_filter.mp hpm).2
+      have hmem2 : core.filter (fun a => covers t a && decide (wt a = 2)) ≠ [] := by
+        intro h0
+        rw [h0] at h2ge
+        simp at h2ge
+      obtain ⟨p, hp⟩ := List.exists_mem_of_ne_nil
+        (core.filter (fun a => covers t a && decide (wt a = 2))) hmem2
+      have hpc : p ∈ core := (List.mem_filter.mp hp).1
+      have hfp := (List.mem_filter.mp hp).2
       simp at hfp
       obtain ⟨hcovp, hw2p⟩ := hfp
-      have hw2p' : wt p = 2 := by simpa using hw2p
-      have := hc2c1 p hp hw2p' hcovp x (List.mem_filter.mp hx).1 hw1x'
+      have := hc2c1 p hpc hw2p hcovp x hxc hw1x
       rw [hcovx] at this
-      simp at this
+      exact absurd this (by simp)
     have h2le := hc2
     omega
 
@@ -339,11 +329,10 @@ core. -/
 theorem weak_dual_err2_of_cert (off core : List (List Bool)) (wt : List Bool → Nat)
     (s : Nat) (hcert : WeakDualCert2 off core wt s) (terms : List (List Lit))
     (hlen : terms.length = s) (hadm : ∀ t ∈ terms, admissible t off = true) :
-    ∃ a ∈ core, dnfVal terms a ≠ satOfBits a :=
-  weak_dual_counting2 core off wt terms s hadm
-    (fun t hadm' =>
-      wtLoad_le_two core off wt t hcert.2.2.1 hcert.2.2.2.1 hcert.2.2.2.2.1 hadm')
-    hcert.1 hlen hadm hcert.2.2.2.2.2
+    ∃ a ∈ core, dnfVal terms a ≠ satOfBits a := by
+  refine weak_dual_counting2 core off wt terms s hadm ?_ hcert.1 hlen hcert.2.2.2.2.2
+  intro t hadm'
+  exact wtLoad_le_two core off wt t hcert.2.1 hcert.2.2.1 hcert.2.2.2.1 hcert.2.2.2.2.1 hadm'
 
 /-! ## §E6 — the unconditional glue (the receipt form) -/
 

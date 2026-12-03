@@ -221,6 +221,23 @@ def process_row(row, n):
 
 
 def main():
+    window = sys.argv[1] if len(sys.argv) > 1 else "n14"
+    if window == "n14":
+        run_window_n14()
+    elif window == "n12":
+        run_window_n12()
+    elif window == "n10":
+        run_window_n10()
+    elif window == "all":
+        run_window_n12()
+        run_window_n10()
+    else:
+        print(f"unknown window {window!r}; expected n14 | n12 | n10 | all")
+        return 2
+    return 0
+
+
+def run_window_n14():
     rows = {}
     with open(DATA / "rung_n14_results.jsonl") as fh:
         for line in fh:
