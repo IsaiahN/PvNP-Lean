@@ -14633,3 +14633,19 @@ B1 assembles (A2). THE LANES: the probe's workers continue (no n=16
 landings yet - the sweep ~28h in, the rungs extreme; the tau_lit census
 grinding).
 - No P vs NP claim. Circle unchanged.
+
+RUN 375 - THE TAU_LIT(n) LADDER BANKED (the R1 ceiling's scaling datum, the census complete):
+the tau_lit census completed: tau_lit(3) = 1 (the hit-stratum's 17
+formulas), tau_lit(4) = 5 (119099123), tau_lit(5) = 4 (8081083). THE
+LADDER: 1, 5, 4 - NOT monotone in n! THE FINDING (the R1 ceiling's
+scaling): the target's literal-formula complexity is NOT a simple
+function of n - the toy's SAT_n instances' structure (the instance
+encodings' density/structure per n) drives the complexity, not the
+window index alone. THE HONESTY: the tau_lit datum is the
+restricted-family's OWN complexity ladder (the expressibility
+thresholds per window) - the R1's ceiling per window, the mu's defeat
+tests' starting strata. THE R^circ_S'S DATA: the per-window thresholds
+banked (the R1's non-vacuous regimes' starting points: n=3 from s=1,
+n=4 from s=5, n=5 from s=4). THE LANES: the probe's workers continue
+(no n=16 landings yet - the sweep ~29h in, the rungs extreme).
+- No P vs NP claim. Circle unchanged.
