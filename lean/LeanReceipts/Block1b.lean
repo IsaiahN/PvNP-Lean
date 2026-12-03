@@ -308,3 +308,32 @@ theorem adjust_mass (wps : List (List Bool × Nat))
   -- cluster: this composition + the map-lift + the per-element case +
   -- B3's sorries + B2's Lean work). The math is hand-verified throughout.
   sorry
+
+
+/-- THE Q-MATCH LEMMA (run 376, the demote-side bridge's core): the foldl
+over wps with the q-match's weight-sum equals the lookup's weight - the
+wps-distinctness makes the q-match unique. -/
+theorem qMatch_sum (wps : List (List Bool × Nat)) (q : List Bool)
+    (hwdist : (wps.map Prod.fst).eraseDups.length = wps.length) :
+    (wps.foldl (fun acc x => acc + (if x.1 = q then x.snd else 0)) 0 : Nat)
+      = demotedW wps q := by
+  sorry  -- THE NAMED REMAINDER: the wps-distinctness's induction (the
+         -- q-match's uniqueness: at most one x.1 = q; the matched x's
+         -- weight = the lookup's weight; the non-matches contribute 0 =
+         -- the lookup's absent-case)
+
+/-- THE DEMOTE-SIDE BRIDGE (run 376): the demoted part equals the
+demote-list's weight-sum - the foldl_split's consumption. -/
+theorem demotedPart_bridge (wps : List (List Bool × Nat))
+    (demote : List (List Bool))
+    (hwdist : (wps.map Prod.fst).eraseDups.length = wps.length)
+    (hddist : demote.eraseDups.length = demote.length) :
+    (demotedPart demote wps : Int)
+      = ((demote.foldl (fun acc q => acc + demotedW wps q) 0 : Nat) : Int) := by
+  sorry  -- THE NAMED REMAINDER: the demote-side's induction (the cons
+         -- case: the foldl_split's application with k1 = the q-match's
+         -- weight-sum (the q-match lemma) and k2 = the demote'-contains's
+         -- weight-sum (the ih); the disjointness from the demote-list's
+         -- distinctness)
+
+end Dual

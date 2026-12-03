@@ -14649,3 +14649,17 @@ banked (the R1's non-vacuous regimes' starting points: n=3 from s=1,
 n=4 from s=5, n=5 from s=4). THE LANES: the probe's workers continue
 (no n=16 landings yet - the sweep ~29h in, the rungs extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 377 - THE BRIDGE'S OWN THEOREMS STATED (the demote-side's skeleton banked):
+Block1b COMPILES (exit 0) with the q-match lemma + the demote-side bridge
+STATED (two named sorries - the wps-distinctness's induction + the
+demote-side's foldl_split consumption; the types fixed to the Int form -
+the demotedPart's Int-typed split's form). THE BRIDGE'S LEDGER: the
+delta's decomposition PROVEN; the totalDelta's split PROVEN; the foldl
+toolkit PROVEN; the q-match + the demote-side bridge STATED (the
+membership bookkeeping's mechanical inductions). THE BODY'S CHAIN: B1's
+arithmetic + the bridge's arithmetic (the split's pieces) in Lean; the
+bridge's own theorems' inductions + O1' remain, then B1 assembles (A2).
+THE LANES: the probe's workers continue (no n=16 landings yet - the
+sweep ~31h in, the rungs extreme).
+- No P vs NP claim. Circle unchanged.
