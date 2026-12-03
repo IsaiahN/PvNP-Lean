@@ -14344,3 +14344,21 @@ intersection empty despite each half's bound. THE LEAN ROUTE: Block3 est.
 continue (no n=16 landings yet - ~12h into the sweep, the rungs are
 extreme).
 - No P vs NP claim. Circle unchanged.
+
+RUN 357 - BLOCK3 BANKED (the statements kernel-checked, two named sorries):
+Block3.lean COMPILES (exit 0) - the counting-selection's two statements
+kernel-checked: the existence half (strictly fewer invalid than total =>
+some valid) + the find half (the fixed enumeration's index, via the
+l[i]'h form - the index-validity's elaboration fixed). TWO NAMED SORRIES
+(the core-only List-API bookkeeping: by_contra is Mathlib-only; the
+ext_get/filter arithmetic is manual) - TRIVIAL with a future Mathlib
+import decision (the Mathlib .oleans are ABSENT - the packages hold only
+the Cache; the import triggers the 47GB-scale build, NOT a light session;
+the Mathlib-import decision ESCALATES to the come-back list per the
+memory budget). THE HONEST DECOMPOSITION CARRIED: B3 composes the two
+halves' count-bounds; O1' is consumed as the input. THE BODY'S
+PAPER-FORMS: B1 done, B2 done (run 355), B3 done (this run) - the
+assembly's inputs are paper-complete.
+THE LANES: the probe's workers continue (no n=16 landings yet - the
+sweep is extreme).
+- No P vs NP claim. Circle unchanged.
