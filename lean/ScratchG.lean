@@ -181,7 +181,6 @@ theorem tight_cube_budget_cov (t : List Lit) (wps : List (List Bool × Nat))
 /-- THE PER-TIGHT-CUBE BUDGET, non-covering case (sub-lemma (b)). -/
 theorem tight_cube_budget_nocov (t : List Lit) (wps : List (List Bool × Nat))
     (demote : List (List Bool)) (promote : List (List Bool × Nat)) (cap : Nat)
-    (hcap : 1 ≤ cap)
     (hdisj : ∀ x ∈ wps, ¬ (demote.contains x.1 = true ∧ ∃ dp, promote.lookup x.1 = some dp))
     (htight : loadW t wps = cap)
     (hsl : loadW t (adjust wps [] demote promote) ≤ cap) :
@@ -223,7 +222,7 @@ theorem foldl_sum_scale {α : Type} (c : Nat) (k : α → Nat) (l : List α) :
     simp only [List.foldl_cons]
     rw [foldl_gen (fun x => c * k x) tl (0 + c * k y), foldl_gen k tl (0 + k y), ih,
       Nat.mul_add]
-    simp [Nat.zero_add]
+    simp
 
 /-- The accumulator-shift for the SPLIT-shaped fold (the integrand written
 `acc + k1 x + k2 x`). -/
@@ -272,7 +271,7 @@ def covIntegrand (v : List Bool) (t : List Lit) : Nat := if termSat t v then 1 e
 def pIntegrand (p : List Bool) (t : List Lit) : Nat := if termSat t p then 1 else 0
 
 /-- The cube-function: the constant `c`. -/
-def constIntegrand (c : Nat) (t : List Lit) : Nat := c
+def constIntegrand (c : Nat) (_t : List Lit) : Nat := c
 
 /-- The cube-function: the pointwise sum. -/
 def addIntegrand (f g : List Lit → Nat) (t : List Lit) : Nat := f t + g t
@@ -364,7 +363,7 @@ theorem wsum_loadW (lam : List (List Lit × Nat)) (l : List (List Bool × Nat)) 
       intro t
       unfold oldLoadOf addIntegrand scaleIntegrand covIntegrand
       rw [loadW_cons t x tl]
-      cases hb : termSat t x.1 <;> simp [hb]
+      cases hb : termSat t x.1 <;> simp
     rw [wsum_congr (oldLoadOf (x :: tl))
         (addIntegrand (scaleIntegrand x.2 (covIntegrand x.1)) (oldLoadOf tl)) lam
         (fun pr _ => hpt pr.1),
@@ -668,15 +667,25 @@ theorem termSat_len_eq (t : List Lit) (b : List Bool) (h : termSat t b = true) :
   | nil =>
     cases b with
     | nil => rfl
-    | cons _ _ => exact absurd h (Bool.not_eq_true _).mpr rfl
+    | cons b' bs =>
+      exact absurd h ((Bool.not_eq_true (termSat [] (b' :: bs))).mpr
+        (show termSat [] (b' :: bs) = false from rfl))
   | cons l tl ih =>
     cases b with
-    | nil => exact absurd h (Bool.not_eq_true _).mpr rfl
+    | nil =>
+      exact absurd h ((Bool.not_eq_true (termSat (l :: tl) [])).mpr
+        (show termSat (l :: tl) [] = false from rfl))
     | cons b' bs =>
       simp only [termSat, Bool.and_eq_true] at h
       obtain ⟨h1, h2⟩ := h
       simp only [List.length_cons]
-      exact congrArg Nat.succ (ih h2)
+      exact congrArg Nat.succ (ih bs h2)
+
+/-- The length-mismatch absurdity, packaged for the falsifier's cube
+case-analysis. -/
+theorem termSat_len_absurd {t : List Lit} {b : List Bool} (h : termSat t b = true)
+    (hne : t.length ≠ b.length) : False :=
+  hne (termSat_len_eq t b h)
 
 /-- **THE FULL-CS HYPOTHESIS EXCLUDES THE FALSIFIER** (consistency check):
 the §5 instance (`ceOff`/`ceWps`/`ceP`) does NOT satisfy `hfullCS` — the
@@ -694,22 +703,34 @@ theorem ceNoFullCS : ¬ (∀ q : List Bool, q ∈ ceWps.map Prod.fst → ∃ t :
   have hcov' : termSat t ceZ1 = true := hcov
   have hnoO := termSat_off_false t hadm
   cases t with
-  | nil => exact absurd hcov' (fun hh => by have := termSat_len_eq _ _ hh; simp at this)
+  | nil => exact absurd hcov' (fun hh => termSat_len_absurd hh (by
+      simp only [List.length_nil, ceZ1, List.length_cons] at hh ⊢
+      omega))
   | cons l1 t1 =>
     cases t1 with
-    | nil => exact absurd hcov' (fun hh => by have := termSat_len_eq _ _ hh; simp at this)
+    | nil => exact absurd hcov' (fun hh => termSat_len_absurd hh (by
+        simp only [List.length_cons, List.length_nil, ceZ1] at hh ⊢
+        omega))
     | cons l2 t2 =>
       cases t2 with
-      | nil => exact absurd hcov' (fun hh => by have := termSat_len_eq _ _ hh; simp at this)
+      | nil => exact absurd hcov' (fun hh => termSat_len_absurd hh (by
+          simp only [List.length_cons, List.length_nil, ceZ1] at hh ⊢
+          omega))
       | cons l3 t3 =>
         cases t3 with
-        | nil => exact absurd hcov' (fun hh => by have := termSat_len_eq _ _ hh; simp at this)
+        | nil => exact absurd hcov' (fun hh => termSat_len_absurd hh (by
+            simp only [List.length_cons, List.length_nil, ceZ1] at hh ⊢
+            omega))
         | cons l4 t4 =>
           cases t4 with
           | nil =>
-            have hO1 : termSat t ceO1 = false :=
+            have hcov' : termSat (l1 :: l2 :: l3 :: l4 :: [])
+                [false, false, true, true] = true := hcov
+            have hO1 : termSat (l1 :: l2 :: l3 :: l4 :: [])
+                [false, false, false, true] = false :=
               false_of_ne_true (hnoO ceO1 ceO1_mem)
-            have hO2 : termSat t ceO2 = false :=
+            have hO2 : termSat (l1 :: l2 :: l3 :: l4 :: [])
+                [false, false, true, false] = false :=
               false_of_ne_true (hnoO ceO2 ceO2_mem)
             simp only [termSat, Bool.and_true, Bool.and_eq_true] at hcov'
             obtain ⟨hf1, hf2, hf3, hf4⟩ := hcov'
@@ -727,18 +748,20 @@ theorem ceNoFullCS : ¬ (∀ q : List Bool, q ∈ ceWps.map Prod.fst → ∃ t :
                 simp [litSat] at hO2
               | one =>
                 -- every other support point is killed by the b3 = 1 / b4 = 1 bits
-                have hE : termSat t ceE = false := by
-                  simp only [termSat]; simp [litSat]
-                have hZ2 : termSat t ceZ2 = false := by
-                  simp only [termSat]; simp [litSat]
-                have hZ3 : termSat t ceZ3 = false := by
-                  simp only [termSat]; simp [litSat]
-                rw [loadW_ce t, hE, hZ2, hZ3] at hload
-                simp [hcov'] at hload
+                have hE : termSat (l1 :: l2 :: Lit.one :: Lit.one :: []) ceE = false := by
+                  simp only [termSat, ceE]; simp [litSat]
+                have hZ2 : termSat (l1 :: l2 :: Lit.one :: Lit.one :: []) ceZ2 = false := by
+                  simp only [termSat, ceZ2]; simp [litSat]
+                have hZ3 : termSat (l1 :: l2 :: Lit.one :: Lit.one :: []) ceZ3 = false := by
+                  simp only [termSat, ceZ3]; simp [litSat]
+                have hz1 : termSat (l1 :: l2 :: Lit.one :: Lit.one :: []) ceZ1 = true := hcov
+                rw [loadW_ce (l1 :: l2 :: Lit.one :: Lit.one :: []), hE, hZ2, hZ3] at hload
+                simp [hz1] at hload
           | cons _ _ =>
-            exact absurd hcov' (fun hh => by
-              have := termSat_len_eq _ _ hh
-              simp at this)
+            exact absurd hcov' (fun hh => termSat_len_absurd hh (by
+              have hlen := termSat_len_eq _ _ hh
+              simp only [ceZ1, List.length_cons, List.length_nil] at hlen
+              omega))
 
 end Dual
 

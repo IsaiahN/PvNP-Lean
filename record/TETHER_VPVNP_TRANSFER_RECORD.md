@@ -15575,3 +15575,35 @@ toward the salvage's ~150-point cap). No verdict rows yet. Subagents
 K (B2's full-CS) + the BR3 pricing (the AC0/S2 rung's paper-form) in
 flight. The BR2 bank verified (Bridge.lean exit 0).
 - No P vs NP claim. Circle unchanged.
+
+RUN 421 - THE BR3 PRICING LANDED (verified: 215 lines, zero em-dashes,
+the toy/filter header) + BR3-A SPAWNED: THE PRICING'S HONEST
+CORRECTIONS: (1) Route A banks only in its EXACT form - the
+resistance clause is worst-case pointwise so the approximation framing
+does NOT transport; the honest content is EXACT FLATTENING
+(evalAC0 C = dnfVal (flatten C), |flatten C| <= s*2^w on the support-w
+fragment - a middle gate of support w is an arbitrary w-wire function,
+hence a 2^w-term truth-table DNF); the transport mirrors BR2's wiring
+but CONSUMES rather than produces the DNF receipts (at rung one it
+needs ResistsC A3set 2 - the S0 frontier re-priced); (2) THE CLASS GAP
+IS MEASURE-DEPENDENT AND ONE MEASURE KILLS THE RUNG OUTRIGHT: under
+the top-fan-in-only measure (the S1 measure re-used), S2 = ALL Boolean
+functions at s >= 1 (the point-term DNF trick reads as a 1-top-fan-in
+depth-3 circuit correct on cert) - G_S2^win(s) provably FALSE at every
+width - the M1-kill lemma is ITSELF BR3's first bankable object; under
+the gate-count measure the gap is real (OR-OR-AND flattens one term
+per bottom gate, but OR-AND-OR flattens at up to w^m per middle gate -
+exponential); the support-w fragment is the only bounded-exact piece
+(the s*2^w price); the minimal widening exhibit: XOR on 2 wires as a
+single support-2 middle gate; (3) THE PRE-REGISTERED FALSIFIERS
+F-BR3-1..4 keyed to the C2 harness (the SAT_5 non-monotone finding
+fixes the census stratum: literal-leaves, NOT monotone; the non-mono
+tau_lit law bars any monotone pricing). SUBAGENT BR3-A SPAWNED
+(ses_dc2929aacffezcxIeccv4T2a4k): BridgeAc0.lean - the three pieces:
+the M1-kill lemma (the point-term construction correct on cert kills
+resistance - fully provable via offSeparated_of_ne), the Ac0Circ3
+inductive + the two measures (m1Size + ac0Size, the gate-count default)
++ the support-w fragment, the measure-parameterized
+ResistsAC0/CertInvAC0/TrackInvAC0 schema + the DNF-embedding where it
+closes. NO receipts banked at BR3-a (per the pricing).
+- No P vs NP claim. Circle unchanged.
