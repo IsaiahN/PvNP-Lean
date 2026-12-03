@@ -2969,8 +2969,8 @@ theorem stall_failure_weightBound_refuted :
   refine ⟨ceOff, gwWps, 4, ceP, 2, gwDemote, gwPromote, by norm_num, gwFeasible, ?_, gwFresh,
     gwWellFormed, gwCol, gwTight, gwFullCS, gwDisj, gwCov, gwSlack,
     ⟨gwT, gwT_choice, gwWeightBound⟩, gwStallNeg⟩
-  · -- the fractional rung: 2·10 = 20 = 4·(2·2+1)
-    rw [gwM]; norm_num
+  · -- the fractional rung: 2·10 = 20 = 4·(2·2+1); the rw's own rfl closes
+    rw [gwM]
 
 /-! ### the exclusions — both falsifiers violate the anti-multiplicity premise -/
 
@@ -3168,13 +3168,15 @@ theorem stall_failure_explained_antiMult (off : List (List Bool)) (wps : List (L
       rw [hDN]
       exact foldl_sum_single (fun y => demotedPartAt demote y) wps x hx
     rw [hD0] at h1
-    simp [demotedPartAt, hc] at h1
-    omega
+    have h2 : demotedPartAt demote x = 0 := by omega
+    unfold demotedPartAt at h2
+    rw [hc] at h2
+    exact h2
   -- the collision cube is untouched by the adjustment
   obtain ⟨qcol, hqcolsup, tc, hcol3⟩ := hcol
   have h3 := hcol3
   simp only [collide, Bool.and_eq_true] at h3
-  obtain ⟨hadmc, hqcsat, hpsat⟩ := h3
+  obtain ⟨⟨hadmc, hqcsat⟩, hpsat⟩ := h3
   have htc : loadW tc wps = cap := htight qcol hqcolsup tc hadmc hqcsat hpsat
   have hDload : demotedLoadOn demote tc wps = 0 :=
     demotedLoadOn_zero_of_weight_zero demote tc wps hdemw0

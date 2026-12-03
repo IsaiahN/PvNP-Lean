@@ -16292,3 +16292,45 @@ armed instruments) - UP TO DATE. THE LADDER: BR3-c-BETA's assembly
 now unblocked (BETA-PREP still banking the core); BR3-d priced;
 K4 + BETA-PREP in flight; the sweep grinding.
 - No P vs NP claim. Circle unchanged.
+
+RUN 448 - SUBAGENT BETA-PREP LANDED (verified by the MAIN: WeakDual.lean
+exit 0, zero sorries) - BR3-C-BETA'S CORE BANKED, THE FIRST RUNG'S
+DATA COMPLETE: (1) PIECE A: the GENERIC COUNTING LEMMA fully proven
+(WeakDual.lean: coveredMass_le_sum (the bookkeeping core),
+weak_dual_counting (the direct <=1 form: core all ON, the
+resistance-clause admissibility packaged separately as
+admissible_of_correct, hload <= 1, s < wtMass -> an unfired ON core
+point as the err - exactly the spec's polarity), wtLoad_le_one_of_pairs
+(FORM (B): the pairwise witnesses -> the <=1 form via
+two_distinct_covered + covers_inter - a cube covering both covers the
+OFF witness -> errs -> not admissible - the cube-convexity restated
+inline, the heavy Block2 import avoided), weak_dual_err (the composed
+reusable core), WeakDualCert + weak_dual_err_of_cert (the
+certificate shape the harness's output fills)); (2) PIECE B: the
+harness at n=14 (weak_dual_pairs.py exit 0, 131 KB banked) - THE
+INSTRUMENT CHECK CAUGHT A PARSER BUG before any math was read (a
+2-char offset in the 110/111 arms; the fixed parser MATCHES the
+rows: 89/230 at s=31, 91/248 at s=32); THE PAIR-COVERAGE COMPLETE:
+496/496 pairs witnessed at s=31 (core 32, mass 32 > 31), 528/528 at
+s=32 (core 33, mass 33 > 32 - THE TAU(14) >= 33 DATUM), fraction
+1.0000 at BOTH rungs; THE STRUCTURAL BONUS BANKED: by the
+cube-convexity equivalence, some admissible cube covers both p and q
+IFF no OFF member lies in their co-cube - so the betweenness search
+answers the load lemma's question EXACTLY (the MILP question turned
+out vacuous); THE LOAD LEMMA VERIFIED at both rungs (every
+admissible cube covers <= 1 core point - consistent with the
+integral dual: nu* = mass = s+1, cap 1). THE PIPELINE'S PIECES 1-4
+ALL IN PLACE at n=14 s=32. SUBAGENT BR3-C-BETA-ASSEMBLY SPAWNED
+(ses_dc1e09164ffeHJ4i0n4gFH3XRZ): ReceiptTau14.lean - the data
+generation (the A-set + the 33-entry core + the 528 triples as Lean
+data via the generator script), the certificate lemmas (Nodup,
+the mass 33, the OFF-membership + the betweenness structure - the
+decision-chunking fallback named), the assembly
+(receipt_tau14: every 32-term DNF errs on A14set) + the S2 side via
+BR3-b's transports ((16,1) or (8,2) - the monotone arithmetic).
+THE HONESTY: every generated fact carries its provenance; NO
+solver-trusted numbers (the weights all-1 from the rows' sep lists,
+the mass the count, the witnesses the triples - ALL kernel-checked
+in the receipt file). STILL IN FLIGHT: K4 (the anti-multiplicity
+premise); the sweep grinding.
+- No P vs NP claim. Circle unchanged.

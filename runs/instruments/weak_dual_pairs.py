@@ -70,10 +70,10 @@ def sat_f(form):
 
 
 def parse_len(s, fuel):
-    """parseLenF: the first complete formula that is a prefix of s; None if none."""
+    """parseLenF: the first complete formula that is a prefix of s; None if none.
+    Consumes: '00' -> 2, '010'/'011' -> 3, '10'+E -> 2, '110'/'111'+E+F -> 3."""
     if fuel <= 0:
         return None
-    rest = s[2:]
     if s[:2] == "00":
         return ("fls",)
     if s[:3] == "010":
@@ -81,25 +81,25 @@ def parse_len(s, fuel):
     if s[:3] == "011":
         return ("vb",)
     if s[:2] == "10":
-        inner = parse_len(rest, fuel - 1)
+        inner = parse_len(s[2:], fuel - 1)
         if inner is None:
             return None
         return ("neg", inner)
     if s[:3] == "110":
-        first = parse_len(rest, fuel - 1)
+        first = parse_len(s[3:], fuel - 1)
         if first is None:
             return None
         k = formula_len(first)
-        second = parse_len(rest[k:], fuel - 1)
+        second = parse_len(s[3 + k:], fuel - 1)
         if second is None:
             return None
         return ("conj", first, second)
     if s[:3] == "111":
-        first = parse_len(rest, fuel - 1)
+        first = parse_len(s[3:], fuel - 1)
         if first is None:
             return None
         k = formula_len(first)
-        second = parse_len(rest[k:], fuel - 1)
+        second = parse_len(s[3 + k:], fuel - 1)
         if second is None:
             return None
         return ("disj", first, second)
