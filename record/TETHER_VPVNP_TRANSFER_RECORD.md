@@ -15673,3 +15673,16 @@ the spawn rules (BR3-b gated on N's datum; the selection attack gated
 on the all-clear). THE PARALLEL LEDGER: FOUR subagents + the sweep in
 flight; the sweep untouched by subagents.
 - No P vs NP claim. Circle unchanged.
+
+RUN 424 - THE MONITORING BEAT: the sweep's envelope holding at the edge of
+the watch band (the children 1995 MB each, total ~6.4 GB, CPUmin 47 -
+the gc patch flattened the churn but the A-set accumulation continues;
+the 2.5 GB/child line is the next trigger). The landings: N's
+ReceiptA3.lean COMPILES CLEAN (155 lines, zero sorries, exit 0 - the
+S0 datum banked in the file; N's census part possibly still running -
+the two small pythons are its work; awaiting N's report before the
+BR3-b gate decision). Subagent O MID-ITERATION on Block5e.lean (458
+lines, 10 sorries + one in-flight error at line 387 - the active
+authoring, untouched by the MAIN). K2 + BR3-a still in flight (no
+visible file deltas yet). No JSONL rows yet.
+- No P vs NP claim. Circle unchanged.
