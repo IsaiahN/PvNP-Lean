@@ -789,57 +789,67 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
     rcases lt_or_eq_of_le hsle with hsneg | hs0
     · -- the scaled separator vector itself beats the mass
       have hnegs : (0 : ℚ) < -(y (Sum.inr ())) := by linarith
-      refine absurd (hno ((List.finRange wps.length).map
+      have hsupL : ∀ e ∈ ((List.finRange wps.length).map
             (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i)) / -(y (Sum.inr ()))))
-            ++ [(p, y (Sum.inl (Sum.inr ())) / -(y (Sum.r )))]) ?_ ?_) ?_
-      · intro e he
+            ++ [(p, y (Sum.inl (Sum.inr ())) / -(y (Sum.inr ())))]),
+          e.1 = p ∨ e.1 ∈ wps.map Prod.fst := by
+        intro e he
         rw [List.mem_append] at he
         rcases he with he1 | he2
         · obtain ⟨i, _, rfl⟩ := List.mem_map.mp he1
           exact Or.inr (farkasPtE_mem wps i)
         · obtain ⟨v, hv, rfl⟩ := List.mem_singleton.mp he2
           exact Or.inl rfl
-      · intro t ht
+      have hfeasL : ∀ t : List Lit, admissible t off = true →
+          loadQ t ((List.finRange wps.length).map
+              (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i)) / -(y (Sum.inr ()))))
+              ++ [(p, y (Sum.inl (Sum.inr ())) / -(y (Sum.inr ())))]) ≤ (cap : ℚ) := by
+        intro t ht
+        have hsplit : ∀ i : Fin wps.length,
+            (if termSat t (farkasPtE wps i) then y (Sum.inl (Sum.inl i)) / -(y (Sum.inr ()))
+              else 0)
+              = (if termSat t (farkasPtE wps i) then y (Sum.inl (Sum.inl i)) else 0)
+                / -(y (Sum.inr ())) := by
+          intro i
+          cases hb : termSat t (farkasPtE wps i) <;> simp [hb]
+        have hsplit2 : (if termSat t p then y (Sum.inl (Sum.inr ())) / -(y (Sum.inr ()))
+              else 0)
+            = (if termSat t p then y (Sum.inl (Sum.inr ())) else 0) / -(y (Sum.inr ())) := by
+          cases hb : termSat t p <;> simp [hb]
         rw [loadQ_append, loadQ_finRange t wps.length (farkasPtE wps)
-          (fun i => y (Sum.inl (Sum.inl i)) / -(y (Sum.inr ()))),
-          loadQ_single]
-        rw [Finset.sum_congr rfl (fun i _ => by
-          cases hb : termSat t (farkasPtE wps i) <;> simp [hb])]
-        rw [Finset.sum_div]
+          (fun i => y (Sum.inl (Sum.inl i)) / -(y (Sum.inr ()))), loadQ_single,
+          Finset.sum_congr rfl hsplit, hsplit2]
         have hLy := hcondOfT t ht
+        have hnez : -(y (Sum.inr ())) ≠ 0 := ne_of_gt hnegs
         have hcap : (cap : ℚ) * -(y (Sum.inr ()))
             = -(y (Sum.inr ()) * (cap : ℚ)) := by ring
-        have hle : (∑ i : Fin wps.length,
-              (if termSat t (farkasPtE wps i) then y (Sum.inl (Sum.inl i) : farkasCoord wps)
-                else 0))
-            + (if termSat t p then y (Sum.inl (Sum.inr ()) : farkasCoord wps) else 0)
-            ≤ (cap : ℚ) * -(y (Sum.inr ())) := by linarith
-        exact (div_le_iff₀ hnegs).mpr hle
-      · -- the mass of the scaled vector beats the mass bound
-        have hmass : dualMassQ ((List.finRange wps.length).map
-              (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i)) / -(y (Sum.inr ()))))
-              ++ [(p, y (Sum.inl (Sum.inr ())) / -(y (Sum.inr ())))])
-            = (((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i)))
-                + y (Sum.inl (Sum.inr ()))) / -(y (Sum.inr ()))) := by
-          rw [dualMassQ_append, dualMassQ_finRange, dualMassQ_single, Finset.sum_div]
-          ring
-        have hbeat := hno _ ‹_› ‹_›
-        rw [hmass] at hbeat
-        have hXgt : ((dualMass wps : ℕ) : ℚ) * -(y (Sum.inr ()))
-            < ((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i))) + y (Sum.inl (Sum.inr ()))) := by
-          rw [show ((dualMass wps : ℕ) : ℚ) * -(y (Sum.inr ()))
-              = -(y (Sum.inr ()) * ((dualMass wps : ℕ) : ℚ)) from by ring]
-          linarith
-        have hlt : ((dualMass wps : ℕ) : ℚ)
-            < ((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i))) + y (Sum.inl (Sum.inr ())))
-              / -(y (Sum.inr ())) := (lt_div_iff₀ hnegs).mpr hXgt
+        field_simp
         linarith
+      have hmass : dualMassQ ((List.finRange wps.length).map
+            (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i)) / -(y (Sum.inr ()))))
+            ++ [(p, y (Sum.inl (Sum.inr ())) / -(y (Sum.inr ())))])
+          = (((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i))) + y (Sum.inl (Sum.inr ())))
+            / -(y (Sum.inr ()))) := by
+        rw [dualMassQ_append, dualMassQ_finRange, dualMassQ_single, Finset.sum_div]
+        ring
+      have hbeat := hno _ hsupL hfeasL
+      rw [hmass] at hbeat
+      have hXgt : ((dualMass wps : ℕ) : ℚ) * -(y (Sum.inr ()))
+          < ((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i))) + y (Sum.inl (Sum.inr ()))) := by
+        rw [show ((dualMass wps : ℕ) : ℚ) * -(y (Sum.inr ()))
+            = -(y (Sum.inr ()) * ((dualMass wps : ℕ) : ℚ)) from by ring]
+        linarith
+      have hlt : ((dualMass wps : ℕ) : ℚ)
+          < ((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i))) + y (Sum.inl (Sum.inr ())))
+            / -(y (Sum.inr ())) := (lt_div_iff₀ hnegs).mpr hXgt
+      linarith
     · -- s = 0: the witness itself plus the separator vector beats the mass
-      refine absurd (hno ((wps.map (fun e => (e.1, (e.2 : ℚ))) ++ [(p, (0 : ℚ))])
+      have hsupL : ∀ e ∈ ((wps.map (fun e => (e.1, (e.2 : ℚ)))
             ++ (List.finRange wps.length).map
-              (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i))))
-            ++ [(p, y (Sum.inl (Sum.inr ())))]) ?_ ?_) ?_
-      · intro e he
+              (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i)))))
+            ++ [(p, y (Sum.inl (Sum.inr ())): List Bool × ℚ)]),
+          e.1 = p ∨ e.1 ∈ wps.map Prod.fst := by
+        intro e he
         rw [List.mem_append] at he
         rcases he with he1 | he2
         · rcases List.mem_append.mp he1 with he11 | he12
@@ -850,34 +860,34 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
           · obtain ⟨i, _, rfl⟩ := List.mem_map.mp he21
             exact Or.inr (farkasPtE_mem wps i)
           · exact Or.inl rfl
-      · intro t ht
-        rw [loadQ_append, loadQ_append, loadQ_append, loadQ_map_cast]
-        rw [loadQ_single]
-        simp only [zero_mul, add_zero]
-        simp only [ite_self??]
-        rw [loadQ_finRange t wps.length (farkasPtE wps)
-          (fun i => y (Sum.inl (Sum.inl i) : farkasCoord wps))]
-        rw [loadQ_single]
+      have hfeasL : ∀ t : List Lit, admissible t off = true →
+          loadQ t ((wps.map (fun e => (e.1, (e.2 : ℚ)))
+              ++ (List.finRange wps.length).map
+                (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i) : farkasCoord wps))))
+              ++ [(p, y (Sum.inl (Sum.inr ())): List Bool × ℚ)]) ≤ (cap : ℚ) := by
+        intro t ht
+        rw [loadQ_append, loadQ_append, loadQ_map_cast,
+          loadQ_finRange t wps.length (farkasPtE wps)
+            (fun i => y (Sum.inl (Sum.inl i) : farkasCoord wps)), loadQ_single]
         have hLy := hcondOfT t ht
         rw [hs0] at hLy
         simp at hLy
         have hwf : ((loadW t wps : ℕ) : ℚ) ≤ (cap : ℚ) := Nat.cast_le.mpr (hfeas t ht)
         linarith
-      · -- the combined mass beats the mass bound
-        have hmass : dualMassQ ((wps.map (fun e => (e.1, (e.2 : ℚ))) ++ [(p, (0 : ℚ))])
-              ++ (List.finRange wps.length).map
-                (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i) : farkasCoord wps)))
-              ++ [(p, y (Sum.inl (Sum.inr ())) : farkasCoord wps)])
-            = (((dualMass wps : ℕ) : ℚ)
-              + ((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i) : farkasCoord wps))
-                + y (Sum.inl (Sum.inr ())))) := by
-          rw [dualMassQ_append, dualMassQ_append, dualMassQ_append, dualMassQ_map_cast,
-            dualMassQ_single, dualMassQ_finRange, dualMassQ_single]
-          simp
-        have hbeat := hno _ ‹_› ‹_›
-        rw [hmass] at hbeat
-        rw [hs0] at hyb
-        simp at hyb
-        linarith
+      have hmass : dualMassQ ((wps.map (fun e => (e.1, (e.2 : ℚ)))
+            ++ (List.finRange wps.length).map
+              (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i) : farkasCoord wps))))
+            ++ [(p, y (Sum.inl (Sum.inr ())): List Bool × ℚ)])
+          = ((dualMass wps : ℕ) : ℚ)
+            + ((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i) : farkasCoord wps))
+              + y (Sum.inl (Sum.inr ()))) := by
+        rw [dualMassQ_append, dualMassQ_append, dualMassQ_map_cast, dualMassQ_finRange,
+          dualMassQ_single]
+        ring
+      have hbeat := hno _ hsupL hfeasL
+      rw [hmass] at hbeat
+      rw [hs0] at hyb
+      simp at hyb
+      linarith
 
 end FarkasApp

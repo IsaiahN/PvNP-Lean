@@ -74,25 +74,24 @@ theorem sum1_le_M : ∀ (l : List Nat) (off M : Nat),
   | cons x xs ih =>
     intro off M hbound
     rw [sum1_cons]
+    simp only [List.length_cons]
     have h1 : atIdx (x :: xs) 0 ≤ M := hbound 0 (by simp)
-    have h1' : x ≤ M := by rwa [BridgeAc0R.atIdx_zero] at h1
+    have h1' : x ≤ M := by rwa [atIdx_zero] at h1
     have h2 : sum1 (off + 1) xs ≤ xs.length * M := by
       refine ih (off + 1) M (fun k hk => ?_)
       exact hbound (k + 1) (by simp [hk])
-    have h3 : (1 + xs.length) * M = xs.length * M + M := by
-      rw [Nat.add_comm, Nat.succ_mul]
+    have h3 : (xs.length + 1) * M = xs.length * M + M := Nat.succ_mul xs.length M
     omega
 
 -- F. membership on literal 3-list
 example (G : Nat) (hG : G ∈ ([1, 1, 1] : List Nat)) : G = 1 := by
   simp only [List.mem_cons] at hG
-  rcases hG with hG | hG
+  rcases hG with hG | ⟨hG | hG⟩
   · exact hG
-  simp only [List.mem_cons] at hG
-  rcases hG with hG | hG
   · exact hG
-  simp only [List.mem_cons, List.mem_nil, false_or] at hG
-  exact hG
+  · rcases hG with hG | hG
+    · exact hG
+    · simp at hG
 
 -- G. computable values
 example : Nat.log2 2 = 1 := by rfl

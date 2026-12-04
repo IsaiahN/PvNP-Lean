@@ -1,797 +1,1122 @@
 import LeanReceipts.Statement
 import LeanReceipts.BridgeAc0
 import LeanReceipts.BridgeAc0R
-import LeanReceipts.Block5c
-import LeanReceipts.Block5f
-import LeanReceipts.Block5j
+import LeanReceipts.Block5h
 import Mathlib.Tactic
 
 /-!
-# B5K — Q1b: THE MISCLASSIFICATION OBLIGATION'S DATA-SUPPLY QUESTION
-(the WATSON-separated question; the narrowing-vs-verdict discipline applies)
+# B5K / S3-D3 (PIECE 1) — THE REACHABILITY PREDICATE: the topology's first
+appearance in the machinery, and the honest boundary of the cut form
 
-Block5j's constructive selection delivers the entering point `p = firstErr`
-(computed, freshness + length DERIVED) and names the misclassification half as
-the data obligation `MisclassAt cert s n cover` (= `certInvAC0_extend`'s `hF`
-load at `p`, pinned by `Iff.rfl`). THE QUESTION: does the available
-data/structure SUPPLY `MisclassAt` at the computed errs point? THE ANSWER
-BANKED HERE (the honest analysis, then the kernel-checked forms):
+The first S3-D3 session (per `record/data/bridge_s3d3_cut_topology_paper_form.md`
+§2's RECOMMENDED FORM (a) and §4's PIECE 1): the reachability predicate
+`ReachDag` over the banked B5H DAG encoding, the reachable-set computation that
+banks its decidability on the gate list ALONE (no eval, no input
+quantification), and the kernel-checked verdict on the pricing's form-(a)
+falsifier.
 
-**(a) THE TRAJECTORY'S HAMMING-1 SIGNATURE — CANNOT SUPPLY IT.** The
-local-growth structure says nothing about the pairs: `p` being Hamming-1 from
-a cert point `a` means `p` differs from `a` at ONE bit; the (F)-pairs' truth
-tables at a non-cert point are unconstrained by that alone. BANKED AS A
-KERNEL-CHECKED NEGATIVE at the probe instance (§4): the probe's entering
-point IS Hamming-1 from the probe certificate's single ON point
-(`probe_hamming1`: the differing-bit list is exactly `[1]`), and
-`MisclassAt` STILL FAILS there (`probe_misclass_false`). The naive hope is
-falsified, not argued away.
+## §A. THE PREDICATE
 
-**(b) THE COVER'S STRUCTURE — CANNOT SUPPLY IT.** The errs point `p` errs THE
-COVER; `MisclassAt` quantifies over ALL (F)-pairs `(g, rest)`. The pair's err
-at `p` is decided by the PAIR'S OWN values at `p`
-(`pairErrsAt_iff`: the exact case split — over-prediction when `satOfBits p
-= false` and either half fires; a miss when `satOfBits p = true` and both
-halves refuse). The cover's value at `p` appears NOWHERE in that split: the
-over-prediction lemma `over_pred_pair_errs` carries the cover's err as an
-INERT hypothesis and needs the pair's own firing. And the pair's values at
-`p` are unconstrained by the pair's defeats clause (which binds the pair only
-ON cert, and `p ∉ cert` — freshness is derived, `errs_not_in_cert`).
-BANKED AS A KERNEL-CHECKED NEGATIVE at the probe instance (§4): the probe
-cover errs at its first err (by over-prediction, `probeCover_errs`), the
-probe pair is an honest (F)-pair (`probeCover_pair_defeats`), and the pair is
-CORRECT at the first err (`probe_misclass_false`). Also read off the
-definition: the current cover is NOT among the pairs' rests on the nose — a
-rest is consumed only through a pair DEFEATING cert, and the cover's errs at
-`p` constrains no cert-defeating circuit's value at `p`.
+`ReachL gs outs j` (and its packaged form `ReachDag c j` over the banked
+`Ac0Dag`) is the INDUCTIVE form of the reachability: gate `j` is reachable iff
+`j ∈ outs` (a designated output), OR some strictly-later gate `i > j` is a
+`ref j` (the gate-wire CONSUMPTION edge — the only edges the encoding has) and
+`i` is itself reachable. The strictly-earlier structure of the banked `hwf`
+(the refs point strictly earlier) makes every reachability chain strictly
+INCREASE its index toward the outs, so the inductive predicate terminates
+naturally and is decidable on the gate list alone: the banked computation
+`reachDown` walks the index range from the top down (a fold from
+`gates.length` to `0`), maintaining the reachable set of the processed suffix;
+`reachSet_correct` kernel-checks the computation against the predicate.
 
-**(c) THE PER-PAIR DATA FORM — CLOSED AS A SOURCE (Block5j's named
-non-reversal, carried).** B5I's `PairwiseDataS2` → `batchF3_of_pairwiseData`
-supplies the batch (F)-condition with the erring point VARYING per pair; it
-cannot assemble the one-point `MisclassAt` at the computed errs point — the
-gap SURVIVES the batch escape (B5J's ledger). No new work; named here.
+## §B. THE HEADLINE VERDICTS (what banks here)
 
-**(d) THE DIRECT CONSTRUCTION (the loop's freedom) — A REAL DATA QUESTION,
-ANSWERED NO AT THE PROBE.** The loop's freedom: ANY errs point works for the
-freshness half; the misclassification needs the RIGHT errs point. The honest
-form is the ∃-datum `ErrsChoice` (§2): `∃ p ∈ errsSet(cover), p ∉ cert ∧
-MisclassAtPoint p`. Banked: (i) the bridge `errsChoice_of_misclassAt` —
-`MisclassAt` at the computed point implies `ErrsChoice` (the errs point
-itself witnesses; so `ErrsChoice` is the WEAKER datum — the loop's remaining
-freedom, made precise); (ii) the selection rule `trackInvAC0_step_errsChoice`
-— `ErrsChoice` closes the loop's step (the loop may pick ANY errs point,
-freshness automatic from the cover's correctness); (iii) THE VERDICT AT THE
-PROBE: `probe_errsChoice_false` — at the probe instance NO errs point
-misclassifies every (F)-pair, and more: NO fresh length-8 point at all does
-(`probe_misclassAtPoint_nowhere`), so the selection obligation's instance is
-FALSE at a certificate genuinely carrying `CertInvAC0` (`probeCert_inv`) —
-`probe_selAC0_instance_false`. (THE LENGTH-8 RESTRICTION IS THE HONEST
-SCOPE: the selection obligation's points have `p.length = n`, and the
-errs-filter only carries length-`n` points — a shorter point that getD-agrees
-with the ON cert point everywhere can still satisfy `MisclassAtPoint`, but it
-is outside both the errs filter and the selection obligation's shape; named,
-not papered over.) The errs-set ∩ pair-misclassification-points question
-(`pairErrsIntersection`, §3) is DECIDABLE at the toy scale and falsified at
-the probe; at the s2 rows' rungs it is the instrument's check (a python
-enumeration of the (F)-pairs at the toy window — the underapprox caveat:
-pairs found at support ≤ w are genuine Lean (F)-pairs, so a NO verdict is
-genuine; a YES verdict is window-relative).
+- **THE REACHABILITY-SOUNDNESS LEMMA (`reachDag_sound`, PROVEN).** At the
+  banked PURE-ALIAS encoding (a `ref` gate's value = the referenced gate's
+  value at zero extra size, the banked `dagGateVal_ref`), a REACHABLE gate's
+  TRUE value REACHES the top: `ReachDag c j` + `dagValOf a c.gates j = true` →
+  `evalDag c a = true`. The proof rides the lookup-coherence engine
+  (`dagLookup_coherent`: the full lookup resolves each gate exactly — the
+  same accumulator structure as the banked `dagLookup_congr`) and induction
+  along the reachability chain (each chain edge is an alias, so the value
+  propagates verbatim).
+- **THE MASKED-CUT FALSIFIER DOES NOT FIRE (the honest boundary datum).** The
+  pricing's form-(a) falsifier — a reachable-but-masked cut (a cut gate wired
+  to the top whose fires the top masks) — is UNCONSTRUCTIBLE at this encoding:
+  `reachDag_sound` proves a reachable cut's firing on a point IS a top gain
+  there, and `evalDagCut_true` proves the residual never exceeds the full
+  (the cut's false-forcing only lowers values through the pure-alias chains).
+  Masking would need the consumer chain to NOT propagate the value —
+  impossible when every gate-input edge is a pure alias. THE HONEST READING:
+  the boundary is the ENCODING's boundary — masking lives where gates compose
+  over OTHER GATES' values (the gate-input-edge class, S3-D1's
+  `d4InnerBudget` lever territory), not in the alias class.
+- **THE S2 POINTWISE IDENTITY'S HONEST CUT ANALOGUE (`evalDag_cut_account`,
+  PROVEN, conditional on the reachability side condition).** With every cut
+  gate reachable, the full eval = the residual OR the cut's resolved
+  contribution: `evalDag c a = true ↔ evalDagCut S c a = true ∨
+  cutPartVal S c a = true`. Without the side condition the equivalence's
+  right leg fails EXACTLY at the unwired cut (`cutEx` — the banked B5H
+  refutation exhibit, whose cut gate `ReachDag` excludes,
+  `cutEx_notReach0`): the missing wiring/reachability side condition the B5H
+  crossing named, now FOUND, kernel-checked, and PRICED.
+- **THE REPAIRED TRANSFER CLOSES (`cutTransfer_repaired_closes`, PROVEN as a
+  conditional).** The S2 backward direction's exact form — cover + the two
+  glosses → the pair defeats — HOLDS at the DAG cut form once the side
+  condition `∀ j ∈ S, ReachDag c j` is added: the B5H refutation exhibit is
+  excluded by the predicate (`cutEx_S_all_unreachable`) and the remaining
+  cases close through the account theorem. Stated as a THEOREM-CONDITIONAL,
+  never a claim: whether the witness-set certificate SURVIVES the repaired
+  form stays Route B's open question (the pricing's carried item).
+- **THE UPWARD DIRECTION IS FALSE (`reachDag_not_upward`, the banked
+  negative).** Reachability closes DOWNWARD along the ref edges (a reachable
+  gate's sources are reachable, the `step` constructor) and NEVER upward (a
+  reachable gate's consumers can dangle: the exhibit `upEx` — gate 0 an out,
+  gate 1 a `ref 0` consumer of it that nothing consumes). So "monotone in the
+  ref edges" holds in the value-flow direction only.
 
-THE NARROWING-vs-VERDICT DISCIPLINE, HONORED: the analysis narrows; the
-ground (the rows' intersection check + the kernel) decides. What banks here
-are (i) the pair-err case split (the pair's OWN values decide), (ii) the two
-clean-case sufficient data forms (about the pairs, never the cover), (iii)
-the ∃-datum `ErrsChoice` with both bridges and the closed step, and (iv) the
-probe: a kernel-checked banked NEGATIVE killing sources (a), (b) and (d) AT
-THE PROBE INSTANCE — a toy-and-filter datum, never a claim about SAT or
-circuits at scale.
+## §C. THE HONESTY
 
-**There is NO P = NP claim and NO P != NP claim of any kind here or
-downstream. NO P vs NP claim anywhere.** Every definition is a FILTER on the
-receipts, never a claim about SAT or circuits. A rung that fails is a banked
-negative.
+Every definition below is a FILTER on the receipts and the rows, never a
+claim about SAT or circuits. There is NO P = NP claim and NO P != NP claim of
+any kind here or downstream. A rung that fails is a banked negative: the
+upward-direction exhibit and the `cutEx` exclusion are banked exactly as
+such. The exhibit's constructibility was decided from the encoding's actual
+semantics (the pure-alias structure), not the pricing's intent — the
+masked-cut exhibit was ATTEMPTED and is kernel-REFUTED-as-constructible by
+`reachDag_sound` + `evalDagCut_true`.
 -/
 
 set_option maxHeartbeats 100000000
+set_option linter.unusedVariables false
 
 namespace B5K
 
-open B5F B5J
+open B5H
 
-/-! ### 0. THE PER-POINT MISCLASSIFICATION (the datum, defined first) -/
+/-! ### 0. Small helpers -/
 
-/-- **THE PER-POINT MISCLASSIFICATION** — `MisclassAt` at an arbitrary point
-`p` (at `p := firstErr n cover` this is EXACTLY `B5J.MisclassAt` — the pin
-`misclassAt_iff_point` below is `Iff.rfl`). -/
-def MisclassAtPoint (cert : List (List Bool)) (s : Nat) (p : List Bool) : Prop :=
-  ∀ (g : MidRich) (rest : Ac0Rich), richSize rest = s → defPairF3 cert s g rest →
-    evalRich (pairCirc g rest) p ≠ satOfBits p
+/-- `cond` at a literal `true` selects the then-branch (rfl, for
+deterministic rewrites). -/
+theorem cond_true_eq {α : Sort u} (x y : α) : cond true x y = x := rfl
 
-/-- The packaging pin: `B5J.MisclassAt` IS `MisclassAtPoint` at the computed
-errs point (definitional). -/
-theorem misclassAt_iff_point (cert : List (List Bool)) (s n : Nat) (cover : Ac0Rich) :
-    B5J.MisclassAt cert s n cover ↔ MisclassAtPoint cert s (firstErr n cover) :=
-  Iff.rfl
+/-- `cond` at a literal `false` selects the else-branch (rfl). -/
+theorem cond_false_eq {α : Sort u} (x y : α) : cond false x y = y := rfl
 
-/-! ### 1. THE PAIR'S ERR AT A POINT: the pair's OWN values decide -/
+/-- The lookup update at its own index (the symbolic-`if` reduction the
+fold lemmas consume). -/
+theorem updF_self (f : Nat → Bool) (i : Nat) (v : Bool) : updF f i v i = v := by
+  simp only [updF, if_pos rfl]
 
-/-- **THE PAIR-ERR CASE SPLIT (PROVEN):** the (F)-pair circuit `g :::: rest`
-errs at `p` EXACTLY in the two clean cases — over-prediction (`satOfBits p
-= false` and the head gate OR the rest fires at `p`) or a miss
-(`satOfBits p = true` and BOTH halves refuse at `p`). The cover's value at
-`p` appears nowhere: the pair's err is decided by the pair's own values. -/
-theorem pairErrsAt_iff (g : MidRich) (rest : Ac0Rich) (p : List Bool) :
-    evalRich (pairCirc g rest) p ≠ satOfBits p ↔
-      (satOfBits p = false ∧ (midEvalR g p = true ∨ evalRich rest p = true)) ∨
-      (satOfBits p = true ∧ midEvalR g p = false ∧ evalRich rest p = false) := by
-  rw [evalRich_pairCirc]
-  cases hs : satOfBits p <;> cases hg : midEvalR g p <;> cases hr : evalRich rest p <;>
-    simp [hs, hg, hr]
+/-- A FALSE `any` makes every member's predicate false (the one-step form
+the account theorem consumes). -/
+theorem any_false_mem {α : Type} [BEq α] [LawfulBEq α] {p : α → Bool} {l : List α}
+    (h : l.any p = false) {x : α} (hx : x ∈ l) : p x = false := by
+  cases hp : p x with
+  | false => rfl
+  | true =>
+    have hany : l.any p = true := List.any_eq_true.mpr ⟨x, hx, hp⟩
+    rw [hany] at h
+    exact Bool.noConfusion h
 
-/-- The over-prediction err (the cover's clean case, cover form). -/
-theorem overPred_errs {c : Ac0Rich} {p : List Bool}
-    (hT : evalRich c p = true) (hoff : satOfBits p = false) :
-    evalRich c p ≠ satOfBits p := by
-  rw [hoff, hT]
-  exact fun h => Bool.noConfusion h
+/-! ### 1. THE REACHABILITY PREDICATE (the inductive form) -/
 
-/-- **THE OVER-PREDICTION LEMMA, THE HONEST FORM (PROVEN):** the cover's
-over-prediction at `p` (the cover's value `true` over a FALSE label) is
-carried as an INERT hypothesis — it contributes NOTHING to the pair's err:
-the pair errs at `p` exactly when the PAIR'S OWN value is `true` over the
-FALSE label. This is the precise sense in which the cover's errs at the
-computed errs point fails to supply the per-pair misclassification. -/
-theorem over_pred_pair_errs {_c : Ac0Rich} {g : MidRich} {rest : Ac0Rich}
-    {p : List Bool}
-    (_hcoverT : evalRich _c p = true) (hoff : satOfBits p = false)
-    (hpairT : evalRich (pairCirc g rest) p = true) :
-    evalRich (pairCirc g rest) p ≠ satOfBits p := by
-  rw [hoff, hpairT]
-  exact fun h => Bool.noConfusion h
+/-- **THE REACHABILITY PREDICATE (the inductive form over the bare gate
+list):** gate `j` is reachable iff it is a designated output, OR some strictly
+later gate `i` (`j < i`, in bounds) is a `ref j` — THE GATE-WIRE CONSUMPTION
+EDGE, the only edges the encoding has — and `i` is itself reachable. The
+banked `hwf` (the refs point STRICTLY EARLIER) makes every chain strictly
+increase its index toward the outs, so the predicate terminates naturally. -/
+inductive ReachL (gs : List DagGate) (outs : List Nat) : Nat → Prop
+  | mem_out (j : Nat) : j ∈ outs → ReachL gs outs j
+  | step (i j : Nat) : j < i → i < gs.length → atIdx gs i = DagGate.ref j →
+      ReachL gs outs i → ReachL gs outs j
 
-/-- The pair's value is `true` when the head gate fires. -/
-theorem pairOver_of_gate {g : MidRich} {rest : Ac0Rich} {p : List Bool}
-    (hg : midEvalR g p = true) : evalRich (pairCirc g rest) p = true := by
-  rw [evalRich_pairCirc, hg]
-  rfl
+/-- **THE ONE-STEP UNFOLDING** of the predicate (the form the computation
+consumes): reachable iff an out, or consumed by some strictly-later REACHABLE
+gate. -/
+def ReachStep (gs : List DagGate) (outs : List Nat) (j : Nat) : Prop :=
+  j ∈ outs ∨ ∃ i, j < i ∧ i < gs.length ∧ atIdx gs i = DagGate.ref j ∧
+    ReachL gs outs i
 
-/-- The pair's value is `true` when the rest fires. -/
-theorem pairOver_of_rest {g : MidRich} {rest : Ac0Rich} {p : List Bool}
-    (hr : evalRich rest p = true) : evalRich (pairCirc g rest) p = true := by
-  rw [evalRich_pairCirc, hr]
-  cases hx : midEvalR g p <;> rfl
-
-/-- The miss err (the pair refuses where the label is TRUE). -/
-theorem pairMiss_errs {g : MidRich} {rest : Ac0Rich} {p : List Bool}
-    (hT : satOfBits p = true) (hg : midEvalR g p = false)
-    (hr : evalRich rest p = false) :
-    evalRich (pairCirc g rest) p ≠ satOfBits p := by
-  rw [evalRich_pairCirc, hg, hr, hT]
-  exact fun h => Bool.noConfusion h
-
-/-- The pair CORRECT at a FALSE point when both halves refuse. -/
-theorem pairCorrect_at {g : MidRich} {rest : Ac0Rich} {p : List Bool}
-    (hoff : satOfBits p = false) (hg : midEvalR g p = false)
-    (hr : evalRich rest p = false) :
-    evalRich (pairCirc g rest) p = satOfBits p := by
-  rw [evalRich_pairCirc, hg, hr, hoff]
-  rfl
-
-/-- **THE CLEAN CASE, ASSEMBLED (PROVEN):** at a FALSE-labeled point, if
-EVERY (F)-pair over-predicts at `p` (the head gate or the rest fires), the
-per-point misclassification holds. This sufficient datum speaks about the
-PAIRS' values — never about the cover. -/
-theorem misclassAtPoint_overpred_case (cert : List (List Bool)) (s : Nat)
-    (p : List Bool) (hoff : satOfBits p = false)
-    (h : ∀ (g : MidRich) (rest : Ac0Rich), richSize rest = s →
-      defPairF3 cert s g rest → midEvalR g p = true ∨ evalRich rest p = true) :
-    MisclassAtPoint cert s p := by
-  intro g rest hs hpf
-  rcases h g rest hs hpf with hg | hr
-  · exact over_pred_pair_errs (pairOver_of_gate (rest := rest) hg) hoff
-      (pairOver_of_gate (rest := rest) hg)
-  · exact over_pred_pair_errs (pairOver_of_rest (g := g) hr) hoff
-      (pairOver_of_rest (g := g) hr)
-
-/-- **THE MISS CASE, ASSEMBLED (PROVEN):** at a TRUE-labeled point, if EVERY
-(F)-pair misses at `p` (both halves refuse), the per-point misclassification
-holds — again a datum about the pairs' own values. -/
-theorem misclassAtPoint_miss_case (cert : List (List Bool)) (s : Nat)
-    (p : List Bool) (hT : satOfBits p = true)
-    (h : ∀ (g : MidRich) (rest : Ac0Rich), richSize rest = s →
-      defPairF3 cert s g rest → midEvalR g p = false ∧ evalRich rest p = false) :
-    MisclassAtPoint cert s p := by
-  intro g rest hs hpf
-  obtain ⟨hg, hr⟩ := h g rest hs hpf
-  exact pairMiss_errs hT hg hr
-
-/-! ### 2. THE ∃-DATUM: the loop's freedom made precise (`ErrsChoice`) -/
-
-/-- **THE ERRS-SET ∃-DATUM (the loop's freedom, the honest (d)-form):** SOME
-errs point of the cover is fresh AND misclassifies every (F)-pair. This is
-the form the loop's remaining freedom takes: the freshness half holds at
-EVERY errs point (derived, given the cover's correctness on cert); the
-misclassification needs the RIGHT errs point — if one exists. -/
-def ErrsChoice (cert : List (List Bool)) (s n : Nat) (cover : Ac0Rich) : Prop :=
-  ∃ p ∈ errsFilter n cover, p ∉ cert ∧ MisclassAtPoint cert s p
-
-/-- Errs-filter membership from an errs index. -/
-theorem mem_errsFilter_of_errIdx {n : Nat} {cover : Ac0Rich} {k : Nat}
-    (hk : k ∈ errsIdx n cover) : bitsOf n k ∈ errsFilter n cover :=
-  List.mem_map.mpr ⟨k, hk, rfl⟩
-
-/-- **THE FIRST ERR IS IN THE ERRS FILTER (PROVEN):** at a nonempty errs
-index list, the computed first err is a member of the errs filter — the
-witness lives in the errs-set it was computed from. -/
-theorem firstErr_mem_errsFilter (n : Nat) (cover : Ac0Rich)
-    (hne : errsIdx n cover ≠ []) : firstErr n cover ∈ errsFilter n cover := by
-  unfold firstErr
-  exact mem_errsFilter_of_errIdx (firstErrIdx_mem n cover hne)
-
-/-- Errs-filter membership forces length `n` (the filter runs over
-`inputsList n`). -/
-theorem errsFilter_mem_len {n : Nat} {cover : Ac0Rich} {p : List Bool}
-    (hp : p ∈ errsFilter n cover) : p.length = n := by
-  rw [errsFilter_eq_filter] at hp
-  exact inputsList_uniform n p (List.mem_filter.mp hp).1
-
-/-- Errs-filter membership forces the errs (the point errs the cover). -/
-theorem errsFilter_mem_err {n : Nat} {cover : Ac0Rich} {p : List Bool}
-    (hp : p ∈ errsFilter n cover) : evalRich cover p ≠ satOfBits p := by
-  rw [errsFilter_eq_filter] at hp
-  obtain ⟨_, hb⟩ := List.mem_filter.mp hp
-  exact bool_bne hb
-
-/-- Errs-filter membership from the errs + the length (the converse half). -/
-theorem errsFilter_mem_of_err {n : Nat} {cover : Ac0Rich} {p : List Bool}
-    (hplen : p.length = n) (herr : evalRich cover p ≠ satOfBits p) :
-    p ∈ errsFilter n cover := by
-  rw [errsFilter_eq_filter]
-  refine List.mem_filter.mpr ⟨mem_inputsList n p hplen, ?_⟩
-  show (!(evalRich cover p == satOfBits p)) = true
-  exact bool_bne_true herr
-
-/-- **THE BRIDGE THAT RUNS (PROVEN):** `MisclassAt` at the computed errs
-point + the constructive data (cover correct on cert; errs-set nonempty)
-imply the ∃-datum — the errs point ITSELF witnesses `ErrsChoice`. So
-`ErrsChoice` is the WEAKER datum: the loop's freedom to move off
-`firstErr` is real slack, and this theorem is its precise form. -/
-theorem errsChoice_of_misclassAt (cert : List (List Bool)) (s n : Nat)
-    (cover : Ac0Rich)
-    (hcorrect : ∀ a ∈ cert, evalRich cover a = satOfBits a)
-    (hnonempty : ∃ a : List Bool, a.length = n ∧ evalRich cover a ≠ satOfBits a)
-    (hF : B5J.MisclassAt cert s n cover) : ErrsChoice cert s n cover := by
-  obtain ⟨a, halen, herr⟩ := hnonempty
-  have hba : bitsOf n (valOf a) = a := by rw [← halen]; exact bitsOf_valOf a
-  have herr' : evalRich cover (bitsOf n (valOf a)) ≠ satOfBits (bitsOf n (valOf a)) := by
-    rw [hba]
-    exact herr
-  have hne : errsIdx n cover ≠ [] :=
-    errsIdx_nonempty_of_err n cover (valOf a)
-      (by rw [← halen]; exact valOf_lt a) herr'
-  refine ⟨firstErr n cover, firstErr_mem_errsFilter n cover hne, ?_, hF⟩
-  exact errs_not_in_cert hcorrect (firstErr_errs n cover ⟨a, halen, herr⟩)
-
-/-- **THE SELECTION RULE (PROVEN):** the ∃-datum closes the S2 selection
-obligation's instance — the loop may pick ANY errs point satisfying it;
-freshness is DERIVED at every errs point from the cover's correctness on
-cert (never assumed), length comes from the enumeration. THE HONEST NOTE:
-the errs-set membership is the loop's routing constraint and is carried in
-`ErrsChoice`; the STEP itself (`certInvAC0_extend`) consumes only freshness
-+ length + the per-point misclassification — the errs clause is inert for
-the step's wiring but load-bearing for the loop's bookkeeping. -/
-theorem step_of_errsChoice (cert : List (List Bool)) (s w n : Nat) (cover : Ac0Rich)
-    (_hcert : B5F.CertInvAC0 s w n cert) (hchoice : ErrsChoice cert s n cover) :
-    ∃ p : List Bool, p ∉ cert ∧ p.length = n ∧ MisclassAtPoint cert s p := by
-  obtain ⟨p, hpIn, hfresh, hpt⟩ := hchoice
-  exact ⟨p, hfresh, errsFilter_mem_len hpIn, hpt⟩
-
-/-- The selection rule in `TrackInvAC0`'s own terms: one step of the loop,
-closed from the ∃-datum — the route's remaining freedom, exactly. -/
-theorem trackInvAC0_step_errsChoice (cert : List (List Bool)) (s w n : Nat)
-    (cover : Ac0Rich)
-    (hcert : B5F.CertInvAC0 s w n cert) (hchoice : ErrsChoice cert s n cover) :
-    TrackInvAC0 (s + 1) := by
-  obtain ⟨p, hfresh, hplen, hpt⟩ := step_of_errsChoice cert s w n cover hcert hchoice
-  exact ⟨w, n, cert ++ [p], certInvAC0_extend cert s w n p hcert hfresh hplen hpt⟩
-
-/-! ### 3. THE ERRS-SET INTERSECTION QUESTION (the decidable check, stated) -/
-
-/-- **THE ERRS-SET INTERSECTION QUESTION (stated; decidable at the toy
-scale):** does the cover's errs-set contain a point where EVERY (F)-pair
-errs? Formally: some length-`n` point errs the cover AND misclassifies every
-(F)-pair. (The freshness half is automatic at errs points given the cover's
-correctness on cert — `pairErrsIntersection_fresh` below.) This is the
-instrument's check: at the s2 rows' rungs, enumerate the (F)-pairs at the
-toy window and intersect their err-points with the cover's errs-set. -/
-def pairErrsIntersection (cert : List (List Bool)) (s n : Nat) (cover : Ac0Rich) :
-    Prop :=
-  ∃ p : List Bool, p.length = n ∧ evalRich cover p ≠ satOfBits p ∧
-    MisclassAtPoint cert s p
-
-/-- At errs points the freshness half is automatic (derived from the cover's
-correctness on cert). -/
-theorem pairErrsIntersection_fresh {cert : List (List Bool)} {cover : Ac0Rich}
-    {p : List Bool}
-    (hcorrect : ∀ a ∈ cert, evalRich cover a = satOfBits a)
-    (herr : evalRich cover p ≠ satOfBits p) : p ∉ cert :=
-  errs_not_in_cert hcorrect herr
-
-/-- **THE TWO FORMS AGREE (PROVEN, given the cover's correctness on cert):**
-the ∃-datum `ErrsChoice` IS the errs-set intersection question — an errs
-point is in the filter exactly when it has length `n` and errs the cover,
-and its freshness is derived. -/
-theorem errsChoice_iff_pairErrsIntersection (cert : List (List Bool)) (s n : Nat)
-    (cover : Ac0Rich)
-    (hcorrect : ∀ a ∈ cert, evalRich cover a = satOfBits a) :
-    ErrsChoice cert s n cover ↔ pairErrsIntersection cert s n cover := by
+/-- The predicate IS its one-step unfolding (both directions are the
+constructors / plain inversion). -/
+theorem reachL_iff (gs : List DagGate) (outs : List Nat) (j : Nat) :
+    ReachL gs outs j ↔ ReachStep gs outs j := by
   constructor
-  · rintro ⟨p, hpIn, hfresh, hpt⟩
-    exact ⟨p, errsFilter_mem_len hpIn, errsFilter_mem_err hpIn, hpt⟩
-  · rintro ⟨p, hplen, herr, hpt⟩
-    exact ⟨p, errsFilter_mem_of_err hplen herr,
-      pairErrsIntersection_fresh hcorrect herr, hpt⟩
+  · intro h
+    cases h with
+    | mem_out j' hj => exact Or.inl hj
+    | step i j' hji hi href hrec =>
+      exact Or.inr ⟨i, hji, hi, href, hrec⟩
+  · intro h
+    rcases h with hj | ⟨i, hji, hi, href, hri⟩
+    · exact ReachL.mem_out j hj
+    · exact ReachL.step i j hji hi href hri
 
-/-! ### 4. THE PROBE: the toy instance that answers the question NO
+/-- A reachable gate is in bounds (the outs' bounds or the chain's). -/
+theorem reachL_lt (gs : List DagGate) (outs : List Nat) (j : Nat)
+    (h : ReachL gs outs j) (houtb : ∀ j ∈ outs, j < gs.length) :
+    j < gs.length := by
+  rcases (reachL_iff gs outs j).mp h with hout | ⟨i, _, hi, _, _⟩
+  · exact houtb j hout
+  · exact hi
 
-The probe (n = 8, s = 0): the certificate `probeCert = [probeA]` (the single
-ON point `a = 01000000`, A5's head, `a5_head_on`); the cover `probeCover` =
-the CONSTANT-TRUE gate (correct on cert, errs on every FALSE-labeled
-point); the (F)-pair `(diffGate1 1, probeRest0)` — the singleton-wire gate
-firing iff bit 1 is TRUE (it fires on `a`, so the pair defeats cert), with
-the empty rest. THE VERDICTS (all kernel-checked):
-- `probeCover_errs`: the cover errs at the computed first err (over-
-  prediction: TRUE over a FALSE label);
-- `probe_misclass_false`: `MisclassAt` FAILS at the computed errs point —
-  the probe pair is CORRECT there (both halves refuse over the FALSE
-  label) — sources (a)+(b) die as suppliers;
-- `probe_hamming1`: the computed first err is Hamming-1 from `probeA` (the
-  differing-bit list is exactly `[1]`) — so (a)'s naive hope is falsified
-  ON its own hypothesis;
-- `probe_errsChoice_false`: NO errs point misclassifies every (F)-pair —
-  the (d)-form is answered NO at the probe;
-- `probe_misclassAtPoint_nowhere` / `probe_selAC0_instance_false`: NO fresh
-  length-8 point at all misclassifies every (F)-pair, so the S2 selection
-  obligation's instance is FALSE at a certificate genuinely carrying
-  `CertInvAC0 0 1 8 probeCert` (`probeCert_inv`) — the probe's step is
-  blocked outright, a banked negative at the toy scale. -/
+/-- **THE PACKAGED PREDICATE over the banked `Ac0Dag`:** `ReachDag c j` — the
+gate `j` is in some consumer's chain to a designated output of `c`. -/
+def ReachDag (c : Ac0Dag) (j : Nat) : Prop := ReachL c.gates c.outs j
 
-/-- The probe's ON point: `a = 01000000` (A5's head; `a5_head_on`). -/
-def probeA : List Bool := false :: true :: List.replicate 6 false
+/-- The out-membership introduction. -/
+theorem reachDag_mem_out (c : Ac0Dag) (j : Nat) (h : j ∈ c.outs) : ReachDag c j :=
+  ReachL.mem_out j h
 
-/-- The probe certificate: the single ON point. -/
-def probeCert : List (List Bool) := [probeA]
+/-- The consumption-edge introduction (the step constructor at the packaged
+form): a reachable consumer pulls its target in. -/
+theorem reachDag_step (c : Ac0Dag) (i j : Nat) (hji : j < i)
+    (hi : i < c.gates.length) (href : atIdx c.gates i = DagGate.ref j)
+    (h : ReachDag c i) : ReachDag c j :=
+  ReachL.step i j hji hi href h
 
-/-- The probe cover: the CONSTANT-TRUE gate — correct on the ON cert, errs
-on every FALSE-labeled point (the over-prediction err shape). -/
-def probeGateT : MidRich := MidRich.mk [] [true] (by norm_num) (by simp)
+/-- The one-step inversion at the packaged form. -/
+theorem reachDag_inv (c : Ac0Dag) (j : Nat) (h : ReachDag c j) :
+    j ∈ c.outs ∨ ∃ i, j < i ∧ i < c.gates.length ∧
+      atIdx c.gates i = DagGate.ref j ∧ ReachDag c i :=
+  reachL_iff c.gates c.outs j |>.mp h
 
-def probeCover : Ac0Rich := Ac0Rich.mk [probeGateT]
+/-! ### 2. THE COMPUTATION: the reachable set as a fold from the top,
+and the decidability -/
 
-/-- The probe's empty rest (the s = 0 rest). -/
-def probeRest0 : Ac0Rich := Ac0Rich.mk []
+/-- The gate-wire edge test: gate index `i` consumes gate `j` iff
+`atIdx gs i = ref j`. -/
+def refEdge (gs : List DagGate) (i j : Nat) : Bool :=
+  match atIdx gs i with
+  | DagGate.ref j' => decide (j' = j)
+  | DagGate.leaf _ => false
 
-/-- The probe's singleton-wire gate over wire `i` firing iff bit `i` is
-FALSE (the tt `[true, false]`). -/
-def diffGate0 (i : Nat) : MidRich := MidRich.mk [i] [true, false] (by norm_num) (by simp)
+theorem refEdge_iff (gs : List DagGate) (i j : Nat) :
+    refEdge gs i j = true ↔ atIdx gs i = DagGate.ref j := by
+  show (match atIdx gs i with
+        | DagGate.ref j' => decide (j' = j)
+        | DagGate.leaf _ => false) = true ↔ atIdx gs i = DagGate.ref j
+  cases h : atIdx gs i with
+  | leaf g => simp [h]
+  | ref j' =>
+    constructor
+    · intro hc
+      have hj : j' = j := by simpa using hc
+      rw [hj]
+    · intro hc
+      have hj : j' = j := by
+        injection hc with hc'
+        exact hc'
+      exact decide_eq_true hj
 
-/-- The probe's singleton-wire gate over wire `i` firing iff bit `i` is
-TRUE (the tt `[false, true]`). -/
-def diffGate1 (i : Nat) : MidRich := MidRich.mk [i] [false, true] (by norm_num) (by simp)
+/-- One fold step: index `i` joins the reachable set iff it is an out, or some
+already-reachable (strictly later, by the fold's order) gate consumes it. -/
+def reachStep (gs : List DagGate) (outs : List Nat) (i : Nat) (acc : List Nat) :
+    List Nat :=
+  cond (decide (i ∈ outs) || acc.any (fun k => refEdge gs k i)) (i :: acc) acc
 
-theorem probeA_len : probeA.length = 8 := rfl
+/-- **THE FOLD FROM THE TOP:** `reachDown gs outs i acc` processes the indices
+`i - 1, i - 2, …, 0` in that order, threading the reachable set of the
+processed suffix — the topological-order walk that makes the chain search
+terminate (each processed index is strictly smaller than everything already
+in `acc`). -/
+def reachDown (gs : List DagGate) (outs : List Nat) :
+    Nat → List Nat → List Nat
+  | 0, acc => acc
+  | i + 1, acc => reachDown gs outs i (reachStep gs outs i acc)
 
-theorem probeA_bit1 : probeA.getD 1 false = true := rfl
+/-- **THE CORRECTNESS OF THE COMPUTATION (the terminating chain search,
+kernel-checked):** for a well-formed gate list, the fold from the top computes
+exactly the reachable set — membership in the computed set ↔ the inductive
+predicate. The termination is the strictly-earlier topological order: the
+fold walks the finite index range downward, and each reachability chain
+strictly increases its index toward the outs. -/
+theorem reachDown_iff (gs : List DagGate) (outs : List Nat)
+    (hwf : DagWf gs) (houtb : ∀ j ∈ outs, j < gs.length) :
+    ∀ (i : Nat) (acc : List Nat), i ≤ gs.length →
+      (∀ k ∈ acc, i ≤ k ∧ k < gs.length) →
+      (∀ k, i ≤ k → k < gs.length → (k ∈ acc ↔ ReachStep gs outs k)) →
+      ∀ k, k ∈ reachDown gs outs i acc ↔ ReachStep gs outs k := by
+  intro i
+  induction i with
+  | zero =>
+    intro acc _ hmem hbicond
+    intro k
+    by_cases hk : k < gs.length
+    · exact hbicond k (Nat.zero_le k) hk
+    · constructor
+      · intro hkin
+        obtain ⟨_, hlt⟩ := hmem k hkin
+        exact absurd hlt hk
+      · intro hr
+        rcases hr with hout | ⟨i', hji, hilt, _, _⟩
+        · exact absurd (houtb k hout) hk
+        · exact absurd hilt (by omega)
+  | succ i' =>
+    intro acc hilen hmem hbicond
+    have hilt : i' < gs.length := by omega
+    have hrw : reachDown gs outs (i' + 1) acc
+        = reachDown gs outs i' (reachStep gs outs i' acc) := rfl
+    rw [hrw]
+    by_cases hc : decide (i' ∈ outs) || acc.any (fun k => refEdge gs k i') = true
+    · -- the fold step PREPENDS i'
+      have hrstep : reachStep gs outs i' acc = i' :: acc := by
+        simp only [reachStep, hc, cond_true_eq]
+      rw [hrstep]
+      refine IH (i' :: acc) (by omega) ?_ ?_
+      · -- the membership invariant for the prepended set
+        intro k hk
+        rcases List.mem_cons.mp hk with rfl | hak
+        · exact ⟨by omega, hilt⟩
+        · obtain ⟨hle, hlt⟩ := hmem k hak
+          exact ⟨by omega, hlt⟩
+      · -- the biconditional for the prepended set
+        intro k hkle hklt
+        by_cases hki : k = i'
+        · subst hki
+          constructor
+          · -- membership is unconditional (i' was prepended); the content is
+            -- the derivation of ReachStep i' from the fold condition
+            intro _
+            cases hd : decide (i' ∈ outs) with
+            | true => exact Or.inl (of_decide_eq_true hd)
+            | false =>
+              rw [hd] at hc
+              have hany : acc.any (fun k => refEdge gs k i') = true := hc
+              obtain ⟨m, hm, hrefm⟩ := List.any_eq_true.mp hany
+              have hmb : i' + 1 ≤ m ∧ m < gs.length := hmem m hm
+              have hrefm' : atIdx gs m = DagGate.ref i' :=
+                (refEdge_iff gs m i').mp hrefm
+              have hRm : ReachL gs outs m :=
+                (reachL_iff gs outs m).mp (hbicond m hmb.1 hmb.2)
+              exact (reachL_iff gs outs i').mpr
+                (Or.inr ⟨m, by omega, hmb.2, hrefm', hRm⟩)
+          · -- the backward direction is trivial: i' was prepended
+            intro _
+            exact List.mem_cons.mpr (Or.inl rfl)
+        · -- k ≠ i': prepending preserves membership both ways
+          rw [List.mem_cons]
+          constructor
+          · intro hmem'
+            rcases hmem' with heq | hak
+            · exact absurd heq hki
+            · exact (hbicond k (by omega) hklt).mp hak
+          · intro hr
+            exact Or.inr ((hbicond k (by omega) hklt).mpr hr)
+    · -- the fold step KEEPS acc
+      have hcf : decide (i' ∈ outs) || acc.any (fun k => refEdge gs k i') = false := by
+        cases hd : decide (i' ∈ outs) || acc.any (fun k => refEdge gs k i') with
+        | true => exact absurd hd hc
+        | false => rfl
+      have hrstep : reachStep gs outs i' acc = acc := by
+        simp only [reachStep, hcf, cond_false_eq]
+      rw [hrstep]
+      refine IH acc (by omega) (fun k hk => ⟨by omega, (hmem k hk).2⟩) ?_
+      intro k hkle hklt
+      by_cases hki : k = i'
+      · subst hki
+        constructor
+        · -- i' is NOT in the kept set
+          intro hkin
+          obtain ⟨hle, _⟩ := hmem k hkin
+          omega
+        · -- and ReachStep i' is FALSE (else the fold step would have fired)
+          intro hr
+          exfalso
+          rcases hr with hout | ⟨m, hm1, hm2, hm3, hm4⟩
+          · have hd : decide (i' ∈ outs) = true := decide_eq_true hout
+            exact absurd hc (by rw [hd]; simp)
+          · have hmin : i' + 1 ≤ m := by omega
+            have hmAcc : m ∈ acc :=
+              (hbicond m hmin hm2).mp ((reachL_iff gs outs m).mp hm4)
+            have hanyT : acc.any (fun k => refEdge gs k i') = true :=
+              List.any_eq_true.mpr ⟨m, hmAcc, (refEdge_iff gs m i').mpr hm3⟩
+            exact absurd hc (by rw [hanyT]; simp)
+      · exact hbicond k (by omega) hklt
 
-theorem probeA_on : satOfBits probeA = true := a5_head_on
+/-- The packaged correctness of the fold from the top. -/
+theorem reachSet_correct (gs : List DagGate) (outs : List Nat)
+    (hwf : DagWf gs) (houtb : ∀ j ∈ outs, j < gs.length) (j : Nat) :
+    j ∈ reachDown gs outs gs.length [] ↔ ReachL gs outs j := by
+  have h1 := reachDown_iff gs outs hwf houtb gs.length []
+    (by intro k hk; exact absurd hk (List.not_mem_nil k))
+    (by intro k h1 h2; exact absurd h2 (by omega)) j
+  refine h1.trans ?_
+  exact (reachL_iff gs outs j).symm
 
-theorem probeA_mem : probeA ∈ probeCert := List.mem_singleton.mpr rfl
+/-- The computed reachable set of the banked DAG circuit. -/
+def reachSetDag (c : Ac0Dag) : List Nat :=
+  reachDown c.gates c.outs c.gates.length []
 
-theorem probeCert_uniform : ∀ x ∈ probeCert, x.length = 8 := by
-  intro x hx
-  simp only [probeCert, List.mem_singleton] at hx
-  subst hx
-  exact probeA_len
+/-- The computation's packaged correctness: membership ↔ `ReachDag`. -/
+theorem reachSetDag_mem (c : Ac0Dag) (j : Nat) :
+    j ∈ reachSetDag c ↔ ReachDag c j :=
+  reachSet_correct c.gates c.outs c.hwf c.houtb j
 
-/-- The single-wire pattern index: one wire, the row is the bit itself. -/
-theorem patIdx_single (i : Nat) (x : List Bool) :
-    patIdx [i] x = if x.getD i false then 1 else 0 := by
-  show (if x.getD i false then 1 else 0) * 2 ^ ([] : List Nat).length
-      + patIdx [] x = if x.getD i false then 1 else 0
-  cases hb : x.getD i false <;> simp [patIdx] <;> rfl
+/-- **THE DECIDABILITY (banked):** `ReachDag c j` is decidable on the banked
+gate list alone — the fold computes the reachable set, no eval, no input
+quantification, no certificate. -/
+instance reachDagDecidable (c : Ac0Dag) (j : Nat) : Decidable (ReachDag c j) := by
+  have hiff : ReachDag c j ↔ j ∈ reachSetDag c := (reachSetDag_mem c j).symm
+  exact match hdec : decide (j ∈ reachSetDag c) with
+    | true => isTrue (hiff.mpr (of_decide_eq_true hdec))
+    | false => isFalse (fun h => of_decide_eq_false hdec (hiff.mp h))
 
-/-- The FALSE-keyed singleton gate fires iff the bit is FALSE. -/
-theorem midEvalR_diffGate0 (i : Nat) (x : List Bool) :
-    midEvalR (diffGate0 i) x = !(x.getD i false) := by
-  unfold diffGate0 midEvalR
-  rw [patIdx_single i x]
-  cases hb : x.getD i false <;> simp [hb]
+/-- The decidability datum, in theorem form. -/
+theorem reachDag_decidable (c : Ac0Dag) (j : Nat) : Decidable (ReachDag c j) :=
+  inferInstance
 
-/-- The TRUE-keyed singleton gate fires iff the bit is TRUE. -/
-theorem midEvalR_diffGate1 (i : Nat) (x : List Bool) :
-    midEvalR (diffGate1 i) x = (x.getD i false) := by
-  unfold diffGate1 midEvalR
-  rw [patIdx_single i x]
-  cases hb : x.getD i false <;> simp [hb]
+/-! ### 3. THE BANKED INSTANTIATIONS -/
 
-/-- The constant-TRUE gate fires everywhere. -/
-theorem midEvalR_probeGateT (x : List Bool) : midEvalR probeGateT x = true := rfl
+/-! #### 3a. THE SHARED EXHIBIT (the banked B5H `sharedEx`) -/
 
-/-- The probe cover's evaluation: constant TRUE. -/
-theorem evalRich_probeCover (x : List Bool) : evalRich probeCover x = true := rfl
+theorem sharedEx_outs : sharedEx.outs = [1, 2] := rfl
 
-theorem evalRich_probeRest0 (x : List Bool) : evalRich probeRest0 x = false := rfl
+theorem sharedEx_len : sharedEx.gates.length = 3 := rfl
 
-theorem sat_zero8 : satOfBits (List.replicate 8 false) = false := by decide
+/-- The exhibit's gate 1 is reachable (an out). -/
+theorem sharedEx_reach1 : ReachDag sharedEx 1 :=
+  reachDag_mem_out sharedEx 1 (by rw [sharedEx_outs]; simp)
 
-theorem bitsOf8_0 : bitsOf 8 0 = List.replicate 8 false := by decide
+/-- The exhibit's gate 2 is reachable (an out). -/
+theorem sharedEx_reach2 : ReachDag sharedEx 2 :=
+  reachDag_mem_out sharedEx 2 (by rw [sharedEx_outs]; simp)
 
-theorem rep8_bit1 : (List.replicate 8 false).getD 1 false = false := rfl
+/-- **THE SHARED EXHIBIT'S GATE 0 IS REACHABLE** — via the FIRST consumer (the
+pricing's §4 Piece-1 instantiation: outs `[1, 2]`, the `ref 0` at gate 1). -/
+theorem sharedEx_reach0 : ReachDag sharedEx 0 :=
+  reachDag_step sharedEx 1 0 (by omega) (by rw [sharedEx_len]; omega) rfl
+    sharedEx_reach1
 
-/-- The probe cover's errs-set is nonempty, and the FIRST err sits at
-enumeration index 0 (the all-false point errs: TRUE over FALSE). -/
-theorem probeFirstErrIdx : firstErrIdx 8 probeCover = 0 := by
-  have h0 : 0 ∈ errsIdx 8 probeCover := by
-    refine mem_errsIdx_of_err 8 probeCover 0 (by decide) ?_
-    rw [bitsOf8_0, evalRich_probeCover, sat_zero8]
-    exact fun h => Bool.noConfusion h
-  have hle : ((List.range (2 ^ 8)).filter (errB 8 probeCover)).headD 0 ≤ 0 :=
-    filter_headD_le_range (2 ^ 8) (errB 8 probeCover) 0 h0
-  show ((List.range (2 ^ 8)).filter (errB 8 probeCover)).headD 0 = 0
-  omega
+/-- The same, via the SECOND consumer — gate 0 reaches the top through BOTH
+chains (the fan-out the sharing's census reads). -/
+theorem sharedEx_reach0_via2 : ReachDag sharedEx 0 :=
+  reachDag_step sharedEx 2 0 (by omega) (by rw [sharedEx_len]; omega) rfl
+    sharedEx_reach2
 
-/-- The probe's computed first err IS the all-false point. -/
-theorem probeFirstErr : firstErr 8 probeCover = List.replicate 8 false := by
-  unfold firstErr
-  rw [probeFirstErrIdx]
-  exact bitsOf8_0
-
-/-- **THE PROBE COVER ERRS AT THE COMPUTED FIRST ERR (PROVEN)** — by
-over-prediction: the constant-TRUE prediction over the FALSE label. -/
-theorem probeCover_errs :
-    evalRich probeCover (firstErr 8 probeCover) ≠
-      satOfBits (firstErr 8 probeCover) := by
-  rw [probeFirstErr, evalRich_probeCover, sat_zero8]
-  exact fun h => Bool.noConfusion h
-
-/-- The probe cover is correct on the probe certificate. -/
-theorem probeCover_correct : ∀ x ∈ probeCert, evalRich probeCover x = satOfBits x := by
-  intro x hx
-  simp only [probeCert, List.mem_singleton] at hx
-  subst hx
-  rw [evalRich_probeCover, probeA_on]
-
-/-- **THE PROBE PAIR IS AN HONEST (F)-PAIR (PROVEN):** the singleton-wire
-gate over wire 1 keyed to TRUE fires on the ON point `a`, so the pair
-`(diffGate1 1, probeRest0)` DEFEATS the probe certificate. -/
-theorem probeCover_pair_defeats : defPairF3 probeCert 0 (diffGate1 1) probeRest0 := by
-  refine ⟨rfl, ?_⟩
-  intro x hx
-  simp only [probeCert, List.mem_singleton] at hx
-  subst hx
-  rw [evalRich_pairCirc, midEvalR_diffGate1 1 probeA, probeA_bit1,
-    evalRich_probeRest0, probeA_on]
-  rfl
-
-/-- **SOURCE (b) VERDICT AT THE PROBE (PROVEN):** the cover errs at the
-computed first err, the cover is correct on cert, the errs point is fresh —
-and `MisclassAt` STILL FAILS: the probe (F)-pair is CORRECT at the first
-err (both halves refuse over the FALSE label — `pairCorrect_at`'s case).
-The cover's errs does not supply the per-pair misclassification. -/
-theorem probe_misclass_false : ¬ B5J.MisclassAt probeCert 0 8 probeCover := by
-  intro hM
-  have hpair := hM (diffGate1 1) probeRest0 rfl probeCover_pair_defeats
-  rw [probeFirstErr, evalRich_pairCirc,
-    midEvalR_diffGate1 1 (List.replicate 8 false), rep8_bit1,
-    evalRich_probeRest0, sat_zero8] at hpair
-  exact hpair rfl
-
-/-- The differing-bit reader (FILTERS, computable): the positions where two
-points disagree, below `n`. -/
-def diffBits (p a : List Bool) (n : Nat) : List Nat :=
-  (List.range n).filter (fun i => p.getD i false != a.getD i false)
-
-/-- **SOURCE (a) VERDICT AT THE PROBE (PROVEN):** the computed first err is
-Hamming-1 from the cert's ON point — the differing bits are EXACTLY
-position 1 — and `MisclassAt` still fails. The trajectory's Hamming-1
-signature does not supply the misclassification: the naive hope is
-falsified ON its own hypothesis, not argued away. -/
-theorem probe_hamming1 :
-    diffBits (firstErr 8 probeCover) probeA 8 = [1] := by
-  rw [probeFirstErr]
+/-- The computed reachable set of the shared exhibit: ALL THREE gates. -/
+theorem sharedEx_reachSet : reachSetDag sharedEx = [0, 1, 2] := by
   decide
 
-theorem probe_hamming1_not_supply :
-    diffBits (firstErr 8 probeCover) probeA 8 = [1] ∧
-    ¬ B5J.MisclassAt probeCert 0 8 probeCover :=
-  ⟨probe_hamming1, probe_misclass_false⟩
+/-! #### 3b. THE UPWARD DIRECTION IS FALSE (the banked negative) -/
 
-/-- The honest helper for the length-8 probes: a length-8 point distinct
-from the ON point differs from it at some bit below 8. -/
-theorem fresh8_diff (p : List Bool) (hplen : p.length = 8) (hpa : p ≠ probeA) :
-    ∃ i : Nat, i < 8 ∧ p.getD i false ≠ probeA.getD i false :=
-  fresh_not_full_agree p probeA 8 hplen probeA_len hpa
-
-/-- **SOURCE (d) VERDICT AT THE PROBE (PROVEN):** NO errs point of the
-probe cover misclassifies every (F)-pair — the errs-set ∩
-pair-misclassification-points is EMPTY at the probe instance. Proof: an
-errs point has a FALSE label (the cover is constant TRUE) and, being of
-length 8 and not the ON point, differs from it at some bit `i`; the
-singleton-wire gate over wire `i` keyed to the ON point's bit there is an
-(F)-pair that REFUSES at the errs point — so that pair is CORRECT there. -/
-theorem probe_errsChoice_false : ¬ ErrsChoice probeCert 0 8 probeCover := by
-  rintro ⟨p, hpIn, hfresh, hpt⟩
-  have hplen : p.length = 8 := errsFilter_mem_len hpIn
-  have hperr : evalRich probeCover p ≠ satOfBits p := errsFilter_mem_err hpIn
-  rw [evalRich_probeCover] at hperr
-  have hoff : satOfBits p = false := by
-    cases hs : satOfBits p with
-    | false => rfl
-    | true => rw [hs] at hperr; exact absurd rfl hperr
-  have hpa : p ≠ probeA := by
-    intro he
-    rw [he, probeA_on] at hoff
-    exact Bool.noConfusion hoff
-  obtain ⟨i, hi, hne⟩ := fresh8_diff p hplen hpa
-  cases hb_a : probeA.getD i false with
-  | false =>
-    have hne' : p.getD i false ≠ false := by rw [hb_a] at hne; exact hne
-    have hb_p : p.getD i false = true := by
-      cases hb2 : p.getD i false with
-      | false => exact absurd hb2 hne'
-      | true => rfl
-    have hpair : defPairF3 probeCert 0 (diffGate0 i) probeRest0 := by
-      refine ⟨rfl, ?_⟩
-      intro x hx
-      simp only [probeCert, List.mem_singleton] at hx
-      subst hx
-      rw [evalRich_pairCirc, midEvalR_diffGate0 i probeA, hb_a,
-        evalRich_probeRest0, probeA_on]
-      rfl
-    have hvals : evalRich (pairCirc (diffGate0 i) probeRest0) p = satOfBits p := by
-      rw [evalRich_pairCirc, midEvalR_diffGate0 i p, hb_p,
-        evalRich_probeRest0, hoff]
-      rfl
-    exact hpt (diffGate0 i) probeRest0 rfl hpair hvals
-  | true =>
-    have hne' : p.getD i false ≠ true := by rw [hb_a] at hne; exact hne
-    have hb_p : p.getD i false = false := by
-      cases hb2 : p.getD i false with
-      | false => rfl
-      | true => exact absurd hb2 hne'
-    have hpair : defPairF3 probeCert 0 (diffGate1 i) probeRest0 := by
-      refine ⟨rfl, ?_⟩
-      intro x hx
-      simp only [probeCert, List.mem_singleton] at hx
-      subst hx
-      rw [evalRich_pairCirc, midEvalR_diffGate1 i probeA, hb_a,
-        evalRich_probeRest0, probeA_on]
-      rfl
-    have hvals : evalRich (pairCirc (diffGate1 i) probeRest0) p = satOfBits p := by
-      rw [evalRich_pairCirc, midEvalR_diffGate1 i p, hb_p,
-        evalRich_probeRest0, hoff]
-      rfl
-    exact hpt (diffGate1 i) probeRest0 rfl hpair hvals
-
-/-- **THE STRONGER PROBE VERDICT (PROVEN):** NO fresh LENGTH-8 point at all
-misclassifies every (F)-pair at the probe instance — for a FALSE-labeled
-fresh point the differing-bit (F)-pair is correct there; for a TRUE-labeled
-fresh point the CONSTANT-TRUE (F)-pair is correct there (it fires at the
-ON cert point, so it is an honest (F)-pair, and it fires at `p` too).
-THE LENGTH-8 SCOPE, HONEST: the selection obligation's points carry
-`p.length = n`, and the errs filter only carries length-`n` points; a
-SHORTER fresh point that getD-agrees with the ON cert point on all 8 bits
-(e.g. `[false, true]`) can satisfy `MisclassAtPoint` — it is outside the
-errs filter and outside the selection obligation's shape, so the probe's
-step is genuinely blocked IN THE OBLIGATION'S OWN SHAPE, and this is named,
-not papered over. -/
-theorem probe_misclassAtPoint_nowhere :
-    ∀ p : List Bool, p.length = 8 → p ∉ probeCert →
-      ¬ MisclassAtPoint probeCert 0 p := by
-  intro p hplen hfresh hpt
-  have hpa : p ≠ probeA := by
-    intro he
-    rw [he] at hfresh
-    exact hfresh probeA_mem
-  obtain ⟨i, hi, hne⟩ := fresh8_diff p hplen hpa
-  cases hb_a : probeA.getD i false with
-  | false =>
-    have hne' : p.getD i false ≠ false := by rw [hb_a] at hne; exact hne
-    have hb_p : p.getD i false = true := by
-      cases hb2 : p.getD i false with
-      | false => exact absurd hb2 hne'
-      | true => rfl
-    have hpair : defPairF3 probeCert 0 (diffGate0 i) probeRest0 := by
-      refine ⟨rfl, ?_⟩
-      intro x hx
-      simp only [probeCert, List.mem_singleton] at hx
-      subst hx
-      rw [evalRich_pairCirc, midEvalR_diffGate0 i probeA, hb_a,
-        evalRich_probeRest0, probeA_on]
-      rfl
-    cases hs : satOfBits p with
-    | false =>
-      exact hpt (diffGate0 i) probeRest0 rfl hpair
-        (by rw [evalRich_pairCirc, midEvalR_diffGate0 i p, hb_p,
-          evalRich_probeRest0, hs]; rfl)
-    | true =>
-      have hpairT : defPairF3 probeCert 0 probeGateT probeRest0 := by
-        refine ⟨rfl, ?_⟩
-        intro x hx
-        simp only [probeCert, List.mem_singleton] at hx
-        subst hx
-        rw [evalRich_pairCirc, midEvalR_probeGateT, evalRich_probeRest0, probeA_on]
-        rfl
-      exact hpt probeGateT probeRest0 rfl hpairT
-        (by rw [evalRich_pairCirc, midEvalR_probeGateT, evalRich_probeRest0, hs]; rfl)
-  | true =>
-    have hne' : p.getD i false ≠ true := by rw [hb_a] at hne; exact hne
-    have hb_p : p.getD i false = false := by
-      cases hb2 : p.getD i false with
-      | false => rfl
-      | true => exact absurd hb2 hne'
-    have hpair : defPairF3 probeCert 0 (diffGate1 i) probeRest0 := by
-      refine ⟨rfl, ?_⟩
-      intro x hx
-      simp only [probeCert, List.mem_singleton] at hx
-      subst hx
-      rw [evalRich_pairCirc, midEvalR_diffGate1 i probeA, hb_a,
-        evalRich_probeRest0, probeA_on]
-      rfl
-    cases hs : satOfBits p with
-    | false =>
-      exact hpt (diffGate1 i) probeRest0 rfl hpair
-        (by rw [evalRich_pairCirc, midEvalR_diffGate1 i p, hb_p,
-          evalRich_probeRest0, hs]; rfl)
-    | true =>
-      have hpairT : defPairF3 probeCert 0 probeGateT probeRest0 := by
-        refine ⟨rfl, ?_⟩
-        intro x hx
-        simp only [probeCert, List.mem_singleton] at hx
-        subst hx
-        rw [evalRich_pairCirc, midEvalR_probeGateT, evalRich_probeRest0, probeA_on]
-        rfl
-      exact hpt probeGateT probeRest0 rfl hpairT
-        (by rw [evalRich_pairCirc, midEvalR_probeGateT, evalRich_probeRest0, hs]; rfl)
-
-/-- **THE PROBE CERTIFICATE CARRIES THE S2 INVARIANT (PROVEN):** uniformity
-(trivial), mutual separation (vacuous on a singleton), and the resistance
-clause at rung 0: every 0-gate circuit is the empty OR (constant FALSE),
-which errs on the ON point. So the probe is a legitimate instance ON the
-invariant's own domain. -/
-theorem probeCert_inv : B5F.CertInvAC0 0 1 8 probeCert := by
-  refine ⟨probeCert_uniform, ?_, ?_⟩
-  · intro x hx y hy hne
-    simp only [probeCert, List.mem_singleton] at hx hy
-    rw [hx, hy] at hne
-    exact absurd rfl hne
-  · intro c hsize _hsupp _hwidth
-    cases c with
-    | mk gs =>
-      have hgs : gs = [] := by
-        cases gs with
-        | nil => rfl
-        | cons x xs =>
-          simp only [richSize_mk, List.length_cons] at hsize
+/-- The exhibit: gates `[leaf TRUE, ref 0, leaf FALSE]`, outs `[0]` — gate 0
+is a designated output (reachable), gate 1 consumes it through the gate-wire,
+and NOTHING consumes gate 1 (gate 2 is a leaf). -/
+def upEx : Ac0Dag :=
+  Ac0Dag.mk [DagGate.leaf cutEx_true, DagGate.ref 0, DagGate.leaf cutEx_false] [0]
+    (by
+      intro j hj
+      have hlen : ([DagGate.leaf cutEx_true, DagGate.ref 0, DagGate.leaf cutEx_false] :
+          List DagGate).length = 3 := rfl
+      rw [hlen]
+      simp at hj
+      omega)
+    (by
+      intro i hi j hj
+      have hlen : ([DagGate.leaf cutEx_true, DagGate.ref 0, DagGate.leaf cutEx_false] :
+          List DagGate).length = 3 := rfl
+      rw [hlen] at hi
+      cases i with
+      | zero =>
+        rw [show atIdx [DagGate.leaf cutEx_true, DagGate.ref 0, DagGate.leaf cutEx_false] 0
+            = DagGate.leaf cutEx_true from rfl] at hj
+        exact DagGate.noConfusion hj
+      | succ i' =>
+        cases i' with
+        | zero =>
+          rw [show atIdx [DagGate.leaf cutEx_true, DagGate.ref 0, DagGate.leaf cutEx_false]
+                ((0 : Nat) + 1) = DagGate.ref 0 from rfl] at hj
+          injection hj with hj'
           omega
-      subst hgs
-      refine ⟨probeA, by simp [probeCert], ?_⟩
-      have h0 : evalRich (Ac0Rich.mk []) probeA = false := rfl
-      rw [h0, probeA_on]
-      exact fun h => Bool.noConfusion h
+        | succ i'' =>
+          have hi0 : i'' = 0 := by omega
+          subst hi0
+          rw [show atIdx [DagGate.leaf cutEx_true, DagGate.ref 0, DagGate.leaf cutEx_false]
+                ((0 : Nat) + 1 + 1) = DagGate.leaf cutEx_false from rfl] at hj
+          exact DagGate.noConfusion hj)
 
-/-- **THE S2 SELECTION OBLIGATION'S INSTANCE IS FALSE AT THE PROBE
-(PROVEN):** at `(s, w, n, cert) = (0, 1, 8, probeCert)` — a certificate
-genuinely carrying `CertInvAC0` (`probeCert_inv`) — no fresh length-8 point
-misclassifies every (F)-pair (`probe_misclassAtPoint_nowhere`), and the ON
-point itself fails too (every (F)-pair is CORRECT on cert by its own
-defeats clause). A banked negative at the toy scale: the selection load is
-genuinely data, never automatic. -/
-theorem probe_selAC0_instance_false :
-    ¬ ∃ p : List Bool, p ∉ probeCert ∧ p.length = 8 ∧
-      ∀ (g : MidRich) (rest : Ac0Rich), richSize rest = 0 →
-        defPairF3 probeCert 0 g rest →
-        evalRich (pairCirc g rest) p ≠ satOfBits p := by
-  rintro ⟨p, hfresh, hplen, hpt⟩
-  by_cases hpa : p = probeA
-  · subst hpa
-    have hpairT : defPairF3 probeCert 0 probeGateT probeRest0 := by
-      refine ⟨rfl, ?_⟩
-      intro x hx
-      simp only [probeCert, List.mem_singleton] at hx
-      subst hx
-      rw [evalRich_pairCirc, midEvalR_probeGateT, evalRich_probeRest0, probeA_on]
-      rfl
-    have hvals : evalRich (pairCirc probeGateT probeRest0) probeA
-        = satOfBits probeA := by
-      rw [evalRich_pairCirc, midEvalR_probeGateT, evalRich_probeRest0, probeA_on]
-      rfl
-    exact hpt probeGateT probeRest0 rfl hpairT hvals
-  · exact probe_misclassAtPoint_nowhere p hplen hfresh
-      (fun g rest hs hpf => hpt g rest hs hpf)
+theorem upEx_outs : upEx.outs = [0] := rfl
+theorem upEx_len : upEx.gates.length = 3 := rfl
+theorem upEx_gate2 : atIdx upEx.gates 2 = DagGate.leaf cutEx_false := rfl
 
-/-- **THE PACKAGED VERDICT (source (b), PROVEN):** all of the constructive
-route's deliverables hold at the probe (correctness, the errs at the
-computed first err, derived freshness), and the misclassification half is
-FALSE there. -/
-theorem probe_coverErrs_not_supply :
-    (∀ x ∈ probeCert, evalRich probeCover x = satOfBits x) ∧
-    (evalRich probeCover (firstErr 8 probeCover) ≠
-      satOfBits (firstErr 8 probeCover)) ∧
-    (firstErr 8 probeCover ∉ probeCert) ∧
-    ¬ B5J.MisclassAt probeCert 0 8 probeCover := by
-  refine ⟨probeCover_correct, probeCover_errs, ?_, probe_misclass_false⟩
-  exact pairErrsIntersection_fresh probeCover_correct probeCover_errs
+theorem upEx_reach0 : ReachDag upEx 0 :=
+  reachDag_mem_out upEx 0 (by rw [upEx_outs]; simp)
 
-/-! ### 5. THE HONESTY LEDGER (what closed, what the probe says, the
-instrument's plan) -/
+theorem upEx_notReach1 : ¬ ReachDag upEx 1 := by
+  intro h
+  rcases reachDag_inv upEx 1 h with hout | ⟨i, hji, hilt, href, _⟩
+  · rw [upEx_outs] at hout
+    simp at hout
+  · have hi2 : i = 2 := by omega
+    subst hi2
+    rw [upEx_gate2] at href
+    exact DagGate.noConfusion href
+
+/-- **THE UPWARD DIRECTION IS FALSE (the banked negative):** there is a DAG, a
+gate index `j` and its consumer `i` (`j < i`, a `ref j` at `i`) where `j` is
+REACHABLE (it is an out) and `i` is NOT (nothing consumes it). Reachability
+closes DOWNWARD along the ref edges (the `step` constructor: a reachable
+consumer pulls its target in), never upward. -/
+theorem reachDag_not_upward :
+    ∃ (c : Ac0Dag) (i j : Nat), j < i ∧ i < c.gates.length ∧
+      atIdx c.gates i = DagGate.ref j ∧ ReachDag c j ∧ ¬ ReachDag c i :=
+  ⟨upEx, 1, 0, by omega, by rw [upEx_len]; omega, rfl, upEx_reach0, upEx_notReach1⟩
+
+/-! #### 3c. THE DANGLING EXCLUSION (the unreachable exhibit) -/
+
+/-- **THE DANGLING EXCLUSION (the general lemma):** a gate that is not an out
+and whose every ref-consumer is unreachable is itself unreachable — the
+one-step inversion suffices, no search needed. -/
+theorem reachDag_false_of_dangling (c : Ac0Dag) (j : Nat) (hout : j ∉ c.outs)
+    (hedge : ∀ i : Nat, j < i → i < c.gates.length →
+      atIdx c.gates i = DagGate.ref j → ¬ ReachDag c i) :
+    ¬ ReachDag c j := by
+  intro h
+  cases h with
+  | mem_out j' hj => exact hout hj
+  | step i j' hji hi href hrec => exact hedge i hji hi href hrec
+
+/-- The pure dangling exhibit: two constant-FALSE leaves, outs `[1]` — gate 0
+is not an out and has no consumer at all. -/
+def danglingEx : Ac0Dag :=
+  Ac0Dag.mk [DagGate.leaf cutEx_false, DagGate.leaf cutEx_false] [1]
+    (by
+      intro j hj
+      have hlen : ([DagGate.leaf cutEx_false, DagGate.leaf cutEx_false] :
+          List DagGate).length = 2 := rfl
+      rw [hlen]
+      simp at hj
+      omega)
+    (by
+      intro i hi j hj
+      have hlen : ([DagGate.leaf cutEx_false, DagGate.leaf cutEx_false] :
+          List DagGate).length = 2 := rfl
+      rw [hlen] at hi
+      cases i with
+      | zero =>
+        rw [show atIdx [DagGate.leaf cutEx_false, DagGate.leaf cutEx_false] 0
+            = DagGate.leaf cutEx_false from rfl] at hj
+        exact DagGate.noConfusion hj
+      | succ i' =>
+        have hi0 : i' = 0 := by omega
+        subst hi0
+        rw [show atIdx [DagGate.leaf cutEx_false, DagGate.leaf cutEx_false]
+              ((0 : Nat) + 1) = DagGate.leaf cutEx_false from rfl] at hj
+        exact DagGate.noConfusion hj)
+
+theorem danglingEx_outs : danglingEx.outs = [1] := rfl
+theorem danglingEx_gate1 : atIdx danglingEx.gates 1 = DagGate.leaf cutEx_false := rfl
+
+theorem danglingEx_notReach0 : ¬ ReachDag danglingEx 0 := by
+  apply reachDag_false_of_dangling danglingEx 0
+  · intro hout
+    rw [danglingEx_outs] at hout
+    simp at hout
+  · intro i _ hi _
+    have hi1 : i = 1 := by omega
+    subst hi1
+    rw [danglingEx_gate1]
+    intro hEq
+    exact DagGate.noConfusion hEq
+
+/-! #### 3d. THE CUT-EXHIBIT EXCLUSION (the repair's falsifier pre-check) -/
+
+theorem cutEx_outs : cutEx.outs = [2] := rfl
+theorem cutEx_len : cutEx.gates.length = 3 := rfl
+theorem cutEx_gate2 : atIdx cutEx.gates 2 = DagGate.leaf cutEx_false := rfl
+
+/-- The banked exhibit's INTERNAL consumer (gate 1) is unreachable: not an
+out, and nothing consumes it (gate 2 is a leaf). -/
+theorem cutEx_notReach1 : ¬ ReachDag cutEx 1 := by
+  intro h
+  rcases reachDag_inv cutEx 1 h with hout | ⟨i, hji, hilt, href, _⟩
+  · rw [cutEx_outs] at hout
+    simp at hout
+  · have hi2 : i = 2 := by omega
+    subst hi2
+    rw [cutEx_gate2] at href
+    exact DagGate.noConfusion href
+
+/-- **THE REPAIR'S EXCLUSION (Piece 2's falsifier pre-check, kernel-checked):
+the banked B5H refutation exhibit's cut gate reaches NOTHING — `ReachDag`
+excludes it** (its only ref-consumer, the internal `ref 0` at gate 1, is
+itself unreachable). The repaired cut form MUST close on `cutEx`, and does:
+see `cutTransfer_repaired_closes` + `cutEx_S_all_unreachable`. -/
+theorem cutEx_notReach0 : ¬ ReachDag cutEx 0 := by
+  intro h
+  rcases reachDag_inv cutEx 0 h with hout | ⟨i, hji, hilt, href, hrec⟩
+  · rw [cutEx_outs] at hout
+    simp at hout
+  · have hi1 : i = 1 := by omega
+    subst hi1
+    exact cutEx_notReach1 hrec
+
+/-- The whole banked cut `cutEx_S = [0]` is unreachable — the repaired form's
+side condition excludes the refutation exhibit wholesale. -/
+theorem cutEx_S_all_unreachable : ∀ j ∈ cutEx_S, ¬ ReachDag cutEx j := by
+  intro j hj
+  simp [cutEx_S] at hj
+  subst hj
+  exact cutEx_notReach0
+
+/-- The computed reachable set of the cut exhibit: the fold keeps ONLY the
+out (gate 2) — the cut gate and its internal consumer are excluded. -/
+theorem cutEx_reachSet : reachSetDag cutEx = [2] := by
+  decide
+
+/-! ### 4. THE RESOLUTION ENGINE: the lookup coherence (the alias-chain
+accumulator, the `dagLookup_congr` structure's exactness half) -/
+
+/-- The fold never overwrites an already-computed index: the lookup of a
+suffix call agrees with the entry lookup below `off`. -/
+theorem dagLookup_past (a : List Bool) :
+    ∀ (gs : List DagGate) (off : Nat) (f : Nat → Bool) (i : Nat),
+      i < off → dagLookup a gs off f i = f i := by
+  intro gs
+  induction gs with
+  | nil => intro off f i _; rfl
+  | cons G rest ih =>
+    intro off f i hlt
+    show dagLookup a rest (off + 1) (updF f off (dagGateVal G a f)) i = f i
+    rw [ih (off + 1) (updF f off (dagGateVal G a f)) i (by omega)]
+    have hne : ¬ (i = off) := by omega
+    simp only [updF, if_neg hne]
+
+/-- **THE LOOKUP COHERENCE (the engine):** for a well-formed gate list, the
+full lookup resolves each gate EXACTLY: the lookup's value at index `i` = the
+gate at `i`'s own resolution against the full lookup. Well-formedness is used
+only to know a `ref` reads strictly-earlier indices (whose values the fold has
+already recorded and never overwrites). -/
+theorem dagLookup_coherent_aux (a : List Bool) :
+    ∀ (gs : List DagGate) (off : Nat) (f : Nat → Bool),
+      (∀ p : Nat, p < gs.length → ∀ j : Nat, atIdx gs p = DagGate.ref j →
+        j < off + p) →
+      ∀ i : Nat, off ≤ i → i < off + gs.length →
+        dagLookup a gs off f i
+          = dagGateVal (atIdx gs (i - off)) a (dagLookup a gs off f) := by
+  intro gs
+  induction gs with
+  | nil =>
+    intro off f _ i h1 h2
+    exact absurd h2 (by omega)
+  | cons G rest ih =>
+    intro off f hwf i h1 h2
+    have hlen : (G :: rest).length = rest.length + 1 := rfl
+    have hrest : ∀ p : Nat, p < rest.length → ∀ j : Nat,
+        atIdx rest p = DagGate.ref j → j < (off + 1) + p := by
+      intro p hp j hj
+      have h2 := hwf (p + 1) (by omega) j hj
+      omega
+    have hstep : dagLookup a (G :: rest) off f
+        = dagLookup a rest (off + 1) (updF f off (dagGateVal G a f)) := rfl
+    rw [hstep]
+    rcases Nat.eq_or_lt_of_le h1 with h0 | h0
+    · subst h0
+      rw [Nat.sub_self, atIdx_zero]
+      show updF f off (dagGateVal G a f) off
+          = dagGateVal G a (dagLookup a rest (off + 1)
+              (updF f off (dagGateVal G a f)))
+      cases G with
+      | leaf g => rw [updF_self]
+      | ref j =>
+        have hj : j < off := by
+          have h0' := hwf 0 (by rw [hlen]; omega) j rfl
+          omega
+        have hpast : dagLookup a rest (off + 1) (updF f off (f j)) j = f j := by
+          have hp := dagLookup_past a rest (off + 1) (updF f off (f j)) j (by omega)
+          have hne : ¬ (j = off) := by omega
+          simpa [updF, hne] using hp
+        show updF f off (f j) off
+            = (dagLookup a rest (off + 1) (updF f off (f j))) j
+        rw [updF_self, hpast]
+    · have hsplit : i - off = (i - (off + 1)) + 1 := by omega
+      rw [hsplit, atIdx_succ]
+      exact ih (off + 1) (updF f off (dagGateVal G a f)) hrest i (by omega) (by omega)
+
+/-- The coherence at the top-level call (the form the soundness lemma
+consumes). -/
+theorem dagLookup_coherent (a : List Bool) (gs : List DagGate) (hwf : DagWf gs)
+    (i : Nat) (hi : i < gs.length) :
+    dagLookup a gs 0 (fun _ => false) i = dagValOf a gs i := by
+  have hpro : ∀ p : Nat, p < gs.length → ∀ j : Nat,
+      atIdx gs p = DagGate.ref j → j < 0 + p := by
+    intro p hp j hj
+    have := hwf p hp j hj
+    omega
+  have h := dagLookup_coherent_aux a gs 0 (fun _ => false) hpro i (Nat.zero_le i) hi
+  rw [Nat.sub_zero] at h
+  exact h
+
+/-- The cut-fold's past lemma (the mirror of `dagLookup_past`). -/
+theorem dagCutLookup_past (a : List Bool) :
+    ∀ (gs : List DagGate) (S : List Nat) (off : Nat) (fc : Nat → Bool) (i : Nat),
+      i < off → dagCutLookup a gs S off fc i = fc i := by
+  intro gs
+  induction gs with
+  | nil => intro S off fc i _; rfl
+  | cons G rest ih =>
+    intro S off fc i hlt
+    show dagCutLookup a rest S (off + 1)
+        (updF fc off (cond (decide (off ∈ S)) false (dagGateVal G a fc))) i = fc i
+    rw [ih S (off + 1) _ i (by omega)]
+    have hne : ¬ (i = off) := by omega
+    simp only [updF, if_neg hne]
+
+/-- The CUT lookup's coherence (the mirror): for a well-formed gate list, the
+full cut lookup's value at `i` = the cut-resolved value of gate `i`. -/
+theorem dagCutLookup_coherent_aux (a : List Bool) :
+    ∀ (gs : List DagGate) (S : List Nat) (off : Nat) (fc : Nat → Bool),
+      (∀ p : Nat, p < gs.length → ∀ j : Nat, atIdx gs p = DagGate.ref j →
+        j < off + p) →
+      ∀ i : Nat, off ≤ i → i < off + gs.length →
+        dagCutLookup a gs S off fc i
+          = cond (decide (i ∈ S)) false
+              (dagGateVal (atIdx gs (i - off)) a (dagCutLookup a gs S off fc)) := by
+  intro gs
+  induction gs with
+  | nil =>
+    intro S off fc _ i h1 h2
+    exact absurd h2 (by omega)
+  | cons G rest ih =>
+    intro S off fc hwf i h1 h2
+    have hlen : (G :: rest).length = rest.length + 1 := rfl
+    have hrest : ∀ p : Nat, p < rest.length → ∀ j : Nat,
+        atIdx rest p = DagGate.ref j → j < (off + 1) + p := by
+      intro p hp j hj
+      have h2 := hwf (p + 1) (by omega) j hj
+      omega
+    have hstep : dagCutLookup a (G :: rest) S off fc
+        = dagCutLookup a rest S (off + 1)
+            (updF fc off (cond (decide (off ∈ S)) false (dagGateVal G a fc))) := rfl
+    rw [hstep]
+    rcases Nat.eq_or_lt_of_le h1 with h0 | h0
+    · subst h0
+      rw [Nat.sub_self, atIdx_zero]
+      show cond (decide (off ∈ S)) false (dagGateVal G a fc)
+          = cond (decide (off ∈ S)) false
+              (dagGateVal G a (dagCutLookup a rest S (off + 1)
+                (updF fc off (cond (decide (off ∈ S)) false (dagGateVal G a fc)))))
+      cases G with
+      | leaf g => rfl
+      | ref j =>
+        have hj : j < off := by
+          have h0' := hwf 0 (by rw [hlen]; omega) j rfl
+          omega
+        have hpast : dagCutLookup a rest S (off + 1)
+            (updF fc off (cond (decide (off ∈ S)) false (fc j))) j = fc j := by
+          have hp := dagCutLookup_past a rest S (off + 1)
+              (updF fc off (cond (decide (off ∈ S)) false (fc j))) j (by omega)
+          have hne : ¬ (j = off) := by omega
+          simpa [updF, hne] using hp
+        show cond (decide (off ∈ S)) false (fc j)
+            = cond (decide (off ∈ S)) false
+                ((dagCutLookup a rest S (off + 1)
+                  (updF fc off (cond (decide (off ∈ S)) false (fc j)))) j)
+        rw [hpast]
+    · have hsplit : i - off = (i - (off + 1)) + 1 := by omega
+      rw [hsplit, atIdx_succ]
+      exact ih S (off + 1) _ hrest i (by omega) (by omega)
+
+/-- The cut coherence at the top-level call. -/
+theorem dagCutLookup_coherent (a : List Bool) (gs : List DagGate) (S : List Nat)
+    (hwf : DagWf gs) (i : Nat) (hi : i < gs.length) :
+    dagCutLookup a gs S 0 (fun _ => false) i = dagCutValOf a gs S i := by
+  have hpro : ∀ p : Nat, p < gs.length → ∀ j : Nat,
+      atIdx gs p = DagGate.ref j → j < 0 + p := by
+    intro p hp j hj
+    have := hwf p hp j hj
+    omega
+  have h := dagCutLookup_coherent_aux a gs S 0 (fun _ => false) hpro i
+    (Nat.zero_le i) hi
+  rw [Nat.sub_zero] at h
+  exact h
+
+/-- The cut's forcing only LOWERS, through the pure-alias chains: if the CUT
+lookup of the whole list is true at `k`, the plain lookup is true at `k`. -/
+theorem dagCutLookup_true (a : List Bool) :
+    ∀ (gs : List DagGate) (S : List Nat) (off : Nat) (fc f : Nat → Bool),
+      (∀ k : Nat, fc k = true → f k = true) →
+      ∀ k : Nat, dagCutLookup a gs S off fc k = true →
+        dagLookup a gs off f k = true := by
+  intro gs
+  induction gs with
+  | nil => intro S off fc f hinv k _; exact hinv k
+  | cons G rest ih =>
+    intro S off fc f hinv k h
+    have hstepC : dagCutLookup a (G :: rest) S off fc
+        = dagCutLookup a rest S (off + 1)
+            (updF fc off (cond (decide (off ∈ S)) false (dagGateVal G a fc))) := rfl
+    have hstep : dagLookup a (G :: rest) off f
+        = dagLookup a rest (off + 1) (updF f off (dagGateVal G a f)) := rfl
+    rw [hstepC] at h
+    rw [hstep]
+    refine ih S (off + 1) _ _ ?_ k h
+    intro k' hk'
+    by_cases hko : k' = off
+    · subst hko
+      simp only [updF] at hk' ⊢
+      rw [if_pos rfl, if_pos rfl] at hk' ⊢
+      cases hd : decide (off ∈ S) with
+      | true =>
+        rw [hd, cond_true_eq] at hk'
+        exact Bool.noConfusion hk'
+      | false =>
+        rw [hd, cond_false_eq] at hk'
+        cases G with
+        | leaf g => exact hk'
+        | ref j => exact hinv j hk'
+    · simp only [updF] at hk' ⊢
+      rw [if_neg hko, if_neg hko] at hk' ⊢
+      exact hinv k' hk'
+
+/-- **THE CUT-RESOLVED VALUE'S LOWERING:** if the CUT value of gate `i` is
+true, the FULL value of gate `i` is true — the false-forcing propagates only
+downward through the alias chains, so no reachable value can be masked. -/
+theorem dagCutValOf_true (a : List Bool) (gs : List DagGate) (S : List Nat)
+    (i : Nat) (h : dagCutValOf a gs S i = true) : dagValOf a gs i = true := by
+  unfold dagCutValOf at h
+  cases hd : decide (i ∈ S) with
+  | true =>
+    rw [hd, cond_true_eq] at h
+    exact Bool.noConfusion h
+  | false =>
+    rw [hd, cond_false_eq] at h
+    unfold dagValOf
+    cases hG : atIdx gs i with
+    | leaf g =>
+      rw [hG] at h
+      exact h
+    | ref j =>
+      rw [hG] at h
+      have hj : dagCutLookup a gs S 0 (fun _ => false) j = true := h
+      exact dagCutLookup_true a gs S 0 (fun _ => false) (fun _ => false)
+        (fun _ hk => hk) j hj
+
+/-- The residual never exceeds the full: `evalDagCut = true → evalDag =
+true` (the masking's other half — the cut's firing cannot be the ONLY thing
+the top loses). -/
+theorem evalDagCut_true (S : List Nat) (c : Ac0Dag) (a : List Bool)
+    (h : evalDagCut S c a = true) : evalDag c a = true := by
+  have h' : c.outs.any (fun j => dagCutValOf a c.gates S j) = true := h
+  obtain ⟨j, hj, hjv⟩ := List.any_eq_true.mp h'
+  exact List.any_eq_true.mpr ⟨j, hj, dagCutValOf_true a c.gates S j hjv⟩
+
+/-! ### 5. THE REACHABILITY-SOUNDNESS LEMMA (the headline) -/
+
+/-- **THE REACHABILITY-SOUNDNESS LEMMA (PROVEN — the session's headline):**
+at the pure-alias encoding, a REACHABLE gate's TRUE value REACHES the top.
+So a reachable cut's firing on a point IS a top gain there: the pricing's
+form-(a) falsifier (the reachable-but-masked cut) is unconstructible at this
+encoding. NO P vs NP claim anywhere. -/
+theorem reachDag_sound (c : Ac0Dag) (a : List Bool) :
+    ∀ j : Nat, ReachDag c j → dagValOf a c.gates j = true → evalDag c a = true := by
+  intro j h
+  induction h with
+  | mem_out j' hj =>
+    intro hfire
+    show c.outs.any (fun k => dagValOf a c.gates k) = true
+    exact List.any_eq_true.mpr ⟨j', hj, hfire⟩
+  | step i j' hji hilt href hrec ih =>
+    intro hfire
+    have hlt : j' < c.gates.length := by omega
+    have hco : dagLookup a c.gates 0 (fun _ => false) j' = true := by
+      rw [dagLookup_coherent a c.gates c.hwf j' hlt]
+      exact hfire
+    refine ih ?_
+    show dagGateVal (atIdx c.gates i) a (dagLookup a c.gates 0 (fun _ => false)) = true
+    rw [href, dagGateVal_ref]
+    exact hco
+
+/-! ### 6. THE ACCOUNT: the S2 pointwise identity's honest cut analogue -/
+
+/-- **THE REPAIRED TRANSFER'S INGREDIENT:** the reachable cut's resolved
+contribution, fired, IS the top's gain — the soundness lemma at the cut's own
+bookkeeping (`cutPartVal` = the OR over the cut gates' full values). -/
+theorem cutPart_reachable_fires (c : Ac0Dag) (S : List Nat) (a : List Bool)
+    (hreach : ∀ j ∈ S, ReachDag c j) (hfire : cutPartVal S c a = true) :
+    evalDag c a = true := by
+  have h' : S.any (fun j => dagValOf a c.gates j) = true := hfire
+  obtain ⟨j, hj, hjv⟩ := List.any_eq_true.mp h'
+  exact reachDag_sound c a j (hreach j hj) hjv
+
+/-- **THE CUT'S CONTRIBUTION ACCOUNT (the deviation lemma):** with the two
+states agreeing at entry, a plain-true / cut-false deviation at `i` is
+witnessed by a cut gate `m ≤ i` whose PLAIN value is true — the first index
+where the forcing bites. This is the localization that makes the full eval =
+residual OR cut's contribution (the S2 identity `evalRich_pairCirc`'s honest
+cut analogue, which B5H named as missing). -/
+theorem dagDeviation_aux (a : List Bool) :
+    ∀ (gs : List DagGate) (S : List Nat) (off : Nat) (fc f : Nat → Bool),
+      (∀ k : Nat, fc k = f k) →
+      ∀ i : Nat, off ≤ i → i < off + gs.length →
+        dagLookup a gs off f i = true → dagCutLookup a gs S off fc i = false →
+        ∃ m, off ≤ m ∧ m ≤ i ∧ m ∈ S ∧ dagLookup a gs off f m = true := by
+  intro gs
+  induction gs with
+  | nil =>
+    intro S off fc f _ i h1 h2 _ _
+    exact absurd h2 (by omega)
+  | cons G rest ih =>
+    intro S off fc f hagree i h1 h2 hplain hcut
+    have hlen : (G :: rest).length = rest.length + 1 := rfl
+    have hvEq : dagGateVal G a fc = dagGateVal G a f := by
+      cases G with
+      | leaf g => rfl
+      | ref j => rw [dagGateVal_ref, dagGateVal_ref]; exact hagree j
+    have hstep : dagLookup a (G :: rest) off f
+        = dagLookup a rest (off + 1) (updF f off (dagGateVal G a f)) := rfl
+    have hstepC : dagCutLookup a (G :: rest) S off fc
+        = dagCutLookup a rest S (off + 1)
+            (updF fc off (cond (decide (off ∈ S)) false (dagGateVal G a fc))) := rfl
+    rw [hstep] at hplain
+    rw [hstepC] at hcut
+    by_cases hS : decide (off ∈ S) = true
+    · -- off IS a cut gate: its plain value decides the case
+      by_cases hv : dagGateVal G a f = true
+      · -- the witness is off itself
+        refine ⟨off, by omega, h1, of_decide_eq_true hS, ?_⟩
+        show updF f off (dagGateVal G a f) off = true
+        rw [updF_self]
+        exact hv
+      · -- the plain value at off is false: no deviation can live at off
+        have hvf : dagGateVal G a f = false := by
+          cases hv2 : dagGateVal G a f with
+          | true => exact absurd hv2 hv
+          | false => rfl
+        have hio : off < i := by
+          by_contra hcon
+          have hic : i = off := by omega
+          subst hic
+          have hred := dagLookup_past a rest (off + 1)
+              (updF f off (dagGateVal G a f)) off (by omega)
+          rw [hred, updF_self] at hplain
+          exact hv hplain
+        have hagr' : ∀ k : Nat,
+            updF fc off (cond (decide (off ∈ S)) false (dagGateVal G a fc)) k
+              = updF f off (dagGateVal G a f) k := by
+          intro k
+          by_cases hko : k = off
+          · subst hko
+            simp only [updF]
+            rw [if_pos rfl, if_pos rfl, hS, cond_true_eq, hvf]
+          · simp only [updF]
+            rw [if_neg hko, if_neg hko]
+            exact hagree k
+        obtain ⟨m, hm1, hm2, hm3, hm4⟩ :=
+          ih S (off + 1) _ _ hagr' i (by omega) (by omega) hplain hcut
+        exact ⟨m, by omega, hm2, hm3, hm4⟩
+    · -- off is NOT a cut gate: the states agree at off too
+      have hSf : decide (off ∈ S) = false := by
+        cases hd : decide (off ∈ S) with
+        | true => exact absurd hd hS
+        | false => rfl
+      have hio : off < i := by
+        by_contra hcon
+        have hic : i = off := by omega
+        subst hic
+        have hred := dagLookup_past a rest (off + 1)
+            (updF f off (dagGateVal G a f)) off (by omega)
+        rw [hred, updF_self] at hplain
+        have hredC := dagCutLookup_past a rest S (off + 1)
+            (updF fc off (cond (decide (off ∈ S)) false (dagGateVal G a fc))) off
+            (by omega)
+        rw [hredC, updF_self, hSf] at hcut
+        rw [cond_false_eq, hvEq] at hcut
+        rw [hcut] at hplain
+        exact absurd hplain (by simp)
+      have hagr' : ∀ k : Nat,
+          updF fc off (cond (decide (off ∈ S)) false (dagGateVal G a fc)) k
+            = updF f off (dagGateVal G a f) k := by
+        intro k
+        by_cases hko : k = off
+        · subst hko
+          simp only [updF]
+          rw [if_pos rfl, if_pos rfl, hSf]
+          exact hvEq
+        · simp only [updF]
+          rw [if_neg hko, if_neg hko]
+          exact hagree k
+      obtain ⟨m, hm1, hm2, hm3, hm4⟩ :=
+        ih S (off + 1) _ _ hagr' i (by omega) (by omega) hplain hcut
+      exact ⟨m, by omega, hm2, hm3, hm4⟩
+
+/-- **THE S2 POINTWISE IDENTITY'S HONEST CUT ANALOGUE (PROVEN, conditional on
+the reachability side condition):** with every cut gate reachable, the full
+eval = the residual OR the cut's resolved contribution:
+`evalDag c a = true ↔ evalDagCut S c a = true ∨ cutPartVal S c a = true`.
+Without the side condition the right leg fails exactly at the unwired cut
+(`cutEx` — the banked B5H refutation exhibit, whose cut gate `ReachDag`
+excludes): the missing wiring/reachability side condition the B5H crossing
+named, now found and kernel-checked. The backward direction's cut leg is
+exactly `reachDag_sound` at the cut's bookkeeping. -/
+theorem evalDag_cut_account (c : Ac0Dag) (S : List Nat) (a : List Bool)
+    (hreach : ∀ j ∈ S, ReachDag c j) :
+    evalDag c a = true ↔ (evalDagCut S c a = true ∨ cutPartVal S c a = true) := by
+  constructor
+  · intro h
+    have h' : c.outs.any (fun j => dagValOf a c.gates j) = true := h
+    obtain ⟨o, ho, hofire⟩ := List.any_eq_true.mp h'
+    have hob : o < c.gates.length := c.houtb o ho
+    cases hc : evalDagCut S c a with
+    | true => exact Or.inl rfl
+    | false =>
+      have hany' : c.outs.any (fun j => dagCutValOf a c.gates S j) = false := hc
+      have hco : dagCutValOf a c.gates S o = false := any_false_mem hany' ho
+      by_cases hoS : o ∈ S
+      · exact Or.inr (List.any_eq_true.mpr ⟨o, hoS, hofire⟩)
+      · have hCo : dagCutLookup a c.gates S 0 (fun _ => false) o = false := by
+          rw [dagCutLookup_coherent a c.gates S c.hwf o hob]
+          exact hco
+        have hL : dagLookup a c.gates 0 (fun _ => false) o = true := by
+          rw [dagLookup_coherent a c.gates c.hwf o hob]
+          exact hofire
+        obtain ⟨m, hm1, hm2, hm3, hm4⟩ :=
+          dagDeviation_aux a c.gates S 0 (fun _ => false) (fun _ => false)
+            (fun k => rfl) o (Nat.zero_le o) hob hL hCo
+        refine Or.inr (List.any_eq_true.mpr ⟨m, hm3, ?_⟩)
+        rw [← dagLookup_coherent a c.gates c.hwf m (by omega)]
+        exact hm4
+  · intro h
+    rcases h with h1 | h2
+    · exact evalDagCut_true S c a h1
+    · exact cutPart_reachable_fires c S a hreach h2
+
+/-! ### 7. THE REPAIRED TRANSFER (the conditional closure) -/
+
+/-- **THE REPAIRED TRANSFER CLOSES (PROVEN as a conditional — the S2 backward
+direction's exact form at the DAG cut form):** cover + the two glosses + the
+reachability side condition on the cut → the pair defeats cert. The banked
+B5H refutation exhibit is excluded by the predicate (its cut gate is the
+whole of `cutEx_S` and is unreachable, `cutEx_S_all_unreachable`), and the
+remaining cases close through the account theorem. STATED AS A CONDITIONAL,
+never a claim: whether the witness-set certificate SURVIVES this repaired
+form is Route B's open question (the pricing's carried item, untouched
+here). -/
+theorem cutTransfer_repaired_closes (c : Ac0Dag) (S : List Nat)
+    (cert : List (List Bool)) (hreach : ∀ j ∈ S, ReachDag c j)
+    (hcover : coversEdag S c cert)
+    (hnoOver : ∀ a ∈ cert, satOfBits a = false → evalDagCut S c a = false →
+      cutPartVal S c a = false)
+    (hhun : ∀ a ∈ errsSetDagCut S c cert, satOfBits a = true) :
+    ∀ a ∈ cert, evalDag c a = satOfBits a := by
+  intro a ha
+  cases hlab : satOfBits a with
+  | false =>
+    cases hb : evalDag c a with
+    | false => rw [hb, hlab]
+    | true =>
+      exfalso
+      have hacc := (evalDag_cut_account c S a hreach).mp hb
+      rcases hacc with h1 | h2
+      · have hmem : a ∈ errsSetDagCut S c cert :=
+          mem_errsSetDagCut ha (by rw [h1, hlab]; simp)
+        exact absurd (hhun a hmem) (by rw [hlab]; simp)
+      · cases hc : evalDagCut S c a with
+        | true =>
+          have hmem : a ∈ errsSetDagCut S c cert :=
+            mem_errsSetDagCut ha (by rw [hc, hlab]; simp)
+          exact absurd (hhun a hmem) (by rw [hlab]; simp)
+        | false =>
+          rw [hnoOver a ha hlab hc] at h2
+          exact Bool.noConfusion h2
+  | true =>
+    cases hb : evalDag c a with
+    | true => rw [hb, hlab]
+    | false =>
+      exfalso
+      cases hc : evalDagCut S c a with
+      | true => exact absurd (evalDagCut_true S c a hc) (by rw [hb]; simp)
+      | false =>
+        have hmem : a ∈ errsSetDagCut S c cert :=
+          mem_errsSetDagCut ha (by rw [hc, hlab]; simp)
+        have hcp : cutPartVal S c a = true := by rw [hcover a hmem, hlab]
+        exact absurd (cutPart_reachable_fires c S a hreach hcp) (by rw [hb]; simp)
+
+/-- The repaired condition-F candidate's sufficiency datum (the pricing's
+"`defPairFdag` + `ReachDag` + the pointed wiring gloss, stated, never
+claimed" — here STATED and PROVEN as a conditional): the repaired transfer
+closes the defeats clause, so with the size bookkeeping the cut-form
+condition F holds. -/
+theorem defPairFdag_of_repairedTransfer (c : Ac0Dag) (S : List Nat)
+    (cert : List (List Bool)) (s : Nat) (hreach : ∀ j ∈ S, ReachDag c j)
+    (hcover : coversEdag S c cert)
+    (hnoOver : ∀ a ∈ cert, satOfBits a = false → evalDagCut S c a = false →
+      cutPartVal S c a = false)
+    (hhun : ∀ a ∈ errsSetDagCut S c cert, satOfBits a = true)
+    (hsize : cutRestSize S c = s) :
+    defPairFdag cert s S c :=
+  ⟨hsize, cutTransfer_repaired_closes c S cert hreach hcover hnoOver hhun⟩
+
+/-! ### 8. THE HONESTY LEDGER (what closed, what is named, what stays open) -/
 
 /-!
 **WHAT CLOSED (all PROVEN, zero sorries in this file):**
-- the pair-err case split `pairErrsAt_iff` (the pair's OWN values decide the
-  err at a point — the cover's value appears nowhere) with the clean-case
-  lemmas `overPred_errs` / `over_pred_pair_errs` (the cover's over-
-  prediction carried as an INERT hypothesis) / `pairMiss_errs` /
-  `pairCorrect_at` / `pairOver_of_gate` / `pairOver_of_rest`;
-- the clean-case assemblies `misclassAtPoint_overpred_case` /
-  `misclassAtPoint_miss_case` (sufficient data forms about the pairs,
-  never the cover);
-- the ∃-datum `ErrsChoice` (the loop's freedom made precise) with the
-  membership lemmas (`mem_errsFilter_of_errIdx`, `firstErr_mem_errsFilter`,
-  `errsFilter_mem_len`, `errsFilter_mem_err`, `errsFilter_mem_of_err`), the
-  pin `misclassAt_iff_point` (`Iff.rfl`), the bridge that runs
-  `errsChoice_of_misclassAt` (`MisclassAt` ⟹ `ErrsChoice` — `ErrsChoice`
-  is the WEAKER datum), the intersection-question pin
-  `errsChoice_iff_pairErrsIntersection`, and the closed selection rule
-  `step_of_errsChoice` / `trackInvAC0_step_errsChoice`;
-- THE PROBE (§4): `probeCert_inv` (the invariant holds), `probeCover_errs`,
-  `probeCover_correct`, `probeCover_pair_defeats`, `probe_misclass_false`
-  (sources (a)+(b) die at the probe), `probe_hamming1` /
-  `probe_hamming1_not_supply` ((a) falsified ON its own hypothesis),
-  `probe_errsChoice_false` ((d) answered NO at the probe),
-  `probe_misclassAtPoint_nowhere` (length-8 scope, named) /
-  `probe_selAC0_instance_false` (the selection obligation's instance FALSE
-  at an invariant-carrying certificate — the step blocked outright at the
-  probe), `probe_coverErrs_not_supply` (the packaged verdict).
 
-**THE ANALYSIS'S CONCLUSION (which source can supply `MisclassAt`):**
-NONE of the four candidate sources supplies it at the computed errs point.
-(a) the trajectory's Hamming-1 signature — no circuit-level constraint;
-falsified at the probe, where the entering point IS Hamming-1 from the ON
-cert point and `MisclassAt` fails. (b) the cover's structure — the pair's
-err at a point is decided by the PAIR'S OWN values (`pairErrsAt_iff`); the
-cover's errs constrains no cert-defeating circuit off cert; falsified at
-the probe (the probe pair is an honest (F)-pair, correct at the first
-err). (c) the per-pair data form — closed as a source by B5J's named
-non-reversal (the batch escape varies the point per pair; the one-point
-datum does not assemble). (d) the direct construction — the loop's freedom
-is real (`ErrsChoice` is strictly weaker than `MisclassAt`, and the bridge
-`errsChoice_of_misclassAt` banks the direction that runs), but the ∃-datum
-is a GENUINE data question: answered NO at the probe, where even the
-stronger length-8 all-fresh-points form fails and the selection
-obligation's instance is FALSE on the invariant's own domain.
+- THE REACHABILITY PREDICATE (`ReachL`/`ReachDag`, the inductive form over
+  the strictly-earlier structure, with the one-step unfolding `ReachStep` and
+  its exactness `reachL_iff`);
+- THE COMPUTATION AND ITS DECIDABILITY (`refEdge`/`reachStep`/`reachDown`,
+  `reachDown_iff`/`reachSet_correct` — the fold from the top, terminating by
+  the strictly-earlier topological order — and the instance
+  `reachDagDecidable`: decidable on the banked gate list ALONE, no eval, no
+  input quantification);
+- THE INSTANTIATIONS: the shared exhibit's gate 0 reachable through BOTH
+  consumers (`sharedEx_reach0`, `sharedEx_reach0_via2`, and the computed
+  `sharedEx_reachSet = [0, 1, 2]`); the UNREACHABLE exhibits
+  (`reachDag_false_of_dangling`, `danglingEx_notReach0`, and the computed
+  `cutEx_reachSet = [2]`);
+- THE RESOLUTION ENGINE (`dagLookup_past`, `dagLookup_coherent` and its cut
+  mirror `dagCutLookup_coherent`): the full lookup resolves each gate
+  exactly, the alias-chain accumulator's exactness half;
+- THE REACHABILITY-SOUNDNESS LEMMA (`reachDag_sound`): a reachable gate's
+  TRUE value reaches the top — the alias-encoding's reachability is SOUND as
+  stated;
+- THE MASKING HALF (`dagCutLookup_true`, `dagCutValOf_true`,
+  `evalDagCut_true`): the cut's false-forcing only lowers — the residual
+  never exceeds the full;
+- THE ACCOUNT (`dagDeviation_aux`, `evalDag_cut_account`): with the
+  reachability side condition, the full eval = residual OR cut's resolved
+  contribution — the S2 pointwise identity's honest cut analogue, the very
+  identity B5H named as missing;
+- THE REPAIRED TRANSFER (`cutTransfer_repaired_closes`,
+  `defPairFdag_of_repairedTransfer`): the S2 backward direction's exact form
+  closes at the DAG cut form, conditional on `∀ j ∈ S, ReachDag c j`.
 
-**THE INSTRUMENT'S PLAN (the s2 rows' intersection check; `record/data/
-q1b_intersection.py`, run against `s2_sweep_results.json`):** for each
-rung/step of the rows (n = 6 s = 1..3; n = 8 s = 1, 2, 3): rebuild the
-support-≤2 gate class (function-deduped), the level-≤(s+1) OR-function
-class (the (F)-pair circuits are EXACTLY these, by `rich_decomp` — the
-pair's err depends only on the pair circuit's OR-function), and the valid
-pairs (the OR-functions CORRECT ON CERT — exactly `defPairF3`'s second
-clause); take the loop's cover at the ENTERING step = that step's OWN
-min/greedy cover (`cover_events[k-1]` — NOT the union of the steps' covers:
-each step's cover is admissible on the CURRENT cert, the union is not;
-cross-checked: the step cover's first err equals the rows' appended point
-A[k] at every step); compute its errs-set over the 2^n enumeration; then
-decide, per errs point, whether EVERY valid pair errs there
-(`ErrsChoice`) and whether every valid pair errs at the first err
-(`MisclassAt`), plus the stronger all-fresh-points form (the probe's
-analogue). HONEST CAVEATS, carried: the instrument enumerates support-≤2
-gates only — a NO verdict is GENUINE (the falsifying pair is a real Lean
-(F)-pair, as at the probe); a YES verdict is window-relative (a wider gate
-class could kill it); the class IS complete at the window, so the window
-verdicts are exact AT the window's class. NO P vs NP claim anywhere; a NO
-at a rung is a banked negative, exactly as at the probe.
+**THE BANKED NEGATIVES:**
+
+- THE UPWARD DIRECTION IS FALSE (`reachDag_not_upward`, exhibit `upEx`):
+  reachability closes downward along the ref edges, never upward — a
+  reachable gate's consumers can dangle;
+- THE MASKED-CUT FALSIFIER DOES NOT FIRE: the pricing's form-(a) falsifier
+  (a reachable-but-masked cut) is UNCONSTRUCTIBLE at the pure-alias encoding
+  — `reachDag_sound` + `evalDagCut_true` kernel-refute its constructibility.
+  THE HONEST BOUNDARY: the boundary is the ENCODING's boundary — masking
+  lives where gates compose over OTHER GATES' values (the gate-input-edge
+  class, S3-D1's `d4InnerBudget` lever territory), not in the alias class.
+  The reachability side condition ALONE (no pointed wiring gloss needed)
+  carries the S2 backward direction at this encoding — a real
+  simplification for Piece 2.
+
+**WHAT STAYS OPEN (carried, never claimed):**
+
+- THE RESISTANCE SIDE (the pricing's named open question): whether the
+  witness-set certificate survives the REPAIRED cut form — this session
+  banks the repaired form's CLOSURE as a conditional, not the certificate's
+  survival;
+- PIECE 2's falsifier test passes its pre-check: `cutEx`'s cut gate is
+  excluded by `ReachDag` (`cutEx_notReach0`, `cutEx_S_all_unreachable`) and
+  the repaired form closes on it — the full re-fire of `cutTransfer_breaks`
+  through the repaired form is Piece 2's work;
+- the dichotomy half at the every-gate-shared DAG (Piece 3's falsifier
+  shape) awaits the DAG-class step machinery.
+
+**NO STATEMENT WAS WEAKENED, AND NO P vs NP CLAIM IS MADE ANYWHERE:** every
+schema, measure, predicate and datum above is a FILTER on the receipts and
+the rows, never a claim about SAT or circuits. A rung that fails is a banked
+negative.
 -/
 
 end B5K

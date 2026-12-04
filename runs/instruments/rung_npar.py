@@ -30,6 +30,7 @@ Usage: python rung_n14.py [S0] [S1] [workers]  (default: 1 .. 13, 4)
 """
 import os
 import subprocess
+import gc          # THE RUN-469 MEMORY PATCH: the per-step churn must be returned (run 418's gc patch, re-marked)
 """The greedy is self-contained per-s, so the rungs are independent; the orchestrator spawns
 each rung as its own SUBPROCESS (the single-mode run). Children skip the n=12 cross-check
 (the parent already ran it) via the RUNG_N14_NOCHECK env flag."""
@@ -125,7 +126,7 @@ def covers_flags(x):
     f = _FLAG_CACHE.get(x)
     if f is None:
         f = vec_covers_flags(Z, O, N, x)
-        if len(_FLAG_CACHE) >= 64:      # 64 x 4.78 MB ~ 306 MB bound on the cache
+        if len(_FLAG_CACHE) >= 32:      # THE RUN-469 MEMORY PATCH: 64 -> 32 (306 MB -> 153 MB bound)
             _FLAG_CACHE.clear()
         _FLAG_CACHE[x] = f
     return f
@@ -202,12 +203,40 @@ def packing_lp(on_pts, off_pts):
     return -float(res.fun), w
 
 
+def greedy_cover_live(A, s):
+    """THE GREEDY-FIRST ACCELERATOR (run 469, s2_sweep's validated pattern): the errs step
+    needs A VALID s-cover, NOT the minimal one. A is the on-points x live-patterns CSR;
+    per iteration pick the live pattern covering the most uncovered ON points (~ms each,
+    vectorized column sums). Returns the chosen live-pattern indices, or None when the
+    greedy exceeds s - the MILP then decides (its None is the exact no-s-cover certificate
+    -> the WITNESS verdict, semantics unchanged)."""
+    rem = np.ones(A.shape[0], dtype=bool)       # the uncovered ON points
+    chosen = []
+    A_c = A.tocsr()
+    while rem.any():
+        if len(chosen) >= s:
+            return None                          # the greedy failed -> the exact MILP runs
+        cnt = np.asarray(A_c[rem, :].sum(axis=0)).ravel()   # coverage per live pattern
+        best = int(np.argmax(cnt))
+        if cnt[best] == 0:
+            return None                          # unreachable for live patterns, kept for safety
+        chosen.append(best)
+        rem &= np.asarray(A_c[:, best].toarray()).ravel() == 0
+    return chosen
+
+
 def integer_cover(on_pts, off_pts, s):
     """a minimum integer cover of the ON points by admissible patterns, via milp over the
     sparse incidence (the s argument is kept for interface parity with rung_n12_par.py).
     Columns are pruned to the patterns covering >= 1 ON point (exact: a zero column of the
     constraint matrix has objective cost 1 and no constraint benefit, so no optimal min-cover
-    uses it - the same cut HiGHS presolve makes)."""
+    uses it - the same cut HiGHS presolve makes).
+    GREEDY-FIRST (run 469): the greedy s-cover is tried FIRST (a valid s-cover suffices for
+    the errs step; the recorded cover may be non-minimal - the errs-set depends on the
+    cover's PREDICTION, not its minimality); the MILP runs only when the greedy fails.
+    Returns (cover, cause): cause is 'greedy(<=s)', 'milp-min' or 'gap-case' (the cover-
+    cause logger's tag: 'gap-case' = the MILP certified no integer s-cover while the LP's
+    nu* <= s - the fractional-window step the logger watches for)."""
     k = len(on_pts)
     adm = admissible_mask(off_pts)
     A_full = build_covers_matrix(Z, O, N, on_pts, adm=adm, flags_of=covers_flags)
@@ -215,12 +244,16 @@ def integer_cover(on_pts, off_pts, s):
     pat_idx = np.flatnonzero(keep)
     A = A_full[keep].tocsc().T.tocsr()          # on-points x live-patterns (the n12 form)
     m = A.shape[1]
+    # THE GREEDY-FIRST ACCELERATOR: the greedy first, the exact MILP only on failure.
+    g = greedy_cover_live(A, s)
+    if g is not None:
+        return [pattern_string(int(pat_idx[j]), N) for j in g], 'greedy(<=s)'
     res = milp(c=np.ones(m),
                constraints=LinearConstraint(A, lb=np.ones(k), ub=np.full(k, np.inf)),
                integrality=np.ones(m), bounds=Bounds(0, 1))
     if res.success:
-        return [pattern_string(int(pat_idx[j]), N) for j in range(m) if res.x[j] > 0.5]
-    return None
+        return [pattern_string(int(pat_idx[j]), N) for j in range(m) if res.x[j] > 0.5], 'milp-min'
+    return None, 'gap-case'
 
 
 # ---------- the errs-scan, vectorized over all 2^14 inputs ----------
@@ -244,21 +277,34 @@ def run_s(s):
     A = []
     verdict = None
     nu_out, w_out = None, None
+    causes = []          # THE COVER-CAUSE LOGGER (run 486): the per-step cover resolution tag
+    step_times = []      # THE RUN-486 VISIBILITY PATCH: the per-step wall times (the ETA datum)
     for step in range(1200):
+        gc.collect()     # THE RUN-469 MEMORY PATCH: the previous cycle's churn returned
+                         # (catches the LP-cycle transients regardless of the continue paths)
+        step_t0 = _t.perf_counter()
         on_pts = [x for x in A if T[x] == 1]
         off_pts = [x for x in A if T[x] == 0]
         if not on_pts:
             errs = [inputs[i] for i in np.flatnonzero(Tarr == 1)]
             A.append(errs[0])
+            print(f"s={s} step={step}: PHASE seed - A {len(A)}, "
+                  f"{_t.perf_counter() - step_t0:.1f}s", flush=True)   # VISIBILITY
             continue
         nu, w = packing_lp(on_pts, off_pts)
         if nu is not None and nu > s:
             verdict = f'WITNESS (nu* = {round(nu, 3)} > {s})'
             nu_out, w_out = nu, w
+            print(f"s={s} step={step}: PHASE witness-lp - A {len(A)} (ON {len(on_pts)}), "
+                  f"{_t.perf_counter() - step_t0:.1f}s", flush=True)   # VISIBILITY
             break
-        cover = integer_cover(on_pts, off_pts, s)
+        cover, cause = integer_cover(on_pts, off_pts, s)
+        causes.append(cause)
         if cover is None:
             verdict = 'WITNESS (no integer s-cover)'
+            print(f"s={s} step={step}: PHASE cover -> gap-case - A {len(A)} (ON {len(on_pts)}), "
+                  f"{_t.perf_counter() - step_t0:.1f}s (the MILP certified no s-cover while "
+                  f"nu* <= s: the fractional-window step)", flush=True)   # VISIBILITY + CAUSE
             break
         errs = [inputs[i] for i in np.flatnonzero(predict_all(cover) != (Tarr == 1))]
         if not errs:
@@ -266,11 +312,20 @@ def run_s(s):
             print(f"s={s}: COLLAPSE - the full-correct {s}-term DNF: {cover}", flush=True)
             break
         A.append(errs[0])
+        _dt = _t.perf_counter() - step_t0
+        step_times.append(_dt)
+        print(f"s={s} step={step}: PHASE grow ({cause}) - A {len(A)} (ON {len(on_pts)}, "
+              f"OFF {len(off_pts)}), errs {len(errs)}, {_dt:.1f}s", flush=True)   # VISIBILITY
+        if step % 10 == 9 and step_times:
+            _avg = sum(step_times[-10:]) / len(step_times[-10:])
+            print(f"s={s}: projected remaining ~{_avg * (1200 - step - 1) / 60:.1f} min at "
+                  f"the last-10 average {_avg:.1f}s/step", flush=True)          # VISIBILITY
     on_pts = [x for x in A if T[x] == 1]
     off_pts = [x for x in A if T[x] == 0]
     sep = [x for x in on_pts if w_out and w_out.get(x, 0) > 0.4]
     r = {'s': s, 'verdict': verdict, 'A': A, 'nu': nu_out, 'w': w_out,
-         'on': len(on_pts), 'off': len(off_pts), 'sep': sep}
+         'on': len(on_pts), 'off': len(off_pts), 'sep': sep,
+         'cover_causes': causes, 'step_times_s': [round(t, 2) for t in step_times]}
     with open('OUTPATH', 'a', encoding='utf-8') as f:
         f.write(_json.dumps(r) + '\n')
     print(f"s={s}: {verdict} | A size {len(A)} (ON {len(on_pts)}, OFF {len(off_pts)})", flush=True)
