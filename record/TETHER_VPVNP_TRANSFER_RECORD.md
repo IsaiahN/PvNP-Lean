@@ -20741,3 +20741,25 @@ replaced with "30 GB" (2 occurrences), the note records the
 user's rationale, the 12 GB free-RAM floor untouched; the
 35-minute cadence preserved (aut_241d31c06001PlhFkIJC7WidQ5).
 - No P vs NP claim. Circle unchanged.
+
+RUN 578 - THE ATTRIBUTION CORRECTED (the user's correction; the
+earlier statement is NOT deleted - the correction banks beside
+it). WHAT I SAID: the Block5q per-window chunking was "per the
+WATSON verdict (split it rather than search, Fig 9 :4-5)".
+WHAT THE USER CORRECTED: ***THE SPLIT WAS FOR CRASH RESILIENCE
+- in case it crashed so we would not lose data***. THE HONEST
+READING: the chunking is the EARLY-WRITE / PER-SECTION DISCIPLINE
+(the on-disk file is the crash-resilient artifact; a crash loses
+minutes, not the work) that already saved both crashes; the
+WATSON's "split it rather than search" governs DIRECTION
+questions (whether to keep searching a frame), NOT compile
+engineering. SAME WORD, TWO MODELS - I read the figure line onto
+the wrong operation (the seat-reasoning lesson: words carry
+models, name what they count or do). NOTHING IN THE PLAN CHANGES:
+the per-window files remain the crash-resilient units; with the
+30 GB ceiling the session MAY consolidate back to the full-file
+compile, but the chunked artifacts stay on disk either way. THE
+HEARTBEAT'S WATSON NOTE to be read with this correction: G4 and
+the frontier items are WATSON-held (genuine direction questions);
+the Block5q compile structure is a CRASH-RESILIENCE decision.
+- No P vs NP claim. Circle unchanged.
