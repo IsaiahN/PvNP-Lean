@@ -17,6 +17,23 @@
    "F-A4": "the FULL-A reading (p in cert) never counts as a supply datum (err-frac 0 by definition) - the sweep runs the ENTERING cert form only and flags in-cert points"
   }
  },
+ "function_identity_class_checks": {
+  "('w2', 6)": {
+   "base_gates_checked": 164,
+   "members_function_checked": 108203,
+   "mismatches": 0
+  },
+  "('w2', 8)": {
+   "base_gates_checked": 298,
+   "members_function_checked": 1018507,
+   "mismatches": 0
+  },
+  "('w1', 8)": {
+   "base_gates_checked": 18,
+   "members_function_checked": 595,
+   "mismatches": 0
+  }
+ },
  "census_sweep": [
   {
    "n": 6,
@@ -18855,5 +18872,5 @@
    }
   }
  },
- "runtime_total_s": 40.4
+ "runtime_total_s": 42.2
 }

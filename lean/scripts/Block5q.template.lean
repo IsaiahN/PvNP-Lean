@@ -1085,9 +1085,12 @@ theorem F6s2_defeats3 : ∀ pr ∈ Fpairs6s2,
   have h := B5L.all_extract (fun pr => (List.range 5).all (fun k =>
     evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))
     Fpairs6s2 F6s2_sound_true pr hpr
-  rw [all_atD false _ (List.range 5) h k (List.mem_range.mpr hk), hget,
-    certLab6_at k hk]
-  exact beq_iff_eq.mp h
+  have h' := B5L.all_extract
+    (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)
+    (List.range 5) h k (List.mem_range.mpr hk)
+  rw [certLab6_at k hk] at h'
+  rw [← hget]
+  exact beq_iff_eq.mp h'
 
 /-- The ≤1 resistance datum at the entering certificate (the receipts' hcert1's
 function-level evidence, kernel-checked: no census gate is correct on cert6s2). -/
@@ -1168,9 +1171,12 @@ theorem F6s3_defeats3 : ∀ pr ∈ Fpairs6s3,
   have h := B5L.all_extract (fun pr => (List.range 5).all (fun k =>
     evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))
     Fpairs6s3 F6s3_sound_true pr hpr
-  rw [all_atD false _ (List.range 5) h k (List.mem_range.mpr hk), hget,
-    certLab6_at k hk]
-  exact beq_iff_eq.mp h
+  have h' := B5L.all_extract
+    (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)
+    (List.range 5) h k (List.mem_range.mpr hk)
+  rw [certLab6_at k hk] at h'
+  rw [← hget]
+  exact beq_iff_eq.mp h'
 
 /-- **THE EMITTED (F)-CLASS at n = 8 s = 3** (40 pairs — the banked N,
 reproduced; every pair errs at the entering point, dodge = 0). -/
@@ -1239,9 +1245,12 @@ theorem F8s3_defeats3 : ∀ pr ∈ Fpairs8s3,
   have h := B5L.all_extract (fun pr => (List.range 15).all (fun k =>
     evalRich (pairCirc pr.1 pr.2) (cert8s3.getD k []) == atB certLab8s3 k))
     Fpairs8s3 F8s3_sound_true pr hpr
-  rw [all_atD false _ (List.range 15) h k (List.mem_range.mpr hk), hget,
-    certLab8s3_at k hk]
-  exact beq_iff_eq.mp h
+  have h' := B5L.all_extract
+    (fun k => evalRich (pairCirc pr.1 pr.2) (cert8s3.getD k []) == atB certLab8s3 k)
+    (List.range 15) h k (List.mem_range.mpr hk)
+  rw [certLab8s3_at k hk] at h'
+  rw [← hget]
+  exact beq_iff_eq.mp h'
 
 /-- **THE VACUITY at n = 8 s = 2 (the banked datum, SINGLE heads):** the emitted
 (F)-class is EMPTY — the census product's cert-correct class is empty at this

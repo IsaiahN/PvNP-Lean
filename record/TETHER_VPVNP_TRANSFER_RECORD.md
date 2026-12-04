@@ -18581,3 +18581,32 @@ LOAD 1 (the misclassification clause over the repaired (F)-pairs)
 - Piece A's supply check (dag_supply in flight). THE LANES: K7 +
 Block5q + DAG-SUPPLY (Piece A) + the sweep - FOUR tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 516 - PIECE A LANDED (verified: the bank at dag_supply.json, 507
+KB, 42.2s, all filter/block/cross checks clean) - THE DAG-CLASS
+SUPPLY CHECK'S VERDICTS: (1) THE WINDOW-WISE DISCHARGE'S DATA HALF
+CLOSES AT (6,2), (6,3), (8,3) - the computed entering p named,
+err-frac 1.000, DODGE 0: trackInvDag_step instantiates there with
+the SUPPLIED datum; (2) THE S=1 WALL IS CLASS-DEPENDENT AND IT
+DOES NOT SURVIVE THE TRACK'S OWN W=1 CLASS: the (6,1)/(8,1)
+NOT-SUPPLIED verdicts are walls of the w=2 census class; at the
+DAG track's own support-1 class the A5 window's rung-1 -> 2 step
+is RE-OPENED (supply at every s, entering point included); Piece
+C banks the rung-1 wall as a w=2-class wall, NOT a track wall;
+(3) (8,2) closes vacuously at the primary class (the empty
+quantification, per the banked vacuity rule); (4) Piece C's
+consumption shape unchanged from the breakdown's F3 - the data
+now exist at the sampled rungs to instantiate it. THE FALSIFIER
+OUTCOMES: F-A1 did not fire (no dodgers at the entering point in
+the w=1 class at any s); F-A2 fires at the s=1 rungs only (the
+honest wall, the whole-space sweep); F-A3/F-A4 honored. PIECE C
+SPAWNED (ses_dc092237effetEOFAkcwPsqcc0: Block5u.lean - the
+one-clause obligation + the window-wise discharge consuming
+Pieces A+B's data: SelDagObl <=> the one clause (the load-2 free
+at the invariant certs via selDagObl_load2_of_CertInvDag) + the
+window-wise discharge at the emitted windows (n=6 s=2,3 and n=8
+s=3; the s=1 wall's honest form: the w=2-class wall named, NOT a
+track wall). THE LANES: K7 + Block5q + DAG-SUPPLY landed + PIECE C
++ the sweep - the board full; PIECE C = the SelDag discharge's
+completion.
+- No P vs NP claim. Circle unchanged.
