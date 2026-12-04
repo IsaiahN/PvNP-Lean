@@ -17125,3 +17125,26 @@ instantiation); filling it closes stall_failure_explained_lp_Q
 outright - STEP 1'S FRACTIONAL PIECE COMPLETE. STILL IN FLIGHT:
 DAGSWEEP, NV-S2, PROBE, the sweep (2 workers).
 - No P vs NP claim. Circle unchanged.
+
+RUN 478 - SUBAGENT NV-S2 LANDED (verified: exit 0 in 0.01s, the bank at
+s2_pairwise.json, 6 rungs, crosscheck ALL MATCH): THE S2
+BATCH-ESCAPE'S PER-PAIR WITNESS CHECK - FAILS AT EVERY RUNG. THE
+DECISIVE DATUM: (1) at the shallow rungs (n=6 all s; n=8 s=1): max
+pair agreement M = 2 but the cover gate needs h_g = 3 -> pool 0;
+(2) at the deep rungs (n=8 s=2,3): THE PAIR STRUCTURE ALMOST
+CARRIES IT - M = 7 at the near-ball pair, witnessing 31 of 32 gates
+(pools up to h_g = 7) - but THE ESCAPE GATE (wires [1,7], the same
+Lean escapeGate exhibit) needs h_g = 8 > 7: DISTINCT POINTS CANNOT
+AGREE ON ALL 8 BITS, so no per-pair witness can exist BY THE HEAD'S
+OWN FORM. THE OVERALL VERDICT: PairwiseDataS2's data form is NOT
+satisfiable empirically at any falsified rung - THE S2 RUNG-LIMIT
+DEEPENS: Route B is not viable on this sample (a banked negative,
+never a proof - the filter status held). THE IMPLICATION FOR THE
+S2-SIDE: the placement-based selection transfer (the S0 Route B's
+analogue) is honestly closed at the sampled S2 windows; the
+SelAC0 discharge joins the open-items list with the named reason -
+the S2-side's selection needs a different mechanism (the design
+question, queued with the S2 reformulation's machinery banked).
+THE PARALLEL LEDGER: K7 (the Farkas lemma - step 1's last lemma)
++ DAGSWEEP + PROBE + the sweep (2 workers) - FOUR tracks.
+- No P vs NP claim. Circle unchanged.
