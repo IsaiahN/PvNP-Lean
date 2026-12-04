@@ -19224,3 +19224,27 @@ awaiting the sweep's rows (the detached, OOM-guarded sweep
 grinding s=19-24 WITH the cover-terms recording); step 3 one
 line from SelC; step 5 gated on 4.
 - No P vs NP claim. Circle unchanged.
+
+RUN 534 - THE SELF-AUDIT PROTOCOL RUN (the eight checks): (1) THE
+LANDING CHECK: no new landings; THE SWEEP HEALTHY AND DEEP IN
+THE GRIND (detached; s=22/24 at step 21, A=22, errs 33608 ->
+17209, ~25s/step the deep rungs' honest pace; no resolutions
+yet - OUTPATH still 29); BLOCK5Q'S SESSION SURVIVED THE SERVER
+RESTART AND RESUMED ITS COMPILE (two lean processes at ~19.6 GB
+each, started 01:34 right after the restart; Block5q.lean 1.4 MB
+- the emitted-class file's decide-heavy elaboration; the memory
+picture ~39 GB lean + ~6 GB sweep on the 56 GB machine - THE OOM
+GUARD IS NOW THE PROTECTION WORKING AS DESIGNED; no kill - the
+compile is the work). (2) THE BUNDLED-QUESTIONS SCAN: clean. (3)
+THE WATSON TRIGGER: not triggered (Block5q's session alive -
+file written ~50 min ago, the compile actively grinding -
+progressing not stalled). (4) THE FRESHNESS SELF-CHECK: within
+threshold. (5) THE PARALLEL-SLOT CHECK: the board full (Block5q,
+G2-PREP, the sweep); no spawns. (6) THE TIME AUDIT: the sweep
+progressing at the honest pace; Block5q's compile heavy but
+legitimate; no new long-runners. (7) THE HICCUPS ASSESSMENT: no
+new hiccups. (8) THE LONG-HORIZON CHECK: no unsplit grinds. THE
+LADDER: STEP 1 DONE; step 2 awaiting the sweep's rows (the
+detached OOM-guarded sweep grinding s=19-24 with the cover-terms
+recording); step 3 one line from SelC; step 5 gated on 4.
+- No P vs NP claim. Circle unchanged.
