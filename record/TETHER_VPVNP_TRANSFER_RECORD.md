@@ -18484,3 +18484,46 @@ running; the sweep's children grinding. (7) THE HICCUPS ASSESSMENT:
 no new hiccups. THE BOARD: K7 + Block5q + SELDAG-BREAKDOWN + the
 sweep - FOUR tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 513 - THE SELDAG BREAKDOWN LANDED (verified: the bank at
+seldag_breakdown.json) + PIECES A AND B SPAWNED IN PARALLEL (the
+recommended order: A parallel B, then C). THE BREAKDOWN'S
+STRUCTURAL FINDINGS: (1) F1 - THE DAG CLASS'S FUNCTION-LEVEL
+IDENTITY: a DAG circuit's function is a flat OR of its reachable
+MidRich leaves - THE SAME FUNCTION CLASS AS THE RICH CLASS;
+sharing and dead gates representational only - THE CORRECTED
+CENSUS BANK IS ALREADY THE CLASS-LEVEL DATUM FOR LOAD 1 (exact via
+the padding closure). (2) F2 - LOAD 2 IS PROVABLE AT THE INVARIANT
+CERTS: the noCutEx falsifier's mechanism is outs-empty =>
+constant-FALSE => nothing reachable, BUT an invariant cert
+contains an ON point (the constant-FALSE circuit errs at it), so
+an outs-empty circuit is NEVER cert-correct inside SelDag's
+quantifier; given outs nonempty, an out is reachable and
+cutRestSize [j] c = s - LOAD 2 CLOSES AS STATED; the falsifier
+dichotomy_half_dies STAYS BANKED - RE-SCOPED: a DOMAIN MISMATCH
+not a refutation (its cert [zeros 8] fails ResistsDag - it
+falsifies only the bare-universal reading; of the three honest
+options, (iii) resolves vacuously-positive, (i)/(ii) unnecessary
+for load 2). (3) F3 - LOAD 1 HONESTLY RESTATES TO ONE CLAUSE:
+every cert-correct (s+1)-gate DAG circuit errs at the entering
+point - with which the step closes directly; NOT a weakening (the
+repaired-pair machinery stays banked as the interpretive layer).
+THE PARALLEL EVIDENCE READ CELL-BY-CELL: the corrected census
+SUPPLIED at s >= 2 (err-frac 1.000, dodge 0), NOT SUPPLIED at s=1
+(the dodgers named 48/716, 72/1392), the FULL-A cells trivial,
+the empty cells vacuous - THE SAME WALL SHAPE the S2-side Route B
+carries. THE RECOMMENDED ORDER: Piece B (the load-2 lemma + the
+falsifier re-scope, 1 Lean session: Block5t) SPAWNED
+(ses_dc09f926cffeCi9f0MIkniauDL); Piece A (the DAG-class supply
+check: the arbitrary-p sweep + the A5-window run + the
+function-identity cross-check, 1 data session: dag_supply.py)
+SPAWNED (ses_dc09f9269ffeE4c7UT8WrHOS4m); Piece C (the one-clause
+obligation + the window-wise discharge) after A+B; Piece D (the
+falsifiers pre-registered, 0 sessions - this bank). THE WATSON
+RECORD: figures decide (Fig 9 split-don't-search; Fig 8 different
+facts/different instructions - extended by the domain-mismatch
+resolution; Fig 6 reach is derived; Fig 9 the witness is
+imported), CEGIS corroborates at the method level, no conflict.
+THE LANES: K7 + Block5q + SELDAG-BREAKDOWN-PIECES-A/B + the sweep -
+the board full.
+- No P vs NP claim. Circle unchanged.

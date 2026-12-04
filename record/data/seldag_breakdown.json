@@ -1,0 +1,141 @@
+{
+ "meta": {
+  "instrument": "the SelDag discharge's WATSON breakdown (the pre-grind decomposition, self-audit check 8) - session spawned from the transfer record run 512",
+  "the_question": "the S3-D3 chain's carried item: the SelDag discharge (the certificate's survival under the repaired form). WHAT does discharging SelDag require, what are the pieces, what does each piece's outcome bank - THE DECOMPOSITION, not the grind",
+  "terrain_sources": [
+   "LeanReceipts/LeanReceipts/Block5q2.lean (the SelDag obligation's exact form: SelDag/SelDagObl/misclassDag/cutReprDag/DefPairFDagRep/certInvDag_extend/dichotomy_half_dies/noCutEx + both banked bases)",
+   "LeanReceipts/LeanReceipts/Block5h.lean (the DAG encoding: DagGate.leaf/ref, dagGateVal, evalDag, outs, houtb, hwf)",
+   "LeanReceipts/LeanReceipts/Block5j.lean + Block5l.lean (the constructive selection's banked forms: the errs-point witness COMPUTED, freshness DERIVED, the misclassification named as the data obligation, the selection-rule form ErrsChoice)",
+   "record/data/intersection_correct.json (the S2-side's corrected cert-correct-class intersection, all 6 census runs read cell-by-cell)",
+   "record/data/q1b_intersection_results.json (the S2-side's Q1b instrument: errsChoice/freshPointExists at the toy steps)",
+   "record/data/dnf_intersection.json (the S0-side parallel contact: the FULL reading EMPTY everywhere - the gap selection-mechanism-shaped; NEW/REPAIR nonempty)",
+   "figures_text.txt (the Tether figures' text), TETHER_VPVNP_TRANSFER_RECORD.md run 512 (the spawn record)"
+  ],
+  "honesty": "the decomposition, not the grind; falsifiers pre-registered per piece; every datum below is a FILTER on the banked receipts, never a claim about SAT or circuits. **There is NO P = NP claim and NO P != NP claim of any kind here or downstream. NO P vs NP claim anywhere.**"
+ },
+ "the_obligation": {
+  "form": "SelDag := forall s w n cert, CertInvDag s w n cert -> exists p, p ∉ cert /\\ p.length = n /\\ SelDagObl s w n cert p",
+  "two_loads": {
+   "load_1": "misclassDag s w n cert p: every REPAIRED (F)-pair (c, S) - DefPairFDagRep = cutRestSize S c = s /\\ (forall j in S, ReachDag c j) /\\ coversEdag S c cert /\\ the noOver gloss /\\ the hun gloss - errs at p (evalDag c p <> satOfBits p)",
+   "load_2": "every cert-correct (s+1)-gate DAG circuit admits a cut representation at rung s (cutReprDag s c) - the clause rich_decomp discharged for free at S2, named absent at the DAG class by no_cons_decomp",
+   "falsifier_banked": "dichotomy_half_dies (kernel-checked): the outs-empty every-gate-shared exhibit noCutEx is cert-correct on the all-OFF certificate [zeros 8] and admits NO cut representation at rung 2 - the load-2 clause is NON-VACUOUS as a bare universal over cert-correct circuits"
+  },
+  "consumption": "certInvDag_extend (PROVEN, conditional on exactly the two loads) closes the one-rung step; trackInvDag_step + the banked bases trackInvDag_zero/one + the conditional closures are banked; ONLY the selection's discharge is carried open"
+ },
+ "key_structural_findings": [
+  {
+   "finding": "F1 - THE FUNCTION-LEVEL IDENTITY of the DAG class",
+   "content": "A DAG gate is a leaf (midEvalR: a conjunction-form MidRich) or a ref (an ALIAS of an earlier gate - Block5h.dagGateVal), and evalDag = outs.any dagValOf. There is NO combinational structure between gates: a circuit's function is a FLAT OR of the MidRich leaves reachable from its outs - the same function class as the rich class at level <= L. Sharing (refs) and dead (unreachable) gates are purely REPRESENTATIONAL: they change the syntax and the size accounting, never the function.",
+   "consequence": "the DAG class's cert-correct size-(s+1) OR-functions = the corrected census class's OR-functions (the <=(s+1)-leaf class correct on cert), EXACTLY, via the padding closure (pad with dead gates to size exactly s+1; the function is unchanged) - so the corrected intersection bank (intersection_correct.json) IS the class-level datum for load 1 at the DAG class, no fresh enumeration needed; a direct DAG-enumeration cross-check remains the filter",
+   "receipts": "Block5h lines 110-218 (dagGateVal leaf/ref, evalDag = outs.any), Block5q2 line 776-778 (evalRich = gates.any midEvalR), noCutEx (dead refs: outs=[] -> constant-FALSE top, banked)"
+  },
+  {
+   "finding": "F2 - LOAD 2 IS PROVABLE AT THE INVARIANT CERTS (the dichotomy's falsifier is a DOMAIN-MISMATCH, not a refutation)",
+   "content": "THE CHAIN: (a) an invariant cert contains an ON point - ResistsDag cert s w n applied to the OUTS-EMPTY size-s circuit (s arbitrary well-formed leaves, outs = []; support/width side conditions trivial) forces an err point, and an outs-empty circuit is constant-FALSE (the banked evalDag_false_of_outs_nil), so satOfBits a = true; at s = 0 the same route via the banked outs_nil_of_size_zero; (b) an outs-empty circuit is constant-FALSE everywhere, hence NOT cert-correct on any invariant cert (it errs the ON point) - so the noCutEx failure mechanism (outs empty -> nothing reachable -> the cut side condition unsatisfiable) can never fire INSIDE SelDag's quantifier; (c) given outs nonempty, pick j in outs: houtb gives j < gates.length = s+1, ReachDag c j holds by the mem_out base, and cutRestSize [j] c = s (the filter-count form pinned by noCutEx_no_repr's proof term). Hence cutReprDag s c. QED.",
+   "resolution_of_the_honest_options": "option (iii) - the noCutEx-class circuits' separate handling - resolves VACUOUSLY-POSITIVE: outs-empty circuits are never cert-correct on an invariant cert, so they never reach the dichotomy's cert-correct half inside the step and need NO selection and NO separate analysis; option (i) (scope narrowing) and option (ii) (restatement) are NOT NEEDED for load 2 - it closes AS STATED, quantified as it is inside CertInvDag's hypothesis",
+   "dichotomy_half_dies_re_scoped": "the falsifier stays TRUE and stays banked: its certificate [zeros 8] is NOT a CertInvDag instance (ResistsDag fails there - the constant-FALSE circuits of every size are correct on the all-OFF cert), so it falsifies only the BARE-UNIVERSAL reading of load 2 (over arbitrary certs) and banks the load's non-vacuity; it does NOT obstruct SelDag's load 2",
+   "price": "1 Lean session: the ON-point lemma + the outs-nonempty lemma + the cutRestSize filter-count glue; all main ingredients already banked (outs_nil_of_size_zero, evalDag_false_of_outs_nil, notReach_of_noOuts, reachDag mem_out, houtb, cutRestSize's filter form)"
+  },
+  {
+   "finding": "F3 - LOAD 1 HONESTLY RESTATES TO ONE CLAUSE (certified by the step's own proof term)",
+   "content": "certInvDag_extend consumes the misclassification clause EXACTLY at the pairs (c, S) where c is the cert-correct circuit and S is the cut produced by load 2 (Block5q2 lines 613-619: hSel.1 c S <hrsize, hreach, defPairFDag_coversEdag ..., defPairFDag_noOver_of_reach ..., defPairFDag_hun ...>). A cert-correct circuit + a reachable singleton cut is promoted to a repaired (F)-pair by the banked forward half, and the err at p is read off. So the obligation the DATA must supply restates to the ONE clause: every cert-correct (s+1)-gate DAG circuit errs at the entering point p (load 1'). With load 1' the step's cert-correct half closes DIRECTLY (the witness is p; no cut needed), so the restated SelDag' is a SINGLE-load obligation: CertInvDag s w n cert -> exists p, p ∉ cert /\\ p.length = n /\\ (forall c, dagSize c = s+1 -> defeatsDag cert c -> evalDag c p <> satOfBits p).",
+   "status": "the restatement is NOT a weakening: given load 2's lemma (F2), the two-load form and the one-clause form are inter-derivable at the step; the one-clause form is the honest statement of what the selection argument must supply (it drops the repaired-pair detour the data never sees)",
+   "the_repaired_form_kept": "the repaired (F)-pair machinery (DefPairFDagRep, the forward half, the biconditionals) stays banked as the INTERPRETIVE layer - it is one derivation of WHY cert-correct circuits err (the cover + the glosses + the reach) - but the data obligation no longer runs through it",
+   "consequence": "the piece the data must answer is EXACTLY the S2-side's corrected-class question transplanted to the DAG class - and by F1 the transplanted question's class-level datum is ALREADY BANKED"
+  }
+ ],
+ "parallel_evidence_reading": {
+  "source": "record/data/intersection_correct.json (the corrected cert-correct-class check; read cell-by-cell across all 6 census runs x pool variants x cover forms)",
+  "class_alignment": "at census rung s the corrected class = the <=(s+1)-leaf flat-OR functions correct on cert = (by F1) the DAG class's cert-correct size-(s+1) functions, EXACT at the function level",
+  "verdicts": {
+   "s_1": "NOT SUPPLIED at both (6,1) and (8,1): err-frac 0.932961 (48 dodging of 716 pairs) at (6,1); 0.948276 (72 of 1392) at (8,1); the dodgers are NAMED in the bank (rep_dodging_pair per cell); the forall-form intersection over the cover's errs-set is EMPTY - no errs point of the cover carries the misclassification at rung 1",
+   "s_2_and_s_3": "SUPPLIED at every nonempty cell at the ENTERING cert form: err-frac 1.000, dodging_pairs 0, at (6,2) N=97566/2716/94850/2670, (6,3) N=18272276/46792/16871587/44076, (8,2) N=60 (FULL pools; the SINGLE pools empty), (8,3) N=414740/40/407558/40",
+   "full_A_cells": "err-frac 0.0 trivially (p IN cert -> every cert-correct pair is correct AT p by definition) - the cert-choice's effect, banked as the sensitivity datum, not a supply datum",
+   "vacuous_cells": "empty-class cells are VACUOUS under the banked vacuity rule (the empty forall-quantification), never supply data"
+  },
+  "dnf_parallel": "the S0-side's FULL reading EMPTY everywhere (dnf_intersection.json) - the gap is selection-MECHANISM-shaped, not class-shaped: restricting the heads' pool to the loop's own terms (NEW/REPAIR) re-opens the intersection there, mirroring B5L's honest conclusion that the supply reduces to the rest-value condition at the errs point",
+  "reading": "the DAG-class analogue of load 1' is LIKELY SUPPLIED at s >= 2 and LIKELY NOT at s = 1 - the same wall shape the S2-side Route B already carries (q1b's errsChoice/freshPointExists false at the (6,1) steps)"
+ },
+ "pieces": {
+  "piece_B_load_2_lemma": {
+   "what": "the load-2 Lean lemma at the invariant certs (F2's chain), plus the re-scoping note on dichotomy_half_dies",
+   "instrumentable": "YES - pure Lean over banked receipts, no data",
+   "price_sessions": 1,
+   "banks_on_success": "theorem: invariant-cert ON-point lemma; outs-empty circuits never cert-correct on invariant certs; cutRepr_of_defeats (load 2 closes as stated); dichotomy_half_dies re-scoped in the honesty ledger (non-vacuity of the bare universal; no contradiction)",
+   "banks_on_failure": "the named wall: which link fails (the ON-point route's witness-circuit side conditions, or the cutRestSize count form) - a banked negative re-scoping load 2 to option (i)/(ii)",
+   "falsifiers_pre_registered": [
+    "F-B1: the ON-point route needs the outs-empty witness circuit to satisfy dagSupportW/dagWidth - construct it from 0-wire leaves if MidRich admits them (support 0), else 1-wire leaves (support 1 <= w for the track's w >= 1); if neither form is well-formed at the track's w, the lemma re-scopes and the re-scope is banked",
+    "F-B2: cutRestSize's filter-count form is pinned by noCutEx_no_repr's proof term ((List.range n).filter (not mem S)).length - if the pinned form differs, the glue re-derives",
+    "F-B3: the mem_out reachability base must give ReachDag c j for j in outs verbatim (banked reachDag_inv's constructor list - checked)"
+   ]
+  },
+  "piece_A_load_1_supply_datum": {
+   "what": "the one-clause obligation's window data: does SOME fresh point p carry the misclassification (every cert-correct (s+1)-gate DAG circuit errs at p)?",
+   "instrumentable": "YES - one data session; the class-level census part is a CROSS-CHECK of the already-banked corrected class (F1), not a fresh enumeration",
+   "price_sessions": 1,
+   "the_check": [
+    "(a) THE ARBITRARY-P SWEEP at the census windows (n=6/8, s=1..3, the corrected bank's deduped classes): for EVERY fresh point p (p not in cert, 2^n - |cert| candidates), the err-frac of the cert-correct class at p; SUPPLIED iff err-frac = 1.000 for some p; the errs-set points are already ledgered - the sweep extends to ALL fresh points, since SelDag asks for SOME p, and freshness is a direct membership check at the windows (the loop's exhibit discipline stays: the witness is imported, never derived from nothing)",
+    "(b) THE TRACK'S OWN WINDOW run: (w=1, n=8, cert=A5's four points, entering candidate = the loop's errs point 10100000) - the support-1 leaf class is SMALLER than the census's w=2 head pool, so the s=1 NOT-SUPPLIED verdict must be re-checked at the track's own class before it is banked as the rung-1 wall",
+    "(c) THE FUNCTION-IDENTITY CROSS-CHECK: sample syntactic DAG circuits WITH refs (sharing and dead gates included), compute their OR-functions, verify membership in the corrected bank's deduped class lists, and verify the lifting direction (every class member lifts to a cert-correct size-(s+1) DAG by padding); the fire-set grouping and the block checks mirror intersection_correct.py's filter_check"
+   ],
+   "banks_on_success": "SUPPLIED cells at s >= 2 (err-frac 1.000, dodge 0, named p) -> the window-wise discharge's data half closes at those rungs; the s=1 wall (if it persists at w=1) banked as the honest status, mirroring the S2-side Route B's wall",
+   "banks_on_failure": "the dodgers named per cell (which cert-correct circuits are correct at p, their leaf structure) - a banked negative at the window; the ∀-SelDag stays open as always",
+   "falsifiers_pre_registered": [
+    "F-A1: dodgers at the entering point in the track's OWN w=1 class at s >= 2 (would flip the census transfer to a named wall; the corrected bank says dodge 0 at the w=2 class - the re-check is exactly why the run is priced)",
+    "F-A2: the arbitrary-p sweep finds NO fresh p with err-frac 1.000 at any s >= 2 window (the one-clause obligation's window-wise discharge FAILS there - the honest wall, named; never glossed as supplied)",
+    "F-A3: empty-class cells banked VACUOUS under the banked vacuity rule, never as data",
+    "F-A4: the FULL-A reading (p in cert) never counts as a supply datum (err-frac 0 by definition - the cert-choice sensitivity)"
+   ]
+  },
+  "piece_C_assembly": {
+   "what": "the discharged SelDag's consumption: the restated one-clause obligation (SelDag') + the window-wise discharge of the DAG-class track at the sampled rungs",
+   "instrumentable": "YES - Lean, after A+B",
+   "price_sessions": 1,
+   "the_check": "re-prove certInvDag_extend from load 1' alone (the hcor branch reads the err off the circuit directly; two-line change, verified against the banked proof term); restate SelDag' in B5q2's packaging shape; instantiate trackInvDag_step at the sampled windows with the computed p and the SUPPLIED datum; bank the s=1 wall as the honest status note (the track's rung-1 -> 2 step blocked at the toy windows unless the w=1 re-check re-opens it)",
+   "banks_on_success": "TrackInvDag 2/3 at the sampled windows (Route-B-viability receipts at the DAG class, mirroring the S2-side's window-wise form) + the one-clause obligation banked as the honest carrier",
+   "banks_on_failure": "the assembly wall named at the exact clause",
+   "falsifiers_pre_registered": [
+    "F-C1: the restated obligation fails to close certInvDag_extend's hcor branch (would falsify F3's consumption reading; the banked proof term says otherwise - re-verify in Lean)",
+    "F-C2: the window-wise discharge's uniformity/separation clauses are NOT free at the DAG class (they are free per the banked Block4 wiring, Step.offSeparated_of_ne + Step.sep_extend_last - re-verified)"
+   ]
+  },
+  "piece_D_falsifier_bank": {
+   "what": "each piece's outcome banks a receipt or a named wall; the falsifiers above are PRE-REGISTERED (stated before the grind, per the pre-grind decomposition discipline)",
+   "price_sessions": 0,
+   "the_check": "this bank IS piece D's first installment; each session appends its per-piece outcome block to the record and to the transfer record's run ledger"
+  }
+ },
+ "recommended_order": [
+  "1. Piece B (1 Lean session) - the load-2 lemma; pure derivation over banked receipts, no data dependency, dissolves the 'is load 2 even true' question honestly",
+  "2. Piece A (1 data session) - the DAG-class supply check: the arbitrary-p sweep + the w=1 A5-window run + the function-identity cross-check; INDEPENDENT of Piece B (measures load 1' at the windows; can run in parallel with B)",
+  "3. Piece C (1 Lean session) - the restated obligation + the window-wise discharge; strictly after A+B",
+  "total: 3 sessions (A and B parallelizable; C after both)"
+ ],
+ "instrument_spawn_status": {
+  "confirmed_next_step": "YES - the analysis confirms the DAG-class supply check (Piece A's instrument) is decisive for the one-clause obligation and cheap (~1 session; the class-level part is a cross-check of the banked corrected class)",
+  "spawn_note": "this breakdown session carries no session-spawn tool; the instrument's exact spec is banked above (piece_A_load_1_supply_datum.the_check items a/b/c with the pre-registered falsifiers F-A1..A4) - the parent session spawns it directly against that spec, in parallel with Piece B"
+ },
+ "watson_record": {
+  "question": "does discharging SelDag require the load-2 clause's scope narrowing, the noCutEx class's separate handling, or the obligation's restatement - and what does each piece bank?",
+  "domain_census": [
+   "D1 load 2 (the circuit-reach domain): actors = circuits + cuts; currency = derivability from banked receipts; anchor = the Lean kernel",
+   "D2 load 1 (the selection domain): actors = cert-correct circuits + candidate entering points; currency = err-fractions at the toy windows; anchor = the enumerated class + the receipts' semantics",
+   "D3 the assembly: actors = the step's proof obligations; currency = which hypotheses the proof term consumes; anchor = Block5q2's proof text",
+   "D4 the record: actors = pre-registered falsifiers; currency = banked walls; anchor = record/data",
+   "order by dependency: D3 depends on D1 + D2; D4 runs through all"
+  ],
+  "tether_primary": [
+   "Fig 9 :1091-1092 'Disagreements that do not shrink with effort ... are not one hard question but several well-formed ones. Split it rather than search.' -> the decomposition mandate (this session)",
+   "Fig 8 :1065-1069 'Underivable-in-principle and unreachable-at-this-budget are different facts, and they issue different instructions.' -> the load-2 falsifier's narrowing frame: the analysis's finding adds a THIRD resolution the dichotomy does not name - the exhibit is OUTSIDE the quantifier's domain (its cert is not an invariant instance); check the domain before 'go outside' or 'more search'",
+   "Fig 6 :961-964 'What is recorded only grows. What is reachable is derived, and it can fall. A term is reachable if it is derivable under everything currently held.' -> the load-2 lemma rides exactly this: the outs-reachability is derivable from the banked receipts once the outs-empty case is excluded BY DERIVATION (the ON-point lemma)",
+   "Fig 9 :1106-1107 'the witness is always imported' -> the entering point's provenance discipline, honored by B5J/B5L and kept in the arbitrary-p sweep (freshness is a direct check at the windows)",
+   "triangulation: Fig 8 + Fig 9 + Fig 6, low overlap, agree on the shape (falsify -> re-census the domain -> derive or restate); the domain-mismatch resolution is an EXTENSION of Fig 8's two-way dichotomy, reported as such"
+  ],
+  "world_secondary": [
+   "Solar-Lezama, MIT 6.884 Lecture 17 notes (read): 'the counterexample has the effect of not just eliminating the offending program, but it rules out every other program that would have also failed on that same input' -> corroborates treating dichotomy_half_dies as a domain-refinement datum rather than a refutation",
+   "Alur et al., 'Program synthesis: challenges and opportunities', Phil Trans R Soc A 2017 (read): CEGIS 'uses an iterative process where each iteration performs inductive generalization based on counter-examples provided by a verification oracle' -> corroborates the pre-registered-falsifier loop's shape",
+   "Jha & Seshia, 'A theory of formal synthesis via inductive learning', Acta Informatica 2017 (read): the oracle-interface framing of counterexamples -> corroborates; no conflict found; corroboration is METHOD-level only - the verdict rests on the receipts"
+  ],
+  "verdict": "the SelDag discharge decomposes into: load 2 PROVABLE at the invariant certs (a domain-mismatch falsifier, not a refutation - option (iii) resolves vacuously-positive, options (i)/(ii) unnecessary for load 2); load 1 honestly RESTATED to the one clause 'every cert-correct (s+1)-gate DAG circuit errs at the entering point' (certified by the step's proof term), whose class-level datum is ALREADY BANKED by the corrected census (SUPPLIED at s >= 2 err-frac 1.000 dodge 0; NOT SUPPLIED at s = 1, dodgers named); the OPEN data are the arbitrary-p sweep and the track's own w=1 window; assembly 1 session after both. cost if wrong: one mispriced session (cheap; undoable); reversed by: F-B1..B3, F-A1..A4, F-C1..C2 above"
+ }
+}

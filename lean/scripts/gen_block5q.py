@@ -151,7 +151,7 @@ def build_class(n, w=2, s_max=3):
                 lvl2_masks=lvl2_masks, lvl2_reps=lvl2_reps,
                 lvl3_masks=lvl3_masks, lvl3_reps=lvl3_reps, census=census)
 
-def main():
+def build_all():
     checks = []
     def ck(name, got, want):
         ok = got == want
@@ -224,18 +224,20 @@ def main():
             rest_list = ([(C['base_masks'][i], (i, c0, c0)) for i in range(C['census']['gates'])]
                          + [(m, rep + (c0,)) for m, rep in zip(C['lvl2_masks'], C['lvl2_reps'])]
                          + [(m, rep) for m, rep in zip(C['lvl3_masks'], C['lvl3_reps'])])
-        # the (F)-class: heads x rests, cert-correct, split by the p-bit
+        # the (F)-class: heads x rests, cert-correct, split by the p-bit;
+        # head-major order (the Lean compatList's own scan order)
         heads = list(range(C['census']['gates']))
         F = []
         dodgers = []
-        for rm, rrep in rest_list:
-            for hi in heads:
-                pm = C['base_masks'][hi] | rm
+        for hi in heads:
+            hm = C['base_masks'][hi]
+            for j, (rm, rrep) in enumerate(rest_list):
+                pm = hm | rm
                 if (pm & ON) == ON and (pm & OFF) == 0:
                     if (pm >> p_idx) & 1:
-                        F.append((hi, rrep))
+                        F.append((hi, j, rrep))
                     else:
-                        dodgers.append((hi, rrep))
+                        dodgers.append((hi, j, rrep))
         pool = run['variants']['ENTERING']['pools']['PADDED_x_SINGLE']
         ck('n%d s%d F-class size' % (n, s), len(F) + len(dodgers),
            pool['N_cert_correct_pairs'])
@@ -313,10 +315,15 @@ def main():
     if nbad:
         sys.exit(1)
     print('ALL BANKED COUNTS REPRODUCED.')
+    return windows, sruns, iruns
 
+
+def main():
+    windows, sruns, iruns = build_all()
     import emit_block5q
     emit_block5q.emit(windows, sruns, iruns,
-                      os.path.join(os.path.dirname(os.path.abspath(__file__)), 'block5q_data'))
+                      os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                   'LeanReceipts'))
 
 if __name__ == '__main__':
     main()
