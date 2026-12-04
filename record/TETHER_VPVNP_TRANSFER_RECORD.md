@@ -19190,3 +19190,37 @@ STEP 1 DONE; step 2 awaiting the sweep's rows; step 3 one line
 from SelC (gated on step 2); steps 4's machinery banked; step 5
 gated on 4.
 - No P vs NP claim. Circle unchanged.
+
+RUN 533 - THE SELF-AUDIT PROTOCOL RUN + THE SWEEP'S SECOND DEATH
+DIAGNOSED AND FIXED (the relaunch now DETACHED). THE EIGHT
+CHECKS: (1) THE LANDING CHECK: the sweep's background shell
+CANCELLED by a server restart (sh_23fe0093d001nh81G8FRe1djo6:
+"cancelled because the server restarted") - the relaunched sweep
+died to INFRASTRUCTURE, not to OOM (the OOM guard never got
+exercised; no rows landed; OUTPATH still 29). Block5q + G2-PREP
+still in flight (the subagent sessions survive the shell
+cancellation). (2) THE BUNDLED-QUESTIONS SCAN: clean. (3) THE
+WATSON TRIGGER: not triggered. (4) THE FRESHNESS SELF-CHECK: the
+header current (run 532). (5) THE PARALLEL-SLOT CHECK: the board
+(Block5q, G2-PREP, the sweep); the slot question unchanged (the
+two queued follow-ups' record context read-before-spawn). (6)
+THE TIME AUDIT: THE SWEEP RELAUNCHED - and the fix class
+upgraded. (7) THE HICCUPS ASSESSMENT: THE SWEEP'S SECOND DEATH -
+DIAGNOSIS: the sweep ran as a SESSION-ATTACHED background shell;
+a server restart kills it (the process tree tied to the session
+lifecycle). THE TETHER: the same guard-class gap AGAIN (run
+530's lesson was the OOM guard in the operator's head; THIS
+death: the LIFETIME guard missing - the machinery must survive
+infrastructure events, not just memory events). THE FIX CLASS:
+DETACHMENT - Start-Process with the output redirected to
+victory_lap_n16_sweep2.log/.err, the process tree independent of
+the session. THE PREVENTION: every long-running brute-force
+launch DETACHED from now on (the standing discipline addition).
+THE SWEEP RELAUNCHED DETACHED (parent PID 21168 at 01:45:56,
+three children bootstrapping at 01:46:57; the log streaming;
+the OOM guard live inside rung_npar.py). (8) THE LONG-HORIZON
+CHECK: no unsplit grinds. THE LADDER: STEP 1 DONE; step 2
+awaiting the sweep's rows (the detached, OOM-guarded sweep
+grinding s=19-24 WITH the cover-terms recording); step 3 one
+line from SelC; step 5 gated on 4.
+- No P vs NP claim. Circle unchanged.
