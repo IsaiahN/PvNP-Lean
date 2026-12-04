@@ -74,6 +74,7 @@ any kind here or downstream. NO P vs NP claim anywhere.**
 -/
 
 set_option maxHeartbeats 100000000
+set_option maxRecDepth 100000
 
 namespace B5Q
 
@@ -138,6 +139,11 @@ theorem mem_atG {l : List MidRich} {x : MidRich} (h : x ∈ l) :
     ∃ i, i < l.length ∧ atG l i = x :=
   mem_getD (d := G0) h
 
+/-- The all-extraction at an in-bounds index. -/
+theorem all_atD {α : Type} (d : α) (f : α → Bool) (l : List α)
+    (h : l.all f = true) (i : Nat) (hi : i < l.length) : f (l.getD i d) = true :=
+  B5L.all_extract f l h (l.getD i d) (getD_mem l d i hi)
+
 /-- The all-extraction at an in-bounds index, in the accessor's own form
 (gate lists). -/
 theorem all_atG (f : MidRich → Bool) (l : List MidRich) (h : l.all f = true)
@@ -184,7 +190,7 @@ def idxZip {α : Type} (d : α) (l : List α) : List (Nat × α) := idxFrom d 0 
 theorem idxFrom_getD {α : Type} (d : α) :
     ∀ (k : Nat) (l : List α) (i : Nat) (hi : i < l.length),
       (idxFrom d k l).getD i (0, d) = (k + i, l.getD i d) := by
-  intro k
+  intro k l
   induction l generalizing k with
   | nil => intro i hi; simp at hi
   | cons y ys ih =>
@@ -200,6 +206,7 @@ theorem idxFrom_getD {α : Type} (d : α) :
 theorem idxZip_mem {α : Type} (d : α) (l : List α) (i : Nat) (hi : i < l.length) :
     (i, l.getD i d) ∈ idxZip d l := by
   have h := idxFrom_getD d 0 l i hi
+  rw [Nat.zero_add] at h
   rw [h]
   exact getD_mem (idxFrom d 0 l) (0, d) i hi
 
@@ -255,10 +262,7 @@ theorem filterMap_some_mem {α β : Type} (f : α → Option β) :
         exact ih x y hzs hf
       | some yz =>
         rw [List.filterMap_cons_some hz]
-        rw [hz] at hf
-        injection hf with hyy
-        subst hyy
-        exact List.mem_cons_self
+        exact List.mem_cons_of_mem _ (ih x y hzs hf)
 
 /-! ### 1. THE CENSUS CLASSES (the finite-class form) -/
 
@@ -836,39 +840,39 @@ def restData6s2 : List ((Nat × Nat) × List Bool) := zipW restIdx6s2 restSig6s2
 
 /-- The head signatures ARE the actual evals on the six signature points. -/
 def headSigOk6 : Bool := headData6.all (fun e =>
-  (e.2.getD 0 false == midEvalR e.1 pt6_0) &&
-  ((e.2.getD 1 false == midEvalR e.1 pt6_1) &&
-  ((e.2.getD 2 false == midEvalR e.1 pt6_2) &&
-  ((e.2.getD 3 false == midEvalR e.1 pt6_3) &&
-  ((e.2.getD 4 false == midEvalR e.1 pt6_4) &&
+  (e.2.getD 0 false == midEvalR e.1 (cert6s2.getD 0 [])) &&
+  ((e.2.getD 1 false == midEvalR e.1 (cert6s2.getD 1 [])) &&
+  ((e.2.getD 2 false == midEvalR e.1 (cert6s2.getD 2 [])) &&
+  ((e.2.getD 3 false == midEvalR e.1 (cert6s2.getD 3 [])) &&
+  ((e.2.getD 4 false == midEvalR e.1 (cert6s2.getD 4 [])) &&
   (e.2.getD 5 false == midEvalR e.1 p6))))))
 
 theorem headSigOk6_true : headSigOk6 = true := by decide
 
 /-- The rest signatures ARE the actual evals on the six signature points. -/
 def restSigOk6s2 : Bool := restData6s2.all (fun e =>
-  (e.2.getD 0 false == evalRich (restOf6s2 e.1) pt6_0) &&
-  ((e.2.getD 1 false == evalRich (restOf6s2 e.1) pt6_1) &&
-  ((e.2.getD 2 false == evalRich (restOf6s2 e.1) pt6_2) &&
-  ((e.2.getD 3 false == evalRich (restOf6s2 e.1) pt6_3) &&
-  ((e.2.getD 4 false == evalRich (restOf6s2 e.1) pt6_4) &&
+  (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) &&
+  ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) &&
+  ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) &&
+  ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) &&
+  ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) &&
   (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))
 
 theorem restSigOk6s2_true : restSigOk6s2 = true := by decide
 
 theorem headSigOk6_extract (i : Nat) (hi : i < censusClass6.length) :
-    (headSig6.getD i []).getD 0 false = midEvalR (atG censusClass6 i) pt6_0 ∧
-    ((headSig6.getD i []).getD 1 false = midEvalR (atG censusClass6 i) pt6_1 ∧
-    ((headSig6.getD i []).getD 2 false = midEvalR (atG censusClass6 i) pt6_2 ∧
-    ((headSig6.getD i []).getD 3 false = midEvalR (atG censusClass6 i) pt6_3 ∧
-    ((headSig6.getD i []).getD 4 false = midEvalR (atG censusClass6 i) pt6_4 ∧
+    (headSig6.getD i []).getD 0 false = midEvalR (atG censusClass6 i) (cert6s2.getD 0 []) ∧
+    ((headSig6.getD i []).getD 1 false = midEvalR (atG censusClass6 i) (cert6s2.getD 1 []) ∧
+    ((headSig6.getD i []).getD 2 false = midEvalR (atG censusClass6 i) (cert6s2.getD 2 []) ∧
+    ((headSig6.getD i []).getD 3 false = midEvalR (atG censusClass6 i) (cert6s2.getD 3 []) ∧
+    ((headSig6.getD i []).getD 4 false = midEvalR (atG censusClass6 i) (cert6s2.getD 4 []) ∧
     (headSig6.getD i []).getD 5 false = midEvalR (atG censusClass6 i) p6))))) := by
   have h := B5L.all_extract
-    (fun e => (e.2.getD 0 false == midEvalR e.1 pt6_0) &&
-      ((e.2.getD 1 false == midEvalR e.1 pt6_1) &&
-      ((e.2.getD 2 false == midEvalR e.1 pt6_2) &&
-      ((e.2.getD 3 false == midEvalR e.1 pt6_3) &&
-      ((e.2.getD 4 false == midEvalR e.1 pt6_4) &&
+    (fun e => (e.2.getD 0 false == midEvalR e.1 (cert6s2.getD 0 [])) &&
+      ((e.2.getD 1 false == midEvalR e.1 (cert6s2.getD 1 [])) &&
+      ((e.2.getD 2 false == midEvalR e.1 (cert6s2.getD 2 [])) &&
+      ((e.2.getD 3 false == midEvalR e.1 (cert6s2.getD 3 [])) &&
+      ((e.2.getD 4 false == midEvalR e.1 (cert6s2.getD 4 [])) &&
       (e.2.getD 5 false == midEvalR e.1 p6))))))
     (zipW censusClass6 headSig6) headSigOk6_true
     (censusClass6.getD i G0, headSig6.getD i [])
@@ -878,18 +882,18 @@ theorem headSigOk6_extract (i : Nat) (hi : i < censusClass6.length) :
     beq_iff_eq.mp h.2.2.2.1, beq_iff_eq.mp h.2.2.2.2.1, beq_iff_eq.mp h.2.2.2.2.2⟩
 
 theorem restSigOk6s2_extract (j : Nat) (hj : j < restIdx6s2.length) :
-    (restSig6s2.getD j []).getD 0 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) pt6_0 ∧
-    ((restSig6s2.getD j []).getD 1 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) pt6_1 ∧
-    ((restSig6s2.getD j []).getD 2 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) pt6_2 ∧
-    ((restSig6s2.getD j []).getD 3 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) pt6_3 ∧
-    ((restSig6s2.getD j []).getD 4 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) pt6_4 ∧
+    (restSig6s2.getD j []).getD 0 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) (cert6s2.getD 0 []) ∧
+    ((restSig6s2.getD j []).getD 1 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) (cert6s2.getD 1 []) ∧
+    ((restSig6s2.getD j []).getD 2 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) (cert6s2.getD 2 []) ∧
+    ((restSig6s2.getD j []).getD 3 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) (cert6s2.getD 3 []) ∧
+    ((restSig6s2.getD j []).getD 4 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) (cert6s2.getD 4 []) ∧
     (restSig6s2.getD j []).getD 5 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) p6))))) := by
   have h := B5L.all_extract
-    (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) pt6_0) &&
-      ((e.2.getD 1 false == evalRich (restOf6s2 e.1) pt6_1) &&
-      ((e.2.getD 2 false == evalRich (restOf6s2 e.1) pt6_2) &&
-      ((e.2.getD 3 false == evalRich (restOf6s2 e.1) pt6_3) &&
-      ((e.2.getD 4 false == evalRich (restOf6s2 e.1) pt6_4) &&
+    (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) &&
+      ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) &&
+      ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) &&
+      ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) &&
+      ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) &&
       (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))
     (zipW restIdx6s2 restSig6s2) restSigOk6s2_true
     (restIdx6s2.getD j (0, 0), restSig6s2.getD j [])
@@ -969,21 +973,26 @@ theorem compat6_bridge {g : MidRich} {rest : Ac0Rich} {i j : Nat}
   have hlab2 := certLab6_at 2 (by norm_num)
   have hlab3 := certLab6_at 3 (by norm_num)
   have hlab4 := certLab6_at 4 (by norm_num)
-  have hp0 : (midEvalR g pt6_0 || evalRich rest pt6_0) = satOfBits pt6_0 := by
-    show evalRich (pairCirc g rest) pt6_0 = satOfBits pt6_0
-    exact hF.2 pt6_0 (pt6_mem 0 (by norm_num))
-  have hp1 : (midEvalR g pt6_1 || evalRich rest pt6_1) = satOfBits pt6_1 := by
-    show evalRich (pairCirc g rest) pt6_1 = satOfBits pt6_1
-    exact hF.2 pt6_1 (pt6_mem 1 (by norm_num))
-  have hp2 : (midEvalR g pt6_2 || evalRich rest pt6_2) = satOfBits pt6_2 := by
-    show evalRich (pairCirc g rest) pt6_2 = satOfBits pt6_2
-    exact hF.2 pt6_2 (pt6_mem 2 (by norm_num))
-  have hp3 : (midEvalR g pt6_3 || evalRich rest pt6_3) = satOfBits pt6_3 := by
-    show evalRich (pairCirc g rest) pt6_3 = satOfBits pt6_3
-    exact hF.2 pt6_3 (pt6_mem 3 (by norm_num))
-  have hp4 : (midEvalR g pt6_4 || evalRich rest pt6_4) = satOfBits pt6_4 := by
-    show evalRich (pairCirc g rest) pt6_4 = satOfBits pt6_4
-    exact hF.2 pt6_4 (pt6_mem 4 (by norm_num))
+  have hp0 : (midEvalR g (cert6s2.getD 0 []) || evalRich rest (cert6s2.getD 0 []))
+      = satOfBits (cert6s2.getD 0 []) := by
+    show evalRich (pairCirc g rest) (cert6s2.getD 0 []) = satOfBits (cert6s2.getD 0 [])
+    exact hF.2 _ (pt6_mem 0 (by norm_num))
+  have hp1 : (midEvalR g (cert6s2.getD 1 []) || evalRich rest (cert6s2.getD 1 []))
+      = satOfBits (cert6s2.getD 1 []) := by
+    show evalRich (pairCirc g rest) (cert6s2.getD 1 []) = satOfBits (cert6s2.getD 1 [])
+    exact hF.2 _ (pt6_mem 1 (by norm_num))
+  have hp2 : (midEvalR g (cert6s2.getD 2 []) || evalRich rest (cert6s2.getD 2 []))
+      = satOfBits (cert6s2.getD 2 []) := by
+    show evalRich (pairCirc g rest) (cert6s2.getD 2 []) = satOfBits (cert6s2.getD 2 [])
+    exact hF.2 _ (pt6_mem 2 (by norm_num))
+  have hp3 : (midEvalR g (cert6s2.getD 3 []) || evalRich rest (cert6s2.getD 3 []))
+      = satOfBits (cert6s2.getD 3 []) := by
+    show evalRich (pairCirc g rest) (cert6s2.getD 3 []) = satOfBits (cert6s2.getD 3 [])
+    exact hF.2 _ (pt6_mem 3 (by norm_num))
+  have hp4 : (midEvalR g (cert6s2.getD 4 []) || evalRich rest (cert6s2.getD 4 []))
+      = satOfBits (cert6s2.getD 4 []) := by
+    show evalRich (pairCirc g rest) (cert6s2.getD 4 []) = satOfBits (cert6s2.getD 4 [])
+    exact hF.2 _ (pt6_mem 4 (by norm_num))
   unfold compat6 compatS
   rw [s0, r0, s1, r1, s2, r2, s3, r3, s4, r4, hp0, hp1, hp2, hp3, hp4,
     hlab0, hlab1, hlab2, hlab3, hlab4]

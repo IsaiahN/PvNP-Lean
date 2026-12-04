@@ -114,7 +114,7 @@ def rawEval (ws : List Nat) (tt : List Bool) (a : List Bool) : Bool :=
 theorem mem_getD {α : Type} {d : α} {l : List α} {x : α} (h : x ∈ l) :
     ∃ i, i < l.length ∧ l.getD i d = x := by
   induction l with
-  | nil => cases h
+  | nil => nomatch h
   | cons y ys ih =>
     rcases List.mem_cons.mp h with he | hys
     · exact ⟨0, by simp, by rw [he]; exact List.getD_cons_zero⟩
@@ -138,11 +138,17 @@ theorem mem_atG {l : List MidRich} {x : MidRich} (h : x ∈ l) :
     ∃ i, i < l.length ∧ atG l i = x :=
   mem_getD (d := G0) h
 
+/-- The all-extraction at an in-bounds index, in the accessor's own form
+(gate lists). -/
+theorem all_atG (f : MidRich → Bool) (l : List MidRich) (h : l.all f = true)
+    (i : Nat) (hi : i < l.length) : f (atG l i) = true :=
+  all_atD G0 f l h i hi
+
 theorem exists_false_of_all_eq_false {α : Type} (f : α → Bool) :
     ∀ (l : List α), l.all f = false → ∃ x, x ∈ l ∧ f x = false := by
   intro l
   induction l with
-  | nil => intro _; simp
+  | nil => intro h; simp at h
   | cons y ys ih =>
     intro h
     simp only [List.all_cons, Bool.and_eq_true] at h
@@ -187,14 +193,15 @@ theorem idxFrom_getD {α : Type} (d : α) :
     | zero => simp [idxFrom, List.getD_cons_zero]
     | succ i' =>
       have h1 : i' < ys.length := by simp only [List.length_cons] at hi; omega
-      rw [List.getD_cons_succ, idxFrom]
-      show List.getD (idxFrom d (k + 1) ys) i' (0, d) = _
-      rw [ih (k + 1) ys i' h1, List.getD_cons_succ]
+      show List.getD (idxFrom d (k + 1) ys) i' (0, d) = (k + (i' + 1), ys.getD i' d)
+      rw [ih (k + 1) ys i' h1]
+      simp
 
 theorem idxZip_mem {α : Type} (d : α) (l : List α) (i : Nat) (hi : i < l.length) :
     (i, l.getD i d) ∈ idxZip d l := by
-  rw [idxFrom_getD d 0 l i hi]
-  exact getD_mem (idxZip d l) (0, d) i hi
+  have h := idxFrom_getD d 0 l i hi
+  rw [h]
+  exact getD_mem (idxFrom d 0 l) (0, d) i hi
 
 theorem all_idxZip {α : Type} (d : α) (f : Nat × α → Bool) (l : List α)
     (h : (idxZip d l).all f = true) (i : Nat) (hi : i < l.length) :
@@ -1003,7 +1010,8 @@ theorem census8_fundist_true : census8_fundist = true := by decide
 
 theorem census6_fundist_mem (i j : Nat) (hi : i < censusClass6.length)
     (hj : j < censusClass6.length) (hij : i ≠ j) :
-    ¬ agreeInputs6 (atG censusClass6 i) (atG censusClass6 j) := by
+    ∃ a, a.length = 6 ∧
+      midEvalR (atG censusClass6 i) a ≠ midEvalR (atG censusClass6 j) a := by
   have hf := all_idxZip G0
     (fun e => (idxZip G0 censusClass6).all (fun f => e.1 == f.1 || !(agreeInputs6 e.2 f.2)))
     censusClass6 census6_fundist_true i hi
@@ -1012,8 +1020,20 @@ theorem census6_fundist_mem (i j : Nat) (hi : i < censusClass6.length)
   | true => exact absurd (beq_iff_eq.mp hb) hij
   | false =>
     rw [hb] at hf
-    simp only [Bool.false_or, Bool.not_eq_eq_eq_not, Bool.beq_eq] at hf
-    exact fun hcon => by rw [hcon] at hf; simp at hf
+    have hf2 : (!(agreeInputs6 (atG censusClass6 i) (atG censusClass6 j))) = true := by
+      simp only [Bool.false_or] at hf
+      exact hf
+    have hf3 : agreeInputs6 (atG censusClass6 i) (atG censusClass6 j) = false := by
+      cases hh : agreeInputs6 (atG censusClass6 i) (atG censusClass6 j) with
+      | true => rw [hh] at hf2; simp at hf2
+      | false => exact hh
+    obtain ⟨a, ha, hfa⟩ := exists_false_of_all_eq_false _ (B5J.inputsList 6) hf3
+    refine ⟨a, B5J.inputsList_uniform 6 a ha, fun hcon => ?_⟩
+    have ht := B5L.all_extract
+      (fun a => midEvalR (atG censusClass6 i) a == midEvalR (atG censusClass6 j) a)
+      (B5J.inputsList 6) hcon a (B5J.mem_inputsList 6 a ha)
+    rw [ht] at hfa
+    simp at hfa
 
 /-- (d) the dedup's completeness: every syntactic support-≤2 in-range gate's
 OR-function is represented — each match verified over all 2^n inputs (the
@@ -1040,11 +1060,12 @@ theorem census_class_correct_6 :
     census6_complete = true ∧
     (∀ g ∈ censusClass6, g.wires.length ≤ 2 ∧ ∀ i ∈ g.wires, i < 6) ∧
     (∀ i j, i < censusClass6.length → j < censusClass6.length → i ≠ j →
-      ¬ agreeInputs6 (atG censusClass6 i) (atG censusClass6 j)) := by
+      ∃ a, a.length = 6 ∧
+        midEvalR (atG censusClass6 i) a ≠ midEvalR (atG censusClass6 j) a) := by
   refine ⟨census6_len, census6_support_true, census6_fundist_true, census6_complete_true, ?_, ?_⟩
   · intro g hg
     obtain ⟨i, hi, hgi⟩ := mem_atG hg
-    have hs := all_atD G0 (fun e => e.2.wires.length ≤ 2 && e.2.wires.all (fun k => k < 6))
+    have hs := all_atG (fun e => e.2.wires.length ≤ 2 && e.2.wires.all (fun k => k < 6))
       censusClass6 census6_support_true i hi
     rw [hgi] at hs
     exact Bool.and_eq_true.mp hs
@@ -1054,27 +1075,14 @@ theorem census_class_correct_6 :
 theorem census_class_correct_8 :
     censusClass8.length = 298 ∧ census8_support = true ∧ census8_fundist = true ∧
     census8_complete = true ∧
-    (∀ g ∈ censusClass8, g.wires.length ≤ 2 ∧ ∀ i ∈ g.wires, i < 8) ∧
-    (∀ i j, i < censusClass8.length → j < censusClass8.length → i ≠ j →
-      ¬ agreeInputs8 (atG censusClass8 i) (atG censusClass8 j)) := by
-  refine ⟨census8_len, census8_support_true, census8_fundist_true, census8_complete_true, ?_, ?_⟩
-  · intro g hg
-    obtain ⟨i, hi, hgi⟩ := mem_atG hg
-    have hs := all_atD G0 (fun e => e.2.wires.length ≤ 2 && e.2.wires.all (fun k => k < 8))
-      censusClass8 census8_support_true i hi
-    rw [hgi] at hs
-    exact Bool.and_eq_true.mp hs
-  · intro i j hi hj hij
-    have hf := all_idxZip G0
-      (fun e => (idxZip G0 censusClass8).all (fun f => e.1 == f.1 || !(agreeInputs8 e.2 f.2)))
-      censusClass8 census8_fundist_true i hi
-    rw [all_idxZip G0 _ censusClass8 hf j hj] at hf
-    cases hb : i == j with
-    | true => exact absurd (beq_iff_eq.mp hb) hij
-    | false =>
-      rw [hb] at hf
-      simp only [Bool.false_or, Bool.not_eq_eq_eq_not, Bool.beq_eq] at hf
-      exact fun hcon => by rw [hcon] at hf; simp at hf
+    (∀ g ∈ censusClass8, g.wires.length ≤ 2 ∧ ∀ i ∈ g.wires, i < 8) := by
+  refine ⟨census8_len, census8_support_true, census8_fundist_true, census8_complete_true, ?_⟩
+  intro g hg
+  obtain ⟨i, hi, hgi⟩ := mem_atG hg
+  have hs := all_atG (fun e => e.2.wires.length ≤ 2 && e.2.wires.all (fun k => k < 8))
+    censusClass8 census8_support_true i hi
+  rw [hgi] at hs
+  exact Bool.and_eq_true.mp hs
 
 theorem syntMatch6_ok_true : (syntMatch6.all (fun k => k < censusClass6.length)) = true := by
   decide
@@ -8398,63 +8406,63 @@ def restData6s2 : List ((Nat × Nat) × List Bool) := zipW restIdx6s2 restSig6s2
 /-- The head signatures ARE the actual evals on the six signature points. -/
 def headSigOk6 : Bool := headData6.all (fun e =>
   (e.2.getD 0 false == midEvalR e.1 pt6_0) &&
-  (e.2.getD 1 false == midEvalR e.1 pt6_1) &&
-  (e.2.getD 2 false == midEvalR e.1 pt6_2) &&
-  (e.2.getD 3 false == midEvalR e.1 pt6_3) &&
-  (e.2.getD 4 false == midEvalR e.1 pt6_4) &&
-  (e.2.getD 5 false == midEvalR e.1 p6))
+  ((e.2.getD 1 false == midEvalR e.1 pt6_1) &&
+  ((e.2.getD 2 false == midEvalR e.1 pt6_2) &&
+  ((e.2.getD 3 false == midEvalR e.1 pt6_3) &&
+  ((e.2.getD 4 false == midEvalR e.1 pt6_4) &&
+  (e.2.getD 5 false == midEvalR e.1 p6))))))
 
 theorem headSigOk6_true : headSigOk6 = true := by decide
 
 /-- The rest signatures ARE the actual evals on the six signature points. -/
 def restSigOk6s2 : Bool := restData6s2.all (fun e =>
   (e.2.getD 0 false == evalRich (restOf6s2 e.1) pt6_0) &&
-  (e.2.getD 1 false == evalRich (restOf6s2 e.1) pt6_1) &&
-  (e.2.getD 2 false == evalRich (restOf6s2 e.1) pt6_2) &&
-  (e.2.getD 3 false == evalRich (restOf6s2 e.1) pt6_3) &&
-  (e.2.getD 4 false == evalRich (restOf6s2 e.1) pt6_4) &&
-  (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))
+  ((e.2.getD 1 false == evalRich (restOf6s2 e.1) pt6_1) &&
+  ((e.2.getD 2 false == evalRich (restOf6s2 e.1) pt6_2) &&
+  ((e.2.getD 3 false == evalRich (restOf6s2 e.1) pt6_3) &&
+  ((e.2.getD 4 false == evalRich (restOf6s2 e.1) pt6_4) &&
+  (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))
 
 theorem restSigOk6s2_true : restSigOk6s2 = true := by decide
 
 theorem headSigOk6_extract (i : Nat) (hi : i < censusClass6.length) :
     (headSig6.getD i []).getD 0 false = midEvalR (atG censusClass6 i) pt6_0 ∧
-    (headSig6.getD i []).getD 1 false = midEvalR (atG censusClass6 i) pt6_1 ∧
-    (headSig6.getD i []).getD 2 false = midEvalR (atG censusClass6 i) pt6_2 ∧
-    (headSig6.getD i []).getD 3 false = midEvalR (atG censusClass6 i) pt6_3 ∧
-    (headSig6.getD i []).getD 4 false = midEvalR (atG censusClass6 i) pt6_4 ∧
-    (headSig6.getD i []).getD 5 false = midEvalR (atG censusClass6 i) p6 := by
+    ((headSig6.getD i []).getD 1 false = midEvalR (atG censusClass6 i) pt6_1 ∧
+    ((headSig6.getD i []).getD 2 false = midEvalR (atG censusClass6 i) pt6_2 ∧
+    ((headSig6.getD i []).getD 3 false = midEvalR (atG censusClass6 i) pt6_3 ∧
+    ((headSig6.getD i []).getD 4 false = midEvalR (atG censusClass6 i) pt6_4 ∧
+    (headSig6.getD i []).getD 5 false = midEvalR (atG censusClass6 i) p6))))) := by
   have h := B5L.all_extract
     (fun e => (e.2.getD 0 false == midEvalR e.1 pt6_0) &&
-      (e.2.getD 1 false == midEvalR e.1 pt6_1) &&
-      (e.2.getD 2 false == midEvalR e.1 pt6_2) &&
-      (e.2.getD 3 false == midEvalR e.1 pt6_3) &&
-      (e.2.getD 4 false == midEvalR e.1 pt6_4) &&
-      (e.2.getD 5 false == midEvalR e.1 p6))
+      ((e.2.getD 1 false == midEvalR e.1 pt6_1) &&
+      ((e.2.getD 2 false == midEvalR e.1 pt6_2) &&
+      ((e.2.getD 3 false == midEvalR e.1 pt6_3) &&
+      ((e.2.getD 4 false == midEvalR e.1 pt6_4) &&
+      (e.2.getD 5 false == midEvalR e.1 p6))))))
     (zipW censusClass6 headSig6) headSigOk6_true
     (censusClass6.getD i G0, headSig6.getD i [])
-    (zipW_mem G0 [] censusClass6 headSig6 (by rw [census6_len]; exact headSig6_len) i hi)
+    (zipW_mem G0 [] censusClass6 headSig6 (by rw [census6_len]; exact headSig6_len.symm) i hi)
   simp only [Bool.and_eq_true] at h
   exact ⟨beq_iff_eq.mp h.1, beq_iff_eq.mp h.2.1, beq_iff_eq.mp h.2.2.1,
     beq_iff_eq.mp h.2.2.2.1, beq_iff_eq.mp h.2.2.2.2.1, beq_iff_eq.mp h.2.2.2.2.2⟩
 
 theorem restSigOk6s2_extract (j : Nat) (hj : j < restIdx6s2.length) :
     (restSig6s2.getD j []).getD 0 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) pt6_0 ∧
-    (restSig6s2.getD j []).getD 1 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) pt6_1 ∧
-    (restSig6s2.getD j []).getD 2 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) pt6_2 ∧
-    (restSig6s2.getD j []).getD 3 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) pt6_3 ∧
-    (restSig6s2.getD j []).getD 4 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) pt6_4 ∧
-    (restSig6s2.getD j []).getD 5 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) p6 := by
+    ((restSig6s2.getD j []).getD 1 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) pt6_1 ∧
+    ((restSig6s2.getD j []).getD 2 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) pt6_2 ∧
+    ((restSig6s2.getD j []).getD 3 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) pt6_3 ∧
+    ((restSig6s2.getD j []).getD 4 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) pt6_4 ∧
+    (restSig6s2.getD j []).getD 5 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) p6))))) := by
   have h := B5L.all_extract
     (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) pt6_0) &&
-      (e.2.getD 1 false == evalRich (restOf6s2 e.1) pt6_1) &&
-      (e.2.getD 2 false == evalRich (restOf6s2 e.1) pt6_2) &&
-      (e.2.getD 3 false == evalRich (restOf6s2 e.1) pt6_3) &&
-      (e.2.getD 4 false == evalRich (restOf6s2 e.1) pt6_4) &&
-      (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))
+      ((e.2.getD 1 false == evalRich (restOf6s2 e.1) pt6_1) &&
+      ((e.2.getD 2 false == evalRich (restOf6s2 e.1) pt6_2) &&
+      ((e.2.getD 3 false == evalRich (restOf6s2 e.1) pt6_3) &&
+      ((e.2.getD 4 false == evalRich (restOf6s2 e.1) pt6_4) &&
+      (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))
     (zipW restIdx6s2 restSig6s2) restSigOk6s2_true
     (restIdx6s2.getD j (0, 0), restSig6s2.getD j [])
-    (zipW_mem (0, 0) [] restIdx6s2 restSig6s2 (by rw [restIdx6s2_len]; exact restSig6s2_len) j hj)
+    (zipW_mem (0, 0) [] restIdx6s2 restSig6s2 (by rw [restIdx6s2_len]; exact restSig6s2_len.symm) j hj)
   simp only [Bool.and_eq_true] at h
   exact ⟨beq_iff_eq.mp h.1, beq_iff_eq.mp h.2.1, beq_iff_eq.mp h.2.2.1,
     beq_iff_eq.mp h.2.2.2.1, beq_iff_eq.mp h.2.2.2.2.1, beq_iff_eq.mp h.2.2.2.2.2⟩
@@ -8971,17 +8979,15 @@ theorem misclassPF_of_padded_datum
     fun a => evalRich_padTo c0 hc0 rest.gates s a
   have hsuppPad : richSupportW (pairCirc g (Ac0Rich.mk (padTo c0 rest.gates s))) w := by
     intro gg hgg
-    rw [B5F.pairCirc, padTo, List.mem_append] at hgg
+    simp only [B5F.pairCirc, Ac0Rich.gates, padTo, List.mem_append] at hgg
     rcases hgg with hgg | hgg
     · exact hsupp gg (List.mem_cons.mpr (Or.inl hgg))
     · rcases List.mem_replicate.mp hgg with ⟨he, _⟩
       rw [he]
-      cases hh : gg.wires.length with
-      | zero => exact Nat.le_of_eq hh.symm
-      | succ k => exact hc0w
+      exact hc0w
   have hwidthPad : richWidth n (pairCirc g (Ac0Rich.mk (padTo c0 rest.gates s))) := by
     intro gg hgg i hi
-    rw [B5F.pairCirc, padTo, List.mem_append] at hgg
+    simp only [B5F.pairCirc, Ac0Rich.gates, padTo, List.mem_append] at hgg
     rcases hgg with hgg | hgg
     · exact hwidth gg (List.mem_cons.mpr (Or.inl hgg)) i hi
     · rcases List.mem_replicate.mp hgg with ⟨he, _⟩
@@ -8995,7 +9001,7 @@ theorem misclassPF_of_padded_datum
     hlift g (Ac0Rich.mk (padTo c0 rest.gates s)) hsizePad hsuppPad hwidthPad hFpad
   have hpair' : B5F.defPairF3 cert s g' rest' :=
     ⟨hs', fun a ha => by
-      rw [B5F.evalRich_pairCirc, ← hfun a (hunif a ha), hfunPad a, B5F.evalRich_pairCirc]
+      rw [hfun a (hunif a ha), B5F.evalRich_pairCirc, hfunPad a]
       exact hF.2 a ha⟩
   have hmem : (g', rest') ∈ pairs := hcomplete g' rest' hg' hrest' hs' hpair'
   have hp' : evalRich (pairCirc g' rest') p ≠ satOfBits p := herr _ hmem
@@ -9005,7 +9011,7 @@ theorem misclassPF_of_padded_datum
     | true => rfl
   have hgoT : evalRich (pairCirc g rest) p = true := by
     have h2 : evalRich (pairCirc g (Ac0Rich.mk (padTo c0 rest.gates s))) p = true := by
-      rw [hfun p hplen]
+      rw [← hfun p hplen]
       exact hpT
     rw [B5F.evalRich_pairCirc] at h2
     rw [hfunPad p] at h2
@@ -9119,8 +9125,8 @@ theorem misclassAtPW_of_allErr_member (cert : List (List Bool)) (s n : Nat)
 /-- **THE ROUTE B DATUM** (the emitted class's datum, packaged: the entering
 point's OFF-ness, the lengths, and the fragment misclassification at the pick). -/
 def RouteBDatum (cert : List (List Bool)) (s w n : Nat) (p : List Bool) : Prop :=
-  satOfBits p = false ∧ p.length = n ∧ (∀ a ∈ cert, a.length = n) ∧
-    MisclassAtPF cert s w n p
+  satOfBits p = false ∧ (p.length = n ∧
+    ((∀ a ∈ cert, a.length = n) ∧ MisclassAtPF cert s w n p))
 
 /-- **routeB_window_step — THE S2 ROUTE B'S CLOSURE AT A WINDOW (PROVEN, the
 schema):** the emitted class's datum closes the loop's step — the S2 certificate

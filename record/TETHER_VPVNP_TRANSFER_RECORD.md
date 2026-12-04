@@ -18546,3 +18546,38 @@ HICCUPS ASSESSMENT: no new hiccups. (8) THE LONG-HORIZON CHECK:
 the SelDag discharge's decomposition DONE (the horizon RESOLVED;
 Pieces A/B in flight; Piece C after).
 - No P vs NP claim. Circle unchanged.
+
+RUN 515 - PIECE B LANDED (verified by the MAIN: Block5t.lean exit 0,
+zero sorries/warnings, nothing existing touched) - SELDAG'S LOAD 2
+DISCHARGED AT THE LEMMA LEVEL: (1) THE WITNESS CIRCUIT + THE
+ON-POINT LEMMA (F-B1's cheap form closed): nilEx (the s zero-wire
+constant-FALSE leaves, outs [], the side conditions closing at
+EVERY (s,w,n) - F-B1 did not bite) + onPoint_of_ResistsDag/
+onPoint_of_CertInvDag (an invariant cert contains an ON point);
+(2) THE OUTS-EMPTY EXCLUSION (the noCutEx mechanism can never fire
+inside SelDag's quantifier): outsEmpty_not_certCorrect (the
+outs-empty constant-FALSE circuit errs at the ON point - NOT
+cert-correct on an invariant cert); (3) the filter-count glue
+(F-B2's pinned form closed: filter_range_drop_singleton); (4)
+LOAD 2'S LEMMA (F2 FORMALIZED - CLOSES AS STATED):
+cutRepr_at_invariant - the chain: outs nonempty (else the
+constant-FALSE errs at the ON point, contradiction) -> an out j in
+bounds and reachable -> cutRestSize [j] c = s -> the reach side
+condition on [j] holds -> THE CUT REPRESENTATION EXISTS at every
+invariant cert; the consumption form selDagObl_load2_of_
+CertInvDag (SelDagObl's second conjunct HOLDS at every CertInvDag
+instance); options (i)/(ii) unneeded; option (iii) resolves
+vacuously-positive; (5) THE FALSIFIER'S RE-SCOPE BANKED (stays
+true, stays banked): zeros8_not_resists (the all-OFF cert carries
+NO invariant instance - the constant-FALSE circuit is cert-correct
+there); noCutEx_not_invariant (the domain-mismatch lemma at the
+exhibit's own parameters); noCutEx_cert_not_CertInvDag (the
+exhibit OUTSIDE SelDag's quantifier); dichotomy_half_dies_rescoped
+(the exhibit keeps its FULL banked content AND gains the
+outside-the-quantifier conjunct - a DOMAIN MISMATCH, not a
+refutation) + dichotomy_half_dies_bare_universal (the bare-
+universal reading remains genuinely falsified). THE REMAINING:
+LOAD 1 (the misclassification clause over the repaired (F)-pairs)
+- Piece A's supply check (dag_supply in flight). THE LANES: K7 +
+Block5q + DAG-SUPPLY (Piece A) + the sweep - FOUR tracks.
+- No P vs NP claim. Circle unchanged.
