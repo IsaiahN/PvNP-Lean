@@ -21355,3 +21355,54 @@ UNCHANGED: bdatafix6 -> the assembly generator (the light
 machinery extraction, the duplicates skipped) -> the final
 verification -> THE ASSEMBLY SPAWNS -> step 3's line.
 - No P vs NP claim. Circle unchanged.
+
+RUN 603 - THE FLOOR-BREACH KILL + THE V4 STRUCTURE POST-MORTEM.
+(1) THE KILL: bdatafix6 at 45.5 GB (free 3.3 GB - the floor
+breached); killed; free restored 48.1 GB; the shell EXIT:-1.
+(2) THE POST-MORTEM: THE V4 FILE'S STRUCTURE IS FLAWED - the
+generator APPENDED the family theorems AFTER the copied original
+(the consumers - the extract lemmas - precede the heavy theorems
+they consume = forward references) AND the ProbeMach import sits
+MID-FILE (imports must be at the top). ALSO: the killed-run logs
+are EMPTY because PowerShell's redirect buffers and the kill
+loses the buffer - the completed runs flush, the killed runs
+lose everything (the bdatafix2/6 empty logs explained). (3) THE
+MEMORY DIAGNOSIS (the honest one): the v4 getD-form STILL grew
+unboundedly (27.9 -> 45.5 GB over ~20 min) - the per-declaration
+elaborator overhead x ~700 chunk theorems + the retained
+transients - THE FIX IS THE FAMILY-FILE SPLIT: the chunk
+families as SEPARATE FILES (each ~30-50 decides - the arena
+bounded per file, the oleans cached and linked), compiled
+sequentially (or concurrently - the files are independent!), the
+umbrella importing the families + carrying the consumers. THE
+FAMILY SPLIT ALSO MAKES THE COMPILING PARALLELIZABLE (the
+independent family files - the memory arithmetic allows 2-3
+concurrent bounded compiles). (4) THE NEXT STEP: the family-split
+generator (v5): parse Block5qData_fixed's family blocks into
+per-family files (B5QFix_restSig/B5QFix_f6s2err/B5QFix_f6s2snd/
+B5QFix_f6s3err_p0-5/B5QFix_f6s3snd_p0-5/B5QFix_f6s3val_p0-2), each
+importing ProbeMach + Block5qBase, namespace B5Q; the umbrella
+importing the families + the copied original's consumers. THE
+DISCIPLINES: the orphan check before every launch; the plain
+compiles must COMPLETE to flush their logs (the killed runs lose
+the buffers - use the watchdog only with the file-flush per
+line).
+- No P vs NP claim. Circle unchanged.
+
+RUN 604 - THE DEFS-FILE MEMORY HOG IDENTIFIED (the hourly check
+enforced the floor: the build at 45.2 GB, free 3.6 GB - killed per
+the standing rule; exit -1 = my kill; the elaboration otherwise
+CLEAN - zero Lean errors in the 40 KB log). THE DIAGNOSIS: the
+defs file's "light" theorems carry the SAME MONOLITHIC-DISEASE -
+the O(n^2) pairwise checks: census8_fundist_true (298 gates
+pairwise functionally-distinct = ~44k eval pairs) +
+census8_complete_true (the same scale) - the silent 45 GB = these
+decides' kernel materialization. THE FIX (the same treatment, now
+on the defs layer): the fundist/complete decides chunked over the
+outer loop (the pairwise checks split into per-gate chunks - each
+chunk decide bounded). THE NEXT STEP: the defs-file audit (the
+by-declares with the big structures listed and sized) -> the
+chunked fundist/complete generator -> the rebuild. THE STANDING
+LESSON REAFFIRMED: EVERY by-decide is a suspect until sized - the
+"light" layer carried the biggest bomb.
+- No P vs NP claim. Circle unchanged.
