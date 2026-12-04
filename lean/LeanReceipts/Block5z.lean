@@ -234,7 +234,7 @@ theorem spread_of_chk {ons offl : List (List Bool)} {n a b : Nat}
     have hnil : (ons.filter (fun a => termSat u a)) = [] :=
       List.filter_eq_nil_iff.mpr (fun a ha => by
         cases hx : termSat u a with
-        | false => simp [hx]
+        | false => simp
         | true =>
           have hl := termSat_length hx
           rw [honslen a ha] at hl
@@ -277,7 +277,7 @@ theorem filter_split_length (l : List (List Bool)) (t : List Lit) :
       omega
     | false =>
       have h1 : (a :: as).filter (fun a => termSat t a)
-          = as.filter (fun a => termSat t a) := List.filter_cons_of_neg h
+          = as.filter (fun a => termSat t a) := List.filter_cons_of_neg (by simp [h])
       have h2 : (a :: as).filter (fun a => !(termSat t a))
           = a :: as.filter (fun a => !(termSat t a)) :=
         List.filter_cons_of_pos (by simp [h])
@@ -290,9 +290,9 @@ theorem filter_nested_le (l : List (List Bool)) (p q : List Bool → Bool) :
   | nil => simp
   | cons a as ih =>
     cases hq : q a
-    · rw [List.filter_cons_of_neg hq]
+    · rw [List.filter_cons_of_neg (by simp [hq])]
       cases hp : p a
-      · rw [List.filter_cons_of_neg hp]
+      · rw [List.filter_cons_of_neg (by simp [hp])]
         exact ih
       · rw [List.filter_cons_of_pos hp, List.length_cons]
         have hle := ih
@@ -300,7 +300,7 @@ theorem filter_nested_le (l : List (List Bool)) (p q : List Bool → Bool) :
         omega
     · rw [List.filter_cons_of_pos hq]
       cases hp : p a
-      · rw [List.filter_cons_of_neg hp]
+      · rw [List.filter_cons_of_neg (by simp [hp])]
         exact ih
       · rw [List.filter_cons_of_pos hp, List.length_cons]
         have hle := ih
@@ -314,7 +314,7 @@ theorem filter_le_len (l : List (List Bool)) (p q : List Bool → Bool)
   | nil => simp
   | cons a as ih =>
     cases hp : p a
-    · rw [List.filter_cons_of_neg hp]
+    · rw [List.filter_cons_of_neg (by simp [hp])]
       cases hq : q a
       · rw [List.filter_cons_of_neg hq]
         exact ih

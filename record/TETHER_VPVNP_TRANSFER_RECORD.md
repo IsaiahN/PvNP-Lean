@@ -20235,3 +20235,37 @@ pass's verifier, named for the spawn run): the page structure, the hrefs,
 zero dashes in the new content, the byte-exact repo matches, the OOM-guard
 markers + the OUTPATH literal check + the master/repo byte-match - ALL OK.
 - No P vs NP claim. Circle unchanged.
+
+RUN 559 - SUBAGENT DOCS-6 LANDED (verified: the commit bd3e938
+pushed; verify_docs_556.py ALL OK) - THE HUB REFRESHED. WHAT
+WAS ADDED: NINE new cards - FOUR Lean cards (Block5v/G1; 
+Block5w/the S0 Route B's discharge at the six viable windows;
+Block5x/the frontier's receipts' consumption - carded MID-PASS
+when run 557 verified its landing; Block5y/G2/the forced-leaf
+structure theorem) + FIVE data cards (the extended DAG census;
+the G2 leaf pin - 13/13 reproduce, the scoping finding, the
+(6,1) mismatch resolved; the coupling-relaxed verdict - VERDICT
+(a) THE WALL CLOSES 38/38; the NAT-premise verdict - binds
+29/29, 0 slack-open, the hfrac split 6/29 rung-selective; the
+reduced n16-pairwise - s=1 DODGED both families, the deep rungs
+OUT-OF-SCOPE, the F-A2 signature fails at exactly one row) +
+the Instrument-and-Data-Banks card extended; two stale
+in-flight mentions corrected; the counts refreshed to 558
+stamped runs / Runs 106-558. THE LANES DISCIPLINE: Block5q
+(compiling) uncarded; Block5z/Block5aa files appeared on disk
+MID-PASS but carry NO LANDING STAMPS YET - left uncarded per
+the discipline (Docs-7's territory). ***THE SYNC-HAZARD
+VERIFICATION VERDICT: NO WIPE FOUND*** - the workspace master
+rung_npar.py carries BOTH OOM guards (the RUN-529
+_build_covers_with_retry defs + the integer_cover body's
+guarded call + packing_lp's own guarded build) + the run-469/
+486, greedy-first, and cover-cause patches, the OUTPATH literal
+retired; the repo copy BYTE-IDENTICAL to the master (py_compile
+clean); THE RUN-535/537 RESTORATION HELD THROUGH THE RUNS
+524-557 WINDOW - the master-first discipline working. ALSO:
+the coupling bank's em-dashes scrubbed in both roots; the
+README stamp note refreshed to Docs-6. THE LANES: Block5q +
+Block5z + Block5aa - three lean lanes; the Docs slot held
+(Docs-7 gated on the next wave's landings; the assembly gates
+on Block5q).
+- No P vs NP claim. Circle unchanged.
