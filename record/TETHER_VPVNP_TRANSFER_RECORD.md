@@ -19673,3 +19673,29 @@ restarting under the early-write discipline) + G2-PREP (the pin,
 the instrument alive) - THREE PROOF-PATH TRACKS ONLY. The
 heartbeat's lane table updates at its next natural refresh.
 - No P vs NP claim. Circle unchanged.
+
+RUN 548 - N16-EXT PARKED CLEANLY (the user's priority call, run
+547): nothing was mid-computation - NO partial output, no bank
+written (intersection_n16_ext.json does not exist), no further
+work spawned. THE DISCOVERY FACTS BANKED (the session's report,
+worth the record): (1) THE CHECKER IDENTIFIED:
+PvNP-Lean/runs/instruments/intersection_correct.py (the
+exact-fire-set/superset-SOS machinery; the cert-correct class
+defPairF3) - the mirror target if the lane ever un-parks. (2)
+THE ROWS' TWO FAMILIES - a fact the record's "29 rows s=1..24"
+summary glossed: rows 0-9 are 14-BIT points (s = 1, 16..24);
+rows 10-28 are 16-BIT points (s = 1..19) - so the n=16-relevant
+rows top out at s=19; the s=16..24 rows are the n=14 family
+(the OUTPATH bug's legacy mixing; the growth-law audit's
+family-split already handled the candidates - this note pins
+the file's structure for any future consumer). (3) The cover-
+terms absence confirmed (run-383 pre-patch). (4) The remains
+(if the lane ever gates): per row cert = A[:-1], the entering
+points = the Hamming-1 neighbors of the A-points, the dodge/
+supply verdicts at the rows' own class data, the cover-level
+readings out of scope; the bank + the per-row table. THE BOARD:
+THREE PROOF-PATH TRACKS ONLY (Block5q recompiling; Block5x
+restarting under the early-write discipline; G2-PREP's
+instrument alive) - the cores on the proof per the user's
+standing rules.
+- No P vs NP claim. Circle unchanged.
