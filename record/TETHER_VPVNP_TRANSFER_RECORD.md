@@ -21128,3 +21128,26 @@ sync-hazard (build artifacts entering the repo); the .gitignore
 is the prevention. THE BLOCK5Q LANE: unaffected - the chunked
 fix is on disk, the CheckDataA diagnostic is mid-flight.
 - No P vs NP claim. Circle unchanged.
+
+RUN 594 - THE HEARTBEAT RE-ADDED, SIMPLIFIED (the user's
+direction: re-add it but simpler, focused on the core things, run
+it once an hour). THE NEW HEARTBEAT: aut_242ad9133001bbMNZPU0ySjR
+HK (every 1 hour, America/Chicago, next fire 15:10, a 9-line
+prompt - down from the ~100-line ladder prompts). WHAT IT CARRIES:
+(1) the LANE (Block5q - the chunked-verification endgame, driven
+directly by the main session; the five remaining pieces in
+order: dataA_fixed compile -> the Block5qData build -> the
+section probes (qs2/s3/s4/sa-sd) -> the assembly + the final
+verification -> bank -> the assembly spawns -> step 3's line);
+(2) the LANDING PROTOCOL (the MAIN compile-check -> bank + stamp
+-> push -> the next piece); (3) THE CORE DISCIPLINES (the kernel
+is the arbiter - bank counterexamples, never delete, re-examine
+on reading corrections; no P vs NP claim without a kernel
+receipt; the +leanprover/lean4:v4.36.0 override on every
+invocation; the 35 GB ceiling + the 12 GB floor with watchdoged
+redirected output; early writes; the sweep parked; hy4 if a
+subagent is ever needed; the result files as ground truth).
+WHAT WAS DROPPED: the full ladder state, the banked-verdict
+narrative, the eight-check protocol - the record carries them;
+the heartbeat now only carries what the hour needs.
+- No P vs NP claim. Circle unchanged.
