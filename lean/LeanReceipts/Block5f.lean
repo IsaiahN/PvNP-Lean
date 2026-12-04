@@ -121,7 +121,7 @@ theorem patIdx_congr : ∀ (ws : List Nat) (a p : List Bool),
     show (if a.getD w false then 1 else 0) * 2 ^ ws'.length + patIdx ws' a
         = (if p.getD w false then 1 else 0) * 2 ^ ws'.length + patIdx ws' p
     have h1 : a.getD w false = p.getD w false := hag w (by simp)
-    rw [h1, ih (fun i hi => hag i (by rw [List.mem_cons]; exact Or.inr hi))]
+    rw [h1, ih a p (fun i hi => hag i (by rw [List.mem_cons]; exact Or.inr hi))]
 
 /-- **THE MIDEVAL CONGRUENCE (the S2 engine's per-gate half, PROVEN):** a rich
 middle gate fires identically on two inputs that agree on the gate's wires —
@@ -145,7 +145,7 @@ theorem evalGates_congr (h : Nat) (a p : List Bool) : ∀ (gs : List MidRich),
     show (midEvalR g a || gs'.any (fun x => midEvalR x a))
         = (midEvalR g p || gs'.any (fun x => midEvalR x p))
     have hgm : midEvalR g a = midEvalR g p :=
-      midEvalR_congr g a p (fun i hi => hag i (hlock g (List.mem_cons_self g gs') i hi))
+      midEvalR_congr g a p (fun i hi => hag i (hlock g (by simp) i hi))
     rw [hgm, ih hag (fun gg hg i hi => hlock gg (by rw [List.mem_cons]; exact Or.inr hg) i hi)]
 
 /-- **THE S2 TRANSFER ENGINE, PROVEN (mirroring Block5e's `dnfVal_congr_head`):**
@@ -436,12 +436,12 @@ are excluded explicitly, and the falsification prices that exclusion (the
 (F)-pairs with escape-reading repair gates fall outside the hypothesis's
 reach). -/
 
+set_option linter.unusedVariables false in
 /-- **THE S2 HEAD-LOCK (the placement condition's gate predicate).** A rich
 middle gate is head-locked at depth `h` when it reads only wires `< h` — the
 head-lock's S2 form. The input width `n` is carried for signature parity with
 the S0 predicate `B5E.HeadLockedAt n h u`; the gate predicate needs only `h`
 (the full-width fragment is the separate predicate `richWidth n`). -/
-set_option linter.unusedVariables false in
 def HeadLockedAtS2 (h n : Nat) (g : MidRich) : Prop := ∀ w ∈ g.wires, w < h
 
 /-- **THE DEEPEST WIRE A GATE READS** (FILTERS, computable): the S2 analogue
@@ -470,13 +470,16 @@ def TailHeadLockedS2 (cert : List (List Bool)) (s n k : Nat) : Prop :=
   ∀ (g : MidRich) (rest : Ac0Rich), richSize rest = s →
     defPairF3 cert s g rest → HeadLockedAtS2 (2 * k) n g
 
+set_option linter.unusedVariables false in
 /-- **STRUCTURAL HELPER D1' AT S2 — THE TAIL GATES' HEAD-LOCK (HYPOTHESIS-FORM,
 NOT A THEOREM).** Every gate of every s-gate rest is head-locked at the tip's
 depth `2 * k` — the S2 analogue of `B5E.TailHeadLockedH` (the DNF tails'
 head-lock), over the rich gates. THE ROWS' FALSIFICATION: at n = 8 s = 2, 3
 the cover circuits' gates read past 2k at every sampled k (the cover events
 are the tails the next step's gate repairs), and at n = 6 the same at
-2k = 2 — the D1' analogue is falsified at every sampled window, never flat. -/
+2k = 2 — the D1' analogue is falsified at every sampled window, never flat.
+(`cert` is carried for signature parity with the other placement helpers; the
+tail lock quantifies over ALL s-gate rests, unconditionally.) -/
 def RestHeadLockedS2 (cert : List (List Bool)) (s n k : Nat) : Prop :=
   ∀ (rest : Ac0Rich), richSize rest = s →
     ∀ rg ∈ rest.gates, HeadLockedAtS2 (2 * k) n rg
@@ -501,7 +504,7 @@ theorem pairHeadLockedS2_of_parts (cert : List (List Bool)) (s n k : Nat)
     PairHeadLockedS2 cert s n k := by
   intro g rest hsize hF gg hgg
   rcases List.mem_cons.mp hgg with rfl | hgg'
-  · exact hrep g rest hsize hF
+  · exact hrep _ rest hsize hF
   · exact hrest rest hsize gg hgg'
 
 /-! #### THE ESCAPE GATE, AS BANKED DATA (kernel-checked)
@@ -526,7 +529,7 @@ the tip's depth 6 — it reads wire 7 ≥ 6, the beyond-tip reading the placemen
 condition must exclude. The exclusion is `HeadLockedAtS2`'s own form. -/
 theorem escapeGate_reads_past_tip : ¬ HeadLockedAtS2 6 8 escapeGate := by
   intro hall
-  have h7 : 7 < 6 := hall 7 (by simp)
+  have h7 : 7 < 6 := hall 7 (by simp [escapeGate])
   omega
 
 /-! ### 5. THE MISCLASSIFICATION TRANSFER AT S2 (the conditional hard half) -/
@@ -636,15 +639,19 @@ theorem certInvAC0_extend (cert : List (List Bool)) (s w n : Nat) (p : List Bool
     obtain ⟨g, rest, hceq, hrestsize⟩ := rich_decomp c s hsize
     subst hceq
     rcases defeats3_or_witness3 cert (Ac0Rich.mk (g :: rest.gates)) with hcor | ⟨a, ha, hne⟩
-    · refine ⟨p, List.mem_singleton.mpr rfl, ?_⟩
+    · refine ⟨p, by simp, ?_⟩
       exact hF g rest hrestsize ⟨hrestsize, hcor⟩
     · exact ⟨a, List.mem_append.mpr (Or.inl ha), hne⟩
 
+set_option linter.unusedVariables false in
 /-- **THE DATA-MATCHED WRAPPER, ARBITRARY-HEAD FORM (PROVEN):** the S2
 selection obligation's condition, exactly in the data-matched shape: the pair
 head-lock at the certified head h (the hypothesis-form), the head-agreement at
 h, and the OFF/freshness/uniformity halves read from the entering-point data.
-The conclusion is EXACTLY the `hF` clause `certInvAC0_extend` consumes. -/
+The conclusion is EXACTLY the `hF` clause `certInvAC0_extend` consumes.
+(`hcert` is carried for shape parity with the S0 wrapper
+`B5E.selC_dataMatched_gen`; the S2 transfer consumes no length hypotheses —
+the rich reading is getD-based.) -/
 theorem selAC0_dataMatched_gen (cert : List (List Bool)) (s w n h : Nat)
     (p a : List Bool)
     (hcert : CertInvAC0 s w n cert)

@@ -16754,3 +16754,45 @@ step 1 fully done both classes or the named chain); the direction
 protocol; the disciplines. ALL FIVE predecessors deleted - ONE live
 heartbeat, fully current.
 - No P vs NP claim. Circle unchanged.
+
+RUN 465 - SUBAGENT BR3-D LANDED (verified by the MAIN: Block5f.lean exit
+0, zero errors/warnings/sorries, nothing existing touched) - THE S2
+INVARIANT-SIDE'S STEP MACHINERY BANKED: THE S2 SIDE NOW MIRRORS THE
+S0 SHAPE COMPLETELY. WHAT CLOSED: (1) THE S2 TRANSFER ENGINE
+evalRich_congr_head (mirroring dnfVal_congr_head; STRONGER than the
+S0 form - the getD-based rich reading needs NO length hypotheses: a
+full equality, not just true->true); (2) the S2 errs-set
+(errsSetAC0 verbatim + both membership directions + the
+errsSet_nonempty analogue); (3) the defeats notions (defeats3 the
+forall-form the biconditional consumes + errsOn3 the pricing's
+exists-reading, pinned by the constructive dichotomy defeats3_or_
+witness3 - no third case); (4) THE PLACEMENT CONDITION with the
+escape KERNEL-CHECKED AS DATA: escapeGate (the n=8/s=2 step-9 gate,
+wires [1,7], tt 0010), escapeGate_maxWire = 7,
+escapeGate_reads_past_tip : NOT HeadLockedAtS2 6 8 escapeGate - the
+dodge IS in the hypothesis's own form; (5) the misclassification
+transfer misclassR_of_pairLock + both data-matched wrappers; (6)
+THE STEP certInvAC0_extend CLOSED conditional on exactly the
+selection load hF (uniformity verbatim; separation rides Block4's
+kernel-checked helpers); (7) THE PACKAGING: SelAC0 (SelC's
+forall-closure verbatim at the rich measure) + both conditional
+closures (trackInvAC0_all_conditional from the banked base +
+trackInvAC0_one from A5's banked rich resistance). THE BICONDITIONAL:
+forward closes unconditionally; backward closes with the two
+glosses as explicit side conditions; the exact combined iff closes;
+the honest NOT-closing named (the glosses' discharge for the rows'
+gates - the escape realized; D2 stays a proxy; SelAC0's discharge
+open exactly as SelC's is at S0). THE STEP'S DECOMPOSITION: exact -
+rich_decomp proves an (s+1)-gate circuit IS one head gate + an
+exactly-s-gate rest (the pricing's measure-<= variant belongs to a
+schema the banked S2 form does not carry - the honest bookkeeping
+stated, not silently assumed). THE S3 PRICING SPAWNED
+(ses_dc19a2bcdffe7nNvyJK4lls5zK): the honest target's pricing - the
+class gap (the DAG's unbounded depth + the fan-out SHARING - the
+formula-vs-circuit crossing), the three lift routes priced (the
+simulation blow-up, the direct witness-set receipts, the depth-
+widening ladder), the barriers sharpened for S3. THE PARALLEL
+LEDGER: K6 (the LP formalization) + the S3 pricing + the sweep -
+THREE tracks. THE BRIDGE'S MIRROR COMPLETE: the S0/S1/S2 sides all
+carry the invariant-side's step machinery.
+- No P vs NP claim. Circle unchanged.
