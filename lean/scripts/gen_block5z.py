@@ -825,23 +825,24 @@ A_("")
 # ---------------------------------------------------------------- windows
 def emit_dispatch(k, ind, tag, base, u, hf1, hf2):
     """The rcases dispatch tree over the k concrete ON points: b1's level then
-    b2's; diagonal leaves are absurd, off-diagonal leaves hit the pairchk."""
+    b2's; diagonal leaves are absurd, off-diagonal leaves hit the pairchk.
+    Explicit bullets keep the tactic layout unambiguous at every nesting."""
     lines = []
     rfls = ' | '.join(['rfl'] * k)
     lines.append('  ' * ind + f'rcases hb1 with {rfls} | hb1')
     for i in range(k):
-        lines.append('  ' * (ind + 1) + f'rcases hb2 with {rfls} | hb2')
+        lines.append('  ' * ind + f'· rcases hb2 with {rfls} | hb2')
         for j in range(k):
             if i == j:
-                lines.append('  ' * (ind + 2) + 'exact absurd hne rfl')
+                lines.append('  ' * (ind + 1) + '· exact False.elim (hne rfl)')
             elif i < j:
-                lines.append('  ' * (ind + 2) +
-                             f'exact pairchk{tag}_{base}_{i}_{j} {u} {hf1} {hf2}')
+                lines.append('  ' * (ind + 1) +
+                             f'· exact pairchk{tag}_{base}_{i}_{j} {u} {hf1} {hf2}')
             else:
-                lines.append('  ' * (ind + 2) +
-                             f'exact pairchk{tag}_{base}_{j}_{i} {u} {hf2} {hf1}')
-        lines.append('  ' * (ind + 1) + 'exact absurd hb2 List.not_mem_nil')
-    lines.append('  ' * ind + 'exact absurd hb1 List.not_mem_nil')
+                lines.append('  ' * (ind + 1) +
+                             f'· exact pairchk{tag}_{base}_{j}_{i} {u} {hf2} {hf1}')
+        lines.append('  ' * (ind + 1) + '· exact absurd hb2 List.not_mem_nil')
+    lines.append('  ' * ind + '· exact absurd hb1 List.not_mem_nil')
     return lines
 
 for wi, (n, s) in enumerate(WINDOWS[:NWIN]):
@@ -893,6 +894,13 @@ for wi, (n, s) in enumerate(WINDOWS[:NWIN]):
     A_("")
     A_(f"theorem hon2{tag} : ∃ a ∈ A2{tag}, satOfBits a = true := by decide")
     A_("")
+    # the labeled-partition bridges (the hons/hoffl the resistance carrier consumes)
+    for base, onsn, offln in [('A', f'ons{tag}', f'offl{tag}'),
+                              ('A2', f'ons2{tag}', f'offl2{tag}')]:
+        A_(f"theorem hons{base}{tag} : ∀ a ∈ {onsn}, a ∈ {base}{tag} ∧ satOfBits a = true := by decide")
+        A_("")
+        A_(f"theorem hoffl{base}{tag} : ∀ o ∈ {offln}, o ∈ {base}{tag} ∧ satOfBits o = false := by decide")
+        A_("")
     # the pairwise cube-checks + their bridges, for A and A2
     for base, onsn, offln in [('A', f'ons{tag}', f'offl{tag}'),
                               ('A2', f'ons2{tag}', f'offl2{tag}')]:
@@ -924,11 +932,11 @@ for wi, (n, s) in enumerate(WINDOWS[:NWIN]):
                 A_("")
         # the dispatch bridge
         A_(f"theorem hspread{base}{tag} : ∀ u : List Lit, ∀ b1 ∈ {onsn}, ∀ b2 ∈ {onsn},")
-        A_(f"    b1 ≠ b2 → termSat u b1 = true → termSat u b2 = true → {offln} u = true :=")
+        A_(f"    b1 ≠ b2 → termSat u b1 = true → termSat u b2 = true → offFire {offln} u = true :=")
         A_("  by")
         A_("  intro u b1 hb1 b2 hb2 hne hf1 hf2")
         A_(f"  simp only [{onsn}, List.mem_cons] at hb1 hb2")
-        L.extend(emit_dispatch(k, 2, tag, base, 'u', 'hf1', 'hf2'))
+        L.extend(emit_dispatch(k, 1, tag, base, 'u', 'hf1', 'hf2'))
         A_("")
     # the resistance receipts
     A_("/-- **hcert's HONEST DISCHARGE:** the run's FULL A-set carries the")
@@ -998,7 +1006,7 @@ for wi, (n, s) in enumerate(WINDOWS[:NWIN]):
     A_("    ⟨by decide, fun a ha => beq_iff_eq.mp (all_extract")
     A_(f"      (fun a => dnfVal (hcT{tag} :: hcR{tag}) a == satOfBits a) cert{tag} h2d a ha)⟩")
     A_(f"  have h3 := h hcT{tag} hcR{tag} (by decide) h2")
-    A_(f"  exact absurd h3 (by decide : ¬ (hcT{tag} ∈ heads{tag}))")
+    A_(f"  exact absurd h3 (by simp [hcT{tag}, heads{tag}])")
     A_("")
     A_("/-- **THE STEP-AT-THE-PICK'S HONEST NEGATIVE:** the pick's")
     A_("misclassification against the FULL A is FALSE — the explicit dodging DNF")

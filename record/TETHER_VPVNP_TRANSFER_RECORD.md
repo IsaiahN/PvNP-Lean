@@ -20493,3 +20493,26 @@ the usage-limit event diagnosed as an ACCOUNT event, not a
 work failure, with the on-disk-artifact recovery verified. (8)
 THE LONG-HORIZON CHECK: no unsplit grinds.
 - No P vs NP claim. Circle unchanged.
+
+RUN 569 - THE USER'S CEILING INCREASE BANKED + RELAYED TO BOTH
+HY4 LANES. THE MACHINE CHECK: 55.9 GB total, 46.0 GB FREE; the
+two lean lanes at ~1.1 / 1.7 GB. THE USER: "we have decent ram
+bandwidth can you increase the ceiling" - THE NEW COMPILE-BUDGET
+CEILING: 16 GB per single compile (double the earlier 8 GB),
+with the GLOBAL FLOOR: if free RAM drops below 12 GB, stop the
+larger compile / let the other proceed. THE REASONING: the 46
+GB runaway was the pathological case; 16 GB gives room for
+heavy decide elaboration while the two-lane envelope stays
+safe (16+16+OS < 56). THE RELAYS: (1) Block5q's hy4 session
+(ses_dbea09038ffebVwHImD9Ia2kAT): the current 6 GB profiler
+watchdog may be re-run at 16 GB - the bigger budget may let
+the expensive declaration COMPLETE instead of being killed,
+the fastest path to the diagnostic; then finish exit 0, per-
+window probes, assemble once, the honest scope renegotiation
+if a single window still fails. (2) Block5z's hy4 session
+(ses_dbea09025ffeddC9l9B9FSoJTV): continue the five missing
+windows + the conjunction under the 16 GB ceiling, the
+generator-first check, the load-refutation pattern carried.
+THE SWEEP: parked (no change). THE STANDING RESOURCE RULE:
+unchanged (no enumeration-shaped processes).
+- No P vs NP claim. Circle unchanged.
