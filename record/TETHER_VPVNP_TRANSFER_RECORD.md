@@ -21084,3 +21084,24 @@ files are the ground truth, and they must be re-read before
 declaring a lane stalled (the same lesson as the false "SWEEP
 COMPLETE" line).
 - No P vs NP claim. Circle unchanged.
+
+RUN 592 - OPTION (B) EXECUTED (the user's direction: "rerun
+qdataA under the 35 GB ceiling, then assemble. That is option b
+from my fork and disable automation heartbeat"). (1) THE
+HEARTBEAT DISABLED: aut_24205c1df001YoPLAOH371iPcO deleted - the
+35-minute cadence is OFF; the main session handles the beats
+manually as results arrive (no periodic prompts). (2) THE RERUN
+LAUNCHED: ProbeQ_dataA.lean under the run_probe.ps1 watchdog
+with -CeilingGB 35.0 -FloorFreeGB 12.0 -MaxSeconds 3600
+(background shell sh_24245a97b0010WBSGf0B5lLJlf, PID 25336) -
+the same watchdog discipline the session used, at the correct
+35 GB ceiling this time (the stale 16 GB limit was what killed
+the last attempt). (3) THE PLAN AFTER IT LANDS: if qdataA35
+passes -> the full Block5qData module build (lake build, the
+watchdog at 35 GB) -> the assembly of Block5q.lean -> the final
+full-file verification -> exit 0 -> bank + THE ASSEMBLY SPAWNS
+(hy4 per the model directive, or directly if the limits
+persist). THE DISCIPLINES STAND: the kernel is the arbiter; no
+P vs NP claim; the sweep parked; early writes + redirected
+output.
+- No P vs NP claim. Circle unchanged.
