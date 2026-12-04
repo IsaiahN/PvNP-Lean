@@ -115,7 +115,7 @@ theorem valOf_lt : ∀ (p : List Bool), valOf p < 2 ^ p.length := by
     rw [Nat.pow_succ]
     calc (if b then 1 else 0) * 2 ^ bs.length + valOf bs
         ≤ 2 ^ bs.length + valOf bs := Nat.add_le_add_right hb (valOf bs)
-      _ < 2 ^ bs.length + 2 ^ bs.length := Nat.add_lt_add_right ih (2 ^ bs.length)
+      _ < 2 ^ bs.length + 2 ^ bs.length := Nat.add_lt_add_left ih (2 ^ bs.length)
       _ = 2 ^ bs.length * 2 := by ring
 
 /-- THE EXTENSIONALITY READER: equal length + pointwise `atIdx` equality
@@ -176,20 +176,21 @@ theorem bitsOf_valOf : ∀ (p : List Bool), bitsOf p.length (valOf p) = p := by
   | cons b bs ih =>
     have hv : valOf bs < 2 ^ bs.length := valOf_lt bs
     have kdef : valOf (b :: bs) = (if b then 1 else 0) * 2 ^ bs.length + valOf bs := rfl
+    show bitsOf (bs.length + 1) (valOf (b :: bs)) = b :: bs
     refine ext_atIdx ?_ ?_
     · rw [bitsOf_length, List.length_cons]
     · intro j hj
-      simp only [List.length_cons] at hj
+      rw [bitsOf_length] at hj
       rw [bitsOf_at (bs.length + 1) (valOf (b :: bs)) j hj, kdef,
         show bs.length + 1 - 1 - j = bs.length - j from by omega]
       cases j with
       | zero =>
         rw [Nat.sub_zero,
-          div_add_pow (if b then 1 else 0) (valOf bs) bs bs.length hv
+          div_add_pow (if b then 1 else 0) (valOf bs) bs.length bs.length hv
             (Nat.le_refl bs.length),
           Nat.sub_self, Nat.pow_zero, Nat.mul_one, Nat.div_eq_of_lt hv,
           Nat.add_zero, atIdx_zero]
-        cases hb : b <;> simp [hb]
+        cases hb : b <;> simp
       | succ j' =>
         have hj' : j' < bs.length := by omega
         have hm : bs.length - 1 - j' ≤ bs.length := by omega
@@ -199,7 +200,10 @@ theorem bitsOf_valOf : ∀ (p : List Bool), bitsOf p.length (valOf p) = p := by
         have hshift : bs.length - (bs.length - 1 - j') = j' + 1 := by omega
         have hmul : (if b then 1 else 0) * (2 ^ j' * 2)
             = (if b then 1 else 0) * 2 ^ j' * 2 := by ring
-        rw [hshift, Nat.pow_succ, hmul, Nat.add_mul_mod_self_left]
+        rw [hshift, Nat.pow_succ, hmul,
+          Nat.add_comm ((if b then 1 else 0) * 2 ^ j' * 2)
+            (valOf bs / 2 ^ (bs.length - 1 - j')),
+          Nat.add_mul_mod_self_right]
         have hR : atIdx (b :: bs) (j' + 1)
             = ((valOf bs / 2 ^ (bs.length - 1 - j')) % 2 == 1) := by
           rw [atIdx_succ]
@@ -276,7 +280,7 @@ theorem filter_map_comm {α β : Type} (f : α → β) (p : β → Bool) :
   induction l with
   | nil => rfl
   | cons x xs ih =>
-    cases h : p (f x) <;> simp [List.filter_cons, List.map_cons, ih, h]
+    cases h : p (f x) <;> simp [List.map_cons, ih, h]
 
 /-- **THE TWO ERRS-FILTER FORMS AGREE (PROVEN):** the index-form errs list
 rendered through `bitsOf` IS the literal errs filter over the enumeration. -/
@@ -294,10 +298,10 @@ index list). -/
 theorem firstErr_eq_head_filter (n : Nat) (cover : Ac0Rich)
     (hne : errsIdx n cover ≠ []) :
     firstErr n cover = (errsFilter n cover).headD [] := by
-  unfold firstErr errsFilter
+  unfold firstErr errsFilter firstErrIdx
   cases hL : errsIdx n cover with
   | nil => exact absurd hL hne
-  | cons k ks => rw [hL]; rfl
+  | cons k ks => rfl
 
 theorem errB_true {n : Nat} {cover : Ac0Rich} {k : Nat}
     (herr : evalRich cover (bitsOf n k) ≠ satOfBits (bitsOf n k)) :
@@ -354,17 +358,18 @@ theorem filter_headD_le_range : ∀ (m : Nat) (f : Nat → Bool) (j : Nat),
     rw [hgs] at hj ⊢
     have hsingle : ([k] : List Nat).filter f = if f k then [k] else [] := by
       simp only [List.filter_cons, List.filter_nil]
-    rw [hsingle] at hj
+    rw [hsingle] at hj ⊢
     by_cases hne : (List.range k).filter f = []
-    · rw [hne, List.nil_append] at hj
+    · rw [hne, List.nil_append] at hj ⊢
       cases hf : f k with
       | false =>
         rw [if_neg (by simp [hf])] at hj
         exact absurd hj (by simp)
       | true =>
-        rw [if_pos hf] at hj ⊢
+        rw [if_pos hf] at hj
         rw [List.mem_singleton] at hj
         rw [hj]
+        exact Nat.le_refl k
     · rw [headD_append_ne hne]
       rw [List.mem_append] at hj
       rcases hj with hj | hj
@@ -390,8 +395,12 @@ theorem firstErr_errs (n : Nat) (cover : Ac0Rich)
     (hnonempty : ∃ a : List Bool, a.length = n ∧ evalRich cover a ≠ satOfBits a) :
     evalRich cover (firstErr n cover) ≠ satOfBits (firstErr n cover) := by
   obtain ⟨a, halen, herr⟩ := hnonempty
+  have hba : bitsOf n (valOf a) = a := by rw [← halen]; exact bitsOf_valOf a
+  have herr' : evalRich cover (bitsOf n (valOf a)) ≠ satOfBits (bitsOf n (valOf a)) := by
+    rw [hba]
+    exact herr
   have hmem := mem_errsIdx_of_err n cover (valOf a)
-    (by rw [← halen]; exact valOf_lt a) herr
+    (by rw [← halen]; exact valOf_lt a) herr'
   have hne : errsIdx n cover ≠ [] := by
     intro hnil; rw [hnil] at hmem; simp at hmem
   have hmem2 := firstErrIdx_mem n cover hne
@@ -415,15 +424,23 @@ theorem first_err_exists (n : Nat) (cover : Ac0Rich)
       ∀ k : Nat, k < 2 ^ n → evalRich cover (bitsOf n k) ≠ satOfBits (bitsOf n k) →
         firstErrIdx n cover ≤ k := by
   obtain ⟨a, halen, herr⟩ := hnonempty
+  have hba : bitsOf n (valOf a) = a := by rw [← halen]; exact bitsOf_valOf a
+  have herr' : evalRich cover (bitsOf n (valOf a)) ≠ satOfBits (bitsOf n (valOf a)) := by
+    rw [hba]
+    exact herr
   have hmem := mem_errsIdx_of_err n cover (valOf a)
-    (by rw [← halen]; exact valOf_lt a) herr
+    (by rw [← halen]; exact valOf_lt a) herr'
   have hne : errsIdx n cover ≠ [] := by
     intro hnil; rw [hnil] at hmem; simp at hmem
-  refine ⟨firstErr n cover, bitsOf_length n (firstErrIdx n cover),
-    firstErr_errs n cover hnonempty, rfl, ?_⟩
-  intro k hk herrk
-  exact filter_headD_le_range (2 ^ n) (errB n cover) k
-    (mem_errsIdx_of_err n cover k hk herrk)
+  have hmem2 := firstErrIdx_mem n cover hne
+  obtain ⟨_, hb⟩ := List.mem_filter.mp hmem2
+  refine ⟨firstErr n cover, bitsOf_length n (firstErrIdx n cover), ?_, rfl, ?_⟩
+  · show evalRich cover (bitsOf n (firstErrIdx n cover))
+        ≠ satOfBits (bitsOf n (firstErrIdx n cover))
+    exact err_true_of_errB hb
+  · intro k hk herrk
+    exact filter_headD_le_range (2 ^ n) (errB n cover) k
+      (mem_errsIdx_of_err n cover k hk herrk)
 
 /-- **THE ERRS-POINT WITNESS (the S2 selection's honest form, PROVEN):** the
 cover PREDICTS on every input; the errs = the inputs where the prediction
@@ -488,20 +505,22 @@ theorem getD_eq_atIdx {α : Type} [Inhabited α] (l : List α) (d : α) (i : Nat
       rw [List.getD_cons_succ, atIdx_succ]
       exact ih i' (by simp only [List.length_cons] at hi; omega)
 
-/-- **THE HEAD'S OWN FORM (PROVEN):** two points agreeing on ALL `n` bits
-are EQUAL — distinct points cannot agree on all 8 bits. This is why the
-placement-based misclassification transfer is falsified at every sampled S2
-window: at the full-width head the transfer's agreement hypothesis
-collapses to `p = a` (the entering point would have to BE the ON tip), and
-a FRESH entering point cannot carry it. -/
-theorem agree_all_of_len {p a : List Bool} (hplen : p.length = a.length)
-    (hagree : ∀ i : Nat, i < a.length → p.getD i false = a.getD i false) :
+/-- **THE HEAD'S OWN FORM (PROVEN):** two width-`n` points agreeing on ALL
+`n` bits are EQUAL — distinct points cannot agree on all 8 bits. This is
+why the placement-based misclassification transfer is falsified at every
+sampled S2 window: at the full-width head the transfer's agreement
+hypothesis collapses to `p = a` (the entering point would have to BE the
+ON tip), and a FRESH entering point cannot carry it. -/
+theorem agree_all_of_len (n : Nat) {p a : List Bool} (hplen : p.length = n)
+    (halen : a.length = n)
+    (hagree : ∀ i : Nat, i < n → p.getD i false = a.getD i false) :
     p = a := by
-  refine ext_atIdx hplen ?_
+  refine ext_atIdx (by rw [hplen, halen]) ?_
   intro i hi
-  have hip : i < p.length := by rw [hplen]; exact hi
-  rw [getD_eq_atIdx p false i hip, getD_eq_atIdx a false i hi]
-  exact hagree i hi
+  have hin : i < n := by rw [← hplen]; exact hi
+  have hia : i < a.length := by rw [halen]; exact hin
+  rw [← getD_eq_atIdx p false i hi, ← getD_eq_atIdx a false i hia]
+  exact hagree i hin
 
 /-- **THE FRESHNESS vs THE FULL-WIDTH HEAD (PROVEN):** a point distinct from
 a width-`n` point differs from it at SOME bit below `n` — the head's own
@@ -512,7 +531,7 @@ theorem fresh_not_full_agree (p a : List Bool) (n : Nat)
     ∃ i : Nat, i < n ∧ p.getD i false ≠ a.getD i false := by
   by_contra hall
   push_neg at hall
-  exact hpa (agree_all_of_len (by rw [halen]; exact hplen) hall)
+  exact hpa (agree_all_of_len n hplen halen hall)
 
 /-! ### 6. THE COMBINED STEP-SHAPE: what the construction DELIVERS + the
 named data obligation -/
@@ -536,6 +555,7 @@ theorem misclassAt_iff_hF (cert : List (List Bool)) (s n : Nat) (cover : Ac0Rich
         evalRich (pairCirc g rest) (firstErr n cover) ≠ satOfBits (firstErr n cover) :=
   Iff.rfl
 
+set_option linter.unusedVariables false in
 /-- **THE COMBINED STEP-SHAPE (PROVEN):** the constructive selection's
 obligation, packaged: FRESHNESS ✓ derived (`errs_not_in_cert`, from the
 cover's correctness on cert) + LENGTH ✓ by construction + the
@@ -548,7 +568,7 @@ the first two conjuncts and NOTHING of the third — the per-(F)-pair
 misclassification is the datum the pair-data form (S2REFORM's banked
 machinery, B5I) must supply. -/
 theorem constructive_step_shape (cert : List (List Bool)) (s w n : Nat) (cover : Ac0Rich)
-    (hcert : CertInvAC0 s w n cert)
+    (hcert : B5F.CertInvAC0 s w n cert)
     (hcorrect : ∀ a ∈ cert, evalRich cover a = satOfBits a)
     (hnonempty : ∃ a : List Bool, a.length = n ∧ evalRich cover a ≠ satOfBits a)
     (hF : MisclassAt cert s n cover) :
@@ -567,11 +587,11 @@ cover]` carries the S2 invariant at rung s + 1. Freshness and length come
 from the CONSTRUCTION (`first_err_exists` + `errs_not_in_cert`); the
 misclassification comes from the DATA (`hF`). -/
 theorem step_from_constructive (cert : List (List Bool)) (s w n : Nat) (cover : Ac0Rich)
-    (hcert : CertInvAC0 s w n cert)
+    (hcert : B5F.CertInvAC0 s w n cert)
     (hcorrect : ∀ a ∈ cert, evalRich cover a = satOfBits a)
     (hnonempty : ∃ a : List Bool, a.length = n ∧ evalRich cover a ≠ satOfBits a)
     (hF : MisclassAt cert s n cover) :
-    CertInvAC0 (s + 1) w n (cert ++ [firstErr n cover]) :=
+    B5F.CertInvAC0 (s + 1) w n (cert ++ [firstErr n cover]) :=
   certInvAC0_extend cert s w n (firstErr n cover) hcert
     (errs_not_in_cert hcorrect (firstErr_errs n cover hnonempty))
     (bitsOf_length n (firstErrIdx n cover)) hF
@@ -580,7 +600,7 @@ theorem step_from_constructive (cert : List (List Bool)) (s w n : Nat) (cover : 
 conditional closure, one step of the loop. -/
 theorem trackInvAC0_step_constructive (cert : List (List Bool)) (s w n : Nat)
     (cover : Ac0Rich)
-    (hcert : CertInvAC0 s w n cert)
+    (hcert : B5F.CertInvAC0 s w n cert)
     (hcorrect : ∀ a ∈ cert, evalRich cover a = satOfBits a)
     (hnonempty : ∃ a : List Bool, a.length = n ∧ evalRich cover a ≠ satOfBits a)
     (hF : MisclassAt cert s n cover) : TrackInvAC0 (s + 1) :=
@@ -635,7 +655,7 @@ supplies the batch (F)-condition with the erring point VARYING per pair,
 so it does not give the one-point `MisclassAt` at the computed errs point:
 the hard half of the gap SURVIVES the batch escape. -/
 theorem singletonBatch_of_constructive (cert : List (List Bool)) (s n : Nat)
-    (cover : Ac0Rich) (p : List Bool) (hplen : p.length = n) (hp : p ∉ cert)
+    (_cover : Ac0Rich) (p : List Bool) (hplen : p.length = n) (hp : p ∉ cert)
     (hF : ∀ (g : MidRich) (rest : Ac0Rich), richSize rest = s →
       defPairF3 cert s g rest → evalRich (pairCirc g rest) p ≠ satOfBits p) :
     BatchNewS2J cert n [p] ∧ defPairF3BatchJ cert s [p] :=

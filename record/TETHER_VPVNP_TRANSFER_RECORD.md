@@ -17343,3 +17343,42 @@ PROBE the baseline; the sweep 2 workers); the spawn rules
 first session); the direction protocol; the disciplines. ALL FIVE
 predecessors deleted - ONE live heartbeat, fully current.
 - No P vs NP claim. Circle unchanged.
+
+RUN 485 - SUBAGENT B5J LANDED (verified by the MAIN: Block5j.lean exit
+0, zero sorries, the standard axioms only) - Q1 CLOSED: THE
+CONSTRUCTIVE SELECTION'S FRESHNESS HALF PROVEN, THE MISCLASSIFICATION
+GAP NAMED EXACTLY. WHAT CLOSED: (1) THE ERRS-POINT WITNESS COMPUTED
+NOT FILTERED-FOR: the finite input space banked as a List
+(inputsList n + the bits-decomposition valOf inverting bitsOf - the
+enumeration complete and uniform); the errs computation fully
+computable Bool/List machinery (errB/errsIdx/errsFilter/firstErrIdx/
+firstErr - decidable at the toy scale, no Prop-level choice);
+first_err_exists: given the errs-set's nonemptiness the first err
+EXISTS AND IS COMPUTED - the witness is firstErr n cover itself,
+with the firstness clause; (2) THE FRESHNESS DERIVATION PROVEN
+NEVER ASSUMED: errs_not_in_cert (one line from the cover's
+correctness) + THE HEAD'S-OWN-FORM RECEIPTS: agree_all_of_len (two
+width-n points agreeing on all n bits ARE equal) + fresh_not_full_
+agree - THE FORMAL REASON THE PLACEMENT TRANSFER IS FALSIFIED AT
+ALL SAMPLED S2 WINDOWS, NOW KERNEL-CHECKED: at the full-width head
+its agreement hypothesis collapses to p = a, and a FRESH entering
+point cannot carry it; (3) the combined step-shape: MisclassAt
+pinned to certInvAC0_extend's hF by Iff.rfl; constructive_step_
+shape proves the construction DELIVERS freshness + length and
+NAMES the misclassification half as the hypothesis; step_from_
+constructive closes the loop's step; (4) THE GAP'S EXACT SHAPE:
+the errs point errs THE COVER not every (F)-pair; the batch escape
+does NOT close it (B5I's per-pair data form's erring point varies
+per pair - it cannot assemble the one-point MisclassAt at the
+computed errs point; singletonBatch_of_constructive runs the
+direction that works). SUBAGENT Q1B SPAWNED
+(ses_dc1483f20ffe0B7BWITkTzM7ys): the misclassification data-supply
+session - THE ANALYSIS FIRST: the over-prediction case formalized
+(the cover errs by saying TRUE on a FALSE point -> EVERY pair errs
+at p regardless of g - the clean case); the errs-SET intersection
+question (does errsSet(C) contain a point satisfying MisclassAt -
+the loop's freedom to pick the RIGHT errs point is the route's
+remaining freedom) + the instrument (the s2 rows' intersection
+check at the toy scale). THE PARALLEL LEDGER: K7 + Q1B + LPQ-NV +
+S3D3-PRICING + PROBE + the sweep (2 workers) - SIX tracks.
+- No P vs NP claim. Circle unchanged.
