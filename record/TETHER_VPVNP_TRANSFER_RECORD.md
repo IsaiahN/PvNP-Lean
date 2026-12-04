@@ -21191,3 +21191,32 @@ wrapper, the machine otherwise idle, the 35 GB headroom
 available per the user's standing budget. THE WAIT: the plain
 compile reports its own exit code on completion.
 - No P vs NP claim. Circle unchanged.
+
+RUN 595 - THE PER-CHUNK COST MEASURED + THE PARSE BUG FOUND AND
+FIXED + THE DATA MODULE RECOMPILED. (1) THE MEASUREMENT: the
+standalone F6s3 probe (one 200-pair chunk decide + #eval) - EXIT
+0 IN 17 SECONDS, #eval = true - THE PER-CHUNK DECIDE IS VIABLE
+(~10-17s each; the full F6s3 family ~90-120 min). TWO DISCOVERIES
+EN ROUTE: (a) THE PARSE BUG: the pipe syntax "|>.all f = true"
+swallows the equality - after "|>.all f" the parser expects another
+pipe stage ("|"), so the chunk theorem's " = true := by decide" is
+unexpected - THE FIX: parenthesize the pipe expression in the
+theorem's type (((... |>.all f)) = true) - verified exit 0. (b) THE
+x-vs-x TRAP: the file's tuple types use the Unicode multiplication
+sign (the console renders it as x) - the extraction regexes using
+ASCII x missed the Fhead6s3/Frest6s3 defs (fixed with hard-coded
+exact text + IndexOf extraction). (3) THE IMPLICATION FOR THE
+GENERATED FILES: ALL previously generated chunk theorems
+(dataA_fixed, datafix, the bdatafix2 attempt) carried the
+unparenthesized pipe form - THE PARSE BUG WAS WHY bdatafix2's log
+was empty and the elaboration ground past 40 GB (the parser
+state at the first chunk theorem). (4) THE REGENERATION:
+gen_datafix.py updated - ALL chunk theorems parenthesized
+(the n=6 chains, the F6s3 err/snd sub-chunks, the F6s3 validity);
+Block5qData_fixed.lean regenerated (1.5 MB; all seven heavy
+theorems in place, the l2 exhibit, the original names); THE
+COMPILE LAUNCHED plainly (bdatafix3, background sh_242ee9efb001zZd
+YOj4A7313U1). THE EXPECTATION: ~470 chunk decides x ~10-17s ~ 90-120
+min to exit 0 - then the section probes, the assembly, the final
+verification.
+- No P vs NP claim. Circle unchanged.

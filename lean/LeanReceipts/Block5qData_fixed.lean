@@ -49,155 +49,155 @@ induction. The chunked theorems carry the ORIGINAL names, emitted IN PLACE
 of the stripped monoliths (declaration order preserved for the consumers).
 ============================================================ -/
 
-theorem all_append_true' {α : Type} (P : α → Bool) (l1 l2 : List α) :
+theorem all_append_true' {Î± : Type} (P : Î± â†’ Bool) (l1 l2 : List Î±) :
     (l1 ++ l2).all P = (l1.all P && l2.all P) := by
   induction l1 with
   | nil => simp
   | cons a t ih => simp [List.all_cons, ih]
 
-theorem take_append_all_split {α : Type} (P : α → Bool) (l : List α) (a c : Nat)
+theorem take_append_all_split {Î± : Type} (P : Î± â†’ Bool) (l : List Î±) (a c : Nat)
     (h1 : ((l.drop a).take c).all P = true)
     (h2 : ((l.drop (a + c)).all P) = true) :
     ((l.drop a).all P) = true := by
   have hd : l.drop a = (l.drop a).take c ++ l.drop (a + c) := List.take_append_drop' c _
   rw [hd, all_append_true' P, h1, h2]; rfl
 
-theorem map_append_true {α β : Type} (f : α → β) (l1 l2 : List α) :
+theorem map_append_true {Î± Î² : Type} (f : Î± â†’ Î²) (l1 l2 : List Î±) :
     (l1 ++ l2).map f = (l1.map f ++ l2.map f) := List.map_append f l1 l2
 
 theorem restSigOk6s2_true_chain_last : ((restData6s2).drop 6747).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := rfl
 
-theorem restSigOk6s2_true_chunk_6500 : ((restData6s2).drop 6500).take 247 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_6500 : ((restData6s2).drop 6500).take 247 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_6500 : ((restData6s2).drop 6500).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 6500 247 restSigOk6s2_true_chunk_6500 restSigOk6s2_true_chain_last
 
-theorem restSigOk6s2_true_chunk_6250 : ((restData6s2).drop 6250).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_6250 : ((restData6s2).drop 6250).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_6250 : ((restData6s2).drop 6250).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 6250 250 restSigOk6s2_true_chunk_6250 restSigOk6s2_true_drop_6500
 
-theorem restSigOk6s2_true_chunk_6000 : ((restData6s2).drop 6000).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_6000 : ((restData6s2).drop 6000).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_6000 : ((restData6s2).drop 6000).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 6000 250 restSigOk6s2_true_chunk_6000 restSigOk6s2_true_drop_6250
 
-theorem restSigOk6s2_true_chunk_5750 : ((restData6s2).drop 5750).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_5750 : ((restData6s2).drop 5750).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_5750 : ((restData6s2).drop 5750).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 5750 250 restSigOk6s2_true_chunk_5750 restSigOk6s2_true_drop_6000
 
-theorem restSigOk6s2_true_chunk_5500 : ((restData6s2).drop 5500).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_5500 : ((restData6s2).drop 5500).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_5500 : ((restData6s2).drop 5500).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 5500 250 restSigOk6s2_true_chunk_5500 restSigOk6s2_true_drop_5750
 
-theorem restSigOk6s2_true_chunk_5250 : ((restData6s2).drop 5250).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_5250 : ((restData6s2).drop 5250).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_5250 : ((restData6s2).drop 5250).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 5250 250 restSigOk6s2_true_chunk_5250 restSigOk6s2_true_drop_5500
 
-theorem restSigOk6s2_true_chunk_5000 : ((restData6s2).drop 5000).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_5000 : ((restData6s2).drop 5000).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_5000 : ((restData6s2).drop 5000).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 5000 250 restSigOk6s2_true_chunk_5000 restSigOk6s2_true_drop_5250
 
-theorem restSigOk6s2_true_chunk_4750 : ((restData6s2).drop 4750).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_4750 : ((restData6s2).drop 4750).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_4750 : ((restData6s2).drop 4750).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 4750 250 restSigOk6s2_true_chunk_4750 restSigOk6s2_true_drop_5000
 
-theorem restSigOk6s2_true_chunk_4500 : ((restData6s2).drop 4500).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_4500 : ((restData6s2).drop 4500).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_4500 : ((restData6s2).drop 4500).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 4500 250 restSigOk6s2_true_chunk_4500 restSigOk6s2_true_drop_4750
 
-theorem restSigOk6s2_true_chunk_4250 : ((restData6s2).drop 4250).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_4250 : ((restData6s2).drop 4250).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_4250 : ((restData6s2).drop 4250).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 4250 250 restSigOk6s2_true_chunk_4250 restSigOk6s2_true_drop_4500
 
-theorem restSigOk6s2_true_chunk_4000 : ((restData6s2).drop 4000).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_4000 : ((restData6s2).drop 4000).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_4000 : ((restData6s2).drop 4000).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 4000 250 restSigOk6s2_true_chunk_4000 restSigOk6s2_true_drop_4250
 
-theorem restSigOk6s2_true_chunk_3750 : ((restData6s2).drop 3750).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_3750 : ((restData6s2).drop 3750).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_3750 : ((restData6s2).drop 3750).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 3750 250 restSigOk6s2_true_chunk_3750 restSigOk6s2_true_drop_4000
 
-theorem restSigOk6s2_true_chunk_3500 : ((restData6s2).drop 3500).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_3500 : ((restData6s2).drop 3500).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_3500 : ((restData6s2).drop 3500).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 3500 250 restSigOk6s2_true_chunk_3500 restSigOk6s2_true_drop_3750
 
-theorem restSigOk6s2_true_chunk_3250 : ((restData6s2).drop 3250).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_3250 : ((restData6s2).drop 3250).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_3250 : ((restData6s2).drop 3250).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 3250 250 restSigOk6s2_true_chunk_3250 restSigOk6s2_true_drop_3500
 
-theorem restSigOk6s2_true_chunk_3000 : ((restData6s2).drop 3000).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_3000 : ((restData6s2).drop 3000).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_3000 : ((restData6s2).drop 3000).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 3000 250 restSigOk6s2_true_chunk_3000 restSigOk6s2_true_drop_3250
 
-theorem restSigOk6s2_true_chunk_2750 : ((restData6s2).drop 2750).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_2750 : ((restData6s2).drop 2750).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_2750 : ((restData6s2).drop 2750).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 2750 250 restSigOk6s2_true_chunk_2750 restSigOk6s2_true_drop_3000
 
-theorem restSigOk6s2_true_chunk_2500 : ((restData6s2).drop 2500).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_2500 : ((restData6s2).drop 2500).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_2500 : ((restData6s2).drop 2500).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 2500 250 restSigOk6s2_true_chunk_2500 restSigOk6s2_true_drop_2750
 
-theorem restSigOk6s2_true_chunk_2250 : ((restData6s2).drop 2250).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_2250 : ((restData6s2).drop 2250).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_2250 : ((restData6s2).drop 2250).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 2250 250 restSigOk6s2_true_chunk_2250 restSigOk6s2_true_drop_2500
 
-theorem restSigOk6s2_true_chunk_2000 : ((restData6s2).drop 2000).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_2000 : ((restData6s2).drop 2000).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_2000 : ((restData6s2).drop 2000).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 2000 250 restSigOk6s2_true_chunk_2000 restSigOk6s2_true_drop_2250
 
-theorem restSigOk6s2_true_chunk_1750 : ((restData6s2).drop 1750).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_1750 : ((restData6s2).drop 1750).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_1750 : ((restData6s2).drop 1750).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 1750 250 restSigOk6s2_true_chunk_1750 restSigOk6s2_true_drop_2000
 
-theorem restSigOk6s2_true_chunk_1500 : ((restData6s2).drop 1500).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_1500 : ((restData6s2).drop 1500).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_1500 : ((restData6s2).drop 1500).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 1500 250 restSigOk6s2_true_chunk_1500 restSigOk6s2_true_drop_1750
 
-theorem restSigOk6s2_true_chunk_1250 : ((restData6s2).drop 1250).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_1250 : ((restData6s2).drop 1250).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_1250 : ((restData6s2).drop 1250).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 1250 250 restSigOk6s2_true_chunk_1250 restSigOk6s2_true_drop_1500
 
-theorem restSigOk6s2_true_chunk_1000 : ((restData6s2).drop 1000).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_1000 : ((restData6s2).drop 1000).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_1000 : ((restData6s2).drop 1000).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 1000 250 restSigOk6s2_true_chunk_1000 restSigOk6s2_true_drop_1250
 
-theorem restSigOk6s2_true_chunk_750 : ((restData6s2).drop 750).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_750 : ((restData6s2).drop 750).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_750 : ((restData6s2).drop 750).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 750 250 restSigOk6s2_true_chunk_750 restSigOk6s2_true_drop_1000
 
-theorem restSigOk6s2_true_chunk_500 : ((restData6s2).drop 500).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_500 : ((restData6s2).drop 500).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_500 : ((restData6s2).drop 500).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 500 250 restSigOk6s2_true_chunk_500 restSigOk6s2_true_drop_750
 
-theorem restSigOk6s2_true_chunk_250 : ((restData6s2).drop 250).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_250 : ((restData6s2).drop 250).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_250 : ((restData6s2).drop 250).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 250 250 restSigOk6s2_true_chunk_250 restSigOk6s2_true_drop_500
 
-theorem restSigOk6s2_true_chunk_0 : ((restData6s2).drop 0).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by decide
+theorem restSigOk6s2_true_chunk_0 : ((restData6s2).drop 0).take 250 |>.all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 
 theorem restSigOk6s2_true_drop_0 : ((restData6s2).drop 0).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) = true := by
   exact take_append_all_split (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6)))))) (restData6s2) 0 250 restSigOk6s2_true_chunk_0 restSigOk6s2_true_drop_250
@@ -506,72 +506,72 @@ def F6s2_err : Bool := Fpairs6s2.all (fun pr =>
 
 theorem F6s2_err_true_chain_last : ((Fpairs6s2).drop 2716).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s2_err_true_chunk_2600 : ((Fpairs6s2).drop 2600).take 116 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s2_err_true_chunk_2600 : ((Fpairs6s2).drop 2600).take 116 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s2_err_true_drop_2600 : ((Fpairs6s2).drop 2600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2) 2600 116 F6s2_err_true_chunk_2600 F6s2_err_true_chain_last
 
-theorem F6s2_err_true_chunk_2400 : ((Fpairs6s2).drop 2400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s2_err_true_chunk_2400 : ((Fpairs6s2).drop 2400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s2_err_true_drop_2400 : ((Fpairs6s2).drop 2400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2) 2400 200 F6s2_err_true_chunk_2400 F6s2_err_true_drop_2600
 
-theorem F6s2_err_true_chunk_2200 : ((Fpairs6s2).drop 2200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s2_err_true_chunk_2200 : ((Fpairs6s2).drop 2200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s2_err_true_drop_2200 : ((Fpairs6s2).drop 2200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2) 2200 200 F6s2_err_true_chunk_2200 F6s2_err_true_drop_2400
 
-theorem F6s2_err_true_chunk_2000 : ((Fpairs6s2).drop 2000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s2_err_true_chunk_2000 : ((Fpairs6s2).drop 2000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s2_err_true_drop_2000 : ((Fpairs6s2).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2) 2000 200 F6s2_err_true_chunk_2000 F6s2_err_true_drop_2200
 
-theorem F6s2_err_true_chunk_1800 : ((Fpairs6s2).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s2_err_true_chunk_1800 : ((Fpairs6s2).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s2_err_true_drop_1800 : ((Fpairs6s2).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2) 1800 200 F6s2_err_true_chunk_1800 F6s2_err_true_drop_2000
 
-theorem F6s2_err_true_chunk_1600 : ((Fpairs6s2).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s2_err_true_chunk_1600 : ((Fpairs6s2).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s2_err_true_drop_1600 : ((Fpairs6s2).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2) 1600 200 F6s2_err_true_chunk_1600 F6s2_err_true_drop_1800
 
-theorem F6s2_err_true_chunk_1400 : ((Fpairs6s2).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s2_err_true_chunk_1400 : ((Fpairs6s2).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s2_err_true_drop_1400 : ((Fpairs6s2).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2) 1400 200 F6s2_err_true_chunk_1400 F6s2_err_true_drop_1600
 
-theorem F6s2_err_true_chunk_1200 : ((Fpairs6s2).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s2_err_true_chunk_1200 : ((Fpairs6s2).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s2_err_true_drop_1200 : ((Fpairs6s2).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2) 1200 200 F6s2_err_true_chunk_1200 F6s2_err_true_drop_1400
 
-theorem F6s2_err_true_chunk_1000 : ((Fpairs6s2).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s2_err_true_chunk_1000 : ((Fpairs6s2).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s2_err_true_drop_1000 : ((Fpairs6s2).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2) 1000 200 F6s2_err_true_chunk_1000 F6s2_err_true_drop_1200
 
-theorem F6s2_err_true_chunk_800 : ((Fpairs6s2).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s2_err_true_chunk_800 : ((Fpairs6s2).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s2_err_true_drop_800 : ((Fpairs6s2).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2) 800 200 F6s2_err_true_chunk_800 F6s2_err_true_drop_1000
 
-theorem F6s2_err_true_chunk_600 : ((Fpairs6s2).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s2_err_true_chunk_600 : ((Fpairs6s2).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s2_err_true_drop_600 : ((Fpairs6s2).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2) 600 200 F6s2_err_true_chunk_600 F6s2_err_true_drop_800
 
-theorem F6s2_err_true_chunk_400 : ((Fpairs6s2).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s2_err_true_chunk_400 : ((Fpairs6s2).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s2_err_true_drop_400 : ((Fpairs6s2).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2) 400 200 F6s2_err_true_chunk_400 F6s2_err_true_drop_600
 
-theorem F6s2_err_true_chunk_200 : ((Fpairs6s2).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s2_err_true_chunk_200 : ((Fpairs6s2).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s2_err_true_drop_200 : ((Fpairs6s2).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2) 200 200 F6s2_err_true_chunk_200 F6s2_err_true_drop_400
 
-theorem F6s2_err_true_chunk_0 : ((Fpairs6s2).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s2_err_true_chunk_0 : ((Fpairs6s2).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s2_err_true_drop_0 : ((Fpairs6s2).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2) 0 200 F6s2_err_true_chunk_0 F6s2_err_true_drop_200
@@ -585,72 +585,72 @@ def F6s2_sound : Bool := Fpairs6s2.all (fun pr =>
 
 theorem F6s2_sound_true_chain_last : ((Fpairs6s2).drop 2716).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s2_sound_true_chunk_2600 : ((Fpairs6s2).drop 2600).take 116 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s2_sound_true_chunk_2600 : ((Fpairs6s2).drop 2600).take 116 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s2_sound_true_drop_2600 : ((Fpairs6s2).drop 2600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (Fpairs6s2) 2600 116 F6s2_sound_true_chunk_2600 F6s2_sound_true_chain_last
 
-theorem F6s2_sound_true_chunk_2400 : ((Fpairs6s2).drop 2400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s2_sound_true_chunk_2400 : ((Fpairs6s2).drop 2400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s2_sound_true_drop_2400 : ((Fpairs6s2).drop 2400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (Fpairs6s2) 2400 200 F6s2_sound_true_chunk_2400 F6s2_sound_true_drop_2600
 
-theorem F6s2_sound_true_chunk_2200 : ((Fpairs6s2).drop 2200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s2_sound_true_chunk_2200 : ((Fpairs6s2).drop 2200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s2_sound_true_drop_2200 : ((Fpairs6s2).drop 2200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (Fpairs6s2) 2200 200 F6s2_sound_true_chunk_2200 F6s2_sound_true_drop_2400
 
-theorem F6s2_sound_true_chunk_2000 : ((Fpairs6s2).drop 2000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s2_sound_true_chunk_2000 : ((Fpairs6s2).drop 2000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s2_sound_true_drop_2000 : ((Fpairs6s2).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (Fpairs6s2) 2000 200 F6s2_sound_true_chunk_2000 F6s2_sound_true_drop_2200
 
-theorem F6s2_sound_true_chunk_1800 : ((Fpairs6s2).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s2_sound_true_chunk_1800 : ((Fpairs6s2).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s2_sound_true_drop_1800 : ((Fpairs6s2).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (Fpairs6s2) 1800 200 F6s2_sound_true_chunk_1800 F6s2_sound_true_drop_2000
 
-theorem F6s2_sound_true_chunk_1600 : ((Fpairs6s2).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s2_sound_true_chunk_1600 : ((Fpairs6s2).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s2_sound_true_drop_1600 : ((Fpairs6s2).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (Fpairs6s2) 1600 200 F6s2_sound_true_chunk_1600 F6s2_sound_true_drop_1800
 
-theorem F6s2_sound_true_chunk_1400 : ((Fpairs6s2).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s2_sound_true_chunk_1400 : ((Fpairs6s2).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s2_sound_true_drop_1400 : ((Fpairs6s2).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (Fpairs6s2) 1400 200 F6s2_sound_true_chunk_1400 F6s2_sound_true_drop_1600
 
-theorem F6s2_sound_true_chunk_1200 : ((Fpairs6s2).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s2_sound_true_chunk_1200 : ((Fpairs6s2).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s2_sound_true_drop_1200 : ((Fpairs6s2).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (Fpairs6s2) 1200 200 F6s2_sound_true_chunk_1200 F6s2_sound_true_drop_1400
 
-theorem F6s2_sound_true_chunk_1000 : ((Fpairs6s2).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s2_sound_true_chunk_1000 : ((Fpairs6s2).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s2_sound_true_drop_1000 : ((Fpairs6s2).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (Fpairs6s2) 1000 200 F6s2_sound_true_chunk_1000 F6s2_sound_true_drop_1200
 
-theorem F6s2_sound_true_chunk_800 : ((Fpairs6s2).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s2_sound_true_chunk_800 : ((Fpairs6s2).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s2_sound_true_drop_800 : ((Fpairs6s2).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (Fpairs6s2) 800 200 F6s2_sound_true_chunk_800 F6s2_sound_true_drop_1000
 
-theorem F6s2_sound_true_chunk_600 : ((Fpairs6s2).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s2_sound_true_chunk_600 : ((Fpairs6s2).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s2_sound_true_drop_600 : ((Fpairs6s2).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (Fpairs6s2) 600 200 F6s2_sound_true_chunk_600 F6s2_sound_true_drop_800
 
-theorem F6s2_sound_true_chunk_400 : ((Fpairs6s2).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s2_sound_true_chunk_400 : ((Fpairs6s2).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s2_sound_true_drop_400 : ((Fpairs6s2).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (Fpairs6s2) 400 200 F6s2_sound_true_chunk_400 F6s2_sound_true_drop_600
 
-theorem F6s2_sound_true_chunk_200 : ((Fpairs6s2).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s2_sound_true_chunk_200 : ((Fpairs6s2).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s2_sound_true_drop_200 : ((Fpairs6s2).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (Fpairs6s2) 200 200 F6s2_sound_true_chunk_200 F6s2_sound_true_drop_400
 
-theorem F6s2_sound_true_chunk_0 : ((Fpairs6s2).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s2_sound_true_chunk_0 : ((Fpairs6s2).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s2_sound_true_drop_0 : ((Fpairs6s2).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (Fpairs6s2) 0 200 F6s2_sound_true_chunk_0 F6s2_sound_true_drop_200
@@ -701,16 +701,16 @@ def resist6s2_l2 : Bool := restData6s2.all (fun e =>
 named form was over-ambitious; the exhibit is the rep at position 577 - a
 2-gate rest, the kernel term tiny. -/
 
-def l2Ex6s2 : (Nat × Nat) × List Bool := restData6s2.getD 577 (0, 0)
+def l2Ex6s2 : (Nat Ã— Nat) Ã— List Bool := restData6s2.getD 577 (0, 0)
 
 theorem l2Ex6s2_correct : (List.range 5).all (fun k =>
     evalRich (restOf6s2 l2Ex6s2.1) (cert6s2.getD k []) == atB certLab6 k) = true := by
   decide
 
-theorem resist6s2_l2_exhibited : ∃ e ∈ restData6s2,
+theorem resist6s2_l2_exhibited : âˆƒ e âˆˆ restData6s2,
     (List.range 5).all (fun k =>
       evalRich (restOf6s2 e.1) (cert6s2.getD k []) == atB certLab6 k) := by
-  refine ⟨l2Ex6s2, List.getD_mem _, l2Ex6s2_correct⟩
+  refine âŸ¨l2Ex6s2, List.getD_mem _, l2Ex6s2_correctâŸ©
 
 /-! #### the (F)-classes at the other supplied rungs -/
 
@@ -47598,472 +47598,472 @@ theorem F6s3_len : F6s3idx.length = 46792 := by decide
 
 theorem F6s3_valid_chain_last : ((F6s3idx).drop 46792).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := rfl
 
-theorem F6s3_valid_chunk_46500 : ((F6s3idx).drop 46500).take 292 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_46500 : ((F6s3idx).drop 46500).take 292 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_46500 : ((F6s3idx).drop 46500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 46500 292 F6s3_valid_chunk_46500 F6s3_valid_chain_last
 
-theorem F6s3_valid_chunk_46000 : ((F6s3idx).drop 46000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_46000 : ((F6s3idx).drop 46000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_46000 : ((F6s3idx).drop 46000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 46000 500 F6s3_valid_chunk_46000 F6s3_valid_drop_46500
 
-theorem F6s3_valid_chunk_45500 : ((F6s3idx).drop 45500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_45500 : ((F6s3idx).drop 45500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_45500 : ((F6s3idx).drop 45500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 45500 500 F6s3_valid_chunk_45500 F6s3_valid_drop_46000
 
-theorem F6s3_valid_chunk_45000 : ((F6s3idx).drop 45000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_45000 : ((F6s3idx).drop 45000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_45000 : ((F6s3idx).drop 45000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 45000 500 F6s3_valid_chunk_45000 F6s3_valid_drop_45500
 
-theorem F6s3_valid_chunk_44500 : ((F6s3idx).drop 44500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_44500 : ((F6s3idx).drop 44500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_44500 : ((F6s3idx).drop 44500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 44500 500 F6s3_valid_chunk_44500 F6s3_valid_drop_45000
 
-theorem F6s3_valid_chunk_44000 : ((F6s3idx).drop 44000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_44000 : ((F6s3idx).drop 44000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_44000 : ((F6s3idx).drop 44000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 44000 500 F6s3_valid_chunk_44000 F6s3_valid_drop_44500
 
-theorem F6s3_valid_chunk_43500 : ((F6s3idx).drop 43500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_43500 : ((F6s3idx).drop 43500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_43500 : ((F6s3idx).drop 43500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 43500 500 F6s3_valid_chunk_43500 F6s3_valid_drop_44000
 
-theorem F6s3_valid_chunk_43000 : ((F6s3idx).drop 43000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_43000 : ((F6s3idx).drop 43000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_43000 : ((F6s3idx).drop 43000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 43000 500 F6s3_valid_chunk_43000 F6s3_valid_drop_43500
 
-theorem F6s3_valid_chunk_42500 : ((F6s3idx).drop 42500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_42500 : ((F6s3idx).drop 42500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_42500 : ((F6s3idx).drop 42500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 42500 500 F6s3_valid_chunk_42500 F6s3_valid_drop_43000
 
-theorem F6s3_valid_chunk_42000 : ((F6s3idx).drop 42000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_42000 : ((F6s3idx).drop 42000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_42000 : ((F6s3idx).drop 42000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 42000 500 F6s3_valid_chunk_42000 F6s3_valid_drop_42500
 
-theorem F6s3_valid_chunk_41500 : ((F6s3idx).drop 41500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_41500 : ((F6s3idx).drop 41500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_41500 : ((F6s3idx).drop 41500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 41500 500 F6s3_valid_chunk_41500 F6s3_valid_drop_42000
 
-theorem F6s3_valid_chunk_41000 : ((F6s3idx).drop 41000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_41000 : ((F6s3idx).drop 41000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_41000 : ((F6s3idx).drop 41000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 41000 500 F6s3_valid_chunk_41000 F6s3_valid_drop_41500
 
-theorem F6s3_valid_chunk_40500 : ((F6s3idx).drop 40500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_40500 : ((F6s3idx).drop 40500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_40500 : ((F6s3idx).drop 40500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 40500 500 F6s3_valid_chunk_40500 F6s3_valid_drop_41000
 
-theorem F6s3_valid_chunk_40000 : ((F6s3idx).drop 40000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_40000 : ((F6s3idx).drop 40000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_40000 : ((F6s3idx).drop 40000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 40000 500 F6s3_valid_chunk_40000 F6s3_valid_drop_40500
 
-theorem F6s3_valid_chunk_39500 : ((F6s3idx).drop 39500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_39500 : ((F6s3idx).drop 39500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_39500 : ((F6s3idx).drop 39500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 39500 500 F6s3_valid_chunk_39500 F6s3_valid_drop_40000
 
-theorem F6s3_valid_chunk_39000 : ((F6s3idx).drop 39000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_39000 : ((F6s3idx).drop 39000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_39000 : ((F6s3idx).drop 39000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 39000 500 F6s3_valid_chunk_39000 F6s3_valid_drop_39500
 
-theorem F6s3_valid_chunk_38500 : ((F6s3idx).drop 38500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_38500 : ((F6s3idx).drop 38500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_38500 : ((F6s3idx).drop 38500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 38500 500 F6s3_valid_chunk_38500 F6s3_valid_drop_39000
 
-theorem F6s3_valid_chunk_38000 : ((F6s3idx).drop 38000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_38000 : ((F6s3idx).drop 38000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_38000 : ((F6s3idx).drop 38000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 38000 500 F6s3_valid_chunk_38000 F6s3_valid_drop_38500
 
-theorem F6s3_valid_chunk_37500 : ((F6s3idx).drop 37500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_37500 : ((F6s3idx).drop 37500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_37500 : ((F6s3idx).drop 37500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 37500 500 F6s3_valid_chunk_37500 F6s3_valid_drop_38000
 
-theorem F6s3_valid_chunk_37000 : ((F6s3idx).drop 37000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_37000 : ((F6s3idx).drop 37000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_37000 : ((F6s3idx).drop 37000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 37000 500 F6s3_valid_chunk_37000 F6s3_valid_drop_37500
 
-theorem F6s3_valid_chunk_36500 : ((F6s3idx).drop 36500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_36500 : ((F6s3idx).drop 36500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_36500 : ((F6s3idx).drop 36500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 36500 500 F6s3_valid_chunk_36500 F6s3_valid_drop_37000
 
-theorem F6s3_valid_chunk_36000 : ((F6s3idx).drop 36000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_36000 : ((F6s3idx).drop 36000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_36000 : ((F6s3idx).drop 36000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 36000 500 F6s3_valid_chunk_36000 F6s3_valid_drop_36500
 
-theorem F6s3_valid_chunk_35500 : ((F6s3idx).drop 35500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_35500 : ((F6s3idx).drop 35500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_35500 : ((F6s3idx).drop 35500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 35500 500 F6s3_valid_chunk_35500 F6s3_valid_drop_36000
 
-theorem F6s3_valid_chunk_35000 : ((F6s3idx).drop 35000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_35000 : ((F6s3idx).drop 35000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_35000 : ((F6s3idx).drop 35000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 35000 500 F6s3_valid_chunk_35000 F6s3_valid_drop_35500
 
-theorem F6s3_valid_chunk_34500 : ((F6s3idx).drop 34500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_34500 : ((F6s3idx).drop 34500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_34500 : ((F6s3idx).drop 34500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 34500 500 F6s3_valid_chunk_34500 F6s3_valid_drop_35000
 
-theorem F6s3_valid_chunk_34000 : ((F6s3idx).drop 34000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_34000 : ((F6s3idx).drop 34000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_34000 : ((F6s3idx).drop 34000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 34000 500 F6s3_valid_chunk_34000 F6s3_valid_drop_34500
 
-theorem F6s3_valid_chunk_33500 : ((F6s3idx).drop 33500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_33500 : ((F6s3idx).drop 33500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_33500 : ((F6s3idx).drop 33500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 33500 500 F6s3_valid_chunk_33500 F6s3_valid_drop_34000
 
-theorem F6s3_valid_chunk_33000 : ((F6s3idx).drop 33000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_33000 : ((F6s3idx).drop 33000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_33000 : ((F6s3idx).drop 33000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 33000 500 F6s3_valid_chunk_33000 F6s3_valid_drop_33500
 
-theorem F6s3_valid_chunk_32500 : ((F6s3idx).drop 32500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_32500 : ((F6s3idx).drop 32500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_32500 : ((F6s3idx).drop 32500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 32500 500 F6s3_valid_chunk_32500 F6s3_valid_drop_33000
 
-theorem F6s3_valid_chunk_32000 : ((F6s3idx).drop 32000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_32000 : ((F6s3idx).drop 32000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_32000 : ((F6s3idx).drop 32000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 32000 500 F6s3_valid_chunk_32000 F6s3_valid_drop_32500
 
-theorem F6s3_valid_chunk_31500 : ((F6s3idx).drop 31500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_31500 : ((F6s3idx).drop 31500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_31500 : ((F6s3idx).drop 31500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 31500 500 F6s3_valid_chunk_31500 F6s3_valid_drop_32000
 
-theorem F6s3_valid_chunk_31000 : ((F6s3idx).drop 31000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_31000 : ((F6s3idx).drop 31000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_31000 : ((F6s3idx).drop 31000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 31000 500 F6s3_valid_chunk_31000 F6s3_valid_drop_31500
 
-theorem F6s3_valid_chunk_30500 : ((F6s3idx).drop 30500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_30500 : ((F6s3idx).drop 30500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_30500 : ((F6s3idx).drop 30500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 30500 500 F6s3_valid_chunk_30500 F6s3_valid_drop_31000
 
-theorem F6s3_valid_chunk_30000 : ((F6s3idx).drop 30000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_30000 : ((F6s3idx).drop 30000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_30000 : ((F6s3idx).drop 30000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 30000 500 F6s3_valid_chunk_30000 F6s3_valid_drop_30500
 
-theorem F6s3_valid_chunk_29500 : ((F6s3idx).drop 29500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_29500 : ((F6s3idx).drop 29500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_29500 : ((F6s3idx).drop 29500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 29500 500 F6s3_valid_chunk_29500 F6s3_valid_drop_30000
 
-theorem F6s3_valid_chunk_29000 : ((F6s3idx).drop 29000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_29000 : ((F6s3idx).drop 29000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_29000 : ((F6s3idx).drop 29000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 29000 500 F6s3_valid_chunk_29000 F6s3_valid_drop_29500
 
-theorem F6s3_valid_chunk_28500 : ((F6s3idx).drop 28500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_28500 : ((F6s3idx).drop 28500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_28500 : ((F6s3idx).drop 28500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 28500 500 F6s3_valid_chunk_28500 F6s3_valid_drop_29000
 
-theorem F6s3_valid_chunk_28000 : ((F6s3idx).drop 28000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_28000 : ((F6s3idx).drop 28000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_28000 : ((F6s3idx).drop 28000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 28000 500 F6s3_valid_chunk_28000 F6s3_valid_drop_28500
 
-theorem F6s3_valid_chunk_27500 : ((F6s3idx).drop 27500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_27500 : ((F6s3idx).drop 27500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_27500 : ((F6s3idx).drop 27500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 27500 500 F6s3_valid_chunk_27500 F6s3_valid_drop_28000
 
-theorem F6s3_valid_chunk_27000 : ((F6s3idx).drop 27000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_27000 : ((F6s3idx).drop 27000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_27000 : ((F6s3idx).drop 27000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 27000 500 F6s3_valid_chunk_27000 F6s3_valid_drop_27500
 
-theorem F6s3_valid_chunk_26500 : ((F6s3idx).drop 26500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_26500 : ((F6s3idx).drop 26500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_26500 : ((F6s3idx).drop 26500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 26500 500 F6s3_valid_chunk_26500 F6s3_valid_drop_27000
 
-theorem F6s3_valid_chunk_26000 : ((F6s3idx).drop 26000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_26000 : ((F6s3idx).drop 26000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_26000 : ((F6s3idx).drop 26000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 26000 500 F6s3_valid_chunk_26000 F6s3_valid_drop_26500
 
-theorem F6s3_valid_chunk_25500 : ((F6s3idx).drop 25500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_25500 : ((F6s3idx).drop 25500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_25500 : ((F6s3idx).drop 25500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 25500 500 F6s3_valid_chunk_25500 F6s3_valid_drop_26000
 
-theorem F6s3_valid_chunk_25000 : ((F6s3idx).drop 25000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_25000 : ((F6s3idx).drop 25000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_25000 : ((F6s3idx).drop 25000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 25000 500 F6s3_valid_chunk_25000 F6s3_valid_drop_25500
 
-theorem F6s3_valid_chunk_24500 : ((F6s3idx).drop 24500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_24500 : ((F6s3idx).drop 24500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_24500 : ((F6s3idx).drop 24500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 24500 500 F6s3_valid_chunk_24500 F6s3_valid_drop_25000
 
-theorem F6s3_valid_chunk_24000 : ((F6s3idx).drop 24000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_24000 : ((F6s3idx).drop 24000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_24000 : ((F6s3idx).drop 24000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 24000 500 F6s3_valid_chunk_24000 F6s3_valid_drop_24500
 
-theorem F6s3_valid_chunk_23500 : ((F6s3idx).drop 23500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_23500 : ((F6s3idx).drop 23500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_23500 : ((F6s3idx).drop 23500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 23500 500 F6s3_valid_chunk_23500 F6s3_valid_drop_24000
 
-theorem F6s3_valid_chunk_23000 : ((F6s3idx).drop 23000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_23000 : ((F6s3idx).drop 23000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_23000 : ((F6s3idx).drop 23000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 23000 500 F6s3_valid_chunk_23000 F6s3_valid_drop_23500
 
-theorem F6s3_valid_chunk_22500 : ((F6s3idx).drop 22500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_22500 : ((F6s3idx).drop 22500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_22500 : ((F6s3idx).drop 22500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 22500 500 F6s3_valid_chunk_22500 F6s3_valid_drop_23000
 
-theorem F6s3_valid_chunk_22000 : ((F6s3idx).drop 22000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_22000 : ((F6s3idx).drop 22000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_22000 : ((F6s3idx).drop 22000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 22000 500 F6s3_valid_chunk_22000 F6s3_valid_drop_22500
 
-theorem F6s3_valid_chunk_21500 : ((F6s3idx).drop 21500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_21500 : ((F6s3idx).drop 21500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_21500 : ((F6s3idx).drop 21500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 21500 500 F6s3_valid_chunk_21500 F6s3_valid_drop_22000
 
-theorem F6s3_valid_chunk_21000 : ((F6s3idx).drop 21000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_21000 : ((F6s3idx).drop 21000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_21000 : ((F6s3idx).drop 21000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 21000 500 F6s3_valid_chunk_21000 F6s3_valid_drop_21500
 
-theorem F6s3_valid_chunk_20500 : ((F6s3idx).drop 20500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_20500 : ((F6s3idx).drop 20500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_20500 : ((F6s3idx).drop 20500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 20500 500 F6s3_valid_chunk_20500 F6s3_valid_drop_21000
 
-theorem F6s3_valid_chunk_20000 : ((F6s3idx).drop 20000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_20000 : ((F6s3idx).drop 20000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_20000 : ((F6s3idx).drop 20000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 20000 500 F6s3_valid_chunk_20000 F6s3_valid_drop_20500
 
-theorem F6s3_valid_chunk_19500 : ((F6s3idx).drop 19500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_19500 : ((F6s3idx).drop 19500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_19500 : ((F6s3idx).drop 19500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 19500 500 F6s3_valid_chunk_19500 F6s3_valid_drop_20000
 
-theorem F6s3_valid_chunk_19000 : ((F6s3idx).drop 19000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_19000 : ((F6s3idx).drop 19000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_19000 : ((F6s3idx).drop 19000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 19000 500 F6s3_valid_chunk_19000 F6s3_valid_drop_19500
 
-theorem F6s3_valid_chunk_18500 : ((F6s3idx).drop 18500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_18500 : ((F6s3idx).drop 18500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_18500 : ((F6s3idx).drop 18500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 18500 500 F6s3_valid_chunk_18500 F6s3_valid_drop_19000
 
-theorem F6s3_valid_chunk_18000 : ((F6s3idx).drop 18000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_18000 : ((F6s3idx).drop 18000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_18000 : ((F6s3idx).drop 18000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 18000 500 F6s3_valid_chunk_18000 F6s3_valid_drop_18500
 
-theorem F6s3_valid_chunk_17500 : ((F6s3idx).drop 17500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_17500 : ((F6s3idx).drop 17500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_17500 : ((F6s3idx).drop 17500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 17500 500 F6s3_valid_chunk_17500 F6s3_valid_drop_18000
 
-theorem F6s3_valid_chunk_17000 : ((F6s3idx).drop 17000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_17000 : ((F6s3idx).drop 17000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_17000 : ((F6s3idx).drop 17000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 17000 500 F6s3_valid_chunk_17000 F6s3_valid_drop_17500
 
-theorem F6s3_valid_chunk_16500 : ((F6s3idx).drop 16500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_16500 : ((F6s3idx).drop 16500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_16500 : ((F6s3idx).drop 16500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 16500 500 F6s3_valid_chunk_16500 F6s3_valid_drop_17000
 
-theorem F6s3_valid_chunk_16000 : ((F6s3idx).drop 16000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_16000 : ((F6s3idx).drop 16000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_16000 : ((F6s3idx).drop 16000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 16000 500 F6s3_valid_chunk_16000 F6s3_valid_drop_16500
 
-theorem F6s3_valid_chunk_15500 : ((F6s3idx).drop 15500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_15500 : ((F6s3idx).drop 15500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_15500 : ((F6s3idx).drop 15500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 15500 500 F6s3_valid_chunk_15500 F6s3_valid_drop_16000
 
-theorem F6s3_valid_chunk_15000 : ((F6s3idx).drop 15000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_15000 : ((F6s3idx).drop 15000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_15000 : ((F6s3idx).drop 15000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 15000 500 F6s3_valid_chunk_15000 F6s3_valid_drop_15500
 
-theorem F6s3_valid_chunk_14500 : ((F6s3idx).drop 14500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_14500 : ((F6s3idx).drop 14500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_14500 : ((F6s3idx).drop 14500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 14500 500 F6s3_valid_chunk_14500 F6s3_valid_drop_15000
 
-theorem F6s3_valid_chunk_14000 : ((F6s3idx).drop 14000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_14000 : ((F6s3idx).drop 14000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_14000 : ((F6s3idx).drop 14000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 14000 500 F6s3_valid_chunk_14000 F6s3_valid_drop_14500
 
-theorem F6s3_valid_chunk_13500 : ((F6s3idx).drop 13500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_13500 : ((F6s3idx).drop 13500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_13500 : ((F6s3idx).drop 13500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 13500 500 F6s3_valid_chunk_13500 F6s3_valid_drop_14000
 
-theorem F6s3_valid_chunk_13000 : ((F6s3idx).drop 13000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_13000 : ((F6s3idx).drop 13000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_13000 : ((F6s3idx).drop 13000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 13000 500 F6s3_valid_chunk_13000 F6s3_valid_drop_13500
 
-theorem F6s3_valid_chunk_12500 : ((F6s3idx).drop 12500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_12500 : ((F6s3idx).drop 12500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_12500 : ((F6s3idx).drop 12500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 12500 500 F6s3_valid_chunk_12500 F6s3_valid_drop_13000
 
-theorem F6s3_valid_chunk_12000 : ((F6s3idx).drop 12000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_12000 : ((F6s3idx).drop 12000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_12000 : ((F6s3idx).drop 12000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 12000 500 F6s3_valid_chunk_12000 F6s3_valid_drop_12500
 
-theorem F6s3_valid_chunk_11500 : ((F6s3idx).drop 11500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_11500 : ((F6s3idx).drop 11500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_11500 : ((F6s3idx).drop 11500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 11500 500 F6s3_valid_chunk_11500 F6s3_valid_drop_12000
 
-theorem F6s3_valid_chunk_11000 : ((F6s3idx).drop 11000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_11000 : ((F6s3idx).drop 11000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_11000 : ((F6s3idx).drop 11000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 11000 500 F6s3_valid_chunk_11000 F6s3_valid_drop_11500
 
-theorem F6s3_valid_chunk_10500 : ((F6s3idx).drop 10500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_10500 : ((F6s3idx).drop 10500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_10500 : ((F6s3idx).drop 10500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 10500 500 F6s3_valid_chunk_10500 F6s3_valid_drop_11000
 
-theorem F6s3_valid_chunk_10000 : ((F6s3idx).drop 10000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_10000 : ((F6s3idx).drop 10000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_10000 : ((F6s3idx).drop 10000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 10000 500 F6s3_valid_chunk_10000 F6s3_valid_drop_10500
 
-theorem F6s3_valid_chunk_9500 : ((F6s3idx).drop 9500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_9500 : ((F6s3idx).drop 9500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_9500 : ((F6s3idx).drop 9500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 9500 500 F6s3_valid_chunk_9500 F6s3_valid_drop_10000
 
-theorem F6s3_valid_chunk_9000 : ((F6s3idx).drop 9000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_9000 : ((F6s3idx).drop 9000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_9000 : ((F6s3idx).drop 9000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 9000 500 F6s3_valid_chunk_9000 F6s3_valid_drop_9500
 
-theorem F6s3_valid_chunk_8500 : ((F6s3idx).drop 8500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_8500 : ((F6s3idx).drop 8500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_8500 : ((F6s3idx).drop 8500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 8500 500 F6s3_valid_chunk_8500 F6s3_valid_drop_9000
 
-theorem F6s3_valid_chunk_8000 : ((F6s3idx).drop 8000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_8000 : ((F6s3idx).drop 8000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_8000 : ((F6s3idx).drop 8000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 8000 500 F6s3_valid_chunk_8000 F6s3_valid_drop_8500
 
-theorem F6s3_valid_chunk_7500 : ((F6s3idx).drop 7500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_7500 : ((F6s3idx).drop 7500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_7500 : ((F6s3idx).drop 7500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 7500 500 F6s3_valid_chunk_7500 F6s3_valid_drop_8000
 
-theorem F6s3_valid_chunk_7000 : ((F6s3idx).drop 7000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_7000 : ((F6s3idx).drop 7000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_7000 : ((F6s3idx).drop 7000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 7000 500 F6s3_valid_chunk_7000 F6s3_valid_drop_7500
 
-theorem F6s3_valid_chunk_6500 : ((F6s3idx).drop 6500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_6500 : ((F6s3idx).drop 6500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_6500 : ((F6s3idx).drop 6500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 6500 500 F6s3_valid_chunk_6500 F6s3_valid_drop_7000
 
-theorem F6s3_valid_chunk_6000 : ((F6s3idx).drop 6000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_6000 : ((F6s3idx).drop 6000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_6000 : ((F6s3idx).drop 6000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 6000 500 F6s3_valid_chunk_6000 F6s3_valid_drop_6500
 
-theorem F6s3_valid_chunk_5500 : ((F6s3idx).drop 5500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_5500 : ((F6s3idx).drop 5500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_5500 : ((F6s3idx).drop 5500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 5500 500 F6s3_valid_chunk_5500 F6s3_valid_drop_6000
 
-theorem F6s3_valid_chunk_5000 : ((F6s3idx).drop 5000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_5000 : ((F6s3idx).drop 5000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_5000 : ((F6s3idx).drop 5000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 5000 500 F6s3_valid_chunk_5000 F6s3_valid_drop_5500
 
-theorem F6s3_valid_chunk_4500 : ((F6s3idx).drop 4500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_4500 : ((F6s3idx).drop 4500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_4500 : ((F6s3idx).drop 4500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 4500 500 F6s3_valid_chunk_4500 F6s3_valid_drop_5000
 
-theorem F6s3_valid_chunk_4000 : ((F6s3idx).drop 4000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_4000 : ((F6s3idx).drop 4000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_4000 : ((F6s3idx).drop 4000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 4000 500 F6s3_valid_chunk_4000 F6s3_valid_drop_4500
 
-theorem F6s3_valid_chunk_3500 : ((F6s3idx).drop 3500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_3500 : ((F6s3idx).drop 3500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_3500 : ((F6s3idx).drop 3500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 3500 500 F6s3_valid_chunk_3500 F6s3_valid_drop_4000
 
-theorem F6s3_valid_chunk_3000 : ((F6s3idx).drop 3000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_3000 : ((F6s3idx).drop 3000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_3000 : ((F6s3idx).drop 3000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 3000 500 F6s3_valid_chunk_3000 F6s3_valid_drop_3500
 
-theorem F6s3_valid_chunk_2500 : ((F6s3idx).drop 2500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_2500 : ((F6s3idx).drop 2500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_2500 : ((F6s3idx).drop 2500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 2500 500 F6s3_valid_chunk_2500 F6s3_valid_drop_3000
 
-theorem F6s3_valid_chunk_2000 : ((F6s3idx).drop 2000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_2000 : ((F6s3idx).drop 2000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_2000 : ((F6s3idx).drop 2000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 2000 500 F6s3_valid_chunk_2000 F6s3_valid_drop_2500
 
-theorem F6s3_valid_chunk_1500 : ((F6s3idx).drop 1500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_1500 : ((F6s3idx).drop 1500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_1500 : ((F6s3idx).drop 1500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 1500 500 F6s3_valid_chunk_1500 F6s3_valid_drop_2000
 
-theorem F6s3_valid_chunk_1000 : ((F6s3idx).drop 1000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_1000 : ((F6s3idx).drop 1000).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_1000 : ((F6s3idx).drop 1000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 1000 500 F6s3_valid_chunk_1000 F6s3_valid_drop_1500
 
-theorem F6s3_valid_chunk_500 : ((F6s3idx).drop 500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_500 : ((F6s3idx).drop 500).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_500 : ((F6s3idx).drop 500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 500 500 F6s3_valid_chunk_500 F6s3_valid_drop_1000
 
-theorem F6s3_valid_chunk_0 : ((F6s3idx).drop 0).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by decide
+theorem F6s3_valid_chunk_0 : ((F6s3idx).drop 0).take 500 |>.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
 theorem F6s3_valid_drop_0 : ((F6s3idx).drop 0).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) = true := by
   exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx) 0 500 F6s3_valid_chunk_0 F6s3_valid_drop_500
@@ -48089,52 +48089,52 @@ def F6s3_err : Bool := Fpairs6s3.all (fun pr =>
 
 theorem F6s3_err_K0_last : ((F6s3idx_c0.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K0_p1800 : ((F6s3idx_c0.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K0_p1800 : ((F6s3idx_c0.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K0_d1800 : ((F6s3idx_c0.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c0.map g) 1800 200 F6s3_err_K0_p1800 F6s3_err_K0_last
 
-theorem F6s3_err_K0_p1600 : ((F6s3idx_c0.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K0_p1600 : ((F6s3idx_c0.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K0_d1600 : ((F6s3idx_c0.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c0.map g) 1600 200 F6s3_err_K0_p1600 F6s3_err_K0_d1800
 
-theorem F6s3_err_K0_p1400 : ((F6s3idx_c0.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K0_p1400 : ((F6s3idx_c0.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K0_d1400 : ((F6s3idx_c0.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c0.map g) 1400 200 F6s3_err_K0_p1400 F6s3_err_K0_d1600
 
-theorem F6s3_err_K0_p1200 : ((F6s3idx_c0.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K0_p1200 : ((F6s3idx_c0.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K0_d1200 : ((F6s3idx_c0.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c0.map g) 1200 200 F6s3_err_K0_p1200 F6s3_err_K0_d1400
 
-theorem F6s3_err_K0_p1000 : ((F6s3idx_c0.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K0_p1000 : ((F6s3idx_c0.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K0_d1000 : ((F6s3idx_c0.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c0.map g) 1000 200 F6s3_err_K0_p1000 F6s3_err_K0_d1200
 
-theorem F6s3_err_K0_p800 : ((F6s3idx_c0.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K0_p800 : ((F6s3idx_c0.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K0_d800 : ((F6s3idx_c0.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c0.map g) 800 200 F6s3_err_K0_p800 F6s3_err_K0_d1000
 
-theorem F6s3_err_K0_p600 : ((F6s3idx_c0.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K0_p600 : ((F6s3idx_c0.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K0_d600 : ((F6s3idx_c0.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c0.map g) 600 200 F6s3_err_K0_p600 F6s3_err_K0_d800
 
-theorem F6s3_err_K0_p400 : ((F6s3idx_c0.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K0_p400 : ((F6s3idx_c0.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K0_d400 : ((F6s3idx_c0.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c0.map g) 400 200 F6s3_err_K0_p400 F6s3_err_K0_d600
 
-theorem F6s3_err_K0_p200 : ((F6s3idx_c0.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K0_p200 : ((F6s3idx_c0.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K0_d200 : ((F6s3idx_c0.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c0.map g) 200 200 F6s3_err_K0_p200 F6s3_err_K0_d400
 
-theorem F6s3_err_K0_p0 : ((F6s3idx_c0.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K0_p0 : ((F6s3idx_c0.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K0_d0 : ((F6s3idx_c0.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c0.map g) 0 200 F6s3_err_K0_p0 F6s3_err_K0_d200
@@ -48143,52 +48143,52 @@ theorem F6s3_err_K0 : (F6s3idx_c0.map g).all (fun pr => evalRich (pairCirc pr.1 
 
 theorem F6s3_err_K1_last : ((F6s3idx_c1.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K1_p1800 : ((F6s3idx_c1.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K1_p1800 : ((F6s3idx_c1.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K1_d1800 : ((F6s3idx_c1.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c1.map g) 1800 200 F6s3_err_K1_p1800 F6s3_err_K1_last
 
-theorem F6s3_err_K1_p1600 : ((F6s3idx_c1.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K1_p1600 : ((F6s3idx_c1.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K1_d1600 : ((F6s3idx_c1.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c1.map g) 1600 200 F6s3_err_K1_p1600 F6s3_err_K1_d1800
 
-theorem F6s3_err_K1_p1400 : ((F6s3idx_c1.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K1_p1400 : ((F6s3idx_c1.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K1_d1400 : ((F6s3idx_c1.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c1.map g) 1400 200 F6s3_err_K1_p1400 F6s3_err_K1_d1600
 
-theorem F6s3_err_K1_p1200 : ((F6s3idx_c1.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K1_p1200 : ((F6s3idx_c1.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K1_d1200 : ((F6s3idx_c1.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c1.map g) 1200 200 F6s3_err_K1_p1200 F6s3_err_K1_d1400
 
-theorem F6s3_err_K1_p1000 : ((F6s3idx_c1.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K1_p1000 : ((F6s3idx_c1.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K1_d1000 : ((F6s3idx_c1.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c1.map g) 1000 200 F6s3_err_K1_p1000 F6s3_err_K1_d1200
 
-theorem F6s3_err_K1_p800 : ((F6s3idx_c1.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K1_p800 : ((F6s3idx_c1.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K1_d800 : ((F6s3idx_c1.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c1.map g) 800 200 F6s3_err_K1_p800 F6s3_err_K1_d1000
 
-theorem F6s3_err_K1_p600 : ((F6s3idx_c1.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K1_p600 : ((F6s3idx_c1.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K1_d600 : ((F6s3idx_c1.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c1.map g) 600 200 F6s3_err_K1_p600 F6s3_err_K1_d800
 
-theorem F6s3_err_K1_p400 : ((F6s3idx_c1.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K1_p400 : ((F6s3idx_c1.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K1_d400 : ((F6s3idx_c1.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c1.map g) 400 200 F6s3_err_K1_p400 F6s3_err_K1_d600
 
-theorem F6s3_err_K1_p200 : ((F6s3idx_c1.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K1_p200 : ((F6s3idx_c1.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K1_d200 : ((F6s3idx_c1.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c1.map g) 200 200 F6s3_err_K1_p200 F6s3_err_K1_d400
 
-theorem F6s3_err_K1_p0 : ((F6s3idx_c1.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K1_p0 : ((F6s3idx_c1.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K1_d0 : ((F6s3idx_c1.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c1.map g) 0 200 F6s3_err_K1_p0 F6s3_err_K1_d200
@@ -48197,52 +48197,52 @@ theorem F6s3_err_K1 : (F6s3idx_c1.map g).all (fun pr => evalRich (pairCirc pr.1 
 
 theorem F6s3_err_K2_last : ((F6s3idx_c2.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K2_p1800 : ((F6s3idx_c2.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K2_p1800 : ((F6s3idx_c2.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K2_d1800 : ((F6s3idx_c2.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c2.map g) 1800 200 F6s3_err_K2_p1800 F6s3_err_K2_last
 
-theorem F6s3_err_K2_p1600 : ((F6s3idx_c2.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K2_p1600 : ((F6s3idx_c2.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K2_d1600 : ((F6s3idx_c2.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c2.map g) 1600 200 F6s3_err_K2_p1600 F6s3_err_K2_d1800
 
-theorem F6s3_err_K2_p1400 : ((F6s3idx_c2.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K2_p1400 : ((F6s3idx_c2.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K2_d1400 : ((F6s3idx_c2.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c2.map g) 1400 200 F6s3_err_K2_p1400 F6s3_err_K2_d1600
 
-theorem F6s3_err_K2_p1200 : ((F6s3idx_c2.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K2_p1200 : ((F6s3idx_c2.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K2_d1200 : ((F6s3idx_c2.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c2.map g) 1200 200 F6s3_err_K2_p1200 F6s3_err_K2_d1400
 
-theorem F6s3_err_K2_p1000 : ((F6s3idx_c2.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K2_p1000 : ((F6s3idx_c2.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K2_d1000 : ((F6s3idx_c2.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c2.map g) 1000 200 F6s3_err_K2_p1000 F6s3_err_K2_d1200
 
-theorem F6s3_err_K2_p800 : ((F6s3idx_c2.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K2_p800 : ((F6s3idx_c2.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K2_d800 : ((F6s3idx_c2.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c2.map g) 800 200 F6s3_err_K2_p800 F6s3_err_K2_d1000
 
-theorem F6s3_err_K2_p600 : ((F6s3idx_c2.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K2_p600 : ((F6s3idx_c2.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K2_d600 : ((F6s3idx_c2.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c2.map g) 600 200 F6s3_err_K2_p600 F6s3_err_K2_d800
 
-theorem F6s3_err_K2_p400 : ((F6s3idx_c2.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K2_p400 : ((F6s3idx_c2.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K2_d400 : ((F6s3idx_c2.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c2.map g) 400 200 F6s3_err_K2_p400 F6s3_err_K2_d600
 
-theorem F6s3_err_K2_p200 : ((F6s3idx_c2.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K2_p200 : ((F6s3idx_c2.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K2_d200 : ((F6s3idx_c2.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c2.map g) 200 200 F6s3_err_K2_p200 F6s3_err_K2_d400
 
-theorem F6s3_err_K2_p0 : ((F6s3idx_c2.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K2_p0 : ((F6s3idx_c2.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K2_d0 : ((F6s3idx_c2.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c2.map g) 0 200 F6s3_err_K2_p0 F6s3_err_K2_d200
@@ -48251,52 +48251,52 @@ theorem F6s3_err_K2 : (F6s3idx_c2.map g).all (fun pr => evalRich (pairCirc pr.1 
 
 theorem F6s3_err_K3_last : ((F6s3idx_c3.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K3_p1800 : ((F6s3idx_c3.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K3_p1800 : ((F6s3idx_c3.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K3_d1800 : ((F6s3idx_c3.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c3.map g) 1800 200 F6s3_err_K3_p1800 F6s3_err_K3_last
 
-theorem F6s3_err_K3_p1600 : ((F6s3idx_c3.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K3_p1600 : ((F6s3idx_c3.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K3_d1600 : ((F6s3idx_c3.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c3.map g) 1600 200 F6s3_err_K3_p1600 F6s3_err_K3_d1800
 
-theorem F6s3_err_K3_p1400 : ((F6s3idx_c3.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K3_p1400 : ((F6s3idx_c3.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K3_d1400 : ((F6s3idx_c3.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c3.map g) 1400 200 F6s3_err_K3_p1400 F6s3_err_K3_d1600
 
-theorem F6s3_err_K3_p1200 : ((F6s3idx_c3.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K3_p1200 : ((F6s3idx_c3.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K3_d1200 : ((F6s3idx_c3.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c3.map g) 1200 200 F6s3_err_K3_p1200 F6s3_err_K3_d1400
 
-theorem F6s3_err_K3_p1000 : ((F6s3idx_c3.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K3_p1000 : ((F6s3idx_c3.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K3_d1000 : ((F6s3idx_c3.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c3.map g) 1000 200 F6s3_err_K3_p1000 F6s3_err_K3_d1200
 
-theorem F6s3_err_K3_p800 : ((F6s3idx_c3.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K3_p800 : ((F6s3idx_c3.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K3_d800 : ((F6s3idx_c3.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c3.map g) 800 200 F6s3_err_K3_p800 F6s3_err_K3_d1000
 
-theorem F6s3_err_K3_p600 : ((F6s3idx_c3.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K3_p600 : ((F6s3idx_c3.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K3_d600 : ((F6s3idx_c3.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c3.map g) 600 200 F6s3_err_K3_p600 F6s3_err_K3_d800
 
-theorem F6s3_err_K3_p400 : ((F6s3idx_c3.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K3_p400 : ((F6s3idx_c3.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K3_d400 : ((F6s3idx_c3.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c3.map g) 400 200 F6s3_err_K3_p400 F6s3_err_K3_d600
 
-theorem F6s3_err_K3_p200 : ((F6s3idx_c3.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K3_p200 : ((F6s3idx_c3.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K3_d200 : ((F6s3idx_c3.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c3.map g) 200 200 F6s3_err_K3_p200 F6s3_err_K3_d400
 
-theorem F6s3_err_K3_p0 : ((F6s3idx_c3.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K3_p0 : ((F6s3idx_c3.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K3_d0 : ((F6s3idx_c3.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c3.map g) 0 200 F6s3_err_K3_p0 F6s3_err_K3_d200
@@ -48305,52 +48305,52 @@ theorem F6s3_err_K3 : (F6s3idx_c3.map g).all (fun pr => evalRich (pairCirc pr.1 
 
 theorem F6s3_err_K4_last : ((F6s3idx_c4.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K4_p1800 : ((F6s3idx_c4.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K4_p1800 : ((F6s3idx_c4.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K4_d1800 : ((F6s3idx_c4.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c4.map g) 1800 200 F6s3_err_K4_p1800 F6s3_err_K4_last
 
-theorem F6s3_err_K4_p1600 : ((F6s3idx_c4.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K4_p1600 : ((F6s3idx_c4.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K4_d1600 : ((F6s3idx_c4.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c4.map g) 1600 200 F6s3_err_K4_p1600 F6s3_err_K4_d1800
 
-theorem F6s3_err_K4_p1400 : ((F6s3idx_c4.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K4_p1400 : ((F6s3idx_c4.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K4_d1400 : ((F6s3idx_c4.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c4.map g) 1400 200 F6s3_err_K4_p1400 F6s3_err_K4_d1600
 
-theorem F6s3_err_K4_p1200 : ((F6s3idx_c4.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K4_p1200 : ((F6s3idx_c4.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K4_d1200 : ((F6s3idx_c4.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c4.map g) 1200 200 F6s3_err_K4_p1200 F6s3_err_K4_d1400
 
-theorem F6s3_err_K4_p1000 : ((F6s3idx_c4.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K4_p1000 : ((F6s3idx_c4.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K4_d1000 : ((F6s3idx_c4.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c4.map g) 1000 200 F6s3_err_K4_p1000 F6s3_err_K4_d1200
 
-theorem F6s3_err_K4_p800 : ((F6s3idx_c4.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K4_p800 : ((F6s3idx_c4.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K4_d800 : ((F6s3idx_c4.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c4.map g) 800 200 F6s3_err_K4_p800 F6s3_err_K4_d1000
 
-theorem F6s3_err_K4_p600 : ((F6s3idx_c4.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K4_p600 : ((F6s3idx_c4.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K4_d600 : ((F6s3idx_c4.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c4.map g) 600 200 F6s3_err_K4_p600 F6s3_err_K4_d800
 
-theorem F6s3_err_K4_p400 : ((F6s3idx_c4.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K4_p400 : ((F6s3idx_c4.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K4_d400 : ((F6s3idx_c4.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c4.map g) 400 200 F6s3_err_K4_p400 F6s3_err_K4_d600
 
-theorem F6s3_err_K4_p200 : ((F6s3idx_c4.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K4_p200 : ((F6s3idx_c4.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K4_d200 : ((F6s3idx_c4.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c4.map g) 200 200 F6s3_err_K4_p200 F6s3_err_K4_d400
 
-theorem F6s3_err_K4_p0 : ((F6s3idx_c4.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K4_p0 : ((F6s3idx_c4.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K4_d0 : ((F6s3idx_c4.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c4.map g) 0 200 F6s3_err_K4_p0 F6s3_err_K4_d200
@@ -48359,52 +48359,52 @@ theorem F6s3_err_K4 : (F6s3idx_c4.map g).all (fun pr => evalRich (pairCirc pr.1 
 
 theorem F6s3_err_K5_last : ((F6s3idx_c5.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K5_p1800 : ((F6s3idx_c5.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K5_p1800 : ((F6s3idx_c5.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K5_d1800 : ((F6s3idx_c5.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c5.map g) 1800 200 F6s3_err_K5_p1800 F6s3_err_K5_last
 
-theorem F6s3_err_K5_p1600 : ((F6s3idx_c5.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K5_p1600 : ((F6s3idx_c5.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K5_d1600 : ((F6s3idx_c5.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c5.map g) 1600 200 F6s3_err_K5_p1600 F6s3_err_K5_d1800
 
-theorem F6s3_err_K5_p1400 : ((F6s3idx_c5.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K5_p1400 : ((F6s3idx_c5.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K5_d1400 : ((F6s3idx_c5.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c5.map g) 1400 200 F6s3_err_K5_p1400 F6s3_err_K5_d1600
 
-theorem F6s3_err_K5_p1200 : ((F6s3idx_c5.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K5_p1200 : ((F6s3idx_c5.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K5_d1200 : ((F6s3idx_c5.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c5.map g) 1200 200 F6s3_err_K5_p1200 F6s3_err_K5_d1400
 
-theorem F6s3_err_K5_p1000 : ((F6s3idx_c5.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K5_p1000 : ((F6s3idx_c5.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K5_d1000 : ((F6s3idx_c5.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c5.map g) 1000 200 F6s3_err_K5_p1000 F6s3_err_K5_d1200
 
-theorem F6s3_err_K5_p800 : ((F6s3idx_c5.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K5_p800 : ((F6s3idx_c5.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K5_d800 : ((F6s3idx_c5.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c5.map g) 800 200 F6s3_err_K5_p800 F6s3_err_K5_d1000
 
-theorem F6s3_err_K5_p600 : ((F6s3idx_c5.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K5_p600 : ((F6s3idx_c5.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K5_d600 : ((F6s3idx_c5.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c5.map g) 600 200 F6s3_err_K5_p600 F6s3_err_K5_d800
 
-theorem F6s3_err_K5_p400 : ((F6s3idx_c5.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K5_p400 : ((F6s3idx_c5.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K5_d400 : ((F6s3idx_c5.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c5.map g) 400 200 F6s3_err_K5_p400 F6s3_err_K5_d600
 
-theorem F6s3_err_K5_p200 : ((F6s3idx_c5.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K5_p200 : ((F6s3idx_c5.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K5_d200 : ((F6s3idx_c5.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c5.map g) 200 200 F6s3_err_K5_p200 F6s3_err_K5_d400
 
-theorem F6s3_err_K5_p0 : ((F6s3idx_c5.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K5_p0 : ((F6s3idx_c5.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K5_d0 : ((F6s3idx_c5.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c5.map g) 0 200 F6s3_err_K5_p0 F6s3_err_K5_d200
@@ -48413,52 +48413,52 @@ theorem F6s3_err_K5 : (F6s3idx_c5.map g).all (fun pr => evalRich (pairCirc pr.1 
 
 theorem F6s3_err_K6_last : ((F6s3idx_c6.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K6_p1800 : ((F6s3idx_c6.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K6_p1800 : ((F6s3idx_c6.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K6_d1800 : ((F6s3idx_c6.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c6.map g) 1800 200 F6s3_err_K6_p1800 F6s3_err_K6_last
 
-theorem F6s3_err_K6_p1600 : ((F6s3idx_c6.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K6_p1600 : ((F6s3idx_c6.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K6_d1600 : ((F6s3idx_c6.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c6.map g) 1600 200 F6s3_err_K6_p1600 F6s3_err_K6_d1800
 
-theorem F6s3_err_K6_p1400 : ((F6s3idx_c6.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K6_p1400 : ((F6s3idx_c6.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K6_d1400 : ((F6s3idx_c6.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c6.map g) 1400 200 F6s3_err_K6_p1400 F6s3_err_K6_d1600
 
-theorem F6s3_err_K6_p1200 : ((F6s3idx_c6.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K6_p1200 : ((F6s3idx_c6.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K6_d1200 : ((F6s3idx_c6.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c6.map g) 1200 200 F6s3_err_K6_p1200 F6s3_err_K6_d1400
 
-theorem F6s3_err_K6_p1000 : ((F6s3idx_c6.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K6_p1000 : ((F6s3idx_c6.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K6_d1000 : ((F6s3idx_c6.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c6.map g) 1000 200 F6s3_err_K6_p1000 F6s3_err_K6_d1200
 
-theorem F6s3_err_K6_p800 : ((F6s3idx_c6.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K6_p800 : ((F6s3idx_c6.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K6_d800 : ((F6s3idx_c6.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c6.map g) 800 200 F6s3_err_K6_p800 F6s3_err_K6_d1000
 
-theorem F6s3_err_K6_p600 : ((F6s3idx_c6.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K6_p600 : ((F6s3idx_c6.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K6_d600 : ((F6s3idx_c6.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c6.map g) 600 200 F6s3_err_K6_p600 F6s3_err_K6_d800
 
-theorem F6s3_err_K6_p400 : ((F6s3idx_c6.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K6_p400 : ((F6s3idx_c6.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K6_d400 : ((F6s3idx_c6.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c6.map g) 400 200 F6s3_err_K6_p400 F6s3_err_K6_d600
 
-theorem F6s3_err_K6_p200 : ((F6s3idx_c6.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K6_p200 : ((F6s3idx_c6.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K6_d200 : ((F6s3idx_c6.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c6.map g) 200 200 F6s3_err_K6_p200 F6s3_err_K6_d400
 
-theorem F6s3_err_K6_p0 : ((F6s3idx_c6.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K6_p0 : ((F6s3idx_c6.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K6_d0 : ((F6s3idx_c6.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c6.map g) 0 200 F6s3_err_K6_p0 F6s3_err_K6_d200
@@ -48467,52 +48467,52 @@ theorem F6s3_err_K6 : (F6s3idx_c6.map g).all (fun pr => evalRich (pairCirc pr.1 
 
 theorem F6s3_err_K7_last : ((F6s3idx_c7.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K7_p1800 : ((F6s3idx_c7.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K7_p1800 : ((F6s3idx_c7.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K7_d1800 : ((F6s3idx_c7.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c7.map g) 1800 200 F6s3_err_K7_p1800 F6s3_err_K7_last
 
-theorem F6s3_err_K7_p1600 : ((F6s3idx_c7.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K7_p1600 : ((F6s3idx_c7.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K7_d1600 : ((F6s3idx_c7.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c7.map g) 1600 200 F6s3_err_K7_p1600 F6s3_err_K7_d1800
 
-theorem F6s3_err_K7_p1400 : ((F6s3idx_c7.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K7_p1400 : ((F6s3idx_c7.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K7_d1400 : ((F6s3idx_c7.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c7.map g) 1400 200 F6s3_err_K7_p1400 F6s3_err_K7_d1600
 
-theorem F6s3_err_K7_p1200 : ((F6s3idx_c7.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K7_p1200 : ((F6s3idx_c7.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K7_d1200 : ((F6s3idx_c7.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c7.map g) 1200 200 F6s3_err_K7_p1200 F6s3_err_K7_d1400
 
-theorem F6s3_err_K7_p1000 : ((F6s3idx_c7.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K7_p1000 : ((F6s3idx_c7.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K7_d1000 : ((F6s3idx_c7.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c7.map g) 1000 200 F6s3_err_K7_p1000 F6s3_err_K7_d1200
 
-theorem F6s3_err_K7_p800 : ((F6s3idx_c7.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K7_p800 : ((F6s3idx_c7.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K7_d800 : ((F6s3idx_c7.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c7.map g) 800 200 F6s3_err_K7_p800 F6s3_err_K7_d1000
 
-theorem F6s3_err_K7_p600 : ((F6s3idx_c7.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K7_p600 : ((F6s3idx_c7.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K7_d600 : ((F6s3idx_c7.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c7.map g) 600 200 F6s3_err_K7_p600 F6s3_err_K7_d800
 
-theorem F6s3_err_K7_p400 : ((F6s3idx_c7.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K7_p400 : ((F6s3idx_c7.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K7_d400 : ((F6s3idx_c7.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c7.map g) 400 200 F6s3_err_K7_p400 F6s3_err_K7_d600
 
-theorem F6s3_err_K7_p200 : ((F6s3idx_c7.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K7_p200 : ((F6s3idx_c7.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K7_d200 : ((F6s3idx_c7.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c7.map g) 200 200 F6s3_err_K7_p200 F6s3_err_K7_d400
 
-theorem F6s3_err_K7_p0 : ((F6s3idx_c7.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K7_p0 : ((F6s3idx_c7.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K7_d0 : ((F6s3idx_c7.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c7.map g) 0 200 F6s3_err_K7_p0 F6s3_err_K7_d200
@@ -48521,52 +48521,52 @@ theorem F6s3_err_K7 : (F6s3idx_c7.map g).all (fun pr => evalRich (pairCirc pr.1 
 
 theorem F6s3_err_K8_last : ((F6s3idx_c8.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K8_p1800 : ((F6s3idx_c8.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K8_p1800 : ((F6s3idx_c8.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K8_d1800 : ((F6s3idx_c8.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c8.map g) 1800 200 F6s3_err_K8_p1800 F6s3_err_K8_last
 
-theorem F6s3_err_K8_p1600 : ((F6s3idx_c8.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K8_p1600 : ((F6s3idx_c8.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K8_d1600 : ((F6s3idx_c8.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c8.map g) 1600 200 F6s3_err_K8_p1600 F6s3_err_K8_d1800
 
-theorem F6s3_err_K8_p1400 : ((F6s3idx_c8.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K8_p1400 : ((F6s3idx_c8.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K8_d1400 : ((F6s3idx_c8.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c8.map g) 1400 200 F6s3_err_K8_p1400 F6s3_err_K8_d1600
 
-theorem F6s3_err_K8_p1200 : ((F6s3idx_c8.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K8_p1200 : ((F6s3idx_c8.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K8_d1200 : ((F6s3idx_c8.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c8.map g) 1200 200 F6s3_err_K8_p1200 F6s3_err_K8_d1400
 
-theorem F6s3_err_K8_p1000 : ((F6s3idx_c8.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K8_p1000 : ((F6s3idx_c8.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K8_d1000 : ((F6s3idx_c8.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c8.map g) 1000 200 F6s3_err_K8_p1000 F6s3_err_K8_d1200
 
-theorem F6s3_err_K8_p800 : ((F6s3idx_c8.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K8_p800 : ((F6s3idx_c8.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K8_d800 : ((F6s3idx_c8.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c8.map g) 800 200 F6s3_err_K8_p800 F6s3_err_K8_d1000
 
-theorem F6s3_err_K8_p600 : ((F6s3idx_c8.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K8_p600 : ((F6s3idx_c8.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K8_d600 : ((F6s3idx_c8.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c8.map g) 600 200 F6s3_err_K8_p600 F6s3_err_K8_d800
 
-theorem F6s3_err_K8_p400 : ((F6s3idx_c8.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K8_p400 : ((F6s3idx_c8.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K8_d400 : ((F6s3idx_c8.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c8.map g) 400 200 F6s3_err_K8_p400 F6s3_err_K8_d600
 
-theorem F6s3_err_K8_p200 : ((F6s3idx_c8.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K8_p200 : ((F6s3idx_c8.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K8_d200 : ((F6s3idx_c8.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c8.map g) 200 200 F6s3_err_K8_p200 F6s3_err_K8_d400
 
-theorem F6s3_err_K8_p0 : ((F6s3idx_c8.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K8_p0 : ((F6s3idx_c8.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K8_d0 : ((F6s3idx_c8.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c8.map g) 0 200 F6s3_err_K8_p0 F6s3_err_K8_d200
@@ -48575,52 +48575,52 @@ theorem F6s3_err_K8 : (F6s3idx_c8.map g).all (fun pr => evalRich (pairCirc pr.1 
 
 theorem F6s3_err_K9_last : ((F6s3idx_c9.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K9_p1800 : ((F6s3idx_c9.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K9_p1800 : ((F6s3idx_c9.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K9_d1800 : ((F6s3idx_c9.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c9.map g) 1800 200 F6s3_err_K9_p1800 F6s3_err_K9_last
 
-theorem F6s3_err_K9_p1600 : ((F6s3idx_c9.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K9_p1600 : ((F6s3idx_c9.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K9_d1600 : ((F6s3idx_c9.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c9.map g) 1600 200 F6s3_err_K9_p1600 F6s3_err_K9_d1800
 
-theorem F6s3_err_K9_p1400 : ((F6s3idx_c9.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K9_p1400 : ((F6s3idx_c9.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K9_d1400 : ((F6s3idx_c9.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c9.map g) 1400 200 F6s3_err_K9_p1400 F6s3_err_K9_d1600
 
-theorem F6s3_err_K9_p1200 : ((F6s3idx_c9.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K9_p1200 : ((F6s3idx_c9.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K9_d1200 : ((F6s3idx_c9.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c9.map g) 1200 200 F6s3_err_K9_p1200 F6s3_err_K9_d1400
 
-theorem F6s3_err_K9_p1000 : ((F6s3idx_c9.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K9_p1000 : ((F6s3idx_c9.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K9_d1000 : ((F6s3idx_c9.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c9.map g) 1000 200 F6s3_err_K9_p1000 F6s3_err_K9_d1200
 
-theorem F6s3_err_K9_p800 : ((F6s3idx_c9.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K9_p800 : ((F6s3idx_c9.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K9_d800 : ((F6s3idx_c9.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c9.map g) 800 200 F6s3_err_K9_p800 F6s3_err_K9_d1000
 
-theorem F6s3_err_K9_p600 : ((F6s3idx_c9.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K9_p600 : ((F6s3idx_c9.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K9_d600 : ((F6s3idx_c9.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c9.map g) 600 200 F6s3_err_K9_p600 F6s3_err_K9_d800
 
-theorem F6s3_err_K9_p400 : ((F6s3idx_c9.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K9_p400 : ((F6s3idx_c9.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K9_d400 : ((F6s3idx_c9.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c9.map g) 400 200 F6s3_err_K9_p400 F6s3_err_K9_d600
 
-theorem F6s3_err_K9_p200 : ((F6s3idx_c9.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K9_p200 : ((F6s3idx_c9.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K9_d200 : ((F6s3idx_c9.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c9.map g) 200 200 F6s3_err_K9_p200 F6s3_err_K9_d400
 
-theorem F6s3_err_K9_p0 : ((F6s3idx_c9.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K9_p0 : ((F6s3idx_c9.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K9_d0 : ((F6s3idx_c9.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c9.map g) 0 200 F6s3_err_K9_p0 F6s3_err_K9_d200
@@ -48629,52 +48629,52 @@ theorem F6s3_err_K9 : (F6s3idx_c9.map g).all (fun pr => evalRich (pairCirc pr.1 
 
 theorem F6s3_err_K10_last : ((F6s3idx_c10.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K10_p1800 : ((F6s3idx_c10.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K10_p1800 : ((F6s3idx_c10.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K10_d1800 : ((F6s3idx_c10.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c10.map g) 1800 200 F6s3_err_K10_p1800 F6s3_err_K10_last
 
-theorem F6s3_err_K10_p1600 : ((F6s3idx_c10.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K10_p1600 : ((F6s3idx_c10.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K10_d1600 : ((F6s3idx_c10.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c10.map g) 1600 200 F6s3_err_K10_p1600 F6s3_err_K10_d1800
 
-theorem F6s3_err_K10_p1400 : ((F6s3idx_c10.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K10_p1400 : ((F6s3idx_c10.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K10_d1400 : ((F6s3idx_c10.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c10.map g) 1400 200 F6s3_err_K10_p1400 F6s3_err_K10_d1600
 
-theorem F6s3_err_K10_p1200 : ((F6s3idx_c10.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K10_p1200 : ((F6s3idx_c10.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K10_d1200 : ((F6s3idx_c10.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c10.map g) 1200 200 F6s3_err_K10_p1200 F6s3_err_K10_d1400
 
-theorem F6s3_err_K10_p1000 : ((F6s3idx_c10.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K10_p1000 : ((F6s3idx_c10.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K10_d1000 : ((F6s3idx_c10.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c10.map g) 1000 200 F6s3_err_K10_p1000 F6s3_err_K10_d1200
 
-theorem F6s3_err_K10_p800 : ((F6s3idx_c10.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K10_p800 : ((F6s3idx_c10.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K10_d800 : ((F6s3idx_c10.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c10.map g) 800 200 F6s3_err_K10_p800 F6s3_err_K10_d1000
 
-theorem F6s3_err_K10_p600 : ((F6s3idx_c10.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K10_p600 : ((F6s3idx_c10.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K10_d600 : ((F6s3idx_c10.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c10.map g) 600 200 F6s3_err_K10_p600 F6s3_err_K10_d800
 
-theorem F6s3_err_K10_p400 : ((F6s3idx_c10.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K10_p400 : ((F6s3idx_c10.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K10_d400 : ((F6s3idx_c10.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c10.map g) 400 200 F6s3_err_K10_p400 F6s3_err_K10_d600
 
-theorem F6s3_err_K10_p200 : ((F6s3idx_c10.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K10_p200 : ((F6s3idx_c10.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K10_d200 : ((F6s3idx_c10.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c10.map g) 200 200 F6s3_err_K10_p200 F6s3_err_K10_d400
 
-theorem F6s3_err_K10_p0 : ((F6s3idx_c10.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K10_p0 : ((F6s3idx_c10.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K10_d0 : ((F6s3idx_c10.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c10.map g) 0 200 F6s3_err_K10_p0 F6s3_err_K10_d200
@@ -48683,52 +48683,52 @@ theorem F6s3_err_K10 : (F6s3idx_c10.map g).all (fun pr => evalRich (pairCirc pr.
 
 theorem F6s3_err_K11_last : ((F6s3idx_c11.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K11_p1800 : ((F6s3idx_c11.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K11_p1800 : ((F6s3idx_c11.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K11_d1800 : ((F6s3idx_c11.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c11.map g) 1800 200 F6s3_err_K11_p1800 F6s3_err_K11_last
 
-theorem F6s3_err_K11_p1600 : ((F6s3idx_c11.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K11_p1600 : ((F6s3idx_c11.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K11_d1600 : ((F6s3idx_c11.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c11.map g) 1600 200 F6s3_err_K11_p1600 F6s3_err_K11_d1800
 
-theorem F6s3_err_K11_p1400 : ((F6s3idx_c11.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K11_p1400 : ((F6s3idx_c11.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K11_d1400 : ((F6s3idx_c11.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c11.map g) 1400 200 F6s3_err_K11_p1400 F6s3_err_K11_d1600
 
-theorem F6s3_err_K11_p1200 : ((F6s3idx_c11.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K11_p1200 : ((F6s3idx_c11.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K11_d1200 : ((F6s3idx_c11.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c11.map g) 1200 200 F6s3_err_K11_p1200 F6s3_err_K11_d1400
 
-theorem F6s3_err_K11_p1000 : ((F6s3idx_c11.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K11_p1000 : ((F6s3idx_c11.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K11_d1000 : ((F6s3idx_c11.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c11.map g) 1000 200 F6s3_err_K11_p1000 F6s3_err_K11_d1200
 
-theorem F6s3_err_K11_p800 : ((F6s3idx_c11.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K11_p800 : ((F6s3idx_c11.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K11_d800 : ((F6s3idx_c11.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c11.map g) 800 200 F6s3_err_K11_p800 F6s3_err_K11_d1000
 
-theorem F6s3_err_K11_p600 : ((F6s3idx_c11.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K11_p600 : ((F6s3idx_c11.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K11_d600 : ((F6s3idx_c11.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c11.map g) 600 200 F6s3_err_K11_p600 F6s3_err_K11_d800
 
-theorem F6s3_err_K11_p400 : ((F6s3idx_c11.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K11_p400 : ((F6s3idx_c11.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K11_d400 : ((F6s3idx_c11.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c11.map g) 400 200 F6s3_err_K11_p400 F6s3_err_K11_d600
 
-theorem F6s3_err_K11_p200 : ((F6s3idx_c11.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K11_p200 : ((F6s3idx_c11.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K11_d200 : ((F6s3idx_c11.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c11.map g) 200 200 F6s3_err_K11_p200 F6s3_err_K11_d400
 
-theorem F6s3_err_K11_p0 : ((F6s3idx_c11.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K11_p0 : ((F6s3idx_c11.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K11_d0 : ((F6s3idx_c11.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c11.map g) 0 200 F6s3_err_K11_p0 F6s3_err_K11_d200
@@ -48737,52 +48737,52 @@ theorem F6s3_err_K11 : (F6s3idx_c11.map g).all (fun pr => evalRich (pairCirc pr.
 
 theorem F6s3_err_K12_last : ((F6s3idx_c12.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K12_p1800 : ((F6s3idx_c12.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K12_p1800 : ((F6s3idx_c12.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K12_d1800 : ((F6s3idx_c12.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c12.map g) 1800 200 F6s3_err_K12_p1800 F6s3_err_K12_last
 
-theorem F6s3_err_K12_p1600 : ((F6s3idx_c12.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K12_p1600 : ((F6s3idx_c12.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K12_d1600 : ((F6s3idx_c12.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c12.map g) 1600 200 F6s3_err_K12_p1600 F6s3_err_K12_d1800
 
-theorem F6s3_err_K12_p1400 : ((F6s3idx_c12.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K12_p1400 : ((F6s3idx_c12.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K12_d1400 : ((F6s3idx_c12.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c12.map g) 1400 200 F6s3_err_K12_p1400 F6s3_err_K12_d1600
 
-theorem F6s3_err_K12_p1200 : ((F6s3idx_c12.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K12_p1200 : ((F6s3idx_c12.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K12_d1200 : ((F6s3idx_c12.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c12.map g) 1200 200 F6s3_err_K12_p1200 F6s3_err_K12_d1400
 
-theorem F6s3_err_K12_p1000 : ((F6s3idx_c12.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K12_p1000 : ((F6s3idx_c12.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K12_d1000 : ((F6s3idx_c12.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c12.map g) 1000 200 F6s3_err_K12_p1000 F6s3_err_K12_d1200
 
-theorem F6s3_err_K12_p800 : ((F6s3idx_c12.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K12_p800 : ((F6s3idx_c12.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K12_d800 : ((F6s3idx_c12.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c12.map g) 800 200 F6s3_err_K12_p800 F6s3_err_K12_d1000
 
-theorem F6s3_err_K12_p600 : ((F6s3idx_c12.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K12_p600 : ((F6s3idx_c12.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K12_d600 : ((F6s3idx_c12.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c12.map g) 600 200 F6s3_err_K12_p600 F6s3_err_K12_d800
 
-theorem F6s3_err_K12_p400 : ((F6s3idx_c12.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K12_p400 : ((F6s3idx_c12.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K12_d400 : ((F6s3idx_c12.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c12.map g) 400 200 F6s3_err_K12_p400 F6s3_err_K12_d600
 
-theorem F6s3_err_K12_p200 : ((F6s3idx_c12.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K12_p200 : ((F6s3idx_c12.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K12_d200 : ((F6s3idx_c12.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c12.map g) 200 200 F6s3_err_K12_p200 F6s3_err_K12_d400
 
-theorem F6s3_err_K12_p0 : ((F6s3idx_c12.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K12_p0 : ((F6s3idx_c12.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K12_d0 : ((F6s3idx_c12.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c12.map g) 0 200 F6s3_err_K12_p0 F6s3_err_K12_d200
@@ -48791,52 +48791,52 @@ theorem F6s3_err_K12 : (F6s3idx_c12.map g).all (fun pr => evalRich (pairCirc pr.
 
 theorem F6s3_err_K13_last : ((F6s3idx_c13.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K13_p1800 : ((F6s3idx_c13.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K13_p1800 : ((F6s3idx_c13.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K13_d1800 : ((F6s3idx_c13.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c13.map g) 1800 200 F6s3_err_K13_p1800 F6s3_err_K13_last
 
-theorem F6s3_err_K13_p1600 : ((F6s3idx_c13.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K13_p1600 : ((F6s3idx_c13.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K13_d1600 : ((F6s3idx_c13.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c13.map g) 1600 200 F6s3_err_K13_p1600 F6s3_err_K13_d1800
 
-theorem F6s3_err_K13_p1400 : ((F6s3idx_c13.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K13_p1400 : ((F6s3idx_c13.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K13_d1400 : ((F6s3idx_c13.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c13.map g) 1400 200 F6s3_err_K13_p1400 F6s3_err_K13_d1600
 
-theorem F6s3_err_K13_p1200 : ((F6s3idx_c13.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K13_p1200 : ((F6s3idx_c13.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K13_d1200 : ((F6s3idx_c13.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c13.map g) 1200 200 F6s3_err_K13_p1200 F6s3_err_K13_d1400
 
-theorem F6s3_err_K13_p1000 : ((F6s3idx_c13.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K13_p1000 : ((F6s3idx_c13.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K13_d1000 : ((F6s3idx_c13.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c13.map g) 1000 200 F6s3_err_K13_p1000 F6s3_err_K13_d1200
 
-theorem F6s3_err_K13_p800 : ((F6s3idx_c13.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K13_p800 : ((F6s3idx_c13.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K13_d800 : ((F6s3idx_c13.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c13.map g) 800 200 F6s3_err_K13_p800 F6s3_err_K13_d1000
 
-theorem F6s3_err_K13_p600 : ((F6s3idx_c13.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K13_p600 : ((F6s3idx_c13.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K13_d600 : ((F6s3idx_c13.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c13.map g) 600 200 F6s3_err_K13_p600 F6s3_err_K13_d800
 
-theorem F6s3_err_K13_p400 : ((F6s3idx_c13.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K13_p400 : ((F6s3idx_c13.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K13_d400 : ((F6s3idx_c13.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c13.map g) 400 200 F6s3_err_K13_p400 F6s3_err_K13_d600
 
-theorem F6s3_err_K13_p200 : ((F6s3idx_c13.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K13_p200 : ((F6s3idx_c13.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K13_d200 : ((F6s3idx_c13.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c13.map g) 200 200 F6s3_err_K13_p200 F6s3_err_K13_d400
 
-theorem F6s3_err_K13_p0 : ((F6s3idx_c13.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K13_p0 : ((F6s3idx_c13.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K13_d0 : ((F6s3idx_c13.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c13.map g) 0 200 F6s3_err_K13_p0 F6s3_err_K13_d200
@@ -48845,52 +48845,52 @@ theorem F6s3_err_K13 : (F6s3idx_c13.map g).all (fun pr => evalRich (pairCirc pr.
 
 theorem F6s3_err_K14_last : ((F6s3idx_c14.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K14_p1800 : ((F6s3idx_c14.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K14_p1800 : ((F6s3idx_c14.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K14_d1800 : ((F6s3idx_c14.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c14.map g) 1800 200 F6s3_err_K14_p1800 F6s3_err_K14_last
 
-theorem F6s3_err_K14_p1600 : ((F6s3idx_c14.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K14_p1600 : ((F6s3idx_c14.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K14_d1600 : ((F6s3idx_c14.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c14.map g) 1600 200 F6s3_err_K14_p1600 F6s3_err_K14_d1800
 
-theorem F6s3_err_K14_p1400 : ((F6s3idx_c14.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K14_p1400 : ((F6s3idx_c14.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K14_d1400 : ((F6s3idx_c14.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c14.map g) 1400 200 F6s3_err_K14_p1400 F6s3_err_K14_d1600
 
-theorem F6s3_err_K14_p1200 : ((F6s3idx_c14.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K14_p1200 : ((F6s3idx_c14.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K14_d1200 : ((F6s3idx_c14.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c14.map g) 1200 200 F6s3_err_K14_p1200 F6s3_err_K14_d1400
 
-theorem F6s3_err_K14_p1000 : ((F6s3idx_c14.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K14_p1000 : ((F6s3idx_c14.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K14_d1000 : ((F6s3idx_c14.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c14.map g) 1000 200 F6s3_err_K14_p1000 F6s3_err_K14_d1200
 
-theorem F6s3_err_K14_p800 : ((F6s3idx_c14.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K14_p800 : ((F6s3idx_c14.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K14_d800 : ((F6s3idx_c14.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c14.map g) 800 200 F6s3_err_K14_p800 F6s3_err_K14_d1000
 
-theorem F6s3_err_K14_p600 : ((F6s3idx_c14.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K14_p600 : ((F6s3idx_c14.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K14_d600 : ((F6s3idx_c14.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c14.map g) 600 200 F6s3_err_K14_p600 F6s3_err_K14_d800
 
-theorem F6s3_err_K14_p400 : ((F6s3idx_c14.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K14_p400 : ((F6s3idx_c14.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K14_d400 : ((F6s3idx_c14.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c14.map g) 400 200 F6s3_err_K14_p400 F6s3_err_K14_d600
 
-theorem F6s3_err_K14_p200 : ((F6s3idx_c14.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K14_p200 : ((F6s3idx_c14.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K14_d200 : ((F6s3idx_c14.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c14.map g) 200 200 F6s3_err_K14_p200 F6s3_err_K14_d400
 
-theorem F6s3_err_K14_p0 : ((F6s3idx_c14.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K14_p0 : ((F6s3idx_c14.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K14_d0 : ((F6s3idx_c14.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c14.map g) 0 200 F6s3_err_K14_p0 F6s3_err_K14_d200
@@ -48899,52 +48899,52 @@ theorem F6s3_err_K14 : (F6s3idx_c14.map g).all (fun pr => evalRich (pairCirc pr.
 
 theorem F6s3_err_K15_last : ((F6s3idx_c15.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K15_p1800 : ((F6s3idx_c15.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K15_p1800 : ((F6s3idx_c15.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K15_d1800 : ((F6s3idx_c15.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c15.map g) 1800 200 F6s3_err_K15_p1800 F6s3_err_K15_last
 
-theorem F6s3_err_K15_p1600 : ((F6s3idx_c15.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K15_p1600 : ((F6s3idx_c15.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K15_d1600 : ((F6s3idx_c15.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c15.map g) 1600 200 F6s3_err_K15_p1600 F6s3_err_K15_d1800
 
-theorem F6s3_err_K15_p1400 : ((F6s3idx_c15.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K15_p1400 : ((F6s3idx_c15.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K15_d1400 : ((F6s3idx_c15.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c15.map g) 1400 200 F6s3_err_K15_p1400 F6s3_err_K15_d1600
 
-theorem F6s3_err_K15_p1200 : ((F6s3idx_c15.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K15_p1200 : ((F6s3idx_c15.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K15_d1200 : ((F6s3idx_c15.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c15.map g) 1200 200 F6s3_err_K15_p1200 F6s3_err_K15_d1400
 
-theorem F6s3_err_K15_p1000 : ((F6s3idx_c15.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K15_p1000 : ((F6s3idx_c15.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K15_d1000 : ((F6s3idx_c15.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c15.map g) 1000 200 F6s3_err_K15_p1000 F6s3_err_K15_d1200
 
-theorem F6s3_err_K15_p800 : ((F6s3idx_c15.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K15_p800 : ((F6s3idx_c15.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K15_d800 : ((F6s3idx_c15.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c15.map g) 800 200 F6s3_err_K15_p800 F6s3_err_K15_d1000
 
-theorem F6s3_err_K15_p600 : ((F6s3idx_c15.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K15_p600 : ((F6s3idx_c15.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K15_d600 : ((F6s3idx_c15.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c15.map g) 600 200 F6s3_err_K15_p600 F6s3_err_K15_d800
 
-theorem F6s3_err_K15_p400 : ((F6s3idx_c15.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K15_p400 : ((F6s3idx_c15.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K15_d400 : ((F6s3idx_c15.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c15.map g) 400 200 F6s3_err_K15_p400 F6s3_err_K15_d600
 
-theorem F6s3_err_K15_p200 : ((F6s3idx_c15.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K15_p200 : ((F6s3idx_c15.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K15_d200 : ((F6s3idx_c15.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c15.map g) 200 200 F6s3_err_K15_p200 F6s3_err_K15_d400
 
-theorem F6s3_err_K15_p0 : ((F6s3idx_c15.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K15_p0 : ((F6s3idx_c15.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K15_d0 : ((F6s3idx_c15.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c15.map g) 0 200 F6s3_err_K15_p0 F6s3_err_K15_d200
@@ -48953,52 +48953,52 @@ theorem F6s3_err_K15 : (F6s3idx_c15.map g).all (fun pr => evalRich (pairCirc pr.
 
 theorem F6s3_err_K16_last : ((F6s3idx_c16.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K16_p1800 : ((F6s3idx_c16.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K16_p1800 : ((F6s3idx_c16.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K16_d1800 : ((F6s3idx_c16.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c16.map g) 1800 200 F6s3_err_K16_p1800 F6s3_err_K16_last
 
-theorem F6s3_err_K16_p1600 : ((F6s3idx_c16.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K16_p1600 : ((F6s3idx_c16.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K16_d1600 : ((F6s3idx_c16.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c16.map g) 1600 200 F6s3_err_K16_p1600 F6s3_err_K16_d1800
 
-theorem F6s3_err_K16_p1400 : ((F6s3idx_c16.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K16_p1400 : ((F6s3idx_c16.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K16_d1400 : ((F6s3idx_c16.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c16.map g) 1400 200 F6s3_err_K16_p1400 F6s3_err_K16_d1600
 
-theorem F6s3_err_K16_p1200 : ((F6s3idx_c16.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K16_p1200 : ((F6s3idx_c16.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K16_d1200 : ((F6s3idx_c16.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c16.map g) 1200 200 F6s3_err_K16_p1200 F6s3_err_K16_d1400
 
-theorem F6s3_err_K16_p1000 : ((F6s3idx_c16.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K16_p1000 : ((F6s3idx_c16.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K16_d1000 : ((F6s3idx_c16.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c16.map g) 1000 200 F6s3_err_K16_p1000 F6s3_err_K16_d1200
 
-theorem F6s3_err_K16_p800 : ((F6s3idx_c16.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K16_p800 : ((F6s3idx_c16.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K16_d800 : ((F6s3idx_c16.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c16.map g) 800 200 F6s3_err_K16_p800 F6s3_err_K16_d1000
 
-theorem F6s3_err_K16_p600 : ((F6s3idx_c16.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K16_p600 : ((F6s3idx_c16.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K16_d600 : ((F6s3idx_c16.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c16.map g) 600 200 F6s3_err_K16_p600 F6s3_err_K16_d800
 
-theorem F6s3_err_K16_p400 : ((F6s3idx_c16.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K16_p400 : ((F6s3idx_c16.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K16_d400 : ((F6s3idx_c16.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c16.map g) 400 200 F6s3_err_K16_p400 F6s3_err_K16_d600
 
-theorem F6s3_err_K16_p200 : ((F6s3idx_c16.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K16_p200 : ((F6s3idx_c16.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K16_d200 : ((F6s3idx_c16.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c16.map g) 200 200 F6s3_err_K16_p200 F6s3_err_K16_d400
 
-theorem F6s3_err_K16_p0 : ((F6s3idx_c16.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K16_p0 : ((F6s3idx_c16.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K16_d0 : ((F6s3idx_c16.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c16.map g) 0 200 F6s3_err_K16_p0 F6s3_err_K16_d200
@@ -49007,52 +49007,52 @@ theorem F6s3_err_K16 : (F6s3idx_c16.map g).all (fun pr => evalRich (pairCirc pr.
 
 theorem F6s3_err_K17_last : ((F6s3idx_c17.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K17_p1800 : ((F6s3idx_c17.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K17_p1800 : ((F6s3idx_c17.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K17_d1800 : ((F6s3idx_c17.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c17.map g) 1800 200 F6s3_err_K17_p1800 F6s3_err_K17_last
 
-theorem F6s3_err_K17_p1600 : ((F6s3idx_c17.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K17_p1600 : ((F6s3idx_c17.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K17_d1600 : ((F6s3idx_c17.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c17.map g) 1600 200 F6s3_err_K17_p1600 F6s3_err_K17_d1800
 
-theorem F6s3_err_K17_p1400 : ((F6s3idx_c17.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K17_p1400 : ((F6s3idx_c17.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K17_d1400 : ((F6s3idx_c17.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c17.map g) 1400 200 F6s3_err_K17_p1400 F6s3_err_K17_d1600
 
-theorem F6s3_err_K17_p1200 : ((F6s3idx_c17.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K17_p1200 : ((F6s3idx_c17.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K17_d1200 : ((F6s3idx_c17.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c17.map g) 1200 200 F6s3_err_K17_p1200 F6s3_err_K17_d1400
 
-theorem F6s3_err_K17_p1000 : ((F6s3idx_c17.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K17_p1000 : ((F6s3idx_c17.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K17_d1000 : ((F6s3idx_c17.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c17.map g) 1000 200 F6s3_err_K17_p1000 F6s3_err_K17_d1200
 
-theorem F6s3_err_K17_p800 : ((F6s3idx_c17.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K17_p800 : ((F6s3idx_c17.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K17_d800 : ((F6s3idx_c17.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c17.map g) 800 200 F6s3_err_K17_p800 F6s3_err_K17_d1000
 
-theorem F6s3_err_K17_p600 : ((F6s3idx_c17.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K17_p600 : ((F6s3idx_c17.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K17_d600 : ((F6s3idx_c17.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c17.map g) 600 200 F6s3_err_K17_p600 F6s3_err_K17_d800
 
-theorem F6s3_err_K17_p400 : ((F6s3idx_c17.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K17_p400 : ((F6s3idx_c17.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K17_d400 : ((F6s3idx_c17.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c17.map g) 400 200 F6s3_err_K17_p400 F6s3_err_K17_d600
 
-theorem F6s3_err_K17_p200 : ((F6s3idx_c17.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K17_p200 : ((F6s3idx_c17.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K17_d200 : ((F6s3idx_c17.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c17.map g) 200 200 F6s3_err_K17_p200 F6s3_err_K17_d400
 
-theorem F6s3_err_K17_p0 : ((F6s3idx_c17.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K17_p0 : ((F6s3idx_c17.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K17_d0 : ((F6s3idx_c17.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c17.map g) 0 200 F6s3_err_K17_p0 F6s3_err_K17_d200
@@ -49061,52 +49061,52 @@ theorem F6s3_err_K17 : (F6s3idx_c17.map g).all (fun pr => evalRich (pairCirc pr.
 
 theorem F6s3_err_K18_last : ((F6s3idx_c18.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K18_p1800 : ((F6s3idx_c18.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K18_p1800 : ((F6s3idx_c18.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K18_d1800 : ((F6s3idx_c18.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c18.map g) 1800 200 F6s3_err_K18_p1800 F6s3_err_K18_last
 
-theorem F6s3_err_K18_p1600 : ((F6s3idx_c18.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K18_p1600 : ((F6s3idx_c18.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K18_d1600 : ((F6s3idx_c18.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c18.map g) 1600 200 F6s3_err_K18_p1600 F6s3_err_K18_d1800
 
-theorem F6s3_err_K18_p1400 : ((F6s3idx_c18.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K18_p1400 : ((F6s3idx_c18.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K18_d1400 : ((F6s3idx_c18.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c18.map g) 1400 200 F6s3_err_K18_p1400 F6s3_err_K18_d1600
 
-theorem F6s3_err_K18_p1200 : ((F6s3idx_c18.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K18_p1200 : ((F6s3idx_c18.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K18_d1200 : ((F6s3idx_c18.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c18.map g) 1200 200 F6s3_err_K18_p1200 F6s3_err_K18_d1400
 
-theorem F6s3_err_K18_p1000 : ((F6s3idx_c18.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K18_p1000 : ((F6s3idx_c18.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K18_d1000 : ((F6s3idx_c18.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c18.map g) 1000 200 F6s3_err_K18_p1000 F6s3_err_K18_d1200
 
-theorem F6s3_err_K18_p800 : ((F6s3idx_c18.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K18_p800 : ((F6s3idx_c18.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K18_d800 : ((F6s3idx_c18.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c18.map g) 800 200 F6s3_err_K18_p800 F6s3_err_K18_d1000
 
-theorem F6s3_err_K18_p600 : ((F6s3idx_c18.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K18_p600 : ((F6s3idx_c18.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K18_d600 : ((F6s3idx_c18.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c18.map g) 600 200 F6s3_err_K18_p600 F6s3_err_K18_d800
 
-theorem F6s3_err_K18_p400 : ((F6s3idx_c18.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K18_p400 : ((F6s3idx_c18.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K18_d400 : ((F6s3idx_c18.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c18.map g) 400 200 F6s3_err_K18_p400 F6s3_err_K18_d600
 
-theorem F6s3_err_K18_p200 : ((F6s3idx_c18.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K18_p200 : ((F6s3idx_c18.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K18_d200 : ((F6s3idx_c18.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c18.map g) 200 200 F6s3_err_K18_p200 F6s3_err_K18_d400
 
-theorem F6s3_err_K18_p0 : ((F6s3idx_c18.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K18_p0 : ((F6s3idx_c18.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K18_d0 : ((F6s3idx_c18.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c18.map g) 0 200 F6s3_err_K18_p0 F6s3_err_K18_d200
@@ -49115,52 +49115,52 @@ theorem F6s3_err_K18 : (F6s3idx_c18.map g).all (fun pr => evalRich (pairCirc pr.
 
 theorem F6s3_err_K19_last : ((F6s3idx_c19.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K19_p1800 : ((F6s3idx_c19.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K19_p1800 : ((F6s3idx_c19.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K19_d1800 : ((F6s3idx_c19.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c19.map g) 1800 200 F6s3_err_K19_p1800 F6s3_err_K19_last
 
-theorem F6s3_err_K19_p1600 : ((F6s3idx_c19.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K19_p1600 : ((F6s3idx_c19.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K19_d1600 : ((F6s3idx_c19.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c19.map g) 1600 200 F6s3_err_K19_p1600 F6s3_err_K19_d1800
 
-theorem F6s3_err_K19_p1400 : ((F6s3idx_c19.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K19_p1400 : ((F6s3idx_c19.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K19_d1400 : ((F6s3idx_c19.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c19.map g) 1400 200 F6s3_err_K19_p1400 F6s3_err_K19_d1600
 
-theorem F6s3_err_K19_p1200 : ((F6s3idx_c19.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K19_p1200 : ((F6s3idx_c19.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K19_d1200 : ((F6s3idx_c19.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c19.map g) 1200 200 F6s3_err_K19_p1200 F6s3_err_K19_d1400
 
-theorem F6s3_err_K19_p1000 : ((F6s3idx_c19.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K19_p1000 : ((F6s3idx_c19.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K19_d1000 : ((F6s3idx_c19.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c19.map g) 1000 200 F6s3_err_K19_p1000 F6s3_err_K19_d1200
 
-theorem F6s3_err_K19_p800 : ((F6s3idx_c19.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K19_p800 : ((F6s3idx_c19.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K19_d800 : ((F6s3idx_c19.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c19.map g) 800 200 F6s3_err_K19_p800 F6s3_err_K19_d1000
 
-theorem F6s3_err_K19_p600 : ((F6s3idx_c19.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K19_p600 : ((F6s3idx_c19.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K19_d600 : ((F6s3idx_c19.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c19.map g) 600 200 F6s3_err_K19_p600 F6s3_err_K19_d800
 
-theorem F6s3_err_K19_p400 : ((F6s3idx_c19.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K19_p400 : ((F6s3idx_c19.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K19_d400 : ((F6s3idx_c19.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c19.map g) 400 200 F6s3_err_K19_p400 F6s3_err_K19_d600
 
-theorem F6s3_err_K19_p200 : ((F6s3idx_c19.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K19_p200 : ((F6s3idx_c19.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K19_d200 : ((F6s3idx_c19.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c19.map g) 200 200 F6s3_err_K19_p200 F6s3_err_K19_d400
 
-theorem F6s3_err_K19_p0 : ((F6s3idx_c19.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K19_p0 : ((F6s3idx_c19.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K19_d0 : ((F6s3idx_c19.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c19.map g) 0 200 F6s3_err_K19_p0 F6s3_err_K19_d200
@@ -49169,52 +49169,52 @@ theorem F6s3_err_K19 : (F6s3idx_c19.map g).all (fun pr => evalRich (pairCirc pr.
 
 theorem F6s3_err_K20_last : ((F6s3idx_c20.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K20_p1800 : ((F6s3idx_c20.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K20_p1800 : ((F6s3idx_c20.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K20_d1800 : ((F6s3idx_c20.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c20.map g) 1800 200 F6s3_err_K20_p1800 F6s3_err_K20_last
 
-theorem F6s3_err_K20_p1600 : ((F6s3idx_c20.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K20_p1600 : ((F6s3idx_c20.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K20_d1600 : ((F6s3idx_c20.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c20.map g) 1600 200 F6s3_err_K20_p1600 F6s3_err_K20_d1800
 
-theorem F6s3_err_K20_p1400 : ((F6s3idx_c20.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K20_p1400 : ((F6s3idx_c20.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K20_d1400 : ((F6s3idx_c20.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c20.map g) 1400 200 F6s3_err_K20_p1400 F6s3_err_K20_d1600
 
-theorem F6s3_err_K20_p1200 : ((F6s3idx_c20.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K20_p1200 : ((F6s3idx_c20.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K20_d1200 : ((F6s3idx_c20.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c20.map g) 1200 200 F6s3_err_K20_p1200 F6s3_err_K20_d1400
 
-theorem F6s3_err_K20_p1000 : ((F6s3idx_c20.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K20_p1000 : ((F6s3idx_c20.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K20_d1000 : ((F6s3idx_c20.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c20.map g) 1000 200 F6s3_err_K20_p1000 F6s3_err_K20_d1200
 
-theorem F6s3_err_K20_p800 : ((F6s3idx_c20.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K20_p800 : ((F6s3idx_c20.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K20_d800 : ((F6s3idx_c20.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c20.map g) 800 200 F6s3_err_K20_p800 F6s3_err_K20_d1000
 
-theorem F6s3_err_K20_p600 : ((F6s3idx_c20.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K20_p600 : ((F6s3idx_c20.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K20_d600 : ((F6s3idx_c20.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c20.map g) 600 200 F6s3_err_K20_p600 F6s3_err_K20_d800
 
-theorem F6s3_err_K20_p400 : ((F6s3idx_c20.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K20_p400 : ((F6s3idx_c20.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K20_d400 : ((F6s3idx_c20.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c20.map g) 400 200 F6s3_err_K20_p400 F6s3_err_K20_d600
 
-theorem F6s3_err_K20_p200 : ((F6s3idx_c20.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K20_p200 : ((F6s3idx_c20.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K20_d200 : ((F6s3idx_c20.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c20.map g) 200 200 F6s3_err_K20_p200 F6s3_err_K20_d400
 
-theorem F6s3_err_K20_p0 : ((F6s3idx_c20.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K20_p0 : ((F6s3idx_c20.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K20_d0 : ((F6s3idx_c20.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c20.map g) 0 200 F6s3_err_K20_p0 F6s3_err_K20_d200
@@ -49223,52 +49223,52 @@ theorem F6s3_err_K20 : (F6s3idx_c20.map g).all (fun pr => evalRich (pairCirc pr.
 
 theorem F6s3_err_K21_last : ((F6s3idx_c21.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K21_p1800 : ((F6s3idx_c21.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K21_p1800 : ((F6s3idx_c21.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K21_d1800 : ((F6s3idx_c21.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c21.map g) 1800 200 F6s3_err_K21_p1800 F6s3_err_K21_last
 
-theorem F6s3_err_K21_p1600 : ((F6s3idx_c21.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K21_p1600 : ((F6s3idx_c21.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K21_d1600 : ((F6s3idx_c21.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c21.map g) 1600 200 F6s3_err_K21_p1600 F6s3_err_K21_d1800
 
-theorem F6s3_err_K21_p1400 : ((F6s3idx_c21.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K21_p1400 : ((F6s3idx_c21.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K21_d1400 : ((F6s3idx_c21.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c21.map g) 1400 200 F6s3_err_K21_p1400 F6s3_err_K21_d1600
 
-theorem F6s3_err_K21_p1200 : ((F6s3idx_c21.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K21_p1200 : ((F6s3idx_c21.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K21_d1200 : ((F6s3idx_c21.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c21.map g) 1200 200 F6s3_err_K21_p1200 F6s3_err_K21_d1400
 
-theorem F6s3_err_K21_p1000 : ((F6s3idx_c21.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K21_p1000 : ((F6s3idx_c21.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K21_d1000 : ((F6s3idx_c21.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c21.map g) 1000 200 F6s3_err_K21_p1000 F6s3_err_K21_d1200
 
-theorem F6s3_err_K21_p800 : ((F6s3idx_c21.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K21_p800 : ((F6s3idx_c21.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K21_d800 : ((F6s3idx_c21.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c21.map g) 800 200 F6s3_err_K21_p800 F6s3_err_K21_d1000
 
-theorem F6s3_err_K21_p600 : ((F6s3idx_c21.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K21_p600 : ((F6s3idx_c21.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K21_d600 : ((F6s3idx_c21.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c21.map g) 600 200 F6s3_err_K21_p600 F6s3_err_K21_d800
 
-theorem F6s3_err_K21_p400 : ((F6s3idx_c21.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K21_p400 : ((F6s3idx_c21.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K21_d400 : ((F6s3idx_c21.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c21.map g) 400 200 F6s3_err_K21_p400 F6s3_err_K21_d600
 
-theorem F6s3_err_K21_p200 : ((F6s3idx_c21.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K21_p200 : ((F6s3idx_c21.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K21_d200 : ((F6s3idx_c21.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c21.map g) 200 200 F6s3_err_K21_p200 F6s3_err_K21_d400
 
-theorem F6s3_err_K21_p0 : ((F6s3idx_c21.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K21_p0 : ((F6s3idx_c21.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K21_d0 : ((F6s3idx_c21.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c21.map g) 0 200 F6s3_err_K21_p0 F6s3_err_K21_d200
@@ -49277,52 +49277,52 @@ theorem F6s3_err_K21 : (F6s3idx_c21.map g).all (fun pr => evalRich (pairCirc pr.
 
 theorem F6s3_err_K22_last : ((F6s3idx_c22.map g).drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K22_p1800 : ((F6s3idx_c22.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K22_p1800 : ((F6s3idx_c22.map g).drop 1800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K22_d1800 : ((F6s3idx_c22.map g).drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c22.map g) 1800 200 F6s3_err_K22_p1800 F6s3_err_K22_last
 
-theorem F6s3_err_K22_p1600 : ((F6s3idx_c22.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K22_p1600 : ((F6s3idx_c22.map g).drop 1600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K22_d1600 : ((F6s3idx_c22.map g).drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c22.map g) 1600 200 F6s3_err_K22_p1600 F6s3_err_K22_d1800
 
-theorem F6s3_err_K22_p1400 : ((F6s3idx_c22.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K22_p1400 : ((F6s3idx_c22.map g).drop 1400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K22_d1400 : ((F6s3idx_c22.map g).drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c22.map g) 1400 200 F6s3_err_K22_p1400 F6s3_err_K22_d1600
 
-theorem F6s3_err_K22_p1200 : ((F6s3idx_c22.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K22_p1200 : ((F6s3idx_c22.map g).drop 1200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K22_d1200 : ((F6s3idx_c22.map g).drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c22.map g) 1200 200 F6s3_err_K22_p1200 F6s3_err_K22_d1400
 
-theorem F6s3_err_K22_p1000 : ((F6s3idx_c22.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K22_p1000 : ((F6s3idx_c22.map g).drop 1000).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K22_d1000 : ((F6s3idx_c22.map g).drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c22.map g) 1000 200 F6s3_err_K22_p1000 F6s3_err_K22_d1200
 
-theorem F6s3_err_K22_p800 : ((F6s3idx_c22.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K22_p800 : ((F6s3idx_c22.map g).drop 800).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K22_d800 : ((F6s3idx_c22.map g).drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c22.map g) 800 200 F6s3_err_K22_p800 F6s3_err_K22_d1000
 
-theorem F6s3_err_K22_p600 : ((F6s3idx_c22.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K22_p600 : ((F6s3idx_c22.map g).drop 600).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K22_d600 : ((F6s3idx_c22.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c22.map g) 600 200 F6s3_err_K22_p600 F6s3_err_K22_d800
 
-theorem F6s3_err_K22_p400 : ((F6s3idx_c22.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K22_p400 : ((F6s3idx_c22.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K22_d400 : ((F6s3idx_c22.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c22.map g) 400 200 F6s3_err_K22_p400 F6s3_err_K22_d600
 
-theorem F6s3_err_K22_p200 : ((F6s3idx_c22.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K22_p200 : ((F6s3idx_c22.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K22_d200 : ((F6s3idx_c22.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c22.map g) 200 200 F6s3_err_K22_p200 F6s3_err_K22_d400
 
-theorem F6s3_err_K22_p0 : ((F6s3idx_c22.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K22_p0 : ((F6s3idx_c22.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K22_d0 : ((F6s3idx_c22.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c22.map g) 0 200 F6s3_err_K22_p0 F6s3_err_K22_d200
@@ -49331,22 +49331,22 @@ theorem F6s3_err_K22 : (F6s3idx_c22.map g).all (fun pr => evalRich (pairCirc pr.
 
 theorem F6s3_err_K23_last : ((F6s3idx_c23.map g).drop 792).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
 
-theorem F6s3_err_K23_p600 : ((F6s3idx_c23.map g).drop 600).take 192 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K23_p600 : ((F6s3idx_c23.map g).drop 600).take 192 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K23_d600 : ((F6s3idx_c23.map g).drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c23.map g) 600 192 F6s3_err_K23_p600 F6s3_err_K23_last
 
-theorem F6s3_err_K23_p400 : ((F6s3idx_c23.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K23_p400 : ((F6s3idx_c23.map g).drop 400).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K23_d400 : ((F6s3idx_c23.map g).drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c23.map g) 400 200 F6s3_err_K23_p400 F6s3_err_K23_d600
 
-theorem F6s3_err_K23_p200 : ((F6s3idx_c23.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K23_p200 : ((F6s3idx_c23.map g).drop 200).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K23_d200 : ((F6s3idx_c23.map g).drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c23.map g) 200 200 F6s3_err_K23_p200 F6s3_err_K23_d400
 
-theorem F6s3_err_K23_p0 : ((F6s3idx_c23.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by decide
+theorem F6s3_err_K23_p0 : ((F6s3idx_c23.map g).drop 0).take 200 |>.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
 theorem F6s3_err_K23_d0 : ((F6s3idx_c23.map g).drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
   exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (F6s3idx_c23.map g) 0 200 F6s3_err_K23_p0 F6s3_err_K23_d200
@@ -49371,52 +49371,52 @@ def F6s3_sound : Bool := Fpairs6s3.all (fun pr =>
 
 theorem F6s3_snd_K0_last : ((F6s3idx_c0.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K0_p1800 : ((F6s3idx_c0.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K0_p1800 : ((F6s3idx_c0.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K0_d1800 : ((F6s3idx_c0.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c0.map g) 1800 200 F6s3_snd_K0_p1800 F6s3_snd_K0_last
 
-theorem F6s3_snd_K0_p1600 : ((F6s3idx_c0.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K0_p1600 : ((F6s3idx_c0.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K0_d1600 : ((F6s3idx_c0.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c0.map g) 1600 200 F6s3_snd_K0_p1600 F6s3_snd_K0_d1800
 
-theorem F6s3_snd_K0_p1400 : ((F6s3idx_c0.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K0_p1400 : ((F6s3idx_c0.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K0_d1400 : ((F6s3idx_c0.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c0.map g) 1400 200 F6s3_snd_K0_p1400 F6s3_snd_K0_d1600
 
-theorem F6s3_snd_K0_p1200 : ((F6s3idx_c0.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K0_p1200 : ((F6s3idx_c0.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K0_d1200 : ((F6s3idx_c0.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c0.map g) 1200 200 F6s3_snd_K0_p1200 F6s3_snd_K0_d1400
 
-theorem F6s3_snd_K0_p1000 : ((F6s3idx_c0.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K0_p1000 : ((F6s3idx_c0.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K0_d1000 : ((F6s3idx_c0.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c0.map g) 1000 200 F6s3_snd_K0_p1000 F6s3_snd_K0_d1200
 
-theorem F6s3_snd_K0_p800 : ((F6s3idx_c0.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K0_p800 : ((F6s3idx_c0.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K0_d800 : ((F6s3idx_c0.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c0.map g) 800 200 F6s3_snd_K0_p800 F6s3_snd_K0_d1000
 
-theorem F6s3_snd_K0_p600 : ((F6s3idx_c0.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K0_p600 : ((F6s3idx_c0.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K0_d600 : ((F6s3idx_c0.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c0.map g) 600 200 F6s3_snd_K0_p600 F6s3_snd_K0_d800
 
-theorem F6s3_snd_K0_p400 : ((F6s3idx_c0.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K0_p400 : ((F6s3idx_c0.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K0_d400 : ((F6s3idx_c0.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c0.map g) 400 200 F6s3_snd_K0_p400 F6s3_snd_K0_d600
 
-theorem F6s3_snd_K0_p200 : ((F6s3idx_c0.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K0_p200 : ((F6s3idx_c0.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K0_d200 : ((F6s3idx_c0.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c0.map g) 200 200 F6s3_snd_K0_p200 F6s3_snd_K0_d400
 
-theorem F6s3_snd_K0_p0 : ((F6s3idx_c0.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K0_p0 : ((F6s3idx_c0.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K0_d0 : ((F6s3idx_c0.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c0.map g) 0 200 F6s3_snd_K0_p0 F6s3_snd_K0_d200
@@ -49425,52 +49425,52 @@ theorem F6s3_snd_K0 : (F6s3idx_c0.map g).all (fun pr => (List.range 5).all (fun 
 
 theorem F6s3_snd_K1_last : ((F6s3idx_c1.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K1_p1800 : ((F6s3idx_c1.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K1_p1800 : ((F6s3idx_c1.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K1_d1800 : ((F6s3idx_c1.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c1.map g) 1800 200 F6s3_snd_K1_p1800 F6s3_snd_K1_last
 
-theorem F6s3_snd_K1_p1600 : ((F6s3idx_c1.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K1_p1600 : ((F6s3idx_c1.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K1_d1600 : ((F6s3idx_c1.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c1.map g) 1600 200 F6s3_snd_K1_p1600 F6s3_snd_K1_d1800
 
-theorem F6s3_snd_K1_p1400 : ((F6s3idx_c1.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K1_p1400 : ((F6s3idx_c1.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K1_d1400 : ((F6s3idx_c1.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c1.map g) 1400 200 F6s3_snd_K1_p1400 F6s3_snd_K1_d1600
 
-theorem F6s3_snd_K1_p1200 : ((F6s3idx_c1.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K1_p1200 : ((F6s3idx_c1.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K1_d1200 : ((F6s3idx_c1.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c1.map g) 1200 200 F6s3_snd_K1_p1200 F6s3_snd_K1_d1400
 
-theorem F6s3_snd_K1_p1000 : ((F6s3idx_c1.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K1_p1000 : ((F6s3idx_c1.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K1_d1000 : ((F6s3idx_c1.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c1.map g) 1000 200 F6s3_snd_K1_p1000 F6s3_snd_K1_d1200
 
-theorem F6s3_snd_K1_p800 : ((F6s3idx_c1.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K1_p800 : ((F6s3idx_c1.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K1_d800 : ((F6s3idx_c1.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c1.map g) 800 200 F6s3_snd_K1_p800 F6s3_snd_K1_d1000
 
-theorem F6s3_snd_K1_p600 : ((F6s3idx_c1.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K1_p600 : ((F6s3idx_c1.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K1_d600 : ((F6s3idx_c1.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c1.map g) 600 200 F6s3_snd_K1_p600 F6s3_snd_K1_d800
 
-theorem F6s3_snd_K1_p400 : ((F6s3idx_c1.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K1_p400 : ((F6s3idx_c1.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K1_d400 : ((F6s3idx_c1.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c1.map g) 400 200 F6s3_snd_K1_p400 F6s3_snd_K1_d600
 
-theorem F6s3_snd_K1_p200 : ((F6s3idx_c1.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K1_p200 : ((F6s3idx_c1.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K1_d200 : ((F6s3idx_c1.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c1.map g) 200 200 F6s3_snd_K1_p200 F6s3_snd_K1_d400
 
-theorem F6s3_snd_K1_p0 : ((F6s3idx_c1.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K1_p0 : ((F6s3idx_c1.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K1_d0 : ((F6s3idx_c1.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c1.map g) 0 200 F6s3_snd_K1_p0 F6s3_snd_K1_d200
@@ -49479,52 +49479,52 @@ theorem F6s3_snd_K1 : (F6s3idx_c1.map g).all (fun pr => (List.range 5).all (fun 
 
 theorem F6s3_snd_K2_last : ((F6s3idx_c2.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K2_p1800 : ((F6s3idx_c2.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K2_p1800 : ((F6s3idx_c2.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K2_d1800 : ((F6s3idx_c2.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c2.map g) 1800 200 F6s3_snd_K2_p1800 F6s3_snd_K2_last
 
-theorem F6s3_snd_K2_p1600 : ((F6s3idx_c2.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K2_p1600 : ((F6s3idx_c2.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K2_d1600 : ((F6s3idx_c2.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c2.map g) 1600 200 F6s3_snd_K2_p1600 F6s3_snd_K2_d1800
 
-theorem F6s3_snd_K2_p1400 : ((F6s3idx_c2.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K2_p1400 : ((F6s3idx_c2.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K2_d1400 : ((F6s3idx_c2.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c2.map g) 1400 200 F6s3_snd_K2_p1400 F6s3_snd_K2_d1600
 
-theorem F6s3_snd_K2_p1200 : ((F6s3idx_c2.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K2_p1200 : ((F6s3idx_c2.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K2_d1200 : ((F6s3idx_c2.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c2.map g) 1200 200 F6s3_snd_K2_p1200 F6s3_snd_K2_d1400
 
-theorem F6s3_snd_K2_p1000 : ((F6s3idx_c2.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K2_p1000 : ((F6s3idx_c2.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K2_d1000 : ((F6s3idx_c2.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c2.map g) 1000 200 F6s3_snd_K2_p1000 F6s3_snd_K2_d1200
 
-theorem F6s3_snd_K2_p800 : ((F6s3idx_c2.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K2_p800 : ((F6s3idx_c2.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K2_d800 : ((F6s3idx_c2.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c2.map g) 800 200 F6s3_snd_K2_p800 F6s3_snd_K2_d1000
 
-theorem F6s3_snd_K2_p600 : ((F6s3idx_c2.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K2_p600 : ((F6s3idx_c2.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K2_d600 : ((F6s3idx_c2.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c2.map g) 600 200 F6s3_snd_K2_p600 F6s3_snd_K2_d800
 
-theorem F6s3_snd_K2_p400 : ((F6s3idx_c2.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K2_p400 : ((F6s3idx_c2.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K2_d400 : ((F6s3idx_c2.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c2.map g) 400 200 F6s3_snd_K2_p400 F6s3_snd_K2_d600
 
-theorem F6s3_snd_K2_p200 : ((F6s3idx_c2.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K2_p200 : ((F6s3idx_c2.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K2_d200 : ((F6s3idx_c2.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c2.map g) 200 200 F6s3_snd_K2_p200 F6s3_snd_K2_d400
 
-theorem F6s3_snd_K2_p0 : ((F6s3idx_c2.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K2_p0 : ((F6s3idx_c2.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K2_d0 : ((F6s3idx_c2.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c2.map g) 0 200 F6s3_snd_K2_p0 F6s3_snd_K2_d200
@@ -49533,52 +49533,52 @@ theorem F6s3_snd_K2 : (F6s3idx_c2.map g).all (fun pr => (List.range 5).all (fun 
 
 theorem F6s3_snd_K3_last : ((F6s3idx_c3.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K3_p1800 : ((F6s3idx_c3.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K3_p1800 : ((F6s3idx_c3.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K3_d1800 : ((F6s3idx_c3.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c3.map g) 1800 200 F6s3_snd_K3_p1800 F6s3_snd_K3_last
 
-theorem F6s3_snd_K3_p1600 : ((F6s3idx_c3.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K3_p1600 : ((F6s3idx_c3.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K3_d1600 : ((F6s3idx_c3.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c3.map g) 1600 200 F6s3_snd_K3_p1600 F6s3_snd_K3_d1800
 
-theorem F6s3_snd_K3_p1400 : ((F6s3idx_c3.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K3_p1400 : ((F6s3idx_c3.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K3_d1400 : ((F6s3idx_c3.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c3.map g) 1400 200 F6s3_snd_K3_p1400 F6s3_snd_K3_d1600
 
-theorem F6s3_snd_K3_p1200 : ((F6s3idx_c3.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K3_p1200 : ((F6s3idx_c3.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K3_d1200 : ((F6s3idx_c3.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c3.map g) 1200 200 F6s3_snd_K3_p1200 F6s3_snd_K3_d1400
 
-theorem F6s3_snd_K3_p1000 : ((F6s3idx_c3.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K3_p1000 : ((F6s3idx_c3.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K3_d1000 : ((F6s3idx_c3.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c3.map g) 1000 200 F6s3_snd_K3_p1000 F6s3_snd_K3_d1200
 
-theorem F6s3_snd_K3_p800 : ((F6s3idx_c3.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K3_p800 : ((F6s3idx_c3.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K3_d800 : ((F6s3idx_c3.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c3.map g) 800 200 F6s3_snd_K3_p800 F6s3_snd_K3_d1000
 
-theorem F6s3_snd_K3_p600 : ((F6s3idx_c3.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K3_p600 : ((F6s3idx_c3.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K3_d600 : ((F6s3idx_c3.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c3.map g) 600 200 F6s3_snd_K3_p600 F6s3_snd_K3_d800
 
-theorem F6s3_snd_K3_p400 : ((F6s3idx_c3.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K3_p400 : ((F6s3idx_c3.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K3_d400 : ((F6s3idx_c3.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c3.map g) 400 200 F6s3_snd_K3_p400 F6s3_snd_K3_d600
 
-theorem F6s3_snd_K3_p200 : ((F6s3idx_c3.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K3_p200 : ((F6s3idx_c3.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K3_d200 : ((F6s3idx_c3.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c3.map g) 200 200 F6s3_snd_K3_p200 F6s3_snd_K3_d400
 
-theorem F6s3_snd_K3_p0 : ((F6s3idx_c3.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K3_p0 : ((F6s3idx_c3.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K3_d0 : ((F6s3idx_c3.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c3.map g) 0 200 F6s3_snd_K3_p0 F6s3_snd_K3_d200
@@ -49587,52 +49587,52 @@ theorem F6s3_snd_K3 : (F6s3idx_c3.map g).all (fun pr => (List.range 5).all (fun 
 
 theorem F6s3_snd_K4_last : ((F6s3idx_c4.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K4_p1800 : ((F6s3idx_c4.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K4_p1800 : ((F6s3idx_c4.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K4_d1800 : ((F6s3idx_c4.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c4.map g) 1800 200 F6s3_snd_K4_p1800 F6s3_snd_K4_last
 
-theorem F6s3_snd_K4_p1600 : ((F6s3idx_c4.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K4_p1600 : ((F6s3idx_c4.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K4_d1600 : ((F6s3idx_c4.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c4.map g) 1600 200 F6s3_snd_K4_p1600 F6s3_snd_K4_d1800
 
-theorem F6s3_snd_K4_p1400 : ((F6s3idx_c4.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K4_p1400 : ((F6s3idx_c4.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K4_d1400 : ((F6s3idx_c4.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c4.map g) 1400 200 F6s3_snd_K4_p1400 F6s3_snd_K4_d1600
 
-theorem F6s3_snd_K4_p1200 : ((F6s3idx_c4.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K4_p1200 : ((F6s3idx_c4.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K4_d1200 : ((F6s3idx_c4.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c4.map g) 1200 200 F6s3_snd_K4_p1200 F6s3_snd_K4_d1400
 
-theorem F6s3_snd_K4_p1000 : ((F6s3idx_c4.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K4_p1000 : ((F6s3idx_c4.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K4_d1000 : ((F6s3idx_c4.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c4.map g) 1000 200 F6s3_snd_K4_p1000 F6s3_snd_K4_d1200
 
-theorem F6s3_snd_K4_p800 : ((F6s3idx_c4.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K4_p800 : ((F6s3idx_c4.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K4_d800 : ((F6s3idx_c4.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c4.map g) 800 200 F6s3_snd_K4_p800 F6s3_snd_K4_d1000
 
-theorem F6s3_snd_K4_p600 : ((F6s3idx_c4.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K4_p600 : ((F6s3idx_c4.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K4_d600 : ((F6s3idx_c4.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c4.map g) 600 200 F6s3_snd_K4_p600 F6s3_snd_K4_d800
 
-theorem F6s3_snd_K4_p400 : ((F6s3idx_c4.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K4_p400 : ((F6s3idx_c4.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K4_d400 : ((F6s3idx_c4.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c4.map g) 400 200 F6s3_snd_K4_p400 F6s3_snd_K4_d600
 
-theorem F6s3_snd_K4_p200 : ((F6s3idx_c4.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K4_p200 : ((F6s3idx_c4.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K4_d200 : ((F6s3idx_c4.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c4.map g) 200 200 F6s3_snd_K4_p200 F6s3_snd_K4_d400
 
-theorem F6s3_snd_K4_p0 : ((F6s3idx_c4.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K4_p0 : ((F6s3idx_c4.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K4_d0 : ((F6s3idx_c4.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c4.map g) 0 200 F6s3_snd_K4_p0 F6s3_snd_K4_d200
@@ -49641,52 +49641,52 @@ theorem F6s3_snd_K4 : (F6s3idx_c4.map g).all (fun pr => (List.range 5).all (fun 
 
 theorem F6s3_snd_K5_last : ((F6s3idx_c5.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K5_p1800 : ((F6s3idx_c5.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K5_p1800 : ((F6s3idx_c5.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K5_d1800 : ((F6s3idx_c5.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c5.map g) 1800 200 F6s3_snd_K5_p1800 F6s3_snd_K5_last
 
-theorem F6s3_snd_K5_p1600 : ((F6s3idx_c5.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K5_p1600 : ((F6s3idx_c5.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K5_d1600 : ((F6s3idx_c5.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c5.map g) 1600 200 F6s3_snd_K5_p1600 F6s3_snd_K5_d1800
 
-theorem F6s3_snd_K5_p1400 : ((F6s3idx_c5.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K5_p1400 : ((F6s3idx_c5.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K5_d1400 : ((F6s3idx_c5.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c5.map g) 1400 200 F6s3_snd_K5_p1400 F6s3_snd_K5_d1600
 
-theorem F6s3_snd_K5_p1200 : ((F6s3idx_c5.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K5_p1200 : ((F6s3idx_c5.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K5_d1200 : ((F6s3idx_c5.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c5.map g) 1200 200 F6s3_snd_K5_p1200 F6s3_snd_K5_d1400
 
-theorem F6s3_snd_K5_p1000 : ((F6s3idx_c5.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K5_p1000 : ((F6s3idx_c5.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K5_d1000 : ((F6s3idx_c5.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c5.map g) 1000 200 F6s3_snd_K5_p1000 F6s3_snd_K5_d1200
 
-theorem F6s3_snd_K5_p800 : ((F6s3idx_c5.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K5_p800 : ((F6s3idx_c5.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K5_d800 : ((F6s3idx_c5.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c5.map g) 800 200 F6s3_snd_K5_p800 F6s3_snd_K5_d1000
 
-theorem F6s3_snd_K5_p600 : ((F6s3idx_c5.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K5_p600 : ((F6s3idx_c5.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K5_d600 : ((F6s3idx_c5.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c5.map g) 600 200 F6s3_snd_K5_p600 F6s3_snd_K5_d800
 
-theorem F6s3_snd_K5_p400 : ((F6s3idx_c5.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K5_p400 : ((F6s3idx_c5.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K5_d400 : ((F6s3idx_c5.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c5.map g) 400 200 F6s3_snd_K5_p400 F6s3_snd_K5_d600
 
-theorem F6s3_snd_K5_p200 : ((F6s3idx_c5.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K5_p200 : ((F6s3idx_c5.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K5_d200 : ((F6s3idx_c5.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c5.map g) 200 200 F6s3_snd_K5_p200 F6s3_snd_K5_d400
 
-theorem F6s3_snd_K5_p0 : ((F6s3idx_c5.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K5_p0 : ((F6s3idx_c5.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K5_d0 : ((F6s3idx_c5.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c5.map g) 0 200 F6s3_snd_K5_p0 F6s3_snd_K5_d200
@@ -49695,52 +49695,52 @@ theorem F6s3_snd_K5 : (F6s3idx_c5.map g).all (fun pr => (List.range 5).all (fun 
 
 theorem F6s3_snd_K6_last : ((F6s3idx_c6.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K6_p1800 : ((F6s3idx_c6.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K6_p1800 : ((F6s3idx_c6.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K6_d1800 : ((F6s3idx_c6.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c6.map g) 1800 200 F6s3_snd_K6_p1800 F6s3_snd_K6_last
 
-theorem F6s3_snd_K6_p1600 : ((F6s3idx_c6.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K6_p1600 : ((F6s3idx_c6.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K6_d1600 : ((F6s3idx_c6.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c6.map g) 1600 200 F6s3_snd_K6_p1600 F6s3_snd_K6_d1800
 
-theorem F6s3_snd_K6_p1400 : ((F6s3idx_c6.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K6_p1400 : ((F6s3idx_c6.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K6_d1400 : ((F6s3idx_c6.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c6.map g) 1400 200 F6s3_snd_K6_p1400 F6s3_snd_K6_d1600
 
-theorem F6s3_snd_K6_p1200 : ((F6s3idx_c6.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K6_p1200 : ((F6s3idx_c6.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K6_d1200 : ((F6s3idx_c6.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c6.map g) 1200 200 F6s3_snd_K6_p1200 F6s3_snd_K6_d1400
 
-theorem F6s3_snd_K6_p1000 : ((F6s3idx_c6.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K6_p1000 : ((F6s3idx_c6.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K6_d1000 : ((F6s3idx_c6.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c6.map g) 1000 200 F6s3_snd_K6_p1000 F6s3_snd_K6_d1200
 
-theorem F6s3_snd_K6_p800 : ((F6s3idx_c6.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K6_p800 : ((F6s3idx_c6.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K6_d800 : ((F6s3idx_c6.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c6.map g) 800 200 F6s3_snd_K6_p800 F6s3_snd_K6_d1000
 
-theorem F6s3_snd_K6_p600 : ((F6s3idx_c6.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K6_p600 : ((F6s3idx_c6.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K6_d600 : ((F6s3idx_c6.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c6.map g) 600 200 F6s3_snd_K6_p600 F6s3_snd_K6_d800
 
-theorem F6s3_snd_K6_p400 : ((F6s3idx_c6.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K6_p400 : ((F6s3idx_c6.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K6_d400 : ((F6s3idx_c6.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c6.map g) 400 200 F6s3_snd_K6_p400 F6s3_snd_K6_d600
 
-theorem F6s3_snd_K6_p200 : ((F6s3idx_c6.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K6_p200 : ((F6s3idx_c6.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K6_d200 : ((F6s3idx_c6.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c6.map g) 200 200 F6s3_snd_K6_p200 F6s3_snd_K6_d400
 
-theorem F6s3_snd_K6_p0 : ((F6s3idx_c6.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K6_p0 : ((F6s3idx_c6.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K6_d0 : ((F6s3idx_c6.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c6.map g) 0 200 F6s3_snd_K6_p0 F6s3_snd_K6_d200
@@ -49749,52 +49749,52 @@ theorem F6s3_snd_K6 : (F6s3idx_c6.map g).all (fun pr => (List.range 5).all (fun 
 
 theorem F6s3_snd_K7_last : ((F6s3idx_c7.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K7_p1800 : ((F6s3idx_c7.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K7_p1800 : ((F6s3idx_c7.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K7_d1800 : ((F6s3idx_c7.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c7.map g) 1800 200 F6s3_snd_K7_p1800 F6s3_snd_K7_last
 
-theorem F6s3_snd_K7_p1600 : ((F6s3idx_c7.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K7_p1600 : ((F6s3idx_c7.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K7_d1600 : ((F6s3idx_c7.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c7.map g) 1600 200 F6s3_snd_K7_p1600 F6s3_snd_K7_d1800
 
-theorem F6s3_snd_K7_p1400 : ((F6s3idx_c7.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K7_p1400 : ((F6s3idx_c7.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K7_d1400 : ((F6s3idx_c7.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c7.map g) 1400 200 F6s3_snd_K7_p1400 F6s3_snd_K7_d1600
 
-theorem F6s3_snd_K7_p1200 : ((F6s3idx_c7.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K7_p1200 : ((F6s3idx_c7.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K7_d1200 : ((F6s3idx_c7.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c7.map g) 1200 200 F6s3_snd_K7_p1200 F6s3_snd_K7_d1400
 
-theorem F6s3_snd_K7_p1000 : ((F6s3idx_c7.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K7_p1000 : ((F6s3idx_c7.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K7_d1000 : ((F6s3idx_c7.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c7.map g) 1000 200 F6s3_snd_K7_p1000 F6s3_snd_K7_d1200
 
-theorem F6s3_snd_K7_p800 : ((F6s3idx_c7.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K7_p800 : ((F6s3idx_c7.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K7_d800 : ((F6s3idx_c7.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c7.map g) 800 200 F6s3_snd_K7_p800 F6s3_snd_K7_d1000
 
-theorem F6s3_snd_K7_p600 : ((F6s3idx_c7.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K7_p600 : ((F6s3idx_c7.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K7_d600 : ((F6s3idx_c7.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c7.map g) 600 200 F6s3_snd_K7_p600 F6s3_snd_K7_d800
 
-theorem F6s3_snd_K7_p400 : ((F6s3idx_c7.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K7_p400 : ((F6s3idx_c7.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K7_d400 : ((F6s3idx_c7.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c7.map g) 400 200 F6s3_snd_K7_p400 F6s3_snd_K7_d600
 
-theorem F6s3_snd_K7_p200 : ((F6s3idx_c7.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K7_p200 : ((F6s3idx_c7.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K7_d200 : ((F6s3idx_c7.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c7.map g) 200 200 F6s3_snd_K7_p200 F6s3_snd_K7_d400
 
-theorem F6s3_snd_K7_p0 : ((F6s3idx_c7.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K7_p0 : ((F6s3idx_c7.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K7_d0 : ((F6s3idx_c7.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c7.map g) 0 200 F6s3_snd_K7_p0 F6s3_snd_K7_d200
@@ -49803,52 +49803,52 @@ theorem F6s3_snd_K7 : (F6s3idx_c7.map g).all (fun pr => (List.range 5).all (fun 
 
 theorem F6s3_snd_K8_last : ((F6s3idx_c8.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K8_p1800 : ((F6s3idx_c8.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K8_p1800 : ((F6s3idx_c8.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K8_d1800 : ((F6s3idx_c8.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c8.map g) 1800 200 F6s3_snd_K8_p1800 F6s3_snd_K8_last
 
-theorem F6s3_snd_K8_p1600 : ((F6s3idx_c8.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K8_p1600 : ((F6s3idx_c8.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K8_d1600 : ((F6s3idx_c8.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c8.map g) 1600 200 F6s3_snd_K8_p1600 F6s3_snd_K8_d1800
 
-theorem F6s3_snd_K8_p1400 : ((F6s3idx_c8.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K8_p1400 : ((F6s3idx_c8.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K8_d1400 : ((F6s3idx_c8.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c8.map g) 1400 200 F6s3_snd_K8_p1400 F6s3_snd_K8_d1600
 
-theorem F6s3_snd_K8_p1200 : ((F6s3idx_c8.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K8_p1200 : ((F6s3idx_c8.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K8_d1200 : ((F6s3idx_c8.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c8.map g) 1200 200 F6s3_snd_K8_p1200 F6s3_snd_K8_d1400
 
-theorem F6s3_snd_K8_p1000 : ((F6s3idx_c8.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K8_p1000 : ((F6s3idx_c8.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K8_d1000 : ((F6s3idx_c8.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c8.map g) 1000 200 F6s3_snd_K8_p1000 F6s3_snd_K8_d1200
 
-theorem F6s3_snd_K8_p800 : ((F6s3idx_c8.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K8_p800 : ((F6s3idx_c8.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K8_d800 : ((F6s3idx_c8.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c8.map g) 800 200 F6s3_snd_K8_p800 F6s3_snd_K8_d1000
 
-theorem F6s3_snd_K8_p600 : ((F6s3idx_c8.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K8_p600 : ((F6s3idx_c8.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K8_d600 : ((F6s3idx_c8.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c8.map g) 600 200 F6s3_snd_K8_p600 F6s3_snd_K8_d800
 
-theorem F6s3_snd_K8_p400 : ((F6s3idx_c8.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K8_p400 : ((F6s3idx_c8.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K8_d400 : ((F6s3idx_c8.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c8.map g) 400 200 F6s3_snd_K8_p400 F6s3_snd_K8_d600
 
-theorem F6s3_snd_K8_p200 : ((F6s3idx_c8.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K8_p200 : ((F6s3idx_c8.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K8_d200 : ((F6s3idx_c8.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c8.map g) 200 200 F6s3_snd_K8_p200 F6s3_snd_K8_d400
 
-theorem F6s3_snd_K8_p0 : ((F6s3idx_c8.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K8_p0 : ((F6s3idx_c8.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K8_d0 : ((F6s3idx_c8.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c8.map g) 0 200 F6s3_snd_K8_p0 F6s3_snd_K8_d200
@@ -49857,52 +49857,52 @@ theorem F6s3_snd_K8 : (F6s3idx_c8.map g).all (fun pr => (List.range 5).all (fun 
 
 theorem F6s3_snd_K9_last : ((F6s3idx_c9.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K9_p1800 : ((F6s3idx_c9.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K9_p1800 : ((F6s3idx_c9.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K9_d1800 : ((F6s3idx_c9.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c9.map g) 1800 200 F6s3_snd_K9_p1800 F6s3_snd_K9_last
 
-theorem F6s3_snd_K9_p1600 : ((F6s3idx_c9.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K9_p1600 : ((F6s3idx_c9.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K9_d1600 : ((F6s3idx_c9.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c9.map g) 1600 200 F6s3_snd_K9_p1600 F6s3_snd_K9_d1800
 
-theorem F6s3_snd_K9_p1400 : ((F6s3idx_c9.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K9_p1400 : ((F6s3idx_c9.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K9_d1400 : ((F6s3idx_c9.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c9.map g) 1400 200 F6s3_snd_K9_p1400 F6s3_snd_K9_d1600
 
-theorem F6s3_snd_K9_p1200 : ((F6s3idx_c9.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K9_p1200 : ((F6s3idx_c9.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K9_d1200 : ((F6s3idx_c9.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c9.map g) 1200 200 F6s3_snd_K9_p1200 F6s3_snd_K9_d1400
 
-theorem F6s3_snd_K9_p1000 : ((F6s3idx_c9.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K9_p1000 : ((F6s3idx_c9.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K9_d1000 : ((F6s3idx_c9.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c9.map g) 1000 200 F6s3_snd_K9_p1000 F6s3_snd_K9_d1200
 
-theorem F6s3_snd_K9_p800 : ((F6s3idx_c9.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K9_p800 : ((F6s3idx_c9.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K9_d800 : ((F6s3idx_c9.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c9.map g) 800 200 F6s3_snd_K9_p800 F6s3_snd_K9_d1000
 
-theorem F6s3_snd_K9_p600 : ((F6s3idx_c9.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K9_p600 : ((F6s3idx_c9.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K9_d600 : ((F6s3idx_c9.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c9.map g) 600 200 F6s3_snd_K9_p600 F6s3_snd_K9_d800
 
-theorem F6s3_snd_K9_p400 : ((F6s3idx_c9.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K9_p400 : ((F6s3idx_c9.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K9_d400 : ((F6s3idx_c9.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c9.map g) 400 200 F6s3_snd_K9_p400 F6s3_snd_K9_d600
 
-theorem F6s3_snd_K9_p200 : ((F6s3idx_c9.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K9_p200 : ((F6s3idx_c9.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K9_d200 : ((F6s3idx_c9.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c9.map g) 200 200 F6s3_snd_K9_p200 F6s3_snd_K9_d400
 
-theorem F6s3_snd_K9_p0 : ((F6s3idx_c9.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K9_p0 : ((F6s3idx_c9.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K9_d0 : ((F6s3idx_c9.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c9.map g) 0 200 F6s3_snd_K9_p0 F6s3_snd_K9_d200
@@ -49911,52 +49911,52 @@ theorem F6s3_snd_K9 : (F6s3idx_c9.map g).all (fun pr => (List.range 5).all (fun 
 
 theorem F6s3_snd_K10_last : ((F6s3idx_c10.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K10_p1800 : ((F6s3idx_c10.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K10_p1800 : ((F6s3idx_c10.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K10_d1800 : ((F6s3idx_c10.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c10.map g) 1800 200 F6s3_snd_K10_p1800 F6s3_snd_K10_last
 
-theorem F6s3_snd_K10_p1600 : ((F6s3idx_c10.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K10_p1600 : ((F6s3idx_c10.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K10_d1600 : ((F6s3idx_c10.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c10.map g) 1600 200 F6s3_snd_K10_p1600 F6s3_snd_K10_d1800
 
-theorem F6s3_snd_K10_p1400 : ((F6s3idx_c10.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K10_p1400 : ((F6s3idx_c10.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K10_d1400 : ((F6s3idx_c10.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c10.map g) 1400 200 F6s3_snd_K10_p1400 F6s3_snd_K10_d1600
 
-theorem F6s3_snd_K10_p1200 : ((F6s3idx_c10.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K10_p1200 : ((F6s3idx_c10.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K10_d1200 : ((F6s3idx_c10.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c10.map g) 1200 200 F6s3_snd_K10_p1200 F6s3_snd_K10_d1400
 
-theorem F6s3_snd_K10_p1000 : ((F6s3idx_c10.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K10_p1000 : ((F6s3idx_c10.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K10_d1000 : ((F6s3idx_c10.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c10.map g) 1000 200 F6s3_snd_K10_p1000 F6s3_snd_K10_d1200
 
-theorem F6s3_snd_K10_p800 : ((F6s3idx_c10.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K10_p800 : ((F6s3idx_c10.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K10_d800 : ((F6s3idx_c10.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c10.map g) 800 200 F6s3_snd_K10_p800 F6s3_snd_K10_d1000
 
-theorem F6s3_snd_K10_p600 : ((F6s3idx_c10.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K10_p600 : ((F6s3idx_c10.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K10_d600 : ((F6s3idx_c10.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c10.map g) 600 200 F6s3_snd_K10_p600 F6s3_snd_K10_d800
 
-theorem F6s3_snd_K10_p400 : ((F6s3idx_c10.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K10_p400 : ((F6s3idx_c10.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K10_d400 : ((F6s3idx_c10.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c10.map g) 400 200 F6s3_snd_K10_p400 F6s3_snd_K10_d600
 
-theorem F6s3_snd_K10_p200 : ((F6s3idx_c10.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K10_p200 : ((F6s3idx_c10.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K10_d200 : ((F6s3idx_c10.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c10.map g) 200 200 F6s3_snd_K10_p200 F6s3_snd_K10_d400
 
-theorem F6s3_snd_K10_p0 : ((F6s3idx_c10.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K10_p0 : ((F6s3idx_c10.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K10_d0 : ((F6s3idx_c10.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c10.map g) 0 200 F6s3_snd_K10_p0 F6s3_snd_K10_d200
@@ -49965,52 +49965,52 @@ theorem F6s3_snd_K10 : (F6s3idx_c10.map g).all (fun pr => (List.range 5).all (fu
 
 theorem F6s3_snd_K11_last : ((F6s3idx_c11.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K11_p1800 : ((F6s3idx_c11.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K11_p1800 : ((F6s3idx_c11.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K11_d1800 : ((F6s3idx_c11.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c11.map g) 1800 200 F6s3_snd_K11_p1800 F6s3_snd_K11_last
 
-theorem F6s3_snd_K11_p1600 : ((F6s3idx_c11.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K11_p1600 : ((F6s3idx_c11.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K11_d1600 : ((F6s3idx_c11.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c11.map g) 1600 200 F6s3_snd_K11_p1600 F6s3_snd_K11_d1800
 
-theorem F6s3_snd_K11_p1400 : ((F6s3idx_c11.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K11_p1400 : ((F6s3idx_c11.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K11_d1400 : ((F6s3idx_c11.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c11.map g) 1400 200 F6s3_snd_K11_p1400 F6s3_snd_K11_d1600
 
-theorem F6s3_snd_K11_p1200 : ((F6s3idx_c11.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K11_p1200 : ((F6s3idx_c11.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K11_d1200 : ((F6s3idx_c11.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c11.map g) 1200 200 F6s3_snd_K11_p1200 F6s3_snd_K11_d1400
 
-theorem F6s3_snd_K11_p1000 : ((F6s3idx_c11.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K11_p1000 : ((F6s3idx_c11.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K11_d1000 : ((F6s3idx_c11.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c11.map g) 1000 200 F6s3_snd_K11_p1000 F6s3_snd_K11_d1200
 
-theorem F6s3_snd_K11_p800 : ((F6s3idx_c11.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K11_p800 : ((F6s3idx_c11.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K11_d800 : ((F6s3idx_c11.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c11.map g) 800 200 F6s3_snd_K11_p800 F6s3_snd_K11_d1000
 
-theorem F6s3_snd_K11_p600 : ((F6s3idx_c11.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K11_p600 : ((F6s3idx_c11.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K11_d600 : ((F6s3idx_c11.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c11.map g) 600 200 F6s3_snd_K11_p600 F6s3_snd_K11_d800
 
-theorem F6s3_snd_K11_p400 : ((F6s3idx_c11.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K11_p400 : ((F6s3idx_c11.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K11_d400 : ((F6s3idx_c11.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c11.map g) 400 200 F6s3_snd_K11_p400 F6s3_snd_K11_d600
 
-theorem F6s3_snd_K11_p200 : ((F6s3idx_c11.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K11_p200 : ((F6s3idx_c11.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K11_d200 : ((F6s3idx_c11.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c11.map g) 200 200 F6s3_snd_K11_p200 F6s3_snd_K11_d400
 
-theorem F6s3_snd_K11_p0 : ((F6s3idx_c11.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K11_p0 : ((F6s3idx_c11.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K11_d0 : ((F6s3idx_c11.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c11.map g) 0 200 F6s3_snd_K11_p0 F6s3_snd_K11_d200
@@ -50019,52 +50019,52 @@ theorem F6s3_snd_K11 : (F6s3idx_c11.map g).all (fun pr => (List.range 5).all (fu
 
 theorem F6s3_snd_K12_last : ((F6s3idx_c12.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K12_p1800 : ((F6s3idx_c12.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K12_p1800 : ((F6s3idx_c12.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K12_d1800 : ((F6s3idx_c12.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c12.map g) 1800 200 F6s3_snd_K12_p1800 F6s3_snd_K12_last
 
-theorem F6s3_snd_K12_p1600 : ((F6s3idx_c12.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K12_p1600 : ((F6s3idx_c12.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K12_d1600 : ((F6s3idx_c12.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c12.map g) 1600 200 F6s3_snd_K12_p1600 F6s3_snd_K12_d1800
 
-theorem F6s3_snd_K12_p1400 : ((F6s3idx_c12.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K12_p1400 : ((F6s3idx_c12.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K12_d1400 : ((F6s3idx_c12.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c12.map g) 1400 200 F6s3_snd_K12_p1400 F6s3_snd_K12_d1600
 
-theorem F6s3_snd_K12_p1200 : ((F6s3idx_c12.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K12_p1200 : ((F6s3idx_c12.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K12_d1200 : ((F6s3idx_c12.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c12.map g) 1200 200 F6s3_snd_K12_p1200 F6s3_snd_K12_d1400
 
-theorem F6s3_snd_K12_p1000 : ((F6s3idx_c12.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K12_p1000 : ((F6s3idx_c12.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K12_d1000 : ((F6s3idx_c12.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c12.map g) 1000 200 F6s3_snd_K12_p1000 F6s3_snd_K12_d1200
 
-theorem F6s3_snd_K12_p800 : ((F6s3idx_c12.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K12_p800 : ((F6s3idx_c12.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K12_d800 : ((F6s3idx_c12.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c12.map g) 800 200 F6s3_snd_K12_p800 F6s3_snd_K12_d1000
 
-theorem F6s3_snd_K12_p600 : ((F6s3idx_c12.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K12_p600 : ((F6s3idx_c12.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K12_d600 : ((F6s3idx_c12.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c12.map g) 600 200 F6s3_snd_K12_p600 F6s3_snd_K12_d800
 
-theorem F6s3_snd_K12_p400 : ((F6s3idx_c12.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K12_p400 : ((F6s3idx_c12.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K12_d400 : ((F6s3idx_c12.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c12.map g) 400 200 F6s3_snd_K12_p400 F6s3_snd_K12_d600
 
-theorem F6s3_snd_K12_p200 : ((F6s3idx_c12.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K12_p200 : ((F6s3idx_c12.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K12_d200 : ((F6s3idx_c12.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c12.map g) 200 200 F6s3_snd_K12_p200 F6s3_snd_K12_d400
 
-theorem F6s3_snd_K12_p0 : ((F6s3idx_c12.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K12_p0 : ((F6s3idx_c12.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K12_d0 : ((F6s3idx_c12.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c12.map g) 0 200 F6s3_snd_K12_p0 F6s3_snd_K12_d200
@@ -50073,52 +50073,52 @@ theorem F6s3_snd_K12 : (F6s3idx_c12.map g).all (fun pr => (List.range 5).all (fu
 
 theorem F6s3_snd_K13_last : ((F6s3idx_c13.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K13_p1800 : ((F6s3idx_c13.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K13_p1800 : ((F6s3idx_c13.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K13_d1800 : ((F6s3idx_c13.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c13.map g) 1800 200 F6s3_snd_K13_p1800 F6s3_snd_K13_last
 
-theorem F6s3_snd_K13_p1600 : ((F6s3idx_c13.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K13_p1600 : ((F6s3idx_c13.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K13_d1600 : ((F6s3idx_c13.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c13.map g) 1600 200 F6s3_snd_K13_p1600 F6s3_snd_K13_d1800
 
-theorem F6s3_snd_K13_p1400 : ((F6s3idx_c13.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K13_p1400 : ((F6s3idx_c13.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K13_d1400 : ((F6s3idx_c13.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c13.map g) 1400 200 F6s3_snd_K13_p1400 F6s3_snd_K13_d1600
 
-theorem F6s3_snd_K13_p1200 : ((F6s3idx_c13.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K13_p1200 : ((F6s3idx_c13.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K13_d1200 : ((F6s3idx_c13.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c13.map g) 1200 200 F6s3_snd_K13_p1200 F6s3_snd_K13_d1400
 
-theorem F6s3_snd_K13_p1000 : ((F6s3idx_c13.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K13_p1000 : ((F6s3idx_c13.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K13_d1000 : ((F6s3idx_c13.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c13.map g) 1000 200 F6s3_snd_K13_p1000 F6s3_snd_K13_d1200
 
-theorem F6s3_snd_K13_p800 : ((F6s3idx_c13.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K13_p800 : ((F6s3idx_c13.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K13_d800 : ((F6s3idx_c13.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c13.map g) 800 200 F6s3_snd_K13_p800 F6s3_snd_K13_d1000
 
-theorem F6s3_snd_K13_p600 : ((F6s3idx_c13.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K13_p600 : ((F6s3idx_c13.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K13_d600 : ((F6s3idx_c13.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c13.map g) 600 200 F6s3_snd_K13_p600 F6s3_snd_K13_d800
 
-theorem F6s3_snd_K13_p400 : ((F6s3idx_c13.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K13_p400 : ((F6s3idx_c13.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K13_d400 : ((F6s3idx_c13.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c13.map g) 400 200 F6s3_snd_K13_p400 F6s3_snd_K13_d600
 
-theorem F6s3_snd_K13_p200 : ((F6s3idx_c13.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K13_p200 : ((F6s3idx_c13.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K13_d200 : ((F6s3idx_c13.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c13.map g) 200 200 F6s3_snd_K13_p200 F6s3_snd_K13_d400
 
-theorem F6s3_snd_K13_p0 : ((F6s3idx_c13.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K13_p0 : ((F6s3idx_c13.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K13_d0 : ((F6s3idx_c13.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c13.map g) 0 200 F6s3_snd_K13_p0 F6s3_snd_K13_d200
@@ -50127,52 +50127,52 @@ theorem F6s3_snd_K13 : (F6s3idx_c13.map g).all (fun pr => (List.range 5).all (fu
 
 theorem F6s3_snd_K14_last : ((F6s3idx_c14.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K14_p1800 : ((F6s3idx_c14.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K14_p1800 : ((F6s3idx_c14.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K14_d1800 : ((F6s3idx_c14.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c14.map g) 1800 200 F6s3_snd_K14_p1800 F6s3_snd_K14_last
 
-theorem F6s3_snd_K14_p1600 : ((F6s3idx_c14.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K14_p1600 : ((F6s3idx_c14.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K14_d1600 : ((F6s3idx_c14.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c14.map g) 1600 200 F6s3_snd_K14_p1600 F6s3_snd_K14_d1800
 
-theorem F6s3_snd_K14_p1400 : ((F6s3idx_c14.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K14_p1400 : ((F6s3idx_c14.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K14_d1400 : ((F6s3idx_c14.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c14.map g) 1400 200 F6s3_snd_K14_p1400 F6s3_snd_K14_d1600
 
-theorem F6s3_snd_K14_p1200 : ((F6s3idx_c14.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K14_p1200 : ((F6s3idx_c14.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K14_d1200 : ((F6s3idx_c14.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c14.map g) 1200 200 F6s3_snd_K14_p1200 F6s3_snd_K14_d1400
 
-theorem F6s3_snd_K14_p1000 : ((F6s3idx_c14.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K14_p1000 : ((F6s3idx_c14.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K14_d1000 : ((F6s3idx_c14.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c14.map g) 1000 200 F6s3_snd_K14_p1000 F6s3_snd_K14_d1200
 
-theorem F6s3_snd_K14_p800 : ((F6s3idx_c14.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K14_p800 : ((F6s3idx_c14.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K14_d800 : ((F6s3idx_c14.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c14.map g) 800 200 F6s3_snd_K14_p800 F6s3_snd_K14_d1000
 
-theorem F6s3_snd_K14_p600 : ((F6s3idx_c14.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K14_p600 : ((F6s3idx_c14.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K14_d600 : ((F6s3idx_c14.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c14.map g) 600 200 F6s3_snd_K14_p600 F6s3_snd_K14_d800
 
-theorem F6s3_snd_K14_p400 : ((F6s3idx_c14.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K14_p400 : ((F6s3idx_c14.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K14_d400 : ((F6s3idx_c14.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c14.map g) 400 200 F6s3_snd_K14_p400 F6s3_snd_K14_d600
 
-theorem F6s3_snd_K14_p200 : ((F6s3idx_c14.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K14_p200 : ((F6s3idx_c14.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K14_d200 : ((F6s3idx_c14.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c14.map g) 200 200 F6s3_snd_K14_p200 F6s3_snd_K14_d400
 
-theorem F6s3_snd_K14_p0 : ((F6s3idx_c14.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K14_p0 : ((F6s3idx_c14.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K14_d0 : ((F6s3idx_c14.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c14.map g) 0 200 F6s3_snd_K14_p0 F6s3_snd_K14_d200
@@ -50181,52 +50181,52 @@ theorem F6s3_snd_K14 : (F6s3idx_c14.map g).all (fun pr => (List.range 5).all (fu
 
 theorem F6s3_snd_K15_last : ((F6s3idx_c15.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K15_p1800 : ((F6s3idx_c15.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K15_p1800 : ((F6s3idx_c15.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K15_d1800 : ((F6s3idx_c15.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c15.map g) 1800 200 F6s3_snd_K15_p1800 F6s3_snd_K15_last
 
-theorem F6s3_snd_K15_p1600 : ((F6s3idx_c15.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K15_p1600 : ((F6s3idx_c15.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K15_d1600 : ((F6s3idx_c15.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c15.map g) 1600 200 F6s3_snd_K15_p1600 F6s3_snd_K15_d1800
 
-theorem F6s3_snd_K15_p1400 : ((F6s3idx_c15.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K15_p1400 : ((F6s3idx_c15.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K15_d1400 : ((F6s3idx_c15.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c15.map g) 1400 200 F6s3_snd_K15_p1400 F6s3_snd_K15_d1600
 
-theorem F6s3_snd_K15_p1200 : ((F6s3idx_c15.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K15_p1200 : ((F6s3idx_c15.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K15_d1200 : ((F6s3idx_c15.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c15.map g) 1200 200 F6s3_snd_K15_p1200 F6s3_snd_K15_d1400
 
-theorem F6s3_snd_K15_p1000 : ((F6s3idx_c15.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K15_p1000 : ((F6s3idx_c15.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K15_d1000 : ((F6s3idx_c15.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c15.map g) 1000 200 F6s3_snd_K15_p1000 F6s3_snd_K15_d1200
 
-theorem F6s3_snd_K15_p800 : ((F6s3idx_c15.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K15_p800 : ((F6s3idx_c15.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K15_d800 : ((F6s3idx_c15.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c15.map g) 800 200 F6s3_snd_K15_p800 F6s3_snd_K15_d1000
 
-theorem F6s3_snd_K15_p600 : ((F6s3idx_c15.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K15_p600 : ((F6s3idx_c15.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K15_d600 : ((F6s3idx_c15.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c15.map g) 600 200 F6s3_snd_K15_p600 F6s3_snd_K15_d800
 
-theorem F6s3_snd_K15_p400 : ((F6s3idx_c15.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K15_p400 : ((F6s3idx_c15.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K15_d400 : ((F6s3idx_c15.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c15.map g) 400 200 F6s3_snd_K15_p400 F6s3_snd_K15_d600
 
-theorem F6s3_snd_K15_p200 : ((F6s3idx_c15.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K15_p200 : ((F6s3idx_c15.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K15_d200 : ((F6s3idx_c15.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c15.map g) 200 200 F6s3_snd_K15_p200 F6s3_snd_K15_d400
 
-theorem F6s3_snd_K15_p0 : ((F6s3idx_c15.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K15_p0 : ((F6s3idx_c15.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K15_d0 : ((F6s3idx_c15.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c15.map g) 0 200 F6s3_snd_K15_p0 F6s3_snd_K15_d200
@@ -50235,52 +50235,52 @@ theorem F6s3_snd_K15 : (F6s3idx_c15.map g).all (fun pr => (List.range 5).all (fu
 
 theorem F6s3_snd_K16_last : ((F6s3idx_c16.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K16_p1800 : ((F6s3idx_c16.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K16_p1800 : ((F6s3idx_c16.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K16_d1800 : ((F6s3idx_c16.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c16.map g) 1800 200 F6s3_snd_K16_p1800 F6s3_snd_K16_last
 
-theorem F6s3_snd_K16_p1600 : ((F6s3idx_c16.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K16_p1600 : ((F6s3idx_c16.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K16_d1600 : ((F6s3idx_c16.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c16.map g) 1600 200 F6s3_snd_K16_p1600 F6s3_snd_K16_d1800
 
-theorem F6s3_snd_K16_p1400 : ((F6s3idx_c16.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K16_p1400 : ((F6s3idx_c16.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K16_d1400 : ((F6s3idx_c16.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c16.map g) 1400 200 F6s3_snd_K16_p1400 F6s3_snd_K16_d1600
 
-theorem F6s3_snd_K16_p1200 : ((F6s3idx_c16.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K16_p1200 : ((F6s3idx_c16.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K16_d1200 : ((F6s3idx_c16.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c16.map g) 1200 200 F6s3_snd_K16_p1200 F6s3_snd_K16_d1400
 
-theorem F6s3_snd_K16_p1000 : ((F6s3idx_c16.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K16_p1000 : ((F6s3idx_c16.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K16_d1000 : ((F6s3idx_c16.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c16.map g) 1000 200 F6s3_snd_K16_p1000 F6s3_snd_K16_d1200
 
-theorem F6s3_snd_K16_p800 : ((F6s3idx_c16.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K16_p800 : ((F6s3idx_c16.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K16_d800 : ((F6s3idx_c16.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c16.map g) 800 200 F6s3_snd_K16_p800 F6s3_snd_K16_d1000
 
-theorem F6s3_snd_K16_p600 : ((F6s3idx_c16.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K16_p600 : ((F6s3idx_c16.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K16_d600 : ((F6s3idx_c16.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c16.map g) 600 200 F6s3_snd_K16_p600 F6s3_snd_K16_d800
 
-theorem F6s3_snd_K16_p400 : ((F6s3idx_c16.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K16_p400 : ((F6s3idx_c16.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K16_d400 : ((F6s3idx_c16.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c16.map g) 400 200 F6s3_snd_K16_p400 F6s3_snd_K16_d600
 
-theorem F6s3_snd_K16_p200 : ((F6s3idx_c16.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K16_p200 : ((F6s3idx_c16.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K16_d200 : ((F6s3idx_c16.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c16.map g) 200 200 F6s3_snd_K16_p200 F6s3_snd_K16_d400
 
-theorem F6s3_snd_K16_p0 : ((F6s3idx_c16.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K16_p0 : ((F6s3idx_c16.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K16_d0 : ((F6s3idx_c16.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c16.map g) 0 200 F6s3_snd_K16_p0 F6s3_snd_K16_d200
@@ -50289,52 +50289,52 @@ theorem F6s3_snd_K16 : (F6s3idx_c16.map g).all (fun pr => (List.range 5).all (fu
 
 theorem F6s3_snd_K17_last : ((F6s3idx_c17.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K17_p1800 : ((F6s3idx_c17.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K17_p1800 : ((F6s3idx_c17.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K17_d1800 : ((F6s3idx_c17.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c17.map g) 1800 200 F6s3_snd_K17_p1800 F6s3_snd_K17_last
 
-theorem F6s3_snd_K17_p1600 : ((F6s3idx_c17.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K17_p1600 : ((F6s3idx_c17.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K17_d1600 : ((F6s3idx_c17.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c17.map g) 1600 200 F6s3_snd_K17_p1600 F6s3_snd_K17_d1800
 
-theorem F6s3_snd_K17_p1400 : ((F6s3idx_c17.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K17_p1400 : ((F6s3idx_c17.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K17_d1400 : ((F6s3idx_c17.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c17.map g) 1400 200 F6s3_snd_K17_p1400 F6s3_snd_K17_d1600
 
-theorem F6s3_snd_K17_p1200 : ((F6s3idx_c17.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K17_p1200 : ((F6s3idx_c17.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K17_d1200 : ((F6s3idx_c17.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c17.map g) 1200 200 F6s3_snd_K17_p1200 F6s3_snd_K17_d1400
 
-theorem F6s3_snd_K17_p1000 : ((F6s3idx_c17.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K17_p1000 : ((F6s3idx_c17.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K17_d1000 : ((F6s3idx_c17.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c17.map g) 1000 200 F6s3_snd_K17_p1000 F6s3_snd_K17_d1200
 
-theorem F6s3_snd_K17_p800 : ((F6s3idx_c17.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K17_p800 : ((F6s3idx_c17.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K17_d800 : ((F6s3idx_c17.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c17.map g) 800 200 F6s3_snd_K17_p800 F6s3_snd_K17_d1000
 
-theorem F6s3_snd_K17_p600 : ((F6s3idx_c17.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K17_p600 : ((F6s3idx_c17.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K17_d600 : ((F6s3idx_c17.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c17.map g) 600 200 F6s3_snd_K17_p600 F6s3_snd_K17_d800
 
-theorem F6s3_snd_K17_p400 : ((F6s3idx_c17.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K17_p400 : ((F6s3idx_c17.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K17_d400 : ((F6s3idx_c17.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c17.map g) 400 200 F6s3_snd_K17_p400 F6s3_snd_K17_d600
 
-theorem F6s3_snd_K17_p200 : ((F6s3idx_c17.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K17_p200 : ((F6s3idx_c17.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K17_d200 : ((F6s3idx_c17.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c17.map g) 200 200 F6s3_snd_K17_p200 F6s3_snd_K17_d400
 
-theorem F6s3_snd_K17_p0 : ((F6s3idx_c17.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K17_p0 : ((F6s3idx_c17.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K17_d0 : ((F6s3idx_c17.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c17.map g) 0 200 F6s3_snd_K17_p0 F6s3_snd_K17_d200
@@ -50343,52 +50343,52 @@ theorem F6s3_snd_K17 : (F6s3idx_c17.map g).all (fun pr => (List.range 5).all (fu
 
 theorem F6s3_snd_K18_last : ((F6s3idx_c18.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K18_p1800 : ((F6s3idx_c18.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K18_p1800 : ((F6s3idx_c18.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K18_d1800 : ((F6s3idx_c18.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c18.map g) 1800 200 F6s3_snd_K18_p1800 F6s3_snd_K18_last
 
-theorem F6s3_snd_K18_p1600 : ((F6s3idx_c18.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K18_p1600 : ((F6s3idx_c18.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K18_d1600 : ((F6s3idx_c18.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c18.map g) 1600 200 F6s3_snd_K18_p1600 F6s3_snd_K18_d1800
 
-theorem F6s3_snd_K18_p1400 : ((F6s3idx_c18.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K18_p1400 : ((F6s3idx_c18.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K18_d1400 : ((F6s3idx_c18.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c18.map g) 1400 200 F6s3_snd_K18_p1400 F6s3_snd_K18_d1600
 
-theorem F6s3_snd_K18_p1200 : ((F6s3idx_c18.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K18_p1200 : ((F6s3idx_c18.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K18_d1200 : ((F6s3idx_c18.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c18.map g) 1200 200 F6s3_snd_K18_p1200 F6s3_snd_K18_d1400
 
-theorem F6s3_snd_K18_p1000 : ((F6s3idx_c18.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K18_p1000 : ((F6s3idx_c18.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K18_d1000 : ((F6s3idx_c18.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c18.map g) 1000 200 F6s3_snd_K18_p1000 F6s3_snd_K18_d1200
 
-theorem F6s3_snd_K18_p800 : ((F6s3idx_c18.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K18_p800 : ((F6s3idx_c18.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K18_d800 : ((F6s3idx_c18.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c18.map g) 800 200 F6s3_snd_K18_p800 F6s3_snd_K18_d1000
 
-theorem F6s3_snd_K18_p600 : ((F6s3idx_c18.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K18_p600 : ((F6s3idx_c18.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K18_d600 : ((F6s3idx_c18.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c18.map g) 600 200 F6s3_snd_K18_p600 F6s3_snd_K18_d800
 
-theorem F6s3_snd_K18_p400 : ((F6s3idx_c18.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K18_p400 : ((F6s3idx_c18.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K18_d400 : ((F6s3idx_c18.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c18.map g) 400 200 F6s3_snd_K18_p400 F6s3_snd_K18_d600
 
-theorem F6s3_snd_K18_p200 : ((F6s3idx_c18.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K18_p200 : ((F6s3idx_c18.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K18_d200 : ((F6s3idx_c18.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c18.map g) 200 200 F6s3_snd_K18_p200 F6s3_snd_K18_d400
 
-theorem F6s3_snd_K18_p0 : ((F6s3idx_c18.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K18_p0 : ((F6s3idx_c18.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K18_d0 : ((F6s3idx_c18.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c18.map g) 0 200 F6s3_snd_K18_p0 F6s3_snd_K18_d200
@@ -50397,52 +50397,52 @@ theorem F6s3_snd_K18 : (F6s3idx_c18.map g).all (fun pr => (List.range 5).all (fu
 
 theorem F6s3_snd_K19_last : ((F6s3idx_c19.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K19_p1800 : ((F6s3idx_c19.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K19_p1800 : ((F6s3idx_c19.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K19_d1800 : ((F6s3idx_c19.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c19.map g) 1800 200 F6s3_snd_K19_p1800 F6s3_snd_K19_last
 
-theorem F6s3_snd_K19_p1600 : ((F6s3idx_c19.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K19_p1600 : ((F6s3idx_c19.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K19_d1600 : ((F6s3idx_c19.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c19.map g) 1600 200 F6s3_snd_K19_p1600 F6s3_snd_K19_d1800
 
-theorem F6s3_snd_K19_p1400 : ((F6s3idx_c19.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K19_p1400 : ((F6s3idx_c19.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K19_d1400 : ((F6s3idx_c19.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c19.map g) 1400 200 F6s3_snd_K19_p1400 F6s3_snd_K19_d1600
 
-theorem F6s3_snd_K19_p1200 : ((F6s3idx_c19.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K19_p1200 : ((F6s3idx_c19.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K19_d1200 : ((F6s3idx_c19.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c19.map g) 1200 200 F6s3_snd_K19_p1200 F6s3_snd_K19_d1400
 
-theorem F6s3_snd_K19_p1000 : ((F6s3idx_c19.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K19_p1000 : ((F6s3idx_c19.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K19_d1000 : ((F6s3idx_c19.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c19.map g) 1000 200 F6s3_snd_K19_p1000 F6s3_snd_K19_d1200
 
-theorem F6s3_snd_K19_p800 : ((F6s3idx_c19.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K19_p800 : ((F6s3idx_c19.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K19_d800 : ((F6s3idx_c19.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c19.map g) 800 200 F6s3_snd_K19_p800 F6s3_snd_K19_d1000
 
-theorem F6s3_snd_K19_p600 : ((F6s3idx_c19.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K19_p600 : ((F6s3idx_c19.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K19_d600 : ((F6s3idx_c19.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c19.map g) 600 200 F6s3_snd_K19_p600 F6s3_snd_K19_d800
 
-theorem F6s3_snd_K19_p400 : ((F6s3idx_c19.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K19_p400 : ((F6s3idx_c19.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K19_d400 : ((F6s3idx_c19.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c19.map g) 400 200 F6s3_snd_K19_p400 F6s3_snd_K19_d600
 
-theorem F6s3_snd_K19_p200 : ((F6s3idx_c19.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K19_p200 : ((F6s3idx_c19.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K19_d200 : ((F6s3idx_c19.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c19.map g) 200 200 F6s3_snd_K19_p200 F6s3_snd_K19_d400
 
-theorem F6s3_snd_K19_p0 : ((F6s3idx_c19.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K19_p0 : ((F6s3idx_c19.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K19_d0 : ((F6s3idx_c19.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c19.map g) 0 200 F6s3_snd_K19_p0 F6s3_snd_K19_d200
@@ -50451,52 +50451,52 @@ theorem F6s3_snd_K19 : (F6s3idx_c19.map g).all (fun pr => (List.range 5).all (fu
 
 theorem F6s3_snd_K20_last : ((F6s3idx_c20.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K20_p1800 : ((F6s3idx_c20.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K20_p1800 : ((F6s3idx_c20.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K20_d1800 : ((F6s3idx_c20.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c20.map g) 1800 200 F6s3_snd_K20_p1800 F6s3_snd_K20_last
 
-theorem F6s3_snd_K20_p1600 : ((F6s3idx_c20.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K20_p1600 : ((F6s3idx_c20.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K20_d1600 : ((F6s3idx_c20.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c20.map g) 1600 200 F6s3_snd_K20_p1600 F6s3_snd_K20_d1800
 
-theorem F6s3_snd_K20_p1400 : ((F6s3idx_c20.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K20_p1400 : ((F6s3idx_c20.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K20_d1400 : ((F6s3idx_c20.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c20.map g) 1400 200 F6s3_snd_K20_p1400 F6s3_snd_K20_d1600
 
-theorem F6s3_snd_K20_p1200 : ((F6s3idx_c20.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K20_p1200 : ((F6s3idx_c20.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K20_d1200 : ((F6s3idx_c20.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c20.map g) 1200 200 F6s3_snd_K20_p1200 F6s3_snd_K20_d1400
 
-theorem F6s3_snd_K20_p1000 : ((F6s3idx_c20.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K20_p1000 : ((F6s3idx_c20.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K20_d1000 : ((F6s3idx_c20.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c20.map g) 1000 200 F6s3_snd_K20_p1000 F6s3_snd_K20_d1200
 
-theorem F6s3_snd_K20_p800 : ((F6s3idx_c20.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K20_p800 : ((F6s3idx_c20.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K20_d800 : ((F6s3idx_c20.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c20.map g) 800 200 F6s3_snd_K20_p800 F6s3_snd_K20_d1000
 
-theorem F6s3_snd_K20_p600 : ((F6s3idx_c20.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K20_p600 : ((F6s3idx_c20.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K20_d600 : ((F6s3idx_c20.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c20.map g) 600 200 F6s3_snd_K20_p600 F6s3_snd_K20_d800
 
-theorem F6s3_snd_K20_p400 : ((F6s3idx_c20.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K20_p400 : ((F6s3idx_c20.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K20_d400 : ((F6s3idx_c20.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c20.map g) 400 200 F6s3_snd_K20_p400 F6s3_snd_K20_d600
 
-theorem F6s3_snd_K20_p200 : ((F6s3idx_c20.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K20_p200 : ((F6s3idx_c20.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K20_d200 : ((F6s3idx_c20.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c20.map g) 200 200 F6s3_snd_K20_p200 F6s3_snd_K20_d400
 
-theorem F6s3_snd_K20_p0 : ((F6s3idx_c20.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K20_p0 : ((F6s3idx_c20.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K20_d0 : ((F6s3idx_c20.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c20.map g) 0 200 F6s3_snd_K20_p0 F6s3_snd_K20_d200
@@ -50505,52 +50505,52 @@ theorem F6s3_snd_K20 : (F6s3idx_c20.map g).all (fun pr => (List.range 5).all (fu
 
 theorem F6s3_snd_K21_last : ((F6s3idx_c21.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K21_p1800 : ((F6s3idx_c21.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K21_p1800 : ((F6s3idx_c21.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K21_d1800 : ((F6s3idx_c21.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c21.map g) 1800 200 F6s3_snd_K21_p1800 F6s3_snd_K21_last
 
-theorem F6s3_snd_K21_p1600 : ((F6s3idx_c21.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K21_p1600 : ((F6s3idx_c21.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K21_d1600 : ((F6s3idx_c21.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c21.map g) 1600 200 F6s3_snd_K21_p1600 F6s3_snd_K21_d1800
 
-theorem F6s3_snd_K21_p1400 : ((F6s3idx_c21.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K21_p1400 : ((F6s3idx_c21.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K21_d1400 : ((F6s3idx_c21.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c21.map g) 1400 200 F6s3_snd_K21_p1400 F6s3_snd_K21_d1600
 
-theorem F6s3_snd_K21_p1200 : ((F6s3idx_c21.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K21_p1200 : ((F6s3idx_c21.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K21_d1200 : ((F6s3idx_c21.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c21.map g) 1200 200 F6s3_snd_K21_p1200 F6s3_snd_K21_d1400
 
-theorem F6s3_snd_K21_p1000 : ((F6s3idx_c21.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K21_p1000 : ((F6s3idx_c21.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K21_d1000 : ((F6s3idx_c21.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c21.map g) 1000 200 F6s3_snd_K21_p1000 F6s3_snd_K21_d1200
 
-theorem F6s3_snd_K21_p800 : ((F6s3idx_c21.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K21_p800 : ((F6s3idx_c21.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K21_d800 : ((F6s3idx_c21.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c21.map g) 800 200 F6s3_snd_K21_p800 F6s3_snd_K21_d1000
 
-theorem F6s3_snd_K21_p600 : ((F6s3idx_c21.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K21_p600 : ((F6s3idx_c21.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K21_d600 : ((F6s3idx_c21.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c21.map g) 600 200 F6s3_snd_K21_p600 F6s3_snd_K21_d800
 
-theorem F6s3_snd_K21_p400 : ((F6s3idx_c21.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K21_p400 : ((F6s3idx_c21.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K21_d400 : ((F6s3idx_c21.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c21.map g) 400 200 F6s3_snd_K21_p400 F6s3_snd_K21_d600
 
-theorem F6s3_snd_K21_p200 : ((F6s3idx_c21.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K21_p200 : ((F6s3idx_c21.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K21_d200 : ((F6s3idx_c21.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c21.map g) 200 200 F6s3_snd_K21_p200 F6s3_snd_K21_d400
 
-theorem F6s3_snd_K21_p0 : ((F6s3idx_c21.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K21_p0 : ((F6s3idx_c21.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K21_d0 : ((F6s3idx_c21.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c21.map g) 0 200 F6s3_snd_K21_p0 F6s3_snd_K21_d200
@@ -50559,52 +50559,52 @@ theorem F6s3_snd_K21 : (F6s3idx_c21.map g).all (fun pr => (List.range 5).all (fu
 
 theorem F6s3_snd_K22_last : ((F6s3idx_c22.map g).drop 2000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K22_p1800 : ((F6s3idx_c22.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K22_p1800 : ((F6s3idx_c22.map g).drop 1800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K22_d1800 : ((F6s3idx_c22.map g).drop 1800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c22.map g) 1800 200 F6s3_snd_K22_p1800 F6s3_snd_K22_last
 
-theorem F6s3_snd_K22_p1600 : ((F6s3idx_c22.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K22_p1600 : ((F6s3idx_c22.map g).drop 1600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K22_d1600 : ((F6s3idx_c22.map g).drop 1600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c22.map g) 1600 200 F6s3_snd_K22_p1600 F6s3_snd_K22_d1800
 
-theorem F6s3_snd_K22_p1400 : ((F6s3idx_c22.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K22_p1400 : ((F6s3idx_c22.map g).drop 1400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K22_d1400 : ((F6s3idx_c22.map g).drop 1400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c22.map g) 1400 200 F6s3_snd_K22_p1400 F6s3_snd_K22_d1600
 
-theorem F6s3_snd_K22_p1200 : ((F6s3idx_c22.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K22_p1200 : ((F6s3idx_c22.map g).drop 1200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K22_d1200 : ((F6s3idx_c22.map g).drop 1200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c22.map g) 1200 200 F6s3_snd_K22_p1200 F6s3_snd_K22_d1400
 
-theorem F6s3_snd_K22_p1000 : ((F6s3idx_c22.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K22_p1000 : ((F6s3idx_c22.map g).drop 1000).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K22_d1000 : ((F6s3idx_c22.map g).drop 1000).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c22.map g) 1000 200 F6s3_snd_K22_p1000 F6s3_snd_K22_d1200
 
-theorem F6s3_snd_K22_p800 : ((F6s3idx_c22.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K22_p800 : ((F6s3idx_c22.map g).drop 800).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K22_d800 : ((F6s3idx_c22.map g).drop 800).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c22.map g) 800 200 F6s3_snd_K22_p800 F6s3_snd_K22_d1000
 
-theorem F6s3_snd_K22_p600 : ((F6s3idx_c22.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K22_p600 : ((F6s3idx_c22.map g).drop 600).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K22_d600 : ((F6s3idx_c22.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c22.map g) 600 200 F6s3_snd_K22_p600 F6s3_snd_K22_d800
 
-theorem F6s3_snd_K22_p400 : ((F6s3idx_c22.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K22_p400 : ((F6s3idx_c22.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K22_d400 : ((F6s3idx_c22.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c22.map g) 400 200 F6s3_snd_K22_p400 F6s3_snd_K22_d600
 
-theorem F6s3_snd_K22_p200 : ((F6s3idx_c22.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K22_p200 : ((F6s3idx_c22.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K22_d200 : ((F6s3idx_c22.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c22.map g) 200 200 F6s3_snd_K22_p200 F6s3_snd_K22_d400
 
-theorem F6s3_snd_K22_p0 : ((F6s3idx_c22.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K22_p0 : ((F6s3idx_c22.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K22_d0 : ((F6s3idx_c22.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c22.map g) 0 200 F6s3_snd_K22_p0 F6s3_snd_K22_d200
@@ -50613,22 +50613,22 @@ theorem F6s3_snd_K22 : (F6s3idx_c22.map g).all (fun pr => (List.range 5).all (fu
 
 theorem F6s3_snd_K23_last : ((F6s3idx_c23.map g).drop 792).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := rfl
 
-theorem F6s3_snd_K23_p600 : ((F6s3idx_c23.map g).drop 600).take 192 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K23_p600 : ((F6s3idx_c23.map g).drop 600).take 192 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K23_d600 : ((F6s3idx_c23.map g).drop 600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c23.map g) 600 192 F6s3_snd_K23_p600 F6s3_snd_K23_last
 
-theorem F6s3_snd_K23_p400 : ((F6s3idx_c23.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K23_p400 : ((F6s3idx_c23.map g).drop 400).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K23_d400 : ((F6s3idx_c23.map g).drop 400).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c23.map g) 400 200 F6s3_snd_K23_p400 F6s3_snd_K23_d600
 
-theorem F6s3_snd_K23_p200 : ((F6s3idx_c23.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K23_p200 : ((F6s3idx_c23.map g).drop 200).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K23_d200 : ((F6s3idx_c23.map g).drop 200).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c23.map g) 200 200 F6s3_snd_K23_p200 F6s3_snd_K23_d400
 
-theorem F6s3_snd_K23_p0 : ((F6s3idx_c23.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by decide
+theorem F6s3_snd_K23_p0 : ((F6s3idx_c23.map g).drop 0).take 200 |>.all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
 theorem F6s3_snd_K23_d0 : ((F6s3idx_c23.map g).drop 0).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) = true := by
   exact take_append_all_split (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k)) (F6s3idx_c23.map g) 0 200 F6s3_snd_K23_p0 F6s3_snd_K23_d200

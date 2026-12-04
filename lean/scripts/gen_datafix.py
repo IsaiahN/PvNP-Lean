@@ -1,4 +1,4 @@
-import re
+﻿import re
 
 src = r"C:\Users\Admin\Desktop\decode\LeanReceipts\LeanReceipts\Block5qData.lean"
 dst = r"C:\Users\Admin\Desktop\decode\LeanReceipts\LeanReceipts\Block5qData_fixed.lean"
@@ -25,20 +25,20 @@ induction. The chunked theorems carry the ORIGINAL names, emitted IN PLACE
 of the stripped monoliths (declaration order preserved for the consumers).
 ============================================================ -/
 
-theorem all_append_true' {α : Type} (P : α → Bool) (l1 l2 : List α) :
+theorem all_append_true' {Î± : Type} (P : Î± â†’ Bool) (l1 l2 : List Î±) :
     (l1 ++ l2).all P = (l1.all P && l2.all P) := by
   induction l1 with
   | nil => simp
   | cons a t ih => simp [List.all_cons, ih]
 
-theorem take_append_all_split {α : Type} (P : α → Bool) (l : List α) (a c : Nat)
+theorem take_append_all_split {Î± : Type} (P : Î± â†’ Bool) (l : List Î±) (a c : Nat)
     (h1 : ((l.drop a).take c).all P = true)
     (h2 : ((l.drop (a + c)).all P) = true) :
     ((l.drop a).all P) = true := by
   have hd : l.drop a = (l.drop a).take c ++ l.drop (a + c) := List.take_append_drop' c _
   rw [hd, all_append_true' P, h1, h2]; rfl
 
-theorem map_append_true {α β : Type} (f : α → β) (l1 l2 : List α) :
+theorem map_append_true {Î± Î² : Type} (f : Î± â†’ Î²) (l1 l2 : List Î±) :
     (l1 ++ l2).map f = (l1.map f ++ l2.map f) := List.map_append f l1 l2
 """
 
@@ -52,7 +52,7 @@ def chain_block(name, lexpr, P, total, c, def_name=None):
     prev = f"{name}_chain_last"
     for a in reversed(starts):
         ci = min(c, total - a)
-        out.append(f"\ntheorem {name}_chunk_{a} : (({lexpr}).drop {a}).take {ci} |>.all {P} = true := by decide\n")
+        out.append(f"\ntheorem {name}_chunk_{a} : (({lexpr}).drop {a}).take {ci} |>.all {P}) = true := by decide\n")
         out.append(f"\ntheorem {name}_drop_{a} : (({lexpr}).drop {a}).all {P} = true := by\n"
                    f"  exact take_append_all_split {P} ({lexpr}) {a} {ci} {name}_chunk_{a} {prev}\n")
         prev = f"{name}_drop_{a}"
@@ -83,16 +83,16 @@ block_l2 = """
 named form was over-ambitious; the exhibit is the rep at position 577 - a
 2-gate rest, the kernel term tiny. -/
 
-def l2Ex6s2 : (Nat × Nat) × List Bool := restData6s2.getD 577 (0, 0)
+def l2Ex6s2 : (Nat Ã— Nat) Ã— List Bool := restData6s2.getD 577 (0, 0)
 
 theorem l2Ex6s2_correct : (List.range 5).all (fun k =>
     evalRich (restOf6s2 l2Ex6s2.1) (cert6s2.getD k []) == atB certLab6 k) = true := by
   decide
 
-theorem resist6s2_l2_exhibited : ∃ e ∈ restData6s2,
+theorem resist6s2_l2_exhibited : âˆƒ e âˆˆ restData6s2,
     (List.range 5).all (fun k =>
       evalRich (restOf6s2 e.1) (cert6s2.getD k []) == atB certLab6 k) := by
-  refine ⟨l2Ex6s2, List.getD_mem _, l2Ex6s2_correct⟩
+  refine âŸ¨l2Ex6s2, List.getD_mem _, l2Ex6s2_correctâŸ©
 """
 
 def f63_block(tag, P, c_sub, final_thm_name, def_name):
@@ -107,7 +107,7 @@ def f63_block(tag, P, c_sub, final_thm_name, def_name):
         prev = last
         for a in reversed(starts):
             ci = min(c_sub, lenK - a)
-            out.append(f"\ntheorem F6s3_{tag}_K{K}_p{a} : (({ml}).drop {a}).take {ci} |>.all {P} = true := by decide\n")
+            out.append(f"\ntheorem F6s3_{tag}_K{K}_p{a} : (({ml}).drop {a}).take {ci} |>.all {P}) = true := by decide\n")
             out.append(f"\ntheorem F6s3_{tag}_K{K}_d{a} : (({ml}).drop {a}).all {P} = true := by\n"
                        f"  exact take_append_all_split {P} ({ml}) {a} {ci} F6s3_{tag}_K{K}_p{a} {prev}\n")
             prev = f"F6s3_{tag}_K{K}_d{a}"
@@ -164,3 +164,5 @@ for name, blk in [("F6s3_err_true", block_F6s3_err), ("F6s3_sound_true", block_F
 
 open(dst, "w", encoding="utf-8").write(text)
 print("written", dst)
+
+
