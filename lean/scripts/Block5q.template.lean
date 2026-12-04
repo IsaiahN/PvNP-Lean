@@ -1891,6 +1891,22 @@ NO P = NP claim and NO P ≠ NP claim of any kind here or downstream. NO P vs NP
 claim anywhere.**
 -/
 
+/-- THE AXIOM AUDIT (the receipt's kernel-checkability record; the prints run at
+compile time — the expected axiom set is `propext`, `Quot.sound`,
+`proof_irrelevance` only, i.e. no choice, no sorry, no trusted oracles). -/
+#print axioms B5Q.census_class_correct_6
+#print axioms B5Q.prodDodgeFree6s2_eval
+#print axioms B5Q.misclassPF_of_padded_datum
+#print axioms B5Q.certInvAC0_extend_frag
+#print axioms B5Q.routeB_window_step
+#print axioms B5Q.misclassAtPF_supplied_win6s2
+#print axioms B5Q.routeB_win6_s2
+#print axioms B5Q.routeB_win6_s3
+#print axioms B5Q.routeB_win8_s2
+#print axioms B5Q.routeB_win8_s3
+#print axioms B5Q.dodge6s1_neg
+#print axioms B5Q.dodge8s1_neg
+
 end B5Q
 
 

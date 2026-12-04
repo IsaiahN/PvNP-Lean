@@ -1,0 +1,175 @@
+{
+ "meta": {
+  "instrument": "the SelDag ∀-discharge's WATSON breakdown (the pre-grind decomposition of the open design question, run 522 spawn ses_dc05d7534ffd5ArvLfcqMvRTmQ) - the same discipline as the SelDag discharge's breakdown (record/data/seldag_breakdown.json), applied one level up: the discharge is DONE at the sampled windows (Block5u.lean, Pieces A/B/C banked); what remains is the UNIFORM ∀-discharge",
+  "the_question": "the SelDag discharge is completed at the SAMPLED windows (the one-clause reduction; the window-wise discharge at the emitted windows). The UNIFORM ∀-discharge (the discharge at EVERY window, ∀ s/w/n/cert) remains open. WHAT does the ∀-discharge require, what are the pieces, what does each outcome bank - THE DECOMPOSITION, not the grind. THE KEY QUESTION: is the ∀-discharge's obstruction a depth-limit (more windows bank it) or a genuine absence (a new mechanism needed)?",
+  "terrain_sources": [
+   "LeanReceipts/LeanReceipts/Block5u.lean (Piece C's bank: SelDagOne, the one-clause reduction selDag_reduces_to_one_clause - BOTH biconditional directions, the step at the one clause certInvDag_extend_one, the window-wise discharge at the emitted windows hypothesis-form, the s=1 wall's class-dependence, the honesty ledger's WHAT STAYS OPEN)",
+   "record/data/dag_supply.json (Piece A's bank: the arbitrary-p sweep's whole-space ledgers at the census rungs, the supplied-point sets per window/variant, the A5 w=1 window's brute-force-exact readings, the function-identity cross-check 0 mismatches / 1200 samples / 300 lift checks)",
+   "record/data/seldag_breakdown.json (the prior decomposition: F1 the function-level identity, F2 load 2 free at the invariant certs, F3 the one-clause restatement; the pieces, prices, falsifiers)",
+   "record/data/dnf_intersection.json (the S0-side parallel: the FULL reading EMPTY everywhere - the gap selection-mechanism-shaped; NEW/REPAIR nonempty at s <= 3 - the same sampled-windows-are-supplied / uniform-open shape)",
+   "figures_text.txt (the Tether figures), TETHER_VPVNP_TRANSFER_RECORD.md run 522 (the spawn record)"
+  ],
+  "honesty": "the decomposition, not the grind; falsifiers pre-registered per piece; every datum below is a FILTER on the banked receipts and the banked JSON rows, never a claim about SAT or circuits. The s=1 wall and every NOT-SUPPLIED verdict are instrument-side data (honest walls), not Lean theorems. **There is NO P = NP claim and NO P != NP claim of any kind here or downstream. NO P vs NP claim anywhere.**"
+ },
+ "the_open_claim": {
+  "what_is_banked": "the SCHEMA form at the sampled windows: SelDagOne (the one-clause obligation) + certInvDag_extend_one (the step at the one clause) + selDag_reduces_to_one_clause (the step-supply biconditional) + the per-window instantiations at the emitted windows (hypothesis-form data with kernel-checked freshness/length) + the w=1 rung-1 re-opening. NO uniform claim anywhere in Block5u.",
+  "what_the_uniform_discharge_requires": "SelDag's full form: forall s w n cert, CertInvDag s w n cert -> exists p, p not-in cert /\\ p.length = n /\\ SelDagOne s w n cert p. THREE nested UNIVERSALS plus one EXISTENTIAL:",
+  "the_nested_quantifiers": {
+   "U_CLASS": "inside SelDagOne: forall c over ALL Ac0Dag (dagSize c = s+1 -> defeatsDag cert c -> evalDag c p <> satOfBits p). The JSON verdicts are computed over the ENUMERATED census class - a FINITE SAMPLE of the DAG class. F1's function identity (a DAG circuit's function = the flat OR of its reachable MidRich leaves; sharing/dead gates representational only; the cert-correct size-(s+1) DAG functions = the <=(s+1)-leaf OR-functions correct on cert EXACTLY, via the padding closure) is the transfer mechanism - empirically cross-checked (0 mismatches, 1200 sampled syntactic DAGs WITH refs and dead gates, 300 lift checks, enumerated_scope_cap 2 skips counted) but NOT Lean-banked. THE LIFT IS A FORMALIZATION GAP, NOT A DATA GAP.",
+   "U_PARAM": "forall s w n (the window parameters). Enumerated: n in {6,8}, w in {1,2} (census) + w=1 (the A5 window), s in {1,2,3}. The ALREADY-SPAWNED dag_census_ext instrument (run 522) tests s=4,5, w=1,2,3 and the NOT-extended census class (Block5o's DagGateN). U_PARAM at s>=2 is a DEPTH question (no absence observed); at s=1 it carries a NAMED ABSENCE (see F-A4).",
+   "U_CERT": "forall cert with CertInvDag s w n cert (the cert-shape universal). Enumerated: only the loop's OWN certs at the windows (the A[:-1] entering-cert forms) + the two A5 readings. The resistance clause (ResistsDag) CONSTRAINS cert shape (no cert-correct size-s circuit on cert) but does NOT PIN it. This is the only genuinely unenumerated axis.",
+   "E_P": "exists fresh p (the entering point). The loop picks it; the supply datum is SOME fresh p carrying the one clause. The whole-space sweeps show the witness set is LARGE (F-A3) - the existential has slack."
+  }
+ },
+ "key_structural_findings": [
+  {
+   "finding": "F-A1 - SUPPLY IS A (cert, w)-LEVEL PROPERTY, NOT A RUNG-LEVEL ONE (the re-read instrument's headline)",
+   "content": "The supplied-point sets are IDENTICAL across rungs and readings, verified computationally from dag_supply.json verbatim: (6,2) SINGLE == (6,2) FULL == (6,3) SINGLE == (6,3) FULL (8 points, the 110*** block); (8,2) FULL == (8,3) SINGLE == (8,3) FULL (73 points); the A5 w=1 window's six supplied-sets (two cert readings x s=1,2,3) are ALL IDENTICAL (87 points). The class grows by ORDERS OF MAGNITUDE between these rungs (N 2716 -> 46792 at (6,*); 60 -> 414740 at (8,*); 25 -> 109 at A5) while the supplied region stays FIXED. The cert varies too at (8,*): cert8s2 and cert8s3 differ in three points, and the supplied sets still coincide. CONSEQUENCE: whatever decides supply, it is decided by the cert's structure and the class's leaf-width bound, NOT by the rung depth s (beyond a small threshold) and NOT by the class-reading choice. This is the structure a generalization lemma would consume.",
+   "receipts": "dag_supply.json census_sweep supplied_points per window/variant; a5_window_w1 readings' per_s supplied_points; the identity checks re-run in this session (all True)"
+  },
+  {
+   "finding": "F-A2 - THE ENTERING-POINT SIGNATURE: HAMMING-1 FROM A CERT POINT (the certificate's growth structure)",
+   "content": "The loop's computed entering point is Hamming-1 from a CERT point at every sampled family, verified in-session: (6,*) 110000 vs cert's 100000; (8,*) 10101001 vs cert's 10101000 (BOTH cert8s2 and cert8s3); A5 10100000 vs 10000000 (BOTH the census-prefix and four-excl-P readings). And the entering point always sits INSIDE the supplied block. The Hamming-1 signature IS the certificate's growth structure: the entering point is the cert's own next-bit extension (the track's sequence A continued).",
+   "receipts": "dag_supply.json entering_point fields + the cert lists; the Hamming-1 checks re-run in this session (all True)"
+  },
+  {
+   "finding": "F-A3 - THE SUPPLIED REGION IS A BLOCK WITH SLACK (the existential has many witnesses)",
+   "content": "Not single points: 8 of 59 fresh points (13.6%) at (6,*); 73 of 241 (30%) at (8,*); 87 of the ~252 fresh at the A5 window. A structure theorem has material to consume; the discharge is NOT forced into a per-point grind, and a single-window miss does not kill a family.",
+   "receipts": "the fresh-space counts computed in this session from dag_supply.json's certs and supplied_points"
+  },
+  {
+   "finding": "F-A4 - THE UNIFORM CLAIM AS STATED HAS A BANKED-NEGATIVE INSTANCE FAMILY AT s=1 (the obstruction is SPLIT, not uniform in depth)",
+   "content": "At (6,1)/(8,1) (the census w<=2 class at the loop's OWN certs) NO fresh point supplies: the whole-space sweep's max err-frac is 0.932961 (48 dodging pairs at 101000, named) and 0.948276 (72 of 1392). These are the loop's own certs, the census class, the tracked parameters - NOT exotic corners. The UNIFORM forall over w therefore includes instance families at s=1 that FAIL at the enumerated class (modulo U_CLASS's Lean status: the failure is exact at the function level per F1, empirically 0-mismatch). The track's OWN w=1 class SUPPLIES at s=1 (A5, 87 points, brute-force exact) - the wall is (class, cert)-shaped, not a track wall (the banked class-dependence finding). CONSEQUENCE: the uniform ∀-discharge CANNOT bank as stated without a re-scope; more windows at s>=2 cannot fix the s=1 instances. The s=1 absence is CLASS-DEPENDENT absence - a named boundary, not an open depth question.",
+   "receipts": "dag_supply.json census_sweep (6,1)/(8,1) NOT SUPPLIED verdicts + a5_window_w1 SUPPLIED at s=1; Block5u's s=1-wall honesty ledger"
+  }
+ ],
+ "pieces": {
+  "piece_A_lift_obstruction_analysis": {
+   "what": "where the enumerated-class -> forall-over-all-Ac0Dag lift actually obstructs, per nested quantifier",
+   "instrumentable": "YES - this analysis IS the piece (the re-read instrument ran in-session: the supply-pattern table, the identity checks, the Hamming-1 checks)",
+   "price_sessions": 0,
+   "the_analysis": [
+    "U_CLASS: the obstruction is a FORMALIZATION gap with a named route - F1's identity lemma is derivable from Block5h's BANKED receipts (dagGateVal leaf/ref, evalDag = outs.any, the padding closure for the exact-size normalization). The empirical cross-check (0 mismatches at every window, refs AND dead gates sampled, both lift directions checked) says the identity is TRUE; nothing is missing from the data. This is Fig 6's route: the lemma is DERIVABLE under everything currently held.",
+    "U_PARAM: SPLIT. At s>=2 no absence is observed anywhere; the open content is DEPTH (does supply persist at s=4,5? does it persist at w=3? at the NOT-extended class?) - dag_census_ext is ALREADY IN FLIGHT and its verdicts decide. At s=1 the census w<=2 instances are a NAMED ABSENCE (F-A4) - no depth of windows touches them; only a re-scope (s>=2, or the track's own class family) or a different class banks them, and the track's own class IS on the supplied side.",
+    "U_CERT: the genuine parametric gap - the ONLY axis where a NEW MECHANISM (a cert-level argument, not more enumeration) would be needed. The resistance clause constrains cert shape without pinning it; arbitrary invariant certs are unenumerated and uninstrumented. This is where 'search that finds nothing is never a proof of absence' (Fig 8) bites: the enumerated certs' supply proves nothing about the rest of the invariant-cert space.",
+    "WHERE THE OBSTRUCTION SITS, RANKED BY PRICE: U_CLASS ~1 Lean session (derivation over banked receipts); U_PARAM-at-s>=2 0 sessions (dag_census_ext in flight); U_CERT 1 analysis session to PRICE (the leaf-semantics pin + the cover-argument shape), grind unknown; U_PARAM-at-s=1 NOT BANKABLE AS STATED (a re-scope decision, not a grind)"
+   ],
+   "banks_on_success": "the ∀-discharge's price map: which quantifier axis is a formalization, which is depth, which is a named absence, which is a new mechanism",
+   "banks_on_failure": "n/a (the analysis banks its map either way; the falsifiers below price the axes)"
+  },
+  "piece_B_generalization_candidates": {
+   "what": "the supply's generalization candidates: what transfers from the sampled windows to the uniform claim, with falsifiers",
+   "instrumentable": "PARTLY - G2's decider (dag_census_ext) already in flight; G2's leaf-semantics pin priced (1 analysis session); G1 is Lean",
+   "price_sessions": "G1 ~1 Lean; G2-pin ~1 analysis; G3/G4 priced after",
+   "candidates": [
+    {
+     "id": "G1",
+     "name": "THE IDENTITY LEMMA (the class lift, formalized)",
+     "candidate": "evalDag c = the flat OR of c's reachable MidRich leaves, as a LEAN THEOREM, plus the two closure directions: every size-(s+1) DAG computes a <=(s+1)-leaf OR-function (reachable-leaf count <= gate count), and every <=(s+1)-leaf OR-function lifts to a size-(s+1) DAG (dead-leaf padding).",
+     "on_success_banks": "the schema form's hypothesis upgrades from 'window data' to CLASS-EXACT: SelDagOne's internal forall-over-Ac0Dag reduces to the class-level forall, and the per-window supply datum becomes kernel-checkable in principle (a finite class list). The s=1 wall becomes a CLASS-EXACT named boundary of the uniform claim. Also banks the interpretation layer for U_CERT: cert-level arguments get a function-level normal form to work in.",
+     "falsifier": "F-G1a: the refs/dead-gate representational cases break a closure direction (a sampled DAG's function escaping the <=(s+1)-leaf class, or a class member with no size-(s+1) realization). Empirically 0 mismatches in 1200 samples WITH refs and dead gates, 300 lift checks, 0 lift mismatches - corroborated, never proven."
+    },
+    {
+     "id": "G2",
+     "name": "THE SUPPLY-STABILIZATION STRUCTURE THEOREM (the candidate mechanism)",
+     "candidate": "supply is decided by the cert's ON-point covering combinatorics at the leaf-width bound, independent of s: p is supplied iff p lies in EVERY region a <=w-width leaf must cover while servicing the cert's ON points and avoiding the cert's OFF points (a forced-leaf / cover-intersection condition). MINIATURE DERIVATION AT (6,*): any leaf covering 100000 while avoiding the OFF point 101000 must pin pos1=1 and pos3=0, hence contains the whole 110*** block - exactly the supplied set; the 111*** dodge comes from the alternative covering {pos1=0, pos2=1}, which avoids 111***. The miniature reproduces F-A1's s-invariance (the argument never uses the leaf COUNT, only that some leaf covers each ON point) and F-A2's block shape.",
+     "the_caveat_banked": "the miniature assumed LITERAL-SUBCUBE leaves (conjunctions of literals over <= w wires). The (6,1) wall's ledger is INCONSISTENT with that model at face value: at the (6,1) cert [010000, 000000, 100000] the OFF set is only {000000}, so the forced-leaf argument predicts 110*** supplied at s=1 too - but the ledger shows 109 dodging pairs at 110000 (err-frac 0.848). The MidRich leaf class's EXACT form (what a 'conjunction-form MidRich' leaf over <= w wires can and cannot express, per Block5h/BridgeAc0) must be PINNED before the cover argument is formalized. THE PRICE OF G2 RISES BY THAT PIN (~1 analysis session) - and the pin itself is a bank (the leaf semantics named).",
+     "on_success_banks": "the forall-over-s collapses to a per-(cert,w) combinatorial check; the U_PARAM axis at s>=2 CLOSES STRUCTURALLY (no more depth grind); U_CERT gains a cert-level normal form that might itself be provable uniformly - the only route by which the uniform push becomes cheap.",
+     "falsifiers": [
+      "F-G2a: any window where the supplied set CHANGES between s and s+1 (the observed identity at s=2/3 and s=1/2/3 would be a small-s coincidence). dag_census_ext's s=4/5 verdicts DECIDE this - pre-registered here so the in-flight instrument's reading is forced.",
+      "F-G2b: the leaf-semantics pin contradicts the subcube reading in a way that kills the forced-leaf form (then the miniature is re-derived on the true leaf form, or G2 is retired and the per-window grind stands)"
+     ]
+    },
+    {
+     "id": "G3",
+     "name": "THE HAMMING-1 NARROWING (the growth signature, generalized)",
+     "candidate": "for every invariant cert, SOME Hamming-1 extension of a cert point supplies - collapsing the existential's search space from 2^n - |cert| to <= n * |cert| candidates, and tying the supply datum to the cert's own growth structure.",
+     "on_success_banks": "the E_P axis narrows to a local check per cert (combined with G2, a cert-level decision procedure's shape).",
+     "falsifier": "F-G3a: a window whose supplied set contains NO Hamming-1-of-cert point (never observed: the entering point is always one, at every sampled family and reading)"
+    },
+    {
+     "id": "G4",
+     "name": "THE CERT-SHAPE UNIVERSAL, RE-SCOPED (the only new-mechanism piece)",
+     "candidate": "a re-scoped uniform push: forall s>=2 (or the track's own (w,n,cert) family), forall invariant certs, supply holds - via a cert-level cover/dichotomy argument over arbitrary invariant certs (consuming G1's normal form and, if it banks, G2's condition).",
+     "on_success_banks": "the re-scoped uniform discharge - the honest maximum the campaign can name while the s=1 wall stands.",
+     "falsifier": "F-G4a: an invariant cert (satisfying CertInvDag at the tracked parameters, s>=2) whose supplied set is EMPTY - would kill the re-scope too and strand the uniform program at the schema form permanently. NOT priced to search for until G1+G2 land (the structure theorem, if true, makes the search targeted rather than blind)."
+    }
+   ]
+  },
+  "piece_C_schema_vs_uniform_decision": {
+   "what": "the honest completion's shape decision: the schema form (per-window banking, the standing complement) vs the uniform push (the lift's obstruction addressed)",
+   "instrumentable": "YES - the decision inputs are all banked or in-flight",
+   "price_sessions": 0,
+   "the_inputs": [
+    "INPUT 1 (decisive): the uniform claim AS STATED has a banked-negative instance family at s=1 (F-A4). The uniform ∀ over all four parameters cannot bank - not because it is hard, but because at least one instance family is a named wall at the enumerated class. The honest options are the schema form, a RE-SCOPED uniform claim (s>=2, or the track's own (w,n,cert) family), or accepting the s=1 boundary as the claim's named refutation-modulo-lift.",
+    "INPUT 2: NO banked theorem consumes the uniform claim. The track's receipts (TrackInvDag's rung viability at the sampled windows) are window-wise; the schema form SUFFICES for everything the campaign has actually consumed. The uniform claim's value is interpretive (what the receipts MEAN), not load-bearing.",
+    "INPUT 3: G1 is CHEAP (~1 Lean session, pure derivation over banked receipts) and upgrades the schema form's honesty from hypothesis-form to class-exact - the highest value-per-session on the board.",
+    "INPUT 4: G2's DECIDER IS ALREADY IN FLIGHT (dag_census_ext, s=4/5, w=1..3, the NOT-extended class) - the stabilization question's data cost is already paid; only the reading remains (F-G2a forces the reading).",
+    "INPUT 5: the s=1 wall's honest framing is ALREADY BANKED (the class-dependence: the w<=2-class wall named, the track's own w=1 class supplying, both readings, brute-force exact). The decision does not reopen it; it consumes it.",
+    "INPUT 6: the S0-side parallel (dnf_intersection.json) shows the same shape at the DNF class: the FULL reading EMPTY everywhere (selection-mechanism-shaped gap), NEW/REPAIR nonempty at s<=3 - i.e., the sampled-windows-supplied / uniform-open shape is not a DAG-class artifact. The schema form is the pattern's common honest carrier."
+   ],
+   "the_decision": "KEEP THE SCHEMA FORM as the honest completion of the SelDag discharge (banked at Block5u); BANK G1 as the schema's upgrade (hypothesis -> class-exact); RE-SCOPE any uniform push to s>=2 + the track's own (w,n,cert) family, pre-registering the s=1 wall as the uniform claim's named boundary; PRICE the cert-shape push (G4) only after G1 lands and G2's decider reads.",
+   "the_key_question_answered": "SPLIT BY s, AND THE SPLIT IS STRUCTURAL: at s=1 the obstruction is a GENUINE ABSENCE (class-dependent, named, dodgers ledgered - no amount of 'more windows' banks the failing instances; only a re-scope or a different class does, and the track's own class is on the supplied side). At s>=2 NO absence is observed anywhere: the obstruction is PARAMETRIC COVERAGE - one formalization (U_CLASS/G1, ~1 session) plus one unenumerated axis (U_CERT, the only candidate for a genuinely new mechanism). The depth question at s>=2 is already instrumented and reads out for free.",
+   "banks_on_success": "the completion's shape named with its inputs, so the parent session's next spawns price against the map, not against the question",
+   "banks_on_failure": "n/a (the decision inputs are banked data; the falsifiers below are the reversal conditions)"
+  },
+  "piece_D_falsifier_bank": {
+   "what": "each piece's outcome banks a receipt or a named wall; the falsifiers are PRE-REGISTERED (stated before any grind, per the pre-grind decomposition discipline)",
+   "price_sessions": 0,
+   "the_falsifiers": [
+    "F-G1a: a closure direction of the identity lemma breaks at the refs/dead-gate representational cases (empirically 0/1200 + 0/300 - corroborated, never proven)",
+    "F-G2a: the supplied set CHANGES between adjacent rungs at any window - dag_census_ext's s=3->4->5 verdicts decide; the in-flight instrument's reading is now FORCED by this pre-registration",
+    "F-G2b: the MidRich leaf-semantics pin contradicts the literal-subcube reading and the forced-leaf form does not survive re-derivation on the true leaf class",
+    "F-G3a: a window whose supplied set contains no Hamming-1-of-cert point",
+    "F-G4a: an invariant cert at the tracked parameters (s>=2) with an EMPTY supplied set (kills even the re-scoped uniform push)",
+    "F-C1: a banked theorem turns out to CONSUME a uniform claim (would flip INPUT 2; none is known - the check is a grep of the banked proof terms' consumption, already done in B5U's ledger)"
+   ],
+   "reversal_conditions": "the decision reverses if F-G2a fires (stabilization false: the uniform push re-prices as per-rung grind) or if F-C1 fires (a uniform claim becomes load-bearing); G2's death (F-G2b) re-prices but does not reverse (the schema form stands regardless)"
+  }
+ },
+ "the_instrument_ran_in_session": {
+  "what": "the cheap check the task named - the supply's structure per certificate-shape family, as the EXISTING banks' data re-read",
+  "runs": [
+   "the supplied-set identity checks: (6,2)==(6,3) and SINGLE==FULL at both census families; (8,2)FULL==(8,3) both readings; all six A5 supplied-sets identical (87 points) - ALL TRUE",
+   "the fresh-space vs supplied-region table: (6,1) 0/61; (6,2)/(6,3) 8/59; (8,1) 0/253; (8,2)/(8,3) 73/241; A5 87 points at every rung/reading",
+   "the Hamming-1 signature checks at all three families, both readings - ALL TRUE; the entering point is always inside the supplied block",
+   "the class-growth vs supplied-fixity contrast: N 2716->46792, 60->414740, 25->109 with the supplied region FIXED"
+  ],
+  "spawn_status": "no new session needed - the re-read is banked as F-A1..F-A4 above; the DEEPER instrument (the MidRich leaf-semantics pin, ~1 analysis session, recommended-order item 3) is PRICED not spawned (this breakdown session carries no session-spawn tool - the parent spawns it against the spec in piece_B G2's caveat); dag_census_ext (already in flight from run 522) is G2's decider and needs only its reading"
+ },
+ "recommended_order": [
+  "1. G1 (1 Lean session, independent, highest value-per-price): the identity lemma over Block5h's banked receipts - banks the class lift at the sampled windows, upgrades the schema form to class-exact, and pins the s=1 wall as a class-exact boundary",
+  "2. dag_census_ext's reading (0 sessions - already in flight): F-G2a decides stabilization; if it fires, the uniform push re-prices as per-rung grind and the schema form is final",
+  "3. the leaf-semantics pin (1 analysis session): Block5h/BridgeAc0's MidRich exact form; re-derive or retire the forced-leaf miniature (F-G2b)",
+  "4. the G4 decision (priced after 1-3): if stabilization + the leaf pin hold, the cert-level cover argument is the only remaining piece of the re-scoped uniform push (s>=2, the track's own family); if either fails, the schema form stands as the completion and the s=1 wall is the claim's named boundary"
+ ],
+ "watson_record": {
+  "question": "is the SelDag ∀-discharge's obstruction a depth-limit (more windows bank it) or a genuine absence (a new mechanism needed), what are the pieces, and what does the schema-vs-uniform decision rest on?",
+  "domain_census": [
+   "D1 the class axis (U_CLASS): actors = DAG circuits vs the enumerated census class; currency = the function identity's derivability; anchor = Block5h's banked receipts + the Lean kernel",
+   "D2 the parameter axis (U_PARAM): actors = the window parameters (s,w,n) vs the emitted windows; currency = supply verdicts per window; anchor = dag_supply.json + the in-flight dag_census_ext",
+   "D3 the cert axis (U_CERT): actors = invariant certs vs the loop's own certs; currency = the resistance clause's constraining force; anchor = Block5q2's CertInvDag + the enumerated certs",
+   "D4 the record: actors = the pre-registered falsifiers + the decision inputs; currency = banked walls and named boundaries; anchor = record/data",
+   "order by dependency: D4 runs through all; D3 depends on D1 (the normal form) and D2 (the stabilization reading); the decision consumes all four"
+  ],
+  "tether_primary": [
+   "Fig 6 :946-947 'Which is why some unreachability is depth and some is genuine absence, and from inside the frame the two look the same. Which makes reachability two questions, not one.' -> THE KEY QUESTION'S EXACT FORM, verbatim: the s=1 wall is genuine absence (class-shaped); the s>=2 obstruction is depth/coverage. And :950 'Run them as two tracks, and never read one against the other.' -> the split is structural, not a matter of more effort on one question",
+   "Fig 8 :1065-1068 'Underivable-in-principle and unreachable-at-this-budget are different facts, and they issue different instructions. Underivable: go outside. Unreachable-at-budget: the term is already in the closure and was not found, so the remedy is more search, not another atom.' -> the schema-vs-uniform frame: the failing s=1 instances are UNDERIVABLE IN THE STATED CLAIM (the remedy is a re-scope, not more windows); the s>=2 cert axis is not yet known to be either",
+   "Fig 8 :1057 'Closure is idempotent. Composing inside a closed set never leaves it, so no search, however long, adds an atom.' -> more enumerated windows of the same kind cannot bank U_CERT; the cert-shape universal needs a derivation (a structure theorem), not more samples of the loop's own certs",
+   "Fig 6 :961-964 'What is recorded only grows. What is reachable is derived, and it can fall. A term is reachable if it is derivable under everything currently held.' -> G1's route: the identity lemma is derivable from the banked receipts once attempted - the lift is a formalization, not a discovery",
+   "Fig 9 :1091-1092 'Disagreements that do not shrink with effort ... are not one hard question but several well-formed ones. Split it rather than search.' -> the decomposition mandate: three nested universals + one existential, split and priced separately",
+   "Fig 8 :1073-1075 'Independence is one quantity read twice. ... Two frames that overlap almost completely are one frame wearing two names.' -> the SINGLE/FULL readings and the two A5 readings AGREE because they are nearly the same frame: their agreement corroborates the DATA but is ONE evidence pool, not independent confirmation of the lift - which is exactly why the lift still needs G1's proof",
+   "triangulation: Fig 6 + Fig 8 + Fig 9, low overlap, agree on the shape (split the question; name the absence; derive what is derivable; never let more-of-the-same-search pose as a mechanism)"
+  ],
+  "world_secondary": [
+   "Dickson's lemma (Wikipedia, READ 2026-12-04, current rev): 'Every subset S of N^n may be covered by a finite set of positive orthants, whose apexes all belong to S.' -> predicts the stabilization candidate's shape: an infinite parameter family (the <=(s+1)-leaf classes as s grows) collapsing to finitely many minimal certificate cases is the well-quasi-order pattern - corroborates G2's plausibility as a structure theorem; method-level only, the verdict rests on the receipts",
+   "Vapnik-Chervonenkis uniform convergence (zstevenwu CSCI5525 Lecture 14 slides, snippet-level read): 'With VC dimension as a complexity measure, we can obtain a uniform convergence result for infinite function classes' -> predicts a finite sample banks a universal ONLY with a complexity bound on the class - here the complexity axes are exactly the decomposition's parameter families (leaf-width w, leaf-count s, cert shape); and the caveat transfers: a worst-case universal over ALL certs and ALL DAGs is strictly stronger than any distributional guarantee - the world corroborates that the schema form is the honest carrier and that the uniform push's price is a complexity-bound proof, not more sampling. Corroborates; no conflict found."
+  ],
+  "verdict": "the ∀-discharge decomposes into three nested universals + one existential, and the KEY QUESTION answers SPLIT: at s=1 the obstruction is a GENUINE ABSENCE (the census w<=2 class at the loop's own certs - no fresh point supplies, dodgers named, class-dependent: the track's own w=1 class supplies at s=1) - those instances are underivable in the stated claim and only a re-scope or a different class banks them; at s>=2 NO absence is observed and the obstruction is parametric coverage: one formalization (the F1 identity lemma, ~1 Lean session over banked receipts, empirically 0-mismatch) plus one unenumerated axis (the cert-shape universal - the only candidate for a genuinely new mechanism, priced after the identity lemma lands and the in-flight dag_census_ext reads). The supply's structure per family is REMARKABLY COARSE: the supplied region is IDENTICAL across rungs (s=2/3; A5 s=1/2/3), across class readings (SINGLE/FULL), and across the A5 cert readings, while the class grows by orders of magnitude - supply is a (cert, w)-level property, the entering point is always Hamming-1 from a cert point, and the supplied region is a large block (8/59, 73/241, 87/~252) with slack a structure theorem can consume. THE DECISION: keep the SCHEMA FORM as the honest completion (it suffices for everything banked; no theorem consumes the uniform claim); bank the identity lemma as the schema's upgrade; re-scope any uniform push to s>=2 + the track's own (w,n,cert) family with the s=1 wall as its named boundary; price the cert-shape push last. cost if wrong: one mispriced session at most (the schema form is additive and stays banked either way; cheap, undoable); reversed by: F-G1a, F-G2a (dag_census_ext's s=4/5 verdicts, now FORCED by this pre-registration), F-G2b, F-G3a, F-G4a, F-C1",
+  "sources": [
+   "Dickson's lemma - Wikipedia (read): https://en.wikipedia.org/wiki/Dickson%27s_lemma",
+   "zstevenwu, CSCI5525 Lecture 14: Learning Theory (Part 3) 1 Uniform Convergence (snippet-level): https://zstevenwu.com/courses/s20/csci5525/resources/slides/lecture14.pdf",
+   "Shalev-Shwartz et al., Learnability, Stability and Uniform Convergence, JMLR 2010 (search-level): https://jmlr.csail.mit.edu/papers/volume11/shalev-shwartz10a/shalev-shwartz10a.pdf"
+  ]
+ }
+}

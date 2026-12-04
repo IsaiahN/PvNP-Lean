@@ -18741,3 +18741,49 @@ files) + the three new spawns + the sweep (3 workers) - the
 board full; the frontier's six named pieces all have their
 instruments or breakdowns armed.
 - No P vs NP claim. Circle unchanged.
+
+RUN 523 - THE FORALL-DISCHARGE'S WATSON BREAKDOWN LANDED (verified: the
+bank at seldag_all_breakdown.json) + G1 SPAWNED (the class-exact
+upgrade, ses_dc052482fffe2Z2rp73mpftDfa: Block5v.lean - the
+function identity formalized: a DAG circuit's function = the flat
+OR of its reachable MidRich leaves' evals + the padding closure +
+the class-exact census consumption). THE BREAKDOWN'S DECOMPOSITION
+SHAPE: THE FORALL-DISCHARGE IS THREE NESTED UNIVERSALS PLUS ONE
+EXISTENTIAL, AND THEY OBSTRUCT AT DIFFERENT DEPTHS - THE SPLIT IS
+THE FINDING: U-CLASS (a FORMALIZATION GAP not a data gap: the
+function identity derivable from Block5h's banked receipts,
+empirically 0-mismatch - G1's territory, ~1 session); U-PARAM
+(split by s: at s >= 2 PURE DEPTH - the dag_census_ext in flight
+reads it for free; at s = 1 a NAMED ABSENCE - the census w<=2
+class at the loop's own certs supplies nothing); U-CERT (the only
+axis where a GENUINELY NEW MECHANISM might be needed - the
+cert-shape push G4 priced LAST); E-P (the witness set LARGE - no
+per-point grind forced). THE OBSTRUCTION'S DEPTH - THE KEY
+QUESTION ANSWERED: SPLIT - at s = 1: GENUINE ABSENCE (the failing
+instances underivable in the stated claim - more windows cannot
+bank them, Fig 8's discipline); at s >= 2: NOT an absence - the
+obstruction is PARAMETRIC COVERAGE + ONE FORMALIZATION: the
+cheap re-read found the supply is COARSE (the supplied-point sets
+IDENTICAL across rungs and readings; the supply a (cert,w)-LEVEL
+property; the entering point ALWAYS HAMMING-1 from a cert point;
+the supplied region a BLOCK - G2's miniature derivation reproduces
+the (6,*) supplied block exactly, the caveat banked: the
+miniature assumed literal-subcube leaves, the MidRich leaf
+semantics must be pinned before G2 formalizes). THE SCHEMA-VS-
+UNIFORM DECISION: KEEP THE SCHEMA FORM AS THE COMPLETION; BANK G1;
+RE-SCOPE any uniform push to s >= 2 + the track's own family with
+the s=1 wall named; PRICE the cert-shape push LAST. THE DECISION'S
+INPUTS: (1) DECISIVE: the uniform claim AS STATED has a banked-
+negative instance family at s=1; (2) NO banked theorem consumes
+the uniform claim (the schema form suffices for everything
+consumed); (3) G1 is the highest value-per-session (~1 session
+upgrades the schema form to CLASS-EXACT and pins the s=1 wall as
+the claim's class-exact boundary); (4) G2's decider already paid
+for (dag_census_ext in flight). TO ISAIAH PLAINLY: the
+forall-discharge is not one hard question - it's THREE (Fig 9:
+split it rather than search); one is a proof writable from
+receipts already held; one is data already in flight; one is a
+named wall; and one - the cert-shape universal - is the only
+place a new idea is genuinely owed. K7's grind continues (the
+helper-based hcomb in verification).
+- No P vs NP claim. Circle unchanged.

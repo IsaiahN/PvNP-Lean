@@ -661,6 +661,11 @@ def farkasTarget (wps : List (List Bool × Nat)) : farkasCoord wps → ℚ :=
   Sum.elim (fun (_ : Fin wps.length ⊕ Unit) => (1 : ℚ))
     (fun _ : Unit => ((dualMass wps : ℕ) : ℚ))
 
+/-- (a scratch helper: the same-denominator div-add identity) -/
+theorem div_add_div_self {K : Type} [Field K] (A B c : K) (hc : c ≠ 0) :
+    A / c + B / c = (A + B) / c := by
+  field_simp
+
 /-! #### the assembled Farkas instance for `farkas_exact_cover` -/
 
 set_option maxHeartbeats 60000 in
@@ -935,11 +940,10 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
         have hLy := hcondOfT t ht
         have hcap : (cap : ℚ) * -(y (Sum.inr () : farkasCoord wps))
             = -(y (Sum.inr () : farkasCoord wps) * (cap : ℚ)) := by ring
-        rw [div_add_div _ _ hnez hnez]
-        refine (div_le_iff₀ ?_).mpr ?_
-        · exact mul_self_pos.mpr hnez
-        · exact mul_le_mul_of_nonneg_right hle
-            (mul_self_nonneg (-(y (Sum.inr () : farkasCoord wps))))
+        have hge2 : (0:ℚ) ≤ -(y (Sum.inr () : farkasCoord wps)) * -(y (Sum.inr () : farkasCoord wps)) :=
+          mul_self_nonneg _
+        rw [div_add_div_self _ _ _ hnez]
+        exact (div_le_iff₀ hnegs).mpr hle
       have hmass : dualMassQ ((List.finRange wps.length).map
             (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i) : farkasCoord wps)
               / -(y (Sum.inr () : farkasCoord wps))))
@@ -950,7 +954,8 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
         rw [dualMassQ_append, dualMassQ_finRange]
         have hsingle2 : dualMassQ [(p, y (Sum.inl (Sum.inr ()) : farkasCoord wps)
               / -(y (Sum.inr () : farkasCoord wps)))]
-            = y (Sum.inl (Sum.inr ()) : farkasCoord wps) / -(y (Sum.inr () : farkasCoord wps)) := by
+            = y (Sum.inl (Sum.inr ()) : farkasCoord wps)
+              / -(y (Sum.inr () : farkasCoord wps)) := by
           rw [dualMassQ_single]
         rw [hsingle2]
       have hcomb : (∑ i : Fin wps.length, y (Sum.inl (Sum.inl i) : farkasCoord wps))
@@ -959,12 +964,7 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
         = (((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i) : farkasCoord wps)))
             + y (Sum.inl (Sum.inr ()) : farkasCoord wps))
           / -(y (Sum.inr () : farkasCoord wps)) := by
-        rw [div_add_div _ _ hnez hnez]
-        simp only [div_eq_mul_inv, mul_comm]
-        ring
-        field_simp
-        ring
-        ring
+        exact div_add_div_self _ _ _ hnez
       have hbeat := hno _ hsupL hfeasL
       rw [hmass, hcomb] at hbeat
       have hXgt : ((dualMass wps : ℕ) : ℚ) * -(y (Sum.inr () : farkasCoord wps))
