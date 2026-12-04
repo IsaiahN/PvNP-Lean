@@ -747,10 +747,10 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
             rintro q hq
             obtain ⟨σ, hσr, _, hσv, hσc⟩ := hstruct q hq
             rw [hσv]
-            show q.2 * (if termSat (farkasRep off wps p σ) (farkasPt wps p (Sum.inl (Sum.inr ())))
+            show q.2 * (if termSat q.1.2 p then (1 : ℚ) else 0)
+              = q.2 * (if termSat (farkasRep off wps p σ) (farkasPt wps p (Sum.inl (Sum.inr ())))
                   then (1 : ℚ) else 0)
-              = q.2 * (if termSat q.1.2 p then (1 : ℚ) else 0)
-            rw [← (freal σ hσr).2 (Sum.inl (Sum.inr ())), hcv, ← hσc]
+            rw [hcv, ← hσc]
           rw [hwl]
           have hpt : qcomb (mapped.zip wInit) (Sum.inl (Sum.inr ())) = (1 : ℚ) := by
             have h1 := hcomb' (Sum.inl (Sum.inr ()))
@@ -776,7 +776,7 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
             show q.2 * (if termSat q.1.2 v then (1 : ℚ) else 0)
               = q.2 * (if termSat (farkasRep off wps p σ) (farkasPt wps p (Sum.inl (Sum.inl i)))
                   then (1 : ℚ) else 0)
-            rw [← (freal σ hσr).2 (Sum.inl (Sum.inl i)), hcv, ← hσc]
+            rw [hcv, ← hσc]
           rw [hwl]
           have hpt : qcomb (mapped.zip wInit) (Sum.inl (Sum.inl i)) = (1 : ℚ) := by
             have h1 := hcomb' (Sum.inl (Sum.inl i))
@@ -877,8 +877,10 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
                 * (if termSat t p then (1 : ℚ) else 0)
               = (if termSat t p then y (Sum.inl (Sum.inr ())) else 0)
             cases hb : termSat t p <;> simp [hb]
+      rw [hexp] at hcond
       exact hcond
     -- the two cases on the objective coordinate
+    rcases lt_or_eq_of_le hsle with hsneg | hs0
     · -- the scaled separator vector itself beats the mass
       have hnegs : (0 : ℚ) < -(y (Sum.inr ())) := by linarith
       have hnez : -(y (Sum.inr ())) ≠ 0 := ne_of_gt hnegs
@@ -899,22 +901,24 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
               ++ [(p, y (Sum.inl (Sum.inr ()) / -(y (Sum.inr ()))))]) ≤ (cap : ℚ) := by
         intro t ht
         have hsplit : ∀ i : Fin wps.length,
-            (if termSat t (farkasPtE wps i) then y (Sum.inl (Sum.inl i)) / -(y (Sum.inr ()))
-              else 0)
-              = (if termSat t (farkasPtE wps i) then y (Sum.inl (Sum.inl i)) else 0)
-                / -(y (Sum.inr ())) := by
+            (if termSat t (farkasPtE wps i) then y (Sum.inl (Sum.inl i) : farkasCoord wps)
+              / -(y (Sum.inr ())) else 0)
+              = (if termSat t (farkasPtE wps i) then y (Sum.inl (Sum.inl i) : farkasCoord wps)
+                else 0) / -(y (Sum.inr ())) := by
           intro i
           cases hb : termSat t (farkasPtE wps i) <;> simp [hb]
-        have hsplit2 : (if termSat t p then y (Sum.inl (Sum.inr ()) / -(y (Sum.inr ()))
-              ) else 0)
-            = (if termSat t p then y (Sum.inl (Sum.inr ())) else 0) / -(y (Sum.inr ())) := by
+        have hsplit2 : (if termSat t p then y (Sum.inl (Sum.inr ()) : farkasCoord wps)
+              / -(y (Sum.inr ())) else 0)
+            = (if termSat t p then y (Sum.inl (Sum.inr ()) : farkasCoord wps) else 0)
+              / -(y (Sum.inr ())) := by
           cases hb : termSat t p <;> simp [hb]
-        have hsingle : loadQ t [(p, y (Sum.inl (Sum.inr ()) / -(y (Sum.inr ()))))]
-            = (if termSat t p then y (Sum.inl (Sum.inr ()) / -(y (Sum.inr ())) ) else 0) := by
+        have hsingle : loadQ t [(p, y (Sum.inl (Sum.inr ()) : farkasCoord wps)
+              / -(y (Sum.inr ())))]
+            = (if termSat t p then y (Sum.inl (Sum.inr ()) : farkasCoord wps)
+              / -(y (Sum.inr ())) else 0) := by
           rw [loadQ_single]
-          simp
         rw [loadQ_append, loadQ_finRange t wps.length (farkasPtE wps)
-          (fun i => y (Sum.inl (Sum.inl i)) / -(y (Sum.inr ()))), hsingle,
+          (fun i => y (Sum.inl (Sum.inl i) : farkasCoord wps) / -(y (Sum.inr ()))), hsingle,
           Finset.sum_congr rfl (fun x _ => hsplit x), hsplit2]
         have hLy := hcondOfT t ht
         have hcap : (cap : ℚ) * -(y (Sum.inr ()))
@@ -922,17 +926,22 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
         field_simp
         linarith
       have hmass : dualMassQ ((List.finRange wps.length).map
-            (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i)) / -(y (Sum.inr ()))))
-            ++ [(p, y (Sum.inl (Sum.inr ()) / -(y (Sum.inr ()))))])
-          = ((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i))) / -(y (Sum.inr ()))
-            + y (Sum.inl (Sum.inr ()) / -(y (Sum.inr ())))) := by
+            (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i) : farkasCoord wps)
+              / -(y (Sum.inr ()))))
+            ++ [(p, y (Sum.inl (Sum.inr ()) : farkasCoord wps) / -(y (Sum.inr ())))])
+          = ((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i) : farkasCoord wps))
+              / -(y (Sum.inr ()))
+            + y (Sum.inl (Sum.inr ()) : farkasCoord wps) / -(y (Sum.inr ()))) := by
         rw [dualMassQ_append, dualMassQ_finRange]
-        have hsingle2 : dualMassQ [(p, y (Sum.inl (Sum.inr ()) / -(y (Sum.inr ()))))]
-            = y (Sum.inl (Sum.inr ()) / -(y (Sum.inr ()))) := rfl
+        have hsingle2 : dualMassQ [(p, y (Sum.inl (Sum.inr ()) : farkasCoord wps)
+              / -(y (Sum.inr ())))]
+            = y (Sum.inl (Sum.inr ()) : farkasCoord wps) / -(y (Sum.inr ())) := rfl
         rw [hsingle2]
-      have hcomb : (∑ i : Fin wps.length, y (Sum.inl (Sum.inl i))) / -(y (Sum.inr ()))
-          + y (Sum.inl (Sum.inr ()) / -(y (Sum.inr ())))
-        = (((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i))) + y (Sum.inl (Sum.r ()))))
+      have hcomb : (∑ i : Fin wps.length, y (Sum.inl (Sum.inl i) : farkasCoord wps))
+            / -(y (Sum.inr ()))
+          + y (Sum.inl (Sum.inr ()) : farkasCoord wps) / -(y (Sum.inr ()))
+        = (((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i) : farkasCoord wps)))
+            + y (Sum.inl (Sum.inr ()) : farkasCoord wps))
           / -(y (Sum.inr ())) := by
         field_simp
       have hbeat := hno _ hsupL hfeasL
@@ -968,10 +977,9 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
                 (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i) : farkasCoord wps))))
               ++ [(p, y (Sum.inl (Sum.inr ())))]) ≤ (cap : ℚ) := by
         intro t ht
-        have hsingle : loadQ t [(p, y (Sum.inl (Sum.inr ())))]
+        have hsingle : loadQ t [(p, y (Sum.inl (Sum.inr ()) : farkasCoord wps))]
             = (if termSat t p then y (Sum.inl (Sum.inr ()) : farkasCoord wps) else 0) := by
           rw [loadQ_single]
-          simp
         rw [loadQ_append, loadQ_append, loadQ_map_cast,
           loadQ_finRange t wps.length (farkasPtE wps)
             (fun i => y (Sum.inl (Sum.inl i) : farkasCoord wps)), hsingle]
