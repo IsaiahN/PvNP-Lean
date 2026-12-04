@@ -20347,3 +20347,31 @@ assembly's gate) + Block5z - two lean lanes; the slot held
 (Docs-7 gated on the complete wave: Block5z + Block5q
 pending; the assembly gated on Block5q).
 - No P vs NP claim. Circle unchanged.
+
+RUN 562 - THE SELF-AUDIT PROTOCOL RUN (the eight checks): (1)
+THE LANDING CHECK: Block5aa banked (run 561); no new landings.
+(2) THE BUNDLED-QUESTIONS SCAN: clean. (3) THE WATSON TRIGGER:
+not triggered. (4) THE FRESHNESS SELF-CHECK: 2 runs stale -
+within the threshold. (5) THE PARALLEL-SLOT CHECK: the board =
+Block5q + Block5z - two lean lanes; no spawn (Docs-7 gated on
+the complete wave; the assembly gated on Block5q; the frontier
+per the standing rule). (6) ***THE TIME AUDIT: THE FINDING -
+ONE LEAN PROCESS AT 46 GB WORKING SET, 45+ MINUTES*** - the
+third ballooning of this artifact class (19.6 -> 23.4 -> 46
+GB; two opencode crashes already killed it twice); THE ORDER
+SENT to the Block5q session: kill the runaway full-file
+compile, SWITCH DEFINITIVELY to per-section (or per-window)
+compile probes, fix per section, assemble + the full compile
+ONCE at the end, NO single compile exceeding ~8 GB; if a
+single window's data is too heavy to elaborate, report it
+honestly - the schema form's scope can be re-negotiated (fewer
+windows banked now, the rest named) rather than grinding a 46
+GB elaboration. (7) THE HICCUPS ASSESSMENT: the compile-budget
+pattern - DIAGNOSED WITH THE TETHER: the third recurrence of
+the same artifact class means the PER-SECTION instruction was
+insufficient as advice; the fix class: the HARD CEILING as an
+order (not advice) + the honest scope-renegotiation path
+banked as the alternative to grinding. (8) THE LONG-HORIZON
+CHECK: no unsplit grinds. Block5z's file still growing (31 KB
+at 07:29 - the session healthy, emitting).
+- No P vs NP claim. Circle unchanged.
