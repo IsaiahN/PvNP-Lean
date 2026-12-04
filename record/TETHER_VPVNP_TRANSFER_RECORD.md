@@ -17418,3 +17418,30 @@ a's honest boundary). THE PARALLEL LEDGER: K7 (the Farkas lemma) +
 Block5j + PROBE + the sweep (2 workers, all patches live) - FOUR
 tracks; LPQ-NV + S3D3-PRICING landed.
 - No P vs NP claim. Circle unchanged.
+
+RUN 487 - THE TIME AUDIT EXECUTED (the user's rule: anything taking
+long doesn't have to, unless brute-forcing) + THE HEARTBEAT
+REFRESHED: (1) THE AUDIT'S FINDINGS: the sweep's rungs were the
+slow item - THE GREEDY-FIRST PATCH IS THE FIX (the projected pace:
+~15-40 min/rung; ~100-150 steps/rung at ~5-15s/step when the
+greedy succeeds); THE RESIDUAL SLOW CASE: the gap-case steps where
+the MILP certifies no-cover - THE NEXT FIX QUEUED IF THE
+CAUSE-LOGGER SHOWS SLOW GAP-CASE VOLUME: the FEASIBILITY-variant
+MILP (the objective dropped: find any x with the covering
+constraints + sum <= s - no optimality proof; the myopia-case
+steps instant, the true-infeasibility steps keep their proof
+cost); PROBE'S 43H BASELINE RUN WAS THE TAKING-LONG-THAT-DOESN'T-
+HAVE-TO CASE - KILLED (the datum banked: the MILP dominance +
+the ~43h projection; the core freed to the sweep's third worker).
+THE LEAN SESSIONS: ~30-60 min wall each - fine. NOTHING ELSE SLOW.
+(2) THE EXECUTION: PROBE killed; the sweep relaunched at 3 WORKERS
+(the 8th launch, all five patches live: the gc patch, the
+visibility lines, the greedy-first, the cause-logger, the import
+fix). (3) THE HEARTBEAT REFRESHED:
+aut_23ebe30d1001xEES7ZlzS579Qz (20-min, next fire 20:09) carries
+the time audit + the current lanes (K7 the Farkas lemma; LPQ-NV's
+verdict check; B5J landed -> Q1b spawns; S3D3-PRICING landed ->
+S3-D3's first Lean session spawns; the sweep's rows' three
+sub-questions). ALL FIVE predecessors deleted - ONE live
+heartbeat, fully current.
+- No P vs NP claim. Circle unchanged.

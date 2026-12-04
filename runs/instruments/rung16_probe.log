@@ -41,3 +41,13 @@ PROBE s=24 n=16: one rung end-to-end, per-step instrumentation; DIAGNOSTIC ONLY 
 [step 0035] A=35 (ON 8, OFF 27) | step 108.6s [adm 1.5 build 2.9 LP 0.2 MILP 103.4 errs 0.01] | nu*=8.0 cover=8 errs=15035 | t+4321.9s
 [step 0036] A=36 (ON 8, OFF 28) | step 106.3s [adm 1.6 build 3.0 LP 0.2 MILP 100.8 errs 0.00] | nu*=8.0 cover=8 errs=15027 | t+4428.2s
 [step 0037] A=37 (ON 8, OFF 29) | step 95.0s [adm 1.5 build 2.8 LP 0.2 MILP 89.9 errs 0.00] | nu*=8.0 cover=8 errs=14995 | t+4523.2s
+[step 0038] A=38 (ON 8, OFF 30) | step 108.6s [adm 1.5 build 2.8 LP 0.2 MILP 103.5 errs 0.00] | nu*=8.0 cover=8 errs=14987 | t+4631.9s
+[step 0039] A=39 (ON 8, OFF 31) | step 92.4s [adm 1.6 build 3.0 LP 0.2 MILP 87.0 errs 0.00] | nu*=8.0 cover=8 errs=14983 | t+4724.3s
+[profile @ step 40] elapsed 4724.3s | avg 118.1s/step | last-10 111.2s/step | projected total (steps x avg) ~4724s+ | phase totals admissible_mask=41.8s incidence_build=120.0s lp_solve=9.1s cover_milp=4519.8s predict_errs=0.2s | RSS 2028 MB, peak 2895 MB
+[step 0040] A=40 (ON 8, OFF 32) | step 75.9s [adm 1.7 build 3.1 LP 0.2 MILP 70.2 errs 0.00] | nu*=8.0 cover=8 errs=14815 | t+4800.2s
+[step 0041] A=41 (ON 8, OFF 33) | step 76.3s [adm 1.6 build 2.7 LP 0.2 MILP 71.2 errs 0.00] | nu*=8.0 cover=8 errs=14783 | t+4876.5s
+[step 0042] A=42 (ON 8, OFF 34) | step 78.5s [adm 1.8 build 3.0 LP 0.2 MILP 72.9 errs 0.00] | nu*=8.0 cover=8 errs=14787 | t+4954.9s
+[step 0043] A=43 (ON 9, OFF 34) | step 114.0s [adm 2.0 build 4.0 LP 0.4 MILP 106.8 errs 0.01] | nu*=9.0 cover=9 errs=19205 | t+5068.9s
+[step 0044] A=44 (ON 9, OFF 35) | step 118.3s [adm 2.0 build 3.5 LP 0.2 MILP 111.8 errs 0.00] | nu*=9.0 cover=9 errs=15109 | t+5187.2s
+[step 0045] A=45 (ON 9, OFF 36) | step 114.9s [adm 2.1 build 3.5 LP 0.2 MILP 108.4 errs 0.00] | nu*=9.0 cover=9 errs=16931 | t+5302.1s
+[step 0046] A=46 (ON 9, OFF 37) | step 123.4s [adm 2.4 build 4.1 LP 0.2 MILP 115.8 errs 0.00] | nu*=9.0 cover=9 errs=14883 | t+5425.5s
