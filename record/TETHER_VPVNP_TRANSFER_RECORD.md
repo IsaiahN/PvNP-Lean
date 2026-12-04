@@ -18625,3 +18625,55 @@ SelDag discharge's decomposition DONE (Pieces A/B landed; Piece C
 in flight - the horizon resolved). THE BOARD: K7 + Block5q +
 Block5u (PIECE C) + the sweep - FOUR tracks + the landed pieces.
 - No P vs NP claim. Circle unchanged.
+
+RUN 518 - PIECE C LANDED (verified by the MAIN: Block5u.lean exit 0,
+zero sorries/warnings, nothing existing touched) - THE SELDAG
+DISCHARGE'S COMPLETION AT THE SAMPLED WINDOWS. WHAT CLOSED: (1)
+THE ONE-CLAUSE OBLIGATION (SelDagOne - the breakdown's F3 finding
+formalized): every cert-correct (s+1)-gate DAG circuit errs at the
+entering point; the load-2 clause NOT part of it; supporting bank:
+selDagObl_unpack (SelDagObl = the repaired-pair misclassification
+clause AND the load-2 clause) + selDagObl_load2_free (Piece B's
+selDagObl_load2_of_CertInvDag) + the load legs (selDagOne_of_
+selDagObl/selDagOne_of_misclassDag - the free load 2 hands the
+cut, the forward covers promote the cert-correct circuit to a
+repaired (F)-pair, load 1 errs p); (2) THE STEP AT THE ONE CLAUSE:
+certInvDag_extend_one - the F3 finding formalized: THE ONE CLAUSE
+ALONE (plus freshness and length, DERIVED never assumed) closes
+CertInvDag s w n cert -> CertInvDag (s+1) w n (cert ++ [p]) - no
+cut, no repaired pair, no support/width side condition consumed;
++ trackInvDag_step_window (the selection-rule form, packaged in
+TrackInvDag's exists-form); (3) THE HEADLINE REDUCTION
+selDag_reduces_to_one_clause: at the invariant certs, SelDagObl
+and SelDagOne have the SAME STEP-SUPPLY uniformly in the entering
+point - BOTH BICONDITIONAL DIRECTIONS CLOSED; (4) THE WINDOW-WISE
+DISCHARGE (consuming Piece A): the emitted windows banked at the
+schema form with literals verbatim and freshness/length
+kernel-checked: (6,2) at 110000, (6,3) at 110000, (8,3) at
+10101001 (err-frac 1.000, dodge 0 at both readings), (8,2) at
+10101001 riding the FULL reading, and the packaged conjunction
+trackInvDag_windows_discharge; (5) THE S=1 WALL'S CLASS-DEPENDENCE:
+trackInvDag_window_8_1_w1 + the exclusive-p variant +
+trackInvDag_two_w1: THE TRACK'S OWN W=1 CLASS at the A5 window
+RE-OPENS the rung-1 step - brute-force exact, err-frac 1.000,
+dodge 0 at 10100000, at BOTH cert readings, at s=1,2,3 - with the
+provenance pins. THE HONEST SCOPE: the step-supply iff, NOT the
+pointwise obligation iff (the pointwise converse over ALL
+DefPairFDagRep pairs not banked - those pairs are strictly
+stronger instances and the step never consumes them - the gap
+named in the ledger, never glossed); (8,2)'s primary class closes
+VACUOUSLY not by supply (the pair-class cell EMPTY - banked
+vacuous under F-A3; the window hypothesis carries the FULL
+reading's datum N=60); the s=1 wall at the census w<=2 class
+NAMED not proven in Lean (the instrument's NOT-SUPPLIED verdict,
+banked as the honest wall; the w=1 side is what the track
+consumes). THE REMAINING FILLS: the lift from the enumerated
+census class to Lean's forall-over-all-Ac0Dag (F1's function
+identity - 0 empirical mismatches - the schema form's standing);
+the s=1 wall's not-form at the w=2 class stays instrument-side;
+SelDag's full forall-discharge beyond the sampled windows remains
+the breakdown's open piece. THE SELDAG DISCHARGE'S STATUS:
+DISCHARGED AT THE SAMPLED WINDOWS (the schema form). THE LANES:
+K7 + Block5q + the sweep - THREE tracks + the landed pieces; PIECE
+C = the SelDag discharge's completion.
+- No P vs NP claim. Circle unchanged.
