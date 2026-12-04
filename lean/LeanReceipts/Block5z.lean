@@ -161,6 +161,9 @@ def offFire (offl : List (List Bool)) (u : List Lit) : Bool :=
 def spreadPred (ons offl : List (List Bool)) (u : List Lit) : Bool :=
   !(onSpreadFire ons u) || offFire offl u
 
+theorem bool_ne_true {x : Bool} (h : ¬(x = true)) : x = false := by
+  cases x <;> simp_all
+
 theorem offFire_mem {offl : List (List Bool)} {u : List Lit}
     (h : offFire offl u = true) : ∃ o ∈ offl, termSat u o = true :=
   List.any_eq_true.mp h
@@ -316,7 +319,7 @@ theorem filter_le_len (l : List (List Bool)) (p q : List Bool → Bool)
     cases hp : p a
     · rw [List.filter_cons_of_neg (by simp [hp])]
       cases hq : q a
-      · rw [List.filter_cons_of_neg hq]
+      · rw [List.filter_cons_of_neg (by simp [hq])]
         exact ih
       · rw [List.filter_cons_of_pos hq, List.length_cons]
         have hle := ih
@@ -324,8 +327,6 @@ theorem filter_le_len (l : List (List Bool)) (p q : List Bool → Bool)
         omega
     · have hq' : q a = true := h a hp
       rw [List.filter_cons_of_pos hp, List.filter_cons_of_pos hq', List.length_cons]
-      have hle := ih
-      simp only [List.length_cons] at hle
       omega
 
 /-- THE COUNTING PIGEONHOLE (the resistance carrier's arithmetic): terms
@@ -342,12 +343,12 @@ theorem pigeon_count (ons : List (List Bool)) :
     cases ons with
     | nil => simp
     | cons b bs =>
-      have hh := h2 b (List.mem_cons_self b bs)
+      have hh := h2 b (by simp)
       simp at hh
   | cons t ts ih =>
     intro h1 h2
     have hP1 : (ons.filter (fun a => termSat t a)).length ≤ 1 :=
-      h1 t (List.mem_cons_self t ts)
+      h1 t (by simp)
     have hsplit := filter_split_length ons t
     have h1' : ∀ u ∈ ts,
         ((ons.filter (fun a => !(termSat t a))).filter (fun a => termSat u a)).length ≤ 1 :=
@@ -397,7 +398,7 @@ theorem resistsFullwidth_of_onSpread {cert : List (List Bool)}
     intro t ht a ha hlab
     have hv : dnfVal terms a = false := by rw [hcorr a ha, hlab]
     have hany : terms.any (fun x => termSat x a) = false := hv
-    exact List.any_eq_false.mp hany t ht
+    exact bool_ne_true (List.any_eq_false.mp hany t ht)
   have h1 : ∀ t ∈ terms, (ons.filter (fun a => termSat t a)).length ≤ 1 := by
     intro t ht
     by_contra h2len
@@ -437,8 +438,8 @@ theorem misclassAtPD_of_key {cert : List (List Bool)} {s n : Nat}
   rw [hoffp] at hcon
   rw [B5C.dnfVal_cons, Bool.or_eq_false_iff] at hcon
   obtain ⟨htp, hrp⟩ := hcon
-  have hrestp : ∀ r ∈ rest, termSat r p = false :=
-    List.any_eq_false.mp (show rest.any (fun x => termSat x p) = false from hrp)
+  have hrestp : ∀ r ∈ rest, termSat r p = false := fun r hr =>
+    bool_ne_true (List.any_eq_false.mp (show rest.any (fun x => termSat x p) = false from hrp) r hr)
   have hsil : ∀ u ∈ (t :: rest), ∀ a ∈ cert, satOfBits a = false → termSat u a = false :=
     by
     intro u hu a ha hlab

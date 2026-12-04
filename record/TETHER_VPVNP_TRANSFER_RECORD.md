@@ -20269,3 +20269,29 @@ Block5z + Block5aa - three lean lanes; the Docs slot held
 (Docs-7 gated on the next wave's landings; the assembly gates
 on Block5q).
 - No P vs NP claim. Circle unchanged.
+
+RUN 560 - THE SELF-AUDIT PROTOCOL RUN (the eight checks) + THE
+HEARTBEAT REFRESHED (the freshness self-check fired: 6 runs
+stale + the substantial state changes). (1) THE LANDING CHECK:
+Docs-6 banked (run 559); no new landings since. (2) THE
+BUNDLED-QUESTIONS SCAN: clean. (3) THE WATSON TRIGGER: not
+triggered. (4) THE FRESHNESS SELF-CHECK FIRED -> THE HEARTBEAT
+REFRESHED: aut_2412d7c98001p5MG32oxN36dHG (20-min, next fire
+07:30) carries the state through run 559: G2 landed + verified
+(the forced-leaf structure theorem; the forall-over-s
+collapse; the scoped forms; the s=1 wall banked); Block5x
+landed + verified (the frontier's pieces 2-4: receipts ->
+theorems; the notref absorption axiom-free; the w=3 collapse
+exhibit); the coupling verdict (a); the NAT-premise binds
+29/29; the reduced pairwise (does NOT gate step 3); Docs-6
+landed (NO WIPE FOUND); the assembly's gate = Block5q's
+landing. (5) THE PARALLEL-SLOT CHECK: the board = Block5q +
+Block5z + Block5aa - three lean lanes; nothing pending to
+spawn (the assembly gates on Block5q; Docs-7 gated on the
+wave). (6) THE TIME AUDIT: one heavy compile at 16.3 GB
+grinding; BOTH in-flight files on disk (Block5z 22 KB, 
+Block5aa 49 KB - the early-write discipline holding across
+the wave); no enumeration-shaped processes. (7) THE HICCUPS
+ASSESSMENT: none new. (8) THE LONG-HORIZON CHECK: no unsplit
+grinds.
+- No P vs NP claim. Circle unchanged.
