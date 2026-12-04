@@ -16796,3 +16796,27 @@ LEDGER: K6 (the LP formalization) + the S3 pricing + the sweep -
 THREE tracks. THE BRIDGE'S MIRROR COMPLETE: the S0/S1/S2 sides all
 carry the invariant-side's step machinery.
 - No P vs NP claim. Circle unchanged.
+
+RUN 466 - TWO MORE PREPS CLAIMED (the sweep's visibility + the S2
+selection attack's data): (1) Subagent PROBE spawned
+(ses_dc198853effesigm7tng6Ka7O1): rung16_probe.py - ONE n=16 rung
+(s=24, the sweep's LAST - not duplicating the children's in-flight
+s=16/17/18) with PER-STEP PROGRESS PRINTS (the step index, the
+A-size, the phase, the per-step wall time - flushed immediately) -
+THE ETA DATUM: which phase dominates (the LP solve / the incidence
+build / the cover MILP), how the step time grows with the A-size,
+the projected total printed every 10 steps; DETACHED (it may take
+hours - the datum is the point); the sweep's 3 children untouched
+(4 logical cores: 3 + the probe = saturated but functional). (2)
+Subagent S2PLACE spawned (ses_dc198853bffeAfhgSB0LieI2a1):
+s2_placement.py - the S2 placement analysis on the banked s2_sweep
+rows (every gate's deepest wire read per cover; the head-locked
+fractions per candidate k; the escape-gate counts; THE SELAC0-
+DISCHARGE DATUM: does any certified head exclude all the
+beyond-tip gates? - feeding the S2 selection attack). THE PARALLEL
+LEDGER: K6 (the LP formalization) + the S3 pricing + PROBE +
+S2PLACE + the sweep - FIVE tracks. THE GATES: the selection attack
+on the sweep's rows (the probe prices the ETA); the n=16 pipeline
+instances on the rows; BR3-d's SelAC0 discharge on S2PLACE's datum;
+S3's rungs on the pricing's landing; step 5 on step 4.
+- No P vs NP claim. Circle unchanged.
