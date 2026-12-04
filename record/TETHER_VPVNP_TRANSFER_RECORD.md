@@ -20624,3 +20624,13 @@ enumeration-shaped processes, the global floor intact. (7) THE
 HICCUPS ASSESSMENT: none new. (8) THE LONG-HORIZON CHECK: no
 unsplit grinds.
 - No P vs NP claim. Circle unchanged.
+
+RUN 574 - THE HEARTBEAT CADENCE CHANGED TO 35 MINUTES (the
+user's direction). THE OLD aut_24181aec6001zgTPDUX97qdGTY
+(20-min) DELETED; THE NEW aut_241a109f8001kYHNWDQm49Rbde
+(35-min, America/Chicago, next fire 09:51) carries the IDENTICAL
+prompt (verified byte-for-byte preserved): the proof-first
+priorities, hy4-flash-free as the model directive, the 16 GB
+compile ceiling + the 12 GB global free-RAM floor, the sweep
+prohibition, and the full tether/WATSON self-audit protocol.
+- No P vs NP claim. Circle unchanged.

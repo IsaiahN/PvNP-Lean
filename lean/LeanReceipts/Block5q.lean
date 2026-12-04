@@ -1685,7 +1685,10 @@ theorem census6_fun_complete (ws : List Nat) (tt : List Bool)
     (idxZip (([], []) : List Nat × List Bool) syntDom6)
     (0, (([], []) : List Nat × List Bool)) census6_complete_true idx
     (by rw [hzlen]; exact hidx)
-  rw [hget] at hm
+  have hidxzip : (idxZip (([], []) : List Nat × List Bool) syntDom6).getD idx (0, (([], []) : List Nat × List Bool)) =
+      (idx, syntDom6.getD idx (([], []) : List Nat × List Bool)) := by
+    simpa [idxZip] using idxFrom_getD (([], []) : List Nat × List Bool) 0 syntDom6 idx hidx
+  rw [hidxzip, hget] at hm
   refine ⟨atG censusClass6 (syntMatch6.getD idx 0),
     getD_mem censusClass6 G0 _ hidxlt, ?_⟩
   intro a ha
@@ -1711,7 +1714,10 @@ theorem census8_fun_complete (ws : List Nat) (tt : List Bool)
     (idxZip (([], []) : List Nat × List Bool) syntDom8)
     (0, (([], []) : List Nat × List Bool)) census8_complete_true idx
     (by rw [hzlen]; exact hidx)
-  rw [hget] at hm
+  have hidxzip : (idxZip (([], []) : List Nat × List Bool) syntDom8).getD idx (0, (([], []) : List Nat × List Bool)) =
+      (idx, syntDom8.getD idx (([], []) : List Nat × List Bool)) := by
+    simpa [idxZip] using idxFrom_getD (([], []) : List Nat × List Bool) 0 syntDom8 idx hidx
+  rw [hidxzip, hget] at hm
   refine ⟨atG censusClass8 (syntMatch8.getD idx 0),
     getD_mem censusClass8 G0 _ hidxlt, ?_⟩
   intro a ha
@@ -1753,6 +1759,10 @@ theorem cert6s2_len : ∀ a ∈ cert6s2, a.length = 6 := by
 
 theorem certLab6_ok : (List.range 5).all (fun k =>
   atB certLab6 k == satOfBits (cert6s2.getD k [])) = true := by decide
+
+/-- The range-5 bridge (the n = 6 label lemmas). -/
+theorem range5_getD (k : Nat) (hk : k < 5) : (List.range 5).getD k 0 = k := by
+  interval_cases k <;> decide
 
 theorem certLab6_at (k : Nat) (hk : k < 5) :
     atB certLab6 k = satOfBits (cert6s2.getD k []) :=
@@ -2082,8 +2092,8 @@ theorem evalRich_padTo (c0 : MidRich) (hc0 : ∀ a, midEvalR c0 a = false)
   show ((gs ++ List.replicate (s - gs.length) c0).any (fun g => midEvalR g a)) = _
   rw [List.any_append, any_replicate_false c0 hc0 (s - gs.length)]
   cases hgs : evalRich (Ac0Rich.mk gs) a
-  · rfl
-  · rfl
+  · simpa [evalRich] using hgs
+  · simpa [evalRich] using hgs
 
 theorem richSize_padTo (c0 : MidRich) (gs : List MidRich) (s : Nat) (hlen : gs.length ≤ s) :
     richSize (Ac0Rich.mk (padTo c0 gs s)) = s := by
