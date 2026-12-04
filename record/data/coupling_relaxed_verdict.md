@@ -117,7 +117,8 @@ machinery:
 - `chargeCertQ_of_lpQOptimal` — the strict-weakening package off
     `lpOpt_extract_chargeCertQ`'s conclusion.
 
-(Compile status: see `coupling_relaxed_verdict.json` `compile_result`.)
+(Compile status: PASS — both declarations kernel-checked, scratch exit 0
+with zero errors/warnings against the rebuilt banked Block2.)
 
 ## 5. What changes in the record's reading
 

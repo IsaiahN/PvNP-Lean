@@ -1639,7 +1639,9 @@ theorem census_class_correct_6 :
     have hs := all_atG (fun g => g.wires.length ≤ 2 && g.wires.all (fun k => k < 6))
       censusClass6 census6_support_true i hi
     rw [hgi] at hs
-    exact bool_and_eq_true.mp hs
+    have hp := bool_and_eq_true.mp hs
+    exact (And.intro (of_decide_eq_true hp.1)
+      (fun i hi => of_decide_eq_true (List.all_eq_true.mp hp.2 i hi)))
   · exact census6_fundist_mem
 
 /-- **census_class_correct (n = 8, PROVEN):** the same packaging at n = 8. -/
@@ -1679,7 +1681,7 @@ theorem census6_fun_complete (ws : List Nat) (tt : List Bool)
       (B5J.inputsList 6).all (fun a =>
         rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass6 (syntMatch6.getD e.1 0)) a))
     (idxZip (([], []) : List Nat × List Bool) syntDom6)
-    (([], []) : List Nat × List Bool) census6_complete_true idx
+    (0, (([], []) : List Nat × List Bool)) census6_complete_true idx
     (by rw [hzlen]; exact hidx)
   rw [hget] at hm
   refine ⟨atG censusClass6 (syntMatch6.getD idx 0),
@@ -1705,7 +1707,7 @@ theorem census8_fun_complete (ws : List Nat) (tt : List Bool)
       (B5J.inputsList 8).all (fun a =>
         rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass8 (syntMatch8.getD e.1 0)) a))
     (idxZip (([], []) : List Nat × List Bool) syntDom8)
-    (([], []) : List Nat × List Bool) census8_complete_true idx
+    (0, (([], []) : List Nat × List Bool)) census8_complete_true idx
     (by rw [hzlen]; exact hidx)
   rw [hget] at hm
   refine ⟨atG censusClass8 (syntMatch8.getD idx 0),
@@ -1753,7 +1755,7 @@ theorem certLab6_ok : (List.range 5).all (fun k =>
 theorem certLab6_at (k : Nat) (hk : k < 5) :
     atB certLab6 k = satOfBits (cert6s2.getD k []) :=
   beq_iff_eq.mp (all_atD (fun k => atB certLab6 k == satOfBits (cert6s2.getD k []))
-    (List.range 5) 0 certLab6_ok k (List.mem_range.mpr hk))
+    (List.range 5) 0 certLab6_ok k hk)
 
 theorem pt6_mem (k : Nat) (hk : k < 5) : cert6s2.getD k [] ∈ cert6s2 :=
   getD_mem cert6s2 [] k hk
@@ -1785,7 +1787,7 @@ theorem certLab6s1_ok : (List.range 3).all (fun k =>
 theorem certLab6s1_at (k : Nat) (hk : k < 3) :
     atB certLab6s1 k = satOfBits (cert6s1.getD k []) :=
   beq_iff_eq.mp (all_atD (fun k => atB certLab6s1 k == satOfBits (cert6s1.getD k []))
-    (List.range 3) 0 certLab6s1_ok k (List.mem_range.mpr hk))
+    (List.range 3) 0 certLab6s1_ok k hk)
 
 theorem pt6s1_mem (k : Nat) (hk : k < 3) : cert6s1.getD k [] ∈ cert6s1 :=
   getD_mem cert6s1 [] k hk
@@ -1856,12 +1858,12 @@ theorem certLab8s3_ok : (List.range 15).all (fun k =>
 theorem certLab8s2_at (k : Nat) (hk : k < 15) :
     atB certLab8s2 k = satOfBits (cert8s2.getD k []) :=
   beq_iff_eq.mp (all_atD (fun k => atB certLab8s2 k == satOfBits (cert8s2.getD k []))
-    (List.range 15) 0 certLab8s2_ok k (List.mem_range.mpr hk))
+    (List.range 15) 0 certLab8s2_ok k hk)
 
 theorem certLab8s3_at (k : Nat) (hk : k < 15) :
     atB certLab8s3 k = satOfBits (cert8s3.getD k []) :=
   beq_iff_eq.mp (all_atD (fun k => atB certLab8s3 k == satOfBits (cert8s3.getD k []))
-    (List.range 15) 0 certLab8s3_ok k (List.mem_range.mpr hk))
+    (List.range 15) 0 certLab8s3_ok k hk)
 
 theorem pt8s2_mem (k : Nat) (hk : k < 15) : cert8s2.getD k [] ∈ cert8s2 :=
   getD_mem cert8s2 [] k hk
@@ -1896,7 +1898,7 @@ theorem certLab8s1_ok : (List.range 3).all (fun k =>
 theorem certLab8s1_at (k : Nat) (hk : k < 3) :
     atB certLab8s1 k = satOfBits (cert8s1.getD k []) :=
   beq_iff_eq.mp (all_atD (fun k => atB certLab8s1 k == satOfBits (cert8s1.getD k []))
-    (List.range 3) 0 certLab8s1_ok k (List.mem_range.mpr hk))
+    (List.range 3) 0 certLab8s1_ok k hk)
 
 theorem pt8s1_mem (k : Nat) (hk : k < 3) : cert8s1.getD k [] ∈ cert8s1 :=
   getD_mem cert8s1 [] k hk
@@ -2052,8 +2054,7 @@ theorem evalRich_restOf6s2 (e : Nat × Nat) (a : List Bool) :
     evalRich (restOf6s2 e) a =
       (midEvalR (atG censusClass6 e.1) a || midEvalR (atG censusClass6 e.2) a) := by
   unfold restOf6s2
-  rw [evalRich_mk]
-  simp
+  simp only [evalRich_mk, List.any_cons, List.any_nil, Bool.or_false]
 
 theorem mem_restClass6s2 {rest : Ac0Rich} (h : rest ∈ restClass6s2) :
     ∃ j, j < restIdx6s2.length ∧ restOf6s2 (atP restIdx6s2 j) = rest := by

@@ -113,10 +113,10 @@ def G3 (w1 w2 w3 : Nat) (h12 : w1 ≠ w2) (h13 : w1 ≠ w3) (h23 : w2 ≠ w3)
   MidRich.mk [w1, w2, w3] [b0, b1, b2, b3, b4, b5, b6, b7] rfl
     (List.nodup_cons.mpr ⟨fun hmem => by
         rcases List.mem_cons.mp hmem with h | h
-        · exact h12 h.symm
+        · exact h12 h
         · rcases List.mem_cons.mp h with h' | h'
-          · exact h13 h'.symm
-          · exact h13 h',
+          · exact h13 h'
+          · exact absurd h' List.not_mem_nil,
       List.nodup_cons.mpr ⟨fun hmem => h23 (List.mem_singleton.mp hmem),
         List.nodup_singleton w3⟩⟩)
 
@@ -132,9 +132,7 @@ theorem getD_map_not : ∀ (l : List Bool) (n : Nat), n < l.length →
     cases n with
     | zero => rfl
     | succ n' =>
-      rw [show (not x :: xs.map not).getD (n' + 1) false
-              = (xs.map not).getD n' false from rfl,
-          show (x :: xs).getD (n' + 1) false = xs.getD n' false from rfl]
+      rw [List.map_cons, List.getD_cons_succ, List.getD_cons_succ]
       refine ih n' ?_
       have hz : n' + 1 < (x :: xs).length := h
       simp [List.length_cons] at hz
@@ -180,18 +178,18 @@ theorem allP_mem {α : Type} {p : α → Bool} :
     ∀ (l : List α) (g : α), l.all p = true → g ∈ l → p g = true := by
   intro l
   induction l with
-  | nil => intro g _ hmem; exact absurd hmem (List.not_mem_nil g)
+  | nil => intro g _ hmem; exact absurd hmem List.not_mem_nil
   | cons x xs ih =>
     intro g h hmem
     rw [List.all_cons] at h
     rcases List.mem_cons.mp hmem with rfl | hmem'
-    · exact h.1
-    · exact ih g h.2 hmem'
+    · exact (Bool.and_eq_true.mp h).1
+    · exact ih g (Bool.and_eq_true.mp h).2 hmem'
 
 /-- The all-check's members-transfer form (the per-leaf datum). -/
 theorem allP_forall {α : Type} {p : α → Bool} {l : List α}
     (h : l.all p = true) : ∀ g ∈ l, p g = true :=
-  allP_mem l g h
+  fun g hg => allP_mem l g h hg
 
 /-- The any-check's witness extraction (own form). -/
 theorem anyP_ex {α : Type} {p : α → Bool} {l : List α} (h : l.any p = true) :
@@ -215,7 +213,8 @@ theorem any_congr_mem {α : Type} (l : List α) (p q : α → Bool)
   | nil => rfl
   | cons x xs ih =>
     rw [List.any_cons, List.any_cons, h x (List.mem_cons_self ..)]
-    exact congrArg (fun b => q x || b) ih
+    exact congrArg (fun b => q x || b)
+      (ih (fun y hy => h y (List.mem_cons_of_mem _ hy)))
 
 /-- The any-congruence across a map (the mapped list's any vs the source
 list's any, pointwise). -/
@@ -228,7 +227,6 @@ theorem any_map_congr {α β : Type} (f : α → β) (l : List α) (p : β → B
     rw [List.map_cons, List.any_cons, List.any_cons,
         h x (List.mem_cons_self ..),
         ih (fun y hy => h y (List.mem_cons_of_mem _ hy))]
-    rfl
 
 /-- The in-range `getD` membership bridge. -/
 theorem getD_mem_of_lt {α : Type} [Inhabited α] (l : List α) (d : α) :

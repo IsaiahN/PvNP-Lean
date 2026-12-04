@@ -19901,3 +19901,52 @@ side to kernel-side). THE BOARD: Block5q + Block5x + G2/
 Block5y + Block5z + the coupling question + Block5aa - SIX
 tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 553 - SUBAGENT THE COUPLING-RELAXED PREMISE QUESTION LANDED
+(verified by the MAIN: ScratchCouplingRelaxed.lean exit 0, zero
+errors/warnings, against Block2 rebuilt from the current K8-era
+source - the two standing sorries 466/1457 untouched, the target
+chain farkas_exact_cover -> lpOpt_extract_chargeCertQ ->
+stall_failure_explained_lp_Q PROVEN; the bank
+coupling_relaxed_verdict.json + the report .md, mirrored both
+roots) - ***VERDICT (A): THE WALL CLOSES.*** (1) THE WALL'S
+BANKED FORM: at (12,10) the exact-cover certificate (Lambda == 1
+on support + {p}) is infeasible at exactly ONE escape point
+p = 101100000100 (both dual variants): the support rows force
+the three pairing-triangle classes to total 3/2 (the 3-cycle on
+the half-weight points) and every tight cube in those classes
+covers p (176/176, 48/48, 48/48), so Lambda(p) is forced to
+3/2 != 1; CRUCIALLY the wall bites only in the EXTRACTION - the
+consumption side (certificate_mass_netQ) already takes the
+p-unit as an INEQUALITY (hpunit: 1 <= Lambda(p)) and the NAT-
+form lpChargeCert was always relaxed at p. (2) THE RELAXED
+FORM: chargeCertQ := members nonneg/admissible/tight-where-
+positive AND Lambda == 1 EXACTLY ON THE SUPPORT AND 1 <=
+Lambda(p) (the p-unit as a cover, not an equality); the mass
+identity deliberately not a hypothesis (derivable by the
+interchange, banked-satisfied everywhere anyway). (3) THE
+VERDICT: THE RELAXED HYPOTHESIS HOLDS AT THE FAILING INSTANCE -
+the banked support-side certificate (12 tight classes, cap*Sum
+lambda = 21 = M) OVER-SATISFIES the p-unit there (Lambda(p) =
+3/2 >= 1); THE COUPLING THAT BROKE THE EXACT FORM IS EXACTLY
+THE OVER-SATISFACTION THE INEQUALITY FORM ABSORBS; per-point:
+38/38 at (12,10) (vs 37/38 exact), all at (10,12), controls
+trivial - one p-independent certificate family. (4) THE
+KERNEL-CHECKED PIECES: stall_failure_explained_chargeCertQ
+(chargeCertQ + hcap ⟹ stallCond - the body of
+stall_failure_explained_lp_Q with the Farkas extraction
+replaced by the hypothesis, feeding certificate_mass_netQ
+verbatim) + chargeCertQ_of_lpQOptimal (the strict-weakening
+package: lpQOptimal ⟹ exists chargeCertQ; the converse FAILS
+at the failing p). (5) THE RECORD'S READING UPGRADED: the
+closed-but-vacuous-through-one-point boundary -> under the
+relaxed premise the boundary point is NON-VACUOUS: the signed-
+Q LP-optimality premise FAILS at the failing p while the
+demote/promote stall-condition HOLDS there; the coexistence at
+p certified consistent (the Q-falsifier is not a demote/promote
+witness, on pain of kernel contradiction). THE UNBUNDLE'S ONE
+FAILING P: RESOLVED-SHAPED (the wall closes under the relaxed
+premise; the exact form's boundary honestly named). THE FREED
+SLOT -> THE REDUCED N16-PAIRWISE SPAWNED (the A-set-level
+form, analysis only, no cover terms needed, no enumeration).
+- No P vs NP claim. Circle unchanged.

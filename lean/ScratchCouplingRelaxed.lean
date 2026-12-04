@@ -75,4 +75,5 @@ theorem chargeCertQ_of_lpQOptimal (off : List (List Bool))
     ∃ lamQ : List (List Lit × ℚ), chargeCertQ off wps cap p lamQ := by
   obtain ⟨lamQ, hsup, hlam, _⟩ :=
     lpOpt_extract_chargeCertQ off wps cap p hcap hfeas hno
-  refine ⟨lamQ, hsup, fun x hx => hlam x.1 (Or.inr ?_), hlam p (Or.inl rfl)�
+  refine ⟨lamQ, hsup, fun x hx => hlam x.1 (Or.inr ?_), le_of_eq (hlam p (Or.inl rfl)).symm⟩
+  exact List.mem_map_of_mem (f := Prod.fst) hx

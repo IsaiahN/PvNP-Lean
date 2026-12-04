@@ -436,3 +436,459 @@ theorem support_free_OrFnDatum_fails_6_2_structured : ¬ OrFnDatum 2 cert6 p6 :=
   intro h
   exact absurd dodgerPair6_at_p6
     (h [dodgerHead6, dodgerTail6] (by decide) dodgerPair6_cert_correct)
+
+/-! ### 6. THE WINDOW LITERALS + THE SATISFIABILITY AT THE EMITTED WINDOWS
+
+The pin's per-window supplied sets banked AS LITERALS (kernel-checked data:
+(6,2) 8 pts at 110***; (8,2) FULL 73 pts; (8,3) 73 pts; the A5 w=1 87 pts at
+every rung), the patIdx bookkeeping the row-check's case analysis rides, and
+THE SCOPED CLAUSE'S SATISFIABILITY PROVEN IN LEAN: at (6,2) and at the A5
+w=1 windows the ENTIRE banked supplied set rides FORCED — one (cert, w, a,
+p) check per point, and the datum holds at EVERY rung s. -/
+
+/-- The (n=6, s=1) census window's entering certificate: A6's first three
+points (010000, 000000, 100000) — the ledger's cert = A[:-1] at rung 1. -/
+def cert6s1y : List (List Bool) :=
+  [[false, true, false, false, false, false],
+   [false, false, false, false, false, false],
+   [true, false, false, false, false, false]]
+
+/-- The (6,1) window's entering point: 101000 — it ENTERS at rung 2, so at
+rung 1 it is NOT an OFF constraint (the ledger's resolution note); the
+(6,2) cert's second OFF point, reused here as the rung-1 entering point. -/
+def p6s1y : List Bool := [true, false, true, false, false, false]
+
+/-- The (6,2) row-check's ON witness: 100000 (the cert's third point). -/
+def a6 : List Bool := [true, false, false, false, false, false]
+
+/-- The A5 window's ON witness: 10000000 (the cert's third point). -/
+def a8 : List Bool := [true, false, false, false, false, false, false, false]
+
+/-- The all-zeros 6-point (the OFF anchor of every 6-window). -/
+def zeros6 : List Bool := [false, false, false, false, false, false]
+
+/-- The all-zeros 8-point (the OFF anchor of every 8-window). -/
+def zeros8 : List Bool :=
+  [false, false, false, false, false, false, false, false]
+
+theorem zeros6_mem_cert6 : zeros6 ∈ cert6 := by decide
+theorem zeros6_off : satOfBits zeros6 = false := by decide
+theorem pt101_6_mem_cert6 : p6s1y ∈ cert6 := by decide
+theorem pt101_6_off : satOfBits p6s1y = false := by decide
+theorem zeros8_mem_a5Prefix : zeros8 ∈ a5Prefix := by decide
+theorem zeros8_off : satOfBits zeros8 = false := by decide
+theorem a6_mem : a6 ∈ cert6 := by decide
+theorem a6_on : satOfBits a6 = true := by decide
+theorem a8_mem : a8 ∈ a5Prefix := by decide
+theorem a8_on : satOfBits a8 = true := by decide
+theorem p6_off : satOfBits p6 = false := by decide
+theorem pA5_off : satOfBits pA5 = false := by decide
+theorem p6_len6 : p6.length = 6 := by decide
+theorem p6_bit0 : p6.getD 0 false = true := by decide
+theorem p6_bit2 : p6.getD 2 false = false := by decide
+theorem pA5_len8 : pA5.length = 8 := by decide
+theorem pA5_bit0 : pA5.getD 0 false = true := by decide
+
+/-- **THE PIN'S BANKED SUPPLIED SET, window (6,2)**: 8 points at 110***
+(the ledger's banked_supplied, verbatim). -/
+def supplied_6_2 : List (List Bool) :=
+  [[true, true, false, false, false, false],
+   [true, true, false, false, false, true],
+   [true, true, false, false, true, false],
+   [true, true, false, false, true, true],
+   [true, true, false, true, false, false],
+   [true, true, false, true, false, true],
+   [true, true, false, true, true, false],
+   [true, true, false, true, true, true]]
+
+/-- **THE PIN'S BANKED SUPPLIED SET, window (8,2) FULL reading**: 73 points
+(the ledger's banked_supplied, verbatim; the (8,2)-SINGLE pair-class cell is
+VACUOUS under the banked F-A3 rule — never a datum — and is NOT banked as a
+set here). -/
+def supplied_8_2_full : List (List Bool) :=
+  [[true, false, true, false, true, false, false, true],
+   [true, false, true, false, true, false, true, false],
+   [true, false, true, false, true, false, true, true],
+   [true, false, true, false, true, true, false, false],
+   [true, false, true, false, true, true, false, true],
+   [true, false, true, false, true, true, true, false],
+   [true, false, true, false, true, true, true, true],
+   [true, false, true, true, false, true, false, false],
+   [true, false, true, true, false, true, false, true],
+   [true, false, true, true, false, true, true, false],
+   [true, false, true, true, false, true, true, true],
+   [true, false, true, true, true, false, false, false],
+   [true, false, true, true, true, false, false, true],
+   [true, false, true, true, true, false, true, false],
+   [true, false, true, true, true, false, true, true],
+   [true, false, true, true, true, true, false, false],
+   [true, false, true, true, true, true, false, true],
+   [true, false, true, true, true, true, true, false],
+   [true, false, true, true, true, true, true, true],
+   [true, true, false, false, false, false, false, false],
+   [true, true, false, false, false, false, false, true],
+   [true, true, false, false, false, false, true, false],
+   [true, true, false, false, false, false, true, true],
+   [true, true, false, false, false, true, false, false],
+   [true, true, false, false, false, true, false, true],
+   [true, true, false, false, false, true, true, false],
+   [true, true, false, false, false, true, true, true],
+   [true, true, false, false, true, false, false, false],
+   [true, true, false, false, true, false, false, true],
+   [true, true, false, false, true, false, true, false],
+   [true, true, false, false, true, false, true, true],
+   [true, true, false, false, true, true, false, false],
+   [true, true, false, false, true, true, false, true],
+   [true, true, false, false, true, true, true, false],
+   [true, true, false, false, true, true, true, true],
+   [true, true, false, true, false, false, false, false],
+   [true, true, false, true, false, false, false, true],
+   [true, true, false, true, false, false, true, false],
+   [true, true, false, true, false, false, true, true],
+   [true, true, false, true, false, true, false, false],
+   [true, true, false, true, false, true, false, true],
+   [true, true, false, true, false, true, true, false],
+   [true, true, false, true, false, true, true, true],
+   [true, true, false, true, true, false, false, false],
+   [true, true, false, true, true, false, false, true],
+   [true, true, false, true, true, false, true, false],
+   [true, true, false, true, true, false, true, true],
+   [true, true, false, true, true, true, false, false],
+   [true, true, false, true, true, true, false, true],
+   [true, true, false, true, true, true, true, false],
+   [true, true, false, true, true, true, true, true],
+   [true, true, true, false, false, true, false, false],
+   [true, true, true, false, false, true, false, true],
+   [true, true, true, false, false, true, true, false],
+   [true, true, true, false, false, true, true, true],
+   [true, true, true, false, true, false, false, true],
+   [true, true, true, false, true, false, true, false],
+   [true, true, true, false, true, false, true, true],
+   [true, true, true, false, true, true, false, true],
+   [true, true, true, false, true, true, true, false],
+   [true, true, true, false, true, true, true, true],
+   [true, true, true, true, false, true, false, false],
+   [true, true, true, true, false, true, false, true],
+   [true, true, true, true, false, true, true, false],
+   [true, true, true, true, false, true, true, true],
+   [true, true, true, true, true, false, false, false],
+   [true, true, true, true, true, false, false, true],
+   [true, true, true, true, true, false, true, false],
+   [true, true, true, true, true, false, true, true],
+   [true, true, true, true, true, true, false, false],
+   [true, true, true, true, true, true, false, true],
+   [true, true, true, true, true, true, true, false],
+   [true, true, true, true, true, true, true, true]]
+
+/-- **THE PIN'S BANKED SUPPLIED SET, window (8,3)**: 73 points (the
+ledger's banked_supplied, verbatim). -/
+def supplied_8_3 : List (List Bool) :=
+  [[true, false, true, false, true, false, false, true],
+   [true, false, true, false, true, false, true, false],
+   [true, false, true, false, true, false, true, true],
+   [true, false, true, false, true, true, false, false],
+   [true, false, true, false, true, true, false, true],
+   [true, false, true, false, true, true, true, false],
+   [true, false, true, false, true, true, true, true],
+   [true, false, true, true, false, true, false, false],
+   [true, false, true, true, false, true, false, true],
+   [true, false, true, true, false, true, true, false],
+   [true, false, true, true, false, true, true, true],
+   [true, false, true, true, true, false, false, false],
+   [true, false, true, true, true, false, false, true],
+   [true, false, true, true, true, false, true, false],
+   [true, false, true, true, true, false, true, true],
+   [true, false, true, true, true, true, false, false],
+   [true, false, true, true, true, true, false, true],
+   [true, false, true, true, true, true, true, false],
+   [true, false, true, true, true, true, true, true],
+   [true, true, false, false, false, false, false, false],
+   [true, true, false, false, false, false, false, true],
+   [true, true, false, false, false, false, true, false],
+   [true, true, false, false, false, false, true, true],
+   [true, true, false, false, false, true, false, false],
+   [true, true, false, false, false, true, false, true],
+   [true, true, false, false, false, true, true, false],
+   [true, true, false, false, false, true, true, true],
+   [true, true, false, false, true, false, false, false],
+   [true, true, false, false, true, false, false, true],
+   [true, true, false, false, true, false, true, false],
+   [true, true, false, false, true, false, true, true],
+   [true, true, false, false, true, true, false, false],
+   [true, true, false, false, true, true, false, true],
+   [true, true, false, false, true, true, true, false],
+   [true, true, false, false, true, true, true, true],
+   [true, true, false, true, false, false, false, false],
+   [true, true, false, true, false, false, false, true],
+   [true, true, false, true, false, false, true, false],
+   [true, true, false, true, false, false, true, true],
+   [true, true, false, true, false, true, false, false],
+   [true, true, false, true, false, true, false, true],
+   [true, true, false, true, false, true, true, false],
+   [true, true, false, true, false, true, true, true],
+   [true, true, false, true, true, false, false, false],
+   [true, true, false, true, true, false, false, true],
+   [true, true, false, true, true, false, true, false],
+   [true, true, false, true, true, false, true, true],
+   [true, true, false, true, true, true, false, false],
+   [true, true, false, true, true, true, false, true],
+   [true, true, false, true, true, true, true, false],
+   [true, true, false, true, true, true, true, true],
+   [true, true, true, false, false, true, false, false],
+   [true, true, true, false, false, true, false, true],
+   [true, true, true, false, false, true, true, false],
+   [true, true, true, false, false, true, true, true],
+   [true, true, true, false, true, false, false, true],
+   [true, true, true, false, true, false, true, false],
+   [true, true, true, false, true, false, true, true],
+   [true, true, true, false, true, true, false, true],
+   [true, true, true, false, true, true, true, false],
+   [true, true, true, false, true, true, true, true],
+   [true, true, true, true, false, true, false, false],
+   [true, true, true, true, false, true, false, true],
+   [true, true, true, true, false, true, true, false],
+   [true, true, true, true, false, true, true, true],
+   [true, true, true, true, true, false, false, false],
+   [true, true, true, true, true, false, false, true],
+   [true, true, true, true, true, false, true, false],
+   [true, true, true, true, true, false, true, true],
+   [true, true, true, true, true, true, false, false],
+   [true, true, true, true, true, true, false, true],
+   [true, true, true, true, true, true, true, false],
+   [true, true, true, true, true, true, true, true]]
+
+/-- **THE PIN'S BANKED SUPPLIED SET, the A5 w=1 windows (at EVERY rung
+s1/s2/s3, both cert readings)**: 87 points (the ledger's banked_supplied,
+verbatim). -/
+def supplied_a5_w1 : List (List Bool) :=
+  [[true, false, true, false, false, false, false, false],
+   [true, false, true, false, false, false, false, true],
+   [true, false, true, false, false, false, true, false],
+   [true, false, true, false, false, false, true, true],
+   [true, false, true, false, true, false, false, true],
+   [true, false, true, false, true, false, true, false],
+   [true, false, true, false, true, false, true, true],
+   [true, false, true, false, true, true, false, false],
+   [true, false, true, false, true, true, false, true],
+   [true, false, true, false, true, true, true, false],
+   [true, false, true, false, true, true, true, true],
+   [true, false, true, true, false, false, false, false],
+   [true, false, true, true, false, false, false, true],
+   [true, false, true, true, false, false, true, false],
+   [true, false, true, true, false, false, true, true],
+   [true, false, true, true, false, true, false, false],
+   [true, false, true, true, false, true, false, true],
+   [true, false, true, true, false, true, true, false],
+   [true, false, true, true, false, true, true, true],
+   [true, false, true, true, true, false, false, false],
+   [true, false, true, true, true, false, false, true],
+   [true, false, true, true, true, false, true, false],
+   [true, false, true, true, true, false, true, true],
+   [true, false, true, true, true, true, false, false],
+   [true, false, true, true, true, true, false, true],
+   [true, false, true, true, true, true, true, false],
+   [true, false, true, true, true, true, true, true],
+   [true, true, false, false, false, false, false, false],
+   [true, true, false, false, false, false, false, true],
+   [true, true, false, false, false, false, true, false],
+   [true, true, false, false, false, false, true, true],
+   [true, true, false, false, false, true, false, false],
+   [true, true, false, false, false, true, false, true],
+   [true, true, false, false, false, true, true, false],
+   [true, true, false, false, false, true, true, true],
+   [true, true, false, false, true, false, false, false],
+   [true, true, false, false, true, false, false, true],
+   [true, true, false, false, true, false, true, false],
+   [true, true, false, false, true, false, true, true],
+   [true, true, false, false, true, true, false, false],
+   [true, true, false, false, true, true, false, true],
+   [true, true, false, false, true, true, true, false],
+   [true, true, false, false, true, true, true, true],
+   [true, true, false, true, false, false, false, false],
+   [true, true, false, true, false, false, false, true],
+   [true, true, false, true, false, false, true, false],
+   [true, true, false, true, false, false, true, true],
+   [true, true, false, true, false, true, false, false],
+   [true, true, false, true, false, true, false, true],
+   [true, true, false, true, false, true, true, false],
+   [true, true, false, true, false, true, true, true],
+   [true, true, false, true, true, false, false, false],
+   [true, true, false, true, true, false, false, true],
+   [true, true, false, true, true, false, true, false],
+   [true, true, false, true, true, false, true, true],
+   [true, true, false, true, true, true, false, false],
+   [true, true, false, true, true, true, false, true],
+   [true, true, false, true, true, true, true, false],
+   [true, true, false, true, true, true, true, true],
+   [true, true, true, false, false, false, false, false],
+   [true, true, true, false, false, false, false, true],
+   [true, true, true, false, false, true, false, false],
+   [true, true, true, false, false, true, false, true],
+   [true, true, true, false, false, true, true, false],
+   [true, true, true, false, false, true, true, true],
+   [true, true, true, false, true, false, false, true],
+   [true, true, true, false, true, false, true, false],
+   [true, true, true, false, true, false, true, true],
+   [true, true, true, false, true, true, false, true],
+   [true, true, true, false, true, true, true, false],
+   [true, true, true, false, true, true, true, true],
+   [true, true, true, true, false, false, false, false],
+   [true, true, true, true, false, false, false, true],
+   [true, true, true, true, false, false, true, false],
+   [true, true, true, true, false, false, true, true],
+   [true, true, true, true, false, true, false, false],
+   [true, true, true, true, false, true, false, true],
+   [true, true, true, true, false, true, true, false],
+   [true, true, true, true, false, true, true, true],
+   [true, true, true, true, true, false, false, false],
+   [true, true, true, true, true, false, false, true],
+   [true, true, true, true, true, false, true, false],
+   [true, true, true, true, true, false, true, true],
+   [true, true, true, true, true, true, false, false],
+   [true, true, true, true, true, true, false, true],
+   [true, true, true, true, true, true, true, false],
+   [true, true, true, true, true, true, true, true]]
+
+/-- The supplied sets' cardinalities (the ledger's counts, kernel-checked). -/
+theorem supplied_6_2_len : supplied_6_2.length = 8 := by decide
+theorem supplied_8_2_full_len : supplied_8_2_full.length = 73 := by decide
+theorem supplied_8_3_len : supplied_8_3.length = 73 := by decide
+theorem supplied_a5_w1_len : supplied_a5_w1.length = 87 := by decide
+
+theorem p6s1y_len : p6s1y.length = 6 := by decide
+theorem p6s1y_fresh : p6s1y ∉ cert6s1y := by decide
+
+/-! #### 6a. THE patIdx BOOKKEEPING the row-check's case analysis rides -/
+
+/-- `patIdx` through an out-of-range head wire: the head's bit reads
+`false` on every width-n input, so the head contributes nothing. -/
+theorem patIdx_ge_cons (w : Nat) (ws : List Nat) (x : List Bool) (n : Nat)
+    (hx : x.length = n) (hw : n ≤ w) : patIdx (w :: ws) x = patIdx ws x := by
+  show (if x.getD w false then 1 else 0) * 2 ^ ws.length + patIdx ws x = patIdx ws x
+  rw [getD_offlen x w (by rw [hx]; omega)]
+  simp
+
+/-- A trailing out-of-range wire zeroes its own bit and keeps the leading
+wire's doubled weight: the pair [j, k] with k ≥ n behaves as [j]. -/
+theorem patIdx_snoc_ge (j k : Nat) (x : List Bool) (n : Nat) (hx : x.length = n)
+    (hk : n ≤ k) : patIdx [j, k] x = 2 * patIdx [j] x := by
+  show (if x.getD j false then 1 else 0) * 2 ^ 1
+      + ((if x.getD k false then 1 else 0) * 2 ^ 0 + 0) = 2 * patIdx [j] x
+  rw [getD_offlen x k (by rw [hx]; omega)]
+  cases hb : x.getD j false <;> simp [hb, patIdx]
+
+/-- A singleton's membership bound. -/
+theorem ge_singleton_mem (j m : Nat) (hj : m ≤ j) : ∀ i ∈ [j], m ≤ i := by
+  intro i hi
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hi
+  subst hi
+  exact hj
+
+theorem cert6_len : ∀ b ∈ cert6, b.length = 6 := by
+  intro b hb
+  rcases List.mem_cons.mp hb with rfl | hb
+  · decide
+  · rcases List.mem_cons.mp hb with rfl | hb
+    · decide
+    · rcases List.mem_cons.mp hb with rfl | hb
+      · decide
+      · rcases List.mem_cons.mp hb with rfl | hb
+        · decide
+        · rcases List.mem_cons.mp hb with rfl | hb
+          · decide
+          · simp at hb
+
+/-- **THE SINGLETON ROW-CHECK AT (6,2), closed:** with witness `a6` =
+100000, EVERY singleton support is either vacuous (the OFF anchors collide:
+`zeros6` shares `a6`'s 0-row on wires ≥ 1; 101000 shares the wire-0 row) or
+— at wire 0, OFF-disjoint — forces `p`'s bit 0 to `a6`'s. -/
+theorem g2_singleton_rowcheck_6 (p : List Bool) (j : Nat)
+    (hoff1 : ∀ b ∈ cert6, satOfBits b = false → patIdx [j] b ≠ patIdx [j] a6) :
+    patIdx [j] p = patIdx [j] a6 := by
+  rcases Nat.lt_or_ge j 6 with hj | hj
+  · interval_cases j
+    · exact absurd rfl (hoff1 p6s1y pt101_6_mem_cert6 pt101_6_off)
+    · exact absurd rfl (hoff1 zeros6 zeros6_mem_cert6 zeros6_off)
+    · exact absurd rfl (hoff1 zeros6 zeros6_mem_cert6 zeros6_off)
+    · exact absurd rfl (hoff1 zeros6 zeros6_mem_cert6 zeros6_off)
+    · exact absurd rfl (hoff1 zeros6 zeros6_mem_cert6 zeros6_off)
+    · exact absurd rfl (hoff1 zeros6 zeros6_mem_cert6 zeros6_off)
+  · exfalso
+    have h0 : patIdx [j] zeros6 = 0 :=
+      patIdx_all_ge_zero zeros6 6 (by decide) [j] (ge_singleton_mem j 6 hj)
+    have h1 : patIdx [j] a6 = 0 :=
+      patIdx_all_ge_zero a6 6 (by decide) [j] (ge_singleton_mem j 6 hj)
+    exact absurd (h0.trans h1.symm) (hoff1 zeros6 zeros6_mem_cert6 zeros6_off)
+
+/-- **THE ROW-CHECK AT (6,2), FULLY CLOSED (arbitrary supports):** with
+witness `a6` = 100000, EVERY nodup support of size ≤ 2 either collides with
+an OFF anchor (the empty support, every singleton ≥ 1, every pair without
+wire 0, every pair containing an out-of-range wire), collides with 101000
+(every pair containing wire 0 but not wire 2), or is OFF-disjoint exactly
+at {0,2}/{2,0} — where the conclusion is `p`'s bits: p0 = 1, p2 = 0. So
+`G2RowCheck cert6 2 a6 p` holds for EVERY 6-bit p with p0 = 1, p2 = 0. -/
+theorem g2_rowcheck_6_2_gen (p : List Bool) (hplen : p.length = 6)
+    (hp0 : p.getD 0 false = true) (hp2 : p.getD 2 false = false) :
+    G2RowCheck cert6 2 a6 p := by
+  intro S hS hlen hoff
+  rcases S with _ | ⟨j, S'⟩
+  · exact absurd rfl (hoff zeros6 zeros6_mem_cert6 zeros6_off)
+  · rcases S' with _ | ⟨k, S''⟩
+    · exact g2_singleton_rowcheck_6 p j hoff
+    · rcases S'' with _ | ⟨m, S'''⟩
+      · rcases Nat.lt_or_ge j 6 with hj | hj
+        · rcases Nat.lt_or_ge k 6 with hk | hk
+          · -- both live: enumerate the 36 ordered pairs
+            interval_cases j <;> interval_cases k <;>
+              first
+                | exact absurd rfl (hoff zeros6 zeros6_mem_cert6 zeros6_off)
+                | exact absurd rfl (hoff p6s1y pt101_6_mem_cert6 pt101_6_off)
+                | (simp only [patIdx]; rw [hp0, hp2]; decide)
+          · -- k ≥ 6: the pair behaves as the singleton [j]
+            have h2 : ∀ x : List Bool, x.length = 6 → patIdx [j, k] x = 2 * patIdx [j] x :=
+              fun x hx => patIdx_snoc_ge j k x 6 hx hk
+            have hoff1 : ∀ b ∈ cert6, satOfBits b = false → patIdx [j] b ≠ patIdx [j] a6 := by
+              intro b hb hoffb hcon
+              apply hoff b hb hoffb
+              rw [h2 b (cert6_len b hb), h2 a6 rfl, hcon]
+            rw [h2 p hplen, h2 a6 rfl, g2_singleton_rowcheck_6 p j hoff1]
+        · -- j ≥ 6: the pair behaves as the singleton [k]
+          have h2 : ∀ x : List Bool, x.length = 6 → patIdx [j, k] x = patIdx [k] x := by
+            intro x hx
+            show (if x.getD j false then 1 else 0) * 2 + patIdx [k] x = patIdx [k] x
+            rw [getD_offlen x j (by rw [hx]; omega)]
+            simp
+          have hoff1 : ∀ b ∈ cert6, satOfBits b = false → patIdx [k] b ≠ patIdx [k] a6 := by
+            intro b hb hoffb hcon
+            apply hoff b hb hoffb
+            rw [h2 b (cert6_len b hb), h2 a6 rfl, hcon]
+          rw [h2 p hplen, h2 a6 rfl, g2_singleton_rowcheck_6 p k hoff1]
+      · simp at hlen; omega
+
+/-- **THE SINGLETON ROW-CHECK AT THE A5 w=1 WINDOW, closed:** with witness
+`a8` = 10000000, the empty support and every singleton ≥ 1 (in or out of
+range) collide with the all-zeros OFF anchor; the wire-0 singleton is
+OFF-disjoint and forces p0 = 1. -/
+theorem g2_rowcheck_a5_gen (p : List Bool) (hplen : p.length = 8)
+    (hp0 : p.getD 0 false = true) : G2RowCheck a5Prefix 1 a8 p := by
+  intro S hS hlen hoff
+  rcases S with _ | ⟨j, S'⟩
+  · exact absurd rfl (hoff zeros8 zeros8_mem_a5Prefix zeros8_off)
+  · rcases S' with _ | ⟨k, S''⟩
+    · rcases Nat.lt_or_ge j 8 with hj | hj
+      · interval_cases j
+        · simp only [patIdx]; rw [hp0]; decide
+        · exact absurd rfl (hoff zeros8 zeros8_mem_a5Prefix zeros8_off)
+        · exact absurd rfl (hoff zeros8 zeros8_mem_a5Prefix zeros8_off)
+        · exact absurd rfl (hoff zeros8 zeros8_mem_a5Prefix zeros8_off)
+        · exact absurd rfl (hoff zeros8 zeros8_mem_a5Prefix zeros8_off)
+        · exact absurd rfl (hoff zeros8 zeros8_mem_a5Prefix zeros8_off)
+        · exact absurd rfl (hoff zeros8 zeros8_mem_a5Prefix zeros8_off)
+        · exact absurd rfl (hoff zeros8 zeros8_mem_a5Prefix zeros8_off)
+      · exfalso
+        have h0 : patIdx [j] zeros8 = 0 :=
+          patIdx_all_ge_zero zeros8 8 (by decide) [j] (ge_singleton_mem j 8 hj)
+        have h1 : patIdx [j] a8 = 0 :=
+          patIdx_all_ge_zero a8 8 (by decide) [j] (ge_singleton_mem j 8 hj)
+        exact absurd (h0.trans h1.symm) (hoff zeros8 zeros8_mem_a5Prefix zeros8_off)
+    · simp at hlen; omega
