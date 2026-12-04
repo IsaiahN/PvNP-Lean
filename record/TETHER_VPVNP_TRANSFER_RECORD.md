@@ -16914,3 +16914,44 @@ PROBE KEEPS RUNNING (PID 9096, the OLD code at s=24) - its
 remaining run is the BASELINE datum (the old machinery's
 full-rung cost, the contrast with the patched children's speed).
 - No P vs NP claim. Circle unchanged.
+
+RUN 470 - SUBAGENT S3-D1 LANDED (verified by the MAIN: Block5g.lean exit
+0, zero sorries/warnings) - THE DEPTH-4 MIRROR BANKED + THE HONEST
+SURPRISE THAT REFINES THE CROSSING'S MAP: (1) THE D4 ENCODING:
+D4Gate = (wires, inner : Ac0Rich, hinner, hnodup); Ac0D4 = the top OR
+over D4 gates; d4GateEval G a = evalRich G.inner (projIn G.wires a)
+- the inner depth-3 circuit computes the gate's function ON THE
+SUPPORT fed the projection; projIn_eq_projRow proves the projection
+IS the truth-table row reading; d4Size pinned exactly +
+d4InnerBudget (the composition's price knob) carried separately;
+(2) THE TWO-LAYER CONGRUENCE evalD4_congr_head (the mirror's heart):
+outer agreement -> per-gate projected agreement -> the inner evals
+agree (the BANKED S2 ENGINE composed at head depth |wires|) -> the
+OR agrees - the inner layer needs NO placement hypothesis of its
+own (the projection discharges it); (3) d4_decomp mechanical;
+the condition-F closing exactly as far as the S2 form (the glosses'
+discharge NOT claimed, census-gated); (4) the placement condition
+(outer-support lock only - strictly weaker in form than S2's, THE
+EVOLUTION DATUM) + the escape exhibit re-derived by exact lift
+(escapeGateD4: the depth-3 escape's function verbatim,
+escapeGateD4_reads_past_tip); (5) the step certInvD4_extend closed
+conditional on hF4 + SelD4 + BOTH BASES BANKED WITH NO NEW RECEIPT;
+(6) THE HONEST SURPRISE (the FILTER datum): d4GateEval_eq_midEvalR
+proves EVERY D4 gate evaluates identically, on all inputs, to a
+flat truth-table gate -> resistsD4_of_resistsRich: THE ENTIRE
+DEPTH-4 CLASS IS FUNCTIONALLY CONTAINED IN THE S2 CLASS AT THE SAME
+(s,w), consuming no inner budget - the composition's first extra
+layer is PRICED (d4InnerBudget), NOT CLASS-WIDENING, at this
+pricing; the genuinely new S3 content is THE SHARING (S3-D2) and
+the composed-size measure. THE CROSSING'S MAP REFINED: the depth
+per se does not cross; the SHARING does. SUBAGENT S3-D2 SPAWNED
+(ses_dc184404cffe0z12f4QjgE7GlY): Block5h.lean - THE SHARING, THE
+CROSSING'S TEST: the DAG encoding (the refs pointing strictly
+earlier - the well-founded form), THE NO-CONS-DECOMPOSITION THEOREM
+(the kernel-checked exhibit of the crossing: the shared gate feeding
+2 consumers has no head+rest decomposition - the exact negation of
+rich_decomp's S2 form), the topological-cut condition-F candidate
+(the replacement the pricing named) - the crossing's test, not a
+claim. THE PARALLEL LEDGER: K6 + S3-D2 + PROBE + the sweep - FOUR
+tracks.
+- No P vs NP claim. Circle unchanged.
