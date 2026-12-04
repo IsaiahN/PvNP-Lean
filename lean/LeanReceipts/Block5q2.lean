@@ -287,8 +287,8 @@ theorem defeatsDag_pointwise_iff (c : Ac0Dag) (S : List Nat)
   · intro h a ha
     have hdef : evalDag c a = satOfBits a := h a ha
     cases hlab : satOfBits a
-    · refine Or.inr ⟨rfl, ?_, ?_⟩
-      have hdef' : evalDag c a = false := by rw [hdef, hlab]
+    · have hdef' : evalDag c a = false := by rw [hdef, hlab]
+      refine Or.inr ⟨rfl, ?_, ?_⟩
       · -- the residual is false: evalDagCut true would exceed the full
         cases hr : evalDagCut S c a with
         | false => rfl
@@ -296,8 +296,7 @@ theorem defeatsDag_pointwise_iff (c : Ac0Dag) (S : List Nat)
       · -- the cut's contribution is false: a reachable firing would be a gain
         cases hp : cutPartVal S c a with
         | false => rfl
-        | true => rw [cutPart_reachable_fires c S a hreach hp] at hdef';
-          exact Bool.noConfusion hdef'
+        | true => rw [cutPart_reachable_fires c S a hreach hp] at hdef'; exact Bool.noConfusion hdef'
     · refine Or.inl ⟨rfl, ?_⟩
       rw [hlab] at hdef
       exact (evalDag_cut_account c S a hreach).mp hdef
@@ -445,8 +444,8 @@ theorem defPairFDag_not_noOverDerivable :
     rw [ha, cutEx_eval_any, sat_zeros8]
   · intro hcon
     have h0 := hcon (zeros 8) (List.mem_singleton.mpr rfl) sat_zeros8
-      cutEx_evalCut_any
-    rw [cutEx_cutPart_any] at h0
+      (cutEx_evalCut_any (zeros 8))
+    rw [cutEx_cutPart_any (zeros 8)] at h0
     exact Bool.noConfusion h0
 
 /-! ### 2. THE DAG-CLASS DICHOTOMY, THE INVARIANT, AND THE STEP -/
@@ -614,7 +613,7 @@ theorem certInvDag_extend (cert : List (List Bool)) (s w n : Nat) (p : List Bool
     rcases defeatsDag_or_errsOnDag cert c with hcor | ⟨a, ha, hne⟩
     · -- the cert-correct half: cut representation + the repaired (F)-pair
       obtain ⟨S, hrsize, hreach⟩ := hSel.2 c hsize hcor
-      refine ⟨p, List.mem_append.mpr (Or.inr rfl), ?_⟩
+      refine ⟨p, by simp, ?_⟩
       exact hSel.1 c S ⟨hrsize, hreach, defPairFDag_coversEdag ⟨hrsize, hcor⟩,
         defPairFDag_noOver_of_reach hreach ⟨hrsize, hcor⟩,
         defPairFDag_hun ⟨hrsize, hcor⟩⟩
@@ -669,17 +668,16 @@ theorem outs_nil_of_size_zero (c : Ac0Dag) (h : dagSize c = 0) : c.outs = [] := 
       | nil => rfl
       | cons x xs =>
         exfalso
-        simp only [dagSize] at h
+        have h0 : (x :: xs).length = 0 := h
+        have hlen : (x :: xs).length = xs.length + 1 := rfl
         omega
-    have houts : outs = [] := by
-      cases outs with
-      | nil => rfl
-      | cons j os =>
-        exfalso
-        rw [hgs] at hb
-        have := hb j (by simp)
-        omega
-    exact houts
+    subst hgs
+    cases outs with
+    | nil => rfl
+    | cons j os =>
+      exfalso
+      have h0 := hb j (by simp)
+      simp at h0
 
 /-- A DAG with no designated outputs evaluates to constant FALSE (the top
 OR has no disjuncts). -/
@@ -722,14 +720,15 @@ theorem resistsDag_one_A5 : ResistsDag A5 1 1 8 := by
       cases gs with
       | nil =>
         exfalso
-        simp only [dagSize] at hsize
-        omega
+        have h0 : ([] : List DagGate).length = 1 := hsize
+        simp at h0
       | cons g gs' =>
         cases gs' with
         | nil => exact ⟨g, rfl⟩
         | cons x xs =>
           exfalso
-          simp only [dagSize] at hsize
+          have h0 : (g :: x :: xs).length = 1 := hsize
+          have h1 : (g :: x :: xs).length = 2 + xs.length := rfl
           omega
     subst hgs
     obtain ⟨g, hG⟩ : ∃ g : MidRich, G = DagGate.leaf g := by
@@ -740,6 +739,8 @@ theorem resistsDag_one_A5 : ResistsDag A5 1 1 8 := by
         have h0 := hwf 0 (by omega) j rfl
         omega
     subst hG
+    -- the witness first (the A5 ON point), then the outs analysis
+    refine ⟨false :: true :: List.replicate 6 false, a5_a_mem, ?_⟩
     -- every out index is 0 (bounds), and the out's value is the leaf's
     -- midEvalR regardless of the resolution lookup
     have houts0 : ∀ k ∈ outs, dagValOf a [DagGate.leaf g] k = midEvalR g a := by
@@ -752,8 +753,7 @@ theorem resistsDag_one_A5 : ResistsDag A5 1 1 8 := by
       rfl
     cases outs with
     | nil =>
-      refine ⟨false :: true :: List.replicate 6 false, a5_a_mem, ?_⟩
-      rw [evalDag_false_of_outs_nil (Ac0Dag.mk [DagGate.leaf g] [] hb hw) _ rfl,
+      rw [evalDag_false_of_outs_nil (Ac0Dag.mk [DagGate.leaf g] [] hb hw) a rfl,
         a5_head_on]
       exact fun h => Bool.noConfusion h
     | cons j os =>
@@ -763,12 +763,14 @@ theorem resistsDag_one_A5 : ResistsDag A5 1 1 8 := by
         exact any_const_of_all _ (j :: os) (by simp) houts0
       obtain ⟨a, ha, hne⟩ := a5_rich_resists (Ac0Rich.mk [g]) rfl
         (fun g' hg' => by
-          rw [List.mem_singleton] at hg'
-          subst hg'
+          have hg1 : g' ∈ [g] := hg'
+          rw [List.mem_singleton] at hg1
+          subst hg1
           exact hsup (DagGate.leaf g) (by simp))
         (fun g' hg' i hi => by
-          rw [List.mem_singleton] at hg'
-          subst hg'
+          have hg1 : g' ∈ [g] := hg'
+          rw [List.mem_singleton] at hg1
+          subst hg1
           exact hwidth (DagGate.leaf g) (by simp) i hi)
       refine ⟨a, ha, ?_⟩
       have hER : evalRich (Ac0Rich.mk [g]) a = midEvalR g a := by

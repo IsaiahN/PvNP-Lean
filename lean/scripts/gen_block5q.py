@@ -46,8 +46,8 @@ def parse_len(s):
             return (('va',), 3)
         if len(t) >= 3 and t[0] == 0 and t[1] == 1 and t[2] == 1:
             return (('vb',), 3)
-        if len(t) >= 2 and t[0] == 1:
-            r = go(f - 1, t[1:])
+        if len(t) >= 2 and t[0] == 1 and t[1] == 0:
+            r = go(f - 1, t[2:])
             if r is None:
                 return None
             return (('neg', r[0]), r[1] + 2)

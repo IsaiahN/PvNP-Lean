@@ -18277,3 +18277,25 @@ THEIR INTEGRATION BANKED. THE LANES: K7 (the integration compile)
 + Block5q2 (the chain's piece 2) + S2-ROUTEB (Block5q) + the sweep
 - the board: 4 tracks + the landed pieces.
 - No P vs NP claim. Circle unchanged.
+
+RUN 507 - THE SELF-AUDIT PROTOCOL RUN (the eight checks) + THE STEP-5
+SKELETON PREP SPAWNED: (1) THE LANDING CHECK: B5R landed (verified:
+B5r-VERIFY:0, run 506); no new results since the last beat. (2)
+THE BUNDLED-QUESTIONS SCAN: clean. (3) THE WATSON TRIGGER: not
+triggered. (4) THE FRESHNESS SELF-CHECK: the header 2 runs stale -
+WITHIN the threshold, no refresh. (5) THE PARALLEL-SLOT + PREP
+CHECK: B5R's landing freed a slot; the step-5 skeleton prep's
+inputs NOW EXIST (Block5k is Q1b's landed probe; the S3-D3 chain's
+shapes banked) - THE QUEUED PREP FIRES: the step-5 assembly
+skeleton spawned (ses_dc0d19c8affewsfCoG9WyY0zvL: Block5s.lean -
+the unified forall-form's skeleton (the four strata's conditional
+closures composed) + the schema form (the demonstrated windows)
++ THE STRATA CHAIN (the S0 -> S2 -> D4/DAG transports chained at
+the certificate level)). (6) THE TIME AUDIT: K7's integration
+compile running (the output-to-file); the sweep's children
+grinding (the fresh children, the reconstructed machinery). (7)
+THE HICCUPS ASSESSMENT: no new hiccups. (8) THE LONG-HORIZON
+CHECK: no unsplit grinds. THE BOARD: K7 + Block5q2 + Block5q +
+B5R-landed + BLOCK5S-SPAWNED + the sweep - five tracks + the
+landed pieces.
+- No P vs NP claim. Circle unchanged.
