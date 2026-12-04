@@ -103,11 +103,27 @@ namespace B5X
 
 open B5H B5O B5V B5U B5J
 
-/-! ### 0. THE HELPERS (the w=3 gate constructor, the flip, the mask) -/
+/-! ### 0. THE HELPERS (the leaf-literal constructors, the flip, the mask) -/
+
+/-- **THE EMPTY-SUPPORT LEAF** (the constant-`b₀` truth-table gate; the
+B5Q `G0c` pattern, owned here — B5Q is not in this file's imports). -/
+def G0c (b₀ : Bool) : MidRich := MidRich.mk [] [b₀] rfl List.nodup_nil
+
+/-- **THE SINGLE-WIRE LEAF** (tt [b0, b1]; the row = the wire's bit; the
+B5Q `G1` pattern, owned here). -/
+def G1 (w : Nat) (b0 b1 : Bool) : MidRich :=
+  MidRich.mk [w] [b0, b1] rfl (List.nodup_singleton w)
+
+/-- **THE TWO-WIRE LEAF** (tt of length 4, MSB-first over [w1, w2]; the
+B5Q `G2` pattern, owned here). -/
+def G2 (w1 w2 : Nat) (hne : w1 ≠ w2) (b0 b1 b2 b3 : Bool) : MidRich :=
+  MidRich.mk [w1, w2] [b0, b1, b2, b3] rfl
+    (List.nodup_cons.mpr ⟨fun hmem => hne (List.mem_singleton.mp hmem),
+      List.nodup_singleton w2⟩)
 
 /-- **THE THREE-WIRE GATE** (the w=3 fragment's literal constructor; tt of
 length 8, MSB-first over [w1, w2, w3] — the banked midEvalR/patIdx row
-convention, B5Q's G2 pattern extended). -/
+convention, the G2 pattern extended). -/
 def G3 (w1 w2 w3 : Nat) (h12 : w1 ≠ w2) (h13 : w1 ≠ w3) (h23 : w2 ≠ w3)
     (b0 b1 b2 b3 b4 b5 b6 b7 : Bool) : MidRich :=
   MidRich.mk [w1, w2, w3] [b0, b1, b2, b3, b4, b5, b6, b7] rfl
@@ -173,6 +189,16 @@ def comp32 (m : Nat) : Nat := 4294967295 ^^^ m
 
 /-! ### 0b. THE LIST HELPERS (all/any extraction, the atIdx bridge) -/
 
+/-- The conjunction-of-true extraction (own form, no Mathlib name risk). -/
+theorem andP_true {a b : Bool} (h : (a && b) = true) : a = true ∧ b = true := by
+  cases ha : a with
+  | false => rw [ha] at h; simp at h
+  | true =>
+    refine ⟨rfl, ?_⟩
+    cases hb : b with
+    | false => rw [ha, hb] at h; simp at h
+    | true => rfl
+
 /-- The all-check's extraction (own form). -/
 theorem allP_mem {α : Type} {p : α → Bool} :
     ∀ (l : List α) (g : α), l.all p = true → g ∈ l → p g = true := by
@@ -183,8 +209,8 @@ theorem allP_mem {α : Type} {p : α → Bool} :
     intro g h hmem
     rw [List.all_cons] at h
     rcases List.mem_cons.mp hmem with rfl | hmem'
-    · exact (Bool.and_eq_true.mp h).1
-    · exact ih g (Bool.and_eq_true.mp h).2 hmem'
+    · exact (andP_true h).1
+    · exact ih g (andP_true h).2 hmem'
 
 /-- The all-check's members-transfer form (the per-leaf datum). -/
 theorem allP_forall {α : Type} {p : α → Bool} {l : List α}
@@ -231,7 +257,6 @@ theorem any_map_congr {α β : Type} (f : α → β) (l : List α) (p : β → B
 /-- The in-range `getD` membership bridge. -/
 theorem getD_mem_of_lt {α : Type} [Inhabited α] (l : List α) (d : α) :
     ∀ n : Nat, n < l.length → l.getD n d ∈ l := by
-  intro l
   induction l with
   | nil => intro n h; exact absurd h (Nat.not_lt_zero n)
   | cons x xs ih =>
@@ -273,7 +298,8 @@ theorem atIdx_mapP {α β : Type} [Inhabited α] [Inhabited β] (f : α → β) 
     cases i with
     | zero => rfl
     | succ i' =>
-      rw [show atIdx (f x :: xs.map f) (i' + 1) = atIdx (xs.map f) i' from rfl,
+      rw [List.map_cons,
+          show atIdx (f x :: xs.map f) (i' + 1) = atIdx (xs.map f) i' from rfl,
           show atIdx (x :: xs) (i' + 1) = atIdx xs i' from rfl]
       refine ih i' ?_
       have hz : i' + 1 < (x :: xs).length := h
@@ -288,7 +314,6 @@ theorem any_mapP {α β : Type} (f : α → β) (q : β → Bool) :
   | nil => rfl
   | cons x xs ih =>
     rw [List.map_cons, List.any_cons, List.any_cons, ih]
-    rfl
 
 /-! ### 0c. THE CLASS-LEVEL FORMS (the WITNESS's two levels) -/
 
@@ -347,9 +372,9 @@ theorem no_clean_datum (ls : List MidRich) (offs : List (List Bool))
         exact Bool.noConfusion hfa
       | false => rfl
     rw [hany] at hall
-    simp only [Bool.false_or, Bool.not_true] at hall
+    simp only [Bool.false_or] at hall
     rw [hge] at hall
-    exact Bool.noConfusion hall
+    simp at hall
 
 /-- **THE CLASS WITNESS (the circuit level, general form — the DEPTH
 receipts' consumption):** if the emitted leaf list has NO clean leaf,
@@ -469,7 +494,7 @@ theorem sat4_1000 : satOfBits pA4_1000 = true := by decide
 theorem sat4_1001 : satOfBits pA4_1001 = false := by decide
 theorem sat4_0101 : satOfBits pA4_0101 = true := by decide
 theorem sat4_1010 : satOfBits pA4_1010 = false := by decide
-theorem sat4_0110 : satOfBits pA4_0110 = false := by decide
+theorem sat4_0110 : satOfBits pA4_0110 = true := by decide
 theorem sat4_0001 : satOfBits pA4_0001 = false := by decide
 theorem sat4_0010 : satOfBits pA4_0010 = false := by decide
 theorem sat4_1100 : satOfBits pA4_1100 = false := by decide
@@ -522,29 +547,29 @@ cert contains its own OFF points — the vacuity bridge). -/
 theorem offCert4_mem_cert4 : ∀ a ∈ offCert4, a ∈ cert4 := by
   intro a ha
   rcases List.mem_cons.mp ha with rfl | ha
-  · exact List.mem_cons.mpr Or..inr (.inr (.inr (.inr (Or.inl rfl))))
+  · exact (List.mem_cons.mpr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))))
   rcases List.mem_cons.mp ha with rfl | ha
-  · exact List.mem_cons.mpr Or..inr (.inr (Or.inl rfl))
+  · exact (List.mem_cons.mpr (Or.inr (Or.inr (Or.inl rfl))))
   rcases List.mem_cons.mp ha with rfl | ha
-  · exact List.mem_cons.mpr Or.Or.inl rfl
+  · exact (List.mem_cons.mpr (Or.inl rfl))
   · simp at ha
 
 theorem offCert5_mem_cert5 : ∀ a ∈ offCert5, a ∈ cert5 := by
   intro a ha
   rcases List.mem_cons.mp ha with rfl | ha
-  · exact List.mem_cons.mpr Or..inr (.inr (.inr (.inr (Or.inl rfl))))
+  · exact (List.mem_cons.mpr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))))
   rcases List.mem_cons.mp ha with rfl | ha
-  · exact List.mem_cons.mpr Or..inr (.inr (Or.inl rfl))
+  · exact (List.mem_cons.mpr (Or.inr (Or.inr (Or.inl rfl))))
   rcases List.mem_cons.mp ha with rfl | ha
-  · exact List.mem_cons.mpr Or.Or.inl rfl
+  · exact (List.mem_cons.mpr (Or.inl rfl))
   · simp at ha
 
 /-- The hard ON points are cert members. -/
 theorem on4_mem_cert4 : on4 ∈ cert4 :=
-  List.mem_cons.mpr Or..inr (.inr (.inr (Or.inl rfl)))
+  List.mem_cons.mpr ((Or.inr (Or.inr (Or.inr (Or.inl rfl)))))
 
 theorem on5_mem_cert5 : on5 ∈ cert5 :=
-  List.mem_cons.mpr Or..inr (.inr (.inr (Or.inl rfl)))
+  List.mem_cons.mpr ((Or.inr (Or.inr (Or.inr (Or.inl rfl)))))
 
 /-- The OFF points' sat pins, packaged (the vacuity bridge's
 consumed form). -/
@@ -790,8 +815,8 @@ theorem padTail_mem (g : DagGate) : ∀ (k : Nat) (G : DagGate),
   | zero => intro G hG; simp [padTail] at hG
   | succ m ih =>
     intro G hG
-    show G ∈ g :: padTail g m at hG
-    rcases List.mem_cons.mp hG with rfl | hG'
+    have hG' : G ∈ g :: padTail g m := hG
+    rcases List.mem_cons.mp hG' with rfl | hG'
     · rfl
     · exact ih G hG'
 
@@ -805,8 +830,8 @@ theorem padGates_gates_mem (ls : List MidRich) (L : List MidRich) (s : Nat)
   rcases List.mem_append.mp hG with hG | hG
   · obtain ⟨g, hgl, hGe⟩ := List.mem_map.mp hG
     exact ⟨g, hGe.symm, hsub g hgl⟩
-  · have hEq : G = DagGate.leaf cutEx_false := padTail_mem _ _ hG
-    exact ⟨cutEx_false, hEq.symm, hdead⟩
+  · have hEq : G = DagGate.leaf cutEx_false := padTail_mem _ _ _ hG
+    exact ⟨cutEx_false, hEq, hdead⟩
 
 /-- **THE CLASS-EXACT CORRESPONDENCE AT n=4 (PROVEN — the both-directions
 form):** the silent-at-OFF-firing-at-ON circuits over the emitted leaf
@@ -833,7 +858,7 @@ theorem depth_fn_exact4 :
       exact hfire
   · rintro ⟨L, hL, hsub, hsil, hfire⟩
     have hsize5 : dagSize (padDag L 4 hL) = 5 := padGates_length L 4 hL
-    refine ⟨padDag L 4 hL, by rw [hsize5]; omega,
+    refine ⟨padDag L 4 hL, by have := hsize5; omega,
       padGates_gates_mem leafSpace4 L 4 hsub cutEx_false_mem4, ?_, ?_⟩
     · intro a ha
       rw [padDag_eval L 4 hL a]
@@ -862,7 +887,7 @@ theorem depth_fn_exact5 :
       exact hfire
   · rintro ⟨L, hL, hsub, hsil, hfire⟩
     have hsize5 : dagSize (padDag L 4 hL) = 5 := padGates_length L 4 hL
-    refine ⟨padDag L 4 hL, by rw [hsize5]; omega,
+    refine ⟨padDag L 4 hL, by have := hsize5; omega,
       padGates_gates_mem leafSpace5 L 4 hsub cutEx_false_mem5, ?_, ?_⟩
     · intro a ha
       rw [padDag_eval L 4 hL a]

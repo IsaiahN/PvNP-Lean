@@ -19950,3 +19950,72 @@ premise; the exact form's boundary honestly named). THE FREED
 SLOT -> THE REDUCED N16-PAIRWISE SPAWNED (the A-set-level
 form, analysis only, no cover terms needed, no enumeration).
 - No P vs NP claim. Circle unchanged.
+
+RUN 554 - THE HEARTBEAT REFRESHED (the freshness self-check
+fired at the beat's audit: 7 runs stale; the new heartbeat
+aut_24107e383001AVJn2Rmu4XzBbt carries the state through run
+553: the coupling verdict (a) the wall closes; the NAT-premise
+binds 29/29; Block5w landed; the pin landed + the scoping
+finding; Block5z/Block5aa/the reduced pairwise spawned; the
+two never-opened items OPENED; THE REDUCED-PAIRWISE-VS-SWEEP
+DISTINCTION pinned per the user's question: the PARKED sweep =
+the deep-rung grind; the SANCTIONED analysis = instruments
+over the EXISTING rows/banks (the reduced pairwise is the
+latter; the sweep was NOT restarted)) + SUBAGENT G2 LANDED
+(verified by the MAIN: Block5y.lean exit 0, zero sorries/
+warnings; 1041 lines; all 19 key theorems verified axiom-free
+- propext/Classical.choice/Quot.sound only, no sorryAx; the
+axiom check banked at scripts/PrintAxiomsB5y.lean) - ***THE
+FORCED-LEAF STRUCTURE THEOREM: THE FORALL-DISCHARGE'S GATED
+PIECE CLOSED***. WHAT CLOSED (all PROVEN): (1) THE ENGINE: the
+pinned single-row leaf made CONSTRUCTIVE (rowTT/rowLeaf - fires
+exactly on the row-subcube pin_S(a), silent elsewhere, on the
+banked MidRich/midEvalR/patIdx semantics, MSB-first, never
+re-invented); ***g2_forced_iff_rowcheck - THE FORCED CONDITION
+iff ITS FINITE ROW-CHECK FORM - PROVEN FULLY GENERAL (both
+directions, NO WINDOW ENUMERATION NEEDED)***; rowLeaf_dodges
+(the falsifier-as-theorem engine: one lemma generates every
+dodger exhibit). (2) ***THE HEADLINE: g2_forced_leaf_supply :
+FORCED cert w a p -> satOfBits a = true -> satOfBits p = false
+-> OrFnDatumW w s cert p, FOR EVERY s*** + the forall-over-s
+collapse stated (g2_forced_leaf_supply_all_rungs) - ONE
+(cert,w,a,p) check banks the datum at every rung
+simultaneously. (3) THE RE-SCOPED UNIFORM CONDITIONAL:
+OrFnDatumW/SelDagOneW (the support scope dagSupportW - the
+repair's form, matching ResistsDag's existing scoping), the
+scoped class-exact transfer, the scoped step
+certInvDag_extend_oneW (B5U's mirror, no banked proof
+weakened), g2_uniform_conditional. (4) F-G2C EXHIBITED: B5V's
+support-free OrFnDatum 2 cert6 p6 proven FALSE twice (the
+trivial all-support leaf + the structured 2-leaf dodger - head
+support 3 > w = 2, the scope is LOAD-BEARING); the machine-
+checked divergence scoped_and_support_free_diverge (scoped
+HOLDS at (6,2), support-free FAILS). (5) THE WINDOWS: the
+pin's supplied sets kernel-checked as literals ((6,2) 8 pts;
+(8,2)-FULL 73; (8,3) 73; A5 w=1 87) with cardinality + per-
+point properties decided; ***FULL SUPPLIED-SET MEMBERSHIP IN
+FORCED PROVEN IN LEAN*** at (6,2) (via a6 = 100000, the row-
+check closed over ARBITRARY supports - all 36 live pairs,
+every out-of-range reduction) and at the A5 w=1 windows (via
+a8) - the scoped datum SATISFIABLE AT EVERY RUNG s FROM ONE
+CHECK + the scoped window steps (window_6_2_uniform,
+window_a5_w1_uniform). (6) THE S=1 WALL NAMED AND BANKED:
+g2_s1_wall_6_1 / g2_s1_wall_8_1 - the condition reads the
+empty set at the entering points exactly as the ledger says
+(dodger exhibits per ON point). THE HONEST SCOPE: supply
+claims SCOPED only (F-G2c); the necessity side (forced ==
+supplied) is the pin's Python cross-check - Lean banks
+SUFFICIENCY; (8,2)-SINGLE vacuity named not formalized;
+(8,2)-FULL/(8,3) memberships ride the conditional as
+hypotheses; U_CERT REMAINS THE NAMED FILL (the cert-shape
+universal, G4's territory - consumed here only as a
+hypothesis, banked at the emitted windows). THE FORALL-
+DISCHARGE'S STATUS AFTER G2: the scoped schema form's
+condition is now THEOREM-SUPPORTED (the forced-leaf
+sufficiency at every rung from one check); the remaining: the
+cert-shape universal (G4) + the s=1 wall's boundary (banked
+this landing). THE LANES: Block5q + Block5x + Block5z +
+Block5aa + the reduced pairwise - five tracks; the G2 slot
+held (the assembly gates on Block5q's landing; DOCS-6
+premature until the current wave lands).
+- No P vs NP claim. Circle unchanged.

@@ -775,7 +775,14 @@ theorem patIdx_snoc_ge (j k : Nat) (x : List Bool) (n : Nat) (hx : x.length = n)
   show (if x.getD j false then 1 else 0) * 2 ^ 1
       + ((if x.getD k false then 1 else 0) * 2 ^ 0 + 0) = 2 * patIdx [j] x
   rw [getD_offlen x k (by rw [hx]; omega)]
-  cases hb : x.getD j false <;> simp [hb, patIdx]
+  have hd : (if false then 1 else 0) * 2 ^ 0 + 0 = 0 := by decide
+  rw [hd, Nat.add_zero]
+  have hj' : patIdx [j] x = (if x.getD j false then 1 else 0) := by
+    show (if x.getD j false then 1 else 0) * 2 ^ 0 + patIdx [] x
+        = (if x.getD j false then 1 else 0)
+    simp only [Nat.pow_zero, Nat.mul_one, Nat.add_zero, patIdx]
+  rw [hj']
+  cases _hb : x.getD j false <;> decide
 
 /-- A singleton's membership bound. -/
 theorem ge_singleton_mem (j m : Nat) (hj : m ≤ j) : ∀ i ∈ [j], m ≤ i := by
@@ -863,13 +870,13 @@ theorem g2_rowcheck_6_2_gen (p : List Bool) (hplen : p.length = 6)
             apply hoff b hb hoffb
             rw [h2 b (cert6_len b hb), h2 a6 rfl, hcon]
           rw [h2 p hplen, h2 a6 rfl, g2_singleton_rowcheck_6 p k hoff1]
-      · simp at hlen; omega
+      · simp at hlen
 
 /-- **THE SINGLETON ROW-CHECK AT THE A5 w=1 WINDOW, closed:** with witness
 `a8` = 10000000, the empty support and every singleton ≥ 1 (in or out of
 range) collide with the all-zeros OFF anchor; the wire-0 singleton is
 OFF-disjoint and forces p0 = 1. -/
-theorem g2_rowcheck_a5_gen (p : List Bool) (hplen : p.length = 8)
+theorem g2_rowcheck_a5_gen (p : List Bool) (_hplen : p.length = 8)
     (hp0 : p.getD 0 false = true) : G2RowCheck a5Prefix 1 a8 p := by
   intro S hS hlen hoff
   rcases S with _ | ⟨j, S'⟩
@@ -891,4 +898,242 @@ theorem g2_rowcheck_a5_gen (p : List Bool) (hplen : p.length = 8)
         have h1 : patIdx [j] a8 = 0 :=
           patIdx_all_ge_zero a8 8 (by decide) [j] (ge_singleton_mem j 8 hj)
         exact absurd (h0.trans h1.symm) (hoff zeros8 zeros8_mem_a5Prefix zeros8_off)
-    · simp at hlen; omega
+    · simp at hlen
+
+/-! #### 6b. THE SATISFIABILITY AT THE EMITTED WINDOWS (PROVEN IN LEAN)
+
+The banked supplied sets' per-point properties (kernel-checked by `decide`
+over the literal lists), then the FULL supplied-set membership in FORCED at
+(6,2) and at the A5 w=1 windows — the scoped clause is SATISFIABLE at the
+emitted windows, from the banked family members. The (8,2)-FULL and (8,3)
+sets are banked as literals with their per-point properties; their
+per-point FORCED memberships are the pin's Python exactness (F-G2d's
+necessity side), consumed per window as hypotheses via §4's conditional,
+NOT claimed here. -/
+
+theorem supplied_6_2_props (p : List Bool) (hp : p ∈ supplied_6_2) :
+    p.length = 6 ∧ p.getD 0 false = true ∧ p.getD 2 false = false ∧ satOfBits p = false := by
+  have h : (supplied_6_2.all fun q => decide (q.length = 6 ∧ q.getD 0 false = true ∧
+      q.getD 2 false = false ∧ satOfBits q = false)) = true := by decide
+  exact decide_eq_true_iff.mp (List.all_eq_true.mp h p hp)
+
+theorem supplied_a5_w1_props (p : List Bool) (hp : p ∈ supplied_a5_w1) :
+    p.length = 8 ∧ p.getD 0 false = true ∧ satOfBits p = false := by
+  have h : (supplied_a5_w1.all fun q => decide (q.length = 8 ∧ q.getD 0 false = true ∧
+      satOfBits q = false)) = true := by decide
+  exact decide_eq_true_iff.mp (List.all_eq_true.mp h p hp)
+
+/-- The (8,2)-FULL supplied set's per-point properties (the set banked as
+literals; NO membership-in-FORCED claim is made here — see the honesty
+notes: the per-point memberships ride §4's conditional as hypotheses). -/
+theorem supplied_8_2_full_props (p : List Bool) (hp : p ∈ supplied_8_2_full) :
+    p.length = 8 ∧ p.getD 0 false = true ∧ satOfBits p = false := by
+  have h : (supplied_8_2_full.all fun q => decide (q.length = 8 ∧ q.getD 0 false = true ∧
+      satOfBits q = false)) = true := by decide
+  exact decide_eq_true_iff.mp (List.all_eq_true.mp h p hp)
+
+/-- The (8,3) supplied set's per-point properties (same honest scoping). -/
+theorem supplied_8_3_props (p : List Bool) (hp : p ∈ supplied_8_3) :
+    p.length = 8 ∧ p.getD 0 false = true ∧ satOfBits p = false := by
+  have h : (supplied_8_3.all fun q => decide (q.length = 8 ∧ q.getD 0 false = true ∧
+      satOfBits q = false)) = true := by decide
+  exact decide_eq_true_iff.mp (List.all_eq_true.mp h p hp)
+
+theorem p6_mem_supplied : p6 ∈ supplied_6_2 := by decide
+theorem pA5_mem_supplied : pA5 ∈ supplied_a5_w1 := by decide
+
+/-- **THE FORCED MEMBERSHIP AT (6,2), FULL SET:** every one of the 8 banked
+supplied points rides FORCED at the (cert6, 2) family member `a6` = 100000. -/
+theorem supplied_6_2_forced : ∀ p ∈ supplied_6_2, G2Forced cert6 2 a6 p := by
+  intro p hp
+  obtain ⟨h1, h2, h3, _⟩ := supplied_6_2_props p hp
+  exact (g2_forced_iff_rowcheck cert6 2 a6 p).mpr (g2_rowcheck_6_2_gen p h1 h2 h3)
+
+/-- **THE FORCED MEMBERSHIP AT THE A5 w=1 WINDOWS, FULL SET:** every one of
+the 87 banked supplied points rides FORCED at the (a5Prefix, 1) family
+member `a8` = 10000000. -/
+theorem supplied_a5_w1_forced : ∀ p ∈ supplied_a5_w1, G2Forced a5Prefix 1 a8 p := by
+  intro p hp
+  obtain ⟨h1, h2, _⟩ := supplied_a5_w1_props p hp
+  exact (g2_forced_iff_rowcheck a5Prefix 1 a8 p).mpr (g2_rowcheck_a5_gen p h1 h2)
+
+/-- **THE SCOPED CLAUSE'S SATISFIABILITY AT (6,2) — at EVERY rung s:** each
+supplied point's datum holds for all s (the ∀-over-s collapse consumed). -/
+theorem supplied_6_2_supply (p : List Bool) (hp : p ∈ supplied_6_2) (s : Nat) :
+    OrFnDatumW 2 s cert6 p := by
+  obtain ⟨_, _, _, h4⟩ := supplied_6_2_props p hp
+  exact g2_forced_leaf_supply cert6 a6 p s 2 a6_mem a6_on h4 (supplied_6_2_forced p hp)
+
+/-- **THE SCOPED CLAUSE'S SATISFIABILITY AT THE A5 w=1 WINDOWS — at every
+rung s. -/
+theorem supplied_a5_w1_supply (p : List Bool) (hp : p ∈ supplied_a5_w1) (s : Nat) :
+    OrFnDatumW 1 s a5Prefix p := by
+  obtain ⟨_, _, h3⟩ := supplied_a5_w1_props p hp
+  exact g2_forced_leaf_supply a5Prefix a8 p s 1 a8_mem a8_on h3 (supplied_a5_w1_forced p hp)
+
+/-- The (6,2) entering point's instance (110000, the first supplied point). -/
+theorem window_6_2_supply_entering (s : Nat) : OrFnDatumW 2 s cert6 p6 :=
+  supplied_6_2_supply p6 p6_mem_supplied s
+
+/-- The A5 entering point's instance (10100000, the first supplied point). -/
+theorem window_a5_w1_supply_entering (s : Nat) : OrFnDatumW 1 s a5Prefix pA5 :=
+  supplied_a5_w1_supply pA5 pA5_mem_supplied s
+
+/-- The scoped one clause at (6,2), every rung. -/
+theorem selDagOneW_6_2 (s : Nat) : SelDagOneW 2 s 6 cert6 p6 :=
+  selDagOneW_of_orFnDatumW s 2 6 cert6 p6 (window_6_2_supply_entering s)
+
+/-- The scoped one clause at the A5 w=1 windows, every rung. -/
+theorem selDagOneW_a5_w1 (s : Nat) : SelDagOneW 1 s 8 a5Prefix pA5 :=
+  selDagOneW_of_orFnDatumW s 1 8 a5Prefix pA5 (window_a5_w1_supply_entering s)
+
+/-- **THE RE-SCOPED UNIFORM CONDITIONAL AT (6,2):** the rung-2 invariant
+plus the pinned FORCED datum close the rung-3 step — the datum itself is
+the banked §6b membership (no further hypothesis), the scoped counterpart
+of B5V's `window_6_2_class_exact`. -/
+theorem window_6_2_uniform (hcert : CertInvDag 2 2 6 cert6) (hp : p6 ∉ cert6) :
+    CertInvDag 3 2 6 (cert6 ++ [p6]) :=
+  g2_uniform_conditional cert6 2 2 6 p6 hcert hp p6_len6 p6_off
+    ⟨a6, a6_mem, a6_on, supplied_6_2_forced p6 p6_mem_supplied⟩
+
+/-- **THE RE-SCOPED UNIFORM CONDITIONAL AT THE A5 w=1 WINDOWS:** the
+rung-1 invariant plus the pinned FORCED datum close the rung-2 step — the
+scoped counterpart of B5V's `window_8_1_w1_class_exact`. -/
+theorem window_a5_w1_uniform (hcert : CertInvDag 1 1 8 a5Prefix) (hp : pA5 ∉ a5Prefix) :
+    CertInvDag 2 1 8 (a5Prefix ++ [pA5]) :=
+  g2_uniform_conditional a5Prefix 1 1 8 pA5 hcert hp pA5_len8 pA5_off
+    ⟨a8, a8_mem, a8_on, supplied_a5_w1_forced pA5 pA5_mem_supplied⟩
+
+/-! #### 6c. THE s=1 WALL, NAMED (the honest boundary)
+
+At (6,1)/(8,1) — the w = 2 census class at rung 1 — the condition READS
+EMPTY at the entering points: NO ON cert point forces the entering point,
+because EVERY ON point admits a ≤2-support dodging leaf (the ledger's
+supplied sets at those windows are empty; the pin's resolution note: at
+rung 1 the entering point is NOT an OFF constraint, so the per-window OFF
+set is {zeros} only — and the dodgers below are exactly the pinned
+single-row leaves on {1,2}/{0,2} that fire at the ON point, stay silent on
+zeros, and miss the entering point). -/
+
+theorem off_silent_6_1_a1 (b : List Bool) (hb : b ∈ cert6s1y)
+    (hoffb : satOfBits b = false) :
+    patIdx [1, 2] b ≠ patIdx [1, 2] [false, true, false, false, false, false] := by
+  rcases List.mem_cons.mp hb with rfl | hb
+  · exact absurd hoffb (by decide)
+  · rcases List.mem_cons.mp hb with rfl | hb
+    · decide
+    · rcases List.mem_cons.mp hb with rfl | hb
+      · exact absurd hoffb (by decide)
+      · simp at hb
+
+theorem off_silent_6_1_a2 (b : List Bool) (hb : b ∈ cert6s1y)
+    (hoffb : satOfBits b = false) :
+    patIdx [0, 2] b ≠ patIdx [0, 2] [true, false, false, false, false, false] := by
+  rcases List.mem_cons.mp hb with rfl | hb
+  · decide
+  · rcases List.mem_cons.mp hb with rfl | hb
+    · decide
+    · rcases List.mem_cons.mp hb with rfl | hb
+      · exact absurd hoffb (by decide)
+      · simp at hb
+
+/-- **THE (6,1) WALL, ENTERING-POINT ∅-READING:** no ON point of the (6,1)
+cert forces the entering point 101000 at the w = 2 class. -/
+theorem g2_s1_wall_6_1 :
+    ¬ ∃ a : List Bool, a ∈ cert6s1y ∧ satOfBits a = true ∧ G2Forced cert6s1y 2 a p6s1y := by
+  rintro ⟨a, ha, hsat, hf⟩
+  rcases List.mem_cons.mp ha with rfl | ha
+  · exact rowLeaf_dodges cert6s1y [1, 2] [false, true, false, false, false, false] p6s1y 2
+      (by decide) (by decide) off_silent_6_1_a1 (by decide) hf
+  · rcases List.mem_cons.mp ha with rfl | ha
+    · exact absurd hsat (by decide)
+    · rcases List.mem_cons.mp ha with rfl | ha
+      · exact rowLeaf_dodges cert6s1y [0, 2] [true, false, false, false, false, false] p6s1y 2
+          (by decide) (by decide) off_silent_6_1_a2 (by decide) hf
+      · simp at ha
+
+theorem off_silent_8_1_a1 (b : List Bool) (hb : b ∈ a5Prefix)
+    (hoffb : satOfBits b = false) :
+    patIdx [1, 2] b ≠ patIdx [1, 2] [false, true, false, false, false, false, false, false] := by
+  rcases List.mem_cons.mp hb with rfl | hb
+  · exact absurd hoffb (by decide)
+  · rcases List.mem_cons.mp hb with rfl | hb
+    · decide
+    · rcases List.mem_cons.mp hb with rfl | hb
+      · exact absurd hoffb (by decide)
+      · simp at hb
+
+theorem off_silent_8_1_a2 (b : List Bool) (hb : b ∈ a5Prefix)
+    (hoffb : satOfBits b = false) :
+    patIdx [0, 2] b ≠ patIdx [0, 2] [true, false, false, false, false, false, false, false] := by
+  rcases List.mem_cons.mp hb with rfl | hb
+  · decide
+  · rcases List.mem_cons.mp hb with rfl | hb
+    · decide
+    · rcases List.mem_cons.mp hb with rfl | hb
+      · exact absurd hoffb (by decide)
+      · simp at hb
+
+/-- **THE (8,1) WALL, ENTERING-POINT ∅-READING:** no ON point of the A5
+prefix cert forces the entering point 10100000 at the w = 2 class. -/
+theorem g2_s1_wall_8_1 :
+    ¬ ∃ a : List Bool, a ∈ a5Prefix ∧ satOfBits a = true ∧ G2Forced a5Prefix 2 a pA5 := by
+  rintro ⟨a, ha, hsat, hf⟩
+  rcases List.mem_cons.mp ha with rfl | ha
+  · exact rowLeaf_dodges a5Prefix [1, 2] [false, true, false, false, false, false, false, false]
+      pA5 2 (by decide) (by decide) off_silent_8_1_a1 (by decide) hf
+  · rcases List.mem_cons.mp ha with rfl | ha
+    · exact absurd hsat (by decide)
+    · rcases List.mem_cons.mp ha with rfl | ha
+      · exact rowLeaf_dodges a5Prefix [0, 2] [true, false, false, false, false, false, false, false]
+          pA5 2 (by decide) (by decide) off_silent_8_1_a2 (by decide) hf
+      · simp at ha
+
+/-! ### 7. THE HONESTY (the standing scope, with the machine-checked witness)
+
+- **F-G2c RESPECTED**: every supply statement in this file is SCOPED
+  (`OrFnDatumW` / `SelDagOneW`); the support-free clause is exhibited FALSE
+  at (6,2) twice (§5), never claimed. The two readings DIVERGE at the
+  banked window — kernel-checked below (`scoped_and_support_free_diverge`):
+  the scoped clause HOLDS at (6,2) while the support-free clause FAILS, so
+  the scoping repair is load-bearing, not cosmetic.
+- **F-G2d NAMED, NOT CLAIMED IN LEAN**: the necessity direction (nothing
+  beyond the banked supplied sets is forced — forced == supplied at all 13
+  sampled readings) is the pin's Python cross-check; this file banks the
+  SUFFICIENCY direction only (FORCED → supply, fully general).
+- **F-G2e STANDING**: an invariant cert at the tracked parameters (s ≥ 2)
+  with an empty supplied set and a NONEMPTY cert-correct class would kill
+  even the re-scoped uniform push; no such cert is claimed absent here.
+- **U_CERT NAMED, NOT CLAIMED**: the cert-shape universal (some ON point
+  satisfies FORCED at every invariant cert) is G4's territory. §4's
+  conditional consumes it AS A HYPOTHESIS; §6b banks it ONLY at the emitted
+  windows' supplied sets, from the banked family members (a6 at (6,2), a8
+  at the A5 w=1 windows).
+- **THE s=1 WALL NAMED**: at (6,1)/(8,1) (w = 2) the condition reads EMPTY
+  at the entering points (dodger exhibits, banked); the w = 1 A5 windows
+  SUPPLY (banked). Supply is a (cert, w)-level property — F-A1's finding,
+  now with the pinned mechanism; the cert GROWS with the rung (cert =
+  A[:-1]), which is exactly how (6,1) differs from (6,2).
+- **(8,2)-SINGLE**: the pair-class cell is VACUOUS (no cert-correct ≤3-leaf
+  OR-function exists — the banked F-A3 rule: never a datum); named in the
+  comments at §6's literals, not formalized here.
+- **THE LEAF-SEMANTICS PIN RESPECTED**: leaves are arbitrary Boolean
+  functions on nodup wire lists (the FULL truth table, `midEvalR`/`patIdx`
+  MSB-first over the list order — BridgeAc0R's banked encoding, never
+  re-invented); the truth-table class is strictly richer than the
+  literal-subcube reading (F-G2b does not fire: the forced-leaf form was
+  re-derived on the pinned class and §6's row-checks close on it).
+- **SCOPE OF EXACTNESS**: the window literals are exact ONLY at these tiny
+  windows (n ∈ {6,8}, w ∈ {1,2}, s ≤ 3, the class enumerated); out of
+  window: Lean quantifiers, larger n.
+- **NO P = NP claim and NO P ≠ NP claim of any kind is made in this file
+  or downstream. NO P vs NP claim anywhere.** -/
+
+/-- **THE MACHINE-CHECKED DIVERGENCE (F-G2c's witness, packaged):** at the
+banked window (6,2) the SCOPED datum HOLDS (the entering point's supply at
+rung 2, from §6b) while the SUPPORT-FREE datum FAILS (§5's trivial-dodger
+exhibit) — the scoping repair is exactly what separates a satisfiable
+hypothesis from an unsatisfiable-as-quantified one. -/
+theorem scoped_and_support_free_diverge :
+    OrFnDatumW 2 2 cert6 p6 ∧ ¬ OrFnDatum 2 cert6 p6 :=
+  ⟨window_6_2_supply_entering 2, support_free_OrFnDatum_fails_6_2⟩

@@ -130,16 +130,23 @@ def point_name(n, s):
 
 
 def mem_chain(idx, total):
-    """the Or-chain proving membership at position idx of a total-list."""
-    return 'Or.' + '.inr (' * (total - 1 - idx) + 'Or.inl rfl' + ')' * (total - 1 - idx)
+    """the Or-chain as a parenthesized term (argument-safe)."""
+    s = 'Or.inl rfl'
+    for _ in range(total - 1 - idx):
+        s = 'Or.inr (%s)' % s
+    return '(%s)' % s
 
 
 A4 = ['0100', '0000', '1000', '1001', '0101', '1010',
       '0110', '0001', '0010', '1100']
-ON4 = ['0100', '1000', '0101']
+ONSET4 = ['0100', '0101', '0110', '0111', '1000']  # the window T-table's ON set
+ON4 = ['0100', '1000', '0101']                    # the DEPTH cert's on-points
 OFF4 = ['0000', '1001', '1010']
 A5 = ['01000', '00000', '10000', '10100', '01100', '11000']
-ON5 = ['01000', '10000', '01100']
+ONSET5 = ['01' + t for t in ('000', '001', '010', '011', '100', '101',
+                             '110', '111')] + \
+         ['100' + t for t in ('00', '01', '10', '11')]
+ON5 = ['01000', '10000', '01100']                 # the DEPTH cert's on-points
 OFF5 = ['00000', '10100', '11000']
 OFF4W3 = ['0000', '1001', '1010', '0001', '0010', '1100']
 A4CERT = A4[:6]
@@ -167,12 +174,12 @@ def pt_defs():
     out.append('/-- The sat pins: the emitted cert points\' `satOfBits`')
     out.append('values (the window T-table\'s statuses, kernel-checked). -/')
     for s in A4:
-        val = 'true' if s in ON4 else 'false'
+        val = 'true' if s in ONSET4 else 'false'
         out.append('theorem sat4_%s : satOfBits %s = %s := by decide'
                    % (s, point_name(4, s), val))
     out.append('')
     for s in A5:
-        val = 'true' if s in ON5 else 'false'
+        val = 'true' if s in ONSET5 else 'false'
         out.append('theorem sat5_%s : satOfBits %s = %s := by decide'
                    % (s, point_name(5, s), val))
     return '\n'.join(out)
@@ -222,10 +229,10 @@ def cert_defs():
     out.append('')
     out.append('/-- The hard ON points are cert members. -/')
     out.append('theorem on4_mem_cert4 : on4 ∈ cert4 :=')
-    out.append('  List.mem_cons.mpr %s' % mem_chain(2, len(A4CERT)))
+    out.append('  List.mem_cons.mpr (%s)' % mem_chain(2, len(A4CERT)))
     out.append('')
     out.append('theorem on5_mem_cert5 : on5 ∈ cert5 :=')
-    out.append('  List.mem_cons.mpr %s' % mem_chain(2, len(A5CERT)))
+    out.append('  List.mem_cons.mpr (%s)' % mem_chain(2, len(A5CERT)))
     out.append('')
     out.append("/-- The OFF points' sat pins, packaged (the vacuity bridge's")
     out.append('consumed form). -/')
@@ -243,7 +250,7 @@ def mem_bridge(lst, cert, cert_items, offs):
          '  intro a ha']
     for k in range(len(off_pos)):
         L.append('  rcases List.mem_cons.mp ha with rfl | ha')
-        L.append('  · exact List.mem_cons.mpr %s'
+        L.append('  · exact (List.mem_cons.mpr %s)'
                  % mem_chain(off_pos[k][0], len(cert_items)))
         if k == len(off_pos) - 1:
             L.append('  · simp at ha')
@@ -266,8 +273,10 @@ def sat_off_lemma(name, lst, cert_items, offs, pin):
 def main():
     upto = int(sys.argv[1]) if len(sys.argv) > 1 else 6
     D = get_data()
-    part1 = open(os.path.join(HERE, 'block5x_part1.txt'), encoding='utf-8').read()
-    part2 = open(os.path.join(HERE, 'block5x_part2.txt'), encoding='utf-8').read()
+    part1 = open(os.path.join(HERE, 'block5x_part1.txt'),
+                 encoding='utf-8-sig').read()
+    part2 = open(os.path.join(HERE, 'block5x_part2.txt'),
+                 encoding='utf-8-sig').read()
     text = part1 + part2
     subs = {
         '@PTDEFS@': pt_defs(),
