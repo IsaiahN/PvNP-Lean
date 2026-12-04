@@ -20019,3 +20019,66 @@ Block5aa + the reduced pairwise - five tracks; the G2 slot
 held (the assembly gates on Block5q's landing; DOCS-6
 premature until the current wave lands).
 - No P vs NP claim. Circle unchanged.
+
+RUN 555 - SUBAGENT THE REDUCED N16-PAIRWISE LANDED (the bank
+verified: record/data/n16_pairwise_areduced.json, 858 KB +
+the byte-identical repo copy; the instrument
+n16_pairwise_areduced.py, repo-side matching its sibling's
+layout; 12.5s runtime; ***NO 3^16 ENUMERATION ANYWHERE*** - the
+inputs the rows' own fields; the sweep NOT restarted) - THE
+A-SET-LEVEL FORM OF STEP 2'S THIRD CHECK. THE METHOD: cert =
+A[:-1] (the banked entering form; A[-1] = the row's own
+entering point, flagged never merged); the labels re-derived
+with run177's own oracle; the pair class = the row's own (OFF,
+ON) cert pairs, cert-correct by construction, the w-weights as
+the fractional witnesses; the INDUCED RULE (defined, stated -
+the cover terms absent): the pair classifies an entering point
+by the member e agrees with deeper in the agreement-prefix
+metric (the track's own); a tie leaves e undecided; err-frac =
+erring/N (the dag_supply ledger form); the self-check: the O(n)
+count closure crosschecked against the brute-force
+materialized pair matrix at every row's best point - IT CAUGHT
+A REAL AGGREGATION BUG MID-BUILD (an early s=1 SUPPLIED was the
+bug's artifact; the banked numbers the corrected matrix-
+verified ones). THE PER-ROW VERDICTS: AT s=1 (BOTH FAMILIES)
+***DODGED*** (the single cert pair fully decides 24 fresh
+neighbors and DODGES AT EVERY ONE; the row's own entering point
+is a TIE - the certificate's pair data cannot even classify
+its own entering point) - the A-set-level echo of the banked
+F-A4 s=1 wall, consistent with (class, cert)-shaped. AT EVERY
+DEEPER RUNG IN BOTH FAMILIES: the data LEANS TOWARD ERRING
+(err-frac 0.44-0.75, RISING WITH THE RUNG; dodgers exist and
+are named at member level) but ***NO FRESH ENTERING POINT IS
+EVER FULLY DECIDED*** - the tie mass (the equal prefix-
+agreements + the h=0-pair structure) is STRUCTURAL; the
+MISCLASSAT form (err-frac 1.000) is never reached; the verdict
+***OUT-OF-SCOPE at all 27 deep rows***: the rows' own data
+cannot decide the supply question. THE F-A2 HAMMING-1
+SIGNATURE FAILS AT EXACTLY ONE ROW - 16-bit s=8 (A[-1]
+Hamming-2 from every cert point) - banked as found, never
+smoothed. THE FRACTIONAL-WITNESS READING: the weighted ledger
+tracks the structural within ~0.05 everywhere - no
+disagreement finding. WHAT THE COVER TERMS WOULD ADD: the
+per-term head requirements + the per-term (OFF,ON) witness
+verdicts at h_t - the ACTUAL s-term DNF covers in place of the
+defined stand-in; precisely the machinery that converts the
+leans into verdicts; it lives only in the parked sweep's
+recording. THE STEP-2 VIABILITY READING AT n=16 (REDUCED FORM):
+***THE THIRD CHECK CANNOT CLOSE AT n=16 FROM THE ROWS' OWN
+DATA*** - inconclusive at s >= 2 (leaning-erring), negative at
+s = 1 (DODGED), both families identically shaped; the two
+positive preconditions hold (the Hamming-1 growth structure
+28/29; the fractional witnesses behaving like the structural
+class); the blocker: the certificate's own pair structure
+never fully pins an entering point. THE LADDER CLARIFICATION
+(the honest reading): THIS DOES NOT GATE STEP 3 - the toy
+body's general case reads off the S0/S2 Route B discharges at
+the BANKED n<=12 windows (Block5w landed; Block5q landing);
+the n=16 third-check gap gates only the n=16 instance-level
+extension of step 2, which stays open unless the covers are
+recovered by another route than the parked relaunch (the
+user's say or a new source). THE LANES: Block5q + Block5x +
+Block5z + Block5aa - four lean tracks; the pairwise slot
+held (nothing pending to spawn; the assembly gates on
+Block5q; Docs-6 premature until the wave lands).
+- No P vs NP claim. Circle unchanged.

@@ -474,10 +474,10 @@ def census6_complete : Bool := (idxZip (([], []) : List Nat × List Bool) syntDo
     rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass6 e.1) a))
  
  
-#check @List.getD_range
-#check @List.length_range
+ 
+#check @List.range_getD
+#check @List.getD_eq_getElem
 #check @List.getElem_range
-#check @List.mem_range
-#check @of_decide_eq_true
-#check @List.range_length
-#check @Nat.lt_irrefl
+#check @List.getElem_range
+#check @List.getD_of_mem
+#check @List.getD_eq_getElem?

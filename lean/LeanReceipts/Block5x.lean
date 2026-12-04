@@ -547,29 +547,29 @@ cert contains its own OFF points — the vacuity bridge). -/
 theorem offCert4_mem_cert4 : ∀ a ∈ offCert4, a ∈ cert4 := by
   intro a ha
   rcases List.mem_cons.mp ha with rfl | ha
-  · exact (List.mem_cons.mpr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))))
+  · exact List.mem_cons.mpr (Or.inr (Or.inl ((rfl : pA4_0000 = pA4_0000))))
   rcases List.mem_cons.mp ha with rfl | ha
-  · exact (List.mem_cons.mpr (Or.inr (Or.inr (Or.inl rfl))))
+  · exact List.mem_cons.mpr (Or.inr (Or.inr (Or.inr (Or.inl ((rfl : pA4_1001 = pA4_1001))))))
   rcases List.mem_cons.mp ha with rfl | ha
-  · exact (List.mem_cons.mpr (Or.inl rfl))
+  · exact List.mem_cons.mpr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ((rfl : pA4_1010 = pA4_1010))))))))
   · simp at ha
 
 theorem offCert5_mem_cert5 : ∀ a ∈ offCert5, a ∈ cert5 := by
   intro a ha
   rcases List.mem_cons.mp ha with rfl | ha
-  · exact (List.mem_cons.mpr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))))
+  · exact List.mem_cons.mpr (Or.inr (Or.inl ((rfl : pA5_00000 = pA5_00000))))
   rcases List.mem_cons.mp ha with rfl | ha
-  · exact (List.mem_cons.mpr (Or.inr (Or.inr (Or.inl rfl))))
+  · exact List.mem_cons.mpr (Or.inr (Or.inr (Or.inr (Or.inl ((rfl : pA5_10100 = pA5_10100))))))
   rcases List.mem_cons.mp ha with rfl | ha
-  · exact (List.mem_cons.mpr (Or.inl rfl))
+  · exact List.mem_cons.mpr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ((rfl : pA5_11000 = pA5_11000))))))))
   · simp at ha
 
 /-- The hard ON points are cert members. -/
 theorem on4_mem_cert4 : on4 ∈ cert4 :=
-  List.mem_cons.mpr ((Or.inr (Or.inr (Or.inr (Or.inl rfl)))))
+  List.mem_cons.mpr (Or.inr (Or.inr (Or.inl ((rfl : on4 = pA4_1000)))))
 
 theorem on5_mem_cert5 : on5 ∈ cert5 :=
-  List.mem_cons.mpr ((Or.inr (Or.inr (Or.inr (Or.inl rfl)))))
+  List.mem_cons.mpr (Or.inr (Or.inr (Or.inl ((rfl : on5 = pA5_10000)))))
 
 /-- The OFF points' sat pins, packaged (the vacuity bridge's
 consumed form). -/
