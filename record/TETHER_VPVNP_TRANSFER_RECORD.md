@@ -19659,3 +19659,17 @@ discipline will change that); no enumeration-shaped processes.
 CHECK: no unsplit grinds. THE BOARD: Block5q + Block5x + G2-PREP
 + N16-EXT - four tracks, all proof-path.
 - No P vs NP claim. Circle unchanged.
+
+RUN 547 - THE USER'S PRIORITY CALL BANKED: N16-EXT PARKED (not
+blocking the proof - it informs step 2's n=16 viability reading
+but gates nothing; the Route B discharges and the banked data
+carry step 2's checks). THE PARK NUDGE SENT
+(ses_dbf1e695dffeZDrATLiYajEF6z: finish only if seconds from a
+result, bank any partial labeled partial, do NOT spawn further
+work, the lane stays parked - a later beat may resume it only if
+it becomes a proof-path gate). THE BOARD AFTER THE PARK: Block5q
+(the S2 discharge, recompiling) + Block5x (the frontier receipts,
+restarting under the early-write discipline) + G2-PREP (the pin,
+the instrument alive) - THREE PROOF-PATH TRACKS ONLY. The
+heartbeat's lane table updates at its next natural refresh.
+- No P vs NP claim. Circle unchanged.
