@@ -21105,3 +21105,26 @@ persist). THE DISCIPLINES STAND: the kernel is the arbiter; no
 P vs NP claim; the sweep parked; early writes + redirected
 output.
 - No P vs NP claim. Circle unchanged.
+
+RUN 593 - THE PAGES-BUILD FAILURE FIXED (the user's direct
+request). THE DIAGNOSIS: the "pages build and deployment / build"
+run failed at the CHECKOUT step (exit 128) with the error "No url
+found for submodule path 'lean/.lake/packages/Cli' in
+.gitmodules" - lake's ENTIRE dependency tree (9 packages: Cli,
+LeanSearchClient, Qq, aesop, batteries, importGraph, mathlib,
+plausible, proofwidgets) had been committed as PHANTOM GITLINKS
+(mode 160000, no .gitmodules) plus 20 build artifacts (the .c/
+.hash/.setup.json outputs) - 29 tracked files under lean/.lake;
+the Linux checkout of the pages runner cannot resolve a gitlink
+without a .gitmodules URL, so EVERY push since the tracking
+began failed the pages build. THE FIX: git rm -r --cached
+lean/.lake (all 29 untracked; THE LOCAL FILES INTACT - the
+oleans/ileans preserved for the fast compiles) + a .gitignore
+carrying lean/.lake/ + commit 75fccff pushed. THE VERIFICATION:
+gitlinks remaining: 0; the pages run 47402122258 on 75fccff
+COMPLETED SUCCESS - the site deploys again. THE HYGIENE NOTE:
+the phantom-submodule class is the git-level sibling of the
+sync-hazard (build artifacts entering the repo); the .gitignore
+is the prevention. THE BLOCK5Q LANE: unaffected - the chunked
+fix is on disk, the CheckDataA diagnostic is mid-flight.
+- No P vs NP claim. Circle unchanged.
