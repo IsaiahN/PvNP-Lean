@@ -256,18 +256,18 @@ theorem reachDown_iff (gs : List DagGate) (outs : List Nat)
         rcases hr with hout | ⟨i', hji, hilt, _, _⟩
         · exact absurd (houtb k hout) hk
         · exact absurd hilt (by omega)
-  | succ i' =>
+  | succ i' ih =>
     intro acc hilen hmem hbicond
     have hilt : i' < gs.length := by omega
     have hrw : reachDown gs outs (i' + 1) acc
         = reachDown gs outs i' (reachStep gs outs i' acc) := rfl
     rw [hrw]
-    by_cases hc : decide (i' ∈ outs) || acc.any (fun k => refEdge gs k i') = true
+    by_cases hc : (decide (i' ∈ outs) || acc.any (fun k => refEdge gs k i')) = true
     · -- the fold step PREPENDS i'
       have hrstep : reachStep gs outs i' acc = i' :: acc := by
-        simp only [reachStep, hc, cond_true_eq]
+        rw [reachStep, hc, cond_true_eq]
       rw [hrstep]
-      refine IH (i' :: acc) (by omega) ?_ ?_
+      refine ih (i' :: acc) (by omega) ?_ ?_
       · -- the membership invariant for the prepended set
         intro k hk
         rcases List.mem_cons.mp hk with rfl | hak
@@ -277,7 +277,7 @@ theorem reachDown_iff (gs : List DagGate) (outs : List Nat)
       · -- the biconditional for the prepended set
         intro k hkle hklt
         by_cases hki : k = i'
-        · subst hki
+        · rw [hki]
           constructor
           · -- membership is unconditional (i' was prepended); the content is
             -- the derivation of ReachStep i' from the fold condition
@@ -292,9 +292,8 @@ theorem reachDown_iff (gs : List DagGate) (outs : List Nat)
               have hrefm' : atIdx gs m = DagGate.ref i' :=
                 (refEdge_iff gs m i').mp hrefm
               have hRm : ReachL gs outs m :=
-                (reachL_iff gs outs m).mp (hbicond m hmb.1 hmb.2)
-              exact (reachL_iff gs outs i').mpr
-                (Or.inr ⟨m, by omega, hmb.2, hrefm', hRm⟩)
+                (reachL_iff gs outs m).mpr ((hbicond m hmb.1 hmb.2).mp hm)
+              exact Or.inr ⟨m, by omega, hmb.2, hrefm', hRm⟩
           · -- the backward direction is trivial: i' was prepended
             intro _
             exact List.mem_cons.mpr (Or.inl rfl)
@@ -308,22 +307,31 @@ theorem reachDown_iff (gs : List DagGate) (outs : List Nat)
           · intro hr
             exact Or.inr ((hbicond k (by omega) hklt).mpr hr)
     · -- the fold step KEEPS acc
-      have hcf : decide (i' ∈ outs) || acc.any (fun k => refEdge gs k i') = false := by
-        cases hd : decide (i' ∈ outs) || acc.any (fun k => refEdge gs k i') with
-        | true => exact absurd hd hc
-        | false => rfl
+      have hcf : (decide (i' ∈ outs) || acc.any (fun k => refEdge gs k i')) = false := by
+        cases hd : decide (i' ∈ outs) with
+        | true =>
+          rw [hd] at hc
+          simp at hc
+        | false =>
+          rw [Bool.false_or]
+          cases hA : acc.any (fun k => refEdge gs k i') with
+          | true =>
+            rw [hA] at hc
+            simp at hc
+          | false => rfl
       have hrstep : reachStep gs outs i' acc = acc := by
-        simp only [reachStep, hcf, cond_false_eq]
+        rw [reachStep, hcf, cond_false_eq]
       rw [hrstep]
-      refine IH acc (by omega) (fun k hk => ⟨by omega, (hmem k hk).2⟩) ?_
+      refine ih acc (by omega)
+        (fun k hk => ⟨Nat.le_of_succ_le (hmem k hk).1, (hmem k hk).2⟩) ?_
       intro k hkle hklt
       by_cases hki : k = i'
-      · subst hki
+      · rw [hki]
         constructor
         · -- i' is NOT in the kept set
           intro hkin
-          obtain ⟨hle, _⟩ := hmem k hkin
-          omega
+          obtain ⟨hle, _⟩ := hmem i' hkin
+          exact absurd hle (by omega)
         · -- and ReachStep i' is FALSE (else the fold step would have fired)
           intro hr
           exfalso
@@ -332,7 +340,7 @@ theorem reachDown_iff (gs : List DagGate) (outs : List Nat)
             exact absurd hc (by rw [hd]; simp)
           · have hmin : i' + 1 ≤ m := by omega
             have hmAcc : m ∈ acc :=
-              (hbicond m hmin hm2).mp ((reachL_iff gs outs m).mp hm4)
+              (hbicond m hmin hm2).mpr ((reachL_iff gs outs m).mp hm4)
             have hanyT : acc.any (fun k => refEdge gs k i') = true :=
               List.any_eq_true.mpr ⟨m, hmAcc, (refEdge_iff gs m i').mpr hm3⟩
             exact absurd hc (by rw [hanyT]; simp)
@@ -342,8 +350,8 @@ theorem reachDown_iff (gs : List DagGate) (outs : List Nat)
 theorem reachSet_correct (gs : List DagGate) (outs : List Nat)
     (hwf : DagWf gs) (houtb : ∀ j ∈ outs, j < gs.length) (j : Nat) :
     j ∈ reachDown gs outs gs.length [] ↔ ReachL gs outs j := by
-  have h1 := reachDown_iff gs outs hwf houtb gs.length []
-    (by intro k hk; exact absurd hk (List.not_mem_nil k))
+  have h1 := reachDown_iff gs outs hwf houtb gs.length [] (Nat.le_refl _)
+    (by intro k hk; simp at hk)
     (by intro k h1 h2; exact absurd h2 (by omega)) j
   refine h1.trans ?_
   exact (reachL_iff gs outs j).symm
@@ -367,7 +375,7 @@ instance reachDagDecidable (c : Ac0Dag) (j : Nat) : Decidable (ReachDag c j) := 
     | false => isFalse (fun h => of_decide_eq_false hdec (hiff.mp h))
 
 /-- The decidability datum, in theorem form. -/
-theorem reachDag_decidable (c : Ac0Dag) (j : Nat) : Decidable (ReachDag c j) :=
+def reachDag_decidable (c : Ac0Dag) (j : Nat) : Decidable (ReachDag c j) :=
   inferInstance
 
 /-! ### 3. THE BANKED INSTANTIATIONS -/
@@ -452,7 +460,7 @@ theorem upEx_notReach1 : ¬ ReachDag upEx 1 := by
   rcases reachDag_inv upEx 1 h with hout | ⟨i, hji, hilt, href, _⟩
   · rw [upEx_outs] at hout
     simp at hout
-  · have hi2 : i = 2 := by omega
+  · have hi2 : i = 2 := by rw [upEx_len] at hilt; omega
     subst hi2
     rw [upEx_gate2] at href
     exact DagGate.noConfusion href
@@ -517,11 +525,10 @@ theorem danglingEx_notReach0 : ¬ ReachDag danglingEx 0 := by
   · intro hout
     rw [danglingEx_outs] at hout
     simp at hout
-  · intro i _ hi _
-    have hi1 : i = 1 := by omega
+  · intro i h0 hi hEq
+    have hi1 : i = 1 := by rw [show danglingEx.gates.length = 2 from rfl] at hi; omega
     subst hi1
-    rw [danglingEx_gate1]
-    intro hEq
+    rw [danglingEx_gate1] at hEq
     exact DagGate.noConfusion hEq
 
 /-! #### 3d. THE CUT-EXHIBIT EXCLUSION (the repair's falsifier pre-check) -/
@@ -537,7 +544,7 @@ theorem cutEx_notReach1 : ¬ ReachDag cutEx 1 := by
   rcases reachDag_inv cutEx 1 h with hout | ⟨i, hji, hilt, href, _⟩
   · rw [cutEx_outs] at hout
     simp at hout
-  · have hi2 : i = 2 := by omega
+  · have hi2 : i = 2 := by rw [cutEx_len] at hilt; omega
     subst hi2
     rw [cutEx_gate2] at href
     exact DagGate.noConfusion href
@@ -552,9 +559,17 @@ theorem cutEx_notReach0 : ¬ ReachDag cutEx 0 := by
   rcases reachDag_inv cutEx 0 h with hout | ⟨i, hji, hilt, href, hrec⟩
   · rw [cutEx_outs] at hout
     simp at hout
-  · have hi1 : i = 1 := by omega
-    subst hi1
-    exact cutEx_notReach1 hrec
+  · rw [cutEx_len] at hilt
+    cases i with
+    | zero => exact absurd hji (by omega)
+    | succ i' =>
+      cases i' with
+      | zero => exact cutEx_notReach1 hrec
+      | succ i'' =>
+        have hi0 : i'' = 0 := by omega
+        subst hi0
+        rw [cutEx_gate2] at href
+        exact DagGate.noConfusion href
 
 /-- The whole banked cut `cutEx_S = [0]` is unreachable — the repaired form's
 side condition excludes the refutation exhibit wholesale. -/
@@ -603,7 +618,7 @@ theorem dagLookup_coherent_aux (a : List Bool) :
   induction gs with
   | nil =>
     intro off f _ i h1 h2
-    exact absurd h2 (by omega)
+    exact absurd h2 (by simp only [List.length_nil, Nat.add_zero]; omega)
   | cons G rest ih =>
     intro off f hwf i h1 h2
     have hlen : (G :: rest).length = rest.length + 1 := rfl
@@ -618,11 +633,11 @@ theorem dagLookup_coherent_aux (a : List Bool) :
     rcases Nat.eq_or_lt_of_le h1 with h0 | h0
     · subst h0
       rw [Nat.sub_self, atIdx_zero]
-      show updF f off (dagGateVal G a f) off
-          = dagGateVal G a (dagLookup a rest (off + 1)
-              (updF f off (dagGateVal G a f)))
+      have hL := dagLookup_past a rest (off + 1)
+          (updF f off (dagGateVal G a f)) off (by omega)
+      rw [hL, updF_self]
       cases G with
-      | leaf g => rw [updF_self]
+      | leaf g => rfl
       | ref j =>
         have hj : j < off := by
           have h0' := hwf 0 (by rw [hlen]; omega) j rfl
@@ -631,9 +646,7 @@ theorem dagLookup_coherent_aux (a : List Bool) :
           have hp := dagLookup_past a rest (off + 1) (updF f off (f j)) j (by omega)
           have hne : ¬ (j = off) := by omega
           simpa [updF, hne] using hp
-        show updF f off (f j) off
-            = (dagLookup a rest (off + 1) (updF f off (f j))) j
-        rw [updF_self, hpast]
+        rw [dagGateVal_ref, dagGateVal_ref, hpast]
     · have hsplit : i - off = (i - (off + 1)) + 1 := by omega
       rw [hsplit, atIdx_succ]
       exact ih (off + 1) (updF f off (dagGateVal G a f)) hrest i (by omega) (by omega)
@@ -648,7 +661,8 @@ theorem dagLookup_coherent (a : List Bool) (gs : List DagGate) (hwf : DagWf gs)
     intro p hp j hj
     have := hwf p hp j hj
     omega
-  have h := dagLookup_coherent_aux a gs 0 (fun _ => false) hpro i (Nat.zero_le i) hi
+  have h := dagLookup_coherent_aux a gs 0 (fun _ => false) hpro i (Nat.zero_le i)
+    (by omega)
   rw [Nat.sub_zero] at h
   exact h
 
@@ -681,7 +695,7 @@ theorem dagCutLookup_coherent_aux (a : List Bool) :
   induction gs with
   | nil =>
     intro S off fc _ i h1 h2
-    exact absurd h2 (by omega)
+    exact absurd h2 (by simp only [List.length_nil, Nat.add_zero]; omega)
   | cons G rest ih =>
     intro S off fc hwf i h1 h2
     have hlen : (G :: rest).length = rest.length + 1 := rfl
@@ -697,10 +711,10 @@ theorem dagCutLookup_coherent_aux (a : List Bool) :
     rcases Nat.eq_or_lt_of_le h1 with h0 | h0
     · subst h0
       rw [Nat.sub_self, atIdx_zero]
-      show cond (decide (off ∈ S)) false (dagGateVal G a fc)
-          = cond (decide (off ∈ S)) false
-              (dagGateVal G a (dagCutLookup a rest S (off + 1)
-                (updF fc off (cond (decide (off ∈ S)) false (dagGateVal G a fc)))))
+      have hL := dagCutLookup_past a rest S (off + 1)
+          (updF fc off (cond (decide (off ∈ S)) false (dagGateVal G a fc))) off
+          (by omega)
+      rw [hL, updF_self]
       cases G with
       | leaf g => rfl
       | ref j =>
@@ -713,11 +727,7 @@ theorem dagCutLookup_coherent_aux (a : List Bool) :
               (updF fc off (cond (decide (off ∈ S)) false (fc j))) j (by omega)
           have hne : ¬ (j = off) := by omega
           simpa [updF, hne] using hp
-        show cond (decide (off ∈ S)) false (fc j)
-            = cond (decide (off ∈ S)) false
-                ((dagCutLookup a rest S (off + 1)
-                  (updF fc off (cond (decide (off ∈ S)) false (fc j)))) j)
-        rw [hpast]
+        rw [dagGateVal_ref, dagGateVal_ref, hpast]
     · have hsplit : i - off = (i - (off + 1)) + 1 := by omega
       rw [hsplit, atIdx_succ]
       exact ih S (off + 1) _ hrest i (by omega) (by omega)
@@ -732,7 +742,7 @@ theorem dagCutLookup_coherent (a : List Bool) (gs : List DagGate) (S : List Nat)
     have := hwf p hp j hj
     omega
   have h := dagCutLookup_coherent_aux a gs S 0 (fun _ => false) hpro i
-    (Nat.zero_le i) hi
+    (Nat.zero_le i) (by omega)
   rw [Nat.sub_zero] at h
   exact h
 
@@ -745,7 +755,9 @@ theorem dagCutLookup_true (a : List Bool) :
         dagLookup a gs off f k = true := by
   intro gs
   induction gs with
-  | nil => intro S off fc f hinv k _; exact hinv k
+  | nil =>
+    intro S off fc f hinv k hk
+    exact hinv k hk
   | cons G rest ih =>
     intro S off fc f hinv k h
     have hstepC : dagCutLookup a (G :: rest) S off fc
@@ -759,8 +771,7 @@ theorem dagCutLookup_true (a : List Bool) :
     intro k' hk'
     by_cases hko : k' = off
     · subst hko
-      simp only [updF] at hk' ⊢
-      rw [if_pos rfl, if_pos rfl] at hk' ⊢
+      rw [updF_self] at hk' ⊢
       cases hd : decide (off ∈ S) with
       | true =>
         rw [hd, cond_true_eq] at hk'
@@ -771,7 +782,7 @@ theorem dagCutLookup_true (a : List Bool) :
         | leaf g => exact hk'
         | ref j => exact hinv j hk'
     · simp only [updF] at hk' ⊢
-      rw [if_neg hko, if_neg hko] at hk' ⊢
+      rw [if_neg hko] at hk' ⊢
       exact hinv k' hk'
 
 /-- **THE CUT-RESOLVED VALUE'S LOWERING:** if the CUT value of gate `i` is

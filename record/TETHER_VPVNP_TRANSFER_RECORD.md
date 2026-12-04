@@ -18090,3 +18090,27 @@ the n=8 s=2 vacuity named). THE LANES: K7 (near landing) + Block5p
 the sweep (3 workers) - the board full; the milestone: the S2
 Route B's discharge at the sampled windows.
 - No P vs NP claim. Circle unchanged.
+
+RUN 501 - THE SELF-AUDIT PROTOCOL RUN (the eight checks) + THE
+HEARTBEAT REFRESHED (the freshness self-check fired: the header
+5-6 runs stale): (1) THE LANDING CHECK: no new background-results
+(the lanes in flight). (2) THE BUNDLED-QUESTIONS SCAN: clean. (3)
+THE WATSON TRIGGER: not triggered (no stalled joints, no direction
+questions - the S2 Route B's completion spawned, the corrected
+class overturned the negative). (4) THE FRESHNESS SELF-CHECK
+FIRED -> THE HEARTBEAT REFRESHED:
+aut_23f081319001Se3LoMKCLkpXzk (20-min, next fire 21:30) carries
+the state through run 500 (the corrected intersection's
+OVERTURNED negative; the S2-ROUTEB completion spawned; the
+frontier's levers; the deep-rung datum; the hiccup diagnosis; the
+sync-hazard fix). (5) THE PARALLEL-SLOT CHECK: the board at
+capacity (7 tracks + the sweep) - no new spawns. (6) THE TIME
+AUDIT: the sweep's children at ~2.4 GB each, CPUmin 69.5 - the
+envelope fine; THE VISIBILITY ANOMALY FLAGGED: the children's
+[step] lines absent from the log tail despite the patch being
+live at their launch (the stdout routing or the loaded-module
+version - the check item next beat). (7) THE HICCUPS ASSESSMENT:
+no new hiccups (the anomaly flagged as the check item). (8) THE
+LONG-HORIZON CHECK: no unsplit grinds (the chains split; the
+frontier per-attempt).
+- No P vs NP claim. Circle unchanged.
