@@ -606,7 +606,7 @@ theorem farkasPt_cover_support (wps : List (List Bool × Nat)) (p : List Bool) (
   obtain ⟨e, he, hve⟩ := List.mem_map.mp hm
   obtain ⟨i, hi, hie⟩ := List.mem_iff_getElem.mp he
   refine ⟨⟨i, hi⟩, ?_, by simp⟩
-  show (wps[i.val]'i.isLt).1 = v
+  simp only [farkasPt, farkasPtE]
   rw [hie]
   exact hve
 
@@ -688,8 +688,8 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
       simp only [List.length_nil] at hlen
       omega
     | cons c wInit =>
-      rw [List.length_cons] at hlen
-      rw [hvs] at hcomb
+      rw [hvs] at hlen hcomb
+      simp only [List.length_cons] at hlen
       have hwInit : wInit.length = mapped.length := by omega
       -- the combination reads off per coordinate
       have hcomb' : ∀ j : farkasCoord wps,
@@ -697,7 +697,8 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
         intro j
         have hz : ((farkasSlack wps, []) :: mapped).zip (c :: wInit)
             = ((farkasSlack wps, []), c) :: mapped.zip wInit := rfl
-        rw [hz, qcomb_cons] at hcomb
+        rw [hz] at hcomb
+        simp only [qcomb_cons] at hcomb
         exact hcomb j
       -- the structure of the mapped zip's members
       have hstruct : ∀ q ∈ mapped.zip wInit,

@@ -17,13 +17,13 @@ polarity must be carried EXPLICITLY at that class.
 
 THE HONEST FORM OF THE QUESTION. Where does an INTERNAL NOT live? The banked
 `MidRich` gate's truth table already encodes OUTPUT-negation (the `tt` entries
-are arbitrary — B6's own reading: "the MidRich gate's tt encodes negation at
-the OUTPUT level"). The INTERNAL NOT is the composition's INPUT-SIDE negation:
-a gate whose value is the negated form of ANOTHER GATE'S value. This file
-introduces the atom: `DagGateN = leaf | ref j | notref j` — B5H's `DagGate`
-extended with the NEGATED REFERENCE (`notref j`: the gate's value = NOT the
-j-th earlier gate's value — the Bool.not through the lookup), with the same
-strictly-earlier order carried (`DagWfN`, the `hwfN` analogue).
+are arbitrary — the MidRich gate's tt encodes negation at the OUTPUT level).
+The INTERNAL NOT is the composition's INPUT-SIDE negation: a gate whose value
+is the negated form of ANOTHER GATE'S value. This file introduces the atom:
+`DagGateN = leaf | ref j | notref j` — B5H's `DagGate` extended with the
+NEGATED REFERENCE (`notref j`: the gate's value = NOT the j-th earlier gate's
+value — the Bool.not through the lookup), with the same strictly-earlier order
+carried (`DagWfN`, the `hwfN` analogue).
 
 THE ZERO-BIT PRICE (stated formally below, `notref_eighth_operator`). The
 notref's description price = the ref's price (the target's naming): ONE gate
@@ -204,9 +204,8 @@ Fig 12 :100-101: *"A bond that costs nothing is a bond that carries nothing."*
 The negation carries the FLIP — priced by its consequences (the polarity
 propagation below), not its bits. -/
 
-/-- **THE FLIP, DEFINITIONAL** (`notref_content` in the doc's terms): the
-notref's entire content beyond the ref is `Bool.not` — the eighth operator's
-whole body, zero bits. -/
+/-- **THE FLIP, DEFINITIONAL**: the notref's entire content beyond the ref is
+`Bool.not` — the eighth operator's whole body, zero bits. -/
 theorem notref_val_flip (j : Nat) (a : List Bool) (f : Nat → Bool) :
     dagGateValN (DagGateN.notref j) a f = !(dagGateValN (DagGateN.ref j) a f) := rfl
 
@@ -249,8 +248,9 @@ theorem length_substGate : ∀ (gs : List DagGateN) (p : Nat) (H : DagGateN),
   | cons G rest ih =>
     intro p H
     cases p with
-    | zero => rw [substGate_zero]
-    | succ p' => rw [substGate_succ, List.length_cons, List.length_cons, ih]
+    | zero => rw [substGate_zero]; rfl
+    | succ p' =>
+      rw [substGate_succ, List.length_cons, List.length_cons, ih p' H]
 
 theorem atIdx_substGate_self : ∀ (gs : List DagGateN) (p : Nat) (H : DagGateN),
     p < gs.length → atIdx (substGate gs p H) p = H := by
@@ -331,6 +331,7 @@ theorem lookupN_congr_outside (a : List Bool) (d : Nat) :
         exact hag j hjd
       | notref j =>
         have hjd : j ≠ d := hnc 0 j (by simp only [List.length_cons]; omega) (Or.inr rfl)
+        show (!(f j)) = (!(f' j))
         rw [hag j hjd]
     have hupd : ∀ k, k ≠ d → B5H.updF f off (dagGateValN G a f) k
                          = B5H.updF f' off (dagGateValN G a f') k := by
@@ -415,7 +416,8 @@ theorem lookupN_flip (a : List Bool) (j t : Nat) :
       have e2 : dagLookupN a (DagGateN.notref t :: rest) j f'
           = dagLookupN a rest (j + 1) (B5H.updF f' j (!(f' t))) := rfl
       rw [e1, e2, ← heq t]
-      exact lookupN_flip_head a t j rest f f' heq hnt hnc'
+      obtain ⟨H1, H2, H3⟩ := lookupN_flip_head a j t rest f f' heq hnt hnc'
+      exact ⟨H1, by rw [H2, H3, Bool.not_not]⟩
     · -- THE TAIL CASE: the flip gate is deeper; the head is unchanged, and its
       -- value never reads `j`, so the accumulators stay FULLY equal
       have hlt : off < j := by omega
@@ -427,7 +429,9 @@ theorem lookupN_flip (a : List Bool) (j t : Nat) :
         cases G with
         | leaf g => rfl
         | ref k => exact heq k
-        | notref k => rw [heq k]
+        | notref k =>
+          show (!(f k)) = (!(f' k))
+          rw [heq k]
       have hacc : ∀ k, B5H.updF f off (dagGateValN G a f) k
                   = B5H.updF f' off (dagGateValN G a f') k := by
         intro k
@@ -467,7 +471,8 @@ theorem wfN_subst (gs : List DagGateN) (j t : Nat) (hj : atIdx gs j = DagGateN.r
       rw [hkt, hij]
       exact hlt
   · rw [atIdx_substGate_ne gs j (DagGateN.notref t) i hij] at hcase
-    exact hwf i hi k hcase
+    have hi' : i < gs.length := by rw [length_substGate] at hi; exact hi
+    exact hwf i hi' k hcase
 
 /-- **THE NOTREF-INSERTED VARIANT** (the deliverable's `c' = c with gate j's
 value negated`, as a genuine circuit): the same outs, the same measures, gate
@@ -477,7 +482,7 @@ def notrefVariant (c : Ac0DagN) (j t : Nat) (hjlen : j < c.gates.length)
   Ac0DagN.mk (substGate c.gates j (DagGateN.notref t)) c.outs
     (fun k hk => by
       rw [length_substGate]
-      exact hk)
+      exact c.houtb k hk)
     (wfN_subst c.gates j t hj hjlen c.hwf)
 
 theorem gates_variant (c : Ac0DagN) (j t : Nat) (hjlen : j < c.gates.length)
@@ -512,6 +517,7 @@ theorem valOfN_variant (c : Ac0DagN) (j t : Nat) (a : List Bool)
   obtain ⟨h1, _h2⟩ := lookupN_flip a j t c.gates 0 (fun _ => false) (fun _ => false)
     (fun k => rfl) (Nat.zero_le j) (by rw [Nat.sub_zero]; exact hj) hnc
     (by rw [Nat.sub_zero]; exact hjlen) hnt
+  rw [Nat.sub_zero] at h1
   refine ⟨?_, ?_⟩
   · intro m hmj hmlen
     unfold dagValOfN
@@ -541,14 +547,20 @@ theorem any_eq_axis (outs : List Nat) (vals : Nat → Bool) (j : Nat)
     outs.any vals = vals j := by
   cases hvj : vals j with
   | true =>
-    rw [hvj, List.any_eq_true]
-    exact ⟨j, hjin, rfl⟩
+    rw [List.any_eq_true]
+    exact ⟨j, hjin, hvj⟩
   | false =>
-    rw [hvj, List.any_eq_false]
+    rw [List.any_eq_false]
     intro k hk
     by_cases hke : k = j
-    · rw [hke]; exact hvj
-    · exact hrest k hk hke
+    · rw [hke, hvj]; simp
+    · rw [hrest k hk hke]; simp
+
+/-- The Bool two-value bookkeeping the kernel's forward direction consumes. -/
+theorem bool_ne_true_eq_false {b : Bool} (h : ¬(b = true)) : b = false := by
+  cases b with
+  | false => rfl
+  | true => exact absurd rfl h
 
 /-- **THE OR-KERNEL, EXACT (PROVEN — the deliverable's Bool OR flip-iff-
 decisive):** flipping ONE disjunct's value (the `notref`'s flip at the top
@@ -568,10 +580,13 @@ theorem any_flip_iff_decisive (outs : List Nat) (vals : Nat → Bool) (j : Nat) 
     · have hkex : ∃ k, k ∈ outs ∧ k ≠ j ∧ vals k = true := by
         by_contra hno
         push_neg at hno
-        exact hnd ⟨hjin, hno⟩
+        refine hnd ⟨hjin, fun k hk hke => ?_⟩
+        exact bool_ne_true_eq_false (hno k hk hke)
       obtain ⟨k, hk1, hk2, hk3⟩ := hkex
       have hflipk : (fun m => if m = j then !(vals m) else vals m) k = true := by
-        rw [if_neg hk2]; exact hk3
+        show (if k = j then !(vals k) else vals k) = true
+        rw [if_neg hk2]
+        exact hk3
       have e1 : outs.any vals = true := List.any_eq_true.mpr ⟨k, hk1, hk3⟩
       have e2 : outs.any (fun m => if m = j then !(vals m) else vals m) = true :=
         List.any_eq_true.mpr ⟨k, hk1, hflipk⟩
@@ -580,8 +595,9 @@ theorem any_flip_iff_decisive (outs : List Nat) (vals : Nat → Bool) (j : Nat) 
     · have hc : outs.any (fun m => if m = j then !(vals m) else vals m)
           = outs.any vals :=
         B5G.any_congr (fun m => if m = j then !(vals m) else vals m) vals outs
-          (fun m _ => by rw [if_neg (fun he => hjin (by rw [← he]; exact m ∈ outs by
-            rw [he] at *; exact hm))])
+          (fun m hm => by
+            show (if m = j then !(vals m) else vals m) = vals m
+            rw [if_neg (fun he => hjin (by rw [← he]; exact hm))])
       rw [hc] at hne
       exact absurd rfl hne
   · rintro ⟨hjin, hrest⟩
@@ -593,7 +609,7 @@ theorem any_flip_iff_decisive (outs : List Nat) (vals : Nat → Bool) (j : Nat) 
         show (if k = j then !(vals k) else vals k) = false
         rw [if_neg hke]
         exact hrest k hk hke
-      rw [any_eq_axis outs _ j hjin hrest']
+      rw [any_eq_axis outs (fun m => if m = j then !(vals m) else vals m) j hjin hrest']
       simp
     cases hvj : vals j with
     | false => rw [hvj] at e1 e2; simp [e1, e2]
@@ -626,6 +642,8 @@ theorem evalDagN_flip_iff_decisive (c : Ac0DagN) (j t : Nat) (a : List Bool)
                              else dagValOfN a c.gates m) := by
     rw [outs_variant]
     exact B5G.any_congr _ _ c.outs (fun m hm => by
+      show dagValOfN a (notrefVariant c j t hjlen hj).gates m
+         = (if m = j then !(dagValOfN a c.gates m) else dagValOfN a c.gates m)
       have hb := c.houtb m hm
       by_cases hmj : m = j
       · rw [hmj, h2, if_pos rfl]
@@ -650,27 +668,31 @@ theorem eval_unchanged_off_decisive (c : Ac0DagN) (j t : Nat) (a : List Bool)
     (hjlen : j < c.gates.length) (hj : atIdx c.gates j = DagGateN.ref t)
     (hnc : noReadN c.gates j) (hnd : ¬ decisiveAtN c j a) :
     evalDagN (notrefVariant c j t hjlen hj) a = evalDagN c a := by
-  have h := (evalDagN_flip_iff_decisive c j t a hjlen hj hnc).mpr hnd
   cases h1 : evalDagN c a with
   | false =>
     cases h2 : evalDagN (notrefVariant c j t hjlen hj) a with
     | false => rfl
-    | true => exact absurd h2 (by rw [h1] at h; exact h)
+    | true =>
+      exact absurd ((evalDagN_flip_iff_decisive c j t a hjlen hj hnc).mp
+        (by rw [h2, h1]; simp)) hnd
   | true =>
     cases h2 : evalDagN (notrefVariant c j t hjlen hj) a with
     | true => rfl
-    | false => exact absurd h2 (by rw [h1] at h; exact h)
+    | false =>
+      exact absurd ((evalDagN_flip_iff_decisive c j t a hjlen hj hnc).mp
+        (by rw [h2, h1]; simp)) hnd
 
 /-- The pricing sketch's second conjunct, recovered exactly: at a decisive
 point where the OR FIRES, the flipped gate's own disjunct is the firer. -/
 theorem decisive_fires (c : Ac0DagN) (j : Nat) (a : List Bool)
     (hd : decisiveAtN c j a) (hT : evalDagN c a = true) :
     dagValOfN a c.gates j = true := by
-  rw [evalDagN, List.any_eq_true] at hT
+  simp only [evalDagN] at hT
+  rw [List.any_eq_true] at hT
   obtain ⟨m, hm, hmv⟩ := hT
   by_cases hmj : m = j
-  · rw [hmj]; exact hmv
-  · exact absurd hmv (hd.2 m hm hmj)
+  · rw [← hmj]; exact hmv
+  · exact absurd hmv (by rw [hd.right m hm hmj]; simp)
 
 /-! ### 7. THE ERRS-SET POLARITY: the ON-point false-negatives and the
 OFF-point false-positives, formalized, and the sign transform -/
@@ -726,15 +748,8 @@ theorem errs_membership_inverts (c c' : Ac0DagN) (a : List Bool)
     (hflip : evalDagN c' a ≠ evalDagN c a) :
     (errsAtN c' a ↔ ¬ errsAtN c a) := by
   unfold errsAtN
-  cases hv : evalDagN c a with
-  | false =>
-    cases h2 : evalDagN c' a with
-    | true => rw [hv, h2]; simp
-    | false => exact absurd h2 (by rw [hv] at hflip; exact hflip)
-  | true =>
-    cases h2 : evalDagN c' a with
-    | false => rw [hv, h2]; simp
-    | true => exact absurd h2 (by rw [hv] at hflip; exact hflip)
+  cases hv : evalDagN c a <;> cases h2 : evalDagN c' a <;>
+    cases hl : satOfBits a <;> simp_all
 
 /-- **THE ON-SIGN TRANSFORM (PROVEN — the polarity's per-sign form):** at a
 flip point carrying an ON label, the ON-point false-negatives' membership
@@ -744,15 +759,8 @@ theorem polarity_local_on (c c' : Ac0DagN) (a : List Bool)
     (hflip : evalDagN c' a ≠ evalDagN c a) (hlab : satOfBits a = true) :
     (onErrN c a ↔ ¬ onErrN c' a) := by
   unfold onErrN
-  cases hv : evalDagN c a with
-  | false =>
-    cases h2 : evalDagN c' a with
-    | true => rw [hlab, hv, h2]; simp
-    | false => exact absurd h2 (by rw [hv] at hflip; exact hflip)
-  | true =>
-    cases h2 : evalDagN c' a with
-    | false => rw [hlab, hv, h2]; simp
-    | true => exact absurd h2 (by rw [hv] at hflip; exact hflip)
+  rw [hlab]
+  cases hv : evalDagN c a <;> cases h2 : evalDagN c' a <;> simp_all
 
 /-- **THE OFF-SIGN TRANSFORM (PROVEN):** at a flip point carrying an OFF
 label, the OFF-point false-positives' membership inverts — the errs-set's OFF
@@ -761,15 +769,8 @@ theorem polarity_local_off (c c' : Ac0DagN) (a : List Bool)
     (hflip : evalDagN c' a ≠ evalDagN c a) (hlab : satOfBits a = false) :
     (offErrN c a ↔ ¬ offErrN c' a) := by
   unfold offErrN
-  cases hv : evalDagN c a with
-  | true =>
-    cases h2 : evalDagN c' a with
-    | false => rw [hlab, hv, h2]; simp
-    | true => exact absurd h2 (by rw [hv] at hflip; exact hflip)
-  | false =>
-    cases h2 : evalDagN c' a with
-    | true => rw [hlab, hv, h2]; simp
-    | false => exact absurd h2 (by rw [hv] at hflip; exact hflip)
+  rw [hlab]
+  cases hv : evalDagN c a <;> cases h2 : evalDagN c' a <;> simp_all
 
 /-! ### 8. THE POLARITY-COLLAPSE FALSIFIER (stated, not fired) -/
 
@@ -794,18 +795,18 @@ theorem polarity_falsifier_shape (c c' : Ac0DagN) (cert : List (List Bool))
     (hcol : polarityCollapse c c' cert) :
     ∀ a ∈ cert, errsAtN c' a ↔ ¬ errsAtN c a := by
   obtain ⟨j, t, hjlen, hj, hnc, hc'eq, hdc⟩ := hcol
-  subst hc'eq
+  rw [hc'eq]
   intro a ha
-  have hflip : evalDagN c' a ≠ evalDagN c a :=
-    (evalDagN_flip_iff_decisive c j t a hjlen hj hnc).mp (hdc a ha)
-  exact errs_membership_inverts c c' a hflip
+  have hflip : evalDagN (notrefVariant c j t hjlen hj) a ≠ evalDagN c a :=
+    (evalDagN_flip_iff_decisive c j t a hjlen hj hnc).mpr (hdc a ha)
+  exact errs_membership_inverts c (notrefVariant c j t hjlen hj) a hflip
 
 /-- The filter congruence (the set-level falsifier's tool). -/
 theorem filter_congr' {α : Type} (p q : α → Bool) : ∀ (l : List α),
     (∀ x ∈ l, p x = q x) → l.filter p = l.filter q := by
   intro l
   induction l with
-  | nil => rfl
+  | nil => intro _; rfl
   | cons x xs ih =>
     intro h
     have hpx : p x = q x := h x (by simp)
@@ -816,7 +817,8 @@ theorem filter_congr' {α : Type} (p q : α → Bool) : ∀ (l : List α),
         ih (fun y hy => h y (by rw [List.mem_cons]; exact Or.inr hy))]
     | false =>
       have hqx : q x = false := by rw [← hpx]; exact hpx'
-      rw [List.filter_cons_of_neg hpx', List.filter_cons_of_neg hqx,
+      rw [List.filter_cons_of_neg (by rw [hpx']; simp),
+        List.filter_cons_of_neg (by rw [hqx]; simp),
         ih (fun y hy => h y (by rw [List.mem_cons]; exact Or.inr hy))]
 
 theorem bne_flip (x z : Bool) : (x != z) = ((!x) == z) := by
@@ -834,21 +836,23 @@ theorem errsSetN_falsifier (c c' : Ac0DagN) (cert : List (List Bool))
     (hcol : polarityCollapse c c' cert) :
     errsSetN c' cert = cert.filter (fun a => evalDagN c a == satOfBits a) := by
   obtain ⟨j, t, hjlen, hj, hnc, hc'eq, hdc⟩ := hcol
-  subst hc'eq
+  rw [hc'eq]
+  simp only [errsSetN]
   refine filter_congr' _ _ cert (fun a ha => ?_)
-  have hflip : evalDagN c' a ≠ evalDagN c a :=
-    (evalDagN_flip_iff_decisive c j t a hjlen hj hnc).mp (hdc a ha)
-  have hneg : evalDagN c' a = !(evalDagN c a) := by
+  have hflip : evalDagN (notrefVariant c j t hjlen hj) a ≠ evalDagN c a :=
+    (evalDagN_flip_iff_decisive c j t a hjlen hj hnc).mpr (hdc a ha)
+  have hneg : evalDagN (notrefVariant c j t hjlen hj) a = !(evalDagN c a) := by
     cases h1 : evalDagN c a with
     | false =>
-      cases h2 : evalDagN c' a with
+      cases h2 : evalDagN (notrefVariant c j t hjlen hj) a with
       | false => exact absurd (h2.trans h1.symm) hflip
       | true => rfl
     | true =>
-      cases h2 : evalDagN c' a with
+      cases h2 : evalDagN (notrefVariant c j t hjlen hj) a with
       | false => rfl
       | true => exact absurd (h2.trans h1.symm) hflip
-  show (evalDagN c' a != satOfBits a) = (evalDagN c a == satOfBits a)
+  show (evalDagN (notrefVariant c j t hjlen hj) a != satOfBits a)
+     = (evalDagN c a == satOfBits a)
   rw [hneg, bne_flip, Bool.not_not]
 
 /-- The falsifier's membership form (the pointwise reading of the set-level
@@ -858,9 +862,9 @@ theorem errsSetN_falsifier_mem (c c' : Ac0DagN) (cert : List (List Bool))
     ∀ a ∈ cert, (a ∈ errsSetN c' cert ↔ a ∉ errsSetN c cert) := by
   intro a ha
   obtain ⟨j, t, hjlen, hj, hnc, hc'eq, hdc⟩ := hcol
-  subst hc'eq
-  have hflip : evalDagN c' a ≠ evalDagN c a :=
-    (evalDagN_flip_iff_decisive c j t a hjlen hj hnc).mp (hdc a ha)
+  rw [hc'eq]
+  have hflip : evalDagN (notrefVariant c j t hjlen hj) a ≠ evalDagN c a :=
+    (evalDagN_flip_iff_decisive c j t a hjlen hj hnc).mpr (hdc a ha)
   constructor
   · intro h
     obtain ⟨_, hne⟩ := errsSetN_mem h
@@ -888,16 +892,16 @@ theorem polarity_falsifier_onoff (c c' : Ac0DagN) (cert : List (List Bool))
     (∀ a ∈ cert, satOfBits a = true → (onErrN c a ↔ ¬ onErrN c' a))
     ∧ (∀ a ∈ cert, satOfBits a = false → (offErrN c a ↔ ¬ offErrN c' a)) := by
   obtain ⟨j, t, hjlen, hj, hnc, hc'eq, hdc⟩ := hcol
-  subst hc'eq
+  rw [hc'eq]
   refine ⟨?_, ?_⟩
   · intro a ha hlab
-    have hflip : evalDagN c' a ≠ evalDagN c a :=
-      (evalDagN_flip_iff_decisive c j t a hjlen hj hnc).mp (hdc a ha)
-    exact polarity_local_on c c' a hflip hlab
+    have hflip : evalDagN (notrefVariant c j t hjlen hj) a ≠ evalDagN c a :=
+      (evalDagN_flip_iff_decisive c j t a hjlen hj hnc).mpr (hdc a ha)
+    exact polarity_local_on c (notrefVariant c j t hjlen hj) a hflip hlab
   · intro a ha hlab
-    have hflip : evalDagN c' a ≠ evalDagN c a :=
-      (evalDagN_flip_iff_decisive c j t a hjlen hj hnc).mp (hdc a ha)
-    exact polarity_local_off c c' a hflip hlab
+    have hflip : evalDagN (notrefVariant c j t hjlen hj) a ≠ evalDagN c a :=
+      (evalDagN_flip_iff_decisive c j t a hjlen hj hnc).mpr (hdc a ha)
+    exact polarity_local_off c (notrefVariant c j t hjlen hj) a hflip hlab
 
 /-! ### 9. THE NOTREF EXHIBIT (kernel-checked, concrete): the eighth operator
 at work — a leaf's value, negated at the composition's input side -/
@@ -915,38 +919,60 @@ def notrefEx : Ac0DagN :=
     (by
       intro k hk
       simp at hk
-      rcases hk with rfl | rfl <;> omega)
+      rcases hk with rfl | rfl <;> decide)
     (by
       intro i hi k hcase
       cases i with
       | zero =>
+        rw [show atIdx [DagGateN.leaf notrefEx_g0, DagGateN.notref 0] 0
+              = DagGateN.leaf notrefEx_g0 from rfl] at hcase
         rcases hcase with h | h
         · exact DagGateN.noConfusion h
         · exact DagGateN.noConfusion h
       | succ i' =>
         cases i' with
         | zero =>
+          rw [show atIdx [DagGateN.leaf notrefEx_g0, DagGateN.notref 0] 1
+                = DagGateN.notref 0 from rfl] at hcase
           rcases hcase with h | h
           · exact DagGateN.noConfusion h
           · injection h with h'
-            omega)
+            omega
+        | succ i'' =>
+          rw [List.length_cons, List.length_cons, List.length_nil] at hi
+          omega)
 
 theorem notrefEx_size : dagSizeN notrefEx = 2 := rfl
+
+/-- The exhibit's lookup at the leaf: the fold resolves the leaf to the wire's
+bit. -/
+theorem notrefEx_lookup (a : List Bool) :
+    dagLookupN a notrefEx.gates 0 (fun _ => false) 0 = a.getD 0 false := by
+  have e : dagLookupN a notrefEx.gates 0 (fun _ => false)
+      = dagLookupN a [DagGateN.leaf notrefEx_g0, DagGateN.notref 0] 0
+          (fun _ => false) := rfl
+  have hid : midEvalR notrefEx_g0 a = a.getD 0 false := by
+    show notrefEx_g0.tt.getD (patIdx notrefEx_g0.wires a) false = a.getD 0 false
+    rw [show notrefEx_g0.wires = [0] from rfl, show notrefEx_g0.tt = [false, true] from rfl]
+    cases hh : a.getD 0 false <;>
+      rw [show patIdx [0] a = (if a.getD 0 false then 1 else 0) * 2 ^ 0 + 0 from rfl, hh] <;>
+      simp
+  rw [e]
+  simp [dagLookupN, dagGateValN, B5H.updF, hid]
 
 /-- The exhibit's eval: the internal NOT, computed — the circuit says NOT the
 leaf's bit, at the notref's zero-bit price. -/
 theorem notrefEx_eval (a : List Bool) : evalDagN notrefEx a = !(a.getD 0 false) := by
-  cases h : a.getD 0 false with
-  | false =>
-    have he : evalDagN notrefEx a = true := by
-      simp [evalDagN, dagValOfN, dagLookupN, dagGateValN, notrefEx, notrefEx_g0,
-        midEvalR, patIdx, B5H.updF, h]
-    rw [he, h]; rfl
-  | true =>
-    have he : evalDagN notrefEx a = false := by
-      simp [evalDagN, dagValOfN, dagLookupN, dagGateValN, notrefEx, notrefEx_g0,
-        midEvalR, patIdx, B5H.updF, h]
-    rw [he, h]; rfl
+  have h1 : atIdx notrefEx.gates 1 = DagGateN.notref 0 := rfl
+  have hlook := notrefEx_lookup a
+  show notrefEx.outs.any (fun m => dagValOfN a notrefEx.gates m) = !(a.getD 0 false)
+  rw [show notrefEx.outs = [1] from rfl, B5G.any_singleton 1
+    (fun m => dagValOfN a notrefEx.gates m)]
+  show dagValOfN a notrefEx.gates 1 = !(a.getD 0 false)
+  unfold dagValOfN
+  rw [h1]
+  show (!(dagLookupN a notrefEx.gates 0 (fun _ => false) 0)) = !(a.getD 0 false)
+  rw [hlook]
 
 /-! ### 10. THE HONESTY LEDGER (what closed, what is named, what stays open) -/
 
@@ -985,8 +1011,9 @@ theorem notrefEx_eval (a : List Bool) : evalDagN notrefEx a = !(a.getD 0 false) 
   pre-insertion circuit's clean-set — the cover condition's input silently
   becomes the complement, and the ON/OFF split the mixed certificates are
   built on inverts;
-- the exhibit `notrefEx` (+ `notrefEx_eval`, `notrefEx_size`): the internal
-  NOT's concrete, kernel-checked appearance at the notref's zero-bit price.
+- the exhibit `notrefEx` (+ `notrefEx_lookup`, `notrefEx_eval`,
+  `notrefEx_size`): the internal NOT's concrete, kernel-checked appearance at
+  the notref's zero-bit price.
 
 **WHAT STAYS OPEN (named, not discharged):**
 - whether a polarity collapse FIRES on the toy windows' data — a data

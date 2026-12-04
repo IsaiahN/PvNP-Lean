@@ -18188,3 +18188,43 @@ packaging. THE LANES: K7 (the integration compile) + Block5q2 (the
 chain's piece 2) + Block5m/o (the levers) + S2-ROUTEB (in flight)
 + the sweep - the board full.
 - No P vs NP claim. Circle unchanged.
+
+RUN 504 - SUBAGENT B5O (THE INTERNAL-NOT POLARITY) LANDED (verified by
+the MAIN: Block5o.lean exit 0, zero errors/sorries, nothing
+existing touched) - W6'S SESSION BANKED: THE FRONTIER'S THREE
+LEVERS ALL BANKED. WHAT BANKED: (1) THE NOTREF ENCODING (DagGateN
+= leaf | ref | notref; the strictly-earlier order DagWfN; the
+variant circuit preserving the size - THE NOTREF OCCUPIES ONE
+SLOT, LIKE A REF); THE ZERO-BIT PRICE STATED HONESTLY
+(notref_eighth_operator: the notref's description price = the
+ref's price; the flip is the free Bool.not (rfl) - THE EIGHTH
+OPERATOR NOT A BOND: the bonds are priced, the negation carries
+the polarity priced by its consequences not its bits; Fig
+12:100-101's line banked in notref_no_support); (2) THE LOCALITY
+THEOREM IN ITS EXACT FORM (errs_flip_local): the errs flip at a
+point IFF the point is DECISIVE (decisiveAtN: j in the outs AND
+the other outs' disjuncts all false at a) - THE HONEST
+SHARPENING: the spec's sketch (others all false AND j fires) was
+only the OR-TRUE half - the exact iff needs BOTH halves (the
+OR-false half: an all-false OR still flips, false -> true);
+decisive_fires recovers the sketch's conjunct on the OR-true
+half; off the decisive points the eval unchanged; (3) THE
+POLARITY-COLLAPSE FALSIFIER'S SHAPE STATED (polarityCollapse: the
+notref whose decisive points cover the WHOLE certificate) with
+the PROVEN consequences: polarity_falsifier_shape (the errs
+membership inverts on the WHOLE certificate), errsSetN_falsifier
+(the variant's errs-set IS the pre-insertion circuit's clean-set
+- the cover machinery's input silently becomes the complement),
+polarity_falsifier_onoff (the ON-point false-negatives and the
+OFF-point false-positives invert per sign); the data question
+named not banked; the concrete exhibit notrefEx (the internal NOT
+computed at the zero-bit price). THE LEVERS' INTEGRATION SESSION
+SPAWNED (ses_dc0e77ad7ffe5qRIeRTCWLNaWx, Block5r.lean): the
+composed classes' unified machinery (the three levers' forms
+consumed: the budgeted D4 class's invariant-side + the measure's
+consumption at the two-ledger form + the polarity's consumption -
+the integration's content is the COMPOSITION of the banked
+pieces, no new mathematics). THE LANES: K7 (the integration
+compile) + Block5q2 (the chain's piece 2) + S2-ROUTEB (Block5q) +
+B5R (the levers' integration) + the sweep - the board full.
+- No P vs NP claim. Circle unchanged.
