@@ -21247,3 +21247,23 @@ the getD_forall_split chains + all_from_getD_forall), the original
 names, the zipW bridge via zipW_getD - then the Block5qData
 compile, the section probes, the assembly, the final verification.
 - No P vs NP claim. Circle unchanged.
+
+RUN 597 - THE V4 GENERATOR WRITTEN AND THE DATA MODULE
+RECOMPILING. THE V4 ARCHITECTURE (the getD-based interval chain,
+using the PROVEN ProbeMach machinery): every heavy theorem = (1)
+the chunk decides `(List.range ci).all (fun t => Pe (a + t)) = true
+:= by decide` - the getD-based, element-by-element, bounded (the
+resist pattern, verified 21s/2 GB); (2) the interval chains via
+getD_forall_split (the proven lemma) from the back; (3) the final
+theorem under the ORIGINAL name via all_from_getD_forall. THE
+FAMILIES: restSigOk6s2 (6747, the component-getD form - NO zipW in
+the decided term); F6s2_err/sound (2716 each, the F6s2idx-getD
+form); F6s3_err/snd/valid (46792 each, the F6s3idx-getD form - the
+append-chain construction is transient per chunk decide, bounded);
+the l2 falsifier exhibit. Block5qData_fixed.lean regenerated (1.9
+MB, 50,457 lines; all seven theorems stripped-and-replaced + the
+machinery import from ProbeMach). THE COMPILE LAUNCHED plainly
+(bdatafix4, background sh_243099fbd001KQHsmQAUqWgeF6). THE
+EXPECTATION: ~700 chunk decides x seconds each - bounded per
+decide, the peak well under the ceiling if the transients behave.
+- No P vs NP claim. Circle unchanged.
