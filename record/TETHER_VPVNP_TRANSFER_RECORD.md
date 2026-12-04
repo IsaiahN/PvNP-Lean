@@ -17527,3 +17527,37 @@ banked) + the sweep (3 workers, the patched pace) + the
 intersection instrument queued as the next session's opener - the
 Q1b contact event.
 - No P vs NP claim. Circle unchanged.
+
+RUN 490 - SUBAGENT LPQ-NV LANDED (verified: exit 0 in 171.8s, the bank
+at lpq_nonvacuity.json mirrored both roots; every SATISFIABLE
+certificate re-verified numpy-free; the geometry engine validated
+against independent banked data before use - no drift, a mismatch
+aborts): THE UN-BUNDLED QUESTION ANSWERED WITH PER-POINT PRECISION.
+(1) THE SUPPORT-SIDE: THE Q-CERTIFICATE IS FEASIBLE AT EVERY
+FRACTIONAL RUNG (the exact-cover family Lambda == 1 exists at
+(12,10) on both dual vertices and at (10,12), the mass identity
+forced to equality). (2) (10,12): FULLY SATISFIABLE - support + ALL
+39 escape candidates - THE FRACTIONAL STALL-SIDE'S COMPLETION IS
+REAL AT THAT RUNG, the certificate families banked. (3) (12,10):
+THE PREMISE FAILS AT EXACTLY ONE ESCAPE POINT (p = 101100000100 -
+the same p at both dual vertices): every tight cube in the half-
+weight pairing-triangle's pair classes covers that p (176/176,
+48/48, 48/48), so the p-unit Lambda_p = 1 is unreachable while the
+light rows force the class totals to 3/2 - THE COUPLING FORM OF
+THE SECTION-9 FLATNESS/PARITY WALL, confirming K6's honesty note,
+the mechanism identified precisely and banked per-p; THE PER-P
+BANK: 37/38 and 38/39 escape candidates SATISFIABLE (the
+exists-reading datum alongside the forall-reading verdict). (4)
+THE CONTROL GROUP trivially holds (the all-1 duals already
+exact-covering). THE HONEST READING OF STEP 1'S FRACTIONAL PIECE:
+the completion is REAL at (10,12) and support-side everywhere;
+at (12,10) the forall-escape reading is INFEASIBLE through exactly
+one named point - the closed-but-vacuous boundary extends THROUGH
+ONE POINT, with the per-p exists-datum banked alongside; the next
+question (queued): the (12,10) coupling wall - whether the
+coupling-relaxed premise form closes it or the wall is the honest
+limit. THE PARALLEL LEDGER: K7 (the Farkas lemma) + Block5j
+landed + the intersection instrument queued + the sweep (3
+workers, the patched pace) - the Q1b contact event queued as the
+next opener.
+- No P vs NP claim. Circle unchanged.

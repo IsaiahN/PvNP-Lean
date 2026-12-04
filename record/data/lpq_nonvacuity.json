@@ -15,7 +15,7 @@
    "(14,32)[banked-dual]"
   ],
   "honesty": "FILTER-check: per-rung EMPIRICAL data on the un-bundled data question, NOT a proof and NOT a non-vacuity proof; INFEASIBLE means the Q-optimality premise FAILS at that rung/p (the theorem closed-but-vacuous there - the fractional rungs' next premise needed); SATISFIABLE is the completion datum. No P vs NP claim anywhere.",
-  "runtime_total_s": 171.6
+  "runtime_total_s": 178.7
  },
  "runs": [
   {

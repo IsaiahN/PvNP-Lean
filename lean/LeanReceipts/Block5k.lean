@@ -188,8 +188,10 @@ theorem misclassAtPoint_overpred_case (cert : List (List Bool)) (s : Nat)
     MisclassAtPoint cert s p := by
   intro g rest hs hpf
   rcases h g rest hs hpf with hg | hr
-  · exact over_pred_pair_errs (pairOver_of_gate hg) hoff (pairOver_of_gate hg)
-  · exact over_pred_pair_errs (pairOver_of_rest hr) hoff (pairOver_of_rest hr)
+  · exact over_pred_pair_errs (pairOver_of_gate (rest := rest) hg) hoff
+      (pairOver_of_gate (rest := rest) hg)
+  · exact over_pred_pair_errs (pairOver_of_rest (g := g) hr) hoff
+      (pairOver_of_rest (g := g) hr)
 
 /-- **THE MISS CASE, ASSEMBLED (PROVEN):** at a TRUE-labeled point, if EVERY
 (F)-pair misses at `p` (both halves refuse), the per-point misclassification
@@ -394,7 +396,9 @@ theorem probeCert_uniform : ∀ x ∈ probeCert, x.length = 8 := by
 /-- The single-wire pattern index: one wire, the row is the bit itself. -/
 theorem patIdx_single (i : Nat) (x : List Bool) :
     patIdx [i] x = if x.getD i false then 1 else 0 := by
-  cases hb : x.getD i false <;> simp [patIdx, hb]
+  show (if x.getD i false then 1 else 0) * 2 ^ ([] : List Nat).length
+      + patIdx [] x = if x.getD i false then 1 else 0
+  cases hb : x.getD i false <;> rw [hb] <;> rfl
 
 /-- The FALSE-keyed singleton gate fires iff the bit is FALSE. -/
 theorem midEvalR_diffGate0 (i : Nat) (x : List Bool) :
@@ -467,6 +471,7 @@ theorem probeCover_pair_defeats : defPairF3 probeCert 0 (diffGate1 1) probeRest0
   subst hx
   rw [evalRich_pairCirc, midEvalR_diffGate1 1 probeA, probeA_bit1,
     evalRich_probeRest0, probeA_on]
+  rfl
 
 /-- **SOURCE (b) VERDICT AT THE PROBE (PROVEN):** the cover errs at the
 computed first err, the cover is correct on cert, the errs point is fresh —
@@ -540,11 +545,13 @@ theorem probe_errsChoice_false : ¬ ErrsChoice probeCert 0 8 probeCover := by
       intro x hx
       simp only [probeCert, List.mem_singleton] at hx
       subst hx
-      rw [evalRich_pairCirc, midEvalR_diffGate0 i probeA (by rw [hb_a]),
+      rw [evalRich_pairCirc, midEvalR_diffGate0 i probeA, hb_a,
         evalRich_probeRest0, probeA_on]
+      rfl
     have hvals : evalRich (pairCirc (diffGate0 i) probeRest0) p = satOfBits p := by
-      rw [evalRich_pairCirc, midEvalR_diffGate0 i p (by rw [hb_p]),
+      rw [evalRich_pairCirc, midEvalR_diffGate0 i p, hb_p,
         evalRich_probeRest0, hoff]
+      rfl
     exact hpt (diffGate0 i) probeRest0 rfl hpair hvals
   | true =>
     have hne' : p.getD i false ≠ true := by rw [hb_a] at hne; exact hne
@@ -557,11 +564,13 @@ theorem probe_errsChoice_false : ¬ ErrsChoice probeCert 0 8 probeCover := by
       intro x hx
       simp only [probeCert, List.mem_singleton] at hx
       subst hx
-      rw [evalRich_pairCirc, midEvalR_diffGate1 i probeA (by rw [hb_a]),
+      rw [evalRich_pairCirc, midEvalR_diffGate1 i probeA, hb_a,
         evalRich_probeRest0, probeA_on]
+      rfl
     have hvals : evalRich (pairCirc (diffGate1 i) probeRest0) p = satOfBits p := by
-      rw [evalRich_pairCirc, midEvalR_diffGate1 i p (by rw [hb_p]),
+      rw [evalRich_pairCirc, midEvalR_diffGate1 i p, hb_p,
         evalRich_probeRest0, hoff]
+      rfl
     exact hpt (diffGate1 i) probeRest0 rfl hpair hvals
 
 /-- **THE STRONGER PROBE VERDICT (PROVEN):** NO fresh LENGTH-8 point at all
