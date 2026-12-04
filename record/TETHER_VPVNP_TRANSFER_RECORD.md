@@ -20589,3 +20589,23 @@ earlier 46 GB grind into a per-window probe decision. THE
 LANES: Block5q (the marked full file, 16 GB ceiling + 12 GB
 global floor) - the assembly's gate.
 - No P vs NP claim. Circle unchanged.
+
+RUN 572 - THE SELF-AUDIT PROTOCOL RUN (the eight checks) + THE
+HEARTBEAT REFRESHED (the freshness self-check fired: 4 runs
+stale + the state changes). (1) THE LANDING CHECK: no new
+landings since run 571's stamp - Block5z landed at run 570;
+Block5q's full-file compile running under the raised ceiling.
+(2) THE BUNDLED-QUESTIONS SCAN: clean. (3) THE WATSON TRIGGER:
+not triggered. (4) THE FRESHNESS SELF-CHECK FIRED -> THE
+HEARTBEAT REFRESHED: aut_24181aec6001zgTPDUX97qdGTY (20-min,
+next fire 09:02) carries Block5z's completion (all six windows,
+the final conjunction, the load-form refutations) + the orphan-
+compile audit + the 16 GB ceiling + the hy4 directive; the stale
+Block5z lane entry removed. (5) THE PARALLEL-SLOT CHECK: the
+board = ONE lane (Block5q); nothing to spawn - the assembly
+gated on its landing, Docs-7 on the complete wave, the frontier
+per the standing rule. (6) THE TIME AUDIT: the compile at 8.6 GB
+- UNDER the 16 GB ceiling, progressing. (7) THE HICCUPS
+ASSESSMENT: none new. (8) THE LONG-HORIZON CHECK: no unsplit
+grinds.
+- No P vs NP claim. Circle unchanged.
