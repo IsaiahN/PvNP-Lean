@@ -19605,3 +19605,31 @@ the corrected-intersection's extension to the EXISTING n=16 rows
 (the analysis-only prep, needs no new rows, informs step 2's
 viability at n=16) - the next beat's audit decides the spawn.
 - No P vs NP claim. Circle unchanged.
+
+RUN 545 - THE SECOND CRASH RECHECK (the user's report) - THE
+INVENTORY: (1) G2-PREP'S INSTRUMENT: ***ALIVE*** (PID 9904
+running g2_leaf_pin_rerun.py since 05:27 - it SURVIVED the
+crash; the pin's grind continues uninterrupted). (2) BLOCK5Q
+(S2-ROUTEB): the compile died AGAIN (no lean processes); the
+1401 KB file intact (05:36) - THE RESUME NUDGE SENT (the
+budget lesson folded in: the per-section compile probes to
+locate errors cheaply, the full file once clean, the lean-lean
+peak memory - the G2 instrument runs concurrently). (3) BLOCK5X
+(the frontier receipts): the crash killed the session BEFORE
+Block5x.lean was written (the file MISSING) - THE RESUME NUDGE
+SENT (the state assessment first, the deliverable spec
+re-stated, THE NEW DISCIPLINE: write the file EARLY and
+INCREMENTALLY - emit + compile per section as you go, the file
+on disk is the crash-resilient artifact). (4) THE SWEEP:
+parked, nothing running (correct under the standing resource
+rule). (5) BLOCK5W: landed + banked BEFORE the crash (run 544,
+verified exit 0) - nothing lost. THE CRASH PATTERN NOTE: the
+heavy single-file Lean compiles (19.6 GB, 14.3 GB) are the
+fragile artifacts across both crashes - THE DISCIPLINE UPGRADE
+(standing): every Lean session writes its file EARLY and
+INCREMENTALLY (the per-section emit+compile), the crash-
+resilient artifact is the file on disk, not the compile
+process. THE LANES: Block5q (the recompile) + Block5x (the
+restart-with-early-writes) + G2-PREP (the instrument, alive) -
+three tracks.
+- No P vs NP claim. Circle unchanged.

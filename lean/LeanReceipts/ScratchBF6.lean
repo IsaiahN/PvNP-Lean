@@ -141,7 +141,7 @@ theorem mem_atG {l : List MidRich} {x : MidRich} (h : x ∈ l) :
   mem_getD (d := G0) h
 
 /-- The all-extraction at an in-bounds index. -/
-theorem all_atD {α : Type} (d : α) (f : α → Bool) (l : List α)
+theorem all_atD {α : Type} (f : α → Bool) (l : List α) (d : α)
     (h : l.all f = true) (i : Nat) (hi : i < l.length) : f (l.getD i d) = true :=
   B5L.all_extract f l h (l.getD i d) (getD_mem l d i hi)
 
@@ -149,7 +149,17 @@ theorem all_atD {α : Type} (d : α) (f : α → Bool) (l : List α)
 (gate lists). -/
 theorem all_atG (f : MidRich → Bool) (l : List MidRich) (h : l.all f = true)
     (i : Nat) (hi : i < l.length) : f (atG l i) = true :=
-  all_atD G0 f l h i hi
+  all_atD f l G0 h i hi
+
+theorem bool_and_eq_true {a b : Bool} : (a && b) = true ↔ a = true ∧ b = true := by
+  cases a <;> cases b <;> simp
+
+theorem bool_and_true_mp {a b : Bool} (h : (a && b) = true) : a = true := by
+  rw [bool_and_eq_true] at h
+  exact h.1
+
+theorem bool_and_true_sep {a b : Bool} (h : (a && b) = true) : a = true ∧ b = true :=
+  bool_and_eq_true.mp h
 
 theorem exists_false_of_all_eq_false {α : Type} (f : α → Bool) :
     ∀ (l : List α), l.all f = false → ∃ x, x ∈ l ∧ f x = false := by
@@ -158,7 +168,7 @@ theorem exists_false_of_all_eq_false {α : Type} (f : α → Bool) :
   | nil => intro h; simp at h
   | cons y ys ih =>
     intro h
-    simp only [List.all_cons, Bool.and_eq_true] at h
+    simp only [List.all_cons] at h
     cases hy : f y with
     | false => exact ⟨y, List.mem_cons_self, hy⟩
     | true =>
@@ -209,7 +219,7 @@ theorem idxFrom_length {α : Type} (d : α) :
   intro k l
   induction l generalizing k with
   | nil => rfl
-  | cons y ys ih => simp [idxFrom, ih (k + 2)]
+  | cons y ys ih => simp only [idxFrom, List.length_cons, ih (k + 2)]
 
 theorem idxZip_mem {α : Type} (d : α) (l : List α) (i : Nat) (hi : i < l.length) :
     (i, l.getD i d) ∈ idxZip d l := by
@@ -1586,16 +1596,14 @@ theorem census6_fundist_mem (i j : Nat) (hi : i < censusClass6.length)
   | true => exact absurd (beq_iff_eq.mp hb) hij
   | false =>
     rw [hb] at hx
+    simp only [Bool.false_or] at hx
     have hf2 : agreeInputs6 (atG censusClass6 i) (atG censusClass6 j) = false := by
       cases hh : agreeInputs6 (atG censusClass6 i) (atG censusClass6 j) with
       | true => rw [hh] at hx; simp at hx
-      | false => exact hh
+      | false => exact rfl
     obtain ⟨a, ha, hfa⟩ := exists_false_of_all_eq_false _ (B5J.inputsList 6) hf2
     refine ⟨a, B5J.inputsList_uniform 6 a ha, fun hcon => ?_⟩
-    have ht := B5L.all_extract
-      (fun a => midEvalR (atG censusClass6 i) a == midEvalR (atG censusClass6 j) a)
-      (B5J.inputsList 6) hcon a (B5J.mem_inputsList 6 a ha)
-    rw [ht] at hfa
+    rw [hcon] at hfa
     simp at hfa
 
 /-- (d) the dedup's completeness: every syntactic support-≤2 in-range gate's
@@ -1603,13 +1611,13 @@ OR-function is represented — each match verified over all 2^n inputs (the
 kernel-checked form of "the emitted class = the census's deduped class"). -/
 def census6_complete : Bool := (idxZip (([], []) : List Nat × List Bool) syntDom6).all (fun e =>
   (B5J.inputsList 6).all (fun a =>
-    rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass6 e.1) a))
+    rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass6 (syntMatch6.getD e.1 0)) a))
 
 theorem census6_complete_true : census6_complete = true := by decide
 
 def census8_complete : Bool := (idxZip (([], []) : List Nat × List Bool) syntDom8).all (fun e =>
   (B5J.inputsList 8).all (fun a =>
-    rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass8 e.1) a))
+    rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass8 (syntMatch8.getD e.1 0)) a))
 
 theorem census8_complete_true : census8_complete = true := by decide
 
@@ -1631,7 +1639,7 @@ theorem census_class_correct_6 :
     have hs := all_atG (fun g => g.wires.length ≤ 2 && g.wires.all (fun k => k < 6))
       censusClass6 census6_support_true i hi
     rw [hgi] at hs
-    exact Bool.and_eq_true.mp hs
+    exact bool_and_true_mp hs
   · exact census6_fundist_mem
 
 /-- **census_class_correct (n = 8, PROVEN):** the same packaging at n = 8. -/
@@ -1645,7 +1653,7 @@ theorem census_class_correct_8 :
   have hs := all_atG (fun g => g.wires.length ≤ 2 && g.wires.all (fun k => k < 8))
     censusClass8 census8_support_true i hi
   rw [hgi] at hs
-  exact Bool.and_eq_true.mp hs
+  exact bool_and_true_mp hs
 
 theorem syntMatch6_ok_true : (syntMatch6.all (fun k => k < censusClass6.length)) = true := by
   decide
@@ -1662,17 +1670,21 @@ theorem census6_fun_complete (ws : List Nat) (tt : List Bool)
     ∃ h ∈ censusClass6, ∀ a : List Bool, a.length = 6 → rawEval ws tt a = midEvalR h a := by
   obtain ⟨idx, hidx, hget⟩ := mem_getD (d := (([], []) : List Nat × List Bool)) hdom
   have hmlen : idx < syntMatch6.length := by rw [← syntDom6_len]; exact hidx
-  have hidxlt := B5L.all_extract (fun k => k < censusClass6.length)
-    syntMatch6 syntMatch6_ok_true idx hmlen
-  have hm := all_atD (([], []) : List Nat × List Bool) (fun e : List Nat × List Bool =>
-    (B5J.inputsList 6).all (fun a => rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass6 e.1) a))
-    syntDom6 census6_complete_true idx hidx
+  have hidxlt := all_atD (fun k => k < censusClass6.length) syntMatch6 0
+    syntMatch6_ok_true idx hmlen
+  have hm := all_atD
+    (fun e : Nat × (List Nat × List Bool) =>
+      (B5J.inputsList 6).all (fun a =>
+        rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass6 (syntMatch6.getD e.1 0)) a))
+    syntDom6 (([], []) : List Nat × List Bool) census6_complete_true idx hidx
   rw [hget] at hm
-  refine ⟨atG censusClass6 idx, getD_mem censusClass6 G0 idx hidxlt, ?_⟩
+  refine ⟨atG censusClass6 (syntMatch6.getD idx 0),
+    getD_mem censusClass6 G0 _ hidxlt, ?_⟩
   intro a ha
-  exact beq_iff_eq.mp
-    (B5L.all_extract (fun a => rawEval ws tt a == midEvalR (atG censusClass6 idx) a)
-      (B5J.inputsList 6) hm a (B5J.mem_inputsList 6 a ha))
+  have h' := B5L.all_extract
+    (fun a => rawEval ws tt a == midEvalR (atG censusClass6 (syntMatch6.getD idx 0)) a)
+    (B5J.inputsList 6) hm a (B5J.mem_inputsList 6 a ha)
+  exact beq_iff_eq.mp h'
 
 /-- **THE FUNCTIONAL-COMPLETENESS COROLLARY (n = 8, PROVEN):** the same at n = 8. -/
 theorem census8_fun_complete (ws : List Nat) (tt : List Bool)
@@ -1680,17 +1692,21 @@ theorem census8_fun_complete (ws : List Nat) (tt : List Bool)
     ∃ h ∈ censusClass8, ∀ a : List Bool, a.length = 8 → rawEval ws tt a = midEvalR h a := by
   obtain ⟨idx, hidx, hget⟩ := mem_getD (d := (([], []) : List Nat × List Bool)) hdom
   have hmlen : idx < syntMatch8.length := by rw [← syntDom8_len]; exact hidx
-  have hidxlt := B5L.all_extract (fun k => k < censusClass8.length)
-    syntMatch8 syntMatch8_ok_true idx hmlen
-  have hm := all_atD (([], []) : List Nat × List Bool) (fun e : List Nat × List Bool =>
-    (B5J.inputsList 8).all (fun a => rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass8 e.1) a))
-    syntDom8 census8_complete_true idx hidx
+  have hidxlt := all_atD (fun k => k < censusClass8.length) syntMatch8 0
+    syntMatch8_ok_true idx hmlen
+  have hm := all_atD
+    (fun e : Nat × (List Nat × List Bool) =>
+      (B5J.inputsList 8).all (fun a =>
+        rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass8 (syntMatch8.getD e.1 0)) a))
+    syntDom8 (([], []) : List Nat × List Bool) census8_complete_true idx hidx
   rw [hget] at hm
-  refine ⟨atG censusClass8 idx, getD_mem censusClass8 G0 idx hidxlt, ?_⟩
+  refine ⟨atG censusClass8 (syntMatch8.getD idx 0),
+    getD_mem censusClass8 G0 _ hidxlt, ?_⟩
   intro a ha
-  exact beq_iff_eq.mp
-    (B5L.all_extract (fun a => rawEval ws tt a == midEvalR (atG censusClass8 idx) a)
-      (B5J.inputsList 8) hm a (B5J.mem_inputsList 8 a ha))
+  have h' := B5L.all_extract
+    (fun a => rawEval ws tt a == midEvalR (atG censusClass8 (syntMatch8.getD idx 0)) a)
+    (B5J.inputsList 8) hm a (B5J.mem_inputsList 8 a ha)
+  exact beq_iff_eq.mp h'
 
 /-! ### 2. THE WINDOW FRAMES -/
 
@@ -1728,8 +1744,8 @@ theorem certLab6_ok : (List.range 5).all (fun k =>
 
 theorem certLab6_at (k : Nat) (hk : k < 5) :
     atB certLab6 k = satOfBits (cert6s2.getD k []) :=
-  beq_iff_eq.mp (all_atD false (fun k => atB certLab6 k == satOfBits (cert6s2.getD k []))
-    (List.range 5) certLab6_ok k (List.mem_range.mpr hk))
+  beq_iff_eq.mp (all_atD (fun k => atB certLab6 k == satOfBits (cert6s2.getD k []))
+    (List.range 5) false certLab6_ok k (List.mem_range.mpr hk))
 
 theorem pt6_mem (k : Nat) (hk : k < 5) : cert6s2.getD k [] ∈ cert6s2 :=
   getD_mem cert6s2 [] k hk
@@ -1760,8 +1776,8 @@ theorem certLab6s1_ok : (List.range 3).all (fun k =>
 
 theorem certLab6s1_at (k : Nat) (hk : k < 3) :
     atB certLab6s1 k = satOfBits (cert6s1.getD k []) :=
-  beq_iff_eq.mp (all_atD false (fun k => atB certLab6s1 k == satOfBits (cert6s1.getD k []))
-    (List.range 3) certLab6s1_ok k (List.mem_range.mpr hk))
+  beq_iff_eq.mp (all_atD (fun k => atB certLab6s1 k == satOfBits (cert6s1.getD k []))
+    (List.range 3) false certLab6s1_ok k (List.mem_range.mpr hk))
 
 theorem pt6s1_mem (k : Nat) (hk : k < 3) : cert6s1.getD k [] ∈ cert6s1 :=
   getD_mem cert6s1 [] k hk
@@ -1828,13 +1844,13 @@ theorem certLab8s3_ok : (List.range 15).all (fun k =>
 
 theorem certLab8s2_at (k : Nat) (hk : k < 15) :
     atB certLab8s2 k = satOfBits (cert8s2.getD k []) :=
-  beq_iff_eq.mp (all_atD false (fun k => atB certLab8s2 k == satOfBits (cert8s2.getD k []))
-    (List.range 15) certLab8s2_ok k (List.mem_range.mpr hk))
+  beq_iff_eq.mp (all_atD (fun k => atB certLab8s2 k == satOfBits (cert8s2.getD k []))
+    (List.range 15) false certLab8s2_ok k (List.mem_range.mpr hk))
 
 theorem certLab8s3_at (k : Nat) (hk : k < 15) :
     atB certLab8s3 k = satOfBits (cert8s3.getD k []) :=
-  beq_iff_eq.mp (all_atD false (fun k => atB certLab8s3 k == satOfBits (cert8s3.getD k []))
-    (List.range 15) certLab8s3_ok k (List.mem_range.mpr hk))
+  beq_iff_eq.mp (all_atD (fun k => atB certLab8s3 k == satOfBits (cert8s3.getD k []))
+    (List.range 15) false certLab8s3_ok k (List.mem_range.mpr hk))
 
 theorem pt8s2_mem (k : Nat) (hk : k < 15) : cert8s2.getD k [] ∈ cert8s2 :=
   getD_mem cert8s2 [] k hk
@@ -1868,8 +1884,8 @@ theorem certLab8s1_ok : (List.range 3).all (fun k =>
 
 theorem certLab8s1_at (k : Nat) (hk : k < 3) :
     atB certLab8s1 k = satOfBits (cert8s1.getD k []) :=
-  beq_iff_eq.mp (all_atD false (fun k => atB certLab8s1 k == satOfBits (cert8s1.getD k []))
-    (List.range 3) certLab8s1_ok k (List.mem_range.mpr hk))
+  beq_iff_eq.mp (all_atD (fun k => atB certLab8s1 k == satOfBits (cert8s1.getD k []))
+    (List.range 3) false certLab8s1_ok k (List.mem_range.mpr hk))
 
 theorem pt8s1_mem (k : Nat) (hk : k < 3) : cert8s1.getD k [] ∈ cert8s1 :=
   getD_mem cert8s1 [] k hk
@@ -1897,35 +1913,35 @@ theorem cover6s1_ok :
     evalRich cover6s1 p6s1 ≠ satOfBits p6s1 := by
   have h : cert6s1.all (fun a => evalRich cover6s1 a == satOfBits a) &&
     (evalRich cover6s1 p6s1 != satOfBits p6s1) = true := by decide
-  exact Bool.and_eq_true.mp h
+  exact bool_and_eq_true.mp h
 
 theorem cover6s2_ok :
     cert6s2.all (fun a => evalRich cover6s2 a == satOfBits a) = true ∧
     evalRich cover6s2 p6 ≠ satOfBits p6 := by
   have h : cert6s2.all (fun a => evalRich cover6s2 a == satOfBits a) &&
     (evalRich cover6s2 p6 != satOfBits p6) = true := by decide
-  exact Bool.and_eq_true.mp h
+  exact bool_and_eq_true.mp h
 
 theorem cover8s1_ok :
     cert8s1.all (fun a => evalRich cover8s1 a == satOfBits a) = true ∧
     evalRich cover8s1 p8s1 ≠ satOfBits p8s1 := by
   have h : cert8s1.all (fun a => evalRich cover8s1 a == satOfBits a) &&
     (evalRich cover8s1 p8s1 != satOfBits p8s1) = true := by decide
-  exact Bool.and_eq_true.mp h
+  exact bool_and_eq_true.mp h
 
 theorem cover8s2_ok :
     cert8s2.all (fun a => evalRich cover8s2 a == satOfBits a) = true ∧
     evalRich cover8s2 p8 ≠ satOfBits p8 := by
   have h : cert8s2.all (fun a => evalRich cover8s2 a == satOfBits a) &&
     (evalRich cover8s2 p8 != satOfBits p8) = true := by decide
-  exact Bool.and_eq_true.mp h
+  exact bool_and_eq_true.mp h
 
 theorem cover8s3_ok :
     cert8s3.all (fun a => evalRich cover8s3 a == satOfBits a) = true ∧
     evalRich cover8s3 p8 ≠ satOfBits p8 := by
   have h : cert8s3.all (fun a => evalRich cover8s3 a == satOfBits a) &&
     (evalRich cover8s3 p8 != satOfBits p8) = true := by decide
-  exact Bool.and_eq_true.mp h
+  exact bool_and_eq_true.mp h
 
 /-- **THE COMPUTED PICK (the B5J consumption):** the entering point IS the
 FINAL-STEP cover's computed first err (B5J.firstErr — the witness is the loop's
@@ -1977,7 +1993,7 @@ theorem any_replicate_false (g : MidRich) (h : ∀ a, midEvalR g a = false) :
   | succ k ih =>
     intro a
     show (midEvalR g a || (List.replicate k g).any (fun x => midEvalR x a)) = false
-    rw [h a, ih k a]
+    rw [h a, ih a]
     rfl
 
 theorem evalRich_padTo (c0 : MidRich) (hc0 : ∀ a, midEvalR c0 a = false)
@@ -9005,7 +9021,7 @@ theorem headSigOk6_extract (i : Nat) (hi : i < censusClass6.length) :
     (zipW censusClass6 headSig6) headSigOk6_true
     (censusClass6.getD i G0, headSig6.getD i [])
     (zipW_mem G0 [] censusClass6 headSig6 (by rw [census6_len]; exact headSig6_len.symm) i hi)
-  simp only [Bool.and_eq_true] at h
+  simp only [bool_and_eq_true] at h
   exact ⟨beq_iff_eq.mp h.1, beq_iff_eq.mp h.2.1, beq_iff_eq.mp h.2.2.1,
     beq_iff_eq.mp h.2.2.2.1, beq_iff_eq.mp h.2.2.2.2.1, beq_iff_eq.mp h.2.2.2.2.2⟩
 
@@ -9026,7 +9042,7 @@ theorem restSigOk6s2_extract (j : Nat) (hj : j < restIdx6s2.length) :
     (zipW restIdx6s2 restSig6s2) restSigOk6s2_true
     (restIdx6s2.getD j (0, 0), restSig6s2.getD j [])
     (zipW_mem (0, 0) [] restIdx6s2 restSig6s2 (by rw [restIdx6s2_len]; exact restSig6s2_len.symm) j hj)
-  simp only [Bool.and_eq_true] at h
+  simp only [bool_and_eq_true] at h
   exact ⟨beq_iff_eq.mp h.1, beq_iff_eq.mp h.2.1, beq_iff_eq.mp h.2.2.1,
     beq_iff_eq.mp h.2.2.2.1, beq_iff_eq.mp h.2.2.2.2.1, beq_iff_eq.mp h.2.2.2.2.2⟩
 
@@ -9179,14 +9195,14 @@ theorem prodDodgeFree6s2_sig :
     ∀ i j, i < censusClass6.length → j < restIdx6s2.length →
       compat6 i j = true → pFire6 i j = true := by
   intro i j hi hj hcomp
-  have hcov := all_atD false (fun hs => hs ∈ headSigGrp6) headSig6 headCov6_true i
+  have hcov := all_atD (fun hs => hs ∈ headSigGrp6) headSig6 [] headCov6_true i
     (by rw [headSig6_len]; exact hi)
-  have rcov := all_atD false (fun rs => rs ∈ restSigGrp6s2) restSig6s2 restCov6s2_true j
+  have rcov := all_atD (fun rs => rs ∈ restSigGrp6s2) restSig6s2 [] restCov6s2_true j
     (by rw [restIdx6s2_len]; exact hj)
   have gs := B5L.all_extract
     (fun hs => restSigGrp6s2.all (fun rs => !(compatS hs rs) || pFireS hs rs))
     headSigGrp6 grpScan6s2_true (headSig6.getD i []) hcov
-  rw [all_atD false _ restSigGrp6s2 gs (restSig6s2.getD j []) rcov] at gs
+  rw [all_atD _ restSigGrp6s2 [] gs (restSig6s2.getD j []) rcov] at gs
   have hpf : pFire6 i j = true := by
     have hb : (!(compatS (headSig6.getD i []) (restSig6s2.getD j []))) = false := by
       show (!(compat6 i j)) = false
