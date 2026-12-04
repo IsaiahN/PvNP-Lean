@@ -20442,3 +20442,26 @@ renegotiation over grinding; NO P vs NP claim. (4) NOTHING LOST
 - the usage limit and the model switch both cost only process
 time; the files are the artifacts (the early-write discipline).
 - No P vs NP claim. Circle unchanged.
+
+RUN 566 - THE STOPPED SESSION'S DIAGNOSTICS RELAYED TO THE HY4
+RESUME (the user's model choice honored). THE STATE REPORTED:
+Block5q.lean UNCHANGED - 1,437,508 bytes, 10,225 lines, written
+06:37:35; the FULL section sequence through `end B5Q` (the six
+sections: helpers / n=6-8 census / window frames / rest classes
++ resistance + s=1 dodgers / window machinery + routeB_window_step
+/ per-window receipts routeB_win6_s2,s3,win8_s2,s3 + TrackInvAC0
+forms + the rung-2->3 variant / the honesty ledger + the axiom
+audit). TACTIC/DECL DIAGNOSTICS: no active Lean sorry (the only
+literal match is the prose "no sorry"); axiom lines = 0; decls
+= 304; by omega 446, by decide 76, by simp 11. THE FULL-FILE
+COMPILE returned EXIT 1 WITH NO CAPTURED OUTPUT and no memory
+measurement - the honest reading: the process was likely KILLED
+by the usage limit mid-run, NOT a kernel error. NO PROBE COPIES
+were created. THE RELAY TO THE HY4 SESSION
+(ses_dbea09038ffebVwHImD9Ia2kAT): do NOT assume a broken file;
+start with a cheap per-window probe sequence OR a full compile
+with output redirected to a file (to see the real diagnostic);
+the HARD 8 GB ceiling stands; report honestly. THE LANES:
+Block5q (hy4 resume) + Block5z (hy4 resume) - the only proof
+work in flight; the sweep parked.
+- No P vs NP claim. Circle unchanged.
