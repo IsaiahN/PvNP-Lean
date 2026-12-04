@@ -20957,3 +20957,34 @@ same reach" - Fig 6 :49-52); the fix class is a local split of
 the offending declaration. (8) THE LONG-HORIZON CHECK: no
 unsplit grinds.
 - No P vs NP claim. Circle unchanged.
+
+RUN 587 - THE 6407 BLOWUP FULLY DIAGNOSED (the user's request:
+is it always at 6407, and is it general to all pieces?). (1)
+ALWAYS 6407 IN THE DATA BUILD: bdata (16 GB), bdata30 (30 GB),
+bdata35 (35 GB), bdata35c (35 GB) - ALL die at exactly
+"[6407/6409] Ran LeanReceipts.Block5qBase:irArts". THE BASE
+ALONE closes cleanly: bbase (8 GB) "[6407/6407]" exit 0, 279s.
+So the two declarations after irArts exist ONLY in the data
+build and are the killers. (2) NOT GENERAL TO ALL PIECES: the
+two are Block5qData.lean:47421 resist8s2_l1_true and :47427
+resist8s3_l1_true - BOTH "by decide" over (List.range
+censusClass8.length).all (fun i => !((List.range 15).all (fun
+k => midEvalR (atG censusClass8 i) (cert8sN.getD k []) == atB
+certLab8sN k))) - a nested kernel term over the 298-gate n=8
+census x 15 certificates. THE SAME CODE SHAPE AT n=6
+(resist6s2_l1_true, line 378) COMPILES FINE, and the other
+pieces (qfix, qp1/p1b, qp2b/p2c, qsc, qbase, bbase) all exited
+cleanly at <=8 GB - IT IS A SCALE THRESHOLD OF THIS ONE BY-
+DECIDE IDIOM AT n=8, NOT A GENERAL DEFECT. (3) THE ORDER TO THE
+SESSION: the exact two declarations + their line numbers
+relayed; the FIX CLASS is kernel-only - split each giant by-
+decide into per-chunk kernel lemmas (~20-25 census gates each)
+combined with List.all_append/range-cover lemmas, or derive
+from the emitted per-gate data by bounded induction; NO
+native_decide, NO trusted compiler; 35 GB is an upper bound,
+not the plan; no session restart, no re-emission. THE LESSON:
+the ceiling raises were treating a scale-specific kernel-term
+blowup as a memory-budget problem - Fig 6 :49-52 "more search
+at the same reach" - the WATSON split (Fig 9 :4-5) is the
+correct lever HERE.
+- No P vs NP claim. Circle unchanged.
