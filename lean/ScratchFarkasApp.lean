@@ -942,11 +942,15 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
             = -(y (Sum.inr () : farkasCoord wps) * (cap : ℚ)) := by ring
         have hge2 : (0:ℚ) ≤ -(y (Sum.inr () : farkasCoord wps)) * -(y (Sum.inr () : farkasCoord wps)) :=
           mul_self_nonneg _
-        rw [div_add_div _ _ hnez hnez]
-        refine (div_le_iff₀ ?_).mpr ?_
-        · exact mul_self_pos.mpr hnez
-        · exact mul_le_mul_of_nonneg_right hle
-            (mul_self_nonneg (-(y (Sum.inr () : farkasCoord wps))))
+        have hfact : ∑ x : Fin wps.length,
+              (if termSat t (farkasPtE wps x) then y (Sum.inl (Sum.inl x) : farkasCoord wps)
+                else 0) / -(y (Sum.inr () : farkasCoord wps))
+            = (∑ x : Fin wps.length,
+                if termSat t (farkasPtE wps x) then y (Sum.inl (Sum.inl x) : farkasCoord wps)
+                  else 0) / -(y (Sum.inr () : farkasCoord wps)) :=
+          (Finset.sum_div _ _ _).symm
+        rw [hfact, div_add_div_self _ _ _ hnez]
+        exact (div_le_iff₀ hnegs).mpr (by linarith)
       have hmass : dualMassQ ((List.finRange wps.length).map
             (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i) : farkasCoord wps)
               / -(y (Sum.inr () : farkasCoord wps))))
@@ -954,7 +958,13 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
           = ((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i) : farkasCoord wps))
               / -(y (Sum.inr () : farkasCoord wps))
             + y (Sum.inl (Sum.inr ()) : farkasCoord wps) / -(y (Sum.inr () : farkasCoord wps))) := by
-rw [dualMassQ_append, dualMassQ_finRange]
+        rw [dualMassQ_append, dualMassQ_finRange]
+        have hfact2 : ∑ c : Fin wps.length,
+              y (Sum.inl (Sum.inl c) : farkasCoord wps) / -(y (Sum.inr () : farkasCoord wps))
+            = (∑ c : Fin wps.length, y (Sum.inl (Sum.inl c) : farkasCoord wps))
+              / -(y (Sum.inr () : farkasCoord wps)) :=
+          (Finset.sum_div _ _ _).symm
+        rw [hfact2]
         have hsingle2 : dualMassQ [(p, y (Sum.inl (Sum.inr ()) : farkasCoord wps)
               / -(y (Sum.inr () : farkasCoord wps)))]
             = y (Sum.inl (Sum.inr ()) : farkasCoord wps)

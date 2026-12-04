@@ -19026,3 +19026,90 @@ Block5q + G2-PREP + the sweep (3 workers) - four tracks; the
 frontier's pieces 2-4 hold their receipts; G2's Lean session
 gates on the pin's landing.
 - No P vs NP claim. Circle unchanged.
+
+RUN 529 - SUBAGENT K7 LANDED (the session hit its limit mid-grind;
+the honest final report received) - THE FARKAS LEMMA'S STATE: THE
+MATHEMATICAL CORE DONE. ROUTE A TAKEN (the combinatorial finite-
+Farkas by pivot-induction over Q; no cone machinery, no topology,
+no linarith-frontend tricks). WHAT IS PROVEN AND COMPILES CLEAN:
+farkasQ - THE FINITE FARKAS LEMMA IN THE EXACT-COVER FORM (~700
+lines, exit 0): for a finite family of (incidence-vector, cube)
+pairs over a finite coordinate type and a target b: either a
+nonneg weight-list zip-aligned with the family whose combination
+is exactly b, OR a separating certificate y with qdot y <= 0 on
+every member and 0 < qdot y b. Proof: induction on the family
+LENGTH (required - the pivot applies the IH at a different family
+of the same length) with the classical pivot step; every
+algebraic step elementary; the supporting core all proven (qdot,
+both qdot_sub_smul forms, qdot_self_pos, qcomb + its lemmas,
+zip_map_left, qdot_qcomb, the fk_* foldl toolkit); NO SORRY
+ANYWHERE IN THE CORE. WHAT IS WRITTEN BUT NOT YET COMPILING:
+farkas_exact_cover_scratch - byte-identical statement to Block2's
+farkas_exact_cover (hfeas + lpQOptimal ⟹ the Lambda == 1 family
+with cap*Sum lambda <= M): the reduction FULLY IMPLEMENTED
+(coordinate type Fin wps.length (+) Unit (+) Unit - entries, p,
+objective; the family = one (farkasVec, farkasRep) pair per
+realized pattern with a classically chosen admissible
+representative plus a slack pair prepended; farkasQ applied); the
+COMBINATION BRANCH (the certificate construction: admissibility,
+Lambda == 1 on support+{p} via coordinate reads, cap*wTotalQ = M
+- slack <= M) FULLY WRITTEN; the SEPARATOR BRANCH (hsexp/hYb/
+hcondOfT and the two-case contradiction: s<0 the scaled separator
+vector beats the mass; s=0 the witness plus the separator vector
+beats the mass) FULLY WRITTEN. EXACTLY 2 REMAINING TACTIC-ERRORS,
+both in the s<0-division-arithmetic bookkeeping (the div_add_div
+rewrite-matching and one missing Finset.sum_div factoring step),
+PRECISELY DOCUMENTED with suggested fixes in FARKAS_PLAN.md
+(5.8 KB). NO SORRY REMAINS IN THE FILE. BLOCK2 UNTOUCHED -
+verified compiling exit 0 with exactly its three standing
+sorries (466, 1457, the target 4588); no risk introduced.
+K8 SPAWNED (ses_dc03192a5ffese3Sj6wNCUIQwJ - the finisher: the
+2 documented fixes -> the scratch exit 0 -> the port to Block2 at
+the section-10 site (the target sorry replaced, the core added
+above it, additive diff) -> the MAIN compile-check -> if closed,
+stall_failure_explained_lp_Q closes OUTRIGHT -> STEP 1 DONE).
+THE LANES: K8 (the finisher) + Block5q (S2-ROUTEB) + G2-PREP
+(the leaf-semantics pin) + the sweep (3 workers).
+- No P vs NP claim. Circle unchanged.
+
+RUN 530 - THE SELF-AUDIT PROTOCOL RUN + THE SWEEP HICCUP DIAGNOSED
+AND FIXED + THE SWEEP RELAUNCHED. THE EIGHT CHECKS: (1) THE
+LANDING CHECK: K7's honest partial banked (run 529: farkasQ the
+mathematical core CLEAN ~700 lines no sorry; the application
+fully written; 2 documented tactic-errors in FARKAS_PLAN.md;
+Block2 untouched) - K8 SPAWNED as the finisher (ses_dc03192a5ffe
+se3Sj6wNCUIQwJ: the 2 fixes -> the scratch exit 0 -> the port to
+Block2 -> the MAIN compile-check -> if closed, STEP 1 DONE). (2)
+THE BUNDLED-QUESTIONS SCAN: clean. (3) THE WATSON TRIGGER: K7's
+grind LANDED (the core proven); not triggered. (4) THE FRESHNESS
+SELF-CHECK: the header 2 runs stale - within the threshold. (5)
+THE PARALLEL-SLOT CHECK: the board full (K8, Block5q, G2-PREP,
+the sweep). (6) THE TIME AUDIT: THE FINDING - THE SWEEP'S
+CHILDREN WERE GONE (no python processes; OUTPATH unchanged at 29
+rows). (7) THE HICCUPS ASSESSMENT: THE SWEEP'S OOM DEATH
+DIAGNOSED - ALL CHILDREN EXITED 1 at the deep rungs (s=19,21,22 /
+23,24; the log's PHASE lines show the grow machinery working -
+seconds per step, errs dropping - then _ArrayMemoryError at
+build_covers_matrix: the 3^16-row sparse matrix's 164 MiB indptr
+allocation FAILED - free RAM at near zero with three children
+each ~4 GB at the coincident deep-rung builds; the false SWEEP
+COMPLETE after all exits). THE TETHER DIAGNOSIS: the OOM guard
+existed as a RELAUNCH discipline (FREE RAM < 8 GB) but NOT as an
+in-process check - the children ran to OOM death with no
+protection (the guard-class gap: a discipline in the operator's
+head, not in the code). THE FIX: THE RUN-529 OOM GUARD PATCHED
+INTO rung_npar.py (py_compile exit 0; all five prior patches
+verified intact + the OUTPATH variable form): (a) _free_ram_gb
+(psutil with the GlobalMemoryStatusEx fallback); (b) _oom_wait -
+free RAM < 4.0 GB floor before the build, 30s waits; (c)
+_build_covers_with_retry - the build + keep-scan in a retry loop
+on MemoryError (numpy's _ArrayMemoryError subclasses MemoryError)
+with gc.collect() + 60s between attempts (4 attempts). (8) THE
+LONG-HORIZON CHECK: no unsplit grinds. THE SWEEP RELAUNCHED
+(sh_23fe0093d001nh81G8FRe1djo6, PID 9376: rung_npar.py 19 25 3 16
+from the repo root - the relative OUTPATH writes to the canonical
+record/data/rung_n16_results.jsonl; the OOM guard live; the
+rows APPEND with the cover-terms recording the dead children
+never landed). THE POST-FIX COMMIT CHECK: the patch rides this
+stamp's push (committed in the same beat - the OUTPATH lesson).
+- No P vs NP claim. Circle unchanged.
