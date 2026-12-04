@@ -20104,3 +20104,63 @@ ASSESSMENT: none new. (8) THE LONG-HORIZON CHECK: no unsplit
 grinds. THE BOARD: Block5q + Block5x + Block5z + Block5aa
 (four lean lanes) + Docs-6 - five tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 557 - SUBAGENT BLOCK5X LANDED (verified by the MAIN:
+Block5x.lean exit 0, zero sorries; 164 declarations, 9,676
+lines, 780 KB; the axiom profile of the headline theorems:
+propext/Classical.choice/Quot.sound only - words5_id depends
+on NO axioms, pure kernel computation; built + checked via the
+PrintAxioms pattern CheckBlock5x.lean) - ***THE FRONTIER'S
+RECEIPTS' CONSUMPTION: THE EMPIRICAL VERDICTS ARE NOW KERNEL
+THEOREMS***. WHAT CLOSED (all PROVEN): (1) THE DEPTH RECEIPTS
+(PIECE 2): the no-admissible-circuit WITNESS at all four
+emitted depth windows - depth_witness_4_4/4_5/5_4/5_5 (circuit
+level, via B5V's dag_function_identity reduction to reachable
+leaves) + depth_datum_4/5 (the OR-function level, budget-
+free); the hard ON point's uncoverability kernel-checked by
+decide over the emitted leaf class (70/112 leaves); the
+vacuity corollaries depth_dead_* (the cert-correct class
+EMPTY at the emitted certs - banked VACUOUS per F-A3, never
+as a supply datum); the both-directions class-exact
+correspondences depth_fn_exact4/5 (the padding closure's dead
+leaves provably IN the emitted space). (2) THE NOTREF
+ABSORPTION (PIECE 3): THE WORD-SET IDENTITY AT BOTH WINDOWS
+KERNEL-CHECKED - words4_id (3,178 = 3,178) and words5_id
+(23,564 = 23,564, axiom-free); the structural reading AS
+THEOREMS: flipLeaf_eval (the notref's zero-bit price in leaf
+form), canonN_absorbed + canonN_absorbed_rung3 (every notref-
+including canonical form's function realized by a positive-
+only <=3-leaf list of the same <=2 support), pos_embeds_N
+(positive subset-of notref, circuit level); the atom checks
+(leafMasks4/5_comp - every emitted leaf's complement mask IS
+an emitted leaf mask - the structural reason's finite form).
+(3) THE W=3 COLLAPSE EXHIBIT (PIECE 4'S BANKED NEGATIVE): the
+size-1 support-3 leaf circuit ex5 as Lean literals -
+ex5_full (full-correct SAT_5 kernel-checked over ALL 32
+inputs), ex5_correct (the forall-form), ex5_cert, ex5_no_errs
+(the falsifier's kill - the errs set EMPTY, the
+dichotomy_half_dies precedent); packaged as collapse_exhibit5;
+the boundary's other sides kernel-checked (the n=4 w=3
+witness rows + the n=4 w=3 s=1 clean-leaves note banked - that
+row's mechanism is the packing bound, honestly split). (4) THE
+PACKAGING: block5x_packaged + the honest-scope ledger (the
+emitted-class form: GatesIn; the closure's word-set coverage
+data-side regenerated with the instrument's own functions and
+cross-checked; the sampled/LP-trusted strata flagged: n=5 w=3
+s=3 sampled 0.9991 under no theorem here; the s=1 rows' nu
+values solver-trusted, out of kernel scope; the notref scope
+the emitted windows; the circuit-level canonicalization named
+NOT claimed). THE REMAINING FILLS (named in the ledger): the
+class-identity lift; the Ac0DagN->canonical reduction; the
+s=1 solver-trusted values; the downstream SelDag items - all
+carried never glossed. THE PROCESS NOTE: the file written
+early and compiled incrementally per section (checkpoints
+after each section) per the budget discipline; the sat pins
+emitted only after the Lean satOfBits head verified against
+the instrument's T-table at all 16/32 inputs
+(verify_block5x.py ALL CHECKS PASS). THE FRONTIER'S PIECES
+2-4: RECEIPTS -> THEOREMS (the empirical verdicts consumed).
+THE LANES: Block5q + Block5z + Block5aa + Docs-6 - four
+tracks; no new spawn (the assembly gates on Block5q; the
+frontier holds per the standing rule).
+- No P vs NP claim. Circle unchanged.

@@ -17,9 +17,7 @@ def patOfIdx : Nat → Nat → List Lit
   | 0, _ => []
   | n + 1, j => dLit (j % 3) :: patOfIdx n (j / 3)
 
-/-- the kernel-lean pattern index list (structurally recursive, consumed
-lazily by `all` — core `List.range` is tail-recursive and nests the
-kernel's recursion depth) -/
+/-- the kernel-lean pattern-index list (structurally recursive) -/
 def patRange : Nat → List Nat
   | 0 => []
   | n + 1 => n :: patRange n
@@ -42,9 +40,23 @@ def offl12 : List (List Bool) :=
   [[false, false, false, false, false, false, false, false, false, false, false, false],
   [true, false, true, false, false, false, false, false, false, false, false, false]]
 
-/-- the n=12 spread check (the heavy one): every full-width pattern firing on
->= 2 ON points of A fires on some OFF point -/
+def a012 : List Bool :=
+  [true, false, false, false, false, false, false, false, false, false, false, false]
+
+def p12 : List Bool :=
+  [true, true, false, false, false, false, false, false, false, false, false, false]
+
+/-- the n=12 spread census, NESTED (each list short — the kernel's recursion
+depth stays bounded) -/
 theorem spread12 :
-    (patRange (3 ^ 12)).all (fun j =>
-      spreadPred ons12 offl12 (patOfIdx 12 j)) = true := by
+    (patRange (3 ^ 6)).all (fun x => (patRange (3 ^ 6)).all (fun y =>
+      spreadPred ons12 offl12 (patOfIdx 12 (x * 3 ^ 6 + y)))) = true := by
+  decide
+
+/-- the n=12 key census, NESTED -/
+theorem key12 :
+    (patRange (3 ^ 6)).all (fun x => (patRange (3 ^ 6)).all (fun y =>
+      !(termSat (patOfIdx 12 (x * 3 ^ 6 + y)) a012)
+        || offFire offl12 (patOfIdx 12 (x * 3 ^ 6 + y))
+        || termSat (patOfIdx 12 (x * 3 ^ 6 + y)) p12)) = true := by
   decide
