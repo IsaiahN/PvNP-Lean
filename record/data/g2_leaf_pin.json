@@ -3949,5 +3949,162 @@
   "csp_support_free_cap3_supplied_at_6_2": [],
   "verdict": "the support-free supply is EMPTY at (6,2) (and at every window with a cert-correct class): the misclassification clause as quantified in Block5u/B5V can never be supplied by a census of a support-bounded class.  The honest repair (G2's formal shape): scope the clause by the support bound (SelDagOneW), matching ResistsDag's existing dagSupportW scoping."
  },
- "runtime_total_s": 1262.5
+ "runtime_total_s": 1262.5,
+ "pair_ledger_fixed": {
+  "note": "the interrupted run's pair-level dodge counts were computed WITHOUT the cert-correct filter and its pair counts used the functionally-deduped rest pool (minimal representatives only); this block recomputes both with the BANKED row bookkeeping (s2_sweep.build_class's pools: per-level rows, deduped within the level, level>=3 rows dropping smaller-richSize masks).  Result: the banked pair counts N and the cert-correct-filtered dodging pairs reproduce EXACTLY at every checked window - the deltas the re-run had left open were REPRESENTATION multiplicity, never semantics (the supplied sets were already exact).",
+  "checks": {
+   "census(6,1)-SINGLE": {
+    "N_cert_correct_pairs": 716,
+    "N_matches_banked": true,
+    "rest_pool_rows": 164,
+    "dodging_pairs_filtered": {
+     "101000": [
+      668,
+      48
+     ],
+     "110000": [
+      607,
+      109
+     ]
+    },
+    "dodge_matches_banked": true
+   },
+   "census(6,2)-SINGLE": {
+    "N_cert_correct_pairs": 2716,
+    "N_matches_banked": true,
+    "rest_pool_rows": 6747,
+    "dodging_pairs_filtered": {
+     "110000": [
+      5432,
+      0
+     ]
+    },
+    "dodge_matches_banked": true
+   },
+   "census(6,3)-SINGLE": {
+    "N_cert_correct_pairs": 46792,
+    "N_matches_banked": true,
+    "rest_pool_rows": 108203,
+    "dodging_pairs_filtered": {
+     "110000": [
+      93584,
+      0
+     ]
+    },
+    "dodge_matches_banked": true
+   },
+   "census(8,1)-SINGLE": {
+    "N_cert_correct_pairs": 1392,
+    "N_matches_banked": true,
+    "rest_pool_rows": 298,
+    "dodging_pairs_filtered": {
+     "10100000": [
+      1320,
+      72
+     ],
+     "11000000": [
+      1173,
+      219
+     ]
+    },
+    "dodge_matches_banked": true
+   },
+   "a5-A5-CENSUS-PREFIX-s1": {
+    "N_cert_correct_pairs": 2,
+    "N_matches_banked": true,
+    "rest_pool_rows": 18,
+    "dodging_pairs_filtered": {
+     "10100000": [
+      2,
+      0
+     ]
+    },
+    "dodge_matches_banked": true
+   },
+   "a5-A5-CENSUS-PREFIX-s2": {
+    "N_cert_correct_pairs": 25,
+    "N_matches_banked": true,
+    "rest_pool_rows": 147,
+    "dodging_pairs_filtered": {
+     "10100000": [
+      25,
+      0
+     ]
+    },
+    "dodge_matches_banked": true
+   },
+   "a5-A5-CENSUS-PREFIX-s3": {
+    "N_cert_correct_pairs": 109,
+    "N_matches_banked": true,
+    "rest_pool_rows": 595,
+    "dodging_pairs_filtered": {
+     "10100000": [
+      109,
+      0
+     ]
+    },
+    "dodge_matches_banked": true
+   },
+   "a5-A5-FOUR-EXCL-P-s1": {
+    "N_cert_correct_pairs": 2,
+    "N_matches_banked": true,
+    "rest_pool_rows": 18,
+    "dodging_pairs_filtered": {
+     "10100000": [
+      2,
+      0
+     ]
+    },
+    "dodge_matches_banked": true
+   },
+   "a5-A5-FOUR-EXCL-P-s2": {
+    "N_cert_correct_pairs": 25,
+    "N_matches_banked": true,
+    "rest_pool_rows": 147,
+    "dodging_pairs_filtered": {
+     "10100000": [
+      25,
+      0
+     ]
+    },
+    "dodge_matches_banked": true
+   },
+   "a5-A5-FOUR-EXCL-P-s3": {
+    "N_cert_correct_pairs": 109,
+    "N_matches_banked": true,
+    "rest_pool_rows": 595,
+    "dodging_pairs_filtered": {
+     "10100000": [
+      109,
+      0
+     ]
+    },
+    "dodge_matches_banked": true
+   }
+  }
+ },
+ "g2_formal_shape": {
+  "what_it_is": "the pinned statement of the forced-leaf / cover-intersection condition and the Lean theorem shape it would consume and deliver - the STRUCTURE THEOREM'S SPEC, not a formalization (the next Lean session is gated on this pin).",
+  "the_pinned_condition": {
+   "leaf_semantics": "a MidRich leaf = MidRich.mk wires tt hlen hnodup (BridgeAc0R ~511): an ARBITRARY Boolean function on a Nodup wire list, the FULL truth table; midEvalR g a = tt.getD (patIdx g.wires a) false; patIdx = MSB-first over the wires' LIST order (wire 0 of the list = the most significant bit, BridgeAc0R ~267).  A literal-subcube leaf = the special single-true-row case.  The window's w = the PER-LEAF SUPPORT bound (|wires| <= w) - the census base pool enumerated exactly this (base recount: 164/298/18 = the banked base_gates_checked).  The leaf's fire-set = the union of its true rows' row-subcubes (each true row = a full pin of the support).",
+   "forced_by (single-leaf form)": "FORCED(cert, w, a, p) :<-> forall g : MidRich, g.wires.length <= w -> midEvalR g a = true -> (forall b in cert, satOfBits b = false -> midEvalR g b = false) -> midEvalR g p = true.   Read: every <=w-support leaf that fires at the ON point a while staying silent on ALL OFF cert points also fires at p.  Equivalent finite check: for every support S with |S| <= w, IF a's row-subcube pin_S(a) is disjoint from the OFF set THEN p in pin_S(a) (the single-row leaf {a|_S} is the minimal a-covering leaf; if it dodges p, p is not forced by a).",
+   "supply_sufficiency (the mechanism, PROVEN shape)": "FORCED -> p supplied: every cert-correct OR-function fires at a (a is ON), so SOME leaf g of it fires at a; cert-correctness makes EVERY leaf silent on every OFF point; g's support <= w, so hforce gives midEvalR g p = true, so the OR fires at p; with satOfBits p = false the OR errs at p.  The argument consumes NO leaf-count bound beyond L containing g - the datum holds at EVERY rung s simultaneously: THE FOR-ALL-OVER-s COLLAPSE.",
+   "exactness at the sampled windows": "at all 13 sampled window readings the predicted set {fresh p : FORCED by some ON a, satOfBits p = false} EQUALS the banked supplied set exactly (no counting-forced supply beyond the single-leaf mechanism was observed: the necessity direction held everywhere sampled)."
+  },
+  "the_lean_theorem_shape": {
+   "statement": "theorem g2_forced_leaf_supply (cert : List (List Bool)) (a p : List Bool) (s w : Nat) (ha : a in cert) (hsatA : satOfBits a = true) (hsatP : satOfBits p = false) (hforce : FORCED cert w a p) : OrFnDatumW w s cert p",
+   "OrFnDatumW (the support-scoped datum)": "OrFnDatumW w s cert p := forall L : List MidRich, L.length <= s + 1 -> (forall g in L, g.wires.length <= w) -> (forall a in cert, orEvalR L a = satOfBits a) -> orEvalR L p <> satOfBits p.   THIS IS THE PIN'S REPAIR OF B5V'S PACKAGING: B5V's OrFnDatum quantifies SUPPORT-FREE and is FALSE at every window with a cert-correct class (see support_scope_finding); the support-scoped form matches both the census's enumerated scope and ResistsDag's existing dagSupportW scoping.",
+   "consumes": "the banked MidRich/midEvalR/patIdx semantics (BridgeAc0R), the banked satOfBits labels (Statement.lean), the FORCED hypothesis (a finite decidable check per (cert,w,a,p) - kernel-checkable decide at a window), and, for the DAG-level transfer, B5V's dag_fn_class_exact (G1) with the same support scope added (the padded DAG's leaves carry dagSupportW).",
+   "delivers": "per (cert, w): the class-exact support-scoped supply datum at EVERY rung s from ONE (cert,w,a,p) check - U_PARAM's depth axis closes STRUCTURALLY at s >= 2 (and the s=1 windows are decided by the same condition: the condition reads EMPTY at (6,1)/(8,1) exactly as the ledger says).  U_CERT (the cert-shape universal - some ON a satisfying FORCED at every invariant cert) remains the open mechanism.",
+   "scope_named": "the condition is (cert, w)-shaped: the cert GROWS with the rung (cert = A[:-1]), which is exactly how (6,1) differs from (6,2) - supply is a (cert, w)-level property, F-A1's finding, now with a mechanism."
+  },
+  "what_this_is_not": "this is the pin + the re-run, NOT the G2 formalization; the next Lean session is gated on it.  NO P vs NP claim anywhere."
+ },
+ "falsifiers": {
+  "F-G2a (carried)": "the supplied set CHANGES between adjacent rungs at fixed (cert, w) - dag_census_ext's s=4/5 verdicts decide; under the pin the mechanism is leaf-count independent, so a change at fixed (cert,w) would falsify the mechanism's sufficiency reading.  (The observed rung changes all came with cert changes - cert = A[:-1] grows; at fixed certs the supplied sets are identical, F-A1.)",
+  "F-G2b (carried; VERDICT at the sampled windows: does NOT fire)": "the leaf-semantics pin DOES contradict the literal-subcube reading (the truth-table class is strictly richer: 10 both-wire tables vs 4 subcube conjunctions at support 2), but the forced-leaf form SURVIVES re-derivation on the pinned class - reproduced all 13 window readings exactly (including (6,1) once the per-window OFF set is corrected).",
+  "F-G2c (NEW, pre-registered)": "the support-scope falsifier: any G2 Lean theorem stated against the support-free OrFnDatum/SelDagOne (B5V/B5U's quantifiers as written) would be VACUOUS - the support-free clause is false at every window with a cert-correct class.  Fires if the formalization session does not adopt the support-scoped datum (OrFnDatumW/SelDagOneW) or an equivalent scope repair.",
+  "F-G2d (NEW, pre-registered)": "the necessity falsifier: a window whose supplied set is STRICTLY LARGER than the forced-leaf prediction (supply forced by multi-leaf counting/interaction rather than a single forced leaf).  NOT observed at the 13 sampled readings (forced == supplied everywhere, including the s=1 NOT-SUPPLIED verdicts and the (8,2) vacuous cell).",
+  "F-G2e (carried F-G4a shape)": "an invariant cert at the tracked parameters (s >= 2) with an empty supplied set and a NONEMPTY cert-correct class - kills even the re-scoped uniform push."
+ }
 }

@@ -19699,3 +19699,81 @@ restarting under the early-write discipline; G2-PREP's
 instrument alive) - the cores on the proof per the user's
 standing rules.
 - No P vs NP claim. Circle unchanged.
+
+RUN 549 - SUBAGENT G2-PREP LANDED (the bank verified:
+g2_leaf_pin.json, 80 KB, 05:52; the instrument
+g2_leaf_pin_rerun.py + finalize_g2_leaf_pin.py; the pin + the
+re-run, not the formalization) - THE PIN + THE HEADLINE REPAIR.
+(1) THE PIN: a MidRich leaf is an ARBITRARY Boolean function on a
+chosen wire support - MidRich.mk wires tt hlen hnodup: a Nodup
+wire list + a FULL truth table (tt.length = 2^|wires|, every
+entry free); midEvalR g a = tt.getD (patIdx g.wires a) false;
+patIdx MSB-FIRST over the wires' list order; the window's w =
+the PER-LEAF SUPPORT BOUND (|wires| <= w), not a pin count; the
+literal-subcube model is the single-true-row special case and
+STRICTLY POORER (at support 2: 10 both-wire tables vs 4 subcube
+conjunctions - OR, XOR, arrows; XOR not even a half-space); the
+recount receipts: 164/298/18 base pools at (6,w2)/(8,w2)/(8,w1)
+- the banked base_gates_checked exactly. (2) THE RE-RUN: 13/13
+window readings reproduce the banked supplied blocks EXACTLY
+(CSP exact + ENUM full + FORCED pinned, three methods per
+window); the forced-leaf prediction EQUALS the supplied set
+everywhere (no counting-forced supply beyond the single-leaf
+mechanism observed); every checked banked pair count and dodger
+count reproduces exactly; THE S-INVARIANCE (F-A1) MECHANIZED:
+the forced-leaf argument consumes NO leaf count - only the cert
+(which grows with the rung) and w. (3) THE (6,1) MISMATCH
+RESOLVED (two-part): the literal-subcube assumption UNDERCOUNTS
+(the dodge partly the functions the miniature cannot reach) BUT
+the dodge does not need them - the miniature's (6,1) prediction
+was itself a DERIVATION ERROR: the OFF-set misapplication
+(decisive - the miniature applied the s>=2-shaped OFF set
+{000000,101000} to a cert whose OFF set is {000000} only; the
+entering point 101000 ENTERS at s=2) + the truth-table richness
+(additional: the XOR on wires [0,1] - fires on BOTH ON points,
+silent on 000000 and 110000, padded by a dead leaf - exactly 1
+of the 109 dodgers; the other 108 genuine two-leaf pairs; both
+families exhibited in the representative_dodger_structures).
+F-G2b (pre-registered): DOES NOT FIRE - the forced-leaf form
+SURVIVES re-derivation on the pinned class, reproduced at all
+13 readings. (4) ***THE SCOPING FINDING (THE HEADLINE REPAIR)***
+: the supply datum is a <=w-SUPPORT-SCOPED property - the
+SUPPORT-FREE clause (which B5U's SelDagOne and B5V's OrFnDatum
+quantify: any support) is FALSE AT EVERY WINDOW WITH A CERT-
+CORRECT CLASS: a single leaf with support = all n wires
+realizes the cert labeling extended by any value at the fresh
+points (the trivial dodger; verified cert-correct with the
+banked code; plus a structured 2-leaf dodger at (6,2) with
+supports [0,1,2] and [0,1]); the support-free supply set at
+(6,2) is EMPTY (CSP-confirmed); the census's 0-mismatch cross-
+check sampled leaves from the base pool only and could not see
+the gap. THE REPAIR: scope the misclassification clause by the
+support bound (OrFnDatumW/SelDagOneW) - matching ResistsDag's
+existing dagSupportW scoping; NO BANKED PROOF WEAKENED (the
+B5V/B5U theorems stand as implications; the repair names the
+satisfiable hypothesis). (5) G2'S FORMAL SHAPE: the pinned
+FORCED condition (the finite row-check form: for every support
+S, |S| <= w, IF a's row-subcube is OFF-disjoint THEN p is in
+it) + the theorem g2_forced_leaf_supply: FORCED -> the scoped
+datum at EVERY s - THE FORALL-OVER-S COLLAPSE: one (cert,w,a,p)
+check banks the datum at every rung simultaneously; U_PARAM's
+depth axis closes STRUCTURALLY at s >= 2; the s=1 windows
+decided by the same condition (reads the empty set at (6,1)/
+(8,1) exactly as the ledger says). (6) THE FALSIFIERS: F-G2c
+NEW (the support-scope falsifier: fires if the formalization
+states G2 against the support-free clause); F-G2d NEW (the
+necessity falsifier: a window whose supplied set strictly
+exceeds the forced-leaf prediction - not observed at the 13
+readings); F-G2a/F-G2e carried; F-G2b banked not-firing.
+STILL OPEN: U_CERT - some ON point satisfies FORCED at every
+invariant cert (the cert-shape universal, G4's territory - the
+only new-mechanism piece). ***G2 SPAWNED***
+(ses_dbf184ec8ffeHkHdd0ZdnGuJ82: Block5y.lean - THE SCOPED
+FORMS (OrFnDatumW/SelDagOneW per F-G2c) + the trivial-dodger
+exhibit (the support-free unsatisfiability kernel-checked) +
+g2_forced_leaf_supply (the forall-over-s collapse) + the
+re-scoped uniform conditional + the emitted windows' supplied
+blocks as literals; the EARLY-WRITE discipline standing). THE
+LANES: Block5q (recompiling) + Block5x (restarting) + G2 (NEW)
+- three proof-path tracks.
+- No P vs NP claim. Circle unchanged.
