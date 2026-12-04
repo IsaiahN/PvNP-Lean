@@ -19288,3 +19288,36 @@ derived code with both guards live). THE LANES: Block5q (the
 compile grinding) + G2-PREP (the leaf-semantics pin; no bank yet)
 + the sweep.
 - No P vs NP claim. Circle unchanged.
+
+RUN 536 - THE CRASH RECOVERY (the user returned; the inventory +
+the resume nudges). THE INVENTORY AT THE CRASH: (1) THE SWEEP -
+SURVIVED (the detachment, run 533's lesson: the process tree
+independent of the session; the parent + a child alive grinding
+s=19 deep - step 153, A=154, errs 7331, ~95s/step; 1 of 3
+children visible - the others queued or exited; the rows still
+append to the canonical path). (2) BLOCK5Q (S2-ROUTEB) - THE
+CRASH KILLED ITS LEAN PROCESSES (the two ~19.6 GB compilers); 
+Block5q.lean (1.4 MB, the emitted-class data + the per-window
+discharge lemmas) SURVIVES on disk - only the compile lost; THE
+RESUME NUDGE SENT (ses_dc0fd7a59ffe6odshHpjO6By3b: the state
+check -> the recompile with the +leanprover/lean4:v4.36.0
+override -> the per-section compile probes if the single-file
+compile is too heavy -> the honest report; the schema form's
+scope unchanged). (3) G2-PREP - THE CRASH KILLED ITS INSTRUMENT
+(the 2.7 GB python, g2_leaf_pin_rerun.py mid-run); the patched
+script survives; THE RESUME NUDGE SENT (ses_dc0371bc3ffeltozDZEU
+oUOfzw: the relaunch -> the (8,2)-SINGLE recompute + merge -> 
+g2_leaf_pin.json + the report: the pin, the miniature re-run per
+window, the (6,1) mismatch resolution, G2's formal shape + the
+pre-registered falsifiers). (4) K8 / STEP 1 - LANDED + BANKED +
+COMMITTED BEFORE THE CRASH (9e0df25) - nothing lost; STEP 1 DONE
+stands. BANKED IN THIS WINDOW BEFORE THE CRASH: THE SYNC-HAZARD
+MECHANISM SOLVED (build_repo re-copies runs/ from the decode-root
+masters on every publish - the masters are the patch surface;
+BOTH OOM guards restored in the master + COMMIT-VERIFIED f0d6b4d:
+_OOM_FLOOR_GB=True, _build_retry=True, packing_guard=True from
+git show HEAD); the three discipline additions (the patch in the
+master first; the post-commit verification; the detached
+launch). NOTHING NEEDS REDOING - the two dead lanes are
+resumable work (the files survive; only the processes died).
+- No P vs NP claim. Circle unchanged.

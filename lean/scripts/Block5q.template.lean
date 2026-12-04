@@ -206,10 +206,10 @@ theorem idxFrom_getD {α : Type} (d : α) :
 
 theorem idxFrom_length {α : Type} (d : α) :
     ∀ (k : Nat) (l : List α), (idxFrom d k l).length = l.length := by
-  intro k
-  induction l with
+  intro k l
+  induction l generalizing k with
   | nil => rfl
-  | cons y ys ih => simp [idxFrom, ih (k + 1) ys]
+  | cons y ys ih => simp [idxFrom, ih (k + 2)]
 
 theorem idxZip_mem {α : Type} (d : α) (l : List α) (i : Nat) (hi : i < l.length) :
     (i, l.getD i d) ∈ idxZip d l := by
@@ -370,7 +370,12 @@ theorem census6_fundist_mem (i j : Nat) (hi : i < censusClass6.length)
       e.1 == f.1 || !(agreeInputs6 (atG censusClass6 e.1) (atG censusClass6 f.1))))
     censusClass6 census6_fundist_true i hi
   have hx : (i == j ||
-      !(agreeInputs6 (atG censusClass6 i) (atG censusClass6 j))) = true := hf
+      !(agreeInputs6 (atG censusClass6 i) (atG censusClass6 j))) = true :=
+    all_idxZip G0
+      (fun f => (i, censusClass6.getD i G0).1 == f.1 ||
+        !(agreeInputs6 (atG censusClass6 (i, censusClass6.getD i G0).1)
+          (atG censusClass6 f.1)))
+      censusClass6 hf j hj
   cases hb : i == j with
   | true => exact absurd (beq_iff_eq.mp hb) hij
   | false =>

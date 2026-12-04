@@ -348,16 +348,26 @@ def main():
         for cap in caps:
             t = time.perf_counter()
             csp = csp_supplied(n, w, cap, cert, satmap)
-            rec['csp_cap%d' % cap] = {
-                'supplied': sorted(csp),
-                'reproduces_banked': sorted(csp) == sorted(banked_sup),
-                'seconds': round(time.perf_counter() - t, 1)}
+            if csp == 'VACUOUS':
+                rec['csp_cap%d' % cap] = {
+                    'verdict': 'VACUOUS (no cert-correct <=%d-leaf OR-function exists: '
+                               'the banked vacuity rule F-A3 - never a datum)' % cap,
+                    'reproduces_banked': (not banked_sup),
+                    'seconds': round(time.perf_counter() - t, 1)}
+            else:
+                rec['csp_cap%d' % cap] = {
+                    'supplied': sorted(csp),
+                    'reproduces_banked': sorted(csp) == sorted(banked_sup),
+                    'seconds': round(time.perf_counter() - t, 1)}
         # FORCED-leaf prediction (the pinned miniature)
         t = time.perf_counter()
         fs = forced_supplied(n, w, cert, satmap)
+        vac = any(rec.get('csp_cap%d' % c, {}).get('verdict', '').startswith('VACUOUS')
+                  for c in caps)
         rec['forced_leaf'] = {
             'predicted_supplied': sorted(fs),
-            'matches_banked': sorted(fs) == sorted(banked_sup),
+            'matches_banked': ('n/a-vacuous-class' if vac
+                               else sorted(fs) == sorted(banked_sup)),
             'seconds': round(time.perf_counter() - t, 1)}
         # ENUM + pair counts where cheap
         items, base_masks = build_base(n, w)
@@ -370,17 +380,26 @@ def main():
                 fresh = [p for p in pts(n) if p not in cert]
                 # function-level supplied set at capmax
                 cert_idx = [(bidx(a), 1 if satmap[a] else 0) for a in cert]
-                sup_fn = []
-                for p in fresh:
-                    i, want = bidx(p), (1 if satmap[p] else 0)
-                    if not any(all(bit(m, ai) == wv for ai, wv in cert_idx)
-                               and bit(m, i) == want for m in funcs):
-                        sup_fn.append(p)
-                rec['enum_cap%d' % capmax] = {
-                    'N_or_functions': len(funcs),
-                    'supplied': sorted(sup_fn),
-                    'reproduces_banked': sorted(sup_fn) == sorted(banked_sup),
-                    'seconds': round(time.perf_counter() - t, 1)}
+                correct_fn = [m for m in funcs
+                              if all(bit(m, ai) == wv for ai, wv in cert_idx)]
+                if not correct_fn:
+                    rec['enum_cap%d' % capmax] = {
+                        'N_or_functions': len(funcs),
+                        'verdict': 'VACUOUS (no cert-correct function: F-A3)',
+                        'reproduces_banked': (not banked_sup),
+                        'seconds': round(time.perf_counter() - t, 1)}
+                else:
+                    sup_fn = []
+                    for p in fresh:
+                        i, want = bidx(p), (1 if satmap[p] else 0)
+                        if not any(bit(m, i) == want for m in correct_fn):
+                            sup_fn.append(p)
+                    rec['enum_cap%d' % capmax] = {
+                        'N_or_functions': len(funcs),
+                        'N_cert_correct_functions': len(correct_fn),
+                        'supplied': sorted(sup_fn),
+                        'reproduces_banked': sorted(sup_fn) == sorted(banked_sup),
+                        'seconds': round(time.perf_counter() - t, 1)}
             except MemoryError:
                 rec['enum_cap%d' % capmax] = {'skipped': 'memory'}
         # pair-level counts (the ledger's units) where cheap
