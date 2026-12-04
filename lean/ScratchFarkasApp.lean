@@ -566,8 +566,12 @@ def farkasPtE (wps : List (List Bool × Nat)) : Fin wps.length → List Bool :=
 
 /-- The support∪{p}-closed coordinate type: the support entries, then `p`,
 then the objective. -/
-@[reducible] def farkasCoord (wps : List (List Bool × Nat)) : Type :=
+def farkasCoord (wps : List (List Bool × Nat)) : Type :=
   (Fin wps.length ⊕ Unit) ⊕ Unit
+
+instance instFarkasCoordFintype (wps : List (List Bool × Nat)) :
+    Fintype (farkasCoord wps) :=
+  inferInstanceAs (Fintype ((Fin wps.length ⊕ Unit) ⊕ Unit))
 
 /-- The coordinate's point: entry `i` ↦ the `i`-th support point, the `p`-
 coordinate and the objective coordinate ↦ `p` (the objective's point is
@@ -659,6 +663,7 @@ def farkasTarget (wps : List (List Bool × Nat)) : farkasCoord wps → ℚ :=
 
 /-! #### the assembled Farkas instance for `farkas_exact_cover` -/
 
+set_option maxHeartbeats 60000 in
 /-- The support∪{p}-closed exact-covering Farkas instance (the docstring's
 form, fed by `farkasQ`): the ℚ-optimality premise plus the feasibility of
 `wps` itself force the Λ ≡ 1 exact-covering cube family with
@@ -810,8 +815,11 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
         linarith
   · -- THE SEPARATOR ⟹ contradiction with the optimality premise
     -- the slack member forces the objective coordinate nonpositive
+    have hmemslack : (farkasSlack wps, []) ∈ vs := by
+      rw [hvs]
+      exact List.mem_cons.mpr (Or.inl rfl)
     have hslack : qdot y (farkasSlack wps) ≤ 0 :=
-      hy _ (by rw [hvs]; exact List.mem_cons.mpr (Or.inl rfl))
+      hy (farkasSlack wps, []) hmemslack
     have hsexp : qdot y (farkasSlack wps) = y (Sum.inr ()) := by
       unfold qdot
       rw [Fintype.sum_sum_type, Fintype.sum_sum_type]

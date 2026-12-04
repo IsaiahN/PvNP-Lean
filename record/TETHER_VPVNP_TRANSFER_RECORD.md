@@ -18677,3 +18677,26 @@ DISCHARGED AT THE SAMPLED WINDOWS (the schema form). THE LANES:
 K7 + Block5q + the sweep - THREE tracks + the landed pieces; PIECE
 C = the SelDag discharge's completion.
 - No P vs NP claim. Circle unchanged.
+
+RUN 520 - THE SELF-AUDIT PROTOCOL RUN (the eight checks) + THE
+HEARTBEAT REFRESHED (the freshness self-check fired: the header
+~15 runs stale - WAY over the threshold): (1) THE LANDING CHECK:
+the recent landings all banked and verified through run 518
+(Piece C; the S3-D3 chain; B5R; Block5m/n/o); no new results. (2)
+THE BUNDLED-QUESTIONS SCAN: clean. (3) THE WATSON TRIGGER: not
+triggered. (4) THE FRESHNESS SELF-CHECK FIRED -> THE HEARTBEAT
+REFRESHED: aut_23f8c1e620019KnQ2FlWUAG7xM (20-min, next fire
+23:54) carries the state through run 519 (the SelDag discharge's
+completion at the sampled windows; the frontier's levers all
+banked + the integration; the S3-D3 chain complete; the corrected
+intersection; the DNF-intersection; the batch-split; the
+growth-law audit; the WATSON verdict; the trajectory; the
+unbundle resolved; the recovered rows; the deep-rung datum; the
+hiccup diagnosis). (5) THE PARALLEL-SLOT CHECK: the board 3
+tracks (K7, Block5q, the sweep) - the critical path is K7's
+landing; no new spawns. (6) THE TIME AUDIT: K7's compile running
+(the heartbeat-limited diagnostics + the restructured hslack +
+the Fintype instance + the 60k allowance - the diagnosed grind);
+the sweep's children grinding. (7) THE HICCUPS ASSESSMENT: no new
+hiccups. (8) THE LONG-HORIZON CHECK: no unsplit grinds.
+- No P vs NP claim. Circle unchanged.
