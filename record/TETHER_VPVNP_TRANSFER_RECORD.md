@@ -17245,3 +17245,21 @@ the COMPOSED-SIZE MEASURE and the genb-style restriction lifts (the
 collapse datum). THE PARALLEL LEDGER: K7 (the Farkas lemma) + PROBE
 + the sweep + Block5j + s2_trajectory - FIVE tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 481 - THE HEARTBEAT REFRESHED (the user's audit request): the audit
+found SIX stale counts since the last refresh (K6 landed -> K7
+spawned; S2REFORM landed; NV-S2 landed - the S2 Route B banked
+negative; DAGSWEEP landed - the sharing topological; S3-D2 landed -
+the crossing's test; the WATSON run decided the constructive
+mechanism). THE NEW HEARTBEAT:
+aut_23ea4c708001YO8L5WgLfgzkUc (20-min, next fire 19:41) carries
+the CURRENT state: the crossing's test done (both breaks
+kernel-checked); the DAG census banked (the sharing topological;
+the functional crossing's three levers named); the stall-side's
+boundary + K6's LP layer + the WATSON verdict banked; STEP 1's
+LAST LEMMA (K7's farkas_exact_cover - one sorry from both rung
+classes closed); the WATSON's actions in flight (Block5j the
+constructive selection + s2_trajectory the witness record); the
+spawn rules; the direction protocol; the disciplines. ALL FIVE
+predecessors deleted - ONE live heartbeat, fully current.
+- No P vs NP claim. Circle unchanged.
