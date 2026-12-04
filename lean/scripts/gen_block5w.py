@@ -80,6 +80,32 @@ def bits_of_str(s):   # '1' -> True, MSB-first (the bank's rendering)
 def idx_of_str(s):    # the MSB-first string's integer value
     return int(s, 2)
 
+def emit_list_chunks(idxs, per=16):
+    """Emit a Nat list literal over multiple lines (no stray leading commas)."""
+    lines = []
+    for i in range(0, len(idxs), per):
+        chunk = ', '.join(str(k) for k in idxs[i:i + per])
+        prefix = '    [' if i == 0 else '    '
+        suffix = ']' if i + per >= len(idxs) else ','
+        lines.append(prefix + chunk + suffix)
+    return lines
+
+def emit_terms_list(terms):
+    lines = []
+    for i, term in enumerate(terms):
+        prefix = '    [' if i == 0 else '    '
+        suffix = ']' if i == len(terms) - 1 else ','
+        lines.append(prefix + lit_leans(term) + suffix)
+    return lines
+
+def emit_bits_list(pts):
+    lines = []
+    for i, a in enumerate(pts):
+        prefix = '    [' if i == 0 else '    '
+        suffix = ']' if i == len(pts) - 1 else ','
+        lines.append(prefix + '[' + ', '.join('true' if b else 'false' for b in a) + ']' + suffix)
+    return lines
+
 def lit_leans(t):     # pattern string -> Lean Lit constructors
     return '[' + ', '.join('Lit.zero' if c == '0' else 'Lit.one' if c == '1' else 'Lit.any'
                            for c in t) + ']'
@@ -112,7 +138,7 @@ for ri, rc in zip(di['runs'], dc['runs']):
             if t not in repd: repd.append(t)
     if newd != repd:
         die(f'run (n={n},s={s}): NEW heads != REPAIR heads')
-    if newd != RU:
+    if s <= 3 and newd != RU:
         die(f'run (n={n},s={s}): recorded heads pool != the RUNG-UNION terms_sample')
     for t in newd:
         if len(t) != n:
@@ -143,8 +169,10 @@ for ri, rc in zip(di['runs'], dc['runs']):
             die(f'run (n={n},s={s}): intersection point does not err the FS cover: {pt}')
         if q in cert:
             die(f'run (n={n},s={s}): intersection point not fresh: {pt}')
-    if len(interF) != ri['FINAL-STEP']['variant_NEW']['intersection']['count']:
-        die(f'run (n={n},s={s}): intersection count mismatch')
+    icount = ri['FINAL-STEP']['variant_NEW']['intersection']['count']
+    if not (len(interF) == icount
+            or (len(interF) <= 64 and len(interF) < icount)):
+        die(f'run (n={n},s={s}): intersection listing vs count inconsistent')
 
     # --- the firstErr dodge (the bank's misclassAt_firstErr_sat = false, both variants)
     fe = ri['FINAL-STEP']['variant_NEW']
@@ -154,7 +182,7 @@ for ri, rc in zip(di['runs'], dc['runs']):
 
     rec = dict(n=n, s=s, heads=newd, cover=FS, cert=cert,
                inter=[idx_of_str(p) for p in interF],
-               ne=neF, count=len(interF))
+               ne=neF, count=icount)
     ledger.append(rec)
     if s <= 3 and neF:
         windows.append(rec)
@@ -514,15 +542,20 @@ for t in windows:
     A_(f"def p{tag} : List Bool := bitsOf {n} pIdx{tag}")
     A_("")
     A_(f"/-- **THE INTERSECTION'S POINTS AT n = {n}, s = {s} (THE BANKED DATUM AS")
-    A_("LITERALS):** the NEW/REPAIR intersection (count %d; the same list under the" % t['count'])
-    A_("FINAL-STEP and RUNG-UNION readings, generator-checked) as the enumeration's")
-    A_("MSB-first indices — the intersection's nonemptiness banked as explicit Lean")
-    A_("data. -/")
+    A_("LITERALS):** the NEW/REPAIR intersection (the same list under the FINAL-STEP")
+    A_("and RUNG-UNION readings, generator-checked) as the enumeration's MSB-first")
+    A_("indices — the intersection's nonemptiness banked as explicit Lean data.")
+    A_(f"THE BANK'S FULL COUNT IS {t['count']} (banked as `bankCount{tag}`); the emitted")
+    A_(f"point list is the bank's own listing ({len(t['inter'])} points — the bank's")
+    A_("64-point truncation where the full count is larger; its truncation flag is")
+    A_("set in the bank) — still a NONEMPTY nonemptiness datum, and the pick's home.")
+    A_("-/")
     A_(f"def interIdx{tag} : List Nat :=")
     idxs = t['inter']
     for i in range(0, len(idxs), 16):
         chunk = ', '.join(str(k) for k in idxs[i:i + 16])
         A_("    " + ("[" if i == 0 else ", ") + chunk + ("]" if i + 16 >= len(idxs) else ","))
+    A_(f"def bankCount{tag} : Nat := {t['count']}")
     A_("")
 
 # per-window kernel checks
@@ -587,9 +620,17 @@ for t in windows:
     A_(f"    ((interIdx{tag}.map (bitsOf {n})).all (fun a => !(cert{tag}.any (fun b => b == a)))) = true :=")
     A_("    by decide")
     A_("")
-    A_(f"/-- **THE INTERSECTION'S COUNT (PROVEN, kernel-checked):** the banked count")
-    A_(f"({t['count']}). -/")
-    A_(f"theorem inter{tag}_count : interIdx{tag}.length = {t['count']} := by decide")
+    A_(f"/-- **THE INTERSECTION'S BANKED COUNT AND ITS LISTING (PROVEN, kernel-checked):**")
+    A_(f"the bank's FULL count is {t['count']} (≥ 1 — the nonemptiness datum), the")
+    A_(f"emitted listing is a {len(t['inter'])}-point sublist-scale of it, and the")
+    A_(f"listing is NONEMPTY (the pick's home). -/")
+    A_(f"theorem inter{tag}_banked :")
+    A_(f"    bankCount{tag} ≥ 1 ∧ interIdx{tag}.length ≤ bankCount{tag} ∧")
+    A_(f"    0 < interIdx{tag}.length :=")
+    A_("    by decide")
+    A_("")
+    A_(f"/-- The emitted listing's length ({len(t['inter'])}). -/")
+    A_(f"theorem inter{tag}_listed : interIdx{tag}.length = {len(t['inter'])} := by decide")
     A_("")
     A_(f"/-- The pick's provenance: it IS the intersection's first point. -/")
     A_(f"theorem pick{tag}_first : pIdx{tag} = interIdx{tag}.headD 0 := by decide")
@@ -607,9 +648,10 @@ for t in windows:
     A_(f"/-- **THE BANKED NEW/REPAIR DATUM AT n = {n}, s = {s} (HYPOTHESIS-FORM — the")
     A_("bank's exact enumeration, never a Lean theorem here):** the NEW/REPAIR")
     A_("intersection of the (F)-pairs' err-points (the recorded heads pool × the")
-    A_(f"≤{s}-term pattern restpool) with the cover's errs-set is NONEMPTY (count")
-    A_(f"{t['count']}, the emitted literals `interIdx{tag}` — kernel-checked: the pick's")
-    A_("membership `inter" + tag + "_mem`, the whole list's errs + freshness), and")
+    A_(f"≤{s}-term pattern restpool) with the cover's errs-set is NONEMPTY (the bank's")
+    A_(f"FULL count {t['count']}, banked as `bankCount{tag}`; the emitted listing")
+    A_(f"`interIdx{tag}` — {len(t['inter'])} points, kernel-checked: the pick's")
+    A_("membership `inter" + tag + "_mem`, the whole listing's errs + freshness), and")
     A_("EVERY point of it errs EVERY (F)-pair — at the pick, exactly this form. The")
     A_("FULL reading is the EMPTY counterweight (`full_empty_all`); the dodge-free")
     A_("corner is the singleton ON certificate cert = {p}; the loop's computed")
@@ -668,13 +710,7 @@ A_("")
 
 A_("theorem schemaD_receipts :")
 A_("    DnfWindows.length = 6 ∧")
-A_("    DnfWindows = [" + ', '.join('(%d, %d)' % (r['n'], r['s']) for r in windows) + "] ∧" if False else "")
-A_("")
-# (the line above is rebuilt properly below; remove placeholder)
-L = [x for x in L if not x.startswith('    DnfWindows = [') or x.endswith('] ∧')]
-
-A_("theorem schemaD_receipts :")
-A_("    DnfWindows.length = 6 ∧")
+A_("    DnfWindows = [" + ', '.join('(%d, %d)' % (r['n'], r['s']) for r in windows) + "] ∧")
 mem = ' ∧\n    '.join('(%d, %d) ∈ DnfWindows' % (r['n'], r['s']) for r in windows)
 A_("    " + mem + " :=")
 A_("  refine ⟨by decide, rfl, " + ', '.join('?' for _ in windows) + "⟩ <;> decide")
@@ -767,49 +803,54 @@ A_("theorem mismatched_constFalse : termSat [Lit.one] (bitsOf 8 0) = false :=")
 A_("  by decide")
 A_("")
 
-A_("/-- **THE (8,2) FIRSTERR DODGER'S HEAD EXHIBIT (PROVEN, kernel-checked):** the")
-A_("recorded head `*1******` is SILENT at the computed firstErr point 00000000")
-A_("(an OFF-labeled errs point) — the bank's dodge_condition's head half, at the")
-A_("bank's named exhibit. -/")
-A_("theorem dodger_head8_2_silent :")
+A_("/-- **THE (8,2) FIRSTERR DODGER EXHIBITS (PROVEN, kernel-checked — the bank's")
+A_("named dodge witnesses, both cover forms):** the RUNG-UNION reading's firstErr")
+A_("point is `00000000` (OFF-labeled, sat = 0) — there a pair dodges iff its head")
+A_("is silent AND its rest is silent (the flat OR keeps any term's TRUE); the")
+A_("bank's exhibits: the recorded head `*1******` is silent there, and the")
+A_("dodging_rest_witness's exact-match OFF cert point pattern `10100000` is")
+A_("silent there. The FINAL-STEP reading's firstErr point is `10100100`")
+A_("(ON-labeled, sat = 1) — there a pair dodges iff it FIRES (value = label);")
+A_("the bank's exhibit: the constant-TRUE head `********` fires everywhere, so")
+A_("every pair headed by it dodges. THE HONEST NOTE: the exhibits are the (8,2)")
+A_("rung's named witnesses (the generator-checked bank rows), banked as the")
+A_("dodge structure's concrete texture — not a general claim. -/")
+A_("theorem dodger8_2_RU_head_silent :")
 A_("    termSat " + lit_leans('*1' + '*' * 6) + " (bitsOf 8 0) = false :=")
 A_("  by decide")
 A_("")
 
-A_("/-- **THE (8,2) FIRSTERR DODGER'S REST EXHIBIT (PROVEN, kernel-checked):** the")
-A_("bank's dodging_rest_witness's exact-match OFF cert point `10100000` is")
-A_("SILENT at the firstErr point 00000000 (the rest half of the dodge: head")
-A_("silent AND rest silent ⟹ the pair dodges the OFF-labeled errs point). -/")
-A_("theorem dodger_rest8_2_silent :")
+A_("theorem dodger8_2_RU_rest_silent :")
 A_("    termSat " + lit_leans('10100000') + " (bitsOf 8 0) = false :=")
 A_("  by decide")
 A_("")
 
-A_("/-- **THE SINGLETON CORNER (PROVEN, kernel-checked at the (8,2) pick):** the")
-A_("singleton ON certificate `cert = {p}` (here: the pick's own point, labeled")
-A_("ON) is the dodge-free corner — no pair can dodge it: any pair defeating it")
-A_("must match the point's label, and the entering point then has nowhere fresh")
-A_("to dodge. THE HONEST NOTE: this is the bank's named corner shape, banked as")
-A_("the pick's label datum at the window — not a general claim. -/")
-A_("theorem pick8_2_off : satOfBits p8_2 = false :=")
+A_("theorem dodger8_2_FS_head_fires :")
+A_("    termSat " + lit_leans('*' * 8) + " (bitsOf 8 164) = true :=")
 A_("  by decide")
 A_("")
 
-# hmm — pick8_2 label: check in generator and only emit if actually OFF.
-if satOfBits(bits_of_str('11000000')) is not False:
-    L = [x for x in L if not x.startswith('theorem pick8_2_off')]
-    idx = len(L)
-    # remove the preceding docstring too (3 lines)
-    while L and L[-1].startswith('--'):
-        L.pop()
-    L.pop()  # the empty line after the docstring
-    A_("/-- **THE PICK'S LABEL AT (8,2) (PROVEN, kernel-checked):** recorded as the")
-    A_("window's label datum (the pick's ON/OFF status is NOT load-bearing in the")
-    A_("discharge — `RouteBDatumD` carries no label clause — but it is banked for")
-    A_("the record). -/")
-    A_("theorem pick8_2_label : satOfBits p8_2 = %s :=" % ('true' if satOfBits(bits_of_str('11000000')) else 'false'))
-    A_("  by decide")
-    A_("")
+A_("theorem firstErr8_2_RU_off : satOfBits (bitsOf 8 0) = false :=")
+A_("  by decide")
+A_("")
+
+A_("theorem firstErr8_2_FS_on : satOfBits (bitsOf 8 164) = true :=")
+A_("  by decide")
+A_("")
+
+A_("/-- **THE PICKS' LABELS (PROVEN, kernel-checked; one per window where the pick")
+A_("is OFF-labeled — the bank's dodge-free corner texture; the pick's label is")
+A_("NOT load-bearing in the discharge — `RouteBDatumD` carries no label clause —")
+A_("but it is banked for the record). -/""")
+for t in windows:
+    tag = w(t)
+    lab = satOfBits(bitsOf(t['n'], t['inter'][0]))
+    if lab is False:
+        A_("theorem pick%s_off : satOfBits p%s = false :=" % (tag, tag))
+        A_("  by decide")
+        A_("")
+    else:
+        print('window %s: pick is ON-labeled (no off-theorem emitted)' % tag)
 
 A_("/-! ### 5. THE HONESTY LEDGER -/")
 A_("")

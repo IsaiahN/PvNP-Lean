@@ -19453,3 +19453,39 @@ CHECKS THAT NEED NO NEW ROWS: falsifier_watch + D16 already ran
 on the recovered 29 rows (the growth-law audit); only the
 cover-terms sub-question (n16_pairwise) gates on the relaunch.
 - No P vs NP claim. Circle unchanged.
+
+RUN 541 - THE HEARTBEAT REORIENTED (the user's directive) + THE
+STANDING-SORRY AUDIT + THE PARALLEL-PREP INVENTORY. (1) THE
+HEARTBEAT: recreated as THE CORE-PRIORITY DRIVE
+(aut_240cd5053001AJvXcb2BdV163P, 20-min, next fire 05:45): the
+user is BACK (the autonomous-window framing dropped); THE CORE
+PRIORITY = the cores on the proof path; THE SWEEP PARKED (no
+brute-force relaunches without the user's say; the come-back
+command banked at run 540); ALL TETHER/WATSON DISCIPLINES KEPT
+(the no-wild-goose-chase rule, the split-rather-than-search,
+filters-for-budget/witnesses-for-verdict, the kernel-is-the-
+arbiter, the granularity law, the master-first patch surface,
+the post-commit verification, the detached launch, the eight-
+check self-audit, the hiccups diagnosis). (2) THE STANDING-
+SORRY AUDIT (the candidate block the user's parallelization
+question surfaced): Block2's two standing sorries are NOT GAPS -
+466 (stall_failure_explained) is the ORIGINAL soundness half
+whose hypotheses do NOT force the conclusion (the live form is
+the repaired restatement stall_failure_explained_fullCS, banked);
+1457 (stall_dual_certificate_exists) carries its banked REFUTED
+falsifier (stall_dual_certificate_exists_refuted - K6's
+falsifier anatomy: the premise is not wrong); both banked as
+HONEST HISTORY, not work to grind - no session spawned (the
+WATSON: nothing consumes them; the repaired forms carry the
+chain). (3) THE PARALLEL-PREP INVENTORY (the user's question:
+what else can run in parallel or be prepped?): THE D4 STRATUM'S
+ROUTE B CONSUMPTION (the flattened windows derive from the
+banked S2 data - the flattening's cost s*2^w priced in the
+statements) - the audit-before-spawn candidate; THE CORRECTED-
+INTERSECTION'S EXTENSION TO THE EXISTING n=16 ROWS (29 rows -
+needs NO new rows; informs step 2's viability at n=16) - the
+cheap prep; DOCS-6 (gated on the current lanes' landings -
+premature now). The board: Block5q + Block5w + Block5x + G2-PREP
+(four proof-path lanes) - the next spawn decision at the next
+beat's audit per the slot discipline.
+- No P vs NP claim. Circle unchanged.

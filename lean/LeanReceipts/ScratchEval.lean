@@ -7,7 +7,6 @@ import LeanReceipts.Block5j
 import LeanReceipts.Block5l
 import Mathlib.Tactic
 
-/-!
 # B5Q — THE S2 ROUTE B'S COMPLETION AT THE SAMPLED WINDOWS
 set_option maxHeartbeats 100000000
 set_option maxRecDepth 100000
