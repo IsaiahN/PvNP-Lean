@@ -17561,3 +17561,31 @@ landed + the intersection instrument queued + the sweep (3
 workers, the patched pace) - the Q1b contact event queued as the
 next opener.
 - No P vs NP claim. Circle unchanged.
+
+RUN 489B - THE PATH WATSON-VALIDATED + THE HEARTBEAT RE-PRICED AND
+REFRESHED (the user's three-part directive): (1) THE WATSON
+VALIDATION OF THE RE-PRICED PATH: the path is REACHABLE, no
+violating pieces found - the dependency order correct (Fig 3: the
+chain ordered by dependency - the repaired cut-F consumes the
+reachability predicate); the mirrors correctly TYPED (Fig 4: the
+kernel unchanged, the actors/currency/anchor change - the mirrors
+where the shapes hold, RE-DERIVATIONS where the cons loss bites,
+per S3-D2's breaks); the two-ledger measures MANDATED (Fig 12:
+125-130: the different units, never summed); the constructive
+route's landing = the go-outside import executed (Fig 8:40-42).
+(2) THE RE-PRICED HONEST TOTALS: the toy body ~2-3 sessions after
+the landings; the S3-D3 chain ~3-4 (the mirror track record: four
+consecutive one-session mirrors - the old 6-10 estimate was pad
+not analysis); the levers ~2-3 (the composed measure's design is
+figure-guided per W5's two-ledger verdict); the frontier ONE
+SESSION PER RUNG-ATTEMPT (the attempts are the experiments; the
+falsifiers make the interpretation cheap). (3) THE HEARTBEAT
+REFRESHED: aut_23ed8a69f001seQlvbOWJieP9u (20-min,
+self-auditing, re-priced) - the six-check protocol + the
+re-priced totals + the unbundle's resolution question (the
+exists-vs-forall consumption form: the theorem consumes the
+certificate at the WITNESS'S OWN p - the per-p datum 37/38
+suggests satisfiable; READ the exact consumption form, queue the
+resolution session). ALL FIVE predecessors deleted - ONE live
+heartbeat.
+- No P vs NP claim. Circle unchanged.

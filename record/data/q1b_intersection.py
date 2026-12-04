@@ -264,7 +264,9 @@ def main():
             cert_bit_ok = all(((pred >> i) & 1) == int(satL[i]) for i in cert_idx)
 
             step_out = {"step": k, "cover_events_used": k,
-                        "cover_size_sum": sum(len(c["gates"]) for c in events[:k]),
+                        "cover_size_sum": sum(len(circ["gates"])
+                                              for ev in events[:k]
+                                              for circ in ev["circuits"]),
                         "cert_size": k, "errs_count": len(errs_idx),
                         "firstErr": fe_str, "appended": appended,
                         "firstErr_matches_A": match,

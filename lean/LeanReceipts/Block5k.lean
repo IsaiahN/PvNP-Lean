@@ -398,7 +398,7 @@ theorem patIdx_single (i : Nat) (x : List Bool) :
     patIdx [i] x = if x.getD i false then 1 else 0 := by
   show (if x.getD i false then 1 else 0) * 2 ^ ([] : List Nat).length
       + patIdx [] x = if x.getD i false then 1 else 0
-  cases hb : x.getD i false <;> rw [hb] <;> rfl
+  cases hb : x.getD i false <;> simp [patIdx] <;> rfl
 
 /-- The FALSE-keyed singleton gate fires iff the bit is FALSE. -/
 theorem midEvalR_diffGate0 (i : Nat) (x : List Bool) :
@@ -606,13 +606,14 @@ theorem probe_misclassAtPoint_nowhere :
       intro x hx
       simp only [probeCert, List.mem_singleton] at hx
       subst hx
-      rw [evalRich_pairCirc, midEvalR_diffGate0 i probeA (by rw [hb_a]),
+      rw [evalRich_pairCirc, midEvalR_diffGate0 i probeA, hb_a,
         evalRich_probeRest0, probeA_on]
+      rfl
     cases hs : satOfBits p with
     | false =>
       exact hpt (diffGate0 i) probeRest0 rfl hpair
-        (by rw [evalRich_pairCirc, midEvalR_diffGate0 i p (by rw [hb_p]),
-          evalRich_probeRest0, hs])
+        (by rw [evalRich_pairCirc, midEvalR_diffGate0 i p, hb_p,
+          evalRich_probeRest0, hs]; rfl)
     | true =>
       have hpairT : defPairF3 probeCert 0 probeGateT probeRest0 := by
         refine ⟨rfl, ?_⟩
@@ -620,8 +621,9 @@ theorem probe_misclassAtPoint_nowhere :
         simp only [probeCert, List.mem_singleton] at hx
         subst hx
         rw [evalRich_pairCirc, midEvalR_probeGateT, evalRich_probeRest0, probeA_on]
+        rfl
       exact hpt probeGateT probeRest0 rfl hpairT
-        (by rw [evalRich_pairCirc, midEvalR_probeGateT, evalRich_probeRest0, hs])
+        (by rw [evalRich_pairCirc, midEvalR_probeGateT, evalRich_probeRest0, hs]; rfl)
   | true =>
     have hne' : p.getD i false ≠ true := by rw [hb_a] at hne; exact hne
     have hb_p : p.getD i false = false := by
@@ -633,13 +635,14 @@ theorem probe_misclassAtPoint_nowhere :
       intro x hx
       simp only [probeCert, List.mem_singleton] at hx
       subst hx
-      rw [evalRich_pairCirc, midEvalR_diffGate1 i probeA (by rw [hb_a]),
+      rw [evalRich_pairCirc, midEvalR_diffGate1 i probeA, hb_a,
         evalRich_probeRest0, probeA_on]
+      rfl
     cases hs : satOfBits p with
     | false =>
       exact hpt (diffGate1 i) probeRest0 rfl hpair
-        (by rw [evalRich_pairCirc, midEvalR_diffGate1 i p (by rw [hb_p]),
-          evalRich_probeRest0, hs])
+        (by rw [evalRich_pairCirc, midEvalR_diffGate1 i p, hb_p,
+          evalRich_probeRest0, hs]; rfl)
     | true =>
       have hpairT : defPairF3 probeCert 0 probeGateT probeRest0 := by
         refine ⟨rfl, ?_⟩
@@ -647,8 +650,9 @@ theorem probe_misclassAtPoint_nowhere :
         simp only [probeCert, List.mem_singleton] at hx
         subst hx
         rw [evalRich_pairCirc, midEvalR_probeGateT, evalRich_probeRest0, probeA_on]
+        rfl
       exact hpt probeGateT probeRest0 rfl hpairT
-        (by rw [evalRich_pairCirc, midEvalR_probeGateT, evalRich_probeRest0, hs])
+        (by rw [evalRich_pairCirc, midEvalR_probeGateT, evalRich_probeRest0, hs]; rfl)
 
 /-- **THE PROBE CERTIFICATE CARRIES THE S2 INVARIANT (PROVEN):** uniformity
 (trivial), mutual separation (vacuous on a singleton), and the resistance
@@ -697,9 +701,11 @@ theorem probe_selAC0_instance_false :
       simp only [probeCert, List.mem_singleton] at hx
       subst hx
       rw [evalRich_pairCirc, midEvalR_probeGateT, evalRich_probeRest0, probeA_on]
+      rfl
     have hvals : evalRich (pairCirc probeGateT probeRest0) probeA
         = satOfBits probeA := by
       rw [evalRich_pairCirc, midEvalR_probeGateT, evalRich_probeRest0, probeA_on]
+      rfl
     exact hpt probeGateT probeRest0 rfl hpairT hvals
   · exact probe_misclassAtPoint_nowhere p hplen hfresh
       (fun g rest hs hpf => hpt g rest hs hpf)
