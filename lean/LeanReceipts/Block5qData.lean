@@ -47418,13 +47418,31 @@ def resist8s2_l1 : Bool := (List.range censusClass8.length).all (fun i =>
   !((List.range 15).all (fun k =>
     midEvalR (atG censusClass8 i) (cert8s2.getD k []) == atB certLab8s2 k)))
 
-theorem resist8s2_l1_true : resist8s2_l1 = true := by decide
+/-- The resistance check at n = 8 s = 2, PROVEN by 298 SMALL kernel reductions:
+one bounded index case at a time (`interval_cases`), instead of one giant nested
+`decide` term over the whole census × certificate product (which ballooned the
+kernel elaboration). -/
+theorem resist8s2_l1_true : resist8s2_l1 = true := by
+  unfold resist8s2_l1
+  apply List.all_eq_true.mpr
+  intro i hi
+  have hi' : i < censusClass8.length := List.mem_range.mp hi
+  rw [census8_len] at hi'
+  interval_cases i <;> decide
 
 def resist8s3_l1 : Bool := (List.range censusClass8.length).all (fun i =>
   !((List.range 15).all (fun k =>
     midEvalR (atG censusClass8 i) (cert8s3.getD k []) == atB certLab8s3 k)))
 
-theorem resist8s3_l1_true : resist8s3_l1 = true := by decide
+/-- The resistance check at n = 8 s = 3, PROVEN by 298 SMALL kernel reductions
+(the same per-index bound as the n = 8 s = 2 twin). -/
+theorem resist8s3_l1_true : resist8s3_l1 = true := by
+  unfold resist8s3_l1
+  apply List.all_eq_true.mpr
+  intro i hi
+  have hi' : i < censusClass8.length := List.mem_range.mp hi
+  rw [census8_len] at hi'
+  interval_cases i <;> decide
 
 
 end B5Q

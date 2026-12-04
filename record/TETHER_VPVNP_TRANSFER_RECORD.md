@@ -20988,3 +20988,28 @@ blowup as a memory-budget problem - Fig 6 :49-52 "more search
 at the same reach" - the WATSON split (Fig 9 :4-5) is the
 correct lever HERE.
 - No P vs NP claim. Circle unchanged.
+
+RUN 588 - THE TWO DECLARATIONS DIAGNOSED: THE CLAIMS ARE TRUE,
+THE PROOF TERMS ARE THE PROBLEM (the user asked "can we fix them?
+theres likely an error there"). THE CHECK: a NEW scratch file
+LeanReceipts/CheckResist8.lean imports the already-built
+Block5qBase.olean, copies the two Bool definitions verbatim, and
+#evals them under the required toolchain. RESULT (exit 0):
+"298" (censusClass8.length), "true" (resist8s2_diag), "true"
+(resist8s3_diag). ***NO LOGICAL ERROR*** - both resistance
+claims are TRUE; the theorem statements are correct. #eval is a
+VM diagnostic (not a proof) - the kernel certificate is still
+owed. THE DIAGNOSIS: one monolithic "by decide" expands 298 x
+15 nested List.all / midEvalR / == comparisons into ONE giant
+kernel term; each budget increase (16 -> 30 -> 35 GB) only lets
+elaboration consume more RAM before the SAME wall at 6407/6409.
+THE FIX CLASS RELAYED TO THE SESSION: split each into ~12-15
+per-chunk "by decide" lemmas (20-25 census gates each, each
+proof term small) + a generic List.all_append/range-cover lemma
+proved once by induction; KERNEL-ONLY (no native_decide, no
+trusted compiler); 35 GB an upper bound not the plan; no session
+restart, no whole-file re-emission. THE LESSON: the error was in
+the PROOF STRUCTURE, not the claim - the falsifier check (the
+Bool evaluation) ran FIRST and saved a search for a nonexistent
+bug (the "verify the banked form before consuming it" discipline).
+- No P vs NP claim. Circle unchanged.
