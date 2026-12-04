@@ -261,33 +261,28 @@ def main():
                 break
         ck('n%d s%d final cover firstErr = p' % (n, s), first_err, p_idx)
 
-        # the rung's resistance datum (the WITNESS content, function level):
-        # no <=s class circuit is correct on all of cert
-        res_bad = 0
-        for rm, _ in rest_list:
-            if (rm & ON) == ON and (rm & OFF) == 0:
-                res_bad += 1
-        ck('n%d s%d resistance (no <=s class circuit correct on cert)' % (n, s), res_bad, 0)
-
-        # the entering cert's resistance rung (the route-B step's input side):
-        # the largest r <= s with no <=r class circuit correct on A[:-1]
-        # (the resistance over the FULL A is the rung's own verdict content)
+        # resistance per level: over the FULL A (the rung's WITNESS content:
+        # expect 0 at r = s) and over the ENTERING cert A[:-1] (the route-B
+        # step's input side)
         AON = 0
         AOFF = 0
         for a, lab in zip(A, labels_A):
             v = sum(b << (n - 1 - i) for i, b in enumerate(a))
             if lab: AON |= 1 << v
             else: AOFF |= 1 << v
-        cls_masks = {1: list(C['base_masks']),
+        cls_masks = {0: [0],
+                     1: list(C['base_masks']),
                      2: list(C['base_masks']) + list(C['lvl2_masks']),
                      3: list(C['base_masks']) + list(C['lvl2_masks']) + list(C['lvl3_masks'])}
-        rr = 0
-        for r in range(1, s + 1):
-            bad = sum(1 for m in cls_masks[r]
-                      if (m & AON) == AON and (m & AOFF) == 0)
-            if bad == 0:
-                rr = r
-        print('n%d s%d entering-cert resistance rung = %d' % (n, s, rr))
+        fullA = {}
+        ent = {}
+        for r in range(0, s + 1):
+            fullA[r] = sum(1 for m in cls_masks[r] if (m & AON) == AON and (m & AOFF) == 0)
+            ent[r] = sum(1 for m in cls_masks[r] if (m & ON) == ON and (m & OFF) == 0)
+        ck('n%d s%d full-A resistance at r=%d' % (n, s, s), fullA[s], 0)
+        print('n%d s%d resistance counts: full-A %s | entering-cert %s' %
+              (n, s, {r: fullA[r] for r in range(0, s + 1)},
+               {r: ent[r] for r in range(0, s + 1)}))
 
         C.setdefault('rungs', {})[s] = dict(cert=cert, p=p, p_idx=p_idx, labels=labels,
                                             labelsA=labels_A, A=A, F=F, dodgers=dodgers,

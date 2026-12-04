@@ -794,7 +794,6 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
             = (cap : ℚ) * wTotalQ (mapped.zip wInit |>.map (fun q => (q.1.2, q.2))) := by
           unfold qcomb wTotalQ
           rw [List.foldl_map]
-          simp only [Prod.snd_mk]
           rw [← fk_scale (cap : ℚ) (fun q => q.2) (mapped.zip wInit)]
           refine fk_congr (mapped.zip wInit)
             (fun q : ((farkasCoord wps → ℚ) × List Lit) × ℚ => q.2 * q.1.1 (Sum.inr ()))

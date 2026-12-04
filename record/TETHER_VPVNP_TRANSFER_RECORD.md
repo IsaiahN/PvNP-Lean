@@ -18417,3 +18417,42 @@ two loads named: the misclassification clause over the repaired
 BOARD: K7 + Block5q (S2-ROUTEB) + BATCH-SPLIT + the sweep - FOUR
 tracks + the landed pieces.
 - No P vs NP claim. Circle unchanged.
+
+RUN 511 - SUBAGENT BATCH-SPLIT LANDED (verified: exit 0, the bank, the
+two copies of falsifier_watch.py kept byte-identical) - THE
+FALSIFIER-WATCH'S CROSS-BATCH ARTIFACTS REMOVED, THE WITHIN-BATCH
+DATUMS CONFIRMED REAL: (1) THE BATCH-SPLIT UTILITY (batch_split.py):
+the batch identification by A-SET CONTENT MATCHING (no batch field
+exists; two rows one batch iff the A-sets equal or nested); on the
+29 rows: EXACTLY 2 BATCHES - B1 (the 14-bit covers: s=1, 16-24, 10
+rows - the audit's recovered deep rungs) + B2 (the 16-bit covers:
+s=1-19, 19 rows - the s=16-19 rows matching the salvage exactly);
+the shared rungs where the covers disagree: s=1, 16-19; the tool
+runs F2b/F3b/F4/Q2b WITHIN BATCH, consecutive rungs only +
+the artifact-accounting section diffing the file-order pairs vs the
+within-batch pairs; the --tag sidecar (all 29 rows tagged, the
+source untouched). (2) THE FALSIFIER-WATCH PATCHED (both copies):
+THE FULL BATCH-SPLIT INTEGRATION not the conservative skip (the
+rationale: the skip would drop REAL within-batch fires at the
+ambiguous rungs - B2's s=16 jump 26->28 +2 is a genuine within-B2
+datum); the rows batch-tagged in memory by the content chaining;
+the comparisons within-batch consecutive-rung pairs only; the
+gap-skip notes. (3) THE CORRECTED VERDICTS: 26 fires -> 23 (the
+per-row F3a x7 unchanged); REMOVED AS CROSS-BATCH ARTIFACTS (8
+file-order pair fires: F2b s=1, F3b s=1, Q2b s=1/16/17/18/19, F2b
+s=17); THE F4 DELTAS CORRECTED (s=16 now +2 WITHIN-B2 (26->28) not
++6 cross; s=17/18/19 now within-B1 (+3/+4/+3) not +7/+10/+12
+cross); F2b: 0 WITHIN-BATCH FIRES (nu* climbs monotonically inside
+each batch - the plateau fires were pure interleave); Q2b: 0
+WITHIN-BATCH FIRES (the A-size grows at every within-batch rung);
+THE HONEST DATUM CONFIRMED: F4 STILL FIRES WITHIN-BATCH AT s=20
+(+6, 42->48 in B1) - a REAL within-batch falsifier, not an
+artifact; plus the remaining within-batch F4 fires (B2: s=9, 11-16;
+B1: s=20-24, the +3..+6 acceleration) and the within-B2 F3b at
+s=13. (4) THE SHARPENING: content-chaining assigns the 16-bit
+s=1-15 rows to B2 (they nest with B2, never with B1) - the audit's
+"recovered s=16 delta +6" was actually the B2->B1 batch
+transition, not a within-batch per-rung delta. THE LANES: K7 (the
+integration compile) + Block5q (S2-ROUTEB) + the sweep - THREE
+tracks + the landed pieces.
+- No P vs NP claim. Circle unchanged.
