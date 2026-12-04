@@ -309,8 +309,7 @@ def integer_cover(on_pts, off_pts, s):
     nu* <= s - the fractional-window step the logger watches for)."""
     k = len(on_pts)
     adm = admissible_mask(off_pts)
-    A_full = build_covers_matrix(Z, O, N, on_pts, adm=adm, flags_of=covers_flags)
-    keep = np.asarray(A_full.sum(axis=1)).ravel() > 0
+    A_full, keep = _build_covers_with_retry(on_pts, adm)   # THE RUN-529 GUARD (the run-530 body edit, restored in the master at run 537)
     pat_idx = np.flatnonzero(keep)
     A = A_full[keep].tocsc().T.tocsr()          # on-points x live-patterns (the n12 form)
     m = A.shape[1]

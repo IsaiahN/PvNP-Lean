@@ -207,9 +207,9 @@ theorem idxFrom_getD {α : Type} (d : α) :
 theorem idxFrom_length {α : Type} (d : α) :
     ∀ (k : Nat) (l : List α), (idxFrom d k l).length = l.length := by
   intro k l
-  induction l with
+  induction l generalizing k with
   | nil => rfl
-  | cons y ys ih => simp [idxFrom, ih (k + 1) ys]
+  | cons y ys ih => simp [idxFrom, ih (k + 2)]
 
 theorem idxZip_mem {α : Type} (d : α) (l : List α) (i : Nat) (hi : i < l.length) :
     (i, l.getD i d) ∈ idxZip d l := by
