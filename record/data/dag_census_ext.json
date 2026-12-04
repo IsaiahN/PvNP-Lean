@@ -541,7 +541,7 @@
     "ok": true
    }
   },
-  "runtime_total_s": 30.4
+  "runtime_total_s": 32.5
  },
  "runs": [
   {
@@ -917,7 +917,7 @@
      "admissible_circuits": 121
     }
    ],
-   "elapsed_s": 0.0,
+   "elapsed_s": 0.1,
    "self_checks": {
     "leaf_eval_mismatches": 0,
     "head_T_mismatches": 0,
@@ -2163,7 +2163,7 @@
      "admissible_circuits": 36
     }
    ],
-   "elapsed_s": 0.0,
+   "elapsed_s": 0.1,
    "self_checks": {
     "leaf_eval_mismatches": 0,
     "head_T_mismatches": 0,
@@ -4272,7 +4272,7 @@
      "admissible_circuits": 36
     }
    ],
-   "elapsed_s": 0.0,
+   "elapsed_s": 0.1,
    "self_checks": {
     "leaf_eval_mismatches": 0,
     "head_T_mismatches": 0,
@@ -4732,7 +4732,7 @@
      "admissible_circuits": 90
     }
    ],
-   "elapsed_s": 0.1,
+   "elapsed_s": 0.0,
    "self_checks": {
     "leaf_eval_mismatches": 0,
     "head_T_mismatches": 0,
@@ -8418,7 +8418,7 @@
      "admissible_circuits": 63
     }
    ],
-   "elapsed_s": 0.0,
+   "elapsed_s": 0.1,
    "self_checks": {
     "leaf_eval_mismatches": 0,
     "head_T_mismatches": 0,
@@ -8883,7 +8883,7 @@
      "admissible_circuits": 445
     }
    ],
-   "elapsed_s": 0.2,
+   "elapsed_s": 0.1,
    "self_checks": {
     "leaf_eval_mismatches": 0,
     "head_T_mismatches": 0,
@@ -10503,7 +10503,7 @@
      "admissible_circuits": 63
     }
    ],
-   "elapsed_s": 0.1,
+   "elapsed_s": 0.0,
    "self_checks": {
     "leaf_eval_mismatches": 0,
     "head_T_mismatches": 0,
@@ -11378,7 +11378,7 @@
      "admissible_circuits": 347
     }
    ],
-   "elapsed_s": 0.0,
+   "elapsed_s": 0.1,
    "self_checks": {
     "leaf_eval_mismatches": 0,
     "head_T_mismatches": 0,
@@ -11798,7 +11798,7 @@
      "admissible_circuits": 61690
     }
    ],
-   "elapsed_s": 3.1,
+   "elapsed_s": 3.7,
    "self_checks": {
     "leaf_eval_mismatches": 0,
     "head_T_mismatches": 0,
@@ -12219,7 +12219,7 @@
      "admissible_circuits": 92781
     }
    ],
-   "elapsed_s": 6.8,
+   "elapsed_s": 6.4,
    "self_checks": {
     "leaf_eval_mismatches": 0,
     "head_T_mismatches": 0,

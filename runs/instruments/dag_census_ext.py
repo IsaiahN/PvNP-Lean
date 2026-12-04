@@ -1226,7 +1226,7 @@ def main():
     print('PIECES\' READING (empirical):')
     for n in n_list:
         rs = [r for r in runs if r['n'] == n]
-        d = [r for r in rs if r['class'] == 'depth']
+        d = [r for r in rs if r['class'] == 'dag5h-depth']
         if d:
             if all(r['verdict'].startswith('WITNESS') and r['class_exact']
                    for r in d):
@@ -1240,7 +1240,7 @@ def main():
                 reading2 = 'mixed (see the rows)'
             print('  piece 2 (DEPTH, n=%d): %s | %s' % (
                 n, reading2, [(r['s'], r['verdict'][:30]) for r in d]))
-        nt = [r for r in rs if r['class'] == 'notref']
+        nt = [r for r in rs if r['class'] == 'dag5n-notref']
         if nt:
             print('  piece 3 (NOTREF, n=%d): the notref class\'s new words '
                   '(the complements) %s the covers; the rows %s' % (
@@ -1249,7 +1249,7 @@ def main():
                           for r in nt) else 'never enter'),
                       [('s=%d' % r['s'], r['verdict'][:30]) for r in nt]))
         for w in W_LIST:
-            sw = [r for r in rs if r['class'] == 'support-w%d' % w]
+            sw = [r for r in rs if r['class'] == 'dag5h-w%d' % w]
             if sw:
                 print('  piece 4 (SUPPORT w=%d, n=%d): %s' % (
                     w, n, [('s=%d' % r['s'], r['verdict'][:30]) for r in sw]))

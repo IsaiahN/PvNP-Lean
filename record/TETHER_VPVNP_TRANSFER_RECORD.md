@@ -18866,3 +18866,34 @@ HICCUPS ASSESSMENT: no new hiccups. (8) THE LONG-HORIZON CHECK:
 no unsplit grinds (the SelDag discharge's decomposition done -
 Pieces A/B landed, Piece C in flight).
 - No P vs NP claim. Circle unchanged.
+
+RUN 525 - SUBAGENT DOCS5 LANDED (verified: the commit 0cb99c5 + the
+main session's follow-on f88214d, both pushed; the verifier ALL
+OK) + THE OUTPATH FIX'S SECOND WIPE FOUND AND FIXED + THE HONEST
+CORRECTION: (1) DOCS5'S LANDING: the hub refreshed (10 new Lean
+cards: Block5m/n/o/r/p/q2/s/t/u/k + five new data cards: the
+corrected intersection, the batch-split ledger, the growth-law
+audit, the SelDag breakdown, the forall-discharge breakdown; the
+counts 524 stamped runs, Runs 106-524; the record RUN 524
+appended). (2) THE SYNC-HAZARD VERDICT: FIRED A THIRD TIME ON THE
+OUTPATH FIX - the five patches held in both copies through the
+runs 498-523 window, BUT THE OUTPATH FIX WAS GONE: the row-write
+still used the literal 'OUTPATH' in the master, the repo copy, AND
+EVERY COMMITTED VERSION SINCE DOCS-4 - run 498's fix never
+survived into the committed file (the fix was applied AFTER Docs-4's
+commit; the next sync-back reverted the un-committed workspace).
+THE RECORD'S CLAIM (run 498: "the OUTPATH bug fixed in the
+master") OUTRAN THE FILE - THE HONEST CORRECTION BANKED: the
+claim was premature; the fix now re-applied, smoke-tested
+(py_compile clean, the literal 0 occurrences, the five markers
+present), synced and committed (origin's copy verified
+literal-free). THE TETHER DIAGNOSIS: THE RECORD-VS-FILE DRIFT
+(the stamp claimed without the verification persisting - the
+channel-drift class again, Fig 10:24; THE PREVENTION: EVERY FIX
+COMMITTED IMMEDIATELY - the workspace fix un-committed is wiped
+by any sync-back). (3) THE HEARTBEAT'S DISCIPLINE ADDITION: THE
+POST-FIX COMMIT CHECK (every fix committed in the same beat as
+its application - the standing task). THE LANES: K7 (the
+integration compile) + Block5q (S2-ROUTEB) + DAGSWEEP-EXT (the
+rerun) + the sweep - the board's tracks.
+- No P vs NP claim. Circle unchanged.
