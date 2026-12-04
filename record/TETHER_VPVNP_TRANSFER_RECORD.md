@@ -17712,3 +17712,46 @@ verification); the spawn rules; the direction protocol; the
 disciplines. ALL FIVE predecessors deleted - ONE live heartbeat,
 fully current.
 - No P vs NP claim. Circle unchanged.
+
+RUN 494 - SUBAGENT INTERSECTION-CHECK LANDED (verified: exit 0 in
+14.2s, the bank at intersection_check.json, 6 rungs x 2 cover
+forms x 2 head-pool variants; the cross-checks ALL PASSED - the
+labels reproduce the runs' on/off counts, every recorded event's
+cover reproduces the loop's appended point): THE S2 ROUTE B'S
+BANKED NEGATIVE - THE INTERSECTION IS EMPTY AT EVERY CENSUS RUNG.
+THE PER-RUNG VERDICTS: the firstErrs are OFF-LABELED
+(over-predictions); the every-pair set EMPTY over the WHOLE input
+space at every rung; the pairs' err-union covers EVERY errs point
+(fraction 1.0 - some pair errs everywhere, but NO point where
+EVERY sampled pair errs); MisclassAt@firstErr FALSE at all 6
+rungs. THE DODGING PAIRS NAMED: at an OFF-labeled errs point a
+pair dodges iff BOTH its gates are silent there (the OR keeps any
+gate's TRUE); the census class contains such pairs in BULK (82 of
+164 members silent at 000000 at n=6,s=1 -> 6724 dodging pairs);
+the named representatives: the constant-FALSE gate and the
+non-degenerate fires-iff-wire-0-1 gate - both genuine
+cert-defeating members. THE HONEST STRUCTURAL READING: the
+emptiness is NOT a sampling artifact - the same dodge goes through
+LEAN'S OWN defPairF3 quantifier at the window's class (the
+constant-FALSE pair defeats cert at the ON cert points and is
+silent at every OFF errs point; the constant-TRUE rest's pair
+defeats cert at the OFF cert points and fires at every ON errs
+point) - RestTrueAt/PairFalseAt FAIL at the window's class,
+window-exact. THE S2 ROUTE B'S IMPLICATION: the constructive
+selection's misclassification half NOT supplied at the census
+samples - the loop's freedom to pick the right errs point has
+NOTHING TO PICK - the S2 Route B's gap CONCRETE at the toy scale
+(exactly the narrowing Block5l banked). THE STRUCTURAL DIFFERENCE
+NOTICED (the parallel contact spawned): THE S2 CLASS HAS THE
+CONSTANT-FALSE GATE (the tt all-false) WHICH DODGES; THE DNF CLASS
+HAS NO CONSTANT-FALSE TERM in the pattern form (the patterns have
+one digit per wire - no duplicate-opposite literals)! THE S0-SIDE'S
+INTERSECTION MAY BE NONEMPTY WHERE S2 WAS EMPTY - THE PARALLEL
+CONTACT SPAWNED (ses_dc1187404ffekyvA6gbEXf6PVY:
+dnf_intersection.py - the DNF-class intersection check per
+d_checker's runs: the covers' errs-sets vs the (F)-pairs'
+err-union; the verdict decides whether the S2 finding is
+class-specific or STRUCTURAL). THE PARALLEL LEDGER: K7 + Block5k +
+Block5m/n/o + DNF-INTERSECTION + the sweep (3 workers) - the
+decisive contact for step 2's attack in flight.
+- No P vs NP claim. Circle unchanged.

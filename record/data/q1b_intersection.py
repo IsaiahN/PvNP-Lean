@@ -202,8 +202,11 @@ def main():
         "reduction": "rich_decomp: the (F)-pair circuits = the (s+1)-gate rich "
                      "circuits; pair behavior is function-determined, so the check "
                      "runs over the level-<=(s+1) OR-functions correct on cert",
-        "cover": "the loop's RUNNING predictor at step k = the OR over all cover "
-                 "circuits chosen at steps 1..k; cross-check firstErr == A[k]",
+        "cover": "the loop's cover at the ENTERING step = that step's OWN "
+                 "min/greedy cover (events[k-1]); cross-check: its first err "
+                 "equals the rows' appended point A[k] (the union reading is "
+                 "WRONG - the step covers are admissible on the CURRENT cert, "
+                 "the union is not)",
         "honesty": "FILTER instrument at the toy windows; the class is enumerated "
                    "EXACTLY at (n, w=2, level<=s+1) so the window verdicts are exact "
                    "AT THE WINDOW'S CLASS; Lean's MisclassAt quantifies over the "
@@ -252,13 +255,14 @@ def main():
             cert_pts = A[:k]
             appended = A[k] if k < len(A) else None
             cover_circuits = [c for c in events[:k]]
-            # the running cover = union of all circuits chosen at steps 1..k
+            # THE COVER: the loop's cover at the ENTERING step = the step's OWN
+            # min/greedy cover (events[k-1]) - the one whose errs[0] is appended
+            # (cross-check: its first err must equal A[k])
             pred = 0
-            for step_ev in events[:k]:
-                for circ in step_ev["circuits"]:
-                    for g in circ["gates"]:
-                        pred |= gate_mask(n, g["wires"],
-                                          [int(b) for b in g["tt"]])
+            for circ in events[k - 1]["circuits"]:
+                for g in circ["gates"]:
+                    pred |= gate_mask(n, g["wires"],
+                                      [int(b) for b in g["tt"]])
             errs_idx = [i for i in range(n_in) if ((pred >> i) & 1) != int(satL[i])]
             fe = errs_idx[0] if errs_idx else None
             fe_str = format(fe, "0%db" % n) if fe is not None else None
@@ -267,8 +271,10 @@ def main():
             cert_idx = [int(p, 2) for p in cert_pts]
             lab = np.array([1 if sat_of_bits(p) else 0 for p in cert_pts],
                            dtype=np.uint8)
-            Gc = np.stack([bit_col(words, i) for i in cert_idx], axis=1)  # (M, k)
-            correct = np.all(Gc == lab[None, :], axis=1)
+            # correctness mask, built column-wise (no big stack - OOM-safe)
+            correct = np.ones(words.shape[0], dtype=bool)
+            for ci, lb in zip(cert_idx, lab):
+                correct &= (bit_col(words, ci) == lb)
             n_valid = int(correct.sum())
 
             # freshness of the errs points (the union cover must be cert-correct)
