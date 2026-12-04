@@ -18897,3 +18897,58 @@ its application - the standing task). THE LANES: K7 (the
 integration compile) + Block5q (S2-ROUTEB) + DAGSWEEP-EXT (the
 rerun) + the sweep - the board's tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 526 - SUBAGENT DAG-CENSUS-EXT LANDED (verified: the instrument
+exit 0, 32.5s, all 28 rungs resolved; the bank at
+record/data/dag_census_ext.json, 260,566 bytes, the full honesty
+meta: bank status, enumeration scope, class builds, window limits,
+self-checks - leaf-eval 0 mismatches, head-T 0, rep-OR 0 on every
+stratum, nested-vs-closure EQUAL, notref scalar cross-check
+2,000 words / 0 mismatches) - THE FRONTIER'S RECEIPTS' INSTRUMENT
+(dag_census_ext.py mirroring dag_sweep.py with the three
+extensions). THE PER-(CLASS, RUNG) VERDICTS: n=4 depth (s=4,5)
+WITNESS at both (class-exact; ON point 1000 uncoverable; 4,058 /
+4,154 class words - the WITNESS from the no-admissible-circuit
+branch, STRONGER than an LP bound); n=4 notref (s=1..3) WITNESS at
+all (s=1: nu*=2.000>1; s=2,3: 1000 uncoverable); n=4 support
+w=1/2/3 (s=1..3) WITNESS at all nine; n=5 depth WITNESS at both
+(10000 uncoverable; 103,740 / 181,724 class words); n=5 notref
+WITNESS at all (exhaustive census 23,564 words); n=5 support
+w=1/2 WITNESS at all six; n=5 support w=3 COLLAPSE at size 1 at
+all three (exact at s=1,2; the s=3 row flagged sampled-but-valid).
+THE IMPLICATIONS FOR THE FRONTIER'S PIECES: PIECE 2 (DEPTH): HOLD
+- the banked resistance rows extend CLEANLY to the deeper budgets
+- at both windows even a 5-gate DagGate budget leaves the hard ON
+point uncoverable; NO COLLAPSE at s=4 or s=5. PIECE 3 (NOTREF): AN
+ABSORPTION DATUM - the exhaustive (P,C,outs) census (424,515
+forms at n=4; 1,701,560 at n=5) found the DagGateN class words
+IDENTICAL to the banked DagGate class words at s<=3 (3,178=3,178;
+23,564=23,564; ZERO words with a notref in the min-rep; zero
+notref-only words); THE REASON STRUCTURAL: the notref's only
+cheap new word - the single complement ~m at 2 gates - is ALREADY
+expressible positive-only (complements of <=2-wire functions are
+ORs of <=2 half-space leaves; the mixed forms cost >=4 gates or
+equal FULL, itself a leaf); SO THE NOTREF NEVER APPEARS IN ANY
+COVER (0 events at every rung) and the polarity's resistance rows
+COINCIDE with the banked rows - the errs-flip machinery has NO
+ROOM TO FIRE at this budget/window; Block5o's collapse falsifier
+STAYS SHAPED, the datum sides with the locality theorem's
+zero-bit price. PIECE 4 (SUPPORT): THE DECISIVE AXIS - w=1 and
+w=2 RESIST at every rung at both windows (the w=2 rows reproduce
+the banked leaf space in-instrument); w=3 RESISTS at n=4 but
+FALLS AT n=5: a single support-3 leaf is a full-correct SAT_5
+circuit - corroborated INDEPENDENTLY by the SAT datum (min-
+literal DNF cover ['01***','100**'], max term support 3, both
+terms on the shared support {0,1,2} -> one 3-wire truth-table
+leaf); THE CERTIFICATE RESISTS AT w<=2 AND COLLAPSES AT w=3 - A
+BANKED NEGATIVE AT THIS WINDOW (the transport question piece 5's
+boundary sharpened: the certificate's survival under the sharing
+is w-DEPENDENT). THE HONESTY: FILTER instrument - empirical rows,
+never a proof; every census exact-as-a-set at every recorded rung
+except n=5/w=3/s=3 (sampled at the stated rate, flagged on the
+row; the row's verdict a valid COLLAPSE); window limits: n=4/5
+only; base support <=2; depth to 5, notref/support to 3 - every-
+thing below the window out of scope. THE LANES: K7 (the integra-
+tion compile) + Block5q (S2-ROUTEB) + Block5v (G1 - the class-
+exact upgrade) + the sweep (3 workers) - the board's tracks.
+- No P vs NP claim. Circle unchanged.
