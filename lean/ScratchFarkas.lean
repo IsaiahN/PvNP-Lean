@@ -120,16 +120,16 @@ theorem qdot_sub_smul' (y' y v : γ → ℚ) (c : ℚ) :
     qdot (fun j => y' j - c * y j) v = qdot y' v - c * qdot y v := by
   unfold qdot
   simp only []
+  simp only [mul_sub]
   rw [Finset.sum_sub_distrib, Finset.mul_sum]
-  exact Finset.sum_congr rfl (fun j _ => by ring)
 
 /-- The subtraction-in-the-second-argument form (the pivoted-vector form). -/
 theorem qdot_sub_smul (z v w : γ → ℚ) (c : ℚ) :
     qdot z (fun j => v j - c * w j) = qdot z v - c * qdot z w := by
   unfold qdot
   simp only []
+  simp only [mul_sub]
   rw [Finset.sum_sub_distrib, Finset.mul_sum]
-  exact Finset.sum_congr rfl (fun j _ => by ring)
 
 /-- The dot product is positive on a nonzero vector (take the vector itself). -/
 theorem qdot_self_pos (b : γ → ℚ) (j : γ) (hj : b j ≠ 0) : 0 < qdot b b := by
@@ -158,7 +158,9 @@ theorem qcomb_cons {γ : Type} [Fintype γ] (r : ((γ → ℚ) × List Lit) × �
     qcomb (r :: L) j = r.2 * r.1.1 j + qcomb L j := by
   unfold qcomb
   rw [List.foldl_cons]
-  exact fk_start (fun r => r.2 * r.1.1 j) L (0 + r.2 * r.1.1 j)
+  have h := fk_start (fun r => r.2 * r.1.1 j) L (0 + r.2 * r.1.1 j)
+  rw [zero_add] at h
+  exact h
 
 /-- The combination passes through mapping the members (the pivot's shape). -/
 theorem qcomb_map_pair {γ : Type} [Fintype γ]
@@ -168,7 +170,6 @@ theorem qcomb_map_pair {γ : Type} [Fintype γ]
       = L.foldl (fun acc p => acc + p.2 * (f p.1).1 j) 0 := by
   unfold qcomb
   rw [List.foldl_map]
-  rfl
 
 /-- The zip-map alignment: mapping the members commutes with zipping. -/
 theorem zip_map_left {α β δ : Type} (f : α → β) : ∀ (l : List α) (w : List δ),
@@ -201,10 +202,11 @@ theorem qdot_qcomb (y : γ → ℚ) (L : List (((γ → ℚ) × List Lit) × ℚ
     simp only [qcomb_cons, mul_add]
     rw [Finset.sum_add_distrib, ih, List.foldl_cons]
     have h1 : (∑ j : γ, y j * (r.2 * r.1.1 j)) = r.2 * (∑ j : γ, y j * r.1.1 j) := by
-      rw [Finset.sum_congr rfl (fun j _ => mul_comm (y j) (r.2 * r.1.1 j))]
-      exact (Finset.mul_sum _ _ _).symm
+      rw [Finset.sum_congr rfl (fun j _ => mul_comm (y j) (r.2 * r.1.1 j)), Finset.mul_sum]
     rw [h1]
-    ring
+    simp only [zero_add]
+    exact (fk_start (fun r => r.2 * (∑ x : γ, y x * r.1.1 x)) L
+      (r.2 * (∑ x : γ, y x * r.1.1 x))).symm
 
 /-! ### THE FINITE FARKAS LEMMA (the exact-cover form's core) -/
 
@@ -235,7 +237,7 @@ theorem farkasQ {γ : Type} [Fintype γ] :
         · intro j
           have hz : ([] : List ((γ → ℚ) × List Lit)).zip ([] : List ℚ) = [] := rfl
           rw [hz, qcomb_nil j]
-          exact h0 j
+          exact (h0 j).symm
       · push_neg at h0
         obtain ⟨j, hj⟩ := h0
         exact Or.inr ⟨b, fun r hr => by simp at hr, qdot_self_pos b j hj⟩
@@ -275,13 +277,13 @@ theorem farkasQ {γ : Type} [Fintype γ] :
           -- and the pivoted target
           rcases ih (tl.map (fun r => ((fun j => r.1 j
                   - (qdot y r.1 / qdot y q.1) * q.1 j), r.2)))
-              (by rw [List.length_map _ tl]; omega)
+              (by rw [List.length_map]; omega)
               (fun j => b j - (qdot y b / qdot y q.1) * q.1 j) with
             ⟨w', hlen', hnn', hcomb'⟩ | ⟨y', hy', hy'b'⟩
           · -- membership for the pivoted system ⟹ membership for `q :: tl`
             have hmaplen : (tl.map (fun r => ((fun j => r.1 j
-                    - (qdot y r.1 / qdot y q.1) * q.1 j), r.2))).length = tl.length :=
-              List.length_map _ tl
+                    - (qdot y r.1 / qdot y q.1) * q.1 j), r.2))).length = tl.length := by
+              rw [List.length_map]
             have hzm : (tl.map (fun r => ((fun j => r.1 j
                     - (qdot y r.1 / qdot y q.1) * q.1 j), r.2))).zip w'
                 = (tl.zip w').map (fun p =>
@@ -344,22 +346,20 @@ theorem farkasQ {γ : Type} [Fintype γ] :
               · exact hnn' x hx'
             · intro j
               rw [List.zip_cons_cons, qcomb_cons]
+              simp only []
               have hrel : qcomb (tl.zip w') j
-                  = (fun j' => b j' - (qdot y b / qdot y q.1) * q.1 j') j
+                  = b j - (qdot y b / qdot y q.1) * q.1 j
                     + (qdot y (qcomb (tl.zip w')) / qdot y q.1) * q.1 j := by
                 rw [← hcomb' j, hkey j]
                 ring
               rw [hrel]
-              show ((qdot y b - qdot y (qcomb (tl.zip w'))) / qdot y q.1) * q.1 j
-                  + (b j - (qdot y b / qdot y q.1) * q.1 j)
-                  + (qdot y (qcomb (tl.zip w')) / qdot y q.1) * q.1 j
-                = b j
               ring
           · -- separator for the pivoted system ⟹ separator for `q :: tl`
             refine Or.inr ⟨fun j => y' j - (qdot y' q.1 / qdot y q.1) * y j, ?_, ?_⟩
             · rintro r hr
-              rcases List.mem_cons.mp hr with rfl | hr'
+              rcases List.mem_cons.mp hr with heq | hr'
               · -- r = q
+                rw [heq]
                 have h1 : qdot (fun j => y' j - (qdot y' q.1 / qdot y q.1) * y j) q.1
                     = qdot y' q.1 - (qdot y' q.1 / qdot y q.1) * qdot y q.1 := by
                   rw [qdot_sub_smul']

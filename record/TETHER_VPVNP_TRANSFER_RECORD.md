@@ -17589,3 +17589,52 @@ suggests satisfiable; READ the exact consumption form, queue the
 resolution session). ALL FIVE predecessors deleted - ONE live
 heartbeat.
 - No P vs NP claim. Circle unchanged.
+
+RUN 490B - THE FRONTIER STARTED (the user's directive: start now, solve
+each with the tether/watson, keep going until no more questions):
+THREE FRONTIER SESSIONS SPAWNED IN PARALLEL: (1) THE BUDGETED
+COMPOSITION (ses_dc12239a2ffeal7N1ZWUu8EzMc, Block5m.lean): the
+budget's bite formalized - the honest finding candidate: the bite
+is NOT in the function set (the budgeted D4 functions are still
+flat-gate-representable) but in the DESCRIPTION/COMPOSITION
+structure: the description-saving instances (a function whose
+min budgeted-D4 description < its flat-table description - the
+XOR-on-2-wires candidate: the 4-entry table vs the ~2-3-gate
+inner) + the budget's restriction instances (some functions NOT
+computable within a small budget: the counting argument at the
+toy scale) + the resistance-transport's honest direction (the
+budgeted class is a SUBSET -> its resistance is IMPLIED by the S2
+resistance - the bite's value is the RECEIPT COMPACTNESS) + the
+DAG census's depth/budget extensions folded in. (2) THE
+COMPOSED-SIZE MEASURE (ses_dc12239a2ffdF1zbert3a5LKAg, Block5n.lean):
+the TWO-LEDGER MEASURE formalized per W5's verdict (Fig 12:42-44's
+bond-pricing shape): the DESCRIPTION ledger (the leaves' tt costs
++ the refs' bond charges - log2 naming) with the sharing-saving
+instance PROVEN (the shared form's price < the duplicated form's)
++ the ACTION ledger (the falsifier firings, the census runs, the
+compile cycles - the record's counter structure) + THE NO-SUM
+DISCIPLINE (the ledgers live in different units, never combined -
+Fig 12:125-130's mandate formalized) + the measure's monotone
+transport (dagSize <= descPrice; the receipts' quantifier upgrade
+path). (3) THE INTERNAL-NOT POLARITY (ses_dc12239a1ffeWyTx1KCJtepfOq,
+Block5o.lean): W6's session - the notref encoding (the DAG's gates
+extended with the negated references - THE EIGHTH OPERATOR's
+formal appearance per Fig 5:56: "Requires an operator for
+negation, which the seven bonds do not contain") + THE ZERO-BIT
+PRICE STATED HONESTLY (the negation carries the FLIP, priced by
+its consequences not its bits - Fig 12:100-101: "a bond that costs
+nothing carries nothing") + THE LOCALITY THEOREM (the errs
+directions' flip is EXACTLY on the decisive points - the Bool OR's
+flip-iff-decisive) + THE POLARITY-COLLAPSE FALSIFIER'S SHAPE (the
+notref composition whose decisive points cover ALL the
+certificate's points -> the ON/OFF structure inverts -> the
+resistance form breaks silently - stated, not fired). THE FRONTIER
+BOARD NOW: the budgeted composition + the composed measure + the
+NOT polarity + S3-D3's reachability (Block5k in flight) + the
+intersection instrument + K7 - SIX Lean/instrument tracks + the
+sweep (3 workers, the patched pace). THE FRONTIER'S QUESTION SET
+(W1-W10) all carry their figure-line verdicts; the three honest
+unknowns are the rung-attempt experiments. NO more unpriced
+questions - the frontier's map is complete and the rungs are
+attempts.
+- No P vs NP claim. Circle unchanged.
