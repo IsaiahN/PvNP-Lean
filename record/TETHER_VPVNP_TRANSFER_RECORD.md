@@ -21176,3 +21176,18 @@ at position 577). THE CHUNKED THEOREMS CARRY THE ORIGINAL NAMES
 ceiling, 12 GB floor, 3h budget, redirected output; background
 sh_242b77563001E1xeL3CJmsNPry).
 - No P vs NP claim. Circle unchanged.
+
+RUN 594B - THE DFIX WATCHDOG ANOMALY + THE PLAIN RERUN. THE
+DFIX RESULT FILES CONTRADICT EACH OTHER: dfix.result says
+"killed=True at 483s, peak 7.251 GB" while dfix.peak says
+"PEAK_GB=26.692 at 993s pid=22204" - different processes, and
+dfix.out is EMPTY (no diagnostics captured). THE READING: the
+watchdog wrapper misbehaved (killed the wrong child or
+double-tracked) - the wrapper is RETIRED for this lane. THE
+RERUN: Block5qData_fixed.lean compiled PLAINLY (lake
++leanprover/lean4:v4.36.0 env lean, output redirected to
+bdatafix2.log, background sh_242c23f4b001P3UWvseUZIGACQ) - no
+wrapper, the machine otherwise idle, the 35 GB headroom
+available per the user's standing budget. THE WAIT: the plain
+compile reports its own exit code on completion.
+- No P vs NP claim. Circle unchanged.
