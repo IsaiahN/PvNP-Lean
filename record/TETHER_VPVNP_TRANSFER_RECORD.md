@@ -16854,3 +16854,32 @@ evals), the decomposition, the condition-F (as far as it closes),
 the placement forms, the step + the SelD4 packaging. THE PARALLEL
 LEDGER: K6 + S3-D1 + PROBE + S2PLACE + the sweep - FIVE tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 468 - SUBAGENT S2PLACE LANDED (verified: exit 0 in 0.01s, the bank
+at s2_placement.json, 6 rungs, ALL MATCH against the recorded
+placement blocks - hard-exit on any mismatch): THE S2 PLACEMENT
+PROFILES: (1) THE ESCAPE REALIZED EXACTLY ONCE PER n=8 WITNESS RUNG
+(step 9, wires [1,7], tt 0010, max_wire 7 > 6 - re-derived and
+flagged [== the Lean escapeGate exhibit], matching Block5f's
+kernel-checked wires/tt verbatim; at n=6 the escape NOT realized -
+matching the Lean doc); (2) THE K-SWEEP: the deeper the head, the
+more gates fall inside - but NEVER ALL (at n=8 s=2: k=1 19%, k=2
+66%, k=3 94%); (3) THE SELAC0-DISCHARGE VERDICT: NO AT ALL 6 RUNGS -
+h_min = P + 1 exceeds 2k_deep everywhere (3 > 2 at n=6, 8 > 6 at
+n=8); THE REFINED STRUCTURE: at n=8 s=2,3 the beyond-tip gate needs
+h >= 8 > 6 (outside every admissible head by the condition's own
+form); at n=6 + n=8 s=1 the falsifiers are BOUNDARY gates
+(max_wire == 2k_deep) needing h = 2k_deep + 1 - THE BOUNDARY-GATE
+STRUCTURE IS THE PATTERN (the S2 analogue of the S0-side's
+pinning-frontier datum). THE HONEST CONSEQUENCE: the S2 placement
+condition (HeadLockedAtS2) is FALSIFIED at all recorded rungs - the
+S2 selection attack's Route-B-style placement hypothesis fails as
+formulated (the S2-side D1'-analogue falsification, CONSISTENT WITH
+the S0 side's); the S2 Route B needs the reformulation trajectory
+the S0 side took (the depth-conditional forms + the batch-escape
+batchF_of_pairwiseData's S2 analogue) - QUEUED as the S2-side's
+next work item (the step machinery is banked; the discharge is the
+open piece). S3-D1's EVOLUTION DATUM: the boundary->beyond-tip
+progression is the shape the depth-4 instrument generates. THE
+PARALLEL LEDGER: K6 + S3-D1 + PROBE + the sweep - FOUR tracks.
+- No P vs NP claim. Circle unchanged.

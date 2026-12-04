@@ -1,0 +1,3 @@
+SAT_16: ON 33609 OFF 31927
+PROBE s=24 n=16: one rung end-to-end, per-step instrumentation; DIAGNOSTIC ONLY (timing datum, not a receipt; NO P vs NP claim). start t=2026-12-03 18:17:26
+[step 0000] A=1 (ON 0, OFF 0) | seed-step 0.00s | t+0.1s

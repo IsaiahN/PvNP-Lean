@@ -1,0 +1,1707 @@
+{
+ "meta": {
+  "instrument": "s2_placement.py - the S2 placement analysis on the banked s2_sweep rows; the empirical check feeding the S2 selection attack (SelAC0's discharge analogue, Block5f.lean)",
+  "source_rows": "record/data/s2_sweep_results.json (the banked rows, re-analyzed - not re-run)",
+  "rungs": [
+   {
+    "n": 6,
+    "w": 2,
+    "s": 1
+   },
+   {
+    "n": 6,
+    "w": 2,
+    "s": 2
+   },
+   {
+    "n": 6,
+    "w": 2,
+    "s": 3
+   },
+   {
+    "n": 8,
+    "w": 2,
+    "s": 1
+   },
+   {
+    "n": 8,
+    "w": 2,
+    "s": 2
+   },
+   {
+    "n": 8,
+    "w": 2,
+    "s": 3
+   }
+  ],
+  "label_derivation": "the A-set's point labels re-derived from the recorded cover-event (on, off) deltas + the run-level totals (A[0] = the first ON err); unattributable suffixes are flagged F-relevant and excluded",
+  "tower_extraction": "d_checker's own (t_of / tower_extract / off_ball_profile), imported verbatim via the dc reuse rail; re-run on the re-derived labels and cross-checked vs the recorded tower block",
+  "classification": "per gate, gateMaxWire = max(wires) recomputed (the recorded max_wire cross-checked, mismatch = hard exit): locked at 2k (max_wire < 2k, inside HeadLockedAtS2 (2*k)'s scope), boundary (== 2k_deep), BEYOND-TIP / escape (> 2k_deep - the escapeGate form, banked kernel-checked in Block5f.lean)",
+  "selac0_discharge_reading": "the D1'/D2' precondition analogue: an admissible head h <= 2k_deep exists iff P < 2k_deep (h_min = P + 1); beyond-tip gates are excluded by NO h <= 2k_deep by the head's own form",
+  "honesty": "FILTER check feeding SelAC0's discharge analysis, never a proof; the loop-generated covers are a SAMPLE of the (F)-pairs, not all of them; the window is the tiny toy one (n = 6, 8; w = 2; s <= 3); a falsified placement datum is a BANKED NEGATIVE. NO P vs NP claim and NO P != NP claim anywhere here or downstream.",
+  "record_crosscheck_all_match": true,
+  "runtime_total_s": 0.0
+ },
+ "runs": [
+  {
+   "n": 6,
+   "w": 2,
+   "s": 1,
+   "verdict": "WITNESS (nu* = 2.000 > 1)",
+   "nu": 2.0,
+   "A_size": 4,
+   "on": 2,
+   "off": 2,
+   "labels": {
+    "meta": {
+     "method": "A[0] = the first ON err; label(A[i]) for i < len(events) = the (on, off) delta event i records vs event i-1; the post-last-event suffix is attributed from the run-level totals",
+     "consistent": true,
+     "suffix_ambiguous": false,
+     "notes": []
+    },
+    "on_points": [
+     "010000",
+     "100000"
+    ],
+    "off_points": [
+     "000000",
+     "101000"
+    ],
+    "on_derived": 2,
+    "off_derived": 2
+   },
+   "tower": {
+    "extraction": "d_checker's own (t_of / tower_extract), imported verbatim; re-run on the re-derived labels",
+    "strict_ambiguous": true,
+    "strict_note": "no ON point extends the 1010 alternation past position 0",
+    "t_max": 2,
+    "tip": "100000",
+    "k_deep": 1,
+    "two_k_deep": 2,
+    "on_depth_counts": {
+     "2": 1
+    },
+    "record_crosscheck": {
+     "tip_match": true,
+     "t_max_match": true,
+     "k_deep_match": true,
+     "on_depth_counts_match": true,
+     "ok": true
+    }
+   },
+   "placement": {
+    "P_gate_deepest_wire_read": 2,
+    "total_gates": 3,
+    "total_cover_events": 3,
+    "per_cover_deepest_wire": [
+     {
+      "step": 1,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 1,
+      "deepest_wire_read": 2,
+      "max_gate_wire_recorded": 2,
+      "match": true
+     },
+     {
+      "step": 2,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 1,
+      "deepest_wire_read": 1,
+      "max_gate_wire_recorded": 1,
+      "match": true
+     },
+     {
+      "step": 3,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 1,
+      "deepest_wire_read": 1,
+      "max_gate_wire_recorded": 1,
+      "match": true
+     }
+    ],
+    "wire_histogram": {
+     "2": 1,
+     "1": 2
+    },
+    "classification_at_tip_depth": {
+     "locked_at_2k_deep_count": 2,
+     "locked_frac": 0.667,
+     "boundary_count": 1,
+     "escape_count": 0
+    },
+    "per_k": [
+     {
+      "k": 1,
+      "two_k": 2,
+      "locked_count": 2,
+      "not_locked_count": 1,
+      "locked_frac": 0.667,
+      "falsifier_examples": [
+       {
+        "step": 1,
+        "wires": [
+         0,
+         2
+        ],
+        "tt_str": "1000"
+       }
+      ],
+      "falsifier_count_total": 1,
+      "record_crosscheck": {
+       "D1p_falsifier_count_match": true,
+       "gates_fully_inside_head_match": true,
+       "verdict_regen": "FALSIFIED (1 gate-placement(s) read wires >= 2)",
+       "verdict_match": true
+      }
+     }
+    ],
+    "escape_gates": [],
+    "covers_with_escape_steps": [],
+    "record_crosscheck": {
+     "P_match": true,
+     "gates_reading_past_tip_match": true,
+     "all_per_k_matches": true
+    }
+   },
+   "selac0_discharge": {
+    "question": "does ANY certified head h <= 2k_deep leave every recorded cover gate head-locked (HeadLockedAtS2 h: max_wire < h) - the D1'/D2' precondition analogue for the S2 selection attack?",
+    "h_swept_0_to_two_k_deep": [
+     {
+      "h": 0,
+      "not_locked_count": 3,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 1,
+      "not_locked_count": 3,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 2,
+      "not_locked_count": 1,
+      "excludes_all_cover_gates": false
+     }
+    ],
+    "h_min_required_to_lock_all": 3,
+    "P_gate_deepest_wire_read": 2,
+    "two_k_deep": 2,
+    "verdict_full_reading": "NO - no h <= 2 = 2k_deep locks all cover gates (h_min = 3)",
+    "verdict_escape_reading": "YES (vacuous: no beyond-tip gate exists)",
+    "escape_gate_count": 0,
+    "boundary_gate_count": 1,
+    "re_derivation_note": "the recorded rows' D1'-at-tip FALSIFIED verdicts re-derive exactly when P >= 2k_deep; the recorded n = 8 s = 2, 3 escape gate (wires [1, 7], tt 0010, wire 7 > 6) re-derives as the beyond-tip classification below"
+   }
+  },
+  {
+   "n": 6,
+   "w": 2,
+   "s": 2,
+   "verdict": "WITNESS (no admissible rich circuit covers ON point 100000)",
+   "nu": null,
+   "A_size": 6,
+   "on": 3,
+   "off": 3,
+   "labels": {
+    "meta": {
+     "method": "A[0] = the first ON err; label(A[i]) for i < len(events) = the (on, off) delta event i records vs event i-1; the post-last-event suffix is attributed from the run-level totals",
+     "consistent": true,
+     "suffix_ambiguous": false,
+     "notes": []
+    },
+    "on_points": [
+     "010000",
+     "100000",
+     "011000"
+    ],
+    "off_points": [
+     "000000",
+     "101000",
+     "110000"
+    ],
+    "on_derived": 3,
+    "off_derived": 3
+   },
+   "tower": {
+    "extraction": "d_checker's own (t_of / tower_extract), imported verbatim; re-run on the re-derived labels",
+    "strict_ambiguous": true,
+    "strict_note": "no ON point extends the 1010 alternation past position 0",
+    "t_max": 2,
+    "tip": "100000",
+    "k_deep": 1,
+    "two_k_deep": 2,
+    "on_depth_counts": {
+     "2": 1
+    },
+    "record_crosscheck": {
+     "tip_match": true,
+     "t_max_match": true,
+     "k_deep_match": true,
+     "on_depth_counts_match": true,
+     "ok": true
+    }
+   },
+   "placement": {
+    "P_gate_deepest_wire_read": 2,
+    "total_gates": 7,
+    "total_cover_events": 5,
+    "per_cover_deepest_wire": [
+     {
+      "step": 1,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 1,
+      "deepest_wire_read": 2,
+      "max_gate_wire_recorded": 2,
+      "match": true
+     },
+     {
+      "step": 2,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 1,
+      "deepest_wire_read": 1,
+      "max_gate_wire_recorded": 1,
+      "match": true
+     },
+     {
+      "step": 3,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 1,
+      "deepest_wire_read": 1,
+      "max_gate_wire_recorded": 1,
+      "match": true
+     },
+     {
+      "step": 4,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 2,
+      "max_gate_wire_recorded": 2,
+      "match": true
+     },
+     {
+      "step": 5,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 2,
+      "max_gate_wire_recorded": 2,
+      "match": true
+     }
+    ],
+    "wire_histogram": {
+     "2": 4,
+     "1": 3
+    },
+    "classification_at_tip_depth": {
+     "locked_at_2k_deep_count": 3,
+     "locked_frac": 0.429,
+     "boundary_count": 4,
+     "escape_count": 0
+    },
+    "per_k": [
+     {
+      "k": 1,
+      "two_k": 2,
+      "locked_count": 3,
+      "not_locked_count": 4,
+      "locked_frac": 0.429,
+      "falsifier_examples": [
+       {
+        "step": 1,
+        "wires": [
+         0,
+         2
+        ],
+        "tt_str": "1000"
+       },
+       {
+        "step": 4,
+        "wires": [
+         1,
+         2
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 4,
+        "wires": [
+         0,
+         2
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 5,
+        "wires": [
+         0,
+         2
+        ],
+        "tt_str": "0010"
+       }
+      ],
+      "falsifier_count_total": 4,
+      "record_crosscheck": {
+       "D1p_falsifier_count_match": true,
+       "gates_fully_inside_head_match": true,
+       "verdict_regen": "FALSIFIED (4 gate-placement(s) read wires >= 2)",
+       "verdict_match": true
+      }
+     }
+    ],
+    "escape_gates": [],
+    "covers_with_escape_steps": [],
+    "record_crosscheck": {
+     "P_match": true,
+     "gates_reading_past_tip_match": true,
+     "all_per_k_matches": true
+    }
+   },
+   "selac0_discharge": {
+    "question": "does ANY certified head h <= 2k_deep leave every recorded cover gate head-locked (HeadLockedAtS2 h: max_wire < h) - the D1'/D2' precondition analogue for the S2 selection attack?",
+    "h_swept_0_to_two_k_deep": [
+     {
+      "h": 0,
+      "not_locked_count": 7,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 1,
+      "not_locked_count": 7,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 2,
+      "not_locked_count": 4,
+      "excludes_all_cover_gates": false
+     }
+    ],
+    "h_min_required_to_lock_all": 3,
+    "P_gate_deepest_wire_read": 2,
+    "two_k_deep": 2,
+    "verdict_full_reading": "NO - no h <= 2 = 2k_deep locks all cover gates (h_min = 3)",
+    "verdict_escape_reading": "YES (vacuous: no beyond-tip gate exists)",
+    "escape_gate_count": 0,
+    "boundary_gate_count": 4,
+    "re_derivation_note": "the recorded rows' D1'-at-tip FALSIFIED verdicts re-derive exactly when P >= 2k_deep; the recorded n = 8 s = 2, 3 escape gate (wires [1, 7], tt 0010, wire 7 > 6) re-derives as the beyond-tip classification below"
+   }
+  },
+  {
+   "n": 6,
+   "w": 2,
+   "s": 3,
+   "verdict": "WITNESS (no admissible rich circuit covers ON point 100000)",
+   "nu": null,
+   "A_size": 6,
+   "on": 3,
+   "off": 3,
+   "labels": {
+    "meta": {
+     "method": "A[0] = the first ON err; label(A[i]) for i < len(events) = the (on, off) delta event i records vs event i-1; the post-last-event suffix is attributed from the run-level totals",
+     "consistent": true,
+     "suffix_ambiguous": false,
+     "notes": []
+    },
+    "on_points": [
+     "010000",
+     "100000",
+     "011000"
+    ],
+    "off_points": [
+     "000000",
+     "101000",
+     "110000"
+    ],
+    "on_derived": 3,
+    "off_derived": 3
+   },
+   "tower": {
+    "extraction": "d_checker's own (t_of / tower_extract), imported verbatim; re-run on the re-derived labels",
+    "strict_ambiguous": true,
+    "strict_note": "no ON point extends the 1010 alternation past position 0",
+    "t_max": 2,
+    "tip": "100000",
+    "k_deep": 1,
+    "two_k_deep": 2,
+    "on_depth_counts": {
+     "2": 1
+    },
+    "record_crosscheck": {
+     "tip_match": true,
+     "t_max_match": true,
+     "k_deep_match": true,
+     "on_depth_counts_match": true,
+     "ok": true
+    }
+   },
+   "placement": {
+    "P_gate_deepest_wire_read": 2,
+    "total_gates": 7,
+    "total_cover_events": 5,
+    "per_cover_deepest_wire": [
+     {
+      "step": 1,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 1,
+      "deepest_wire_read": 2,
+      "max_gate_wire_recorded": 2,
+      "match": true
+     },
+     {
+      "step": 2,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 1,
+      "deepest_wire_read": 1,
+      "max_gate_wire_recorded": 1,
+      "match": true
+     },
+     {
+      "step": 3,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 1,
+      "deepest_wire_read": 1,
+      "max_gate_wire_recorded": 1,
+      "match": true
+     },
+     {
+      "step": 4,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 2,
+      "max_gate_wire_recorded": 2,
+      "match": true
+     },
+     {
+      "step": 5,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 2,
+      "max_gate_wire_recorded": 2,
+      "match": true
+     }
+    ],
+    "wire_histogram": {
+     "2": 4,
+     "1": 3
+    },
+    "classification_at_tip_depth": {
+     "locked_at_2k_deep_count": 3,
+     "locked_frac": 0.429,
+     "boundary_count": 4,
+     "escape_count": 0
+    },
+    "per_k": [
+     {
+      "k": 1,
+      "two_k": 2,
+      "locked_count": 3,
+      "not_locked_count": 4,
+      "locked_frac": 0.429,
+      "falsifier_examples": [
+       {
+        "step": 1,
+        "wires": [
+         0,
+         2
+        ],
+        "tt_str": "1000"
+       },
+       {
+        "step": 4,
+        "wires": [
+         1,
+         2
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 4,
+        "wires": [
+         0,
+         2
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 5,
+        "wires": [
+         0,
+         2
+        ],
+        "tt_str": "0010"
+       }
+      ],
+      "falsifier_count_total": 4,
+      "record_crosscheck": {
+       "D1p_falsifier_count_match": true,
+       "gates_fully_inside_head_match": true,
+       "verdict_regen": "FALSIFIED (4 gate-placement(s) read wires >= 2)",
+       "verdict_match": true
+      }
+     }
+    ],
+    "escape_gates": [],
+    "covers_with_escape_steps": [],
+    "record_crosscheck": {
+     "P_match": true,
+     "gates_reading_past_tip_match": true,
+     "all_per_k_matches": true
+    }
+   },
+   "selac0_discharge": {
+    "question": "does ANY certified head h <= 2k_deep leave every recorded cover gate head-locked (HeadLockedAtS2 h: max_wire < h) - the D1'/D2' precondition analogue for the S2 selection attack?",
+    "h_swept_0_to_two_k_deep": [
+     {
+      "h": 0,
+      "not_locked_count": 7,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 1,
+      "not_locked_count": 7,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 2,
+      "not_locked_count": 4,
+      "excludes_all_cover_gates": false
+     }
+    ],
+    "h_min_required_to_lock_all": 3,
+    "P_gate_deepest_wire_read": 2,
+    "two_k_deep": 2,
+    "verdict_full_reading": "NO - no h <= 2 = 2k_deep locks all cover gates (h_min = 3)",
+    "verdict_escape_reading": "YES (vacuous: no beyond-tip gate exists)",
+    "escape_gate_count": 0,
+    "boundary_gate_count": 4,
+    "re_derivation_note": "the recorded rows' D1'-at-tip FALSIFIED verdicts re-derive exactly when P >= 2k_deep; the recorded n = 8 s = 2, 3 escape gate (wires [1, 7], tt 0010, wire 7 > 6) re-derives as the beyond-tip classification below"
+   }
+  },
+  {
+   "n": 8,
+   "w": 2,
+   "s": 1,
+   "verdict": "WITNESS (nu* = 2.000 > 1)",
+   "nu": 2.0,
+   "A_size": 4,
+   "on": 2,
+   "off": 2,
+   "labels": {
+    "meta": {
+     "method": "A[0] = the first ON err; label(A[i]) for i < len(events) = the (on, off) delta event i records vs event i-1; the post-last-event suffix is attributed from the run-level totals",
+     "consistent": true,
+     "suffix_ambiguous": false,
+     "notes": []
+    },
+    "on_points": [
+     "01000000",
+     "10000000"
+    ],
+    "off_points": [
+     "00000000",
+     "10100000"
+    ],
+    "on_derived": 2,
+    "off_derived": 2
+   },
+   "tower": {
+    "extraction": "d_checker's own (t_of / tower_extract), imported verbatim; re-run on the re-derived labels",
+    "strict_ambiguous": true,
+    "strict_note": "no ON point extends the 1010 alternation past position 0",
+    "t_max": 2,
+    "tip": "10000000",
+    "k_deep": 1,
+    "two_k_deep": 2,
+    "on_depth_counts": {
+     "2": 1
+    },
+    "record_crosscheck": {
+     "tip_match": true,
+     "t_max_match": true,
+     "k_deep_match": true,
+     "on_depth_counts_match": true,
+     "ok": true
+    }
+   },
+   "placement": {
+    "P_gate_deepest_wire_read": 2,
+    "total_gates": 3,
+    "total_cover_events": 3,
+    "per_cover_deepest_wire": [
+     {
+      "step": 1,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 1,
+      "deepest_wire_read": 2,
+      "max_gate_wire_recorded": 2,
+      "match": true
+     },
+     {
+      "step": 2,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 1,
+      "deepest_wire_read": 1,
+      "max_gate_wire_recorded": 1,
+      "match": true
+     },
+     {
+      "step": 3,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 1,
+      "deepest_wire_read": 1,
+      "max_gate_wire_recorded": 1,
+      "match": true
+     }
+    ],
+    "wire_histogram": {
+     "2": 1,
+     "1": 2
+    },
+    "classification_at_tip_depth": {
+     "locked_at_2k_deep_count": 2,
+     "locked_frac": 0.667,
+     "boundary_count": 1,
+     "escape_count": 0
+    },
+    "per_k": [
+     {
+      "k": 1,
+      "two_k": 2,
+      "locked_count": 2,
+      "not_locked_count": 1,
+      "locked_frac": 0.667,
+      "falsifier_examples": [
+       {
+        "step": 1,
+        "wires": [
+         0,
+         2
+        ],
+        "tt_str": "1000"
+       }
+      ],
+      "falsifier_count_total": 1,
+      "record_crosscheck": {
+       "D1p_falsifier_count_match": true,
+       "gates_fully_inside_head_match": true,
+       "verdict_regen": "FALSIFIED (1 gate-placement(s) read wires >= 2)",
+       "verdict_match": true
+      }
+     }
+    ],
+    "escape_gates": [],
+    "covers_with_escape_steps": [],
+    "record_crosscheck": {
+     "P_match": true,
+     "gates_reading_past_tip_match": true,
+     "all_per_k_matches": true
+    }
+   },
+   "selac0_discharge": {
+    "question": "does ANY certified head h <= 2k_deep leave every recorded cover gate head-locked (HeadLockedAtS2 h: max_wire < h) - the D1'/D2' precondition analogue for the S2 selection attack?",
+    "h_swept_0_to_two_k_deep": [
+     {
+      "h": 0,
+      "not_locked_count": 3,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 1,
+      "not_locked_count": 3,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 2,
+      "not_locked_count": 1,
+      "excludes_all_cover_gates": false
+     }
+    ],
+    "h_min_required_to_lock_all": 3,
+    "P_gate_deepest_wire_read": 2,
+    "two_k_deep": 2,
+    "verdict_full_reading": "NO - no h <= 2 = 2k_deep locks all cover gates (h_min = 3)",
+    "verdict_escape_reading": "YES (vacuous: no beyond-tip gate exists)",
+    "escape_gate_count": 0,
+    "boundary_gate_count": 1,
+    "re_derivation_note": "the recorded rows' D1'-at-tip FALSIFIED verdicts re-derive exactly when P >= 2k_deep; the recorded n = 8 s = 2, 3 escape gate (wires [1, 7], tt 0010, wire 7 > 6) re-derives as the beyond-tip classification below"
+   }
+  },
+  {
+   "n": 8,
+   "w": 2,
+   "s": 2,
+   "verdict": "WITNESS (no admissible rich circuit covers ON point 10101000)",
+   "nu": null,
+   "A_size": 16,
+   "on": 10,
+   "off": 6,
+   "labels": {
+    "meta": {
+     "method": "A[0] = the first ON err; label(A[i]) for i < len(events) = the (on, off) delta event i records vs event i-1; the post-last-event suffix is attributed from the run-level totals",
+     "consistent": true,
+     "suffix_ambiguous": false,
+     "notes": []
+    },
+    "on_points": [
+     "01000000",
+     "10000000",
+     "01100000",
+     "01010000",
+     "01001000",
+     "01000100",
+     "01000010",
+     "01000001",
+     "10100100",
+     "10101000"
+    ],
+    "off_points": [
+     "00000000",
+     "10100000",
+     "00000100",
+     "00100100",
+     "00001000",
+     "10101001"
+    ],
+    "on_derived": 10,
+    "off_derived": 6
+   },
+   "tower": {
+    "extraction": "d_checker's own (t_of / tower_extract), imported verbatim; re-run on the re-derived labels",
+    "strict_ambiguous": true,
+    "strict_note": "no ON point extends the 1010 alternation past position 0",
+    "t_max": 6,
+    "tip": "10101000",
+    "k_deep": 3,
+    "two_k_deep": 6,
+    "on_depth_counts": {
+     "2": 3,
+     "4": 2,
+     "6": 1
+    },
+    "record_crosscheck": {
+     "tip_match": true,
+     "t_max_match": true,
+     "k_deep_match": true,
+     "on_depth_counts_match": true,
+     "ok": true
+    }
+   },
+   "placement": {
+    "P_gate_deepest_wire_read": 7,
+    "total_gates": 32,
+    "total_cover_events": 15,
+    "per_cover_deepest_wire": [
+     {
+      "step": 1,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 1,
+      "deepest_wire_read": 2,
+      "max_gate_wire_recorded": 2,
+      "match": true
+     },
+     {
+      "step": 2,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 1,
+      "deepest_wire_read": 1,
+      "max_gate_wire_recorded": 1,
+      "match": true
+     },
+     {
+      "step": 3,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 1,
+      "deepest_wire_read": 1,
+      "max_gate_wire_recorded": 1,
+      "match": true
+     },
+     {
+      "step": 4,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 2,
+      "max_gate_wire_recorded": 2,
+      "match": true
+     },
+     {
+      "step": 5,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 3,
+      "max_gate_wire_recorded": 3,
+      "match": true
+     },
+     {
+      "step": 6,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 4,
+      "max_gate_wire_recorded": 4,
+      "match": true
+     },
+     {
+      "step": 7,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 5,
+      "max_gate_wire_recorded": 5,
+      "match": true
+     },
+     {
+      "step": 8,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 6,
+      "max_gate_wire_recorded": 6,
+      "match": true
+     },
+     {
+      "step": 9,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 7,
+      "max_gate_wire_recorded": 7,
+      "match": true
+     },
+     {
+      "step": 10,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 2,
+      "max_gate_wire_recorded": 2,
+      "match": true
+     },
+     {
+      "step": 11,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 5,
+      "max_gate_wire_recorded": 5,
+      "match": true
+     },
+     {
+      "step": 12,
+      "cover_size": 2,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 3,
+      "deepest_wire_read": 5,
+      "max_gate_wire_recorded": 5,
+      "match": true
+     },
+     {
+      "step": 13,
+      "cover_size": 2,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 3,
+      "deepest_wire_read": 5,
+      "max_gate_wire_recorded": 5,
+      "match": true
+     },
+     {
+      "step": 14,
+      "cover_size": 2,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 3,
+      "deepest_wire_read": 5,
+      "max_gate_wire_recorded": 5,
+      "match": true
+     },
+     {
+      "step": 15,
+      "cover_size": 2,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 4,
+      "deepest_wire_read": 5,
+      "max_gate_wire_recorded": 5,
+      "match": true
+     }
+    ],
+    "wire_histogram": {
+     "2": 14,
+     "1": 6,
+     "3": 1,
+     "4": 3,
+     "5": 6,
+     "6": 1,
+     "7": 1
+    },
+    "classification_at_tip_depth": {
+     "locked_at_2k_deep_count": 30,
+     "locked_frac": 0.938,
+     "boundary_count": 1,
+     "escape_count": 1
+    },
+    "per_k": [
+     {
+      "k": 1,
+      "two_k": 2,
+      "locked_count": 6,
+      "not_locked_count": 26,
+      "locked_frac": 0.188,
+      "falsifier_examples": [
+       {
+        "step": 1,
+        "wires": [
+         0,
+         2
+        ],
+        "tt_str": "1000"
+       },
+       {
+        "step": 4,
+        "wires": [
+         1,
+         2
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 4,
+        "wires": [
+         0,
+         2
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 5,
+        "wires": [
+         0,
+         2
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 5,
+        "wires": [
+         1,
+         3
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 6,
+        "wires": [
+         0,
+         2
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 6,
+        "wires": [
+         1,
+         4
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 7,
+        "wires": [
+         0,
+         2
+        ],
+        "tt_str": "0010"
+       }
+      ],
+      "falsifier_count_total": 26,
+      "record_crosscheck": {
+       "D1p_falsifier_count_match": true,
+       "gates_fully_inside_head_match": true,
+       "verdict_regen": "FALSIFIED (26 gate-placement(s) read wires >= 2)",
+       "verdict_match": true
+      }
+     },
+     {
+      "k": 2,
+      "two_k": 4,
+      "locked_count": 21,
+      "not_locked_count": 11,
+      "locked_frac": 0.656,
+      "falsifier_examples": [
+       {
+        "step": 6,
+        "wires": [
+         1,
+         4
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 7,
+        "wires": [
+         1,
+         5
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 8,
+        "wires": [
+         1,
+         6
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 9,
+        "wires": [
+         1,
+         7
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 11,
+        "wires": [
+         1,
+         5
+        ],
+        "tt_str": "0111"
+       },
+       {
+        "step": 12,
+        "wires": [
+         2,
+         5
+        ],
+        "tt_str": "0001"
+       },
+       {
+        "step": 13,
+        "wires": [
+         0,
+         5
+        ],
+        "tt_str": "0001"
+       },
+       {
+        "step": 14,
+        "wires": [
+         1,
+         4
+        ],
+        "tt_str": "0111"
+       }
+      ],
+      "falsifier_count_total": 11,
+      "record_crosscheck": {
+       "D1p_falsifier_count_match": true,
+       "gates_fully_inside_head_match": true,
+       "verdict_regen": "FALSIFIED (11 gate-placement(s) read wires >= 4)",
+       "verdict_match": true
+      }
+     },
+     {
+      "k": 3,
+      "two_k": 6,
+      "locked_count": 30,
+      "not_locked_count": 2,
+      "locked_frac": 0.938,
+      "falsifier_examples": [
+       {
+        "step": 8,
+        "wires": [
+         1,
+         6
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 9,
+        "wires": [
+         1,
+         7
+        ],
+        "tt_str": "0010"
+       }
+      ],
+      "falsifier_count_total": 2,
+      "record_crosscheck": {
+       "D1p_falsifier_count_match": true,
+       "gates_fully_inside_head_match": true,
+       "verdict_regen": "FALSIFIED (2 gate-placement(s) read wires >= 6)",
+       "verdict_match": true
+      }
+     }
+    ],
+    "escape_gates": [
+     {
+      "step": 9,
+      "circuit_idx": 0,
+      "gate_idx": 1,
+      "wires": [
+       1,
+       7
+      ],
+      "tt_str": "0010",
+      "max_wire": 7,
+      "matches_lean_escapeGate": true
+     }
+    ],
+    "covers_with_escape_steps": [
+     9
+    ],
+    "record_crosscheck": {
+     "P_match": true,
+     "gates_reading_past_tip_match": true,
+     "all_per_k_matches": true
+    }
+   },
+   "selac0_discharge": {
+    "question": "does ANY certified head h <= 2k_deep leave every recorded cover gate head-locked (HeadLockedAtS2 h: max_wire < h) - the D1'/D2' precondition analogue for the S2 selection attack?",
+    "h_swept_0_to_two_k_deep": [
+     {
+      "h": 0,
+      "not_locked_count": 32,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 1,
+      "not_locked_count": 32,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 2,
+      "not_locked_count": 26,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 3,
+      "not_locked_count": 12,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 4,
+      "not_locked_count": 11,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 5,
+      "not_locked_count": 8,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 6,
+      "not_locked_count": 2,
+      "excludes_all_cover_gates": false
+     }
+    ],
+    "h_min_required_to_lock_all": 8,
+    "P_gate_deepest_wire_read": 7,
+    "two_k_deep": 6,
+    "verdict_full_reading": "NO - no h <= 6 = 2k_deep locks all cover gates (h_min = 8)",
+    "verdict_escape_reading": "NO - 1 beyond-tip gate(s) (max_wire > 6) are excluded by NO h <= 6: HeadLockedAtS2 h needs h >= max_wire + 1 > 2k_deep + 1",
+    "escape_gate_count": 1,
+    "boundary_gate_count": 1,
+    "re_derivation_note": "the recorded rows' D1'-at-tip FALSIFIED verdicts re-derive exactly when P >= 2k_deep; the recorded n = 8 s = 2, 3 escape gate (wires [1, 7], tt 0010, wire 7 > 6) re-derives as the beyond-tip classification below"
+   }
+  },
+  {
+   "n": 8,
+   "w": 2,
+   "s": 3,
+   "verdict": "WITNESS (no admissible rich circuit covers ON point 10101000)",
+   "nu": null,
+   "A_size": 16,
+   "on": 10,
+   "off": 6,
+   "labels": {
+    "meta": {
+     "method": "A[0] = the first ON err; label(A[i]) for i < len(events) = the (on, off) delta event i records vs event i-1; the post-last-event suffix is attributed from the run-level totals",
+     "consistent": true,
+     "suffix_ambiguous": false,
+     "notes": []
+    },
+    "on_points": [
+     "01000000",
+     "10000000",
+     "01100000",
+     "01010000",
+     "01001000",
+     "01000100",
+     "01000010",
+     "01000001",
+     "10100100",
+     "10101000"
+    ],
+    "off_points": [
+     "00000000",
+     "10100000",
+     "00000100",
+     "00001000",
+     "00101000",
+     "10101001"
+    ],
+    "on_derived": 10,
+    "off_derived": 6
+   },
+   "tower": {
+    "extraction": "d_checker's own (t_of / tower_extract), imported verbatim; re-run on the re-derived labels",
+    "strict_ambiguous": true,
+    "strict_note": "no ON point extends the 1010 alternation past position 0",
+    "t_max": 6,
+    "tip": "10101000",
+    "k_deep": 3,
+    "two_k_deep": 6,
+    "on_depth_counts": {
+     "2": 3,
+     "4": 2,
+     "6": 1
+    },
+    "record_crosscheck": {
+     "tip_match": true,
+     "t_max_match": true,
+     "k_deep_match": true,
+     "on_depth_counts_match": true,
+     "ok": true
+    }
+   },
+   "placement": {
+    "P_gate_deepest_wire_read": 7,
+    "total_gates": 33,
+    "total_cover_events": 15,
+    "per_cover_deepest_wire": [
+     {
+      "step": 1,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 1,
+      "deepest_wire_read": 2,
+      "max_gate_wire_recorded": 2,
+      "match": true
+     },
+     {
+      "step": 2,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 1,
+      "deepest_wire_read": 1,
+      "max_gate_wire_recorded": 1,
+      "match": true
+     },
+     {
+      "step": 3,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 1,
+      "deepest_wire_read": 1,
+      "max_gate_wire_recorded": 1,
+      "match": true
+     },
+     {
+      "step": 4,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 2,
+      "max_gate_wire_recorded": 2,
+      "match": true
+     },
+     {
+      "step": 5,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 3,
+      "max_gate_wire_recorded": 3,
+      "match": true
+     },
+     {
+      "step": 6,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 4,
+      "max_gate_wire_recorded": 4,
+      "match": true
+     },
+     {
+      "step": 7,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 5,
+      "max_gate_wire_recorded": 5,
+      "match": true
+     },
+     {
+      "step": 8,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 6,
+      "max_gate_wire_recorded": 6,
+      "match": true
+     },
+     {
+      "step": 9,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 7,
+      "max_gate_wire_recorded": 7,
+      "match": true
+     },
+     {
+      "step": 10,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 2,
+      "max_gate_wire_recorded": 2,
+      "match": true
+     },
+     {
+      "step": 11,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 2,
+      "deepest_wire_read": 5,
+      "max_gate_wire_recorded": 5,
+      "match": true
+     },
+     {
+      "step": 12,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 3,
+      "deepest_wire_read": 5,
+      "max_gate_wire_recorded": 5,
+      "match": true
+     },
+     {
+      "step": 13,
+      "cover_size": 1,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 3,
+      "deepest_wire_read": 5,
+      "max_gate_wire_recorded": 5,
+      "match": true
+     },
+     {
+      "step": 14,
+      "cover_size": 2,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 4,
+      "deepest_wire_read": 5,
+      "max_gate_wire_recorded": 5,
+      "match": true
+     },
+     {
+      "step": 15,
+      "cover_size": 2,
+      "cover_source": "greedy(<=s)",
+      "n_gates": 4,
+      "deepest_wire_read": 5,
+      "max_gate_wire_recorded": 5,
+      "match": true
+     }
+    ],
+    "wire_histogram": {
+     "2": 14,
+     "1": 6,
+     "3": 1,
+     "4": 4,
+     "5": 6,
+     "6": 1,
+     "7": 1
+    },
+    "classification_at_tip_depth": {
+     "locked_at_2k_deep_count": 31,
+     "locked_frac": 0.939,
+     "boundary_count": 1,
+     "escape_count": 1
+    },
+    "per_k": [
+     {
+      "k": 1,
+      "two_k": 2,
+      "locked_count": 6,
+      "not_locked_count": 27,
+      "locked_frac": 0.182,
+      "falsifier_examples": [
+       {
+        "step": 1,
+        "wires": [
+         0,
+         2
+        ],
+        "tt_str": "1000"
+       },
+       {
+        "step": 4,
+        "wires": [
+         1,
+         2
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 4,
+        "wires": [
+         0,
+         2
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 5,
+        "wires": [
+         0,
+         2
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 5,
+        "wires": [
+         1,
+         3
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 6,
+        "wires": [
+         0,
+         2
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 6,
+        "wires": [
+         1,
+         4
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 7,
+        "wires": [
+         0,
+         2
+        ],
+        "tt_str": "0010"
+       }
+      ],
+      "falsifier_count_total": 27,
+      "record_crosscheck": {
+       "D1p_falsifier_count_match": true,
+       "gates_fully_inside_head_match": true,
+       "verdict_regen": "FALSIFIED (27 gate-placement(s) read wires >= 2)",
+       "verdict_match": true
+      }
+     },
+     {
+      "k": 2,
+      "two_k": 4,
+      "locked_count": 21,
+      "not_locked_count": 12,
+      "locked_frac": 0.636,
+      "falsifier_examples": [
+       {
+        "step": 6,
+        "wires": [
+         1,
+         4
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 7,
+        "wires": [
+         1,
+         5
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 8,
+        "wires": [
+         1,
+         6
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 9,
+        "wires": [
+         1,
+         7
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 11,
+        "wires": [
+         1,
+         5
+        ],
+        "tt_str": "0111"
+       },
+       {
+        "step": 12,
+        "wires": [
+         0,
+         5
+        ],
+        "tt_str": "0001"
+       },
+       {
+        "step": 13,
+        "wires": [
+         0,
+         5
+        ],
+        "tt_str": "0001"
+       },
+       {
+        "step": 13,
+        "wires": [
+         1,
+         4
+        ],
+        "tt_str": "0111"
+       }
+      ],
+      "falsifier_count_total": 12,
+      "record_crosscheck": {
+       "D1p_falsifier_count_match": true,
+       "gates_fully_inside_head_match": true,
+       "verdict_regen": "FALSIFIED (12 gate-placement(s) read wires >= 4)",
+       "verdict_match": true
+      }
+     },
+     {
+      "k": 3,
+      "two_k": 6,
+      "locked_count": 31,
+      "not_locked_count": 2,
+      "locked_frac": 0.939,
+      "falsifier_examples": [
+       {
+        "step": 8,
+        "wires": [
+         1,
+         6
+        ],
+        "tt_str": "0010"
+       },
+       {
+        "step": 9,
+        "wires": [
+         1,
+         7
+        ],
+        "tt_str": "0010"
+       }
+      ],
+      "falsifier_count_total": 2,
+      "record_crosscheck": {
+       "D1p_falsifier_count_match": true,
+       "gates_fully_inside_head_match": true,
+       "verdict_regen": "FALSIFIED (2 gate-placement(s) read wires >= 6)",
+       "verdict_match": true
+      }
+     }
+    ],
+    "escape_gates": [
+     {
+      "step": 9,
+      "circuit_idx": 0,
+      "gate_idx": 1,
+      "wires": [
+       1,
+       7
+      ],
+      "tt_str": "0010",
+      "max_wire": 7,
+      "matches_lean_escapeGate": true
+     }
+    ],
+    "covers_with_escape_steps": [
+     9
+    ],
+    "record_crosscheck": {
+     "P_match": true,
+     "gates_reading_past_tip_match": true,
+     "all_per_k_matches": true
+    }
+   },
+   "selac0_discharge": {
+    "question": "does ANY certified head h <= 2k_deep leave every recorded cover gate head-locked (HeadLockedAtS2 h: max_wire < h) - the D1'/D2' precondition analogue for the S2 selection attack?",
+    "h_swept_0_to_two_k_deep": [
+     {
+      "h": 0,
+      "not_locked_count": 33,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 1,
+      "not_locked_count": 33,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 2,
+      "not_locked_count": 27,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 3,
+      "not_locked_count": 13,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 4,
+      "not_locked_count": 12,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 5,
+      "not_locked_count": 8,
+      "excludes_all_cover_gates": false
+     },
+     {
+      "h": 6,
+      "not_locked_count": 2,
+      "excludes_all_cover_gates": false
+     }
+    ],
+    "h_min_required_to_lock_all": 8,
+    "P_gate_deepest_wire_read": 7,
+    "two_k_deep": 6,
+    "verdict_full_reading": "NO - no h <= 6 = 2k_deep locks all cover gates (h_min = 8)",
+    "verdict_escape_reading": "NO - 1 beyond-tip gate(s) (max_wire > 6) are excluded by NO h <= 6: HeadLockedAtS2 h needs h >= max_wire + 1 > 2k_deep + 1",
+    "escape_gate_count": 1,
+    "boundary_gate_count": 1,
+    "re_derivation_note": "the recorded rows' D1'-at-tip FALSIFIED verdicts re-derive exactly when P >= 2k_deep; the recorded n = 8 s = 2, 3 escape gate (wires [1, 7], tt 0010, wire 7 > 6) re-derives as the beyond-tip classification below"
+   }
+  }
+ ]
+}
