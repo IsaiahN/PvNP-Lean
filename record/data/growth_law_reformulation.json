@@ -1,0 +1,134 @@
+{
+  "instrument": "growth_law_reformulation.json - the oscillating deep-rung datum's law-candidate audit (the depth thread's come-back)",
+  "date": "2026-12-03",
+  "sources": [
+    "record/data/d16_analyzer_results.json",
+    "record/data/rung_n16_results.jsonl (29 rows, read raw)",
+    "record/data/rung_n16_salvage.json",
+    "record/data/falsifier_watch.py (the 26 fires)",
+    "record/data/s2_trajectory.json",
+    "the banked falsifications: the island-start near-linear law (s0(12)=10, s0(14)=14, predicted s0(16)=16-18, ACTUAL 14 - broken by the third point); the tau_lit ladder (1, 5, 4 - NON-MONOTONE); the D-checker P data (2, 5, 7, 5, 6, 2, 5, 6, 11, 11 - NON-MONOTONE)"
+  ],
+  "data_audit": {
+    "row_census": {
+      "total_rows": 29,
+      "per_s": "s=1 x2 (two tip variants, both 2k_deep=2); s=2..15 x1; s=16..19 x2 EACH; s=20..24 x1",
+      "the_two_batches": {
+        "recovered_batch": "one row per s=1..24; at s=16-19: nu*=16.5/18.0/18.5/19.5, on=32/35/39/42; tower 2k_deep=10 at s=16-19",
+        "salvage_batch": "duplicate rows at s=16-19 only; nu*=17.0/18.0/19.0/20.0, on=28/29/30/31 (matches rung_n16_salvage.json exactly); tower 2k_deep=14 at s=16-19",
+        "disagreement_table": {
+          "s16": { "nu_recovered": 16.5, "nu_salvage": 17.0, "on_recovered": 32, "on_salvage": 28, "delta_on": 4, "nu_disagrees": true },
+          "s17": { "nu_recovered": 18.0, "nu_salvage": 18.0, "on_recovered": 35, "on_salvage": 29, "delta_on": 6, "nu_disagrees": false },
+          "s18": { "nu_recovered": 18.5, "nu_salvage": 19.0, "on_recovered": 39, "on_salvage": 30, "delta_on": 9, "nu_disagrees": true },
+          "s19": { "nu_recovered": 19.5, "nu_salvage": 20.0, "on_recovered": 42, "on_salvage": 31, "delta_on": 11, "nu_disagrees": true }
+        }
+      },
+      "analyzer_summary_bias": "the d16_analyzer per_s tables (on_count_law, tower_depth_law) took the LAST occurrence per s (= the salvage batch), while the verdict_so_far sequence and the F-fires interleaved BOTH batches in file order - the analyzer's own summaries and its fires disagree with each other"
+    },
+    "artifact_findings": [
+      "FINDING-1 (the alternating ON deltas): the quoted oscillation [-4, +7, -6, +10, -9, +12, -11, +17] reproduces EXACTLY as the deltas computed ACROSS the batch boundary (file order: 32->28, 28->35, 35->29, 29->39, 39->30, 30->42, 42->31, 31->48). WITHIN either single batch there are NO negative deltas anywhere: the recovered batch's deltas are [1,1,1,1,1,1,1,2,1,2,3,3,4,2,6,3,4,3,6,3,4,5,4] (monotone, accelerating at depth: +3..+6 for s>=16); the salvage batch's are [+2,+2,+1,+1,+1] (monotone, flat +1).",
+      "FINDING-2 (the 14/10 tower oscillation): the same interleave artifact. The recovered batch reads 2k_deep=10 at s=16-19 (and 10 through s=24); the salvage batch reads 14 at s=16-19. Within each batch the tower is CONSTANT after s=16 - there is no period-2 process visible in either stream. The analyzer itself flags strict_ambiguous=true on every row ('ambiguous tower extraction is flagged F-relevant').",
+      "FINDING-3 (the fractional regime's 'persistence'): nu*=24.5 at s=24 is a single-batch single-measurement datum (recovered batch only; no duplicate). The mixed canonical trajectory quoted by the thread (integral s=15-23) is FALSE in the recovered batch, which has fractional bites at s=16, 18, 19 as well; it holds only in the salvage batch (s=15-19 integral)."
+    ]
+  },
+  "checks": {
+    "check_1_pairing_hypothesis": {
+      "premise": "the alternating deltas form (+,-) pairs with net +1 per pair of rungs (7-6=1, 10-9=1, 12-11=1, +17 unpaired) - a depth-2 recursion",
+      "test": "recompute the deltas WITHIN each batch; ask whether any (+,-) alternation exists inside a batch",
+      "verdict": "REJECTED-AS-ARTIFACT",
+      "detail": "each quoted 'pair' spans two stream-jumps (recovered->salvage->recovered); the net +1/pair is a coincidence of the file's interleaving order, not a property of any single process. Within-batch: no negative delta exists in either stream, so no (+,-) pairing and no depth-2 recursion is supported by the raw data. The honest within-batch forms are: recovered = monotone with ACCELERATING deltas (+3,+4,+3,+6,+3,+4,+5,+4 at s=16-24); salvage = monotone flat +1.",
+      "residual_honest_datum": "the two batches genuinely disagree on on(s) at the SAME rung (32 vs 28 at s=16; gap grows to 11 by s=19). on(s) counts ON points among the analyzer's SAMPLED cover set (the analyzer's own honesty note: 'a sample of the (F)-pairs, not all'), so on(s) is sample-dependent - a per-rung on-count growth law cannot be promoted from an unreproducible quantity until the sampling is pinned or a batch-invariant reading is found."
+    },
+    "check_2_nu_fractional_recurrence": {
+      "premise": "nu* fractional at s=14 and s=24 (the salvage + the recovered tail), integral s=15-23, spacing 10, recurrence unconfirmed",
+      "test": "scan nu*-s across ALL 29 rows per batch",
+      "verdict": "PREMISE-PARTLY-FALSE; LAW-NOT-STATED",
+      "detail": {
+        "recovered_batch_nu_minus_s": "1 for s=1-11; then bites at s=12 (0.5), s=14 (0.5), s=16 (0.5), s=18 (0.5), s=19 (0.5), s=24 (0.5); integral elsewhere",
+        "salvage_batch_nu_minus_s": "0.5 at s=14 only; integral s=15-19",
+        "batch_stability": "the fractional/integral classification is BATCH-UNSTABLE at s=16 (16.5 vs 17.0), s=18 (18.5 vs 19.0), s=19 (19.5 vs 20.0); s=17 agrees (18.0 both). The 'spacing 10' pair (14 -> 24) is contradicted inside the recovered batch by bites at 16, 18, 19 (spacing 2).",
+        "what_survives": "nu* in {s+0.5, s+1} on ALL 29 rows (no row outside the envelope); fractional bites EXIST at depth and are not rung-predictable from the current data"
+      }
+    },
+    "check_3_tower_oscillation": {
+      "premise": "the 14/10 period-2 oscillation at the deep rungs",
+      "test": "split the tower readings by batch",
+      "verdict": "REJECTED-AS-ARTIFACT",
+      "detail": "recovered batch: 2k_deep = 2s for s<=7, saturates at 14 (s=7-15), ONE regression to 10 at s=16, constant 10 through s=24. salvage batch: 14 at s=16-19 (no regression seen). The 'oscillation' is the two batches' disagreement interleaved. The honest datum is a REPRODUCIBILITY FAILURE at s=16-19 (10 vs 14) plus a possible one-time regression in the recovered batch.",
+      "residual_honest_datum": "the naive saturation law '2k_deep = min(2s, 14)' holds for s<=15 but BREAKS at s=16 in the recovered batch (predicted 14, actual 10) - the third-regime lesson (the near-linear island-start precedent) applies here too."
+    },
+    "check_4_composition_change_s2_divergence": {
+      "premise": "the growth is a qualitative composition change (the A-set's phase shift), not an arithmetic recursion - keyed to s2_trajectory.json's step-5 divergence",
+      "test": "read the n=8/s=2 window: first_divergence_step_1based = 5; the S2 chain leaves the 1010 tower axis at step 5 (s2_next = 01100000) and floods ham1-ball ON points around the seed (steps 5-10: six ham1 star appends); the DNF chain stays on-axis",
+      "verdict": "SUPPORTED-AS-FRAMING (FILTER-level)",
+      "detail": "the shallow windows show a PHASE structure: an axis phase (tower rungs +2 depth per rung on the 1010 axis) then a ball phase (ham1 star expansion). The deep-rung 'laws' (the deltas, the bites, the tower regression) are consistent with phase transitions rather than a depth-2 arithmetic recursion. This is a reading discipline, not a law: it predicts no number."
+    }
+  },
+  "law_candidates": [
+    {
+      "id": "A-prime",
+      "form": "WITHIN-BATCH MONOTONE GROWTH: on(s+1) >= on(s) inside a measurement batch; at depth (s>=16) the recovered batch accelerates (deltas +3..+6), the salvage batch runs flat +1",
+      "confirmations": "recovered: 23 consecutive non-negative deltas (s=1..24); salvage: 5 (s=14..19)",
+      "blocker": "the batches disagree on on(s) at the SAME rung (32 vs 28 at s=16) - on(s) is sample-dependent (the analyzer samples the (F)-pairs), so the quantity is not law-grade until the sampling is pinned or a batch-invariant substitute is defined",
+      "promotion_bar": ">= 3 batch-STABLE confirmations (the near-linear island-start precedent: the third point broke the two-point law)",
+      "falsifiers_keyed_to_incoming_rows": [
+        "F-A1: any incoming row (s=25-32) whose within-batch delta is negative kills monotonicity",
+        "F-A2: a two-batch rerun at any s>=20 landing on materially different on(s) (gap > 2) confirms the sample-dependence blocker and demotes the candidate to 'not law-grade'",
+        "F-A3: the F4 fire pattern continuing at s=25+ (ON jumps >= +2) keeps the acceleration reading alive; its absence (deltas collapsing to +1) kills the 'accelerating at depth' clause"
+      ]
+    },
+    {
+      "id": "B-envelope",
+      "form": "THE nu* ENVELOPE: nu* in {s + 0.5, s + 1} at every rung (no row outside; 29/29)",
+      "confirmations": "all 29 rows, both batches",
+      "blocker": "descriptive, not a growth law; the fractional/integral CHOICE inside the envelope is batch-unstable at s=16, 18, 19",
+      "promotion_bar": "the envelope itself may be stated as a FILTER (a constraint, not a theorem); no promotion to a mechanism",
+      "falsifiers_keyed_to_incoming_rows": [
+        "F-B1: any incoming row with nu* outside {s+0.5, s+1} (e.g. s+1.5 or s+2) kills the envelope",
+        "F-B2: a COLLAPSE verdict at any s=25-32 (F1) kills everything downstream of it"
+      ]
+    },
+    {
+      "id": "B-recurrence",
+      "form": "THE FRACTIONAL-BITE RECURRENCE: nu* = s+0.5 bites recur at depth, but the spacing is UNRESOLVED - the batch-stable bites are s=12, 14 (spacing 2, single batch) and s=24 (single batch); the thread's 'spacing 10, integral s=15-23' premise is contradicted inside the recovered batch (bites at 16, 18, 19)",
+      "confirmations": "NONE batch-stable beyond existence - this candidate is banked as OPEN, with no spacing law stated (the honest degradation of the 'every-5-rungs / spacing-10' guesses: one datum pair was never enough, and the pair itself is batch-contaminated)",
+      "blocker": "the two batches disagree on the bite's presence at the same rung",
+      "promotion_bar": ">= 3 two-batch-agreeing bites at known spacing",
+      "falsifiers_keyed_to_incoming_rows": [
+        "F-BR1: all incoming rungs s=25-33 integral (nu* = s+1) kills the 'bites every ~2 rungs' reading",
+        "F-BR2: a bite at any s in 25..27 kills the 'spacing >= 10' reading (already weakened by 12->14 in the recovered batch)",
+        "F-BR3: two-batch disagreement at any future rung extends the reproducibility failure and keeps the candidate OPEN indefinitely"
+      ]
+    },
+    {
+      "id": "C-tower",
+      "form": "THE TOWER SATURATION-REGRESSION (not an oscillation): 2k_deep grows +2 per rung to 14, saturates, then suffers AT MOST ONE regression (14->10 at s=16, recovered batch) and holds; the salvage batch does not see the regression through s=19",
+      "confirmations": "recovered: constant 10 across s=16-24 (9 rungs); naive 'min(2s,14)' saturation law breaks at s=16 (third-regime precedent)",
+      "blocker": "the 14-vs-10 reproducibility failure at s=16-19; strict_ambiguous=true on every row's tower extraction",
+      "promotion_bar": "the regression's timing must reproduce across batches before any one-number form is stated",
+      "falsifiers_keyed_to_incoming_rows": [
+        "F-C1: a second drop (10 -> lower) at any s=25-32 kills 'at most one regression'",
+        "F-C2: a bounce back to 14 at any s>=20 kills non-increase and revives a real oscillation question (this time within-batch, which would be a GENUINE new datum)",
+        "F-C3: a two-batch rerun at s=20-24 reading 14 instead of 10 kills the recovered batch's regression reading"
+      ]
+    },
+    {
+      "id": "D-phase",
+      "form": "THE PHASE READING (framing, no number predicted): the growth is phase-structured - an axis phase (tower rungs on the 1010 axis, +2 depth per rung) then a ball phase (ham1 star expansion; s2_trajectory's step-5 divergence, six consecutive ham1 ON appends) - and the deep-rung irregularities (the deltas, the bites, the tower regression) are read as candidate phase transitions rather than an arithmetic depth-2 recursion",
+      "confirmations": "the shallow windows (n=6, n=8): T2 all-ham1, T3 star, T4 rungs+2 all hold; the divergence lands at step 5 exactly",
+      "blocker": "no per-rung numeric prediction; unfalsifiable as stated unless a phase marker is defined",
+      "promotion_bar": "a phase marker must be defined on the incoming rows (e.g. the first rung where the tower depth and the on-delta change regime together) before this candidate can fire or fail",
+      "falsifiers_keyed_to_incoming_rows": [
+        "F-D1: if s=25-32 shows a second joint regime change (tower depth AND on-delta shape AND the bite pattern shifting together), the phase reading gains its first deep confirmation",
+        "F-D2: if the deep rungs stay smooth in all three channels simultaneously, the phase reading loses its motivating analogy"
+      ]
+    }
+  ],
+  "falsified_precedent_discipline": {
+    "lesson": "the near-linear island-start law (two points: s0(12)=10, s0(14)=14) was broken by its third point (s0(16)=14); tau_lit(3,4,5) = (1,5,4) and the D-checker P data (2,5,7,5,6,2,5,6,11,11) are NON-MONOTONE - two-point patterns and monotonicity assumptions fail at the third point as a rule, not an exception",
+    "applied_here": "every candidate above is banked as a law-CANDIDATE (FILTER), never a theorem; the two 'rejected-as-artifact' findings (the pairing recursion, the tower period-2) are themselves the discipline working - the oscillation the thread saw was in the row ORDER, not in the data; no candidate carries >= 3 batch-stable confirmations of its distinctive part, so NONE is promoted",
+    "new_instrument_requirement": "before the next law attempt: (i) tag every row with its batch id; (ii) run the s=25+ rows twice (two-batch) so the reproducibility check is built in; (iii) fix the falsifier_watch to skip cross-batch pairs (the F4 fires at s=16-19 and the s=20 '+17' fire are cross-batch artifacts - within the recovered batch the s=20 jump is +6, not +17)"
+  },
+  "honesty": "FILTER analysis of banked rows - empirical structure only, never a proof; two of the thread's three candidate structures were rejected as interleaving artifacts of the two measurement batches, which is as honest an outcome as a confirmation. No law stated beyond the batch-stable envelope. NO P vs NP claim and NO P != NP claim anywhere here or downstream.",
+  "no_p_vs_np": true
+}

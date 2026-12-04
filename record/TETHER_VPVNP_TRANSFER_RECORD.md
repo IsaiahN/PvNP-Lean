@@ -17845,3 +17845,43 @@ Farkas lemma, narrowed) + Block5k (the reachability) + Block5m/n/o
 growth-law session + DOCS4 + the sweep (3 workers, the patched
 pace) - ALL IN FLIGHT. The next landings bank per the protocol.
 - No P vs NP claim. Circle unchanged.
+
+RUN 496 - THE GROWTH-LAW SESSION LANDED (verified: the bank at
+growth_law_reformulation.json, 4 checks, 5 candidates): THE AUDIT'S
+HEADLINE: THE OSCILLATION WAS IN THE ROW ORDER, NOT IN THE DATA -
+the 29 rows = 24 distinct rungs (the two-batch duplicates: the
+recovered batch + the salvage batch at s=16-19; s=1 doubled); the
+three candidate structures REJECTED-AS-ARTIFACT: (1) the depth-2
+pairing hypothesis REJECTED (the quoted deltas reproduce EXACTLY as
+cross-batch jumps; within either single batch NO negative deltas:
+the recovered batch monotone with ACCELERATING deltas (+3..+6 at
+s=16-24), the salvage batch monotone flat +1); (2) the nu*
+fractional-recurrence PREMISE-PARTLY-FALSE (the integral s=15-23
+premise holds only in the salvage batch; the recovered batch has
+bites at s=16/18/19 too - the classification BATCH-UNSTABLE at
+those rungs; the spacing-10 pair contradicted inside one batch by
+the spacing-2 bites; what survives: nu* in {s+0.5, s+1} on all 29
+rows - the B-envelope, the only batch-stable statement); (3) the
+14/10 tower oscillation REJECTED (the recovered batch constant 10
+at s=16-24; the salvage batch constant 14 - two constant readings
+interleaved, not a period-2 process; the honest residue: a possible
+ONE-TIME regression 14->10 at s=16 + a reproducibility failure at
+s=16-19; the naive min(2s,14) saturation law breaks at s=16 - THE
+THIRD-REGIME LESSON AGAIN). THE CANDIDATES BANKED (all FILTER, none
+promoted): A-prime (the within-batch monotone growth, accelerating
+at depth), B-envelope (nu* in {s+0.5, s+1} 29/29), B-recurrence
+(the bites exist, the spacing UNRESOLVED - banked OPEN), C-tower
+(the saturation, at most one regression), D-phase (the
+s2_trajectory's step-5 divergence framing: the axis phase -> the
+ham1-ball phase; the deep irregularities as the candidate phase
+transitions) - EACH with its falsifiers keyed to s=25-32. THE
+DISCIPLINE NOTES: no candidate carries >= 3 batch-stable
+confirmations of its distinctive part - NOTHING PROMOTED (the
+falsified-precedent lesson applied structurally); THE INSTRUMENT
+FIXES FLAGGED: the rows tagged by batch, the s=25+ rows run twice,
+THE FALSIFIER-WATCH'S CROSS-BATCH PAIR FIX (the F4 fires at s=16-19
+and the +17-at-s=20 fire were ARTIFACTS - the within-batch s=20
+jump is +6). THE LANES: K7 (near landing - farkasQ clean, the
+application assembling) + Block5k + Block5m/n/o + the corrected
+intersection + DOCS4 + the sweep - the board full.
+- No P vs NP claim. Circle unchanged.

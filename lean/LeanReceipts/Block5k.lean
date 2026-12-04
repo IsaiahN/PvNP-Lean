@@ -106,7 +106,7 @@ theorem cond_false_eq {α : Sort u} (x y : α) : cond false x y = y := rfl
 /-- The lookup update at its own index (the symbolic-`if` reduction the
 fold lemmas consume). -/
 theorem updF_self (f : Nat → Bool) (i : Nat) (v : Bool) : updF f i v i = v := by
-  simp only [updF, if_pos rfl]
+  simp [updF]
 
 /-- A FALSE `any` makes every member's predicate false (the one-step form
 the account theorem consumes). -/
@@ -158,9 +158,9 @@ theorem reachL_iff (gs : List DagGate) (outs : List Nat) (j : Nat) :
 theorem reachL_lt (gs : List DagGate) (outs : List Nat) (j : Nat)
     (h : ReachL gs outs j) (houtb : ∀ j ∈ outs, j < gs.length) :
     j < gs.length := by
-  rcases (reachL_iff gs outs j).mp h with hout | ⟨i, _, hi, _, _⟩
+  rcases (reachL_iff gs outs j).mp h with hout | ⟨i, hji, hi, _, _⟩
   · exact houtb j hout
-  · exact hi
+  · omega
 
 /-- **THE PACKAGED PREDICATE over the banked `Ac0Dag`:** `ReachDag c j` — the
 gate `j` is in some consumer's chain to a designated output of `c`. -/
@@ -199,16 +199,14 @@ theorem refEdge_iff (gs : List DagGate) (i j : Nat) :
         | DagGate.ref j' => decide (j' = j)
         | DagGate.leaf _ => false) = true ↔ atIdx gs i = DagGate.ref j
   cases h : atIdx gs i with
-  | leaf g => simp [h]
+  | leaf g => simp
   | ref j' =>
     constructor
     · intro hc
       have hj : j' = j := by simpa using hc
       rw [hj]
     · intro hc
-      have hj : j' = j := by
-        injection hc with hc'
-        exact hc'
+      have hj : j' = j := by simpa using hc
       exact decide_eq_true hj
 
 /-- One fold step: index `i` joins the reachable set iff it is an out, or some
@@ -265,7 +263,7 @@ theorem reachDown_iff (gs : List DagGate) (outs : List Nat)
       have hrstep : reachStep gs outs i' acc = i' :: acc := by
         simp only [reachStep, hc, cond_true_eq]
       rw [hrstep]
-      refine IH (i' :: acc) (by omega) ?_ ?_
+      refine ih (i' :: acc) (by omega) ?_ ?_
       · -- the membership invariant for the prepended set
         intro k hk
         rcases List.mem_cons.mp hk with rfl | hak
@@ -313,7 +311,7 @@ theorem reachDown_iff (gs : List DagGate) (outs : List Nat)
       have hrstep : reachStep gs outs i' acc = acc := by
         simp only [reachStep, hcf, cond_false_eq]
       rw [hrstep]
-      refine IH acc (by omega) (fun k hk => ⟨by omega, (hmem k hk).2⟩) ?_
+      refine ih acc (by omega) (fun k hk => ⟨by omega, (hmem k hk).2⟩) ?_
       intro k hkle hklt
       by_cases hki : k = i'
       · subst hki

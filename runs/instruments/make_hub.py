@@ -121,6 +121,11 @@ HUB = """<!DOCTYPE html>
         <p>B6/S3: the crossing's map - the class gap at the general De Morgan DAG (unbounded composition depth, shared fan-out, the first gate-wire), the three routes priced (A the flattening's exponential blow-up, B the direct antichecker, C the rung-by-rung ladder), the barriers sharpened for S3, and the incremental receipt ladder S3-D1/D2/D3.</p>
       </a>
 
+      <a class="card" href="bridge_s3d3_cut_topology.html">
+        <h2><span class="tag doc">Paper</span> The Cut/Topology Pricing</h2>
+        <p>B6/S3-D3: the cut/topology side's pricing - per the DAG census the sharing's power is TOPOLOGICAL, not functional (the ref is a pure alias, every strict-shared structure functionally absorbed, zero cover savings in all 18 rungs), so the pricing goes to the wiring: the reachability predicate ReachDag, the repaired cut condition-F's candidate forms, the budgeted sizes and the composed-size measure, with the honest boundary stated (the unbudgeted forms coincide with the OR-census).</p>
+      </a>
+
       <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/BridgeUnrestricted.lean">
         <h2><span class="tag doc">Lean</span> BridgeUnrestricted - BR3-c-alpha</h2>
         <p>The width-unrestricted attacking side banked: the junk-zero normalization (normRow, the eval identity from patIdx's actual semantics), the transport with the richWidth side condition dropped, and the Ac0Circ3 full-width-or-junk dichotomy closing R3/R4.</p>
@@ -153,7 +158,7 @@ HUB = """<!DOCTYPE html>
 
       <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/record/data">
         <h2><span class="tag data">Data</span> The Instrument and Data Banks</h2>
-        <p>The harness banks behind the new receipts and rungs: weak_dual_pairs_n10/12/14.json (the dual-window sweeps), d_checker_results.json (the D1/D2/D3 depth-conditional verdicts), d16_analyzer_results.json (the n=16 A-set analyzer), antimult_check.json (the non-vacuity fork), tau_lit_census_rerun.json, pairing_graph_n12s10.json (the (12,10) pairing graph), s2_sweep_results.json (the S2 census: 6 runs at n = 6/8, all WITNESS, the flatten-shadow check clean) and s2_placement.json (the placement analysis: the escape at n = 8, P = 7 &gt; 6) - with the instruments (d_checker, d16_analyzer, antimult_check, weak_dual_pairs, pairing_graph, s2_sweep, s2_placement, weak_dual_receipts_gen) in runs/instruments.</p>
+        <p>The harness banks behind the new receipts and rungs: weak_dual_pairs_n10/12/14.json (the dual-window sweeps), d_checker_results.json (the D1/D2/D3 depth-conditional verdicts), d16_analyzer_results.json (the n=16 A-set analyzer), antimult_check.json (the non-vacuity fork), tau_lit_census_rerun.json, pairing_graph_n12s10.json (the (12,10) pairing graph), s2_sweep_results.json (the S2 census: 6 runs at n = 6/8, all WITNESS, the flatten-shadow check clean), s2_placement.json (the placement analysis: the escape at n = 8, P = 7 &gt; 6), s2_pairwise.json (the S2 per-pair witness check: FAILS at every falsified rung - the head's own form kills the escape gate), s2_trajectory.json (the A-set evolution mined: +1 per step, the Hamming-1 expansion, the +2 tower ladder - the constructive witness record), dag_sweep_results.json (the DAG census: 18 rungs, the sharing topological not functional, the genb collapse bracket labeled), lpq_nonvacuity.json (the Q-certificate feasibility: support-side feasible at every fractional rung, fully satisfiable at (10,12), the (12,10) escape infeasible through exactly one named point), intersection_check.json (the Q1b contact instrument at the census rungs - its first verdict under re-check per the defeats3 anchor diagnosis), n16_pairwise.json (the recovered n=16 deep rows' pairwise bank) - with the instruments (d_checker, d16_analyzer, antimult_check, weak_dual_pairs, pairing_graph, s2_sweep, s2_placement, weak_dual_receipts_gen, dag_sweep, s2_pairwise, s2_trajectory, lpq_nonvacuity, intersection_check, n16_pairwise) in runs/instruments.</p>
       </a>
 
       <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/Block5c.lean">
@@ -174,6 +179,31 @@ HUB = """<!DOCTYPE html>
       <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/Block5g.lean">
         <h2><span class="tag doc">Lean</span> Block5g - The Depth-4 Mirror (S3-D1)</h2>
         <p>The depth-4 class's step machinery, BR3-d's mirror one layer up, zero sorries: the D4 encoding + the two-layer congruence evalD4_congr_head, the F4 biconditional, the step certInvD4_extend, the SelD4 packaging and both conditional closures - AND THE HONEST CONTAINMENT SURPRISE: every depth-4 gate evaluates identically to a flat truth-table gate (resistsD4_of_resistsRich), so at the gate-count measure the whole D4 class sits inside S2 - the extra layer is priced (the inner budget), not class-widening; the genuinely new content waits at the sharing (S3-D2).</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/Block5h.lean">
+        <h2><span class="tag doc">Lean</span> Block5h - The Sharing Test (S3-D2)</h2>
+        <p>The crossing's test, both breaks kernel-checked, zero sorries: the DAG encoding (DagGate = leaf | ref, the sharing's atom - the ref consumed at ZERO extra size, the size counts shared gates once), the congruence engine half SURVIVES the fan-out sharing (dagLookup_congr, evalDag_congr_leaf), the NO-CONS-DECOMPOSITION theorem (the sharedEx exhibit - a shared gate feeding 2 consumers has no head+rest decomposition at any rung: the sharing is exactly what kills the cons shape), and the S2 backward direction REFUTED at the cut form (cutTransfer_breaks - the cut's contribution reaches the top only through the topology). The survivors named: the congruence engine, the errs-set layer, the forward direction - and the missing wiring/reachability side condition.</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/Block5i.lean">
+        <h2><span class="tag doc">Lean</span> Block5i - The S2 Discharge Trajectory (S2REFORM)</h2>
+        <p>The S2-side's discharge trajectory complete in its conditional form, the S0 trajectory mirrored exactly, zero sorries: the batch machinery (BatchNewS2, defPairF3Batch - the point-existential inside the per-pair quantifier), the pairwise-to-batch bridge via the singleton batch, the depth-conditional reformulated helpers pinned definitionally to the 2k-form (generalization no weakening), the S2 pinFrontier analogue with both candidate laws banked, and the batch-escape's S2 status banked precisely: batchF3_of_pairwiseData proven - the batch form structurally EVADES the single-head lock, not discharged.</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/Block5j.lean">
+        <h2><span class="tag doc">Lean</span> Block5j - The Constructive Selection</h2>
+        <p>Q1's freshness half closed, the errs-point witness COMPUTED not filtered-for, zero sorries: the finite input space banked as a List (inputsList + valOf inverting bitsOf), the errs computation fully computable (errB/errsIdx/errsFilter/firstErr - decidable at the toy scale, no Prop-level choice), first_err_exists delivering firstErr as THE WITNESS with the firstness clause, the freshness derivation errs_not_in_cert proven never assumed, and the head's-own-form receipts (agree_all_of_len, fresh_not_full_agree - the formal reason the placement transfer is falsified at the sampled S2 windows, now kernel-checked). The misclassification half named exactly as the data obligation.</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/Block5l.lean">
+        <h2><span class="tag doc">Lean</span> Block5l - The Misclassification Data-Supply (Q1b)</h2>
+        <p>Q1b ANSWERED - none of the available structure supplies MisclassAt, and the question narrows to an exactly-stated empirical intersection check, zero sorries: the trajectory's Hamming-1 signature CANNOT supply it (the certificate-side facts pin cert points only, and the errs point is precisely NOT a cert point), the over-prediction case transfers but on an unconstrained hypothesis-form (RestTrueAt), the under-prediction case stated as an IFF never glossed (PairFalseAt), the computable intersection machinery banked (errsPoints, allPairErrPoints, the lift misclassP_of_allErr_member), and the selection-rule form (constructive_sel_from_intersection, step_from_choice) - the gap narrowed to the rest-value condition at the errs point, for the instrument to contact.</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/Block2.lean">
+        <h2><span class="tag doc">Lean</span> Block2 Section 10 - The LP-Duality Layer (K6)</h2>
+        <p>The stall-side's LP-duality layer, built by hand where Mathlib offered no finite Farkas: stall_failure_explained_lp_Q closed (the optimality premise route - signed Q-optimality + feasibility, the CS extraction with complementary slackness DERIVED from the mass arithmetic + the interchange, not assumed) and the falsifier anatomy kernel-checked in nine lemmas: all three falsifier instances fail BOTH the optimality premises and the charge certificate - THE PREMISE IS NOT WRONG. The one named remainder is farkas_exact_cover (the finite Farkas/strong-duality lemma, the next session's exact target), and the Q-certificate's non-vacuity at the real rungs stays the data question (at the (12,10) pairing triangle the certificate is infeasible - the section-9 wall in Q dress).</p>
       </a>
 
       <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/Block2.lean">

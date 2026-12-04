@@ -745,7 +745,7 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
                 else 0))
             + (if termSat t p then y (Sum.inl (Sum.inr ()) : farkasCoord wps) else 0))
             + y (Sum.inr ()) * (cap : ℚ) := by
-        unfold qdot at *
+        unfold qdot
         rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
         congr 1
         · congr 1

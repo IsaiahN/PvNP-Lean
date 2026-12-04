@@ -277,7 +277,7 @@ def run_s(s):
     A = []
     verdict = None
     nu_out, w_out = None, None
-    causes = []          # THE COVER-CAUSE LOGGER (run 486): the per-step cover resolution tag
+    causes = []          # THE COVER-CAUSE LOGGER (run 486) - marker: cover-cause
     step_times = []      # THE RUN-486 VISIBILITY PATCH: the per-step wall times (the ETA datum)
     for step in range(1200):
         gc.collect()     # THE RUN-469 MEMORY PATCH: the previous cycle's churn returned

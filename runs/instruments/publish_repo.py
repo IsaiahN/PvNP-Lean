@@ -23,7 +23,9 @@ site_files = ['index.html', 'problem_space_graph.html', 'p_np_venn.html', 'proto
               # RUN 456: the docs refresh - the B6 pricing paper-form paged
               'bridge_br3cd_pricing.html',
               # RUN 473: the Docs-3 refresh - the S3 pricing paper-form paged
-              'bridge_s3_pricing.html']
+              'bridge_s3_pricing.html',
+              # RUN 495: the Docs-4 refresh - the cut/topology pricing paper-form paged
+              'bridge_s3d3_cut_topology.html']
 for f in site_files:
     src = ROOT / f
     if src.exists():
@@ -43,7 +45,7 @@ print('docs synced')
 
 # ---------- touch the README stamp ----------
 # The note below is the glanceable status-line's tail: keep it current per run.
-STAMP_NOTE = "the Docs-3 refresh banked (the hub and the site current at run 473: the S3 pricing paper-form paged - the crossing's map, the class gap, the three routes, the S3-D1/D2/D3 ladder - and the new Lean cards: Block5g the depth-4 mirror S3-D1 with the honest containment surprise, the class proof's three window receipts tau(14) >= 33 / tau(12) >= 10 / tau(10) >= 13, ReceiptTau12 and ReceiptTau10 the fractional-dual instances, WeakDualExt the scaled machinery, and Block2 section 9's flatness theorem pairRank_flat - the stall-side's proven boundary; the counts refreshed to 473 stamped runs, the data banks carried - s2_sweep_results.json, s2_placement.json, the dual-window pairs, antimult_check, tau_lit_census_rerun, pairing_graph); the session's landings since Docs-2: S3-D1 (the depth-4 encoding, the two-layer congruence, the mirror containment resistsD4_of_resistsRich - the D4 class functionally inside S2 at the gate-count measure), the class proof's window receipts banked, the flatness theorem closed (the pairing premise self-refutes at every fractional rung), the S2 sweep + the placement analysis banked (6 runs all WITNESS, the escape realized at n = 8); the lanes: S3-D2 the sharing test, the depth-4 census, K6 the LP formalization"
+STAMP_NOTE = "the Docs-4 refresh banked (the hub and the site current at run 495: the cut/topology pricing paper-form paged - the S3-D3 side priced per the DAG census's finding that the sharing's power is topological, not functional - and the new Lean cards: Block5h the sharing test S3-D2 with both breaks kernel-checked (the no-cons-decomposition theorem and the cutTransfer_breaks refutation), Block5i the S2 discharge trajectory (the batch machinery, the batch escape evading the single-head lock), Block5j the constructive selection (the errs-point witness COMPUTED, the freshness derivation proven), Block5l the Q1b data-supply answer (the misclassification half narrowed to the exactly-stated intersection check), and Block2 section 10's LP-duality layer (the falsifier anatomy: the premise not wrong; the one named remainder farkas_exact_cover); the counts refreshed to 495 stamped runs; the data banks carried - s2_pairwise, s2_trajectory, dag_sweep_results, lpq_nonvacuity, intersection_check joining the earlier banks; THE SYNC-HAZARD FIX VERIFIED AND BANKED: the run-486 incident's five rung_npar patches (the gc import, the RUN-469 memory patch, the RUN-486 visibility lines, the GREEDY-FIRST accelerator, the cover-cause logger) were found WIPED from BOTH the workspace master and the repo copy (the hazard's second firing) - reconstructed from the record's own specs, re-applied with the verification markers, smoke-tested at n=12 (the greedy accelerator live, the row schema additive), and committed so future syncs cannot wipe them again; the lanes: K7 the Farkas lemma, Block5k/m/n/o in flight, n16_pairwise and the DNF-intersection contact in flight"
 readme = REPO / 'README.md'
 s = readme.read_text(encoding='utf-8')
 import datetime

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cut/Topology Pricing - PvNP Lean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pvnp.css">
+</head>
+<body>
+<div class="pvnp-banner" id="pvnp-banner">
+  <span class="q">P = NP ?</span>
+  <span class="a">OPEN - ACTIVELY WORKED</span>
+  <span class="spill closed">CLOSED: RUNGS 1-5 + n=8 CEILING</span>
+  <span class="spill data">CLOSED: n=10 COLLAPSE (MIN DNF 13)</span>
+  <span class="spill progress">CURRENT: S=12 WITNESS ASSEMBLY</span>
+  <span class="note">no proof exists in either direction in this repository - every closed row links its machine-checked proof</span>
+</div>
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+<nav class="pvnp-sidebar" id="pvnp-sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
+  <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
+  <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
+  <a class="navlink" href="problem_space_graph.html"><span class="ico">▤</span><span class="label">Problem Space Graph</span></a>
+  <a class="navlink" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
+  <a class="navlink" href="proto_instrument.html"><span class="ico">◔</span><span class="label">Proto Instrument</span></a>
+  <a class="navlink" href="record.html"><span class="ico">≡</span><span class="label">Record</span></a>
+  <a class="navlink" href="census.html"><span class="ico">▦</span><span class="label">Census</span></a>
+  <a class="navlink" href="receipts.html"><span class="ico">✓</span><span class="label">Receipts</span></a>
+  <a class="navlink" href="truth_table.html"><span class="ico">⊞</span><span class="label">Truth Table</span></a>
+  <a class="navlink" href="reversers.html"><span class="ico">⇄</span><span class="label">Reversers</span></a>
+  <div class="side-sep"></div>
+  <div class="rail-link-title">GitHub</div>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Repository ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/issues" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Issues ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/discussions" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Discussions ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean#readme" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> About and method ↗</a>
+  <div class="side-foot">
+    <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
+  </div>
+</nav>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
+<main class="pvnp-doc">
+<h1>The Cut/Topology Pricing</h1>
+<p>﻿# B6 / S3-D3 - THE CUT/TOPOLOGY SIDE'S PRICING - the paper-form</p>
+<h3>pricing the S3-D3 session's shape: the DAG class's resistance/selection machinery with the TOPOLOGY priced, not the function side (per DAGSWEEP's census)</h3>
+<p><strong>Provenance:</strong> <code>LeanReceipts/LeanReceipts/Block5h.lean</code> (B5H, S3-D2, BANKED,</p>
+<p>zero sorries) is the bank this document prices from: the DAG encoding (<code>DagGate</code> = <code>leaf (g : MidRich)</code> |</p>
+<p><code>ref (j : Nat)</code>, the sharing's ATOM; <code>Ac0Dag</code> = <code>(gates, outs, houtb, hwf)</code> with the references pointing</p>
+<p>STRICTLY EARLIER; <code>dagSize</code> = the gate count, the SHARED gates counted ONCE); the no-cons-decomposition</p>
+<p>theorem (<code>no_cons_decomp</code>: the exhibit <code>sharedEx</code> = <code>[leaf g0, ref 0, ref 0]</code>, outs <code>[1, 2]</code>, admits NO</p>
+<p>head+rest decomposition at any rung: the shifted image never contains <code>ref 0</code>); the honest test's outcome</p>
+<p>(<code>cutTransfer_breaks</code>: the S2 backward direction REFUTED at the cut form: the cut's gate NOT WIRED to the</p>
+<p>top, the cut fires on the certificate's ON point while the circuit says FALSE); the congruence engine</p>
+<p>surviving the sharing (<code>dagLookup_congr</code>, <code>evalDag_congr_leaf</code>); and the named missing piece: a</p>
+<p>wiring/reachability side condition with NO S2 counterpart. <code>record/data/dag_sweep_results.json</code> (DAGSWEEP,</p>
+<p>18 rungs at n = 4/5): the sharing's power is TOPOLOGICAL not FUNCTIONAL (the ref is a pure alias per the</p>
+<p>banked <code>dagGateVal_ref</code>; every strict-shared structure functionally absorbed, absorption mismatches 0;</p>
+<p>ZERO savings in every rung's covers), and the genb bracket's collapse datum: lifting the leaf-support/OR</p>
+<p>restrictions COLLAPSES the toy (a full-correct genb DAG circuit at size 2, at n = 4 and n = 5).</p>
+<p><code>bridge_s3_pricing_paper_form.md</code> names the crossing's map (the cons shape lost at the first gate-wire, the</p>
+<p>topological-cut replacement named); <code>Block5f/5g/5i</code> supply the S2-side's machinery the mirror consumes.</p>
+<p>**FILTERS-LEVEL PLAN ONLY. There is NO P = NP claim and NO P != NP claim of any kind here or downstream;</p>
+<p>every schema, predicate, route and price below is a FILTER, an instrument for reading the receipts and the</p>
+<p>rows, never a claim about SAT or circuits. A rung that fails is a banked negative. Every receipt is a</p>
+<p>TOY-LANGUAGE receipt (H-ENC undischarged), the certificates are per-n nonuniform point sets (H-UNIF).**</p>
+<hr>
+<h3>1. THE TARGET (the S3-D3 statement's honest shape)</h3>
+<p>DAGSWEEP's census settles the shape question the pricing paper-form left open:</p>
+<p>the pricing goes to the CUT/TOPOLOGY side, not the function side.</p>
+<ul>
+<li><strong>THE REF IS A PURE ALIAS.</strong> A <code>ref</code> gate's value = the referenced gate's value at zero extra size</li>
+</ul>
+<p>  (<code>dagGateVal_ref</code>), so fan-out sharing adds NO functional power: every strict-shared structure is</p>
+<p>  functionally absorbed by its ref-free form (absorption mismatches 0 across the exhaustive n = 4 check),</p>
+<p>  and ZERO savings appear in any of the 18 rungs' covers.</p>
+<ul>
+<li><strong>THE NEW CONTENT IS THE WIRING.</strong> B5H banked the two sides of the crossing: the sharing is topologically</li>
+</ul>
+<p>  NEW (<code>no_cons_decomp</code>: the consumers' chains run THROUGH the shared gate; removing it leaves the edges</p>
+<p>  dangling) and functionally INERT (the census). The transfer that breaks (<code>cutTransfer_breaks</code>) breaks on</p>
+<p>  a WIRING fact (the cut's contribution reaches the top only through the consumers' chains), never on a</p>
+<p>  function fact.</p>
+<p>So the S3-D3 statement the cut/topology session must deliver is: **the witness-set resistance machinery</p>
+<p>over <code>Ac0Dag</code> with the TOPOLOGY priced: the reachability/wiring side condition named, the cut-form</p>
+<p>condition-F repaired, the step's spine mirrored at the DAG class, all at the BUDGETED sizes, where the</p>
+<p>census stays alive.** The session does NOT deliver a functional generalization (there is none to deliver:</p>
+<p>the class is functionally the OR census at the budget), any asymptotic reading, any bound.</p>
+<h3>2. THE CUT FORM'S REPAIR (the named requirement)</h3>
+<p><code>cutTransfer_breaks</code> demands: the cut's contribution must REACH the top. The candidate predicate forms,</p>
+<p>priced:</p>
+<ul>
+<li><strong>(a) THE REACHABILITY FORM.</strong> <code>ReachDag c j := j is in some consumer's chain to a designated output</code>: a</li>
+</ul>
+<p>  cut gate at index j is admitted only if a resolution chain <code>ref j -&gt; ... -&gt; ref i -&gt; outs</code> connects it</p>
+<p>  to a member of <code>c.outs</code>. At the banked encoding this is decidable on the gate list alone (the refs are</p>
+<p>  absolute indices, strictly earlier, so the chain search terminates): NO eval, no certificate, no input</p>
+<p>  quantification. S2 never needed it because <code>evalRich_pairCirc</code> ORs two independent evals; this predicate</p>
+<p>  is the topology's first appearance in the machinery. **PRICE: LOW (~1 session); falsifier: a</p>
+<p>  reachable-but-masked cut exhibit (a cut gate wired to the top through a consumer whose leaf is constant</p>
+<p>  on the point, so the reachability holds and the defeats clause still fails).**</p>
+<ul>
+<li><strong>(b) THE WIRING FORM.</strong> The cut's fires propagate: cut-valued-true implies the top's value changes</li>
+</ul>
+<p>  unless masked. Pointed form: for the certificate's points, `evalDagCut S c a = true -&gt; evalDag c a =</p>
+<p>  true` (the cut's firing on a cert point IS the top's gain there). **PRICE: it closes the transfer BY</p>
+<p>  CONSTRUCTION: the cut's firing on an ON point forces the circuit TRUE there, exactly the S2 defeats</p>
+<p>  clause's shape; falsifier: it is eval-defined, so it is not a topology predicate: stated unpointed</p>
+<p>  (over all inputs) it has no discharge route, stated pointed it is cert-relative and the bookkeeping</p>
+<p>  must carry the point. THE PRICED ROLE: the discharge test, never the stated condition.**</p>
+<ul>
+<li><strong>(c) THE MUX/DECOMPOSITION FORM.</strong> Split the DAG at the cut into two full residual DAGs (the cut-false</li>
+</ul>
+<p>  residual <code>evalDagCut S c a</code>, already banked; the cut-true residual by the mirrored forcing) and state</p>
+<p>  the pair's eval as the mux: the top = the residual under the cut gate's own value, the S2 pointwise</p>
+<p>  identity's honest analogue. **PRICE: HIGH, the mux DUPLICATES the shared sub-DAG below the cut, so the</p>
+<p>  bookkeeping stops counting shared gates once (<code>sharedEx_size</code> = 3, counted ONCE, is lost), and must be</p>
+<p>  re-stated per-copy (S3's lever is where this prices). Falsifier: a mux-form (F)-pair whose bookkeeping</p>
+<p>  exceeds the budget at every copy-splitting.**</p>
+<p><strong>THE RECOMMENDED FORM: (a) as the named side condition</strong> (the reachability predicate over the gate graph,</p>
+<p>kernel-checkable with no eval), <strong>with (b) pointed as the discharge test</strong> (the transfer closes</p>
+<p>conditionally on the cert-point wiring) <strong>and (c) priced, not primary</strong> (the bookkeeping's price is real</p>
+<p>and measured by S3's lever). The repaired condition-F candidate is then: <code>defPairFdag</code> + <code>ReachDag</code> + the</p>
+<p>pointed wiring gloss, stated, never claimed.</p>
+<h3>3. THE TOPOLOGY-SIDE'S PRICED CONTENT</h3>
+<ul>
+<li><strong>THE SHARED GATES AT THE BUDGETED SIZES.</strong> The genb bracket's collapse datum is the budget's role made</li>
+</ul>
+<p>  empirical: the genb variant (a gate = a truth table over &lt;= 2 ins, each in a raw wire or a ref: the</p>
+<p>  minimal generalization lifting the leaf-support/OR restrictions) collapses the toy at size 2 (a</p>
+<p>  full-correct genb circuit at n = 4 AND n = 5), while every banked-encoding rung stands WITNESS. THE</p>
+<p>  BUDGET IS THE WIRING-HARNESS: the banked leaf-restriction is what keeps the census alive at the windows,</p>
+<p>  so the DAG class's statement is honest ONLY at the budgeted forms; the restriction-lifted forms are the</p>
+<p>  labeled bracket on the far side, banked as the COLLAPSE rows.</p>
+<ul>
+<li><strong>THE COMPOSED-SIZE MEASURE (the pricing's named lever).</strong> <code>dagSize</code> counts shared gates ONCE; the cut</li>
+</ul>
+<p>  form's bookkeeping (<code>cutRestSize</code>, closing at s = 2 in the breakage exhibit) counts the NON-cut gates.</p>
+<p>  The composition's price is carried by the measure, not by a blow-up: the lever is what the bookkeeping</p>
+<p>  counts (the non-cut gates under the reachability-filtered cut), and the (c) form's mux is priced as the</p>
+<p>  lever's doubling. No flattening, no exponential blow-up enters the primary price: the topology prices</p>
+<p>  through the count.</p>
+<ul>
+<li><strong>THE HONEST BOUNDARY.</strong> At the unbounded/unbudgeted forms the class coincides with the OR-census (the</li>
+</ul>
+<p>  bank's no-outs-cap reading: the banked class at &lt;= 3 gates = the OR over any subset of the gates'</p>
+<p>  resolved leaf-values): the DAG machinery at the budget reads the toy functions the census already</p>
+<p>  banked, and the only content the topology adds at those forms is the cons-decomposition's FAILURE</p>
+<p>  (<code>no_cons_decomp</code>), a structural fact about the gate lists, not a functional fact about the class.</p>
+<p>  Below the budget the machinery is the S2 mirror; above it the toy collapses (genb); the session's</p>
+<p>  statement lives exactly between.</p>
+<h3>4. THE SESSION'S DECOMPOSITION (the priced pieces, each with its falsifier and cost)</h3>
+<ul>
+<li><strong>PIECE 1: THE REACHABILITY PREDICATE.</strong> <code>ReachDag c j</code> over the banked gate list (the chain search</li>
+</ul>
+<p>  through the strictly-earlier refs, terminating by the topological order). **Falsifier: the</p>
+<p>  reachable-but-masked cut exhibit (S3 form 2(a))**: a kernel-checked exhibit where the reachability holds</p>
+<p>  and the defeats clause still fails. <strong>COST: ~1 session.</strong></p>
+<ul>
+<li><strong>PIECE 2: THE REPAIRED CUT CONDITION-F.</strong> <code>defPairFdag</code> (banked) + <code>ReachDag</code> + the pointed wiring</li>
+</ul>
+<p>  gloss, with the errs-set <code>errsSetDagCut</code> and the cover <code>coversEdag</code> mirrored mechanically; the repaired</p>
+<p>  biconditional's shape, conditional on the selection load, never flat. **Falsifier: the breakage exhibit</p>
+<p>  re-fired through the repaired form: cutEx's cut gate reaches NOTHING (no consumers), so <code>ReachDag</code></p>
+<p>  excludes it and the repair must close on cutEx; if it does not, the repair is misstated (a banked</p>
+<p>  negative).<strong> </strong>COST: 1-2 sessions.**</p>
+<ul>
+<li><strong>PIECE 3: THE DAG-CLASS STEP MACHINERY.</strong> The step mirroring Block5f/5g's shape at the <code>Ac0Dag</code> class:</li>
+</ul>
+<p>  the errs-set with both membership directions, the repaired condition-F biconditional, the extension step</p>
+<p>  conditional on exactly the selection load, the congruence engine consumed from B5H (<code>dagLookup_congr</code>:</p>
+<p>  the engine half is BANKED, the step's dichotomy half is the new work). **Falsifier: the dichotomy half</p>
+<p>  dying at the shared class: an (F)-pair at a DAG where every gate is shared (the pricing's S3 form 2(b)</p>
+<p>  falsifier shape, now with the repaired form available) where no cut + reachability carries the</p>
+<p>  extension.<strong> </strong>COST: 2-3 sessions.**</p>
+<ul>
+<li><strong>PIECE 4: THE SELDAG PACKAGING.</strong> <code>SelDag</code> mirroring <code>SelAC0</code>/<code>SelAC0Batch</code> (Block5f/5i's shape) at the</li>
+</ul>
+<p>  repaired cut form: the batch condition + the elimination + the conditional closures</p>
+<p>  (<code>trackInvDag_all_conditional</code> and the from-one form), keyed to the reachability-filtered load.</p>
+<p>  **Falsifier: the selection load unformalizable at the cut form: the batch condition's data-matching</p>
+<p>  (<code>selAC0Batch_dataMatched</code>'s analogue) finding no cut-shaped data to match.<strong> </strong>COST: 1-2 sessions.**</p>
+<ul>
+<li><strong>PIECE 5: THE CENSUS INSTRUMENT'S EXTENSION (the depth/budget variations).</strong> DAGSWEEP's harness</li>
+</ul>
+<p>  extended with the depth variation and the budget ladder (s = 1..3 at the banked encoding, the labeled</p>
+<p>  genb rows at the lifted forms), the sharing flags (strict/graph/saving) carried per rung. **Falsifier:</p>
+<p>  a budgeted rung collapsing like the genb rows (a COLLAPSE verdict inside the banked encoding's budget),</p>
+<p>  or a cover event with strict sharing and nonzero saving (the census's zero-savings reading falsified at</p>
+<p>  a new rung).<strong> </strong>COST: 1 harness session, then per-window.**</p>
+<h3>5. WHAT THIS DOCUMENT DOES NOT CLAIM</h3>
+<ul>
+<li>This is a FILTERS-level plan. No P vs NP claim is made, implied, approached, or priced. Every receipt is</li>
+</ul>
+<p>  a TOY-LANGUAGE receipt (H-ENC undischarged), the certificates are per-n nonuniform point sets (H-UNIF),</p>
+<p>  and S4/TC0 stays deprioritized with no receipt class opened.</p>
+<ul>
+<li><strong>S3 ROUTE B'S CERTIFICATE-SURVIVAL QUESTION STAYS OPEN</strong> (the pricing's named open item, carried</li>
+</ul>
+<p>  verbatim): whether the witness-set certificate survives the REPAIRED cut form (cut + reachability + the</p>
+<p>  pointed wiring gloss) is exactly what the pieces above state the machinery for: the sessions deliver</p>
+<p>  the machinery, never the survival.</p>
+<ul>
+<li>The functional inertness of the sharing is a CENSUS READING at the windows (n = 4/5, &lt;= 3 gates), not a</li>
+</ul>
+<p>  theorem about larger budgets; the budget is the statement's boundary and the collapse rows are the</p>
+<p>  boundary's other side.</p>
+<ul>
+<li>THE BARRIERS' POLICING IS UNCHANGED: the natural-proofs discipline (the receipts for the fixed toy</li>
+</ul>
+<p>  language's witnesses, never the property form; the drift-falsifier rejects any function-space</p>
+<p>  quantification at review), the LP-arm flag on algebrization-exposed receipts' structural banking above</p>
+<p>  S1, and no oracle quantification, no diagonalization, no proof-system-to-circuit hypothesis anywhere.</p>
+<ul>
+<li>THE BARRIERS MAY STOP THE LADDER AT ANY RUNG: any piece's falsifier firing is a BANKED NEGATIVE FINDING,</li>
+</ul>
+<p>  recorded in the record exactly as the <code>cutTransfer_breaks</code> refutation was.</p>
+<p>*The circle is unchanged. Toy-and-filter work only; every predicate, form, lever and price above is a</p>
+<p>FILTER on the receipts and the rows, never a claim about SAT or circuits.*</p>
+</main>
+<footer class="pvnp-statusbar"><span class="dot"></span><span>PvNP Lean - the receipt layer of the tether record - no P vs NP claim without a ground-certified receipt</span></footer>
+</body>
+</html>
