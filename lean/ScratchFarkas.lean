@@ -119,17 +119,19 @@ def qdot (y v : γ → ℚ) : ℚ := ∑ j : γ, y j * v j
 theorem qdot_sub_smul' (y' y v : γ → ℚ) (c : ℚ) :
     qdot (fun j => y' j - c * y j) v = qdot y' v - c * qdot y v := by
   unfold qdot
-  simp only []
-  simp only [mul_sub]
+  simp only [sub_mul]
   rw [Finset.sum_sub_distrib, Finset.mul_sum]
+  have hterm : ∀ x : γ, c * (y x * v x) = c * y x * v x := by intro x; ring
+  rw [Finset.sum_congr rfl (fun x _ => hterm x)]
 
 /-- The subtraction-in-the-second-argument form (the pivoted-vector form). -/
 theorem qdot_sub_smul (z v w : γ → ℚ) (c : ℚ) :
     qdot z (fun j => v j - c * w j) = qdot z v - c * qdot z w := by
   unfold qdot
-  simp only []
   simp only [mul_sub]
   rw [Finset.sum_sub_distrib, Finset.mul_sum]
+  have hterm : ∀ x : γ, z x * (c * w x) = c * (z x * w x) := by intro x; ring
+  rw [Finset.sum_congr rfl (fun x _ => hterm x)]
 
 /-- The dot product is positive on a nonzero vector (take the vector itself). -/
 theorem qdot_self_pos (b : γ → ℚ) (j : γ) (hj : b j ≠ 0) : 0 < qdot b b := by
@@ -158,9 +160,8 @@ theorem qcomb_cons {γ : Type} [Fintype γ] (r : ((γ → ℚ) × List Lit) × �
     qcomb (r :: L) j = r.2 * r.1.1 j + qcomb L j := by
   unfold qcomb
   rw [List.foldl_cons]
-  have h := fk_start (fun r => r.2 * r.1.1 j) L (0 + r.2 * r.1.1 j)
-  rw [zero_add] at h
-  exact h
+  simp only [zero_add]
+  exact fk_start (fun r => r.2 * r.1.1 j) L (r.2 * r.1.1 j)
 
 /-- The combination passes through mapping the members (the pivot's shape). -/
 theorem qcomb_map_pair {γ : Type} [Fintype γ]
@@ -202,7 +203,7 @@ theorem qdot_qcomb (y : γ → ℚ) (L : List (((γ → ℚ) × List Lit) × ℚ
     simp only [qcomb_cons, mul_add]
     rw [Finset.sum_add_distrib, ih, List.foldl_cons]
     have h1 : (∑ j : γ, y j * (r.2 * r.1.1 j)) = r.2 * (∑ j : γ, y j * r.1.1 j) := by
-      rw [Finset.sum_congr rfl (fun j _ => mul_comm (y j) (r.2 * r.1.1 j)), Finset.mul_sum]
+      rw [Finset.sum_congr rfl (fun j _ => mul_left_comm (y j) r.2 (r.1.1 j)), Finset.mul_sum]
     rw [h1]
     simp only [zero_add]
     exact (fk_start (fun r => r.2 * (∑ x : γ, y x * r.1.1 x)) L
@@ -365,7 +366,7 @@ theorem farkasQ {γ : Type} [Fintype γ] :
                   rw [qdot_sub_smul']
                 rw [h1]
                 have h2 : (qdot y' q.1 / qdot y q.1) * qdot y q.1 = qdot y' q.1 := by
-                  ring
+                  field_simp
                 rw [h2]
                 linarith
               · -- r ∈ tl

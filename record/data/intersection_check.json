@@ -6,7 +6,7 @@
   "variants": "FULL = heads over the whole <=s class; SINGLE = heads over single gates only (Lean's MidRich head quantifier); FULL's pair set contains SINGLE's, so FULL-nonempty implies SINGLE-nonempty and SINGLE-empty implies FULL-empty",
   "cover_forms": "RUNG-UNION = the OR over ALL recorded cover_events' gates (the loop's running predictor at the rung's end); FINAL-STEP = the last cover_event's own cover (cert-correct on the entering certificate; its firstErr = the last appended point - the freshness-faithful form)",
   "honesty": "FILTER instrument at the census scope; the pairs are a SAMPLE of the (F)-pairs; hcomplete (B5L.misclassP_of_allErr_member's completeness hypothesis) is NOT satisfied by a sample - every verdict is PER-SAMPLE, stated as such: NONEMPTY = the constructive route's datum AT THE SAMPLE (the S2 Route B viable at the sample, never a proof); EMPTY = the banked negative naming the dodgers. The sample's rest-defeats-cert condition and Lean's pair-defeats-cert (defPairF3) are incomparable - the verdict is about THIS sample. The size-s syntactic rest quantifier is exact over the deduped <=s class via the absorbed-gate padding closure. NO P vs NP claim anywhere.",
-  "runtime_total_s": 13.3
+  "runtime_total_s": 10.3
  },
  "runs": [
   {
@@ -32,6 +32,7 @@
    "implied_pair_sample_SINGLE": 26896,
    "cover_events": 3,
    "cover_gates_total": 3,
+   "structural_note": "the every-pair set is empty over the ENTIRE input space at this rung's sample, and the shape is the census class's own: at every point the class contains a member SILENT there (any silent rest x any silent head dodges an OFF-labeled errs point) and a member FIRING there (any gate firing dodges an ON-labeled errs point). The dodge also goes through Lean's own defPairF3 quantifier at the window's class: the constant-FALSE pair (a richSize=s rest via absorbed-gate padding) defeats cert at the ON cert points and is silent at every OFF errs point; the constant-TRUE rest's pair defeats cert at the OFF cert points and fires at every ON errs point. Banked as the window-exact shape of B5L's rest-value condition (RestTrueAt / PairFalseAt) failing - a FILTER datum, never a proof about SAT. NO P vs NP claim.",
    "RUNG-UNION": {
     "cover_form": "RUNG-UNION",
     "errs_count": 16,
@@ -249,7 +250,39 @@
         }
        ]
       }
-     }
+     },
+     "rep_dodging_rest_nonconstant": {
+      "mask_hex": "aaaaaaaa",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          5
+         ],
+         "tt": "0100"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_nonconstant": {
+      "mask_hex": "aaaaaaaa",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          5
+         ],
+         "tt": "0100"
+        }
+       ]
+      }
+     },
+     "class_members_silent_at_fe": 82,
+     "class_members_firing_at_fe": 82
     }
    },
    "FINAL-STEP": {
@@ -396,7 +429,39 @@
         }
        ]
       }
-     }
+     },
+     "rep_dodging_rest_nonconstant": {
+      "mask_hex": "ffff",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          1
+         ],
+         "tt": "1000"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_nonconstant": {
+      "mask_hex": "ffff",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          1
+         ],
+         "tt": "1000"
+        }
+       ]
+      }
+     },
+     "class_members_silent_at_fe": 82,
+     "class_members_firing_at_fe": 82
     }
    }
   },
@@ -425,6 +490,7 @@
    "implied_pair_sample_SINGLE": 1106508,
    "cover_events": 5,
    "cover_gates_total": 7,
+   "structural_note": "the every-pair set is empty over the ENTIRE input space at this rung's sample, and the shape is the census class's own: at every point the class contains a member SILENT there (any silent rest x any silent head dodges an OFF-labeled errs point) and a member FIRING there (any gate firing dodges an ON-labeled errs point). The dodge also goes through Lean's own defPairF3 quantifier at the window's class: the constant-FALSE pair (a richSize=s rest via absorbed-gate padding) defeats cert at the ON cert points and is silent at every OFF errs point; the constant-TRUE rest's pair defeats cert at the OFF cert points and fires at every ON errs point. Banked as the window-exact shape of B5L's rest-value condition (RestTrueAt / PairFalseAt) failing - a FILTER datum, never a proof about SAT. NO P vs NP claim.",
    "RUNG-UNION": {
     "cover_form": "RUNG-UNION",
     "errs_count": 24,
@@ -715,7 +781,39 @@
         }
        ]
       }
-     }
+     },
+     "rep_dodging_rest_nonconstant": {
+      "mask_hex": "aaaaaaaa",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          5
+         ],
+         "tt": "0100"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_nonconstant": {
+      "mask_hex": "aaaaaaaa",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          5
+         ],
+         "tt": "0100"
+        }
+       ]
+      }
+     },
+     "class_members_silent_at_fe": 2258,
+     "class_members_firing_at_fe": 4489
     }
    },
    "FINAL-STEP": {
@@ -862,7 +960,39 @@
         }
        ]
       }
-     }
+     },
+     "rep_dodging_rest_nonconstant": {
+      "mask_hex": "ffff",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          1
+         ],
+         "tt": "1000"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_nonconstant": {
+      "mask_hex": "ffff",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          1
+         ],
+         "tt": "1000"
+        }
+       ]
+      }
+     },
+     "class_members_silent_at_fe": 2258,
+     "class_members_firing_at_fe": 4489
     }
    }
   },
@@ -891,6 +1021,7 @@
    "implied_pair_sample_SINGLE": 17745292,
    "cover_events": 5,
    "cover_gates_total": 7,
+   "structural_note": "the every-pair set is empty over the ENTIRE input space at this rung's sample, and the shape is the census class's own: at every point the class contains a member SILENT there (any silent rest x any silent head dodges an OFF-labeled errs point) and a member FIRING there (any gate firing dodges an ON-labeled errs point). The dodge also goes through Lean's own defPairF3 quantifier at the window's class: the constant-FALSE pair (a richSize=s rest via absorbed-gate padding) defeats cert at the ON cert points and is silent at every OFF errs point; the constant-TRUE rest's pair defeats cert at the OFF cert points and fires at every ON errs point. Banked as the window-exact shape of B5L's rest-value condition (RestTrueAt / PairFalseAt) failing - a FILTER datum, never a proof about SAT. NO P vs NP claim.",
    "RUNG-UNION": {
     "cover_form": "RUNG-UNION",
     "errs_count": 24,
@@ -1181,7 +1312,39 @@
         }
        ]
       }
-     }
+     },
+     "rep_dodging_rest_nonconstant": {
+      "mask_hex": "aaaaaaaa",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          5
+         ],
+         "tt": "0100"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_nonconstant": {
+      "mask_hex": "aaaaaaaa",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          5
+         ],
+         "tt": "0100"
+        }
+       ]
+      }
+     },
+     "class_members_silent_at_fe": 28325,
+     "class_members_firing_at_fe": 79878
     }
    },
    "FINAL-STEP": {
@@ -1328,7 +1491,39 @@
         }
        ]
       }
-     }
+     },
+     "rep_dodging_rest_nonconstant": {
+      "mask_hex": "ffff",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          1
+         ],
+         "tt": "1000"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_nonconstant": {
+      "mask_hex": "ffff",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          1
+         ],
+         "tt": "1000"
+        }
+       ]
+      }
+     },
+     "class_members_silent_at_fe": 28325,
+     "class_members_firing_at_fe": 79878
     }
    }
   },
@@ -1355,6 +1550,7 @@
    "implied_pair_sample_SINGLE": 88804,
    "cover_events": 3,
    "cover_gates_total": 3,
+   "structural_note": "the every-pair set is empty over the ENTIRE input space at this rung's sample, and the shape is the census class's own: at every point the class contains a member SILENT there (any silent rest x any silent head dodges an OFF-labeled errs point) and a member FIRING there (any gate firing dodges an ON-labeled errs point). The dodge also goes through Lean's own defPairF3 quantifier at the window's class: the constant-FALSE pair (a richSize=s rest via absorbed-gate padding) defeats cert at the ON cert points and is silent at every OFF errs point; the constant-TRUE rest's pair defeats cert at the OFF cert points and fires at every ON errs point. Banked as the window-exact shape of B5L's rest-value condition (RestTrueAt / PairFalseAt) failing - a FILTER datum, never a proof about SAT. NO P vs NP claim.",
    "RUNG-UNION": {
     "cover_form": "RUNG-UNION",
     "errs_count": 63,
@@ -1995,7 +2191,39 @@
         }
        ]
       }
-     }
+     },
+     "rep_dodging_rest_nonconstant": {
+      "mask_hex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          7
+         ],
+         "tt": "0100"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_nonconstant": {
+      "mask_hex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          7
+         ],
+         "tt": "0100"
+        }
+       ]
+      }
+     },
+     "class_members_silent_at_fe": 149,
+     "class_members_firing_at_fe": 149
     }
    },
    "FINAL-STEP": {
@@ -2349,7 +2577,39 @@
         }
        ]
       }
-     }
+     },
+     "rep_dodging_rest_nonconstant": {
+      "mask_hex": "ffffffffffffffff",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          1
+         ],
+         "tt": "1000"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_nonconstant": {
+      "mask_hex": "ffffffffffffffff",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          1
+         ],
+         "tt": "1000"
+        }
+       ]
+      }
+     },
+     "class_members_silent_at_fe": 149,
+     "class_members_firing_at_fe": 149
     }
    }
   },
@@ -2388,6 +2648,7 @@
    "implied_pair_sample_SINGLE": 7770350,
    "cover_events": 15,
    "cover_gates_total": 32,
+   "structural_note": "the every-pair set is empty over the ENTIRE input space at this rung's sample, and the shape is the census class's own: at every point the class contains a member SILENT there (any silent rest x any silent head dodges an OFF-labeled errs point) and a member FIRING there (any gate firing dodges an ON-labeled errs point). The dodge also goes through Lean's own defPairF3 quantifier at the window's class: the constant-FALSE pair (a richSize=s rest via absorbed-gate padding) defeats cert at the ON cert points and is silent at every OFF errs point; the constant-TRUE rest's pair defeats cert at the OFF cert points and fires at every ON errs point. Banked as the window-exact shape of B5L's rest-value condition (RestTrueAt / PairFalseAt) failing - a FILTER datum, never a proof about SAT. NO P vs NP claim.",
    "RUNG-UNION": {
     "cover_form": "RUNG-UNION",
     "errs_count": 143,
@@ -3752,7 +4013,39 @@
         }
        ]
       }
-     }
+     },
+     "rep_dodging_rest_nonconstant": {
+      "mask_hex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          7
+         ],
+         "tt": "0100"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_nonconstant": {
+      "mask_hex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          7
+         ],
+         "tt": "0100"
+        }
+       ]
+      }
+     },
+     "class_members_silent_at_fe": 8207,
+     "class_members_firing_at_fe": 17868
     }
    },
    "FINAL-STEP": {
@@ -4502,7 +4795,39 @@
         }
        ]
       }
-     }
+     },
+     "rep_dodging_rest_nonconstant": {
+      "mask_hex": "ffffffffffffffff",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          1
+         ],
+         "tt": "1000"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_nonconstant": {
+      "mask_hex": "ffffffffffffffff",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          1
+         ],
+         "tt": "1000"
+        }
+       ]
+      }
+     },
+     "class_members_silent_at_fe": 8207,
+     "class_members_firing_at_fe": 17868
     }
    }
   },
@@ -4541,6 +4866,7 @@
    "implied_pair_sample_SINGLE": 303515086,
    "cover_events": 15,
    "cover_gates_total": 33,
+   "structural_note": "the every-pair set is empty over the ENTIRE input space at this rung's sample, and the shape is the census class's own: at every point the class contains a member SILENT there (any silent rest x any silent head dodges an OFF-labeled errs point) and a member FIRING there (any gate firing dodges an ON-labeled errs point). The dodge also goes through Lean's own defPairF3 quantifier at the window's class: the constant-FALSE pair (a richSize=s rest via absorbed-gate padding) defeats cert at the ON cert points and is silent at every OFF errs point; the constant-TRUE rest's pair defeats cert at the OFF cert points and fires at every ON errs point. Banked as the window-exact shape of B5L's rest-value condition (RestTrueAt / PairFalseAt) failing - a FILTER datum, never a proof about SAT. NO P vs NP claim.",
    "RUNG-UNION": {
     "cover_form": "RUNG-UNION",
     "errs_count": 143,
@@ -5905,7 +6231,39 @@
         }
        ]
       }
-     }
+     },
+     "rep_dodging_rest_nonconstant": {
+      "mask_hex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          7
+         ],
+         "tt": "0100"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_nonconstant": {
+      "mask_hex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          7
+         ],
+         "tt": "0100"
+        }
+       ]
+      }
+     },
+     "class_members_silent_at_fe": 229995,
+     "class_members_firing_at_fe": 788512
     }
    },
    "FINAL-STEP": {
@@ -6655,7 +7013,39 @@
         }
        ]
       }
-     }
+     },
+     "rep_dodging_rest_nonconstant": {
+      "mask_hex": "ffffffffffffffff",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          1
+         ],
+         "tt": "1000"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_nonconstant": {
+      "mask_hex": "ffffffffffffffff",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [
+          0,
+          1
+         ],
+         "tt": "1000"
+        }
+       ]
+      }
+     },
+     "class_members_silent_at_fe": 229995,
+     "class_members_firing_at_fe": 788512
     }
    }
   }

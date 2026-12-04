@@ -332,6 +332,24 @@ def dodgers_at(fe, sat_fe, words, rests_idx, n_single, level_sub, combo_sub,
         return {'mask_hex': format(row_mask_int(words_sub, r, W), 'x'),
                 'member': member_struct(cbs[r], lev[r], base_items)}
 
+    all_ones = (1 << (1 << n)) - 1
+
+    def rep_nc(idx_local, words_sub, lev, cbs):
+        """the minimal NON-degenerate representative (skipping the constant
+        OR-functions: mask 0 and the all-ones mask) - the substantive dodger."""
+        best = None
+        for k in idx_local[:8192]:
+            m = row_mask_int(words_sub, int(k), W)
+            if m == 0 or m == all_ones:
+                continue
+            if best is None or m < best[0]:
+                best = (m, int(k))
+        if best is None:
+            return None
+        r = best[1]
+        return {'mask_hex': format(best[0], 'x'),
+                'member': member_struct(cbs[r], lev[r], base_items)}
+
     if sat_fe == 0:
         # the pair errs iff the OR fires; a pair dodges iff BOTH gates silent:
         # dodgers = {rest silent} x {head silent}
@@ -351,6 +369,10 @@ def dodgers_at(fe, sat_fe, words, rests_idx, n_single, level_sub, combo_sub,
         out['rep_dodging_head_SINGLE'] = rep(g_dodge_s, words[:n_single],
                                              level_sub[:n_single],
                                              combo_sub[:n_single])
+        out['rep_dodging_rest_nonconstant'] = rep_nc(r_dodge, words, level_sub,
+                                                     combo_sub)
+        out['rep_dodging_head_nonconstant'] = rep_nc(g_dodge_f, words, level_sub,
+                                                     combo_sub)
     else:
         # ON-labeled errs point: a pair errs iff both gates silent; a pair
         # dodges iff the rest fires OR the head fires there
@@ -378,12 +400,23 @@ def dodgers_at(fe, sat_fe, words, rests_idx, n_single, level_sub, combo_sub,
                                                  combo_sub[:n_single])
             out['rep_note'] = ("a firing rest dodges with EVERY head - any head "
                                "pairs with it (head rep = the class's first member)")
+            out['rep_dodging_rest_nonconstant'] = rep_nc(r_fire_rows, words,
+                                                         level_sub, combo_sub)
         else:
             out['rep_dodging_rest'] = None
             out['rep_dodging_head_FULL'] = rep(g_fire_f, words, level_sub, combo_sub)
             out['rep_dodging_head_SINGLE'] = rep(g_fire_s, words[:n_single],
                                                  level_sub[:n_single],
                                                  combo_sub[:n_single])
+            out['rep_dodging_rest_nonconstant'] = None
+            out['rep_dodging_head_nonconstant'] = rep_nc(g_fire_f, words,
+                                                         level_sub, combo_sub)
+    # the class's silent/firing membership at the point (the dodge's structural
+    # shape: a silent member dodges OFF errs points, a firing member dodges ON
+    # errs points - the census class contains both at every point, so the
+    # every-pair set is empty over the WHOLE input space at this class)
+    out['class_members_silent_at_fe'] = int((~col).sum())
+    out['class_members_firing_at_fe'] = int(col.sum())
     return out
 
 
@@ -508,7 +541,23 @@ def main():
                    'implied_pair_sample_SINGLE': int(rests_idx.size) * int(n_single),
                    'cover_events': len(events),
                    'cover_gates_total': sum(len(c['gates'])
-                                            for ev in events for c in ev['circuits'])}
+                                            for ev in events for c in ev['circuits']),
+                   'structural_note': (
+                       'the every-pair set is empty over the ENTIRE input space at '
+                       'this rung\'s sample, and the shape is the census class\'s '
+                       'own: at every point the class contains a member SILENT '
+                       'there (any silent rest x any silent head dodges an '
+                       'OFF-labeled errs point) and a member FIRING there (any '
+                       'gate firing dodges an ON-labeled errs point). The dodge '
+                       'also goes through Lean\'s own defPairF3 quantifier at the '
+                       'window\'s class: the constant-FALSE pair (a richSize=s '
+                       'rest via absorbed-gate padding) defeats cert at the ON '
+                       'cert points and is silent at every OFF errs point; the '
+                       'constant-TRUE rest\'s pair defeats cert at the OFF cert '
+                       'points and fires at every ON errs point. Banked as the '
+                       'window-exact shape of B5L\'s rest-value condition '
+                       '(RestTrueAt / PairFalseAt) failing - a FILTER datum, '
+                       'never a proof about SAT. NO P vs NP claim.')}
 
         for name, mask in (('RUNG-UNION', union_mask), ('FINAL-STEP', final_mask)):
             v, errs_idx, fe = cover_form_verdict(name, mask, sat, n_in, agg)
@@ -549,17 +598,22 @@ def main():
     # the printed per-rung table + the Route B reading (honest, per-sample)
     print('')
     print('=== THE PER-RUNG INTERSECTION TABLE (the census scope, PER-SAMPLE) ===')
-    print('%-10s %-11s %-9s %-12s %-12s %-9s %-9s' %
-          ('rung', 'cover', 'errs', 'firstErr', 'intersect?', 'Misclass@fe', 'SINGLE?'))
+    print('%-10s %-11s %-6s %-11s %-9s %-9s %-11s %-11s' %
+          ('rung', 'cover', 'errs', 'firstErr', 'intersect', 'Miscl@fe', 'dodgers@fe',
+           'silent@fe'))
     for r in out['runs']:
         for name in ('RUNG-UNION', 'FINAL-STEP'):
             v = r[name]
-            print('%-10s %-11s %-9d %-12s %-12s %-9s %-9s' %
+            dg = v.get('dodgers_at_firstErr', {})
+            print('%-10s %-11s %-6d %-11s %-9s %-9s %-11s %-11s' %
                   ('n=%d,s=%d' % (r['n'], r['s']), name, v['errs_count'],
                    str(v['firstErr']),
                    'NONEMPTY' if v['intersection_FULL']['nonempty'] else 'EMPTY',
                    str(v.get('misclassAt_firstErr_FULL')),
-                   str(v.get('misclassAt_firstErr_SINGLE'))))
+                   ('%d/%d' % (dg.get('dodging_rests_FULL', 0),
+                               dg.get('dodging_heads_FULL', 0))
+                    if 'dodging_rests_FULL' in dg else '-'),
+                   str(dg.get('class_members_silent_at_fe', '-'))))
     ne = [r for r in out['runs'] if r['RUNG-UNION']['intersection_FULL']['nonempty']]
     print('')
     if len(ne) == len(out['runs']):
@@ -573,8 +627,18 @@ def main():
               'rungs are the banked negatives with their dodgers named.'
               % (len(ne), len(out['runs'])))
     else:
-        print('Route B reading: EMPTY at every rung\'s sample - the banked '
-              'negative; the dodgers are named per rung.')
+        print('Route B reading: EMPTY at every rung\'s sample (both cover forms, '
+              'both head-pool variants) - the banked negative. The dodgers are '
+              'named per rung: at OFF-labeled errs points any silent rest x any '
+              'silent head dodges; at ON-labeled errs points any firing gate '
+              'dodges - the census class contains both shapes at every point, so '
+              'the every-pair set is empty over the WHOLE input space and the '
+              'dodge goes through Lean\'s own defPairF3 quantifier at the '
+              'window\'s class. The S2 Route B\'s misclassification half is NOT '
+              'supplied at the census samples: B5L\'s rest-value condition '
+              '(RestTrueAt / PairFalseAt) is REAL at the windows, exactly as '
+              'Block5l banked. Per-sample FILTER datum; hcomplete is NOT '
+              'satisfied by a sample; never a proof about SAT.')
     print('NO P vs NP claim anywhere.', flush=True)
     return 0
 

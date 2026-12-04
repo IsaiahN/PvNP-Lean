@@ -17692,3 +17692,23 @@ pieces (K7 in flight; the sweep grinding; the checks' instruments
 armed) + the bridge's pieces (Block5k/m/n/o in flight; the
 gated chain correct) - the board at capacity, the preps armed.
 - No P vs NP claim. Circle unchanged.
+
+RUN 493 - THE HEARTBEAT REFRESHED (the user's audit request): the audit
+found FIVE stale counts since the last refresh (Q1B landed + the
+intersection instrument spawned; LPQ-NV landed - the verdicts
+banked; the exists-vs-forall RESOLVED by reading; Q2's extension
+live; the cover-terms recording patch found + n16-pairwise/DOCS4
+in flight). THE NEW HEARTBEAT:
+aut_23ee641a6001JT1Ze9khUrqp5V (20-min, next fire 20:53) carries
+the CURRENT state: the unbundle RESOLVED (the theorem consumes
+per-instance at the witness's own p; the completion REAL for the
+instances whose p admits a certificate - 37/38 + (10,12) fully;
+the ONE failing p the named coupling wall); the falsifier watch
+NOW WITH THE Q2 REVERSAL CHECKS; the cover-terms recording patch
+found (the next relaunch carries it - the per-term checks gate on
+it); the lanes (K7 narrowed; Block5k/m/n/o; the intersection
+instrument; n16-pairwise; DOCS4 with the sync-hazard
+verification); the spawn rules; the direction protocol; the
+disciplines. ALL FIVE predecessors deleted - ONE live heartbeat,
+fully current.
+- No P vs NP claim. Circle unchanged.
