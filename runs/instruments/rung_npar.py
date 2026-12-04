@@ -326,7 +326,7 @@ def run_s(s):
     r = {'s': s, 'verdict': verdict, 'A': A, 'nu': nu_out, 'w': w_out,
          'on': len(on_pts), 'off': len(off_pts), 'sep': sep,
          'cover_causes': causes, 'step_times_s': [round(t, 2) for t in step_times]}
-    with open('OUTPATH', 'a', encoding='utf-8') as f:
+    with open(OUTPATH, 'a', encoding='utf-8') as f:
         f.write(_json.dumps(r) + '\n')
     print(f"s={s}: {verdict} | A size {len(A)} (ON {len(on_pts)}, OFF {len(off_pts)})", flush=True)
     if sep:

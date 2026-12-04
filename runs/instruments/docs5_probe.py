@@ -1,18 +1,15 @@
-import re, sys
+import sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 from pathlib import Path
-s = Path('TETHER_VPVNP_TRANSFER_RECORD.md').read_text(encoding='utf-8', errors='replace')
-# find each RUN n heading position
-runs = [(m.group(1), m.start()) for m in re.finditer(r'RUN (\d+) - ', s)]
-nums = [int(n) for n,_ in runs]
-print('runs found:', len(nums), 'first', nums[0], 'last', nums[-1])
-want = set(range(498, 523))
-starts = {int(n): st for n, st in runs if int(n) in want}
-for n in sorted(starts):
-    st = starts[n]
-    # end = next RUN heading after st
-    nxt = [st2 for n2, st2 in runs if st2 > st]
-    end = min(nxt) if nxt else len(s)
-    body = s[st:end]
-    print('='*20, 'RUN', n, '='*20)
-    print(body[:2600])
+s = Path('index.html').read_text(encoding='utf-8')
+print('len', len(s))
+print('523 stamped:', '523 stamped runs' in s, '| Runs 106-523:', 'Runs 106-523' in s)
+for t in ['Block5k', 'Block5m', 'Block5n', 'Block5o', 'Block5r', 'Block5p', 'Block5q2', 'Block5s',
+          'Block5t', 'Block5u', 'Corrected Intersection', 'Batch-Split', 'Growth-Law',
+          'SelDag Breakdown', 'intersection_correct.json', 'rung_n16_results.jsonl.batched.jsonl',
+          'growth_law_reformulation.json', 'seldag_breakdown.json', 'dag_supply',
+          'dnf_intersection', 'batch_split']:
+    print(t, ':', t in s)
+print('braces:', '{s+0.5, s+1}' in s)
+print('em/en dash:', ('\u2014' in s) or ('\u2013' in s))
+print('card count:', s.count('class="card"'))
