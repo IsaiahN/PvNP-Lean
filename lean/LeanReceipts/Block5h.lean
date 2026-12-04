@@ -229,7 +229,7 @@ theorem dagLookup_congr (a p : List Bool) : ∀ (gs : List DagGate) (off : Nat)
     dagLookup a gs off f = dagLookup p gs off f' := by
   intro gs
   induction gs with
-  | nil => intro _ _ _ _ _; rfl
+  | nil => intro _ _ _ hfeq _; exact hfeq
   | cons G gs' ih =>
     intro off f f' hfeq hlock
     have hG : ∀ i ∈ gateWires G, a.getD i false = p.getD i false :=
@@ -267,7 +267,8 @@ theorem evalDag_congr_leaf (h : Nat) (a p : List Bool) (c : Ac0Dag)
     have hlook : dagLookup p gs 0 (fun _ => false) = dagLookup a gs 0 (fun _ => false) :=
       (dagLookup_congr a p gs 0 _ _ rfl
         (fun G hG i hi => hagree _ (hlock G hG i hi))).symm
-    show outs.any (fun j => dagValOf a gs j) = outs.any (fun j => dagValOf p gs j)
+    show outs.any (fun j => dagGateVal (atIdx gs j) a (dagLookup a gs 0 (fun _ => false)))
+        = outs.any (fun j => dagGateVal (atIdx gs j) p (dagLookup p gs 0 (fun _ => false)))
     rw [hlook]
     refine B5G.any_congr (fun j => dagGateVal (atIdx gs j) a (dagLookup a gs 0 (fun _ => false)))
       (fun j => dagGateVal (atIdx gs j) p (dagLookup a gs 0 (fun _ => false))) outs ?_
@@ -278,7 +279,6 @@ theorem evalDag_congr_leaf (h : Nat) (a p : List Bool) (c : Ac0Dag)
     | leaf g =>
       have hgm : DagGate.leaf g ∈ gs := by rw [← hG]; exact hmem
       have hlk : ∀ i ∈ g.wires, i < h := hlock (DagGate.leaf g) hgm
-      rw [hG]
       show midEvalR g a = midEvalR g p
       exact B5F.midEvalR_congr g a p (fun i hi => hagree _ (hlk i hi))
     | ref k => rfl
@@ -338,10 +338,18 @@ consumers). ONE gate's output feeds TWO consumers through the gate-wires;
 the shared gate is counted ONCE in the measure (`dagSize sharedEx = 3`). -/
 def sharedEx : Ac0Dag :=
   Ac0Dag.mk [DagGate.leaf sharedEx_g0, DagGate.ref 0, DagGate.ref 0] [1, 2]
-    (by intro j hj; simp at hj; rcases hj with rfl | rfl <;> omega)
+    (by
+      intro j hj
+      have hlen : ([DagGate.leaf sharedEx_g0, DagGate.ref 0, DagGate.ref 0] : List DagGate).length
+          = 3 := rfl
+      rw [hlen]
+      simp at hj
+      rcases hj with rfl | rfl <;> omega)
     (by
       intro i hi j hj
-      simp only [List.length_cons] at hi
+      have hlen : ([DagGate.leaf sharedEx_g0, DagGate.ref 0, DagGate.ref 0] : List DagGate).length
+          = 3 := rfl
+      rw [hlen] at hi
       cases i with
       | zero =>
         rw [show atIdx [DagGate.leaf sharedEx_g0, DagGate.ref 0, DagGate.ref 0] 0
@@ -350,13 +358,15 @@ def sharedEx : Ac0Dag :=
       | succ i' =>
         cases i' with
         | zero =>
-          rw [show atIdx [DagGate.leaf sharedEx_g0, DagGate.ref 0, DagGate.ref 0] 1
+          rw [show atIdx [DagGate.leaf sharedEx_g0, DagGate.ref 0, DagGate.ref 0] ((0 : Nat) + 1)
               = DagGate.ref 0 from rfl] at hj
           injection hj with hj'
           omega
         | succ i'' =>
-          rw [show atIdx [DagGate.leaf sharedEx_g0, DagGate.ref 0, DagGate.ref 0] 2
-              = DagGate.ref 0 from rfl] at hj
+          have hi0 : i'' = 0 := by omega
+          subst hi0
+          rw [show atIdx [DagGate.leaf sharedEx_g0, DagGate.ref 0, DagGate.ref 0]
+                ((0 : Nat) + 1 + 1) = DagGate.ref 0 from rfl] at hj
           injection hj with hj'
           omega)
 
@@ -386,7 +396,7 @@ theorem no_cons_decomp : ∃ (c : Ac0Dag), dagSharedWires c.gates ∧
   -- so the tail [ref 0, ref 0] would have to be the shifted image
   injection hgate with _ htail
   have hmem : DagGate.ref 0 ∈ rest.gates.map shiftDag := by
-    rw [htail]
+    rw [← htail]
     simp
   exact shiftImage_no_ref0 rest.gates (DagGate.ref 0) hmem rfl
 
@@ -525,9 +535,19 @@ outs `[2]` — the cut's gate (index 0) feeds the INTERNAL consumer
 value is unwired to the top. The cut `S = [0]`. -/
 def cutEx : Ac0Dag :=
   Ac0Dag.mk [DagGate.leaf cutEx_true, DagGate.ref 0, DagGate.leaf cutEx_false] [2]
-    (by intro j hj; simp at hj; rcases hj with rfl; omega)
+    (by
+      intro j hj
+      have hlen : ([DagGate.leaf cutEx_true, DagGate.ref 0, DagGate.leaf cutEx_false] :
+          List DagGate).length = 3 := rfl
+      rw [hlen]
+      simp at hj
+      rcases hj with rfl
+      omega)
     (by
       intro i hi j hj
+      have hlen : ([DagGate.leaf cutEx_true, DagGate.ref 0, DagGate.leaf cutEx_false] :
+          List DagGate).length = 3 := rfl
+      rw [hlen] at hi
       cases i with
       | zero =>
         rw [show atIdx [DagGate.leaf cutEx_true, DagGate.ref 0, DagGate.leaf cutEx_false] 0
@@ -536,13 +556,15 @@ def cutEx : Ac0Dag :=
       | succ i' =>
         cases i' with
         | zero =>
-          rw [show atIdx [DagGate.leaf cutEx_true, DagGate.ref 0, DagGate.leaf cutEx_false] 1
-              = DagGate.ref 0 from rfl] at hj
+          rw [show atIdx [DagGate.leaf cutEx_true, DagGate.ref 0, DagGate.leaf cutEx_false]
+                ((0 : Nat) + 1) = DagGate.ref 0 from rfl] at hj
           injection hj with hj'
           omega
         | succ i'' =>
-          rw [show atIdx [DagGate.leaf cutEx_true, DagGate.ref 0, DagGate.leaf cutEx_false] 2
-              = DagGate.leaf cutEx_false from rfl] at hj
+          have hi0 : i'' = 0 := by omega
+          subst hi0
+          rw [show atIdx [DagGate.leaf cutEx_true, DagGate.ref 0, DagGate.leaf cutEx_false]
+                ((0 : Nat) + 1 + 1) = DagGate.leaf cutEx_false from rfl] at hj
           exact DagGate.noConfusion hj)
 
 /-- The exhibit's cut: gate index 0 (the constant-TRUE leaf). -/

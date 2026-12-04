@@ -17048,3 +17048,37 @@ avg 148s/step - if anything the projection is optimistic). THE
 LEAN LANES: Block5h.lean (S3-D2, 34 KB) and Block5i.lean (S2REFORM,
 43 KB) both CREATED and authoring. No JSONL rows yet.
 - No P vs NP claim. Circle unchanged.
+
+RUN 476 - SUBAGENT S2REFORM LANDED (verified by the MAIN: Block5i.lean
+exit 0, zero sorries/warnings, 42 declarations - 16 defs + 26
+theorems, nothing existing touched): THE S2-SIDE'S DISCHARGE
+TRAJECTORY COMPLETE IN ITS CONDITIONAL FORM (the S0 trajectory
+mirrored exactly): (1) the S2 batch machinery (BatchNewS2 verbatim
+at S2 + defPairF3Batch - the point-existential INSIDE the per-pair
+quantifier); (2) the pairwise-to-batch bridge (SelAC0Batch +
+selAC0Batch_of_selAC0 via the singleton batch; the converse carried
+as failing - the B5D wrinkle); (3) the depth-conditional
+reformulated helpers (TailHeadLockedS2H/RestHeadLockedS2H/
+PairHeadLockedS2H at the ARBITRARY certified head h, each pinned
+DEFINITIONALLY to its Block5f 2k-form via Iff.rfl pins -
+generalization no weakening); (4) THE S2 PINFRONTIER ANALOGUE
+(pinned to gateMaxWire; the proven one-number bridge
+headLockedS2_iff_maxWire; BOTH candidate laws banked, no clean law:
+law A the full reading, law B the escape reading with the
+beyond-tip regime left to the PROVEN exclusion
+pairHeadLockedS2H_killed_by_escape); (5) the batch-conditional
+closures (certInvAC0_extend_batch + trackInvAC0Batch_conditional +
+from-one); (6) THE BATCH-ESCAPE'S S2 STATUS BANKED PRECISELY:
+batchF3_of_pairwiseData PROVEN - the batch form structurally
+EVADES the single-head lock; NOT discharged, named: (a) whether
+per-pair (point, head) witnesses exist at the falsified rungs, (b)
+the BatchNewS2 construction obligation. SUBAGENT NV-S2 SPAWNED
+(ses_dc16a3482ffeDRcUqnEJuuTubP): s2_pairwise.py - the per-pair
+witness existence check (per gate: its head requirement h_g =
+max-wire + 1; does any (OFF, ON) pair agree on the first h_g bits?
+- the batch escape's premise check at the falsified rungs;
+SATISFIABLE = the S2 Route B viable; FAILS = the per-pair form
+also fails - the S2 rung-limit deepens). THE PARALLEL LEDGER: K6 +
+S3-D2 + DAGSWEEP + NV-S2 + PROBE + the sweep (2 workers) - SIX
+tracks.
+- No P vs NP claim. Circle unchanged.

@@ -478,12 +478,11 @@ def genb_census(n, leaves, wire_word, N_IN, do_level3):
     minimal representative + whether ANY minimal-size representative is shared.
     Levels 1-2 exact at both windows; level 3 exact at n=4 only (stated scope)."""
     leaf_words = [m for _, _, m in leaves]
-    FULL = (1 << N_IN) - 1
     des, allr = {}, {}
     n_s1 = n_s2 = n_s3 = 0
     # ---- level 1: [leaf], outs {0} (both readings coincide at one gate) ----
     for gi in range(len(leaves)):
-        g = [{'kind': 'leaf', 'wires': list(leaves[gi][0]),
+        g = [{'kind': 'leaf', 'li': gi, 'wires': list(leaves[gi][0]),
               'tt': list(leaves[gi][1]), 'refs': []}]
         _upd(des, leaf_words[gi], 1, (g, [0]), False, False)
         _upd(allr, leaf_words[gi], 1, (g, [0]), False, False)
@@ -492,120 +491,114 @@ def genb_census(n, leaves, wire_word, N_IN, do_level3):
     opts1 = genb_options(n, leaves, 1)
     for gi in range(len(leaves)):
         g0w = leaf_words[gi]
-        g0 = {'kind': 'leaf', 'wires': list(leaves[gi][0]),
+        g0 = {'kind': 'leaf', 'li': gi, 'wires': list(leaves[gi][0]),
               'tt': list(leaves[gi][1]), 'refs': []}
-        for oi, opt in enumerate(opts1):
-            r1 = genb_opt_refs(opt)
+        for opt in opts1:
+            refs0 = 1 if 0 in genb_opt_refs(opt) else 0   # gate1 -> gate0
             g1w = genb_opt_word(opt, {0: g0w}, wire_word, N_IN, leaf_words)
             g1 = opt_struct(opt)
             n_s2 += 1
-            refs0 = 1 if 0 in r1 else 0
-            # (des) readings
-            for outs, mask, f0, f1 in (([0], g0w, refs0 + 1, 0),
-                                       ([1], g1w, refs0, 1),
-                                       ([0, 1], g0w | g1w, refs0 + 1, 1)):
-                ss = any(c >= 2 for c in (f0, f1))
-                sg = ss
+            # strict = refs >= 2 (impossible at 2 gates: one later gate, one ref);
+            # graph = refs + outs membership >= 2
+            ss = False
+            for outs, mask, out0, out1 in (([0], g0w, 1, 0),
+                                           ([1], g1w, 0, 1),
+                                           ([0, 1], g0w | g1w, 1, 1)):
+                sg = (refs0 + out0) >= 2 or out1 >= 2
                 _upd(des, mask, 2, ([dict(g0), dict(g1)], outs), ss, sg)
-            # (all) reading: outs [0,1]
-            f0a, f1a = refs0 + 1, 1
-            ss = any(c >= 2 for c in (f0a, f1a))
-            _upd(allr, g0w | g1w, 2, ([dict(g0), dict(g1)], [0, 1]), ss, ss)
+            _upd(allr, g0w | g1w, 2, ([dict(g0), dict(g1)], [0, 1]), ss,
+                 (refs0 + 1) >= 2)
     # ---- level 3: exact at n=4 (the stated scope) ----
     if do_level3:
         opts2 = genb_options(n, leaves, 2)
         O1, O2 = len(opts1), len(opts2)
         total3 = len(leaves) * O1 * O2
-        masks3 = np.empty(total3 * 4, dtype=np.uint32)
-        sids = np.empty(total3 * 4, dtype=np.int64)
-        shs = np.zeros(total3 * 4, dtype=bool)
-        shg = np.zeros(total3 * 4, dtype=bool)
+        NC = 4                      # candidates per structure: des{2},des{0,2},des{1,2},all
+        masks3 = np.empty(total3 * NC, dtype=np.uint32)
+        origs = np.arange(total3 * NC, dtype=np.int64)
         pos = 0
+        # the candidate outs forms: (out0, out1) membership flags per candidate kind
+        OUTS_FORMS = ((2, 0, 0), (0, 2, 1), (1, 2, 2), (0, 1, 3))
         for gi in range(len(leaves)):
             g0w = leaf_words[gi]
-            g0 = {'kind': 'leaf', 'wires': list(leaves[gi][0]),
-                  'tt': list(leaves[gi][1]), 'refs': []}
             for oi, opt1 in enumerate(opts1):
                 r1 = genb_opt_refs(opt1)
                 g1w = genb_opt_word(opt1, {0: g0w}, wire_word, N_IN, leaf_words)
-                g1 = opt_struct(opt1)
                 sid_base = (gi * O1 + oi) * O2
                 wv = np.empty(O2, dtype=np.uint32)
+                ref0_c = np.zeros(O2, dtype=np.int64)
+                ref1_c = np.zeros(O2, dtype=np.int64)
                 for oi2, opt2 in enumerate(opts2):
                     wv[oi2] = genb_opt_word(opt2, {0: g0w, 1: g1w}, wire_word, N_IN,
                                             leaf_words)
-                r2a = [genb_opt_refs(opt2) for opt2 in opts2]
-                # the des candidates: outs {2}, {0,2}, {1,2}; the all candidate
-                wv32 = wv
+                    rr = genb_opt_refs(opt2)
+                    ref0_c[oi2] = 1 if 0 in rr else 0
+                    ref1_c[oi2] = 1 if 1 in rr else 0
+                refs0_arr = (1 if 0 in r1 else 0) + ref0_c   # gate0's later-gate refs
+                refs1_arr = ref1_c                            # gate1's later-gate refs
                 g0w32, g1w32 = np.uint32(g0w), np.uint32(g1w)
-                m_des2 = wv32
-                m_des02 = (wv32 | g0w32)
-                m_des12 = (wv32 | g1w32)
-                m_all = (wv32 | g0w32 | g1w32)
-                ref0_c = np.array([1 if 0 in r2 else 0 for r2 in r2a], dtype=np.int64)
-                ref1_c = np.array([1 if 1 in r2 else 0 for r2 in r2a], dtype=np.int64)
-                refs0_g = refs0 + ref0_c
-                refs1_g = ref1_c
-                blk = O2
-                # outs {2}: fan0 = refs0+0 (gate0 not an output), fan1 = ref1+0,
-                # fan2 = 1
-                for arr, outs, f0, f1, f2 in (
-                        (m_des2, [2], refs0_g, refs1_g, np.ones(blk, np.int64)),
-                        (m_des02, [0, 2], refs0_g + 1, refs1_g, np.ones(blk, np.int64)),
-                        (m_des12, [1, 2], refs0_g, refs1_g + 1, np.ones(blk, np.int64))):
-                    ss = (f0 >= 2) | (f1 >= 2) | (f2 >= 2)
-                    sg = ((f0 + (0 if outs != [2] else 0)) >= 2) | (f1 >= 2) | (f2 >= 2)
-                    # gate0 is an output iff 0 in outs; handled: for [2] gate0
-                    # has no outs membership
-                    s0 = sid_base + 0
-                    masks3[pos:pos + blk] = arr
-                    sids[pos:pos + blk] = np.arange(s0, s0 + blk)
-                    shs[pos:pos + blk] = ss
-                    shg[pos:pos + blk] = sg
-                    pos += blk
-                ss = (refs0_g + 1 >= 2) | (refs1_g + 1 >= 2) | np.zeros(blk, bool)
-                masks3[pos:pos + blk] = m_all
-                sids[pos:pos + blk] = np.arange(sid_base, sid_base + blk)
-                shs[pos:pos + blk] = ss
-                shg[pos:pos + blk] = ss
-                pos += blk
-        assert pos == total3 * 4
+                cands = (wv, wv | g0w32, wv | g1w32, wv | g0w32 | g1w32)
+                ss_all = (refs0_arr >= 2) | (refs1_arr >= 2)
+                for kind, (arr, _, o0, o1) in enumerate(
+                        (cands[0], OUTS_FORMS[0], 0, 0)):
+                    pass
+                for kind, arr in enumerate(cands):
+                    fan0 = refs0_arr + OUTS_FORMS[kind][1]
+                    fan1 = refs1_arr + OUTS_FORMS[kind][2]
+                    sg = (fan0 >= 2) | (fan1 >= 2)
+                    masks3[pos:pos + O2] = arr
+                    shs = ss_all
+                    _shg[pos:pos + O2] = sg
+                    _shs[pos:pos + O2] = shs
+                    pos += O2
+        assert pos == total3 * NC
         n_s3 = total3
-        seen2 = set(des) | set(allr)
-        m4 = masks3[:pos]
-        order = np.unique(m4, return_index=True)
-        for mv, fi in zip(order[0], order[1]):
-            mi = int(mv)
-            if mi in seen2:
-                continue
-            sl = np.flatnonzero(m4 == mv)
-            first = int(sids[sl[0]])
-            gi, oi, oi2 = decode_sid(first, O1, O2)
-            opt1, opt2 = opts1[oi], opts2[oi2]
-            g0 = {'kind': 'leaf', 'wires': list(leaves[gi][0]),
-                  'tt': list(leaves[gi][1]), 'refs': []}
-            g1 = opt_struct(opt1)
-            g2 = opt_struct(opt2)
-            g0w = leaf_words[gi]
-            g1w = genb_opt_word(opt1, {0: g0w}, wire_word, N_IN, leaf_words)
-            g2w = genb_opt_word(opt2, {0: g0w, 1: g1w}, wire_word, N_IN, leaf_words)
-            refs0 = (1 if 0 in genb_opt_refs(opt1) else 0) + \
-                    (1 if 0 in genb_opt_refs(opt2) else 0)
-            refs1 = 1 if 1 in genb_opt_refs(opt2) else 0
-            ss_any = bool(shs[sl].any())
-            sg_any = bool(shg[sl].any())
-            # the des candidate masks for this structure: outs {2},{0,2},{1,2}
-            for outs, mask, f0, f1, f2 in (
-                    ([2], g2w, refs0, refs1, 1),
-                    ([0, 2], g0w | g2w, refs0 + 1, refs1, 1),
-                    ([1, 2], g1w | g2w, refs0, refs1 + 1, 1)):
-                if int(mask) == mi and mask not in des:
-                    _upd(des, mask, 3, ([dict(g0), dict(g1), dict(g2)], outs),
-                         ss_any, sg_any)
-            mask_all = g0w | g1w | g2w
-            if mask_all == mi and mask_all not in allr:
-                _upd(allr, mask_all, 3,
-                     ([dict(g0), dict(g1), dict(g2)], [0, 1, 2]), ss_any, ss_any)
+        # ---- the per-reading dedup: stable-sort by mask, group, first-canonical
+        # rep per (mask, reading), any-min-rep-shared flags per (mask, reading) ----
+        m4 = masks3
+        order = np.argsort(m4, kind='stable')
+        ms = m4[order]
+        sh_s = _shs[order]
+        sh_g = _shg[order]
+        og = origs[order]
+        bounds = np.flatnonzero(np.diff(ms)) + 1
+        starts = np.concatenate(([0], bounds))
+        ends = np.concatenate((bounds, [ms.size]))
+        for a, b in zip(starts, ends):
+            mi = int(ms[a])
+            ks = og[a:b] % NC
+            for kind in range(NC):
+                sel = np.flatnonzero(ks == kind)
+                if sel.size == 0:
+                    continue
+                D = des if kind < 3 else allr
+                if mi in D:
+                    # a smaller-or-equal representative already banked; still fold
+                    # the any-min-rep-shared flag when the sizes tie
+                    if D[mi]['size'] == 3:
+                        D[mi]['shr_s'] = D[mi]['shr_s'] or bool(sh_s[a + sel[0]:a + sel[-1] + 1]
+                                                                [ks[sel[0]:sel[-1] + 1] == kind
+                                                                 ].any() if False else
+                                                                sh_s[a:b][ks == kind].any())
+                        D[mi]['shr_g'] = D[mi]['shr_g'] or sh_g[a:b][ks == kind].any()
+                    continue
+                first = a + int(sel[0])
+                sid = int(og[first] // NC)
+                gi, oi, oi2 = decode_sid(sid, O1, O2)
+                opt1, opt2 = opts1[oi], opts2[oi2]
+                g0 = {'kind': 'leaf', 'li': gi, 'wires': list(leaves[gi][0]),
+                      'tt': list(leaves[gi][1]), 'refs': []}
+                g1 = opt_struct(opt1)
+                g2 = opt_struct(opt2)
+                if kind < 3:
+                    outs = ([2], [0, 2], [1, 2])[kind]
+                    _upd(des, mi, 3, ([g0, g1, g2], outs),
+                         bool(sh_s[a:b][ks == kind].any()),
+                         bool(sh_g[a:b][ks == kind].any()))
+                else:
+                    _upd(allr, mi, 3, ([g0, g1, g2], [0, 1, 2]),
+                         bool(sh_s[a:b][ks == kind].any()),
+                         bool(sh_g[a:b][ks == kind].any()))
     counts = {'structures_size1': n_s1, 'structures_size2': n_s2,
               'structures_size3': n_s3,
               'level3_scope': ('EXACT (n=4: %d syntactic structures)' % n_s3) if do_level3
@@ -615,14 +608,19 @@ def genb_census(n, leaves, wire_word, N_IN, do_level3):
                                         for d in (1, 2, 3)},
               'masks_by_min_size_all': {str(d): sum(1 for v in allr.values() if v['size'] == d)
                                         for d in (1, 2, 3)}}
-    return des, allr, counts, (opts1 if False else None)
+    return des, allr, counts, opts1
 
 
-def opt_struct(opt):
+def opt_struct(opt, leaves=None):
     """option spec -> the gate record (kind/ins/tt/refs) for the structure JSON."""
     kind = opt['kind']
     if kind == 'leaf':
-        return {'kind': 'leaf', 'wires': [], 'tt': [], 'refs': []}  # patched by caller
+        li = opt['li']
+        g = {'kind': 'leaf', 'li': li, 'wires': [], 'tt': [], 'refs': []}
+        if leaves is not None:
+            g['wires'] = list(leaves[li][0])
+            g['tt'] = list(leaves[li][1])
+        return g
     if kind == 'ref':
         return {'kind': 'ref', 'idx': opt['r'], 'neg': opt['neg'],
                 'refs': [opt['r']]}
