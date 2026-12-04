@@ -1,0 +1,2069 @@
+{
+ "meta": {
+  "instrument": "s2_trajectory.py - the WATSON action-2 trajectory mining of the banked S2 rows",
+  "thesis_under_test": "Fig 11:44: the habitat is enumerated, never composed - the errs points' chain IS the selection's witness record",
+  "sources": [
+   "record/data/s2_sweep_results.json",
+   "record/data/s2_placement.json",
+   "record/data/d_checker_results.json"
+  ],
+  "out_of_window_sources": {
+   "files": [
+    "record/data/rung_n12_results.jsonl",
+    "record/data/rung12_certificate.json",
+    "record/data/weak_dual_pairs_n10.json",
+    "record/data/weak_dual_pairs_n12.json",
+    "record/data/weak_dual_pairs_n14.json"
+   ],
+   "note": "the dual cores' compositions live at n=10..14; the S2 census and the cross-class comparison live at n=6,8 - the core files are scoped OUT of this instrument's comparisons (different window, no per-event covers banked at matching (n,s)); their composition SHAPE (the seed star + the 1010 axis in weak_dual_pairs' a_sets) is consistent with the signature found here, noted qualitatively, not tested"
+  },
+  "locked_semantics": {
+   "patIdx": "2*x[wires[0]] + x[wires[1]] (MSB-first over the list order; verified against every recorded cover event of all 6 runs)",
+   "state_model": "cover event k ran on A[:k]; A[i] was appended by event i's prediction erring; |A| = len(cover_events)+1 in every run (verified)",
+   "admissibility": "the cover-OR fires on every ON state point and no OFF state point (verified; violations reported)"
+  },
+  "honesty": "FILTER analysis of banked rows - the empirical trajectory, never a proof; the loop-generated covers are a SAMPLE of the (F)-pairs; the signature's absence would be as honest a datum as its presence. NO P vs NP claim and NO P != NP claim anywhere here or downstream."
+ },
+ "runs": [
+  {
+   "n": 6,
+   "w": 2,
+   "s": 1,
+   "verdict": "WITNESS (nu* = 2.000 > 1)",
+   "A_size": 4,
+   "on": 2,
+   "off": 2,
+   "checks": {
+    "state_model_consistent": true,
+    "label_crosscheck_vs_s2_placement": true,
+    "placement_suffix_ambiguous": false,
+    "cover_admissibility_violations": 0,
+    "max_gate_wire_crosscheck_ok": true,
+    "tower_crosscheck": {
+     "tip_match": true,
+     "t_max_match": true,
+     "off_depth_dist_match": true
+    }
+   },
+   "trajectory": [
+    {
+     "step": 1,
+     "point": "010000",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": null,
+     "ham_to_nearest_prev_any": null,
+     "ham_to_final_tip": 2,
+     "tower_position": "other",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": null,
+      "note": "the seed / post-last-event append"
+     }
+    },
+    {
+     "step": 2,
+     "point": "000000",
+     "label": "OFF",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 1,
+     "tower_position": "tip-adjacent",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 1,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:1000",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 3,
+     "point": "100000",
+     "label": "ON",
+     "alt_depth_L": 2,
+     "ham_to_nearest_prev_ON": 2,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 0,
+     "tower_position": "tip",
+     "extends_ON_tower": true,
+     "produced_by": {
+      "event": 2,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 1]:0100",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 4,
+     "point": "101000",
+     "label": "OFF",
+     "alt_depth_L": 4,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 1,
+     "tower_position": "tip-adjacent",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 3,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 1]:0110",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    }
+   ],
+   "signature": {
+    "tests": {
+     "T1_one_point_per_step": true,
+     "T2_greedy_ham1_expansion": {
+      "all_ham1": true,
+      "ham1": 3,
+      "ham2": 0,
+      "ham_gt2": 0
+     },
+     "T3_star_around_seed": {
+      "on_appends_ham1": 0,
+      "on_appends_total": 1
+     },
+     "T4_tower_rungs_plus2": {
+      "holds": null,
+      "rung_Ls": [
+       2
+      ]
+     },
+     "T5_off_ball_below_tip": {
+      "holds": false,
+      "off_below_tip_L": 1,
+      "off_total": 2
+     }
+    },
+    "verdict": "SIGNATURE: 3 cover events, 3 errs points appended, exactly one per step; every errs point enters at Hamming 1 from the prior A-set (greedy expansion); a single ON tower rung on the 1010 axis at depth 2 (ladder test n/a with one rung); OFF points sit at alternation depths [0, 4] (<= tip depth 2: NO)."
+   },
+   "nu_trajectory": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1
+    },
+    {
+     "step": 4,
+     "nu": 2.0,
+     "on": 2,
+     "off": 2
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "w": 2,
+   "s": 2,
+   "verdict": "WITNESS (no admissible rich circuit covers ON point 100000)",
+   "A_size": 6,
+   "on": 3,
+   "off": 3,
+   "checks": {
+    "state_model_consistent": true,
+    "label_crosscheck_vs_s2_placement": true,
+    "placement_suffix_ambiguous": false,
+    "cover_admissibility_violations": 0,
+    "max_gate_wire_crosscheck_ok": true,
+    "tower_crosscheck": {
+     "tip_match": true,
+     "t_max_match": true,
+     "off_depth_dist_match": true
+    }
+   },
+   "trajectory": [
+    {
+     "step": 1,
+     "point": "010000",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": null,
+     "ham_to_nearest_prev_any": null,
+     "ham_to_final_tip": 2,
+     "tower_position": "other",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": null,
+      "note": "the seed / post-last-event append"
+     }
+    },
+    {
+     "step": 2,
+     "point": "000000",
+     "label": "OFF",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 1,
+     "tower_position": "tip-adjacent",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 1,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:1000",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 3,
+     "point": "100000",
+     "label": "ON",
+     "alt_depth_L": 2,
+     "ham_to_nearest_prev_ON": 2,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 0,
+     "tower_position": "tip",
+     "extends_ON_tower": true,
+     "produced_by": {
+      "event": 2,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 1]:0100",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 4,
+     "point": "101000",
+     "label": "OFF",
+     "alt_depth_L": 4,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 1,
+     "tower_position": "tip-adjacent",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 3,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 1]:0110",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 5,
+     "point": "011000",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 3,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 4,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[1, 2]:0010; w[0, 2]:0010",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 6,
+     "point": "110000",
+     "label": "OFF",
+     "alt_depth_L": 1,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 1,
+     "tower_position": "tip-adjacent",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 5,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 1]:0100; w[0, 2]:0010",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    }
+   ],
+   "signature": {
+    "tests": {
+     "T1_one_point_per_step": true,
+     "T2_greedy_ham1_expansion": {
+      "all_ham1": true,
+      "ham1": 5,
+      "ham2": 0,
+      "ham_gt2": 0
+     },
+     "T3_star_around_seed": {
+      "on_appends_ham1": 1,
+      "on_appends_total": 2
+     },
+     "T4_tower_rungs_plus2": {
+      "holds": null,
+      "rung_Ls": [
+       2
+      ]
+     },
+     "T5_off_ball_below_tip": {
+      "holds": false,
+      "off_below_tip_L": 2,
+      "off_total": 3
+     }
+    },
+    "verdict": "SIGNATURE: 5 cover events, 5 errs points appended, exactly one per step; every errs point enters at Hamming 1 from the prior A-set (greedy expansion); a single ON tower rung on the 1010 axis at depth 2 (ladder test n/a with one rung); OFF points sit at alternation depths [0, 1, 4] (<= tip depth 2: NO)."
+   },
+   "nu_trajectory": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1
+    },
+    {
+     "step": 4,
+     "nu": 1.0,
+     "on": 2,
+     "off": 2
+    },
+    {
+     "step": 5,
+     "nu": 1.0,
+     "on": 3,
+     "off": 2
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "w": 2,
+   "s": 3,
+   "verdict": "WITNESS (no admissible rich circuit covers ON point 100000)",
+   "A_size": 6,
+   "on": 3,
+   "off": 3,
+   "checks": {
+    "state_model_consistent": true,
+    "label_crosscheck_vs_s2_placement": true,
+    "placement_suffix_ambiguous": false,
+    "cover_admissibility_violations": 0,
+    "max_gate_wire_crosscheck_ok": true,
+    "tower_crosscheck": {
+     "tip_match": true,
+     "t_max_match": true,
+     "off_depth_dist_match": true
+    }
+   },
+   "trajectory": [
+    {
+     "step": 1,
+     "point": "010000",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": null,
+     "ham_to_nearest_prev_any": null,
+     "ham_to_final_tip": 2,
+     "tower_position": "other",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": null,
+      "note": "the seed / post-last-event append"
+     }
+    },
+    {
+     "step": 2,
+     "point": "000000",
+     "label": "OFF",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 1,
+     "tower_position": "tip-adjacent",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 1,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:1000",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 3,
+     "point": "100000",
+     "label": "ON",
+     "alt_depth_L": 2,
+     "ham_to_nearest_prev_ON": 2,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 0,
+     "tower_position": "tip",
+     "extends_ON_tower": true,
+     "produced_by": {
+      "event": 2,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 1]:0100",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 4,
+     "point": "101000",
+     "label": "OFF",
+     "alt_depth_L": 4,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 1,
+     "tower_position": "tip-adjacent",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 3,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 1]:0110",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 5,
+     "point": "011000",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 3,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 4,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[1, 2]:0010; w[0, 2]:0010",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 6,
+     "point": "110000",
+     "label": "OFF",
+     "alt_depth_L": 1,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 1,
+     "tower_position": "tip-adjacent",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 5,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 1]:0100; w[0, 2]:0010",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    }
+   ],
+   "signature": {
+    "tests": {
+     "T1_one_point_per_step": true,
+     "T2_greedy_ham1_expansion": {
+      "all_ham1": true,
+      "ham1": 5,
+      "ham2": 0,
+      "ham_gt2": 0
+     },
+     "T3_star_around_seed": {
+      "on_appends_ham1": 1,
+      "on_appends_total": 2
+     },
+     "T4_tower_rungs_plus2": {
+      "holds": null,
+      "rung_Ls": [
+       2
+      ]
+     },
+     "T5_off_ball_below_tip": {
+      "holds": false,
+      "off_below_tip_L": 2,
+      "off_total": 3
+     }
+    },
+    "verdict": "SIGNATURE: 5 cover events, 5 errs points appended, exactly one per step; every errs point enters at Hamming 1 from the prior A-set (greedy expansion); a single ON tower rung on the 1010 axis at depth 2 (ladder test n/a with one rung); OFF points sit at alternation depths [0, 1, 4] (<= tip depth 2: NO)."
+   },
+   "nu_trajectory": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1
+    },
+    {
+     "step": 4,
+     "nu": 1.0,
+     "on": 2,
+     "off": 2
+    },
+    {
+     "step": 5,
+     "nu": 1.0,
+     "on": 3,
+     "off": 2
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "w": 2,
+   "s": 1,
+   "verdict": "WITNESS (nu* = 2.000 > 1)",
+   "A_size": 4,
+   "on": 2,
+   "off": 2,
+   "checks": {
+    "state_model_consistent": true,
+    "label_crosscheck_vs_s2_placement": true,
+    "placement_suffix_ambiguous": false,
+    "cover_admissibility_violations": 0,
+    "max_gate_wire_crosscheck_ok": true,
+    "tower_crosscheck": {
+     "tip_match": true,
+     "t_max_match": true,
+     "off_depth_dist_match": true
+    }
+   },
+   "trajectory": [
+    {
+     "step": 1,
+     "point": "01000000",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": null,
+     "ham_to_nearest_prev_any": null,
+     "ham_to_final_tip": 2,
+     "tower_position": "other",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": null,
+      "note": "the seed / post-last-event append"
+     }
+    },
+    {
+     "step": 2,
+     "point": "00000000",
+     "label": "OFF",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 1,
+     "tower_position": "tip-adjacent",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 1,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:1000",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 3,
+     "point": "10000000",
+     "label": "ON",
+     "alt_depth_L": 2,
+     "ham_to_nearest_prev_ON": 2,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 0,
+     "tower_position": "tip",
+     "extends_ON_tower": true,
+     "produced_by": {
+      "event": 2,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 1]:0100",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 4,
+     "point": "10100000",
+     "label": "OFF",
+     "alt_depth_L": 4,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 1,
+     "tower_position": "tip-adjacent",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 3,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 1]:0110",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    }
+   ],
+   "signature": {
+    "tests": {
+     "T1_one_point_per_step": true,
+     "T2_greedy_ham1_expansion": {
+      "all_ham1": true,
+      "ham1": 3,
+      "ham2": 0,
+      "ham_gt2": 0
+     },
+     "T3_star_around_seed": {
+      "on_appends_ham1": 0,
+      "on_appends_total": 1
+     },
+     "T4_tower_rungs_plus2": {
+      "holds": null,
+      "rung_Ls": [
+       2
+      ]
+     },
+     "T5_off_ball_below_tip": {
+      "holds": false,
+      "off_below_tip_L": 1,
+      "off_total": 2
+     }
+    },
+    "verdict": "SIGNATURE: 3 cover events, 3 errs points appended, exactly one per step; every errs point enters at Hamming 1 from the prior A-set (greedy expansion); a single ON tower rung on the 1010 axis at depth 2 (ladder test n/a with one rung); OFF points sit at alternation depths [0, 4] (<= tip depth 2: NO)."
+   },
+   "nu_trajectory": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1
+    },
+    {
+     "step": 4,
+     "nu": 2.0,
+     "on": 2,
+     "off": 2
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "w": 2,
+   "s": 2,
+   "verdict": "WITNESS (no admissible rich circuit covers ON point 10101000)",
+   "A_size": 16,
+   "on": 10,
+   "off": 6,
+   "checks": {
+    "state_model_consistent": true,
+    "label_crosscheck_vs_s2_placement": true,
+    "placement_suffix_ambiguous": false,
+    "cover_admissibility_violations": 0,
+    "max_gate_wire_crosscheck_ok": true,
+    "tower_crosscheck": {
+     "tip_match": true,
+     "t_max_match": true,
+     "off_depth_dist_match": true
+    }
+   },
+   "trajectory": [
+    {
+     "step": 1,
+     "point": "01000000",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": null,
+     "ham_to_nearest_prev_any": null,
+     "ham_to_final_tip": 4,
+     "tower_position": "other",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": null,
+      "note": "the seed / post-last-event append"
+     }
+    },
+    {
+     "step": 2,
+     "point": "00000000",
+     "label": "OFF",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 3,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 1,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:1000",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 3,
+     "point": "10000000",
+     "label": "ON",
+     "alt_depth_L": 2,
+     "ham_to_nearest_prev_ON": 2,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 2,
+     "tower_position": "tip-axis",
+     "extends_ON_tower": true,
+     "produced_by": {
+      "event": 2,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 1]:0100",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 4,
+     "point": "10100000",
+     "label": "OFF",
+     "alt_depth_L": 4,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 1,
+     "tower_position": "tip-adjacent",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 3,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 1]:0110",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 5,
+     "point": "01100000",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 3,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 4,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[1, 2]:0010; w[0, 2]:0010",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 6,
+     "point": "01010000",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 5,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 5,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:0010; w[1, 3]:0010",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 7,
+     "point": "01001000",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 3,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 6,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:0010; w[1, 4]:0010",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 8,
+     "point": "01000100",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 5,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 7,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:0010; w[1, 5]:0010",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 9,
+     "point": "01000010",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 5,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 8,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:0010; w[1, 6]:0010",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 10,
+     "point": "01000001",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 5,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 9,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:0010; w[1, 7]:0010",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 11,
+     "point": "10100100",
+     "label": "ON",
+     "alt_depth_L": 4,
+     "ham_to_nearest_prev_ON": 2,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 2,
+     "tower_position": "tip-axis",
+     "extends_ON_tower": true,
+     "produced_by": {
+      "event": 10,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 1]:0100; w[0, 2]:0010",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 12,
+     "point": "00000100",
+     "label": "OFF",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 4,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 11,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:0010; w[1, 5]:0111",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 13,
+     "point": "00100100",
+     "label": "OFF",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 3,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 12,
+      "cover_size": 2,
+      "nu": 1.5,
+      "gates": "w[0, 1]:0100; w[0, 2]:0010; w[2, 5]:0001",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 14,
+     "point": "10101000",
+     "label": "ON",
+     "alt_depth_L": 6,
+     "ham_to_nearest_prev_ON": 2,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 0,
+     "tower_position": "tip",
+     "extends_ON_tower": true,
+     "produced_by": {
+      "event": 13,
+      "cover_size": 2,
+      "nu": 1.5,
+      "gates": "w[0, 1]:0100; w[0, 2]:0010; w[0, 5]:0001",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 15,
+     "point": "00001000",
+     "label": "OFF",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 2,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 14,
+      "cover_size": 2,
+      "nu": 1.5,
+      "gates": "w[0, 2]:0010; w[1, 4]:0111; w[0, 5]:0001",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 16,
+     "point": "10101001",
+     "label": "OFF",
+     "alt_depth_L": 6,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 1,
+     "tower_position": "tip-adjacent",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 15,
+      "cover_size": 2,
+      "nu": 2.0,
+      "gates": "w[0, 1]:0100; w[0, 2]:0010; w[0, 5]:0001; w[0, 4]:0001",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    }
+   ],
+   "signature": {
+    "tests": {
+     "T1_one_point_per_step": true,
+     "T2_greedy_ham1_expansion": {
+      "all_ham1": true,
+      "ham1": 15,
+      "ham2": 0,
+      "ham_gt2": 0
+     },
+     "T3_star_around_seed": {
+      "on_appends_ham1": 6,
+      "on_appends_total": 9
+     },
+     "T4_tower_rungs_plus2": {
+      "holds": true,
+      "rung_Ls": [
+       2,
+       4,
+       6
+      ]
+     },
+     "T5_off_ball_below_tip": {
+      "holds": true,
+      "off_below_tip_L": 6,
+      "off_total": 6
+     }
+    },
+    "verdict": "SIGNATURE: 15 cover events, 15 errs points appended, exactly one per step; every errs point enters at Hamming 1 from the prior A-set (greedy expansion); the ON tower grows along the 1010 axis at depths [2, 4, 6] (each rung +2); OFF points sit at alternation depths [0, 4, 6] (<= tip depth 6: yes)."
+   },
+   "nu_trajectory": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1
+    },
+    {
+     "step": 4,
+     "nu": 1.0,
+     "on": 2,
+     "off": 2
+    },
+    {
+     "step": 5,
+     "nu": 1.0,
+     "on": 3,
+     "off": 2
+    },
+    {
+     "step": 6,
+     "nu": 1.0,
+     "on": 4,
+     "off": 2
+    },
+    {
+     "step": 7,
+     "nu": 1.0,
+     "on": 5,
+     "off": 2
+    },
+    {
+     "step": 8,
+     "nu": 1.0,
+     "on": 6,
+     "off": 2
+    },
+    {
+     "step": 9,
+     "nu": 1.0,
+     "on": 7,
+     "off": 2
+    },
+    {
+     "step": 10,
+     "nu": 1.0,
+     "on": 8,
+     "off": 2
+    },
+    {
+     "step": 11,
+     "nu": 1.0,
+     "on": 9,
+     "off": 2
+    },
+    {
+     "step": 12,
+     "nu": 1.5,
+     "on": 9,
+     "off": 3
+    },
+    {
+     "step": 13,
+     "nu": 1.5,
+     "on": 9,
+     "off": 4
+    },
+    {
+     "step": 14,
+     "nu": 1.5,
+     "on": 10,
+     "off": 4
+    },
+    {
+     "step": 15,
+     "nu": 2.0,
+     "on": 10,
+     "off": 5
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "w": 2,
+   "s": 3,
+   "verdict": "WITNESS (no admissible rich circuit covers ON point 10101000)",
+   "A_size": 16,
+   "on": 10,
+   "off": 6,
+   "checks": {
+    "state_model_consistent": true,
+    "label_crosscheck_vs_s2_placement": true,
+    "placement_suffix_ambiguous": false,
+    "cover_admissibility_violations": 0,
+    "max_gate_wire_crosscheck_ok": true,
+    "tower_crosscheck": {
+     "tip_match": true,
+     "t_max_match": true,
+     "off_depth_dist_match": true
+    }
+   },
+   "trajectory": [
+    {
+     "step": 1,
+     "point": "01000000",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": null,
+     "ham_to_nearest_prev_any": null,
+     "ham_to_final_tip": 4,
+     "tower_position": "other",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": null,
+      "note": "the seed / post-last-event append"
+     }
+    },
+    {
+     "step": 2,
+     "point": "00000000",
+     "label": "OFF",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 3,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 1,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:1000",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 3,
+     "point": "10000000",
+     "label": "ON",
+     "alt_depth_L": 2,
+     "ham_to_nearest_prev_ON": 2,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 2,
+     "tower_position": "tip-axis",
+     "extends_ON_tower": true,
+     "produced_by": {
+      "event": 2,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 1]:0100",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 4,
+     "point": "10100000",
+     "label": "OFF",
+     "alt_depth_L": 4,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 1,
+     "tower_position": "tip-adjacent",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 3,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 1]:0110",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 5,
+     "point": "01100000",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 3,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 4,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[1, 2]:0010; w[0, 2]:0010",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 6,
+     "point": "01010000",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 5,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 5,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:0010; w[1, 3]:0010",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 7,
+     "point": "01001000",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 3,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 6,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:0010; w[1, 4]:0010",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 8,
+     "point": "01000100",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 5,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 7,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:0010; w[1, 5]:0010",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 9,
+     "point": "01000010",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 5,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 8,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:0010; w[1, 6]:0010",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 10,
+     "point": "01000001",
+     "label": "ON",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 5,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 9,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:0010; w[1, 7]:0010",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 11,
+     "point": "10100100",
+     "label": "ON",
+     "alt_depth_L": 4,
+     "ham_to_nearest_prev_ON": 2,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 2,
+     "tower_position": "tip-axis",
+     "extends_ON_tower": true,
+     "produced_by": {
+      "event": 10,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 1]:0100; w[0, 2]:0010",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 12,
+     "point": "00000100",
+     "label": "OFF",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 4,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 11,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:0010; w[1, 5]:0111",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 13,
+     "point": "10101000",
+     "label": "ON",
+     "alt_depth_L": 6,
+     "ham_to_nearest_prev_ON": 2,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 0,
+     "tower_position": "tip",
+     "extends_ON_tower": true,
+     "produced_by": {
+      "event": 12,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 1]:0100; w[0, 2]:0010; w[0, 5]:0001",
+      "err_type": "false-negative (ON; cover missed)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 14,
+     "point": "00001000",
+     "label": "OFF",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 2,
+     "tower_position": "ham1-ball",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 13,
+      "cover_size": 1,
+      "nu": 1.0,
+      "gates": "w[0, 2]:0010; w[0, 5]:0001; w[1, 4]:0111",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 15,
+     "point": "00101000",
+     "label": "OFF",
+     "alt_depth_L": 0,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 1,
+     "tower_position": "tip-adjacent",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 14,
+      "cover_size": 2,
+      "nu": 1.333,
+      "gates": "w[0, 1]:0100; w[0, 2]:0010; w[0, 5]:0001; w[2, 4]:0001",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    },
+    {
+     "step": 16,
+     "point": "10101001",
+     "label": "OFF",
+     "alt_depth_L": 6,
+     "ham_to_nearest_prev_ON": 1,
+     "ham_to_nearest_prev_any": 1,
+     "ham_to_final_tip": 1,
+     "tower_position": "tip-adjacent",
+     "extends_ON_tower": false,
+     "produced_by": {
+      "event": 15,
+      "cover_size": 2,
+      "nu": 1.333,
+      "gates": "w[0, 1]:0100; w[0, 2]:0010; w[0, 5]:0001; w[0, 4]:0001",
+      "err_type": "false-positive (OFF; cover fired)",
+      "first_disagreement_among_A": true
+     }
+    }
+   ],
+   "signature": {
+    "tests": {
+     "T1_one_point_per_step": true,
+     "T2_greedy_ham1_expansion": {
+      "all_ham1": true,
+      "ham1": 15,
+      "ham2": 0,
+      "ham_gt2": 0
+     },
+     "T3_star_around_seed": {
+      "on_appends_ham1": 6,
+      "on_appends_total": 9
+     },
+     "T4_tower_rungs_plus2": {
+      "holds": true,
+      "rung_Ls": [
+       2,
+       4,
+       6
+      ]
+     },
+     "T5_off_ball_below_tip": {
+      "holds": true,
+      "off_below_tip_L": 6,
+      "off_total": 6
+     }
+    },
+    "verdict": "SIGNATURE: 15 cover events, 15 errs points appended, exactly one per step; every errs point enters at Hamming 1 from the prior A-set (greedy expansion); the ON tower grows along the 1010 axis at depths [2, 4, 6] (each rung +2); OFF points sit at alternation depths [0, 4, 6] (<= tip depth 6: yes)."
+   },
+   "nu_trajectory": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1
+    },
+    {
+     "step": 4,
+     "nu": 1.0,
+     "on": 2,
+     "off": 2
+    },
+    {
+     "step": 5,
+     "nu": 1.0,
+     "on": 3,
+     "off": 2
+    },
+    {
+     "step": 6,
+     "nu": 1.0,
+     "on": 4,
+     "off": 2
+    },
+    {
+     "step": 7,
+     "nu": 1.0,
+     "on": 5,
+     "off": 2
+    },
+    {
+     "step": 8,
+     "nu": 1.0,
+     "on": 6,
+     "off": 2
+    },
+    {
+     "step": 9,
+     "nu": 1.0,
+     "on": 7,
+     "off": 2
+    },
+    {
+     "step": 10,
+     "nu": 1.0,
+     "on": 8,
+     "off": 2
+    },
+    {
+     "step": 11,
+     "nu": 1.0,
+     "on": 9,
+     "off": 2
+    },
+    {
+     "step": 12,
+     "nu": 1.0,
+     "on": 9,
+     "off": 3
+    },
+    {
+     "step": 13,
+     "nu": 1.0,
+     "on": 10,
+     "off": 3
+    },
+    {
+     "step": 14,
+     "nu": 1.333,
+     "on": 10,
+     "off": 4
+    },
+    {
+     "step": 15,
+     "nu": 1.333,
+     "on": 10,
+     "off": 5
+    }
+   ]
+  }
+ ],
+ "cross_class": {
+  "windows": [
+   {
+    "window": {
+     "n": 8,
+     "s": 2
+    },
+    "dnf_chain": {
+     "recorded": [
+      "01000000",
+      "00000000",
+      "10000000",
+      "10100000"
+     ],
+     "recorded_labels": [
+      "ON",
+      "OFF",
+      "ON",
+      "OFF"
+     ],
+     "suffix_inferred": {
+      "point": "10100100",
+      "label": "ON",
+      "inferred": true,
+      "method": "tower-tip must be ON and is absent from the recorded chain"
+     },
+     "A_as_used": [
+      "01000000",
+      "00000000",
+      "10000000",
+      "10100000",
+      "10100100"
+     ],
+     "A_size_recorded": 5
+    },
+    "nesting": [
+     {
+      "dnf_run": {
+       "n": 8,
+       "s": 2
+      },
+      "recorded_chain_points_in_S2_A": "4/4",
+      "missing": [],
+      "dnf_tower_tip_in_S2_A": true
+     },
+     {
+      "dnf_run": {
+       "n": 8,
+       "s": 3
+      },
+      "recorded_chain_points_in_S2_A": "6/6",
+      "missing": [],
+      "dnf_tower_tip_in_S2_A": true
+     }
+    ],
+    "chain_divergence": {
+     "common_prefix_len": 4,
+     "first_divergence_step_1based": 5,
+     "dnf_next": "10100100",
+     "dnf_next_point_status": "inferred",
+     "s2_next": "01100000"
+    },
+    "term_gate_alignment_per_step": [
+     {
+      "step": 1,
+      "shared_state": true,
+      "dnf_terms": [
+       "********"
+      ],
+      "s2_gates_flattened_min_dnf": [
+       "0*0*****"
+      ],
+      "dnf_terms_cube_contained_in_some_S2_gate": [
+       "********"
+      ],
+      "dnf_terms_NOT_contained": [],
+      "dnf_terms_cube_in_S2_cover_UNION": [],
+      "s2_flattened_terms_cube_contained_in_some_DNF_term": [
+       "0*0*****"
+      ],
+      "s2_flattened_NOT_contained": [],
+      "s2_flattened_cube_in_DNF_cover_UNION": [
+       "0*0*****"
+      ],
+      "exact_term_matches": [],
+      "full_cube_behavior_agreement_frac": 0.25
+     },
+     {
+      "step": 2,
+      "shared_state": true,
+      "dnf_terms": [
+       "*1******"
+      ],
+      "s2_gates_flattened_min_dnf": [
+       "01******"
+      ],
+      "dnf_terms_cube_contained_in_some_S2_gate": [
+       "*1******"
+      ],
+      "dnf_terms_NOT_contained": [],
+      "dnf_terms_cube_in_S2_cover_UNION": [],
+      "s2_flattened_terms_cube_contained_in_some_DNF_term": [
+       "01******"
+      ],
+      "s2_flattened_NOT_contained": [],
+      "s2_flattened_cube_in_DNF_cover_UNION": [
+       "01******"
+      ],
+      "exact_term_matches": [],
+      "full_cube_behavior_agreement_frac": 0.75
+     },
+     {
+      "step": 3,
+      "shared_state": true,
+      "dnf_terms": [
+       "*1******",
+       "1*******"
+      ],
+      "s2_gates_flattened_min_dnf": [
+       "01******",
+       "10******"
+      ],
+      "dnf_terms_cube_contained_in_some_S2_gate": [
+       "*1******",
+       "1*******"
+      ],
+      "dnf_terms_NOT_contained": [],
+      "dnf_terms_cube_in_S2_cover_UNION": [],
+      "s2_flattened_terms_cube_contained_in_some_DNF_term": [
+       "01******",
+       "10******"
+      ],
+      "s2_flattened_NOT_contained": [],
+      "s2_flattened_cube_in_DNF_cover_UNION": [
+       "01******",
+       "10******"
+      ],
+      "exact_term_matches": [],
+      "full_cube_behavior_agreement_frac": 0.75
+     },
+     {
+      "step": 4,
+      "shared_state": true,
+      "dnf_terms": [
+       "1*0*****",
+       "*1******"
+      ],
+      "s2_gates_flattened_min_dnf": [
+       "*10*****",
+       "1*0*****"
+      ],
+      "dnf_terms_cube_contained_in_some_S2_gate": [
+       "1*0*****",
+       "*1******"
+      ],
+      "dnf_terms_NOT_contained": [],
+      "dnf_terms_cube_in_S2_cover_UNION": [
+       "1*0*****"
+      ],
+      "s2_flattened_terms_cube_contained_in_some_DNF_term": [
+       "*10*****",
+       "1*0*****"
+      ],
+      "s2_flattened_NOT_contained": [],
+      "s2_flattened_cube_in_DNF_cover_UNION": [
+       "*10*****",
+       "1*0*****"
+      ],
+      "exact_term_matches": [
+       "1*0*****"
+      ],
+      "full_cube_behavior_agreement_frac": 0.75
+     }
+    ],
+    "alignment_summary": {
+     "steps_compared": 4,
+     "exact_flattening_match_steps": [],
+     "steps_where_every_DNF_term_cube_is_in_the_S2_cover_union": [],
+     "steps_where_every_S2_flattened_cube_is_in_the_DNF_cover_union": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "exact_single_term_matches": {
+      "step 4": [
+       "1*0*****"
+      ]
+     },
+     "full_agreement_steps": [],
+     "min_cube_agreement": 0.25
+    }
+   },
+   {
+    "window": {
+     "n": 8,
+     "s": 3
+    },
+    "dnf_chain": {
+     "recorded": [
+      "01000000",
+      "00000000",
+      "10000000",
+      "10100000",
+      "10100100",
+      "00000100"
+     ],
+     "recorded_labels": [
+      "ON",
+      "OFF",
+      "ON",
+      "OFF",
+      "ON",
+      "OFF"
+     ],
+     "suffix_inferred": {
+      "point": "10101000",
+      "label": "ON",
+      "inferred": true,
+      "method": "tower-tip must be ON and is absent from the recorded chain"
+     },
+     "A_as_used": [
+      "01000000",
+      "00000000",
+      "10000000",
+      "10100000",
+      "10100100",
+      "00000100",
+      "10101000"
+     ],
+     "A_size_recorded": 7
+    },
+    "nesting": [
+     {
+      "dnf_run": {
+       "n": 8,
+       "s": 2
+      },
+      "recorded_chain_points_in_S2_A": "4/4",
+      "missing": [],
+      "dnf_tower_tip_in_S2_A": true
+     },
+     {
+      "dnf_run": {
+       "n": 8,
+       "s": 3
+      },
+      "recorded_chain_points_in_S2_A": "6/6",
+      "missing": [],
+      "dnf_tower_tip_in_S2_A": true
+     }
+    ],
+    "chain_divergence": {
+     "common_prefix_len": 4,
+     "first_divergence_step_1based": 5,
+     "dnf_next": "10100100",
+     "dnf_next_point_status": "recorded",
+     "s2_next": "01100000"
+    },
+    "term_gate_alignment_per_step": [
+     {
+      "step": 1,
+      "shared_state": true,
+      "dnf_terms": [
+       "********"
+      ],
+      "s2_gates_flattened_min_dnf": [
+       "0*0*****"
+      ],
+      "dnf_terms_cube_contained_in_some_S2_gate": [
+       "********"
+      ],
+      "dnf_terms_NOT_contained": [],
+      "dnf_terms_cube_in_S2_cover_UNION": [],
+      "s2_flattened_terms_cube_contained_in_some_DNF_term": [
+       "0*0*****"
+      ],
+      "s2_flattened_NOT_contained": [],
+      "s2_flattened_cube_in_DNF_cover_UNION": [
+       "0*0*****"
+      ],
+      "exact_term_matches": [],
+      "full_cube_behavior_agreement_frac": 0.25
+     },
+     {
+      "step": 2,
+      "shared_state": true,
+      "dnf_terms": [
+       "*1******"
+      ],
+      "s2_gates_flattened_min_dnf": [
+       "01******"
+      ],
+      "dnf_terms_cube_contained_in_some_S2_gate": [
+       "*1******"
+      ],
+      "dnf_terms_NOT_contained": [],
+      "dnf_terms_cube_in_S2_cover_UNION": [],
+      "s2_flattened_terms_cube_contained_in_some_DNF_term": [
+       "01******"
+      ],
+      "s2_flattened_NOT_contained": [],
+      "s2_flattened_cube_in_DNF_cover_UNION": [
+       "01******"
+      ],
+      "exact_term_matches": [],
+      "full_cube_behavior_agreement_frac": 0.75
+     },
+     {
+      "step": 3,
+      "shared_state": true,
+      "dnf_terms": [
+       "*1******",
+       "1*******"
+      ],
+      "s2_gates_flattened_min_dnf": [
+       "01******",
+       "10******"
+      ],
+      "dnf_terms_cube_contained_in_some_S2_gate": [
+       "*1******",
+       "1*******"
+      ],
+      "dnf_terms_NOT_contained": [],
+      "dnf_terms_cube_in_S2_cover_UNION": [],
+      "s2_flattened_terms_cube_contained_in_some_DNF_term": [
+       "01******",
+       "10******"
+      ],
+      "s2_flattened_NOT_contained": [],
+      "s2_flattened_cube_in_DNF_cover_UNION": [
+       "01******",
+       "10******"
+      ],
+      "exact_term_matches": [],
+      "full_cube_behavior_agreement_frac": 0.75
+     },
+     {
+      "step": 4,
+      "shared_state": true,
+      "dnf_terms": [
+       "1*0*****",
+       "*1******"
+      ],
+      "s2_gates_flattened_min_dnf": [
+       "*10*****",
+       "1*0*****"
+      ],
+      "dnf_terms_cube_contained_in_some_S2_gate": [
+       "1*0*****",
+       "*1******"
+      ],
+      "dnf_terms_NOT_contained": [],
+      "dnf_terms_cube_in_S2_cover_UNION": [
+       "1*0*****"
+      ],
+      "s2_flattened_terms_cube_contained_in_some_DNF_term": [
+       "*10*****",
+       "1*0*****"
+      ],
+      "s2_flattened_NOT_contained": [],
+      "s2_flattened_cube_in_DNF_cover_UNION": [
+       "*10*****",
+       "1*0*****"
+      ],
+      "exact_term_matches": [
+       "1*0*****"
+      ],
+      "full_cube_behavior_agreement_frac": 0.75
+     },
+     {
+      "step": 5,
+      "shared_state": false,
+      "dnf_terms": [
+       "*****1**",
+       "1*0*****",
+       "*1******"
+      ],
+      "s2_gates_flattened_min_dnf": [
+       "*1*0****",
+       "1*0*****"
+      ],
+      "dnf_terms_cube_contained_in_some_S2_gate": [
+       "*****1**",
+       "1*0*****",
+       "*1******"
+      ],
+      "dnf_terms_NOT_contained": [],
+      "dnf_terms_cube_in_S2_cover_UNION": [
+       "1*0*****"
+      ],
+      "s2_flattened_terms_cube_contained_in_some_DNF_term": [
+       "*1*0****",
+       "1*0*****"
+      ],
+      "s2_flattened_NOT_contained": [],
+      "s2_flattened_cube_in_DNF_cover_UNION": [
+       "*1*0****",
+       "1*0*****"
+      ],
+      "exact_term_matches": [
+       "1*0*****"
+      ],
+      "full_cube_behavior_agreement_frac": 0.625
+     },
+     {
+      "step": 6,
+      "shared_state": false,
+      "dnf_terms": [
+       "1****1**",
+       "1*0*****",
+       "*1******"
+      ],
+      "s2_gates_flattened_min_dnf": [
+       "*1**0***",
+       "1*0*****"
+      ],
+      "dnf_terms_cube_contained_in_some_S2_gate": [
+       "1****1**",
+       "1*0*****",
+       "*1******"
+      ],
+      "dnf_terms_NOT_contained": [],
+      "dnf_terms_cube_in_S2_cover_UNION": [
+       "1*0*****"
+      ],
+      "s2_flattened_terms_cube_contained_in_some_DNF_term": [
+       "*1**0***",
+       "1*0*****"
+      ],
+      "s2_flattened_NOT_contained": [],
+      "s2_flattened_cube_in_DNF_cover_UNION": [
+       "*1**0***",
+       "1*0*****"
+      ],
+      "exact_term_matches": [
+       "1*0*****"
+      ],
+      "full_cube_behavior_agreement_frac": 0.75
+     }
+    ],
+    "alignment_summary": {
+     "steps_compared": 6,
+     "exact_flattening_match_steps": [],
+     "steps_where_every_DNF_term_cube_is_in_the_S2_cover_union": [],
+     "steps_where_every_S2_flattened_cube_is_in_the_DNF_cover_union": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "exact_single_term_matches": {
+      "step 4": [
+       "1*0*****"
+      ],
+      "step 5": [
+       "1*0*****"
+      ],
+      "step 6": [
+       "1*0*****"
+      ]
+     },
+     "full_agreement_steps": [],
+     "min_cube_agreement": 0.25
+    }
+   }
+  ],
+  "reading": "the two witness records share a common prefix and then diverge (at n=8 the first 4 errs points are IDENTICAL across classes); the S2 A-sets contain the recorded DNF chains and the DNF tower tips (nesting holds where the data is recorded); the S2 covers' gates flatten to minimal DNF terms that are each inside the DNF cover's term union at EVERY compared step (one-way: the reverse fails - the DNF terms' cubes are NOT inside the S2 covers' unions, which are finer and exclusive off the witnessed state), with exact single-term matches ('1*0*****' recurs at steps 4-6); the covers agree on the witnessed points (forced by admissibility on the shared state) but need not agree off them; the alignment is per-step empirical, not an identity"
+ },
+ "issues": []
+}

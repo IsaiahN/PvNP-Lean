@@ -17263,3 +17263,33 @@ constructive selection + s2_trajectory the witness record); the
 spawn rules; the direction protocol; the disciplines. ALL FIVE
 predecessors deleted - ONE live heartbeat, fully current.
 - No P vs NP claim. Circle unchanged.
+
+RUN 482 - SUBAGENT TRAJECTORY LANDED (verified: exit 0, 6 runs banked
+at s2_trajectory.json, 0 issues, every self-check passes - the state
+model locked empirically across all 46 cover events): THE S2
+CERTIFICATES' CONSTRUCTIVE WITNESS RECORD MINED - A CLEAN SIGNATURE,
+AND IT IS NOT THE DNF TOWER+BALL: (1) +1 PER STEP EXACTLY (one errs
+point per cover event, all 6 rungs); (2) THE HAMMING-1 GREEDY
+EXPANSION: EVERY errs point in EVERY rung enters at Hamming distance
+1 from the prior A-set (15/15 at ham 1 at (8,2), 0 at ham >= 2) -
+THE LOCAL-GROWTH STRUCTURE (the S2 selection's empirical law-
+candidate: the S2 analogue of the +1-per-rung track); (3) THE TOWER:
+the ON tower grows along the 1010 axis at depths [2,4,6] - A CLEAN
++2 LADDER; the rungs enter VIA THE OFF BALL (10101000 enters at ham
+1 from the OFF point 10100000); (4) the OFF ball at alternation
+depth <= tip (T5 holds at n=8; FAILS at n=6 - the ball-above-tip
+asymmetry is window-dependent, banked as-is); (5) THE CROSS-CLASS
+NESTING HOLDS: every DNF chain point inside the S2 A-sets (each S2
+A-set contains BOTH windows' DNF certificates); the two witness
+records IDENTICAL for 4 steps, diverging at step 5 (the star
+expansion the DNF class never makes); (6) THE FLATTENING'S
+EMPIRICAL FORM: ONE-WAY REFINEMENT - every S2 gate flattens to
+minimal DNF terms contained in the DNF cover's term union at all
+compared steps; the reverse fails (the S2 covers are finer and
+exclusive off the witnessed state). THE WATSON'S CONSTRUCTIVE
+ROUTE'S FEED: the errs chain IS the selection's witness record - a
+describable structure (the seed-star + the Hamming-1 expansion +
+the axis tower) - the data-found form Block5j's misclassification
+obligation consumes. THE PARALLEL LEDGER: K7 (the Farkas lemma) +
+PROBE + the sweep + Block5j - FOUR tracks.
+- No P vs NP claim. Circle unchanged.
