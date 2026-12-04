@@ -129,14 +129,33 @@ def point_name(n, s):
     return 'pA%d_%s' % (n, s)
 
 
-def mem_chain(member, items, idx, name_of):
-    """the membership chain for `member ∈ items` landing at position idx:
-    idx Or.inr's then the Or.inl of a TYPED rfl (the anchor makes the
-    chain elaborate outward from the known equality)."""
-    s = 'Or.inl ((rfl : %s = %s))' % (member, name_of(items[idx]))
+def mem_theorem(name, member, cert, items, idx):
+    """the membership theorem `member ∈ cert` (items = cert's elements),
+    by idx staged Or.inr refines landing on the head case."""
+    L = ['theorem %s : %s ∈ %s := by' % (name, member, cert)]
     for _ in range(idx):
-        s = 'Or.inr (%s)' % s
-    return '(%s)' % s
+        L.append('  refine List.mem_cons.mpr (Or.inr ?_)')
+    L.append('  exact List.mem_cons.mpr (Or.inl rfl)')
+    return '\n'.join(L)
+
+
+def mem_bridge(lst, cert, cert_items, offs, name_of):
+    off_pos = [(i, s) for i, s in enumerate(cert_items) if s in offs]
+    L = []
+    for i, s in off_pos:
+        L.append('/-- The OFF point `%s` is a `%s` member (the vacuity'
+                 "bridge's leg). -/" % (s, cert))
+        L.append(mem_theorem('offPoint_%s_mem_%s' % (s, cert),
+                             name_of(s), cert, cert_items, i))
+        L.append('')
+    L.append('theorem %s_mem_%s : ∀ a ∈ %s, a ∈ %s := by' % (lst, cert, lst, cert))
+    L.append('  intro a ha')
+    for k in range(len(off_pos)):
+        L.append('  rcases List.mem_cons.mp ha with rfl | ha')
+        L.append('  · exact offPoint_%s_mem_%s' % (off_pos[k][1], cert))
+        if k == len(off_pos) - 1:
+            L.append('  · simp at ha')
+    return '\n'.join(L)
 
 
 A4 = ['0100', '0000', '1000', '1001', '0101', '1010',
@@ -223,8 +242,6 @@ def cert_defs():
     out.append('def offCert4w3 : List (List Bool) :=')
     out.append('    [%s]' % ', '.join(point_name(4, s) for s in OFF4W3))
     out.append('')
-    out.append("/-- The DEPTH OFF certs' members are cert members (the DEPTH")
-    out.append('cert contains its own OFF points — the vacuity bridge). -/')
     out.append(mem_bridge('offCert4', 'cert4', A4CERT, OFF4,
                           lambda s: point_name(4, s)))
     out.append('')
@@ -232,13 +249,9 @@ def cert_defs():
                           lambda s: point_name(5, s)))
     out.append('')
     out.append('/-- The hard ON points are cert members. -/')
-    out.append('theorem on4_mem_cert4 : on4 ∈ cert4 :=')
-    out.append('  List.mem_cons.mpr %s'
-               % mem_chain('on4', A4CERT, 2, lambda s: point_name(4, s)))
+    out.append(mem_theorem('on4_mem_cert4', 'on4', 'cert4', A4CERT, 2))
     out.append('')
-    out.append('theorem on5_mem_cert5 : on5 ∈ cert5 :=')
-    out.append('  List.mem_cons.mpr %s'
-               % mem_chain('on5', A5CERT, 2, lambda s: point_name(5, s)))
+    out.append(mem_theorem('on5_mem_cert5', 'on5', 'cert5', A5CERT, 2))
     out.append('')
     out.append("/-- The OFF points' sat pins, packaged (the vacuity bridge's")
     out.append('consumed form). -/')
@@ -248,20 +261,6 @@ def cert_defs():
     out.append(sat_off_lemma('hsat_off5', 'offCert5', A5CERT, OFF5,
                              lambda s: 'sat5_%s' % s))
     return '\n'.join(out)
-
-
-def mem_bridge(lst, cert, cert_items, offs, name_of):
-    off_pos = [(i, s) for i, s in enumerate(cert_items) if s in offs]
-    L = ['theorem %s_mem_%s : ∀ a ∈ %s, a ∈ %s := by' % (lst, cert, lst, cert),
-         '  intro a ha']
-    for k in range(len(off_pos)):
-        L.append('  rcases List.mem_cons.mp ha with rfl | ha')
-        L.append('  · exact List.mem_cons.mpr %s'
-                 % mem_chain(name_of(off_pos[k][1]), cert_items, off_pos[k][0],
-                             name_of))
-        if k == len(off_pos) - 1:
-            L.append('  · simp at ha')
-    return '\n'.join(L)
 
 
 def sat_off_lemma(name, lst, cert_items, offs, pin):

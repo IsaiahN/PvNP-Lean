@@ -1655,7 +1655,9 @@ theorem census_class_correct_8 :
   have hs := all_atG (fun g => g.wires.length ≤ 2 && g.wires.all (fun k => k < 8))
     censusClass8 census8_support_true i hi
   rw [hgi] at hs
-  exact bool_and_eq_true.mp hs
+  have hp := bool_and_eq_true.mp hs
+  exact (And.intro (of_decide_eq_true hp.1)
+    (fun i hi => of_decide_eq_true (List.all_eq_true.mp hp.2 i hi)))
 
 theorem syntMatch6_ok_true : (syntMatch6.all (fun k => k < censusClass6.length)) = true := by
   decide
@@ -1754,11 +1756,54 @@ theorem certLab6_ok : (List.range 5).all (fun k =>
 
 theorem certLab6_at (k : Nat) (hk : k < 5) :
     atB certLab6 k = satOfBits (cert6s2.getD k []) :=
-  beq_iff_eq.mp (all_atD (fun k => atB certLab6 k == satOfBits (cert6s2.getD k []))
-    (List.range 5) 0 certLab6_ok k hk)
+  by
+    have h := all_atD (fun k => atB certLab6 k == satOfBits (cert6s2.getD k []))
+      (List.range 5) 0 certLab6_ok k hk
+    have hget : (List.range 5).getD k 0 = k := range5_getD k hk
+    rw [hget] at h
+    exact beq_iff_eq.mp h
 
 theorem pt6_mem (k : Nat) (hk : k < 5) : cert6s2.getD k [] ∈ cert6s2 :=
   getD_mem cert6s2 [] k hk
+
+/-- The range-3 bridge (the s = 1 label lemmas). -/
+theorem range3_getD (k : Nat) (hk : k < 3) : (List.range 3).getD k 0 = k := by
+  match k with
+  | 0 => decide
+  | 1 => decide
+  | 2 => decide
+  | k' + 3 => exact absurd hk (by omega)
+
+/-- The range's getD at an in-bounds index (the small bridge the label lemmas
+consume; the 0–4 branches decide, the over-length branch closes on `hk`). -/
+theorem range5_getD (k : Nat) (hk : k < 5) : (List.range 5).getD k 0 = k := by
+  match k with
+  | 0 => decide
+  | 1 => decide
+  | 2 => decide
+  | 3 => decide
+  | 4 => decide
+  | k' + 5 => exact absurd hk (by omega)
+
+/-- The range-15 bridge (the n = 8 label lemmas). -/
+theorem range15_getD (k : Nat) (hk : k < 15) : (List.range 15).getD k 0 = k := by
+  match k with
+  | 0 => decide
+  | 1 => decide
+  | 2 => decide
+  | 3 => decide
+  | 4 => decide
+  | 5 => decide
+  | 6 => decide
+  | 7 => decide
+  | 8 => decide
+  | 9 => decide
+  | 10 => decide
+  | 11 => decide
+  | 12 => decide
+  | 13 => decide
+  | 14 => decide
+  | k' + 15 => exact absurd hk (by omega)
 
 /-- The s = 1 rung's certificate points at n = 6. -/
 def pt6s1_0 : List Bool := [false, true, false, false, false, false]
@@ -1786,8 +1831,12 @@ theorem certLab6s1_ok : (List.range 3).all (fun k =>
 
 theorem certLab6s1_at (k : Nat) (hk : k < 3) :
     atB certLab6s1 k = satOfBits (cert6s1.getD k []) :=
-  beq_iff_eq.mp (all_atD (fun k => atB certLab6s1 k == satOfBits (cert6s1.getD k []))
-    (List.range 3) 0 certLab6s1_ok k hk)
+  by
+    have h := all_atD (fun k => atB certLab6s1 k == satOfBits (cert6s1.getD k []))
+      (List.range 3) 0 certLab6s1_ok k hk
+    have hget : (List.range 3).getD k 0 = k := range3_getD k hk
+    rw [hget] at h
+    exact beq_iff_eq.mp h
 
 theorem pt6s1_mem (k : Nat) (hk : k < 3) : cert6s1.getD k [] ∈ cert6s1 :=
   getD_mem cert6s1 [] k hk
@@ -1857,13 +1906,21 @@ theorem certLab8s3_ok : (List.range 15).all (fun k =>
 
 theorem certLab8s2_at (k : Nat) (hk : k < 15) :
     atB certLab8s2 k = satOfBits (cert8s2.getD k []) :=
-  beq_iff_eq.mp (all_atD (fun k => atB certLab8s2 k == satOfBits (cert8s2.getD k []))
-    (List.range 15) 0 certLab8s2_ok k hk)
+  by
+    have h := all_atD (fun k => atB certLab8s2 k == satOfBits (cert8s2.getD k []))
+      (List.range 15) 0 certLab8s2_ok k hk
+    have hget : (List.range 15).getD k 0 = k := range15_getD k hk
+    rw [hget] at h
+    exact beq_iff_eq.mp h
 
 theorem certLab8s3_at (k : Nat) (hk : k < 15) :
     atB certLab8s3 k = satOfBits (cert8s3.getD k []) :=
-  beq_iff_eq.mp (all_atD (fun k => atB certLab8s3 k == satOfBits (cert8s3.getD k []))
-    (List.range 15) 0 certLab8s3_ok k hk)
+  by
+    have h := all_atD (fun k => atB certLab8s3 k == satOfBits (cert8s3.getD k []))
+      (List.range 15) 0 certLab8s3_ok k hk
+    have hget : (List.range 15).getD k 0 = k := range15_getD k hk
+    rw [hget] at h
+    exact beq_iff_eq.mp h
 
 theorem pt8s2_mem (k : Nat) (hk : k < 15) : cert8s2.getD k [] ∈ cert8s2 :=
   getD_mem cert8s2 [] k hk
@@ -1897,8 +1954,12 @@ theorem certLab8s1_ok : (List.range 3).all (fun k =>
 
 theorem certLab8s1_at (k : Nat) (hk : k < 3) :
     atB certLab8s1 k = satOfBits (cert8s1.getD k []) :=
-  beq_iff_eq.mp (all_atD (fun k => atB certLab8s1 k == satOfBits (cert8s1.getD k []))
-    (List.range 3) 0 certLab8s1_ok k hk)
+  by
+    have h := all_atD (fun k => atB certLab8s1 k == satOfBits (cert8s1.getD k []))
+      (List.range 3) 0 certLab8s1_ok k hk
+    have hget : (List.range 3).getD k 0 = k := range3_getD k hk
+    rw [hget] at h
+    exact beq_iff_eq.mp h
 
 theorem pt8s1_mem (k : Nat) (hk : k < 3) : cert8s1.getD k [] ∈ cert8s1 :=
   getD_mem cert8s1 [] k hk
