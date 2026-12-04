@@ -19351,3 +19351,21 @@ the S2-side (Block5q resuming). THE LANES: Block5q (the compile
 resume) + G2-PREP (the instrument) + SWEEP4 (s=20-24) + sweep3's 
 s=19 child + BLOCK5W (the S0 prep) - five tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 538 - THE SELF-AUDIT PROTOCOL RUN (the eight checks): (1) THE
+LANDING CHECK: the run-537 stamp pushed (02e2849); no new
+subagent landings (Block5q, G2-PREP, Block5w in flight). (2) THE
+BUNDLED-QUESTIONS SCAN: clean. (3) THE WATSON TRIGGER: not
+triggered. (4) THE FRESHNESS SELF-CHECK: the heartbeat JUST
+refreshed (aut_240bbbaa2001uRiW8aTJW0m8CK carries the state
+through run 537; the incoming prompt's stale run-532 header
+raced the refresh - no re-refresh). (5) THE PARALLEL-SLOT CHECK:
+the board FULL - five tracks (Block5q, G2-PREP, Block5w, sweep4
+x3, sweep3's s=19 child). (6) THE TIME AUDIT: THE SWEEP4 TREE
+HEALTHY AT THE PATCHED PACE (three children ~0.9-1.2 GB; s=22
+projected ~182 min remaining at 9.2s/step last-10; s=20 ~185 min
+at 9.3s/step - THE GREEDY-FIRST PACE AT THE MID-DEEP RUNGS, an
+order faster than s=19's 95s/step; no OOM-GUARD waits yet - the
+builds passing under the floor). (7) THE HICCUPS ASSESSMENT: no
+new hiccups. (8) THE LONG-HORIZON CHECK: no unsplit grinds.
+- No P vs NP claim. Circle unchanged.
