@@ -18952,3 +18952,52 @@ thing below the window out of scope. THE LANES: K7 (the integra-
 tion compile) + Block5q (S2-ROUTEB) + Block5v (G1 - the class-
 exact upgrade) + the sweep (3 workers) - the board's tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 527 - SUBAGENT G1 LANDED (verified by the MAIN: Block5v.lean
+exit 0, zero errors/warnings/sorries, nothing existing touched,
+module B5V) - THE CLASS-EXACT UPGRADE: THE FORALL-DISCHARGE'S
+BREAKDOWN PIECE G1 BANKED (the highest value-per-session piece:
+the schema form upgraded from hypothesis-form to class-exact).
+WHAT CLOSED (all PROVEN, kernel-checked): (1) THE FUNCTION
+IDENTITY dag_function_identity: evalDag c a = orEvalR
+(reachLeafList c) a - a DAG circuit's function = the flat OR of
+its reachable MidRich leaves' evals; the engine: the strictly-
+decreasing flow relation FlowL -> dagValOf_flow (the resolution-
+chain induction riding the banked dagLookup_coherent) ->
+flow_reach (the chain's edges exactly ReachL.step's consumption
+edges) -> the banked reachDag_sound for the converse half; the
+unreachable gates and pure-wire refs contribute nothing;
+membership corollary dag_function_identity_iff. (2) THE PADDING
+CLOSURE padding_closure: every OR-function over <=(s+1) MidRich
+leaves lifts to an exactly-(s+1)-gate DAG by dead-leaf padding
+(padDag: function preserved, size padded, real leaves REACHABLE,
+dead leaves UNREACHABLE). (3) dag_fn_class_exact: THE HEADLINE -
+together with reachLeafList_length, the two closure directions
+close BOTH DIRECTIONS: the cert-correct size-(s+1) DAG functions
+ARE EXACTLY the <=(s+1)-leaf OR-functions correct on cert - the
+breakdown's EXACTLY, kernel-checked. (4) THE CLASS-EXACT UPGRADE
+misclass_class_exact + selDagOne_class_exact: the corrected
+census's OR-function datum (OrFnDatum) SUPPLIES SelDagOne
+outright - the forall-over-all-Ac0Dag REDUCES to the class-level
+forall. (5) THE CLASS-EXACT WINDOWS: the six sampled windows
+re-banked per-window at the census's own class level (no more
+DAG-encoding hypothesis-form): (6,2)/(6,3) at 110000; (8,2) at
+10101001 (FULL reading; primary cell EMPTY - vacuous under F-A3,
+never a datum); (8,3) at 10101001; the A5 w=1 rung-1 step at
+10100000 in both cert readings; packaged in
+windows_class_exact_discharge. THE HONEST PINS: per-window
+class-exact, NEVER uniform (the schema form's standing; the
+uniform forall-discharge's U_CERT and U_PARAM stand as the
+breakdown priced them; the s=1 wall at the census w<=2 class
+remains the named class-dependent absence F-A2/F-A4); the
+repaired-pair generality (misclassDag) strictly stronger than the
+one clause, never consumed by the step (B5U's F3 finding); the
+0-mismatch cross-check (dag_supply.json: 108,203/1,018,507/595
+checks; 1200 sampled DAGs; 300 lift checks) the confidence datum,
+this file the bank. THE SELDAG FORALL-DISCHARGE'S STATUS AFTER
+G1: the schema form CLASS-EXACT at the sampled windows; the
+remaining: the cert-shape push (G4, priced LAST) + the uniform
+re-scope (s >= 2 + the track's own family, the s=1 wall named).
+THE LANES: K7 (the final verification compile) + Block5q
+(S2-ROUTEB) + the sweep (3 workers).
+- No P vs NP claim. Circle unchanged.
