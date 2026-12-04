@@ -43,7 +43,7 @@ theorem headSigOk6_extract (i : Nat) (hi : i < censusClass6.length) :
     ((headSig6.getD i []).getD 2 false = midEvalR (atG censusClass6 i) (cert6s2.getD 2 []) ∧
     ((headSig6.getD i []).getD 3 false = midEvalR (atG censusClass6 i) (cert6s2.getD 3 []) ∧
     ((headSig6.getD i []).getD 4 false = midEvalR (atG censusClass6 i) (cert6s2.getD 4 []) ∧
-    (headSig6.getD i []).getD 5 false = midEvalR (atG censusClass6 i) p6))))) := by
+    (headSig6.getD i []).getD 5 false = midEvalR (atG censusClass6 i) p6)))) := by
   have h := B5L.all_extract
     (fun e => (e.2.getD 0 false == midEvalR e.1 (cert6s2.getD 0 [])) &&
       ((e.2.getD 1 false == midEvalR e.1 (cert6s2.getD 1 [])) &&
@@ -64,7 +64,7 @@ theorem restSigOk6s2_extract (j : Nat) (hj : j < restIdx6s2.length) :
     ((restSig6s2.getD j []).getD 2 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) (cert6s2.getD 2 []) ∧
     ((restSig6s2.getD j []).getD 3 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) (cert6s2.getD 3 []) ∧
     ((restSig6s2.getD j []).getD 4 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) (cert6s2.getD 4 []) ∧
-    (restSig6s2.getD j []).getD 5 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) p6))))) := by
+    (restSig6s2.getD j []).getD 5 false = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) p6)))) := by
   have h := B5L.all_extract
     (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) &&
       ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) &&

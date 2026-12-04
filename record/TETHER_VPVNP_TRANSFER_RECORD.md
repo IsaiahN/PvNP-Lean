@@ -21267,3 +21267,56 @@ machinery import from ProbeMach). THE COMPILE LAUNCHED plainly
 EXPECTATION: ~700 chunk decides x seconds each - bounded per
 decide, the peak well under the ceiling if the transients behave.
 - No P vs NP claim. Circle unchanged.
+
+RUN 598 - TWO LATENT PARSE BUGS FOUND AND FIXED + THE RECOMPILE.
+(1) THE EXTRACT-LEMMA PAREN BUG: both extract statements
+(headSigOk6_extract at lines 40-46, restSigOk6s2_extract at 61-67)
+carry ONE EXTRA CLOSE (24 closes vs 23 opens; 36 vs 35 -
+programmatically counted) - A LATENT BUG IN THE ORIGINAL EMISSION,
+never caught because every build died at the base module before
+reaching the data content; the dataA copy carries the same bug
+(the same emission source). THE FIX: one close removed from each
+trailing run (scripts/fix_extract_parens.py). (2) THE OOM PANIC:
+the v4 compile, after the parse errors, continued and lake hit
+INTERNAL PANIC: out of memory - the memory pressure point is in
+the heavy sections; the recompile will show how far the getD-form
+gets. THE RECOMPILE LAUNCHED (bdatafix5, background
+sh_2430d36e3001317UG3LcpQ8TSr). THE DEFERRED STAMPS: runs 597-598
+are in the local record; the push retries after the compile frees
+memory (the git OOM at run 597's push).
+- No P vs NP claim. Circle unchanged.
+
+RUN 599 - THE ORPHAN DISCOVERED AND KILLED + THE CLEAN RERUN.
+(1) THE MEMORY THIEF: PID 3436 - the bdatafix3 compile's ORPHANED
+lean child (46.6 GB, alive since 15:21 - its shell had completed
+but the child survived) - it was working on the SINCE-SUPERSEDED
+paren-broken file (waste) and had driven the machine to 2.2 GB
+free, causing bdatafix4/bdatafix5 to OOM AT STARTUP (lake's
+INTERNAL PANIC before any output). KILLED. Free RAM restored:
+43.4 GB. THE bdatafix3 SHELL completed retroactively (EXIT:-1 -
+the kill). (2) THE TOOLING LESSON: a background shell's
+completion does NOT guarantee its child processes died - THE
+ORPHAN CHECK (the lean-process census before every compile
+launch) is the new standing pre-compile step. (3) THE CLEAN
+RERUN: bdatafix6 launched (the current v4 file with the two
+extract-lemma paren fixes + the full machine).
+- No P vs NP claim. Circle unchanged.
+
+RUN 600 - THE SECTION-PIECE AUDIT COMPLETE (the precompile
+treatment applied - the user's direction: treat them precompile).
+THE AUDIT: all seven section pieces (ProbeQ_s2/s3/s4/sa/sb/sc/sd,
+518-1375 KB each) carry ***ZERO by-decides*** - no monolithic
+decide disease; the 11/5 map/zipW uses are in definitions and
+consumer patterns, not decided terms; the imports are the ladder
+modules only (Statement/BridgeAc0/R/Block5c/f/j/l + Mathlib - NO
+Block5qData dependency). THE READING: their earlier kills (qs2 at
+16 GB/534s) were the OLD CEILING on tactic-heavy elaboration of
+the 518-1375 KB files - the user's 35 GB budget covers them
+directly; NO chunking needed; they compile as-is after bdatafix6.
+THE REMAINING PIPELINE: bdatafix6 (running, ~19 GB, healthy) ->
+the seven section compiles (serialized by memory, each at the 35
+GB budget) -> the Block5q.lean reassembly -> the final
+verification + the axiom audit -> THE ASSEMBLY SPAWNS -> step 3's
+line. THE PUSH: retried this beat (the free RAM 29.5 GB allows
+git's allocation).
+- No P vs NP claim. Circle unchanged.
