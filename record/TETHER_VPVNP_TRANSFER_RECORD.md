@@ -19162,3 +19162,31 @@ DONE; step 2 awaiting the sweep's rows (the relaunch grinding
 with the OOM guard); step 3 one line from SelC (gated on step
 2's checks); steps 4's machinery banked; step 5 gated on 4.
 - No P vs NP claim. Circle unchanged.
+
+RUN 532 - THE SELF-AUDIT PROTOCOL RUN (the eight checks) + THE
+HEARTBEAT REFRESHED (the freshness self-check fired: the header
+run 527 vs the record 531 - >3 stale; and the state changed
+substantially): (1) THE LANDING CHECK: K8's landing verified by
+the MAIN (Block2 exit 0, the target sorry GONE) and banked at
+run 531 - STEP 1 DONE; Block5q + G2-PREP in flight; the sweep
+relaunched and grinding. (2) THE BUNDLED-QUESTIONS SCAN: clean.
+(3) THE WATSON TRIGGER: not triggered (K8's grind landed; no
+stalled joints). (4) THE FRESHNESS SELF-CHECK FIRED -> THE
+HEARTBEAT REFRESHED (carrying STEP 1 DONE + the sweep's OOM-fix
+relaunch). (5) THE PARALLEL-SLOT CHECK: K8's landing freed a
+slot - the two queued follow-ups (the NAT-premise check, the
+coupling-relaxed premise) lack precise in-context specs, so PER
+THE NO-WILD-GOOSE-CHASE RULE the slot holds for the next beat's
+landings (Block5q's Route-B discharge and the G2 pin each spawn
+their own follow-ups). THE SWEEP HEALTH CHECK: FIVE python
+processes (the parent + 3 children at 1.7-2.0 GB each + a
+bootstrap at 400 MB; the envelope healthy - the OOM guard's
+floor holds; OUTPATH still 29 rows - the first resolution
+pending). (6) THE TIME AUDIT: the relaunched sweep ~1 cycle in;
+no new long-runners. (7) THE HICCUPS ASSESSMENT: no new hiccups
+(the OOM death diagnosed + patched + committed last beat, run
+530). (8) THE LONG-HORIZON CHECK: no unsplit grinds. THE LADDER:
+STEP 1 DONE; step 2 awaiting the sweep's rows; step 3 one line
+from SelC (gated on step 2); steps 4's machinery banked; step 5
+gated on 4.
+- No P vs NP claim. Circle unchanged.
