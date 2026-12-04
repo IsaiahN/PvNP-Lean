@@ -61,7 +61,7 @@
 <div class="pvnp-hub">
   <div class="hub-inner">
     <h1>PvNP Lean</h1>
-    <p class="hub-sub">The receipt layer of the tether record: a ladder of small statements about SAT and DNF proxy circuits, each either machine-checked in Lean 4 or explicitly priced. 456 stamped runs. Nothing here claims P = NP either way.</p>
+    <p class="hub-sub">The receipt layer of the tether record: a ladder of small statements about SAT and DNF proxy circuits, each either machine-checked in Lean 4 or explicitly priced. 473 stamped runs. Nothing here claims P = NP either way.</p>
     <div class="grid">
       <a class="card" href="why.html">
         <h2><span class="tag doc">Why</span> Why This Program Exists</h2>
@@ -75,7 +75,7 @@
 
       <a class="card" href="record.html">
         <h2><span class="tag doc">Record</span> The Derivation Record</h2>
-        <p>All stamped runs: what was found, what was wrong, what would reverse it. Runs 106-456 plus the early lineage.</p>
+        <p>All stamped runs: what was found, what was wrong, what would reverse it. Runs 106-473 plus the early lineage.</p>
       </a>
 
       <a class="card" href="census.html">
@@ -133,6 +133,11 @@
         <p>B6: the rung's next increments priced after BR3-b - the width-unrestricted attacker BR3-c-alpha, the window-widening weak-duality pipeline BR3-c-beta, the depth-3 invariant side BR3-d, and the falsifiers for each.</p>
       </a>
 
+      <a class="card" href="bridge_s3_pricing.html">
+        <h2><span class="tag doc">Paper</span> The S3 Pricing</h2>
+        <p>B6/S3: the crossing's map - the class gap at the general De Morgan DAG (unbounded composition depth, shared fan-out, the first gate-wire), the three routes priced (A the flattening's exponential blow-up, B the direct antichecker, C the rung-by-rung ladder), the barriers sharpened for S3, and the incremental receipt ladder S3-D1/D2/D3.</p>
+      </a>
+
       <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/BridgeUnrestricted.lean">
         <h2><span class="tag doc">Lean</span> BridgeUnrestricted - BR3-c-alpha</h2>
         <p>The width-unrestricted attacking side banked: the junk-zero normalization (normRow, the eval identity from patIdx's actual semantics), the transport with the richWidth side condition dropped, and the Ac0Circ3 full-width-or-junk dichotomy closing R3/R4.</p>
@@ -148,9 +153,24 @@
         <p>The window-widening receipt at the tau(14) edge, kernel-checked end to end from the harness bank (the 33-point core, the 528 pair-witness triples, mass 33 by decide): every 32-term DNF errs on the 339-point A-set - the tau(14) &gt;= 33 edge now a Lean receipt - riding the transport to the S2 side at all five exact corners s*2^w = 32. No solver-trusted numbers anywhere.</p>
       </a>
 
+      <a class="card" href="record.html">
+        <h2><span class="tag doc">Lean</span> The Class Proof - Three Windows</h2>
+        <p>The weak-duality pipeline's receipt class, banked at three windows: tau(14) &gt;= 33 (ReceiptTau14, the all-1 dual), tau(12) &gt;= 10 (ReceiptTau12's s=9 rung, mass 10 &gt; 9) and tau(10) &gt;= 13 (ReceiptTau10's s=12 rung, mass 25 &gt; 2*12) - each carrying the polarity glue `err_unconditional_of`, riding WeakDual's counting core and WeakDualExt's scaled extension (the fractional duals scaled x2 integral), zero sorries, every number kernel-checked from the harness bank.</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/ReceiptTau12.lean">
+        <h2><span class="tag doc">Lean</span> ReceiptTau12 - The n=12 Window</h2>
+        <p>Both n=12 rungs banked: the s=9 rung (the all-1 dual, 45/45 pair witnesses, mass 10 &gt; 9 - every 9-term DNF errs, tau(12) &gt;= 10) and the s=10 rung (the FRACTIONAL dual nu* = 10.5, scaled x2 integral, the load bound &lt;= 2 carried by the 68/68 heavy-pair + 10/10 light-triple witnesses, mass 21 &gt; 2*10 - tau(12) &gt;= 11), with the brute-force 3^12 cross-check agreeing. Zero sorries.</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/ReceiptTau10.lean">
+        <h2><span class="tag doc">Lean</span> ReceiptTau10 - The n=10 Window</h2>
+        <p>The n=10 ladder's receipt at the s=12 rung: the FRACTIONAL dual nu* = 12.5, scaled x2 integral (weights 1 and 2), the pairwise hypothesis incomplete over the full core (141/153 - the F-datum pairs exhibited) so the load bound &lt;= 2 rides the 98/98 heavy-pair witnesses plus the 165/165 light-triple Btwn3 witnesses - every 12-term DNF errs on the 90-point A-set, tau(10) &gt;= 13, the 3^10 brute-force agreeing. Zero sorries.</p>
+      </a>
+
       <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/record/data">
         <h2><span class="tag data">Data</span> The Instrument and Data Banks</h2>
-        <p>The harness banks behind the new receipts and rungs: weak_dual_pairs_n10/12/14.json (the dual-window sweeps), d_checker_results.json (the D1/D2/D3 depth-conditional verdicts), d16_analyzer_results.json (the n=16 A-set analyzer), antimult_check.json (the non-vacuity fork), tau_lit_census_rerun.json, and pairing_graph_n12s10.json - with the instruments (d_checker, d16_analyzer, antimult_check, weak_dual_pairs) in runs/instruments.</p>
+        <p>The harness banks behind the new receipts and rungs: weak_dual_pairs_n10/12/14.json (the dual-window sweeps), d_checker_results.json (the D1/D2/D3 depth-conditional verdicts), d16_analyzer_results.json (the n=16 A-set analyzer), antimult_check.json (the non-vacuity fork), tau_lit_census_rerun.json, pairing_graph_n12s10.json (the (12,10) pairing graph), s2_sweep_results.json (the S2 census: 6 runs at n = 6/8, all WITNESS, the flatten-shadow check clean) and s2_placement.json (the placement analysis: the escape at n = 8, P = 7 &gt; 6) - with the instruments (d_checker, d16_analyzer, antimult_check, weak_dual_pairs, pairing_graph, s2_sweep, s2_placement, weak_dual_receipts_gen) in runs/instruments.</p>
       </a>
 
       <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/Block5c.lean">
@@ -165,7 +185,17 @@
 
       <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/Block5e.lean">
         <h2><span class="tag doc">Lean</span> Block5e - The Route B Scaffold</h2>
-        <p>The transfer engine (termSat_congr, dnfVal_congr_ball, misclass_of_headLocked), the free radius data 2k < n, and the three named helpers D1/D2/D3 each keyed to its empirical datum.</p>
+        <p>The transfer engine (termSat_congr, dnfVal_congr_ball, misclass_of_headLocked), the free radius data 2k &lt; n, and the three named helpers D1/D2/D3 each keyed to its empirical datum.</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/Block5g.lean">
+        <h2><span class="tag doc">Lean</span> Block5g - The Depth-4 Mirror (S3-D1)</h2>
+        <p>The depth-4 class's step machinery, BR3-d's mirror one layer up, zero sorries: the D4 encoding + the two-layer congruence evalD4_congr_head, the F4 biconditional, the step certInvD4_extend, the SelD4 packaging and both conditional closures - AND THE HONEST CONTAINMENT SURPRISE: every depth-4 gate evaluates identically to a flat truth-table gate (resistsD4_of_resistsRich), so at the gate-count measure the whole D4 class sits inside S2 - the extra layer is priced (the inner budget), not class-widening; the genuinely new content waits at the sharing (S3-D2).</p>
+      </a>
+
+      <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/Block2.lean">
+        <h2><span class="tag doc">Lean</span> Block2 Section 9 - The Flatness Theorem</h2>
+        <p>The stall-side's proven boundary: under the fractional rungs' pairing premise the support is FLAT (pairRank_flat - every positive weight equals the cap, by the rank-minimal obligated entry), the flat mass is a cap-multiple, and the fractional parity is impossible - so stall_failure_explained_pairing closes with zero sorries yet is UNSATISFIABLE at every fractional rung (the premise self-refutes; the (12,10) data's directed 3-cycle among the three half-weight points is exactly the shape). The charge machinery is banked for the next premise.</p>
       </a>
 
       <a class="card" href="https://github.com/IsaiahN/PvNP-Lean/blob/main/lean/LeanReceipts/Bridge.lean">

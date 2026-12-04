@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The S3 Pricing - PvNP Lean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pvnp.css">
+</head>
+<body>
+<div class="pvnp-banner" id="pvnp-banner">
+  <span class="q">P = NP ?</span>
+  <span class="a">OPEN - ACTIVELY WORKED</span>
+  <span class="spill closed">CLOSED: RUNGS 1-5 + n=8 CEILING</span>
+  <span class="spill data">CLOSED: n=10 COLLAPSE (MIN DNF 13)</span>
+  <span class="spill progress">CURRENT: S=12 WITNESS ASSEMBLY</span>
+  <span class="note">no proof exists in either direction in this repository - every closed row links its machine-checked proof</span>
+</div>
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+<nav class="pvnp-sidebar" id="pvnp-sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
+  <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
+  <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
+  <a class="navlink" href="problem_space_graph.html"><span class="ico">▤</span><span class="label">Problem Space Graph</span></a>
+  <a class="navlink" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
+  <a class="navlink" href="proto_instrument.html"><span class="ico">◔</span><span class="label">Proto Instrument</span></a>
+  <a class="navlink" href="record.html"><span class="ico">≡</span><span class="label">Record</span></a>
+  <a class="navlink" href="census.html"><span class="ico">▦</span><span class="label">Census</span></a>
+  <a class="navlink" href="receipts.html"><span class="ico">✓</span><span class="label">Receipts</span></a>
+  <a class="navlink" href="truth_table.html"><span class="ico">⊞</span><span class="label">Truth Table</span></a>
+  <a class="navlink" href="reversers.html"><span class="ico">⇄</span><span class="label">Reversers</span></a>
+  <div class="side-sep"></div>
+  <div class="rail-link-title">GitHub</div>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Repository ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/issues" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Issues ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/discussions" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Discussions ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean#readme" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> About and method ↗</a>
+  <div class="side-foot">
+    <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
+  </div>
+</nav>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
+<main class="pvnp-doc">
+<h1>The S3 Pricing</h1>
+<h2>B6 / S3 - THE PRICING OF THE GENERAL-CIRCUIT RUNG - the paper-form</h2>
+<h3>pricing the S2 -&gt; S3 step: the s-size De Morgan DAG class, the bridge's honest target, the rung where the complexity content actually lives</h3>
+<p><strong>Provenance:</strong> <code>bridge_circuit_substrate_paper_form.md</code> (the substrate ladder's S3</p>
+<p>definition: the s-size general circuit over {AND2, OR2, NOT}, unrestricted fan-out, the</p>
+<p>De Morgan DAG class, census-shaped receipts only; S4/TC0 named and deprioritized; and the</p>
+<p>barrier assessment: at S3 the deliverable is a witness-set statement for a FIXED language,</p>
+<p>never a function-property) is the discipline this document prices under. <code>Block5f.lean</code></p>
+<p>(BR3-d, BANKED, zero sorries) is the S2 invariant-side's step machinery the pricing builds</p>
+<p>on: the transfer engine <code>evalRich_congr_head</code>, the errs-set <code>errsSetAC0</code> with both</p>
+<p>membership directions, the condition-F biconditional <code>defPairF3_iff</code> (closing exactly as</p>
+<p>far as the S0 form), the placement hypothesis-forms (<code>TailHeadLockedS2</code> /</p>
+<p><code>RestHeadLockedS2</code> / <code>PairHeadLockedS2</code>, never theorems, the escape kernel-checked as data:</p>
+<p><code>escapeGate</code> reads wire 7 &gt; 6 = two_k_deep), the step <code>certInvAC0_extend</code> conditional on</p>
+<p>exactly the selection load <code>hF</code>, and the <code>SelAC0</code> packaging + both conditional closures</p>
+<p>(<code>trackInvAC0_all_conditional</code> / <code>trackInvAC0_all_from_one_conditional</code>). The S2 side now</p>
+<p>mirrors the S0 shape (Block5c's <code>certInvC_extend</code>, Block5d's <code>SelC</code>, Block5e's Route B</p>
+<p>scaffold); this document prices what the MIRROR does and does not buy at the next rung.</p>
+<p><code>BridgeAc0R.lean</code> + <code>BridgeAc0.lean</code> supply the S1/S2 encodings, the measures, and the exact</p>
+<p>flattening (<code>flattenRich_length_le</code>: <code>s * 2^w</code>). <code>record/data/s2_sweep_results.json</code></p>
+<p>supplies the S2 census data (6 runs at n = 6/8, s = 1..3, ALL WITNESS, flatten-shadow 0</p>
+<p>mismatches, the realized escape: at n = 8, tip <code>10101000</code>, k_deep = 3, two_k_deep = 6,</p>
+<p><code>P_gate_deepest_wire_read = 7 &gt; 6</code>, <code>gates_reading_past_tip = 1</code>).</p>
+<p>**FILTERS-LEVEL PLAN ONLY. There is NO P = NP claim and NO P != NP claim of any kind here or</p>
+<p>downstream; every schema, route, class and price below is a FILTER, an instrument for</p>
+<p>reading the receipts, never a claim about SAT or circuits. A rung that fails is a banked</p>
+<p>negative. The toy/filter status is explicit throughout: every receipt is a TOY-LANGUAGE</p>
+<p>receipt (H-ENC undischarged), the certificates are per-n nonuniform point sets (H-UNIF), S4</p>
+<p>is NOT re-opened.**</p>
+<hr>
+<h3>1. WHERE THE LADDER STANDS</h3>
+<p>The invariant-side's step machinery now exists at three rungs, in the SAME shape:</p>
+<ul>
+<li><strong>S0 (Block5c/5d/5e):</strong> <code>CertInvC</code> / <code>defPairF</code> / <code>errsSet</code>, the condition-F biconditional,</li>
+</ul>
+<p>  <code>SelC</code> + <code>trackInvC_all_conditional</code>, and the Route B scaffold (the tower + OFF-ball</p>
+<p>  forcing shape, the D1/D2/D3 helpers keyed to the sweep data).</p>
+<ul>
+<li><strong>S2 (Block5f, BR3-d):</strong> the mirror over the RICH encoding, zero sorries: the transfer</li>
+</ul>
+<p>  engine <code>evalRich_congr_head</code>, <code>errsSetAC0</code>, <code>defPairF3_iff</code>, the step</p>
+<p>  <code>certInvAC0_extend</code> (closed, conditional on exactly the selection load <code>hF</code>), <code>SelAC0</code></p>
+<p>  + both conditional closures from the banked bases (<code>trackInvAC0_zero</code> / <code>trackInvAC0_one</code>).</p>
+<ul>
+<li><strong>The transports are exact</strong> (Bridge.lean BR2; BridgeAc0R's <code>resistsRich_of_resistsC</code>,</li>
+</ul>
+<p>  pointwise eval identities, no approximation) **and the receipts bank per-window via the</p>
+<p>  pipeline** (the S0 windows n = 12/14/16 at the LP-duality tier; the S2 windows n = 6/8</p>
+<p>  enumerated exactly, the sweep's 6 runs all WITNESS with the instrument validated by the</p>
+<p>  flatten-shadow check).</p>
+<p>What S3 adds is NOT a new kind of machinery: the step's spine (errs-set, biconditional,</p>
+<p>selection load, conditional closure) is class-agnostic in FORM. What S3 adds is THE CLASS:</p>
+<p>the step's quantifier currently ranges over <code>Ac0Rich</code> (a flat gate list over literals), and</p>
+<p>the P vs NP question quantifies over the general De Morgan DAG. This document prices that</p>
+<p>quantifier change.</p>
+<h3>2. THE CLASS GAP (the honest core)</h3>
+<p>What a general s-size DAG circuit can do that the S2 depth-3 rich class cannot:</p>
+<p><strong>(a) THE DEPTH IS UNBOUNDED (the DAG's topology free).</strong> <code>Ac0Rich</code> is depth 3 by</p>
+<p>construction: literal gates, one middle layer, top OR. A DAG composes to depth d, and the</p>
+<p>d-layer composition compounds multiplicatively (a gate whose fan-ins are themselves gates</p>
+<p>reads a support that is the union of its fan-ins' supports). OPEN QUESTION (the depth</p>
+<p>transfer): the engine <code>evalRich_congr_head</code> consumes only wire-agreement per gate, so the</p>
+<p>congruence half plausibly survives depth (agreement propagates layer by layer); what is at</p>
+<p>risk is the ONE-STEP forcing geometry: the misclassification transfer</p>
+<p>(<code>misclassR_of_pairLock</code>) is a single head-lock hop from tip to ball, and the tower +</p>
+<p>OFF-ball structure is depth-3 geometry. Does the selection's misclassification clause</p>
+<p>survive a depth-d attacker, or does the transfer need a new structure per depth?</p>
+<p><strong>Falsifier:</strong> a depth-4 DAG circuit correct on a candidate certificate family at a window</p>
+<p>where the depth-3 receipt stands (the H-TRANS falsifier, measured at depth 4).</p>
+<p><strong>(b) THE GATES SHARE FAN-OUT (the DAG's re-use).</strong> <code>Ac0Rich</code> is FORMULA-shaped: every</p>
+<p>middle gate reads input literals directly and is consumed exactly once (by the top OR), so</p>
+<p><code>rich_decomp</code> holds (PROVEN): an (s+1)-gate object IS one head gate + an exactly-s-gate</p>
+<p>rest, mirroring the DNF's <code>t :: rest</code>. A DAG gate's output can feed MANY consumers, so</p>
+<p>removing a shared gate does not leave an s-gate DAG computing the rest: **the cons</p>
+<p>decomposition is FALSE in general at S3.** OPEN QUESTION (the decomposition transfer):</p>
+<p>condition F (<code>defPairF3</code>) and the step's dichotomy half (<code>defeats3_or_witness3</code> -&gt;</p>
+<p><code>certInvAC0_extend</code>) are typed against the cons shape. Does a replacement decomposition</p>
+<p>exist (a topological cut of the DAG: the shared sub-DAG below the cut + the head), and does</p>
+<p>the cut's size bookkeeping stay exact? <strong>Falsifier:</strong> an (F)-pair-shaped attack at a DAG</p>
+<p>where every gate is shared, so no cons decomposition and no exact-size cut exists.</p>
+<p><strong>(c) NOT-GATES AT INTERNAL POSITIONS.</strong> Per-gate, the S2 rich class is ALREADY more</p>
+<p>general than De Morgan: a <code>MidRich</code> gate is an ARBITRARY Boolean function of its support</p>
+<p>(the 2^w-row truth table), i.e. itself a De Morgan circuit of size O(2^w), with the price</p>
+<p>already carried by the exact flattening (<code>s * 2^w</code>). So (c) is NOT a per-gate gap; the gap</p>
+<p>is (a) + (b): the COMPOSITION DEPTH and the SHARING. OPEN QUESTION (the composition</p>
+<p>transfer): the resistance clause is worst-case pointwise, so only EXACT simulation</p>
+<p>transports (the rung paper-form's disallowed-approximation rule); does the certificate's</p>
+<p>errs-set argument transfer through composed NOT-placement, or does the certificate need new</p>
+<p>structure? <strong>Falsifier:</strong> a size-s DAG with internal NOTs correct on the candidate family</p>
+<p>at a window where the S2 receipt stands, at sizes inside the receipt's budget.</p>
+<h3>3. THE LIFT MECHANISMS (the candidate routes, priced)</h3>
+<p><strong>Route A (the simulation route).</strong> Every s-size depth-d DAG is COMPUTED by an S2-class</p>
+<p>object of size s' = the flattening's blow-up. The honest exact form in the banked</p>
+<p>vocabulary: compounding layers square the table (a gate over j fan-ins of per-layer</p>
+<p>support w reads support up to j*w, its table up to 2^(j*w) rows), so d layers flatten to a</p>
+<p>depth-3 rich object of size up to roughly s * 2^(w * f^(d-1)) at fan-in f: **the DAG's</p>
+<p>price is exponential in the composition depth.** The transport direction is CORRECT (class</p>
+<p>inclusion + an eval identity, arm-free): if the certificate resists every flattened object</p>
+<p>of size s', it resists every s-size DAG whose flattening fits. **What it does NOT give:</p>
+<p>the unblown class.** The banked receipts' budgets are tiny (A5 at fan-in 2, Cert5 at 5,</p>
+<p>A3set at 1, the pipeline's weak-duality receipts at higher s on the S0 side), so Route A</p>
+<p>covers only DAGs whose blow-up fits the budget: resistance weakens exponentially per unit</p>
+<p>of DAG size s. Route A is the honest LIFT of existing receipts, never a pricing of the DAG</p>
+<p>class itself.</p>
+<p><strong>Route B (the direct antichecker route).</strong> The certificate family resists general DAG</p>
+<p>circuits DIRECTLY: the witness-set, census-shaped form the substrate plan named (its BR4).</p>
+<p>What the certificate structure needs: the errs-set argument's transfer to the DAG's</p>
+<p>shared-fanout topology. THE KEY QUESTION: does the tower + OFF-ball structure survive, or</p>
+<p>does the general class's sharing break the packing structure? The engine half survives by</p>
+<p>form (a DAG gate also reads only its fan-in wires, so the congruence argument re-derives);</p>
+<p>the geometry half is exposed exactly as the substrate paper-form's H-TRANS states it: the</p>
+<p>forcing shape (the repair leaves a free bit, the free bit lands in the ball) is depth-3</p>
+<p>DNF-geometry, and a general circuit can cover the tip and the ball simultaneously.</p>
+<p><strong>Falsifiers:</strong> (1) a size-s DAG correct on the candidate family at a window where the</p>
+<p>restricted receipts stand (H-TRANS at S3, measured); (2) the packing break: an attack</p>
+<p>covering the tower tip AND its OFF-ball at size s where the S2 receipt's selection needed</p>
+<p>them separated; (3) the no-cut falsifier of section 2(b).</p>
+<p><strong>Route C (the S2-ladder route).</strong> Iterate the depth-widening rung by rung (depth 4, depth</p>
+<p>5, ...), one receipt class per rung per the substrate discipline: the honest incremental</p>
+<p>ladder to S3. Each rung's price = THE PLACEMENT CONDITIONS' EVOLUTION. The realized escape</p>
+<p>grows with the depth: the rows' datum at depth 3 is <code>P_gate = 7 &gt; two_k_deep = 6</code> at n = 8</p>
+<p>(ONE cover gate reading past the tip, kernel-banked as <code>escapeGate</code>; at n = 6 the escape is</p>
+<p>NOT realized, P = 2 = two_k_deep), and the D1' verdicts are FALSIFIED at EVERY sampled k</p>
+<p>(the falsifier counts 26/11/2 across k = 1/2/3 at n = 8, s = 2). The shape: the greedy</p>
+<p>covers already walk the wire frontier (steps 5-9 read wires 4, 5, 6, 7), so at depth d the</p>
+<p>expectation is that cover gates read past 2k ROUTINELY (at n = 8, past wire 6 out of 8:</p>
+<p>nearly the whole width), the placement dodge excludes the escape gates by form</p>
+<p>(<code>HeadLockedAtS2</code>), and the honest price per rung is whether the dodge leaves any (F)-pairs</p>
+<p>at all. Route C prices that, rung by rung, before the DAG is faced at once.</p>
+<h3>4. THE BARRIERS POLICING (the substrate discipline, sharpened for S3)</h3>
+<ul>
+<li><strong>NATURAL PROOFS, AT ITS SHARPEST.</strong> At S3 a constructive large useful property over the</li>
+</ul>
+<p>  function space would interact with PRGs, so the discipline's rule is absolute here: the</p>
+<p>  receipts are for the FIXED toy language SAT_n-toy's witnesses (explicit point sets,</p>
+<p>  pointwise eval, H-CONSTR carried), NEVER the property form. THE DRIFT-FALSIFIER RESTATED</p>
+<p>  FOR S3: a receipt at S3 phrased as a property of functions (any quantification over the</p>
+<p>  function space {0,1}^n -&gt; {0,1}, any distinguishing/largeness condition, any random-f</p>
+<p>  reading) is REJECTED AT REVIEW, exactly as the substrate paper-form rules. The witness-set</p>
+<p>  form is the deliverable; the drift toward the property form is itself a falsifier.</p>
+<ul>
+<li><strong>ALGEBRIZATION (the exposure is the LP arm).</strong> Route-by-route: the pipeline's</li>
+</ul>
+<p>  weak-duality receipts (the packing-mass tier) are the LP arm, flagged even demediated;</p>
+<p>  Route A's transport is arm-free (class inclusion + eval identity) but INHERITS the arm</p>
+<p>  through consumption: an S3 clause resting on LP-carried S0 receipts is only as structural</p>
+<p>  as what it consumes, and is flagged LP-arm-carried above S1 per the substrate rule (it</p>
+<p>  banks as an instrument reading, not a structural finding). Route B is Route-B-shaped</p>
+<p>  (combinatorial forcing carries the load, per the trackinvc verdict), which is exactly why</p>
+<p>  the ladder wants Route B alive at S3: it is the only route whose load is not the LP arm.</p>
+<ul>
+<li><strong>THE FORMULA-VS-CIRCUIT DISTINCTION'S ROLE.</strong> The S2 class is formula-shaped (section</li>
+</ul>
+<p>  2(b)); the sharing is where the class crosses to circuits. The honest statement of what</p>
+<p>  changes: at S2, size is additive per cons (one head + an exactly-s rest, <code>rich_decomp</code></p>
+<p>  PROVEN) and every gate's output is consumed once; at S3, gates consume gate-outputs, size</p>
+<p>  stops decomposing by cons, and an s-gate DAG can compute functions of formula size</p>
+<p>  exponential in s. Every downstream consumer of the cons shape (the dichotomy half of</p>
+<p>  <code>certInvAC0_extend</code>, condition F's pair form, the selection load <code>hF</code>'s typing) needs a</p>
+<p>  replacement at S3, and whether the witness-set certificate survives that replacement is</p>
+<p>  Route B's open question. THE CROSSING'S PRECISE LOCATION: the first gate-wire.</p>
+<ul>
+<li><strong>Relativization / Pich-Santhanam.</strong> Not touched, as at every prior rung: no oracle</li>
+</ul>
+<p>  quantification, no diagonalization, no hypothesis of a proof-system-to-circuit</p>
+<p>  implication anywhere in the ladder.</p>
+<h3>5. THE INCREMENTAL RECEIPT LADDER (the concrete sub-goals, in order)</h3>
+<ul>
+<li><strong>S3-D1: THE DEPTH-4 CLASS'S STEP MACHINERY (BR3-d's mirror at depth 4).</strong> Statement: the</li>
+</ul>
+<p>  depth-4 encoding (a second gate layer over <code>MidRich</code> gate-outputs, top OR) + the</p>
+<p>  condition-F analogue + the step + the <code>SelD4</code> packaging, mirroring Block5f verbatim with</p>
+<p>  the class widened one layer. THE PLACEMENT CONDITIONS' EVOLUTION priced from the s2_sweep</p>
+<p>  datum: at depth 3 the escape is realized at n = 8 (P = 7 &gt; 6, one gate past the tip) and</p>
+<p>  NOT at n = 6; at depth 4 the escape-shape expectation is per Route C (past-2k reads</p>
+<p>  routine), and D1's placement hypothesis-form is stated depth-conditionally in k, never</p>
+<p>  flat, with the escape exhibit re-derived at the new layer. DEPENDS ON: BridgeAc0R +</p>
+<p>  Block5f (the rich engine, the errs-set layer). FALSIFIER: a depth-4 cover gate reading</p>
+<p>  wire &gt;= 2k at a sampled k where NO k survives the dodge (the placement hypothesis dying</p>
+<p>  outright, a banked negative), and the H-TRANS-at-depth-4 falsifier of section 2(a).</p>
+<p>  PRICE: 2-3 sessions to state (the encoding, the congruence over two layers, the step +</p>
+<p>  packaging), census-gated and open-ended to discharge.</p>
+<ul>
+<li><strong>S3-D2: THE SHARING'S INTRODUCTION (the first genuinely circuit-shaped class).</strong></li>
+</ul>
+<p>  Statement: a two-gate DAG whose gate-1 output feeds gate-2 (the first gate-wire), the</p>
+<p>  congruence engine re-derived over the gate-wire (agreement on input wires forces</p>
+<p>  agreement on gate-1's output, hence on gate-2's evaluation), and THE ERRS-TRANSFER'S</p>
+<p>  HONEST TEST: does condition F survive without <code>rich_decomp</code>'s cons shape, via a cut</p>
+<p>  decomposition? DEPENDS ON: S3-D1's engine work. FALSIFIER: an (F)-pair with no</p>
+<p>  cons-or-cut decomposition at exact size (section 2(b)); a shared-gate cover correct on</p>
+<p>  the candidate family where the S2 receipt stands. PRICE: 2 sessions to state (the</p>
+<p>  gate-wire encoding + the congruence + the decomposition's honest replacement attempt);</p>
+<p>  the replacement's failure is a banked negative that prices Route B's geometry honestly.</p>
+<ul>
+<li><strong>S3-D3: THE GENERAL DAG STATEMENT (the witness-set form).</strong> Statement: the G_CKT schema</li>
+</ul>
+<p>  censused at the toy ground (the BR2/BR4 template: enumerate, dedup by function,</p>
+<p>  target-check at n &lt;= 5, the catalog wall), census-shaped receipts ONLY, never claimed.</p>
+<p>  DEPENDS ON: S3-D1 + S3-D2 landing the schema's clauses on the restricted substrates.</p>
+<p>  FALSIFIER: a size-s general DAG correct on the candidate family at a window where the</p>
+<p>  restricted receipts stand (the substrate paper-form's BR4 falsifier, measured). PRICE:</p>
+<p>  the census instrument first (harness session), then per-window receipts at the census's</p>
+<p>  windows; NO bound is claimed, the deliverable is the census + the named exposure.</p>
+<h3>6. WHAT THIS DOCUMENT DOES NOT CLAIM</h3>
+<ul>
+<li>This is a FILTERS-level plan. No P vs NP claim is made, implied, approached, or priced.</li>
+</ul>
+<p>  The toy/filter status is explicit: every receipt below S3-D3's census is a TOY-LANGUAGE</p>
+<p>  receipt (H-ENC undischarged), the certificates are per-n nonuniform point sets (H-UNIF:</p>
+<p>  no generator, no uniform family, the Kabanets-Cai hinge not triggered), and S4/TC0 stays</p>
+<p>  deprioritized with no receipt class opened.</p>
+<ul>
+<li>Route A does NOT give resistance against the unblown class: it lifts existing receipts at</li>
+</ul>
+<p>  the blow-up's price, exponential in depth, and the covered DAG class shrinks accordingly.</p>
+<ul>
+<li>No placement hypothesis is a theorem: the rows FALSIFY the depth-3 placement datum at</li>
+</ul>
+<p>  every sampled k, the dodge is priced (the escape gates fall outside the hypothesis's</p>
+<p>  reach), and the discharge of any <code>Sel*</code> packaging is census-gated and open.</p>
+<ul>
+<li>THE BARRIERS MAY STOP THE LADDER AT ANY RUNG: natural proofs cap S3 (PRG-dependent), the</li>
+</ul>
+<p>  LP-arm flag caps the algebrization-exposed receipts' structural banking above S1, H-TRANS</p>
+<p>  may fail at depth 4 or at the first gate-wire, and the drift-falsifier polices the S3</p>
+<p>  statement form itself. Any such stop is a BANKED NEGATIVE FINDING: the rung, the</p>
+<p>  substrate, the falsifier that fired, recorded in the record exactly as the TrackInv</p>
+<p>  refutation, the stall-failure refutation, and the F1-F6 apparatus were.</p>
+<ul>
+<li>No DEPRIORITIZED item is re-opened, and no rung's content is claimed at a rung above it.</li>
+</ul>
+<p>*The circle is unchanged. Toy-and-filter work only; every route, class, price, placement</p>
+<p>datum and schema above is a FILTER on the receipts and the rows, never a claim about SAT or</p>
+<p>circuits.*</p>
+</main>
+<footer class="pvnp-statusbar"><span class="dot"></span><span>PvNP Lean - the receipt layer of the tether record - no P vs NP claim without a ground-certified receipt</span></footer>
+</body>
+</html>

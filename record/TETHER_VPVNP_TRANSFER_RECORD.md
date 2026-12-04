@@ -16984,3 +16984,35 @@ discharge's reformulation; DOCS3 the refresh); the spawn rules;
 the direction protocol; the disciplines. ALL FIVE predecessors
 deleted - ONE live heartbeat, fully current.
 - No P vs NP claim. Circle unchanged.
+
+RUN 473 - THE DOCS-3 REFRESH (the additive refresh pass): the public artifact was stale
+since Docs-2 (commit e55a71c; runs 458-472 landed since). WHAT WAS ADDED: the new doc page
+(bridge_s3_pricing.html - the B6/S3 paper-form, the crossing's map: the class gap, the
+three routes A/B/C, the barriers sharpened, the S3-D1/D2/D3 receipt ladder); the new hub
+cards - Block5g (S3-D1, the depth-4 mirror: the D4 encoding, the two-layer congruence
+evalD4_congr_head, the step certInvD4_extend, the SelD4 packaging, zero sorries; AND the
+honest containment surprise: d4GateEval_eq_midEvalR proves every depth-4 gate evaluates
+identically to a flat truth-table gate, so resistsD4_of_resistsRich carries the whole D4
+class into S2 at the gate-count measure - the extra layer is PRICED (the inner budget),
+not class-widening; the genuinely new content waits at the sharing, S3-D2), the
+class-proof card (the three window receipts: tau(14) >= 33 at ReceiptTau14, tau(12) >= 10
+at ReceiptTau12's s=9 rung, tau(10) >= 13 at ReceiptTau10's s=12 rung - riding WeakDual's
+counting core and WeakDualExt's scaled extension, the fractional duals scaled x2
+integral), the S3 pricing card, the ReceiptTau12 card (both rungs: the all-1 dual mass
+10 > 9; the fractional nu* = 10.5 scaled, mass 21 > 2*10, tau(12) >= 11), the
+ReceiptTau10 card (nu* = 12.5, mass 25 > 2*12, the 98/98 heavy-pair + 165/165
+light-triple witnesses), and the stall-side's boundary card (Block2 section 9's FLATNESS
+THEOREM pairRank_flat: the pairing premise forces the flat support, the flat mass is a
+cap-multiple, the fractional parity is impossible - stall_failure_explained_pairing
+closed with zero sorries and UNSATISFIABLE at every fractional rung, the (12,10) directed
+3-cycle among the three half-weight points exactly the shape); the counts refreshed (473
+stamped runs on the hub; the record card's range 106-473); the data banks carried
+(s2_sweep_results.json - 6 runs at n = 6/8 all WITNESS, the flatten-shadow check clean;
+s2_placement.json - the escape realized at n = 8, P = 7 > 6; weak_dual_pairs_n10/n12,
+antimult_check, tau_lit_census_rerun already in the hub from Docs-2, verified current);
+the instruments verified synced (s2_sweep, s2_placement, antimult_check, pairing_graph,
+weak_dual_receipts_gen, d16_analyzer in runs/instruments; the s2 masters since removed
+from the workspace, the repo copies current). VERIFIED: the new page's structure, all hub
+hrefs resolve, no em-dashes in the pages/banks/paper-form, the repo copies match the
+masters byte-for-byte.
+- No P vs NP claim. Circle unchanged.

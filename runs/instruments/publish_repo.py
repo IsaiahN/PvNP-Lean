@@ -21,7 +21,9 @@ site_files = ['index.html', 'problem_space_graph.html', 'p_np_venn.html', 'proto
               'corrected_chain.html', 'trackinvc_step.html',
               'bridge_circuit_substrate.html', 'bridge_br3_ac0_rung.html',
               # RUN 456: the docs refresh - the B6 pricing paper-form paged
-              'bridge_br3cd_pricing.html']
+              'bridge_br3cd_pricing.html',
+              # RUN 473: the Docs-3 refresh - the S3 pricing paper-form paged
+              'bridge_s3_pricing.html']
 for f in site_files:
     src = ROOT / f
     if src.exists():
@@ -41,7 +43,7 @@ print('docs synced')
 
 # ---------- touch the README stamp ----------
 # The note below is the glanceable status-line's tail: keep it current per run.
-STAMP_NOTE = "the docs refresh banked (the hub and the site current at run 456: the BR3-c/d pricing paper-form paged, the new Lean cards - BridgeUnrestricted BR3-c-alpha, WeakDual's generic counting lemma, ReceiptTau14 the first pipeline instance - and the instrument/data banks carried); the session's landings: BR3-b (the rich encoding, the five consumptions), the D-checker's depth-conditional verdicts, the four kernel-refutations (the full-CS certificate's nonexistence, the full-CS theorem itself, the weight form's insufficiency, the antiMult closure), the n=16 analyzer, BR3-c-alpha (the width-unrestricted side), the weak-duality core + the scaled extension, the non-vacuity fork (10 of 11 rungs satisfiable), and ReceiptTau14 - the tau(14) >= 33 edge a Lean receipt with the S2 side at five corners; the sweep + N12N10 + K5 in flight"
+STAMP_NOTE = "the Docs-3 refresh banked (the hub and the site current at run 473: the S3 pricing paper-form paged - the crossing's map, the class gap, the three routes, the S3-D1/D2/D3 ladder - and the new Lean cards: Block5g the depth-4 mirror S3-D1 with the honest containment surprise, the class proof's three window receipts tau(14) >= 33 / tau(12) >= 10 / tau(10) >= 13, ReceiptTau12 and ReceiptTau10 the fractional-dual instances, WeakDualExt the scaled machinery, and Block2 section 9's flatness theorem pairRank_flat - the stall-side's proven boundary; the counts refreshed to 473 stamped runs, the data banks carried - s2_sweep_results.json, s2_placement.json, the dual-window pairs, antimult_check, tau_lit_census_rerun, pairing_graph); the session's landings since Docs-2: S3-D1 (the depth-4 encoding, the two-layer congruence, the mirror containment resistsD4_of_resistsRich - the D4 class functionally inside S2 at the gate-count measure), the class proof's window receipts banked, the flatness theorem closed (the pairing premise self-refutes at every fractional rung), the S2 sweep + the placement analysis banked (6 runs all WITNESS, the escape realized at n = 8); the lanes: S3-D2 the sharing test, the depth-4 census, K6 the LP formalization"
 readme = REPO / 'README.md'
 s = readme.read_text(encoding='utf-8')
 import datetime
