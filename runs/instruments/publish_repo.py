@@ -71,7 +71,7 @@ import datetime
 now = datetime.datetime.now()
 _last_run = 'run?'
 try:
-    _tail = (ROOT / 'TETHER_VPVNP_TRANSFER_RECORD.md').read_text(encoding='utf-8')[-4000:]
+    _tail = (ROOT / 'TETHER_VPVNP_TRANSFER_RECORD.md').read_text(encoding='utf-8')[-12000:]
     import re as _re
     _runs = _re.findall(r'RUN (\d+)', _tail)
     if _runs:

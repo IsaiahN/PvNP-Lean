@@ -53,8 +53,8 @@ for title, target in cards.items():
     ok = ok and present
 
 # the counts are refreshed (the next run number after the record's last stamp)
-count_ok = '495 stamped runs' in hub and 'Runs 106-495' in hub
-print('hub counts refreshed to 495:', count_ok)
+count_ok = '497 stamped runs' in hub and 'Runs 106-497' in hub
+print('hub counts refreshed to 497:', count_ok)
 ok = ok and count_ok
 
 # no em/en dashes in the hub, the new paper-form, or the new data banks

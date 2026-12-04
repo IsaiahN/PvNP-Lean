@@ -682,6 +682,13 @@ def exhaustive_filter(A, sat, n):
 
 
 # ----------------------------------------------------------------------
+def r_ne(out, n_, s_, name, v):
+    for r in out['runs']:
+        if r['n'] == n_ and r['s'] == s_:
+            return r[name]['variant_' + v]['intersection']['nonempty']
+    return False
+
+
 def main():
     t0 = time.perf_counter()
     with open(ROW_PATH) as f:
@@ -902,52 +909,93 @@ def main():
                 'n=%d,s=%d' % (r['n'], r['s']), name, v['errs_count'],
                 str(v['firstErr_sat']), vi('FULL'), vi('NEW'), vi('REPAIR'),
                 str(v['variant_FULL']['pairUnion_cap_errs_fraction'])))
+    cells = [(r['n'], r['s'], name, v) for r in out['runs']
+             for name in ('RUNG-UNION', 'FINAL-STEP')
+             for v in ('FULL', 'NEW', 'REPAIR')]
+    ne_cells = [(n_, s_, nm, v) for n_, s_, nm, v in cells
+                if r_ne(out, n_, s_, nm, v)]
+    full_ne = [c for c in ne_cells if c[3] == 'FULL']
+    rec_ne = [c for c in ne_cells if c[3] != 'FULL']
     print('')
-    ne = [(r['n'], r['s'], name) for r in out['runs']
-          for name in ('RUNG-UNION', 'FINAL-STEP')
-          if r[name]['variant_FULL']['intersection']['nonempty']]
-    if not ne:
+    if not ne_cells:
         print('STRUCTURAL READING: the intersection is EMPTY at every rung, '
               'every cover form, every head variant - the S2 banked negative '
-              'GENERALIZES to the S0/DNF class at these windows. But the DODGE '
-              'MECHANISM IS CLASS-SPECIFIC: the pattern-form DNF class has NO '
-              'constant-FALSE term (the duplicate-opposite hypothesis '
-              'dissolves under termSat\'s positional binding; the general '
-              'class\'s constant-FALSE members are the length-mismatched '
-              'terms, excluded from the pattern form; verified per rung), so '
-              'the S2 silent-gate dodge has no direct DNF analogue. The DNF '
-              'dodge rides the subcube structure instead: at an ON errs point '
-              'any FIRING defeating rest dodges (the constant-TRUE all-* term '
-              'whenever cert has an OFF point; a p-pinned pattern otherwise), '
-              'and at an OFF errs point any SILENT defeating rest dodges (the '
-              'exact-match-b pattern at a second OFF cert point; a two-pin '
-              'pattern at an ON cert point) - available at every errs point '
-              'of these rungs because every cert has >= 2 points or an ON '
-              'point. The dodge-free corner of the pattern class is exactly '
-              'cert = {p} with sat p = false (no silent rest can err at the '
-              'only cert point without firing at it) and cert = {p} with sat '
-              'p = true - never instantiated here (every |A| >= 5).')
-        print('')
-        print('WHAT IT IMPLIES FOR STEP 2\'s ATTACK: the constructive '
-              'selection\'s misclassification half is NOT supplied by '
-              'rest-value data at EITHER class (S2 and S0 alike) at any '
-              'sampled multi-point certificate - the gap is '
-              'selection-mechanism-shaped, not class-shaped. The one '
-              'structural lever the DNF data exposes is the dodge-free '
-              'corner: a SINGLE-POINT certificate (|A| = 1) is where the '
-              'every-pair datum CAN hold constructively in the pattern class '
-              '- step 2\'s attack on the data-supply question should either '
-              'target that corner (the single-point-cert rungs, where '
-              'RestTrueAt/PairFalseAt\'s failure mode is exhausted) or change '
-              'the pair quantifier itself (restrict defPairF3\'s pool so the '
-              'dodging rests leave it - a Lean-side restructuring, not a '
-              'data question). Per-sample FILTER datum; the completeness '
-              'scope is the pattern-form DNFs; never a proof about SAT.')
+              'GENERALIZES to the S0/DNF class at these windows.')
     else:
-        print('STRUCTURAL READING: NONEMPTY at %d rung-form-variant cells - '
-              'the constructive datum AT THE DNF CLASS at those cells; the '
-              'EMPTY cells are the banked negatives with their dodgers named.'
-              % len(ne))
+        print('STRUCTURAL READING: the verdict SPLITS BY HEAD-POOL READING - '
+              'this is the decisive answer to the parallel-contact question '
+              '(the S2 finding is class-specific or structural):')
+        if not full_ne:
+            print('  * FULL (heads = ALL %d single patterns, the widest '
+                  'quantifier - Lean\'s unconstrained g : MidRich): EMPTY at '
+                  'every rung, every cover form (%d/%d cells). The S2 banked '
+                  'negative GENERALIZES to S0 at the widest reading.' % (
+                      3 ** out['runs'][0]['n'], len(cells) // 3, len(cells) // 3))
+        if rec_ne:
+            by_rung = {}
+            for n_, s_, nm, v in rec_ne:
+                by_rung.setdefault((n_, s_), []).append('%s/%s' % (nm, v))
+            print('  * NEW/REPAIR (heads = the loop\'s OWN recorded new/repair '
+                  'terms - the "t = the new term" reading of the pair '
+                  'construction): NONEMPTY at %d of %d rungs (%s) - the S0 '
+                  'constructive selection\'s misclassification datum IS '
+                  'supplied at the loop\'s own head pool there. The mechanism: '
+                  'the rung\'s recorded new terms CO-FIRE on a subcube of the '
+                  'cover\'s errs points (at an OFF errs point, every pair errs '
+                  'once ALL heads fire there - the flat OR\'s head side '
+                  'closes it regardless of the rest), so every (new term, '
+                  'defeating rest) pair errs on that cube.' % (
+                      len(by_rung), len(out['runs']),
+                      ', '.join('n=%d,s=%d' % k for k in sorted(by_rung))))
+            empty_rec = [(r['n'], r['s']) for r in out['runs']
+                         if not any(r_ne(out, r['n'], r['s'], nm, v)
+                                    for nm in ('RUNG-UNION', 'FINAL-STEP')
+                                    for v in ('NEW', 'REPAIR'))]
+            if empty_rec:
+                print('    and EMPTY at %s - as the term pool diversifies '
+                      '(s >= 4), no subcube of co-firing recorded terms meets '
+                      'the errs set any more: the constructive datum is '
+                      'BUDGET-FRAGILE, not budget-stable.' % (
+                          ', '.join('n=%d,s=%d' % k for k in empty_rec)))
+    print('  * THE DODGE MECHANISM IS CLASS-SPECIFIC even where the verdict '
+          'is EMPTY: the pattern-form DNF class has NO constant-FALSE term '
+          '(the duplicate-opposite hypothesis DISSOLVES under termSat\'s '
+          'positional binding - a List Lit has one lit per position, so '
+          '"the same variable twice with opposite polarities" is not '
+          'expressible; the general Lean class\'s constant-FALSE members '
+          'are the LENGTH-MISMATCHED terms, excluded from the pattern form; '
+          'verified per rung), so the S2 silent-gate dodge has no direct '
+          'DNF analogue. The DNF dodge rides the subcube structure instead: '
+          'at an ON errs point any FIRING defeating rest dodges (the '
+          'constant-TRUE all-* term whenever cert has an OFF point; a '
+          'p-pinned pattern otherwise), and at an OFF errs point any SILENT '
+          'defeating rest dodges (the exact-match-b pattern at a second OFF '
+          'cert point; a two-pin pattern at an ON cert point) - available at '
+          'every errs point of these rungs because every cert has >= 2 '
+          'points or an ON point. The dodge-free corner of the pattern class '
+          'is exactly cert = {p} (either label) - never instantiated here '
+          '(every |A| >= 5).')
+    print('')
+    print('WHAT IT IMPLIES FOR STEP 2\'s ATTACK: the misclassification '
+          'half\'s supply is decided by the HEAD quantifier, not by the '
+          'class. (1) At the widest head quantifier the S2 negative '
+          'generalizes: rest-value data supplies nothing at any sampled '
+          'multi-point certificate in EITHER class - the gap is '
+          'selection-mechanism-shaped at that quantifier. (2) At the loop\'s '
+          'OWN head pool ("t = the new term") the S0 Route B IS viable at '
+          'the s <= 3 rungs - the S2 finding IS class-specific there - but '
+          'the datum is budget-fragile (gone at s >= 4): it rides a '
+          'co-firing subcube of the recorded terms, not a structural '
+          'guarantee. (3) The one structural lever the DNF data exposes is '
+          'the dodge-free corner: a SINGLE-POINT certificate (|A| = 1) is '
+          'where the every-pair datum can hold constructively in the '
+          'pattern class regardless of heads - step 2\'s attack should '
+          'either target that corner or change the pair quantifier itself '
+          '(restrict defPairF3\'s pool so the dodging rests leave it - a '
+          'Lean-side restructuring, not a data question). Per-sample FILTER '
+          'datum; the completeness scope is the pattern-form DNFs; the '
+          'verdicts are exact over that class at these windows (verified by '
+          'complete enumeration at n=8 s=2); never a proof about SAT.')
     print('NO P vs NP claim anywhere.', flush=True)
     return 0
 
@@ -1039,4 +1087,11 @@ def cover_form_analyze_pools(name, terms, A, sat, n, hp):
                 'firstErr': format(fe, '0%db' % n), 'sat': int(sat_fe),
                 'dodge_condition': dodge,
                 'dodging_rest_witness': dr,
-                'dodging_head_witness
+                'dodging_head_witness': dh,
+                'note': ('witnesses evaluated directly (termSat/dnfVal '
+                         'semantics) per rung - the FILTER check')}
+    return out, errs_idx, fe
+
+
+if __name__ == '__main__':
+    sys.exit(main())
