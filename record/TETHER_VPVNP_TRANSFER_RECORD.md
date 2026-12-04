@@ -20295,3 +20295,55 @@ the wave); no enumeration-shaped processes. (7) THE HICCUPS
 ASSESSMENT: none new. (8) THE LONG-HORIZON CHECK: no unsplit
 grinds.
 - No P vs NP claim. Circle unchanged.
+
+RUN 561 - SUBAGENT BLOCK5AA LANDED (verified by the MAIN:
+Block5aa.lean exit 0, zero sorries; the axioms propext/
+Classical.choice/Quot.sound - the codebase standard) - ***THE
+WALLS' KERNEL FORMS: THE S=1 WALL'S NOT-FORM BANKED AS A
+THEOREM***. WHAT CLOSED (all kernel-checked): (1) THE S=1
+WALL'S NOT-FORM (the headline): wall61_nosupply - at the
+emitted census (6,1) window (the loop's own cert {010000,
+000000, 100000}, the census w<=2 class: <=2 MidRich leaves,
+per-leaf support <=2), for EVERY fresh OFF candidate p (the
+FULL candidate set - STRONGER than the named entering points):
+NOT OrFnDatumW 2 1 cert6s1y p - an EXPLICIT dodger per
+candidate branch (the singleton pair {x1=1} OR {x0=1}; the
+distinguishing pair-leaf families {x1 AND NOT xj} OR {x0 AND
+NOT xj}; the {x0 AND x1} OR {x0 AND NOT x1} pair), built from
+B5Y's pinned row-leaf semantics; wall81_nosupply - the 8-bit
+twin at a5Prefix; the instances wall61_nosupply_p61 (101000) /
+p110 (110000) / wall81_nosupply_p81 (10100000); THE BANK'S OWN
+TEN REPRESENTATIVE DODGER STRUCTURES (g2_leaf_pin.json
+d61_diagnostics, verbatim) emitted as literals and kernel-
+checked (d61_struct1..10_dodges, packaged). (2) THE W=1
+RE-OPENING: reopening_a5_w1_all_rungs - OrFnDatumW 1 s a5Prefix
+p at EVERY RUNG s for fresh OFF p with bit 0 set (B5Y's closed
+row-check, packaged for the first time); the emitted 87-point
+supplied block riding the datum pointwise; the four-excl-p
+reading closed; the PACKAGED SCOPED rung-1 discharges at both
+readings (trackInvDag_window_8_1_w1_scoped_both) - NEW, since
+B5U's twins carry the unsupportable unscoped hypotheses (the
+scoping repair's consumption). (3) THE PAIRED STATEMENT:
+s1_wall_paired_8 / s1_wall_paired_pA5 - at the same window,
+the SAME POINT is BLOCKED at the w<=2 class and SUPPLIED at
+the w=1 class, BOTH HALVES kernel-checked. THE PROVENANCE
+(the generator, exit 0): gen_block5aa.py re-derives everything
+from the bank - the 48/716 dodgers at 101000 (err-frac
+approx 0.933), the 72/1392 at 10100000 (approx 0.948), the
+110000 ledger (109, 0.847765), the ten structures under the
+pinned semantics, the FULL re-derivation of both not-forms
+over every fresh-OFF candidate, the w=1 row-checks over both
+readings, the supplied-block = region equality (87 pts), the
+Lean literals == JSON; THE SIZE CHECK done: the full 48/72
+pair enumeration banked as generator-verified provenance, not
+re-emitted as Lean literals - documented in the honesty
+ledger, NEVER TRUNCATED SILENTLY. THE HONEST SCOPE: emitted
+windows only (the schema form); the census-class lift not
+claimed; the pairing banked only at the A5/(8,1) window where
+the bank carries both class readings; the (6,1) w=1-class
+reading stays open, none invented. THE S=1 WALL: UPGRADED
+FROM INSTRUMENT-SIDE TO KERNEL-SIDE. THE LANES: Block5q (the
+assembly's gate) + Block5z - two lean lanes; the slot held
+(Docs-7 gated on the complete wave: Block5z + Block5q
+pending; the assembly gated on Block5q).
+- No P vs NP claim. Circle unchanged.

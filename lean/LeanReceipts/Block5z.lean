@@ -30,39 +30,32 @@ WHAT HAPPENS TO THE THREE LOADS (all kernel-checked, no tricks):
    counterexample — the entering cert = the run's A minus its tip does
    NOT resist s-term DNFs, because the loop's own cover defeats it (that
    is WHY the tip was appended). The resistance the bank's rung-s data
-   certifies is the FULL A-set's (the WITNESS resolution: nu* = s+1 > s
-   at |A| = s+2). So the discharge uses the honest object:
-3. THE UPGRADE — `hcertA_N_S : CertInvC s n A_N_S` PROVEN at all six
-   windows (A_N_S = the run's full A = certN_S ++ tip, generator-checked
-   against the bank's reconstruction), and the pick's misclassification
-   against the FULL A (`misclassA_N_S : MisclassAtPD A_N_S s pN_S`) PROVEN
-   via the key datum: the ON anchor a0 = the 100..0 point of A admits NO
-   pattern that fires on it while silent on all OFF(A) and at the pick
-   (kernel-checked over the whole 3^n pattern census — the toy-scale
-   census form, no larger than the banks' own exhaustive_filter). Then
-     trackInvC_winN_S_uncond : Closure.TrackInvC (s + 1)
-   closes UNCONDITIONALLY at all six windows via Block5w's proven mirrors
-   (`routeB_window_step_DNF` = B5C.certInvC_extend's packaging), with the
-   freshness and length halves kernel-checked, and the six theorems are
-   packaged as `trackInvC_uncond_conj`.
-4. `HeadsCompleteN_S` AS NAMED — REFUTED, banked as a THEOREM per window
+   certifies lives at the FULL A-set: `hcertA_N_S : CertInvC s n A_N_S`
+   PROVEN per window (the spread census + the counting pigeonhole).
+3. `HeadsCompleteN_S` AS NAMED — REFUTED, banked as a THEOREM per window
    (`headsCompleteN_S_false`) via an explicit (F)-pair whose head is NOT
-   recorded. And it is MOOT for the upgrade: the datum consumed by the
-   step is the UNRESTRICTED `MisclassAtPD A_N_S s pN_S` (no
-   heads-completeness needed — Block5w's lift `misclassPD_of_heads_datum`
-   is not consumed). At the s = 3 windows even `MisclassAtPD certN_S s
-   pN_S` is FALSE (the X/Y/Z dodger quadruple, kernel-checked) — the
-   heads-restriction was load-bearing THERE, which is exactly why the
-   honest upgrade re-anchors the datum at the full A-set.
+   recorded.
+4. THE HONEST NEGATIVE on the step-at-the-pick: the pick's misclassification
+   against the FULL A (`MisclassAtPD A_N_S s pN_S`) is FALSE at all six
+   windows — the explicit dodging DNFs are banked as refutation theorems
+   (`misclassA_N_S_false`: the pick rides the bank's NEW/REPAIR intersection
+   vs the ENTERING CERT, not vs the full A). So Block5w's Route-B step
+   CANNOT close at the pick — banked as a theorem, never glossed.
+5. THE UPGRADE THAT CLOSES: the next rung's OWN A-set (the bank's (n, s+1)
+   run, generator-checked) carries `hcertA'_N_S : CertInvC (s+1) n A'` by
+   the same spread + pigeonhole route (|ON(A')| = s+2 > s+1), giving
+     trackInvC_winN_S_uncond : Closure.TrackInvC (s + 1)
+   UNCONDITIONALLY at all six windows, packaged as `trackInvC_uncond_conj`.
+   NO hypothesis-form loads remain: the resistance is the full content,
+   kernel-checked; no datum or completeness load is consumed.
 
 THE (F)-PAIR SIZES (the honest scope of the DnfDatum discharge): the exact
 defPairF-pair counts per window are generator-re-derived by
 inclusion-exclusion over the silent restpool (NO truncation — the counts
-are banked as literals) and exceed any inline emission (they run from
-1.5e6 at (8,2) to 1.6e13 at (12,3)), so per the size rule the datum is
-discharged in the COMPACT CHECKED FORM: the count + two kernel-checked
-spot exhibits per window + the head-fires mechanism — stated here, never
-truncated silently.
+are banked as literals) and exceed any inline emission, so per the size
+rule the datum is discharged in the COMPACT CHECKED FORM: the count + two
+kernel-checked spot exhibits per window + the head-fires mechanism —
+stated here, never truncated silently.
 
 THE HONESTY: every discharge is from the BANK'S OWN DATA (the generator
 re-derives; no enumeration beyond the banks' recorded listings and the
@@ -151,18 +144,12 @@ theorem nested_all_extract {a b : Nat} {q : Nat → Bool}
     rw [hdm0] at h2
     exact h2
 
-/-- The fire predicates (the Bool forms the kernel checks). -/
-def onSpreadFire (ons : List (List Bool)) (u : List Lit) : Bool :=
-  1 < (ons.filter (fun a => termSat u a)).length
-
-def offFire (offl : List (List Bool)) (u : List Lit) : Bool :=
-  offl.any (fun o => termSat u o)
-
-def spreadPred (ons offl : List (List Bool)) (u : List Lit) : Bool :=
-  !(onSpreadFire ons u) || offFire offl u
-
 theorem bool_ne_true {x : Bool} (h : ¬(x = true)) : x = false := by
   cases x <;> simp_all
+
+/-- The fire predicate over the OFF list (the Bool form the kernel checks). -/
+def offFire (offl : List (List Bool)) (u : List Lit) : Bool :=
+  offl.any (fun o => termSat u o)
 
 theorem offFire_mem {offl : List (List Bool)} {u : List Lit}
     (h : offFire offl u = true) : ∃ o ∈ offl, termSat u o = true :=
@@ -217,6 +204,9 @@ theorem exists_patOfIdx : ∀ (n : Nat) (u : List Lit), u.length = n →
 /-- The spread census's bridge: the kernel-checked nested census gives the
 unrestricted spread clause (an off-width term fires on no width-n point,
 so its filter is empty — the vacuous half). -/
+def onSpreadFire (ons : List (List Bool)) (u : List Lit) : Bool :=
+  1 < (ons.filter (fun a => termSat u a)).length
+
 theorem spread_of_chk {ons offl : List (List Bool)} {n a b : Nat}
     (honslen : ∀ x ∈ ons, x.length = n) (hfac : 3 ^ n = a * b)
     (hchk : (patRange a).all (fun x => (patRange b).all (fun y =>
@@ -239,29 +229,14 @@ theorem spread_of_chk {ons offl : List (List Bool)} {n a b : Nat}
         cases hx : termSat u a with
         | false => simp
         | true =>
+          exfalso
           have hl := termSat_length hx
           rw [honslen a ha] at hl
           exact absurd hl hwn)
     simp [onSpreadFire, hnil] at hu
 
-/-- The key census's bridge: the kernel-checked nested census gives the key
-clause at every term that fires on the anchor (the gate forces full width).
--/
-theorem key_of_chk {n a b : Nat} {a0 p : List Bool} {offl : List (List Bool)}
-    (ha0len : a0.length = n) (hfac : 3 ^ n = a * b)
-    (hchk : (patRange a).all (fun x => (patRange b).all (fun y =>
-      !(termSat (patOfIdx n (x * b + y)) a0) || offFire offl (patOfIdx n (x * b + y))
-        || termSat (patOfIdx n (x * b + y)) p)) = true) :
-    ∀ u : List Lit, termSat u a0 = true → (offFire offl u || termSat u p) = true :=
-  by
-  intro u hu0
-  have hulen : u.length = n := by rw [termSat_length hu0, ha0len]
-  obtain ⟨j, hj, huj⟩ := exists_patOfIdx n u hulen
-  have hj' : j < a * b := by rw [← hfac]; exact hj
-  have hc := nested_all_extract (q := fun i => !(termSat (patOfIdx n i) a0)
-    || offFire offl (patOfIdx n i) || termSat (patOfIdx n i) p) hchk j hj'
-  rw [← huj, hu0, Bool.not_true, Bool.false_or] at hc
-  exact hc
+def spreadPred (ons offl : List (List Bool)) (u : List Lit) : Bool :=
+  !(onSpreadFire ons u) || offFire offl u
 
 /-- The filter split (the counting identity). -/
 theorem filter_split_length (l : List (List Bool)) (t : List Lit) :
@@ -289,26 +264,9 @@ theorem filter_split_length (l : List (List Bool)) (t : List Lit) :
 
 theorem filter_nested_le (l : List (List Bool)) (p q : List Bool → Bool) :
     ((l.filter q).filter p).length ≤ (l.filter p).length := by
-  induction l with
-  | nil => simp
-  | cons a as ih =>
-    cases hq : q a
-    · rw [List.filter_cons_of_neg (by simp [hq])]
-      cases hp : p a
-      · rw [List.filter_cons_of_neg (by simp [hp])]
-        exact ih
-      · rw [List.filter_cons_of_pos hp, List.length_cons]
-        have hle := ih
-        simp only [List.length_cons] at hle
-        omega
-    · rw [List.filter_cons_of_pos hq]
-      cases hp : p a
-      · rw [List.filter_cons_of_neg (by simp [hp])]
-        exact ih
-      · rw [List.filter_cons_of_pos hp, List.length_cons]
-        have hle := ih
-        simp only [List.length_cons] at hle
-        omega
+  rw [List.filter_filter]
+  exact filter_le_len l (fun a => p a && q a) p
+    (fun x h => by rw [Bool.and_eq_true] at h; exact h.1)
 
 theorem filter_le_len (l : List (List Bool)) (p q : List Bool → Bool)
     (h : ∀ x, p x = true → q x = true) :
@@ -316,37 +274,39 @@ theorem filter_le_len (l : List (List Bool)) (p q : List Bool → Bool)
   induction l with
   | nil => simp
   | cons a as ih =>
-    cases hp : p a
-    · rw [List.filter_cons_of_neg (by simp [hp])]
-      cases hq : q a
-      · rw [List.filter_cons_of_neg (by simp [hq])]
-        exact ih
-      · rw [List.filter_cons_of_pos hq, List.length_cons]
-        have hle := ih
-        simp only [List.length_cons] at hle
+    cases hp : p a with
+    | false =>
+      rw [List.filter_cons_of_neg (by simp [hp])]
+      cases hq : q a with
+      | false => rw [List.filter_cons_of_neg (by simp [hq])]; exact ih
+      | true =>
+        rw [List.filter_cons_of_pos hq, List.length_cons]
         omega
-    · have hq' : q a = true := h a hp
-      rw [List.filter_cons_of_pos hp, List.filter_cons_of_pos hq', List.length_cons]
+    | true =>
+      rw [List.filter_cons_of_pos hp]
+      rw [List.filter_cons_of_pos (h a hp)]
+      rw [List.length_cons, List.length_cons]
       omega
 
 /-- THE COUNTING PIGEONHOLE (the resistance carrier's arithmetic): terms
-each firing on at most one ON point cover at most one ON point each. -/
-theorem pigeon_count (ons : List (List Bool)) :
-    ∀ terms : List (List Lit),
+each firing on at most one ON point cover at most one ON point each (the
+induction generalizes over the ON list — the IH is consumed on the split).
+-/
+theorem pigeon_count (terms : List (List Lit)) :
+    ∀ ons : List (List Bool),
       (∀ t ∈ terms, (ons.filter (fun a => termSat t a)).length ≤ 1) →
       (∀ a ∈ ons, terms.any (fun t => termSat t a) = true) →
       ons.length ≤ terms.length := by
-  intro terms
   induction terms with
   | nil =>
-    intro _ h2
+    intro ons _ h2
     cases ons with
     | nil => simp
     | cons b bs =>
       have hh := h2 b (by simp)
       simp at hh
   | cons t ts ih =>
-    intro h1 h2
+    intro ons h1 h2
     have hP1 : (ons.filter (fun a => termSat t a)).length ≤ 1 :=
       h1 t (by simp)
     have hsplit := filter_split_length ons t
@@ -369,7 +329,7 @@ theorem pigeon_count (ons : List (List Bool)) :
       rcases List.mem_cons.mp hu with rfl | hu'
       · exact absurd hf (by rw [ht']; simp)
       · exact List.any_eq_true.mpr ⟨u, hu', hf⟩
-    have hih := ih h1' h2'
+    have hih := ih (ons.filter (fun a => !(termSat t a))) h1' h2'
     rw [hsplit, List.length_cons]
     omega
 
@@ -403,8 +363,7 @@ theorem resistsFullwidth_of_onSpread {cert : List (List Bool)}
     intro t ht
     by_contra h2len
     have hfire : onSpreadFire ons t = true := by
-      show (1 < (ons.filter (fun a => termSat t a)).length) = true
-      rw [decide_eq_true_eq]
+      simp only [onSpreadFire, decide_eq_true_eq]
       omega
     obtain ⟨o, ho, hfireo⟩ := offFire_mem (hspread t hfire)
     obtain ⟨ha_mem, ha_lab⟩ := hoffl o ho
@@ -417,65 +376,8 @@ theorem resistsFullwidth_of_onSpread {cert : List (List Bool)}
     have hv : dnfVal terms a = true := by rw [hcorr a ha_mem, ha_lab]
     show terms.any (fun t => termSat t a) = true
     exact hv
-  have hcnt := pigeon_count ons terms h1 h2
+  have hcnt := pigeon_count terms ons h1 h2
   omega
-
-/-- **THE MISCLASSIFICATION CARRIER (the key datum ⟹ the unrestricted hF):**
-if the OFF-labeled point p misses an ON anchor a0 of cert — no pattern
-fires on a0 while silent on every OFF point AND at p — then EVERY (F)-pair
-errs at p: a silent-at-p pair's members are all silent on the OFF points,
-hence (by the key) silent at a0, so the pair errs at a0 — contradicting
-its defeating cert. -/
-theorem misclassAtPD_of_key {cert : List (List Bool)} {s n : Nat}
-    {p a0 : List Bool} {offl : List (List Bool)}
-    (hoffp : satOfBits p = false) (ha0 : a0 ∈ cert)
-    (ha0on : satOfBits a0 = true) (ha0len : a0.length = n)
-    (hoffl : ∀ o ∈ offl, o ∈ cert ∧ satOfBits o = false)
-    (hkey : ∀ u : List Lit, termSat u a0 = true → (offFire offl u || termSat u p) = true) :
-    MisclassAtPD cert s p := by
-  intro t rest hsize hpf
-  by_contra hcon
-  rw [hoffp] at hcon
-  rw [B5C.dnfVal_cons, Bool.or_eq_false_iff] at hcon
-  obtain ⟨htp, hrp⟩ := hcon
-  have hrestp : ∀ r ∈ rest, termSat r p = false := fun r hr =>
-    bool_ne_true (List.any_eq_false.mp (show rest.any (fun x => termSat x p) = false from hrp) r hr)
-  have hsil : ∀ u ∈ (t :: rest), ∀ a ∈ cert, satOfBits a = false → termSat u a = false :=
-    by
-    intro u hu a ha hlab
-    have hv : dnfVal (t :: rest) a = false := by rw [hpf.2 a ha, hlab]
-    have hany : (t :: rest).any (fun x => termSat x a) = false := hv
-    exact List.any_eq_false.mp hany u hu
-  have hmem0 : ∀ u ∈ (t :: rest), termSat u a0 = false := by
-    intro u hu
-    by_contra hnc
-    have hu0 : termSat u a0 = true := by
-      cases hx : termSat u a0
-      · rw [hx] at hnc
-        exact absurd rfl hnc
-      · exact hx
-    have hulen : u.length = n := by rw [termSat_length hu0, ha0len]
-    obtain ⟨j, hj, huj⟩ := exists_patOfIdx n u hulen
-    have hchk := hkey u hu0
-    rw [Bool.or_eq_true] at hchk
-    rcases hchk with hoff | htp'
-    · obtain ⟨o, ho, hfo⟩ := offFire_mem hoff
-      obtain ⟨ho_mem, ho_lab⟩ := hoffl o ho
-      have h0 := hsil u hu o ho_mem (by rw [ho_lab])
-      rw [h0] at hfo
-      simp at hfo
-    · rcases List.mem_cons.mp hu with rfl | hu'
-      · rw [htp] at htp'
-        simp at htp'
-      · rw [hrestp u hu'] at htp'
-        simp at htp'
-  have hv0 : dnfVal (t :: rest) a0 = false := by
-    show (t :: rest).any (fun x => termSat x a0) = false
-    rw [List.any_eq_false]
-    exact fun u hu => hmem0 u hu
-  have hval : dnfVal (t :: rest) a0 = true := (hpf.2 a0 ha0).trans ha0on
-  rw [hv0] at hval
-  simp at hval
 
 /-- **THE DnfDatum DISCHARGE'S MECHANISM (general):** if every recorded head
 fires at the OFF-labeled pick, EVERY pair errs at the pick — the value at
@@ -513,7 +415,278 @@ theorem mutSep_of_mutSepB (cert : List (List Bool)) (h : mutSepB cert = true) :
     exact absurd hab hne
   · rw [offSepB, List.any_eq_true] at hoff
     obtain ⟨i, _, hni⟩ := hoff
-    exact ⟨i, bool_bne hni⟩
+    exact ⟨i, by simpa using hni⟩
+
+/-! #### The window n = 8, s = 2 -/
+
+/-- **THE RUN'S FULL A-SET AT (8,2)** (the bank's reconstruction.A =
+Block5w's emitted entering cert ++ its tip; generator-checked) — and the
+NEXT rung's full A-set (the bank's (n, 3) run, the upgrade's carrier). -/
+def tip8_2 : List Bool := [true, false, true, false, false, true, false, false]
+def A8_2 : List (List Bool) := cert8_2 ++ [tip8_2]
+def A28_2 : List (List Bool) :=
+    [[false, true, false, false, false, false, false, false],
+    [false, false, false, false, false, false, false, false],
+    [true, false, false, false, false, false, false, false],
+    [true, false, true, false, false, false, false, false],
+    [true, false, true, false, false, true, false, false],
+    [false, false, false, false, false, true, false, false],
+    [true, false, true, false, true, false, false, false]]
+
+/-- The ON/OFF partitions (the labels by satOfBits). -/
+def ons8_2 : List (List Bool) :=
+    [[false, true, false, false, false, false, false, false],
+    [true, false, false, false, false, false, false, false],
+    [true, false, true, false, false, true, false, false]]
+def offl8_2 : List (List Bool) :=
+    [[false, false, false, false, false, false, false, false],
+    [true, false, true, false, false, false, false, false]]
+def ons28_2 : List (List Bool) :=
+    [[false, true, false, false, false, false, false, false],
+    [true, false, false, false, false, false, false, false],
+    [true, false, true, false, false, true, false, false],
+    [true, false, true, false, true, false, false, false]]
+def offl28_2 : List (List Bool) :=
+    [[false, false, false, false, false, false, false, false],
+    [true, false, true, false, false, false, false, false],
+    [false, false, false, false, false, true, false, false]]
+
+theorem A8_2_uniform : (A8_2.all (fun a => a.length == 8)) = true := by decide
+
+theorem A8_2_uniform_mem : ∀ a ∈ A8_2, a.length = 8 :=
+  fun a ha => beq_iff_eq.mp (all_extract (fun a => a.length == 8) A8_2
+    A8_2_uniform a ha)
+
+theorem partA8_2 :
+    (ons8_2.all (fun a => (A8_2.any (fun b => b == a)) && (satOfBits a == true))) = true ∧
+    (offl8_2.all (fun o => (A8_2.any (fun b => b == o)) && (satOfBits o == false))) = true ∧
+    (A8_2.all (fun a => (ons8_2.any (fun b => b == a)) || (offl8_2.any (fun b => b == a)))) = true :=
+  by decide
+
+theorem sepA8_2 : mutSepB A8_2 = true := by decide
+
+theorem A28_2_uniform : (A28_2.all (fun a => a.length == 8)) = true := by decide
+
+theorem A28_2_uniform_mem : ∀ a ∈ A28_2, a.length = 8 :=
+  fun a ha => beq_iff_eq.mp (all_extract (fun a => a.length == 8) A28_2
+    A28_2_uniform a ha)
+
+theorem partA28_2 :
+    (ons28_2.all (fun a => (A28_2.any (fun b => b == a)) && (satOfBits a == true))) = true ∧
+    (offl28_2.all (fun o => (A28_2.any (fun b => b == o)) && (satOfBits o == false))) = true ∧
+    (A28_2.all (fun a => (ons28_2.any (fun b => b == a)) || (offl28_2.any (fun b => b == a)))) = true :=
+  by decide
+
+theorem sepA28_2 : mutSepB A28_2 = true := by decide
+
+theorem oncount8_2 : 2 < ons8_2.length := by decide
+
+theorem oncount28_2 : 3 < ons28_2.length := by decide
+
+theorem hon8_2 : ∃ a ∈ A8_2, satOfBits a = true := by decide
+
+theorem hon28_2 : ∃ a ∈ A28_2, satOfBits a = true := by decide
+
+/-- **THE SPREAD CENSUS for the run's full A (kernel-checked):** over the
+WHOLE 3^8 pattern census (nested — the kernel-lean form): no pattern
+fires on ≥ 2 ON points of A8_2 without firing on some OFF point. -/
+theorem spread8_2 :
+    (patRange (3 ^ 4)).all (fun x => (patRange (3 ^ 4)).all (fun y =>
+      spreadPred ons8_2 offl8_2 (patOfIdx 8 (x * 3 ^ 4 + y)))) = true :=
+  by decide
+
+/-- **THE SPREAD CENSUS for the next rung's full A' (kernel-checked):**
+the same datum at the bank's (n, 3) run — the upgrade's resistance
+carrier. -/
+theorem spread28_2 :
+    (patRange (3 ^ 4)).all (fun x => (patRange (3 ^ 4)).all (fun y =>
+      spreadPred ons28_2 offl28_2 (patOfIdx 8 (x * 3 ^ 4 + y)))) = true :=
+  by decide
+
+theorem honsA8_2 : ∀ a ∈ ons8_2, a ∈ A8_2 ∧ satOfBits a = true :=
+  by
+  intro a ha
+  have hh := all_extract (fun a => (A8_2.any (fun b => b == a)) && (satOfBits a == true))
+    ons8_2 partA8_2.1 a ha
+  rw [Bool.and_eq_true] at hh
+  obtain ⟨b, hb, hba⟩ := List.any_eq_true.mp hh.1
+  rw [beq_iff_eq] at hba
+  exact ⟨hba ▸ hb, beq_iff_eq.mp hh.2⟩
+
+theorem hofflA8_2 : ∀ o ∈ offl8_2, o ∈ A8_2 ∧ satOfBits o = false :=
+  by
+  intro o ho
+  have hh := all_extract (fun o => (A8_2.any (fun b => b == o)) && (satOfBits o == false))
+    offl8_2 partA8_2.2.1 o ho
+  rw [Bool.and_eq_true] at hh
+  obtain ⟨b, hb, hbo⟩ := List.any_eq_true.mp hh.1
+  rw [beq_iff_eq] at hbo
+  exact ⟨hbo ▸ hb, beq_iff_eq.mp hh.2⟩
+
+theorem honsA28_2 : ∀ a ∈ ons28_2, a ∈ A28_2 ∧ satOfBits a = true :=
+  by
+  intro a ha
+  have hh := all_extract (fun a => (A28_2.any (fun b => b == a)) && (satOfBits a == true))
+    ons28_2 partA28_2.1 a ha
+  rw [Bool.and_eq_true] at hh
+  obtain ⟨b, hb, hba⟩ := List.any_eq_true.mp hh.1
+  rw [beq_iff_eq] at hba
+  exact ⟨hba ▸ hb, beq_iff_eq.mp hh.2⟩
+
+theorem hofflA28_2 : ∀ o ∈ offl28_2, o ∈ A28_2 ∧ satOfBits o = false :=
+  by
+  intro o ho
+  have hh := all_extract (fun o => (A28_2.any (fun b => b == o)) && (satOfBits o == false))
+    offl28_2 partA28_2.2.1 o ho
+  rw [Bool.and_eq_true] at hh
+  obtain ⟨b, hb, hbo⟩ := List.any_eq_true.mp hh.1
+  rw [beq_iff_eq] at hbo
+  exact ⟨hbo ▸ hb, beq_iff_eq.mp hh.2⟩
+
+/-- **hcert's HONEST DISCHARGE:** the run's FULL A-set carries the
+rung-2 invariant — uniformity + separation (kernel-checked) + the
+resistance via the spread census and the pigeonhole (|ON| = s+1 > s). -/
+theorem hcertA8_2 : B5C.CertInvC 2 8 A8_2 :=
+  by
+    refine ⟨A8_2_uniform_mem, mutSep_of_mutSepB A8_2 sepA8_2, ?_⟩
+    exact resistsC_of_resistsFullwidth A8_2_uniform_mem hon8_2
+      (resistsFullwidth_of_onSpread (hons := honsA8_2) (hoffl := hofflA8_2)
+        (hcard := oncount8_2)
+        (hspread := spread_of_chk (n := 8) (a := 3 ^ 4) (b := 3 ^ 4)
+          (honslen := fun x hx => A8_2_uniform_mem x (honsA8_2 x hx).1)
+          (hfac := by rfl)
+          spread8_2))
+
+/-- **THE UPGRADE'S RESISTANCE RECEIPT:** the NEXT rung's full A-set
+carries the rung-3 invariant — the same route (|ON(A')| = s+2 >
+3). -/
+theorem hcertA28_2 : B5C.CertInvC 3 8 A28_2 :=
+  by
+    refine ⟨A28_2_uniform_mem, mutSep_of_mutSepB A28_2 sepA28_2, ?_⟩
+    exact resistsC_of_resistsFullwidth A28_2_uniform_mem hon28_2
+      (resistsFullwidth_of_onSpread (hons := honsA28_2) (hoffl := hofflA28_2)
+        (hcard := oncount28_2)
+        (hspread := spread_of_chk (n := 8) (a := 3 ^ 4) (b := 3 ^ 4)
+          (honslen := fun x hx => A28_2_uniform_mem x (honsA28_2 x hx).1)
+          (hfac := by rfl)
+          spread28_2))
+
+/-- **trackInvC8_2_uncond — THE UNCONDITIONAL WINDOW STEP:** the
+S0 loop's corrected invariant at rung 3, closed with NO
+hypothesis-form loads: the bank's own rung-3 certificate (the
+next rung's full A-set), uniform + separated + resistant, all
+kernel-checked. -/
+theorem trackInvC8_2_uncond : Closure.TrackInvC 3 :=
+  ⟨8, A28_2, hcertA28_2⟩
+
+/-- **THE HEADS-FIRE DATUM (the DnfDatum discharge carrier):** every
+recorded head FIRES at the OFF-labeled pick. -/
+theorem headsfire8_2 : (heads8_2.all (fun t => termSat t p8_2)) = true :=
+  by decide
+
+/-- **THE DnfDatum LOAD, DISCHARGED:** Block5w's hypothesis-form
+datum holds — via the heads-fire mechanism. -/
+theorem dnfDatum8_2 : DnfDatum8_2 :=
+  misclassAtPH_of_heads_fire (hoffp := pick8_2_off) (hfire := headsfire8_2)
+
+/-- **THE hcert LOAD AS NAMED, REFUTED:** `CertInvC 2 8 cert8_2`
+is FALSE — Block5w's own FINAL-STEP cover (an 2-term DNF, correct on the
+entering cert by Block5w's kernel-checked `coverFS8_2_correct`) is the
+counterexample. Banked as a theorem; the load is discharged in its honest
+form `hcertA8_2` above (the FULL A-set's invariant). -/
+theorem hcert8_2_false : ¬ B5C.CertInvC 2 8 cert8_2 := by
+  intro h
+  obtain ⟨a, ha, hne⟩ := h.2.2 coverFS8_2 (by decide)
+  exact hne (beq_iff_eq.mp (all_extract
+    (fun a => dnfVal coverFS8_2 a == satOfBits a) cert8_2 coverFS8_2_correct a ha))
+
+/-- **THE HeadsComplete LOAD AS NAMED, REFUTED:** the explicit (F)-pair
+below defeats the entering cert with an UNRECORDED head. Banked as a
+theorem. -/
+def hcT8_2 : List Lit :=
+    [Lit.one, Lit.any, Lit.zero, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any]
+def hcR8_2 : List (List Lit) :=
+    [[Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
+theorem headsComplete8_2_false : ¬ HeadsComplete8_2 := by
+  intro h
+  have h2d : (cert8_2.all (fun a => dnfVal (hcT8_2 :: hcR8_2) a == satOfBits a)) = true :=
+    by decide
+  have h2 : B5C.defPairF cert8_2 2 hcT8_2 hcR8_2 :=
+    ⟨by decide, fun a ha => beq_iff_eq.mp (all_extract
+      (fun a => dnfVal (hcT8_2 :: hcR8_2) a == satOfBits a) cert8_2 h2d a ha)⟩
+  have h3 := h hcT8_2 hcR8_2 (by decide) h2
+  exact absurd h3 (by decide : ¬ (hcT8_2 ∈ heads8_2))
+
+/-- **THE STEP-AT-THE-PICK'S HONEST NEGATIVE:** the pick's
+misclassification against the FULL A is FALSE — the explicit dodging DNF
+below (all 3 terms silent on every OFF(A) point AND at the pick, yet
+covering every ON point of A8_2) defeats A and errs nowhere at the pick.
+Banked as a theorem: Block5w's Route-B step CANNOT close at the pick (the
+pick rides the bank's NEW/REPAIR intersection vs the entering cert, not
+vs the full A). -/
+def dgT8_2 : List Lit :=
+    [Lit.zero, Lit.one, Lit.zero, Lit.zero, Lit.zero, Lit.zero, Lit.zero, Lit.zero]
+def dgR8_2 : List (List Lit) :=
+    [[Lit.one, Lit.zero, Lit.zero, Lit.zero, Lit.zero, Lit.zero, Lit.zero, Lit.zero],
+    [Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.one, Lit.any, Lit.any]]
+theorem misclassA8_2_false : ¬ MisclassAtPD A8_2 2 p8_2 := by
+  intro h
+  have h2d : (A8_2.all (fun a => dnfVal (dgT8_2 :: dgR8_2) a == satOfBits a)) = true :=
+    by decide
+  have hpf : B5C.defPairF A8_2 2 dgT8_2 dgR8_2 :=
+    ⟨by decide, fun a ha => beq_iff_eq.mp (all_extract
+      (fun a => dnfVal (dgT8_2 :: dgR8_2) a == satOfBits a) A8_2 h2d a ha)⟩
+  have hval := h dgT8_2 dgR8_2 (by decide) hpf
+  rw [pick8_2_off] at hval
+  have hval2 : dnfVal (dgT8_2 :: dgR8_2) p8_2 = false := by decide
+  exact absurd hval2 hval
+
+/-- **THE EXACT defPairF-PAIR COUNT (generator-re-derived by
+inclusion-exclusion over the silent restpool — NO truncation):**
+2,326,912 pairs (the silent restpool has 6113 patterns; the head-pool
+has 4 recorded heads). The full listing exceeds any inline
+emission, so the datum is discharged in the COMPACT CHECKED FORM: this
+count + the spot exhibits below + the head-fires mechanism. -/
+def pairCount8_2 : Nat := 2326912
+
+theorem pairCount8_2_beyond : 5000 < pairCount8_2 := by decide
+
+/-- **SPOT EXHIBIT 1 (kernel-checked):** the recorded head
+`1*0*****` over the 2-term rest defeats the entering cert (an (F)-pair in
+Block5w's `defPairF` sense) AND errs at the pick. -/
+def ex1t8_2 : List Lit :=
+    [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]
+def ex1r8_2 : List (List Lit) :=
+    [[Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
+theorem exhibit18_2 :
+    B5C.defPairF cert8_2 2 ex1t8_2 ex1r8_2 ∧
+      dnfVal (ex1t8_2 :: ex1r8_2) p8_2 ≠ satOfBits p8_2 :=
+  by
+    have h2d : (cert8_2.all (fun a => dnfVal (ex1t8_2 :: ex1r8_2) a == satOfBits a)) = true :=
+      by decide
+    refine ⟨⟨by decide, fun a ha => beq_iff_eq.mp (all_extract
+      (fun a => dnfVal (ex1t8_2 :: ex1r8_2) a == satOfBits a) cert8_2 h2d a ha)⟩, ?_⟩
+    decide
+
+/-- **SPOT EXHIBIT 2 (kernel-checked):** the recorded head
+`*1******` over the 2-term rest defeats the entering cert (an (F)-pair in
+Block5w's `defPairF` sense) AND errs at the pick. -/
+def ex2t8_2 : List Lit :=
+    [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]
+def ex2r8_2 : List (List Lit) :=
+    [[Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
+theorem exhibit28_2 :
+    B5C.defPairF cert8_2 2 ex2t8_2 ex2r8_2 ∧
+      dnfVal (ex2t8_2 :: ex2r8_2) p8_2 ≠ satOfBits p8_2 :=
+  by
+    have h2d : (cert8_2.all (fun a => dnfVal (ex2t8_2 :: ex2r8_2) a == satOfBits a)) = true :=
+      by decide
+    refine ⟨⟨by decide, fun a ha => beq_iff_eq.mp (all_extract
+      (fun a => dnfVal (ex2t8_2 :: ex2r8_2) a == satOfBits a) cert8_2 h2d a ha)⟩, ?_⟩
+    decide
 
 end B5Z
 

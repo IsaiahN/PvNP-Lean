@@ -65,7 +65,7 @@ set_option linter.unusedVariables false
 
 namespace B5AA
 
-open B5Y B5U B5V B5H
+open B5U B5V B5Q2 B5H
 
 /-! ### 0. THE WINDOW LITERALS (the emitted windows, riding the banked ones) -/
 
@@ -184,12 +184,16 @@ theorem list_eq_len_of_getD {k : Nat} (l m : List Bool) (hll : l.length = k) (hm
 theorem zeros6_getD (j : Nat) : zeros6.getD j false = false := by
   rcases Nat.lt_or_ge j 6 with hj | hj
   · interval_cases j <;> decide
-  · exact getD_ge_len zeros6 j false (by have hz : zeros6.length = 6 := by decide; omega)
+  · exact getD_ge_len zeros6 j false
+      (by have hz : zeros6.length = 6 := by decide
+          omega)
 
 theorem zeros8_getD (j : Nat) : zeros8.getD j false = false := by
   rcases Nat.lt_or_ge j 8 with hj | hj
   · interval_cases j <;> decide
-  · exact getD_ge_len zeros8 j false (by have hz : zeros8.length = 8 := by decide; omega)
+  · exact getD_ge_len zeros8 j false
+      (by have hz : zeros8.length = 8 := by decide
+          omega)
 
 /-- A length-6 point with known bits IS the named point. -/
 theorem p_eq_b6 (p : List Bool) (hplen : p.length = 6)
@@ -260,20 +264,19 @@ theorem p_eq_a8 (p : List Bool) (hplen : p.length = 8)
 /-- `patIdx` through a singleton support is the wire's bit. -/
 theorem patIdx1_eq (x : List Bool) (j : Nat) :
     patIdx [j] x = (if x.getD j false then 1 else 0) := by
-  show (if x.getD j false then 1 else 0) * 2 ^ ([]).length + patIdx [] x =
-      (if x.getD j false then 1 else 0)
-  cases hb : x.getD j false with
-  | false => rw [hb]; decide
-  | true => rw [hb]; decide
+  simp only [patIdx]
+  cases hb : x.getD j false <;> decide
 
 /-- `patIdx` through a pair support is the two bits, MSB-first. -/
 theorem patIdx_pair_eq (x : List Bool) (j k : Nat) :
     patIdx [j, k] x =
       (if x.getD j false then 1 else 0) * 2 + (if x.getD k false then 1 else 0) := by
-  simp only [patIdx]
-  rw [patIdx1_eq]
-  cases hbj : x.getD j false <;> rw [hbj] <;>
-    cases hbk : x.getD k false <;> rw [hbk] <;> decide
+  have hk : [k].length = 1 := rfl
+  show (if x.getD j false then 1 else 0) * 2 ^ [k].length +
+      ((if x.getD k false then 1 else 0) * 2 ^ ([]).length + 0) =
+    (if x.getD j false then 1 else 0) * 2 + (if x.getD k false then 1 else 0)
+  rw [hk]
+  cases hbj : x.getD j false <;> cases hbk : x.getD k false <;> decide
 
 theorem patIdx_pair_of_bits (x : List Bool) (j k : Nat) (hxj : x.getD j false = false)
     (hxk : x.getD k false = false) : patIdx [j, k] x = 0 := by
@@ -286,17 +289,8 @@ theorem patIdx_pair_ne_lo (x y : List Bool) (j k : Nat)
     patIdx [j, k] x ≠ patIdx [j, k] y := by
   intro hcon
   rw [patIdx_pair_eq, patIdx_pair_eq, hxk, hyk] at hcon
-  cases hbx : x.getD j false with
-  | false =>
-    rw [hbx] at hcon
-    cases hby : y.getD j false with
-    | false => rw [hby] at hcon; decide
-    | true => rw [hby] at hcon; decide
-  | true =>
-    rw [hbx] at hcon
-    cases hby : y.getD j false with
-    | false => rw [hby] at hcon; decide
-    | true => rw [hby] at hcon; decide
+  cases hbx : x.getD j false <;> rw [hbx] at hcon <;>
+    cases hby : y.getD j false <;> rw [hby] at hcon <;> simp at hcon
 
 /-- The pair-row differs whenever the FIRST wire's bits differ. -/
 theorem patIdx_pair_ne_hi (x y : List Bool) (j k : Nat)
@@ -304,17 +298,8 @@ theorem patIdx_pair_ne_hi (x y : List Bool) (j k : Nat)
     patIdx [j, k] x ≠ patIdx [j, k] y := by
   intro hcon
   rw [patIdx_pair_eq, patIdx_pair_eq, hxj, hyj] at hcon
-  cases hbx : x.getD k false with
-  | false =>
-    rw [hbx] at hcon
-    cases hby : y.getD k false with
-    | false => rw [hby] at hcon; decide
-    | true => rw [hby] at hcon; decide
-  | true =>
-    rw [hbx] at hcon
-    cases hby : y.getD k false with
-    | false => rw [hby] at hcon; decide
-    | true => rw [hby] at hcon; decide
+  cases hbx : x.getD k false <;> rw [hbx] at hcon <;>
+    cases hby : y.getD k false <;> rw [hby] at hcon <;> simp at hcon
 
 /-- A two-leaf OR fires when the head leaf fires. -/
 theorem or_two_left (g1 g2 : MidRich) (x : List Bool) (h : midEvalR g1 x = true) :
@@ -323,7 +308,8 @@ theorem or_two_left (g1 g2 : MidRich) (x : List Bool) (h : midEvalR g1 x = true)
   | true => rfl
   | false =>
     exfalso
-    have hg1' : midEvalR g1 x = false := List.any_eq_false.mp hc g1 (by simp)
+    have hg1' : midEvalR g1 x = false := by
+      simpa using List.any_eq_false.mp hc g1 (by simp)
     rw [h] at hg1'
     exact Bool.noConfusion hg1'
 
@@ -334,7 +320,8 @@ theorem or_two_right (g1 g2 : MidRich) (x : List Bool) (h : midEvalR g2 x = true
   | true => rfl
   | false =>
     exfalso
-    have hg2' : midEvalR g2 x = false := List.any_eq_false.mp hc g2 (by simp)
+    have hg2' : midEvalR g2 x = false := by
+      simpa using List.any_eq_false.mp hc g2 (by simp)
     rw [h] at hg2'
     exact Bool.noConfusion hg2'
 
@@ -347,13 +334,13 @@ theorem or_two_false (g1 g2 : MidRich) (x : List Bool)
   | true =>
     exfalso
     obtain ⟨g, hg, hgval⟩ := List.any_eq_true.mp hc
-    rcases List.mem_cons.mp hg with rfl | hg
-    · have hz : midEvalR g1 x = true := hgval
-      rw [h1] at hz
+    rcases List.mem_cons.mp hg with he | hg
+    · have hz : midEvalR g x = true := hgval
+      rw [he, h1] at hz
       exact Bool.noConfusion hz
-    · rcases List.mem_cons.mp hg with rfl | hg
-      · have hz : midEvalR g2 x = true := hgval
-        rw [h2] at hz
+    · rcases List.mem_cons.mp hg with he | hg
+      · have hz : midEvalR g x = true := hgval
+        rw [he, h2] at hz
         exact Bool.noConfusion hz
       · simp at hg
 
@@ -366,6 +353,10 @@ theorem supp_le {w : Nat} (g1 g2 : MidRich) (h1 : g1.wires.length ≤ w)
   · rcases List.mem_cons.mp hg with rfl | hg
     · exact h2
     · simp at hg
+
+/-- The length bound for a two-leaf OR (closed structurally, no decide —
+the branch-generic walls' `hlen`). -/
+theorem len2_le (g1 g2 : MidRich) : [g1, g2].length ≤ 2 := Nat.le_refl _
 
 /-- **THE DODGER APPLICATION (the not-form engine):** an OR-function `L`
 that is cert-correct and CORRECT at `p` (`eval = satOfBits p`) refutes the
@@ -431,12 +422,12 @@ def leaf0 : MidRich := MidRich.mk [0] [false, true] (by decide) (by decide)
 
 theorem leaf1_off (x : List Bool) (h : x.getD 1 false = false) : midEvalR leaf1 x = false := by
   show leaf1.tt.getD (patIdx leaf1.wires x) false = false
-  show leaf1.tt.getD ((if x.getD 1 false then 1 else 0) * 2 ^ 0 + patIdx [] x) false = false
+  show leaf1.tt.getD ((if x.getD 1 false then 1 else 0) * 2 ^ 0 + 0) false = false
   rw [h]; decide
 
 theorem leaf0_off (x : List Bool) (h : x.getD 0 false = false) : midEvalR leaf0 x = false := by
   show leaf0.tt.getD (patIdx leaf0.wires x) false = false
-  show leaf0.tt.getD ((if x.getD 0 false then 1 else 0) * 2 ^ 0 + patIdx [] x) false = false
+  show leaf0.tt.getD ((if x.getD 0 false then 1 else 0) * 2 ^ 0 + 0) false = false
   rw [h]; decide
 
 /-- **THE S=1 WALL AT (6,1) — THE NOT-FORM (the headline):** at the
@@ -474,7 +465,7 @@ theorem wall61_nosupply (p : List Bool) (hplen : p.length = 6)
       patIdx_pair_ne_lo p a6 0 j hpj (a6_bitj j hj1 hj2)
     refine dodger_kills
       [rowLeaf [1, j] b6 (nodup_1j6 j hj1 hj2), rowLeaf [0, j] a6 (nodup_0j6 j hj1 hj2)]
-      (by decide) (supp_le _ _ (by decide) (by decide)) ?_ ?_
+      (len2_le _ _) (supp_le _ _ (Nat.le_refl _) (Nat.le_refl _)) ?_ ?_
     · intro x hx
       rcases mem3_6 x hx with rfl | rfl | rfl
       · rw [b6_on]; exact or_two_left _ _ _ (rowLeaf_fires [1, j] b6 (nodup_1j6 j hj1 hj2))
@@ -654,7 +645,7 @@ theorem wall81_nosupply (p : List Bool) (hplen : p.length = 8)
       patIdx_pair_ne_lo p a8 0 j hpj (a8_bitj j hj1 hj2)
     refine dodger_kills
       [rowLeaf [1, j] b8 (nodup_1j8 j hj1 hj2), rowLeaf [0, j] a8 (nodup_0j8 j hj1 hj2)]
-      (by decide) (supp_le _ _ (by decide) (by decide)) ?_ ?_
+      (len2_le _ _) (supp_le _ _ (Nat.le_refl _) (Nat.le_refl _)) ?_ ?_
     · intro x hx
       rcases mem3_8 x hx with rfl | rfl | rfl
       · rw [b8_on]; exact or_two_left _ _ _ (rowLeaf_fires [1, j] b8 (nodup_1j8 j hj1 hj2))
@@ -727,7 +718,7 @@ theorem reopening_a5_w1_all_rungs (s : Nat) (p : List Bool) (hplen : p.length = 
     (hp0 : p.getD 0 false = true) (hoff : satOfBits p = false) :
     OrFnDatumW 1 s a5Prefix p :=
   g2_forced_leaf_supply a5Prefix a8 p s 1 a8_mem a8_on hoff
-    (g2_forced_iff_rowcheck.mp (g2_rowcheck_a5_gen p hplen hp0))
+    (Iff.mpr (g2_forced_iff_rowcheck a5Prefix 1 a8 p) (g2_rowcheck_a5_gen p hplen hp0))
 
 /-- The A5 window's entering candidate 10100000: SUPPLIED at the track's
 own w=1 class at every rung (the counterweight instance). -/
@@ -744,177 +735,177 @@ theorem supplied_a5_w1_bit0 (p : List Bool) (hp : p ∈ supplied_a5_w1) :
   rcases List.mem_cons.mp hp with rfl | hp
   · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   rcases List.mem_cons.mp hp with rfl | hp
-  Â· decide
+  · decide
   · simp at hp
 
 /-- **THE EMITTED SUPPLIED BLOCK, FULLY SUPPLIED (PROVEN):** EVERY point
@@ -961,7 +952,8 @@ theorem g2_rowcheck_a5_exclp_gen (p : List Bool) (hplen : p.length = 8)
         have h1 : patIdx [j] a8 = 0 :=
           patIdx_all_ge_zero a8 8 (by decide) [j] (ge_singleton_mem j 8 hj)
         exact absurd (h0.trans h1.symm) (hoff zeros8 zeros8_mem_a5ExclP zeros8_off)
-    · simp at hlen; omega
+    · simp only [List.length_cons] at hlen
+      omega
 
 /-- **THE FOUR-EXCL-P READING'S ∀-OVER-s FORM (PROVEN):** the same scoped
 datum at the second cert reading — BOTH readings agree, the
@@ -971,7 +963,7 @@ theorem reopening_a5_exclp_all_rungs (s : Nat) (p : List Bool) (hplen : p.length
     (hp0 : p.getD 0 false = true) (hoff : satOfBits p = false) :
     OrFnDatumW 1 s a5ExclP p :=
   g2_forced_leaf_supply a5ExclP a8 p s 1 a8_mem_a5ExclP a8_on hoff
-    (g2_forced_iff_rowcheck.mp (g2_rowcheck_a5_exclp_gen p hplen hp0))
+    (Iff.mpr (g2_forced_iff_rowcheck a5ExclP 1 a8 p) (g2_rowcheck_a5_exclp_gen p hplen hp0))
 
 /-! #### 2d. THE PACKAGED SCOPED DISCHARGES (the rung-1 step at the
 track's own w=1 class, BOTH readings — the SCOPED forms; B5U's twins
