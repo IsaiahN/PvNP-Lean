@@ -200,16 +200,24 @@ theorem idxFrom_getD {α : Type} (d : α) :
     | zero => simp [idxFrom, List.getD_cons_zero]
     | succ i' =>
       have h1 : i' < ys.length := by simp only [List.length_cons] at hi; omega
+      have hshift : k + 1 + i' = k + (i' + 1) := by omega
       show List.getD (idxFrom d (k + 1) ys) i' (0, d) = (k + (i' + 1), ys.getD i' d)
-      rw [ih (k + 1) ys i' h1]
-      simp
+      rw [ih (k + 1) i' h1, hshift]
+
+theorem idxFrom_length {α : Type} (d : α) :
+    ∀ (k : Nat) (l : List α), (idxFrom d k l).length = l.length := by
+  intro k
+  induction l with
+  | nil => rfl
+  | cons y ys ih => simp [idxFrom, ih (k + 1) ys]
 
 theorem idxZip_mem {α : Type} (d : α) (l : List α) (i : Nat) (hi : i < l.length) :
     (i, l.getD i d) ∈ idxZip d l := by
   have h := idxFrom_getD d 0 l i hi
   rw [Nat.zero_add] at h
-  rw [h]
-  exact getD_mem (idxFrom d 0 l) (0, d) i hi
+  rw [← h]
+  exact getD_mem (idxFrom d 0 l) (0, d) i
+    (by rw [idxFrom_length d 0 l]; exact hi)
 
 theorem all_idxZip {α : Type} (d : α) (f : Nat × α → Bool) (l : List α)
     (h : (idxZip d l).all f = true) (i : Nat) (hi : i < l.length) :
@@ -319,20 +327,20 @@ def agreeInputs6 (g h : MidRich) : Bool :=
 def agreeInputs8 (g h : MidRich) : Bool :=
   (B5J.inputsList 8).all (fun a => midEvalR g a == midEvalR h a)
 
-theorem agreeInputs6_false {g h : MidRich} (h : ¬ agreeInputs6 g h) :
+theorem agreeInputs6_false {g h : MidRich} (hnot : ¬ agreeInputs6 g h) :
     ∃ a, a.length = 6 ∧ midEvalR g a ≠ midEvalR h a := by
   cases hh : agreeInputs6 g h with
-  | true => exact absurd hh h
+  | true => exact absurd hh hnot
   | false =>
     obtain ⟨a, ha, hfa⟩ := exists_false_of_all_eq_false _ (B5J.inputsList 6) hh
     refine ⟨a, B5J.inputsList_uniform 6 a ha, fun hcon => ?_⟩
     rw [hcon] at hfa
     exact absurd hfa (by simp)
 
-theorem agreeInputs8_false {g h : MidRich} (h : ¬ agreeInputs8 g h) :
+theorem agreeInputs8_false {g h : MidRich} (hnot : ¬ agreeInputs8 g h) :
     ∃ a, a.length = 8 ∧ midEvalR g a ≠ midEvalR h a := by
   cases hh : agreeInputs8 g h with
-  | true => exact absurd hh h
+  | true => exact absurd hh hnot
   | false =>
     obtain ⟨a, ha, hfa⟩ := exists_false_of_all_eq_false _ (B5J.inputsList 8) hh
     refine ⟨a, B5J.inputsList_uniform 8 a ha, fun hcon => ?_⟩
@@ -343,13 +351,13 @@ theorem agreeInputs8_false {g h : MidRich} (h : ¬ agreeInputs8 g h) :
 over the 2^n inputs (no two census members compute the same OR-function). -/
 def census6_fundist : Bool := (idxZip G0 censusClass6).all (fun e =>
   (idxZip G0 censusClass6).all (fun f =>
-    e.1 == f.1 || !(agreeInputs6 e.2 f.2)))
+    e.1 == f.1 || !(agreeInputs6 (atG censusClass6 e.1) (atG censusClass6 f.1))))
 
 theorem census6_fundist_true : census6_fundist = true := by decide
 
 def census8_fundist : Bool := (idxZip G0 censusClass8).all (fun e =>
   (idxZip G0 censusClass8).all (fun f =>
-    e.1 == f.1 || !(agreeInputs8 e.2 f.2)))
+    e.1 == f.1 || !(agreeInputs8 (atG censusClass8 e.1) (atG censusClass8 f.1))))
 
 theorem census8_fundist_true : census8_fundist = true := by decide
 
@@ -358,21 +366,20 @@ theorem census6_fundist_mem (i j : Nat) (hi : i < censusClass6.length)
     ∃ a, a.length = 6 ∧
       midEvalR (atG censusClass6 i) a ≠ midEvalR (atG censusClass6 j) a := by
   have hf := all_idxZip G0
-    (fun e => (idxZip G0 censusClass6).all (fun f => e.1 == f.1 || !(agreeInputs6 e.2 f.2)))
+    (fun e => (idxZip G0 censusClass6).all (fun f =>
+      e.1 == f.1 || !(agreeInputs6 (atG censusClass6 e.1) (atG censusClass6 f.1))))
     censusClass6 census6_fundist_true i hi
-  rw [all_idxZip G0 _ censusClass6 hf j hj] at hf
+  have hx : (i == j ||
+      !(agreeInputs6 (atG censusClass6 i) (atG censusClass6 j))) = true := hf
   cases hb : i == j with
   | true => exact absurd (beq_iff_eq.mp hb) hij
   | false =>
-    rw [hb] at hf
-    have hf2 : (!(agreeInputs6 (atG censusClass6 i) (atG censusClass6 j))) = true := by
-      simp only [Bool.false_or] at hf
-      exact hf
-    have hf3 : agreeInputs6 (atG censusClass6 i) (atG censusClass6 j) = false := by
+    rw [hb] at hx
+    have hf2 : agreeInputs6 (atG censusClass6 i) (atG censusClass6 j) = false := by
       cases hh : agreeInputs6 (atG censusClass6 i) (atG censusClass6 j) with
-      | true => rw [hh] at hf2; simp at hf2
+      | true => rw [hh] at hx; simp at hx
       | false => exact hh
-    obtain ⟨a, ha, hfa⟩ := exists_false_of_all_eq_false _ (B5J.inputsList 6) hf3
+    obtain ⟨a, ha, hfa⟩ := exists_false_of_all_eq_false _ (B5J.inputsList 6) hf2
     refine ⟨a, B5J.inputsList_uniform 6 a ha, fun hcon => ?_⟩
     have ht := B5L.all_extract
       (fun a => midEvalR (atG censusClass6 i) a == midEvalR (atG censusClass6 j) a)
@@ -383,13 +390,13 @@ theorem census6_fundist_mem (i j : Nat) (hi : i < censusClass6.length)
 /-- (d) the dedup's completeness: every syntactic support-≤2 in-range gate's
 OR-function is represented — each match verified over all 2^n inputs (the
 kernel-checked form of "the emitted class = the census's deduped class"). -/
-def census6_complete : Bool := (idxZip ([], []) syntDom6).all (fun e =>
+def census6_complete : Bool := (idxZip (([], []) : List Nat × List Bool) syntDom6).all (fun e =>
   (B5J.inputsList 6).all (fun a =>
     rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass6 e.1) a))
 
 theorem census6_complete_true : census6_complete = true := by decide
 
-def census8_complete : Bool := (idxZip ([], []) syntDom8).all (fun e =>
+def census8_complete : Bool := (idxZip (([], []) : List Nat × List Bool) syntDom8).all (fun e =>
   (B5J.inputsList 8).all (fun a =>
     rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass8 e.1) a))
 
@@ -410,7 +417,7 @@ theorem census_class_correct_6 :
   refine ⟨census6_len, census6_support_true, census6_fundist_true, census6_complete_true, ?_, ?_⟩
   · intro g hg
     obtain ⟨i, hi, hgi⟩ := mem_atG hg
-    have hs := all_atG (fun e => e.2.wires.length ≤ 2 && e.2.wires.all (fun k => k < 6))
+    have hs := all_atG (fun g => g.wires.length ≤ 2 && g.wires.all (fun k => k < 6))
       censusClass6 census6_support_true i hi
     rw [hgi] at hs
     exact Bool.and_eq_true.mp hs
@@ -424,7 +431,7 @@ theorem census_class_correct_8 :
   refine ⟨census8_len, census8_support_true, census8_fundist_true, census8_complete_true, ?_⟩
   intro g hg
   obtain ⟨i, hi, hgi⟩ := mem_atG hg
-  have hs := all_atG (fun e => e.2.wires.length ≤ 2 && e.2.wires.all (fun k => k < 8))
+  have hs := all_atG (fun g => g.wires.length ≤ 2 && g.wires.all (fun k => k < 8))
     censusClass8 census8_support_true i hi
   rw [hgi] at hs
   exact Bool.and_eq_true.mp hs
@@ -442,11 +449,11 @@ finite syntactic domain (the ∀-form over the domain, from the match map). -/
 theorem census6_fun_complete (ws : List Nat) (tt : List Bool)
     (hdom : (ws, tt) ∈ syntDom6) :
     ∃ h ∈ censusClass6, ∀ a : List Bool, a.length = 6 → rawEval ws tt a = midEvalR h a := by
-  obtain ⟨idx, hidx, hget⟩ := mem_getD (d := ([], [])) hdom
-  have hmlen : idx < syntMatch6.length := by rw [syntDom6_len]; exact hidx
+  obtain ⟨idx, hidx, hget⟩ := mem_getD (d := (([], []) : List Nat × List Bool)) hdom
+  have hmlen : idx < syntMatch6.length := by rw [← syntDom6_len]; exact hidx
   have hidxlt := B5L.all_extract (fun k => k < censusClass6.length)
     syntMatch6 syntMatch6_ok_true idx hmlen
-  have hm := all_atD ([], []) (fun e =>
+  have hm := all_atD (([], []) : List Nat × List Bool) (fun e : List Nat × List Bool =>
     (B5J.inputsList 6).all (fun a => rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass6 e.1) a))
     syntDom6 census6_complete_true idx hidx
   rw [hget] at hm
@@ -460,11 +467,11 @@ theorem census6_fun_complete (ws : List Nat) (tt : List Bool)
 theorem census8_fun_complete (ws : List Nat) (tt : List Bool)
     (hdom : (ws, tt) ∈ syntDom8) :
     ∃ h ∈ censusClass8, ∀ a : List Bool, a.length = 8 → rawEval ws tt a = midEvalR h a := by
-  obtain ⟨idx, hidx, hget⟩ := mem_getD (d := ([], [])) hdom
-  have hmlen : idx < syntMatch8.length := by rw [syntDom8_len]; exact hidx
+  obtain ⟨idx, hidx, hget⟩ := mem_getD (d := (([], []) : List Nat × List Bool)) hdom
+  have hmlen : idx < syntMatch8.length := by rw [← syntDom8_len]; exact hidx
   have hidxlt := B5L.all_extract (fun k => k < censusClass8.length)
     syntMatch8 syntMatch8_ok_true idx hmlen
-  have hm := all_atD ([], []) (fun e =>
+  have hm := all_atD (([], []) : List Nat × List Bool) (fun e : List Nat × List Bool =>
     (B5J.inputsList 8).all (fun a => rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass8 e.1) a))
     syntDom8 census8_complete_true idx hidx
   rw [hget] at hm
@@ -480,21 +487,21 @@ theorem census8_fun_complete (ws : List Nat) (tt : List Bool)
 
 /-- The s = 2 / s = 3 run's certificate points at n = 6 (the run's A, minus the
 entering point; the loop's own recorded points). -/
-def pt6_0 : List Bool := [@PT6_0@]
-def pt6_1 : List Bool := [@PT6_1@]
-def pt6_2 : List Bool := [@PT6_2@]
-def pt6_3 : List Bool := [@PT6_3@]
-def pt6_4 : List Bool := [@PT6_4@]
+def pt6_0 : List Bool := @PT6_0@
+def pt6_1 : List Bool := @PT6_1@
+def pt6_2 : List Bool := @PT6_2@
+def pt6_3 : List Bool := @PT6_3@
+def pt6_4 : List Bool := @PT6_4@
 
 /-- **THE ENTERING CERTIFICATE at n = 6** (A[:-1]; shared by the s = 2 and s = 3
 rungs). -/
 def cert6s2 : List (List Bool) := [pt6_0, pt6_1, pt6_2, pt6_3, pt6_4]
 
 /-- The entering cert's labels (satOfBits; kernel-verified below). -/
-def certLab6 : List Bool := [@LAB6@]
+def certLab6 : List Bool := @LAB6@
 
 /-- **THE ENTERING POINT at n = 6** (p = A[-1]; OFF). -/
-def p6 : List Bool := [@P6@]
+def p6 : List Bool := @P6@
 
 theorem p6_len : p6.length = 6 := by decide
 
@@ -517,16 +524,16 @@ theorem pt6_mem (k : Nat) (hk : k < 5) : cert6s2.getD k [] ∈ cert6s2 :=
   getD_mem cert6s2 [] k hk
 
 /-- The s = 1 rung's certificate points at n = 6. -/
-def pt6s1_0 : List Bool := [@PT6S1_0@]
-def pt6s1_1 : List Bool := [@PT6S1_1@]
-def pt6s1_2 : List Bool := [@PT6S1_2@]
+def pt6s1_0 : List Bool := @PT6S1_0@
+def pt6s1_1 : List Bool := @PT6S1_1@
+def pt6s1_2 : List Bool := @PT6S1_2@
 
 /-- The s = 1 rung's entering certificate at n = 6 (A[:-1] of the s = 1 run). -/
 def cert6s1 : List (List Bool) := [pt6s1_0, pt6s1_1, pt6s1_2]
 
-def certLab6s1 : List Bool := [@LAB6S1@]
+def certLab6s1 : List Bool := @LAB6S1@
 
-def p6s1 : List Bool := [@P6S1@]
+def p6s1 : List Bool := @P6S1@
 
 theorem p6s1_len : p6s1.length = 6 := by decide
 
@@ -551,24 +558,24 @@ theorem pt6s1_mem (k : Nat) (hk : k < 3) : cert6s1.getD k [] ∈ cert6s1 :=
 /-! #### the n = 8 windows -/
 
 /-- The s = 2 run's certificate points at n = 8 (A[:-1], 15 points). -/
-def pt8_0 : List Bool := [@PT8_0@]
-def pt8_1 : List Bool := [@PT8_1@]
-def pt8_2 : List Bool := [@PT8_2@]
-def pt8_3 : List Bool := [@PT8_3@]
-def pt8_4 : List Bool := [@PT8_4@]
-def pt8_5 : List Bool := [@PT8_5@]
-def pt8_6 : List Bool := [@PT8_6@]
-def pt8_7 : List Bool := [@PT8_7@]
-def pt8_8 : List Bool := [@PT8_8@]
-def pt8_9 : List Bool := [@PT8_9@]
-def pt8_10 : List Bool := [@PT8_10@]
-def pt8_11 : List Bool := [@PT8_11@]
-def pt8_12 : List Bool := [@PT8_12@]
-def pt8_13 : List Bool := [@PT8_13@]
-def pt8_14 : List Bool := [@PT8_14@]
+def pt8_0 : List Bool := @PT8_0@
+def pt8_1 : List Bool := @PT8_1@
+def pt8_2 : List Bool := @PT8_2@
+def pt8_3 : List Bool := @PT8_3@
+def pt8_4 : List Bool := @PT8_4@
+def pt8_5 : List Bool := @PT8_5@
+def pt8_6 : List Bool := @PT8_6@
+def pt8_7 : List Bool := @PT8_7@
+def pt8_8 : List Bool := @PT8_8@
+def pt8_9 : List Bool := @PT8_9@
+def pt8_10 : List Bool := @PT8_10@
+def pt8_11 : List Bool := @PT8_11@
+def pt8_12 : List Bool := @PT8_12@
+def pt8_13 : List Bool := @PT8_13@
+def pt8_14 : List Bool := @PT8_14@
 
 /-- The s = 3 run's variant of the differing point (the loop's own run data). -/
-def pt8s3_12 : List Bool := [@PT8S3_12@]
+def pt8s3_12 : List Bool := @PT8S3_12@
 
 /-- **THE ENTERING CERTIFICATE at n = 8, s = 2** (A[:-1], 15 points). -/
 def cert8s2 : List (List Bool) :=
@@ -581,12 +588,12 @@ def cert8s3 : List (List Bool) :=
   [pt8_0, pt8_1, pt8_2, pt8_3, pt8_4, pt8_5, pt8_6, pt8_7, pt8_8, pt8_9, pt8_10,
    pt8_11, pt8s3_12, pt8_13, pt8_14]
 
-def certLab8s2 : List Bool := [@LAB8S2@]
+def certLab8s2 : List Bool := @LAB8S2@
 
-def certLab8s3 : List Bool := [@LAB8S3@]
+def certLab8s3 : List Bool := @LAB8S3@
 
 /-- **THE ENTERING POINT at n = 8** (p = A[-1]; OFF; shared by both rungs). -/
-def p8 : List Bool := [@P8@]
+def p8 : List Bool := @P8@
 
 theorem p8_len : p8.length = 8 := by decide
 
@@ -625,16 +632,16 @@ theorem pt8s3_mem (k : Nat) (hk : k < 15) : cert8s3.getD k [] ∈ cert8s3 :=
   getD_mem cert8s3 [] k hk
 
 /-- The s = 1 rung's certificate points at n = 8. -/
-def pt8s1_0 : List Bool := [@PT8S1_0@]
-def pt8s1_1 : List Bool := [@PT8S1_1@]
-def pt8s1_2 : List Bool := [@PT8S1_2@]
+def pt8s1_0 : List Bool := @PT8S1_0@
+def pt8s1_1 : List Bool := @PT8S1_1@
+def pt8s1_2 : List Bool := @PT8S1_2@
 
 /-- The s = 1 rung's entering certificate at n = 8. -/
 def cert8s1 : List (List Bool) := [pt8s1_0, pt8s1_1, pt8s1_2]
 
-def certLab8s1 : List Bool := [@LAB8S1@]
+def certLab8s1 : List Bool := @LAB8S1@
 
-def p8s1 : List Bool := [@P8S1@]
+def p8s1 : List Bool := @P8S1@
 
 theorem p8s1_len : p8s1.length = 8 := by decide
 
@@ -660,19 +667,19 @@ theorem pt8s1_mem (k : Nat) (hk : k < 3) : cert8s1.getD k [] ∈ cert8s1 :=
 
 /-- The s = 1 run's FINAL-STEP cover at n = 6 (the loop's last cover circuit;
 correct on cert6s1 with first err = p6s1 — both kernel-checked below). -/
-def cover6s1 : Ac0Rich := [@COVER6S1@]
+def cover6s1 : Ac0Rich := @COVER6S1@
 
 /-- The s = 2 and s = 3 runs' FINAL-STEP cover at n = 6 (the same circuit). -/
-def cover6s2 : Ac0Rich := [@COVER6S2@]
+def cover6s2 : Ac0Rich := @COVER6S2@
 
 /-- The s = 1 run's FINAL-STEP cover at n = 8. -/
-def cover8s1 : Ac0Rich := [@COVER8S1@]
+def cover8s1 : Ac0Rich := @COVER8S1@
 
 /-- The s = 2 run's FINAL-STEP cover at n = 8. -/
-def cover8s2 : Ac0Rich := [@COVER8S2@]
+def cover8s2 : Ac0Rich := @COVER8S2@
 
 /-- The s = 3 run's FINAL-STEP cover at n = 8. -/
-def cover8s3 : Ac0Rich := [@COVER8S3@]
+def cover8s3 : Ac0Rich := @COVER8S3@
 
 theorem cover6s1_ok :
     cert6s1.all (fun a => evalRich cover6s1 a == satOfBits a) = true ∧
@@ -1302,9 +1309,9 @@ theorem resist8s3_l1_true : resist8s3_l1 = true := by decide
 rep_dodging_pair: cert-correct on cert6s1 AND SILENT at the entering point
 p6s1 — kernel-checked below; the misclassification obligation is NOT SUPPLIED
 at the s = 1 rungs: 48 dodging cert-correct pairs at the census product). -/
-def dodge6s1_head : MidRich := [@DODGE6H@]
+def dodge6s1_head : MidRich := @DODGE6H@
 
-def dodge6s1_rest : MidRich := [@DODGE6R@]
+def dodge6s1_rest : MidRich := @DODGE6R@
 
 def dodge6s1_check : Bool :=
   cert6s1.all (fun a =>
@@ -1339,9 +1346,9 @@ theorem dodge6s1_neg_frag : ¬ MisclassAtPF cert6s1 1 2 6 p6s1 := by
 
 /-- **THE BANKED DODGING PAIR at n = 8 s = 1** (the same exhibit form; 72
 dodging cert-correct pairs at the census product). -/
-def dodge8s1_head : MidRich := [@DODGE8H@]
+def dodge8s1_head : MidRich := @DODGE8H@
 
-def dodge8s1_rest : MidRich := [@DODGE8R@]
+def dodge8s1_rest : MidRich := @DODGE8R@
 
 def dodge8s1_check : Bool :=
   cert8s1.all (fun a =>

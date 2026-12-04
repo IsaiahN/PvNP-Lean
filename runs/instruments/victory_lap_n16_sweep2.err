@@ -1,0 +1,97 @@
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\decode\PvNP-Lean\runs\instruments\rung_npar.py", line 431, in <module>
+    run_s(S0)
+    ~~~~~^^^^
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\decode\PvNP-Lean\runs\instruments\rung_npar.py", line 431, in <module>
+    run_s(S0)
+    ~~~~~^^^^
+  File "C:\Users\Admin\Desktop\decode\PvNP-Lean\runs\instruments\rung_npar.py", line 294, in run_s
+    nu, w = packing_lp(on_pts, off_pts)
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\decode\PvNP-Lean\runs\instruments\rung_npar.py", line 431, in <module>
+    run_s(S0)
+    ~~~~~^^^^
+  File "C:\Users\Admin\Desktop\decode\PvNP-Lean\runs\instruments\rung_npar.py", line 294, in run_s
+    nu, w = packing_lp(on_pts, off_pts)
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\decode\PvNP-Lean\runs\instruments\rung_npar.py", line 198, in packing_lp
+    res = linprog(c=-np.ones(k), A_ub=A, b_ub=np.ones(A.shape[0]),
+                  bounds=[(0, None)] * k, method='highs')
+  File "C:\Users\Admin\Desktop\decode\PvNP-Lean\runs\instruments\rung_npar.py", line 294, in run_s
+    nu, w = packing_lp(on_pts, off_pts)
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\decode\PvNP-Lean\runs\instruments\rung_npar.py", line 198, in packing_lp
+    res = linprog(c=-np.ones(k), A_ub=A, b_ub=np.ones(A.shape[0]),
+                  bounds=[(0, None)] * k, method='highs')
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\scipy\optimize\_linprog.py", line 660, in linprog
+    sol = _linprog_highs(lp, solver=highs_solvers[meth],
+                         **solver_options)
+  File "C:\Users\Admin\Desktop\decode\PvNP-Lean\runs\instruments\rung_npar.py", line 198, in packing_lp
+    res = linprog(c=-np.ones(k), A_ub=A, b_ub=np.ones(A.shape[0]),
+                  bounds=[(0, None)] * k, method='highs')
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\scipy\optimize\_linprog.py", line 660, in linprog
+    sol = _linprog_highs(lp, solver=highs_solvers[meth],
+                         **solver_options)
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\scipy\optimize\_linprog_highs.py", line 355, in _linprog_highs
+    res = _highs_wrapper(c, A.indptr, A.indices, A.data, lhs, rhs,
+                         lb, ub, integrality.astype(np.uint8), options)
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\scipy\optimize\_linprog.py", line 660, in linprog
+    sol = _linprog_highs(lp, solver=highs_solvers[meth],
+                         **solver_options)
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\scipy\optimize\_linprog_highs.py", line 355, in _linprog_highs
+    res = _highs_wrapper(c, A.indptr, A.indices, A.data, lhs, rhs,
+                         lb, ub, integrality.astype(np.uint8), options)
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\scipy\optimize\_highspy\_highs_wrapper.py", line 206, in _highs_wrapper
+    run_status = highs.run()
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\scipy\optimize\_linprog_highs.py", line 355, in _linprog_highs
+    res = _highs_wrapper(c, A.indptr, A.indices, A.data, lhs, rhs,
+                         lb, ub, integrality.astype(np.uint8), options)
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\scipy\optimize\_highspy\_highs_wrapper.py", line 206, in _highs_wrapper
+    run_status = highs.run()
+MemoryError: std::bad_alloc
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\scipy\optimize\_highspy\_highs_wrapper.py", line 206, in _highs_wrapper
+    run_status = highs.run()
+MemoryError: std::bad_alloc
+MemoryError: std::bad_alloc
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\decode\PvNP-Lean\runs\instruments\rung_npar.py", line 119, in <module>
+    Z, O = build_masks(N)
+           ~~~~~~~~~~~^^^
+  File "C:\Users\Admin\Desktop\decode\PvNP-Lean\runs\instruments\rung_npar.py", line 80, in build_masks
+    O |= (d == 1).astype(np.uint32) << np.uint32(k)
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^~~~~~~~~~~~~~
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 164. MiB for an array with shape (43046721,) and data type uint32
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\decode\PvNP-Lean\runs\instruments\rung_npar.py", line 431, in <module>
+    run_s(S0)
+    ~~~~~^^^^
+  File "C:\Users\Admin\Desktop\decode\PvNP-Lean\runs\instruments\rung_npar.py", line 294, in run_s
+    nu, w = packing_lp(on_pts, off_pts)
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\decode\PvNP-Lean\runs\instruments\rung_npar.py", line 197, in packing_lp
+    A = _prune_zero_rows(build_covers_matrix(Z, O, N, on_pts, adm=adm, flags_of=covers_flags))
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\decode\PvNP-Lean\runs\instruments\rung_npar.py", line 162, in build_covers_matrix
+    bits = np.unpackbits(blk, axis=0, count=3 ** nn).astype(bool)   # the transient chunk
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 328. MiB for an array with shape (43046721, 8) and data type bool
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\decode\PvNP-Lean\runs\instruments\rung_npar.py", line 431, in <module>
+    run_s(S0)
+    ~~~~~^^^^
+  File "C:\Users\Admin\Desktop\decode\PvNP-Lean\runs\instruments\rung_npar.py", line 294, in run_s
+    nu, w = packing_lp(on_pts, off_pts)
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\decode\PvNP-Lean\runs\instruments\rung_npar.py", line 198, in packing_lp
+    res = linprog(c=-np.ones(k), A_ub=A, b_ub=np.ones(A.shape[0]),
+                  bounds=[(0, None)] * k, method='highs')
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\scipy\optimize\_linprog.py", line 660, in linprog
+    sol = _linprog_highs(lp, solver=highs_solvers[meth],
+                         **solver_options)
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\scipy\optimize\_linprog_highs.py", line 355, in _linprog_highs
+    res = _highs_wrapper(c, A.indptr, A.indices, A.data, lhs, rhs,
+                         lb, ub, integrality.astype(np.uint8), options)
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\scipy\optimize\_highspy\_highs_wrapper.py", line 206, in _highs_wrapper
+    run_status = highs.run()
+MemoryError: std::bad_alloc

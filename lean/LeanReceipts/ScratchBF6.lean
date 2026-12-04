@@ -200,16 +200,24 @@ theorem idxFrom_getD {α : Type} (d : α) :
     | zero => simp [idxFrom, List.getD_cons_zero]
     | succ i' =>
       have h1 : i' < ys.length := by simp only [List.length_cons] at hi; omega
+      have hshift : k + 1 + i' = k + (i' + 1) := by omega
       show List.getD (idxFrom d (k + 1) ys) i' (0, d) = (k + (i' + 1), ys.getD i' d)
-      rw [ih (k + 1) ys i' h1]
-      simp
+      rw [ih (k + 1) i' h1, hshift]
+
+theorem idxFrom_length {α : Type} (d : α) :
+    ∀ (k : Nat) (l : List α), (idxFrom d k l).length = l.length := by
+  intro k
+  induction l with
+  | nil => rfl
+  | cons y ys ih => simp [idxFrom, ih (k + 1) ys]
 
 theorem idxZip_mem {α : Type} (d : α) (l : List α) (i : Nat) (hi : i < l.length) :
     (i, l.getD i d) ∈ idxZip d l := by
   have h := idxFrom_getD d 0 l i hi
   rw [Nat.zero_add] at h
-  rw [h]
-  exact getD_mem (idxFrom d 0 l) (0, d) i hi
+  rw [← h]
+  exact getD_mem (idxFrom d 0 l) (0, d) i
+    (by rw [idxFrom_length d 0 l]; exact hi)
 
 theorem all_idxZip {α : Type} (d : α) (f : Nat × α → Bool) (l : List α)
     (h : (idxZip d l).all f = true) (i : Nat) (hi : i < l.length) :
@@ -742,217 +750,763 @@ sorted-ascending wire combos, all 2^|ws| truth tables — the census enumeration
 exact order). -/
 def syntDom6 : List (List Nat × List Bool) :=
     [([], [false]),
-    ([0], [false]),
-    ([0], [true]),
-    ([1], [false]),
-    ([1], [true]),
-    ([2], [false]),
-    ([2], [true]),
-    ([3], [false]),
-    ([3], [true]),
-    ([4], [false]),
-    ([4], [true]),
-    ([5], [false]),
-    ([5], [true]),
-    ([0, 1], [false, false]),
-    ([0, 1], [false, true]),
-    ([0, 1], [true, false]),
-    ([0, 1], [true, true]),
-    ([0, 2], [false, false]),
-    ([0, 2], [false, true]),
-    ([0, 2], [true, false]),
-    ([0, 2], [true, true]),
-    ([0, 3], [false, false]),
-    ([0, 3], [false, true]),
-    ([0, 3], [true, false]),
-    ([0, 3], [true, true]),
-    ([0, 4], [false, false]),
-    ([0, 4], [false, true]),
-    ([0, 4], [true, false]),
-    ([0, 4], [true, true]),
-    ([0, 5], [false, false]),
-    ([0, 5], [false, true]),
-    ([0, 5], [true, false]),
-    ([0, 5], [true, true]),
-    ([1, 2], [false, false]),
-    ([1, 2], [false, true]),
-    ([1, 2], [true, false]),
-    ([1, 2], [true, true]),
-    ([1, 3], [false, false]),
-    ([1, 3], [false, true]),
-    ([1, 3], [true, false]),
-    ([1, 3], [true, true]),
-    ([1, 4], [false, false]),
-    ([1, 4], [false, true]),
-    ([1, 4], [true, false]),
-    ([1, 4], [true, true]),
-    ([1, 5], [false, false]),
-    ([1, 5], [false, true]),
-    ([1, 5], [true, false]),
-    ([1, 5], [true, true]),
-    ([2, 3], [false, false]),
-    ([2, 3], [false, true]),
-    ([2, 3], [true, false]),
-    ([2, 3], [true, true]),
-    ([2, 4], [false, false]),
-    ([2, 4], [false, true]),
-    ([2, 4], [true, false]),
-    ([2, 4], [true, true]),
-    ([2, 5], [false, false]),
-    ([2, 5], [false, true]),
-    ([2, 5], [true, false]),
-    ([2, 5], [true, true]),
-    ([3, 4], [false, false]),
-    ([3, 4], [false, true]),
-    ([3, 4], [true, false]),
-    ([3, 4], [true, true]),
-    ([3, 5], [false, false]),
-    ([3, 5], [false, true]),
-    ([3, 5], [true, false]),
-    ([3, 5], [true, true]),
-    ([4, 5], [false, false]),
-    ([4, 5], [false, true]),
-    ([4, 5], [true, false]),
-    ([4, 5], [true, true])]
+    ([], [true]),
+    ([0], [false, false]),
+    ([0], [true, false]),
+    ([0], [false, true]),
+    ([0], [true, true]),
+    ([1], [false, false]),
+    ([1], [true, false]),
+    ([1], [false, true]),
+    ([1], [true, true]),
+    ([2], [false, false]),
+    ([2], [true, false]),
+    ([2], [false, true]),
+    ([2], [true, true]),
+    ([3], [false, false]),
+    ([3], [true, false]),
+    ([3], [false, true]),
+    ([3], [true, true]),
+    ([4], [false, false]),
+    ([4], [true, false]),
+    ([4], [false, true]),
+    ([4], [true, true]),
+    ([5], [false, false]),
+    ([5], [true, false]),
+    ([5], [false, true]),
+    ([5], [true, true]),
+    ([0, 1], [false, false, false, false]),
+    ([0, 1], [true, false, false, false]),
+    ([0, 1], [false, true, false, false]),
+    ([0, 1], [true, true, false, false]),
+    ([0, 1], [false, false, true, false]),
+    ([0, 1], [true, false, true, false]),
+    ([0, 1], [false, true, true, false]),
+    ([0, 1], [true, true, true, false]),
+    ([0, 1], [false, false, false, true]),
+    ([0, 1], [true, false, false, true]),
+    ([0, 1], [false, true, false, true]),
+    ([0, 1], [true, true, false, true]),
+    ([0, 1], [false, false, true, true]),
+    ([0, 1], [true, false, true, true]),
+    ([0, 1], [false, true, true, true]),
+    ([0, 1], [true, true, true, true]),
+    ([0, 2], [false, false, false, false]),
+    ([0, 2], [true, false, false, false]),
+    ([0, 2], [false, true, false, false]),
+    ([0, 2], [true, true, false, false]),
+    ([0, 2], [false, false, true, false]),
+    ([0, 2], [true, false, true, false]),
+    ([0, 2], [false, true, true, false]),
+    ([0, 2], [true, true, true, false]),
+    ([0, 2], [false, false, false, true]),
+    ([0, 2], [true, false, false, true]),
+    ([0, 2], [false, true, false, true]),
+    ([0, 2], [true, true, false, true]),
+    ([0, 2], [false, false, true, true]),
+    ([0, 2], [true, false, true, true]),
+    ([0, 2], [false, true, true, true]),
+    ([0, 2], [true, true, true, true]),
+    ([0, 3], [false, false, false, false]),
+    ([0, 3], [true, false, false, false]),
+    ([0, 3], [false, true, false, false]),
+    ([0, 3], [true, true, false, false]),
+    ([0, 3], [false, false, true, false]),
+    ([0, 3], [true, false, true, false]),
+    ([0, 3], [false, true, true, false]),
+    ([0, 3], [true, true, true, false]),
+    ([0, 3], [false, false, false, true]),
+    ([0, 3], [true, false, false, true]),
+    ([0, 3], [false, true, false, true]),
+    ([0, 3], [true, true, false, true]),
+    ([0, 3], [false, false, true, true]),
+    ([0, 3], [true, false, true, true]),
+    ([0, 3], [false, true, true, true]),
+    ([0, 3], [true, true, true, true]),
+    ([0, 4], [false, false, false, false]),
+    ([0, 4], [true, false, false, false]),
+    ([0, 4], [false, true, false, false]),
+    ([0, 4], [true, true, false, false]),
+    ([0, 4], [false, false, true, false]),
+    ([0, 4], [true, false, true, false]),
+    ([0, 4], [false, true, true, false]),
+    ([0, 4], [true, true, true, false]),
+    ([0, 4], [false, false, false, true]),
+    ([0, 4], [true, false, false, true]),
+    ([0, 4], [false, true, false, true]),
+    ([0, 4], [true, true, false, true]),
+    ([0, 4], [false, false, true, true]),
+    ([0, 4], [true, false, true, true]),
+    ([0, 4], [false, true, true, true]),
+    ([0, 4], [true, true, true, true]),
+    ([0, 5], [false, false, false, false]),
+    ([0, 5], [true, false, false, false]),
+    ([0, 5], [false, true, false, false]),
+    ([0, 5], [true, true, false, false]),
+    ([0, 5], [false, false, true, false]),
+    ([0, 5], [true, false, true, false]),
+    ([0, 5], [false, true, true, false]),
+    ([0, 5], [true, true, true, false]),
+    ([0, 5], [false, false, false, true]),
+    ([0, 5], [true, false, false, true]),
+    ([0, 5], [false, true, false, true]),
+    ([0, 5], [true, true, false, true]),
+    ([0, 5], [false, false, true, true]),
+    ([0, 5], [true, false, true, true]),
+    ([0, 5], [false, true, true, true]),
+    ([0, 5], [true, true, true, true]),
+    ([1, 2], [false, false, false, false]),
+    ([1, 2], [true, false, false, false]),
+    ([1, 2], [false, true, false, false]),
+    ([1, 2], [true, true, false, false]),
+    ([1, 2], [false, false, true, false]),
+    ([1, 2], [true, false, true, false]),
+    ([1, 2], [false, true, true, false]),
+    ([1, 2], [true, true, true, false]),
+    ([1, 2], [false, false, false, true]),
+    ([1, 2], [true, false, false, true]),
+    ([1, 2], [false, true, false, true]),
+    ([1, 2], [true, true, false, true]),
+    ([1, 2], [false, false, true, true]),
+    ([1, 2], [true, false, true, true]),
+    ([1, 2], [false, true, true, true]),
+    ([1, 2], [true, true, true, true]),
+    ([1, 3], [false, false, false, false]),
+    ([1, 3], [true, false, false, false]),
+    ([1, 3], [false, true, false, false]),
+    ([1, 3], [true, true, false, false]),
+    ([1, 3], [false, false, true, false]),
+    ([1, 3], [true, false, true, false]),
+    ([1, 3], [false, true, true, false]),
+    ([1, 3], [true, true, true, false]),
+    ([1, 3], [false, false, false, true]),
+    ([1, 3], [true, false, false, true]),
+    ([1, 3], [false, true, false, true]),
+    ([1, 3], [true, true, false, true]),
+    ([1, 3], [false, false, true, true]),
+    ([1, 3], [true, false, true, true]),
+    ([1, 3], [false, true, true, true]),
+    ([1, 3], [true, true, true, true]),
+    ([1, 4], [false, false, false, false]),
+    ([1, 4], [true, false, false, false]),
+    ([1, 4], [false, true, false, false]),
+    ([1, 4], [true, true, false, false]),
+    ([1, 4], [false, false, true, false]),
+    ([1, 4], [true, false, true, false]),
+    ([1, 4], [false, true, true, false]),
+    ([1, 4], [true, true, true, false]),
+    ([1, 4], [false, false, false, true]),
+    ([1, 4], [true, false, false, true]),
+    ([1, 4], [false, true, false, true]),
+    ([1, 4], [true, true, false, true]),
+    ([1, 4], [false, false, true, true]),
+    ([1, 4], [true, false, true, true]),
+    ([1, 4], [false, true, true, true]),
+    ([1, 4], [true, true, true, true]),
+    ([1, 5], [false, false, false, false]),
+    ([1, 5], [true, false, false, false]),
+    ([1, 5], [false, true, false, false]),
+    ([1, 5], [true, true, false, false]),
+    ([1, 5], [false, false, true, false]),
+    ([1, 5], [true, false, true, false]),
+    ([1, 5], [false, true, true, false]),
+    ([1, 5], [true, true, true, false]),
+    ([1, 5], [false, false, false, true]),
+    ([1, 5], [true, false, false, true]),
+    ([1, 5], [false, true, false, true]),
+    ([1, 5], [true, true, false, true]),
+    ([1, 5], [false, false, true, true]),
+    ([1, 5], [true, false, true, true]),
+    ([1, 5], [false, true, true, true]),
+    ([1, 5], [true, true, true, true]),
+    ([2, 3], [false, false, false, false]),
+    ([2, 3], [true, false, false, false]),
+    ([2, 3], [false, true, false, false]),
+    ([2, 3], [true, true, false, false]),
+    ([2, 3], [false, false, true, false]),
+    ([2, 3], [true, false, true, false]),
+    ([2, 3], [false, true, true, false]),
+    ([2, 3], [true, true, true, false]),
+    ([2, 3], [false, false, false, true]),
+    ([2, 3], [true, false, false, true]),
+    ([2, 3], [false, true, false, true]),
+    ([2, 3], [true, true, false, true]),
+    ([2, 3], [false, false, true, true]),
+    ([2, 3], [true, false, true, true]),
+    ([2, 3], [false, true, true, true]),
+    ([2, 3], [true, true, true, true]),
+    ([2, 4], [false, false, false, false]),
+    ([2, 4], [true, false, false, false]),
+    ([2, 4], [false, true, false, false]),
+    ([2, 4], [true, true, false, false]),
+    ([2, 4], [false, false, true, false]),
+    ([2, 4], [true, false, true, false]),
+    ([2, 4], [false, true, true, false]),
+    ([2, 4], [true, true, true, false]),
+    ([2, 4], [false, false, false, true]),
+    ([2, 4], [true, false, false, true]),
+    ([2, 4], [false, true, false, true]),
+    ([2, 4], [true, true, false, true]),
+    ([2, 4], [false, false, true, true]),
+    ([2, 4], [true, false, true, true]),
+    ([2, 4], [false, true, true, true]),
+    ([2, 4], [true, true, true, true]),
+    ([2, 5], [false, false, false, false]),
+    ([2, 5], [true, false, false, false]),
+    ([2, 5], [false, true, false, false]),
+    ([2, 5], [true, true, false, false]),
+    ([2, 5], [false, false, true, false]),
+    ([2, 5], [true, false, true, false]),
+    ([2, 5], [false, true, true, false]),
+    ([2, 5], [true, true, true, false]),
+    ([2, 5], [false, false, false, true]),
+    ([2, 5], [true, false, false, true]),
+    ([2, 5], [false, true, false, true]),
+    ([2, 5], [true, true, false, true]),
+    ([2, 5], [false, false, true, true]),
+    ([2, 5], [true, false, true, true]),
+    ([2, 5], [false, true, true, true]),
+    ([2, 5], [true, true, true, true]),
+    ([3, 4], [false, false, false, false]),
+    ([3, 4], [true, false, false, false]),
+    ([3, 4], [false, true, false, false]),
+    ([3, 4], [true, true, false, false]),
+    ([3, 4], [false, false, true, false]),
+    ([3, 4], [true, false, true, false]),
+    ([3, 4], [false, true, true, false]),
+    ([3, 4], [true, true, true, false]),
+    ([3, 4], [false, false, false, true]),
+    ([3, 4], [true, false, false, true]),
+    ([3, 4], [false, true, false, true]),
+    ([3, 4], [true, true, false, true]),
+    ([3, 4], [false, false, true, true]),
+    ([3, 4], [true, false, true, true]),
+    ([3, 4], [false, true, true, true]),
+    ([3, 4], [true, true, true, true]),
+    ([3, 5], [false, false, false, false]),
+    ([3, 5], [true, false, false, false]),
+    ([3, 5], [false, true, false, false]),
+    ([3, 5], [true, true, false, false]),
+    ([3, 5], [false, false, true, false]),
+    ([3, 5], [true, false, true, false]),
+    ([3, 5], [false, true, true, false]),
+    ([3, 5], [true, true, true, false]),
+    ([3, 5], [false, false, false, true]),
+    ([3, 5], [true, false, false, true]),
+    ([3, 5], [false, true, false, true]),
+    ([3, 5], [true, true, false, true]),
+    ([3, 5], [false, false, true, true]),
+    ([3, 5], [true, false, true, true]),
+    ([3, 5], [false, true, true, true]),
+    ([3, 5], [true, true, true, true]),
+    ([4, 5], [false, false, false, false]),
+    ([4, 5], [true, false, false, false]),
+    ([4, 5], [false, true, false, false]),
+    ([4, 5], [true, true, false, false]),
+    ([4, 5], [false, false, true, false]),
+    ([4, 5], [true, false, true, false]),
+    ([4, 5], [false, true, true, false]),
+    ([4, 5], [true, true, true, false]),
+    ([4, 5], [false, false, false, true]),
+    ([4, 5], [true, false, false, true]),
+    ([4, 5], [false, true, false, true]),
+    ([4, 5], [true, true, false, true]),
+    ([4, 5], [false, false, true, true]),
+    ([4, 5], [true, false, true, true]),
+    ([4, 5], [false, true, true, true]),
+    ([4, 5], [true, true, true, true])]
 
 /-- The generator's match map: for each syntactic-domain entry, the census-class
 index of the member realizing its OR-function. -/
-def syntMatch6 : List Nat := [0, 0, 11, 0, 21, 0, 32, 0, 44, 0, 57, 0, 71, 0, 10, 1, 11, 0, 9, 2, 11, 0, 8, 3, 11, 0, 7, 4, 11, 0, 6, 5, 11, 0, 19, 12, 21, 0, 18, 13, 21, 0, 17, 14, 21, 0, 16, 15, 21, 0, 29, 24, 32, 0, 28, 25, 32, 0, 27, 26, 32, 0, 40, 37, 44, 0, 39, 38, 44, 0, 52, 51, 57]
+def syntMatch6 : List Nat := [0, 163, 0, 11, 152, 163, 0, 21, 142, 163, 0, 32, 131, 163, 0, 44, 119, 163, 0, 57, 106, 163, 0, 71, 92, 163, 0, 1, 10, 11, 20, 21, 22, 23, 140, 141, 142, 143, 152, 153, 162, 163, 0, 2, 9, 11, 31, 32, 33, 34, 129, 130, 131, 132, 152, 154, 161, 163, 0, 3, 8, 11, 43, 44, 45, 46, 117, 118, 119, 120, 152, 155, 160, 163, 0, 4, 7, 11, 56, 57, 58, 59, 104, 105, 106, 107, 152, 156, 159, 163, 0, 5, 6, 11, 70, 71, 72, 73, 90, 91, 92, 93, 152, 157, 158, 163, 0, 12, 19, 21, 30, 32, 35, 36, 127, 128, 131, 133, 142, 144, 151, 163, 0, 13, 18, 21, 42, 44, 47, 48, 115, 116, 119, 121, 142, 145, 150, 163, 0, 14, 17, 21, 55, 57, 60, 61, 102, 103, 106, 108, 142, 146, 149, 163, 0, 15, 16, 21, 69, 71, 74, 75, 88, 89, 92, 94, 142, 147, 148, 163, 0, 24, 29, 32, 41, 44, 49, 50, 113, 114, 119, 122, 131, 134, 139, 163, 0, 25, 28, 32, 54, 57, 62, 63, 100, 101, 106, 109, 131, 135, 138, 163, 0, 26, 27, 32, 68, 71, 76, 77, 86, 87, 92, 95, 131, 136, 137, 163, 0, 37, 40, 44, 53, 57, 64, 65, 98, 99, 106, 110, 119, 123, 126, 163, 0, 38, 39, 44, 67, 71, 78, 79, 84, 85, 92, 96, 119, 124, 125, 163, 0, 51, 52, 57, 66, 71, 80, 81, 82, 83, 92, 97, 106, 111, 112, 163]
 
 /-- The syntactic domain at n = 8. -/
 def syntDom8 : List (List Nat × List Bool) :=
     [([], [false]),
-    ([0], [false]),
-    ([0], [true]),
-    ([1], [false]),
-    ([1], [true]),
-    ([2], [false]),
-    ([2], [true]),
-    ([3], [false]),
-    ([3], [true]),
-    ([4], [false]),
-    ([4], [true]),
-    ([5], [false]),
-    ([5], [true]),
-    ([6], [false]),
-    ([6], [true]),
-    ([7], [false]),
-    ([7], [true]),
-    ([0, 1], [false, false]),
-    ([0, 1], [false, true]),
-    ([0, 1], [true, false]),
-    ([0, 1], [true, true]),
-    ([0, 2], [false, false]),
-    ([0, 2], [false, true]),
-    ([0, 2], [true, false]),
-    ([0, 2], [true, true]),
-    ([0, 3], [false, false]),
-    ([0, 3], [false, true]),
-    ([0, 3], [true, false]),
-    ([0, 3], [true, true]),
-    ([0, 4], [false, false]),
-    ([0, 4], [false, true]),
-    ([0, 4], [true, false]),
-    ([0, 4], [true, true]),
-    ([0, 5], [false, false]),
-    ([0, 5], [false, true]),
-    ([0, 5], [true, false]),
-    ([0, 5], [true, true]),
-    ([0, 6], [false, false]),
-    ([0, 6], [false, true]),
-    ([0, 6], [true, false]),
-    ([0, 6], [true, true]),
-    ([0, 7], [false, false]),
-    ([0, 7], [false, true]),
-    ([0, 7], [true, false]),
-    ([0, 7], [true, true]),
-    ([1, 2], [false, false]),
-    ([1, 2], [false, true]),
-    ([1, 2], [true, false]),
-    ([1, 2], [true, true]),
-    ([1, 3], [false, false]),
-    ([1, 3], [false, true]),
-    ([1, 3], [true, false]),
-    ([1, 3], [true, true]),
-    ([1, 4], [false, false]),
-    ([1, 4], [false, true]),
-    ([1, 4], [true, false]),
-    ([1, 4], [true, true]),
-    ([1, 5], [false, false]),
-    ([1, 5], [false, true]),
-    ([1, 5], [true, false]),
-    ([1, 5], [true, true]),
-    ([1, 6], [false, false]),
-    ([1, 6], [false, true]),
-    ([1, 6], [true, false]),
-    ([1, 6], [true, true]),
-    ([1, 7], [false, false]),
-    ([1, 7], [false, true]),
-    ([1, 7], [true, false]),
-    ([1, 7], [true, true]),
-    ([2, 3], [false, false]),
-    ([2, 3], [false, true]),
-    ([2, 3], [true, false]),
-    ([2, 3], [true, true]),
-    ([2, 4], [false, false]),
-    ([2, 4], [false, true]),
-    ([2, 4], [true, false]),
-    ([2, 4], [true, true]),
-    ([2, 5], [false, false]),
-    ([2, 5], [false, true]),
-    ([2, 5], [true, false]),
-    ([2, 5], [true, true]),
-    ([2, 6], [false, false]),
-    ([2, 6], [false, true]),
-    ([2, 6], [true, false]),
-    ([2, 6], [true, true]),
-    ([2, 7], [false, false]),
-    ([2, 7], [false, true]),
-    ([2, 7], [true, false]),
-    ([2, 7], [true, true]),
-    ([3, 4], [false, false]),
-    ([3, 4], [false, true]),
-    ([3, 4], [true, false]),
-    ([3, 4], [true, true]),
-    ([3, 5], [false, false]),
-    ([3, 5], [false, true]),
-    ([3, 5], [true, false]),
-    ([3, 5], [true, true]),
-    ([3, 6], [false, false]),
-    ([3, 6], [false, true]),
-    ([3, 6], [true, false]),
-    ([3, 6], [true, true]),
-    ([3, 7], [false, false]),
-    ([3, 7], [false, true]),
-    ([3, 7], [true, false]),
-    ([3, 7], [true, true]),
-    ([4, 5], [false, false]),
-    ([4, 5], [false, true]),
-    ([4, 5], [true, false]),
-    ([4, 5], [true, true]),
-    ([4, 6], [false, false]),
-    ([4, 6], [false, true]),
-    ([4, 6], [true, false]),
-    ([4, 6], [true, true]),
-    ([4, 7], [false, false]),
-    ([4, 7], [false, true]),
-    ([4, 7], [true, false]),
-    ([4, 7], [true, true]),
-    ([5, 6], [false, false]),
-    ([5, 6], [false, true]),
-    ([5, 6], [true, false]),
-    ([5, 6], [true, true]),
-    ([5, 7], [false, false]),
-    ([5, 7], [false, true]),
-    ([5, 7], [true, false]),
-    ([5, 7], [true, true]),
-    ([6, 7], [false, false]),
-    ([6, 7], [false, true]),
-    ([6, 7], [true, false]),
-    ([6, 7], [true, true])]
+    ([], [true]),
+    ([0], [false, false]),
+    ([0], [true, false]),
+    ([0], [false, true]),
+    ([0], [true, true]),
+    ([1], [false, false]),
+    ([1], [true, false]),
+    ([1], [false, true]),
+    ([1], [true, true]),
+    ([2], [false, false]),
+    ([2], [true, false]),
+    ([2], [false, true]),
+    ([2], [true, true]),
+    ([3], [false, false]),
+    ([3], [true, false]),
+    ([3], [false, true]),
+    ([3], [true, true]),
+    ([4], [false, false]),
+    ([4], [true, false]),
+    ([4], [false, true]),
+    ([4], [true, true]),
+    ([5], [false, false]),
+    ([5], [true, false]),
+    ([5], [false, true]),
+    ([5], [true, true]),
+    ([6], [false, false]),
+    ([6], [true, false]),
+    ([6], [false, true]),
+    ([6], [true, true]),
+    ([7], [false, false]),
+    ([7], [true, false]),
+    ([7], [false, true]),
+    ([7], [true, true]),
+    ([0, 1], [false, false, false, false]),
+    ([0, 1], [true, false, false, false]),
+    ([0, 1], [false, true, false, false]),
+    ([0, 1], [true, true, false, false]),
+    ([0, 1], [false, false, true, false]),
+    ([0, 1], [true, false, true, false]),
+    ([0, 1], [false, true, true, false]),
+    ([0, 1], [true, true, true, false]),
+    ([0, 1], [false, false, false, true]),
+    ([0, 1], [true, false, false, true]),
+    ([0, 1], [false, true, false, true]),
+    ([0, 1], [true, true, false, true]),
+    ([0, 1], [false, false, true, true]),
+    ([0, 1], [true, false, true, true]),
+    ([0, 1], [false, true, true, true]),
+    ([0, 1], [true, true, true, true]),
+    ([0, 2], [false, false, false, false]),
+    ([0, 2], [true, false, false, false]),
+    ([0, 2], [false, true, false, false]),
+    ([0, 2], [true, true, false, false]),
+    ([0, 2], [false, false, true, false]),
+    ([0, 2], [true, false, true, false]),
+    ([0, 2], [false, true, true, false]),
+    ([0, 2], [true, true, true, false]),
+    ([0, 2], [false, false, false, true]),
+    ([0, 2], [true, false, false, true]),
+    ([0, 2], [false, true, false, true]),
+    ([0, 2], [true, true, false, true]),
+    ([0, 2], [false, false, true, true]),
+    ([0, 2], [true, false, true, true]),
+    ([0, 2], [false, true, true, true]),
+    ([0, 2], [true, true, true, true]),
+    ([0, 3], [false, false, false, false]),
+    ([0, 3], [true, false, false, false]),
+    ([0, 3], [false, true, false, false]),
+    ([0, 3], [true, true, false, false]),
+    ([0, 3], [false, false, true, false]),
+    ([0, 3], [true, false, true, false]),
+    ([0, 3], [false, true, true, false]),
+    ([0, 3], [true, true, true, false]),
+    ([0, 3], [false, false, false, true]),
+    ([0, 3], [true, false, false, true]),
+    ([0, 3], [false, true, false, true]),
+    ([0, 3], [true, true, false, true]),
+    ([0, 3], [false, false, true, true]),
+    ([0, 3], [true, false, true, true]),
+    ([0, 3], [false, true, true, true]),
+    ([0, 3], [true, true, true, true]),
+    ([0, 4], [false, false, false, false]),
+    ([0, 4], [true, false, false, false]),
+    ([0, 4], [false, true, false, false]),
+    ([0, 4], [true, true, false, false]),
+    ([0, 4], [false, false, true, false]),
+    ([0, 4], [true, false, true, false]),
+    ([0, 4], [false, true, true, false]),
+    ([0, 4], [true, true, true, false]),
+    ([0, 4], [false, false, false, true]),
+    ([0, 4], [true, false, false, true]),
+    ([0, 4], [false, true, false, true]),
+    ([0, 4], [true, true, false, true]),
+    ([0, 4], [false, false, true, true]),
+    ([0, 4], [true, false, true, true]),
+    ([0, 4], [false, true, true, true]),
+    ([0, 4], [true, true, true, true]),
+    ([0, 5], [false, false, false, false]),
+    ([0, 5], [true, false, false, false]),
+    ([0, 5], [false, true, false, false]),
+    ([0, 5], [true, true, false, false]),
+    ([0, 5], [false, false, true, false]),
+    ([0, 5], [true, false, true, false]),
+    ([0, 5], [false, true, true, false]),
+    ([0, 5], [true, true, true, false]),
+    ([0, 5], [false, false, false, true]),
+    ([0, 5], [true, false, false, true]),
+    ([0, 5], [false, true, false, true]),
+    ([0, 5], [true, true, false, true]),
+    ([0, 5], [false, false, true, true]),
+    ([0, 5], [true, false, true, true]),
+    ([0, 5], [false, true, true, true]),
+    ([0, 5], [true, true, true, true]),
+    ([0, 6], [false, false, false, false]),
+    ([0, 6], [true, false, false, false]),
+    ([0, 6], [false, true, false, false]),
+    ([0, 6], [true, true, false, false]),
+    ([0, 6], [false, false, true, false]),
+    ([0, 6], [true, false, true, false]),
+    ([0, 6], [false, true, true, false]),
+    ([0, 6], [true, true, true, false]),
+    ([0, 6], [false, false, false, true]),
+    ([0, 6], [true, false, false, true]),
+    ([0, 6], [false, true, false, true]),
+    ([0, 6], [true, true, false, true]),
+    ([0, 6], [false, false, true, true]),
+    ([0, 6], [true, false, true, true]),
+    ([0, 6], [false, true, true, true]),
+    ([0, 6], [true, true, true, true]),
+    ([0, 7], [false, false, false, false]),
+    ([0, 7], [true, false, false, false]),
+    ([0, 7], [false, true, false, false]),
+    ([0, 7], [true, true, false, false]),
+    ([0, 7], [false, false, true, false]),
+    ([0, 7], [true, false, true, false]),
+    ([0, 7], [false, true, true, false]),
+    ([0, 7], [true, true, true, false]),
+    ([0, 7], [false, false, false, true]),
+    ([0, 7], [true, false, false, true]),
+    ([0, 7], [false, true, false, true]),
+    ([0, 7], [true, true, false, true]),
+    ([0, 7], [false, false, true, true]),
+    ([0, 7], [true, false, true, true]),
+    ([0, 7], [false, true, true, true]),
+    ([0, 7], [true, true, true, true]),
+    ([1, 2], [false, false, false, false]),
+    ([1, 2], [true, false, false, false]),
+    ([1, 2], [false, true, false, false]),
+    ([1, 2], [true, true, false, false]),
+    ([1, 2], [false, false, true, false]),
+    ([1, 2], [true, false, true, false]),
+    ([1, 2], [false, true, true, false]),
+    ([1, 2], [true, true, true, false]),
+    ([1, 2], [false, false, false, true]),
+    ([1, 2], [true, false, false, true]),
+    ([1, 2], [false, true, false, true]),
+    ([1, 2], [true, true, false, true]),
+    ([1, 2], [false, false, true, true]),
+    ([1, 2], [true, false, true, true]),
+    ([1, 2], [false, true, true, true]),
+    ([1, 2], [true, true, true, true]),
+    ([1, 3], [false, false, false, false]),
+    ([1, 3], [true, false, false, false]),
+    ([1, 3], [false, true, false, false]),
+    ([1, 3], [true, true, false, false]),
+    ([1, 3], [false, false, true, false]),
+    ([1, 3], [true, false, true, false]),
+    ([1, 3], [false, true, true, false]),
+    ([1, 3], [true, true, true, false]),
+    ([1, 3], [false, false, false, true]),
+    ([1, 3], [true, false, false, true]),
+    ([1, 3], [false, true, false, true]),
+    ([1, 3], [true, true, false, true]),
+    ([1, 3], [false, false, true, true]),
+    ([1, 3], [true, false, true, true]),
+    ([1, 3], [false, true, true, true]),
+    ([1, 3], [true, true, true, true]),
+    ([1, 4], [false, false, false, false]),
+    ([1, 4], [true, false, false, false]),
+    ([1, 4], [false, true, false, false]),
+    ([1, 4], [true, true, false, false]),
+    ([1, 4], [false, false, true, false]),
+    ([1, 4], [true, false, true, false]),
+    ([1, 4], [false, true, true, false]),
+    ([1, 4], [true, true, true, false]),
+    ([1, 4], [false, false, false, true]),
+    ([1, 4], [true, false, false, true]),
+    ([1, 4], [false, true, false, true]),
+    ([1, 4], [true, true, false, true]),
+    ([1, 4], [false, false, true, true]),
+    ([1, 4], [true, false, true, true]),
+    ([1, 4], [false, true, true, true]),
+    ([1, 4], [true, true, true, true]),
+    ([1, 5], [false, false, false, false]),
+    ([1, 5], [true, false, false, false]),
+    ([1, 5], [false, true, false, false]),
+    ([1, 5], [true, true, false, false]),
+    ([1, 5], [false, false, true, false]),
+    ([1, 5], [true, false, true, false]),
+    ([1, 5], [false, true, true, false]),
+    ([1, 5], [true, true, true, false]),
+    ([1, 5], [false, false, false, true]),
+    ([1, 5], [true, false, false, true]),
+    ([1, 5], [false, true, false, true]),
+    ([1, 5], [true, true, false, true]),
+    ([1, 5], [false, false, true, true]),
+    ([1, 5], [true, false, true, true]),
+    ([1, 5], [false, true, true, true]),
+    ([1, 5], [true, true, true, true]),
+    ([1, 6], [false, false, false, false]),
+    ([1, 6], [true, false, false, false]),
+    ([1, 6], [false, true, false, false]),
+    ([1, 6], [true, true, false, false]),
+    ([1, 6], [false, false, true, false]),
+    ([1, 6], [true, false, true, false]),
+    ([1, 6], [false, true, true, false]),
+    ([1, 6], [true, true, true, false]),
+    ([1, 6], [false, false, false, true]),
+    ([1, 6], [true, false, false, true]),
+    ([1, 6], [false, true, false, true]),
+    ([1, 6], [true, true, false, true]),
+    ([1, 6], [false, false, true, true]),
+    ([1, 6], [true, false, true, true]),
+    ([1, 6], [false, true, true, true]),
+    ([1, 6], [true, true, true, true]),
+    ([1, 7], [false, false, false, false]),
+    ([1, 7], [true, false, false, false]),
+    ([1, 7], [false, true, false, false]),
+    ([1, 7], [true, true, false, false]),
+    ([1, 7], [false, false, true, false]),
+    ([1, 7], [true, false, true, false]),
+    ([1, 7], [false, true, true, false]),
+    ([1, 7], [true, true, true, false]),
+    ([1, 7], [false, false, false, true]),
+    ([1, 7], [true, false, false, true]),
+    ([1, 7], [false, true, false, true]),
+    ([1, 7], [true, true, false, true]),
+    ([1, 7], [false, false, true, true]),
+    ([1, 7], [true, false, true, true]),
+    ([1, 7], [false, true, true, true]),
+    ([1, 7], [true, true, true, true]),
+    ([2, 3], [false, false, false, false]),
+    ([2, 3], [true, false, false, false]),
+    ([2, 3], [false, true, false, false]),
+    ([2, 3], [true, true, false, false]),
+    ([2, 3], [false, false, true, false]),
+    ([2, 3], [true, false, true, false]),
+    ([2, 3], [false, true, true, false]),
+    ([2, 3], [true, true, true, false]),
+    ([2, 3], [false, false, false, true]),
+    ([2, 3], [true, false, false, true]),
+    ([2, 3], [false, true, false, true]),
+    ([2, 3], [true, true, false, true]),
+    ([2, 3], [false, false, true, true]),
+    ([2, 3], [true, false, true, true]),
+    ([2, 3], [false, true, true, true]),
+    ([2, 3], [true, true, true, true]),
+    ([2, 4], [false, false, false, false]),
+    ([2, 4], [true, false, false, false]),
+    ([2, 4], [false, true, false, false]),
+    ([2, 4], [true, true, false, false]),
+    ([2, 4], [false, false, true, false]),
+    ([2, 4], [true, false, true, false]),
+    ([2, 4], [false, true, true, false]),
+    ([2, 4], [true, true, true, false]),
+    ([2, 4], [false, false, false, true]),
+    ([2, 4], [true, false, false, true]),
+    ([2, 4], [false, true, false, true]),
+    ([2, 4], [true, true, false, true]),
+    ([2, 4], [false, false, true, true]),
+    ([2, 4], [true, false, true, true]),
+    ([2, 4], [false, true, true, true]),
+    ([2, 4], [true, true, true, true]),
+    ([2, 5], [false, false, false, false]),
+    ([2, 5], [true, false, false, false]),
+    ([2, 5], [false, true, false, false]),
+    ([2, 5], [true, true, false, false]),
+    ([2, 5], [false, false, true, false]),
+    ([2, 5], [true, false, true, false]),
+    ([2, 5], [false, true, true, false]),
+    ([2, 5], [true, true, true, false]),
+    ([2, 5], [false, false, false, true]),
+    ([2, 5], [true, false, false, true]),
+    ([2, 5], [false, true, false, true]),
+    ([2, 5], [true, true, false, true]),
+    ([2, 5], [false, false, true, true]),
+    ([2, 5], [true, false, true, true]),
+    ([2, 5], [false, true, true, true]),
+    ([2, 5], [true, true, true, true]),
+    ([2, 6], [false, false, false, false]),
+    ([2, 6], [true, false, false, false]),
+    ([2, 6], [false, true, false, false]),
+    ([2, 6], [true, true, false, false]),
+    ([2, 6], [false, false, true, false]),
+    ([2, 6], [true, false, true, false]),
+    ([2, 6], [false, true, true, false]),
+    ([2, 6], [true, true, true, false]),
+    ([2, 6], [false, false, false, true]),
+    ([2, 6], [true, false, false, true]),
+    ([2, 6], [false, true, false, true]),
+    ([2, 6], [true, true, false, true]),
+    ([2, 6], [false, false, true, true]),
+    ([2, 6], [true, false, true, true]),
+    ([2, 6], [false, true, true, true]),
+    ([2, 6], [true, true, true, true]),
+    ([2, 7], [false, false, false, false]),
+    ([2, 7], [true, false, false, false]),
+    ([2, 7], [false, true, false, false]),
+    ([2, 7], [true, true, false, false]),
+    ([2, 7], [false, false, true, false]),
+    ([2, 7], [true, false, true, false]),
+    ([2, 7], [false, true, true, false]),
+    ([2, 7], [true, true, true, false]),
+    ([2, 7], [false, false, false, true]),
+    ([2, 7], [true, false, false, true]),
+    ([2, 7], [false, true, false, true]),
+    ([2, 7], [true, true, false, true]),
+    ([2, 7], [false, false, true, true]),
+    ([2, 7], [true, false, true, true]),
+    ([2, 7], [false, true, true, true]),
+    ([2, 7], [true, true, true, true]),
+    ([3, 4], [false, false, false, false]),
+    ([3, 4], [true, false, false, false]),
+    ([3, 4], [false, true, false, false]),
+    ([3, 4], [true, true, false, false]),
+    ([3, 4], [false, false, true, false]),
+    ([3, 4], [true, false, true, false]),
+    ([3, 4], [false, true, true, false]),
+    ([3, 4], [true, true, true, false]),
+    ([3, 4], [false, false, false, true]),
+    ([3, 4], [true, false, false, true]),
+    ([3, 4], [false, true, false, true]),
+    ([3, 4], [true, true, false, true]),
+    ([3, 4], [false, false, true, true]),
+    ([3, 4], [true, false, true, true]),
+    ([3, 4], [false, true, true, true]),
+    ([3, 4], [true, true, true, true]),
+    ([3, 5], [false, false, false, false]),
+    ([3, 5], [true, false, false, false]),
+    ([3, 5], [false, true, false, false]),
+    ([3, 5], [true, true, false, false]),
+    ([3, 5], [false, false, true, false]),
+    ([3, 5], [true, false, true, false]),
+    ([3, 5], [false, true, true, false]),
+    ([3, 5], [true, true, true, false]),
+    ([3, 5], [false, false, false, true]),
+    ([3, 5], [true, false, false, true]),
+    ([3, 5], [false, true, false, true]),
+    ([3, 5], [true, true, false, true]),
+    ([3, 5], [false, false, true, true]),
+    ([3, 5], [true, false, true, true]),
+    ([3, 5], [false, true, true, true]),
+    ([3, 5], [true, true, true, true]),
+    ([3, 6], [false, false, false, false]),
+    ([3, 6], [true, false, false, false]),
+    ([3, 6], [false, true, false, false]),
+    ([3, 6], [true, true, false, false]),
+    ([3, 6], [false, false, true, false]),
+    ([3, 6], [true, false, true, false]),
+    ([3, 6], [false, true, true, false]),
+    ([3, 6], [true, true, true, false]),
+    ([3, 6], [false, false, false, true]),
+    ([3, 6], [true, false, false, true]),
+    ([3, 6], [false, true, false, true]),
+    ([3, 6], [true, true, false, true]),
+    ([3, 6], [false, false, true, true]),
+    ([3, 6], [true, false, true, true]),
+    ([3, 6], [false, true, true, true]),
+    ([3, 6], [true, true, true, true]),
+    ([3, 7], [false, false, false, false]),
+    ([3, 7], [true, false, false, false]),
+    ([3, 7], [false, true, false, false]),
+    ([3, 7], [true, true, false, false]),
+    ([3, 7], [false, false, true, false]),
+    ([3, 7], [true, false, true, false]),
+    ([3, 7], [false, true, true, false]),
+    ([3, 7], [true, true, true, false]),
+    ([3, 7], [false, false, false, true]),
+    ([3, 7], [true, false, false, true]),
+    ([3, 7], [false, true, false, true]),
+    ([3, 7], [true, true, false, true]),
+    ([3, 7], [false, false, true, true]),
+    ([3, 7], [true, false, true, true]),
+    ([3, 7], [false, true, true, true]),
+    ([3, 7], [true, true, true, true]),
+    ([4, 5], [false, false, false, false]),
+    ([4, 5], [true, false, false, false]),
+    ([4, 5], [false, true, false, false]),
+    ([4, 5], [true, true, false, false]),
+    ([4, 5], [false, false, true, false]),
+    ([4, 5], [true, false, true, false]),
+    ([4, 5], [false, true, true, false]),
+    ([4, 5], [true, true, true, false]),
+    ([4, 5], [false, false, false, true]),
+    ([4, 5], [true, false, false, true]),
+    ([4, 5], [false, true, false, true]),
+    ([4, 5], [true, true, false, true]),
+    ([4, 5], [false, false, true, true]),
+    ([4, 5], [true, false, true, true]),
+    ([4, 5], [false, true, true, true]),
+    ([4, 5], [true, true, true, true]),
+    ([4, 6], [false, false, false, false]),
+    ([4, 6], [true, false, false, false]),
+    ([4, 6], [false, true, false, false]),
+    ([4, 6], [true, true, false, false]),
+    ([4, 6], [false, false, true, false]),
+    ([4, 6], [true, false, true, false]),
+    ([4, 6], [false, true, true, false]),
+    ([4, 6], [true, true, true, false]),
+    ([4, 6], [false, false, false, true]),
+    ([4, 6], [true, false, false, true]),
+    ([4, 6], [false, true, false, true]),
+    ([4, 6], [true, true, false, true]),
+    ([4, 6], [false, false, true, true]),
+    ([4, 6], [true, false, true, true]),
+    ([4, 6], [false, true, true, true]),
+    ([4, 6], [true, true, true, true]),
+    ([4, 7], [false, false, false, false]),
+    ([4, 7], [true, false, false, false]),
+    ([4, 7], [false, true, false, false]),
+    ([4, 7], [true, true, false, false]),
+    ([4, 7], [false, false, true, false]),
+    ([4, 7], [true, false, true, false]),
+    ([4, 7], [false, true, true, false]),
+    ([4, 7], [true, true, true, false]),
+    ([4, 7], [false, false, false, true]),
+    ([4, 7], [true, false, false, true]),
+    ([4, 7], [false, true, false, true]),
+    ([4, 7], [true, true, false, true]),
+    ([4, 7], [false, false, true, true]),
+    ([4, 7], [true, false, true, true]),
+    ([4, 7], [false, true, true, true]),
+    ([4, 7], [true, true, true, true]),
+    ([5, 6], [false, false, false, false]),
+    ([5, 6], [true, false, false, false]),
+    ([5, 6], [false, true, false, false]),
+    ([5, 6], [true, true, false, false]),
+    ([5, 6], [false, false, true, false]),
+    ([5, 6], [true, false, true, false]),
+    ([5, 6], [false, true, true, false]),
+    ([5, 6], [true, true, true, false]),
+    ([5, 6], [false, false, false, true]),
+    ([5, 6], [true, false, false, true]),
+    ([5, 6], [false, true, false, true]),
+    ([5, 6], [true, true, false, true]),
+    ([5, 6], [false, false, true, true]),
+    ([5, 6], [true, false, true, true]),
+    ([5, 6], [false, true, true, true]),
+    ([5, 6], [true, true, true, true]),
+    ([5, 7], [false, false, false, false]),
+    ([5, 7], [true, false, false, false]),
+    ([5, 7], [false, true, false, false]),
+    ([5, 7], [true, true, false, false]),
+    ([5, 7], [false, false, true, false]),
+    ([5, 7], [true, false, true, false]),
+    ([5, 7], [false, true, true, false]),
+    ([5, 7], [true, true, true, false]),
+    ([5, 7], [false, false, false, true]),
+    ([5, 7], [true, false, false, true]),
+    ([5, 7], [false, true, false, true]),
+    ([5, 7], [true, true, false, true]),
+    ([5, 7], [false, false, true, true]),
+    ([5, 7], [true, false, true, true]),
+    ([5, 7], [false, true, true, true]),
+    ([5, 7], [true, true, true, true]),
+    ([6, 7], [false, false, false, false]),
+    ([6, 7], [true, false, false, false]),
+    ([6, 7], [false, true, false, false]),
+    ([6, 7], [true, true, false, false]),
+    ([6, 7], [false, false, true, false]),
+    ([6, 7], [true, false, true, false]),
+    ([6, 7], [false, true, true, false]),
+    ([6, 7], [true, true, true, false]),
+    ([6, 7], [false, false, false, true]),
+    ([6, 7], [true, false, false, true]),
+    ([6, 7], [false, true, false, true]),
+    ([6, 7], [true, true, false, true]),
+    ([6, 7], [false, false, true, true]),
+    ([6, 7], [true, false, true, true]),
+    ([6, 7], [false, true, true, true]),
+    ([6, 7], [true, true, true, true])]
 
 /-- The match map at n = 8. -/
-def syntMatch8 : List Nat := [0, 0, 15, 0, 29, 0, 44, 0, 60, 0, 77, 0, 95, 0, 114, 0, 134, 0, 14, 1, 15, 0, 13, 2, 15, 0, 12, 3, 15, 0, 11, 4, 15, 0, 10, 5, 15, 0, 9, 6, 15, 0, 8, 7, 15, 0, 27, 16, 29, 0, 26, 17, 29, 0, 25, 18, 29, 0, 24, 19, 29, 0, 23, 20, 29, 0, 22, 21, 29, 0, 41, 32, 44, 0, 40, 33, 44, 0, 39, 34, 44, 0, 38, 35, 44, 0, 37, 36, 44, 0, 56, 49, 60, 0, 55, 50, 60, 0, 54, 51, 60, 0, 53, 52, 60, 0, 72, 67, 77, 0, 71, 68, 77, 0, 70, 69, 77, 0, 89, 86, 95, 0, 88, 87, 95, 0, 107, 106, 114]
+def syntMatch8 : List Nat := [0, 297, 0, 15, 282, 297, 0, 29, 268, 297, 0, 44, 253, 297, 0, 60, 237, 297, 0, 77, 220, 297, 0, 95, 202, 297, 0, 114, 183, 297, 0, 134, 163, 297, 0, 1, 14, 15, 28, 29, 30, 31, 266, 267, 268, 269, 282, 283, 296, 297, 0, 2, 13, 15, 43, 44, 45, 46, 251, 252, 253, 254, 282, 284, 295, 297, 0, 3, 12, 15, 59, 60, 61, 62, 235, 236, 237, 238, 282, 285, 294, 297, 0, 4, 11, 15, 76, 77, 78, 79, 218, 219, 220, 221, 282, 286, 293, 297, 0, 5, 10, 15, 94, 95, 96, 97, 200, 201, 202, 203, 282, 287, 292, 297, 0, 6, 9, 15, 113, 114, 115, 116, 181, 182, 183, 184, 282, 288, 291, 297, 0, 7, 8, 15, 133, 134, 135, 136, 161, 162, 163, 164, 282, 289, 290, 297, 0, 16, 27, 29, 42, 44, 47, 48, 249, 250, 253, 255, 268, 270, 281, 297, 0, 17, 26, 29, 58, 60, 63, 64, 233, 234, 237, 239, 268, 271, 280, 297, 0, 18, 25, 29, 75, 77, 80, 81, 216, 217, 220, 222, 268, 272, 279, 297, 0, 19, 24, 29, 93, 95, 98, 99, 198, 199, 202, 204, 268, 273, 278, 297, 0, 20, 23, 29, 112, 114, 117, 118, 179, 180, 183, 185, 268, 274, 277, 297, 0, 21, 22, 29, 132, 134, 137, 138, 159, 160, 163, 165, 268, 275, 276, 297, 0, 32, 41, 44, 57, 60, 65, 66, 231, 232, 237, 240, 253, 256, 265, 297, 0, 33, 40, 44, 74, 77, 82, 83, 214, 215, 220, 223, 253, 257, 264, 297, 0, 34, 39, 44, 92, 95, 100, 101, 196, 197, 202, 205, 253, 258, 263, 297, 0, 35, 38, 44, 111, 114, 119, 120, 177, 178, 183, 186, 253, 259, 262, 297, 0, 36, 37, 44, 131, 134, 139, 140, 157, 158, 163, 166, 253, 260, 261, 297, 0, 49, 56, 60, 73, 77, 84, 85, 212, 213, 220, 224, 237, 241, 248, 297, 0, 50, 55, 60, 91, 95, 102, 103, 194, 195, 202, 206, 237, 242, 247, 297, 0, 51, 54, 60, 110, 114, 121, 122, 175, 176, 183, 187, 237, 243, 246, 297, 0, 52, 53, 60, 130, 134, 141, 142, 155, 156, 163, 167, 237, 244, 245, 297, 0, 67, 72, 77, 90, 95, 104, 105, 192, 193, 202, 207, 220, 225, 230, 297, 0, 68, 71, 77, 109, 114, 123, 124, 173, 174, 183, 188, 220, 226, 229, 297, 0, 69, 70, 77, 129, 134, 143, 144, 153, 154, 163, 168, 220, 227, 228, 297, 0, 86, 89, 95, 108, 114, 125, 126, 171, 172, 183, 189, 202, 208, 211, 297, 0, 87, 88, 95, 128, 134, 145, 146, 151, 152, 163, 169, 202, 209, 210, 297, 0, 106, 107, 114, 127, 134, 147, 148, 149, 150, 163, 170, 183, 190, 191, 297]
 
 theorem census6_len : censusClass6.length = 164 := by decide
 
@@ -979,20 +1533,20 @@ def agreeInputs6 (g h : MidRich) : Bool :=
 def agreeInputs8 (g h : MidRich) : Bool :=
   (B5J.inputsList 8).all (fun a => midEvalR g a == midEvalR h a)
 
-theorem agreeInputs6_false {g h : MidRich} (h : ¬ agreeInputs6 g h) :
+theorem agreeInputs6_false {g h : MidRich} (hnot : ¬ agreeInputs6 g h) :
     ∃ a, a.length = 6 ∧ midEvalR g a ≠ midEvalR h a := by
   cases hh : agreeInputs6 g h with
-  | true => exact absurd hh h
+  | true => exact absurd hh hnot
   | false =>
     obtain ⟨a, ha, hfa⟩ := exists_false_of_all_eq_false _ (B5J.inputsList 6) hh
     refine ⟨a, B5J.inputsList_uniform 6 a ha, fun hcon => ?_⟩
     rw [hcon] at hfa
     exact absurd hfa (by simp)
 
-theorem agreeInputs8_false {g h : MidRich} (h : ¬ agreeInputs8 g h) :
+theorem agreeInputs8_false {g h : MidRich} (hnot : ¬ agreeInputs8 g h) :
     ∃ a, a.length = 8 ∧ midEvalR g a ≠ midEvalR h a := by
   cases hh : agreeInputs8 g h with
-  | true => exact absurd hh h
+  | true => exact absurd hh hnot
   | false =>
     obtain ⟨a, ha, hfa⟩ := exists_false_of_all_eq_false _ (B5J.inputsList 8) hh
     refine ⟨a, B5J.inputsList_uniform 8 a ha, fun hcon => ?_⟩
@@ -1003,13 +1557,13 @@ theorem agreeInputs8_false {g h : MidRich} (h : ¬ agreeInputs8 g h) :
 over the 2^n inputs (no two census members compute the same OR-function). -/
 def census6_fundist : Bool := (idxZip G0 censusClass6).all (fun e =>
   (idxZip G0 censusClass6).all (fun f =>
-    e.1 == f.1 || !(agreeInputs6 e.2 f.2)))
+    e.1 == f.1 || !(agreeInputs6 (atG censusClass6 e.1) (atG censusClass6 f.1))))
 
 theorem census6_fundist_true : census6_fundist = true := by decide
 
 def census8_fundist : Bool := (idxZip G0 censusClass8).all (fun e =>
   (idxZip G0 censusClass8).all (fun f =>
-    e.1 == f.1 || !(agreeInputs8 e.2 f.2)))
+    e.1 == f.1 || !(agreeInputs8 (atG censusClass8 e.1) (atG censusClass8 f.1))))
 
 theorem census8_fundist_true : census8_fundist = true := by decide
 
@@ -1018,21 +1572,20 @@ theorem census6_fundist_mem (i j : Nat) (hi : i < censusClass6.length)
     ∃ a, a.length = 6 ∧
       midEvalR (atG censusClass6 i) a ≠ midEvalR (atG censusClass6 j) a := by
   have hf := all_idxZip G0
-    (fun e => (idxZip G0 censusClass6).all (fun f => e.1 == f.1 || !(agreeInputs6 e.2 f.2)))
+    (fun e => (idxZip G0 censusClass6).all (fun f =>
+      e.1 == f.1 || !(agreeInputs6 (atG censusClass6 e.1) (atG censusClass6 f.1))))
     censusClass6 census6_fundist_true i hi
-  rw [all_idxZip G0 _ censusClass6 hf j hj] at hf
+  have hx : (i == j ||
+      !(agreeInputs6 (atG censusClass6 i) (atG censusClass6 j))) = true := hf
   cases hb : i == j with
   | true => exact absurd (beq_iff_eq.mp hb) hij
   | false =>
-    rw [hb] at hf
-    have hf2 : (!(agreeInputs6 (atG censusClass6 i) (atG censusClass6 j))) = true := by
-      simp only [Bool.false_or] at hf
-      exact hf
-    have hf3 : agreeInputs6 (atG censusClass6 i) (atG censusClass6 j) = false := by
+    rw [hb] at hx
+    have hf2 : agreeInputs6 (atG censusClass6 i) (atG censusClass6 j) = false := by
       cases hh : agreeInputs6 (atG censusClass6 i) (atG censusClass6 j) with
-      | true => rw [hh] at hf2; simp at hf2
+      | true => rw [hh] at hx; simp at hx
       | false => exact hh
-    obtain ⟨a, ha, hfa⟩ := exists_false_of_all_eq_false _ (B5J.inputsList 6) hf3
+    obtain ⟨a, ha, hfa⟩ := exists_false_of_all_eq_false _ (B5J.inputsList 6) hf2
     refine ⟨a, B5J.inputsList_uniform 6 a ha, fun hcon => ?_⟩
     have ht := B5L.all_extract
       (fun a => midEvalR (atG censusClass6 i) a == midEvalR (atG censusClass6 j) a)
@@ -1043,13 +1596,13 @@ theorem census6_fundist_mem (i j : Nat) (hi : i < censusClass6.length)
 /-- (d) the dedup's completeness: every syntactic support-≤2 in-range gate's
 OR-function is represented — each match verified over all 2^n inputs (the
 kernel-checked form of "the emitted class = the census's deduped class"). -/
-def census6_complete : Bool := (idxZip ([], []) syntDom6).all (fun e =>
+def census6_complete : Bool := (idxZip (([], []) : List Nat × List Bool) syntDom6).all (fun e =>
   (B5J.inputsList 6).all (fun a =>
     rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass6 e.1) a))
 
 theorem census6_complete_true : census6_complete = true := by decide
 
-def census8_complete : Bool := (idxZip ([], []) syntDom8).all (fun e =>
+def census8_complete : Bool := (idxZip (([], []) : List Nat × List Bool) syntDom8).all (fun e =>
   (B5J.inputsList 8).all (fun a =>
     rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass8 e.1) a))
 
@@ -1070,7 +1623,7 @@ theorem census_class_correct_6 :
   refine ⟨census6_len, census6_support_true, census6_fundist_true, census6_complete_true, ?_, ?_⟩
   · intro g hg
     obtain ⟨i, hi, hgi⟩ := mem_atG hg
-    have hs := all_atG (fun e => e.2.wires.length ≤ 2 && e.2.wires.all (fun k => k < 6))
+    have hs := all_atG (fun g => g.wires.length ≤ 2 && g.wires.all (fun k => k < 6))
       censusClass6 census6_support_true i hi
     rw [hgi] at hs
     exact Bool.and_eq_true.mp hs
@@ -1084,7 +1637,7 @@ theorem census_class_correct_8 :
   refine ⟨census8_len, census8_support_true, census8_fundist_true, census8_complete_true, ?_⟩
   intro g hg
   obtain ⟨i, hi, hgi⟩ := mem_atG hg
-  have hs := all_atG (fun e => e.2.wires.length ≤ 2 && e.2.wires.all (fun k => k < 8))
+  have hs := all_atG (fun g => g.wires.length ≤ 2 && g.wires.all (fun k => k < 8))
     censusClass8 census8_support_true i hi
   rw [hgi] at hs
   exact Bool.and_eq_true.mp hs
@@ -1102,11 +1655,11 @@ finite syntactic domain (the ∀-form over the domain, from the match map). -/
 theorem census6_fun_complete (ws : List Nat) (tt : List Bool)
     (hdom : (ws, tt) ∈ syntDom6) :
     ∃ h ∈ censusClass6, ∀ a : List Bool, a.length = 6 → rawEval ws tt a = midEvalR h a := by
-  obtain ⟨idx, hidx, hget⟩ := mem_getD (d := ([], [])) hdom
-  have hmlen : idx < syntMatch6.length := by rw [syntDom6_len]; exact hidx
+  obtain ⟨idx, hidx, hget⟩ := mem_getD (d := (([], []) : List Nat × List Bool)) hdom
+  have hmlen : idx < syntMatch6.length := by rw [← syntDom6_len]; exact hidx
   have hidxlt := B5L.all_extract (fun k => k < censusClass6.length)
     syntMatch6 syntMatch6_ok_true idx hmlen
-  have hm := all_atD ([], []) (fun e =>
+  have hm := all_atD (([], []) : List Nat × List Bool) (fun e : List Nat × List Bool =>
     (B5J.inputsList 6).all (fun a => rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass6 e.1) a))
     syntDom6 census6_complete_true idx hidx
   rw [hget] at hm
@@ -1120,11 +1673,11 @@ theorem census6_fun_complete (ws : List Nat) (tt : List Bool)
 theorem census8_fun_complete (ws : List Nat) (tt : List Bool)
     (hdom : (ws, tt) ∈ syntDom8) :
     ∃ h ∈ censusClass8, ∀ a : List Bool, a.length = 8 → rawEval ws tt a = midEvalR h a := by
-  obtain ⟨idx, hidx, hget⟩ := mem_getD (d := ([], [])) hdom
-  have hmlen : idx < syntMatch8.length := by rw [syntDom8_len]; exact hidx
+  obtain ⟨idx, hidx, hget⟩ := mem_getD (d := (([], []) : List Nat × List Bool)) hdom
+  have hmlen : idx < syntMatch8.length := by rw [← syntDom8_len]; exact hidx
   have hidxlt := B5L.all_extract (fun k => k < censusClass8.length)
     syntMatch8 syntMatch8_ok_true idx hmlen
-  have hm := all_atD ([], []) (fun e =>
+  have hm := all_atD (([], []) : List Nat × List Bool) (fun e : List Nat × List Bool =>
     (B5J.inputsList 8).all (fun a => rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass8 e.1) a))
     syntDom8 census8_complete_true idx hidx
   rw [hget] at hm
@@ -1140,21 +1693,21 @@ theorem census8_fun_complete (ws : List Nat) (tt : List Bool)
 
 /-- The s = 2 / s = 3 run's certificate points at n = 6 (the run's A, minus the
 entering point; the loop's own recorded points). -/
-def pt6_0 : List Bool := [[false, true, false, false, false, false]]
-def pt6_1 : List Bool := [[false, false, false, false, false, false]]
-def pt6_2 : List Bool := [[true, false, false, false, false, false]]
-def pt6_3 : List Bool := [[true, false, true, false, false, false]]
-def pt6_4 : List Bool := [[false, true, true, false, false, false]]
+def pt6_0 : List Bool := [false, true, false, false, false, false]
+def pt6_1 : List Bool := [false, false, false, false, false, false]
+def pt6_2 : List Bool := [true, false, false, false, false, false]
+def pt6_3 : List Bool := [true, false, true, false, false, false]
+def pt6_4 : List Bool := [false, true, true, false, false, false]
 
 /-- **THE ENTERING CERTIFICATE at n = 6** (A[:-1]; shared by the s = 2 and s = 3
 rungs). -/
 def cert6s2 : List (List Bool) := [pt6_0, pt6_1, pt6_2, pt6_3, pt6_4]
 
 /-- The entering cert's labels (satOfBits; kernel-verified below). -/
-def certLab6 : List Bool := [[true, false, true, false, true]]
+def certLab6 : List Bool := [true, false, true, false, true]
 
 /-- **THE ENTERING POINT at n = 6** (p = A[-1]; OFF). -/
-def p6 : List Bool := [[true, true, false, false, false, false]]
+def p6 : List Bool := [true, true, false, false, false, false]
 
 theorem p6_len : p6.length = 6 := by decide
 
@@ -1177,16 +1730,16 @@ theorem pt6_mem (k : Nat) (hk : k < 5) : cert6s2.getD k [] ∈ cert6s2 :=
   getD_mem cert6s2 [] k hk
 
 /-- The s = 1 rung's certificate points at n = 6. -/
-def pt6s1_0 : List Bool := [[false, true, false, false, false, false]]
-def pt6s1_1 : List Bool := [[false, false, false, false, false, false]]
-def pt6s1_2 : List Bool := [[true, false, false, false, false, false]]
+def pt6s1_0 : List Bool := [false, true, false, false, false, false]
+def pt6s1_1 : List Bool := [false, false, false, false, false, false]
+def pt6s1_2 : List Bool := [true, false, false, false, false, false]
 
 /-- The s = 1 rung's entering certificate at n = 6 (A[:-1] of the s = 1 run). -/
 def cert6s1 : List (List Bool) := [pt6s1_0, pt6s1_1, pt6s1_2]
 
-def certLab6s1 : List Bool := [[true, false, true]]
+def certLab6s1 : List Bool := [true, false, true]
 
-def p6s1 : List Bool := [[true, false, true, false, false, false]]
+def p6s1 : List Bool := [true, false, true, false, false, false]
 
 theorem p6s1_len : p6s1.length = 6 := by decide
 
@@ -1211,24 +1764,24 @@ theorem pt6s1_mem (k : Nat) (hk : k < 3) : cert6s1.getD k [] ∈ cert6s1 :=
 /-! #### the n = 8 windows -/
 
 /-- The s = 2 run's certificate points at n = 8 (A[:-1], 15 points). -/
-def pt8_0 : List Bool := [[false, true, false, false, false, false, false, false]]
-def pt8_1 : List Bool := [[false, false, false, false, false, false, false, false]]
-def pt8_2 : List Bool := [[true, false, false, false, false, false, false, false]]
-def pt8_3 : List Bool := [[true, false, true, false, false, false, false, false]]
-def pt8_4 : List Bool := [[false, true, true, false, false, false, false, false]]
-def pt8_5 : List Bool := [[false, true, false, true, false, false, false, false]]
-def pt8_6 : List Bool := [[false, true, false, false, true, false, false, false]]
-def pt8_7 : List Bool := [[false, true, false, false, false, true, false, false]]
-def pt8_8 : List Bool := [[false, true, false, false, false, false, true, false]]
-def pt8_9 : List Bool := [[false, true, false, false, false, false, false, true]]
-def pt8_10 : List Bool := [[true, false, true, false, false, true, false, false]]
-def pt8_11 : List Bool := [[false, false, false, false, false, true, false, false]]
-def pt8_12 : List Bool := [[false, false, true, false, false, true, false, false]]
-def pt8_13 : List Bool := [[true, false, true, false, true, false, false, false]]
-def pt8_14 : List Bool := [[false, false, false, false, true, false, false, false]]
+def pt8_0 : List Bool := [false, true, false, false, false, false, false, false]
+def pt8_1 : List Bool := [false, false, false, false, false, false, false, false]
+def pt8_2 : List Bool := [true, false, false, false, false, false, false, false]
+def pt8_3 : List Bool := [true, false, true, false, false, false, false, false]
+def pt8_4 : List Bool := [false, true, true, false, false, false, false, false]
+def pt8_5 : List Bool := [false, true, false, true, false, false, false, false]
+def pt8_6 : List Bool := [false, true, false, false, true, false, false, false]
+def pt8_7 : List Bool := [false, true, false, false, false, true, false, false]
+def pt8_8 : List Bool := [false, true, false, false, false, false, true, false]
+def pt8_9 : List Bool := [false, true, false, false, false, false, false, true]
+def pt8_10 : List Bool := [true, false, true, false, false, true, false, false]
+def pt8_11 : List Bool := [false, false, false, false, false, true, false, false]
+def pt8_12 : List Bool := [false, false, true, false, false, true, false, false]
+def pt8_13 : List Bool := [true, false, true, false, true, false, false, false]
+def pt8_14 : List Bool := [false, false, false, false, true, false, false, false]
 
 /-- The s = 3 run's variant of the differing point (the loop's own run data). -/
-def pt8s3_12 : List Bool := [[true, false, true, false, true, false, false, false]]
+def pt8s3_12 : List Bool := [true, false, true, false, true, false, false, false]
 
 /-- **THE ENTERING CERTIFICATE at n = 8, s = 2** (A[:-1], 15 points). -/
 def cert8s2 : List (List Bool) :=
@@ -1241,12 +1794,12 @@ def cert8s3 : List (List Bool) :=
   [pt8_0, pt8_1, pt8_2, pt8_3, pt8_4, pt8_5, pt8_6, pt8_7, pt8_8, pt8_9, pt8_10,
    pt8_11, pt8s3_12, pt8_13, pt8_14]
 
-def certLab8s2 : List Bool := [[true, false, true, false, true, true, true, true, true, true, true, false, false, true, false]]
+def certLab8s2 : List Bool := [true, false, true, false, true, true, true, true, true, true, true, false, false, true, false]
 
-def certLab8s3 : List Bool := [[true, false, true, false, true, true, true, true, true, true, true, false, true, false, false]]
+def certLab8s3 : List Bool := [true, false, true, false, true, true, true, true, true, true, true, false, true, false, false]
 
 /-- **THE ENTERING POINT at n = 8** (p = A[-1]; OFF; shared by both rungs). -/
-def p8 : List Bool := [[true, false, true, false, true, false, false, true]]
+def p8 : List Bool := [true, false, true, false, true, false, false, true]
 
 theorem p8_len : p8.length = 8 := by decide
 
@@ -1285,16 +1838,16 @@ theorem pt8s3_mem (k : Nat) (hk : k < 15) : cert8s3.getD k [] ∈ cert8s3 :=
   getD_mem cert8s3 [] k hk
 
 /-- The s = 1 rung's certificate points at n = 8. -/
-def pt8s1_0 : List Bool := [[false, true, false, false, false, false, false, false]]
-def pt8s1_1 : List Bool := [[false, false, false, false, false, false, false, false]]
-def pt8s1_2 : List Bool := [[true, false, false, false, false, false, false, false]]
+def pt8s1_0 : List Bool := [false, true, false, false, false, false, false, false]
+def pt8s1_1 : List Bool := [false, false, false, false, false, false, false, false]
+def pt8s1_2 : List Bool := [true, false, false, false, false, false, false, false]
 
 /-- The s = 1 rung's entering certificate at n = 8. -/
 def cert8s1 : List (List Bool) := [pt8s1_0, pt8s1_1, pt8s1_2]
 
-def certLab8s1 : List Bool := [[true, false, true]]
+def certLab8s1 : List Bool := [true, false, true]
 
-def p8s1 : List Bool := [[true, false, true, false, false, false, false, false]]
+def p8s1 : List Bool := [true, false, true, false, false, false, false, false]
 
 theorem p8s1_len : p8s1.length = 8 := by decide
 
@@ -1320,19 +1873,19 @@ theorem pt8s1_mem (k : Nat) (hk : k < 3) : cert8s1.getD k [] ∈ cert8s1 :=
 
 /-- The s = 1 run's FINAL-STEP cover at n = 6 (the loop's last cover circuit;
 correct on cert6s1 with first err = p6s1 — both kernel-checked below). -/
-def cover6s1 : Ac0Rich := [Ac0Rich.mk [G2 0 1 (by omega) false true true false]]
+def cover6s1 : Ac0Rich := Ac0Rich.mk [G2 0 1 (by omega) false true true false]
 
 /-- The s = 2 and s = 3 runs' FINAL-STEP cover at n = 6 (the same circuit). -/
-def cover6s2 : Ac0Rich := [Ac0Rich.mk [G2 0 1 (by omega) false true false false, G2 0 2 (by omega) false false true false]]
+def cover6s2 : Ac0Rich := Ac0Rich.mk [G2 0 1 (by omega) false true false false, G2 0 2 (by omega) false false true false]
 
 /-- The s = 1 run's FINAL-STEP cover at n = 8. -/
-def cover8s1 : Ac0Rich := [Ac0Rich.mk [G2 0 1 (by omega) false true true false]]
+def cover8s1 : Ac0Rich := Ac0Rich.mk [G2 0 1 (by omega) false true true false]
 
 /-- The s = 2 run's FINAL-STEP cover at n = 8. -/
-def cover8s2 : Ac0Rich := [Ac0Rich.mk [G2 0 1 (by omega) false true false false, G2 0 2 (by omega) false false true false, G2 0 5 (by omega) false false false true, G2 0 4 (by omega) false false false true]]
+def cover8s2 : Ac0Rich := Ac0Rich.mk [G2 0 1 (by omega) false true false false, G2 0 2 (by omega) false false true false, G2 0 5 (by omega) false false false true, G2 0 4 (by omega) false false false true]
 
 /-- The s = 3 run's FINAL-STEP cover at n = 8. -/
-def cover8s3 : Ac0Rich := [Ac0Rich.mk [G2 0 1 (by omega) false true false false, G2 0 2 (by omega) false false true false, G2 0 5 (by omega) false false false true, G2 0 4 (by omega) false false false true]]
+def cover8s3 : Ac0Rich := Ac0Rich.mk [G2 0 1 (by omega) false true false false, G2 0 2 (by omega) false false true false, G2 0 5 (by omega) false false false true, G2 0 4 (by omega) false false false true]
 
 theorem cover6s1_ok :
     cert6s1.all (fun a => evalRich cover6s1 a == satOfBits a) = true ∧

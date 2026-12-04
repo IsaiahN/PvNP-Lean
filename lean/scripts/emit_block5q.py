@@ -54,8 +54,8 @@ def emit(windows, sruns, iruns, outdir):
         dom_n, match_n = [], []
         for k in range(3):
             for S in itertools.combinations(range(n), k):
-                for t in range(1 << k):
-                    tt = tuple((t >> (k - 1 - j)) & 1 for j in range(k)) if k else (0,)
+                for t in range(1 << (1 << k)):
+                    tt = tuple((t >> r) & 1 for r in range(1 << k))
                     mm = G.gate_mask(n, S, tt)
                     dom_n.append((S, tt))
                     match_n.append(C['base_index'][mm])

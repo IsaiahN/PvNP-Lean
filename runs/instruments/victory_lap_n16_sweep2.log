@@ -152,3 +152,20 @@ s=22 step=20: PHASE grow (greedy(<=s)) - A 21 (ON 19, OFF 1), errs 17217, 25.2s
 s=24 step=20: PHASE grow (greedy(<=s)) - A 21 (ON 19, OFF 1), errs 17217, 25.4s
 s=22 step=21: PHASE grow (greedy(<=s)) - A 22 (ON 20, OFF 1), errs 17209, 25.6s
 s=24 step=21: PHASE grow (greedy(<=s)) - A 22 (ON 20, OFF 1), errs 17209, 25.8s
+s=22 step=22: PHASE grow (greedy(<=s)) - A 23 (ON 21, OFF 1), errs 17193, 26.9s
+s=24 step=22: PHASE grow (greedy(<=s)) - A 23 (ON 21, OFF 1), errs 17193, 27.1s
+s=22 step=23: PHASE grow (greedy(<=s)) - A 24 (ON 22, OFF 1), errs 17161, 28.7s
+s=24 step=23: PHASE grow (greedy(<=s)) - A 24 (ON 22, OFF 1), errs 17161, 28.5s
+s=22 step=24: PHASE grow (greedy(<=s)) - A 25 (ON 23, OFF 1), errs 17097, 30.1s
+s=24 step=24: PHASE grow (greedy(<=s)) - A 25 (ON 23, OFF 1), errs 17097, 30.3s
+s=22 step=25: PHASE grow (greedy(<=s)) - A 26 (ON 24, OFF 1), errs 16969, 33.4s
+s=24 step=25: PHASE grow (greedy(<=s)) - A 26 (ON 24, OFF 1), errs 16969, 33.0s
+s=22 step=26: PHASE grow (greedy(<=s)) - A 27 (ON 25, OFF 1), errs 16713, 32.4s
+s=24 step=26: PHASE grow (greedy(<=s)) - A 27 (ON 25, OFF 1), errs 16713, 32.1s
+s=22: EXITED 1
+s=24 step=27: PHASE grow (greedy(<=s)) - A 28 (ON 26, OFF 1), errs 16201, 30.5s
+s=24 step=28: PHASE grow (greedy(<=s)) - A 29 (ON 27, OFF 1), errs 15177, 29.8s
+s=24 step=29: PHASE grow (greedy(<=s)) - A 30 (ON 28, OFF 1), errs 13129, 30.7s
+s=24: projected remaining ~571.7 min at the last-10 average 29.3s/step
+s=24: EXITED 1
+SWEEP COMPLETE
