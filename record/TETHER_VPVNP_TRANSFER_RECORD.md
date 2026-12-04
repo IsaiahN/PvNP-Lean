@@ -20470,3 +20470,26 @@ RUN 567 - THE STOPPED BLOCK5Z SESSION'S STATE RELAYED TO THE HY4
 RESUME (the user's model choice honored). THE FINDING: Block5z.lean is INCOMPLETE - 37,640 bytes, 775 lines, only the (8,2) window implemented; the general machinery + the full (8,2) window (the data, the spread checks, the DISCHARGE receipts hcertA8_2/hcertA28_2/trackInvC8_2_uncond, the DnfDatum discharge, the pair-count/exhibits) are on disk and PROVEN-SHAPED; NO compile was run by the stopped session. ***THE NAMED-LOAD REFUTATIONS BANKED AS THEOREMS AT (8,2)***: hcert8_2_false, headsComplete8_2_false (the explicit counterexample pair), misclassA8_2_false (the explicit dodging DNF) - THE ORIGINAL LOAD FORMS ARE FALSE, matching the pin's scoping finding; the CORRECTED/SCOPED forms are the ones discharged (the class-exact upgrade's honest form: refute the over-strong hypotheses, prove the corrected ones). MISSING: the other five windows ((8,3),(10,2),(10,3),(12,2),(12,3)) + the final packaged conjunction trackInvC_uncond_conj. THE RELAY TO THE HY4 SESSION
 (ses_dbea09025ffeddC9l9B9FSoJTV): use the (8,2) window as the template; carry the refutation pattern (never silently assume the original load forms); CHECK FIRST whether the existing gen_block5z.py (58 KB) + probe_block5z.py (12 KB) already generate the missing windows' data (a large saving if so); per-window probes under the HARD 8 GB ceiling; assemble once. THE LANES: Block5q (hy4, the structural state relayed at run 566) + Block5z (hy4, this state relayed) - two proof lanes on hy4 per the user's direction.
 - No P vs NP claim. Circle unchanged.
+
+RUN 568 - THE SELF-AUDIT PROTOCOL RUN (the eight checks) + THE
+HEARTBEAT REFRESHED (the freshness self-check fired: 8 runs
+stale + the state changes). (1) THE LANDING CHECK: no new
+landings since run 567's state relays; the two hy4 sessions
+starting fresh probes (two lean processes at ~80 MB, 08:10,
+under the ceiling). (2) THE BUNDLED-QUESTIONS SCAN: clean. (3)
+THE WATSON TRIGGER: not triggered. (4) THE FRESHNESS SELF-CHECK
+FIRED -> THE HEARTBEAT REFRESHED: aut_24164c882001MWgIg5H3Z2Pd
+4L (20-min, next fire 08:30) carries THE MODEL DIRECTIVE (use
+opencode/hy4-flash-free for ALL subagent sessions per the user;
+the big-pickle substitution stopped at the user's correction;
+Extra Usage is the user's own console action), THE HARD 8 GB
+COMPILE CEILING, the usage-limit recovery protocol, and both
+resumed lanes' relayed states. (5) THE PARALLEL-SLOT CHECK: the
+board = Block5q + Block5z (two hy4 lanes); no spawn (the
+assembly gated on Block5q; Docs-7 on the complete wave). (6)
+THE TIME AUDIT: the fresh probes ~80 MB each - the hard ceiling
+working from the start. (7) THE HICCUPS ASSESSMENT: none new;
+the usage-limit event diagnosed as an ACCOUNT event, not a
+work failure, with the on-disk-artifact recovery verified. (8)
+THE LONG-HORIZON CHECK: no unsplit grinds.
+- No P vs NP claim. Circle unchanged.
