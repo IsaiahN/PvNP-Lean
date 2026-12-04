@@ -18228,3 +18228,24 @@ pieces, no new mathematics). THE LANES: K7 (the integration
 compile) + Block5q2 (the chain's piece 2) + S2-ROUTEB (Block5q) +
 B5R (the levers' integration) + the sweep - the board full.
 - No P vs NP claim. Circle unchanged.
+
+RUN 505 - THE SELF-AUDIT PROTOCOL RUN (the eight checks) + THE
+HEARTBEAT REFRESHED (the freshness self-check fired: the header 4
+runs stale): (1) THE LANDING CHECK: the recent landings banked
+through run 504 (Block5m/p/o; the spawns). (2) THE
+BUNDLED-QUESTIONS SCAN: clean. (3) THE WATSON TRIGGER: not
+triggered. (4) THE FRESHNESS SELF-CHECK FIRED -> THE HEARTBEAT
+REFRESHED: aut_23f1b9b06001K5X3bQZ51KEkKE (20-min, next fire
+21:51) carries the state through run 504. (5) THE PARALLEL-SLOT
+CHECK: the board at capacity (5 tracks). (6) THE TIME AUDIT
+RESOLVED: THE CHILDREN ARE FRESH (launched 19:49:09 - by Docs-4's
+session or a beat's protocol), RUNNING DOCS-4'S RECONSTRUCTED
+MACHINERY (the smoke-tested version); THE VISIBILITY ANOMALY
+RESOLVED: the print placement differs in the reconstruction (the
+per-step timers collected; the mid-rung prints at the resolution -
+cosmetic, not a routing bug; the hiccup class: the
+reconstruction's drift from the original patch's print placement -
+the smoke tests verify the semantics, the placement cosmetic). (7)
+THE HICCUPS ASSESSMENT: the anomaly RESOLVED (the diagnosis
+banked). (8) THE LONG-HORIZON CHECK: no unsplit grinds.
+- No P vs NP claim. Circle unchanged.
