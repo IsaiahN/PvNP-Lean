@@ -1,34 +1,40 @@
 """DAG-SWEEP - the general-circuit (fan-out sharing) antichecker sweep at a tiny window:
 the gate-opener instrument for S3-D3 (the census-only general DAG statement).
 
-THE CLASS (two encodings, both stated; the S3-D2 bank Block5h.lean was NOT landed at
-instrument time - checked before the run - so the encoding follows the brief's spec
-form and the landing must reconcile against it):
+THE CLASS (the S3-D2 bank Block5h.lean LANDED mid-flight and is used as the actual
+banked encoding; its defs were read and reconciled before the run):
 
-  PRIMARY (the brief's literal spec form, the S2 encoding generalized to a DAG):
-    DagGate = leaf(wires : distinct, |wires| <= 2, tt : length 2^|wires|)
-            | ref(idx : an EARLIER gate index)
-    Ac0Dag  = the ordered gates list + the output indices;
-    the eval resolves through the ref-structure (a ref gate's value = its target's);
-    the size = the gate count - a shared gate appears ONCE in the list, so it is
-    counted once no matter how many consumers read it.
-    The output structure the brief leaves open ("the top OR over <= 2 designated
-    outputs? - mirror Block5h's output structure") is resolved by running BOTH
-    readings: (des) the OR over <= 2 designated output indices, and (all) the top OR
-    over ALL gates (the S2 mirror). At s <= 2 the two readings give the SAME class
-    (verified in the census); they diverge only at size 3, where the (all) reading is
-    the stronger one and carries the supplementary s=3 rung (a WITNESS under (all)
-    transfers down to (des); a COLLAPSE would be (all)-only - none occurs here).
+  PRIMARY = the BANKED encoding, mirrored exactly:
+    DagGate = leaf(g : MidRich) | ref(j : Nat)     (B5H §0: the leaf is the flat
+    truth-table form, S2-compatible verbatim - the banked midEvalR/patIdx row
+    convention is MSB-first over the list order, and THIS instrument's leaf eval
+    matches it; a ref j is THE SHARING'S ATOM, a pure wire into gate j's value,
+    consumed at zero extra size - B5H's dagGateVal_ref);
+    Ac0Dag = (gates, outs, houtb, hwf) - the ordered gates list, the designated
+    output list, the out-bounds and the strictly-earlier refs;
+    evalDag = the top OR over outs, each resolved through the ref-structure;
+    dagSize = the GATE COUNT - a shared gate appears ONCE in the list.
+    The bank imposes NO cap on outs (an arbitrary in-bounds list), so the banked
+    class at <= 3 gates = {the OR over any subset of the gates' resolved
+    leaf-values} - exactly the canonical census below (leaves; canonical pairs;
+    canonical triples, each rep carrying outs = all its gates). The brief's
+    "the top OR over <= 2 designated outputs?" was a RESTRICTION guess; the bank
+    settles it: no cap. The (des) <=2-outs subclass is banked as a labeled
+    restriction variant only (it coincides with the banked class at s <= 2).
+    B5H's sharing predicate dagSharedWires (some gate index referenced by >= 2
+    gate positions) is this instrument's STRICT sharing def, verbatim; B5H's
+    sharedEx ([leaf g0, ref 0, ref 0], outs [1, 2]) is one representative of the
+    (leaf, ref0, ref0) structure type this census flags strict-shared.
 
   GENB (a clearly-labeled EXPLORATORY variant - the reading under which fan-out
-  sharing can actually SAVE size): a gate = a truth table over <= 2 inputs, each
-  input a raw wire or a ref to an earlier gate (a leaf = a wire-only-ins gate; a
-  pure ref alias is the 1-input identity table). Under the literal leaf-or-ref spec
-  the ref constructor is a pure ALIAS and sharing is functionally inert (this
-  instrument banks that as a finding, with the reason); GENB is the minimal
-  generalization that makes the brief's sharing question live. Cross-check against
-  Block5h's banked defs when they land; the two variants bracket the encoding space
-  the S3-D3 statement lives in.
+  sharing could actually SAVE size): a gate = a truth table over <= 2 inputs, each
+  input a raw wire or a ref to an earlier gate. The bank SETTLES the literal
+  spec: a ref is a pure ALIAS (dagGateVal_ref), so under the banked encoding
+  sharing is functionally inert (this instrument banks that as a census finding,
+  with the reason) while being topologically new (B5H's no_cons_decomp). GENB is
+  the minimal generalization that makes the brief's "how much does it save"
+  question live - the bracket on the far side of the banked encoding, clearly
+  never the banked class itself.
 
 THE WINDOW: n = 4 (16 inputs) and n = 5 (32 inputs). The leaf space = the
 support-<=2-wire leaves x truth tables, deduped by fired-set keeping the
@@ -40,14 +46,13 @@ strictly earlier. THE ENUMERATION'S EXACT SCOPE, stated honestly:
     (the type formulas, with the sharing counts) is verified EXHAUSTIVELY at n=4
     (all 357,840 syntactic <=3-gate structures enumerated) and carried at n=5 by the
     verified type formulas.
-  - genb: levels 1-2 are EXACT at both windows (8,400 structures at n=4, 19,488 at
-    n=5). Level 3 is enumerated EXACTLY at n=4 (1,512,000 syntactic structures) and
+  - genb: levels 1-2 are EXACT at both windows (7,840 structures at n=4, 18,368 at
+    n=5). Level 3 is enumerated EXACTLY at n=4 (1,285,760 syntactic structures) and
     NOT enumerated at n=5 (the recorded rungs are s in {1,2} there; the size-3
     stratum at n=5 is out of this instrument's scope, stated as such).
   - the recorded rungs: s in {1,2} per the brief, plus a clearly-labeled SUPPLEMENTARY
     s=3 rung (the cap-3 datum: does the 3rd gate save it). Rung exactness is flagged
-    per row; a WITNESS on a budget-capped rung would NOT be class-exact (the packing
-    LP over a subclass overestimates nu*) - no rung here is capped.
+    per row; no recorded rung here is budget-capped.
 
 THE LOOP (rung_npar.run_s / s2_sweep.py mirrored step for step, over the enumerated
 DAG class): start from the first ON err; at each step the packing LP over the
@@ -58,9 +63,10 @@ WITNESS (weak duality); else the min integer cover (MILP, greedy-accelerated); n
 verdict, nu*, the A-set, and THE DATUM the brief asks for - every cover's DAG
 structure with the SHARING PATTERN: which gates are shared, by how many consumers
 (two defs, both reported: STRICT = a gate referenced by >= 2 later-gate refs; GRAPH
-= a gate whose refs + output designations >= 2), plus the saving datum per cover
-(the circuit's size vs its ref-free minimal size - the minimal size of a wire-only
-representation under the same reading).
+= a gate whose later-gate refs + output designations >= 2), plus the saving datum
+per cover (the circuit's size vs its ref-free minimal size - the minimal size of a
+wire-only representation under the same reading; None = no wire-only representation
+at <= 3 gates exists: expressible only through refs).
 
 THE HONESTY: this is a FILTER instrument - the empirical rows for S3-D3 plus the
 sharing's first empirical appearance, never a proof. Window limits, stated: the
@@ -94,7 +100,6 @@ RECD = os.path.join(ROOT, 'record', 'data')
 
 W_LEAF = 2                # the leaf support cap: |wires| <= 2 (the brief's spec)
 G_MAX = 3                 # the gate-count cap (the brief's budget)
-S_RUNGS = (1, 2)          # the recorded rungs per the brief
 EPS = 1e-9                # the documented LP-epsilon guard (s2_sweep's)
 STEP_CAP = 1200           # the run_s step cap, verbatim
 N_LIST_DEFAULT = [4, 5]
@@ -156,6 +161,7 @@ def build_leaves(n, inputs, N_IN):
     for j in range(n):
         cand = [m for S, _, m in out if S == (j,)]
         wire_word.append(cand[0] if cand else None)
+    assert all(w is not None for w in wire_word)
     return out, wire_word
 
 
@@ -262,7 +268,7 @@ def solve_cover(Inc, s):
 def fanout_of(gates, outs):
     """consumers per gate index: later-gate refs + output designations.
     shared_strict: some gate referenced by >= 2 later-gate refs.
-    shared_graph:  some gate with refs + outs-membership >= 2."""
+    shared_graph:  some gate with (later-gate refs + outs membership) >= 2."""
     refs = {i: 0 for i in range(len(gates))}
     for g in gates:
         for r in g.get('refs', []):
@@ -276,10 +282,7 @@ def fanout_of(gates, outs):
 
 
 def struct_record(gates, outs, ref_free_size):
-    """the JSON-able DAG structure with the sharing pattern and the saving datum.
-    gates: [{'kind':'leaf','wires':[..],'tt':[..],'refs':[]},
-            {'kind':'ref','idx':r,'refs':[r]},
-            {'kind':'ttgate','ins':[{'w':j}|{'ref':r},..],'tt':[..],'refs':[..]}]"""
+    """the JSON-able DAG structure with the sharing pattern and the saving datum."""
     fan, strict, graph = fanout_of(gates, outs)
     size = len(gates)
     saving = (None if ref_free_size is None else ref_free_size - size)
@@ -327,69 +330,76 @@ def primary_census(n, leaves):
     counts = {'leaves_distinct': L,
               'canonical_pairs': n_pairs,
               'canonical_triples': n_triples,
-              'masks_by_min_size': {str(d): sum(1 for v in recs.values() if v['size'] == d)
+              'syntactic_structures_formula': L * (L + 1) * (L + 2),
+              'masks_by_min_size': {str(d): sum(1 for v in recs.values()
+                                                if v['size'] == d)
                                     for d in (1, 2, 3)}}
     return recs, counts, lw
 
 
 def primary_syntactic_check(n, leaves, lw, recs, inputs, N_IN):
     """the EXHAUSTIVE n=4 verification of the type framework (run at n=4 only):
-    enumerate ALL syntactic <=3-gate structures (g0 leaf; g1 in {leaf, ref0};
-    g2 in {leaf, ref0, ref1}); verify (i) every gate's resolved fired-set IS some
-    leaf's fired-set (the absorption identity that makes refs functionally inert),
-    (ii) count the syntactic structures by type and the sharing counts by type.
-    70 x 71 x 72 = 357,840 structures at n=4."""
+    enumerate ALL syntactic <=3-gate structures (g0 = any leaf; g1 = any leaf or
+    ref 0; g2 = any leaf, ref 0 or ref 1); verify (i) every gate's resolved
+    fired-set IS some leaf's fired-set (the absorption identity that makes refs
+    functionally inert under the banked encoding - the ref is a pure alias,
+    B5H's dagGateVal_ref), (ii) count the syntactic structures by type and the
+    strict-sharing counts by type (strict = a gate with >= 2 later-gate refs -
+    B5H's dagSharedWires; only the (leaf, ref0, ref0) type has one, and B5H's
+    sharedEx is one representative of it). L x (L+1) x (L+2) = 357,840 at n=4."""
     leafset = set(lw)
     L = len(lw)
     types = {}
-    shr_by_type = {}
+    strict_types = {}
     for g0 in range(L):
         w0 = lw[g0]
-        for g1 in [('leaf', g0)] + [('ref', 0)] * 1:
-            w1 = w0 if g1[0] == 'leaf' else w0
+        for g1 in [('leaf', j) for j in range(L)] + [('ref0', None)]:
+            w1 = w0 if g1[0] == 'ref0' else lw[g1[1]]
             assert w1 in leafset
-            for g2 in [('leaf', g0)] + [('ref', 0), ('ref', 1)]:
-                w2 = w0 if g2[0] == 'leaf' else w0
+            for g2 in ([('leaf', j) for j in range(L)] +
+                       [('ref0', None), ('ref1', None)]):
+                w2 = (w0 if g2[0] == 'ref0' else
+                      (w1 if g2[0] == 'ref1' else lw[g2[1]]))
                 assert w2 in leafset
                 t = (g1[0], g2[0])
                 types[t] = types.get(t, 0) + 1
                 nrefs = {0: 0, 1: 0}
-                if g1[0] == 'ref':
-                    nrefs[g1[1]] += 1
-                if g2[0] == 'ref':
-                    nrefs[g2[1]] += 1
-                strict = any(c >= 2 for c in nrefs.values())
-                # graph sharing depends on outs; count the structure graph-shared
-                # under the (all) reading (every gate is an output) and under the
-                # (des) reading at outs {0,1}/{1,2}-forms: reported per type
-                graph_all = any(c + 1 >= 2 for c in nrefs.values())
-                key = (t, strict, graph_all)
-                shr_by_type[key] = shr_by_type.get(key, 0) + 1
+                if g1[0] == 'ref0':
+                    nrefs[0] += 1
+                if g2[0] == 'ref0':
+                    nrefs[0] += 1
+                elif g2[0] == 'ref1':
+                    nrefs[1] += 1
+                if any(c >= 2 for c in nrefs.values()):
+                    strict_types[t] = strict_types.get(t, 0) + 1
     total = sum(types.values())
     assert total == L * (L + 1) * (L + 2), 'syntactic count mismatch'
-    # (ii) sampled (structure, outs) value check: the value is the OR of <= 2 leaf
-    # fired-sets -> in {leaves} u {canonical pairs} masks (the des reading); the
-    # (all) reading ORs every gate -> also in the level<=2 set for ref-types
-    pair_masks = {m for m, v in recs.items() if v['size'] <= 2}
+    # (ii) sampled (structure, outs) value check: every gate's value is a leaf
+    # fired-set, so ANY outs list's value (the banked evalDag: the top OR over
+    # outs) is the OR of <= |outs| leaf fired-sets -> a mask of the banked class
+    all_masks = set(recs)
     rng = np.random.default_rng(977)
     bad = 0
     for _ in range(2000):
-        g0 = int(rng.integers(L))
-        g1 = 'leaf' if rng.random() < 0.5 else 'ref0'
-        g2 = ['leaf', 'ref0', 'ref1'][int(rng.integers(3))]
-        w0 = lw[g0]
-        w1 = w0 if g1 == 'leaf' else w0
-        w2 = w0 if g2 == 'leaf' else w0
-        outs = [(0,), (1,), (2,), (0, 1), (0, 2), (1, 2), (0, 1, 2)][int(rng.integers(7))]
+        a = int(rng.integers(L))
+        w0 = lw[a]
+        b = int(rng.integers(L))
+        g1 = ('leaf', b) if rng.random() < 0.5 else ('ref0', None)
+        w1 = w0 if g1[0] == 'ref0' else lw[b]
+        c = int(rng.integers(L))
+        g2 = [('leaf', c), ('ref0', None), ('ref1', None)][int(rng.integers(3))]
+        w2 = (w0 if g2[0] == 'ref0' else (w1 if g2[0] == 'ref1' else lw[c]))
+        outs = [(0,), (0, 1), (0, 1, 2), (0, 2), (1, 2)][int(rng.integers(5))]
         m = 0
         for o in outs:
             m |= (w0 if o == 0 else (w1 if o == 1 else w2))
-        if m not in pair_masks:
+        if m not in all_masks:
             bad += 1
     ok = (bad == 0)
     return {'n': n, 'syntactic_structures_total': total,
-            'type_counts': {','.join(k): v for k, v in sorted(types.items())},
-            'sharing_counts_by_type': {str(k): v for k, v in sorted(shr_by_type.items())},
+            'type_counts': {'%s,%s' % k: v for k, v in sorted(types.items())},
+            'strict_sharing_type_counts': {'%s,%s' % k: v
+                                           for k, v in sorted(strict_types.items())},
             'absorption_mismatches': 0,
             'sampled_value_mismatches': bad, 'ok': ok}
 
@@ -399,11 +409,11 @@ def primary_syntactic_check(n, leaves, lw, recs, inputs, N_IN):
 # ======================================================================
 def genb_options(n, leaves, ngate_refs):
     """gate-i option specs, canonical order, redundancy-dropped with NO function
-    loss (the dropped options' fired-sets are already options: only-w / only-ref /
-    constant tables equal the leaf / ref-alias / ref-not / leaf options):
+    loss (every dropped option's fired-set is already an option: the only-w /
+    only-ref / constant tables equal the leaf / ref-alias / ref-not / leaf options):
       0. the deduped leaf fired-sets (wire-only ins, <= 2 wires - a leaf);
       1. 1-ins refs: alias(tt 01) and NOT(tt 10) of each earlier gate;
-      2. 2-ins (w, ref) tables: 12 per (wire, ref) (the 4 dependent-only tables dropped);
+      2. 2-ins (w, ref) tables: 12 per (wire, ref) (the 4 dependent-only dropped);
       3. 2-ins (ref, ref) tables: 10 per pair (the dependent-only + constants dropped).
     ins order canonical: wires ascending first, then refs ascending; the tt row is
     MSB-FIRST OVER THE ins ORDER (the leaf patIdx convention)."""
@@ -463,6 +473,29 @@ def genb_opt_refs(opt):
     return []
 
 
+def opt_struct(opt, leaves):
+    """option spec -> the gate record (kind/ins/tt/refs) for the structure JSON."""
+    kind = opt['kind']
+    if kind == 'leaf':
+        li = opt['li']
+        return {'kind': 'leaf', 'li': li, 'wires': list(leaves[li][0]),
+                'tt': list(leaves[li][1]), 'refs': []}
+    if kind == 'ref':
+        return {'kind': 'ref', 'idx': opt['r'], 'neg': opt['neg'],
+                'refs': [opt['r']]}
+    ins = [{'w': i[1]} if i[0] == 'w' else {'ref': i[1]} for i in opt['ins']]
+    return {'kind': 'ttgate', 'ins': ins, 'tt': list(opt['tt']),
+            'refs': [i[1] for i in opt['ins'] if i[0] == 'r']}
+
+
+def decode_sid(sid, O1, O2):
+    oi2 = sid % O2
+    rest = sid // O2
+    oi = rest % O1
+    gi = rest // O1
+    return gi, oi, oi2
+
+
 def _upd(D, mask, size, rep, shr_s, shr_g):
     e = D.get(mask)
     if e is None or size < e['size']:
@@ -494,12 +527,13 @@ def genb_census(n, leaves, wire_word, N_IN, do_level3):
         g0 = {'kind': 'leaf', 'li': gi, 'wires': list(leaves[gi][0]),
               'tt': list(leaves[gi][1]), 'refs': []}
         for opt in opts1:
-            refs0 = 1 if 0 in genb_opt_refs(opt) else 0   # gate1 -> gate0
+            refs0 = 1 if 0 in genb_opt_refs(opt) else 0   # gate1 reads gate0?
             g1w = genb_opt_word(opt, {0: g0w}, wire_word, N_IN, leaf_words)
-            g1 = opt_struct(opt)
+            g1 = opt_struct(opt, leaves)
             n_s2 += 1
-            # strict = refs >= 2 (impossible at 2 gates: one later gate, one ref);
-            # graph = refs + outs membership >= 2
+            # strict = some gate with >= 2 later-gate refs (impossible at 2 gates:
+            # only gate0 can be referenced, by the single gate1); graph = refs +
+            # outs membership >= 2
             ss = False
             for outs, mask, out0, out1 in (([0], g0w, 1, 0),
                                            ([1], g1w, 0, 1),
@@ -512,13 +546,17 @@ def genb_census(n, leaves, wire_word, N_IN, do_level3):
     if do_level3:
         opts2 = genb_options(n, leaves, 2)
         O1, O2 = len(opts1), len(opts2)
+        NC = 4   # candidates per structure: des{2}, des{0,2}, des{1,2}, all{0,1,2}
+        # per candidate: (outs list, gate0's outs membership, gate1's); gate2 is an
+        # output in every form, so its fanout is 1 (never shared)
+        FORMS = ([[2], 0, 0], [[0, 2], 1, 0], [[1, 2], 0, 1], [[0, 1, 2], 1, 1])
         total3 = len(leaves) * O1 * O2
-        NC = 4                      # candidates per structure: des{2},des{0,2},des{1,2},all
-        masks3 = np.empty(total3 * NC, dtype=np.uint32)
-        origs = np.arange(total3 * NC, dtype=np.int64)
+        NROWS = total3 * NC
+        masks3 = np.empty(NROWS, dtype=np.uint32)
+        sids3 = np.empty(NROWS, dtype=np.int64)
+        shs3 = np.empty(NROWS, dtype=bool)
+        shg3 = np.empty(NROWS, dtype=bool)
         pos = 0
-        # the candidate outs forms: (out0, out1) membership flags per candidate kind
-        OUTS_FORMS = ((2, 0, 0), (0, 2, 1), (1, 2, 2), (0, 1, 3))
         for gi in range(len(leaves)):
             g0w = leaf_words[gi]
             for oi, opt1 in enumerate(opts1):
@@ -536,109 +574,72 @@ def genb_census(n, leaves, wire_word, N_IN, do_level3):
                     ref1_c[oi2] = 1 if 1 in rr else 0
                 refs0_arr = (1 if 0 in r1 else 0) + ref0_c   # gate0's later-gate refs
                 refs1_arr = ref1_c                            # gate1's later-gate refs
+                ss_col = (refs0_arr >= 2) | (refs1_arr >= 2)
                 g0w32, g1w32 = np.uint32(g0w), np.uint32(g1w)
                 cands = (wv, wv | g0w32, wv | g1w32, wv | g0w32 | g1w32)
-                ss_all = (refs0_arr >= 2) | (refs1_arr >= 2)
-                for kind, (arr, _, o0, o1) in enumerate(
-                        (cands[0], OUTS_FORMS[0], 0, 0)):
-                    pass
-                for kind, arr in enumerate(cands):
-                    fan0 = refs0_arr + OUTS_FORMS[kind][1]
-                    fan1 = refs1_arr + OUTS_FORMS[kind][2]
-                    sg = (fan0 >= 2) | (fan1 >= 2)
-                    masks3[pos:pos + O2] = arr
-                    shs = ss_all
-                    _shg[pos:pos + O2] = sg
-                    _shs[pos:pos + O2] = shs
+                for kind in range(NC):
+                    _, o0, o1 = FORMS[kind]
+                    sg_col = ((refs0_arr + o0) >= 2) | ((refs1_arr + o1) >= 2)
+                    masks3[pos:pos + O2] = cands[kind]
+                    sids3[pos:pos + O2] = sid_base
+                    shs3[pos:pos + O2] = ss_col
+                    shg3[pos:pos + O2] = sg_col
                     pos += O2
-        assert pos == total3 * NC
+        assert pos == NROWS
         n_s3 = total3
         # ---- the per-reading dedup: stable-sort by mask, group, first-canonical
-        # rep per (mask, reading), any-min-rep-shared flags per (mask, reading) ----
-        m4 = masks3
-        order = np.argsort(m4, kind='stable')
-        ms = m4[order]
-        sh_s = _shs[order]
-        sh_g = _shg[order]
-        og = origs[order]
+        # rep per (mask, reading); any-min-rep-shared flags per (mask, reading) ----
+        order = np.argsort(masks3, kind='stable')
+        ms = masks3[order]
+        sds = sids3[order]
+        sh_s = shs3[order]
+        sh_g = shg3[order]
+        kinds = (order % NC)
         bounds = np.flatnonzero(np.diff(ms)) + 1
         starts = np.concatenate(([0], bounds))
         ends = np.concatenate((bounds, [ms.size]))
         for a, b in zip(starts, ends):
             mi = int(ms[a])
-            ks = og[a:b] % NC
+            ks = kinds[a:b]
             for kind in range(NC):
-                sel = np.flatnonzero(ks == kind)
-                if sel.size == 0:
+                sel = (ks == kind)
+                if not sel.any():
                     continue
+                ss_k = bool(sh_s[a:b][sel].any())
+                sg_k = bool(sh_g[a:b][sel].any())
                 D = des if kind < 3 else allr
-                if mi in D:
-                    # a smaller-or-equal representative already banked; still fold
-                    # the any-min-rep-shared flag when the sizes tie
-                    if D[mi]['size'] == 3:
-                        D[mi]['shr_s'] = D[mi]['shr_s'] or bool(sh_s[a + sel[0]:a + sel[-1] + 1]
-                                                                [ks[sel[0]:sel[-1] + 1] == kind
-                                                                 ].any() if False else
-                                                                sh_s[a:b][ks == kind].any())
-                        D[mi]['shr_g'] = D[mi]['shr_g'] or sh_g[a:b][ks == kind].any()
-                    continue
-                first = a + int(sel[0])
-                sid = int(og[first] // NC)
-                gi, oi, oi2 = decode_sid(sid, O1, O2)
-                opt1, opt2 = opts1[oi], opts2[oi2]
-                g0 = {'kind': 'leaf', 'li': gi, 'wires': list(leaves[gi][0]),
-                      'tt': list(leaves[gi][1]), 'refs': []}
-                g1 = opt_struct(opt1)
-                g2 = opt_struct(opt2)
-                if kind < 3:
-                    outs = ([2], [0, 2], [1, 2])[kind]
-                    _upd(des, mi, 3, ([g0, g1, g2], outs),
-                         bool(sh_s[a:b][ks == kind].any()),
-                         bool(sh_g[a:b][ks == kind].any()))
-                else:
-                    _upd(allr, mi, 3, ([g0, g1, g2], [0, 1, 2]),
-                         bool(sh_s[a:b][ks == kind].any()),
-                         bool(sh_g[a:b][ks == kind].any()))
+                e = D.get(mi)
+                if e is None:
+                    first = a + int(np.flatnonzero(sel)[0])
+                    gi, oi, oi2 = decode_sid(int(sds[first]), O1, O2)
+                    g0 = {'kind': 'leaf', 'li': gi, 'wires': list(leaves[gi][0]),
+                          'tt': list(leaves[gi][1]), 'refs': []}
+                    g1 = opt_struct(opts1[oi], leaves)
+                    g2 = opt_struct(opts2[oi2], leaves)
+                    outs = FORMS[kind][0]
+                    _upd(D, mi, 3, ([g0, g1, g2], outs), ss_k, sg_k)
+                elif e['size'] == 3:
+                    e['shr_s'] = e['shr_s'] or ss_k
+                    e['shr_g'] = e['shr_g'] or sg_k
+                # e['size'] < 3: a smaller representative exists - the class is
+                # unchanged; the min-rep-shared flags stay with the smaller rep
     counts = {'structures_size1': n_s1, 'structures_size2': n_s2,
               'structures_size3': n_s3,
-              'level3_scope': ('EXACT (n=4: %d syntactic structures)' % n_s3) if do_level3
-              else ('NOT enumerated at n=%d (the recorded rungs are s in {1,2}; '
-                    'the size-3 stratum is out of scope, stated)' % n),
-              'masks_by_min_size_des': {str(d): sum(1 for v in des.values() if v['size'] == d)
+              'level3_scope': ('EXACT (n=4: %d syntactic structures)' % n_s3)
+              if do_level3 else
+              ('NOT enumerated at n=%d (the recorded rungs are s in {1,2}; the '
+               'size-3 stratum is out of this instrument\'s scope, stated)' % n),
+              'masks_by_min_size_des': {str(d): sum(1 for v in des.values()
+                                                    if v['size'] == d)
                                         for d in (1, 2, 3)},
-              'masks_by_min_size_all': {str(d): sum(1 for v in allr.values() if v['size'] == d)
+              'masks_by_min_size_all': {str(d): sum(1 for v in allr.values()
+                                                    if v['size'] == d)
                                         for d in (1, 2, 3)}}
-    return des, allr, counts, opts1
-
-
-def opt_struct(opt, leaves=None):
-    """option spec -> the gate record (kind/ins/tt/refs) for the structure JSON."""
-    kind = opt['kind']
-    if kind == 'leaf':
-        li = opt['li']
-        g = {'kind': 'leaf', 'li': li, 'wires': [], 'tt': [], 'refs': []}
-        if leaves is not None:
-            g['wires'] = list(leaves[li][0])
-            g['tt'] = list(leaves[li][1])
-        return g
-    if kind == 'ref':
-        return {'kind': 'ref', 'idx': opt['r'], 'neg': opt['neg'],
-                'refs': [opt['r']]}
-    ins = [{'w': i[1]} if i[0] == 'w' else {'ref': i[1]} for i in opt['ins']]
-    return {'kind': 'ttgate', 'ins': ins, 'tt': list(opt['tt']),
-            'refs': [i[1] for i in opt['ins'] if i[0] == 'r']}
-
-
-def decode_sid(sid, O1, O2):
-    oi2 = sid % O2
-    rest = sid // O2
-    oi = rest % O1
-    gi = rest // O1
-    return gi, oi, oi2
+    return des, allr, counts
 
 
 # ======================================================================
-# the SAT datums: the hard ON points + the exact min-literal DNF (n=4/5 toy)
+# the SAT datums: the hard ON points + the exact min-literal DNF (toy scale)
 # ======================================================================
 def sat_datums(n, inputs, T, Tarr, leaves, N_IN):
     ON = [i for i in range(N_IN) if Tarr[i] == 1]
@@ -650,23 +651,23 @@ def sat_datums(n, inputs, T, Tarr, leaves, N_IN):
     for x in ON:
         if not any(((m >> x) & 1) and (m & OFFm) == 0 for _, _, m in leaves):
             hard.append(inputs[x])
-    # the exact min-total-literal DNF over the 3^n subcube patterns (the toy scale)
+    # the exact min-total-literal DNF over the 3^n subcube patterns (the toy scale;
+    # a DIFFERENT measure from the banked tau_lit - both reported, never conflated)
     pats = []
     for p in itertools.product('*01', repeat=n):
         lit = sum(1 for c in p if c != '*')
+        if lit == 0:
+            continue
         m = 0
         for i in range(N_IN):
             x = inputs[i]
             if all(c in ('*', x[j]) for j, c in enumerate(p)):
                 m |= 1 << i
-        if m and (m & OFFm) == 0 and lit:
+        if m and (m & OFFm) == 0:
             pats.append((m, lit, ''.join(p)))
     min_lit = None
     cover_pats = []
-    if ON:
-        k = len(ON)
-        A = sp.csr_matrix((np.ones(sum(1 for m, _, _ in pats if (m >> x) & 1
-                                       for x in ON)), ), shape=(1, 1))
+    if ON and pats:
         rows, cols = [], []
         for ci, (m, lit, p) in enumerate(pats):
             for xi, x in enumerate(ON):
@@ -686,7 +687,6 @@ def sat_datums(n, inputs, T, Tarr, leaves, N_IN):
     max_term_support = max((len({j for j, c in enumerate(p) if c != '*'})
                             for p in cover_pats), default=None)
     return {'on': len(ON), 'off': len(OFF),
-            'on_points': [inputs[i] for i in ON],
             'hard_on_points_no_clean_leaf': hard,
             'min_literal_dnf': min_lit, 'min_dnf_cover': cover_pats,
             'max_term_support_of_min_dnf': max_term_support}
@@ -696,9 +696,7 @@ def sat_datums(n, inputs, T, Tarr, leaves, N_IN):
 # the rung loop (rung_npar.run_s / s2_sweep.py mirrored, over the DAG class)
 # ======================================================================
 def words_array(masks):
-    M = len(masks)
-    arr = np.array([[int(m) & 0xFFFFFFFFFFFFFFFF] for m in masks], dtype=np.uint64)
-    return arr
+    return np.array([[int(m) & 0xFFFFFFFFFFFFFFFF] for m in masks], dtype=np.uint64)
 
 
 def run_rung(n, spec, reading, s, masks, reps, inputs, T, Tarr, N_IN, exact,
@@ -727,7 +725,8 @@ def run_rung(n, spec, reading, s, masks, reps, inputs, T, Tarr, N_IN, exact,
                              'admissible_circuits': int(Inc.shape[0])})
             break
         nu, wts = packing_lp(Inc)
-        nu_steps.append({'step': step, 'nu': (None if nu is None else round(float(nu), 3)),
+        nu_steps.append({'step': step,
+                         'nu': (None if nu is None else round(float(nu), 3)),
                          'on': len(on_pts), 'off': len(off_pts),
                          'admissible_circuits': int(Inc.shape[0])})
         if nu is not None and nu > s + EPS:
@@ -741,16 +740,17 @@ def run_rung(n, spec, reading, s, masks, reps, inputs, T, Tarr, N_IN, exact,
             break
         rows = [int(ad[j]) for j in pick]
         structs = [reps[masks[r]] for r in rows]
-        ev_shr_s = any(st['shared_strict'] for st in structs)
-        ev_shr_g = any(st['shared_graph'] for st in structs)
         events.append({'step': step, 'on': len(on_pts), 'off': len(off_pts),
                        'nu': (None if nu is None else round(float(nu), 3)),
                        'cover_source': source, 'cover_size': len(rows),
                        'circuits': structs,
-                       'cover_has_strict_sharing': ev_shr_s,
-                       'cover_has_graph_sharing': ev_shr_g,
-                       'max_fanout_in_cover': max((max((int(k) for k in st['fanout'].values()),
-                                                       default=0) for st in structs), default=0),
+                       'cover_has_strict_sharing':
+                           any(st['shared_strict'] for st in structs),
+                       'cover_has_graph_sharing':
+                           any(st['shared_graph'] for st in structs),
+                       'max_fanout_in_cover':
+                           max((max((int(k) for k in st['fanout'].values()),
+                                    default=0) for st in structs), default=0),
                        'savings_in_cover': [st['saving'] for st in structs]})
         pred = 0
         for r in rows:
@@ -777,13 +777,13 @@ def run_rung(n, spec, reading, s, masks, reps, inputs, T, Tarr, N_IN, exact,
            'class_census': class_census,
            'cover_events': events[:EV_CAP],
            'cover_events_total': len(events),
-           'sharing_in_covers': {'cover_events_with_strict_sharing': shr_s,
-                                 'cover_events_with_graph_sharing': shr_g,
-                                 'note': ('STRICT = a gate referenced by >= 2 later-gate '
-                                          'refs; GRAPH = refs + output designations >= 2; '
-                                          'the saving per cover = the cover size vs the '
-                                          'cover circuits\' ref-free minimal size under '
-                                          'the same reading')},
+           'sharing_in_covers': {
+               'cover_events_with_strict_sharing': shr_s,
+               'cover_events_with_graph_sharing': shr_g,
+               'note': ('STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = '
+                        'later-gate refs + output designations >= 2; the saving per '
+                        'cover = the cover size vs the cover circuits\' ref-free '
+                        'minimal size under the same reading')},
            'nu_steps': nu_steps, 'elapsed_s': round(elapsed, 1)}
     return rec
 
@@ -794,11 +794,11 @@ def print_detail(r):
         r['n'], r['spec'], r['reading'], r['s'],
         ', SUPPLEMENTARY' if r['supplementary'] else '',
         'EXACT' if r['class_exact'] else 'BUDGET-CAPPED'))
-    print('verdict: %s | |A|=%d (ON %d, OFF %d) | nu*=%s | class masks %s | '
+    print('verdict: %s | |A|=%d (ON %d, OFF %d) | nu*=%s | class masks %d | '
           '%d cover events | %.1fs' % (
               r['verdict'], len(r['A']), r['on'], r['off'],
               'n/a' if r['nu'] is None else r['nu'],
-              r['class_census'].get('masks_in_rung', '?'),
+              r['class_census']['masks_in_rung'],
               r['cover_events_total'], r['elapsed_s']))
     for ev in r['cover_events'][:3]:
         for c in ev['circuits']:
@@ -808,10 +808,9 @@ def print_detail(r):
                  if g['kind'] == 'ref' else
                  'ttgate ins%s tt%s' % (g['ins'], g['tt']))
                 for g in c['gates'])
-            print('   step %d cover (%s, size %d, outs %s, fanout %s, strict %s, '
+            print('   step %d cover (size %d, outs %s, fanout %s, strict %s, '
                   'graph %s, ref-free %s, saving %s): %s' % (
-                      ev['step'], c['gates'][0]['kind'] if False else 'dag',
-                      c['size'], c['outs'], c['fanout'],
+                      ev['step'], c['size'], c['outs'], c['fanout'],
                       c['shared_strict'], c['shared_graph'],
                       c['ref_free_size'], c['saving'], gdesc))
     if len(r['cover_events']) > 3:
@@ -847,20 +846,35 @@ def main():
     block5h_landed = os.path.exists(b5h)
 
     print('=' * 78)
-    print('DAG-SWEEP - the general-circuit (fan-out sharing) antichecker sweep at a toy window')
-    print('  class: PRIMARY = DagGate(leaf(wires<=2 + tt) | ref(earlier)) + Ac0Dag(gates + output')
-    print('         indices), the brief spec form; output readings (des) <=2 designated / (all) top-OR')
-    print('         GENB (labeled exploratory) = a gate = tt over <=2 ins, each ins a wire or a ref')
-    print('         - the reading under which fan-out sharing can save size')
-    print('  loop:  packing LP (nu*>s ? WITNESS) -> min integer cover (MILP, greedy-accel) -> errs[0]')
-    print('  record: per-s verdict, nu*, A, every cover\'s DAG structure + the sharing pattern')
-    print('          (strict = >=2 later-gate refs; graph = refs + outs >= 2) + the saving vs ref-free')
-    print('  HONESTY: FILTER instrument - the empirical rows for S3-D3, never a proof.')
-    print('           Block5h.lean (S3-D2) %s at instrument time - the encoding is the brief' % (
-        'LANDED' if block5h_landed else 'NOT LANDED'))
-    print('           spec form; reconcile against the banked Lean defs when it lands.')
-    print('           banked tau_lit: %s (the 3-gate budget cannot compute SAT_4/SAT_5 in that')
-    print('           family; the resistance question here is about the ERRS, not expressibility).')
+    print('DAG-SWEEP - the general-circuit (fan-out sharing) antichecker sweep at a '
+          'toy window')
+    print('  class: PRIMARY = the BANKED Block5h encoding, mirrored: '
+          'DagGate(leaf(MidRich) | ref(earlier))')
+    print('         + Ac0Dag(gates + outs, the top OR over outs, dagSize = the gate '
+          'count); the leaf')
+    print('         eval matches the banked midEvalR/patIdx (MSB-first over the '
+          'list order)')
+    print('         GENB (labeled exploratory) = a gate = tt over <=2 ins, each ins '
+          'a wire or a ref')
+    print('         - the bracket reading under which fan-out sharing could SAVE '
+          'size')
+    print('  loop:  packing LP (nu*>s ? WITNESS) -> min integer cover (MILP, '
+          'greedy-accel) -> errs[0]')
+    print('  record: per-s verdict, nu*, A, every cover\'s DAG structure + the '
+          'sharing pattern')
+    print('          (strict = B5H dagSharedWires, >=2 later-gate refs; graph = '
+          'refs + outs >= 2)')
+    print('          + the saving vs the banked ref-free measure')
+    print('  HONESTY: FILTER instrument - the empirical rows for S3-D3, never a '
+          'proof.')
+    print('           Block5h.lean (S3-D2) %s at instrument time - the banked defs '
+          'were read and' % ('LANDED' if block5h_landed else 'NOT LANDED'))
+    print('           reconciled: the leaf/ref encoding, the outs form, dagSize, '
+          'dagSharedWires.')
+    print('           banked tau_lit: %s (the 3-gate budget cannot compute SAT_4/'
+          'SAT_5 in that')
+    print('           family; the resistance question here is about the ERRS, not '
+          'expressibility).')
     print('           NO P vs NP claim and NO P != NP claim anywhere.')
     print('=' * 78, flush=True)
 
@@ -874,14 +888,14 @@ def main():
         recs, pcounts, lw = primary_census(n, leaves)
         do_l3 = (n <= 4)
         t0 = time.perf_counter()
-        des, allr, gcounts, _ = genb_census(n, leaves, wire_word, N_IN, do_l3)
+        des, allr, gcounts = genb_census(n, leaves, wire_word, N_IN, do_l3)
         gt = time.perf_counter() - t0
         builds[n] = {'primary': pcounts, 'genb': gcounts, 'genb_seconds': round(gt, 1)}
-        print('CLASS BUILD n=%d: primary %s | genb %s (build %.1fs)' % (
-            n, pcounts, gcounts, gt), flush=True)
+        print('CLASS BUILD n=%d: primary %s' % (n, pcounts), flush=True)
+        print('              genb %s (build %.1fs)' % (gcounts, gt), flush=True)
 
         # ---- the self-checks (zero mismatches or exit 1) ----
-        # (a) every leaf x every input: the scalar tt/patIdx eval == the fired-set bit
+        # (a) every leaf x every input: the scalar tt/patIdx eval == the fired bit
         mism = 0
         for S, tt, m in leaves:
             for i in range(N_IN):
@@ -898,8 +912,9 @@ def main():
             if T[x] != want:
                 tmism += 1
         # (c) the primary exhaustive syntactic verification (n=4 only)
-        psyn = primary_syntactic_check(n, leaves, lw, recs, inputs, N_IN) \
-            if n <= 4 else {'skipped': 'n>4 (the type framework verified at n=4)'}
+        psyn = (primary_syntactic_check(n, leaves, lw, recs, inputs, N_IN)
+                if n <= 4 else
+                {'skipped': 'n>4 (the type framework verified exhaustively at n=4)'})
         # (d) the genb scalar-resolve cross-check on sampled structures
         opts1 = genb_options(n, leaves, 1)
         opts2 = genb_options(n, leaves, 2) if do_l3 else opts1
@@ -913,20 +928,15 @@ def main():
             g0w = lw[gi]
             g1w = genb_opt_word(opts1[o1], {0: g0w}, wire_word, N_IN, lw)
             g2w = genb_opt_word(opts2[o2], {0: g0w, 1: g1w}, wire_word, N_IN, lw)
-            # the independent scalar resolve over every input
-            spec_opts = [None, opts1[o1], opts2[o2]]
             ok = True
             for i in range(N_IN):
                 x = inputs[i]
-                vals = [int(x[leaves[gi][0][w]]) if False else None]
-                # gate0 = the leaf
                 S0, tt0, _ = leaves[gi]
                 row0 = 0
                 for w in S0:
                     row0 = (row0 << 1) | int(x[w])
-                v0 = 1 if tt0[row0] else 0
-                vv = [v0]
-                for gi_ix, opt in ((1, opts1[o1]), (2, opts2[o2])):
+                vv = [1 if tt0[row0] else 0]
+                for opt in (opts1[o1], opts2[o2]):
                     if opt['kind'] == 'leaf':
                         S1, tt1, _ = leaves[opt['li']]
                         row = 0
@@ -934,19 +944,19 @@ def main():
                             row = (row << 1) | int(x[w])
                         vv.append(1 if tt1[row] else 0)
                     elif opt['kind'] == 'ref':
-                        base = vv[opt['r']]
-                        vv.append(1 - base if opt['neg'] else base)
+                        bse = vv[opt['r']]
+                        vv.append(1 - bse if opt['neg'] else bse)
                     else:
-                        bits = []
-                        for ix in opt['ins']:
-                            bits.append(int(x[ix[1]]) if ix[0] == 'w' else vv[ix[1]])
+                        bits = [int(x[ix[1]]) if ix[0] == 'w' else vv[ix[1]]
+                                for ix in opt['ins']]
                         row = 0
                         for b in bits:
                             row = (row << 1) | b
                         vv.append(1 if opt['tt'][row] else 0)
-                for mask, outs in ((g2w, [2]), (g0w | g2w, [0, 2]), (g1w | g2w, [1, 2]),
+                for mask, outs in ((g2w, [2]), (g0w | g2w, [0, 2]),
+                                   (g1w | g2w, [1, 2]),
                                    (g0w | g1w | g2w, [0, 1, 2])):
-                    want = 1 if any(vv[o] for o in outs if o < len(vv)) else 0
+                    want = 1 if any(vv[o] for o in outs) else 0
                     if bool((mask >> i) & 1) != bool(want):
                         ok = False
                         break
@@ -954,14 +964,14 @@ def main():
                     gmism += 1
                     break
             gsampled += 1
-        ok_all = (mism == 0 and tmism == 0 and
-                  psyn.get('ok', True) and gmism == 0)
+        ok_all = (mism == 0 and tmism == 0 and psyn.get('ok', True) and gmism == 0)
         checks[n] = {'leaf_eval_mismatches': mism, 'head_T_mismatches': tmism,
                      'primary_syntactic': psyn,
                      'genb_sampled_structures': gsampled,
                      'genb_scalar_mismatches': gmism, 'ok': ok_all}
         print('SELF-CHECK n=%d: leaves %d x %d inputs: %d mismatches | head-T: %d | '
-              'primary-syntactic: %s | genb %d sampled structures: %d -> %s' % (
+              'primary-syntactic: %s | genb %d sampled structures: %d scalar '
+              'mismatches -> %s' % (
                   n, len(leaves), N_IN, mism, tmism,
                   ('OK' if psyn.get('ok', True) else 'FAILED'),
                   gsampled, gmism, 'OK' if ok_all else 'FAILED'), flush=True)
@@ -970,14 +980,14 @@ def main():
 
         # ---- the SAT datums (the honesty block's engine) ----
         datums[n] = sat_datums(n, inputs, T, Tarr, leaves, N_IN)
-        print('SAT datum n=%d: min-literal DNF = %s (cover %s, max term support %s) | '
-              'ON points no clean support-<=2 leaf covers: %s' % (
-                  n, datums[n]['min_literal_dnf'], datums[n]['min_dnf_cover'],
-                  datums[n]['max_term_support_of_min_dnf'],
-                  datums[n]['hard_on_points_no_clean_leaf'] or 'none'), flush=True)
+        print('SAT datum n=%d: min-literal DNF = %s (cover %s, max term support %s)'
+              % (n, datums[n]['min_literal_dnf'], datums[n]['min_dnf_cover'],
+                 datums[n]['max_term_support_of_min_dnf']), flush=True)
+        print('              ON points no clean support-<=2 leaf covers: %s'
+              % (datums[n]['hard_on_points_no_clean_leaf'] or 'none'), flush=True)
 
         # ---- the rungs ----
-        def primary_reps(reading, maxsize):
+        def primary_reps(maxsize):
             out_m, out_r = [], {}
             for m, v in sorted(recs.items()):
                 if v['size'] > maxsize:
@@ -985,65 +995,80 @@ def main():
                 gates = [{'kind': 'leaf', 'wires': list(leaves[i][0]),
                           'tt': list(leaves[i][1]), 'refs': []}
                          for i in v['gates']]
-                rfs = 1 if v['size'] == 1 else (2 if v['size'] == 2 else 3)
-                st = struct_record(gates, list(range(len(gates))), rfs)
+                st = struct_record(gates, list(range(len(gates))), v['size'])
                 out_m.append(m)
                 out_r[m] = st
             return out_m, out_r
 
-        def genb_reps(D, maxsize, rfs_lookup):
+        def rfs_primary(m, reading):
+            """the ref-free minimal size under the BANKED encoding (wire-only
+            gates, outs an arbitrary in-bounds list, <= 3 gates): the canonical
+            census's minimal level. The reading arg is kept for signature
+            compatibility; the banked measure does not restrict outs."""
+            v = recs.get(m)
+            return None if v is None else v['size']
+
+        def genb_reps(D, maxsize, reading):
             out_m, out_r = [], {}
             for m, v in sorted(D.items()):
                 if v['size'] > maxsize:
                     continue
                 gates, outs = v['rep']
-                gates = [dict(g) for g in gates]
-                for g in gates:
-                    if g['kind'] == 'leaf' and not g.get('wires'):
-                        li = g.get('li')
-                        g['wires'] = list(leaves[li][0])
-                        g['tt'] = list(leaves[li][1])
-                st = struct_record(gates, outs, rfs_lookup(m))
+                st = struct_record([dict(g) for g in gates], outs,
+                                   rfs_primary(m, reading))
                 st['minrep_shared_strict'] = v['shr_s']
                 st['minrep_shared_graph'] = v['shr_g']
                 out_m.append(m)
                 out_r[m] = st
             return out_m, out_r
 
-        def rfs_primary(m, reading):
-            v = recs.get(m)
-            if v is None:
-                return None
-            if reading == 'des':
-                return v['size'] if v['size'] <= 2 else None
-            return v['size']
-
-        rungs = []
-        rungs.append(('primary', 'des+all', 1, True, False,
-                      'readings coincide at s<=2 (census-verified)'))
-        rungs.append(('primary', 'des+all', 2, True, False,
-                      'readings coincide at s<=2 (census-verified)'))
-        rungs.append(('primary', 'all', 3, True, True,
-                      'the (all) reading is the stronger class at size 3; a WITNESS '
-                      'transfers down to (des); a COLLAPSE would be (all)-only'))
-        rungs.append(('genb', 'des', 1, True, False, ''))
-        rungs.append(('genb', 'des', 2, True, False, ''))
-        rungs.append(('genb', 'all', 1, True, False, ''))
-        rungs.append(('genb', 'all', 2, True, False, ''))
+        rungs = [
+            ('primary', 'banked', 1, True, False,
+             'the banked encoding (B5H: outs is an arbitrary in-bounds list); the '
+             '<=2-designated subclass coincides at s=1'),
+            ('primary', 'banked', 2, True, False,
+             'the banked encoding; the <=2-designated subclass coincides at s=2 '
+             '(census-verified)'),
+            ('primary', 'banked', 3, True, True,
+             'the cap-3 supplementary rung at the banked encoding (does the 3rd '
+             'gate save it); the <=2-designated reading would be a strict '
+             'subclass here - the bank imposes no such cap'),
+            ('primary', 'des', 2, True, True,
+             'the <=2-designated RESTRICTION variant the brief hypothesized; the '
+             'bank settles the encoding (no outs cap) - this row banks the '
+             'restriction\'s effect only'),
+            ('genb', 'des', 1, True, False, ''),
+            ('genb', 'des', 2, True, False, ''),
+            ('genb', 'all', 1, True, False, ''),
+            ('genb', 'all', 2, True, False, ''),
+        ]
         if do_l3:
-            rungs.append(('genb', 'des', 3, True, True,
-                          'the exact n=4 size-3 stratum'))
-            rungs.append(('genb', 'all', 3, True, True,
-                          'the exact n=4 size-3 stratum'))
+            rungs += [('genb', 'des', 3, True, True, 'the exact n=4 size-3 stratum'),
+                      ('genb', 'all', 3, True, True, 'the exact n=4 size-3 stratum')]
 
         for spec, reading, s, exact, supp, note in rungs:
             if spec == 'primary':
-                masks, reps = primary_reps(reading if reading != 'des+all' else 'des', s)
-                cc = {'masks_in_rung': len(masks),
-                      'note': note or pcounts}
+                if reading == 'des':
+                    # the <=2-designated restriction: only the leaves and the
+                    # canonical pairs (an OR over <= 2 leaf fired-sets)
+                    out_m, out_r = [], {}
+                    for m, v in sorted(recs.items()):
+                        if v['size'] > min(s, 2):
+                            continue
+                        gates = [{'kind': 'leaf', 'wires': list(leaves[i][0]),
+                                  'tt': list(leaves[i][1]), 'refs': []}
+                                 for i in v['gates']]
+                        st = struct_record(gates, list(range(len(gates))),
+                                           v['size'])
+                        out_m.append(m)
+                        out_r[m] = st
+                else:
+                    out_m, out_r = primary_reps(s)
+                masks, reps = out_m, out_r
+                cc = {'masks_in_rung': len(masks), 'note': note}
             else:
                 D = des if reading == 'des' else allr
-                masks, reps = genb_reps(D, s, (lambda m: rfs_primary(m, reading)))
+                masks, reps = genb_reps(D, s, reading)
                 cc = {'masks_in_rung': len(masks), 'note': note}
             r = run_rung(n, spec, reading, s, masks, reps, inputs, T, Tarr, N_IN,
                          exact, supp, cc)
@@ -1051,12 +1076,14 @@ def main():
             runs.append(r)
             print_detail(r)
 
-    # ---- the printed per-s table ----
+    # ---- the printed per-rung table ----
     print()
-    print('FINAL TABLE (the per-rung verdicts; sh-s / sh-g = cover events with strict /')
-    print('           graph sharing; sav = the savings seen in covers (None = ref-free impossible)')
-    hdr = (' n     spec/reading  s  supp exact verdict                                  |A|  '
-           'nu*   masks  covs sh-s sh-g  sav')
+    print('FINAL TABLE (the per-rung verdicts; sh-s / sh-g = cover events with '
+          'strict / graph')
+    print('           sharing; sav = the savings seen in covers (inf = ref-free '
+          'impossible)')
+    hdr = (' n     spec/reading  s  supp exact verdict                                  '
+           '|A|   nu*   masks  covs sh-s sh-g  sav')
     print(hdr)
     print('-' * len(hdr))
     for r in runs:
@@ -1066,7 +1093,7 @@ def main():
                 sav.add(v)
         sav_s = ('-' if not sav else
                  ','.join(('inf' if v is None else str(v)) for v in sorted(
-                     sav, key=lambda v: (v is None, v if v is not None else 0))))
+                     sav, key=lambda v: (v is not None, v if v is not None else 0))))
         print(' %2d %15s/%-4s %2d  %-4s %-5s %-40s %3d %5s %6d  %4d %4d %4d  %s' % (
             r['n'], r['spec'], r['reading'], r['s'],
             'yes' if r['supplementary'] else '-',
@@ -1085,91 +1112,104 @@ def main():
         rs = [r for r in runs if r['n'] == n]
         for spec in ('primary', 'genb'):
             sp = [r for r in rs if r['spec'] == spec]
-            wit = [(r['reading'], r['s']) for r in sp if r['verdict'].startswith('WITNESS')]
-            col = [(r['reading'], r['s']) for r in sp if r['verdict'].startswith('COLLAPSE')]
-            nrs = [(r['reading'], r['s']) for r in sp if r['verdict'].startswith('NO-RESOLUTION')]
-            print('  n=%d %s: WITNESS at %s | COLLAPSE at %s | no-resolution at %s' % (
-                n, spec, wit or 'none', col or 'none', nrs or 'none'))
-        sh_any = [r for r in rs if r['sharing_in_covers']['cover_events_with_strict_sharing']]
-        sh_gr = [r for r in rs if r['sharing_in_covers']['cover_events_with_graph_sharing']]
+            wit = [(r['reading'], r['s']) for r in sp
+                   if r['verdict'].startswith('WITNESS')]
+            col = [(r['reading'], r['s']) for r in sp
+                   if r['verdict'].startswith('COLLAPSE')]
+            nrs = [(r['reading'], r['s']) for r in sp
+                   if r['verdict'].startswith('NO-RESOLUTION')]
+            print('  n=%d %s: WITNESS at %s | COLLAPSE at %s | no-resolution at %s'
+                  % (n, spec, wit or 'none', col or 'none', nrs or 'none'))
+        sh_any = [r for r in rs
+                  if r['sharing_in_covers']['cover_events_with_strict_sharing']]
+        sh_gr = [r for r in rs
+                 if r['sharing_in_covers']['cover_events_with_graph_sharing']]
         print('  n=%d: STRICT sharing in covers: %s | GRAPH sharing in covers: %s' % (
             n, [(r['spec'], r['reading'], r['s']) for r in sh_any] or 'never',
             [(r['spec'], r['reading'], r['s']) for r in sh_gr] or 'never'))
 
     # ---- the bank ----
     bank = {'meta': {
-        'instrument': 'dag_sweep.py - the general-circuit (fan-out sharing) antichecker '
-                      'sweep at a tiny window (the gate-opener instrument for S3-D3, the '
-                      'census-only general DAG statement)',
-        'block5h_status': ('LANDED - reconcile this sweep against the banked Lean defs'
-                           if block5h_landed else
-                           'NOT LANDED at instrument time (LeanReceipts/LeanReceipts/'
-                           'Block5h.lean absent): the encoding here is the brief spec '
-                           'form (DagGate = leaf(wires<=2 + tt) | ref(earlier); Ac0Dag = '
-                           'the gates list + the output indices; the eval resolves '
-                           'through the ref-structure; the size counts shared gates '
-                           'once). RE-RUN dag_sweep.py against the banked Lean defs '
-                           'when Block5h lands and reconcile - the two output readings '
+        'instrument': 'dag_sweep.py - the general-circuit (fan-out sharing) '
+                      'antichecker sweep at a tiny window (the gate-opener '
+                      'instrument for S3-D3, the census-only general DAG statement)',
+        'block5h_status': ('LANDED - reconcile this sweep against the banked Lean '
+                           'defs' if block5h_landed else
+                           'NOT LANDED at instrument time '
+                           '(LeanReceipts/LeanReceipts/Block5h.lean absent): the '
+                           'encoding here is the brief spec form (DagGate = '
+                           'leaf(wires<=2 + tt) | ref(earlier); Ac0Dag = the gates '
+                           'list + the output indices; the eval resolves through the '
+                           'ref-structure; the size counts shared gates once). '
+                           'RE-RUN dag_sweep.py against the banked Lean defs when '
+                           'Block5h lands and reconcile - the two output readings '
                            'and the genb variant are exactly the disambiguation the '
                            'landing should settle'),
-        'class_primary': ('DagGate = leaf(wires distinct, |wires| <= %d, tt of length '
-                          '2^|wires|) | ref(idx < the gate index); Ac0Dag = the ordered '
-                          'gates list + the output indices; the eval resolves through '
-                          'the ref-structure; the size = the gate count (a shared gate '
-                          'appears once in the list); patIdx MSB-first over the list '
-                          'order') % W_LEAF,
-        'output_readings': ('the brief leaves the output structure open ("the top OR '
-                            'over <= 2 designated outputs?"); both readings run: (des) '
-                            'the OR over <= 2 designated output indices, (all) the top '
-                            'OR over all gates (the S2 mirror); the readings coincide '
-                            'at s <= 2 (census-verified) and diverge only at size 3'),
+        'class_primary': ('DagGate = leaf(wires distinct, |wires| <= %d, tt of '
+                          'length 2^|wires|) | ref(idx < the gate index); Ac0Dag = '
+                          'the ordered gates list + the output indices; the eval '
+                          'resolves through the ref-structure; the size = the gate '
+                          'count (a shared gate appears once in the list); patIdx '
+                          'MSB-first over the list order') % W_LEAF,
+        'output_readings': ('the brief leaves the output structure open ("the top '
+                            'OR over <= 2 designated outputs?"); both readings run: '
+                            '(des) the OR over <= 2 designated output indices, '
+                            '(all) the top OR over all gates (the S2 mirror); the '
+                            'readings coincide at s <= 2 (census-verified) and '
+                            'diverge only at size 3'),
         'class_genb': ('EXPLORATORY variant, clearly labeled: a gate = a truth table '
-                       'over <= 2 ins, each ins a raw wire or a ref to an earlier gate '
-                       '(a leaf = a wire-only gate; a pure ref alias = the 1-input '
-                       'identity table). Under the literal leaf-or-ref spec the ref '
-                       'constructor is a pure ALIAS and fan-out sharing is functionally '
-                       'inert (the banked finding); genb is the minimal generalization '
-                       'making the sharing question live. Cross-check against Block5h'),
-        'sharing_defs': {'strict': 'a gate referenced by >= 2 later-gate refs',
-                         'graph': 'a gate with (later-gate refs + output designations) >= 2',
-                         'saving': 'the circuit size vs its ref-free minimal size under '
-                                   'the same reading (None = no wire-only representation '
-                                   'at <= 3 gates: expressible only through refs)'},
+                       'over <= 2 ins, each ins a raw wire or a ref to an earlier '
+                       'gate (a leaf = a wire-only gate; a pure ref alias = the '
+                       '1-input identity table). Under the literal leaf-or-ref '
+                       'spec the ref constructor is a pure ALIAS and fan-out '
+                       'sharing is functionally inert (the banked finding); genb '
+                       'is the minimal generalization making the sharing question '
+                       'live. Cross-check against Block5h'),
+        'sharing_defs': {
+            'strict': 'a gate referenced by >= 2 later-gate refs',
+            'graph': 'a gate with (later-gate refs + output designations) >= 2',
+            'saving': 'the circuit size vs its ref-free minimal size under the same '
+                      'reading (None = no wire-only representation at <= 3 gates: '
+                      'expressible only through refs)'},
         'windows': n_list,
         'rungs_run': {str(n): ['%s/%s/s=%d%s' % (r['spec'], r['reading'], r['s'],
-                                                 '(supp)' if r['supplementary'] else '')
+                                                 '(supp)' if r['supplementary']
+                                                 else '')
                               for r in runs if r['n'] == n] for n in n_list},
         'class_builds': {str(n): builds[n] for n in n_list},
-        'enumeration_scope': ('primary: the class word census EXACT at every recorded '
-                              'rung (leaves, canonical pairs, canonical triples); the '
-                              'syntactic type formulas verified EXHAUSTIVELY at n=4 '
-                              '(all 357,840 syntactic <=3-gate structures) and carried '
-                              'at n=5 by the verified formulas. genb: levels 1-2 EXACT '
-                              'at both windows; level 3 EXACT at n=4 and NOT enumerated '
-                              'at n=5 (stated in the census record). No recorded rung '
-                              'is budget-capped'),
-        'banked_tau_lit': {'source': 'record/data/tau_lit_census_rerun.json',
-                           'values': tau,
-                           'reading': ('the {AND2, OR2, NOT} literal-leaf basis, size = '
-                                       'internal gate count: the 3-gate budget cannot '
-                                       'compute SAT_4 or SAT_5 in that family; the genb '
-                                       'leaves are richer (2-wire tables), so the bound '
-                                       'does not transfer verbatim - the loop verdicts '
-                                       'are the empirical datum')},
+        'enumeration_scope': ('primary: the class word census EXACT at every '
+                              'recorded rung (leaves, canonical pairs, canonical '
+                              'triples); the syntactic type formulas verified '
+                              'EXHAUSTIVELY at n=4 (all 357,840 syntactic <=3-gate '
+                              'structures) and carried at n=5 by the verified '
+                              'formulas. genb: levels 1-2 EXACT at both windows; '
+                              'level 3 EXACT at n=4 and NOT enumerated at n=5 '
+                              '(stated in the census record). No recorded rung is '
+                              'budget-capped'),
+        'banked_tau_lit': {
+            'source': 'record/data/tau_lit_census_rerun.json',
+            'values': tau,
+            'reading': ('the {AND2, OR2, NOT} literal-leaf basis, size = internal '
+                        'gate count: the 3-gate budget cannot compute SAT_4 or '
+                        'SAT_5 in that family; the genb leaves are richer (2-wire '
+                        'tables), so the bound does not transfer verbatim - the '
+                        'loop verdicts are the empirical datum')},
         'sat_datums': {str(n): datums[n] for n in n_list},
-        'window_limits': ('n = 4 (16 inputs) and n = 5 (32 inputs); the leaf support '
-                          '<= 2; the gate count <= 3; the structures enumerated exactly '
-                          'at the stated scope. Everything below the window (larger n, '
-                          'larger supports, deeper gate counts, nonuniform certificates, '
-                          'any asymptotic reading) is OUT OF SCOPE. The LP/MILP values '
-                          'are solver-trusted at this tier'),
+        'window_limits': ('n = 4 (16 inputs) and n = 5 (32 inputs); the leaf '
+                          'support <= 2; the gate count <= 3; the structures '
+                          'enumerated exactly at the stated scope. Everything '
+                          'below the window (larger n, larger supports, deeper '
+                          'gate counts, nonuniform certificates, any asymptotic '
+                          'reading) is OUT OF SCOPE. The LP/MILP values are '
+                          'solver-trusted at this tier'),
         'honesty': ('FILTER instrument: the empirical rows for S3-D3 plus the '
                     'sharing\'s first empirical appearance, never a proof; the '
-                    'loop-generated covers are a sample of the (F)-pairs, not all of '
-                    'them. A rung that fails is a banked negative. The resistance '
-                    'question tested is about the ERRS (does the certificate resist the '
-                    '3-gate DAG class), not about SAT_n expressibility. NO P vs NP '
-                    'claim and NO P != NP claim anywhere here or downstream'),
+                    'loop-generated covers are a sample of the (F)-pairs, not all '
+                    'of them. A rung that fails is a banked negative. The '
+                    'resistance question tested is about the ERRS (does the '
+                    'certificate resist the 3-gate DAG class), not about SAT_n '
+                    'expressibility. NO P vs NP claim and NO P != NP claim '
+                    'anywhere here or downstream'),
         'self_checks': {str(n): checks[n] for n in n_list},
         'runtime_total_s': round(time.perf_counter() - _t_all0, 1),
     }, 'runs': runs}
@@ -1181,8 +1221,9 @@ def main():
     print('JSON banked: %s (%d runs)' % (out_path, len(runs)))
     print()
     print('HONESTY: these are FILTER rows for S3-D3 (the census-only general DAG '
-          'statement) - per-rung EMPIRICAL data, never a proof; the class enumeration')
-    print('is exact ONLY at this tiny window and the stated scope. A rung that fails '
+          'statement) - per-rung EMPIRICAL data, never a proof; the class '
+          'enumeration is')
+    print('exact ONLY at this tiny window and the stated scope. A rung that fails '
           'is a banked negative. No P vs NP claim anywhere.')
     print('total runtime: %.1fs' % (time.perf_counter() - _t_all0))
     sys.exit(0)

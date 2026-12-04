@@ -17148,3 +17148,64 @@ question, queued with the S2 reformulation's machinery banked).
 THE PARALLEL LEDGER: K7 (the Farkas lemma - step 1's last lemma)
 + DAGSWEEP + PROBE + the sweep (2 workers) - FOUR tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 479 - THE WATSON PROCEDURE RUN ON THE S2-SIDE'S SELECTION DESIGN
+QUESTION (the user's directive: tether it / watson it; the data
+library noted): THE OUTPUT (the figures' text fetched and cited
+verbatim from docs/01-FOUNDATIONS/03-FIGURES_TEXT.md): QUESTION: the
+S2-side's selection mechanism after the placement-based transfer's
+falsification (the filters exhausted at S2). CENSUS: D1 the formal
+domain (certificates / resistance / the kernel), D2 the empirical
+(rows / nu* verdicts / the machine), D3 the construction domain
+(the greedy/LP loop's steps / the errs points / the algorithm's
+determinism), D4 the figures. TETHER (verbatim): FIG 9:60 "Use
+filters for the budget and witnesses for the verdict. Never let a
+filter hand you a verdict." -> THE GOVERNING LINE: the head-lock
+placement forms are FILTERS; the selection's obligation is a
+VERDICT; at S2 even the per-pair form fails - the filters exhausted
+at this stratum. FIG 9:17-19 "the witness / a frame whose closure
+differs / the edge can only be named from beyond it... the witness
+is always imported" -> the witness comes from a frame whose closure
+DIFFERS: the greedy/LP loop's construction frame reaches points the
+geometric filters cannot name. FIG 8:32 "Closure is idempotent...
+no search, however long, adds an atom" -> more filter variants
+inside the placement family never add the S2 witness (three
+falsification rounds confirm). FIG 8:40-42 "Underivable-in-
+principle and unreachable-at-this-budget are different facts...
+Underivable: go outside" -> THE S2 CASE IS THE FIRST: the heads
+outrun the pair structure BY THE HEAD'S OWN FORM (distinct points
+cannot agree on all 8 bits) - the placement frame cannot carry it
+in principle; the instruction: GO OUTSIDE. FIG 12:103-104
+"Composition is recursive... A settled molecule becomes an atom for
+whatever composes over it" -> the per-window receipts are atoms the
+S2 schema composes over. FIG 4:19-24 "Only methods cross up. Only
+head starts come down" -> the loop's step rule is a METHOD (crosses
+up); the receipts are HEAD STARTS (come down) - routes B and C are
+complementary. WORLD: the greedy set-cover tradition (Chvatal
+1979's ln-approximation; the algorithmic covering-code
+constructions) + the constructive-proof practice - both predict
+constructive witnesses where the closed-form filters fail -
+CORROBORATES (the honest tension: the errs point depends on the
+solver's cover selection - pinned by certificate+cover, not the
+solver). VERDICT: THE CONSTRUCTIVE ROUTE (B), COMPLEMENTED BY (C)
+AND (D): (1) the S2 selection formalization = THE LOOP'S ONE-STEP
+LEMMA (the errs point is the loop's exhibit - computed, not
+filtered-for; the freshness half DERIVED from the cover's
+correctness on the certificate; the misclassification half named as
+the data obligation - the placement forms' falsification is why);
+(2) the schema complement: the per-window receipts as the composed
+atoms; (3) THE DATA LIBRARY IS THE ENUMERATED HABITAT (Fig 11:44)
+- the errs points' chain in the banked rows IS the selection's
+witness record. Cost if wrong: the constructive formalization may
+be window-bound (the cover-dependence, pinned); undoable: yes
+(additive); reversed by: a window where the loop's errs point fails
+to yield a valid (s+1)-certificate. ACTIONS TAKEN: Block5j spawned
+(ses_dc162dcb1ffe9rgVTVEKRsD3ED - the constructive selection:
+the errs-point witness lemma, the freshness derivation
+errs_not_in_cert, the combined step-shape with the named data
+obligation) + s2_trajectory.py spawned (ses_dc162dcaeffefTMLdHlcm1N
+iP1 - the S2 trajectory mining: the A-set evolution's signature,
+the cross-class comparison vs the DNF-class A-sets). STILL IN
+FLIGHT: K7 (the Farkas lemma), DAGSWEEP, PROBE, the sweep (2
+workers).
+- No P vs NP claim. Circle unchanged.
