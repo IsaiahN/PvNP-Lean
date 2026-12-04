@@ -19369,3 +19369,53 @@ order faster than s=19's 95s/step; no OOM-GUARD waits yet - the
 builds passing under the floor). (7) THE HICCUPS ASSESSMENT: no
 new hiccups. (8) THE LONG-HORIZON CHECK: no unsplit grinds.
 - No P vs NP claim. Circle unchanged.
+
+RUN 539 - THE EMPIRICAL-VERDICT INVENTORY RUN + THE WATSON/TETHER
+CHECKS ON THE WALLS + BLOCK5X SPAWNED. (1) THE INVENTORY (the
+user's question: which empirical verdicts still need kernel
+consumption?): INTERSECTION_CORRECT -> Block5q (in flight);
+DNF_INTERSECTION -> Block5w (in flight); DAG_SUPPLY -> Block5u
+(landed); DAG_CENSUS_EXT -> ***UNCONSUMED*** - THE FRONTIER'S
+PIECES 2-4 RECEIPTS (the depth WITNESS rows s=4,5 at n=4/5 - the
+no-admissible-circuit branch, stronger than an LP bound; the
+notref ABSORPTION identity - the DagGateN class words identical
+to DagGate at s<=3, 3,178=3,178 / 23,564=23,564, zero notref
+words in any min-rep; the w=3 COLLAPSE exhibit at n=5 - the
+support-3 leaf = a full-correct SAT_5 circuit) -> BLOCK5X SPAWNED
+(ses_dbf37409affec2vWaQssr5SMql: the depth receipts + the notref
+absorption AS A THEOREM (the class-level function-set identity at
+the emitted windows) + the w=3 collapse exhibit (the
+falsifier-as-theorem pattern, dichotomy_half_dies's precedent) +
+the packaging; the honest scope: the emitted-class form, the
+structural reason named not claimed). GROWTH_LAW_REFORMULATION ->
+DELIBERATELY UNCONSUMED (the falsified-precedent discipline: the
+candidates banked as FILTERS until >=3 batch-stable
+confirmations - nothing promoted). S2_PLACEMENT / LPQ_NONVACUITY
+/ ANTIMULT -> consumed via the K6/K7 LP-duality chain (closed at
+run 531). (2) THE WATSON/TETHER CHECKS ON ITEM 5 (the honest
+walls): PASSES. The WATSON: the s=1 wall is CLASS-scoped, not
+universal - the census w<=2 class's 48 dodgers are NAMED and
+STRUCTURED (the dodge's anatomy banked: no constant-FALSE term in
+the pattern class; the dodge-free corner = cert = {p}) while the
+track's OWN w=1 class RE-OPENS the rung-1 step (Piece C banked,
+brute-force exact) - the re-scope (uniform -> s >= 2 + the
+track's own family) is exactly the underivable-vs-unreachable
+split (Fig 8: different instructions) and the split-rather-than-
+search discipline (Fig 9). The tether: the granularity law holds
+(the wall banked at the class level); the honest gap named (the
+wall's not-form at the w<=2 class stays instrument-side - a
+negative banked as an instrument verdict with its anatomy, per
+the kernel-is-the-arbiter discipline). (3) THE WATSON/TETHER
+CHECKS ON ITEM 6 (G4 priced last): PASSES. The WATSON: NOTHING
+consumes the uniform claim (the schema form suffices for every
+banked consumer - F-C1 pre-registered the reversal check); the
+budget-vs-verdict discipline (Fig 9:60) says don't grind on what
+nothing consumes; the value-per-session ordering holds (G1 banked
+> G2 gated on the paid-for pin > the Route B discharges > G4).
+The tether: the falsified-precedent discipline (no new-mechanism
+attempt without its falsifiers pre-registered and a consumer
+waiting); G4's un-price trigger named: a banked theorem that
+NEEDS the uniform claim. (4) THE LANES: Block5q (the compile
+resume) + G2-PREP (the instrument) + Block5w (the S0 prep) +
+Block5x (NEW) + sweep4 x3 + sweep3's s=19 child - six tracks.
+- No P vs NP claim. Circle unchanged.

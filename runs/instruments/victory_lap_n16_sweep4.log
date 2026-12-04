@@ -41,3 +41,9 @@ s=22 step=9: PHASE grow (greedy(<=s)) - A 10 (ON 9, OFF 0), errs 33353, 12.3s
 s=22: projected remaining ~182.2 min at the last-10 average 9.2s/step
 s=20 step=9: PHASE grow (greedy(<=s)) - A 10 (ON 9, OFF 0), errs 33353, 12.6s
 s=20: projected remaining ~184.9 min at the last-10 average 9.3s/step
+s=21 step=10: PHASE grow (greedy(<=s)) - A 11 (ON 10, OFF 0), errs 33097, 15.1s
+s=22 step=10: PHASE grow (greedy(<=s)) - A 11 (ON 10, OFF 0), errs 33097, 15.3s
+s=20 step=10: PHASE grow (greedy(<=s)) - A 11 (ON 10, OFF 0), errs 33097, 14.8s
+s=21 step=11: PHASE grow (greedy(<=s)) - A 12 (ON 11, OFF 0), errs 32585, 14.9s
+s=22 step=11: PHASE grow (greedy(<=s)) - A 12 (ON 11, OFF 0), errs 32585, 14.5s
+s=20 step=11: PHASE grow (greedy(<=s)) - A 12 (ON 11, OFF 0), errs 32585, 15.2s
