@@ -4,3 +4,5 @@ CROSSCHECK n=12: 100000 (pattern,point) pairs vs scalar covers: 0 mismatches | i
 THE PARALLEL SWEEP: s = 16..24, 2 concurrent workers
 SAT_16: ON 33609 OFF 31927
 SAT_16: ON 33609 OFF 31927
+VECTOR BUILD n=16: 43,046,721 patterns -> two uint32 bitmasks (Z, O) in 15.13s | covers-column sweep 311.8 ms | 4-point chunked incidence 2.00s | RSS 401 MB, PEAK 1058 MB
+VECTOR BUILD n=16: 43,046,721 patterns -> two uint32 bitmasks (Z, O) in 15.07s | covers-column sweep 346.7 ms | 4-point chunked incidence 2.04s | RSS 401 MB, PEAK 1057 MB

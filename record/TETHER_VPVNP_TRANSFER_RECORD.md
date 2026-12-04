@@ -17082,3 +17082,46 @@ also fails - the S2 rung-limit deepens). THE PARALLEL LEDGER: K6 +
 S3-D2 + DAGSWEEP + NV-S2 + PROBE + the sweep (2 workers) - SIX
 tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 477 - TWO LANDINGS: S3-D2 (the crossing test) + K6 (the LP
+formalization) - BOTH VERIFIED by the MAIN (Block5h.lean exit 0; 
+Block2.lean exit 0, 5147 lines): (1) S3-D2 BANKED - THE CROSSING
+TEST COMPLETE, BOTH BREAKS KERNEL-CHECKED: the DAG encoding
+formalized (DagGate = leaf | ref - the sharing's atom: the ref
+consumed at ZERO extra size; Ac0Dag = the gates + the output list,
+hwf the strictly-earlier topological order; the size counts shared
+gates ONCE - sharedEx_size = 3 for the 2-consumer exhibit); the
+congruence engine half SURVIVES the fan-out sharing (dagLookup_
+congr + evalDag_congr_leaf - the agreement propagates through the
+sharing edges via the accumulator); THE NO-CONS-DECOMPOSITION
+THEOREM kernel-checked (the exhibit sharedEx = [leaf g0, ref 0,
+ref 0], outs [1,2] - no cons decomposition at ANY rung: the shifted
+image never contains ref 0, the consumers' chains run through the
+head - THE SHARING IS EXACTLY WHAT KILLS THE CONS SHAPE); the
+cut-form test: the S2 backward direction REFUTED kernel-checked
+(cutTransfer_breaks: the cut's contribution reaches the top only
+through the topology - any repaired cut form needs a
+WIRING/REACHABILITY side condition with no S2 counterpart). THE
+CROSSING'S MAP NOW KERNEL-PRECISE: the cons decomposition dies
+(exhibit); the naive cut dies (exhibit); the survivors: the
+congruence engine + the errs-set layer + the forward direction;
+the S3 Route B needs the wiring/reachability side condition. (2)
+K6 BANKED - THE LP-DUALITY LAYER BUILT: Mathlib offered NO finite
+Farkas (only the infinite-dimensional cone form) - the block built
+its own finite duality layer; stall_failure_explained_lp CLOSED
+(the optimality premise route, no sorry); stall_failure_explained_
+lp_Q - THE LP-DUALITY-FORM THEOREM: signed-Q-optimality +
+feasibility => stallCond via the CS extraction (complementary
+slackness DERIVED from the mass arithmetic + the interchange, not
+assumed); THE FALSIFIER-ANATOMY VERDICT (9 kernel-checked lemmas):
+NO falsifier instance satisfies the new premises - THE PREMISE IS
+NOT WRONG (all three falsifier instances fail the optimality
+premises AND the charge certificate). THE REMAINING CHAIN: EXACTLY
+ONE named sorry - farkas_exact_cover (the finite Farkas/
+strong-duality in the equality form). SUBAGENT K7 SPAWNED
+(ses_dc168844cffeJNBcd47v1lX8B5): the Farkas lemma's closure - two
+routes (the combinatorial exact-cover form; the cone
+instantiation); filling it closes stall_failure_explained_lp_Q
+outright - STEP 1'S FRACTIONAL PIECE COMPLETE. STILL IN FLIGHT:
+DAGSWEEP, NV-S2, PROBE, the sweep (2 workers).
+- No P vs NP claim. Circle unchanged.

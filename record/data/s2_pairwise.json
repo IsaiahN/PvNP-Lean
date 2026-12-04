@@ -1,0 +1,5113 @@
+{
+ "meta": {
+  "instrument": "s2_pairwise.py - the per-pair (point, head) witness existence check at the S2 falsified rungs; the decisive datum for the SelAC0 discharge's banked open item (Block5i.lean's S2 batch-escape, PairwiseDataS2 / batchF3_of_pairwiseData)",
+  "source_rows": "record/data/s2_sweep_results.json (the banked rows, re-analyzed - not re-run)",
+  "crosscheck_bank": "record/data/s2_placement.json (per-rung gate totals, P, tip)",
+  "rungs": [
+   {
+    "n": 6,
+    "w": 2,
+    "s": 1
+   },
+   {
+    "n": 6,
+    "w": 2,
+    "s": 2
+   },
+   {
+    "n": 6,
+    "w": 2,
+    "s": 3
+   },
+   {
+    "n": 8,
+    "w": 2,
+    "s": 1
+   },
+   {
+    "n": 8,
+    "w": 2,
+    "s": 2
+   },
+   {
+    "n": 8,
+    "w": 2,
+    "s": 3
+   }
+  ],
+  "label_derivation": "re-derived with s2_placement.py's own derive_labels, imported verbatim (A[0] = the first ON err; the (on, off) delta bookkeeping; unattributable suffixes excluded)",
+  "tower_extraction": "d_checker's own tower_extract, imported verbatim; the tip is the deepest ON 1010-anchored point",
+  "per_pair_question": "per gate g of every recorded cover event: h_g = (max wire in g.wires) + 1 (g's own minimal locking head, so head-lock at h_g is trivially true); the head witness = some ON point a and OFF batch point o with o agreeing with a on the first h_g bits (the BallAdj-analogue); the cheap form: does ANY (OFF, ON) pair in the A-set agree on the first h_g bits",
+  "pool": "per gate, the OFF points whose agreement with SOME ON point reaches h_g - the batch's candidate pool for that pair",
+  "reading": "SATISFIABLE at a rung = every sampled gate has a per-pair witness (the batch escape's premise holds empirically there - the S2 selection attack's Route B viable on the sample); FAILS = some gate's h_g exceeds every (OFF, ON) pair's agreement length (the honest F-datum: even per-pair the heads outrun the pair structure - the S2 rung-limit deepens)",
+  "honesty": "FILTER check feeding the SelAC0 discharge's open item, never a proof; the loop-generated covers are a SAMPLE of the (F)-pairs, not all of them; the window is the tiny toy one (n = 6, 8; w = 2; s <= 3); a FAILS verdict is a BANKED NEGATIVE. NO P vs NP claim and NO P != NP claim anywhere here or downstream.",
+  "record_crosscheck_all_match": true,
+  "runtime_total_s": 0.0
+ },
+ "runs": [
+  {
+   "n": 6,
+   "w": 2,
+   "s": 1,
+   "verdict_row": "WITNESS (nu* = 2.000 > 1)",
+   "tower": {
+    "tip": "100000",
+    "k_deep": 1,
+    "two_k_deep": 2,
+    "extraction": "d_checker's own tower_extract, imported verbatim"
+   },
+   "label_derivation": {
+    "meta": {
+     "method": "A[0] = the first ON err; label(A[i]) for i < len(events) = the (on, off) delta event i records vs event i-1; the post-last-event suffix is attributed from the run-level totals",
+     "consistent": true,
+     "suffix_ambiguous": false,
+     "notes": []
+    },
+    "on_points": [
+     "010000",
+     "100000"
+    ],
+    "off_points": [
+     "000000",
+     "101000"
+    ]
+   },
+   "A_set": {
+    "on_count": 2,
+    "off_count": 2
+   },
+   "pair_agreement": {
+    "max_agreement_any_pair": 2,
+    "best_pair": {
+     "off": "101000",
+     "on": "100000",
+     "agreement": 2
+    },
+    "per_off_point_best": [
+     {
+      "off": "000000",
+      "best_on": "010000",
+      "best_agreement": 1
+     },
+     {
+      "off": "101000",
+      "best_on": "100000",
+      "best_agreement": 2
+     }
+    ],
+    "matrix_off_x_on": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      2
+     ]
+    ]
+   },
+   "gates_total": 3,
+   "h_min_over_gates": 3,
+   "h_max_needed_vs_max_agreement": {
+    "max_h_g": 3,
+    "max_pair_agreement": 2,
+    "heads_outrun_pairs": true
+   },
+   "per_gate": [
+    {
+     "step": 1,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "1000",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": false,
+     "best_pair": null,
+     "batch_pool_count": 0,
+     "batch_pool_examples": []
+    },
+    {
+     "step": 2,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0100",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "101000",
+      "on": "100000",
+      "agreement": 2
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "101000"
+     ]
+    },
+    {
+     "step": 3,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0110",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "101000",
+      "on": "100000",
+      "agreement": 2
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "101000"
+     ]
+    }
+   ],
+   "per_cover": [
+    {
+     "step": 1,
+     "n_gates": 1,
+     "all_gates_witnessed": false,
+     "max_h_g": 3,
+     "gates": [
+      {
+       "step": 1,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "1000",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": false,
+       "best_pair": null,
+       "batch_pool_count": 0,
+       "batch_pool_examples": []
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "n_gates": 1,
+     "all_gates_witnessed": true,
+     "max_h_g": 2,
+     "gates": [
+      {
+       "step": 2,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0100",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "101000",
+        "on": "100000",
+        "agreement": 2
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "101000"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "n_gates": 1,
+     "all_gates_witnessed": true,
+     "max_h_g": 2,
+     "gates": [
+      {
+       "step": 3,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0110",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "101000",
+        "on": "100000",
+        "agreement": 2
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "101000"
+       ]
+      }
+     ]
+    }
+   ],
+   "gates_failed": [
+    {
+     "step": 1,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "1000",
+     "h_g": 3
+    }
+   ],
+   "pairwise_verdict": "FAILS - 1/3 gate(s) have h_g beyond every (OFF, ON) pair's agreement length",
+   "pairwise_satisfiable": false,
+   "record_crosscheck": {
+    "gate_total_match": true,
+    "P_match": true,
+    "tip_match": true,
+    "two_k_deep_match": true,
+    "ok": true
+   }
+  },
+  {
+   "n": 6,
+   "w": 2,
+   "s": 2,
+   "verdict_row": "WITNESS (no admissible rich circuit covers ON point 100000)",
+   "tower": {
+    "tip": "100000",
+    "k_deep": 1,
+    "two_k_deep": 2,
+    "extraction": "d_checker's own tower_extract, imported verbatim"
+   },
+   "label_derivation": {
+    "meta": {
+     "method": "A[0] = the first ON err; label(A[i]) for i < len(events) = the (on, off) delta event i records vs event i-1; the post-last-event suffix is attributed from the run-level totals",
+     "consistent": true,
+     "suffix_ambiguous": false,
+     "notes": []
+    },
+    "on_points": [
+     "010000",
+     "100000",
+     "011000"
+    ],
+    "off_points": [
+     "000000",
+     "101000",
+     "110000"
+    ]
+   },
+   "A_set": {
+    "on_count": 3,
+    "off_count": 3
+   },
+   "pair_agreement": {
+    "max_agreement_any_pair": 2,
+    "best_pair": {
+     "off": "101000",
+     "on": "100000",
+     "agreement": 2
+    },
+    "per_off_point_best": [
+     {
+      "off": "000000",
+      "best_on": "010000",
+      "best_agreement": 1
+     },
+     {
+      "off": "101000",
+      "best_on": "100000",
+      "best_agreement": 2
+     },
+     {
+      "off": "110000",
+      "best_on": "100000",
+      "best_agreement": 1
+     }
+    ],
+    "matrix_off_x_on": [
+     [
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   "gates_total": 7,
+   "h_min_over_gates": 3,
+   "h_max_needed_vs_max_agreement": {
+    "max_h_g": 3,
+    "max_pair_agreement": 2,
+    "heads_outrun_pairs": true
+   },
+   "per_gate": [
+    {
+     "step": 1,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "1000",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": false,
+     "best_pair": null,
+     "batch_pool_count": 0,
+     "batch_pool_examples": []
+    },
+    {
+     "step": 2,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0100",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "101000",
+      "on": "100000",
+      "agreement": 2
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "101000"
+     ]
+    },
+    {
+     "step": 3,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0110",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "101000",
+      "on": "100000",
+      "agreement": 2
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "101000"
+     ]
+    },
+    {
+     "step": 4,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      1,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": false,
+     "best_pair": null,
+     "batch_pool_count": 0,
+     "batch_pool_examples": []
+    },
+    {
+     "step": 4,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": false,
+     "best_pair": null,
+     "batch_pool_count": 0,
+     "batch_pool_examples": []
+    },
+    {
+     "step": 5,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0100",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "101000",
+      "on": "100000",
+      "agreement": 2
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "101000"
+     ]
+    },
+    {
+     "step": 5,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": false,
+     "best_pair": null,
+     "batch_pool_count": 0,
+     "batch_pool_examples": []
+    }
+   ],
+   "per_cover": [
+    {
+     "step": 1,
+     "n_gates": 1,
+     "all_gates_witnessed": false,
+     "max_h_g": 3,
+     "gates": [
+      {
+       "step": 1,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "1000",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": false,
+       "best_pair": null,
+       "batch_pool_count": 0,
+       "batch_pool_examples": []
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "n_gates": 1,
+     "all_gates_witnessed": true,
+     "max_h_g": 2,
+     "gates": [
+      {
+       "step": 2,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0100",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "101000",
+        "on": "100000",
+        "agreement": 2
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "101000"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "n_gates": 1,
+     "all_gates_witnessed": true,
+     "max_h_g": 2,
+     "gates": [
+      {
+       "step": 3,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0110",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "101000",
+        "on": "100000",
+        "agreement": 2
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "101000"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "n_gates": 2,
+     "all_gates_witnessed": false,
+     "max_h_g": 3,
+     "gates": [
+      {
+       "step": 4,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        1,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": false,
+       "best_pair": null,
+       "batch_pool_count": 0,
+       "batch_pool_examples": []
+      },
+      {
+       "step": 4,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": false,
+       "best_pair": null,
+       "batch_pool_count": 0,
+       "batch_pool_examples": []
+      }
+     ]
+    },
+    {
+     "step": 5,
+     "n_gates": 2,
+     "all_gates_witnessed": false,
+     "max_h_g": 3,
+     "gates": [
+      {
+       "step": 5,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0100",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "101000",
+        "on": "100000",
+        "agreement": 2
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "101000"
+       ]
+      },
+      {
+       "step": 5,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": false,
+       "best_pair": null,
+       "batch_pool_count": 0,
+       "batch_pool_examples": []
+      }
+     ]
+    }
+   ],
+   "gates_failed": [
+    {
+     "step": 1,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "1000",
+     "h_g": 3
+    },
+    {
+     "step": 4,
+     "wires": [
+      1,
+      2
+     ],
+     "tt_str": "0010",
+     "h_g": 3
+    },
+    {
+     "step": 4,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "h_g": 3
+    },
+    {
+     "step": 5,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "h_g": 3
+    }
+   ],
+   "pairwise_verdict": "FAILS - 4/7 gate(s) have h_g beyond every (OFF, ON) pair's agreement length",
+   "pairwise_satisfiable": false,
+   "record_crosscheck": {
+    "gate_total_match": true,
+    "P_match": true,
+    "tip_match": true,
+    "two_k_deep_match": true,
+    "ok": true
+   }
+  },
+  {
+   "n": 6,
+   "w": 2,
+   "s": 3,
+   "verdict_row": "WITNESS (no admissible rich circuit covers ON point 100000)",
+   "tower": {
+    "tip": "100000",
+    "k_deep": 1,
+    "two_k_deep": 2,
+    "extraction": "d_checker's own tower_extract, imported verbatim"
+   },
+   "label_derivation": {
+    "meta": {
+     "method": "A[0] = the first ON err; label(A[i]) for i < len(events) = the (on, off) delta event i records vs event i-1; the post-last-event suffix is attributed from the run-level totals",
+     "consistent": true,
+     "suffix_ambiguous": false,
+     "notes": []
+    },
+    "on_points": [
+     "010000",
+     "100000",
+     "011000"
+    ],
+    "off_points": [
+     "000000",
+     "101000",
+     "110000"
+    ]
+   },
+   "A_set": {
+    "on_count": 3,
+    "off_count": 3
+   },
+   "pair_agreement": {
+    "max_agreement_any_pair": 2,
+    "best_pair": {
+     "off": "101000",
+     "on": "100000",
+     "agreement": 2
+    },
+    "per_off_point_best": [
+     {
+      "off": "000000",
+      "best_on": "010000",
+      "best_agreement": 1
+     },
+     {
+      "off": "101000",
+      "best_on": "100000",
+      "best_agreement": 2
+     },
+     {
+      "off": "110000",
+      "best_on": "100000",
+      "best_agreement": 1
+     }
+    ],
+    "matrix_off_x_on": [
+     [
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   "gates_total": 7,
+   "h_min_over_gates": 3,
+   "h_max_needed_vs_max_agreement": {
+    "max_h_g": 3,
+    "max_pair_agreement": 2,
+    "heads_outrun_pairs": true
+   },
+   "per_gate": [
+    {
+     "step": 1,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "1000",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": false,
+     "best_pair": null,
+     "batch_pool_count": 0,
+     "batch_pool_examples": []
+    },
+    {
+     "step": 2,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0100",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "101000",
+      "on": "100000",
+      "agreement": 2
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "101000"
+     ]
+    },
+    {
+     "step": 3,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0110",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "101000",
+      "on": "100000",
+      "agreement": 2
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "101000"
+     ]
+    },
+    {
+     "step": 4,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      1,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": false,
+     "best_pair": null,
+     "batch_pool_count": 0,
+     "batch_pool_examples": []
+    },
+    {
+     "step": 4,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": false,
+     "best_pair": null,
+     "batch_pool_count": 0,
+     "batch_pool_examples": []
+    },
+    {
+     "step": 5,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0100",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "101000",
+      "on": "100000",
+      "agreement": 2
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "101000"
+     ]
+    },
+    {
+     "step": 5,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": false,
+     "best_pair": null,
+     "batch_pool_count": 0,
+     "batch_pool_examples": []
+    }
+   ],
+   "per_cover": [
+    {
+     "step": 1,
+     "n_gates": 1,
+     "all_gates_witnessed": false,
+     "max_h_g": 3,
+     "gates": [
+      {
+       "step": 1,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "1000",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": false,
+       "best_pair": null,
+       "batch_pool_count": 0,
+       "batch_pool_examples": []
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "n_gates": 1,
+     "all_gates_witnessed": true,
+     "max_h_g": 2,
+     "gates": [
+      {
+       "step": 2,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0100",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "101000",
+        "on": "100000",
+        "agreement": 2
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "101000"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "n_gates": 1,
+     "all_gates_witnessed": true,
+     "max_h_g": 2,
+     "gates": [
+      {
+       "step": 3,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0110",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "101000",
+        "on": "100000",
+        "agreement": 2
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "101000"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "n_gates": 2,
+     "all_gates_witnessed": false,
+     "max_h_g": 3,
+     "gates": [
+      {
+       "step": 4,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        1,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": false,
+       "best_pair": null,
+       "batch_pool_count": 0,
+       "batch_pool_examples": []
+      },
+      {
+       "step": 4,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": false,
+       "best_pair": null,
+       "batch_pool_count": 0,
+       "batch_pool_examples": []
+      }
+     ]
+    },
+    {
+     "step": 5,
+     "n_gates": 2,
+     "all_gates_witnessed": false,
+     "max_h_g": 3,
+     "gates": [
+      {
+       "step": 5,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0100",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "101000",
+        "on": "100000",
+        "agreement": 2
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "101000"
+       ]
+      },
+      {
+       "step": 5,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": false,
+       "best_pair": null,
+       "batch_pool_count": 0,
+       "batch_pool_examples": []
+      }
+     ]
+    }
+   ],
+   "gates_failed": [
+    {
+     "step": 1,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "1000",
+     "h_g": 3
+    },
+    {
+     "step": 4,
+     "wires": [
+      1,
+      2
+     ],
+     "tt_str": "0010",
+     "h_g": 3
+    },
+    {
+     "step": 4,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "h_g": 3
+    },
+    {
+     "step": 5,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "h_g": 3
+    }
+   ],
+   "pairwise_verdict": "FAILS - 4/7 gate(s) have h_g beyond every (OFF, ON) pair's agreement length",
+   "pairwise_satisfiable": false,
+   "record_crosscheck": {
+    "gate_total_match": true,
+    "P_match": true,
+    "tip_match": true,
+    "two_k_deep_match": true,
+    "ok": true
+   }
+  },
+  {
+   "n": 8,
+   "w": 2,
+   "s": 1,
+   "verdict_row": "WITNESS (nu* = 2.000 > 1)",
+   "tower": {
+    "tip": "10000000",
+    "k_deep": 1,
+    "two_k_deep": 2,
+    "extraction": "d_checker's own tower_extract, imported verbatim"
+   },
+   "label_derivation": {
+    "meta": {
+     "method": "A[0] = the first ON err; label(A[i]) for i < len(events) = the (on, off) delta event i records vs event i-1; the post-last-event suffix is attributed from the run-level totals",
+     "consistent": true,
+     "suffix_ambiguous": false,
+     "notes": []
+    },
+    "on_points": [
+     "01000000",
+     "10000000"
+    ],
+    "off_points": [
+     "00000000",
+     "10100000"
+    ]
+   },
+   "A_set": {
+    "on_count": 2,
+    "off_count": 2
+   },
+   "pair_agreement": {
+    "max_agreement_any_pair": 2,
+    "best_pair": {
+     "off": "10100000",
+     "on": "10000000",
+     "agreement": 2
+    },
+    "per_off_point_best": [
+     {
+      "off": "00000000",
+      "best_on": "01000000",
+      "best_agreement": 1
+     },
+     {
+      "off": "10100000",
+      "best_on": "10000000",
+      "best_agreement": 2
+     }
+    ],
+    "matrix_off_x_on": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      2
+     ]
+    ]
+   },
+   "gates_total": 3,
+   "h_min_over_gates": 3,
+   "h_max_needed_vs_max_agreement": {
+    "max_h_g": 3,
+    "max_pair_agreement": 2,
+    "heads_outrun_pairs": true
+   },
+   "per_gate": [
+    {
+     "step": 1,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "1000",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": false,
+     "best_pair": null,
+     "batch_pool_count": 0,
+     "batch_pool_examples": []
+    },
+    {
+     "step": 2,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0100",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10100000",
+      "on": "10000000",
+      "agreement": 2
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "10100000"
+     ]
+    },
+    {
+     "step": 3,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0110",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10100000",
+      "on": "10000000",
+      "agreement": 2
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "10100000"
+     ]
+    }
+   ],
+   "per_cover": [
+    {
+     "step": 1,
+     "n_gates": 1,
+     "all_gates_witnessed": false,
+     "max_h_g": 3,
+     "gates": [
+      {
+       "step": 1,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "1000",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": false,
+       "best_pair": null,
+       "batch_pool_count": 0,
+       "batch_pool_examples": []
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "n_gates": 1,
+     "all_gates_witnessed": true,
+     "max_h_g": 2,
+     "gates": [
+      {
+       "step": 2,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0100",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10100000",
+        "on": "10000000",
+        "agreement": 2
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "10100000"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "n_gates": 1,
+     "all_gates_witnessed": true,
+     "max_h_g": 2,
+     "gates": [
+      {
+       "step": 3,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0110",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10100000",
+        "on": "10000000",
+        "agreement": 2
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "10100000"
+       ]
+      }
+     ]
+    }
+   ],
+   "gates_failed": [
+    {
+     "step": 1,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "1000",
+     "h_g": 3
+    }
+   ],
+   "pairwise_verdict": "FAILS - 1/3 gate(s) have h_g beyond every (OFF, ON) pair's agreement length",
+   "pairwise_satisfiable": false,
+   "record_crosscheck": {
+    "gate_total_match": true,
+    "P_match": true,
+    "tip_match": true,
+    "two_k_deep_match": true,
+    "ok": true
+   }
+  },
+  {
+   "n": 8,
+   "w": 2,
+   "s": 2,
+   "verdict_row": "WITNESS (no admissible rich circuit covers ON point 10101000)",
+   "tower": {
+    "tip": "10101000",
+    "k_deep": 3,
+    "two_k_deep": 6,
+    "extraction": "d_checker's own tower_extract, imported verbatim"
+   },
+   "label_derivation": {
+    "meta": {
+     "method": "A[0] = the first ON err; label(A[i]) for i < len(events) = the (on, off) delta event i records vs event i-1; the post-last-event suffix is attributed from the run-level totals",
+     "consistent": true,
+     "suffix_ambiguous": false,
+     "notes": []
+    },
+    "on_points": [
+     "01000000",
+     "10000000",
+     "01100000",
+     "01010000",
+     "01001000",
+     "01000100",
+     "01000010",
+     "01000001",
+     "10100100",
+     "10101000"
+    ],
+    "off_points": [
+     "00000000",
+     "10100000",
+     "00000100",
+     "00100100",
+     "00001000",
+     "10101001"
+    ]
+   },
+   "A_set": {
+    "on_count": 10,
+    "off_count": 6
+   },
+   "pair_agreement": {
+    "max_agreement_any_pair": 7,
+    "best_pair": {
+     "off": "10101001",
+     "on": "10101000",
+     "agreement": 7
+    },
+    "per_off_point_best": [
+     {
+      "off": "00000000",
+      "best_on": "01000000",
+      "best_agreement": 1
+     },
+     {
+      "off": "00000100",
+      "best_on": "01000000",
+      "best_agreement": 1
+     },
+     {
+      "off": "00001000",
+      "best_on": "01000000",
+      "best_agreement": 1
+     },
+     {
+      "off": "00100100",
+      "best_on": "01000000",
+      "best_agreement": 1
+     },
+     {
+      "off": "10100000",
+      "best_on": "10100100",
+      "best_agreement": 5
+     },
+     {
+      "off": "10101001",
+      "best_on": "10101000",
+      "best_agreement": 7
+     }
+    ],
+    "matrix_off_x_on": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      5,
+      4
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      4,
+      7
+     ]
+    ]
+   },
+   "gates_total": 32,
+   "h_min_over_gates": 8,
+   "h_max_needed_vs_max_agreement": {
+    "max_h_g": 8,
+    "max_pair_agreement": 7,
+    "heads_outrun_pairs": true
+   },
+   "per_gate": [
+    {
+     "step": 1,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "1000",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 2,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0100",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 3,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0110",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 4,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      1,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 4,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 5,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 5,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      1,
+      3
+     ],
+     "tt_str": "0010",
+     "max_wire": 3,
+     "h_g": 4,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 6,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 6,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      1,
+      4
+     ],
+     "tt_str": "0010",
+     "max_wire": 4,
+     "h_g": 5,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 7,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 7,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      1,
+      5
+     ],
+     "tt_str": "0010",
+     "max_wire": 5,
+     "h_g": 6,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "10101001"
+     ]
+    },
+    {
+     "step": 8,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 8,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      1,
+      6
+     ],
+     "tt_str": "0010",
+     "max_wire": 6,
+     "h_g": 7,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "10101001"
+     ]
+    },
+    {
+     "step": 9,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 9,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      1,
+      7
+     ],
+     "tt_str": "0010",
+     "max_wire": 7,
+     "h_g": 8,
+     "head_lock_trivial": true,
+     "pair_witness": false,
+     "best_pair": null,
+     "batch_pool_count": 0,
+     "batch_pool_examples": []
+    },
+    {
+     "step": 10,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0100",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 10,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 11,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 11,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      1,
+      5
+     ],
+     "tt_str": "0111",
+     "max_wire": 5,
+     "h_g": 6,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "10101001"
+     ]
+    },
+    {
+     "step": 12,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0100",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 12,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 12,
+     "circuit_idx": 1,
+     "gate_idx": 0,
+     "wires": [
+      2,
+      5
+     ],
+     "tt_str": "0001",
+     "max_wire": 5,
+     "h_g": 6,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "10101001"
+     ]
+    },
+    {
+     "step": 13,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0100",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 13,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 13,
+     "circuit_idx": 1,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      5
+     ],
+     "tt_str": "0001",
+     "max_wire": 5,
+     "h_g": 6,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "10101001"
+     ]
+    },
+    {
+     "step": 14,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 14,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      1,
+      4
+     ],
+     "tt_str": "0111",
+     "max_wire": 4,
+     "h_g": 5,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 14,
+     "circuit_idx": 1,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      5
+     ],
+     "tt_str": "0001",
+     "max_wire": 5,
+     "h_g": 6,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "10101001"
+     ]
+    },
+    {
+     "step": 15,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0100",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 15,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 15,
+     "circuit_idx": 1,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      5
+     ],
+     "tt_str": "0001",
+     "max_wire": 5,
+     "h_g": 6,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "10101001"
+     ]
+    },
+    {
+     "step": 15,
+     "circuit_idx": 1,
+     "gate_idx": 1,
+     "wires": [
+      0,
+      4
+     ],
+     "tt_str": "0001",
+     "max_wire": 4,
+     "h_g": 5,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    }
+   ],
+   "per_cover": [
+    {
+     "step": 1,
+     "n_gates": 1,
+     "all_gates_witnessed": true,
+     "max_h_g": 3,
+     "gates": [
+      {
+       "step": 1,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "1000",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "n_gates": 1,
+     "all_gates_witnessed": true,
+     "max_h_g": 2,
+     "gates": [
+      {
+       "step": 2,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0100",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "n_gates": 1,
+     "all_gates_witnessed": true,
+     "max_h_g": 2,
+     "gates": [
+      {
+       "step": 3,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0110",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "n_gates": 2,
+     "all_gates_witnessed": true,
+     "max_h_g": 3,
+     "gates": [
+      {
+       "step": 4,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        1,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 4,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 5,
+     "n_gates": 2,
+     "all_gates_witnessed": true,
+     "max_h_g": 4,
+     "gates": [
+      {
+       "step": 5,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 5,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        1,
+        3
+       ],
+       "tt_str": "0010",
+       "max_wire": 3,
+       "h_g": 4,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 6,
+     "n_gates": 2,
+     "all_gates_witnessed": true,
+     "max_h_g": 5,
+     "gates": [
+      {
+       "step": 6,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 6,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        1,
+        4
+       ],
+       "tt_str": "0010",
+       "max_wire": 4,
+       "h_g": 5,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 7,
+     "n_gates": 2,
+     "all_gates_witnessed": true,
+     "max_h_g": 6,
+     "gates": [
+      {
+       "step": 7,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 7,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        1,
+        5
+       ],
+       "tt_str": "0010",
+       "max_wire": 5,
+       "h_g": 6,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 8,
+     "n_gates": 2,
+     "all_gates_witnessed": true,
+     "max_h_g": 7,
+     "gates": [
+      {
+       "step": 8,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 8,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        1,
+        6
+       ],
+       "tt_str": "0010",
+       "max_wire": 6,
+       "h_g": 7,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 9,
+     "n_gates": 2,
+     "all_gates_witnessed": false,
+     "max_h_g": 8,
+     "gates": [
+      {
+       "step": 9,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 9,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        1,
+        7
+       ],
+       "tt_str": "0010",
+       "max_wire": 7,
+       "h_g": 8,
+       "head_lock_trivial": true,
+       "pair_witness": false,
+       "best_pair": null,
+       "batch_pool_count": 0,
+       "batch_pool_examples": []
+      }
+     ]
+    },
+    {
+     "step": 10,
+     "n_gates": 2,
+     "all_gates_witnessed": true,
+     "max_h_g": 3,
+     "gates": [
+      {
+       "step": 10,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0100",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 10,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 11,
+     "n_gates": 2,
+     "all_gates_witnessed": true,
+     "max_h_g": 6,
+     "gates": [
+      {
+       "step": 11,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 11,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        1,
+        5
+       ],
+       "tt_str": "0111",
+       "max_wire": 5,
+       "h_g": 6,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 12,
+     "n_gates": 3,
+     "all_gates_witnessed": true,
+     "max_h_g": 6,
+     "gates": [
+      {
+       "step": 12,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0100",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 12,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 12,
+       "circuit_idx": 1,
+       "gate_idx": 0,
+       "wires": [
+        2,
+        5
+       ],
+       "tt_str": "0001",
+       "max_wire": 5,
+       "h_g": 6,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 13,
+     "n_gates": 3,
+     "all_gates_witnessed": true,
+     "max_h_g": 6,
+     "gates": [
+      {
+       "step": 13,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0100",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 13,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 13,
+       "circuit_idx": 1,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        5
+       ],
+       "tt_str": "0001",
+       "max_wire": 5,
+       "h_g": 6,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 14,
+     "n_gates": 3,
+     "all_gates_witnessed": true,
+     "max_h_g": 6,
+     "gates": [
+      {
+       "step": 14,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 14,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        1,
+        4
+       ],
+       "tt_str": "0111",
+       "max_wire": 4,
+       "h_g": 5,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 14,
+       "circuit_idx": 1,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        5
+       ],
+       "tt_str": "0001",
+       "max_wire": 5,
+       "h_g": 6,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 15,
+     "n_gates": 4,
+     "all_gates_witnessed": true,
+     "max_h_g": 6,
+     "gates": [
+      {
+       "step": 15,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0100",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 15,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 15,
+       "circuit_idx": 1,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        5
+       ],
+       "tt_str": "0001",
+       "max_wire": 5,
+       "h_g": 6,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "10101001"
+       ]
+      },
+      {
+       "step": 15,
+       "circuit_idx": 1,
+       "gate_idx": 1,
+       "wires": [
+        0,
+        4
+       ],
+       "tt_str": "0001",
+       "max_wire": 4,
+       "h_g": 5,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      }
+     ]
+    }
+   ],
+   "gates_failed": [
+    {
+     "step": 9,
+     "wires": [
+      1,
+      7
+     ],
+     "tt_str": "0010",
+     "h_g": 8
+    }
+   ],
+   "pairwise_verdict": "FAILS - 1/32 gate(s) have h_g beyond every (OFF, ON) pair's agreement length",
+   "pairwise_satisfiable": false,
+   "record_crosscheck": {
+    "gate_total_match": true,
+    "P_match": true,
+    "tip_match": true,
+    "two_k_deep_match": true,
+    "ok": true
+   }
+  },
+  {
+   "n": 8,
+   "w": 2,
+   "s": 3,
+   "verdict_row": "WITNESS (no admissible rich circuit covers ON point 10101000)",
+   "tower": {
+    "tip": "10101000",
+    "k_deep": 3,
+    "two_k_deep": 6,
+    "extraction": "d_checker's own tower_extract, imported verbatim"
+   },
+   "label_derivation": {
+    "meta": {
+     "method": "A[0] = the first ON err; label(A[i]) for i < len(events) = the (on, off) delta event i records vs event i-1; the post-last-event suffix is attributed from the run-level totals",
+     "consistent": true,
+     "suffix_ambiguous": false,
+     "notes": []
+    },
+    "on_points": [
+     "01000000",
+     "10000000",
+     "01100000",
+     "01010000",
+     "01001000",
+     "01000100",
+     "01000010",
+     "01000001",
+     "10100100",
+     "10101000"
+    ],
+    "off_points": [
+     "00000000",
+     "10100000",
+     "00000100",
+     "00001000",
+     "00101000",
+     "10101001"
+    ]
+   },
+   "A_set": {
+    "on_count": 10,
+    "off_count": 6
+   },
+   "pair_agreement": {
+    "max_agreement_any_pair": 7,
+    "best_pair": {
+     "off": "10101001",
+     "on": "10101000",
+     "agreement": 7
+    },
+    "per_off_point_best": [
+     {
+      "off": "00000000",
+      "best_on": "01000000",
+      "best_agreement": 1
+     },
+     {
+      "off": "00000100",
+      "best_on": "01000000",
+      "best_agreement": 1
+     },
+     {
+      "off": "00001000",
+      "best_on": "01000000",
+      "best_agreement": 1
+     },
+     {
+      "off": "00101000",
+      "best_on": "01000000",
+      "best_agreement": 1
+     },
+     {
+      "off": "10100000",
+      "best_on": "10100100",
+      "best_agreement": 5
+     },
+     {
+      "off": "10101001",
+      "best_on": "10101000",
+      "best_agreement": 7
+     }
+    ],
+    "matrix_off_x_on": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      5,
+      4
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      4,
+      7
+     ]
+    ]
+   },
+   "gates_total": 33,
+   "h_min_over_gates": 8,
+   "h_max_needed_vs_max_agreement": {
+    "max_h_g": 8,
+    "max_pair_agreement": 7,
+    "heads_outrun_pairs": true
+   },
+   "per_gate": [
+    {
+     "step": 1,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "1000",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 2,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0100",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 3,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0110",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 4,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      1,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 4,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 5,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 5,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      1,
+      3
+     ],
+     "tt_str": "0010",
+     "max_wire": 3,
+     "h_g": 4,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 6,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 6,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      1,
+      4
+     ],
+     "tt_str": "0010",
+     "max_wire": 4,
+     "h_g": 5,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 7,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 7,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      1,
+      5
+     ],
+     "tt_str": "0010",
+     "max_wire": 5,
+     "h_g": 6,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "10101001"
+     ]
+    },
+    {
+     "step": 8,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 8,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      1,
+      6
+     ],
+     "tt_str": "0010",
+     "max_wire": 6,
+     "h_g": 7,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "10101001"
+     ]
+    },
+    {
+     "step": 9,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 9,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      1,
+      7
+     ],
+     "tt_str": "0010",
+     "max_wire": 7,
+     "h_g": 8,
+     "head_lock_trivial": true,
+     "pair_witness": false,
+     "best_pair": null,
+     "batch_pool_count": 0,
+     "batch_pool_examples": []
+    },
+    {
+     "step": 10,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0100",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 10,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 11,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 11,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      1,
+      5
+     ],
+     "tt_str": "0111",
+     "max_wire": 5,
+     "h_g": 6,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "10101001"
+     ]
+    },
+    {
+     "step": 12,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0100",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 12,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 12,
+     "circuit_idx": 0,
+     "gate_idx": 2,
+     "wires": [
+      0,
+      5
+     ],
+     "tt_str": "0001",
+     "max_wire": 5,
+     "h_g": 6,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "10101001"
+     ]
+    },
+    {
+     "step": 13,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 13,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      0,
+      5
+     ],
+     "tt_str": "0001",
+     "max_wire": 5,
+     "h_g": 6,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "10101001"
+     ]
+    },
+    {
+     "step": 13,
+     "circuit_idx": 0,
+     "gate_idx": 2,
+     "wires": [
+      1,
+      4
+     ],
+     "tt_str": "0111",
+     "max_wire": 4,
+     "h_g": 5,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 14,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0100",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 14,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 14,
+     "circuit_idx": 0,
+     "gate_idx": 2,
+     "wires": [
+      0,
+      5
+     ],
+     "tt_str": "0001",
+     "max_wire": 5,
+     "h_g": 6,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "10101001"
+     ]
+    },
+    {
+     "step": 14,
+     "circuit_idx": 1,
+     "gate_idx": 0,
+     "wires": [
+      2,
+      4
+     ],
+     "tt_str": "0001",
+     "max_wire": 4,
+     "h_g": 5,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 15,
+     "circuit_idx": 0,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      1
+     ],
+     "tt_str": "0100",
+     "max_wire": 1,
+     "h_g": 2,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 15,
+     "circuit_idx": 0,
+     "gate_idx": 1,
+     "wires": [
+      0,
+      2
+     ],
+     "tt_str": "0010",
+     "max_wire": 2,
+     "h_g": 3,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    },
+    {
+     "step": 15,
+     "circuit_idx": 0,
+     "gate_idx": 2,
+     "wires": [
+      0,
+      5
+     ],
+     "tt_str": "0001",
+     "max_wire": 5,
+     "h_g": 6,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 1,
+     "batch_pool_examples": [
+      "10101001"
+     ]
+    },
+    {
+     "step": 15,
+     "circuit_idx": 1,
+     "gate_idx": 0,
+     "wires": [
+      0,
+      4
+     ],
+     "tt_str": "0001",
+     "max_wire": 4,
+     "h_g": 5,
+     "head_lock_trivial": true,
+     "pair_witness": true,
+     "best_pair": {
+      "off": "10101001",
+      "on": "10101000",
+      "agreement": 7
+     },
+     "batch_pool_count": 2,
+     "batch_pool_examples": [
+      "10100000",
+      "10101001"
+     ]
+    }
+   ],
+   "per_cover": [
+    {
+     "step": 1,
+     "n_gates": 1,
+     "all_gates_witnessed": true,
+     "max_h_g": 3,
+     "gates": [
+      {
+       "step": 1,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "1000",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "n_gates": 1,
+     "all_gates_witnessed": true,
+     "max_h_g": 2,
+     "gates": [
+      {
+       "step": 2,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0100",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "n_gates": 1,
+     "all_gates_witnessed": true,
+     "max_h_g": 2,
+     "gates": [
+      {
+       "step": 3,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0110",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "n_gates": 2,
+     "all_gates_witnessed": true,
+     "max_h_g": 3,
+     "gates": [
+      {
+       "step": 4,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        1,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 4,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 5,
+     "n_gates": 2,
+     "all_gates_witnessed": true,
+     "max_h_g": 4,
+     "gates": [
+      {
+       "step": 5,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 5,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        1,
+        3
+       ],
+       "tt_str": "0010",
+       "max_wire": 3,
+       "h_g": 4,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 6,
+     "n_gates": 2,
+     "all_gates_witnessed": true,
+     "max_h_g": 5,
+     "gates": [
+      {
+       "step": 6,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 6,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        1,
+        4
+       ],
+       "tt_str": "0010",
+       "max_wire": 4,
+       "h_g": 5,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 7,
+     "n_gates": 2,
+     "all_gates_witnessed": true,
+     "max_h_g": 6,
+     "gates": [
+      {
+       "step": 7,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 7,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        1,
+        5
+       ],
+       "tt_str": "0010",
+       "max_wire": 5,
+       "h_g": 6,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 8,
+     "n_gates": 2,
+     "all_gates_witnessed": true,
+     "max_h_g": 7,
+     "gates": [
+      {
+       "step": 8,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 8,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        1,
+        6
+       ],
+       "tt_str": "0010",
+       "max_wire": 6,
+       "h_g": 7,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 9,
+     "n_gates": 2,
+     "all_gates_witnessed": false,
+     "max_h_g": 8,
+     "gates": [
+      {
+       "step": 9,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 9,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        1,
+        7
+       ],
+       "tt_str": "0010",
+       "max_wire": 7,
+       "h_g": 8,
+       "head_lock_trivial": true,
+       "pair_witness": false,
+       "best_pair": null,
+       "batch_pool_count": 0,
+       "batch_pool_examples": []
+      }
+     ]
+    },
+    {
+     "step": 10,
+     "n_gates": 2,
+     "all_gates_witnessed": true,
+     "max_h_g": 3,
+     "gates": [
+      {
+       "step": 10,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0100",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 10,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 11,
+     "n_gates": 2,
+     "all_gates_witnessed": true,
+     "max_h_g": 6,
+     "gates": [
+      {
+       "step": 11,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 11,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        1,
+        5
+       ],
+       "tt_str": "0111",
+       "max_wire": 5,
+       "h_g": 6,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 12,
+     "n_gates": 3,
+     "all_gates_witnessed": true,
+     "max_h_g": 6,
+     "gates": [
+      {
+       "step": 12,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0100",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 12,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 12,
+       "circuit_idx": 0,
+       "gate_idx": 2,
+       "wires": [
+        0,
+        5
+       ],
+       "tt_str": "0001",
+       "max_wire": 5,
+       "h_g": 6,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 13,
+     "n_gates": 3,
+     "all_gates_witnessed": true,
+     "max_h_g": 6,
+     "gates": [
+      {
+       "step": 13,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 13,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        0,
+        5
+       ],
+       "tt_str": "0001",
+       "max_wire": 5,
+       "h_g": 6,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "10101001"
+       ]
+      },
+      {
+       "step": 13,
+       "circuit_idx": 0,
+       "gate_idx": 2,
+       "wires": [
+        1,
+        4
+       ],
+       "tt_str": "0111",
+       "max_wire": 4,
+       "h_g": 5,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 14,
+     "n_gates": 4,
+     "all_gates_witnessed": true,
+     "max_h_g": 6,
+     "gates": [
+      {
+       "step": 14,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0100",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 14,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 14,
+       "circuit_idx": 0,
+       "gate_idx": 2,
+       "wires": [
+        0,
+        5
+       ],
+       "tt_str": "0001",
+       "max_wire": 5,
+       "h_g": 6,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "10101001"
+       ]
+      },
+      {
+       "step": 14,
+       "circuit_idx": 1,
+       "gate_idx": 0,
+       "wires": [
+        2,
+        4
+       ],
+       "tt_str": "0001",
+       "max_wire": 4,
+       "h_g": 5,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      }
+     ]
+    },
+    {
+     "step": 15,
+     "n_gates": 4,
+     "all_gates_witnessed": true,
+     "max_h_g": 6,
+     "gates": [
+      {
+       "step": 15,
+       "circuit_idx": 0,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        1
+       ],
+       "tt_str": "0100",
+       "max_wire": 1,
+       "h_g": 2,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 15,
+       "circuit_idx": 0,
+       "gate_idx": 1,
+       "wires": [
+        0,
+        2
+       ],
+       "tt_str": "0010",
+       "max_wire": 2,
+       "h_g": 3,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      },
+      {
+       "step": 15,
+       "circuit_idx": 0,
+       "gate_idx": 2,
+       "wires": [
+        0,
+        5
+       ],
+       "tt_str": "0001",
+       "max_wire": 5,
+       "h_g": 6,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 1,
+       "batch_pool_examples": [
+        "10101001"
+       ]
+      },
+      {
+       "step": 15,
+       "circuit_idx": 1,
+       "gate_idx": 0,
+       "wires": [
+        0,
+        4
+       ],
+       "tt_str": "0001",
+       "max_wire": 4,
+       "h_g": 5,
+       "head_lock_trivial": true,
+       "pair_witness": true,
+       "best_pair": {
+        "off": "10101001",
+        "on": "10101000",
+        "agreement": 7
+       },
+       "batch_pool_count": 2,
+       "batch_pool_examples": [
+        "10100000",
+        "10101001"
+       ]
+      }
+     ]
+    }
+   ],
+   "gates_failed": [
+    {
+     "step": 9,
+     "wires": [
+      1,
+      7
+     ],
+     "tt_str": "0010",
+     "h_g": 8
+    }
+   ],
+   "pairwise_verdict": "FAILS - 1/33 gate(s) have h_g beyond every (OFF, ON) pair's agreement length",
+   "pairwise_satisfiable": false,
+   "record_crosscheck": {
+    "gate_total_match": true,
+    "P_match": true,
+    "tip_match": true,
+    "two_k_deep_match": true,
+    "ok": true
+   }
+  }
+ ]
+}
