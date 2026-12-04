@@ -20881,3 +20881,21 @@ independently; a human certifies the statement means what we
 claim; pre-registered falsifiers let the ground refuse - all four
 for a terminal claim, NONE of them a sweep. NO P vs NP claim.
 Circle unchanged.
+
+RUN 584 - THE CEILING SET TO 35 GB (the user's direction) WITH
+THE SESSION EXPLICITLY NOT RESTARTED (the user's follow-up: "dont
+restart the session though"). THE ACTION: a FOLLOW-UP to the SAME
+running hy4 session ses_dbea09038ffebVwHImD9Ia2kAT - "keep the
+current compile running, do NOT restart or re-emit the file, the
+35 GB budget is available, early-write + redirected output stand".
+THE VERIFICATION: THE SAME PID 13128, started 10:15:07, is STILL
+RUNNING (now 28,975 MB, growing toward the new ceiling); Block5q.lean
+UNCHANGED at 33,740 bytes / last written 10:00. NO process was
+killed, no new session spawned, no work replayed - the elaboration
+is RESUMED under a larger budget, as the user required. THE 12 GB
+free-RAM global floor untouched. THE HEARTBEAT UPDATED
+(aut_241e51d84001JtYrQI4TmPbMmZ: all three "30 GB" instances
+replaced with "35 GB"; the 35-minute cadence preserved). NOTE:
+recreating the HEARTBEAT automation is not a session restart - the
+Block5q session and its process were never touched.
+- No P vs NP claim. Circle unchanged.
