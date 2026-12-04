@@ -206,14 +206,15 @@ theorem qfoldl_start {α : Type} (k : α → ℚ) (l : List α) : ∀ a : ℚ,
     rw [List.foldl_cons, List.foldl_cons, ih (a + k y), ih (0 + k y)]
     ring
 
-theorem qfoldl_congr {α : Type} (l : List α) (k1 k2 : α → ℚ)
-    (h : ∀ x ∈ l, k1 x = k2 x) : ∀ a : ℚ,
+theorem qfoldl_congr {α : Type} (l : List α) (k1 k2 : α → ℚ) : ∀ a : ℚ,
+    (∀ x ∈ l, k1 x = k2 x) →
     List.foldl (fun acc x => acc + k1 x) a l
       = List.foldl (fun acc x => acc + k2 x) a l := by
   intro a
   induction l generalizing a with
-  | nil => rfl
+  | nil => intro _; rfl
   | cons y tl ih =>
+    intro h
     rw [List.foldl_cons, List.foldl_cons, h y (by simp),
       ih (a + k2 y) (fun x hx => h x (List.mem_cons_of_mem _ hx))]
 
@@ -241,12 +242,10 @@ theorem qfoldl_single {α : Type} (k : α → ℚ) : ∀ (l : List α) (a : α),
       have h1 : 0 ≤ List.foldl (fun acc x => acc + k x) 0 tl :=
         qfoldl_nonneg k tl (fun x hx => hnn x (List.mem_cons_of_mem _ hx))
       have h2 : 0 ≤ k y := hnn y (by simp)
-      simp only
       linarith
     · rw [List.foldl_cons, qfoldl_start k tl (0 + k y)]
       have h1 := ih a htl (fun x hx => hnn x (List.mem_cons_of_mem _ hx))
       have h2 : 0 ≤ k y := hnn y (by simp)
-      simp only
       linarith
 
 theorem qfoldl_eq_zero_of_nonneg {α : Type} (k : α → ℚ) (l : List α)
@@ -266,7 +265,7 @@ theorem qfoldl_add {α : Type} (f g : α → ℚ) (l : List α) :
   induction l with
   | nil => simp
   | cons y tl ih =>
-    rw [List.foldl_cons, List.foldl_cons,
+    rw [List.foldl_cons, List.foldl_cons, List.foldl_cons,
       qfoldl_start (fun x => f x + g x) tl (0 + (f y + g y)),
       qfoldl_start f tl (0 + f y), qfoldl_start g tl (0 + g y), ih]
     ring
@@ -336,6 +335,7 @@ theorem dualMass_cons_cast (y : List Bool × Nat) (tl : List (List Bool × Nat))
     simp
   rw [h]
   push_cast
+  linarith
 
 /-! ### the ℚ-list basics -/
 
@@ -356,6 +356,21 @@ theorem loadQ_single (t : List Lit) (e : List Bool × ℚ) :
     loadQ t [e] = (if termSat t e.1 then e.2 else 0) := by
   simp [loadQ]
 
+theorem loadQ_single_true (t : List Lit) (e : List Bool × ℚ)
+    (h : termSat t e.1 = true) : loadQ t [e] = e.2 := by
+  rw [loadQ_single, h]
+  first | rfl | simp
+
+theorem loadQ_single_false (t : List Lit) (e : List Bool × ℚ)
+    (h : termSat t e.1 = false) : loadQ t [e] = 0 := by
+  rw [loadQ_single, h]
+  first | rfl | simp
+
+theorem loadQ_single_zero (t : List Lit) (e : List Bool × ℚ) (h : e.2 = 0) :
+    loadQ t [e] = 0 := by
+  rw [loadQ_single, h]
+  split <;> rfl
+
 theorem dualMassQ_single (e : List Bool × ℚ) : dualMassQ [e] = e.2 := by
   simp [dualMassQ]
 
@@ -375,35 +390,29 @@ theorem dualMassQ_append (l1 l2 : List (List Bool × ℚ)) :
     rw [List.cons_append, dualMassQ_cons, dualMassQ_cons, ih]
     ring
 
-/-- The ℕ→ℚ cast of an assignment list. -/
-def natToQ (l : List (List Bool × Nat)) : List (List Bool × ℚ) :=
-  l.map (fun e => (e.1, (e.2 : ℚ)))
-
 theorem loadQ_map_cast (t : List Lit) (l : List (List Bool × Nat)) :
-    loadQ t (natToQ l) = ((loadW t l : Nat) : ℚ) := by
+    loadQ t (l.map (fun e => (e.1, (e.2 : ℚ)))) = ((loadW t l : Nat) : ℚ) := by
   induction l with
-  | nil => simp [natToQ, loadQ, loadW]
+  | nil => simp [loadQ, loadW]
   | cons y tl ih =>
-    have h1 : loadQ t (natToQ (y :: tl))
-        = (if termSat t y.1 then (y.2 : ℚ) else 0) + loadQ t (natToQ tl) := by
-      show loadQ t (List.map (fun e => (e.1, (e.2 : ℚ))) (y :: tl)) = _
-      rw [List.map_cons, loadQ_cons]
-      simp
-    rw [h1, ih, loadW_cons t y tl]
+    have h1 : loadQ t ((y.1, (y.2 : ℚ)) :: tl.map (fun e => (e.1, (e.2 : ℚ))))
+        = (if termSat t y.1 then (y.2 : ℚ) else 0)
+          + loadQ t (tl.map (fun e => (e.1, (e.2 : ℚ)))) := by
+      rw [loadQ_cons]
+    rw [List.map_cons, h1, ih, loadW_cons t y tl]
     cases hb : termSat t y.1 with
-    | false => simp [hb]
-    | true => simp [hb]; push_cast
+    | false => simp
+    | true => simp
 
 theorem dualMassQ_map_cast (l : List (List Bool × Nat)) :
-    dualMassQ (natToQ l) = (((dualMass l : Nat) : ℚ)) := by
+    dualMassQ (l.map (fun e => (e.1, (e.2 : ℚ)))) = (((dualMass l : Nat) : ℚ)) := by
   induction l with
-  | nil => simp [natToQ, dualMassQ, dualMass]
+  | nil => simp [dualMassQ, dualMass]
   | cons y tl ih =>
-    have h1 : dualMassQ (natToQ (y :: tl)) = (y.2 : ℚ) + dualMassQ (natToQ tl) := by
-      show dualMassQ (List.map (fun e => (e.1, (e.2 : ℚ))) (y :: tl)) = _
-      rw [List.map_cons, dualMassQ_cons]
-      simp
-    rw [h1, ih, dualMass_cons_cast y tl]
+    have h1 : dualMassQ ((y.1, (y.2 : ℚ)) :: tl.map (fun e => (e.1, (e.2 : ℚ))))
+        = (y.2 : ℚ) + dualMassQ (tl.map (fun e => (e.1, (e.2 : ℚ)))) := by
+      rw [dualMassQ_cons]
+    rw [List.map_cons, h1, ih, dualMass_cons_cast y tl]
 
 /-! ### the ℚ-cube-family integrals and THE INTERCHANGE -/
 
@@ -432,7 +441,7 @@ theorem interchangeQ (lamQ : List (List Lit × ℚ)) (l : List (List Bool × Nat
   | nil =>
     unfold wsumLoadQ entryLamQ
     rw [qfoldl_congr lamQ (fun pr => pr.2 * (loadW pr.1 [] : ℚ))
-        (fun _ => (0 : ℚ)) (fun pr _ => by simp [loadW]) 0]
+        (fun _ => (0 : ℚ)) 0 (fun pr _ => by simp [loadW])]
     simp
   | cons x tl ih =>
     have hload : ∀ t : List Lit, (loadW t (x :: tl) : ℚ)
@@ -440,21 +449,25 @@ theorem interchangeQ (lamQ : List (List Lit × ℚ)) (l : List (List Bool × Nat
           + (loadW t tl : ℚ) := by
       intro t
       rw [loadW_cons t x tl]
-      cases hb : termSat t x.1 <;> simp [hb] <;> push_cast <;> ring
+      simp
     unfold wsumLoadQ entryLamQ at *
     rw [qfoldl_congr lamQ
         (fun pr => pr.2 * (loadW pr.1 (x :: tl) : ℚ))
         (fun pr => pr.2 * ((x.2 : ℚ) * (if termSat pr.1 x.1 then (1 : ℚ) else 0))
-          + pr.2 * (loadW pr.1 tl : ℚ))
-        (fun pr _ => by rw [hload pr.1]; ring) 0]
+          + pr.2 * (loadW pr.1 tl : ℚ)) 0
+        (fun pr _ => by rw [hload pr.1]; ring)]
     rw [qfoldl_add
         (fun pr => pr.2 * ((x.2 : ℚ) * (if termSat pr.1 x.1 then (1 : ℚ) else 0)))
         (fun pr => pr.2 * (loadW pr.1 tl : ℚ)) lamQ]
     have hscale : List.foldl
         (fun acc pr => acc + pr.2 * ((x.2 : ℚ) * (if termSat pr.1 x.1 then (1 : ℚ) else 0))) 0 lamQ
         = (x.2 : ℚ) * wLambdaQ lamQ x.1 := by
-      rw [qfoldl_scale (x.2 : ℚ)
-        (fun pr => pr.2 * (if termSat pr.1 x.1 then (1 : ℚ) else 0)) lamQ]
+      rw [qfoldl_congr lamQ
+          (fun pr => pr.2 * ((x.2 : ℚ) * (if termSat pr.1 x.1 then (1 : ℚ) else 0)))
+          (fun pr => (x.2 : ℚ) * (pr.2 * (if termSat pr.1 x.1 then (1 : ℚ) else 0))) 0
+          (fun pr _ => mul_left_comm _ _ _),
+        qfoldl_scale (x.2 : ℚ)
+          (fun pr => pr.2 * (if termSat pr.1 x.1 then (1 : ℚ) else 0)) lamQ]
       rfl
     rw [hscale, ih]
     rw [List.foldl_cons,
@@ -476,7 +489,6 @@ theorem entryLamQ_map (lamQ : List (List Lit × ℚ))
         (0 + ((f y).2 : ℚ) * wLambdaQ lamQ (f y).1),
       qfoldl_start (fun x => ((f x).2 : ℚ) * wLambdaQ lamQ (f x).1) tl
         (0 + ((f y).2 : ℚ) * wLambdaQ lamQ (f y).1), ih]
-    ring
 
 /-- **THE LIFTED PER-CUBE LOAD-CHANGE IDENTITY, ℚ-form** (the ℚ-cousin of
 `wsum_adjust_parts`). -/
@@ -495,7 +507,7 @@ theorem wsumQ_adjust_parts (lamQ : List (List Lit × ℚ))
       = wps.foldl (fun acc x =>
           acc + ((adjustOne demote promote x).2 : ℚ) * wLambdaQ lamQ x.1) 0 := by
     rw [hmap, List.append_nil, interchangeQ, entryLamQ_map lamQ (adjustOne demote promote) wps]
-    refine qfoldl_congr wps _ _ ?_ 0
+    refine qfoldl_congr wps _ _ 0 ?_
     intro x _
     rw [adjustOne_point demote promote x]
   have h2 : wsumLoadQ lamQ wps
@@ -522,25 +534,25 @@ theorem wsumQ_adjust_parts (lamQ : List (List Lit × ℚ))
       _ = ((x.2 : ℚ) + (promotedPartAt promote x : ℚ)) * wLambdaQ lamQ x.1 := by rw [hc]
       _ = (x.2 : ℚ) * wLambdaQ lamQ x.1
           + (promotedPartAt promote x : ℚ) * wLambdaQ lamQ x.1 := add_mul _ _ _
-  have eL : List.foldl (fun acc x => acc + ((adjustOne demote promote x).2 : ℚ)
-        * wLambdaQ lamQ x.1 + (demotedPartAt demote x : ℚ) * wLambdaQ lamQ x.1) 0 wps
+  have eL : List.foldl (fun acc x => acc + (((adjustOne demote promote x).2 : ℚ)
+          * wLambdaQ lamQ x.1 + (demotedPartAt demote x : ℚ) * wLambdaQ lamQ x.1)) 0 wps
       = List.foldl (fun acc x => acc + ((adjustOne demote promote x).2 : ℚ)
           * wLambdaQ lamQ x.1) 0 wps
         + List.foldl (fun acc x => acc + (demotedPartAt demote x : ℚ) * wLambdaQ lamQ x.1) 0 wps :=
     qfoldl_add (fun x => ((adjustOne demote promote x).2 : ℚ) * wLambdaQ lamQ x.1)
       (fun x => (demotedPartAt demote x : ℚ) * wLambdaQ lamQ x.1) wps
-  have eR : List.foldl (fun acc x => acc + (x.2 : ℚ) * wLambdaQ lamQ x.1
-        + (promotedPartAt promote x : ℚ) * wLambdaQ lamQ x.1) 0 wps
+  have eR : List.foldl (fun acc x => acc + ((x.2 : ℚ) * wLambdaQ lamQ x.1
+          + (promotedPartAt promote x : ℚ) * wLambdaQ lamQ x.1)) 0 wps
       = List.foldl (fun acc x => acc + (x.2 : ℚ) * wLambdaQ lamQ x.1) 0 wps
         + List.foldl (fun acc x => acc + (promotedPartAt promote x : ℚ) * wLambdaQ lamQ x.1) 0 wps :=
     qfoldl_add (fun x => (x.2 : ℚ) * wLambdaQ lamQ x.1)
       (fun x => (promotedPartAt promote x : ℚ) * wLambdaQ lamQ x.1) wps
-  have eC : List.foldl (fun acc x => acc + ((adjustOne demote promote x).2 : ℚ)
-        * wLambdaQ lamQ x.1 + (demotedPartAt demote x : ℚ) * wLambdaQ lamQ x.1) 0 wps
-      = List.foldl (fun acc x => acc + (x.2 : ℚ) * wLambdaQ lamQ x.1
-          + (promotedPartAt promote x : ℚ) * wLambdaQ lamQ x.1) 0 wps :=
-    qfoldl_congr wps _ _ hpt 0
-  rw [eL, eC, eR]
+  have eC : List.foldl (fun acc x => acc + (((adjustOne demote promote x).2 : ℚ)
+          * wLambdaQ lamQ x.1 + (demotedPartAt demote x : ℚ) * wLambdaQ lamQ x.1)) 0 wps
+      = List.foldl (fun acc x => acc + ((x.2 : ℚ) * wLambdaQ lamQ x.1
+          + (promotedPartAt promote x : ℚ) * wLambdaQ lamQ x.1)) 0 wps :=
+    qfoldl_congr wps _ _ 0 hpt
+  rw [← eL, eC, ← eR]
 
 /-! ### the ℚ-mass-net (certificate_mass_net's ℚ-cousin) -/
 
@@ -604,8 +616,8 @@ theorem certificate_mass_netQ (off : List (List Bool))
         (fun pr => pr.2 * ((loadW pr.1 (adjust wps [] demote promote) : ℚ)
           + ((if termSat pr.1 p then 1 else 0 : ℕ) : ℚ)))
         (fun pr => pr.2 * (loadW pr.1 (adjust wps [] demote promote) : ℚ)
-          + pr.2 * ((if termSat pr.1 p then 1 else 0 : ℕ) : ℚ))
-        (fun pr _ => mul_add _ _ _) 0
+          + pr.2 * ((if termSat pr.1 p then 1 else 0 : ℕ) : ℚ)) 0
+        (fun pr _ => mul_add _ _ _)
     have e1 : List.foldl (fun acc pr =>
         acc + pr.2 * (loadW pr.1 (adjust wps [] demote promote) : ℚ)) 0 lamQ
         = wsumLoadQ lamQ (adjust wps [] demote promote) := rfl
@@ -614,7 +626,7 @@ theorem certificate_mass_netQ (off : List (List Bool))
         = wLambdaQ lamQ p := by
       refine qfoldl_congr lamQ
         (fun pr => pr.2 * ((if termSat pr.1 p then 1 else 0 : ℕ) : ℚ))
-        (fun pr => pr.2 * (if termSat pr.1 p then (1 : ℚ) else 0)) ?_ 0
+        (fun pr => pr.2 * (if termSat pr.1 p then (1 : ℚ) else 0)) 0 ?_
       intro pr _
       cases hb : termSat pr.1 p <;> simp [hb]
     rw [e0, qfoldl_add (fun pr => pr.2 * (loadW pr.1 (adjust wps [] demote promote) : ℚ))
@@ -627,13 +639,13 @@ theorem certificate_mass_netQ (off : List (List Bool))
         (fun pr => pr.2 * ((loadW pr.1 (adjust wps [] demote promote) : ℚ)
           + ((if termSat pr.1 p then 1 else 0 : ℕ) : ℚ)))
         (fun pr => pr.2 * (cap : ℚ)) hpc) ?_
-    rw [qfoldl_congr lamQ (fun pr => pr.2 * (cap : ℚ)) (fun pr => (cap : ℚ) * pr.2)
-        (fun pr _ => mul_comm _ _) 0,
+    rw [qfoldl_congr lamQ (fun pr => pr.2 * (cap : ℚ)) (fun pr => (cap : ℚ) * pr.2) 0
+        (fun pr _ => mul_comm _ _),
       qfoldl_scale (cap : ℚ) (fun pr => pr.2) lamQ]
     rfl
   have hA : wsumLoadQ lamQ (adjust wps [] demote promote) + wLambdaQ lamQ p
       ≤ cap * wTotalQ lamQ := by
-    rw [hA1]
+    rw [← hA1]
     exact hA2
   -- the tight side: wsumLoadQ lamQ wps = cap * wTotalQ lamQ
   have hT : wsumLoadQ lamQ wps = cap * wTotalQ lamQ := by
@@ -642,13 +654,13 @@ theorem certificate_mass_netQ (off : List (List Bool))
       obtain ⟨hge, hadm, ht⟩ := hsup pr hmem
       by_cases hz : pr.2 = 0
       · simp [hz]
-      · have hpos : 0 < pr.2 := by omega
+      · have hpos : 0 < pr.2 := lt_of_le_of_ne hge (Ne.symm hz)
         rw [(ht hpos)]
     unfold wsumLoadQ
     rw [qfoldl_congr lamQ (fun pr => pr.2 * (loadW pr.1 wps : ℚ))
-        (fun pr => pr.2 * (cap : ℚ)) hc1 0,
-      qfoldl_congr lamQ (fun pr => pr.2 * (cap : ℚ)) (fun pr => (cap : ℚ) * pr.2)
-        (fun pr _ => mul_comm _ _) 0,
+        (fun pr => pr.2 * (cap : ℚ)) 0 hc1,
+      qfoldl_congr lamQ (fun pr => pr.2 * (cap : ℚ)) (fun pr => (cap : ℚ) * pr.2) 0
+        (fun pr _ => mul_comm _ _),
       qfoldl_scale (cap : ℚ) (fun pr => pr.2) lamQ]
     rfl
   -- the adjusted interchange
@@ -658,11 +670,10 @@ theorem certificate_mass_netQ (off : List (List Bool))
       = (((promotedPartNat promote wps : Nat) : ℚ)) := by
     rw [show promotedPartNat promote wps
           = wps.foldl (fun acc x => acc + promotedPartAt promote x) 0 from rfl,
-      ← foldlNat_castQ (promotedPartAt promote) wps]
-    refine Eq.trans (qfoldl_congr wps
+      foldlNat_castQ (promotedPartAt promote) wps]
+    refine qfoldl_congr wps
         (fun x => (promotedPartAt promote x : ℚ) * wLambdaQ lamQ x.1)
-        (fun x => (promotedPartAt promote x : ℚ)) ?_ 0)
-      (foldlNat_castQ (promotedPartAt promote) wps).symm
+        (fun x => (promotedPartAt promote x : ℚ)) 0 ?_
     intro x hx
     rw [hlam x hx]
     simp
@@ -763,7 +774,7 @@ theorem lpOpt_extract_chargeCertQ (off : List (List Bool))
       rw [hlam e.1 (Or.inr (List.mem_map_of_mem (f := Prod.fst) he))]
       simp
     rw [entryLamQ, qfoldl_congr wps
-        (fun e => (e.2 : ℚ) * wLambdaQ lamQ e.1) (fun e => (e.2 : ℚ)) hc 0,
+        (fun e => (e.2 : ℚ) * wLambdaQ lamQ e.1) (fun e => (e.2 : ℚ)) 0 hc,
       ← dualMass_cast wps]
   have hW : wsumLoadQ lamQ wps ≤ cap * wTotalQ lamQ := by
     unfold wsumLoadQ
@@ -773,7 +784,7 @@ theorem lpOpt_extract_chargeCertQ (off : List (List Bool))
       exact mul_le_mul_of_nonneg_left
         (by exact_mod_cast hfeas pr.1 (hsup pr hmem).2) (hsup pr hmem).1
     · rw [qfoldl_congr lamQ (fun pr => pr.2 * (cap : ℚ))
-          (fun pr => (cap : ℚ) * pr.2) (fun pr _ => mul_comm _ _) 0,
+          (fun pr => (cap : ℚ) * pr.2) 0 (fun pr _ => mul_comm _ _),
         qfoldl_scale (cap : ℚ) (fun pr => pr.2) lamQ]
       rfl
   have hI : wsumLoadQ lamQ wps = entryLamQ lamQ wps := interchangeQ lamQ wps
@@ -801,10 +812,10 @@ theorem lpOpt_extract_chargeCertQ (off : List (List Bool))
               (fun pr => pr.2 * (loadW pr.1 wps : ℚ)) lamQ]
           rfl
       _ = List.foldl (fun acc pr => acc + pr.2 * (cap : ℚ)) 0 lamQ :=
-          qfoldl_congr lamQ _ _ hpc 0
+          qfoldl_congr lamQ _ _ 0 hpc
       _ = cap * wTotalQ lamQ := by
           rw [qfoldl_congr lamQ (fun pr => pr.2 * (cap : ℚ))
-              (fun pr => (cap : ℚ) * pr.2) (fun pr _ => mul_comm _ _) 0,
+              (fun pr => (cap : ℚ) * pr.2) 0 (fun pr _ => mul_comm _ _),
             qfoldl_scale (cap : ℚ) (fun pr => pr.2) lamQ]
           rfl
   have hzero : List.foldl
@@ -828,7 +839,7 @@ theorem lpOpt_extract_chargeCertQ (off : List (List Bool))
     have hk := hpt0 pr hmem
     have hprod : pr.2 * ((cap : ℚ) - (loadW pr.1 wps : ℚ)) = 0 := hk
     rcases mul_eq_zero.mp hprod with h0 | hx0
-    · exact absurd h0 (Ne.symm (Nat.ne_of_gt hpos))
+    · linarith
     · have hq : (loadW pr.1 wps : ℚ) = (cap : ℚ) := by linarith
       exact_mod_cast hq
   refine ⟨lamQ, ?_, hlam, hchain⟩
@@ -980,7 +991,8 @@ theorem ceNoLpOpt : ¬ lpPackingOptimal ceOff ceWps 2 := by
 SIGNED ℚ-point supported on the support ∪ {p} of mass 7 > 5. -/
 theorem ceNoQOpt : ¬ lpQOptimal ceOff ceWps 2 ceP := by
   intro h
-  have hsup : ∀ e ∈ (natToQ (adjust ceWps [] ceDemote cePromote) ++ [(ceP, 1)]),
+  have hsup : ∀ e ∈ ((adjust ceWps [] ceDemote cePromote).map
+        (fun e => (e.1, (e.2 : ℚ))) ++ [(ceP, 1)]),
       e.1 = ceP ∨ e.1 ∈ ceWps.map Prod.fst := by
     intro e he
     rcases List.mem_append.mp he with h1 | h2
@@ -992,28 +1004,28 @@ theorem ceNoQOpt : ¬ lpQOptimal ceOff ceWps 2 ceP := by
     · rw [List.mem_singleton.mp h2]
       exact Or.inl rfl
   have hfeas : ∀ t : List Lit, admissible t ceOff = true →
-      loadQ t (natToQ (adjust ceWps [] ceDemote cePromote) ++ [(ceP, 1)]) ≤ 2 := by
+      loadQ t ((adjust ceWps [] ceDemote cePromote).map
+          (fun e => (e.1, (e.2 : ℚ))) ++ [(ceP, 1)]) ≤ 2 := by
     intro t ht
-    rw [loadQ_append, loadQ_map_cast, loadQ_single]
+    rw [loadQ_append, loadQ_map_cast]
     cases hcovp : termSat t ceP with
     | true =>
-      rw [hcovp]
-      simp
-      have h1 : loadW t (adjust ceWps [] ceDemote cePromote) ≤ 1 := by
-        have h2 := ceAdjCov t ht (show covers t ceP = true from hcovp)
-        omega
+      rw [loadQ_single_true t (ceP, 1) hcovp]
+      show (loadW t (adjust ceWps [] ceDemote cePromote) : ℚ) + (1 : ℚ) ≤ 2
       have h3 : (loadW t (adjust ceWps [] ceDemote cePromote) : ℚ) ≤ (1 : ℚ) := by
-        exact_mod_cast h1
+        have h2 : loadW t (adjust ceWps [] ceDemote cePromote) ≤ 1 := by
+          have h4 := ceAdjCov t ht (show covers t ceP = true from hcovp)
+          omega
+        exact Nat.cast_le.mpr h2
       linarith
     | false =>
-      rw [hcovp]
-      simp
-      have h1 : (loadW t (adjust ceWps [] ceDemote cePromote) : ℚ) ≤ (2 : ℚ) := by
-        exact_mod_cast (ceAdjSlack t ht (show covers t ceP = false from hcovp))
-      linarith
-  have h7 : dualMassQ (natToQ (adjust ceWps [] ceDemote cePromote) ++ [(ceP, 1)]) = 7 := by
+      rw [loadQ_single_false t (ceP, 1) hcovp, add_zero]
+      exact Nat.cast_le.mpr
+        (ceAdjSlack t ht (show covers t ceP = false from hcovp))
+  have h7 : dualMassQ ((adjust ceWps [] ceDemote cePromote).map
+        (fun e => (e.1, (e.2 : ℚ))) ++ [(ceP, 1)]) = 7 := by
     rw [dualMassQ_append, dualMassQ_map_cast, dualMassQ_single, ceAdjMass]
-    push_cast
+    simp
     norm_num
   have hbeat := h _ hsup hfeas
   have hM : (((dualMass ceWps : Nat) : ℚ)) = 5 := by
@@ -1048,17 +1060,14 @@ theorem fdBeatFeasible : ∀ t : List Lit, admissible t ceOff = true →
     have r2 : termSat t ceZ2 = false :=
       false_of_ne_true fun hc => offHit_false t ceE ceZ2 ceO3 ceO3_mem interE2 hE hc hmem
     rw [ite_true' hE, ite_false' r1, ite_false' r2]
-    omega
   · have rE : termSat t ceE = false := false_of_ne_true hE
     by_cases h1 : termSat t ceZ1 = true
     · have r2 : termSat t ceZ2 = false :=
         false_of_ne_true fun hc => offHit_false t ceZ1 ceZ2 ceO1 ceO1_mem inter12 h1 hc hmem
       rw [ite_false' rE, ite_true' h1, ite_false' r2]
-      omega
     · have r1 : termSat t ceZ1 = false := false_of_ne_true h1
       by_cases h2 : termSat t ceZ2 = true
       · rw [ite_false' rE, ite_false' r1, ite_true' h2]
-        omega
       · have r2 : termSat t ceZ2 = false := false_of_ne_true h2
         rw [ite_false' rE, ite_false' r1, ite_false' r2]
         omega
@@ -1072,7 +1081,7 @@ theorem fdNoLpOpt : ¬ lpPackingOptimal ceOff fdWps 2 := by
 
 theorem fdNoQOpt : ¬ lpQOptimal ceOff fdWps 2 ceP := by
   intro h
-  have hsup : ∀ e ∈ (natToQ fdBeat ++ [(ceP, 0)]),
+  have hsup : ∀ e ∈ (fdBeat.map (fun e => (e.1, (e.2 : ℚ))) ++ [(ceP, 0)]),
       e.1 = ceP ∨ e.1 ∈ fdWps.map Prod.fst := by
     intro e he
     rcases List.mem_append.mp he with h1 | h2
@@ -1087,19 +1096,14 @@ theorem fdNoQOpt : ¬ lpQOptimal ceOff fdWps 2 ceP := by
     · rw [List.mem_singleton.mp h2]
       exact Or.inl rfl
   have hfeas : ∀ t : List Lit, admissible t ceOff = true →
-      loadQ t (natToQ fdBeat ++ [(ceP, 0)]) ≤ 2 := by
+      loadQ t (fdBeat.map (fun e => (e.1, (e.2 : ℚ))) ++ [(ceP, 0)]) ≤ 2 := by
     intro t ht
-    rw [loadQ_append, loadQ_map_cast, loadQ_single]
-    have hzero : ((if termSat t ceP then 0 else 0 : ℕ) : ℚ) = 0 := by
-      cases hb : termSat t ceP <;> simp [hb]
-    rw [hzero, add_zero]
-    exact_mod_cast (fdBeatFeasible t ht)
-  have h6 : dualMassQ (natToQ fdBeat ++ [(ceP, 0)]) = 6 := by
+    rw [loadQ_append, loadQ_map_cast, loadQ_single_zero t (ceP, 0) rfl, add_zero]
+    exact Nat.cast_le.mpr (fdBeatFeasible t ht)
+  have h6 : dualMassQ (fdBeat.map (fun e => (e.1, (e.2 : ℚ))) ++ [(ceP, 0)]) = 6 := by
     rw [dualMassQ_append, dualMassQ_map_cast, dualMassQ_single]
     have hmass : dualMass fdBeat = 6 := by decide
-    rw [hmass]
-    push_cast
-    norm_num
+    simp [hmass]
   have hbeat := h _ hsup hfeas
   have hM : (((dualMass fdWps : Nat) : ℚ)) = 5 := by
     have : dualMass fdWps = 5 := by decide
@@ -1137,7 +1141,8 @@ theorem gwNoLpOpt : ¬ lpPackingOptimal ceOff gwWps 4 := by
 
 theorem gwNoQOpt : ¬ lpQOptimal ceOff gwWps 4 ceP := by
   intro h
-  have hsup : ∀ e ∈ (natToQ (adjust gwWps [] gwDemote gwPromote) ++ [(ceP, 0)]),
+  have hsup : ∀ e ∈ ((adjust gwWps [] gwDemote gwPromote).map
+        (fun e => (e.1, (e.2 : ℚ))) ++ [(ceP, 0)]),
       e.1 = ceP ∨ e.1 ∈ gwWps.map Prod.fst := by
     intro e he
     rcases List.mem_append.mp he with h1 | h2
@@ -1149,17 +1154,15 @@ theorem gwNoQOpt : ¬ lpQOptimal ceOff gwWps 4 ceP := by
     · rw [List.mem_singleton.mp h2]
       exact Or.inl rfl
   have hfeas : ∀ t : List Lit, admissible t ceOff = true →
-      loadQ t (natToQ (adjust gwWps [] gwDemote gwPromote) ++ [(ceP, 0)]) ≤ 4 := by
+      loadQ t ((adjust gwWps [] gwDemote gwPromote).map
+          (fun e => (e.1, (e.2 : ℚ))) ++ [(ceP, 0)]) ≤ 4 := by
     intro t ht
-    rw [loadQ_append, loadQ_map_cast, loadQ_single]
-    have hzero : ((if termSat t ceP then 0 else 0 : ℕ) : ℚ) = 0 := by
-      cases hb : termSat t ceP <;> simp [hb]
-    rw [hzero, add_zero]
-    exact_mod_cast (gwAdjFeasible t ht)
-  have h12 : dualMassQ (natToQ (adjust gwWps [] gwDemote gwPromote) ++ [(ceP, 0)]) = 12 := by
+    rw [loadQ_append, loadQ_map_cast, loadQ_single_zero t (ceP, 0) rfl, add_zero]
+    exact Nat.cast_le.mpr (gwAdjFeasible t ht)
+  have h12 : dualMassQ ((adjust gwWps [] gwDemote gwPromote).map
+        (fun e => (e.1, (e.2 : ℚ))) ++ [(ceP, 0)]) = 12 := by
     rw [dualMassQ_append, dualMassQ_map_cast, dualMassQ_single, gwAdjMass]
-    push_cast
-    norm_num
+    simp
   have hbeat := h _ hsup hfeas
   have hM : (((dualMass gwWps : Nat) : ℚ)) = 10 := by
     have : dualMass gwWps = 10 := gwM

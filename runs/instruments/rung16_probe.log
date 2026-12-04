@@ -19,3 +19,8 @@ PROBE s=24 n=16: one rung end-to-end, per-step instrumentation; DIAGNOSTIC ONLY 
 [step 0015] A=15 (ON 6, OFF 9) | step 172.0s [adm 1.4 build 4.5 LP 0.5 MILP 164.4 errs 0.00] | nu*=6.0 cover=6 errs=15535 | t+1651.5s
 [step 0016] A=16 (ON 6, OFF 10) | step 157.6s [adm 1.3 build 4.2 LP 0.3 MILP 150.8 errs 0.00] | nu*=6.0 cover=6 errs=19147 | t+1809.1s
 [step 0017] A=17 (ON 6, OFF 11) | step 145.5s [adm 1.1 build 3.4 LP 0.2 MILP 139.8 errs 0.00] | nu*=6.0 cover=6 errs=15051 | t+1954.6s
+[step 0018] A=18 (ON 6, OFF 12) | step 135.8s [adm 1.6 build 4.4 LP 0.3 MILP 128.4 errs 0.01] | nu*=6.0 cover=6 errs=14997 | t+2090.4s
+[step 0019] A=19 (ON 7, OFF 12) | step 162.8s [adm 1.1 build 5.5 LP 0.3 MILP 154.8 errs 0.01] | nu*=7.0 cover=7 errs=23509 | t+2253.2s
+[profile @ step 20] elapsed 2253.2s | avg 112.7s/step | last-10 148.1s/step | projected total (steps x avg) ~2253s+ | phase totals admissible_mask=14.2s incidence_build=55.8s lp_solve=4.2s cover_milp=2160.4s predict_errs=0.1s | RSS 1203 MB, peak 2077 MB
+[step 0020] A=20 (ON 7, OFF 13) | step 166.5s [adm 1.6 build 5.0 LP 0.3 MILP 158.6 errs 0.01] | nu*=7.0 cover=7 errs=15317 | t+2419.7s
+[step 0021] A=21 (ON 7, OFF 14) | step 165.0s [adm 1.6 build 5.0 LP 0.3 MILP 156.9 errs 0.02] | nu*=7.0 cover=7 errs=19085 | t+2584.7s

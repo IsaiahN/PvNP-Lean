@@ -17033,3 +17033,18 @@ landed from the concurrent session) rode the sync - the file exists.
 THE PARALLEL LEDGER: K6 + S3-D2 + PROBE + the sweep (the patched
 relaunch) - FOUR tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 475 - THE MEMORY LINE FIRED (the pre-registered action, the 5th
+launch): the patched children grew to 3.7-4.1 GB each in ~34
+CPU-min (one over the 4 GB/child line; the total ~12.2 GB at the
+soft line) - killed and relaunched DETACHED at 2 WORKERS (2 x ~4 GB
++ the parent ~ the 9 GB envelope, comfortable). THE TRADE-OFF
+BANKED: the in-flight grind (~34 CPU-min x 3) discarded - CHEAP NOW
+(the greedy-first patch: the re-grind steps are ~5s when the greedy
+succeeds vs the MILP's ~130s). THE PROBE KEEPS RUNNING (PID 9096,
+the OLD code at s=24): its baseline deepened - step 21 at ~165s/step,
+the MILP ~157s of it (the ~43h/rung projection stands; the last-10
+avg 148s/step - if anything the projection is optimistic). THE
+LEAN LANES: Block5h.lean (S3-D2, 34 KB) and Block5i.lean (S2REFORM,
+43 KB) both CREATED and authoring. No JSONL rows yet.
+- No P vs NP claim. Circle unchanged.
