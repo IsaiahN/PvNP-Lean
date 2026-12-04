@@ -20899,3 +20899,28 @@ replaced with "35 GB"; the 35-minute cadence preserved). NOTE:
 recreating the HEARTBEAT automation is not a session restart - the
 Block5q session and its process were never touched.
 - No P vs NP claim. Circle unchanged.
+
+RUN 585 - THE KILLED-COMPILE DIAGNOSIS (the user asked "is the
+work saved?" and whether the process was killed): DEFINITIVE
+FROM THE REDIRECTED OUTPUT - bdata30.result reads "exit=
+elapsed=942s peak_GB=30.026 killed=True" and bdata30.peak reads
+"KILLED pid=13128 WS_GB=30.026 at 942s" - so PID 13128 was
+KILLED BY THE WATCHDOG at the OLD 30 GB ceiling (the 35 GB raise
+came AFTER that launch, so the running watchdog kept its 30 GB
+limit); NOT a crash, NOT a kernel failure. THE PROGRESS AT THE
+KILL: the tail of bdata30.out shows "[6407/6409] Ran
+LeanReceipts.Block5qBase:irArts" - the elaboration had reached
+6407 of 6409 declarations of Block5qBase, i.e. essentially at
+the end of that module when stopped. THE NEW RUN: bdata35
+started at 10:32:54 under the NEW 35 GB ceiling (PID 22068),
+bdata35.peak "PEAK_GB=6.842 at 87s" - it is running now, with
+the larger budget, from the SAME on-disk artifacts. THE WORK:
+SAVED AND UNCHANGED (Block5q.lean 33,740 bytes / 10:00; the 19
+ProbeQ_* files; Block5qBase.lean; the banked stamps). Only the
+in-memory elaboration of the killed run was discarded - process
+state, not work; nothing needs re-deriving, and the new run
+inherits the 6407/6409 progress knowledge. THE LESSON BANKED:
+a ceiling raised mid-run does NOT change an already-running
+watchdog - the session must launch a NEW probe to use the new
+budget, which it did.
+- No P vs NP claim. Circle unchanged.
