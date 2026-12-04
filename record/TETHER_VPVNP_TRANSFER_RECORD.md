@@ -20720,3 +20720,24 @@ ceiling, no enumeration-shaped processes. (7) THE HICCUPS
 ASSESSMENT: none new. (8) THE LONG-HORIZON CHECK: no unsplit
 grinds.
 - No P vs NP claim. Circle unchanged.
+
+RUN 577 - THE COMPILE CEILING RAISED TO 30 GB PER THE USER'S
+CALL ("the compile ceiling im fine if it compiles to 30gb, its
+important enough"). THE RATIONALE: Block5q is THE ASSEMBLY'S
+GATE - let a heavy window elaborate to completion rather than
+re-scope the schema form; a 30 GB compile is acceptable on the
+55.9 GB machine with one lane compiling. THE GLOBAL FLOOR KEPT:
+if free RAM < 12 GB, stop the larger compile / let the other
+proceed. THE RELAY TO BLOCK5Q'S HY4 SESSION
+(ses_dbea09038ffebVwHImD9Ia2kAT): the current probe/full compile
+may run up to 30 GB; the earlier per-window chunking was a
+budget workaround and the session MAY consolidate back to the
+FULL file compile if that is the fastest path to exit 0; the
+early-write discipline + the redirected output stand (a failure
+must yield a located diagnostic, not a silent exit-1); if the
+30 GB compile still fails, report the diagnostic and renegotiate
+scope honestly. THE HEARTBEAT UPDATED: all "16 GB" instances
+replaced with "30 GB" (2 occurrences), the note records the
+user's rationale, the 12 GB free-RAM floor untouched; the
+35-minute cadence preserved (aut_241d31c06001PlhFkIJC7WidQ5).
+- No P vs NP claim. Circle unchanged.
