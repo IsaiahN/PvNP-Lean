@@ -20828,3 +20828,23 @@ validation); (c) paper context beside the theorem, never beneath
 it. NONE needed for correctness. The sweep stays parked after
 the proof too unless the user says otherwise with a non-
 validation reason. NO P vs NP claim. Circle unchanged.
+
+RUN 581 - THE THIRD-PARTY-SWEEP RULING BANKED (the user's
+confirmation question: "so it makes more sense for an independent
+third party to do the sweep right?") - YES, AND THE TETHER IS
+EXPLICIT. Fig 2 :31-32/:40 independence = how little two frames
+draw on the same EVIDENCE; a third party running OUR code is two
+people reading the same report, not two frames. Fig 8 :45-52 the
+UNION SURPLUS lives only where the closures differ - an outside
+frame reaches atoms our library cannot compose. Fig 10 :37-41/:52
+the outside seat carries only what it did not author - BRING A
+CHARACTERISED RESIDUAL, NEVER THE SOURCE: hand them the receipt's
+statement + its pre-registered falsifiers, NOT our checker. Fig 4
+:23-26 only METHODS cross up; a row dump replayed is a recording
+of one occasion, not corroboration. THE DIVISION: our cores stay
+on the proof; their cores explore s -> infinity with their own
+encoding/instrument/anchor (exactly the user's standing rule).
+THE SWEEP IS NOT VALIDATION of a kernel receipt - the kernel is
+the arbiter; a matching sweep is corroboration at best, a
+mismatch signals a domain/encoding difference, not a kernel
+error. NO P vs NP claim. Circle unchanged.
