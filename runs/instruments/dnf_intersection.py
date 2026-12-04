@@ -550,7 +550,15 @@ def head_full_aggregates(p, n):
 
 
 def head_recorded_aggregates(terms, p, n):
-    """NEW/REPAIR heads: the recorded term lists, evaluated directly."""
+    """NEW/REPAIR heads: the recorded term lists, evaluated directly. An
+    EMPTY recorded pool is DEGENERATE (no pairs exist; vacuous all-aggregates
+    are excluded - an empty pair sample has an EMPTY intersection by
+    construction, never a vacuous NONEMPTY)."""
+    if not terms:
+        return {'pool_size': 0, 'empty_pool': True,
+                'some_fire': False, 'all_fire': False,
+                'some_silent': False, 'all_silent': False,
+                'w_fire': None, 'w_silent': None}
     p_str = format(p, '0%db' % n)
     fires = [pat_matches(t, p_str) for t in terms]
     return {'some_fire': any(fires), 'all_fire': all(fires),
@@ -658,6 +666,9 @@ def exhaustive_filter(A, sat, n):
                   'C(%d,2) = %d 2-term combinations' %
                   (n, EXH_S, EXH_S, P, P, P * (P - 1) // 2)),
         'defeating_pool_size': cnt,
+        'pool_nonempty': cnt > 0,
+        'E_fire_arr': E_fire_ex,
+        'E_silent_arr': E_silent_ex,
         'structural_vs_enumerated_mismatches': mism,
         'structural_exact_at_all_points': not mism,
         'head_FULL_enumerated': head_full_ex,
@@ -730,7 +741,7 @@ def main():
                     'kind here or downstream. NO P vs NP claim anywhere.**'),
     }, 'constant_term_checks': {}, 'runs': []}
 
-    sat_cache, loop_cache = {}, {}
+    sat_cache = {}
     exh_done = False
 
     for run in runs:
@@ -741,13 +752,14 @@ def main():
         if n not in sat_cache:
             sat_cache[n] = [1 if sat_of_bits(format(i, '0%db' % n)) else 0
                             for i in range(n_in)]
-            loop_cache[n] = None
         sat = sat_cache[n]
         if n not in out['constant_term_checks']:
             out['constant_term_checks'][str(n)] = constant_term_checks(n)
 
         rec = reconstruct_cert(run, n)
         A, A_str = rec['A'], rec['A_str']
+        loop_lab = rec['loop_lab']
+        inputs = rec['inputs']
         ok = rec['checks']
         print('  cert reconstructed: |A|=%d %s | checks %s' % (
             len(A), 'OK' if ok['all_ok'] else 'MISMATCH (!)',
@@ -755,12 +767,10 @@ def main():
         ), flush=True)
 
         # the loop-label divergence datum
-        loop_lab = [loop_label(x) for x in (format(i, '0%db' % n)
-                                            for i in range(n_in))]
         div_full = sum(1 for i in range(n_in) if loop_lab[i] != sat[i])
         div_cert = [A_str[j] for j in range(len(A)) if loop_lab[A[j]] != sat[A[j]]]
 
-        # the head pools
+        # the head pools (per-point closures for the analyzer)
         new_terms, rep_terms = [], []
         for ev in run['cover_events']:
             for t in ev['new_terms']:
@@ -769,11 +779,6 @@ def main():
             for t in ev['repair_terms']:
                 if t not in rep_terms:
                     rep_terms.append(t)
-        head_pools = {
-            'FULL': head_full_aggregates(0, n),   # per-point; rebuilt below
-            'NEW': None, 'REPAIR': None}
-        # FULL's aggregates are per-point-constant-true constructions; the
-        # analyzer needs a per-point callable - wrap:
         head_pools_full = {'FULL': None, 'NEW': None, 'REPAIR': None}
 
         union_terms = []
@@ -820,8 +825,7 @@ def main():
         if (n, s) == (EXH_N, EXH_S) and not exh_done:
             print('  exhaustive filter: enumerating the complete <=2-term '
                   'class (21.5M combinations)...', flush=True)
-            exh = exhaustive_filter(A, sat, n, union_terms, final_terms,
-                                    {'NEW': new_terms, 'REPAIR': rep_terms})
+            exh = exhaustive_filter(A, sat, n)
             run_out['exhaustive_filter'] = exh
             exh_done = True
             print('  exhaustive filter done: pool=%d, structural exact at '
@@ -834,6 +838,44 @@ def main():
                 'scope': ('NOT RUN at s=%d (C(%d,3) and up is infeasible); '
                           'the verdicts rest on the structural reductions, '
                           'independently verified at the s=2 rung' % (s, 3 ** n))}
+
+        # the pair-verdict crosscheck: the verdicts recomputed from the
+        # ENUMERATED aggregates alone vs the structural verdicts
+        if exh_done and 'E_fire_arr' in run_out.get('exhaustive_filter', {}):
+            exh = run_out['exhaustive_filter']
+            xc = {}
+            for name in ('RUNG-UNION', 'FINAL-STEP'):
+                terms = union_terms if name == 'RUNG-UNION' else final_terms
+                errs_idx = [i for i in range(n_in)
+                            if pat_dnf_val(terms, inputs[i]) != sat[i]]
+                for v in ('FULL', 'NEW', 'REPAIR'):
+                    every, some = [], []
+                    for i in errs_idx:
+                        pool_ex = {'E_fire': bool(exh['E_fire_arr'][i]),
+                                   'E_silent': bool(exh['E_silent_arr'][i]),
+                                   'A_fire': not exh['E_silent_arr'][i],
+                                   'A_silent': not exh['E_fire_arr'][i]}
+                        if v == 'FULL':
+                            hf = exh['head_FULL_enumerated']
+                        elif v == 'NEW':
+                            hf = head_recorded_aggregates(new_terms, i, n)
+                        else:
+                            hf = head_recorded_aggregates(rep_terms, i, n)
+                        agg = pair_aggregates(sat[i], pool_ex, hf)
+                        if agg['every_pair_errs']:
+                            every.append(i)
+                        if agg['some_pair_errs']:
+                            some.append(i)
+                    struct = run_out[name]['variant_' + v]['intersection']
+                    xc['%s|%s' % (name, v)] = {
+                        'enumerated_intersection_count': len(every),
+                        'structural_intersection_count': struct['count'],
+                        'agree': len(every) == struct['count'],
+                        'enumerated_pairUnion_count': len(some)}
+            exh['pair_verdict_crosscheck'] = xc
+            print('  pair-verdict crosscheck (enumerated vs structural): %s' % (
+                'ALL AGREE' if all(x['agree'] for x in xc.values())
+                else {k: x['agree'] for k, x in xc.items()}), flush=True)
 
         out['runs'].append(run_out)
 
@@ -960,9 +1002,12 @@ def cover_form_analyze_pools(name, terms, A, sat, n, hp):
                   if fe is not None else None)
         fe_loop_pool = rest_pool_predicates(A, sat, fe_loop_idx, n)
         fe_loop_agg = pair_aggregates(sat[fe_loop_idx], fe_loop_pool, hp[v](fe_loop_idx))
+        _empty_pool = (v != 'FULL' and hp[v](fe if fe is not None else 0).get('empty_pool'))
         out['variant_' + v] = {
             'heads_pool': ('ALL %d single patterns' % (3 ** n) if v == 'FULL'
-                           else '%d recorded terms' % hp[v](fe)['pool_size']),
+                           else ('EMPTY recorded pool (degenerate - no pairs)'
+                                 if _empty_pool else
+                                 '%d recorded terms' % hp[v](fe)['pool_size'])),
             'pairUnion_cap_errs_count': union_hits[v],
             'pairUnion_cap_errs_fraction': (round(union_hits[v] / len(errs_idx), 4)
                                             if errs_idx else None),
@@ -994,11 +1039,4 @@ def cover_form_analyze_pools(name, terms, A, sat, n, hp):
                 'firstErr': format(fe, '0%db' % n), 'sat': int(sat_fe),
                 'dodge_condition': dodge,
                 'dodging_rest_witness': dr,
-                'dodging_head_witness': dh,
-                'note': ('witnesses evaluated directly (termSat/dnfVal '
-                         'semantics) per rung - the FILTER check')}
-    return out, errs_idx, fe
-
-
-if __name__ == '__main__':
-    sys.exit(main())
+                'dodging_head_witness

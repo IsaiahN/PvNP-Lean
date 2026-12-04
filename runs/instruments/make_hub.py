@@ -44,7 +44,7 @@ HUB = """<!DOCTYPE html>
 <div class="pvnp-hub">
   <div class="hub-inner">
     <h1>PvNP Lean</h1>
-    <p class="hub-sub">The receipt layer of the tether record: a ladder of small statements about SAT and DNF proxy circuits, each either machine-checked in Lean 4 or explicitly priced. 495 stamped runs. Nothing here claims P = NP either way.</p>
+    <p class="hub-sub">The receipt layer of the tether record: a ladder of small statements about SAT and DNF proxy circuits, each either machine-checked in Lean 4 or explicitly priced. 497 stamped runs. Nothing here claims P = NP either way.</p>
     <div class="grid">
       <a class="card" href="why.html">
         <h2><span class="tag doc">Why</span> Why This Program Exists</h2>
@@ -58,7 +58,7 @@ HUB = """<!DOCTYPE html>
 
       <a class="card" href="record.html">
         <h2><span class="tag doc">Record</span> The Derivation Record</h2>
-        <p>All stamped runs: what was found, what was wrong, what would reverse it. Runs 106-495 plus the early lineage.</p>
+        <p>All stamped runs: what was found, what was wrong, what would reverse it. Runs 106-497 plus the early lineage.</p>
       </a>
 
       <a class="card" href="census.html">

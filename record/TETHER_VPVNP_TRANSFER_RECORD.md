@@ -17885,3 +17885,59 @@ jump is +6). THE LANES: K7 (near landing - farkasQ clean, the
 application assembling) + Block5k + Block5m/n/o + the corrected
 intersection + DOCS4 + the sweep - the board full.
 - No P vs NP claim. Circle unchanged.
+
+RUN 497 - SUBAGENT DOCS4 LANDED (this stamp): THE PUBLIC ARTIFACT REFRESHED
+through the run-496 state + THE SYNC-HAZARD VERDICT BANKED. (1) THE NEW DOC PAGE:
+bridge_s3d3_cut_topology.html (the B6/S3-D3 cut/topology pricing paper-form,
+the converter's additive page entry, the publish list extended). (2) THE SEVEN
+NEW HUB CARDS: Block5h (S3-D2, THE CROSSING'S TEST - both breaks kernel-checked:
+the no-cons-decomposition theorem at the sharedEx exhibit and the
+cutTransfer_breaks refutation of the S2 backward direction at the cut form; the
+congruence engine survives the fan-out sharing), Block5i (S2REFORM - the S2
+discharge trajectory's conditional form: the batch machinery, the
+pairwise-to-batch bridge, the batch escape structurally evading the single-head
+lock), Block5j (the constructive selection - THE ERRS-POINT WITNESS COMPUTED:
+first_err_exists delivers firstErr as the witness, the freshness derivation
+errs_not_in_cert proven never assumed, the misclassification half named exactly),
+Block5l (Q1b ANSWERED - none of the available structure supplies MisclassAt:
+the Hamming-1 signature cannot, the over-prediction case transfers on an
+unconstrained hypothesis-form, the under-prediction case stated as an IFF never
+glossed, the question narrowed to the exactly-stated intersection check), the
+cut/topology pricing (the paper page), the stall-side's LP-DUALITY LAYER card
+(Block2 section 10, K6: stall_failure_explained_lp_Q closed with the CS
+extraction derived, THE FALSIFIER ANATOMY: the premise not wrong - all three
+falsifier instances fail both premises and the charge certificate, nine
+kernel-checked lemmas; the one named remainder farkas_exact_cover), and the
+flatness card verified current. (3) THE COUNTS REFRESHED (497 stamped runs on
+the hub; the record card's range 106-497). (4) THE DATA BANKS CARRIED:
+s2_pairwise.json, s2_trajectory.json, dag_sweep_results.json, lpq_nonvacuity.json,
+intersection_check.json, n16_pairwise.json joined the hub's banks card; the
+instruments verified synced (dag_sweep, s2_pairwise, lpq_nonvacuity,
+n16_pairwise, intersection_check repo-side; antimult_check, pairing_graph
+workspace masters; n16_pairwise landed mid-pass). (5) THE SYNC-HAZARD
+VERIFICATION - THE RUN-486 INCIDENT'S FIX - VERDICT: THE HAZARD FIRED A SECOND
+TIME AND IS NOW FIXED. The workspace rung_npar.py did NOT carry the five
+patches (the markers absent from BOTH the workspace master and the repo copy -
+the repo's git history never contained them either: the patched version was
+never committed, the run-486 verification was of the then-live file, and a
+later sync-back overwrote the master; the file on disk matched the repo's Dec-2
+unpatched copy byte-for-byte, so nothing flagged it). THE FIX: the five patches
+reconstructed from the record's own specs (run 418's gc patch + the flag-cache
+cap 64 -> 32, run 469's GREEDY-FIRST accelerator over s2_sweep's validated
+pattern, run 486's visibility lines + the cover-cause logger), re-applied to
+the workspace master WITH THE VERIFICATION MARKERS (import gc, RUN-469 MEMORY
+PATCH, RUN-486 VISIBILITY PATCH, GREEDY-FIRST, cover-cause), smoke-tested in an
+isolated temp dir at n=12 (the crosscheck clean, the greedy accelerator live -
+the per-step causes all greedy(<=s), the visibility lines and the 10-step
+projection printing, the row schema additive: cover_causes + step_times_s on
+the untouched verdict/A/nu/w keys, one orientation bug caught and fixed by the
+pre-launch test), synced to the repo AND COMMITTED so future syncs cannot wipe
+the patches again. (6) THE HONEST FLAGS: the OUTPATH literal-string channel bug
+(run 493B's diagnosis) is still live in the master - untouched here (the
+watchers were re-pointed to it; the fix is the main session's call); the
+intersection check's first verdict stayed OUT of the Q1b card per run 493B's
+premature-negative diagnosis; Block5k/m/n/o in flight (Block5k exists on disk,
+uncarded - in flight per the record); K7 near landing, not carded.
+(7) verify_docs_497.py: the page structure, the hrefs, zero dashes, the
+byte-exact repo matches, THE FIVE PATCH MARKERS + the master/repo byte-match -
+ALL OK. - No P vs NP claim. Circle unchanged.
