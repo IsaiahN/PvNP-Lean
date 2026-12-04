@@ -259,3 +259,4 @@ s=19 step=152: PHASE grow (greedy(<=s)) - A 153 (ON 114, OFF 38), errs 7336, 94.
 s=19 step=153: PHASE grow (greedy(<=s)) - A 154 (ON 114, OFF 39), errs 7331, 97.3s
 s=19 step=154: PHASE grow (greedy(<=s)) - A 155 (ON 115, OFF 39), errs 7330, 115.6s
 s=19 step=155: PHASE grow (greedy(<=s)) - A 156 (ON 116, OFF 39), errs 7357, 109.6s
+s=19 step=156: PHASE grow (greedy(<=s)) - A 157 (ON 116, OFF 40), errs 7330, 154.9s

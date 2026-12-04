@@ -19321,3 +19321,33 @@ master first; the post-commit verification; the detached
 launch). NOTHING NEEDS REDOING - the two dead lanes are
 resumable work (the files survive; only the processes died).
 - No P vs NP claim. Circle unchanged.
+
+RUN 537 - THE GUARD GAP CLOSED (the sync-hazard's last residue) +
+THE SWEEP'S DEAD RUNGS RELAUNCHED + THE S0 ROUTE B PREP SPAWNED.
+(1) THE GUARD GAP: the run-535 restoration added the guard DEFS to
+the master but MISSED the master's integer_cover BODY (the
+run-530 body edit lived only in the wiped repo copy) - the
+children died at exactly that unguarded call (the traceback:
+integer_cover line 312 -> build_covers_matrix direct) - THE
+FIX: the master's integer_cover body now calls
+_build_covers_with_retry; py_compile 0 + the AST/def checks +
+the packing_lp guard verified; PUBLISH + COMMIT-VERIFY from git
+show (863f766): integer_cover guarded TRUE, defs TRUE. THE
+LESSON: a two-part patch (defs + call sites) must be verified
+AS A WHOLE (the call-site check, not just the def check) - the
+AST-CHECK class extended. (2) THE SWEEP: the dead rungs s=20-24
+RELAUNCHED DETACHED (sweep4, parent 11904, 3 workers, the fully-
+guarded code); s=19's child still grinding deep (step 153+, the
+sweep3 tree; the two trees run concurrently - the OOM guard
+serializes the builds). (3) THE S0 ROUTE B PREP SPAWNED
+(ses_dbf46264cffez0AFEoEfbpofbq: Block5w.lean - the DNF-class
+intersection's NEW/REPAIR nonemptiness at the s<=3 rungs consumed
+into Lean - the per-window S0 Route B discharge at the emitted
+viable windows, the shape mirroring Block5q's S2 consumption; 
+the FULL reading's emptiness stated as the honest counterweight;
+the schema form; the budget-fragile s>=4 rungs named not claimed)
+- the step-2/3 ladder's S0-side prep advancing in parallel with 
+the S2-side (Block5q resuming). THE LANES: Block5q (the compile 
+resume) + G2-PREP (the instrument) + SWEEP4 (s=20-24) + sweep3's 
+s=19 child + BLOCK5W (the S0 prep) - five tracks.
+- No P vs NP claim. Circle unchanged.
