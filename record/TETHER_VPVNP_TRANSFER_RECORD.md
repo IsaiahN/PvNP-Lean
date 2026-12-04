@@ -17479,3 +17479,51 @@ precedents named). THE HEARTBEAT NOW ASKS ITS OWN QUESTIONS AND
 REQUESTS ITS OWN REFRESH. THE LANES: K7 + LPQ-NV + S3D3-SESSION +
 Q1B-SESSION + the sweep (3 workers) - FIVE tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 489 - SUBAGENT Q1B LANDED (verified by the MAIN: Block5l.lean exit
+0, zero sorries/warnings, nothing existing touched): THE
+MISCLASSIFICATION DATA-SUPPLY QUESTION ANSWERED - NONE OF THE
+AVAILABLE STRUCTURE SUPPLIES MisclassAt; THE QUESTION NARROWS TO AN
+EMPIRICAL INTERSECTION CHECK. THE ANALYSIS'S CONCLUSION: (a) the
+Hamming-1 trajectory supplies NOTHING (the certificate-side facts
+pin cert's points only; p = firstErr is PRECISELY NOT a cert point
+- the freshness B5J derived); (b) THE OVER-PREDICTION CASE
+TRANSFERS BUT EXACTLY ON AN UNCONSTRAINED CONDITION: the rests'
+values at p (RestTrueAt - hypothesis-form); the cover is NOT among
+the cert-defeating rests and its own over-prediction says nothing
+about them; (b') the under-prediction case CONDITIONAL AND STATED
+AS AN IFF NEVER GLOSSED: the pair errs iff BOTH gates also say
+false at p (PairFalseAt - strictly stronger than the cover's own
+falsity, since the top OR keeps any gate's TRUE); (c) THE
+SELECTION-RULE FORM NARROWS THE QUESTION TO EMPIRICAL: the
+intersection (every-sampled-pair errs INTERSECT the cover's
+errs-set) - B5J's gap narrowed to exactly the rest-value condition
+at the errs point, NOT closed by structure. THE FORMALIZED PIECES
+(all kernel-checked): MisclassAtP (Iff.rfl-pinned to B5J.MisclassAt
+at firstErr); the two cases (cover_err_cases - over OR under, no
+third case); over_pred_pair_errs (the clean case); under_pred_
+pair_errs_iff (the honest conditional); the suppliers + transfers
+(RestTrueAt/misclassP_of_restTrue, PairFalseAt/misclassP_of_
+pairFalse - both hypothesis-form, both transfers PROVEN); the
+computable intersection (errsPoints/pairErrPoints/allPairErrPoints
++ firstErr_in_errsPoints - the computed point is ALWAYS an errs
+point); the lift misclassP_of_allErr_member (the intersection
+membership + the sample's completeness NEVER ASSUMED =>
+MisclassAtP); the selection-rule form (IntersectNonempty named;
+constructive_sel_with_choice; constructive_sel_from_intersection;
+step_from_choice/trackInvAC0_step_choice - plugging into
+B5F.certInvAC0_extend at the CHOSEN point, not only the first).
+THE INSTRUMENT'S PLAN (the next session's opener): at the s2
+census windows enumerate the (F)-pairs, compute firstErr, the
+fraction of pairs erring there, THE INTERSECTION CHECK per rung:
+nonempty => constructive_sel_from_intersection closes the step
+given hcomplete; empty => the gap is real at the window - a banked
+negative naming which pairs dodge firstErr. THE USER'S PRINCIPLE
+DEMONSTRATED AT TOY SCALE: no closed-form structure could
+pre-supply the datum - the contact must run (the instrument's
+intersection check IS the contact). THE PARALLEL LEDGER: K7 (the
+Farkas lemma) + DAGSWEEP landed + PROBE killed (the baseline
+banked) + the sweep (3 workers, the patched pace) + the
+intersection instrument queued as the next session's opener - the
+Q1b contact event.
+- No P vs NP claim. Circle unchanged.

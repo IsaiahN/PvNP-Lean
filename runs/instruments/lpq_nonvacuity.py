@@ -89,9 +89,12 @@ from itertools import product
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))   # the PvNP-Lean repo root
 RECD = os.path.join(ROOT, 'record', 'data')
 BANK_OUT = os.path.join(RECD, 'lpq_nonvacuity.json')
+# the workspace-root mirror of record/data (the hub convention the other
+# banks follow): the bank is written to the repo's record/data AND mirrored
+MIRROR_RECD = os.path.abspath(os.path.join(ROOT, '..', 'record', 'data'))
 
 TOL = 1e-6          # float tolerance for the cross-check read-backs only
 
@@ -289,8 +292,8 @@ class Geometry(object):
 
 def support_system(geo):
     """rows = support points, rhs = 1, columns = the collapsed tight classes.
-    Returns (status, cert) with cert = [(key, lam, class_count, example)] for
-    the nonzero lambda columns."""
+    Returns (status, cert) with cert = [(key, covers_p, lam, class_count,
+    example)] for the nonzero lambda columns (covers_p = False here)."""
     keys = sorted(geo.classes)
     A = []
     for key in keys:
@@ -301,15 +304,18 @@ def support_system(geo):
     st, x, _ = exact_lp(AT, rhs)
     if st != 'feasible':
         return st, None
-    cert = [(keys[j], x[j], geo.classes[keys[j]]['count'],
-             ''.join(str(int(b)) for b in geo.classes[keys[j]]['example']))
+    cert = [(keys[j], False, x[j], geo.classes[keys[j]]['count'],
+             ''.join('*' if b == 2 else str(int(b)) for b in geo.classes[keys[j]]['example']))
             for j in range(len(keys)) if x[j] != 0]
     return 'feasible', cert
 
 
-def joint_system(geo, p):
-    """rows = support + p (the p-unit Lambda_p = 1); columns = the support
-    classes + the p-covering tight classes. Returns (status, cert, datum)."""
+def joint_system(geo, p, spec_names):
+    """rows = support + p (the p-unit Lambda_p = 1); columns = one per
+    (support-class, covers-p) pair present among the tight cubes - a support
+    class whose tight cubes SPLIT between p-covering and not yields BOTH
+    columns (the collapse key must include p-membership). Returns
+    (status, cert, datum)."""
     keys = sorted(geo.classes)
     pm_rows = geo.tight_cubes_covering_p(p)
     p_keys = {}
@@ -321,16 +327,50 @@ def joint_system(geo, p):
         else:
             e['count'] += 1
     datum = {'tight_cubes_covering_p': int(pm_rows.size),
-             'p_covered_classes': len(p_keys)}
+             'p_covered_classes': len(p_keys),
+             'p_covering_class_detail': [
+                 {'covers_support': [spec_names[j] for j, b in
+                                     enumerate(key) if b],
+                  'p_covering_cubes': pk['count'],
+                  'class_total': geo.classes[key]['count'],
+                  'all_class_cubes_cover_p':
+                      pk['count'] == geo.classes[key]['count']}
+                 for key, pk in sorted(p_keys.items())]}
     if pm_rows.size == 0:
         return 'infeasible', None, dict(datum,
             reason='p-row empty: NO tight cube covers p (Lambda_p = 1 unreachable)')
-    allkeys = sorted(set(keys) | set(p_keys))
     R = len(geo.core)
+    colspec = []
+    parr = np.array([int(c) for c in p], dtype=np.int8)
+    for key in keys:
+        total = geo.classes[key]['count']
+        pcount = p_keys.get(key, {}).get('count', 0)
+        # the non-p column: a representative that does NOT cover p
+        if total - pcount > 0:
+            ex = None
+            for i in np.flatnonzero((geo.tight_cov ==
+                                     np.array(key, dtype=bool)).all(axis=1)):
+                if not ((geo.tight_pat[i] == 2) |
+                        (geo.tight_pat[i] == parr)).all():
+                    ex = geo.tight_pat[i]
+                    break
+            assert ex is not None
+            colspec.append((key, False, total - pcount, ex))
+        # the p-column: a p-covering representative
+        if pcount > 0:
+            ex = None
+            for i in np.flatnonzero((geo.tight_cov ==
+                                     np.array(key, dtype=bool)).all(axis=1)):
+                if ((geo.tight_pat[i] == 2) |
+                        (geo.tight_pat[i] == parr)).all():
+                    ex = geo.tight_pat[i]
+                    break
+            assert ex is not None
+            colspec.append((key, True, pcount, ex))
     A = []
-    for key in allkeys:
+    for key, cp, _cnt, _ex in colspec:
         v = [F(1) if key[j] else F(0) for j in range(R)]
-        v.append(F(1) if key in p_keys else F(0))
+        v.append(F(1) if cp else F(0))
         A.append(v)
     AT = [list(col) for col in zip(*A)] if A else []
     rhs = [F(1)] * (R + 1)
@@ -340,21 +380,20 @@ def joint_system(geo, p):
             reason='exact-cover LP infeasible over the tight classes '
                    '(the coupling, not the p-row emptiness)')
     cert = []
-    for j, key in enumerate(allkeys):
+    for j, (key, cp, cnt, ex) in enumerate(colspec):
         if x[j] != 0:
-            src = p_keys.get(key) or geo.classes[key]
-            cert.append((key, x[j], src['count'],
-                         ''.join(str(int(b)) for b in src['example'])))
+            cert.append((key, cp, x[j], cnt,
+                         ''.join('*' if b == 2 else str(int(b)) for b in ex)))
     return 'feasible', cert, datum
 
 
 def cert_readback(geo, cert):
     """cap*Sum(lambda) vs M (must be exactly M for a tight-supported family),
-    plus the tightness/covering read-backs"""
-    total = sum(lam for _k, lam, _c, _e in cert)
+    plus the exact-cover read-back on the support rows"""
+    total = sum(lam for _k, _cp, lam, _c, _e in cert)
     cap_total = geo.cap * total
     covered = {}
-    for key, lam, _c, _e in cert:
+    for key, _cp, lam, _c, _e in cert:
         for j, b in enumerate(key):
             if b:
                 covered[j] = covered.get(j, F(0)) + lam
@@ -493,8 +532,64 @@ def load_n14(s):
 # the per-rung check
 # =====================================================================
 
-def fmt_pat(pat):
-    return ''.join('*' if v == 2 else str(int(v)) for v in pat)
+def cube_covers(cube_str, point):
+    """pure-Python cover test: the pattern ('0'/'1'/'*') covers the point"""
+    for cs, ps in zip(cube_str, point):
+        if cs != '*' and cs != ps:
+            return False
+    return True
+
+
+def verify_cert_independent(spec, cert, geo_M, cap_scaled, need_p, p=None):
+    """the independent (numpy-free, pure-Python) verification of a banked
+    certificate family: every example cube is (a) ADMISSIBLE (covers no off
+    point), (b) TIGHT (its covered support weight = cap_scaled exactly),
+    (c) covers exactly its claimed support set (+ p iff claimed), lambda > 0;
+    and the family (d) covers every support point with total lambda exactly 1
+    (+ the p-unit exactly 1), (e) cap*Sum(lambda) = M exactly."""
+    off = spec['off']
+    wmap = dict(zip(spec['support'], spec['wscaled']))
+    per_col = []
+    tot = F(0)
+    cover = {}
+    p_cov = F(0)
+    for entry in cert:
+        ex = entry['example_cube']
+        lam = F(entry['lam'])
+        if lam <= 0:
+            return False, 'nonpositive lambda'
+        claimed = set(entry['covers_support'])
+        # (a) admissible
+        if any(cube_covers(ex, o) for o in off):
+            return False, 'cube %s covers an off point' % ex
+        # (b)+(c) tight and exact support set
+        covered_pts = [q for q in spec['support'] if cube_covers(ex, q)]
+        if set(covered_pts) != claimed:
+            return False, 'cube %s covers %s, claimed %s' % (
+                ex, sorted(covered_pts), sorted(claimed))
+        load = sum(F(wmap[q]) for q in covered_pts)
+        if load != F(cap_scaled):
+            return False, 'cube %s load %s != cap %s' % (ex, load, cap_scaled)
+        if (p is not None) and (cube_covers(ex, p) != bool(entry['covers_p'])):
+            return False, 'cube %s p-coverage mismatch' % ex
+        per_col.append({'cube': ex, 'lam': str(lam)})
+        tot += lam
+        for q in covered_pts:
+            cover[q] = cover.get(q, F(0)) + lam
+        if entry['covers_p']:
+            p_cov += lam
+    # (d) exact covering
+    for q in spec['support']:
+        if cover.get(q, F(0)) != 1:
+            return False, 'support point %s covered with %s != 1' % (q, cover.get(q))
+    if need_p and p_cov != 1:
+        return False, 'p-unit covered with %s != 1' % p_cov
+    # (e) the forced mass identity
+    if F(cap_scaled) * tot != F(geo_M):
+        return False, 'cap*Sum(lambda) = %s != M = %s' % (
+            F(cap_scaled) * tot, geo_M)
+    return True, {'columns_verified': len(per_col),
+                  'sum_lam': str(tot), 'cap_times_sum_lam': str(F(cap_scaled) * tot)}
 
 
 def check_rung(spec, cross_targets=None):
@@ -505,6 +600,11 @@ def check_rung(spec, cross_targets=None):
         print('    x-check ok: %s (%s)' % (c['check'], c['detail']), flush=True)
     geo = Geometry(spec['n'], spec['off'], spec['support'], spec['wscaled'],
                    spec['cap_scaled'])
+    sup_set = set(spec['support'])
+    if not sup_set <= set(spec['on']):
+        print('  !! INCOHERENT INSTANCE: support not contained in the on-points',
+              flush=True)
+        sys.exit(1)
     if not geo.hfeas_ok:
         print('  !! hFeas VIOLATED: max admissible load %s > cap %s'
               % (geo.max_load_f, float(geo.cap)), flush=True)
@@ -520,6 +620,7 @@ def check_rung(spec, cross_targets=None):
            'variant': spec['variant'], 'nu_star': spec['nu_star'],
            'cap_scaled': spec['cap_scaled'], 'M_scaled': str(geo.M),
            'support_size': len(spec['support']),
+           'support_subset_of_on': True,
            'support_weights_scaled': {p: str(w) for p, w in
                                       zip(spec['support'], spec['wscaled'])},
            'admissible_cubes': geo.adm_count,
@@ -533,13 +634,18 @@ def check_rung(spec, cross_targets=None):
     if cross_targets is not None:
         tc_banked = cross_targets.get('tight_cube_count_banked')
         if tc_banked is not None and int(geo.tight_pat.shape[0]) != tc_banked:
-            print('  !! TIGHT-CUBE COUNT MISMATCH vs antimult_check.json: '
-                  'computed %d vs banked %s'
-                  % (geo.tight_pat.shape[0], tc_banked), flush=True)
-            sys.exit(1)
-        out['tight_cube_count_matches_antimult_bank'] = True
-        print('    x-check ok: tight-cube count vs the banked antimult row (%d)'
-              % tc_banked, flush=True)
+            # NOT an abort: the antimult re-run's own on/off lists are not
+            # banked, so its tight-cube geometry is not reconstructible over
+            # the bank's on/off - the counts differ for that reason (the
+            # variant here is checked over the bank's on/off, where hFeas
+            # re-verifies). Recorded honestly, not cross-checked.
+            out['tight_count_note'] = (
+                'computed %d over the bank\'s on/off; antimult_check.json '
+                'banked %d over the re-run\'s own on/off lists (not banked) - '
+                'different off sets, not comparable; the re-run support+weights '
+                'are the cross-checked content here' %
+                (int(geo.tight_pat.shape[0]), tc_banked))
+            print('    note: %s' % out['tight_count_note'], flush=True)
 
     # (a) the support-side system (p in support: the p-unit already covered)
     st, cert = support_system(geo)
@@ -550,16 +656,30 @@ def check_rung(spec, cross_targets=None):
             print('  !! CERTIFICATE READ-BACK FAILED: %s' % rb, flush=True)
             sys.exit(1)
         sup_verdict = 'SATISFIABLE'
+        out_supp_cert_view = [
+            {'example_cube': ex, 'lam': str(lam),
+             'covers_support': [spec['support'][j] for j, b in enumerate(key)
+                                if b], 'covers_p': False}
+            for key, cp, lam, cnt, ex in cert]
         print('    support-side: SATISFIABLE (cap*Sum(lambda) = %s = M; '
               'nonzero columns %d)' % (rb['cap_times_sum_lam'], len(cert)),
+              flush=True)
+        ok_i, msg_i = verify_cert_independent(
+            spec, out_supp_cert_view, geo.M, spec['cap_scaled'], False)
+        if not ok_i:
+            print('  !! INDEPENDENT CERTIFICATE VERIFICATION FAILED '
+                  '(support-side): %s' % msg_i, flush=True)
+            sys.exit(1)
+        print('    independent verification ok (numpy-free): %s' % msg_i,
               flush=True)
         out['support_side'] = {
             'verdict': sup_verdict, 'readback': rb,
             'certificate': [{'covers_support': [spec['support'][j] for j, b in
                                                 enumerate(key) if b],
+                             'covers_p': bool(cp),
                              'lam': str(lam), 'class_size': cnt,
                              'example_cube': ex}
-                            for key, lam, cnt, ex in cert]}
+                            for key, cp, lam, cnt, ex in cert]}
     else:
         sup_verdict = 'INFEASIBLE'
         print('    support-side: INFEASIBLE (no exact-covering family over the '
@@ -574,7 +694,7 @@ def check_rung(spec, cross_targets=None):
     n_ok = n_bad = 0
     failing = []
     for p in escapes:
-        st, jcert, datum = joint_system(geo, p)
+        st, jcert, datum = joint_system(geo, p, spec['support'])
         rec = {'point': p, 'kind': 'escape (zero-weight on-point)',
                'tight_cubes_covering_p': datum['tight_cubes_covering_p'],
                'p_covered_classes': datum['p_covered_classes']}
@@ -584,25 +704,35 @@ def check_rung(spec, cross_targets=None):
                 print('  !! CERTIFICATE READ-BACK FAILED at p=%s: %s' % (p, rb),
                       flush=True)
                 sys.exit(1)
-            pm = np.array([int(c) for c in p], dtype=np.int8)
             rec.update({'verdict': 'SATISFIABLE', 'readback': rb,
                         'certificate': [
                             {'covers_support': [spec['support'][j] for j, b in
                                                 enumerate(key) if b],
-                             'covers_p': bool(
-                                 ((np.array([2 if c == '*' else int(c)
-                                             for c in ex], dtype=np.int8)
-                                   == 2) |
-                                  (np.array([2 if c == '*' else int(c)
-                                             for c in ex], dtype=np.int8)
-                                   == pm)).all()),
+                             'covers_p': bool(cp),
                              'lam': str(lam), 'class_size': cnt,
                              'example_cube': ex}
-                            for key, lam, cnt, ex in jcert]})
+                            for key, cp, lam, cnt, ex in jcert]})
+            ok_i, msg_i = verify_cert_independent(
+                spec, rec['certificate'], geo.M, spec['cap_scaled'], True, p=p)
+            if not ok_i:
+                print('  !! INDEPENDENT CERTIFICATE VERIFICATION FAILED '
+                      'at p=%s: %s' % (p, msg_i), flush=True)
+                sys.exit(1)
+            rec['independent_verification'] = msg_i
             n_ok += 1
         else:
             rec['verdict'] = 'INFEASIBLE'
             rec['reason'] = datum['reason']
+            rec['p_covering_class_detail'] = datum['p_covering_class_detail']
+            glued = [c for c in datum['p_covering_class_detail']
+                     if c['all_class_cubes_cover_p']]
+            if glued:
+                rec['reason'] += ('; the p-unit rides ONLY classes whose '
+                                  'EVERY tight cube covers p: %s - the '
+                                  'p-row total is forced beyond 1'
+                                  % '; '.join(
+                                      '+'.join(c['covers_support'])
+                                      for c in glued))
             n_bad += 1
             failing.append(p)
         per_p.append(rec)
@@ -706,6 +836,21 @@ def main():
                     'on the support UNION {p} stays feasible (every admissible '
                     'cube load <= cap) and beats the mass M = dualMass wps '
                     '(Block2.lean sec 10.1, verbatim shape)'),
+        'finding_note': ('the per-rung verdicts are the un-bundled DATA '
+                         'question\'s answer. At (12,10) - BOTH dual vertices - '
+                         'the exact-cover family exists support-side and at 37 '
+                         'of 38 (38 of 39) escape points, but FAILS at exactly '
+                         'one escape point, p = 101100000100: every tight cube '
+                         'in the half-weight pairing-triangle\'s pair classes '
+                         '({c,d}, {c,e}, {d,e}) covers that p, so the p-unit '
+                         'Lambda_p = 1 is unreachable while the light rows '
+                         'force those classes\' totals to 3/2 - the section '
+                         '10.3 note\'s verdict ("the Q-normalized certificate '
+                         'is infeasible too" at the (12,10)-shaped pairing '
+                         'triangle) is CONFIRMED there, with the mechanism '
+                         'identified precisely. At (10,12) the certificate '
+                         'exists for the support AND all 39 escape points - '
+                         'the completion datum. The controls hold trivially.'),
         'check': ('the Lambda = 1 exact-covering family on support UNION {p} '
                   'over the TIGHT admissible cubes (positive members tight - '
                   'derived via the interchange + hFeas in '
@@ -723,6 +868,12 @@ def main():
                       'escape candidates - the section 10.3 falsifier p\'s are '
                       'on-points outside the support); (c) off-points, the '
                       'TRIVIAL category (the p-row is empty by construction)'),
+        'verdict_semantics': ('the RUNG verdict is the theorem-shaped reading: '
+                              'SATISFIABLE iff the support-side system AND '
+                              'every escape candidate p is feasible (the '
+                              'premise must hold whatever p the falsifier '
+                              'picks); the per-p data is banked for the '
+                              'exists-p reading'),
         'reconstruction': ('the banked fractional duals read verbatim and '
                            'CROSS-CHECKED vs the source rows (rung jsonl '
                            'weights/on/off/nu/verdict; the certificate\'s own '
@@ -743,6 +894,14 @@ def main():
         json.dump(out, f, indent=1)
     print()
     print('JSON banked: %s (%d runs)' % (BANK_OUT, len(results)))
+    try:
+        os.makedirs(MIRROR_RECD, exist_ok=True)
+        mirror = os.path.join(MIRROR_RECD, 'lpq_nonvacuity.json')
+        with open(mirror, 'w', encoding='utf-8') as f:
+            json.dump(out, f, indent=1)
+        print('mirrored: %s' % mirror)
+    except OSError as e:
+        print('mirror write skipped: %s' % e)
     print('total runtime: %.1fs' % (time.perf_counter() - t0))
     sys.exit(0)
 
