@@ -17323,3 +17323,23 @@ with the OR-census). THE PARALLEL LEDGER: K7 + LPQ-NV + S3D3-
 PRICING + PROBE + the sweep (2 workers) - FIVE tracks; Block5j +
 S3-D2's authoring continuing.
 - No P vs NP claim. Circle unchanged.
+
+RUN 484 - THE HEARTBEAT REFRESHED (the user's audit request): the audit
+found FOUR stale counts since the last refresh (the s2_trajectory
+landing - the witness record mined; the unbundle banked - K7's
+Farkas closure separated from the Q-optimality non-vacuity; the
+LPQ-NV + S3D3-PRICING spawns). THE NEW HEARTBEAT:
+aut_23eafc5930012244U10Pz5eSAX (20-min, next fire 19:53) carries
+the CURRENT state: the class proof + the machinery at every
+stratum + the crossing's test + the DAG census + the boundary + K6's
+LP layer + the WATSON verdict + the trajectory + the unbundle;
+STEP 1's LAST LEMMA (K7) + THE UNBUNDLED QUESTION (LPQ-NV's Q-
+optimality non-vacuity check decides whether the fractional
+completion is REAL or closed-but-vacuous); the sweep's rows' THREE
+SUB-QUESTIONS pre-named (checked separately on arrival); the lanes
+(B5J the constructive selection; S3D3-PRICING the cut/topology;
+PROBE the baseline; the sweep 2 workers); the spawn rules
+(B5J's landing -> Q1b spawns; the pricing's landing -> S3-D3's
+first session); the direction protocol; the disciplines. ALL FIVE
+predecessors deleted - ONE live heartbeat, fully current.
+- No P vs NP claim. Circle unchanged.

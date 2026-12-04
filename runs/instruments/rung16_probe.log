@@ -27,3 +27,17 @@ PROBE s=24 n=16: one rung end-to-end, per-step instrumentation; DIAGNOSTIC ONLY 
 [step 0022] A=22 (ON 7, OFF 15) | step 184.1s [adm 1.8 build 5.2 LP 0.3 MILP 175.6 errs 0.00] | nu*=7.0 cover=7 errs=14989 | t+2768.8s
 [step 0023] A=23 (ON 7, OFF 16) | step 127.1s [adm 1.8 build 2.8 LP 0.2 MILP 121.7 errs 0.00] | nu*=7.0 cover=7 errs=19397 | t+2895.9s
 [step 0024] A=24 (ON 7, OFF 17) | step 109.8s [adm 1.1 build 2.8 LP 0.2 MILP 104.4 errs 0.00] | nu*=7.0 cover=7 errs=15301 | t+3005.7s
+[step 0025] A=25 (ON 7, OFF 18) | step 104.4s [adm 1.1 build 2.5 LP 0.2 MILP 99.9 errs 0.00] | nu*=7.0 cover=7 errs=17069 | t+3110.1s
+[step 0026] A=26 (ON 7, OFF 19) | step 102.1s [adm 1.1 build 2.6 LP 0.2 MILP 97.6 errs 0.00] | nu*=7.0 cover=7 errs=15021 | t+3212.2s
+[step 0027] A=27 (ON 8, OFF 19) | step 134.5s [adm 1.1 build 3.2 LP 0.3 MILP 129.3 errs 0.00] | nu*=8.0 cover=8 errs=23551 | t+3346.7s
+[step 0028] A=28 (ON 8, OFF 20) | step 134.8s [adm 1.1 build 3.0 LP 0.3 MILP 129.8 errs 0.00] | nu*=8.0 cover=8 errs=15359 | t+3481.5s
+[step 0029] A=29 (ON 8, OFF 21) | step 130.7s [adm 1.2 build 2.9 LP 0.2 MILP 125.7 errs 0.00] | nu*=8.0 cover=8 errs=19127 | t+3612.3s
+[profile @ step 30] elapsed 3612.3s | avg 120.4s/step | last-10 135.9s/step | projected total (steps x avg) ~3612s+ | phase totals admissible_mask=27.6s incidence_build=90.7s lp_solve=6.9s cover_milp=3459.9s predict_errs=0.1s | RSS 1618 MB, peak 2495 MB
+[step 0030] A=30 (ON 8, OFF 22) | step 129.4s [adm 1.3 build 2.9 LP 0.2 MILP 124.4 errs 0.00] | nu*=8.0 cover=8 errs=15031 | t+3741.7s
+[step 0031] A=31 (ON 8, OFF 23) | step 120.3s [adm 1.2 build 2.9 LP 0.2 MILP 115.3 errs 0.00] | nu*=8.0 cover=8 errs=19427 | t+3862.0s
+[step 0032] A=32 (ON 8, OFF 24) | step 119.3s [adm 1.3 build 3.0 LP 0.2 MILP 114.1 errs 0.00] | nu*=8.0 cover=8 errs=15331 | t+3981.3s
+[step 0033] A=33 (ON 8, OFF 25) | step 116.1s [adm 1.3 build 3.0 LP 0.2 MILP 110.9 errs 0.00] | nu*=8.0 cover=8 errs=17099 | t+4097.5s
+[step 0034] A=34 (ON 8, OFF 26) | step 115.8s [adm 1.4 build 2.9 LP 0.2 MILP 110.6 errs 0.00] | nu*=8.0 cover=8 errs=15051 | t+4213.3s
+[step 0035] A=35 (ON 8, OFF 27) | step 108.6s [adm 1.5 build 2.9 LP 0.2 MILP 103.4 errs 0.01] | nu*=8.0 cover=8 errs=15035 | t+4321.9s
+[step 0036] A=36 (ON 8, OFF 28) | step 106.3s [adm 1.6 build 3.0 LP 0.2 MILP 100.8 errs 0.00] | nu*=8.0 cover=8 errs=15027 | t+4428.2s
+[step 0037] A=37 (ON 8, OFF 29) | step 95.0s [adm 1.5 build 2.8 LP 0.2 MILP 89.9 errs 0.00] | nu*=8.0 cover=8 errs=14995 | t+4523.2s
