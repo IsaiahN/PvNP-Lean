@@ -20609,3 +20609,18 @@ per the standing rule. (6) THE TIME AUDIT: the compile at 8.6 GB
 ASSESSMENT: none new. (8) THE LONG-HORIZON CHECK: no unsplit
 grinds.
 - No P vs NP claim. Circle unchanged.
+
+RUN 573 - THE SELF-AUDIT PROTOCOL RUN (the eight checks): (1)
+THE LANDING CHECK: no new landings since run 572's stamp; the
+Block5q session still working - the 8.6 GB full-file compile
+(from 08:39) ENDED (outcome not yet reported) and a fresh 1.6 GB
+probe started at 09:02, under the ceiling; Block5q.lean stable
+on disk (1.4 MB). (2) THE BUNDLED-QUESTIONS SCAN: clean. (3)
+THE WATSON TRIGGER: not triggered. (4) THE FRESHNESS SELF-CHECK:
+1 run stale - within the threshold. (5) THE PARALLEL-SLOT
+CHECK: the board = one lane (Block5q); nothing to spawn. (6)
+THE TIME AUDIT: the probe cycle under the ceiling - no
+enumeration-shaped processes, the global floor intact. (7) THE
+HICCUPS ASSESSMENT: none new. (8) THE LONG-HORIZON CHECK: no
+unsplit grinds.
+- No P vs NP claim. Circle unchanged.
