@@ -111,25 +111,42 @@ def enum_or_functions(n, w, cap, items, base_masks):
     return funcs
 
 
+def to_words(m, W):
+    return [(m >> (64 * jw)) & ((1 << 64) - 1) for jw in range(W)]
+
+
+def words_arr(masks, W):
+    return np.array([to_words(m, W) for m in masks], dtype=np.uint64)
+
+
+def words_or_scalar(arr, h, W):
+    hw = np.array(to_words(h, W), dtype=np.uint64)
+    return arr | hw
+
+
 def pair_level(n, w, cap_rest, cert, satmap, items, base_masks, probe_points):
     """PAIR-level counts (the banked ledger's units): head pool = base
     (SINGLE, support <= w), rest pool = the deduped <=cap_rest class.
     Returns (N_cert_correct_pairs, {point: dodging_pairs})."""
+    W = ((1 << n) + 63) // 64
     rest_funcs = sorted(enum_or_functions(n, w, cap_rest, items, base_masks).keys())
-    R = np.array(rest_funcs, dtype=np.uint64) if n <= 64 else None
+    R = words_arr(rest_funcs, W)
     cert_idx = [(bidx(a), 1 if satmap[a] else 0) for a in cert]
     N = 0
     dodge = {p: 0 for p in probe_points}
     for h in base_masks:
-        comb = (R | np.uint64(h)) if R is not None else None
+        comb = words_or_scalar(R, h, W)
         ok = np.ones(comb.shape[0], dtype=bool)
         for i, want in cert_idx:
-            ok &= ((comb >> np.uint64(i)) & np.uint64(1)) == np.uint64(want)
+            word, off = i >> 6, i & 63
+            ok &= ((comb[:, word] >> np.uint64(off)) & np.uint64(1)) == np.uint64(want)
         N += int(ok.sum())
         for p in probe_points:
             i = bidx(p)
             want = 1 if satmap[p] else 0
-            dodge[p] += int((((comb >> np.uint64(i)) & np.uint64(1)) == np.uint64(want)).sum())
+            word, off = i >> 6, i & 63
+            dodge[p] += int((((comb[:, word] >> np.uint64(off)) & np.uint64(1))
+                             == np.uint64(want)).sum())
     return N, dodge
 
 

@@ -19113,3 +19113,52 @@ rows APPEND with the cover-terms recording the dead children
 never landed). THE POST-FIX COMMIT CHECK: the patch rides this
 stamp's push (committed in the same beat - the OUTPATH lesson).
 - No P vs NP claim. Circle unchanged.
+
+RUN 531 - SUBAGENT K8 LANDED - THE FINISHER SUCCEEDED - STEP 1 DONE
+(VERIFIED BY THE MAIN: Block2.lean exit 0 with exactly the two
+standing sorries 466/1457 untouched; THE TARGET SORRY (was 4588)
+GONE). THE TWO FIXES (both in the s<0-division bookkeeping, per
+FARKAS_PLAN.md's diagnosis with one correction to its suggested
+shape): (1) hfeasL: the plan was right that the rewrite could not
+match - the goal's first addend was still a Sum-of-divisions so
+no a/c + b/d pattern existed; the fix: insert the missing
+factoring as have hfact := (Finset.sum_div _ _ _).symm (Finset.
+sum_div takes EXPLICIT args (s f a) - the plan's dotted form
+failed with unknown constant), then rw [hfact, div_add_div_self
+_ _ _ hnez] (the file's own same-denominator lemma, replacing the
+mismatching div_add_div), closing with (div_le_iff0 hnegs).mpr
+(by linarith) off the banked hLy + hcap. (2) hmass: the identical
+factoring hfact2 := (Finset.sum_div _ _ _).symm after rw
+[dualMassQ_append, dualMassQ_finRange]; the existing rw
+[hsingle2] closed the goal outright. THE PORT TO BLOCK2: DONE,
+PURELY ADDITIVE - one contiguous 464-line block above the
+section-10.2 docstring: qfoldl_neg/qfoldl_neg' (new - no Block2
+counterparts), the FarkasCore section (qdot, qdot_sub_smul forms,
+qdot_self_pos, qcomb + nil/cons/map_pair, zip_map_left,
+qdot_qcomb), farkasQ, the finRange bridges, the whole coordinate
+layer (farkasCoord + Fintype instance, farkasPtE, farkasPt +
+cover lemmas, farkasPat, farkasRealized, farkasRep + spec,
+farkasVec, farkasSlack, farkasTarget), div_add_div_self. All
+names kept - zero collisions verified against Block2/Block0/
+Block1b/Mathlib; every fk_* reference swapped for Block2's byte-
+identical qfoldl_* toolkit. ONLY the sorry'd proof of
+farkas_exact_cover replaced (359-line proven body, classical +
+linarith); no existing declaration renamed or deleted; the pre-
+edit backup at Block2.lean.bak; the splice script at scripts/
+splice_farkas.ps1. WHAT CLOSED / THE DOWNSTREAM CHAIN:
+farkas_exact_cover (now ~5052) PROVEN -> lpOpt_extract_chargeCertQ
+(~5425, consumes it) -> stall_failure_explained_lp_Q (~5528)
+CLOSED OUTRIGHT - it was already fully written and now type-
+checks with no sorry in its dependency chain. A repo-wide grep:
+NO further consumers of the three outside Block2 - the chain
+internal to Block2; the falsifier anatomy separate and
+unaffected. THE HONESTY: a filter step - the lemma is about the
+form of an LP's optimality certificate, nothing more; no P vs NP
+claim anywhere. STEP 1 OF THE LADDER: DONE (BOTH RUNG CLASSES -
+the integral rungs closed + non-vacuous + the fractional piece's
+LP-duality chain complete; the (12,10) coupling wall per-point;
+the NAT-premise follow-up queued). THE LADDER'S STATE: step 1
+DONE; step 2 awaiting the sweep's rows (the relaunch grinding
+with the OOM guard); step 3 one line from SelC (gated on step
+2's checks); steps 4's machinery banked; step 5 gated on 4.
+- No P vs NP claim. Circle unchanged.
