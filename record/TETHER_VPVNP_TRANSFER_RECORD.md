@@ -20393,3 +20393,30 @@ compile-budget pattern's fix VERIFIED working: the hard
 ceiling as an order, not advice). (8) THE LONG-HORIZON CHECK:
 no unsplit grinds.
 - No P vs NP claim. Circle unchanged.
+
+RUN 564 - THE USAGE-LIMIT RECOVERY + BOTH LANES RE-SPAWNED ON A
+FREE MODEL. (1) THE EVENT: both live Lean sessions errored -
+OpenCode Go weekly usage limit reached (NOT work failures; all
+files intact on disk: Block5q.lean 1.4 MB, Block5z.lean ~31
+KB); the provider suggests switching to a free model or turning
+on Extra Usage (the latter a user action in the OpenCode
+Console - NOT done by me). (2) THE CHECK: tools.opencode.models
+on my own provider - TEN free chat models available
+(opencode/big-pickle, flint-40b-free, deepseek-v4.1-flash-free,
+etc.; my own session runs on a free model). (3) THE RE-SPAWN:
+BOTH lanes re-spawned as FRESH sessions on opencode/big-pickle
+(free), each re-reading its on-disk file, assessing completeness,
+continuing to a clean exit 0 - ***WITH THE HARD COMPILE-BUDGET
+CEILING (no single compile > ~8 GB; per-section/per-window
+probes; assemble once at the end; honest scope-renegotiation
+over grinding)*** + the early-write discipline + no-PvsNP-claim:
+- Block5q (the S2 discharge - the assembly's gate) ->
+  ses_dbea1e6beffe5lX6nlFd0aIcBk (the prior session
+  ses_dc0fd7a59ffe6odshHpjO6By3b abandoned at the limit);
+- Block5z (the S0 unconditional upgrade) ->
+  ses_dbea1e6b8ffe0l074wF5nOX5MC (the prior session
+  ses_dbf08ce7bffeKzevyHXfvmWsJd abandoned at the limit).
+(4) NOTHING LOST - the sessions re-read the on-disk artifacts
+(the early-write discipline's payoff). The compile-budget
+lesson re-affirmed in both prompts.
+- No P vs NP claim. Circle unchanged.

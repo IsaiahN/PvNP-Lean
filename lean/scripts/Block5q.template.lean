@@ -548,18 +548,6 @@ theorem cert6s2_len : ∀ a ∈ cert6s2, a.length = 6 := by
 theorem certLab6_ok : (List.range 5).all (fun k =>
   atB certLab6 k == satOfBits (cert6s2.getD k [])) = true := by decide
 
-theorem certLab6_at (k : Nat) (hk : k < 5) :
-    atB certLab6 k = satOfBits (cert6s2.getD k []) :=
-  by
-    have h := all_atD (fun k => atB certLab6 k == satOfBits (cert6s2.getD k []))
-      (List.range 5) 0 certLab6_ok k hk
-    have hget : (List.range 5).getD k 0 = k := range5_getD k hk
-    rw [hget] at h
-    exact beq_iff_eq.mp h
-
-theorem pt6_mem (k : Nat) (hk : k < 5) : cert6s2.getD k [] ∈ cert6s2 :=
-  getD_mem cert6s2 [] k hk
-
 /-- The range-3 bridge (the s = 1 label lemmas). -/
 theorem range3_getD (k : Nat) (hk : k < 3) : (List.range 3).getD k 0 = k := by
   match k with
@@ -757,6 +745,18 @@ theorem certLab8s1_at (k : Nat) (hk : k < 3) :
 
 theorem pt8s1_mem (k : Nat) (hk : k < 3) : cert8s1.getD k [] ∈ cert8s1 :=
   getD_mem cert8s1 [] k hk
+
+theorem certLab6_at (k : Nat) (hk : k < 5) :
+    atB certLab6 k = satOfBits (cert6s2.getD k []) :=
+  by
+    have h := all_atD (fun k => atB certLab6 k == satOfBits (cert6s2.getD k []))
+      (List.range 5) 0 certLab6_ok k hk
+    have hget : (List.range 5).getD k 0 = k := range5_getD k hk
+    rw [hget] at h
+    exact beq_iff_eq.mp h
+
+theorem pt6_mem (k : Nat) (hk : k < 5) : cert6s2.getD k [] ∈ cert6s2 :=
+  getD_mem cert6s2 [] k hk
 
 /-! #### the FINAL-STEP covers (each run's last cover event) -/
 

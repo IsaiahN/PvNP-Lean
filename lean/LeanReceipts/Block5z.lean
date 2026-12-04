@@ -31,7 +31,7 @@ WHAT HAPPENS TO THE THREE LOADS (all kernel-checked, no tricks):
    NOT resist s-term DNFs, because the loop's own cover defeats it (that
    is WHY the tip was appended). The resistance the bank's rung-s data
    certifies lives at the FULL A-set: `hcertA_N_S : CertInvC s n A_N_S`
-   PROVEN per window (the spread census + the counting pigeonhole).
+   PROVEN per window (the pairwise cube-checks + the pigeonhole).
 3. `HeadsCompleteN_S` AS NAMED — REFUTED, banked as a THEOREM per window
    (`headsCompleteN_S_false`) via an explicit (F)-pair whose head is NOT
    recorded.
@@ -42,7 +42,7 @@ WHAT HAPPENS TO THE THREE LOADS (all kernel-checked, no tricks):
    vs the ENTERING CERT, not vs the full A). So Block5w's Route-B step
    CANNOT close at the pick — banked as a theorem, never glossed.
 5. THE UPGRADE THAT CLOSES: the next rung's OWN A-set (the bank's (n, s+1)
-   run, generator-checked) carries `hcertA'_N_S : CertInvC (s+1) n A'` by
+   run, generator-checked) carries `hcertA2_N_S : CertInvC (s+1) n A'` by
    the same spread + pigeonhole route (|ON(A')| = s+2 > s+1), giving
      trackInvC_winN_S_uncond : Closure.TrackInvC (s + 1)
    UNCONDITIONALLY at all six windows, packaged as `trackInvC_uncond_conj`.
@@ -59,7 +59,7 @@ stated here, never truncated silently.
 
 THE HONESTY: every discharge is from the BANK'S OWN DATA (the generator
 re-derives; no enumeration beyond the banks' recorded listings and the
-toy-scale 3^n pattern censuses the banks already ran — NO 3^16-pattern
+toy-scale 2^d-cube censuses the banks already ran — NO 3^16-pattern
 enumeration, NO sweep relaunch). The refutations are theorems, not
 silences. The schema stays per-window (never the uniform claim). Out of
 window: the general class's junk-width terms (inert at width n — the
@@ -77,77 +77,85 @@ open B5C B5J B5L B5W
 
 /-! ### 0. THE GENERAL MACHINERY (all PROVEN, zero data) -/
 
-/-- The digit → literal map (0 → `Lit.zero`, 1 → `Lit.one`, else `Lit.any`). -/
-def dLit : Nat → Lit
-  | 0 => Lit.zero
-  | 1 => Lit.one
-  | _ => Lit.any
-
-/-- The literal → digit map (the inverse). -/
-def litIdx : Lit → Nat
-  | Lit.zero => 0
-  | Lit.one => 1
-  | Lit.any => 2
-
-theorem dLit_litIdx (l : Lit) : dLit (litIdx l) = l := by cases l <;> rfl
-
-/-- The full-width pattern with base-3 digits of `j` (the census's forward
-half; the completeness lemma below is the other half). -/
-def patOfIdx : Nat → Nat → List Lit
-  | 0, _ => []
-  | n + 1, j => dLit (j % 3) :: patOfIdx n (j / 3)
-
-theorem patOfIdx_length (n j : Nat) : (patOfIdx n j).length = n := by
-  induction n generalizing j with
-  | zero => simp [patOfIdx]
-  | succ n ih => simp [patOfIdx, ih]
-
-/-- The kernel-lean pattern-index list: STRUCTURALLY recursive (consumed
-lazily — core `List.range` is tail-recursive and nests the kernel's
-recursion depth), descending order (the order is immaterial). -/
-def patRange : Nat → List Nat
-  | 0 => []
-  | n + 1 => n :: patRange n
-
-theorem patRange_mem : ∀ (m j : Nat), j < m → j ∈ patRange m := by
-  intro m j hj
-  induction m with
-  | zero => exact absurd hj (Nat.not_lt_zero j)
-  | succ m ih =>
-    rcases Nat.lt_succ_iff_lt_or_eq.mp hj with h | h
-    · exact List.mem_cons_of_mem _ (ih h)
-    · exact List.mem_cons.mpr (Or.inl h)
-
-theorem all_patRange_extract {m : Nat} {q : Nat → Bool}
-    (h : (patRange m).all q = true) (j : Nat) (hj : j < m) : q j = true :=
-  all_extract q (patRange m) h j (patRange_mem m j hj)
-
-/-- The nested census's extraction: `(j / b, j % b)` decomposes every index
-below `a * b` (each half's list is short — the kernel's recursion depth
-stays bounded). -/
-theorem nested_all_extract {a b : Nat} {q : Nat → Bool}
-    (h : (patRange a).all (fun x => (patRange b).all (fun y => q (x * b + y))) = true)
-    (j : Nat) (hj : j < a * b) : q j = true := by
-  cases b with
-  | zero => exact absurd hj (by simp)
-  | succ b =>
-    have hdm0 : (j / (b + 1)) * (b + 1) + j % (b + 1) = j := by
-      rw [Nat.mul_comm]
-      exact Nat.div_add_mod j (b + 1)
-    have hx : j / (b + 1) < a := by
-      have h1 : (j / (b + 1)) * (b + 1) ≤ j := Nat.div_mul_le_self j (b + 1)
-      have h2 : (j / (b + 1)) * (b + 1) < a * (b + 1) := by omega
-      exact Nat.lt_of_mul_lt_mul_right h2
-    have hy : j % (b + 1) < b + 1 := Nat.mod_lt _ (Nat.succ_pos b)
-    have h1 := all_patRange_extract h (j / (b + 1)) hx
-    have h2 := all_patRange_extract h1 (j % (b + 1)) hy
-    rw [hdm0] at h2
-    exact h2
-
 theorem bool_ne_true {x : Bool} (h : ¬(x = true)) : x = false := by
   cases x <;> simp_all
 
-/-- The fire predicate over the OFF list (the Bool form the kernel checks). -/
+/-- The bit → literal map. -/
+def bitLit : Bool → Lit
+  | true => Lit.one
+  | false => Lit.zero
+
+/-- **THE COMMON CUBE** of two points: the patterns whose fixed literals
+agree with BOTH points — at an agree-position the literal is the common
+bit's value or `Lit.any`, at a disagree-position only `Lit.any` (the
+computationally-checked form: 2^d members, d = the agree-count). -/
+def cubeList : List Bool → List Bool → List (List Lit)
+  | [], [] => [[]]
+  | [], _ => []
+  | _ :: _, [] => []
+  | b1 :: r1, b2 :: r2 =>
+      let rest := cubeList r1 r2
+      if b1 = b2 then
+        (rest.map (fun t => bitLit b1 :: t)) ++ (rest.map (fun t => Lit.any :: t))
+      else rest.map (fun t => Lit.any :: t)
+
+/-- A literal firing on two points is `Lit.any`, or the points agree and
+the literal is the common bit's value. -/
+theorem litSat_two {l : Lit} {c d : Bool} (h1 : litSat l c = true)
+    (h2 : litSat l d = true) : l = Lit.any ∨ (l = bitLit c ∧ c = d) := by
+  cases l with
+  | any => exact Or.inl rfl
+  | one =>
+    cases c <;> cases d <;> simp [litSat] at h1 h2 ⊢ <;> simp [bitLit]
+  | zero =>
+    cases c <;> cases d <;> simp [litSat] at h1 h2 ⊢ <;> simp [bitLit]
+
+/-- **THE CUBE-MEMBERSHIP LEMMA (the spread datum's bridge):** a term
+firing on two points IS a member of their common cube. -/
+theorem cubeList_mem : ∀ (b1 b2 : List Bool) (u : List Lit),
+    u.length = b1.length → b1.length = b2.length →
+    termSat u b1 = true → termSat u b2 = true → u ∈ cubeList b1 b2 := by
+  intro b1
+  induction b1 with
+  | nil =>
+    intro b2 u hu hlen2 hf1 hf2
+    cases b2 with
+    | nil =>
+      cases u with
+      | nil => exact List.mem_cons.mpr (Or.inl rfl)
+      | cons l ls => simp [List.length_cons] at hu
+    | cons c cs => simp [List.length_cons] at hlen2
+  | cons c cs ih =>
+    intro b2 u hu hlen2 hf1 hf2
+    cases b2 with
+    | nil => simp [List.length_cons] at hlen2
+    | cons d ds =>
+      cases u with
+      | nil => simp [List.length_cons] at hu
+      | cons l ls =>
+        have h2 : termSat (l :: ls) (c :: cs) = (litSat l c && termSat ls cs) := rfl
+        rw [h2, Bool.and_eq_true] at hf1
+        have h2' : termSat (l :: ls) (d :: ds) = (litSat l d && termSat ls ds) := rfl
+        rw [h2', Bool.and_eq_true] at hf2
+        have hls : ls.length = cs.length := by
+          rw [List.length_cons, List.length_cons] at hu
+          omega
+        have hlen2' : cs.length = ds.length := by
+          rw [List.length_cons, List.length_cons] at hlen2
+          omega
+        have hmem : ls ∈ cubeList cs ds :=
+          ih ds ls hls hlen2' hf1.2 hf2.2
+        rcases litSat_two hf1.1 hf2.1 with hany | hval
+        · rw [cubeList]
+          split
+          · exact List.mem_append.mpr (Or.inr (List.mem_map.mpr ⟨ls, hmem, by rw [hany]⟩))
+          · exact List.mem_map.mpr ⟨ls, hmem, by rw [hany]⟩
+        · rw [cubeList]
+          split
+          · exact List.mem_append.mpr (Or.inl (List.mem_map.mpr ⟨ls, hmem, by rw [hval.1]⟩))
+          · next hcd => exact absurd hval.2 hcd
+
+/-- The fire predicate over an OFF list (the Bool form the kernel checks). -/
 def offFire (offl : List (List Bool)) (u : List Lit) : Bool :=
   offl.any (fun o => termSat u o)
 
@@ -173,71 +181,6 @@ theorem termSat_length {u : List Lit} {a : List Bool} (h : termSat u a = true) :
       show ls.length + 1 = bs.length + 1
       rw [this]
 
-/-- The base-3 completeness: every full-width pattern IS a `patOfIdx`. -/
-theorem exists_patOfIdx : ∀ (n : Nat) (u : List Lit), u.length = n →
-    ∃ j, j < 3 ^ n ∧ u = patOfIdx n j := by
-  intro n
-  induction n with
-  | zero =>
-    intro u hu
-    cases u with
-    | nil => exact ⟨0, by decide, rfl⟩
-    | cons b bs => exact absurd hu (by simp [List.length_cons])
-  | succ n ih =>
-    intro u hu
-    cases u with
-    | nil => exact absurd hu (by simp)
-    | cons l ls =>
-      have hls : ls.length = n := by
-        simp [List.length_cons] at hu
-        omega
-      obtain ⟨j', hj'lt, heq⟩ := ih ls hls
-      have h3 : litIdx l ≤ 2 := by cases l <;> simp [litIdx]
-      refine ⟨litIdx l + 3 * j', ?_, ?_⟩
-      · rw [Nat.pow_succ, Nat.mul_comm]
-        omega
-      · have hmod : (litIdx l + 3 * j') % 3 = litIdx l := by omega
-        have hdiv : (litIdx l + 3 * j') / 3 = j' := by omega
-        show (l :: ls) = dLit ((litIdx l + 3 * j') % 3) :: patOfIdx n ((litIdx l + 3 * j') / 3)
-        rw [hmod, hdiv, dLit_litIdx, heq]
-
-/-- The spread census's bridge: the kernel-checked nested census gives the
-unrestricted spread clause (an off-width term fires on no width-n point,
-so its filter is empty — the vacuous half). -/
-def onSpreadFire (ons : List (List Bool)) (u : List Lit) : Bool :=
-  1 < (ons.filter (fun a => termSat u a)).length
-
-theorem spread_of_chk {ons offl : List (List Bool)} {n a b : Nat}
-    (honslen : ∀ x ∈ ons, x.length = n) (hfac : 3 ^ n = a * b)
-    (hchk : (patRange a).all (fun x => (patRange b).all (fun y =>
-      spreadPred ons offl (patOfIdx n (x * b + y)))) = true) :
-    ∀ u : List Lit, onSpreadFire ons u = true → offFire offl u = true := by
-  intro u hu
-  by_cases hwn : u.length = n
-  · obtain ⟨j, hj, huj⟩ := exists_patOfIdx n u hwn
-    have hj' : j < a * b := by rw [← hfac]; exact hj
-    have hc := nested_all_extract (q := fun i => spreadPred ons offl (patOfIdx n i))
-      hchk j hj'
-    rw [← huj] at hc
-    show offFire offl u = true
-    unfold spreadPred at hc
-    rw [hu, Bool.not_true, Bool.false_or] at hc
-    exact hc
-  · exfalso
-    have hnil : (ons.filter (fun a => termSat u a)) = [] :=
-      List.filter_eq_nil_iff.mpr (fun a ha => by
-        cases hx : termSat u a with
-        | false => simp
-        | true =>
-          exfalso
-          have hl := termSat_length hx
-          rw [honslen a ha] at hl
-          exact absurd hl hwn)
-    simp [onSpreadFire, hnil] at hu
-
-def spreadPred (ons offl : List (List Bool)) (u : List Lit) : Bool :=
-  !(onSpreadFire ons u) || offFire offl u
-
 /-- The filter split (the counting identity). -/
 theorem filter_split_length (l : List (List Bool)) (t : List Lit) :
     l.length = (l.filter (fun a => termSat t a)).length +
@@ -262,12 +205,6 @@ theorem filter_split_length (l : List (List Bool)) (t : List Lit) :
       rw [h1, h2, List.length_cons, List.length_cons, ih]
       omega
 
-theorem filter_nested_le (l : List (List Bool)) (p q : List Bool → Bool) :
-    ((l.filter q).filter p).length ≤ (l.filter p).length := by
-  rw [List.filter_filter]
-  exact filter_le_len l (fun a => p a && q a) p
-    (fun x h => by rw [Bool.and_eq_true] at h; exact h.1)
-
 theorem filter_le_len (l : List (List Bool)) (p q : List Bool → Bool)
     (h : ∀ x, p x = true → q x = true) :
     (l.filter p).length ≤ (l.filter q).length := by
@@ -287,6 +224,12 @@ theorem filter_le_len (l : List (List Bool)) (p q : List Bool → Bool)
       rw [List.filter_cons_of_pos (h a hp)]
       rw [List.length_cons, List.length_cons]
       omega
+
+theorem filter_nested_le (l : List (List Bool)) (p q : List Bool → Bool) :
+    ((l.filter q).filter p).length ≤ (l.filter p).length := by
+  rw [List.filter_filter]
+  exact filter_le_len l (fun a => p a && q a) p
+    (fun x h => by rw [Bool.and_eq_true] at h; exact h.1)
 
 /-- THE COUNTING PIGEONHOLE (the resistance carrier's arithmetic): terms
 each firing on at most one ON point cover at most one ON point each (the
@@ -333,19 +276,65 @@ theorem pigeon_count (terms : List (List Lit)) :
     rw [hsplit, List.length_cons]
     omega
 
-/-- **THE RESISTANCE CARRIER (the spread datum ⟹ full-width resistance):**
-if every pattern firing on ≥ 2 ON points of cert fires on some emitted OFF
-point, then every m-term DNF with m < |ons| errs on cert — each term of a
-correct DNF is silent on every OFF point (so fires ≤ 1 ON point), and the
-pigeonhole needs ≥ |ons| > m terms. The width hypothesis is carried for
-the statement's shape and is NOT consumed (the argument is width-free).
--/
+/-- The two-distinct members of a nodup list of length ≥ 2. -/
+theorem two_distinct_of_ge2 {α : Type} [DecidableEq α] {l : List α}
+    (hnd : l.Nodup) (h : 1 < l.length) :
+    ∃ x y, x ∈ l ∧ y ∈ l ∧ x ≠ y := by
+  cases l with
+  | nil => simp at h
+  | cons x xs =>
+    cases xs with
+    | nil => simp at h
+    | cons y ys =>
+      have h1 : x ∉ (y :: ys) := (List.nodup_cons.mp hnd).1
+      refine ⟨x, y, by simp, List.mem_cons_of_mem _ (by simp), ?_⟩
+      intro hxy
+      rw [← hxy] at h1
+      exact absurd (by simp : x ∈ x :: ys) h1
+
+theorem nodup_filter {α : Type} [DecidableEq α] (p : α → Bool) (l : List α)
+    (h : l.Nodup) : (l.filter p).Nodup := by
+  induction l with
+  | nil => simp
+  | cons a as ih =>
+    cases hp : p a with
+    | false =>
+      rw [List.filter_cons_of_neg (by simp [hp])]
+      exact ih ((List.nodup_cons.mp h).2)
+    | true =>
+      rw [List.filter_cons_of_pos hp]
+      exact List.nodup_cons.mpr
+        ⟨fun hmem => (List.nodup_cons.mp h).1 (List.mem_of_mem_filter hmem),
+          ih ((List.nodup_cons.mp h).2)⟩
+
+theorem two_of_filter_ge2 {ons : List (List Bool)} {u : List Lit}
+    (hnd : ons.Nodup)
+    (h : 1 < (ons.filter (fun a => termSat u a)).length) :
+    ∃ b1 b2, b1 ∈ ons ∧ b2 ∈ ons ∧ b1 ≠ b2 ∧
+      termSat u b1 = true ∧ termSat u b2 = true := by
+  have hndf : (ons.filter (fun a => termSat u a)).Nodup := nodup_filter _ _ hnd
+  obtain ⟨x, y, hx, hy, hxy⟩ := two_distinct_of_ge2 hndf h
+  refine ⟨x, y, ?_, ?_, hxy, ?_, ?_⟩
+  · exact (List.mem_filter.mp hx).1
+  · exact (List.mem_filter.mp hy).1
+  · exact (List.mem_filter.mp hx).2
+  · exact (List.mem_filter.mp hy).2
+
+/-- **THE RESISTANCE CARRIER (the pairwise spread datum ⟹ full-width
+resistance):** if every pattern firing on two DISTINCT ON points of cert
+fires on some emitted OFF point, then every m-term DNF with m < |ons| errs
+on cert — each term of a correct DNF is silent on every OFF point (so fires
+≤ 1 ON point), and the pigeonhole needs ≥ |ons| > m terms. The width
+hypothesis is carried for the statement's shape and is NOT consumed (the
+argument is width-free). -/
 theorem resistsFullwidth_of_onSpread {cert : List (List Bool)}
     {ons offl : List (List Bool)} {m n : Nat}
+    (hnd : ons.Nodup)
     (hons : ∀ a ∈ ons, a ∈ cert ∧ satOfBits a = true)
     (hoffl : ∀ o ∈ offl, o ∈ cert ∧ satOfBits o = false)
     (hcard : m < ons.length)
-    (hspread : ∀ u : List Lit, onSpreadFire ons u = true → offFire offl u = true) :
+    (hspread : ∀ u : List Lit, ∀ b1 ∈ ons, ∀ b2 ∈ ons, b1 ≠ b2 →
+      termSat u b1 = true → termSat u b2 = true → offFire offl u = true) :
     ResistsFullwidth cert m n := by
   intro terms hlen _
   by_contra hno
@@ -362,10 +351,9 @@ theorem resistsFullwidth_of_onSpread {cert : List (List Bool)}
   have h1 : ∀ t ∈ terms, (ons.filter (fun a => termSat t a)).length ≤ 1 := by
     intro t ht
     by_contra h2len
-    have hfire : onSpreadFire ons t = true := by
-      simp only [onSpreadFire, decide_eq_true_eq]
-      omega
-    obtain ⟨o, ho, hfireo⟩ := offFire_mem (hspread t hfire)
+    have hge : 1 < (ons.filter (fun a => termSat t a)).length := by omega
+    obtain ⟨b1, b2, hm1, hm2, hne, hf1, hf2⟩ := two_of_filter_ge2 hnd hge
+    obtain ⟨o, ho, hfireo⟩ := offFire_mem (hspread t b1 hm1 b2 hm2 hne hf1 hf2)
     obtain ⟨ha_mem, ha_lab⟩ := hoffl o ho
     have h0 := hsil t ht o ha_mem (by rw [ha_lab])
     rw [h0] at hfireo
@@ -463,6 +451,8 @@ theorem partA8_2 :
     (A8_2.all (fun a => (ons8_2.any (fun b => b == a)) || (offl8_2.any (fun b => b == a)))) = true :=
   by decide
 
+theorem ndA8_2 : ons8_2.Nodup := by decide
+
 theorem sepA8_2 : mutSepB A8_2 = true := by decide
 
 theorem A28_2_uniform : (A28_2.all (fun a => a.length == 8)) = true := by decide
@@ -477,6 +467,8 @@ theorem partA28_2 :
     (A28_2.all (fun a => (ons28_2.any (fun b => b == a)) || (offl28_2.any (fun b => b == a)))) = true :=
   by decide
 
+theorem ndA28_2 : ons28_2.Nodup := by decide
+
 theorem sepA28_2 : mutSepB A28_2 = true := by decide
 
 theorem oncount8_2 : 2 < ons8_2.length := by decide
@@ -487,75 +479,252 @@ theorem hon8_2 : ∃ a ∈ A8_2, satOfBits a = true := by decide
 
 theorem hon28_2 : ∃ a ∈ A28_2, satOfBits a = true := by decide
 
-/-- **THE SPREAD CENSUS for the run's full A (kernel-checked):** over the
-WHOLE 3^8 pattern census (nested — the kernel-lean form): no pattern
-fires on ≥ 2 ON points of A8_2 without firing on some OFF point. -/
-theorem spread8_2 :
-    (patRange (3 ^ 4)).all (fun x => (patRange (3 ^ 4)).all (fun y =>
-      spreadPred ons8_2 offl8_2 (patOfIdx 8 (x * 3 ^ 4 + y)))) = true :=
+def onA8_2_0 : List Bool := [false, true, false, false, false, false, false, false]
+def onA8_2_1 : List Bool := [true, false, false, false, false, false, false, false]
+def onA8_2_2 : List Bool := [true, false, true, false, false, true, false, false]
+
+/-- **THE PAIRWISE SPREAD CHECK (A, points 0,1,
+kernel-checked):** every member of the two ON points' common
+cube fires on some OFF point — so no pattern fires on BOTH ON
+points silently. -/
+theorem cubechk8_2_A_0_1 :
+    (cubeList onA8_2_0 onA8_2_1).all
+      (fun u => offFire offl8_2 u) = true :=
   by decide
 
-/-- **THE SPREAD CENSUS for the next rung's full A' (kernel-checked):**
-the same datum at the bank's (n, 3) run — the upgrade's resistance
-carrier. -/
-theorem spread28_2 :
-    (patRange (3 ^ 4)).all (fun x => (patRange (3 ^ 4)).all (fun y =>
-      spreadPred ons28_2 offl28_2 (patOfIdx 8 (x * 3 ^ 4 + y)))) = true :=
+theorem pairchk8_2_A_0_1 :
+    ∀ u : List Lit, termSat u onA8_2_0 = true →
+      termSat u onA8_2_1 = true → offl8_2 u = true :=
+  by
+  intro u hf1 hf2
+  have hmem : u ∈ cubeList onA8_2_0 onA8_2_1 :=
+    cubeList_mem _ _ u (termSat_length hf1) (by rfl) hf1 hf2
+  exact all_extract (fun u => offFire offl8_2 u) _
+    cubechk8_2_A_0_1 u hmem
+
+/-- **THE PAIRWISE SPREAD CHECK (A, points 0,2,
+kernel-checked):** every member of the two ON points' common
+cube fires on some OFF point — so no pattern fires on BOTH ON
+points silently. -/
+theorem cubechk8_2_A_0_2 :
+    (cubeList onA8_2_0 onA8_2_2).all
+      (fun u => offFire offl8_2 u) = true :=
   by decide
 
-theorem honsA8_2 : ∀ a ∈ ons8_2, a ∈ A8_2 ∧ satOfBits a = true :=
+theorem pairchk8_2_A_0_2 :
+    ∀ u : List Lit, termSat u onA8_2_0 = true →
+      termSat u onA8_2_2 = true → offl8_2 u = true :=
   by
-  intro a ha
-  have hh := all_extract (fun a => (A8_2.any (fun b => b == a)) && (satOfBits a == true))
-    ons8_2 partA8_2.1 a ha
-  rw [Bool.and_eq_true] at hh
-  obtain ⟨b, hb, hba⟩ := List.any_eq_true.mp hh.1
-  rw [beq_iff_eq] at hba
-  exact ⟨hba ▸ hb, beq_iff_eq.mp hh.2⟩
+  intro u hf1 hf2
+  have hmem : u ∈ cubeList onA8_2_0 onA8_2_2 :=
+    cubeList_mem _ _ u (termSat_length hf1) (by rfl) hf1 hf2
+  exact all_extract (fun u => offFire offl8_2 u) _
+    cubechk8_2_A_0_2 u hmem
 
-theorem hofflA8_2 : ∀ o ∈ offl8_2, o ∈ A8_2 ∧ satOfBits o = false :=
-  by
-  intro o ho
-  have hh := all_extract (fun o => (A8_2.any (fun b => b == o)) && (satOfBits o == false))
-    offl8_2 partA8_2.2.1 o ho
-  rw [Bool.and_eq_true] at hh
-  obtain ⟨b, hb, hbo⟩ := List.any_eq_true.mp hh.1
-  rw [beq_iff_eq] at hbo
-  exact ⟨hbo ▸ hb, beq_iff_eq.mp hh.2⟩
+/-- **THE PAIRWISE SPREAD CHECK (A, points 1,2,
+kernel-checked):** every member of the two ON points' common
+cube fires on some OFF point — so no pattern fires on BOTH ON
+points silently. -/
+theorem cubechk8_2_A_1_2 :
+    (cubeList onA8_2_1 onA8_2_2).all
+      (fun u => offFire offl8_2 u) = true :=
+  by decide
 
-theorem honsA28_2 : ∀ a ∈ ons28_2, a ∈ A28_2 ∧ satOfBits a = true :=
+theorem pairchk8_2_A_1_2 :
+    ∀ u : List Lit, termSat u onA8_2_1 = true →
+      termSat u onA8_2_2 = true → offl8_2 u = true :=
   by
-  intro a ha
-  have hh := all_extract (fun a => (A28_2.any (fun b => b == a)) && (satOfBits a == true))
-    ons28_2 partA28_2.1 a ha
-  rw [Bool.and_eq_true] at hh
-  obtain ⟨b, hb, hba⟩ := List.any_eq_true.mp hh.1
-  rw [beq_iff_eq] at hba
-  exact ⟨hba ▸ hb, beq_iff_eq.mp hh.2⟩
+  intro u hf1 hf2
+  have hmem : u ∈ cubeList onA8_2_1 onA8_2_2 :=
+    cubeList_mem _ _ u (termSat_length hf1) (by rfl) hf1 hf2
+  exact all_extract (fun u => offFire offl8_2 u) _
+    cubechk8_2_A_1_2 u hmem
 
-theorem hofflA28_2 : ∀ o ∈ offl28_2, o ∈ A28_2 ∧ satOfBits o = false :=
+theorem hspreadA8_2 : ∀ u : List Lit, ∀ b1 ∈ ons8_2, ∀ b2 ∈ ons8_2,
+    b1 ≠ b2 → termSat u b1 = true → termSat u b2 = true → offl8_2 u = true :=
   by
-  intro o ho
-  have hh := all_extract (fun o => (A28_2.any (fun b => b == o)) && (satOfBits o == false))
-    offl28_2 partA28_2.2.1 o ho
-  rw [Bool.and_eq_true] at hh
-  obtain ⟨b, hb, hbo⟩ := List.any_eq_true.mp hh.1
-  rw [beq_iff_eq] at hbo
-  exact ⟨hbo ▸ hb, beq_iff_eq.mp hh.2⟩
+  intro u b1 hb1 b2 hb2 hne hf1 hf2
+  simp only [ons8_2, List.mem_cons] at hb1 hb2
+    rcases hb1 with rfl | rfl | rfl | hb1
+      rcases hb2 with rfl | rfl | rfl | hb2
+        exact absurd hne rfl
+        exact pairchk8_2_A_0_1 u hf1 hf2
+        exact pairchk8_2_A_0_2 u hf1 hf2
+      exact absurd hb2 List.not_mem_nil
+      rcases hb2 with rfl | rfl | rfl | hb2
+        exact pairchk8_2_A_0_1 u hf2 hf1
+        exact absurd hne rfl
+        exact pairchk8_2_A_1_2 u hf1 hf2
+      exact absurd hb2 List.not_mem_nil
+      rcases hb2 with rfl | rfl | rfl | hb2
+        exact pairchk8_2_A_0_2 u hf2 hf1
+        exact pairchk8_2_A_1_2 u hf2 hf1
+        exact absurd hne rfl
+      exact absurd hb2 List.not_mem_nil
+    exact absurd hb1 List.not_mem_nil
+
+def onA28_2_0 : List Bool := [false, true, false, false, false, false, false, false]
+def onA28_2_1 : List Bool := [true, false, false, false, false, false, false, false]
+def onA28_2_2 : List Bool := [true, false, true, false, false, true, false, false]
+def onA28_2_3 : List Bool := [true, false, true, false, true, false, false, false]
+
+/-- **THE PAIRWISE SPREAD CHECK (A2, points 0,1,
+kernel-checked):** every member of the two ON points' common
+cube fires on some OFF point — so no pattern fires on BOTH ON
+points silently. -/
+theorem cubechk8_2_A2_0_1 :
+    (cubeList onA28_2_0 onA28_2_1).all
+      (fun u => offFire offl28_2 u) = true :=
+  by decide
+
+theorem pairchk8_2_A2_0_1 :
+    ∀ u : List Lit, termSat u onA28_2_0 = true →
+      termSat u onA28_2_1 = true → offl28_2 u = true :=
+  by
+  intro u hf1 hf2
+  have hmem : u ∈ cubeList onA28_2_0 onA28_2_1 :=
+    cubeList_mem _ _ u (termSat_length hf1) (by rfl) hf1 hf2
+  exact all_extract (fun u => offFire offl28_2 u) _
+    cubechk8_2_A2_0_1 u hmem
+
+/-- **THE PAIRWISE SPREAD CHECK (A2, points 0,2,
+kernel-checked):** every member of the two ON points' common
+cube fires on some OFF point — so no pattern fires on BOTH ON
+points silently. -/
+theorem cubechk8_2_A2_0_2 :
+    (cubeList onA28_2_0 onA28_2_2).all
+      (fun u => offFire offl28_2 u) = true :=
+  by decide
+
+theorem pairchk8_2_A2_0_2 :
+    ∀ u : List Lit, termSat u onA28_2_0 = true →
+      termSat u onA28_2_2 = true → offl28_2 u = true :=
+  by
+  intro u hf1 hf2
+  have hmem : u ∈ cubeList onA28_2_0 onA28_2_2 :=
+    cubeList_mem _ _ u (termSat_length hf1) (by rfl) hf1 hf2
+  exact all_extract (fun u => offFire offl28_2 u) _
+    cubechk8_2_A2_0_2 u hmem
+
+/-- **THE PAIRWISE SPREAD CHECK (A2, points 0,3,
+kernel-checked):** every member of the two ON points' common
+cube fires on some OFF point — so no pattern fires on BOTH ON
+points silently. -/
+theorem cubechk8_2_A2_0_3 :
+    (cubeList onA28_2_0 onA28_2_3).all
+      (fun u => offFire offl28_2 u) = true :=
+  by decide
+
+theorem pairchk8_2_A2_0_3 :
+    ∀ u : List Lit, termSat u onA28_2_0 = true →
+      termSat u onA28_2_3 = true → offl28_2 u = true :=
+  by
+  intro u hf1 hf2
+  have hmem : u ∈ cubeList onA28_2_0 onA28_2_3 :=
+    cubeList_mem _ _ u (termSat_length hf1) (by rfl) hf1 hf2
+  exact all_extract (fun u => offFire offl28_2 u) _
+    cubechk8_2_A2_0_3 u hmem
+
+/-- **THE PAIRWISE SPREAD CHECK (A2, points 1,2,
+kernel-checked):** every member of the two ON points' common
+cube fires on some OFF point — so no pattern fires on BOTH ON
+points silently. -/
+theorem cubechk8_2_A2_1_2 :
+    (cubeList onA28_2_1 onA28_2_2).all
+      (fun u => offFire offl28_2 u) = true :=
+  by decide
+
+theorem pairchk8_2_A2_1_2 :
+    ∀ u : List Lit, termSat u onA28_2_1 = true →
+      termSat u onA28_2_2 = true → offl28_2 u = true :=
+  by
+  intro u hf1 hf2
+  have hmem : u ∈ cubeList onA28_2_1 onA28_2_2 :=
+    cubeList_mem _ _ u (termSat_length hf1) (by rfl) hf1 hf2
+  exact all_extract (fun u => offFire offl28_2 u) _
+    cubechk8_2_A2_1_2 u hmem
+
+/-- **THE PAIRWISE SPREAD CHECK (A2, points 1,3,
+kernel-checked):** every member of the two ON points' common
+cube fires on some OFF point — so no pattern fires on BOTH ON
+points silently. -/
+theorem cubechk8_2_A2_1_3 :
+    (cubeList onA28_2_1 onA28_2_3).all
+      (fun u => offFire offl28_2 u) = true :=
+  by decide
+
+theorem pairchk8_2_A2_1_3 :
+    ∀ u : List Lit, termSat u onA28_2_1 = true →
+      termSat u onA28_2_3 = true → offl28_2 u = true :=
+  by
+  intro u hf1 hf2
+  have hmem : u ∈ cubeList onA28_2_1 onA28_2_3 :=
+    cubeList_mem _ _ u (termSat_length hf1) (by rfl) hf1 hf2
+  exact all_extract (fun u => offFire offl28_2 u) _
+    cubechk8_2_A2_1_3 u hmem
+
+/-- **THE PAIRWISE SPREAD CHECK (A2, points 2,3,
+kernel-checked):** every member of the two ON points' common
+cube fires on some OFF point — so no pattern fires on BOTH ON
+points silently. -/
+theorem cubechk8_2_A2_2_3 :
+    (cubeList onA28_2_2 onA28_2_3).all
+      (fun u => offFire offl28_2 u) = true :=
+  by decide
+
+theorem pairchk8_2_A2_2_3 :
+    ∀ u : List Lit, termSat u onA28_2_2 = true →
+      termSat u onA28_2_3 = true → offl28_2 u = true :=
+  by
+  intro u hf1 hf2
+  have hmem : u ∈ cubeList onA28_2_2 onA28_2_3 :=
+    cubeList_mem _ _ u (termSat_length hf1) (by rfl) hf1 hf2
+  exact all_extract (fun u => offFire offl28_2 u) _
+    cubechk8_2_A2_2_3 u hmem
+
+theorem hspreadA28_2 : ∀ u : List Lit, ∀ b1 ∈ ons28_2, ∀ b2 ∈ ons28_2,
+    b1 ≠ b2 → termSat u b1 = true → termSat u b2 = true → offl28_2 u = true :=
+  by
+  intro u b1 hb1 b2 hb2 hne hf1 hf2
+  simp only [ons28_2, List.mem_cons] at hb1 hb2
+    rcases hb1 with rfl | rfl | rfl | rfl | hb1
+      rcases hb2 with rfl | rfl | rfl | rfl | hb2
+        exact absurd hne rfl
+        exact pairchk8_2_A2_0_1 u hf1 hf2
+        exact pairchk8_2_A2_0_2 u hf1 hf2
+        exact pairchk8_2_A2_0_3 u hf1 hf2
+      exact absurd hb2 List.not_mem_nil
+      rcases hb2 with rfl | rfl | rfl | rfl | hb2
+        exact pairchk8_2_A2_0_1 u hf2 hf1
+        exact absurd hne rfl
+        exact pairchk8_2_A2_1_2 u hf1 hf2
+        exact pairchk8_2_A2_1_3 u hf1 hf2
+      exact absurd hb2 List.not_mem_nil
+      rcases hb2 with rfl | rfl | rfl | rfl | hb2
+        exact pairchk8_2_A2_0_2 u hf2 hf1
+        exact pairchk8_2_A2_1_2 u hf2 hf1
+        exact absurd hne rfl
+        exact pairchk8_2_A2_2_3 u hf1 hf2
+      exact absurd hb2 List.not_mem_nil
+      rcases hb2 with rfl | rfl | rfl | rfl | hb2
+        exact pairchk8_2_A2_0_3 u hf2 hf1
+        exact pairchk8_2_A2_1_3 u hf2 hf1
+        exact pairchk8_2_A2_2_3 u hf2 hf1
+        exact absurd hne rfl
+      exact absurd hb2 List.not_mem_nil
+    exact absurd hb1 List.not_mem_nil
 
 /-- **hcert's HONEST DISCHARGE:** the run's FULL A-set carries the
 rung-2 invariant — uniformity + separation (kernel-checked) + the
-resistance via the spread census and the pigeonhole (|ON| = s+1 > s). -/
+resistance via the pairwise spread checks and the pigeonhole
+(|ON| = s+1 > s). -/
 theorem hcertA8_2 : B5C.CertInvC 2 8 A8_2 :=
   by
     refine ⟨A8_2_uniform_mem, mutSep_of_mutSepB A8_2 sepA8_2, ?_⟩
     exact resistsC_of_resistsFullwidth A8_2_uniform_mem hon8_2
-      (resistsFullwidth_of_onSpread (hons := honsA8_2) (hoffl := hofflA8_2)
-        (hcard := oncount8_2)
-        (hspread := spread_of_chk (n := 8) (a := 3 ^ 4) (b := 3 ^ 4)
-          (honslen := fun x hx => A8_2_uniform_mem x (honsA8_2 x hx).1)
-          (hfac := by rfl)
-          spread8_2))
+      (resistsFullwidth_of_onSpread (hnd := ndA8_2) (hons := honsA8_2)
+        (hoffl := hofflA8_2) (hcard := oncount8_2)
+        (hspread := hspreadA8_2))
 
 /-- **THE UPGRADE'S RESISTANCE RECEIPT:** the NEXT rung's full A-set
 carries the rung-3 invariant — the same route (|ON(A')| = s+2 >
@@ -564,12 +733,9 @@ theorem hcertA28_2 : B5C.CertInvC 3 8 A28_2 :=
   by
     refine ⟨A28_2_uniform_mem, mutSep_of_mutSepB A28_2 sepA28_2, ?_⟩
     exact resistsC_of_resistsFullwidth A28_2_uniform_mem hon28_2
-      (resistsFullwidth_of_onSpread (hons := honsA28_2) (hoffl := hofflA28_2)
-        (hcard := oncount28_2)
-        (hspread := spread_of_chk (n := 8) (a := 3 ^ 4) (b := 3 ^ 4)
-          (honslen := fun x hx => A28_2_uniform_mem x (honsA28_2 x hx).1)
-          (hfac := by rfl)
-          spread28_2))
+      (resistsFullwidth_of_onSpread (hnd := ndA28_2) (hons := honsA28_2)
+        (hoffl := hofflA28_2) (hcard := oncount28_2)
+        (hspread := hspreadA28_2))
 
 /-- **trackInvC8_2_uncond — THE UNCONDITIONAL WINDOW STEP:** the
 S0 loop's corrected invariant at rung 3, closed with NO
@@ -584,8 +750,8 @@ recorded head FIRES at the OFF-labeled pick. -/
 theorem headsfire8_2 : (heads8_2.all (fun t => termSat t p8_2)) = true :=
   by decide
 
-/-- **THE DnfDatum LOAD, DISCHARGED:** Block5w's hypothesis-form
-datum holds — via the heads-fire mechanism. -/
+/-- **THE DnfDatum LOAD, DISCHARGED:** Block5w's hypothesis-form datum
+holds — via the heads-fire mechanism. -/
 theorem dnfDatum8_2 : DnfDatum8_2 :=
   misclassAtPH_of_heads_fire (hoffp := pick8_2_off) (hfire := headsfire8_2)
 
