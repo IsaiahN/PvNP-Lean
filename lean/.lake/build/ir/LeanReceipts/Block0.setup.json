@@ -1,0 +1,9 @@
+{"plugins": [],
+ "package": "LeanReceipts",
+ "options": {},
+ "name": "LeanReceipts.Block0",
+ "isModule": false,
+ "importArts":
+ {"LeanReceipts.Statement":
+  [["C:\\Users\\Admin\\Desktop\\decode\\PvNP-Lean\\lean\\.lake\\build\\lib\\lean\\LeanReceipts\\Statement.olean"]]},
+ "dynlibs": []}

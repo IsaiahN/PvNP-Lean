@@ -19851,3 +19851,53 @@ pivots. THE BOARD: Block5q + Block5x + G2/Block5y + the
 NAT-premise check + the coupling question + Block5z - SIX
 tracks (the analysis sessions light, the compiles heavy).
 - No P vs NP claim. Circle unchanged.
+
+RUN 552 - SUBAGENT THE NAT-PREMISE CHECK LANDED (the bank
+verified: record/data/nat_premise_rungs.json, 38 KB, 06:17 +
+the byte-identical mirror; the instrument nat_premise_rungs.py,
+rows-only, no 3^n enumeration) - K6'S DOCUMENTED UNBUNDLE
+FOLLOW-UP ANSWERED. THE PREMISE'S EXACT FORM: lpPackingOptimal
+(Block2 section-10.0, the NAT-list form: no feasible natural-
+number assignment beats the fractional dual's mass) - consumed
+by stall_failure_explained_lp as hLPopt with hfrac as the
+data-side rung receipt. THE METHOD: the rows' own certified LP
+optima (the holds side: every NAT assignment is a real
+nonnegative assignment, so the row's nu bounds every feasible
+NAT assignment - mass(w') <= nu) + THE BIND TEST (the scaled
+dual is itself a feasible NAT assignment iff every positive
+weight is half-integral; then mass = M = 2*nu exactly - the
+premise's inequality is an EQUALITY at a class member).
+***THE VERDICT: THE NAT-PREMISE IS NON-VACUOUS AT EVERY REAL
+RUNG - 29/29 HOLD WITH CONTENT, 29/29 BIND, 0 SLACK-OPEN.***
+At every real rung the fractional dual is half-integral
+(denominators 1 and 2 only - the rows' internal apparent
+anomaly at n16 s=9/11/13 resolved as ZERO-WEIGHT entries, not
+sub-half weights), so the scaled dual is a member of the
+quantifier class with mass exactly M = 2*nu. WHAT IT PRICES:
+the stall edge sits EXACTLY ONE MASS-UNIT above the attainable
+top (M attained, M+1 unreachable by the row LP-optimality
+datum over the real superset) - the fractional stall-side's
+completion priced EXACTLY, no slack to hide the boundary in -
+the sense in which K6 called this the boundary's exact check.
+THE HONEST SPLIT (the parity receipt, not the premise): hfrac
+(nu = s + 1/2) matches only 6/29 rungs (n14 s=16,18,19,24;
+n16 s=12,14) - the rungs where the full
+stall_failure_explained_lp hypothesis set instantiates at the
+row's own (s,nu); the margin-1 rungs bind the premise
+identically but do not satisfy the parity identity at their
+own s - RUNG-SELECTIVE BY ARITHMETIC, never a defect of the
+premise itself. THE FILTER STATUS: banked data verdicts; the
+rows' nu consumed as the certified LP-optimality datum; the
+attainment ILP remainder named but not needed (0 slack-open).
+THE FREED SLOT -> THE WALLS' KERNEL FORMS SPAWNED
+(ses_dbf025755ffeYLOA691gHOwDbI: Block5aa.lean - THE S=1
+WALL'S NOT-FORM (no supply at (6,1)/(8,1) over the census
+w<=2 class, the 48/72 dodgers kernel-checked, the size check
+first) + THE W=1 RE-OPENING (the A5 window's track-own class
+supplied at every rung) + THE PAIRED STATEMENT (the wall is
+CLASS-SCOPED: blocked at w<=2, supplied at w=1, both
+kernel-checked) - upgrading the named wall from instrument-
+side to kernel-side). THE BOARD: Block5q + Block5x + G2/
+Block5y + Block5z + the coupling question + Block5aa - SIX
+tracks.
+- No P vs NP claim. Circle unchanged.

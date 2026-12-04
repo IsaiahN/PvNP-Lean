@@ -234,8 +234,7 @@ structurally; U_PARAM's s-axis). -/
 theorem g2_forced_leaf_supply (cert : List (List Bool)) (a p : List Bool) (s w : Nat)
     (ha : a ∈ cert) (hsatA : satOfBits a = true) (hsatP : satOfBits p = false)
     (hforce : G2Forced cert w a p) : OrFnDatumW w s cert p := by
-  intro L hlen hsupp hcor
-  intro hcon
+  intro L hlen hsupp hcor hcon
   have hfireL : L.any (fun g => midEvalR g a) = true := (hcor a ha).trans hsatA
   obtain ⟨g, hg, hgfire⟩ := List.any_eq_true.mp hfireL
   have hsil : ∀ b ∈ cert, satOfBits b = false → midEvalR g b = false := by
@@ -254,3 +253,186 @@ theorem g2_forced_leaf_supply_all_rungs (cert : List (List Bool)) (a p : List Bo
     (ha : a ∈ cert) (hsatA : satOfBits a = true) (hsatP : satOfBits p = false)
     (hforce : G2Forced cert w a p) : ∀ s : Nat, OrFnDatumW w s cert p :=
   fun s => g2_forced_leaf_supply cert a p s w ha hsatA hsatP hforce
+
+/-! ### 4. THE RE-SCOPED UNIFORM CONDITIONAL
+
+THE PIN'S REPAIR AT THE DAG LEVEL: B5U's `SelDagOne` quantifies support-FREE
+(every (s+1)-gate DAG, any support) — exactly the clause the scoping finding
+shows FALSE whenever a cert-correct class exists (§5 exhibits it). The
+scoped one clause adds the support hypothesis the resistance clause's own
+quantifier ALREADY carries (`ResistsDag` quantifies `dagSupportW c w`), so
+the scoped datum drives the SAME step at the SAME strength — no banked proof
+is weakened, the hypothesis is named. -/
+
+/-- **THE SCOPED ONE CLAUSE (`SelDagOneW w` — the repair's form):** every
+cert-correct (s+1)-gate DAG circuit WITH SUPPORT ≤ w errs at the entering
+point. -/
+def SelDagOneW (w s _n : Nat) (cert : List (List Bool)) (p : List Bool) : Prop :=
+  ∀ c : Ac0Dag, dagSize c = s + 1 → dagSupportW c w →
+    defeatsDag cert c → evalDag c p ≠ satOfBits p
+
+/-- A support-bounded DAG's reachable-leaf pool rides the scope: every
+reachable leaf's wire-support is ≤ w (`reachLeafList_mem` + `atIdx_mem` —
+the reachable leaves ARE the DAG's gates). -/
+theorem reachLeafList_supportW (c : Ac0Dag) (w : Nat) (hsupp : dagSupportW c w) :
+    ∀ g ∈ reachLeafList c, g.wires.length ≤ w := by
+  intro g hg
+  obtain ⟨k, hk, _, hkG⟩ := reachLeafList_mem c hg
+  have h0 : atIdx c.gates k ∈ c.gates := atIdx_mem c.gates k hk
+  rw [hkG] at h0
+  exact hsupp (DagGate.leaf g) h0
+
+/-- **THE SCOPED CLASS-EXACT TRANSFER (PROVEN):** the scoped OR-function
+datum supplies the scoped one clause — the DAG-level transfer with the
+support scope added (`dag_function_identity` + the leaf-count bound + the
+scope lemma above), the mirror of B5V's `misclass_class_exact`. -/
+theorem selDagOneW_of_orFnDatumW (s w _n : Nat) (cert : List (List Bool)) (p : List Bool)
+    (hor : OrFnDatumW w s cert p) : SelDagOneW w s _n cert p := by
+  intro c hsize hsupp hcor
+  have hcor' : ∀ a ∈ cert, orEvalR (reachLeafList c) a = satOfBits a :=
+    fun a ha => (dag_function_identity c a).symm.trans (hcor a ha)
+  have hne := hor (reachLeafList c) (reachLeafList_length_le c s hsize)
+    (reachLeafList_supportW c w hsupp) hcor'
+  rw [dag_function_identity c p]
+  exact hne
+
+/-- **THE SCOPED STEP (PROVEN — `certInvDag_extend_one`'s mirror with the
+support scope carried):** the ONE scoped clause alone (plus freshness and
+length) closes the step `CertInvDag s w n cert → CertInvDag (s+1) w n
+(cert ++ [p])`. The dichotomy (`defeatsDag_or_errsOnDag`) is
+class-independent; in the cert-correct half the quantified circuit's
+`dagSupportW` hypothesis is exactly what the scoped clause consumes. -/
+theorem certInvDag_extend_oneW (cert : List (List Bool)) (s w n : Nat) (p : List Bool)
+    (hcert : CertInvDag s w n cert) (hp : p ∉ cert) (hplen : p.length = n)
+    (hdata : SelDagOneW w s n cert p) :
+    CertInvDag (s + 1) w n (cert ++ [p]) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro a ha
+    rcases List.mem_append.mp ha with ha | ha
+    · exact hcert.1 a ha
+    · rw [List.mem_singleton] at ha
+      rw [ha]
+      exact hplen
+  · refine Step.sep_extend_last cert hcert.2.1 p (fun b hb => ?_)
+    refine Step.offSeparated_of_ne (fun he => ?_)
+    apply hp
+    rw [he]
+    exact hb
+  · unfold ResistsDag
+    intro c hsize hsupp hwidth
+    rcases defeatsDag_or_errsOnDag cert c with hcor | ⟨a, ha, hne⟩
+    · exact ⟨p, by simp, hdata c hsize hsupp hcor⟩
+    · exact ⟨a, List.mem_append.mpr (Or.inl ha), hne⟩
+
+/-- **THE RE-SCOPED UNIFORM CONDITIONAL (the assembly, PROVEN):** if the
+FORCED datum holds at a (cert, w) family member — an ON point `a` of the
+invariant cert forcing the fresh OFF point `p` — the uniform discharge
+follows AT EVERY RUNG s (the conditional composes §3's ∀-over-s collapse
+with the scoped transfer and the scoped step).
+
+THE s=1 WALL, NAMED (the honest boundary, exactly as the ledger says): the
+hypothesis is DATA — at the emitted windows it is SUPPLIED at the
+cert-correct rungs (§6 banks it at (6,2) and at the A5 w=1 windows) and it
+READS EMPTY at the (6,1)/(8,1) w=2 walls (§6 banks the entering-point
+∅-reading as dodger exhibits). The conditional is never claimed as a
+uniform supply: the U_CERT remainder (some ON point satisfies FORCED at
+every invariant cert — the cert-shape universal) is G4's territory, NOT
+claimed here. -/
+theorem g2_uniform_conditional (cert : List (List Bool)) (s w n : Nat) (p : List Bool)
+    (hcert : CertInvDag s w n cert) (hp : p ∉ cert) (hplen : p.length = n)
+    (hsatP : satOfBits p = false)
+    (hsup : ∃ a ∈ cert, satOfBits a = true ∧ G2Forced cert w a p) :
+    CertInvDag (s + 1) w n (cert ++ [p]) := by
+  obtain ⟨a, ha, hsatA, hf⟩ := hsup
+  exact certInvDag_extend_oneW cert s w n p hcert hp hplen
+    (selDagOneW_of_orFnDatumW s w n cert p
+      (g2_forced_leaf_supply cert a p s w ha hsatA hsatP hf))
+
+/-! ### 5. THE TRIVIAL-DODGER EXHIBIT (F-G2c, the falsifier-as-theorem)
+
+THE SCOPING FINDING, kernel-checked at the banked window (6,2): the
+support-FREE clause (`B5V.OrFnDatum` as written) is UNSATISFIABLE-as-
+quantified there — exhibited twice, with the pin's two dodgers:
+1. the TRIVIAL dodger: a single leaf with support = ALL 6 wires realizes
+   the cert labeling extended by any value at the fresh points;
+2. the STRUCTURED 2-leaf dodger (supports {0,1,2} and {0,1}): its head
+   leaf's support is 3 > w = 2, so it ESCAPES the scoped class — the reason
+   the support-scope repair is the correct shape. -/
+
+/-- The trivial dodger leaf at (6,2): support = all 6 wires; the table
+fires exactly on the three ON cert points' rows (16 = 010000, 24 = 011000,
+32 = 100000) — silent on the OFF points (0 = 000000, 40 = 101000) and on
+the entering point (48 = 110000). The pin's exhibit, verbatim. -/
+def dodgerLeaf6 : MidRich :=
+  MidRich.mk [0, 1, 2, 3, 4, 5]
+    [false, false, false, false, false, false, false, false,
+     false, false, false, false, false, false, false, false,
+     true, false, false, false, false, false, false, false,
+     true, false, false, false, false, false, false, false,
+     true, false, false, false, false, false, false, false,
+     false, false, false, false, false, false, false, false,
+     false, false, false, false, false, false, false, false,
+     false, false, false, false, false, false, false, false]
+    (by decide) (by decide)
+
+theorem dodgerLeaf6_cert_correct : ∀ a ∈ cert6, orEvalR [dodgerLeaf6] a = satOfBits a := by
+  intro a ha
+  rcases List.mem_cons.mp ha with rfl | ha
+  · decide
+  · rcases List.mem_cons.mp ha with rfl | ha
+    · decide
+    · rcases List.mem_cons.mp ha with rfl | ha
+      · decide
+      · rcases List.mem_cons.mp ha with rfl | ha
+        · decide
+        · rcases List.mem_cons.mp ha with rfl | ha
+          · decide
+          · simp at ha
+
+theorem dodgerLeaf6_at_p6 : orEvalR [dodgerLeaf6] p6 = satOfBits p6 := by decide
+
+/-- **F-G2c EXHIBITED (the support-free clause's unsatisfiability at (6,2),
+the trivial case):** the all-support leaf is cert-correct and CORRECT at
+the entering point, so B5V's support-free `OrFnDatum 2 cert6 p6` is FALSE —
+exactly as the pin's scoping finding states. -/
+theorem support_free_OrFnDatum_fails_6_2 : ¬ OrFnDatum 2 cert6 p6 := by
+  intro h
+  exact absurd dodgerLeaf6_at_p6 (h [dodgerLeaf6] (by decide) dodgerLeaf6_cert_correct)
+
+/-- The structured 2-leaf dodger's head leaf at (6,2): on {0,1,2} it fires
+the row-subcube {x0=1, x1=0, x2=0} (row 4) — support 3 > w = 2. -/
+def dodgerHead6 : MidRich :=
+  MidRich.mk [0, 1, 2] [false, false, false, false, true, false, false, false]
+    (by decide) (by decide)
+
+/-- The structured 2-leaf dodger's tail leaf at (6,2): on {0,1} it fires
+{x0=0, x1=1} (row 1). -/
+def dodgerTail6 : MidRich :=
+  MidRich.mk [0, 1] [false, true, false, false] (by decide) (by decide)
+
+theorem dodgerPair6_cert_correct :
+    ∀ a ∈ cert6, orEvalR [dodgerHead6, dodgerTail6] a = satOfBits a := by
+  intro a ha
+  rcases List.mem_cons.mp ha with rfl | ha
+  · decide
+  · rcases List.mem_cons.mp ha with rfl | ha
+    · decide
+    · rcases List.mem_cons.mp ha with rfl | ha
+      · decide
+      · rcases List.mem_cons.mp ha with rfl | ha
+        · decide
+        · rcases List.mem_cons.mp ha with rfl | ha
+          · decide
+          · simp at ha
+
+theorem dodgerPair6_at_p6 : orEvalR [dodgerHead6, dodgerTail6] p6 = satOfBits p6 := by
+  decide
+
+/-- **F-G2c's structured case:** the 2-leaf dodger is cert-correct and
+correct at 110000 while its head support is 3 — it kills the support-free
+clause yet escapes the w = 2 scope (the scope is load-bearing, not
+cosmetic). -/
+theorem support_free_OrFnDatum_fails_6_2_structured : ¬ OrFnDatum 2 cert6 p6 := by
+  intro h
+  exact absurd dodgerPair6_at_p6
+    (h [dodgerHead6, dodgerTail6] (by decide) dodgerPair6_cert_correct)

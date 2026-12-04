@@ -472,4 +472,41 @@ def syntMatch6 : List Nat := [0, 163, 0, 11, 152, 163, 0, 21, 142, 163, 0, 32, 1
 def census6_complete : Bool := (idxZip (([], []) : List Nat × List Bool) syntDom6).all (fun e =>
   (B5J.inputsList 6).all (fun a =>
     rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass6 e.1) a))
-#eval (idxZip ((([], []) : List Nat × List Bool)) syntDom6).findIdx? (fun e => !((B5J.inputsList 6).all (fun a => rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass6 e.1) a)))
+ 
+#check @List.any_cons
+#check @List.any_nil
+#check @List.any_append
+#check @Bool.or_false
+#check @Bool.false_or
+#check @Bool.and_eq_true
+#check @List.mem_replicate
+#check @List.any_nil
+#check @List.length_replicate
+#check @of_decide_eq_true
+#check @decide_eq_true_iff
+#check @List.filterMap_cons_some
+#check @List.filterMap_cons_none
+#check @List.any_eq_true
+#check @Bool.or_assoc
+#check @List.all_cons
+#check @List.all_eq_true
+#check @List.length_range
+#check @List.getD_cons_zero
+#check @List.getD_cons_succ
+#check @List.nodup_singleton
+#check @List.nodup_cons
+#check @List.nodup_nil
+#check @List.mem_range
+#check @List.mem_filter
+#check @List.mem_map
+#check @List.mem_append
+#check @List.mem_singleton
+#check @List.mem_cons
+#check @List.mem_flatMap
+#check @beq_iff_eq
+#check @List.getD_map
+#check @List.all_congr
+#check @Bool.not_eq_eq_eq_not
+#check @Bool.beq_eq
+#check @List.Sublist
+#check @List.any_cons
