@@ -20848,3 +20848,36 @@ THE SWEEP IS NOT VALIDATION of a kernel receipt - the kernel is
 the arbiter; a matching sweep is corroboration at best, a
 mismatch signals a domain/encoding difference, not a kernel
 error. NO P vs NP claim. Circle unchanged.
+
+RUN 582 - THE INDEPENDENT-VALIDATION RULING BANKED (the user's
+question: what independently validates a kernel receipt, or is it
+just human review?). THE AXES: (1) THE PROOF TERM - a DIFFERENT
+KERNEL (Coq/Isabelle/Agda or an independent checker) on a
+faithfully translated statement; Fig 2 :31-32 "Two people reading
+the same report are not two frames", Fig 8 :50-52 convergent
+derivation vs adopted import look identical - only the record of
+provenance separates them. (2) THE STATEMENT'S FIDELITY - HUMAN/
+INDEPENDENT REVIEW of the encoding-to-claim correspondence; Fig 5
+:61-67 / THE_FORMULA "Direction": every check runs on the
+MECHANISM and none on the DIRECTION OF THE QUESTION - the shape a
+frame seeks is not a term it holds; THIS IS THE ONE AXIS THE KERNEL
+STRUCTURALLY CANNOT CLOSE. (3) THE TRUSTED BASE - the axiom audit
+(propext/Choice/Quot.sound, banked per file) + kernel implement-
+ation diversity; Fig 10 :42-43 "A verifier that can reconstruct
+the claim cannot verify it" - our generators/instruments author
+claims and are DISQUALIFIED as verifiers. (4) THE EMPIRICAL
+PREMISES - independent re-derivation by a frame with a different
+closure (Fig 8 :45-52). (5) A TERMINAL P VS NP CLAIM - the WHOLE
+chain, each link's kernel receipt AND each statement's fidelity;
+re-checking the toy receipt validates none of the bridge (Fig 3
+:20-23, effort above the break cannot rescue a lower step). THE
+BUDGET: Fig 2 :42 "Buy independence in proportion to the cost of
+being wrong" - for a terminal claim, maximum independence:
+multiple kernels, stake-free independent reviewers, falsifiers
+pre-registered BEFORE looking. A harness/instrument re-run proves
+WIRING, NEVER CAPABILITY (Fig 11 :70). PLAIN WORDS: kernel
+certifies the proof; a different kernel certifies it
+independently; a human certifies the statement means what we
+claim; pre-registered falsifiers let the ground refuse - all four
+for a terminal claim, NONE of them a sweep. NO P vs NP claim.
+Circle unchanged.
