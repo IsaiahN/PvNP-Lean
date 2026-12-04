@@ -19248,3 +19248,43 @@ LADDER: STEP 1 DONE; step 2 awaiting the sweep's rows (the
 detached OOM-guarded sweep grinding s=19-24 with the cover-terms
 recording); step 3 one line from SelC; step 5 gated on 4.
 - No P vs NP claim. Circle unchanged.
+
+RUN 535 - THE SYNC-HAZARD MECHANISM SOLVED (the fourth fire's root
+cause FOUND and FIXED in the right place) + THE OOM GUARDS
+RESTORED IN THE MASTER + THE SWEEP RELAUNCHED. THE DIAGNOSIS
+CHAIN: (1) run 534's audit found the sweep's children EXITED 1
+AGAIN at s=24 - this time at packing_lp (the unpackbits 328 MiB
+chunk AND HiGHS's std::bad_alloc), unguarded while Block5q's
+lean compile held ~39 GB. (2) Patching packing_lp's guard into
+the repo copy and committing exposed THE REAL MECHANISM: the
+commit AGAIN lacked the patch (both ab9720b and 9a66729 lack the
+RUN-529 guard). (3) publish_repo.py line 11: import build_repo -
+build_repo re-copies runs/ from the MASTERS (SRC.glob('*.py') at
+the decode ROOT -> runs/instruments/) ON EVERY PUBLISH - the
+decode-root master of rung_npar.py (462 lines, last written
+12:12 AM, PRE-patch) OVERWROTE the repo copy at every stamp. THE
+WHOLE SYNC-HAZARD HISTORY EXPLAINED IN ONE LINE: the run-498
+OUTPATH fix, the run-530 guard patch, the run-534 packing patch -
+all applied to the REPO copy, all wiped at the next publish; the
+claims that outran the files were TRUE at write-time and FALSE
+at commit-time (the master's stale state won). (4) THE FIX: BOTH
+guards applied to THE MASTER (decode\rung_npar.py): the RUN-529
+guard defs (_free_ram_gb with the GlobalMemoryStatusEx fallback;
+_oom_wait at the 4.0 GB floor; _build_covers_with_retry - gc +
+60s + retry on MemoryError, 4 attempts) + the RUN-530/534
+packing_lp extension (the guarded build + the linprog
+bad_alloc-retry loop). MASTER VERIFIED: py_compile exit 0 +
+AST-CHECK PASS (all five defs present - the check that catches
+what py_compile cannot: NameError is a runtime error). (5)
+PUBLISH + THE COMMIT-CONTENT VERIFICATION (the new standing
+discipline: git show HEAD:file - the commit itself, not the
+workspace). THE STANDING DISCIPLINE ADDITIONS: (a) EVERY
+INSTRUMENT PATCH LANDS IN THE MASTER FIRST (decode\*.py; the
+repo copy is a build artifact); (b) THE POST-COMMIT VERIFICATION
+(git show HEAD:file carries the markers) after every patch
+publish; (c) THE DETACHED LAUNCH for every long brute-force (the
+run-533 lesson). THE SWEEP RELAUNCHED DETACHED (the master-
+derived code with both guards live). THE LANES: Block5q (the
+compile grinding) + G2-PREP (the leaf-semantics pin; no bank yet)
++ the sweep.
+- No P vs NP claim. Circle unchanged.

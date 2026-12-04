@@ -198,6 +198,29 @@ def csp_supplied(n, w, cap, cert, satmap):
                 break
         return want not in reach  # no cert-correct-and-correct-at-p OR exists
 
+    def class_nonempty(Q_target=None):
+        """does a cert-correct <=cap OR-function exist at this class?"""
+        Q = list(cert)
+        want = tuple(1 if satmap[a] else 0 for a in cert)
+        L1 = leaf_vectors_on(Q)
+        reach = set(L1)
+        frontier = list(L1)
+        for _ in range(2, cap + 1):
+            new = []
+            for v in frontier:
+                for u in L1:
+                    wv = tuple(x | y for x, y in zip(v, u))
+                    if wv not in reach:
+                        reach.add(wv)
+                        new.append(wv)
+            frontier = new
+            if not frontier:
+                break
+        return want in reach
+
+    if not class_nonempty():
+        return 'VACUOUS'  # the banked vacuity rule F-A3: empty class, never a datum
+
     fresh = [p for p in pts(n) if p not in cert]
     return [p for p in fresh if supplied_at(p)]
 

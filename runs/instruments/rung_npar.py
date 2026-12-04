@@ -194,9 +194,26 @@ def packing_lp(on_pts, off_pts):
     if k == 0:
         return 0.0, {}
     adm = admissible_mask(off_pts)
-    A = _prune_zero_rows(build_covers_matrix(Z, O, N, on_pts, adm=adm, flags_of=covers_flags))
-    res = linprog(c=-np.ones(k), A_ub=A, b_ub=np.ones(A.shape[0]),
-                  bounds=[(0, None)] * k, method='highs')
+    # THE RUN-530/534 OOM GUARD EXTENSION: packing_lp's own build is guarded too
+    # (run 534's deaths were HERE - the unpackbits 328 MiB chunk and HiGHS's
+    # std::bad_alloc, unguarded while a sibling lean compile held ~39 GB).
+    A, _keep_unused = _build_covers_with_retry(on_pts, adm)
+    A = _prune_zero_rows(A)
+    last = None
+    for attempt in range(3):          # HiGHS allocates internally: retry on bad_alloc
+        _oom_wait()
+        try:
+            res = linprog(c=-np.ones(k), A_ub=A, b_ub=np.ones(A.shape[0]),
+                          bounds=[(0, None)] * k, method='highs')
+            break
+        except MemoryError as e:
+            last = e
+            gc.collect()
+            print("OOM-GUARD: MemoryError in linprog attempt %d - gc + 60s + retry"
+                  % (attempt + 1), flush=True)
+            _t.sleep(60)
+    else:
+        raise last
     if not res.success or res.x is None:
         return None, {}
     w = {x: float(res.x[i]) for i, x in enumerate(on_pts)}
@@ -224,6 +241,59 @@ def greedy_cover_live(A, s):
         rem &= np.asarray(A_c[:, best].toarray()).ravel() == 0
     return chosen
 
+
+# THE RUN-529 OOM GUARD (landed in the MASTER at run 535: the patch surface is
+# the decode-root master - build_repo re-copies runs/ from here on every publish;
+# the repo-copy patches were being wiped at every stamp, the sync-hazard's
+# mechanism now solved). The deep rungs' matrix builds (3^N rows) transiently
+# need ~2+ GB; concurrent deep builds pushed free RAM to near zero and every
+# child died (run 529's _ArrayMemoryError). The guard: (a) before the build,
+# if free RAM < OOM_FLOOR_GB, wait; (b) the build + keep-scan wrapped in a
+# retry-on-MemoryError loop with gc + sleep between attempts.
+_OOM_FLOOR_GB = 4.0
+
+def _free_ram_gb():
+    try:
+        import psutil
+        return psutil.virtual_memory().available / (1024 ** 3)
+    except Exception:
+        try:
+            import ctypes
+            class _MS(ctypes.Structure):
+                _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+                            ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                            ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                            ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                            ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+            ms = _MS(); ms.dwLength = ctypes.sizeof(_MS)
+            ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(ms))
+            return ms.ullAvailPhys / (1024 ** 3)
+        except Exception:
+            return 64.0          # unknown: do not block
+
+def _oom_wait():
+    waits = 0
+    while _free_ram_gb() < _OOM_FLOOR_GB and waits < 40:
+        print("OOM-GUARD: free %.1f GB < floor %.1f GB - waiting (attempt %d)"
+              % (_free_ram_gb(), _OOM_FLOOR_GB, waits + 1), flush=True)
+        _t.sleep(30)
+        waits += 1
+
+def _build_covers_with_retry(on_pts, adm):
+    last = None
+    for attempt in range(4):
+        _oom_wait()
+        try:
+            A_full = build_covers_matrix(Z, O, N, on_pts, adm=adm, flags_of=covers_flags)
+            keep = np.asarray(A_full.sum(axis=1)).ravel() > 0
+            return A_full, keep
+        except MemoryError as e:      # numpy's _ArrayMemoryError subclasses MemoryError
+            last = e
+            gc.collect()
+            print("OOM-GUARD: MemoryError on build attempt %d - gc + 60s + retry"
+                  % (attempt + 1), flush=True)
+            _t.sleep(60)
+    raise last
 
 def integer_cover(on_pts, off_pts, s):
     """a minimum integer cover of the ON points by admissible patterns, via milp over the
