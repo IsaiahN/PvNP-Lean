@@ -20516,3 +20516,46 @@ generator-first check, the load-refutation pattern carried.
 THE SWEEP: parked (no change). THE STANDING RESOURCE RULE:
 unchanged (no enumeration-shaped processes).
 - No P vs NP claim. Circle unchanged.
+
+RUN 570 - SUBAGENT BLOCK5Z COMPLETE (verified by the MAIN:
+Block5z.lean exit 0, zero errors/sorries; 174,877 bytes, 3,853
+lines; 355 theorems, 158 defs, no sorryAx/admit/axiom; compiled
+under the STRICTER 8 GB ceiling with peak WELL UNDER 1 GB - the
+16 GB increase was not needed for this lane) - ***THE S0
+WINDOWS' UNCONDITIONAL UPGRADE: ALL SIX WINDOWS + THE FINAL
+CONJUNCTION CLOSED*** (8,2)/(8,3)/(10,2)/(10,3)/(12,2)/(12,3).
+(1) HNERT DISCHARGED from the bank's resistance data as
+hcertA<win> : CertInvC s n A (the FULL A-set: uniformity +
+kernel-checked separation + pairwise cube spreads + pigeonhole)
++ the upgrade carriers hcertA2<win> : CertInvC (s+1) n A'; THE
+NAMED LOAD CertInvC s n cert IS REFUTED as hcert<win>_false by
+Block5w's own FINAL-STEP cover. (2) DNFDATUM discharged via the
+kernel-checked heads-fire datum (headsfire<win> +
+misclassAtPH_of_heads_fire); THE BANK'S FULL PAIR LISTING NOT
+TRUNCATED - the generator-re-derived exact counts banked as
+pairCount<win> + pairCount*_beyond with two kernel-checked spot
+exhibits per window; the counts: (8,2) 2,326,912; (8,3)
+940,142,592; (10,2) 87,619,072; (10,3) 144,015,556,608; (12,2)
+3,215,890,432; (12,3) 21,290,881,646,592 - all exceeding the
+5,000 inline budget, so the COMPACT CHECKED FORM used, the
+counts emitted in FULL. (3) HEADSCOMPLETE N_S: kernel-checked
+REFUTATION headsComplete<win>_false via an explicit (F)-pair
+with an unrecorded head. (4) THE HONEST NEGATIVE:
+misclassA<win>_false - the pick's misclassification against the
+FULL A is FALSE, so Route B cannot close at the pick; the
+unconditional upgrade trackInvC<win>_uncond : Closure.TrackInvC
+(s+1) closes at all six via the FULL SET's invariant (rung 3
+for s=2 windows, rung 4 for s=3), packaged in
+trackInvC_uncond_conj - BOTH HALVES BANKED WITHOUT GLOSSING:
+the original named loads FALSE, the corrected full-set forms
+discharged. (5) THE HONEST SCOPE: per-window receipts ONLY,
+NEVER a uniform forall-s claim; s >= 4 named not claimed; NO
+3^16 enumeration, no sweep relaunch - only the banks' recorded
+data + the toy-scale cube censuses. HOUSEKEEPING: killed an
+orphaned 23 GB ScratchP3 compile from a stopped session; fixed
+three generator bugs in gen_block5z.py; probed k=1/k=2 then
+assembled once. THE LANES: Block5q (the marked full file with
+the 16 GB ceiling + the 12 GB global floor) - the ASSEMBLY'S
+GATE; no new spawn (the assembly gated on Block5q; Docs-7 gated
+on the complete wave).
+- No P vs NP claim. Circle unchanged.
