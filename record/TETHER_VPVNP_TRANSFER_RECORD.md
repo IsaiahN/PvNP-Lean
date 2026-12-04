@@ -17209,3 +17209,39 @@ the cross-class comparison vs the DNF-class A-sets). STILL IN
 FLIGHT: K7 (the Farkas lemma), DAGSWEEP, PROBE, the sweep (2
 workers).
 - No P vs NP claim. Circle unchanged.
+
+RUN 480 - SUBAGENT DAGSWEEP LANDED (verified: exit 0 in 6.1s, 18 rungs
+banked at dag_sweep_results.json, zero self-check mismatches at both
+windows; THE ACTUAL BANKED ENCODING used - Block5h landed mid-flight
+and was read before the run): THE DAG CENSUS ROWS + A DECISIVE
+STRUCTURAL FINDING. (1) THE RESISTANCE ROWS CLEAN AND TWO-SIDED:
+WITNESS at every banked-encoding rung (two ways: the packing LP
+nu* = 2 > 1 at s=1 AND the uncovered-ON check - no support-<=2 leaf
+covers 1000 at n=4 / 10000 at n=5 without an OFF); COLLAPSE only in
+the CLEARLY-LABELED exploratory bracket (genb: lifting the leaf-
+support/OR restrictions collapses the toy - SAT_5 = 2 gates - the
+resistance lives in the leaf-support/OR restriction, NOT sharing;
+the tau_lit measures cited with the distinction, never conflated);
+(2) THE DECISIVE FINDING: AT THE BANKED ENCODING THE REF
+CONSTRUCTOR IS A PURE ALIAS - STRICT SHARING (dagSharedWires, >= 2
+later-gate refs: 70 structures at n=4, exactly the (leaf, ref0,
+ref0) type = B5H's sharedEx type) IS PRECISELY THE NO-CONS EXHIBITS'
+CLASS, and every strict-shared structure is FUNCTIONALLY ABSORBED
+(its fired-set is a single leaf, a size-1 ref-free rep) - SHARING
+CANNOT CHANGE WHAT IS COMPUTABLE AT A GIVEN SIZE: IT IS
+TOPOLOGICALLY NEW (exactly B5H's no_cons_decomp), NEVER A
+MINIMAL-COVER PHENOMENON (zero savings under the banked measure in
+any of the 18 rungs' covers); the sharing's first EMPIRICAL
+appearance is in the genb bracket's COLLAPSE covers (3 events, the
+fanout {0: 2}, but ref-free = None - expressible only through refs).
+(3) THE S3-D3 IMPLICATION: at the banked encoding the general-DAG
+census COINCIDES WITH THE OR-CENSUS - the S3-D3 census-only
+statement's functional content is carried by the leaf space alone;
+the pricing should go to the CUT/TOPOLOGY side, not the function
+side. THE CROSSING'S MAP REFINED AGAIN: the sharing's power is
+TOPOLOGICAL (the no-cons strength, banked); the FUNCTIONAL
+crossing's levers are the BUDGETED COMPOSITION (d4InnerBudget) and
+the COMPOSED-SIZE MEASURE and the genb-style restriction lifts (the
+collapse datum). THE PARALLEL LEDGER: K7 (the Farkas lemma) + PROBE
++ the sweep + Block5j + s2_trajectory - FIVE tracks.
+- No P vs NP claim. Circle unchanged.

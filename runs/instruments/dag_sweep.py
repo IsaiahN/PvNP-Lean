@@ -872,7 +872,7 @@ def main():
     print('           reconciled: the leaf/ref encoding, the outs form, dagSize, '
           'dagSharedWires.')
     print('           banked tau_lit: %s (the 3-gate budget cannot compute SAT_4/'
-          'SAT_5 in that')
+          'SAT_5 in that' % (tau or 'unavailable (the census json was not found)'))
     print('           family; the resistance question here is about the ERRS, not '
           'expressibility).')
     print('           NO P vs NP claim and NO P != NP claim anywhere.')
@@ -1094,11 +1094,11 @@ def main():
         sav_s = ('-' if not sav else
                  ','.join(('inf' if v is None else str(v)) for v in sorted(
                      sav, key=lambda v: (v is not None, v if v is not None else 0))))
-        print(' %2d %15s/%-4s %2d  %-4s %-5s %-40s %3d %5s %6d  %4d %4d %4d  %s' % (
+        print(' %2d %15s/%-6s %2d  %-4s %-5s %-38s %3d %5s %6d  %4d %4d %4d  %s' % (
             r['n'], r['spec'], r['reading'], r['s'],
             'yes' if r['supplementary'] else '-',
             'yes' if r['class_exact'] else 'NO',
-            (r['verdict'] or '?')[:40], len(r['A']),
+            (r['verdict'] or '?')[:38], len(r['A']),
             '-' if r['nu'] is None else r['nu'],
             r['class_census']['masks_in_rung'], r['cover_events_total'],
             r['sharing_in_covers']['cover_events_with_strict_sharing'],
@@ -1133,44 +1133,60 @@ def main():
         'instrument': 'dag_sweep.py - the general-circuit (fan-out sharing) '
                       'antichecker sweep at a tiny window (the gate-opener '
                       'instrument for S3-D3, the census-only general DAG statement)',
-        'block5h_status': ('LANDED - reconcile this sweep against the banked Lean '
-                           'defs' if block5h_landed else
-                           'NOT LANDED at instrument time '
-                           '(LeanReceipts/LeanReceipts/Block5h.lean absent): the '
-                           'encoding here is the brief spec form (DagGate = '
-                           'leaf(wires<=2 + tt) | ref(earlier); Ac0Dag = the gates '
-                           'list + the output indices; the eval resolves through the '
-                           'ref-structure; the size counts shared gates once). '
-                           'RE-RUN dag_sweep.py against the banked Lean defs when '
-                           'Block5h lands and reconcile - the two output readings '
-                           'and the genb variant are exactly the disambiguation the '
-                           'landing should settle'),
-        'class_primary': ('DagGate = leaf(wires distinct, |wires| <= %d, tt of '
-                          'length 2^|wires|) | ref(idx < the gate index); Ac0Dag = '
-                          'the ordered gates list + the output indices; the eval '
-                          'resolves through the ref-structure; the size = the gate '
-                          'count (a shared gate appears once in the list); patIdx '
-                          'MSB-first over the list order') % W_LEAF,
-        'output_readings': ('the brief leaves the output structure open ("the top '
-                            'OR over <= 2 designated outputs?"); both readings run: '
-                            '(des) the OR over <= 2 designated output indices, '
-                            '(all) the top OR over all gates (the S2 mirror); the '
-                            'readings coincide at s <= 2 (census-verified) and '
-                            'diverge only at size 3'),
+        'block5h_status': (
+            'LANDED mid-flight and USED as the actual banked encoding: '
+            'LeanReceipts/LeanReceipts/Block5h.lean was read before the run and '
+            'reconciled point by point - DagGate = leaf(MidRich) | ref(Nat) (the '
+            'leaf is the flat truth-table form, S2-compatible verbatim; the '
+            'banked midEvalR/patIdx row convention is MSB-first over the list '
+            'order, matching this instrument\'s leaf eval); Ac0Dag = (gates, '
+            'outs, houtb, hwf) with the eval the top OR over outs and dagSize = '
+            'the gate count (shared gates counted once); dagSharedWires = this '
+            'instrument\'s STRICT sharing def verbatim, and B5H\'s sharedEx '
+            '([leaf g0, ref 0, ref 0], outs [1,2]) is one representative of the '
+            '(leaf, ref0, ref0) structure type this census flags strict-shared '
+            'and functionally absorbed (consistent with B5H\'s no_cons_decomp: '
+            'the sharing is topologically new, functionally inert). THE ONE '
+            'SETTLED AMBIGUITY: the bank imposes NO cap on outs (an arbitrary '
+            'in-bounds list), so the banked class at <= 3 gates = the OR over '
+            'any subset of the gates\' resolved leaf-values = this census\'s '
+            'canonical reps; the brief\'s "the top OR over <= 2 designated '
+            'outputs?" was a restriction guess, banked as a labeled '
+            'restriction-variant row only'),
+        'class_primary': ('the BANKED encoding mirrored: DagGate = leaf(MidRich) '
+                          '| ref(idx < the gate index); Ac0Dag = the ordered '
+                          'gates list + the output list; the eval resolves '
+                          'through the ref-structure; the size = the gate count; '
+                          'the leaf eval = the banked midEvalR (patIdx MSB-first '
+                          'over the list order) - verified against B5H/'
+                          'BridgeAc0R before the run'),
+        'output_readings': ('the banked Ac0Dag.outs is an arbitrary in-bounds '
+                            'list (no <=2 cap) - the banked primary rungs use '
+                            'the canonical census reps (outs = all gates, the '
+                            'maximal form; any subset form is functionally '
+                            'covered); the <=2-designated subclass is banked as '
+                            'a labeled restriction-variant row (it coincides '
+                            'with the banked class at s <= 2)'),
         'class_genb': ('EXPLORATORY variant, clearly labeled: a gate = a truth table '
                        'over <= 2 ins, each ins a raw wire or a ref to an earlier '
                        'gate (a leaf = a wire-only gate; a pure ref alias = the '
-                       '1-input identity table). Under the literal leaf-or-ref '
-                       'spec the ref constructor is a pure ALIAS and fan-out '
-                       'sharing is functionally inert (the banked finding); genb '
-                       'is the minimal generalization making the sharing question '
-                       'live. Cross-check against Block5h'),
+                       '1-input identity table). The bank SETTLES the literal '
+                       'spec - a ref is a pure ALIAS (B5H dagGateVal_ref), so '
+                       'under the banked encoding fan-out sharing is functionally '
+                       'inert (the census finding banked below) while being '
+                       'topologically new (B5H no_cons_decomp). genb is the '
+                       'minimal generalization making the brief\'s "how much does '
+                       'it save" question live - the bracket on the far side of '
+                       'the banked encoding, never the banked class itself'),
         'sharing_defs': {
-            'strict': 'a gate referenced by >= 2 later-gate refs',
+            'strict': 'a gate referenced by >= 2 later-gate refs (B5H\'s '
+                      'dagSharedWires, verbatim)',
             'graph': 'a gate with (later-gate refs + output designations) >= 2',
-            'saving': 'the circuit size vs its ref-free minimal size under the same '
-                      'reading (None = no wire-only representation at <= 3 gates: '
-                      'expressible only through refs)'},
+            'saving': 'the circuit size vs its ref-free minimal size under the '
+                      'BANKED measure (wire-only gates, outs an arbitrary '
+                      'in-bounds list, <= 3 gates); None = no wire-only '
+                      'representation at <= 3 gates: expressible only through '
+                      'refs'},
         'windows': n_list,
         'rungs_run': {str(n): ['%s/%s/s=%d%s' % (r['spec'], r['reading'], r['s'],
                                                  '(supp)' if r['supplementary']

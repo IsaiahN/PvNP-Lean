@@ -1,0 +1,8365 @@
+{
+ "meta": {
+  "instrument": "dag_sweep.py - the general-circuit (fan-out sharing) antichecker sweep at a tiny window (the gate-opener instrument for S3-D3, the census-only general DAG statement)",
+  "block5h_status": "LANDED mid-flight and USED as the actual banked encoding: LeanReceipts/LeanReceipts/Block5h.lean was read before the run and reconciled point by point - DagGate = leaf(MidRich) | ref(Nat) (the leaf is the flat truth-table form, S2-compatible verbatim; the banked midEvalR/patIdx row convention is MSB-first over the list order, matching this instrument's leaf eval); Ac0Dag = (gates, outs, houtb, hwf) with the eval the top OR over outs and dagSize = the gate count (shared gates counted once); dagSharedWires = this instrument's STRICT sharing def verbatim, and B5H's sharedEx ([leaf g0, ref 0, ref 0], outs [1,2]) is one representative of the (leaf, ref0, ref0) structure type this census flags strict-shared and functionally absorbed (consistent with B5H's no_cons_decomp: the sharing is topologically new, functionally inert). THE ONE SETTLED AMBIGUITY: the bank imposes NO cap on outs (an arbitrary in-bounds list), so the banked class at <= 3 gates = the OR over any subset of the gates' resolved leaf-values = this census's canonical reps; the brief's \"the top OR over <= 2 designated outputs?\" was a restriction guess, banked as a labeled restriction-variant row only",
+  "class_primary": "the BANKED encoding mirrored: DagGate = leaf(MidRich) | ref(idx < the gate index); Ac0Dag = the ordered gates list + the output list; the eval resolves through the ref-structure; the size = the gate count; the leaf eval = the banked midEvalR (patIdx MSB-first over the list order) - verified against B5H/BridgeAc0R before the run",
+  "output_readings": "the banked Ac0Dag.outs is an arbitrary in-bounds list (no <=2 cap) - the banked primary rungs use the canonical census reps (outs = all gates, the maximal form; any subset form is functionally covered); the <=2-designated subclass is banked as a labeled restriction-variant row (it coincides with the banked class at s <= 2)",
+  "class_genb": "EXPLORATORY variant, clearly labeled: a gate = a truth table over <= 2 ins, each ins a raw wire or a ref to an earlier gate (a leaf = a wire-only gate; a pure ref alias = the 1-input identity table). The bank SETTLES the literal spec - a ref is a pure ALIAS (B5H dagGateVal_ref), so under the banked encoding fan-out sharing is functionally inert (the census finding banked below) while being topologically new (B5H no_cons_decomp). genb is the minimal generalization making the brief's \"how much does it save\" question live - the bracket on the far side of the banked encoding, never the banked class itself",
+  "sharing_defs": {
+   "strict": "a gate referenced by >= 2 later-gate refs (B5H's dagSharedWires, verbatim)",
+   "graph": "a gate with (later-gate refs + output designations) >= 2",
+   "saving": "the circuit size vs its ref-free minimal size under the BANKED measure (wire-only gates, outs an arbitrary in-bounds list, <= 3 gates); None = no wire-only representation at <= 3 gates: expressible only through refs"
+  },
+  "windows": [
+   4,
+   5
+  ],
+  "rungs_run": {
+   "4": [
+    "primary/banked/s=1",
+    "primary/banked/s=2",
+    "primary/banked/s=3(supp)",
+    "primary/des/s=2(supp)",
+    "genb/des/s=1",
+    "genb/des/s=2",
+    "genb/all/s=1",
+    "genb/all/s=2",
+    "genb/des/s=3(supp)",
+    "genb/all/s=3(supp)"
+   ],
+   "5": [
+    "primary/banked/s=1",
+    "primary/banked/s=2",
+    "primary/banked/s=3(supp)",
+    "primary/des/s=2(supp)",
+    "genb/des/s=1",
+    "genb/des/s=2",
+    "genb/all/s=1",
+    "genb/all/s=2"
+   ]
+  },
+  "class_builds": {
+   "4": {
+    "primary": {
+     "leaves_distinct": 70,
+     "canonical_pairs": 2415,
+     "canonical_triples": 54740,
+     "syntactic_structures_formula": 357840,
+     "masks_by_min_size": {
+      "1": 70,
+      "2": 748,
+      "3": 2360
+     }
+    },
+    "genb": {
+     "structures_size1": 70,
+     "structures_size2": 7840,
+     "structures_size3": 1285760,
+     "level3_scope": "EXACT (n=4: 1285760 syntactic structures)",
+     "masks_by_min_size_des": {
+      "1": 70,
+      "2": 932,
+      "3": 6846
+     },
+     "masks_by_min_size_all": {
+      "1": 70,
+      "2": 748,
+      "3": 6540
+     }
+    },
+    "genb_seconds": 3.2
+   },
+   "5": {
+    "primary": {
+     "leaves_distinct": 112,
+     "canonical_pairs": 6216,
+     "canonical_triples": 227920,
+     "syntactic_structures_formula": 1442784,
+     "masks_by_min_size": {
+      "1": 112,
+      "2": 2540,
+      "3": 20912
+     }
+    },
+    "genb": {
+     "structures_size1": 112,
+     "structures_size2": 18368,
+     "structures_size3": 0,
+     "level3_scope": "NOT enumerated at n=5 (the recorded rungs are s in {1,2}; the size-3 stratum is out of this instrument's scope, stated)",
+     "masks_by_min_size_des": {
+      "1": 112,
+      "2": 3000,
+      "3": 0
+     },
+     "masks_by_min_size_all": {
+      "1": 112,
+      "2": 2540,
+      "3": 0
+     }
+    },
+    "genb_seconds": 0.1
+   }
+  },
+  "enumeration_scope": "primary: the class word census EXACT at every recorded rung (leaves, canonical pairs, canonical triples); the syntactic type formulas verified EXHAUSTIVELY at n=4 (all 357,840 syntactic <=3-gate structures) and carried at n=5 by the verified formulas. genb: levels 1-2 EXACT at both windows; level 3 EXACT at n=4 and NOT enumerated at n=5 (stated in the census record). No recorded rung is budget-capped",
+  "banked_tau_lit": {
+   "source": "record/data/tau_lit_census_rerun.json",
+   "values": {
+    "n=3": 1,
+    "n=4": 5,
+    "n=5": 4
+   },
+   "reading": "the {AND2, OR2, NOT} literal-leaf basis, size = internal gate count: the 3-gate budget cannot compute SAT_4 or SAT_5 in that family; the genb leaves are richer (2-wire tables), so the bound does not transfer verbatim - the loop verdicts are the empirical datum"
+  },
+  "sat_datums": {
+   "4": {
+    "on": 5,
+    "off": 11,
+    "hard_on_points_no_clean_leaf": [
+     "1000"
+    ],
+    "min_literal_dnf": 6,
+    "min_dnf_cover": [
+     "01**",
+     "1000"
+    ],
+    "max_term_support_of_min_dnf": 4
+   },
+   "5": {
+    "on": 12,
+    "off": 20,
+    "hard_on_points_no_clean_leaf": [
+     "10000",
+     "10001",
+     "10010",
+     "10011"
+    ],
+    "min_literal_dnf": 5,
+    "min_dnf_cover": [
+     "01***",
+     "100**"
+    ],
+    "max_term_support_of_min_dnf": 3
+   }
+  },
+  "window_limits": "n = 4 (16 inputs) and n = 5 (32 inputs); the leaf support <= 2; the gate count <= 3; the structures enumerated exactly at the stated scope. Everything below the window (larger n, larger supports, deeper gate counts, nonuniform certificates, any asymptotic reading) is OUT OF SCOPE. The LP/MILP values are solver-trusted at this tier",
+  "honesty": "FILTER instrument: the empirical rows for S3-D3 plus the sharing's first empirical appearance, never a proof; the loop-generated covers are a sample of the (F)-pairs, not all of them. A rung that fails is a banked negative. The resistance question tested is about the ERRS (does the certificate resist the 3-gate DAG class), not about SAT_n expressibility. NO P vs NP claim and NO P != NP claim anywhere here or downstream",
+  "self_checks": {
+   "4": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "n": 4,
+     "syntactic_structures_total": 357840,
+     "type_counts": {
+      "leaf,leaf": 343000,
+      "leaf,ref0": 4900,
+      "leaf,ref1": 4900,
+      "ref0,leaf": 4900,
+      "ref0,ref0": 70,
+      "ref0,ref1": 70
+     },
+     "strict_sharing_type_counts": {
+      "ref0,ref0": 70
+     },
+     "absorption_mismatches": 0,
+     "sampled_value_mismatches": 0,
+     "ok": true
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   },
+   "5": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "skipped": "n>4 (the type framework verified exhaustively at n=4)"
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  },
+  "runtime_total_s": 6.1
+ },
+ "runs": [
+  {
+   "n": 4,
+   "spec": "primary",
+   "reading": "banked",
+   "s": 1,
+   "class_exact": true,
+   "supplementary": false,
+   "verdict": "WITNESS (nu* = 2.000 > 1)",
+   "nu": 2.0,
+   "weights": {
+    "0100": 1.0,
+    "1000": 1.0
+   },
+   "A": [
+    "0100",
+    "0000",
+    "1000",
+    "1001"
+   ],
+   "on": 2,
+   "off": 2,
+   "class_census": {
+    "masks_in_rung": 70,
+    "note": "the banked encoding (B5H: outs is an arbitrary in-bounds list); the <=2-designated subclass coincides at s=1"
+   },
+   "cover_events": [
+    {
+     "step": 1,
+     "on": 1,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 2,
+     "on": 1,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 3,
+     "on": 2,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    }
+   ],
+   "cover_events_total": 3,
+   "sharing_in_covers": {
+    "cover_events_with_strict_sharing": 0,
+    "cover_events_with_graph_sharing": 0,
+    "note": "STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = later-gate refs + output designations >= 2; the saving per cover = the cover size vs the cover circuits' ref-free minimal size under the same reading"
+   },
+   "nu_steps": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0,
+     "admissible_circuits": 35
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1,
+     "admissible_circuits": 10
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1,
+     "admissible_circuits": 18
+    },
+    {
+     "step": 4,
+     "nu": 2.0,
+     "on": 2,
+     "off": 2,
+     "admissible_circuits": 8
+    }
+   ],
+   "elapsed_s": 0.0,
+   "self_checks": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "n": 4,
+     "syntactic_structures_total": 357840,
+     "type_counts": {
+      "leaf,leaf": 343000,
+      "leaf,ref0": 4900,
+      "leaf,ref1": 4900,
+      "ref0,leaf": 4900,
+      "ref0,ref0": 70,
+      "ref0,ref1": 70
+     },
+     "strict_sharing_type_counts": {
+      "ref0,ref0": 70
+     },
+     "absorption_mismatches": 0,
+     "sampled_value_mismatches": 0,
+     "ok": true
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  },
+  {
+   "n": 4,
+   "spec": "primary",
+   "reading": "banked",
+   "s": 2,
+   "class_exact": true,
+   "supplementary": false,
+   "verdict": "WITNESS (no admissible primary/banked circuit covers ON point 1000)",
+   "nu": null,
+   "weights": null,
+   "A": [
+    "0100",
+    "0000",
+    "1000",
+    "1001",
+    "0101",
+    "1010"
+   ],
+   "on": 3,
+   "off": 3,
+   "class_census": {
+    "masks_in_rung": 818,
+    "note": "the banked encoding; the <=2-designated subclass coincides at s=2 (census-verified)"
+   },
+   "cover_events": [
+    {
+     "step": 1,
+     "on": 1,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 2,
+     "on": 1,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 3,
+     "on": 2,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 4,
+     "on": 2,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          3
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "wires": [
+          1,
+          3
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 2,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 5,
+     "on": 3,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          3
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 2,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    }
+   ],
+   "cover_events_total": 5,
+   "sharing_in_covers": {
+    "cover_events_with_strict_sharing": 0,
+    "cover_events_with_graph_sharing": 0,
+    "note": "STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = later-gate refs + output designations >= 2; the saving per cover = the cover size vs the cover circuits' ref-free minimal size under the same reading"
+   },
+   "nu_steps": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0,
+     "admissible_circuits": 510
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1,
+     "admissible_circuits": 137
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1,
+     "admissible_circuits": 216
+    },
+    {
+     "step": 4,
+     "nu": 1.0,
+     "on": 2,
+     "off": 2,
+     "admissible_circuits": 73
+    },
+    {
+     "step": 5,
+     "nu": 1.0,
+     "on": 3,
+     "off": 2,
+     "admissible_circuits": 92
+    },
+    {
+     "step": 6,
+     "nu": null,
+     "on": 3,
+     "off": 3,
+     "uncovered": [
+      "1000"
+     ],
+     "admissible_circuits": 36
+    }
+   ],
+   "elapsed_s": 0.1,
+   "self_checks": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "n": 4,
+     "syntactic_structures_total": 357840,
+     "type_counts": {
+      "leaf,leaf": 343000,
+      "leaf,ref0": 4900,
+      "leaf,ref1": 4900,
+      "ref0,leaf": 4900,
+      "ref0,ref0": 70,
+      "ref0,ref1": 70
+     },
+     "strict_sharing_type_counts": {
+      "ref0,ref0": 70
+     },
+     "absorption_mismatches": 0,
+     "sampled_value_mismatches": 0,
+     "ok": true
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  },
+  {
+   "n": 4,
+   "spec": "primary",
+   "reading": "banked",
+   "s": 3,
+   "class_exact": true,
+   "supplementary": true,
+   "verdict": "WITNESS (no admissible primary/banked circuit covers ON point 1000)",
+   "nu": null,
+   "weights": null,
+   "A": [
+    "0100",
+    "0000",
+    "1000",
+    "1001",
+    "0101",
+    "1010"
+   ],
+   "on": 3,
+   "off": 3,
+   "class_census": {
+    "masks_in_rung": 3178,
+    "note": "the cap-3 supplementary rung at the banked encoding (does the 3rd gate save it); the <=2-designated reading would be a strict subclass here - the bank imposes no such cap"
+   },
+   "cover_events": [
+    {
+     "step": 1,
+     "on": 1,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 2,
+     "on": 1,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 3,
+     "on": 2,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 4,
+     "on": 2,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          3
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "wires": [
+          1,
+          3
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 2,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 5,
+     "on": 3,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          3
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 2,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    }
+   ],
+   "cover_events_total": 5,
+   "sharing_in_covers": {
+    "cover_events_with_strict_sharing": 0,
+    "cover_events_with_graph_sharing": 0,
+    "note": "STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = later-gate refs + output designations >= 2; the saving per cover = the cover size vs the cover circuits' ref-free minimal size under the same reading"
+   },
+   "nu_steps": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0,
+     "admissible_circuits": 2090
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1,
+     "admissible_circuits": 561
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1,
+     "admissible_circuits": 846
+    },
+    {
+     "step": 4,
+     "nu": 1.0,
+     "on": 2,
+     "off": 2,
+     "admissible_circuits": 243
+    },
+    {
+     "step": 5,
+     "nu": 1.0,
+     "on": 3,
+     "off": 2,
+     "admissible_circuits": 301
+    },
+    {
+     "step": 6,
+     "nu": null,
+     "on": 3,
+     "off": 3,
+     "uncovered": [
+      "1000"
+     ],
+     "admissible_circuits": 90
+    }
+   ],
+   "elapsed_s": 0.0,
+   "self_checks": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "n": 4,
+     "syntactic_structures_total": 357840,
+     "type_counts": {
+      "leaf,leaf": 343000,
+      "leaf,ref0": 4900,
+      "leaf,ref1": 4900,
+      "ref0,leaf": 4900,
+      "ref0,ref0": 70,
+      "ref0,ref1": 70
+     },
+     "strict_sharing_type_counts": {
+      "ref0,ref0": 70
+     },
+     "absorption_mismatches": 0,
+     "sampled_value_mismatches": 0,
+     "ok": true
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  },
+  {
+   "n": 4,
+   "spec": "primary",
+   "reading": "des",
+   "s": 2,
+   "class_exact": true,
+   "supplementary": true,
+   "verdict": "WITNESS (no admissible primary/des circuit covers ON point 1000)",
+   "nu": null,
+   "weights": null,
+   "A": [
+    "0100",
+    "0000",
+    "1000",
+    "1001",
+    "0101",
+    "1010"
+   ],
+   "on": 3,
+   "off": 3,
+   "class_census": {
+    "masks_in_rung": 818,
+    "note": "the <=2-designated RESTRICTION variant the brief hypothesized; the bank settles the encoding (no outs cap) - this row banks the restriction's effect only"
+   },
+   "cover_events": [
+    {
+     "step": 1,
+     "on": 1,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 2,
+     "on": 1,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 3,
+     "on": 2,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 4,
+     "on": 2,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          3
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "wires": [
+          1,
+          3
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 2,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 5,
+     "on": 3,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          3
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 2,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    }
+   ],
+   "cover_events_total": 5,
+   "sharing_in_covers": {
+    "cover_events_with_strict_sharing": 0,
+    "cover_events_with_graph_sharing": 0,
+    "note": "STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = later-gate refs + output designations >= 2; the saving per cover = the cover size vs the cover circuits' ref-free minimal size under the same reading"
+   },
+   "nu_steps": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0,
+     "admissible_circuits": 510
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1,
+     "admissible_circuits": 137
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1,
+     "admissible_circuits": 216
+    },
+    {
+     "step": 4,
+     "nu": 1.0,
+     "on": 2,
+     "off": 2,
+     "admissible_circuits": 73
+    },
+    {
+     "step": 5,
+     "nu": 1.0,
+     "on": 3,
+     "off": 2,
+     "admissible_circuits": 92
+    },
+    {
+     "step": 6,
+     "nu": null,
+     "on": 3,
+     "off": 3,
+     "uncovered": [
+      "1000"
+     ],
+     "admissible_circuits": 36
+    }
+   ],
+   "elapsed_s": 0.0,
+   "self_checks": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "n": 4,
+     "syntactic_structures_total": 357840,
+     "type_counts": {
+      "leaf,leaf": 343000,
+      "leaf,ref0": 4900,
+      "leaf,ref1": 4900,
+      "ref0,leaf": 4900,
+      "ref0,ref0": 70,
+      "ref0,ref1": 70
+     },
+     "strict_sharing_type_counts": {
+      "ref0,ref0": 70
+     },
+     "absorption_mismatches": 0,
+     "sampled_value_mismatches": 0,
+     "ok": true
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  },
+  {
+   "n": 4,
+   "spec": "genb",
+   "reading": "des",
+   "s": 1,
+   "class_exact": true,
+   "supplementary": false,
+   "verdict": "WITNESS (nu* = 2.000 > 1)",
+   "nu": 2.0,
+   "weights": {
+    "0100": 1.0,
+    "1000": 1.0
+   },
+   "A": [
+    "0100",
+    "0000",
+    "1000",
+    "1001"
+   ],
+   "on": 2,
+   "off": 2,
+   "class_census": {
+    "masks_in_rung": 70,
+    "note": ""
+   },
+   "cover_events": [
+    {
+     "step": 1,
+     "on": 1,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 25,
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 2,
+     "on": 1,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 3,
+     "on": 2,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 13,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    }
+   ],
+   "cover_events_total": 3,
+   "sharing_in_covers": {
+    "cover_events_with_strict_sharing": 0,
+    "cover_events_with_graph_sharing": 0,
+    "note": "STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = later-gate refs + output designations >= 2; the saving per cover = the cover size vs the cover circuits' ref-free minimal size under the same reading"
+   },
+   "nu_steps": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0,
+     "admissible_circuits": 35
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1,
+     "admissible_circuits": 10
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1,
+     "admissible_circuits": 18
+    },
+    {
+     "step": 4,
+     "nu": 2.0,
+     "on": 2,
+     "off": 2,
+     "admissible_circuits": 8
+    }
+   ],
+   "elapsed_s": 0.0,
+   "self_checks": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "n": 4,
+     "syntactic_structures_total": 357840,
+     "type_counts": {
+      "leaf,leaf": 343000,
+      "leaf,ref0": 4900,
+      "leaf,ref1": 4900,
+      "ref0,leaf": 4900,
+      "ref0,ref0": 70,
+      "ref0,ref1": 70
+     },
+     "strict_sharing_type_counts": {
+      "ref0,ref0": 70
+     },
+     "absorption_mismatches": 0,
+     "sampled_value_mismatches": 0,
+     "ok": true
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  },
+  {
+   "n": 4,
+   "spec": "genb",
+   "reading": "des",
+   "s": 2,
+   "class_exact": true,
+   "supplementary": false,
+   "verdict": "WITNESS (no admissible genb/des circuit covers ON point 1000)",
+   "nu": null,
+   "weights": null,
+   "A": [
+    "0100",
+    "0000",
+    "0110",
+    "0101",
+    "1000",
+    "0010",
+    "0001",
+    "1001",
+    "1010",
+    "1100"
+   ],
+   "on": 4,
+   "off": 6,
+   "class_census": {
+    "masks_in_rung": 1002,
+    "note": ""
+   },
+   "cover_events": [
+    {
+     "step": 1,
+     "on": 1,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 24,
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 3
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        }
+       ],
+       "outs": [
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 2,
+     "on": 1,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 2
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        }
+       ],
+       "outs": [
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 3,
+     "on": 2,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 3
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        }
+       ],
+       "outs": [
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 4,
+     "on": 3,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 5,
+     "on": 4,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 44,
+         "wires": [
+          1,
+          2
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 0
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        }
+       ],
+       "outs": [
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 6,
+     "on": 4,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 54,
+         "wires": [
+          1,
+          3
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 0
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        }
+       ],
+       "outs": [
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 7,
+     "on": 4,
+     "off": 3,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 13,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 8,
+     "on": 4,
+     "off": 4,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 31,
+         "wires": [
+          0,
+          3
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 2,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 9,
+     "on": 4,
+     "off": 5,
+     "nu": 2.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 2,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      },
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 21,
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 3
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        }
+       ],
+       "outs": [
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0,
+      null
+     ]
+    }
+   ],
+   "cover_events_total": 9,
+   "sharing_in_covers": {
+    "cover_events_with_strict_sharing": 0,
+    "cover_events_with_graph_sharing": 0,
+    "note": "STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = later-gate refs + output designations >= 2; the saving per cover = the cover size vs the cover circuits' ref-free minimal size under the same reading"
+   },
+   "nu_steps": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0,
+     "admissible_circuits": 578
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1,
+     "admissible_circuits": 176
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1,
+     "admissible_circuits": 280
+    },
+    {
+     "step": 4,
+     "nu": 1.0,
+     "on": 3,
+     "off": 1,
+     "admissible_circuits": 340
+    },
+    {
+     "step": 5,
+     "nu": 1.0,
+     "on": 4,
+     "off": 1,
+     "admissible_circuits": 376
+    },
+    {
+     "step": 6,
+     "nu": 1.0,
+     "on": 4,
+     "off": 2,
+     "admissible_circuits": 211
+    },
+    {
+     "step": 7,
+     "nu": 1.0,
+     "on": 4,
+     "off": 3,
+     "admissible_circuits": 116
+    },
+    {
+     "step": 8,
+     "nu": 1.0,
+     "on": 4,
+     "off": 4,
+     "admissible_circuits": 64
+    },
+    {
+     "step": 9,
+     "nu": 2.0,
+     "on": 4,
+     "off": 5,
+     "admissible_circuits": 42
+    },
+    {
+     "step": 10,
+     "nu": null,
+     "on": 4,
+     "off": 6,
+     "uncovered": [
+      "1000"
+     ],
+     "admissible_circuits": 20
+    }
+   ],
+   "elapsed_s": 0.1,
+   "self_checks": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "n": 4,
+     "syntactic_structures_total": 357840,
+     "type_counts": {
+      "leaf,leaf": 343000,
+      "leaf,ref0": 4900,
+      "leaf,ref1": 4900,
+      "ref0,leaf": 4900,
+      "ref0,ref0": 70,
+      "ref0,ref1": 70
+     },
+     "strict_sharing_type_counts": {
+      "ref0,ref0": 70
+     },
+     "absorption_mismatches": 0,
+     "sampled_value_mismatches": 0,
+     "ok": true
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  },
+  {
+   "n": 4,
+   "spec": "genb",
+   "reading": "all",
+   "s": 1,
+   "class_exact": true,
+   "supplementary": false,
+   "verdict": "WITNESS (nu* = 2.000 > 1)",
+   "nu": 2.0,
+   "weights": {
+    "0100": 1.0,
+    "1000": 1.0
+   },
+   "A": [
+    "0100",
+    "0000",
+    "1000",
+    "1001"
+   ],
+   "on": 2,
+   "off": 2,
+   "class_census": {
+    "masks_in_rung": 70,
+    "note": ""
+   },
+   "cover_events": [
+    {
+     "step": 1,
+     "on": 1,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 25,
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 2,
+     "on": 1,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 3,
+     "on": 2,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 13,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    }
+   ],
+   "cover_events_total": 3,
+   "sharing_in_covers": {
+    "cover_events_with_strict_sharing": 0,
+    "cover_events_with_graph_sharing": 0,
+    "note": "STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = later-gate refs + output designations >= 2; the saving per cover = the cover size vs the cover circuits' ref-free minimal size under the same reading"
+   },
+   "nu_steps": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0,
+     "admissible_circuits": 35
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1,
+     "admissible_circuits": 10
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1,
+     "admissible_circuits": 18
+    },
+    {
+     "step": 4,
+     "nu": 2.0,
+     "on": 2,
+     "off": 2,
+     "admissible_circuits": 8
+    }
+   ],
+   "elapsed_s": 0.0,
+   "self_checks": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "n": 4,
+     "syntactic_structures_total": 357840,
+     "type_counts": {
+      "leaf,leaf": 343000,
+      "leaf,ref0": 4900,
+      "leaf,ref1": 4900,
+      "ref0,leaf": 4900,
+      "ref0,ref0": 70,
+      "ref0,ref1": 70
+     },
+     "strict_sharing_type_counts": {
+      "ref0,ref0": 70
+     },
+     "absorption_mismatches": 0,
+     "sampled_value_mismatches": 0,
+     "ok": true
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  },
+  {
+   "n": 4,
+   "spec": "genb",
+   "reading": "all",
+   "s": 2,
+   "class_exact": true,
+   "supplementary": false,
+   "verdict": "WITNESS (no admissible genb/all circuit covers ON point 1000)",
+   "nu": null,
+   "weights": null,
+   "A": [
+    "0100",
+    "0000",
+    "1000",
+    "1001",
+    "0101",
+    "1010"
+   ],
+   "on": 3,
+   "off": 3,
+   "class_census": {
+    "masks_in_rung": 818,
+    "note": ""
+   },
+   "cover_events": [
+    {
+     "step": 1,
+     "on": 1,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 25,
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 2,
+     "on": 1,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 3,
+     "on": 2,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 13,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 4,
+     "on": 2,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 31,
+         "wires": [
+          0,
+          3
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 51,
+         "wires": [
+          1,
+          3
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 2,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 5,
+     "on": 3,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 31,
+         "wires": [
+          0,
+          3
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 2,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    }
+   ],
+   "cover_events_total": 5,
+   "sharing_in_covers": {
+    "cover_events_with_strict_sharing": 0,
+    "cover_events_with_graph_sharing": 0,
+    "note": "STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = later-gate refs + output designations >= 2; the saving per cover = the cover size vs the cover circuits' ref-free minimal size under the same reading"
+   },
+   "nu_steps": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0,
+     "admissible_circuits": 510
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1,
+     "admissible_circuits": 137
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1,
+     "admissible_circuits": 216
+    },
+    {
+     "step": 4,
+     "nu": 1.0,
+     "on": 2,
+     "off": 2,
+     "admissible_circuits": 73
+    },
+    {
+     "step": 5,
+     "nu": 1.0,
+     "on": 3,
+     "off": 2,
+     "admissible_circuits": 92
+    },
+    {
+     "step": 6,
+     "nu": null,
+     "on": 3,
+     "off": 3,
+     "uncovered": [
+      "1000"
+     ],
+     "admissible_circuits": 36
+    }
+   ],
+   "elapsed_s": 0.0,
+   "self_checks": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "n": 4,
+     "syntactic_structures_total": 357840,
+     "type_counts": {
+      "leaf,leaf": 343000,
+      "leaf,ref0": 4900,
+      "leaf,ref1": 4900,
+      "ref0,leaf": 4900,
+      "ref0,ref0": 70,
+      "ref0,ref1": 70
+     },
+     "strict_sharing_type_counts": {
+      "ref0,ref0": 70
+     },
+     "absorption_mismatches": 0,
+     "sampled_value_mismatches": 0,
+     "ok": true
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  },
+  {
+   "n": 4,
+   "spec": "genb",
+   "reading": "des",
+   "s": 3,
+   "class_exact": true,
+   "supplementary": true,
+   "verdict": "COLLAPSE (a full-correct genb/des DAG circuit at size 2)",
+   "nu": null,
+   "weights": null,
+   "A": [
+    "0100",
+    "0101",
+    "0110",
+    "0111",
+    "1000",
+    "0000",
+    "0001",
+    "1001",
+    "1010",
+    "1100",
+    "1011",
+    "1101"
+   ],
+   "on": 5,
+   "off": 7,
+   "class_census": {
+    "masks_in_rung": 7848,
+    "note": "the exact n=4 size-3 stratum"
+   },
+   "cover_events": [
+    {
+     "step": 1,
+     "on": 1,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 17,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          1,
+          0,
+          1,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 65,
+         "wires": [
+          2,
+          3
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        2
+       ],
+       "fanout": {
+        "0": 0,
+        "1": 0,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 2,
+     "on": 2,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 2
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        }
+       ],
+       "outs": [
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 3,
+     "on": 3,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 2
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        2
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 0,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": true,
+       "minrep_shared_graph": true
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 4,
+     "on": 4,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 5,
+     "on": 5,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 44,
+         "wires": [
+          1,
+          2
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 3
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        2
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 0,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 6,
+     "on": 5,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 44,
+         "wires": [
+          1,
+          2
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 3
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        1,
+        2
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 7,
+     "on": 5,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 11,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        2
+       ],
+       "fanout": {
+        "0": 0,
+        "1": 0,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": true,
+       "minrep_shared_graph": true
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 8,
+     "on": 5,
+     "off": 3,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 11,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        2
+       ],
+       "fanout": {
+        "0": 0,
+        "1": 0,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": true,
+       "minrep_shared_graph": true
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 9,
+     "on": 5,
+     "off": 4,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 65,
+         "wires": [
+          2,
+          3
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        2
+       ],
+       "fanout": {
+        "0": 0,
+        "1": 0,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 10,
+     "on": 5,
+     "off": 5,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 63,
+         "wires": [
+          2,
+          3
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 0
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          1,
+          1,
+          0,
+          1
+         ],
+         "refs": [
+          0
+         ]
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        1,
+        2
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 11,
+     "on": 5,
+     "off": 6,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 21,
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 3
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          1,
+          0,
+          1,
+          1
+         ],
+         "refs": [
+          0
+         ]
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        1,
+        2
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 12,
+     "on": 5,
+     "off": 7,
+     "nu": 2.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 2,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      },
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 18,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          1,
+          1,
+          0,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 65,
+         "wires": [
+          2,
+          3
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        2
+       ],
+       "fanout": {
+        "0": 0,
+        "1": 0,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0,
+      null
+     ]
+    }
+   ],
+   "cover_events_total": 12,
+   "sharing_in_covers": {
+    "cover_events_with_strict_sharing": 0,
+    "cover_events_with_graph_sharing": 0,
+    "note": "STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = later-gate refs + output designations >= 2; the saving per cover = the cover size vs the cover circuits' ref-free minimal size under the same reading"
+   },
+   "nu_steps": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0,
+     "admissible_circuits": 4506
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 2,
+     "off": 0,
+     "admissible_circuits": 6091
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 3,
+     "off": 0,
+     "admissible_circuits": 6904
+    },
+    {
+     "step": 4,
+     "nu": 1.0,
+     "on": 4,
+     "off": 0,
+     "admissible_circuits": 7162
+    },
+    {
+     "step": 5,
+     "nu": 1.0,
+     "on": 5,
+     "off": 0,
+     "admissible_circuits": 7557
+    },
+    {
+     "step": 6,
+     "nu": 1.0,
+     "on": 5,
+     "off": 1,
+     "admissible_circuits": 3157
+    },
+    {
+     "step": 7,
+     "nu": 1.0,
+     "on": 5,
+     "off": 2,
+     "admissible_circuits": 1630
+    },
+    {
+     "step": 8,
+     "nu": 1.0,
+     "on": 5,
+     "off": 3,
+     "admissible_circuits": 868
+    },
+    {
+     "step": 9,
+     "nu": 1.0,
+     "on": 5,
+     "off": 4,
+     "admissible_circuits": 404
+    },
+    {
+     "step": 10,
+     "nu": 1.0,
+     "on": 5,
+     "off": 5,
+     "admissible_circuits": 198
+    },
+    {
+     "step": 11,
+     "nu": 1.0,
+     "on": 5,
+     "off": 6,
+     "admissible_circuits": 131
+    },
+    {
+     "step": 12,
+     "nu": 2.0,
+     "on": 5,
+     "off": 7,
+     "admissible_circuits": 81
+    }
+   ],
+   "elapsed_s": 0.2,
+   "self_checks": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "n": 4,
+     "syntactic_structures_total": 357840,
+     "type_counts": {
+      "leaf,leaf": 343000,
+      "leaf,ref0": 4900,
+      "leaf,ref1": 4900,
+      "ref0,leaf": 4900,
+      "ref0,ref0": 70,
+      "ref0,ref1": 70
+     },
+     "strict_sharing_type_counts": {
+      "ref0,ref0": 70
+     },
+     "absorption_mismatches": 0,
+     "sampled_value_mismatches": 0,
+     "ok": true
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  },
+  {
+   "n": 4,
+   "spec": "genb",
+   "reading": "all",
+   "s": 3,
+   "class_exact": true,
+   "supplementary": true,
+   "verdict": "COLLAPSE (a full-correct genb/all DAG circuit at size 2)",
+   "nu": null,
+   "weights": null,
+   "A": [
+    "0100",
+    "0101",
+    "0110",
+    "0111",
+    "1000",
+    "0000",
+    "0001",
+    "1001",
+    "1010",
+    "1100",
+    "1011",
+    "1101"
+   ],
+   "on": 5,
+   "off": 7,
+   "class_census": {
+    "masks_in_rung": 7358,
+    "note": "the exact n=4 size-3 stratum"
+   },
+   "cover_events": [
+    {
+     "step": 1,
+     "on": 1,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 64,
+         "wires": [
+          2,
+          3
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1,
+        2
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 2,
+     "on": 2,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 2,
+         "wires": [
+          0
+         ],
+         "tt": [
+          0,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 48,
+         "wires": [
+          1,
+          2
+         ],
+         "tt": [
+          1,
+          1,
+          0,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1,
+        2
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": true,
+       "minrep_shared_graph": true
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 3,
+     "on": 3,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 60,
+         "wires": [
+          2,
+          3
+         ],
+         "tt": [
+          0,
+          0,
+          0,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1,
+        2
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": true,
+       "minrep_shared_graph": true
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 4,
+     "on": 4,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 5,
+     "on": 5,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 44,
+         "wires": [
+          1,
+          2
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1,
+        2
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 6,
+     "on": 5,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 44,
+         "wires": [
+          1,
+          2
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 3
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          1
+         ],
+         "refs": [
+          0
+         ]
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1,
+        2
+       ],
+       "fanout": {
+        "0": 2,
+        "1": 1,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [
+        0
+       ],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": true,
+     "max_fanout_in_cover": 2,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 7,
+     "on": 5,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 13,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 20,
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          0,
+          0,
+          0,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1,
+        2
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": true,
+       "minrep_shared_graph": true
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 8,
+     "on": 5,
+     "off": 3,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 13,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 30,
+         "wires": [
+          0,
+          3
+         ],
+         "tt": [
+          0,
+          0,
+          0,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1,
+        2
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": true,
+       "minrep_shared_graph": true
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 9,
+     "on": 5,
+     "off": 4,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 28,
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          1,
+          1,
+          0,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1,
+        2
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 10,
+     "on": 5,
+     "off": 5,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 63,
+         "wires": [
+          2,
+          3
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 0
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1,
+        2
+       ],
+       "fanout": {
+        "0": 2,
+        "1": 1,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [
+        0
+       ],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": true,
+     "max_fanout_in_cover": 2,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 11,
+     "on": 5,
+     "off": 6,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 21,
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 3
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1,
+        2
+       ],
+       "fanout": {
+        "0": 2,
+        "1": 1,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [
+        0
+       ],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": true,
+     "max_fanout_in_cover": 2,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 12,
+     "on": 5,
+     "off": 7,
+     "nu": 2.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 2,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 12,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      },
+      {
+       "size": 3,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 11,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 64,
+         "wires": [
+          2,
+          3
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 0,
+         "wires": [],
+         "tt": [
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1,
+        2
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1,
+        "2": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0,
+      null
+     ]
+    }
+   ],
+   "cover_events_total": 12,
+   "sharing_in_covers": {
+    "cover_events_with_strict_sharing": 0,
+    "cover_events_with_graph_sharing": 3,
+    "note": "STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = later-gate refs + output designations >= 2; the saving per cover = the cover size vs the cover circuits' ref-free minimal size under the same reading"
+   },
+   "nu_steps": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0,
+     "admissible_circuits": 4267
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 2,
+     "off": 0,
+     "admissible_circuits": 5754
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 3,
+     "off": 0,
+     "admissible_circuits": 6516
+    },
+    {
+     "step": 4,
+     "nu": 1.0,
+     "on": 4,
+     "off": 0,
+     "admissible_circuits": 6748
+    },
+    {
+     "step": 5,
+     "nu": 1.0,
+     "on": 5,
+     "off": 0,
+     "admissible_circuits": 7109
+    },
+    {
+     "step": 6,
+     "nu": 1.0,
+     "on": 5,
+     "off": 1,
+     "admissible_circuits": 2926
+    },
+    {
+     "step": 7,
+     "nu": 1.0,
+     "on": 5,
+     "off": 2,
+     "admissible_circuits": 1498
+    },
+    {
+     "step": 8,
+     "nu": 1.0,
+     "on": 5,
+     "off": 3,
+     "admissible_circuits": 776
+    },
+    {
+     "step": 9,
+     "nu": 1.0,
+     "on": 5,
+     "off": 4,
+     "admissible_circuits": 338
+    },
+    {
+     "step": 10,
+     "nu": 1.0,
+     "on": 5,
+     "off": 5,
+     "admissible_circuits": 153
+    },
+    {
+     "step": 11,
+     "nu": 1.0,
+     "on": 5,
+     "off": 6,
+     "admissible_circuits": 102
+    },
+    {
+     "step": 12,
+     "nu": 2.0,
+     "on": 5,
+     "off": 7,
+     "admissible_circuits": 65
+    }
+   ],
+   "elapsed_s": 0.2,
+   "self_checks": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "n": 4,
+     "syntactic_structures_total": 357840,
+     "type_counts": {
+      "leaf,leaf": 343000,
+      "leaf,ref0": 4900,
+      "leaf,ref1": 4900,
+      "ref0,leaf": 4900,
+      "ref0,ref0": 70,
+      "ref0,ref1": 70
+     },
+     "strict_sharing_type_counts": {
+      "ref0,ref0": 70
+     },
+     "absorption_mismatches": 0,
+     "sampled_value_mismatches": 0,
+     "ok": true
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  },
+  {
+   "n": 5,
+   "spec": "primary",
+   "reading": "banked",
+   "s": 1,
+   "class_exact": true,
+   "supplementary": false,
+   "verdict": "WITNESS (nu* = 2.000 > 1)",
+   "nu": 2.0,
+   "weights": {
+    "01000": 1.0,
+    "10000": 1.0
+   },
+   "A": [
+    "01000",
+    "00000",
+    "10000",
+    "10100"
+   ],
+   "on": 2,
+   "off": 2,
+   "class_census": {
+    "masks_in_rung": 112,
+    "note": "the banked encoding (B5H: outs is an arbitrary in-bounds list); the <=2-designated subclass coincides at s=1"
+   },
+   "cover_events": [
+    {
+     "step": 1,
+     "on": 1,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 2,
+     "on": 1,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 3,
+     "on": 2,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    }
+   ],
+   "cover_events_total": 3,
+   "sharing_in_covers": {
+    "cover_events_with_strict_sharing": 0,
+    "cover_events_with_graph_sharing": 0,
+    "note": "STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = later-gate refs + output designations >= 2; the saving per cover = the cover size vs the cover circuits' ref-free minimal size under the same reading"
+   },
+   "nu_steps": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0,
+     "admissible_circuits": 56
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1,
+     "admissible_circuits": 13
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1,
+     "admissible_circuits": 24
+    },
+    {
+     "step": 4,
+     "nu": 2.0,
+     "on": 2,
+     "off": 2,
+     "admissible_circuits": 11
+    }
+   ],
+   "elapsed_s": 0.0,
+   "self_checks": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "skipped": "n>4 (the type framework verified exhaustively at n=4)"
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  },
+  {
+   "n": 5,
+   "spec": "primary",
+   "reading": "banked",
+   "s": 2,
+   "class_exact": true,
+   "supplementary": false,
+   "verdict": "WITNESS (no admissible primary/banked circuit covers ON point 10000)",
+   "nu": null,
+   "weights": null,
+   "A": [
+    "01000",
+    "00000",
+    "10000",
+    "10100",
+    "01100",
+    "11000"
+   ],
+   "on": 3,
+   "off": 3,
+   "class_census": {
+    "masks_in_rung": 2652,
+    "note": "the banked encoding; the <=2-designated subclass coincides at s=2 (census-verified)"
+   },
+   "cover_events": [
+    {
+     "step": 1,
+     "on": 1,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 2,
+     "on": 1,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 3,
+     "on": 2,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 4,
+     "on": 2,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "wires": [
+          1,
+          2
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 2,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 5,
+     "on": 3,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 2,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    }
+   ],
+   "cover_events_total": 5,
+   "sharing_in_covers": {
+    "cover_events_with_strict_sharing": 0,
+    "cover_events_with_graph_sharing": 0,
+    "note": "STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = later-gate refs + output designations >= 2; the saving per cover = the cover size vs the cover circuits' ref-free minimal size under the same reading"
+   },
+   "nu_steps": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0,
+     "admissible_circuits": 1731
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1,
+     "admissible_circuits": 353
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1,
+     "admissible_circuits": 581
+    },
+    {
+     "step": 4,
+     "nu": 1.0,
+     "on": 2,
+     "off": 2,
+     "admissible_circuits": 199
+    },
+    {
+     "step": 5,
+     "nu": 1.0,
+     "on": 3,
+     "off": 2,
+     "admissible_circuits": 242
+    },
+    {
+     "step": 6,
+     "nu": null,
+     "on": 3,
+     "off": 3,
+     "uncovered": [
+      "10000"
+     ],
+     "admissible_circuits": 63
+    }
+   ],
+   "elapsed_s": 0.0,
+   "self_checks": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "skipped": "n>4 (the type framework verified exhaustively at n=4)"
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  },
+  {
+   "n": 5,
+   "spec": "primary",
+   "reading": "banked",
+   "s": 3,
+   "class_exact": true,
+   "supplementary": true,
+   "verdict": "WITNESS (no admissible primary/banked circuit covers ON point 10000)",
+   "nu": null,
+   "weights": null,
+   "A": [
+    "01000",
+    "00000",
+    "10000",
+    "10100",
+    "01100",
+    "11000"
+   ],
+   "on": 3,
+   "off": 3,
+   "class_census": {
+    "masks_in_rung": 23564,
+    "note": "the cap-3 supplementary rung at the banked encoding (does the 3rd gate save it); the <=2-designated reading would be a strict subclass here - the bank imposes no such cap"
+   },
+   "cover_events": [
+    {
+     "step": 1,
+     "on": 1,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 2,
+     "on": 1,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 3,
+     "on": 2,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 4,
+     "on": 2,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "wires": [
+          1,
+          2
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 2,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 5,
+     "on": 3,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 2,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    }
+   ],
+   "cover_events_total": 5,
+   "sharing_in_covers": {
+    "cover_events_with_strict_sharing": 0,
+    "cover_events_with_graph_sharing": 0,
+    "note": "STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = later-gate refs + output designations >= 2; the saving per cover = the cover size vs the cover circuits' ref-free minimal size under the same reading"
+   },
+   "nu_steps": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0,
+     "admissible_circuits": 16652
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1,
+     "admissible_circuits": 3228
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1,
+     "admissible_circuits": 5019
+    },
+    {
+     "step": 4,
+     "nu": 1.0,
+     "on": 2,
+     "off": 2,
+     "admissible_circuits": 1440
+    },
+    {
+     "step": 5,
+     "nu": 1.0,
+     "on": 3,
+     "off": 2,
+     "admissible_circuits": 1756
+    },
+    {
+     "step": 6,
+     "nu": null,
+     "on": 3,
+     "off": 3,
+     "uncovered": [
+      "10000"
+     ],
+     "admissible_circuits": 445
+    }
+   ],
+   "elapsed_s": 0.1,
+   "self_checks": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "skipped": "n>4 (the type framework verified exhaustively at n=4)"
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  },
+  {
+   "n": 5,
+   "spec": "primary",
+   "reading": "des",
+   "s": 2,
+   "class_exact": true,
+   "supplementary": true,
+   "verdict": "WITNESS (no admissible primary/des circuit covers ON point 10000)",
+   "nu": null,
+   "weights": null,
+   "A": [
+    "01000",
+    "00000",
+    "10000",
+    "10100",
+    "01100",
+    "11000"
+   ],
+   "on": 3,
+   "off": 3,
+   "class_census": {
+    "masks_in_rung": 2652,
+    "note": "the <=2-designated RESTRICTION variant the brief hypothesized; the bank settles the encoding (no outs cap) - this row banks the restriction's effect only"
+   },
+   "cover_events": [
+    {
+     "step": 1,
+     "on": 1,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 2,
+     "on": 1,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 3,
+     "on": 2,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 4,
+     "on": 2,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "wires": [
+          1,
+          2
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 2,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 5,
+     "on": 3,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 2,
+       "saving": 0,
+       "expressible_only_with_refs": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    }
+   ],
+   "cover_events_total": 5,
+   "sharing_in_covers": {
+    "cover_events_with_strict_sharing": 0,
+    "cover_events_with_graph_sharing": 0,
+    "note": "STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = later-gate refs + output designations >= 2; the saving per cover = the cover size vs the cover circuits' ref-free minimal size under the same reading"
+   },
+   "nu_steps": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0,
+     "admissible_circuits": 1731
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1,
+     "admissible_circuits": 353
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1,
+     "admissible_circuits": 581
+    },
+    {
+     "step": 4,
+     "nu": 1.0,
+     "on": 2,
+     "off": 2,
+     "admissible_circuits": 199
+    },
+    {
+     "step": 5,
+     "nu": 1.0,
+     "on": 3,
+     "off": 2,
+     "admissible_circuits": 242
+    },
+    {
+     "step": 6,
+     "nu": null,
+     "on": 3,
+     "off": 3,
+     "uncovered": [
+      "10000"
+     ],
+     "admissible_circuits": 63
+    }
+   ],
+   "elapsed_s": 0.0,
+   "self_checks": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "skipped": "n>4 (the type framework verified exhaustively at n=4)"
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  },
+  {
+   "n": 5,
+   "spec": "genb",
+   "reading": "des",
+   "s": 1,
+   "class_exact": true,
+   "supplementary": false,
+   "verdict": "WITNESS (nu* = 2.000 > 1)",
+   "nu": 2.0,
+   "weights": {
+    "01000": 1.0,
+    "10000": 1.0
+   },
+   "A": [
+    "01000",
+    "00000",
+    "10000",
+    "10100"
+   ],
+   "on": 2,
+   "off": 2,
+   "class_census": {
+    "masks_in_rung": 112,
+    "note": ""
+   },
+   "cover_events": [
+    {
+     "step": 1,
+     "on": 1,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 27,
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 2,
+     "on": 1,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 14,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 3,
+     "on": 2,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 15,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    }
+   ],
+   "cover_events_total": 3,
+   "sharing_in_covers": {
+    "cover_events_with_strict_sharing": 0,
+    "cover_events_with_graph_sharing": 0,
+    "note": "STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = later-gate refs + output designations >= 2; the saving per cover = the cover size vs the cover circuits' ref-free minimal size under the same reading"
+   },
+   "nu_steps": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0,
+     "admissible_circuits": 56
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1,
+     "admissible_circuits": 13
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1,
+     "admissible_circuits": 24
+    },
+    {
+     "step": 4,
+     "nu": 2.0,
+     "on": 2,
+     "off": 2,
+     "admissible_circuits": 11
+    }
+   ],
+   "elapsed_s": 0.0,
+   "self_checks": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "skipped": "n>4 (the type framework verified exhaustively at n=4)"
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  },
+  {
+   "n": 5,
+   "spec": "genb",
+   "reading": "des",
+   "s": 2,
+   "class_exact": true,
+   "supplementary": false,
+   "verdict": "COLLAPSE (a full-correct genb/des DAG circuit at size 2)",
+   "nu": null,
+   "weights": null,
+   "A": [
+    "01000",
+    "00000",
+    "01100",
+    "01010",
+    "01001",
+    "10000",
+    "00100",
+    "00010",
+    "00001",
+    "10100",
+    "11000",
+    "11100"
+   ],
+   "on": 5,
+   "off": 7,
+   "class_census": {
+    "masks_in_rung": 3112,
+    "note": ""
+   },
+   "cover_events": [
+    {
+     "step": 1,
+     "on": 1,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 26,
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 3
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        }
+       ],
+       "outs": [
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 2,
+     "on": 1,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 14,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 2
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        }
+       ],
+       "outs": [
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 3,
+     "on": 2,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 14,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 3
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        }
+       ],
+       "outs": [
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 4,
+     "on": 3,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 14,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 4
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        }
+       ],
+       "outs": [
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 5,
+     "on": 4,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 14,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 6,
+     "on": 5,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 56,
+         "wires": [
+          1,
+          2
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 0
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        }
+       ],
+       "outs": [
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 7,
+     "on": 5,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 66,
+         "wires": [
+          1,
+          3
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 0
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        }
+       ],
+       "outs": [
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 8,
+     "on": 5,
+     "off": 3,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 76,
+         "wires": [
+          1,
+          4
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          1
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 0
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        }
+       ],
+       "outs": [
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 9,
+     "on": 5,
+     "off": 4,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 15,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 10,
+     "on": 5,
+     "off": 5,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 14,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 23,
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 2,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 11,
+     "on": 5,
+     "off": 6,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 23,
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 1
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        }
+       ],
+       "outs": [
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      null
+     ]
+    },
+    {
+     "step": 12,
+     "on": 5,
+     "off": 7,
+     "nu": 2.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 2,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 14,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      },
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 13,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "ttgate",
+         "ins": [
+          {
+           "w": 2
+          },
+          {
+           "ref": 0
+          }
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": [
+          0
+         ]
+        }
+       ],
+       "outs": [
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": null,
+       "saving": null,
+       "expressible_only_with_refs": true,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0,
+      null
+     ]
+    }
+   ],
+   "cover_events_total": 12,
+   "sharing_in_covers": {
+    "cover_events_with_strict_sharing": 0,
+    "cover_events_with_graph_sharing": 0,
+    "note": "STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = later-gate refs + output designations >= 2; the saving per cover = the cover size vs the cover circuits' ref-free minimal size under the same reading"
+   },
+   "nu_steps": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0,
+     "admissible_circuits": 1901
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1,
+     "admissible_circuits": 431
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1,
+     "admissible_circuits": 716
+    },
+    {
+     "step": 4,
+     "nu": 1.0,
+     "on": 3,
+     "off": 1,
+     "admissible_circuits": 899
+    },
+    {
+     "step": 5,
+     "nu": 1.0,
+     "on": 4,
+     "off": 1,
+     "admissible_circuits": 1014
+    },
+    {
+     "step": 6,
+     "nu": 1.0,
+     "on": 5,
+     "off": 1,
+     "admissible_circuits": 1088
+    },
+    {
+     "step": 7,
+     "nu": 1.0,
+     "on": 5,
+     "off": 2,
+     "admissible_circuits": 675
+    },
+    {
+     "step": 8,
+     "nu": 1.0,
+     "on": 5,
+     "off": 3,
+     "admissible_circuits": 406
+    },
+    {
+     "step": 9,
+     "nu": 1.0,
+     "on": 5,
+     "off": 4,
+     "admissible_circuits": 237
+    },
+    {
+     "step": 10,
+     "nu": 1.0,
+     "on": 5,
+     "off": 5,
+     "admissible_circuits": 135
+    },
+    {
+     "step": 11,
+     "nu": 1.0,
+     "on": 5,
+     "off": 6,
+     "admissible_circuits": 60
+    },
+    {
+     "step": 12,
+     "nu": 2.0,
+     "on": 5,
+     "off": 7,
+     "admissible_circuits": 42
+    }
+   ],
+   "elapsed_s": 0.1,
+   "self_checks": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "skipped": "n>4 (the type framework verified exhaustively at n=4)"
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  },
+  {
+   "n": 5,
+   "spec": "genb",
+   "reading": "all",
+   "s": 1,
+   "class_exact": true,
+   "supplementary": false,
+   "verdict": "WITNESS (nu* = 2.000 > 1)",
+   "nu": 2.0,
+   "weights": {
+    "01000": 1.0,
+    "10000": 1.0
+   },
+   "A": [
+    "01000",
+    "00000",
+    "10000",
+    "10100"
+   ],
+   "on": 2,
+   "off": 2,
+   "class_census": {
+    "masks_in_rung": 112,
+    "note": ""
+   },
+   "cover_events": [
+    {
+     "step": 1,
+     "on": 1,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 27,
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 2,
+     "on": 1,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 14,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 3,
+     "on": 2,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 15,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    }
+   ],
+   "cover_events_total": 3,
+   "sharing_in_covers": {
+    "cover_events_with_strict_sharing": 0,
+    "cover_events_with_graph_sharing": 0,
+    "note": "STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = later-gate refs + output designations >= 2; the saving per cover = the cover size vs the cover circuits' ref-free minimal size under the same reading"
+   },
+   "nu_steps": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0,
+     "admissible_circuits": 56
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1,
+     "admissible_circuits": 13
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1,
+     "admissible_circuits": 24
+    },
+    {
+     "step": 4,
+     "nu": 2.0,
+     "on": 2,
+     "off": 2,
+     "admissible_circuits": 11
+    }
+   ],
+   "elapsed_s": 0.0,
+   "self_checks": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "skipped": "n>4 (the type framework verified exhaustively at n=4)"
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  },
+  {
+   "n": 5,
+   "spec": "genb",
+   "reading": "all",
+   "s": 2,
+   "class_exact": true,
+   "supplementary": false,
+   "verdict": "WITNESS (no admissible genb/all circuit covers ON point 10000)",
+   "nu": null,
+   "weights": null,
+   "A": [
+    "01000",
+    "00000",
+    "10000",
+    "10100",
+    "01100",
+    "11000"
+   ],
+   "on": 3,
+   "off": 3,
+   "class_census": {
+    "masks_in_rung": 2652,
+    "note": ""
+   },
+   "cover_events": [
+    {
+     "step": 1,
+     "on": 1,
+     "off": 0,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 27,
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 2,
+     "on": 1,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 14,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 3,
+     "on": 2,
+     "off": 1,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 1,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 15,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0
+       ],
+       "fanout": {
+        "0": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 1,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 4,
+     "on": 2,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 23,
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 53,
+         "wires": [
+          1,
+          2
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 2,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    },
+    {
+     "step": 5,
+     "on": 3,
+     "off": 2,
+     "nu": 1.0,
+     "cover_source": "greedy(<=s)",
+     "cover_size": 1,
+     "circuits": [
+      {
+       "size": 2,
+       "gates": [
+        {
+         "kind": "leaf",
+         "li": 14,
+         "wires": [
+          0,
+          1
+         ],
+         "tt": [
+          0,
+          1,
+          0,
+          0
+         ],
+         "refs": []
+        },
+        {
+         "kind": "leaf",
+         "li": 23,
+         "wires": [
+          0,
+          2
+         ],
+         "tt": [
+          0,
+          0,
+          1,
+          0
+         ],
+         "refs": []
+        }
+       ],
+       "outs": [
+        0,
+        1
+       ],
+       "fanout": {
+        "0": 1,
+        "1": 1
+       },
+       "shared_strict": [],
+       "shared_graph": [],
+       "ref_free_size": 2,
+       "saving": 0,
+       "expressible_only_with_refs": false,
+       "minrep_shared_strict": false,
+       "minrep_shared_graph": false
+      }
+     ],
+     "cover_has_strict_sharing": false,
+     "cover_has_graph_sharing": false,
+     "max_fanout_in_cover": 1,
+     "savings_in_cover": [
+      0
+     ]
+    }
+   ],
+   "cover_events_total": 5,
+   "sharing_in_covers": {
+    "cover_events_with_strict_sharing": 0,
+    "cover_events_with_graph_sharing": 0,
+    "note": "STRICT = a gate referenced by >= 2 later-gate refs; GRAPH = later-gate refs + output designations >= 2; the saving per cover = the cover size vs the cover circuits' ref-free minimal size under the same reading"
+   },
+   "nu_steps": [
+    {
+     "step": 1,
+     "nu": 1.0,
+     "on": 1,
+     "off": 0,
+     "admissible_circuits": 1731
+    },
+    {
+     "step": 2,
+     "nu": 1.0,
+     "on": 1,
+     "off": 1,
+     "admissible_circuits": 353
+    },
+    {
+     "step": 3,
+     "nu": 1.0,
+     "on": 2,
+     "off": 1,
+     "admissible_circuits": 581
+    },
+    {
+     "step": 4,
+     "nu": 1.0,
+     "on": 2,
+     "off": 2,
+     "admissible_circuits": 199
+    },
+    {
+     "step": 5,
+     "nu": 1.0,
+     "on": 3,
+     "off": 2,
+     "admissible_circuits": 242
+    },
+    {
+     "step": 6,
+     "nu": null,
+     "on": 3,
+     "off": 3,
+     "uncovered": [
+      "10000"
+     ],
+     "admissible_circuits": 63
+    }
+   ],
+   "elapsed_s": 0.0,
+   "self_checks": {
+    "leaf_eval_mismatches": 0,
+    "head_T_mismatches": 0,
+    "primary_syntactic": {
+     "skipped": "n>4 (the type framework verified exhaustively at n=4)"
+    },
+    "genb_sampled_structures": 2000,
+    "genb_scalar_mismatches": 0,
+    "ok": true
+   }
+  }
+ ]
+}
