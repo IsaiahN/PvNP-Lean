@@ -136,3 +136,7 @@ if __name__ == '__main__':
     # RUN 473: the Docs-3 refresh pass. The B6/S3 paper-form (the crossing's map: the
     # class gap, the three routes, the barriers sharpened, the S3-D1/D2/D3 ladder).
     page('record/data/bridge_s3_pricing_paper_form.md', 'The S3 Pricing - PvNP Lean', 'bridge_s3_pricing.html', 'bridge_s3_pricing')
+    # RUN 495: the Docs-4 refresh pass. The B6/S3-D3 paper-form (the cut/topology side's
+    # pricing: per DAGSWEEP the sharing's power is topological, not functional - the
+    # wiring/reachability side condition priced, the budgeted sizes, the composed measure).
+    page('record/data/bridge_s3d3_cut_topology_paper_form.md', 'The Cut/Topology Pricing - PvNP Lean', 'bridge_s3d3_cut_topology.html', 'bridge_s3d3_cut_topology')

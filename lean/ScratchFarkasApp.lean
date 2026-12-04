@@ -590,10 +590,12 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
   · -- THE COMBINATION ⟹ the certificate
     cases w with
     | nil =>
-      rw [List.length_cons, List.length_cons, List.length_map, List.length_filter] at hlen
+      rw [hvs, List.length_cons, List.length_map, List.length_filter] at hlen
+      simp only [List.length_nil] at hlen
       omega
     | cons c wInit =>
       rw [List.length_cons] at hlen
+      rw [hvs] at hcomb
       have hwInit : wInit.length = mapped.length := by omega
       -- the combination reads off per coordinate
       have hcomb' : ∀ j : farkasCoord wps,
@@ -601,7 +603,7 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
         intro j
         have hz : ((farkasSlack wps, []) :: mapped).zip (c :: wInit)
             = (farkasSlack wps, c) :: mapped.zip wInit := rfl
-        rw [hz, qcomb_cons]
+        rw [hz, qcomb_cons] at hcomb
         exact hcomb j
       -- the structure of the mapped zip's members
       have hstruct : ∀ q ∈ mapped.zip wInit,
@@ -650,27 +652,13 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
               = q.2 * (if termSat q.1.2 p then (1 : ℚ) else 0)
             rw [← (freal σ hσr).2 (Sum.inl (Sum.inr ())), hcv, ← hσc]
           rw [hwl]
-          have hobj : qcomb (mapped.zip wInit) (Sum.inl (Sum.inr ()))
-              = ((dualMass wps : ℕ) : ℚ) - c := by
-            have h1 := hcomb' (Sum.inr ())
-            rw [show farkasSlack wps (Sum.inr ()) = (1 : ℚ) from rfl,
-              show farkasTarget wps (Sum.inr ()) = ((dualMass wps : ℕ) : ℚ) from rfl] at h1
-            linarith
-          -- qcomb at the objective coordinate is cap · wTotalQ
-          have hcapT : qcomb (mapped.zip wInit) (Sum.inr ())
-              = (cap : ℚ) * wTotalQ (mapped.zip wInit |>.map (fun q => (q.1.2, q.2))) := by
-            unfold qcomb wTotalQ
-            rw [List.foldl_map]
-            refine Eq.trans ?_ (fk_scale (cap : ℚ) (fun q => q.2)
-              (mapped.zip wInit)).symm
-            refine fk_congr _ (fun q => q.2 * q.1.1 (Sum.inr ())) (fun q => (cap : ℚ) * q.2) 0 ?_
-            rintro q hq
-            obtain ⟨σ, hσr, _, hσv, _⟩ := hstruct q hq
-            rw [hσv]
-            exact mul_comm q.2 (cap : ℚ)
-          rw [hcapT]
-          have hc0 : 0 ≤ c := hnn c (List.mem_cons.mpr (Or.inl rfl))
-          linarith
+          have hpt : qcomb (mapped.zip wInit) (Sum.inl (Sum.inr ())) = (1 : ℚ) := by
+            have h1 := hcomb' (Sum.inl (Sum.inr ()))
+            rw [show farkasSlack wps (Sum.inl (Sum.inr ())) = (0 : ℚ) from rfl,
+              show farkasTarget wps (Sum.inl (Sum.inr ())) = (1 : ℚ) from rfl,
+              zero_mul, zero_add] at h1
+            exact h1
+          exact hpt
         · -- v ∈ support: an entry coordinate
           obtain ⟨i, hcv, hcvo⟩ := farkasPt_cover_support wps p v hm
           have hwl : wLambdaQ (mapped.zip wInit |>.map (fun q => (q.1.2, q.2))) v

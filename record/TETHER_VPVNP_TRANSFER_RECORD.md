@@ -17819,3 +17819,29 @@ form). THE PARALLEL LEDGER: K7 + Block5k + Block5m + Block5n +
 Block5o + the corrected intersection + the growth-law session +
 DOCS4 + the sweep (3 workers) - NINE tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 495 - THE AUTONOMOUS WINDOW OPENED (the user away a few hours; the
+directive: get the work resolved, no wild goose chases, the
+tether/watson keep alignment, the heartbeat keeps the prep/parallel
+habit and the long-horizon breakdown discipline). THE HEARTBEAT
+REFRESHED: aut_23ef3e36a001TlGQVlt6Mv20e6 (20-min, next fire
+21:08) - THE EIGHT-CHECK PROTOCOL: the landing check; the
+bundled-questions scan; the WATSON trigger; the freshness
+self-check; THE PARALLEL-SLOT + PREP CHECK (the explicit standing
+question: anything parallelizable or preppable in advance? - the
+precedents named); the time audit; the hiccups assessment (the
+tether diagnosis per hiccup); THE LONG-HORIZON CHECK (any task
+priced >2 sessions or unclear horizon -> THE WATSON BREAKDOWN
+BEFORE THE GRIND: the task decomposed into the pre-registered
+falsifier pieces - the precedents: the S3-D3 chain's five pieces;
+the levers' three sessions). THE AUTONOMOUS-MODE DISCIPLINES: the
+beats run the full protocol without user input; NO WILD GOOSE
+CHASES (any direction pivot runs the WATSON first; any new claim
+runs its falsifiers first); blocking forks STAMPED + the
+dependency-ordered default (never idle); the record keeps
+everything for the return. THE BOARD (nine tracks): K7 (the
+Farkas lemma, narrowed) + Block5k (the reachability) + Block5m/n/o
+(the frontier's three levers) + the corrected intersection + the
+growth-law session + DOCS4 + the sweep (3 workers, the patched
+pace) - ALL IN FLIGHT. The next landings bank per the protocol.
+- No P vs NP claim. Circle unchanged.
