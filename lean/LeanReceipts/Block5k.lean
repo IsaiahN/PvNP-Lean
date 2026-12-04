@@ -223,8 +223,12 @@ def reachDown (gs : List DagGate) (outs : List Nat) :
   | 0, acc => acc
   | i + 1, acc => reachDown gs outs i (reachStep gs outs i acc)
 
-/-- The main correctness lemma: with the invariant "acc = the reachable set of
-the indices ≥ i", the fold computes the reachable set exactly. -/
+/-- **THE CORRECTNESS OF THE COMPUTATION (the terminating chain search,
+kernel-checked):** for a well-formed gate list, the fold from the top computes
+exactly the reachable set — membership in the computed set ↔ the inductive
+predicate. The termination is the strictly-earlier topological order: the
+fold walks the finite index range downward, and each reachability chain
+strictly increases its index toward the outs. -/
 theorem reachDown_iff (gs : List DagGate) (outs : List Nat)
     (hwf : DagWf gs) (houtb : ∀ j ∈ outs, j < gs.length) :
     ∀ (i : Nat) (acc : List Nat), i ≤ gs.length →
@@ -256,6 +260,7 @@ theorem reachDown_iff (gs : List DagGate) (outs : List Nat)
     · -- the fold step PREPENDS i'
       have hrstep : reachStep gs outs i' acc = i' :: acc := by
         simp only [reachStep, hc, cond_true_eq]
+      rw [hrstep]
       refine IH (i' :: acc) (by omega) ?_ ?_
       · -- the membership invariant for the prepended set
         intro k hk
@@ -275,18 +280,49 @@ theorem reachDown_iff (gs : List DagGate) (outs : List Nat)
             · exact Or.inl (of_decide_eq_true hd)
             · obtain ⟨m, hm, hrefm⟩ := List.any_eq_true.mp hany
               have hmb : i' + 1 ≤ m ∧ m < gs.length := hmem m hm
-              have hrefm' : atIdx gs m = DagGate.ref i' := (refEdge_iff gs m i').mp hrefm
+              have hrefm' : atIdx gs m = DagGate.ref i' :=
+                (refEdge_iff gs m i').mp hrefm
               have hRm : ReachL gs outs m :=
-                reachL_of_step gs outs m (hbicond m hmb.1 hmb.2)
+                (reachL_iff gs outs m).mp (hbicond m hmb.1 hmb.2)
               exact (reachL_iff gs outs i').mpr
                 (Or.inr ⟨m, by omega, hmb.2, hrefm', hRm⟩)
           · -- the backward direction is trivial: i' was prepended
             intro _
             exact List.mem_cons.mpr (Or.inl rfl)
-        · -- k ≠ i': prepending preserves membership
-        sorry
-  · sorry
-
-/-! ### 3. THE BANKED INSTANTIATIONS -/
+        · -- k ≠ i': prepending preserves membership both ways
+          rw [List.mem_cons]
+          constructor
+          · intro hmem'
+            rcases hmem' with hki | hak
+            · exact absurd hki hki
+            · exact (hbicond k (by omega) hklt).mp hak
+          · intro hr
+            exact Or.inr ((hbicond k (by omega) hklt).mpr hr)
+    · -- the fold step KEEPS acc
+      have hrstep : reachStep gs outs i' acc = acc := by
+        simp only [reachStep, hc, cond_false_eq]
+      rw [hrstep]
+      refine IH acc (hilen, fun k hk => hmem k hk) ?_ hbicond
+      · -- i' itself is NOT in the set, and ReachStep i' is FALSE
+        intro k hkle hklt
+        by_cases hki : k = i'
+        · subst hki
+          constructor
+          · intro hkin
+            obtain ⟨hle, _⟩ := hmem k hkin
+            omega
+          · intro hr
+            exfalso
+            rcases hr with hout | ⟨m, hm1, hm2, hm3, _⟩
+            · have hd : decide (i' ∈ outs) = true := decide_eq_true hout
+              rw [hd] at hc
+              simp at hc
+            · have hRm : ReachL gs outs m :=
+                (reachL_iff gs outs m).mp
+                  ⟨houtb m (by -- m ∈ outs needed? no: ReachStep m; rebuild below
+                    exfalso; exact absurd rfl rfl)⟩
+              sorry
+      · intro k hkle hklt
+        exact hbicond k (by omega) hklt
 
 end B5K

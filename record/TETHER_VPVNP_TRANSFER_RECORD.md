@@ -17638,3 +17638,30 @@ unknowns are the rung-attempt experiments. NO more unpriced
 questions - the frontier's map is complete and the rungs are
 attempts.
 - No P vs NP claim. Circle unchanged.
+
+RUN 491 - THE TIME AUDIT'S ANSWER + THE NARROWING SENT TO K7 (the
+user's challenge: why the week hedge - makes no sense): (1) THE
+CONCESSION: the this-week framing was WALL-CLOCK PADDING, not
+analysis. THE AUDIT: K7's session has been running long because
+the Farkas route was left UNNARROWED (the two routes named but
+not chosen). (2) THE EXISTS-VS-FORALL QUESTION RESOLVED BY
+READING (no session needed): stall_failure_explained_lp_Q's proof
+consumes the certificate PER-INSTANCE (lpOpt_extract_chargeCertQ
+... hno produces ONE lamQ for this off/wps/cap/p; hlam2: Lambda == 1
+on the support; hpunit: 1 <= Lambda(p)) - THE FORALL-ESCAPE
+FRAMING IN LPQ-NV'S INSTRUMENT WAS OVER-STRICT. THE HONEST
+READING: the fractional completion is real for the instances
+whose entering point admits a certificate - BANKED AT 37/38 +
+(10,12) FULLY; the ONE failing p (101100000100) is the named
+boundary; the coupling wall is per-point banked. (3) THE K7
+NARROWING SENT: the equality-form Farkas is a LINEAR SYSTEM
+SOLVABILITY question (A^T Lambda = 1: 1 in the range of A^T -
+Mathlib's LinearMap.range machinery, Gaussian elimination), NOT a
+Farkas search; the honest two-step: the solvability (the range
+membership) + the nonnegativity (the covering-structure
+argument); the session's discipline: a KNOWN-SHAPE proof, not a
+search. THE TIMELINE CORRECTION: K7's landing = 1 session from
+the narrowing; the exists-vs-forall resolution = DONE (the
+reading); the toy body's remaining wall-clock = the sweep's rows
+(hours) + 1-2 assembly sessions.
+- No P vs NP claim. Circle unchanged.
