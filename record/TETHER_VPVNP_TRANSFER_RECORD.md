@@ -20763,3 +20763,41 @@ HEARTBEAT'S WATSON NOTE to be read with this correction: G4 and
 the frontier items are WATSON-held (genuine direction questions);
 the Block5q compile structure is a CRASH-RESILIENCE decision.
 - No P vs NP claim. Circle unchanged.
+
+RUN 579 - THE FRONTIER LAUNCH-READINESS AUDIT (the user's
+question: after the toy body is completed, is everything in the
+frontier prepared to load up?). THE DISK CHECK: the frontier's
+DATA are banked (dag_census_ext.json - the 28 runs with the
+per-(class,window,rung) verdicts, the covers' structures, the
+sharing/notref patterns; dag_supply.json; dag_sweep_results.json;
+the seldag breakdowns; growth_law_reformulation.json) AND the
+instrument exists (dag_census_ext.py) AND the empirical verdicts
+are already KERNEL THEOREMS (Block5x - the depth witnesses, the
+notref word-set identity axiom-free, the w=3 collapse exhibit)
+AND the scoped machinery is banked (Block5v/G1 the function
+identity; Block5y/G2 the forced-leaf collapse + the scoped
+forms; Block5aa the s=1 wall's paired kernel forms; Block5z the
+six S0 windows unconditional). THE HONEST GAP: there is NO pre-
+written Lean scaffold for the frontier's OPEN items (no transport
+file, no G4 file, no budgeted-extension file) - they were
+deliberately held by the WATSON verdicts (run 575) as per-attempt
+experiments with their falsifiers pre-registered, not pre-built
+programs. THE LAUNCH ORDER AFTER STEP 3'S LINE: (1) THE ASSEMBLY
+(spawns on Block5q's landing - the toy body's last gate); (2)
+step 3's line closes the toy body's general case; (3) THEN the
+frontier's first WATSON-authorized attempt: the w<=2-SCOPED
+general-DAG transport (the only open item with a LIVE input - the
+w-dependent boundary banked), ~1 session, hy4, the early-write
++ 30 GB ceiling disciplines; (4) G4/U_CERT remains UN-PRICED
+until a banked theorem needs the uniform claim (Fig 5 bargain);
+(5) Block5x's named fills (the class-identity lift, the canonical
+reduction) only on a class-level consumer; (6) the budgeted
+extensions and the barriers' bite are FILTERS never drivers -
+no launch trigger. THE CONSTRAINTS CARRY OVER: the sweep STAYS
+parked; no enumeration-shaped processes; hy4-flash-free for all
+sessions; the 30 GB compile ceiling + the 12 GB free-RAM floor;
+the 35-minute heartbeat. VERDICT: DATA-SIDE READY, LEAN-SIDE
+SCAFFOLD DELIBERATELY ABSENT (the frontier is experiments, not
+pre-built programs) - load up the transport attempt first when
+the toy body closes.
+- No P vs NP claim. Circle unchanged.
