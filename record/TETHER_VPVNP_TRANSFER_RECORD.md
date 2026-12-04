@@ -20375,3 +20375,21 @@ banked as the alternative to grinding. (8) THE LONG-HORIZON
 CHECK: no unsplit grinds. Block5z's file still growing (31 KB
 at 07:29 - the session healthy, emitting).
 - No P vs NP claim. Circle unchanged.
+
+RUN 563 - THE SELF-AUDIT PROTOCOL RUN (the eight checks): (1)
+THE LANDING CHECK: no new landings since run 562's stamp; the
+Block5q order (the probe conversion + the 8 GB ceiling) sent.
+(2) THE BUNDLED-QUESTIONS SCAN: clean. (3) THE WATSON TRIGGER:
+not triggered. (4) THE FRESHNESS SELF-CHECK: 3 runs stale - at
+the threshold, no refresh. (5) THE PARALLEL-SLOT CHECK: the
+board = Block5q (the probe conversion) + Block5z - two lean
+lanes; no spawn. (6) ***THE TIME AUDIT: THE ORDER TOOK EFFECT
+- THE 46 GB RUNAWAY IS GONE***; two fresh probe compiles at
+5.1 GB and 2.5 GB (started 07:36) UNDER the 8 GB ceiling - the
+per-window/per-section probes running as ordered; Block5q.lean
+stable on disk (1.4 MB, the early-write artifact); Block5z
+stable (31 KB). (7) THE HICCUPS ASSESSMENT: none new (the
+compile-budget pattern's fix VERIFIED working: the hard
+ceiling as an order, not advice). (8) THE LONG-HORIZON CHECK:
+no unsplit grinds.
+- No P vs NP claim. Circle unchanged.
