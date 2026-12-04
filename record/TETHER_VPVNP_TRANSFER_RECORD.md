@@ -20420,3 +20420,25 @@ over grinding)*** + the early-write discipline + no-PvsNP-claim:
 (the early-write discipline's payoff). The compile-budget
 lesson re-affirmed in both prompts.
 - No P vs NP claim. Circle unchanged.
+
+RUN 565 - THE MODEL CHANGE BANKED (the user's direction: "actually
+use hy4"). (1) THE RE-SPAWN AT RUN 564 USED opencode/big-pickle
+(a free model found via tools.opencode.models - ten free models
+on my provider) AFTER both original sessions hit the OpenCode Go
+weekly usage limit. (2) ON THE USER'S CORRECTION: the two big-
+pickle sessions (ses_dbea1e6beffe5lX6nlFd0aIcBk,
+ses_dbea1e6b8ffe0l074wF5nOX5MC) received HARD STOP orders - no
+further writes/compiles, leave the on-disk files as-is, report
+state only (race prevention). (3) BOTH LANES RE-SPAWNED AS FRESH
+SESSIONS ON ***opencode/hy4-flash-free***: Block5q ->
+ses_dbea09038ffebVwHImD9Ia2kAT (the S2 discharge - the
+assembly's gate); Block5z -> ses_dbea09025ffeddC9l9B9FSoJTV
+(the S0 unconditional upgrade). Both prompts carry: re-read the
+on-disk artifact; wait for the on-disk state to stabilize before
+writing (the stopped sessions may still be finishing a step);
+the HARD 8 GB compile ceiling with per-section/per-window
+probes; the early-write discipline; the honest scope
+renegotiation over grinding; NO P vs NP claim. (4) NOTHING LOST
+- the usage limit and the model switch both cost only process
+time; the files are the artifacts (the early-write discipline).
+- No P vs NP claim. Circle unchanged.
