@@ -432,6 +432,67 @@ def wLambdaQ (lamQ : List (List Lit × ℚ)) (v : List Bool) : ℚ :=
 def wTotalQ (lamQ : List (List Lit × ℚ)) : ℚ :=
   lamQ.foldl (fun acc pr => acc + pr.2) 0
 
+/-- (a scratch copy of Block2 §10.1's `lpQOptimal` — identical statement) -/
+def lpQOptimal (off : List (List Bool)) (wps : List (List Bool × Nat))
+    (cap : Nat) (p : List Bool) : Prop :=
+  ∀ l : List (List Bool × ℚ),
+    (∀ e ∈ l, e.1 = p ∨ e.1 ∈ wps.map Prod.fst) →
+    (∀ t : List Lit, admissible t off = true → loadQ t l ≤ (cap : ℚ)) →
+    dualMassQ l ≤ ((dualMass wps : Nat) : ℚ)
+
+/-- (a scratch copy of Block2 §10.1's `loadQ_append`) -/
+theorem loadQ_append (t : List Lit) (l1 l2 : List (List Bool × ℚ)) :
+    loadQ t (l1 ++ l2) = loadQ t l1 + loadQ t l2 := by
+  induction l1 with
+  | nil => simp [loadQ]
+  | cons y tl ih =>
+    rw [List.cons_append, loadQ_cons, loadQ_cons, ih]
+    ring
+
+/-- (a scratch copy of Block2 §10.1's `dualMassQ_append`) -/
+theorem dualMassQ_append (l1 l2 : List (List Bool × ℚ)) :
+    dualMassQ (l1 ++ l2) = dualMassQ l1 + dualMassQ l2 := by
+  induction l1 with
+  | nil => simp [dualMassQ]
+  | cons y tl ih =>
+    rw [List.cons_append, dualMassQ_cons, dualMassQ_cons, ih]
+    ring
+
+/-- (a scratch copy of Block2 §10.1's `dualMassQ_single`) -/
+theorem dualMassQ_single (e : List Bool × ℚ) : dualMassQ [e] = e.2 := by
+  simp [dualMassQ]
+
+/-- (a scratch copy of Block2 §10.1's `loadQ_single`) -/
+theorem loadQ_single (t : List Lit) (e : List Bool × ℚ) :
+    loadQ t [e] = (if termSat t e.1 then e.2 else 0) := by
+  simp [loadQ]
+
+/-- (a scratch copy of Block2 §10.1's `loadQ_map_cast`) -/
+theorem loadQ_map_cast (t : List Lit) (l : List (List Bool × Nat)) :
+    loadQ t (l.map (fun e => (e.1, (e.2 : ℚ)))) = ((loadW t l : Nat) : ℚ) := by
+  induction l with
+  | nil => simp [loadQ, loadW]
+  | cons y tl ih =>
+    have h1 : loadQ t ((y.1, (y.2 : ℚ)) :: tl.map (fun e => (e.1, (e.2 : ℚ))))
+        = (if termSat t y.1 then (y.2 : ℚ) else 0)
+          + loadQ t (tl.map (fun e => (e.1, (e.2 : ℚ)))) := by
+      rw [loadQ_cons]
+    rw [List.map_cons, h1, ih, loadW_cons t y tl]
+    cases hb : termSat t y.1 with
+    | false => simp
+    | true => simp
+
+/-- (a scratch copy of Block2 §10.1's `dualMassQ_map_cast`) -/
+theorem dualMassQ_map_cast (l : List (List Bool × Nat)) :
+    dualMassQ (l.map (fun e => (e.1, (e.2 : ℚ)))) = (((dualMass l : Nat) : ℚ)) := by
+  induction l with
+  | nil => simp [dualMassQ, dualMass]
+  | cons y tl ih =>
+    have h1 : dualMassQ ((y.1, (y.2 : ℚ)) :: tl.map (fun e => (e.1, (e.2 : ℚ))))
+        = (y.2 : ℚ) + dualMassQ (tl.map (fun e => (e.1, (e.2 : ℚ)))) := by
+      rw [dualMassQ_cons]
+    rw [List.map_cons, h1, ih, dualMass_cons_cast y tl]
+
 /-- The foldl over `finRange` equals the `Fin`-sum (the coordinate bridge). -/
 theorem finRange_foldl_sum : ∀ (m : ℕ) (h : Fin m → ℚ),
     (List.finRange m).foldl (fun acc c => acc + h c) 0 = ∑ c : Fin m, h c := by
@@ -469,8 +530,8 @@ def farkasPtE (wps : List (List Bool × Nat)) : Fin wps.length → List Bool :=
 
 /-- The support∪{p}-closed coordinate type: the support entries, then `p`,
 then the objective. -/
-abbrev farkasCoord (wps : List (List Bool × Nat)) : Type :=
-  Fin wps.length ⊕ Unit ⊕ Unit
+def farkasCoord (wps : List (List Bool × Nat)) : Type :=
+  (Fin wps.length ⊕ Unit) ⊕ Unit
 
 /-- The coordinate's point: entry `i` ↦ the `i`-th support point, the `p`-
 coordinate and the objective coordinate ↦ `p` (the objective's point is

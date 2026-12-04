@@ -258,10 +258,10 @@ theorem reachDown_iff (gs : List DagGate) (outs : List Nat)
     have hrw : reachDown gs outs (i' + 1) acc
         = reachDown gs outs i' (reachStep gs outs i' acc) := rfl
     rw [hrw]
-    by_cases hc : decide (i' ∈ outs) || acc.any (fun k => refEdge gs k i') = true
+    by_cases hc : (decide (i' ∈ outs) || acc.any (fun k => refEdge gs k i')) = true
     · -- the fold step PREPENDS i'
       have hrstep : reachStep gs outs i' acc = i' :: acc := by
-        simp only [reachStep, hc, cond_true_eq]
+        rw [reachStep, hc, cond_true_eq]
       rw [hrstep]
       refine ih (i' :: acc) (by omega) ?_ ?_
       · -- the membership invariant for the prepended set
@@ -304,12 +304,20 @@ theorem reachDown_iff (gs : List DagGate) (outs : List Nat)
           · intro hr
             exact Or.inr ((hbicond k (by omega) hklt).mpr hr)
     · -- the fold step KEEPS acc
-      have hcf : decide (i' ∈ outs) || acc.any (fun k => refEdge gs k i') = false := by
-        cases hd : decide (i' ∈ outs) || acc.any (fun k => refEdge gs k i') with
-        | true => exact absurd hd hc
-        | false => rfl
+      have hcf : (decide (i' ∈ outs) || acc.any (fun k => refEdge gs k i')) = false := by
+        cases hd : decide (i' ∈ outs) with
+        | true =>
+          rw [hd] at hc
+          simp at hc
+        | false =>
+          rw [hd, Bool.false_or]
+          cases hA : acc.any (fun k => refEdge gs k i') with
+          | true =>
+            rw [hA] at hc
+            simp at hc
+          | false => rfl
       have hrstep : reachStep gs outs i' acc = acc := by
-        simp only [reachStep, hcf, cond_false_eq]
+        rw [reachStep, hcf, cond_false_eq]
       rw [hrstep]
       refine ih acc (by omega) (fun k hk => ⟨by omega, (hmem k hk).2⟩) ?_
       intro k hkle hklt

@@ -17974,3 +17974,45 @@ RESTRUCTURING, not a data question. THE LANES: K7 (near landing) +
 Block5k/m/n/o + the corrected intersection + DOCS4 + the sweep -
 the board full; the protocol handling the landings.
 - No P vs NP claim. Circle unchanged.
+
+RUN 498 - DOCS4 LANDED (verified: the push 9730964, the verification
+ALL OK) + THE SYNC-HAZARD SECOND FIRE FIXED + THE OUTPATH BUG FIXED
+IN THE MASTER: (1) DOCS4'S LANDING: the new doc page (the
+cut/topology pricing) + the seven hub cards (Block5h the sharing
+test, Block5i the S2 discharge trajectory, Block5j the constructive
+selection, Block5l Q1b, the cut/topology pricing, Block2 section-10
+the LP-duality layer, the data-banks card extended) + the counts
+refreshed (497 stamped runs) + the verification ALL OK; THE
+INTERSECTION CHECK'S PREMATURE NEGATIVE (run 493B) DELIBERATELY
+KEPT OUT of the Q1b card (the corrected re-run supersedes it - the
+discipline held). (2) THE SYNC-HAZARD SECOND FIRE: DOCS4'S
+VERIFICATION FAILED AS-FOUND - the workspace rung_npar.py did NOT
+carry the five patches, NEITHER did the repo copy (the run-486
+verification's patched file was overwritten by a later sync-back;
+nothing flagged it - the repo's git history never contained them).
+THE FIX (Docs-4's): all five patches RECONSTRUCTED FROM THE
+RECORD'S OWN SPECS (run 418's gc patch + the flag-cache cap, run
+469's greedy-first over s2_sweep's validated pattern, run 486's
+visibility lines + the cover-cause logger), re-applied with the
+exact markers, SMOKE-TESTED IN AN ISOLATED TEMP DIR AT n=12 (the
+crosscheck clean, the greedy accelerator live, two greedy
+orientation bugs caught and fixed by a pre-launch test), synced to
+the repo and COMMITTED (9730964) - future syncs cannot wipe them
+again. THE CURRENT CHILDREN (launched at run 487, BEFORE the second
+wipe) loaded the PATCHED file - the running machinery is the
+patched pace. (3) THE OUTPATH BUG FIXED IN THE MASTER (Docs-4's
+flagged item): the one-token fix applied (the literal 'OUTPATH' ->
+the variable, 1 occurrence) + all five markers verified PRESENT +
+the literal remaining FALSE - the master is complete; the next
+relaunch writes rows canonically WITH the cover terms. THE RUNNING
+CHILDREN's rows land at decode OUTPATH (the append mode - the
+run-383 rows + the current rows mixed, the s-field disambiguates;
+recoverable). (4) THE FALSIFIER-WATCH'S BATCH-SPLIT FIX FLAGGED
+(the growth-law session's finding: the F4 fires at s=16-19 were
+cross-batch artifacts - the within-batch s=20 jump is +6): the
+watch's cross-batch pair skip needs the batch tagging - QUEUED for
+the next instrument pass (the rows' provenance tagging). THE
+LANES: K7 (near landing) + Block5k/m/n/o + the corrected
+intersection + the sweep (3 workers, the patched machinery) - the
+board full; the protocol handling the landings.
+- No P vs NP claim. Circle unchanged.
