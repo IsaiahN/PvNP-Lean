@@ -1,4 +1,10 @@
-import LeanReceipts.Block5qData
+import LeanReceipts.B5QDataDefsAll
+import LeanReceipts.B5QFixRestSig
+import LeanReceipts.B5QFixF6s2Err
+import LeanReceipts.B5QFixF6s2Snd
+import LeanReceipts.B5QFixF6s3Err
+import LeanReceipts.B5QFixF6s3Snd
+import LeanReceipts.B5QFixF6s3Val
 
 set_option maxHeartbeats 100000000
 set_option maxRecDepth 100000

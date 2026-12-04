@@ -1,5 +1,5 @@
 /-- B5QFix: the umbrella - the family imports + the consumers. -/
-import LeanReceipts.Block5qDataDefs
+import LeanReceipts.B5QDataDefsAll
 import LeanReceipts.B5QFixRestSig
 import LeanReceipts.B5QFixF6s2Err
 import LeanReceipts.B5QFixF6s2Snd

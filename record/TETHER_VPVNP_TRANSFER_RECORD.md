@@ -21406,3 +21406,28 @@ chunked fundist/complete generator -> the rebuild. THE STANDING
 LESSON REAFFIRMED: EVERY by-decide is a suspect until sized - the
 "light" layer carried the biggest bomb.
 - No P vs NP claim. Circle unchanged.
+
+RUN 605 - THE S2 SURGERY GENERATED AND COMPILING (the user's
+direction: finish the proof work ASAP; the 20-min heartbeat; the
+parallelizable pieces executed). (1) THE DEFS-SECTION SPLIT
+GENERATED (6 arena-bounded parts + the re-export umbrella
+B5QDataDefsAll; the sequential build RUNNING - Part0-5, the
+oleans cached between). (2) THE IMPORTS RE-POINTED (the family
+files + B5QFix + Block5q.lean: Block5qData -> B5QDataDefsAll +
+the B5QFix* family imports). (3) THE S2 SURGERY (the deeper audit
+vindicated the user: the first grep was too narrow - s2 carries
+42-69 REAL by-decides + 438 by-omega proof elaborations; the 16
+GB kill was census8_fundist's O(n^2) 298x298 pairwise eval with
+the proof-carrying census gates): THE FIX GENERATED
+(ProbeQ_s2_fixed.lean, 561 KB, 9,586 lines, ZERO sorries): the 6
+duplicate decides removed (supplied by the B5QFix* imports under
+the same names); the fundist/complete rewrites in the RANGE+GETD
+form (no idxZip construction in the decided terms - the
+idxFrom_getD bridge banked); the OUTER-LOOP INTERVAL CHAINS (the
+getD_forall_split pattern, proven) for census6/8_fundist +
+census6/8_complete (the chunk decides + the chains + the final
+theorems); the new lemma idxZip_all_from_forall (the idxZip-to-
+range bridge via List.ext_getElem + idxFrom_getD). THE S2 COMPILE
+LAUNCHED (s2fix, background sh_2437a8c8d00150wzJ8wl32kiPF). THE
+PATTERN GENERALIZES to s3/s4/sa-sd (the same surgery per file).
+- No P vs NP claim. Circle unchanged.
