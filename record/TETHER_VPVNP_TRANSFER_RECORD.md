@@ -17941,3 +17941,36 @@ uncarded - in flight per the record); K7 near landing, not carded.
 (7) verify_docs_497.py: the page structure, the hrefs, zero dashes, the
 byte-exact repo matches, THE FIVE PATCH MARKERS + the master/repo byte-match -
 ALL OK. - No P vs NP claim. Circle unchanged.
+
+RUN 497 - THE DNF-CLASS INTERSECTION LANDED (verified: exit 0 in 8.6s,
+the bank at dnf_intersection.json, 11 rungs; the certificate
+reconstructions clean - the loop-label vs satOfBits divergence ZERO
+at every toy window; the complete enumeration at n=8 s=2: 21.5M
+pairs, the structural per-point predictions matched at ALL 256
+points): THE S0-SIDE'S PARALLEL CONTACT - A THREE-WAY VERDICT. (1)
+THE FULL READING (the widest head quantifier): EMPTY EVERYWHERE -
+THE S2 NEGATIVE GENERALIZES TO S0: the gap is SELECTION-MECHANISM-
+SHAPED, NOT CLASS-SHAPED. (2) THE NEW/REPAIR READING (the loop's
+own recorded terms as heads): NONEMPTY AT 7 OF 11 RUNGS (32/16/116/
+59/450/234/48 pts at s <= 3) - THE S0 ROUTE B IS VIABLE AT THE
+SHALLOW RUNGS, riding a co-firing subcube, NOT a structural
+guarantee - BUDGET-FRAGILE (gone at s >= 4 as the term pool
+diversifies). (3) THE DODGE'S STRUCTURE: the duplicate-opposite-
+literal hypothesis DISSOLVES (termSat binds literals POSITIONALLY -
+the pattern class has the constant-TRUE term but NO constant-FALSE
+term - the S2 silent-gate dodge has no direct DNF analogue, exactly
+as hypothesized); the dodge re-routes through SUBCUBE structure
+(available at every errs point because every cert has >= 2 points);
+the DODGE-FREE CORNER = cert = {p} (never instantiated, all |A| >=
+5). (4) THE DECISIVE SPLIT IS THE HEAD QUANTIFIER, NOT THE CLASS.
+THE IMPLICATIONS FOR STEP 2'S ATTACK: (a) at the widest quantifier
+the S2 negative generalizes - the gap is mechanism-shaped; (b) at
+the loop's own head pool the S0 Route B IS viable at s <= 3 - the
+shallow-rung attack viable, budget-fragile at depth; (c) the
+structural lever: the DODGE-FREE CORNER (the single-point
+certificates, where RestTrueAt/PairFalseAt's failure modes are
+exhausted) OR the defPairF3 pool restructuring - A LEAN-SIDE
+RESTRUCTURING, not a data question. THE LANES: K7 (near landing) +
+Block5k/m/n/o + the corrected intersection + DOCS4 + the sweep -
+the board full; the protocol handling the landings.
+- No P vs NP claim. Circle unchanged.
