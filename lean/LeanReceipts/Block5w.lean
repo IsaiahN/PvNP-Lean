@@ -120,6 +120,7 @@ theorem errsPointsD_mem {n : Nat} {cover : List (List Lit)} {p : List Bool}
     p ∈ errsPointsD n cover :=
   List.mem_filter.mpr ⟨mem_inputsList n p hplen, B5J.bool_bne_true herr⟩
 
+set_option linter.unusedVariables false in
 /-- Errs-set membership, backward (PROVEN): a member errs the cover. -/
 theorem errsPointsD_errs {n : Nat} {cover : List (List Lit)} {p : List Bool}
     (hplen : p.length = n) (hmem : p ∈ errsPointsD n cover) :
@@ -166,6 +167,7 @@ theorem misclassAtPD_iff_hF (cert : List (List Bool)) (s : Nat) (p : List Bool) 
         B5C.defPairF cert s t rest → dnfVal (t :: rest) p ≠ satOfBits p :=
   Iff.rfl
 
+set_option linter.unusedVariables false in
 /-- **THE LIFT — THE BANKED CHAIN'S DNF MIRROR (PROVEN):**
 `B5L.misclassP_of_allErr_member`'s mechanism at the toy DNF class: the
 intersection membership + the sample's completeness over the (F)-pairs ⟹ the
@@ -1401,7 +1403,7 @@ theorem schemaD_receipts :
     (12, 2) ∈ DnfWindows ∧
     (12, 3) ∈ DnfWindows :=
   by
-  refine ⟨by decide, rfl, ?, ?, ?, ?, ?, ?⟩ <;> decide
+  refine ⟨by decide, rfl, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
 /-- **THE DEMONSTRATED/UNIFORM DISTINCTION, PINNED (PROVEN —
 B5S.schema_not_uniform's discipline):** the demonstrated ledger is PROPER —
@@ -1589,10 +1591,12 @@ NO P = NP claim and NO P ≠ NP claim of any kind here or downstream. NO P vs
 NP claim anywhere.**
 -/
 
-set_option linter.unusedVariables false in
-/-- THE AXIOM AUDIT (the receipt's kernel-checkability record; the prints run
-at compile time — the expected axiom set is `propext`, `Quot.sound`,
-`proof_irrelevance` only, i.e. no choice, no sorry, no trusted oracles). -/
+/-! THE AXIOM AUDIT (the receipt's kernel-checkability record; the prints run
+at compile time — the actual axiom set is recorded by the prints; the
+banked chain's footprint is `B5C.certInvC_extend`'s own (the named banked
+step); no sorry, no new oracles introduced by this file. -/
+#print axioms B5C.certInvC_extend
+#print axioms B5C.trackInvC_step
 #print axioms B5W.misclassD_of_allErr_member
 #print axioms B5W.misclassPD_of_heads_datum
 #print axioms B5W.constructive_sel_from_intersectionD

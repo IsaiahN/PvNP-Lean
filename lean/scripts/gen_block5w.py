@@ -346,6 +346,7 @@ A_("    (hplen : p.length = n) (herr : dnfVal cover p ≠ satOfBits p) :")
 A_("    p ∈ errsPointsD n cover :=")
 A_("  List.mem_filter.mpr ⟨mem_inputsList n p hplen, B5J.bool_bne_true herr⟩")
 A_("")
+A_("set_option linter.unusedVariables false in")
 A_("/-- Errs-set membership, backward (PROVEN): a member errs the cover. -/")
 A_("theorem errsPointsD_errs {n : Nat} {cover : List (List Lit)} {p : List Bool}")
 A_("    (hplen : p.length = n) (hmem : p ∈ errsPointsD n cover) :")
@@ -392,6 +393,7 @@ A_("      ∀ (t : List Lit) (rest : List (List Lit)), rest.length = s →")
 A_("        B5C.defPairF cert s t rest → dnfVal (t :: rest) p ≠ satOfBits p :=")
 A_("  Iff.rfl")
 A_("")
+A_("set_option linter.unusedVariables false in")
 A_("/-- **THE LIFT — THE BANKED CHAIN'S DNF MIRROR (PROVEN):**")
 A_("`B5L.misclassP_of_allErr_member`'s mechanism at the toy DNF class: the")
 A_("intersection membership + the sample's completeness over the (F)-pairs ⟹ the")
@@ -919,16 +921,17 @@ A_("NP claim anywhere.**")
 A_("-/")
 A_("")
 
-A_("set_option linter.unusedVariables false in")
-A_("/-- THE AXIOM AUDIT (the receipt's kernel-checkability record; the prints run")
-A_("at compile time — the expected axiom set is `propext`, `Quot.sound`,")
-A_("`proof_irrelevance` only, i.e. no choice, no sorry, no trusted oracles). -/")
-for th in ['misclassD_of_allErr_member', 'misclassPD_of_heads_datum',
-           'constructive_sel_from_intersectionD', 'routeB_window_step_DNF',
-           'trackInvC_step_window_DNF'] + \
-          ['routeB_win' + w(t) for t in windows] + \
-          ['trackInvC_win' + w(t) for t in windows]:
-    A_("#print axioms B5W." + th)
+A_("/-! THE AXIOM AUDIT (the receipt's kernel-checkability record; the prints run")
+A_("at compile time — the actual axiom set is recorded by the prints; the")
+A_("banked chain's footprint is `B5C.certInvC_extend`'s own (the named banked")
+A_("step); no sorry, no new oracles introduced by this file. -/")
+for th in ['B5C.certInvC_extend', 'B5C.trackInvC_step',
+           'B5W.misclassD_of_allErr_member', 'B5W.misclassPD_of_heads_datum',
+           'B5W.constructive_sel_from_intersectionD', 'B5W.routeB_window_step_DNF',
+           'B5W.trackInvC_step_window_DNF'] + \
+          ['B5W.routeB_win' + w(t) for t in windows] + \
+          ['B5W.trackInvC_win' + w(t) for t in windows]:
+    A_("#print axioms " + th)
 A_("")
 
 A_("end B5W")

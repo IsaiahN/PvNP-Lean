@@ -19540,3 +19540,68 @@ by future analysis the assembly itself consumes. NO NEW SPAWN -
 the four lanes (Block5q, Block5w, Block5x, G2-PREP) are the
 complete queue.
 - No P vs NP claim. Circle unchanged.
+
+RUN 544 - SUBAGENT BLOCK5W LANDED (verified by the MAIN:
+Block5w.lean exit 0, zero sorries/warnings, nothing existing
+touched) - THE S0 ROUTE B'S DISCHARGE AT THE SIX VIABLE WINDOWS.
+WHAT CLOSED (all PROVEN, kernel-checked over Statement.lean's own
+definitions): (1) THE FINITE-CLASS FORM at each of the six viable
+windows (n,s) in {(8,2), (8,3), (10,2), (10,3), (12,2), (12,3)}:
+the recorded heads pool (4/6 terms - at the viable rungs the
+recorded new_terms = repair_terms = the rung's cover terms,
+generator-checked), the FINAL-STEP cover (the freshness carrier -
+correct on the entering cert; the RUNG-UNION reading has the
+IDENTICAL NEW/REPAIR intersection lists but errs cert points so
+it cannot carry freshness), the entering cert (= the run's A
+minus its tip), the pick (the intersection's first point), and
+the intersection points + the banked counts as literals; the
+kernel checks: full-width heads, uniform+distinct cert,
+cover-correct-on-cert, pick errs + fresh, pick in the
+intersection, the whole listing's errs + freshness, the counts.
+(2) THE DNF MIRRORS (all PROVEN): errsPointsD/allPairErrPointsD
+(B5L's filter mirrors), MisclassAtPD (pinned definitionally to
+B5C.certInvC_extend's hF load), misclassD_of_allErr_member (the
+banked chain's mechanism at the DNF class), the heads-restricted
+datum + window lift, the freshness derivation errs_not_in_certD
+(NEVER ASSUMED), the selection-rule chain
+IntersectNonemptyD/constructive_sel_from_intersectionD, and the
+per-window schema routeB_window_step_DNF/trackInvC_step_window_
+DNF. (3) THE PER-WINDOW DISCHARGE: routeB_win8_2 ... win12_3 +
+trackInvC_win* - the intersection's nonemptiness + the two named
+loads ⟹ the misclassification at the entering point ⟹ CertInvC
+(s+1) n (cert ++ [pick]) / Closure.TrackInvC (s+1). THE AXIOM
+FOOTPRINT identical to the banked B5C.certInvC_extend's own
+(propext, Classical.choice, Quot.sound) - nothing new introduced,
+no sorryAx. THE HONEST SCOPE: the SCHEMA FORM (DnfWindows, 6
+windows + schemaD_not_uniform - the (7,7) refutation of
+uniformity; Block5s's discipline); the FULL reading's emptiness
+= THE COUNTERWEIGHT (full_empty_all - EMPTY at all 11 sampled
+rungs; the S2 negative generalizes to S0, the gap selection-
+mechanism-shaped); the dodge structure named (the pattern class
+HAS constant-TRUE, HAS NO constant-FALSE term - the general
+class's constant-FALSE members are the length-mismatched terms,
+excluded; the computed firstErr IS DODGED at every sampled rung -
+firstErr_dodged_all - so the pick rides the intersection, never
+the first); the budget-fragile rungs s >= 4 named NOT claimed
+(FragileRungs = (8,4), (10,4), (12,4), (12,9), (12,10), disjoint
+from the viable windows; (12,4) NONEMPTY in the bank (count 48)
+but beyond the budget envelope - named, not claimed, not
+discharged). THE GENERATOR (gen_block5w.py): re-derives every
+banked verdict from dnf_intersection.json + d_checker_results.
+json with its own reimplementation of the toy semantics, exits 1
+on any mismatch - it caught two real facts (the recorded-heads
+pool != the RUNG-UNION sample at s >= 4; the bank's 64-point
+listing truncation where the full count is 116/450/234). THE
+REMAINING FILLS (named loads, hypothesis-form, never discharged
+by trickery): per window DnfDatumN_S (the bank's exact
+enumeration) + HeadsCompleteN_S (every (F)-pair's head is
+recorded - the load whose content IS the consumption) + hcert
+(the entering cert's rung-s invariant); freshness and length are
+NOT loads - PROVEN. THE S0 ROUTE B: DISCHARGED AT THE SIX VIABLE
+WINDOWS (the schema form). THE LANES: Block5q (the S2 discharge,
+compiling) + Block5x (the frontier receipts, compiling) + G2-PREP
+(the pin, the instrument running) - three tracks; the freed slot:
+the corrected-intersection's extension to the EXISTING n=16 rows
+(the analysis-only prep, needs no new rows, informs step 2's
+viability at n=16) - the next beat's audit decides the spawn.
+- No P vs NP claim. Circle unchanged.
