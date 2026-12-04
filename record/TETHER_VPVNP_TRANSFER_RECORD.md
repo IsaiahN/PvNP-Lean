@@ -20559,3 +20559,33 @@ the 16 GB ceiling + the 12 GB global floor) - the ASSEMBLY'S
 GATE; no new spawn (the assembly gated on Block5q; Docs-7 gated
 on the complete wave).
 - No P vs NP claim. Circle unchanged.
+
+RUN 571 - THE ORPHANED-COMPILE RECOVERY AUDIT (the user's
+question: any data recoverable from the killed 23 GB ScratchP3
+compile?) - THE HONEST ANSWER: THE IN-MEMORY ELABORATION IS NOT
+RECOVERABLE (Lean holds it in the process; killing the process
+discards it), BUT SOURCE + DIAGNOSTIC SURVIVED: (1) THE SOURCE -
+ScratchP3.lean, 530,237 bytes, on disk in BOTH trees
+(LeanReceipts/LeanReceipts/ and PvNP-Lean/lean/LeanReceipts/),
+last written 07:36:05; (2) THE REDIRECTED OUTPUT -
+%TEMP%\opencode\P3_out.txt (4,096 bytes) holds a LOCATED
+DIAGNOSTIC: the compile reached line 1688:6 with a real `rewrite`
+tactic failure ('Did not find an occurrence of the pattern') - a
+definitional-equality mismatch around `(gs.any fun g => midEvalR
+g a) || false` vs `true` - plus earlier linter warnings
+(unused `hi` bindings at 202/243, unused simp arg at 210);
+P3_err.txt is EMPTY. THE PROVENANCE: the record's only mention
+of ScratchP3 is the housekeeping line in Block5z's landing (the
+orphan was killed because it was NOT holding Block5z - the
+session confirmed it was unrelated). THE URGENCY VERDICT: NONE -
+Block5z subsequently CLOSED all six windows + the conjunction
+at exit 0 (verified by the MAIN, run 570) using the banks' own
+data and the toy-scale cube censuses, NOT ScratchP3's
+elaboration; nothing from the killed process needs re-doing. THE
+DISCIPLINE PAYOFF: the source was already on disk (the early-
+write discipline); the redirected output gave a LOCATED error
+instead of a silent kill - the same pattern that turned the
+earlier 46 GB grind into a per-window probe decision. THE
+LANES: Block5q (the marked full file, 16 GB ceiling + 12 GB
+global floor) - the assembly's gate.
+- No P vs NP claim. Circle unchanged.
