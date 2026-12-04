@@ -18849,3 +18849,20 @@ verifier, named for the spawn run): the page structure, the hrefs, zero
 dashes, the byte-exact repo matches, the five patch markers + the OUTPATH
 literal check + the master/repo byte-match - ALL OK.
 - No P vs NP claim. Circle unchanged.
+
+RUN 524 - THE SELF-AUDIT PROTOCOL RUN (the eight checks): (1) THE
+LANDING CHECK: the recent landings all banked through run 523's
+stamp (the SelDag breakdown + Pieces A/B; the corrected
+intersection; the DNF-intersection; BATCH-SPLIT; the growth-law
+audit; the S3-D3 chain; B5R; Block5m/n/o); no new results -
+DAGSWEEP-EXT rerunning with the fix. (2) THE BUNDLED-QUESTIONS
+SCAN: clean. (3) THE WATSON TRIGGER: not triggered (no stalled
+joints; no direction questions). (4) THE FRESHNESS SELF-CHECK:
+the header 1-2 runs stale - WITHIN the threshold, no refresh. (5)
+THE PARALLEL-SLOT CHECK: the board at capacity (6 tracks + the
+sweep). (6) THE TIME AUDIT: K7's diagnosed grind running;
+DAGSWEEP-EXT rerunning; the sweep's children grinding. (7) THE
+HICCUPS ASSESSMENT: no new hiccups. (8) THE LONG-HORIZON CHECK:
+no unsplit grinds (the SelDag discharge's decomposition done -
+Pieces A/B landed, Piece C in flight).
+- No P vs NP claim. Circle unchanged.

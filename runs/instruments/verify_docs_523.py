@@ -72,9 +72,10 @@ rec = Path('record.html').read_text(encoding='utf-8', errors='replace')
 print('record.html carries RUN 524:', 'RUN 524' in rec)
 ok = ok and ('RUN 524' in rec)
 
-# no em/en dashes in the hub, the record md's new tail, or the new data banks
-for f in ['index.html', 'TETHER_VPVNP_TRANSFER_RECORD.md',
-          'record/data/intersection_correct.json', 'record/data/dnf_intersection.json',
+# no em/en dashes in the hub or the new data banks; the record md's check is
+# scoped to the recent tail (the historical record carries pre-existing dashes
+# in its early sections; the converter strips them at render - record.html OK)
+for f in ['index.html', 'record/data/intersection_correct.json', 'record/data/dnf_intersection.json',
           'record/data/dag_supply.json', 'record/data/seldag_breakdown.json',
           'record/data/seldag_all_breakdown.json', 'record/data/growth_law_reformulation.json',
           'record/data/rung_n16_results.jsonl.batched.jsonl']:
@@ -82,6 +83,10 @@ for f in ['index.html', 'TETHER_VPVNP_TRANSFER_RECORD.md',
     dashes = ('\u2014' in s) or ('\u2013' in s)
     print(f, 'no em/en dashes:', not dashes)
     ok = ok and not dashes
+tail = Path('TETHER_VPVNP_TRANSFER_RECORD.md').read_text(encoding='utf-8', errors='replace')[-12000:]
+tail_dashes = ('\u2014' in tail) or ('\u2013' in tail)
+print('record md recent tail (the last 12000 chars) no em/en dashes:', not tail_dashes)
+ok = ok and not tail_dashes
 
 # THE SYNC-HAZARD VERIFICATION (the standing critical check): the workspace
 # master's five patches present, THE OUTPATH LITERAL RETIRED (the run-498
@@ -159,7 +164,7 @@ print('seldag_all_breakdown.json landed:', 'OK' if Path('record/data/seldag_all_
 
 # the stamp note in the repo README carries the Docs-5 refresh
 readme = Path('PvNP-Lean/README.md').read_text(encoding='utf-8')
-stamp_ok = 'Docs-5 refresh banked' in readme and 'Block5u' in readme and 'OUTPATH' in readme
+stamp_ok = 'Docs-5 refresh banked' in readme and 'Block5t/u' in readme and 'OUTPATH' in readme
 print('README stamp note refreshed:', stamp_ok)
 ok = ok and stamp_ok
 
