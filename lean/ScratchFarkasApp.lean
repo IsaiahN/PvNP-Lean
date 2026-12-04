@@ -737,8 +737,11 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
               = qcomb (mapped.zip wInit) (Sum.inl (Sum.inr ())) := by
             unfold wLambdaQ
             rw [List.foldl_map]
-            refine fk_congr _ (fun q => q.2 * (if termSat q.1.2 p then (1 : ℚ) else 0))
-              (fun q => q.2 * q.1.1 (Sum.inl (Sum.inr ()))) 0 ?_
+            refine fk_congr (mapped.zip wInit)
+              (fun q : ((farkasCoord wps → ℚ) × List Lit) × ℚ =>
+                q.2 * (if termSat q.1.2 p then (1 : ℚ) else 0))
+              (fun q : ((farkasCoord wps → ℚ) × List Lit) × ℚ =>
+                q.2 * q.1.1 (Sum.inl (Sum.inr ()))) 0 ?_
             rintro q hq
             obtain ⟨σ, hσr, _, hσv, hσc⟩ := hstruct q hq
             rw [hσv]
@@ -751,7 +754,7 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
             have h1 := hcomb' (Sum.inl (Sum.inr ()))
             rw [show farkasSlack wps (Sum.inl (Sum.inr ())) = (0 : ℚ) from rfl,
               show farkasTarget wps (Sum.inl (Sum.inr ())) = (1 : ℚ) from rfl,
-              zero_mul, zero_add] at h1
+              mul_zero, zero_add] at h1
             exact h1
           exact hpt
         · -- v ∈ support: an entry coordinate
@@ -760,8 +763,11 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
               = qcomb (mapped.zip wInit) (Sum.inl (Sum.inl i)) := by
             unfold wLambdaQ
             rw [List.foldl_map]
-            refine fk_congr _ (fun q => q.2 * (if termSat q.1.2 v then (1 : ℚ) else 0))
-              (fun q => q.2 * q.1.1 (Sum.inl (Sum.inl i))) 0 ?_
+            refine fk_congr (mapped.zip wInit)
+              (fun q : ((farkasCoord wps → ℚ) × List Lit) × ℚ =>
+                q.2 * (if termSat q.1.2 v then (1 : ℚ) else 0))
+              (fun q : ((farkasCoord wps → ℚ) × List Lit) × ℚ =>
+                q.2 * q.1.1 (Sum.inl (Sum.inl i))) 0 ?_
             rintro q hq
             obtain ⟨σ, hσr, _, hσv, hσc⟩ := hstruct q hq
             rw [hσv]
@@ -774,7 +780,7 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
             have h1 := hcomb' (Sum.inl (Sum.inl i))
             rw [show farkasSlack wps (Sum.inl (Sum.inl i)) = (0 : ℚ) from rfl,
               show farkasTarget wps (Sum.inl (Sum.inl i)) = (1 : ℚ) from rfl,
-              zero_mul, zero_add] at h1
+              mul_zero, zero_add] at h1
             exact h1
           exact hpt
       · -- cap · wTotalQ ≤ M
@@ -788,13 +794,17 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
             = (cap : ℚ) * wTotalQ (mapped.zip wInit |>.map (fun q => (q.1.2, q.2))) := by
           unfold qcomb wTotalQ
           rw [List.foldl_map]
-          refine Eq.trans ?_ (fk_scale (cap : ℚ) (fun q => q.2) (mapped.zip wInit)).symm
-          refine fk_congr _ (fun q => q.2 * q.1.1 (Sum.inr ())) (fun q => (cap : ℚ) * q.2) 0 ?_
+          simp only [Prod.snd_mk]
+          rw [← fk_scale (cap : ℚ) (fun q => q.2) (mapped.zip wInit)]
+          refine fk_congr (mapped.zip wInit)
+            (fun q : ((farkasCoord wps → ℚ) × List Lit) × ℚ => q.2 * q.1.1 (Sum.inr ()))
+            (fun q : ((farkasCoord wps → ℚ) × List Lit) × ℚ => (cap : ℚ) * q.2) 0 ?_
           rintro q hq
           obtain ⟨σ, hσr, _, hσv, _⟩ := hstruct q hq
           rw [hσv]
           exact mul_comm q.2 (cap : ℚ)
-        rw [hcapT]
+        rw [← hcapT]
+        rw [hobj]
         have hc0 : 0 ≤ c := hnn c (List.mem_cons.mpr (Or.inl rfl))
         linarith
   · -- THE SEPARATOR ⟹ contradiction with the optimality premise
@@ -842,6 +852,7 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
             + y (Sum.inr ()) * (cap : ℚ) := by
         unfold qdot
         rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
+        simp only [Finset.univ_unique, Finset.sum_singleton]
         congr 1
         · congr 1
           · refine Finset.sum_congr rfl (fun i _ => ?_)
@@ -882,6 +893,7 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
         · obtain ⟨i, _, rfl⟩ := List.mem_map.mp he1
           exact Or.inr (farkasPtE_mem wps i)
         · obtain ⟨v, hv, rfl⟩ := List.mem_singleton.mp he2
+          rw [hv]
           exact Or.inl rfl
       have hfeasL : ∀ t : List Lit, admissible t off = true →
           loadQ t ((List.finRange wps.length).map
@@ -901,7 +913,7 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
           cases hb : termSat t p <;> simp [hb]
         rw [loadQ_append, loadQ_finRange t wps.length (farkasPtE wps)
           (fun i => y (Sum.inl (Sum.inl i)) / -(y (Sum.inr ()))), loadQ_single,
-          Finset.sum_congr rfl hsplit, hsplit2]
+          Finset.sum_congr rfl (fun x _ => hsplit x), hsplit2]
         have hLy := hcondOfT t ht
         have hnez : -(y (Sum.inr ())) ≠ 0 := ne_of_gt hnegs
         have hcap : (cap : ℚ) * -(y (Sum.inr ()))
@@ -938,11 +950,10 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
         · rcases List.mem_append.mp he1 with he11 | he12
           · obtain ⟨x, hx, rfl⟩ := List.mem_map.mp he11
             exact Or.inr (List.mem_map_of_mem (f := Prod.fst) hx)
-          · exact Or.inl rfl
-        · rcases List.mem_append.mp he2 with he21 | he22
-          · obtain ⟨i, _, rfl⟩ := List.mem_map.mp he21
+          · obtain ⟨i, _, rfl⟩ := List.mem_map.mp he12
             exact Or.inr (farkasPtE_mem wps i)
-          · exact Or.inl rfl
+        · rw [List.mem_singleton.mp he2]
+          exact Or.inl rfl
       have hfeasL : ∀ t : List Lit, admissible t off = true →
           loadQ t ((wps.map (fun e => (e.1, (e.2 : ℚ)))
               ++ (List.finRange wps.length).map

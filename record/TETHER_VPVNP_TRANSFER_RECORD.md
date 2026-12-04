@@ -18249,3 +18249,31 @@ the smoke tests verify the semantics, the placement cosmetic). (7)
 THE HICCUPS ASSESSMENT: the anomaly RESOLVED (the diagnosis
 banked). (8) THE LONG-HORIZON CHECK: no unsplit grinds.
 - No P vs NP claim. Circle unchanged.
+
+RUN 506 - SUBAGENT B5R (THE LEVERS' INTEGRATION) LANDED (verified by
+the MAIN: Block5r.lean exit 0, zero sorries, the standard axioms
+only, nothing existing touched) - THE COMPOSED CLASSES' UNIFIED
+MACHINERY BANKED: (1) THE BUDGETED-D4 INVARIANT-SIDE
+(CertInvD4B: the transports at the certificate level; the COMPACT
+receipts: the XOR saving instance pinned at richSize 2 < flat 4;
+the exact-strength datums carried); (2) THE MEASURE'S CONSUMPTION
+(the D4 class's own two-ledger price d4DescPrice; the undercount
+theorem; the per-fragment cap; the resistance clauses restated at
+the finer measure with BOTH transports; the no-sum discipline
+consumed and extended); (3) THE POLARITY'S CONSUMPTION (the
+NOT-extended class's certificate-side; the locality theorem's
+certificate-level consequences; the polarity-aware resistance
+forms - a CLEAN certificate becomes FULLY-ERRS after a collapse);
+(4) THE UNIFIED STATEMENT (CertInvComposed = the conjunction of
+the three per-class certificate-sides; THE HONEST SCOPE PINNED
+KERNEL-CHECKED: the assembly adds NOTHING beyond the conjunction -
+the resistance carried PER CLASS; the two-ledger variant with the
+transport; the banked D4B leg). THE INTEGRATION'S GAPS NAMED
+HONESTLY: the DAG and NOT-extended legs have NO banked resistance
+receipt (the machinery, not data); the exact-to-<= step not
+claimed; the polarity's collapse is a data question; the D4 price
+prices atoms only. THE FRONTIER'S LEVERS: ALL THREE BANKED +
+THEIR INTEGRATION BANKED. THE LANES: K7 (the integration compile)
++ Block5q2 (the chain's piece 2) + S2-ROUTEB (Block5q) + the sweep
+- the board: 4 tracks + the landed pieces.
+- No P vs NP claim. Circle unchanged.
