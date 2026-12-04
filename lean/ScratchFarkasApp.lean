@@ -432,6 +432,41 @@ def wLambdaQ (lamQ : List (List Lit × ℚ)) (v : List Bool) : ℚ :=
 def wTotalQ (lamQ : List (List Lit × ℚ)) : ℚ :=
   lamQ.foldl (fun acc pr => acc + pr.2) 0
 
+/-- (a scratch copy of Block2's `loadW_cons`) -/
+theorem loadW_cons (t : List Lit) (x : List Bool × Nat) (tl : List (List Bool × Nat)) :
+    loadW t (x :: tl) = (if termSat t x.1 then x.2 else 0) + loadW t tl := by
+  unfold loadW
+  rw [List.foldl_cons,
+    foldl_gen (fun pr => (if termSat t pr.1 then pr.2 else 0)) tl
+      (0 + (if termSat t x.1 then x.2 else 0))]
+  simp
+
+/-- (a scratch copy of Block2 §10.1's `loadQ_cons`) -/
+theorem loadQ_cons (t : List Lit) (e : List Bool × ℚ) (tl : List (List Bool × ℚ)) :
+    loadQ t (e :: tl) = (if termSat t e.1 then e.2 else 0) + loadQ t tl := by
+  unfold loadQ
+  rw [List.foldl_cons, fk_start (fun e => (if termSat t e.1 then e.2 else 0)) tl
+      (0 + (if termSat t e.1 then e.2 else 0))]
+  simp
+
+/-- (a scratch copy of Block2 §10.1's `dualMassQ_cons`) -/
+theorem dualMassQ_cons (e : List Bool × ℚ) (tl : List (List Bool × ℚ)) :
+    dualMassQ (e :: tl) = e.2 + dualMassQ tl := by
+  unfold dualMassQ
+  rw [List.foldl_cons, fk_start (fun e => e.2) tl (0 + e.2)]
+  simp
+
+/-- (a scratch copy of Block2 §10.1's `dualMass_cons_cast`) -/
+theorem dualMass_cons_cast (y : List Bool × Nat) (tl : List (List Bool × Nat)) :
+    (((dualMass (y :: tl) : Nat) : ℚ)) = (y.2 : ℚ) + ((dualMass tl : Nat) : ℚ) := by
+  have h : dualMass (y :: tl) = y.2 + dualMass tl := by
+    unfold dualMass
+    rw [List.foldl_cons, foldl_gen (fun pr => pr.2) tl (0 + y.2)]
+    simp
+  rw [h]
+  push_cast
+  linarith
+
 /-- (a scratch copy of Block2 §10.1's `lpQOptimal` — identical statement) -/
 def lpQOptimal (off : List (List Bool)) (wps : List (List Bool × Nat))
     (cap : Nat) (p : List Bool) : Prop :=
@@ -530,7 +565,7 @@ def farkasPtE (wps : List (List Bool × Nat)) : Fin wps.length → List Bool :=
 
 /-- The support∪{p}-closed coordinate type: the support entries, then `p`,
 then the objective. -/
-def farkasCoord (wps : List (List Bool × Nat)) : Type :=
+@[reducible] def farkasCoord (wps : List (List Bool × Nat)) : Type :=
   (Fin wps.length ⊕ Unit) ⊕ Unit
 
 /-- The coordinate's point: entry `i` ↦ the `i`-th support point, the `p`-
@@ -538,9 +573,9 @@ coordinate and the objective coordinate ↦ `p` (the objective's point is
 irrelevant — no vector's incidence is read there). -/
 def farkasPt (wps : List (List Bool × Nat)) (p : List Bool) :
     farkasCoord wps → List Bool :=
-  fun c => match c with
-    | Sum.inl (Sum.inl i) => (wps[i.val]'i.isLt).1
-    | _ => p
+  Sum.elim (Sum.elim (fun i : Fin wps.length => (wps[i.val]'i.isLt).1)
+      (fun _ : Unit => p))
+    (fun _ : Unit => p)
 
 theorem farkasPtE_mem (wps : List (List Bool × Nat)) (i : Fin wps.length) :
     farkasPtE wps i ∈ wps.map Prod.fst :=
@@ -566,7 +601,7 @@ theorem farkasPt_cover_p (wps : List (List Bool × Nat)) (p : List Bool) :
 theorem farkasPt_cover_support (wps : List (List Bool × Nat)) (p : List Bool) (v : List Bool)
     (hm : v ∈ wps.map Prod.fst) :
     ∃ i : Fin wps.length, farkasPt wps p (Sum.inl (Sum.inl i)) = v ∧
-      (Sum.inl (Sum.inl i : Unit ⊕ Unit) : farkasCoord wps) ≠ Sum.inr () := by
+      (Sum.inl (Sum.inl i) : farkasCoord wps) ≠ Sum.inr () := by
   obtain ⟨e, he, hve⟩ := List.mem_map.mp hm
   obtain ⟨i, hi, hie⟩ := List.mem_iff_getElem.mp he
   refine ⟨⟨i, hi⟩, ?_, by simp⟩
@@ -605,23 +640,20 @@ theorem farkasRep_spec (off : List (List Bool)) (wps : List (List Bool × Nat)) 
 
 /-- The family vector for the pattern `σ`: the representative's incidence on
 the point coordinates, the cap on the objective coordinate. -/
-def farkasVec (off : List (List Bool)) (wps : List (List Bool × Nat)) (p : List Bool)
-    (cap : Nat) (σ : farkasCoord wps → Bool) : farkasCoord wps → ℚ :=
-  fun c => match c with
-    | Sum.inr () => (cap : ℚ)
-    | _ => if termSat (farkasRep off wps p σ) (farkasPt wps p c) then (1 : ℚ) else 0
+noncomputable def farkasVec (off : List (List Bool)) (wps : List (List Bool × Nat))
+    (p : List Bool) (cap : Nat) (σ : farkasCoord wps → Bool) : farkasCoord wps → ℚ :=
+  Sum.elim (fun (c' : Fin wps.length ⊕ Unit) =>
+      if termSat (farkasRep off wps p σ) (farkasPt wps p (Sum.inl c')) then (1 : ℚ) else 0)
+    (fun _ : Unit => (cap : ℚ))
 
 /-- The slack vector: 1 on the objective coordinate, 0 on the points. -/
 def farkasSlack (wps : List (List Bool × Nat)) : farkasCoord wps → ℚ :=
-  fun c => match c with
-    | Sum.inr () => (1 : ℚ)
-    | _ => 0
+  Sum.elim (fun (_ : Fin wps.length ⊕ Unit) => (0 : ℚ)) (fun _ : Unit => (1 : ℚ))
 
 /-- The target: 1 on every point coordinate, the mass on the objective. -/
 def farkasTarget (wps : List (List Bool × Nat)) : farkasCoord wps → ℚ :=
-  fun c => match c with
-    | Sum.inr () => ((dualMass wps : ℕ) : ℚ)
-    | _ => 1
+  Sum.elim (fun (_ : Fin wps.length ⊕ Unit) => (1 : ℚ))
+    (fun _ : Unit => ((dualMass wps : ℕ) : ℚ))
 
 /-! #### the assembled Farkas instance for `farkas_exact_cover` -/
 
@@ -651,7 +683,7 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
   · -- THE COMBINATION ⟹ the certificate
     cases w with
     | nil =>
-      rw [hvs, List.length_cons, List.length_map, List.length_filter] at hlen
+      rw [hvs, List.length_cons] at hlen
       simp only [List.length_nil] at hlen
       omega
     | cons c wInit =>
@@ -663,7 +695,7 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
           c * farkasSlack wps j + qcomb (mapped.zip wInit) j = farkasTarget wps j := by
         intro j
         have hz : ((farkasSlack wps, []) :: mapped).zip (c :: wInit)
-            = (farkasSlack wps, c) :: mapped.zip wInit := rfl
+            = ((farkasSlack wps, []), c) :: mapped.zip wInit := rfl
         rw [hz, qcomb_cons] at hcomb
         exact hcomb j
       -- the structure of the mapped zip's members
@@ -676,9 +708,9 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
         have hσr : farkasRealized off wps p σ := by
           rw [hfPats] at hσm
           exact of_decide_eq_true (List.mem_filter.mp hσm).2
-        refine ⟨σ, hσr, hnn q.2 hr2, ?_, ?_⟩
-        · rw [← hσp]; rfl
-        · rw [← hσp]; rfl
+        refine ⟨σ, hσr, hnn q.2 (List.mem_cons.mpr (Or.inr hr2)), ?_, ?_⟩
+        · rw [← hσp]
+        · rw [← hσp]
       -- the realized representative is admissible with the right pattern
       have freal : ∀ σ, farkasRealized off wps p σ →
           admissible (farkasRep off wps p σ) off = true ∧
@@ -896,7 +928,7 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
       have hsupL : ∀ e ∈ ((wps.map (fun e => (e.1, (e.2 : ℚ)))
             ++ (List.finRange wps.length).map
               (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i)))))
-            ++ [(p, y (Sum.inl (Sum.inr ())): List Bool × ℚ)]),
+            ++ [(p, y (Sum.inl (Sum.inr ())))]),
           e.1 = p ∨ e.1 ∈ wps.map Prod.fst := by
         intro e he
         rw [List.mem_append] at he
@@ -913,7 +945,7 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
           loadQ t ((wps.map (fun e => (e.1, (e.2 : ℚ)))
               ++ (List.finRange wps.length).map
                 (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i) : farkasCoord wps))))
-              ++ [(p, y (Sum.inl (Sum.inr ())): List Bool × ℚ)]) ≤ (cap : ℚ) := by
+              ++ [(p, y (Sum.inl (Sum.inr ())))]) ≤ (cap : ℚ) := by
         intro t ht
         rw [loadQ_append, loadQ_append, loadQ_map_cast,
           loadQ_finRange t wps.length (farkasPtE wps)
@@ -926,7 +958,7 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
       have hmass : dualMassQ ((wps.map (fun e => (e.1, (e.2 : ℚ)))
             ++ (List.finRange wps.length).map
               (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i) : farkasCoord wps))))
-            ++ [(p, y (Sum.inl (Sum.inr ())): List Bool × ℚ)])
+            ++ [(p, y (Sum.inl (Sum.inr ())))])
           = ((dualMass wps : ℕ) : ℚ)
             + ((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i) : farkasCoord wps))
               + y (Sum.inl (Sum.inr ()))) := by

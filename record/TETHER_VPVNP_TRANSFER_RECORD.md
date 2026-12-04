@@ -18016,3 +18016,40 @@ LANES: K7 (near landing) + Block5k/m/n/o + the corrected
 intersection + the sweep (3 workers, the patched machinery) - the
 board full; the protocol handling the landings.
 - No P vs NP claim. Circle unchanged.
+
+RUN 499 - SUBAGENT B5N (THE COMPOSED-SIZE MEASURE) LANDED (verified by
+the MAIN: Block5n.lean exit 0, zero sorries, nothing existing
+touched) - THE TWO-LEDGER MEASURE BANKED: (1) THE SHARED-SAVING
+INSTANCE KERNEL-CHECKED BY RFL: descPrice sharedEx = 8 (the atom
+ledger 4: the shared gate's 2^2 = 4 table counted once; the bond
+ledger 4: two ref edges, each log2(i+1)+1 = 2) vs descPrice
+unsharedEx = 12 (the duplicated-leaf form) - THE SHARING'S
+DESCRIPTION SAVING = 4 BITS; the banked sharedEx_size = 3 STRICTLY
+UNDERCOUNTS the description on the exhibit (3 < 8 - the composedSize
+_lt_descPrice theorem). (2) THE LEDGER STRUCTURE: ActionLedger =
+(the falsifier firings, the census runs, the compile cycles) - the
+record shape; TwoLedger = (the description, the actions) - the two
+ledgers in SEPARATE fields; NO TwoLedger -> Nat or the combining
+operation defined anywhere. THE NO-SUM DISCIPLINE KERNEL-CHECKED
+(ledgers_distinct_units): the ledgers MUTUALLY NON-DETERMINING
+(actionLedger_not_determined_by_description;
+description_not_determined_by_actions - sharedEx 8 vs unsharedEx 12
+under the same ledger). (3) THE TRANSPORT'S BOTH DIRECTIONS:
+dagSize_le_descPrice (the banked measure UNDERCOUNTS: every gate
+costs >= 1 bit; descPrice = the leaf tt costs + the ref bond charges
+- THE FIG-12 TWO-TERM SHAPE: the atoms priced by tt sizes, the
+bonds by naming charges); the narrowing direction (the
+{descPrice <= S} subset of {dagSize <= S} -> the banked-measure
+resistance transports to the finer measure - the quantifier
+narrows, the statement strengthens); the upgrading direction (the
+cap-carried: GIVEN descPrice c <= C*dagSize c, the resistance at
+the descPrice budget C*s implies the resistance at the banked size
+budget s - the cap carried as a hypothesis, NEVER a ledger sum).
+K7: the integration compile running with the accumulated fixes
+(the coordinate type as reducible, the Sum.elim-based defs,
+noncomputable farkasVec, the local section-10.1 copies) - the
+form-alignment grind before the port. THE LANES: K7 (near landing)
++ Block5p (the S3-D3 re-coordination) + Block5m/o (the frontier's
+levers) + the corrected intersection (banked) + the sweep (3
+workers) - the board full.
+- No P vs NP claim. Circle unchanged.

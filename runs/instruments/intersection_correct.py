@@ -18,7 +18,7 @@ wrong class - and banked its negative PREMATURELY.
 THE CORRECT CLASS (mirroring B5F/B5L verbatim):
 
     def defPairF3 (cert) (s) (g : MidRich) (rest : Ac0Rich) : Prop :=
-      richSize rest = s /\ defeats3 cert (pairCirc g rest)            -- B5F line 292
+      richSize rest = s AND defeats3 cert (pairCirc g rest)            -- B5F line 292 (Lean conjunction)
     evalRich (pairCirc g rest) a = (midEvalR g a || evalRich rest a)  -- B5F line 181, rfl
     def MisclassAtP (cert) (s) (p) : Prop :=
       forall g rest, richSize rest = s -> defPairF3 cert s g rest ->
@@ -454,6 +454,9 @@ def name_dodgers(R, H, u, pj, sat_p, pts_idx, cls, n, W):
     Hf = H['gfire'][:, pj].astype(np.int64)
     Rn, Hn = R['gcount'].astype(np.int64), H['gcount'].astype(np.int64)
     Rsil, Hsil = Rn - Rf, Hn - Hf
+    # the members' own values at p (member-level, for the representatives)
+    mv_R = col_bits(R['sub'], p)
+    mv_H = col_bits(H['sub'], p)
     fire_union = lambda aR, aH: (aR[:, None] * Hn[None, :]
                                  + Rn[:, None] * aH[None, :]
                                  - aR[:, None] * aH[None, :])
@@ -463,17 +466,15 @@ def name_dodgers(R, H, u, pj, sat_p, pts_idx, cls, n, W):
         out['err_condition'] = ('OFF-labeled point: the pair errs iff its OR '
                                 'fires (the rest OR the head); dodges iff BOTH '
                                 'gates silent')
-        sel_R_err, sel_H_err = (Rf > 0), (Hf > 0)
-        sel_R_dod, sel_H_dod = (Rsil > 0), (Hsil > 0)
-        fire_R, fire_H = True, True
+        sel_R_err, sel_H_err = (mv_R == 1), (mv_H == 1)   # erring rest/head fire
+        sel_R_dod, sel_H_dod = (mv_R == 0), (mv_H == 0)   # dodging gates silent
     else:
         errmat, dodgemat = both_silent(Rsil, Hsil), fire_union(Rf, Hf)
         out['err_condition'] = ('ON-labeled point: the pair errs iff BOTH gates '
                                 'silent (the OR keeps any gate\'s TRUE); dodges '
                                 'iff the rest OR the head fires')
-        sel_R_err, sel_H_err = (Rsil > 0), (Hsil > 0)
-        sel_R_dod, sel_H_dod = (Rf > 0), (Hf > 0)
-        fire_R, fire_H = False, False
+        sel_R_err, sel_H_err = (mv_R == 0), (mv_H == 0)   # erring gates silent
+        sel_R_dod, sel_H_dod = (mv_R == 1), (mv_H == 1)   # dodging gates fire
     errmask = compat & (errmat > 0)
     dodgemask = compat & (dodgemat > 0)
     out['erring_pairs'] = int(errmat[compat].sum())
@@ -483,18 +484,10 @@ def name_dodgers(R, H, u, pj, sat_p, pts_idx, cls, n, W):
                                 errmat.shape)
         out['rep_erring_pair'] = {
             'group_pair_product': int(errmat[i, j]),
-            'rest_rep': pick_rep(R['sub'], R['gid'], i,
-                                 sel_R_err if not fire_R else (Rf > 0) | (Rsil > 0),
+            'rest_rep': pick_rep(R['sub'], R['gid'], i, sel_R_err,
                                  R['rows'], cls['combo'], cls['level'],
-                                 cls['base'], W, n)
-            if False else pick_rep(R['sub'], R['gid'], i, np.ones(len(R['gid']), bool)
-                                   if False else ((R['gfire'][:, pj] > 0) if fire_R else
-                                                  (R['gfire'][:, pj] < R['gcount'])),
-                                   R['rows'], cls['combo'], cls['level'],
-                                   cls['base'], W, n),
-            'head_rep': pick_rep(H['sub'], H['gid'], j,
-                                 (H['gfire'][:, pj] > 0) if fire_H else
-                                 (H['gfire'][:, pj] < H['gcount']),
+                                 cls['base'], W, n),
+            'head_rep': pick_rep(H['sub'], H['gid'], j, sel_H_err,
                                  H['rows'], cls['combo'], cls['level'],
                                  cls['base'], W, n),
             'rest_group_fireset_hex': format(int(R['uniq'][i]), 'x'),
@@ -505,14 +498,10 @@ def name_dodgers(R, H, u, pj, sat_p, pts_idx, cls, n, W):
                                 dodgemat.shape)
         out['rep_dodging_pair'] = {
             'group_pair_product': int(dodgemat[i, j]),
-            'rest_rep': pick_rep(R['sub'], R['gid'], i,
-                                 (R['gfire'][:, pj] > 0) if fire_R else
-                                 (R['gfire'][:, pj] < R['gcount']),
+            'rest_rep': pick_rep(R['sub'], R['gid'], i, sel_R_dod,
                                  R['rows'], cls['combo'], cls['level'],
                                  cls['base'], W, n),
-            'head_rep': pick_rep(H['sub'], H['gid'], j,
-                                 (H['gfire'][:, pj] > 0) if fire_H else
-                                 (H['gfire'][:, pj] < H['gcount']),
+            'head_rep': pick_rep(H['sub'], H['gid'], j, sel_H_dod,
                                  H['rows'], cls['combo'], cls['level'],
                                  cls['base'], W, n),
             'rest_group_fireset_hex': format(int(R['uniq'][i]), 'x'),
@@ -610,12 +599,20 @@ def main():
                       'per-sample verdicts. Out of window: Lean\'s MisclassAt '
                       'quantifies over ALL MidRich and ALL Ac0Rich (any support, '
                       'any size), larger n, asymptotics.'),
-        'filter_check': ('per rung, per variant combination, a seeded random '
-                         'subsample (300 x 300 pairs, seed %d) of the UNFILTERED '
-                         'class slices is materialized and checked brute-force '
-                         'against the machinery - exact equality of the cert-correct '
-                         'pair count and of every per-point err count; zero '
-                         'mismatches or exit 1' % RNG_SEED),
+        'filter_check': ('per rung, per variant combination, TWO cross-checks: '
+                         '(1) a seeded random subsample (300 x 300 pairs, seed %d) '
+                         'of the UNFILTERED class slices, materialized and checked '
+                         'brute-force against the machinery; (2) BLOCK checks - '
+                         'when the class is nonempty, the top compatible '
+                         '(rest-group, head-group) pairs that carry the machinery\'s '
+                         'positive counts are materialized (their member rows) and '
+                         'checked brute-force against the machinery on the same '
+                         'rows (every pair within a compatible block is cert-correct '
+                         'by the grouping, so the block count and every per-point '
+                         'err count must match exactly) - zero mismatches or exit 1. '
+                         'The random subsample alone is WEAK at the sparse rungs '
+                         '(a 0 = 0 agreement); the block checks carry the '
+                         'validation there' % RNG_SEED),
         'supersession': ('record/data/intersection_check.json\'s negative was '
                          'computed on the errsOn3 EXISTS-misreading - a DIFFERENT '
                          'pair class - and is SUPERSEDED by this corrected check at '
@@ -734,6 +731,39 @@ def main():
                          'class_empty': bool(N == 0),
                          'filter_check': fc,
                          'elapsed_s': round(time.perf_counter() - t_v, 1)}
+                    # the BLOCK checks: materialize the top compatible
+                    # (rest-group, head-group) pairs and verify brute-force
+                    if N and N > 0:
+                        bchecks = []
+                        prod = (R['gcount'][:, None] * H['gcount'][None, :])
+                        cq = np.where(((R['uniq'][:, None] | H['uniq'][None, :])
+                                       == ((1 << u) - 1)) & (prod > 0), prod, 0)
+                        flat = cq.ravel()
+                        GH = int(H['gcount'].size)
+                        taken = 0
+                        for f in np.argsort(flat)[::-1]:
+                            if taken >= 6:
+                                break
+                            if int(flat[f]) == 0:
+                                break
+                            i, j = divmod(int(f), GH)
+                            ridx = np.flatnonzero(R['gid'] == i)
+                            hidx = np.flatnonzero(H['gid'] == j)
+                            bc = filter_check(cls['words'], R['rows'][ridx],
+                                              H['rows'][hidx], cert_idx, sat,
+                                              pts, sat_pts)
+                            if bc.get('mismatch'):
+                                print('  BLOCK CHECK MISMATCH at %s (%s): %s'
+                                      % (key, cf_name, bc), flush=True)
+                                sys.exit(1)
+                            bc['block'] = {
+                                'rest_group': int(i), 'head_group': int(j),
+                                'pairs_in_block': int(flat[f]),
+                                'rest_group_members': int(R['gcount'][i]),
+                                'head_group_members': int(H['gcount'][j])}
+                            bchecks.append(bc)
+                            taken += 1
+                        v['block_checks'] = bchecks
                     if N == 0:
                         v['why'] = why
                         v['verdict'] = ('VACUOUS (no cert-correct pair exists at '
@@ -864,10 +894,11 @@ def main():
     ne_exists, ne_forall, empties = [], [], []
     for r in out['runs']:
         cf = r['variants']['ENTERING']
-        v = cf['pools']['PADDED_x_SINGLE']['covers']['FINAL-STEP']
-        if cf['pools']['PADDED_x_SINGLE']['class_empty']:
+        key = 'PADDED_x_SINGLE'
+        if cf['pools'][key]['class_empty']:
             empties.append('n=%d,s=%d' % (r['n'], r['s']))
             continue
+        v = cf['pools'][key]['covers']['FINAL-STEP']
         if v['exists_form']['nonempty']:
             ne_exists.append('n=%d,s=%d' % (r['n'], r['s']))
         if v['forall_form']['nonempty']:
@@ -878,15 +909,28 @@ def main():
     print('  FORALL-form (MisclassAt\'s strict supply) NONEMPTY at: %s'
           % (ne_forall or 'NO rung'))
     if empties:
-        print('  classes with ZERO cert-correct pairs (forall vacuous): %s'
-              % empties)
+        print('  classes with ZERO cert-correct pairs (forall vacuous): %s' % empties)
+    held = []
+    for r in out['runs']:
+        cf = r['variants']['ENTERING']
+        ps = cf['pools']['PADDED_x_SINGLE']
+        if not ps['class_empty']:
+            held.append((r['n'], r['s'],
+                         ps['covers']['FINAL-STEP']['misclassAt_entering_point']
+                         ['every_cert_correct_pair_errs']))
+    print('  MisclassAt@entering-point (FINAL-STEP cover, PADDED x SINGLE): %s'
+          % ['n=%d,s=%d:%s' % (a, b, c) for a, b, c in held])
     print('')
     print('Route B reading at the corrected class (per-sample window datum,')
     print('exact over the window\'s deduped class - hcomplete satisfied AT the')
-    print('window\'s class, never a proof about SAT): see the per-rung verdicts')
-    print('above; the premature negative does NOT carry over as a verdict about')
-    print('the defPairF3 class - it was about a different class (the erring-'
-          'rest sample).')
+    print('window\'s class, never a proof about SAT): the EXISTS-form is the')
+    print('loop\'s selection datum (an errs point where SOME cert-correct pair')
+    print('errs - the constructive selection\'s misclassification half viable at')
+    print('the rung), the FORALL-form is MisclassAt\'s strict supply (EVERY')
+    print('cert-correct pair errs - the one-point obligation). The premature')
+    print('negative does NOT carry over as a verdict about the defPairF3 class:')
+    print('it was about a different class (the erring-rest sample of the')
+    print('errsOn3 misreading) and is superseded by this corrected check.')
     print('NO P vs NP claim anywhere.', flush=True)
     return 0
 
