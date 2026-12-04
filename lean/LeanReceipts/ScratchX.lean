@@ -34,23 +34,26 @@ open B5H B5O B5V B5U B5J
 #check @B5V.reachLeafList_mem
 #check @B5V.reachLeafList_length
 #check @B5H.updF
-#check @B5R.patIdx_lt
+#check @patIdx_lt
 
 -- a tiny MidRich literal + eval decide
 def g1 : MidRich := MidRich.mk [0, 1] [false, true, true, false] (by decide) (by decide)
 example : midEvalR g1 [true, false, false, false] = true := by decide
 
 -- Inhabited-dependent atIdx use (ambiguity probe)
-example (l : List MidRich) (k : Nat) (h : k < l.length) : atIdx l k ∈ l := by
+theorem probe_atIdx_mem {α : Type} [Inhabited α] :
+    ∀ (l : List α) (k : Nat), k < l.length → atIdx l k ∈ l := by
+  intro l
   induction l with
-  | nil => exact absurd h (Nat.not_lt_zero k)
+  | nil => intro k h; exact absurd h (Nat.not_lt_zero k)
   | cons x xs ih =>
+    intro k h
     cases k with
     | zero => exact List.mem_cons_self ..
     | succ k' =>
       have h' : k' < xs.length := by
-        have : k' + 1 < (x :: xs).length := h
-        simp [List.length_cons] at this
+        have hz : k' + 1 < (x :: xs).length := h
+        simp [List.length_cons] at hz
         omega
       exact List.mem_cons_of_mem _ (ih k' h')
 

@@ -80,7 +80,8 @@ def emit(windows, sruns, iruns, outdir):
     subs['P6S1'] = pt_lit(R6[1]['p'])
     for i in range(15):
         subs['PT8_%d' % i] = pt_lit(R8[2]['A'][i])
-    subs['PT8S3_12'] = pt_lit(R8[3]['A'][12])
+    for i in (11, 12, 13, 14):
+        subs['PT8S3_%d' % i] = pt_lit(R8[3]['A'][i])
     subs['LAB8S2'] = bl(R8[2]['labels'])
     subs['LAB8S3'] = bl(R8[3]['labels'])
     subs['P8'] = pt_lit(R8[2]['p'])

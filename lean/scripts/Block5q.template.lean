@@ -433,7 +433,7 @@ theorem census_class_correct_6 :
     have hs := all_atG (fun g => g.wires.length ≤ 2 && g.wires.all (fun k => k < 6))
       censusClass6 census6_support_true i hi
     rw [hgi] at hs
-    exact bool_and_true_mp hs
+    exact bool_and_eq_true.mp hs
   · exact census6_fundist_mem
 
 /-- **census_class_correct (n = 8, PROVEN):** the same packaging at n = 8. -/
@@ -447,7 +447,7 @@ theorem census_class_correct_8 :
   have hs := all_atG (fun g => g.wires.length ≤ 2 && g.wires.all (fun k => k < 8))
     censusClass8 census8_support_true i hi
   rw [hgi] at hs
-  exact bool_and_true_mp hs
+  exact bool_and_eq_true.mp hs
 
 theorem syntMatch6_ok_true : (syntMatch6.all (fun k => k < censusClass6.length)) = true := by
   decide
@@ -466,11 +466,15 @@ theorem census6_fun_complete (ws : List Nat) (tt : List Bool)
   have hmlen : idx < syntMatch6.length := by rw [← syntDom6_len]; exact hidx
   have hidxlt := all_atD (fun k => k < censusClass6.length) syntMatch6 0
     syntMatch6_ok_true idx hmlen
+  have hzlen : (idxZip (([], []) : List Nat × List Bool) syntDom6).length = syntDom6.length :=
+    idxFrom_length (([], []) : List Nat × List Bool) 0 syntDom6
   have hm := all_atD
     (fun e : Nat × (List Nat × List Bool) =>
       (B5J.inputsList 6).all (fun a =>
         rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass6 (syntMatch6.getD e.1 0)) a))
-    syntDom6 (([], []) : List Nat × List Bool) census6_complete_true idx hidx
+    (idxZip (([], []) : List Nat × List Bool) syntDom6)
+    (([], []) : List Nat × List Bool) census6_complete_true idx
+    (by rw [hzlen]; exact hidx)
   rw [hget] at hm
   refine ⟨atG censusClass6 (syntMatch6.getD idx 0),
     getD_mem censusClass6 G0 _ hidxlt, ?_⟩
@@ -488,11 +492,15 @@ theorem census8_fun_complete (ws : List Nat) (tt : List Bool)
   have hmlen : idx < syntMatch8.length := by rw [← syntDom8_len]; exact hidx
   have hidxlt := all_atD (fun k => k < censusClass8.length) syntMatch8 0
     syntMatch8_ok_true idx hmlen
+  have hzlen : (idxZip (([], []) : List Nat × List Bool) syntDom8).length = syntDom8.length :=
+    idxFrom_length (([], []) : List Nat × List Bool) 0 syntDom8
   have hm := all_atD
     (fun e : Nat × (List Nat × List Bool) =>
       (B5J.inputsList 8).all (fun a =>
         rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass8 (syntMatch8.getD e.1 0)) a))
-    syntDom8 (([], []) : List Nat × List Bool) census8_complete_true idx hidx
+    (idxZip (([], []) : List Nat × List Bool) syntDom8)
+    (([], []) : List Nat × List Bool) census8_complete_true idx
+    (by rw [hzlen]; exact hidx)
   rw [hget] at hm
   refine ⟨atG censusClass8 (syntMatch8.getD idx 0),
     getD_mem censusClass8 G0 _ hidxlt, ?_⟩
@@ -539,7 +547,7 @@ theorem certLab6_ok : (List.range 5).all (fun k =>
 theorem certLab6_at (k : Nat) (hk : k < 5) :
     atB certLab6 k = satOfBits (cert6s2.getD k []) :=
   beq_iff_eq.mp (all_atD (fun k => atB certLab6 k == satOfBits (cert6s2.getD k []))
-    (List.range 5) false certLab6_ok k (List.mem_range.mpr hk))
+    (List.range 5) 0 certLab6_ok k (List.mem_range.mpr hk))
 
 theorem pt6_mem (k : Nat) (hk : k < 5) : cert6s2.getD k [] ∈ cert6s2 :=
   getD_mem cert6s2 [] k hk
@@ -571,7 +579,7 @@ theorem certLab6s1_ok : (List.range 3).all (fun k =>
 theorem certLab6s1_at (k : Nat) (hk : k < 3) :
     atB certLab6s1 k = satOfBits (cert6s1.getD k []) :=
   beq_iff_eq.mp (all_atD (fun k => atB certLab6s1 k == satOfBits (cert6s1.getD k []))
-    (List.range 3) false certLab6s1_ok k (List.mem_range.mpr hk))
+    (List.range 3) 0 certLab6s1_ok k (List.mem_range.mpr hk))
 
 theorem pt6s1_mem (k : Nat) (hk : k < 3) : cert6s1.getD k [] ∈ cert6s1 :=
   getD_mem cert6s1 [] k hk
@@ -596,7 +604,10 @@ def pt8_13 : List Bool := @PT8_13@
 def pt8_14 : List Bool := @PT8_14@
 
 /-- The s = 3 run's variant of the differing point (the loop's own run data). -/
+def pt8s3_11 : List Bool := @PT8S3_11@
 def pt8s3_12 : List Bool := @PT8S3_12@
+def pt8s3_13 : List Bool := @PT8S3_13@
+def pt8s3_14 : List Bool := @PT8S3_14@
 
 /-- **THE ENTERING CERTIFICATE at n = 8, s = 2** (A[:-1], 15 points). -/
 def cert8s2 : List (List Bool) :=
@@ -607,7 +618,7 @@ def cert8s2 : List (List Bool) :=
 the s = 2 run's set at one point). -/
 def cert8s3 : List (List Bool) :=
   [pt8_0, pt8_1, pt8_2, pt8_3, pt8_4, pt8_5, pt8_6, pt8_7, pt8_8, pt8_9, pt8_10,
-   pt8_11, pt8s3_12, pt8_13, pt8_14]
+   pt8s3_11, pt8s3_12, pt8s3_13, pt8s3_14]
 
 def certLab8s2 : List Bool := @LAB8S2@
 
@@ -639,12 +650,12 @@ theorem certLab8s3_ok : (List.range 15).all (fun k =>
 theorem certLab8s2_at (k : Nat) (hk : k < 15) :
     atB certLab8s2 k = satOfBits (cert8s2.getD k []) :=
   beq_iff_eq.mp (all_atD (fun k => atB certLab8s2 k == satOfBits (cert8s2.getD k []))
-    (List.range 15) false certLab8s2_ok k (List.mem_range.mpr hk))
+    (List.range 15) 0 certLab8s2_ok k (List.mem_range.mpr hk))
 
 theorem certLab8s3_at (k : Nat) (hk : k < 15) :
     atB certLab8s3 k = satOfBits (cert8s3.getD k []) :=
   beq_iff_eq.mp (all_atD (fun k => atB certLab8s3 k == satOfBits (cert8s3.getD k []))
-    (List.range 15) false certLab8s3_ok k (List.mem_range.mpr hk))
+    (List.range 15) 0 certLab8s3_ok k (List.mem_range.mpr hk))
 
 theorem pt8s2_mem (k : Nat) (hk : k < 15) : cert8s2.getD k [] ∈ cert8s2 :=
   getD_mem cert8s2 [] k hk
@@ -679,7 +690,7 @@ theorem certLab8s1_ok : (List.range 3).all (fun k =>
 theorem certLab8s1_at (k : Nat) (hk : k < 3) :
     atB certLab8s1 k = satOfBits (cert8s1.getD k []) :=
   beq_iff_eq.mp (all_atD (fun k => atB certLab8s1 k == satOfBits (cert8s1.getD k []))
-    (List.range 3) false certLab8s1_ok k (List.mem_range.mpr hk))
+    (List.range 3) 0 certLab8s1_ok k (List.mem_range.mpr hk))
 
 theorem pt8s1_mem (k : Nat) (hk : k < 3) : cert8s1.getD k [] ∈ cert8s1 :=
   getD_mem cert8s1 [] k hk
@@ -707,35 +718,40 @@ theorem cover6s1_ok :
     evalRich cover6s1 p6s1 ≠ satOfBits p6s1 := by
   have h : cert6s1.all (fun a => evalRich cover6s1 a == satOfBits a) &&
     (evalRich cover6s1 p6s1 != satOfBits p6s1) = true := by decide
-  exact bool_and_eq_true.mp h
+  have hp := bool_and_eq_true.mp h
+  exact (And.intro hp.1 (B5J.bool_bne hp.2))
 
 theorem cover6s2_ok :
     cert6s2.all (fun a => evalRich cover6s2 a == satOfBits a) = true ∧
     evalRich cover6s2 p6 ≠ satOfBits p6 := by
   have h : cert6s2.all (fun a => evalRich cover6s2 a == satOfBits a) &&
     (evalRich cover6s2 p6 != satOfBits p6) = true := by decide
-  exact bool_and_eq_true.mp h
+  have hp := bool_and_eq_true.mp h
+  exact (And.intro hp.1 (B5J.bool_bne hp.2))
 
 theorem cover8s1_ok :
     cert8s1.all (fun a => evalRich cover8s1 a == satOfBits a) = true ∧
     evalRich cover8s1 p8s1 ≠ satOfBits p8s1 := by
   have h : cert8s1.all (fun a => evalRich cover8s1 a == satOfBits a) &&
     (evalRich cover8s1 p8s1 != satOfBits p8s1) = true := by decide
-  exact bool_and_eq_true.mp h
+  have hp := bool_and_eq_true.mp h
+  exact (And.intro hp.1 (B5J.bool_bne hp.2))
 
 theorem cover8s2_ok :
     cert8s2.all (fun a => evalRich cover8s2 a == satOfBits a) = true ∧
     evalRich cover8s2 p8 ≠ satOfBits p8 := by
   have h : cert8s2.all (fun a => evalRich cover8s2 a == satOfBits a) &&
     (evalRich cover8s2 p8 != satOfBits p8) = true := by decide
-  exact bool_and_eq_true.mp h
+  have hp := bool_and_eq_true.mp h
+  exact (And.intro hp.1 (B5J.bool_bne hp.2))
 
 theorem cover8s3_ok :
     cert8s3.all (fun a => evalRich cover8s3 a == satOfBits a) = true ∧
     evalRich cover8s3 p8 ≠ satOfBits p8 := by
   have h : cert8s3.all (fun a => evalRich cover8s3 a == satOfBits a) &&
     (evalRich cover8s3 p8 != satOfBits p8) = true := by decide
-  exact bool_and_eq_true.mp h
+  have hp := bool_and_eq_true.mp h
+  exact (And.intro hp.1 (B5J.bool_bne hp.2))
 
 /-- **THE COMPUTED PICK (the B5J consumption):** the entering point IS the
 FINAL-STEP cover's computed first err (B5J.firstErr — the witness is the loop's
