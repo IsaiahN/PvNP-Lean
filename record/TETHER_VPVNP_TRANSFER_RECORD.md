@@ -17293,3 +17293,33 @@ the axis tower) - the data-found form Block5j's misclassification
 obligation consumes. THE PARALLEL LEDGER: K7 (the Farkas lemma) +
 PROBE + the sweep + Block5j - FOUR tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 483 - THE UNBUNDLE + TWO MORE PREPS CLAIMED (the user's two-part
+directive): (1) THE UNBUNDLE: K7'S FARKAS CLOSURE IS NOT THE
+FRACTIONAL STALL-SIDE'S COMPLETION - TWO QUESTIONS SEPARATED: Q-A
+(the mathematical lemma: does the equality-form Farkas close - the
+kernel arbitrates, a grind question) vs Q-B (THE EMPIRICAL PREMISE
+CHECK: is the Q-optimality premise satisfiable at the real
+fractional rungs? - K6's own honesty note flags the (12,10)-shaped
+pairing triangle's Q-certificate infeasibility - THE SECTION-9 WALL
+IN Q DRESS; the hAntiMult precedent: that premise's non-vacuity
+FAILED at the fractional rung - THE SAME RISK SHAPE). IF Q-B FAILS,
+stall_failure_explained_lp_Q is CLOSED-BUT-VACUOUS at the
+fractional rungs - the honest boundary extends. Subagent LPQ-NV
+spawned (ses_dc1510388ffezFT20E3Qw8KNSe): lpq_nonvacuity.py - the
+Q-certificate feasibility check at the banked fractional rungs
+((12,10), the rung12 s=12 row) + the integral control group
+(n=14 s=31/32). (2) THE PRE-NAMED UNBUNDLE: step 2's selection
+attack bundles THREE sub-questions (the batch form's data supply at
+n=16; the D1'/D2' preconditions; the SelC instantiation) - TO BE
+CHECKED SEPARATELY when the rows land (named now, per the
+granularity law). (3) Subagent S3D3-PRICING spawned
+(ses_dc1510386ffeuPUEQ05rq9HQis): the cut/topology pricing (the
+S3-D3 session's shape per DAGSWEEP's finding: the wiring/
+reachability side condition's candidate forms priced; the
+topology-side's priced content: the budgeted sizes, the composed-
+size measure; the honest boundary: the unbudgeted forms coincide
+with the OR-census). THE PARALLEL LEDGER: K7 + LPQ-NV + S3D3-
+PRICING + PROBE + the sweep (2 workers) - FIVE tracks; Block5j +
+S3-D2's authoring continuing.
+- No P vs NP claim. Circle unchanged.
