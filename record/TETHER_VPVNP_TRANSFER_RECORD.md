@@ -16737,3 +16737,20 @@ JSONL rows yet). BR3-D's Block5f.lean CREATED (45 KB, 6:09 PM - the
 S2 invariant-side's step machinery actively authored). K6 (the LP
 formalization) in flight. The falsifier watch + D16 armed.
 - No P vs NP claim. Circle unchanged.
+
+RUN 464 - THE HEARTBEAT REFRESHED (the user's audit request): the audit
+found THREE stale counts since the last refresh (K5 landed -> the
+boundary banked + K6 spawned; N12N10 landed -> the class proof
+complete; S2SWEEP landed -> the gate open + BR3-d in flight). THE
+NEW HEARTBEAT: aut_23e63c8a5001ZgTBd8ZgMf2Tc9 (20-min, next fire
+18:30) carries the CURRENT state: the six bridge pieces + the class
+proof complete (the tau(14)/tau(12)/tau(10) edges as Lean receipts,
+the scaled fractional machinery); the stall-side's boundary banked
+(the flatness theorem - a proven limitation, honestly banked) + K6
+(the LP-duality formalization) in flight; BR3-D in flight
+(Block5f.lean in authoring); the spawn rules (BR3-d's landing ->
+the S2 side mirrors the S0 shape + the S3 pricing; K6's landing ->
+step 1 fully done both classes or the named chain); the direction
+protocol; the disciplines. ALL FIVE predecessors deleted - ONE live
+heartbeat, fully current.
+- No P vs NP claim. Circle unchanged.
