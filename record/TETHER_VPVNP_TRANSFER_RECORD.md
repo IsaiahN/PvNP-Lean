@@ -17016,3 +17016,20 @@ from the workspace, the repo copies current). VERIFIED: the new page's structure
 hrefs resolve, no em-dashes in the pages/banks/paper-form, the repo copies match the
 masters byte-for-byte.
 - No P vs NP claim. Circle unchanged.
+
+RUN 474 - SUBAGENT DOCS3 LANDED (verified: the push 65284c4, the
+verification ALL OK): THE PUBLIC ARTIFACT REFRESHED THROUGH RUN 473
+- (1) the new doc page bridge_s3_pricing.html (the crossing's map);
+(2) THE SIX NEW HUB CARDS: Block5g (the depth-4 mirror + the
+containment surprise), the class proof (the three windows:
+tau(14) >= 33, tau(12) >= 10, TAU(10) >= 13), the S3 pricing,
+ReceiptTau12, ReceiptTau10, the flatness theorem (the proven
+limitation); (3) the counts refreshed (473 stamped runs, Runs
+106-473); (4) the README restamped; the dynamic sync re-run (71
+lean files, 121 data files, 816 instruments); (5) the verification
+ALL OK (the page structure, the hrefs, zero dashes, the byte-exact
+repo matches); (6) THE ADDITIVE RIDE: Block5h.lean (S3-D2's file,
+landed from the concurrent session) rode the sync - the file exists.
+THE PARALLEL LEDGER: K6 + S3-D2 + PROBE + the sweep (the patched
+relaunch) - FOUR tracks.
+- No P vs NP claim. Circle unchanged.

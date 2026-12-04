@@ -16,3 +16,6 @@ PROBE s=24 n=16: one rung end-to-end, per-step instrumentation; DIAGNOSTIC ONLY 
 [step 0012] A=12 (ON 5, OFF 7) | step 127.3s [adm 1.1 build 3.6 LP 0.3 MILP 121.3 errs 0.00] | nu*=5.0 cover=5 errs=19097 | t+1176.1s
 [step 0013] A=13 (ON 5, OFF 8) | step 125.1s [adm 1.1 build 3.8 LP 0.3 MILP 118.8 errs 0.01] | nu*=5.0 cover=5 errs=15001 | t+1301.2s
 [step 0014] A=14 (ON 6, OFF 8) | step 178.3s [adm 0.8 build 4.7 LP 0.3 MILP 171.3 errs 0.01] | nu*=6.0 cover=6 errs=23727 | t+1479.5s
+[step 0015] A=15 (ON 6, OFF 9) | step 172.0s [adm 1.4 build 4.5 LP 0.5 MILP 164.4 errs 0.00] | nu*=6.0 cover=6 errs=15535 | t+1651.5s
+[step 0016] A=16 (ON 6, OFF 10) | step 157.6s [adm 1.3 build 4.2 LP 0.3 MILP 150.8 errs 0.00] | nu*=6.0 cover=6 errs=19147 | t+1809.1s
+[step 0017] A=17 (ON 6, OFF 11) | step 145.5s [adm 1.1 build 3.4 LP 0.2 MILP 139.8 errs 0.00] | nu*=6.0 cover=6 errs=15051 | t+1954.6s
