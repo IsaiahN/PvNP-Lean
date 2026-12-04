@@ -882,11 +882,11 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
     -- the two cases on the objective coordinate
     rcases lt_or_eq_of_le hsle with hsneg | hs0
     · -- the scaled separator vector itself beats the mass
-      have hnegs : (0 : ℚ) < -(y (Sum.inr ())) := by linarith
-      have hnez : -(y (Sum.inr ())) ≠ 0 := ne_of_gt hnegs
+      have hnegs : (0 : ℚ) < -(y (Sum.inr () : farkasCoord wps)) := by linarith
+      have hnez : -(y (Sum.inr () : farkasCoord wps)) ≠ 0 := ne_of_gt hnegs
       have hsupL : ∀ e ∈ ((List.finRange wps.length).map
-            (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i)) / -(y (Sum.inr ()))))
-            ++ [(p, y (Sum.inl (Sum.inr ())) / -(y (Sum.inr ())))]),
+            (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i)) / -(y (Sum.inr () : farkasCoord wps))))
+            ++ [(p, y (Sum.inl (Sum.inr ())) / -(y (Sum.inr () : farkasCoord wps)))]),
           e.1 = p ∨ e.1 ∈ wps.map Prod.fst := by
         intro e he
         rw [List.mem_append] at he
@@ -897,63 +897,64 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
           exact Or.inl rfl
       have hfeasL : ∀ t : List Lit, admissible t off = true →
           loadQ t ((List.finRange wps.length).map
-              (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i)) / -(y (Sum.inr ()))))
-              ++ [(p, y (Sum.inl (Sum.inr ()) / -(y (Sum.inr ()))))]) ≤ (cap : ℚ) := by
+              (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i)) / -(y (Sum.inr () : farkasCoord wps))))
+              ++ [(p, y (Sum.inl (Sum.inr ()) / -(y (Sum.inr () : farkasCoord wps))))]) ≤ (cap : ℚ) := by
         intro t ht
         have hsplit : ∀ i : Fin wps.length,
             (if termSat t (farkasPtE wps i) then y (Sum.inl (Sum.inl i) : farkasCoord wps)
-              / -(y (Sum.inr ())) else 0)
+              / -(y (Sum.inr () : farkasCoord wps)) else 0)
               = (if termSat t (farkasPtE wps i) then y (Sum.inl (Sum.inl i) : farkasCoord wps)
-                else 0) / -(y (Sum.inr ())) := by
+                else 0) / -(y (Sum.inr () : farkasCoord wps)) := by
           intro i
           cases hb : termSat t (farkasPtE wps i) <;> simp [hb]
         have hsplit2 : (if termSat t p then y (Sum.inl (Sum.inr ()) : farkasCoord wps)
-              / -(y (Sum.inr ())) else 0)
+              / -(y (Sum.inr () : farkasCoord wps)) else 0)
             = (if termSat t p then y (Sum.inl (Sum.inr ()) : farkasCoord wps) else 0)
-              / -(y (Sum.inr ())) := by
+              / -(y (Sum.inr () : farkasCoord wps)) := by
           cases hb : termSat t p <;> simp [hb]
         have hsingle : loadQ t [(p, y (Sum.inl (Sum.inr ()) : farkasCoord wps)
-              / -(y (Sum.inr ())))]
+              / -(y (Sum.inr () : farkasCoord wps)))]
             = (if termSat t p then y (Sum.inl (Sum.inr ()) : farkasCoord wps)
-              / -(y (Sum.inr ())) else 0) := by
+              / -(y (Sum.inr () : farkasCoord wps)) else 0) := by
           rw [loadQ_single]
         rw [loadQ_append, loadQ_finRange t wps.length (farkasPtE wps)
-          (fun i => y (Sum.inl (Sum.inl i) : farkasCoord wps) / -(y (Sum.inr ()))), hsingle,
+          (fun i => y (Sum.inl (Sum.inl i) : farkasCoord wps) / -(y (Sum.inr () : farkasCoord wps))), hsingle,
           Finset.sum_congr rfl (fun x _ => hsplit x), hsplit2]
         have hLy := hcondOfT t ht
-        have hcap : (cap : ℚ) * -(y (Sum.inr ()))
-            = -(y (Sum.inr ()) * (cap : ℚ)) := by ring
+        have hcap : (cap : ℚ) * -(y (Sum.inr () : farkasCoord wps))
+            = -(y (Sum.inr () : farkasCoord wps) * (cap : ℚ)) := by ring
         field_simp
         linarith
       have hmass : dualMassQ ((List.finRange wps.length).map
             (fun i => (farkasPtE wps i, y (Sum.inl (Sum.inl i) : farkasCoord wps)
-              / -(y (Sum.inr ()))))
-            ++ [(p, y (Sum.inl (Sum.inr ()) : farkasCoord wps) / -(y (Sum.inr ())))])
+              / -(y (Sum.inr () : farkasCoord wps))))
+            ++ [(p, y (Sum.inl (Sum.inr ()) : farkasCoord wps) / -(y (Sum.inr () : farkasCoord wps)))])
           = ((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i) : farkasCoord wps))
-              / -(y (Sum.inr ()))
-            + y (Sum.inl (Sum.inr ()) : farkasCoord wps) / -(y (Sum.inr ()))) := by
+              / -(y (Sum.inr () : farkasCoord wps))
+            + y (Sum.inl (Sum.inr ()) : farkasCoord wps) / -(y (Sum.inr () : farkasCoord wps))) := by
         rw [dualMassQ_append, dualMassQ_finRange]
         have hsingle2 : dualMassQ [(p, y (Sum.inl (Sum.inr ()) : farkasCoord wps)
-              / -(y (Sum.inr ())))]
-            = y (Sum.inl (Sum.inr ()) : farkasCoord wps) / -(y (Sum.inr ())) := rfl
+              / -(y (Sum.inr () : farkasCoord wps)))]
+            = y (Sum.inl (Sum.inr ()) : farkasCoord wps) / -(y (Sum.inr () : farkasCoord wps)) := rfl
         rw [hsingle2]
       have hcomb : (∑ i : Fin wps.length, y (Sum.inl (Sum.inl i) : farkasCoord wps))
-            / -(y (Sum.inr ()))
-          + y (Sum.inl (Sum.inr ()) : farkasCoord wps) / -(y (Sum.inr ()))
+            / -(y (Sum.inr () : farkasCoord wps))
+          + y (Sum.inl (Sum.inr ()) : farkasCoord wps) / -(y (Sum.inr () : farkasCoord wps))
         = (((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i) : farkasCoord wps)))
             + y (Sum.inl (Sum.inr ()) : farkasCoord wps))
-          / -(y (Sum.inr ())) := by
+          / -(y (Sum.inr () : farkasCoord wps)) := by
         field_simp
+        ring
       have hbeat := hno _ hsupL hfeasL
       rw [hmass, hcomb] at hbeat
-      have hXgt : ((dualMass wps : ℕ) : ℚ) * -(y (Sum.inr ()))
+      have hXgt : ((dualMass wps : ℕ) : ℚ) * -(y (Sum.inr () : farkasCoord wps))
           < ((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i))) + y (Sum.inl (Sum.inr ()))) := by
-        rw [show ((dualMass wps : ℕ) : ℚ) * -(y (Sum.inr ()))
+        rw [show ((dualMass wps : ℕ) : ℚ) * -(y (Sum.inr () : farkasCoord wps))
             = -(y (Sum.inr ()) * ((dualMass wps : ℕ) : ℚ)) from by ring]
         linarith
       have hlt : ((dualMass wps : ℕ) : ℚ)
           < ((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i))) + y (Sum.inl (Sum.inr ())))
-            / -(y (Sum.inr ())) := (lt_div_iff₀ hnegs).mpr hXgt
+            / -(y (Sum.inr () : farkasCoord wps)) := (lt_div_iff₀ hnegs).mpr hXgt
       linarith
     · -- s = 0: the witness itself plus the separator vector beats the mass
       have hsupL : ∀ e ∈ ((wps.map (fun e => (e.1, (e.2 : ℚ)))
@@ -996,8 +997,9 @@ theorem farkas_exact_cover_scratch (off : List (List Bool))
             + ((∑ i : Fin wps.length, y (Sum.inl (Sum.inl i) : farkasCoord wps))
               + y (Sum.inl (Sum.inr ()))) := by
         rw [dualMassQ_append, dualMassQ_append, dualMassQ_map_cast, dualMassQ_finRange]
-        have hsingle2 : dualMassQ [(p, y (Sum.inl (Sum.inr ())))]
-            = y (Sum.inl (Sum.inr ())) := rfl
+        have hsingle2 : dualMassQ [(p, y (Sum.inl (Sum.inr ()) : farkasCoord wps))]
+            = y (Sum.inl (Sum.inr ()) : farkasCoord wps) := by
+          rw [dualMassQ_single]
         rw [hsingle2]
         ring
       have hbeat := hno _ hsupL hfeasL

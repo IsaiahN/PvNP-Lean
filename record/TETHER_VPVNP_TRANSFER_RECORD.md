@@ -18610,3 +18610,18 @@ track wall). THE LANES: K7 + Block5q + DAG-SUPPLY landed + PIECE C
 + the sweep - the board full; PIECE C = the SelDag discharge's
 completion.
 - No P vs NP claim. Circle unchanged.
+
+RUN 517 - THE SELF-AUDIT PROTOCOL RUN (the eight checks): (1) THE
+LANDING CHECK: the recent landings all banked through run 516
+(Piece B Block5t; Piece A dag_supply; Piece C spawned in flight);
+no new results. (2) THE BUNDLED-QUESTIONS SCAN: clean. (3) THE
+WATSON TRIGGER: not triggered. (4) THE FRESHNESS SELF-CHECK: the
+header 3 runs stale - AT the threshold, no refresh (the next
+beat's landing fires it). (5) THE PARALLEL-SLOT CHECK: the board
+at capacity (4 tracks). (6) THE TIME AUDIT: K7's integration
+compile running; the sweep's children grinding. (7) THE HICCUPS
+ASSESSMENT: no new hiccups. (8) THE LONG-HORIZON CHECK: the
+SelDag discharge's decomposition DONE (Pieces A/B landed; Piece C
+in flight - the horizon resolved). THE BOARD: K7 + Block5q +
+Block5u (PIECE C) + the sweep - FOUR tracks + the landed pieces.
+- No P vs NP claim. Circle unchanged.
