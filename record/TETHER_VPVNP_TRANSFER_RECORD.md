@@ -17382,3 +17382,39 @@ remaining freedom) + the instrument (the s2 rows' intersection
 check at the toy scale). THE PARALLEL LEDGER: K7 + Q1B + LPQ-NV +
 S3D3-PRICING + PROBE + the sweep (2 workers) - SIX tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 486 - THE CUT/TOPOLOGY PRICING LANDED (verified: 156 lines, zero
+em-dashes, the banked conventions) + THE 7TH SWEEP LAUNCH LIVE WITH
+ALL FIVE PATCHES (verified PRESENT: import gc, the RUN-469 memory
+patch, the RUN-486 visibility patch, GREEDY-FIRST, the cover-cause
+logger) + THE RECURSIVE-PATTERN ANSWER BANKED (the user's
+intuition): THE RECURSIVE PATTERN EXISTS AT TWO LEVELS - (1) the
+PER-RUNG PHASE RECURSION: each rung's A-set growth passes the same
+phase sequence (the seed -> the Hamming-1 expansion -> the
+FRACTIONAL WINDOW -> the witness), and the greedy's failure should
+CONCENTRATE AT PHASE 3 - the mathematical reason: the greedy
+fails-by-gap exactly when the min INTEGER cover exceeds s while the
+FRACTIONAL nu* <= s - that gap IS the fractional-window structure,
+the same content K7's Farkas territory formalizes; the myopia-case
+is bounded by the ln(k) approximation (k ~ 30-150, ln(k) ~ 3.4-5:
+the myopia bites only when s/5 < OPT <= s - rare at the toy scale);
+THE PREDICTION: the cover-cause logger will show the failures are
+GAP-CASE at the same phase each rung. (2) the PER-WINDOW RECURSION:
+the same structure at every n (the d_checker's +2 ladder, the
+tau_lit ladder, the integral regime, the receipts' per-window
+banking) - the proof-side's general form is the one_step + the
+induction (the user's repeated intuition IS the campaign's design).
+THE PRICING'S RECOMMENDED FORM: the reachability predicate
+ReachDag c j (decidable on the banked gate list alone, no eval, no
+input quantification); the wiring form priced as the POINTED
+discharge test never the stated condition; the mux form priced HIGH
+(it loses sharedEx_size = 3's central property). THE SESSION'S FIVE
+PIECES: the reachability predicate (~1 session); the repaired cut
+condition-F (1-2); the DAG-class step machinery (2-3); the SelDag
+packaging (1-2); the census instrument's depth/budget extensions
+(1 + per-window). THE FIRST SESSION ATTEMPTS: ReachDag over the
+banked DagGate list + the reachable-but-masked cut exhibit (form
+a's honest boundary). THE PARALLEL LEDGER: K7 (the Farkas lemma) +
+Block5j + PROBE + the sweep (2 workers, all patches live) - FOUR
+tracks; LPQ-NV + S3D3-PRICING landed.
+- No P vs NP claim. Circle unchanged.
