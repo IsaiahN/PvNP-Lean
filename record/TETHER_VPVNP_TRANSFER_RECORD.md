@@ -20634,3 +20634,65 @@ priorities, hy4-flash-free as the model directive, the 16 GB
 compile ceiling + the 12 GB global free-RAM floor, the sweep
 prohibition, and the full tether/WATSON self-audit protocol.
 - No P vs NP claim. Circle unchanged.
+
+RUN 575 - THE WATSON/TETHER CHECKS RUN ON EVERY OPEN ITEM (the
+user's request; the canonical tether read FIRST per the figures
+README: figures outrank everything; the seat map is the README's
+figure-role list + Fig 10's three offices + THE_FORMULA's eight
+steps - the figures folder has NO separate seat-map file).
+DOMAIN CENSUS: R per open item; (1) the proof path - actors Lean
+sessions + the kernel, currency certified declarations, anchor
+the kernel (Fig 2 :29-30, Fig 10 :42-43); (2) the frontier -
+actors windows/instruments/banks, currency rows -> theorems,
+anchor the kernel + the banks (Fig 4 :19-20, Fig 9 :60); (3) the
+decision - actors seats, currency residuals, anchor the figures
+(Fig 2 :42); order proof path -> frontier -> design (Fig 3 :20-21).
+TETHER (verbatim, from docs/01-FOUNDATIONS/03-FIGURES_TEXT.md) +
+VERDICTS: (1) G4/U_CERT - Fig 8 :40-42 underivable vs unreachable
+issue different instructions; Fig 6 :21-23 mint never adds an atom,
+import does; Fig 5 :42-44 the acceptance test is a bargain; Fig 9
+:60 never let a filter hand you a verdict -> ***KEEP G4 PRICED
+LAST***; un-priced only by a banked consumer of the uniform claim
+(3 independent figure lines, triangulated). (2) THE GENERAL-DAG
+TRANSPORT - Fig 3 :20-23 effort above the break arrives at a step
+that cannot use it; Fig 6 :27 depth vs genuine absence look the
+same inside the frame; Fig 9 :5 split rather than search -> ***HOLD
+AS THE NAMED HYPOTHESIS-SHAPED OBLIGATION***; only the w<=2-scoped
+version has a live input; attempt after the toy body closes.
+(3) BLOCK5X'S NAMED FILLS (the class-identity lift + the canonical
+reduction) - Fig 4 :23-26 only methods cross up, a recording
+upward is one occasion; Fig 12 :107-110 where the arrangement is
+not recorded every lineage pays again -> ***METHOD-SHAPED BUT NON-
+GATING: HELD, NOT DROPPED***; mint when a class-level consumer
+appears. (4) THE BUDGETED EXTENSIONS - Fig 6 :49-52 more search at
+the same reach spends budget on a region already swept; importing
+against a budget limit adds an atom not needed -> ***A FILTER, NOT
+A WITNESS: NO MINT*** (the counterweight bank proves the budget
+does not change the closure). (5) THE BARRIERS' BITE - Fig 8 :56-57
+the triangulation claim fits four known cases and HAS NOT BEEN
+TESTED FORWARD, naming the relativization barriers; Fig 9 :28 any
+frame you pick will seem to fit; Fig 9 :60 -> ***NAMED AND PLACED,
+NEVER A DECISION DRIVER***; the per-rung falsifiers are the actual
+instruments. (6) THE COVER-TERMS GAP - Fig 11 :70 a test harness is
+a substituted habitat (the reduced form proves wiring, never
+capability); Fig 12 :125-130 bits vs actions never summed; Fig 8
+:40-43 would prescribe more search for an unreachable-at-budget
+term, BUT WATSON SETTLES QUESTIONS AND DOES NOT WAIVE THE USER'S
+BINDING RULE -> ***REAL, TERMINAL GAP UNDER THE STANDING RULE; NO
+SWEEP RELAUNCH***; the OUT-OF-SCOPE verdict is the honest report.
+(7) BLOCK5Q'S CHUNK-VS-RESCOPE FORK - Fig 9 :4-5 split it rather
+than search; Fig 12 :126-128 bits price description, actions price
+finding out, never summed; Fig 2 :42 buy independence in proportion
+to cost; Fig 10 :42 a verifier that can reconstruct the claim
+cannot verify it -> ***CHUNK BY WINDOW BEFORE RE-SCOPING***; re-scope
+only at the named 16 GB boundary; the generator must not verify
+itself. WORLD (secondary, read): Razborov & Rudich, Natural Proofs,
+ECCC TR94-010 (1994) - natural proofs cannot prove superpolynomial
+lower bounds for general circuits (corroborates structural barriers,
+does not decide); Altman & Bland, BMJ 311:485 (1995) - "Absence of
+evidence is not evidence of absence" (corroborates that a failed
+search is not a proof). ALL VERDICTS additive and reversible; none
+waives a standing rule; no P vs NP claim. Sources:
+https://eccc.weizmann.ac.il/eccc-reports/1994/TR94-010/index.html
+and https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2550545/ .
+- No P vs NP claim. Circle unchanged.

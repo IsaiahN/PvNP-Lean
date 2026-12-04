@@ -1571,9 +1571,13 @@ def census6_fundist : Bool := (idxZip G0 censusClass6).all (fun e =>
 
 theorem census6_fundist_true : census6_fundist = true := by decide
 
+/-- The pairwise distinctness check, at the LOWER-TRIANGLE pairs only: the
+agreement predicate is symmetric, so checking `i < j` suffices (and halves the
+decide reduction). -/
 def census8_fundist : Bool := (idxZip G0 censusClass8).all (fun e =>
   (idxZip G0 censusClass8).all (fun f =>
-    e.1 == f.1 || !(agreeInputs8 (atG censusClass8 e.1) (atG censusClass8 f.1))))
+    e.1 == f.1 || decide (f.1 <= e.1) ||
+      !(agreeInputs8 (atG censusClass8 e.1) (atG censusClass8 f.1))))
 
 theorem census8_fundist_true : census8_fundist = true := by decide
 
@@ -1690,7 +1694,7 @@ theorem census6_fun_complete (ws : List Nat) (tt : List Bool)
     simpa [idxZip] using idxFrom_getD (([], []) : List Nat × List Bool) 0 syntDom6 idx hidx
   rw [hidxzip, hget] at hm
   refine ⟨atG censusClass6 (syntMatch6.getD idx 0),
-    getD_mem censusClass6 G0 _ hidxlt, ?_⟩
+    getD_mem censusClass6 G0 _ (of_decide_eq_true hidxlt), ?_⟩
   intro a ha
   have h' := B5L.all_extract
     (fun a => rawEval ws tt a == midEvalR (atG censusClass6 (syntMatch6.getD idx 0)) a)
@@ -1719,7 +1723,7 @@ theorem census8_fun_complete (ws : List Nat) (tt : List Bool)
     simpa [idxZip] using idxFrom_getD (([], []) : List Nat × List Bool) 0 syntDom8 idx hidx
   rw [hidxzip, hget] at hm
   refine ⟨atG censusClass8 (syntMatch8.getD idx 0),
-    getD_mem censusClass8 G0 _ hidxlt, ?_⟩
+    getD_mem censusClass8 G0 _ (of_decide_eq_true hidxlt), ?_⟩
   intro a ha
   have h' := B5L.all_extract
     (fun a => rawEval ws tt a == midEvalR (atG censusClass8 (syntMatch8.getD idx 0)) a)
@@ -1783,17 +1787,6 @@ theorem range3_getD (k : Nat) (hk : k < 3) : (List.range 3).getD k 0 = k := by
   | 1 => decide
   | 2 => decide
   | k' + 3 => exact absurd hk (by omega)
-
-/-- The range's getD at an in-bounds index (the small bridge the label lemmas
-consume; the 0–4 branches decide, the over-length branch closes on `hk`). -/
-theorem range5_getD (k : Nat) (hk : k < 5) : (List.range 5).getD k 0 = k := by
-  match k with
-  | 0 => decide
-  | 1 => decide
-  | 2 => decide
-  | 3 => decide
-  | 4 => decide
-  | k' + 5 => exact absurd hk (by omega)
 
 /-- The range-15 bridge (the n = 8 label lemmas). -/
 theorem range15_getD (k : Nat) (hk : k < 15) : (List.range 15).getD k 0 = k := by
@@ -2091,9 +2084,7 @@ theorem evalRich_padTo (c0 : MidRich) (hc0 : ∀ a, midEvalR c0 a = false)
   unfold padTo
   show ((gs ++ List.replicate (s - gs.length) c0).any (fun g => midEvalR g a)) = _
   rw [List.any_append, any_replicate_false c0 hc0 (s - gs.length)]
-  cases hgs : evalRich (Ac0Rich.mk gs) a
-  · simpa [evalRich] using hgs
-  · simpa [evalRich] using hgs
+  simp [evalRich, Ac0Rich.gates]
 
 theorem richSize_padTo (c0 : MidRich) (gs : List MidRich) (s : Nat) (hlen : gs.length ≤ s) :
     richSize (Ac0Rich.mk (padTo c0 gs s)) = s := by
