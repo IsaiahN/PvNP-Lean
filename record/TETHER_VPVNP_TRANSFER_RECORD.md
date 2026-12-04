@@ -18114,3 +18114,38 @@ no new hiccups (the anomaly flagged as the check item). (8) THE
 LONG-HORIZON CHECK: no unsplit grinds (the chains split; the
 frontier per-attempt).
 - No P vs NP claim. Circle unchanged.
+
+RUN 502 - SUBAGENT B5M (THE BUDGETED COMPOSITION) LANDED (verified by
+the MAIN: Block5m.lean exit 0, zero sorries, the standard axioms
+only, nothing existing touched) - THE FRONTIER'S FIRST LEVER BANKED
+WITH THE HONEST COUNTERWEIGHT THE KERNEL REJECTED: (1) THE SAVING
+INSTANCE (description_saving_exists): the XOR-on-2-wires function -
+the budgeted D4 description (the inner = the OR of the two composed
+disjuncts, richSize 2) vs the flat table (the 2^2 = 4-row MidRich
+gate) - THE SAME FUNCTION ON ALL INPUTS (xorD4_eval), the saving
+2 < 4 kernel-checked; (2) THE RESTRICTION INSTANCE AT THE HONEST
+CORNER (budget0_restricts/idGate_min_budget): ANY function with a
+TRUE point needs inner richSize >= 1 - the identity's minimum
+budgeted inner > 0 = b (every budget-0 gate is constant-false);
+(3) THE TRANSPORT'S DIRECTION: the S2 resistance IMPLIES the
+budgeted resistance (through the banked budget-free containment)
+- the budgeted resistance is the S2 resistance's RESTRICTION - a
+weaker claim, never stronger; the two exact strength datums pin
+the reading (resistsD4B_iff_resistsD4 at b >= 1: EXACTLY as
+strong; resistsD4B_zero_iff at b = 0: collapses to the
+certificate's ON-point existence - genuinely weaker); (4) THE
+HONEST COUNTERWEIGHT (budget1_no_function_restriction): a MidRich
+gate is an arbitrary truth table (DATA, unbudgeted by the
+gate-count measure), so a ONE-gate inner realizes EVERY flat
+gate's function at richSize 1 - THE NAIVE PREMISE (1-gate inners
+compute only leaf functions) IS FALSE FOR THIS ENCODING - banked
+as its exact negation. THE BUDGET'S BITE FORMALLY IS: (1) NOT in
+the function set (the counterweight); (2) IN THE DESCRIPTION
+ACCOUNTING (the saving instance: the receipt compactness - the
+composed-measure session's input); (3) at the b = 0 corner only,
+as a real restriction. THE FRONTIER'S LEVERS: Block5m BANKED +
+Block5n BANKED (the two-ledger measure) + Block5o IN FLIGHT (the
+NOT polarity). THE LANES: K7 (near landing) + Block5k (the
+S3-D3 re-coordination) + Block5o + the corrected intersection
+(banked) + S2-ROUTEB (in flight) + the sweep - the board full.
+- No P vs NP claim. Circle unchanged.

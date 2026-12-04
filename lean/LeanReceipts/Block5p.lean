@@ -770,7 +770,7 @@ theorem dagCutLookup_true (a : List Bool) :
     refine ih S (off + 1) _ _ ?_ k h
     intro k' hk'
     by_cases hko : k' = off
-    · subst hko
+    · rw [hko] at hk' ⊢
       rw [updF_self] at hk' ⊢
       cases hd : decide (off ∈ S) with
       | true =>
@@ -871,7 +871,7 @@ theorem dagDeviation_aux (a : List Bool) :
   induction gs with
   | nil =>
     intro S off fc f _ i h1 h2 _ _
-    exact absurd h2 (by omega)
+    exact absurd h2 (by simp only [List.length_nil, Nat.add_zero]; omega)
   | cons G rest ih =>
     intro S off fc f hagree i h1 h2 hplain hcut
     have hlen : (G :: rest).length = rest.length + 1 := rfl
@@ -891,8 +891,10 @@ theorem dagDeviation_aux (a : List Bool) :
       by_cases hv : dagGateVal G a f = true
       · -- the witness is off itself
         refine ⟨off, by omega, h1, of_decide_eq_true hS, ?_⟩
-        show updF f off (dagGateVal G a f) off = true
-        rw [updF_self]
+        rw [hstep]
+        have hL := dagLookup_past a rest (off + 1)
+            (updF f off (dagGateVal G a f)) off (by omega)
+        rw [hL, updF_self]
         exact hv
       · -- the plain value at off is false: no deviation can live at off
         have hvf : dagGateVal G a f = false := by
@@ -902,7 +904,7 @@ theorem dagDeviation_aux (a : List Bool) :
         have hio : off < i := by
           by_contra hcon
           have hic : i = off := by omega
-          subst hic
+          rw [hic] at hplain
           have hred := dagLookup_past a rest (off + 1)
               (updF f off (dagGateVal G a f)) off (by omega)
           rw [hred, updF_self] at hplain
@@ -912,9 +914,7 @@ theorem dagDeviation_aux (a : List Bool) :
               = updF f off (dagGateVal G a f) k := by
           intro k
           by_cases hko : k = off
-          · subst hko
-            simp only [updF]
-            rw [if_pos rfl, if_pos rfl, hS, cond_true_eq, hvf]
+          · rw [hko, updF_self, updF_self, hS, cond_true_eq, hvf]
           · simp only [updF]
             rw [if_neg hko, if_neg hko]
             exact hagree k
@@ -929,7 +929,7 @@ theorem dagDeviation_aux (a : List Bool) :
       have hio : off < i := by
         by_contra hcon
         have hic : i = off := by omega
-        subst hic
+        rw [hic] at hplain hcut
         have hred := dagLookup_past a rest (off + 1)
             (updF f off (dagGateVal G a f)) off (by omega)
         rw [hred, updF_self] at hplain
@@ -945,9 +945,7 @@ theorem dagDeviation_aux (a : List Bool) :
             = updF f off (dagGateVal G a f) k := by
         intro k
         by_cases hko : k = off
-        · subst hko
-          simp only [updF]
-          rw [if_pos rfl, if_pos rfl, hSf]
+        · rw [hko, updF_self, updF_self, hSf]
           exact hvEq
         · simp only [updF]
           rw [if_neg hko, if_neg hko]
@@ -988,7 +986,7 @@ theorem evalDag_cut_account (c : Ac0Dag) (S : List Nat) (a : List Bool)
           exact hofire
         obtain ⟨m, hm1, hm2, hm3, hm4⟩ :=
           dagDeviation_aux a c.gates S 0 (fun _ => false) (fun _ => false)
-            (fun k => rfl) o (Nat.zero_le o) hob hL hCo
+            (fun k => rfl) o (Nat.zero_le o) (by omega) hL hCo
         refine Or.inr (List.any_eq_true.mpr ⟨m, hm3, ?_⟩)
         rw [← dagLookup_coherent a c.gates c.hwf m (by omega)]
         exact hm4
@@ -1019,7 +1017,7 @@ theorem cutTransfer_repaired_closes (c : Ac0Dag) (S : List Nat)
   cases hlab : satOfBits a with
   | false =>
     cases hb : evalDag c a with
-    | false => rw [hb, hlab]
+    | false => rfl
     | true =>
       exfalso
       have hacc := (evalDag_cut_account c S a hreach).mp hb
@@ -1037,7 +1035,7 @@ theorem cutTransfer_repaired_closes (c : Ac0Dag) (S : List Nat)
           exact Bool.noConfusion h2
   | true =>
     cases hb : evalDag c a with
-    | true => rw [hb, hlab]
+    | true => rfl
     | false =>
       exfalso
       cases hc : evalDagCut S c a with
