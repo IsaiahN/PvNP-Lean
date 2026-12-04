@@ -20696,3 +20696,27 @@ waives a standing rule; no P vs NP claim. Sources:
 https://eccc.weizmann.ac.il/eccc-reports/1994/TR94-010/index.html
 and https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2550545/ .
 - No P vs NP claim. Circle unchanged.
+
+RUN 576 - THE SELF-AUDIT PROTOCOL RUN (the eight checks) + THE
+HEARTBEAT REFRESHED (the freshness self-check fired: 4 runs
+stale). (1) THE LANDING CHECK: no landings since run 575's
+WATSON bank; Block5q's compile running - one lean at 11 GB
+(UNDER the 16 GB ceiling, started 09:45) and the file growing
+incrementally (1,438,107 bytes). (2) THE BUNDLED-QUESTIONS
+SCAN: clean. (3) THE WATSON TRIGGER: not triggered - a FULL
+WATSON on every open item was just banked at run 575; all
+verdicts recorded. (4) THE FRESHNESS SELF-CHECK FIRED ->
+THE HEARTBEAT REFRESHED: aut_241c16145001KOF97nHpqV5j4r
+-carries the WATSON verdicts (G4 held for a consumer; the
+transport held as a named obligation; Block5x's fills held;
+the budgets/barriers filters never verdicts; the cover-terms
+gap terminal under the user's rule; BLOCK5Q = chunk by window
+before any re-scope) + THE 35-MINUTE CADENCE PRESERVED per the
+user's direction. (5) THE PARALLEL-SLOT CHECK: the board = one
+lane (Block5q); NOTHING TO SPAWN - the assembly gated on its
+landing, Docs-7 on the complete wave, the frontier held by the
+WATSON verdicts. (6) THE TIME AUDIT: the compile within the
+ceiling, no enumeration-shaped processes. (7) THE HICCUPS
+ASSESSMENT: none new. (8) THE LONG-HORIZON CHECK: no unsplit
+grinds.
+- No P vs NP claim. Circle unchanged.
