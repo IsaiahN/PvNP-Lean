@@ -18714,3 +18714,30 @@ diagnosed grind running; the sweep's children grinding. (7) THE
 HICCUPS ASSESSMENT: no new hiccups. (8) THE LONG-HORIZON CHECK:
 no unsplit grinds.
 - No P vs NP claim. Circle unchanged.
+
+RUN 522 - THREE MORE PREPS SPAWNED (the board's freed slots filled per
+the self-audit's parallel-slot + prep check): (1) THE DAG-CENSUS
+EXTENSION SPAWNED (ses_dc05d7534ffeOJXfhJWps6pVZw: dag_census_ext
+.py - THE RECEIPTS' INSTRUMENT for the frontier's pieces 2-4: the
+depth variations (s=4,5), the NOT-extended census (Block5o's
+DagGateN class - the polarity discipline's receipts), the support
+variations (w=1,2,3) - the harness runs per window/budget/class);
+(2) THE SELDAG FORALL-DISCHARGE'S WATSON BREAKDOWN SPAWNED
+(ses_dc05d7534ffd5ArvLfcqMvRTmQ: seldag_all_breakdown.json - the
+open design question's decomposition (the same pre-grind
+discipline): the lift's obstruction analysis (the parameter
+families, the supply's structure per family), the generalization
+candidates (the Hamming-1 signature's transfer), THE SCHEMA-VS-
+UNIFORM DECISION (the honest completion's shape decision - the
+KEY QUESTION: is the forall-discharge's obstruction a depth-limit
+or a genuine absence?); (3) DOCS-5 SPAWNED
+(ses_dc05d7533ffeaWCpsfD2Fudtxd): the hub refresh (runs 474-521's
+landings) + THE SYNC-HAZARD VERIFICATION (the standing critical
+check: the workspace rung_npar.py's five patches AND the repo
+copy match - the OUTPATH fix included). THE PARALLEL LEDGER: K7
+(the Farkas lemma, the diagnosed grind) + Block5q (S2-ROUTEB) +
+Block5k/m/n/o/p/q2/r/s/t/u/v (the banked and in-flight Lean
+files) + the three new spawns + the sweep (3 workers) - the
+board full; the frontier's six named pieces all have their
+instruments or breakdowns armed.
+- No P vs NP claim. Circle unchanged.
