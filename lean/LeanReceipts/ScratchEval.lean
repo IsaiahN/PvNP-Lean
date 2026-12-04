@@ -6,35 +6,31 @@ import LeanReceipts.Block5f
 import LeanReceipts.Block5j
 import LeanReceipts.Block5l
 import Mathlib.Tactic
-
-# B5Q — THE S2 ROUTE B'S COMPLETION AT THE SAMPLED WINDOWS
 set_option maxHeartbeats 100000000
 set_option maxRecDepth 100000
  
-/-- The default rich gate. -/
 def G0 : MidRich := MidRich.mk [] [false] rfl List.nodup_nil
-
-def G0c (b0 : Bool) : MidRich := MidRich.mk [] [b0] rfl List.nodup_nil
-
+ 
+def G0c (b₀ : Bool) : MidRich := MidRich.mk [] [b₀] rfl List.nodup_nil
+ 
 def G1 (w : Nat) (b0 b1 : Bool) : MidRich :=
   MidRich.mk [w] [b0, b1] rfl (List.nodup_singleton w)
-
-def G2 (w1 w2 : Nat) (hne : w1 != w2) (b0 b1 b2 b3 : Bool) : MidRich :=
+ 
+def G2 (w1 w2 : Nat) (hne : w1 ≠ w2) (b0 b1 b2 b3 : Bool) : MidRich :=
   MidRich.mk [w1, w2] [b0, b1, b2, b3] rfl
-    (List.nodup_cons.mpr (And.intro (fun hmem => hne (List.mem_singleton.mp hmem))
-      (List.nodup_singleton w2)))
-
+    (List.nodup_cons.mpr ⟨fun hmem => hne (List.mem_singleton.mp hmem),
+      List.nodup_singleton w2⟩)
+ 
 def atG (l : List MidRich) (i : Nat) : MidRich := l.getD i G0
-
+ 
 def rawEval (ws : List Nat) (tt : List Bool) (a : List Bool) : Bool :=
   tt.getD (patIdx ws a) false
-
-def idxFrom {a : Type} (d : a) : Nat -> List a -> List (Nat x a)
+ 
+def idxFrom {α : Type} (d : α) : Nat → List α → List (Nat × α)
   | _, [] => []
   | k, x :: xs => (k, x) :: idxFrom d (k + 1) xs
-
-def idxZip {a : Type} (d : a) (l : List a) : List (Nat x a) := idxFrom d 0 l
-
+ 
+def idxZip {α : Type} (d : α) (l : List α) : List (Nat × α) := idxFrom d 0 l
  
 def censusClass6 : List MidRich :=
     [G0c false,
@@ -201,6 +197,7 @@ def censusClass6 : List MidRich :=
     G2 0 2 (by omega) false true true true,
     G2 0 1 (by omega) false true true true,
     G0c true]
+ 
 def syntDom6 : List (List Nat × List Bool) :=
     [([], [false]),
     ([], [true]),
@@ -468,11 +465,11 @@ def syntDom6 : List (List Nat × List Bool) :=
     ([4, 5], [true, false, true, true]),
     ([4, 5], [false, true, true, true]),
     ([4, 5], [true, true, true, true])]
+ 
 def syntMatch6 : List Nat := [0, 163, 0, 11, 152, 163, 0, 21, 142, 163, 0, 32, 131, 163, 0, 44, 119, 163, 0, 57, 106, 163, 0, 71, 92, 163, 0, 1, 10, 11, 20, 21, 22, 23, 140, 141, 142, 143, 152, 153, 162, 163, 0, 2, 9, 11, 31, 32, 33, 34, 129, 130, 131, 132, 152, 154, 161, 163, 0, 3, 8, 11, 43, 44, 45, 46, 117, 118, 119, 120, 152, 155, 160, 163, 0, 4, 7, 11, 56, 57, 58, 59, 104, 105, 106, 107, 152, 156, 159, 163, 0, 5, 6, 11, 70, 71, 72, 73, 90, 91, 92, 93, 152, 157, 158, 163, 0, 12, 19, 21, 30, 32, 35, 36, 127, 128, 131, 133, 142, 144, 151, 163, 0, 13, 18, 21, 42, 44, 47, 48, 115, 116, 119, 121, 142, 145, 150, 163, 0, 14, 17, 21, 55, 57, 60, 61, 102, 103, 106, 108, 142, 146, 149, 163, 0, 15, 16, 21, 69, 71, 74, 75, 88, 89, 92, 94, 142, 147, 148, 163, 0, 24, 29, 32, 41, 44, 49, 50, 113, 114, 119, 122, 131, 134, 139, 163, 0, 25, 28, 32, 54, 57, 62, 63, 100, 101, 106, 109, 131, 135, 138, 163, 0, 26, 27, 32, 68, 71, 76, 77, 86, 87, 92, 95, 131, 136, 137, 163, 0, 37, 40, 44, 53, 57, 64, 65, 98, 99, 106, 110, 119, 123, 126, 163, 0, 38, 39, 44, 67, 71, 78, 79, 84, 85, 92, 96, 119, 124, 125, 163, 0, 51, 52, 57, 66, 71, 80, 81, 82, 83, 92, 97, 106, 111, 112, 163]
-#eval ((idxZip (([], []) : List Nat x List Bool) syntDom6).getD 0 ((0, ([], [])))).1
-#eval ((idxZip (([], []) : List Nat x List Bool) syntDom6).getD 0 ((0, ([], [])))).2.1
-#eval ((idxZip (([], []) : List Nat x List Bool) syntDom6).getD 0 ((0, ([], [])))).2.2
-#eval rawEval ((idxZip (([], []) : List Nat x List Bool) syntDom6).getD 0 ((0, ([], [])))).2.1 ((idxZip (([], []) : List Nat x List Bool) syntDom6).getD 0 ((0, ([], [])))).2.2 (B5J.inputsList 6).getD 0 []
-#eval midEvalR (atG censusClass6 2) (B5J.inputsList 6).getD 0 []
-#eval rawEval [0] [false, false] (B5J.inputsList 6).getD 0 []
-#eval rawEval [0] [true, false] (B5J.inputsList 6).getD 0 []
+ 
+#eval ((idxZip ((([], []) : List Nat × List Bool)) syntDom6).getD 0 ((0, (([], []))))).1
+#eval ((idxZip ((([], []) : List Nat × List Bool)) syntDom6).getD 0 ((0, (([], []))))).2.1
+#eval ((idxZip ((([], []) : List Nat × List Bool)) syntDom6).getD 0 ((0, (([], []))))).2.2
+#eval rawEval ((idxZip ((([], []) : List Nat × List Bool)) syntDom6).getD 0 ((0, (([], []))))).2.1 ((idxZip ((([], []) : List Nat × List Bool)) syntDom6).getD 0 ((0, (([], []))))).2.2 ((B5J.inputsList 6).getD 0 [])
+#eval midEvalR (atG censusClass6 2) ((B5J.inputsList 6).getD 0 [])

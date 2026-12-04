@@ -280,9 +280,9 @@ the rung's cover terms, generator-checked; 4 terms; the FULL
 census would be 3^8 single patterns). -/
 def heads8_2 : List (List Lit) :=
     [[Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
+    [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
 
 /-- **THE FINAL-STEP COVER AT n = 8, s = 2:** the last cover event's own
 terms — the loop's actual predictor at resolution, correct on the whole
@@ -293,15 +293,15 @@ point-for-point) but errs cert points, so it cannot carry freshness — the
 FINAL-STEP reading is the discharge's cover. -/
 def coverFS8_2 : List (List Lit) :=
     [[Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
+    [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
 
 /-- **THE ENTERING CERTIFICATE AT n = 8, s = 2:** the run's A minus its
 last point (4 points, MSB-first). -/
 def cert8_2 : List (List Bool) :=
     [[false, true, false, false, false, false, false, false],
-    , [false, false, false, false, false, false, false, false],
-    , [true, false, false, false, false, false, false, false],
-    , [true, false, true, false, false, false, false, false]]
+    [false, false, false, false, false, false, false, false],
+    [true, false, false, false, false, false, false, false],
+    [true, false, true, false, false, false, false, false]]
 
 /-- **THE PICK AT n = 8, s = 2:** the intersection's FIRST point (the
 selection-rule form's freedom: the loop may pick ANY errs point carrying the
@@ -322,7 +322,7 @@ set in the bank) — still a NONEMPTY nonemptiness datum, and the pick's home.
 -/
 def interIdx8_2 : List Nat :=
     [192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207,
-    , 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223]
+    208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223]
 def bankCount8_2 : Nat := 32
 
 /-- **THE WINDOW n = 8, s = 3 — THE RECORDED HEADS POOL (the census class,
@@ -332,11 +332,11 @@ the rung's cover terms, generator-checked; 6 terms; the FULL
 census would be 3^8 single patterns). -/
 def heads8_3 : List (List Lit) :=
     [[Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.one, Lit.any, Lit.any],
-    , [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.one, Lit.any, Lit.any]]
+    [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.one, Lit.any, Lit.any],
+    [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.one, Lit.any, Lit.any]]
 
 /-- **THE FINAL-STEP COVER AT n = 8, s = 3:** the last cover event's own
 terms — the loop's actual predictor at resolution, correct on the whole
@@ -347,18 +347,18 @@ point-for-point) but errs cert points, so it cannot carry freshness — the
 FINAL-STEP reading is the discharge's cover. -/
 def coverFS8_3 : List (List Lit) :=
     [[Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.one, Lit.any, Lit.any],
-    , [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
+    [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
 
 /-- **THE ENTERING CERTIFICATE AT n = 8, s = 3:** the run's A minus its
 last point (6 points, MSB-first). -/
 def cert8_3 : List (List Bool) :=
     [[false, true, false, false, false, false, false, false],
-    , [false, false, false, false, false, false, false, false],
-    , [true, false, false, false, false, false, false, false],
-    , [true, false, true, false, false, false, false, false],
-    , [true, false, true, false, false, true, false, false],
-    , [false, false, false, false, false, true, false, false]]
+    [false, false, false, false, false, false, false, false],
+    [true, false, false, false, false, false, false, false],
+    [true, false, true, false, false, false, false, false],
+    [true, false, true, false, false, true, false, false],
+    [false, false, false, false, false, true, false, false]]
 
 /-- **THE PICK AT n = 8, s = 3:** the intersection's FIRST point (the
 selection-rule form's freedom: the loop may pick ANY errs point carrying the
@@ -388,9 +388,9 @@ the rung's cover terms, generator-checked; 4 terms; the FULL
 census would be 3^10 single patterns). -/
 def heads10_2 : List (List Lit) :=
     [[Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
+    [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
 
 /-- **THE FINAL-STEP COVER AT n = 10, s = 2:** the last cover event's own
 terms — the loop's actual predictor at resolution, correct on the whole
@@ -401,15 +401,15 @@ point-for-point) but errs cert points, so it cannot carry freshness — the
 FINAL-STEP reading is the discharge's cover. -/
 def coverFS10_2 : List (List Lit) :=
     [[Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
+    [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
 
 /-- **THE ENTERING CERTIFICATE AT n = 10, s = 2:** the run's A minus its
 last point (4 points, MSB-first). -/
 def cert10_2 : List (List Bool) :=
     [[false, true, false, false, false, false, false, false, false, false],
-    , [false, false, false, false, false, false, false, false, false, false],
-    , [true, false, false, false, false, false, false, false, false, false],
-    , [true, false, true, false, false, false, false, false, false, false]]
+    [false, false, false, false, false, false, false, false, false, false],
+    [true, false, false, false, false, false, false, false, false, false],
+    [true, false, true, false, false, false, false, false, false, false]]
 
 /-- **THE PICK AT n = 10, s = 2:** the intersection's FIRST point (the
 selection-rule form's freedom: the loop may pick ANY errs point carrying the
@@ -430,9 +430,9 @@ set in the bank) — still a NONEMPTY nonemptiness datum, and the pick's home.
 -/
 def interIdx10_2 : List Nat :=
     [768, 769, 770, 771, 772, 773, 774, 775, 776, 777, 778, 779, 780, 781, 782, 783,
-    , 784, 785, 786, 787, 788, 789, 790, 791, 792, 793, 794, 795, 796, 797, 798, 799,
-    , 800, 801, 802, 803, 809, 810, 811, 812, 813, 814, 815, 816, 817, 818, 819, 825,
-    , 826, 827, 828, 829, 830, 831, 832, 833, 836, 837, 838, 839, 840, 841, 842, 843]
+    784, 785, 786, 787, 788, 789, 790, 791, 792, 793, 794, 795, 796, 797, 798, 799,
+    800, 801, 802, 803, 809, 810, 811, 812, 813, 814, 815, 816, 817, 818, 819, 825,
+    826, 827, 828, 829, 830, 831, 832, 833, 836, 837, 838, 839, 840, 841, 842, 843]
 def bankCount10_2 : Nat := 116
 
 /-- **THE WINDOW n = 10, s = 3 — THE RECORDED HEADS POOL (the census class,
@@ -442,11 +442,11 @@ the rung's cover terms, generator-checked; 6 terms; the FULL
 census would be 3^10 single patterns). -/
 def heads10_3 : List (List Lit) :=
     [[Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any]]
+    [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any]]
 
 /-- **THE FINAL-STEP COVER AT n = 10, s = 3:** the last cover event's own
 terms — the loop's actual predictor at resolution, correct on the whole
@@ -457,18 +457,18 @@ point-for-point) but errs cert points, so it cannot carry freshness — the
 FINAL-STEP reading is the discharge's cover. -/
 def coverFS10_3 : List (List Lit) :=
     [[Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
+    [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
 
 /-- **THE ENTERING CERTIFICATE AT n = 10, s = 3:** the run's A minus its
 last point (6 points, MSB-first). -/
 def cert10_3 : List (List Bool) :=
     [[false, true, false, false, false, false, false, false, false, false],
-    , [false, false, false, false, false, false, false, false, false, false],
-    , [true, false, false, false, false, false, false, false, false, false],
-    , [true, false, true, false, false, false, false, false, false, false],
-    , [true, false, true, false, false, true, false, false, false, false],
-    , [false, false, false, false, false, true, false, false, false, false]]
+    [false, false, false, false, false, false, false, false, false, false],
+    [true, false, false, false, false, false, false, false, false, false],
+    [true, false, true, false, false, false, false, false, false, false],
+    [true, false, true, false, false, true, false, false, false, false],
+    [false, false, false, false, false, true, false, false, false, false]]
 
 /-- **THE PICK AT n = 10, s = 3:** the intersection's FIRST point (the
 selection-rule form's freedom: the loop may pick ANY errs point carrying the
@@ -489,9 +489,9 @@ set in the bank) — still a NONEMPTY nonemptiness datum, and the pick's home.
 -/
 def interIdx10_3 : List Nat :=
     [784, 785, 786, 787, 788, 789, 790, 791, 792, 793, 794, 795, 796, 797, 798, 799,
-    , 816, 817, 818, 819, 825, 826, 827, 828, 829, 830, 831, 848, 849, 850, 851, 852,
-    , 853, 854, 855, 856, 857, 858, 859, 860, 861, 862, 863, 880, 881, 882, 883, 884,
-    , 885, 886, 887, 888, 889, 890, 891, 892, 893, 894, 895]
+    816, 817, 818, 819, 825, 826, 827, 828, 829, 830, 831, 848, 849, 850, 851, 852,
+    853, 854, 855, 856, 857, 858, 859, 860, 861, 862, 863, 880, 881, 882, 883, 884,
+    885, 886, 887, 888, 889, 890, 891, 892, 893, 894, 895]
 def bankCount10_3 : Nat := 59
 
 /-- **THE WINDOW n = 12, s = 2 — THE RECORDED HEADS POOL (the census class,
@@ -501,9 +501,9 @@ the rung's cover terms, generator-checked; 4 terms; the FULL
 census would be 3^12 single patterns). -/
 def heads12_2 : List (List Lit) :=
     [[Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
+    [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
 
 /-- **THE FINAL-STEP COVER AT n = 12, s = 2:** the last cover event's own
 terms — the loop's actual predictor at resolution, correct on the whole
@@ -514,15 +514,15 @@ point-for-point) but errs cert points, so it cannot carry freshness — the
 FINAL-STEP reading is the discharge's cover. -/
 def coverFS12_2 : List (List Lit) :=
     [[Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
+    [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
 
 /-- **THE ENTERING CERTIFICATE AT n = 12, s = 2:** the run's A minus its
 last point (4 points, MSB-first). -/
 def cert12_2 : List (List Bool) :=
     [[false, true, false, false, false, false, false, false, false, false, false, false],
-    , [false, false, false, false, false, false, false, false, false, false, false, false],
-    , [true, false, false, false, false, false, false, false, false, false, false, false],
-    , [true, false, true, false, false, false, false, false, false, false, false, false]]
+    [false, false, false, false, false, false, false, false, false, false, false, false],
+    [true, false, false, false, false, false, false, false, false, false, false, false],
+    [true, false, true, false, false, false, false, false, false, false, false, false]]
 
 /-- **THE PICK AT n = 12, s = 2:** the intersection's FIRST point (the
 selection-rule form's freedom: the loop may pick ANY errs point carrying the
@@ -543,9 +543,9 @@ set in the bank) — still a NONEMPTY nonemptiness datum, and the pick's home.
 -/
 def interIdx12_2 : List Nat :=
     [3072, 3073, 3074, 3075, 3076, 3077, 3078, 3079, 3080, 3081, 3082, 3083, 3084, 3085, 3086, 3087,
-    , 3088, 3089, 3090, 3091, 3092, 3093, 3094, 3095, 3096, 3097, 3098, 3099, 3100, 3101, 3102, 3103,
-    , 3104, 3105, 3106, 3107, 3108, 3109, 3110, 3111, 3112, 3113, 3114, 3115, 3116, 3117, 3118, 3119,
-    , 3120, 3121, 3122, 3123, 3124, 3125, 3126, 3127, 3128, 3129, 3130, 3131, 3132, 3133, 3134, 3135]
+    3088, 3089, 3090, 3091, 3092, 3093, 3094, 3095, 3096, 3097, 3098, 3099, 3100, 3101, 3102, 3103,
+    3104, 3105, 3106, 3107, 3108, 3109, 3110, 3111, 3112, 3113, 3114, 3115, 3116, 3117, 3118, 3119,
+    3120, 3121, 3122, 3123, 3124, 3125, 3126, 3127, 3128, 3129, 3130, 3131, 3132, 3133, 3134, 3135]
 def bankCount12_2 : Nat := 450
 
 /-- **THE WINDOW n = 12, s = 3 — THE RECORDED HEADS POOL (the census class,
@@ -555,11 +555,11 @@ the rung's cover terms, generator-checked; 6 terms; the FULL
 census would be 3^12 single patterns). -/
 def heads12_3 : List (List Lit) :=
     [[Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
+    [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
 
 /-- **THE FINAL-STEP COVER AT n = 12, s = 3:** the last cover event's own
 terms — the loop's actual predictor at resolution, correct on the whole
@@ -570,18 +570,18 @@ point-for-point) but errs cert points, so it cannot carry freshness — the
 FINAL-STEP reading is the discharge's cover. -/
 def coverFS12_3 : List (List Lit) :=
     [[Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
-    , [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
+    [Lit.one, Lit.any, Lit.zero, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any],
+    [Lit.any, Lit.one, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any, Lit.any]]
 
 /-- **THE ENTERING CERTIFICATE AT n = 12, s = 3:** the run's A minus its
 last point (6 points, MSB-first). -/
 def cert12_3 : List (List Bool) :=
     [[false, true, false, false, false, false, false, false, false, false, false, false],
-    , [false, false, false, false, false, false, false, false, false, false, false, false],
-    , [true, false, false, false, false, false, false, false, false, false, false, false],
-    , [true, false, true, false, false, false, false, false, false, false, false, false],
-    , [true, false, true, false, false, true, false, false, false, false, false, false],
-    , [false, false, false, false, false, true, false, false, false, false, false, false]]
+    [false, false, false, false, false, false, false, false, false, false, false, false],
+    [true, false, false, false, false, false, false, false, false, false, false, false],
+    [true, false, true, false, false, false, false, false, false, false, false, false],
+    [true, false, true, false, false, true, false, false, false, false, false, false],
+    [false, false, false, false, false, true, false, false, false, false, false, false]]
 
 /-- **THE PICK AT n = 12, s = 3:** the intersection's FIRST point (the
 selection-rule form's freedom: the loop may pick ANY errs point carrying the
@@ -602,9 +602,9 @@ set in the bank) — still a NONEMPTY nonemptiness datum, and the pick's home.
 -/
 def interIdx12_3 : List Nat :=
     [3136, 3137, 3138, 3139, 3140, 3141, 3142, 3143, 3144, 3145, 3146, 3147, 3148, 3149, 3150, 3151,
-    , 3152, 3153, 3154, 3155, 3156, 3157, 3158, 3159, 3160, 3161, 3162, 3163, 3164, 3165, 3166, 3167,
-    , 3168, 3169, 3170, 3171, 3172, 3173, 3174, 3175, 3176, 3177, 3178, 3179, 3180, 3181, 3182, 3183,
-    , 3184, 3185, 3186, 3187, 3188, 3189, 3190, 3191, 3192, 3193, 3194, 3195, 3196, 3197, 3198, 3199]
+    3152, 3153, 3154, 3155, 3156, 3157, 3158, 3159, 3160, 3161, 3162, 3163, 3164, 3165, 3166, 3167,
+    3168, 3169, 3170, 3171, 3172, 3173, 3174, 3175, 3176, 3177, 3178, 3179, 3180, 3181, 3182, 3183,
+    3184, 3185, 3186, 3187, 3188, 3189, 3190, 3191, 3192, 3193, 3194, 3195, 3196, 3197, 3198, 3199]
 def bankCount12_3 : Nat := 234
 
 /-! ### 2. THE KERNEL CHECKS (all by `decide` over Statement.lean's own definitions) -/

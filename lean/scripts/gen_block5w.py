@@ -511,8 +511,7 @@ for t in windows:
     A_(f"the rung's cover terms, generator-checked; {len(t['heads'])} terms; the FULL")
     A_(f"census would be 3^{n} single patterns). -/")
     A_(f"def heads{tag} : List (List Lit) :=")
-    for i, term in enumerate(t['heads']):
-        A_("    " + ("[" if i == 0 else ", ") + lit_leans(term) + ("]" if i == len(t['heads']) - 1 else ","))
+    L.extend(emit_terms_list(t['heads']))
     A_("")
     A_(f"/-- **THE FINAL-STEP COVER AT n = {n}, s = {s}:** the last cover event's own")
     A_(f"terms — the loop's actual predictor at resolution, correct on the whole")
@@ -522,15 +521,13 @@ for t in windows:
     A_(f"point-for-point) but errs cert points, so it cannot carry freshness — the")
     A_(f"FINAL-STEP reading is the discharge's cover. -/")
     A_(f"def coverFS{tag} : List (List Lit) :=")
-    for i, term in enumerate(t['cover']):
-        A_("    " + ("[" if i == 0 else ", ") + lit_leans(term) + ("]" if i == len(t['cover']) - 1 else ","))
+    L.extend(emit_terms_list(t['cover']))
     A_("")
     cert_lines = [', '.join('true' if b else 'false' for b in a) for a in t['cert']]
     A_(f"/-- **THE ENTERING CERTIFICATE AT n = {n}, s = {s}:** the run's A minus its")
     A_(f"last point ({len(t['cert'])} points, MSB-first). -/")
     A_(f"def cert{tag} : List (List Bool) :=")
-    for i, cl in enumerate(cert_lines):
-        A_("    " + ("[" if i == 0 else ", ") + "[" + cl + "]" + ("]" if i == len(cert_lines) - 1 else ","))
+    L.extend(emit_bits_list(t['cert']))
     A_("")
     pick_idx = t['inter'][0]
     A_(f"/-- **THE PICK AT n = {n}, s = {s}:** the intersection's FIRST point (the")
@@ -551,10 +548,7 @@ for t in windows:
     A_("set in the bank) — still a NONEMPTY nonemptiness datum, and the pick's home.")
     A_("-/")
     A_(f"def interIdx{tag} : List Nat :=")
-    idxs = t['inter']
-    for i in range(0, len(idxs), 16):
-        chunk = ', '.join(str(k) for k in idxs[i:i + 16])
-        A_("    " + ("[" if i == 0 else ", ") + chunk + ("]" if i + 16 >= len(idxs) else ","))
+    L.extend(emit_list_chunks(t['inter']))
     A_(f"def bankCount{tag} : Nat := {t['count']}")
     A_("")
 

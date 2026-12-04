@@ -19489,3 +19489,25 @@ premature now). The board: Block5q + Block5w + Block5x + G2-PREP
 (four proof-path lanes) - the next spawn decision at the next
 beat's audit per the slot discipline.
 - No P vs NP claim. Circle unchanged.
+
+RUN 542 - THE USER'S STANDING RESOURCE RULE BANKED AS BINDING:
+***NEVER RUN s=# SWEEPS*** unless the proof is COMPLETED or it is
+ABSOLUTELY NECESSARY (a proof-path gate with no alternative data
+source) - and even then only with the user's say. THE CPU/CORES/
+RAM GO TO FINISHING THE PROOF ASAP. The deep-rung enumeration is
+not our job to accelerate: other researchers with supercomputers
+can process s=infinity on their own time; our job is the kernel-
+certified receipt chain. THE HEARTBEAT RECREATED AS THE PROOF-
+FIRST DRIVE (aut_240ce9861001oO6IcPea5wbrHR, 20-min, next fire
+05:46): the resource rule elevated from "parked" to a STANDING
+PROHIBITION (no brute-force relaunches, no data-hunger grinds, no
+enumeration-shaped processes - the time audit now kills any
+enumeration-shaped process as a rule violation); the come-back
+command stays banked in the record but requires the user's
+explicit say OR the proof-completed condition. THE BOARD: Block5q
++ Block5w + Block5x + G2-PREP - four proof-path lanes (Lean/
+analysis only). THE STEP-2 READING UNDER THE NEW RULE: the three
+checks ran on the recovered 29 rows; the cover-terms sub-question
+STAYS GATED (no sweep relaunch); step 2's viability reads off the
+banked data + the Route B discharges, not new enumeration.
+- No P vs NP claim. Circle unchanged.
