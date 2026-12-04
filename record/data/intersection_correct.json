@@ -13,10 +13,10 @@
   "cert_forms": "ENTERING (primary): cert = A[:-1] (the certificate the FINAL-STEP cover is certified against), p = A[-1] (the entering point; verified p not in cert); FULL-A (sensitivity): cert = the full recorded A (there p IN cert, so every cert-correct pair is correct AT p by definition - banked to show the cert choice's effect)",
   "variants": "rest pools: PADDED (primary, EXACT at the OR-function level via the absorbed-gate padding closure: the OR-functions of richSize=s syntactic rests = the deduped <=s class) and STRICT (minimal richSize=s reps only, a fragment); head pools: SINGLE (primary, Lean's MidRich head quantifier, support <= w = 2 in-window) and FULL (the whole <=s class, a superset: FULL-nonempty implies SINGLE-nonempty, SINGLE-empty implies FULL-empty)",
   "exactness": "EXACT enumeration over the window's deduped census class at the OR-function level - NO sampling in the verdicts (the sampling the task anticipated is unnecessary: the fire-set decomposition collapses the cross product without approximation). The EXISTS/forall verdicts transfer to the syntactic class exactly (a syntactic pair and its OR-function behave identically; every deduped member lifts to a syntactic pair by padding). hcomplete (B5L.misclassP_of_allErr_member's completeness hypothesis) IS satisfied at the window's class - unlike the old per-sample verdicts. Out of window: Lean's MisclassAt quantifies over ALL MidRich and ALL Ac0Rich (any support, any size), larger n, asymptotics.",
-  "filter_check": "per rung, per variant combination, a seeded random subsample (300 x 300 pairs, seed 493) of the UNFILTERED class slices is materialized and checked brute-force against the machinery - exact equality of the cert-correct pair count and of every per-point err count; zero mismatches or exit 1",
+  "filter_check": "per rung, per variant combination, TWO cross-checks: (1) a seeded random subsample (300 x 300 pairs, seed 493) of the UNFILTERED class slices, materialized and checked brute-force against the machinery; (2) BLOCK checks - when the class is nonempty, the top compatible (rest-group, head-group) pairs that carry the machinery's positive counts are materialized (their member rows) and checked brute-force against the machinery on the same rows (every pair within a compatible block is cert-correct by the grouping, so the block count and every per-point err count must match exactly) - zero mismatches or exit 1. The random subsample alone is WEAK at the sparse rungs (a 0 = 0 agreement); the block checks carry the validation there",
   "supersession": "record/data/intersection_check.json's negative was computed on the errsOn3 EXISTS-misreading - a DIFFERENT pair class - and is SUPERSEDED by this corrected check at the defPairF3 class; the old verdicts are carried per-rung below as the comparison record",
   "honesty": "FILTER instrument at the census scope; exact ONLY at this tiny window (n = 6/8, w = 2, s <= 3, the class enumerated and deduped by OR-function). A rung that fails is a banked negative. Vacuity rule: if NO cert-correct pair exists at a class (N = 0), the forall-form is vacuously true in Lean's empty quantification and is banked as VACUOUS, NOT a misclassification datum; the EXISTS-form is empty trivially. NO P vs NP claim anywhere.",
-  "runtime_total_s": 10.0
+  "runtime_total_s": 16.1
  },
  "runs": [
   {
@@ -83,6 +83,86 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 14,
+         "N": 196,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 1,
+          "pairs_in_block": 196,
+          "rest_group_members": 14,
+          "head_group_members": 14
+         }
+        },
+        {
+         "subsample_side": 14,
+         "N": 196,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 2,
+          "pairs_in_block": 196,
+          "rest_group_members": 14,
+          "head_group_members": 14
+         }
+        },
+        {
+         "subsample_side": 52,
+         "N": 104,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 0,
+          "head_group": 3,
+          "pairs_in_block": 104,
+          "rest_group_members": 52,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 2,
+         "N": 104,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 3,
+          "head_group": 0,
+          "pairs_in_block": 104,
+          "rest_group_members": 2,
+          "head_group_members": 52
+         }
+        },
+        {
+         "subsample_side": 14,
+         "N": 28,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 3,
+          "pairs_in_block": 28,
+          "rest_group_members": 14,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 14,
+         "N": 28,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 3,
+          "pairs_in_block": 28,
+          "rest_group_members": 14,
+          "head_group_members": 2
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -674,6 +754,86 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 14,
+         "N": 196,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 1,
+          "pairs_in_block": 196,
+          "rest_group_members": 14,
+          "head_group_members": 14
+         }
+        },
+        {
+         "subsample_side": 14,
+         "N": 196,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 2,
+          "pairs_in_block": 196,
+          "rest_group_members": 14,
+          "head_group_members": 14
+         }
+        },
+        {
+         "subsample_side": 52,
+         "N": 104,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 0,
+          "head_group": 3,
+          "pairs_in_block": 104,
+          "rest_group_members": 52,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 2,
+         "N": 104,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 3,
+          "head_group": 0,
+          "pairs_in_block": 104,
+          "rest_group_members": 2,
+          "head_group_members": 52
+         }
+        },
+        {
+         "subsample_side": 14,
+         "N": 28,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 3,
+          "pairs_in_block": 28,
+          "rest_group_members": 14,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 14,
+         "N": 28,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 3,
+          "pairs_in_block": 28,
+          "rest_group_members": 14,
+          "head_group_members": 2
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -1265,6 +1425,86 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 14,
+         "N": 196,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 1,
+          "pairs_in_block": 196,
+          "rest_group_members": 14,
+          "head_group_members": 14
+         }
+        },
+        {
+         "subsample_side": 14,
+         "N": 196,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 2,
+          "pairs_in_block": 196,
+          "rest_group_members": 14,
+          "head_group_members": 14
+         }
+        },
+        {
+         "subsample_side": 52,
+         "N": 104,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 0,
+          "head_group": 3,
+          "pairs_in_block": 104,
+          "rest_group_members": 52,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 2,
+         "N": 104,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 3,
+          "head_group": 0,
+          "pairs_in_block": 104,
+          "rest_group_members": 2,
+          "head_group_members": 52
+         }
+        },
+        {
+         "subsample_side": 14,
+         "N": 28,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 3,
+          "pairs_in_block": 28,
+          "rest_group_members": 14,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 14,
+         "N": 28,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 3,
+          "pairs_in_block": 28,
+          "rest_group_members": 14,
+          "head_group_members": 2
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -1856,6 +2096,86 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 14,
+         "N": 196,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 1,
+          "pairs_in_block": 196,
+          "rest_group_members": 14,
+          "head_group_members": 14
+         }
+        },
+        {
+         "subsample_side": 14,
+         "N": 196,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 2,
+          "pairs_in_block": 196,
+          "rest_group_members": 14,
+          "head_group_members": 14
+         }
+        },
+        {
+         "subsample_side": 52,
+         "N": 104,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 0,
+          "head_group": 3,
+          "pairs_in_block": 104,
+          "rest_group_members": 52,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 2,
+         "N": 104,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 3,
+          "head_group": 0,
+          "pairs_in_block": 104,
+          "rest_group_members": 2,
+          "head_group_members": 52
+         }
+        },
+        {
+         "subsample_side": 14,
+         "N": 28,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 3,
+          "pairs_in_block": 28,
+          "rest_group_members": 14,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 14,
+         "N": 28,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 3,
+          "pairs_in_block": 28,
+          "rest_group_members": 14,
+          "head_group_members": 2
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -2489,6 +2809,34 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 2,
+         "N": 24,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 1,
+          "pairs_in_block": 24,
+          "rest_group_members": 2,
+          "head_group_members": 12
+         }
+        },
+        {
+         "subsample_side": 12,
+         "N": 24,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 2,
+          "pairs_in_block": 24,
+          "rest_group_members": 12,
+          "head_group_members": 2
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -2930,6 +3278,34 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 2,
+         "N": 24,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 1,
+          "pairs_in_block": 24,
+          "rest_group_members": 2,
+          "head_group_members": 12
+         }
+        },
+        {
+         "subsample_side": 12,
+         "N": 24,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 2,
+          "pairs_in_block": 24,
+          "rest_group_members": 12,
+          "head_group_members": 2
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -3371,6 +3747,34 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 2,
+         "N": 24,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 1,
+          "pairs_in_block": 24,
+          "rest_group_members": 2,
+          "head_group_members": 12
+         }
+        },
+        {
+         "subsample_side": 12,
+         "N": 24,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 2,
+          "pairs_in_block": 24,
+          "rest_group_members": 12,
+          "head_group_members": 2
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -3812,6 +4216,34 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 2,
+         "N": 24,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 1,
+          "pairs_in_block": 24,
+          "rest_group_members": 2,
+          "head_group_members": 12
+         }
+        },
+        {
+         "subsample_side": 12,
+         "N": 24,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 2,
+          "pairs_in_block": 24,
+          "rest_group_members": 12,
+          "head_group_members": 2
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -4347,6 +4779,86 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 300,
+         "N": 11700,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 5,
+          "head_group": 2,
+          "pairs_in_block": 12441,
+          "rest_group_members": 319,
+          "head_group_members": 39
+         }
+        },
+        {
+         "subsample_side": 39,
+         "N": 11700,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 5,
+          "pairs_in_block": 12441,
+          "rest_group_members": 39,
+          "head_group_members": 319
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 6600,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 0,
+          "head_group": 7,
+          "pairs_in_block": 12254,
+          "rest_group_members": 557,
+          "head_group_members": 22
+         }
+        },
+        {
+         "subsample_side": 22,
+         "N": 6600,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 7,
+          "head_group": 0,
+          "pairs_in_block": 12254,
+          "rest_group_members": 22,
+          "head_group_members": 557
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 10200,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 5,
+          "head_group": 6,
+          "pairs_in_block": 10846,
+          "rest_group_members": 319,
+          "head_group_members": 34
+         }
+        },
+        {
+         "subsample_side": 34,
+         "N": 10200,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 6,
+          "head_group": 5,
+          "pairs_in_block": 10846,
+          "rest_group_members": 34,
+          "head_group_members": 319
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -4813,6 +5325,86 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 22,
+         "N": 836,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 7,
+          "head_group": 0,
+          "pairs_in_block": 836,
+          "rest_group_members": 22,
+          "head_group_members": 38
+         }
+        },
+        {
+         "subsample_side": 39,
+         "N": 429,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 4,
+          "pairs_in_block": 429,
+          "rest_group_members": 39,
+          "head_group_members": 11
+         }
+        },
+        {
+         "subsample_side": 34,
+         "N": 374,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 6,
+          "head_group": 4,
+          "pairs_in_block": 374,
+          "rest_group_members": 34,
+          "head_group_members": 11
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 300,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 5,
+          "head_group": 5,
+          "pairs_in_block": 319,
+          "rest_group_members": 319,
+          "head_group_members": 1
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 300,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 5,
+          "head_group": 2,
+          "pairs_in_block": 319,
+          "rest_group_members": 319,
+          "head_group_members": 1
+         }
+        },
+        {
+         "subsample_side": 22,
+         "N": 242,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 7,
+          "head_group": 4,
+          "pairs_in_block": 242,
+          "rest_group_members": 22,
+          "head_group_members": 11
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -5279,6 +5871,86 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 22,
+         "N": 6600,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 7,
+          "head_group": 0,
+          "pairs_in_block": 12254,
+          "rest_group_members": 22,
+          "head_group_members": 557
+         }
+        },
+        {
+         "subsample_side": 38,
+         "N": 11400,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 5,
+          "pairs_in_block": 12122,
+          "rest_group_members": 38,
+          "head_group_members": 319
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 11700,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 5,
+          "head_group": 2,
+          "pairs_in_block": 12012,
+          "rest_group_members": 308,
+          "head_group_members": 39
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 6600,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 0,
+          "head_group": 7,
+          "pairs_in_block": 11418,
+          "rest_group_members": 519,
+          "head_group_members": 22
+         }
+        },
+        {
+         "subsample_side": 33,
+         "N": 9900,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 6,
+          "head_group": 5,
+          "pairs_in_block": 10527,
+          "rest_group_members": 33,
+          "head_group_members": 319
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 10200,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 5,
+          "head_group": 6,
+          "pairs_in_block": 10472,
+          "rest_group_members": 308,
+          "head_group_members": 34
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -5745,6 +6417,86 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 22,
+         "N": 836,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 7,
+          "head_group": 0,
+          "pairs_in_block": 836,
+          "rest_group_members": 22,
+          "head_group_members": 38
+         }
+        },
+        {
+         "subsample_side": 38,
+         "N": 418,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 4,
+          "pairs_in_block": 418,
+          "rest_group_members": 38,
+          "head_group_members": 11
+         }
+        },
+        {
+         "subsample_side": 33,
+         "N": 363,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 6,
+          "head_group": 4,
+          "pairs_in_block": 363,
+          "rest_group_members": 33,
+          "head_group_members": 11
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 300,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 5,
+          "head_group": 5,
+          "pairs_in_block": 308,
+          "rest_group_members": 308,
+          "head_group_members": 1
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 300,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 5,
+          "head_group": 2,
+          "pairs_in_block": 308,
+          "rest_group_members": 308,
+          "head_group_members": 1
+         }
+        },
+        {
+         "subsample_side": 22,
+         "N": 242,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 7,
+          "head_group": 4,
+          "pairs_in_block": 242,
+          "rest_group_members": 22,
+          "head_group_members": 11
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -6399,6 +7151,86 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 300,
+         "N": 90000,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 7,
+          "head_group": 0,
+          "pairs_in_block": 2086956,
+          "rest_group_members": 522,
+          "head_group_members": 3998
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 90000,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 0,
+          "head_group": 7,
+          "pairs_in_block": 2086956,
+          "rest_group_members": 3998,
+          "head_group_members": 522
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 90000,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 5,
+          "head_group": 7,
+          "pairs_in_block": 1929312,
+          "rest_group_members": 3696,
+          "head_group_members": 522
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 90000,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 7,
+          "head_group": 5,
+          "pairs_in_block": 1929312,
+          "rest_group_members": 522,
+          "head_group_members": 3696
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 90000,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 5,
+          "pairs_in_block": 1892352,
+          "rest_group_members": 512,
+          "head_group_members": 3696
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 90000,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 5,
+          "head_group": 2,
+          "pairs_in_block": 1892352,
+          "rest_group_members": 3696,
+          "head_group_members": 512
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -6865,6 +7697,86 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 300,
+         "N": 11400,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 7,
+          "head_group": 0,
+          "pairs_in_block": 19836,
+          "rest_group_members": 522,
+          "head_group_members": 38
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 3300,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 7,
+          "head_group": 4,
+          "pairs_in_block": 5742,
+          "rest_group_members": 522,
+          "head_group_members": 11
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 3300,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 4,
+          "pairs_in_block": 5632,
+          "rest_group_members": 512,
+          "head_group_members": 11
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 3300,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 6,
+          "head_group": 4,
+          "pairs_in_block": 4158,
+          "rest_group_members": 378,
+          "head_group_members": 11
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 300,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 5,
+          "head_group": 5,
+          "pairs_in_block": 3696,
+          "rest_group_members": 3696,
+          "head_group_members": 1
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 300,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 5,
+          "head_group": 2,
+          "pairs_in_block": 3696,
+          "rest_group_members": 3696,
+          "head_group_members": 1
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -7331,6 +8243,86 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 300,
+         "N": 90000,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 7,
+          "head_group": 0,
+          "pairs_in_block": 1999000,
+          "rest_group_members": 500,
+          "head_group_members": 3998
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 90000,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 7,
+          "head_group": 5,
+          "pairs_in_block": 1848000,
+          "rest_group_members": 500,
+          "head_group_members": 3696
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 90000,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 0,
+          "head_group": 7,
+          "pairs_in_block": 1796202,
+          "rest_group_members": 3441,
+          "head_group_members": 522
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 90000,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 5,
+          "head_group": 7,
+          "pairs_in_block": 1762794,
+          "rest_group_members": 3377,
+          "head_group_members": 522
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 90000,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 5,
+          "pairs_in_block": 1748208,
+          "rest_group_members": 473,
+          "head_group_members": 3696
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 90000,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 5,
+          "head_group": 2,
+          "pairs_in_block": 1729024,
+          "rest_group_members": 3377,
+          "head_group_members": 512
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -7797,6 +8789,86 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 300,
+         "N": 11400,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 7,
+          "head_group": 0,
+          "pairs_in_block": 19000,
+          "rest_group_members": 500,
+          "head_group_members": 38
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 3300,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 7,
+          "head_group": 4,
+          "pairs_in_block": 5500,
+          "rest_group_members": 500,
+          "head_group_members": 11
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 3300,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 4,
+          "pairs_in_block": 5203,
+          "rest_group_members": 473,
+          "head_group_members": 11
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 3300,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 6,
+          "head_group": 4,
+          "pairs_in_block": 3784,
+          "rest_group_members": 344,
+          "head_group_members": 11
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 300,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 5,
+          "head_group": 5,
+          "pairs_in_block": 3377,
+          "rest_group_members": 3377,
+          "head_group_members": 1
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 300,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 5,
+          "head_group": 2,
+          "pairs_in_block": 3377,
+          "rest_group_members": 3377,
+          "head_group_members": 1
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -8304,7 +9376,7 @@
         "mismatch": false,
         "note": "both sides agree: 0 cert-correct pairs"
        },
-       "elapsed_s": 0.0,
+       "elapsed_s": 0.1,
        "why": "no-cert-correct-pairs",
        "verdict": "VACUOUS (no cert-correct pair exists at this class: the forall-form is vacuously true in the empty quantification - NOT a datum; the EXISTS-form is empty trivially)"
       },
@@ -8330,7 +9402,7 @@
         "mismatch": false,
         "note": "both sides agree: 0 cert-correct pairs"
        },
-       "elapsed_s": 0.0,
+       "elapsed_s": 0.1,
        "why": "no-cert-correct-pairs",
        "verdict": "VACUOUS (no cert-correct pair exists at this class: the forall-form is vacuously true in the empty quantification - NOT a datum; the EXISTS-form is empty trivially)"
       },
@@ -8449,6 +9521,86 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 20,
+         "N": 400,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 1,
+          "pairs_in_block": 400,
+          "rest_group_members": 20,
+          "head_group_members": 20
+         }
+        },
+        {
+         "subsample_side": 20,
+         "N": 400,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 2,
+          "pairs_in_block": 400,
+          "rest_group_members": 20,
+          "head_group_members": 20
+         }
+        },
+        {
+         "subsample_side": 107,
+         "N": 214,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 0,
+          "head_group": 3,
+          "pairs_in_block": 214,
+          "rest_group_members": 107,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 2,
+         "N": 214,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 3,
+          "head_group": 0,
+          "pairs_in_block": 214,
+          "rest_group_members": 2,
+          "head_group_members": 107
+         }
+        },
+        {
+         "subsample_side": 20,
+         "N": 40,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 3,
+          "pairs_in_block": 40,
+          "rest_group_members": 20,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 20,
+         "N": 40,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 3,
+          "pairs_in_block": 40,
+          "rest_group_members": 20,
+          "head_group_members": 2
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -9880,6 +11032,86 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 20,
+         "N": 400,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 1,
+          "pairs_in_block": 400,
+          "rest_group_members": 20,
+          "head_group_members": 20
+         }
+        },
+        {
+         "subsample_side": 20,
+         "N": 400,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 2,
+          "pairs_in_block": 400,
+          "rest_group_members": 20,
+          "head_group_members": 20
+         }
+        },
+        {
+         "subsample_side": 107,
+         "N": 214,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 0,
+          "head_group": 3,
+          "pairs_in_block": 214,
+          "rest_group_members": 107,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 2,
+         "N": 214,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 3,
+          "head_group": 0,
+          "pairs_in_block": 214,
+          "rest_group_members": 2,
+          "head_group_members": 107
+         }
+        },
+        {
+         "subsample_side": 20,
+         "N": 40,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 3,
+          "pairs_in_block": 40,
+          "rest_group_members": 20,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 20,
+         "N": 40,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 3,
+          "pairs_in_block": 40,
+          "rest_group_members": 20,
+          "head_group_members": 2
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -11311,6 +12543,86 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 20,
+         "N": 400,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 1,
+          "pairs_in_block": 400,
+          "rest_group_members": 20,
+          "head_group_members": 20
+         }
+        },
+        {
+         "subsample_side": 20,
+         "N": 400,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 2,
+          "pairs_in_block": 400,
+          "rest_group_members": 20,
+          "head_group_members": 20
+         }
+        },
+        {
+         "subsample_side": 107,
+         "N": 214,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 0,
+          "head_group": 3,
+          "pairs_in_block": 214,
+          "rest_group_members": 107,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 2,
+         "N": 214,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 3,
+          "head_group": 0,
+          "pairs_in_block": 214,
+          "rest_group_members": 2,
+          "head_group_members": 107
+         }
+        },
+        {
+         "subsample_side": 20,
+         "N": 40,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 3,
+          "pairs_in_block": 40,
+          "rest_group_members": 20,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 20,
+         "N": 40,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 3,
+          "pairs_in_block": 40,
+          "rest_group_members": 20,
+          "head_group_members": 2
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -12742,6 +14054,86 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 20,
+         "N": 400,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 1,
+          "pairs_in_block": 400,
+          "rest_group_members": 20,
+          "head_group_members": 20
+         }
+        },
+        {
+         "subsample_side": 20,
+         "N": 400,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 2,
+          "pairs_in_block": 400,
+          "rest_group_members": 20,
+          "head_group_members": 20
+         }
+        },
+        {
+         "subsample_side": 107,
+         "N": 214,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 0,
+          "head_group": 3,
+          "pairs_in_block": 214,
+          "rest_group_members": 107,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 2,
+         "N": 214,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 3,
+          "head_group": 0,
+          "pairs_in_block": 214,
+          "rest_group_members": 2,
+          "head_group_members": 107
+         }
+        },
+        {
+         "subsample_side": 20,
+         "N": 40,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 3,
+          "pairs_in_block": 40,
+          "rest_group_members": 20,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 20,
+         "N": 40,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 3,
+          "pairs_in_block": 40,
+          "rest_group_members": 20,
+          "head_group_members": 2
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -14215,6 +15607,34 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 2,
+         "N": 36,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 1,
+          "pairs_in_block": 36,
+          "rest_group_members": 2,
+          "head_group_members": 18
+         }
+        },
+        {
+         "subsample_side": 18,
+         "N": 36,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 2,
+          "pairs_in_block": 36,
+          "rest_group_members": 18,
+          "head_group_members": 2
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -15496,6 +16916,34 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 2,
+         "N": 36,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 1,
+          "pairs_in_block": 36,
+          "rest_group_members": 2,
+          "head_group_members": 18
+         }
+        },
+        {
+         "subsample_side": 18,
+         "N": 36,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 2,
+          "pairs_in_block": 36,
+          "rest_group_members": 18,
+          "head_group_members": 2
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -16777,6 +18225,34 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 2,
+         "N": 36,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 1,
+          "pairs_in_block": 36,
+          "rest_group_members": 2,
+          "head_group_members": 18
+         }
+        },
+        {
+         "subsample_side": 18,
+         "N": 36,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 2,
+          "pairs_in_block": 36,
+          "rest_group_members": 18,
+          "head_group_members": 2
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -18058,6 +19534,34 @@
         "mismatch": false
        },
        "elapsed_s": 0.0,
+       "block_checks": [
+        {
+         "subsample_side": 2,
+         "N": 36,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 2,
+          "head_group": 1,
+          "pairs_in_block": 36,
+          "rest_group_members": 2,
+          "head_group_members": 18
+         }
+        },
+        {
+         "subsample_side": 18,
+         "N": 36,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 1,
+          "head_group": 2,
+          "pairs_in_block": 36,
+          "rest_group_members": 18,
+          "head_group_members": 2
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -19442,7 +20946,87 @@
         "mismatch": false,
         "note": "both sides agree: 0 cert-correct pairs"
        },
-       "elapsed_s": 0.1,
+       "elapsed_s": 0.2,
+       "block_checks": [
+        {
+         "subsample_side": 2,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 75,
+          "head_group": 73,
+          "pairs_in_block": 10,
+          "rest_group_members": 2,
+          "head_group_members": 5
+         }
+        },
+        {
+         "subsample_side": 2,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 92,
+          "head_group": 55,
+          "pairs_in_block": 10,
+          "rest_group_members": 2,
+          "head_group_members": 5
+         }
+        },
+        {
+         "subsample_side": 10,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 91,
+          "head_group": 57,
+          "pairs_in_block": 10,
+          "rest_group_members": 10,
+          "head_group_members": 1
+         }
+        },
+        {
+         "subsample_side": 5,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 73,
+          "head_group": 75,
+          "pairs_in_block": 10,
+          "rest_group_members": 5,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 5,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 55,
+          "head_group": 92,
+          "pairs_in_block": 10,
+          "rest_group_members": 5,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 1,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 57,
+          "head_group": 91,
+          "pairs_in_block": 10,
+          "rest_group_members": 1,
+          "head_group_members": 10
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -22164,7 +23748,7 @@
         "mismatch": false,
         "note": "both sides agree: 0 cert-correct pairs"
        },
-       "elapsed_s": 0.1,
+       "elapsed_s": 0.2,
        "why": "no-cert-correct-pairs",
        "verdict": "VACUOUS (no cert-correct pair exists at this class: the forall-form is vacuously true in the empty quantification - NOT a datum; the EXISTS-form is empty trivially)"
       },
@@ -22177,7 +23761,87 @@
         "mismatch": false,
         "note": "both sides agree: 0 cert-correct pairs"
        },
-       "elapsed_s": 0.1,
+       "elapsed_s": 0.2,
+       "block_checks": [
+        {
+         "subsample_side": 2,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 75,
+          "head_group": 73,
+          "pairs_in_block": 10,
+          "rest_group_members": 2,
+          "head_group_members": 5
+         }
+        },
+        {
+         "subsample_side": 2,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 92,
+          "head_group": 55,
+          "pairs_in_block": 10,
+          "rest_group_members": 2,
+          "head_group_members": 5
+         }
+        },
+        {
+         "subsample_side": 10,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 91,
+          "head_group": 57,
+          "pairs_in_block": 10,
+          "rest_group_members": 10,
+          "head_group_members": 1
+         }
+        },
+        {
+         "subsample_side": 5,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 73,
+          "head_group": 75,
+          "pairs_in_block": 10,
+          "rest_group_members": 5,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 5,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 55,
+          "head_group": 92,
+          "pairs_in_block": 10,
+          "rest_group_members": 5,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 1,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 57,
+          "head_group": 91,
+          "pairs_in_block": 10,
+          "rest_group_members": 1,
+          "head_group_members": 10
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -24980,7 +26644,7 @@
         "mismatch": false,
         "note": "both sides agree: 0 cert-correct pairs"
        },
-       "elapsed_s": 0.1,
+       "elapsed_s": 0.2,
        "why": "no-cert-correct-pairs",
        "verdict": "VACUOUS (no cert-correct pair exists at this class: the forall-form is vacuously true in the empty quantification - NOT a datum; the EXISTS-form is empty trivially)"
       },
@@ -25111,6 +26775,86 @@
         "note": "both sides agree: 0 cert-correct pairs"
        },
        "elapsed_s": 0.4,
+       "block_checks": [
+        {
+         "subsample_side": 300,
+         "N": 600,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 98,
+          "head_group": 213,
+          "pairs_in_block": 9832,
+          "rest_group_members": 4916,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 2,
+         "N": 600,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 213,
+          "head_group": 98,
+          "pairs_in_block": 9832,
+          "rest_group_members": 2,
+          "head_group_members": 4916
+         }
+        },
+        {
+         "subsample_side": 222,
+         "N": 9546,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 99,
+          "head_group": 212,
+          "pairs_in_block": 9546,
+          "rest_group_members": 222,
+          "head_group_members": 43
+         }
+        },
+        {
+         "subsample_side": 43,
+         "N": 9546,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 212,
+          "head_group": 99,
+          "pairs_in_block": 9546,
+          "rest_group_members": 43,
+          "head_group_members": 222
+         }
+        },
+        {
+         "subsample_side": 21,
+         "N": 6300,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 157,
+          "head_group": 154,
+          "pairs_in_block": 9450,
+          "rest_group_members": 21,
+          "head_group_members": 450
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 6300,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 154,
+          "head_group": 157,
+          "pairs_in_block": 9450,
+          "rest_group_members": 450,
+          "head_group_members": 21
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -27832,7 +29576,61 @@
         "mismatch": false,
         "note": "both sides agree: 0 cert-correct pairs"
        },
-       "elapsed_s": 0.2,
+       "elapsed_s": 0.3,
+       "block_checks": [
+        {
+         "subsample_side": 5,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 211,
+          "head_group": 18,
+          "pairs_in_block": 10,
+          "rest_group_members": 5,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 10,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 155,
+          "head_group": 19,
+          "pairs_in_block": 10,
+          "rest_group_members": 10,
+          "head_group_members": 1
+         }
+        },
+        {
+         "subsample_side": 10,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 229,
+          "head_group": 1,
+          "pairs_in_block": 10,
+          "rest_group_members": 10,
+          "head_group_members": 1
+         }
+        },
+        {
+         "subsample_side": 2,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 213,
+          "head_group": 17,
+          "pairs_in_block": 10,
+          "rest_group_members": 2,
+          "head_group_members": 5
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -30554,7 +32352,87 @@
         "mismatch": false,
         "note": "both sides agree: 0 cert-correct pairs"
        },
-       "elapsed_s": 0.4,
+       "elapsed_s": 0.5,
+       "block_checks": [
+        {
+         "subsample_side": 2,
+         "N": 600,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 213,
+          "head_group": 98,
+          "pairs_in_block": 9832,
+          "rest_group_members": 2,
+          "head_group_members": 4916
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 600,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 98,
+          "head_group": 213,
+          "pairs_in_block": 9374,
+          "rest_group_members": 4687,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 217,
+         "N": 9331,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 99,
+          "head_group": 212,
+          "pairs_in_block": 9331,
+          "rest_group_members": 217,
+          "head_group_members": 43
+         }
+        },
+        {
+         "subsample_side": 300,
+         "N": 6300,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 154,
+          "head_group": 157,
+          "pairs_in_block": 9240,
+          "rest_group_members": 440,
+          "head_group_members": 21
+         }
+        },
+        {
+         "subsample_side": 217,
+         "N": 9114,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 210,
+          "head_group": 101,
+          "pairs_in_block": 9114,
+          "rest_group_members": 217,
+          "head_group_members": 42
+         }
+        },
+        {
+         "subsample_side": 41,
+         "N": 9102,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 212,
+          "head_group": 99,
+          "pairs_in_block": 9102,
+          "rest_group_members": 41,
+          "head_group_members": 222
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -33277,6 +35155,60 @@
         "note": "both sides agree: 0 cert-correct pairs"
        },
        "elapsed_s": 0.3,
+       "block_checks": [
+        {
+         "subsample_side": 5,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 211,
+          "head_group": 18,
+          "pairs_in_block": 10,
+          "rest_group_members": 5,
+          "head_group_members": 2
+         }
+        },
+        {
+         "subsample_side": 10,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 155,
+          "head_group": 19,
+          "pairs_in_block": 10,
+          "rest_group_members": 10,
+          "head_group_members": 1
+         }
+        },
+        {
+         "subsample_side": 10,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 229,
+          "head_group": 1,
+          "pairs_in_block": 10,
+          "rest_group_members": 10,
+          "head_group_members": 1
+         }
+        },
+        {
+         "subsample_side": 2,
+         "N": 10,
+         "per_point_err_mismatches": 0,
+         "mismatch": false,
+         "block": {
+          "rest_group": 213,
+          "head_group": 17,
+          "pairs_in_block": 10,
+          "rest_group_members": 2,
+          "head_group_members": 5
+         }
+        }
+       ],
        "cert_point_consistency_all_dodge": true,
        "covers": {
         "RUNG-UNION": {
@@ -36040,7 +37972,7 @@
         "mismatch": false,
         "note": "both sides agree: 0 cert-correct pairs"
        },
-       "elapsed_s": 0.4,
+       "elapsed_s": 0.5,
        "why": "no-cert-correct-pairs",
        "verdict": "VACUOUS (no cert-correct pair exists at this class: the forall-form is vacuously true in the empty quantification - NOT a datum; the EXISTS-form is empty trivially)"
       },
@@ -36053,7 +37985,7 @@
         "mismatch": false,
         "note": "both sides agree: 0 cert-correct pairs"
        },
-       "elapsed_s": 0.2,
+       "elapsed_s": 0.3,
        "why": "no-cert-correct-pairs",
        "verdict": "VACUOUS (no cert-correct pair exists at this class: the forall-form is vacuously true in the empty quantification - NOT a datum; the EXISTS-form is empty trivially)"
       },
@@ -36079,7 +38011,7 @@
         "mismatch": false,
         "note": "both sides agree: 0 cert-correct pairs"
        },
-       "elapsed_s": 0.2,
+       "elapsed_s": 0.3,
        "why": "no-cert-correct-pairs",
        "verdict": "VACUOUS (no cert-correct pair exists at this class: the forall-form is vacuously true in the empty quantification - NOT a datum; the EXISTS-form is empty trivially)"
       }

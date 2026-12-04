@@ -18053,3 +18053,40 @@ form-alignment grind before the port. THE LANES: K7 (near landing)
 levers) + the corrected intersection (banked) + the sweep (3
 workers) - the board full.
 - No P vs NP claim. Circle unchanged.
+
+RUN 500 - THE CORRECTED INTERSECTION LANDED (verified: the bank at
+intersection_correct.json, 16.2s, 128 block checks zero
+mismatches; THE ENUMERATION EXACT over the window's deduped
+census class - the fire-set decomposition + integer superset-SOS,
+no sampling, hcomplete SATISFIED at the window's class) - THE
+PREMATURE NEGATIVE OVERTURNED: AT THE ACTUAL defPairF3 CLASS (the
+cert-correct pairs) THE PICTURE INVERTS: the exists-form
+NONEMPTY at 5 of 6 rungs; MISCLASSAT'S STRICT FORALL-READING
+SUPPLIED OUTRIGHT AT 3 RUNGS (n=6 s=2,3 and n=8 s=3: every
+cert-correct pair errs at the entering point, err-frac exactly
+1.000, DODGE = 0); the residual negatives exact and named (the
+s=1 rungs' dodging pairs 48/72 - the boundary case |cert| = 3 one
+ON cert point; the n=8 s=2 SINGLE-head vacuity banked honestly as
+VACUOUS not a datum; supplied non-vacuously under FULL heads).
+THE COMPARISON WITH THE PREMATURE NEGATIVE: the old bank read
+defeats3 as the exists-form (errsOn3) and enumerated the
+cert-DEF Eating rests - a different class - EMPTY/MisclassAt-FALSE
+at all 6 rungs; SUPERSEDED: at the actual defPairF3 class the
+picture inverts - the B5L rest-value conditions NOT what failed.
+THE S2 ROUTE B'S IMPLICATION: the corrected class OVERTURNS the
+premature negative - the misclassification obligation MET at the
+entering point for every rung with s >= 2 in the window; the
+constructive selection's misclassification half VIABLE at those
+samples. SUBAGENT S2-ROUTEB-COMPLETION SPAWNED
+(ses_dc0fd7a59ffe6odshHpjO6By3b): Block5q.lean - the corrected
+class's Lean consumption at the sampled windows (the finite-class
+form: the emitted census class + the cert-correct pairs' err-at-p
+via decide/simp over the emitted tables + MisclassAtP supplied via
+misclassP_of_allErr_member + the per-window Route B closures via
+constructive_sel_from_intersection's chain - THE SCHEMA FORM: the
+per-window banking, not the uniform claim; the s=1 boundary and
+the n=8 s=2 vacuity named). THE LANES: K7 (near landing) + Block5p
+(the S3-D3 re-coordination) + Block5m/o (the levers) + S2-ROUTEB +
+the sweep (3 workers) - the board full; the milestone: the S2
+Route B's discharge at the sampled windows.
+- No P vs NP claim. Circle unchanged.
