@@ -21220,3 +21220,30 @@ YOj4A7313U1). THE EXPECTATION: ~470 chunk decides x ~10-17s ~ 90-120
 min to exit 0 - then the section probes, the assembly, the final
 verification.
 - No P vs NP claim. Circle unchanged.
+
+RUN 596 - THE MACHINERY PROBE COMPILES CLEAN (exit 0 - the
+generic-bridge campaign's milestone after the multi-iteration
+probe grind). THE PROVEN LEMMA SET (ProbeMach.lean, importing
+Block5qBase for zipW): all_append_true' (the Bool.and_assoc
+lesson); take_append_all_split (the List.take_append_drop +
+List.drop_drop composition lesson); exists_getD_of_mem (the
+mem-to-getD helper, the rcases-inl/inr + the length-cons
+lessons); all_from_getD_forall (THE ALL-FROM-GETD-FORALL bridge -
+the congrArg-trans form); forall_of_range_chunk (the
+chunk-to-forall reindex - the List.mem_range.mpr lesson); 
+getD_forall_split (the interval chaining - THE KEY LESSON: the
+direct hypothesis applications REPLACE the by-omegas, which
+mysteriously failed at that position in every form); zipW_getD
+(the have-form side-conditions lesson). THE TOOLING LESSONS
+BANKED: the write tool prepends a BOM (strip before compiling);
+the PowerShell text pipelines corrupt UTF-8 (never patch via
+Get-Content/Set-Content); the pipe syntax |>.all f = true swallows
+the equality (parenthesize in theorem types); the file's tuple
+types use the Unicode multiplication sign (extraction regexes must
+match it). THE NEXT STEP: the v4 generator - every heavy theorem
+as the getD-based interval chain (the chunk decides
+(List.range c).all (fun t => P (l.getD (a + t) d)) := by decide +
+the getD_forall_split chains + all_from_getD_forall), the original
+names, the zipW bridge via zipW_getD - then the Block5qData
+compile, the section probes, the assembly, the final verification.
+- No P vs NP claim. Circle unchanged.

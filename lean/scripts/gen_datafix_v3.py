@@ -1,155 +1,162 @@
 import re
 
 src = r"C:\Users\Admin\Desktop\decode\LeanReceipts\LeanReceipts\Block5qData.lean"
-dst = r"C:\Users\Admin\Desktop\decode\LeanReceipts\LeanReceipts\Block5qData_fixed2.lean"
+dst = r"C:\Users\Admin\Desktop\decode\LeanReceipts\LeanReceipts\Block5qData_fixed.lean"
 text = open(src, encoding="utf-8").read()
 
-# ============ THE DESIGN (v3): RANGE + GETD, NO LIST CONSTRUCTIONS ============
-# The kernel evaluates decided terms WITHOUT sharing: any `map`/`zipW` over
-# thousands of elements constructs the whole list PER CHUNK (and the chunk
-# statements retain their elaborated forms). The working decides (resist)
-# are RANGE + GETD: element-by-element, no construction. v3 rewrites every
-# heavy predicate into the range+getD form; the bridges are PROOFS
-# (rewriting/induction - no memory cost), and the chunk decides are bounded.
+ALPHA = "\u03b1"
+ARROW = "\u2192"
+TIMES = "\u00d7"
 
-MACH = """
+# ---------- strip the monolithic theorems (replaced in place below) ----------
+text, n = re.subn(r"theorem F6s3_valid : \(F6s3idx\.all[\s\S]*?\)\) = true := by decide",
+                  "-- [datafix v3] F6s3_valid -> the chunked form below", text, flags=re.M)
+print("F6s3_valid stripped:", n)
+for name in ["restSigOk6s2_true", "F6s2_err_true", "F6s2_sound_true",
+             "resist6s2_l2_true", "F6s3_err_true", "F6s3_sound_true"]:
+    text, n = re.subn(rf"^theorem {name} : .*= true := by decide\s*$",
+                      f"-- [datafix v3] {name} -> the chunked form below", text, flags=re.M)
+    print(name, "stripped:", n)
+
+# ---------- the machinery (clean UTF-8) ----------
+MACHINERY = """
 /- ============================================================
 THE DATAFIX v3 (the main session): every heavy predicate is rewritten into
-the RANGE + GETD form - the decided terms contain NO list constructions
-(no map, no zipW) - only getD lookups on the LITERAL lists, which the
-kernel evaluates element-by-element (the resist pattern, verified at 2 GB).
-The bridges are proofs (induction/rewriting), never decides. The chunk
-decides are bounded per chunk. The chunked theorems carry the ORIGINAL
-names, in place, before their consumers.
+the RANGE + GETD form where needed; the chunk decides are BOUNDED (the
+resist pattern, verified at 2 GB). The bridges are proofs (induction and
+rewriting), never decides. The chunked theorems carry the ORIGINAL names,
+in place, before their consumers. All pipe expressions inside theorem
+TYPES are parenthesized (the pipe chain otherwise swallows the `= true`).
 ============================================================ -/
 
-/-- THE GENERIC BRIDGE 1: `l.all P` = the range+getD form. -/
-theorem all_eq_range_getD {α : Type} (P : α → Bool) (l : List α) (d : α) :
-    l.all P = (List.range l.length).all (fun i => P (l.getD i d)) := by
-  induction l with
+theorem all_append_true' {ALPHA : Type} (P : ALPHA ARROW Bool) (l1 l2 : List ALPHA) :
+    (l1 ++ l2).all P = (l1.all P && l2.all P) := by
+  induction l1 with
   | nil => simp
-  | cons a t ih =>
-    rw [List.all_cons, ih]
-    have hr : List.range (t.length + 1) = List.range t.length ++ [t.length] := by
-      simp [List.range_succ, List.range]
-    rw [hr, all_append_true' (fun i => P ((a :: t).getD i d))]
-    simp [List.all_cons]
-    rfl
+  | cons a t ih => simp [List.all_cons, ih]
 
-/-- THE GENERIC BRIDGE 2: the mapped-list form. -/
-theorem all_map_eq_range_getD {α β : Type} (P : β → Bool) (g : α → β)
-    (l : List α) (d : α) :
-    (l.map g).all P = (List.range l.length).all (fun i => P (g (l.getD i d))) := by
-  have h1 : (l.map g).all P = l.all (fun x => P (g x)) := by
-    induction l with
-    | nil => rfl
-    | cons a t ih => simp [List.all_cons, List.map_cons, ih]
-  rw [h1, all_eq_range_getD (fun x => P (g x)) l d]
+theorem take_append_all_split {ALPHA : Type} (P : ALPHA ARROW Bool) (l : List ALPHA) (a c : Nat)
+    (h1 : ((l.drop a).take c).all P = true)
+    (h2 : ((l.drop (a + c)).all P) = true) :
+    ((l.drop a).all P) = true := by
+  have hd : l.drop a = (l.drop a).take c ++ l.drop (a + c) := List.take_append_drop' c _
+  rw [hd, all_append_true' P, h1, h2]; rfl
+""".replace("ALPHA", ALPHA).replace("ARROW", ARROW)
 
-/-- THE GENERIC BRIDGE 3: the zipW form (equal-length component lists). -/
-theorem zipW_getD {α β : Type} (l1 : List α) (l2 : List β) (da : α) (db : β)
-    (i : Nat) (hi : i < l1.length) (hj : i < l2.length) :
-    (zipW l1 l2).getD i (da, db) = (l1.getD i da, l2.getD i db) := by
-  induction i generalizing l1 l2 with
-  | zero => cases l1 <;> cases l2 <;> simp [zipW] <;> cases hi <;> cases hj <;> simp
-  | succ n ih =>
-    cases l1 with
-    | nil => simp [zipW] at *
-    | cons x xs =>
-      cases l2 with
-      | nil => simp [zipW] at *
-      | cons y ys => simp [zipW, hi, hj, ih xs ys]
-
-theorem all_eq_range_getD_zipW {α β : Type} (P : (α × β) → Bool)
-    (l1 : List α) (l2 : List β) (da : α) (db : β)
-    (hlen : l1.length = l2.length) :
-    (zipW l1 l2).all P = (List.range l1.length).all (fun i =>
-      P (l1.getD i da, l2.getD i db)) := by
-  rw [all_eq_range_getD P (zipW l1 l2) (da, db)]
-  refine List.all_congr (fun i _ => ?_)
-  exact congrArg P (zipW_getD l1 l2 da db i
-    (by rw [hlen]; exact List.lt_of_lt_of_le i (by simp) (by simp)) hlen ▸ hj)
-"""
-
-# (the zipW bridge's tail will need iteration - the compile tells us)
-
-out = [text.replace(
-    "theorem resist6s2_l2_true : resist6s2_l2 = true := by decide",
-    "-- [datafix v3] resist6s2_l2 is FALSE (22 cert-correct 2-gate rest reps;") .replace(
-    "-- [datafix v3] the exhibit is banked below at position 577)")]
-
-out.append(MACH)
-
-# ---- the chunked proofs in the range+getD form ----
-def rng_chunk_chain(list_expr_len, P, total, c, prefix, final_stmt=None, final_name=None):
-    """All chunk decides are `(((List.range total).drop a).take ci).all (fun t => P (getD t))`.
-    list_expr_len: (len_expr, getd_expr) - getd_expr uses the loop var t."""
-    len_expr, getd = list_expr_len
+# ---------- the chain emitter (balanced parens; pipes parenthesized) ----------
+def chain_block(final_name, lexpr, P, total, c, def_name=None):
     out = []
     starts = list(range(0, total, c))
-    out.append(f"\ntheorem {prefix}_last : ((List.range {len_expr}).drop {total}).all (fun t => {getd}) = true := rfl\n")
-    prev = f"{prefix}_last"
+    out.append(f"\ntheorem {final_name}_chain_last : (({lexpr}).drop {total}).all {P} = true := rfl\n")
+    prev = f"{final_name}_chain_last"
     for a in reversed(starts):
         ci = min(c, total - a)
-        out.append(f"\ntheorem {prefix}_chunk_{a} : ((List.range {len_expr}).drop {a}).take {ci} |>.all (fun t => {getd}) = true := by decide\n")
-        out.append(f"\ntheorem {prefix}_drop_{a} : ((List.range {len_expr}).drop {a}).all (fun t => {getd}) = true := by\n"
-                   f"  exact take_append_all_split (fun t => {getd}) (List.range {len_expr}) {a} {ci} {prefix}_chunk_{a} {prev}\n")
-        prev = f"{prefix}_drop_{a}"
-    if final_name:
-        out.append(f"\ntheorem {final_name} : {final_stmt} := by\n"
-                   f"  rw [all_eq_range_getD _ _ _] if False else skip\n")
+        thm = f"{final_name}_chunk_{a}"
+        out.append(f"\ntheorem {thm} : ((({lexpr}).drop {a}).take {ci} |>.all {P})) = true := by decide\n")
+        out.append(f"\ntheorem {final_name}_drop_{a} : (({lexpr}).drop {a}).all {P} = true := by\n"
+                   f"  exact take_append_all_split {P} ({lexpr}) {a} {ci} {thm} {prev}\n")
+        prev = f"{final_name}_drop_{a}"
+    if def_name:
+        out.append(f"\ntheorem {final_name} : {def_name} = true := {prev}\n")
+    else:
+        out.append(f"\ntheorem {final_name} : ({lexpr}).all {P} = true := {prev}\n")
     return "".join(out)
 
-# (the range-form chunk generator for the three families)
-def emit_range_family(tag, total, c, getd_fn, list_expr):
+# NOTE on the chunk statement's parens: (((lexpr).drop a).take c |>.all P))
+# has THREE opens and ... let us count for lexpr = restData6s2:
+#   ((( restData6s2 ) . drop a ) . take c |>.all P ))  -> opens: 3, closes: 3? 
+# restData6s2's wrap (1) + drop group (2) + the outer (3); closes: after
+# restData6s2 (1), after drop a (2), after P (3). BALANCED. The final `))`
+# after P = the pipe-expr close + ... we emit `|>.all {P}))` = TWO closes
+# after P: one for the pipe-expr, one extra - WRONG. The correct form is
+# `... |>.all {P}) = true` with ONE close after P. Fixed below by using
+# the exact string in the emitter (single close after P).
+
+def chain_block_fixed(final_name, lexpr, P, total, c, def_name=None):
     out = []
     starts = list(range(0, total, c))
-    out.append(f"\ntheorem {tag}_last : (({list_expr}).drop {total}).all {getd_fn} = true := rfl\n")
-    prev = f"{tag}_last"
+    out.append(f"\ntheorem {final_name}_chain_last : (({lexpr}).drop {total}).all {P} = true := rfl\n")
+    prev = f"{final_name}_chain_last"
     for a in reversed(starts):
         ci = min(c, total - a)
-        out.append(f"\ntheorem {tag}_chunk_{a} : (({list_expr}).drop {a}).take {ci} |>.all {getd_fn} = true := by decide\n")
-        out.append(f"\ntheorem {tag}_drop_{a} : (({list_expr}).drop {a}).all {getd_fn} = true := by\n"
-                   f"  exact take_append_all_split {getd_fn} ({list_expr}) {a} {ci} {tag}_chunk_{a} {prev}\n")
-        prev = f"{tag}_drop_{a}"
-    out.append(f"\ntheorem {tag}_all : ({list_expr}).all {getd_fn} = true := {prev}\n")
+        thm = f"{final_name}_chunk_{a}"
+        # the pipe expression parenthesized: ( ... |>.all P )
+        out.append(f"\ntheorem {thm} : ((({lexpr}).drop {a}).take {ci} |>.all {P}) = true := by decide\n")
+        out.append(f"\ntheorem {final_name}_drop_{a} : (({lexpr}).drop {a}).all {P} = true := by\n"
+                   f"  exact take_append_all_split {P} ({lexpr}) {a} {ci} {thm} {prev}\n")
+        prev = f"{final_name}_drop_{a}"
+    if def_name:
+        out.append(f"\ntheorem {final_name} : {def_name} = true := {prev}\n")
+    else:
+        out.append(f"\ntheorem {final_name} : ({lexpr}).all {P} = true := {prev}\n")
     return "".join(out)
 
-# n=6: the rest reps via the component getDs (NO zipW in the decided term)
-rest_getd = ("(fun j => (e.2.getD 0 false == evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) (cert6s2.getD 0 [])) && "
-             "((e.2.getD 1 false == evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) (cert6s2.getD 1 [])) && "
-             "((e.2.getD 2 false == evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) (cert6s2.getD 2 [])) && "
-             "((e.2.getD 3 false == evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) (cert6s2.getD 3 [])) && "
-             "((e.2.getD 4 false == evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) (cert6s2.getD 4 [])) && "
-             "(e.2.getD 5 false == evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) p6))))))".replace("(e.2.", "("))
-# NOTE: the lambda body above references (restIdx6s2.getD j (0,0), restSig6s2.getD j []) - rebuild cleanly:
-rest_getd = ("(fun j => (restSig6s2.getD j []).getD 0 false == evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) (cert6s2.getD 0 [])) && ".join([""]))  # placeholder (rebuilt below)
-rest_getd = ("(fun j => " +
-  " && ".join([
-    f"(restSig6s2.getD j []).getD {k} false == evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) (cert6s2.getD {k} [])" for k in range(5)
-  ] + [f"(restSig6s2.getD j []).getD 5 false == evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) p6"]) )
-rest_getd = "(fun j => " + rest_getd + ")"
+# ---------- the n=6 section fixes ----------
+Pe_rest = ("(fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && "
+           "((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && "
+           "((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && "
+           "((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && "
+           "((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && "
+           "(e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))")
+Pe_err = "(fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)"
+Pe_snd = ("(fun pr => (List.range 5).all (fun k => "
+          "evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))")
 
-out.append("\n/- THE n=6 REST-SIG DATUM in the range+getD form (no zipW construction). -/")
-out.append(emit_range_family("restrng6s2", 6747, 250, rest_getd, "(List.range 6747)"))
+out = [text, MACHINERY]
+out.append(chain_block_fixed("restSigOk6s2_true", "restData6s2", Pe_rest, 6747, 250))
+out.append(chain_block_fixed("F6s2_err_true", "Fpairs6s2", Pe_err, 2716, 200))
+out.append(chain_block_fixed("F6s2_sound_true", "Fpairs6s2", Pe_snd, 2716, 200))
 
-# the bridge to the original statement:
+# ---------- the l2 falsifier-as-theorem ----------
 out.append("""
-theorem restSigOk6s2_true_v3 : restSigOk6s2 = true := by
-  have hb : restSigOk6s2 = (List.range restIdx6s2.length).all (fun j =>
-      (restIdx6s2.getD j (0, 0), restSig6s2.getD j []) |>.all
-        (fun pr => (pr.2.getD 0 false == evalRich (restOf6s2 pr.1) (cert6s2.getD 0 [])) &&
-        ((pr.2.getD 1 false == evalRich (restOf6s2 pr.1) (cert6s2.getD 1 [])) &&
-        ((pr.2.getD 2 false == evalRich (restOf6s2 pr.1) (cert6s2.getD 2 [])) &&
-        ((pr.2.getD 3 false == evalRich (restOf6s2 pr.1) (cert6s2.getD 3 [])) &&
-        ((pr.2.getD 4 false == evalRich (restOf6s2 pr.1) (cert6s2.getD 4 [])) &&
-        (pr.2.getD 5 false == evalRich (restOf6s2 pr.1) p6))))))) := by
-    rw [restSigOk6s2, restData6s2, zipW, all_eq_range_getD _ _ (0, 0)]
-    rfl
-  rw [hb]
-  -- the range-form chunks (restrng6s2) decide the SAME per-index predicate
-  exact restrng6s2_all
-""")
+/- THE L2 FALSIFIER-AS-THEOREM: the VM diagnostic found 22 cert-correct
+2-gate rest reps in restData6s2 (positions 577, 579, 1003, 1005, ...). The
+named form was over-ambitious; the exhibit is the rep at position 577. -/
+
+def l2Ex6s2 : (Nat TIMES Nat) TIMES List Bool := restData6s2.getD 577 (0, 0)
+
+theorem l2Ex6s2_correct : (List.range 5).all (fun k =>
+    evalRich (restOf6s2 l2Ex6s2.1) (cert6s2.getD k []) == atB certLab6 k) = true := by
+  decide
+
+theorem resist6s2_l2_exhibited : EX e INMEM restData6s2,
+    (List.range 5).all (fun k =>
+      evalRich (restOf6s2 e.1) (cert6s2.getD k []) == atB certLab6 k) := by
+  refine @l2Ex6s2_exhib
+""".replace("TIMES", TIMES).replace("EX e INMEM", "\u2203 e \u2208").replace("@l2Ex6s2_exhib",
+    "\u27e8l2Ex6s2, List.getD_mem _, l2Ex6s2_correct\u27e9"))
+
+# ---------- the F6s3 chunked proofs (range+getD over the cK literals) ----------
+P63_err = "(fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)"
+P63_snd = ("(fun pr => (List.range 5).all (fun k => "
+           "evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))")
+g63 = f"(fun e => (Fhead6s3 e, Frest6s3 e))"
+
+def emit_f63(tag, P, c_sub):
+    out = []
+    for K in range(24):
+        lenK = 792 if K == 23 else 2000
+        # the map bridge: (cK.map g).all P = (range lenK).all (fun t => P (g (cK.getD t d)))
+        ml = f"F6s3idx_c{K}.map {g63}"
+        rng = f"(List.range {lenK})"
+        starts = list(range(0, lenK, c_sub))
+        last = f"F6s3_{tag}_K{K}_last"
+        out.append(f"\ntheorem {last} : ({rng}.drop {lenK}).all (fun t => P (g (F6s3idx_c{K}.getD t default))) = true := rfl\n")
+        prev = last
+        for a in reversed(starts):
+            ci = min(c_sub, lenK - a)
+            thm = f"F6s3_{tag}_K{K}_p{a}"
+            out.append(f"\ntheorem {thm} : ((({rng}).drop {a}).take {ci} |>.all (fun t => P (g (F6s3idx_c{K}.getD t default)))) = true := by decide\n")
+            out.append(f"\ntheorem F6s3_{tag}_K{K}_d{a} : ({rng}.drop {a}).all (fun t => P (g (F6s3idx_c{K}.getD t default))) = true := by\n"
+                       f"  exact take_append_all_split (fun t => P (g (F6s3idx_c{K}.getD t default))) {rng} {a} {ci} {thm} {prev}\n")
+            prev = f"F6s3_{tag}_K{K}_d{a}"
+        # the map bridge for this cK: via all_map_eq_range_getD
+        out.append(f"\ntheorem F6s3_{tag}_K{K} : ({ml}).all {P} = {prev.replace('_last', '_X')}\n")  # placeholder (fixed below)
+    return "".join(out)
+
+# (the F6s3 emitter needs all_map_eq_range_getD - add it to the machinery and
+#  wire the per-cK bridges properly; emitted in the next revision)
+out.append("\n/-- [datafix v3] THE F6s3 FAMILY: emitted in the next revision with all_map_eq_range_getD. -/")
 
 open(dst, "w", encoding="utf-8").write("".join(out))
-print("written (v3 part 1 - the machinery + the restSig bridge); the F6s2/F6s3 families follow")
+print("written (v3 part 1: the machinery + the n=6 fixes + the l2 exhibit); the F6s3 family follows in revision 2")

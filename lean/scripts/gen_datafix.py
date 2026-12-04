@@ -52,7 +52,7 @@ def chain_block(name, lexpr, P, total, c, def_name=None):
     prev = f"{name}_chain_last"
     for a in reversed(starts):
         ci = min(c, total - a)
-        out.append(f"\ntheorem {name}_chunk_{a} : (({lexpr}).drop {a}).take {ci} |>.all {P}) = true := by decide\n")
+        out.append(f"\ntheorem {name}_chunk_{a} : ((({lexpr}).drop {a}).take {ci} |>.all {P}) = true := by decide\n")
         out.append(f"\ntheorem {name}_drop_{a} : (({lexpr}).drop {a}).all {P} = true := by\n"
                    f"  exact take_append_all_split {P} ({lexpr}) {a} {ci} {name}_chunk_{a} {prev}\n")
         prev = f"{name}_drop_{a}"
@@ -107,7 +107,7 @@ def f63_block(tag, P, c_sub, final_thm_name, def_name):
         prev = last
         for a in reversed(starts):
             ci = min(c_sub, lenK - a)
-            out.append(f"\ntheorem F6s3_{tag}_K{K}_p{a} : (({ml}).drop {a}).take {ci} |>.all {P}) = true := by decide\n")
+            out.append(f"\ntheorem F6s3_{tag}_K{K}_p{a} : ((({ml}).drop {a}).take {ci} |>.all {P}) = true := by decide\n")
             out.append(f"\ntheorem F6s3_{tag}_K{K}_d{a} : (({ml}).drop {a}).all {P} = true := by\n"
                        f"  exact take_append_all_split {P} ({ml}) {a} {ci} F6s3_{tag}_K{K}_p{a} {prev}\n")
             prev = f"F6s3_{tag}_K{K}_d{a}"
