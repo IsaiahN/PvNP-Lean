@@ -1,4 +1,5 @@
 import LeanReceipts.Block0
+import LeanReceipts.Block1b
 import Mathlib.Tactic
 
 open Dual

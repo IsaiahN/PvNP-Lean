@@ -18149,3 +18149,42 @@ NOT polarity). THE LANES: K7 (near landing) + Block5k (the
 S3-D3 re-coordination) + Block5o + the corrected intersection
 (banked) + S2-ROUTEB (in flight) + the sweep - the board full.
 - No P vs NP claim. Circle unchanged.
+
+RUN 503 - SUBAGENT S3-D3 SESSION 1 LANDED (verified by the MAIN:
+Block5p.lean exit 0, 63 declarations, the standard axioms only, no
+sorryAx; THE BLOCK5K DISCREPANCY RECONCILED: the workspace (39,937
+bytes, the MAIN-verified Q1b probe) vs the repo (50,793 bytes, the
+longer alternate copy) - BOTH compiled exit 0; the workspace is
+CANONICAL (the MAIN's compile-check verified it); the repo copy
+overwritten with the workspace version - IDENTICAL now) - THE
+DECISIVE ANSWER: THE MASKED EXHIBIT IS NOT CONSTRUCTIBLE AT THE
+PURE-ALIAS ENCODING. WHAT BANKED: (1) ReachDag (the inductive form
+over the strictly-earlier refs) + the computation/decidability
+(refEdge/reachStep/reachDown + the correctness + the Decidable
+instance - decidable on the gate list ALONE, no eval, no input
+quantification); (2) the instantiations (sharedEx reachable via
+both consumers; the dangling exhibits; THE PIECE-2 PRE-CHECK
+PASSED: ReachDag EXCLUDES cutEx's cut wholesale - the B5H
+refutation exhibit excluded by the predicate); (3) the banked
+negative reachDag_not_upward (the reachability closes DOWNWARD
+along ref edges, never upward); (4) THE SOUNDNESS LEMMA
+reachDag_sound (PROVEN): a reachable cut's firing propagates
+VERBATIM to the top - each chain edge a pure alias - the pricing's
+form-(a) falsifier (the reachable-but-masked cut) DOES NOT FIRE;
+masking lives where gates compose over other gates' values (the
+gate-input-edge class = S3-D1's d4InnerBudget territory), not in
+the alias class; (5) THE REAL SIMPLIFICATION KERNEL-CHECKED:
+evalDag_cut_account + cutTransfer_repaired_closes - THE S2
+BACKWARD DIRECTION'S EXACT FORM (the cover + both glosses + the
+reachability side condition -> the pair defeats cert), the B5H
+refutation exhibit EXCLUDED - REACHDAG ALONE, NO POINTED WIRING
+GLOSS, carries the repair at the DAG class. THE CHAIN'S PIECE 2
+SPAWNED (ses_dc0f15784ffeIlGnr13VtV9bmj): Block5q2.lean - the
+repaired condition-F's full biconditional + the dichotomy's DAG
+form + the DAG-class step (the decomposition's hard part: the cut
+form's obligation - no cons at the DAG class; the step CONDITIONAL
+on the SelDag obligation mirroring the S2's hF) + the SelDag
+packaging. THE LANES: K7 (the integration compile) + Block5q2 (the
+chain's piece 2) + Block5m/o (the levers) + S2-ROUTEB (in flight)
++ the sweep - the board full.
+- No P vs NP claim. Circle unchanged.
