@@ -261,6 +261,14 @@ def main():
                 break
         ck('n%d s%d final cover firstErr = p' % (n, s), first_err, p_idx)
 
+        # the rung's resistance datum (the WITNESS content, function level):
+        # no <=s class circuit is correct on all of cert
+        res_bad = 0
+        for rm, _ in rest_list:
+            if (rm & ON) == ON and (rm & OFF) == 0:
+                res_bad += 1
+        ck('n%d s%d resistance (no <=s class circuit correct on cert)' % (n, s), res_bad, 0)
+
         C.setdefault('rungs', {})[s] = dict(cert=cert, p=p, p_idx=p_idx, labels=labels,
                                             labelsA=labels_A, A=A, F=F, dodgers=dodgers,
                                             cover=ev, rest_list=rest_list)

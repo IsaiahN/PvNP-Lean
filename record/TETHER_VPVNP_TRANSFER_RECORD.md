@@ -18351,3 +18351,44 @@ item). THE LANES: K7 (the integration compile) + Block5q (S2-ROUTEB)
 + Block5s (the step-5 skeleton) + the sweep - FOUR tracks + the
 landed pieces.
 - No P vs NP claim. Circle unchanged.
+
+RUN 509 - THE STEP-5 SKELETON LANDED (verified by the MAIN: Block5s.lean
+exit 0, zero diagnostics/sorries, nothing existing touched) - THE
+UNIFIED FORALL-FORM ASSEMBLED + THE SCHEMA FORM HONESTLY PINNED +
+THE STRATA CHAIN'S VERDICT. WHAT ASSEMBLED: (0) THE STRATA
+INVENTORY (the banked closures re-banked as legs: the S0/S2/D4/DAG
+forall-closures + the batch variant); (1) THE UNIFIED FORALL-FORM:
+TrackInvComposed s := TrackInvC s AND TrackInvAC0 s AND TrackInvD4
+s AND TrackInvDag s (the rung-indexed conjunction, mirroring
+Block5r's CertInvComposed shape at the track level) with the
+definitional pin + the assembly + the four leg-extractors + THE
+FILL-IN SLOT trackInvComposed_all (the four selection hypotheses
+carried UNDISCHARGED: SelC/SelAC0/SelD4/SelDag) + the from-one
+variant off the four banked rung-1 bases; THE HONEST FORM NOTED:
+the four strata are DIFFERENT predicates over DIFFERENT window
+shapes - no merged window, no single-certificate claim. (2) THE
+SCHEMA FORM: DemonstratedWindows = [14, 12, 10] - the tau-edges'
+Lean receipts carried as a ledger; schema_receipts states the
+demonstrated form; schema_not_uniform KERNEL-PINS the distinction
+(the ledger PROPER: there EXISTS a window with no banked receipt -
+the uniform claim NOT stated anywhere). (3) THE STRATA CHAIN'S
+VERDICT: WHAT CHAINS UPWARD (proven): S0 -> S2 -> D4/D4B (the
+transports chained: certInvAC0_of_certInvC via
+resistsRich_of_resistsC; certInvD4_of_certInvAC0 via
+resistsD4_of_resistsRich; the window-level chains); THE HONEST
+RE-PRICING: the S0->S2 transport consumes the S0 resistance at
+s*2^w terms (the flattening's cost - no parameter-matching
+transport claimed); WHAT DOESN'T CHAIN (named, never claimed): the
+general S2->DAG (hence S0->DAG) resistance transport - named as
+the hypothesis-shaped obligations (the sharing's measure
+divergence); WHAT DOES CHAIN INTO THE DAG: the RUNG-1 CORNER
+(resistsDag_one_of_resistsRich + certInvDag_one_of_certInvAC0 -
+Block5q2's landed leaf-form proof pattern generalized off A5).
+THE ASSEMBLY'S REMAINING FILLS (one-for-one): the four selection
+discharges (when they land, trackInvComposed_all's hypotheses drop
+out pointwise); the DAG chain link's data question (priced by
+Block5q2's kernel-checked dichotomy_half_dies); the schema's
+uniform claim - deliberately never stated. THE LANES: K7 (the
+integration compile) + Block5q (S2-ROUTEB) + the sweep - THREE
+tracks + the landed pieces.
+- No P vs NP claim. Circle unchanged.
