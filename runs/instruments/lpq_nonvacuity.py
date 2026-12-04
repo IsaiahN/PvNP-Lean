@@ -198,7 +198,7 @@ def _selftest():
     s3 = exact_lp([[F(1), F(1)]], [F(1)], [F(1), F(1)])
     assert s3[0] == 'optimal' and s3[2] == 1, s3
     s4 = exact_lp([[F(1), F(2)], [F(3), F(1)]], [F(6), F(6)], [F(1), F(1)])
-    assert s4[0] == 'optimal' and s4[2] == F(24, 5), s4   # x=6/5,y=12/5
+    assert s4[0] == 'optimal' and s4[2] == F(18, 5), s4   # x=6/5, y=12/5
 
 
 # =====================================================================
@@ -656,13 +656,13 @@ def main():
     print('exact-LP selftest ok', flush=True)
 
     results = []
-    for spec, targets in [
-        (load_n12_s10(), None),
-        (load_n12_s10_antimult(), load_n12_s10_antimult()['crosscheck_targets']),
-        (load_n10_s12(), None),
-        (load_n14(31), None),
-        (load_n14(32), None),
-    ]:
+    specs = [(load_n12_s10(), None),
+             (load_n12_s10_antimult(),
+              load_n12_s10_antimult()['crosscheck_targets']),
+             (load_n10_s12(), None),
+             (load_n14(31), None),
+             (load_n14(32), None)]
+    for spec, targets in specs:
         res = check_rung(spec, cross_targets=targets)
         results.append(res)
         print('    RUNG VERDICT: %s' % res['verdict'], flush=True)
@@ -681,10 +681,8 @@ def main():
                  r['tight_cube_count'], r['tight_class_count'],
                  r['support_side_verdict'][:11], esc['satisfiable'],
                  esc['infeasible'], r['verdict']))
-    frac = [r for r in results if r['variant'] != 'control'
-            and (r['nu_star'] * 2 != round(r['nu_star'] * 2)
-                 or r['cap_scaled'] == 2)]
-    ctrl = [r for r in results if r['s'] in (31, 32) and r['n'] == 14]
+    frac = [r for r in results if r['cap_scaled'] == 2]
+    ctrl = [r for r in results if r['n'] == 14]
     print()
     print('THE FRACTIONAL RUNGS: %s'
           % ', '.join('%s[%s] -> %s' % (r['rung_id'], r['variant'], r['verdict'])

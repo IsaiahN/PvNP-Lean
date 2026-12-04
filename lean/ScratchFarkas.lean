@@ -4,7 +4,7 @@ import Mathlib.Tactic
 # ScratchFarkas — the finite-Farkas core (route A, the ℚ-simplex alternative)
 
 The list-based finite Farkas lemma over ℚ, proved by induction on the
-generator list with the classical pivot step — NO Mathlib cone machinery,
+family LENGTH with the classical pivot step — NO Mathlib cone machinery,
 NO topology. The family members are (incidence-vector, cube) pairs; the
 combination is a foldl over the (member, weight)-zip. The separator side
 is a coordinate-dot product over a finite coordinate type.
@@ -129,7 +129,7 @@ theorem qdot_self_pos (b : γ → ℚ) (j : γ) (hj : b j ≠ 0) : 0 < qdot b b 
   have hnn : ∀ i : γ, 0 ≤ b i * b i := fun i => mul_self_nonneg (b i)
   by_contra hle
   have h0 : qdot b b = 0 := by
-    refine le_antisymm _ (Finset.sum_nonneg hnn)
+    refine le_antisymm ?_ (Finset.sum_nonneg hnn)
     unfold qdot at hle
     exact le_of_not_gt hle
   have h2 := (Finset.sum_eq_zero_iff_of_nonneg hnn).mp h0 j (Finset.mem_univ j)
@@ -150,6 +150,16 @@ theorem qcomb_cons {γ : Type} [Fintype γ] (r : ((γ → ℚ) × List Lit) × �
   unfold qcomb
   rw [List.foldl_cons]
   exact fk_start (fun r => r.2 * r.1.1 j) L (0 + r.2 * r.1.1 j)
+
+/-- The combination passes through mapping the members (the pivot's shape). -/
+theorem qcomb_map_pair {γ : Type} [Fintype γ]
+    (f : (γ → ℚ) × List Lit → (γ → ℚ) × List Lit)
+    (L : List (((γ → ℚ) × List Lit) × ℚ)) (j : γ) :
+    qcomb (L.map (fun p => (f p.1, p.2))) j
+      = L.foldl (fun acc p => acc + p.2 * (f p.1).1.1 j) 0 := by
+  unfold qcomb
+  rw [List.foldl_map]
+  rfl
 
 /-- The zip-map alignment: mapping the members commutes with zipping. -/
 theorem zip_map_left {α β δ : Type} (f : α → β) : ∀ (l : List α) (w : List δ),
@@ -181,7 +191,7 @@ theorem qdot_qcomb (y : γ → ℚ) (L : List (((γ → ℚ) × List Lit) × ℚ
     unfold qdot at *
     rw [Finset.sum_congr rfl (fun j _ => by rw [qcomb_cons r L j]; ring),
       Finset.sum_add_distrib]
-    have h1 : (∑ j : γ, y j * (r.2 * r.1.1 j)) = r.2 * qdot y r.1.1 := by
+    have h1 : (∑ j : γ, y j * (r.2 * r.1.1 j)) = r.2 * (∑ j : γ, y j * r.1.1 j) := by
       rw [Finset.sum_congr rfl (fun j _ => mul_comm (y j) (r.2 * r.1.1 j)), Finset.mul_sum]
     rw [h1, ih, List.foldl_cons]
     exact (fk_start (fun r => r.2 * qdot y r.1.1) L (0 + r.2 * qdot y r.1.1)).symm
@@ -194,98 +204,199 @@ and a target `b`:
 either the cone-membership (a nonneg weight list zip-aligned with `vs`
 whose combination is exactly `b`), or the separating certificate
 (a `y` nonpositive on every member's incidence and strictly positive on `b`).
-Route A: the induction on the family with the classical pivot step. -/
+Route A: the induction on the family length with the classical pivot step. -/
 theorem farkasQ {γ : Type} [Fintype γ] :
-    ∀ (vs : List ((γ → ℚ) × List Lit)) (b : γ → ℚ),
-      (∃ w : List ℚ, w.length = vs.length ∧ (∀ x ∈ w, 0 ≤ x) ∧
-         ∀ j : γ, qcomb (vs.zip w) j = b j) ∨
-      (∃ y : γ → ℚ, (∀ r ∈ vs, qdot y r.1.1 ≤ 0) ∧ 0 < qdot y b) := by
-  intro vs
-  induction vs with
-  | nil =>
-    intro b
-    by_cases h0 : ∀ j : γ, b j = 0
-    · refine Or.inl ⟨[], ?_, ?_, ?_⟩
-      · rfl
-      · intro x hx
-        exact absurd hx (List.not_mem_nil x)
-      · intro j
-        rw [qcomb_nil j]
-        exact h0 j
-    · push_neg at h0
-      obtain ⟨j, hj⟩ := h0
-      exact Or.inr ⟨b, fun r hr => absurd hr (List.not_mem_nil r), qdot_self_pos b j hj⟩
-  | cons q tl ih =>
-    intro b
-    rcases ih b with ⟨w, hlen, hnn, hcomb⟩ | ⟨y, hy, hyb⟩
-    · -- membership for `tl` ⟹ membership for `q :: tl` (prepend the zero weight)
-      refine Or.inl ⟨(0 :: w), ?_, ?_, ?_⟩
-      · simp [List.length_cons, hlen]
-      · intro x hx
-        rcases List.mem_cons.mp hx with rfl | hx'
-        · simp
-        · exact hnn x hx'
-      · intro j
-        rw [List.zip_cons_cons, qcomb_cons, zero_mul, add_zero]
-        exact hcomb j
-    · by_cases hq : qdot y q.1.1 ≤ 0
-      · -- the `tl`-separator already separates `q :: tl`
-        refine Or.inr ⟨y, ?_, hyb⟩
-        rintro r hr
-        rcases List.mem_cons.mp hr with rfl | hr'
-        · exact hq
-        · exact hy r hr'
-      · -- THE PIVOT
-        have hqpos : 0 < qdot y q.1.1 := lt_of_not_le hq
-        have hβne : qdot y q.1.1 ≠ 0 := ne_of_gt hqpos
-        -- the pivoted family (each member's incidence loses its `q`-component)
-        set fpair : ((γ → ℚ) × List Lit) → ((γ → ℚ) × List Lit) :=
-          fun r => ((fun j => r.1.1 j - (qdot y r.1.1 / qdot y q.1.1) * q.1.1 j), r.1.2)
-          with hfp
-        set b' : γ → ℚ := fun j => b j - (qdot y b / qdot y q.1.1) * q.1.1 j with hb'
-        rcases ih (tl.map fpair) b' with ⟨w', hlen', hnn', hcomb'⟩ | ⟨y', hy', hy'b'⟩
-        · -- membership for the pivoted system ⟹ membership for `q :: tl`
-          have hmaplen : (tl.map fpair).length = tl.length := List.length_map tl fpair
-          have hzm : (tl.map fpair).zip w' = (tl.zip w').map (fun p => (fpair p.1, p.2)) :=
-            zip_map_left fpair tl w'
-          -- the `q`-component mass S is nonpositive
-          have hSle : qdot y (qcomb (tl.zip w')) ≤ 0 := by
-            have h1 := qdot_qcomb y (tl.zip w')
-            rw [fk_neg' (fun r => r.2 * qdot y r.1.1) (tl.zip w')] at h1
-            have h2 := fk_nonneg (fun r => -(r.2 * qdot y r.1.1)) (tl.zip w') ?_
-            · rw [h1]; linarith
-            · intro r hr
-              obtain ⟨hr1, hr2⟩ := List.Zip.of_mem_zip hr
-              have hw : 0 ≤ r.2 := hnn' r.2 hr2
-              have hsep : qdot y r.1.1 ≤ 0 := hy r.1 hr1
-              have h3 : 0 ≤ r.2 * -(qdot y r.1.1) := mul_nonneg hw (neg_nonneg.mpr hsep)
-              rwa [mul_neg] at h3
-          -- the per-coordinate fold identity for the mapped family
-          have hkey : ∀ j : γ, qcomb ((tl.zip w').map (fun p => (fpair p.1, p.2))) j
-              = qcomb (tl.zip w') j
-                - (qdot y (qcomb (tl.zip w')) / qdot y q.1.1) * q.1.1 j := by
-            intro j
-            unfold qcomb at *
-            rw [List.foldl_map]
-            have hterm : ∀ p : ((γ → ℚ) × List Lit) × ℚ,
-                p.2 * (fpair p.1).1.1 j
-                  = p.2 * p.1.1 j + (q.1.1 j / qdot y q.1.1) * -(p.2 * qdot y p.1.1) := by
-              intro p
-              rw [hfp]
-              simp only []
-              show p.2 * (p.1.1 j - (qdot y p.1.1 / qdot y q.1.1) * q.1.1 j)
-                = p.2 * p.1.1 j + (q.1.1 j / qdot y q.1.1) * -(p.2 * qdot y p.1.1)
+    ∀ (n : ℕ) (vs : List ((γ → ℚ) × List Lit)), vs.length = n →
+      ∀ (b : γ → ℚ),
+        (∃ w : List ℚ, w.length = vs.length ∧ (∀ x ∈ w, 0 ≤ x) ∧
+           ∀ j : γ, qcomb (vs.zip w) j = b j) ∨
+        (∃ y : γ → ℚ, (∀ r ∈ vs, qdot y r.1.1 ≤ 0) ∧ 0 < qdot y b) := by
+  intro n
+  induction n with
+  | zero =>
+    intro vs hlen b
+    cases vs with
+    | nil =>
+      by_cases h0 : ∀ j : γ, b j = 0
+      · refine Or.inl ⟨[], ?_, ?_, ?_⟩
+        · rfl
+        · intro x hx
+          simp at hx
+        · intro j
+          rw [qcomb_nil j]
+          exact h0 j
+      · push_neg at h0
+        obtain ⟨j, hj⟩ := h0
+        exact Or.inr ⟨b, fun r hr => by simp at hr, qdot_self_pos b j hj⟩
+    | cons q tl =>
+      rw [List.length_cons] at hlen
+      omega
+  | succ n ih =>
+    intro vs hlen b
+    cases vs with
+    | nil =>
+      simp at hlen
+      omega
+    | cons q tl =>
+      rw [List.length_cons] at hlen
+      have htl : tl.length = n := by omega
+      rcases ih tl htl b with ⟨w, hlenw, hnn, hcomb⟩ | ⟨y, hy, hyb⟩
+      · -- membership for `tl` ⟹ membership for `q :: tl` (prepend the zero weight)
+        refine Or.inl ⟨(0 :: w), ?_, ?_, ?_⟩
+        · simp [List.length_cons, hlenw]
+        · intro x hx
+          rcases List.mem_cons.mp hx with rfl | hx'
+          · simp
+          · exact hnn x hx'
+        · intro j
+          rw [List.zip_cons_cons, qcomb_cons, zero_mul, add_zero]
+          exact hcomb j
+      · by_cases hq : qdot y q.1.1 ≤ 0
+        · -- the `tl`-separator already separates `q :: tl`
+          refine Or.inr ⟨y, ?_, hyb⟩
+          rintro r hr
+          rcases List.mem_cons.mp hr with rfl | hr'
+          · exact hq
+          · exact hy r hr'
+        · -- THE PIVOT
+          have hqpos : 0 < qdot y q.1.1 := not_le.mp hq
+          -- the pivoted family (each member's incidence loses its `q`-component)
+          -- and the pivoted target
+          rcases ih (tl.map (fun r => ((fun j => r.1.1 j
+                  - (qdot y r.1.1 / qdot y q.1.1) * q.1.1 j), r.1.2)))
+              (by rw [List.length_map]; omega) 
+              (fun j => b j - (qdot y b / qdot y q.1.1) * q.1.1 j) with
+            ⟨w', hlen', hnn', hcomb'⟩ | ⟨y', hy', hy'b'⟩
+          · -- membership for the pivoted system ⟹ membership for `q :: tl`
+            have hmaplen : (tl.map (fun r => ((fun j => r.1.1 j
+                    - (qdot y r.1.1 / qdot y q.1.1) * q.1.1 j), r.1.2))).length = tl.length :=
+              List.length_map tl _
+            have hzm : (tl.map (fun r => ((fun j => r.1.1 j
+                    - (qdot y r.1.1 / qdot y q.1.1) * q.1.1 j), r.1.2))).zip w'
+                = (tl.zip w').map (fun p =>
+                    ((fun r => ((fun j => r.1.1 j
+                        - (qdot y r.1.1 / qdot y q.1.1) * q.1.1 j), r.1.2)) p.1, p.2)) :=
+              zip_map_left _ tl w'
+            -- the `q`-component mass is nonpositive
+            have hSle : qdot y (qcomb (tl.zip w')) ≤ 0 := by
+              have h1 := qdot_qcomb y (tl.zip w')
+              rw [fk_neg' (fun r => r.2 * qdot y r.1.1) (tl.zip w')] at h1
+              have h2 := fk_nonneg (fun r => -(r.2 * qdot y r.1.1)) (tl.zip w') ?_
+              · rw [h1]; linarith
+              · intro r hr
+                obtain ⟨hr1, hr2⟩ := List.of_mem_zip hr
+                have hw : 0 ≤ r.2 := hnn' r.2 hr2
+                have hsep : qdot y r.1.1 ≤ 0 := hy r.1 hr1
+                have h3 : 0 ≤ r.2 * -(qdot y r.1.1) := mul_nonneg hw (neg_nonneg.mpr hsep)
+                rwa [mul_neg] at h3
+            -- the per-coordinate fold identity for the mapped family
+            have hkey : ∀ j : γ, qcomb ((tl.zip w').map (fun p =>
+                    ((fun r => ((fun j => r.1.1 j
+                        - (qdot y r.1.1 / qdot y q.1.1) * q.1.1 j), r.1.2)) p.1, p.2))) j
+                = qcomb (tl.zip w') j
+                  - (qdot y (qcomb (tl.zip w')) / qdot y q.1.1) * q.1.1 j := by
+              intro j
+              rw [qcomb_map_pair (fun r => ((fun j => r.1.1 j
+                      - (qdot y r.1.1 / qdot y q.1.1) * q.1.1 j), r.1.2)) (tl.zip w') j,
+                show qcomb (tl.zip w') j
+                    = (tl.zip w').foldl (fun acc p => acc + p.2 * p.1.1 j) 0 from rfl]
+              have hterm : ∀ p : ((γ → ℚ) × List Lit) × ℚ,
+                  p.2 * ((fun r => ((fun j => r.1.1 j
+                          - (qdot y r.1.1 / qdot y q.1.1) * q.1.1 j), r.1.2)) p.1).1.1 j
+                    = p.2 * p.1.1 j + (q.1.1 j / qdot y q.1.1) * -(p.2 * qdot y p.1.1) := by
+                intro p
+                show p.2 * (p.1.1 j - (qdot y p.1.1 / qdot y q.1.1) * q.1.1 j)
+                  = p.2 * p.1.1 j + (q.1.1 j / qdot y q.1.1) * -(p.2 * qdot y p.1.1)
+                ring
+              rw [fk_congr (tl.zip w') (fun p => p.2 * ((fun r => ((fun j => r.1.1 j
+                          - (qdot y r.1.1 / qdot y q.1.1) * q.1.1 j), r.1.2)) p.1).1.1 j)
+                  (fun p => p.2 * p.1.1 j + (q.1.1 j / qdot y q.1.1) * -(p.2 * qdot y p.1.1)) 0
+                  (fun p _ => hterm p),
+                fk_add (fun p => p.2 * p.1.1 j)
+                  (fun p => (q.1.1 j / qdot y q.1.1) * -(p.2 * qdot y p.1.1)) (tl.zip w'),
+                fk_scale (q.1.1 j / qdot y q.1.1) (fun p => -(p.2 * qdot y p.1.1)) (tl.zip w'),
+                fk_neg (fun p => p.2 * qdot y p.1.1) (tl.zip w'),
+                ← qdot_qcomb y (tl.zip w')]
+              have hsc : (q.1.1 j / qdot y q.1.1) * -(qdot y (qcomb (tl.zip w')))
+                  = -(qdot y (qcomb (tl.zip w')) / qdot y q.1.1) * q.1.1 j := by
+                ring
+              rw [hsc]
               ring
-            rw [fk_congr (tl.zip w') (fun p => p.2 * (fpair p.1).1.1 j)
-              (fun p => p.2 * p.1.1 j + (q.1.1 j / qdot y q.1.1) * -(p.2 * qdot y p.1.1)) 0
-              (fun p _ => hterm p),
-              fk_add (fun p => p.2 * p.1.1 j)
-                (fun p => (q.1.1 j / qdot y q.1.1) * -(p.2 * qdot y p.1.1)) (tl.zip w'),
-              fk_scale (q.1.1 j / qdot y q.1.1) (fun p => -(p.2 * qdot y p.1.1)) (tl.zip w'),
-              ← hSle'?]
-            sorry
-          sorry
-        · -- separator for the pivoted system ⟹ separator for `q :: tl`
-          sorry
+            -- rewrite the pivoted combination through the alignment
+            rw [hzm] at hcomb'
+            refine Or.inl ⟨((qdot y b - qdot y (qcomb (tl.zip w'))) / qdot y q.1.1 :: w'), ?_, ?_, ?_⟩
+            · simp [List.length_cons, hlen', hmaplen]
+            · intro x hx
+              rcases List.mem_cons.mp hx with rfl | hx'
+              · refine div_nonneg ?_ hqpos.le
+                linarith
+              · exact hnn' x hx'
+            · intro j
+              rw [List.zip_cons_cons, qcomb_cons]
+              have hrel : qcomb (tl.zip w') j
+                  = (fun j' => b j' - (qdot y b / qdot y q.1.1) * q.1.1 j') j
+                    + (qdot y (qcomb (tl.zip w')) / qdot y q.1.1) * q.1.1 j := by
+                rw [← hcomb' j, hkey j]
+                ring
+              rw [hrel]
+              show ((qdot y b - qdot y (qcomb (tl.zip w'))) / qdot y q.1.1) * q.1.1 j
+                  + (b j - (qdot y b / qdot y q.1.1) * q.1.1 j)
+                  + (qdot y (qcomb (tl.zip w')) / qdot y q.1.1) * q.1.1 j
+                = b j
+              ring
+          · -- separator for the pivoted system ⟹ separator for `q :: tl`
+            refine Or.inr ⟨fun j => y' j - (qdot y' q.1.1 / qdot y q.1.1) * y j, ?_, ?_⟩
+            · rintro r hr
+              rcases List.mem_cons.mp hr with rfl | hr'
+              · -- r = q
+                have h1 : qdot (fun j => y' j - (qdot y' q.1.1 / qdot y q.1.1) * y j) q.1.1
+                    = qdot y' q.1.1 - (qdot y' q.1.1 / qdot y q.1.1) * qdot y q.1.1 := by
+                  rw [qdot_sub_smul']
+                rw [h1]
+                have h2 : (qdot y' q.1.1 / qdot y q.1.1) * qdot y q.1.1 = qdot y' q.1.1 := by
+                  ring
+                rw [h2]
+                linarith
+              · -- r ∈ tl
+                have hmem : ((fun r => ((fun j => r.1.1 j
+                        - (qdot y r.1.1 / qdot y q.1.1) * q.1.1 j), r.1.2)) r)
+                    ∈ tl.map (fun r => ((fun j => r.1.1 j
+                        - (qdot y r.1.1 / qdot y q.1.1) * q.1.1 j), r.1.2)) :=
+                  List.mem_map_of_mem hr'
+                have hpiv : qdot y' ((fun r => ((fun j => r.1.1 j
+                        - (qdot y r.1.1 / qdot y q.1.1) * q.1.1 j), r.1.2)) r).1.1 ≤ 0 :=
+                  hy' _ hmem
+                have h2 : qdot y' ((fun r => ((fun j => r.1.1 j
+                        - (qdot y r.1.1 / qdot y q.1.1) * q.1.1 j), r.1.2)) r).1.1
+                    = qdot y' r.1.1 - (qdot y r.1.1 / qdot y q.1.1) * qdot y' q.1.1 := by
+                  show qdot y' (fun j => r.1.1 j - (qdot y r.1.1 / qdot y q.1.1) * q.1.1 j)
+                    = _
+                  rw [qdot_sub_smul]
+                have h3 : qdot (fun j => y' j - (qdot y' q.1.1 / qdot y q.1.1) * y j) r.1.1
+                    = qdot y' r.1.1 - (qdot y' q.1.1 / qdot y q.1.1) * qdot y r.1.1 := by
+                  rw [qdot_sub_smul']
+                rw [h3]
+                have h4 : qdot y' r.1.1
+                    ≤ (qdot y r.1.1 / qdot y q.1.1) * qdot y' q.1.1 := by linarith
+                have h5 : (qdot y' q.1.1 / qdot y q.1.1) * qdot y r.1.1
+                    = (qdot y r.1.1 / qdot y q.1.1) * qdot y' q.1.1 := by ring
+                rw [h5]
+                linarith
+            · -- strictly positive on `b`
+              have h2 : qdot y' (fun j => b j - (qdot y b / qdot y q.1.1) * q.1.1 j)
+                  = qdot y' b - (qdot y b / qdot y q.1.1) * qdot y' q.1.1 := by
+                rw [qdot_sub_smul]
+              have h3 : qdot (fun j => y' j - (qdot y' q.1.1 / qdot y q.1.1) * y j) b
+                  = qdot y' b - (qdot y' q.1.1 / qdot y q.1.1) * qdot y b := by
+                rw [qdot_sub_smul']
+              rw [h3]
+              have h4 : qdot y' b
+                  = qdot y' (fun j => b j - (qdot y b / qdot y q.1.1) * q.1.1 j)
+                    + (qdot y b / qdot y q.1.1) * qdot y' q.1.1 := by linarith
+              rw [h4]
+              have h5 : (qdot y' q.1.1 / qdot y q.1.1) * qdot y b
+                  = (qdot y b / qdot y q.1.1) * qdot y' q.1.1 := by ring
+              rw [h5]
+              linarith
 
 end FarkasCore

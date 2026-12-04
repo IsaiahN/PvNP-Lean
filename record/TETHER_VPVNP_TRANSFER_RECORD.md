@@ -17445,3 +17445,37 @@ S3-D3's first Lean session spawns; the sweep's rows' three
 sub-questions). ALL FIVE predecessors deleted - ONE live
 heartbeat, fully current.
 - No P vs NP claim. Circle unchanged.
+
+RUN 488 - THE FULL AUDIT + THE SELF-AUDITING HEARTBEAT (the user's
+three-part directive): (1) THE STEP INVENTORY'S BUNDLE SCAN: ONE
+new unbundle found - the NAT-premise's non-vacuity (K6 documented
+the NAT and Q optimality premises as INDEPENDENT proxies; LPQ-NV
+checks only the Q side; if the Q-verdict lands INFEASIBLE, the
+NAT-premise's check at the real rungs is the boundary's exact
+shape) - flagged as the follow-up instrument; everything else
+clean (the step-2 attack's three sub-questions pre-named; Q1/Q1b/Q2
+separated; the S3-D3 session's scope one piece; the S3 levers
+separately priced). (2) THE SPAWNS: S3-D3's first Lean session
+(ses_dc13e6a2bffenVTc4hx6Ej6Ow2: Block5k.lean - ReachDag as the
+inductive predicate over the strictly-earlier refs + the
+decidability + THE REACHABILITY-SOUNDNESS QUESTION: in the
+pure-alias encoding can a reachable cut's fires be masked? IF NOT,
+ReachDag ALONE may close the S2 backward direction's repair - a
+real simplification) + Q1B's session
+(ses_dc13e6a29ffeTPRV3Vw25bxxhW: Block5l.lean - the over-prediction
+lemma, the errs-set intersection question, the selection-rule
+form). (3) THE SELF-AUDITING HEARTBEAT:
+aut_23ec210da001fA14LfyVdfHe6O (20-min) - THE SIX-CHECK PROTOCOL
+RUN EVERY BEAT BEFORE THE LANE WORK: (1) the landing check; (2)
+THE BUNDLED-QUESTIONS SCAN (any landing carrying multiple
+questions -> unbundle before consuming; the precedents named); (3)
+THE WATSON TRIGGER (stalled >2 beats or a direction question -> the
+seven-step procedure, Fig 9:60's discipline); (4) THE HEARTBEAT-
+FRESHNESS SELF-CHECK (the state header >3 runs stale -> DELETE AND
+RECREATE with the updated state); (5) THE PARALLEL-SLOT CHECK (4-6
+concurrent tracks, independent files); (6) THE TIME AUDIT
+(anything long that doesn't have to -> kill/repatch/relaunch; the
+precedents named). THE HEARTBEAT NOW ASKS ITS OWN QUESTIONS AND
+REQUESTS ITS OWN REFRESH. THE LANES: K7 + LPQ-NV + S3D3-SESSION +
+Q1B-SESSION + the sweep (3 workers) - FIVE tracks.
+- No P vs NP claim. Circle unchanged.
