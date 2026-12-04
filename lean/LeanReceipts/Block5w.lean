@@ -94,6 +94,7 @@ claim of any kind here or downstream. NO P vs NP claim anywhere.**
 -/
 
 set_option maxHeartbeats 100000000
+set_option maxRecDepth 100000
 
 namespace B5W
 
@@ -112,6 +113,7 @@ B5J's complete finite enumeration (`inputsList` / `mem_inputsList`). -/
 def errsPointsD (n : Nat) (cover : List (List Lit)) : List (List Bool) :=
   (inputsList n).filter (fun a => !(dnfVal cover a == satOfBits a))
 
+set_option linter.unusedVariables false in
 /-- Errs-set membership, forward (PROVEN). -/
 theorem errsPointsD_mem {n : Nat} {cover : List (List Lit)} {p : List Bool}
     (hplen : p.length = n) (herr : dnfVal cover p ≠ satOfBits p) :
@@ -125,6 +127,7 @@ theorem errsPointsD_errs {n : Nat} {cover : List (List Lit)} {p : List Bool}
   rw [errsPointsD, List.mem_filter] at hmem
   exact B5J.bool_bne hmem.2
 
+set_option linter.unusedVariables false in
 /-- **THE (F)-PAIRS' ERR-POINTS, DNF FORM (FILTERS, computable — the DNF mirror
 of B5L.allPairErrPoints):** over a GIVEN pair sample `pairs`, the enumerated
 width-`n` points where EVERY sampled pair errs — the misclassification
@@ -135,6 +138,7 @@ def allPairErrPointsD (cert : List (List Bool)) (s : Nat)
   (inputsList n).filter (fun p =>
     pairs.all (fun pr => dnfVal (pr.1 :: pr.2) p != satOfBits p))
 
+set_option linter.unusedVariables false in
 /-- Membership in the DNF intersection, in the filter's own terms (PROVEN). -/
 theorem mem_allPairErrPointsD (cert : List (List Bool)) (s : Nat)
     (pairs : List (List Lit × List (List Lit))) (n : Nat) (p : List Bool)
@@ -623,6 +627,13 @@ bank's (4); its points are DISTINCT (each appears exactly once). -/
 theorem cert8_2_uniform :
     (cert8_2.all (fun a => a.length == 8)) = true := by decide
 
+set_option linter.unusedVariables false in
+/-- The uniformity clause in `∀ a ∈ cert8_2, a.length = 8` form (the
+bridge the datum consumes — `all_extract`'s reader). -/
+theorem cert8_2_uniform_mem : ∀ a ∈ cert8_2, a.length = 8 :=
+  fun a ha => beq_iff_eq.mp (all_extract (fun a => a.length == 8) cert8_2
+    cert8_2_uniform a ha)
+
 theorem cert8_2_count : cert8_2.length = 4 := by decide
 
 theorem cert8_2_distinct :
@@ -692,6 +703,13 @@ theorem heads8_3_count : heads8_3.length = 6 := by decide
 bank's (6); its points are DISTINCT (each appears exactly once). -/
 theorem cert8_3_uniform :
     (cert8_3.all (fun a => a.length == 8)) = true := by decide
+
+set_option linter.unusedVariables false in
+/-- The uniformity clause in `∀ a ∈ cert8_3, a.length = 8` form (the
+bridge the datum consumes — `all_extract`'s reader). -/
+theorem cert8_3_uniform_mem : ∀ a ∈ cert8_3, a.length = 8 :=
+  fun a ha => beq_iff_eq.mp (all_extract (fun a => a.length == 8) cert8_3
+    cert8_3_uniform a ha)
 
 theorem cert8_3_count : cert8_3.length = 6 := by decide
 
@@ -763,6 +781,13 @@ bank's (4); its points are DISTINCT (each appears exactly once). -/
 theorem cert10_2_uniform :
     (cert10_2.all (fun a => a.length == 10)) = true := by decide
 
+set_option linter.unusedVariables false in
+/-- The uniformity clause in `∀ a ∈ cert10_2, a.length = 10` form (the
+bridge the datum consumes — `all_extract`'s reader). -/
+theorem cert10_2_uniform_mem : ∀ a ∈ cert10_2, a.length = 10 :=
+  fun a ha => beq_iff_eq.mp (all_extract (fun a => a.length == 10) cert10_2
+    cert10_2_uniform a ha)
+
 theorem cert10_2_count : cert10_2.length = 4 := by decide
 
 theorem cert10_2_distinct :
@@ -832,6 +857,13 @@ theorem heads10_3_count : heads10_3.length = 6 := by decide
 bank's (6); its points are DISTINCT (each appears exactly once). -/
 theorem cert10_3_uniform :
     (cert10_3.all (fun a => a.length == 10)) = true := by decide
+
+set_option linter.unusedVariables false in
+/-- The uniformity clause in `∀ a ∈ cert10_3, a.length = 10` form (the
+bridge the datum consumes — `all_extract`'s reader). -/
+theorem cert10_3_uniform_mem : ∀ a ∈ cert10_3, a.length = 10 :=
+  fun a ha => beq_iff_eq.mp (all_extract (fun a => a.length == 10) cert10_3
+    cert10_3_uniform a ha)
 
 theorem cert10_3_count : cert10_3.length = 6 := by decide
 
@@ -903,6 +935,13 @@ bank's (4); its points are DISTINCT (each appears exactly once). -/
 theorem cert12_2_uniform :
     (cert12_2.all (fun a => a.length == 12)) = true := by decide
 
+set_option linter.unusedVariables false in
+/-- The uniformity clause in `∀ a ∈ cert12_2, a.length = 12` form (the
+bridge the datum consumes — `all_extract`'s reader). -/
+theorem cert12_2_uniform_mem : ∀ a ∈ cert12_2, a.length = 12 :=
+  fun a ha => beq_iff_eq.mp (all_extract (fun a => a.length == 12) cert12_2
+    cert12_2_uniform a ha)
+
 theorem cert12_2_count : cert12_2.length = 4 := by decide
 
 theorem cert12_2_distinct :
@@ -972,6 +1011,13 @@ theorem heads12_3_count : heads12_3.length = 6 := by decide
 bank's (6); its points are DISTINCT (each appears exactly once). -/
 theorem cert12_3_uniform :
     (cert12_3.all (fun a => a.length == 12)) = true := by decide
+
+set_option linter.unusedVariables false in
+/-- The uniformity clause in `∀ a ∈ cert12_3, a.length = 12` form (the
+bridge the datum consumes — `all_extract`'s reader). -/
+theorem cert12_3_uniform_mem : ∀ a ∈ cert12_3, a.length = 12 :=
+  fun a ha => beq_iff_eq.mp (all_extract (fun a => a.length == 12) cert12_3
+    cert12_3_uniform a ha)
 
 theorem cert12_3_count : cert12_3.length = 6 := by decide
 
@@ -1067,13 +1113,13 @@ the entering cert's rung-2 invariant (the receipts' antecedent,
 hypothesis-form: the rung the entering cert's resistance supports) + the two
 named loads ⟹ the extended certificate `cert8_2 ++ [p8_2]` carries the
 S0 invariant at rung 3. The FRESHNESS and LENGTH halves are PROVEN
-kernel-checked (`pick8_2_fresh` / `pick8_2_len` / `cert8_2_uniform`),
+kernel-checked (`pick8_2_fresh` / `pick8_2_len` / `cert8_2_uniform_mem`),
 never hypotheses; the misclassification half rides the two named loads. -/
 theorem routeB_win8_2 (hcert : B5C.CertInvC 2 8 cert8_2)
     (hdatum : DnfDatum8_2) (hcomplete : HeadsComplete8_2) :
     B5C.CertInvC 3 8 (cert8_2 ++ [p8_2]) :=
   routeB_window_step_DNF cert8_2 2 8 p8_2 hcert pick8_2_fresh
-    ⟨pick8_2_len, cert8_2_uniform, hF_of_datum8_2 hdatum hcomplete⟩
+    ⟨pick8_2_len, cert8_2_uniform_mem, hF_of_datum8_2 hdatum hcomplete⟩
 
 /-- The step in `Closure.TrackInvC`'s own terms — the S0 loop's rung 2 → 3
 step closed at the window. -/
@@ -1118,13 +1164,13 @@ the entering cert's rung-3 invariant (the receipts' antecedent,
 hypothesis-form: the rung the entering cert's resistance supports) + the two
 named loads ⟹ the extended certificate `cert8_3 ++ [p8_3]` carries the
 S0 invariant at rung 4. The FRESHNESS and LENGTH halves are PROVEN
-kernel-checked (`pick8_3_fresh` / `pick8_3_len` / `cert8_3_uniform`),
+kernel-checked (`pick8_3_fresh` / `pick8_3_len` / `cert8_3_uniform_mem`),
 never hypotheses; the misclassification half rides the two named loads. -/
 theorem routeB_win8_3 (hcert : B5C.CertInvC 3 8 cert8_3)
     (hdatum : DnfDatum8_3) (hcomplete : HeadsComplete8_3) :
     B5C.CertInvC 4 8 (cert8_3 ++ [p8_3]) :=
   routeB_window_step_DNF cert8_3 3 8 p8_3 hcert pick8_3_fresh
-    ⟨pick8_3_len, cert8_3_uniform, hF_of_datum8_3 hdatum hcomplete⟩
+    ⟨pick8_3_len, cert8_3_uniform_mem, hF_of_datum8_3 hdatum hcomplete⟩
 
 /-- The step in `Closure.TrackInvC`'s own terms — the S0 loop's rung 3 → 4
 step closed at the window. -/
@@ -1169,13 +1215,13 @@ the entering cert's rung-2 invariant (the receipts' antecedent,
 hypothesis-form: the rung the entering cert's resistance supports) + the two
 named loads ⟹ the extended certificate `cert10_2 ++ [p10_2]` carries the
 S0 invariant at rung 3. The FRESHNESS and LENGTH halves are PROVEN
-kernel-checked (`pick10_2_fresh` / `pick10_2_len` / `cert10_2_uniform`),
+kernel-checked (`pick10_2_fresh` / `pick10_2_len` / `cert10_2_uniform_mem`),
 never hypotheses; the misclassification half rides the two named loads. -/
 theorem routeB_win10_2 (hcert : B5C.CertInvC 2 10 cert10_2)
     (hdatum : DnfDatum10_2) (hcomplete : HeadsComplete10_2) :
     B5C.CertInvC 3 10 (cert10_2 ++ [p10_2]) :=
   routeB_window_step_DNF cert10_2 2 10 p10_2 hcert pick10_2_fresh
-    ⟨pick10_2_len, cert10_2_uniform, hF_of_datum10_2 hdatum hcomplete⟩
+    ⟨pick10_2_len, cert10_2_uniform_mem, hF_of_datum10_2 hdatum hcomplete⟩
 
 /-- The step in `Closure.TrackInvC`'s own terms — the S0 loop's rung 2 → 3
 step closed at the window. -/
@@ -1220,13 +1266,13 @@ the entering cert's rung-3 invariant (the receipts' antecedent,
 hypothesis-form: the rung the entering cert's resistance supports) + the two
 named loads ⟹ the extended certificate `cert10_3 ++ [p10_3]` carries the
 S0 invariant at rung 4. The FRESHNESS and LENGTH halves are PROVEN
-kernel-checked (`pick10_3_fresh` / `pick10_3_len` / `cert10_3_uniform`),
+kernel-checked (`pick10_3_fresh` / `pick10_3_len` / `cert10_3_uniform_mem`),
 never hypotheses; the misclassification half rides the two named loads. -/
 theorem routeB_win10_3 (hcert : B5C.CertInvC 3 10 cert10_3)
     (hdatum : DnfDatum10_3) (hcomplete : HeadsComplete10_3) :
     B5C.CertInvC 4 10 (cert10_3 ++ [p10_3]) :=
   routeB_window_step_DNF cert10_3 3 10 p10_3 hcert pick10_3_fresh
-    ⟨pick10_3_len, cert10_3_uniform, hF_of_datum10_3 hdatum hcomplete⟩
+    ⟨pick10_3_len, cert10_3_uniform_mem, hF_of_datum10_3 hdatum hcomplete⟩
 
 /-- The step in `Closure.TrackInvC`'s own terms — the S0 loop's rung 3 → 4
 step closed at the window. -/
@@ -1271,13 +1317,13 @@ the entering cert's rung-2 invariant (the receipts' antecedent,
 hypothesis-form: the rung the entering cert's resistance supports) + the two
 named loads ⟹ the extended certificate `cert12_2 ++ [p12_2]` carries the
 S0 invariant at rung 3. The FRESHNESS and LENGTH halves are PROVEN
-kernel-checked (`pick12_2_fresh` / `pick12_2_len` / `cert12_2_uniform`),
+kernel-checked (`pick12_2_fresh` / `pick12_2_len` / `cert12_2_uniform_mem`),
 never hypotheses; the misclassification half rides the two named loads. -/
 theorem routeB_win12_2 (hcert : B5C.CertInvC 2 12 cert12_2)
     (hdatum : DnfDatum12_2) (hcomplete : HeadsComplete12_2) :
     B5C.CertInvC 3 12 (cert12_2 ++ [p12_2]) :=
   routeB_window_step_DNF cert12_2 2 12 p12_2 hcert pick12_2_fresh
-    ⟨pick12_2_len, cert12_2_uniform, hF_of_datum12_2 hdatum hcomplete⟩
+    ⟨pick12_2_len, cert12_2_uniform_mem, hF_of_datum12_2 hdatum hcomplete⟩
 
 /-- The step in `Closure.TrackInvC`'s own terms — the S0 loop's rung 2 → 3
 step closed at the window. -/
@@ -1322,13 +1368,13 @@ the entering cert's rung-3 invariant (the receipts' antecedent,
 hypothesis-form: the rung the entering cert's resistance supports) + the two
 named loads ⟹ the extended certificate `cert12_3 ++ [p12_3]` carries the
 S0 invariant at rung 4. The FRESHNESS and LENGTH halves are PROVEN
-kernel-checked (`pick12_3_fresh` / `pick12_3_len` / `cert12_3_uniform`),
+kernel-checked (`pick12_3_fresh` / `pick12_3_len` / `cert12_3_uniform_mem`),
 never hypotheses; the misclassification half rides the two named loads. -/
 theorem routeB_win12_3 (hcert : B5C.CertInvC 3 12 cert12_3)
     (hdatum : DnfDatum12_3) (hcomplete : HeadsComplete12_3) :
     B5C.CertInvC 4 12 (cert12_3 ++ [p12_3]) :=
   routeB_window_step_DNF cert12_3 3 12 p12_3 hcert pick12_3_fresh
-    ⟨pick12_3_len, cert12_3_uniform, hF_of_datum12_3 hdatum hcomplete⟩
+    ⟨pick12_3_len, cert12_3_uniform_mem, hF_of_datum12_3 hdatum hcomplete⟩
 
 /-- The step in `Closure.TrackInvC`'s own terms — the S0 loop's rung 3 → 4
 step closed at the window. -/
@@ -1354,6 +1400,7 @@ theorem schemaD_receipts :
     (10, 3) ∈ DnfWindows ∧
     (12, 2) ∈ DnfWindows ∧
     (12, 3) ∈ DnfWindows :=
+  by
   refine ⟨by decide, rfl, ?, ?, ?, ?, ?, ?⟩ <;> decide
 
 /-- **THE DEMONSTRATED/UNIFORM DISTINCTION, PINNED (PROVEN —
@@ -1542,6 +1589,7 @@ NO P = NP claim and NO P ≠ NP claim of any kind here or downstream. NO P vs
 NP claim anywhere.**
 -/
 
+set_option linter.unusedVariables false in
 /-- THE AXIOM AUDIT (the receipt's kernel-checkability record; the prints run
 at compile time — the expected axiom set is `propext`, `Quot.sound`,
 `proof_irrelevance` only, i.e. no choice, no sorry, no trusted oracles). -/

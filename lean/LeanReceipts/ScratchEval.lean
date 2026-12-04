@@ -473,3 +473,12 @@ def syntMatch6 : List Nat := [0, 163, 0, 11, 152, 163, 0, 21, 142, 163, 0, 32, 1
 #eval ((idxZip ((([], []) : List Nat × List Bool)) syntDom6).getD 0 ((0, (([], []))))).2.2
 #eval rawEval ((idxZip ((([], []) : List Nat × List Bool)) syntDom6).getD 0 ((0, (([], []))))).2.1 ((idxZip ((([], []) : List Nat × List Bool)) syntDom6).getD 0 ((0, (([], []))))).2.2 ((B5J.inputsList 6).getD 0 [])
 #eval midEvalR (atG censusClass6 2) ((B5J.inputsList 6).getD 0 [])
+ 
+def census6_complete : Bool := (idxZip (([], []) : List Nat × List Bool) syntDom6).all (fun e =>
+  (B5J.inputsList 6).all (fun a =>
+    rawEval e.2.1 e.2.2 a == midEvalR (atG censusClass6 e.1) a))
+#eval census6_complete
+#eval (B5J.inputsList 6).all (fun a => rawEval [] [false] a == midEvalR (atG censusClass6 0) a)
+#eval (B5J.inputsList 6).all (fun a => rawEval [] [true] a == midEvalR (atG censusClass6 163) a)
+#eval (B5J.inputsList 6).all (fun a => rawEval [0] [false, false] a == midEvalR (atG censusClass6 0) a)
+#eval (B5J.inputsList 6).all (fun a => rawEval [0] [true, false] a == midEvalR (atG censusClass6 152) a)

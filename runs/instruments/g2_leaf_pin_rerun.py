@@ -335,10 +335,23 @@ def main():
     out['pin_base_recount'] = pin
     print('PIN base recount:', {k: v['match'] for k, v in pin.items()}, flush=True)
 
+    SIDE = os.path.join(ROOT, 'record', 'data', 'g2_leaf_pin_windows.json')
     windows = []
+    cache = {}
+    if os.path.exists(SIDE):
+        try:
+            cache = {r['tag']: r for r in json.load(open(SIDE))}
+            print('resuming: %d cached window records' % len(cache), flush=True)
+        except Exception:
+            cache = {}
 
     def run_window(tag, n, w, caps, cert, satmap, banked_sup, banked_N,
                    entering, banked_enter_dodge, probe, pair_caps=None):
+        if tag in cache and all(('csp_cap%d' % c) in cache[tag] for c in caps) \
+                and 'forced_leaf' in cache[tag]:
+            windows.append(cache[tag])
+            print('%-22s (cached)' % tag, flush=True)
+            return cache[tag]
         rec = {'tag': tag, 'n': n, 'w': w, 'cert': cert,
                'on_cert': [a for a in cert if satmap[a]],
                'off_cert': [a for a in cert if not satmap[a]],
@@ -424,6 +437,9 @@ def main():
             rec['forced_leaf']['matches_banked']), flush=True)
         return rec
 
+    def bank_windows_sidecar():
+        json.dump(windows, open(SIDE, 'w'), indent=1)
+
     # ---------- the census windows ----------
     for (n, s) in [(6, 1), (6, 2), (6, 3), (8, 1), (8, 2), (8, 3)]:
         rung = census_row(n, s)
@@ -468,6 +484,7 @@ def main():
                        probe=[rd['entering_candidate']],
                        pair_caps=[s])
 
+    bank_windows_sidecar()
     out['windows'] = windows
 
     # ---------- the (6,1) DODGER DIAGNOSTICS (the mismatch's resolution) ----------
@@ -491,8 +508,8 @@ def main():
     d2 = [t for t in dodgers if t[1] != const0_mask]
     # name representative structures
     def struct(mh):
-        for S, tt in items:
-            if gate_mask(6, S, tt) == mh:
+        for m, (S, tt) in items:
+            if m == mh:
                 return {'wires': S, 'tt': tt}
         return None
     reps = []

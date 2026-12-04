@@ -19511,3 +19511,32 @@ checks ran on the recovered 29 rows; the cover-terms sub-question
 STAYS GATED (no sweep relaunch); step 2's viability reads off the
 banked data + the Route B discharges, not new enumeration.
 - No P vs NP claim. Circle unchanged.
+
+RUN 543 - THE EMPIRICAL-VERDICT QUEUE AUDIT (the user's question:
+after Block5q/5w/5x, any more verdicts needing kernel
+consumption?) - THE ANSWER: ESSENTIALLY NO. THE INVENTORY:
+intersection_correct -> Block5q (in flight); dnf_intersection ->
+Block5w (in flight); dag_census_ext -> Block5x (in flight);
+dag_supply -> Block5u (landed); the LP banks -> the K6/K7 chain
+(closed, step 1); the original DAG census -> the S3-D3 chain +
+G1's class-exact upgrade (landed); the growth-law candidates ->
+DELIBERATELY unconsumed (the falsified-precedent discipline:
+FILTERS until >=3 batch-stable confirmations); the n=16 rows'
+watch verdicts -> pending batch-stability + the resource rule.
+THE D4 CANDIDATE DISSOLVED ON INSPECTION: Block5s carries the
+PROVEN window chains trackInvD4_of_trackInvAC0 and
+trackInvD4_of_trackInvC (the S2 window IS the D4 window at any
+inner budget; the S0 window at the re-priced s*2^w budget
+transports up) - Block5q's and Block5w's discharges FEED D4
+THROUGH PROVEN MATHEMATICS; a D4 consumption session would
+duplicate banked theorems' work (the WATSON catches it: don't
+grind what chains); the remaining SelD4 forall-uniformity is the
+assembly's carried item (the schema-vs-uniform distinction, not
+a data gap). THE HONEST QUEUE AFTER THE CURRENT LANES: G2 (gated
+on the pin, in flight) -> the assembly -> step 3's line; after
+those land NO empirical verdicts remain unconsumed - everything
+else is kernel-banked, deliberately held as FILTERS, or produced
+by future analysis the assembly itself consumes. NO NEW SPAWN -
+the four lanes (Block5q, Block5w, Block5x, G2-PREP) are the
+complete queue.
+- No P vs NP claim. Circle unchanged.
