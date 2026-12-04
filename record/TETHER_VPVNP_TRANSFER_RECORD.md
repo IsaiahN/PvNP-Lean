@@ -21031,3 +21031,30 @@ THE GOAL: Block5q.lean exit 0, zero sorries, the per-window S2
 Route B discharge; on landing the MAIN compile-check banks it
 and THE ASSEMBLY SPAWNS.
 - No P vs NP claim. Circle unchanged.
+
+RUN 590 - THE STATUS BEAT + THE LANE FORK BANKED. (1) THE EVENT:
+Block5q's hy4 session DIED AGAIN - the free usage limit reached
+(hy4's free tier is also capped; the console message: connect a
+provider or subscribe to OpenCode Go). (2) THE ON-DISK STATE:
+the chunked-fix edit IS on disk (Block5qData.lean rewritten at
+11:17, 1,115,323 bytes, was 925,641); the bdata_fix build ran
+ZERO kernel errors and reached [6407/6409] again before being
+FLOOR-KILLED at 1032s, peak 30.797 GB ("FLOOR_BREACHED") - the
+12 GB free-RAM global floor, not the ceiling. THE CHUNKED PROOF
+COMPILED CLEAN; the floor breach is likely the CUMULATIVE
+elaboration of 6407+ declarations in one process. (3) NO LEAN
+PROCESS RUNNING; Block5q.lean unchanged (33,740 bytes). (4) THE
+USER'S CONFIRMATION BANKED: the two n=8 resistance declarations
+(resist8s2_l1_true / resist8s3_l1_true, Block5qData :47421 /
+:47427) WERE THE SOURCE OF ALL THE CRASHES (bdata 16 GB,
+bdata30 30 GB, bdata35 35 GB, bdata35c 35 GB - all killed at
+[6407/6409]; the base alone 6407/6407 exits clean at 8 GB); the
+claims are TRUE (the #eval diagnostic 298/true/true); the
+chunked packaging is now on disk. (5) THE FORK PRESENTED TO THE
+USER: (a) enable Extra Usage / subscribe (the user's console
+action) then I re-spawn hy4; or (b) THE MAIN SESSION TAKES OVER
+THE BUILD DIRECTLY (no subagent) with the watchdog (35 GB
+ceiling, 12 GB floor) - THE DEPENDENCY-ORDERED DEFAULT. The
+remaining work: past declaration 6408/6409, verify Block5qData,
+assemble Block5q.lean, exit 0 -> THE ASSEMBLY SPAWNS.
+- No P vs NP claim. Circle unchanged.
