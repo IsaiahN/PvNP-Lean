@@ -219,7 +219,7 @@ theorem idxFrom_length {α : Type} (d : α) :
   intro k l
   induction l generalizing k with
   | nil => rfl
-  | cons y ys ih => simp only [idxFrom, List.length_cons, ih (k + 2)]
+  | cons y ys ih => simp only [idxFrom, List.length_cons, ih (k + 1)]
 
 theorem idxZip_mem {α : Type} (d : α) (l : List α) (i : Nat) (hi : i < l.length) :
     (i, l.getD i d) ∈ idxZip d l := by
