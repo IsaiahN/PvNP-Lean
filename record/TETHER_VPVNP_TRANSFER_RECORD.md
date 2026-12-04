@@ -16955,3 +16955,14 @@ rich_decomp's S2 form), the topological-cut condition-F candidate
 claim. THE PARALLEL LEDGER: K6 + S3-D2 + PROBE + the sweep - FOUR
 tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 471 - THE MONITORING BEAT: the patched sweep's children grinding
+(~3 GB each, CPUmin 14.3 - early in their runs); NO JSONL rows yet.
+PROBE'S BASELINE CONFIRMED (the OLD code at s=24): step 13 at
+t+1301s (~22 min), ~125-140s/step, THE MILP STILL ~95% DOMINANT
+(118.8s of a 125.1s step) - the old-code projection: a 1200-step
+rung at ~43 HOURS if flat - THE BASELINE THE PATCHED CHILDREN'S
+SPEED WILL CONTRAST AGAINST (the greedy-first should cut the
+per-step cost to ~the build+LP+errs ~5s when the greedy succeeds).
+K6 + S3-D2 + DOCS3 in flight.
+- No P vs NP claim. Circle unchanged.

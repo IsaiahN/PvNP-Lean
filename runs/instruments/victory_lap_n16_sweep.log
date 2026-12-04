@@ -5,3 +5,6 @@ THE PARALLEL SWEEP: s = 16..24, 3 concurrent workers
 SAT_16: ON 33609 OFF 31927
 SAT_16: ON 33609 OFF 31927
 SAT_16: ON 33609 OFF 31927
+VECTOR BUILD n=16: 43,046,721 patterns -> two uint32 bitmasks (Z, O) in 15.73s | covers-column sweep 327.1 ms | 4-point chunked incidence 1.99s | RSS 400 MB, PEAK 1057 MB
+VECTOR BUILD n=16: 43,046,721 patterns -> two uint32 bitmasks (Z, O) in 15.68s | covers-column sweep 313.9 ms | 4-point chunked incidence 2.02s | RSS 401 MB, PEAK 1058 MB
+VECTOR BUILD n=16: 43,046,721 patterns -> two uint32 bitmasks (Z, O) in 15.80s | covers-column sweep 305.2 ms | 4-point chunked incidence 2.03s | RSS 401 MB, PEAK 1057 MB
