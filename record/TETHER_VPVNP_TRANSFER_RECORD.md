@@ -21058,3 +21058,29 @@ ceiling, 12 GB floor) - THE DEPENDENCY-ORDERED DEFAULT. The
 remaining work: past declaration 6408/6409, verify Block5qData,
 assemble Block5q.lean, exit 0 -> THE ASSEMBLY SPAWNS.
 - No P vs NP claim. Circle unchanged.
+
+RUN 591 - THE STATUS CORRECTED (the user: "no check again, the
+lean continued and then finished i think") - THE USER WAS RIGHT:
+the dead session's background shells kept working and landed two
+new results after my last check. (1) ***QRESIST PASSED***
+(qresist.result: exit=, elapsed=21s, peak_GB=2.061,
+killed=False) - THE CHUNKED RESIST FIX VERIFIED: the two n=8
+resistance declarations that killed every build at 16/30/35 GB
+now compile in 21 SECONDS at 2 GB. The fix works; the crash
+source is fixed. (2) qdataA (the data module's next heavy part)
+killed at 16 GB, 549s - its watchdog carried the STALE 16 GB
+limit (the 35 GB relay never reached it; the session died
+first). (3) Block5qData.olean still absent - the full Data
+module build not yet complete; Block5qBase.olean built (30.9
+MB, 10:09). THE REMAINING: rerun qdataA under the 35 GB
+ceiling, then the rest of the Data module, the final assembly,
+the full-file verification -> exit 0 -> THE ASSEMBLY SPAWNS.
+THE FORK STANDS: (a) the user enables Extra Usage and I re-spawn
+hy4; or (b) THE MAIN SESSION RUNS THE REMAINING BUILDS DIRECTLY
+with the watchdog (35 GB ceiling, 12 GB floor) - the default
+unless the user prefers (a). THE LESSON: a session's death does
+not stop its already-launched background shells - the result
+files are the ground truth, and they must be re-read before
+declaring a lane stalled (the same lesson as the false "SWEEP
+COMPLETE" line).
+- No P vs NP claim. Circle unchanged.
