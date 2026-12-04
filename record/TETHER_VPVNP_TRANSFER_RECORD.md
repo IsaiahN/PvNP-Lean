@@ -16820,3 +16820,37 @@ on the sweep's rows (the probe prices the ETA); the n=16 pipeline
 instances on the rows; BR3-d's SelAC0 discharge on S2PLACE's datum;
 S3's rungs on the pricing's landing; step 5 on step 4.
 - No P vs NP claim. Circle unchanged.
+
+RUN 467 - THE S3 PRICING LANDED (verified: 226 lines, zero em-dashes,
+the toy/filter header) + S3-D1 SPAWNED (the recommended first
+increment): (1) THE CLASS GAP'S HONEST SIZE: per-gate NOT a gap (a
+MidRich gate is an arbitrary Boolean function of its support - more
+general than De Morgan, the price carried by the exact flattening
+s*2^w); the REAL GAPS: (a) the unbounded composition depth, (b) the
+fan-out sharing; the machinery that plausibly survives: the class-
+agnostic SPINE (the errs-set layer, the biconditional, the
+conditional closure) + the congruence engine (the agreement
+propagates layer by layer even through gate-wires); the machinery
+AT RISK: the ONE-STEP forcing geometry (the single head-lock hop)
+and the CONS DECOMPOSITION (rich_decomp - proven at S2, false in
+general once gates share); each gap carries its falsifier (the
+depth-4 H-TRANS measured, the every-gate-shared no-cut (F)-pair,
+the internal-NOT composition transfer); (2) THE FORMULA-VS-CIRCUIT
+CROSSING PINNED: the crossing is the LOSS OF THE CONS SHAPE, at the
+FIRST GATE-WIRE - the moment one gate feeds another, size stops
+decomposing by cons, the congruence re-derives over gate-wires, and
+the resistance clause quantifies over a genuinely larger class -
+Route B at S3 must re-derive the step against a replacement (a
+topological cut with exact size bookkeeping); (3) THE RECOMMENDED
+FIRST INCREMENT: S3-D1 (the depth-4 class's step machinery - the
+mechanical mirror one layer up, no new receipt, 2-3 sessions,
+census-gated to discharge; IT GENERATES the placement-conditions'
+evolution datum that S3-D2 (the sharing) and Route C consume).
+S3-D1 SPAWNED (ses_dc1967ccbffecOzj15fR7m3RXs): Block5g.lean - the
+D4 encoding (the D4-gate's inner = a small Ac0Rich over the
+projected input), the TWO-LAYER CONGRUENCE (the mirror's heart -
+the agreement propagating through the gate-wires to the inner
+evals), the decomposition, the condition-F (as far as it closes),
+the placement forms, the step + the SelD4 packaging. THE PARALLEL
+LEDGER: K6 + S3-D1 + PROBE + S2PLACE + the sweep - FIVE tracks.
+- No P vs NP claim. Circle unchanged.
