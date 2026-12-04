@@ -20924,3 +20924,36 @@ a ceiling raised mid-run does NOT change an already-running
 watchdog - the session must launch a NEW probe to use the new
 budget, which it did.
 - No P vs NP claim. Circle unchanged.
+
+RUN 586 - THE SELF-AUDIT PROTOCOL RUN + THE BLOCK5Q BOTTLENECK
+LOCALIZED + THE HEARTBEAT REFRESHED (the freshness self-check
+fired: 10 runs stale). (1) THE LANDING CHECK: no landings since
+run 585; the result files carry the decisive diagnostic -
+bdata30 (30 GB): KILLED at 942s, peak 30.026 GB, tail
+"[6407/6409] Ran LeanReceipts.Block5qBase:irArts"; bdata35
+(35 GB): KILLED at 1113s, peak 35.004 GB, tail THE SAME
+"[6407/6409] ... :irArts". ***BOTH CEILINGS DIED AT THE EXACT
+SAME DECLARATION - 6407 OF 6409, ONLY TWO DECLARATIONS LEFT IN
+Block5qBase*** - each larger budget only buys more memory
+before the same wall. THE CONCLUSION: THIS IS A DECLARATION-
+LEVEL BLOWUP, NOT A GLOBAL MEMORY PROBLEM - raising the ceiling
+further will not help. (2) THE BUNDLED-QUESTIONS SCAN: clean.
+(3) THE WATSON TRIGGER: FIRED in the diagnosis - "split rather
+than search" (Fig 9 :4-5) is the correct DIRECTIVE here (unlike
+the crash-resilience chunking the user corrected at run 578);
+the order to the session: ISOLATE the last two declarations into
+a minimal probe, find the blowup (huge decide/omega/simp over
+the emitted data), fix the declaration locally; keep 35 GB as
+an upper bound, not the plan; no session restart, no re-emission.
+(4) THE FRESHNESS SELF-CHECK FIRED -> HEARTBEAT REFRESHED
+(aut_24205c1df001YoPLAOH371iPcO, 35-min cadence preserved) with
+the localized bottleneck + the order. (5) THE PARALLEL-SLOT
+CHECK: one lane; nothing to spawn. (6) THE TIME AUDIT: the
+current probe bdata35c (PID 13340 at ~23 GB) is the session's
+next attempt; no enumeration-shaped processes. (7) THE HICCUPS
+ASSESSMENT: DIAGNOSED WITH THE TETHER - the earlier ceiling
+raises were the wrong lever (the figure's "more search at the
+same reach" - Fig 6 :49-52); the fix class is a local split of
+the offending declaration. (8) THE LONG-HORIZON CHECK: no
+unsplit grinds.
+- No P vs NP claim. Circle unchanged.
