@@ -21320,3 +21320,27 @@ verification + the axiom audit -> THE ASSEMBLY SPAWNS -> step 3's
 line. THE PUSH: retried this beat (the free RAM 29.5 GB allows
 git's allocation).
 - No P vs NP claim. Circle unchanged.
+
+RUN 601 - THE SECTION-PIECE ARCHITECTURE DISCOVERY (the user's
+"chunk them anyway" push led to the decisive check): THE S* FILES'
+HEAVY DECIDES ARE DUPLICATES OF BLOCK5QDATA_FIXED'S. THE CHECK:
+s2's heavy-adjacent theorems NOT defined in Data_fixed = 0 (every
+restSigOk6s2_true/F6s2_err_true/F6s2_sound_true/resist6s2_l1_true
+in s2 duplicates a Data_fixed theorem - the chunked versions carry
+the SAME names); s2's UNIQUE theorems = 76, ALL LIGHT machinery
+(the agree/census/firstErr/cert-length pieces), ZERO heavy decides
+among them; the same logic covers s3/s4/sa-sd (their F6s3/F8s3
+families are in Data_fixed). THE ARCHITECTURE CONSEQUENCE: the s*
+files are the ORIGINAL per-window monoliths (the compile-
+parallelism split); BLOCK5QDATA_FIXED SUPERSEDES THEIR HEAVY
+THEOREMS; the final assembly needs Data_fixed + the s* files'
+LIGHT machinery ONLY - the s* heavy decides are SKIPPED AS
+REDUNDANT (no chunking needed for them - the pipeline CUTS DOWN
+massively: no 7-file chunk campaign). THE REMAINING PIPELINE:
+bdatafix6 (running) -> the assembly generator (extract the light
+machinery from the s* files, skip the heavy duplicates, wire to
+Data_fixed) -> the final verification -> THE ASSEMBLY SPAWNS ->
+step 3's line. THE USER'S SKEPTICISM VINDICATED TWICE: the l2
+error instinct (found the real falsifier) and the "died for a
+different reason" push (led to the duplicate discovery).
+- No P vs NP claim. Circle unchanged.
