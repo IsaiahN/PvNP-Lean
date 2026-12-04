@@ -728,7 +728,7 @@ theorem resistsDag_one_A5 : ResistsDag A5 1 1 8 := by
         | cons x xs =>
           exfalso
           have h0 : (g :: x :: xs).length = 1 := hsize
-          have h1 : (g :: x :: xs).length = 2 + xs.length := rfl
+          have h1 : (g :: x :: xs).length = xs.length + 1 + 1 := rfl
           omega
     subst hgs
     obtain ⟨g, hG⟩ : ∃ g : MidRich, G = DagGate.leaf g := by
@@ -736,15 +736,14 @@ theorem resistsDag_one_A5 : ResistsDag A5 1 1 8 := by
       | leaf g => exact ⟨g, rfl⟩
       | ref j =>
         exfalso
-        have h0 := hwf 0 (by omega) j rfl
+        have h0 := hw 0 (by simp) j rfl
         omega
     subst hG
-    -- the witness first (the A5 ON point), then the outs analysis
-    refine ⟨false :: true :: List.replicate 6 false, a5_a_mem, ?_⟩
-    -- every out index is 0 (bounds), and the out's value is the leaf's
-    -- midEvalR regardless of the resolution lookup
-    have houts0 : ∀ k ∈ outs, dagValOf a [DagGate.leaf g] k = midEvalR g a := by
-      intro k hk
+    -- every out index is 0 (bounds), and EVERY point's out-value is the
+    -- leaf's midEvalR regardless of the resolution lookup
+    have houts0 : ∀ (b : List Bool), ∀ k ∈ outs,
+        dagValOf b [DagGate.leaf g] k = midEvalR g b := by
+      intro b k hk
       have hk0 : k = 0 := by
         have hlt := hb k hk
         simp at hlt
@@ -753,26 +752,27 @@ theorem resistsDag_one_A5 : ResistsDag A5 1 1 8 := by
       rfl
     cases outs with
     | nil =>
-      rw [evalDag_false_of_outs_nil (Ac0Dag.mk [DagGate.leaf g] [] hb hw) a rfl,
-        a5_head_on]
+      refine ⟨false :: true :: List.replicate 6 false, a5_a_mem, ?_⟩
+      rw [evalDag_false_of_outs_nil (Ac0Dag.mk [DagGate.leaf g] [] hb hw)
+        (false :: true :: List.replicate 6 false) rfl, a5_head_on]
       exact fun h => Bool.noConfusion h
     | cons j os =>
-      have hany : evalDag (Ac0Dag.mk [DagGate.leaf g] (j :: os) hb hw) a
-          = midEvalR g a := by
-        show (j :: os).any (fun k => dagValOf a [DagGate.leaf g] k) = midEvalR g a
-        exact any_const_of_all _ (j :: os) (by simp) houts0
       obtain ⟨a, ha, hne⟩ := a5_rich_resists (Ac0Rich.mk [g]) rfl
         (fun g' hg' => by
           have hg1 : g' ∈ [g] := hg'
           rw [List.mem_singleton] at hg1
           subst hg1
-          exact hsup (DagGate.leaf g) (by simp))
+          exact hsup (DagGate.leaf g') (by simp))
         (fun g' hg' i hi => by
           have hg1 : g' ∈ [g] := hg'
           rw [List.mem_singleton] at hg1
           subst hg1
-          exact hwidth (DagGate.leaf g) (by simp) i hi)
+          exact hwidth (DagGate.leaf g') (by simp) i hi)
       refine ⟨a, ha, ?_⟩
+      have hany : evalDag (Ac0Dag.mk [DagGate.leaf g] (j :: os) hb hw) a
+          = midEvalR g a := by
+        show (j :: os).any (fun k => dagValOf a [DagGate.leaf g] k) = midEvalR g a
+        exact any_const_of_all _ (j :: os) (by simp) (houts0 a)
       have hER : evalRich (Ac0Rich.mk [g]) a = midEvalR g a := by
         rw [evalRich_mk, B5G.any_singleton]
       rw [hany, ← hER]

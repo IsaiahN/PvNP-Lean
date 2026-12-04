@@ -18299,3 +18299,55 @@ CHECK: no unsplit grinds. THE BOARD: K7 + Block5q2 + Block5q +
 B5R-landed + BLOCK5S-SPAWNED + the sweep - five tracks + the
 landed pieces.
 - No P vs NP claim. Circle unchanged.
+
+RUN 508 - SUBAGENT S3-D3 SESSION 2 LANDED (verified by the MAIN:
+Block5q2.lean exit 0, zero sorries, the standard classical trio
+only) - THE CHAIN'S PIECES 2-3 BANKED: THE REPAIRED CONDITION-F'S
+FULL BICONDITIONAL + THE DAG-CLASS STEP MACHINERY. WHAT CLOSED: (1)
+THE REPAIRED CONDITION-F'S FULL FORM: the forward half unconditional
+(defPairFDag_coversEdag via B5P's deviation lemma - no reachability
+needed; defPairFDag_hun via evalDagCut_true); the noOver gloss
+CONDITIONAL on the reachability side condition (defPairFDag_noOver_
+of_reach); THE FULL BICONDITIONAL defPairFDag_iff_full (DefPairFDagRep
+= the size + ReachDag + cover + both glosses, IFF the forall-j-in-S-
+ReachDag + defPairFdag) - the companion S2-mirror shape + the
+per-point cut dichotomy (defeats3_cons_iff's honest cut analogue);
+(2) TWO BANKED NEGATIVES (kernel-checked exhibits): defPairFDag_not_
+reachDerivable (the inert unreachable cut under a constant-TRUE top
+- why the reach conjunct rides BOTH sides) + defPairFDag_not_
+noOverDerivable (B5H's cutEx with an all-OFF certificate - the
+unwired cut fires where the circuit says FALSE - the exact clause
+the S2 two-independent-evals identity derived and the cut form
+cannot); (3) PIECE 3 - THE DAG-CLASS STEP MACHINERY: the dichotomy's
+DAG form constructive (defeatsDag/errsOnDag/defeatsDag_or_errsOnDag
+- the witness found along cert's spine, CLASS-INDEPENDENT); the
+invariant CertInvDag/TrackInvDag (the ResistsRich mirror);
+certInvDag_extend (certInvAC0_extend's verbatim-in-shape mirror:
+uniformity and separation free, resistance by the dichotomy); THE
+PACKAGING SelDag/SelDagObl/selDag_iff_closure/selDag_elim + BOTH
+BASES BANKED (an upgrade over the honest-status note:
+trackInvDag_zero - the only 0-gate DAG is the constant-FALSE top;
+trackInvDag_one - A5 rides the banked a5_rich_resists through the
+1-gate DAG's honest leaf form); the conditional closures one line
+per rung from the Nat.rec. (4) THE DECOMPOSITION'S HONEST SHAPE: the
+cert-correct half decomposes through the TOPOLOGICAL CUT cutReprDag
+s c (the cut with exactly s non-cut gates, ALL REACHABLE - session
+1's transfer side condition PROMOTED to the decomposition datum);
+THE PRICING'S FALSIFIER REAL AND BANKED AS A THEOREM:
+dichotomy_half_dies - the every-gate-shared noCutEx exhibit (B5H's
+shared gate list, no designated outputs) cert-correct on the
+all-OFF certificate and admits NO cut representation at rung 2 -
+THE SELECTION LOAD NON-VACUOUS, its failure mode priced never
+claimed. (5) THE SELDAG OBLIGATION'S EXACT FORM: TWO LOADS - load 1
+the misclassification clause over the REPAIRED (F)-pairs (the full
+form of Piece 2); load 2 the cut-representability of the
+cert-correct (s+1)-circuits (the clause rich_decomp discharged for
+free at S2 and named absent here by B5H). THE SELDAG DISCHARGE
+STAYS OPEN (the certificate's survival under the repaired form =
+Route B's carried item). THE CHAIN'S STATUS: SESSIONS 1-2 LANDED
+(the reachability + the repaired cut-F + the step + the SelDag
+packaging); THE REMAINING: THE SELDAG DISCHARGE (Route B's carried
+item). THE LANES: K7 (the integration compile) + Block5q (S2-ROUTEB)
++ Block5s (the step-5 skeleton) + the sweep - FOUR tracks + the
+landed pieces.
+- No P vs NP claim. Circle unchanged.

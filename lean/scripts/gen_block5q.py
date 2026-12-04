@@ -237,7 +237,8 @@ def main():
                     else:
                         dodgers.append((hi, rrep))
         pool = run['variants']['ENTERING']['pools']['PADDED_x_SINGLE']
-        ck('n%d s%d F-class size' % (n, s), len(F), pool['N_cert_correct_pairs'])
+        ck('n%d s%d F-class size' % (n, s), len(F) + len(dodgers),
+           pool['N_cert_correct_pairs'])
         if s == 1:
             want_dodge = pool['covers']['RUNG-UNION']['misclassAt_entering_point']['dodging_pairs']
             ck('n%d s%d dodgers' % (n, s), len(dodgers), want_dodge)
@@ -246,10 +247,11 @@ def main():
 
         # the FINAL-STEP cover (the run's last cover event): correct on cert,
         # first err = p
-        ev = sruns[(n, s)]['cover_events'][-1]['circuits'][0]['gates']
+        ev = sruns[(n, s)]['cover_events'][-1]['circuits']
         cmask = 0
-        for g in ev:
-            cmask |= gate_mask(n, g['wires'], g['tt'])
+        for c in ev:
+            for g in c['gates']:
+                cmask |= gate_mask(n, g['wires'], g['tt'])
         ck('n%d s%d final cover correct on cert' % (n, s),
            (cmask & ON) == ON and (cmask & OFF) == 0, True)
         first_err = None
