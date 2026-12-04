@@ -21344,3 +21344,14 @@ step 3's line. THE USER'S SKEPTICISM VINDICATED TWICE: the l2
 error instinct (found the real falsifier) and the "died for a
 different reason" push (led to the duplicate discovery).
 - No P vs NP claim. Circle unchanged.
+
+RUN 602 - THE HOURLY CORE CHECK: no landings; bdatafix6 (the v4
+getD-interval Data module compile) RUNNING HEALTHY - PID 2536,
+27.9 GB (UNDER the 35 GB ceiling), 17.7 CPU-min, free RAM 20.6 GB
+(ABOVE the 12 GB floor), the log clean (0 bytes - no parse errors
+streamed; the buffering caveat noted). NO NEW SPAWNS (the memory
+constraint: a second compile would breach the floor). THE QUEUE
+UNCHANGED: bdatafix6 -> the assembly generator (the light
+machinery extraction, the duplicates skipped) -> the final
+verification -> THE ASSEMBLY SPAWNS -> step 3's line.
+- No P vs NP claim. Circle unchanged.
