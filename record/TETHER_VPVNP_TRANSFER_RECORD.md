@@ -19808,3 +19808,46 @@ LONG-HORIZON CHECK: no unsplit grinds. THE BOARD: Block5q +
 Block5x + G2/Block5y + the NAT-premise check + the coupling
 question - FIVE tracks, all Lean/analysis, all proof-path.
 - No P vs NP claim. Circle unchanged.
+
+RUN 551 - THE PARALLELIZATION/PREP AUDIT OF THE COMPLETE LEDGER
+(the user's question) + BLOCK5Z SPAWNED. THE AUDIT, CATEGORY BY
+CATEGORY: (A) IN FLIGHT: already parallelized (Block5q + Block5x
++ G2/Block5y + the two analysis spawns from run 550) - nothing
+to add. (B) THE HYPOTHESIS-FORM LOADS - THE PREPPABLE ONES:
+***BLOCK5Z SPAWNED*** (ses_dbf08ce7bffeKzevyHXfvmWsJd): the
+DISCHARGE of Block5w's three named loads at the six DNF windows
+- hcert (the entering cert's rung-s invariant, from the banked
+resistance data) + DnfDatumN_S (the bank's FULL pair listing
+emitted as Lean data, the generator re-derives and exits 1 on
+mismatch - the size check first, never truncate silently) +
+HeadsCompleteN_S (kernel-checked over the emitted pairs) -> THE
+UNCONDITIONAL UPGRADE: trackInvC_win*_uncond at all six windows
+(no hypothesis-form loads remaining). THE TETHER CHECK: this is
+the class-exact emission (the granularity law: emit the class),
+not discharge-by-trickery - the loads were named as the bank's
+carried provenance and the emission IS that provenance kernel-
+checked; the data are the bank's own toy-scale listings (NO
+3^16 enumeration, NO sweep relaunch - the resource rule
+honored). THE HOLD LIST (checked, deliberately not spawned):
+U_CERT/G4 - WATSON'd twice (priced last; the un-price trigger
+named: a banked theorem that NEEDS the uniform claim); the
+pointwise converse - nothing consumes it; the s=1 wall's
+not-form + F-A2 - a small kernel-forms session, HELD for the
+next freed slot (the candidate recorded); the exact-to-<= step
++ the D4-price restriction - consumed by nothing on the
+critical path; the polarity's collapse + the general-DAG
+transport + the barriers' bite - THE FRONTIER, per-attempt,
+holds while the proof path's lanes grind (the user's standing
+rule). (C) GATED/PARKED: the cover-terms gap - needs the
+user's say; THE REDUCED n16-PAIRWISE CANDIDATE RECORDED (the
+A-set-level form runs WITHOUT the cover terms - analysis only,
+no enumeration - the next-slot candidate); N16-EXT stays
+parked (the user's call); F-G2a's consumption lands with
+G2/Block5x; Docs-6 gated on the landings. (D) THE FRONTIER:
+per-attempt, holds. THE WATSON/TETHER VERDICT: NO item needs a
+FRESH breakdown - the priced items were already WATSON'd; the
+new preps are assembly-adjacent emissions, not direction
+pivots. THE BOARD: Block5q + Block5x + G2/Block5y + the
+NAT-premise check + the coupling question + Block5z - SIX
+tracks (the analysis sessions light, the compiles heavy).
+- No P vs NP claim. Circle unchanged.

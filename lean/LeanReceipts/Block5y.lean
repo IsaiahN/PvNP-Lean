@@ -1,12 +1,13 @@
 import LeanReceipts.Statement
 import LeanReceipts.BridgeAc0
 import LeanReceipts.BridgeAc0R
-import LeanReceipts.BridgeUnrestricted
 import LeanReceipts.Block5h
 import LeanReceipts.Block5q2
 import LeanReceipts.Block5u
 import LeanReceipts.Block5v
 import Mathlib.Tactic
+
+open B5V B5Q2 B5U B5H
 
 /-!
 # B5Y / G2 — THE FORCED-LEAF STRUCTURE THEOREM AT s ≥ 2 (+ the re-scoped
@@ -80,6 +81,39 @@ The row-leaf below is the pinned minimal witness: the single-true-row leaf
 on `S`, whose fire-set on width-n inputs is EXACTLY the row-subcube
 `{x : patIdx S x = patIdx S a}` = `pin_S(a)`. -/
 
+/-- `getD` through a map, in bounds (the total reader `atIdx`'s `getD`
+analogue — BridgeUnrestricted's banked helper, inlined here so this file
+rides ONLY the task's import list). -/
+theorem getD_map_at : ∀ (l : List Nat) (f : Nat → Bool) (j : Nat), j < l.length →
+    (l.map f).getD j false = f (atIdx l j) := by
+  intro l
+  induction l with
+  | nil => intro f j hj; simp at hj
+  | cons x xs ih =>
+    intro f j hj
+    cases j with
+    | zero => rfl
+    | succ j' =>
+      show (xs.map f).getD j' false = f (atIdx xs j')
+      exact ih f j' (by simp only [List.length_cons] at hj; omega)
+
+/-- A gate reading only wires ≥ n evaluates its pattern index to zero on
+width-n inputs (every read wire is past the end, `false`) — BridgeUnrestricted's
+banked helper, inlined (the out-of-range supports' vacuity lever, §6). -/
+theorem patIdx_all_ge_zero (a : List Bool) (n : Nat) (ha : a.length = n) :
+    ∀ ws : List Nat, (∀ i ∈ ws, n ≤ i) → patIdx ws a = 0 := by
+  intro ws
+  induction ws with
+  | nil => intro _; rfl
+  | cons w ws ih =>
+    intro h
+    have hw : n ≤ w := h w (by simp)
+    show (if a.getD w false then 1 else 0) * 2 ^ ws.length + patIdx ws a = 0
+    have hbit : a.getD w false = false := getD_offlen a w (by rw [ha]; omega)
+    rw [hbit]
+    show (0 : Nat) * 2 ^ ws.length + patIdx ws a = 0
+    rw [Nat.zero_mul, Nat.zero_add, ih (fun i hi => h i (by simp [hi]))]
+
 /-- The single-row truth table: row `patIdx S a` is the only TRUE row. -/
 def rowTT (S : List Nat) (a : List Bool) : List Bool :=
   (List.range (2 ^ S.length)).map (fun r => decide (r = patIdx S a))
@@ -92,7 +126,8 @@ theorem rowTT_length (S : List Nat) (a : List Bool) :
 theorem rowTT_getD (S : List Nat) (a : List Bool) (j : Nat) (hj : j < 2 ^ S.length) :
     (rowTT S a).getD j false = decide (j = patIdx S a) := by
   unfold rowTT
-  rw [getD_map_at (List.range (2 ^ S.length)) (fun r => decide (r = patIdx S a)) j hj,
+  rw [getD_map_at (List.range (2 ^ S.length)) (fun r => decide (r = patIdx S a)) j
+      (by rw [List.length_range]; exact hj),
     atIdx_range (2 ^ S.length) j hj]
 
 /-- **THE ROW-LEAF** (the pinned minimal witness): the MidRich leaf whose
@@ -105,14 +140,14 @@ theorem rowLeaf_fires (S : List Nat) (a : List Bool) (hS : S.Nodup) :
     midEvalR (rowLeaf S a hS) a = true := by
   show (rowTT S a).getD (patIdx S a) false = true
   rw [rowTT_getD S a (patIdx S a) (patIdx_lt S a)]
-  exact Bool.decide_eq_true_iff.mpr rfl
+  exact decide_eq_true_iff.mpr rfl
 
 /-- The row-leaf is silent off `a`'s row. -/
 theorem rowLeaf_silent (S : List Nat) (a : List Bool) (hS : S.Nodup) (b : List Bool)
     (hne : patIdx S b ≠ patIdx S a) : midEvalR (rowLeaf S a hS) b = false := by
   show (rowTT S a).getD (patIdx S b) false = false
   rw [rowTT_getD S a (patIdx S b) (patIdx_lt S b)]
-  exact Bool.decide_eq_false_iff_not.mpr hne
+  exact decide_eq_false_iff_not.mpr hne
 
 /-! ### 2. THE PINNED FORCED CONDITION + THE SCOPED DATA -/
 
@@ -155,15 +190,16 @@ theorem g2_forced_iff_rowcheck (cert : List (List Bool)) (w : Nat) (a p : List B
       (fun b hb hoffb => rowLeaf_silent S a hS b (hoff b hb hoffb))
     have h4 : (rowTT S a).getD (patIdx S p) false = true := h3
     rw [rowTT_getD S a (patIdx S p) (patIdx_lt S p)] at h4
-    exact Bool.decide_eq_true_iff.mp h4
+    exact decide_eq_true_iff.mp h4
   · intro hr g hglen hgfire hsil
     have hS : g.wires.Nodup := g.hnodup
     have hoff : ∀ b ∈ cert, satOfBits b = false → patIdx g.wires b ≠ patIdx g.wires a := by
       intro b hb hoffb hcon
       have hf' : g.tt.getD (patIdx g.wires a) false = true := hgfire
       have hb' : g.tt.getD (patIdx g.wires b) false = false := hsil b hb hoffb
-      rw [hcon] at hf'
-      exact absurd hf' hb'.symm
+      rw [← hcon] at hf'
+      rw [hb'] at hf'
+      exact absurd hf' (by decide)
     have hidx := hr g.wires hS hglen hoff
     show g.tt.getD (patIdx g.wires p) false = true
     rw [hidx]
@@ -179,10 +215,10 @@ theorem rowLeaf_dodges (cert : List (List Bool)) (S : List Nat) (a p : List Bool
     (hsil : ∀ b ∈ cert, satOfBits b = false → patIdx S b ≠ patIdx S a)
     (hdodge : patIdx S p ≠ patIdx S a) : ¬ G2Forced cert w a p := by
   intro hf
-  refine hf (rowLeaf S a hS) hlen (rowLeaf_fires S a hS)
-    (fun b hb hoffb => rowLeaf_silent S a hS b (hsil b hb hoffb)) ?_
-  rw [rowLeaf_silent S a hS p hdodge]
-  simp
+  have h := hf (rowLeaf S a hS) hlen (rowLeaf_fires S a hS)
+    (fun b hb hoffb => rowLeaf_silent S a hS b (hsil b hb hoffb))
+  rw [rowLeaf_silent S a hS p hdodge] at h
+  simp at h
 
 /-! ### 3. THE HEADLINE: `g2_forced_leaf_supply` — FOR EVERY s
 
@@ -204,8 +240,8 @@ theorem g2_forced_leaf_supply (cert : List (List Bool)) (a p : List Bool) (s w :
   obtain ⟨g, hg, hgfire⟩ := List.any_eq_true.mp hfireL
   have hsil : ∀ b ∈ cert, satOfBits b = false → midEvalR g b = false := by
     intro b hb hoffb
-    have hbL : L.any (fun g' => midEvalR g' b) = false := (hcor b hb).trans hoffb.symm
-    exact List.any_eq_false.mp hbL g hg
+    have hbL : L.any (fun g' => midEvalR g' b) = false := (hcor b hb).trans hoffb
+    simpa using List.any_eq_false.mp hbL g hg
   have hgp : midEvalR g p = true := hforce g (hsupp g hg) hgfire hsil
   have hcon' : L.any (fun g' => midEvalR g' p) = satOfBits p := hcon
   have hval : L.any (fun g' => midEvalR g' p) = true := List.any_eq_true.mpr ⟨g, hg, hgp⟩
