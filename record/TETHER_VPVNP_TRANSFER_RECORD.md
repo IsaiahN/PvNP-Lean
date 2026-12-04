@@ -18700,3 +18700,17 @@ the Fintype instance + the 60k allowance - the diagnosed grind);
 the sweep's children grinding. (7) THE HICCUPS ASSESSMENT: no new
 hiccups. (8) THE LONG-HORIZON CHECK: no unsplit grinds.
 - No P vs NP claim. Circle unchanged.
+
+RUN 521 - THE SELF-AUDIT PROTOCOL RUN (the eight checks): (1) THE
+LANDING CHECK: the recent landings all banked through run 520's
+stamp; no new results. (2) THE BUNDLED-QUESTIONS SCAN: clean. (3)
+THE WATSON TRIGGER: not triggered (K7's grind PROGRESSING - each
+cycle narrowing; no direction questions). (4) THE FRESHNESS
+SELF-CHECK: the header 1-2 runs stale - WITHIN the threshold, no
+refresh. (5) THE PARALLEL-SLOT CHECK: the board 3 tracks (K7,
+Block5q, the sweep) + the landed pieces - no new spawns (the
+critical path is K7's landing). (6) THE TIME AUDIT: K7's
+diagnosed grind running; the sweep's children grinding. (7) THE
+HICCUPS ASSESSMENT: no new hiccups. (8) THE LONG-HORIZON CHECK:
+no unsplit grinds.
+- No P vs NP claim. Circle unchanged.

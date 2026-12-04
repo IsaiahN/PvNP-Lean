@@ -10,11 +10,16 @@ import Mathlib.Tactic
 set_option maxHeartbeats 100000000
 set_option maxRecDepth 100000
 
--- a probe: measure the kernel decide speed on list-heavy Bool work
-def probeList : List Nat := (List.range 6747).map (fun j => j % 7)
+-- probe B: walk-free form over ~1.1M pairs, ~20 steps each (~22M kernel steps)
+def probeSig : List Nat := (List.range 6747).map (fun j => j % 64)
+
+def probeZip : List (Nat × Nat) := (List.range 164).zip probeSig
 
 def probeCheck : Bool := (List.range 164).all (fun i =>
-  (List.range 6747).all (fun j => ((probeList.getD j 0) + i) % 3 == (j + i) % 3 || true))
+  (List.range 6747).all (fun j =>
+    let a := (probeZip.getD j (0, 0)).2
+    let b := (i + a) % 7
+    decide (b < 8)))
 
 theorem probeCheck_true : probeCheck = true := by decide
 

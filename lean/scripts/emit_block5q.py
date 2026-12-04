@@ -102,6 +102,11 @@ def emit(windows, sruns, iruns, outdir):
         bl(fire_pattern(m, sigpts6, 6)) for m in C6['base_masks'])
     subs['RESTSIG'] = ',\n    '.join(
         bl(fire_pattern(m, sigpts6, 6)) for m, _ in R6[2]['rest_list'])
+    # the DISTINCT fire-signature groups (the instrument's fire-set decomposition)
+    head_sigs = [tuple(fire_pattern(m, sigpts6, 6)) for m in C6['base_masks']]
+    rest_sigs = [tuple(fire_pattern(m, sigpts6, 6)) for m, _ in R6[2]['rest_list']]
+    subs['HSIGGRP6'] = ',\n    '.join(bl(g) for g in dict.fromkeys(head_sigs))
+    subs['RSIGGRP6'] = ',\n    '.join(bl(g) for g in dict.fromkeys(rest_sigs))
     f6s2 = [(hi, j) for hi, j, _ in R6[2]['F']]
     assert len(f6s2) == 2716, len(f6s2)
     subs['F6S2'] = ', '.join('(%d, %d)' % e for e in f6s2)

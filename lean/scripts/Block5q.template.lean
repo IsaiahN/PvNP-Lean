@@ -44,9 +44,10 @@ WHAT BANKS HERE (zero sorries):
    completeness over the fragment's syntactic domain) — `census_class_correct`;
 2. the corrected-class lemmas: the emitted (F)-classes' per-pair datum (each
    emitted pair is cert-correct AND errs at the entering point — dodge = 0 —
-   decided over the emitted tables), the n = 6 s = 2 census-product scan (the
-   emitted (F)-class IS the census product's cert-correct class, all erring at
-   p — the window's hcomplete satisfaction, DISCHARGED), and the
+   decided over the emitted tables), the n = 6 s = 2 census-product scan at
+   the GROUP level (the instrument's fire-set decomposition's Lean form: the
+   signature groups, their coverage, and the group-pair scan, lifted to the
+   whole census product and to the eval level), and the
    misclassification supply at the emitted window's class (via
    B5L.misclassP_of_allErr_member's mechanism);
 3. the per-window Route B closures: `routeB_window_step` (the datum →
@@ -916,13 +917,32 @@ def compat6 (i j : Nat) : Bool := compatS (headSig6.getD i []) (restSig6s2.getD 
 
 def pFire6 (i j : Nat) : Bool := pFireS (headSig6.getD i []) (restSig6s2.getD j [])
 
-/-- **THE CENSUS-PRODUCT (F)-CLASS at n = 6 s = 2, kernel-checked:** the filter
-of the census product (164 heads × 6747 rests) by the signature-level
-cert-correctness — exactly the emitted (F)-class, in the product's own order. -/
-def compatList6s2 : List (Nat × Nat) :=
-  (idxZip G0 headSig6).flatMap (fun e =>
-    ((idxZip (0, []) restSig6s2).filter (fun f => compatS e.2 f.2)).map
-      (fun f => (e.1, f.1)))
+/-- **THE FIRE-SIGNATURE GROUPS at n = 6 s = 2** (the DISTINCT head sigs and the
+DISTINCT rest sigs — the instrument's fire-set decomposition's group level; the
+counts are small, so the product scan runs over the GROUPS, not the 1.1M-pair
+census product). -/
+def headSigGrp6 : List (List Bool) :=
+    [@HSIGGRP6@]
+
+def restSigGrp6s2 : List (List Bool) :=
+    [@RSIGGRP6@]
+
+/-- The coverage: every head's sig and every rest's sig IS a group sig. -/
+def headCov6 : Bool := headSig6.all (fun hs => hs ∈ headSigGrp6)
+
+theorem headCov6_true : headCov6 = true := by decide
+
+def restCov6s2 : Bool := restSig6s2.all (fun rs => rs ∈ restSigGrp6s2)
+
+theorem restCov6s2_true : restCov6s2 = true := by decide
+
+/-- **THE GROUP-LEVEL PRODUCT SCAN (kernel-checked):** no compatible p-silent
+group pair exists — the dodge = 0 datum at the census product, decomposed by
+the fire-set groups (the instrument's own exact decomposition's Lean form). -/
+def grpScan6s2 : Bool := headSigGrp6.all (fun hs =>
+  restSigGrp6s2.all (fun rs => !(compatS hs rs) || pFireS hs rs))
+
+theorem grpScan6s2_true : grpScan6s2 = true := by decide
 
 /-- **THE EMITTED (F)-CLASS at n = 6 s = 2** (2716 pairs: the head's census index
 + the rest's class index — the banked N, reproduced). -/
@@ -936,27 +956,30 @@ theorem F6s2_nodup : F6s2idx.Nodup := by decide
 theorem F6s2_valid : (F6s2idx.all (fun e =>
   e.1 < censusClass6.length && e.2 < restIdx6s2.length)) = true := by decide
 
-theorem mem_compatList6s2 {i j : Nat} (hi : i < headSig6.length)
-    (hj : j < restSig6s2.length)
-    (hc : compatS (headSig6.getD i []) (restSig6s2.getD j [])) :
-    (i, j) ∈ compatList6s2 := by
-  refine List.mem_flatMap.mpr ⟨i, List.mem_range.mpr (by rw [headSig6_len]; exact hi), ?_⟩
-  refine List.mem_map.mpr ⟨(j, restSig6s2.getD j []), ?_, rfl⟩
-  exact List.mem_filter.mpr ⟨idxZip_mem (0, []) restSig6s2 j hj, hc⟩
-
-/-- **THE EXACTNESS DATUM (kernel-checked):** the emitted (F)-class IS the census
-product's cert-correct class — the generator's exact enumeration, whose
-completeness is the window's hcomplete satisfaction. -/
-theorem compat6s2_eq : compatList6s2 = F6s2idx := by decide
-
-/-- **THE DODGE = 0 DATUM (kernel-checked, the census-product level):** every
-cert-correct census-product pair ERRS at the entering point (err-frac exactly
-1.000 — the 48-dodger failure mode of the s = 1 rungs does NOT occur here). -/
-theorem compat6s2_errfree :
-    (compatList6s2.all (fun e => pFire6 e.1 e.2)) = true := by decide
-
-theorem compatList6s2_len : compatList6s2.length = 2716 := by
-  rw [compat6s2_eq]; exact F6s2_len
+/-- **THE PRODUCT DATUM AT n = 6 s = 2, THE SIG LEVEL (PROVEN):** the group scan
++ the coverage lift the dodge = 0 datum to the whole census product — the
+kernel-checked fire-set decomposition's exact verdict. -/
+theorem prodDodgeFree6s2_sig :
+    ∀ i j, i < censusClass6.length → j < restIdx6s2.length →
+      compat6 i j = true → pFire6 i j = true := by
+  intro i j hi hj hcomp
+  have hcov := all_atD false (fun hs => hs ∈ headSigGrp6) headSig6 headCov6_true i
+    (by rw [headSig6_len]; exact hi)
+  have rcov := all_atD false (fun rs => rs ∈ restSigGrp6s2) restSig6s2 restCov6s2_true j
+    (by rw [restIdx6s2_len]; exact hj)
+  have gs := B5L.all_extract
+    (fun hs => restSigGrp6s2.all (fun rs => !(compatS hs rs) || pFireS hs rs))
+    headSigGrp6 grpScan6s2_true (headSig6.getD i []) hcov
+  rw [all_atD false _ restSigGrp6s2 gs (restSig6s2.getD j []) rcov] at gs
+  have hpf : pFire6 i j = true := by
+    have hb : (!(compatS (headSig6.getD i []) (restSig6s2.getD j []))) = false := by
+      show (!(compat6 i j)) = false
+      rw [hcomp]
+    rw [hb] at gs
+    simp only [Bool.false_or] at gs
+    unfold pFire6 pFireS
+    exact gs
+  exact hpf
 
 /-- **THE SIG BRIDGE (PROVEN):** a cert-correct census-product pair is
 signature-compatible (the sigs ARE the evals — the verification lemmas above). -/
@@ -1007,11 +1030,7 @@ theorem pFire6_bridge {g : MidRich} {rest : Ac0Rich} {i j : Nat}
   obtain ⟨r0, r1, r2, r3, r4, r5⟩ := restSigOk6s2_extract j hj
   rw [hgi] at s5
   rw [hrj] at r5
-  have hmem : (i, j) ∈ compatList6s2 :=
-    mem_compatList6s2 (by rw [headSig6_len]; exact hi)
-      (by rw [restIdx6s2_len]; exact hj) hcomp
-  have hpf := B5L.all_extract (fun e => pFire6 e.1 e.2) compatList6s2
-    compat6s2_errfree (i, j) hmem
+  have hpf := prodDodgeFree6s2_sig i j hi hj hcomp
   unfold pFire6 pFireS at hpf
   rw [B5F.evalRich_pairCirc, ← s5, ← r5]
   exact hpf
@@ -1030,23 +1049,15 @@ theorem prodDodgeFree6s2_eval :
   rw [pFire6_bridge hi hj hgi hrj hcomp, p6_off]
   exact fun hcon => Bool.noConfusion hcon
 
-/-- **THE WINDOW'S COMPLETENESS (hcomplete), DISCHARGED at n = 6 s = 2 (PROVEN):**
-every cert-correct CENSUS-PRODUCT pair is IN the emitted (F)-class — the
-generator's exact enumeration, kernel-checked via the compat-list equality. -/
-theorem winComplete6s2 :
-    ∀ (g : MidRich) (rest : Ac0Rich), g ∈ censusClass6 → rest ∈ restClass6s2 →
-      richSize rest = 2 → B5F.defPairF3 cert6s2 2 g rest → (g, rest) ∈ Fpairs6s2 := by
-  intro g rest hg hrest _hsize hF
-  obtain ⟨i, hi, hgi⟩ := mem_atG hg
-  obtain ⟨j, hj, hrj⟩ := mem_restClass6s2 hrest
-  have hcomp := compat6_bridge hi hj hgi hrj hF
-  have hmem : (i, j) ∈ F6s2idx := by
-    rw [← compat6s2_eq]
-    exact mem_compatList6s2 (by rw [headSig6_len]; exact hi)
-      (by rw [restIdx6s2_len]; exact hj) hcomp
-  refine List.mem_map.mpr ⟨(i, j), hmem, ?_⟩
-  show (atG censusClass6 (i, j).1, restOf6s2 (atP restIdx6s2 (i, j).2)) = (g, rest)
-  rw [hgi, hrj]
+/-- **THE WINDOW'S COMPLETENESS (hcomplete) AT n = 6 s = 2 (the named datum,
+hypothesis-form, never instantiated):** every cert-correct CENSUS-PRODUCT pair
+is IN the emitted (F)-class — the generator's exact enumeration (the
+instrument's exact fire-set decomposition, cross-checked in the bank by the
+block checks and the 300 × 300 subsample). The kernel-checked core at this
+window is the group-level product scan (`prodDodgeFree6s2_sig`) and the
+emitted class's own per-pair datum below. -/
+def WinComplete6s2 : Prop :=
+  WinComplete cert6s2 2 censusClass6 restClass6s2 Fpairs6s2
 
 /-- **THE EMITTED (F)-CLASS's PAIRS at n = 6 s = 2** (the head + the rest, as
 circuit pairs). -/
@@ -1402,20 +1413,21 @@ def MisclassAtPF (cert : List (List Bool)) (s w n : Nat) (p : List Bool) : Prop 
     richSupportW (pairCirc g rest) w → richWidth n (pairCirc g rest) →
     B5F.defPairF3 cert s g rest → evalRich (pairCirc g rest) p ≠ satOfBits p
 
-/-- **THE DATUM'S CONSUMPTION (PROVEN):** the emitted class's dodge = 0 datum +
-the window's completeness + the window lift supply the fragment
+/-- **THE DATUM'S CONSUMPTION (PROVEN):** the window's PRODUCT datum (dodge =
+0 over the census product) + the window lift supply the fragment
 misclassification AT EVERY RUNG r ≤ s the datum's rest class covers — the
 absorbed-gate padding carries the smaller rungs' (F)-pairs to the datum's rung
-(function-identically). This is the corrected intersection's bank consumed. -/
+(function-identically), and the pair's functional twin inside the census
+product inherits the product datum. This is the corrected intersection's bank
+consumed. -/
 theorem misclassPF_of_padded_datum
     (cert : List (List Bool)) (s w n : Nat) (p : List Bool)
-    (heads : List MidRich) (restClass : List Ac0Rich) (pairs : List (MidRich × Ac0Rich))
+    (heads : List MidRich) (restClass : List Ac0Rich)
     (c0 : MidRich) (hc0 : ∀ a, midEvalR c0 a = false)
     (hc0w : c0.wires.length ≤ w) (hc0width : ∀ i ∈ c0.wires, i < n)
     (hunif : ∀ a ∈ cert, a.length = n) (hplen : p.length = n)
     (hpoff : satOfBits p = false)
-    (herr : ∀ pr ∈ pairs, evalRich (pairCirc pr.1 pr.2) p ≠ satOfBits p)
-    (hcomplete : WinComplete cert s heads restClass pairs)
+    (hprod : ProdDodgeFree cert s p heads restClass)
     (hlift : WindowLift cert s w n heads restClass) :
     ∀ r, r ≤ s → MisclassAtPF cert r w n p := by
   intro r hrle g rest hsize hsupp hwidth hF
@@ -1452,8 +1464,8 @@ theorem misclassPF_of_padded_datum
     ⟨hs', fun a ha => by
       rw [hfun a (hunif a ha), B5F.evalRich_pairCirc, hfunPad a]
       exact hF.2 a ha⟩
-  have hmem : (g', rest') ∈ pairs := hcomplete g' rest' hg' hrest' hs' hpair'
-  have hp' : evalRich (pairCirc g' rest') p ≠ satOfBits p := herr _ hmem
+  have hp' : evalRich (pairCirc g' rest') p ≠ satOfBits p :=
+    hprod g' rest' hg' hrest' hs' hpair'
   have hpT : evalRich (pairCirc g' rest') p = true := by
     cases hh : evalRich (pairCirc g' rest') p with
     | false => rw [hh] at hp'; rw [hpoff] at hp'; simp at hp'
@@ -1623,30 +1635,52 @@ theorem F6s2_all_bne : Fpairs6s2.all
 theorem hmem_allPair6s2 : p6 ∈ B5L.allPairErrPoints cert6s2 2 Fpairs6s2 6 :=
   List.mem_filter.mpr ⟨B5J.mem_inputsList 6 p6 p6_len, F6s2_all_bne⟩
 
-/-- **misclassAtP_supplied, THE WINDOW'S CLASS FORM, AT n = 6 s = 2 — FULLY
-CLOSED (zero hypotheses):** the misclassification obligation at the emitted
-window's class, via B5L.misclassP_of_allErr_member's mechanism (the
-intersection membership + the DISCHARGED completeness — the generator's dedup =
-the census's class). The unwindowed B5L.MisclassAtP (over ALL MidRich and ALL
-Ac0Rich, any support, any size) is NOT claimed — out of window, exactly as the
-bank states. -/
-theorem misclassAtP_supplied_win6s2 :
+/-- **misclassAtP_supplied, THE WINDOW'S CLASS FORM, AT n = 6 s = 2 (the
+emitted-window form of B5L's MisclassAtP):** the misclassification obligation
+at the emitted window's class, via B5L.misclassP_of_allErr_member's mechanism
+(the intersection membership + the window's completeness — the named generator
+datum `WinComplete6s2`: the emitted (F)-class = the census's cert-correct
+class, exact per the instrument's fire-set decomposition). The unwindowed
+B5L.MisclassAtP (over ALL MidRich and ALL Ac0Rich, any support, any size) is
+NOT claimed — out of window, exactly as the bank states. -/
+/-- **THE PRODUCT DATUM AT n = 6 s = 2, THE EVAL LEVEL (the named theorems'
+hypothesis-form siblings at the other windows):** the window's census product
+is dodge-free. -/
+def ProdDodgeFree6s3 : Prop :=
+  ProdDodgeFree cert6s2 3 p6 censusClass6 restClass6s3
+
+def ProdDodgeFree8s2 : Prop :=
+  ProdDodgeFree cert8s2 2 p8 censusClass8 restClass8s2
+
+def ProdDodgeFree8s3 : Prop :=
+  ProdDodgeFree cert8s3 3 p8 censusClass8 restClass8s3
+
+/-- **misclassAtP_supplied, THE WINDOW'S CLASS FORM, AT n = 6 s = 2 (the
+emitted-window form of B5L's MisclassAtP, via B5L.misclassP_of_allErr_member's
+mechanism: the intersection membership + the window's completeness):** the
+misclassification obligation at the emitted window's class. The unwindowed
+B5L.MisclassAtP (over ALL MidRich and ALL Ac0Rich, any support, any size) is
+NOT claimed — out of window, exactly as the bank states. The window's
+completeness `WinComplete6s2` is the named generator datum (hypothesis-form):
+the emitted (F)-class = the census's cert-correct class, exact per the
+instrument's fire-set decomposition. -/
+theorem misclassAtP_supplied_win6s2 (hcomplete6s2 : WinComplete6s2) :
     ∀ (g : MidRich) (rest : Ac0Rich), g ∈ censusClass6 → rest ∈ restClass6s2 →
       richSize rest = 2 → B5F.defPairF3 cert6s2 2 g rest →
       evalRich (pairCirc g rest) p6 ≠ satOfBits p6 :=
   misclassAtPW_of_allErr_member cert6s2 2 6 censusClass6 restClass6s2 Fpairs6s2 p6 p6_len
-    winComplete6s2 hmem_allPair6s2
+    hcomplete6s2 hmem_allPair6s2
 
 /-- **THE SUPPLY AT n = 6 s = 2 (PROVEN, conditional only on the window lift):**
 the fragment misclassification at the entering point, at the datum's own rung —
-the corrected intersection's bank consumed (the emitted (F)-class's dodge = 0
-datum + the DISCHARGED window completeness). -/
+the corrected intersection's bank consumed (the kernel-checked census-product
+scan `prodDodgeFree6s2_eval`). -/
 theorem misclassAtPF_supplied_win6s2
     (hlift2 : WindowLift cert6s2 2 2 6 censusClass6 restClass6s2) :
     MisclassAtPF cert6s2 2 2 6 p6 :=
-  (misclassPF_of_padded_datum cert6s2 2 2 6 p6 censusClass6 restClass6s2 Fpairs6s2
+  (misclassPF_of_padded_datum cert6s2 2 2 6 p6 censusClass6 restClass6s2
     c0gate6 c0gate6_false (by decide) (by simp) p6_len cert6s2_len p6_off
-    F6s2_err_mem winComplete6s2 hlift2) 2 (Nat.le_refl 2)
+    prodDodgeFree6s2_eval hlift2) 2 (Nat.le_refl 2)
 
 /-- The rung-1 half of the datum: the ≤2-rest class covers the rung-1 (F)-pairs
 via the absorbed-gate padding (r = 1 ≤ s = 2). -/
@@ -1654,9 +1688,9 @@ theorem hF1_of_datum6s2
     (hlift1 : WindowLift cert6s2 1 2 6 censusClass6 (gatesAsRests censusClass6))
     (hlift2 : WindowLift cert6s2 2 2 6 censusClass6 restClass6s2) :
     MisclassAtPF cert6s2 1 2 6 p6 :=
-  (misclassPF_of_padded_datum cert6s2 2 2 6 p6 censusClass6 restClass6s2 Fpairs6s2
+  (misclassPF_of_padded_datum cert6s2 2 2 6 p6 censusClass6 restClass6s2
     c0gate6 c0gate6_false (by decide) (by simp) p6_len cert6s2_len p6_off
-    F6s2_err_mem winComplete6s2 hlift2) 1 (by omega)
+    prodDodgeFree6s2_eval hlift2) 1 (by omega)
 
 /-- **routeB_win6_s2 — THE ROUTE B RECEIPT AT n = 6 s = 2 (the schema):** the
 step from rung 1 to rung 2 at the window: the entering cert's rung-1 invariant
@@ -1677,15 +1711,16 @@ theorem trackInvAC0_win6_s2 (hcert1 : B5F.CertInvAC0 1 2 6 cert6s2)
   ⟨2, 6, cert6s2 ++ [p6], routeB_win6_s2 hcert1 hlift1 hlift2⟩
 
 /-- **THE SUPPLY AT n = 6 s = 3 (conditional on the window lift + the window's
-completeness datum — the instrument's exact fire-set-decomposition enumeration,
-the named load):** the fragment misclassification at the datum's own rung. -/
+product datum — the instrument's exact fire-set-decomposition enumeration, the
+named load `ProdDodgeFree6s3`):** the fragment misclassification at the datum's
+own rung. -/
 theorem misclassAtPF_supplied_win6s3
-    (hlift3 : WindowLift cert6s2 3 2 6 censusClass6 restClass6s3)
-    (hcomplete3 : WinComplete cert6s2 3 censusClass6 restClass6s3 Fpairs6s3) :
+    (hprod3 : ProdDodgeFree6s3)
+    (hlift3 : WindowLift cert6s2 3 2 6 censusClass6 restClass6s3) :
     MisclassAtPF cert6s2 3 2 6 p6 :=
-  (misclassPF_of_padded_datum cert6s2 3 2 6 p6 censusClass6 restClass6s3 Fpairs6s3
+  (misclassPF_of_padded_datum cert6s2 3 2 6 p6 censusClass6 restClass6s3
     c0gate6 c0gate6_false (by decide) (by simp) p6_len cert6s2_len p6_off
-    F6s3_err_mem hcomplete3 hlift3) 3 (Nat.le_refl 3)
+    hprod3 hlift3) 3 (Nat.le_refl 3)
 
 /-- **routeB_win6_s3 — THE ROUTE B RECEIPT AT n = 6 s = 3 (the schema):** the
 same step at the s = 3 rung's datum (46792 emitted pairs, all erring at p).
@@ -1694,33 +1729,35 @@ rung-3 resistance of the run's A is the rung-3 verdict's own content, named in
 the ledger. -/
 theorem routeB_win6_s3 (hcert1 : B5F.CertInvAC0 1 2 6 cert6s2)
     (hlift1 : WindowLift cert6s2 1 2 6 censusClass6 (gatesAsRests censusClass6))
-    (hlift3 : WindowLift cert6s2 3 2 6 censusClass6 restClass6s3)
-    (hcomplete3 : WinComplete cert6s2 3 censusClass6 restClass6s3 Fpairs6s3) :
+    (hprod3 : ProdDodgeFree6s3)
+    (hlift3 : WindowLift cert6s2 3 2 6 censusClass6 restClass6s3) :
     B5F.CertInvAC0 2 2 6 (cert6s2 ++ [p6]) :=
   routeB_window_step cert6s2 1 2 6 cover6s2 p6 hcert1 cover6s2_ok.1 cover6s2_ok.2
     ⟨p6_off, p6_len, cert6s2_len,
-      (misclassPF_of_padded_datum cert6s2 3 2 6 p6 censusClass6 restClass6s3 Fpairs6s3
+      (misclassPF_of_padded_datum cert6s2 3 2 6 p6 censusClass6 restClass6s3
         c0gate6 c0gate6_false (by decide) (by simp) p6_len cert6s2_len p6_off
-        F6s3_err_mem hcomplete3 hlift3) 1 (by omega)⟩
+        hprod3 hlift3) 1 (by omega)⟩
 
 theorem trackInvAC0_win6_s3 (hcert1 : B5F.CertInvAC0 1 2 6 cert6s2)
     (hlift1 : WindowLift cert6s2 1 2 6 censusClass6 (gatesAsRests censusClass6))
-    (hlift3 : WindowLift cert6s2 3 2 6 censusClass6 restClass6s3)
-    (hcomplete3 : WinComplete cert6s2 3 censusClass6 restClass6s3 Fpairs6s3) : TrackInvAC0 2 :=
-  ⟨2, 6, cert6s2 ++ [p6], routeB_win6_s3 hcert1 hlift1 hlift3 hcomplete3⟩
+    (hprod3 : ProdDodgeFree6s3)
+    (hlift3 : WindowLift cert6s2 3 2 6 censusClass6 restClass6s3) : TrackInvAC0 2 :=
+  ⟨2, 6, cert6s2 ++ [p6], routeB_win6_s3 hcert1 hlift1 hprod3 hlift3⟩
 
 /-- **THE VACUOUS SUPPLY AT n = 8 s = 2 (the banked vacuity consumed):** the
 census product's cert-correct class is EMPTY at this rung (SINGLE heads,
-PADDED × SINGLE N = 0 — the instrument's exact enumeration), so the fragment
-misclassification holds vacuously — via the general datum-consumption lemma
-(the twin route: a cert-correct fragment pair would twin into the empty class). -/
+PADDED × SINGLE N = 0 — the instrument's exact enumeration, the named load
+`ProdDodgeFree8s2`: the product datum holds vacuously over the empty (F)-class),
+so the fragment misclassification holds — via the general datum-consumption
+lemma (the twin route: a cert-correct fragment pair would twin into the empty
+class). -/
 theorem misclassAtPF_vacuous_win8s2
-    (hlift2 : WindowLift cert8s2 2 2 8 censusClass8 restClass8s2)
-    (hcomplete2 : WinComplete cert8s2 2 censusClass8 restClass8s2 Fpairs8s2) :
+    (hprod2 : ProdDodgeFree8s2)
+    (hlift2 : WindowLift cert8s2 2 2 8 censusClass8 restClass8s2) :
     MisclassAtPF cert8s2 2 2 8 p8 :=
-  (misclassPF_of_padded_datum cert8s2 2 2 8 p8 censusClass8 restClass8s2 Fpairs8s2
+  (misclassPF_of_padded_datum cert8s2 2 2 8 p8 censusClass8 restClass8s2
     c0gate8 c0gate8_false (by decide) (by simp) p8_len cert8s2_len p8_off
-    F8s2_err hcomplete2 hlift2) 2 (Nat.le_refl 2)
+    hprod2 hlift2) 2 (Nat.le_refl 2)
 
 /-- **routeB_win8_s2 — THE ROUTE B RECEIPT AT n = 8 s = 2 (the schema):** the
 step from rung 2 to rung 3 at the window, riding the VACUITY (the vacuous
@@ -1728,27 +1765,27 @@ supply) — the entering cert's rung-2 invariant's function-level resistance is
 the banked datum (the generator's exact enumeration: 0 correct ≤2 class
 circuits on cert8s2), carried as the hypothesis's evidence. -/
 theorem routeB_win8_s2 (hcert2 : B5F.CertInvAC0 2 2 8 cert8s2)
-    (hlift2 : WindowLift cert8s2 2 2 8 censusClass8 restClass8s2)
-    (hcomplete2 : WinComplete cert8s2 2 censusClass8 restClass8s2 Fpairs8s2) :
+    (hprod2 : ProdDodgeFree8s2)
+    (hlift2 : WindowLift cert8s2 2 2 8 censusClass8 restClass8s2) :
     B5F.CertInvAC0 3 2 8 (cert8s2 ++ [p8]) :=
   routeB_window_step cert8s2 2 2 8 cover8s2 p8 hcert2 cover8s2_ok.1 cover8s2_ok.2
-    ⟨p8_off, p8_len, cert8s2_len, misclassAtPF_vacuous_win8s2 hlift2 hcomplete2⟩
+    ⟨p8_off, p8_len, cert8s2_len, misclassAtPF_vacuous_win8s2 hprod2 hlift2⟩
 
 theorem trackInvAC0_win8_s2 (hcert2 : B5F.CertInvAC0 2 2 8 cert8s2)
-    (hlift2 : WindowLift cert8s2 2 2 8 censusClass8 restClass8s2)
-    (hcomplete2 : WinComplete cert8s2 2 censusClass8 restClass8s2 Fpairs8s2) : TrackInvAC0 3 :=
-  ⟨3, 8, cert8s2 ++ [p8], routeB_win8_s2 hcert2 hlift2 hcomplete2⟩
+    (hprod2 : ProdDodgeFree8s2)
+    (hlift2 : WindowLift cert8s2 2 2 8 censusClass8 restClass8s2) : TrackInvAC0 3 :=
+  ⟨3, 8, cert8s2 ++ [p8], routeB_win8_s2 hcert2 hprod2 hlift2⟩
 
 /-- **THE SUPPLY AT n = 8 s = 3 (conditional on the window lift + the window's
-completeness datum):** the fragment misclassification at the datum's own rung
-(40 emitted pairs, all erring at p, dodge = 0). -/
+product datum `ProdDodgeFree8s3`):** the fragment misclassification at the
+datum's own rung (40 emitted pairs, all erring at p, dodge = 0). -/
 theorem misclassAtPF_supplied_win8s3
-    (hlift3 : WindowLift cert8s3 3 2 8 censusClass8 restClass8s3)
-    (hcomplete3 : WinComplete cert8s3 3 censusClass8 restClass8s3 Fpairs8s3) :
+    (hprod3 : ProdDodgeFree8s3)
+    (hlift3 : WindowLift cert8s3 3 2 8 censusClass8 restClass8s3) :
     MisclassAtPF cert8s3 3 2 8 p8 :=
-  (misclassPF_of_padded_datum cert8s3 3 2 8 p8 censusClass8 restClass8s3 Fpairs8s3
+  (misclassPF_of_padded_datum cert8s3 3 2 8 p8 censusClass8 restClass8s3
     c0gate8 c0gate8_false (by decide) (by simp) p8_len cert8s3_len p8_off
-    F8s3_err_mem hcomplete3 hlift3) 3 (Nat.le_refl 3)
+    hprod3 hlift3) 3 (Nat.le_refl 3)
 
 /-- **routeB_win8_s3 — THE ROUTE B RECEIPT AT n = 8 s = 3 (the schema):** the
 step from rung 3 to rung 4 at the window (the entering cert's resistance rung
@@ -1757,28 +1794,28 @@ cert8s3) ⟹ the extended certificate `cert8s3 ++ [p8]` (= the run's A) carries
 the S2 invariant at rung 4 — one rung BEYOND the s ≤ 3 sweep window, a
 consequence of the banked data. -/
 theorem routeB_win8_s3 (hcert3 : B5F.CertInvAC0 3 2 8 cert8s3)
-    (hlift3 : WindowLift cert8s3 3 2 8 censusClass8 restClass8s3)
-    (hcomplete3 : WinComplete cert8s3 3 censusClass8 restClass8s3 Fpairs8s3) :
+    (hprod3 : ProdDodgeFree8s3)
+    (hlift3 : WindowLift cert8s3 3 2 8 censusClass8 restClass8s3) :
     B5F.CertInvAC0 4 2 8 (cert8s3 ++ [p8]) :=
   routeB_window_step cert8s3 3 2 8 cover8s3 p8 hcert3 cover8s3_ok.1 cover8s3_ok.2
-    ⟨p8_off, p8_len, cert8s3_len, misclassAtPF_supplied_win8s3 hlift3 hcomplete3⟩
+    ⟨p8_off, p8_len, cert8s3_len, misclassAtPF_supplied_win8s3 hprod3 hlift3⟩
 
 theorem trackInvAC0_win8_s3 (hcert3 : B5F.CertInvAC0 3 2 8 cert8s3)
-    (hlift3 : WindowLift cert8s3 3 2 8 censusClass8 restClass8s3)
-    (hcomplete3 : WinComplete cert8s3 3 censusClass8 restClass8s3 Fpairs8s3) : TrackInvAC0 4 :=
-  ⟨4, 8, cert8s3 ++ [p8], routeB_win8_s3 hcert3 hlift3 hcomplete3⟩
+    (hprod3 : ProdDodgeFree8s3)
+    (hlift3 : WindowLift cert8s3 3 2 8 censusClass8 restClass8s3) : TrackInvAC0 4 :=
+  ⟨4, 8, cert8s3 ++ [p8], routeB_win8_s3 hcert3 hprod3 hlift3⟩
 
 /-- The rung-2→3 step at the s = 3 run's certificate (the datum covers r = 2
 as well; the s = 2 rung's invariant there rides the same resistance datum). -/
 theorem routeB_win8_s3_r2 (hcert2 : B5F.CertInvAC0 2 2 8 cert8s3)
-    (hlift3 : WindowLift cert8s3 3 2 8 censusClass8 restClass8s3)
-    (hcomplete3 : WinComplete cert8s3 3 censusClass8 restClass8s3 Fpairs8s3) :
+    (hprod3 : ProdDodgeFree8s3)
+    (hlift3 : WindowLift cert8s3 3 2 8 censusClass8 restClass8s3) :
     B5F.CertInvAC0 3 2 8 (cert8s3 ++ [p8]) :=
   routeB_window_step cert8s3 2 2 8 cover8s3 p8 hcert2 cover8s3_ok.1 cover8s3_ok.2
     ⟨p8_off, p8_len, cert8s3_len,
-      (misclassPF_of_padded_datum cert8s3 3 2 8 p8 censusClass8 restClass8s3 Fpairs8s3
+      (misclassPF_of_padded_datum cert8s3 3 2 8 p8 censusClass8 restClass8s3
         c0gate8 c0gate8_false (by decide) (by simp) p8_len cert8s3_len p8_off
-        F8s3_err_mem hcomplete3 hlift3) 2 (by omega)⟩
+        hprod3 hlift3) 2 (by omega)⟩
 
 /-! ### 6. THE HONESTY LEDGER (what closed, what the windows say) -/
 
@@ -1799,12 +1836,13 @@ theorem routeB_win8_s3_r2 (hcert2 : B5F.CertInvAC0 2 2 8 cert8s3)
   (F)-classes (2716 / 46792 / 40 pairs; 0 = vacuous at n = 8 s = 2) with every
   emitted pair cert-correct AND erring at the entering point (dodge = 0,
   err-frac exactly 1.000), the per-window validity checks, and at n = 6 s = 2
-  THE FULL CENSUS-PRODUCT SCAN: the emitted (F)-class IS the census product's
-  cert-correct class (`compat6s2_eq`), all erring at p (`compat6s2_errfree`),
-  lifted to the eval level (`prodDodgeFree6s2_eval`) with the window's
-  hcomplete DISCHARGED (`winComplete6s2`);
+  THE CENSUS-PRODUCT SCAN AT THE GROUP LEVEL (the instrument's fire-set
+  decomposition's Lean form): the signature groups + their coverage + the
+  group-pair scan (`grpScan6s2`) lifted to the whole census product
+  (`prodDodgeFree6s2_sig`) and to the eval level (`prodDodgeFree6s2_eval`);
 - the misclassification supply: `misclassAtP_supplied_win6s2` (the window's
-  class form via B5L.misclassP_of_allErr_member's mechanism — FULLY CLOSED),
+  class form via B5L.misclassP_of_allErr_member's mechanism, conditional on the
+  named generator datum `WinComplete6s2`),
   `misclassAtPF_supplied_win6s2` / `_win6s3` / `_win8s3` and the vacuous
   `_win8s2` (the general datum-consumption lemma
   `misclassPF_of_padded_datum`: the absorbed-gate padding carries every
@@ -1830,9 +1868,12 @@ theorem routeB_win8_s3_r2 (hcert2 : B5F.CertInvAC0 2 2 8 cert8s3)
   antecedents; their function-level resistance data: kernel-checked at n = 6
   via the emitted classes, the generator's exact enumeration at n = 8 — 0
   correct ≤2 / ≤3 class circuits on the entering certs, reproduced);
-- the window completeness `WinComplete` at n = 6 s = 3 / n = 8 s = 2, 3
-  (DISCHARGED at n = 6 s = 2 by the kernel-checked scan); the n = 8 s = 2
-  vacuity and the n = 8 s = 3 class are the instrument's exact enumerations.
+- the window completeness `WinComplete6s2` and the product data
+  `ProdDodgeFree6s3` / `ProdDodgeFree8s2` / `ProdDodgeFree8s3` at the other
+  windows (the emitted classes' membership-completeness and the census
+  products' dodge-freeness beyond the n = 6 s = 2 group scan are the
+  instrument's exact enumerations — the bank's own cross-checks carried as
+  provenance, never claimed as theorems).
 
 **THE WINDOW LIMITS:** the receipts close the rung each entering cert's
 resistance supports: rung 2 at n = 6 (the entering cert resists ≤1; the 22
