@@ -16966,3 +16966,21 @@ SPEED WILL CONTRAST AGAINST (the greedy-first should cut the
 per-step cost to ~the build+LP+errs ~5s when the greedy succeeds).
 K6 + S3-D2 + DOCS3 in flight.
 - No P vs NP claim. Circle unchanged.
+
+RUN 472 - THE HEARTBEAT REFRESHED (the user's audit request): the audit
+found FOUR stale counts since the last refresh (S3-D1 landed + the
+containment surprise -> S3-D2 in flight; the greedy-first patch +
+the 4th relaunch; PROBE's baseline confirmed; the three new spawns
+(DAGSWEEP/S2REFORM/DOCS3)). THE NEW HEARTBEAT:
+aut_23e80d2cb001sJuTJbuk5LDPt7 (20-min, next fire 19:02) carries
+the CURRENT state: the containment surprise banked (the depth does
+not cross; the sharing is the new content); the sweep's machinery
+patched (the greedy-first accelerator; the 4th relaunch; the
+expected pace the rungs from days to ~hours); PROBE's baseline
+confirmed (the OLD code: the MILP ~95%, the ~43h/rung projection -
+the contrast datum); the lanes (K6 the LP formalization; S3-D2 the
+sharing test; DAGSWEEP the S3-D3 census; S2REFORM the S2
+discharge's reformulation; DOCS3 the refresh); the spawn rules;
+the direction protocol; the disciplines. ALL FIVE predecessors
+deleted - ONE live heartbeat, fully current.
+- No P vs NP claim. Circle unchanged.
