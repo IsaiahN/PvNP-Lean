@@ -16697,3 +16697,35 @@ packaging + the conditional closure. THE PARALLEL LEDGER: K6 (the
 LP formalization) + N12N10 + BR3-D + the sweep - FOUR tracks; the
 census gate no longer blocks anything.
 - No P vs NP claim. Circle unchanged.
+
+RUN 462 - SUBAGENT N12N10 LANDED (verified by the MAIN: ReceiptTau12
+exit 0 AND ReceiptTau10 exit 0, both zero sorries): THE CLASS PROOF
+IS COMPLETE - THE WINDOW->RECEIPT CONVERSION PROVEN AT THREE WINDOWS
+(14, 12, 10), INCLUDING THE SCALED FRACTIONAL-DUAL MACHINERY. WHAT
+LANDED: (1) WeakDualExt.lean (new, kernel-checked): the 3-way
+betweenness Btwn3 + covers_inter3, the scaled load lemma
+wtLoad_le_two, the scaled counting + WeakDualCert2, the
+unconditional glue err_unconditional_of; (2) THE HONEST RUNG
+CHOICES: n=12 s=9 (all-1 dual, mass 10 > 9, the pair coverage
+45/45 = 1.0000) AND s=10 (THE DUAL IS FRACTIONAL - nu* = 10.5,
+halved on 5 points - the scaled x2 machinery: weights {1,2}, mass
+21 > 20); n=10: rung_n10_results.jsonl DOES NOT EXIST (the honest
+data gap found) - the only n=10 row with dual weights is the s=12
+WITNESS row in rung12_certificate.json (fractional, nu* = 12.5,
+cross-checked against the shape catalog's s=12 A-set - exact match)
+- scaled x2 (mass 25 > 24): TAU(10) >= 13 AT THIS CERTIFICATE (a NEW
+edge datum); (3) THE F-DATUMS REPORTED NOT HIDDEN: at both scaled
+rungs the pairwise hypothesis is INCOMPLETE (5 uncovered pairs at
+n=12 s=10; 12 at n=10 s=12 - all weight-1+weight-1 pairs whose
+co-cubes are OFF-free) - the receipts use the HEAVY-PAIR +
+LIGHT-TRIPLE datum instead (the 3-way co-cube witnesses: 68/68
+bracketed + 10/10 at n=12; 98/98 + 165/165 at n=10); (4) THE
+INDEPENDENT BRUTE-FORCE CENSUS over all 3^n admissible cubes agrees
+(max load 2) - no solver-trusted numbers; (5) THE RECEIPTS: every
+9-term DNF errs on A12; every 10-term DNF errs on A12; every 12-term
+DNF errs on A10 - the standard axioms only. THE MACHINERY NOW
+HANDLES BOTH INTEGRAL AND FRACTIONAL DUALS - the s-climb's
+certification complete. THE PARALLEL LEDGER: K6 (the LP
+formalization) + BR3-D (the S2 invariant-side) + the sweep - THREE
+tracks; the pipeline's next instances queue on the sweep's rows.
+- No P vs NP claim. Circle unchanged.
