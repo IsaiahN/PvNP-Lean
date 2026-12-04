@@ -20801,3 +20801,30 @@ SCAFFOLD DELIBERATELY ABSENT (the frontier is experiments, not
 pre-built programs) - load up the transport attempt first when
 the toy body closes.
 - No P vs NP claim. Circle unchanged.
+
+RUN 580 - TWO RULINGS BANKED (the user's questions). (1) IS
+BLOCK5Q PARALLELIZABLE? PARTLY - AND ALREADY: the 19 ProbeQ_*.lean
+files are the window-level parallelization (and the crash-
+resilience units); a single window's decide elaboration and the
+final full-file verification are INHERENTLY SERIAL kernel work -
+more cores cannot speed them, only the memory budget can (now 30
+GB). Right now ONE lean at 19.9 GB - a second concurrent probe
+would approach the 12 GB free-RAM floor for little gain, so the
+session's sequential heavy compile is the correct allocation.
+(2) IF THE PROOF COMPLETES AT KERNEL LEVEL, WHY WANT THE s=#
+SWEEPS? NOT FOR VALIDATION: Fig 1 :23-27 "The ground enters as
+the only metric... A frame cannot score itself with a quantity it
+also produces" - the sweep's rows are frame-internal; Fig 10
+:42-43 "A verifier that can reconstruct the claim cannot verify
+it" - the kernel is the verifier, the instrument is not a second
+one; Fig 2 :40 agreement between frames sharing an evidence pool
+is worthless - the sweep and the toy proof draw on the SAME toy
+encoding, so their agreement is one pool talking; Fig 5 :49
+"Machinery firing is not the milestone." Legitimate post-proof
+uses: (a) a GENUINELY independent replication (different encoding,
+instrument, anchor - supercomputers elsewhere, exactly the
+standing rule); (b) new-question data for the frontier (not
+validation); (c) paper context beside the theorem, never beneath
+it. NONE needed for correctness. The sweep stays parked after
+the proof too unless the user says otherwise with a non-
+validation reason. NO P vs NP claim. Circle unchanged.
