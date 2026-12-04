@@ -16883,3 +16883,34 @@ open piece). S3-D1's EVOLUTION DATUM: the boundary->beyond-tip
 progression is the shape the depth-4 instrument generates. THE
 PARALLEL LEDGER: K6 + S3-D1 + PROBE + the sweep - FOUR tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 469 - THE MILP DOMINANCE FOUND AND THE GREEDY-FIRST PATCH LANDED
+(the third instrument patch, the biggest throughput fix yet): (1)
+PROBE'S PER-STEP PROFILE (the first 4 instrumented steps at n=16
+s=24): THE COVER MILP DOMINATES AT 96-98% OF EVERY STEP (130.6s,
+32.2s, 74.0s, 42.5s per step); the LP relaxation is essentially
+free (~0.1s/step), the incidence build ~1-2s - the children's
+256+ CPU-minutes were sitting inside integer_cover's HiGHS MILP;
+the errs count shrinks slowly (31927 -> 14889 in 4 steps) -> the
+crude projection: a 1200-step rung at ~15-25 HOURS if flat, DAYS
+with the A-size growth - the victory lap at the old machinery =
+WEEKS. (2) THE PATCH (rung_npar.py's integer_cover): the
+GREEDY-FIRST ACCELERATOR (the s2_sweep's validated pattern): the
+errs step needs A VALID s-cover, NOT the minimal one - the greedy
+(vectorized: per iteration pick the admissible pattern covering
+the most uncovered ON points, ~ms per iteration) runs first; the
+MILP runs ONLY when the greedy fails (certifying no s-cover
+exists -> the WITNESS verdict, unchanged semantics). The LP's nu*
+(the WITNESS test) computed before integer_cover, untouched; the
+recorded cover may be non-minimal - the errs-set depends on the
+cover's PREDICTION not its minimality (the falsifiers check the
+LP's verdicts, unchanged). THE EXPECTED THROUGHPUT: the rungs
+from days to ~hours. (3) THE RELAUNCH: the sweep's tree killed
+(the 4th launch; the in-flight grind sacrificed for the ~10x
+throughput - at the old pace the 9 rungs = weeks, at the patched
+pace = hours-to-a-day), relaunched DETACHED at 3 workers with the
+patched machinery (one 733 MB process at the 10s check). (4) THE
+PROBE KEEPS RUNNING (PID 9096, the OLD code at s=24) - its
+remaining run is the BASELINE datum (the old machinery's
+full-rung cost, the contrast with the patched children's speed).
+- No P vs NP claim. Circle unchanged.
