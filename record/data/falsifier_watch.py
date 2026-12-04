@@ -50,7 +50,9 @@ def fire(fid, s, detail):
 prev = None
 for r in rows:
     s, verdict, nu = r["s"], r.get("verdict", ""), r.get("nu")
-    on, off, a_size = r.get("on", 0), r.get("off", 0), r.get("A") or r.get("A_size") or 0
+    on, off = r.get("on", 0), r.get("off", 0)
+    a_raw = r.get("A")
+    a_size = len(a_raw) if isinstance(a_raw, list) else (a_raw if isinstance(a_raw, (int, float)) else 0)
     s_ref = r.get("s_ref", s)
     sep = r.get("sep") or []
 

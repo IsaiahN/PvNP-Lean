@@ -17755,3 +17755,38 @@ class-specific or STRUCTURAL). THE PARALLEL LEDGER: K7 + Block5k +
 Block5m/n/o + DNF-INTERSECTION + the sweep (3 workers) - the
 decisive contact for step 2's attack in flight.
 - No P vs NP claim. Circle unchanged.
+
+RUN 493B - THE RECOVERED ROWS' ANALYSES: THE DEEP-RUNG DATUM (the
+recovered s=1..24+ rows: 29 rows at the canonical path, the
+OUTPATH-literal rows NEVER LOST - N16PAIRWISE found them; the
+schema fixes applied to both watchers via the script-file
+procedure; the watchers now run): (1) THE FALSIFIER WATCH'S 26
+FIRES ACROSS THE DEEP RUNGS: F4 REPEATEDLY (the ON jumps +12, +17,
++3, +4, +5, +4 at s=19-24 - THE GROWTH ACCELERATES PAST +1-PER-RUNG
+AT DEPTH - the +1-per-rung track's simple form FALSIFIED AT SCALE);
+F6 (the support-count stalls); F3a (the OFF-band at the shallow
+rungs); nu* = 24.5 AT s=24 (THE FRACTIONAL REGIME PERSISTS AT
+DEPTH - the s+0.5 form at the deep rungs!); (2) D16'S TOWER-DEPTH
+LAW ACROSS THE RECOVERED RUNGS: 2k_deep REGRESSED SOMEWHERE (the
+2->4->6->8->10->12->14 climb then the 14/10 oscillation at the deep
+rungs - F-RELEVANT); THE ON-COUNT LAW: on(s) did NOT grow >= 1
+every rung (the deltas [.., -4, 7, -6, 10, -9, 12, -11, 17, 3, 4,
+5, 4] - THE OSCILLATING GROWTH AT DEPTH - F-relevant); 33 falsifier
+fires total banked in d16_analyzer_results.json (29 rows); (3) THE
+HICCUP DIAGNOSIS (the tether, per the user's heartbeat-task
+directive): THE THREE HICCUPS' ROOT CAUSES ALL THE SAME CLASS - the
+channel drift (Fig 10:24 "the ground does not decay, the channel
+does"): (a) the OUTPATH literal-string bug (the rows written to
+the wrong channel - the downstream links starved, Fig 3's chain);
+(b) the sync wipe (the workspace master vs the repo copy: two
+frames, one field, no shared reading - Fig 10's seam; the
+convention hardened = the fix); (c) THE DEFEATS3 MISREADING (the
+instruments' paraphrase drifted from the banked definition - THE
+ANCHOR DISCIPLINE: the banked definition is the ground, the
+instrument's reading must range against it; the intersection
+check's banked negative is PREMATURE - the wrong pair class
+checked: defeats3 is the CERT-CORRECT form (forall-equality), NOT
+the errs-form the check used). THE HEARTBEAT TASK ADDED: the
+per-beat hiccups assessment (each hiccup's tether diagnosis + the
+fix class) - the standing task.
+- No P vs NP claim. Circle unchanged.

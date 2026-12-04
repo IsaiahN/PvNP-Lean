@@ -217,17 +217,6 @@ def main():
 
     for run in runs:
         n, s = run["n"], run["s"]
-        if n == 8 and s == 3:
-            out["runs"].append({"n": n, "s": s, "steps": [],
-                                "skipped": "the (F)-pair class at this rung needs "
-                                           "the level<=4 OR-functions (~3*10^8 "
-                                           "combinations at n=8) - out of this "
-                                           "session's budget; the instrument's "
-                                           "next opener (banked negative or the "
-                                           "wider check, either way named, never "
-                                           "assumed)"})
-            print(f"== rung n=8,s=3: SKIPPED (level-4 class too large) ==", flush=True)
-            continue
         A = run["A"]
         events = run["cover_events"]
         tag = f"n={n},s={s}"
