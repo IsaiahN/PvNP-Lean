@@ -19001,3 +19001,28 @@ re-scope (s >= 2 + the track's own family, the s=1 wall named).
 THE LANES: K7 (the final verification compile) + Block5q
 (S2-ROUTEB) + the sweep (3 workers).
 - No P vs NP claim. Circle unchanged.
+
+RUN 528 - THE SELF-AUDIT PROTOCOL RUN (the eight checks) + THE
+HEARTBEAT REFRESHED (the freshness self-check fired: the header
+run 522 vs the record 527 - >3 stale): (1) THE LANDING CHECK: G1
+LANDED AND BANKED (Block5v verified exit 0, run 527); DAG-CENSUS-
+EXT LANDED AND BANKED (28 rungs, run 526); K7 + Block5q in
+flight. (2) THE BUNDLED-QUESTIONS SCAN: clean. (3) THE WATSON
+TRIGGER: not triggered (K7's grind located and progressing). (4)
+THE FRESHNESS SELF-CHECK FIRED -> THE HEARTBEAT REFRESHED:
+aut_23fc99b41001FV6AMafsWapLhM (20-min, next fire 01:01) carries
+the state through run 527 (G1's class-exact upgrade; DAG-CENSUS-
+EXT's three verdicts; the forall-discharge's split decision;
+Docs-5's third sync-hazard fire + the post-fix commit check;
+G2-prep spawned). (5) THE PARALLEL-SLOT CHECK: G1's landing freed
+a slot -> G2-PREP ARMED (ses_dc0371bc3ffeltozDZEUoUOfzw: the
+MidRich leaf-semantics pin - the GATE before G2 formalizes; the
+(6,1) ledger mismatch's resolution; the miniature re-run under
+the pinned semantics; g2_leaf_pin.json). (6) THE TIME AUDIT: K7's
+port-alignment grind legitimate (the located form-alignment); the
+sweep brute-force. (7) THE HICCUPS ASSESSMENT: no new hiccups.
+(8) THE LONG-HORIZON CHECK: no unsplit grinds. THE BOARD: K7 +
+Block5q + G2-PREP + the sweep (3 workers) - four tracks; the
+frontier's pieces 2-4 hold their receipts; G2's Lean session
+gates on the pin's landing.
+- No P vs NP claim. Circle unchanged.
