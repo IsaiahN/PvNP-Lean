@@ -1,0 +1,6663 @@
+{
+ "meta": {
+  "instrument": "intersection_check.py - Q1b's contact event: the (F)-pairs' err-points x the cover's errs-set at the s2_sweep census rungs (n = 6/8, s = 1..3)",
+  "consumption_reading": "the theorem-consumption analogue: like stall_failure_explained_lp_Q consuming the Q-certificate at the witness's own p (the entering point's construction), this checks the misclassification obligation at the COMPUTED errs point (firstErr, B5L.firstErr_in_errsPoints) and over the whole errs-set (B5L.IntersectNonempty)",
+  "pair_sample": "rests = the class members (richSize <= the rung's budget s, deduped by OR-function, minimal-richSize reps) that DEFEAT cert (errs at some cert point - defeats3's existential form); heads = the class members with richSize <= the budget; the pair (g, rest)'s value = rest OR g (B5L.pairCirc_eval_or); the pair errs iff the combined != satOfBits; the pair set is the cross product, aggregated per point (never materialized)",
+  "variants": "FULL = heads over the whole <=s class; SINGLE = heads over single gates only (Lean's MidRich head quantifier); FULL's pair set contains SINGLE's, so FULL-nonempty implies SINGLE-nonempty and SINGLE-empty implies FULL-empty",
+  "cover_forms": "RUNG-UNION = the OR over ALL recorded cover_events' gates (the loop's running predictor at the rung's end); FINAL-STEP = the last cover_event's own cover (cert-correct on the entering certificate; its firstErr = the last appended point - the freshness-faithful form)",
+  "honesty": "FILTER instrument at the census scope; the pairs are a SAMPLE of the (F)-pairs; hcomplete (B5L.misclassP_of_allErr_member's completeness hypothesis) is NOT satisfied by a sample - every verdict is PER-SAMPLE, stated as such: NONEMPTY = the constructive route's datum AT THE SAMPLE (the S2 Route B viable at the sample, never a proof); EMPTY = the banked negative naming the dodgers. The sample's rest-defeats-cert condition and Lean's pair-defeats-cert (defPairF3) are incomparable - the verdict is about THIS sample. The size-s syntactic rest quantifier is exact over the deduped <=s class via the absorbed-gate padding closure. NO P vs NP claim anywhere.",
+  "runtime_total_s": 13.3
+ },
+ "runs": [
+  {
+   "n": 6,
+   "s": 1,
+   "s2_verdict": "WITNESS (nu* = 2.000 > 1)",
+   "A": [
+    "010000",
+    "000000",
+    "100000",
+    "101000"
+   ],
+   "cert_size": 4,
+   "class_members": 164,
+   "single_gates": 164,
+   "census_match": true,
+   "labels_match_A_on_off": true,
+   "per_event_firstErr_matches_A": true,
+   "rests_defeating_cert": 164,
+   "heads_FULL": 164,
+   "heads_SINGLE": 164,
+   "implied_pair_sample_FULL": 26896,
+   "implied_pair_sample_SINGLE": 26896,
+   "cover_events": 3,
+   "cover_gates_total": 3,
+   "RUNG-UNION": {
+    "cover_form": "RUNG-UNION",
+    "errs_count": 16,
+    "firstErr": "000000",
+    "firstErr_idx": 0,
+    "errs_in_pairUnion_FULL": 16,
+    "errs_in_pairUnion_SINGLE": 16,
+    "errs_fraction_in_pairUnion_FULL": 1.0,
+    "errs_fraction_in_pairUnion_SINGLE": 1.0,
+    "intersection_FULL": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "intersection_SINGLE": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "verdict": "EMPTY (the banked negative; the dodgers are named)",
+    "misclassAt_firstErr_FULL": false,
+    "misclassAt_firstErr_SINGLE": false,
+    "firstErr_is_errsPoint": true,
+    "errs_point_ledger": [
+     {
+      "point": "000000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     }
+    ],
+    "errs_points_in_final_cert": [
+     "000000",
+     "101000"
+    ],
+    "cover_cert_correct_on_entering_cert_note": "the RUNG-UNION cover errs at 2 final-cert point(s) (earlier steps' over-predictions persist in the union; the constructive route's freshness derivation rides cover-correctness-on-cert, which the FINAL-STEP cover carries)",
+    "dodgers_at_firstErr": {
+     "firstErr": "000000",
+     "sat": 0,
+     "dodge_condition": "OFF-labeled errs point: a pair dodges iff both its gates are silent there (the OR keeps any gate's TRUE)",
+     "dodging_rests_FULL": 82,
+     "dodging_heads_FULL": 82,
+     "dodging_pairs_FULL": 6724,
+     "dodging_pairs_SINGLE": 6724,
+     "rep_dodging_rest": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_FULL": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_SINGLE": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "FINAL-STEP": {
+    "cover_form": "FINAL-STEP",
+    "errs_count": 8,
+    "firstErr": "101000",
+    "firstErr_idx": 40,
+    "errs_in_pairUnion_FULL": 8,
+    "errs_in_pairUnion_SINGLE": 8,
+    "errs_fraction_in_pairUnion_FULL": 1.0,
+    "errs_fraction_in_pairUnion_SINGLE": 1.0,
+    "intersection_FULL": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "intersection_SINGLE": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "verdict": "EMPTY (the banked negative; the dodgers are named)",
+    "misclassAt_firstErr_FULL": false,
+    "misclassAt_firstErr_SINGLE": false,
+    "firstErr_is_errsPoint": true,
+    "errs_point_ledger": [
+     {
+      "point": "101000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     }
+    ],
+    "errs_points_in_final_cert": [
+     "101000"
+    ],
+    "cover_cert_correct_on_entering_cert_note": "the FINAL-STEP cover is cert-correct on the entering cert (A[:-1]) - its errs points are fresh w.r.t. it",
+    "dodgers_at_firstErr": {
+     "firstErr": "101000",
+     "sat": 0,
+     "dodge_condition": "OFF-labeled errs point: a pair dodges iff both its gates are silent there (the OR keeps any gate's TRUE)",
+     "dodging_rests_FULL": 82,
+     "dodging_heads_FULL": 82,
+     "dodging_pairs_FULL": 6724,
+     "dodging_pairs_SINGLE": 6724,
+     "rep_dodging_rest": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_FULL": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_SINGLE": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 6,
+   "s": 2,
+   "s2_verdict": "WITNESS (no admissible rich circuit covers ON point 100000)",
+   "A": [
+    "010000",
+    "000000",
+    "100000",
+    "101000",
+    "011000",
+    "110000"
+   ],
+   "cert_size": 6,
+   "class_members": 6747,
+   "single_gates": 164,
+   "census_match": true,
+   "labels_match_A_on_off": true,
+   "per_event_firstErr_matches_A": true,
+   "rests_defeating_cert": 6747,
+   "heads_FULL": 6747,
+   "heads_SINGLE": 164,
+   "implied_pair_sample_FULL": 45522009,
+   "implied_pair_sample_SINGLE": 1106508,
+   "cover_events": 5,
+   "cover_gates_total": 7,
+   "RUNG-UNION": {
+    "cover_form": "RUNG-UNION",
+    "errs_count": 24,
+    "firstErr": "000000",
+    "firstErr_idx": 0,
+    "errs_in_pairUnion_FULL": 24,
+    "errs_in_pairUnion_SINGLE": 24,
+    "errs_fraction_in_pairUnion_FULL": 1.0,
+    "errs_fraction_in_pairUnion_SINGLE": 1.0,
+    "intersection_FULL": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "intersection_SINGLE": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "verdict": "EMPTY (the banked negative; the dodgers are named)",
+    "misclassAt_firstErr_FULL": false,
+    "misclassAt_firstErr_SINGLE": false,
+    "firstErr_is_errsPoint": true,
+    "errs_point_ledger": [
+     {
+      "point": "000000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     }
+    ],
+    "errs_points_in_final_cert": [
+     "000000",
+     "101000",
+     "110000"
+    ],
+    "cover_cert_correct_on_entering_cert_note": "the RUNG-UNION cover errs at 3 final-cert point(s) (earlier steps' over-predictions persist in the union; the constructive route's freshness derivation rides cover-correctness-on-cert, which the FINAL-STEP cover carries)",
+    "dodgers_at_firstErr": {
+     "firstErr": "000000",
+     "sat": 0,
+     "dodge_condition": "OFF-labeled errs point: a pair dodges iff both its gates are silent there (the OR keeps any gate's TRUE)",
+     "dodging_rests_FULL": 2258,
+     "dodging_heads_FULL": 2258,
+     "dodging_pairs_FULL": 5098564,
+     "dodging_pairs_SINGLE": 185156,
+     "rep_dodging_rest": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_FULL": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_SINGLE": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "FINAL-STEP": {
+    "cover_form": "FINAL-STEP",
+    "errs_count": 8,
+    "firstErr": "110000",
+    "firstErr_idx": 48,
+    "errs_in_pairUnion_FULL": 8,
+    "errs_in_pairUnion_SINGLE": 8,
+    "errs_fraction_in_pairUnion_FULL": 1.0,
+    "errs_fraction_in_pairUnion_SINGLE": 1.0,
+    "intersection_FULL": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "intersection_SINGLE": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "verdict": "EMPTY (the banked negative; the dodgers are named)",
+    "misclassAt_firstErr_FULL": false,
+    "misclassAt_firstErr_SINGLE": false,
+    "firstErr_is_errsPoint": true,
+    "errs_point_ledger": [
+     {
+      "point": "110000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     }
+    ],
+    "errs_points_in_final_cert": [
+     "110000"
+    ],
+    "cover_cert_correct_on_entering_cert_note": "the FINAL-STEP cover is cert-correct on the entering cert (A[:-1]) - its errs points are fresh w.r.t. it",
+    "dodgers_at_firstErr": {
+     "firstErr": "110000",
+     "sat": 0,
+     "dodge_condition": "OFF-labeled errs point: a pair dodges iff both its gates are silent there (the OR keeps any gate's TRUE)",
+     "dodging_rests_FULL": 2258,
+     "dodging_heads_FULL": 2258,
+     "dodging_pairs_FULL": 5098564,
+     "dodging_pairs_SINGLE": 185156,
+     "rep_dodging_rest": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_FULL": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_SINGLE": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 6,
+   "s": 3,
+   "s2_verdict": "WITNESS (no admissible rich circuit covers ON point 100000)",
+   "A": [
+    "010000",
+    "000000",
+    "100000",
+    "101000",
+    "011000",
+    "110000"
+   ],
+   "cert_size": 6,
+   "class_members": 108203,
+   "single_gates": 164,
+   "census_match": true,
+   "labels_match_A_on_off": true,
+   "per_event_firstErr_matches_A": true,
+   "rests_defeating_cert": 108203,
+   "heads_FULL": 108203,
+   "heads_SINGLE": 164,
+   "implied_pair_sample_FULL": 11707889209,
+   "implied_pair_sample_SINGLE": 17745292,
+   "cover_events": 5,
+   "cover_gates_total": 7,
+   "RUNG-UNION": {
+    "cover_form": "RUNG-UNION",
+    "errs_count": 24,
+    "firstErr": "000000",
+    "firstErr_idx": 0,
+    "errs_in_pairUnion_FULL": 24,
+    "errs_in_pairUnion_SINGLE": 24,
+    "errs_fraction_in_pairUnion_FULL": 1.0,
+    "errs_fraction_in_pairUnion_SINGLE": 1.0,
+    "intersection_FULL": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "intersection_SINGLE": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "verdict": "EMPTY (the banked negative; the dodgers are named)",
+    "misclassAt_firstErr_FULL": false,
+    "misclassAt_firstErr_SINGLE": false,
+    "firstErr_is_errsPoint": true,
+    "errs_point_ledger": [
+     {
+      "point": "000000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "000111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "101111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     }
+    ],
+    "errs_points_in_final_cert": [
+     "000000",
+     "101000",
+     "110000"
+    ],
+    "cover_cert_correct_on_entering_cert_note": "the RUNG-UNION cover errs at 3 final-cert point(s) (earlier steps' over-predictions persist in the union; the constructive route's freshness derivation rides cover-correctness-on-cert, which the FINAL-STEP cover carries)",
+    "dodgers_at_firstErr": {
+     "firstErr": "000000",
+     "sat": 0,
+     "dodge_condition": "OFF-labeled errs point: a pair dodges iff both its gates are silent there (the OR keeps any gate's TRUE)",
+     "dodging_rests_FULL": 28325,
+     "dodging_heads_FULL": 28325,
+     "dodging_pairs_FULL": 802305625,
+     "dodging_pairs_SINGLE": 2322650,
+     "rep_dodging_rest": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_FULL": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_SINGLE": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "FINAL-STEP": {
+    "cover_form": "FINAL-STEP",
+    "errs_count": 8,
+    "firstErr": "110000",
+    "firstErr_idx": 48,
+    "errs_in_pairUnion_FULL": 8,
+    "errs_in_pairUnion_SINGLE": 8,
+    "errs_fraction_in_pairUnion_FULL": 1.0,
+    "errs_fraction_in_pairUnion_SINGLE": 1.0,
+    "intersection_FULL": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "intersection_SINGLE": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "verdict": "EMPTY (the banked negative; the dodgers are named)",
+    "misclassAt_firstErr_FULL": false,
+    "misclassAt_firstErr_SINGLE": false,
+    "firstErr_is_errsPoint": true,
+    "errs_point_ledger": [
+     {
+      "point": "110000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "110111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     }
+    ],
+    "errs_points_in_final_cert": [
+     "110000"
+    ],
+    "cover_cert_correct_on_entering_cert_note": "the FINAL-STEP cover is cert-correct on the entering cert (A[:-1]) - its errs points are fresh w.r.t. it",
+    "dodgers_at_firstErr": {
+     "firstErr": "110000",
+     "sat": 0,
+     "dodge_condition": "OFF-labeled errs point: a pair dodges iff both its gates are silent there (the OR keeps any gate's TRUE)",
+     "dodging_rests_FULL": 28325,
+     "dodging_heads_FULL": 28325,
+     "dodging_pairs_FULL": 802305625,
+     "dodging_pairs_SINGLE": 2322650,
+     "rep_dodging_rest": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_FULL": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_SINGLE": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 8,
+   "s": 1,
+   "s2_verdict": "WITNESS (nu* = 2.000 > 1)",
+   "A": [
+    "01000000",
+    "00000000",
+    "10000000",
+    "10100000"
+   ],
+   "cert_size": 4,
+   "class_members": 298,
+   "single_gates": 298,
+   "census_match": true,
+   "labels_match_A_on_off": true,
+   "per_event_firstErr_matches_A": true,
+   "rests_defeating_cert": 298,
+   "heads_FULL": 298,
+   "heads_SINGLE": 298,
+   "implied_pair_sample_FULL": 88804,
+   "implied_pair_sample_SINGLE": 88804,
+   "cover_events": 3,
+   "cover_gates_total": 3,
+   "RUNG-UNION": {
+    "cover_form": "RUNG-UNION",
+    "errs_count": 63,
+    "firstErr": "00000000",
+    "firstErr_idx": 0,
+    "errs_in_pairUnion_FULL": 63,
+    "errs_in_pairUnion_SINGLE": 63,
+    "errs_fraction_in_pairUnion_FULL": 1.0,
+    "errs_fraction_in_pairUnion_SINGLE": 1.0,
+    "intersection_FULL": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "intersection_SINGLE": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "verdict": "EMPTY (the banked negative; the dodgers are named)",
+    "misclassAt_firstErr_FULL": false,
+    "misclassAt_firstErr_SINGLE": false,
+    "firstErr_is_errsPoint": true,
+    "errs_point_ledger": [
+     {
+      "point": "00000000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10100000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10100001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10100010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10100011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100010",
+      "sat": 1,
+      "cover_pred": 0,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100011",
+      "sat": 1,
+      "cover_pred": 0,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101000",
+      "sat": 1,
+      "cover_pred": 0,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101100",
+      "sat": 1,
+      "cover_pred": 0,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     }
+    ],
+    "errs_points_in_final_cert": [
+     "00000000",
+     "10100000"
+    ],
+    "cover_cert_correct_on_entering_cert_note": "the RUNG-UNION cover errs at 2 final-cert point(s) (earlier steps' over-predictions persist in the union; the constructive route's freshness derivation rides cover-correctness-on-cert, which the FINAL-STEP cover carries)",
+    "dodgers_at_firstErr": {
+     "firstErr": "00000000",
+     "sat": 0,
+     "dodge_condition": "OFF-labeled errs point: a pair dodges iff both its gates are silent there (the OR keeps any gate's TRUE)",
+     "dodging_rests_FULL": 149,
+     "dodging_heads_FULL": 149,
+     "dodging_pairs_FULL": 22201,
+     "dodging_pairs_SINGLE": 22201,
+     "rep_dodging_rest": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_FULL": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_SINGLE": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "FINAL-STEP": {
+    "cover_form": "FINAL-STEP",
+    "errs_count": 31,
+    "firstErr": "10100000",
+    "firstErr_idx": 160,
+    "errs_in_pairUnion_FULL": 31,
+    "errs_in_pairUnion_SINGLE": 31,
+    "errs_fraction_in_pairUnion_FULL": 1.0,
+    "errs_fraction_in_pairUnion_SINGLE": 1.0,
+    "intersection_FULL": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "intersection_SINGLE": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "verdict": "EMPTY (the banked negative; the dodgers are named)",
+    "misclassAt_firstErr_FULL": false,
+    "misclassAt_firstErr_SINGLE": false,
+    "firstErr_is_errsPoint": true,
+    "errs_point_ledger": [
+     {
+      "point": "10100000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10100001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10100010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10100011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100010",
+      "sat": 1,
+      "cover_pred": 0,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100011",
+      "sat": 1,
+      "cover_pred": 0,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101000",
+      "sat": 1,
+      "cover_pred": 0,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101100",
+      "sat": 1,
+      "cover_pred": 0,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     }
+    ],
+    "errs_points_in_final_cert": [
+     "10100000"
+    ],
+    "cover_cert_correct_on_entering_cert_note": "the FINAL-STEP cover is cert-correct on the entering cert (A[:-1]) - its errs points are fresh w.r.t. it",
+    "dodgers_at_firstErr": {
+     "firstErr": "10100000",
+     "sat": 0,
+     "dodge_condition": "OFF-labeled errs point: a pair dodges iff both its gates are silent there (the OR keeps any gate's TRUE)",
+     "dodging_rests_FULL": 149,
+     "dodging_heads_FULL": 149,
+     "dodging_pairs_FULL": 22201,
+     "dodging_pairs_SINGLE": 22201,
+     "rep_dodging_rest": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_FULL": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_SINGLE": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 8,
+   "s": 2,
+   "s2_verdict": "WITNESS (no admissible rich circuit covers ON point 10101000)",
+   "A": [
+    "01000000",
+    "00000000",
+    "10000000",
+    "10100000",
+    "01100000",
+    "01010000",
+    "01001000",
+    "01000100",
+    "01000010",
+    "01000001",
+    "10100100",
+    "00000100",
+    "00100100",
+    "10101000",
+    "00001000",
+    "10101001"
+   ],
+   "cert_size": 16,
+   "class_members": 26075,
+   "single_gates": 298,
+   "census_match": true,
+   "labels_match_A_on_off": true,
+   "per_event_firstErr_matches_A": true,
+   "rests_defeating_cert": 26075,
+   "heads_FULL": 26075,
+   "heads_SINGLE": 298,
+   "implied_pair_sample_FULL": 679905625,
+   "implied_pair_sample_SINGLE": 7770350,
+   "cover_events": 15,
+   "cover_gates_total": 32,
+   "RUNG-UNION": {
+    "cover_form": "RUNG-UNION",
+    "errs_count": 143,
+    "firstErr": "00000000",
+    "firstErr_idx": 0,
+    "errs_in_pairUnion_FULL": 143,
+    "errs_in_pairUnion_SINGLE": 143,
+    "errs_fraction_in_pairUnion_FULL": 1.0,
+    "errs_fraction_in_pairUnion_SINGLE": 1.0,
+    "intersection_FULL": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "intersection_SINGLE": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "verdict": "EMPTY (the banked negative; the dodgers are named)",
+    "misclassAt_firstErr_FULL": false,
+    "misclassAt_firstErr_SINGLE": false,
+    "firstErr_is_errsPoint": true,
+    "errs_point_ledger": [
+     {
+      "point": "00000000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00100100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00100101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00100110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00100111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00101000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00101001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00101010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00101011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00101100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00101101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00101110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00101111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00110100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00110101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00110110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00110111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00111000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00111001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00111010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00111011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00111100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00111101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00111110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00111111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10100000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10100001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10100010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10100011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     }
+    ],
+    "errs_points_in_final_cert": [
+     "00000000",
+     "00000100",
+     "00001000",
+     "00100100",
+     "10100000",
+     "10101001"
+    ],
+    "cover_cert_correct_on_entering_cert_note": "the RUNG-UNION cover errs at 6 final-cert point(s) (earlier steps' over-predictions persist in the union; the constructive route's freshness derivation rides cover-correctness-on-cert, which the FINAL-STEP cover carries)",
+    "dodgers_at_firstErr": {
+     "firstErr": "00000000",
+     "sat": 0,
+     "dodge_condition": "OFF-labeled errs point: a pair dodges iff both its gates are silent there (the OR keeps any gate's TRUE)",
+     "dodging_rests_FULL": 8207,
+     "dodging_heads_FULL": 8207,
+     "dodging_pairs_FULL": 67354849,
+     "dodging_pairs_SINGLE": 1222843,
+     "rep_dodging_rest": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_FULL": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_SINGLE": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "FINAL-STEP": {
+    "cover_form": "FINAL-STEP",
+    "errs_count": 75,
+    "firstErr": "10101001",
+    "firstErr_idx": 169,
+    "errs_in_pairUnion_FULL": 75,
+    "errs_in_pairUnion_SINGLE": 75,
+    "errs_fraction_in_pairUnion_FULL": 1.0,
+    "errs_fraction_in_pairUnion_SINGLE": 1.0,
+    "intersection_FULL": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "intersection_SINGLE": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "verdict": "EMPTY (the banked negative; the dodgers are named)",
+    "misclassAt_firstErr_FULL": false,
+    "misclassAt_firstErr_SINGLE": false,
+    "firstErr_is_errsPoint": true,
+    "errs_point_ledger": [
+     {
+      "point": "10101001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100010",
+      "sat": 1,
+      "cover_pred": 0,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100011",
+      "sat": 1,
+      "cover_pred": 0,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     }
+    ],
+    "errs_points_in_final_cert": [
+     "10101001"
+    ],
+    "cover_cert_correct_on_entering_cert_note": "the FINAL-STEP cover is cert-correct on the entering cert (A[:-1]) - its errs points are fresh w.r.t. it",
+    "dodgers_at_firstErr": {
+     "firstErr": "10101001",
+     "sat": 0,
+     "dodge_condition": "OFF-labeled errs point: a pair dodges iff both its gates are silent there (the OR keeps any gate's TRUE)",
+     "dodging_rests_FULL": 8207,
+     "dodging_heads_FULL": 8207,
+     "dodging_pairs_FULL": 67354849,
+     "dodging_pairs_SINGLE": 1222843,
+     "rep_dodging_rest": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_FULL": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_SINGLE": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 8,
+   "s": 3,
+   "s2_verdict": "WITNESS (no admissible rich circuit covers ON point 10101000)",
+   "A": [
+    "01000000",
+    "00000000",
+    "10000000",
+    "10100000",
+    "01100000",
+    "01010000",
+    "01001000",
+    "01000100",
+    "01000010",
+    "01000001",
+    "10100100",
+    "00000100",
+    "10101000",
+    "00001000",
+    "00101000",
+    "10101001"
+   ],
+   "cert_size": 16,
+   "class_members": 1018507,
+   "single_gates": 298,
+   "census_match": true,
+   "labels_match_A_on_off": true,
+   "per_event_firstErr_matches_A": true,
+   "rests_defeating_cert": 1018507,
+   "heads_FULL": 1018507,
+   "heads_SINGLE": 298,
+   "implied_pair_sample_FULL": 1037356509049,
+   "implied_pair_sample_SINGLE": 303515086,
+   "cover_events": 15,
+   "cover_gates_total": 33,
+   "RUNG-UNION": {
+    "cover_form": "RUNG-UNION",
+    "errs_count": 143,
+    "firstErr": "00000000",
+    "firstErr_idx": 0,
+    "errs_in_pairUnion_FULL": 143,
+    "errs_in_pairUnion_SINGLE": 143,
+    "errs_fraction_in_pairUnion_FULL": 1.0,
+    "errs_fraction_in_pairUnion_SINGLE": 1.0,
+    "intersection_FULL": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "intersection_SINGLE": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "verdict": "EMPTY (the banked negative; the dodgers are named)",
+    "misclassAt_firstErr_FULL": false,
+    "misclassAt_firstErr_SINGLE": false,
+    "firstErr_is_errsPoint": true,
+    "errs_point_ledger": [
+     {
+      "point": "00000000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00000111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00001111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00010111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00011111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00100100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00100101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00100110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00100111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00101000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00101001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00101010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00101011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00101100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00101101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00101110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00101111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00110100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00110101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00110110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00110111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00111000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00111001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00111010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00111011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00111100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00111101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00111110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "00111111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10100000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10100001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10100010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10100011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     }
+    ],
+    "errs_points_in_final_cert": [
+     "00000000",
+     "00000100",
+     "00001000",
+     "00101000",
+     "10100000",
+     "10101001"
+    ],
+    "cover_cert_correct_on_entering_cert_note": "the RUNG-UNION cover errs at 6 final-cert point(s) (earlier steps' over-predictions persist in the union; the constructive route's freshness derivation rides cover-correctness-on-cert, which the FINAL-STEP cover carries)",
+    "dodgers_at_firstErr": {
+     "firstErr": "00000000",
+     "sat": 0,
+     "dodge_condition": "OFF-labeled errs point: a pair dodges iff both its gates are silent there (the OR keeps any gate's TRUE)",
+     "dodging_rests_FULL": 229995,
+     "dodging_heads_FULL": 229995,
+     "dodging_pairs_FULL": 52897700025,
+     "dodging_pairs_SINGLE": 34269255,
+     "rep_dodging_rest": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_FULL": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_SINGLE": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "FINAL-STEP": {
+    "cover_form": "FINAL-STEP",
+    "errs_count": 75,
+    "firstErr": "10101001",
+    "firstErr_idx": 169,
+    "errs_in_pairUnion_FULL": 75,
+    "errs_in_pairUnion_SINGLE": 75,
+    "errs_fraction_in_pairUnion_FULL": 1.0,
+    "errs_fraction_in_pairUnion_SINGLE": 1.0,
+    "intersection_FULL": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "intersection_SINGLE": {
+     "nonempty": false,
+     "count": 0,
+     "points": []
+    },
+    "verdict": "EMPTY (the banked negative; the dodgers are named)",
+    "misclassAt_firstErr_FULL": false,
+    "misclassAt_firstErr_SINGLE": false,
+    "firstErr_is_errsPoint": true,
+    "errs_point_ledger": [
+     {
+      "point": "10101001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": true,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10101111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10110111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "10111111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11000111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11001111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11010111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11011111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100010",
+      "sat": 1,
+      "cover_pred": 0,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100011",
+      "sat": 1,
+      "cover_pred": 0,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11100111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11101111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11110111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111000",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111001",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111010",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111011",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111100",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111101",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111110",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     },
+     {
+      "point": "11111111",
+      "sat": 0,
+      "cover_pred": 1,
+      "in_cert": false,
+      "every_pair_errs_FULL": false,
+      "every_pair_errs_SINGLE": false,
+      "some_pair_errs_FULL": true
+     }
+    ],
+    "errs_points_in_final_cert": [
+     "10101001"
+    ],
+    "cover_cert_correct_on_entering_cert_note": "the FINAL-STEP cover is cert-correct on the entering cert (A[:-1]) - its errs points are fresh w.r.t. it",
+    "dodgers_at_firstErr": {
+     "firstErr": "10101001",
+     "sat": 0,
+     "dodge_condition": "OFF-labeled errs point: a pair dodges iff both its gates are silent there (the OR keeps any gate's TRUE)",
+     "dodging_rests_FULL": 229995,
+     "dodging_heads_FULL": 229995,
+     "dodging_pairs_FULL": 52897700025,
+     "dodging_pairs_SINGLE": 34269255,
+     "rep_dodging_rest": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_FULL": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     },
+     "rep_dodging_head_SINGLE": {
+      "mask_hex": "0",
+      "member": {
+       "richSize": 1,
+       "gates": [
+        {
+         "wires": [],
+         "tt": "0"
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

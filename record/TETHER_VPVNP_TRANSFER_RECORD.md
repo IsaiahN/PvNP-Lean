@@ -17665,3 +17665,30 @@ the narrowing; the exists-vs-forall resolution = DONE (the
 reading); the toy body's remaining wall-clock = the sweep's rows
 (hours) + 1-2 assembly sessions.
 - No P vs NP claim. Circle unchanged.
+
+RUN 492 - THE ITEMIZED PREPS EXECUTED: (1) THE FALSIFIER-WATCH EXTENDED
+(Q2'S REVERSAL CONDITION - the three-question separation's queued
+item, now live): the Q2 checks appended (the per-rung A-set's
+non-degeneracy + the growth-validity datum; a violation = the
+reversal datum - the loop's errs point failed to yield a valid
+(s+1)-certificate); the watcher runs clean on the empty JSONL
+(FW:0); the PowerShell inline pitfall worked around via the script
+file (the banked procedure). (2) THE N16-PAIRWISE PREP SPAWNED
+(ses_dc11bddeaffeSzX6AYkK1DX31P): n16_pairwise.py - the third
+sub-question's instrument armed BEFORE the rows land (the pool's
+shape + the tower extraction in JSONL-only mode; the per-term head
+requirements need the cover-terms recording - THE HONEST
+LIMITATION FOUND: the sweep's JSONL rows do NOT record the cover
+terms (the loop's cover is used for the errs step, not recorded)
+- the one-line patch to rung_npar's row shape spawned with the
+instrument (the NEXT relaunch carries it; the current children
+lack it - noted in the bank). (3) DOCS-4 SPAWNED
+(ses_dc11bddddffeToBnOY129Ayp9i): the hub refresh (runs 474-491's
+landings) + THE SYNC-HAZARD VERIFICATION (the run-486 incident's
+fix verified: the workspace rung_npar.py must carry all five
+patches AND the repo copy must match - so future syncs don't wipe
+the patches again). THE ITEMIZED TABLE'S STATUS: the toy body's
+pieces (K7 in flight; the sweep grinding; the checks' instruments
+armed) + the bridge's pieces (Block5k/m/n/o in flight; the
+gated chain correct) - the board at capacity, the preps armed.
+- No P vs NP claim. Circle unchanged.
