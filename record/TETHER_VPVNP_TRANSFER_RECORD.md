@@ -21013,3 +21013,21 @@ the PROOF STRUCTURE, not the claim - the falsifier check (the
 Bool evaluation) ran FIRST and saved a search for a nonexistent
 bug (the "verify the banked form before consuming it" discipline).
 - No P vs NP claim. Circle unchanged.
+
+RUN 589 - THE USER'S APPROVAL BANKED: "okay proceed that way" -
+the chunked-proof fix for the two n=8 resistance declarations.
+THE PLAN IN FLIGHT with Block5q's hy4 session (the order was
+relayed at run 588): keep the TRUE claims (the #eval diagnostic:
+298 / true / true), split each monolithic by-decide into ~12-15
+per-chunk by-decide lemmas (20-25 census gates each) + a generic
+List.all_append/range-cover lemma proved once by induction,
+kernel-only (no native_decide/trusted compiler), 35 GB as an
+upper bound, no session restart, no whole-file re-emission, the
+early-write + redirected-output disciplines standing. THE
+CURRENT STATE: a fresh lean compile at 12.4 GB (PID 3536,
+started 11:17) - the session is already on the new proof path;
+the last result file bdata35c (11:14) was the previous build.
+THE GOAL: Block5q.lean exit 0, zero sorries, the per-window S2
+Route B discharge; on landing the MAIN compile-check banks it
+and THE ASSEMBLY SPAWNS.
+- No P vs NP claim. Circle unchanged.
