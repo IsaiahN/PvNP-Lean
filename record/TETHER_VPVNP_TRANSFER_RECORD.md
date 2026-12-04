@@ -19419,3 +19419,37 @@ NEEDS the uniform claim. (4) THE LANES: Block5q (the compile
 resume) + G2-PREP (the instrument) + Block5w (the S0 prep) +
 Block5x (NEW) + sweep4 x3 + sweep3's s=19 child - six tracks.
 - No P vs NP claim. Circle unchanged.
+
+RUN 540 - THE USER'S PRIORITIZATION DIRECTIVE BANKED: THE SWEEP
+PAUSED - THE CORES ON THE PROOF. THE HONEST ASSESSMENT THE
+DIRECTIVE ACTED ON: s=20-24 is CONFIRMATION + the cover-terms
+recording, NOT a blocker - the rung verdicts for s=1..24 already
+exist (the recovered rows, banked); the re-run adds (a) the cover
+terms (needed by ONE of step 2's three sub-questions - the
+per-term checks) and (b) batch-stability confirmation of the
+deep-rung datum; NEITHER gates the proof path (Block5q/5w/5x, G2
+via the pin). THE ACTION: both sweep trees KILLED (sweep4's
+parent 11904 + its 3 children; sweep3's parent 9880 + the s=19
+child - its 4-hour grind accepted as sunk; the rung's verdict
+exists in the recovered rows; the re-run would only add the cover
+terms). THE MACHINE NOW RUNS PROOF WORK ONLY: lean 13932 (14.3 GB
+- Block5q's resumed compile, the S2 Route B discharge) + python
+13052 (77 MB - G2-prep's instrument). THE PROOF PATH'S CRITICAL
+CHAIN (the lanes the cores serve): Block5q (the S2 Route B
+discharge - compiling) -> Block5w (the S0 Route B discharge -
+compiling) -> Block5x (the frontier receipts' consumption -
+compiling) -> G2-prep's pin -> G2's Lean session -> the assembly
+-> step 3's line. THE COME-BACK COMMAND (banked, one line,
+detached, the fully-guarded master code):
+Start-Process python -ArgumentList 'PvNP-Lean\runs\instruments\
+rung_npar.py','19','25','3','16' -WorkingDirectory 'C:\Users\
+Admin\Desktop\decode' -WindowStyle Hidden -RedirectStandardOutput
+'PvNP-Lean\runs\instruments\victory_lap_n16_sweep5.log' -
+RedirectStandardError 'PvNP-Lean\runs\instruments\victory_lap_n16
+_sweep5.err'
+- the rows append to the canonical path WITH the cover terms; the
+falsifier_watch + D16 + n16_pairwise fire on arrival. THE STEP-2
+CHECKS THAT NEED NO NEW ROWS: falsifier_watch + D16 already ran
+on the recovered 29 rows (the growth-law audit); only the
+cover-terms sub-question (n16_pairwise) gates on the relaunch.
+- No P vs NP claim. Circle unchanged.
