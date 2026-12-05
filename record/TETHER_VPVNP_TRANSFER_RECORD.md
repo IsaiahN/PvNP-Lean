@@ -21629,3 +21629,13 @@ composes one step back. The in-flight Err/Snd compiles untouched
 (their bytes unchanged - only the Val files rewritten). The Val
 shell relaunched (3 chunk files + the chain file). NO P VS NP
 CLAIM. Circle.
+
+RUN 628 - THE HOURLY BEAT: 5/18 LANDED (olean-verified):
+F6s2ErrC0, F6s2SndC0, F6s3ValC0 (the DROP-FORM - the walk-once
+optimization verified by the kernel), RestSigC0 (the heaviest
+per-element family), F6s3SndC0 (10 min after RestSig - the Snd
+evals are far faster than modeled). THE GAPS FILLED: shell 4
+launched (the 3 ready chain files - light - then ErrC4, SndC5,
+which no active queue covered). 36.2 GB free, 4 shells, 3 leans
+ramping. The critical path is now the Err groups (~3 h each
+observed for ErrC1). NO P VS NP CLAIM. Circle.
