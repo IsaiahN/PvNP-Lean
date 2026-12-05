@@ -21582,3 +21582,15 @@ RestSigC0 (the heaviest per-element), F6s3ErrC1/C2. The remaining
 F6s3 groups queued serially in their shells. On wave completion:
 the 6 chain files -> the umbrella -> Block5q.lean. NO P VS NP
 CLAIM. Circle.
+
+RUN 623 - THE THROUGHPUT REBALANCE: the wave math showed ~6-8h
+per shell (over the 7-hour budget) - each F6s3Err group runs
+~70-90 min and the shells are serial. TWO EXTRA SHELLS LAUNCHED
+on the heaviest queued files (the F6s3Snd groups + the cheap
+F6s3Val groups first), with the in-flight detector (a log with
+no olean = another shell owns it - skip). Five leans now
+concurrent (2.3/9.7/15.6 GB + two ramping), 22.7 GB free. All
+18 chunk files covered: Err C0-C5 (waves), Snd C0/C3/C4/C5
+(extra) + C1/C2 (waves), Val C0/C1 (extra) + C2 (wave),
+RestSig (wave). Landed: F6s2ErrC0, F6s2SndC0. NO P VS NP
+CLAIM. Circle.
