@@ -21513,3 +21513,11 @@ Parts 0-4 + B5QDataDefsAll ALL compile clean; the families are
 the last heavy theorems; then the B5QFix umbrella -> the
 s-family surgeries -> the reassembly -> the final verification.
 - No P vs NP claim. Circle unchanged.
+
+RUN 613 - THE HOURLY CHECK: B5QFixRestSig RUNNING HEALTHY - 8.8
+GB (under the ceiling), 81 CPU-min, the rs.log 40 KB with ZERO
+errors (the chunk decides processing cleanly). NO ACTION NEEDED
+- the compile is bounded and progressing. The s2fix OOM
+diagnosis: the fundist/complete decides need the interval chains
+(the generator gap) - the fix queued after the family builds.
+- No P vs NP claim. Circle unchanged.

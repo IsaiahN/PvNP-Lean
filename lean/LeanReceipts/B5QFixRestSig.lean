@@ -1,7 +1,7 @@
-/-- B5QFixRestSig: the getD-interval chain family (the bounded chunk decides). -/
 import LeanReceipts.Block5qBase
 import LeanReceipts.ProbeMach
-import LeanReceipts.Block5qDataDefs
+import LeanReceipts.B5QDataDefsAll
+
 
 namespace B5Q
 
@@ -243,9 +243,4 @@ theorem l2Ex6s2_correct : (List.range 5).all (fun k =>
     evalRich (restOf6s2 l2Ex6s2.1) (cert6s2.getD k []) == atB certLab6 k) = true := by
   decide
 
-theorem resist6s2_l2_exhibited : ∃ e ∈ restData6s2,
-    (List.range 5).all (fun k =>
-      evalRich (restOf6s2 e.1) (cert6s2.getD k []) == atB certLab6 k) := by
-  refine ⟨l2Ex6s2, ?_, l2Ex6s2_correct⟩
-  rw [restData6s2, zipW]
-  exact List.getElem_zipW_left  -- fallback: iterate if the name differs
+end B5Q

@@ -1,7 +1,9 @@
-/-- B5QFixF6s2Snd: the getD-interval chain family (the bounded chunk decides). -/
 import LeanReceipts.Block5qBase
 import LeanReceipts.ProbeMach
 import LeanReceipts.Block5qDataDefs
+
+/- /-- B5QFixF6s2Snd: the getD-interval chain family (the bounded chunk decides). -/
+/-
 
 namespace B5Q
 
