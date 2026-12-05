@@ -21777,3 +21777,9 @@ RUN 643 - THE HOURLY BEAT: the segmented chains FLYING - Err
 empirically). Both families land ~18:10 CST, then the umbrella,
 Block5q.lean, ProbeAxioms. 37.8 GB free, 2 leans at ~5 GB. NO P
 VS NP CLAIM. Circle.
+
+RUN 644 - THE HOURLY BEAT: Err 16/25, Snd 12/25 segments - both
+past the midpoint, the rate holds (~1.2 min/segment). The Snd
+lean at 12.8 GB (watching the floor). Landing ~18:10-18:20, then
+the umbrella, Block5q.lean, ProbeAxioms. NO P VS NP CLAIM.
+Circle.
