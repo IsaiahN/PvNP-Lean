@@ -21709,3 +21709,12 @@ Val chain ~1h in, the Err chain ~50 min, the Snd chain queued;
 take_append_all_split applications). 36.9 GB free. The moment
 they land: the umbrella -> Block5q.lean -> ProbeAxioms. NO P VS
 NP CLAIM. Circle.
+
+RUN 637 - THE HOURLY BEAT: the Val chain LANDED (F6s3_valid
+kernel-certified: 94 drop-form chunk decides + the backward
+take_append_all_split chain, exit 0, olean verified). 4/6 chains
+done. The Err chain grinding (291 CPU-min, 6.5 GB); the Snd
+chain UNBLOCKED into a parallel lean (it was queued serially -
+the two chains now run concurrently). The umbrella fires when
+both land, then Block5q.lean, then ProbeAxioms. NO P VS NP
+CLAIM. Circle.
