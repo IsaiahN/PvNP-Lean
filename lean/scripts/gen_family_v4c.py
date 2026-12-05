@@ -37,14 +37,13 @@ FAM_SPECS = {
 PER_FILE = 40   # the proven elaborator-arena bound (~30-50 decides/file)
 
 HDR = ("import LeanReceipts.B5QDataDefsAll\n"
-       "import LeanReceipts.ProbeMach\n\n")
+       "import LeanReceipts.ProbeMach\n"
+       "import LeanReceipts.B5QInsts\n\n")
 
 # the Inhabited instances (the default element for the getD fallback):
 # MidRich's invariant tt.length = 2 ^ wires.length forces tt = [false] for
 # wires = []; Ac0Rich.mk [] is the empty OR.
-INST = ("-- the Inhabited instances (the getD fallback element)\n"
-        "instance : Inhabited MidRich := \u27e8[], [false], by simp, by simp\u27e9\n"
-        "instance : Inhabited Ac0Rich := \u27e8Ac0Rich.mk []\u27e9\n\n")
+INST = ""  # the instances live in B5QInsts (ONE copy in the whole closure)
 
 manifest = {}   # fam -> dict(chunk_files=[names], final_subfile=...)
 chunk_file_list = []   # (modname, fam) in emission order

@@ -21639,3 +21639,17 @@ launched (the 3 ready chain files - light - then ErrC4, SndC5,
 which no active queue covered). 36.2 GB free, 4 shells, 3 leans
 ramping. The critical path is now the Err groups (~3 h each
 observed for ErrC1). NO P VS NP CLAIM. Circle.
+
+RUN 629 - THE UNIVERSAL DROP-FORM REGIMEN. Two structural
+problems solved: (1) THE INSTANCE CLASH - every chunk file
+publicly declared the same Inhabited instances, so any import of
+2+ chunk files failed; the fix is B5QInsts.lean (ONE copy, exit
+0 verified) imported by every file, the per-file INST removed.
+(2) THE TRUE BOTTLENECK - the orphan leans reconciled the
+timeline: RestSigC0/SndC0 took ~4.5h EACH in getD-form (the map
+walk re-forces the map closure per getD cell, O(i) per element).
+The drop-form walks each prefix ONCE (~34x less). ALL 18 chunk
+files + 6 chains re-emitted drop-form (the landed getD oleans
+superseded), 4 balanced dispatchers relaunched. Projected:
+~40-50 min for the chunks, then the 2 remaining chains, the
+umbrella, Block5q.lean. NO P VS NP CLAIM. Circle.
