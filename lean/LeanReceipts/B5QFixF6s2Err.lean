@@ -1,7 +1,7 @@
 /-- B5QFixF6s2Err: the getD-interval chain family (the bounded chunk decides). -/
 import LeanReceipts.Block5qBase
 import LeanReceipts.ProbeMach
-import LeanReceipts.B5QDataDefsAll
+import LeanReceipts.Block5qDataDefs
 
 namespace B5Q
 

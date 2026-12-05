@@ -21442,3 +21442,17 @@ reruns via lake's tracking - the completed parts olean-cached).
 THE RESUMPTION ORDER: the s2fix lands -> the defs chain reruns
 (the remaining parts) -> the families -> the umbrella.
 - No P vs NP claim. Circle unchanged.
+
+RUN 607 - THE FAMILY-SPLIT CHAIN REGENERATED AND BUILDING. THE
+FIXES: the classifier expanded (the family-supplied set - the
+consumers route to the umbrella: 75 defs / 25 umbrella / 7
+families); the B5QFix import emission updated (B5QDataDefsAll -
+the split defs umbrella); the defs parts REGENERATED from the new
+defs (5 parts: 172/26,026/20,834/63/8 lines - the arenas bounded).
+THE BUILD LAUNCHED (the sequential chain: the parts 0-4 ->
+B5QDataDefsAll, background sh_243845707001k3p9uh5yXAN8My). THEN:
+the 6 family builds -> the B5QFix umbrella -> the s2/s-family
+compiles (the surgeries generated: s2fix done; the pattern
+generalizes) -> the Block5q.lean reassembly (the imports
+re-pointed) -> the final verification.
+- No P vs NP claim. Circle unchanged.

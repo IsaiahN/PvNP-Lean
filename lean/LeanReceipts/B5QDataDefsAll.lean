@@ -4,7 +4,6 @@ import LeanReceipts.B5QDefsPart1.lean
 import LeanReceipts.B5QDefsPart2.lean
 import LeanReceipts.B5QDefsPart3.lean
 import LeanReceipts.B5QDefsPart4.lean
-import LeanReceipts.B5QDefsPart5.lean
 
 namespace B5Q
 

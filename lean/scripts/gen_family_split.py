@@ -57,9 +57,15 @@ HEAVY = {"restSigOk6s2_true", "F6s2_err_true", "F6s2_sound_true",
 # resist8s2_l1_true / resist8s3_l1_true: the dead session's chunked fix - keep together
 
 def block_text(b): return "\n".join(b)
+FAM_SUPPLIED = HEAVY | {"headSigOk6_true", "F6s2_len", "F6s2_nodup", "F6s2_valid",
+                        "resist6s2_l1_true", "F6s2idx", "restIdx6s2", "restSig6s2",
+                        "headSig6", "headData6", "restData6s2", "cert6s2", "certLab6",
+                        "p6", "censusClass6", "censusClass8", "cert8s2", "cert8s3",
+                        "certLab8s2", "certLab8s3", "p8", "syntDom6", "syntMatch6",
+                        "syntDom8", "syntMatch8", "c0gate6", "c0gate8"}
 def block_refs_heavy(b):
     t = block_text(b)
-    return any(re.search(r"\b" + re.escape(h) + r"\b", t) for h in HEAVY)
+    return any(re.search(r"\b" + re.escape(h) + r"\b", t) for h in FAM_SUPPLIED)
 
 defs_blocks, umbrella_blocks, families = [], [], []
 # the family assignment: (the heavy name -> the family file)
@@ -186,7 +192,7 @@ theorem resist6s2_l2_exhibited : \u2203 e \u2208 restData6s2,
 # 3c. the umbrella: the consumers + the family imports
 with open(os.path.join(outdir, "B5QFix.lean"), "w", encoding="utf-8") as f:
     f.write("/-- B5QFix: the umbrella - the family imports + the consumers. -/\n")
-    f.write("import LeanReceipts.Block5qDataDefs\n")
+    f.write("import LeanReceipts.B5QDataDefsAll\n")
     for fam in FAM_SPECS:
         f.write(f"import LeanReceipts.{fam}\n")
     f.write("\nnamespace B5Q\n\nopen B5F B5J B5L Step\n\n")
