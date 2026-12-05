@@ -21504,3 +21504,12 @@ Ab95NlulY). THE PROGRESS: ProbeMach + Base + Part0 + Part1 + Part2
 the 6 family builds -> the B5QFix umbrella -> the s-family
 surgeries -> the reassembly -> the final verification.
 - No P vs NP claim. Circle unchanged.
+
+RUN 612 - THE DEFS SECTION SPLIT FULLY COMPILED (Parts 0-4 ALL
+exit 0 + the B5QDataDefsAll umbrella exit 0 after the docstring
+placement fix). THE 6 FAMILY BUILDS LAUNCHED (background
+sh_24391bcc1001fB50fNXzxYyJgr). THE PROGRESS: ProbeMach + Base +
+Parts 0-4 + B5QDataDefsAll ALL compile clean; the families are
+the last heavy theorems; then the B5QFix umbrella -> the
+s-family surgeries -> the reassembly -> the final verification.
+- No P vs NP claim. Circle unchanged.
