@@ -21468,3 +21468,16 @@ sh_243858785001Hy4qfUmaTNDh0H). THEN: the 6 family builds -> the
 B5QFix umbrella -> the s-family surgeries -> the Block5q.lean
 reassembly -> the final verification.
 - No P vs NP claim. Circle unchanged.
+
+RUN 609 - THE WINCOMPLETE DEF EXTRACTED INTO THE MACHINERY (the
+family-split chain's missing link found and fixed). THE FINDING:
+WinComplete is defined in the ORIGINAL Block5q.lean core (line 120
+- the pure definition, no decides) - the defs parts' copies consume
+it but no part had it (the generator's import sets lacked the
+core). THE FIX: the WinComplete def extracted from Block5q.lean
+and appended to ProbeMach.lean (inside the B5Q namespace) +
+REBUILT (the olean refreshed, exit 0). THE CHAIN REBUILT (the
+parts 0-4 -> B5QDataDefsAll, background sh_24387f9bc001bwaTwvJDUNF
+U7i). THEN: the 6 family builds -> the B5QFix umbrella -> the
+s-family surgeries -> the reassembly -> the final verification.
+- No P vs NP claim. Circle unchanged.

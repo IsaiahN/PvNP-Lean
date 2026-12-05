@@ -91,3 +91,14 @@ theorem zipW_getD {α β : Type} (l1 : List α) (l2 : List β) (da : α) (db : �
         have hys : n < ys.length := Nat.lt_of_succ_lt_succ hj
         simp only [zipW, List.getD_cons_succ]
         exact ih xs ys hxs hys
+
+namespace B5Q
+
+open B5F B5J B5L Step
+
+def WinComplete (cert : List (List Bool)) (s : Nat) (heads : List MidRich)
+    (restClass : List Ac0Rich) (pairs : List (MidRich × Ac0Rich)) : Prop :=
+  ∀ (g : MidRich) (rest : Ac0Rich), g ∈ heads → rest ∈ restClass → richSize rest = s →
+    B5F.defPairF3 cert s g rest → (g, rest) ∈ pairs
+
+end B5Q
