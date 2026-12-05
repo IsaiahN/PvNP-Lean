@@ -21770,3 +21770,10 @@ THE BUG. THE CURE: 24 segments of ~9-10 threads per family
 ~25-30 min per family, Err and Snd shells in parallel. Then
 the umbrella -> Block5q.lean -> ProbeAxioms. NO P VS NP CLAIM.
 Circle.
+
+RUN 643 - THE HOURLY BEAT: the segmented chains FLYING - Err
+11/25, Snd 9/25 segments landed in ~12 min (~1.2 min/segment:
+~70s replay + ~9 free threads - the quadratic law confirmed
+empirically). Both families land ~18:10 CST, then the umbrella,
+Block5q.lean, ProbeAxioms. 37.8 GB free, 2 leans at ~5 GB. NO P
+VS NP CLAIM. Circle.
