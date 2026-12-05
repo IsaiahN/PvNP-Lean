@@ -21594,3 +21594,13 @@ concurrent (2.3/9.7/15.6 GB + two ramping), 22.7 GB free. All
 (extra) + C1/C2 (waves), Val C0/C1 (extra) + C2 (wave),
 RestSig (wave). Landed: F6s2ErrC0, F6s2SndC0. NO P VS NP
 CLAIM. Circle.
+
+RUN 624 - THE SERVER RESTART KILLED ALL FIVE WAVE SHELLS AND
+THEIR LEANS: the ~95 min of in-flight decide work lost (no
+orphans this time). The stale logs cleared (the dead in-flight
+markers). THE RELAUNCH: the dispatch_fams.py dispatcher (skip-
+if-olean, the stale-log cleanup built in) - 3 shells, balanced
+for the ~4-5h critical path: S1 (3 cheap Val + ErrC0 + SndC2),
+S2 (RestSig + SndC0/C3 + ErrC3/C5), S3 (ErrC1/C2 + SndC1/C4).
+Landed: F6s2ErrC0, F6s2SndC0 (2/18). 48.3 GB free. NO P VS NP
+CLAIM. Circle.
