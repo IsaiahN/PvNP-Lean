@@ -21695,3 +21695,10 @@ maxRecDepth 5000000 after the mid-chain elaborator recursion at
 a=11000-13000), the F6s3Err + F6s3Snd chains (fired on the
 complete Err/Snd chunk sets). Then: the umbrella, Block5q.lean,
 ProbeAxioms (the audit - staged). NO P VS NP CLAIM. Circle.
+
+RUN 635 - THE HOURLY BEAT: the three F6s3 chains in flight (the
+Val chain on the raised maxRecDepth 5000000; the Err chain
+compiling; the Snd chain queued serially behind it). 38.5 GB
+free, 2 leans at ~5 GB. All 18 chunk files + 3 chains landed.
+The final sequence staged: umbrella -> Block5q.lean ->
+ProbeAxioms. NO P VS NP CLAIM. Circle.
