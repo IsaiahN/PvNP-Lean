@@ -21521,3 +21521,9 @@ errors (the chunk decides processing cleanly). NO ACTION NEEDED
 diagnosis: the fundist/complete decides need the interval chains
 (the generator gap) - the fix queued after the family builds.
 - No P vs NP claim. Circle unchanged.
+
+RUN 614 - THE 20-MIN BEAT: B5QFixRestSig RUNNING HEALTHY - 5.9
+GB (the memory DROPPED from 8.8 to 5.9 - the GC returned the
+chunk-decide transients), 129.7 CPU-min, ZERO errors. NO ACTION
+NEEDED.
+- No P vs NP claim. Circle unchanged.
