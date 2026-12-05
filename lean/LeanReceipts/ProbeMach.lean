@@ -92,6 +92,19 @@ theorem zipW_getD {α β : Type} (l1 : List α) (l2 : List β) (da : α) (db : �
         simp only [zipW, List.getD_cons_succ]
         exact ih xs ys hxs hys
 
+/-- THE FORALL TRANSITIVITY (the forward interval chaining, one step).
+`h1` covers [0, n); `h2` covers [n, m); the composition covers [0, m).
+This is the chain lemma the v4 family files use (the data-list getD form). -/
+theorem forall_trans {α : Type} (P : α → Bool) (d : α) (l : List α) (n m : Nat)
+    (hnm : n ≤ m)
+    (h1 : ∀ j : Nat, j < n → P (l.getD j d) = true)
+    (h2 : ∀ j : Nat, n ≤ j → j < m → P (l.getD j d) = true) :
+    ∀ j : Nat, j < m → P (l.getD j d) = true := by
+  intro j hj
+  rcases Nat.lt_or_ge j n with h | h
+  · exact h1 j h
+  · exact h2 j h hj
+
 namespace B5Q
 
 open B5F B5J B5L Step

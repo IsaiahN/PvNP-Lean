@@ -21548,3 +21548,17 @@ orphan discipline. The full 6-family + umbrella batch relaunched
 with unique log names (the file-lock lesson). B5QFixRestSig
 CONFIRMED exit 0 (the inline-lets fix held). No landings yet from
 the batch. NO P VS NP CLAIM. Circle unchanged.
+
+RUN 620 - THE OVERNIGHT AUTONOMOUS WORK BEGINS. The root cause of
+the family failures found: the emit template was N-indexed while
+the ProbeMach lemmas are data-list getD-based; also two false
+"exit 0" milestones (the log-lock stale-exit artifact) meant the
+family files and Block5qData_fixed NEVER compiled. THE FIX: the
+v4b regeneration - each def's OWN lambda + OWN data list, the
+forward forall_trans chaining (added to ProbeMach, COMPILED exit
+0, olean verified), the import-first fix after the docstring-
+before-imports failure. The 6-family + umbrella serial rerun in
+flight. The overnight heartbeat recreated
+(aut_244a6362a0018j9kHac2Xaby4u) with the full discipline set
+(serial-only, the olean verification, no PowerShell .lean
+patches, the 35GB/12GB envelope). NO P VS NP CLAIM. Circle.
