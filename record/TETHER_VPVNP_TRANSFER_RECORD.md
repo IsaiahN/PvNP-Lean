@@ -21687,3 +21687,11 @@ ErrC5; the dispatchers on their last files (ErrC0, SndC2/C4/C5
 group ranges). Remaining path: the last chunks, the F6s3Err/Snd
 chains, the umbrella, Block5q.lean, the final verification.
 NO P VS NP CLAIM. Circle.
+
+RUN 634 - ALL 18 CHUNK FILES VERIFIED (ErrC5 landed 08:0x; the
+stale trio re-verified drop-form). The three chains landed so
+far: F6s2Err, F6s2Snd, RestSig. IN FLIGHT: the Val chain (with
+maxRecDepth 5000000 after the mid-chain elaborator recursion at
+a=11000-13000), the F6s3Err + F6s3Snd chains (fired on the
+complete Err/Snd chunk sets). Then: the umbrella, Block5q.lean,
+ProbeAxioms (the audit - staged). NO P VS NP CLAIM. Circle.

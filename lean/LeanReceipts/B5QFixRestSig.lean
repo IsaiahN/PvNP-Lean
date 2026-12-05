@@ -11,8 +11,8 @@ namespace B5Q
 
 open B5F B5J B5L Step
 
-set_option maxHeartbeats 100000000
-set_option maxRecDepth 100000
+set_option maxHeartbeats 1000000000
+set_option maxRecDepth 5000000
 
 theorem v4rs_chain_6500 : ((restData6s2.drop 6500).all (fun e => (e.2.getD 0 false == evalRich (restOf6s2 e.1) (cert6s2.getD 0 [])) && ((e.2.getD 1 false == evalRich (restOf6s2 e.1) (cert6s2.getD 1 [])) && ((e.2.getD 2 false == evalRich (restOf6s2 e.1) (cert6s2.getD 2 [])) && ((e.2.getD 3 false == evalRich (restOf6s2 e.1) (cert6s2.getD 3 [])) && ((e.2.getD 4 false == evalRich (restOf6s2 e.1) (cert6s2.getD 4 [])) && (e.2.getD 5 false == evalRich (restOf6s2 e.1) p6))))))) = true := by decide
 

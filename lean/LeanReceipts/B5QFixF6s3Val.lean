@@ -13,8 +13,8 @@ namespace B5Q
 
 open B5F B5J B5L Step
 
-set_option maxHeartbeats 100000000
-set_option maxRecDepth 100000
+set_option maxHeartbeats 1000000000
+set_option maxRecDepth 5000000
 
 theorem v4v3_chain_46500 : ((F6s3idx.drop 46500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 

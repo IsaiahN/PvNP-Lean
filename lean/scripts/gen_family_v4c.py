@@ -101,7 +101,7 @@ for fam, m in manifest.items():
                 "-- every chunk decide is supplied by the imported group files).\n\n")
         f.write("namespace B5Q\n\nopen B5F B5J B5L Step\n\n")
         f.write(INST)
-        f.write("set_option maxHeartbeats 100000000\nset_option maxRecDepth 100000\n\n")
+        f.write("set_option maxHeartbeats 1000000000\nset_option maxRecDepth 5000000\n\n")
         tag, list_name, P, total, c = m["tag"], m["list"], m["P"], m["total"], m["c"]
         starts = list(range(0, total, c))
         if dropform:

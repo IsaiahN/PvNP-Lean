@@ -11,8 +11,8 @@ namespace B5Q
 
 open B5F B5J B5L Step
 
-set_option maxHeartbeats 100000000
-set_option maxRecDepth 100000
+set_option maxHeartbeats 1000000000
+set_option maxRecDepth 5000000
 
 theorem v4s2_chain_2600 : ((Fpairs6s2.drop 2600).all (fun pr => (List.range 5).all (fun k => evalRich (pairCirc pr.1 pr.2) (cert6s2.getD k []) == atB certLab6 k))) = true := by decide
 
