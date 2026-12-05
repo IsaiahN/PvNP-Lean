@@ -21610,3 +21610,10 @@ stale-log cleanup) and the three dispatchers RELAUNCHED (the
 crash happened in cleanup, no lean was lost). The resilient
 dispatch: skip-if-olean, the stale-log cleanup, the balanced
 3-shell split for the ~4-5h path. NO P VS NP CLAIM. Circle.
+
+RUN 626 - THE LOG-HOLD LESSON: an in-flight compile holds its log
+open; a concurrent cleanup delete crashes (WinError 32). The
+cleanup REMOVED from the dispatcher (the skip rule is olean-only;
+logs are opened fresh with w). Two crashed dispatchers relaunched;
+the third (F6s3ErrC1 first) is alive and compiling. NO P VS NP
+CLAIM. Circle.
