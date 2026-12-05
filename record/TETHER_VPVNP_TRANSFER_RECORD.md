@@ -21725,3 +21725,12 @@ of its ~2.4h). The parallel-divide fallback (the take/drop split
 at a fixed midpoint with a fresh take-composition lemma module)
 staged but NOT triggered - the model says they land ~10:30-11:20,
 the umbrella + Block5q by ~12:00. NO P VS NP CLAIM. Circle.
+
+RUN 639 - THE HOURLY BEAT: the last two chains grinding (Err 662
+CPU-min / 8.1 GB, Snd 332 CPU-min / 11.7 GB - both actively
+elaborating, past the first linear projection). DECISION RULE
+SET: if the Err chain passes ~800 CPU-min without landing, the
+parallel-divide restructure triggers (the take/drop split at a
+fixed midpoint + the fresh take-composition lemma module - no
+invalidation cascade into the landed oleans). 29 GB free. NO P
+VS NP CLAIM. Circle.
