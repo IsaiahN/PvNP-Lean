@@ -21718,3 +21718,10 @@ chain UNBLOCKED into a parallel lean (it was queued serially -
 the two chains now run concurrently). The umbrella fires when
 both land, then Block5q.lean, then ProbeAxioms. NO P VS NP
 CLAIM. Circle.
+
+RUN 638 - THE HOURLY BEAT: the last two chains grinding per the
+linear model (Err ~1.5h wall of its ~2.4h projection; Snd ~55min
+of its ~2.4h). The parallel-divide fallback (the take/drop split
+at a fixed midpoint with a fresh take-composition lemma module)
+staged but NOT triggered - the model says they land ~10:30-11:20,
+the umbrella + Block5q by ~12:00. NO P VS NP CLAIM. Circle.
