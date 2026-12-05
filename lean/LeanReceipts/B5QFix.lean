@@ -6,8 +6,7 @@ import LeanReceipts.B5QFixF6s3Err
 import LeanReceipts.B5QFixF6s3Snd
 import LeanReceipts.B5QFixF6s3Val
 
-/- /-- B5QFix: the umbrella - the family imports + the consumers. -/
-/-
+/-- B5QFix: the umbrella - the family imports + the consumers. -/
 
 namespace B5Q
 

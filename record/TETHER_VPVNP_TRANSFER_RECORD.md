@@ -21539,3 +21539,12 @@ fix (inline the lets) -> the B5QFixRestSig recompile -> the other
 5 families -> the umbrella -> the s-family surgeries -> the
 reassembly -> the final verification.
 - No P vs NP claim. Circle unchanged.
+
+RUN 619 - THE TOOLCHAIN HAZARDS STRUCK AND WERE FIXED: the
+Set-Content -Encoding UTF8 BOM (3 F6s3 files stripped via Python),
+the corrupted comment openers in B5QFix (lines 9-10 fixed). Four
+orphan lean processes (the pre-fix diagnostics) killed per the
+orphan discipline. The full 6-family + umbrella batch relaunched
+with unique log names (the file-lock lesson). B5QFixRestSig
+CONFIRMED exit 0 (the inline-lets fix held). No landings yet from
+the batch. NO P VS NP CLAIM. Circle unchanged.
