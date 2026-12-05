@@ -21653,3 +21653,10 @@ files + 6 chains re-emitted drop-form (the landed getD oleans
 superseded), 4 balanced dispatchers relaunched. Projected:
 ~40-50 min for the chunks, then the 2 remaining chains, the
 umbrella, Block5q.lean. NO P VS NP CLAIM. Circle.
+
+RUN 630 - THE HOURLY BEAT: the drop-form regimen chewing - 6
+leans (2-4 GB each, light), 33.1 GB free. LANDED FRESH:
+B5QFixF6s2ErrC0 (drop-form) AND THE FIRST CHAIN FILE B5QFixF6s2Err
+(the complete F6s2_err chain, kernel-verified end to end). The
+remaining 16 chunk files + 5 chains in flight/queued across the
+4 dispatchers. NO P VS NP CLAIM. Circle.
