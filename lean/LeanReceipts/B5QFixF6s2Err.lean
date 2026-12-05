@@ -17,53 +17,47 @@ instance : Inhabited Ac0Rich := ⟨Ac0Rich.mk []⟩
 set_option maxHeartbeats 100000000
 set_option maxRecDepth 100000
 
-theorem v4e2_base : forall j : Nat, j < 0 -> (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2.getD j default) = true :=
-  fun j hj => absurd hj (Nat.not_lt_zero j)
+theorem v4e2_chain_2600 : ((Fpairs6s2.drop 2600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by decide
 
-theorem v4e2_chain_0 : forall j : Nat, j < 200 -> (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2.getD j default) = true := by
-  exact forall_trans (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) default Fpairs6s2 0 200 (Nat.le_add_right 0 200) v4e2_base v4e2_step_0
+theorem v4e2_chain_2400 : ((Fpairs6s2.drop 2400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by
+  exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s2 2400 200 v4e2_chunk_2400 v4e2_chain_2600
 
-theorem v4e2_chain_200 : forall j : Nat, j < 400 -> (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2.getD j default) = true := by
-  exact forall_trans (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) default Fpairs6s2 200 400 (Nat.le_add_right 200 200) v4e2_chain_0 v4e2_step_200
+theorem v4e2_chain_2200 : ((Fpairs6s2.drop 2200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by
+  exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s2 2200 200 v4e2_chunk_2200 v4e2_chain_2400
 
-theorem v4e2_chain_400 : forall j : Nat, j < 600 -> (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2.getD j default) = true := by
-  exact forall_trans (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) default Fpairs6s2 400 600 (Nat.le_add_right 400 200) v4e2_chain_200 v4e2_step_400
+theorem v4e2_chain_2000 : ((Fpairs6s2.drop 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by
+  exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s2 2000 200 v4e2_chunk_2000 v4e2_chain_2200
 
-theorem v4e2_chain_600 : forall j : Nat, j < 800 -> (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2.getD j default) = true := by
-  exact forall_trans (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) default Fpairs6s2 600 800 (Nat.le_add_right 600 200) v4e2_chain_400 v4e2_step_600
+theorem v4e2_chain_1800 : ((Fpairs6s2.drop 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by
+  exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s2 1800 200 v4e2_chunk_1800 v4e2_chain_2000
 
-theorem v4e2_chain_800 : forall j : Nat, j < 1000 -> (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2.getD j default) = true := by
-  exact forall_trans (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) default Fpairs6s2 800 1000 (Nat.le_add_right 800 200) v4e2_chain_600 v4e2_step_800
+theorem v4e2_chain_1600 : ((Fpairs6s2.drop 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by
+  exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s2 1600 200 v4e2_chunk_1600 v4e2_chain_1800
 
-theorem v4e2_chain_1000 : forall j : Nat, j < 1200 -> (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2.getD j default) = true := by
-  exact forall_trans (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) default Fpairs6s2 1000 1200 (Nat.le_add_right 1000 200) v4e2_chain_800 v4e2_step_1000
+theorem v4e2_chain_1400 : ((Fpairs6s2.drop 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by
+  exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s2 1400 200 v4e2_chunk_1400 v4e2_chain_1600
 
-theorem v4e2_chain_1200 : forall j : Nat, j < 1400 -> (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2.getD j default) = true := by
-  exact forall_trans (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) default Fpairs6s2 1200 1400 (Nat.le_add_right 1200 200) v4e2_chain_1000 v4e2_step_1200
+theorem v4e2_chain_1200 : ((Fpairs6s2.drop 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by
+  exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s2 1200 200 v4e2_chunk_1200 v4e2_chain_1400
 
-theorem v4e2_chain_1400 : forall j : Nat, j < 1600 -> (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2.getD j default) = true := by
-  exact forall_trans (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) default Fpairs6s2 1400 1600 (Nat.le_add_right 1400 200) v4e2_chain_1200 v4e2_step_1400
+theorem v4e2_chain_1000 : ((Fpairs6s2.drop 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by
+  exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s2 1000 200 v4e2_chunk_1000 v4e2_chain_1200
 
-theorem v4e2_chain_1600 : forall j : Nat, j < 1800 -> (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2.getD j default) = true := by
-  exact forall_trans (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) default Fpairs6s2 1600 1800 (Nat.le_add_right 1600 200) v4e2_chain_1400 v4e2_step_1600
+theorem v4e2_chain_800 : ((Fpairs6s2.drop 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by
+  exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s2 800 200 v4e2_chunk_800 v4e2_chain_1000
 
-theorem v4e2_chain_1800 : forall j : Nat, j < 2000 -> (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2.getD j default) = true := by
-  exact forall_trans (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) default Fpairs6s2 1800 2000 (Nat.le_add_right 1800 200) v4e2_chain_1600 v4e2_step_1800
+theorem v4e2_chain_600 : ((Fpairs6s2.drop 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by
+  exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s2 600 200 v4e2_chunk_600 v4e2_chain_800
 
-theorem v4e2_chain_2000 : forall j : Nat, j < 2200 -> (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2.getD j default) = true := by
-  exact forall_trans (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) default Fpairs6s2 2000 2200 (Nat.le_add_right 2000 200) v4e2_chain_1800 v4e2_step_2000
+theorem v4e2_chain_400 : ((Fpairs6s2.drop 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by
+  exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s2 400 200 v4e2_chunk_400 v4e2_chain_600
 
-theorem v4e2_chain_2200 : forall j : Nat, j < 2400 -> (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2.getD j default) = true := by
-  exact forall_trans (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) default Fpairs6s2 2200 2400 (Nat.le_add_right 2200 200) v4e2_chain_2000 v4e2_step_2200
+theorem v4e2_chain_200 : ((Fpairs6s2.drop 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by
+  exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s2 200 200 v4e2_chunk_200 v4e2_chain_400
 
-theorem v4e2_chain_2400 : forall j : Nat, j < 2600 -> (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2.getD j default) = true := by
-  exact forall_trans (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) default Fpairs6s2 2400 2600 (Nat.le_add_right 2400 200) v4e2_chain_2200 v4e2_step_2400
+theorem v4e2_chain_0 : ((Fpairs6s2.drop 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := by
+  exact take_append_all_split (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s2 0 200 v4e2_chunk_0 v4e2_chain_200
 
-theorem v4e2_chain_2600 : forall j : Nat, j < 2716 -> (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) (Fpairs6s2.getD j default) = true := by
-  exact forall_trans (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) default Fpairs6s2 2600 2716 (Nat.le_add_right 2600 116) v4e2_chain_2400 v4e2_step_2600
-
-theorem F6s2_err_true : F6s2_err = true := by
-  unfold F6s2_err
-  exact all_from_getD_forall (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) default Fpairs6s2 v4e2_chain_2600
+theorem F6s2_err_true : (Fpairs6s2.all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true)) = true := v4e2_chain_0
 
 end B5Q

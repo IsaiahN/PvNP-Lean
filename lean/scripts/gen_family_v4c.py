@@ -26,12 +26,12 @@ P63_val = ("(fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length &
 
 # (final_name, def_name_or_None, list_name, P, total, c, tag)
 FAM_SPECS = {
-    "RestSig": [("restSigOk6s2_true", "restSigOk6s2", "restData6s2", Pe_rest, 6747, 250, "v4rs")],
-    "F6s2Err": [("F6s2_err_true", "F6s2_err", "Fpairs6s2", Pe_err, 2716, 200, "v4e2")],
-    "F6s2Snd": [("F6s2_sound_true", "F6s2_sound", "Fpairs6s2", Pe_snd, 2716, 200, "v4s2")],
-    "F6s3Err": [("F6s3_err_true", "F6s3_err", "Fpairs6s3", Pe_err, 46792, 200, "v4e3")],
-    "F6s3Snd": [("F6s3_sound_true", "F6s3_sound", "Fpairs6s3", Pe_snd, 46792, 200, "v4s3")],
-    "F6s3Val": [("F6s3_valid", None, "F6s3idx", P63_val, 46792, 500, "v4v3")],
+    "RestSig": [("restSigOk6s2_true", "restSigOk6s2", "restData6s2", Pe_rest, 6747, 250, "v4rs", True)],
+    "F6s2Err": [("F6s2_err_true", "F6s2_err", "Fpairs6s2", Pe_err, 2716, 200, "v4e2", True)],
+    "F6s2Snd": [("F6s2_sound_true", "F6s2_sound", "Fpairs6s2", Pe_snd, 2716, 200, "v4s2", True)],
+    "F6s3Err": [("F6s3_err_true", "F6s3_err", "Fpairs6s3", Pe_err, 46792, 200, "v4e3", True)],
+    "F6s3Snd": [("F6s3_sound_true", "F6s3_sound", "Fpairs6s3", Pe_snd, 46792, 200, "v4s3", True)],
+    "F6s3Val": [("F6s3_valid", None, "F6s3idx", P63_val, 46792, 500, "v4v3", True)],
 }
 
 PER_FILE = 40   # the proven elaborator-arena bound (~30-50 decides/file)
@@ -50,7 +50,7 @@ manifest = {}   # fam -> dict(chunk_files=[names], final_subfile=...)
 chunk_file_list = []   # (modname, fam) in emission order
 
 for fam, specs in FAM_SPECS.items():
-    (final_name, def_name, list_name, P, total, c, tag) = specs[0]
+    (final_name, def_name, list_name, P, total, c, tag, dropform) = specs[0]
     starts = list(range(0, total, c))
     groups = [starts[i:i+PER_FILE] for i in range(0, len(starts), PER_FILE)]
     cfiles = []
@@ -62,12 +62,17 @@ for fam, specs in FAM_SPECS.items():
             f.write("namespace B5Q\n\nopen B5F B5J B5L Step\n\n")
             f.write(INST)
             f.write("set_option maxHeartbeats 100000000\nset_option maxRecDepth 100000\n\n")
-            for a in grp:
-                ci = min(c, total - a)
-                end = a + ci
-                f.write(f"theorem {tag}_chunk_{a} : (List.range {ci}).all (fun t => {P} ({list_name}.getD ({a} + t) default)) = true := by decide\n\n")
-                f.write(f"theorem {tag}_step_{a} : forall j : Nat, {a} <= j -> j < {end} -> {P} ({list_name}.getD j default) = true := by\n"
-                        f"  exact forall_of_range_chunk {P} default {list_name} {a} {ci} {tag}_chunk_{a}\n\n")
+            if dropform:
+                for a in grp:
+                    ci = min(c, total - a)
+                    f.write(f"theorem {tag}_chunk_{a} : (({list_name}.drop {a}).take {ci}).all {P} = true := by decide\n\n")
+            else:
+                for a in grp:
+                    ci = min(c, total - a)
+                    end = a + ci
+                    f.write(f"theorem {tag}_chunk_{a} : (List.range {ci}).all (fun t => {P} ({list_name}.getD ({a} + t) default)) = true := by decide\n\n")
+                    f.write(f"theorem {tag}_step_{a} : forall j : Nat, {a} <= j -> j < {end} -> {P} ({list_name}.getD j default) = true := by\n"
+                            f"  exact forall_of_range_chunk {P} default {list_name} {a} {ci} {tag}_chunk_{a}\n\n")
             f.write("end B5Q\n")
         cfiles.append(mod)
         chunk_file_list.append((mod, fam))
@@ -99,17 +104,32 @@ for fam, m in manifest.items():
         f.write(INST)
         f.write("set_option maxHeartbeats 100000000\nset_option maxRecDepth 100000\n\n")
         tag, list_name, P, total, c = m["tag"], m["list"], m["P"], m["total"], m["c"]
-        f.write(f"theorem {tag}_base : forall j : Nat, j < 0 -> {P} ({list_name}.getD j default) = true :=\n"
-                f"  fun j hj => absurd hj (Nat.not_lt_zero j)\n\n")
-        prev = f"{tag}_base"
         starts = list(range(0, total, c))
-        for a in starts:
-            ci = min(c, total - a)
-            end = a + ci
-            f.write(f"theorem {tag}_chain_{a} : forall j : Nat, j < {end} -> {P} ({list_name}.getD j default) = true := by\n"
-                    f"  exact forall_trans {P} default {list_name} {a} {end} (Nat.le_add_right {a} {ci}) {prev} {tag}_step_{a}\n\n")
-            prev = f"{tag}_chain_{a}"
-        if m["defn"] is not None:
+        if dropform:
+            # the backward chain over drops: the last chunk's remnant IS its
+            # elements; take_append_all_split composes one step back at a time.
+            prev = None
+            for a in reversed(starts):
+                ci = min(c, total - a)
+                if prev is None:
+                    f.write(f"theorem {tag}_chain_{a} : (({list_name}.drop {a}).all {P}) = true := by decide\n\n")
+                else:
+                    f.write(f"theorem {tag}_chain_{a} : (({list_name}.drop {a}).all {P}) = true := by\n"
+                            f"  exact take_append_all_split {P} {list_name} {a} {ci} {tag}_chunk_{a} {prev}\n\n")
+                prev = f"{tag}_chain_{a}"
+        else:
+            f.write(f"theorem {tag}_base : forall j : Nat, j < 0 -> {P} ({list_name}.getD j default) = true :=\n"
+                    f"  fun j hj => absurd hj (Nat.not_lt_zero j)\n\n")
+            prev = f"{tag}_base"
+            for a in starts:
+                ci = min(c, total - a)
+                end = a + ci
+                f.write(f"theorem {tag}_chain_{a} : forall j : Nat, j < {end} -> {P} ({list_name}.getD j default) = true := by\n"
+                        f"  exact forall_trans {P} default {list_name} {a} {end} (Nat.le_add_right {a} {ci}) {prev} {tag}_step_{a}\n\n")
+                prev = f"{tag}_chain_{a}"
+        if dropform:
+            f.write(f"theorem {m['final']} : ({list_name}.all {P}) = true := {tag}_chain_0\n")
+        elif m["defn"] is not None:
             f.write(f"theorem {m['final']} : {m['defn']} = true := by\n"
                     f"  unfold {m['defn']}\n"
                     f"  exact all_from_getD_forall {P} default {list_name} {prev}\n")

@@ -21617,3 +21617,15 @@ cleanup REMOVED from the dispatcher (the skip rule is olean-only;
 logs are opened fresh with w). Two crashed dispatchers relaunched;
 the third (F6s3ErrC1 first) is alive and compiling. NO P VS NP
 CLAIM. Circle.
+
+RUN 627 - THE DROP-FORM OPTIMIZATION: the empirical data showed
+the getD list-walk is the bottleneck (F6s3ValC0: trivial
+predicates, ~1.1G cons-walk steps, no landing in 50 min at
+~370k steps/s). The FIX: the Val family re-emitted in the drop/
+take form (the proven take_append_all_split in ProbeMach) -
+each prefix walked ONCE, ~200x less traversal. The backward
+chain: the last chunk's remnant decided directly, the split
+composes one step back. The in-flight Err/Snd compiles untouched
+(their bytes unchanged - only the Val files rewritten). The Val
+shell relaunched (3 chunk files + the chain file). NO P VS NP
+CLAIM. Circle.

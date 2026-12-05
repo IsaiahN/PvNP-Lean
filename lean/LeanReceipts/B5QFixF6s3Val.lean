@@ -19,292 +19,287 @@ instance : Inhabited Ac0Rich := ⟨Ac0Rich.mk []⟩
 set_option maxHeartbeats 100000000
 set_option maxRecDepth 100000
 
-theorem v4v3_base : forall j : Nat, j < 0 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true :=
-  fun j hj => absurd hj (Nat.not_lt_zero j)
+theorem v4v3_chain_46500 : ((F6s3idx.drop 46500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by decide
 
-theorem v4v3_chain_0 : forall j : Nat, j < 500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 0 500 (Nat.le_add_right 0 500) v4v3_base v4v3_step_0
+theorem v4v3_chain_46000 : ((F6s3idx.drop 46000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 46000 500 v4v3_chunk_46000 v4v3_chain_46500
 
-theorem v4v3_chain_500 : forall j : Nat, j < 1000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 500 1000 (Nat.le_add_right 500 500) v4v3_chain_0 v4v3_step_500
+theorem v4v3_chain_45500 : ((F6s3idx.drop 45500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 45500 500 v4v3_chunk_45500 v4v3_chain_46000
 
-theorem v4v3_chain_1000 : forall j : Nat, j < 1500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 1000 1500 (Nat.le_add_right 1000 500) v4v3_chain_500 v4v3_step_1000
+theorem v4v3_chain_45000 : ((F6s3idx.drop 45000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 45000 500 v4v3_chunk_45000 v4v3_chain_45500
 
-theorem v4v3_chain_1500 : forall j : Nat, j < 2000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 1500 2000 (Nat.le_add_right 1500 500) v4v3_chain_1000 v4v3_step_1500
+theorem v4v3_chain_44500 : ((F6s3idx.drop 44500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 44500 500 v4v3_chunk_44500 v4v3_chain_45000
 
-theorem v4v3_chain_2000 : forall j : Nat, j < 2500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 2000 2500 (Nat.le_add_right 2000 500) v4v3_chain_1500 v4v3_step_2000
+theorem v4v3_chain_44000 : ((F6s3idx.drop 44000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 44000 500 v4v3_chunk_44000 v4v3_chain_44500
 
-theorem v4v3_chain_2500 : forall j : Nat, j < 3000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 2500 3000 (Nat.le_add_right 2500 500) v4v3_chain_2000 v4v3_step_2500
+theorem v4v3_chain_43500 : ((F6s3idx.drop 43500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 43500 500 v4v3_chunk_43500 v4v3_chain_44000
 
-theorem v4v3_chain_3000 : forall j : Nat, j < 3500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 3000 3500 (Nat.le_add_right 3000 500) v4v3_chain_2500 v4v3_step_3000
+theorem v4v3_chain_43000 : ((F6s3idx.drop 43000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 43000 500 v4v3_chunk_43000 v4v3_chain_43500
 
-theorem v4v3_chain_3500 : forall j : Nat, j < 4000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 3500 4000 (Nat.le_add_right 3500 500) v4v3_chain_3000 v4v3_step_3500
+theorem v4v3_chain_42500 : ((F6s3idx.drop 42500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 42500 500 v4v3_chunk_42500 v4v3_chain_43000
 
-theorem v4v3_chain_4000 : forall j : Nat, j < 4500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 4000 4500 (Nat.le_add_right 4000 500) v4v3_chain_3500 v4v3_step_4000
+theorem v4v3_chain_42000 : ((F6s3idx.drop 42000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 42000 500 v4v3_chunk_42000 v4v3_chain_42500
 
-theorem v4v3_chain_4500 : forall j : Nat, j < 5000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 4500 5000 (Nat.le_add_right 4500 500) v4v3_chain_4000 v4v3_step_4500
+theorem v4v3_chain_41500 : ((F6s3idx.drop 41500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 41500 500 v4v3_chunk_41500 v4v3_chain_42000
 
-theorem v4v3_chain_5000 : forall j : Nat, j < 5500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 5000 5500 (Nat.le_add_right 5000 500) v4v3_chain_4500 v4v3_step_5000
+theorem v4v3_chain_41000 : ((F6s3idx.drop 41000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 41000 500 v4v3_chunk_41000 v4v3_chain_41500
 
-theorem v4v3_chain_5500 : forall j : Nat, j < 6000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 5500 6000 (Nat.le_add_right 5500 500) v4v3_chain_5000 v4v3_step_5500
+theorem v4v3_chain_40500 : ((F6s3idx.drop 40500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 40500 500 v4v3_chunk_40500 v4v3_chain_41000
 
-theorem v4v3_chain_6000 : forall j : Nat, j < 6500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 6000 6500 (Nat.le_add_right 6000 500) v4v3_chain_5500 v4v3_step_6000
+theorem v4v3_chain_40000 : ((F6s3idx.drop 40000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 40000 500 v4v3_chunk_40000 v4v3_chain_40500
 
-theorem v4v3_chain_6500 : forall j : Nat, j < 7000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 6500 7000 (Nat.le_add_right 6500 500) v4v3_chain_6000 v4v3_step_6500
+theorem v4v3_chain_39500 : ((F6s3idx.drop 39500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 39500 500 v4v3_chunk_39500 v4v3_chain_40000
 
-theorem v4v3_chain_7000 : forall j : Nat, j < 7500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 7000 7500 (Nat.le_add_right 7000 500) v4v3_chain_6500 v4v3_step_7000
+theorem v4v3_chain_39000 : ((F6s3idx.drop 39000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 39000 500 v4v3_chunk_39000 v4v3_chain_39500
 
-theorem v4v3_chain_7500 : forall j : Nat, j < 8000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 7500 8000 (Nat.le_add_right 7500 500) v4v3_chain_7000 v4v3_step_7500
+theorem v4v3_chain_38500 : ((F6s3idx.drop 38500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 38500 500 v4v3_chunk_38500 v4v3_chain_39000
 
-theorem v4v3_chain_8000 : forall j : Nat, j < 8500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 8000 8500 (Nat.le_add_right 8000 500) v4v3_chain_7500 v4v3_step_8000
+theorem v4v3_chain_38000 : ((F6s3idx.drop 38000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 38000 500 v4v3_chunk_38000 v4v3_chain_38500
 
-theorem v4v3_chain_8500 : forall j : Nat, j < 9000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 8500 9000 (Nat.le_add_right 8500 500) v4v3_chain_8000 v4v3_step_8500
+theorem v4v3_chain_37500 : ((F6s3idx.drop 37500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 37500 500 v4v3_chunk_37500 v4v3_chain_38000
 
-theorem v4v3_chain_9000 : forall j : Nat, j < 9500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 9000 9500 (Nat.le_add_right 9000 500) v4v3_chain_8500 v4v3_step_9000
+theorem v4v3_chain_37000 : ((F6s3idx.drop 37000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 37000 500 v4v3_chunk_37000 v4v3_chain_37500
 
-theorem v4v3_chain_9500 : forall j : Nat, j < 10000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 9500 10000 (Nat.le_add_right 9500 500) v4v3_chain_9000 v4v3_step_9500
+theorem v4v3_chain_36500 : ((F6s3idx.drop 36500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 36500 500 v4v3_chunk_36500 v4v3_chain_37000
 
-theorem v4v3_chain_10000 : forall j : Nat, j < 10500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 10000 10500 (Nat.le_add_right 10000 500) v4v3_chain_9500 v4v3_step_10000
+theorem v4v3_chain_36000 : ((F6s3idx.drop 36000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 36000 500 v4v3_chunk_36000 v4v3_chain_36500
 
-theorem v4v3_chain_10500 : forall j : Nat, j < 11000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 10500 11000 (Nat.le_add_right 10500 500) v4v3_chain_10000 v4v3_step_10500
+theorem v4v3_chain_35500 : ((F6s3idx.drop 35500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 35500 500 v4v3_chunk_35500 v4v3_chain_36000
 
-theorem v4v3_chain_11000 : forall j : Nat, j < 11500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 11000 11500 (Nat.le_add_right 11000 500) v4v3_chain_10500 v4v3_step_11000
+theorem v4v3_chain_35000 : ((F6s3idx.drop 35000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 35000 500 v4v3_chunk_35000 v4v3_chain_35500
 
-theorem v4v3_chain_11500 : forall j : Nat, j < 12000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 11500 12000 (Nat.le_add_right 11500 500) v4v3_chain_11000 v4v3_step_11500
+theorem v4v3_chain_34500 : ((F6s3idx.drop 34500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 34500 500 v4v3_chunk_34500 v4v3_chain_35000
 
-theorem v4v3_chain_12000 : forall j : Nat, j < 12500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 12000 12500 (Nat.le_add_right 12000 500) v4v3_chain_11500 v4v3_step_12000
+theorem v4v3_chain_34000 : ((F6s3idx.drop 34000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 34000 500 v4v3_chunk_34000 v4v3_chain_34500
 
-theorem v4v3_chain_12500 : forall j : Nat, j < 13000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 12500 13000 (Nat.le_add_right 12500 500) v4v3_chain_12000 v4v3_step_12500
+theorem v4v3_chain_33500 : ((F6s3idx.drop 33500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 33500 500 v4v3_chunk_33500 v4v3_chain_34000
 
-theorem v4v3_chain_13000 : forall j : Nat, j < 13500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 13000 13500 (Nat.le_add_right 13000 500) v4v3_chain_12500 v4v3_step_13000
+theorem v4v3_chain_33000 : ((F6s3idx.drop 33000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 33000 500 v4v3_chunk_33000 v4v3_chain_33500
 
-theorem v4v3_chain_13500 : forall j : Nat, j < 14000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 13500 14000 (Nat.le_add_right 13500 500) v4v3_chain_13000 v4v3_step_13500
+theorem v4v3_chain_32500 : ((F6s3idx.drop 32500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 32500 500 v4v3_chunk_32500 v4v3_chain_33000
 
-theorem v4v3_chain_14000 : forall j : Nat, j < 14500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 14000 14500 (Nat.le_add_right 14000 500) v4v3_chain_13500 v4v3_step_14000
+theorem v4v3_chain_32000 : ((F6s3idx.drop 32000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 32000 500 v4v3_chunk_32000 v4v3_chain_32500
 
-theorem v4v3_chain_14500 : forall j : Nat, j < 15000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 14500 15000 (Nat.le_add_right 14500 500) v4v3_chain_14000 v4v3_step_14500
+theorem v4v3_chain_31500 : ((F6s3idx.drop 31500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 31500 500 v4v3_chunk_31500 v4v3_chain_32000
 
-theorem v4v3_chain_15000 : forall j : Nat, j < 15500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 15000 15500 (Nat.le_add_right 15000 500) v4v3_chain_14500 v4v3_step_15000
+theorem v4v3_chain_31000 : ((F6s3idx.drop 31000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 31000 500 v4v3_chunk_31000 v4v3_chain_31500
 
-theorem v4v3_chain_15500 : forall j : Nat, j < 16000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 15500 16000 (Nat.le_add_right 15500 500) v4v3_chain_15000 v4v3_step_15500
+theorem v4v3_chain_30500 : ((F6s3idx.drop 30500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 30500 500 v4v3_chunk_30500 v4v3_chain_31000
 
-theorem v4v3_chain_16000 : forall j : Nat, j < 16500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 16000 16500 (Nat.le_add_right 16000 500) v4v3_chain_15500 v4v3_step_16000
+theorem v4v3_chain_30000 : ((F6s3idx.drop 30000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 30000 500 v4v3_chunk_30000 v4v3_chain_30500
 
-theorem v4v3_chain_16500 : forall j : Nat, j < 17000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 16500 17000 (Nat.le_add_right 16500 500) v4v3_chain_16000 v4v3_step_16500
+theorem v4v3_chain_29500 : ((F6s3idx.drop 29500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 29500 500 v4v3_chunk_29500 v4v3_chain_30000
 
-theorem v4v3_chain_17000 : forall j : Nat, j < 17500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 17000 17500 (Nat.le_add_right 17000 500) v4v3_chain_16500 v4v3_step_17000
+theorem v4v3_chain_29000 : ((F6s3idx.drop 29000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 29000 500 v4v3_chunk_29000 v4v3_chain_29500
 
-theorem v4v3_chain_17500 : forall j : Nat, j < 18000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 17500 18000 (Nat.le_add_right 17500 500) v4v3_chain_17000 v4v3_step_17500
+theorem v4v3_chain_28500 : ((F6s3idx.drop 28500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 28500 500 v4v3_chunk_28500 v4v3_chain_29000
 
-theorem v4v3_chain_18000 : forall j : Nat, j < 18500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 18000 18500 (Nat.le_add_right 18000 500) v4v3_chain_17500 v4v3_step_18000
+theorem v4v3_chain_28000 : ((F6s3idx.drop 28000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 28000 500 v4v3_chunk_28000 v4v3_chain_28500
 
-theorem v4v3_chain_18500 : forall j : Nat, j < 19000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 18500 19000 (Nat.le_add_right 18500 500) v4v3_chain_18000 v4v3_step_18500
+theorem v4v3_chain_27500 : ((F6s3idx.drop 27500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 27500 500 v4v3_chunk_27500 v4v3_chain_28000
 
-theorem v4v3_chain_19000 : forall j : Nat, j < 19500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 19000 19500 (Nat.le_add_right 19000 500) v4v3_chain_18500 v4v3_step_19000
+theorem v4v3_chain_27000 : ((F6s3idx.drop 27000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 27000 500 v4v3_chunk_27000 v4v3_chain_27500
 
-theorem v4v3_chain_19500 : forall j : Nat, j < 20000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 19500 20000 (Nat.le_add_right 19500 500) v4v3_chain_19000 v4v3_step_19500
+theorem v4v3_chain_26500 : ((F6s3idx.drop 26500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 26500 500 v4v3_chunk_26500 v4v3_chain_27000
 
-theorem v4v3_chain_20000 : forall j : Nat, j < 20500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 20000 20500 (Nat.le_add_right 20000 500) v4v3_chain_19500 v4v3_step_20000
+theorem v4v3_chain_26000 : ((F6s3idx.drop 26000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 26000 500 v4v3_chunk_26000 v4v3_chain_26500
 
-theorem v4v3_chain_20500 : forall j : Nat, j < 21000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 20500 21000 (Nat.le_add_right 20500 500) v4v3_chain_20000 v4v3_step_20500
+theorem v4v3_chain_25500 : ((F6s3idx.drop 25500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 25500 500 v4v3_chunk_25500 v4v3_chain_26000
 
-theorem v4v3_chain_21000 : forall j : Nat, j < 21500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 21000 21500 (Nat.le_add_right 21000 500) v4v3_chain_20500 v4v3_step_21000
+theorem v4v3_chain_25000 : ((F6s3idx.drop 25000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 25000 500 v4v3_chunk_25000 v4v3_chain_25500
 
-theorem v4v3_chain_21500 : forall j : Nat, j < 22000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 21500 22000 (Nat.le_add_right 21500 500) v4v3_chain_21000 v4v3_step_21500
+theorem v4v3_chain_24500 : ((F6s3idx.drop 24500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 24500 500 v4v3_chunk_24500 v4v3_chain_25000
 
-theorem v4v3_chain_22000 : forall j : Nat, j < 22500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 22000 22500 (Nat.le_add_right 22000 500) v4v3_chain_21500 v4v3_step_22000
+theorem v4v3_chain_24000 : ((F6s3idx.drop 24000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 24000 500 v4v3_chunk_24000 v4v3_chain_24500
 
-theorem v4v3_chain_22500 : forall j : Nat, j < 23000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 22500 23000 (Nat.le_add_right 22500 500) v4v3_chain_22000 v4v3_step_22500
+theorem v4v3_chain_23500 : ((F6s3idx.drop 23500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 23500 500 v4v3_chunk_23500 v4v3_chain_24000
 
-theorem v4v3_chain_23000 : forall j : Nat, j < 23500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 23000 23500 (Nat.le_add_right 23000 500) v4v3_chain_22500 v4v3_step_23000
+theorem v4v3_chain_23000 : ((F6s3idx.drop 23000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 23000 500 v4v3_chunk_23000 v4v3_chain_23500
 
-theorem v4v3_chain_23500 : forall j : Nat, j < 24000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 23500 24000 (Nat.le_add_right 23500 500) v4v3_chain_23000 v4v3_step_23500
+theorem v4v3_chain_22500 : ((F6s3idx.drop 22500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 22500 500 v4v3_chunk_22500 v4v3_chain_23000
 
-theorem v4v3_chain_24000 : forall j : Nat, j < 24500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 24000 24500 (Nat.le_add_right 24000 500) v4v3_chain_23500 v4v3_step_24000
+theorem v4v3_chain_22000 : ((F6s3idx.drop 22000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 22000 500 v4v3_chunk_22000 v4v3_chain_22500
 
-theorem v4v3_chain_24500 : forall j : Nat, j < 25000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 24500 25000 (Nat.le_add_right 24500 500) v4v3_chain_24000 v4v3_step_24500
+theorem v4v3_chain_21500 : ((F6s3idx.drop 21500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 21500 500 v4v3_chunk_21500 v4v3_chain_22000
 
-theorem v4v3_chain_25000 : forall j : Nat, j < 25500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 25000 25500 (Nat.le_add_right 25000 500) v4v3_chain_24500 v4v3_step_25000
+theorem v4v3_chain_21000 : ((F6s3idx.drop 21000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 21000 500 v4v3_chunk_21000 v4v3_chain_21500
 
-theorem v4v3_chain_25500 : forall j : Nat, j < 26000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 25500 26000 (Nat.le_add_right 25500 500) v4v3_chain_25000 v4v3_step_25500
+theorem v4v3_chain_20500 : ((F6s3idx.drop 20500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 20500 500 v4v3_chunk_20500 v4v3_chain_21000
 
-theorem v4v3_chain_26000 : forall j : Nat, j < 26500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 26000 26500 (Nat.le_add_right 26000 500) v4v3_chain_25500 v4v3_step_26000
+theorem v4v3_chain_20000 : ((F6s3idx.drop 20000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 20000 500 v4v3_chunk_20000 v4v3_chain_20500
 
-theorem v4v3_chain_26500 : forall j : Nat, j < 27000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 26500 27000 (Nat.le_add_right 26500 500) v4v3_chain_26000 v4v3_step_26500
+theorem v4v3_chain_19500 : ((F6s3idx.drop 19500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 19500 500 v4v3_chunk_19500 v4v3_chain_20000
 
-theorem v4v3_chain_27000 : forall j : Nat, j < 27500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 27000 27500 (Nat.le_add_right 27000 500) v4v3_chain_26500 v4v3_step_27000
+theorem v4v3_chain_19000 : ((F6s3idx.drop 19000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 19000 500 v4v3_chunk_19000 v4v3_chain_19500
 
-theorem v4v3_chain_27500 : forall j : Nat, j < 28000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 27500 28000 (Nat.le_add_right 27500 500) v4v3_chain_27000 v4v3_step_27500
+theorem v4v3_chain_18500 : ((F6s3idx.drop 18500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 18500 500 v4v3_chunk_18500 v4v3_chain_19000
 
-theorem v4v3_chain_28000 : forall j : Nat, j < 28500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 28000 28500 (Nat.le_add_right 28000 500) v4v3_chain_27500 v4v3_step_28000
+theorem v4v3_chain_18000 : ((F6s3idx.drop 18000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 18000 500 v4v3_chunk_18000 v4v3_chain_18500
 
-theorem v4v3_chain_28500 : forall j : Nat, j < 29000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 28500 29000 (Nat.le_add_right 28500 500) v4v3_chain_28000 v4v3_step_28500
+theorem v4v3_chain_17500 : ((F6s3idx.drop 17500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 17500 500 v4v3_chunk_17500 v4v3_chain_18000
 
-theorem v4v3_chain_29000 : forall j : Nat, j < 29500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 29000 29500 (Nat.le_add_right 29000 500) v4v3_chain_28500 v4v3_step_29000
+theorem v4v3_chain_17000 : ((F6s3idx.drop 17000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 17000 500 v4v3_chunk_17000 v4v3_chain_17500
 
-theorem v4v3_chain_29500 : forall j : Nat, j < 30000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 29500 30000 (Nat.le_add_right 29500 500) v4v3_chain_29000 v4v3_step_29500
+theorem v4v3_chain_16500 : ((F6s3idx.drop 16500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 16500 500 v4v3_chunk_16500 v4v3_chain_17000
 
-theorem v4v3_chain_30000 : forall j : Nat, j < 30500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 30000 30500 (Nat.le_add_right 30000 500) v4v3_chain_29500 v4v3_step_30000
+theorem v4v3_chain_16000 : ((F6s3idx.drop 16000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 16000 500 v4v3_chunk_16000 v4v3_chain_16500
 
-theorem v4v3_chain_30500 : forall j : Nat, j < 31000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 30500 31000 (Nat.le_add_right 30500 500) v4v3_chain_30000 v4v3_step_30500
+theorem v4v3_chain_15500 : ((F6s3idx.drop 15500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 15500 500 v4v3_chunk_15500 v4v3_chain_16000
 
-theorem v4v3_chain_31000 : forall j : Nat, j < 31500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 31000 31500 (Nat.le_add_right 31000 500) v4v3_chain_30500 v4v3_step_31000
+theorem v4v3_chain_15000 : ((F6s3idx.drop 15000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 15000 500 v4v3_chunk_15000 v4v3_chain_15500
 
-theorem v4v3_chain_31500 : forall j : Nat, j < 32000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 31500 32000 (Nat.le_add_right 31500 500) v4v3_chain_31000 v4v3_step_31500
+theorem v4v3_chain_14500 : ((F6s3idx.drop 14500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 14500 500 v4v3_chunk_14500 v4v3_chain_15000
 
-theorem v4v3_chain_32000 : forall j : Nat, j < 32500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 32000 32500 (Nat.le_add_right 32000 500) v4v3_chain_31500 v4v3_step_32000
+theorem v4v3_chain_14000 : ((F6s3idx.drop 14000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 14000 500 v4v3_chunk_14000 v4v3_chain_14500
 
-theorem v4v3_chain_32500 : forall j : Nat, j < 33000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 32500 33000 (Nat.le_add_right 32500 500) v4v3_chain_32000 v4v3_step_32500
+theorem v4v3_chain_13500 : ((F6s3idx.drop 13500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 13500 500 v4v3_chunk_13500 v4v3_chain_14000
 
-theorem v4v3_chain_33000 : forall j : Nat, j < 33500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 33000 33500 (Nat.le_add_right 33000 500) v4v3_chain_32500 v4v3_step_33000
+theorem v4v3_chain_13000 : ((F6s3idx.drop 13000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 13000 500 v4v3_chunk_13000 v4v3_chain_13500
 
-theorem v4v3_chain_33500 : forall j : Nat, j < 34000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 33500 34000 (Nat.le_add_right 33500 500) v4v3_chain_33000 v4v3_step_33500
+theorem v4v3_chain_12500 : ((F6s3idx.drop 12500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 12500 500 v4v3_chunk_12500 v4v3_chain_13000
 
-theorem v4v3_chain_34000 : forall j : Nat, j < 34500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 34000 34500 (Nat.le_add_right 34000 500) v4v3_chain_33500 v4v3_step_34000
+theorem v4v3_chain_12000 : ((F6s3idx.drop 12000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 12000 500 v4v3_chunk_12000 v4v3_chain_12500
 
-theorem v4v3_chain_34500 : forall j : Nat, j < 35000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 34500 35000 (Nat.le_add_right 34500 500) v4v3_chain_34000 v4v3_step_34500
+theorem v4v3_chain_11500 : ((F6s3idx.drop 11500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 11500 500 v4v3_chunk_11500 v4v3_chain_12000
 
-theorem v4v3_chain_35000 : forall j : Nat, j < 35500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 35000 35500 (Nat.le_add_right 35000 500) v4v3_chain_34500 v4v3_step_35000
+theorem v4v3_chain_11000 : ((F6s3idx.drop 11000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 11000 500 v4v3_chunk_11000 v4v3_chain_11500
 
-theorem v4v3_chain_35500 : forall j : Nat, j < 36000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 35500 36000 (Nat.le_add_right 35500 500) v4v3_chain_35000 v4v3_step_35500
+theorem v4v3_chain_10500 : ((F6s3idx.drop 10500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 10500 500 v4v3_chunk_10500 v4v3_chain_11000
 
-theorem v4v3_chain_36000 : forall j : Nat, j < 36500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 36000 36500 (Nat.le_add_right 36000 500) v4v3_chain_35500 v4v3_step_36000
+theorem v4v3_chain_10000 : ((F6s3idx.drop 10000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 10000 500 v4v3_chunk_10000 v4v3_chain_10500
 
-theorem v4v3_chain_36500 : forall j : Nat, j < 37000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 36500 37000 (Nat.le_add_right 36500 500) v4v3_chain_36000 v4v3_step_36500
+theorem v4v3_chain_9500 : ((F6s3idx.drop 9500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 9500 500 v4v3_chunk_9500 v4v3_chain_10000
 
-theorem v4v3_chain_37000 : forall j : Nat, j < 37500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 37000 37500 (Nat.le_add_right 37000 500) v4v3_chain_36500 v4v3_step_37000
+theorem v4v3_chain_9000 : ((F6s3idx.drop 9000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 9000 500 v4v3_chunk_9000 v4v3_chain_9500
 
-theorem v4v3_chain_37500 : forall j : Nat, j < 38000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 37500 38000 (Nat.le_add_right 37500 500) v4v3_chain_37000 v4v3_step_37500
+theorem v4v3_chain_8500 : ((F6s3idx.drop 8500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 8500 500 v4v3_chunk_8500 v4v3_chain_9000
 
-theorem v4v3_chain_38000 : forall j : Nat, j < 38500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 38000 38500 (Nat.le_add_right 38000 500) v4v3_chain_37500 v4v3_step_38000
+theorem v4v3_chain_8000 : ((F6s3idx.drop 8000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 8000 500 v4v3_chunk_8000 v4v3_chain_8500
 
-theorem v4v3_chain_38500 : forall j : Nat, j < 39000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 38500 39000 (Nat.le_add_right 38500 500) v4v3_chain_38000 v4v3_step_38500
+theorem v4v3_chain_7500 : ((F6s3idx.drop 7500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 7500 500 v4v3_chunk_7500 v4v3_chain_8000
 
-theorem v4v3_chain_39000 : forall j : Nat, j < 39500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 39000 39500 (Nat.le_add_right 39000 500) v4v3_chain_38500 v4v3_step_39000
+theorem v4v3_chain_7000 : ((F6s3idx.drop 7000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 7000 500 v4v3_chunk_7000 v4v3_chain_7500
 
-theorem v4v3_chain_39500 : forall j : Nat, j < 40000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 39500 40000 (Nat.le_add_right 39500 500) v4v3_chain_39000 v4v3_step_39500
+theorem v4v3_chain_6500 : ((F6s3idx.drop 6500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 6500 500 v4v3_chunk_6500 v4v3_chain_7000
 
-theorem v4v3_chain_40000 : forall j : Nat, j < 40500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 40000 40500 (Nat.le_add_right 40000 500) v4v3_chain_39500 v4v3_step_40000
+theorem v4v3_chain_6000 : ((F6s3idx.drop 6000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 6000 500 v4v3_chunk_6000 v4v3_chain_6500
 
-theorem v4v3_chain_40500 : forall j : Nat, j < 41000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 40500 41000 (Nat.le_add_right 40500 500) v4v3_chain_40000 v4v3_step_40500
+theorem v4v3_chain_5500 : ((F6s3idx.drop 5500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 5500 500 v4v3_chunk_5500 v4v3_chain_6000
 
-theorem v4v3_chain_41000 : forall j : Nat, j < 41500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 41000 41500 (Nat.le_add_right 41000 500) v4v3_chain_40500 v4v3_step_41000
+theorem v4v3_chain_5000 : ((F6s3idx.drop 5000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 5000 500 v4v3_chunk_5000 v4v3_chain_5500
 
-theorem v4v3_chain_41500 : forall j : Nat, j < 42000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 41500 42000 (Nat.le_add_right 41500 500) v4v3_chain_41000 v4v3_step_41500
+theorem v4v3_chain_4500 : ((F6s3idx.drop 4500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 4500 500 v4v3_chunk_4500 v4v3_chain_5000
 
-theorem v4v3_chain_42000 : forall j : Nat, j < 42500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 42000 42500 (Nat.le_add_right 42000 500) v4v3_chain_41500 v4v3_step_42000
+theorem v4v3_chain_4000 : ((F6s3idx.drop 4000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 4000 500 v4v3_chunk_4000 v4v3_chain_4500
 
-theorem v4v3_chain_42500 : forall j : Nat, j < 43000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 42500 43000 (Nat.le_add_right 42500 500) v4v3_chain_42000 v4v3_step_42500
+theorem v4v3_chain_3500 : ((F6s3idx.drop 3500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 3500 500 v4v3_chunk_3500 v4v3_chain_4000
 
-theorem v4v3_chain_43000 : forall j : Nat, j < 43500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 43000 43500 (Nat.le_add_right 43000 500) v4v3_chain_42500 v4v3_step_43000
+theorem v4v3_chain_3000 : ((F6s3idx.drop 3000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 3000 500 v4v3_chunk_3000 v4v3_chain_3500
 
-theorem v4v3_chain_43500 : forall j : Nat, j < 44000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 43500 44000 (Nat.le_add_right 43500 500) v4v3_chain_43000 v4v3_step_43500
+theorem v4v3_chain_2500 : ((F6s3idx.drop 2500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 2500 500 v4v3_chunk_2500 v4v3_chain_3000
 
-theorem v4v3_chain_44000 : forall j : Nat, j < 44500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 44000 44500 (Nat.le_add_right 44000 500) v4v3_chain_43500 v4v3_step_44000
+theorem v4v3_chain_2000 : ((F6s3idx.drop 2000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 2000 500 v4v3_chunk_2000 v4v3_chain_2500
 
-theorem v4v3_chain_44500 : forall j : Nat, j < 45000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 44500 45000 (Nat.le_add_right 44500 500) v4v3_chain_44000 v4v3_step_44500
+theorem v4v3_chain_1500 : ((F6s3idx.drop 1500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 1500 500 v4v3_chunk_1500 v4v3_chain_2000
 
-theorem v4v3_chain_45000 : forall j : Nat, j < 45500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 45000 45500 (Nat.le_add_right 45000 500) v4v3_chain_44500 v4v3_step_45000
+theorem v4v3_chain_1000 : ((F6s3idx.drop 1000).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 1000 500 v4v3_chunk_1000 v4v3_chain_1500
 
-theorem v4v3_chain_45500 : forall j : Nat, j < 46000 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 45500 46000 (Nat.le_add_right 45500 500) v4v3_chain_45000 v4v3_step_45500
+theorem v4v3_chain_500 : ((F6s3idx.drop 500).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 500 500 v4v3_chunk_500 v4v3_chain_1000
 
-theorem v4v3_chain_46000 : forall j : Nat, j < 46500 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 46000 46500 (Nat.le_add_right 46000 500) v4v3_chain_45500 v4v3_step_46000
+theorem v4v3_chain_0 : ((F6s3idx.drop 0).all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
+  exact take_append_all_split (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) F6s3idx 0 500 v4v3_chunk_0 v4v3_chain_500
 
-theorem v4v3_chain_46500 : forall j : Nat, j < 46792 -> (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) (F6s3idx.getD j default) = true := by
-  exact forall_trans (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx 46500 46792 (Nat.le_add_right 46500 292) v4v3_chain_46000 v4v3_step_46500
-
-theorem F6s3_valid : (F6s3idx.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := by
-  exact all_from_getD_forall (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length) default F6s3idx v4v3_chain_46500
+theorem F6s3_valid : (F6s3idx.all (fun e => e.1 < censusClass6.length && e.2.1 < censusClass6.length && e.2.2.1 < censusClass6.length && e.2.2.2 < censusClass6.length)) = true := v4v3_chain_0
 
 end B5Q
