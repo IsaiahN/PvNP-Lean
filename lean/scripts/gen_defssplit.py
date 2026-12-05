@@ -52,9 +52,13 @@ for si, sec in enumerate(sections):
     fname = f"B5QDefsPart{si}.lean"
     path = os.path.join(outdir, fname)
     with open(path, "w", encoding="utf-8") as f:
-        f.write("import LeanReceipts.Block5qBase\nimport LeanReceipts.ProbeMach\n")
+        f.write("import LeanReceipts.Statement\nimport LeanReceipts.BridgeAc0\n"
+               "import LeanReceipts.BridgeAc0R\nimport LeanReceipts.Block5c\n"
+               "import LeanReceipts.Block5f\nimport LeanReceipts.Block5j\n"
+               "import LeanReceipts.Block5l\nimport LeanReceipts.Block5qBase\n"
+               "import LeanReceipts.ProbeMach\n")
         for prev_name in names:
-            f.write(f"import LeanReceipts.{prev_name}\n")
+            f.write(f"import LeanReceipts.{prev_name[:-5]}\n")
         f.write("\nnamespace B5Q\n\nopen B5F B5J B5L Step\n\n")
         f.write("set_option maxHeartbeats 100000000\nset_option maxRecDepth 100000\n\n")
         for name, blk in sec:
@@ -67,6 +71,6 @@ for si, sec in enumerate(sections):
 with open(os.path.join(outdir, "B5QDataDefsAll.lean"), "w", encoding="utf-8") as f:
     f.write("/-- B5QDataDefsAll: the section re-exports (the arena-bounded split). -/\n")
     for n in names:
-        f.write(f"import LeanReceipts.{n}\n")
+        f.write(f"import LeanReceipts.{n[:-5]}\n")
     f.write("\nnamespace B5Q\n\nend B5Q\n")
 print("B5QDataDefsAll written (the umbrella)")

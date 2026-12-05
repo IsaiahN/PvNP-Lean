@@ -1,6 +1,13 @@
+import LeanReceipts.Statement
+import LeanReceipts.BridgeAc0
+import LeanReceipts.BridgeAc0R
+import LeanReceipts.Block5c
+import LeanReceipts.Block5f
+import LeanReceipts.Block5j
+import LeanReceipts.Block5l
 import LeanReceipts.Block5qBase
 import LeanReceipts.ProbeMach
-import LeanReceipts.B5QDefsPart0.lean
+import LeanReceipts.B5QDefsPart0
 
 namespace B5Q
 

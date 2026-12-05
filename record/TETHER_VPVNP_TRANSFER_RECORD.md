@@ -21456,3 +21456,15 @@ compiles (the surgeries generated: s2fix done; the pattern
 generalizes) -> the Block5q.lean reassembly (the imports
 re-pointed) -> the final verification.
 - No P vs NP claim. Circle unchanged.
+
+RUN 608 - THE DEFS-SPLIT GENERATOR FIXED AND THE CHAIN REBUILT.
+THE TWO BUGS: (1) the part headers lacked the LADDER imports
+(Statement/BridgeAc0/R/Block5c/f/j/l - the copied content's
+WinComplete and the machinery live there) - FIXED (the full import
+set); (2) the part-import lines carried the .lean suffix
+(LeanReceipts.B5QDefsPart0.lean - malformed) - FIXED (stripped).
+THE CHAIN REBUILT (the parts 0-4 -> B5QDataDefsAll, background
+sh_243858785001Hy4qfUmaTNDh0H). THEN: the 6 family builds -> the
+B5QFix umbrella -> the s-family surgeries -> the Block5q.lean
+reassembly -> the final verification.
+- No P vs NP claim. Circle unchanged.
