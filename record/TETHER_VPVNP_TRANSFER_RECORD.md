@@ -21531,3 +21531,11 @@ NEEDED.
 RUN 615 - THE 20-MIN BEAT: B5QFixRestSig RUNNING HEALTHY - 12.3
 GB (bounded), 149.7 CPU-min, ZERO errors. NO ACTION NEEDED.
 - No P vs NP claim. Circle unchanged.
+
+RUN 618 - THE HOURLY CHECK: the type-mismatch diagnostic running
+(PID 24896, 3.8 GB, 19 CPU-min, bounded). NO LANDINGS YET. The
+machine clean. The queue unchanged: the diagnostic -> the Pe_rest
+fix (inline the lets) -> the B5QFixRestSig recompile -> the other
+5 families -> the umbrella -> the s-family surgeries -> the
+reassembly -> the final verification.
+- No P vs NP claim. Circle unchanged.
