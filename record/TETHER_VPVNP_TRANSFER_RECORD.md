@@ -21744,3 +21744,16 @@ the parallel-divide restructure fires (the head/tail split at a
 fixed midpoint - both halves via the SAME take_append_all_split,
 the join theorem at the midpoint - NO new lemma, no invalidation
 cascade). 27.6 GB free. NO P VS NP CLAIM. Circle.
+
+RUN 641 - THE PARALLEL-DIVIDE EXECUTED (both wall-deadline
+triggers fired: Err 7.15h, Snd 4.9h vs the 3.7h model - the
+superlinear grind confirmed, likely the elaborator arena
+accumulating over 234 threads in one lean). THE SPLIT: each
+family chain emitted as TWO 117-thread halves - the B file
+(the tail, a in [23400, 46600), its last thread decided) and
+the F file (the head, a in [0, 23400), its top thread joined
+to chainB_23400, carrying the final theorem) - the SAME
+take_append_all_split, no new lemma, the chunk files untouched
+(no invalidation). ErrB + SndB launched in parallel; ErrF/SndF
+follow when the B halves land; then the umbrella, Block5q.lean,
+ProbeAxioms. NO P VS NP CLAIM. Circle.
