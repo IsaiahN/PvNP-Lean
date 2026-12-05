@@ -21667,3 +21667,15 @@ landings in ~20 min - the 4 leans are mid-decide on their next
 ~30-min group files (normal cadence). 34.5 GB free. The
 remaining: 9 Err/Snd chunks, RestSigC0, 4 chains, the umbrella,
 Block5q.lean. NO P VS NP CLAIM. Circle.
+
+RUN 632 - THE STALE-TRIO FIX: the skip-if-olean rule (correct for
+restart resilience) skipped the REGENERATED files whose old-era
+oleans existed (RestSigC0, B5QFixRestSig, F6s3SndC0 - getD-era
+artifacts inconsistent with the new drop-form sources). The fix:
+a direct-build shell (no skip - lake's own staleness check
+recompiles them). Also ErrC5 found uncovered (a queue gap) -
+folded into the same shell. 13 fresh oleans: 2 chains complete,
+3 Val chunks, Err C1-C4, Snd C1/C3. The remaining path: ErrC0,
+SndC2/C4/C5 in the active dispatchers; the stale trio + ErrC5;
+then the F6s3Err/Snd chains, the umbrella, Block5q.lean.
+NO P VS NP CLAIM. Circle.
