@@ -18,7 +18,83 @@ open B5F B5J B5L Step
 set_option maxHeartbeats 100000000
 set_option maxRecDepth 100000
 
-theorem F6s3_len : F6s3idx.length = 46792 := by decide
+theorem F6s3idx_c0_len : F6s3idx_c0.length = 2000 := by decide
+theorem F6s3idx_c1_len : F6s3idx_c1.length = 2000 := by decide
+theorem F6s3idx_c2_len : F6s3idx_c2.length = 2000 := by decide
+theorem F6s3idx_c3_len : F6s3idx_c3.length = 2000 := by decide
+theorem F6s3idx_c4_len : F6s3idx_c4.length = 2000 := by decide
+theorem F6s3idx_c5_len : F6s3idx_c5.length = 2000 := by decide
+theorem F6s3idx_c6_len : F6s3idx_c6.length = 2000 := by decide
+theorem F6s3idx_c7_len : F6s3idx_c7.length = 2000 := by decide
+theorem F6s3idx_c8_len : F6s3idx_c8.length = 2000 := by decide
+theorem F6s3idx_c9_len : F6s3idx_c9.length = 2000 := by decide
+theorem F6s3idx_c10_len : F6s3idx_c10.length = 2000 := by decide
+theorem F6s3idx_c11_len : F6s3idx_c11.length = 2000 := by decide
+theorem F6s3idx_c12_len : F6s3idx_c12.length = 2000 := by decide
+theorem F6s3idx_c13_len : F6s3idx_c13.length = 2000 := by decide
+theorem F6s3idx_c14_len : F6s3idx_c14.length = 2000 := by decide
+theorem F6s3idx_c15_len : F6s3idx_c15.length = 2000 := by decide
+theorem F6s3idx_c16_len : F6s3idx_c16.length = 2000 := by decide
+theorem F6s3idx_c17_len : F6s3idx_c17.length = 2000 := by decide
+theorem F6s3idx_c18_len : F6s3idx_c18.length = 2000 := by decide
+theorem F6s3idx_c19_len : F6s3idx_c19.length = 2000 := by decide
+theorem F6s3idx_c20_len : F6s3idx_c20.length = 2000 := by decide
+theorem F6s3idx_c21_len : F6s3idx_c21.length = 2000 := by decide
+theorem F6s3idx_c22_len : F6s3idx_c22.length = 2000 := by decide
+theorem F6s3idx_c23_len : F6s3idx_c23.length = 792 := by decide
+
+theorem F6s3_len : F6s3idx.length = 46792 := by
+  rw [F6s3idx]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  rw [List.length_append]
+  -- the sum: F6s3idx_c0.length + F6s3idx_c1.length + F6s3idx_c2.length + F6s3idx_c3.length + F6s3idx_c4.length + F6s3idx_c5.length + F6s3idx_c6.length + F6s3idx_c7.length + F6s3idx_c8.length + F6s3idx_c9.length + F6s3idx_c10.length + F6s3idx_c11.length + F6s3idx_c12.length + F6s3idx_c13.length + F6s3idx_c14.length + F6s3idx_c15.length + F6s3idx_c16.length + F6s3idx_c17.length + F6s3idx_c18.length + F6s3idx_c19.length + F6s3idx_c20.length + F6s3idx_c21.length + F6s3idx_c22.length + F6s3idx_c23.length
+  rw [F6s3idx_c0_len]
+  rw [F6s3idx_c1_len]
+  rw [F6s3idx_c2_len]
+  rw [F6s3idx_c3_len]
+  rw [F6s3idx_c4_len]
+  rw [F6s3idx_c5_len]
+  rw [F6s3idx_c6_len]
+  rw [F6s3idx_c7_len]
+  rw [F6s3idx_c8_len]
+  rw [F6s3idx_c9_len]
+  rw [F6s3idx_c10_len]
+  rw [F6s3idx_c11_len]
+  rw [F6s3idx_c12_len]
+  rw [F6s3idx_c13_len]
+  rw [F6s3idx_c14_len]
+  rw [F6s3idx_c15_len]
+  rw [F6s3idx_c16_len]
+  rw [F6s3idx_c17_len]
+  rw [F6s3idx_c18_len]
+  rw [F6s3idx_c19_len]
+  rw [F6s3idx_c20_len]
+  rw [F6s3idx_c21_len]
+  rw [F6s3idx_c22_len]
+  rw [F6s3idx_c23_len]
+  -- the sum: F6s3idx_c0.length + F6s3idx_c1.length + F6s3idx_c2.length + F6s3idx_c3.length + F6s3idx_c4.length + F6s3idx_c5.length + F6s3idx_c6.length + F6s3idx_c7.length + F6s3idx_c8.length + F6s3idx_c9.length + F6s3idx_c10.length + F6s3idx_c11.length + F6s3idx_c12.length + F6s3idx_c13.length + F6s3idx_c14.length + F6s3idx_c15.length + F6s3idx_c16.length + F6s3idx_c17.length + F6s3idx_c18.length + F6s3idx_c19.length + F6s3idx_c20.length + F6s3idx_c21.length + F6s3idx_c22.length + F6s3idx_c23.length = 46792
+
 
 /-- The n = 6 s = 3 rest class (the syntactic richSize-3 OR-circuits over the
 census class — the quantifier's domain for the window lift; the instrument's

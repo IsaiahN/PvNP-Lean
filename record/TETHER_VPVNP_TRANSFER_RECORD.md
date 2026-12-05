@@ -21492,3 +21492,15 @@ FIX: the block order swapped (Fpair6s2/Fpairs6s2 before
 WinComplete6s2). PART0: exit 0. THE CHAIN REBUILT (the parts 1-4
 -> B5QDataDefsAll, background sh_2438aac28001jOVUjdg5Dwut27).
 - No P vs NP claim. Circle unchanged.
+
+RUN 611 - PART1 AND PART2 COMPILED CLEAN (exit 0, zero errors) +
+PART3 FIXED (the F6s3_len decide was the 24-deep append chain
+blowing recursion - THE FIX: 24 per-chunk length lemmas
+(F6s3idx_cK_len, each a small decide) + the List.length_append
+chain + the omega arithmetic close - exit 0). PART4 + THE
+B5QDATADEFSALL UMBRELLA BUILDING (background sh_243905865001xseyK
+Ab95NlulY). THE PROGRESS: ProbeMach + Base + Part0 + Part1 + Part2
++ Part3 all compile clean; Part4 + the umbrella in flight; then
+the 6 family builds -> the B5QFix umbrella -> the s-family
+surgeries -> the reassembly -> the final verification.
+- No P vs NP claim. Circle unchanged.
