@@ -21573,3 +21573,12 @@ files -> the umbrella -> Block5q.lean (the reassembly target
 already re-pointed; needs no s* imports per its import list -
 the s-surgery drops out unless the ground says otherwise) ->
 the final verification. NO P VS NP CLAIM. Circle.
+
+RUN 622 - THE HOURLY BEAT: the v4c waves chewing, 3 leans
+concurrent (5.3/9.0/14.7 GB), 21.9 GB free (floor held). LANDED
+(olean-verified): B5QFixF6s2ErrC0, B5QFixF6s2SndC0 (the sound
+decides with the inner (List.range 5).all verified). IN FLIGHT:
+RestSigC0 (the heaviest per-element), F6s3ErrC1/C2. The remaining
+F6s3 groups queued serially in their shells. On wave completion:
+the 6 chain files -> the umbrella -> Block5q.lean. NO P VS NP
+CLAIM. Circle.
