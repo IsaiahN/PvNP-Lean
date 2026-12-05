@@ -21702,3 +21702,10 @@ compiling; the Snd chain queued serially behind it). 38.5 GB
 free, 2 leans at ~5 GB. All 18 chunk files + 3 chains landed.
 The final sequence staged: umbrella -> Block5q.lean ->
 ProbeAxioms. NO P VS NP CLAIM. Circle.
+
+RUN 636 - THE HOURLY BEAT: the three F6s3 chains grinding (the
+Val chain ~1h in, the Err chain ~50 min, the Snd chain queued;
+139/173 CPU-min - alive, elaborating the deep
+take_append_all_split applications). 36.9 GB free. The moment
+they land: the umbrella -> Block5q.lean -> ProbeAxioms. NO P VS
+NP CLAIM. Circle.
