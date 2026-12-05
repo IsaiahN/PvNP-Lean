@@ -21734,3 +21734,13 @@ parallel-divide restructure triggers (the take/drop split at a
 fixed midpoint + the fresh take-composition lemma module - no
 invalidation cascade into the landed oleans). 29 GB free. NO P
 VS NP CLAIM. Circle.
+
+RUN 640 - THE HOURLY BEAT: the last two chains grinding (Err 780
+CPU-min, Snd 450 - the CPU-min counts are multi-core-inflated;
+the wall-clock model from the Val chain says ~58 s/thread: Err
+ETA ~11:50, Snd ~12:40). THE TRIGGER REVISED: wall-time (4.5 h
+per chain), not CPU-min - if a chain passes its wall deadline
+the parallel-divide restructure fires (the head/tail split at a
+fixed midpoint - both halves via the SAME take_append_all_split,
+the join theorem at the midpoint - NO new lemma, no invalidation
+cascade). 27.6 GB free. NO P VS NP CLAIM. Circle.
