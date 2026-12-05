@@ -21481,3 +21481,14 @@ parts 0-4 -> B5QDataDefsAll, background sh_24387f9bc001bwaTwvJDUNF
 U7i). THEN: the 6 family builds -> the B5QFix umbrella -> the
 s-family surgeries -> the reassembly -> the final verification.
 - No P vs NP claim. Circle unchanged.
+
+RUN 610 - PART0 COMPILES CLEAN (exit 0) AFTER THE FORWARD-REFERENCE
+FIX. THE FINDING: WinComplete6s2 USED Fpairs6s2 BEFORE ITS
+DEFINITION - A FORWARD REFERENCE IN THE ORIGINAL BLOCK5QDATA THAT
+NEVER COMPILED (the original bdata builds always died at the base
+module before reaching the data content - the latent bugs are
+being exposed one by one by the first successful traversal). THE
+FIX: the block order swapped (Fpair6s2/Fpairs6s2 before
+WinComplete6s2). PART0: exit 0. THE CHAIN REBUILT (the parts 1-4
+-> B5QDataDefsAll, background sh_2438aac28001jOVUjdg5Dwut27).
+- No P vs NP claim. Circle unchanged.
