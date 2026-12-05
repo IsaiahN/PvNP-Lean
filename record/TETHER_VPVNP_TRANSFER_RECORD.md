@@ -21604,3 +21604,9 @@ for the ~4-5h critical path: S1 (3 cheap Val + ErrC0 + SndC2),
 S2 (RestSig + SndC0/C3 + ErrC3/C5), S3 (ErrC1/C2 + SndC1/C4).
 Landed: F6s2ErrC0, F6s2SndC0 (2/18). 48.3 GB free. NO P VS NP
 CLAIM. Circle.
+
+RUN 625 - THE DISPATCHER RACE FIXED (try/except on the concurrent
+stale-log cleanup) and the three dispatchers RELAUNCHED (the
+crash happened in cleanup, no lean was lost). The resilient
+dispatch: skip-if-olean, the stale-log cleanup, the balanced
+3-shell split for the ~4-5h path. NO P VS NP CLAIM. Circle.

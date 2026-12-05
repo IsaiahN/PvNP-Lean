@@ -11,8 +11,11 @@ for fn in os.listdir(LOGDIR):
     if fn.startswith("v4c_B5QFix") and fn.endswith(".log"):
         mod = fn[4:-4]
         if not os.path.exists(os.path.join(BUILDLIB, mod + ".olean")):
-            os.remove(os.path.join(LOGDIR, fn))
-            print("stale log removed:", fn)
+            try:
+                os.remove(os.path.join(LOGDIR, fn))
+                print("stale log removed:", fn)
+            except FileNotFoundError:
+                pass  # a concurrent dispatcher already cleaned it
 
 # 2. dispatch: compile this shell's list, skip anything landed
 for mod in sys.argv[1:]:
