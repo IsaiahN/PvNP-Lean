@@ -21679,3 +21679,11 @@ folded into the same shell. 13 fresh oleans: 2 chains complete,
 SndC2/C4/C5 in the active dispatchers; the stale trio + ErrC5;
 then the F6s3Err/Snd chains, the umbrella, Block5q.lean.
 NO P VS NP CLAIM. Circle.
+
+RUN 633 - THE HOURLY BEAT: 14/24 fresh oleans (RestSigC0
+recompiled drop-form at 07:08 - the stale trio draining). The
+4 leans: the direct-build shell on the RestSig chain -> SndC0 ->
+ErrC5; the dispatchers on their last files (ErrC0, SndC2/C4/C5
+group ranges). Remaining path: the last chunks, the F6s3Err/Snd
+chains, the umbrella, Block5q.lean, the final verification.
+NO P VS NP CLAIM. Circle.
