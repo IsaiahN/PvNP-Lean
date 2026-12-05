@@ -21431,3 +21431,14 @@ range bridge via List.ext_getElem + idxFrom_getD). THE S2 COMPILE
 LAUNCHED (s2fix, background sh_2437a8c8d00150wzJ8wl32kiPF). THE
 PATTERN GENERALIZES to s3/s4/sa-sd (the same surgery per file).
 - No P vs NP claim. Circle unchanged.
+
+RUN 606 - THE FLOOR ENFORCED (the 20-min beat): two concurrent
+compiles breached the floor (28.3 + 14.2 GB, free 7.7 GB). THE
+LARGER (PID 21948 - the defs-section chain's current child)
+killed per the rule; the smaller (the s2fix compile, 14.6 GB)
+proceeds. Free restored 33.6 GB. THE DEFS CHAIN: the foreach
+survives the child kill (the next part proceeds; the killed part
+reruns via lake's tracking - the completed parts olean-cached).
+THE RESUMPTION ORDER: the s2fix lands -> the defs chain reruns
+(the remaining parts) -> the families -> the umbrella.
+- No P vs NP claim. Circle unchanged.
