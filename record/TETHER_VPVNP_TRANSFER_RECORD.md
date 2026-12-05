@@ -21757,3 +21757,16 @@ take_append_all_split, no new lemma, the chunk files untouched
 (no invalidation). ErrB + SndB launched in parallel; ErrF/SndF
 follow when the B halves land; then the umbrella, Block5q.lean,
 ProbeAxioms. NO P VS NP CLAIM. Circle.
+
+RUN 642 - THE COST LAW FOUND: QUADRATIC IN THREADS-PER-FILE.
+The decomposition experiments: the tail decide alone = 2.6 min
+(incl. replay); 3 exact threads + the decide + the full import
+set = 1.4 min - the threads are essentially FREE. The law
+cost ~ 0.92s x n^2/2 predicts the Val chain (94 threads) at
+~68 min (landed ~1.5h) and the 234-thread chains at ~7h
+(observed exactly). NO CODE ERROR - THE FILE GRANULARITY WAS
+THE BUG. THE CURE: 24 segments of ~9-10 threads per family
+(the quadratic term collapses, the ~70s replay dominates) -
+~25-30 min per family, Err and Snd shells in parallel. Then
+the umbrella -> Block5q.lean -> ProbeAxioms. NO P VS NP CLAIM.
+Circle.
