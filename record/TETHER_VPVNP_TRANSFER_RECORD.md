@@ -21660,3 +21660,10 @@ B5QFixF6s2ErrC0 (drop-form) AND THE FIRST CHAIN FILE B5QFixF6s2Err
 (the complete F6s2_err chain, kernel-verified end to end). The
 remaining 16 chunk files + 5 chains in flight/queued across the
 4 dispatchers. NO P VS NP CLAIM. Circle.
+
+RUN 631 - THE HOURLY BEAT: 10/24 fresh oleans hold (2 chains +
+3 Val chunks + ErrC1/C2 + SndC3 + the F6s2 pair). No new
+landings in ~20 min - the 4 leans are mid-decide on their next
+~30-min group files (normal cadence). 34.5 GB free. The
+remaining: 9 Err/Snd chunks, RestSigC0, 4 chains, the umbrella,
+Block5q.lean. NO P VS NP CLAIM. Circle.
