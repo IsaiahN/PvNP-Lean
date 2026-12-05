@@ -21562,3 +21562,14 @@ flight. The overnight heartbeat recreated
 (aut_244a6362a0018j9kHac2Xaby4u) with the full discipline set
 (serial-only, the olean verification, no PowerShell .lean
 patches, the 35GB/12GB envelope). NO P VS NP CLAIM. Circle.
+
+RUN 621 - THE v4c SANITY LANDED (B5QFixF6s2ErrC0, 14 chunk
+decides, exit 0, zero errors - the data-list getD form is
+kernel-verified). THE THREE WAVES LAUNCHED: 18 independent
+chunk-group files (the chunk decides have no sibling
+dependencies), 3 concurrent shells, serial within each, unique
+logs. The plan for the 7-hour window: waves -> the 6 chain
+files -> the umbrella -> Block5q.lean (the reassembly target
+already re-pointed; needs no s* imports per its import list -
+the s-surgery drops out unless the ground says otherwise) ->
+the final verification. NO P VS NP CLAIM. Circle.
