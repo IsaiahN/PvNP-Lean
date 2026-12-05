@@ -21527,3 +21527,7 @@ GB (the memory DROPPED from 8.8 to 5.9 - the GC returned the
 chunk-decide transients), 129.7 CPU-min, ZERO errors. NO ACTION
 NEEDED.
 - No P vs NP claim. Circle unchanged.
+
+RUN 615 - THE 20-MIN BEAT: B5QFixRestSig RUNNING HEALTHY - 12.3
+GB (bounded), 149.7 CPU-min, ZERO errors. NO ACTION NEEDED.
+- No P vs NP claim. Circle unchanged.
