@@ -22800,3 +22800,5 @@ grpScan6s3_true by decide (152 s) - THE 6s3 SCAN TRUTH HOLDS
 with the deduped groups, matching the probes raw-closure
 verdict. The module compiling with the fixes. NO P VS NP
 CLAIM. Circle.
+
+RUN 720b - THE UCERT_LARGE LANE LAUNCHED (subagent, the WATSON prescription's move 3): the explicit dodging-pair construction lifted to a forall, seeded by the banked (8,2) vacuity + (8,3) witnesses; substrate = B5QUcertPrep + the banked negatives + the falsifier exhibit pattern. The 6s3 scan campaign resolved its lemma-name census (all core) and split on the KernelShareProbe2 fork: cached-kernel -> the direct algebraic route (~15M steps, no literals); no-cache -> the 34-row literal route (~30k steps). Lean census down to 2 - the lanes between compile stages. NO P VS NP CLAIM. Circle.
