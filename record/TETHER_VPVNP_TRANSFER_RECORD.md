@@ -22612,3 +22612,12 @@ WATSON deep-recursion lane running (the figures' analysis).
 The recursive triage: the lanes' active work continues; the
 landings' reports arrive with the background notifications.
 NO P VS NP CLAIM. Circle.
+
+RUN 715 - THE FLEET TRIAGE: 3 leans alive (the Chunk0 103.5
+CPU-min, 14 GB - the decides grinding, the memory climbing -
+the floor watch: 22.5 free, the breach at ~12 GB - the
+sanctioned kill-and-rerun into the chunked form staged); the
+6s3 Probe (2.5 GB - the N3 evals); the 8s3 scan (11.5 GB -
+the falsifier test structure). The WATSON deep-recursion lane
+running (the answer determines the next move - possibly a
+shortcut). NO P VS NP CLAIM. Circle.
