@@ -22050,3 +22050,10 @@ checked lines[i_w-2] where the true offset was i_w-1 - the assert
 guard caught it (no writes). Fixed and rerunning. The verify-by-
 anchor discipline holds: an assert that fires on a wrong offset is
 the system working. NO P VS NP CLAIM. Circle.
+
+RUN 673 - THE PATCHING DISCIPLINE FINAL FORM: after three
+assert-guarded offset failures, the patcher locates block
+boundaries by CONTENT SCANNING (the next have/theorem/refine
+boundary) - no offset arithmetic at all. Both pad-membership
+haves rewritten with the correct mem_replicate order. The ninth
+contact is compiling. NO P VS NP CLAIM. Circle.

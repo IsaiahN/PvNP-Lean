@@ -201,19 +201,19 @@ theorem misclassPF_of_padded_datum
   have hfunPad : ∀ a, evalRich (Ac0Rich.mk (padTo c0 rest.gates s)) a = evalRich rest a :=
     fun a => evalRich_padTo c0 hc0 rest.gates s a
   have hsuppPad : richSupportW (pairCirc g (Ac0Rich.mk (padTo c0 rest.gates s))) w := by
-    intro gg hgg
-    simp only [B5F.pairCirc, Ac0Rich.gates, padTo, List.mem_append] at hgg
-    rcases hgg with hgg | hgg
-    · exact hsupp gg (List.mem_cons.mpr (Or.inl hgg))
-    · rcases List.mem_replicate.mp hgg with ⟨he, _⟩
+    intro gg hmem
+    unfold padTo at hmem
+    rcases List.mem_append.mp hmem with hmem | hmem
+    · exact hsupp gg (List.mem_cons.mpr (Or.inl hmem))
+    · rcases List.mem_replicate.mp hmem with ⟨_hne, he⟩
       subst he
       exact hc0w
   have hwidthPad : richWidth n (pairCirc g (Ac0Rich.mk (padTo c0 rest.gates s))) := by
-    intro gg hgg i hi
-    simp only [B5F.pairCirc, Ac0Rich.gates, padTo, List.mem_append] at hgg
-    rcases hgg with hgg | hgg
-    · exact hwidth gg (List.mem_cons.mpr (Or.inl hgg)) i hi
-    · rcases List.mem_replicate.mp hgg with ⟨he, _⟩
+    intro gg hmem i hi
+    unfold padTo at hmem
+    rcases List.mem_append.mp hmem with hmem | hmem
+    · exact hwidth gg (List.mem_cons.mpr (Or.inl hmem)) i hi
+    · rcases List.mem_replicate.mp hmem with ⟨_hne, he⟩
       subst he
       exact hc0width i hi
   have hFpad : B5F.defPairF3 cert s g (Ac0Rich.mk (padTo c0 rest.gates s)) :=

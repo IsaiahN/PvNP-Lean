@@ -3,12 +3,19 @@ sys.stdout.reconfigure(encoding="utf-8")
 p = r"C:\Users\Admin\Desktop\decode\LeanReceipts\LeanReceipts\Block5q.lean"
 lines = open(p, encoding="utf-8").read().split("\n")
 
-# locate the two have blocks by content
+def block_end(idx):
+    j = idx + 1
+    while j < len(lines) and not (lines[j].strip().startswith("have ") or lines[j].strip().startswith("theorem ")
+                                  or lines[j].strip().startswith("refine ") or lines[j].strip() == ""):
+        j += 1
+    return j
+
 i_s = next(i for i, l in enumerate(lines) if l.strip().startswith("have hsuppPad :"))
 i_w = next(i for i, l in enumerate(lines) if l.strip().startswith("have hwidthPad :"))
-# hsuppPad block: i_s .. (i_w - 1); hwidthPad block: i_w .. (i_w + 7)
-assert "exact hc0w" in lines[i_w - 1], "suppPad tail anchor"
-assert "exact hc0width i hi" in lines[i_w + 6], "widthPad tail anchor"
+end_s = block_end(i_s)
+end_w = block_end(i_w)
+print("hsuppPad block:", i_s + 1, "..", end_s)
+print("hwidthPad block:", i_w + 1, "..", end_w)
 
 new_supp = [
     "  have hsuppPad : richSupportW (pairCirc g (Ac0Rich.mk (padTo c0 rest.gates s))) w := by",
@@ -30,6 +37,6 @@ new_wid = [
     "      subst he",
     "      exact hc0width i hi",
 ]
-lines = lines[:i_s] + new_supp + new_wid + lines[i_w + 7:]
+lines = lines[:i_s] + new_supp + new_wid + lines[end_w:]
 open(p, "w", encoding="utf-8", newline="\n").write("\n".join(lines))
-print("both pad-membership haves rewritten (the correct mem_replicate order)")
+print("both blocks rewritten (content-scanned boundaries)")
