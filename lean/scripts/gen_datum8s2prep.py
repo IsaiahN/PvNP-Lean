@@ -85,8 +85,7 @@ fixes = [
   simp [List.getElem_append, cert8s2_len15]''',
      '''    (censusRow8s2 g).getD 15 false = midEvalR g p8 := by
   have hlen : 15 < (censusRow8s2 g).length := by rw [censusRow_len]; omega
-  rw [getD_eq_getElemprime hlen,
-    getD_eq_getElemprime (by rw [cert8s2_len15]; omega)]
+  rw [getD_eq_getElemprime hlen]
   simp [censusRow8s2, List.getElem_append, cert8s2_len15]'''),
     ('''    (sigRow8s2 r).getD k false = evalRich r (cert8s2.getD k []) := by
   unfold sigRow8s2
@@ -103,9 +102,10 @@ fixes = [
   simp [List.getElem_append, cert8s2_len15]''',
      '''    (sigRow8s2 r).getD 15 false = evalRich r p8 := by
   have hlen : 15 < (sigRow8s2 r).length := by rw [sigRow_len]; omega
-  rw [getD_eq_getElemprime hlen,
-    getD_eq_getElemprime (by rw [cert8s2_len15]; omega)]
+  rw [getD_eq_getElemprime hlen]
   simp [sigRow8s2, List.getElem_append, cert8s2_len15]'''),
+    ('''  exact ⟨i, List.mem_range.mp hi, j, List.mem_range.mp hj, hrk⟩''',
+     '''  exact ⟨i, j, List.mem_range.mp hi, List.mem_range.mp hj, hrk⟩'''),
 ]
 for old, new in fixes:
     cnt = joined.count(old)

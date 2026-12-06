@@ -1805,8 +1805,7 @@ theorem censusRow_getD (g : MidRich) (k : Nat) (hk : k < 15) :
 theorem censusRow_getD_p8 (g : MidRich) :
     (censusRow8s2 g).getD 15 false = midEvalR g p8 := by
   have hlen : 15 < (censusRow8s2 g).length := by rw [censusRow_len]; omega
-  rw [getD_eq_getElemprime hlen,
-    getD_eq_getElemprime (by rw [cert8s2_len15]; omega)]
+  rw [getD_eq_getElemprime hlen]
   simp [censusRow8s2, List.getElem_append, cert8s2_len15]
 
 /-- The sig row's cert-point slot. -/
@@ -1821,8 +1820,7 @@ theorem sigRow_getD (r : Ac0Rich) (k : Nat) (hk : k < 15) :
 theorem sigRow_getD_p8 (r : Ac0Rich) :
     (sigRow8s2 r).getD 15 false = evalRich r p8 := by
   have hlen : 15 < (sigRow8s2 r).length := by rw [sigRow_len]; omega
-  rw [getD_eq_getElemprime hlen,
-    getD_eq_getElemprime (by rw [cert8s2_len15]; omega)]
+  rw [getD_eq_getElemprime hlen]
   simp [sigRow8s2, List.getElem_append, cert8s2_len15]
 
 /-- **THE SIG BRIDGE (the cert-correctness's row-level form):** a
@@ -1855,7 +1853,7 @@ theorem mem_restClass8s2 {rest : Ac0Rich} (h : rest ∈ restClass8s2) :
   obtain ⟨i, hi, hrx⟩ := h
   rw [List.mem_map] at hrx
   obtain ⟨j, hj, hrk⟩ := hrx
-  exact ⟨i, List.mem_range.mp hi, j, List.mem_range.mp hj, hrk⟩
+  exact ⟨i, j, List.mem_range.mp hi, List.mem_range.mp hj, hrk⟩
 
 /-- The scan's per-pair extraction: a compatible pair's predicate is the
 p8-fire. -/
