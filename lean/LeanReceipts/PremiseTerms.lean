@@ -128,7 +128,7 @@ theorem premise_antichecker_general_1 : ∀ k : Nat, AnticheckerAt (A3set k) (k 
   · intro terms hcount hlen
     cases terms with
     | nil =>
-      simp only [List.length_nil] at hcount
+      have hz : ([] : List (List Lit)).length = 0 := rfl
       omega
     | cons t rest =>
       cases rest with
@@ -136,7 +136,7 @@ theorem premise_antichecker_general_1 : ∀ k : Nat, AnticheckerAt (A3set k) (k 
         have h5 : t.length = k + 4 := hlen t (by simp)
         obtain ⟨a, ha, hne⟩ := receipt_general k t h5
         refine ⟨a, ha, ?_⟩
-        simp only [dnfVal, List.any_cons, List.any_nil]
+        simp [dnfVal]
         intro heq
         rw [heq] at hne
         simp at hne
@@ -155,19 +155,27 @@ theorem premise_antichecker_window_2 : AnticheckerAt A5 8 2 := by
     have h := List.all_eq_true.mp hall a ha
     simpa using h
   · intro terms hcount hlen
-    rcases terms with _ | p1 rest1
-    · simp at hcount
-    · rcases rest1 with _ | p2 rest2
-      · simp at hcount
-      · rcases rest2 with _ | _
-        · have hp1 : p1.length = 8 := hlen p1 (by simp)
+    cases terms with
+    | nil =>
+      have hz : ([] : List (List Lit)).length = 0 := rfl
+      omega
+    | cons p1 rest1 =>
+      cases rest1 with
+      | nil =>
+        have hz : (p1 :: []).length = 1 := rfl
+        omega
+      | cons p2 rest2 =>
+        cases rest2 with
+        | nil =>
+          have hp1 : p1.length = 8 := hlen p1 (by simp)
           have hp2 : p2.length = 8 := hlen p2 (by simp)
-          by_contra hnoerr
+          refine Classical.byContradiction (fun hnoerr => ?_)
           refine absurd ?_ (receipt_rung2 p1 p2 hp1 hp2)
           intro a ha
-          by_contra hne
+          refine Classical.byContradiction (fun hne => ?_)
           exact hnoerr ⟨a, ha, fun heq => hne ((beq_iff_eq).mpr heq)⟩
-        · simp only [List.length_cons] at hcount
+        | cons x rest3 =>
+          have h3 : (p1 :: p2 :: x :: rest3).length = rest3.length + 3 := rfl
           omega
 
 /-- THE CORRESPONDENCE, fixed-window branch (n=10, s=12): the landed
@@ -181,10 +189,10 @@ theorem premise_antichecker_window_12 : AnticheckerAt A12w 10 12 := by
     have h := List.all_eq_true.mp hall a ha
     simpa using h
   · intro terms hcount hlen
-    by_contra hnoerr
+    refine Classical.byContradiction (fun hnoerr => ?_)
     refine absurd ?_ (no_correct_12_dnf terms hcount hlen)
     intro a ha
-    by_contra hne
+    refine Classical.byContradiction (fun hne => ?_)
     exact hnoerr ⟨a, ha, fun heq => hne ((beq_iff_eq).mpr heq)⟩
 
 /-! ### The premise-status ledger (what each premise requests) -/

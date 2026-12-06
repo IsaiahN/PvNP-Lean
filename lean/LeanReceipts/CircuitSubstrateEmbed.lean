@@ -29,10 +29,11 @@ set_option maxHeartbeats 100000000
 set_option maxRecDepth 5000000
 
 /-- The positional term-walk: literal i of the term checks position off + i of
-the bits. The landed `termSat` re-indexed (same values, positional form). -/
+the bits. The landed `termSat` re-indexed (same values, positional form; the
+bit read in the 4.36-normalized option form, matching `l3Eval`). -/
 def termSatAt : List Lit → List Bool → Nat → Bool
   | [], _, _ => true
-  | l :: ls, a, off => litSat l (a.getD off false) && termSatAt ls a (off + 1)
+  | l :: ls, a, off => litSat l ((a[off]?).getD false) && termSatAt ls a (off + 1)
 
 /-- The shift lemma: reading position m+1 of (b :: bs) is reading position m of
 bs, all the way down the term. -/
@@ -43,9 +44,9 @@ theorem termSatAt_shift (t : List Lit) (b : Bool) (bs : List Bool) :
   | cons l ls ih =>
     intro m
     simp only [termSatAt]
-    have hget : (b :: bs).getD (m + 1) false = bs.getD m false := by simp
+    have hget : ((b :: bs)[m + 1]?).getD false = (bs[m]?).getD false := by simp
     rw [hget]
-    exact congrArg (fun x => litSat l (bs.getD m false) && x) (ih (m + 1))
+    exact congrArg (fun x => litSat l ((bs[m]?).getD false) && x) (ih (m + 1))
 
 /-- THE BRIDGE: the positional form equals the landed form at equal lengths. -/
 theorem termSatAt_eq_termSat (t : List Lit) :
@@ -68,9 +69,8 @@ theorem termSatAt_eq_termSat (t : List Lit) :
       have hlen2 : ls.length = bs.length := by
         simp only [List.length_cons] at hlen
         omega
-      have hget : (b :: bs).getD 0 false = b := by simp
-      show litSat l ((b :: bs).getD 0 false) && termSatAt ls (b :: bs) (0 + 1)
-        = litSat l b && termSat ls bs
+      have hget : ((b :: bs)[0]?).getD false = b := by simp
+      simp only [termSatAt, termSat]
       rw [hget, termSatAt_shift ls b bs 0, ih bs hlen2]
 
 /-- THE TERM-CIRCUIT'S EVALUATION IS THE POSITIONAL WALK: both sides are the same

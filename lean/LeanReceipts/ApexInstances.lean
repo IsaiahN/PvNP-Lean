@@ -54,7 +54,9 @@ theorem apex_base_s1 :
     omega
   · intro terms hlen1
     cases terms with
-    | nil => simp at hlen1
+    | nil =>
+      have hz : ([] : List (List Lit)).length = 0 := rfl
+      omega
     | cons t rest =>
       cases rest with
       | nil =>
@@ -66,12 +68,11 @@ theorem apex_base_s1 :
           rw [h] at hne
           simp at hne
         · intro hall
-          have ha1mem : (false :: true :: false :: false :: List.replicate 1 false) ∈ A3set 1 := by
-            simp [A3set]
-          have ha1len : (false :: true :: false :: false :: List.replicate 1 false).length = 5 := rfl
-          have hsat : satOfBits (false :: true :: false :: false :: List.replicate 1 false) = true := by
+          have ha1mem : [false, true, false, false, false] ∈ A3set 1 := by simp [A3set]
+          have ha1len : [false, true, false, false, false].length = 5 := rfl
+          have hsat : satOfBits [false, true, false, false, false] = true := by
             simp [satOfBits, parseLen, parseLenF, satF, evalF]
-          have h0 : termSat t (false :: true :: false :: false :: List.replicate 1 false) = false :=
+          have h0 : termSat t [false, true, false, false, false] = false :=
             termSat_len_ne t _ (by omega)
           have h := hall _ ha1mem
           simp [dnfVal] at h
