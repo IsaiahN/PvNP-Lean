@@ -22592,3 +22592,14 @@ disjunct HOLDS there - the dodging pairs exist - the (F)-
 class nonempty). THE INSTRUMENT'S READING: the resistance
 holds at n=6, fails at n=8 - the boundary is the FAMILY
 CHANGE, not the width. NO P VS NP CLAIM. Circle.
+
+RUN 713 - THE FLEET CENSUS (the triage pass): 5 leans alive -
+the Chunk0 (102.4 CPU-min - the decides grinding); the 6s3
+Probe x2 (the subagent lanes - the N3 triple-closure evals);
+the 8s3 scan (the subagent 2 - the falsifier test structure);
+Scratch8s2Probe3 (the 8s2 datum wiring lane - the vacuity
+route). The landed: the 8s3 scan module (the falsifier test
+structure), the falsifier probe, the U_CERT prep. The WATSON
+deep-recursion lane launched (the recursion's full shape + why
+the gap persists - the figures' laws per route). NO P VS NP
+CLAIM. Circle.
