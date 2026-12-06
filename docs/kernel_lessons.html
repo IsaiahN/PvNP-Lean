@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Lean Engineering Notes — the PvNP Receipts Campaign</title>
+<style>
+body { font-family: Georgia, serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.5; color: #222; }
+h1 { border-bottom: 2px solid #333; }
+h2 { margin-top: 1.6em; color: #14532d; }
+code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: 0.95em; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+td, th { border: 1px solid #bbb; padding: 4px 8px; text-align: left; }
+th { background: #e5e7eb; }
+.note { background: #fef9c3; padding: 8px 12px; border-left: 4px solid #eab308; }
+</style>
+</head>
+<body>
+<h1>Lean Engineering Notes — the PvNP Receipts Campaign</h1>
+<p><i>Dated 2026-12-06. These are the toolchain lessons banked while driving a large
+kernel-certification campaign (the Block5q family-split endgame) through
+Lean 4.36.0 on Windows. Each item earned its place by costing real time;
+each fix is stated as the rule that prevents the next occurrence.
+No claim about P vs NP is made or implied anywhere on this page — these
+are engineering notes about the prover toolchain only.</i></p>
+
+<h2>1. The kernel-arithmetic law (the decisive one)</h2>
+<p><b>Do the arithmetic in the generator, not in the kernel.</b> Theorem
+statements and lemma-argument matches must contain plain numeric literals,
+never arithmetic expressions the elaborator must normalize.</p>
+<p>Observed: take-thread theorems whose take-widths were emitted as
+subtraction terms (<code>a_hi - a</code>, <code>a_hi - (a + c)</code> vs
+<code>a_hi - a - c</code>) forced defeq checks between syntactically
+different <code>Nat.sub</code> expressions. <code>Nat.sub</code> reduces by
+recursion on the second argument with <code>pred</code> — thousands of
+steps per check, re-triggered at every unification attempt of every
+declaration. The signature: CPU climbing forever, memory <i>flat</i>
+(a non-allocating reduction loop). One 11-theorem file ran <b>348 minutes
+without producing an artifact</b>.</p>
+<p>Fix: compute every width in the generator and emit the numeral. The h2
+matches become syntactic literal matches — zero reduction. The same files
+compiled in ~6 minutes, all 48 landing.</p>
+
+<h2>2. The file-granularity law</h2>
+<p>Per-file elaboration cost grows <b>superlinearly</b> in the number of
+processed declarations. Measured on the same shape of file: 94 composition
+theorems ≈ 1.5 h; 234 of them ≈ 7 h and never finishing; 9–11 of them
+≈ 6 min. Split aggressively; the chunk/group size of ~10–40 heavy
+declarations per file was the working envelope.</p>
+
+<h2>3. The import-chain law</h2>
+<p>A compile pays for the <b>transitive olean load</b> of its imports, and
+the cost grows as the chain lengthens: chained segment files (each
+importing the next) slowed from 12 → 45 → 80+ min per segment as the head
+approached. Fix: flatten — make every module self-contained (import only
+the shared base + the data files), compose once at the top. Never chain
+module-to-module when the composition can be flat.</p>
+
+<h2>4. Instances go in exactly one module</h2>
+<p>Auto-named instances (<code>B5Q.instInhabitedMidRich</code>) declared in
+several modules clash at import: <i>"environment already contains …"</i>.
+Define shared instances once in a dedicated base module; never per-file.</p>
+
+<h2>5. Imports must be first</h2>
+<p>A doc comment before the imports is a parse error
+(<i>"unexpected token 'import'; expected …"</i>). Emit the
+<code>import</code> lines, then comments/namespace.</p>
+
+<h2>6. The BOM hazard (Windows)</h2>
+<p><code>Set-Content -Encoding UTF8</code> (PowerShell) writes a UTF-8 BOM;
+Lean then fails at 1:0 with <i>"expected token"</i> /
+<i>"invalid 'import' command, it must be used in the beginning of the
+file"</i>. Rule: patch <code>.lean</code> files byte-level via Python only;
+strip BOMs when writing.</p>
+
+<h2>7. Exit codes lie; oleans don't</h2>
+<p>When a build's log redirect fails (another process holds the log), the
+shell's <code>$LASTEXITCODE</code> goes stale — an <i>exit 0</i> can be
+completely false. Rule: a module has landed iff its <code>.olean</code>
+exists with a fresh timestamp. Never trust the exit code alone.</p>
+
+<h2>8. Log hygiene</h2>
+<p>Unique log names per module; never two writers on one log; never delete
+an in-flight compile's log (WinError 32 — the compile holds it open). A log
+without an olean means either in-flight or dead — resolve by process list,
+not by assumption.</p>
+
+<h2>9. Literal pattern visibility in <code>rfl</code></h2>
+<p><code>rfl</code> cannot see a successor under <code>(k + 1) + n</code>.
+Route through <code>omega</code> first (<code>k + 1 + n = k + n + 1</code>)
+and then <code>rfl</code> closes the take-cons equation. Also: <code>Nat</code>
+induction alternative names are <code>zero</code>/<code>succ</code> — not
+<code>nil</code>/<code>cons</code>.</p>
+
+<h2>10. The decide-walk cost and the drop/take form</h2>
+<p><code>decide</code> on
+<code>(List.range n).all (fun t => P (DATA.getD (a + t) d))</code> walks
+the data list per element — O(a) per element, and if the data is a
+<code>map</code>, each walked cell re-forces the map closure. The
+drop/take form (<code>((DATA.drop a).take c).all P</code>) walks each
+prefix once (~200× less traversal at these scales), composes with a
+take-split lemma, and anchors at an empty take
+(<code>.take 0</code>, closed by <code>rfl</code>).</p>
+
+<h2>11. Concurrency disciplines</h2>
+<table>
+<tr><th>Rule</th><th>Why</th></tr>
+<tr><td>One module per shell; disjoint module sets</td><td>Two writers on one module corrupt or contend</td></tr>
+<tr><td>This lake build has no <code>-j</code></td><td>Parallelism must be hand-rolled at the shell level</td></tr>
+<tr><td>Watch the memory floor (12 GB free)</td><td>Commit-charge exhaustion wedges even <code>tasklist</code>; kill only on a floor breach</td></tr>
+<tr><td>A shell's death doesn't kill its lean children</td><td>Sweep orphans by image name after any shell kill</td></tr>
+</table>
+
+<h2>12. Regenerated sources vs skipped oleans</h2>
+<p>A skip-if-olean dispatcher keeps a <b>stale</b> olean when the source was
+regenerated (the skip happens before lake's staleness check). If sources are
+re-emitted, run lake directly for the affected modules (lake's own hash
+check rebuilds) or delete the olean first.</p>
+
+<h2>13. Reading a lean process's state</h2>
+<table>
+<tr><th>Signature</th><th>Meaning</th></tr>
+<tr><td>CPU flat, memory flat</td><td>Blocked (lock/IO) — wedged, not slow</td></tr>
+<tr><td>CPU climbing, memory flat</td><td>A non-allocating reduction loop (see §1)</td></tr>
+<tr><td>CPU and memory both climbing</td><td>Genuine elaboration — let it run</td></tr>
+</table>
+<p class="note">Process-management discipline that worked: never kill a
+compile for being slow; kill only dead-end work confirmed by the dependency
+graph (imports nothing, imported by nothing) or a memory-floor breach — and
+record every kill with its reason.</p>
+
+<h2>14. The pipeline that survived</h2>
+<p>The final architecture: data modules (the bounded <code>decide</code>s,
+each ≤ 40 per file) → self-contained literal-count take-form segment files
+(no cross-segment imports) → flat composition files carrying the heavy
+theorem names → the umbrella → the assembly → the axiom audit
+(<code>#print axioms</code> on every heavy theorem). Every landing verified
+by olean existence; every beat stamped and pushed.</p>
+
+<p><i>— the PvNP receipts working log, run 661</i></p>
+</body>
+</html>
