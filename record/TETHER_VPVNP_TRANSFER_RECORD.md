@@ -22489,3 +22489,10 @@ honored). THE QUEUE: the Chunk1-3 (the serial import chain) ->
 the Outer's dispatch (the 154 simp-closures, generated) -> the
 8s2 datum's wiring via the vacuity route. NO P VS NP CLAIM.
 Circle.
+
+RUN 709 - THE HOURLY BEAT: the Chunk0 compile past the dependency
+replay ([1/275] logged - the 275-olean load ~minutes, normal),
+entering the decides phase (39 per-head decides x 1720 evals -
+fast per decide). The serial chain: Chunk1-3 import Chunk0 - no
+parallel launch on this chain. The prep complete for the lane.
+NO P VS NP CLAIM. Circle.
