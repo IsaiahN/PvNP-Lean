@@ -22149,3 +22149,8 @@ length-lemma order corrected (cert6s2_len for hunif, p6_len for
 hplen - both were wrong/swapped in the original). The all_congr
 argument: bne_false_iff is an Eq - applied via @ at the Bool.
 The 18th contact is compiling. NO P VS NP CLAIM. Circle.
+
+RUN 684 - THE STANDALONE LEMMA INSERT: the c0-lemma anchor lives
+in Block5qBase (imported) - the lemmas inserted standalone in
+Block5q.lean before the first consumer. The 18th contact rerun
+is compiling. NO P VS NP CLAIM. Circle.

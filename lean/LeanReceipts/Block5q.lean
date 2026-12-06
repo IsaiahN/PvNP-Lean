@@ -397,7 +397,7 @@ theorem F6s2_all_bne : Fpairs6s2.all
   have h := F6s2_err_true
   unfold F6s2_err at h
   rw [p6_off]
-  rw [List.all_congr (fun pr _ => bne_false_iff (evalRich (pairCirc pr.1 pr.2) p6))]
+  rw [List.all_congr (fun pr _ => @bne_false_iff (evalRich (pairCirc pr.1 pr.2) p6))]
   exact h
 
 theorem hmem_allPair6s2 : p6 ∈ B5L.allPairErrPoints cert6s2 2 Fpairs6s2 6 :=
@@ -448,7 +448,7 @@ theorem misclassAtPF_supplied_win6s2
     (hlift2 : WindowLift cert6s2 2 2 6 censusClass6 restClass6s2) :
     MisclassAtPF cert6s2 2 2 6 p6 :=
   (misclassPF_of_padded_datum cert6s2 2 2 6 p6 censusClass6 restClass6s2
-    c0gate6 c0gate6_false (by decide) (by simp) cert6s2_len cert6s2_len p6_off
+    c0gate6 c0gate6_false c0gate6_supp c0gate6_wid cert6s2_len p6_len p6_off
     hprod2 hlift2) 2 (Nat.le_refl 2)
 
 /-- The rung-1 half of the datum: the ≤2-rest class covers the rung-1 (F)-pairs
@@ -456,13 +456,25 @@ via the absorbed-gate padding (r = 1 ≤ s = 2). -/
 def ProdDodgeFree6s2 : Prop :=
   ProdDodgeFree cert6s2 2 p6 censusClass6 restClass6s2
 
+
+theorem c0gate6_supp : c0gate6.wires.length ≤ 2 := by
+  simp [c0gate6, G0c]
+
+theorem c0gate6_wid : ∀ i ∈ c0gate6.wires, i < 6 := by
+  simp [c0gate6, G0c]
+
+theorem c0gate8_supp : c0gate8.wires.length ≤ 2 := by
+  simp [c0gate8, G0c]
+
+theorem c0gate8_wid : ∀ i ∈ c0gate8.wires, i < 8 := by
+  simp [c0gate8, G0c]
 theorem hF1_of_datum6s2
     (hprod2 : ProdDodgeFree6s2)
     (hlift1 : WindowLift cert6s2 1 2 6 censusClass6 (gatesAsRests censusClass6))
     (hlift2 : WindowLift cert6s2 2 2 6 censusClass6 restClass6s2) :
     MisclassAtPF cert6s2 1 2 6 p6 :=
   (misclassPF_of_padded_datum cert6s2 2 2 6 p6 censusClass6 restClass6s2
-    c0gate6 c0gate6_false (by decide) (by simp) cert6s2_len cert6s2_len p6_off
+    c0gate6 c0gate6_false c0gate6_supp c0gate6_wid cert6s2_len p6_len p6_off
     hprod2 hlift2) 1 (by omega)
 
 /-- **routeB_win6_s2 — THE ROUTE B RECEIPT AT n = 6 s = 2 (the schema):** the
@@ -493,7 +505,7 @@ theorem misclassAtPF_supplied_win6s3
     (hlift3 : WindowLift cert6s2 3 2 6 censusClass6 restClass6s3) :
     MisclassAtPF cert6s2 3 2 6 p6 :=
   (misclassPF_of_padded_datum cert6s2 3 2 6 p6 censusClass6 restClass6s3
-    c0gate6 c0gate6_false (by decide) (by simp) p6_len cert6s2_len p6_off
+    c0gate6 c0gate6_false c0gate6_supp c0gate6_wid cert6s2_len p6_len p6_off
     hprod3 hlift3) 3 (Nat.le_refl 3)
 
 /-- **routeB_win6_s3 — THE ROUTE B RECEIPT AT n = 6 s = 3 (the schema):** the
@@ -509,7 +521,7 @@ theorem routeB_win6_s3 (hcert1 : B5F.CertInvAC0 1 2 6 cert6s2)
   routeB_window_step cert6s2 1 2 6 cover6s2 p6 hcert1 cover6s2_ok.1 cover6s2_ok.2
     ⟨p6_off, p6_len, cert6s2_len,
       (misclassPF_of_padded_datum cert6s2 3 2 6 p6 censusClass6 restClass6s3
-        c0gate6 c0gate6_false (by decide) (by simp) p6_len cert6s2_len p6_off
+        c0gate6 c0gate6_false c0gate6_supp c0gate6_wid cert6s2_len p6_len p6_off
         hprod3 hlift3) 1 (by omega)⟩
 
 theorem trackInvAC0_win6_s3 (hcert1 : B5F.CertInvAC0 1 2 6 cert6s2)
@@ -530,7 +542,7 @@ theorem misclassAtPF_vacuous_win8s2
     (hlift2 : WindowLift cert8s2 2 2 8 censusClass8 restClass8s2) :
     MisclassAtPF cert8s2 2 2 8 p8 :=
   (misclassPF_of_padded_datum cert8s2 2 2 8 p8 censusClass8 restClass8s2
-    c0gate8 c0gate8_false (by decide) (by simp) p8_len cert8s2_len p8_off
+    c0gate8 c0gate8_false c0gate8_supp c0gate8_wid cert8s2_len p8_len p8_off
     hprod2 hlift2) 2 (Nat.le_refl 2)
 
 /-- **routeB_win8_s2 — THE ROUTE B RECEIPT AT n = 8 s = 2 (the schema):** the
@@ -558,7 +570,7 @@ theorem misclassAtPF_supplied_win8s3
     (hlift3 : WindowLift cert8s3 3 2 8 censusClass8 restClass8s3) :
     MisclassAtPF cert8s3 3 2 8 p8 :=
   (misclassPF_of_padded_datum cert8s3 3 2 8 p8 censusClass8 restClass8s3
-    c0gate8 c0gate8_false (by decide) (by simp) p8_len cert8s3_len p8_off
+    c0gate8 c0gate8_false c0gate8_supp c0gate8_wid cert8s3_len p8_len p8_off
     hprod3 hlift3) 3 (Nat.le_refl 3)
 
 /-- **routeB_win8_s3 — THE ROUTE B RECEIPT AT n = 8 s = 3 (the schema):** the
@@ -588,7 +600,7 @@ theorem routeB_win8_s3_r2 (hcert2 : B5F.CertInvAC0 2 2 8 cert8s3)
   routeB_window_step cert8s3 2 2 8 cover8s3 p8 hcert2 cover8s3_ok.1 cover8s3_ok.2
     ⟨p8_off, p8_len, cert8s3_len,
       (misclassPF_of_padded_datum cert8s3 3 2 8 p8 censusClass8 restClass8s3
-        c0gate8 c0gate8_false (by decide) (by simp) p8_len cert8s3_len p8_off
+        c0gate8 c0gate8_false c0gate8_supp c0gate8_wid cert8s3_len p8_len p8_off
         hprod3 hlift3) 2 (by omega)⟩
 
 /-! ### 6. THE HONESTY LEDGER (what closed, what the windows say) -/

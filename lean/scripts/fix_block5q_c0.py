@@ -9,11 +9,11 @@ new = "  rw [List.all_congr (fun pr _ => @bne_false_iff (evalRich (pairCirc pr.1
 assert old in t, "all_congr miss"
 t = t.replace(old, new, 1)
 
-# 2. the c0 obligation lemmas (the empty-wires gate), inserted after c0gate8_false
-anchor = "theorem c0gate8_false"
+# 2. the c0 obligation lemmas (the empty-wires gate), inserted before the
+#    first consumer (standalone in Block5q - the anchor lives in Block5qBase)
+anchor = "theorem hF1_of_datum6s2"
 i = t.find(anchor)
-assert i >= 0, "c0gate8_false miss"
-j = t.find("\n", t.find("rfl", i)) + 1
+assert i >= 0, "hF1_of_datum6s2 miss"
 lemmas = """
 theorem c0gate6_supp : c0gate6.wires.length \u2264 2 := by
   simp [c0gate6, G0c]
@@ -27,7 +27,7 @@ theorem c0gate8_supp : c0gate8.wires.length \u2264 2 := by
 theorem c0gate8_wid : \u2200 i \u2208 c0gate8.wires, i < 8 := by
   simp [c0gate8, G0c]
 """
-t = t[:j] + lemmas + t[j:]
+t = t[:i] + lemmas + t[i:]
 
 # 3. the misclassPF calls: the (by decide) (by simp) -> the c0 lemmas; the
 #    length-lemma order: cert6s2_len (hunif) then p6_len (hplen)
