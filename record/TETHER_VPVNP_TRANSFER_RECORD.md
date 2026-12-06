@@ -22788,3 +22788,15 @@ complete (the wiring scripts staged; the statement bindings
 published; the lessons; the validation slots). (7) RECHECK:
 the Chunk0's olean TRUE verified; the Fixed's olean TRUE
 verified. NO P VS NP CLAIM. Circle.
+
+RUN 720 - THE 6s3 WIRING LANES PROGRESS: the subagent 6s
+iteration fixed five classes: (1) the precedence mangle (the
+Lean 4.36 = binds tighter than || - the statements explicit-
+parenthesized); (2) the over-applied ih args in the getD
+lemmas; (3) the rowGetD5/6 side conditions; (4) the
+mem_restClass6s3 single simp; (5) the Bool.false_or ->
+Bool.or_false. ENCOURAGING: the previous run already proved
+grpScan6s3_true by decide (152 s) - THE 6s3 SCAN TRUTH HOLDS
+with the deduped groups, matching the probes raw-closure
+verdict. The module compiling with the fixes. NO P VS NP
+CLAIM. Circle.

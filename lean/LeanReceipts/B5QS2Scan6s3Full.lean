@@ -59,13 +59,13 @@ theorem getD_append_left {α : Type} (A B : List α) (d : α) (k : Nat) (hk : k 
     | succ k =>
       simp only [List.length_cons] at hk
       simp only [List.cons_append, List.getD_cons_succ]
-      exact ih B d k (Nat.lt_of_succ_lt_succ hk)
+      exact ih k (Nat.lt_of_succ_lt_succ hk)
 
 /-- getD through an append, in the right part. -/
 theorem getD_append_ge {α : Type} (A B : List α) (d : α) (k : Nat) (hk : A.length ≤ k) :
     (A ++ B).getD k d = B.getD (k - A.length) d := by
   induction A generalizing k with
-  | nil => simp [Nat.sub_zero]
+  | nil => simp
   | cons a t ih =>
     cases k with
     | zero => simp at hk
@@ -73,11 +73,12 @@ theorem getD_append_ge {α : Type} (A B : List α) (d : α) (k : Nat) (hk : A.le
       simp only [List.length_cons] at hk
       simp only [List.cons_append, List.getD_cons_succ]
       have hle : t.length ≤ k := by omega
-      exact ih B d k hle
+      exact ih k hle
 
 /-- getD through a map. -/
-theorem getD_map_lt {α β : Type} (l : List α) (f : α → β) (d : β) (k : Nat) (hk : k < l.length) :
-    (l.map f).getD k d = f (l.getD k d) := by
+theorem getD_map_lt {α β : Type} (l : List α) (f : α → β) (da : α) (d : β) (k : Nat)
+    (hk : k < l.length) :
+    (l.map f).getD k d = f (l.getD k da) := by
   induction l generalizing k with
   | nil => exact absurd hk (by simp)
   | cons a t ih =>
@@ -86,7 +87,7 @@ theorem getD_map_lt {α β : Type} (l : List α) (f : α → β) (d : β) (k : N
     | succ k =>
       simp only [List.length_cons] at hk
       simp only [List.map_cons, List.getD_cons_succ]
-      exact ih f d k (Nat.lt_of_succ_lt_succ hk)
+      exact ih k (Nat.lt_of_succ_lt_succ hk)
 
 theorem cert6s2_map_len (f : List Bool → Bool) : (cert6s2.map f).length = 5 := by
   simp [cert6s2]
@@ -96,18 +97,18 @@ theorem rowGetD_lt5 (f : List Bool → Bool) (b : Bool) : ∀ k : Nat, k < 5 →
     (cert6s2.map f ++ [b]).getD k false = f (cert6s2.getD k []) := by
   intro k hk
   rw [getD_append_left _ _ _ k (by rw [cert6s2_map_len f]; exact hk),
-    getD_map_lt cert6s2 f false k (by simp [cert6s2]; exact hk)]
+    getD_map_lt cert6s2 f [] false k (by simp [cert6s2]; exact hk)]
 
 /-- The generic row's getD at the p6 slot (the sixth slot). -/
 theorem rowGetD5 (f : List Bool → Bool) (b : Bool) :
     (cert6s2.map f ++ [b]).getD 5 false = b := by
-  rw [getD_append_ge _ _ _ 5 (by rw [cert6s2_map_len f])]
+  rw [getD_append_ge _ _ _ 5 (Nat.le_of_eq (cert6s2_map_len f)), cert6s2_map_len f]
   simp
 
 /-- The generic row's getD at the dead seventh slot. -/
 theorem rowGetD6 (f : List Bool → Bool) (b : Bool) :
     (cert6s2.map f ++ [b]).getD 6 false = false := by
-  rw [getD_append_ge _ _ _ 6 (by rw [cert6s2_map_len f]; exact Nat.le_succ 5)]
+  rw [getD_append_ge _ _ _ 6 (Nat.le_of_eq (cert6s2_map_len f)), cert6s2_map_len f]
   simp
 
 theorem censusRow6s3_getD_lt5 (g : MidRich) : ∀ k : Nat, k < 5 →
@@ -239,9 +240,7 @@ theorem mem_restClass6s3 {rest : Ac0Rich} (h : rest ∈ restClass6s3) :
       k < censusClass6.length ∧ restOf6s3 (i, j, k) = rest := by
   unfold restClass6s3 at h
   simp only [List.mem_flatMap] at h
-  obtain ⟨i, hi, hjx⟩ := h
-  simp only [List.mem_flatMap] at hjx
-  obtain ⟨j, hj, hkx⟩ := hjx
+  obtain ⟨i, hi, j, hj, hkx⟩ := h
   rw [List.mem_map] at hkx
   obtain ⟨k, hk, hrk⟩ := hkx
   exact ⟨i, j, k, List.mem_range.mp hi, List.mem_range.mp hj, List.mem_range.mp hk, hrk⟩
@@ -250,8 +249,8 @@ theorem mem_restClass6s3 {rest : Ac0Rich} (h : rest ∈ restClass6s3) :
 circuit evals ARE the labels (the defeats3's route). -/
 theorem compatS63_lt5 (g : MidRich) (rest : Ac0Rich)
     (hcorr : B5F.defeats3 cert6s2 (pairCirc g rest)) : ∀ k : Nat, k < 5 →
-    ((censusRow6s3 g).getD k false || (sigRow6s3 rest).getD k false)
-      == atB certLab6 k = true := by
+    (((censusRow6s3 g).getD k false || (sigRow6s3 rest).getD k false)
+      == atB certLab6 k) = true := by
   intro k hk
   rw [censusRow6s3_getD_lt5 g k hk, sigRow6s3_getD_lt5 rest k hk, certLab6_at k hk]
   have hp := hcorr (cert6s2.getD k []) (pt6_mem k hk)
@@ -286,7 +285,7 @@ theorem scanPair6s3 (g : MidRich) (rest : Ac0Rich)
     (hg : g ∈ censusClass6) (hrest : rest ∈ restClass6s3)
     (hcorr : B5F.defeats3 cert6s2 (pairCirc g rest))
     (hscan : grpScan6s3 = true) :
-    (censusRow6s3 g).getD 5 false || (sigRow6s3 rest).getD 5 false = true := by
+    ((censusRow6s3 g).getD 5 false || (sigRow6s3 rest).getD 5 false) = true := by
   obtain ⟨i, hi, hgi⟩ := mem_atG hg
   obtain ⟨i', j', k', hi', hj', hk', hrst⟩ := mem_restClass6s3 hrest
   have hhead : censusRow6s3 g ∈ headGroups6s3 := by
@@ -309,7 +308,7 @@ theorem scanPair6s3 (g : MidRich) (rest : Ac0Rich)
     restGroups6s3 h1 (sigRow6s3 rest) hmem
   have h2 : (!(compatS63 (censusRow6s3 g) (sigRow6s3 rest)) ||
       pFireS63 (censusRow6s3 g) (sigRow6s3 rest)) = true := h2raw
-  rw [pFireS63_dead g rest, Bool.false_or] at h2
+  rw [pFireS63_dead g rest, Bool.or_false] at h2
   cases hc : compatS63 (censusRow6s3 g) (sigRow6s3 rest)
   · rw [compatS63_split, compatS63_head_rest g rest hcorr, Bool.true_and,
       certLab6_at5] at hc
