@@ -22044,3 +22044,9 @@ unfold padTo at hmem (deterministic), the mem_append.mp split,
 the CORRECT destructuring (hne, he) with he : gg = c0, then
 subst he -> the c0 obligations (hc0w/hc0width). The eighth
 contact is compiling. NO P VS NP CLAIM. Circle.
+
+RUN 672 - THE OFF-BY-ONE BANKED: the memrep patch's anchor assert
+checked lines[i_w-2] where the true offset was i_w-1 - the assert
+guard caught it (no writes). Fixed and rerunning. The verify-by-
+anchor discipline holds: an assert that fires on a wrong offset is
+the system working. NO P VS NP CLAIM. Circle.

@@ -7,7 +7,7 @@ lines = open(p, encoding="utf-8").read().split("\n")
 i_s = next(i for i, l in enumerate(lines) if l.strip().startswith("have hsuppPad :"))
 i_w = next(i for i, l in enumerate(lines) if l.strip().startswith("have hwidthPad :"))
 # hsuppPad block: i_s .. (i_w - 1); hwidthPad block: i_w .. (i_w + 7)
-assert "exact hc0w" in lines[i_w - 2], "suppPad tail anchor"
+assert "exact hc0w" in lines[i_w - 1], "suppPad tail anchor"
 assert "exact hc0width i hi" in lines[i_w + 6], "widthPad tail anchor"
 
 new_supp = [
