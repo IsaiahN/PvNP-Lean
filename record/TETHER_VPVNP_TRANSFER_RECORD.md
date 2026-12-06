@@ -21829,3 +21829,14 @@ WATCH: the take-form campaign is 10 min in with 0/48 landings
 eating CPU. THE TRIGGER: if no segment lands within minutes, a
 single isolated segment compile gets timed to locate the cost.
 NO P VS NP CLAIM. Circle.
+
+RUN 650 - THE STANDING RULE (the user's directive): NO MORE
+KILLING PROCESSES BECAUSE THEY SEEM SLOW. Every compile runs to
+completion; the oleans are the arbiter of landing, never the
+wall-clock or the CPU-min profile. The kill history is reviewed:
+the restart-era kills (the zombie cleanup) were process-hygiene,
+but the recent pattern (killing grinding chains at wall-deadlines)
+is DONE - a compile that seems slow is allowed to finish, and the
+data it produces (its olean or its error) is the next decision's
+input. The isolated T0 timing is running WITHOUT interference.
+NO P VS NP CLAIM. Circle.
