@@ -603,7 +603,7 @@ theorem routeB_win8_s3_r2 (hcert2 : B5F.CertInvAC0 2 2 8 cert8s3)
     (hprod3 : ProdDodgeFree8s3)
     (hlift3 : WindowLift cert8s3 3 2 8 censusClass8 restClass8s3) :
     B5F.CertInvAC0 3 2 8 (cert8s3 ++ [p8]) :=
-  routeB_window_step cert8s3 2 2 8 cover8s3 p8 hcert2 cover8s3_ok.1 cover8s3_ok.2
+  routeB_window_step cert8s3 2 2 8 cover8s3 p8 hcert2 (fun a ha => beq_iff_eq.mp (List.all_eq_true.mp cover8s3_ok.1 a ha)) cover8s3_ok.2
     ⟨p8_off, p8_len, cert8s3_len,
       (misclassPF_of_padded_datum cert8s3 3 2 8 p8 censusClass8 restClass8s3
         c0gate8 c0gate8_false c0gate8_supp c0gate8_wid cert8s3_len p8_len p8_off

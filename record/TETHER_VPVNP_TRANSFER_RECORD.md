@@ -22188,3 +22188,7 @@ RUN 689 - THE UNICODE TYPO BANKED: the replacement wrote U+27E2
 witness line failed to parse; AND the 8s2/8s3 coverage args use
 the .1/.2 form (not .left/.right). Both fixed. The 23rd contact
 is compiling. NO P VS NP CLAIM. Circle.
+
+RUN 690 - THE LAST COVERAGE BRIDGE: routeB_win8_s3_r2's coverage
+arg (the r2 step at the s=3 run) - the same beq_iff_eq bridge.
+The 24th contact is compiling. NO P VS NP CLAIM. Circle.
