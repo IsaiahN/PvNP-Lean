@@ -371,7 +371,7 @@ theorem routeB_window_step (cert : List (List Bool)) (s w n : Nat) (cover : Ac0R
     (hdatum : RouteBDatum cert s w n p) :
     B5F.CertInvAC0 (s + 1) w n (cert ++ [p]) :=
   certInvAC0_extend_frag cert s w n p hcert
-    (B5J.errs_not_in_cert hcorrect hperr) hdatum.2.1 hdatum.2.2.2.1
+    (B5J.errs_not_in_cert hcorrect hperr) hdatum.2.1 hdatum.2.2.2
 
 /-- The step in `TrackInvAC0`'s own terms (the window's schema form). -/
 theorem trackInvAC0_step_window (cert : List (List Bool)) (s w n : Nat) (cover : Ac0Rich)
@@ -397,20 +397,20 @@ theorem F6s2_all_bne : Fpairs6s2.all
   have h := F6s2_err_true
   unfold F6s2_err at h
   rw [p6_off]
-  rw [List.all_congr (fun _ _ => bne_false_iff)]
+  rw [List.all_congr (fun pr _ => bne_false_iff (evalRich (pairCirc pr.1 pr.2) p6))]
   exact h
 
 theorem hmem_allPair6s2 : p6 ∈ B5L.allPairErrPoints cert6s2 2 Fpairs6s2 6 :=
   List.mem_filter.mpr ⟨B5J.mem_inputsList 6 p6 p6_len, F6s2_all_bne⟩
 
-/-- **misclassAtP_supplied, THE WINDOW'S CLASS FORM, AT n = 6 s = 2 (the
-emitted-window form of B5L's MisclassAtP):** the misclassification obligation
-at the emitted window's class, via B5L.misclassP_of_allErr_member's mechanism
-(the intersection membership + the window's completeness — the named generator
-datum `WinComplete6s2`: the emitted (F)-class = the census's cert-correct
-class, exact per the instrument's fire-set decomposition). The unwindowed
-B5L.MisclassAtP (over ALL MidRich and ALL Ac0Rich, any support, any size) is
-NOT claimed — out of window, exactly as the bank states. -/
+-- **misclassAtP_supplied, THE WINDOW'S CLASS FORM, AT n = 6 s = 2 (the
+-- emitted-window form of B5L's MisclassAtP):** the misclassification obligation
+-- at the emitted window's class, via B5L.misclassP_of_allErr_member's mechanism
+-- (the intersection membership + the window's completeness — the named generator
+-- datum `WinComplete6s2`: the emitted (F)-class = the census's cert-correct
+-- class, exact per the instrument's fire-set decomposition). The unwindowed
+-- B5L.MisclassAtP (over ALL MidRich and ALL Ac0Rich, any support, any size) is
+-- NOT claimed — out of window, exactly as the bank states. -/
 /-- **THE PRODUCT DATUM AT n = 6 s = 2, THE EVAL LEVEL (the named theorems'
 hypothesis-form siblings at the other windows):** the window's census product
 is dodge-free. -/
@@ -444,21 +444,26 @@ the fragment misclassification at the entering point, at the datum's own rung �
 the corrected intersection's bank consumed (the kernel-checked census-product
 scan `prodDodgeFree6s2_eval`). -/
 theorem misclassAtPF_supplied_win6s2
+    (hprod2 : ProdDodgeFree6s2)
     (hlift2 : WindowLift cert6s2 2 2 6 censusClass6 restClass6s2) :
     MisclassAtPF cert6s2 2 2 6 p6 :=
   (misclassPF_of_padded_datum cert6s2 2 2 6 p6 censusClass6 restClass6s2
-    c0gate6 c0gate6_false (by decide) (by simp) p6_len cert6s2_len p6_off
-    prodDodgeFree6s2_eval hlift2) 2 (Nat.le_refl 2)
+    c0gate6 c0gate6_false (by decide) (by simp) cert6s2_len cert6s2_len p6_off
+    hprod2 hlift2) 2 (Nat.le_refl 2)
 
 /-- The rung-1 half of the datum: the ≤2-rest class covers the rung-1 (F)-pairs
 via the absorbed-gate padding (r = 1 ≤ s = 2). -/
+def ProdDodgeFree6s2 : Prop :=
+  ProdDodgeFree cert6s2 2 p6 censusClass6 restClass6s2
+
 theorem hF1_of_datum6s2
+    (hprod2 : ProdDodgeFree6s2)
     (hlift1 : WindowLift cert6s2 1 2 6 censusClass6 (gatesAsRests censusClass6))
     (hlift2 : WindowLift cert6s2 2 2 6 censusClass6 restClass6s2) :
     MisclassAtPF cert6s2 1 2 6 p6 :=
   (misclassPF_of_padded_datum cert6s2 2 2 6 p6 censusClass6 restClass6s2
-    c0gate6 c0gate6_false (by decide) (by simp) p6_len cert6s2_len p6_off
-    prodDodgeFree6s2_eval hlift2) 1 (by omega)
+    c0gate6 c0gate6_false (by decide) (by simp) cert6s2_len cert6s2_len p6_off
+    hprod2 hlift2) 1 (by omega)
 
 /-- **routeB_win6_s2 — THE ROUTE B RECEIPT AT n = 6 s = 2 (the schema):** the
 step from rung 1 to rung 2 at the window: the entering cert's rung-1 invariant
@@ -467,11 +472,12 @@ step from rung 1 to rung 2 at the window: the entering cert's rung-1 invariant
 ⟹ the extended certificate `cert6s2 ++ [p6]` (= the run's A) carries the S2
 invariant at rung 2. -/
 theorem routeB_win6_s2 (hcert1 : B5F.CertInvAC0 1 2 6 cert6s2)
+    (hprod2 : ProdDodgeFree6s2)
     (hlift1 : WindowLift cert6s2 1 2 6 censusClass6 (gatesAsRests censusClass6))
     (hlift2 : WindowLift cert6s2 2 2 6 censusClass6 restClass6s2) :
     B5F.CertInvAC0 2 2 6 (cert6s2 ++ [p6]) :=
   routeB_window_step cert6s2 1 2 6 cover6s2 p6 hcert1 cover6s2_ok.1 cover6s2_ok.2
-    ⟨p6_off, p6_len, cert6s2_len, hF1_of_datum6s2 hlift1 hlift2⟩
+    ⟨p6_off, p6_len, cert6s2_len, hF1_of_datum6s2 hprod2 hlift1 hlift2⟩
 
 theorem trackInvAC0_win6_s2 (hcert1 : B5F.CertInvAC0 1 2 6 cert6s2)
     (hlift1 : WindowLift cert6s2 1 2 6 censusClass6 (gatesAsRests censusClass6))

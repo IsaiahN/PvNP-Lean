@@ -48,22 +48,17 @@ new = """theorem misclassAtPF_supplied_win6s2
 assert old in t, "supplied6s2 miss"
 t = t.replace(old, new, 1)
 
-# 4. routeB_win6_s2: thread the datum hypothesis
-old = """theorem routeB_win6_s2 (hcert1 : B5F.CertInvAC0 1 2 6 cert6s2)
-    (hlift1 : WindowLift cert6s2 1 2 6 censusClass6 (gatesAsRests censusClass6))
-    (hlift2 : WindowLift cert6s2 2 2 6 censusClass6 restClass6s2) :
-    B5F.CertInvAC0 2 2 6 (cert6s2 ++ [p6]) :=
-      routeB_window_step cert6s2 1 2 6 cover6s2 p6 hcert1 cover6s2_ok.1 cover6s2_ok.2
-        \u27e8p6_off, p6_len, cert6s2_len, hF1_of_datum6s2 hlift1 hlift2\u27e9"""
-new = """theorem routeB_win6_s2 (hcert1 : B5F.CertInvAC0 1 2 6 cert6s2)
-    (hprod2 : ProdDodgeFree6s2)
-    (hlift1 : WindowLift cert6s2 1 2 6 censusClass6 (gatesAsRests censusClass6))
-    (hlift2 : WindowLift cert6s2 2 2 6 censusClass6 restClass6s2) :
-    B5F.CertInvAC0 2 2 6 (cert6s2 ++ [p6]) :=
-      routeB_window_step cert6s2 1 2 6 cover6s2 p6 hcert1 cover6s2_ok.1 cover6s2_ok.2
-        \u27e8p6_off, p6_len, cert6s2_len, hF1_of_datum6s2 hprod2 hlift1 hlift2\u27e9"""
-assert old in t, "routeB6s2 miss"
-t = t.replace(old, new, 1)
+# 4. routeB_win6_s2: thread the datum hypothesis (locate by content; skip if done)
+i = t.find("theorem routeB_win6_s2 (hcert1")
+if i >= 0 and "hprod2 : ProdDodgeFree6s2" not in t[i:i+300]:
+    j = t.find("(hlift1 : WindowLift cert6s2 1 2 6", i)
+    t = t[:j] + "(hprod2 : ProdDodgeFree6s2)\n    " + t[j:]
+    k = t.find("hF1_of_datum6s2 hlift1 hlift2", i)
+    assert k >= 0 and k < i + 900, "routeB body miss"
+    t = t.replace("hF1_of_datum6s2 hlift1 hlift2", "hF1_of_datum6s2 hprod2 hlift1 hlift2", 1)
+    print("routeB threaded")
+else:
+    print("routeB already threaded (ok)")
 
 # 5. line 374: hdatum.2.2.2.1 -> hdatum.2.2.2 (the extra .1 dipped into the
 #    MisclassAtPF forall - MisclassAtPF IS the datum's tail component)

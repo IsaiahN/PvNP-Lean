@@ -22130,3 +22130,12 @@ Also: the hdatum projection fixed (the extra .1 dipped into the
 MisclassAtPF forall), the all_congr argument binds the Bool
 explicitly, the orphaned docstring converted to line comments.
 NO P VS NP CLAIM. Circle.
+
+RUN 682 - THE DATUM HYPOTHESIS-FORM APPLIED (with the routeB
+threading done separately against the true text): def
+ProdDodgeFree6s2 + the three consumers (hF1_of_datum6s2,
+misclassAtPF_supplied_win6s2, routeB_win6_s2) take hprod2 as a
+named hypothesis; the p6_len -> cert6s2_len slots (the lemma
+lives in Block5qBase, imported); the hdatum projection; the
+all_congr Bool binding; the docstring pair. The 17th contact is
+compiling. NO P VS NP CLAIM. Circle.
