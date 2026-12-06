@@ -22035,3 +22035,12 @@ guard worked as designed); the third patch locates by CONTENT
 with neighbor verification (no text guessing) - the wid literal
 8 and the replicate-branch subst applied. The seventh contact is
 compiling. NO P VS NP CLAIM. Circle.
+
+RUN 671 - THE MEM_REPLICATE ORDER BANKED: List.mem_replicate is
+(b in List.replicate n a) = (n != 0 AND b = a) - the components
+REVERSED from the old code's assumption (that is why he read as
+a proof of False). Both pad-membership haves rewritten:
+unfold padTo at hmem (deterministic), the mem_append.mp split,
+the CORRECT destructuring (hne, he) with he : gg = c0, then
+subst he -> the c0 obligations (hc0w/hc0width). The eighth
+contact is compiling. NO P VS NP CLAIM. Circle.
