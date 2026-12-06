@@ -37,7 +37,8 @@ import LeanReceipts.B5QS2Datum8s2BaseCLit
 
 /- B5QS2Datum8s2BaseCR1: the LADDER's rung decides 1-40 (the chunked
 recovery's dedup layer, wave R). Each rung decides ONE 2000-row slice of
-the banked literal: the slice with the globally-duplicate rows removed
+the OR-closure (the definition, direct - no whole-list decide): the
+slice with the globally-duplicate rows removed
 (the removal list is the DEDUPED bank prefix - bounded, unlike the
 killed whole-dedup decide) deduplicates to the corresponding slice of
 the banked 1720-row bank (the first-occurrence arithmetic's
@@ -60,22 +61,37 @@ def rung_theorem(n):
             '(restRows8s2D.take %d)).eraseDups = (restRows8s2D.drop %d).take %d := by decide\n'
             % (n, A, B, C, C, D - C))
 
-# BaseCR1: rungs 1..40 ; BaseCR2: rungs 41..45
-with open(os.path.join(OUTDIR, 'B5QS2Datum8s2BaseCR1.lean'), 'w', encoding='utf-8', newline='\n') as f:
-    f.write(HDR + '\n'.join(rung_theorem(n) for n in range(1, 41)) + '\n\nend B5Q\n')
-HDR2 = HDR.replace('rung decides 1-40', 'rung decides 41-45')
-with open(os.path.join(OUTDIR, 'B5QS2Datum8s2BaseCR2.lean'), 'w', encoding='utf-8', newline='\n') as f:
-    f.write(HDR2 + '\n'.join(rung_theorem(n) for n in range(41, 46)) + '\n\nend B5Q\n')
+# BaseCR1 split into four bounded-churn files (12 rungs each; the 40-decide
+# single file was floor-killed at 24 GB after 97 min - the decide churn
+# accumulates per process, so the per-file rung count is now churn-bounded)
+SPLITS = [('1', range(1, 13)), ('1b', range(13, 25)), ('1c', range(25, 37)), ('1d', range(37, 41))]
+for tag, rng in SPLITS:
+    with open(os.path.join(OUTDIR, 'B5QS2Datum8s2BaseCR%s.lean' % tag), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(HDR.replace('rung decides 1-40', 'rung decides %s (the churn-bounded split)' % tag)
+                + '\n'.join(rung_theorem(n) for n in rng) + '\n\nend B5Q\n')
 
 # ---------------- BaseCC: the hand lemmas + the takeEq chain ----------------
 chain = []
-chain.append('''/- B5QS2Datum8s2BaseCC: the LADDER's chain (the chunked recovery's
+chain.append('''import LeanReceipts.Block5qBase
+import LeanReceipts.B5QDataDefsAll
+import LeanReceipts.ProbeMach
+import LeanReceipts.B5QRowAlgebra
+import LeanReceipts.B5QS2Datum8s2BaseCLit
+import LeanReceipts.B5QS2Datum8s2BaseC0
+import LeanReceipts.B5QS2Datum8s2BaseCR1
+import LeanReceipts.B5QS2Datum8s2BaseCR1b
+import LeanReceipts.B5QS2Datum8s2BaseCR1c
+import LeanReceipts.B5QS2Datum8s2BaseCR1d
+import LeanReceipts.B5QS2Datum8s2BaseCR2
+
+/- B5QS2Datum8s2BaseCC: the LADDER's chain (the chunked recovery's
 dedup layer, the structural glue). The two hand lemmas (the bounded
 take-decomposition and the removal-list congruence), then the takeEq
-chain: (lit.take a_n).eraseDups = the banked bank's first j_n rows,
-each step composed STRUCTURALLY from the previous chain theorem and the
-rung decide (NO decide in the chain itself), landing
-orPairs8s2Lit_eraseDups_eq_restRows8s2D. NO P VS NP CLAIM. -/
+chain: (orPairs8s2.take a_n).eraseDups = the banked bank's first j_n
+rows, each step composed STRUCTURALLY from the previous chain theorem
+and the rung decide (NO decide in the chain itself), landing the bank's
+kernel check restRows8s2D_eq with the killed statement's exact form.
+NO P VS NP CLAIM. -/
 
 namespace B5Q
 
@@ -150,7 +166,7 @@ for n in range(1, 46):
 /-- The chain's step %d: the first %d literal rows dedup to the bank's first %d rows. -/
 theorem baseTakeEq_%d : (orPairs8s2.take %d).eraseDups = restRows8s2D.take %d := by
   have hdec : orPairs8s2.take %d = orPairs8s2.take %d ++ (orPairs8s2.drop %d).take %d :=
-    b5q_take_add (l := orPairs8s2Lit) (m := %d) (n := %d) (by rw [orPairs8s2_length]; omega)
+    b5q_take_add (l := orPairs8s2) (m := %d) (n := %d) (by rw [orPairs8s2_length]; omega)
   rw [hdec, List.eraseDups_append, baseTakeEq_%d]
   have hmem : forall x, x ∈ orPairs8s2.take %d ↔ x ∈ restRows8s2D.take %d := by
     intro x

@@ -57,7 +57,7 @@ theorem anyFalse_val {α : Type} (f : α → Bool) (l : List α)
     (h : l.any f = false) (x : α) (hx : x ∈ l) : f x = false := by
   cases hb : f x with
   | false => exact rfl
-  | true => exact absurd (show f x = true from rfl) (List.any_eq_false.mp h x hx)
+  | true => exact absurd hb (List.any_eq_false.mp h x hx)
 
 /-- **THE KILL (the collision step):** if some OFF point `b` agrees with
 `pt6_2` on every wire of `g`, then the gate cannot fire at `pt6_2` while

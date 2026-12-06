@@ -44,32 +44,34 @@ theorem zipOr6_getD (x y : List Bool) (t : Nat) (ht : t < 6) :
   interval_cases t <;> rfl
 
 /-- The idxZip reverse-membership (the member's index reads back the getD). -/
-theorem idxFrom_mem_rev {α : Type} (d : α) : ∀ (l : List α) (k i : Nat) (x : α),
-    (i, x) ∈ idxFrom d k l → ∃ j, i = k + j ∧ j < l.length ∧ l.getD j d = x := by
+theorem any_mem_idxFrom_rev {α : Type} (d : α) : ∀ (l : List α) (k : Nat)
+    (P : Nat × α → Bool),
+    (idxFrom d k l).any P = true → ∃ j, j < l.length ∧ P (k + j, l.getD j d) = true := by
   intro l
-  induction l generalizing k with
+  induction l with
   | nil =>
-    intro k i x hx
-    simp only [idxFrom, List.mem_nil] at hx
-    exact absurd hx (by simp)
+    intro k P h
+    simp only [idxFrom, List.any_nil] at h
+    exact absurd h (by simp)
   | cons y ys ih =>
-    intro k i x hx
-    simp only [idxFrom, List.mem_cons] at hx
-    rcases hx with he | hx'
-    · have h1 : i = k := congrArg Prod.fst he
-      have h2 : x = y := congrArg Prod.snd he
-      subst h1
-      subst h2
-      exact ⟨0, rfl, by simp, rfl⟩
-    · obtain ⟨j, hij, hjl, hjget⟩ := ih (k + 1) i x hx'
-      exact ⟨j + 1, by omega, by simp only [List.length_cons] at hjl ⊢; omega,
-        by simp only [List.getD_cons_succ]; exact hjget⟩
+    intro k P h
+    simp only [idxFrom, List.any_cons] at h
+    cases hc : P (k, y) with
+    | true => exact ⟨0, by simp, by rw [hc]⟩
+    | false =>
+      rw [hc, Bool.false_or] at h
+      obtain ⟨j, hjl, hjc⟩ := ih (k + 1) P h
+      refine ⟨j + 1, by simp only [List.length_cons] at hjl ⊢; omega, ?_⟩
+      have hshift : k + (j + 1) = (k + 1) + j := by omega
+      rw [hshift]
+      exact hjc
 
 theorem idxZip_mem_rev {α : Type} (d : α) : ∀ (l : List α) (i : Nat) (x : α),
     (i, x) ∈ idxZip d l → i < l.length ∧ l.getD i d = x := by
   intro l i x hx
   obtain ⟨j, hij, hjl, hjget⟩ := idxFrom_mem_rev d l 0 i x hx
-  refine ⟨by rw [hij]; exact hjl, hjget⟩
+  subst hij
+  exact ⟨hjl, hjget⟩
 
 /-! #### decideA: the OR-closure at the group level (paper-verified: 0/1156) -/
 
@@ -99,12 +101,12 @@ theorem grpRep6s2_true : ∀ r : Nat, r < restSigGrp6s2.length → grpRep6s2 r =
 theorem grpRep6s2_extract (r : Nat) (hr : r < restSigGrp6s2.length) :
     ∃ k, k < restIdx6s2.length ∧ restSig6s2.getD k [] = restSigGrp6s2.getD r [] := by
   have hz := grpRep6s2_true r hr
-  obtain ⟨e, hem, heth⟩ := List.any_eq_true.mp hz
-  obtain ⟨k, hkl, hkeq⟩ := idxZip_mem_rev ([] : List Bool) restSig6s2 e.1 e.2 hem
-  refine ⟨e.1, ?_, ?_⟩
-  · rw [restSig6s2_len]; rw [← restIdx6s2_len]; exact hkl
-  · rw [← hkeq]
-    exact beq_iff_eq.mp heth
+  rw [grpRep6s2, idxZip] at hz
+  obtain ⟨j, hjl, hjc⟩ := any_mem_idxFrom_rev ([] : List Bool) restSig6s2 0
+    (fun e => e.2 == restSigGrp6s2.getD r []) hz
+  refine ⟨j, ?_, ?_⟩
+  · rw [← restIdx6s2_len, ← restSig6s2_len]; exact hjl
+  · exact beq_iff_eq.mp hjc
 
 /-! #### THE COMPOSITION: the OR-pair coverage at the census indices -/
 
@@ -131,7 +133,7 @@ theorem restSigCov62 : ∀ i : Nat, i < censusClass6.length → ∀ j : Nat,
   obtain ⟨r, hrl, hre⟩ := mem_getD (d := ([] : List Bool)) hmem
   obtain ⟨k, hkl, hkeq⟩ := grpRep6s2_extract r hrl
   refine ⟨k, hkl, ?_⟩
-  rw [hkeq, ← hre]
+  rw [hkeq, hre]
   intro t ht
   exact zipOr6_getD (headSig6.getD i []) (headSig6.getD j []) t ht
 
