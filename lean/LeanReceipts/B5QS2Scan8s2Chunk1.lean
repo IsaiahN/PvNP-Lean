@@ -12,7 +12,7 @@ open B5F B5J B5L Step
 set_option maxHeartbeats 1000000000
 set_option maxRecDepth 5000000
 
-import LeanReceipts.B5QS2Scan8s2Chunk0
+
 
 theorem scanInner8s2_per_39 : (restGroups8s2.all (scanPred8s2 (headGroups8s2.getD 39 []))) = true := by decide
 

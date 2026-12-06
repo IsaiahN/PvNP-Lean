@@ -22507,3 +22507,17 @@ decides grinding (10.3 GB - the bounded depth holding; the
 memory profile stable - the chunked form doing exactly what the
 deep decide could not). The serial chain: Chunk1-3 -> the Outer
 -> the wiring. NO P VS NP CLAIM. Circle.
+
+RUN 708b - THE REASSESSMENT (the row-algebra's collapse applied to
+the scan's own domain): the scans' bit-widths: the 6-windows'
+rows = 7 bits (6 cert points + p6) -> the distinct-row space
+2^7 = 128; the 8-windows' rows = 9 bits (8 + p8) -> 2^9 = 512.
+THE SCANS' DOMAINS: the 6s3 scan <= 128 x 128 = 16k pair-evals
+(~1 min kernel - CHEAPER than the 8s2's 265k!); the 8s3 scan <=
+512 x 512 = 262k (~3-15 min kernel - the 8s2's scale). THE
+REMAINING WORK'S REASSESSMENT: the scans (3 x ~5 min avg) + the
+wirings (3 x light) + the falsifier probe (1 file) + the audit
+(1 run) ~ 30-60 MIN TOTAL - the campaigns' cost was OVERSTATED
+(the triple-level's 3x factor applies to the EVAL depth per
+pair, not the pair count - the distinct rows cap at the
+bit-width's space). NO P VS NP CLAIM. Circle.
