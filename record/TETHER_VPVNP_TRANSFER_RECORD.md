@@ -22501,3 +22501,9 @@ RUN 710 - THE HOURLY BEAT: the Chunk0's decide phase (4.6 GB, 44.1
 free - the bounded depth working exactly as designed - the 39
 per-head decides grinding, fast each). The serial chain holds
 the lane; the prep complete. NO P VS NP CLAIM. Circle.
+
+RUN 711 - THE HOURLY BEAT: the Chunk0 compile past the replay,
+decides grinding (10.3 GB - the bounded depth holding; the
+memory profile stable - the chunked form doing exactly what the
+deep decide could not). The serial chain: Chunk1-3 -> the Outer
+-> the wiring. NO P VS NP CLAIM. Circle.
