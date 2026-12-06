@@ -15,7 +15,7 @@ ROOT = Path(r'C:\Users\Admin\Desktop\decode')
 REPO = ROOT / 'PvNP-Lean'
 
 # ---------- the site pages ----------
-site_files = ['kernel_lessons.html',
+site_files = ['kernel_lessons.html', 'validation_package.html',
               'index.html', 'problem_space_graph.html', 'p_np_venn.html', 'proto_instrument.html',
               'record.html', 'census.html', 'receipts.html', 'truth_table.html', 'reversers.html', 'why.html',
               # RUN 428: the corrected-chain consolidation + the session's paper-form pages
