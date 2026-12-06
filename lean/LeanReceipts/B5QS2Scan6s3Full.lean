@@ -52,10 +52,12 @@ set_option maxRecDepth 5000000
 theorem getD_append_left {α : Type} (A B : List α) (d : α) (k : Nat) (hk : k < A.length) :
     (A ++ B).getD k d = A.getD k d := by
   induction A generalizing k with
-  | nil => exact absurd hk (by simp)
+  | nil =>
+    simp only [List.length_nil] at hk
+    exact absurd hk (Nat.not_lt_zero k)
   | cons a t ih =>
     cases k with
-    | zero => simp
+    | zero => simp only [List.cons_append, List.getD_cons_zero]
     | succ k =>
       simp only [List.length_cons] at hk
       simp only [List.cons_append, List.getD_cons_succ]
@@ -65,14 +67,17 @@ theorem getD_append_left {α : Type} (A B : List α) (d : α) (k : Nat) (hk : k 
 theorem getD_append_ge {α : Type} (A B : List α) (d : α) (k : Nat) (hk : A.length ≤ k) :
     (A ++ B).getD k d = B.getD (k - A.length) d := by
   induction A generalizing k with
-  | nil => simp
+  | nil => simp only [List.nil_append, List.length_nil, Nat.sub_zero]
   | cons a t ih =>
     cases k with
-    | zero => simp at hk
+    | zero =>
+      simp only [List.length_cons] at hk
+      exact absurd hk (by omega)
     | succ k =>
       simp only [List.length_cons] at hk
-      simp only [List.cons_append, List.getD_cons_succ]
       have hle : t.length ≤ k := by omega
+      simp only [List.cons_append, List.getD_cons_succ, List.length_cons,
+        Nat.succ_sub_succ]
       exact ih k hle
 
 /-- getD through a map. -/
@@ -80,36 +85,41 @@ theorem getD_map_lt {α β : Type} (l : List α) (f : α → β) (da : α) (d : 
     (hk : k < l.length) :
     (l.map f).getD k d = f (l.getD k da) := by
   induction l generalizing k with
-  | nil => exact absurd hk (by simp)
+  | nil =>
+    simp only [List.length_nil] at hk
+    exact absurd hk (Nat.not_lt_zero k)
   | cons a t ih =>
     cases k with
-    | zero => simp
+    | zero => simp only [List.map_cons, List.getD_cons_zero]
     | succ k =>
       simp only [List.length_cons] at hk
       simp only [List.map_cons, List.getD_cons_succ]
       exact ih k (Nat.lt_of_succ_lt_succ hk)
 
-theorem cert6s2_map_len (f : List Bool → Bool) : (cert6s2.map f).length = 5 := by
-  simp [cert6s2]
+theorem cert6s2_length : cert6s2.length = 5 := rfl
+
+theorem cert6s2_map_len (f : List Bool → Bool) : (cert6s2.map f).length = 5 := rfl
 
 /-- The generic row's getD below the cert's length (the five cert slots). -/
 theorem rowGetD_lt5 (f : List Bool → Bool) (b : Bool) : ∀ k : Nat, k < 5 →
     (cert6s2.map f ++ [b]).getD k false = f (cert6s2.getD k []) := by
   intro k hk
   rw [getD_append_left _ _ _ k (by rw [cert6s2_map_len f]; exact hk),
-    getD_map_lt cert6s2 f [] false k (by simp [cert6s2]; exact hk)]
+    getD_map_lt cert6s2 f [] false k (by rw [cert6s2_length]; exact hk)]
 
 /-- The generic row's getD at the p6 slot (the sixth slot). -/
 theorem rowGetD5 (f : List Bool → Bool) (b : Bool) :
     (cert6s2.map f ++ [b]).getD 5 false = b := by
   rw [getD_append_ge _ _ _ 5 (Nat.le_of_eq (cert6s2_map_len f)), cert6s2_map_len f]
-  simp
+  rfl
 
 /-- The generic row's getD at the dead seventh slot. -/
 theorem rowGetD6 (f : List Bool → Bool) (b : Bool) :
     (cert6s2.map f ++ [b]).getD 6 false = false := by
-  rw [getD_append_ge _ _ _ 6 (Nat.le_of_eq (cert6s2_map_len f)), cert6s2_map_len f]
-  simp
+  rw [getD_append_ge _ _ _ 6
+    (Nat.le_trans (Nat.le_of_eq (cert6s2_map_len f)) (Nat.le_succ 5)),
+    cert6s2_map_len f]
+  rfl
 
 theorem censusRow6s3_getD_lt5 (g : MidRich) : ∀ k : Nat, k < 5 →
     (censusRow6s3 g).getD k false = midEvalR g (cert6s2.getD k []) :=
@@ -135,8 +145,73 @@ theorem sigRow6s3_getD6 (r : Ac0Rich) :
     (sigRow6s3 r).getD 6 false = false :=
   rowGetD6 (fun a => evalRich r a) (evalRich r p6)
 
-theorem certLab6_at5 : atB certLab6 5 = false := by
-  simp [atB, certLab6]
+theorem certLab6_at5 : atB certLab6 5 = false := rfl
+
+/-! ### The clean Bool beq algebra (the core eq_iff_eq's default
+instance synthesis goes through Mathlib's Ord/compare chain, which is
+Classical.choice-tainted; these are the choice-free forms) -/
+
+theorem beq63_refl (a : Bool) : (a == a) = true := by
+  cases a <;> rfl
+
+theorem beq63_eq {a b : Bool} (h : (a == b) = true) : a = b := by
+  cases a <;> cases b <;> first | rfl | exact Bool.noConfusion h
+
+theorem beq63_eq_true (a b : Bool) : (a == b) = true ↔ a = b :=
+  ⟨fun h => beq63_eq h, fun h => by
+    rw [h]
+    exact beq63_refl b⟩
+
+/-- The eraseDups membership with the clean instances (the default
+synthesis pulls the Mathlib Ord chain; the clean Bool instances are
+installed locally). -/
+theorem mem_eraseDups63 {a : List Bool} {l : List (List Bool)} (h : a ∈ l) :
+    a ∈ l.eraseDups := by
+  have : ReflBEq Bool := ⟨@beq63_refl⟩
+  have : LawfulBEq Bool := LawfulBEq.mk @beq63_eq
+  exact List.mem_eraseDups.mpr h
+
+/-- The cert labels at the cert points (the choice-free form of
+Block5qBase's certLab6_at — the same route, with the clean beq). -/
+theorem certLab6_at63 (k : Nat) (hk : k < 5) :
+    atB certLab6 k = satOfBits (cert6s2.getD k []) := by
+  have h := all_atD (fun k => atB certLab6 k == satOfBits (cert6s2.getD k []))
+    (List.range 5) 0 certLab6_ok k hk
+  rw [range5_getD k hk] at h
+  exact (beq63_eq_true _ _).mp h
+
+/-- The mem-to-getD helper (the choice-free form of ProbeMach's
+exists_getD_of_mem). -/
+theorem exists_getD63 {α : Type} (d : α) : ∀ (l : List α) (x : α), x ∈ l →
+    ∃ i, i < l.length ∧ l.getD i d = x := by
+  intro l
+  induction l with
+  | nil => intro x hx; cases hx
+  | cons a t ih =>
+    intro x hx
+    rw [List.mem_cons] at hx
+    rcases hx with hhe | hta
+    · refine ⟨0, ?_, ?_⟩
+      · simp only [List.length_cons]
+        exact Nat.zero_lt_succ t.length
+      · simp only [List.getD_cons_zero]
+        exact hhe.symm
+    · obtain ⟨i, hi, hget⟩ := ih x hta
+      refine ⟨i + 1, ?_, ?_⟩
+      · simp only [List.length_cons]
+        exact Nat.succ_lt_succ hi
+      · simp only [List.getD_cons_succ]
+        exact hget
+
+/-- The all-from-getD-forall (the choice-free form of ProbeMach's
+all_from_getD_forall). -/
+theorem all_from_getD63 {α : Type} (P : α → Bool) (d : α) (l : List α)
+    (h : ∀ i : Nat, i < l.length → P (l.getD i d) = true) : l.all P = true := by
+  rw [List.all_eq_true]
+  intro x hx
+  obtain ⟨i, hi, hget⟩ := exists_getD63 d l x hx
+  rw [← hget]
+  exact h i hi
 
 /-! ### The 6s3 window's own scan predicates -/
 
@@ -186,7 +261,7 @@ theorem headRow6s3_mem (t : Nat) (ht : t < censusClass6.length) :
   have h0 : censusRow6s3 (atG censusClass6 t) ∈ censusClass6.map censusRow6s3 := by
     apply List.mem_map.mpr
     exact ⟨atG censusClass6 t, getD_mem censusClass6 G0 t ht, rfl⟩
-  exact List.mem_eraseDups.mpr h0
+  exact mem_eraseDups63 h0
 
 /-- Every pair-OR row of census rows is a pair group. -/
 theorem pairRow6s3_mem (i j : Nat) (hi : i < censusClass6.length)
@@ -200,7 +275,7 @@ theorem pairRow6s3_mem (i j : Nat) (hi : i < censusClass6.length)
     refine ⟨censusRow6s3 (atG censusClass6 i), headRow6s3_mem i hi, ?_⟩
     apply List.mem_map.mpr
     exact ⟨censusRow6s3 (atG censusClass6 j), headRow6s3_mem j hj, rfl⟩
-  exact List.mem_eraseDups.mpr h0
+  exact mem_eraseDups63 h0
 
 /-- Every triple-OR row at in-bounds indices is a rest group (the
 direction the coverage + the scan's extraction consume). -/
@@ -218,7 +293,7 @@ theorem mem_restGroups6s3 (i j k : Nat) (hi : i < censusClass6.length)
     · exact pairRow6s3_mem i j hi hj
     · apply List.mem_map.mpr
       exact ⟨censusRow6s3 (atG censusClass6 k), headRow6s3_mem k hk, rfl⟩
-  exact List.mem_eraseDups.mpr h0
+  exact mem_eraseDups63 h0
 
 /-! ### The scan -/
 
@@ -252,11 +327,11 @@ theorem compatS63_lt5 (g : MidRich) (rest : Ac0Rich)
     (((censusRow6s3 g).getD k false || (sigRow6s3 rest).getD k false)
       == atB certLab6 k) = true := by
   intro k hk
-  rw [censusRow6s3_getD_lt5 g k hk, sigRow6s3_getD_lt5 rest k hk, certLab6_at k hk]
+  rw [censusRow6s3_getD_lt5 g k hk, sigRow6s3_getD_lt5 rest k hk, certLab6_at63 k hk]
   have hp := hcorr (cert6s2.getD k []) (pt6_mem k hk)
   rw [B5F.evalRich_pairCirc] at hp
   rw [hp]
-  exact beq_iff_eq.mpr rfl
+  exact (beq63_eq_true _ _).mpr rfl
 
 /-- The five cert slots' compat as the range-5 all (the getD-chained
 form). -/
@@ -265,7 +340,7 @@ theorem compatS63_head_rest (g : MidRich) (rest : Ac0Rich)
     (List.range 5).all (fun k =>
       ((censusRow6s3 g).getD k false || (sigRow6s3 rest).getD k false)
         == atB certLab6 k) = true :=
-  all_from_getD_forall _ 0 (List.range 5) (fun t ht => by
+  all_from_getD63 _ 0 (List.range 5) (fun t ht => by
     have ht5 : t < 5 := by simpa using ht
     rw [range5_getD t ht5]
     exact compatS63_lt5 g rest hcorr t ht5)
@@ -286,10 +361,9 @@ theorem scanPair6s3 (g : MidRich) (rest : Ac0Rich)
     (hcorr : B5F.defeats3 cert6s2 (pairCirc g rest))
     (hscan : grpScan6s3 = true) :
     ((censusRow6s3 g).getD 5 false || (sigRow6s3 rest).getD 5 false) = true := by
-  obtain ⟨i, hi, hgi⟩ := mem_atG hg
   obtain ⟨i', j', k', hi', hj', hk', hrst⟩ := mem_restClass6s3 hrest
   have hhead : censusRow6s3 g ∈ headGroups6s3 := by
-    apply List.mem_eraseDups.mpr
+    apply mem_eraseDups63
     apply List.mem_map.mpr
     exact ⟨g, hg, rfl⟩
   have hrow := sigRow6s3_restOf i' j' k'
@@ -315,9 +389,9 @@ theorem scanPair6s3 (g : MidRich) (rest : Ac0Rich)
     apply Bool.eq_true_of_ne_false
     intro hz
     rw [hz] at hc
-    simp at hc
+    exact Bool.noConfusion hc
   · rw [hc] at h2
-    simp at h2
+    exact Bool.noConfusion h2
 
 /-- **THE PRODUCT DATUM AT n = 6 s = 3, THE EVAL LEVEL (conditional on
 the scan truth):** every cert-correct census-product pair errs at the
