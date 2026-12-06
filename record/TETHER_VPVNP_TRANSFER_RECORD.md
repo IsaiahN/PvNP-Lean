@@ -21984,3 +21984,14 @@ errors). THE ASSEMBLY FIRED: Block5q.lean - the window-lift
 machinery over the six heavy theorems, the compile that closes
 the toy body's general case. Then: ProbeAxioms (the audit) fills
 the validation package's slots. NO P VS NP CLAIM. Circle.
+
+RUN 666 - THE ASSEMBLY'S FIRST CONTACT: Block5q.lean failed with
+STRUCTURAL errors in its own body (the six heavy theorems all
+resolved): (1) MisclassAtPF used at the dodge theorems (lines
+51/86) BEFORE its def (line 128) - out-of-order declarations;
+(2) circular proofs: the dodge neg-theorems' third bullets
+referenced their own names (dodge6s1_neg.2.1) inside their own
+proofs - Lean saw recursion ("fail to show termination"). THE
+FIX APPLIED: the dodge block moved after MisclassAtPF's def; the
+circular bullets hoisted into have hd / have hs. The recompiled
+assembly is running. NO P VS NP CLAIM. Circle.
