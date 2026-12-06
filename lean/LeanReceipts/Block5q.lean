@@ -4,6 +4,7 @@ import LeanReceipts.B5QFixF6s2Err
 import LeanReceipts.B5QFixF6s2Snd
 import LeanReceipts.B5QFixF6s3ErrLF
 import LeanReceipts.B5QFixF6s3SndLF
+import LeanReceipts.B5QS2PortE
 import LeanReceipts.B5QFixF6s3Val
 
 set_option maxHeartbeats 100000000
@@ -450,6 +451,7 @@ def ProdDodgeFree6s2 : Prop :=
   ProdDodgeFree cert6s2 2 p6 censusClass6 restClass6s2
 
 
+
 theorem c0gate6_supp : c0gate6.wires.length ≤ 2 := by
   simp [c0gate6, G0c]
 
@@ -502,6 +504,24 @@ theorem trackInvAC0_win6_s2 (hcert1 : B5F.CertInvAC0 1 2 6 cert6s2)
     (hlift2 : WindowLift cert6s2 2 2 6 censusClass6 restClass6s2) : TrackInvAC0 2 :=
   ⟨2, 6, cert6s2 ++ [p6], routeB_win6_s2 hcert1 hprod2 hlift1 hlift2⟩
 
+
+-- prodDodgeFree6s2_eval is supplied by B5QS2PortE (the port).
+
+theorem misclassAtPF_win6s2
+    (hlift2 : WindowLift cert6s2 2 2 6 censusClass6 restClass6s2) :
+    MisclassAtPF cert6s2 2 2 6 p6 :=
+  misclassAtPF_supplied_win6s2 prodDodgeFree6s2_eval hlift2
+
+theorem routeB_win6_s2_full (hcert1 : B5F.CertInvAC0 1 2 6 cert6s2)
+    (hlift1 : WindowLift cert6s2 1 2 6 censusClass6 (gatesAsRests censusClass6))
+    (hlift2 : WindowLift cert6s2 2 2 6 censusClass6 restClass6s2) :
+    B5F.CertInvAC0 2 2 6 (cert6s2 ++ [p6]) :=
+  routeB_win6_s2 hcert1 prodDodgeFree6s2_eval hlift1 hlift2
+
+theorem trackInvAC0_win6_s2_full (hcert1 : B5F.CertInvAC0 1 2 6 cert6s2)
+    (hlift1 : WindowLift cert6s2 1 2 6 censusClass6 (gatesAsRests censusClass6))
+    (hlift2 : WindowLift cert6s2 2 2 6 censusClass6 restClass6s2) : TrackInvAC0 2 :=
+  ⟨2, 6, cert6s2 ++ [p6], routeB_win6_s2_full hcert1 hlift1 hlift2⟩
 /-- **THE SUPPLY AT n = 6 s = 3 (conditional on the window lift + the window's
 product datum — the instrument's exact fire-set-decomposition enumeration, the
 named load `ProdDodgeFree6s3`):** the fragment misclassification at the datum's

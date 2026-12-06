@@ -22314,3 +22314,20 @@ eq-not-iff law); (4) the validation package DATA-COMPLETE (7/7
 axiom slots filled from the measured audit); (5) the falsifier
 probe spec queued next. The site pushed (3e66260). The port
 still compiling. NO P VS NP CLAIM. Circle.
+
+RUN 698 - THE 6s2 DATUM WIRED: CERTIFIED END-TO-END. THE S2
+MACHINERY PORT COMPLETE: B5QS2PortA (the extracts - exit 0,
+olean) + B5QS2PortE (the sig datum prodDodgeFree6s2_sig + the
+bridges + prodDodgeFree6s2_eval - exit 0, olean) - the
+never-compiled machinery now kernel-certified in the live
+closure. THE WIRING: Block5q re-built (exit 0, olean) with the
+wired corollaries - misclassAtPF_win6s2, routeB_win6_s2_full,
+trackInvAC0_win6_s2_full - the datum applied, the window lifts
+remaining the honest hypotheses. THE AUDIT: the wired theorems
+[propext, Classical.choice, Quot.sound] (the datum's proof
+carries the extract machinery's choice - named, legitimate);
+the six heavy theorems stay [propext, Quot.sound]. THE NAMED
+RESIDUAL UPDATE: ProdDodgeFree6s2 is NO LONGER
+hypothesis-form-pending - the datum is PROVEN; the remaining
+hypotheses are the WINDOW LIFTS (the never-proven lifts - the
+honest form at every window). NO P VS NP CLAIM. Circle.
