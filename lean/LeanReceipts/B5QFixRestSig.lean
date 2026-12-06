@@ -105,4 +105,12 @@ theorem l2Ex6s2_correct : (List.range 5).all (fun k =>
     evalRich (restOf6s2 l2Ex6s2.1) (cert6s2.getD k []) == atB certLab6 k) = true := by
   decide
 
+theorem resist6s2_l2_exhibited : ∃ e ∈ restData6s2,
+    (List.range 5).all (fun k =>
+      evalRich (restOf6s2 e.1) (cert6s2.getD k []) == atB certLab6 k) := by
+  refine ⟨l2Ex6s2, ?_, l2Ex6s2_correct⟩
+  rw [restData6s2]
+  exact zipW_mem _ _ (by decide) 577 (by decide)
+
+
 end B5Q

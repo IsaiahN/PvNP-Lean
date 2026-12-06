@@ -22192,3 +22192,18 @@ is compiling. NO P VS NP CLAIM. Circle.
 RUN 690 - THE LAST COVERAGE BRIDGE: routeB_win8_s3_r2's coverage
 arg (the r2 step at the s=3 run) - the same beq_iff_eq bridge.
 The 24th contact is compiling. NO P VS NP CLAIM. Circle.
+
+RUN 691 - THE TOY BODY'S GENERAL CASE: CLOSED AND POLISHED.
+THE ASSEMBLY Block5q.lean: exit 0, olean verified - the six
+heavy theorems, the window-lift machinery, the four windows'
+route-B schema, the dodges, the honesty ledger - ONE certified
+environment. THE AXIOM AUDIT: exit 0 - the six heavy theorems
+[propext, Quot.sound] ONLY (no choice, no sorry, no oracles);
+the falsifier exhibit resist6s2_l2_exhibited and the four
+window theorems add Classical.choice (the selection machinery
+- named, legitimate). THE NAMED RESIDUALS: the s2 machinery
+port (ProdDodgeFree6s2 - hypothesis-form, never glossed), G4/
+U_CERT (the genuinely open question), the frontier (the w<=2
+transport), the independent validation (the four-axis package
+- Axis I next), the terminal receipt (the open horizon). NO P
+VS NP CLAIM. The circle turns.
