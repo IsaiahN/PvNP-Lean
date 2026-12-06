@@ -22006,3 +22006,16 @@ Bool.and_eq_true split (the conjunction inside the Bool equality);
 (3) the frag theorems' (by simp) on the closed-literal
 support/width goals -> (by decide). The third contact is
 compiling. NO P VS NP CLAIM. Circle.
+
+RUN 668 - THE ASSEMBLY'S THIRD CONTACT: the fixes - the orphaned
+docstring removed (a doc-comment cannot precede another
+doc-comment), the and_eq_true name is Bool.and_eq_true_iff in
+this environment (probed: an Eq-of-Iff form plus
+Bool.and_eq_true_iff), the support/width obligations are
+UNIVERSAL PROPS (not decidable) - four obligation lemmas
+emitted (dodge6s1_supp/wid, dodge8s1_supp/wid: the gates are
+the head cons the rest; the wires [0,2] and [0,1] satisfy
+length<=2 and elements<6 - closed by simp+omega over the
+literal G2 structures), and the frag theorems now pass the
+lemma proofs. The fourth contact is compiling. NO P VS NP
+CLAIM. Circle.
