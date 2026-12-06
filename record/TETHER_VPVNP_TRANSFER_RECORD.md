@@ -22285,3 +22285,17 @@ has a route, a statement to bind, an ordering, or a standing
 discipline - no unknown remains unnamed. THE NEXT ACTION: W1's
 first contact (the extracts' extraction from
 Block5qData_fixed). NO P VS NP CLAIM. Circle.
+
+RUN 696 - THE PARALLEL PREP (zero-compile, no interference with
+the in-flight port compile): (1) the datum-wiring script staged
+(the def-block located; the routeB hF1 call site located; the
+exact edits land after the port's olean verifies); (2) queued -
+the parameterized-scan theorem's statement (W2, bind it now per
+Fig 5:65-66), the lessons update (the mem_replicate order, the
+subst-direction rule, the unicode typo, the track-witness
+order, the group-scan-not-O(n2) discovery), the validation
+package's axiom slots, the falsifier probe's spec. THE IN
+FLIGHT: B5QS2Port (the s2 machinery port - the extracts, the
+groups, the group scan, the sig datum, the bridges, the eval,
+extracted verbatim into the live closure). NO P VS NP CLAIM.
+Circle.
