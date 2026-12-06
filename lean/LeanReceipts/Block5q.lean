@@ -560,7 +560,7 @@ theorem routeB_win8_s2 (hcert2 : B5F.CertInvAC0 2 2 8 cert8s2)
     (hprod2 : ProdDodgeFree8s2)
     (hlift2 : WindowLift cert8s2 2 2 8 censusClass8 restClass8s2) :
     B5F.CertInvAC0 3 2 8 (cert8s2 ++ [p8]) :=
-  routeB_window_step cert8s2 2 2 8 cover8s2 p8 hcert2 cover8s2_ok.1 cover8s2_ok.2
+  routeB_window_step cert8s2 2 2 8 cover8s2 p8 hcert2 (fun a ha => beq_iff_eq.mp (List.all_eq_true.mp cover8s2_ok.1 a ha)) cover8s2_ok.2
     ⟨p8_off, p8_len, cert8s2_len, misclassAtPF_vacuous_win8s2 hprod2 hlift2⟩
 
 theorem trackInvAC0_win8_s2 (hcert2 : B5F.CertInvAC0 2 2 8 cert8s2)
@@ -589,13 +589,13 @@ theorem routeB_win8_s3 (hcert3 : B5F.CertInvAC0 3 2 8 cert8s3)
     (hprod3 : ProdDodgeFree8s3)
     (hlift3 : WindowLift cert8s3 3 2 8 censusClass8 restClass8s3) :
     B5F.CertInvAC0 4 2 8 (cert8s3 ++ [p8]) :=
-  routeB_window_step cert8s3 3 2 8 cover8s3 p8 hcert3 cover8s3_ok.1 cover8s3_ok.2
+  routeB_window_step cert8s3 3 2 8 cover8s3 p8 hcert3 (fun a ha => beq_iff_eq.mp (List.all_eq_true.mp cover8s3_ok.1 a ha)) cover8s3_ok.2
     ⟨p8_off, p8_len, cert8s3_len, misclassAtPF_supplied_win8s3 hprod3 hlift3⟩
 
 theorem trackInvAC0_win8_s3 (hcert3 : B5F.CertInvAC0 3 2 8 cert8s3)
     (hprod3 : ProdDodgeFree8s3)
     (hlift3 : WindowLift cert8s3 3 2 8 censusClass8 restClass8s3) : TrackInvAC0 4 :=
-  ⟢2, 8, cert8s3 ++ [p8], routeB_win8_s3 hcert3 hprod3 hlift3⟩
+  ⟨2, 8, cert8s3 ++ [p8], routeB_win8_s3 hcert3 hprod3 hlift3⟩
 
 /-- The rung-2→3 step at the s = 3 run's certificate (the datum covers r = 2
 as well; the s = 2 rung's invariant there rides the same resistance datum). -/

@@ -22182,3 +22182,9 @@ rung differs from the width). The 8s2/8s3 coverage bridges +
 the dead tail audit block deleted (the audit lives in
 ProbeAxioms.lean). The 22nd contact is compiling. NO P VS NP
 CLAIM. Circle.
+
+RUN 689 - THE UNICODE TYPO BANKED: the replacement wrote U+27E2
+(dashed left angle) instead of U+27E8 (the angle bracket) - the
+witness line failed to parse; AND the 8s2/8s3 coverage args use
+the .1/.2 form (not .left/.right). Both fixed. The 23rd contact
+is compiling. NO P VS NP CLAIM. Circle.
