@@ -21946,3 +21946,12 @@ rule, the lean-state reading table, and the surviving pipeline).
 The two LF finals still compiling (the Err LF at ~65 CPU-min -
 its wedged episode passed or persists, the next census reads it).
 NO P VS NP CLAIM. Circle.
+
+RUN 662 - F6s3_err_true CERTIFIED (the fifth heavy theorem):
+the Err LF final landed - exit 0, OLEAN VERIFIED. The flat
+24-way take_append_all_split composition over the 24 literal-
+count BL segments, closed by the defeq step
+F6s3_err = true := v4e3lf_0. The Err family is done. THE ONLY
+KERNEL WORK REMAINING: the Snd LF final (F6s3_sound_true,
+actively elaborating) - then the umbrella -> Block5q.lean ->
+ProbeAxioms. NO P VS NP CLAIM. Circle.
