@@ -22270,3 +22270,18 @@ demands new machinery). THE INVENTORY NOW CLOSES: every open
 item is an experiment with a set header, a standing discipline,
 or a named-and-parked hygiene option. NO P VS NP CLAIM.
 Circle.
+
+RUN 695 - THE FOUR LEAVES WATSONED RECURSIVELY: W1 the s2 port's
+route (Fig 3:18-20 the bottom-up dependency order + the banked
+chunking laws - mechanical, bounded); W2 the parameterized-scan
+theorem's statement (Fig 5:65-66 bind it now - the schema-form
+statement writable, the proof waits on W1; reversed by the
+falsifier landing); W3 the falsifier ordering (Fig 5:58-60 rank
+by persistent-flat residual -> the width boundary first, then
+the rung transitions, then the family changes; one probe per
+axis per Fig 9:4-5); W4 the choice measurement (parked per run
+694, measure-then-decide). THE RECURSION'S STATE: every leaf
+has a route, a statement to bind, an ordering, or a standing
+discipline - no unknown remains unnamed. THE NEXT ACTION: W1's
+first contact (the extracts' extraction from
+Block5qData_fixed). NO P VS NP CLAIM. Circle.
