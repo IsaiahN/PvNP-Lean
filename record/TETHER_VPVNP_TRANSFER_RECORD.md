@@ -22621,3 +22621,28 @@ sanctioned kill-and-rerun into the chunked form staged); the
 the falsifier test structure). The WATSON deep-recursion lane
 running (the answer determines the next move - possibly a
 shortcut). NO P VS NP CLAIM. Circle.
+
+RUN 716 - THE WATSON DEEP-RECURSION REPORT BANKED (the
+triangulated verdict): THE RECURSION'S SHAPE = Fig 13's
+alternation (the schemas/structures act on the datums/states;
+the OR-closure is the cycle; only methods cross up). WHY THE
+GAP PERSISTS - per route: the enumeration (Fig 8:32 the
+closure idempotent); the scan-as-method (Fig 4:25 the
+recordings carried up; Fig 12:106 the census family never
+admitted as a part); the falsifier (a filter, not the verdict
+- Fig 5:56 negation is not a bond); the structural import (the
+missing atom: the census family's generating rule + the
+boundary predicate as first-class terms - Fig 5:62,65-66 the
+shape held as preference). THE PRESCRIBED ACTION: (1) SPLIT
+U_CERT at the census boundary (UCert_small: AllErrAtP carries
+via the descent; UCert_large: HasDodgingPair carries via the
+dodging-pair construction); (2) MINT CensusBoundary (the
+boundary term - ordinary, accruing residual); (3) CERTIFY the
+two branches as parameterized methods. REVERSED BY: both
+disjuncts failing at some window (refutes U_CERT), or a
+uniform method crossing the boundary (the split unnecessary).
+THE HONEST GAPS FOR ISAIAH: (i) no structural criterion for
+the split-vs-uniform choice; (ii) no family-settling ceremony
+(induction absent from the Operators table); (iii)
+underivable-vs-unreachable undecidable from inside. NO P VS NP
+CLAIM. Circle.
