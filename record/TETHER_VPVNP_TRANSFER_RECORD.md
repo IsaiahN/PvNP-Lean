@@ -21783,3 +21783,10 @@ past the midpoint, the rate holds (~1.2 min/segment). The Snd
 lean at 12.8 GB (watching the floor). Landing ~18:10-18:20, then
 the umbrella, Block5q.lean, ProbeAxioms. NO P VS NP CLAIM.
 Circle.
+
+RUN 645 - THE HOURLY BEAT: Err 19/25, Snd 14/25 segments - the
+rate steady (~1.2-1.5 min/segment). Both drain within ~15-20
+min, then the umbrella (~3-5 min), Block5q.lean (~15-30 min),
+ProbeAxioms (~2-3 min). The honest total: the toy body's general
+case closes within ~45-65 min. 29.8 GB free. NO P VS NP CLAIM.
+Circle.
