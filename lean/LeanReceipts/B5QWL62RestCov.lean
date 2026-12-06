@@ -57,7 +57,7 @@ theorem any_mem_idxFrom_rev {α : Type} (d : α) : ∀ (l : List α) (k : Nat)
     intro k P h
     simp only [idxFrom, List.any_cons] at h
     cases hc : P (k, y) with
-    | true => exact ⟨0, by simp, by rw [hc]⟩
+    | true => exact ⟨0, by simp, hc⟩
     | false =>
       rw [hc, Bool.false_or] at h
       obtain ⟨j, hjl, hjc⟩ := ih (k + 1) P h
@@ -65,13 +65,6 @@ theorem any_mem_idxFrom_rev {α : Type} (d : α) : ∀ (l : List α) (k : Nat)
       have hshift : k + (j + 1) = (k + 1) + j := by omega
       rw [hshift]
       exact hjc
-
-theorem idxZip_mem_rev {α : Type} (d : α) : ∀ (l : List α) (i : Nat) (x : α),
-    (i, x) ∈ idxZip d l → i < l.length ∧ l.getD i d = x := by
-  intro l i x hx
-  obtain ⟨j, hij, hjl, hjget⟩ := idxFrom_mem_rev d l 0 i x hx
-  subst hij
-  exact ⟨hjl, hjget⟩
 
 /-! #### decideA: the OR-closure at the group level (paper-verified: 0/1156) -/
 
@@ -105,7 +98,7 @@ theorem grpRep6s2_extract (r : Nat) (hr : r < restSigGrp6s2.length) :
   obtain ⟨j, hjl, hjc⟩ := any_mem_idxFrom_rev ([] : List Bool) restSig6s2 0
     (fun e => e.2 == restSigGrp6s2.getD r []) hz
   refine ⟨j, ?_, ?_⟩
-  · rw [← restIdx6s2_len, ← restSig6s2_len]; exact hjl
+  · rw [restIdx6s2_len, ← restSig6s2_len]; exact hjl
   · exact beq_iff_eq.mp hjc
 
 /-! #### THE COMPOSITION: the OR-pair coverage at the census indices -/

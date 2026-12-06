@@ -58,7 +58,7 @@ theorem headRow62 (i : Nat) (hi : i < censusClass6.length) (t : Nat) (ht : t < 5
 
 theorem headRow62p (i : Nat) (hi : i < censusClass6.length) :
     (headSig6.getD i []).getD 5 false = midEvalR (atG censusClass6 i) p6 :=
-  (headSigOk6_extract i hi).2.2.2.2.2.2
+  (headSigOk6_extract i hi).2.2.2.2.2
 
 theorem restRow62 (j : Nat) (hj : j < restIdx6s2.length) (t : Nat) (ht : t < 5) :
     (restSig6s2.getD j []).getD t false
@@ -71,7 +71,7 @@ theorem restRow62 (j : Nat) (hj : j < restIdx6s2.length) (t : Nat) (ht : t < 5) 
 theorem restRow62p (j : Nat) (hj : j < restIdx6s2.length) :
     (restSig6s2.getD j []).getD 5 false
       = evalRich (restOf6s2 (restIdx6s2.getD j (0, 0))) p6 :=
-  (restSigOk6s2_extract j hj).2.2.2.2.2.2
+  (restSigOk6s2_extract j hj).2.2.2.2.2
 
 /-! #### THE PAIR-SIGNATURE TRANSFER -/
 
@@ -93,53 +93,49 @@ theorem pairSig62_transfer (g : MidRich) (rest : Ac0Rich)
           = evalRich (pairCirc (atG censusClass6 h)
               (restOf6s2 (restIdx6s2.getD k (0, 0)))) p6) := by
   obtain ⟨rs⟩ := rest
-  have hrlen : rs.length = 2 := by
-    rw [show richSize (Ac0Rich.mk rs) = rs.length from rfl]; exact hsize
+  have hrlen : rs.length = 2 := (richSize_mk rs).symm.trans hsize
   cases rs with
   | nil => simp only [List.length_nil] at hrlen; omega
   | cons r1 rs1 =>
     cases rs1 with
-    | nil => simp only [List.length_cons] at hrlen; omega
+    | nil => simp only [List.length_cons, List.length_nil] at hrlen; omega
     | cons r2 rs2 =>
       cases rs2 with
       | nil =>
         -- the three gates' census reps (the gate half, 64-input identities)
-        obtain ⟨hg, hgl, hgf⟩ := gateSig6_complete g
-          (hsupp g (by simp only [B5F.pairCirc, Ac0Rich.gates]
-            exact List.mem_cons_self ..))
-          (hwidth g (by simp only [B5F.pairCirc, Ac0Rich.gates]
-            exact List.mem_cons_self ..))
-        obtain ⟨hi1, hi1l, hi1f⟩ := gateSig6_complete r1
-          (hsupp r1 (by simp only [B5F.pairCirc, Ac0Rich.gates]
-            exact List.mem_cons_of_mem _ (List.mem_cons_self ..)))
-          (hwidth r1 (by simp only [B5F.pairCirc, Ac0Rich.gates]
-            exact List.mem_cons_of_mem _ (List.mem_cons_self ..)))
-        obtain ⟨hi2, hi2l, hi2f⟩ := gateSig6_complete r2
-          (hsupp r2 (by simp only [B5F.pairCirc, Ac0Rich.gates]
-            exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))))
-          (hwidth r2 (by simp only [B5F.pairCirc, Ac0Rich.gates]
-            exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))))
+        have hgmem : g ∈ (pairCirc g (Ac0Rich.mk [r1, r2])).gates := by
+          simp only [B5F.pairCirc, Ac0Rich.gates]
+          exact List.mem_cons_self
+        have hmem1 : r1 ∈ (pairCirc g (Ac0Rich.mk [r1, r2])).gates := by
+          simp only [B5F.pairCirc, Ac0Rich.gates]
+          exact List.mem_cons_of_mem _ List.mem_cons_self
+        have hmem2 : r2 ∈ (pairCirc g (Ac0Rich.mk [r1, r2])).gates := by
+          simp only [B5F.pairCirc, Ac0Rich.gates]
+          exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)
+        obtain ⟨hg, hgl, hgf⟩ := gateSig6_complete g (hsupp g hgmem) (hwidth g hgmem)
+        obtain ⟨hi1, hi1l, hi1f⟩ := gateSig6_complete r1 (hsupp r1 hmem1) (hwidth r1 hmem1)
+        obtain ⟨hi2, hi2l, hi2f⟩ := gateSig6_complete r2 (hsupp r2 hmem2) (hwidth r2 hmem2)
         -- the rest half: the OR-pair coverage
         obtain ⟨k, hkl, hcov⟩ := restSigCov62 hi1 hi1l hi2 hi2l
         refine ⟨hg, k, hgl, hkl, ?_, ?_⟩
         · intro t ht
           have hX : (cert6s2.getD t []).length = 6 := cert6s2_len _ (pt6_mem t ht)
-          rw [B5F.evalRich_pairCirc, B5F.evalRich_pairCirc,
-            show evalRich (Ac0Rich.mk [r1, r2]) (cert6s2.getD t [])
-              = (midEvalR r1 (cert6s2.getD t []) || midEvalR r2 (cert6s2.getD t []))
-              from rfl,
+          have hrest : evalRich (Ac0Rich.mk [r1, r2]) (cert6s2.getD t [])
+              = (midEvalR r1 (cert6s2.getD t []) || midEvalR r2 (cert6s2.getD t [])) := by
+            simp [evalRich_mk]
+          rw [B5F.evalRich_pairCirc, B5F.evalRich_pairCirc, hrest,
             hgf _ hX, hi1f _ hX, hi2f _ hX,
-            ← restRow62 k hkl t ht, ← hcov t ht,
+            ← restRow62 k hkl t ht, hcov t (by omega),
             headRow62 hi1 hi1l t ht, headRow62 hi2 hi2l t ht]
-          rfl
         · have hX : p6.length = 6 := p6_len
-          rw [B5F.evalRich_pairCirc, B5F.evalRich_pairCirc,
-            show evalRich (Ac0Rich.mk [r1, r2]) p6
-              = (midEvalR r1 p6 || midEvalR r2 p6) from rfl,
+          have hrestp : evalRich (Ac0Rich.mk [r1, r2]) p6
+              = (midEvalR r1 p6 || midEvalR r2 p6) := by
+            simp [evalRich_mk]
+          rw [B5F.evalRich_pairCirc, B5F.evalRich_pairCirc, hrestp,
             hgf p6 hX, hi1f p6 hX, hi2f p6 hX,
-            ← restRow62p k hkl, ← hcov 5 (by omega),
+            ← restRow62p k hkl, hcov 5 (by omega),
             headRow62p hi1 hi1l, headRow62p hi2 hi2l]
-          rfl
+      | cons r3 rs3 => simp only [List.length_cons] at hrlen; omega
 
 /-! #### THE DATUM VIA THE TRANSFER ROUTE (the exercise's reproduction) -/
 
