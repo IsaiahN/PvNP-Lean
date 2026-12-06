@@ -22068,3 +22068,10 @@ fired on the goal - the goal already carries the functional-twin
 form); (3) the two rw [he] -> subst he in the
 prodDodgeFree_of_misclassPF branches. The 11th contact is
 compiling. NO P VS NP CLAIM. Circle.
+
+RUN 675 - THE HGOT FIX LANDED: the true layout read (240 already
+handles h2 via hfunPad; 241's goal-side rw wrongly repeated it)
+- the one-line fix: the goal-side rw keeps only
+B5F.evalRich_pairCirc. The 11th contact is compiling with the
+hprod call (hpair'.2), the subst fixes, and this. NO P VS NP
+CLAIM. Circle.

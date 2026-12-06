@@ -238,7 +238,7 @@ theorem misclassPF_of_padded_datum
       exact hpT
     rw [B5F.evalRich_pairCirc] at h2
     rw [hfunPad p] at h2
-    rw [B5F.evalRich_pairCirc, hfunPad p]
+    rw [B5F.evalRich_pairCirc]
     exact h2
   rw [hgoT, hpoff]
   exact fun hcon => Bool.noConfusion hcon
