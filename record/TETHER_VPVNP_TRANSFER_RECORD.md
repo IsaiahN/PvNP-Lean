@@ -22521,3 +22521,13 @@ wirings (3 x light) + the falsifier probe (1 file) + the audit
 (the triple-level's 3x factor applies to the EVAL depth per
 pair, not the pair count - the distinct rows cap at the
 bit-width's space). NO P VS NP CLAIM. Circle.
+
+RUN 709b - THE U_CERT PREP LANDED (subagent 3): B5QUcertPrep
+exit 0, olean verified - the err-dichotomy's forms (the
+all-err form, the dodging-pair form, the disjunctive
+ErrDichotomy, the UCertUniversal, the UCertBounded) now
+ORDINARY TERMS in the certified closure - the U_CERT
+question's own shape bound per Fig 5:65-66. The falsifier
+probes' Lean form: the ErrDichotomy's instances AT the
+windows (the UCertBounded's components) - the probes'
+statements ready. NO P VS NP CLAIM. Circle.
