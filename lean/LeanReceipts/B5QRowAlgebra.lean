@@ -24,9 +24,18 @@ def orRow (r s : List Bool) : List Bool := List.zipWith (fun x y => x || y) r s
 def sigRow8s2 (r : Ac0Rich) : List Bool :=
   cert8s2.map (fun a => evalRich r a) ++ [evalRich r p8]
 
+/-- The OR-closure's first level: the census rows' pairwise ORs (the row
+level - feasible at every window; the class-level 26.5M enumeration is
+never needed). -/
+def orPairs8s2 : List (List Bool) :=
+  (List.range censusClass8.length).flatMap (fun i =>
+    (List.range censusClass8.length).map (fun j =>
+      orRow (censusRow8s2 (atG censusClass8 i)) (censusRow8s2 (atG censusClass8 j))))
+
 /-- THE COMPONENTWISE-OR DECOMPOSITION (the row-algebra's core): the
 two-gate rest's signature row is the componentwise-OR of its census
 gates' rows. Definitional from evalRich's OR-defun. -/
+
 theorem sigRow8s2_restOf (i j : Nat) :
     sigRow8s2 (restOf8s2 (i, j)) =
       orRow (censusRow8s2 (atG censusClass8 i)) (censusRow8s2 (atG censusClass8 j)) := by

@@ -22406,3 +22406,18 @@ lemmas (zipWith_append, map_zipWith). THE SIBLING CAMPAIGNS'
 BASE IS IN THE CLOSURE: the coverage routes compose over this
 lemma (the 8s2 decide-first, the 6s3 boundary, the 8s3
 structural). NO P VS NP CLAIM. Circle.
+
+RUN 704 - THE 8s2 COVERAGE CERTIFIED (B5QS2Coverage8s2: exit 0,
+olean verified, 0.2 min): the STRUCTURAL route won - the
+per-element proof via the certified row-algebra lemma
+(sigRow8s2_restOf: the member's row = the componentwise-OR of
+its census gates' rows) + the index decomposition (the class's
+flatMap+map construction - mem_flatMap then mem_map, the two-
+level shape) - the OR-row IS the orPairs8s2 element at the
+member's indices (the index-pair completeness by
+List.mem_range). NO 88,804-element decide, NO chunking needed -
+the row-algebra made the coverage a definitional application.
+THE NAMED RESIDUAL UPDATE: the 8s2 window's datum now needs
+ONLY the scan truth (grpScan8s2-form) + the wiring. The 6s3
+campaign: the SAME pattern (the triple-level, the 4.4M hazard
+evaporates the same way). NO P VS NP CLAIM. Circle.
