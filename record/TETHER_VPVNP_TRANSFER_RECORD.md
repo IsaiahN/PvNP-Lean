@@ -21840,3 +21840,15 @@ is DONE - a compile that seems slow is allowed to finish, and the
 data it produces (its olean or its error) is the next decision's
 input. The isolated T0 timing is running WITHOUT interference.
 NO P VS NP CLAIM. Circle.
+
+RUN 651 - THE HOURLY BEAT: the take-form datum - 0/48 after ~37
+min; the isolated ErrT0 lean 36+ CPU-min on an 11-theorem file;
+the three lane leans ~57 CPU-min at 2.2 GB. The take-form files
+are ALSO slow - the quadratic-in-threads law was not the whole
+story; the per-application elaborator cost (take_thread_step
+applications + the subtraction-formed take-counts) is being
+measured empirically by the running compiles. THE STANDING
+RULE: no kills - all four run to completion; the first landing
+(or error) recalibrates the law and the ETA. The kernel work
+remains banked (the 18 chunk files, 4/6 heavy theorems, the
+take lemma). NO P VS NP CLAIM. Circle.
