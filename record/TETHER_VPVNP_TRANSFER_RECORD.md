@@ -22376,3 +22376,22 @@ held evalRich defun + the pairCirc lemmas; new; real mass - the
 sibling datums need it). REVERSED BY: the probe's #eval showing
 the OR-closure's rows != the class's sig rows at some window,
 or the lemma failing to compose. NO P VS NP CLAIM. Circle.
+
+RUN 702 - THE ROW-ALGEBRA CONFIRMED AT 8s2 (the probes, 0.9 min
+each, exit 0): the census rows' distinct count = 154 (the 298
+census gates); the OR-pairs' distinct count (the census rows'
+componentwise-ORs) = 1720; the class's distinct-sig count =
+1720 - THE COUNTS MATCH EXACTLY. The class's signature rows ARE
+the OR-closure of the census rows. THE CONSEQUENCES: (1) the
+8s2's coverage = the componentwise-OR lemma's application (the
+small definitional proof - the 88.8k enumeration unnecessary);
+(2) the 8s2's groups = the OR-closure's rows (1720); (3) the
+scan's domain = the row level (feasible); (4) the sibling
+campaigns' construction drops to the row level at EVERY window
+(the triples at s=3: the same componentwise lemma - the OR is
+associative - the triple-ORs are the closure's next level; the
+probe 3 measures their count). THE PROOF ROUTE: the
+componentwise-OR decomposition lemma (definitional from the
+certified evalRich defun) + the orPairs index-completeness (the
+enumeration covers all index pairs) => the coverage's small
+proof. NO P VS NP CLAIM. Circle.
