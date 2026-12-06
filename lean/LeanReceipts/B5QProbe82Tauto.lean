@@ -62,7 +62,6 @@ set_option maxRecDepth 5000000
 /-- The drop-8/getD-8 bridge: the landed pFire's first slot is slot 8. -/
 theorem getD_drop8 (l : List Bool) : (l.drop 8).getD 0 false = l.getD 8 false := by
   rw [List.getD_eq_getElem?_getD, List.getD_eq_getElem?_getD, List.getElem?_drop]
-  simp
 
 /-- THE TAUTOLOGY: the landed 8s2 scan's predicate is TRUE for every pair
 of rows whatsoever - slot 8 is checked by compatS8 (the cert points are
@@ -83,9 +82,6 @@ theorem scanPred8s2_tauto (hs rs : List Bool) : scanPred8s2 hs rs = true := by
       have hidx : cert8s2.idxOf pt8_8 = 8 := by decide
       have hmem : pt8_8 ∈ cert8s2 := by decide
       have hlab : atB certLab8s2 8 = true := by decide
-      have hF : ((hs.getD (cert8s2.idxOf pt8_8) false || rs.getD (cert8s2.idxOf pt8_8) false) ==
-          atB certLab8s2 (cert8s2.idxOf pt8_8)) = false := by
-        simp [hidx, h1, h2, hlab]
       have hall : (cert8s2.all (fun a =>
           let k := cert8s2.idxOf a
           ((hs.getD k false || rs.getD k false) == atB certLab8s2 k))) = false := by
@@ -95,11 +91,13 @@ theorem scanPred8s2_tauto (hs rs : List Bool) : scanPred8s2 hs rs = true := by
         | true =>
           rw [List.all_eq_true] at hc
           have hcon := hc pt8_8 hmem
-          rw [hF] at hcon
-          exact absurd hcon (by decide)
+          have hcon2 : ((hs.getD 8 false || rs.getD 8 false) == atB certLab8s2 8) = true := hcon
+          rw [h1, h2, hlab, Bool.or_self] at hcon2
+          exact absurd hcon2 (by decide)
         | false => rfl
       unfold compatS8
-      simp [hall]
+      rw [hall]
+      simp
 
 /-- The landed scan's TRUE verdict is VACUOUS: the scan's value follows
 from the tautology alone, with no data. -/
