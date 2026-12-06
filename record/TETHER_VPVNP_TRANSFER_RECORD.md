@@ -22774,3 +22774,17 @@ DISPATCH. The pieces remaining to RUN: the batch's serial
 queue (the boundary term -> the chunks -> the datums) + the
 subagent lanes' fixes (the 6s3Full's error list, the 8s2
 wiring's build). NO P VS NP CLAIM. Circle.
+
+RUN 718b - THE RECURSIVE TRIAGE PASS: (1) CENSUS: 6 leans
+alive (the batch rebuild + the subagent lanes: the 8s3 scan
+x2 processes, the 6s3Full x2, the Chunk3, the Datum8s2Base);
+the oleans: Chunk0/Fixed/RowAlgebra/Coverages/UcertPrep/
+FalsifierW3/ScanUniversal all TRUE. (2) REDUCE: no new unlock
+(the pieces in flight). (3) PARALLELIZE: 6 leans at capacity
+- the machine full. (4) WATSON: no new residual. (5)
+CHUNKIFY: the 8s3 scan at ~5 GB - within the envelope; the
+Chunk1-3 at ~5 GB each - the arena law honored. (6) PREP:
+complete (the wiring scripts staged; the statement bindings
+published; the lessons; the validation slots). (7) RECHECK:
+the Chunk0's olean TRUE verified; the Fixed's olean TRUE
+verified. NO P VS NP CLAIM. Circle.
