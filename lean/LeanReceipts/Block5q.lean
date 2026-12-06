@@ -203,16 +203,22 @@ theorem misclassPF_of_padded_datum
   have hsuppPad : richSupportW (pairCirc g (Ac0Rich.mk (padTo c0 rest.gates s))) w := by
     intro gg hmem
     unfold padTo at hmem
+    simp only [B5F.pairCirc, Ac0Rich.gates] at hmem
+    rcases List.mem_cons.mp hmem with rfl | hmem
+    · exact hsupp g (List.mem_cons.mpr (Or.inl rfl))
     rcases List.mem_append.mp hmem with hmem | hmem
-    · exact hsupp gg (List.mem_cons.mpr (Or.inl hmem))
+    · exact hsupp gg (List.mem_cons.mpr (Or.inr hmem))
     · rcases List.mem_replicate.mp hmem with ⟨_hne, he⟩
       subst he
       exact hc0w
   have hwidthPad : richWidth n (pairCirc g (Ac0Rich.mk (padTo c0 rest.gates s))) := by
     intro gg hmem i hi
     unfold padTo at hmem
+    simp only [B5F.pairCirc, Ac0Rich.gates] at hmem
+    rcases List.mem_cons.mp hmem with rfl | hmem
+    · exact hwidth g (List.mem_cons.mpr (Or.inl rfl)) i hi
     rcases List.mem_append.mp hmem with hmem | hmem
-    · exact hwidth gg (List.mem_cons.mpr (Or.inl hmem)) i hi
+    · exact hwidth gg (List.mem_cons.mpr (Or.inr hmem)) i hi
     · rcases List.mem_replicate.mp hmem with ⟨_hne, he⟩
       subst he
       exact hc0width i hi
@@ -262,7 +268,7 @@ theorem prodDodgeFree_of_misclassPF (cert : List (List Bool)) (s w n : Nat) (p :
       intro gg hgg i hi
       rw [B5F.pairCirc, Ac0Rich.gates, List.mem_cons] at hgg
       rcases hgg with he | hgg
-      · subst he; exact (hsup g hg).2 i hi
+      · rw [he] at hi; exact (hsup g hg).2 i hi
       · exact (hrsup rest hrest gg hgg).2 i hi)
     ⟨hsize, hcorr⟩
 

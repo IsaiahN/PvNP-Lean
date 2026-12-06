@@ -22099,3 +22099,13 @@ before this contact: 206/214 (the .gates wrapper in the
 pad-membership haves), 368 (a projection on a function), 394 (a
 type mismatch) - deeper into the window machinery. NO P VS NP
 CLAIM. Circle.
+
+RUN 679 - THE PAD-MEMBERSHIP CHAIN COMPLETE: the hmem type is the
+membership in the .gates PROJECTION (the wrapper pairCirc/gates
+stayed folded through my unfold) - the fix restores the simp
+chain (pairCirc then Ac0Rich.gates) THEN the append, PLUS the
+head-gate mem_cons branch (the gates are the head CONS the
+padded tail - the head itself covered by hsupp via
+mem_cons/inl). The width branch of prodDodgeFree_of_misclassPF:
+rw [he] at hi (the subst eliminated the wrong variable). The
+15th contact is compiling. NO P VS NP CLAIM. Circle.
