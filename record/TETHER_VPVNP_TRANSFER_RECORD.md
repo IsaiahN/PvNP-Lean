@@ -22395,3 +22395,14 @@ componentwise-OR decomposition lemma (definitional from the
 certified evalRich defun) + the orPairs index-completeness (the
 enumeration covers all index pairs) => the coverage's small
 proof. NO P VS NP CLAIM. Circle.
+
+RUN 703 - THE ROW-ALGEBRAS CORE LEMMA CERTIFIED (B5QRowAlgebra:
+exit 0, olean verified): sigRow8s2_restOf (the two-gate rest's
+row = the componentwise-OR of its census gates' rows) +
+sigRow8s3_restOf (the triple version, the OR-associativity
+closed via Bool.or_assoc + the cert literal) - definitional
+from the certified evalRich OR-defun, closed with the fusion
+lemmas (zipWith_append, map_zipWith). THE SIBLING CAMPAIGNS'
+BASE IS IN THE CLOSURE: the coverage routes compose over this
+lemma (the 8s2 decide-first, the 6s3 boundary, the 8s3
+structural). NO P VS NP CLAIM. Circle.
