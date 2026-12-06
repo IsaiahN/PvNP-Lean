@@ -21795,3 +21795,9 @@ RUN 646 - THE HOURLY BEAT: Err 21/25, Snd 16/25 segments - the
 rate steady. The Snd lean at 14.8 GB (within the envelope, 27
 GB free). Both drain within ~10-12 min, then the umbrella,
 Block5q.lean, ProbeAxioms. NO P VS NP CLAIM. Circle.
+
+RUN 647 - THE HOURLY BEAT: Err 24/25 - ONE SEGMENT (the head)
+from certifying F6s3_err_true, the fifth heavy theorem. Snd
+17/25 (~10 min left). Then the umbrella, Block5q.lean,
+ProbeAxioms - the toy body's general case within ~40 min. NO P
+VS NP CLAIM. Circle.
