@@ -22466,3 +22466,16 @@ unification (the defs := the RowAlgebra's forms - the term-level
 equality beats the syntactic match), the decide_eq_true route,
 the show-form for the defeq goal-targeting. NO P VS NP CLAIM.
 Circle.
+
+RUN 707 - THE 8s2 SCAN'S DECIDE MEMORY-BOUND (31.9 GB, 16.6 free
+- the kernel trail unbounded over the 265k nested-evals; the
+compiled probe was 1.2 min, the kernel decide 10-100x slower +
+the arena). THE FLOOR WATCH: the breach kill-and-rerun is the
+sanctioned posture (the automation's rule). THE PREP LANDED:
+the chunked-scan file staged (B5QS2Scan8s2Chunked - the
+take-form chunks + the forall_trans threading - the banked v4c
+law applied to the group scan; the chunks bound each decide to
+~17.2k pair-evals). The chunk counts: 154 head rows x 1720 rest
+rows -> ~4x4 chunks of ~40x430. The rerun (post-breach) is the
+CHUNKED form, not the same deep decide. NO P VS NP CLAIM.
+Circle.
