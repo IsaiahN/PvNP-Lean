@@ -22531,3 +22531,17 @@ question's own shape bound per Fig 5:65-66. The falsifier
 probes' Lean form: the ErrDichotomy's instances AT the
 windows (the UCertBounded's components) - the probes'
 statements ready. NO P VS NP CLAIM. Circle.
+
+RUN 710b - THE FALSIFIER PROBE'S LEAN FORM LANDED (subagent 5):
+B5QFalsifierW3 exit 0, olean verified - the width-boundary
+probe's full form: ProbeW3 (the w=3 datum as an ordinary term),
+DatumW2 (the w=2 form, named for the comparison - the wider
+support admits MORE fragment circuits, so ProbeW3 is the
+STRONGER claim), FalsifierW3 (the refutable form - one
+counterexample pair at the widened support), the REFUTATION
+BRIDGE proven (falsifierW3_refutes: FalsifierW3 -> not ProbeW3,
+constructive, propext only; the iff's converse classical). THE
+PROBE'S STATUS: the statement bound, the refutation bridge
+certified - the probe's RUN (the counterexample search or the
+w=3 datum's proof) is the remaining instrument. NO P VS NP
+CLAIM. Circle.
