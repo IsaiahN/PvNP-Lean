@@ -165,8 +165,11 @@ theorem allAllSwap63 {α β : Type} (l : List α) (m : List β) (f : α → β �
       | false => exact rfl
       | true => rw [hb] at hfail; exact absurd rfl hfail
     obtain ⟨y, hy, hfy⟩ := List.all_eq_false.mp hfail'
-    exact List.all_eq_false.mpr ⟨y, hy, fun h' => hfy
-      (List.all_eq_true.mp (show l.all (fun x => f x y) = true from h') x hx)⟩
+    have hout : ¬(l.all (fun x => f x y) = true) := fun h' => hfy
+      (List.all_eq_true.mp h' x hx)
+    have hout' : m.all (fun y' => l.all (fun x => f x y')) = false :=
+      (List.all_eq_false (p := fun y' => l.all (fun x => f x y'))).mpr ⟨y, hy, hout⟩
+    rw [hout']
   | true =>
     have hall : l.all (fun x => m.all (fun y => f x y)) = true := hL
     rw [List.all_eq_true] at hall
@@ -330,8 +333,13 @@ theorem scanReduce63 (g : List Bool → List Bool → Bool) :
     obtain ⟨rs, hrs, hgrs⟩ := List.all_eq_false.mp hfail'
     have hrd : rs ∈ restDedup6s3 := (restDedupMemIff63 rs).mp hrs
     rw [headGroups6s3_eq_lit] at hhs
-    exact List.all_eq_false.mpr ⟨rs, hrd, fun h' =>
-      hgrs (List.all_eq_true.mp h' hs hhs)⟩
+    have hout : ¬(headRows6s3_lit.all (fun hs => g hs rs) = true) := fun h' =>
+      hgrs (List.all_eq_true.mp h' hs hhs)
+    have hout' : restDedup6s3.all (fun rs' => headRows6s3_lit.all (fun hs => g hs rs')) =
+        false :=
+      (List.all_eq_false (p := fun rs' => headRows6s3_lit.all (fun hs => g hs rs'))).mpr
+        ⟨rs, hrd, hout⟩
+    rw [hout']
   | true =>
     rw [List.all_eq_true.mpr (fun rs hrs =>
       List.all_eq_true.mpr (fun hs hhs =>
