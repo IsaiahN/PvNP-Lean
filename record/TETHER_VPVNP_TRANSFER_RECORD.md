@@ -22091,3 +22091,11 @@ warnings instead of asserts, always writes, reads back the branch
 text when a pattern misses (the diagnostic goes into the output).
 The 13th contact is compiling with whatever the script landed
 (the output will say what applied). NO P VS NP CLAIM. Circle.
+
+RUN 678 - THE HOURLY BEAT: the assembly walk's 14th contact
+compiling (the width-branch subst fix applied; the hprod fix
+CONFIRMED WORKING - error 230 gone). The remaining error classes
+before this contact: 206/214 (the .gates wrapper in the
+pad-membership haves), 368 (a projection on a function), 394 (a
+type mismatch) - deeper into the window machinery. NO P VS NP
+CLAIM. Circle.

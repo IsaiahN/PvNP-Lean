@@ -262,7 +262,7 @@ theorem prodDodgeFree_of_misclassPF (cert : List (List Bool)) (s w n : Nat) (p :
       intro gg hgg i hi
       rw [B5F.pairCirc, Ac0Rich.gates, List.mem_cons] at hgg
       rcases hgg with he | hgg
-      · rw [he]; exact (hsup g hg).2 i hi
+      · subst he; exact (hsup g hg).2 i hi
       · exact (hrsup rest hrest gg hgg).2 i hi)
     ⟨hsize, hcorr⟩
 
