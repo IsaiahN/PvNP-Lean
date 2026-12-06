@@ -11,9 +11,11 @@ syntactic match").
 
 THE IMPORT HAZARD (banked, named): this file's import closure
 (B5QCensusBoundary, which transitively pulls B5QS2Scan8s3) and
-B5QS2Scan6s3Full's closure CANNOT be united - both declare
-`B5Q.getD_append_ge` (B5QS2Scan8s3:137 and B5QS2Scan6s3Full:67), so any
-compilation unit importing both fails with "environment already contains
+B5QS2Scan6s3Full's closure CAN be united as of Run 732 - the clash was
+CLEARED by renaming B5QS2Scan8s3's specialized copy to getD_append_ge8s3
+(the general polymorphic form stays in B5QS2Scan6s3Full; the rename was
+rebuilt clean and all five downstream modules re-verified). The bridge
+file therefore carries ONLY the
 'B5Q.getD_append_ge'". The bridge file therefore carries ONLY the
 term-level equality; the small branch's window instances (which consume
 B5QS2Scan6s3Full's prodDodgeFree6s3_eval) live in B5QUcertSmall and state
