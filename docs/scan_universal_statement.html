@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>The Parameterized-Scan Theorem — the bound statement</title>
+<style>body{font-family:Georgia,serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5;color:#222}
+h1{border-bottom:2px solid #333}h2{color:#14532d}code{background:#f3f4f6;padding:1px 4px;border-radius:3px}
+.note{background:#fef9c3;padding:8px 12px;border-left:4px solid #eab308}</style></head>
+<body>
+<h1>The Parameterized-Scan Theorem — the bound statement (W2)</h1>
+<p><i>Bound per Fig 5:65–66: the sought-for shape written as an ordinary term,
+accruing residual. Nothing here is a claim — the statement binds what the
+supply-side universal's proof would look like, and its proof-residual is the
+measurement. Dated 2026-12-06.</i></p>
+
+<h2>The statement, in schema terms</h2>
+<pre>
+theorem scan_universal
+    (cert : List (List Bool)) (s w n : Nat)
+    (heads : List MidRich) (restClass : List Ac0Rich)
+    -- the census family's construction invariants (the level's atoms):
+    (hgen : CensusFamilyGenerated cert heads)      -- the census built by the
+                                                   -- generator's construction
+    (hunif : ∀ a ∈ cert, a.length = n)
+    (hscan : ProductScan cert heads restClass s w n = true)
+    -- the scan's correctness lemma (the ported machinery's ∀-form):
+    (hscan_ok : ProductScanTrue cert heads restClass s w n →
+                ProdDodgeFree cert s p heads restClass) :
+    ProdDodgeFree cert s p heads restClass
+</pre>
+
+<h2>What each piece is</h2>
+<table>
+<tr><th>the piece</th><th>the status</th></tr>
+<tr><td><code>ProductScan</code></td><td>the census-product scan, parameterized (the group-scan's
+generalization: the fire-set groups of any census, any rest class) — its base machinery is the
+s2 port (in flight)</td></tr>
+<tr><td><code>ProductScanTrue → ProdDodgeFree</code></td><td>the coverage lift — the s2 window's
+<code>prodDodgeFree6s2_sig</code>'s ∀-form generalization (the sigs ARE the evals)</td></tr>
+<tr><td><code>CensusFamilyGenerated</code></td><td>the construction invariants that make the scan's
+argument carry over — <b>the residual lives here</b>: what exactly must the generator's construction
+guarantee for the bridges to compose?</td></tr>
+</table>
+
+<h2>The residual ledger</h2>
+<ul>
+<li><b>Owed:</b> the <code>ProductScanTrue</code> ∀-form (the s2 port supplies the 6s2 instance; the
+generalization is the parameterized proof)</li>
+<li><b>Owed:</b> the <code>CensusFamilyGenerated</code> invariants' exact list (what the bridges consume)</li>
+<li><b>Refusable by:</b> a certified negative at some scale (the scan's output ≠ the datum at some
+family member — the negative banks, the statement falls)</li>
+<li><b>Corroborated form:</b> CompCert (the procedure ∀-theorem), Flyspeck-Tame (the verified
+enumeration as a theorem), AKS (the method crossing up)</li>
+</ul>
+<p class="note">No P vs NP claim. The statement binds; the receipts decide.</p>
+</body></html>
