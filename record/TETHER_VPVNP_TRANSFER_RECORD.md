@@ -22139,3 +22139,13 @@ named hypothesis; the p6_len -> cert6s2_len slots (the lemma
 lives in Block5qBase, imported); the hdatum projection; the
 all_congr Bool binding; the docstring pair. The 17th contact is
 compiling. NO P VS NP CLAIM. Circle.
+
+RUN 683 - THE C0-GATE OBLIGATIONS: c0gate6/c0gate8 := G0c false =
+MidRich.mk [] [false] (the EMPTY-WIRES gate) - the obligations
+are trivial (0 <= 2; the vacuous membership) - four lemmas
+emitted (c0gate6/8_supp/wid). The misclassPF calls fixed: the
+(by decide) (by simp) args replaced by the c0 lemmas, the
+length-lemma order corrected (cert6s2_len for hunif, p6_len for
+hplen - both were wrong/swapped in the original). The all_congr
+argument: bne_false_iff is an Eq - applied via @ at the Bool.
+The 18th contact is compiling. NO P VS NP CLAIM. Circle.
