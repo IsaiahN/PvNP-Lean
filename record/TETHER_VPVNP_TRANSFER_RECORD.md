@@ -22057,3 +22057,14 @@ boundaries by CONTENT SCANNING (the next have/theorem/refine
 boundary) - no offset arithmetic at all. Both pad-membership
 haves rewritten with the correct mem_replicate order. The ninth
 contact is compiling. NO P VS NP CLAIM. Circle.
+
+RUN 674 - THE ASSEMBLY WALK, CONTACT 10: the fixes - (1) the
+hprod call: ProdDodgeFree's 4th hypothesis IS defeats3 (verified
+against the def: defPairF3 cert s g rest = richSize = s AND
+defeats3 cert (pairCirc g rest) - the second field IS the
+expected arg) -> hpair'.2 passed, the separate hpair' dropped;
+(2) the hgoT proof: the hfunPad rewrite placed at h2 (it never
+fired on the goal - the goal already carries the functional-twin
+form); (3) the two rw [he] -> subst he in the
+prodDodgeFree_of_misclassPF branches. The 11th contact is
+compiling. NO P VS NP CLAIM. Circle.
