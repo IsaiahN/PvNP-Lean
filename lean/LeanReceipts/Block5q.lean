@@ -227,7 +227,7 @@ theorem misclassPF_of_padded_datum
       rw [hfun a (hunif a ha), B5F.evalRich_pairCirc, hfunPad a]
       exact hF.2 a ha⟩
   have hp' : evalRich (pairCirc g' rest') p ≠ satOfBits p :=
-    hprod g' rest' hg' hrest' hs' hpair'
+    hprod g' rest' hg' hrest' hs' hpair'.2
   have hpT : evalRich (pairCirc g' rest') p = true := by
     cases hh : evalRich (pairCirc g' rest') p with
     | false => rw [hh] at hp'; rw [hpoff] at hp'; simp at hp'

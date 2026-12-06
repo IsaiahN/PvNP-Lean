@@ -22085,3 +22085,9 @@ contact is compiling with: the hsuppPad/hwidthPad gates-wrapper
 question (206/214 - the .gates projection unfold - may need the
 mem_cons head-gate branch), the hprod call (hpair'.2), the subst
 fixes, the hgoT fix. NO P VS NP CLAIM. Circle.
+
+RUN 677 - THE CRASH-SAFE PATCHER: the prod-script rewritten -
+warnings instead of asserts, always writes, reads back the branch
+text when a pattern misses (the diagnostic goes into the output).
+The 13th contact is compiling with whatever the script landed
+(the output will say what applied). NO P VS NP CLAIM. Circle.
