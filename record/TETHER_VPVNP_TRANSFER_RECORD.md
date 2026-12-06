@@ -22646,3 +22646,12 @@ the split-vs-uniform choice; (ii) no family-settling ceremony
 (induction absent from the Operators table); (iii)
 underivable-vs-unreachable undecidable from inside. NO P VS NP
 CLAIM. Circle.
+
+RUN 716b - CHUNK0 LANDED (exit 0, olean verified): the first
+39 per-head decides certified - the 8s2 scan's chunked
+certification begun. NO KILL - the Chunk0 landed on its own
+(the decides finished before the floor breach; the breach-kill
+posture stands down). THE PARALLEL LANES: Chunk1-3
+independent (each imports only the Fixed) - compilable NOW in
+parallel. The Outer waits on all four. NO P VS NP CLAIM.
+Circle.
