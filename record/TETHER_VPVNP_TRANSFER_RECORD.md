@@ -22421,3 +22421,20 @@ THE NAMED RESIDUAL UPDATE: the 8s2 window's datum now needs
 ONLY the scan truth (grpScan8s2-form) + the wiring. The 6s3
 campaign: the SAME pattern (the triple-level, the 4.4M hazard
 evaporates the same way). NO P VS NP CLAIM. Circle.
+
+RUN 704b - THE FALSIFIER'S FIRST LAND EXPLAINED AND BANKED: the
+8s2 group-scan's decide REFUTED the dodge-free datum - a
+compatible p-silent group pair EXISTS at the (n=8, s=2) window
+(a cert-correct census-product circuit that DODGES - satisfies
+every certificate but does not err at p8). THE MEANING: the
+resistance datum holds at the n=6 windows (kernel-checked) and
+FAILS at (8,2) (kernel-checked) - the datum-shape is NOT
+universal; ScanUniversal's CensusFamilyGenerated gains its
+first disqualifying invariant; the 8s2 window's route-B
+receipts are VACUOUS (the hprod2 hypothesis unsatisfiable - the
+honest ledger records it); the falsifier search's answer to
+U_CERT: falsified somewhere - at (8,2). THE DISCIPLINE: the
+negative banked as theorems (grpScan8s2_false,
+dodgePair8s2_exists - in flight), never deleted. NOT A CLAIM
+about P vs NP - a reading of the instrument at one window. NO P
+VS NP CLAIM. Circle.
