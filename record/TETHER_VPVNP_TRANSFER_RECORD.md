@@ -21817,3 +21817,15 @@ INDEPENDENT and launched in 4 parallel dispatchers (even/odd x
 Err/Snd). Then: the flat 24-way final composition (24 theorems,
 the quadratic bounded) -> the umbrella -> Block5q.lean ->
 ProbeAxioms. NO P VS NP CLAIM. Circle.
+
+RUN 649 - THE OVER-REACH BANKED: the kill decision should have
+been per-chain (the Snd chain was the diverging one; the Err
+chain was converging at a steady ~1.75 min/segment - killing a
+24/25-progress converging path was my error; the extrapolation
+from the Snd pathology to Err was unjustified). The cost: ~15-20
+min of duplicated Err effort, no kernel work lost. THE CURRENT
+WATCH: the take-form campaign is 10 min in with 0/48 landings
+(overdue vs the 1.4-min experiment); the leans are healthy and
+eating CPU. THE TRIGGER: if no segment lands within minutes, a
+single isolated segment compile gets timed to locate the cost.
+NO P VS NP CLAIM. Circle.
