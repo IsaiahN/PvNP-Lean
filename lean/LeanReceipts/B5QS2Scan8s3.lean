@@ -67,15 +67,16 @@ def silRows9 : List (List Bool) :=
   ((censusClass8.map (fun g => projRow9 (censusRow8s2 g))).filter
     (fun r => !(r.getD 8 false))).eraseDups
 
-/-- The OR-closure's levels (the 2-, 3-, 4-fold ORs of the silent rows). -/
+/-- The OR-closure's levels (the 2-, 3-, 4-fold ORs of the silent rows;
+the raw levels - no dedup, the kernel decides the structural scan). -/
 def clo2 : List (List Bool) :=
-  (silRows9.flatMap (fun a => silRows9.map (fun b => orRow a b))).eraseDups
+  silRows9.flatMap (fun a => silRows9.map (fun b => orRow a b))
 
 def clo3 : List (List Bool) :=
-  (clo2.flatMap (fun a => silRows9.map (fun b => orRow a b))).eraseDups
+  clo2.flatMap (fun a => silRows9.map (fun b => orRow a b))
 
 def clo4 : List (List Bool) :=
-  (clo3.flatMap (fun a => silRows9.map (fun b => orRow a b))).eraseDups
+  clo3.flatMap (fun a => silRows9.map (fun b => orRow a b))
 
 /-- The lab pattern's 9-slot projection (the eight labels + the p8 OFF). -/
 def labPat9 : List Bool := certLab8s3.take 8 ++ [false]
@@ -208,13 +209,13 @@ P VS NP CLAIM. -/
 theorem grpScan8s3_false : grpScan8s3 = false := by
   have hmem4 : labPat9 ∈ clo4 := List.mem_of_elem_eq_true bad4_true
   unfold clo4 clo3 clo2 silRows9 at hmem4
-  obtain ⟨a0, ha0, hb0⟩ := List.mem_flatMap.mp (List.mem_eraseDups.mp hmem4)
+  obtain ⟨a0, ha0, hb0⟩ := List.mem_flatMap.mp hmem4
   obtain ⟨b0, hb0sil, hb0eq⟩ := List.mem_map.mp hb0
   have hb0eq' : orRow a0 b0 = labPat9 := hb0eq
-  obtain ⟨a1, ha1, hb1⟩ := List.mem_flatMap.mp (List.mem_eraseDups.mp ha0)
+  obtain ⟨a1, ha1, hb1⟩ := List.mem_flatMap.mp ha0
   obtain ⟨b1, hb1sil, hb1eq⟩ := List.mem_map.mp hb1
   have hb1eq' : orRow a1 b1 = a0 := hb1eq
-  obtain ⟨a2, ha2, hb2⟩ := List.mem_flatMap.mp (List.mem_eraseDups.mp ha1)
+  obtain ⟨a2, ha2, hb2⟩ := List.mem_flatMap.mp ha1
   obtain ⟨b2, hb2sil, hb2eq⟩ := List.mem_map.mp hb2
   have hb2eq' : orRow a2 b2 = a1 := hb2eq
   -- the four silent rows' gates
