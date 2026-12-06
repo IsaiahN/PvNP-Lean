@@ -22344,3 +22344,17 @@ proof-residual is the measurement. THE PARALLEL LANES: (1) the
 GENERIC - the 6s3 window needs its fire-set groups + its
 coverage + its bridges - the 6s2 walk is the template); (2) the
 falsifier probe spec next. NO P VS NP CLAIM. Circle.
+
+RUN 700 - THE FALSIFIER PROBE DESIGN PUBLISHED
+(falsifier_probe_design.html - the width boundary w=2->3 first:
+the honest probe is the DATUM at the widened support
+(MisclassAtPF cert6s2 2 3 6 p6-form) - a falsifying pair banks
+the negative AND ScanUniversal's CensusFamilyGenerated gains
+its first disqualifying invariant (the width bound is REAL));
+the rung probes verify the descent's rung-uniformity; the
+family-change probes ride the 8s2/8s3 campaigns. THE LANES:
+Lane 1 the 6s3 datum (the structural coverage route first -
+the class is GENERATED, the flatmap image argument may prove
+the coverage without the 4.4M enumeration); Lanes 2-3 the 8s2/
+8s3 campaigns (the 26M-class hazard - the structural route
+mandatory); Lane 4 the docs (done). NO P VS NP CLAIM. Circle.
