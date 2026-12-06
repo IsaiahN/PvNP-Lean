@@ -21801,3 +21801,19 @@ from certifying F6s3_err_true, the fifth heavy theorem. Snd
 17/25 (~10 min left). Then the umbrella, Block5q.lean,
 ProbeAxioms - the toy body's general case within ~40 min. NO P
 VS NP CLAIM. Circle.
+
+RUN 648 - THE TAKE-FORM RESTRUCTURE EXECUTED. The chained-segment
+approach was diagnosed: the Snd segment cadence GREW as it
+approached the head (12 -> 15 -> 17 -> ... -> 45 min per segment;
+Q11 ground 80+ min) - the transitive olean-load chain grows per
+segment. THE FIX: B5QTakeSplit.lean (the take-composition lemma:
+l.take (m+n) = l.take m ++ (l.drop m).take n - exit 0, kernel-
+certified after two elaborator lessons: the Nat-induction names
+and the succ-visibility via omega). THE STRUCTURE: 48
+SELF-CONTAINED take-form segment files (no cross-segment
+imports - each composes its own 10 chunks into its own take
+product, anchored at an empty take), ALL 24 per family
+INDEPENDENT and launched in 4 parallel dispatchers (even/odd x
+Err/Snd). Then: the flat 24-way final composition (24 theorems,
+the quadratic bounded) -> the umbrella -> Block5q.lean ->
+ProbeAxioms. NO P VS NP CLAIM. Circle.
