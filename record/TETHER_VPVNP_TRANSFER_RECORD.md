@@ -22299,3 +22299,18 @@ FLIGHT: B5QS2Port (the s2 machinery port - the extracts, the
 groups, the group scan, the sig datum, the bridges, the eval,
 extracted verbatim into the live closure). NO P VS NP CLAIM.
 Circle.
+
+RUN 697 - THE PARALLEL PREP LANDED (all five items, run alongside
+the in-flight port compile): (1) the datum-wiring script STAGED
+(fires on the port's olean); (2) the parameterized-scan
+theorem's statement BOUND (scan_universal_statement.html - the
+statement in schema terms, the residual ledger: the
+ProductScanTrue forall-form owed, the CensusFamilyGenerated
+invariants owed, refusable by a certified negative); (3) the
+lessons updated (section 15: the mem_replicate order, the
+subst-direction rule, the unicode-typo law, the witness-order
+law, the group-scan discovery (decompose-then-enumerate), the
+eq-not-iff law); (4) the validation package DATA-COMPLETE (7/7
+axiom slots filled from the measured audit); (5) the falsifier
+probe spec queued next. The site pushed (3e66260). The port
+still compiling. NO P VS NP CLAIM. Circle.
