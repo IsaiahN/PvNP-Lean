@@ -21969,3 +21969,11 @@ provenance chain; the open items: G4/U_CERT, the frontier, the
 terminal receipt). THE SND LF FINAL STILL ELABORATING (143.8
 CPU-min, 16.2 GB - genuine work, climbing). NO P VS NP CLAIM.
 Circle.
+
+RUN 664 - F6s3_sound_true CERTIFIED (the SIXTH heavy theorem):
+the Snd LF final landed - exit 0, OLEAN VERIFIED. ALL SIX HEAVY
+THEOREMS ARE NOW KERNEL-CERTIFIED: restSigOk6s2_true,
+F6s2_err_true, F6s2_sound_true, F6s3_valid, F6s3_err_true,
+F6s3_sound_true. THE UMBRELLA FIRED (B5QFix - the imports of the
+six chain/final modules). Then: Block5q.lean (the assembly) ->
+ProbeAxioms (the audit). NO P VS NP CLAIM. Circle.
