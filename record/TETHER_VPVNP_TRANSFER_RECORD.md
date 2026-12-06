@@ -22496,3 +22496,8 @@ entering the decides phase (39 per-head decides x 1720 evals -
 fast per decide). The serial chain: Chunk1-3 import Chunk0 - no
 parallel launch on this chain. The prep complete for the lane.
 NO P VS NP CLAIM. Circle.
+
+RUN 710 - THE HOURLY BEAT: the Chunk0's decide phase (4.6 GB, 44.1
+free - the bounded depth working exactly as designed - the 39
+per-head decides grinding, fast each). The serial chain holds
+the lane; the prep complete. NO P VS NP CLAIM. Circle.
