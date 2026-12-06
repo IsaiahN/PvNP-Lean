@@ -148,5 +148,13 @@ by olean existence; every beat stamped and pushed.</p>
 <tr><td><b>The group-scan discovery:</b> the census-product scan ran over the FIRE-SET GROUPS (34×54), not the 1.1M-pair product — the decompose-then-enumerate pattern kept the O(n²) hazard from existing</td><td>decompose the scan's domain before scaling its enumeration</td></tr>
 <tr><td><b>The eq-not-iff law:</b> some lemmas are stated as Eq-of-Bools ((x != false) = (x == true)), not Iff — .mp/.mpr don't apply</td><td>use @-application for the pointwise instance, or rewrite the proposition directly</td></tr>
 </table>
+<h2>16. The kernel-sharing law (the literal-embedding route)</h2>
+<table>
+<tr><th>the finding</th><th>the law</th></tr>
+<tr><td><b>No effective kernel sharing:</b> the kernel re-evaluates a referenced constant at EVERY occurrence — the probe (2000 references of a 200k-step-rebuildable list) ran decisively past the cached-case envelope (~2M steps would have taken seconds; it took minutes, heading for ~400M)</td><td>never enumerate over a referenced constant's unfolded form — enumerate over an EMBEDDED LITERAL list (constructor-form, O(1) re-reference) instead</td></tr>
+<tr><td><b>The tie-in decide:</b> the literal must provably equal the defined constant</td><td>one cheap <code>theorem name_eq_lit : name = &lt;literal&gt; := by decide</code> (~30k steps) — feasible exactly because the constant's own construction is cheap; everything downstream then reads the literal</td></tr>
+<tr><td><b>The avoided wall:</b> direct triple-OR enumeration over <code>headGroups6s3</code>'s unfolded form would have cost ~2.9G kernel steps — infeasible</td><td>the literal route lands both 6s3 scan tables at ~10M kernel steps each — the same shape as the 8s2 lane's calibrated 265k-pair decides</td></tr>
+</table>
+<p><i>— the PvNP receipts working log, run 721</i></p>
 </body>
 </html>
