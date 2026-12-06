@@ -3,7 +3,7 @@ import LeanReceipts.B5QDataDefsAll
 import LeanReceipts.ProbeMach
 import LeanReceipts.B5QRowAlgebra
 import LeanReceipts.B5QS2Scan8s2
-import LeanReceipts.B5QS2Datum8s2Base
+import LeanReceipts.B5QS2Datum8s2BaseC
 import LeanReceipts.Block5q
 
 /- B5QS2Datum8s2: THE 8s2 WINDOW'S DATUM, THE VACUITY ROUTE LANDED. The
@@ -113,6 +113,9 @@ theorem restRow_mem {i j : Nat} (hi : i < censusClass8.length)
     (hj : j < censusClass8.length) :
     sigRow8s2 (restOf8s2 (i, j)) ∈ restRows8s2D := by
   rw [sigRow8s2_restOf]
+  -- the banked route: the rest row's membership reads the bank through
+  -- the bank's kernel check (the chunked BaseC's tie-ins composed).
+  rw [← restRows8s2D_eq]
   apply List.mem_eraseDups.mpr
   rw [orPairs8s2]
   exact List.mem_flatMap_of_mem (List.mem_range.mpr hi)
