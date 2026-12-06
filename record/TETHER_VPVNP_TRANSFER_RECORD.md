@@ -22207,3 +22207,29 @@ U_CERT (the genuinely open question), the frontier (the w<=2
 transport), the independent validation (the four-axis package
 - Axis I next), the terminal receipt (the open horizon). NO P
 VS NP CLAIM. The circle turns.
+
+RUN 692 - THE WATSON RECURSION ON THE SUPPLY-SIDE UNIVERSAL
+(banked, triangulated across Figs 4/6/8/9/5 + Fig 13):
+Q2 THE SCAN CANNOT CROSS UP AS ENUMERATION - Fig 4:22 (only
+methods cross up), Fig 6:21+8:32 (the closure is idempotent;
+more windows is more search at the same reach) - TRIANGULATED.
+Q1 THE UNIVERSAL SPLITS into three well-formed questions (Fig
+9:4-5): (a) the 6s2 datum = unreachable-at-budget (the port,
+in-flight); (b) the universal datum = underivable from the
+current closure -> IMPORT/MINT the scan-as-method; (c) the
+falsifier = equally informative (Fig 5:53-55, the refuted kind
+pays the same bargain). Q3 U_CERT'S EXACT FORM (Fig 9:60): the
+enumerated windows are FILTERS; the verdict needs a WITNESS -
+the parameterized-scan theorem (the method) or the negative at
+some scale. THE DIRECTION DISCIPLINE (Fig 5:61-66): state the
+parameterized-scan theorem's exact statement NOW, bind it, let
+it accrue residual. THE RECURSION TERMINATES: four named
+instruments - (1) the s2 port (experiment, in-flight), (2) the
+parameterized-scan theorem (state-and-try; the mint guards
+pass: anything-to-explain, composes-from-held, new), (3) the
+falsifier search at the scale boundaries, (4) the direction
+discipline (standing). WORLD: AKS (the method crossing up),
+Four-Color/Gonthier (the verified parameterized scan IS a
+universal witness route), Cousot (Fig 4:36's own cite). REVERSED
+BY: a certified negative at any scale, or the theorem landing.
+NO P VS NP CLAIM. Circle.
