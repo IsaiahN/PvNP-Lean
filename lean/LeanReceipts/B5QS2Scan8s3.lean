@@ -83,4 +83,267 @@ def labPat9 : List Bool := certLab8s3.take 8 ++ [false]
 /-- The falsifier's test: the lab pattern is a 4-fold OR of silent rows. -/
 def bad4 : Bool := clo4.contains labPat9
 
+/- The falsifier's witness route: the scan is decided FALSE through the
+4-fold OR-closure of the p8-silent rows (the kernel's small decide); the
+26.5M-row rest enumeration is never needed. NO P VS NP CLAIM. -/
+
+/-- The falsifier's kernel-decided datum (the small closure decide). -/
+theorem bad4_true : bad4 = true := by decide
+
+/-- The 4-fold OR's association (the concrete Bool rearrangement). -/
+theorem or4_assoc (a b c d : Bool) :
+    a || (b || (c || d)) = ((a || b) || c) || d := by
+  cases a <;> cases b <;> cases c <;> cases d <;> rfl
+
+/-- The OR-row's slot at an in-range point. -/
+theorem orRow_getD {r s : List Bool} {k : Nat} (h1 : k < r.length) (h2 : k < s.length) :
+    (orRow r s).getD k false = (r.getD k false || s.getD k false) := by
+  rw [List.getD_eq_getElem?_getD, List.getD_eq_getElem?_getD,
+    List.getD_eq_getElem?_getD, orRow, List.getElem?_zipWith]
+  cases hr : r[k]? with
+  | none =>
+    simp only [List.getElem?_eq_none_iff] at hr
+    exact absurd h1 (not_lt.mpr hr)
+  | some a =>
+    cases hs : s[k]? with
+    | none =>
+      simp only [List.getElem?_eq_none_iff] at hs
+      exact absurd h2 (not_lt.mpr hs)
+    | some b => simp
+
+/-- The take's getD transfer at an in-range point. -/
+theorem getD_take_of_lt {l : List Bool} {i j : Nat} (h : i < j) :
+    (l.take j).getD i false = l.getD i false := by
+  rw [List.getD_eq_getElem?_getD, List.getD_eq_getElem?_getD,
+    List.getElem?_take_of_lt h]
+
+/-- The append's getD transfer at an in-range point. -/
+theorem getD_append_lt {l1 l2 : List Bool} {k : Nat} (h : k < l1.length) :
+    (l1 ++ l2).getD k false = l1.getD k false := by
+  induction l1 generalizing k with
+  | nil => exact absurd h (by simp at h; omega)
+  | cons a t ih =>
+    cases k with
+    | zero => simp
+    | succ k =>
+      have ht : k < t.length := by simp at h; omega
+      rw [List.cons_append, List.getD_cons_succ, List.getD_cons_succ, ih k ht]
+
+/-- The append's getD transfer past the first list. -/
+theorem getD_append_ge {l1 l2 : List Bool} {k : Nat} (h : l1.length ≤ k) :
+    (l1 ++ l2).getD k false = l2.getD (k - l1.length) false := by
+  induction l1 generalizing k with
+  | nil => simp
+  | cons a t ih =>
+    cases k with
+    | zero => exact absurd h (by simp at h; omega)
+    | succ k =>
+      have ht : t.length ≤ k := by simp at h; omega
+      rw [List.cons_append, List.getD_cons_succ, List.length_cons, ih k ht,
+        Nat.succ_sub_succ]
+
+/-- The drop's getD transfer. -/
+theorem getD_drop_add : ∀ (l : List Bool) (n k : Nat),
+    (l.drop n).getD k false = l.getD (n + k) false := by
+  intro l
+  induction l with
+  | nil => intro n k; simp [List.drop]
+  | cons a t ih =>
+    intro n k
+    cases n with
+    | zero => simp
+    | succ n =>
+      rw [List.drop_succ_cons, ih n k, Nat.add_right_comm, List.getD_cons_succ]
+
+theorem getD_drop8 (l : List Bool) : (l.drop 8).getD 0 false = l.getD 8 false := by
+  rw [getD_drop_add, Nat.add_zero]
+
+/-- The entering certificate's 15 points (the length datum). -/
+theorem cert8s2_len15 : cert8s2.length = 15 := by simp [cert8s2]
+
+/-- The census row's length (the eight cert points + p8, at the 15-point
+certificate's slots). -/
+theorem censusRow8s2_len (g : MidRich) : (censusRow8s2 g).length = 16 := by
+  simp [censusRow8s2, cert8s2_len15]
+
+/-- The lab pattern's length. -/
+theorem labPat9_len : labPat9.length = 9 := by simp [labPat9, certLab8s3]
+
+/-- The lab pattern's slot at the eight cert points. -/
+theorem labPat9_getD_lt (k : Nat) (hk : k < 8) :
+    labPat9.getD k false = atB certLab8s3 k := by
+  rw [labPat9, getD_append_lt (by simp [certLab8s3]; omega), getD_take_of_lt hk]
+
+/-- The lab pattern's ninth slot (the p8 OFF). -/
+theorem labPat9_getD_8 : labPat9.getD 8 false = false := by
+  rw [labPat9, getD_append_ge (by simp [certLab8s3]), getD_take_of_lt (by simp [certLab8s3])]
+  simp
+
+theorem projRow9_len (g : MidRich) : (projRow9 (censusRow8s2 g)).length = 9 := by
+  simp [projRow9, censusRow8s2_len]
+
+/-- A silent row's gate extraction (the census gate + the p8-silence). -/
+theorem silRow_gate {x : List Bool} (hx : x ∈ silRows9) :
+    ∃ g, g ∈ censusClass8 ∧ projRow9 (censusRow8s2 g) = x ∧ x.getD 8 false = false := by
+  unfold silRows9 at hx
+  obtain ⟨hxmap, hxcond⟩ := List.mem_filter.mp (List.mem_eraseDups.mp hx)
+  obtain ⟨g, hg, hge⟩ := List.mem_map.mp hxmap
+  refine ⟨g, hg, hge, ?_⟩
+  have hc : (!(x.getD 8 false)) = true := hxcond
+  simp at hc
+  exact hc
+
+/-- A silent row's length. -/
+theorem silRows9_len {r : List Bool} (hr : r ∈ silRows9) : r.length = 9 := by
+  unfold silRows9 at hr
+  obtain ⟨g, hg, hge⟩ := List.mem_map.mp (List.mem_filter.mp (List.mem_eraseDups.mp hr)).1
+  rw [← hge]
+  exact projRow9_len g
+
+/-- THE BANKED NEGATIVE at the 8s3 window: the scan is FALSE - a
+compatible p-silent group pair exists (the falsifier's four p8-silent
+census gates from the 4-fold OR-closure; the pair's head = the first
+gate's row, the rest = the triple of the other three gates' rows). NO
+P VS NP CLAIM. -/
+theorem grpScan8s3_false : grpScan8s3 = false := by
+  have hmem4 : labPat9 ∈ clo4 := List.mem_of_elem_eq_true bad4_true
+  unfold clo4 clo3 clo2 silRows9 at hmem4
+  obtain ⟨a0, ha0, hb0⟩ := List.mem_flatMap.mp (List.mem_eraseDups.mp hmem4)
+  obtain ⟨b0, hb0sil, hb0eq⟩ := List.mem_map.mp hb0
+  have hb0eq' : orRow a0 b0 = labPat9 := hb0eq
+  obtain ⟨a1, ha1, hb1⟩ := List.mem_flatMap.mp (List.mem_eraseDups.mp ha0)
+  obtain ⟨b1, hb1sil, hb1eq⟩ := List.mem_map.mp hb1
+  have hb1eq' : orRow a1 b1 = a0 := hb1eq
+  obtain ⟨a2, ha2, hb2⟩ := List.mem_flatMap.mp (List.mem_eraseDups.mp ha1)
+  obtain ⟨b2, hb2sil, hb2eq⟩ := List.mem_map.mp hb2
+  have hb2eq' : orRow a2 b2 = a1 := hb2eq
+  -- the four silent rows' gates
+  obtain ⟨g1, hg1, hge1, _⟩ := silRow_gate ha2sil
+  obtain ⟨g2, hg2, hge2, _⟩ := silRow_gate hb2sil
+  obtain ⟨g3, hg3, hge3, _⟩ := silRow_gate hb1sil
+  obtain ⟨g4, hg4, hge4, _⟩ := silRow_gate hb0sil
+  -- the slot-8 silences
+  have h8_1 : a2.getD 8 false = false := by
+    obtain ⟨_, _, _, h8⟩ := silRow_gate ha2sil
+    exact h8
+  have h8_2 : b2.getD 8 false = false := by
+    obtain ⟨_, _, _, h8⟩ := silRow_gate hb2sil
+    exact h8
+  have h8_3 : b1.getD 8 false = false := by
+    obtain ⟨_, _, _, h8⟩ := silRow_gate hb1sil
+    exact h8
+  have h8_4 : b0.getD 8 false = false := by
+    obtain ⟨_, _, _, h8⟩ := silRow_gate hb0sil
+    exact h8
+  -- the gates' row lengths
+  have hlen_g1 : (censusRow8s2 g1).length = 16 := censusRow8s2_len g1
+  have hlen_g2 : (censusRow8s2 g2).length = 16 := censusRow8s2_len g2
+  have hlen_g3 : (censusRow8s2 g3).length = 16 := censusRow8s2_len g3
+  have hlen_g4 : (censusRow8s2 g4).length = 16 := censusRow8s2_len g4
+  have hlen_rs23 : (orRow (censusRow8s2 g2) (censusRow8s2 g3)).length = 16 := by
+    simp [List.length_zipWith, hlen_g2, hlen_g3]
+  have hlen_rs : (orRow (orRow (censusRow8s2 g2) (censusRow8s2 g3))
+      (censusRow8s2 g4)).length = 16 := by
+    simp [List.length_zipWith, hlen_rs23, hlen_g4]
+  -- the silent rows' projections are the gates' rows' takes
+  have hgate1 : ∀ k : Nat, k < 9 → (censusRow8s2 g1).getD k false = a2.getD k false := by
+    intro k hk
+    have htk : ((censusRow8s2 g1).take 9).getD k false = (censusRow8s2 g1).getD k false :=
+      getD_take_of_lt hk
+    rw [← htk, ← projRow9, hge1]
+  have hgate2 : ∀ k : Nat, k < 9 → (censusRow8s2 g2).getD k false = b2.getD k false := by
+    intro k hk
+    have htk : ((censusRow8s2 g2).take 9).getD k false = (censusRow8s2 g2).getD k false :=
+      getD_take_of_lt hk
+    rw [← htk, ← projRow9, hge2]
+  have hgate3 : ∀ k : Nat, k < 9 → (censusRow8s2 g3).getD k false = b1.getD k false := by
+    intro k hk
+    have htk : ((censusRow8s2 g3).take 9).getD k false = (censusRow8s2 g3).getD k false :=
+      getD_take_of_lt hk
+    rw [← htk, ← projRow9, hge3]
+  have hgate4 : ∀ k : Nat, k < 9 → (censusRow8s2 g4).getD k false = b0.getD k false := by
+    intro k hk
+    have htk : ((censusRow8s2 g4).take 9).getD k false = (censusRow8s2 g4).getD k false :=
+      getD_take_of_lt hk
+    rw [← htk, ← projRow9, hge4]
+  -- the chain's lengths
+  have hlen_a2 : a2.length = 9 := silRows9_len ha2sil
+  have hlen_b2 : b2.length = 9 := silRows9_len hb2sil
+  have hlen_b1 : b1.length = 9 := silRows9_len hb1sil
+  have hlen_b0 : b0.length = 9 := silRows9_len hb0sil
+  have hlen_a1 : a1.length = 9 := by
+    rw [hb1eq', List.length_zipWith, hlen_a2, hlen_b2]; simp
+  have hlen_a0 : a0.length = 9 := by
+    rw [hb0eq', List.length_zipWith, hlen_a1, hlen_b1]; simp
+  -- the lab pattern is the 4-fold OR of the silent rows
+  have hchain : ∀ k : Nat, k < 9 →
+      labPat9.getD k false =
+        (((a2.getD k false || b2.getD k false) || b1.getD k false) || b0.getD k false) := by
+    intro k hk
+    rw [← hb0eq', orRow_getD (k := k) (by rw [hlen_a0]; omega) (by rw [hlen_b0]; omega),
+      ← hb1eq', orRow_getD (k := k) (by rw [hlen_a1]; omega) (by rw [hlen_b1]; omega),
+      ← hb2eq', orRow_getD (k := k) (by rw [hlen_a2]; omega) (by rw [hlen_b2]; omega)]
+  -- the head is a certified fire-set group
+  have hhs : censusRow8s2 g1 ∈ headGroups8s3 := by
+    unfold headGroups8s3
+    exact List.mem_eraseDups.mpr (List.mem_map.mpr ⟨g1, hg1, rfl⟩)
+  -- the rest is in the triple-OR closure
+  have hrs : orRow (orRow (censusRow8s2 g2) (censusRow8s2 g3)) (censusRow8s2 g4)
+      ∈ restGroups8s3 := by
+    unfold restGroups8s3 orTriples8s3
+    obtain ⟨i2, hget2⟩ := List.mem_iff_getElem?.mp hg2
+    obtain ⟨hi2, _⟩ := List.getElem?_eq_some_iff.mp hget2
+    obtain ⟨j2, hget3⟩ := List.mem_iff_getElem?.mp hg3
+    obtain ⟨hj2, _⟩ := List.getElem?_eq_some_iff.mp hget3
+    obtain ⟨k2, hget4⟩ := List.mem_iff_getElem?.mp hg4
+    obtain ⟨hk2, _⟩ := List.getElem?_eq_some_iff.mp hget4
+    apply List.mem_flatMap.mpr
+    refine ⟨i2, List.mem_range.mpr hi2, ?_⟩
+    apply List.mem_flatMap.mpr
+    refine ⟨j2, List.mem_range.mpr hj2, ?_⟩
+    apply List.mem_map.mpr
+    refine ⟨k2, List.mem_range.mpr hk2, ?_⟩
+    simp [orRow8s3, censusRow8s3, atG, List.getD_eq_getElem?_getD, hget2, hget3, hget4]
+  -- the pair's compatibility: the OR matches the labels at the eight cert points
+  have hslotk : ∀ k : Nat, k < 8 →
+      ((censusRow8s2 g1).getD k false ||
+          (orRow (orRow (censusRow8s2 g2) (censusRow8s2 g3)) (censusRow8s2 g4)).getD k false)
+        = atB certLab8s3 k := by
+    intro k hk
+    rw [orRow_getD (k := k) (by rw [hlen_rs]; omega) (by simp [censusRow8s2_len]; omega),
+      orRow_getD (k := k) (by rw [hlen_rs23]; omega) (by simp [censusRow8s2_len]; omega),
+      hgate1 k (by omega), hgate2 k (by omega), hgate3 k (by omega), hgate4 k (by omega),
+      ← Bool.or_assoc, or4_assoc]
+    have hch := hchain k (by omega)
+    rw [labPat9_getD_lt k hk] at hch
+    exact hch.symm
+  have hcompat : compatS83 (censusRow8s2 g1)
+      (orRow (orRow (censusRow8s2 g2) (censusRow8s2 g3)) (censusRow8s2 g4)) = true := by
+    unfold compatS83
+    rw [hslotk 0 (by omega), hslotk 1 (by omega), hslotk 2 (by omega), hslotk 3 (by omega),
+      hslotk 4 (by omega), hslotk 5 (by omega), hslotk 6 (by omega), hslotk 7 (by omega)]
+    simp
+  -- the pair's p-silence: neither row fires at p8
+  have hpf : pFireS83 (censusRow8s2 g1)
+      (orRow (orRow (censusRow8s2 g2) (censusRow8s2 g3)) (censusRow8s2 g4)) = false := by
+    unfold pFireS83
+    rw [getD_drop8, getD_drop8,
+      orRow_getD (k := 8) (by rw [hlen_rs]; omega) (by simp [censusRow8s2_len]; omega),
+      orRow_getD (k := 8) (by rw [hlen_rs23]; omega) (by simp [censusRow8s2_len]; omega),
+      hgate1 8 (by omega), hgate2 8 (by omega), hgate3 8 (by omega), hgate4 8 (by omega),
+      h8_1, h8_2, h8_3, h8_4]
+  -- the scan's falsifier
+  have hinner : restGroups8s3.all
+      (fun rs => !(compatS83 (censusRow8s2 g1) rs) || pFireS83 (censusRow8s2 g1) rs)
+      = false := by
+    rw [List.all_eq_false]
+    refine ⟨orRow (orRow (censusRow8s2 g2) (censusRow8s2 g3)) (censusRow8s2 g4), hrs, ?_⟩
+    simp [hcompat, hpf]
+  unfold grpScan8s3
+  rw [List.all_eq_false]
+  refine ⟨censusRow8s2 g1, hhs, ?_⟩
+  intro hcontra
+  rw [hinner] at hcontra
+  exact absurd rfl hcontra
+
 end B5Q

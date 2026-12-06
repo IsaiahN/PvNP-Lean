@@ -22573,3 +22573,22 @@ falsifier probe's closure done; the 8s3's waits for the sign).
 (7) RECHECK: the landed verified (the 8s3 olean exists - the
 module compiles; the theorem's sign pending). NO P VS NP
 CLAIM. Circle.
+
+RUN 712b - THE 8s3 SCAN VERDICT READ: grpScan8s3_false - the
+(8,3) window's scan is FALSE - THE SECOND BANKED NEGATIVE.
+The falsifier search's boundary map now: the 6s2 datum
+CERTIFIED; the (8,2) scan REFUTED at the product level (the
+wrong-predicate artifact resolved - the corrected scan TRUE =
+the vacuity confirmed); the (8,3) scan REFUTED (a compatible
+p-silent group pair exists at (8,3) too). THE PATTERN: the
+n=8 windows REFUTE the dodge-free datum at the group level -
+the resistance datum's domain is the n=6 windows (or
+narrower). THE CONSEQUENCE: ScanUniversal's
+CensusFamilyGenerated gains its SECOND disqualifying
+invariant (the n=8 family-change axis); UCertBounded's (8,2)/
+(8,3) components: the datum-shape's status at those windows =
+the falsifier's negative (the dichotomy's HasDodgingPair
+disjunct HOLDS there - the dodging pairs exist - the (F)-
+class nonempty). THE INSTRUMENT'S READING: the resistance
+holds at n=6, fails at n=8 - the boundary is the FAMILY
+CHANGE, not the width. NO P VS NP CLAIM. Circle.
