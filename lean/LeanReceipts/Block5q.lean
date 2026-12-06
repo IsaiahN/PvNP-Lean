@@ -43,10 +43,7 @@ def WindowLift (cert : List (List Bool)) (s w n : Nat) (heads : List MidRich)
 /-- **THE WINDOW'S COMPLETENESS (hypothesis-form at the general window; the
 emitted class = the census's (F)-class):** every cert-correct census-product
 pair is IN the emitted sample — the generator's exact enumeration datum. -/
-def WinComplete (cert : List (List Bool)) (s : Nat) (heads : List MidRich)
-    (restClass : List Ac0Rich) (pairs : List (MidRich × Ac0Rich)) : Prop :=
-  ∀ (g : MidRich) (rest : Ac0Rich), g ∈ heads → rest ∈ restClass → richSize rest = s →
-    B5F.defPairF3 cert s g rest → (g, rest) ∈ pairs
+-- WinComplete is supplied by ProbeMach (extracted there).
 
 /-- **THE FRAGMENT MISCLASSIFICATION OBLIGATION** (the per-point form at the
 support-w full-width fragment — exactly the load the fragment step consumes;
@@ -78,14 +75,18 @@ theorem dodge6s1_neg :
     B5F.defeats3 cert6s1 (pairCirc dodge6s1_head (Ac0Rich.mk [dodge6s1_rest])) ∧
     evalRich (pairCirc dodge6s1_head (Ac0Rich.mk [dodge6s1_rest])) p6s1 = satOfBits p6s1 ∧
     ¬ B5L.MisclassAtP cert6s1 1 p6s1 := by
+  have hsplit : (cert6s1.all (fun a => evalRich (pairCirc dodge6s1_head
+      (Ac0Rich.mk [dodge6s1_rest])) a == satOfBits a)) = true ∧
+    (evalRich (pairCirc dodge6s1_head (Ac0Rich.mk [dodge6s1_rest])) p6s1 == satOfBits p6s1) = true :=
+    Bool.and_eq_true.mp dodge6s1_check_true
   have hd : B5F.defeats3 cert6s1 (pairCirc dodge6s1_head (Ac0Rich.mk [dodge6s1_rest])) := by
     intro a ha
     exact beq_iff_eq.mp
       (B5L.all_extract (fun a => evalRich (pairCirc dodge6s1_head
         (Ac0Rich.mk [dodge6s1_rest])) a == satOfBits a)
-        cert6s1 dodge6s1_check_true.1 a ha)
+        cert6s1 hsplit.1 a ha)
   have hs : evalRich (pairCirc dodge6s1_head (Ac0Rich.mk [dodge6s1_rest])) p6s1 = satOfBits p6s1 :=
-    beq_iff_eq.mp dodge6s1_check_true.2
+    beq_iff_eq.mp hsplit.2
   refine ⟨rfl, hd, hs, ?_⟩
   intro hM
   exact hM dodge6s1_head (Ac0Rich.mk [dodge6s1_rest]) rfl ⟨rfl, hd⟩ hs
@@ -95,7 +96,7 @@ fragment misclassification fails at the s = 1 rung (the boundary named). -/
 theorem dodge6s1_neg_frag : ¬ MisclassAtPF cert6s1 1 2 6 p6s1 := by
   intro h
   exact absurd dodge6s1_neg.2.2.1
-    (h dodge6s1_head (Ac0Rich.mk [dodge6s1_rest]) rfl (by simp) (by simp)
+    (h dodge6s1_head (Ac0Rich.mk [dodge6s1_rest]) rfl (by decide) (by decide)
       ⟨rfl, dodge6s1_neg.2.1⟩)
 
 /-- **THE BANKED DODGING PAIR at n = 8 s = 1** (the same exhibit form; 72
@@ -116,14 +117,18 @@ theorem dodge8s1_neg :
     B5F.defeats3 cert8s1 (pairCirc dodge8s1_head (Ac0Rich.mk [dodge8s1_rest])) ∧
     evalRich (pairCirc dodge8s1_head (Ac0Rich.mk [dodge8s1_rest])) p8s1 = satOfBits p8s1 ∧
     ¬ B5L.MisclassAtP cert8s1 1 p8s1 := by
+  have hsplit : (cert8s1.all (fun a => evalRich (pairCirc dodge8s1_head
+      (Ac0Rich.mk [dodge8s1_rest])) a == satOfBits a)) = true ∧
+    (evalRich (pairCirc dodge8s1_head (Ac0Rich.mk [dodge8s1_rest])) p8s1 == satOfBits p8s1) = true :=
+    Bool.and_eq_true.mp dodge8s1_check_true
   have hd : B5F.defeats3 cert8s1 (pairCirc dodge8s1_head (Ac0Rich.mk [dodge8s1_rest])) := by
     intro a ha
     exact beq_iff_eq.mp
       (B5L.all_extract (fun a => evalRich (pairCirc dodge8s1_head
         (Ac0Rich.mk [dodge8s1_rest])) a == satOfBits a)
-        cert8s1 dodge8s1_check_true.1 a ha)
+        cert8s1 hsplit.1 a ha)
   have hs : evalRich (pairCirc dodge8s1_head (Ac0Rich.mk [dodge8s1_rest])) p8s1 = satOfBits p8s1 :=
-    beq_iff_eq.mp dodge8s1_check_true.2
+    beq_iff_eq.mp hsplit.2
   refine ⟨rfl, hd, hs, ?_⟩
   intro hM
   exact hM dodge8s1_head (Ac0Rich.mk [dodge8s1_rest]) rfl ⟨rfl, hd⟩ hs
@@ -131,7 +136,7 @@ theorem dodge8s1_neg :
 theorem dodge8s1_neg_frag : ¬ MisclassAtPF cert8s1 1 2 8 p8s1 := by
   intro h
   exact absurd dodge8s1_neg.2.2.1
-    (h dodge8s1_head (Ac0Rich.mk [dodge8s1_rest]) rfl (by simp) (by simp)
+    (h dodge8s1_head (Ac0Rich.mk [dodge8s1_rest]) rfl (by decide) (by decide)
       ⟨rfl, dodge8s1_neg.2.1⟩)
 
 /-- **THE DATUM'S CONSUMPTION (PROVEN):** the window's PRODUCT datum (dodge =

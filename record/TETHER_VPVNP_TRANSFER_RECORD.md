@@ -21995,3 +21995,14 @@ proofs - Lean saw recursion ("fail to show termination"). THE
 FIX APPLIED: the dodge block moved after MisclassAtPF's def; the
 circular bullets hoisted into have hd / have hs. The recompiled
 assembly is running. NO P VS NP CLAIM. Circle.
+
+RUN 667 - THE ASSEMBLY'S SECOND CONTACT: the first fix pass
+cleared the circularity and the ordering - the next error class
+exposed: (1) the duplicate WinComplete (ProbeMach already
+supplies it - the copy removed); (2) the check_true projections
+were on EQUALITIES (no fields) - the original code's latent bug,
+buried under the earlier termination failure - fixed via the
+Bool.and_eq_true split (the conjunction inside the Bool equality);
+(3) the frag theorems' (by simp) on the closed-literal
+support/width goals -> (by decide). The third contact is
+compiling. NO P VS NP CLAIM. Circle.
