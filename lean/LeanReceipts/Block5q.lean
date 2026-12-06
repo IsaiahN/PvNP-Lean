@@ -493,13 +493,14 @@ theorem routeB_win6_s2 (hcert1 : B5F.CertInvAC0 1 2 6 cert6s2)
     (hlift1 : WindowLift cert6s2 1 2 6 censusClass6 (gatesAsRests censusClass6))
     (hlift2 : WindowLift cert6s2 2 2 6 censusClass6 restClass6s2) :
     B5F.CertInvAC0 2 2 6 (cert6s2 ++ [p6]) :=
-  routeB_window_step cert6s2 1 2 6 cover6s2 p6 hcert1 (List.all_eq_true.mp cover6s2_ok.1) cover6s2_ok.2
+  routeB_window_step cert6s2 1 2 6 cover6s2 p6 hcert1 (fun a ha => beq_iff_eq.mp (List.all_eq_true.mp cover6s2_ok.left a ha)) cover6s2_ok.2
     ⟨p6_off, p6_len, cert6s2_len, hF1_of_datum6s2 hprod2 hlift1 hlift2⟩
 
 theorem trackInvAC0_win6_s2 (hcert1 : B5F.CertInvAC0 1 2 6 cert6s2)
+    (hprod2 : ProdDodgeFree6s2)
     (hlift1 : WindowLift cert6s2 1 2 6 censusClass6 (gatesAsRests censusClass6))
     (hlift2 : WindowLift cert6s2 2 2 6 censusClass6 restClass6s2) : TrackInvAC0 2 :=
-  ⟨2, 6, cert6s2 ++ [p6], routeB_win6_s2 hcert1 hlift1 hlift2⟩
+  ⟨2, 6, cert6s2 ++ [p6], routeB_win6_s2 hcert1 hprod2 hlift1 hlift2⟩
 
 /-- **THE SUPPLY AT n = 6 s = 3 (conditional on the window lift + the window's
 product datum — the instrument's exact fire-set-decomposition enumeration, the
@@ -523,7 +524,7 @@ theorem routeB_win6_s3 (hcert1 : B5F.CertInvAC0 1 2 6 cert6s2)
     (hprod3 : ProdDodgeFree6s3)
     (hlift3 : WindowLift cert6s2 3 2 6 censusClass6 restClass6s3) :
     B5F.CertInvAC0 2 2 6 (cert6s2 ++ [p6]) :=
-  routeB_window_step cert6s2 1 2 6 cover6s2 p6 hcert1 (List.all_eq_true.mp cover6s2_ok.1) cover6s2_ok.2
+  routeB_window_step cert6s2 1 2 6 cover6s2 p6 hcert1 (fun a ha => beq_iff_eq.mp (List.all_eq_true.mp cover6s2_ok.left a ha)) cover6s2_ok.2
     ⟨p6_off, p6_len, cert6s2_len,
       (misclassPF_of_padded_datum cert6s2 3 2 6 p6 censusClass6 restClass6s3
         c0gate6 c0gate6_false c0gate6_supp c0gate6_wid cert6s2_len p6_len p6_off

@@ -22167,3 +22167,9 @@ insert anchored on hF1, but misclassAtPF_supplied_win6s2 sits
 before it) - the whole block moved before
 misclassAtPF_supplied_win6s2. The 20th contact is compiling.
 NO P VS NP CLAIM. Circle.
+
+RUN 687 - THE COVERAGE BRIDGES + THE TRACK THREADING: the
+coverage args bridged (the .all form -> the forall form via
+beq_iff_eq at all 4+1 sites); trackInvAC0_win6_s2 threads hprod2
+(its sibling 8s2 already had it). The 21st contact is compiling.
+NO P VS NP CLAIM. Circle.
