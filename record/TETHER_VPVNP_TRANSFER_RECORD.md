@@ -21873,3 +21873,9 @@ poison confirmed dead). The 4 old T-leans grind concurrently
 remaining 31 segments drain ~01:00, then the LF finals, the
 umbrella, Block5q.lean, ProbeAxioms - the toy body's general
 case ~01:45 CST. NO P VS NP CLAIM. Circle.
+
+RUN 654 - THE HOURLY BEAT: the BL campaign at 30/48 segments
+(~02:00 mark) - the rate holds (~1.6/min). The remaining 18
+segments drain ~02:10, then the LF finals, the umbrella,
+Block5q.lean, ProbeAxioms - the toy body's general case ~02:40
+CST. NO P VS NP CLAIM. Circle.
