@@ -21977,3 +21977,10 @@ F6s2_err_true, F6s2_sound_true, F6s3_valid, F6s3_err_true,
 F6s3_sound_true. THE UMBRELLA FIRED (B5QFix - the imports of the
 six chain/final modules). Then: Block5q.lean (the assembly) ->
 ProbeAxioms (the audit). NO P VS NP CLAIM. Circle.
+
+RUN 665 - THE UMBRELLA LANDED (B5QFix: exit 0, olean verified -
+all six heavy theorems in ONE certified environment, zero
+errors). THE ASSEMBLY FIRED: Block5q.lean - the window-lift
+machinery over the six heavy theorems, the compile that closes
+the toy body's general case. Then: ProbeAxioms (the audit) fills
+the validation package's slots. NO P VS NP CLAIM. Circle.
