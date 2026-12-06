@@ -21895,3 +21895,10 @@ T-leans + the Snd lanes share the machine; as the BL lanes drain
 the contention drops). The sequence: the Snd segments drain ->
 the Snd LF final -> the umbrella -> Block5q.lean -> ProbeAxioms.
 NO P VS NP CLAIM. Circle.
+
+RUN 657 - ALL 48 BL SEGMENTS LANDED (both Snd lanes drained).
+THE SND LF FINAL FIRED: the flat 24-way composition certifying
+F6s3_sound_true - the SIXTH heavy theorem. Both LF finals now
+compiling; when they land: the umbrella -> Block5q.lean ->
+ProbeAxioms - the toy body's general case. NO P VS NP CLAIM.
+Circle.
