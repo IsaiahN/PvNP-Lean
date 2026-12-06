@@ -1796,30 +1796,34 @@ theorem sigRow_len (r : Ac0Rich) : (sigRow8s2 r).length = 16 := by
 /-- The census row's cert-point slot (the map's slot k). -/
 theorem censusRow_getD (g : MidRich) (k : Nat) (hk : k < 15) :
     (censusRow8s2 g).getD k false = midEvalR g (cert8s2.getD k []) := by
-  unfold censusRow8s2
-  rw [getD_eq_getElemprime (by rw [censusRow_len]; omega)]
-  simp [List.getElem_append, List.getElem_map, hk, cert8s2_len15, getD_eq_getElemprime]
+  have hlen : k < (censusRow8s2 g).length := by rw [censusRow_len]; omega
+  rw [getD_eq_getElemprime hlen,
+    getD_eq_getElemprime (by rw [cert8s2_len15]; omega)]
+  simp [censusRow8s2, List.getElem_append, List.getElem_map, hk, cert8s2_len15]
 
 /-- The census row's entering-point slot (the appended one). -/
 theorem censusRow_getD_p8 (g : MidRich) :
     (censusRow8s2 g).getD 15 false = midEvalR g p8 := by
-  unfold censusRow8s2
-  rw [getD_eq_getElemprime (by rw [censusRow_len]; omega)]
-  simp [List.getElem_append, cert8s2_len15]
+  have hlen : 15 < (censusRow8s2 g).length := by rw [censusRow_len]; omega
+  rw [getD_eq_getElemprime hlen,
+    getD_eq_getElemprime (by rw [cert8s2_len15]; omega)]
+  simp [censusRow8s2, List.getElem_append, cert8s2_len15]
 
 /-- The sig row's cert-point slot. -/
 theorem sigRow_getD (r : Ac0Rich) (k : Nat) (hk : k < 15) :
     (sigRow8s2 r).getD k false = evalRich r (cert8s2.getD k []) := by
-  unfold sigRow8s2
-  rw [getD_eq_getElemprime (by rw [sigRow_len]; omega)]
-  simp [List.getElem_append, List.getElem_map, hk, cert8s2_len15, getD_eq_getElemprime]
+  have hlen : k < (sigRow8s2 r).length := by rw [sigRow_len]; omega
+  rw [getD_eq_getElemprime hlen,
+    getD_eq_getElemprime (by rw [cert8s2_len15]; omega)]
+  simp [sigRow8s2, List.getElem_append, List.getElem_map, hk, cert8s2_len15]
 
 /-- The sig row's entering-point slot. -/
 theorem sigRow_getD_p8 (r : Ac0Rich) :
     (sigRow8s2 r).getD 15 false = evalRich r p8 := by
-  unfold sigRow8s2
-  rw [getD_eq_getElemprime (by rw [sigRow_len]; omega)]
-  simp [List.getElem_append, cert8s2_len15]
+  have hlen : 15 < (sigRow8s2 r).length := by rw [sigRow_len]; omega
+  rw [getD_eq_getElemprime hlen,
+    getD_eq_getElemprime (by rw [cert8s2_len15]; omega)]
+  simp [sigRow8s2, List.getElem_append, cert8s2_len15]
 
 /-- **THE SIG BRIDGE (the cert-correctness's row-level form):** a
 cert-correct census-product pair's rows are 15-point compatible - the

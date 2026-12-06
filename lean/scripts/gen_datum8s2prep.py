@@ -64,6 +64,57 @@ for b in kept:
 missing = INCLUDE - got
 print('missing from INCLUDE:', sorted(missing)[:8], 'count', len(missing))
 
+# --- fix the mint's latent slot-lemma bug: the length side-goal must be
+# proven BEFORE the unfold (else rw [censusRow_len]/[sigRow_len] finds no
+# pattern) ---
+joined = '\n'.join(kept)
+
+fixes = [
+    ('''    (censusRow8s2 g).getD k false = midEvalR g (cert8s2.getD k []) := by
+  unfold censusRow8s2
+  rw [getD_eq_getElemprime (by rw [censusRow_len]; omega)]
+  simp [List.getElem_append, List.getElem_map, hk, cert8s2_len15, getD_eq_getElemprime]''',
+     '''    (censusRow8s2 g).getD k false = midEvalR g (cert8s2.getD k []) := by
+  have hlen : k < (censusRow8s2 g).length := by rw [censusRow_len]; omega
+  rw [getD_eq_getElemprime hlen,
+    getD_eq_getElemprime (by rw [cert8s2_len15]; omega)]
+  simp [censusRow8s2, List.getElem_append, List.getElem_map, hk, cert8s2_len15]'''),
+    ('''    (censusRow8s2 g).getD 15 false = midEvalR g p8 := by
+  unfold censusRow8s2
+  rw [getD_eq_getElemprime (by rw [censusRow_len]; omega)]
+  simp [List.getElem_append, cert8s2_len15]''',
+     '''    (censusRow8s2 g).getD 15 false = midEvalR g p8 := by
+  have hlen : 15 < (censusRow8s2 g).length := by rw [censusRow_len]; omega
+  rw [getD_eq_getElemprime hlen,
+    getD_eq_getElemprime (by rw [cert8s2_len15]; omega)]
+  simp [censusRow8s2, List.getElem_append, cert8s2_len15]'''),
+    ('''    (sigRow8s2 r).getD k false = evalRich r (cert8s2.getD k []) := by
+  unfold sigRow8s2
+  rw [getD_eq_getElemprime (by rw [sigRow_len]; omega)]
+  simp [List.getElem_append, List.getElem_map, hk, cert8s2_len15, getD_eq_getElemprime]''',
+     '''    (sigRow8s2 r).getD k false = evalRich r (cert8s2.getD k []) := by
+  have hlen : k < (sigRow8s2 r).length := by rw [sigRow_len]; omega
+  rw [getD_eq_getElemprime hlen,
+    getD_eq_getElemprime (by rw [cert8s2_len15]; omega)]
+  simp [sigRow8s2, List.getElem_append, List.getElem_map, hk, cert8s2_len15]'''),
+    ('''    (sigRow8s2 r).getD 15 false = evalRich r p8 := by
+  unfold sigRow8s2
+  rw [getD_eq_getElemprime (by rw [sigRow_len]; omega)]
+  simp [List.getElem_append, cert8s2_len15]''',
+     '''    (sigRow8s2 r).getD 15 false = evalRich r p8 := by
+  have hlen : 15 < (sigRow8s2 r).length := by rw [sigRow_len]; omega
+  rw [getD_eq_getElemprime hlen,
+    getD_eq_getElemprime (by rw [cert8s2_len15]; omega)]
+  simp [sigRow8s2, List.getElem_append, cert8s2_len15]'''),
+]
+for old, new in fixes:
+    cnt = joined.count(old)
+    print('fix pattern count:', cnt)
+    assert cnt == 1, (cnt, old[:60])
+    joined = joined.replace(old, new)
+kept = joined.split('\n/-- ')  # re-split for the rename pass
+kept = ['/-- ' + b if i > 0 else b for i, b in enumerate(kept)]
+
 # --- the rename: restRows8s2D -> restRows8s2DL (word boundary) ---
 renamed = []
 for b in kept:

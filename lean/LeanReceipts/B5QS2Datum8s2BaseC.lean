@@ -4,22 +4,25 @@ import LeanReceipts.ProbeMach
 import LeanReceipts.B5QRowAlgebra
 import LeanReceipts.B5QS2Datum8s2BaseCLit
 import LeanReceipts.B5QS2Datum8s2BaseC0
+import LeanReceipts.B5QS2Datum8s2BaseCC
 
 /- B5QS2Datum8s2BaseC: the 8s2 window's corrected 15-point scan - the defs,
 the banked deduped rest rows, and the bank's kernel check, landed by the
 CHUNKED route (the recovery of the killed B5QS2Datum8s2Base.lean: the
 one fused decide over the 88804-row construction + its dedup + the
 1720-row bank comparison ballooned past the machine's memory floor; the
-chunked route banks the two halves separately in
-B5QS2Datum8s2BaseC0.lean - the construction-vs-literal tie-in and the
-dedup-vs-bank tie-in - and the bank's kernel check here composes them
-by rewriting, NO decide at this level). The pair compatibility at the
-row level: the pair (head row, OR-row) matches the certificate's labels
-at ALL FIFTEEN cert points (defeats3's row-level mirror). The p8-fire:
-the sixteenth slot (the entering point). The banked deduped rest rows
-(the OR-closure's 1720 distinct rows, kernel-checked via the tie-ins)
-make the per-head scans LIGHT (1720 rows per decide, not 88804). NO P
-VS NP CLAIM. -/
+chunked route is the LADDER - 45 bounded rung decides in BaseCR1/CR2
+(each: one 2000-row slice of the OR-closure, global duplicates removed
+against the deduped bank prefix, deduplicated and compared to the
+banked bank's slice) + the structural takeEq chain in BaseCC landing
+restRows8s2D_eq with the exact killed statement
+orPairs8s2.eraseDups = restRows8s2D; NO decide touches a whole-list
+equality). The pair compatibility at the row level: the pair (head row,
+OR-row) matches the certificate's labels at ALL FIFTEEN cert points
+(defeats3's row-level mirror). The p8-fire: the sixteenth slot (the
+entering point). The banked deduped rest rows (the OR-closure's 1720
+distinct rows, kernel-checked via the ladder) make the per-head scans
+LIGHT (1720 rows per decide, not 88804). NO P VS NP CLAIM. -/
 
 namespace B5Q
 
@@ -55,14 +58,6 @@ def pFire15 (hs rs : List Bool) : Bool :=
 /-- The scan's predicate per group pair. -/
 def scanPred8s2p (hs : List Bool) : List Bool -> Bool :=
   fun rs => !(compat15fast hs rs) || pFire15 hs rs
-
-/-- THE BANK'S KERNEL CHECK (the chunked route's composition: the
-definition = the banked literal (BaseC0's tie-in 1), the literal's
-dedup = the banked 1720-row rest bank (BaseC0's tie-in 2) - rewritten
-together, NO decide in this theorem's own proof). -/
-theorem restRows8s2D_eq : orPairs8s2.eraseDups = restRows8s2D := by
-  rw [orPairs8s2_eq_lit]
-  exact orPairs8s2Lit_eraseDups_eq_restRows8s2D
 
 /-- The all-fold lifts over the value-dedup: an all over the deduped list
 is an all over the original (the membership's eraseDups lift). -/
