@@ -22116,3 +22116,17 @@ ambiguity as the 265 case). THE CLEAN FIX: never subst what can
 be passed - the branch now names the equation (hge) and applies
 hsupp/hwidth to gg ITSELF with the cons-membership built from
 hge. The 16th contact is compiling. NO P VS NP CLAIM. Circle.
+
+RUN 681 - THE 6s2 DATUM MADE HYPOTHESIS-FORM (the sibling
+pattern): the assembly tried to inline the unported s2 machinery
+(prodDodgeFree6s2_eval + its bridges + the extracts + the group
+scan - a whole porting campaign). THE HONEST FORM: def
+ProdDodgeFree6s2 (the sibling of 6s3/8s2/8s3) and the three
+consumers (hF1_of_datum6s2, misclassAtPF_supplied_win6s2,
+routeB_win6_s2) take hprod2 as a NAMED HYPOTHESIS - the datum
+named, never instantiated, exactly the banked discipline. THE
+NAMED RESIDUAL: the s2 machinery port (the datum's proof).
+Also: the hdatum projection fixed (the extra .1 dipped into the
+MisclassAtPF forall), the all_congr argument binds the Bool
+explicitly, the orphaned docstring converted to line comments.
+NO P VS NP CLAIM. Circle.
