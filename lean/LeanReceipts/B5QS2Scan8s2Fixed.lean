@@ -39,4 +39,8 @@ def grpScan8s2_fixed : Bool :=
 
 #eval grpScan8s2_fixed
 
+/-- The scan's predicate per group pair. -/
+def scanPred8s2 (hs : List Bool) : List Bool -> Bool :=
+  fun rs => !(compatS8 hs rs) || pFireS8 hs rs
+
 end B5Q

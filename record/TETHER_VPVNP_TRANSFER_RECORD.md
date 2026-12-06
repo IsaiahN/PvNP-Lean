@@ -22479,3 +22479,13 @@ law applied to the group scan; the chunks bound each decide to
 rows -> ~4x4 chunks of ~40x430. The rerun (post-breach) is the
 CHUNKED form, not the same deep decide. NO P VS NP CLAIM.
 Circle.
+
+RUN 708 - THE FIXED LANED (the def-only: scanPred8s2 - fast; the
+deep decide STRIPPED - the chunking law's purpose restored: the
+per-head decides carry the truth, not the one fold). THE
+CHUNK0'S COMPILE IN FLIGHT (9.2 GB - the 39 per-head decides x
+1720 evals each - the bounded depth per decide, the arena law
+honored). THE QUEUE: the Chunk1-3 (the serial import chain) ->
+the Outer's dispatch (the 154 simp-closures, generated) -> the
+8s2 datum's wiring via the vacuity route. NO P VS NP CLAIM.
+Circle.
