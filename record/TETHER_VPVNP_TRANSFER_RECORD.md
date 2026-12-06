@@ -22554,3 +22554,22 @@ subagent's report will say which form (true = the datum-shape
 holds at (8,3); false = the second banked negative). The U_CERT
 prep + the falsifier probe landed earlier. The fleet: 5 lanes
 alive. NO P VS NP CLAIM. Circle.
+
+RUN 712 - THE RECURSIVE TRIAGE PASS: (1) CENSUS: 3 leans alive
+(the Chunk0 93.5 CPU-min; the 6s3 wiring 10.5; the 8s3 wiring
+13.8); the landed: the 8s3 scan module (REWRITTEN by subagent 2
+- the falsifier's test structure: bad4 = the lab pattern is the
+4-fold OR of p8-silent rows - the row-algebra's reduction
+applied: the 2^8 space's closure - the kernel decides directly);
+the scan-truth theorem's SIGN pending (the module mid-work -
+the subagent's active lane - no duplication). (2) REDUCE: no
+unlock yet (the lanes' active work continues). (3)
+PARALLELIZE: 3 leans + 4 subagent lanes at capacity. (4)
+WATSON: no new residual - the 8s3 rewrite IS the row-algebra's
+application (the falsifier's condition computable - the
+reduction structure sound). (5) CHUNKIFY: no (the modules
+within the bounds). (6) PREP: the audits extended (the
+falsifier probe's closure done; the 8s3's waits for the sign).
+(7) RECHECK: the landed verified (the 8s3 olean exists - the
+module compiles; the theorem's sign pending). NO P VS NP
+CLAIM. Circle.
