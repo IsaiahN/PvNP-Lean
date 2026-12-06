@@ -22154,3 +22154,9 @@ RUN 684 - THE STANDALONE LEMMA INSERT: the c0-lemma anchor lives
 in Block5qBase (imported) - the lemmas inserted standalone in
 Block5q.lean before the first consumer. The 18th contact rerun
 is compiling. NO P VS NP CLAIM. Circle.
+
+RUN 685 - THE ALL-FORM FIXES: F6s2_all_bne rebuilt on all_eq_true
+(the pointwise intro + the bne_false_iff rewrite + beq_iff_eq -
+no all_congr metas); the routeB_window_step hcorrect args: the
+.all form unfolded via List.all_eq_true.mp (7 call sites). The
+19th contact is compiling. NO P VS NP CLAIM. Circle.

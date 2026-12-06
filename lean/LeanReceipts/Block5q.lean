@@ -394,11 +394,14 @@ theorem bne_false_iff {x : Bool} : (x != false) = (x == true) := by cases x <;> 
 /-- The dodge = 0 datum in B5L.allPairErrPoints's own predicate form. -/
 theorem F6s2_all_bne : Fpairs6s2.all
     (fun pr => evalRich (pairCirc pr.1 pr.2) p6 != satOfBits p6) = true := by
+  apply List.all_eq_true.mpr
+  intro pr hpr
   have h := F6s2_err_true
   unfold F6s2_err at h
+  have hsix := List.all_eq_true.mp h pr hpr
   rw [p6_off]
-  rw [List.all_congr (fun pr _ => @bne_false_iff (evalRich (pairCirc pr.1 pr.2) p6))]
-  exact h
+  rw [bne_false_iff]
+  exact beq_iff_eq.mpr hsix
 
 theorem hmem_allPair6s2 : p6 ∈ B5L.allPairErrPoints cert6s2 2 Fpairs6s2 6 :=
   List.mem_filter.mpr ⟨B5J.mem_inputsList 6 p6 p6_len, F6s2_all_bne⟩
@@ -488,7 +491,7 @@ theorem routeB_win6_s2 (hcert1 : B5F.CertInvAC0 1 2 6 cert6s2)
     (hlift1 : WindowLift cert6s2 1 2 6 censusClass6 (gatesAsRests censusClass6))
     (hlift2 : WindowLift cert6s2 2 2 6 censusClass6 restClass6s2) :
     B5F.CertInvAC0 2 2 6 (cert6s2 ++ [p6]) :=
-  routeB_window_step cert6s2 1 2 6 cover6s2 p6 hcert1 cover6s2_ok.1 cover6s2_ok.2
+  routeB_window_step cert6s2 1 2 6 cover6s2 p6 hcert1 (List.all_eq_true.mp cover6s2_ok.1) cover6s2_ok.2
     ⟨p6_off, p6_len, cert6s2_len, hF1_of_datum6s2 hprod2 hlift1 hlift2⟩
 
 theorem trackInvAC0_win6_s2 (hcert1 : B5F.CertInvAC0 1 2 6 cert6s2)
@@ -518,7 +521,7 @@ theorem routeB_win6_s3 (hcert1 : B5F.CertInvAC0 1 2 6 cert6s2)
     (hprod3 : ProdDodgeFree6s3)
     (hlift3 : WindowLift cert6s2 3 2 6 censusClass6 restClass6s3) :
     B5F.CertInvAC0 2 2 6 (cert6s2 ++ [p6]) :=
-  routeB_window_step cert6s2 1 2 6 cover6s2 p6 hcert1 cover6s2_ok.1 cover6s2_ok.2
+  routeB_window_step cert6s2 1 2 6 cover6s2 p6 hcert1 (List.all_eq_true.mp cover6s2_ok.1) cover6s2_ok.2
     ⟨p6_off, p6_len, cert6s2_len,
       (misclassPF_of_padded_datum cert6s2 3 2 6 p6 censusClass6 restClass6s3
         c0gate6 c0gate6_false c0gate6_supp c0gate6_wid cert6s2_len p6_len p6_off
