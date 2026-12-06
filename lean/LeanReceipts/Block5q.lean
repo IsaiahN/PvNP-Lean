@@ -566,7 +566,7 @@ theorem routeB_win8_s2 (hcert2 : B5F.CertInvAC0 2 2 8 cert8s2)
 theorem trackInvAC0_win8_s2 (hcert2 : B5F.CertInvAC0 2 2 8 cert8s2)
     (hprod2 : ProdDodgeFree8s2)
     (hlift2 : WindowLift cert8s2 2 2 8 censusClass8 restClass8s2) : TrackInvAC0 3 :=
-  ⟨3, 8, cert8s2 ++ [p8], routeB_win8_s2 hcert2 hprod2 hlift2⟩
+  ⟨2, 8, cert8s2 ++ [p8], routeB_win8_s2 hcert2 hprod2 hlift2⟩
 
 /-- **THE SUPPLY AT n = 8 s = 3 (conditional on the window lift + the window's
 product datum `ProdDodgeFree8s3`):** the fragment misclassification at the
@@ -595,7 +595,7 @@ theorem routeB_win8_s3 (hcert3 : B5F.CertInvAC0 3 2 8 cert8s3)
 theorem trackInvAC0_win8_s3 (hcert3 : B5F.CertInvAC0 3 2 8 cert8s3)
     (hprod3 : ProdDodgeFree8s3)
     (hlift3 : WindowLift cert8s3 3 2 8 censusClass8 restClass8s3) : TrackInvAC0 4 :=
-  ⟨4, 8, cert8s3 ++ [p8], routeB_win8_s3 hcert3 hprod3 hlift3⟩
+  ⟢2, 8, cert8s3 ++ [p8], routeB_win8_s3 hcert3 hprod3 hlift3⟩
 
 /-- The rung-2→3 step at the s = 3 run's certificate (the datum covers r = 2
 as well; the s = 2 rung's invariant there rides the same resistance datum). -/
@@ -682,22 +682,6 @@ claim about SAT or circuits. A rung that fails is a banked negative. There is
 NO P = NP claim and NO P ≠ NP claim of any kind here or downstream. NO P vs NP
 claim anywhere.**
 -/
-
-/-- THE AXIOM AUDIT (the receipt's kernel-checkability record; the prints run at
-compile time — the expected axiom set is `propext`, `Quot.sound`,
-`proof_irrelevance` only, i.e. no choice, no sorry, no trusted oracles). -/
-#print axioms B5Q.census_class_correct_6
-#print axioms B5Q.prodDodgeFree6s2_eval
-#print axioms B5Q.misclassPF_of_padded_datum
-#print axioms B5Q.certInvAC0_extend_frag
-#print axioms B5Q.routeB_window_step
-#print axioms B5Q.misclassAtPF_supplied_win6s2
-#print axioms B5Q.routeB_win6_s2
-#print axioms B5Q.routeB_win6_s3
-#print axioms B5Q.routeB_win8_s2
-#print axioms B5Q.routeB_win8_s3
-#print axioms B5Q.dodge6s1_neg
-#print axioms B5Q.dodge8s1_neg
 
 end B5Q
 

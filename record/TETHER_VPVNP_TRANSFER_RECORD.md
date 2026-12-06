@@ -22173,3 +22173,12 @@ coverage args bridged (the .all form -> the forall form via
 beq_iff_eq at all 4+1 sites); trackInvAC0_win6_s2 threads hprod2
 (its sibling 8s2 already had it). The 21st contact is compiling.
 NO P VS NP CLAIM. Circle.
+
+RUN 688 - THE TRACK-WITNESS ORDER: TrackInvAC0 s = EXISTS w n cert,
+CertInvAC0 s w n cert - the first witness component is the WIDTH
+(2 for these windows), not the rung (the 8s2/8s3 tracks passed
+the rung 3 in the width slot - exposed only at n=8 where the
+rung differs from the width). The 8s2/8s3 coverage bridges +
+the dead tail audit block deleted (the audit lives in
+ProbeAxioms.lean). The 22nd contact is compiling. NO P VS NP
+CLAIM. Circle.
