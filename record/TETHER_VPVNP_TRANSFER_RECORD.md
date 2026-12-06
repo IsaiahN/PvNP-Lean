@@ -22358,3 +22358,21 @@ the class is GENERATED, the flatmap image argument may prove
 the coverage without the 4.4M enumeration); Lanes 2-3 the 8s2/
 8s3 campaigns (the 26M-class hazard - the structural route
 mandatory); Lane 4 the docs (done). NO P VS NP CLAIM. Circle.
+
+RUN 701 - THE BEST-FIT WATSON (the library + the world): THE
+ROW-ALGEBRA ROUTE. The rest classes are GENERATED OR-CIRCUITS
+(restOf8s3 (i,j,k) = Ac0Rich.mk [gate_i, gate_j, gate_k]) - the
+OR-semantics is definitional (evalRich's defun, certified) =>
+THE REST'S SIG ROW = THE COMPONENTWISE-OR OF ITS CENSUS GATES'
+ROWS. The class's sig rows = the OR-closure of the census rows
+(2-3 at a time) - the groups' construction drops to the ROW
+level (298^2 = 88.8k row-pairs - feasible at every window; the
+26.5M hazard evaporates). THE COVERAGE = the row-algebra's
+application (every (i,j,k)-rest's row IS the componentwise-OR -
+a small definitional proof; the 202-case analysis evaporates).
+THE NEW ATOM: one lemma - the componentwise-OR decomposition of
+the rest's row (the mint's guards pass: composible from the
+held evalRich defun + the pairCirc lemmas; new; real mass - the
+sibling datums need it). REVERSED BY: the probe's #eval showing
+the OR-closure's rows != the class's sig rows at some window,
+or the lemma failing to compose. NO P VS NP CLAIM. Circle.
