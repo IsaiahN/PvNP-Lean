@@ -22449,3 +22449,20 @@ exists into one five-component obtain - the lesson banked). THE
 row-algebra's application, no enumeration). THE 6s3 DATUM'S
 REMAINDER: the triple-OR scan truth + the wiring. The 8s2
 scan theorem still compiling. NO P VS NP CLAIM. Circle.
+
+RUN 706 - THE 8s3 COVERAGE CERTIFIED (B5QS2Coverage8s3: exit 0,
+olean verified, 0.2 min): the row-algebra's application at the
+8s3 window - the triple-level componentwise-OR decomposition +
+the flattened-nested-exists index decomposition + the
+decide_eq_true route (the decide-term's proof: the membership's
+truth => the decide-term = true - the Eq-vs-Iff lesson). THE
+26.5M-CLASS HAZARD EVAPORATED (the structural route - no
+enumeration). THE SIBLING DATUMS' STATUS: the 6s2 datum
+certified; the 8s2 coverage certified (the scan truth + the
+wiring remain); the 6s3 coverage certified (the scan truth +
+the wiring remain); the 8s3 coverage certified (the scan truth
++ the wiring remain). THE LESSONS BANKED: the abbreviation
+unification (the defs := the RowAlgebra's forms - the term-level
+equality beats the syntactic match), the decide_eq_true route,
+the show-form for the defeq goal-targeting. NO P VS NP CLAIM.
+Circle.
