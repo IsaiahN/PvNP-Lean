@@ -21922,3 +21922,16 @@ unused receipts (banked, not deleted). The live graph: the defs +
 the 18 chunk files + ProbeMach/forall_trans/B5QInsts/B5QTakeSplit
 + the 48 BL segments + the 2 LF finals + the umbrella + Block5q.
 NO P VS NP CLAIM. Circle.
+
+RUN 660 - THE T-LANES CLOSED WITH FINAL DATA: all four T-lanes
+reported failure - the isolated ErrT0 ran 348.6 MIN for an
+11-theorem file without producing an olean; the four lane shells
+all broke on their first T-file. The subtraction-formed
+take-counts were not a slowdown but a total elaborator collapse
+(the defeq loop never terminated at any useful scale). The
+literal-count BL form (48 segments, ALL LANDED) is the only
+working decomposition - and its law is measured. THE MACHINE IS
+NOW CLEAN: exactly two leans - the Err LF final (F6s3_err_true)
+and the Snd LF final (F6s3_sound_true). When they land: the
+umbrella -> Block5q.lean -> ProbeAxioms. NO P VS NP CLAIM.
+Circle.
