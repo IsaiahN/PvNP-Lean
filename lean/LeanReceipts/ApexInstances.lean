@@ -62,7 +62,7 @@ theorem apex_base_s1 :
         · intro hall
           obtain ⟨a, ha, hne⟩ := receipt_general 1 t h5
           have h := hall a ha
-          simp only [dnfVal, List.any_cons, List.any_nil] at h
+          simp [dnfVal] at h
           rw [h] at hne
           simp at hne
         · intro hall
@@ -74,7 +74,7 @@ theorem apex_base_s1 :
           have h0 : termSat t (false :: true :: false :: false :: List.replicate 1 false) = false :=
             termSat_len_ne t _ (by omega)
           have h := hall _ ha1mem
-          simp only [dnfVal, List.any_cons, List.any_nil] at h
+          simp [dnfVal] at h
           rw [h0, hsat] at h
           simp at h
       | cons _ _ =>
