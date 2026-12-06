@@ -22692,3 +22692,48 @@ CHUNKIFY: the Chunk1-3 files: 39 decides each - the arena law
 honored. (6) PREP: the Chunk1-3 files written (the parallel
 prep). (7) RECHECK: the Chunk0's olean TRUE verified. NO P VS
 NP CLAIM. Circle.
+
+RUN 718 - THE WATSON REREAD RESOLVES THE THREE GAPS (the
+subagent read BOTH sources in full - the figures + THE_FORMULA
+- and found the previous pass read them as separate tips
+rather than as one recursive metatheory):
+
+GAP (i) RESOLVED - Fig 9:4-5 IS the structural criterion,
+with TWO MEASURABLE CLAUSES: (1) the disagreement does not
+shrink with effort (measured: the n=6 proofs landed, the n=8
+refutations landed - the disagreement persists); (2) each rule
+keeps working well on a different subset (measured: the proof
+method works on n=6, fails on n=8). Both antecedents are
+MEASURED - the consequent FIRES: split rather than search.
+The split must be a PARTITION (Fig 9:54-58) with
+CensusBoundary as its own compound term (the residue finally
+describable - Fig 9:59).
+
+GAP (ii) RESOLVED - there is NO separate family-settling
+ceremony: the loop is UNIFORM IN PHI (THE_FORMULA step 4: the
+family enters by Gamma <- Gamma + phi like any term); the
+REACHABILITY guard (step 3) decides the composibility (the
+full-family universal is NOT composible after the refusal;
+the small-window family IS); the finite family is a finite
+conjunction (the + bond); the open-ended family needs an
+IMPORT (induction crosses as an ATOM from the arithmetic
+frame, never as a bond). A settled family becomes an atom
+(Fig 12:104) - no special rite.
+
+GAP (iii) RESOLVED - the previous pass CONFLATED the
+meta-level certificate (unprovable from inside, Fig 9:19-20)
+with the DECISION PROCEDURE (decidable by running the
+protocol: SEARCHED to budget first, then INWARD, then
+OUTWARD - THE_FORMULA step 7, in order). Fig 13:132-138
+already states the decidability: "the system can report that
+it lacks something rather than producing an answer anyway."
+
+THE CORRECTED SEQUENCE (the figures prescribe): (1) ROUTE the
+negative as REFUTED; (2) MINT the refusal; (3) SHAPE it with
+Fig 9:4-5 into the partition with CensusBoundary; (4) ADMIT
+and settle the pieces per instance; (5) run step 7 on
+UCert_large; (6) write down BOTH candidate answers as
+ordinary bound terms (the direction discipline - the question
+itself was an unbound shape); (7) the loop runs on the new
+reach (step 8: the reach drives the loop, not the library).
+NO P VS NP CLAIM. Circle.
