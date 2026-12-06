@@ -21902,3 +21902,10 @@ F6s3_sound_true - the SIXTH heavy theorem. Both LF finals now
 compiling; when they land: the umbrella -> Block5q.lean ->
 ProbeAxioms - the toy body's general case. NO P VS NP CLAIM.
 Circle.
+
+RUN 658 - THE HOURLY BEAT: the LF finals - the Err LF lean
+BLOCKED (1.3 CPU-min in the last hour, memory static - wedged,
+not slow; left running per the no-kill rule); the Snd LF lean
+ACTIVE (it replayed the 24-BL chain ~45 min, now elaborating).
+The sequence stands: both LF finals -> the umbrella ->
+Block5q.lean -> ProbeAxioms. NO P VS NP CLAIM. Circle.
