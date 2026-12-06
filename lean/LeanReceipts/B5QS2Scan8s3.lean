@@ -134,7 +134,7 @@ theorem getD_append_lt {l2 : List Bool} :
       rw [List.cons_append, List.getD_cons_succ, List.getD_cons_succ, ih k ht]
 
 /-- The append's getD transfer past the first list. -/
-theorem getD_append_ge {l2 : List Bool} :
+theorem getD_append_ge8s3 {l2 : List Bool} :
     ∀ (l1 : List Bool) (k : Nat), l1.length ≤ k →
       (l1 ++ l2).getD k false = l2.getD (k - l1.length) false := by
   intro l1
@@ -185,7 +185,7 @@ theorem labPat9_getD_lt (k : Nat) (hk : k < 8) :
 
 /-- The lab pattern's ninth slot (the p8 OFF). -/
 theorem labPat9_getD_8 : labPat9.getD 8 false = false := by
-  rw [labPat9, getD_append_ge (certLab8s3.take 8) 8 (by simp [certLab8s3])]
+  rw [labPat9, getD_append_ge8s3 (certLab8s3.take 8) 8 (by simp [certLab8s3])]
   simp [certLab8s3]
 
 theorem projRow9_len (g : MidRich) : (projRow9 (censusRow8s2 g)).length = 9 := by
