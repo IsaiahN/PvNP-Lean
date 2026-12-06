@@ -22655,3 +22655,25 @@ posture stands down). THE PARALLEL LANES: Chunk1-3
 independent (each imports only the Fixed) - compilable NOW in
 parallel. The Outer waits on all four. NO P VS NP CLAIM.
 Circle.
+
+RUN 716b - THE RECURSIVE TRIAGE (the pass): (1) CENSUS: 2 leans
+alive (the Chunk0 76.3 CPU-min - the 39 decides; the 8s3 scan
+11.6 CPU-min - the falsifier test). LANDED: the Chunk0 olean
+TRUE (the first 39 per-head decides certified!), the 6s3 Probe
+olean TRUE, the U_CERT prep TRUE. (2) REDUCE: the Chunk0's
+landing unlocks NOTHING directly (the Chunk1-3 are
+independent); the 6s3 Probe's landing unlocks the 6s3 scan
+sign. (3) PARALLELIZE: 2 leans + the subagent lanes (the 6s3
+wiring, the 8s3 wiring, the 8s2 wiring, the U_CERT landed).
+The capacity: 2 more leans. (4) WATSON: the 6s3 wiring lane's
+data-fact discovery: cert6s2 has FIVE cert points (not six!)
+- the rows are length-6 with the p6 bit in slot 5 - the
+compat63's literal compat folds the p6-silence into the sixth
+check - the 6s3's scalability fix: the orTriples6s3 is 164^3 =
+4.41M rows - the kernel decide over the raw closure OUT OF
+BUDGET - the two-stage dedup (the 26896 pair-OR rows + the
+<=64 deduped heads) - the row-algebra's collapse applied
+CORRECTLY. (5) CHUNKIFY: the 6s3 wiring's two-stage dedup IS
+the chunking. (6) PREP: the 8s2 wiring's vacuity file in
+flight. (7) RECHECK: the Chunk0's olean TRUE verified. NO P VS
+NP CLAIM. Circle.

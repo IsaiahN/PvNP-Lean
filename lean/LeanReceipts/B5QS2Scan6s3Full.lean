@@ -65,7 +65,8 @@ theorem getD_append_ge {α : Type} (A B : List α) (d : α) (k : Nat) (hk : A.le
     | succ k =>
       simp only [List.length_cons] at hk
       simp only [List.cons_append, List.getD_cons_succ]
-      exact ih B d k hk
+      have hle : t.length ≤ k := by omega
+      exact ih B d k hle
 
 /-- getD through a map. -/
 theorem getD_map_lt {α β : Type} (l : List α) (f : α → β) (d : β) (k : Nat) (hk : k < l.length) :
