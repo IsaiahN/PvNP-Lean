@@ -22109,3 +22109,10 @@ padded tail - the head itself covered by hsupp via
 mem_cons/inl). The width branch of prodDodgeFree_of_misclassPF:
 rw [he] at hi (the subst eliminated the wrong variable). The
 15th contact is compiling. NO P VS NP CLAIM. Circle.
+
+RUN 680 - THE SUBST-DIRECTION RULE BANKED: the head-gate branch's
+rfl-pattern substituted away the OUTER g (the same direction
+ambiguity as the 265 case). THE CLEAN FIX: never subst what can
+be passed - the branch now names the equation (hge) and applies
+hsupp/hwidth to gg ITSELF with the cons-membership built from
+hge. The 16th contact is compiling. NO P VS NP CLAIM. Circle.

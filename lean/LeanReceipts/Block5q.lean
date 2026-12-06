@@ -204,8 +204,8 @@ theorem misclassPF_of_padded_datum
     intro gg hmem
     unfold padTo at hmem
     simp only [B5F.pairCirc, Ac0Rich.gates] at hmem
-    rcases List.mem_cons.mp hmem with rfl | hmem
-    · exact hsupp g (List.mem_cons.mpr (Or.inl rfl))
+    rcases List.mem_cons.mp hmem with hge | hmem
+    · exact hsupp gg (List.mem_cons.mpr (Or.inl hge))
     rcases List.mem_append.mp hmem with hmem | hmem
     · exact hsupp gg (List.mem_cons.mpr (Or.inr hmem))
     · rcases List.mem_replicate.mp hmem with ⟨_hne, he⟩
@@ -215,8 +215,8 @@ theorem misclassPF_of_padded_datum
     intro gg hmem i hi
     unfold padTo at hmem
     simp only [B5F.pairCirc, Ac0Rich.gates] at hmem
-    rcases List.mem_cons.mp hmem with rfl | hmem
-    · exact hwidth g (List.mem_cons.mpr (Or.inl rfl)) i hi
+    rcases List.mem_cons.mp hmem with hge | hmem
+    · exact hwidth gg (List.mem_cons.mpr (Or.inl hge)) i hi
     rcases List.mem_append.mp hmem with hmem | hmem
     · exact hwidth gg (List.mem_cons.mpr (Or.inr hmem)) i hi
     · rcases List.mem_replicate.mp hmem with ⟨_hne, he⟩
