@@ -21935,3 +21935,14 @@ NOW CLEAN: exactly two leans - the Err LF final (F6s3_err_true)
 and the Snd LF final (F6s3_sound_true). When they land: the
 umbrella -> Block5q.lean -> ProbeAxioms. NO P VS NP CLAIM.
 Circle.
+
+RUN 661 - THE PAGES NOTE PUBLISHED: kernel_lessons.html added to
+the site (14 sections - the kernel-arithmetic law, the file
+granularity law, the import-chain law, the instance-clash rule,
+imports-first, the BOM hazard, the exit-code-vs-olean rule, the
+log hygiene, the literal-visibility in rfl, the decide-walk and
+drop/take form, the concurrency disciplines, the stale-olean
+rule, the lean-state reading table, and the surviving pipeline).
+The two LF finals still compiling (the Err LF at ~65 CPU-min -
+its wedged episode passed or persists, the next census reads it).
+NO P VS NP CLAIM. Circle.
