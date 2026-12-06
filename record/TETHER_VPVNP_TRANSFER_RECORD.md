@@ -21879,3 +21879,12 @@ RUN 654 - THE HOURLY BEAT: the BL campaign at 30/48 segments
 segments drain ~02:10, then the LF finals, the umbrella,
 Block5q.lean, ProbeAxioms - the toy body's general case ~02:40
 CST. NO P VS NP CLAIM. Circle.
+
+RUN 655 - THE ERR SIDE COMPLETE: all 24 Err BL segments landed
+(the odd lane drained; the even lanes finished earlier). THE ERR
+LF FINAL FIRED: the flat 24-way composition certifying
+F6s3_err_true - the fifth heavy theorem - is compiling now. The
+Snd side: 15/24 segments (the remaining ~9 drain within minutes),
+then the Snd LF final (F6s3_sound_true, the sixth). Then: the
+umbrella -> Block5q.lean -> ProbeAxioms. NO P VS NP CLAIM.
+Circle.
