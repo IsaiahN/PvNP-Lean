@@ -21865,3 +21865,11 @@ harmless). The umbrella re-pointed to the LF finals (which carry
 the CANONICAL heavy-theorem names). Then: the 2 LF finals ->
 the umbrella -> Block5q.lean -> ProbeAxioms. NO P VS NP CLAIM.
 Circle.
+
+RUN 653 - THE HOURLY BEAT: the BL campaign at 17/48 segments in
+~30 min (~1.75/min - the literal-count law holds; the subtraction
+poison confirmed dead). The 4 old T-leans grind concurrently
+(no-kill rule; their oleans are unused if they land). The
+remaining 31 segments drain ~01:00, then the LF finals, the
+umbrella, Block5q.lean, ProbeAxioms - the toy body's general
+case ~01:45 CST. NO P VS NP CLAIM. Circle.
