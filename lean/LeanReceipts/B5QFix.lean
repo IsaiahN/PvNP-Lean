@@ -5,8 +5,8 @@ import LeanReceipts.B5QInsts
 import LeanReceipts.B5QFixRestSig
 import LeanReceipts.B5QFixF6s2Err
 import LeanReceipts.B5QFixF6s2Snd
-import LeanReceipts.B5QFixF6s3Err
-import LeanReceipts.B5QFixF6s3Snd
+import LeanReceipts.B5QFixF6s3ErrLF
+import LeanReceipts.B5QFixF6s3SndLF
 import LeanReceipts.B5QFixF6s3Val
 
 -- B5QFix: the umbrella - the family chain files.

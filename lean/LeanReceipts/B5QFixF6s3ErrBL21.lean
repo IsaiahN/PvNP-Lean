@@ -1,0 +1,54 @@
+import LeanReceipts.B5QDataDefsAll
+import LeanReceipts.ProbeMach
+import LeanReceipts.B5QInsts
+import LeanReceipts.B5QTakeSplit
+
+import LeanReceipts.B5QFixF6s3ErrC0
+import LeanReceipts.B5QFixF6s3ErrC1
+import LeanReceipts.B5QFixF6s3ErrC2
+import LeanReceipts.B5QFixF6s3ErrC3
+import LeanReceipts.B5QFixF6s3ErrC4
+import LeanReceipts.B5QFixF6s3ErrC5
+
+-- B5QFixF6s3ErrBL21: the take-form thread with LITERAL counts (no subtractions).
+
+namespace B5Q
+
+open B5F B5J B5L Step
+
+set_option maxHeartbeats 1000000000
+set_option maxRecDepth 5000000
+
+theorem v4e3bl21_base : ((Fpairs6s3.drop 44000).take 0).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := rfl
+
+theorem v4e3bl21_43800 : ((Fpairs6s3.drop 43800).take 200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
+  exact take_thread_step (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s3 43800 200 0 v4e3_chunk_43800 v4e3bl21_base
+
+theorem v4e3bl21_43600 : ((Fpairs6s3.drop 43600).take 400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
+  exact take_thread_step (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s3 43600 200 200 v4e3_chunk_43600 v4e3bl21_43800
+
+theorem v4e3bl21_43400 : ((Fpairs6s3.drop 43400).take 600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
+  exact take_thread_step (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s3 43400 200 400 v4e3_chunk_43400 v4e3bl21_43600
+
+theorem v4e3bl21_43200 : ((Fpairs6s3.drop 43200).take 800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
+  exact take_thread_step (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s3 43200 200 600 v4e3_chunk_43200 v4e3bl21_43400
+
+theorem v4e3bl21_43000 : ((Fpairs6s3.drop 43000).take 1000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
+  exact take_thread_step (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s3 43000 200 800 v4e3_chunk_43000 v4e3bl21_43200
+
+theorem v4e3bl21_42800 : ((Fpairs6s3.drop 42800).take 1200).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
+  exact take_thread_step (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s3 42800 200 1000 v4e3_chunk_42800 v4e3bl21_43000
+
+theorem v4e3bl21_42600 : ((Fpairs6s3.drop 42600).take 1400).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
+  exact take_thread_step (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s3 42600 200 1200 v4e3_chunk_42600 v4e3bl21_42800
+
+theorem v4e3bl21_42400 : ((Fpairs6s3.drop 42400).take 1600).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
+  exact take_thread_step (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s3 42400 200 1400 v4e3_chunk_42400 v4e3bl21_42600
+
+theorem v4e3bl21_42200 : ((Fpairs6s3.drop 42200).take 1800).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
+  exact take_thread_step (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s3 42200 200 1600 v4e3_chunk_42200 v4e3bl21_42400
+
+theorem v4e3bl21_42000 : ((Fpairs6s3.drop 42000).take 2000).all (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) = true := by
+  exact take_thread_step (fun pr => evalRich (pairCirc pr.1 pr.2) p6 == true) Fpairs6s3 42000 200 1800 v4e3_chunk_42000 v4e3bl21_42200
+
+end B5Q

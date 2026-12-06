@@ -21852,3 +21852,16 @@ RULE: no kills - all four run to completion; the first landing
 (or error) recalibrates the law and the ETA. The kernel work
 remains banked (the 18 chunk files, 4/6 heavy theorems, the
 take lemma). NO P VS NP CLAIM. Circle.
+
+RUN 652 - THE POISON FOUND AND THE FIX PROVEN: the subtraction-
+formed take-counts (a_hi - a, a_hi - a - ci) in the statements
+and h2 matches were the elaborator-defeq poison (the flat-memory
+CPU grind signature). THE PROBE: the literal-count take-form
+segment BL23 compiled in 5.6 min, exit 0, OLEAN VERIFIED. THE
+CAMPAIGN: 48 literal-count segments launched in 4 dispatchers
+(under the no-kill rule the old T-leans continue grinding
+concurrently - their oleans, if they ever land, are unused but
+harmless). The umbrella re-pointed to the LF finals (which carry
+the CANONICAL heavy-theorem names). Then: the 2 LF finals ->
+the umbrella -> Block5q.lean -> ProbeAxioms. NO P VS NP CLAIM.
+Circle.
