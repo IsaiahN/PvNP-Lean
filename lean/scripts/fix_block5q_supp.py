@@ -3,18 +3,20 @@ sys.stdout.reconfigure(encoding="utf-8")
 p = r"C:\Users\Admin\Desktop\decode\LeanReceipts\LeanReceipts\Block5q.lean"
 t = open(p, encoding="utf-8").read()
 
-# 1. remove the orphaned PRODUCT DATUM docstring (it now precedes a doc-comment)
-old_doc = """/-- **THE PRODUCT DATUM AT n = 6 s = 2, THE SIG LEVEL (PROVEN):** every
-cert-correct census-product
-pair is IN the emitted sample \u2014 the generator's exact enumeration datum. -/
-"""
-if old_doc not in t:
-    # try a looser match: find the docstring block by its opening line
+# 1. remove the orphaned PRODUCT DATUM docstring (may already be removed)
+try:
     i = t.find("/-- **THE PRODUCT DATUM AT n = 6 s = 2, THE SIG LEVEL (PROVEN):**")
-    assert i >= 0, "docstring not found"
-    j = t.find("-/", i) + 2
-    old_doc = t[i:j]
-t = t.replace(old_doc + "\n", "", 1)
+    if i >= 0:
+        i2 = t.find("/-- **THE WINDOW'S COMPLETENESS")
+        if i2 >= 0 and i2 < i:
+            i = i2
+        j = t.find("-/", i) + 2
+        t = t.replace(t[i:j] + "\n", "", 1)
+        print("docstring removed")
+    else:
+        print("docstring already absent (ok)")
+except AssertionError:
+    pass
 
 # 2. the and_eq_true name: Bool.and_eq_true_iff.mp
 t = t.replace("Bool.and_eq_true.mp dodge6s1_check_true", "Bool.and_eq_true_iff.mp dodge6s1_check_true")

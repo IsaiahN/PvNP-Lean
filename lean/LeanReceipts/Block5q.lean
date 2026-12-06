@@ -40,9 +40,7 @@ def WindowLift (cert : List (List Bool)) (s w n : Nat) (heads : List MidRich)
       (∀ a : List Bool, a.length = n →
         evalRich (pairCirc g' rest') a = evalRich (pairCirc g rest) a)
 
-/-- **THE WINDOW'S COMPLETENESS (hypothesis-form at the general window; the
-emitted class = the census's (F)-class):** every cert-correct census-product
-pair is IN the emitted sample — the generator's exact enumeration datum. -/
+
 -- WinComplete is supplied by ProbeMach (extracted there).
 
 /-- **THE FRAGMENT MISCLASSIFICATION OBLIGATION** (the per-point form at the
@@ -70,6 +68,25 @@ def dodge6s1_check : Bool :=
 
 theorem dodge6s1_check_true : dodge6s1_check = true := by decide
 
+theorem dodge6s1_supp :
+    richSupportW (pairCirc dodge6s1_head (Ac0Rich.mk [dodge6s1_rest])) 2 := by
+  intro g' hg'
+  simp [Ac0Rich.gates, pairCirc] at hg'
+  rcases hg' with rfl | rfl
+  · simp [dodge6s1_head, G2] <;> omega
+  · simp [dodge6s1_rest, G2] <;> omega
+
+theorem dodge6s1_wid :
+    richWidth 6 (pairCirc dodge6s1_head (Ac0Rich.mk [dodge6s1_rest])) := by
+  intro g' hg' i hi
+  simp [Ac0Rich.gates, pairCirc] at hg'
+  rcases hg' with rfl | rfl
+  · simp [dodge6s1_head, G2] at hi
+    omega
+  · simp [dodge6s1_rest, G2] at hi
+    omega
+
+
 theorem dodge6s1_neg :
     richSize (Ac0Rich.mk [dodge6s1_rest]) = 1 ∧
     B5F.defeats3 cert6s1 (pairCirc dodge6s1_head (Ac0Rich.mk [dodge6s1_rest])) ∧
@@ -78,7 +95,7 @@ theorem dodge6s1_neg :
   have hsplit : (cert6s1.all (fun a => evalRich (pairCirc dodge6s1_head
       (Ac0Rich.mk [dodge6s1_rest])) a == satOfBits a)) = true ∧
     (evalRich (pairCirc dodge6s1_head (Ac0Rich.mk [dodge6s1_rest])) p6s1 == satOfBits p6s1) = true :=
-    Bool.and_eq_true.mp dodge6s1_check_true
+    Bool.and_eq_true_iff.mp dodge6s1_check_true
   have hd : B5F.defeats3 cert6s1 (pairCirc dodge6s1_head (Ac0Rich.mk [dodge6s1_rest])) := by
     intro a ha
     exact beq_iff_eq.mp
@@ -96,7 +113,7 @@ fragment misclassification fails at the s = 1 rung (the boundary named). -/
 theorem dodge6s1_neg_frag : ¬ MisclassAtPF cert6s1 1 2 6 p6s1 := by
   intro h
   exact absurd dodge6s1_neg.2.2.1
-    (h dodge6s1_head (Ac0Rich.mk [dodge6s1_rest]) rfl (by decide) (by decide)
+    (h dodge6s1_head (Ac0Rich.mk [dodge6s1_rest]) rfl dodge6s1_supp dodge6s1_wid
       ⟨rfl, dodge6s1_neg.2.1⟩)
 
 /-- **THE BANKED DODGING PAIR at n = 8 s = 1** (the same exhibit form; 72
@@ -112,6 +129,25 @@ def dodge8s1_check : Bool :=
 
 theorem dodge8s1_check_true : dodge8s1_check = true := by decide
 
+theorem dodge8s1_supp :
+    richSupportW (pairCirc dodge8s1_head (Ac0Rich.mk [dodge8s1_rest])) 2 := by
+  intro g' hg'
+  simp [Ac0Rich.gates, pairCirc] at hg'
+  rcases hg' with rfl | rfl
+  · simp [dodge8s1_head, G2] <;> omega
+  · simp [dodge8s1_rest, G2] <;> omega
+
+theorem dodge8s1_wid :
+    richWidth 6 (pairCirc dodge8s1_head (Ac0Rich.mk [dodge8s1_rest])) := by
+  intro g' hg' i hi
+  simp [Ac0Rich.gates, pairCirc] at hg'
+  rcases hg' with rfl | rfl
+  · simp [dodge8s1_head, G2] at hi
+    omega
+  · simp [dodge8s1_rest, G2] at hi
+    omega
+
+
 theorem dodge8s1_neg :
     richSize (Ac0Rich.mk [dodge8s1_rest]) = 1 ∧
     B5F.defeats3 cert8s1 (pairCirc dodge8s1_head (Ac0Rich.mk [dodge8s1_rest])) ∧
@@ -120,7 +156,7 @@ theorem dodge8s1_neg :
   have hsplit : (cert8s1.all (fun a => evalRich (pairCirc dodge8s1_head
       (Ac0Rich.mk [dodge8s1_rest])) a == satOfBits a)) = true ∧
     (evalRich (pairCirc dodge8s1_head (Ac0Rich.mk [dodge8s1_rest])) p8s1 == satOfBits p8s1) = true :=
-    Bool.and_eq_true.mp dodge8s1_check_true
+    Bool.and_eq_true_iff.mp dodge8s1_check_true
   have hd : B5F.defeats3 cert8s1 (pairCirc dodge8s1_head (Ac0Rich.mk [dodge8s1_rest])) := by
     intro a ha
     exact beq_iff_eq.mp
@@ -136,7 +172,7 @@ theorem dodge8s1_neg :
 theorem dodge8s1_neg_frag : ¬ MisclassAtPF cert8s1 1 2 8 p8s1 := by
   intro h
   exact absurd dodge8s1_neg.2.2.1
-    (h dodge8s1_head (Ac0Rich.mk [dodge8s1_rest]) rfl (by decide) (by decide)
+    (h dodge8s1_head (Ac0Rich.mk [dodge8s1_rest]) rfl dodge8s1_supp dodge8s1_wid
       ⟨rfl, dodge8s1_neg.2.1⟩)
 
 /-- **THE DATUM'S CONSUMPTION (PROVEN):** the window's PRODUCT datum (dodge =

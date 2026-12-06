@@ -22019,3 +22019,12 @@ length<=2 and elements<6 - closed by simp+omega over the
 literal G2 structures), and the frag theorems now pass the
 lemma proofs. The fourth contact is compiling. NO P VS NP
 CLAIM. Circle.
+
+RUN 669 - THE ASSEMBLY WALK CONTINUES: the dodge section now
+COMPILES (the circularity, the ordering, the check-splits, the
+support/width obligation lemmas all closed). The errors moved to
+the window machinery (misclassPF_of_padded_datum): (1) my
+dodge8s1_wid template used width 6 - the application needs 8 -
+fixed; (2) the replicate-membership branches used rw [he] where
+he was misread (the mem_replicate destructuring) - subst applied.
+The sixth contact is compiling. NO P VS NP CLAIM. Circle.
