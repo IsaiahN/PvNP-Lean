@@ -6,6 +6,7 @@ import LeanReceipts.B5QS2Coverage6s3
 import LeanReceipts.B5QS2Coverage8s3
 import LeanReceipts.B5QS2Scan8s2
 import LeanReceipts.B5QS2Scan8s3
+import LeanReceipts.Block5q
 
 /- B5QCensusBoundary: THE BOUNDARY TERM (the WATSON's prescribed mint,
 Run 719's validated shape). The first-class definition: the census
