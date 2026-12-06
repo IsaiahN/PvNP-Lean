@@ -138,7 +138,7 @@ theorem dodge8s1_supp :
   · simp [dodge8s1_rest, G2] <;> omega
 
 theorem dodge8s1_wid :
-    richWidth 6 (pairCirc dodge8s1_head (Ac0Rich.mk [dodge8s1_rest])) := by
+    richWidth 8 (pairCirc dodge8s1_head (Ac0Rich.mk [dodge8s1_rest])) := by
   intro g' hg' i hi
   simp [Ac0Rich.gates, pairCirc] at hg'
   rcases hg' with rfl | rfl
@@ -206,7 +206,7 @@ theorem misclassPF_of_padded_datum
     rcases hgg with hgg | hgg
     · exact hsupp gg (List.mem_cons.mpr (Or.inl hgg))
     · rcases List.mem_replicate.mp hgg with ⟨he, _⟩
-      rw [he]
+      subst he
       exact hc0w
   have hwidthPad : richWidth n (pairCirc g (Ac0Rich.mk (padTo c0 rest.gates s))) := by
     intro gg hgg i hi
@@ -214,7 +214,7 @@ theorem misclassPF_of_padded_datum
     rcases hgg with hgg | hgg
     · exact hwidth gg (List.mem_cons.mpr (Or.inl hgg)) i hi
     · rcases List.mem_replicate.mp hgg with ⟨he, _⟩
-      rw [he] at hi
+      subst he
       exact hc0width i hi
   have hFpad : B5F.defPairF3 cert s g (Ac0Rich.mk (padTo c0 rest.gates s)) :=
     ⟨hsizePad, fun a ha => by

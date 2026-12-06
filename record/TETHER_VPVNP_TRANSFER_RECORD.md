@@ -22028,3 +22028,10 @@ dodge8s1_wid template used width 6 - the application needs 8 -
 fixed; (2) the replicate-membership branches used rw [he] where
 he was misread (the mem_replicate destructuring) - subst applied.
 The sixth contact is compiling. NO P VS NP CLAIM. Circle.
+
+RUN 670 - THE PATCH DISCIPLINE UPGRADED: two guessed-text patches
+crashed on the assert (no writes, no corruption - the assert
+guard worked as designed); the third patch locates by CONTENT
+with neighbor verification (no text guessing) - the wid literal
+8 and the replicate-branch subst applied. The seventh contact is
+compiling. NO P VS NP CLAIM. Circle.
