@@ -22438,3 +22438,14 @@ negative banked as theorems (grpScan8s2_false,
 dodgePair8s2_exists - in flight), never deleted. NOT A CLAIM
 about P vs NP - a reading of the instrument at one window. NO P
 VS NP CLAIM. Circle.
+
+RUN 705 - THE 6s3 COVERAGE CERTIFIED (B5QS2Coverage6s3: exit 0,
+olean verified, 0.2 min): the triple-level componentwise-OR
+decomposition (sigRow6s3_restOf - the 6s3 analog of the
+certified row-algebra) + the flattened-nested-exists index
+decomposition (the simp only mem_flatMap flattens the nested
+exists into one five-component obtain - the lesson banked). THE
+4.4M-CLASS HAZARD EVAPORATED (the structural route - the
+row-algebra's application, no enumeration). THE 6s3 DATUM'S
+REMAINDER: the triple-OR scan truth + the wiring. The 8s2
+scan theorem still compiling. NO P VS NP CLAIM. Circle.
