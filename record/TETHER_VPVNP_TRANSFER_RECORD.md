@@ -21888,3 +21888,10 @@ Snd side: 15/24 segments (the remaining ~9 drain within minutes),
 then the Snd LF final (F6s3_sound_true, the sixth). Then: the
 umbrella -> Block5q.lean -> ProbeAxioms. NO P VS NP CLAIM.
 Circle.
+
+RUN 656 - THE HOURLY BEAT: Snd 18/24 BL segments; the Err LF
+final compiling (45+ min - the 8-way CPU contention: the old
+T-leans + the Snd lanes share the machine; as the BL lanes drain
+the contention drops). The sequence: the Snd segments drain ->
+the Snd LF final -> the umbrella -> Block5q.lean -> ProbeAxioms.
+NO P VS NP CLAIM. Circle.
