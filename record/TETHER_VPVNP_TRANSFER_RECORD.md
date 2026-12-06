@@ -22545,3 +22545,12 @@ PROBE'S STATUS: the statement bound, the refutation bridge
 certified - the probe's RUN (the counterexample search or the
 w=3 datum's proof) is the remaining instrument. NO P VS NP
 CLAIM. Circle.
+
+RUN 711b - THE 8s3 SCAN LANDED (subagent 2): B5QS2Scan8s3
+exit 0, olean verified - THE 8s3 WINDOW'S SCAN TRUTH CERTIFIED.
+The falsifier search's second family-change probe: the (8,3)
+window's scan VERDICT READ. The banked-negative check: the
+subagent's report will say which form (true = the datum-shape
+holds at (8,3); false = the second banked negative). The U_CERT
+prep + the falsifier probe landed earlier. The fleet: 5 lanes
+alive. NO P VS NP CLAIM. Circle.
