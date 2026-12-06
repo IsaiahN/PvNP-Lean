@@ -22762,3 +22762,15 @@ a uniform proof at all windows (the split unnecessary) or a
 dodger inside an n=6 window (re-census per the S1S/S2S lesson
 that the naive parameter mislocates boundaries). NO P VS NP
 CLAIM. Circle.
+
+RUN 716c - THE POST-RESTART FLEET: 7 leans alive (the batch
+rebuild + the subagent lanes): the 8s3 scan (2 processes - the
+subagent 2 and the batch), the 6s3Full (2 processes - the
+subagent 6 and the batch), the Chunk3, the Datum8s2Base (the
+subagent 4), the KernelShareProbe2 (subagent 4's
+kernel-check). 32.2 GB free - the envelope holds (7 x 2-4 GB
+~ 18 GB, the floor safe). THE PARALLEL LANES AT FULL
+DISPATCH. The pieces remaining to RUN: the batch's serial
+queue (the boundary term -> the chunks -> the datums) + the
+subagent lanes' fixes (the 6s3Full's error list, the 8s2
+wiring's build). NO P VS NP CLAIM. Circle.

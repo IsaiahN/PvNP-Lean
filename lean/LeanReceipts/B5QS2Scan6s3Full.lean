@@ -25,12 +25,19 @@ THE SCALABLE REST GROUPS: restGroups6s3's element set is the SAME as
 orTriples6s3's (the certified 6s3 coverage's closure), but the raw
 164^3 = 4410944-row enumeration cannot be decided on (the kernel's
 eraseDups over 4.41M rows is out of budget). Since the rows are
-length-6 Bool lists, there are at most 64 distinct rows: the scan is
-computed over the DEDUPED pair-OR rows (164^2 = 26896, cheap) OR-ed
-with the deduped head rows. The mem lemma mem_restGroups6s3 pins every
-triple-OR row (hence every rest class member's sig row, by the
-certified sigRow6s3_restOf) into restGroups6s3 — the direction the
-coverage + the scan's extraction consume. NO P VS NP CLAIM. -/
+length-6 Bool lists, there are at most 64 distinct rows: the groups
+are computed over the DEDUPED head rows (the probe's measured 34
+distinct census rows) — the pair groups (34^2 = 1156 raw rows, the
+orTriples6s3 pair level deduped), then the pair groups OR-ed with the
+head groups, deduped. Element set = orTriples6s3's: every triple-OR
+row = the pair-OR of its first two census rows' head rows with its
+third census row's head row (each census row is a head group by the
+dedup's membership), and every rest-group element is such a triple-OR
+row (a head row IS a census row of some gate). The mem lemma
+mem_restGroups6s3 pins every triple-OR row (hence every rest class
+member's sig row, by the certified sigRow6s3_restOf) into
+restGroups6s3 — the direction the coverage + the scan's extraction
+consume. NO P VS NP CLAIM. -/
 
 namespace B5Q
 
@@ -159,15 +166,11 @@ theorem compatS63_split (hs rs : List Bool) :
 rows. -/
 def headGroups6s3 : List (List Bool) := (censusClass6.map censusRow6s3).eraseDups
 
-/-- The pair-OR rows at the 6s3 window: the census rows' pairwise ORs
-(the 164^2 = 26896 raw rows). -/
-def orPairs6s3 : List (List Bool) :=
-  (List.range censusClass6.length).flatMap (fun i =>
-    (List.range censusClass6.length).map (fun j =>
-      orRow6s3 (censusRow6s3 (atG censusClass6 i)) (censusRow6s3 (atG censusClass6 j))))
-
-/-- The deduped pair-OR rows (at most 64 distinct length-6 rows). -/
-def pairGroups6s3 : List (List Bool) := orPairs6s3.eraseDups
+/-- The deduped pair-OR rows at the 6s3 window: the head rows' pairwise
+ORs, deduped (34^2 = 1156 raw rows; at most 64 distinct length-6
+rows) — the orTriples6s3 pair level, deduped. -/
+def pairGroups6s3 : List (List Bool) :=
+  (headGroups6s3.flatMap (fun a => headGroups6s3.map (fun b => orRow6s3 a b))).eraseDups
 
 /-- The rest rows' groups at the 6s3 window: the triple-OR closure's
 DISTINCT rows — the pair groups OR-ed with the head groups, deduped.
@@ -179,21 +182,24 @@ def restGroups6s3 : List (List Bool) :=
 /-- Every census row at an in-bounds index is a head group. -/
 theorem headRow6s3_mem (t : Nat) (ht : t < censusClass6.length) :
     censusRow6s3 (atG censusClass6 t) ∈ headGroups6s3 := by
-  apply List.mem_eraseDups.mpr
-  apply List.mem_map.mpr
-  exact ⟨atG censusClass6 t, getD_mem censusClass6 G0 t ht, rfl⟩
+  have h0 : censusRow6s3 (atG censusClass6 t) ∈ censusClass6.map censusRow6s3 := by
+    apply List.mem_map.mpr
+    exact ⟨atG censusClass6 t, getD_mem censusClass6 G0 t ht, rfl⟩
+  exact List.mem_eraseDups.mpr h0
 
-/-- Every pair-OR row at in-bounds indices is a pair group. -/
+/-- Every pair-OR row of census rows is a pair group. -/
 theorem pairRow6s3_mem (i j : Nat) (hi : i < censusClass6.length)
     (hj : j < censusClass6.length) :
     orRow6s3 (censusRow6s3 (atG censusClass6 i)) (censusRow6s3 (atG censusClass6 j))
       ∈ pairGroups6s3 := by
-  apply List.mem_eraseDups.mpr
-  rw [orPairs6s3]
-  apply List.mem_flatMap.mpr
-  refine ⟨i, List.mem_range.mpr hi, ?_⟩
-  apply List.mem_map.mpr
-  refine ⟨j, List.mem_range.mpr hj, rfl⟩
+  have h0 : orRow6s3 (censusRow6s3 (atG censusClass6 i))
+      (censusRow6s3 (atG censusClass6 j))
+      ∈ headGroups6s3.flatMap (fun a => headGroups6s3.map (fun b => orRow6s3 a b)) := by
+    apply List.mem_flatMap.mpr
+    refine ⟨censusRow6s3 (atG censusClass6 i), headRow6s3_mem i hi, ?_⟩
+    apply List.mem_map.mpr
+    exact ⟨censusRow6s3 (atG censusClass6 j), headRow6s3_mem j hj, rfl⟩
+  exact List.mem_eraseDups.mpr h0
 
 /-- Every triple-OR row at in-bounds indices is a rest group (the
 direction the coverage + the scan's extraction consume). -/
@@ -202,14 +208,16 @@ theorem mem_restGroups6s3 (i j k : Nat) (hi : i < censusClass6.length)
     orRow6s3 (orRow6s3 (censusRow6s3 (atG censusClass6 i))
       (censusRow6s3 (atG censusClass6 j))) (censusRow6s3 (atG censusClass6 k))
       ∈ restGroups6s3 := by
-  apply List.mem_eraseDups.mpr
-  rw [restGroups6s3]
-  apply List.mem_flatMap.mpr
-  refine ⟨orRow6s3 (censusRow6s3 (atG censusClass6 i))
-    (censusRow6s3 (atG censusClass6 j)), ?_, ?_⟩
-  · exact pairRow6s3_mem i j hi hj
-  · apply List.mem_map.mpr
-    exact ⟨censusRow6s3 (atG censusClass6 k), headRow6s3_mem k hk, rfl⟩
+  have h0 : orRow6s3 (orRow6s3 (censusRow6s3 (atG censusClass6 i))
+      (censusRow6s3 (atG censusClass6 j))) (censusRow6s3 (atG censusClass6 k))
+      ∈ pairGroups6s3.flatMap (fun p => headGroups6s3.map (fun h => orRow6s3 p h)) := by
+    apply List.mem_flatMap.mpr
+    refine ⟨orRow6s3 (censusRow6s3 (atG censusClass6 i))
+      (censusRow6s3 (atG censusClass6 j)), ?_, ?_⟩
+    · exact pairRow6s3_mem i j hi hj
+    · apply List.mem_map.mpr
+      exact ⟨censusRow6s3 (atG censusClass6 k), headRow6s3_mem k hk, rfl⟩
+  exact List.mem_eraseDups.mpr h0
 
 /-! ### The scan -/
 
