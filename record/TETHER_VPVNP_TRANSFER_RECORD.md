@@ -22252,3 +22252,21 @@ s2 port supplies the base). DECIDES/HOURS/PRIOR CASE/ANALOGUE/
 LIMIT recorded per the seat header. Reversed by: a certified
 negative at some scale, or the theorem landing. NO P VS NP
 CLAIM. Circle.
+
+RUN 694 - THE INVENTORY CLOSED: the remaining questions teth-
+ered. THE ONE UNTETHERED ITEM (the window theorems'
+Classical.choice) WATSONED: Fig 6:26 (the choice grants access,
+a frame-gaining-access) + Fig 9:60 (a filter question, not a
+witness question) + the WORLD corroboration (Flyspeck's HOL
+Light kernel carries infinity/extensionality/choice - the
+community standard; the constructive analogue exists and
+constructive_sel_from_intersection_frag is ALREADY PROVEN in
+our closure). VERDICT: the choice is a NAMED LEGITIMATE
+DEPENDENCY, not a defect - the heavy theorems stay choice-free
+(the ledger's distinction is the honest record); the choice-free
+restatement is OPTIONAL (DECIDES: thread it only if the
+constructive sel threads cheaply - measure first; PARK if it
+demands new machinery). THE INVENTORY NOW CLOSES: every open
+item is an experiment with a set header, a standing discipline,
+or a named-and-parked hygiene option. NO P VS NP CLAIM.
+Circle.
