@@ -22160,3 +22160,10 @@ RUN 685 - THE ALL-FORM FIXES: F6s2_all_bne rebuilt on all_eq_true
 no all_congr metas); the routeB_window_step hcorrect args: the
 .all form unfolded via List.all_eq_true.mp (7 call sites). The
 19th contact is compiling. NO P VS NP CLAIM. Circle.
+
+RUN 686 - THE DECLARATION ORDER FIXED: the ProdDodgeFree6s2 def
+and the four c0 lemmas landed AFTER their first consumer (the
+insert anchored on hF1, but misclassAtPF_supplied_win6s2 sits
+before it) - the whole block moved before
+misclassAtPF_supplied_win6s2. The 20th contact is compiling.
+NO P VS NP CLAIM. Circle.

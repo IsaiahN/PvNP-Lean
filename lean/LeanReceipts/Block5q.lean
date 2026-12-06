@@ -446,16 +446,6 @@ theorem misclassAtP_supplied_win6s2 (hcomplete6s2 : WinComplete6s2) :
 the fragment misclassification at the entering point, at the datum's own rung —
 the corrected intersection's bank consumed (the kernel-checked census-product
 scan `prodDodgeFree6s2_eval`). -/
-theorem misclassAtPF_supplied_win6s2
-    (hprod2 : ProdDodgeFree6s2)
-    (hlift2 : WindowLift cert6s2 2 2 6 censusClass6 restClass6s2) :
-    MisclassAtPF cert6s2 2 2 6 p6 :=
-  (misclassPF_of_padded_datum cert6s2 2 2 6 p6 censusClass6 restClass6s2
-    c0gate6 c0gate6_false c0gate6_supp c0gate6_wid cert6s2_len p6_len p6_off
-    hprod2 hlift2) 2 (Nat.le_refl 2)
-
-/-- The rung-1 half of the datum: the ≤2-rest class covers the rung-1 (F)-pairs
-via the absorbed-gate padding (r = 1 ≤ s = 2). -/
 def ProdDodgeFree6s2 : Prop :=
   ProdDodgeFree cert6s2 2 p6 censusClass6 restClass6s2
 
@@ -471,6 +461,18 @@ theorem c0gate8_supp : c0gate8.wires.length ≤ 2 := by
 
 theorem c0gate8_wid : ∀ i ∈ c0gate8.wires, i < 8 := by
   simp [c0gate8, G0c]
+
+
+theorem misclassAtPF_supplied_win6s2
+    (hprod2 : ProdDodgeFree6s2)
+    (hlift2 : WindowLift cert6s2 2 2 6 censusClass6 restClass6s2) :
+    MisclassAtPF cert6s2 2 2 6 p6 :=
+  (misclassPF_of_padded_datum cert6s2 2 2 6 p6 censusClass6 restClass6s2
+    c0gate6 c0gate6_false c0gate6_supp c0gate6_wid cert6s2_len p6_len p6_off
+    hprod2 hlift2) 2 (Nat.le_refl 2)
+
+/-- The rung-1 half of the datum: the ≤2-rest class covers the rung-1 (F)-pairs
+via the absorbed-gate padding (r = 1 ≤ s = 2). -/
 theorem hF1_of_datum6s2
     (hprod2 : ProdDodgeFree6s2)
     (hlift1 : WindowLift cert6s2 1 2 6 censusClass6 (gatesAsRests censusClass6))
