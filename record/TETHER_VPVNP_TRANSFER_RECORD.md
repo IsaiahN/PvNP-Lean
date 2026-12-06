@@ -21909,3 +21909,16 @@ not slow; left running per the no-kill rule); the Snd LF lean
 ACTIVE (it replayed the 24-BL chain ~45 min, now elaborating).
 The sequence stands: both LF finals -> the umbrella ->
 Block5q.lean -> ProbeAxioms. NO P VS NP CLAIM. Circle.
+
+RUN 659 - THE DEAD-END IMPORTS FIXED (the user's question caught
+it): the T-form artifacts (B5QFixF6s3*T0-T23 and the two T-final
+files) are referenced by NOTHING in the live graph - the
+umbrella was already re-pointed to the LF finals, but
+Block5q.lean still imported the two T-final modules (which hang
+off the doomed chained route). Block5q now imports the LF finals
+(B5QFixF6s3ErrLF/SndLF) - verified, no BOM. The T-leans grind on
+under the no-kill rule; if their oleans ever land they are
+unused receipts (banked, not deleted). The live graph: the defs +
+the 18 chunk files + ProbeMach/forall_trans/B5QInsts/B5QTakeSplit
++ the 48 BL segments + the 2 LF finals + the umbrella + Block5q.
+NO P VS NP CLAIM. Circle.

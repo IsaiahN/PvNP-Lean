@@ -2,8 +2,8 @@ import LeanReceipts.B5QDataDefsAll
 import LeanReceipts.B5QFixRestSig
 import LeanReceipts.B5QFixF6s2Err
 import LeanReceipts.B5QFixF6s2Snd
-import LeanReceipts.B5QFixF6s3Err
-import LeanReceipts.B5QFixF6s3Snd
+import LeanReceipts.B5QFixF6s3ErrLF
+import LeanReceipts.B5QFixF6s3SndLF
 import LeanReceipts.B5QFixF6s3Val
 
 set_option maxHeartbeats 100000000
