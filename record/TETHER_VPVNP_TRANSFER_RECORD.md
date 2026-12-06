@@ -21955,3 +21955,17 @@ F6s3_err = true := v4e3lf_0. The Err family is done. THE ONLY
 KERNEL WORK REMAINING: the Snd LF final (F6s3_sound_true,
 actively elaborating) - then the umbrella -> Block5q.lean ->
 ProbeAxioms. NO P VS NP CLAIM. Circle.
+
+RUN 663 - THE VALIDATION PACKAGE PUBLISHED (validation_package.html
+- the four-axis skeleton: the receipt inventory with the exact
+statement slots, Axis I the independent kernel with the transport
+obligations, Axis II the statement-fidelity checklist (the
+scoping, the quantifier order, the definitional transparency, the
+negation structure, the soundness pairing, the gap audit), Axis
+III the falsifier checks (resist6s2_l2_exhibited - the 577
+exhibit, the 22-rep diagnostic; the falsifier-neighborhood map
+slot), Axis IV the filters-are-never-verdicts ledger; the
+provenance chain; the open items: G4/U_CERT, the frontier, the
+terminal receipt). THE SND LF FINAL STILL ELABORATING (143.8
+CPU-min, 16.2 GB - genuine work, climbing). NO P VS NP CLAIM.
+Circle.
