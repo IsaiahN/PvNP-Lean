@@ -137,5 +137,16 @@ theorem names → the umbrella → the assembly → the axiom audit
 by olean existence; every beat stamped and pushed.</p>
 
 <p><i>— the PvNP receipts working log, run 661</i></p>
+
+<h2>15. The night's further laws (the assembly walk)</h2>
+<table>
+<tr><th>the law</th><th>the fix</th></tr>
+<tr><td><b>The mem_replicate order:</b> <code>List.mem_replicate : b ∈ List.replicate n a ↔ n ≠ 0 ∧ b = a</code> — the components are (ne0, eq), reversed from intuition</td><td>destructure ⟨_hne, he⟩ and <code>subst he</code></td></tr>
+<tr><td><b>The subst-direction rule:</b> <code>subst</code> eliminates the wrong variable when both sides are locals (the outer var can vanish) — and the goal may not mention the eliminated name</td><td>never subst what can be passed — name the equation and apply the lemma to the substituted variable; or <code>rw [he] at h</code></td></tr>
+<tr><td><b>The unicode-typo law:</b> a generated replacement wrote U+27E2 (dashed angle) for U+27E8 (angle) — the parse error is at the mangled line, not the cause</td><td>assert the replacement's exact character; grep the mangling</td></tr>
+<tr><td><b>The witness-order law:</b> an ∃-witness's components bind in the def's declared order — passing the rung in the width slot surfaces only where rung ≠ width</td><td>read the def before writing the witness tuple</td></tr>
+<tr><td><b>The group-scan discovery:</b> the census-product scan ran over the FIRE-SET GROUPS (34×54), not the 1.1M-pair product — the decompose-then-enumerate pattern kept the O(n²) hazard from existing</td><td>decompose the scan's domain before scaling its enumeration</td></tr>
+<tr><td><b>The eq-not-iff law:</b> some lemmas are stated as Eq-of-Bools ((x != false) = (x == true)), not Iff — .mp/.mpr don't apply</td><td>use @-application for the pointwise instance, or rewrite the proposition directly</td></tr>
+</table>
 </body>
 </html>

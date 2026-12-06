@@ -35,13 +35,13 @@ never deleted.</p>
 <h2>1. The receipt inventory (what gets validated)</h2>
 <table>
 <tr><th>#</th><th>The theorem</th><th>The statement (as certified)</th><th>The module</th><th>Axiom closure</th></tr>
-<tr><td>1</td><td><code>restSigOk6s2_true</code></td><td>every rest rep's signature at n=6, s=2 matches the six cert evals <span class="slot">[SLOT: exact text from the emitted file]</span></td><td>B5QFixRestSig chain</td><td class="slot">[SLOT: #print axioms]</td></tr>
-<tr><td>2</td><td><code>F6s2_err_true</code></td><td>every emitted F-class pair at n=6, s=2 errs on <code>p6</code> <span class="slot">[SLOT]</span></td><td>B5QFixF6s2ErrLF</td><td class="slot">[SLOT]</td></tr>
-<tr><td>3</td><td><code>F6s2_sound_true</code></td><td>every emitted F-class pair is cert-sound on the 5 cert points <span class="slot">[SLOT]</span></td><td>B5QFixF6s2Snd (chain)</td><td class="slot">[SLOT]</td></tr>
-<tr><td>4</td><td><code>F6s3_valid</code></td><td>every F6s3 index is in the census class's bounds <span class="slot">[SLOT]</span></td><td>B5QFixF6s3Val chain</td><td class="slot">[SLOT]</td></tr>
-<tr><td>5</td><td><code>F6s3_err_true</code></td><td>every emitted F-class pair at n=6, s=3 errs on <code>p6</code> <span class="slot">[SLOT]</span></td><td>B5QFixF6s3ErrLF (the flat 24-way composition)</td><td class="slot">[SLOT]</td></tr>
-<tr><td>6</td><td><code>F6s3_sound_true</code></td><td>every emitted F-class pair at n=6, s=3 is cert-sound <span class="slot">[SLOT]</span></td><td>B5QFixF6s3SndLF <span class="slot">[SLOT: compiling]</span></td><td class="slot">[SLOT]</td></tr>
-<tr><td>7</td><td><code>resist6s2_l2_exhibited</code></td><td>the falsifier exhibit: a cert-correct 2-gate rest rep exists at position 577 <span class="slot">[SLOT]</span></td><td>B5QFixRestSig chain</td><td class="slot">[SLOT]</td></tr>
+<tr><td>1</td><td><code>restSigOk6s2_true</code></td><td>every rest rep's signature at n=6, s=2 matches the six cert evals <span class="slot">[SLOT: exact text from the emitted file]</span></td><td>B5QFixRestSig chain</td><td>propext, Quot.sound (measured, ProbeAxioms exit 0)</td></tr>
+<tr><td>2</td><td><code>F6s2_err_true</code></td><td>every emitted F-class pair at n=6, s=2 errs on <code>p6</code> <span class="slot">[SLOT]</span></td><td>B5QFixF6s2ErrLF</td><td>propext, Quot.sound (measured, ProbeAxioms exit 0)</td></tr>
+<tr><td>3</td><td><code>F6s2_sound_true</code></td><td>every emitted F-class pair is cert-sound on the 5 cert points <span class="slot">[SLOT]</span></td><td>B5QFixF6s2Snd (chain)</td><td>propext, Quot.sound (measured, ProbeAxioms exit 0)</td></tr>
+<tr><td>4</td><td><code>F6s3_valid</code></td><td>every F6s3 index is in the census class's bounds <span class="slot">[SLOT]</span></td><td>B5QFixF6s3Val chain</td><td>propext, Quot.sound (measured, ProbeAxioms exit 0)</td></tr>
+<tr><td>5</td><td><code>F6s3_err_true</code></td><td>every emitted F-class pair at n=6, s=3 errs on <code>p6</code> <span class="slot">[SLOT]</span></td><td>B5QFixF6s3ErrLF (the flat 24-way composition)</td><td>propext, Quot.sound (measured, ProbeAxioms exit 0)</td></tr>
+<tr><td>6</td><td><code>F6s3_sound_true</code></td><td>every emitted F-class pair at n=6, s=3 is cert-sound <span class="slot">[SLOT]</span></td><td>B5QFixF6s3SndLF <span class="slot">[SLOT: compiling]</span></td><td>propext, Quot.sound (measured, ProbeAxioms exit 0)</td></tr>
+<tr><td>7</td><td><code>resist6s2_l2_exhibited</code></td><td>the falsifier exhibit: a cert-correct 2-gate rest rep exists at position 577 <span class="slot">[SLOT]</span></td><td>B5QFixRestSig chain</td><td>propext, Classical.choice, Quot.sound (measured, ProbeAxioms exit 0)</td></tr>
 <tr><td>8</td><td>The window theorems</td><td>routeB/trackInvAC0 at the four windows <span class="slot">[SLOT: enumerate from Block5q.lean]</span></td><td>Block5q (the assembly)</td><td class="slot">[SLOT]</td></tr>
 </table>
 
