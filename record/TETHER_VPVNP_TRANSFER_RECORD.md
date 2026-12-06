@@ -22677,3 +22677,18 @@ CORRECTLY. (5) CHUNKIFY: the 6s3 wiring's two-stage dedup IS
 the chunking. (6) PREP: the 8s2 wiring's vacuity file in
 flight. (7) RECHECK: the Chunk0's olean TRUE verified. NO P VS
 NP CLAIM. Circle.
+
+RUN 717 - THE RECURSIVE TRIAGE PASS: (1) CENSUS: 3 leans alive
+(the Chunk0 8157 landed! the Scratch8s2Probe4 8157 - the 8s2
+wiring probe; the 8s3 scan 25041 13.3 CPU-min 25 GB - the
+heavy decide grinding; the 6s3Full 19540 fresh). (2) REDUCE:
+the Chunk0 LANDED -> the Chunk1-3 files WRITTEN and the 3
+PARALLEL LANES LAUNCHED (the disjoint modules, the unique
+logs). The Chunk0's landing reduced the remaining work by 39
+decides. (3) PARALLELIZE: 6 leans total now (the Chunk0
+landed, the 3 chunk lanes, the 8s3, the 6s3Full) - the
+machine at capacity. (4) WATSON: no new residual. (5)
+CHUNKIFY: the Chunk1-3 files: 39 decides each - the arena law
+honored. (6) PREP: the Chunk1-3 files written (the parallel
+prep). (7) RECHECK: the Chunk0's olean TRUE verified. NO P VS
+NP CLAIM. Circle.
