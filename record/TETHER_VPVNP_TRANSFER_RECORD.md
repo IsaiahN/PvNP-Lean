@@ -22331,3 +22331,16 @@ RESIDUAL UPDATE: ProdDodgeFree6s2 is NO LONGER
 hypothesis-form-pending - the datum is PROVEN; the remaining
 hypotheses are the WINDOW LIFTS (the never-proven lifts - the
 honest form at every window). NO P VS NP CLAIM. Circle.
+
+RUN 699 - THE SCAN-UNIVERSAL STATEMENT BOUND IN LEAN
+(B5QScanUniversal: exit 0, olean verified): CensusFamilyGenerated
+(the construction invariants - the statement's OWN residual, the
+sibling ports name them) + ProductScan (the group-scan's
+forall-form generalization) + the coverage lift => ScanUniversal
+(the supply-side universal). The sought-for shape is now an
+ORDINARY TERM in the certified closure (Fig 5:65-66) - the
+proof-residual is the measurement. THE PARALLEL LANES: (1) the
+6s3 datum campaign scoped (the sig-level compatS/pFireS are
+GENERIC - the 6s3 window needs its fire-set groups + its
+coverage + its bridges - the 6s2 walk is the template); (2) the
+falsifier probe spec next. NO P VS NP CLAIM. Circle.
