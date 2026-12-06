@@ -156,5 +156,18 @@ by olean existence; every beat stamped and pushed.</p>
 <tr><td><b>The avoided wall:</b> direct triple-OR enumeration over <code>headGroups6s3</code>'s unfolded form would have cost ~2.9G kernel steps — infeasible</td><td>the literal route lands both 6s3 scan tables at ~10M kernel steps each — the same shape as the 8s2 lane's calibrated 265k-pair decides</td></tr>
 </table>
 <p><i>— the PvNP receipts working log, run 721</i></p>
+<h2>17. The crash-era laws (the 0xFFFFFFFF wave and the fix-session harvest)</h2>
+<table>
+<tr><th>the law</th><th>the fix</th></tr>
+<tr><td><b>The crash-vs-error distinction:</b> exit code 0xFFFFFFFF (4294967295) with NO error text is a CRASH, not a compile error — today's wave killed 4 modules at a uniform 43s each; the real elaboration error hid underneath</td><td>diagnose by the exit code's shape: crashes are environmental (concurrency), errors have text; after a crash wave, rerun the module to surface the true error before patching anything</td></tr>
+<tr><td><b>The concurrency cap law:</b> lake's default parallelism is NOT the 3-4-lean cap — ~6 concurrent workers crashed 4 of 6; 2-3 distinct-module workers are safe</td><td>ONE lake call per module; rerun serially after any wave; never two workers on one module</td></tr>
+<tr><td><b>The two-writers law:</b> two lanes patching one source file concurrently append conflicting edits (the silify collision: ha2sil, hb2silsil)</td><td>one writer per module — patch + build back-to-back atomically; never run a stale-read patch pass after another writer touched the file</td></tr>
+<tr><td><b>The destructuring-role law:</b> after <code>List.mem_map.mp</code>, the obtain yields TWO memberships — the outer (mapped-list) and the inner (body, usually named …sil); the helper lemmas want the INNER one</td><td>pass the …sil component; the sibling of the mem_replicate order law and the witness-order law</td></tr>
+<tr><td><b>The side-condition-pinning law:</b> a rewrite lemma's side conditions UNIFY its implicit arguments — passing a condition for the wrong row silently rewrites the pattern into a term that never existed in the goal</td><td>read the goal's actual shape first (a raw <code>||</code> from an unfolded def is not an orRow application), then pair each condition with the row it certifies</td></tr>
+<tr><td><b>The eraseDupsBy cost law:</b> the kernel's <code>eraseDupsBy.loop</code> is WF-recursion re-filtering at every step — deduping a 1.5M-element closure ran 15+ min unfinished</td><td>dedup ONLY the small base list (298 rows); leave the closure levels raw (structural construction + one contains scan)</td></tr>
+<tr><td><b>The axiom-norm calibration:</b> core's simp-proven list lemmas (mem_eraseDups, all_eq_false) inject Classical.choice — the certified norm is [propext, Classical.choice, Quot.sound]; the table decides can be [propext]-pure</td><td>calibrate per-theorem against the campaign's certified norm; where the standard must tighten, the choice-free beq algebra route exists (the 6s3Full pattern)</td></tr>
+<tr><td><b>The beq injection hazard:</b> <code>beq_iff_eq.mp</code> injects Classical.choice on application even though the generic constant audits axiom-free (the synthesized LawfulBEq chain is classical)</td><td>the constructive <code>beqTrue_eq</code> elim (banked in B5QUcertLarge); audit per-theorem, never per-constant</td></tr>
+</table>
+<p><i>— the PvNP receipts working log, run 727</i></p>
 </body>
 </html>
