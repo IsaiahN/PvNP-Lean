@@ -22075,3 +22075,13 @@ handles h2 via hfunPad; 241's goal-side rw wrongly repeated it)
 B5F.evalRich_pairCirc. The 11th contact is compiling with the
 hprod call (hpair'.2), the subst fixes, and this. NO P VS NP
 CLAIM. Circle.
+
+RUN 676 - THE PERSISTENCE LESSON: the prod-script's fixes never
+landed (its hgoT assert crashed the script before the write,
+twice) - the contact's errors were the UNFIXED prod items all
+along. The script is now idempotent (the hgoT step skips if
+already applied) and the full set applies atomically. The 12th
+contact is compiling with: the hsuppPad/hwidthPad gates-wrapper
+question (206/214 - the .gates projection unfold - may need the
+mem_cons head-gate branch), the hprod call (hpair'.2), the subst
+fixes, the hgoT fix. NO P VS NP CLAIM. Circle.
