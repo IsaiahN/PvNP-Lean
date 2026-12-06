@@ -22737,3 +22737,28 @@ ordinary bound terms (the direction discipline - the question
 itself was an unbound shape); (7) the loop runs on the new
 reach (step 8: the reach drives the loop, not the library).
 NO P VS NP CLAIM. Circle.
+
+RUN 719 - THE WATSON BOUNDARY-TERM SEARCH COMPLETE (nine fields,
+all read from primary sources, cited): THE VALIDATED SHAPE FOR
+CensusBoundary: (1) stated on the FAMILY'S OWN MEMBERS, not on
+the parameter's magnitude (Kuratowski, Seese, Rice, Galois -
+nobody defines the boundary as n <= k); (2) a containment/
+non-triviality EXISTENCE condition (the large side decided by
+EXHIBITING the forbidden configuration; the small side by the
+elimination/descent); (3) two methods, each provable once,
+parameterized (the AKS lesson: state the boundary so one check
+covers every rung - the g2_forced_leaf_supply_all_rungs
+already banked this shape); (4) the dichotomy IS the boundary
+term itself, with the middle named, never assumed empty
+(Ladner's warning; Rice's non-triviality = the campaign's own
+ErrDichotomy). THE MOST LIKELY DEFINITION: CensusBoundary n s
+:= DodgerFree (censusFamily n s) - no cert-correct member of
+the census family's generated closure errs-free at the
+entering point - stated as a first-class def over the FAMILY
+(a part, per Fig 12:104), not as n <= 7. THE THEOREM-SHAPED
+DELIVERABLE: CensusBoundary holds at (6,2) and (6,3); fails
+at (8,2) and (8,3), each side kernel-certified. REVERSED BY:
+a uniform proof at all windows (the split unnecessary) or a
+dodger inside an n=6 window (re-census per the S1S/S2S lesson
+that the naive parameter mislocates boundaries). NO P VS NP
+CLAIM. Circle.
