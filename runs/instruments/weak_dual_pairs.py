@@ -228,12 +228,59 @@ def main():
         run_window_n12()
     elif window == "n10":
         run_window_n10()
+    elif window == "n16":
+        run_window_n16()
     elif window == "all":
         run_window_n12()
         run_window_n10()
     else:
-        print(f"unknown window {window!r}; expected n14 | n12 | n10 | all")
+        print(f"unknown window {window!r}; expected n14 | n12 | n10 | n16 | all")
         return 2
+    return 0
+
+
+# ---------------------------------------------------------------------------
+# the n=16 window (the scale-chain's third NEW window): the deepest integral
+# WITNESS rungs banked in rung_n16_results.jsonl (s=22/23, both all-1 duals,
+# mass s+1 > s). Same machinery, same honesty: the parser check runs first;
+# an incomplete pair-coverage is the F-datum for the rung (a finding, not a bug).
+# ---------------------------------------------------------------------------
+
+RUNGS16 = (18, 19)           # the deepest integral WITNESS rungs of the TRUE
+                             # 16-bit rows (the jsonl's earlier lines carry the
+                             # n=14 campaign's 14-bit rows; filtered by width)
+OUT16 = DATA / "weak_dual_pairs_n16.json"
+
+
+def run_window_n16():
+    rows = {}
+    with open(DATA / "rung_n16_results.jsonl") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            row = json.loads(line)
+            if len(row["A"][0]) != 16:
+                continue  # the file's earlier lines are the n=14 rows (14-bit)
+            rows[row["s"]] = row
+    for s in RUNGS16:
+        assert s in rows, f"the s={s} row is missing from rung_n16_results.jsonl"
+
+    n = len(rows[RUNGS16[0]]["A"][0])
+    assert all(len(rows[s]["A"][0]) == n for s in RUNGS16), "rungs disagree on n"
+
+    banked = {}
+    for s in RUNGS16:
+        banked[str(s)] = process_row(rows[s], n)
+
+    OUT16.write_text(json.dumps(banked, indent=1))
+    print(f"\nbanked: {OUT16}")
+
+    any_uncovered = any(banked[str(s)]["uncovered_pairs"] for s in RUNGS16)
+    print(f"verdict: pair coverage "
+          f"{'INCOMPLETE' if any_uncovered else 'COMPLETE'} at the n=16 rungs;"
+          f" the load lemma's data status per rung is printed above."
+          f" Filter-level instrument only; no P vs NP claim of any kind.")
     return 0
 
 
