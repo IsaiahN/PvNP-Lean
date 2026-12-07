@@ -456,3 +456,51 @@ details.pvnp-sub > a {
   color: #94a3b8; text-decoration: none; border-left: 2px solid transparent;
 }
 details.pvnp-sub > a:hover { color: #e5e7eb; background: rgba(148, 163, 184, 0.08); border-left-color: #4ade80; }
+
+
+/* ---- the sidebar redesign (transparent nav, orange track, dark subnav) ---- */
+.pvnp-sidebar {
+  background: transparent !important;
+  border-right: none !important;
+  box-shadow: none !important;
+}
+/* the visible track: orange; the thumb a quiet dark slate */
+.pvnp-sidebar::-webkit-scrollbar { width: 10px; }
+.pvnp-sidebar::-webkit-scrollbar-track { background: #f59e0b; border-radius: 6px; }
+.pvnp-sidebar::-webkit-scrollbar-thumb { background: rgba(15, 17, 23, 0.55); border-radius: 6px; }
+.pvnp-sidebar::-webkit-scrollbar-thumb:hover { background: rgba(15, 17, 23, 0.75); }
+.pvnp-sidebar { scrollbar-width: thin; scrollbar-color: rgba(15,17,23,0.55) #f59e0b; }
+
+/* the subnav: a darker panel, consistent spacing, no default link styling */
+.pvnp-sidebar details.pvnp-sub {
+  background: rgba(0, 0, 0, 0.42);
+  border-radius: 8px;
+  margin: 3px 6px;
+  padding: 2px 0;
+}
+.pvnp-sidebar details.pvnp-sub > summary {
+  display: flex; align-items: center;
+  padding: 7px 10px; margin: 0;
+  font-size: 0.79rem; font-weight: 600; letter-spacing: 0.02em; text-transform: none;
+  color: var(--text-secondary, #94a3b8);
+  list-style: none; white-space: nowrap;
+}
+.pvnp-sidebar details.pvnp-sub > summary::-webkit-details-marker { display: none; }
+.pvnp-sidebar details.pvnp-sub > summary::before {
+  content: '\25B8'; color: #64748b; font-size: 0.7rem; margin-right: 8px; flex: 0 0 auto;
+}
+.pvnp-sidebar details.pvnp-sub[open] > summary::before { content: '\25BE'; }
+.pvnp-sidebar details.pvnp-sub > a {
+  display: flex; align-items: center;
+  padding: 6px 10px 6px 26px; margin: 0;
+  font-size: 0.79rem; color: #cbd5e1; text-decoration: none;
+  border-left: none; white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.pvnp-sidebar details.pvnp-sub > a:hover {
+  color: #f9fafb; background: rgba(148, 163, 184, 0.12); text-decoration: none;
+}
+/* the group titles + the separators: consistent rhythm */
+.pvnp-sidebar .rail-link-title { padding: 8px 10px 3px; }
+.pvnp-sidebar .navlink { padding: 7px 10px; margin: 0 2px; }
+.pvnp-sidebar .brand { padding: 4px 10px 10px; }
