@@ -24,9 +24,22 @@ input { padding: 4px 8px; width: 320px; margin: 0.5em 0; background: #0f172a; co
 .verbatim { background: rgba(74, 222, 128, 0.08); border-left: 3px solid #4ade80; padding: 12px 16px; margin: 12px 0; color: #bbf7d0; font-style: italic; }
 </style>"""
 
+CIRCLE_PASS = [
+    ("No P vs NP claim. Circle.", "No P vs NP claim."),
+    ("NO P VS NP CLAIM. Circle.", "NO P VS NP CLAIM."),
+    ("No P=NP or P!=NP claim. Circle.", "No P=NP or P!=NP claim."),
+    ("NO P=NP OR P!=NP CLAIM. Circle.", "NO P=NP OR P!=NP CLAIM."),
+    ("No P/NP claim. Circle.", "No P/NP claim."),
+    (" Circle.", ""),
+    ("Circle.", ""),
+]
+
 def inject(html):
     if "pvnp-sidebar" in html:
         return html  # the hand pages already carry the chrome
+    # the Circle. sign-off retired at render time (the record file stays verbatim)
+    for a, b in CIRCLE_PASS:
+        html = html.replace(a, b)
     # the Fig citations -> the figures text (every generated page's citations resolve)
     if "figlink" not in html:
         FIG_URL = "https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md"
