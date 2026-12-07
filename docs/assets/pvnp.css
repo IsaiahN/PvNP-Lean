@@ -394,11 +394,9 @@ html.pvnp-collapsed .pvnp-doc { width: calc(93.5vw - var(--pvnp-nav-w-c, 56px));
 /* ---- the hub's filter pills + the category colors + the squarish clamped cards ---- */
 .hub-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; align-items: center; }
 .hub-filter .pill {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em;
-  padding: 5px 12px; border-radius: 100px; cursor: pointer;
-  border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted);
-  transition: var(--transition);
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 100px; cursor: pointer; border: 1px solid transparent;
+  background: var(--bg-card); color: var(--text-muted); transition: var(--transition);
 }
 .hub-filter .pill:hover { border-color: var(--accent-border); color: var(--text-primary); }
 .hub-filter .pill.active { border-color: currentColor; color: var(--text-primary); }
@@ -424,22 +422,26 @@ html.pvnp-collapsed .pvnp-doc { width: calc(93.5vw - var(--pvnp-nav-w-c, 56px));
 .tag.repo { background: #ffe4e6; color: #e11d48; }
 .dot.repo { background: #f43f5e; }
 
-/* the active pill wears its category color */
-.hub-filter .pill.active[data-f="lean"]   { color: #22c55e; }
-.hub-filter .pill.active[data-f="why"]    { color: #f59e0b; }
-.hub-filter .pill.active[data-f="paper"]  { color: #3b82f6; }
-.hub-filter .pill.active[data-f="data"]   { color: #a855f7; }
-.hub-filter .pill.active[data-f="map"]    { color: #14b8a6; }
-.hub-filter .pill.active[data-f="record"] { color: #8b5cf6; }
-.hub-filter .pill.active[data-f="census"] { color: #eab308; }
-.hub-filter .pill.active[data-f="chain"]  { color: #64748b; }
-.hub-filter .pill.active[data-f="repo"]   { color: #f43f5e; }
+/* the pills wear the tags' exact colors (bg + text, no dots) */
+.hub-filter .pill[data-f="lean"]   { background: var(--green-bg);  color: var(--green); }
+.hub-filter .pill[data-f="why"]    { background: #fff1e0; color: #d97706; }
+.hub-filter .pill[data-f="paper"]  { background: #e0ecff; color: #2563eb; }
+.hub-filter .pill[data-f="data"]   { background: var(--purple-bg); color: var(--purple); }
+.hub-filter .pill[data-f="map"]    { background: #d8f4f4; color: #0d9488; }
+.hub-filter .pill[data-f="record"] { background: #ece9ff; color: #6d28d9; }
+.hub-filter .pill[data-f="census"] { background: #fdf3d1; color: #a16207; }
+.hub-filter .pill[data-f="chain"]  { background: #e2e8f0; color: #334155; }
+.hub-filter .pill[data-f="repo"]   { background: #ffe4e6; color: #e11d48; }
+.hub-filter .pill[data-f="all"]    { border-color: var(--border); }
+.hub-filter .pill:hover { filter: brightness(1.15); }
+.hub-filter .pill.active { border-color: currentColor; box-shadow: 0 0 0 1px currentColor; }
+
 
 
 /* squarish cards, viewport-based; text clamped with a CSS ellipsis */
 .card { overflow: hidden; aspect-ratio: 1.25 / 1; }
 .card p {
-  display: -webkit-box; -webkit-line-clamp: 10; -webkit-box-orient: vertical;
+  display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical;
   overflow: hidden; text-overflow: ellipsis;
 }
 @media (max-width: 900px) {
