@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WATSON - the engine - PvNP Lean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pvnp.css">
+<style>
+body { background: var(--bg-primary, #0f1117) !important; color: var(--text-secondary, #9aa0b0) !important; font-family: var(--font-sans, 'Inter', -apple-system, 'Segoe UI', sans-serif) !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+.litem { margin: 6px 0 6px 18px; }
+.pvnp-page-stamp { font-size: 0.72rem; color: var(--text-muted, #6b7280); border-top: 1px solid var(--border, #2a2f3f); padding-top: 8px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="pvnp-banner" id="pvnp-banner">
+  <span class="q">P = NP ?</span>
+  <span class="a">OPEN - ACTIVELY WORKED</span>
+  <span class="spill progress">THE INSTRUMENT FULLY CERTIFIED (RUN 795): TIER A CLOSED</span>
+</div>
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+<nav class="pvnp-sidebar" id="pvnp-sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
+  <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
+  <a class="navlink" href="STATE_OF_THE_INSTRUMENT.html"><span class="ico">★</span><span class="label">State of the Instrument</span></a>
+  <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
+  <div class="side-sep"></div>
+<details class="pvnp-group" open>
+    <summary>Record and Method</summary>
+    <a class="navlink" href="record.html"><span class="ico">≡</span><span class="label">Record</span></a>
+    <a class="navlink" href="reversers.html"><span class="ico">⇄</span><span class="label">Reversers</span></a>
+    <a class="navlink" href="definitions.html"><span class="ico">§</span><span class="label">Definitions</span></a>
+    <a class="navlink" href="axioms.html"><span class="ico">Δ</span><span class="label">Axioms</span></a>
+    <a class="navlink" href="verification.html"><span class="ico">⚙</span><span class="label">Verification</span></a>
+    <a class="navlink" href="novelty.html"><span class="ico">≠</span><span class="label">Novelty</span></a>
+    <a class="navlink" href="limitations.html"><span class="ico">∅</span><span class="label">Limitations</span></a>
+    <a class="navlink" href="provenance.html"><span class="ico">◐</span><span class="label">Provenance</span></a>
+    <a class="navlink" href="why_problems_are_hard.html"><span class="ico">∞</span><span class="label">Why Problems Stay Open</span></a>
+    <a class="navlink" href="kernel_lessons.html"><span class="ico">⚡</span><span class="label">Kernel Lessons</span></a>
+  </details>
+    <div class="side-sep"></div>
+<details class="pvnp-group" open>
+    <summary>Targets (to prove)</summary>
+    <a class="navlink" href="premise_ehardness.html"><span class="ico">1</span><span class="label">Target 1: E-Hardness</span></a>
+    <a class="navlink" href="premise_owf.html"><span class="ico">2</span><span class="label">Target 2: One-Way Functions</span></a>
+    <a class="navlink" href="premise_ef.html"><span class="ico">3</span><span class="label">Target 3: EF not p-Bounded</span></a>
+    <a class="navlink" href="premise_s12.html"><span class="ico">4</span><span class="label">Target 4: S1₂-Provable Anticheckers</span></a>
+  </details>
+  <div class="side-sep"></div>
+  <details class="pvnp-group" open>
+    <summary>State</summary>
+    <a class="navlink" href="status.html"><span class="ico">?</span><span class="label">Status</span></a>
+    <a class="navlink" href="validation_package.html"><span class="ico">◉</span><span class="label">Validation Package</span></a>
+    <a class="navlink" href="assessor.html"><span class="ico">⌘</span><span class="label">Assessor Path</span></a>
+  </details>
+  <div class="side-sep"></div>
+  <details class="pvnp-group" open>
+    <summary>Maps and Data</summary>
+    <a class="navlink" href="problem_space_graph.html"><span class="ico">▤</span><span class="label">Problem Space Graph</span></a>
+    <a class="navlink" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
+    <a class="navlink" href="truth_table.html"><span class="ico">⊞</span><span class="label">Truth Table</span></a>
+    <a class="navlink" href="census.html"><span class="ico">▦</span><span class="label">Census</span></a>
+    <a class="navlink" href="receipts.html"><span class="ico">✓</span><span class="label">Receipts</span></a>
+  </details>
+  <div class="side-sep"></div>
+  <details class="pvnp-sub">
+    <summary>Archive (superseded)</summary>
+    <a href="proto_instrument.html">Proto Instrument</a>
+    <a href="trackinvc_step.html">TrackInvC Step</a>
+    <a href="corrected_chain.html">Corrected Chain</a>
+    <a href="bridge_circuit_substrate.html">Circuit Substrate Bridge</a>
+    <a href="bridge_br3_ac0_rung.html">BR3 AC0 Rung Pricing</a>
+    <a href="bridge_br3cd_pricing.html">BR3-c/d Pricing</a>
+    <a href="bridge_s3_pricing.html">S3 Pricing</a>
+    <a href="bridge_s3d3_cut_topology.html">Cut/Topology Pricing</a>
+  </details>
+  <details class="pvnp-group" open>
+    <summary>GitHub</summary>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Repository ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/issues" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Issues ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/discussions" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Discussions ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean#readme" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> About and method ↗</a>  </details>
+
+  <div class="side-foot">
+    <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
+  </div>
+</nav>
+<main class="pvnp-doc">
+<h1>WATSON and Pathfinder - the engine and the factory</h1>
+<p><i>A working page of the Tether record. Written 2026-12-07, from the full audit session. Every claim is either a framework line (linked to the figures), a repo artifact (linked), or marked as open.</i></p>
+<p><b>The chain this page documents:</b> the Tether (the method) → <a href="https://github.com/IsaiahN/watson-gpt" target="_blank" rel="noopener">WATSON</a> (the engine that runs the method on any question) → <a href="https://github.com/IsaiahN/pathfinder" target="_blank" rel="noopener">Pathfinder</a> (the factory that ran the engine on 1,300 questions with a human-verification layer) → <a href="https://github.com/IsaiahN/PvNP-Lean" target="_blank" rel="noopener">PvNP-Lean</a> (the same discipline, applied to one problem at full depth).</p>
+<hr>
+<h2>1. What WATSON is</h2>
+<p><b>WATSON = World And Tether Search ONline</b> - a Custom GPT (<a href="https://github.com/IsaiahN/watson-gpt" target="_blank" rel="noopener">repo</a>) that settles a question by running the Tether's own procedure, in order, with an authority structure the procedure itself dictates. It is the framework's <a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener">Fig 9</a> - <i>verdict, lookup, narrowing; filters for the budget, witnesses for the verdict</i> - implemented as a working instrument.</p>
+<h3>The procedure, in seven steps</h3>
+<table><tr><th>step</th><th>what runs</th><th>the framework line it enforces</th></tr>
+<tr><td><b>1. State the question</b></td><td>in effect terms: what is being decided, and what each option leads to</td><td>Fig 9 :27-28: "describe it before you go looking, or any frame you pick will seem to fit"</td></tr>
+<tr><td><b>2. Domain census</b></td><td>R by arity · symmetry · scale; one line per domain: actors / currency / anchor; partition or union; order by dependency</td><td>Fig 3: the dependency chain decides which figures apply</td></tr>
+<tr><td><b>3. TETHER search (primary)</b></td><td>grep the figures' text; quote verbatim (<code>Fig N :line</code>) BEFORE concluding; derive per domain; strain test; keep each domain's verdict separate, never averaged</td><td>Fig 8 :34, :53-54; Fig 2 :22</td></tr>
+<tr><td><b>4. WORLD search (secondary corroboration)</b></td><td>across fields with little overlap: human cognition, animal behavior, the sciences, business - each source read, quoted, and asked what it <i>predicts here</i></td><td>Fig 8 :45 (two frames together); Fig 9 :30-31 ("your words are borrowed too")</td></tr>
+<tr><td><b>5. Triangulate</b></td><td>mark conclusions <i>triangulated</i> (two+ low-overlap figures) or <i>single-source</i>; mark whether the world corroborates, is silent, or conflicts</td><td>Fig 2 :40-41 (agreement is one evidence pool); Fig 8 :47-48</td></tr>
+<tr><td><b>6. Decide</b></td><td>the verdict comes from the figures, stated plainly - with the cost if wrong, whether it can be undone, and what evidence would reverse it</td><td>Fig 2 :35 ("alignment is triangulation, not negotiation")</td></tr>
+<tr><td><b>7. Record</b></td><td>log the question, the figure lines, the world sources, and the verdict where the work is tracked</td><td>Fig 12 :107-110 (the record is the provenance)</td></tr>
+</table>
+<h3>The two rules that make WATSON <i>not</i> just a chatbot</h3>
+<p class='litem'><b>1.</b> <b>The authority order:</b> the Tether figures are primary; the world corroborates but never overrules. If the world disagrees, the domain census is re-checked - <i>"report the disagreement; never average the two."</i></p>
+<p class='litem'><b>2.</b> <b>The seat's blindness:</b> WATSON cannot reconstruct the claim it is checking (the zero-knowledge condition, <a href="https://en.wikipedia.org/wiki/Zero-knowledge_proof" target="_blank" rel="noopener">GMR 1985</a>). It is a <i>filter for the budget and a witness for the verdict</i> - never the verdict itself. Fig 9 :60: "never let a filter hand you a verdict."</p>
+<hr>
+<h2>2. Why an LLM engine for a non-LLM framework</h2>
+<p>The Tether is a procedure - a finite sequence of moves any bounded reasoner can run. The article says it directly: <i>"attach the formula along with the figures and symbol reference to an LLM, and you get a plausible simulated output to an issue in any given domain."</i> WATSON is that attachment, formalized:</p>
+<p class='litem'>&bull; <b>The framework conditions the LLM.</b> The LLM's library is the corpus (the library); the Tether is the arrangement (the composer). The engine's outputs are what the article honestly calls <b>simulacra</b> - fluent, structured, and <i>not yet checked against the ground</i>.</p>
+<p class='litem'>&bull; <b>Which is why the engine is not the validator.</b> <i>"The catch is that the output is only as good as the validator. The agent, or the tool, or the frame, or the theory, cannot validate itself. An external validator, or ground, is always needed to tether the veracity of the output to reality. Anything else is drift."</i> WATSON produces candidates; the ground settles them.</p>
+<p class='litem'>&bull; <b>The engine's real value is the narrowing:</b> <i>"Many hard problems are distinction problems, and most distinction problems are currently resolved by: brute force, expert intuition, stumbling upon a solution, finding a flexible property, or not at all."</i> WATSON replaces brute force with navigation - the census, the residual-first discipline, the import probes. The instrument doesn't need more books; it needs smarter sorting.</p>
+<hr>
+<h2>3. Pathfinder: the factory</h2>
+<p><a href="https://github.com/IsaiahN/pathfinder" target="_blank" rel="noopener">Pathfinder</a> (<a href="https://isaiahn.github.io/pathfinder/" target="_blank" rel="noopener">live</a>) is what happened when the engine was pointed at scale: <b>1,300 open questions across business, ecology, physics, history, and a dozen other fields, each run through one fixed method, each answer offered to ordinary people for checking.</b></p>
+<h3>The pipeline, per question</h3>
+<pre><code>a question arrives (user-submitted or seeded)
+        ↓
+WATSON runs: census → figures → world → triangulate
+        ↓
+the solution is filed as TWELVE files:
+  01  the figure-grounded audit (with a PRE-REGISTERED REFUTER)
+  02  the outreach note (asking someone to CHECK, never to agree)
+  03  public contact points (opt-in)
+  04  links and distribution
+  05  what "shape" means for THIS question
+  06  isomers and order (the supporting derivation)
+  07  the Tether answer
+  08  the expert verification packet (the short form a checker reads)
+  09  the WATSON answer (the world search, verdict, reversers)
+  10  the source ledger (every source read, the exact quote used)
+  11  the audit (an independent second pass)
+  12  the manifest (ID, question, mode, status)
+        ↓
+the human-validation layer: one canonical GitHub issue per problem
+  👍 Validate (checked; it survived)
+  👎 Refute (a concrete failure, written up)
+  🎉 Accept (taken as stated, with its limits)
+  - one verdict per account; a refutation takes precedence;
+    nothing is overwritten (round 1, 2, 3… all stay visible)
+        ↓
+a GitHub Action reads the issues every six hours, updates the
+site's scores, and commits the results - the site regenerates</code></pre>
+<h3>The design decisions worth copying</h3>
+<p class='litem'><b>1.</b> <b>The pre-registered refuter</b> (file 01): every solution ships with its own "what would count against this" - written <i>before</i> any outcome. The falsifier discipline, applied to prose.</p>
+<p class='litem'><b>2.</b> <b>Refutation precedence:</b> a 👎 outweighs any number of 👍. The benchmark cannot be flattered into passing.</p>
+<p class='litem'><b>3.</b> <b>The reversal rounds:</b> when a verdict is rebutted, a new round opens and <i>nothing is overwritten</i> - the life graph shows how the answer changed under pressure.</p>
+<p class='litem'><b>4.</b> <b>The claims taxonomy:</b> every substantive claim is marked <code>general</code>, <code>specified</code>, or <code>grounded</code> - so the reader always knows what kind of statement they are checking.</p>
+<p class='litem'><b>5.</b> <b>The dispute channels:</b> one issue template per problem - <i>"an assessor who finds a problem has a place to put it that is not an email."</i></p>
+<p class='litem'><b>6.</b> <b>The privacy stance:</b> no email addresses anywhere; the GitHub login is the only identity.</p>
+<p class='litem'><b>7.</b> <b>Where a claim can be formalized, a validator can attach a Lean certificate</b> - the <code>certified:lean</code> label, checked in CI. This is the seam where Pathfinder meets PvNP-Lean.</p>
+<h3>The scale and the status</h3>
+<p class='litem'>&bull; <b>1,300 solutions generated</b>, the full corpus live at <a href="https://isaiahn.github.io/pathfinder/" target="_blank" rel="noopener">isaiahn.github.io/pathfinder</a>, the ranking in <code>Registry/master_ranking.xlsx</code>, dispute channels wired, the submit-a-question queue running (100/day processing cap, oldest first).</p>
+<p class='litem'>&bull; <b>The honest status line, from the audit:</b> the corpus is <i>generated and self-audited</i> - the external verdict layer exists as plumbing and had not yet carried water (0 external verdicts at audit time). The README's own words: <i>"This is a simulated derivation, not a direct reading of the world. The figures tell us what a defensible answer should look like. They do not tell us that any particular answer is true."</i></p>
+<p class='litem'>&bull; <b>The scoped upgrade path</b> (from the same audit): blind trials (masked outcomes, hash-committed before reveal), the taker-claimable stratum tasks, and the correction-size trend as the transfer metric. The factory is built; the upgrade is the scored run.</p>
+<hr>
+<h2>4. What the factory demonstrated - and what it is for</h2>
+<p><b>What it demonstrated:</b> the method <i>runs at scale without its author in the room</i>. 1,300 questions, one fixed procedure, twelve files each, every source quoted, every refuter pre-registered, every derivation stamped - the census, the strain tests, the reversal conditions, the source ledger. That is the framework's own claim about itself (<i>"it can generate the structure recursively"</i>) exercised at industrial cadence, with the author's role reduced to the seat: setting conventions, deciding admissions, and answering the gaps.</p>
+<p><b>What it is for:</b> the corpus is the <i>training ground for the validators</i>. The benchmark's real product is not the 1,300 answers - it is the <b>verification habit it asks of its readers</b>: check the derivation, write the refutation, cast the verdict. The factory's output is a population of people who have practiced the method on unknown material, which is exactly the population the next phase needs (the blind trials, the premise-page reviews, the stratum builds).</p>
+<p><b>The lineage in one line each:</b></p>
+<p class='litem'>&bull; <b>The Tether</b> (Aug 2026): the method - thirteen figures, the formula.</p>
+<p class='litem'>&bull; <b>WATSON</b> (Nov 2026): the engine - the method as a runnable procedure, with the authority order and the refusal behavior built in.</p>
+<p class='litem'>&bull; <b>Pathfinder</b> (Nov 2026): the factory - the engine at scale, the human-validation layer, the dispute channels, the record.</p>
+<p class='litem'>&bull; <b>PvNP-Lean</b> (Nov-Dec 2026): the depth - the same discipline (pre-registered refuters, priced gaps, kernel-checked receipts, retractions preserved) applied to <i>one</i> problem at full depth, with the machine as the ground.</p>
+<p><b>The discipline is the same at every layer.</b> What changes is the ground: Pathfinder's ground is the human verdict layer (to be upgraded to blind trials); PvNP-Lean's ground is the Lean kernel and the Python brute-force bank. The WATSON engine's ground is the figures themselves - which is why its outputs are candidates, not verdicts, and why the honest status line is the one that appears on every artifact the chain produces:</p>
+<blockquote><b>No P vs NP claim. Nothing quietly becomes a claim. Circle.</b></blockquote>
+<p class="pvnp-page-stamp">page state: run 838 &middot; hand-maintained &middot; the current run count lives in <a href="status.html">status.html</a></p>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
+</body>
+</html>
