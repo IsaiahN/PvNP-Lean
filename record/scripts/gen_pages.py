@@ -59,44 +59,24 @@ def audit_rows():
 import glob
 
 def gen_index(runs, arows):
-    body = HEAD.replace("{TITLE}", "The PvNP Receipts Instrument").replace("{GEN_DATE}", GEN_DATE)
-    body += ('<div class="hero"><b>THE INSTRUMENT FULLY CERTIFIED — run 795, 41 headline '
-             'theorems, the axiom audit clean, TIER A CLOSED.</b> All four windows datums '
-             'and receipts kernel-certified; Axis I complete (72/72 statements on v4.35.0); '
-             'the U_CERT split certified; the falsifier map complete. Start at '
-             '<a href="STATE_OF_THE_INSTRUMENT.html">STATE_OF_THE_INSTRUMENT</a> — '
-             'then the <a href="assessor.html">15-minute assessor path</a>.</div>')
-    body += "<h2>the pages</h2><table>"
-    pages = [
-        ("STATE_OF_THE_INSTRUMENT.html", "STATE_OF_THE_INSTRUMENT — the one page to read first"),
-        ("definitions.html", "The Definitions — every term, anchored to the Lean declarations"),
-        ("assessor.html", "The 15-minute assessor path"),
-        ("verification.html", "The verification page — the resource envelope + the banked failure modes"),
-        ("axioms.html", "The axiom profiles (generated from the checker scripts)"),
-        ("status.html", "The status table (generated from the record)"),
-        ("novelty.html", "Novelty vs. known machinery — the boundary, per component"),
-        ("limitations.html", "Limitations & threat-model — the negative space"),
-        ("provenance.html", "Provenance & pre-history — the six clocks"),
-        ("truth_table.html", "The falsifier map — the certified verdicts"),
-        ("receipts.html", "The receipts — the window datums + their chains"),
-        ("why_problems_are_hard.html", "Why Problems Stay Open — blocked imports, rooms, the recursive reduction"),
-        ("premise_ehardness.html", "Premise 1: E-Hardness — the biggest payload (the toy artifact certified)"),
-        ("premise_owf.html", "Premise 2: One-Way Functions — the foundational question of cryptography"),
-        ("premise_ef.html", "Premise 3: EF not p-Bounded — proof complexity's central open problem"),
-        ("premise_s12.html", "Premise 4: S1\u2082-Provable Anticheckers — the derivative premise, stated precisely"),
-        ("record.html", "The record browser — " + str(len(runs)) + " stamped runs, filterable"),
-        ("census.html", "The census — the candidate classes' coverage"),
-        ("../record/TETHER_VPVNP_TRANSFER_RECORD.md", "The record (raw) — the downloadable transcript of the work"),
-    ]
-    for href, label in pages:
-        body += '<tr><td><a href="' + href + '">' + label + "</a></td></tr>"
-    body += "</table>"
-    body += ('<p><i>The terminal P=?NP receipt is not delivered — the record run 210 says it '
-             'verbatim; the remaining rungs are theorem-shaped (Run 738/744). The filters are '
-             'never verdicts.</i></p>')
-    body += "</body></html>"
-    open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8").write(NORM(body))
-    print("index.html generated")
+    """GUARD ONLY - the hub (docs/index.html) is a hand-maintained rich page; the generator
+    never clobbers it (the run-818 lesson: the minimal-table regeneration destroyed the
+    card layout). It verifies the hub exists and checks the essentials."""
+    hub = os.path.join(DOCS, "index.html")
+    if not os.path.exists(hub):
+        print("WARNING: docs/index.html MISSING - the hand-maintained hub must be restored from history")
+        return
+    t = open(hub, encoding="utf-8").read()
+    checks = {
+        "the fully-certified headline": "THE INSTRUMENT FULLY CERTIFIED" in t,
+        "the filter pills": "hub-filter" in t,
+        "the category tags": 'class="tag lean"' in t,
+    }
+    if not all(checks.values()):
+        missing = [k for k, v in checks.items() if not v]
+        print("WARNING: the hub is missing: " + ", ".join(missing) + " - hand-fix, do not regenerate")
+    else:
+        print("index.html (hand-maintained hub) verified - the generator does not own it")
 
 def gen_record(runs):
     body = HEAD.replace("{TITLE}", "The Record — " + str(len(runs)) + " stamped runs, filterable").replace("{GEN_DATE}", GEN_DATE)

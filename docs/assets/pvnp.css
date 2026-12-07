@@ -389,3 +389,39 @@ html.pvnp-collapsed .pvnp-doc { width: calc(93.5vw - var(--pvnp-nav-w-c, 56px));
   border-left: 3px solid var(--accent); background: var(--accent-subtle);
   padding: 8px 14px; color: var(--text-primary); margin: 12px 0;
 }
+
+
+/* ---- the hub's filter pills + the category colors + the squarish clamped cards ---- */
+.hub-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; align-items: center; }
+.hub-filter .pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em;
+  padding: 5px 12px; border-radius: 100px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted);
+  transition: var(--transition);
+}
+.hub-filter .pill:hover { border-color: var(--accent-border); color: var(--text-primary); }
+.hub-filter .pill.active { border-color: currentColor; color: var(--text-primary); }
+.hub-filter .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+/* the category colors: lean stays GREEN; every other category distinct */
+.tag.lean, .dot.lean  { background: var(--green-bg); color: var(--green); }
+.tag.why,  .dot.why   { background: #fff1e0; color: #d97706; }
+.tag.paper, .dot.paper{ background: #e0ecff; color: #2563eb; }
+.tag.data, .dot.data  { background: var(--purple-bg); color: var(--purple); }
+.tag.map,  .dot.map   { background: #d8f4f4; color: #0d9488; }
+.tag.record, .dot.record { background: #ece9ff; color: #6d28d9; }
+.tag.census, .dot.census { background: #fdf3d1; color: #a16207; }
+.tag.chain, .dot.chain{ background: #e2e8f0; color: #334155; }
+.tag.repo, .dot.repo  { background: #ffe4e6; color: #e11d48; }
+
+/* squarish cards, viewport-based; text clamped with a CSS ellipsis */
+.card { overflow: hidden; aspect-ratio: 1.25 / 1; }
+.card p {
+  display: -webkit-box; -webkit-line-clamp: 10; -webkit-box-orient: vertical;
+  overflow: hidden; text-overflow: ellipsis;
+}
+@media (max-width: 900px) {
+  .card { aspect-ratio: auto; max-height: 38vh; }
+  .card p { -webkit-line-clamp: 8; }
+}
