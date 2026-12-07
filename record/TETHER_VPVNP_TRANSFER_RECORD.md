@@ -22942,3 +22942,5 @@ RUN 787 - THE ENDGAME BEAT (04:38): CENSUS: the wave at ~50 CPU-min per worker (
 RUN 788 - THE ENDGAME BEAT (04:52): CENSUS: the wave at ~65 CPU-min per worker (approaching the ~120 min/file landing marks; the landings ~05:30-06:00). REDUCE: the rolling wave. GUARDS: 3 leans, the memory fine. NO P VS NP CLAIM. Circle.
 
 RUN 789 - THE ENDGAME BEAT (05:07): CENSUS: the wave at ~80 CPU-min per worker (the landing zone's edge; the per-file profile ~120 min - the landings within ~40 min per worker, staggered). The memory cycling (5.2-9.8 GB per worker - the decides releasing and starting - the late-file decides). REDUCE: the rolling wave. GUARDS: 3 leans, the memory fine. NO P VS NP CLAIM. Circle.
+
+RUN 790 - THE ENDGAME BEAT (05:22): CENSUS: THE WAVE'S FIRST LANDINGS - B5QFlat2 AND B5QFlat3's OLEANS LANDED (verified on disk); Flat1 still grinding (95.4 CPU-min - its last decides). THE ROLLING DISPATCH DIRECTED: Flat4 + Flat5 + Flat6 as three concurrent builds in the freed slots (the machine has room: 1 lean alive, the cap 4); Flat7 + Flat8s2 + FlatOuter follow. THE SCORE: 3 of 8 scan files certified (Flat0/2/3). NO P VS NP CLAIM. Circle.
