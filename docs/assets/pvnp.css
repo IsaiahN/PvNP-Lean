@@ -506,3 +506,20 @@ details.pvnp-sub > a:hover { color: #e5e7eb; background: rgba(148, 163, 184, 0.0
 .pvnp-sidebar .rail-link-title { padding: 8px 10px 3px; }
 .pvnp-sidebar .navlink { padding: 7px 10px; margin: 0 2px; }
 .pvnp-sidebar .brand { padding: 4px 10px 10px; }
+
+
+/* ---- the collapsible nav groups ---- */
+.pvnp-sidebar details.pvnp-group { margin: 0; }
+.pvnp-sidebar details.pvnp-group > summary {
+  display: flex; align-items: center; cursor: pointer; list-style: none;
+  padding: 8px 10px 3px; margin: 0;
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-muted, #94a3b8);
+}
+.pvnp-sidebar details.pvnp-group > summary::-webkit-details-marker { display: none; }
+.pvnp-sidebar details.pvnp-group > summary::before {
+  content: '\25BE'; font-size: 0.6rem; color: #64748b; margin-right: 7px;
+  transition: transform 0.15s ease;
+}
+.pvnp-sidebar details.pvnp-group:not([open]) > summary::before { content: '\25B8'; }
+.pvnp-sidebar details.pvnp-group > a { padding-left: 12px; }

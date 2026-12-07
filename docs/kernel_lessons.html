@@ -13,8 +13,96 @@ td, th { border: 1px solid #bbb; padding: 4px 8px; text-align: left; }
 th { background: #e5e7eb; }
 .note { background: #fef9c3; padding: 8px 12px; border-left: 4px solid #eab308; }
 </style>
+<style>
+/* the dark-chrome overrides (appended; the page's own classes preserved) */
+body { background: #0b0f17 !important; color: #e5e7eb !important; }
+h1 { color: #f9fafb !important; border-bottom-color: #334155 !important; }
+h2 { color: #4ade80 !important; }
+h3 { color: #4ade80 !important; }
+a { color: #7dd3fc; }
+code { background: #1e293b !important; color: #2dd4bf !important; }
+td, th { border-color: #334155 !important; color: #cbd5e1 !important; }
+th { background: #1e293b !important; color: #e5e7eb !important; }
+i, em { color: #94a3b8 !important; }
+.note { background: #271a03 !important; border-left-color: #eab308 !important; color: #fde68a !important; }
+.payload, .verbatim { background: #04150a !important; border-color: #16a34a !important; color: #bbf7d0 !important; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pvnp.css">
 </head>
 <body>
+<div class="pvnp-banner" id="pvnp-banner">
+  <span class="q">P = NP ?</span>
+  <span class="a">OPEN - ACTIVELY WORKED</span>
+  <span class="spill progress">THE INSTRUMENT FULLY CERTIFIED (RUN 795): TIER A CLOSED</span>
+</div>
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+<nav class="pvnp-sidebar" id="pvnp-sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
+  <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
+  <a class="navlink" href="STATE_OF_THE_INSTRUMENT.html"><span class="ico">★</span><span class="label">State of the Instrument</span></a>
+  <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
+  <div class="side-sep"></div>
+  <details class="pvnp-group" open>
+    <summary>State</summary>
+    <a class="navlink" href="status.html"><span class="ico">?</span><span class="label">Status</span></a>
+    <a class="navlink" href="validation_package.html"><span class="ico">◉</span><span class="label">Validation Package</span></a>
+    <a class="navlink" href="assessor.html"><span class="ico">⌘</span><span class="label">Assessor Path</span></a>
+  </details>
+  <div class="side-sep"></div>
+  <details class="pvnp-group" open>
+    <summary>Maps and Data</summary>
+    <a class="navlink" href="problem_space_graph.html"><span class="ico">▤</span><span class="label">Problem Space Graph</span></a>
+    <a class="navlink" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
+    <a class="navlink" href="truth_table.html"><span class="ico">⊞</span><span class="label">Truth Table</span></a>
+    <a class="navlink" href="census.html"><span class="ico">▦</span><span class="label">Census</span></a>
+    <a class="navlink" href="receipts.html"><span class="ico">✓</span><span class="label">Receipts</span></a>
+  </details>
+  <div class="side-sep"></div>
+  <details class="pvnp-group" open>
+    <summary>Record and Method</summary>
+    <a class="navlink" href="record.html"><span class="ico">≡</span><span class="label">Record</span></a>
+    <a class="navlink" href="reversers.html"><span class="ico">⇄</span><span class="label">Reversers</span></a>
+    <a class="navlink" href="definitions.html"><span class="ico">§</span><span class="label">Definitions</span></a>
+    <a class="navlink" href="axioms.html"><span class="ico">Δ</span><span class="label">Axioms</span></a>
+    <a class="navlink" href="verification.html"><span class="ico">⚙</span><span class="label">Verification</span></a>
+    <a class="navlink" href="novelty.html"><span class="ico">≠</span><span class="label">Novelty</span></a>
+    <a class="navlink" href="limitations.html"><span class="ico">∅</span><span class="label">Limitations</span></a>
+    <a class="navlink" href="provenance.html"><span class="ico">◐</span><span class="label">Provenance</span></a>
+    <a class="navlink" href="why_problems_are_hard.html"><span class="ico">∞</span><span class="label">Why Problems Stay Open</span></a>
+    <a class="navlink" href="kernel_lessons.html"><span class="ico">⚡</span><span class="label">Kernel Lessons</span></a>
+  </details>
+  <div class="side-sep"></div>
+  <details class="pvnp-sub">
+    <summary>Premises</summary>
+    <a href="premise_ehardness.html">Premise 1: E-Hardness</a>
+    <a href="premise_ef.html">Premise 3: EF not p-Bounded</a>
+    <a href="premise_s12.html">Premise 4: S1₂-Provable Anticheckers</a>
+    <a href="premise_owf.html">Premise 2: One-Way Functions</a>
+  </details>
+  <details class="pvnp-sub">
+    <summary>Archive (superseded)</summary>
+    <a href="proto_instrument.html">Proto Instrument</a>
+    <a href="trackinvc_step.html">TrackInvC Step</a>
+    <a href="corrected_chain.html">Corrected Chain</a>
+    <a href="bridge_circuit_substrate.html">Circuit Substrate Bridge</a>
+    <a href="bridge_br3_ac0_rung.html">BR3 AC0 Rung Pricing</a>
+    <a href="bridge_br3cd_pricing.html">BR3-c/d Pricing</a>
+    <a href="bridge_s3_pricing.html">S3 Pricing</a>
+    <a href="bridge_s3d3_cut_topology.html">Cut/Topology Pricing</a>
+  </details>
+<div class="rail-link-title">GitHub</div>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Repository ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/issues" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Issues ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/discussions" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Discussions ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean#readme" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> About and method ↗</a>
+  <div class="side-foot">
+    <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
+  </div>
+</nav>
 <h1>Lean Engineering Notes - the PvNP Receipts Campaign</h1>
 <p><i>Dated 2026-12-06. These are the toolchain lessons banked while driving a large
 kernel-certification campaign (the Block5q family-split endgame) through
@@ -186,5 +274,21 @@ by olean existence; every beat stamped and pushed.</p>
 <li><b>The crash-vs-error distinction</b> - A 0xFFFFFFFF wave is a memory event (respond: serial + chunk); a compile error is a proof event (respond: diagnostics first). Never treat one as the other.</li>
 </ol>
 <p>Banked verbatim from the record's closing stamps (Runs 795/796); the generated pages never contradict them.</p>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
 </body>
 </html>
