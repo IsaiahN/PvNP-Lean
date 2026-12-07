@@ -35,7 +35,7 @@ the slot lemmas (the rows ARE the evals). NO P VS NP CLAIM. -/
 theorem ProdDodgeFree8s2_proof : ProdDodgeFree8s2 := by
   unfold ProdDodgeFree8s2 ProdDodgeFree
   intro g rest hgmem hrestmem _hsize hcorr
-  obtain ⟨i, hi, hj, hrest⟩ := mem_restClass8s2 hrestmem
+  obtain ⟨i, j, hi, hj, hrest⟩ := mem_restClass8s2 hrestmem
   subst hrest
   have hscan := scanFlat_of_mem g hgmem
   have hmem : sigRow8s2 (restOf8s2 (i, j)) ∈ orPairs8s2 := restRow_flat_mem i j hi hj
