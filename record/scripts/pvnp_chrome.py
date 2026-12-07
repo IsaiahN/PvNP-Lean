@@ -16,23 +16,11 @@ _NAV = _read("_nav_tmp.html")
 _TOGGLE = _read("_chrome_toggle.html")
 
 _DARK_STYLE = """<style>
-body { background: #0b0f17; color: #e5e7eb; font-family: Inter, 'Segoe UI', Georgia, serif; max-width: 960px; margin: 2em auto; padding: 0 1.2em; line-height: 1.55; }
-h1 { border-bottom: 2px solid #334155; color: #f9fafb; }
-h2 { margin-top: 1.6em; color: #4ade80; }
-code { background: #1e293b; color: #93c5fd; padding: 1px 4px; border-radius: 3px; font-size: 0.95em; }
-table { border-collapse: collapse; width: 100%; margin: 1em 0; }
-td, th { border: 1px solid #334155; padding: 3px 7px; text-align: left; font-size: 0.93em; vertical-align: top; color: #cbd5e1; }
-th { background: #1e293b; color: #e5e7eb; }
+body { background: var(--bg-primary, #0f1117); color: var(--text-secondary, #9aa0b0); font-family: var(--font-sans, 'Inter', -apple-system, 'Segoe UI', sans-serif); margin: 0; max-width: none; padding: 0; }
 input { padding: 4px 8px; width: 320px; margin: 0.5em 0; background: #0f172a; color: #e5e7eb; border: 1px solid #334155; border-radius: 4px; }
 .note { background: #271a03; padding: 8px 12px; border-left: 4px solid #eab308; color: #fde68a; }
-.hero { background: #04150a; padding: 16px 20px; border: 2px solid #16a34a; font-size: 1.1em; color: #bbf7d0; }
+.hero { background: #04150a; padding: 16px 20px; border: 2px solid #16a34a; color: #bbf7d0; }
 .verbatim { background: #04150a; padding: 12px 16px; border-left: 4px solid #16a34a; color: #bbf7d0; font-style: italic; }
-h3 { color: #4ade80; }
-.payload { background: #04150a; padding: 14px 18px; border: 2px solid #16a34a; font-size: 1.05em; color: #bbf7d0; }
-.reverse { color: #94a3b8; }
-
-a { color: #7dd3fc; }
-i { color: #94a3b8; }
 </style>"""
 
 def inject(html):
@@ -49,9 +37,9 @@ def inject(html):
             '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">\n'
             '<link rel="stylesheet" href="assets/pvnp.css">\n</head>', 1)
     # the chrome after <body>
-    html = html.replace("<body>", "<body>\n" + _BANNER + "\n" + _HAMBURGER + "\n" + _BACKDROP + "\n" + _NAV, 1)
+    html = html.replace("<body>", "<body>\n" + _BANNER + "\n" + _HAMBURGER + "\n" + _BACKDROP + "\n" + _NAV + '\n<main class="pvnp-doc">' + "<!-- pvnp-doc-wrap -->", 1)  # pvnp-doc-wrap
     # the toggle JS before </body>
-    html = html.replace("</body>", "<script>" + _TOGGLE + "</script>\n</body>", 1)
+    html = html.replace("</body>", "</main><script>" + _TOGGLE + "</script>\n</body>", 1)
     return html
 
 def _replace_first_style(html):

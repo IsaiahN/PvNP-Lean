@@ -14,18 +14,11 @@ th { background: #e5e7eb; }
 .note { background: #fef9c3; padding: 8px 12px; border-left: 4px solid #eab308; }
 </style>
 <style>
-/* the dark-chrome overrides (appended; the page's own classes preserved) */
-body { background: #0b0f17 !important; color: #e5e7eb !important; }
-h1 { color: #f9fafb !important; border-bottom-color: #334155 !important; }
-h2 { color: #4ade80 !important; }
-h3 { color: #4ade80 !important; }
-a { color: #7dd3fc; }
-code { background: #1e293b !important; color: #2dd4bf !important; }
-td, th { border-color: #334155 !important; color: #cbd5e1 !important; }
-th { background: #1e293b !important; color: #e5e7eb !important; }
-i, em { color: #94a3b8 !important; }
+/* the legacy styles neutralized - .pvnp-doc owns the typography (the why-page scheme) */
+body { background: var(--bg-primary, #0f1117) !important; color: var(--text-secondary, #9aa0b0) !important; font-family: var(--font-sans, 'Inter', -apple-system, 'Segoe UI', sans-serif) !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
 .note { background: #271a03 !important; border-left-color: #eab308 !important; color: #fde68a !important; }
-.payload, .verbatim { background: #04150a !important; border-color: #16a34a !important; color: #bbf7d0 !important; }
+.payload { background: #04150a !important; border-color: #16a34a !important; color: #bbf7d0 !important; }
+.verbatim { background: #04150a !important; border-left-color: #16a34a !important; color: #bbf7d0 !important; font-style: italic; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,6 +96,7 @@ i, em { color: #94a3b8 !important; }
     <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
   </div>
 </nav>
+<main class="pvnp-doc">
 <h1>Lean Engineering Notes - the PvNP Receipts Campaign</h1>
 <p><i>Dated 2026-12-06. These are the toolchain lessons banked while driving a large
 kernel-certification campaign (the Block5q family-split endgame) through
@@ -274,7 +268,7 @@ by olean existence; every beat stamped and pushed.</p>
 <li><b>The crash-vs-error distinction</b> - A 0xFFFFFFFF wave is a memory event (respond: serial + chunk); a compile error is a proof event (respond: diagnostics first). Never treat one as the other.</li>
 </ol>
 <p>Banked verbatim from the record's closing stamps (Runs 795/796); the generated pages never contradict them.</p>
-<script>
+</main><script>
 (function () {
   var root = document.documentElement;
   root.classList.add('pvnp-page');

@@ -1,23 +1,11 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>The Full Log - every stamped run of the work, verbatim</title>
 <style>
-body { background: #0b0f17; color: #e5e7eb; font-family: Inter, 'Segoe UI', Georgia, serif; max-width: 960px; margin: 2em auto; padding: 0 1.2em; line-height: 1.55; }
-h1 { border-bottom: 2px solid #334155; color: #f9fafb; }
-h2 { margin-top: 1.6em; color: #4ade80; }
-code { background: #1e293b; color: #93c5fd; padding: 1px 4px; border-radius: 3px; font-size: 0.95em; }
-table { border-collapse: collapse; width: 100%; margin: 1em 0; }
-td, th { border: 1px solid #334155; padding: 3px 7px; text-align: left; font-size: 0.93em; vertical-align: top; color: #cbd5e1; }
-th { background: #1e293b; color: #e5e7eb; }
+body { background: var(--bg-primary, #0f1117); color: var(--text-secondary, #9aa0b0); font-family: var(--font-sans, 'Inter', -apple-system, 'Segoe UI', sans-serif); margin: 0; max-width: none; padding: 0; }
 input { padding: 4px 8px; width: 320px; margin: 0.5em 0; background: #0f172a; color: #e5e7eb; border: 1px solid #334155; border-radius: 4px; }
 .note { background: #271a03; padding: 8px 12px; border-left: 4px solid #eab308; color: #fde68a; }
-.hero { background: #04150a; padding: 16px 20px; border: 2px solid #16a34a; font-size: 1.1em; color: #bbf7d0; }
+.hero { background: #04150a; padding: 16px 20px; border: 2px solid #16a34a; color: #bbf7d0; }
 .verbatim { background: #04150a; padding: 12px 16px; border-left: 4px solid #16a34a; color: #bbf7d0; font-style: italic; }
-h3 { color: #4ade80; }
-.payload { background: #04150a; padding: 14px 18px; border: 2px solid #16a34a; font-size: 1.05em; color: #bbf7d0; }
-.reverse { color: #94a3b8; }
-
-a { color: #7dd3fc; }
-i { color: #94a3b8; }
 </style></head><body>
 <div class="pvnp-banner" id="pvnp-banner">
   <span class="q">P = NP ?</span>
@@ -89,6 +77,7 @@ i { color: #94a3b8; }
     <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
   </div>
 </nav>
+<main class="pvnp-doc"><!-- pvnp-doc-wrap -->
 <h1>The Full Log - every stamped run of the work, verbatim</h1>
 <p><i>The complete chronological transcript-of-record: every RUN stamp in
 record/TETHER_VPVNP_TRANSFER_RECORD.md, rendered verbatim with its full body - the exact
@@ -19546,7 +19535,7 @@ function filt(){
 </script>
 <p><a href="STATE_OF_THE_INSTRUMENT.html">&#8592; the instrument's state</a> ·
 <a href="../record/TETHER_VPVNP_TRANSFER_RECORD.md">the raw record file</a></p>
-<script>
+</main><script>
 (function () {
   var root = document.documentElement;
   root.classList.add('pvnp-page');

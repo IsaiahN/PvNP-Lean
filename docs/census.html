@@ -1,23 +1,11 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>The Census - the candidate classes and their coverage</title>
 <style>
-body { background: #0b0f17; color: #e5e7eb; font-family: Inter, 'Segoe UI', Georgia, serif; max-width: 960px; margin: 2em auto; padding: 0 1.2em; line-height: 1.55; }
-h1 { border-bottom: 2px solid #334155; color: #f9fafb; }
-h2 { margin-top: 1.6em; color: #4ade80; }
-code { background: #1e293b; color: #93c5fd; padding: 1px 4px; border-radius: 3px; font-size: 0.95em; }
-table { border-collapse: collapse; width: 100%; margin: 1em 0; }
-td, th { border: 1px solid #334155; padding: 3px 7px; text-align: left; font-size: 0.93em; vertical-align: top; color: #cbd5e1; }
-th { background: #1e293b; color: #e5e7eb; }
+body { background: var(--bg-primary, #0f1117); color: var(--text-secondary, #9aa0b0); font-family: var(--font-sans, 'Inter', -apple-system, 'Segoe UI', sans-serif); margin: 0; max-width: none; padding: 0; }
 input { padding: 4px 8px; width: 320px; margin: 0.5em 0; background: #0f172a; color: #e5e7eb; border: 1px solid #334155; border-radius: 4px; }
 .note { background: #271a03; padding: 8px 12px; border-left: 4px solid #eab308; color: #fde68a; }
-.hero { background: #04150a; padding: 16px 20px; border: 2px solid #16a34a; font-size: 1.1em; color: #bbf7d0; }
+.hero { background: #04150a; padding: 16px 20px; border: 2px solid #16a34a; color: #bbf7d0; }
 .verbatim { background: #04150a; padding: 12px 16px; border-left: 4px solid #16a34a; color: #bbf7d0; font-style: italic; }
-h3 { color: #4ade80; }
-.payload { background: #04150a; padding: 14px 18px; border: 2px solid #16a34a; font-size: 1.05em; color: #bbf7d0; }
-.reverse { color: #94a3b8; }
-
-a { color: #7dd3fc; }
-i { color: #94a3b8; }
 </style><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -93,11 +81,12 @@ i { color: #94a3b8; }
     <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
   </div>
 </nav>
+<main class="pvnp-doc"><!-- pvnp-doc-wrap -->
 <h1>The Census - the candidate classes and their coverage</h1>
 <p><i>GENERATED from the machine sources on 2026-12-07 - regenerated on every sync by
 record/scripts/gen_pages.py; never hand-edited. The source: the record's run stamps
 + the checker scripts' audit sweeps.</i></p>
-<p>The candidate classes' coverage at the windows: the census classes (the enumerated gates), the rest classes (the candidate decomposition), the pair rows, and the scan coverages - all kernel-certified.</p><table><tr><th>the window</th><th>the census class</th><th>the distinct rows</th><th>the rest class</th><th>the coverage</th></tr><tr><td>6s2</td><td>censusClass6 = 164 gates</td><td>the diagonal's distinct rows</td><td>restClass6s2</td><td>cover6s2_rows (certified)</td></tr><tr><td>6s3</td><td>censusClass6 = 164 gates</td><td>headGroups6s3 = 34 distinct</td><td>restClass6s3</td><td>cover6s3_rows (certified)</td></tr><tr><td>8s2</td><td>censusClass8 = 298 gates</td><td>154 distinct</td><td>restClass8s2 (6,747 entries / 1,720 rows)</td><td>cover8s2_rows (certified)</td></tr><tr><td>8s3</td><td>censusClass8 = 298 gates</td><td>154 distinct</td><td>restClass8s3</td><td>the 4-fold OR-closure's 141 distinct (banked)</td></tr></table><h2>the audit rows over the census modules</h2><table><tr><th>the theorem</th><th>the profile</th></tr><tr><td><code>B5Q.censusBoundary6s2</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.censusBoundary6s3</code></td><td>[propext, Quot.sound]</td></tr></table><p><a href='index.html'>&#8592; the hub</a></p><script>
+<p>The candidate classes' coverage at the windows: the census classes (the enumerated gates), the rest classes (the candidate decomposition), the pair rows, and the scan coverages - all kernel-certified.</p><table><tr><th>the window</th><th>the census class</th><th>the distinct rows</th><th>the rest class</th><th>the coverage</th></tr><tr><td>6s2</td><td>censusClass6 = 164 gates</td><td>the diagonal's distinct rows</td><td>restClass6s2</td><td>cover6s2_rows (certified)</td></tr><tr><td>6s3</td><td>censusClass6 = 164 gates</td><td>headGroups6s3 = 34 distinct</td><td>restClass6s3</td><td>cover6s3_rows (certified)</td></tr><tr><td>8s2</td><td>censusClass8 = 298 gates</td><td>154 distinct</td><td>restClass8s2 (6,747 entries / 1,720 rows)</td><td>cover8s2_rows (certified)</td></tr><tr><td>8s3</td><td>censusClass8 = 298 gates</td><td>154 distinct</td><td>restClass8s3</td><td>the 4-fold OR-closure's 141 distinct (banked)</td></tr></table><h2>the audit rows over the census modules</h2><table><tr><th>the theorem</th><th>the profile</th></tr><tr><td><code>B5Q.censusBoundary6s2</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.censusBoundary6s3</code></td><td>[propext, Quot.sound]</td></tr></table><p><a href='index.html'>&#8592; the hub</a></p></main><script>
 (function () {
   var root = document.documentElement;
   root.classList.add('pvnp-page');
