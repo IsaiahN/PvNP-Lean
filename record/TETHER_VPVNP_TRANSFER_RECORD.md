@@ -22936,3 +22936,5 @@ RUN 784 - THE ENDGAME BEAT (03:52): CENSUS: B5QFLAT0's OLEAN LANDED (the first f
 RUN 785 - THE ENDGAME BEAT (04:08): CENSUS: THE WAVE IS FULLY PARALLEL - Flat1 + Flat2 + Flat3 all building concurrently (3 workers, ~5-7 GB each) + Flat0 LANDED. The rolling wave implemented per the directive. REDUCE: as each lands the next launches; Flat8s2 + FlatOuter after; then the dispatch -> the mint -> the port -> TIER A CLOSES. GUARDS: 3 leans at the cap, the memory fine. NO P VS NP CLAIM. Circle.
 
 RUN 786 - THE ENDGAME BEAT (04:23): CENSUS: the wave at full parallel (Flat1-3, three ~30 CPU-min workers - mid-batch on their ~2 h file profiles). The oleans pending (the files land ~05:40-06:00 on the profile). REDUCE: the rolling wave per the directive. GUARDS: 3 leans at the cap, the memory fine. NO P VS NP CLAIM. Circle.
+
+RUN 787 - THE ENDGAME BEAT (04:38): CENSUS: the wave at ~50 CPU-min per worker (mid-batch, on profile; the landings ~05:40-06:00). REDUCE: the rolling wave. GUARDS: 3 leans, the memory fine. NO P VS NP CLAIM. Circle.
