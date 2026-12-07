@@ -22954,3 +22954,5 @@ RUN 785b - THE ENDGAME BEAT (06:04): CENSUS: 4 leans - the full wave confirmed w
 RUN 786b - THE ENDGAME BEAT (06:14): CENSUS: 4 leans - the wave mid-batch (Flat4-7, no duplicates, the ownership held; Flat6 at 11.9 GB - its heavier decides). The oleans pending (the landings ~7:30 AM). REDUCE/GUARDS/STAMP: unchanged - the wave self-drives. NO P VS NP CLAIM. Circle.
 
 RUN 787b - THE ENDGAME BEAT (06:24): CENSUS: 4 leans - the wave mid-batch (52-56 CPU-min each - the decides cycling through their profiles; the landings on schedule ~7:30 AM). The oleans pending. REDUCE/GUARDS/STAMP: unchanged - the wave self-drives, no duplicates, the memory fine. NO P VS NP CLAIM. Circle.
+
+RUN 788b - THE ENDGAME BEAT (06:34): CENSUS: 4 leans - the wave at 52-66 CPU-min each (the decides cycling; Flat5 at 9.3 GB mid-heavy-decide). The oleans pending (the landings ~7:30 AM on profile). REDUCE/GUARDS/STAMP: unchanged - the wave self-drives. NO P VS NP CLAIM. Circle.
