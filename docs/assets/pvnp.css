@@ -405,15 +405,36 @@ html.pvnp-collapsed .pvnp-doc { width: calc(93.5vw - var(--pvnp-nav-w-c, 56px));
 .hub-filter .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
 /* the category colors: lean stays GREEN; every other category distinct */
-.tag.lean, .dot.lean  { background: var(--green-bg); color: var(--green); }
-.tag.why,  .dot.why   { background: #fff1e0; color: #d97706; }
-.tag.paper, .dot.paper{ background: #e0ecff; color: #2563eb; }
-.tag.data, .dot.data  { background: var(--purple-bg); color: var(--purple); }
-.tag.map,  .dot.map   { background: #d8f4f4; color: #0d9488; }
-.tag.record, .dot.record { background: #ece9ff; color: #6d28d9; }
-.tag.census, .dot.census { background: #fdf3d1; color: #a16207; }
-.tag.chain, .dot.chain{ background: #e2e8f0; color: #334155; }
-.tag.repo, .dot.repo  { background: #ffe4e6; color: #e11d48; }
+.tag.lean { background: var(--green-bg); color: var(--green); }
+.dot.lean  { background: #22c55e; }
+.tag.why { background: #fff1e0; color: #d97706; }
+.dot.why { background: #f59e0b; }
+.tag.paper { background: #e0ecff; color: #2563eb; }
+.dot.paper { background: #3b82f6; }
+.tag.data { background: var(--purple-bg); color: var(--purple); }
+.dot.data { background: #a855f7; }
+.tag.map { background: #d8f4f4; color: #0d9488; }
+.dot.map { background: #14b8a6; }
+.tag.record { background: #ece9ff; color: #6d28d9; }
+.dot.record { background: #8b5cf6; }
+.tag.census { background: #fdf3d1; color: #a16207; }
+.dot.census { background: #eab308; }
+.tag.chain { background: #e2e8f0; color: #334155; }
+.dot.chain { background: #64748b; }
+.tag.repo { background: #ffe4e6; color: #e11d48; }
+.dot.repo { background: #f43f5e; }
+
+/* the active pill wears its category color */
+.hub-filter .pill.active[data-f="lean"]   { color: #22c55e; }
+.hub-filter .pill.active[data-f="why"]    { color: #f59e0b; }
+.hub-filter .pill.active[data-f="paper"]  { color: #3b82f6; }
+.hub-filter .pill.active[data-f="data"]   { color: #a855f7; }
+.hub-filter .pill.active[data-f="map"]    { color: #14b8a6; }
+.hub-filter .pill.active[data-f="record"] { color: #8b5cf6; }
+.hub-filter .pill.active[data-f="census"] { color: #eab308; }
+.hub-filter .pill.active[data-f="chain"]  { color: #64748b; }
+.hub-filter .pill.active[data-f="repo"]   { color: #f43f5e; }
+
 
 /* squarish cards, viewport-based; text clamped with a CSS ellipsis */
 .card { overflow: hidden; aspect-ratio: 1.25 / 1; }

@@ -75,22 +75,27 @@
       <button class="pill" data-f="repo"><span class="dot repo"></span>Repo</button>
     </div>
     <script>
-    (function () {
+    document.addEventListener("DOMContentLoaded", function () {
       var bar = document.getElementById("hub-filter");
       if (!bar) return;
       var pills = bar.querySelectorAll(".pill");
-      var cards = document.querySelectorAll(".grid > .card[data-cat]");
+      var grid = document.querySelector(".grid");
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".grid > .card[data-cat]"));
       pills.forEach(function (p) {
         p.addEventListener("click", function () {
           pills.forEach(function (q) { q.classList.remove("active"); });
           p.classList.add("active");
           var f = p.dataset.f;
+          var visible = [];
           cards.forEach(function (c) {
-            c.style.display = (f === "all" || c.dataset.cat === f) ? "" : "none";
+            var show = (f === "all" || c.dataset.cat === f);
+            c.style.display = show ? "" : "none";
+            if (show) visible.push(c);
           });
+          visible.forEach(function (c) { grid.appendChild(c); });
         });
       });
-    })();
+    });
     </script>
 <div class="grid">
       <a class="card" data-cat="why" href="why.html">
@@ -101,6 +106,11 @@
       <a class="card" data-cat="lean" href="receipts.html">
         <h2><span class="tag lean">Lean</span> The Receipts</h2>
         <p>The kernel-certified receipts and what each one says. The claimed-not-proven frontier is visible by design in Challenge.lean.</p>
+      </a>
+
+      <a class="card" data-cat="repo" href="https://github.com/IsaiahN/PvNP-Lean">
+        <h2><span class="tag repo">Repo</span> The Repository</h2>
+        <p>The Lean package, the run data, and the record - the same content as this site, in source form.</p>
       </a>
 
       <a class="card" data-cat="record" href="record.html">
@@ -391,10 +401,6 @@
         <p>The third kernel-refutation: ResistsC (A3set k) 2 is false for every k - the two ON-point cubes are correct on all three canonical points; coherent with BR3-a's onCount > s.</p>
       </a>
 
-      <a class="card" data-cat="repo" href="https://github.com/IsaiahN/PvNP-Lean">
-        <h2><span class="tag repo">Repo</span> The Repository</h2>
-        <p>The Lean package, the run data, and the record - the same content as this site, in source form.</p>
-      </a>
 
     </div>
 
