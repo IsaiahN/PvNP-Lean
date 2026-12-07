@@ -56,13 +56,8 @@ theorem variantByCases (l : List (List Bool)) (r x : List Bool)
     · exact List.mem_append.mpr (Or.inl hm)
     · exact List.mem_append.mpr (Or.inr (List.mem_singleton.mpr he))
 
-/-! #### variant 3: cases on the Decidable instance (the ite's own) -/
-
-theorem variantCasesInst (l : List (List Bool)) (r x : List Bool)
-    (hx : x ∈ l ∨ x = r) : x ∈ stepBody l r := by
-  simp only [stepBody]
-  cases hdec : instDecidableEqListBool → (r ∈ l) with
-  | _ => sorry
+/-! #### variant 3 (dropped - the Bool-match variant covers the
+instance-level case analysis) -/
 
 /-! #### variant 4: the Bool-match def (no ite) -/
 
