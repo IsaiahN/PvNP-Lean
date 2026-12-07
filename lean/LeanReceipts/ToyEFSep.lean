@@ -74,7 +74,6 @@ theorem efsep_pbounded : pBoundedToy [Astar] [] := by
   have henc : efEncL [Astar] + efEncL ([] : List EForm) = 13 := by
     simp [efEncL, efEnc, Astar]
   have h5 : efPSize efsep_proof = 5 := rfl
-  simp only
   omega
 
 /-- THE INVALIDITY WITNESS (the refuter's discharge): under the extension-free reading
@@ -90,11 +89,13 @@ theorem Astar_frege_invalid : ¬ SeqValid evalFreeE [Astar] [] := by
 
 /-- THE SEPARATION'S NEGATIVE SIDE: the extension-free fragment proves NO proof of the
 target at all (the fragment's soundness + the invalidity witness — the mass argument). -/
-theorem no_frege_Astar : ¬ ∃ p, ToyFregeProof [Astar] [] := by
-  rintro ⟨p, hp⟩
-  exact Astar_frege_invalid (toyfrege_sound hp)
+theorem no_frege_Astar : ¬ Nonempty (ToyFregeProof [Astar] []) := by
+  rintro ⟨p⟩
+  exact Astar_frege_invalid (toyfrege_sound p)
 
-/-- THE SEPARATION INSTANCE (both sides banked): the extension rule is load-bearing at
-the toy scale. -/
-theorem efsep_main : ToyEFProof [Astar] [] ∧ ¬ ∃ p, ToyFregeProof [Astar] [] :=
-  ⟨efsep_proof, no_frege_Astar⟩
+/-- THE SEPARATION INSTANCE (both sides banked as Props; the stronger constructive
+form of the positive side is the standing def `efsep_proof` above): the extension rule
+is load-bearing at the toy scale. -/
+theorem efsep_main : Nonempty (ToyEFProof [Astar] []) ∧
+    ¬ Nonempty (ToyFregeProof [Astar] []) :=
+  ⟨Nonempty.intro efsep_proof, no_frege_Astar⟩
