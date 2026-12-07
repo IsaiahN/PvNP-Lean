@@ -84,20 +84,62 @@ def gen_index(runs, arows):
         print("index.html (hand-maintained hub) verified - the generator does not own it")
 
 def gen_record(runs):
+    # item 9 (the laundry): the HONESTY ARTIFACTS are first-class filter types -
+    # stamps containing RETRACT / KILL / LAW / RULING / CORRECT get a type badge
+    # + a filter button (the Pathfinder pattern). Filters remain filters.
+    TYPES = [
+        ("retract", "RETRACT", "retractions"),
+        ("kill", "KILL", "kills"),
+        ("law", "LAW", "laws"),
+        ("ruling", "RULING", "rulings"),
+        ("correct", "CORRECT", "corrections"),
+    ]
+    def classify(head):
+        h = head.upper()
+        for key, tok, _label in TYPES:
+            if re.search(r"(?<![A-Z])" + tok + r"[A-Z]*", h):
+                return key, tok
+        return None, None
     body = HEAD.replace("{TITLE}", "The Record — " + str(len(runs)) + " stamped runs, filterable").replace("{GEN_DATE}", GEN_DATE)
     body += ("<p><b>" + str(len(runs)) + " stamped runs</b> — the full derivation log, rendered "
              "from the record file (the same file as <a href='../record/TETHER_VPVNP_TRANSFER_RECORD.md'>"
-             "the raw transcript</a>). Filter by run, keyword, or type.</p>")
-    body += ('<input placeholder="filter..." onkeyup="const f=this.value.toLowerCase();'
-             'const r=document.querySelectorAll(\'tr[data-n]\');r.forEach(t=>{t.style.display='
-             't.dataset.n.includes(f)?\'\':\'none\'})">')
+             "the raw transcript</a>). Filter by run, keyword, or type — the HONESTY ARTIFACTS "
+             "(the retractions, the kills, the laws, the rulings, the corrections) are first-class "
+             "filter types, surfaced as badges on the rows. The filters remain filters: no P vs NP "
+             "claim lives here.</p>")
+    body += ("<style>.fbtn{padding:4px 10px;margin:0 4px 6px 0;background:#0f172a;color:#e5e7eb;"
+             "border:1px solid #334155;border-radius:4px;cursor:pointer;font-size:0.9em}"
+             ".fbtn.on{border-color:#16a34a;color:#bbf7d0}.badge{display:inline-block;font-size:0.68rem;"
+             "padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:1px;border:1px solid}"
+             ".badge.retract{color:#fca5a5;border-color:#f87171}.badge.kill{color:#fdba74;border-color:#f0a050}"
+             ".badge.law{color:#c084fc;border-color:#a855f7}.badge.ruling{color:#93c5fd;border-color:#3b82f6}"
+             ".badge.correct{color:#fde68a;border-color:#eab308}</style>")
+    body += "<div>"
+    body += "<button class='fbtn on' id='fb-all' onclick=\"setT('')\">all</button>"
+    for key, _tok, label in TYPES:
+        body += "<button class='fbtn' id='fb-" + key + "' onclick=\"setT('" + key + "')\">" + label + "</button>"
+    body += "</div>"
+    body += ('<input id="q" placeholder="filter..." onkeyup="applyFilter()">')
     body += "<table><tr><th>the run</th><th>the stamp</th></tr>"
+    ntyped = 0
     for num, head in runs[::-1]:
-        body += ("<tr data-n='" + num.lower() + " " + head.lower()[:60] + "'><td><b>RUN " + num
-                 + "</b></td><td>" + head + "</td></tr>")
-    body += "</table></body></html>"
+        key, tok = classify(head)
+        badge = "<span class='badge " + key + "'>" + tok + "</span>" if key else ""
+        if key:
+            ntyped += 1
+        body += ("<tr data-t='" + (key or "") + "' data-n='" + num.lower() + " " + head.lower()[:60]
+                 + "'><td><b>RUN " + num + "</b>" + badge + "</td><td>" + head + "</td></tr>")
+    body += "</table>"
+    body += ("<script>var T='';function setT(t){T=t;document.querySelectorAll('.fbtn').forEach("
+             "function(b){b.classList.remove('on')});if(t)document.getElementById('fb-'+t).classList.add('on');"
+             "else document.getElementById('fb-all').classList.add('on');applyFilter();}"
+             "function applyFilter(){var f=(document.getElementById('q').value||'').toLowerCase();"
+             "document.querySelectorAll('tr[data-n]').forEach(function(row){"
+             "var okT=!T||row.dataset.t===T;var okN=!f||row.dataset.n.indexOf(f)>=0;"
+             "row.style.display=(okT&&okN)?'':'none';});}</script>")
+    body += "</body></html>"
     open(os.path.join(DOCS, "record.html"), "w", encoding="utf-8").write(NORM(body))
-    print("record.html generated:", len(runs), "runs")
+    print("record.html generated:", len(runs), "runs,", ntyped, "typed rows (the honesty artifacts)")
 
 def gen_census(runs, arows):
     body = HEAD.replace("{TITLE}", "The Census — the candidate classes and their coverage").replace("{GEN_DATE}", GEN_DATE)
@@ -113,6 +155,31 @@ def gen_census(runs, arows):
              "<td>restClass8s2 (6,747 entries / 1,720 rows)</td><td>cover8s2_rows (certified)</td></tr>")
     body += ("<tr><td>8s3</td><td>censusClass8 = 298 gates</td><td>154 distinct</td>"
              "<td>restClass8s3</td><td>the 4-fold OR-closure's 141 distinct (banked)</td></tr>")
+    body += "</table>"
+    # item 6 (the laundry): the theorem-class census - the 41-theorem audit class
+    # (Run 794) + the B5-series/tau-receipt classes (Runs 797-818) + the window family
+    body += "<h2>the theorem-class census (the record's classes)</h2>"
+    body += "<table><tr><th>the class</th><th>the runs</th><th>the content</th></tr>"
+    body += ("<tr><td><b>the 41-theorem audit class</b></td><td>Run 794</td><td>the consolidation "
+             "sweep over 41 headline theorems in three sweeps (A: the four windows' receipts + the "
+             "datums + the U_CERT chain + the boundary + the falsifier exhibits + the width boundary; "
+             "B: the 6s3 literal route; C: the apex campaign - the packing engine, the instances, the "
+             "premises, the circuit substrate) - ALL at the certified norm "
+             "[propext, Classical.choice, Quot.sound] or stricter, ZERO sorryAx, ZERO deviations</td></tr>")
+    body += ("<tr><td><b>the B5-series window chain</b></td><td>Runs 797-818</td><td>the B5QS2* "
+             "modules (the 8s2 datum chain: BaseC + the mint + the port), the falsifier modules "
+             "(FalsifierW3/ProbeW3Run/DatumW2Run), the U_CERT split - the four windows' receipt "
+             "classes (6s2/6s3/8s3/8s2, all kernel-certified, Run 793)</td></tr>")
+    body += ("<tr><td><b>the tau-receipt classes</b></td><td>Runs 453-462</td><td>ReceiptTau14/12/10 "
+             "- the class-proof era: tau(14) &#8805; 33, tau(12) &#8805; 10, tau(10) &#8805; 13 - "
+             "ZERO sorries, ZERO axioms, zero native_decide (the window&#8594;receipt conversion "
+             "proven machinery)</td></tr>")
+    body += ("<tr><td><b>the window-family classes</b></td><td>Runs 815b-820</td><td>WFamilyDefs "
+             "(the certificate-lift induction PROVED, hypothesis-complete in the corpus slot; 24 "
+             "names audited), WFamilyPadSlotProbe (parseLenF_pad_stable), WFamilyPadSlotVal "
+             "(covered_grid_unconditional - the s=2..5 packing family's capstone UNCONDITIONAL; "
+             "Run 820: base COMPLETE, the packing bases owned by their strata modules "
+             "A5w/A6w/A7w/Cert5w)</td></tr>")
     body += "</table>"
     body += "<h2>the audit rows over the census modules</h2><table><tr><th>the theorem</th><th>the profile</th></tr>"
     for name, prof in arows:
@@ -174,6 +241,57 @@ def gen_receipts(runs, arows):
     for name, prof in arows:
         if any(k in name for k in ("prodDodge", "DodgeFree8s2", "routeB", "track", "misclass", "grpScan", "ucert", "censusBoundary", "errDichotomy", "datum", "supplied")):
             body += "<tr><td><code>" + name + "</code></td><td>[" + prof + "]</td></tr>"
+    body += "</table>"
+    # item 7 (the laundry): the premise and toy receipts with their axiom profiles
+    # (one row per headline theorem/file, profiles from the record's run stamps +
+    # the generated axioms page's norm vocabulary)
+    body += "<h2>the premise and toy receipts (Runs 800-821)</h2>"
+    body += ("<table><tr><th>the receipt</th><th>the run</th><th>the headline</th>"
+             "<th>the axiom profile</th></tr>")
+    tows = [
+        ("ReceiptTau14.lean", "Run 453",
+         "tau(14) &#8805; 33 - the first pipeline instance: the window&#8594;receipt conversion proven machinery",
+         "ZERO sorries, ZERO axioms, zero native_decide (the class-proof era)"),
+        ("ReceiptTau12.lean / ReceiptTau10.lean", "Run 462",
+         "tau(12) &#8805; 10 (the s=9 rung) / tau(10) &#8805; 13 (the s=12 rung), riding WeakDual's integral",
+         "zero sorries, verified by the MAIN"),
+        ("WFamilyDefs.lean", "Run 815b",
+         "the certificate-lift induction PROVED (wcert_pad_step/kills_pad_step/cert_spine/kills_spine), hypothesis-complete in the corpus slot",
+         "24 names audited: [propext, Quot.sound]-class or cleaner - NO sorryAx, NO Classical.choice, ZERO kernel decides"),
+        ("WFamilyPadSlotProbe.lean", "Run 820",
+         "parseLenF_pad_stable - the successful parse is zero-padding-stable at every depth",
+         "[propext, Quot.sound], zero decides"),
+        ("WFamilyPadSlotVal.lean", "Run 820",
+         "satOfBits_pad_succ + padslot_2..5 + covered_grid_unconditional - the s=2..5 packing family's capstone, NO hypotheses",
+         "the value-side theorems [propext, Quot.sound] or pure [propext]; the capstone [propext, Classical.choice, Quot.sound] (the inherited scan-side dependency, run 694)"),
+        ("PremiseEHardToy.lean", "Run 800",
+         "premise_ehard_toy - E-hardness: NAME + TOY ARTIFACT (NOT discharged)",
+         "the certified norm [propext, Classical.choice, Quot.sound]"),
+        ("ToyEF.lean + ToyEFSound.lean + ToyEFSep.lean", "Run 811",
+         "toyef_sound/toyfrege_sound (13+11 cases), efsep_pbounded, no_frege_Astar, efsep_main - the EF-vs-Frege gap's toy form, BOTH sides",
+         "[propext, Quot.sound] for the two soundness theorems + efsep_pbounded + no_frege_Astar + efsep_main; propext-only for evalE_evalF/efsep_proof/efsep_size/Astar_valid/Astar_frege_invalid - CLASSICAL.CHOICE NEVER SPENT"),
+        ("ToyEFTower.lean + ToyEFSizeGap.lean", "Run 818",
+         "twrEF_size (the 2k+3 curve, kernel-checked), twrNoFrege, twr_gap, TwrMinimality - the EF size-separation datum",
+         "[propext, Quot.sound] or purer; ALL zero decides, no sorryAx"),
+        ("ConditionalComplementSeal.lean", "Run 810",
+         "toy_complement_seal: the NP &#8800; coNP HYPOTHESIS implies EF not p-bounded (the toy form); toyNP_of_pbounded proved UNCONDITIONALLY from its four hypotheses",
+         "the canary HYPOTHESIS PRESERVED (verified three ways: a DEF never proven, a grep occurrence census, the canary used exactly once); no silent discharge"),
+        ("ToyS12Proofs + S12Tree.lean", "Runs 814c/821",
+         "s12tree_sound + s12tree_growth_chain + s12tree_mass - the mass argument's S1&#8322;-formalizability's first concrete demonstration",
+         "s12tree_sound [propext, Quot.sound]; the three trees AXIOM-FREE"),
+        ("PremiseOWFToy.lean", "Run 821",
+         "premise_owf_toy - the OWF premise: NAME + TOY ARTIFACT (NOT discharged)",
+         "six headlines at the certified norm [propext, Classical.choice, Quot.sound]"),
+        ("Q11WidthFlip.lean", "Run 812b",
+         "width_flip_1011001001 - the certified width-flip mechanism (the reverser OF padding lifts)",
+         "[propext] PURE, ZERO decides (olean 9,688 bytes, exit 0)"),
+        ("L3ToyEnum.lean + L3ToyInstance.lean", "Run 818",
+         "scan_l3toy + l3resistance_full : L3Resistance 8 5 3 + l3resistance_dnf_8 - the crossing's toy instance (0 refuter hits)",
+         "scan_l3toy [propext] (stricter, decided by rfl); no sorryAx"),
+    ]
+    for name, run, headline, prof in tows:
+        body += ("<tr><td><code>" + name + "</code></td><td>" + run + "</td><td>" + headline
+                 + "</td><td>" + prof + "</td></tr>")
     body += "</table>"
     body += ('<div class="note">The axiom-norm note: the certified norm is '
              '[propext, Classical.choice, Quot.sound] for several receipts (Classical.choice via core\'s '
