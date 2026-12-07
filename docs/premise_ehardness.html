@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Premise 1 — E-Hardness: the biggest payload of the four</title>
+<style>
+body { font-family: Georgia, serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.55; color: #222; }
+h1 { border-bottom: 2px solid #333; }
+h2 { margin-top: 1.6em; color: #14532d; }
+h3 { color: #166534; }
+code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: 0.95em; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+td, th { border: 1px solid #bbb; padding: 4px 8px; text-align: left; vertical-align: top; }
+th { background: #e5e7eb; }
+.note { background: #fef9c3; padding: 8px 12px; border-left: 4px solid #eab308; }
+.payload { background: #f0fdf4; padding: 14px 18px; border: 2px solid #16a34a; font-size: 1.05em; }
+.verbatim { background: #f0fdf4; padding: 12px 16px; border-left: 4px solid #16a34a; font-style: italic; }
+</style>
+</head>
+<body>
+<h1>Premise 1 — E-Hardness</h1>
+<p><i>The first of the four priced premises. This page states the premise, its payload
+(the author's own assessment, quoted), the toy artifact's certified state, and the
+builder's route. The filters are never verdicts: nothing here claims P vs NP.</i></p>
+
+<h2>1. The premise, stated precisely</h2>
+<div class="payload">
+<p><b>There exists a function in E (the linear exponential time class) that requires
+exponential-size circuits — provable in S1₂ (bounded arithmetic).</b></p>
+<p>The full form: a function in E hard for subexponential-size circuit families, with
+the hardness proof formalizable in the bounded-arithmetic theory S1₂. This is the
+hardness-vs-randomness program's central unproved plausibility.</p>
+</div>
+
+<h2>2. The payload — the author's assessment, quoted</h2>
+<div class="verbatim">
+<p>"E-hardness: carries the biggest payload of the four. Impagliazzo–Wigderson showed
+E requiring exponential-size circuits ⟹ BPP = P — full derandomization. Proving it
+unconditionally ends the hardness-vs-randomness program's forty-year quest and
+derandomizes complexity theory. Textbook-entry, field-shifting. Yes."</p>
+<p>— the author's payload assessment, from the premises' career-tier audit (2026-12-07)</p>
+</div>
+<table>
+<tr><th>the branch</th><th>the consequence</th></tr>
+<tr><td><b>Proven</b></td><td>BPP = P (full derandomization, via Impagliazzo–Wigderson) — the hardness-vs-randomness program's forty-year quest ends; complexity theory is derandomized; textbook-entry, field-shifting</td></tr>
+<tr><td><b>Disproven</b></td><td>also career-defining — the collapse of the hardness-vs-randomness plausibility is itself a major structural fact</td></tr>
+</table>
+<p><b>The tier: career. The biggest payload of the four.</b></p>
+
+<h2>3. The toy artifact — CERTIFIED (Run 800)</h2>
+<table>
+<tr><th>the artifact</th><th>the content</th></tr>
+<tr><td><code>PremiseEHardToy.lean</code></td><td>The size-accounting pair (<code>dnf_size_band</code> — a k-term length-n DNF-circuit's size window [k·(2n+1)+1, k·(3n+2)+1]); <code>HardSide</code> (no certificate-size bound — that is the rung's content, not this premise's): <code>hard_side_n8 : HardSide 8 5 131</code> (Cert5, from the landed <code>receipt_rung5</code>), <code>hard_side_n10 : HardSide 10 12 373</code> (A12w, from <code>no_correct_12_dnf</code>); <code>ESide</code> with <code>e_side_n8</code>/<code>e_side_n10</code> (the landed collapse circuits, size ≤ 157 ≤ 2⁸ and ≤ 417 ≤ 2¹⁰); <code>premise_ehard_toy : PremiseEHardToy</code></td></tr>
+<tr><td>the axioms</td><td><code>dnf_size_band</code> at [propext, Quot.sound] (no choice spent); the four instances at the certified norm — the Classical spends being the by-contradiction routes</td></tr>
+<tr><td>the advancement</td><td><b>E-hardness: from NAME to NAME + TOY ARTIFACT</b> — the certified rung data converted into the premise's own units (the circuit-size accounting)</td></tr>
+</table>
+<div class="note"><b>The honest advancement statement:</b> the landing does <b>not</b> discharge
+the premise. The instances are window-level (n=8/10) and fragment-level (the DNF
+instrument only); the toy E is the toy's own truth-table computability, never evidence
+about E at scale; the full form (a function in E hard for subexponential circuits,
+provable in S1₂) remains the record's priced plausibility. No P vs NP consequence is
+derivable; the terminal condition is unchanged.</div>
+
+<h2>4. The builder's route — the scale-chain</h2>
+<p>The landing's next act is <b>mechanical</b>: the scale-chain along the certified
+windows — each window's rung data converted into the premise's units (the
+size-accounting pair's pattern, cloned). The chain's end at the toy scale: the
+windows' full size-accounting, certified. Beyond it: the full form — new mathematics
+(the field's open problem), not a campaign.</p>
+<table>
+<tr><th>the step</th><th>the cost</th></tr>
+<tr><td>The size-accounting per window (the n=10/12 chain, the landed rung data)</td><td>Mechanical — the Rung12w pattern's composition</td></tr>
+<tr><td>The toy chain's certification</td><td>Light (the accounting inductions over landed shapes)</td></tr>
+<tr><td>The full form</td><td>The field's open problem — E-hardness at scale, provable in S1₂</td></tr>
+</table>
+
+<h2>5. The upstream reading (the navigation question applied)</h2>
+<p>The cheapest known edge: <b>the toy E (the truth-table computability) — the first
+artifact landed (Run 800)</b>. The implication table's arrows point upward: the
+premise feeds the proof-complexity side's separation power upward; the terminal proof
+does not auto-solve it (see <a href="why_problems_are_hard.html">why problems stay
+open</a> — the inverted implication table).</p>
+
+<h2>6. The dispute channel</h2>
+<p>A problem with this premise's artifact or statement? The
+<a href="https://github.com/isaiahnay/PvNP-Lean/issues">issue templates</a>: the
+spec-dispute template for the definitions, the rung-dispute template for the
+receipts.</p>
+<p><a href="premise_owf.html">Premise 2: one-way functions →</a> ·
+<a href="premise_ef.html">Premise 3: EF →</a> ·
+<a href="premise_s12.html">Premise 4: S1₂ anticheckers →</a> ·
+<a href="STATE_OF_THE_INSTRUMENT.html">← the instrument's state</a></p>
+</body>
+</html>
