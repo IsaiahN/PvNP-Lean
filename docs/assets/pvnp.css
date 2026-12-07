@@ -439,12 +439,12 @@ html.pvnp-collapsed .pvnp-doc { width: calc(93.5vw - var(--pvnp-nav-w-c, 56px));
 
 
 /* squarish cards, viewport-based; text clamped with a CSS ellipsis */
-.card { overflow: hidden; aspect-ratio: 1.25 / 1; }
+.card { overflow: hidden; align-self: start; }
 .card p {
   display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical;
   overflow: hidden; text-overflow: ellipsis;
 }
 @media (max-width: 900px) {
-  .card { aspect-ratio: auto; max-height: 38vh; }
+  .card { max-height: 38vh; }
   .card p { -webkit-line-clamp: 8; }
 }
