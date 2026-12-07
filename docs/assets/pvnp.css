@@ -523,3 +523,12 @@ details.pvnp-sub > a:hover { color: #e5e7eb; background: rgba(148, 163, 184, 0.0
 }
 .pvnp-sidebar details.pvnp-group:not([open]) > summary::before { content: '\25B8'; }
 .pvnp-sidebar details.pvnp-group > a { padding-left: 12px; }
+
+/* the banner's top-right external links */
+.pvnp-banner .ext { margin-left: auto; display: flex; gap: 12px; align-items: center; flex: 0 0 auto; }
+.pvnp-banner .ext a {
+  color: var(--text-muted, #6b7280); text-decoration: none;
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  white-space: nowrap;
+}
+.pvnp-banner .ext a:hover { color: var(--text-primary, #e8eaed); }
