@@ -1,0 +1,32 @@
+'B5Q.misclassAtPF_win6s2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5Q.routeB_win6_s2_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5Q.trackInvAC0_win6_s2_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5Q.grpScan6s3_true' depends on axioms: [propext, Quot.sound]
+'B5Q.prodDodgeFree6s3_eval' depends on axioms: [propext, Quot.sound]
+'B5Q.grpScan8s3_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5Q.grpScan8s2_fixed2_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5Q.scanPred8s2f2_nonvacuous' depends on axioms: [propext]
+'B5Q.ProdDodgeFree8s2_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5Q.prodDodgeFree8s2_supplied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5Q.misclassAtPF_vacuous_win8s2_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5Q.routeB_win8_s2_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5Q.trackInvAC0_win8_s2_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5Q.ucertBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5Q.errDichotomyS_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5Q.ucertSplitS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5Q.ucertLargeHalf' depends on axioms: [propext, Quot.sound]
+'B5Q.ucertSmallErr' depends on axioms: [propext]
+'B5Q.ucertSmallBounded6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5Q.censusBoundary6s2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5Q.censusBoundary6s3' depends on axioms: [propext, Quot.sound]
+'B5Q.probeW3_refuted' depends on axioms: [propext, Quot.sound]
+'B5Q.falsifierW3_exhibited' depends on axioms: [propext, Quot.sound]
+'B5Q.datumW2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5Q.widthBoundary62' depends on axioms: [propext, Classical.choice, Quot.sound]
+C:\Users\Admin\AppData\Local\Temp\opencode\sweep_A.lean:44:14: error(lean.unknownIdentifier): Unknown constant `B5Q.apex_base_s1`
+C:\Users\Admin\AppData\Local\Temp\opencode\sweep_A.lean:45:14: error(lean.unknownIdentifier): Unknown constant `B5Q.wcert_instance_s12`
+C:\Users\Admin\AppData\Local\Temp\opencode\sweep_A.lean:46:14: error(lean.unknownIdentifier): Unknown constant `B5Q.uniformladder_of_union`
+C:\Users\Admin\AppData\Local\Temp\opencode\sweep_A.lean:47:14: error(lean.unknownIdentifier): Unknown constant `B5Q.no_correctG`
+C:\Users\Admin\AppData\Local\Temp\opencode\sweep_A.lean:48:14: error(lean.unknownIdentifier): Unknown constant `B5Q.kills`
+C:\Users\Admin\AppData\Local\Temp\opencode\sweep_A.lean:49:14: error(lean.unknownIdentifier): Unknown constant `B5Q.premise_status_antichecker`
+C:\Users\Admin\AppData\Local\Temp\opencode\sweep_A.lean:50:14: error(lean.unknownIdentifier): Unknown constant `B5Q.l3dnf_embedding`

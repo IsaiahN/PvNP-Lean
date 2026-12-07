@@ -1,6 +1,7 @@
 """The repo sync + publish mechanism. Run this after every substantial Lean update:
   python publish_repo.py            -> sync everything into PvNP-Lean/ and commit locally
-  python publish_repo.py --push     -> also push to GitHub (creates the repo via the API if
+  python publish_repo.py --import subprocess as _sp; _sp.run([sys.executable, r'record/scripts/gen_status.py'], cwd=os.path.dirname(os.path.abspath(__file__)) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'record')) else r'C:/Users/Admin/Desktop/decode/PvNP-Lean')
+push     -> also push to GitHub (creates the repo via the API if
                                        a stored github.com credential exists)
 """
 import shutil

@@ -1,0 +1,2 @@
+'B5Q.grpScan6s3_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5Q.grpScan6s3b_true' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>STATE_OF_THE_INSTRUMENT</title>
+<style>
+body { font-family: Georgia, serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.5; color: #222; }
+h1 { border-bottom: 2px solid #333; }
+h2 { margin-top: 1.6em; color: #14532d; }
+code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: 0.95em; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+td, th { border: 1px solid #bbb; padding: 4px 8px; text-align: left; vertical-align: top; }
+th { background: #e5e7eb; }
+.note { background: #fef9c3; padding: 8px 12px; border-left: 4px solid #eab308; }
+.verbatim { background: #f0fdf4; padding: 12px 16px; border-left: 4px solid #16a34a; font-style: italic; }
+</style>
+</head>
+<body>
+<h1>STATE_OF_THE_INSTRUMENT</h1>
+<p><i>Written so someone picking this up can start without the conversation history;
+every claim points to a measurement, a commit, or a record run. This is the PvNP
+instrument's equivalent of a STATE_OF_THE_AGENT document — the one page to read
+before anything else, updated at the closing beat (Run 795-796, 2026-12-07).</i></p>
+
+<h2>1. What this is</h2>
+<p>A <b>kernel-certified measurement instrument</b> for the P vs NP toy lineage:
+four windows' datums and receipts, a certified dichotomy filter (U_CERT), a complete
+falsifier map, the window-lift transfer's first exercise, a reduced ladder, named
+premises, and an independent-toolchain statement check. Every claim on this site
+points at a Lean theorem (the axioms page), a record run (the record browser), or a
+measurement (the verification page). The instrument does NOT deliver a P=?NP verdict —
+that boundary is stated verbatim in §5.</p>
+
+<h2>2. What is certified (the load-bearing layer)</h2>
+<table>
+<tr><th>the layer</th><th>the content</th><th>where to check</th></tr>
+<tr><td>The four windows' datums</td><td>6s2 wired; 6s3 both readings + the datum; 8s3 the negative + the dodge side; 8s2 the corrected scan + the datum + the four receipts</td><td>The receipt table; <code>B5QSPort8s2Full</code>, <code>B5QS2Datum8s2</code>, <code>B5QS2Scan6s3Full</code>, <code>B5QS2Scan8s3</code></td></tr>
+<tr><td>The U_CERT split</td><td>The bounded four-window dichotomy (<code>ucertBounded</code>) + the refined universal (<code>errDichotomyS_universal</code>) + both parameterized methods</td><td><code>B5QUcertBounded</code>, <code>B5QUcertUniversalS</code></td></tr>
+<tr><td>The falsifier map</td><td>w=3 FALSE (probeW3_refuted), w=2 TRUE (datumW2), the width boundary (widthBoundary62), the certified slot-8 tautology (scanPred8s2_tauto), the (6,2) counterexhibit</td><td><code>B5QProbeW3Run</code>, <code>B5QDatumW2Run</code>, <code>B5QS2Scan8s2Fixed2Thm</code></td></tr>
+<tr><td>The transfer</td><td>The first exercise complete (pairSig62_transfer + datumW2_via_transfer; the lifts consumed nowhere at (6,2), named elsewhere)</td><td><code>B5QWL62Main</code></td></tr>
+<tr><td>Axis I</td><td>72/72 statements token-equality-verified on v4.35.0, no Mathlib, zero sorries/axioms/result banks</td><td>The AxisI project + axis1_phaseC_report.md</td></tr>
+<tr><td>The final axiom audit</td><td>41 headline theorems, three sweeps, zero deviations from the certified norm</td><td><a href="axioms.html">the axioms page</a></td></tr>
+</table>
+
+<h2>3. What is reduced or named (not certified)</h2>
+<table>
+<tr><th>the item</th><th>the state</th></tr>
+<tr><td>The UniformLadder apex</td><td>REDUCED to the per-s instance family (ApexRemaining; the packing engine certified; the strata recursions the remaining content)</td></tr>
+<tr><td>The four premises</td><td>NAMED with a proved correspondence ledger; not discharged</td></tr>
+<tr><td>The A→Boolean crossing</td><td>PARKED by the record's own protocol; the vocabulary + the DNF embedding proved (l3dnf_embedding)</td></tr>
+<tr><td>The window-lift's 64-input rest half</td><td>Precisely named (~2·10¹⁰ decide); consumed by nothing banked</td></tr>
+</table>
+
+<h2>4. The record's protocol (how the terminal work proceeds)</h2>
+<p>The terminal P=?NP receipt requires: the per-artifact receipt shape
+(claim/SHA-256/checker/command/result/status/scope/reverser), kernel-checking at the
+certified axiom norm, the ground-decides rule (the map terminates at SATURATION, never
+at the Boolean), and arrival through THE_FORMULA step 7's SEARCHED→INWARD→OUTWARD
+chain with every premise discharged by a certified ordinary term. The record run 210
+says it verbatim: <b>the termination-condition is not met</b> — and the honest-boundary
+architecture forbids the claim otherwise. The remaining rungs are theorem-shaped;
+the instrument makes each a bounded, kernel-checkable lean run.</p>
+
+<h2>5. The map of the site</h2>
+<table>
+<tr><th>the page</th><th>for whom</th></tr>
+<tr><td><a href="definitions.html">The Definitions</a></td><td>Start here — every term defined once, anchored to the Lean declarations</td></tr>
+<tr><td><a href="assessor.html">The 15-minute assessor path</a></td><td>The checking-cost-cheaper-than-dismissing route</td></tr>
+<tr><td><a href="verification.html">The verification page</a></td><td>The resource envelope + the banked failure modes</td></tr>
+<tr><td><a href="axioms.html">The axiom profiles</a></td><td>Generated from the checker scripts (41 headlines)</td></tr>
+<tr><td><a href="status.html">The status table</a></td><td>Generated from the record on every sync</td></tr>
+<tr><td><a href="novelty.html">Novelty vs. known machinery</a></td><td>The boundary, per component</td></tr>
+<tr><td><a href="limitations.html">Limitations & threat-model</a></td><td>The negative space</td></tr>
+<tr><td><a href="provenance.html">The provenance & pre-history</a></td><td>The six clocks + the timeline</td></tr>
+<tr><td><a href="record.html">The record browser</a></td><td>796 stamped runs, filterable</td></tr>
+<tr><td><a href="../record/TETHER_VPVNP_TRANSFER_RECORD.md">The record (raw)</a></td><td>The full derivation log — the downloadable transcript of the work</td></tr>
+</table>
+
+<h2>6. The banked hazard ledger (the engineering laws)</h2>
+<p>Twelve laws, each earned by costing real time — the full statements on
+<a href="verification.html">the verification page</a> and in
+<a href="../docs/kernel_lessons.html">kernel_lessons.html</a>: the kernel-sharing law,
+the eraseDups ban, the wrong-slot-index law, the destructuring-role law, the
+side-condition-pinning law, the over-unfolding hazard, the generator-contract law,
+the rewrite-direction law, the crash-vs-error distinction, the concurrency cap,
+the two-writers law, the light-priority rule.</p>
+
+<h2>7. The one-page verdict</h2>
+<div class="verbatim">
+<p>The instrument is fully certified: every filter's behavior at every window is a
+kernel-checked theorem; every claim on this site points at a measurement or a run;
+every limit is named on its own page. The terminal P=?NP receipt is not delivered —
+and the record's own protocol, which this instrument was built to serve, is the only
+thing that can deliver it. The next session starts with a theorem-shaped rung list,
+not a blank page.</p>
+</div>
+<p><a href="index.html">← the hub</a></p>
+</body>
+</html>

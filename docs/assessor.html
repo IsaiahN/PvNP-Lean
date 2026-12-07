@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>The 15-Minute Assessor Path</title>
+<style>
+body { font-family: Georgia, serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.5; color: #222; }
+h1 { border-bottom: 2px solid #333; }
+h2 { margin-top: 1.6em; color: #14532d; }
+code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: 0.95em; }
+.step { background: #f0fdf4; padding: 12px 16px; border-left: 4px solid #16a34a; margin: 1em 0; }
+.note { background: #fef9c3; padding: 8px 12px; border-left: 4px solid #eab308; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+td, th { border: 1px solid #bbb; padding: 4px 8px; text-align: left; }
+th { background: #e5e7eb; }
+</style>
+</head>
+<body>
+<h1>The 15-Minute Assessor Path</h1>
+<p><i>"Checking cost cheaper than dismissing," embodied. Most assessors will do exactly
+fifteen minutes; this page is designed for the fifteen minutes we want them to have.
+Each step is one action, with its link, its expected output, and its cost.</i></p>
+
+<h2>The path</h2>
+<div class="step">
+<h3>Minute 0-2 — read the one-page state</h3>
+<p><a href="STATE_OF_THE_INSTRUMENT.html">STATE_OF_THE_INSTRUMENT</a> — what this is,
+what is certified, what is not, and the verbatim boundary. Every claim on it points at
+a measurement, a commit, or a record run.</p>
+</div>
+<div class="step">
+<h3>Minute 2-4 — anchor the vocabulary</h3>
+<p><a href="definitions.html">The Definitions</a> — every term (window, datum, receipt,
+dodge, U_CERT, falsifier, tier, rung) defined once with the standard-complexity mapping.
+You never need to trust a translation.</p>
+</div>
+<div class="step">
+<h3>Minute 4-7 — run one PrintAxioms on one receipt</h3>
+<p>From the tree root:</p>
+<code>lake +leanprover/lean4:v4.36.0 env lean &lt;a one-line probe&gt;</code><br>
+<code>import LeanReceipts.B5QSPort8s2Full</code><br>
+<code>#print axioms B5Q.routeB_win8_s2_full</code><br>
+Expected: <code>'B5Q.routeB_win8_s2_full' depends on axioms: [propext, Classical.choice, Quot.sound]</code>
+— the certified norm, no sorryAx. Cross-check the profile on the
+<a href="axioms.html">axioms page</a> (generated from the checker scripts, never hand-written).</p>
+</div>
+<div class="step">
+<h3>Minute 7-10 — check one theorem's statement against the definitions</h3>
+<p>Open <code>lean/LeanReceipts/B5QSPort8s2Full.lean</code> and read
+<code>routeB_win8_s2_full</code>: the datum supplied (the mint's certified
+<code>ProdDodgeFree8s2_proof</code>), the window lift staying a hypothesis (the named
+load — see the <a href="limitations.html">limitations page</a>). The statement uses
+only terms the Definitions page defined. Nothing needs the conversation history.</p>
+</div>
+<div class="step">
+<h3>Minute 10-12 — see the negative space</h3>
+<p><a href="limitations.html">Limitations & threat-model</a> — the verbatim boundary,
+the sharp-threshold fact, the four priced premises, the toy-to-real gap, and what an
+attack would look like. This is where the trust is decided.</p>
+</div>
+<div class="step">
+<h3>Minute 12-15 — find a problem (if you have one)</h3>
+<p>The dispute channels: one issue per rung, linked from the
+<a href="../index.html#receipts">receipt table</a>. An assessor who finds a problem has
+a place to put it that is not an email. If you want to go deeper: the
+<a href="verification.html">verification page</a> has the resource envelope, and the
+<a href="record.html">record browser</a> has all 796 stamped runs, filterable.</p>
+</div>
+
+<h2>What you will have at minute 15</h2>
+<table>
+<tr><th>the check</th><th>the outcome</th></tr>
+<tr><td>The state read</td><td>What is certified, what is not — in one page</td></tr>
+<tr><td>The vocabulary anchored</td><td>No translation trust</td></tr>
+<tr><td>One axiom sweep run</td><td>The kernel's own output, matching the generated page</td></tr>
+<tr><td>One statement read against the definitions</td><td>The spec checked, not paraphrased</td></tr>
+<tr><td>The negative space read</td><td>The limits, in the record's own words</td></tr>
+<tr><td>The dispute channel</td><td>A place for findings</td></tr>
+</table>
+<div class="note">If any step surprises you — a claim without a link, a profile that
+doesn't match, a term undefined — that is exactly what the dispute channels are for.
+The instrument's honesty architecture is falsifiable by design: find the gap, file it,
+and the record updates.</div>
+<p><a href="STATE_OF_THE_INSTRUMENT.html">← the instrument's state</a> · <a href="index.html">← the hub</a></p>
+</body>
+</html>

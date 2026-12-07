@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Novelty vs. Known Machinery — drawing the boundary honestly</title>
+<style>
+body { font-family: Georgia, serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.5; color: #222; }
+h1 { border-bottom: 2px solid #333; }
+h2 { margin-top: 1.6em; color: #14532d; }
+h3 { color: #166534; }
+code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: 0.95em; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+td, th { border: 1px solid #bbb; padding: 4px 8px; text-align: left; vertical-align: top; }
+th { background: #e5e7eb; }
+.note { background: #fef9c3; padding: 8px 12px; border-left: 4px solid #eab308; }
+</style>
+</head>
+<body>
+<h1>Novelty vs. Known Machinery — name the neighbors, state the delta</h1>
+<p><i>"Assessors extend more trust to work that draws its own boundary honestly."
+This page is that boundary, per component: what is standard (with its lineage),
+what is ours, and what the delta is. The universal-Darwinism lesson generalizes:
+don't fight the anchor — use it, then state the delta.</i></p>
+
+<h2>1. What is standard (the neighbors, named)</h2>
+<table>
+<tr><th>the component</th><th>the lineage</th><th>what we take from it</th></tr>
+<tr><td>DNF-size lower bounds</td><td>A pedagogical lineage: the standard circuit-complexity exercise (the DNF as depth-2 circuits; the term-count measure). The Kabanets–Cai style of explicit small certificates for DNF lower bounds is the direct ancestor of the rung receipts.</td><td>The object (s-term DNFs over truth tables), the size measure, the certificate-with-lower-bound shape. The rungs' "certificate subset vs s-term DNFs" structure is this classical exercise, made precise.</td></tr>
+<tr><td>The dual-measure / counting style</td><td>Standard counting for DNF lower bounds: two measures (the covered pairs vs the term budget) that must both fail for a candidate to exist.</td><td>The scan predicates' two-clause shape (compatibility + p-silence) — the same two-measure structure.</td></tr>
+<tr><td>The barrier trio (natural proofs, relativization, algebrization)</td><td>The standard complexity-theory barriers.</td><td>The threat model's backdrop: the toy's tiny scale means natural proofs is not the binding constraint here — stated honestly on the limitations page, not hidden.</td></tr>
+<tr><td>Restriction/sample arguments</td><td>The restriction lemmas of circuit complexity (a small set of restrictions killing the class).</td><td>The antichecker-set notion: a small cert set with a short proof that no s-term DNF correct on it extends.</td></tr>
+<tr><td>Kernel-certified pedagogy</td><td>The Lean/mathlib ecosystem; the interactive-theorem-proving standard.</td><td>The toolchain, the axiom discipline, the olean-as-arbiter — engineering, not novelty.</td></tr>
+<tr><td>Provenance verification (the six clocks)</td><td>Standard: commit histories, registries (Zenodo), archives (the Wayback Machine), third-party editorial timestamps.</td><td>The pre-history's verification pattern — standard tools, applied to an outsider's work (see the provenance page).</td></tr>
+</table>
+
+<h2>2. What is ours (the deltas, stated per component)</h2>
+<table>
+<tr><th>the component</th><th>the delta from the standard machinery</th></tr>
+<tr><td><b>The window structure</b> (6s2/6s3/8s2/8s3)</td><td>The standard exercise states one (n, s) lower bound; the instrument states a <i>map</i> of them — the four windows' datums plus the certified boundary between the levels, with the falsifier exhibits showing where the levels diverge. The map is the new object.</td></tr>
+<tr><td><b>The err-dichotomy as a certified filter</b></td><td>The standard lower bound proves "no candidate exists"; the instrument certifies the <i>dichotomy filter</i>: at every window, exactly one of (all-err, dodge-exists) holds — bounded form certified, universal form split into two parameterized methods. The filter-with-named-limits shape is new to this kind of receipt.</td></tr>
+<tr><td><b>The falsifier exhibits as first-class banked theorems</b></td><td>Standard practice proves the positive claim; the instrument banks the counterexamples as theorems with the same certification standard (probeW3_refuted, allErrAtP_win6s2_refuted, the certified tautology as the slot-8 falsifier) — "falsifiers are theorems, never deleted" is an honesty architecture, not a proof technique.</td></tr>
+<tr><td><b>The structural no-dedup route</b></td><td>The composition's scan runs over the full 88,804-row product with no dedup (List.all is duplicate-insensitive). The measurement result — that eraseDups over >2,000-element lists is a 41 GB wall and the dedup was a generational choice, not a mathematical necessity — is a kernel-engineering finding with a general form.</td></tr>
+<tr><td><b>The mint as a priced acceptance test</b></td><td>Every artifact enters the record through a priced stamp (claim/SHA-256/checker/command/result/status/scope/reverser). The accounting layer — the refusal currency — is what the selection frameworks lack (the universal-Darwinism delta, below).</td></tr>
+<tr><td><b>Axis I as a statement-fidelity transport</b></td><td>Independent verification usually re-proves; Axis I re-checks the STATEMENTS (72/72 token-equality-verified, the substrate transported verbatim, no Mathlib shared) — the transport-is-of-the-method discipline is a verification architecture.</td></tr>
+<tr><td><b>The honest-boundary architecture</b></td><td>The named loads (the window-lift transfer consumed nowhere at (6,2), precisely named elsewhere), the filters-are-never-verdicts ledger, the hypothesis forms carried as hypotheses — the negative-space discipline is the instrument's own, applied throughout.</td></tr>
+</table>
+
+<h2>3. The universal-Darwinism anchor and delta (the one-paragraph position)</h2>
+<div class="note">
+<p><b>The anchor:</b> universal Darwinism has variation and selection — and the
+instrument's provenance work sits in that tradition (selection and retention across
+substrates). <b>The delta, stated:</b> that framework lacks the accounting layer, the
+refusal currency, the failure-sorting taxonomy, the seat/ground-maintainer axis, and
+the verifier theory. The mint prices every term; prestige-blindness and the union
+horizon are its consequences. That is the one-paragraph position any reviewer can
+file — the anchor is the door, the delta is the argument.</p>
+</div>
+
+<h2>4. What we explicitly do NOT claim</h2>
+<ul>
+<li>No new lower-bound technique for general circuits — the toy is depth-2 in miniature, at tiny scale.</li>
+<li>No terminal P=?NP verdict — the record's own protocol states it verbatim (run 210): the termination-condition is not met, and the honest-boundary architecture forbids the claim.</li>
+<li>No claim that the window-lift transfer to unbounded fragments is verified — it is precisely named and consumed nowhere at (6,2).</li>
+<li>No novelty claim for the toolchain engineering — the kernel lessons are banked engineering, credited to the campaign's failures.</li>
+</ul>
+<p><a href="limitations.html">the limitations & threat-model page →</a> · <a href="index.html">← the hub</a></p>
+</body>
+</html>
