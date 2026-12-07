@@ -2,6 +2,7 @@ import LeanReceipts.Block5qBase
 import LeanReceipts.B5QDataDefsAll
 import LeanReceipts.ProbeMach
 import LeanReceipts.B5QRowAlgebra
+import LeanReceipts.B5QS2Datum8s2BaseCLit
 import LeanReceipts.B5QBank8s2Rows
 
 /- B5QBank8s2Concat: the 8s2 bank's FINAL stage: the per-slice dedups'

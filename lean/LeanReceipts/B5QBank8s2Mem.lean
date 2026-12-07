@@ -2,6 +2,7 @@ import LeanReceipts.Block5qBase
 import LeanReceipts.B5QDataDefsAll
 import LeanReceipts.ProbeMach
 import LeanReceipts.B5QRowAlgebra
+import LeanReceipts.B5QS2Datum8s2BaseCLit
 import LeanReceipts.B5QBank8s2Rows
 import LeanReceipts.B5QBank8s2CensusGet
 import LeanReceipts.B5QBank8s2Concat
@@ -34,7 +35,6 @@ theorem restRow_mem_bank (i j : Nat) (hi : i < censusClass8.length)
     interval_cases j <;> simp
   have hmem : orRow (censusRows8s2DLit.getD (censusDidxOf i) []) (censusRows8s2DLit.getD (censusDidxOf j) [])
       ∈ perSliceDedup (censusDidxOf i) := mem_slice_of_pair (censusDidxOf i) (censusDidxOf j) h154j
-  apply List.mem_eraseDups.mpr
   rw [← concat8s2_eq_bank]
   apply List.mem_eraseDups.mpr
   rw [concat8s2]
