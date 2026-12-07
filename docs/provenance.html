@@ -22,6 +22,8 @@ th { background: rgba(148, 163, 184, 0.12); }
 .pvnp-page-stamp { font-size: 0.72rem; color: var(--text-muted, #6b7280); border-top: 1px solid var(--border, #2a2f3f); padding-top: 8px; margin-top: 30px; }
 .figlink { color: #7dd3fc; border-bottom: 1px dotted rgba(125, 211, 252, 0.4); text-decoration: none; }
 .figlink:hover { color: #bae6fd; }
+.srclink { color: #7dd3fc; border-bottom: 1px dotted rgba(125, 211, 252, 0.4); text-decoration: none; }
+.srclink:hover { color: #bae6fd; }
 </style>
 <style>
 /* the legacy styles neutralized - .pvnp-doc owns the typography (the why-page scheme) */
@@ -114,11 +116,9 @@ body { background: var(--bg-primary, #0f1117) !important; color: var(--text-seco
 <h1>Provenance & Pre-History - the complete ledger</h1>
 <p>*Companion page to <code>provenance.html</code> - the same frame, with every link and every date filled in.</p>
 <p>Compiled 2026-12-07 from the full audit session. Every artifact below was fetched and read; nothing is from memory alone.*</p>
-<hr>
 <h2>0. The rule this page runs on</h2>
 <blockquote>"Coherence is cheap. Distributed, timestamped, cross-platform coherence is not."</blockquote>
 <p>Every stamp below is third-party verifiable - none is self-hosted testimony alone. The six clocks are the verification pattern; the timeline is the sequence they agree on; the parallels ledger is what the sequence converged with.</p>
-<hr>
 <h2>1. The pre-history threads - first stated before the theory existed</h2>
 <h3>Thread 1: Translation loss</h3>
 <table><tr><th></th><th>artifact</th><th>date</th><th>link</th></tr>
@@ -139,7 +139,6 @@ body { background: var(--bg-primary, #0f1117) !important; color: var(--text-seco
 <tr><td><b>now</b></td><td>the provenance problem itself - hard to tell <i>derived</i> from <i>absorbed</i>; the record is the answer</td><td><b>Dec 7, 2026</b></td><td>this site's record + the transcript (Run 800/801)</td></tr>
 </table>
 <p>Same problem; the artifact changed from website to theory.</p>
-<hr>
 <h2>2. The full timeline (the six clocks' agreed sequence)</h2>
 <table><tr><th>#</th><th>date</th><th>artifact</th><th>platform</th><th>link</th></tr>
 <tr><td>1</td><td>2017-09-21</td><td>"Design and Implementation of a Computer Based Test Centre Using Biometric for Authentication" (journal article)</td><td>Zenodo</td><td>DOI <a href="https://doi.org/10.5281/zenodo.910819" target="_blank" rel="noopener">10.5281/zenodo.910819</a></td></tr>
@@ -181,7 +180,6 @@ body { background: var(--bg-primary, #0f1117) !important; color: var(--text-seco
 <tr><td>37</td><td><b>2026-11-30 →</b></td><td><b>PvNP-Lean</b> - the receipt layer; the ladder; the record</td><td>GitHub</td><td>https://github.com/IsaiahN/PvNP-Lean</td></tr>
 <tr><td>38</td><td>2026-12-07</td><td>The full audit session (this conversation) - the dossier, the assessor pages, the premise pages, the instruction set</td><td>OpenCode + this site</td><td>the transcript: <code>record/p_np_session_transcript_2026-12-07.txt</code> (sanitized, Run 801)</td></tr>
 </table>
-<hr>
 <h2>3. The six clocks - each with its verification links</h2>
 <table><tr><th>clock</th><th>what it stamps</th><th>the links</th><th>the independence</th></tr>
 <tr><td><b>Medium's clock</b></td><td>2017 → 2019 → 2025 → 2026: the posts' dated sequence</td><td>the post URLs above</td><td>platform-owned timestamps; the account is the author's</td></tr>
@@ -191,30 +189,26 @@ body { background: var(--bg-primary, #0f1117) !important; color: var(--text-seco
 <tr><td><b>IJCA's editorial process</b></td><td>the Feb 2026 peer-reviewed paper, hosted on their domain</td><td>https://ijcaonline.org/archives/volume187/number78/nwukor-2026-ijca-926337.pdf</td><td><b>external editorial timestamp</b></td></tr>
 <tr><td><b>LinkedIn's index</b></td><td>the dated list filling the gaps (the 2017 Medium date; the peer-reviewed publication claim)</td><td>https://linkedin.com/in/isaiahnwukor</td><td>third-party index</td></tr>
 </table>
-<hr>
 <h2>4. The parallels ledger - what the fresh derivation converged with (the Ostrom-class list)</h2>
 <p><i>Each row: the parallel, the independent source, and the delta. This is the citations-genre moved to its own page.</i></p>
 <table><tr><th>the corpus's element</th><th>the pre-existing statement</th><th>the source</th><th>the delta</th></tr>
-<tr><td>the record/lineage vs the agent</td><td><b>replicator/vehicle</b></td><td>Dawkins, <i>The Selfish Gene</i> (1976); "Universal Darwinism" (1983)</td><td>the mint prices the crossing; the refusal currency; the seat</td></tr>
-<tr><td>knowledge grows by generate-and-test</td><td><b>BVSR</b> - blind variation and selective retention</td><td>Campbell (1960, 1974); evolutionary epistemology</td><td>the failure-<i>sorting</i> taxonomy (the five ROUTE kinds)</td></tr>
+<tr><td>the record/lineage vs the agent</td><td><b><a href="https://en.wikipedia.org/wiki/The_Selfish_Gene" target="_blank" rel="noopener" class="srclink">replicator/vehicle (Dawkins)</a></b></td><td>Dawkins, <i>The Selfish Gene</i> (1976); "Universal Darwinism" (1983)</td><td>the mint prices the crossing; the refusal currency; the seat</td></tr>
+<tr><td>knowledge grows by generate-and-test</td><td><b><a href="https://en.wikipedia.org/wiki/Blind_variation_and_selective_retention" target="_blank" rel="noopener" class="srclink">BVSR (Campbell)</a></b> - blind variation and selective retention</td><td>Campbell (1960, 1974); evolutionary epistemology</td><td>the failure-<i>sorting</i> taxonomy (the five ROUTE kinds)</td></tr>
 <tr><td>the loop as hypothetico-deductive</td><td><b>Popper</b> (1959)</td><td>cited in the article as "a parallel, with the difference stated"</td><td>step 2: sorting the failure into kinds before deciding the remedy</td></tr>
-<tr><td>the germ/record separation</td><td><b>Weismann's barrier</b> (1892)</td><td>cited (<a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 4</a>'s instance)</td><td>stated for a system that is not a body</td></tr>
+<tr><td>the germ/record separation</td><td><b><a href="https://en.wikipedia.org/wiki/Weismann_barrier" target="_blank" rel="noopener" class="srclink">Weismann's barrier</a>'s barrier</b> (1892)</td><td>cited (<a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 4</a>'s instance)</td><td>stated for a system that is not a body</td></tr>
 <tr><td>the substrate's six</td><td><b>candidate minimum sets</b> (historical monisms; Wolfram's ruliad as the enumeration-counterpart)</td><td>various</td><td>the six are a <i>generative</i> set with a pricing rule, not an ontology claim</td></tr>
-<tr><td>information ⟷ energy</td><td><b>Landauer's principle</b> (1961); Maxwell's demon (1867)</td><td>Szilárd 1929; Bennett 1982</td><td>the exchange rate as a <i>cross-kind composition</i> under <a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 13</a>'s rule</td></tr>
-<tr><td>measurement creates the distinction</td><td><b>relational quantum mechanics</b> (Rovelli 1996); QBism (Fuchs)</td><td>the article's Schrödinger reading's formal neighbor</td><td>named in the tacit-knowledge article's citations as pending</td></tr>
+<tr><td>information ⟷ energy</td><td><b><a href="https://en.wikipedia.org/wiki/Landauer%27s_principle" target="_blank" rel="noopener" class="srclink">Landauer's principle</a>'s principle</b> (1961); Maxwell's demon (1867)</td><td>Szilárd 1929; Bennett 1982</td><td>the exchange rate as a <i>cross-kind composition</i> under <a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 13</a>'s rule</td></tr>
+<tr><td>measurement creates the distinction</td><td><b><a href="https://en.wikipedia.org/wiki/Relational_quantum_mechanics" target="_blank" rel="noopener" class="srclink">relational quantum mechanics (Rovelli)</a></b> (Rovelli 1996); QBism (Fuchs)</td><td>the article's Schrödinger reading's formal neighbor</td><td>named in the tacit-knowledge article's citations as pending</td></tr>
 <tr><td>authority-fluency vs. ground</td><td><b>conservation of credibility</b> - prestige≠action</td><td>the corpus's own finding (Ouroboros's dual economy)</td><td>the PrestigeFirewall as runtime mechanism</td></tr>
-<tr><td>tacit knowledge needs contact</td><td><b>Polanyi</b> (1966); Clark & Brennan's grounding (1991)</td><td>cited</td><td>the three-part contact decomposition (pretext/context/subtext)</td></tr>
+<tr><td>tacit knowledge needs contact</td><td><b><a href="https://en.wikipedia.org/wiki/Tacit_knowledge" target="_blank" rel="noopener" class="srclink">Polanyi</a></b> (1966); Clark & Brennan's grounding (1991)</td><td>cited</td><td>the three-part contact decomposition (pretext/context/subtext)</td></tr>
 <tr><td>the searcher's ignorance as the obstacle</td><td><b>the Library of Babel</b> (Borges 1941)</td><td>the dedicated article</td><td>the vocabulary-bootstrapping convergence protocol</td></tr>
 <tr><td>alignment as triangulation</td><td><b>RLVR</b> vs RLHF</td><td>the Ouroboros design decision, pre-argument</td><td>the argument (<a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 2</a>) arriving after the architecture</td></tr>
 </table>
-<hr>
 <h2>5. The anchoring rule</h2>
 <blockquote><i>"The universal Darwinism mislabel: don't fight the anchor - use it, then state the delta."</i></blockquote>
 <p>The article already does this: the Popper citation says <i>"a parallel, with the difference stated."</i> The delta sentence: yes, selection and retention - and here is what that framework lacks: the failure-sorting taxonomy, the seat/ground-maintainer axis, the mint as a priced acceptance test, prestige-blindness, the union horizon. Universal Darwinism has variation and selection; it has no accounting layer, no refusal currency, no verifier theory. That is a one-paragraph position any reviewer can file. Anchoring to a known genre is how outsiders get read at all - the anchor is the door, the delta is the argument.</p>
-<hr>
 <h2>6. The outsider's problem, named</h2>
 <p>Negative prestige transfer: an outsider with no credentials is presumed incompetent even in-domain, because the audience's proxy reads absence of pedigree as absence of substance. The instrument's answer is not credentials - it is the verification architecture itself: the six clocks for the pre-history, the mint for the receipts, the kernel for the proofs, the second toolchain for the statements, and the honest-boundary pages for everything the instrument does not claim. The negative space is where trust is won precisely because it cannot be manufactured.</p>
-<hr>
 <h2>7. The provenance stamps for this instrument</h2>
 <table><tr><th>the artifact</th><th>the stamp</th><th>the verifier</th></tr>
 <tr><td>The record (the derivation log)</td><td>866 stamped runs, each with its timestamp</td><td>the record browser (filterable); the raw file in the tree</td></tr>
@@ -223,7 +217,6 @@ body { background: var(--bg-primary, #0f1117) !important; color: var(--text-seco
 <tr><td>The instrument's closing state</td><td>Run 795-796 (2026-12-07)</td><td>STATE_OF_THE_INSTRUMENT + the axiom page (generated on every sync)</td></tr>
 <tr><td><b>The session transcript</b></td><td><b>28.2 MB, 15,366 messages, sanitized (Run 801); the token rotated</b></td><td><code>record/p_np_session_transcript_2026-12-07.txt</code> - the tree's downloadable log</td></tr>
 </table>
-<hr>
 <h2>8. The honest boundary of this page</h2>
 <p>The chain proves <b>formation, continuity, and priority</b>. It cannot prove: (a) origination before the record's start (pre-2017 latent inputs - cryptomnesia is undetectable from inside); (b) <b>reach</b> - the tool closing residuals the record does not hold. Those are the priced rows, and this page prices them rather than claiming them. (<a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 8</a> :39: "a search that finds nothing is never a proof of absence" - and its mirror: a search that finds matches hundreds of times is never a proof of reach.)</p>
 <p><i>No P vs NP claim.</i></p>

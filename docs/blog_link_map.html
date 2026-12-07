@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Blog Link Map - the term-to-post reference - PvNP Lean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pvnp.css">
+<style>
+body { background: var(--bg-primary, #0f1117) !important; color: var(--text-secondary, #9aa0b0) !important; font-family: var(--font-sans, 'Inter', -apple-system, 'Segoe UI', sans-serif) !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+.litem { margin: 6px 0 6px 18px; }
+.srclink { color: #7dd3fc; border-bottom: 1px dotted rgba(125, 211, 252, 0.4); text-decoration: none; }
+.pvnp-page-stamp { font-size: 0.72rem; color: var(--text-muted, #6b7280); border-top: 1px solid var(--border, #2a2f3f); padding-top: 8px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="pvnp-banner" id="pvnp-banner">
+  <span class="q">P = NP ?</span>
+  <span class="a">OPEN - ACTIVELY WORKED</span>
+  <span class="spill progress">THE INSTRUMENT FULLY CERTIFIED (RUN 795): TIER A CLOSED</span>
+<span class="ext"><a href="https://adventuresinml.substack.com/" target="_blank" rel="noopener">Substack &#8599;</a><a href="https://medium.com/@IsaiahNwukor" target="_blank" rel="noopener">Medium &#8599;</a><a href="https://www.linkedin.com/in/isaiahnwukor" target="_blank" rel="noopener">LinkedIn &#8599;</a><a href="https://github.com/IsaiahN/PvNP-Lean" target="_blank" rel="noopener"><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-1px;margin-right:4px;fill:currentColor;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>PvNP-Lean &#8599;</a></span></div>
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+<nav class="pvnp-sidebar" id="pvnp-sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
+  <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
+  <a class="navlink" href="STATE_OF_THE_INSTRUMENT.html"><span class="ico">★</span><span class="label">State of the Instrument</span></a>
+  <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
+  <div class="side-sep"></div>
+<details class="pvnp-group" open>
+    <summary>Record and Method</summary>
+    <a class="navlink" href="record.html"><span class="ico">≡</span><span class="label">Record</span></a>
+    <a class="navlink" href="reversers.html"><span class="ico">⇄</span><span class="label">Reversers</span></a>
+    <a class="navlink" href="watson.html"><span class="ico">⚙</span><span class="label">Watson - the engine</span></a>
+    <a class="navlink" href="definitions.html"><span class="ico">§</span><span class="label">Definitions</span></a>
+    <a class="navlink" href="axioms.html"><span class="ico">Δ</span><span class="label">Axioms</span></a>
+    <a class="navlink" href="verification.html"><span class="ico">⚙</span><span class="label">Verification</span></a>
+    <a class="navlink" href="novelty.html"><span class="ico">≠</span><span class="label">Novelty</span></a>
+    <a class="navlink" href="limitations.html"><span class="ico">∅</span><span class="label">Limitations</span></a>
+    <a class="navlink" href="provenance.html"><span class="ico">◐</span><span class="label">Provenance</span></a>
+    <a class="navlink" href="why_problems_are_hard.html"><span class="ico">∞</span><span class="label">Why Problems Stay Open</span></a>
+    <a class="navlink" href="kernel_lessons.html"><span class="ico">⚡</span><span class="label">Kernel Lessons</span></a>
+  </details>
+    <div class="side-sep"></div>
+<details class="pvnp-group" open>
+    <summary>Targets (to prove)</summary>
+    <a class="navlink" href="premise_ehardness.html"><span class="ico">1</span><span class="label">Target 1: E-Hardness</span></a>
+    <a class="navlink" href="premise_owf.html"><span class="ico">2</span><span class="label">Target 2: One-Way Functions</span></a>
+    <a class="navlink" href="premise_ef.html"><span class="ico">3</span><span class="label">Target 3: EF not p-Bounded</span></a>
+    <a class="navlink" href="premise_s12.html"><span class="ico">4</span><span class="label">Target 4: S1₂-Provable Anticheckers</span></a>
+  </details>
+  <div class="side-sep"></div>
+  <details class="pvnp-group" open>
+    <summary>State</summary>
+    <a class="navlink" href="status.html"><span class="ico">?</span><span class="label">Status</span></a>
+    <a class="navlink" href="validation_package.html"><span class="ico">◉</span><span class="label">Validation Package</span></a>
+    <a class="navlink" href="assessor.html"><span class="ico">⌘</span><span class="label">Assessor Path</span></a>
+  </details>
+  <div class="side-sep"></div>
+  <details class="pvnp-group" open>
+    <summary>Maps and Data</summary>
+    <a class="navlink" href="problem_space_graph.html"><span class="ico">▤</span><span class="label">Problem Space Graph</span></a>
+    <a class="navlink" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
+    <a class="navlink" href="truth_table.html"><span class="ico">⊞</span><span class="label">Truth Table</span></a>
+    <a class="navlink" href="census.html"><span class="ico">▦</span><span class="label">Census</span></a>
+    <a class="navlink" href="receipts.html"><span class="ico">✓</span><span class="label">Receipts</span></a>
+  </details>
+  <div class="side-sep"></div>
+  <details class="pvnp-sub">
+    <summary>Archive (superseded)</summary>
+    <a href="proto_instrument.html">Proto Instrument</a>
+    <a href="trackinvc_step.html">TrackInvC Step</a>
+    <a href="corrected_chain.html">Corrected Chain</a>
+    <a href="bridge_circuit_substrate.html">Circuit Substrate Bridge</a>
+    <a href="bridge_br3_ac0_rung.html">BR3 AC0 Rung Pricing</a>
+    <a href="bridge_br3cd_pricing.html">BR3-c/d Pricing</a>
+    <a href="bridge_s3_pricing.html">S3 Pricing</a>
+    <a href="bridge_s3d3_cut_topology.html">Cut/Topology Pricing</a>
+  </details>
+  <details class="pvnp-group" open>
+    <summary>GitHub</summary>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Repository ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/issues" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Issues ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/discussions" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Discussions ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean#readme" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> About and method ↗</a>  </details>
+
+  <div class="side-foot">
+    <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
+  </div>
+</nav>
+<main class="pvnp-doc">
+<h1>THE BLOG LINK MAP - every corpus term → the post that explains it</h1>
+<p><b>Purpose:</b> the reference table for a site-wide linking pass. Any page, post, or artifact that uses one of these terms should link the source post on first use. (The "first use" rule: link once per page, not every occurrence.)</p>
+<p><b>Rule it enforces:</b> <i>"the words carry models"</i> (Fig 9 :30-31) - a term that came from the corpus should trace back to the shelf it came from.</p>
+<h2>The posts (canonical URLs)</h2>
+<table><tr><th>short name</th><th>post</th><th>date</th><th>URL</th></tr>
+<tr><td><b>Arrival</b></td><td>Arrival of the Fittest: The Tether Architecture</td><td>2026-08-19</td><td>https://medium.com/@IsaiahNwukor/arrival-of-the-fittest-the-tether-architecture-1de7edf641ec</td></tr>
+<tr><td><b>HIW</b></td><td>How Intelligence Actually Works</td><td>2026-09-16</td><td>https://medium.com/@IsaiahNwukor/how-intelligence-actually-works-40ac40fe32b0</td></tr>
+<tr><td><b>Scanning</b></td><td>They're Scanning Books When They Should Be Touching Grass</td><td>2026-09-06</td><td>https://medium.com/@IsaiahNwukor/theyre-scanning-books-when-they-should-be-studying-nature-why-more-training-data-won-t-reach-5bb313f2a42e</td></tr>
+<tr><td><b>Source</b></td><td>The Hard Problem is About Source</td><td>2026-08-28</td><td>https://medium.com/@IsaiahNwukor/the-hard-problem-is-about-source-8b348f1d2260</td></tr>
+<tr><td><b>Tacit</b></td><td>Decoding Tacit Knowledge: Why Context, Subtext, & Pretext Matter</td><td>2026-11-10</td><td>https://medium.com/@IsaiahNwukor/decoding-tacit-knowledge-why-context-subtext-pretext-matter-d3fe1567b49f</td></tr>
+<tr><td><b>Babel</b></td><td>The Library of Babel: Locating the Book of Books</td><td>2026-10-02</td><td>https://medium.com/@IsaiahNwukor/the-library-of-babel-locating-the-book-of-books-27ffcd6e3808</td></tr>
+<tr><td><b>Agents</b></td><td>How a Society of Agents Would Work</td><td>2026-10-22</td><td>https://medium.com/@IsaiahNwukor/how-a-society-of-agents-would-work-3f99e6a57a81</td></tr>
+<tr><td><b>RSI Trap</b></td><td>The Recursive Self-Improvement Trap & Why LLMs Won't Get Us There</td><td>2026-11-18</td><td>https://medium.com/@IsaiahNwukor/the-recursive-self-improvement-trap-why-llms-wont-get-us-there-e4591824993b</td></tr>
+<tr><td><b>Network</b></td><td>AGI is not a brain: It's a Network</td><td>2025-09-28</td><td>https://medium.com/@IsaiahNwukor/agi-is-not-a-brain-its-a-society-e849990f0b18</td></tr>
+<tr><td><b>Network Theory</b></td><td>AGI as Network Intelligence: A Unified Theory</td><td>2025-12-05</td><td>https://medium.com/@IsaiahNwukor/agi-as-network-intelligence-a-unified-theory-056e18c7ede1</td></tr>
+<tr><td><b>Cat</b></td><td>Why Schrödinger's Cat Is Also Asking Questions</td><td>2026-01-27</td><td>https://medium.com/@IsaiahNwukor/why-schr%C3%B6dingers-cat-is-also-asking-questions-fa472c757f25</td></tr>
+<tr><td><b>Flywheel</b></td><td>AGI - The Beginnings of Consciousness (Thesis/Rant) - Nature's Flywheel</td><td>2019-08-19</td><td>https://medium.com/@IsaiahNwukor/artificial-general-intelligence-and-the-beginnings-of-consciousness-thesis-rant-75ecdaf6770a</td></tr>
+<tr><td><b>Roommates</b></td><td>Reducing the Complexity of the Roomate Sorting Problem</td><td>2019-11-25</td><td>https://medium.com/@IsaiahNwukor/p-vs-np-the-roommates-problem-6ab05a174b38</td></tr>
+</table>
+<p><i>(Substack mirrors exist for: Arrival, HIW, Tacit, Agents, Babel, Scanning, Source, RSI Trap - the figures live in the tether repo's <code>figures/</code> folder and on <a href="https://doi.org/10.5281/zenodo.24403207" target="_blank" rel="noopener">Zenodo</a>; the figure text extract is <a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener">FIGURES_TEXT.md</a>.)</i></p>
+<h2>THE TERM → POST MAP</h2>
+<h3>From Arrival (the architecture)</h3>
+<table><tr><th>term</th><th>post</th><th>first-use link</th></tr>
+<tr><td>the Tether, the loop, PERCEIVE/ROUTE/MINT</td><td>Arrival</td><td>link</td></tr>
+<tr><td>the residual, R = \</td><td>Γ(b,a) − o′\</td><td></td><td>Arrival</td><td>link</td></tr>
+<tr><td>the mint, the acceptance bargain</td><td>Arrival</td><td>link</td></tr>
+<tr><td>the refusal (a term's standing to be composed over)</td><td>Arrival</td><td>link</td></tr>
+<tr><td>Γ, the library; closure(Γ), the reach</td><td>Arrival</td><td>link</td></tr>
+<tr><td>the ground; the seat; the habitat</td><td>Arrival (Figs 2, 10, 11)</td><td>link</td></tr>
+<tr><td>coherent drift</td><td>Arrival (Fig 2 :33-34)</td><td>link</td></tr>
+<tr><td>the seven bonds, "the arrangement is the substance"</td><td>Arrival (Fig 12 :94)</td><td>link</td></tr>
+<tr><td>M+R+L+I, Nature's Flywheel</td><td><b>Flywheel</b> (2019)</td><td>link</td></tr>
+<tr><td>the windows, tiers, datums, receipts, census, falsifier map</td><td><b>PvNP-Lean</b> (the site: definitions.html)</td><td>link</td></tr>
+</table>
+<h3>From HIW (intelligence, provenance, horizons)</h3>
+<table><tr><th>term</th><th>post</th><th>note</th></tr>
+<tr><td>the union horizon; the distinction horizon</td><td>HIW</td><td>the two horizons are defined here</td></tr>
+<tr><td>the minimum viable set (Space-Time-Energy / Gradient-Network-Spectrum)</td><td>HIW + Arrival Fig 13</td><td>the stress test is in HIW</td></tr>
+<tr><td>projection vs. perception; provenance loss</td><td>HIW</td><td>the frame-vs-photograph experiments</td></tr>
+<tr><td>intelligence as mapping ("the mapping is the intelligence")</td><td>HIW</td><td>the opening definition</td></tr>
+<tr><td>"paying the bill"; "something, somewhere, already paid it"</td><td>HIW</td><td>the inheritance rule</td></tr>
+<tr><td>pretraining as frontloading; "you can only sample, you cannot recreate"</td><td>HIW</td><td>the LLM argument</td></tr>
+<tr><td>outputs vs. generators; the data wall as a category limit</td><td><b>Scanning</b></td><td>the stronger essay</td></tr>
+<tr><td>importing a term vs. importing an axis</td><td><b>Scanning</b></td><td>the frontier statement</td></tr>
+<tr><td>model collapse as generational recompression</td><td><b>Scanning</b></td><td>the mechanism</td></tr>
+<tr><td>the whale strategy (scale on a fixed architecture)</td><td><b>Scanning</b></td><td>the honest counterweight to scaling</td></tr>
+</table>
+<h3>From Tacit (communication, contact, drift)</h3>
+<table><tr><th>term</th><th>post</th><th>note</th></tr>
+<tr><td>context / subtext / pretext</td><td>Tacit</td><td>the three terms, the 8-combination table</td></tr>
+<tr><td>ultra-compression ("terms only we can read")</td><td>Tacit</td><td>the compression failure mode</td></tr>
+<tr><td>correction as subtext on the return trip; the correction-size trend</td><td>Tacit</td><td>the measurable transfer metric</td></tr>
+<tr><td>drift (two frames checking only each other); "one frame wearing two names"</td><td>Tacit + Arrival Fig 2</td><td>the coherent-drift mechanism</td></tr>
+<tr><td>alignment is triangulation, not negotiation</td><td>Tacit + Arrival Fig 2 :35</td><td>the RLVR-vs-RLHF argument</td></tr>
+<tr><td>the Turing test is a test of fluency</td><td>Tacit</td><td>the accuracy/fluency split</td></tr>
+</table>
+<h3>From RSI Trap (the agent, the policy)</h3>
+<table><tr><th>term</th><th>post</th><th>note</th></tr>
+<tr><td>RSI: virus vs. seed ("the kernel is fixed; the operating system grows")</td><td>RSI Trap</td><td>the two definitions</td></tr>
+<tr><td><b>the deliberate-ignorance policy</b> ("I stayed ignorant of any line of theory")</td><td>RSI Trap</td><td>the contamination shield</td></tr>
+<tr><td>prestige ≠ action; the PrestigeFirewall</td><td>RSI Trap + Ouroboros</td><td>the dual economy</td></tr>
+<tr><td>Recursive Diffusion Learning (RDL)</td><td>RSI Trap + the tether repo</td><td>the no-pretraining download</td></tr>
+<tr><td>the infinite regress ("I had proven the loop, but not solved the second loop")</td><td>RSI Trap</td><td>the origin question</td></tr>
+</table>
+<h3>From the earlier posts</h3>
+<table><tr><th>term</th><th>post</th><th>note</th></tr>
+<tr><td>plasticity-stability; "no architecture escapes narrowing"</td><td><b>Network</b></td><td>the Sep 28 thesis</td></tr>
+<tr><td>the society of minds; the collective carries generality</td><td><b>Network</b> + <b>Agents</b> + <b>Network Theory</b></td><td>the multi-agent arc</td></tr>
+<tr><td>the searcher's ignorance as the obstacle; vocabulary bootstrapping; "enter as a researcher, leave as the author"</td><td><b>Babel</b></td><td>the Babel protocol</td></tr>
+<tr><td>just-in-time learning (don't drown in a field's stances)</td><td><b>Babel</b></td><td>the strategist's distance</td></tr>
+<tr><td>metamerism (same reading, different source); "the true hard problem is about Source"</td><td><b>Source</b></td><td>the Chalmers correction</td></tr>
+<tr><td>"the answer doesn't exist until the question is contacted"</td><td><b>Cat</b> + HIW</td><td>the measurement reading</td></tr>
+<tr><td>selection-interaction ("choosing reduces the remaining true combinations")</td><td><b>Roommates</b> (2019)</td><td>the P vs NP seed</td></tr>
+</table>
+<h2>THE SITE-WIDE LINKING PASS (the fix list for the existing pages)</h2>
+<p>Apply the first-use rule to these pages (the terms found unlinked during the audit):</p>
+<p>1. <b>why_problems_are_hard.html</b> - "minimum viable set" → HIW · "the ignorance policy" → RSI Trap · "coherent drift" → Arrival · "the standing cell" → truth_table.html · "the Library of Babel" → Babel · the Krajicek/OPS antichecker lineage → <a href="https://eccc.weizmann.ac.il/report/2017/144/" target="_blank" rel="noopener">ECCC TR17-144</a> + the record (Run 815) · Impagliazzo-Wigderson / Karp-Lipton → standard links.</p>
+<p>2. <b>watson_and_pathfinder.html</b> - "distinction problems" → HIW · "union horizon" → HIW · "simulacra" → Arrival · "better search beats more GPUs" → Scanning · "the deliberate ignorance policy" → RSI Trap.</p>
+<p>3. <b>provenance.html</b> - the pre-history threads already link their posts ✓ · the parallels ledger rows (Dawkins, Campbell, Landauer, Rovelli, GMR) → add standard links.</p>
+<p>4. <b>novelty.html / limitations.html</b> - "universal Darwinism" anchor → the Babel/RSI Trap posts carry the anchor-and-delta examples.</p>
+<p>5. <b>index.html</b> - the ALL row: every page linked ✓; add the term map (this file) as a "Glossary of Sources" link.</p>
+<p>6. <b>Gentner 1983</b> (structure-mapping, cited in the corpus) → replace the lab-page link with the paper: Cognitive Science 7(2), DOI 10.1207/s15516709cog0702_3.</p>
+<p class="pvnp-page-stamp">page state: run 842 &middot; the reference table for the site-wide linking pass (the first-use rule: link once per page, on first use, to the shelf the term came from) &middot; <a href="status.html">status.html</a></p>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
+</body>
+</html>
