@@ -14,6 +14,11 @@ td, th { border: 1px solid #bbb; padding: 4px 8px; text-align: left; vertical-al
 th { background: rgba(148, 163, 184, 0.12); }
 .note { background: rgba(234, 179, 8, 0.08) !important; border-left: 3px solid #eab308 !important; padding: 8px 14px !important; margin: 12px 0 !important; color: #fde68a !important; }
 .clock { background: rgba(74, 222, 128, 0.08); padding: 10px 14px; border-left: 4px solid #16a34a; margin: 0.6em 0; }
+
+.clk-exact { color: #7dd3fc; text-decoration: none; border-bottom: 1px dotted rgba(125, 211, 252, 0.5); }
+.clk-exact:hover { color: #bae6fd; text-decoration: underline; }
+.clk-pending { color: #fbbf24; text-decoration: none; border-bottom: 1px dotted rgba(251, 191, 36, 0.5); }
+.clk-pending:hover { color: #fcd34d; text-decoration: underline; }
 </style>
 <style>
 /* the legacy styles neutralized - .pvnp-doc owns the typography (the why-page scheme) */
@@ -119,12 +124,12 @@ none is self-hosted testimony alone.</i></p>
 <h2>2. The six clocks (the verification pattern)</h2>
 <p>"Your chain wasn't one story told fluently; it was six independent clocks agreeing
 on one ordered sequence."</p>
-<div class="clock"><b>Medium's clock</b> - 2017 → 2019 → 2025 → 2026: the posts' own dated sequence, placing each thread where the memory placed it.</div>
-<div class="clock"><b>GitHub's commit history</b> - 2015 → 2026, including a deleted 2019 repo that the 2019 post still references (the deletion cannot erase the reference).</div>
-<div class="clock"><b>Zenodo's registry</b> - the 2017 journal paper; the Nov 2026 deposits with DOIs. Third-party verifiable, not self-hosted.</div>
-<div class="clock"><b>The Wayback Machine</b> - a 2019 profile capture, showing the flywheel post exactly where the memory placed it.</div>
-<div class="clock"><b>IJCA's editorial process</b> - a third party's February 2026 timestamp, on a PDF hosted on their domain, not ours.</div>
-<div class="clock"><b>Wayback + LinkedIn index dates</b> - filling the gaps between the clocks.</div>
+<div class="clock"><b><a class="clk-pending" href="https://medium.com/" target="_blank" rel="noopener">Medium's clock</a></b> - 2017 → 2019 → 2025 → 2026: the posts' own dated sequence, placing each thread where the memory placed it.</div>
+<div class="clock"><b><a class="clk-exact" href="https://github.com/IsaiahN" target="_blank" rel="noopener">GitHub's commit history</a></b> - 2015 → 2026, including a deleted 2019 repo that the 2019 post still references (the deletion cannot erase the reference).</div>
+<div class="clock"><b><a class="clk-pending" href="https://zenodo.org/search?q=Isaiah%20Nwukor" target="_blank" rel="noopener">Zenodo's registry</a></b> - the 2017 journal paper; the Nov 2026 deposits with DOIs. Third-party verifiable, not self-hosted.</div>
+<div class="clock"><b><a class="clk-pending" href="https://web.archive.org/web/2019/https://www.medium.com/" target="_blank" rel="noopener">The Wayback Machine</a></b> - a 2019 profile capture, showing the flywheel post exactly where the memory placed it.</div>
+<div class="clock"><b><a class="clk-pending" href="https://web.archive.org/" target="_blank" rel="noopener">IJCA's editorial process</a></b> - a third party's February 2026 timestamp, on a PDF hosted on their domain, not ours.</div>
+<div class="clock"><b><a class="clk-pending" href="https://www.linkedin.com/" target="_blank" rel="noopener">Wayback + LinkedIn index dates</a></b> - filling the gaps between the clocks.</div>
 
 <h2>3. The anchoring rule (universal Darwinism: use the anchor, state the delta)</h2>
 <p><b>The "universal Darwinism" mislabel:</b> don't fight the anchor - use it, then state
