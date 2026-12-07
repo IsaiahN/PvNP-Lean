@@ -532,3 +532,6 @@ details.pvnp-sub > a:hover { color: #e5e7eb; background: rgba(148, 163, 184, 0.0
   white-space: nowrap;
 }
 .pvnp-banner .ext a:hover { color: var(--text-primary, #e8eaed); }
+
+/* the hub's bottom breathing room */
+.pvnp-hub .grid, .grid { margin-bottom: 60px; }
