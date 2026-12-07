@@ -9,6 +9,7 @@ body { background: var(--bg-primary, #0f1117) !important; color: var(--text-seco
 .note { background: rgba(234, 179, 8, 0.08) !important; border-left: 3px solid #eab308 !important; padding: 8px 14px !important; margin: 12px 0 !important; color: #fde68a !important; }
 .payload { background: rgba(74, 222, 128, 0.08) !important; border: 1px solid rgba(74, 222, 128, 0.35) !important; border-left: 3px solid #4ade80 !important; padding: 14px 18px !important; margin: 12px 0 !important; color: #bbf7d0 !important; }
 .verbatim { background: rgba(74, 222, 128, 0.08) !important; border-left: 3px solid #4ade80 !important; padding: 12px 16px !important; margin: 12px 0 !important; color: #bbf7d0 !important; font-style: italic; }
+.pvnp-page-stamp { font-size: 0.72rem; color: var(--text-muted, #6b7280); border-top: 1px solid var(--border, #2a2f3f); padding-top: 8px; margin-top: 30px; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -143,13 +144,13 @@ point upward: the premise feeds the crossing's cryptographic half upward.</p>
 
 <h2>6. The dispute channel</h2>
 <p>A problem with this premise's statement or route? The
-<a href="https://github.com/isaiahnay/PvNP-Lean/issues">issue templates</a>: the
+<a href="https://github.com/IsaiahN/PvNP-Lean/issues">issue templates</a>: the
 spec-dispute template for the definitions, the rung-dispute template for the receipts.</p>
 <p><a href="premise_ehardness.html">← Target 1: E-hardness</a> ·
 <a href="premise_ef.html">Target 3: EF →</a> ·
 <a href="premise_s12.html">Target 4: S1₂ anticheckers →</a> ·
 <a href="STATE_OF_THE_INSTRUMENT.html">← the instrument's state</a></p>
-</main><script>
+<p class="pvnp-page-stamp">page state: run 833 &middot; hand-maintained &middot; the current run count lives in <a href="status.html">status.html</a></p></main><script>
 (function () {
   var root = document.documentElement;
   root.classList.add('pvnp-page');

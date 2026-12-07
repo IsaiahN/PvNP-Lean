@@ -12,6 +12,7 @@ table { border-collapse: collapse; width: 100%; margin: 1em 0; }
 td, th { border: 1px solid #bbb; padding: 4px 8px; text-align: left; }
 th { background: rgba(148, 163, 184, 0.12); }
 .note { background: rgba(234, 179, 8, 0.08) !important; border-left: 3px solid #eab308 !important; padding: 8px 14px !important; margin: 12px 0 !important; color: #fde68a !important; }
+.pvnp-page-stamp { font-size: 0.72rem; color: var(--text-muted, #6b7280); border-top: 1px solid var(--border, #2a2f3f); padding-top: 8px; margin-top: 30px; }
 </style>
 <style>
 /* the legacy styles neutralized - .pvnp-doc owns the typography (the why-page scheme) */
@@ -271,7 +272,7 @@ by olean existence; every beat stamped and pushed.</p>
 <li><b>The crash-vs-error distinction</b> - A 0xFFFFFFFF wave is a memory event (respond: serial + chunk); a compile error is a proof event (respond: diagnostics first). Never treat one as the other.</li>
 </ol>
 <p>Banked verbatim from the record's closing stamps (Runs 795/796); the generated pages never contradict them.</p>
-</main><script>
+<p class="pvnp-page-stamp">page state: run 833 &middot; hand-maintained &middot; the current run count lives in <a href="status.html">status.html</a></p></main><script>
 (function () {
   var root = document.documentElement;
   root.classList.add('pvnp-page');
