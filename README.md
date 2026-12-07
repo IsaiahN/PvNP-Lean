@@ -6,7 +6,7 @@
 > Open items are priced, not held. This file is the glanceable status board; the full derivation
 > history lives in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 
-Last updated: 07 Dec 2026 (the Docs-6 refresh banked (the hub and the site current at run 558: the runs 526-557 landings carded - NINE new Lean cards (Block5v G1 the class-exact function identity, Block5w the S0 Route B's discharge at the six viable windows with the counterweight full_empty_all and the fragile rungs named, Block5x the frontier's receipts' consumption - the empirical verdicts now kernel theorems: the depth witnesses, the notref word-set identity axiom-free, the w=3 collapse exhibit, Block5y G2 the forced-leaf structure theorem with g2_forced_leaf_supply FOR EVERY s and the scoped forms OrFnDatumW/SelDagOneW per the pin's scoping finding) and FIVE new data cards (the extended DAG census: depth HOLD / notref ABSORBED / w=3 COLLAPSES at n=5, the G2 leaf pin with the scoping finding and the (6,1) mismatch resolved, the coupling-relaxed verdict (a): THE WALL CLOSES at 38/38, the NAT-premise verdict: binds 29/29 with 0 slack-open and the hfrac split 6/29 rung-selective, the reduced n16-pairwise: s=1 DODGED both families and the deep rungs OUT-OF-SCOPE); the counts refreshed to 558 stamped runs; THE SYNC-HAZARD VERDICT: both OOM guards (the RUN-529 defs + the integer_cover body's guarded _build_covers_with_retry call + packing_lp's own guarded build) verified present in the workspace master AND the repo copy byte-identical, the run-469/486/greedy-first/cover-cause patches intact, the OUTPATH literal retired - no wipe found this pass; the in-flight lanes untouched: Block5q + Block5z + Block5aa)
+Last updated: 07 Dec 2026, 13:30 (the ASSESSABILITY REFRESH banked - the hub and the site current at the record's tail: Tier A closed (Run 793); THE INSTRUMENT FULLY CERTIFIED (Run 795: 41 headline theorems, the axiom audit clean, zero deviations); the assessor layer landed (Run 797); the terminal rungs landed (the s=2 receipt Run 798; the census-generator mint Run 799; the strata s=3/4/5 Run 804; the premise builders' artifacts Runs 800/810/811/814c); the corpus's first verdicts banked (Q1 Run 809; Q11-Q12 Run 812b - the width-flip obstruction kernel-landed; Q10 Run 815 - the SEARCHED stamp); the literature sweep banked with the novelty claim SCOPED TO THE DELTAS (Run 815); the n=10 ground truth banked and the s=6-11 batch HANDED OFF (Runs 806/809b/816); the window-family induction's skeleton + base landed (Runs 815b/817); the EF toy's size-separation datum landed (the ToyEFTower/ToyEFSizeGap campaign); the run count is owned by the generated status.html, regenerated on every sync - never by this header)
 
 | Question | Status | Created | Last modified | Proof |
 |---|---|---|---|---|
@@ -24,6 +24,19 @@ Last updated: 07 Dec 2026 (the Docs-6 refresh banked (the hub and the site curre
 | Rung 6 / the n=8 ceiling: SAT_8 has a 6-term DNF (COLLAPSE) | **CLOSED (proven)** | 1 Dec 2026 | 1 Dec 2026 | [Rung6.lean](lean/LeanReceipts/Rung6.lean) |
 | The minimum DNF size for SAT_8 is exactly 6 (both sides certified) | **CLOSED (proven)** | 1 Dec 2026 | 1 Dec 2026 | [Rung6.lean](lean/LeanReceipts/Rung6.lean) + [Rung5.lean](lean/LeanReceipts/Rung5.lean) |
 | The s = 12 WITNESS (the fractional regime, n = 10): no 12-term DNF of length-10 terms is correct on the 51-point weighted certificate A12w (18 weighted ON points, total scaled weight 25; every pattern either errs on an OFF point or carries load <= 2; 25 > 12 * 2 = 24) | **CLOSED (proven)** | 2 Dec 2026 | 2 Dec 2026 | [ScratchS.lean](lean/LeanReceipts/ScratchS.lean) + [Rung12w.lean](lean/LeanReceipts/Rung12w.lean) |
+| Terminal rung 1: the s = 2 scan receipt (packingcert_s2, apex_family_s2 - the family's first member, on the stronger PackingCert side) | **CLOSED (proven)** | 7 Dec 2026 | 7 Dec 2026 | [ApexInstances2.lean](lean/LeanReceipts/ApexInstances2.lean) |
+| Terminal rung 2: the census-generator mint (B5QCensusGen - the structural invariant over the recursion, zero decides) | **CLOSED (proven, [propext]-pure)** | 7 Dec 2026 | 7 Dec 2026 | [B5QCensusGen.lean](lean/LeanReceipts/B5QCensusGen.lean) |
+| The strata s = 3/4/5 at n = 8 (each a mechanical clone of the s = 2 chain, Python ground truth first) | **CLOSED (proven)** at exact parity with the s = 12 landing | 7 Dec 2026 | 7 Dec 2026 | [ApexInstances3.lean](lean/LeanReceipts/ApexInstances3.lean) |
+| TASK A: the complement seal formalized (NP != coNP as a HYPOTHESIS implies EF not p-bounded in the toy; the canary verified three ways - HYPOTHESIS PRESERVED, never discharged) | **CLOSED (proven)** | 7 Dec 2026 | 7 Dec 2026 | [ConditionalComplementSeal.lean](lean/LeanReceipts/ConditionalComplementSeal.lean) |
+| TASK B1: the EF toy + the EF-vs-Frege toy separation, BOTH SIDES (the extension-free fragment proves no proof of Astar; Classical.choice never spent) | **CLOSED (proven)** | 7 Dec 2026 | 7 Dec 2026 | [ToyEFSep.lean](lean/LeanReceipts/ToyEFSep.lean) |
+| The EF toy's size-separation datum (the eR-tower family: toy-EF scales linearly at 2k+3, kernel-checked; the toy-Frege fragment proves nothing at any depth - the gap is a datum, not just a system fact) | **CLOSED (proven)** | 7 Dec 2026 | 7 Dec 2026 | [ToyEFTower.lean](lean/LeanReceipts/ToyEFTower.lean) |
+| The S1_2 toy artifact (the toy bounded-arithmetic theory: 13 constructors incl. axBInd - the bounded-induction schema as the S1_2's defining rule - plus the soundness and the first derivation instances) | **CLOSED (proven)** | 7 Dec 2026 | 7 Dec 2026 | [ToyS12.lean](lean/LeanReceipts/ToyS12.lean) |
+| The premise builders' toy artifacts (E-hardness Run 800; EF Run 811; S1_2 Run 814c) - each advances its premise NAME + TOY ARTIFACT, **PREMISE NOT DISCHARGED** | **CLOSED (toys) / OPEN (premises)** | 7 Dec 2026 | 7 Dec 2026 | [PremiseEHardToy.lean](lean/LeanReceipts/PremiseEHardToy.lean) |
+| The falsifier map's additions: the O4 width-flip obstruction (the failed-decode class flips FALSE->TRUE at wider widths - the greedy parser's arm-by-arm completion; 12 of A12w's 13 F-class OFF points flip) | **CLOSED (proven, [propext]-pure, zero decides)** | 7 Dec 2026 | 7 Dec 2026 | [Q11WidthFlip.lean](lean/LeanReceipts/Q11WidthFlip.lean) |
+| Three new minDNF lower bounds from the banked witnesses (n = 12: >= 28; n = 14: >= 33; n = 16: >= 20) | **BANKED (Python ground)** | 7 Dec 2026 | 7 Dec 2026 | record run 814 |
+| The literature sweep (Q10): the antichecker name PRE-EXISTS - Lipton-Young 1994; Krajicek 2017 (ECCC TR17-144, Def 4.11); Oliveira-Pich-Santhanam 2019/2021's Anti-Checker Hypothesis as the nearest open object - the novelty claim SCOPED TO THE DELTAS (explicit kernel-certified constructions; the quantified strata data; the uniform-in-(n,s) generator, open in both) | **BANKED (the SEARCHED stamp)** | 7 Dec 2026 | 7 Dec 2026 | record run 815 |
+| The window-family induction (the per-(n,s) generator genWindow; the certificate-lift route PROVED; the covered_grid capstone conditional on exactly the corpus's PadSlotAll slot; the four packing roots bound) | **SKELETON + BASE LANDED**; the capstone awaits the PadSlotAll fill | 7 Dec 2026 | 7 Dec 2026 | [WFamilyDefs.lean](lean/LeanReceipts/WFamilyDefs.lean) |
+| **The s = 6-11 strata builds at n = 10 - OPEN, AWAITING TAKER** (the recipe proven 4x; the generators gen_scan_stratum_map.py + gen_scan_stratum_lean.py + rung_n10.py published; Run 816's complete Python ground truth banked as the prerequisite - the bool-semantics caveat voided by that table; ~2 h/file on a >= 64 GB machine; this machine's kills recorded at 41.6/40.6/31.6/20.4 GB) | **OPEN (handed off - Runs 806/809b)**; disputes via the issue templates | open | open | [limitations.html](docs/limitations.html) |
 | The general-s step (a uniform antichecker generator) | **OPEN, frontier-priced** | open problems | | |
 | EF not p-bounded; S1_2-provable anticheckers; E-hardness; OWFs | **OPEN, frontier-priced** | open problems | | |
 | P = NP or P != NP | **OPEN** | n/a | n/a | n/a |
@@ -33,11 +46,18 @@ carries the receipt (NTFS creation and last-write, read by the sync script on ev
 so they cannot drift from the artifact.
 
 What "CLOSED (proven)" means here: the statement is compiled and checked by the Lean 4 kernel
-(pure core, version 4.36.0), with the axiom profile `[propext, Quot.sound]` printed by the
-checker scripts. No `sorryAx` anywhere. The axiom norm is per-theorem and audited (Run 794's consolidation sweep, 41 headline theorems, zero deviations): the certified norm is `[propext, Classical.choice, Quot.sound]` (Classical.choice enters via core's simp-proven list lemmas), with 8+ headlines stricter (`[propext, Quot.sound]` or `[propext]` pure). The Python ground agrees
+(pure core, version 4.36.0), with each receipt's axiom profile printed by the
+checker scripts and consolidated in the generated [axioms.html](docs/axioms.html) — regenerated
+on every sync; the generated page owns the norm, never a hand-written claim. No `sorryAx` anywhere. The axiom norm is per-theorem and audited (Run 794's consolidation sweep, 41 headline theorems, zero deviations): the certified norm is `[propext, Classical.choice, Quot.sound]` (Classical.choice enters via core's simp-proven list lemmas), with 8+ headlines stricter (`[propext, Quot.sound]` or `[propext]` pure). The Python ground agrees
 with every Lean receipt by brute force.
 
 ---
+
+## Transcript and security
+
+- The full session transcript is published SANITIZED: [record/p_np_session_transcript_2026-12-07.txt](record/p_np_session_transcript_2026-12-07.txt) (28.2 MB, 15,366 messages, exact timestamps; every secret-shaped string redacted — Run 801).
+- The exposed token was ROTATED (the user action, confirmed); Push Protection is the last line of defense, not the first.
+- The redaction pass is a MANDATORY pipeline step for any future transcript export; no unsanitized artifact ever reaches the remote.
 
 ## What this is
 
@@ -83,24 +103,35 @@ wrong, and what would reverse it) is in `record/`. The interactive maps are in `
    finite checks.
 
 ## What is not proven
-
 1. **The s-strata beyond the certified ones.** The table's rung 4-6 rows are the n = 8
-   WITNESS rungs — CLOSED (proven, 1 Dec 2026). The open axis is the S-STRATA ladder: the
-   apex is REDUCED to the per-s instance family (`ApexRemaining`; Run 744), and the strata
-   recursions — the per-s scan receipts beyond the certified instances — are the remaining
-   content. The dual-measure pattern that closed the early strata (M = 1) breaks where
-   M = 2 appears (the mixed certificate: per-pair geometry plus a separate argument for the
-   co-coverable pairs).
+   WITNESS rungs — CLOSED (proven, 1 Dec 2026; the oleans verify). The open axis is the
+   S-STRATA ladder: s = 1 closed at the UniformLadder-consumption level; **s = 2..5 CLOSED at
+   exact parity** with the s = 12 landing (Run 804: four certified members, all on the stronger
+   PackingCert side; the n = 8 window s = 1..5 fully bound); **s = 6..11 at n = 10 are OPEN,
+   AWAITING TAKER** — handed off per Runs 806/809b (the recipe proven 4x, the generators
+   published, Run 816's complete Python ground truth banked as the prerequisite; ~2 h/file on a
+   >= 64 GB machine — this machine's kills recorded at 41.6/40.6/31.6/20.4 GB). The
+   dual-measure pattern that closed the early strata (M = 1) breaks where M = 2 appears (the
+   mixed certificate: per-pair geometry plus a separate argument for the co-coverable pairs).
 2. **The general-s step.** A uniform generator: for every budget s, produce a small antichecker
-   set with a short proof that it kills every s-term DNF. This is the closed form the ladder is
-   searching for. It is not testable by finite computation; it is provable or refutable only by
-   new mathematics. If found in feasible form with S1_2-provable correctness, it discharges one
-   of the four open premises and the general-s step at once.
+   set with a short proof that it kills every s-term DNF. THE LITERATURE: the object exists
+   under the name ANTICHECKER (Lipton-Young 1994; Krajicek 2017, ECCC TR17-144 Def 4.11;
+   Oliveira-Pich-Santhanam 2019/2021's Anti-Checker Hypothesis as the nearest open object).
+   The novelty claim SCOPES TO THE DELTAS (Run 815): explicit kernel-certified DNF-instrument
+   constructions, the quantified strata data (integral -> fractional, nu* = 12.5), and the
+   uniform-in-(n,s) generator — open in BOTH the literature and this record. It is not testable
+   by finite computation; it is provable or refutable only by new mathematics. If found in
+   feasible form with S1_2-provable correctness, it discharges one of the four open premises
+   and the general-s step at once.
 3. **The four open premises.** EF not p-bounded; S1_2-provable anticheckers; E-hardness
-   (a hard truth table as the generator's input); one-way functions. Each is priced at the
+   (a hard truth table as the generator's input); one-way functions. Each now carries its
+   NAME + TOY ARTIFACT (E-hardness Run 800; EF Run 811 — plus the size-separation datum;
+   S1_2 Run 814c) and **NONE IS DISCHARGED**: the toy artifacts are derivative
+   instrument-building — never evidence about the real objects. Each is priced at the
    frontier, certified three independent ways, and none is discounted.
+
 4. **P vs NP itself.** Nothing in this repository proves, disproves, or approximates P = NP.
-   The word "receipt" in this repo always means a machine-checked statement about the toy.
+   The word "receipt" in this repo always means a machine-checked statement about the toy. The terminal P=?NP receipt is NOT DELIVERED (runs 210/795 verbatim).
 
 ## The shape of what an answer must look like
 
@@ -176,7 +207,9 @@ lake env lean scripts/PrintAxioms.lean
 
 Expected: the build completes with warnings only in Challenge.lean (the `sorry` frontier is
 there by design: it mirrors what is proven so the gap between claimed and proven is visible).
-PrintAxioms prints each receipt's axiom list; the honest profile is `[propext, Quot.sound]`.
+PrintAxioms prints each receipt's axiom list; the honest profile is PER-THEOREM — the certified
+norm `[propext, Classical.choice, Quot.sound]` for several headlines (Run 794), stricter for the rest
+(`[propext, Quot.sound]` or `[propext]` pure): the generated [axioms.html](docs/axioms.html) owns it.
 
 ## The maps and documents
 

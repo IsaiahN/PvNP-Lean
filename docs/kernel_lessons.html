@@ -169,5 +169,22 @@ by olean existence; every beat stamped and pushed.</p>
 <tr><td><b>The beq injection hazard:</b> <code>beq_iff_eq.mp</code> injects Classical.choice on application even though the generic constant audits axiom-free (the synthesized LawfulBEq chain is classical)</td><td>the constructive <code>beqTrue_eq</code> elim (banked in B5QUcertLarge); audit per-theorem, never per-constant</td></tr>
 </table>
 <p><i>— the PvNP receipts working log, run 727</i></p>
+
+<h2>The twelve hazard laws (Runs 795/796)</h2>
+<ol>
+<li><b>The eraseDups ban</b> — No <code>decide</code> may evaluate <code>List.eraseDups</code> over a &gt;2000-element list — it dies at ~41 GB (Runs 778/796). The fix is the flat-product route (<code>List.all</code>, duplicate-insensitive); the dedup was a generational choice, not a mathematical necessity (Run 780).</li>
+<li><b>The calm-machine retry</b> — A <code>decide</code> eval can return a spurious <code>isFalse</code> under heavy co-resident memory pressure (Run 796: S_1 failed once, passed identically on a calm machine). The response is a retry — NEVER an arithmetic change.</li>
+<li><b>The two-writers law</b> — One worker per module; ownership transfers recorded. Two writers on one module produce silent conflicts.</li>
+<li><b>The light-priority rule</b> — When seats compete, light tasks land first; heavy builds never displace light landings (Run 790b vindicated it).</li>
+<li><b>The destructuring-role law</b> — Destructure with the roles pinned: the wrong anonymous-constructor slot order applies substitutions to the wrong variables (the <code>mem_replicate</code> case).</li>
+<li><b>The kernel-sharing law</b> — The kernel re-evaluates a referenced constant at each use (Runs 720c/721): there is no effective sharing of heavy decides across references — a shared heavy decide is re-paid per citation.</li>
+<li><b>The wrong-slot-index law</b> — The p-fire slot must lie OUTSIDE the compat's checked range; any compat covering slot k plus a p-fire reading slot k is constant-true (the certified tautology, Runs 753/768).</li>
+<li><b>The side-condition-pinning law</b> — A have-form's inherited side-conditions are pinned explicitly, never assumed closed.</li>
+<li><b>The over-unfolding hazard</b> — Unfold a definition only to the boundary the proof consumes; unfolding past it re-derives internals the kernel already certified and can mint a Classical path.</li>
+<li><b>The generator-contract law</b> — A generated module's contract (names, shapes, chunk boundaries, imports) is fixed before generation; a silent contract change breaks every citation downstream (the module-prefix bug class, Run 739).</li>
+<li><b>The rewrite-direction law</b> — At Type-valued goals the rewrite/simp direction matters; the wrong direction loops or elaborates classically (the beq_iff_eq.mp-projection lesson).</li>
+<li><b>The crash-vs-error distinction</b> — A 0xFFFFFFFF wave is a memory event (respond: serial + chunk); a compile error is a proof event (respond: diagnostics first). Never treat one as the other.</li>
+</ol>
+<p>Banked verbatim from the record's closing stamps (Runs 795/796); the generated pages never contradict them.</p>
 </body>
 </html>

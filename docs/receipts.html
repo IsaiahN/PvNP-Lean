@@ -1,152 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Lean Receipts - PvNP Lean</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/pvnp.css">
-</head>
-<body>
-<div class="pvnp-banner" id="pvnp-banner">
-  <span class="q">P = NP ?</span>
-  <span class="a">OPEN - ACTIVELY WORKED</span>
-  <span class="spill closed">CLOSED: RUNGS 1-5 + n=8 CEILING</span>
-  <span class="spill data">CLOSED: n=10 COLLAPSE (MIN DNF 13)</span>
-  <span class="spill progress">CURRENT: S=12 WITNESS ASSEMBLY</span>
-  <span class="note">no proof exists in either direction in this repository - every closed row links its machine-checked proof</span>
-</div>
-<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
-<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
-<nav class="pvnp-sidebar" id="pvnp-sidebar">
-  <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
-  <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
-  <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
-  <a class="navlink" href="problem_space_graph.html"><span class="ico">▤</span><span class="label">Problem Space Graph</span></a>
-  <a class="navlink" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
-  <a class="navlink" href="proto_instrument.html"><span class="ico">◔</span><span class="label">Proto Instrument</span></a>
-  <a class="navlink" href="record.html"><span class="ico">≡</span><span class="label">Record</span></a>
-  <a class="navlink" href="census.html"><span class="ico">▦</span><span class="label">Census</span></a>
-  <a class="navlink" href="receipts.html"><span class="ico">✓</span><span class="label">Receipts</span></a>
-  <a class="navlink" href="truth_table.html"><span class="ico">⊞</span><span class="label">Truth Table</span></a>
-  <a class="navlink" href="reversers.html"><span class="ico">⇄</span><span class="label">Reversers</span></a>
-  <div class="side-sep"></div>
-  <div class="rail-link-title">GitHub</div>
-  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Repository ↗</a>
-  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/issues" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Issues ↗</a>
-  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/discussions" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Discussions ↗</a>
-  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean#readme" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> About and method ↗</a>
-  <div class="side-foot">
-    <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
-  </div>
-</nav>
-<script>
-(function () {
-  var root = document.documentElement;
-  root.classList.add('pvnp-page');
-  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
-  var col = document.getElementById('pvnp-collapse');
-  if (col) col.addEventListener('click', function () {
-    root.classList.toggle('pvnp-collapsed');
-    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
-  });
-  var hb = document.getElementById('pvnp-hamburger');
-  var bd = document.getElementById('pvnp-backdrop');
-  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
-  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
-})();
-</script>
-<main class="pvnp-doc">
-<h1>The Lean Receipts</h1>
-<h2>LeanReceipts  -  our receipt artifact</h2>
-<p>The tether record's own receipt-generation pipeline, in the VP-VNP artifact discipline:</p>
-<p>claims and proofs separated, axiom purity machine-checked, the gap between claimed and</p>
-<p>proven visible by design.</p>
-<h3>What is claimed vs proven</h3>
-<ul>
-<li><strong>Statement.lean</strong>  -  definitions (the toy SAT encoding, DNF circuits, antichecker sets)</li>
-</ul>
-<p>  and the receipt statements. Imports nothing but Lean core.</p>
-<ul>
-<li><strong>Solution.lean</strong>  -  the proofs. What is PROVEN.</li>
-<li><strong>Rung2.lean</strong>  -  rung two's proof: the dual certificate (the uniform measure on the 3 ON</li>
-</ul>
-<p>  points, M = 1, mass 3 &gt; 2) as <code>Pointwise3</code>/<code>stepSat</code>/<code>geo_gen</code> + the 8-case pigeonhole.</p>
-<p>  PROVEN, kernel-certified.</p>
-<ul>
-<li><strong>Challenge.lean</strong>  -  the proven statements with <code>sorry</code> in their place, mirroring the</li>
-</ul>
-<p>  frontier. What is CLAIMED. The gap between Challenge and Solution/Rung2 is the artifact's</p>
-<p>  honest frontier (currently: rung three).</p>
-<ul>
-<li><strong>Chunk12.lean</strong>  -  the n=12 witness by chunked certification (16 x 2^16 balanced checks).</li>
-</ul>
-<h3>The receipts (all kernel-certified, dual grounds agreeing with Python brute force)</h3>
-<ol>
-<li><code>receipt7</code>    -  COLLAPSE at n=7: SAT_7 has a 3-term DNF.</li>
-<li><code>receipt8</code>    -  WITNESS at n=8: 3 points kill every 1-term DNF (6,561 patterns).</li>
-<li><code>receipt10</code>   -  COLLAPSE at n=10: 13-term DNF (1,024 inputs).</li>
-<li><code>receipt10w</code>  -  WITNESS at n=10: 3 points kill every 1-term DNF (59,049 patterns, balanced).</li>
-<li><code>receipt_s2wall</code>  -  the s=2 wall at n=8: the covering pair that kills the 3-point set.</li>
-<li><code>receipt_general</code>  -  <strong>WITNESS for every n &gt;= 4</strong>: the canonical 3-point antichecker,</li>
-</ol>
-<p>   PROVEN by case analysis (five miss-cases + the covering case). No enumeration.</p>
-<ol>
-<li><code>receipt_rung2</code>  -  <strong>WITNESS at n=8, rung two</strong>: no 2-term DNF is correct on the 5-point</li>
-</ol>
-<p>   set A5. The dual certificate: every subcube avoiding the OFF points covers at most one ON</p>
-<p>   point (M = 1), total mass 3 &gt; 2; a 2-cover would give mass at most 2. Kernel-certified,</p>
-<p>   axioms [propext, Quot.sound].</p>
-<ol>
-<li><code>receipt_rung3</code>  -  <strong>WITNESS at n=8, rung three</strong>: no 3-term DNF is correct on the 6-point</li>
-</ol>
-<p>   set A6 (= A5 plus a3 = '10101000'; the SAME two OFF points). The dual certificate: M = 1</p>
-<p>   over all 6,113 admissible subcubes, total mass 4 &gt; 3; the 4-points/3-cubes pigeonhole.</p>
-<p>   The extraction: the deterministic restart-0 greedy at s=3 (the 5-point predecessor still</p>
-<p>   admitted the 3-cover ['01****<strong>', '100</strong>*<strong>', '101001</strong>'] - a3 breaks it).</p>
-<p>   Kernel-certified, axioms [propext, Quot.sound].</p>
-<ol>
-<li><code>receipt_rung4</code>  -  <strong>WITNESS at n=8, rung four</strong>: no 4-term DNF is correct on the 10-point</li>
-</ol>
-<p>   set A7 (5 pairwise OFF-separated ON points + the 5 OFF points their geometry routes to).</p>
-<p>   The LP/MILP pipeline's first receipt: the fractional-packing LP certified nu* = 5 &gt; 4 with</p>
-<p>   integral dual weights; the Lean proof: ten pairwise geometry lemmas via geo_gen plus the</p>
-<p>   generated 5-points/4-cubes pigeonhole. Kernel-certified, axioms [propext, Quot.sound].</p>
-<ol>
-<li><code>receipt_rung5</code>  -  <strong>WITNESS at n=8, rung five</strong>: no 5-term DNF is correct on the 10-point</li>
-</ol>
-<p>   set Cert5 (6 pairwise OFF-separated ON points + 4 OFF points). nu* = 6 &gt; 5, integral</p>
-<p>   weights; the generated 6-points/5-cubes pigeonhole. Kernel-certified, axioms</p>
-<p>   [propext, Quot.sound].</p>
-<ol>
-<li><code>receipt_collapse8</code>  -  <strong>COLLAPSE at n=8 (the ceiling)</strong>: SAT_8 has a 6-term DNF, correct</li>
-</ol>
-<p>   on all 256 inputs. With receipt_rung5: the minimum DNF size for SAT_8 is EXACTLY 6 - the</p>
-<p>   fixed-n ladder terminates, as the per-k trichotomy predicts. Kernel-certified, axioms</p>
-<p>   [propext] alone - the purest receipt in the artifact.</p>
-<ol>
-<li><code>receipt_scan_rung12w</code>  -  <strong>the weighted scan (n=10, s=12)</strong>: the complete weighted scan</li>
-</ol>
-<p>   over all 2^16 = 65,536 pattern slots (covering all 59,049 distinct n=10 patterns). The</p>
-<p>   fractional regime's first Lean-certified component: the dyadic dual weights (0, 1/2, 1)</p>
-<p>   scaled by 2 to integers; 18 weighted ON points carry total 25; every admissible subcube</p>
-<p>   carries at most 2 (max load exactly 2, zero violations at the Python ground). The 12-cube</p>
-<p>   assembly (the patOf-surjectivity + the union-bound) is in progress.</p>
-<p>   Kernel-certified, axioms [propext] alone.</p>
-<h3>Scope honesty (the hard rule)</h3>
-<p>These are toy receipts: a proxy circuit class (DNF terms), explicit small encodings.</p>
-<p>They are NOT, and do not bear on, P vs NP. The four premises of the real witness</p>
-<p>(EF not p-bounded; S1_2-provable anticheckers; E-hardness; OWFs) remain open, each</p>
-<p>priced at the frontier (the record: TETHER_VPVNP_TRANSFER_RECORD.md, runs 171-187).</p>
-<h3>Verify</h3>
-<pre><code>lake build
-lake env lean scripts/PrintAxioms.lean</code></pre>
-<p>Expected: the build reports <code>sorry</code> warnings from Challenge.lean only; PrintAxioms names</p>
-<p>only standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>)  -  <code>Quot.sound</code> appears</p>
-<p>only in the general proof (through <code>List.replicate</code>'s membership machinery).</p>
-</main>
-<footer class="pvnp-statusbar"><span class="dot"></span><span>PvNP Lean - the receipt layer of the tether record - no P vs NP claim without a ground-certified receipt</span></footer>
-</body>
-</html>
+<html><head><meta charset="utf-8"><title>The Receipts — the window datums and their chains</title>
+<style>
+body { font-family: Georgia, serif; max-width: 960px; margin: 2em auto; padding: 0 1em; line-height: 1.5; color: #222; }
+h1 { border-bottom: 2px solid #333; }
+h2 { margin-top: 1.6em; color: #14532d; }
+code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: 0.95em; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+td, th { border: 1px solid #bbb; padding: 3px 7px; text-align: left; font-size: 0.93em; vertical-align: top; }
+th { background: #e5e7eb; }
+input { padding: 4px 8px; width: 320px; margin: 0.5em 0; }
+.note { background: #fef9c3; padding: 8px 12px; border-left: 4px solid #eab308; }
+.hero { background: #f0fdf4; padding: 16px 20px; border: 2px solid #16a34a; font-size: 1.1em; }
+.verbatim { background: #f0fdf4; padding: 12px 16px; border-left: 4px solid #16a34a; font-style: italic; }
+</style></head><body>
+<h1>The Receipts — the window datums and their chains</h1>
+<p><i>GENERATED from the machine sources on 2026-12-07 — regenerated on every sync by
+record/scripts/gen_pages.py; never hand-edited. The source: the record's run stamps
++ the checker scripts' audit sweeps.</i></p>
+<p>The receipt table: each window's datum, its chain, and its consumers — all kernel-certified, each with its axiom norm from the audit (generated, not hand-written). The dispute channels: one issue per receipt (the templates in .github/ISSUE_TEMPLATE).</p><h2>the window receipts</h2><table><tr><th>the window</th><th>the datum</th><th>the chain</th><th>the consumers</th></tr><tr><td>6s2</td><td><code>prodDodgeFree6s2_eval</code></td><td>the row algebra + the coverage + the scan (PortE's bridges)</td><td>routeB_win6_s2_full, trackInvAC0_win6_s2_full</td></tr><tr><td>6s3</td><td><code>prodDodgeFree6s3_eval</code> + both scan readings</td><td>the literal route (the 34-row tie-in) + the scan tables</td><td>the 6s3 receipts</td></tr><tr><td>8s3</td><td><code>grpScan8s3_false</code> (the negative)</td><td>the 4-fold-OR closure + the witness extraction</td><td>the dodge side via UCert_large</td></tr><tr><td>8s2</td><td><code>ProdDodgeFree8s2_proof</code></td><td>the flat route: the 298 scan decides over the 88,804-row product (NO dedup) + the coverage mechanism's membership + the dispatch</td><td>the four _full receipts (B5QSPort8s2Full)</td></tr></table><h2>the axiom norms (generated from the audit)</h2><table><tr><th>the theorem</th><th>the profile</th></tr><tr><td><code>B5Q.misclassAtPF_win6s2</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.routeB_win6_s2_full</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.trackInvAC0_win6_s2_full</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.grpScan6s3_true</code></td><td>[propext, Quot.sound]</td></tr><tr><td><code>B5Q.prodDodgeFree6s3_eval</code></td><td>[propext, Quot.sound]</td></tr><tr><td><code>B5Q.grpScan8s3_false</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.grpScan8s2_fixed2_true</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.ProdDodgeFree8s2_proof</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.prodDodgeFree8s2_supplied</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.misclassAtPF_vacuous_win8s2_full</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.routeB_win8_s2_full</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.trackInvAC0_win8_s2_full</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.ucertBounded</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.errDichotomyS_universal</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.ucertSplitS</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.ucertLargeHalf</code></td><td>[propext, Quot.sound]</td></tr><tr><td><code>B5Q.ucertSmallErr</code></td><td>[propext]</td></tr><tr><td><code>B5Q.ucertSmallBounded6</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.censusBoundary6s2</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.censusBoundary6s3</code></td><td>[propext, Quot.sound]</td></tr><tr><td><code>B5Q.datumW2</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.grpScan6s3_true</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.grpScan6s3b_true</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>trackinvb_instance</code></td><td>[propext]</td></tr></table><div class="note">The axiom-norm note: the certified norm is [propext, Classical.choice, Quot.sound] for several receipts (Classical.choice via core's simp-proven list lemmas), stricter ([propext, Quot.sound] or [propext]) for others — per-theorem, machine-derived from the audit (Run 793/794). The "no Classical.choice" era-claim is retired.</div><p><a href='index.html'>&#8592; the hub</a></p></body></html>

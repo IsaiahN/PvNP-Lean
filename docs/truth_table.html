@@ -1,125 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Truth Table - PvNP Lean</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/pvnp.css">
-</head>
-<body>
-<div class="pvnp-banner" id="pvnp-banner">
-  <span class="q">P = NP ?</span>
-  <span class="a">OPEN - ACTIVELY WORKED</span>
-  <span class="spill closed">CLOSED: RUNGS 1-5 + n=8 CEILING</span>
-  <span class="spill data">CLOSED: n=10 COLLAPSE (MIN DNF 13)</span>
-  <span class="spill progress">CURRENT: S=12 WITNESS ASSEMBLY</span>
-  <span class="note">no proof exists in either direction in this repository - every closed row links its machine-checked proof</span>
-</div>
-<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
-<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
-<nav class="pvnp-sidebar" id="pvnp-sidebar">
-  <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
-  <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
-  <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
-  <a class="navlink" href="problem_space_graph.html"><span class="ico">▤</span><span class="label">Problem Space Graph</span></a>
-  <a class="navlink" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
-  <a class="navlink" href="proto_instrument.html"><span class="ico">◔</span><span class="label">Proto Instrument</span></a>
-  <a class="navlink" href="record.html"><span class="ico">≡</span><span class="label">Record</span></a>
-  <a class="navlink" href="census.html"><span class="ico">▦</span><span class="label">Census</span></a>
-  <a class="navlink" href="receipts.html"><span class="ico">✓</span><span class="label">Receipts</span></a>
-  <a class="navlink" href="truth_table.html"><span class="ico">⊞</span><span class="label">Truth Table</span></a>
-  <a class="navlink" href="reversers.html"><span class="ico">⇄</span><span class="label">Reversers</span></a>
-  <div class="side-sep"></div>
-  <div class="rail-link-title">GitHub</div>
-  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Repository ↗</a>
-  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/issues" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Issues ↗</a>
-  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/discussions" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Discussions ↗</a>
-  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean#readme" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> About and method ↗</a>
-  <div class="side-foot">
-    <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
-  </div>
-</nav>
-<script>
-(function () {
-  var root = document.documentElement;
-  root.classList.add('pvnp-page');
-  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
-  var col = document.getElementById('pvnp-collapse');
-  if (col) col.addEventListener('click', function () {
-    root.classList.toggle('pvnp-collapsed');
-    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
-  });
-  var hb = document.getElementById('pvnp-hamburger');
-  var bd = document.getElementById('pvnp-backdrop');
-  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
-  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
-})();
-</script>
-<main class="pvnp-doc">
-
-<h1>The Contact Object Truth Table</h1>
-<p>The record's contact object (the small SAT_n encoding with DNF proxy circuits) reduces the
-question to a per-k trichotomy. For each problem size k exactly one of three worlds holds, and
-the two terminal worlds are the two receipts. This page holds the measured table; the argument
-lives in the <a href="record.html">derivation record</a>.</p>
-<ul>
-<li><strong>WITNESS</strong>: an antichecker set exists at this size and is printable. The rung
-receipts live here (n = 8, 10, 12).</li>
-<li><strong>GAP</strong>: the set exists but no efficient procedure prints it. This is the
-standing cell of the main question.</li>
-<li><strong>COLLAPSE</strong>: a small DNF/circuit classifies every input correctly, so no
-antichecker exists at this size. n = 7 is the certified example.</li>
-</ul>
-<p>TRUTH TABLE OF THE CONTACT OBJECT - what the antichecker generator's outputs would be,</p>
-<p>per fixed size parameter k, and the necessary path each branch implies.</p>
-<p>Derived from runs 171-175 findings; governing figure lines cited inline.</p>
-<h3>The per-k trichotomy</h3>
-<p>Derived from Lipton-Young via min-max plus the printability gap: the SET A_n (refuting</p>
-<p>all n^k-circuits on SAT_n) exists IFF SAT_n is not in SIZE(n^k). If a circuit computes</p>
-<p>SAT_n, no set can refute it; if none does, min-max hands the set. So each fixed k is in</p>
-<p>exactly ONE of three states:</p>
-<table><thead><tr><th>state</th><th>SET exists</th><th>PRINTABLE (p-time f outputs it)</th><th>certified effect</th></tr></thead><tbody><tr><td>WITNESS</td><td>yes</td><td>yes</td><td>SAT_n not in SIZE(n^k) - PER-k receipt</td></tr><tr><td>GAP</td><td>yes</td><td>no</td><td>the ell-gap: existence without printability</td></tr><tr><td>COLLAPSE</td><td>no</td><td>n/a</td><td>SAT_n in SIZE(n^k) - a circuit exists</td></tr></tbody></table>
-<h3>The fork</h3>
-<p>Run f(1^n) to completion at target k. It can only terminate in WITNESS or COLLAPSE;</p>
-<p>GAP is the state where f cannot terminate (nothing to print, nothing to circuit).</p>
-<ul>
-<li>f outputs refutations for every C =&gt; WITNESS =&gt; NP not subset P/poly =&gt; P != NP</li>
-<li>f admits a circuit C computing SAT_n =&gt; COLLAPSE =&gt; P = NP</li>
-<li>f loops with no output at every k =&gt; GAP at every k =&gt; no receipt either way,</li>
-</ul>
-<p>  the figure's 'infinite effort inside a finite reach' (Fig 13 :118)</p>
-<p>The construction IS the proof (run 173); the truth table makes that literal:</p>
-<p>WITNESS and COLLAPSE are the two leaves; GAP is the only third state, and it is</p>
-<p>exactly where we stand at every k (Fig 13</p>
-<h3>The measured table (the ladder, as certified)</h3>
-<p>The fixed-n ladder terminates: past the minimum DNF size for SAT_n every point set is</p>
-<p>correctly classified, so each fixed n ends in COLLAPSE. The ladder is a measurement</p>
-<p>window, not an ascent. The rungs certified so far, with the dual weights (nu*):</p>
-<table><thead><tr><th>n</th><th>s</th><th>verdict</th><th>nu*</th><th>certificate kind</th><th>receipt</th></tr></thead><tbody><tr><td>8</td><td>1-5</td><td>WITNESS</td><td>s+1 (integral)</td><td>Stratum I</td><td>receipt_rung2..rung5</td></tr><tr><td>8</td><td>6</td><td>COLLAPSE (ceiling)</td><td>-</td><td>min DNF for SAT_8 exactly 6</td><td>receipt_collapse8 + rung5</td></tr><tr><td>10</td><td>1-11</td><td>WITNESS</td><td>s+1 (integral)</td><td>Stratum I</td><td>the recorded rungs</td></tr><tr><td>10</td><td>12</td><td>WITNESS</td><td><strong>12.5 (fractional)</strong></td><td>Stratum II (the first datum)</td><td>no_correct_12_dnf</td></tr><tr><td>10</td><td>13</td><td>COLLAPSE (ceiling)</td><td>-</td><td>min DNF for SAT_10 exactly 13</td><td>the recorded receipt</td></tr><tr><td>12</td><td>1-7 (so far)</td><td>WITNESS</td><td>s+1 (integral)</td><td>Stratum I</td><td>the campaign, in flight</td></tr></tbody></table>
-<p>Stratum I: (s+1) mutually OFF-separated ON points, integral dual weights - the greedy</p>
-<p>and the LP agree (the seal holds). Stratum II: genuinely fractional weights - the greedy</p>
-<p>and the LP part company (the seal breaks). The transition's position as a function of n</p>
-<p>is the pre-registered test: depth = 3n - 19 predicts Stratum I to s = 17 at n = 12.</p>
-<h3>The output types x what they would certify</h3>
-<table><thead><tr><th>id</th><th>object</th><th>what it certifies</th></tr></thead><tbody><tr><td>O1</td><td>explicit obstruction (A_n with labels) at POLY size</td><td>the separation itself (Chen-Jin-Williams: below n^2 unconditional; the n^2 cliff = O1 at poly size). Config lever A7=True; narrows to 12 of 76 worlds, all P != NP. THE CERTIFIED LEVER</td></tr><tr><td>O2</td><td>witnessing function w^k_n(f) + EF carries p-size proofs</td><td>O1 modulo TWO premises (EF not p-bounded AND S1_2 provability); exponent slack. Run 172: flag downgraded to filter</td></tr><tr><td>O3</td><td>per-circuit refuter given &lt;C&gt; (GST/CJSW)</td><td>certifies THIS C fails, conditional on its known failure; never closure-wide</td></tr><tr><td>O4</td><td>explicit hard function in E (subexp circuits)</td><td>O2 via OWF + construction (Mueller-Pich conditional); the IMPORT, debited (Fig 6 :25)</td></tr><tr><td>O5</td><td>PRG from hard function (NW design)</td><td>P = BPP conditional on O4; the derandomization rung</td></tr><tr><td>O6</td><td>a circuit computing SAT_n at size n^c</td><td>P = NP; kills O1-O3's premises (no antichecker can exist); 16 of 76 worlds</td></tr></tbody></table>
-<h3>The necessary-path chain</h3>
-<p>Each implication's missing premise is a certified open premise:</p>
-<table><thead><tr><th>the target</th><th>the source</th><th>the missing premise</th></tr></thead><tbody><tr><td>P != NP receipt</td><td>O1 at poly size for some fixed k, infinitely often</td><td>-</td></tr><tr><td>O1 poly</td><td>O2</td><td>EF not p-bounded AND S1_2 provability (A6 + provability)</td></tr><tr><td>O2 exists</td><td>O4</td><td>OWF exist (A8 + construction)</td></tr><tr><td>O4 exists</td><td>-</td><td>E hard for subexponential-size circuits (open premise)</td></tr></tbody></table>
-<p>Every chain to the receipt passes through PRINT (O1); every premise is one of the four</p>
-<p>uncut ones; no composition of the six generates any of them (run 175: no second lever).</p>
-<h3>The world-check</h3>
-<p>Mechanical, over the corrected 76-world configuration space; extend the model with the</p>
-<p>per-k trichotomy; the three global regimes:</p>
-<table><thead><tr><th>regime</th><th>consequence</th><th>worlds</th></tr></thead><tbody><tr><td>all-k COLLAPSE (eventually)</td><td>P = NP</td><td>16</td></tr><tr><td>all-k WITNESS</td><td>P != NP</td><td>subset of the 60</td></tr><tr><td>all-k GAP</td><td>P != NP, no receipt - unprintable existence</td><td>the rest</td></tr></tbody></table>
-<p>Mixed regimes are per-k consistent and do not decide the seal (only the limit does).</p>
-<h3>The figure-lines that specify this table (canonical, commit 7e260fa)</h3>
-<table><thead><tr><th>line</th><th>the figure says</th><th>the reading</th></tr></thead><tbody><tr><td>:134</td><td>'Unreachable is a verdict here, not a silence'</td><td>GAP is a state, not a failure</td></tr><tr><td>:135</td><td>'It cannot say which primitive is missing, because naming it would mean already holding it'</td><td>naming = PRINT = the proof</td></tr><tr><td>:136-137</td><td>'It can characterise what is missing in effect terms, which is the description that travels'</td><td>this table is that characterisation</td></tr><tr><td>:138-139</td><td>'narrowing gets you close while the ground decides'</td><td>the lever certification; verdict = world receipt</td></tr><tr><td>:144</td><td>'genuine indeterminacy is the open case, unresolved'</td><td>the figure's OWN designated open case</td></tr></tbody></table>
-<p>No P=NP or P!=NP claim. No ground-certified receipt. The table enumerates the</p>
-<p>shape of a resolution; it does not decide which row is true.</p>
-</main>
-<footer class="pvnp-statusbar"><span class="dot"></span><span>PvNP Lean - the receipt layer of the tether record - no P vs NP claim without a ground-certified receipt</span></footer>
-</body>
-</html>
+<html><head><meta charset="utf-8"><title>The Falsifier Map — the trichotomy data becoming verdicts</title>
+<style>
+body { font-family: Georgia, serif; max-width: 960px; margin: 2em auto; padding: 0 1em; line-height: 1.5; color: #222; }
+h1 { border-bottom: 2px solid #333; }
+h2 { margin-top: 1.6em; color: #14532d; }
+code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: 0.95em; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+td, th { border: 1px solid #bbb; padding: 3px 7px; text-align: left; font-size: 0.93em; vertical-align: top; }
+th { background: #e5e7eb; }
+input { padding: 4px 8px; width: 320px; margin: 0.5em 0; }
+.note { background: #fef9c3; padding: 8px 12px; border-left: 4px solid #eab308; }
+.hero { background: #f0fdf4; padding: 16px 20px; border: 2px solid #16a34a; font-size: 1.1em; }
+.verbatim { background: #f0fdf4; padding: 12px 16px; border-left: 4px solid #16a34a; font-style: italic; }
+</style></head><body>
+<h1>The Falsifier Map — the trichotomy data becoming verdicts</h1>
+<p><i>GENERATED from the machine sources on 2026-12-07 — regenerated on every sync by
+record/scripts/gen_pages.py; never hand-edited. The source: the record's run stamps
++ the checker scripts' audit sweeps.</i></p>
+<div class="hero"><b>THE FALSIFIER MAP IS COMPLETE AND CERTIFIED.</b> The trichotomy data became verdicts: every filter claim at every window is now either a kernel-checked theorem or a banked counterexhibit with the same certification standard.</div><h2>the certified verdicts</h2><table><tr><th>the claim</th><th>the verdict</th><th>the theorem</th></tr><tr><td>the (6,2) all-err claim (the Eq-sign AllErrAtP)</td><td><b>REFUTED — the certified tautology's cousin</b></td><td><code>allErrAtP_win6s2_refuted + censusDodgePair62 (the position-577 exhibit)</code></td></tr><tr><td>the w=3 fragment gate at the 6s2 window</td><td><b>FALSE — the 3-wire counterexhibit</b></td><td><code>probeW3_refuted + falsifierW3_exhibited + the gap-namers</code></td></tr><tr><td>the w=2 fragment gate at the 6s2 window</td><td><b>TRUE — no w=2 dodge exists</b></td><td><code>datumW2 + datumW2_via_transfer (two routes agree)</code></td></tr><tr><td>the width boundary between w=2 and w=3</td><td><b>PROVED — the levels agree at w=2, diverge at w=3</b></td><td><code>widthBoundary62 + probeW3_exhibit_not_supp2</code></td></tr><tr><td>the (8,3) dodge-free datum</td><td><b>FALSE — the four-gate dodge exists</b></td><td><code>grpScan8s3_false (bad4 = true)</code></td></tr><tr><td>the (8,2) corrected scan</td><td><b>TRUE — and NON-VACUOUS (rejects a concrete pair)</b></td><td><code>grpScan8s2_fixed2_true + scanPred8s2f2_nonvacuous</code></td></tr><tr><td>the landed scanPred8s2 (the slot-8 p-fire)</td><td><b>A CERTIFIED TAUTOLOGY — the wrong-slot-index law</b></td><td><code>scanPred8s2_tauto (banked, never deleted, feeds no honest composition)</code></td></tr><tr><td>the U_CERT dichotomy at the four windows</td><td><b>CERTIFIED — exactly one horn per window</b></td><td><code>ucertBounded + errDichotomyS_universal</code></td></tr></table><h2>the audit rows over the falsifier modules</h2><table><tr><th>the theorem</th><th>the profile</th></tr><tr><td><code>B5Q.grpScan8s2_fixed2_true</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.probeW3_refuted</code></td><td>[propext, Quot.sound]</td></tr><tr><td><code>B5Q.falsifierW3_exhibited</code></td><td>[propext, Quot.sound]</td></tr><tr><td><code>B5Q.datumW2</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr><tr><td><code>B5Q.widthBoundary62</code></td><td>[propext, Classical.choice, Quot.sound]</td></tr></table><div class="note">The falsifiers are theorems, never deleted. The filters are never verdicts. The honest boundary: the terminal P=?NP receipt is not delivered (the record run 210, verbatim).</div><p><a href='index.html'>&#8592; the hub</a></p></body></html>
