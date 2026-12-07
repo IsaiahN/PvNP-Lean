@@ -547,5 +547,8 @@ details.pvnp-sub > a:hover { color: #e5e7eb; background: rgba(148, 163, 184, 0.0
 .hub-filter .pill[data-f="engine"] { background: rgba(217, 70, 239, 0.12); color: #e879f9; }
 
 /* the core category (indigo): the record-glossary + the engine + the figures */
-.tag.core { background: rgba(249, 115, 22, 0.12); color: #fb923c; }
-.hub-filter .pill[data-f="core"] { background: rgba(249, 115, 22, 0.12); color: #fb923c; }
+.tag.core { background: rgba(249, 115, 22, 0.22); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.35); }
+.hub-filter .pill[data-f="core"] { background: rgba(249, 115, 22, 0.20); color: #fdba74; border-color: rgba(249, 115, 22, 0.4); }
+
+/* the core trio: its own 3-column section above the regular grid */
+.core-trio { grid-template-columns: repeat(3, 1fr) !important; margin-bottom: 22px; }
