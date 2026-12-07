@@ -55,6 +55,7 @@ inductive EForm where
   | eC (f g : EForm)
   | eO (f g : EForm)
   | eR (f : EForm)
+  deriving DecidableEq
 
 /-- THE DEFINED READING: `eR f` means `f`. -/
 def evalE (v : EForm → Bool) (x y : Bool) : EForm → Bool
