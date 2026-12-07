@@ -74,6 +74,7 @@ def gen_index(runs, arows):
         ("provenance.html", "Provenance & pre-history — the six clocks"),
         ("truth_table.html", "The falsifier map — the certified verdicts"),
         ("receipts.html", "The receipts — the window datums + their chains"),
+        ("why_problems_are_hard.html", "Why Problems Stay Open — blocked imports, rooms, the recursive reduction"),
         ("record.html", "The record browser — 796 stamped runs, filterable"),
         ("census.html", "The census — the candidate classes' coverage"),
         ("../record/TETHER_VPVNP_TRANSFER_RECORD.md", "The record (raw) — the downloadable transcript of the work"),
