@@ -22938,3 +22938,5 @@ RUN 785 - THE ENDGAME BEAT (04:08): CENSUS: THE WAVE IS FULLY PARALLEL - Flat1 +
 RUN 786 - THE ENDGAME BEAT (04:23): CENSUS: the wave at full parallel (Flat1-3, three ~30 CPU-min workers - mid-batch on their ~2 h file profiles). The oleans pending (the files land ~05:40-06:00 on the profile). REDUCE: the rolling wave per the directive. GUARDS: 3 leans at the cap, the memory fine. NO P VS NP CLAIM. Circle.
 
 RUN 787 - THE ENDGAME BEAT (04:38): CENSUS: the wave at ~50 CPU-min per worker (mid-batch, on profile; the landings ~05:40-06:00). REDUCE: the rolling wave. GUARDS: 3 leans, the memory fine. NO P VS NP CLAIM. Circle.
+
+RUN 788 - THE ENDGAME BEAT (04:52): CENSUS: the wave at ~65 CPU-min per worker (approaching the ~120 min/file landing marks; the landings ~05:30-06:00). REDUCE: the rolling wave. GUARDS: 3 leans, the memory fine. NO P VS NP CLAIM. Circle.
