@@ -1,8 +1,13 @@
 # -*- coding: utf-8 -*-
 """gen_pages.py — the second-half generators: the hand-maintained pages become
+
 generated from the record + the audit (the staleness class retired by construction).
 Generates: index.html, record.html, census.html, truth_table.html, receipts.html.
 Also date-stamps the archive pages."""
+
+def NORM(s):
+    # em-dash/en-dash normalization at render time (the local convention: plain hyphens)
+    return s.replace('\u2014', '-').replace('\u2013', '-').replace('&#8212;', '-').replace('&mdash;', '-')
 import sys, re, os, datetime
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -90,7 +95,7 @@ def gen_index(runs, arows):
              'verbatim; the remaining rungs are theorem-shaped (Run 738/744). The filters are '
              'never verdicts.</i></p>')
     body += "</body></html>"
-    open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8").write(body)
+    open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8").write(NORM(body))
     print("index.html generated")
 
 def gen_record(runs):
@@ -106,7 +111,7 @@ def gen_record(runs):
         body += ("<tr data-n='" + num.lower() + " " + head.lower()[:60] + "'><td><b>RUN " + num
                  + "</b></td><td>" + head + "</td></tr>")
     body += "</table></body></html>"
-    open(os.path.join(DOCS, "record.html"), "w", encoding="utf-8").write(body)
+    open(os.path.join(DOCS, "record.html"), "w", encoding="utf-8").write(NORM(body))
     print("record.html generated:", len(runs), "runs")
 
 def gen_census(runs, arows):
@@ -130,7 +135,7 @@ def gen_census(runs, arows):
             body += "<tr><td><code>" + name + "</code></td><td>[" + prof + "]</td></tr>"
     body += "</table>"
     body += "<p><a href='index.html'>&#8592; the hub</a></p></body></html>"
-    open(os.path.join(DOCS, "census.html"), "w", encoding="utf-8").write(body)
+    open(os.path.join(DOCS, "census.html"), "w", encoding="utf-8").write(NORM(body))
     print("census.html generated")
 
 def gen_truth_table(runs, arows):
@@ -161,7 +166,7 @@ def gen_truth_table(runs, arows):
              'verdicts. The honest boundary: the terminal P=?NP receipt is not delivered (the record '
              'run 210, verbatim).</div>')
     body += "<p><a href='index.html'>&#8592; the hub</a></p></body></html>"
-    open(os.path.join(DOCS, "truth_table.html"), "w", encoding="utf-8").write(body)
+    open(os.path.join(DOCS, "truth_table.html"), "w", encoding="utf-8").write(NORM(body))
     print("truth_table.html generated")
 
 def gen_receipts(runs, arows):
@@ -191,7 +196,7 @@ def gen_receipts(runs, arows):
              'per-theorem, machine-derived from the audit (Run 793/794). The "no Classical.choice" '
              'era-claim is retired.</div>')
     body += "<p><a href='index.html'>&#8592; the hub</a></p></body></html>"
-    open(os.path.join(DOCS, "receipts.html"), "w", encoding="utf-8").write(body)
+    open(os.path.join(DOCS, "receipts.html"), "w", encoding="utf-8").write(NORM(body))
     print("receipts.html generated")
 
 def stamp_archives():
@@ -220,7 +225,7 @@ def stamp_archives():
                   'Read <a href="STATE_OF_THE_INSTRUMENT.html">STATE_OF_THE_INSTRUMENT</a> '
                   'for the current state. Do not read this page as the instrument\'s claims.</div>')
         t = t.replace("<body>", "<body>\n" + banner, 1)
-        open(p, "w", encoding="utf-8").write(t)
+        open(p, "w", encoding="utf-8").write(NORM(t))
         stamped += 1
     print("archives stamped:", stamped)
 

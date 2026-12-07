@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>Lean Engineering Notes — the PvNP Receipts Campaign</title>
+<title>Lean Engineering Notes - the PvNP Receipts Campaign</title>
 <style>
 body { font-family: Georgia, serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.5; color: #222; }
 h1 { border-bottom: 2px solid #333; }
@@ -15,12 +15,12 @@ th { background: #e5e7eb; }
 </style>
 </head>
 <body>
-<h1>Lean Engineering Notes — the PvNP Receipts Campaign</h1>
+<h1>Lean Engineering Notes - the PvNP Receipts Campaign</h1>
 <p><i>Dated 2026-12-06. These are the toolchain lessons banked while driving a large
 kernel-certification campaign (the Block5q family-split endgame) through
 Lean 4.36.0 on Windows. Each item earned its place by costing real time;
 each fix is stated as the rule that prevents the next occurrence.
-No claim about P vs NP is made or implied anywhere on this page — these
+No claim about P vs NP is made or implied anywhere on this page - these
 are engineering notes about the prover toolchain only.</i></p>
 
 <h2>1. The kernel-arithmetic law (the decisive one)</h2>
@@ -31,27 +31,27 @@ never arithmetic expressions the elaborator must normalize.</p>
 subtraction terms (<code>a_hi - a</code>, <code>a_hi - (a + c)</code> vs
 <code>a_hi - a - c</code>) forced defeq checks between syntactically
 different <code>Nat.sub</code> expressions. <code>Nat.sub</code> reduces by
-recursion on the second argument with <code>pred</code> — thousands of
+recursion on the second argument with <code>pred</code> - thousands of
 steps per check, re-triggered at every unification attempt of every
 declaration. The signature: CPU climbing forever, memory <i>flat</i>
 (a non-allocating reduction loop). One 11-theorem file ran <b>348 minutes
 without producing an artifact</b>.</p>
 <p>Fix: compute every width in the generator and emit the numeral. The h2
-matches become syntactic literal matches — zero reduction. The same files
+matches become syntactic literal matches - zero reduction. The same files
 compiled in ~6 minutes, all 48 landing.</p>
 
 <h2>2. The file-granularity law</h2>
 <p>Per-file elaboration cost grows <b>superlinearly</b> in the number of
 processed declarations. Measured on the same shape of file: 94 composition
-theorems ≈ 1.5 h; 234 of them ≈ 7 h and never finishing; 9–11 of them
-≈ 6 min. Split aggressively; the chunk/group size of ~10–40 heavy
+theorems ≈ 1.5 h; 234 of them ≈ 7 h and never finishing; 9-11 of them
+≈ 6 min. Split aggressively; the chunk/group size of ~10-40 heavy
 declarations per file was the working envelope.</p>
 
 <h2>3. The import-chain law</h2>
 <p>A compile pays for the <b>transitive olean load</b> of its imports, and
 the cost grows as the chain lengthens: chained segment files (each
 importing the next) slowed from 12 → 45 → 80+ min per segment as the head
-approached. Fix: flatten — make every module self-contained (import only
+approached. Fix: flatten - make every module self-contained (import only
 the shared base + the data files), compose once at the top. Never chain
 module-to-module when the composition can be flat.</p>
 
@@ -74,27 +74,27 @@ strip BOMs when writing.</p>
 
 <h2>7. Exit codes lie; oleans don't</h2>
 <p>When a build's log redirect fails (another process holds the log), the
-shell's <code>$LASTEXITCODE</code> goes stale — an <i>exit 0</i> can be
+shell's <code>$LASTEXITCODE</code> goes stale - an <i>exit 0</i> can be
 completely false. Rule: a module has landed iff its <code>.olean</code>
 exists with a fresh timestamp. Never trust the exit code alone.</p>
 
 <h2>8. Log hygiene</h2>
 <p>Unique log names per module; never two writers on one log; never delete
-an in-flight compile's log (WinError 32 — the compile holds it open). A log
-without an olean means either in-flight or dead — resolve by process list,
+an in-flight compile's log (WinError 32 - the compile holds it open). A log
+without an olean means either in-flight or dead - resolve by process list,
 not by assumption.</p>
 
 <h2>9. Literal pattern visibility in <code>rfl</code></h2>
 <p><code>rfl</code> cannot see a successor under <code>(k + 1) + n</code>.
 Route through <code>omega</code> first (<code>k + 1 + n = k + n + 1</code>)
 and then <code>rfl</code> closes the take-cons equation. Also: <code>Nat</code>
-induction alternative names are <code>zero</code>/<code>succ</code> — not
+induction alternative names are <code>zero</code>/<code>succ</code> - not
 <code>nil</code>/<code>cons</code>.</p>
 
 <h2>10. The decide-walk cost and the drop/take form</h2>
 <p><code>decide</code> on
 <code>(List.range n).all (fun t => P (DATA.getD (a + t) d))</code> walks
-the data list per element — O(a) per element, and if the data is a
+the data list per element - O(a) per element, and if the data is a
 <code>map</code>, each walked cell re-forces the map closure. The
 drop/take form (<code>((DATA.drop a).take c).all P</code>) walks each
 prefix once (~200× less traversal at these scales), composes with a
@@ -119,13 +119,13 @@ check rebuilds) or delete the olean first.</p>
 <h2>13. Reading a lean process's state</h2>
 <table>
 <tr><th>Signature</th><th>Meaning</th></tr>
-<tr><td>CPU flat, memory flat</td><td>Blocked (lock/IO) — wedged, not slow</td></tr>
+<tr><td>CPU flat, memory flat</td><td>Blocked (lock/IO) - wedged, not slow</td></tr>
 <tr><td>CPU climbing, memory flat</td><td>A non-allocating reduction loop (see §1)</td></tr>
-<tr><td>CPU and memory both climbing</td><td>Genuine elaboration — let it run</td></tr>
+<tr><td>CPU and memory both climbing</td><td>Genuine elaboration - let it run</td></tr>
 </table>
 <p class="note">Process-management discipline that worked: never kill a
 compile for being slow; kill only dead-end work confirmed by the dependency
-graph (imports nothing, imported by nothing) or a memory-floor breach — and
+graph (imports nothing, imported by nothing) or a memory-floor breach - and
 record every kill with its reason.</p>
 
 <h2>14. The pipeline that survived</h2>
@@ -136,54 +136,54 @@ theorem names → the umbrella → the assembly → the axiom audit
 (<code>#print axioms</code> on every heavy theorem). Every landing verified
 by olean existence; every beat stamped and pushed.</p>
 
-<p><i>— the PvNP receipts working log, run 661</i></p>
+<p><i>- the PvNP receipts working log, run 661</i></p>
 
 <h2>15. The night's further laws (the assembly walk)</h2>
 <table>
 <tr><th>the law</th><th>the fix</th></tr>
-<tr><td><b>The mem_replicate order:</b> <code>List.mem_replicate : b ∈ List.replicate n a ↔ n ≠ 0 ∧ b = a</code> — the components are (ne0, eq), reversed from intuition</td><td>destructure ⟨_hne, he⟩ and <code>subst he</code></td></tr>
-<tr><td><b>The subst-direction rule:</b> <code>subst</code> eliminates the wrong variable when both sides are locals (the outer var can vanish) — and the goal may not mention the eliminated name</td><td>never subst what can be passed — name the equation and apply the lemma to the substituted variable; or <code>rw [he] at h</code></td></tr>
-<tr><td><b>The unicode-typo law:</b> a generated replacement wrote U+27E2 (dashed angle) for U+27E8 (angle) — the parse error is at the mangled line, not the cause</td><td>assert the replacement's exact character; grep the mangling</td></tr>
-<tr><td><b>The witness-order law:</b> an ∃-witness's components bind in the def's declared order — passing the rung in the width slot surfaces only where rung ≠ width</td><td>read the def before writing the witness tuple</td></tr>
-<tr><td><b>The group-scan discovery:</b> the census-product scan ran over the FIRE-SET GROUPS (34×54), not the 1.1M-pair product — the decompose-then-enumerate pattern kept the O(n²) hazard from existing</td><td>decompose the scan's domain before scaling its enumeration</td></tr>
-<tr><td><b>The eq-not-iff law:</b> some lemmas are stated as Eq-of-Bools ((x != false) = (x == true)), not Iff — .mp/.mpr don't apply</td><td>use @-application for the pointwise instance, or rewrite the proposition directly</td></tr>
+<tr><td><b>The mem_replicate order:</b> <code>List.mem_replicate : b ∈ List.replicate n a ↔ n ≠ 0 ∧ b = a</code> - the components are (ne0, eq), reversed from intuition</td><td>destructure ⟨_hne, he⟩ and <code>subst he</code></td></tr>
+<tr><td><b>The subst-direction rule:</b> <code>subst</code> eliminates the wrong variable when both sides are locals (the outer var can vanish) - and the goal may not mention the eliminated name</td><td>never subst what can be passed - name the equation and apply the lemma to the substituted variable; or <code>rw [he] at h</code></td></tr>
+<tr><td><b>The unicode-typo law:</b> a generated replacement wrote U+27E2 (dashed angle) for U+27E8 (angle) - the parse error is at the mangled line, not the cause</td><td>assert the replacement's exact character; grep the mangling</td></tr>
+<tr><td><b>The witness-order law:</b> an ∃-witness's components bind in the def's declared order - passing the rung in the width slot surfaces only where rung ≠ width</td><td>read the def before writing the witness tuple</td></tr>
+<tr><td><b>The group-scan discovery:</b> the census-product scan ran over the FIRE-SET GROUPS (34×54), not the 1.1M-pair product - the decompose-then-enumerate pattern kept the O(n²) hazard from existing</td><td>decompose the scan's domain before scaling its enumeration</td></tr>
+<tr><td><b>The eq-not-iff law:</b> some lemmas are stated as Eq-of-Bools ((x != false) = (x == true)), not Iff - .mp/.mpr don't apply</td><td>use @-application for the pointwise instance, or rewrite the proposition directly</td></tr>
 </table>
 <h2>16. The kernel-sharing law (the literal-embedding route)</h2>
 <table>
 <tr><th>the finding</th><th>the law</th></tr>
-<tr><td><b>No effective kernel sharing:</b> the kernel re-evaluates a referenced constant at EVERY occurrence — the probe (2000 references of a 200k-step-rebuildable list) ran decisively past the cached-case envelope (~2M steps would have taken seconds; it took minutes, heading for ~400M)</td><td>never enumerate over a referenced constant's unfolded form — enumerate over an EMBEDDED LITERAL list (constructor-form, O(1) re-reference) instead</td></tr>
-<tr><td><b>The tie-in decide:</b> the literal must provably equal the defined constant</td><td>one cheap <code>theorem name_eq_lit : name = &lt;literal&gt; := by decide</code> (~30k steps) — feasible exactly because the constant's own construction is cheap; everything downstream then reads the literal</td></tr>
-<tr><td><b>The avoided wall:</b> direct triple-OR enumeration over <code>headGroups6s3</code>'s unfolded form would have cost ~2.9G kernel steps — infeasible</td><td>the literal route lands both 6s3 scan tables at ~10M kernel steps each — the same shape as the 8s2 lane's calibrated 265k-pair decides</td></tr>
+<tr><td><b>No effective kernel sharing:</b> the kernel re-evaluates a referenced constant at EVERY occurrence - the probe (2000 references of a 200k-step-rebuildable list) ran decisively past the cached-case envelope (~2M steps would have taken seconds; it took minutes, heading for ~400M)</td><td>never enumerate over a referenced constant's unfolded form - enumerate over an EMBEDDED LITERAL list (constructor-form, O(1) re-reference) instead</td></tr>
+<tr><td><b>The tie-in decide:</b> the literal must provably equal the defined constant</td><td>one cheap <code>theorem name_eq_lit : name = &lt;literal&gt; := by decide</code> (~30k steps) - feasible exactly because the constant's own construction is cheap; everything downstream then reads the literal</td></tr>
+<tr><td><b>The avoided wall:</b> direct triple-OR enumeration over <code>headGroups6s3</code>'s unfolded form would have cost ~2.9G kernel steps - infeasible</td><td>the literal route lands both 6s3 scan tables at ~10M kernel steps each - the same shape as the 8s2 lane's calibrated 265k-pair decides</td></tr>
 </table>
-<p><i>— the PvNP receipts working log, run 721</i></p>
+<p><i>- the PvNP receipts working log, run 721</i></p>
 <h2>17. The crash-era laws (the 0xFFFFFFFF wave and the fix-session harvest)</h2>
 <table>
 <tr><th>the law</th><th>the fix</th></tr>
-<tr><td><b>The crash-vs-error distinction:</b> exit code 0xFFFFFFFF (4294967295) with NO error text is a CRASH, not a compile error — today's wave killed 4 modules at a uniform 43s each; the real elaboration error hid underneath</td><td>diagnose by the exit code's shape: crashes are environmental (concurrency), errors have text; after a crash wave, rerun the module to surface the true error before patching anything</td></tr>
-<tr><td><b>The concurrency cap law:</b> lake's default parallelism is NOT the 3-4-lean cap — ~6 concurrent workers crashed 4 of 6; 2-3 distinct-module workers are safe</td><td>ONE lake call per module; rerun serially after any wave; never two workers on one module</td></tr>
-<tr><td><b>The two-writers law:</b> two lanes patching one source file concurrently append conflicting edits (the silify collision: ha2sil, hb2silsil)</td><td>one writer per module — patch + build back-to-back atomically; never run a stale-read patch pass after another writer touched the file</td></tr>
-<tr><td><b>The destructuring-role law:</b> after <code>List.mem_map.mp</code>, the obtain yields TWO memberships — the outer (mapped-list) and the inner (body, usually named …sil); the helper lemmas want the INNER one</td><td>pass the …sil component; the sibling of the mem_replicate order law and the witness-order law</td></tr>
-<tr><td><b>The side-condition-pinning law:</b> a rewrite lemma's side conditions UNIFY its implicit arguments — passing a condition for the wrong row silently rewrites the pattern into a term that never existed in the goal</td><td>read the goal's actual shape first (a raw <code>||</code> from an unfolded def is not an orRow application), then pair each condition with the row it certifies</td></tr>
-<tr><td><b>The eraseDupsBy cost law:</b> the kernel's <code>eraseDupsBy.loop</code> is WF-recursion re-filtering at every step — deduping a 1.5M-element closure ran 15+ min unfinished</td><td>dedup ONLY the small base list (298 rows); leave the closure levels raw (structural construction + one contains scan)</td></tr>
-<tr><td><b>The axiom-norm calibration:</b> core's simp-proven list lemmas (mem_eraseDups, all_eq_false) inject Classical.choice — the certified norm is [propext, Classical.choice, Quot.sound]; the table decides can be [propext]-pure</td><td>calibrate per-theorem against the campaign's certified norm; where the standard must tighten, the choice-free beq algebra route exists (the 6s3Full pattern)</td></tr>
+<tr><td><b>The crash-vs-error distinction:</b> exit code 0xFFFFFFFF (4294967295) with NO error text is a CRASH, not a compile error - today's wave killed 4 modules at a uniform 43s each; the real elaboration error hid underneath</td><td>diagnose by the exit code's shape: crashes are environmental (concurrency), errors have text; after a crash wave, rerun the module to surface the true error before patching anything</td></tr>
+<tr><td><b>The concurrency cap law:</b> lake's default parallelism is NOT the 3-4-lean cap - ~6 concurrent workers crashed 4 of 6; 2-3 distinct-module workers are safe</td><td>ONE lake call per module; rerun serially after any wave; never two workers on one module</td></tr>
+<tr><td><b>The two-writers law:</b> two lanes patching one source file concurrently append conflicting edits (the silify collision: ha2sil, hb2silsil)</td><td>one writer per module - patch + build back-to-back atomically; never run a stale-read patch pass after another writer touched the file</td></tr>
+<tr><td><b>The destructuring-role law:</b> after <code>List.mem_map.mp</code>, the obtain yields TWO memberships - the outer (mapped-list) and the inner (body, usually named …sil); the helper lemmas want the INNER one</td><td>pass the …sil component; the sibling of the mem_replicate order law and the witness-order law</td></tr>
+<tr><td><b>The side-condition-pinning law:</b> a rewrite lemma's side conditions UNIFY its implicit arguments - passing a condition for the wrong row silently rewrites the pattern into a term that never existed in the goal</td><td>read the goal's actual shape first (a raw <code>||</code> from an unfolded def is not an orRow application), then pair each condition with the row it certifies</td></tr>
+<tr><td><b>The eraseDupsBy cost law:</b> the kernel's <code>eraseDupsBy.loop</code> is WF-recursion re-filtering at every step - deduping a 1.5M-element closure ran 15+ min unfinished</td><td>dedup ONLY the small base list (298 rows); leave the closure levels raw (structural construction + one contains scan)</td></tr>
+<tr><td><b>The axiom-norm calibration:</b> core's simp-proven list lemmas (mem_eraseDups, all_eq_false) inject Classical.choice - the certified norm is [propext, Classical.choice, Quot.sound]; the table decides can be [propext]-pure</td><td>calibrate per-theorem against the campaign's certified norm; where the standard must tighten, the choice-free beq algebra route exists (the 6s3Full pattern)</td></tr>
 <tr><td><b>The beq injection hazard:</b> <code>beq_iff_eq.mp</code> injects Classical.choice on application even though the generic constant audits axiom-free (the synthesized LawfulBEq chain is classical)</td><td>the constructive <code>beqTrue_eq</code> elim (banked in B5QUcertLarge); audit per-theorem, never per-constant</td></tr>
 </table>
-<p><i>— the PvNP receipts working log, run 727</i></p>
+<p><i>- the PvNP receipts working log, run 727</i></p>
 
 <h2>The twelve hazard laws (Runs 795/796)</h2>
 <ol>
-<li><b>The eraseDups ban</b> — No <code>decide</code> may evaluate <code>List.eraseDups</code> over a &gt;2000-element list — it dies at ~41 GB (Runs 778/796). The fix is the flat-product route (<code>List.all</code>, duplicate-insensitive); the dedup was a generational choice, not a mathematical necessity (Run 780).</li>
-<li><b>The calm-machine retry</b> — A <code>decide</code> eval can return a spurious <code>isFalse</code> under heavy co-resident memory pressure (Run 796: S_1 failed once, passed identically on a calm machine). The response is a retry — NEVER an arithmetic change.</li>
-<li><b>The two-writers law</b> — One worker per module; ownership transfers recorded. Two writers on one module produce silent conflicts.</li>
-<li><b>The light-priority rule</b> — When seats compete, light tasks land first; heavy builds never displace light landings (Run 790b vindicated it).</li>
-<li><b>The destructuring-role law</b> — Destructure with the roles pinned: the wrong anonymous-constructor slot order applies substitutions to the wrong variables (the <code>mem_replicate</code> case).</li>
-<li><b>The kernel-sharing law</b> — The kernel re-evaluates a referenced constant at each use (Runs 720c/721): there is no effective sharing of heavy decides across references — a shared heavy decide is re-paid per citation.</li>
-<li><b>The wrong-slot-index law</b> — The p-fire slot must lie OUTSIDE the compat's checked range; any compat covering slot k plus a p-fire reading slot k is constant-true (the certified tautology, Runs 753/768).</li>
-<li><b>The side-condition-pinning law</b> — A have-form's inherited side-conditions are pinned explicitly, never assumed closed.</li>
-<li><b>The over-unfolding hazard</b> — Unfold a definition only to the boundary the proof consumes; unfolding past it re-derives internals the kernel already certified and can mint a Classical path.</li>
-<li><b>The generator-contract law</b> — A generated module's contract (names, shapes, chunk boundaries, imports) is fixed before generation; a silent contract change breaks every citation downstream (the module-prefix bug class, Run 739).</li>
-<li><b>The rewrite-direction law</b> — At Type-valued goals the rewrite/simp direction matters; the wrong direction loops or elaborates classically (the beq_iff_eq.mp-projection lesson).</li>
-<li><b>The crash-vs-error distinction</b> — A 0xFFFFFFFF wave is a memory event (respond: serial + chunk); a compile error is a proof event (respond: diagnostics first). Never treat one as the other.</li>
+<li><b>The eraseDups ban</b> - No <code>decide</code> may evaluate <code>List.eraseDups</code> over a &gt;2000-element list - it dies at ~41 GB (Runs 778/796). The fix is the flat-product route (<code>List.all</code>, duplicate-insensitive); the dedup was a generational choice, not a mathematical necessity (Run 780).</li>
+<li><b>The calm-machine retry</b> - A <code>decide</code> eval can return a spurious <code>isFalse</code> under heavy co-resident memory pressure (Run 796: S_1 failed once, passed identically on a calm machine). The response is a retry - NEVER an arithmetic change.</li>
+<li><b>The two-writers law</b> - One worker per module; ownership transfers recorded. Two writers on one module produce silent conflicts.</li>
+<li><b>The light-priority rule</b> - When seats compete, light tasks land first; heavy builds never displace light landings (Run 790b vindicated it).</li>
+<li><b>The destructuring-role law</b> - Destructure with the roles pinned: the wrong anonymous-constructor slot order applies substitutions to the wrong variables (the <code>mem_replicate</code> case).</li>
+<li><b>The kernel-sharing law</b> - The kernel re-evaluates a referenced constant at each use (Runs 720c/721): there is no effective sharing of heavy decides across references - a shared heavy decide is re-paid per citation.</li>
+<li><b>The wrong-slot-index law</b> - The p-fire slot must lie OUTSIDE the compat's checked range; any compat covering slot k plus a p-fire reading slot k is constant-true (the certified tautology, Runs 753/768).</li>
+<li><b>The side-condition-pinning law</b> - A have-form's inherited side-conditions are pinned explicitly, never assumed closed.</li>
+<li><b>The over-unfolding hazard</b> - Unfold a definition only to the boundary the proof consumes; unfolding past it re-derives internals the kernel already certified and can mint a Classical path.</li>
+<li><b>The generator-contract law</b> - A generated module's contract (names, shapes, chunk boundaries, imports) is fixed before generation; a silent contract change breaks every citation downstream (the module-prefix bug class, Run 739).</li>
+<li><b>The rewrite-direction law</b> - At Type-valued goals the rewrite/simp direction matters; the wrong direction loops or elaborates classically (the beq_iff_eq.mp-projection lesson).</li>
+<li><b>The crash-vs-error distinction</b> - A 0xFFFFFFFF wave is a memory event (respond: serial + chunk); a compile error is a proof event (respond: diagnostics first). Never treat one as the other.</li>
 </ol>
 <p>Banked verbatim from the record's closing stamps (Runs 795/796); the generated pages never contradict them.</p>
 </body>

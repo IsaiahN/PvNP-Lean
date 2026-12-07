@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>The Verification Page — reproducing the kernel check, with its cost</title>
+<title>The Verification Page - reproducing the kernel check, with its cost</title>
 <style>
 body { font-family: Georgia, serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.5; color: #222; }
 h1 { border-bottom: 2px solid #333; }
@@ -16,17 +16,17 @@ th { background: #e5e7eb; }
 </style>
 </head>
 <body>
-<h1>The Verification Page — what it costs to reproduce the kernel check</h1>
+<h1>The Verification Page - what it costs to reproduce the kernel check</h1>
 <p><i><code>lake build</code> is easy to type and expensive to run. This page says what an
 assessor should expect: the hardware, the per-receipt build times, the expected
-<code>#print axioms</code> output, and — most importantly — what a <b>failure looks like</b>
+<code>#print axioms</code> output, and - most importantly - what a <b>failure looks like</b>
 when it is banked behavior rather than a broken proof.</i></p>
 
 <h2>1. The environment</h2>
 <table>
 <tr><th>the item</th><th>the requirement</th></tr>
-<tr><td>The toolchain</td><td>Lean <b>v4.36.0</b> (the primary certification toolchain; every <code>lake</code> invocation carries <code>+leanprover/lean4:v4.36.0</code>). The token-verification environment (Axis I) is <b>v4.35.0</b>, in its own project with <b>no Mathlib</b> — the strongest independence.</td></tr>
-<tr><td>Mathlib</td><td>Pinned, in the primary tree. The substrate bodies are plain Lean core — the Axis I project needs no Mathlib at all.</td></tr>
+<tr><td>The toolchain</td><td>Lean <b>v4.36.0</b> (the primary certification toolchain; every <code>lake</code> invocation carries <code>+leanprover/lean4:v4.36.0</code>). The token-verification environment (Axis I) is <b>v4.35.0</b>, in its own project with <b>no Mathlib</b> - the strongest independence.</td></tr>
+<tr><td>Mathlib</td><td>Pinned, in the primary tree. The substrate bodies are plain Lean core - the Axis I project needs no Mathlib at all.</td></tr>
 <tr><td>Hardware</td><td>The certification campaign ran on a Windows machine with ~64 GB RAM. The safe envelope: <b>≥32 GB RAM</b> for the heavy-decide receipts; the per-decide memory walls are measured (see §3). CPU: the decides are single-threaded; more cores help only parallel builds.</td></tr>
 <tr><td>OS</td><td>Windows (the campaign's platform; the paths in the record are Windows paths). Lean on Linux should work; the record's kill-log and memory figures are Windows figures.</td></tr>
 </table>
@@ -37,33 +37,33 @@ when it is banked behavior rather than a broken proof.</i></p>
 <tr><td>The light modules (the defs, the bridges, the dispatches)</td><td><code>lake +leanprover/lean4:v4.36.0 build LeanReceipts.&lt;Module&gt;</code></td><td>Seconds to ~1 min</td></tr>
 <tr><td>The scan tables (the per-head decides)</td><td>Same, per file (<code>B5QFlat0..7</code>, ≤40 decides/file)</td><td><b>~2 h per file</b> (~3.2 min per decide, measured); parallel-safe across files (the rolling wave)</td></tr>
 <tr><td>The flat product's membership/dispatch</td><td><code>B5QFlat8s2</code>, <code>B5QFlatOuter</code></td><td>13 s / light (structural, decide-free)</td></tr>
-<tr><td>The 8s2 datum (the mint)</td><td><code>B5QS2Datum8s2</code></td><td>~1–2 min (imports the landed tables; the proof composes, no heavy decide)</td></tr>
+<tr><td>The 8s2 datum (the mint)</td><td><code>B5QS2Datum8s2</code></td><td>~1-2 min (imports the landed tables; the proof composes, no heavy decide)</td></tr>
 <tr><td>The 6s3 scans</td><td><code>B5QS2Scan6s3Full</code>, <code>B5QS2Scan6s3</code></td><td>~2.5 min + ~1 min</td></tr>
 <tr><td>The 8s3 negative</td><td><code>B5QS2Scan8s3</code></td><td>~10 min (the 4-fold-OR decide)</td></tr>
-<tr><td>The U_CERT chain</td><td><code>B5QUcertPrep → Split → CensusBoundary → Large → Small → Bridge → Bounded</code></td><td>Each ~15 s–14 s (light)</td></tr>
+<tr><td>The U_CERT chain</td><td><code>B5QUcertPrep → Split → CensusBoundary → Large → Small → Bridge → Bounded</code></td><td>Each ~15 s-14 s (light)</td></tr>
 <tr><td>Axis I (the second environment)</td><td><code>cd AxisI &amp;&amp; lake build</code> (the v4.35.0 project)</td><td>The substrate 23 s; the phases minutes each</td></tr>
 </table>
 
 <h2>3. The measured memory walls (the resource envelope's hard edges)</h2>
-<p>These are the campaign's measured figures — the reason the route is shaped the way it is.
+<p>These are the campaign's measured figures - the reason the route is shaped the way it is.
 An assessor who hits one of these is hitting a <b>measured wall</b>, not a broken proof:</p>
 <table>
 <tr><th>the decide</th><th>the measured cost</th><th>the disposition</th></tr>
-<tr><td><code>List.eraseDups</code> over a >2,000-element list</td><td>41.6 GB, killed at 45 min (the original); 20.4 GB and 31.6 GB (the two reconstruction attempts)</td><td><b>Banned.</b> The dedup was a generational choice, not a mathematical necessity — the flat-product route needs no dedup at all (List.all is duplicate-insensitive).</td></tr>
+<tr><td><code>List.eraseDups</code> over a >2,000-element list</td><td>41.6 GB, killed at 45 min (the original); 20.4 GB and 31.6 GB (the two reconstruction attempts)</td><td><b>Banned.</b> The dedup was a generational choice, not a mathematical necessity - the flat-product route needs no dedup at all (List.all is duplicate-insensitive).</td></tr>
 <tr><td>The dedup rung decides (the removeAll/list-== churn)</td><td>~19 GB per decide at the tail</td><td>Superseded by the flat route.</td></tr>
-<tr><td>The flat-scan decides (List.all, bool compares)</td><td>~10 GB peak, ~3.2 min each — <b>the safe class</b></td><td>The route's workhorse.</td></tr>
+<tr><td>The flat-scan decides (List.all, bool compares)</td><td>~10 GB peak, ~3.2 min each - <b>the safe class</b></td><td>The route's workhorse.</td></tr>
 </table>
 <div class="note"><b>The design law this buys:</b> no decide may evaluate <code>List.eraseDups</code>
 over a >2,000-element list. Every module in the tree honors it. If your
 verification hits a multi-GB decide, check whether it is one of the
-banked-superseded modules (the record's kill log names them) — the certified
+banked-superseded modules (the record's kill log names them) - the certified
 route never runs one.</div>
 
-<h2>4. What a failure looks like — the banked failure modes</h2>
+<h2>4. What a failure looks like - the banked failure modes</h2>
 <table>
 <tr><th>the signature</th><th>what it is</th><th>what to do</th></tr>
 <tr><td>Exit code <b>0xFFFFFFFF</b>, no error text, uniform timing across modules</td><td>A concurrency crash (multiple heavy workers), not a compile error</td><td>Rerun serially, one <code>lake</code> call per module; the true (ordinary) error surfaces on the rerun</td></tr>
-<tr><td>A decide fails with <code>isFalse</code> where it passed before</td><td><b>A spurious failure under co-resident memory pressure</b> — banked behavior (Run 796: S_1 failed once under load, passed identically on a calm machine)</td><td><b>The calm-machine retry.</b> Not an arithmetic change; re-run with fewer concurrent builds</td></tr>
+<tr><td>A decide fails with <code>isFalse</code> where it passed before</td><td><b>A spurious failure under co-resident memory pressure</b> - banked behavior (Run 796: S_1 failed once under load, passed identically on a calm machine)</td><td><b>The calm-machine retry.</b> Not an arithmetic change; re-run with fewer concurrent builds</td></tr>
 <tr><td>Memory climbs past ~20 GB on a decide</td><td>One of the measured walls (§3)</td><td>Check the module against the certified route; the certified tree never runs a banned decide</td></tr>
 <tr><td><code>Unknown identifier</code> storms</td><td>A missing import line (the generator-contract class)</td><td>Add the import; check the declaring namespace (the unqualified name resolves only with the import + the open)</td></tr>
 <tr><td><code>Expected type must not contain free variables</code></td><td>A decide over a term with an unresolved reference (usually a missing import)</td><td>Fix the import; the decide then evaluates concretely</td></tr>
@@ -73,21 +73,21 @@ route never runs one.</div>
 <h2>5. The expected <code>#print axioms</code> output</h2>
 <p>Every theorem's axiom profile is published on the <a href="axioms.html">axioms page</a>
 (generated from the checker scripts). The norm: <code>[propext, Classical.choice, Quot.sound]</code>
-— Classical.choice enters via core's simp-proven list lemmas (<code>mem_eraseDups</code>,
+- Classical.choice enters via core's simp-proven list lemmas (<code>mem_eraseDups</code>,
 <code>all_eq_false</code>), never via the proofs' own content; 8+ headlines are stricter
 (<code>[propext, Quot.sound]</code> or <code>[propext]</code>). <b>No <code>sorryAx</code>
 anywhere.</b> If your sweep shows <code>sorryAx</code>, you are not looking at a landed
-module — check the olean exists and is current.</p>
+module - check the olean exists and is current.</p>
 
 <h2>6. The replay protocol (the full verification, in order)</h2>
 <ol>
-<li><code>lake +leanprover/lean4:v4.36.0 build</code> from the tree root — the full replay
-(6,585 jobs in the final state; the replay is the expensive part, ~1–2 h).</li>
-<li>The per-receipt builds (§2) — each verified by <b>the olean file existing</b>, never the
+<li><code>lake +leanprover/lean4:v4.36.0 build</code> from the tree root - the full replay
+(6,585 jobs in the final state; the replay is the expensive part, ~1-2 h).</li>
+<li>The per-receipt builds (§2) - each verified by <b>the olean file existing</b>, never the
 exit code alone.</li>
-<li>The axiom sweep (§5) — the probe files per module group (the two 6s3 scan modules
-cannot share a compilation unit — the known clash, the sweeps are split).</li>
-<li>The statement check (Axis I): <code>cd AxisI &amp;&amp; lake build</code> — the 72 statements
+<li>The axiom sweep (§5) - the probe files per module group (the two 6s3 scan modules
+cannot share a compilation unit - the known clash, the sweeps are split).</li>
+<li>The statement check (Axis I): <code>cd AxisI &amp;&amp; lake build</code> - the 72 statements
 re-checked on v4.35.0.</li>
 </ol>
 <p><a href="assessor.html">the 15-minute assessor path →</a> · <a href="index.html">← the hub</a></p>

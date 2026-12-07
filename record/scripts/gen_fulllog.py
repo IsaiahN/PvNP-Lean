@@ -1,7 +1,12 @@
 # -*- coding: utf-8 -*-
 """gen_fulllog.py — renders the COMPLETE stamped record (all 834 runs, verbatim,
+
 with their timestamps) as the work's chronological log page. Filterable. The
 transcript-of-record: not the last 60 — everything."""
+
+def NORM(s):
+    # em-dash/en-dash normalization at render time (the local convention: plain hyphens)
+    return s.replace('\u2014', '-').replace('\u2013', '-').replace('&#8212;', '-').replace('&mdash;', '-')
 import sys, re, os, datetime, html
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -79,5 +84,5 @@ function filt(){
 </body></html>""")
 
 out = os.path.join(DOCS, "fulllog.html")
-open(out, "w", encoding="utf-8").write("\n".join(body_parts))
+open(out, "w", encoding="utf-8").write(NORM("\n".join(body_parts)))
 print("fulllog.html generated:", count, "runs, verbatim")

@@ -47,7 +47,7 @@ so they cannot drift from the artifact.
 
 What "CLOSED (proven)" means here: the statement is compiled and checked by the Lean 4 kernel
 (pure core, version 4.36.0), with each receipt's axiom profile printed by the
-checker scripts and consolidated in the generated [axioms.html](docs/axioms.html) — regenerated
+checker scripts and consolidated in the generated [axioms.html](docs/axioms.html) - regenerated
 on every sync; the generated page owns the norm, never a hand-written claim. No `sorryAx` anywhere. The axiom norm is per-theorem and audited (Run 794's consolidation sweep, 41 headline theorems, zero deviations): the certified norm is `[propext, Classical.choice, Quot.sound]` (Classical.choice enters via core's simp-proven list lemmas), with 8+ headlines stricter (`[propext, Quot.sound]` or `[propext]` pure). The Python ground agrees
 with every Lean receipt by brute force.
 
@@ -55,7 +55,7 @@ with every Lean receipt by brute force.
 
 ## Transcript and security
 
-- The full session transcript is published SANITIZED: [record/p_np_session_transcript_2026-12-07.txt](record/p_np_session_transcript_2026-12-07.txt) (28.2 MB, 15,366 messages, exact timestamps; every secret-shaped string redacted — Run 801).
+- The full session transcript is published SANITIZED: [record/p_np_session_transcript_2026-12-07.txt](record/p_np_session_transcript_2026-12-07.txt) (28.2 MB, 15,366 messages, exact timestamps; every secret-shaped string redacted - Run 801).
 - The exposed token was ROTATED (the user action, confirmed); Push Protection is the last line of defense, not the first.
 - The redaction pass is a MANDATORY pipeline step for any future transcript export; no unsanitized artifact ever reaches the remote.
 
@@ -104,13 +104,13 @@ wrong, and what would reverse it) is in `record/`. The interactive maps are in `
 
 ## What is not proven
 1. **The s-strata beyond the certified ones.** The table's rung 4-6 rows are the n = 8
-   WITNESS rungs — CLOSED (proven, 1 Dec 2026; the oleans verify). The open axis is the
+   WITNESS rungs - CLOSED (proven, 1 Dec 2026; the oleans verify). The open axis is the
    S-STRATA ladder: s = 1 closed at the UniformLadder-consumption level; **s = 2..5 CLOSED at
    exact parity** with the s = 12 landing (Run 804: four certified members, all on the stronger
    PackingCert side; the n = 8 window s = 1..5 fully bound); **s = 6..11 at n = 10 are OPEN,
-   AWAITING TAKER** — handed off per Runs 806/809b (the recipe proven 4x, the generators
+   AWAITING TAKER** - handed off per Runs 806/809b (the recipe proven 4x, the generators
    published, Run 816's complete Python ground truth banked as the prerequisite; ~2 h/file on a
-   >= 64 GB machine — this machine's kills recorded at 41.6/40.6/31.6/20.4 GB). The
+   >= 64 GB machine - this machine's kills recorded at 41.6/40.6/31.6/20.4 GB). The
    dual-measure pattern that closed the early strata (M = 1) breaks where M = 2 appears (the
    mixed certificate: per-pair geometry plus a separate argument for the co-coverable pairs).
 2. **The general-s step.** A uniform generator: for every budget s, produce a small antichecker
@@ -119,15 +119,15 @@ wrong, and what would reverse it) is in `record/`. The interactive maps are in `
    Oliveira-Pich-Santhanam 2019/2021's Anti-Checker Hypothesis as the nearest open object).
    The novelty claim SCOPES TO THE DELTAS (Run 815): explicit kernel-certified DNF-instrument
    constructions, the quantified strata data (integral -> fractional, nu* = 12.5), and the
-   uniform-in-(n,s) generator — open in BOTH the literature and this record. It is not testable
+   uniform-in-(n,s) generator - open in BOTH the literature and this record. It is not testable
    by finite computation; it is provable or refutable only by new mathematics. If found in
    feasible form with S1_2-provable correctness, it discharges one of the four open premises
    and the general-s step at once.
 3. **The four open premises.** EF not p-bounded; S1_2-provable anticheckers; E-hardness
    (a hard truth table as the generator's input); one-way functions. Each now carries its
-   NAME + TOY ARTIFACT (E-hardness Run 800; EF Run 811 — plus the size-separation datum;
+   NAME + TOY ARTIFACT (E-hardness Run 800; EF Run 811 - plus the size-separation datum;
    S1_2 Run 814c) and **NONE IS DISCHARGED**: the toy artifacts are derivative
-   instrument-building — never evidence about the real objects. Each is priced at the
+   instrument-building - never evidence about the real objects. Each is priced at the
    frontier, certified three independent ways, and none is discounted.
 
 4. **P vs NP itself.** Nothing in this repository proves, disproves, or approximates P = NP.
@@ -207,7 +207,7 @@ lake env lean scripts/PrintAxioms.lean
 
 Expected: the build completes with warnings only in Challenge.lean (the `sorry` frontier is
 there by design: it mirrors what is proven so the gap between claimed and proven is visible).
-PrintAxioms prints each receipt's axiom list; the honest profile is PER-THEOREM — the certified
+PrintAxioms prints each receipt's axiom list; the honest profile is PER-THEOREM - the certified
 norm `[propext, Classical.choice, Quot.sound]` for several headlines (Run 794), stricter for the rest
 (`[propext, Quot.sound]` or `[propext]` pure): the generated [axioms.html](docs/axioms.html) owns it.
 

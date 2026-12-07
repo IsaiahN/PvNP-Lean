@@ -1,9 +1,14 @@
 # -*- coding: utf-8 -*-
 """gen_status.py — generates the site's data-driven pages from the machine sources.
+
 Run on every sync (wired into publish_repo.py): axioms.html from the audit sweeps
 (verification/audit/sweep_*.txt), status.html from the record's run stamps.
 The hand-written drift class is retired: these pages are regenerated, never edited.
 Also runs the generation-integrity check (the one-row forensics harness)."""
+
+def NORM(s):
+    # em-dash/en-dash normalization at render time (the local convention: plain hyphens)
+    return s.replace('\u2014', '-').replace('\u2013', '-').replace('&#8212;', '-').replace('&mdash;', '-')
 import sys, re, os, glob, datetime
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -65,7 +70,7 @@ def gen_axioms():
              "(verification/audit/sweep_*.txt) on every sync. A hand-edit here would be overwritten — "
              "the axiom story can never drift from the kernel's own audit again.</div>")
     body += "<p><a href='STATE_OF_THE_INSTRUMENT.html'>&#8592; the instrument's state</a></p></body></html>"
-    open(os.path.join(DOCS, "axioms.html"), "w", encoding="utf-8").write(body)
+    open(os.path.join(DOCS, "axioms.html"), "w", encoding="utf-8").write(NORM(body))
     print("axioms.html generated:", len(rows), "rows")
 
 
@@ -103,7 +108,7 @@ def gen_status():
              "kills), 'LAW' (the banked hazard laws) — the keywords are in the headlines. The "
              "retraction (run 190) and the hazard-ledger laws are findable entries, not buried lines.</div>")
     body += "<p><a href='STATE_OF_THE_INSTRUMENT.html'>&#8592; the instrument's state</a></p></body></html>"
-    open(os.path.join(DOCS, "status.html"), "w", encoding="utf-8").write(body)
+    open(os.path.join(DOCS, "status.html"), "w", encoding="utf-8").write(NORM(body))
     print("status.html generated:", len(runs), "runs total")
 
 

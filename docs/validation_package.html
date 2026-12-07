@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>The Independent-Validation Package — skeleton</title>
+<title>The Independent-Validation Package - skeleton</title>
 <style>
 body { font-family: Georgia, serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.5; color: #222; }
 h1 { border-bottom: 2px solid #333; }
@@ -17,7 +17,7 @@ th { background: #e5e7eb; }
 </style>
 </head>
 <body>
-<h1>The Independent-Validation Package — skeleton</h1>
+<h1>The Independent-Validation Package - skeleton</h1>
 <p><i>Dated 2026-12-06. This package is the protocol under which any
 terminal claim from this lineage would be validated. It is a skeleton:
 the slots marked <span class="slot">[SLOT]</span> are filled from the
@@ -45,35 +45,35 @@ never deleted.</p>
 <tr><td>8</td><td>The window theorems</td><td>routeB/trackInvAC0 at the four windows <span class="slot">[SLOT: enumerate from Block5q.lean]</span></td><td>Block5q (the assembly)</td><td class="slot">[SLOT]</td></tr>
 </table>
 
-<h2>Axis I — the independent kernel</h2>
+<h2>Axis I - the independent kernel</h2>
 <h3>The protocol</h3>
 <p>Each heavy theorem's <b>statement</b> (not its proof) is re-checked in a
 second proof environment. The transport obligation: the definitions the
 statement leans on (<code>evalRich</code>, <code>pairCirc</code>,
 <code>midEvalR</code>, <code>restOf6s2</code>, the census class
 <code>censusClass6</code>, the certs <code>cert6s2</code>/<code>certLab6</code>,
-<code>p6</code>) must be re-stated with their definitional content intact —
+<code>p6</code>) must be re-stated with their definitional content intact -
 the transport is of the <b>method</b>, never of the recordings.</p>
 <table>
 <tr><th>The receipt</th><th>The second environment</th><th>The transport notes</th><th>Status</th></tr>
-<tr><td>1–7</td><td class="slot">[SLOT: Rocq / Isabelle / a second Lean toolchain]</td><td class="slot">[SLOT: the definition fidelity notes]</td><td class="slot">[SLOT: staged / passed / failed]</td></tr>
+<tr><td>1-7</td><td class="slot">[SLOT: Rocq / Isabelle / a second Lean toolchain]</td><td class="slot">[SLOT: the definition fidelity notes]</td><td class="slot">[SLOT: staged / passed / failed]</td></tr>
 <tr><td>8 (the assembly)</td><td class="slot">[SLOT]</td><td class="slot">[SLOT]</td><td class="slot">[SLOT]</td></tr>
 </table>
 
-<h2>Axis II — the statement-fidelity review</h2>
+<h2>Axis II - the statement-fidelity review</h2>
 <h3>The reviewer checklist (per receipt)</h3>
 <table>
 <tr><th>The check</th><th>The question</th></tr>
 <tr><td>The scoping</td><td>Does the statement quantify over the CLASS (all reps / all pairs) and not an instance? The granularity law: class/category/full-case over instance-level.</td></tr>
 <tr><td>The quantifier order</td><td>Is the ∀ over the emitted class bound exactly where the window claim needs it?</td></tr>
-<tr><td>The definitional transparency</td><td>Do <code>evalRich</code>/<code>pairCirc</code> mean what the window semantics says they mean — is the truth-table evaluation the gate's evaluation?</td></tr>
+<tr><td>The definitional transparency</td><td>Do <code>evalRich</code>/<code>pairCirc</code> mean what the window semantics says they mean - is the truth-table evaluation the gate's evaluation?</td></tr>
 <tr><td>The negation structure</td><td>For the err-theorems: is "errs" the entering-point failure the instrument measures?</td></tr>
 <tr><td>The soundness pairing</td><td>For the sound-theorems: are the 5 cert points the right witnesses of cert-soundness?</td></tr>
-<tr><td>The gap audit</td><td>What does the statement NOT cover (the named residual — e.g. the G4/U_CERT universal, the w&gt;2 windows)?</td></tr>
+<tr><td>The gap audit</td><td>What does the statement NOT cover (the named residual - e.g. the G4/U_CERT universal, the w&gt;2 windows)?</td></tr>
 </table>
 <p class="slot">[SLOT: the reviewer's per-receipt findings]</p>
 
-<h2>Axis III — the falsifier checks</h2>
+<h2>Axis III - the falsifier checks</h2>
 <h3>The banked counterexamples (theorems, never deleted)</h3>
 <table>
 <tr><th>The falsifier</th><th>What it refutes</th><th>The exhibit</th><th>Validation status</th></tr>
@@ -86,9 +86,9 @@ the second environment (Axis I), and the claim's statement is checked to
 not silently assert the refuted form. <span class="slot">[SLOT: the
 falsifier-neighborhood map per claim]</span></p>
 
-<h2>Axis IV — the filters are never verdicts</h2>
-<p>The campaign's budgets and barriers — the compile ceiling, the memory
-floor, the heartbeat envelope, the parked sweep — are <b>filters</b> on
+<h2>Axis IV - the filters are never verdicts</h2>
+<p>The campaign's budgets and barriers - the compile ceiling, the memory
+floor, the heartbeat envelope, the parked sweep - are <b>filters</b> on
 what was attempted, never evidence about the mathematics. The validation
 records each filter that was applied, and no filter-pass is treated as a
 claim. <span class="slot">[SLOT: the filter ledger (which envelopes were
@@ -99,16 +99,16 @@ active per receipt)]</span></p>
 <tr><th>The layer</th><th>The artifact</th><th>The verification</th></tr>
 <tr><td>The source</td><td>the generator scripts (gen_lit_chains.py et al.) + the emitted .lean files</td><td>the emitted form audited against the lemma signatures before compiling</td></tr>
 <tr><td>The kernel</td><td>the .olean artifacts</td><td>the landing verified by olean existence + timestamp, never the exit code</td></tr>
-<tr><td>The record</td><td>TETHER_VPVNP_TRANSFER_RECORD.md (the run stamps 618–661+)</td><td>every beat stamped and pushed; the post-commit verification: <code>git show HEAD:file</code> — markers AND call sites</td></tr>
+<tr><td>The record</td><td>TETHER_VPVNP_TRANSFER_RECORD.md (the run stamps 618-661+)</td><td>every beat stamped and pushed; the post-commit verification: <code>git show HEAD:file</code> - markers AND call sites</td></tr>
 <tr><td>The site</td><td>kernel_lessons.html + this package</td><td>published via publish_repo.py --push</td></tr>
 </table>
 
 <h2>The open items beyond validation</h2>
 <table>
 <tr><th>The item</th><th>The nature</th></tr>
-<tr><td><b>G4 / U_CERT</b></td><td>the cert-shape universal — the one genuinely open mathematical question in the lineage</td></tr>
+<tr><td><b>G4 / U_CERT</b></td><td>the cert-shape universal - the one genuinely open mathematical question in the lineage</td></tr>
 <tr><td><b>The frontier</b></td><td>the w≤2 transport first, then the named consumers</td></tr>
-<tr><td><b>The terminal receipt</b></td><td>a ground-certified P=NP or P≠NP — the open horizon; iff it lands, the automation stops with full provenance</td></tr>
+<tr><td><b>The terminal receipt</b></td><td>a ground-certified P=NP or P≠NP - the open horizon; iff it lands, the automation stops with full provenance</td></tr>
 </table>
 
 <h2>The package's own status</h2>
@@ -118,7 +118,7 @@ audit). The first validation action after the assembly closes: fill every
 <SLOT> from <code>ProbeAxioms</code> and the emitted statements, then open
 Axis I in the second environment.</p>
 
-<p><i>— the independent-validation package, v0.1, run 662</i></p>
+<p><i>- the independent-validation package, v0.1, run 662</i></p>
 
 <h2>THE CLOSING STATE (Run 795, 2026-12-07)</h2>
 <p><b>THE INSTRUMENT IS FULLY CERTIFIED.</b> The final axiom audit (the consolidation
