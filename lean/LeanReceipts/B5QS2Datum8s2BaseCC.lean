@@ -8,16 +8,37 @@ import LeanReceipts.B5QS2Datum8s2BaseCR1
 import LeanReceipts.B5QS2Datum8s2BaseCR1b
 import LeanReceipts.B5QS2Datum8s2BaseCR1c
 import LeanReceipts.B5QS2Datum8s2BaseCR1d1a
-import LeanReceipts.B5QS2Datum8s2BaseCSw0
-import LeanReceipts.B5QS2Datum8s2BaseCSw1
-import LeanReceipts.B5QS2Datum8s2BaseCSw2
-import LeanReceipts.B5QS2Datum8s2BaseCSw3
-import LeanReceipts.B5QS2Datum8s2BaseCSw4
-import LeanReceipts.B5QS2Datum8s2BaseCSw5
-import LeanReceipts.B5QS2Datum8s2BaseCSw6
-import LeanReceipts.B5QS2Datum8s2BaseCSw7
-import LeanReceipts.B5QS2Datum8s2BaseCSw8
-import LeanReceipts.B5QS2Datum8s2BaseCSw9
+import LeanReceipts.B5QS2Datum8s2BaseCR1d1a
+import LeanReceipts.BaseCTailBisect
+import LeanReceipts.B5QS2Datum8s2BaseCSs2
+import LeanReceipts.B5QS2Datum8s2BaseCSs3
+import LeanReceipts.B5QS2Datum8s2BaseCSs4
+import LeanReceipts.B5QS2Datum8s2BaseCSs5
+import LeanReceipts.B5QS2Datum8s2BaseCSs6
+import LeanReceipts.B5QS2Datum8s2BaseCSs7
+import LeanReceipts.B5QS2Datum8s2BaseCSs8
+import LeanReceipts.B5QS2Datum8s2BaseCSs9
+import LeanReceipts.B5QS2Datum8s2BaseCSs10
+import LeanReceipts.B5QS2Datum8s2BaseCSs11
+import LeanReceipts.B5QS2Datum8s2BaseCSs12
+import LeanReceipts.B5QS2Datum8s2BaseCSs13
+import LeanReceipts.B5QS2Datum8s2BaseCSs14
+import LeanReceipts.B5QS2Datum8s2BaseCSs15
+import LeanReceipts.B5QS2Datum8s2BaseCSs16
+import LeanReceipts.B5QS2Datum8s2BaseCSs17
+import LeanReceipts.B5QS2Datum8s2BaseCSs18
+import LeanReceipts.B5QS2Datum8s2BaseCSs19
+import LeanReceipts.B5QS2Datum8s2BaseCSs20
+import LeanReceipts.B5QS2Datum8s2BaseCSs21
+import LeanReceipts.B5QS2Datum8s2BaseCSs22
+import LeanReceipts.B5QS2Datum8s2BaseCSs23
+import LeanReceipts.B5QS2Datum8s2BaseCSs24
+import LeanReceipts.B5QS2Datum8s2BaseCSs25
+import LeanReceipts.B5QS2Datum8s2BaseCSs26
+import LeanReceipts.B5QS2Datum8s2BaseCSs27
+import LeanReceipts.B5QS2Datum8s2BaseCSs28
+import LeanReceipts.B5QS2Datum8s2BaseCSs29
+import LeanReceipts.B5QS2Datum8s2BaseCR2
 import LeanReceipts.B5QS2Datum8s2BaseCR2
 
 /- B5QS2Datum8s2BaseCC: the LADDER's chain (the chunked recovery's
@@ -826,7 +847,7 @@ theorem baseTakeEqS_0 : (orPairs8s2.take 74200).eraseDups = restRows8s2D.take 17
       rw [baseTakeEq_37]
       exact List.mem_eraseDups.mp hx
   rw [b5q_removeAll_congr _ _ _ hmem]
-  rw [baseRungS_0]
+  rw [bisect_S0]
   exact (b5q_take_add (l := restRows8s2D) (m := 1717) (n := 1717 - 1717)
     (by rw [restRows8s2D_len]; omega)).symm
 
@@ -846,7 +867,7 @@ theorem baseTakeEqS_1 : (orPairs8s2.take 74400).eraseDups = restRows8s2D.take 17
       rw [baseTakeEqS_0]
       exact List.mem_eraseDups.mp hx
   rw [b5q_removeAll_congr _ _ _ hmem]
-  rw [baseRungS_1]
+  rw [bisect_S1]
   exact (b5q_take_add (l := restRows8s2D) (m := 1717) (n := 1717 - 1717)
     (by rw [restRows8s2D_len]; omega)).symm
 
