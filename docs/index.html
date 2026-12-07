@@ -114,7 +114,8 @@
       <button class="pill" data-f="map">Map</button>
       <button class="pill" data-f="record">Record</button>
       <button class="pill" data-f="census">Census</button>
-      <button class="pill" data-f="chain">Chain</button>
+      <button class="pill" data-f="archived">Archived</button>
+      <button class="pill" data-f="engine">Engine</button>
       <button class="pill" data-f="repo">Repo</button>
     </div>
     <script>
@@ -182,7 +183,7 @@
       </a>
 
       <a class="card" data-cat="map" href="proto_instrument.html">
-        <h2><span class="tag map">Map</span> Proto Instrument</h2>
+        <h2><span class="tag archived">Map</span> Proto Instrument</h2>
         <p>Operations on an already-registered failing residual: the instrument view of the open edge.</p>
       </a>
 
@@ -196,38 +197,38 @@
         <p>The downgrade discipline: conditional implications, agent true-flags, analogies and convergence are filters, never receipts.</p>
       </a>
 
-      <a class="card" data-cat="chain" href="corrected_chain.html">
-        <h2><span class="tag chain">Chain</span> The Corrected Invariant Chain</h2>
+      <a class="card" data-cat="archived" href="corrected_chain.html">
+        <h2><span class="tag archived">Chain</span> The Corrected Invariant Chain</h2>
         <p>The session's consolidation paper-form: the TrackInv refutation, the corrected invariant TrackInvC, the step, the conditional closure, the Route B scaffold, the three kernel-refutations, the bridge's rungs, and the honest open map.</p>
       </a>
 
-      <a class="card" data-cat="paper" href="trackinvc_step.html">
-        <h2><span class="tag paper">Paper</span> The TrackInvC Step Argument</h2>
+      <a class="card" data-cat="archived" href="trackinvc_step.html">
+        <h2><span class="tag archived">Paper</span> The TrackInvC Step Argument</h2>
         <p>The corrected invariant's step from rung s to rung s+1: the condition-F biconditional, Route A vs Route B, the tower + OFF-ball, the falsifiers F1-F6.</p>
       </a>
 
-      <a class="card" data-cat="paper" href="bridge_circuit_substrate.html">
-        <h2><span class="tag paper">Paper</span> The Circuit Substrate Bridge</h2>
+      <a class="card" data-cat="archived" href="bridge_circuit_substrate.html">
+        <h2><span class="tag archived">Paper</span> The Circuit Substrate Bridge</h2>
         <p>The substrate ladder S0 to S3, the lift mechanism with the named hypotheses H-ENC / H-TRANS / H-UNIF / H-CONSTR, the barriers policing, and the receipt ladder BR1-BR5.</p>
       </a>
 
-      <a class="card" data-cat="paper" href="bridge_br3_ac0_rung.html">
-        <h2><span class="tag paper">Paper</span> The BR3 AC0 Rung Pricing</h2>
+      <a class="card" data-cat="archived" href="bridge_br3_ac0_rung.html">
+        <h2><span class="tag archived">Paper</span> The BR3 AC0 Rung Pricing</h2>
         <p>S1 to S2 priced before any Lean work: the M1 catastrophe, the gate-count measure, the support-w fragment's exact s*2^w price, and the falsifiers F-BR3-1..4.</p>
       </a>
 
-      <a class="card" data-cat="paper" href="bridge_br3cd_pricing.html">
-        <h2><span class="tag paper">Paper</span> The BR3-c/d Pricing</h2>
+      <a class="card" data-cat="archived" href="bridge_br3cd_pricing.html">
+        <h2><span class="tag archived">Paper</span> The BR3-c/d Pricing</h2>
         <p>B6: the rung's next increments priced after BR3-b - the width-unrestricted attacker BR3-c-alpha, the window-widening weak-duality pipeline BR3-c-beta, the depth-3 invariant side BR3-d, and the falsifiers for each.</p>
       </a>
 
-      <a class="card" data-cat="paper" href="bridge_s3_pricing.html">
-        <h2><span class="tag paper">Paper</span> The S3 Pricing</h2>
+      <a class="card" data-cat="archived" href="bridge_s3_pricing.html">
+        <h2><span class="tag archived">Paper</span> The S3 Pricing</h2>
         <p>B6/S3: the crossing's map - the class gap at the general De Morgan DAG (unbounded composition depth, shared fan-out, the first gate-wire), the three routes priced (A the flattening's exponential blow-up, B the direct antichecker, C the rung-by-rung ladder), the barriers sharpened for S3, and the incremental receipt ladder S3-D1/D2/D3.</p>
       </a>
 
-      <a class="card" data-cat="paper" href="bridge_s3d3_cut_topology.html">
-        <h2><span class="tag paper">Paper</span> The Cut/Topology Pricing</h2>
+      <a class="card" data-cat="archived" href="bridge_s3d3_cut_topology.html">
+        <h2><span class="tag archived">Paper</span> The Cut/Topology Pricing</h2>
         <p>B6/S3-D3: the cut/topology side's pricing - per the DAG census the sharing's power is TOPOLOGICAL, not functional (the ref is a pure alias, every strict-shared structure functionally absorbed, zero cover savings in all 18 rungs), so the pricing goes to the wiring: the reachability predicate ReachDag, the repaired cut condition-F's candidate forms, the budgeted sizes and the composed-size measure, with the honest boundary stated (the unbudgeted forms coincide with the OR-census).</p>
       </a>
 
@@ -452,10 +453,13 @@
 
     </div>
 
+    <div style="height:56px"></div>
+
     <footer>
       The master derivation record is TETHER_VPVNP_TRANSFER_RECORD.md (record/ in the repository).
-      The Lean package builds with `lake build` and the axiom checks print [propext, Quot.sound]
-      for every receipt. HARD RULE: no claim of P = NP or P != NP without a ground-certified receipt.
+      The Lean package builds with `lake build` and the axiom checks print per-theorem profiles -
+      the certified norm is [propext, Classical.choice, Quot.sound] for several headlines (Run 794),
+      stricter for the rest; the generated <a href="axioms.html">axioms.html</a> owns the norm. HARD RULE: no claim of P = NP or P != NP without a ground-certified receipt.
     </footer>
   </div>
 </div>
