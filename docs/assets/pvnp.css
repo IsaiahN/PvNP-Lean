@@ -439,3 +439,20 @@ html.pvnp-collapsed .pvnp-doc { width: calc(93.5vw - var(--pvnp-nav-w-c, 56px));
   .card { max-height: 38vh; }
   .card p { -webkit-line-clamp: 8; }
 }
+
+
+/* ---- the sidebar's submenu (details) + the group titles ---- */
+details.pvnp-sub { margin: 1px 0; }
+details.pvnp-sub > summary {
+  cursor: pointer; list-style: none; padding: 7px 14px;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #94a3b8;
+}
+details.pvnp-sub > summary::-webkit-details-marker { display: none; }
+details.pvnp-sub > summary::before { content: '\25B8 '; color: #64748b; }
+details.pvnp-sub[open] > summary::before { content: '\25BE '; }
+details.pvnp-sub > a {
+  display: block; padding: 5px 14px 5px 26px; font-size: 0.8rem;
+  color: #94a3b8; text-decoration: none; border-left: 2px solid transparent;
+}
+details.pvnp-sub > a:hover { color: #e5e7eb; background: rgba(148, 163, 184, 0.08); border-left-color: #4ade80; }

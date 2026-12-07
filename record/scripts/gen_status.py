@@ -9,6 +9,11 @@ Also runs the generation-integrity check (the one-row forensics harness)."""
 def NORM(s):
     # em-dash/en-dash normalization at render time (the local convention: plain hyphens)
     return s.replace('\u2014', '-').replace('\u2013', '-').replace('&#8212;', '-').replace('&mdash;', '-')
+
+import pvnp_chrome as _pvnp_chrome
+_NORM_prev = NORM
+def NORM(s):
+    return _pvnp_chrome.inject(_NORM_prev(s))
 import sys, re, os, glob, datetime
 sys.stdout.reconfigure(encoding="utf-8")
 
