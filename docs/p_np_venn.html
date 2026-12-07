@@ -21,6 +21,8 @@
   button.on{background:#4ade80;border-color:#2dd4bf;color:#fff}
   tr.hide{display:none}
 .pvnp-page-stamp { font-size: 0.72rem; color: var(--text-muted, #6b7280); border-top: 1px solid var(--border, #2a2f3f); padding-top: 8px; margin-top: 30px; }
+.figlink { color: #7dd3fc; border-bottom: 1px dotted rgba(125, 211, 252, 0.4); text-decoration: none; }
+.figlink:hover { color: #bae6fd; }
 </style>
 <link rel="stylesheet" href="assets/pvnp.css">
 </head>
@@ -1069,7 +1071,7 @@
       <tr><td>392 opened closures</td><td class="proved">all returned constructs_set_A = false, no crossing</td><td>search that finds nothing is never a proof of absence</td></tr>
     </tbody>
   </table>
-  <div class="legend">Coverage fixes the whole spine and both proved inclusions. It leaves exactly three borders open, and two of them move together: P = NP iff P = coNP. "Lack of" means no witness was found in 392 closures; the ledger itself records those four premises as uncut. The regions are symmetric but the proof problems are not: P = NP has a findable witness (a polynomial-time algorithm for SAT), while P ≠ NP is a universal negative over all algorithms and requires a lower-bound proof. Fig 8 :39  -  "So a search that finds nothing is never a proof of absence." Fig 9 :60  -  "Use filters for the budget and witnesses for the verdict. Never let a filter hand you a verdict."</div>
+  <div class="legend">Coverage fixes the whole spine and both proved inclusions. It leaves exactly three borders open, and two of them move together: P = NP iff P = coNP. "Lack of" means no witness was found in 392 closures; the ledger itself records those four premises as uncut. The regions are symmetric but the proof problems are not: P = NP has a findable witness (a polynomial-time algorithm for SAT), while P ≠ NP is a universal negative over all algorithms and requires a lower-bound proof. <a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 8</a> :39  -  "So a search that finds nothing is never a proof of absence." <a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 9</a> :60  -  "Use filters for the budget and witnesses for the verdict. Never let a filter hand you a verdict."</div>
 </div>
 
 <div class="panel">
@@ -1114,7 +1116,7 @@
       <div style="color:#c084fc">G = one GM + Ground per stratum, on the seal. Rungs have no G.</div>
     </div>
   </div>
-  <div class="legend">L⊆NL⊆P⊆NP⊆PSPACE⊆EXP⊆NEXP⊆EXPSPACE is proved. The teal ellipses are the certified seals. The interior of PSPACE is intentionally omitted here  -  it is drawn at full resolution in ZOOM 2 (panel 1b), including NP, P, NL, L, polyL, log³, log² and the suspected L=NL boundary. Above EXPSPACE infinitely many further seals exist (2EXPSPACE=N2EXPSPACE, …)  -  Fig 4 :33-34 "there is no top." No P=NP or P≠NP claim.</div>
+  <div class="legend">L⊆NL⊆P⊆NP⊆PSPACE⊆EXP⊆NEXP⊆EXPSPACE is proved. The teal ellipses are the certified seals. The interior of PSPACE is intentionally omitted here  -  it is drawn at full resolution in ZOOM 2 (panel 1b), including NP, P, NL, L, polyL, log³, log² and the suspected L=NL boundary. Above EXPSPACE infinitely many further seals exist (2EXPSPACE=N2EXPSPACE, …)  -  <a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 4</a> :33-34 "there is no top." No P=NP or P≠NP claim.</div>
 </div>
 
 <div class="panel">
@@ -1210,7 +1212,7 @@
       </g>
       <text x="520" y="461" font-size="10.5" fill="#fca5a5">the suspected pair  -  if it seals, C closes</text>
       <text x="60" y="490" font-size="10.5" fill="#86efac">ORIGIN OF THE MAP: DSPACE(log n) / NSPACE(log n) is the floor because it is IRREDUCIBLE  -  no arrangement of the other terms yields it.</text>
-      <text x="60" y="506" font-size="10" fill="#fdba74">Fig 13 :41-44 "Each is indivisible... no route... A generating set must not contain what its own members produce."</text>
+      <text x="60" y="506" font-size="10" fill="#fdba74"><a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 13</a> :41-44 "Each is indivisible... no route... A generating set must not contain what its own members produce."</text>
 
       <g stroke="#4ade80" stroke-width="1.6" fill="none">
         <path d="M 450 150 L 450 162"/><path d="M 444 156 L 450 162 L 456 156"/>
@@ -1220,12 +1222,12 @@
       <text x="470" y="398" font-size="10" fill="#fdba74">suspected boundary  -  recursion continues but seal unproved</text>
     </g>
   </svg>
-  <div class="legend">Cadence: seals, not rungs, are the delimiters. Stratum A (EXPSPACE=NEXPSPACE) holds NEXP, EXP. Stratum B (PSPACE=NPSPACE) holds ALL rungs nested inside that seal in zoom 2  -  PH, NP, P on the time axis AND polyL, DSPACE(log³ n), DSPACE(log² n) on the space axis; Savitch lands inside B. Stratum C is the suspected L=NL boundary pair only. One G per stratum, on its seal; rungs carry no G. Fig 12 :103-104 "A settled molecule becomes an atom for whatever composes over it"; Fig 4 :33-36 "there is no top and no infinite regress." No P=NP or P!=NP claim: the time rungs stay unsealed and the bottom seal is open.</div>
+  <div class="legend">Cadence: seals, not rungs, are the delimiters. Stratum A (EXPSPACE=NEXPSPACE) holds NEXP, EXP. Stratum B (PSPACE=NPSPACE) holds ALL rungs nested inside that seal in zoom 2  -  PH, NP, P on the time axis AND polyL, DSPACE(log³ n), DSPACE(log² n) on the space axis; Savitch lands inside B. Stratum C is the suspected L=NL boundary pair only. One G per stratum, on its seal; rungs carry no G. <a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 12</a> :103-104 "A settled molecule becomes an atom for whatever composes over it"; <a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 4</a> :33-36 "there is no top and no infinite regress." No P=NP or P!=NP claim: the time rungs stay unsealed and the bottom seal is open.</div>
 </div>
 
 <div class="panel">
-  <h2>1d · The two kinds  -  states and structures (Fig 13 governs)</h2>
-  <p class="sub">Fig 13 :74-76: "Everything else is a composition across the two kinds, never within one. <b>Two states never bond directly. It is not space-time but space, a structure, time.</b>" So P and NP (time states) cannot bond directly to the PSPACE rungs (space states)  -  a structure must sit between. Fig 13 :4-5: no rank, two kinds in lockstep, neither senior.</p>
+  <h2>1d · The two kinds  -  states and structures (<a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 13</a> governs)</h2>
+  <p class="sub"><a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 13</a> :74-76: "Everything else is a composition across the two kinds, never within one. <b>Two states never bond directly. It is not space-time but space, a structure, time.</b>" So P and NP (time states) cannot bond directly to the PSPACE rungs (space states)  -  a structure must sit between. <a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 13</a> :4-5: no rank, two kinds in lockstep, neither senior.</p>
   <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
     <svg viewBox="0 0 900 290" role="img" aria-label="state structure state chain" style="flex:2 1 560px;min-width:0">
       <g font-family="system-ui,sans-serif" font-size="11">
@@ -1242,26 +1244,26 @@
           <path d="M 260 70 L 340 70"/><path d="M 254 65 L 260 70 L 254 75"/>
           <path d="M 560 70 L 640 70"/><path d="M 554 65 L 560 70 L 554 75"/>
         </g>
-        <text x="450" y="128" text-anchor="middle" font-size="10.5" fill="#c084fc">Fig 13 :76  -  a gradient over space and one over time are DIFFERENT terms</text>
+        <text x="450" y="128" text-anchor="middle" font-size="10.5" fill="#c084fc"><a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 13</a> :76  -  a gradient over space and one over time are DIFFERENT terms</text>
         <text x="450" y="146" text-anchor="middle" font-size="10.5" fill="#c084fc">because which state it is bonded to is part of what it is.</text>
         <g font-size="10.5" fill="#4ade80">
           <text x="60" y="184">spectrum = ordering of bounds (L ⊂ L² ⊂ L³ ⊂ polyL ⊂ PSPACE)</text>
           <text x="60" y="206">gradient = spendable difference (Savitch square log n → log² n; the round-trip gap)</text>
           <text x="60" y="228">network = reductions and influence travelling between problems</text>
-          <text x="60" y="258" fill="#fca5a5">REVERSER: "space-time" fused as one substance  -  two kinds collapsed into one list (Fig 13 :37)</text>
+          <text x="60" y="258" fill="#fca5a5">REVERSER: "space-time" fused as one substance  -  two kinds collapsed into one list (<a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 13</a> :37)</text>
         </g>
       </g>
     </svg>
     <div style="flex:1 1 240px;min-width:210px;font-size:11px;line-height:1.5;color:#9aa0b0;background:#0b1320;border:1px solid #242836;border-radius:8px;padding:10px 12px">
-      <div style="color:#4ade80;font-weight:600;margin-bottom:6px">THE SIX TERMS (Fig 13)</div>
+      <div style="color:#4ade80;font-weight:600;margin-bottom:6px">THE SIX TERMS (<a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 13</a>)</div>
       <div>STATES  -  what a system is at a moment: space, time, energy.</div>
       <div>STRUCTURES  -  how those quantities are arranged: spectrum, gradient, network.</div>
-      <div style="margin-top:8px;color:#86efac">Each step acts on one kind and yields the other; that alternation is the recursion (Fig 13 :29-32).</div>
+      <div style="margin-top:8px;color:#86efac">Each step acts on one kind and yields the other; that alternation is the recursion (<a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 13</a> :29-32).</div>
       <div style="color:#f0a050">The problem lives in the minimum set: space and time are both states, so their relation needs a structure.</div>
       <div style="color:#fca5a5">No P=NP or P≠NP claim. This is the governing architecture, not a receipt.</div>
     </div>
   </div>
-  <div class="legend">Fig 13 :74-76 is the rule the map now follows: compositions cross the two kinds, never stay within one. Two states (time and space) never bond directly; a structure mediates. The time-axis seals stay open, the space-axis seals are certified  -  not because one is senior, but because the structure bonded to each is a different term. No claim of P=NP or P≠NP.</div>
+  <div class="legend"><a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 13</a> :74-76 is the rule the map now follows: compositions cross the two kinds, never stay within one. Two states (time and space) never bond directly; a structure mediates. The time-axis seals stay open, the space-axis seals are certified  -  not because one is senior, but because the structure bonded to each is a different term. No claim of P=NP or P≠NP.</div>
 </div>
 
 <div class="panel">
@@ -1370,7 +1372,7 @@
       <text x="40" y="740" fill="#86efac" font-size="10.5">  PARTIALLY CLOSED: NP=coNP? - the only open row with a proved seal one notch away (space-axis complement seal at poly/exp); the missing step is QUANTITATIVE, not structural.</text>
       <text x="40" y="758" fill="#c084fc" font-size="10.5">  RECLASSIFIED: BPP=P? - its contact (hard function in E) is the same Kabanets-Cai object in a different role; not an independent question.</text>
       <text x="40" y="780" fill="#9aa0b0" font-size="10.5">THREE LINES OF WORK REMAIN: (1) artefact work = the proof itself; (2) quantitative work on the log-space complement seal; (3) cross-state work on P=PSPACE.</text>
-      <text x="40" y="800" fill="#9aa0b0" font-size="10.5">Every arrow above carries a world receipt (Savitch, hierarchy theorems, Immerman-Szelepcsenyi, Sipser-Gacs-Lautemann, Adleman, Kannan, AKS). The chain arranges them; it does not certify them (Fig 9 :60).</text>
+      <text x="40" y="800" fill="#9aa0b0" font-size="10.5">Every arrow above carries a world receipt (Savitch, hierarchy theorems, Immerman-Szelepcsenyi, Sipser-Gacs-Lautemann, Adleman, Kannan, AKS). The chain arranges them; it does not certify them (<a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 9</a> :60).</text>
       <text x="40" y="822" fill="#fca5a5" font-size="10.5">REVERSERS: fusing the two states into "space-time"; reading a seal the composition did not certify.</text>
       <text x="40" y="844" fill="#9aa0b0" font-size="10.5">No P=NP or P!=NP claim. No ground-certified receipt.</text>
     </g>
@@ -1447,8 +1449,8 @@
 
 <div class="panel">
   <h2>4 · What the diagram cannot draw</h2>
-  <p class="sub">A Venn picture shows where a proof would land, not what is there. The four premises are overlapping conditions (Fig 9 :54-58), not nested regions; the corner where all four hold is a specific compound, not a harder case of any one. It remains uncrossed. No P=NP or P≠NP claim.</p>
-  <p class="sub">The three possible arrangements have been compared to cell-fusion states  -  separate cells, a heterokaryon with two nuclei, a synkaryon with one fused nucleus  -  and to single-core, multithreaded and multicore processors. Those analogies classify the outcomes accurately; they do not select one. In biology the functional test is culture under double selection and watch the progeny: a heterokaryon segregates, a synkaryon breeds true. The corresponding test here is a polynomial-time algorithm for SAT, or a proof that none exists. Analogies are filters; only a ground-certified witness is a verdict. Fig 9 :60.</p>
+  <p class="sub">A Venn picture shows where a proof would land, not what is there. The four premises are overlapping conditions (<a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 9</a> :54-58), not nested regions; the corner where all four hold is a specific compound, not a harder case of any one. It remains uncrossed. No P=NP or P≠NP claim.</p>
+  <p class="sub">The three possible arrangements have been compared to cell-fusion states  -  separate cells, a heterokaryon with two nuclei, a synkaryon with one fused nucleus  -  and to single-core, multithreaded and multicore processors. Those analogies classify the outcomes accurately; they do not select one. In biology the functional test is culture under double selection and watch the progeny: a heterokaryon segregates, a synkaryon breeds true. The corresponding test here is a polynomial-time algorithm for SAT, or a proof that none exists. Analogies are filters; only a ground-certified witness is a verdict. <a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 9</a> :60.</p>
   <p class="sub">Sources: Kabanets lecture notes (hierarchy); Trevisan CS254 lecture 4 (BPP ⊆ Σ₂); TU Dresden CT2019 lecture 23 (Sipser - Gács - Lautemann); TAMU CSCE-637 (Karp - Lipton); Beame lecture 10 (Kannan); Aaronson survey (NP∩coNP, Ladner); Watson, <i>Complexity in Computer Science</i> (2026); Wikipedia complexity-class / time-hierarchy articles.</p>
 </div>
 
@@ -1456,8 +1458,8 @@
 <div class="panel">
   <h2>5 · Where the traversal stands (run 118, 29 Nov 2026)</h2>
   <p class="sub">One composition, eight inclusion rules, four open premises, no terminal receipt. 118 runs logged; 392 differing closures opened; every one returned constructs_set_A = false with no crossing. Nothing here settles P vs NP.</p>
-  <p class="sub">What the last stretch established: a checker certificate is issued from inside the frame it grades (runs 115-116). The frame sits behind a membrane on another stratum; only output crosses down, and the ground maintainers mechanisms stay hidden. A maintainer inside the machine with power to alter the result is the circularity (run 117). Crossings are inward/outward between frames in a web, never upward/downward in a rank hierarchy; the parents ground does not name the childs checker (Fig 13 :4, Fig 8 :27-31).</p>
-  <p class="sub">Run 118 tested reach in a web from four directions: percolation (a finite cluster looks infinite from inside), graph reachability (path existence, a preorder not a ranking), sheaf gluing (the obstruction lives in the overlaps, outside any single patch), and belief revision (the record grows while reachable conclusions fall). Reach is adjacency, nonmonotone against a monotone record; depth and genuine absence look the same from inside. Two claimed topological/categorical P!=NP proofs were downgraded to filters: neither supplies a certified antichecker set A. Fig 9 :60  -  filters for the budget, witnesses for the verdict.</p>
+  <p class="sub">What the last stretch established: a checker certificate is issued from inside the frame it grades (runs 115-116). The frame sits behind a membrane on another stratum; only output crosses down, and the ground maintainers mechanisms stay hidden. A maintainer inside the machine with power to alter the result is the circularity (run 117). Crossings are inward/outward between frames in a web, never upward/downward in a rank hierarchy; the parents ground does not name the childs checker (<a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 13</a> :4, <a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 8</a> :27-31).</p>
+  <p class="sub">Run 118 tested reach in a web from four directions: percolation (a finite cluster looks infinite from inside), graph reachability (path existence, a preorder not a ranking), sheaf gluing (the obstruction lives in the overlaps, outside any single patch), and belief revision (the record grows while reachable conclusions fall). Reach is adjacency, nonmonotone against a monotone record; depth and genuine absence look the same from inside. Two claimed topological/categorical P!=NP proofs were downgraded to filters: neither supplies a certified antichecker set A. <a href="https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md" target="_blank" rel="noopener" class="figlink">Fig 9</a> :60  -  filters for the budget, witnesses for the verdict.</p>
   <p class="sub">Four premises remain uncut: EF not p-bounded; a feasible/S¹₂-provable antichecker generator for SAT; E hard for subexponential-size circuits; an adaptive ℓ-gap reduction. Search that finds nothing is never a proof of absence, and convergence is corroboration, not a verdict.</p>
 </div>
 

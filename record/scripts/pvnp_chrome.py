@@ -3,6 +3,7 @@
 hamburger + backdrop + canonical sidebar + the toggle JS + the dark content styling.
 Idempotent: pages that already carry the sidebar are skipped (the hand pages)."""
 import os
+import re
 
 _DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -26,6 +27,16 @@ input { padding: 4px 8px; width: 320px; margin: 0.5em 0; background: #0f172a; co
 def inject(html):
     if "pvnp-sidebar" in html:
         return html  # the hand pages already carry the chrome
+    # the Fig citations -> the figures text (every generated page's citations resolve)
+    if "figlink" not in html:
+        FIG_URL = "https://github.com/IsaiahN/tether/blob/general-agent/docs/01-FOUNDATIONS/03-FIGURES_TEXT.md"
+        parts = re.split(r"(<a\b[^>]*>.*?</a>)", html, flags=re.S)
+        for i, seg in enumerate(parts):
+            if seg.startswith("<a"):
+                continue
+            parts[i] = re.sub(r"\b(Fig(?:ure)?\s+\d+)\b",
+                              '<a href="' + FIG_URL + '" target="_blank" rel="noopener" class="figlink">\\1</a>', seg)
+        html = "".join(parts)
     # the dark content style replaces the legacy light style block
     if "Georgia, serif" in html and "<style>" in html:
         html = _replace_first_style(html)
