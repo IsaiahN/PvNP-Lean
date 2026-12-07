@@ -5,63 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Problem-Space Graph  -  P vs NP</title>
 <style>
-  body{background:#0d0f14;color:#93c5fd;font-family:system-ui,sans-serif;margin:0;padding:20px 28px 60px}
+  body{background:#0d0f14;color:#cbd5e1;font-family:system-ui,sans-serif;margin:0;padding:20px 28px 60px}
   header{max-width:1500px;margin:0 auto 18px}
-  h1{font-size:23px;margin:0 0 6px;color:#93c5fd}
+  h1{font-size:23px;margin:0 0 6px;color:#4ade80}
   .sub{font-size:12px;color:#9aa0b0;margin:0 0 4px}
   .spec{font-size:11px;color:#fca5a5;margin:0}
   nav{max-width:1500px;margin:0 auto 14px;display:flex;gap:8px}
-  nav button{background:#1a1d27;color:#93c5fd;border:1px solid #60a5fa;border-radius:6px;padding:7px 13px;cursor:pointer;font-size:12px}
-  nav button.active{background:#1d3b5c;border-color:#60a5fa;color:#fff}
+  nav button{background:#1a1d27;color:#4ade80;border:1px solid #2dd4bf;border-radius:6px;padding:7px 13px;cursor:pointer;font-size:12px}
+  nav button.active{background:#14532d;border-color:#2dd4bf;color:#fff}
   section{max-width:1500px;margin:0 auto;display:none}
   section.active{display:block}
   .panel{background:#0f1117;border:1px solid #242836;border-radius:10px;padding:14px;margin-bottom:14px}
   svg{width:100%;height:auto;display:block}
-  .note{font-size:11px;color:#93c5fd;line-height:1.5}
+  .note{font-size:11px;color:#4ade80;line-height:1.5}
   .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;margin-top:8px}
   .legend span{display:inline-flex;align-items:center;gap:6px}
   .sw{width:14px;height:10px;border-radius:2px;display:inline-block}
   .ws{border:1px solid #242836;border-radius:8px;padding:14px 18px;background:#0f1117}
-  .ws h2{margin:0 0 4px;font-size:18px;color:#93c5fd}
+  .ws h2{margin:0 0 4px;font-size:18px;color:#4ade80}
   .ws .status{font-size:11px;margin-bottom:14px}
   .f{margin:0 0 9px;font-size:12.5px;line-height:1.5}
-  .f b{display:inline-block;width:140px;color:#93c5fd;vertical-align:top}
+  .f b{display:inline-block;width:140px;color:#4ade80;vertical-align:top}
   .f span{display:inline-block;width:calc(100% - 150px);vertical-align:top}
-  .bond{font-size:12px;margin:4px 0;color:#93c5fd}
+  .bond{font-size:12px;margin:4px 0;color:#4ade80}
   .bond em{color:#f0a050;font-style:normal;font-weight:bold}
   .circle-hint{fill:#4ade80;font-size:13px;font-weight:bold;cursor:pointer}
   .back{background:#2e2412;color:#fdba74;border:1px solid #f0a050;border-radius:6px;padding:6px 12px;cursor:pointer;font-size:12px;margin-bottom:10px}
-  .l2h{font-size:15px;font-weight:bold;color:#93c5fd;margin:16px 0 8px}
+  .l2h{font-size:15px;font-weight:bold;color:#4ade80;margin:16px 0 8px}
   .l2n{font-size:11px;color:#9aa0b0;line-height:1.5;margin-bottom:10px}
   .clsgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
-  .cls{background:#1a1d27;border:1px solid #60a5fa;border-radius:7px;padding:9px 11px}
-  .cls .nm{font-size:10.5px;color:#93c5fd;font-weight:bold}
-  .cls .ct{font-size:18px;color:#60a5fa;font-weight:bold;margin:2px 0}
-  .cls .ef{font-size:10px;color:#93c5fd;line-height:1.35;min-height:40px}
+  .cls{background:#1a1d27;border:1px solid #2dd4bf;border-radius:7px;padding:9px 11px}
+  .cls .nm{font-size:10.5px;color:#4ade80;font-weight:bold}
+  .cls .ct{font-size:18px;color:#2dd4bf;font-weight:bold;margin:2px 0}
+  .cls .ef{font-size:10px;color:#4ade80;line-height:1.35;min-height:40px}
   .cls .cu{font-size:10px;color:#f0a050;margin-top:5px}
   table.cut{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px}
-  table.cut th{text-align:left;color:#93c5fd;border-bottom:1px solid #242836;padding:6px}
-  table.cut td{border-bottom:1px solid #242836;padding:6px;vertical-align:top;color:#93c5fd}
+  table.cut th{text-align:left;color:#4ade80;border-bottom:1px solid #242836;padding:6px}
+  table.cut td{border-bottom:1px solid #242836;padding:6px;vertical-align:top;color:#4ade80}
   .rej{font-size:10.5px;color:#e3c890;line-height:1.45;margin:3px 0}
   .res{background:#1a1d27;border:1px solid #4ade80;border-radius:7px;padding:10px 14px;margin:4px 0;font-size:11.5px;color:#86efac;line-height:1.45}
   .teth{background:#1b1733;border:1px solid #5a4d92;border-radius:7px;padding:10px 14px;font-size:11px;color:#c084fc;line-height:1.6}
   .tag{display:inline-block;background:#242836;color:#fdba74;border-radius:4px;padding:1px 6px;font-size:10px;margin-right:5px}
-  .strat{display:grid;grid-template-columns:150px 1fr;gap:10px;border-left:2px solid #60a5fa;padding:9px 12px;margin:5px 0;background:#0f1117;border-radius:0 7px 7px 0}
-  .strat .lv{font-size:11px;color:#93c5fd;font-weight:bold}
+  .strat{display:grid;grid-template-columns:150px 1fr;gap:10px;border-left:2px solid #2dd4bf;padding:9px 12px;margin:5px 0;background:#0f1117;border-radius:0 7px 7px 0}
+  .strat .lv{font-size:11px;color:#4ade80;font-weight:bold}
   .strat .an{display:block;font-size:10px;color:#9aa0b0;margin-top:3px}
-  .strat .ob{font-size:11.5px;color:#93c5fd;margin-bottom:4px}
+  .strat .ob{font-size:11.5px;color:#4ade80;margin-bottom:4px}
   .strat .ex{font-size:10.5px;color:#fca5a5;line-height:1.4}
   .strat .sv{font-size:10.5px;color:#86efac;line-height:1.4;margin-top:3px}
   .strat .ru{font-size:10px;color:#c084fc;margin-top:4px}
   .strat .kp{font-size:10.5px;color:#fdba74;margin-top:4px}
-  .strat .gt{font-size:10.5px;margin-top:4px;color:#93c5fd}
+  .strat .gt{font-size:10.5px;margin-top:4px;color:#4ade80}
   .strat .gt.warn{color:#fca5a5}
   .strat .gt.open{color:#f0a050}
   .strat.uncut{border-left-color:#5a4d92}
   .strat.keys{border-left-color:#4ade80;background:#1a1d27}
   .strat{cursor:pointer}
   .strat:hover{background:#152338}
-  .strat .z{font-size:10px;color:#60a5fa;margin-top:5px;font-weight:bold}
+  .strat .z{font-size:10px;color:#2dd4bf;margin-top:5px;font-weight:bold}
   .ocean{background:#12102a;border:1px solid #5a4d92;border-radius:7px;padding:9px 14px;font-size:11px;color:#c084fc;margin-bottom:12px}
   .cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
   .tile{border-radius:8px;padding:10px 12px;cursor:pointer;border:1px solid;min-height:92px;transition:transform .08s}
@@ -75,25 +75,25 @@
   .out{background:#1a1d27;border-color:rgba(249,115,115,0.18)}.out .tt{color:#fca5a5}.out .tc{color:#fca5a5}
   .newc{outline:2px dashed #b79ae8;outline-offset:2px}
   .sel{box-shadow:0 0 0 2px #fff inset}
-  .ndv{color:#86efac}.ndc{color:#fdba74}.ndr{color:#fca5a5}.ndt{color:#93c5fd}
+  .ndv{color:#86efac}.ndc{color:#fdba74}.ndr{color:#fca5a5}.ndt{color:#4ade80}
   .pathline{background:#1a1d27;border:1px solid #4ade80;border-radius:6px;padding:8px 12px;margin:10px 0;font-size:11.5px;color:#86efac;line-height:1.5}
   .descend{display:inline-block;background:#1a1d27;border:1px solid #4ade80;color:#86efac;border-radius:5px;padding:4px 9px;font-size:10.5px;cursor:pointer;margin-top:6px}
   .descend.cy{background:#0d2b30;border-color:#4fd1c5;color:#cffff8}
   .cutmark{font-size:10.5px;color:#fca5a5;margin-top:7px;font-weight:bold}
-  .srt{background:#1a1d27;color:#93c5fd;border:1px solid #60a5fa;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:11px;margin-bottom:10px}
-  .srt.on{background:#1d3b5c;border-color:#60a5fa;color:#fff}
+  .srt{background:#1a1d27;color:#4ade80;border:1px solid #2dd4bf;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:11px;margin-bottom:10px}
+  .srt.on{background:#14532d;border-color:#2dd4bf;color:#fff}
   .loop{background:#1b1733;border:1px solid #5a4d92;border-radius:7px;padding:10px 14px;margin-top:12px;font-size:11px;color:#c084fc;line-height:1.6}
-  .loop b{color:#93c5fd}
+  .loop b{color:#4ade80}
 
   .rungbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-  .rungbtn{background:#1a1d27;color:#93c5fd;border:1px solid #60a5fa;border-radius:5px;padding:5px 9px;cursor:pointer;font-size:10.5px}
+  .rungbtn{background:#1a1d27;color:#4ade80;border:1px solid #2dd4bf;border-radius:5px;padding:5px 9px;cursor:pointer;font-size:10.5px}
   .rungbtn.sel{outline:2px solid #fff}
-  .rg-world{background:#1a1d27;border-color:#60a5fa;color:#93c5fd}
+  .rg-world{background:#1a1d27;border-color:#2dd4bf;color:#4ade80}
   .rg-country{background:#242836;border-color:#f0a050;color:#fdba74}
   .rg-located{background:#0d2b30;border-color:#4fd1c5;color:#cffff8}
   .rg-frontier{background:#1a1d27;border-color:#4ade80;color:#86efac}
   .rg-keys{background:#3b3012;border-color:#ffd76a;color:#ffeeb8}
-  .rungpage{border-left:3px solid #60a5fa;padding-left:14px;margin-top:10px}
+  .rungpage{border-left:3px solid #2dd4bf;padding-left:14px;margin-top:10px}
   .rungpath{display:flex;align-items:center;gap:2px;flex-wrap:wrap;background:#0a0f1c;border:1px solid #242836;border-radius:7px;padding:8px;margin:10px 0}
   .rungpath .arw{color:#9aa0b0;font-size:11px}
 
@@ -103,28 +103,28 @@
   .idxstatus{font-size:12px;color:#86efac;background:#1a1d27;border:1px solid #4ade80;border-radius:6px;padding:8px 11px;margin:6px 0}
   .idxprem{font-size:11px;color:#fdba74;background:#242836;border:1px solid #f0a050;border-radius:6px;padding:8px 11px;margin:6px 0;line-height:1.6}
   .idxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:10px 0}
-  .idxbtn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#1a1d27;color:#93c5fd;border:1px solid #60a5fa;border-radius:7px;padding:9px 11px;cursor:pointer;font-size:11px;transition:transform .08s}
-  .idxbtn:hover{background:#1d3b5c;transform:translateY(-2px)}
+  .idxbtn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#1a1d27;color:#4ade80;border:1px solid #2dd4bf;border-radius:7px;padding:9px 11px;cursor:pointer;font-size:11px;transition:transform .08s}
+  .idxbtn:hover{background:#14532d;transform:translateY(-2px)}
   .idxbadge{font-size:9px;font-weight:bold;letter-spacing:.6px;border-radius:3px;padding:1px 6px}
   .idxbadge.LEDGER{background:#1a1d27;color:#86efac}
   .idxbadge.REFUTED{background:#1a1d27;color:#fca5a5}
   .idxbadge.OPEN{background:#242836;color:#fdba74}
   .idxbadge.CUT{background:#1b1733;color:#c084fc}
   .idxbadge.EVIDENCE{background:#0d2b30;color:#9fe8dc}
-  .idxbadge.RULE{background:#1a1d27;color:#93c5fd}
-  .idxbadge.OVERVIEW,.idxbadge.STATUS,.idxbadge.MAP{background:#1d3b5c;color:#93c5fd}
-  .idxttl{font-size:11.5px;font-weight:bold;color:#93c5fd}
+  .idxbadge.RULE{background:#1a1d27;color:#4ade80}
+  .idxbadge.OVERVIEW,.idxbadge.STATUS,.idxbadge.MAP{background:#14532d;color:#4ade80}
+  .idxttl{font-size:11.5px;font-weight:bold;color:#4ade80}
   .idxsmall{font-size:10px;color:#9aa0b0}
   .idxtop{float:right;background:#1a1d27;border:1px solid #4ade80;color:#86efac;border-radius:4px;padding:1px 6px;font-size:9.5px;cursor:pointer;margin-left:8px}
   .idxtop:hover{background:#1d5c34}
 
   /* STATUS dashboard */
-  .dhead{font-size:19px;font-weight:bold;color:#93c5fd;margin:0 0 8px}
+  .dhead{font-size:19px;font-weight:bold;color:#4ade80;margin:0 0 8px}
   .dbanner{font-size:12.5px;color:#fca5a5;background:#1a1d27;border:1px solid rgba(249,115,115,0.18);border-radius:8px;padding:11px 14px;line-height:1.6;margin-bottom:12px}
   .dbanner b{color:#fff}
   .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:14px}
-  .dcell{background:#1a1d27;border:1px solid #60a5fa;border-radius:7px;padding:9px 11px}
-  .dcell .dv{font-size:20px;font-weight:bold;color:#60a5fa}
+  .dcell{background:#1a1d27;border:1px solid #2dd4bf;border-radius:7px;padding:9px 11px}
+  .dcell .dv{font-size:20px;font-weight:bold;color:#2dd4bf}
   .dcell .dk{font-size:10px;color:#9aa0b0;margin-top:2px}
   .dcell.zero .dv{color:#fca5a5}
   .dcols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -134,18 +134,18 @@
   .dcol.in{background:#1a1d27;border-color:#4ade80}
   .dcol h3{font-size:12px;margin:0 0 8px;letter-spacing:.5px}
   .dcol.out h3{color:#fca5a5}.dcol.con h3{color:#fdba74}.dcol.in h3{color:#86efac}
-  .drow{font-size:10.5px;line-height:1.45;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.07);color:#93c5fd}
+  .drow{font-size:10.5px;line-height:1.45;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.07);color:#4ade80}
   .drow:last-child{border-bottom:0}
   .drow .sub{display:block;font-size:9.5px;color:#9aa0b0;margin-top:2px}
   .drow .why{display:block;font-size:9.5px;color:#f0a050;margin-top:2px}
-  .djump{background:none;border:0;color:#93c5fd;text-decoration:underline;cursor:pointer;font-size:10px;padding:0}
-  .dsec{font-size:13px;font-weight:bold;color:#93c5fd;margin:16px 0 7px}
+  .djump{background:none;border:0;color:#4ade80;text-decoration:underline;cursor:pointer;font-size:10px;padding:0}
+  .dsec{font-size:13px;font-weight:bold;color:#4ade80;margin:16px 0 7px}
   .dprem{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
   .dpcard{background:#242836;border:1px solid #f0a050;border-radius:7px;padding:9px 11px;font-size:10.5px;color:#fdba74;line-height:1.5}
   .dpcard b{color:#fff;display:block;margin-bottom:3px}
   .dpcard .rv{color:#fca5a5;font-size:9.5px;margin-top:4px;display:block}
   .drungs{display:flex;gap:4px;flex-wrap:wrap}
-  .drung{font-size:9.5px;border-radius:4px;border:1px solid;padding:4px 7px;cursor:pointer;background:#1a1d27;border-color:#60a5fa;color:#93c5fd}
+  .drung{font-size:9.5px;border-radius:4px;border:1px solid;padding:4px 7px;cursor:pointer;background:#1a1d27;border-color:#2dd4bf;color:#4ade80}
   .drung.open{border-color:#f0a050;color:#fdba74}
   .drung.warn{border-color:#5a4d92;color:#c084fc}
   .drung.keys{border-color:#4ade80;color:#86efac}
@@ -1191,7 +1191,7 @@
   <div class="panel">
     <svg viewBox="0 0 1100 560" id="s0"></svg>
     <div class="legend">
-      <span><i class="sw" style="background:#14314a;border:1px solid #60a5fa"></i>named / located</span>
+      <span><i class="sw" style="background:#14314a;border:1px solid #2dd4bf"></i>named / located</span>
       <span><i class="sw" style="background:#242836;border:1px solid #f0a050"></i>conditional</span>
       <span><i class="sw" style="background:#1a1d27;border:1px solid #4ade80"></i>uncrossed residual</span>
       <span><i class="sw" style="background:url(#none);border:1px dashed #fca5a5"></i>unverified  -  no boundary drawn</span>
@@ -1212,11 +1212,11 @@
     <button class="srt" id="clearScope" style="display:none" onclick="clearScope()">Clear scope  -  show all nodes</button>
     <div class="legend" style="margin-bottom:10px">
       <span><i class="sw" style="background:#1a1d27;border:1px solid #4ade80"></i>live shape</span>
-      <span><i class="sw" style="background:#14314a;border:1px solid #60a5fa"></i>named / located</span>
+      <span><i class="sw" style="background:#14314a;border:1px solid #2dd4bf"></i>named / located</span>
       <span><i class="sw" style="background:#242836;border:1px solid #f0a050"></i>conditional</span>
       <span><i class="sw" style="background:#1a1d27;border:1px solid rgba(249,115,115,0.18)"></i>excluded / barrier</span>
       <span style="color:#fca5a5">S^VP removed  -  suspected hand-off typo; no node, no boundary</span>
-      <span style="color:#60a5fa">→ typed bond</span>
+      <span style="color:#2dd4bf">→ typed bond</span>
       <span style="color:#86efac;font-weight:bold">│ → click node to open worksheet</span>
     </div>
     <svg viewBox="0 0 1400 925" id="s1"></svg>
@@ -1259,7 +1259,7 @@
       <span><i class="sw" style="background:#1a1d27;border:1px solid rgba(249,115,115,0.18)"></i>OUT</span>
       <span><i class="sw" style="background:#12102a;border:1px dashed #b79ae8"></i>added by saturation sweep</span>
     </div>
-    <div id="cdossier" style="margin-top:14px;border-left:3px solid #60a5fa;padding-left:14px"></div>
+    <div id="cdossier" style="margin-top:14px;border-left:3px solid #2dd4bf;padding-left:14px"></div>
     <p class="note" style="margin-top:12px">26 continents  -  arXiv saturated (143 categories, pass 2 added 0), Zenodo cross-checked (1,261 records, 870 matched, all 26 present, 0 new). Click a tile for its dossier: categories, recursive L2 countries, rule applied, decision, evidence, note and reverser. Source: CONTINENT_CENSUS.md.</p>
   </div>
 </section>
@@ -1268,7 +1268,7 @@
 <section id="l5">
   <div class="panel">
     <button class="back" onclick="show('l0')">← back to world + cut ladder</button>
-    <h2 style="margin:0 0 6px;font-size:17px;color:#93c5fd">LADDER RUNGS 3 - 15  -  EACH HAS ITS OWN PAGE</h2>
+    <h2 style="margin:0 0 6px;font-size:17px;color:#4ade80">LADDER RUNGS 3 - 15  -  EACH HAS ITS OWN PAGE</h2>
     <p class="note">Colored by group: country/nation (amber), located (cyan), frontier (green), keys (gold). Click a rung or use the path bar. Rungs 3 - 15 are the route; the X at the end is the keys, ground-decided.</p>
     <div class="rungbar" id="rungbar"></div>
     <div class="rungpath" id="rungpath"></div>
@@ -1446,20 +1446,20 @@ const byId = Object.fromEntries(nodes.map(n=>[n.id,n]));
 const NS='http://www.w3.org/2000/svg';
 function s(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;return e;}
 function color(n){return {live:'#1a1d27',named:'#14314a',conditional:'#242836',barrier:'#1a1d27',unverified:'#241f2e'}[n.status];}
-function stroke(n){return {live:'#4ade80',named:'#60a5fa',conditional:'#f0a050',barrier:'rgba(249,115,115,0.18)',unverified:'#7b6b8b'}[n.status];}
-function txt(n){return {live:'#86efac',named:'#93c5fd',conditional:'#fdba74',barrier:'#fca5a5',unverified:'#ded4ea'}[n.status];}
+function stroke(n){return {live:'#4ade80',named:'#2dd4bf',conditional:'#f0a050',barrier:'rgba(249,115,115,0.18)',unverified:'#7b6b8b'}[n.status];}
+function txt(n){return {live:'#86efac',named:'#4ade80',conditional:'#fdba74',barrier:'#fca5a5',unverified:'#ded4ea'}[n.status];}
 
 function renderL0(){
   const svg=document.getElementById('s0');svg.textContent='';
   svg.appendChild(s('rect',{x:0,y:0,width:1100,height:560,fill:'#0f1117',rx:10}));
-  svg.appendChild(s('text',{x:26,y:34,fill:'#93c5fd','font-size':16,'font-weight':'bold'},'L0  -  OVERVIEW: TOO BIG TO SEARCH, SMALL ENOUGH TO CIRCLE'));
+  svg.appendChild(s('text',{x:26,y:34,fill:'#4ade80','font-size':16,'font-weight':'bold'},'L0  -  OVERVIEW: TOO BIG TO SEARCH, SMALL ENOUGH TO CIRCLE'));
   const bands=[
    ['ALGEBRAIC / GEOMETRIC  -  VP≠VNP, OAI spectral flats','#14314a',70,110],
    ['BOOLEAN TRANSFER  -  counting, parity, premise circularity, O2P→E closed','#1a1d27',70,200],
    ['META-COMPLEXITY / DISTRIBUTION  -  antichecker, ell-gap, Condition 2','#1a1d27',70,290],
    ['PROOF THEORY / WEAK THEORIES  -  EF, iEF, P - S barrier, refuters','#242836',70,380]
   ];
-  bands.forEach(b=>{svg.appendChild(s('rect',{x:70,y:b[3],width:860,height:62,rx:7,fill:b[1],stroke:'#242836'}));svg.appendChild(s('text',{x:86,y:b[3]+22,fill:'#93c5fd','font-size':12},b[0]));});
+  bands.forEach(b=>{svg.appendChild(s('rect',{x:70,y:b[3],width:860,height:62,rx:7,fill:b[1],stroke:'#242836'}));svg.appendChild(s('text',{x:86,y:b[3]+22,fill:'#4ade80','font-size':12},b[0]));});
   svg.appendChild(s('rect',{x:70,y:470,width:860,height:52,rx:7,fill:'#0a0f1c',stroke:'#5a4d92','stroke-dasharray':'5 4'}));
   svg.appendChild(s('text',{x:500,y:490,'text-anchor':'middle',fill:'#c084fc','font-size':13},'TERRA INCOGNITA  -  frames not entered; unmapped is a status, not a verdict'));
   svg.appendChild(s('text',{x:500,y:510,'text-anchor':'middle',fill:'#9a8dc0','font-size':11},'Fig 8 :39 "So a search that finds nothing is never a proof of absence."'));
@@ -1485,15 +1485,15 @@ function renderL1(){
   }
   var visIds={};visible.forEach(function(n){visIds[n.id]=1;});
   svg.appendChild(s('rect',{x:0,y:0,width:1100,height:720,fill:'#0f1117',rx:10}));
-  svg.appendChild(s('text',{x:26,y:32,fill:'#93c5fd','font-size':16,'font-weight':'bold'},'L3  -  FRONTIER: NAMED NODES, TYPED BONDS, CITED BOUNDARIES'));
+  svg.appendChild(s('text',{x:26,y:32,fill:'#4ade80','font-size':16,'font-weight':'bold'},'L3  -  FRONTIER: NAMED NODES, TYPED BONDS, CITED BOUNDARIES'));
   svg.appendChild(s('ellipse',{cx:550,cy:345,rx:300,ry:215,fill:'rgba(79,209,139,0.04)',stroke:'#4ade80','stroke-dasharray':'8 6'}));
   svg.appendChild(s('text',{x:550,y:185,'text-anchor':'middle',fill:'#86efac','font-size':12},'TETHER CIRCLE  -  the region still to explore'));
   edges.filter(function(e){return visIds[e.from]&&visIds[e.to];}).forEach(e=>{
     const a=byId[e.from],b=byId[e.to];
-    const line=s('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:'#60a5fa','stroke-width':1.2,'stroke-opacity':0.5,'marker-end':'url(#ar)'});
+    const line=s('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:'#2dd4bf','stroke-width':1.2,'stroke-opacity':0.5,'marker-end':'url(#ar)'});
     const title=s('title',{},e.type.toUpperCase()+'  -  '+e.s+'\nFIGURE: '+FIG.f12);line.appendChild(title);svg.appendChild(line);
   });
-  const defs=s('defs',{});const m=s('marker',{id:'ar',markerWidth:8,markerHeight:8,refX:7,refY:4,orient:'auto'});m.appendChild(s('path',{d:'M0,0 L8,4 L0,8 Z',fill:'#60a5fa'}));defs.appendChild(m);svg.appendChild(defs);
+  const defs=s('defs',{});const m=s('marker',{id:'ar',markerWidth:8,markerHeight:8,refX:7,refY:4,orient:'auto'});m.appendChild(s('path',{d:'M0,0 L8,4 L0,8 Z',fill:'#2dd4bf'}));defs.appendChild(m);svg.appendChild(defs);
   visible.forEach(n=>{
     const w=n.status==='live'?230:180,h=n.status==='live'?58:40;
     const g=s('g',{style:'cursor:pointer'});
@@ -1620,7 +1620,7 @@ function buildL2Index(v){
   var vlink=document.createElement('a');
   vlink.href='p_np_venn.html';
   vlink.textContent='OPEN VISUAL  -  grounded Euler/Venn + corrected nested spine (log stack exposed, seals and open seams marked)';
-  vlink.style.cssText='color:#60a5fa;font-size:11px;display:inline-block;margin-top:6px';
+  vlink.style.cssText='color:#2dd4bf;font-size:11px;display:inline-block;margin-top:6px';
   idx.appendChild(vlink);
   idx.appendChild(s2('div','idxprem','OPEN PREMISES (all uncut): EF not p-bounded · feasible / S¹₂-provable antichecker generator for SAT · E hard for subexponential-size circuits · adaptive ℓ-gap reduction.'));
   idx.appendChild(s2('div','l2n','Click a chip to jump. Badge = what the section does: LEDGER = imported closures (all non-receipts) · REFUTED = claims dismissed · OPEN = the residual · CUT = what is excluded · EVIDENCE = opened sources · RULE = filter / setup. Every section has an ↑ index button to come back here.'));

@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>P / NP  -  grounded Euler - Venn map</title>
 <style>
-  body{background:#0d0f14;color:#93c5fd;font-family:system-ui,sans-serif;margin:0;padding:18px 24px 60px}
-  h1{font-size:21px;margin:0 0 4px;color:#93c5fd}
-  h2{font-size:15px;color:#93c5fd;margin:18px 0 7px}
+  body{background:#0d0f14;color:#cbd5e1;font-family:system-ui,sans-serif;margin:0;padding:18px 24px 60px}
+  h1{font-size:21px;margin:0 0 4px;color:#4ade80}
+  h2{font-size:15px;color:#4ade80;margin:18px 0 7px}
   .sub{font-size:11.5px;color:#9aa0b0;margin:0 0 8px}
   .warn{font-size:11px;color:#fca5a5;margin:0 0 12px}
   .panel{background:#0f1117;border:1px solid #242836;border-radius:10px;padding:12px 16px;margin-bottom:14px}
   svg{width:100%;height:auto;display:block}
   table{border-collapse:collapse;width:100%;font-size:11px}
-  th{text-align:left;color:#93c5fd;border-bottom:1px solid #242836;padding:5px}
+  th{text-align:left;color:#4ade80;border-bottom:1px solid #242836;padding:5px}
   td{border-bottom:1px solid #242836;padding:5px;vertical-align:top}
   .proven{color:#86efac}.cond{color:#f0a050}.open{color:#fca5a5}.eq{color:#c084fc}
   .legend{font-size:11px;color:#9aa0b0;margin-top:8px}
-  button{background:#1a1d27;color:#93c5fd;border:1px solid #60a5fa;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:11px;margin-right:5px}
-  button.on{background:#1d3b5c;border-color:#60a5fa;color:#fff}
+  button{background:#1a1d27;color:#4ade80;border:1px solid #2dd4bf;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:11px;margin-right:5px}
+  button.on{background:#14532d;border-color:#2dd4bf;color:#fff}
   tr.hide{display:none}
 </style>
 <link rel="stylesheet" href="assets/pvnp.css">
@@ -1025,11 +1025,11 @@
   <p class="sub">Everything here is drawn from the 23-row relation ledger. Solid = proved. Dashed = open. Zoom is held at level 1: only P, NP, coNP and PSPACE. No deeper subclasses, no conditional arrows on the picture.</p>
   <svg viewBox="0 0 900 400" role="img" aria-label="zoom 1 Venn of P NP coNP inside PSPACE">
     <rect x="30" y="25" width="840" height="330" rx="16" fill="none" stroke="#6a6a8a" stroke-width="1.6"/>
-    <text x="50" y="48" font-family="system-ui,sans-serif" font-size="12" fill="#93c5fd">PSPACE  (NP ⊆ PSPACE proved; PH ⊆ PSPACE proved)</text>
+    <text x="50" y="48" font-family="system-ui,sans-serif" font-size="12" fill="#4ade80">PSPACE  (NP ⊆ PSPACE proved; PH ⊆ PSPACE proved)</text>
     <ellipse cx="360" cy="215" rx="215" ry="128" fill="none" stroke="#4ade80" stroke-width="1.8"/>
-    <ellipse cx="540" cy="215" rx="215" ry="128" fill="none" stroke="#60a5fa" stroke-width="1.8"/>
+    <ellipse cx="540" cy="215" rx="215" ry="128" fill="none" stroke="#2dd4bf" stroke-width="1.8"/>
     <text x="250" y="108" font-family="system-ui,sans-serif" font-size="13" fill="#86efac">NP</text>
-    <text x="612" y="108" font-family="system-ui,sans-serif" font-size="13" fill="#93c5fd">coNP</text>
+    <text x="612" y="108" font-family="system-ui,sans-serif" font-size="13" fill="#4ade80">coNP</text>
     <ellipse cx="450" cy="215" rx="96" ry="60" fill="none" stroke="#f0a050" stroke-width="2"/>
     <text x="450" y="212" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#fdba74">P</text>
     <text x="450" y="230" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#c8ae7a">FACTORING here too</text>
@@ -1064,14 +1064,14 @@
     <svg viewBox="0 0 900 420" role="img" aria-label="outer nested spine down to PSPACE seal" style="flex:2 1 560px;min-width:0">
       <g fill="none" stroke-linejoin="round">
         <ellipse cx="450" cy="210" rx="415" ry="200" stroke="#4ade80" stroke-width="3"/>
-        <ellipse cx="450" cy="210" rx="355" ry="168" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="7 5"/>
-        <ellipse cx="450" cy="210" rx="300" ry="138" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="7 5"/>
+        <ellipse cx="450" cy="210" rx="355" ry="168" stroke="#2dd4bf" stroke-width="1.8" stroke-dasharray="7 5"/>
+        <ellipse cx="450" cy="210" rx="300" ry="138" stroke="#2dd4bf" stroke-width="1.8" stroke-dasharray="7 5"/>
         <ellipse cx="450" cy="210" rx="248" ry="112" stroke="#4ade80" stroke-width="3"/>
       </g>
-      <g font-family="system-ui,sans-serif" font-size="12" fill="#93c5fd" text-anchor="middle">
+      <g font-family="system-ui,sans-serif" font-size="12" fill="#4ade80" text-anchor="middle">
         <text x="450" y="30" fill="#86efac">EXPSPACE = NEXPSPACE  -  SEALED</text>
-        <text x="450" y="70" fill="#93c5fd">NEXP  -  time rung, no seal</text>
-        <text x="450" y="108" fill="#93c5fd">EXP  -  time rung, no seal</text>
+        <text x="450" y="70" fill="#4ade80">NEXP  -  time rung, no seal</text>
+        <text x="450" y="108" fill="#4ade80">EXP  -  time rung, no seal</text>
         <text x="450" y="146" fill="#86efac">PSPACE = NPSPACE  -  SEALED (Savitch 1970)</text>
       </g>
       <g font-family="system-ui,sans-serif" font-size="10.5" fill="#9aa0b0" text-anchor="middle">
@@ -1085,14 +1085,14 @@
       </g>
     </svg>
     <div style="flex:1 1 240px;min-width:210px;font-size:11px;line-height:1.5;color:#9aa0b0;background:#0b1320;border:1px solid #242836;border-radius:8px;padding:10px 12px">
-      <div style="color:#93c5fd;font-weight:600;margin-bottom:6px">SIDE NOTES</div>
+      <div style="color:#4ade80;font-weight:600;margin-bottom:6px">SIDE NOTES</div>
       <div style="color:#fca5a5">P ⊊ EXP  -  time hierarchy.</div>
       <div style="color:#fca5a5">L ⊊ PSPACE  -  space hierarchy.</div>
       <div style="color:#fca5a5">PSPACE ⊊ EXPSPACE  -  space hierarchy.</div>
       <div style="color:#fca5a5">NP ⊊ NEXPTIME  -  time hierarchy.</div>
       <div style="color:#f0a050">EXP vs PSPACE  -  OPEN.</div>
       <div style="color:#f0a050">EXP vs NEXP  -  OPEN (no time-axis seal).</div>
-      <div style="color:#93c5fd">EH = Σₖ^EXP sits between NEXP and EXPSPACE, analogue of PH inside PSPACE.</div>
+      <div style="color:#4ade80">EH = Σₖ^EXP sits between NEXP and EXPSPACE, analogue of PH inside PSPACE.</div>
       <div style="color:#f0a050">At least one of P⊊NP, NP⊊PSPACE, PSPACE⊊EXP is strict  -  which is open.</div>
       <div style="color:#f0a050">At least one of L⊊NL, NL⊊P, P⊊NP, NP⊊PSPACE is strict  -  which is open.</div>
       <div style="margin-top:8px;color:#86efac">STRATUM A  -  one ground: NEXP, EXP between the EXPSPACE and PSPACE seals.</div>
@@ -1110,20 +1110,20 @@
       <g fill="none" stroke-linejoin="round">
         <ellipse cx="450" cy="245" rx="405" ry="212" stroke="#4ade80" stroke-width="3"/>
         <ellipse cx="450" cy="245" rx="405" ry="212" stroke="#4ade80" stroke-width="1" opacity="0.5" transform="translate(0,5)"/>
-        <ellipse cx="450" cy="245" rx="320" ry="166" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="7 5"/>
+        <ellipse cx="450" cy="245" rx="320" ry="166" stroke="#2dd4bf" stroke-width="1.8" stroke-dasharray="7 5"/>
         <ellipse cx="450" cy="245" rx="275" ry="143" stroke="#6b7280" stroke-width="1.4"/>
         <ellipse cx="450" cy="245" rx="235" ry="122" stroke="#9a9aba" stroke-width="1.4"/>
-        <ellipse cx="450" cy="245" rx="200" ry="104" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="7 5"/>
+        <ellipse cx="450" cy="245" rx="200" ry="104" stroke="#2dd4bf" stroke-width="1.8" stroke-dasharray="7 5"/>
         <ellipse cx="450" cy="245" rx="165" ry="86" stroke="#9a9aba" stroke-width="1.4"/>
         <ellipse cx="450" cy="245" rx="120" ry="60" stroke="#f0a050" stroke-width="1.8" stroke-dasharray="7 5"/>
-        <ellipse cx="450" cy="245" rx="62" ry="28" stroke="#60a5fa" stroke-width="1.6"/>
+        <ellipse cx="450" cy="245" rx="62" ry="28" stroke="#2dd4bf" stroke-width="1.6"/>
       </g>
-      <g font-family="system-ui,sans-serif" font-size="11" fill="#93c5fd" text-anchor="middle">
+      <g font-family="system-ui,sans-serif" font-size="11" fill="#4ade80" text-anchor="middle">
         <text x="450" y="44" fill="#86efac">PSPACE = NPSPACE  -  SEALED: STRATUM B, ONE GROUND</text>
-        <text x="450" y="88" fill="#93c5fd">NP  -  time rung</text>
+        <text x="450" y="88" fill="#4ade80">NP  -  time rung</text>
         <text x="450" y="112">polyL = ∪ₖ DSPACE(logᵏ n)</text>
         <text x="450" y="136">DSPACE(log³ n)</text>
-        <text x="450" y="156" fill="#93c5fd">P  -  time rung</text>
+        <text x="450" y="156" fill="#4ade80">P  -  time rung</text>
         <text x="450" y="176" fill="#f0a050">DSPACE(log² n)  -  Savitch lands here</text>
         <text x="450" y="200" fill="#fca5a5">NL = NSPACE(log n)</text>
         <text x="450" y="232">L = DSPACE(log n)</text>
@@ -1135,13 +1135,13 @@
       </g>
     </svg>
     <div style="flex:1 1 240px;min-width:210px;font-size:11px;line-height:1.5;color:#9aa0b0;background:#0b1320;border:1px solid #242836;border-radius:8px;padding:10px 12px">
-      <div style="color:#93c5fd;font-weight:600;margin-bottom:6px">SIDE NOTES</div>
+      <div style="color:#4ade80;font-weight:600;margin-bottom:6px">SIDE NOTES</div>
       <div style="color:#fca5a5">OPEN SEAM: DSPACE(log n) = NSPACE(log n) ?  -  directed reachability is NL-complete.</div>
       <div style="color:#fca5a5">Savitch: NL ⊆ L²  -  log n → log² n lands inside B.</div>
       <div style="color:#86efac">SEALED: PSPACE = NPSPACE; EXPSPACE = NEXPSPACE.</div>
       <div style="color:#f0a050">NL = coNL by complement (Immerman - Szelepcsényi).</div>
-      <div style="color:#93c5fd">Time chain inside PSPACE: L ⊆ NL ⊆ P ⊆ NP ⊆ PH  -  no seal.</div>
-      <div style="color:#93c5fd">P ⊊ EXP proved; EXP vs NEXP still open.</div>
+      <div style="color:#4ade80">Time chain inside PSPACE: L ⊆ NL ⊆ P ⊆ NP ⊆ PH  -  no seal.</div>
+      <div style="color:#4ade80">P ⊊ EXP proved; EXP vs NEXP still open.</div>
       <div style="margin-top:8px;color:#fdba74">Within a chain containment is proved; across the two kinds it is not.</div>
     </div>
   </div>
@@ -1156,13 +1156,13 @@
       <rect x="40" y="20" width="820" height="130" rx="12" fill="#1a1d27" stroke="#4ade80" stroke-width="3"/>
       <text x="60" y="42" font-size="12" fill="#86efac">STRATUM A  -  ground: EXPSPACE = NEXPSPACE  ·  SEALED</text>
       <circle cx="806" cy="40" r="11" fill="#0f1117" stroke="#4ade80" stroke-width="2"/><text x="806" y="44" text-anchor="middle" font-size="11" fill="#86efac">G</text>
-      <g font-size="10.5" fill="#93c5fd">
-        <rect x="70" y="58" width="170" height="28" rx="5" fill="#0f1117" stroke="#60a5fa" stroke-dasharray="6 4"/><text x="80" y="77">NEXP  -  time</text>
-        <rect x="252" y="58" width="170" height="28" rx="5" fill="#0f1117" stroke="#60a5fa" stroke-dasharray="6 4"/><text x="262" y="77">EXP  -  time</text>
+      <g font-size="10.5" fill="#4ade80">
+        <rect x="70" y="58" width="170" height="28" rx="5" fill="#0f1117" stroke="#2dd4bf" stroke-dasharray="6 4"/><text x="80" y="77">NEXP  -  time</text>
+        <rect x="252" y="58" width="170" height="28" rx="5" fill="#0f1117" stroke="#2dd4bf" stroke-dasharray="6 4"/><text x="262" y="77">EXP  -  time</text>
         <rect x="434" y="58" width="170" height="28" rx="5" fill="#0f1117" stroke="#6b7280"/><text x="444" y="77">E = DTIME(2^O(n))</text>
         <rect x="616" y="58" width="170" height="28" rx="5" fill="#0f1117" stroke="#6b7280"/><text x="626" y="77">NE</text>
         <rect x="70" y="94" width="220" height="28" rx="5" fill="#0f1117" stroke="#6b7280"/><text x="80" y="113">ESPACE = DSPACE(2^O(n))</text>
-        <rect x="302" y="94" width="220" height="28" rx="5" fill="#0f1117" stroke="#60a5fa" stroke-dasharray="6 4"/><text x="312" y="113">Σₖ^EXP / EH  -  time</text>
+        <rect x="302" y="94" width="220" height="28" rx="5" fill="#0f1117" stroke="#2dd4bf" stroke-dasharray="6 4"/><text x="312" y="113">Σₖ^EXP / EH  -  time</text>
         <rect x="534" y="94" width="220" height="28" rx="5" fill="#0f1117" stroke="#6b7280"/><text x="544" y="113">DSPACE(2^{n^k}) ladder</text>
       </g>
       <text x="70" y="138" font-size="10" fill="#9aa0b0">blue dashed = time rungs (no seal) · grey = space rungs · ESPACE=NESPACE sealed by Savitch</text>
@@ -1170,7 +1170,7 @@
       <rect x="40" y="162" width="820" height="228" rx="12" fill="#1a1d27" stroke="#4ade80" stroke-width="3"/>
       <text x="60" y="184" font-size="12" fill="#86efac">STRATUM B  -  ground: PSPACE = NPSPACE  ·  SEALED (Savitch 1970)</text>
       <circle cx="806" cy="182" r="11" fill="#0f1117" stroke="#4ade80" stroke-width="2"/><text x="806" y="186" text-anchor="middle" font-size="11" fill="#86efac">G</text>
-      <g font-size="10.5" fill="#93c5fd">
+      <g font-size="10.5" fill="#4ade80">
         <rect x="70" y="202" width="150" height="28" rx="5" fill="#0f1117" stroke="#6a6a8a"/><text x="80" y="221">PH</text>
         <rect x="232" y="202" width="150" height="28" rx="5" fill="#0f1117" stroke="#6a6a8a"/><text x="242" y="221">NP</text>
         <rect x="394" y="202" width="150" height="28" rx="5" fill="#0f1117" stroke="#6a6a8a"/><text x="404" y="221">P</text>
@@ -1181,16 +1181,16 @@
       <text x="630" y="222" font-size="10" fill="#9aa0b0">PH, NP, P = time rungs</text>
       <text x="630" y="260" font-size="10" fill="#9aa0b0">polyL, log³, log² = space rungs</text>
       <text x="70" y="292" font-size="10.5" fill="#9aa0b0">ALL six sit inside the PSPACE seal  -  one ground, no seal among them</text>
-      <text x="70" y="316" font-size="10.5" fill="#93c5fd">Savitch lands in DSPACE(log² n)  -  the gap stays inside stratum B</text>
-      <text x="70" y="340" font-size="10.5" fill="#93c5fd">zoom 2 (1b) draws exactly these rungs nested inside PSPACE = NPSPACE</text>
+      <text x="70" y="316" font-size="10.5" fill="#4ade80">Savitch lands in DSPACE(log² n)  -  the gap stays inside stratum B</text>
+      <text x="70" y="340" font-size="10.5" fill="#4ade80">zoom 2 (1b) draws exactly these rungs nested inside PSPACE = NPSPACE</text>
       <text x="70" y="370" font-size="10.5" fill="#c084fc">Savitch's seal is the atom handed down from Stratum A</text>
       <text x="70" y="390" font-size="10" fill="#9aa0b0">also here (not drawn): PH, coNP, PP, #P, BPP, NC, P/poly  -  see overlap lens</text>
 
       <rect x="40" y="402" width="820" height="120" rx="12" fill="#1a160e" stroke="#f0a050" stroke-width="2.5" stroke-dasharray="9 6"/>
       <text x="60" y="424" font-size="12" fill="#fdba74">STRATUM C  -  suspected seal: DSPACE(log n) = NSPACE(log n) ?  ·  NOT CERTIFIED (open)</text>
       <circle cx="806" cy="422" r="11" fill="#0f1117" stroke="#f0a050" stroke-width="2"/><text x="806" y="426" text-anchor="middle" font-size="11" fill="#fdba74">G?</text>
-      <g font-size="10.5" fill="#93c5fd">
-        <rect x="70" y="442" width="210" height="28" rx="5" fill="#0f1117" stroke="#60a5fa"/><text x="80" y="461">L = DSPACE(log n)</text>
+      <g font-size="10.5" fill="#4ade80">
+        <rect x="70" y="442" width="210" height="28" rx="5" fill="#0f1117" stroke="#2dd4bf"/><text x="80" y="461">L = DSPACE(log n)</text>
         <rect x="292" y="442" width="210" height="28" rx="5" fill="#0f1117" stroke="#f0a050" stroke-dasharray="5 3"/><text x="302" y="461">NL = NSPACE(log n)</text>
       </g>
       <text x="520" y="461" font-size="10.5" fill="#fca5a5">the suspected pair  -  if it seals, C closes</text>
@@ -1214,22 +1214,22 @@
   <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
     <svg viewBox="0 0 900 290" role="img" aria-label="state structure state chain" style="flex:2 1 560px;min-width:0">
       <g font-family="system-ui,sans-serif" font-size="11">
-        <rect x="40" y="40" width="220" height="60" rx="10" fill="#1a1d27" stroke="#60a5fa" stroke-width="2"/>
-        <text x="150" y="66" text-anchor="middle" fill="#93c5fd">TIME  -  a STATE</text>
-        <text x="150" y="86" text-anchor="middle" fill="#93c5fd">P · NP · EXP · NEXP</text>
+        <rect x="40" y="40" width="220" height="60" rx="10" fill="#1a1d27" stroke="#2dd4bf" stroke-width="2"/>
+        <text x="150" y="66" text-anchor="middle" fill="#4ade80">TIME  -  a STATE</text>
+        <text x="150" y="86" text-anchor="middle" fill="#4ade80">P · NP · EXP · NEXP</text>
         <rect x="340" y="40" width="220" height="60" rx="10" fill="#1a160e" stroke="#f0a050" stroke-width="2" stroke-dasharray="7 5"/>
         <text x="450" y="66" text-anchor="middle" fill="#fdba74">STRUCTURE  -  between</text>
-        <text x="450" y="86" text-anchor="middle" fill="#93c5fd">spectrum · gradient · network</text>
+        <text x="450" y="86" text-anchor="middle" fill="#4ade80">spectrum · gradient · network</text>
         <rect x="640" y="40" width="220" height="60" rx="10" fill="#1a1d27" stroke="#4ade80" stroke-width="2"/>
         <text x="750" y="66" text-anchor="middle" fill="#86efac">SPACE  -  a STATE</text>
-        <text x="750" y="86" text-anchor="middle" fill="#93c5fd">L · NL · polyL · PSPACE</text>
+        <text x="750" y="86" text-anchor="middle" fill="#4ade80">L · NL · polyL · PSPACE</text>
         <g stroke="#9aa0b0" stroke-width="1.6" fill="none">
           <path d="M 260 70 L 340 70"/><path d="M 254 65 L 260 70 L 254 75"/>
           <path d="M 560 70 L 640 70"/><path d="M 554 65 L 560 70 L 554 75"/>
         </g>
         <text x="450" y="128" text-anchor="middle" font-size="10.5" fill="#c084fc">Fig 13 :76  -  a gradient over space and one over time are DIFFERENT terms</text>
         <text x="450" y="146" text-anchor="middle" font-size="10.5" fill="#c084fc">because which state it is bonded to is part of what it is.</text>
-        <g font-size="10.5" fill="#93c5fd">
+        <g font-size="10.5" fill="#4ade80">
           <text x="60" y="184">spectrum = ordering of bounds (L ⊂ L² ⊂ L³ ⊂ polyL ⊂ PSPACE)</text>
           <text x="60" y="206">gradient = spendable difference (Savitch square log n → log² n; the round-trip gap)</text>
           <text x="60" y="228">network = reductions and influence travelling between problems</text>
@@ -1238,7 +1238,7 @@
       </g>
     </svg>
     <div style="flex:1 1 240px;min-width:210px;font-size:11px;line-height:1.5;color:#9aa0b0;background:#0b1320;border:1px solid #242836;border-radius:8px;padding:10px 12px">
-      <div style="color:#93c5fd;font-weight:600;margin-bottom:6px">THE SIX TERMS (Fig 13)</div>
+      <div style="color:#4ade80;font-weight:600;margin-bottom:6px">THE SIX TERMS (Fig 13)</div>
       <div>STATES  -  what a system is at a moment: space, time, energy.</div>
       <div>STRUCTURES  -  how those quantities are arranged: spectrum, gradient, network.</div>
       <div style="margin-top:8px;color:#86efac">Each step acts on one kind and yields the other; that alternation is the recursion (Fig 13 :29-32).</div>
@@ -1262,21 +1262,21 @@
       <text x="450" y="420" text-anchor="middle" fill="#f0a050" font-size="11">log</text>
 
       <!-- ===== TIME LANE (left) ===== -->
-      <text x="150" y="96" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="600">TIME  -  a state</text>
-      <circle cx="150" cy="150" r="28" fill="#1a1d27" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="6 4"/>
-      <text x="150" y="154" text-anchor="middle" fill="#93c5fd">EXP</text>
-      <circle cx="300" cy="150" r="28" fill="#1a1d27" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="6 4"/>
-      <text x="300" y="154" text-anchor="middle" fill="#93c5fd">NEXP</text>
-      <circle cx="150" cy="300" r="28" fill="#1a1d27" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="6 4"/>
-      <text x="150" y="304" text-anchor="middle" fill="#93c5fd">P</text>
-      <circle cx="300" cy="300" r="28" fill="#1a1d27" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="6 4"/>
-      <text x="300" y="304" text-anchor="middle" fill="#93c5fd">NP</text>
-      <circle cx="150" cy="390" r="24" fill="#1a1d27" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="5 4"/>
-      <text x="150" y="394" text-anchor="middle" fill="#93c5fd">BPP</text>
-      <circle cx="300" cy="390" r="24" fill="#1a1d27" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="5 4"/>
-      <text x="300" y="394" text-anchor="middle" fill="#93c5fd">coNP</text>
-      <circle cx="225" cy="225" r="26" fill="#1a1d27" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="5 4"/>
-      <text x="225" y="229" text-anchor="middle" fill="#93c5fd">PH</text>
+      <text x="150" y="96" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="600">TIME  -  a state</text>
+      <circle cx="150" cy="150" r="28" fill="#1a1d27" stroke="#2dd4bf" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <text x="150" y="154" text-anchor="middle" fill="#4ade80">EXP</text>
+      <circle cx="300" cy="150" r="28" fill="#1a1d27" stroke="#2dd4bf" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <text x="300" y="154" text-anchor="middle" fill="#4ade80">NEXP</text>
+      <circle cx="150" cy="300" r="28" fill="#1a1d27" stroke="#2dd4bf" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <text x="150" y="304" text-anchor="middle" fill="#4ade80">P</text>
+      <circle cx="300" cy="300" r="28" fill="#1a1d27" stroke="#2dd4bf" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <text x="300" y="304" text-anchor="middle" fill="#4ade80">NP</text>
+      <circle cx="150" cy="390" r="24" fill="#1a1d27" stroke="#2dd4bf" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <text x="150" y="394" text-anchor="middle" fill="#4ade80">BPP</text>
+      <circle cx="300" cy="390" r="24" fill="#1a1d27" stroke="#2dd4bf" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <text x="300" y="394" text-anchor="middle" fill="#4ade80">coNP</text>
+      <circle cx="225" cy="225" r="26" fill="#1a1d27" stroke="#2dd4bf" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <text x="225" y="229" text-anchor="middle" fill="#4ade80">PH</text>
 
       <!-- ===== SPACE LANE (right) ===== -->
       <text x="700" y="96" text-anchor="middle" fill="#86efac" font-size="11" font-weight="600">SPACE  -  a state</text>
@@ -1286,8 +1286,8 @@
       <circle cx="700" cy="300" r="34" fill="#1a1d27" stroke="#4ade80" stroke-width="3"/>
       <text x="700" y="296" text-anchor="middle" fill="#86efac">PSPACE</text>
       <text x="700" y="312" text-anchor="middle" fill="#86efac">= NPSPACE</text>
-      <circle cx="630" cy="400" r="24" fill="#1a1d27" stroke="#60a5fa" stroke-width="1.8"/>
-      <text x="630" y="404" text-anchor="middle" fill="#93c5fd">L</text>
+      <circle cx="630" cy="400" r="24" fill="#1a1d27" stroke="#2dd4bf" stroke-width="1.8"/>
+      <text x="630" y="404" text-anchor="middle" fill="#4ade80">L</text>
       <circle cx="775" cy="400" r="24" fill="#1a1d27" stroke="#f0a050" stroke-width="2" stroke-dasharray="6 4"/>
       <text x="775" y="404" text-anchor="middle" fill="#fdba74">NL</text>
       <ellipse cx="700" cy="400" rx="105" ry="58" fill="none" stroke="#f0a050" stroke-width="1.5" stroke-dasharray="8 6"/>
@@ -1368,13 +1368,13 @@
     <rect x="30" y="30" width="840" height="400" rx="18" fill="none" stroke="#6a6a8a" stroke-width="1.6"/>      <text x="40" y="802" fill="#fca5a5" font-size="10.5">RECURSIVE CUT (run 179): the cheapest edge into the print chain runs through NP=coNP? - the only open row with a proved seal one notch away (complement seal at poly/exp); the missing step is QUANTITATIVE.</text>
       <text x="40" y="824" fill="#9aa0b0" font-size="10.5">THE RECURSION: shape - ground-check - residual - re-shape; stop only when the ground certifies (indiscernibility is not identity - the record keeps the stop honest).</text>
       
-    <text x="48" y="52" font-family="system-ui,sans-serif" font-size="12" fill="#93c5fd">PSPACE (PH ⊆ PSPACE; PP ⊆ PSPACE)</text>
+    <text x="48" y="52" font-family="system-ui,sans-serif" font-size="12" fill="#4ade80">PSPACE (PH ⊆ PSPACE; PP ⊆ PSPACE)</text>
     <ellipse cx="450" cy="245" rx="330" ry="160" fill="none" stroke="#c084fc" stroke-width="1.6"/>
     <text x="450" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#c084fc">PH  (Σ₂ ∩ Π₂ level marked by BPP)</text>
     <ellipse cx="370" cy="250" rx="185" ry="120" fill="none" stroke="#4ade80" stroke-width="1.8"/>
-    <ellipse cx="530" cy="250" rx="185" ry="120" fill="none" stroke="#60a5fa" stroke-width="1.8"/>
+    <ellipse cx="530" cy="250" rx="185" ry="120" fill="none" stroke="#2dd4bf" stroke-width="1.8"/>
     <text x="300" y="145" font-family="system-ui,sans-serif" font-size="12" fill="#86efac">NP = Σ₁</text>
-    <text x="600" y="145" font-family="system-ui,sans-serif" font-size="12" fill="#93c5fd">coNP = Π₁</text>
+    <text x="600" y="145" font-family="system-ui,sans-serif" font-size="12" fill="#4ade80">coNP = Π₁</text>
     <ellipse cx="450" cy="250" rx="62" ry="44" fill="none" stroke="#f0a050" stroke-width="1.6" stroke-dasharray="5 4"/>
     <text x="450" y="256" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#fdba74">P ⊆ NP∩coNP</text>
     <ellipse cx="450" cy="345" rx="100" ry="38" fill="none" stroke="#86efac" stroke-width="1.6"/>
