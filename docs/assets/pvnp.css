@@ -43,7 +43,7 @@
 
 /* ── Shared left sidebar navigation (injected into every page) ── */
 :root {
-  --pvnp-nav-w: 208px;
+  --pvnp-nav-w: 300px;
   --pvnp-nav-w-c: 54px;
 }
 .pvnp-sidebar, .pvnp-sidebar *, .pvnp-hamburger, .pvnp-sidebar-backdrop, .pvnp-statusbar, .pvnp-doc, .pvnp-hub { box-sizing: border-box; }
@@ -62,7 +62,7 @@
 .pvnp-sidebar .brand {
   display: flex; align-items: center; gap: 8px;
   font-weight: 700; font-size: 0.9rem; color: var(--accent);
-  text-decoration: none; padding: 4px 10px 12px; white-space: nowrap;
+  text-decoration: none; padding: 4px 10px 12px;
 }
 .pvnp-sidebar .brand:hover { color: var(--accent-hover); }
 .pvnp-sidebar .brand .brand-mark {
@@ -75,7 +75,7 @@
   display: flex; align-items: center; gap: 9px;
   color: var(--text-secondary); text-decoration: none;
   font-size: 0.79rem; padding: 7px 10px; border-radius: var(--radius-sm);
-  white-space: nowrap; transition: var(--transition);
+  overflow-wrap: break-word; word-break: break-word; transition: var(--transition);
 }
 .pvnp-sidebar .navlink .ico { width: 16px; flex: 0 0 16px; text-align: center; color: var(--text-muted); font-size: 0.82rem; }
 .pvnp-sidebar .navlink:hover { background: var(--bg-hover); color: var(--text-primary); }
@@ -473,10 +473,11 @@ details.pvnp-sub > a:hover { color: #e5e7eb; background: rgba(148, 163, 184, 0.0
 
 /* the subnav: a darker panel, consistent spacing, no default link styling */
 .pvnp-sidebar details.pvnp-sub {
-  background: rgba(0, 0, 0, 0.42);
-  border-radius: 8px;
-  margin: 3px 6px;
-  padding: 2px 0;
+  background: rgba(0, 0, 0, 0.5) !important;
+  border-radius: 8px !important;
+  margin: 3px 6px !important;
+  padding: 2px 0 !important;
+  display: block !important;
 }
 .pvnp-sidebar details.pvnp-sub > summary {
   display: flex; align-items: center;
@@ -491,10 +492,11 @@ details.pvnp-sub > a:hover { color: #e5e7eb; background: rgba(148, 163, 184, 0.0
 }
 .pvnp-sidebar details.pvnp-sub[open] > summary::before { content: '\25BE'; }
 .pvnp-sidebar details.pvnp-sub > a {
-  display: flex; align-items: center;
-  padding: 6px 10px 6px 26px; margin: 0;
-  font-size: 0.79rem; color: #cbd5e1; text-decoration: none;
-  border-left: none; white-space: nowrap;
+  display: block !important;
+  padding: 6px 10px 6px 26px !important; margin: 0 !important;
+  font-size: 0.79rem; color: #cbd5e1 !important; text-decoration: none !important;
+  border-left: none;
+  overflow-wrap: break-word; word-break: break-word;
   transition: background 0.15s ease, color 0.15s ease;
 }
 .pvnp-sidebar details.pvnp-sub > a:hover {

@@ -26,7 +26,11 @@ th { background: #1e293b; color: #e5e7eb; }
 input { padding: 4px 8px; width: 320px; margin: 0.5em 0; background: #0f172a; color: #e5e7eb; border: 1px solid #334155; border-radius: 4px; }
 .note { background: #271a03; padding: 8px 12px; border-left: 4px solid #eab308; color: #fde68a; }
 .hero { background: #04150a; padding: 16px 20px; border: 2px solid #16a34a; font-size: 1.1em; color: #bbf7d0; }
-.verbatim { background: #04150a; padding: 12px 16px; border-left: 4px solid #16a34a; color: #bbf7d0; }
+.verbatim { background: #04150a; padding: 12px 16px; border-left: 4px solid #16a34a; color: #bbf7d0; font-style: italic; }
+h3 { color: #4ade80; }
+.payload { background: #04150a; padding: 14px 18px; border: 2px solid #16a34a; font-size: 1.05em; color: #bbf7d0; }
+.reverse { color: #94a3b8; }
+
 a { color: #7dd3fc; }
 i { color: #94a3b8; }
 </style>"""
