@@ -430,7 +430,7 @@ html.pvnp-collapsed .pvnp-doc { width: calc(93.5vw - var(--pvnp-nav-w-c, 56px));
 
 
 /* squarish cards, viewport-based; text clamped with a CSS ellipsis */
-.card { overflow: hidden; align-self: start; }
+.card { overflow: hidden; }
 .card p {
   display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical;
   overflow: hidden; text-overflow: ellipsis;
