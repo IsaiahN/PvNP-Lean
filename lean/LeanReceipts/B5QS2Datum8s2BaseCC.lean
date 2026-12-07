@@ -8,12 +8,16 @@ import LeanReceipts.B5QS2Datum8s2BaseCR1
 import LeanReceipts.B5QS2Datum8s2BaseCR1b
 import LeanReceipts.B5QS2Datum8s2BaseCR1c
 import LeanReceipts.B5QS2Datum8s2BaseCR1d1a
-import LeanReceipts.B5QS2Datum8s2BaseCS0
-import LeanReceipts.B5QS2Datum8s2BaseCS1
-import LeanReceipts.B5QS2Datum8s2BaseCS2
-import LeanReceipts.B5QS2Datum8s2BaseCS3
-import LeanReceipts.B5QS2Datum8s2BaseCS4
-import LeanReceipts.B5QS2Datum8s2BaseCS5
+import LeanReceipts.B5QS2Datum8s2BaseCSw0
+import LeanReceipts.B5QS2Datum8s2BaseCSw1
+import LeanReceipts.B5QS2Datum8s2BaseCSw2
+import LeanReceipts.B5QS2Datum8s2BaseCSw3
+import LeanReceipts.B5QS2Datum8s2BaseCSw4
+import LeanReceipts.B5QS2Datum8s2BaseCSw5
+import LeanReceipts.B5QS2Datum8s2BaseCSw6
+import LeanReceipts.B5QS2Datum8s2BaseCSw7
+import LeanReceipts.B5QS2Datum8s2BaseCSw8
+import LeanReceipts.B5QS2Datum8s2BaseCSw9
 import LeanReceipts.B5QS2Datum8s2BaseCR2
 
 /- B5QS2Datum8s2BaseCC: the LADDER's chain (the chunked recovery's
