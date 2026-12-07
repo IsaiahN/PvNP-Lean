@@ -75,7 +75,6 @@ theorem packingcert_s2 : PackingCert 2 := by
   · exact off2_unsat
   · have hl3 : onPts2.length = 3 := rfl
     have hl2 : offPts2.length = 2 := rfl
-    rw [List.length_append, hl3, hl2]
     omega
   · intro t htl hoff
     have hrfl : loadG onPts2 onWts2 t = load2 t := rfl

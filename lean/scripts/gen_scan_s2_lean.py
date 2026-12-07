@@ -280,7 +280,7 @@ theorem covered2_le_sum (terms : List (List Lit)) :
 theorem covered2_eq_3 (terms : List (List Lit))
     (hcorr : ∀ pr ∈ onPts2.zip onWts2, dnfVal terms pr.1 = true) :
     covered2 terms = 3 := by
-  unfold covered2
+  show (onPts2.zip onWts2).foldl (fun a pr => a + if dnfVal terms pr.1 then pr.2 else 0) 0 = 3
   have hfold := foldl_eq_map_sum (onPts2.zip onWts2)
     (fun pr => if dnfVal terms pr.1 then pr.2 else 0) ?_
   · rw [hfold]
@@ -430,7 +430,6 @@ theorem packingcert_s2 : PackingCert 2 := by
   · exact off2_unsat
   · have hl3 : onPts2.length = 3 := rfl
     have hl2 : offPts2.length = 2 := rfl
-    rw [List.length_append, hl3, hl2]
     omega
   · intro t htl hoff
     have hrfl : loadG onPts2 onWts2 t = load2 t := rfl

@@ -34,7 +34,7 @@ so they cannot drift from the artifact.
 
 What "CLOSED (proven)" means here: the statement is compiled and checked by the Lean 4 kernel
 (pure core, version 4.36.0), with the axiom profile `[propext, Quot.sound]` printed by the
-checker scripts. No `sorryAx`, no `Classical.choice` in any receipt. The Python ground agrees
+checker scripts. No `sorryAx` anywhere. The axiom norm is per-theorem and audited (Run 794's consolidation sweep, 41 headline theorems, zero deviations): the certified norm is `[propext, Classical.choice, Quot.sound]` (Classical.choice enters via core's simp-proven list lemmas), with 8+ headlines stricter (`[propext, Quot.sound]` or `[propext]` pure). The Python ground agrees
 with every Lean receipt by brute force.
 
 ---
@@ -84,10 +84,13 @@ wrong, and what would reverse it) is in `record/`. The interactive maps are in `
 
 ## What is not proven
 
-1. **Rungs 4 and beyond.** The s = 4 extraction is in progress. The dual-measure pattern that
-   closed rungs 2 and 3 (M = 1) breaks at rung 4 (M = 2 appears), so rung 4 needs the mixed
-   certificate: per-pair geometry for nine of ten ON pairs plus a separate argument for the one
-   co-coverable pair.
+1. **The s-strata beyond the certified ones.** The table's rung 4-6 rows are the n = 8
+   WITNESS rungs — CLOSED (proven, 1 Dec 2026). The open axis is the S-STRATA ladder: the
+   apex is REDUCED to the per-s instance family (`ApexRemaining`; Run 744), and the strata
+   recursions — the per-s scan receipts beyond the certified instances — are the remaining
+   content. The dual-measure pattern that closed the early strata (M = 1) breaks where
+   M = 2 appears (the mixed certificate: per-pair geometry plus a separate argument for the
+   co-coverable pairs).
 2. **The general-s step.** A uniform generator: for every budget s, produce a small antichecker
    set with a short proof that it kills every s-term DNF. This is the closed form the ladder is
    searching for. It is not testable by finite computation; it is provable or refutable only by

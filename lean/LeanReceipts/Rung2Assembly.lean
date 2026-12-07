@@ -153,7 +153,7 @@ theorem covered2_le_sum (terms : List (List Lit)) :
 theorem covered2_eq_3 (terms : List (List Lit))
     (hcorr : ∀ pr ∈ onPts2.zip onWts2, dnfVal terms pr.1 = true) :
     covered2 terms = 3 := by
-  unfold covered2
+  show (onPts2.zip onWts2).foldl (fun a pr => a + if dnfVal terms pr.1 then pr.2 else 0) 0 = 3
   have hfold := foldl_eq_map_sum (onPts2.zip onWts2)
     (fun pr => if dnfVal terms pr.1 then pr.2 else 0) ?_
   · rw [hfold]

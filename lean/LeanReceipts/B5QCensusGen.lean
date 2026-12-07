@@ -46,7 +46,11 @@ never decided here.
 
 THE DECIDE-COST MAP (before the first compile - the discipline):
 - the two generator defs + the step function: 0 decides (never decided;
-  no #eval of the recursion in this file);
+  no #eval of the recursion in this file); the step's condition is the
+  hand-rolled Bool membership (section 0.5) - computable, zero instance
+  touches;
+- the choice-free substrate (censusBeqB/censusRowEqB/censusRowMemB + six
+  bridges): 0 decides (structural inductions, cases, simp over defuns);
 - censusGenStep_mem_of / censusGenStep_sound: 0 (split + mem lemmas);
 - the four recursion invariants (sound/cov/mono/lengths): 0 (structural
   inductions);
@@ -97,13 +101,110 @@ points + p8) - the generated family's uniform-length invariant. -/
 theorem censusRowAt_len (i : Nat) : (censusRowAt i).length = 16 := by
   simp [censusRowAt, censusRow8s2, cert8s2]
 
+/-! ### 0.5 THE CHOICE-FREE ROW EQUALITY AND MEMBERSHIP (the step's
+condition's substrate). MEASURED HAZARD (probes 3-5, logs cgens_probe3/
+probe4/probe5*.log): on this toolchain the PROP-membership decidability
+for `List (List Bool)` (`List.instDecidableMemOfLawfulBEq`) and even
+`beq_iff_eq` over `List Bool` (the LawfulBEq chain) elaborate CLASSICALLY
+- any by_cases/if_pos/decide touching them pulls Classical.choice into an
+otherwise structural lemma (probe3: a content-free `by_cases` on
+`r ∈ l` carries [propext, Classical.choice, Quot.sound]). The mint
+therefore hand-rolls the Bool equality and Bool membership as defuns and
+bridges them to `List.Mem` structurally - the certified chain's profiles
+are [propext]-pure (probe5: all eight lemmas choice-free). -/
+
+/-- The Bool equality defun (hand-rolled; no LawfulBEq touch). -/
+def censusBeqB (a b : Bool) : Bool :=
+  match a, b with
+  | true, true => true
+  | false, false => true
+  | _, _ => false
+
+theorem censusBeqB_true (a b : Bool) (h : censusBeqB a b = true) : a = b := by
+  cases a with
+  | true =>
+      cases b with
+      | true => rfl
+      | false => exact absurd h (by simp [censusBeqB])
+  | false =>
+      cases b with
+      | true => exact absurd h (by simp [censusBeqB])
+      | false => rfl
+
+theorem censusBeqB_self (a : Bool) : censusBeqB a a = true := by cases a <;> rfl
+
+/-- The rows' Bool equality defun (hand-rolled; element-wise over
+censusBeqB). -/
+def censusRowEqB : List Bool → List Bool → Bool
+  | [], [] => true
+  | [], _ :: _ => false
+  | _ :: _, [] => false
+  | a :: as, b :: bs => censusBeqB a b && censusRowEqB as bs
+
+theorem censusRowEqB_true (r y : List Bool) (h : censusRowEqB r y = true) : r = y := by
+  revert h y
+  induction r with
+  | nil =>
+      intro y h
+      cases y with
+      | nil => rfl
+      | cons b bs => simp only [censusRowEqB] at h; simp at h
+  | cons a as ih =>
+      intro y h
+      cases y with
+      | nil => simp only [censusRowEqB] at h; simp at h
+      | cons b bs =>
+          simp only [censusRowEqB, Bool.and_eq_true] at h
+          obtain ⟨h1, h2⟩ := h
+          rw [censusBeqB_true a b h1, ih bs h2]
+
+theorem censusRowEqB_refl (l : List Bool) : censusRowEqB l l = true := by
+  induction l with
+  | nil => rfl
+  | cons a as ih => simp only [censusRowEqB, censusBeqB_self, ih, Bool.true_and]
+
+theorem censusRowEqB_of_eq (r y : List Bool) (h : r = y) : censusRowEqB r y = true := by
+  rw [h]
+  exact censusRowEqB_refl y
+
+/-- The rows' Bool membership defun (over censusRowEqB; computable
+throughout). -/
+def censusRowMemB (r : List Bool) : List (List Bool) → Bool
+  | [] => false
+  | y :: ys => censusRowEqB r y || censusRowMemB r ys
+
+/-- The bridge: the Bool defun's true is membership. -/
+theorem censusRowMemB_true (r : List Bool) (l : List (List Bool))
+    (h : censusRowMemB r l = true) : r ∈ l := by
+  induction l with
+  | nil => simp only [censusRowMemB] at h; simp at h
+  | cons y ys ih =>
+      simp only [censusRowMemB, Bool.or_eq_true] at h
+      rcases h with h | h
+      · rw [censusRowEqB_true r y h]
+        exact List.mem_cons_self
+      · exact List.mem_cons_of_mem _ (ih h)
+
+/-- The bridge: membership is the Bool defun's true. -/
+theorem censusRowMemB_of_mem (r : List Bool) (l : List (List Bool)) (h : r ∈ l) :
+    censusRowMemB r l = true := by
+  induction l with
+  | nil => cases h
+  | cons y ys ih =>
+      rcases List.mem_cons.mp h with he | hys
+      · rw [he]
+        simp only [censusRowMemB, censusRowEqB_refl, Bool.true_or]
+      · simp only [censusRowMemB, Bool.or_eq_true]
+        exact Or.inr (ih hys)
+
 /-! ### 1. THE GENERATOR'S STEP (the first-occurrence insertion) -/
 
 /-- THE GENERATOR'S STEP: the row's first-occurrence insertion - append
 unless already generated (the dedup-in-first-occurrence-order semantics,
-one step at a time). -/
+one step at a time). The condition is the hand-rolled Bool membership
+(the choice-free substrate; see section 0.5). -/
 def censusGenStep (prev : List (List Bool)) (r : List Bool) : List (List Bool) :=
-  if r ∈ prev then prev else prev ++ [r]
+  if censusRowMemB r prev then prev else prev ++ [r]
 
 /-- The step's membership: `x` is in the step iff `x` was already there or
 `x` is the inserted row (the step's exact member semantics). -/
@@ -115,7 +216,7 @@ theorem censusGenStep_mem_of (l : List (List Bool)) (r x : List Bool)
       rcases hx with hm | he
       · exact hm
       · rw [he]
-        exact h
+        exact censusRowMemB_of_mem r l h
   · rcases hx with hm | he
     · exact List.mem_append.mpr (Or.inl hm)
     · exact List.mem_append.mpr (Or.inr (List.mem_singleton.mpr he))
@@ -405,15 +506,25 @@ theorem scan_gates_gen_all (k : Nat) (hk : k ≤ 297) :
 end B5Q
 
 /- The axiom audit (the discipline: every new theorem audited).
-   EXPECTED PROFILES (written BEFORE the compile): every theorem in this
-   file is structural - memberships, splits, inductions, rewrites through
-   landed identities. EXPECTED: empty or [propext] at most (the simp/mem
-   rewrite machinery's own footprint); NO Classical.choice, NO Quot.sound,
-   NO sorryAx, NO ofReduceBool - the mint consumes ZERO classical steps
-   and ZERO new decides. -/
+   EXPECTED PROFILES (written BEFORE the compile, revised after the
+   choice-source measurement - probes 3-5): the structural chain is
+   [propext]-pure or axiom-free (the choice-free substrate of section
+   0.5: the hand-rolled Bool equality/membership, zero instance touches);
+   `censusClass8_len` (a decide) and `censusRowAt_len` (simp over the
+   cert8s2 literal) carry [propext, Quot.sound] (the decide/simp
+   machinery's own kernel footprint - the landed norm). NO Classical
+   .choice anywhere: the mint consumes ZERO classical steps and ZERO new
+   decides. NO sorryAx, NO ofReduceBool. -/
 
 #print axioms B5Q.censusClass8_len
 #print axioms B5Q.censusRowAt_len
+#print axioms B5Q.censusBeqB_true
+#print axioms B5Q.censusBeqB_self
+#print axioms B5Q.censusRowEqB_true
+#print axioms B5Q.censusRowEqB_refl
+#print axioms B5Q.censusRowEqB_of_eq
+#print axioms B5Q.censusRowMemB_true
+#print axioms B5Q.censusRowMemB_of_mem
 #print axioms B5Q.censusGenStep_mem_of
 #print axioms B5Q.censusGenStep_sound
 #print axioms B5Q.censusGenRows_sound
