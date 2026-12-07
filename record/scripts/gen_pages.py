@@ -79,7 +79,7 @@ def gen_index(runs, arows):
         ("premise_owf.html", "Premise 2: One-Way Functions — the foundational question of cryptography"),
         ("premise_ef.html", "Premise 3: EF not p-Bounded — proof complexity's central open problem"),
         ("premise_s12.html", "Premise 4: S1\u2082-Provable Anticheckers — the derivative premise, stated precisely"),
-        ("record.html", "The record browser — 796 stamped runs, filterable"),
+        ("record.html", "The record browser — " + str(len(runs)) + " stamped runs, filterable"),
         ("census.html", "The census — the candidate classes' coverage"),
         ("../record/TETHER_VPVNP_TRANSFER_RECORD.md", "The record (raw) — the downloadable transcript of the work"),
     ]
@@ -94,7 +94,7 @@ def gen_index(runs, arows):
     print("index.html generated")
 
 def gen_record(runs):
-    body = HEAD.replace("{TITLE}", "The Record — 796 stamped runs, filterable").replace("{GEN_DATE}", GEN_DATE)
+    body = HEAD.replace("{TITLE}", "The Record — " + str(len(runs)) + " stamped runs, filterable").replace("{GEN_DATE}", GEN_DATE)
     body += ("<p><b>" + str(len(runs)) + " stamped runs</b> — the full derivation log, rendered "
              "from the record file (the same file as <a href='../record/TETHER_VPVNP_TRANSFER_RECORD.md'>"
              "the raw transcript</a>). Filter by run, keyword, or type.</p>")
