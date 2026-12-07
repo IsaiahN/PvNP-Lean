@@ -216,7 +216,7 @@ theorem censusGenStep_mem_of (l : List (List Bool)) (r x : List Bool)
       rcases hx with hm | he
       · exact hm
       · rw [he]
-        exact censusRowMemB_of_mem r l h
+        exact censusRowMemB_true r l h
   · rcases hx with hm | he
     · exact List.mem_append.mpr (Or.inl hm)
     · exact List.mem_append.mpr (Or.inr (List.mem_singleton.mpr he))
@@ -283,7 +283,7 @@ theorem censusGenRows_cov (k : Nat) : ∀ (j : Nat), j ≤ k →
       split
       · next hc =>
           rcases Nat.eq_or_lt_of_le hj with rfl | hlt
-          · exact hc
+          · exact censusRowMemB_true _ _ hc
           · exact ih j (Nat.le_of_lt_succ hlt)
       · rcases Nat.eq_or_lt_of_le hj with rfl | hlt
         · exact List.mem_append.mpr (Or.inr (List.mem_singleton.mpr rfl))
@@ -506,15 +506,26 @@ theorem scan_gates_gen_all (k : Nat) (hk : k ≤ 297) :
 end B5Q
 
 /- The axiom audit (the discipline: every new theorem audited).
-   EXPECTED PROFILES (written BEFORE the compile, revised after the
-   choice-source measurement - probes 3-5): the structural chain is
-   [propext]-pure or axiom-free (the choice-free substrate of section
-   0.5: the hand-rolled Bool equality/membership, zero instance touches);
-   `censusClass8_len` (a decide) and `censusRowAt_len` (simp over the
-   cert8s2 literal) carry [propext, Quot.sound] (the decide/simp
-   machinery's own kernel footprint - the landed norm). NO Classical
-   .choice anywhere: the mint consumes ZERO classical steps and ZERO new
-   decides. NO sorryAx, NO ofReduceBool. -/
+   MEASURED PROFILE CLASSES (probes 3-6, logs cgens_probe3..probe6.log):
+   1. [propext]-pure: the mint's OWN chain - the choice-free substrate
+      (censusBeqB/censusRowEqB/censusRowMemB + bridges), the step lemmas,
+      censusGenStep_mem_of/sound. ZERO Classical, ZERO Quot.sound.
+   2. [propext, Quot.sound]: the decide/simp/omega-touching theorems
+      (censusClass8_len's decide; censusRowAt_len's simp over the cert8s2
+      literal; the recursion invariants' omega) - the tactic machinery's
+      own kernel footprint, the landed norm.
+   3. [propext, Classical.choice, Quot.sound]: the generated=landed
+      bridge and the scan forall-forms. NAMED SOURCE (probe6): the
+      Classical.choice is NOT minted here - it enters ONLY through the
+      LANDED environment's own membership machinery for eraseDups
+      (List.mem_eraseDups, classical on this toolchain: probe6's
+      memEraseMpr/mpProbe) and the corpus's banked mem_atG - both
+      unavoidable in any bridge through the landed headGroups8s2 (the
+      eraseDups def's own body carries the classical DecidableEq
+      instance: no choice-free route exists through it; probe3's
+      content-free by_cases on `r ∈ l` already carries choice). The
+      corpus's NAMED LEGITIMATE DEPENDENCY (run 694).
+   NO sorryAx, NO ofReduceBool. The mint consumes ZERO new decides. -/
 
 #print axioms B5Q.censusClass8_len
 #print axioms B5Q.censusRowAt_len
