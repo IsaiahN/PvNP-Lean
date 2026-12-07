@@ -7,7 +7,8 @@ import LeanReceipts.B5QS2Datum8s2BaseC0
 import LeanReceipts.B5QS2Datum8s2BaseCR1
 import LeanReceipts.B5QS2Datum8s2BaseCR1b
 import LeanReceipts.B5QS2Datum8s2BaseCR1c
-import LeanReceipts.B5QS2Datum8s2BaseCR1d
+import LeanReceipts.B5QS2Datum8s2BaseCR1d1
+import LeanReceipts.B5QS2Datum8s2BaseCR1d2
 import LeanReceipts.B5QS2Datum8s2BaseCR2
 
 /- B5QS2Datum8s2BaseCC: the LADDER's chain (the chunked recovery's
