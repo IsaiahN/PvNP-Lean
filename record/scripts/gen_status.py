@@ -123,6 +123,8 @@ def integrity_check():
         out = []
         for l in lines[lo:hi]:
             s = l.strip().rstrip(",")
+            if s.endswith("]]"):
+                s = s[:-1]  # the bank block's final row: the outer list close is not data
             if s.startswith("[") and s.endswith("]"):
                 vals = s[1:-1].split(",")
                 if len(vals) == want:
