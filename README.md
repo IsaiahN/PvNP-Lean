@@ -31,7 +31,7 @@ Last updated: 07 Dec 2026, 13:30 (the ASSESSABILITY REFRESH banked - the hub and
 | TASK B1: the EF toy + the EF-vs-Frege toy separation, BOTH SIDES (the extension-free fragment proves no proof of Astar; Classical.choice never spent) | **CLOSED (proven)** | 7 Dec 2026 | 7 Dec 2026 | [ToyEFSep.lean](lean/LeanReceipts/ToyEFSep.lean) |
 | The EF toy's size-separation datum (the eR-tower family: toy-EF scales linearly at 2k+3, kernel-checked; the toy-Frege fragment proves nothing at any depth - the gap is a datum, not just a system fact) | **CLOSED (proven)** | 7 Dec 2026 | 7 Dec 2026 | [ToyEFTower.lean](lean/LeanReceipts/ToyEFTower.lean) |
 | The S1_2 toy artifact (the toy bounded-arithmetic theory: 13 constructors incl. axBInd - the bounded-induction schema as the S1_2's defining rule - plus the soundness and the first derivation instances) | **CLOSED (proven)** | 7 Dec 2026 | 7 Dec 2026 | [ToyS12.lean](lean/LeanReceipts/ToyS12.lean) |
-| The premise builders' toy artifacts (E-hardness Run 800; EF Run 811; S1_2 Run 814c; OWF Run 821) - each advances its premise NAME + TOY ARTIFACT, **PREMISE NOT DISCHARGED** | **CLOSED (toys: ALL FOUR) / OPEN (premises)** | 7 Dec 2026 | 7 Dec 2026 | [PremiseEHardToy.lean](lean/LeanReceipts/PremiseEHardToy.lean) |
+| The premise builders' toy artifacts (E-hardness Run 800; EF Run 811; S1_2 Run 814c; OWF Run 821) - each advances its Target NAME + TOY ARTIFACT, **TARGET NOT DISCHARGED** | **CLOSED (toys: ALL FOUR) / OPEN (premises)** | 7 Dec 2026 | 7 Dec 2026 | [PremiseEHardToy.lean](lean/LeanReceipts/PremiseEHardToy.lean) |
 | The falsifier map's additions: the O4 width-flip obstruction (the failed-decode class flips FALSE->TRUE at wider widths - the greedy parser's arm-by-arm completion; 12 of A12w's 13 F-class OFF points flip) | **CLOSED (proven, [propext]-pure, zero decides)** | 7 Dec 2026 | 7 Dec 2026 | [Q11WidthFlip.lean](lean/LeanReceipts/Q11WidthFlip.lean) |
 | Three new minDNF lower bounds from the banked witnesses (n = 12: >= 28; n = 14: >= 33; n = 16: >= 20) | **BANKED (Python ground)** | 7 Dec 2026 | 7 Dec 2026 | record run 814 |
 | The literature sweep (Q10): the antichecker name PRE-EXISTS - Lipton-Young 1994; Krajicek 2017 (ECCC TR17-144, Def 4.11); Oliveira-Pich-Santhanam 2019/2021's Anti-Checker Hypothesis as the nearest open object - the novelty claim SCOPED TO THE DELTAS (explicit kernel-certified constructions; the quantified strata data; the uniform-in-(n,s) generator, open in both) | **BANKED (the SEARCHED stamp)** | 7 Dec 2026 | 7 Dec 2026 | record run 815 |
@@ -121,9 +121,9 @@ wrong, and what would reverse it) is in `record/`. The interactive maps are in `
    constructions, the quantified strata data (integral -> fractional, nu* = 12.5), and the
    uniform-in-(n,s) generator - open in BOTH the literature and this record. It is not testable
    by finite computation; it is provable or refutable only by new mathematics. If found in
-   feasible form with S1_2-provable correctness, it discharges one of the four open premises
+   feasible form with S1_2-provable correctness, it discharges one of the four open Targets
    and the general-s step at once.
-3. **The four open premises.** EF not p-bounded; S1_2-provable anticheckers; E-hardness
+3. **The four open Targets.** EF not p-bounded; S1_2-provable anticheckers; E-hardness
    (a hard truth table as the generator's input); one-way functions. Each now carries its
    NAME + TOY ARTIFACT (E-hardness Run 800; EF Run 811 - plus the size-separation datum;
    S1_2 Run 814c) and **NONE IS DISCHARGED**: the toy artifacts are derivative

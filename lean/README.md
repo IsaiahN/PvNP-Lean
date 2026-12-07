@@ -60,7 +60,7 @@ proven visible by design.
 ## Scope honesty (the hard rule)
 
 These are toy receipts: a proxy circuit class (DNF terms), explicit small encodings.
-They are NOT, and do not bear on, P vs NP. The four premises of the real witness
+They are NOT, and do not bear on, P vs NP. The four Targets of the real witness
 (EF not p-bounded; S1_2-provable anticheckers; E-hardness; OWFs) remain open, each
 priced at the frontier (the record: TETHER_VPVNP_TRANSFER_RECORD.md, runs 171-187).
 

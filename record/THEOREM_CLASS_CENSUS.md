@@ -633,7 +633,7 @@ Steiglitz-Dickinson assume P != NP; BSS NP-completeness is an analogue with no
 transfer theorem. No unconditional receipt, no crossing.
 
 Reverser: an unconditional discharge of NP subset of NC1, or an EF-proved set A
-with the four premises discharged. None found. Circle unchanged.
+with the four Targets discharged. None found. Circle unchanged.
 
 
 ## Automation run 15, part 1: AI formalization agents (2026-11-28)
@@ -3748,7 +3748,7 @@ Circle unchanged.
 
 ## Boundary-condition census addendum (2026-11-29)
 
-The four open premises recur as boundary conditions across strata (EF/proof systems;
+The four open Targets recur as boundary conditions across strata (EF/proof systems;
 anticheckers/certification; E/circuits; ell-gap/advice and sampling), with the CSP
 weak-NU polymorphism as a fifth, proved instance. k-SAT stratification grounded:
 1-SAT trivial; 2-SAT in P via implication graph SCC in O(n+m) (Aspvall-Plass-Tarjan 1979);
@@ -4075,7 +4075,7 @@ close negative.
  - MDL: the mint license is a strict codelength inequality (Rissanen) against an ideal K that cannot
    be computed or certified; language must be precommitted. Reversers overfitting, vacuous term,
    post-hoc redescription.
- - Canon minting: each primitive closed a gap at a cost; the four premises jointly request ONE term —
+ - Canon minting: each primitive closed a gap at a cost; the four Targets jointly request ONE term —
    an explicit NP-verifiable antichecker set A from an S1_2-proved generator, EF bridge discharged.
  - Concept formation: binding a preference into an ordinary term lets it accrue residual and be
    refused; the same binding makes a wrong first guess sticky. Settled is necessary but not usable.
@@ -4108,7 +4108,7 @@ sufficient. Four differing rooms all close negative.
  - Retractions: arXiv 2511.14665 v2 withdrew the P vs NP obstruction as relativizing — standing falls,
    the item and its claim persist; withdrawal is not a truth verdict.
  - Complexity refutation: only the uniform efficiently generatable family was refuted; per-function
-   anticheckers and the four premises survive as ordinary terms; barriers refute technique reach.
+   anticheckers and the four Targets survive as ordinary terms; barriers refute technique reach.
 Derived: a refusal narrows reach without deleting the record, and a barrier is not a verdict.
 Circle unchanged.
 
@@ -4977,7 +4977,7 @@ Circle unchanged.
    sat7_is_3termDNF (COLLAPSE at n=7) and antichecker8 (WITNESS at n=8, 3 points vs all 6561 subcubes);
    axioms: propext only. Bug chain fixed: parseLen's List.drop recursion fell back to well-founded
    recursion with sorryAx - the real reason kernel reduction failed; fixed by explicit fuel recursion.
- - Scope: kernel-certified TOY receipts; not a P vs NP receipt; the four premises stay priced.
+ - Scope: kernel-certified TOY receipts; not a P vs NP receipt; the four Targets stay priced.
 Circle unchanged.
 
 
@@ -5126,5 +5126,5 @@ Circle unchanged.
    render at 13px / one banner per page (all ten pages verified). The L2-ledger cells
    unchanged (10 thesis classes, 725 imported closures - the toy-receipts are not
    literature and do not enter the ledger).
- - Scope: kernel-certified TOY receipts; not a P vs NP receipt; the four premises stay
+ - Scope: kernel-certified TOY receipts; not a P vs NP receipt; the four Targets stay
    priced. Circle unchanged.

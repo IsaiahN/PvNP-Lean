@@ -164,7 +164,7 @@ def gen_census(runs, arows):
              "sweep over 41 headline theorems in three sweeps (A: the four windows' receipts + the "
              "datums + the U_CERT chain + the boundary + the falsifier exhibits + the width boundary; "
              "B: the 6s3 literal route; C: the apex campaign - the packing engine, the instances, the "
-             "premises, the circuit substrate) - ALL at the certified norm "
+             "Targets, the circuit substrate) - ALL at the certified norm "
              "[propext, Classical.choice, Quot.sound] or stricter, ZERO sorryAx, ZERO deviations</td></tr>")
     body += ("<tr><td><b>the B5-series window chain</b></td><td>Runs 797-818</td><td>the B5QS2* "
              "modules (the 8s2 datum chain: BaseC + the mint + the port), the falsifier modules "
@@ -242,10 +242,10 @@ def gen_receipts(runs, arows):
         if any(k in name for k in ("prodDodge", "DodgeFree8s2", "routeB", "track", "misclass", "grpScan", "ucert", "censusBoundary", "errDichotomy", "datum", "supplied")):
             body += "<tr><td><code>" + name + "</code></td><td>[" + prof + "]</td></tr>"
     body += "</table>"
-    # item 7 (the laundry): the premise and toy receipts with their axiom profiles
+    # item 7 (the laundry): the Target and toy receipts with their axiom profiles
     # (one row per headline theorem/file, profiles from the record's run stamps +
     # the generated axioms page's norm vocabulary)
-    body += "<h2>the premise and toy receipts (Runs 800-821)</h2>"
+    body += "<h2>the Target and toy receipts (Runs 800-821)</h2>"
     body += ("<table><tr><th>the receipt</th><th>the run</th><th>the headline</th>"
              "<th>the axiom profile</th></tr>")
     tows = [
@@ -265,7 +265,7 @@ def gen_receipts(runs, arows):
          "satOfBits_pad_succ + padslot_2..5 + covered_grid_unconditional - the s=2..5 packing family's capstone, NO hypotheses",
          "the value-side theorems [propext, Quot.sound] or pure [propext]; the capstone [propext, Classical.choice, Quot.sound] (the inherited scan-side dependency, run 694)"),
         ("PremiseEHardToy.lean", "Run 800",
-         "premise_ehard_toy - E-hardness: NAME + TOY ARTIFACT (NOT discharged)",
+         "premise_ehard_toy - E-hardness: NAME + TOY ARTIFACT (the Target NOT discharged)",
          "the certified norm [propext, Classical.choice, Quot.sound]"),
         ("ToyEF.lean + ToyEFSound.lean + ToyEFSep.lean", "Run 811",
          "toyef_sound/toyfrege_sound (13+11 cases), efsep_pbounded, no_frege_Astar, efsep_main - the EF-vs-Frege gap's toy form, BOTH sides",
