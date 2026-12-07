@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Why Problems Stay Open — Blocked Imports, Rooms, and the Recursive Reduction of Residual</title>
+<style>
+body { font-family: Georgia, serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.55; color: #222; }
+h1 { border-bottom: 2px solid #333; }
+h2 { margin-top: 1.6em; color: #14532d; }
+h3 { color: #166534; }
+code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: 0.95em; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+td, th { border: 1px solid #bbb; padding: 4px 8px; text-align: left; vertical-align: top; }
+th { background: #e5e7eb; }
+.note { background: #fef9c3; padding: 8px 12px; border-left: 4px solid #eab308; }
+.quote { background: #f0fdf4; padding: 12px 16px; border-left: 4px solid #16a34a; font-style: italic; }
+.kind1 { background: #eff6ff; padding: 10px 14px; border-left: 4px solid #3b82f6; }
+.kind2 { background: #fef2f2; padding: 10px 14px; border-left: 4px solid #ef4444; }
+hr { border: 0; border-top: 1px solid #d1d5db; }
+</style>
+</head>
+<body>
+<h1>Why Problems Stay Open: Blocked Imports, Rooms, and the Recursive Reduction of Residual</h1>
+<p><i>A working page of the Tether record. Written 2026-12-07, from a full-session audit
+conversation. Every claim here is either a framework line (cited by figure), a dated
+example, or marked as open.</i></p>
+
+<h2>1. The standard answer, and why it is incomplete</h2>
+<p>Ask why a hard problem is still open and you will be told: <i>it is too hard.</i>
+That answer is circular — it restates the observation ("open" = "hard") as the
+explanation. It predicts nothing, locates nothing, and offers no next move.</p>
+<p>The framework gives a different, sharper answer:</p>
+<div class="quote"><p><b>Most problems stay open not because they are intrinsically
+unsolvable in isolation, but because the primitive they need is an import — and the
+import is stuck upstream in another field's queue.</b> (Fig 3: order of dependence,
+where a chain breaks.)</p></div>
+<p>The formal picture is the Lean-sorry one. A proof's sorries form a dependency graph.
+A <code>sorry</code> does not get filled when someone <i>wants</i> it filled; it gets
+filled when its <b>upstream lemma lands, wherever that lemma lives</b>. One upstream
+landing unlocks a cascade. Science is the same graph at larger scale.</p>
+<p><b>The reframe:</b> "why is this problem open?" is often the wrong question.
+The right question is:</p>
+<div class="quote"><p><b>Which upstream composition is this problem's import waiting on
+— and did it land somewhere recently without being wired in?</b></p></div>
+<p>That question-shape change relocates a fifty-year wall into a logistics lookup.
+(Example, dated 2026-12-07: asked of the EF lower-bound premise, it pointed at the
+proof-complexity ↔ circuit-complexity bridges — the <i>complement seal</i> — rather
+than at the wall itself.)</p>
+
+<h2>2. The two signatures of hard problems</h2>
+<p>Problems that stay open for decades come in exactly two kinds, and telling them apart
+is the census's job:</p>
+<div class="kind1"><h3>Kind 1: The missed recombination (in-closure)</h3>
+<p>All the components exist — sometimes for centuries — in the field's own library.
+The composition is <i>reachable</i> but nobody has walked it. The problem is open for
+positional reasons: the needed arrangement crosses silos, and no single frame holds
+all the shelves.</p>
+<p><b>Examples:</b> FLT waited on the Frey–Ribet bridge while all the modular machinery
+was public for years; Ostrom derived polycentric governance from fisheries while the
+same structure sat in microbiology; the Montgomery–Dyson moment.</p>
+<p><b>Property:</b> solvable by composition. The blocker is <i>nobody has both shelves</i>.</p>
+<p><b>Signature in the framework:</b> the axis is <b>in closure(Γ)</b> — the mint's
+reachability gate (<code>φ ∈ closure(Γ)</code>) passes.</p>
+<p><b>Who solves it:</b> the node where multiple upstream flows converge — the polymath,
+the polyglot, the person holding the un-glared mix. <i>(The framework's own line:
+"the practitioner has built a library of embedded understanding of their domain of
+expertise, so they naturally get the most use out of the composers.")</i></p></div>
+<div class="kind2"><h3>Kind 2: The blocked import (out-of-closure)</h3>
+<p>The needed primitive lives <i>outside</i> the field's closure — in another discipline,
+another toolchain, another frame. The composition is not reachable by arrangement; the
+import has to be built, imported, or the closure extended.</p>
+<p><b>Examples:</b> the limits (the ore-complexity theorems), the probabilistic method's
+arrival, Turing's machinery, natural selection itself — each entered its consuming field
+as an import from outside.</p>
+<p><b>Signature:</b> the reachability gate <b>fails</b> — the primitive is out of
+closure(Γ). The blocker is <i>the shelf does not exist here</i>.</p>
+<p><b>Who solves it:</b> the importer — the bridge-builder who carries the primitive
+across and pays the translation cost.</p></div>
+<p><b>Telling them apart is the census's job</b>, and the reachability gate
+(<code>φ ∈ closure(Γ)</code>) is the decider. The misdiagnosis is expensive: a Kind 1
+problem treated as Kind 2 sends the field hunting for imports that already sit on its
+own shelves.</p>
+
+<h2>3. The four premises as instances — the inverted implication table</h2>
+<p>The instrument's four priced premises are Kind 2 instances, and their implication
+table is <b>inverted</b>: the arrows point upward. A terminal proof does not
+auto-solve Tier 2 — the dependencies flow from the ground up:</p>
+<table>
+<tr><th>the premise</th><th>what it feeds (upward)</th><th>the cheapest known edge</th></tr>
+<tr><td>EF not p-bounded</td><td>the proof-complexity side's separation power</td><td>the proof-complexity ↔ circuit-complexity bridges (the complement seal)</td></tr>
+<tr><td>S1₂-provable anticheckers</td><td>the generator's correctness theory</td><td>the toy antichecker premise's certified instances</td></tr>
+<tr><td>E-hardness</td><td>the hard-truth-table supply</td><td>the toy E (the truth-table computability) — the first artifact landed (Run 800)</td></tr>
+<tr><td>One-way functions</td><td>the crossing's cryptographic half</td><td>downstream of E-hardness by the record's own variant list</td></tr>
+</table>
+<p>Each premise's upstream reading names the cheapest known edge — the navigation
+question applied per premise, with the answers dated in the record.</p>
+
+<h2>4. Library vs. composer — the division of labor</h2>
+<p>The framework's two roles, and why the reachability gate decides everything:</p>
+<table>
+<tr><th>the role</th><th>what it holds</th><th>what it does</th></tr>
+<tr><td><b>The library</b></td><td>the embedded understanding — the shelves</td><td>holds the primitives; answers the reachability query honestly</td></tr>
+<tr><td><b>The composer</b></td><td>the un-glared mix — the walk</td><td>walks the reachable composition; lands the recombination</td></tr>
+</table>
+<p>The gate decides: if the primitive is in closure, the problem is a Kind 1 walk for
+the composer; if not, it is a Kind 2 import for the bridge-builder. The misassignment
+wastes the wrong role's time.</p>
+
+<h2>5. The faculty/difficulty split — axis-minting under two regimes</h2>
+<table>
+<tr><th>the regime</th><th>the shape</th><th>the dated datum</th></tr>
+<tr><td><b>Axis-minting without an adversary</b></td><td>the minimum set, proven — the axes minted because they are needed and sufficient, with no fire</td><td>the instrument's core windows (the minimum set, certified)</td></tr>
+<tr><td><b>Axis-minting under fire</b></td><td>the premises — the axes minted because the adversary (the open problem) demands them</td><td><b>Run 780's micro-mint</b> — the dated datum: the mint executed under fire, the route corrected by measurement (the code check), the bank plan landed</td></tr>
+</table>
+<p>Run 780's micro-mint is the dated instance of the under-fire regime: the axes (the
+routes) were minted mid-campaign, corrected by the code check the user demanded, and
+the landing followed. The datum exists because the regime was exercised, not because
+it was described.</p>
+
+<h2>6. Navigation — the three properties, the three room-states, the honest boundary</h2>
+<p><b>The three properties of a better question:</b> it relocates the wall (the
+logistics lookup), it names the room (which shelf holds the primitive), and it prices
+the next move (the gate's verdict).</p>
+<p><b>The three room-states:</b></p>
+<table>
+<tr><th>the room-state</th><th>the meaning</th><th>the example</th></tr>
+<tr><td><b>landed-unwired</b></td><td>the primitive landed somewhere recently, without being wired in — the ripeness position</td><td>the FlatOuter dispatch landing hours before the composition consumed it</td></tr>
+<tr><td><b>landing-upstream</b><
+</table>
+<p><i>(the page's remaining sections: the landing-upstream state — the import is being
+built now, in another field's queue; the not-yet-composed state — the composition is
+unwalked; and the honest boundary: navigation buys the ripeness position, not the
+landing — the landing still has to happen.)</i></p>
+
+<h2>7. The recursive cascade — and why the standing cell is the correct shape for a waiting answer</h2>
+<p>One upstream landing unlocks a cascade — the recursion reduces the residual
+repeatedly (the campaign's own arc: the monster decide → the flat route → the
+membership bridge → the datum, each step reducing the next). The <b>standing cell</b>
+— the automation that holds the guards and censuses every beat — is the correct shape
+for a <i>waiting</i> answer: the answer arrives on someone else's clock (the upstream
+landing), and the cell's job is to wire it in the moment it lands. The heartbeat is
+the standing cell, institutionalized.</p>
+
+<h2>8. The practical kit</h2>
+<table>
+<tr><th>the tool</th><th>the shape</th></tr>
+<tr><td>Four navigation question-shapes</td><td>Which upstream composition is this import waiting on? / Did it land somewhere recently without being wired in? / Is the primitive in closure? / Which room-state is the room in?</td></tr>
+<tr><td>The premise-page template</td><td>the upstream-dependencies section: each premise's cheapest known edge, dated</td></tr>
+<tr><td>The landed-but-unwired detector</td><td>the census's job: scan for landings whose consumers are absent (FlatOuter landed hours before its composition — the detector's live catch)</td></tr>
+<tr><td>The ripeness discipline</td><td>navigation buys the ripeness position, not the landing — the discipline that keeps the navigator honest about what the position is worth</td></tr>
+</table>
+
+<h2>9. The one-sentence version</h2>
+<div class="quote"><p><b>Problems stay open because their imports are stuck upstream —
+the work is not solving the wall, it is finding the room where the primitive landed
+and wiring it in.</b></p></div>
+
+<h2>10. The record's own sign-off</h2>
+<p><i>"No P vs NP claim. Circle."</i></p>
+
+<p><a href="STATE_OF_THE_INSTRUMENT.html">← the instrument's state</a> · <a href="index.html">← the hub</a></p>
+</body>
+</html>
