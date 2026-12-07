@@ -83,5 +83,32 @@ assessor see precisely.</p>
 <tr><td>"The drift went unnoticed"</td><td>The status/axiom pages are generated from the record and the checker scripts on every sync — the hand-written drift class is retired</td></tr>
 </table>
 <p><a href="novelty.html">← the novelty page</a> · <a href="assessor.html">the 15-minute path →</a></p>
+<h2>7. The deliberate stop: the s-strata batch left for independent validation</h2>
+<p><b>The author purposefully did not finish the s=6&#8211;11 strata</b> (the remaining
+per-s scan receipts at the n=10 window). The reason is the machine, not the
+method:</p>
+<table>
+<tr><th>the author machine's stats</th><th>the figure</th></tr>
+<tr><td>CPU</td><td>Intel Core i5-6500 @ 3.20 GHz (4 cores / 4 threads, the 2015 desktop class)</td></tr>
+<tr><td>RAM</td><td>~56 GB usable (60,000 MB total) &#8212; the ceiling the campaign repeatedly approached: the killed decides at 41.6 GB, 40.6 GB, 31.6 GB, 20.4 GB</td></tr>
+<tr><td>OS</td><td>Windows 10 Pro</td></tr>
+<tr><td>The concurrent-lean cap</td><td>3&#8211;4 workers (the memory envelope: ~7&#8211;10 GB per decide in the safe class)</td></tr>
+</table>
+<p>The s=6&#8211;11 batch is 174 decides over 6 strata (~12&#8211;29 h of kernel time serial;
+~4&#8211;10 h with a 3-wide wave). On this machine that is a multi-session grind at the
+memory envelope's edge &#8212; and every one of those decides is a <b>mechanical
+replication of a pattern proven four times tonight</b> (the s=2&#8211;5 strata, all at
+exact axiom parity, all on the stronger PackingCert side).</p>
+<div class="note"><b>The invitation:</b> the recipe is published and reusable verbatim &#8212;
+the parameterized generators (<code>scripts/gen_scan_stratum_map.py</code> and
+<code>gen_scan_stratum_lean.py</code>), the ground-truth pipeline (<code>rung_n10.py</code>,
+the run-194 data), the proven chunked route (the Rung12wC landing for s=12), and the
+dispute channels for findings. <b>Anyone with a faster, more capable machine can use
+this as the chance to independently validate the work</b>: run the six strata, check
+the axiom profiles against the <a href="axioms.html">generated axiom page</a>, and
+file the findings in the dispute channels. The validation is the point &#8212; the
+author's machine stopping where it did is the boundary, stated honestly, and the
+recipe is the handoff.</div>
+
 </body>
 </html>
