@@ -552,3 +552,6 @@ details.pvnp-sub > a:hover { color: #e5e7eb; background: rgba(148, 163, 184, 0.0
 
 /* the core trio: its own 3-column section above the regular grid */
 .core-trio { grid-template-columns: repeat(3, 1fr) !important; margin-bottom: 22px; }
+
+/* the hr under the core trio: centered in the whitespace */
+.core-trio-hr { border: none; border-top: 1px solid #2a2f3f; max-width: 72%; margin: 26px auto 30px; }
