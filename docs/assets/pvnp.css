@@ -404,34 +404,25 @@ html.pvnp-collapsed .pvnp-doc { width: calc(93.5vw - var(--pvnp-nav-w-c, 56px));
 
 /* the category colors: lean stays GREEN; every other category distinct */
 .tag.lean { background: var(--green-bg); color: var(--green); }
-.dot.lean  { background: #22c55e; }
 .tag.why { background: rgba(245, 158, 11, 0.12); color: #fbbf24; }
-.dot.why { background: #f59e0b; }
 .tag.paper { background: rgba(96, 165, 250, 0.12); color: #60a5fa; }
-.dot.paper { background: #3b82f6; }
 .tag.data { background: var(--purple-bg); color: var(--purple); }
-.dot.data { background: #a855f7; }
 .tag.map { background: rgba(20, 184, 166, 0.12); color: #2dd4bf; }
-.dot.map { background: #14b8a6; }
 .tag.record { background: rgba(139, 92, 246, 0.12); color: #a78bfa; }
-.dot.record { background: #8b5cf6; }
 .tag.census { background: rgba(234, 179, 8, 0.12); color: #facc15; }
-.dot.census { background: #eab308; }
 .tag.chain { background: rgba(100, 116, 139, 0.12); color: #94a3b8; }
-.dot.chain { background: #64748b; }
 .tag.repo { background: rgba(244, 63, 94, 0.12); color: #fb7185; }
-.dot.repo { background: #f43f5e; }
 
 /* the pills wear the tags' exact colors (bg + text, no dots) */
-.hub-filter .pill[data-f="lean"]   { background: var(--green-bg);  color: var(--green); }
-.hub-filter .pill[data-f="why"]    { background: #fff1e0; color: #d97706; }
-.hub-filter .pill[data-f="paper"]  { background: #e0ecff; color: #2563eb; }
-.hub-filter .pill[data-f="data"]   { background: var(--purple-bg); color: var(--purple); }
-.hub-filter .pill[data-f="map"]    { background: #d8f4f4; color: #0d9488; }
+.hub-filter .pill[data-f="lean"] { background: var(--green-bg); color: var(--green); }
+.hub-filter .pill[data-f="why"] { background: rgba(245, 158, 11, 0.12); color: #fbbf24; }
+.hub-filter .pill[data-f="paper"] { background: rgba(96, 165, 250, 0.12); color: #60a5fa; }
+.hub-filter .pill[data-f="data"] { background: var(--purple-bg); color: var(--purple); }
+.hub-filter .pill[data-f="map"] { background: rgba(20, 184, 166, 0.12); color: #2dd4bf; }
 .hub-filter .pill[data-f="record"] { background: rgba(139, 92, 246, 0.12); color: #a78bfa; }
 .hub-filter .pill[data-f="census"] { background: rgba(234, 179, 8, 0.12); color: #facc15; }
-.hub-filter .pill[data-f="chain"]  { background: #e2e8f0; color: #334155; }
-.hub-filter .pill[data-f="repo"]   { background: #ffe4e6; color: #e11d48; }
+.hub-filter .pill[data-f="chain"] { background: rgba(100, 116, 139, 0.12); color: #94a3b8; }
+.hub-filter .pill[data-f="repo"] { background: rgba(244, 63, 94, 0.12); color: #fb7185; }
 .hub-filter .pill[data-f="all"]    { border-color: var(--border); }
 .hub-filter .pill:hover { filter: brightness(1.15); }
 .hub-filter .pill.active { border-color: currentColor; box-shadow: 0 0 0 1px currentColor; }
