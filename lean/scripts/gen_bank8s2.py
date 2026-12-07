@@ -36,6 +36,19 @@ def lit_block(rs):
     t = t[:3] + '[' + t[3:]
     return t + ']'
 
+HDR_BASE = '''import LeanReceipts.Block5qBase
+import LeanReceipts.B5QDataDefsAll
+import LeanReceipts.ProbeMach
+import LeanReceipts.B5QRowAlgebra
+
+namespace B5Q
+
+open B5F B5J B5L Step
+
+set_option maxHeartbeats 100000000
+set_option maxRecDepth 5000000
+
+'''
 HDR = '''import LeanReceipts.Block5qBase
 import LeanReceipts.B5QDataDefsAll
 import LeanReceipts.ProbeMach
@@ -52,7 +65,7 @@ set_option maxRecDepth 5000000
 '''
 
 # ---------- 1. B5QBank8s2Rows.lean ----------
-rows_lean = HDR + '''/- B5QBank8s2Rows: the 8s2 bank's FIRST stage (the verified two-stage
+rows_lean = HDR_BASE + '''/- B5QBank8s2Rows: the 8s2 bank's FIRST stage (the verified two-stage
 dedup route): the DISTINCT census rows (the OR-closure's diagonal,
 deduped in first-occurrence order - 154 rows, Python-verified) banked as
 the literal, with the tie-in decide (the constructed 298-row eraseDups =
