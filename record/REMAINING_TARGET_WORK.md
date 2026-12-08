@@ -102,6 +102,17 @@ s=19; zero sorries). All four targets stand at NAME + TOY ARTIFACT; none
 discharged — but none of the four is now the rate-limiter for the
 conditional chain's toy rehearsal.
 
+(f) THE SUBSTRATE CLOSURES (runs 815b–820): the window-family induction's
+capstone UNCONDITIONAL (run 820 — the critical path closed, the corpus
+PadSlotAll slot closed for the s=2..5 packing family); Q-L3's valuation-half
+LANDED and the termSat evaluation equivalence UNCONDITIONAL (the L3
+decode-side substrate is in); the EF toy's size-separation datum landed
+(run 818 — the eR-tower family, the toy-EF linear scaling, the toy-Frege
+fragment proving nothing at any depth, the honest zero-gap-on-common-domain
+limit measured). What substrate REMAINS: WFamilyBases.lean's four root
+instances and the coverage-form family — the last two Lean items, both
+unblocked, neither gated.
+
 ## 4. Proximity on the target itself (updated)
 
 Stale term: "construct hard truth tables in NP." Current term: **operational
@@ -115,7 +126,7 @@ obstruction unchanged. What changed since the last draft: the warmer/colder
 dial now has COMPUTED readings on the invariant route (the BST survivors and
 their kill-data, §3a), where before it had only descriptions.
 
-## 5. Concrete next steps (ordered)
+## 5. Concrete next steps (ordered, the complete remaining list)
 
 1. THE EXPERIMENT (unchanged, still the one that matters): the input-dependent
    half-Levin reduction from SAT — given (phi, w) with w a satisfying
@@ -129,16 +140,42 @@ their kill-data, §3a), where before it had only descriptions.
    the target; the test is whether a wire-geometric correction turns it into
    a size-bounded measure. This is the price/invariant route of the earlier
    draft — now with computed kill-data instead of a mood.
-3. ALPHA(N,S)'S MECHANISM: Campaign 2's C output (the 1/3-denominator
-   refinement) against the five structural facts + the growth-law curve +
-   both flicker crossings. Any candidate closed form must reproduce every
-   banked cell or die; the survivor is the uniform-in-(n,s) generator
-   conjecture's content.
+3. ALPHA(N,S)'S MECHANISM — THE CANDIDATE-MECHANISM RUN: the four surviving
+   candidate shapes (Run 812b's narrowed table: the F-free fixed-width
+   extractions, the transfer lift, the width-2 collision-kernel spine, the
+   per-window scans) worked against the completed constraint surface (the
+   five structural facts + the growth-law curve + both flicker crossings).
+   The refuters are PRE-REGISTERED BEFORE the run: any candidate must
+   reproduce every banked cell including both flicker flips and the
+   exponential-structured climb, or die. Campaign 2's C output (the
+   1/3-denominator refinement, gated on the cutting-plane probe) feeds the
+   same surface. Outcome either way is a landing: a closed form (the
+   uniform-in-(n,s) generator conjecture's content) or an empty search (the
+   obstruction theorems, formalizable).
 4. THE S1_2 EXTENSION (O2): the implication-introduction extension + the full
    mass-argument tree — the print chain's toy completion, gated on
-   Campaign 2's report.
+   Campaign 2's report (the extension's design shapes it).
+5. THE LAST TWO LEAN SUBSTRATE ITEMS: WFamilyBases.lean's four root
+   instances and the coverage-form family — unblocked, ungated, hours each
+   at the demonstrated cadence.
+6. THE BRIDGE SPEC: (i) the transfer lemmas — each encode/decode
+   preservation step certified in Lean, the toy's constructions shown to
+   under-represent the real DNF/circuit classes in the required direction;
+   (ii) the four crossing hypotheses (H-ENC, H-TRANS, H-UNIF, H-CONSTR)
+   stated and priced, each with a toy instance landed and the real-instance
+   gap named. This is the specification of what the mint must deliver.
+7. THE MEASUREMENT + THE TWO CHANNELS: (i) Q3–Q4, the LP-duality verdicts
+   (gated on Campaign 2's report); (ii) the shape-law hunt — every measured
+   attribute pair (min-DNF size, width, density, cover number) tested for a
+   Ben-Sasson–Wigderson-style tradeoff across the strata grid, the nearest
+   thing to a proven mechanism the toy layer can produce; (iii) the two
+   channels to the room where the mint comes from — the position paper
+   submission (the quantified antichecker-strata characterization, anchored
+   to OPS) and the s=6–11 strata-build handoff standing OPEN AWAITING TAKER
+   (the recipe + the ground truth published; a taker's replication is the
+   independent-replication watch).
 
 Status: target unchanged and still sharp; the measure hunt now has computed
-survivors with named pending nodes; four new constraint surfaces banked; one
-experiment specified, its obstacle named twice. No proof produced. NO P VS NP
-CLAIM. Circle.
+survivors with named pending nodes; five new constraint surfaces banked; the
+substrate closed to two items; seven next steps ordered with the half-Levin
+experiment first. No proof produced. NO P VS NP CLAIM. Circle.
