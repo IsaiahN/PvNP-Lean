@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Watchables - the growth law, the hypothesis, the closed form, the leaf - PvNP Lean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pvnp.css">
+<style>
+body { background: var(--bg-primary, #0f1117) !important; color: var(--text-secondary, #9aa0b0) !important; font-family: var(--font-sans, 'Inter', -apple-system, 'Segoe UI', sans-serif) !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+.litem { margin: 6px 0 6px 18px; }
+.srclink { color: #7dd3fc; border-bottom: 1px dotted rgba(125, 211, 252, 0.4); text-decoration: none; }
+.pvnp-page-stamp { font-size: 0.72rem; color: var(--text-muted, #6b7280); border-top: 1px solid var(--border, #2a2f3f); padding-top: 8px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="pvnp-banner" id="pvnp-banner">
+  <span class="q">P = NP ?</span>
+  <span class="a">OPEN - ACTIVELY WORKED</span>
+  <span class="spill progress">THE INSTRUMENT FULLY CERTIFIED (RUN 795): TIER A CLOSED</span>
+<span class="ext"><a href="https://adventuresinml.substack.com/" target="_blank" rel="noopener">Substack &#8599;</a><a href="https://medium.com/@IsaiahNwukor" target="_blank" rel="noopener">Medium &#8599;</a><a href="https://www.linkedin.com/in/isaiahnwukor" target="_blank" rel="noopener">LinkedIn &#8599;</a><a href="https://github.com/IsaiahN/PvNP-Lean" target="_blank" rel="noopener"><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-1px;margin-right:4px;fill:currentColor;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>PvNP-Lean &#8599;</a></span></div>
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+<nav class="pvnp-sidebar" id="pvnp-sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
+  <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
+  <a class="navlink" href="STATE_OF_THE_INSTRUMENT.html"><span class="ico">★</span><span class="label">State of the Instrument</span></a>
+  <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
+  <div class="side-sep"></div>
+<details class="pvnp-group" open>
+    <summary>Record and Method</summary>
+    <a class="navlink" href="record.html"><span class="ico">≡</span><span class="label">Record</span></a>
+    <a class="navlink" href="reversers.html"><span class="ico">⇄</span><span class="label">Reversers</span></a>
+    <a class="navlink" href="watson.html"><span class="ico">⚙</span><span class="label">Watson - the engine</span></a>
+    <a class="navlink" href="definitions.html"><span class="ico">§</span><span class="label">Definitions</span></a>
+    <a class="navlink" href="axioms.html"><span class="ico">Δ</span><span class="label">Axioms</span></a>
+    <a class="navlink" href="verification.html"><span class="ico">⚙</span><span class="label">Verification</span></a>
+    <a class="navlink" href="novelty.html"><span class="ico">≠</span><span class="label">Novelty</span></a>
+    <a class="navlink" href="limitations.html"><span class="ico">∅</span><span class="label">Limitations</span></a>
+    <a class="navlink" href="provenance.html"><span class="ico">◐</span><span class="label">Provenance</span></a>
+    <a class="navlink" href="why_problems_are_hard.html"><span class="ico">∞</span><span class="label">Why Problems Stay Open</span></a>
+    <a class="navlink" href="kernel_lessons.html"><span class="ico">⚡</span><span class="label">Kernel Lessons</span></a>
+    <a class="navlink" href="watchables.html"><span class="ico">◉</span><span class="label">The Watchables</span></a>
+  </details>
+    <div class="side-sep"></div>
+<details class="pvnp-group" open>
+    <summary>Targets (to prove)</summary>
+    <a class="navlink" href="premise_ehardness.html"><span class="ico">1</span><span class="label">Target 1: E-Hardness</span></a>
+    <a class="navlink" href="premise_owf.html"><span class="ico">2</span><span class="label">Target 2: One-Way Functions</span></a>
+    <a class="navlink" href="premise_ef.html"><span class="ico">3</span><span class="label">Target 3: EF not p-Bounded</span></a>
+    <a class="navlink" href="premise_s12.html"><span class="ico">4</span><span class="label">Target 4: S1₂-Provable Anticheckers</span></a>
+  </details>
+  <div class="side-sep"></div>
+  <details class="pvnp-group" open>
+    <summary>State</summary>
+    <a class="navlink" href="status.html"><span class="ico">?</span><span class="label">Status</span></a>
+    <a class="navlink" href="validation_package.html"><span class="ico">◉</span><span class="label">Validation Package</span></a>
+    <a class="navlink" href="assessor.html"><span class="ico">⌘</span><span class="label">Assessor Path</span></a>
+  </details>
+  <div class="side-sep"></div>
+  <details class="pvnp-group" open>
+    <summary>Maps and Data</summary>
+    <a class="navlink" href="problem_space_graph.html"><span class="ico">▤</span><span class="label">Problem Space Graph</span></a>
+    <a class="navlink" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
+    <a class="navlink" href="truth_table.html"><span class="ico">⊞</span><span class="label">Truth Table</span></a>
+    <a class="navlink" href="census.html"><span class="ico">▦</span><span class="label">Census</span></a>
+    <a class="navlink" href="receipts.html"><span class="ico">✓</span><span class="label">Receipts</span></a>
+  </details>
+  <div class="side-sep"></div>
+  <details class="pvnp-sub">
+    <summary>Archive (superseded)</summary>
+    <a href="proto_instrument.html">Proto Instrument</a>
+    <a href="trackinvc_step.html">TrackInvC Step</a>
+    <a href="corrected_chain.html">Corrected Chain</a>
+    <a href="bridge_circuit_substrate.html">Circuit Substrate Bridge</a>
+    <a href="bridge_br3_ac0_rung.html">BR3 AC0 Rung Pricing</a>
+    <a href="bridge_br3cd_pricing.html">BR3-c/d Pricing</a>
+    <a href="bridge_s3_pricing.html">S3 Pricing</a>
+    <a href="bridge_s3d3_cut_topology.html">Cut/Topology Pricing</a>
+  </details>
+  <details class="pvnp-group" open>
+    <summary>GitHub</summary>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Repository ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/issues" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Issues ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/discussions" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Discussions ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean#readme" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> About and method ↗</a>  </details>
+
+  <div class="side-foot">
+    <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
+  </div>
+</nav>
+<main class="pvnp-doc">
+<h1>THE MIN-DNF GROWTH LAW - the toy-scale curve, the trend tests, the verdict, the watch</h1>
+<p>Working dir <code>C:\Users\Admin\Desktop\decode</code>. Python ground truth first: <code>scripts\watson_growth_law.py</code></p>
+<p>→ <code>watson_growth_law_out.json</code> (logs <code>watson_growth_law_py*.log</code>) - the curve assembled from the BANKED</p>
+<p>tables only (no re-derivation: the certified minima, Run 838's corrected lower bounds, the run-194/816</p>
+<p>strata law, the banked grid <code>q2_grid_out.json</code> quoted verbatim). Every number below carries its run.</p>
+<p>**The growth law is a WATCHABLE. The verdict is about the toy curve's SHAPE at toy scale - it is never</p>
+<p>a statement about P=NP or P≠NP, in either direction.** NO P=NP OR P≠NP CLAIM ANYWHERE.</p>
+<h2>The five-line header</h2>
+<p class='litem'>&bull; <b>DECIDES</b>: the toy-scale shape question for the named watchable - does n → minDNF(SAT_n) climb</p>
+<p>exponentially-structured (the WITNESS-side signature) or show the polynomial plateau (the COLLAPSE</p>
+<p>alarm)? <b>Measured answer: WITNESS-side strengthens.</b> The two CERT-anchored doubling ratios straddle</p>
+<p>2 (2.167, ≥ 2.154); the quadratic through the three CERT points UNDERSHOOTS both comparable LB cells</p>
+<p>(+6.67 at n=12, +2.0 at n=14); every banked window replicates the run-194 strata law with positive</p>
+<p>slack at every rung; and each fully-banked fixed-n ladder terminates in COLLAPSE exactly at</p>
+<p>minDNF(n) = top rung + 1 - no window's ladder plateaus, and the newer windows' ladders extend FURTHER</p>
+<p>in s before terminating (top rungs 5 → 12 → 27 → 32). The alarm condition is QUIET.</p>
+<p class='litem'>&bull; <b>HOURS</b>: ~40 min: the banked files assembled (Run 838's Q2 report + corpus objects + Run 815's</p>
+<p>delta statement + the truth table), the trend instrument (one Python pass, numpy fits only), the</p>
+<p>report. Zero new scans - the instrument measures the curve from banked data, per the assembly norm.</p>
+<p class='litem'>&bull; <b>PRIOR CASE</b>: Run 183 (the n=7 kernel receipt, <code>sat7_is_3termDNF</code>); Rung5+Rung6 / <code>receipt_collapse8</code></p>
+<p>(minDNF(8) = 6); run 194 close + Run 816 (minDNF(10) = 13 both sides, the run-194 law: the</p>
+<p>(s+1)-separated invariant through s=11, the fractional transition at s=12, nu* = 12.5); Run 814</p>
+<p>(the interim ≥ 20 at n=16, corrected); Run 838 (the corrected LBs ≥ 28/33/25, Q2 §5's provenance);</p>
+<p>Run 815 (the antichecker lineage + the delta statement); Campaign C (the five structural facts).</p>
+<p class='litem'>&bull; <b>ANALOGUE</b>: the empirical-growth-curve tradition (fit the exponent, test the polynomial</p>
+<p>alternative, censor the incomplete cells) - here on a toy instrument whose "data points" are</p>
+<p>kernel/LP-grounded receipts rather than estimates.</p>
+<p class='litem'>&bull; <b>LIMIT</b>: the toy's five banked windows only (n = 7, 8, 10, 12, 14, 16); THREE certified minima</p>
+<p>(n = 7, 8, 10) - the n = 12/14/16 cells are FLOORS (a banked witness at rung s forces</p>
+<p>minDNF(n) > s), not minima; the n = 16 floor is doubly censored (its ladder tops at s = 24 while</p>
+<p>n = 14's tops at s = 32, and its s = 20..24 rows are first-campaign rows - ≥ 20 restart-verified,</p>
+<p>≥ 25 on the full banked grid, Run 838's own provenance caveat). All fits are shape tests at toy</p>
+<p>scale, not asymptotics. The strata sizes at n ≥ 12 are pipeline artifacts and are not fitted</p>
+<p>(Q1's verdict, quoted).</p>
+<h2>§1 THE CURVE (the assembled banked data)</h2>
+<p>```</p>
+<p>minDNF(SAT_n)                                        CERT ●   LB ○ (floor)</p>
+<p>34 |                                            ○(33)</p>
+<p>28 |                                        ○(28)</p>
+<p>24 |</p>
+<p>20 |</p>
+<p>16 |</p>
+<p>13 |                            ●(13)</p>
+<p>12 |</p>
+<p>8 |              ●(6)</p>
+<p>6 |              ●</p>
+<p>3 |  ●(3)</p>
+<p>0 +--+----+----+----+----+----+----+</p>
+<p>7    8    9   10   11   12   14   16</p>
+<p>```</p>
+<table><tr><th>n</th><th>value</th><th>kind</th><th>the UPPER side (the collapse DNF)</th><th>the LOWER side (the witness)</th><th>provenance</th></tr>
+<tr><td>7</td><td><b>3</b></td><td><b>CERT</b></td><td>the 3-term DNF <code>01***<b>/100</b>**/10<i>001</i></code>, kernel-checked on all 128 inputs</td><td>the receipt7 side</td><td>Run 183</td></tr>
+<tr><td>8</td><td><b>6</b></td><td><b>CERT</b></td><td>the landed 6-term DNF, verified on all 256 inputs</td><td>top rung s=5 (WITNESS) = 6−1</td><td>Rung5+Rung6 / <code>receipt_collapse8</code></td></tr>
+<tr><td>10</td><td><b>13</b></td><td><b>CERT</b></td><td>the MILP-derived 13-term DNF (<code>01******<b>, 1</b>100001*, …</code>, run 194 close)</td><td>the s=12 WITNESS at the 90-point set</td><td>Run 816 / run 194</td></tr>
+<tr><td>12</td><td><b>≥ 28</b></td><td>LB</td><td>none banked (the A-set at top rung s=27 is 264 points - the witness-side size datum, not an upper bound)</td><td>top rung s=27, nu* = 28</td><td>Run 838 (Q2 §5)</td></tr>
+<tr><td>14</td><td><b>≥ 33</b></td><td>LB</td><td>none banked (A-set 339 at s=32)</td><td>top rung s=32, nu* = 33</td><td>Run 838 (Q2 §5)</td></tr>
+<tr><td>16</td><td><b>≥ 25</b></td><td>LB</td><td>none banked (A-set 225 at s=24)</td><td>top rung s=24, nu* = 24.5; <b>≥ 20 restart-verified, ≥ 25 on the full banked grid</b></td><td>Run 838 (Q2 §5), correcting Run 814's interim</td></tr>
+</table>
+<p>Reading discipline: the LB cells are FLOORS. <code>minDNF(12) ≥ 28</code> means every s-term DNF with s ≤ 27 errs</p>
+<p>on the banked witness - the true minimum is somewhere at or above 28, unmeasured above. The upper side</p>
+<p>is certified only where a collapse DNF landed (n = 7, 8, 10). The A-set sizes (264/339/225) are the</p>
+<p>sizes of the banked witness SETS - witness-side data points about the certificate geometry, not bounds</p>
+<p>on minDNF (Q1's standing verdict: the extraction sizes are pipeline artifacts).</p>
+<h2>§2 THE TREND TESTS (computed by <code>scripts\watson_growth_law.py</code>)</h2>
+<h3>2a. The doubling ratios minDNF(n)/minDNF(n−2)</h3>
+<table><tr><th>pair</th><th>ratio</th><th>kinds</th><th>honest reading</th></tr>
+<tr><td>8 → 10</td><td><b>2.1667</b></td><td>CERT → CERT</td><td>the only fully-certified pair: the curve DOUBLES across this step</td></tr>
+<tr><td>10 → 12</td><td><b>≥ 2.1538</b></td><td>CERT → LB</td><td>28/13 against the FLOOR - the true ratio is ≥ this</td></tr>
+<tr><td>12 → 14</td><td>≥ 1.1786</td><td>LB → LB</td><td>floor-vs-floor; an ≥-shaped lower bound on the ratio</td></tr>
+<tr><td>14 → 16</td><td>≥ 0.7576</td><td>LB → LB</td><td><b>CENSORED</b> - the n=16 floor comes from a SHORTER ladder (top rung 24 vs 32); the dip is a ladder-height artifact, not the growth law</td></tr>
+</table>
+<p>The two ratios with a CERT anchor straddle 2.0 (2.167 measured, ≥ 2.154 floor). The computed decay at</p>
+<p>12 → 14 and 14 → 16 is the censoring speaking: at n=16 the campaign climbed to s=24, not to where</p>
+<p>minDNF(16) sits. The banked grid cannot see the curve above its own ladders.</p>
+<h3>2b. The log-fit (the exponential-structure test)</h3>
+<p class='litem'>&bull; <b>CERT only</b> (7,3), (8,6), (10,13): log₂ slope <b>0.684 bits/n</b> (base ≈ <b>1.607</b>), R² = 0.975,</p>
+<p>residuals −0.126/+0.190/−0.063 bits. Three points, so the fit is a shape probe, not an estimate -</p>
+<p>but the three certified points are near-collinear in log space.</p>
+<p class='litem'>&bull; <b>CERT + LB</b> (all six cells): slope 0.356 bits/n, R² = 0.799 - diluted by the censored LB cells;</p>
+<p>the naive all-points extrapolation predicts 16.3 / 26.6 / 43.6 at n = 12/14/16 and is dominated by</p>
+<p>the n=16 dip. Not the instrument.</p>
+<p class='litem'>&bull; <b>Segment-wise bit growth</b>: 1.000 (7→8), 0.558 (8→10), 0.554 (10→12), 0.119 (12→14, censored),</p>
+<p>−0.200 (14→16, censored). The honest certified segments sit at ~0.55-1.0 bits/n - a per-step factor</p>
+<p>of ~1.47-2.0, i.e. the curve climbs EXPONENTIALLY-STRUCTURED through the certified region: each +2</p>
+<p>in n roughly doubles minDNF.</p>
+<h3>2c. The polynomial test (would a polynomial through the CERT points predict the LB cells?)</h3>
+<p>The quadratic through the three CERT points is <b>minDNF(n) ≈ n²/6 + n/2 − 26/3</b>:</p>
+<table><tr><th>cell</th><th>polynomial prediction</th><th>banked LB</th><th>residual</th></tr>
+<tr><td>n=12</td><td>21.33</td><td>≥ 28</td><td><b>+6.67 - the LB EXCEEDS the polynomial</b></td></tr>
+<tr><td>n=14</td><td>31.00</td><td>≥ 33</td><td><b>+2.00 - the LB EXCEEDS the polynomial</b></td></tr>
+<tr><td>n=16</td><td>42.00</td><td>≥ 25</td><td>NOT COMPARABLE (censored floor, shorter ladder)</td></tr>
+</table>
+<p><b>The polynomial through the CERT points UNDERPREDICTS the banked floors at both comparable cells.</b></p>
+<p>A polynomial-plateau world would show the floors falling BELOW the CERT-fit's predictions; the</p>
+<p>corpus shows the opposite at every comparable cell. (The cubic through all six cells predicts</p>
+<p>NEGATIVE minDNF by n=18 - proof by construction that the naive all-points polynomial is chasing the</p>
+<p>censored n=16 dip, not the law.)</p>
+<h3>2d. The ratio-of-ratios (the acceleration)</h3>
+<table><tr><th>pair</th><th>acceleration</th><th>caveat</th></tr>
+<tr><td>(8→10) \</td><td>(10→12)</td><td><b>0.994</b></td><td>essentially FLAT - the doubling holds across the CERT→LB boundary</td></tr>
+<tr><td>(10→12) \</td><td>(12→14)</td><td>0.554</td><td>crosses into LB/LB cells (censored)</td></tr>
+<tr><td>(12→14) \</td><td>(14→16)</td><td>0.352</td><td>LB/LB (censored; the n=16 ladder-height artifact)</td></tr>
+</table>
+<p>The only CERT-anchored acceleration is 0.994: the growth rate did NOT decay measurably where the</p>
+<p>instrument can see it. The apparent deceleration lives entirely in the censored cells.</p>
+<h2>§3 THE VERDICT AT TOY SCALE: <b>WITNESS-side strengthens - the alarm is QUIET</b></h2>
+<p>**The curve climbs exponentially-structured at toy scale; the polynomial-plateau (COLLAPSE) alarm has</p>
+<p>not fired.** The numbers:</p>
+<p class='litem'><b>1.</b> <b>The certified curve doubles</b>: 3 → 6 → 13 (doubling ratios 2.0 to the receipt pair, 2.167 over</p>
+<p>8→10), and the floor ratio 10→12 is ≥ 2.154 - the doubling continued into the first LB cell.</p>
+<p class='litem'><b>2.</b> <b>The polynomial undershoots the floors</b>: quadratic-through-CERT predicts 21.33 at n=12 vs the</p>
+<p>banked ≥ 28, and 31.00 at n=14 vs the banked ≥ 33. A plateau would need the reverse sign.</p>
+<p class='litem'><b>3.</b> <b>The strata structure replicates at every new window</b> (the run-194 law, banked grid): integral</p>
+<p>rungs W = s+1 with the (s+1)-separated packing; dyadic episodes W = s+0.5; the finer 1/3-denominator</p>
+<p>episode at n14-s28 (nu* = 28.333); <b>slack positive at every banked rung</b> - every rung stays a</p>
+<p>witness; top rung = minDNF − 1 at both kernel-backed collapse points (n=8: 5 = 6−1; n=10: 12 = 13−1).</p>
+<p>The s=1..4 cells are IDENTICAL across windows (3, 5, 7, 10 at n=14/16, OFF ≤ 5) - the ladder's</p>
+<p>low-s invariant is n-uniform, exactly as the packing account predicts.</p>
+<p class='litem'><b>4.</b> <b>No window's ladder plateaus</b>: each fully-banked fixed-n ladder terminates in COLLAPSE at</p>
+<p>minDNF(n), and the ladders extend FURTHER in s as n grows - top rungs 5 (n=8) → 12 (n=10) →</p>
+<p>27 (n=12) → 32 (n=14). The fractional episodes multiPLY with n (0 → 1 → 3 → 7 → 3 banked) - the</p>
+<p>flicker structure is where the growth lives, not a plateau.</p>
+<p class='litem'><b>5.</b> <b>The alarm instrument reads QUIET</b>: poly residual +6.67 (n=12), +2.00 (n=14); the last</p>
+<p>CERT-anchored doubling ratio ≥ 2.15.</p>
+<p><b>The honest scope (stated, not hedged):</b></p>
+<p class='litem'>&bull; the verdict is about the TOY's five banked windows only - a curve with three certified points and</p>
+<p>three censored floors;</p>
+<p class='litem'>&bull; the LB cells are floors, not minima: minDNF(12/14/16) sit somewhere at-or-above 28/33/25, and their</p>
+<p>true values could be higher (raising the curve) - the floors can only move UP as ladders extend,</p>
+<p>so every future extension either strengthens the WITNESS side or, if a full ladder certifies a</p>
+<p>small minimum, fires the alarm;</p>
+<p class='litem'>&bull; the n=16 cell is doubly censored (shorter ladder; first-campaign rows; ≥ 20 restart-verified vs</p>
+<p>≥ 25 full-grid, Run 838's provenance);</p>
+<p class='litem'>&bull; a log-fit through three points is a shape probe: 0.684 bits/n with R² = 0.975 is consistent with</p>
+<p>exponential structure, and the polynomial test's undershoot is the discriminant that matters -</p>
+<p>both are toy-scale statements;</p>
+<p class='litem'>&bull; **nothing here is a claim about the real SAT_n asymptotics, P=NP, or P≠NP - in either direction.</p>
+<p>The growth law is a WATCHABLE: the trend verdict describes the toy curve's shape and names what a</p>
+<p>new rung would do to it.**</p>
+<h2>§4 THE WATCH STRUCTURE (what to measure at each NEW n)</h2>
+<p><b>The next rung's build order</b> (the banked pipeline, run 194 → Run 816 → Run 838):</p>
+<p class='litem'><b>1.</b> <b>The ladder</b>: run the greedy recipe (run-194's pipeline) s = 1, 2, 3, … until the first rung</p>
+<p>where no witness is found - the LP/MILP re-solve at every rung (the strata table IS the ground</p>
+<p>truth, Run 816's verdict).</p>
+<p class='litem'><b>2.</b> <b>Per rung, bank the fields</b>: |ON|, |OFF|, |A|, the 2(s+1) test, nu* (W), the slack W−s, the dual's</p>
+<p>denominator class, the separated-set size - the banked grid's exact schema (<code>q2_grid_out.json</code>).</p>
+<p class='litem'><b>3.</b> <b>The M_supp scan</b> at every rung with a w-map (chunked 3^n complete scan - the discriminator law:</p>
+<p>M_supp = 1 ⟺ integral, = the slack's denominator class; pre-registered refuter: any cell where</p>
+<p>M_supp disagrees with the denominator class).</p>
+<p class='litem'><b>4.</b> <b>The s ≥ 6 strata the taker row covers</b>: the recipe sizes (n=10's 47/52/61/66/73/85 banked</p>
+<p>verbatim) and where the 2(s+1) size bound breaks - measured at s=5 EXACTLY for n ≥ 14 (OFF 8 > 6,</p>
+<p>the n-driven break, Q2 §2). A new window must re-locate its own break locus: the honest general</p>
+<p>form is |A| = (s+1) + |OFF| with the OFF side unbounded by the budget (the five structural facts,</p>
+<p>fact 1).</p>
+<p class='litem'><b>5.</b> <b>The CERT at the top</b>: at the first COLLAPSE rung s* = minDNF − 1, land BOTH sides - the MILP</p>
+<p>DNF (the upper bound, the collapse witness) and the s* WITNESS (the lower bound). That converts</p>
+<p>the window's floor cell into a CERT point and is the only way the curve's kind column improves.</p>
+<p class='litem'><b>6.</b> <b>Re-run the trend tests</b> (§2's four instruments) on the updated curve; update the alarm state.</p>
+<p><b>The alarm condition, defined precisely</b> (pre-registered):</p>
+<p class='litem'>&bull; <b>POLY-RESIDUAL ALARM</b>: at any new CERT-anchored cell, the quadratic-through-CERT prediction</p>
+<p>EXCEEDS the certified minimum (residual ≤ 0) - the polynomial plateau's signature. Current state:</p>
+<p>+6.67, +2.00 (quiet).</p>
+<p class='litem'>&bull; <b>DOUBLING-DECAY ALARM</b>: the doubling ratio at two consecutive FULLY-LADDERED windows (CERT or</p>
+<p>full-ladder floors at both ends) falls below 1.2. Current state: not evaluable beyond the CERT-</p>
+<p>anchored ≥ 2.15 (the decay seen at 12→14/14→16 is censored, not measured).</p>
+<p class='litem'>&bull; <b>LADDER-STALL ALARM</b>: a new window whose ladder produces NO witness above the previous window's</p>
+<p>top rung - the OFF-geometry refusing to densify, the WITNESS mechanism's own failure mode.</p>
+<p>Current state: top rungs 5 → 12 → 27 → 32 (quiet).</p>
+<p>Any alarm firing is a TOY-curve event; it changes the watchable's state, it decides nothing about</p>
+<p>P vs NP.</p>
+<h2>§5 WATCHABLE 2 - THE OPS WATCH (the Anti-Checker Hypothesis)</h2>
+<p><b>Run 815's statement</b> (the SEARCHED stamp, Q10): the general-s object EXISTS in the literature</p>
+<p>under the name antichecker/anti-checking set - <b>Lipton-Young 1994</b> (the origin: every s-hard f has</p>
+<p>a poly(s)-size anti-checking input set killing all s-size circuits, via min-max theory);</p>
+<p><b>McKenzie-Pich</b> (the first magnification use); <b>Krajicek 2017</b> (ECCC TR17-144, Def 4.11 - the</p>
+<p>formal antichecker definition); <b>Oliveira-Pich-Santhanam 2019/2021</b> (ECCC TR18-158; ToC 17(11)) -</p>
+<p>the Anti-Checker Lemma and <b>THE ANTI-CHECKER HYPOTHESIS</b>: the field's own open statement that a</p>
+<p>small collection of anticheckers witnesses all hard functions.</p>
+<p><b>What counts as evidence</b>: antichecker collections witnessing hardness for MORE CLASSES - more</p>
+<p>function classes covered by explicit witness sets, and more of the collection's structure measured.</p>
+<p><b>Our contributions, mapped to that standard</b> (Run 815's four-part delta statement, plus the corpus</p>
+<p>verdicts):</p>
+<p class='litem'><b>1.</b> <b>The instrument differs</b>: the literature kills general s-size circuits; the toy kills s-term DNFs</p>
+<p>on the padded-SAT function - a different, sharper instrument with the same min-max spine.</p>
+<p class='litem'><b>2.</b> <b>The construction status differs</b>: the literature is EXISTENCE (min-max/averaging); the toy is</p>
+<p><b>EXPLICIT KERNEL-CERTIFIED CONSTRUCTIONS with mass arguments</b> - A5/A6/A7/Cert5, A12w, the</p>
+<p>canonical 3-point set (Run 183's <code>antichecker8</code>), and Campaign B's F-free n=10 source:</p>
+<p><b>cover(A_max(10)) = 9 exact, killing s = 6, 7, 8, lift-KILLS-verified at every width 11..16</b></p>
+<p>(watson_corpus_open_objects.md, Campaign B) - an explicit collection witnessing hardness for all</p>
+<p>widths ≥ 10 at s ≤ 8. This is the corpus's strongest single contribution to the OPS cell.</p>
+<p class='litem'><b>3.</b> <b>The quantified LP-dual strata data</b> (integral → fractional at s=12, nu* = 12.5; the M_supp</p>
+<p>discriminator = the slack's denominator class, corpus-wide) - absent from the literature.</p>
+<p class='litem'><b>4.</b> <b>The uniform-in-(n,s) generator is OPEN IN BOTH</b> - OPS's hypothesis is the nearest open object,</p>
+<p>and it is an EXISTENCE hypothesis, not a closed form. The secondary find (Run 815): the toy's A_s</p>
+<p>is an explicit small NO-instance of the NP-hard k-term-DNF CONSISTENCY problem (Pitt-Valiant 1988;</p>
+<p>Alekhnovich-Braverman-Feldman-Klivans-Pitassi 2007 - the Q7 bridge).</p>
+<p><b>The watch</b>: each new window's ladder (§4) adds one more class-cell an explicit collection covers;</p>
+<p>each Campaign-B-style F-free source extends the collection's width range; the collection-size</p>
+<p>question (a SMALL collection witnessing ALL hard functions - OPS's exact ask) is measured here by</p>
+<p>the A-set sizes and the support-reduced certificates (§6, fact 4).</p>
+<h2>§6 WATCHABLE 3 - THE CLOSED-FORM WATCH (the general-s generator)</h2>
+<p>The uniform-in-(n,s) generator is the corpus's central open question, now **constrained by the FIVE</p>
+<p>certified structural facts** (Run 838's traversal summary - each fact a measured constraint):</p>
+<p class='litem'><b>1.</b> <b>The OFF-geometry mechanism</b>: the 2(s+1) size bound is n-driven - at every packing cell</p>
+<p>|A| = (s+1) + |OFF|, so the bound holds iff |OFF| ≤ s+1; the break is the OFF-set outgrowing the</p>
+<p>packing (measured: met through the ladder at n=8; at s=5 EXACTLY for n=14/16; by s=6 at n=10;</p>
+<p>≤ s=9 at n=12). Any closed form must SEE the OFF-geometry, not the budget alone.</p>
+<p class='litem'><b>2.</b> <b>The cellwise integrality</b>: the dual's regime FLICKERS (n=12 integral→dyadic→integral→dyadic</p>
+<p>across s=9..12; 24 flip events enumerated corpus-wide); no single phase boundary on the s-axis;</p>
+<p>the density-threshold account refuted by its own pre-registered refuter twice (the non-monotone</p>
+<p>cell; the n=16 s=12→13 same-OFF-set cell - |OFF| = 75 BOTH, regimes DIFFER).</p>
+<p class='litem'><b>3.</b> <b>The lift/collapse trichotomy</b>: every banked rung is a WITNESS (slack positive everywhere);</p>
+<p>every fully-banked fixed-n ladder terminates in COLLAPSE at minDNF = top rung + 1; the unbounded</p>
+<p>lift family extends exactly as far as the F-free reach (s ≤ 8 at all widths ≥ 10, Campaign B).</p>
+<p class='litem'><b>4.</b> <b>The support-form certificates</b>: the banked sep lists ARE the dual supports; the</p>
+<p>dual-support-reduced certificates are strictly SMALLER than the extractions (281 vs 339 at</p>
+<p>n14-s32) - the closed form's output shape is the support list, not the greedy's A-set.</p>
+<p class='litem'><b>5.</b> <b>The alpha-stall signature</b>: fractional ⟺ alpha(n,s) = s, where alpha is the integral packing</p>
+<p>number of the rung's OWN co-coverability hypergraph; **alpha(n,s) as a function of the incidence</p>
+<p>structure is the named missing object** (Campaign C: no (n,s)-closed form - the parity candidate</p>
+<p>10/10 on its fitting window, 30 structural failures corpus-wide; the best summary-class</p>
+<p>thresholds ≤ 67/80).</p>
+<p><b>Either outcome is informative</b>: a closed form FOUND specifies the generator - the growth law</p>
+<p>(§§1-3) stops being an empirical watchable and becomes a predicted curve, testable rung by rung.</p>
+<p>A closed form ABSENT (the current state, Run 838/Campaign C) leaves the growth law as the empirical</p>
+<p>arbiter and names alpha(n,s)-as-incidence-function as the object - the per-cell signature</p>
+<p>(M_supp = the slack's denominator class; alpha = s ⟺ fractional) is the pre-registered falsifier at</p>
+<p>every untested cell. <b>The watch</b>: each new rung's M_supp/alpha scan is one more constraint cell;</p>
+<p>the growth law's LB cells (§1) double as the closed form's output-value checks (any formula must</p>
+<p>predict minDNF(n) > the banked floors).</p>
+<h2>§7 WATCHABLE 4 - THE WITNESS-LEAF WATCH (the print chain)</h2>
+<p><b>The record's truth table</b> (<code>TETHER_contact_object_truth_table.txt</code>, runs 171-175) fixes the leaf</p>
+<p>structure, per fixed size parameter k, of the antichecker generator's outputs:</p>
+<table><tr><th>state</th><th>SET exists</th><th>PRINTABLE (p-time f outputs it)</th><th>certified effect</th></tr>
+<tr><td><b>WITNESS</b></td><td>yes</td><td>yes</td><td>the per-k receipt (SAT_n not in SIZE(n^k) - the truth table's own framing)</td></tr>
+<tr><td><b>GAP</b></td><td>yes</td><td>no</td><td>the ell-gap: existence without printability</td></tr>
+<tr><td><b>COLLAPSE</b></td><td>no</td><td>n/a</td><td>a circuit exists (the other leaf)</td></tr>
+</table>
+<p><b>The print chain's requirements, per the table</b>: Run f(1^n) to completion at target k terminates in</p>
+<p>WITNESS or COLLAPSE; GAP is the state where f cannot terminate (nothing to print, nothing to</p>
+<p>circuit). Every chain to the receipt passes through <b>PRINT (O1)</b> - the explicit obstruction at</p>
+<p>poly size; the O1-poly route carries two certified open premises (O2: EF not p-bounded AND S^1_2</p>
+<p>provability); O2 ← O4 (explicit hard function in E ← OWF exist ← E hard for subexp circuits) -</p>
+<p>and **no composition of the six output types generates any of the missing premises (run 175: no</p>
+<p>second lever)**. The construction IS the proof (run 173): naming = PRINT = the proof (Fig 13 :135).</p>
+<p>WITNESS and COLLAPSE are the two leaves; GAP is the only third state.</p>
+<p><b>The convergence point - where the four watchables meet</b>: the WITNESS leaf is the print chain's</p>
+<p>terminal state, and each of the other three watchables feeds it.</p>
+<p class='litem'>&bull; <b>The growth law</b> (§§1-3) is the toy's census of the WITNESS side: every banked rung is a witness</p>
+<p>(slack positive at all of them), the strata table IS a witness census, and the curve's shape says</p>
+<p>whether the witnesses keep structuring (exponentially-structured = WITNESS side strengthening) or</p>
+<p>stop (the plateau = the COLLAPSE alarm at toy scale).</p>
+<p class='litem'>&bull; <b>The OPS watch</b> (§5) names the object whose printed collection would land at the leaf: an</p>
+<p>antichecker collection = the SET = the toy's A_n; PRINTABLE = the p-time f that outputs it -</p>
+<p>the toy's kernel-certified constructions are PRINT-side existence proofs at toy scale.</p>
+<p class='litem'>&bull; <b>The closed form</b> (§6) is the generator f itself: if the five structural facts specify it, the</p>
+<p>print chain has its constructive front end at toy scale; the GAP state (exists, unprintable) is</p>
+<p>exactly "a witness family with no closed form" - the current state of the corpus.</p>
+<p><b>The honest scope</b>: the toy's per-s WITNESS/COLLAPSE verdicts are DNF-instrument statements at</p>
+<p>fixed n - they are NOT the SIZE(n^k) claims of the trichotomy's rows; the truth table's own closing</p>
+<p>line stands: *"the table enumerates the shape of a resolution; it does not decide which row is</p>
+<p>true."* No ground-certified receipt exists; the four premises stay priced; the leaf watch measures</p>
+<p>the toy's approach to the leaf, never the landing.</p>
+<h2>THE SUMMARY</h2>
+<p class='litem'>&bull; <b>THE CURVE</b>: (7,3) CERT, (8,6) CERT, (10,13) CERT, (12,≥28) LB, (14,≥33) LB, (16,≥25) LB -</p>
+<p>every cell cited to its run (§1).</p>
+<p class='litem'>&bull; <b>THE TESTS</b>: doubling 2.167 / ≥ 2.154 at the CERT-anchored pairs; log-fit 0.684 bits/n (base</p>
+<p>1.607, R² 0.975) over the CERT points; the polynomial-through-CERT UNDERSHOOTS both comparable LB</p>
+<p>cells (+6.67, +2.00); the CERT-anchored acceleration 0.994 - flat (§2).</p>
+<p class='litem'>&bull; <b>THE VERDICT</b>: WITNESS-side strengthens at toy scale - exponentially-structured climb, no</p>
+<p>plateau, alarm QUIET; the LB cells are floors, the n=16 cell censored, three certified points,</p>
+<p>five windows, no P-vs-NP content in either direction (§3).</p>
+<p class='litem'>&bull; <b>THE WATCH</b>: the §4 build order per new n, with the three pre-registered alarms (poly-residual,</p>
+<p>doubling-decay, ladder-stall) defined numerically.</p>
+<p class='litem'>&bull; <b>THE FOUR WATCHABLES</b>: the growth law measured (§§1-4); OPS's Anti-Checker Hypothesis with the</p>
+<p>corpus's contributions mapped (§5); the closed form constrained by the five structural facts,</p>
+<p>either outcome informative (§6); the WITNESS leaf as the convergence point, the print chain's</p>
+<p>requirements per the truth table, scoped honestly (§7).</p>
+<p>**NO P=NP OR P≠NP CLAIM ANYWHERE. The growth law is a WATCHABLE - the trend verdict is about the</p>
+<p>toy curve's shape, never about the real question. This file does not stamp the transfer record</p>
+<p>(the main session owns <code>TETHER_VPVNP_TRANSFER_RECORD.md</code>). Circle.**</p>
+<p class="pvnp-page-stamp">page state: run 860 &middot; the standing watch list (the growth law measured; the alarms pre-registered; the four watchables carried with the honest scope) &middot; <a href="status.html">status.html</a></p>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
+</body>
+</html>
