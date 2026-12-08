@@ -126,6 +126,10 @@ obstruction unchanged. What changed since the last draft: the warmer/colder
 dial now has COMPUTED readings on the invariant route (the BST survivors and
 their kill-data, §3a), where before it had only descriptions.
 
+THE RATE-LIMITER (the quiet headline, now stated): none of the four Targets
+is the bottleneck anymore (§3e) — the NP-lift itself is. The instrument has
+out-built its own premise layer; the remaining work is the one §1 locates.
+
 ## 5. Concrete next steps (ordered, the complete remaining list)
 
 1. THE EXPERIMENT (unchanged, still the one that matters): the input-dependent
@@ -135,6 +139,19 @@ their kill-data, §3a), where before it had only descriptions.
    in NP and NP fixed-polynomial lower bounds follow. The obstacle to watch
    is named: witness extraction for the NO side is exactly what half-Levin
    withholds.
+   THE REFUTER (pre-registered before any attempt, per the record's norm —
+   a null result lands as data, not as a mood): SUCCESS is defined as a
+   poly-time procedure taking (phi, w), w satisfying, and emitting (z, x)
+   such that (i) the certification instance is well-formed, (ii) w ALONE
+   verifies the NO-side — no ∀ over circuits re-expanded — and (iii) z is
+   chosen input-dependently, not obliviously. STRUCTURAL FAILURE is defined
+   as the attempt falling into one of two named traps: TRAP A — the witness
+   needs the ∀ over circuits back (the coNP-shape returns); TRAP B — z
+   degenerates to an oblivious choice (the construction returns to P/poly).
+   Every failed attempt is classified into A or B; the census of traps IS
+   the data stream, and a census showing every route lands in a trap is a
+   banked negative — the obstruction theorem "half-Levin cannot carry the
+   lift," formalizable.
 2. THE EXPLICIT MEASURE: force the surviving invariants through node 2 (wire
    structure) and node 3 (NP decision). comm_rank is explicit and GROWS on
    the target; the test is whether a wire-geometric correction turns it into
@@ -164,6 +181,10 @@ their kill-data, §3a), where before it had only descriptions.
    (ii) the four crossing hypotheses (H-ENC, H-TRANS, H-UNIF, H-CONSTR)
    stated and priced, each with a toy instance landed and the real-instance
    gap named. This is the specification of what the mint must deliver.
+   THE HIGHEST-LEVERAGE STAGEABLE ITEM, and campaign-shaped now: the seam's
+   first pieces already exist (l3dnf_embedding and
+   CircuitSubstrateEmbed.lean), so each hypothesis prices one extension of
+   an existing certified seam — not a new instrument.
 7. THE MEASUREMENT + THE TWO CHANNELS: (i) Q3–Q4, the LP-duality verdicts
    (gated on Campaign 2's report); (ii) the shape-law hunt — every measured
    attribute pair (min-DNF size, width, density, cover number) tested for a
@@ -178,4 +199,6 @@ their kill-data, §3a), where before it had only descriptions.
 Status: target unchanged and still sharp; the measure hunt now has computed
 survivors with named pending nodes; five new constraint surfaces banked; the
 substrate closed to two items; seven next steps ordered with the half-Levin
-experiment first. No proof produced. NO P VS NP CLAIM. Circle.
+experiment first and its falsifier pre-registered (the two traps named);
+the rate-limiter stated: the NP-lift itself. No proof produced. NO P VS NP
+CLAIM. Circle.
