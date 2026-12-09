@@ -253,3 +253,5 @@ at the Python ground, or explicitly marked as open and priced. When a result was
 record says so and keeps the retraction (run 190 retracted its own first extraction verdict).
 The status header at the top of this file is the single source of truth for what is open and
 what is closed.
+
+**Formalization paper (v1):** [papers/v1/](papers/v1/) - the post-wrap stratum's kernel-certified certificates and measured laws; citable DOI: [10.5281/zenodo.25021290](https://doi.org/10.5281/zenodo.25021290) (Zenodo remains the citable DOI; the repo is the living home). No P vs NP claim anywhere; s = 9 and s = 10 are constants.

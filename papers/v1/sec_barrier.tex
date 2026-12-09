@@ -1,0 +1,173 @@
+﻿\section{The barrier audit}
+\label{sec:barrier}
+
+This section documents the program's audit of its own proof routes against
+the natural-proofs barrier of Razborov and Rudich. The audit never attempts
+a lower bound against any circuit class: it is instrument calibration,
+measuring the naturality status of the program's own property so that every
+future proof route is chosen with its barrier exposure known.
+
+\subsection{The property, fixed on the function side}
+
+Pass A (Run 1009) found the pre-registration refuted on the cost axis, and
+the refutation is the section's first finding. The expected outcome was that
+the corridor property is census-based and not truth-table-recognizable; the
+measurement showed the opposite. The decision core consumes only
+truth-table reads: the census machinery is itself a poly$(2^n)$
+truth-table recognizer (worst case $\sim{}(2^n)^3 = \mathrm{poly}(2^n)$,
+assembled entirely from banked instruments), already executed full-exact
+through width 19 (18.6 s at 16, 1{,}111 s at 19, $\sim{}32$M f-evals/s; the
+20..22 truncation a pass-budget decision, the exact residual priced at
+75 min / 5.1 hr / 20.8 hr, not class-forbidden). The property as deployed
+was per-grammar (no truth table carries a grammar); the function-side
+reading was fixed:
+
+\begin{definition}[The depth-2 signature; Run 946's decomposition-invariant coincidence]
+For each width $N$:
+$$P_N = \{\, T \;:\; \exists\, z \in T^{-1}(1),\;\; \tau_T(z) - \nu_T(z) \ge 2 \,\}.$$
+The carrier population is $f^{-1}(1)$, a table-side object (Run 981's
+banked set-equality).
+\end{definition}
+
+\begin{bankedverdict}[Pass A; Run 1009]
+Branch (b) ruled: CONSTRUCTIVITY MET, barrier condition (i). With the
+honest modifier carried: the block completes only with largeness plus
+usefulness (unmeasured at Pass A), so the routes were barrier-exposed, not
+yet blocked, until Pass B landed.
+\end{bankedverdict}
+
+\subsection{Largeness, measured}
+
+Pass B (Run 1010) fired with the pre-registration honored: uniform over all
+$2^{(2^N)}$ truth tables; the estimator, bracket form, and decision rule
+stated before the draws; the registration frozen. 11{,}800 draws at
+$N = 8..14$, 110.5 s total compute, every draw seed-reproducible via
+11{,}800 SHA256s (four pre-data abort launches documented honestly).
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$N$ & passes/draws & $\hat{f}$ & bracket & ms/sample \\
+\midrule
+8 & 2{,}421/4{,}000 & 0.60525 & [0.5899, 0.6204] & 10.6 \\
+9 & 2{,}962/3{,}000 & 0.98733 & [0.9827, 0.9910] & n/a \\
+10..14 & all pass & 1.00000 & low ends 0.9901..0.9985 & 5.9..19.4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{bankedverdict}[Pass B; Run 1010]
+The decay class: NO DECAY, saturating. The fraction is $\sim{}60\%$ at
+$n = 8$ and essentially $1.0$ by $n = 10$..$14$, exceeding the
+$2^{-O(N)}$ threshold by a growing margin. Largeness HOLDS. Combined with
+Pass A: constructivity met, largeness holds, therefore proof routes through
+the property are barrier-blocked, conditional on usefulness (unmeasured).
+The what-remains rows carry \textsc{kernel-carried only} for those routes.
+\end{bankedverdict}
+
+\begin{theorem}[The matcher finding; Run 1010]
+The banked \texttt{max\_matching\_exact} is a bipartite Kuhn matcher applied
+to general graphs: it undercounts on non-bipartite graphs (no blossoms). 16
+fires on random tables, all caught by the banked assert itself; the repro
+banked (6 vertices, 7 edges, max matching 3, the matcher 2). The record's
+census is unaffected: the assert green through width 19; the matcher's only
+load-bearing census use is the exact bipartite path. Pass B's verdicts exact
+everywhere via a documented bypass re-deriving from the branch's own exact
+engines.
+\end{theorem}
+
+\begin{scope}
+Carried on every row: the sampling is over the uniform measure on all tables
+(the barrier's population); the property shape is the depth-2 signature;
+the per-grammar corridor property remains a different object (Pass A's
+definitional scope); no claim about the toy grammars' corridor properties
+from this pass; no lower bound against any circuit class attempted or
+banked. Usefulness remains unmeasured: a usefulness demonstration completes
+the block, it does not cut the row.
+\end{scope}
+
+\begin{falsifier}
+Three checkable falsifiers per row (Run 1009 item 4; Run 1010 item iv),
+including a cost/correctness failure of the assembled recognizer on a named
+table. Instrument: \texttt{barrier\_passB\_out.json} (7 rows, the fit, the
+verdict, 16 finding receipts, 11{,}800 table SHA256s, every draw
+seed-reproducible), the frozen registration
+\texttt{barrier\_passB\_registration.json}, checkable by construction.
+\end{falsifier}
+
+Two pricing refutations were banked at full strength: Pass A's per-sample
+pricing was refuted by measurement (priced 0.5..15 s, measured 5.9..19.4 ms,
+2..3 orders), and the registration-timestamp correction (Run 945's lesson,
+self-inflicted, corrected).
+
+\section{The honest distance}
+\label{sec:distance}
+
+\subsection{What the program has certified}
+
+The finite, per-cell certified facts: the instrument (41 headlines, Run
+795); the covering lemma and the verification scheme with the toy instance
+(Run 874b); the toy's $S^1_2$ layer at the toy tier (Run 880); the
+window-family capstone and the coverage-form family (Runs 820/863); the
+bridge spec (Run 864); MeasureMuC (Run 873); the certification cascade, the
+theorem route's flip (Runs 951/952); the scaled cells N20..N24
+kernel-certified (Run 953); the $s = 9/10$ cells kernel-certified (Run 954),
+the demonstrated pair $(24, 10)$ unqualified; the seam plus
+$\mathrm{coverage\_full}$ with the honest residue named (Run 951); the
+falsifier map and the record's hygiene machinery (Runs 795/858); the toy
+coverage 340/340 under the frozen registration (Run 873b); the held measured
+receipts at their named scopes. And the compression: the $(P, C)$
+certificate carries the $\tau > \nu$ surplus at $\times 11{,}073$..$31{,}108$
+compression versus the scan (Run 930); the $K$-pair carries the walls
+carrier's number in $\sim{}77$ bits (Run 896). The certified tier's climb is
+stated as certified facts only: N20..N24, then $(24, 10)$, with $s = 9$ and
+$s = 10$ constants: the climb is inside the census edge and inside the range
+theorem's own reach, and it does not approach any super-polynomial demand.
+
+\subsection{What the program has measured}
+
+The corridor's design constraints (Run 1001's three, verbatim in
+Section~\ref{sec:corridor}); the naturality of the depth-2 signature
+(constructivity Run 1009, largeness Run 1010, measured not assumed per
+Run 1008's sequencing amendment); the growth law and its basis-invariance
+(Runs 859/869); the depth law and the trade-off clause, transferring across
+grammars (Runs 939/984); the state-growth law (Run 989); the band census
+6..22 (Run 1002); the wall's per-carrier loss-uniformity correction (the
+wall's residue measured per carrier, not asserted: Run 1002's own line); the
+parallel step's growth classes (Run 1006); the operator's byte-identical
+reproduction of the banked world (Runs 981/982).
+
+\subsection{What the program has not}
+
+No super-polynomial lower bound for SAT exists in this lineage: the witness
+leaf is open, and the terminal receipt is priced and forbidden to claim
+(Run 210 verbatim: \textsc{the termination-condition is not met}; Run 738's
+decomposition). The corridor-transform is not achieved: three
+mechanism-candidates banked (Runs 984/1001), the gate stays shut, no scored
+row is a corridor-transform. The demand-side re-key for the parallel world
+is undefined on banked data (Run 1011: candidate (c), the connection out of
+scope). Usefulness is unmeasured: the barrier block on the proof routes
+through the depth-2 property is conditional on it (Run 1010's own modifier).
+The assembly lemma is open (the offset exactly 4, why not 3: not assembled;
+Runs 995/1000). The general carry (\texttt{SeamObligation}) is staged, a
+definition, not a theorem (Run 951's honest residue). The isomorphism
+theorem's transfer-record stamp (\#4) is queued with the main session. The
+demand side of the race remains a classified projection (Run 901's word,
+enforced): never a theorem, never averaged with the theorem-shaped capacity
+side.
+
+\subsection{The gap's classification}
+
+Per the gap statement (classified per its own terms, Run 892's amended
+clause (ii), consumed at Run 998's gate, the falsifier registration
+governing): the cover leaf is WITNESS-SHAPED, the packed-cover supply priced
+per Run 883's proven growing gap (the deficits' proven minimum growing
+$4 \to 17 \to 45 \to 53$ across the corpus's killing windows) and Q47's
+class-wide ceiling; the independence leaf is PROOF-SHAPED, banked (Run
+875b's family-free two-line discharge, the covering lemma's landed form).
+The gap's classification is per-terms, not per-unification: the two leaves'
+different statuses are the discharge's own structure, not a temporary state
+awaiting a single form. Any future unification claim banks against this
+classified split.
+
+

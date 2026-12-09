@@ -1,0 +1,191 @@
+﻿\section{The measured laws}
+\label{sec:measured}
+
+Each finding in this section is priced: the evidence runs named, the falsifier
+named, the dependency named. The instruments are checkable by construction;
+the output files are named per finding.
+
+\begin{measuredlaw}[The growth law, basis-invariant; Runs 859/869]
+The witness side strengthens at toy scale. Run 859: the curve
+$(7,3), (8,6), (10,13)$ CERT; $\ge 28/\ge 33/\ge 25$ floors at
+$n = 12/14/16$; the doubling ratio 2.167; the log-fit base 1.607,
+$R^2 = 0.975$; the quadratic through the certified points underpredicts both
+comparable LB cells ($+6.67/+2.00$), the polynomial-plateau signature carrying
+the wrong sign everywhere it is measurable. Run 869 (the $A4+A6$ robustness
+pair): basis-invariant at the shape level under both registered measures,
+$R^2 = 0.9585$ under measure 2, every certified per-step factor
+$\ge 1.25$, the discriminant $+12.00/+18.00$: stronger under the shifted
+basis; the alarm quiet under both.
+\end{measuredlaw}
+
+\begin{falsifier}
+$H4$-class standing alarms, three pre-registered per future $n$ (the
+poly-residual $\le 0$; the doubling-decay $< 1.2$ at two fully-laddered
+windows; the ladder stall), re-registered under both measures (Run 869).
+Instrument: \texttt{watson\_growth\_law.py} / \texttt{watson\_a4a6\_robustness.py}
+outputs on disk, checkable by construction
+(\texttt{watson\_growth\_law\_out.json},
+\texttt{watson\_a4a6\_robustness\_out.json}).
+\end{falsifier}
+
+\begin{scope}
+Five toy windows, three certified points; the LB cells are floors; the
+$n = 16$ cell censored. The all-$n$ version stays priced.
+\end{scope}
+
+\begin{measuredlaw}[The depth law and the trade-off clause; Runs 939/984]
+Zero of the census's 7{,}297 band cells satisfy
+$\nut \ge k(n)$ AND $\tau - \nut \ge 2$. The ceiling tier
+$\nut = k(n)$ carries surplus 0 at every census width ($\tau = \nut$
+exactly); the near-ceiling tier carries depth exactly 1; the 174 deep cells
+live at $\nut \in 7..12$ against $k = 14/15/16$, gaps $7/6/4$; all 19 scaled
+attainers at 20..24 re-measured fresh, all depth 0. The clause transfers:
+Run 984 re-measured it on V4, where Run 938's one-carrier survivor law does
+NOT transfer (10 cells split the surplus $[1,1]$) while the trade-off clause
+DOES (0 of 32 at the ceiling).
+\end{measuredlaw}
+
+\begin{falsifier}
+$F1$: any census of any grammar passing the signature's membership test
+showing a carrier with $\nut = k_G$ and $d \ge 2$ kills leg 2 and the
+signature-level reading of the whole clause. Checkable by construction:
+\texttt{q67\_band\_out\_full\_census\_5to19.json} (7{,}297 per-cell minimal
+families), \texttt{poseb\_variants\_out.json}.
+\end{falsifier}
+
+\begin{measuredlaw}[The state-growth law; Run 989]
+$\log_{10} A(n)$ over $n = 6..27$ fits $\times 2.0341$/width,
+$R^2 = 0.999911$: the $\sim 2.02\times$ carrier-population law's shadow, with
+the banked downward drift ($2.1333 \to 2.0103$; the accepted fraction rises
+$0.375 \to 0.560$, sub-$2^n$). The memory bill's crossing at
+$N \sim 30$..$32$ (Run 929's constant-free measured arithmetic binding: the
+envelope at $\sim{}31$, over at 32; time over at 32; the reproduction's
+24-width window sits 1..2 orders of magnitude under).
+\end{measuredlaw}
+
+\begin{falsifier}
+$H4$'s law form: a transition where the ratio's trend bends, or the crossing
+arithmetic's inputs moving. Instrument:
+\texttt{q80\_stategrowth.py} $\to$ \texttt{q80\_stategrowth\_out.json}.
+\end{falsifier}
+
+\begin{scope}
+The simulator's footprint, not a claim about the grammars. The law is the
+enumerators' bill, not the carrier grammar's expressive cost (Run 989's own
+honest scope).
+\end{scope}
+
+\begin{measuredlaw}[The band census; Run 1002]
+The band ($\tau > \nut$ counts) per width 6..22, full-exact at 6..19 (every
+minimal mask of every size, 549{,}419 carriers (the census's accepted column summed, per Run 1016's correction: the band doc's own TOTAL line was 5{,}028 low), $4.69 \times 10^{10}$ f-evals through the banked $f$):
+
+\begin{center}
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+width $n$ & 6..12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 & 21 & 22 \\
+\midrule
+band cells & 0 & 2 & 18 & 76 & 279 & 688 & 1{,}814 & 4{,}420 & 10{,}699 & 25{,}208 & 58{,}437 \\
+rate & 0 & .05\% & .22\% & .46\% & .83\% & 1.01\% & 1.32\% & 1.59\% & 1.91\% & 2.23\% & 2.56\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+MONOTONE. Width 20: tier-6 census exact (0 false positives in 2{,}140 stride
+completions, 0/300 hidden fails). Widths 21..22: tier-4 with measured FP/FN
+brackets (21: 0/300 FN, 1.33\% FP; 22: 0.67\% FN, the hidden-fail estimate
+$\sim{}14{,}900$, 1.31\% FP). Widths 23..24 pending, not on disk.
+\textbf{The verdict: GROWING, a path not a pocket}; opens at $n = 13$
+(earlier than Run 898's sampled 16); the count ratio stabilizing at
+$\sim{}2.32$..$2.6\times$/width; both the size and the density rise.
+\textbf{Coexists with the ladder at scale}: the two geographies on one axis
+at every width 6..22 (the K{\"o}nig-satisfied ladder's attainers all
+$\tau = \nut$, reproduced; the band's cells reach within 1..2
+$\nut$-units of the ladder's attainers from 13 up). Per Run 910's own
+conditional: the transform's loss rate is uniform on the $\sim{}97$..$99\%$
+satisfied majority, NON-UNIFORM on the measured, growing minority: a
+lower-loss transform is NOT EXCLUDED, and the constructibility question
+opens.
+\end{measuredlaw}
+
+\begin{falsifier}
+$R1$'s frozen form: a full census returning zero band cells where the banked
+rows name them (the cut side); a verdict from sampled cells is a preview, not
+a census. Instrument: \texttt{q67\_band.py} / \texttt{q67\_final.py} outputs,
+checkable by construction (\texttt{q67\_band\_out.json}, the tiered depths
+and their measured FP/FN calibrations stated per width).
+\end{falsifier}
+
+\begin{measuredlaw}[The surplus's anatomy and the compression; Runs 930/896]
+The $(P, C)$ certificate (the max packing $P$ plus ONE realized 2-mask odd
+cycle $C$ with $r \le c$ atoms on it) verified with real f-evaluations at all
+three $\tau > \nut$ cells (6/7/5 f-calls), $r = c = 1$ in each, surviving the
+frozen refuter both ways. The compression: $\times 11{,}073$..$31{,}108$
+versus the scan, $\times 20$..$27$ versus the interval, and it certifies the
+surplus the pairing-shaped checks cannot. The mint's transform recipe already
+running on 146 measured carriers (5.6\% $\to$ 5.3\% $\to$ 11.5\% growing at
+16/17/18). The $K$-pair co-certificate at all 106 banked cells, compression
+$\times 8..12{,}483$ (the walls carrier: the 170{,}275-call exact stage
+$\to$ 136 f-calls; the certificate $\sim{}77$ bits).
+\end{measuredlaw}
+
+\begin{falsifier}
+$R1$'s instrument class (the $K$-pair absence-check; a fresh census
+contradicting the banked cells). The converse scope correction banked at
+Run 930 item (d): bipartiteness is the diagnostic; only the $(P, C)$ witness
+is the certificate (the carrier \texttt{111011000111011} is
+2-mask-non-bipartite WITH gap 0).
+\end{falsifier}
+
+\begin{measuredlaw}[The SIRDIAL verdict: the correlation fails, sign-flipped; Run 950]
+Among the 3{,}991 cap2 band cells,
+$\mathrm{Spearman}(f_{\mathrm{immune}}, \mathrm{depth}) = -0.2622$ pooled;
+$-0.4060$ ($n = 17$), $-0.3103$ ($n = 18$), $-0.2357$ ($n = 19$): every
+condition of the hold rule fails with the wrong sign at every width, under
+both denominators. The strata fired against the prediction (the 21 named
+two-condition cells sit at LOWER singleton fractions than the consumed cap2
+cells: $0.0588/0.0926/0.1140$ vs $0.2239/0.2041/0.1981$ at 17/18/19). The
+immune extreme: the top-$f$ decile ($0.42$..$0.69$) has depth-2 rate 0.0000;
+the bottom decile, 0.1660. The mechanism's named form: the singletons ARE
+structurally immune (banked) but were never the susceptible population; the
+units at risk are made of multi-mask material; the singleton fraction is the
+at-risk material's dilution, not a vaccination rate. The consumption is a
+function of the state (Run 982 reproduced the determinism operator-side: the
+drop/enter laws are exact per-completion identities).
+\end{measuredlaw}
+
+\begin{falsifier}
+The SIR test's own pre-registered form: a per-$R_0$ check passing would have
+banked the lever; its failure banked the alternative. Instrument:
+\texttt{sirdial.py} $\to$ \texttt{sirdial\_out.json} +
+\texttt{sirdial\_rows.json} (0/7{,}297 identity mismatches, 0/7{,}297
+survivor violations, all anchors OK, zero f-evals).
+\end{falsifier}
+
+\begin{measuredlaw}[The class verdicts and the engineered sparse slice; Runs 879/881/876/878/872e]
+The production side NP-type-absorbed, not avoidance-shaped; the design-time
+packing search not poly-proven and not avoidance-shaped; Trap A's two faces
+banked empty on the T1..T5 inventory. The class ledger complete with the
+residual named: soundness FREE / search OPEN / verification POLY /
+production NP-TYPE-ABSORBED. The engineered sparse slice is the route's
+domain: the emission routes' domain is the partial specs at matched density,
+measure-zero in the function space, and the hardness is structure-robust
+(planted $\ge$ random 18/18, planted $<$ random NEVER). The Q37 repair
+verdict at scope: the length-15 singleton repaired under lift-to-16, supply
+restored ($\tau = \nut = 10$ exact), killing intact (min-hit $9 = s+1$
+tight, brute None over 6{,}476 cubes), 340/340 preserved (501 real flips, all
+boundary-spanning-symbol events).
+\end{measuredlaw}
+
+\begin{measuredlaw}[The $\mu_C$ boundary measurements at scope; Runs 874/875]
+$\mathrm{comm\_rank} = 1$ at every cut of every carrier;
+$\muC$ = the wire term alone ($1.732$..$2.449$), at/below the trivial bound
+and 3..5$\times$ below the carried certificate floor $s + 1 = 9$, at the
+340/340 emissions under the RULING semantics; the certificate-lane readings
+($\muC\_\mathrm{cert}$ 10.000 / 12.564569) as measured. The certified
+measure's coverage excludes exactly the answer-lanes instances, at the
+emissions; the measure's reach beyond them prices (P6).
+\end{measuredlaw}
+
+
+
+
