@@ -1,3 +1,4 @@
 ﻿lean/.lake/
 record/scripts/heartbeat.log
 papers/*/build/
+record/scripts/zenodo_mint.log
