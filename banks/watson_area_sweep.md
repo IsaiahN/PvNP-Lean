@@ -348,7 +348,12 @@ scripts/_probe2.py (the pricing probe that caught the infinite loop),
 scripts/area_sweep_v3.py (the corrected completion),
 scripts/_tt_probe.py (the environment diagnostic);
 Temp/opencode/area_sweep_compute.log (both aborted passes, appended),
-Temp/opencode/area_probe.log, Temp/opencode/area_sweep_v3.log (the
+Temp/opencode/area_probe.log (a stub: the probe process was suspended
+before any reading and was killed, leaving two header lines),
+Temp/opencode/area_probe2.log (the pricing probe's full instrumented
+run: the GREEDY OVERFLOW evidence that caught pass 2's infinite loop,
+42 KB),
+Temp/opencode/area_sweep_v3.log (the
 corrected completion, three width runs). NO existing watson_*/posts/
 Lean file was edited; TETHER_VPVNP_TRANSFER_RECORD.md was NOT written;
 the relocated encoding's copies were read, never moved or edited.
