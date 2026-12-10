@@ -1,1 +1,3 @@
 ﻿lean/.lake/
+record/scripts/heartbeat.log
+papers/*/build/
