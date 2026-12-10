@@ -73,7 +73,7 @@ def gen_index(runs, arows):
         return
     t = open(hub, encoding="utf-8").read()
     checks = {
-        "the fully-certified headline": "THE INSTRUMENT FULLY CERTIFIED" in t,
+        "the certified-tier headline": "THE CERTIFIED TIER (24,10) (RUN 954)" in t,
         "the filter pills": "hub-filter" in t,
         "the category tags": 'class="tag lean"' in t,
     }
@@ -209,6 +209,15 @@ def gen_truth_table(runs, arows):
     for claim, verdict, thm in verdicts:
         body += ("<tr><td>" + claim + "</td><td><b>" + verdict + "</b></td><td><code>" + thm + "</code></td></tr>")
     body += "</table>"
+    # item 10 (the site audit): the certified tier and the ladder reach (Run 954)
+    body += "<h2>the certified tier and the ladder reach</h2><table><tr><th>the datum</th><th>the verdict</th><th>the theorem</th></tr>"
+    body += ("<tr><td>the reach ladder R(20..24) = 8, 9, 9, 9, 10</td><td><b>THE TOP TWO WIDTHS' BUDGETS KERNEL-CERTIFIED</b> "
+             "- the four scaled cells (23,9), (23,10), (24,9), (24,10) green at 56-58 s serial builds, all 20 #PRINT AXIOMS "
+             "the standard trio; the demonstrated pair (24,10) UNQUALIFIED, the asterisk dropped; s = 9 and s = 10 are constants</td>"
+             "<td><code>Q71ScaledN23S9 / N23S10 / N24S9 / N24S10 (Run 954)</code></td></tr>")
+    body += ("<tr><td>the certified-tier climb rows</td><td>per-instance costs banked 17.9-58.2 s at N20-24 - a further "
+             "width extension is a DATA change per row, never a new instrument</td><td><code>the Q71 scaled-cell manifests</code></td></tr>")
+    body += "</table>"
     body += "<h2>the audit rows over the falsifier modules</h2><table><tr><th>the theorem</th><th>the profile</th></tr>"
     for name, prof in arows:
         if any(k in name for k in ("probe", "datum", "W2", "falsifier", "tauto", "fixed2", "DodgePair", "width")):
@@ -290,6 +299,33 @@ def gen_receipts(runs, arows):
          "scan_l3toy [propext] (stricter, decided by rfl); no sorryAx"),
     ]
     for name, run, headline, prof in tows:
+        body += ("<tr><td><code>" + name + "</code></td><td>" + run + "</td><td>" + headline
+                 + "</td><td>" + prof + "</td></tr>")
+    body += "</table>"
+    # item 10 (the site audit): the newer Lean receipt classes (the certified tier, Run 954)
+    body += "<h2>the newer Lean receipt classes (the certified tier)</h2>"
+    body += ("<table><tr><th>the receipt</th><th>the run</th><th>the headline</th><th>the axiom profile</th></tr>")
+    newrows = [
+        ("Q71ScaledN23S9.lean", "Run 954",
+         "the (23,9) scaled cell kernel-certified (the prime carrier), 56.3 s serial build",
+         "the certified norm [propext, Classical.choice, Quot.sound], zero sorryAx, the decide costs O(1)-row"),
+        ("Q71ScaledN23S10.lean", "Run 954",
+         "the (23,10) scaled cell kernel-certified (the prime), 55.9 s",
+         "the certified norm, zero sorryAx"),
+        ("Q71ScaledN24S9.lean", "Run 954",
+         "the (24,9) first-measured cell kernel-certified, 58.3 s",
+         "the certified norm, zero sorryAx"),
+        ("Q71ScaledN24S10.lean", "Run 954",
+         "the (24,10) first-measured cell kernel-certified - THE DEMONSTRATED PAIR (24,10) UNQUALIFIED, the asterisk dropped; s = 9 and s = 10 are constants",
+         "the certified norm, zero sorryAx (57.9 s)"),
+        ("the budget-generic emitter (q71_emit.py emit_scell + q71_emit_s910.py)", "Run 954",
+         "inst_no_member_le (B) through CoveringLemma.minhit: ONE PROOF, every budget B &lt;= 18 - the width-proof pattern extended to the budget axis; 148 emitter checks passed; the fresh ftab re-checks byte-identical to the Run 917 banked packing families",
+         "the emitter's own checks; the byte-level ftab assertion"),
+        ("the n = 16 deep-cell receipts (n16_pairwise.json + n16_pairwise_areduced.json)", "Runs 492 / 555",
+         "the n = 16 ladder's deep rows: the pairwise bank (the recovered n = 16 deep rows) and the A-set-level reduced instrument (rows-only, NO 3^16 enumeration anywhere) - the F-A2 Hamming-1 signature failing at exactly one row (16-bit s = 8), banked as found",
+         "rows-only instruments; the honest verdict banked: the third check cannot close at n = 16 from the rows' own data (the instance-level extension stays open)"),
+    ]
+    for name, run, headline, prof in newrows:
         body += ("<tr><td><code>" + name + "</code></td><td>" + run + "</td><td>" + headline
                  + "</td><td>" + prof + "</td></tr>")
     body += "</table>"
