@@ -232,3 +232,141 @@ class has THREE named members (the M5 pricing):
   nothing here discharges it. NO P=NP OR P!=NP CLAIM; the filters remain
   filters.
 
+---
+
+## STAGE 2: THE LEAN LANDING (SeamDonTagM5.lean, the mint's call: a NEW module)
+
+THE MINT'S CALL: a new module `LeanReceipts/LeanReceipts/SeamDonTagM5.lean`
+importing `LeanReceipts.SeamDonTagM4`; the M1-M4 modules and
+SeamCoverage.lean byte-untouched (the file table's timestamps are their own
+landing times; nothing existing edited). The certified norm throughout: no
+sorry/admit/native_decide anywhere; no NEW Mathlib proof content; the new
+glue (`flipAt_111_split_right`) is bookkeeping over the landed
+`flipAt_append_ge`; the route composes the landed `parseLen_append`,
+`drop_append_of_le`, `parseLen_commit_disj_drop`, `satF_disj_of_right`,
+`satOfBits_eq_satF`, `flipAt_length`; the decides extend the landed
+windowCheck class. maxRecDepth 5000000 + maxHeartbeats 100000000 at file
+level (the decide-heavy norm). Serial builds: ONE lean lane, three build
+invocations (m5_assembly_20261210_build1..3.log, unique in Temp\opencode;
+builds 1-2 were the lane's own error-fix iterations, build 3 GREEN).
+
+THE BUILD: `lake +leanprover/lean4:v4.36.0 build LeanReceipts.SeamDonTagM5`
+- Build completed successfully (6383 jobs), build 3 log, no errors.
+- THE OLEAN: `.lake/build/lib/lean/LeanReceipts/SeamDonTagM5.olean`, 180,872
+  bytes, landed 12/10/2026 1:54:32 PM (verified by the artifact, not by the
+  exit code).
+
+WHAT LANDED (15 kernel-checked names; the revised certificate's class and
+its first route are THEOREMS, not prose):
+
+1. `EvenLess`, `SeamSpecBodyR` (definitions: the named even-less class and
+   the corrected per-carrier body).
+2. `window_even_less_instance`, `window_even_less_body`: the window
+   carrier 111001000 is even-less (M4's `window_even_local_fail`
+   re-wrapped) and its revised body holds end to end.
+3. `seamZ_not_even_less`: the frontier is NOT even-less (its even clause
+   is served by the landed shift witness at 1) - the Run 1099/1100/1103/
+   1123 kernel-verified statuses stay consistent.
+4. `flipAt_111_split_right` + `spec_or_exact_right`: THE SECOND-SIDE
+   OR-STEP ROUTE, LANDED - from child-2's even/local donation the
+   exact-fit or-root's even tag lands at offset `3 + k + j2` (the mirror
+   of M4's `spec_or_exact`, whose `hdon` reads the first child only).
+5. The census decides at the probe widths: `carryCheck_10`, `oddCheck_10`,
+   `evenFailCount_10` (= 0: the even-less class EMPTY at 10),
+   `evenFailCount_11` (= 1: exactly one member at 11), and
+   `seam_carry_odd_window_10` (the window's consumable form extended to
+   width 10).
+6. `m5_even_right_instance` (the twin flip at position 9 of 1110010010,
+   kernel-verified), `m5_revised_body_or10` (the instance's revised body
+   end to end), `m5_route_fires_or10` (the route fires end to end at the
+   named parameters and agrees with the instance).
+
+THE AXIOM AUDIT (the #print axioms block in the module, build 3 log):
+
+| name | axioms |
+|---|---|
+| EvenLess, SeamSpecBodyR | [propext] |
+| window_even_less_instance | [propext, Quot.sound] |
+| window_even_less_body, seamZ_not_even_less | [propext, Classical.choice, Quot.sound] |
+| flipAt_111_split_right | [propext, Quot.sound] |
+| spec_or_exact_right | [propext, Classical.choice, Quot.sound] |
+| carryCheck_10, oddCheck_10, evenFailCount_10, evenFailCount_11, m5_even_right_instance | [propext] |
+| seam_carry_odd_window_10, m5_revised_body_or10, m5_route_fires_or10 | [propext, Classical.choice, Quot.sound] |
+
+The standard trio or leaner at EVERY name; NO sorryAx; NO native_decide.
+(The Classical.choice entries are inherited from the consumed landed
+machinery - `window_fail_carried`, `seam_carry_odd_window`, M2's swap
+lemmas - the Run 1065/M4 class, not minted here.)
+
+## THE GATES
+
+- THE BUILD GREEN + THE OLEAN LANDED: PASSED (the artifact's timestamp +
+  size; the build log's 6383 jobs).
+- THE AXIOM AUDIT: PASSED (the table above; no sorryAx anywhere in the
+  module's audit block, checked against the log).
+- THE SEAMZ CONSISTENCY: PASSED (`seamZ_not_even_less` lands the frontier's
+  served status; nothing contradicts the kernel-verified Run 1099/1100/
+  1103/1123 statuses; M4's modules byte-untouched).
+- THE HONEST RESIDUE: updated by the landing: the second-side route is now
+  LANDED (was priced); the corrected shape's pricing is: the revised body
+  (landed as a definition) + the second-side route (landed as a theorem) +
+  the even-less class's routes (priced: the general even-less-class
+  lemma - why the class's members carry NO even/local at ANY position, the
+  `window_even_local_fail` generalization - and the 11-position kernel
+  refutation of the n = 11 carrier, both session-class); the widths >= 12
+  census UNMEASURED; the general carry STAGED.
+
+## THE MIRROR ERRATUM (the anchor-check discipline's own catch, recorded)
+
+The first mirror draft computed the three tag bits as a shadowed if/elif
+chain (an accepted flip was labelled 'even' OR 'local' OR 'odd', first hit
+only), but the landed checkers are INDEPENDENT: tagEvenB, tagLocalB and
+tagOddB are separate Bool checkers, and one flip can carry SEVERAL tags at
+once (the frontier's position 1 is even AND odd, the landed
+`seamZ_even_1` + its non-tautology status). The shadowing corrupted only
+the odd-clause reporting (the even-less census was never affected - the
+'even'/'local' tests were first and shadowed nothing). It was caught
+twice: the strict re-check against the kernel's `oddCheck_5..9` row
+flagged the mismatch (2,0,2,1,2 vs the kernel's zeros), and a loose
+strict-odd scan at 10/11 produced two apparent failures
+(10101010010/10101010011, the neg^4 towers) that vanish under the
+independent tags - position 10 of both towers is even AND odd (the twin
+flip `...010 -> ...011` re-parses exact-fit SAT to `neg vb`/`neg va`,
+which is a NON-tautology). The corrected profile computes the three bits
+independently; the re-run's anchor check PASSES byte-exactly and every
+banked verdict (the six configurations, the three slices, the even-less
+census) is UNCHANGED. The banks `m5_recheck_out.json` and
+`m5_recheck_20261210_135731.log` are the corrected run's; the first run's
+log (m5_recheck_20261210_133652.log) is retained as the erratum's record.
+No verdict in this file rests on the shadowed reading.
+
+## THE ONE-LINE DELTA
+
+The even clause's certificate is RESTRUCTURALLY DIFFERENT (no shift-family
+configuration serves it, the even-less class is sparse in 2^5..2^11), and
+the corrected certificate is now LANDED in kernel-checked form: the
+revised body `SeamSpecBodyR` (the even clause excepting the named EvenLess
+class) plus the or-step's SECOND-SIDE route `spec_or_exact_right` (child-2's
+donation lands the parent's even tag), with the probe's census decides at
+10 (class EMPTY) and 11 (class size 1) kernel-banked.
+
+## THE RECOMMENDATION
+
+M5's remaining work is priced, two sessions, in dependency order: (1) the
+even-less class's general lemma (every member of the named class carries
+no even and no local donation at any position: the
+`window_even_local_fail` generalization; its falsifier is localizable per
+position class), together with the n = 11 carrier's per-position kernel
+refutation; (2) the even-less class's parent route (the 0-var or/not-root
+shapes carried by the closed-class kit without consuming a donation),
+which folds into the collision residue Run 1100/1123 already priced. The
+induction assembly's next step is the REVISED body: re-state M4's per-class
+assemblies over `SeamSpecBodyR` (mechanical: each assembly's conclusion
+gains the class disjunction; the or-step gains the second-side route as an
+alternative `hdon` source). The census at widths >= 12 is a cheap Python
+extension of the banked mirror (minutes per width) and would grow the
+EvenLess population's measurement before any general claim is attempted.
+NO P=NP OR P!=NP CLAIM is made or implied anywhere in this run; the
+filters remain filters. Nothing here discharges the SeamObligation.
+
+
