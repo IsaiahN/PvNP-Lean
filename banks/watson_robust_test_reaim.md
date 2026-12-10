@@ -175,21 +175,220 @@ with B).
 
 ---
 
-## PART 3: THE PROBE (per-width results; the table lands here after the run)
+## THE RUN LEDGER (the wave-law discipline, banked with the rows)
 
-[COMPLETED AFTER THE RUN]
+Five guard-caught crashes, no error twice, then two named bounded re-runs after the
+mid-run status check; every crash produced no numbers:
+
+1. CRASH: `FileNotFoundError` on the decode-root encoding path (the file moved into the
+   bank tree since Run 1112). Fix: repointed to the bank copy, byte-identical across all
+   three surviving copies (MD5 A15C9A0055318B9122172C456187EFC2).
+2. CRASH: `AssertionError: s4 self-test: parity must pass S4 on 3 bits`. The ground
+   refused my hand expectation: parity's four cofactors on any pair are {x, not-x, x,
+   not-x}. Fix: the self-test replaced by an exhaustive S4 ground-truth scan (finding
+   banked in Part 3a). This is the A5 guard working: nothing scores itself.
+3. CRASH: `ValueError: cannot reshape array of size 16 into shape (1,2,32768)`. My bug:
+   `s4(pos, len(pos))` passed the array length 16, not the width 4. Fixed.
+4. CRASH: `AssertionError: 9` at `assert k_ctrl == 8`. My hand arithmetic; the paper's
+   formula gives m_p = 7 at p = 23, so k = 9. Fixed to assert the formula, not my value.
+5. CRASH: `AssertionError: PRUNE LEMMA REFUTED at n=8`. NOT a lemma refutation: a
+   rewrite had dropped the visited-memo from the UNPRUNED reference search, which then
+   exploded over ordered fix-paths (500037 nodes at n=8 where 3^8 = 6561 restrictions
+   exist) and hit its own cap. Fix: int-keyed memo restored to both searches; the check
+   then passed (unpruned 5281 nodes, candidate sets identical).
+6. Deliberate re-run (chunked, after the status check): chunk A = widths 6..9 + the
+   n=8 prune check; chunk B = widths 10..14; and a tier-1 pre-filter added to the
+   robustness checker (a robust block must pass S4 at every single-bit restriction;
+   necessary, cheap with early exit), making the stage-2 verification complete at
+   n = 13 within the caps.
+7. Deliberate re-run: ROBUST_CHECK_CAP raised 150 -> 100000 (the tier-1 filter makes
+   the checks cheap; the width time cap governs), giving full verification coverage at
+   n = 10..14.
+
+Total landed compute: chunk A 1.2 s + chunk B 201.0 s (about 3.4 minutes). No Lean
+builds. Unique logs robust_test_reaim_chunkA.log and robust_test_reaim_chunkB.log.
 
 ---
 
-## PART 4: THE HYPERGRAPH ARM (the mask blocks)
+## PART 3: THE PROBE (per-width results; all bounds FORMULA/DNF-SIZE on SAT_n only)
 
-[COMPLETED AFTER THE RUN]
+### 3a. The construction-side findings (before the record's rows)
+
+- **S4 is impossible at r = 3.** Exhaustive scan: 0 of the 256 three-bit functions pass
+  S4 (each pair's four cofactors would have to be exactly {0, 1, x, not-x}; the cell
+  argument shows two of the four cofactor patterns always collide). The minimal S4
+  width found is r = 4, and S4 functions are rare even there: 3 found of 65536 scanned
+  (scan capped at 3). Consistent with the consumption's own k + 2 >= 5 requirement.
+- **Robustness is strictly stronger than essentiality.** Parity on 3 bits is
+  all-essential yet fails S4 (the first caught ground of this run); a minterm is
+  full-degree yet fails S4 (Control 3); the OR of two disjoint minterm blocks on 6
+  bits is ALL-ESSENTIAL yet fails S4 (Part 4). No all-essential or full-degree
+  condition substitutes for robustness.
+- **The checker is grounded at source.** Control 1: the paper's own Prop 5.10 product
+  g_{10,t} (p = 23, k = m_p + 2 = 9, full-degree residue t = 0 by Lemma 5.2's parity
+  test) passes the checker's robustness verification. Control 2: a random 10-bit table
+  (fixed seed 0) is k-robust full-degree at draw 2, Prop 5.9's shape. Control 3: the
+  minterm fails. A control failure would have stopped the pass before any record
+  number was read; all three passed at every run.
+
+### 3b. THE COMPUTED TABLE (chunk A: n = 6..9 complete; chunk B: n = 10..13 complete, n = 14 capped)
+
+Funnel stages per width: all-essential cofactors (the only possible robust candidates,
+since S4 implies every bit essential) -> + full degree (odd ones, Lemma 5.2) ->
++ S4 at the cofactor's own width -> fully robustness-verified (tier 1: S4 at every
+single-bit restriction; tier 2: S4 at every exactly-3 restriction, the paper's own
+sufficiency note). "Checked" = robustness-verified count.
+
+| n | ladder row (status) | ess at full width | visited nodes (status) | all-essential | +full degree | +S4 own width | checked | ROBUST | best-case gates | best-case minDNF | meet (best case) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 6 | 2 (CERT) | 3 of 6 | 95 (COMPLETE) | 72 | 8 | 0 | 0 | **0** | 7 | 1.33 | no |
+| 7 | 3 (CERT) | 6 of 7 | 957 (COMPLETE) | 388 | 96 | 0 | 0 | **0** | 9 | 1.43 | no |
+| 8 | 6 (CERT) | 8 of 8 | 4881 (COMPLETE) | 1426 | 553 | 0 | 0 | **0** | 11 | 1.50 | no |
+| 9 | 10 (CERT) | 9 of 9 | 14565 (COMPLETE) | 4120 | 1866 | 1 | 1 | **0** | 14 | 1.67 | no |
+| 10 | 13 (CERT) | 10 of 10 | 42348 (COMPLETE) | 11480 | 5502 | 25 | 25 | **0** | 16 | 1.70 | no |
+| 11 | 21 (CERT) | 11 of 11 | 126127 (COMPLETE) | 31686 | 17680 | 95 | 95 | **0** | 19 | 1.82 | no |
+| 12 | >= 28 (FLOOR) | 12 of 12 | 372604 (COMPLETE) | 91177 | 53599 | 333 | 333 | **0** | 21 | 1.83 | no |
+| 13 | >= 17 (FLOOR) | 13 of 13 | 1134165 (COMPLETE) | 273597 | 168526 | 1529 | 1529 | **0** | 24 | 1.92 | no |
+| 14 | >= 33 (FLOOR) | 14 of 14 | 1782145 (INCOMPLETE, capped) | 498036 | 296522 | 6388 | 6388 | **0** | 26 | 1.93 | no |
+
+- The "best-case" column is the PRE-REGISTERED arithmetic ceiling (assumes a 3-robust
+  full-degree cofactor existed at FULL width, L = n, e_fixed = 0):
+  minDNF >= (ceil((17n - 59)/7) + 1)/n. It meets NOTHING: 1.33 to 1.93 terms against
+  ladder rows 2 to 33 at every tested width. The re-aimed bound from an actual found
+  candidate never fired: there is no candidate anywhere (best_candidate_bound = none
+  at every width).
+- The prune check (n = 8): pruned and unpruned candidate sets IDENTICAL (unpruned
+  visited 5281 of the 6561 restrictions; the lossless-prune lemma stands, empirically
+  validated).
+- Certificate status discipline honoured: n = 6..13 are COMPLETE searches (n = 10..13
+  with FULL verification coverage: every stage-2 passer checked, 25/25, 95/95, 333/333,
+  1529/1529); n = 14 is INCOMPLETE (time-capped at 110 s, 1782145 nodes visited under
+  the lossless prune, all 6388 stage-2 passers REACHED were verified non-robust; the
+  unreached region is named, not claimed).
+- The funnel's shape is the structural cause, visible per width: all-essential
+  full-degree cofactors are PLENTIFUL in the record's restriction space (hundreds of
+  thousands at n = 13), a thin layer passes S4 at its own width (growing: 0, 0, 0, 1,
+  25, 95, 333, 1529, 6388), and the robustness ladder (tier 1 then tier 2) kills 100
+  percent of every one verified. Run 1112's padding-slack diagnosis is thereby
+  sharpened: it is not that the record's object lacks essential or full-degree
+  restrictions (it has them in bulk); it lacks ROBUST ones, at every complete width.
+
+### 3c. THE MEET CHECK
+
+Pre-registered criterion: the re-aimed minDNF lower bound >= the banked ladder row at
+that width (CERT 2/3/6/10/13/21 at 6..11; FLOORS >= 28/17/33 at 12/13/14).
+**NO MEET at any width, in any arm, including the arithmetic best case.** A fortiori:
+the re-aimed bound has no instantiation at all at n = 6..13 (complete searches, zero
+carriers) and none reached at n = 14. The floors are untouched: every best-case number
+lands BELOW its floor row (1.83 < 28, 1.92 < 17, 1.93 < 33), so the PT-8/Run-1096 floor
+rule (a landing above a floor is not an amendment; the retracted rank increment is the
+precedent) never even triggers this run.
 
 ---
 
-## PART 5: THE ADJUDICATION
+## PART 4: THE HYPERGRAPH ARM (the record's mask blocks)
 
-[COMPLETED AFTER THE RUN]
+The record's mask hypergraphs (the FIND-NU prime mask families as monotone CNF
+clauses, the gap-1/gap-2 carrier components, the K3 floor) present blocks that are
+CONJUNCTIONS over pinned positions: a realized mask's indicator is a subcube
+conjunction. Theorem 8.1's hypothesis needs each block to be a restriction of a
+k-robust function (Definition 5.7). **A conjunction on any variable set V with support
+S is NEVER (S4)**: fixing any support bit to 0 makes it constant 0, so cofactors of
+any pair collide (verified instances, not just argued):
+
+- minterm on its own 3-bit support: not-robust (Control 3), despite full degree;
+- conjunction on support {0,1} with one extra free bit: not-robust (and the extra bit
+  inessential, as expected);
+- the OR of two disjoint minterm blocks on 6 bits (exactly the PACKING FORM: nu
+  disjoint realized masks composed as a read-once OR over disjoint mask blocks):
+  not-robust, AND all-essential. The packing form's failure is the robustness
+  property itself, not inessentiality.
+
+**Two independent failures, banked separately:** (1) the composition is an object of
+the corridor's hypergraph layer, not a restriction of SAT_n: the Lemma 4.6 transfer
+has no record-side embedding to ride (Run 1112 Part 4b, unchanged); (2) even where a
+read-once composition over record blocks exists formally, every block is a
+conjunction and so fails Theorem 8.1's block hypothesis at every block. The tau/nu
+packing quantities are NOT touched by this (the probe consumes the blocks' S4
+property, never the packing numbers).
+
+---
+
+## PART 5: THE ADJUDICATION (branch (b): NO MEET, the honest close, Run 1112's verdict SHARPENED)
+
+The pre-registered predictions: (1) no meet at any width, on arithmetic; (2) robust
+full-degree cofactors rare or absent record-side. **Both confirmed; the second
+stronger than predicted (absent, not rare, at every complete width).**
+
+The sharpened verdict, in three sentences:
+
+1. **The construction is encoding-free and its product exists.** Propositions 5.9/5.10
+   are existence lemmas about a single r-bit function; the controls certify the
+   checker against the paper's own products; nothing encoding-bound remains in the
+   construction itself.
+2. **The record's object carries no instantiation of the product.** At every COMPLETE
+   width (n = 6..13, lossless prune, empirically validated) the record's restriction
+   space contains ZERO k-robust full-degree cofactors (k = 3, the bound-optimal
+   threshold); at the capped width (n = 14) none was reached. The record's own
+   hypergraph blocks are conjunctions, structurally never robust. The composition
+   supply that the embedding performs on the sibling's side has no record-side
+   counterpart, in either the B = 1 or the packing form.
+3. **The consumption's arithmetic caps any hypothetical yield below every row.** Even
+   if a full-width robust full-degree cofactor existed, the re-aimed bound is
+   (ceil((17n-59)/7)+1)/n = 1.33..1.93 DNF terms at n = 6..14, against ladder rows
+   2..33. The ceiling is the 17/7-per-free-bit arithmetic through the /n conversion
+   (Run 1112 Part 3b's four-decade linear-ceiling argument), now verified at the
+   construction level: no parameter choice of the construction changes it.
+
+**So the corrected scope line for the record's novelty map, replacing the
+corresponding clause of Run 1112's Part 5 delta (3):** the sibling's technique chain
+is encoding-bound END TO END: the construction is encoding-free but has no record-side
+carrier (banked absent at every complete width, one width capped), the composition
+supply is encoding-side only, and the consumption's arithmetic is capped below the
+record's rows regardless. The record's instruments (the LP-dual rungs, the verified
+covers, the tau/nu hypergraph instruments) and the sibling's construction do not
+touch, at these widths, on the record's objects.
+
+---
+
+## WHAT IS NOT KNOWN, AND THE CLOSURE SEARCHED
+
+- Not known: whether the UNREACHED region of SAT_14's restriction space (the search
+  was time-capped at 110 s after 1782145 nodes under the lossless prune) contains a
+  3-robust full-degree cofactor. Everything REACHED was verified non-robust (all 6388
+  stage-2 passers). A capped search is INCOMPLETE, never a proof of absence (Fig 8
+  :39); a completion pass is priced (more wall budget, same machinery).
+- Not known: whether SAT_n admits a B >= 2 read-once AND/OR factorization over
+  disjoint robust full-degree blocks (a tree search over factorizations, priced and
+  NOT fired). The conjunction-block result closes the record's NATURAL factorizations
+  (the decode's clause structure, the packing form); a non-natural factorization is
+  not ruled out by this pass. Note the arithmetic ceiling caps ANY such find below
+  every ladder row at these widths, so the edge sharpens absence only.
+- Not known: candidates robust only at k > 3 (not searched; they would yield strictly
+  worse Theorem 8.1 bounds, since the penalty 14(k+1)B grows with k).
+- Not known: whether the FIND-NU prime families, read in a coordinate system other
+  than conjunctions-over-pinned-positions, could carry robust blocks. The banked claim
+  is scoped to conjunction-presented blocks (which realized masks are).
+- Closure searched: the record's banked files named under SEARCHED FIRST; the
+  construction sections of arXiv 2611.30887v1 re-quoted at source this run (Sections
+  5, 5.1, 8); nothing in the record's closure held the construction instantiated on
+  the record's objects before this pass.
+
+## RECOMMENDATION
+
+1. Bank the verdict: the robust-test re-aim is CLOSED at this cost line on the
+   record's objects (branch (b), sharpened). The construction's abstract form is
+   encoding-free; its product has no record-side carrier at any complete width; the
+   consumption arithmetic caps any yield below every row.
+2. Route the sharpened sentence (Part 5) into the record's scope line for delta (3)
+   of Run 1112's Part 5: the construction arm was fired at the record's objects and
+   banked absent (complete at n = 6..13, capped at n = 14).
+3. Do NOT fire the two priced edges as the next loop (the B >= 2 factorization search;
+   the n = 14 completion): the arithmetic best-case column caps both below the n = 6
+   CERT row at these widths, so neither can meet; they only sharpen absence. The
+   record's own ladder campaign (Run 1066's recommendation) remains the binding route.
+4. The floor rows stand untouched; no floor-grade row arose (every landing was below
+   every floor, so the PT-8/Run-1096 floor rule never triggered).
 
 ---
 
@@ -224,12 +423,5 @@ with B).
 
 No figure line was strained to fit.
 
----
-
-## WHAT IS NOT KNOWN, AND THE CLOSURE SEARCHED
-
-[COMPLETED AFTER THE RUN]
-
-## RECOMMENDATION
-
-[COMPLETED AFTER THE RUN]
+NO P=NP OR P!=NP CLAIM ANYWHERE IN THIS DOCUMENT. NO CIRCUIT-CLASS CLAIM. The filters
+remain filters. Circle.
