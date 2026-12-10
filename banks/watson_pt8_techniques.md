@@ -1,3 +1,5 @@
+> **RETRACTION POINTER - Run 1097 (appended 2026-12-10 per the corpus honesty audit, Run 1110):** the K4 rank-as-bound column, the sharpest-instrument reading, and the n = 13 floor amendment minDNF >= 19 are RETRACTED; the ladder's own floor >= 17 stands; see watson_rank_split.md; the body below is banked history, retracted in part.
+
 # WATSON PT-8: THE CLASSICAL DNF-SIZE TECHNIQUES OPENED AGAINST SAT_n
 
 Mode: **grounded, specified, general**. Grounded: the demand rows are the
