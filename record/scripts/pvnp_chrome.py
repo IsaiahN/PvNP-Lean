@@ -37,6 +37,11 @@ CIRCLE_PASS = [
 def inject(html):
     if "pvnp-sidebar" in html:
         return html  # the hand pages already carry the chrome
+    # the local-path scrub at render time (the record file stays verbatim; the public
+    # layer carries no machine-local paths - the GitHub repo is the only reference).
+    # whitespace-tolerant: the verbatim run text sometimes line-breaks inside a path.
+    html = re.sub(r'(?is)[A-Za-z]:\s*\\+\s*Users\s*\\+\s*Admin\s*\\+\s*Desktop\s*\\+\s*[A-Za-z0-9_\-\.]+(?:\s*\\+\s*[A-Za-z0-9_\-\.]+)*', 'the workspace', html)
+    html = re.sub(r'(?i)Desktop\s*[/\\]+\s*(decode|figures|riemann-archive|PvNP-Lean)', 'the workspace', html)
     # the Circle. sign-off retired at render time (the record file stays verbatim)
     for a, b in CIRCLE_PASS:
         html = html.replace(a, b)
