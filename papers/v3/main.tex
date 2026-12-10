@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black, citecolor=blue!60!black}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{measuredlaw}[theorem]{Measured Law}
+\newtheorem{bankedverdict}[theorem]{Banked Verdict}
+\newtheorem{scope}[theorem]{Scope}
+\newtheorem{falsifier}[theorem]{Falsifier}
+
+\newcommand{\closure}{\mathrm{closure}}
+\newcommand{\atoms}{\mathrm{atoms}}
+\newcommand{\maxI}{\mathrm{maxI}}
+\newcommand{\minDNF}{\mathrm{minDNF}}
+\newcommand{\Rng}{R}
+\newcommand{\muC}{\mu_C}
+\newcommand{\nut}{\nu}
+
+\title{A Machine-Verified Antichecker Ladder:\\ Explicit Kernel-Certified Certificates and Measured Laws\\ for a Toy SAT-versus-DNF Separation}
+\author{Isaiah Nwukor\thanks{ORCID: 0009-0003-6738-0730. A versioned deposit of this paper: \url{https://doi.org/10.5281/zenodo.25021290}. This version is v3, dated December 11, 2026; v2 (December 9, 2026) carried the post-v1 stratum, v1 was minted December 9, 2026, and the all-versions DOI resolves to the newest deposit. The full record, every run stamp cited below, is public: \url{https://github.com/IsaiahN/PvNP-Lean}. The architecture the instrument instantiates: \url{https://github.com/IsaiahN/tether}. AI assisted; the thoughts and the discipline are the author's.}}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a toy ladder of SAT$_n$ instances against DNF anticheckers, built so that every claim on it is settled by a machine-checked certificate: a Lean kernel pays for each HELD row, and every PRICED row carries its falsifier named before the claim is asserted. The instrument's formal results are proven and exhaustive at their scopes: a supply cap $\maxI(n) \le n-2$ for all $n \ge 5$, verified exhaustively over 271{,}653 accepted carriers; a range theorem $R(n) = \lfloor (k(n)-1)/2 \rfloor \le \lfloor n/2 \rfloor - 1$ with slope exactly $1/2$ and zero fitted constants; a covering lemma whose NO side is certified from planted difference structures at poly cost, family-agnostic; a certification cascade landing scaled cells at widths 20 through 24 with the demonstrated pair $(24,10)$ unqualified; and a coverage law $\mathrm{coverage\_full}$ proved for every $n$, with its honest residue staged as a definition rather than papered over. The measured results are stated as measured laws at named scopes: a growth law invariant across two registered bases; a depth law and trade-off clause that transfer across grammars; a state-growth law at $R^2 = 0.9999$; a complete band census at widths 6 through 22 showing a monotone, growing loss-exception path; and compression results carrying a cell's surplus in 77 bits against a 170{,}275-call exact stage. A barrier audit of the program's own proof routes is included: constructivity and largeness of the depth-2 signature are measured (11{,}800 seed-reproducible draws), and the audit's verdict is that proof routes through the property are blocked, leaving the kernel's measurement route as the only one with zero barrier exposure. This version (v2, December 9, 2026) carries the post-v1 stratum (Runs 1018-1038): the four theorem-import reads (the blossom read landed - the record's $K$-pair is the blossom dual's $Z = 0$ case; the matroid-dual read returned, $C1$ dead; the DP read landed the located birth-channel failure; the bounded-EKR read landed the pure-assembly law's re-derivation and the extremal-legal $v = 1408$ datum); the usefulness resolution (Razborov-Rudich's own main theorem - the barrier block complete, conditional only on PRF existence); the four named borders of the universal conversion-rate question (Baker-Gill-Solovay 1975, Razborov-Rudich 1994, Mahaney 1982, Ladner 1975); the C9 gate's derived transport $n(k) = k$ with its three passing tests; the $v = 1408$ determination (the assembly lemma stands at the seam class; the datum the constructor's named target); and the scored corridor-transform round's honest NO at scope. No claim about $\mathrm{P}$ versus $\mathrm{NP}$ appears anywhere in this work: $s = 9$ and $s = 10$ are constants, the certified tier's climb is stated as certified facts only, and the demand side of the instrument's race is quoted as a classified projection, never a theorem. Every claim carries its run stamp in the public record; the falsifier table that governs the document is printed as an appendix.
+\end{abstract}
+
+\input{sec_intro}
+\input{sec_certified}
+\input{sec_measured}
+\input{sec_corridor}
+\input{sec_operator}
+\input{sec_barrier}
+\input{sec_v3}
+\input{sec_appendix}
+
+\end{document}
+
