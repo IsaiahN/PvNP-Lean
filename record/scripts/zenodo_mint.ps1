@@ -73,6 +73,9 @@ if ($code -notmatch 'HTTP:20[01]') {
 Log 'uploaded'
 
 # 4. metadata (the full legacy schema, with ORCID and keywords)
+# CONCEPT-DOI NOTE: the PDF should cite the CONCEPT DOI (10.5281/zenodo.25021289), never a
+# version record, so the link in the paper always resolves to the newest deposit.
+# The publication_date uses the machine date on purpose (Run 1100-COR's rule).
 $body = @{
   metadata = @{
     title = $Title
