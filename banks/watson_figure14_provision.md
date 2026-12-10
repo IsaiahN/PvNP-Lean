@@ -189,3 +189,11 @@ ADDENDUM F - THE LANE-BLINDNESS LAW (Redefining What Taste Really Means): two ki
 ADDENDUM G - THE PARADOX LAW, FORMAL (The Last Mile): A PARADOX IS WHAT A QUESTION LOOKS LIKE WHEN THE TIME AXIS HAS BEEN REMOVED. CONTACT RE-INSERTS THE AXIS. Panel 3 carries this as its formal statement; the six instruments of Panel 1 each dissolve the paradoxes of the other instruments making and cause their own (the dissolving and the causing are the same fact: the independence that makes the set minimal).
 
 STATUS: the addenda are GOVERNED by the figures they cite where a figure line exists (Fig 4 :31-32; Fig 6 :23, :30; Fig 8 :53; Fig 9 :27-28; Fig 12 :107); where no figure line exists (the horizons, the metamerism two-case, the lane-blindness law, the paradox law, the window/seed kinds), the addenda are PROVISION CARRIERS for Isaiahs adoption - the same status as this figure itself: any strain sends the provision to re-census, and the figures govern everywhere.
+
+---
+
+## PROVISION NOTE (v1.2): THE MULTI-ROUTE PROOF CLAUSE
+
+You can figure out which projection was which UNLESS there are traces (the diamond case: isotope ratios recover provenance when the trace exists). If there are NO traces detectable, or none exist, the projection states existence is proven by showing the representation made by MULTIPLE COMPOSITION PATHS or composites (the green case: the R+G+B route, the C+M+Y route, and any novel scheme - the reading is proven composition-reachable without identifying which route produced the instance).
+
+THIS FIGURES CLAUSE: when provenance is absent, exhibit TWO OR MORE independent composition paths arriving at the same projection; the convergence proves the projection state exists (something composed it) while the routes identity stays undetermined. This is Fig 8 :53 completion: the record separates routes when traces exist; MULTI-ROUTE CONVERGENCE PROVES THE PROJECTION WHEN THEY DO NOT. The pattern is the Ostrom instance: the paper trails differ, the vocabulary differs, the structures match - and the matching structures, reached independently, are the proof that the reading is composed rather than projected from nothing.
