@@ -1,8 +1,8 @@
 # paper_guard.ps1
 # Prints one GO/HOLD line for the paper heartbeat. No writes.
-# GO when EITHER (a) at least 40 counted run-lines have landed since the last
-# mint, or (b) at least 96 hours have passed since the last mint and at least
-# 20 run-lines landed. Plus a hard 48-hour cooldown after any mint.
+# The paper cadence is 48 hours: GO when the last mint is at least 48 hours old
+# and at least one new run-line has landed since (so a version always carries
+# new content). No volume threshold - the site carries the hourly churn.
 
 $repo = 'C:\Users\Admin\Desktop\decode\PvNP-Lean'
 $ledger = Join-Path $repo 'record\TETHER_VPVNP_TRANSFER_RECORD.md'
@@ -38,12 +38,8 @@ if ($hours -lt 48) {
   Write-Output ("HOLD cooldown new=$newRuns count=$count base=$base hours=$hours rec=$rec")
   exit 0
 }
-if ($newRuns -ge 40) {
-  Write-Output ("GO volume new=$newRuns count=$count base=$base hours=$hours rec=$rec")
+if ($newRuns -lt 1) {
+  Write-Output ("HOLD nothing-new new=$newRuns count=$count base=$base hours=$hours rec=$rec")
   exit 0
 }
-if ($hours -ge 96 -and $newRuns -ge 20) {
-  Write-Output ("GO age new=$newRuns count=$count base=$base hours=$hours rec=$rec")
-  exit 0
-}
-Write-Output ("HOLD threshold new=$newRuns count=$count base=$base hours=$hours rec=$rec")
+Write-Output ("GO cadence new=$newRuns count=$count base=$base hours=$hours rec=$rec")
