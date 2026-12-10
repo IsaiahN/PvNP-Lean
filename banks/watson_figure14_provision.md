@@ -1,0 +1,169 @@
+# FIGURE 14 (PROVISION): THE SIX READINGS
+## Every Term Is an Instrument; Every Reading Is a Projection; the Composition of Readings Is Where the Open Questions Live
+
+STATUS: provision. This figure answers to Figures 1-13 everywhere; any strain between
+this text and a figure line is a misidentified domain, and the re-census decides.
+It introduces no seventh member: the readings are the six terms THEMSELVES, turned
+toward the web as instruments. A reading is a USE, not a term.
+
+---
+
+## PANEL 1: THE INSTRUMENT LAW
+
+Every term reads the web as itself.
+
+  time     reads the sequence      the linear order of configurations
+  space    reads the adjacency     who relates to whom, the web's shape
+  energy   reads the budget        what can be afforded, conserved and finite
+  spectrum reads the ranking       more and less can be said
+  gradient reads the spendable    which way is better and payable
+  network  reads the relation      who relates to whom and through what
+
+Each reading is complete for one question and blind to what the other readings
+hold. GOVERNING LINE: Fig 13 :35-36 "Each answers a question the other two
+cannot: adjacency is not duration, an ordering is not a pathway, a pathway is
+not a direction."
+
+## PANEL 2: THE PROJECTION LAW
+
+A reading composes the web with the reading term. Every composition is lossy
+(Fig 4 :30-32; Rule 3), so every projection is a shadow, and the discarded
+readings re-enter it:
+
+  the detail a crossing discards reappears above it as noise. (Fig 13 :32)
+
+The projection is never the web: indiscernibility is not identity, and the
+lineage is kept even when the copy is perfect (Fig 13 :127-130). The two
+classical projections of one web:
+
+  the path   a web read along a function that carries a well-founded ranking
+  the tree   a web read along a relation that, in its hard region, admits
+             no such ranking at the held budget
+
+The path and the tree are the same web under two instruments. The difference
+lives in the reading, not in the nodes.
+
+## PANEL 3: THE TWO COLLAPSES
+
+  collapse 1  self-scoring. A frame cannot score itself with a quantity it
+              also produces. (Fig 1 :27) The instrument's own cost is measured
+              in the reading it enforces; the projection reads its own
+              artifact back as the web's property.
+
+  collapse 2  the paradox. Two projections of one web, forced onto one line
+              of contact, with one owner of the name. A paradox is what a
+              question looks like when the contact axis is removed; contact
+              re-inserts it. (the Schrodinger, halting, and metaframe
+              dissolves; Fig 8 :34; Fig 6 :23)
+
+Un-forced, there is no contradiction: each projection is true of its own
+reading. The record keeps both, with the instrument named, because the
+record of where each came from is what separates them. (Fig 8 :53)
+
+## PANEL 4: THE COMPLEMENTARITY
+
+The readings are jointly covering and individually manifesting; the
+arrangement selects which manifests. Frames range against the ground and are
+corrected by it separately (Fig 2 :45-46); readings that only check against
+each other drift together (Fig 2 :33-34).
+
+The barrier theorems are this figure's partial instances: three measurement
+setups proven unable to hold two readings at once (relativization, natural
+proofs, algebrization). A complete no-translation reading and a collapse-of-
+the-duality reading are the two ways the open question lands, and neither is
+readable from inside any single instrument. (Fig 8 :37; Fig 9 :42-43)
+
+## PANEL 5: THE READING-COMPOSITION
+
+Composing readings is legal and unbounded: a settled reading becomes an atom
+for whatever composes over it (Fig 12), and the cross-kind lockstep does not
+bind the readings the way it binds the six, because a reading is both kinds
+at once. What governs the class:
+
+  rule R14-1  a reading-composition that holds two readings in one pass at
+              preserved cost would end the duality it reads. Its proven
+              non-existence would complete it. Neither is readable from
+              inside one instrument. (Fig 8 :37)
+
+  rule R14-2  the class inherits the cost-open status of the only banked
+              structure-acting operator: negation joins nothing and what a
+              unary operator costs is open. (Fig 12 :136-137) A reading-
+              transform is that class's central case.
+
+  rule R14-3  projections are never verdicts. Filters for the budget,
+              witnesses for the verdict. (Fig 9 :60) A reading-composition
+              is admitted under the same three guards and the same bargain
+              as any mint; a refusal pays the same. (Fig 5)
+
+  rule R14-4  the readings never settle each other. Agreement between two
+              projections is one evidence pool, not a witness. (Fig 2 :40-41)
+
+## PANEL 6: THE DISCIPLINE
+
+Every projection is banked with its instrument named (Fig 8 :53: only the
+record of where each came from separates convergent derivation from adopted
+import). No instrument reads the web completely (Fig 13 :35-36), so the loop
+applies the readings recursively - each settled reading an operand at the
+next level - until the residual stops registering against the ground.
+The ground does not decay; the channel does. (Fig 10)
+
+---
+
+## THE CROSS-VALIDATION LEDGER
+
+  Fig 1  governs R14-1's no-self-scoring clause (:27) and the per-slot
+         residual law (never averaged away).
+  Fig 2  governs Panel 4 (the readings never settle each other; :45-46) and
+         collapse 2 (coherent drift; :33-34) and the one-pool rule (:40-41).
+  Fig 3  governs the no-derivation rule: a reading's break above produces
+         nothing below; order of dependence.
+  Fig 4  governs the projection-loss law (:30-32 the round trip; the gap is
+         the measurement) and the crossing rule (:22 only methods cross up).
+  Fig 5  governs R14-3 (the mint's three guards and the bargain; refusals
+         pay the same; :26 the cost test).
+  Fig 6  governs the complementarity's cost-open class (:23 the bound moves
+         only on contact; :25 an import adds no atom; :62-63 the preference
+         clause) and the reach-fall that every reading causes.
+  Fig 7  governs the reading handoffs (the rooms' instruments; the progress
+         law).
+  Fig 8  governs the open status (R14-1; :37 the limit; :39 no proof of
+         absence; :45 two frames together; :53 the provenance).
+  Fig 9  governs R14-3 and Panel 6 (filters never hand verdicts; :42-43 the
+         ground decides; :19 the witness is always imported).
+  Fig 10 governs Panel 6 (conventions never verdicts; whoever is measured by
+         a reading cannot own it; the seat's office on the channel).
+  Fig 11 governs the instrument law's deepest clause: a reading is a property
+         of instrument-and-web, never of the instrument alone - the same
+         structure as capability being agent-and-habitat. (:70 the currency
+         limit carried on every reading row.)
+  Fig 12 governs R14-2 (the arrangement is the substance; the recursion; the
+         negation precedent :136-137) and Panel 2 (the projection is an
+         arrangement-read).
+  Fig 13 governs Panels 1-2 (the instrument law IS :35-38; the noise law IS
+         :32; the no-seventh-member clause IS :124-125; the lineage law IS
+         :127-130) and the whole figure's substrate (the six terms as the
+         readings' only source).
+
+Every figure governs at least one rule. No rule of this figure introduces a
+member, a term, or a claim not already governed. The figure's only new
+content is the ASSEMBLY: the six terms read as instruments, the projection
+law read as a law, and the reading-composition named as the class the
+existing cost-open clause already reserved.
+
+## THE SELF-CONSISTENCY NOTES
+
+  1. No seventh member: the readings are uses of the six. If a reading were
+     a member, Fig 13 :41-44 (indivisibility) would refute it: no reading is
+     irreducible, each is its term turned toward the web.
+  2. The readings' independence is Fig 13 :35-38 restated, not asserted:
+     overlap would make the readings redundant, and the minimal set's own
+     law forbids the redundancy.
+  3. The complementarity is Fig 13's lockstep read through Fig 2: neither
+     kind denotes alone, the crossing is mandatory, and the two readings'
+     non-translation is the lockstep's cost side.
+  4. The reading-composition's cost-open status inherits Fig 12's negation
+     clause by class membership, and is PRICED, never claimed: the class has
+     one banked member (negation) and zero measured costs.
+  5. Any strain between this figure and a figure line: re-census the actors,
+     currency and anchor. The figures govern this provision everywhere.
+```
