@@ -64,7 +64,18 @@ def sidebar(active):
 def inject(path, active):
     p = Path(path)
     s = p.read_text(encoding='utf-8')
-    # strip every existing banner (the dedup: the banners live OUTSIDE the nav-span, so the
+    # strip every existing hamburger+backdrop unit (same reason as the banner dedup below:
+    # the refresh branch replaces only the nav, so repeated injections stacked these - 50
+    # were found and removed from problem_space_graph, p_np_venn and proto_instrument)
+    while 'id="pvnp-hamburger"' in s:
+        hb = s.find('<button class="pvnp-hamburger"')
+        hb_end = s.find('</button>', hb)
+        bd = s.find('id="pvnp-backdrop"', hb_end)
+        bd_end = s.find('</div>', bd)
+        if hb == -1 or hb_end == -1 or bd == -1 or bd_end == -1:
+            break
+        s = s[:hb] + s[bd_end + len('</div>'):]
+        print('hamburger+backdrop stripped from', path)    # strip every existing banner (the dedup: the banners live OUTSIDE the nav-span, so the
     # nav-replacement alone never removed them and repeated injections stacked them)
     while '<div class="pvnp-banner"' in s:
         i = s.find('<div class="pvnp-banner"')
