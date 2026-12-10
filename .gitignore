@@ -4,3 +4,10 @@ papers/*/build/
 record/scripts/zenodo_mint.log
 record/scripts/paper_last_mint.txt
 record/scripts/paper_baseline.txt
+__pycache__/
+*.pyc
+*.err
+*.log
+*.npy
+*.part*
+*.bak
