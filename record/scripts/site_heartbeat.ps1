@@ -64,11 +64,18 @@ try {
 } catch {
   $pushed = $false
 }
-if (-not $pushed -and $env:GITHUB_TOKEN) {
-  try {
-    git push ('https://' + $env:GITHUB_TOKEN + '@github.com/IsaiahN/PvNP-Lean.git') main 2>&1 | Out-Null
-    $pushed = ($LASTEXITCODE -eq 0)
-  } catch { $pushed = $false }
+if (-not $pushed) {
+  # the token lives outside the repo, in the user's env file; never committed
+  $tokFile = 'C:\Users\Admin\Desktop\.env.git-ignore-access'
+  $tok = $null
+  if ($env:GITHUB_TOKEN) { $tok = $env:GITHUB_TOKEN }
+  elseif (Test-Path $tokFile) { $tok = (Get-Content $tokFile -TotalCount 1).Trim() }
+  if ($tok) {
+    try {
+      git push ('https://' + $tok + '@github.com/IsaiahN/PvNP-Lean.git') main 2>&1 | Out-Null
+      $pushed = ($LASTEXITCODE -eq 0)
+    } catch { $pushed = $false }
+  }
 }
 if ($pushed) { Log 'pushed' } else { Log 'push failed (will retry next beat)' }
 exit 0
