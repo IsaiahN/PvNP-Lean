@@ -13,7 +13,7 @@ if (-not (Test-Path $ledger)) { Write-Output 'HOLD no-ledger'; exit 0 }
 
 $count = 0
 foreach ($l in [System.IO.File]::ReadLines($ledger)) {
-  if ($l -match '^RUN\s+(\d+[a-z]?)') { $count++ }
+  if ($l -match '^RUN (\d+[a-z]?)\s*-?\s*') { $count++ }
 }
 
 $base = 0
