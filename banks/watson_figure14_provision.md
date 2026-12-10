@@ -167,3 +167,25 @@ existing cost-open clause already reserved.
   5. Any strain between this figure and a figure line: re-census the actors,
      currency and anchor. The figures govern this provision everywhere.
 ```
+
+---
+
+## ESSAY GOVERNANCE ADDENDUM (v1.1): THE FOUR PIECES OF MACHINERY THE ESSAYS CARRY THAT THIS PROVISION MUST INCORPORATE
+
+Scoured source: the eleven essays (the RSI trap; decoding tacit knowledge; the society of agents; the library of babel; how intelligence actually works; they are scanning books; the hard problem is about source; arrival of the fittest; arrangement; redefining taste; the last mile).
+
+ADDENDUM A - THE FORMAL PAIR (How Intelligence Actually Works): PROJECTION is the expression of an inner state through to its furthest connectable medium; the crossing is lossy. PERCEPTION is the reception of a projection by something that is not its source. Panel 2's readings are projections; the other instruments readings of those projections are perceptions. Every projection row of this figure carries the pair.
+
+ADDENDUM B - THE TWO HORIZONS (How Intelligence Actually Works): the DISTINCTION HORIZON (one observer's limit) and the UNION HORIZON (a projection sinks below it when no observer, with any instrument any of them can build, can discriminate its origin). The reading-composition of Panel 5 is subject to the horizons: a composition that sinks below the union horizon is indiscernible from the answer WITHOUT BEING IT (indiscernibility is not identity; the lineage is kept). Below-horizon is never a settled verdict, only a report.
+
+ADDENDUM C - METAMERISM AND THE TWO-CASE ASYMMETRY (The Hard Problem is About Source): several sources can create identical readings; the reading cannot comment on the source; THE ANSWER IS UNREACHED UNTIL A BETTER INSTRUMENT EXISTS. The two cases are NOT symmetrical: a trace that exists is learnable (instruments improve, someone detects it); a trace that does not exist can NEVER be confirmed absent (a bigger instrument finding nothing is indistinguishable from a trace it still cannot reach). This figure's falsifier asymmetries (a vanishing branch closes; an absence only stays open) are this law's instance, and the figure's projections may be METAMERS (different sources, identical readings at the held instruments) - which is why the readings are banked with provenance rather than trusted to depth.
+
+ADDENDUM D - THE GOVERNING LINE FROM DECODING TACIT KNOWLEDGE: A MEASUREMENT WITH NO QUESTION IS NOISE, AND A READING WITH NO ENCOUNTER IS PROJECTION. This line gates Panels 2 and 6: every reading of this figure is a projection iff it has no encounter; the readings that settle are the ones contacted. The eight-combination failure table (context, subtext, pretext each present or missing; only one of eight transfers; the seven bend, stretch, or hide) enumerates this figure's reading-failure modes, making the projections auditable.
+
+ADDENDUM E - THE WINDOW/SEED LEARNER KINDS (The Last Mile): the readers failure mode is projection; the seeds failure mode is contamination; the filter is SOAK EVERYTHING, CHECK EVERYTHING AGAINST SOMETHING THAT DOES NOT MOVE. Panel 6s reading-instruments are windows unless seeded; the seed/filter design is the discipline, generalized.
+
+ADDENDUM F - THE LANE-BLINDNESS LAW (Redefining What Taste Really Means): two kinds of judgment - the measurable-quality kind and the structural kind (which lane to measure in) - and AN INSTRUMENT FROM ONE LANE WILL NEVER READ THE OTHER. This is Panel 4s reading-independence law stated from the measurement side; the barrier trio are lane-blindness, proven.
+
+ADDENDUM G - THE PARADOX LAW, FORMAL (The Last Mile): A PARADOX IS WHAT A QUESTION LOOKS LIKE WHEN THE TIME AXIS HAS BEEN REMOVED. CONTACT RE-INSERTS THE AXIS. Panel 3 carries this as its formal statement; the six instruments of Panel 1 each dissolve the paradoxes of the other instruments making and cause their own (the dissolving and the causing are the same fact: the independence that makes the set minimal).
+
+STATUS: the addenda are GOVERNED by the figures they cite where a figure line exists (Fig 4 :31-32; Fig 6 :23, :30; Fig 8 :53; Fig 9 :27-28; Fig 12 :107); where no figure line exists (the horizons, the metamerism two-case, the lane-blindness law, the paradox law, the window/seed kinds), the addenda are PROVISION CARRIERS for Isaiahs adoption - the same status as this figure itself: any strain sends the provision to re-census, and the figures govern everywhere.
