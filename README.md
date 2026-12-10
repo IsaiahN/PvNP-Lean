@@ -35,7 +35,7 @@ Last updated: 07 Dec 2026, 13:30 (the ASSESSABILITY REFRESH banked - the hub and
 | The falsifier map's additions: the O4 width-flip obstruction (the failed-decode class flips FALSE->TRUE at wider widths - the greedy parser's arm-by-arm completion; 12 of A12w's 13 F-class OFF points flip) | **CLOSED (proven, [propext]-pure, zero decides)** | 7 Dec 2026 | 7 Dec 2026 | [Q11WidthFlip.lean](lean/LeanReceipts/Q11WidthFlip.lean) |
 | Three new minDNF lower bounds from the banked witnesses (n = 12: >= 28; n = 14: >= 33; n = 16: >= 20) | **BANKED (Python ground)** | 7 Dec 2026 | 7 Dec 2026 | record run 814 |
 | The literature sweep (Q10): the antichecker name PRE-EXISTS - Lipton-Young 1994; Krajicek 2017 (ECCC TR17-144, Def 4.11); Oliveira-Pich-Santhanam 2019/2021's Anti-Checker Hypothesis as the nearest open object - the novelty claim SCOPED TO THE DELTAS (explicit kernel-certified constructions; the quantified strata data; the uniform-in-(n,s) generator, open in both) | **BANKED (the SEARCHED stamp)** | 7 Dec 2026 | 7 Dec 2026 | record run 815 |
-| The window-family induction (the per-(n,s) generator genWindow; the certificate-lift route PROVED; the four packing roots bound; the valuation-half LANDED — `satOfBits_pad_succ` + the four PadSlotAll fills) | **CAPSTONE UNCONDITIONAL**: `covered_grid_unconditional` — for every s ∈ {2..5}, every depth d, every s-term DNF, the kill at (8+d, s) with NO hypotheses | 7 Dec 2026 | 7 Dec 2026 | [WFamilyPadSlotVal.lean](lean/LeanReceipts/WFamilyPadSlotVal.lean) |
+| The window-family induction (the per-(n,s) generator genWindow; the certificate-lift route PROVED; the four packing roots bound; the valuation-half LANDED: `satOfBits_pad_succ` + the four PadSlotAll fills) | **CAPSTONE UNCONDITIONAL**: `covered_grid_unconditional` : for every s ∈ {2..5}, every depth d, every s-term DNF, the kill at (8+d, s) with NO hypotheses | 7 Dec 2026 | 7 Dec 2026 | [WFamilyPadSlotVal.lean](lean/LeanReceipts/WFamilyPadSlotVal.lean) |
 | **The s = 6-11 strata builds at n = 10 - OPEN, AWAITING TAKER** (the recipe proven 4x; the generators gen_scan_stratum_map.py + gen_scan_stratum_lean.py + rung_n10.py published; Run 816's complete Python ground truth banked as the prerequisite - the bool-semantics caveat voided by that table; ~2 h/file on a >= 64 GB machine; this machine's kills recorded at 41.6/40.6/31.6/20.4 GB) | **OPEN (handed off - Runs 806/809b)**; disputes via the issue templates | open | open | [limitations.html](docs/limitations.html) |
 | The general-s step (a uniform antichecker generator) | **OPEN, frontier-priced** | open problems | | |
 | EF not p-bounded; S1_2-provable anticheckers; E-hardness; OWFs | **OPEN, frontier-priced** | open problems | | |
@@ -68,8 +68,9 @@ encodings, with s-term DNFs as the proxy circuit class. The point of the toy is 
 P vs NP. The point is to have a place where every step is either machine-checked or explicitly
 priced, so that nothing quietly becomes a claim.
 
-The master derivation record (456 numbered runs, each stamped with what was found, what was
-wrong, and what would reverse it) is in `record/`. The interactive maps are in `docs/`.
+The master derivation record (1,072 counted run-lines through Run 1074, each stamped with what was
+found, what was wrong, and what would reverse it) is in `record/`. The interactive maps are in `docs/`
+(the live counts regenerate from the record: [status](https://isaiahn.github.io/PvNP-Lean/status.html)).
 
 ## What has been proven (the novel parts)
 
@@ -216,7 +217,7 @@ norm `[propext, Classical.choice, Quot.sound]` for several headlines (Run 794), 
 - [Literature graph](docs/problem_space_graph.html): the L0-L5 map of the literature and the import ledger.
 - [P vs NP Venn](docs/p_np_venn.html): the grounded Euler-Venn map of the problem space.
 - [Proto instrument](docs/proto_instrument.html): the failing-residual instrument.
-- [The record](docs/record.html): all 456 runs, stamped.
+- [The record](docs/record.html): all runs, stamped (the live count: [status](https://isaiahn.github.io/PvNP-Lean/status.html)).
 - [The census](docs/census.html): theorem classes and ranks.
 - [The truth table](docs/truth_table.html): the per-k trichotomy data.
 - [The receipts](docs/receipts.html): the Lean artifact guide.
