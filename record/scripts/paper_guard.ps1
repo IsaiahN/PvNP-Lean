@@ -1,8 +1,11 @@
 # paper_guard.ps1
 # Prints one GO/HOLD line for the paper heartbeat. No writes.
-# The paper cadence is 48 hours: GO when the last mint is at least 48 hours old
-# and at least one new run-line has landed since (so a version always carries
-# new content). No volume threshold - the site carries the hourly churn.
+# The paper cadence is DAILY, gated on real progress:
+#   GO   when at least 24 hours have passed since the last mint
+#        AND at least 10 counted run-lines have landed since that mint.
+#   HOLD otherwise, with the numbers in the line.
+# So a quiet day does not mint a thin version, and a busy day still waits
+# for the daily boundary rather than publishing several times.
 
 $repo = 'C:\Users\Admin\Desktop\decode\PvNP-Lean'
 $ledger = Join-Path $repo 'record\TETHER_VPVNP_TRANSFER_RECORD.md'
@@ -34,12 +37,12 @@ if (Test-Path $mintFile) {
 $rec = ''
 if (Test-Path $latFile) { $rec = (Get-Content $latFile -TotalCount 1).Trim() }
 
-if ($hours -lt 48) {
+if ($hours -lt 24) {
   Write-Output ("HOLD cooldown new=$newRuns count=$count base=$base hours=$hours rec=$rec")
   exit 0
 }
-if ($newRuns -lt 1) {
-  Write-Output ("HOLD nothing-new new=$newRuns count=$count base=$base hours=$hours rec=$rec")
+if ($newRuns -lt 10) {
+  Write-Output ("HOLD thin-day new=$newRuns count=$count base=$base hours=$hours rec=$rec")
   exit 0
 }
-Write-Output ("GO cadence new=$newRuns count=$count base=$base hours=$hours rec=$rec")
+Write-Output ("GO daily new=$newRuns count=$count base=$base hours=$hours rec=$rec")
