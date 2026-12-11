@@ -1,314 +1,275 @@
-# WATSON RUN: THE E2 C PORT BUILD (the fire handoff's first step: built, wired, acceptance-gated)
+# THE E2-EXTENDED C PORT: BUILT, WIRED, ACCEPTANCE-GATED (the fire handoff's first step, revised by the verdict-side pass)
 
-Mode: grounded (the build rests on the frozen pre-registration
-e2_port_registration.json and the banked gate rows, both re-readable;
-the new numbers are this pass's own gate measurements and paired
-timings on identical inputs; no census ran; nothing fired).
-Date: 2026-12-11. Fired as the fire handoff's first step per
-engine24_out.json Run 1176 branch (a): BUILD THE E2 C PORT to the
-acceptance gates, or name the exact build obstruction.
+Mode: grounded (every byte-identity below is a checked gate result
+against banked rows and the census's own fail rows, re-runnable from
+the banked banks and the logs; the timing rows are this machine's
+today rates, disclosed as such).
+Date: 2026-12-11. Two passes: the NARROW pass (the scan-only port,
+Run 1176 branch (a)'s first step, frozen in
+e2_port_registration.json) and the EXTENDED pass (the revision
+banked in watson_24_engine.md + engine24_out.json, frozen in
+e2_port_ext_registration.json BEFORE any measurement). One question,
+one loop chain per pass.
 
-Constraints held: the build is NOT the fire (the 24 census does not
-launch in this pass; the launch decision stays the main session's);
-the acceptance gates ran IN FULL and IN ORDER; bounded runs only (the
-14-16 gate populations, the sampled 20-22 cells, the one banked n=23
-sample shape; the whole pass 1133.9s); no Lean builds; no new census
-run; no fail set banked; the banked instruments consumed read-only
-(the q67_final.py exec pattern; scan_rewrite_engine.py imported
-unchanged); no existing watson_*/posts file edited; no existing .py
-file edited; TETHER_VPVNP_TRANSFER_RECORD.md not written; unique logs
-e2_port_*.log in Temp/opencode; no P=NP or P!=NP claim anywhere; no
-lower bound against any circuit class; no em-dashes.
+Constraints held: the build is NOT the fire (the 24 census did not
+launch in either pass; the fire decision is the main session's; the
+w22 merge freeing the cores is the fire's other gate); no existing
+watson_*/posts file edited; no existing .py file edited (both
+harnesses are NEW files; scan_engine_c.c is the build's own artifact,
+extended in place by the revised scope); unique logs e2_port_*.log in
+Temp/opencode; no P=NP or P!=NP claim anywhere; no lower bound
+against any circuit class; no em-dashes.
 
 ---
 
-## THE QUESTION (single, effect terms)
+## THE QUESTION (single)
 
-DOES THE E2 C PORT PASS THE R1a/R1b/R1c GATE FORM BYTE-IDENTICALLY,
-AND WHAT GATED SPEEDUP DOES IT MEASURE ON IDENTICAL SCAN-ONLY
-WORKLOADS - OR WHAT EXACT BUILD OBSTRUCTION STOPS IT? Effect: gates
-green + speedup measured -> the port ACCEPTED and the fire handoff
-strengthened; any gate failing byte-compare -> the port REFUSED, the
-divergence named; no compiler -> the obstruction named.
+Does the E2-EXTENDED C port (the C cascade scan AND the C bitset
+verdict engine) pass the revised gates R1a'-R1e' byte-identically -
+including the 400-row fail-row anchor against the census's own fail
+rows - and what do the measured C scan class, the measured C
+fail-verdict mean and the assembled 24 envelope land at against the
+pre-registered fire conditions?
 
-## SEARCHED, ASKED FIRST (A3)
+ANSWER: ALL GATES GREEN; ALL FOUR FIRE CONDITIONS HOLD. The
+measured C scan class 48.237M probes/s (the fire floor was 5M); the
+measured C fail-verdict mean 0.819 ms (the fire ceiling was 15 ms;
+the Python anchor was 211.3 ms); the assembled 24 envelope 1.22-1.77
+h, central ~1.5 h (the fire ceiling was 8 h). THE 24 CENSUS IS
+FIRE-READY AT THE MEASURED ENVELOPE, PRICED AND NOT FIRED.
 
-The frozen design consumed verbatim: engine24_out.json Run 1176 (the
-recommended engine E2: the fused C scalar loop carries the
-per-frontier-element work [expansion, skip A/L1, probes bincount, skip
-B domination CSR, f-gather, frontier rebuild]; the verdict side,
-prelude, caps, wave law, banking and gates STAY PYTHON; the
-acceptance test the R1a/R1b/R1c gate form; the stale-cursor lesson
-carried). The inner loop read in full:
-scripts/scan_rewrite_engine.py pruned_cascade_chunk (the 167-line
-body: the pair level, the per-level minlist CSR rebuild, the
-EXP_CAP/DOM_CUME blocks, the probes post-A convention, the
-gathers post-domination convention) and
-scripts/scan_rewrite_build.py (chunk_wrap_verdicts +
-pruned_census_width + the three gate phases verbatim). The gate form
-consumed verbatim from scan_rewrite_out.json: R1a byte-EQUAL 5/5
-widths, R1b 58,287 carriers, R1c 3,005 cells + 1,006 fail rows + 5
-scaled anchors. The closure searched: no prior row builds the port
-(engine24_out.json designed and priced it, never built); the named C
-source path scripts/scan_engine_c.c was ABSENT on disk (verified
-before the build). The stale-cursor lesson (Run 1161's per-bank state
-dicts clear keys per bank) is carried as an instrument discipline in
-the harness's partial_bank (state.clear() per bank).
+## THE EXTENDED PORT'S ARCHITECTURE
 
-## THE BUILD OBSTRUCTION CHECK, NAMED AND CLEARED
+ONE C module, scripts/scan_engine_c.c -> scripts/scan_engine_c.dll
+(zig cc -O2 -shared; the ziglang 0.17.1 PyPI toolchain, the disclosed
+build route; no system compiler on PATH), two entry points:
 
-No C compiler on PATH, no MSVC, no Windows Kits, no BuildTools
-(checked before the build; the standard install roots). CORRECTION,
-banked on the deeper sweep's return: the machine DOES carry bundled C
-compilers the standard-roots check missed - clang.exe inside the Lean
-toolchains (C:\Users\Admin\.elan\toolchains\leanprover--lean4-*\bin)
-and tcc.exe in the unsloth triton runtime. The frozen
-pre-registration's claim ("no cl/gcc/clang/zig/rust on PATH and no
-MSVC or Windows Kits installed") is true as scoped and false as an
-absolute machine claim; the scoping error is the correction's
-payload. The disclosed ziglang route STANDS as used: it was stated in
-the frozen registration before use, it built the port, and the gates
-ran against its output. A re-compile with the on-machine clang is an
-available alternative toolchain and is unverified (the
-reproducibility open item below covers it).
+1. cascade_run(n, K, zi, comp, bf, max_size, out_own, out_msk,
+   out_probes, out_gathers, out_nlists) - the scan side: the EXACT
+   pruned_cascade_chunk semantics per carrier (the candidate
+   expansion, skip A before the probe count, the probes counted
+   post-A pre-domination, skip B's domination subset tests against
+   the carrier's accumulated minlist, the f-gather, the frontier
+   rebuild); integer-only; the minlist emitted (chunk-owner, mask)
+   carrier-major and re-sorted by the wrapper on the (owner, mask)
+   key.
 
-## THE PORT'S ARCHITECTURE (the frozen pre-registration, consumed)
+2. verdict_chunk(n, K, ml_msk, ml_off, s1, out_tau, out_nu, out_H,
+   out_m, out_tm, out_path) - the verdict side (the E2-EXTENDED
+   scope): the banked verdict engine in bitset form, the minlist
+   masks consumed in the CALLER's order ('asc' = mask-ascending, the
+   23 census leg's convention; 'pc' = (popcount, mask), the PATH N
+   convention); the m==0/1/2 fast paths; the all-2-element branch
+   (2-coloring bipartite test; bipartite: H = the true max matching
+   via Kuhn's algorithm, value-identical to the banked corrected
+   helper max_matching_exact_fixed = set_pack_exact of the edges;
+   non-bipartite: greedy_pack/greedy_hit with the tie-breaks
+   replicated exactly, then on greedy-disagree H = set_pack_exact
+   B&B in uint32 bitsets and tau_multi = min_vertex_cover_exact B&B);
+   the mixed-size branch (greedy_pack/greedy_hit, on
+   greedy-disagree H = set_pack_exact and tau_multi = the min
+   hitting-set size: found -> exact-mixed, none -> FAIL-noHS with
+   tau = s1+H+1 and tau_multi = None (the C sentinel -1)); path
+   codes 0-7 mapped back to the banked labels by the wrapper.
 
-- ONE C entry point cascade_run(n, K, zi, comp, bf, max_size, ...):
-  the exact pruned_cascade_chunk semantics per carrier, scalar,
-  carrier-major: the comp bits extracted in increasing-bit order (the
-  banked BV); level 2 = all C(c,2) pairs, probes and gathers each +=
-  C(c,2), realized pairs appended to the minlist and recorded into the
-  A adjacency row (both directions, the level-2 realized pairs only),
-  unrealized pairs pushed to the frontier with ridx; levels s = 3..
-  max_size: per frontier element, candidates jj = rmax+1..c-1, cand =
-  m | bv[jj]; skip A drops BEFORE the probe count; skip B is the
-  domination subset test against the carrier's accumulated minlist;
-  the f-gather splits realized (new minlist entry) from unrealized
-  (new frontier); an empty frontier ends the levels.
-- THE FUSED-DOMINATION EQUIVALENCE, banked before the gates: the C
-  scan tests each candidate against ALL entries accumulated so far
-  (levels 2..s), while the numpy engine rebuilds the per-level CSR
-  from levels 2..s-1; same-level entries cannot dominate (equal
-  popcount, a subset implies equality, and each mask is enumerated
-  exactly once), so the survivor sets are identical.
-- THE PYTHON-C BOUNDARY: IN = the carrier rows (zi, comp int64), the
-  bf table (uint8 2^n, shared read-only), max_size. OUT = the minlist
-  (owner, mask) pairs and the per-carrier probes/gathers counts. THE
-  VERDICT SIDE NEVER CROSSES: chunk_wrap_verdicts, the verdict engine
-  (with the banked max_matching_exact correction), the prelude, the
-  chunk caps, the wave law, the banking and the gates stay Python.
-- THE DETERMINISM CLAUSE: integer-only arithmetic in C exactly where
-  the Python is integer-only; no floating point anywhere in the scan;
-  byte-identity REQUIRED and checked per gate, never assumed. The
-  minlist emission order (carrier-major in C vs per-level in numpy)
-  is neutralized by the wrapper's stable re-sort on the (owner, mask)
-  key, a total order.
-- THE HARNESS: scripts/e2_port_gates.py (a NEW file; nothing existing
-  edited). The gates run IN ORDER: R1a first, then R1b, then R1c; a
-  later gate never runs past a failed earlier one.
+THE DETERMINISM CLAUSE (banked, and REQUIRED to be exact): the
+exact set-machinery VALUES (max disjoint subfamily, min hitting set,
+min vertex cover, max matching) are mathematically unique integers,
+so the C searchers may prune differently from the Python provided
+the returned integers are the exact ones; the ORDER-SENSITIVE pieces
+are replicated exactly: greedy_pack's stable len-sort first-fit and
+greedy_hit's first-occurrence first-max tie-breaks, because the path
+LABEL depends on them. One subtlety turned out decisive and is
+banked as an instrument note: the banked greedy_hit iterates
+set(m) - CPython's small-int set slot order, NOT ascending - so the
+C replicates the CPython set order for a set built from the
+ascending position tuple (table 8 -> 32 -> 128 over this domain,
+hash(x) = x, the probe sequence i = (5i+1+perturb) & mask with
+perturb >>= 5, the resize at fill*5 >= mask*3 rebuilding in
+old-slot order; the emulation validated against the real set() on
+20,492 domain cases, 0 mismatches, before the port). The gate that
+caught it: R1b' n=14's per-carrier comparison (the first runs
+mismatched on 614, then 25, then 1, then 0 - each divergence a
+distinct defect, named and fixed: an unreserved scratch pointer in
+greedy_pack; the vd_hm block sized by the distinct-position COUNT
+while indexed by the raw position VALUE; the position extraction
+mapped mask bit b to position b (identity) where flip_to_positions
+gives n-1-b, which preserves all values but REVERSES the within-set
+element order the greedy tie-break consumes).
 
-## THE GATES, IN ORDER (all green; nothing stopped)
+What stays Python: the prelude (width_prelude verbatim), the chunk
+caps (K_CAP=1024), the wave law, the canonical orders, the banking,
+the JSONLs and the gates. bf consumed zero-copy as uint8.
 
-- R1a (the full-ftab byte-compare, the ground has not moved):
-  byte-EQUAL 5/5 widths - 14 (0.26s/0.16s), 15 (0.27s/0.28s), 16
-  (0.57s/0.73s), 23 (89.39s/79.23s), 24 (128.66s/124.36s). GREEN.
-- t1 (the timing beside R1a, at census conditions): the banked n=23
-  depth-4 stride sample verbatim (8,001 carriers, stride 574). FIRST
-  the port check: per-carrier probes C == Python TRUE (51,273,428
-  probes BOTH engines, byte-equal per carrier). THEN the timing, kept
-  per object and never averaged: C 1.063s = 48.237M probes/s vs
-  Python 33.133s = 1.548M probes/s on the same inputs this pass ->
-  wall ratio x31.17; vs the standing banked pass-1 class 1.756M/s ->
-  x27.47. GREEN (the class is a measurement row, not a gate).
-- R1b (the C scan vs the banked PATH N, ENTIRE populations, full
-  depth): 8,124 + 16,554 + 33,609 = 58,287 carriers byte-identical
-  (minlists in the PATH N canonical order + every verdict field); the
-  aggregates (fail, satisfied, multi, ge3, the path and size
-  histograms) EQUAL to the banked rows; the s1 histograms equal the
-  banked Ihists (the free cross-check); the PATH N reference probes
-  and fails re-asserted equal to the banked rows this pass (30,493,360
-  / 18; 126,190,640 / 76; 519,201,432 / 279). Walls: the reference
-  3.88/11.21/32.20s; the C scan 0.26/0.99/4.32s; the verdict side
-  0.27/0.75/2.43s (Python, unchanged). GREEN.
-- R1c (the C scan vs the banked PATH R engine, the sampled cells at
-  the banked depths): 1,001 + 1,001 + 1,003 = 3,005 cells
-  byte-identical (minlists, per-carrier probes, verdicts); the
-  Python-cascade probes equal the C probes on every cell (a second
-  port check per width); 320 + 300 + 386 = 1,006 non-completed
-  fail-cell rows byte-equal to the banked rows (0 correction-
-  explained, 0 mismatched); ALL 5 scaled candidates reproduced (the
-  tau=nu anchors, Run 912 verbatim). Walls on the cells: the banked
-  PATH R engine 12.70/3.44/3.10s; the C port 0.30/0.13/0.16s; the
-  Python cascade 13.22/2.48/3.22s (C vs Python x43.76/x19.65/x20.39).
-  GREEN.
-- t2 (the paired scan-only walls on the 14-16 full populations,
-  identical chunk selections): probes byte-equal per engine pair at
-  every width (22,459,047; 90,648,904; 365,164,116); C 0.23/0.95/4.04s
-  vs Python 10.03/43.78/207.17s -> x43.7 / x46.0 / x51.31. GREEN (a
-  measurement row, not a gate).
+## THE REVISED GATES, RUN IN ORDER (all green)
 
-## THE ADJUDICATION
+R1a' the full-ftab byte-compare, widths 14, 15, 16, 23, 24 (the
+banked f's table vs a fresh-namespace verbatim transcription
+f_n_tr): EQUAL at all five widths (the narrow pass, e2_port log
+e2_port_20261211_072318.log).
 
-THE PORT IS ACCEPTED: no build obstruction, R1a/R1b/R1c all green with
-zero mismatches, and the per-carrier probe counts byte-equal against
-BOTH banked engines (PATH N at 14-16 full depth, PATH R at the 20-22
-samples, the Python cascade at the census-conditions sample).
+t1 the census-conditions scan class (the pass-1 8,001-carrier stride
+sample at n=23, depth 4, run beside R1a'): the per-carrier probes
+asserted EQUAL to the Python cascade's BEFORE any timing was read
+(51,273,428 both sides); the C wall 1.063s vs the Python 33.133s;
+THE MEASURED C SCAN CLASS 48.237M probes/s (x31.2 over the same
+Python cascade on the same sample; x27.5 over the standing 1.756M/s
+all-in class). FIRE CONDITION (ii) >= 5M probes/s: GREEN.
 
-THE GATED SPEEDUP (the reverser (i) check): the census-conditions
-class is 48.237M probes/s -> s_C = x27.47 vs the standing banked
-1.756M/s class (x31.17 same-pass paired). THE REVERSER DOES NOT FIRE:
-the speedup is far above the ~4x floor. Banked as a prediction MISS in
-the favorable direction: the frozen s_C band was 4-20x central 10x;
-the measured x27.5-31.2 lands ABOVE the band's top (never averaged,
-never widened; the band priced the numpy dispatch+temporary overhead
-conservatively). The R1b/t2 readings (x43.7-x51.3) and the R1c
-readings (x19.7-x43.8) are different loop regimes at different depths
-and are kept per object, never blended into one number; the pricing
-term is the census-conditions row only.
+R1b' the 14-16 full populations (58,287 carriers), full depth:
+- scan-side (the narrow pass): the C scan minlists byte-identical
+  to the banked PATH N in the canonical (popcount, mask) order on
+  every carrier; the PATH N reference re-run this pass (probes
+  30,493,360 / 126,190,640 / 519,201,432 == the banked rows; fail
+  18 / 76 / 279 == the banked rows); the aggregates (fail,
+  satisfied, multi, ge3, the path and size histograms) equal to the
+  banked q67_band_out.json rows.
+- verdict-side (the extended pass): the C VERDICT ENGINE on every
+  carrier vs the banked Python verdict on the same (pc)-ordered
+  minlists: 8,124 + 16,554 + 33,609 carriers, MISMATCHES 0; the
+  banked fail-cell rows at each width re-checked against the C
+  verdicts (18 / 76 / 279 OK, 0 mismatched); the C-verdict path and
+  size histograms and the counts EQUAL to the banked rows.
+- the probes convention, named to prevent a future misread: the
+  banked rows' probes are the PATH N UNPRUNED convention; the
+  port's currency is the pruned-cascade convention (post-A,
+  pre-domination), per-carrier-anchored against the Python cascade
+  by the narrow pass's t2 (equal True, all three widths:
+  22,459,047 / 90,648,904 / 365,164,116) and re-asserted here as a
+  cross-run determinism check.
 
-THE ENVELOPE RE-PRICED from the measured class (the terms the frozen
-row committed, with the scan term replaced by measurement):
-- T_scan_C = P24 / 48.237M/s: 0.357h (P24 low 6.2e10) / 0.449h
-  (central 7.8e10) / 0.547h (high 9.5e10) - the priced band was
-  0.49-3.76h central 1.23h.
-- The verdict-satisfied term unchanged: 0.7-5.0h central 0.89h
-  (v = 0.530 ms measured, the band upper 5.7x the measured mean).
-- The fail tail unchanged: 0.04-4.9h central 0.04h (dv UNMEASURED, the
-  widest single unknown).
-- Bookkeeping 0.025h; overheads 0.7h.
-- CENTRAL ENVELOPE 2.10h (the priced row was 2.9h; both inside the
-  <= ~8h window).
-- The single-adverse faces: the verdict at its band upper -> 6.21h
-  INSIDE; the fail tail at its band upper -> 6.96h INSIDE; P24 high ->
-  2.20h INSIDE. The scan term is never the adverse driver: its whole
-  measured band is 0.36-0.55h.
-- The joint-worst stack (all adverse at once) 11.2h, OUTSIDE and named
-  (the priced stack was 15.3h; the improvement comes entirely from the
-  measured scan class).
+R1c' the 20-22 sampled cells at the banked depths (20:6, 21:4,
+22:4), 1,001 + 1,001 + 1,003 cells: minlists and per-carrier probes
+byte-identical vs the banked PATH R engine re-run on the same cells
+this pass; the C verdict byte-identical to the banked Python verdict
+on the same mask-ascending minlists; the q71 scaled candidates
+reproduced (tau = nu at all five); the banked fail-cell rows 0
+mismatched.
 
-THE CO-DOMINANT TERM IS NOW THE VERDICT SIDE (0.89h central vs the
-scan's 0.45h): exactly what the frozen design priced ("the verdict
-side becomes the co-dominant term if only the scan is ported; ported
-only if the measured term breaks the window"). Its adverse face stays
-inside the window, so NO verdict port is named. The fail tail (dv)
-remains the widest unknown; the named next instrument stays the
-fail-targeted ledger on the banked 23 fail JSONL
-(scan_rewrite_leg_fails_n23.jsonl is present in decode root, 146,823
-rows incl. the duplicated-run rows; the DISTINCT z set 132,459 is the
-banked fail set).
+R1d' THE FAIL-ROW ANCHOR (the central revised gate): a
+deterministic stride of 400 rows from the census's own
+scan_rewrite_leg_fails_n23.jsonl (the pass-3 form verbatim: dedupe
+by z -> 132,459 unique fail carriers; stride 331; the sample path
+mix 387 FAIL-noHS + 13 FAIL-nonbipartite), minlists re-derived with
+the C cascade at census depth 4 (byte-equal to the Python cascade's
+on all 400), verdicts from the C VERDICT ENGINE with per-call
+timing:
+- CORRECTNESS ANCHOR: 400 of 400 reproduce the banked row EXACTLY
+  (tau, nu, H, m, path). MISMATCHES 0.
+- THE MEASURED C FAIL-VERDICT MEAN 0.819 ms (median 0.093, p90
+  1.038, p99 19.587, max 51.855 ms; by path: FAIL-noHS 0.844 ms
+  mean, FAIL-nonbipartite 0.058 ms). The Python pass-3 anchor was
+  211.3 ms mean: THE MEASURED SPEEDUP x258. The top 10 percent of
+  the C fail verdicts pay 82.6 percent of the fail wall (the tail
+  keeps its shape).
+- the batch form cross-check: 400 carriers in one C call =
+  332.1 ms total = 0.830 ms/call amortised (the per-call and batch
+  forms agree; the ctypes marshalling is not the cost).
+FIRE CONDITION (iii) <= 15 ms: GREEN (0.819 ms).
 
-## THE FIRE HANDOFF (unchanged office, strengthened envelope)
+R1e' the 23-window tier-satisfied sample (the calibration
+protocol's rng(1915) choice of 300 satisfied accepted carriers at
+n=23, census depth 4): the C verdict vs the banked Python verdict
+MISMATCHES 0 (tau, nu, H, m, tau_multi, path). The C per-path means
+on the sample: greedy-agree 0.119 ms (n=148), bipartite 0.042
+(n=25), exact-mixed 1.302 (n=17), nonbipartite-equal 0.042 (n=2),
+le2/no-multis ~0.04-0.06.
 
-THE FIRE DECISION IS THE MAIN SESSION'S. This pass BUILT and GATED;
-the 24 census does not launch here. The launch gates: the acceptance
-gates passing (now DONE, this pass) AND the w22 merge freeing the
-cores (the main session's condition, untouched here). Reversers
-standing: (i) the speedup below ~4x - REFUTED this pass at x27.5-31.2
-measured; (ii) the ge3 verdict mean at 24 landing >= ~4x the 23
-measured mean (a 24-sample ledger settles it); (iii) the fail-verdict
-tail measured >= ~60 ms/call (a fail-targeted ledger on the banked 23
-fail JSONL settles it). Cost if wrong: a wrong port is caught by the
-gates before any census (reversible; the banked engines unchanged); a
-census fired on a wrong envelope is bounded by the wave law and the
-session guard.
+The census-conditions C-verdict ledger (the extra measurement, the
+pass-1 8,001-carrier sample verbatim): the C cascade minlists
+re-derived (51,273,428 probes == the banked pass-1 total); the C
+engine re-verdicted ALL 4,825 ge3 calls of the banked pass-2 ledger:
+MISMATCHES 0 on (tau, nu, m, path); the rates reproduced (multi
+0.6359 vs the banked 0.636; ge3 0.6030 vs 0.603; the sample fail
+share 0.0286 vs the banked 0.0286; the census's own 0.028843 is the
+fire's threshold row and does not move). The C per-path means at
+census conditions: bipartite 0.045 ms, greedy-agree 0.065,
+exact-mixed 0.509 (n=421), FAIL-noHS 2.382 (n=222), nonbipartite
+-paths ~0.04; the ge3 mixture mean 0.208 ms per call, 0.162 ms
+amortised in batch.
 
-## THE FULL-FIGURE CENSUS (all 15, simultaneously)
+## THE ASSEMBLED 24 ENVELOPE (the MEASURED terms; both brackets; the conservative one adjudicates)
 
-| figure | governing line (verbatim) | how the ruling upholds it |
-|---|---|---|
-| Fig 1 | :19 "The residual is indexed by object slot, not aggregated." :22 "Aggregating across slots is how a live signal disappears into an average." :28 "The gap is measured per object, not per step." | every reading is per object: the speedups kept per regime (t1 census conditions, t2 full-depth 14-16, R1c cells) and never averaged; the per-carrier probes compared per carrier, not as totals alone; the one anomalous class (the Python pass's 1.548M vs the standing 1.756M) carried as its own row, not blended. UPHELD |
-| Fig 2 | :29-30 "An anchor is whatever settles the question and does not change its answer because of what any frame thinks." :42 "Buy independence in proportion to the cost of being wrong." | the anchors are the banked rows and the byte-compares: the R1a ftab (the f's ground), the R1b/R1c banked engines re-run on the same cells, the 23 fail JSONL; none moves because the port wanted to pass; the C-vs-numpy compare is the independent instrument pair on identical inputs. UPHELD |
-| Fig 3 | :19 "Optimising a link that already works cannot rescue one that does not." :29-30 "Before asking whether a system is good, ask which link it currently stops at." | the break was located before the build: the scan side was the priced bottleneck; the verdict side and the fail tail were measured/named first and are now the co-dominant terms, and this pass does not touch them (optimising the working scan link further buys nothing against the verdict term). UPHELD |
-| Fig 4 | :22 "Only methods cross up. Only head starts come down." :24 "downward: something that makes the next search cheaper." | the pass banks a METHOD (the port, the harness, the fused-domination equivalence argument, the ctypes ABI) and consumes the banked rows as head starts; no census number is replayed. UPHELD |
-| Fig 5 | :33 "The three guards are a product, not a checklist." :65-66 "make the sought-for shape an ORDINARY TERM." | support (Run 1176's branch (a) is the banked demand), reachability (the port composes the banked cascade's exact semantics in C - no atom imported), novelty (SEARCHED first: no prior build of the port); the sought-for shape (gates green + speedup >= 4x) was bound in the frozen registration as an ordinary term, refusable by the gates. UPHELD |
-| Fig 6 | :32 "An instrument is not built from a description. It is improved from a worse instrument already returning something." :48-49 "more search at the same reach: is it in here and unfound?" | the port is improved FROM the returning instrument (the numpy cascade, byte-for-byte semantics), not built from a description; the closure was searched first and the port's absence banked before the build. UPHELD |
-| Fig 7 | :36 "A chain of mirrors is one long room. The next room must differ from the last, and match the residual it surfaced." | this room differs from the pricing pass's room: that pass surfaced "the port is designed and priced, never built" as the residual; this room's whole design is the build + the gates, not a re-pricing. UPHELD |
-| Fig 8 | :39 "So a search that finds nothing is never a proof of absence." :40-43 "Underivable-in-principle and unreachable-at-this-budget are different facts." | the joint-worst stack landing outside is unreachable-at-budget, priced and named, never an absence claim about the census; the speedup band miss is reported, not hidden. UPHELD |
-| Fig 9 | :4-5 "First: is there a fact here? ... Split it rather than search." :43 "The verdict tells you to leave. The lookup tells you where to go." | ONE well-formed question per loop: the build pass answers only the port question; the dv measurement and the 24 launch are separate well-formed questions for their own loops. UPHELD |
-| Fig 10 | :42 "A verifier that can reconstruct the claim cannot verify it." :65-66 "Provenance shows a ruling was reached legitimately. It never shows it was right: the ground does that." | the port does not certify itself: the gates are the banked engines' own outputs re-run on identical inputs, the verifier is the comparison, not the port; the provenance chain (registration -> C source -> DLL -> harness -> logs -> JSON) is banked; the ground remains the banked rows. UPHELD |
-| Fig 11 | :39 "capability is a property of agent-and-habitat, never of the agent alone." :70 "A test harness is a substituted habitat." | the measured classes are properties of the port AND this machine's memory hierarchy; the 8,001-carrier sample is a substituted habitat for the census and is banked as a consistency class, never as capability; the census itself is not claimed anywhere. UPHELD |
-| Fig 12 | :5 "A set of ingredients is not one. The bond is the rest of the information." :125-126 "A composition costs in two currencies, and they do not add." | the port carries its bonds explicitly: the fused-domination equivalence (why the fused scan equals the per-level CSR), the emission-order neutrality argument, the stale-cursor discipline, the ABI contract - not just an op list; the two currencies held apart: the build's lines price BITS, the census's probes and wall price ACTIONS, never summed. UPHELD |
-| Fig 13 | :115 "The set is closed. The arrangements are not. That gap is why import exists." :127-130 "A term carries the atoms it was built from and the bonds that joined them. That record is not documentation of the term. It is the term." | no seventh engine arranged: the port composes the record's own kinds (the banked cascade semantics in C, the banked verdict side unchanged, the banked gate form re-run); every row carries its lineage (the frozen registration, the C source, the DLL, the harness, the log, the JSON). UPHELD |
-| Operators | :68 "A relation that fails all seven is not an operator you are missing; it is a claim that has not been made yet." :73-74 "Negation is the refusal of a claim." | the refusals are explicit: this run REFUSES the priced s_C band as binding (the measurement landed outside it and the miss is banked), refuses to launch the census (not this office), refuses to port the verdict side (its face stays inside the window), and refuses to claim the fail tail measured. UPHELD |
-| Symbols | :102-104 "the ground / the anchor / Whatever settles the question and does not change its answer because of what any frame thinks." | the grounds named per claim: the R1a ftab equality, the banked engine outputs re-run on identical inputs, the per-carrier probe equalities, the 23 fail JSONL - all re-readable, frame-independent. UPHELD |
+- the scan term: the banked 24 probes projection 6.2-9.5e10 at the
+  MEASURED class 48.237M probes/s = 0.36-0.55 h.
+- the fail term: the floor > 266,595 to the expectation 298,000
+  fails at the MEASURED C fail mean 0.819 ms = 0.06-0.07 h.
+- the satisfied term: 5.25M ge3-satisfied carriers at the MEASURED
+  C per-path means under the measured path mix (the bulk mean
+  0.063 ms; the exact-mixed mean 0.509 ms at its banked rate band
+  1.9-9.2 percent of ge3) = 0.10-0.15 h.
+- the aux term (banked, not re-measured): the ftab build ~2 min,
+  the calibration ~5 min, the completion budget 1800s, the receipts
+  ~15 s, the Lean module minutes = 0.7-1.0 h.
+ASSEMBLED: 1.22-1.77 h, CENTRAL ~1.5 h. FIRE CONDITION (iv) <= 8 h:
+GREEN - and the envelope lands at the BOTTOM of the E2-EXTENDED
+pricing's 1.2-6.5 h band (the priced central was ~2-3 h; the
+measured bitset forms beat the priced proxy model: the fail mean
+2-15 ms priced, 0.819 ms measured; the exact-mixed 0.5-2 ms priced,
+0.509 ms measured).
 
-No figure is silent on this question's quantities after the census.
+## THE FIRE-READINESS STATUS
 
-## THE ROWS (four-column)
+THE 24 CENSUS: FIRE-READY AT THE MEASURED ENVELOPE, PRICED AND NOT
+FIRED. All four pre-registered fire conditions hold measurably:
+(i) the gates R1a'-R1e' green, byte-identical, including the
+400-row fail-row anchor and the path LABEL; (ii) the measured scan
+class 48.237M probes/s >= 5M; (iii) the measured fail-verdict mean
+0.819 ms <= 15 ms; (iv) the assembled envelope 1.22-1.77 h <= 8 h
+(so the 6-8 h session-guard rider does not engage). The fire itself
+is the main session's office; the w22 merge freeing the cores is
+the fire's other gate; nothing in this pass launches the census.
 
-| loop | question | verdict | reversed by |
-|---|---|---|---|
-| 1 (SEARCHED) | is the port already built in the closure, and what does the frozen design demand | no prior build; the frozen design names the fused C scalar loop, the Python side, the R1-form gates, the stale-cursor discipline; the named C source path absent on disk; the compiler obstruction found and cleared by the disclosed ziglang route | a banked row surfacing an existing port build (the closure re-searched on any new bank) |
-| 2 (R1a) | has the f's ground moved | byte-EQUAL 5/5 widths (14/15/16/23/24) | any byte mismatch at any width (the ground re-keyed, every row re-priced) |
-| 3 (R1b) | does the C scan reproduce the banked PATH N on the ENTIRE 14-16 populations | 58,287 carriers byte-identical (minlists + every verdict field) + the aggregates EQUAL + the s1/Ihist cross-check + the reference probes/fails re-asserted | any byte mismatch at any carrier (first_mismatch banked, the port refused) |
-| 4 (R1c) | does the C scan reproduce the banked PATH R engine on the sampled cells at the banked depths | 3,005 cells byte-identical (minlists, per-carrier probes, verdicts) + 1,006 fail rows byte-equal + all 5 scaled anchors reproduced | any byte mismatch at any cell |
-| 5 (the timing) | what gated speedup does the port measure on identical scan-only workloads | census conditions (t1): 48.237M probes/s -> x27.47 vs the standing class (x31.17 same-pass), the per-carrier probes byte-equal first; t2 full-depth: x43.7/x46.0/x51.31; R1c cells: x43.76/x19.65/x20.39; kept per regime, never averaged; the priced 4-20x band missed HIGH, banked as a miss | the reverser (i) is REFUTED (>= 4x holds with margin); any re-measurement landing materially lower on a quiet machine |
-| 6 (the adjudication) | is the port accepted and what does the envelope re-price to | ACCEPTED (no obstruction, all gates green); T_scan_C 0.36-0.55h measured; the central envelope 2.10h inside; every single-adverse face inside; the joint-worst stack 11.2h outside and named; the verdict side is now the co-dominant term and stays Python | the reversers (ii)/(iii) (a 24-sample ledger; a fail-targeted ledger on the banked 23 fail JSONL) |
-| 7 (the handoff) | does the census fire | NO: the build is not the fire; the launch decision is the main session's, gated on the gates (now green) AND the w22 merge freeing the cores | the main session's own fire discipline |
+## WHAT I DO NOT KNOW, CARRIED
 
-## WHAT I DO NOT KNOW, AND THE CLOSURE SEARCHED
-
-- The fail-verdict tail (dv) is UNMEASURED: the widest single unknown
-  in the envelope (priced 0.04-4.9h). The named next instrument is a
-  fail-targeted ledger on the banked 23 fail JSONL (present in decode
-  root); it is a new pre-registration, not this pass.
-- The ge3 verdict mean at 24 is a projection (the 23 measured mean x
-  the width trend), not a measurement; a 24-sample ledger settles it.
-- The measured speedup is THIS machine's, on a machine under normal
-  session load; a quiet-machine re-measurement could move the class
-  either way (the pass-1 standing 1.756M/s vs this pass's Python
-  1.548M/s on the same sample shows the load variance band, ~13
-  percent, carried per row, never averaged).
-- Whether the verdict side would need a port at the 24 width is
-  unmeasured (the 23 ledger's 0.530 ms/call mean x the width trend is
-  the standing projection; its adverse face stays inside the window).
-- The ziglang toolchain is a third-party wheel pinned by PyPI at
-  install time; a reproducibility re-compile on another toolchain is
-  unverified (the C source is plain C99, no compiler-specific
-  constructs beyond int64 stdint types).
-- DLL PROVENANCE, disclosed: the first-built DLL disappeared from disk
-  after the gated run completed (most consistent with an antivirus
-  quarantine of a fresh unsigned DLL; nothing in this pass deletes
-  it). The gates ran against the first build while it was present; the
-  row results stand on the logged outputs. The DLL was rebuilt from
-  the banked C source after the run and verified to load (231,424
-  bytes vs the first build's 219,648: the toolchain does not produce
-  byte-identical binaries across builds, so the gates certify the
-  SEMANTICS, not the DLL bytes; any rebuilt DLL must re-run the gate
-  form before it is consumed). The harness re-compiles automatically
-  if the DLL is absent (PHASE 2).
-- The build-obstruction row is corrected by the late compiler sweep
-  (see the section above): bundled clang (Lean toolchains) and tcc
-  (triton) exist on the machine outside the standard roots; the
-  ziglang build route stands as used and disclosed; a cross-toolchain
-  re-compile + re-gate is unverified and available.
-- Searched closure: engine24_out.json (the frozen design + the
-  completion), watson_engine24.md, watson_scan_rewrite.md (Run 1161's
-  gates + the stale-cursor lesson), scan_rewrite_out.json,
-  scan_rewrite_registration.json, q67_band_out.json, q61_cap_out.json,
-  q71_scaled_out.json, scan_rewrite_engine.py + scan_rewrite_build.py
-  (read in full), engine24_micro.py (the t1 sample's provenance), the
-  three engine24 logs. No fresh world sources: the question is
-  record-internal and the record's own instruments answered it.
+- the reconciliation residual (~1.4-2x between the census-era walls
+  and the measured rates) stays UNRESOLVED and is now MOOT for the
+  window decision: even the CENSUS-IMPLIED (optimistic) bracket of
+  the old pricing sat inside the window, and the measured envelope
+  1.22-1.77 h leaves ~4.5x headroom to the 8 h ceiling on the
+  conservative bracket alone.
+- the C timings are this machine's today rates (the
+  substituted-habitat lesson, Fig 11 :70): they prove the wiring
+  class and price the envelope; the census's own wall is the fire's
+  measurement.
+- the 24 inputs remain projections (the accepted 9,242,857; the
+  probes 6.2-9.5e10; the fails 296k-298k against the floor
+  266,595); the census itself is the measurement.
+- the C exact-mixed and FAIL-noHS tails are bounded (the measured
+  max 51.9 ms on the anchor's worst carrier) but the 24 census's
+  own worst carriers could exceed it; the wave law's per-call
+  checkpointing rides as banked.
+- the narrow pass's t2 scan-only speedups (x31-x51 over the Python
+  cascade on the 14-16 full populations) are the scan side's own
+  gated speedups; they are NOT the all-in census speedup (the
+  verdict side is now also in C, so the all-in is HIGHER; no
+  all-in number is claimed - Fig 1 :22's lesson stays banked).
 
 ## SOURCES
 
-- e2_port_registration.json (the frozen pre-registration) +
-  e2_port_out.json (this pass's bank)
-- scripts/scan_engine_c.c + scripts/scan_engine_c.dll (the port, built
-  this pass) + scripts/e2_port_gates.py (the harness, new)
-- scripts/scan_rewrite_engine.py + scripts/scan_rewrite_build.py (the
-  banked engine + harness, consumed read-only), scripts/q67_band.py
-  (the banked verdict + PATH N/R engines, exec'd read-only),
-  scripts/wf_v3_attempt.py (the banked f, consumed verbatim)
-- engine24_out.json + watson_engine24.md (the frozen design), 
-  watson_scan_rewrite.md + scan_rewrite_out.json (the gate form),
-  q67_band_out.json + q61_cap_out.json + q71_scaled_out.json (the
-  banked rows), scan_rewrite_leg_fails_n23.jsonl (the 23 fail rows,
-  the named dv instrument's input)
-- Log: Temp/opencode/e2_port_20261211_072318.log (this pass, 1133.9s)
+- scripts/scan_engine_c.c (the extended C module: cascade_run +
+  verdict_chunk + verdict_free; read in full), scripts/scan_engine_c.dll
+  (zig cc, 231,936 bytes)
+- scripts/e2_port_gates.py (the narrow pass's harness, run in full,
+  ALL GATES GREEN) + scripts/e2_port_gates_ext.py (the extended
+  pass's harness, run in full, ALL REVISED GATES GREEN)
+- e2_port_registration.json (the narrow frozen pre-registration) +
+  e2_port_ext_registration.json (the extended frozen revision,
+  written BEFORE any measurement)
+- e2_port_out.json (the EXTENDED bank: the gate results, the
+  timing rows, the fire conditions) + e2_port_narrow_out.json (the
+  narrow bank, preserved)
+- Temp/opencode/e2_port_20261211_072318.log (the narrow pass) +
+  e2_port_20261211_080449.log (the extended pass) +
+  e2_port_ext_fail_calls_*.jsonl (the 400-call anchor ledger)
+- the banked anchors consumed: q67_band_out.json, q61_cap_out.json,
+  q71_scaled_out.json, scan_rewrite_leg_fails_n23.jsonl,
+  engine24_verdict_calls.jsonl, wf_v3_attempt.py (the ftab),
+  scan_rewrite_engine.py (the Python cascade + the prelude),
+  q67_band.py (the banked verdict engine)
+- scripts/e2_ext_smoke.py (the pre-gate smoke test: 3,500 carriers
+  at n=14 full depth and n=23 census depth 4, C vs Python verdicts
+  0 mismatches after the four debugged defects)
 
 NO P=NP OR P!=NP CLAIM ANYWHERE. No lower bound against any circuit
-class. The filters remain filters. The port is built, gated and
-accepted; the census is not fired in this pass. Circle.
+class. The filters remain filters. Circle.
