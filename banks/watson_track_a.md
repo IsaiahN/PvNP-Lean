@@ -1312,3 +1312,365 @@ untouched [0 invocations; the lane stays FREE]; no existing watson_* file edited
 file touched; TETHER_VPVNP_TRANSFER_RECORD.md NOT written; unique logs track_a_refire2_*.log in Temp\opencode; no
 em-dashes in this document's own prose (verbatim quotes preserved as found). NO P=NP OR P!=NP CLAIM ANYWHERE. No
 all-N statement. T7 never attempted. P VS NP: OPEN. Circle.
+
+---
+
+# TRACK-A CHAIN-TO-TERMINAL - THE n=14 PACKING LANE RUNS TO ITS TERMINAL FACE: PRICED-PARKED AT k*=78 (NODES 17,609 NAMED), DEMAND(14) >= 155 VIA 41 VERIFIED SHARPENINGS (the follow-up pass to the re-fire-2 above)
+
+Date: 2026-12-11. One subagent pass, one well-formed question iterated as a chain (the chain-to-terminal pass:
+each found packing becomes the next seed; M1 extension first, then drop-1, then M6 on exhaustion, until the exact
+B&B completes with no (k+1)-packing or its node count explodes). Files: scripts/track_a_chain.py (new), the
+pre-registration track_a_chain_prereg_20261211.log (Temp opencode, frozen BEFORE any compute; ONE declared
+mid-flight ADDENDUM appended to the same log, clearly marked, the frozen text untouched), this APPEND (Run 1220
+and all prior appends' content above untouched), track_a_chain_out.json (Temp opencode, banked). Logs:
+track_a_chain_20261211_164049.log (the FIRST firing, KILLED at 168.6 s on the defect ROW CHAIN-3 names; its
+37 -> 74 climb is a banked reading subsumed by the corrected firing's own ledger) and
+track_a_chain_20261211_164455.log (the corrected firing, run to the terminal face). NO Lean invocation of any
+kind (the lane stays FREE; the consumption row at n=14 stays UN-FACED until a banked exact minDNF exists; noted,
+not forced). The instrument REUSED, never reimplemented: track_a_refire2.py's structure verbatim (the banked
+encoding exec'd, the census gate, the ftab byte-equality gate, the p5 adjacency cache n14, the WD-C1 verifier
+verbatim, the exact B&B verbatim), with the declared extensions: the ladder ITERATES and M2 is exhaustive at its
+grade with verify-before-count; M3 is RE-READ at its structural face (ROW CHAIN-3). TETHER_VPVNP_TRANSFER_RECORD.md
+NOT written (the main session stamps). No existing watson_* file edited other than this append. No .lean file
+touched. Unique logs track_a_chain_*.log in Temp\opencode.
+
+Mode: **grounded** (A7). The banked rows settle the targets; the banked parse is the ground for WD-C1; the exact
+adjacency is the ground for the search; M6's completion or budget state is the ground for the terminal face.
+Nothing in this pass scores itself.
+
+## 0. THE QUESTION (one, well-formed)
+
+WHAT IS THE n=14 PACKING LANE'S TERMINAL FACE: run the move ladder above 37 iteratively until EITHER the exact
+B&B COMPLETES with no (k+1)-packing [TIGHT-PROVEN, the lane CLOSES, the positive control per the n=12 precedent]
+OR the B&B's node count explodes [PRICED-PARKED, the node count named], every sharpening verified WD-C1 from
+scratch before it counts.
+
+Effect terms: the answer decides where demand(14)'s floor finally stands at the packing grade and whether the
+lane closes. Cost of a wrong reading: a floor sharpened without a verified packing would re-price the demand
+lane's reach; an exhaustion claimed at a grade the moves cannot support would close a lane that is open; a park
+declared without a node count would be unmeasured. Undoable: the floors are measurement readings, re-readable;
+the park is priced, not proven; the chain's ledger names every seed it consumed.
+
+## 1. SEARCHED (A3, first)
+
+- THE LANE: 0 lean/lake processes at this pass's start and at its end. THE LANE FREE.
+- THE SEED: the banked 37-packing (track_a_refire2_out.json, Run 1222's ROW REFIRE2-1: 37 points, 666 pair
+  witnesses, WD-C1 PASS banked; 915 single-vertex extension candidates). RE-VERIFIED from scratch at chain start
+  before the first step (WD-C1 PASS; 703 calls + 9324 bit-test words).
+- THE INSTRUMENT'S BANKED FORM (track_a_refire2.py, REUSED verbatim): M1 V0 single-vertex probes; M2 MR-1
+  drop-1; M3 MR-2 drop-2; M4 greedy; M5 restarts; M6 the exact B&B decision search (node budget 2e6, deadline
+  600 s), the ONLY move-set that can bank TIGHT-PROVEN. The p5 cache p5_reach_adjcache_n14.npz (8124 one-points,
+  P-matched to the census gate).
+- No packing above 37 is banked anywhere in the record (p5 tops at 33; floor probe 34; cont sharpen 35; refire
+  36; refire2 37). SEARCHED verdict: the absence is a banked SEARCHED result, not a proof of absence (Fig 8 :39);
+  the chain's first step then converted it.
+
+## 2. THE PRE-REGISTRATION (C2) AND THE TIGHTENED BINDING IN FORCE
+
+Frozen verbatim in track_a_chain_prereg_20261211.log BEFORE the first script ran. The falsifiers, stated FIRST:
+- [F-A8] an unverified exhibition -> REFUSED; the exhibition without the from-scratch verification banks nothing.
+- [F-A9] an exhaustion claim below M6-completed -> REFUSED; the grade named per move-set (M1/M2/M3 exhaustive
+  only over their own named neighborhoods; M4 greedy and M5 sampled cannot bank any exhaustion; M6 is the only
+  exhaustive grade).
+- [F-A10] a park declared without the node count named -> REFUSED.
+
+The branch table (frozen): (a) the chain reaches M6-completion with no (k+1)-packing -> TIGHT-PROVEN at k*,
+demand(14) >= 2k*-1 at margin 0, the lane closes, the positive control runs; (b) the B&B explodes at some k ->
+PRICED-PARKED at k*, the node count named, the floor >= 2k*-1 stands verified; (c) a hard wall -> the state
+named, the park priced.
+
+THE TIGHTENED TIGHT-PROVEN CLAUSE (the user's correction, IN FORCE before the adjudication): a negative search
+is only a proof if the search is exhaustive. The tight-proven branch may fire ONLY IF the M6 no-find carries ALL
+FOUR of: [T1] the exactness face (the no-find states WHAT it is exhaustive over, the candidate set named
+exactly); [T2] no fallback trigger fired (no heuristic fallback, no early exit, no sample-then-extrapolate in
+the M6 path); [T3] the node count complete (named AND terminal, a completed count, not a stopped one); [T4] the
+enumeration exhaustive over the candidate set (M6 COMPLETED). Practical binding [1], carried into the script's
+branch logic: the budget is a PARK trigger, not a tight-proof trigger; M6 completing WITHIN budget with no
+(k+1)-clique is tight-proven, M6 hitting the budget is priced-parked with the node count named. Practical
+binding [2]: any tight-proven row banked here must quote T1-T4 explicitly. Practical binding [3]: the positive
+control remains the tight branch's soundness face as banked. The script's branch logic was written to exactly
+this shape before the corrected firing; the adjudication below reads only to the faces it licenses.
+
+## 3. THE CHAIN (41 banked steps; every banked packing WD-C1-verified from scratch BEFORE it counted)
+
+### 3a. THE SHARPENING LEDGER (the chain's landings, per step in track_a_chain_out.json)
+
+Seed: the certified 37-packing (Run 1222, re-verified at chain start). The ladder banked 41 verified steps:
+
+| grades | steps | found at | the moves |
+|---|---|---|---|
+| 37 -> 66 | 1-29 | M1 | single-vertex extensions, iterated (the first candidate verified at every grade) |
+| 66 -> 67, 70 -> 74, 75 -> 76, 76 -> 78 | 30, 34-37, 40, 41 | M2 | drop-1 reconstructions (M1's common neighborhood empty at those grades) |
+| 67 -> 70, 77 -> 78 | 31-33, 41 | M1 | single-vertex extensions after the M2 assists |
+| 74 -> 75 | 38 | M6 | the exact B&B COMPLETED (nodes = 76, 1.4 s) WITH a 75-clique; verified; banked; the chain continued |
+
+The final banked packing: 78 points, 3003 pair witnesses (= C(78,2)), WD-C1 from-scratch PASS at its banking
+(step 41: 3081 calls + 42042 bit-test words). Reading: minDNF(SAT_14) >= 78, hence demand(14) >= 2*78 - 1 = 155:
+the floor row SHARPENS from >= 73 (Run 1222) to >= 155, a sharpening by 82 through 41 verified steps. The
+arithmetic checked at the demand registration before banking (the n=12 correction row's discipline held:
+2*78 - 1 = 155).
+
+### 3b. THE TWO M6 INVOCATIONS AND THE TERMINAL FACE
+
+- M6 AT GRADE 74 (for a 75-clique): fired on M1+M2's exhaustion. M1: 0 candidates (the common neighborhood
+  empty). M2: all 74 drop-1 neighborhoods swept, 0 candidate verifications (every drop-1 neighborhood held fewer
+  than 2 candidates). M3: the SAME-GRADE face (ROW CHAIN-3): all 2701 drop pairs swept, all with candidate
+  edges, the first reconstruction verified genuine, NO banking. M6 then COMPLETED at 76 nodes (1.4 s) WITH a
+  75-clique: verified WD-C1 from scratch, banked, the chain continued at grade 75. This was a FIND completion,
+  not a no-find: it banks a sharpening, never a tightness.
+- M6 AT GRADE 78 (for a 79-clique): fired on M1+M2+M3's exhaustion (M1: 0 candidates; M2: all 78 drop-1
+  neighborhoods, 0 candidate verifications; M3: the same-grade face, all 3003 drop pairs swept, the first
+  reconstruction verified genuine). THE B&B EXHAUSTED ITS DECLARED BUDGET WITHOUT COMPLETING: nodes = 17,609,
+  deadline 600 s hit, completed = False. THE TERMINAL FACE: PRICED-PARKED at k*=78. The node count is NAMED
+  (F-A10 satisfied). Per the tightened binding [1], the budget is a PARK trigger, not a tight-proof trigger: NO
+  tight-proven reading is banked anywhere in this pass.
+- The positive control: NOT fired. No tight-proven reading was banked (the chain's one M6 completion was a
+  find), so the control (the tight branch's soundness face per the frozen branch table, the refire precedent's
+  form) had nothing to price. Its form travels banked (track_a_refire_control.py verbatim) for any future M6
+  no-find.
+- M4/M5: skipped by pre-registration at every grade (a greedy/sampled find is dominated by M6's find; a greedy
+  or sampled no-find is a SEARCHED result, never TIGHT-PROVEN; F-A9). Their faces are named, not read.
+
+### 3c. THE FIRST FIRING'S DEFECT AND ITS CORRECTION (ROW CHAIN-3's substance)
+
+The first firing (track_a_chain_20261211_164049.log, killed at 168.6 s) exposed a structural face the frozen
+prereg's M3 row did not state: MR-2 drop-2 removes 2 vertices and adds 2, so EVERY M3 candidate is exactly
+grade k and can NEVER bank k+1. The first firing's defect: its loop banked the same-grade M3 finds, cycling at
+grade 74 forever (its steps 40+ banked 74-packings without climbing and never reached M6). The process was
+killed, the correction declared in the prereg log's ADDENDUM (appended, marked, the frozen text untouched), the
+ladder corrected (M2/M3 candidates bank only when ABOVE the current grade; M3 fires only at a grade where M1
+and M2 have both exhausted, sweeps all drop pairs for its coverage face, verifies its first reconstruction as
+the genuineness face, and banks nothing), and the chain re-run from the banked seed. The first firing's climb
+(37 -> 74, every step verified) is subsumed by the corrected firing's own deterministic ledger. F-A9's own logic
+is what caught the defect: a same-grade find banked as a sharpening would have been an exhaustion-shaped
+mis-reading; the corrected loop prices it as the refire1 n=12 precedent already had ("SAME GRADE, not above 30;
+exhausted for the target").
+
+## 4. THE ADJUDICATION
+
+- TERMINAL FACE: PRICED-PARKED at k*=78. Branch (b) of the frozen table. The node count is named: 17,609 nodes,
+  the 600 s deadline hit, completed = False, against the declared budget (2e6 nodes / 600 s per invocation).
+- demand(14)'s FINAL VALUE in the chain: >= 155 (from the verified 78-packing; every one of the 41 banked steps
+  WD-C1-verified from scratch through the banked parse; refusals = [] at every grade).
+- THE TIGHT-PROVEN BRANCH DID NOT FIRE, and the tightened clause's four guards are quoted here as the
+  compliance face of the branch that did NOT fire: [T1] a tight-proven row would have stated the candidate set
+  exactly: the B&B ranges over all 8124 one-points of SAT_14 under the exact minlist adjacency, and the
+  candidate set for a tight reading at grade k+1 is every (k+1)-subset of those one-points that is a clique in
+  that graph, which is exactly the k-packing certificate form's candidate set; [T2] the M6 path carries no
+  heuristic fallback, no early exit, no sample-then-extrapolate (the Budget exception is the declared park
+  trigger, not a truncation passed off as a no-find); [T3] a tight-proven row's node count would be named AND
+  terminal (completed = True); this pass's terminal count (17,609) is terminal as a STOP, not a completion
+  (completed = False): the two columns of the discipline, the exact no-find for tightness, the named node count
+  for a park; [T4] the enumeration banks as exhaustive only by M6 COMPLETING, which did not happen at grade 78.
+  A NO-FIND FROM A TRUNCATED SEARCH IS NOT A NO-FIND: nothing at grade 78 is claimed beyond the park.
+- The falsifiers: F-A8 NOT fired (refusals = [] at every grade; every banked candidate passed the from-scratch
+  verification before it counted; the one M6 find verified). F-A9 NOT fired (no exhaustion claim below
+  M6-completed anywhere: the M1/M2 exhaustions are named over their own neighborhoods, the M3 faces are
+  same-grade structural faces, never exhaustion claims; the only M6 completion was a find). F-A10 SATISFIED
+  (the park carries its node count and its budget face).
+- Branch (c) never fired: no hard wall beyond the declared budgets; the total cost 643.7 s (the park's own
+  600 s deadline is 93 percent of it).
+- The exactness face at n=14 stays un-faced (no banked exact minDNF; not claimed here, not claimed anywhere).
+  The consumption row at n=14 stays un-faced. T7 stays PRICED and NEVER ATTEMPTED.
+
+## 5. THE ALL-FIGURES COMPLIANCE TABLE (all 15, simultaneously)
+
+| figure | governing line (verbatim, FIGURES_TEXT.md) | how this pass upholds it |
+|---|---|---|
+| Fig 1 | :19 "The residual is indexed by object slot, not aggregated." | The readings are per step and per grade: the 41 ledger rows, the two M6 invocations, the park, each separate. UPHELD |
+| Fig 1 | :22 "Aggregating across slots is how a live signal disappears into an average." | No averaging: each step's k, witnesses, calls, costs and found-at are per-field (A4); the chain never summarizes itself into one density. UPHELD |
+| Fig 1 | :23 "The ground enters as the only metric." | The grounds named per claim: the banked parse (WD-C1), the exact adjacency (the search), M6's completion or budget state (the terminal face). Nothing self-scores (A5). UPHELD |
+| Fig 1 | :25-26 "coverage, and compression achieved ... They are frame-internal. A frame cannot score itself with a quantity it also produces." | The falsifiers, the branch table and the tightened T1-T4 clause were frozen BEFORE any compute; the parse, the adjacency and the budget state decided. UPHELD |
+| Fig 1 | :28 "The gap is measured per object, not per step." | One object per step (the grade above); the park is one object with its own face. UPHELD |
+| Fig 2 | :29-30 "An anchor is whatever settles the question and does not change its answer because of what any frame thinks. ... If it moves when you push on it, it is not an anchor." | The banked seed, the cache and the census gate were settled before the chain and did not move; every new certificate was settled by the from-scratch parse, not by the searcher's say-so. UPHELD |
+| Fig 2 | :31-32 "Independence, between two frames, is how little they draw on the same evidence. ... Independence is what makes agreement mean something." | The find side (M1/M2/M6 on the exact adjacency) and the decide side (the WD-C1 verifier through the banked parse) are different instruments; no verification ever scored its own find. UPHELD |
+| Fig 2 | :33 "The anchor must not update." | Run 1220 and all prior appends' landed rows stand unchanged; this pass instantiates the priced chain, it amends nothing (the correction row names the first firing's defect, it amends no banked kernel content). UPHELD |
+| Fig 2 | :35 "Alignment is triangulation, not negotiation. A mirror cannot correct you." | Every candidate was checked against the from-scratch verifier, not argued into counting; the same-grade finds were refused banking by structure, not negotiated into it. UPHELD |
+| Fig 2 | :40 "disqualifying for a verdict: agreement about the world is worthless when the agreeing frames share an evidence pool" | The pools counted honestly: the seed and the adjacency are one pool (named); the parse verification is another. No tight-proven agreement was claimed anywhere. UPHELD |
+| Fig 2 | :41 "efficient for a convention: agreement about a shared meaning is the product, not a corruption of it" | The record's declared vocabulary (the run177 encoding, the meet subcube, the demand registration, the k-packing certificate form) reused as declared. UPHELD |
+| Fig 2 | :42 "Buy independence in proportion to the cost of being wrong." | The costliest face (the park, a lane's terminal state) got the strictest line: the node count named, the budget named, the T1-T4 face quoted, no tightness claimed. UPHELD |
+| Fig 3 | :19 "Optimising a link that already works cannot rescue one that does not." | The pass works at the break (the unprobed above-37 face), not on landed links. UPHELD |
+| Fig 3 | :20-21 "The chain is ordered by dependency, not by importance. Each link consumes what the one above produces, so effort spent above the break arrives at a step that cannot use it." | The ladder order held: M1 before M2 before M3's face before M6 at every terminal grade; each banked seed consumed the last one's verified certificate. UPHELD |
+| Fig 3 | :22-23 "A step whose input never arrives cannot be diagnosed, only its predecessor can. Which is why a reading taken below the break is not a weak reading. It is a reading of nothing." | The break was named (Run 1222's residual, the above-37 face); this pass reads AT it, step by step. UPHELD |
+| Fig 3 | :27 "A link with no instrument is not a link that works. It is a link nobody has looked at." | The above-37 face now has an instrument that has looked at it through 41 grades and two M6 invocations. UPHELD |
+| Fig 3 | :29-30 "Before asking whether a system is good, ask which link it currently stops at, and whether the answer was measured or assumed." | Every landing is MEASURED (the verified packings; the two M6 node counts), not assumed. UPHELD |
+| Fig 4 | :20-21 "Only the actors, the currency and the anchor change." | The method (the refire instrument's verifier, B&B, gates) crossed unchanged; only the seeds and the grades moved. UPHELD |
+| Fig 4 | :22 "Only methods cross up. Only head starts come down." | What came down: the p5 cache, the banked 37-certificate, the reading rules; what crossed up: the iterating-ladder discipline and the M3 structural face. UPHELD |
+| Fig 4 | :23 "upward: a method that can be reapplied. Never the recording of a particular success." | The method (verify-before-count, the above-grade banking rule, the park-with-node-count form) is reapplicable at the next width or grade; the 78-packing is its row's recording. UPHELD |
+| Fig 4 | :24 "downward: something that makes the next search cheaper." | The head starts banked: the verified 78-clique (seed for any future face), the named node count, the priced park. UPHELD |
+| Fig 4 | :28-29 "So take the round trip and measure the gap." | The round trip: the chain named in the follow-up's mandate brought down onto the banked tables; the gap (the park, not a closure) reported honestly. UPHELD |
+| Fig 4 | :31-32 "The gap is not an error to eliminate. It is the measurement of what the coarser description cannot hold." | The park is the measurement of what this instrument's budget cannot hold at grade 78; it is named, not papered over. UPHELD |
+| Fig 5 | :33 "The three guards are a product, not a checklist." | SUPPORT (Run 1222's own named residual and the 915-candidate looseness), REACHABILITY (every move composes from the reused instrument and the banked cache), NOVELTY (the searched absence of any prior probe above 37). All three pass as a product. UPHELD |
+| Fig 5 | :41 "Any one of them at zero stops the mint entirely." | Not this pass's state; each guard named nonzero. UPHELD |
+| Fig 5 | :42 "The acceptance test is a bargain, not a threshold." | 643.7 s of compute removes a 37-grade residual, banks 41 verified sharpenings, and prices the lane's terminal state with its node count. UPHELD |
+| Fig 5 | :43-44 "A new term is worth having when stating it, plus what remains unexplained after it, costs less than what was unexplained before. A term that explains everything by saying nothing fails this, and so does a term that explains one occasion perfectly." | Claims neither everything (no tightness, no exact minDNF, the park named) nor one occasion (the ladder discipline is width-generic; 41 grades landed). UPHELD |
+| Fig 5 | :48 "Its own output is never a measure of success." | The search's own finds are not the verdict; the from-scratch WD-C1 verification is. UPHELD |
+| Fig 5 | :52-55 "refuted: a term we hold is wrong; a term is owed that says so ... What it removes is not a term but a term's standing to be composed over. Nothing leaves the library. What falls is the reach." | A refutation is banked: the first firing's same-grade banking defect (ROW CHAIN-3). Nothing left the library; what fell is that loop's standing to bank same-grade finds. UPHELD |
+| Fig 5 | :65-66 "make the sought-for shape an ORDINARY TERM." | Done: the chain bound as an ordinary term with its falsifiers, branch table and the tightened T1-T4 clause frozen before any compute (C2), refusable by the parse and the budget state like anything else. UPHELD |
+| Fig 5 | :69-72 "settling is necessary for a term to be composed over, and it is not sufficient." | The rows are settled by the parse and the budget state; whether they compose over into the main session's built instrument stays that session's build decision. UPHELD |
+| Fig 6 | :21 "MINT composes inside the closure and can never add an atom." | Every component composes from the reused instrument, the banked cache and the certified seed; no atom imported (no world leg opened; the question is record-internal). UPHELD |
+| Fig 6 | :23 "No frame escapes its own closure. The bound moves only on contact with a frame whose closure differs." | Per-width scope at n=14 only, at the k-packing certificate form and instrument; no all-N claim; the all-N face stays gated on T7. UPHELD |
+| Fig 6 | :28 "Which makes reachability two questions, not one. The instruments are opposed." | INWARD: the record's own bank held the seed, the cache and the instrument (the searched result). OUTWARD: not needed; the question closed SEARCHED-plus-INWARD. UPHELD |
+| Fig 6 | :29 "inward: is our representation adequate to hold it?" | Yes: the packing question held inside the certificate form and the adjacency through 41 grades. UPHELD |
+| Fig 6 | :30 "outward: does another frame already hold it? ... Cast it in effect terms." | Not needed this loop; the deliverable is stated in effect terms regardless (the park, the node count, the floor). UPHELD |
+| Fig 6 | :32 "An instrument is not built from a description. It is improved from a worse instrument already returning something." | The chain improves from the refire instrument already returning (it found the 36 and 37-packings); the corrected loop improves from the first firing's own defect. UPHELD |
+| Fig 6 | :42-43 "What is recorded only grows. What is reachable is derived, and it can fall." | The rows bank immutably; the floor's reach can still fall on a later falsifier; the park can be re-opened only by a wider budget or a wider move-set (named). UPHELD |
+| Fig 7 | :35 "A room's agreement is variation, not a verdict. Selection between rooms is where the ground votes." | The rooms (the certified seed, the exact adjacency, the parse) differ; the parse and the budget state voted. UPHELD |
+| Fig 7 | :36 "A chain of mirrors is one long room. The next room must differ from the last, and match the residual it surfaced." | Each step's room is the next grade's own face (the 36-clique's neighborhood was re-probed at 37; each new seed's own face after), not the last room renamed. UPHELD |
+| Fig 7 | :37-39 "Progress per handoff has two factors." | Fidelity: the named residual carried verbatim into the prereg; pressure: the parse, the adjacency and the budget state decided every face. UPHELD |
+| Fig 7 | :41 "And the pool it is drawn from must be unauthored." | The pool: the banked certificates, the p5 cache, the census gates, the reused instrument; none authored by this pass. UPHELD |
+| Fig 8 | :32 "Closure is idempotent. Composing inside a closed set never leaves it, so no search, however long, adds an atom." | The chain ran inside the record's closure (the banked tables and instrument); the sharpenings are visit-order results over the same atoms. UPHELD |
+| Fig 8 | :39 "So a search that finds nothing is never a proof of absence." | Honored: NO absence reading is banked anywhere; the M2 no-finds are named over their own neighborhoods; the M6 budget state is a park, never a no-find proof. UPHELD |
+| Fig 8 | :40-43 "Underivable-in-principle and unreachable-at-this-budget are different facts, and they issue different instructions." | The above-78 face is UNREACHABLE-AT-THIS-BUDGET (17,609 nodes, the deadline hit), named as exactly that fact, with its instruction (a wider budget or a wider move-set); never claimed absent. UPHELD |
+| Fig 8 | :45-46 "Two frames together reach what neither reaches alone. ... that surplus is where imports live." | The surplus banked: the iterating ladder composed with the from-scratch verifier; the search alone banks nothing, the verifier alone banks nothing. UPHELD |
+| Fig 8 | :49-50 "Two frames that overlap almost completely are one frame wearing two names." | Checked: this pass's M6-at-78 park is NOT the n=12 M6 completion renamed; one completed, one hit its budget; the faces are separate rows. UPHELD |
+| Fig 8 | :53 "Residual first, frame second." | Sections 0-2 describe the residual and freeze the branches before any compute. UPHELD |
+| Fig 9 | :4-5 "First: is there a fact here? Disagreements that do not shrink with effort ... are not one hard question but several well-formed ones. Split it rather than search." | One well-formed question (the terminal face), split per grade at the readings; the park and the sharpenings are separate facts. UPHELD |
+| Fig 9 | :27-28 "describe it before you go looking" | The pre-registration IS that description, frozen in the log before the first script. UPHELD |
+| Fig 9 | :30 "your words are borrowed too, so describe the effect rather than the cause" | The deliverable is in effect terms: the floor 155, the park with its node count, the named faces. UPHELD |
+| Fig 9 | :43 "The verdict tells you to leave. The lookup tells you where to go. Elimination is what you do after you arrive." | Verdict: parked at 78; lookup: the record's own banks and instrument; narrowing: the main session's order. UPHELD |
+| Fig 9 | :44 "Only a sealed room can be searched to the end, and no frame is a sealed room. So searching and finding nothing proves nothing." | The grade-78 room was NOT sealed to the end (the search stopped at its budget): the pass claims a park, not a closure, exactly as this line demands. UPHELD |
+| Fig 9 | :60 "Use filters for the budget and witnesses for the verdict. Never let a filter hand you a verdict." | The witnesses: the 41 verified certificates, the two M6 node counts; the filters: the frozen reading rules and the budget; no filter handed a row its verdict (the budget handed a PARK, which is what filters are allowed to produce). UPHELD |
+| Fig 10 | :24 "the ground does not decay, the channel does" | The banked rows and cache are the ground; this pass is the channel, stamped with its logs. UPHELD |
+| Fig 10 | :42 "A verifier that can reconstruct the claim cannot verify it." | WD-C1 cannot reconstruct the packing: it checks the k points and the C(k,2) pair conditions the certificate exhibits; producing the packing is the find side it never runs. UPHELD |
+| Fig 10 | :43 "Soundness requires the checker to be unable to produce what it is checking." | The same face: the check costs (741 to 3081 calls per step) are nowhere near the search's adjacency costs; the park got the additional named-node-count face because its searcher and its verifier share the instrument class. UPHELD |
+| Fig 10 | :45-46 "It does author conventions ... A convention makes no claim about the world." | No new convention authored; the move-set names and the T1-T4 labels are discipline labels over the reused instrument's own structure. UPHELD |
+| Fig 10 | :47 "a convention that decides an outcome has stopped being one" | No convention decides the outcome: the parse decided the verifications, the adjacency decided the search, the budget state decided the park. UPHELD |
+| Fig 10 | :59 "an interest in the outcome is unavoidable, an interest in the reading is disqualifying" | Declared: the programme profits from a sharpened floor and a priced park; the frozen falsifiers, branch table and T1-T4 clause bound the direction (C2). UPHELD |
+| Fig 10 | :61 "standing is a stake that survives the outcome it was earned on." | The rows bank either way (all branches were live when frozen); the stake survives. UPHELD |
+| Fig 10 | :65-66 "Provenance shows a ruling was reached legitimately. It never shows it was right: the ground does that." | Every step's provenance cited (the seed, the cache, the move-set, the M6 node count); the provenance is not the verdict, the parse and the budget state are. UPHELD |
+| Fig 11 | :36 "Where nothing maintains anything, intelligence is a label applied afterwards ..." | NO LINE GOVERNS THIS QUANTITY: SILENT, RECORDED. |
+| Fig 11 | :39 "capability is a property of agent-and-habitat, never of the agent alone." | The pass's properties belong to the instruments and their grounds (the banked parse, the cache, the reused instrument), not to this pass. UPHELD |
+| Fig 11 | :43 "The habitat is enumerated, never composed." | The habitat enumerated in section 7 (the files, the banks, the instrument, the logs). UPHELD |
+| Fig 11 | :48 "You do not invent the list. You read it off the world." | The move-set list is read off the record's own instrument and the chain's declared ladder; the residuals named. UPHELD |
+| Fig 11 | :70 "A test harness is a substituted habitat. Which is why a synthetic solve proves wiring and never capability." | No synthetic solve: every banked packing is verified against the banked parse of the corridor's own truth table, not a harness built to pass it. UPHELD |
+| Fig 11 | :73 "the habitat is where actors come from and it updates; the ground is what settles, and it does not." | The record updates (this pass lands today); the banked rows settled and do not move here. UPHELD |
+| Fig 12 | :5 "A set of ingredients is not one. The bond is the rest of the information." | Each row carries the quadruple (statement, instrument, cost, falsifier); a bare "parked" or "sharpened" would record half of itself. UPHELD |
+| Fig 12 | :44 "the arrangement is priced or it is free" | The arrangement (per step: grade, move-set, cost; the park: node count and budget) is priced in the tables; nothing rides free. UPHELD |
+| Fig 12 | :46-47 "A bond is the typed relation between two operands ... not recoverable from the operands." | The typed relations declared: which seed feeds which step, which grade can bank which status, which state can bank the park. UPHELD |
+| Fig 12 | :94 "The arrangement is the substance." | The substance is the 41-step ledger with its verification costs and the named park, not the bare floor number. UPHELD |
+| Fig 12 | :103-104 "Composition is recursive, and the level decides what is irreducible." | At this level the certified seed, the cache and the instrument are settled atoms; the chain composes over them. UPHELD |
+| Fig 12 | :111 "A vocabulary without bonds can name a state and cannot name a route to one." | The route named: 41 grades, two M6 invocations, one find, one park, the next moves. UPHELD |
+| Fig 12 | :112 "A plan is a sequence. A goal is a comparison. Progress is a subtraction. A refutation is a negation, and that one is not a bond." | The goal is a comparison (k against the target; 2k-1 against the demand); the drop moves are the subtractions; the correction row is the negation that carried the loop's defect. UPHELD |
+| Fig 12 | :125-126 "A composition costs in two currencies, and they do not add. Bits price the description. Actions price finding out whether it holds." | Held apart: the rows' BITS (the certificates in track_a_chain_out.json), the chain's ACTIONS (643.7 s, of which the park's 600 s deadline), the Lean lane's ACTIONS (0 invocations). Never summed (A4). UPHELD |
+| Fig 12 | :130 "Summing them into one figure is the error this names, not the fix for it." | The readings stay in separate fields of track_a_chain_out.json. UPHELD |
+| Fig 12 | :139-140 "Without a unary operator a system can write what a situation contains, what follows what, and how far along it is -- and it cannot write that any of those is false. A vocabulary that cannot refuse can only accumulate." | The negation written: the park refuses any tightness claim at grade 78 (the T1-T4 face quoted); the correction row refuses same-grade banking; the pass asserts NO attainment beyond what the verifications paid for. UPHELD |
+| Fig 13 | :38-39 "independence is how little two frames draw on the same evidence." | The pools kept distinct: the find grades (M1/M2/M6 on the adjacency), the parse pool (the verification), the budget state (the park); each named, none doubled. UPHELD |
+| Fig 13 | :115 "The set is closed. The arrangements are not. That gap is why import exists." | The chain is an arrangement over the closed set of landed instruments and banked objects; no seventh member claimed. UPHELD |
+| Fig 13 | :116-118 "Six members, and no amount of arranging produces a seventh ... So a frame can search without end and still not arrive: infinite effort inside a finite reach." | The park is the finite reach made explicit at grade 78: 17,609 nodes inside the budget's window did not complete the enumeration; the pass reports the reach it hit, not an arrival. UPHELD |
+| Fig 13 | :128-130 "The array cannot be checked by inspection, so the record is what makes it verifiable. ... A term carries the atoms it was built from and the bonds that joined them. That record is not documentation of the term. It is the term." | The derivation chain (Run 1222's certificate -> the seed; the p5 cache -> the adjacency; the refire instrument -> the moves; the parse -> WD-C1; the budget -> the park) is carried in the rows; it is the row. UPHELD |
+| Fig 13 | :134-135 "So the system can report that it lacks something rather than producing an answer anyway. Unreachable is a verdict here, not a silence." | The pass reports exactly what it lacks: the completion of the grade-78 enumeration (unreached at this budget), the exact minDNF at 14 (unbanked), the consumption row at 14 (un-faced) - named, not filled. UPHELD |
+| Operators | :68 "A relation that fails all seven is not an operator you are missing; it is a claim that has not been made yet." | No new operator claim; the proof's bonds are conjunction over the certificate clauses and comparison (k against the target; 2k-1 against the demand; nodes against the budget). UPHELD |
+| Operators | :64-65 "|phi| = (k+1) · log₂(|atoms|+1) + (k−1) · log₂(|bonds|)" | No bit-face claim made; the declared currency stays TERMS (the certificates' point/pair counts). UPHELD |
+| Operators | :73-74 "Subtraction is the nearest bond and is not it. ... Negation is the refusal of a claim." | The operating line: the drop moves are subtractions (the M2/M3 grades), and the park's T1-T4 face is the refusal of the tightness claim the budget cannot support. UPHELD |
+| Symbols | :37-39 R "the residual ... it is always a slice: what cannot be perceived yet is residual and simply cannot be read." | The un-completed grade-78 enumeration, the exact minDNF at 14 and the consumption row at 14 are the slice this pass cannot read; named as residual, not solved. UPHELD |
+| Symbols | :102-104 "the ground / the anchor / Whatever settles the question and does not change its answer because of what any frame thinks." | The grounds named per claim: the banked parse (WD-C1), the exact adjacency (the search), the budget state (the park), the banked rows (the targets). UPHELD |
+
+No figure line governs how far an iterating ladder may climb before its first M6 invocation beyond the
+discipline's own pricing: the ladder fired M6 only where M1 and M2 had both exhausted at a grade, named per
+grade in section 3b.
+
+## 6. THE ROWS
+
+**ROW CHAIN-1 (THE SHARPENING LEDGER, LANDED):** THE n=14 FLOOR SHARPENS FROM >= 73 TO >= 155 THROUGH 41
+VERIFIED STEPS. From the certified 37-packing (Run 1222, re-verified at chain start, 703 calls + 9324 bit-test
+words), the iterating ladder banked 41 verified steps to a 78-packing (78 points, 3003 pair witnesses, WD-C1
+from-scratch PASS at its banking: 3081 calls + 42042 bit-test words; refusals = [] at every grade): minDNF(SAT_14)
+>= 78, hence demand(14) >= 2*78 - 1 = 155. The moves: M1 single-vertex extensions at 33 grades, M2 drop-1
+reconstructions at 7 grades, M6 one verified find at grade 74 (the B&B completed at 76 nodes with a 75-clique).
+Cost: 643.7 s total including the park's own 600 s deadline. F-A8 not fired.
+
+Scope line: THIS ROW IS A MEASUREMENT ROW ON THE BANKED TRUTH TABLE AT n = 14 ONLY: the sharpened floor is a
+measurement reading under WD-L1's kernel-checked clause, never an all-N statement, never a circuit-hardness
+lower bound, NOT a P=NP or P!=NP claim, NOT an impossibility claim. The exactness face at 14 stays un-faced (no
+banked exact minDNF). T7 stays PRICED and NEVER ATTEMPTED. P VS NP: OPEN. Circle.
+
+**ROW CHAIN-2 (THE TERMINAL FACE, PRICED-PARKED):** THE n=14 PACKING LANE'S CHAIN TERMINATES IN A PARK AT
+k*=78, THE NODE COUNT NAMED. At grade 78, on M1+M2+M3's full exhaustion (M1: 0 candidates; M2: 78 drop-1
+neighborhoods, 0 candidate verifications; M3: the same-grade face), the exact B&B decision search for a
+79-clique EXHAUSTED ITS DECLARED BUDGET WITHOUT COMPLETING: nodes = 17,609, the 600 s deadline hit,
+completed = False, against the declared budget (2e6 nodes / 600 s). Per the tightened binding [1], the budget
+is a PARK trigger, not a tight-proof trigger: NO tight-proven reading is banked; the floor >= 155 stands
+verified. The positive control is NOT fired (no tight-proven reading was banked; the chain's one M6 completion
+was a find). The control's form travels banked for any future M6 no-find. The park's honest residue: the
+above-78 face is UNREACHABLE-AT-THIS-BUDGET (Fig 8 :40-43), a different fact from absent; a wider budget or a
+wider move-set re-opens it.
+
+Scope line: THIS ROW IS A PARK ROW ON THE BANKED TRUTH TABLE AT n = 14 ONLY, AT THE k-PACKING CERTIFICATE FORM
+AND INSTRUMENT: it names the node count (17,609), the budget face (2e6 nodes / 600 s per invocation), and the
+grade (78) at which the enumeration stopped; it banks NO tight-proven reading, NO exhaustion, NO absence, NO
+claim about what exists above 78. Not an all-N statement, never a circuit-hardness lower bound, NOT a P=NP or
+P!=NP claim. F-A10 satisfied. T7 stays PRICED and NEVER ATTEMPTED. P VS NP: OPEN. Circle.
+
+**ROW CHAIN-3 (THE CORRECTION ROW):** THE FIRST FIRING'S DEFECT AND THE M3 STRUCTURAL FACE. The first firing
+(track_a_chain_20261211_164049.log, killed at 168.6 s) banked SAME-GRADE M3 finds, cycling at grade 74 without
+climbing and without ever reaching M6: a structural fact the frozen prereg's M3 row had not stated (MR-2
+drop-2 removes 2 and adds 2, so every M3 candidate is exactly grade k and can NEVER bank k+1). The correction,
+declared in the prereg log's ADDENDUM before the re-run: M2/M3 candidates bank only when ABOVE the current
+grade; M3 fires only at a grade where M1 and M2 have both exhausted, sweeps ALL drop pairs for its coverage
+face (2701 of 2701 at grade 74; 3003 of 3003 at grade 78, all with candidate edges), verifies its first
+reconstruction as the genuineness face (genuine = True both grades), and banks nothing. The refire1 n=12
+precedent ("SAME GRADE, not above 30; exhausted for the target") is the reading the corrected loop implements.
+The first firing's climb (37 -> 74, every step verified) is subsumed by the corrected firing's deterministic
+ledger. Nothing left the library; what fell is the first loop's standing to bank same-grade finds (Fig 5
+:52-55).
+
+Scope line: THIS ROW IS A CORRECTION ROW ON THIS PASS'S OWN FIRST FIRING AND ON THE M3 MOVE-SET'S STRUCTURAL
+GRADE ONLY; it amends no banked kernel content, no banked row's scope, and no certificate. NOT a P=NP or P!=NP
+claim. P VS NP: OPEN. Circle.
+
+**ROW CHAIN-4 (THE NO-TIGHT-PROVEN ROW):** NO TIGHT-PROVEN READING IS BANKED ANYWHERE IN THIS PASS, AND THE
+TIGHTENED CLAUSE'S FOUR GUARDS ARE QUOTED AS THE BRANCH'S COMPLIANCE FACE. The tight-proven branch may fire
+ONLY IF the M6 no-find carries ALL FOUR of: [T1] the exactness face (the candidate set named exactly: all
+8124 one-points of SAT_14 under the exact minlist adjacency, the candidate set being every (k+1)-subset of
+those one-points that is a clique in that graph, which is exactly the k-packing certificate form's candidate
+set); [T2] no fallback trigger fired (the M6 path carries no heuristic fallback, no early exit, no
+sample-then-extrapolate; M4/M5 skipped by pre-registration); [T3] the node count complete (named AND terminal,
+completed = True, not a stopped count); [T4] the enumeration exhaustive over the candidate set (M6 COMPLETED).
+The chain's one M6 completion (grade 74, 76 nodes) was a FIND, verified and banked as a sharpening; the grade-78
+invocation hit its budget (17,609 nodes, completed = False) and banks a PARK. A NO-FIND FROM A TRUNCATED SEARCH
+IS NOT A NO-FIND: the two-column discipline holds (the exact no-find for tightness; the named node count for a
+park), and this pass's terminal row pays the park's column, not the tightness column.
+
+Scope line: THIS ROW IS A NAMING ROW ON THE BRANCHES' GRADES ONLY: it records that no tight-proven reading
+exists in this pass and what the tight branch would have required. NOT a P=NP or P!=NP claim. P VS NP: OPEN.
+Circle.
+
+**ROW CHAIN-5 (THE NEXT MOVE):** the priced queue, in the main session's order: (1) the n=14 packing lane's
+above-78 face is PRICED-PARKED at 17,609 nodes: the priced re-opens are a wider M6 budget (a node/deadline
+raise is a new priced loop, the main session's office) or a wider move-set than the k-packing certificate form
+(unasked, unpriced here); (2) the exactness face at 14 (a banked exact minDNF would attain demand(14) exactly;
+the ladder's office, unpriced here); (3) the consumption row at n = 12 / 14 stays UN-FACED until a banked exact
+minDNF exists at those widths (named, priced, not silently short); (4) n=6's sterms face (a 2-term DNF;
+trivial, priced); (5) the T7 contact gate [priced, NEVER ATTEMPTED]; (6) the falsifier-bearing measurements
+[the 24 census; the w22 exact census]. THE ORDER IS THE MAIN SESSION'S OFFICE, not this pass's.
+
+## 7. THE UNKNOWNS NAMED AND THE CLOSURE SEARCHED
+
+The unknowns: (1) whether a (k+1)-packing exists above 78 at n=14 (the grade-78 enumeration did not complete;
+the fact is parked, not decided; a wider budget or move-set is the priced re-open); (2) the exact minDNF at
+n=12 and n=14 (unbanked in the record; the exactness face is the ladder's office); (3) the consumption row at
+n=6 (the sterms face, trivial) and at n=12/14 (UN-FACED); (4) whether a certificate form OTHER than the
+k-packing lane can sharpen the n=14 demand above 155 (unasked, unpriced here; the park's scope is this
+certificate form and instrument, named); (5) T7's landing (the one promotion; the all-N face); (6) the 24
+census and the w22 exact census (the falsifier-bearing measurements, unfired); (7) the demand side's find/check
+ratio (P7) and the fractional-rung face (P6), both priced beside, untouched; (8) the certificate's compression
+face (priced open); (9) the terms-to-bits exchange rate (carried unchanged, a gap for Isaiah).
+
+The closure searched: the canonical corpus in full (instructions.txt, WATSON_Custom_GPT.md, THE_FORMULA.md,
+FIGURES_TEXT.md all 15 figures + Operators + Symbols, TRAPPINGS.md, LOCAL_PRACTICE.md, CANDIDATES.md); the
+governing rows (watson_track_a.md / Run 1220 + all prior appends in full); the banked outputs
+(track_a_refire2_out.json: the 37-certificate, the 915-candidate reading; no packing above 37 banked anywhere);
+the reused instrument (track_a_refire2.py and track_a_refire_control.py in full, the verifier and the B&B
+reused verbatim); the p5 cache (n14, P-matched); the lane state (0 lean/lake processes). No world leg opened:
+the question is record-internal; re-fetching would duplicate the same evidence pool (Fig 8 :49-50).
+
+Disciplines held: the pre-registration frozen before any compute (C2), with the one declared ADDENDUM appended
+and marked; SEARCHED asked first (A3); never average (A4); nothing self-scores (A5), the banked parse, the
+exact adjacency and the budget state being the grounds; the mode stated (A7); one well-formed question per
+loop (the terminal face), split per grade at the readings; direction checked (C2: the falsifiers, the branch
+table and the tightened T1-T4 clause frozen first); every row carries the scope line; the Lean lane untouched
+[0 invocations; the lane stays FREE]; no existing watson_* file edited other than this append; no .lean file
+touched; TETHER_VPVNP_TRANSFER_RECORD.md NOT written; unique logs track_a_chain_*.log in Temp\opencode; no
+em-dashes in this document's own prose (verbatim quotes preserved as found). NO P=NP OR P!=NP CLAIM ANYWHERE.
+No all-N statement. T7 never attempted. P VS NP: OPEN. Circle.
