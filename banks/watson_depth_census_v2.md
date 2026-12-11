@@ -1,18 +1,19 @@
-# THE TIER-COMPLETION PASS: THE THREE PRICED DEPTH-2 CELLS (V1/V3/V4) FIRED -
-# THE RUNG-2 POPULATION'S VARIANT COVERAGE MEASURED UNIVERSAL OVER THE FOUR
-# VARIANTS MEASURED (1,814 CARRIERS, THE RECIPE TARGET REALIZED AT 741,
-# DEPTH 3 PRESENT AT 5 CARRIERS), THE CENSUS INSTRUMENT'S FIRST MEASURED
-# LAW BREAKS (1,052 CARRIERS WHERE CAPACITY < DEPTH), V2-D2 FIRED BEHIND
-# THEM (ITS LEDGER IN FLIGHT AT WRITE TIME; THE BANK AND THIS FILE EXTEND
-# ON ITS LANDING)
+# THE TIER-COMPLETION PASS: THE THREE PRICED DEPTH-2 CELLS (V1/V3/V4) FIRED
+# AND V2-D2 BEHIND THEM - THE RUNG-2 POPULATION'S VARIANT COVERAGE COMPLETE
+# (ALL FIVE VARIANTS MEASURED: 2,358 CARRIERS, THE RECIPE TARGET REALIZED
+# AT 1,200, DEPTH 3 PRESENT AT 5 CARRIERS), THE CENSUS INSTRUMENT'S FIRST
+# MEASURED LAW BREAKS (1,053 CARRIERS WHERE CAPACITY < DEPTH), THE V2-D2
+# ENVELOPE OVERRUN BANKED FLAGGED (THE MEASURED PROJECTION MISSED 18.2X AT
+# MASS 21)
 # (Programme E, fired per Run 1062's priced tier-completion row, its own
 # recommendation)
 
-Written 2026-12-09. Subagent COMPUTE + CENSUS pass (Programme E, the tier
-completion; a recursive WATSON run: mode stated, the residual in effect
-terms, the census before the lines, the lines verbatim before concluding,
-SEARCHED first, the compliance table, the verdict with cost/undo/reversal).
-Bank list: `scripts/depth_census_v2.py` (the VERBATIM transcription of Run
+Written 2026-12-09, extended 2026-12-11 on V2-d2's landing. Subagent
+COMPUTE + CENSUS pass (Programme E, the tier completion; a recursive
+WATSON run: mode stated, the residual in effect terms, the census before
+the lines, the lines verbatim before concluding, SEARCHED first, the
+compliance table, the verdict with cost/undo/reversal). Bank list:
+`scripts/depth_census_v2.py` (the VERBATIM transcription of Run
 1062's banked engine `scripts/depth_census.py` with the v2 edits MARKED
 '# V2-EDIT': the bank file, the log naming, the registration, the Part D
 reproduction gate, the cell plan; the engines and the mask arithmetic
@@ -23,18 +24,19 @@ NEVER edited and is referenced READ-ONLY (the one-position reproduction
 gate and the coverage statement read it); this pass banks to
 `depth_census_out_v2.json` and merges invocations by cell key, no banked
 row ever rewritten. The unique logs `Temp\opencode\depth_cells_*.log`
-(four banked at write time: the smoke validation `depth_cells_
-20261209_184311.log`, the first main invocation `depth_cells_
-20261209_184319.log`, the corrected main `depth_cells_20261209_185403.log`,
-the third invocation `depth_cells_20261209_191607.log`; the V2 invocation's
-log joins them on landing). ONE compute pass per invocation, banked
-incrementally (the pass ran as four gated invocations; every invocation a
-complete gates-first pass; no silent re-run: every log kept). NO LEAN
-BUILD (the crash guard). NO P=NP OR P!=NP CLAIM anywhere - the census is
-about the TOYS grammars' own carriers; s = 8 is a CONSTANT wherever it
-appears; the filters remain filters; the kernel is the arbiter. This file
-does NOT stamp TETHER_VPVNP_TRANSFER_RECORD.md (the main session stamps)
-and does NOT edit any existing watson_* or posts/* file. No eraseDups.
+(five banked: the smoke validation `depth_cells_20261209_184311.log`, the
+first main invocation `depth_cells_20261209_184319.log`, the corrected
+main `depth_cells_20261209_185403.log`, the third invocation
+`depth_cells_20261209_191607.log`, the V2 invocation
+`depth_cells_20261209_193835.log`). ONE compute pass per invocation,
+banked incrementally (the pass ran as five gated invocations; every
+invocation a complete gates-first pass; no silent re-run: every log
+kept). NO LEAN BUILD (the crash guard). NO P=NP OR P!=NP CLAIM anywhere -
+the census is about the TOYS grammars' own carriers; s = 8 is a CONSTANT
+wherever it appears; the filters remain filters; the kernel is the
+arbiter. This file does NOT stamp TETHER_VPVNP_TRANSFER_RECORD.md (the
+main session stamps) and does NOT edit any existing watson_* or posts/*
+file. No eraseDups.
 
 ## THE THREE INCIDENTS, BANKED FLAGGED FIRST (the honest handling; each a
 code-level defect, each corrected in the marked code, each priced ACTIONS
@@ -68,6 +70,19 @@ defect: no cell's ledger was corrupted, no verdict rests on a mispriced
 cell, and Fig 9's discipline (filters for the budget, witnesses for the
 verdict) is the line that names the failure class.
 
+**The estimate-vs-actual note, banked flagged (the fourth flagged item, a
+projection miss, not a defect):** Run 1062's measured ledger rate (7.055
+ms/carrier at mass 17) projected V2-d2's ledger at ~7,927 s and the
+registration gave it a 24,000 s envelope; the measured ledger landed at
+137,305.3 s (38.1 h) at the MEASURED mass-21 rate 128.88 ms/carrier - the
+mass-17 rate did not transfer to mass 21 (the carriers' complement spaces
+and mask families are ~18.2x heavier per carrier at mass 21). The
+envelope overrun was flagged by the code exactly as registered (banked
+flagged, never silent), the cell COMPLETED with every check passing, and
+the priced rows behind V2-d2 now carry the mass-21 measured rate instead
+of the transferred one. Run 1062's own precedent (the 480 s envelope
+tripping on the measured ~9 min rate) is the same honest handling.
+
 ---
 
 ## THE MODE
@@ -100,14 +115,13 @@ priced row.
 **What was decided:** whether the depth arm's rung-2 attainment
 GENERALIZES across the candidates' own depth-2 full flip spaces, at what
 population, at what capacity/bridged shape - or holds only at V0. **The
-outcome: banked, with the attainment GENERAL**: 1,814 rung-2 carriers
-across the four variants measured (V0 32, V1 1,120, V3 32, V4 630), the
-recipe target realized at 741 of them (capacity >= 2 AND unbridged),
-depth 3 PRESENT in the carriers' own population (5 carriers), and the
-census instrument's FIRST measured law breaks: 1,052 carriers where
-capacity < depth. V2-d2 fired behind them on budget clearance; its ledger
-is in flight at write time. The op-slot residual and V2-d3-leaf stay
-PRICED.
+outcome: banked, with the attainment GENERAL and the coverage COMPLETE**:
+2,358 rung-2 carriers across ALL FIVE variants measured at the depth arm's
+depth-2 schedule (V0 32, V1 1,120, V2 544, V3 32, V4 630), the recipe
+target realized at 1,200 of them (capacity >= 2 AND unbridged), depth 3
+PRESENT in the carriers' own population (5 carriers), and the census
+instrument's FIRST measured law breaks: 1,053 carriers where capacity <
+depth. The op-slot residual and V2-d3-leaf stay PRICED.
 
 ---
 
@@ -127,9 +141,10 @@ except the machine layer re-run gated)
    the all-and family's finite tree schedules, the reader/waiter/spawn
    machinery. Anchor: the degeneration gate (5 x 32,766 strings,
    byte-identical) re-run at every invocation on this copy. This pass
-   RE-RUNS the machine at the three priced cells: 393,216 machine runs
-   per full invocation across the 2^17 cells (131,072 x 3), 199,168
-   completing re-run carriers measured per invocation.
+   RE-RUNS the machine at the four priced cells: 393,216 machine runs
+   per 2^17 invocation (131,072 x 3), 199,168 completing re-run carriers
+   measured per such invocation, and 2,097,152 runs (1,065,376
+   completing re-run carriers) at the V2-d2 invocation.
 3. **The serial-arithmetic layer** (the depth instrument's source): Run
    927's fit-minus-bridged law and its recipe target, Run 937's verified
    decomposition, Run 938's two columns, the q67 instrument, the banked
@@ -204,8 +219,8 @@ byte-identical or abort; run at EVERY invocation; enforced in code)
 engine copy at the one-position mode vs the serial engine (parse_variant),
 per variant, widths 1..14, every string, status + L + table + f: **5
 variants x 32,766 strings = 163,830 checked, 0 mismatches - BYTE-IDENTICAL
-at all three completed main invocations** (the smoke pass adds a reduced
-form; the V2 invocation adds the fourth full run). The pass proceeds.
+at all four full main invocations** (the smoke pass adds a reduced form).
+The pass proceeds.
 
 **Gate 2, the serial-arithmetic validation (the banked anchors).** The
 structured route vs the banked (tau, nu, s1, H, tau_multi) on the 96
@@ -231,10 +246,11 @@ before firing new cells. **0 mismatches at every invocation.**
 
 **Gate 5, the machine's own ledger check ("disagree nowhere").** Every
 completing re-run carrier's (mass, events) measured; the parallel form of
-Run 905's law (events <= mass - 2) counted per cell: **199,168 completing
-re-run carriers across the three banked cells, 199,168 holds, 0 breaks**
-(per the banked invocation; the re-runs agreed). The census disagrees
-nowhere against the machine's own ledger.
+Run 905's law (events <= mass - 2) counted per cell: **1,264,544
+completing re-run carriers across the four banked v2 cells, 1,264,544
+holds, 0 breaks** (plus V0-d2's 77,440 at Run 1062; the re-runs of the
+2^17 cells agreed). The census disagrees nowhere against the machine's
+own ledger.
 
 **THE GATES' VERDICT: ALL PASS - every invocation proceeded to its cells.**
 
@@ -242,9 +258,9 @@ nowhere against the machine's own ledger.
 
 ## LOOP 2: THE CELLS' LEDGERS
 
-**THE THREE PRICED CELLS, RUN (the full-space flip spaces at the census's
-tested parameters; one row per cell, never averaged - R0; V0's banked row
-carried for the coverage):**
+**THE THREE PRICED CELLS, RUN, AND V2-D2 BEHIND THEM (the full-space flip
+spaces at the census's tested parameters; one row per cell, never averaged
+- R0; V0's banked row carried for the coverage):**
 
 | cell | coordinate space | base completes at step | configurations | accepted | rung 0 / 1 / 2+ | max depth | f-array | ledger |
 |---|---|---|---|---|---|---|---|---|
@@ -252,7 +268,7 @@ carried for the coverage):**
 | **V1-no-not-under-not, d=2, full** | **2^17 (mass 17)** | **8** | **131,072** | **70,656** | **67,336 / 2,200 / 1,120** | **3** | **1.9-2.3 s** | **495.4-511.9 s** |
 | **V3-exact-fit-only, d=2, full** | **2^17 (mass 17)** | **8** | **131,072** | **77,440** | **71,472 / 5,936 / 32** | **2** | **2.0-2.1 s** | **536.0-537.7 s** |
 | **V4-single-var, d=2, full** | **2^17 (mass 17)** | **8** | **131,072** | **51,072** | **46,238 / 4,204 / 630** | **3** | **2.0-2.2 s** | **218.9-252.3 s** |
-| V2-F-3bits, d=2, full | 2^21 (mass 21) | 8 | 2,097,152 | in flight | in flight | in flight | projected ~30 s | projected ~7,927 s |
+| V2-F-3bits, d=2, full | 2^21 (mass 21) | 8 | 2,097,152 | 1,065,376 | 1,041,376 / 23,456 / 544 | 2 | 37.3 s | 137,305.3 s (128.88 ms/carrier: the envelope overrun, banked flagged) |
 
 (The ranges are across the independent invocations; the banked rows carry
 the last invocation's values. V1 ran THREE times, V3 and V4 TWICE; the
@@ -292,6 +308,20 @@ aggregates agreed every time - the determinism datum, below.)
   with bridged 1; **24 carriers where capacity < depth** (23 at capacity
   1 / depth 2; 1 at capacity 2 / depth 3). Naive 630 / 630, 0
   mismatches; 905-check 51,072 holds, 0 breaks.
+- **V2-F-3bits, d=2:** the rung distribution 1,041,376 / 23,456 / 544
+  (rung-2 fraction 0.051% of accepted); max depth 2; the depth histogram
+  {0: 1,041,376, 1: 23,456, 2: 544}. The rung-2 anatomy: capacity {2:
+  459, 3: 81, 4: 3, 1: 1}, bridged {0: 459, 1: 81, 2: 3, -1: 1}; the
+  components {1: 414, 2: 105, 3: 25}; the recipe target met at 459
+  carriers (capacity 2, bridged 0); 81 carriers at bridged 1 and 3 at
+  capacity 4 with bridged 2; **exactly 1 carrier where capacity < depth**
+  (capacity 1 / depth 2 / bridged -1: the law-break shape present but
+  marginal at this cell). The pair structure: 256 complete (X, X XOR 4)
+  pairs and 32 singles. The naive full route verified the COMPLETE
+  rung-2 class: **544 / 544, 0 mismatches**. The 905-check: 1,065,376
+  holds, 0 breaks. The exact-fit note: 0 violations. The ledger: 137,305.3
+  s at the measured 128.88 ms/carrier (the envelope overrun, banked
+  flagged: see the estimate-vs-actual note).
 - **THE V1 DETERMINISM DATUM:** three independent full computations of
   V1-d2 (invocations 1, 2, 3) landed identical aggregates (accepted
   70,656; the rung distribution 67,336 / 2,200 / 1,120; max depth 3; the
@@ -299,25 +329,28 @@ aggregates agreed every time - the determinism datum, below.)
   identical) - the engine's determinism measured, and the warrant for the
   incident-2 recovery re-run.
 
-**The aggregate across the four measured cells (a COUNT over the cells,
-never an average - R0):** 199,168 accepted; **1,814 rung-2 carriers**
-(0.91% of accepted); **741 recipe-target carriers** (V0 31 + V1 79 + V3
-31 + V4 600: capacity >= 2 AND bridged 0); 21 carriers at capacity >= 2
-with bridged 1; **5 carriers at depth 3** (V1 4, V4 1); **1,052
-law-break carriers** (V1 1,028, V4 24; V0 0, V3 0); the naive route
-verified on the complete rung-2 class: 1,782 / 1,782, 0 mismatches (per
-banked invocation).
+**The aggregate across the five measured cells (a COUNT over the cells,
+never an average - R0):** 1,341,984 accepted (the four v2 cells'
+1,264,544 + V0's 77,440); **2,358 rung-2 carriers** (0.176% of accepted);
+**1,200 recipe-target carriers** (V0 31 + V1 79 + V2 459 + V3 31 + V4
+600: capacity >= 2 AND bridged 0); 102 carriers at capacity >= 2 with
+bridged 1 and 3 at bridged 2 (V2); **5 carriers at depth 3** (V1 4, V4
+1); **1,053 law-break carriers** (V1 1,028, V4 24, V2 1; V0 0, V3 0); the
+naive route verified on the complete rung-2 class of every banked cell:
+0 mismatches anywhere (1,782 at the 2^17 cells per banked invocation +
+544 at V2-d2).
 
 ### THE FINDINGS, per cell (never averaged - R0)
 
 1. **THE ATTAINMENT GENERALIZES.** Every variant measured at the depth-2
-   full space attains the rung 2. The population is variant-dependent
-   over a 35x range: V0 32, V3 32, V4 630, V1 1,120. The touch shape on
+   full space attains the rung 2, V2 included (544 at the 2^21 space).
+   The population is variant-dependent over a 35x range: V0 32, V3 32,
+   V4 630, V2 544, V1 1,120. The touch shape on
    the SCHEDULE axis is unchanged (d1 max depth 1 at all five variants;
    d2 attained; d3-leaf 0 at the four leaf tiers, Run 1062); what this
    pass adds is the VARIANT axis: the attainment is general, the
    population is not uniform, and no figure line predicted the range.
-2. **THE FIRST MEASURED LAW BREAKS.** At 1,052 carriers the anatomy's
+2. **THE FIRST MEASURED LAW BREAKS.** At 1,053 carriers the anatomy's
    identity capacity >= depth FAILS: the fit-minus-bridged arithmetic
    runs NEGATIVE (bridged = capacity - depth = -1). The concrete shape
    (the V1 mass case): a single-intersect-component mask family
@@ -327,14 +360,15 @@ banked invocation).
    MEASURED regularity, never a theorem: it held at every serial carrier
    where the anatomy was computed and at all 79,000 of Run 1062's
    parallel carriers (zero breaks banked there); its generality over the
-   parallel candidates' carriers is now measured FALSE at V1-d2 and
-   V4-d2's carriers. TWO READINGS, BOTH OPEN, THE DISAGREEMENT BANKED,
+   parallel candidates' carriers is now measured FALSE at V1-d2 (1,028
+   carriers), V4-d2 (24) and V2-d2 (1) carriers. TWO READINGS, BOTH
+   OPEN, THE DISAGREEMENT BANKED,
    NEVER AVERAGED: either the law's generality genuinely fails at these
    carriers, or the anatomy's capacity reading (the units' packing,
    question 4's convention) misreads these carriers' shape - a second
    faithful mask structure passing the same five gates would decide it
    per CF1, the design re-opening. NOT a machine-ledger break: the
-   905-check holds at all 199,168 carriers; the breaks are against the
+   905-check holds at all 1,264,544 carriers; the breaks are against the
    anatomy's identity, a different instrument (R0: the quantities never
    averaged). The serial-axis record is untouched; the breaks are scoped
    to the measured cells, not a universe claim.
@@ -371,21 +405,18 @@ Banked separately; the pair never averaged (R0).
 ## THE VARIANT COVERAGE STATEMENT (the mandate's deliverable)
 
 **At the depth arm's depth-2 schedule, the rung-2 population's variant
-coverage is MEASURED at four of the five variants (V0, V1, V3, V4; the
-depth-1 cells and the four depth-3 leaf tiers were banked at Run 1062):
-the attainment is UNIVERSAL over the measured variants; the population
-and shape are variant-specific** (the 35x population range; the law-break
-shapes at V1/V4 only, zero at V0/V3; the depth-3 carriers at V1/V4 only;
-the V3 row the V0 degeneration). **V2-d2 fired this pass behind the three
-cells (the budget allowed: its envelope is its own 24,000 s registration
-against a measured projection ~7,927 s); its ledger is in flight at write
-time and completes the coverage statement's fifth row on landing** (the
-bank and this file extend; the honest interim statement: four of five
-measured, the fifth firing). **The priced remainder, named, never
-silent:** the V2-d3-leaf tier (2^24, the f-array ~25 min at the measured
-tier rate and a projected ledger ~70,000 s: NOT fired, the budget rule)
-and the depth-3 op-slot residual (2^37-class, priced as a class; the
-leaf-tier zeros do NOT cover it).
+coverage is COMPLETE: all five variants measured (V0 32, V1 1,120, V2
+544, V3 32, V4 630; the depth-1 cells and the four depth-3 leaf tiers
+were banked at Run 1062). The attainment is UNIVERSAL over all five
+variants; the population and shape are variant-specific** (the 35x
+population range, V1 over V0/V3; the law-break shapes at 1,053 carriers
+concentrated at V1 with singles at V4 and V2, zero at V0/V3; the depth-3
+carriers at V1/V4 only; the V3 row the V0 degeneration; the V2 row the
+heaviest space at the flattest rung-2 fraction). **The priced remainder,
+named, never silent:** the V2-d3-leaf tier (2^24; at the MEASURED mass-21
+rate a projected ledger far beyond any reasonable envelope: NOT fired,
+the budget rule) and the depth-3 op-slot residual (2^37-class, priced as
+a class; the leaf-tier zeros do NOT cover it).
 
 ---
 
@@ -397,7 +428,7 @@ degenerate axis (163,830 strings x 3 invocations); the arithmetic
 validated against the 100 banked anchors + 78 route checks; the base
 carriers byte-anchored; the one-position rows byte-identical to BOTH the
 caps anchors and Run 1062's own banked rows; the 905-check unbroken at
-all 199,168 carriers. **PASS.**
+all 1,264,544 carriers. **PASS.**
 
 **Guard 2, the strain test.** The definitions consumed are Run 1062's
 banked convention, quoted as the convention it is, never re-keyed (META3
@@ -419,10 +450,11 @@ The two verdicts agree in content and were reached on separate tracks.
 **CLEARED.**
 
 **Guard 4, the two currencies, held apart (Fig 12 :125-130).** The pass
-cost ACTIONS (four gated invocations banked: the smoke 2.8 s, the first
+cost ACTIONS (five gated invocations banked: the smoke 2.8 s, the first
 main 526.7 s, the corrected main 1,289.7 s, the third 1,309.5 s, the V2
-invocation ~8,000 s at write time; the ledger times per cell in the
-table) and BITS (this document). Nothing is summed. **CLEARED.**
+invocation 137,396.0 s including the flagged overrun; the ledger times
+per cell in the table) and BITS (this document). Nothing is summed.
+**CLEARED.**
 
 **Guard 5, the debit check (Fig 6 :24).** The pass imports nothing: the
 engine is the record's own (transcribed verbatim twice over, gate-anchored
@@ -437,15 +469,14 @@ the depth arm (V1/V3/V4 unmeasured); whether the recipe target
 generalizes; whether the anatomy's law identity generalizes over the
 parallel carriers; the population's shape beyond V0's 32.
 
-**Unexplained AFTER (the honest remainder):** (i) V2-d2's landing numbers
-(in flight; the bank extends on completion); (ii) the V2-d3-leaf tier and
-the depth-3 op-slot residual (PRICED, not fired); (iii) which of the two
-open readings of the law breaks holds (the law's generality vs the
-anatomy's capacity convention; a second faithful convention would decide
-per CF1); (iv) the certified-range analogue k_T over the parallel
+**Unexplained AFTER (the honest remainder):** (i) which of the two open
+readings of the law breaks holds (the law's generality vs the anatomy's
+capacity convention; a second faithful convention would decide per CF1);
+(ii) the V2-d3-leaf tier and the depth-3 op-slot residual (PRICED, not
+fired); (iii) the certified-range analogue k_T over the parallel
 carriers (Form 2, UNDEFINED-PENDING-TAU/NU-PASS: the re-opener's other
-half, now the binding priced instrument); (v) the demand slot (untouched,
-behind its input model); (vi) the mixed schedules and the mass > 21
+half, now the binding priced instrument); (iv) the demand slot (untouched,
+behind its input model); (v) the mixed schedules and the mass > 21
 schedule depths (named untested cells, carried).
 
 **The test, evaluated:** the pass is composed entirely of banked pieces
@@ -454,30 +485,32 @@ residual per slot (per variant, per cell, per carrier, never aggregated
 - SUPPORT); and the cells were not atoms of the record (NOVELTY: the
 SEARCHED result). All three guards pass AS A PRODUCT. The cost: the
 banked invocations plus this document. What the pass buys: the variant
-coverage measured universal, the recipe target realized at 741 carriers,
+coverage complete, the recipe target realized at 1,200 carriers,
 the law's first measured breaks banked with both readings open, depth 3
 banked present, the V3 degeneration measured complete, and the priced
 remainder now carrying MEASURED numbers. **THE BARGAIN PASSES.**
 
 ### THE VERDICT (from the figures)
 
-**THE PRICED TIER-COMPLETION ROW FIRES AND CLOSES ITS MEASURED PART. The
-three priced depth-2 cells ran under the same gates and the same
-instrument, and the rung-2 population's variant coverage at the depth arm
-is MEASURED UNIVERSAL over the four variants measured: 1,814 carriers
-(V0 32, V1 1,120, V3 32, V4 630), every one naive-route verified, the
-Run 927 recipe target (capacity >= 2 AND unbridged) realized at 741 of
-them, depth 3 present at 5, and the census instrument's first measured
-law breaks banked at 1,052 carriers (the anatomy's identity capacity >=
-depth failing: the law's generality over the parallel axis measured FALSE
-under the banked convention at V1-d2 and V4-d2's carriers, with the
-convention-dispute reading equally open and both banked, never averaged).
-V2-d2 fired behind them on budget clearance; its ledger lands and
-completes the fifth coverage row. The op-slot residual and V2-d3-leaf
-stay PRICED. On the tested schedule axis the rung's shape is the same
-touch Run 1062 banked (d1 max depth 1, d2 attained, d3-leaf 0); on the
-variant axis the attainment is general and the population is not uniform
-- both columns banked per cell, never averaged (R0).**
+**THE PRICED TIER-COMPLETION ROW FIRES AND CLOSES: THE RUNG-2 POPULATION'S
+VARIANT COVERAGE IS COMPLETE. The three priced depth-2 cells ran under
+the same gates and the same instrument, and V2-d2 landed behind them, and
+the rung-2 population's variant coverage at the depth arm is MEASURED
+COMPLETE over all five variants: 2,358 carriers (V0 32, V1 1,120, V2
+544, V3 32, V4 630), every one naive-route verified, the Run 927 recipe
+target (capacity >= 2 AND unbridged) realized at 1,200 of them, depth 3
+present at 5, and the census instrument's first measured law breaks
+banked at 1,053 carriers (the anatomy's identity capacity >= depth
+failing: the law's generality over the parallel axis measured FALSE under
+the banked convention, concentrated at V1 (1,028) with singles at V4 (24)
+and V2 (1), zero at V0/V3, the convention-dispute reading equally open
+and both banked, never averaged). The V2-d2 envelope overrun is banked
+flagged (the mass-17 rate did not transfer to mass 21: 128.88 ms/carrier
+measured vs ~7 ms projected). The op-slot residual and V2-d3-leaf stay
+PRICED. On the tested schedule axis the rung's shape is the same touch
+Run 1062 banked (d1 max depth 1, d2 attained, d3-leaf 0); on the variant
+axis the attainment is universal and the population is not uniform - both
+columns banked per cell, never averaged (R0).**
 
 **The capacity arm's NO (Run 1037) STANDS UNTOUCHED.** The two arms are
 never averaged (R0); the pair fails as a pair. The depth arm's ledger
@@ -491,18 +524,19 @@ remains NOT one at the measured scope.
 faithful analogue landing depth >= 2 at a parallel carrier with the
 certified-range analogue k_T growing super-linearly in the bit mass - that
 would RE-OPEN the carrier-side leg and re-price sect 2.c's ruling."
-**The DEPTH half has now landed FOURFOLD** (32, 1,120, 32, 630 carriers;
-the recipe target realized at 741). **The k_T half is NOT measured** (Form
-2 stays UNDEFINED-PENDING-TAU/NU-PASS). **The carrier-side leg does NOT
-open on this pass's data alone: the re-opener stays HALF-ARMED, the depth
-half landed fourfold, the k_T half priced** (the tau/nu pass on forests +
-the census + the fresh Pass A/B, Run 1049's Row 2).
+**The DEPTH half has now landed FIVEFOLD** (32, 1,120, 544, 32, 630
+carriers; the recipe target realized at 1,200). **The k_T half is NOT
+measured** (Form 2 stays UNDEFINED-PENDING-TAU/NU-PASS). **The
+carrier-side leg does NOT open on this pass's data alone: the re-opener
+stays HALF-ARMED, the depth half landed fivefold, the k_T half priced**
+(the tau/nu pass on forests + the census + the fresh Pass A/B, Run 1049's
+Row 2).
 
 **The faithfulness status (Run 1011's falsifier, discharged again):** the
 analogue recovers the serial tau/nu on the one-position mode (the gates)
-and disagrees nowhere against the machine's own ledger (199,168 holds, 0
-breaks). **The analogue is faithful BY ITS OWN FROZEN TEST at the tested
-extent.**
+and disagrees nowhere against the machine's own ledger (1,264,544 holds,
+0 breaks across the four banked cells). **The analogue is faithful BY ITS
+OWN FROZEN TEST at the tested extent.**
 
 **Cost if wrong:** if the convention (the flip-space mask structure and
 its capacity reading) were the wrong faithful reading, the cost is one
@@ -518,14 +552,15 @@ and preserved). A dated amendment can amend the convention; the reach
 falls only by a refusal, and none fired.
 
 **Reversed by:** (i) a machine-ledger break on a re-run carrier (the
-905-check: none measured; any future break flags the ledger's scope);
-(ii) a second faithful mask structure passing the same five gates landing
-a materially different rung distribution or a different capacity reading
-at the law-break carriers - the design re-opens per CF1, the
-disagreement banked, never averaged; (iii) V2-d2's landing or the
-op-slot residual contradicting this pass's shape (e.g. a V2-d2 zero or a
-massive population either way: the re-opener duality, the system
-working); (iv) a Form 2 landing measuring the k_T half (the carrier-side
+905-check: none measured at 1,264,544 carriers; any future break flags
+the ledger's scope); (ii) a second faithful mask structure passing the
+same five gates landing a materially different rung distribution or a
+different capacity reading at the law-break carriers - the design
+re-opens per CF1, the disagreement banked, never averaged; (iii) the
+op-slot residual's or V2-d3-leaf's firing contradicting the banked shape
+(V2-d2 landed WITHIN it: 544 carriers, the attainment shape confirmed,
+no contradiction fired; the remaining priced cells carry the duality
+forward); (iv) a Form 2 landing measuring the k_T half (the carrier-side
 leg's re-opener completing).
 
 ### THE ROWS
@@ -534,20 +569,20 @@ leg's re-opener completing).
 
 | claim | falsifier | instrument | re-opener |
 |---|---|---|---|
-| THE TIER-COMPLETION PASS BANKED: the three priced depth-2 full-space cells (V1/V3/V4, 2^17 each) RUN under the same gates and the same instrument, the reproduction gates passed at every invocation (the degeneration gate 163,830 strings byte-identical x3; 100 anchors + 78 route checks, 0 mismatches; the base-carrier anchors byte-equal; the one-position rows byte-identical to the caps anchors AND Run 1062's own rows; the 905-check 199,168 holds / 0 breaks); the rung-2 population's variant coverage MEASURED UNIVERSAL at four of five variants (1,814 carriers: V0 32, V1 1,120, V3 32, V4 630), the recipe target realized at 741 (capacity >= 2 AND bridged 0), 21 carriers at bridged 1, depth 3 present at 5 carriers, the pair-island structure V0/V3's own (16 pairs each; V1 16 pairs / 1,088 singles, V4 6 / 618), the V3 degeneration measured COMPLETE (its ledger byte-identical to V0-d2's), the FIRST MEASURED LAW BREAKS banked at 1,052 carriers (capacity < depth, bridged -1: V1 1,028, V4 24, V0/V3 0; both readings open, never averaged); V2-d2 FIRED (in flight at write time); the incidents (the stale envelope, the Phase 0 dump, the single envelope) banked flagged and corrected in marked code; V1's three independent computations agree exactly | (i) a machine-ledger break on any re-run carrier (none: 199,168 holds); (ii) a second faithful mask structure passing the same gates landing materially different distributions or a different capacity reading at the law-break carriers (CF1 re-open; the disagreement banked, never averaged); (iii) V2-d2's landing or the op-slot residual contradicting the shape; (iv) a rung-2 carrier failing the naive route on re-examination (none: 1,782/1,782) | `scripts/depth_census_v2.py` -> `depth_census_out_v2.json` (the registration frozen pre-compute; the gates; the cells with their per-carrier rows; the priced cells; the append discipline; the v1 file referenced read-only); the banked engines `scripts/q85_parallel.py` and `scripts/depth_census.py` (transcribed verbatim); the banked anchors `q67_band_out.json`, `q85_parallel_out.json`; the unique logs `Temp\opencode\depth_cells_*.log` (all kept) | V2-d2's landing completes the coverage row and extends the bank; the law-break class's own census (shapes, variant scope, V2 scope) is priced seconds-to-minutes from the banked rows; the op-slot residual (2^37-class) re-opens the schedule extent behind a tier design; a Form 2 landing completes the re-opener's k_T half and re-prices Run 1011 sect 2.c's ruling; the refuter firing is the system working (the re-opener duality, Run 922) |
+| THE TIER-COMPLETION PASS BANKED, THE VARIANT COVERAGE COMPLETE: the three priced depth-2 full-space cells (V1/V3/V4, 2^17 each) ran and V2-d2 (2^21) landed behind them, all under the same gates and the same instrument, the reproduction gates passed at every invocation (the degeneration gate 163,830 strings byte-identical x4; 100 anchors + 78 route checks, 0 mismatches; the base-carrier anchors byte-equal; the one-position rows byte-identical to the caps anchors AND Run 1062's own rows; the 905-check 1,264,544 holds / 0 breaks across the four banked cells); the rung-2 population's variant coverage COMPLETE at the depth arm (2,358 carriers: V0 32, V1 1,120, V2 544, V3 32, V4 630), the recipe target realized at 1,200 (capacity >= 2 AND bridged 0), 102 carriers at bridged 1 and 3 at bridged 2, depth 3 present at 5 carriers, the pair-island structure V0/V3's own (16 pairs each; V2 256 pairs / 32 singles, V1 16 / 1,088, V4 6 / 618), the V3 degeneration measured COMPLETE (its ledger byte-identical to V0-d2's), the FIRST MEASURED LAW BREAKS banked at 1,053 carriers (capacity < depth, bridged -1: V1 1,028, V4 24, V2 1, V0/V3 0; both readings open, never averaged); the V2-d2 envelope overrun banked flagged (128.88 ms/carrier measured at mass 21 vs ~7 ms projected from mass 17: an 18.2x projection miss, the cell completed, every check passed); the incidents (the stale envelope, the Phase 0 dump, the single envelope) banked flagged and corrected in marked code; V1's three independent computations agree exactly | (i) a machine-ledger break on any re-run carrier (none: 1,264,544 holds); (ii) a second faithful mask structure passing the same gates landing materially different distributions or a different capacity reading at the law-break carriers (CF1 re-open; the disagreement banked, never averaged); (iii) the op-slot residual's or V2-d3-leaf's firing contradicting the shape; (iv) a rung-2 carrier failing the naive route on re-examination (none) | `scripts/depth_census_v2.py` -> `depth_census_out_v2.json` (the registration frozen pre-compute; the gates; the cells with their per-carrier rows; the priced cells; the append discipline; the v1 file referenced read-only); the banked engines `scripts/q85_parallel.py` and `scripts/depth_census.py` (transcribed verbatim); the banked anchors `q67_band_out.json`, `q85_parallel_out.json`; the unique logs `Temp\opencode\depth_cells_*.log` (all five kept) | the law-break class's own census (shapes, variant scope, the mass-21 scope) is priced seconds-to-minutes-to-hours from the banked rows (at the MEASURED mass-21 rate); the op-slot residual (2^37-class) re-opens the schedule extent behind a tier design; a Form 2 landing completes the re-opener's k_T half and re-prices Run 1011 sect 2.c's ruling; the refuter firing is the system working (the re-opener duality, Run 922) |
 
 **Row 2, CF4's row updated (the either-curve refuter; the depth arm's
-coverage now variant-measured):**
+coverage now variant-complete):**
 
 | claim | falsifier | instrument | re-opener |
 |---|---|---|---|
-| the five parallel candidates (V0-V4, all-and) are region-corridor-transforms at the step budget - the PAIR claim, both coordinates | CF4's EITHER-CURVE discipline, both arms measured at the parallel axis: (i) the CAPACITY arm fired (Run 1037: g(k) falls behind demand from k = 8 on, byte-anchored); (ii) the DEPTH arm's ledger now BANKED with the variant coverage measured (Run 1062 + this pass): the rung 2 attained at the depth-2 schedule at EVERY variant measured (1,814 carriers) and not held at the tested schedule neighbors (d1 max depth 1; the d3 leaf tiers 0) - the depth curve's shape on the measured schedule extent is a touch, failing (C2')'s persistence independently; the variant axis is now measured and is NOT uniform (the 35x range; the law-break shapes at V1/V4) | the capacity arm: the banked scoring inputs (q85_parallel_out.json's growth rows + the c9 amendment's demand table, Run 1037's instruments); the depth arm: Run 1062's census + this pass (the both-columns ledger, the rung scored against the banked rung 2, the recipe target's two conditions checked per carrier) | the depth arm re-opens on V2-d2's landing and on the op-slot residual; the capacity arm re-opens per Run 1037's own row; the criterion is untouched; the arms are never averaged (R0); the pair still fails as a pair on both arms measured |
+| the five parallel candidates (V0-V4, all-and) are region-corridor-transforms at the step budget - the PAIR claim, both coordinates | CF4's EITHER-CURVE discipline, both arms measured at the parallel axis: (i) the CAPACITY arm fired (Run 1037: g(k) falls behind demand from k = 8 on, byte-anchored); (ii) the DEPTH arm's ledger now BANKED with the variant coverage COMPLETE (Run 1062 + this pass): the rung 2 attained at the depth-2 schedule at ALL FIVE variants (2,358 carriers) and not held at the tested schedule neighbors (d1 max depth 1; the d3 leaf tiers 0) - the depth curve's shape on the measured schedule extent is a touch, failing (C2')'s persistence independently; the variant axis is now measured and is NOT uniform (the 35x range; the law-break shapes at V1/V4/V2) | the capacity arm: the banked scoring inputs (q85_parallel_out.json's growth rows + the c9 amendment's demand table, Run 1037's instruments); the depth arm: Run 1062's census + this pass (the both-columns ledger, the rung scored against the banked rung 2, the recipe target's two conditions checked per carrier) | the depth arm re-opens on the op-slot residual and V2-d3-leaf; the capacity arm re-opens per Run 1037's own row; the criterion is untouched; the arms are never averaged (R0); the pair still fails as a pair on both arms measured |
 
 **Row 3, the priced row updated (the re-opener's home):**
 
 | claim | falsifier | instrument | re-opener |
 |---|---|---|---|
-| the depth coordinate's remaining extent after this pass: V2-d2 FIRED (in flight; the bank and this file extend on landing); V2-d3-leaf (2^24) PRICED (the projected ledger ~70,000 s: beyond this pass's budget rule); the depth-3 op-slot residual and the mass > 21 class (2^37 / 2^45 and up) PRICED as a class; the law-break class's own census PRICED seconds-to-minutes from the banked rows | a completion contradicting the banked distributions (V2-d2's landing; the op-slot residual's firing) | the same census instrument, the same gates, re-run at the priced cells (the per-cell envelopes re-registered; the measured projections make each price exact) | the completion firing re-opens the coverage row by row; the system working either way (the re-opener duality) |
+| the depth coordinate's remaining extent after this pass: V2-d2 LANDED (banked); V2-d3-leaf (2^24) PRICED (the projected ledger, at the MEASURED mass-21 rate, far beyond any reasonable envelope: a tier design owed); the depth-3 op-slot residual and the mass > 21 class (2^37 / 2^45 and up) PRICED as a class; the law-break class's own census PRICED from the banked rows | a completion contradicting the banked distributions (the op-slot residual's firing; V2-d3-leaf's firing) | the same census instrument, the same gates, re-run at the priced cells (the per-cell envelopes re-registered per loop; the projections now carry the MEASURED mass-21 rate) | the completion firing re-opens the coverage row by row; the system working either way (the re-opener duality) |
 
 ---
 
@@ -557,7 +592,7 @@ and Symbols tables counted among the fifteen)
 
 | figure | the governing line (verbatim) | how this ruling upholds it |
 |---|---|---|
-| Fig 1 | :19 "The residual is indexed by object slot, not aggregated." ; :22 "Aggregating across slots is how a live signal disappears into an average." | the slots are the cells (variant x schedule x depth) and the carriers within them; every row is per cell; the aggregate 1,814 is stated as a COUNT with the per-variant rows beside it; the 35x range is the live signal a single averaged number would have buried. UPHELD |
+| Fig 1 | :19 "The residual is indexed by object slot, not aggregated." ; :22 "Aggregating across slots is how a live signal disappears into an average." | the slots are the cells (variant x schedule x depth) and the carriers within them; every row is per cell; the aggregate 2,358 is stated as a COUNT with the per-variant rows beside it; the 35x range and the V2 row are the live signals a single averaged number would have buried. UPHELD |
 | Fig 2 | :33 "The anchor must not update." | the banked anchors (the engines, the fail cells, the caplaw rows, the caps rows, Run 1062's own rows) are re-read byte-first at every invocation; the gates abort on a single mismatch; nothing in this pass moved an anchor. UPHELD |
 | Fig 3 | :22-23 "A step whose input never arrives cannot be diagnosed, only its predecessor can. Which is why a reading taken below the break is not a weak reading. It is a reading of nothing." | the readings sit at the step budget's own carriers (the criterion's depth coordinate at the parallel axis), above the scored round's break; no reading was taken below it. UPHELD |
 | Fig 4 | :23 "upward: a method that can be reapplied. Never the recording of a particular success." ; :31 "The gap is not an error to eliminate. It is the measurement of what the coarser description cannot hold" | the pass carries the METHOD (the census instrument, transcribed verbatim, gate-anchored) and banks measurements; the honest scope names what the coarser bank cannot hold (the priced cells). UPHELD |
@@ -579,45 +614,46 @@ and Symbols tables counted among the fifteen)
 ## THE HONEST SCOPE (the unknowns named, the closure searched named)
 
 1. **What fired:** the five reproduction gates at every invocation (all
-   passed; the degeneration gate 163,830 strings byte-identical x3 + the
-   V2 invocation's fourth; 100 anchors + 78 route checks, 0 mismatches;
-   the base-carrier anchors byte-equal; the one-position rows byte-
-   identical to the caps anchors and Run 1062's own rows; the 905-check
-   199,168 holds / 0 breaks per banked invocation); the three priced
-   cells (V1 three times, V3 and V4 twice, all agreeing); the V0-d2 vs
-   V3-d2 byte-comparison (the complete degeneration datum); the V1 pair-
-   structure measurement; the V2-d2 firing (in flight at write time);
-   the incidents' corrections; the ledger, the rows, this document.
+   passed; the degeneration gate 163,830 strings byte-identical x4; 100
+   anchors + 78 route checks, 0 mismatches; the base-carrier anchors
+   byte-equal; the one-position rows byte-identical to the caps anchors
+   and Run 1062's own rows; the 905-check 1,264,544 holds / 0 breaks
+   across the four banked cells); the three priced cells (V1 three times,
+   V3 and V4 twice, all agreeing); the V2-d2 cell (fired on budget
+   clearance, landed: 544 rung-2 carriers, the flagged envelope overrun
+   banked); the V0-d2 vs V3-d2 byte-comparison (the complete degeneration
+   datum); the V1 pair-structure measurement; the incidents'
+   corrections; the ledger, the rows, this document.
 2. **What did not fire (priced, with measured numbers):** the V2-d3-leaf
-   tier (2^24; the projected ledger ~70,000 s: beyond the budget rule);
-   the depth-3 op-slot residual and the mass > 21 class (2^37 / 2^45 and
-   up, priced as a class; the leaf-tier zeros do NOT cover it); the
-   law-break class's own census (priced seconds-to-minutes from the
-   banked rows); the demand-gate campaign (Tier 2, behind its input
-   model, Run 1049's Row 3); the Form 2 route (Tier 4: the tau/nu pass +
-   the census + the fresh Pass A/B, Run 1049's Row 2); the Lean landing
-   of the growth-matrix classification. NO LEAN BUILD fired.
+   tier (2^24; the projected ledger at the MEASURED mass-21 rate far
+   beyond any reasonable envelope: a tier design owed); the depth-3
+   op-slot residual and the mass > 21 class (2^37 / 2^45 and up, priced
+   as a class; the leaf-tier zeros do NOT cover it); the law-break
+   class's own census (priced from the banked rows; at the measured
+   mass-21 rate a V1-scope pass is ~20 min, a V2-scope pass ~5 h); the
+   demand-gate campaign (Tier 2, behind its input model, Run 1049's Row
+   3); the Form 2 route (Tier 4: the tau/nu pass + the census + the
+   fresh Pass A/B, Run 1049's Row 2); the Lean landing of the
+   growth-matrix classification. NO LEAN BUILD fired.
 3. **The searched closure, named:** the criterion layer, the machine
    layer, the serial-arithmetic layer and the barrier/input-model layer,
    consumed read-only or re-run gated (the anchors byte-first); the
    cells were searched for (Run 1062's Row 3, priced not banked) and
    composed from the closure's pieces; the demand half's input remains
    absent and underivable on banked data (Run 1011, unchanged).
-4. **What I do not know:** (i) V2-d2's landing numbers (in flight; the
-   bank extends on completion; this file's coverage statement completes
-   then); (ii) which of the two open readings of the law breaks holds
-   (the law's generality vs the anatomy's capacity convention; a second
-   faithful convention passing the same gates would decide per CF1);
-   (iii) whether the depth-3 op-slot flips host rung-2 carriers (2^37-
-   class, priced as a class; the leaf-tier zeros do NOT cover them);
-   (iv) whether the census's flip-space convention is the ONLY faithful
-   mask structure (it passed the frozen gates at every invocation;
-   uniqueness was never claimed); (v) the certified-range analogue's
-   growth over the parallel carriers (Form 2, undefined; the re-opener's
-   k_T half, now the binding priced instrument); (vi) the mixed
-   schedules' carrier structure (Run 1006's named untested cell,
-   carried); (vii) the schedule depths beyond 3 (the mass > 21 class,
-   priced); (viii) whether a future forest-criterion claim would survive
+4. **What I do not know:** (i) which of the two open readings of the law
+   breaks holds (the law's generality vs the anatomy's capacity
+   convention; a second faithful convention passing the same gates would
+   decide per CF1); (ii) whether the depth-3 op-slot flips host rung-2
+   carriers (2^37-class, priced as a class; the leaf-tier zeros do NOT
+   cover them); (iii) whether the census's flip-space convention is the
+   ONLY faithful mask structure (it passed the frozen gates at every
+   invocation; uniqueness was never claimed); (iv) the certified-range
+   analogue's growth over the parallel carriers (Form 2, undefined; the
+   re-opener's k_T half, now the binding priced instrument); (v) the
+   mixed schedules' carrier structure (Run 1006's named untested cell,
+   carried); (vi) the schedule depths beyond 3 (the mass > 21 class,
+   priced); (vii) whether a future forest-criterion claim would survive
    the synthetic-solve caveat (Fig 11 :70) at a metered crossing:
    downstream of the gates, not decidable here.
 5. **The coordinate mapping, stated (Run 1062's note carried):** the
@@ -625,7 +661,7 @@ and Symbols tables counted among the fifteen)
    mass); the depth-2 base carriers complete at measured step 8 - the
    coordinate where the capacity arm fell behind (7 < 11) is exactly the
    coordinate whose depth ledger now shows the rung-2 attainment
-   FOURFOLD; both columns photographed at the same step, the pair still
+   FIVEFOLD; both columns photographed at the same step, the pair still
    failing as a pair (R0).
 6. **The barriers respected:** NO P=NP or P!=NP claim anywhere; NO lower
    bound against any circuit class attempted or banked; s = 8 is a
@@ -637,18 +673,21 @@ and Symbols tables counted among the fifteen)
    logs).
 
 **THE RECOMMENDATION FOR THE NEXT LOOP:** the priced tier-completion row
-is now measured down to its two heaviest cells: V2-d2 lands in this pass
-(complete the coverage statement's fifth row; extend the bank; no new
-fire needed), and behind it the priced order is: (1) the law-break
-class's own census (1,052 banked carriers; shapes, variant scope, the
-V2 scope: priced seconds-to-minutes from the banked rows, the cheapest
-next fire, and the direct instrument on the two-open-readings question);
-(2) the V2-d3-leaf tier and the depth-3 op-slot residual (a heavier
-envelope or a tier design owed; 2^24 / 2^37-class); (3) the Form 2 route
-(the tau/nu pass + the census + the fresh Pass A/B) ONLY IF the corridor
-route re-opens - the depth half of Run 1011's re-opener has landed
-fourfold, and the k_T half is the binding priced instrument. The demand
-slot stays behind its input model (unchanged).
+is CLOSED at the depth arm's depth-2 schedule: all five variants measured,
+the coverage complete, the recipe target realized at 1,200 carriers, the
+priced remainder named (V2-d3-leaf, the op-slot residual, the mass > 21
+class). The priced order for the next fire: (1) the law-break class's own
+census (1,053 banked carriers; shapes, the variant scope, the two
+open-readings question: the V1-scope pass ~20 min, a V2-scope pass ~5 h
+at the MEASURED mass-21 rate - the direct instrument on whether the law's
+generality or the anatomy's capacity convention gives way, and the
+cheapest new information per ACTION); (2) the V2-d3-leaf tier and the
+depth-3 op-slot residual (a tier design owed; the leaf-tier zeros do not
+cover the op-slot residual); (3) the Form 2 route (the tau/nu pass + the
+census + the fresh Pass A/B) ONLY IF the corridor route re-opens - the
+depth half of Run 1011's re-opener has landed fivefold, and the k_T half
+is the binding priced instrument. The demand slot stays behind its input
+model (unchanged).
 
 Prior cases: Runs 1062, 1049, 1037, 1030, 1011, 1006, 1005, 1001, 1000,
 995, 981, 982, 944, 941, 939, 938, 937, 933, 929, 927, 922, 910, 908, 905,
