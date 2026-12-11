@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black, citecolor=blue!60!black}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{measuredlaw}[theorem]{Measured Law}
+\newtheorem{bankedverdict}[theorem]{Banked Verdict}
+\newtheorem{scope}[theorem]{Scope}
+\newtheorem{falsifier}[theorem]{Falsifier}
+
+\newcommand{\maxI}{\mathrm{maxI}}
+\newcommand{\minDNF}{\mathrm{minDNF}}
+\newcommand{\nut}{\nu}
+
+\title{The Antichecker Ladder Program:\\ Instruments, a Scoped Negative Verdict, and the Route Census}
+\author{Isaiah Nwukor\thanks{ORCID: 0009-0003-6738-0730. This paper is the programme-level synthesis of the PvNP-Lean record; the technical antecedent is \emph{A Machine-Verified Antichecker Ladder} (v1-v3), whose all-versions DOI is \url{https://doi.org/10.5281/zenodo.25021289}. This is programme paper v1, dated December 11, 2026. The full record, every run stamp cited below, is public: \url{https://github.com/IsaiahN/PvNP-Lean}. AI assisted; the thoughts and the discipline are the author's.}}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper is the programme-level synthesis of a machine-verified antichecker ladder, written after the technical paper's third version. The technical paper documented an instrument: a toy corridor of SAT$_n$ against DNF anticheckers, with every claim either kernel-paid or priced with its falsifier named. This paper documents what the programme learned by running that instrument past its original scope, and it is organised around one result and one map. The result is a \emph{scoped negative verdict} stated as a finite conjunction over named indices, with no species-wide quantifier at the top: over the two named instrument classes at their banked widths, the five named routes, the strength asymmetry, and the barrier split. The map is a census of the seven routes a separation would have to travel, each banked with its arrow and its gate. Between them sit the measurements that forced the shape: the corridor's two columns are the two sides of one LP, and the record's depth column is that pair's integrality gap (0 at the K\"onig tier over 106 of 106 cells, 1 at the seam tier, 2 at the deep tier); the demand side is then closed on every named route, by value (the family's provable ceiling sits an order of magnitude under the demand), by form (the wall is a certificate-size wall at the tested cells), and by representation (no re-encoding inside the record's closure makes the all-$n$ demand statement definitional), with the mass named four ways and priced, never blocked. The programme's instruments are also reported as they stand: a cheap exact find primitive for the packing number, a seam family of five lemmas with one falsifier fired and repaired, a certification audit that survives its own re-test, and three instrument artifacts retracted by their own re-runs. No claim about $\mathrm{P}$ versus $\mathrm{NP}$ appears anywhere in this work; $\mathrm{P}$ versus $\mathrm{NP}$ is open, the kernel is the arbiter, and every row carries its falsifier and its run stamp.
+\end{abstract}
+
+\input{sec_synthesis}
+\input{sec_falsifiers}
+
+\end{document}
