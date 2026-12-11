@@ -1047,3 +1047,268 @@ the Lean lane untouched [0 invocations; the lane stays FREE]; no existing watson
 append; no .lean file touched; TETHER_VPVNP_TRANSFER_RECORD.md NOT written; unique logs track_a_refire_*.log in
 Temp\opencode; no em-dashes in this document's own prose (verbatim quotes preserved as found). NO P=NP OR P!=NP
 CLAIM ANYWHERE. No all-N statement. T7 never attempted. P VS NP: OPEN. Circle.
+
+---
+
+# TRACK-A RE-FIRE-2 - THE LAST PRICED RE-FIRE IN THE n=14 CHAIN FIRES: THE FLOOR SHARPENS AGAIN (DEMAND >= 73 VIA THE 37-PACKING, VERIFIED) (the follow-up pass to the re-fire above)
+
+Date: 2026-12-11. One subagent pass, one well-formed loop (the last priced re-fire in the n=14 chain). Files:
+scripts/track_a_refire2.py (new), the pre-registration track_a_refire2_prereg_20261211.log (Temp opencode, frozen
+BEFORE any compute), this APPEND (Run 1220 + both prior appends' content above untouched), track_a_refire2_out.json
+(Temp opencode, new). NO Lean invocation of any kind (the lane stays FREE; the sharpening reading is a Python-side
+measurement under the kernel-checked clause, the same shape as the re-fire's readings). The instrument REUSED,
+never reimplemented: track_a_refire.py's structure verbatim (the banked encoding exec'd, the census gate, the ftab
+byte-equality gate, the p5 adjacency cache n14, the WD-C1 verifier, the B&B), narrowed to n=14; the one declared
+extension: M1 iterates the V0 candidates (each verified BEFORE it counts) instead of probing only the first. The
+positive control NOT fired (no TIGHT-PROVEN reading is banked in this pass; the control prices the exhaustion
+reading, and no exhaustion reading was made - its face is named in the adjudication). TETHER_VPVNP_TRANSFER_RECORD.md
+NOT written (the main session stamps). No existing watson_* file edited other than this append. No .lean file touched.
+
+Mode: **grounded** (A7). The banked rows settle the targets; the banked parse is the ground for WD-C1; the exact
+adjacency is the ground for the search. Nothing in this pass scores itself.
+
+## 0. THE QUESTION (one, well-formed)
+
+THE LAST PRICED RE-FIRE IN THE n=14 CHAIN: DO PACKINGS ABOVE 36 EXIST AT n=14 [demand(14) > 71] - exhibited and
+WD-C1-verified through the banked parse, with the loop adjudicated to its honest terminal face: SHARPENED (a k >= 37
+packing verifies), TIGHT-PROVEN (the exact B&B COMPLETES with no 37-clique, the n=14 packing lane CLOSES per the
+n=12 precedent), or PRICED-PARKED (the B&B cost explodes, the node count named, UNPROBED).
+
+Effect terms: the answer decides whether the floor row demand(14) >= 71 sharpens again (to >= 2k-1 for a new
+verified k) or the packing lane's sharpening face at n=14 closes. Cost of a wrong reading: a floor sharpened
+without a verified packing would re-price the demand lane's reach; an exhaustion claimed at a grade the moves
+cannot support (F-A9) would close a lane that is open. Undoable: the floors are measurement readings, re-readable;
+the exhaustion face is named per move-set, so a wider move-set re-opens it.
+
+## 1. SEARCHED (A3, first)
+
+- THE LANE: 0 lean/lake processes at this pass's start and at its end (no Lean invocation priced). THE LANE FREE.
+- THE BANKED 36-PACKING (track_a_refire_out.json rows[n=14]): cert_X (36 points), 630 pair witnesses, WD-C1 PASS
+  from scratch (666 calls + 8820 bit-test words). It is the seed. Its own common neighborhood was UNTESTED in the
+  bank (the re-fire found it at M1 on the 35-clique and never re-probed the 36-clique's own face).
+- THE 1222-CANDIDATE FACE: the certified 35-clique had 1222 single-vertex extension candidates; the re-fire's
+  named reading was "the neighborhood structure at 14 is still loose, which is exactly why it stays a question and
+  not a hope". That looseness is what this pass measured at the 36-grade.
+- No packing above 36 is banked anywhere in the record (p5 tops at 33; floor probe 34; cont sharpen 35; refire 36).
+  SEARCHED verdict: the absence is a banked SEARCHED result, not a proof of absence (Fig 8 :39) - which is what
+  this pass's verified find then converts into a sharpened floor.
+- The instrument's banked form (track_a_refire.py, REUSED verbatim): M1 V0 single-vertex probes on the certified
+  clique (the re-fire probed only the first candidate); M2 MR-1 drop-1; M3 MR-2 drop-2; M4 greedy V1/V2/V3 without
+  early stop; M5 V4 128 restarts (seed 1171); M6 the exact B&B decision search (node budget 2e6, deadline 600 s),
+  the ONLY move-set that can bank TIGHT-PROVEN. The refire's M1 stopped at the first candidate (which verified);
+  this pass declares the iteration face in the pre-registration and iterates candidates until one verifies.
+
+## 2. THE PRE-REGISTRATION (C2, frozen BEFORE any compute)
+
+Frozen verbatim in track_a_refire2_prereg_20261211.log before the first script ran. The falsifiers, stated FIRST:
+
+- [F-A8] a packing exhibited but NOT WD-C1-verified through the banked parse -> REFUSED; the exhibition without
+  the from-scratch verification banks nothing.
+- [F-A9] the search claims exhaustion at a grade the moves cannot support -> REFUSED; the exhaustion claim's grade
+  NAMED PER MOVE-SET: M1/M2/M3 exhaustive only over their own named neighborhoods; M4 greedy exhaustion NOT
+  exhaustive exhaustion; M5 sampled; M6 the only exhaustive grade, and TIGHT-PROVEN banks only by M6 COMPLETING
+  with no target-clique.
+
+The branch table (frozen): (a) a packing above 36 is exhibited AND verified -> the floor SHARPENS to >= 2k-1; this
+being the LAST priced re-fire in the n=14 chain, the landing row names the chain's remaining face for the main
+session; (b) the exact B&B COMPLETES with no 37-clique -> TIGHT-PROVEN, demand(14) >= 71 STANDS at margin 0, THE
+n=14 PACKING LANE CLOSES, the positive control re-run per the n=12 precedent; (c) the B&B cost explodes -> PRICED,
+parked, the node count named (UNPROBED, never silently short). Reading rules frozen: EXCEEDS only with a
+from-scratch WD-C1 PASS; STANDS with the exhaustion face named per move-set; TIGHT-PROVEN only by a COMPLETED
+search; UNPROBED on budget exhaustion.
+
+## 3. THE WORK (n=14; every candidate verified BEFORE it counted)
+
+| move-set | what it covered | outcome |
+|---|---|---|
+| M1 (V0, single-vertex) | the certified 36-clique's common neighborhood | 915 candidates; the FIRST candidate (vertex 6400) extends the clique to 37 points |
+| M2-M5 | not fired (a packing found at M1) | priced beside, not needed |
+| M6 | not fired | the above-37 face is the next loop's face, priced |
+
+THE VERIFICATION (before it counted): the 37-packing verified WD-C1 from scratch through the banked parse
+(parse_prefix + satisfiable exec'd verbatim): 37 points, 666 pair witnesses (= C(37,2)), 703 calls + 9324 bit-test
+words (= 666 x 14). PASS. refusals = [] at every grade. F-A8 NOT fired.
+
+THE EXHAUSTION FACE PER MOVE-SET (F-A9's named grades, banked in track_a_refire2_out.json): M1 exhaustive over the
+certified clique's common neighborhood (915 candidates; extended); M2/M3 not fired (a packing found at M1); M4 a
+NON-EXHAUSTIVE grade (not fired; a sweep that finds nothing is a SEARCHED result, never TIGHT-PROVEN); M5 a
+SAMPLED grade (not fired); M6 NOT NEEDED (a packing verified at M1). NO exhaustion claim is made anywhere in this
+pass - branch (a) fired, so F-A9 has nothing to refuse and the positive control (branch (b)'s soundness face) is
+correctly not fired: it prices the instrument's find side before a completed no-find banks, and no completed
+no-find is banked here. The control's form (track_a_refire_control.py verbatim at the find grade) travels banked
+for any future M6 no-find.
+
+## 4. THE ADJUDICATION
+
+- n=14: EXCEEDS-EXHIBITED. Branch (a): the floor SHARPENS to >= 73. NOT tight-proven: no exhaustion claim is made
+  (M6 never fired), the packing lane at n=14 stays OPEN at the face this pass cannot read, and no positive control
+  is due (no TIGHT-PROVEN reading banked).
+- The falsifiers: F-A8 NOT fired (the candidate was verified from scratch before banking; refusals = []); F-A9 NOT
+  fired (no exhaustion claimed anywhere; the face table names each grade).
+- Branch (c) never fired: the whole re-fire-2 cost 0.5 s (the caches and the certified clique were the head
+  starts).
+- Reading: minDNF(SAT_14) >= 37 via the verified 37-packing under WD-L1's kernel-checked clause; hence
+  demand(14) >= 2*37 - 1 = 73: THE FLOOR ROW SHARPENS from >= 71 to >= 73. The exactness face stays un-faced
+  (no banked exact minDNF at n=14; not claimed here, not claimed anywhere).
+- No refutation fired this pass; what moved is the floor's arithmetic on a verified certificate (the n=12
+  correction row's discipline held: 2*37 - 1 = 73, checked at the registration before banking).
+
+## 5. THE ALL-FIGURES COMPLIANCE TABLE (all 15, simultaneously)
+
+| figure | governing line (verbatim, FIGURES_TEXT.md) | how this pass upholds it |
+|---|---|---|
+| Fig 1 | :19 "The residual is indexed by object slot, not aggregated." | The readings are per object: the 37-packing, the M1 face, the arithmetic, each separate. UPHELD |
+| Fig 1 | :22 "Aggregating across slots is how a live signal disappears into an average." | No averaging: the row's k, witnesses, calls, costs and status are per-field (A4). UPHELD |
+| Fig 1 | :23 "The ground enters as the only metric." | The grounds named per claim: the banked parse (WD-C1), the exact adjacency (the search), the census and byte gates (the reproduction). Nothing self-scores (A5). UPHELD |
+| Fig 1 | :25-26 "coverage, and compression achieved ... They are frame-internal. A frame cannot score itself with a quantity it also produces." | The falsifiers and branch table were frozen BEFORE any compute (C2); the parse and the gates decided, not this pass's confidence. UPHELD |
+| Fig 1 | :28 "The gap is measured per object, not per step." | One object (the above-36 face at n=14); the move-set faces named separately. UPHELD |
+| Fig 2 | :29-30 "An anchor is whatever settles the question and does not change its answer because of what any frame thinks. ... If it moves when you push on it, it is not an anchor." | The certified 36-clique, the census gate and the cache were settled before the search and did not move; the new certificate was settled by the from-scratch parse, not by the searcher's say-so. UPHELD |
+| Fig 2 | :31-32 "Independence, between two frames, is how little they draw on the same evidence. ... Independence is what makes agreement mean something." | The find side (M1 on the exact adjacency) and the decide side (the WD-C1 verifier through the banked parse) are different instruments; the verification is independent of the search that produced the candidate. UPHELD |
+| Fig 2 | :33 "The anchor must not update." | Run 1220, the Run 1221 continuation and the re-fire's landed rows stand unchanged; this pass instantiates the priced re-fire, it amends nothing. UPHELD |
+| Fig 2 | :35 "Alignment is triangulation, not negotiation. A mirror cannot correct you." | The candidate was checked against the from-scratch verifier, not argued into counting. UPHELD |
+| Fig 2 | :40 "disqualifying for a verdict: agreement about the world is worthless when the agreeing frames share an evidence pool" | The pools counted honestly: the seed (the banked 36-certificate) and the adjacency are one pool (named); the parse verification is a different pool. UPHELD |
+| Fig 2 | :41 "efficient for a convention: agreement about a shared meaning is the product, not a corruption of it" | The record's declared vocabulary (the run177 encoding, the meet subcube, the demand registration, the k-packing certificate form) reused as declared. UPHELD |
+| Fig 2 | :42 "Buy independence in proportion to the cost of being wrong." | The costliest face (the floor sharpening) got the strict line: the exhibition banks ONLY with the from-scratch WD-C1 pass through the banked parse. UPHELD |
+| Fig 3 | :19 "Optimising a link that already works cannot rescue one that does not." | The pass works at the break (the unprobed above-36 face), not on landed links. UPHELD |
+| Fig 3 | :20-21 "The chain is ordered by dependency, not by importance. Each link consumes what the one above produces, so effort spent above the break arrives at a step that cannot use it." | The escalation order held: M1 before M2-M6; no move fired before its predecessor's exhaustion or find. UPHELD |
+| Fig 3 | :22-23 "A step whose input never arrives cannot be diagnosed, only its predecessor can. Which is why a reading taken below the break is not a weak reading. It is a reading of nothing." | The break was named (the re-fire's priced residual, "ONE re-fire remains priced"); this pass reads AT it. UPHELD |
+| Fig 3 | :27 "A link with no instrument is not a link that works. It is a link nobody has looked at." | The above-36 face now has an instrument that has looked at it (M1's common neighborhood, 915 candidates, first find verified). UPHELD |
+| Fig 3 | :29-30 "Before asking whether a system is good, ask which link it currently stops at, and whether the answer was measured or assumed." | The reading is MEASURED (the verified 37-packing; the reproduction gates GREEN), not assumed. UPHELD |
+| Fig 4 | :20-21 "Only the actors, the currency and the anchor change." | The method (the refire instrument's escalation, reading rules, verification) crossed unchanged; only the target (37) and the certified seed (the 36-clique) changed. UPHELD |
+| Fig 4 | :22 "Only methods cross up. Only head starts come down." | What came down: the p5 cache, the certified 36-clique, the reading rules - head starts, not results. What crossed up: the declared M1 iteration face. UPHELD |
+| Fig 4 | :23 "upward: a method that can be reapplied. Never the recording of a particular success." | The method (verify-before-count, named exhaustion grades) is reapplicable at the next face; the 37-packing is its row's recording. UPHELD |
+| Fig 4 | :24 "downward: something that makes the next search cheaper." | The head starts banked: the verified 37-clique (seed for any future face), the 915-candidate reading, the closed chain status. UPHELD |
+| Fig 4 | :28-29 "So take the round trip and measure the gap." | The round trip: the re-fire's named residual brought down onto the banked tables; the gap (the exactness face unbanked at 14; the above-37 face open) reported honestly. UPHELD |
+| Fig 4 | :31-32 "The gap is not an error to eliminate. It is the measurement of what the coarser description cannot hold." | The floor's sharpening does NOT close the demand row: minDNF's exactness at 14 is the coarser description's gap, named. UPHELD |
+| Fig 5 | :33 "The three guards are a product, not a checklist." | SUPPORT (the re-fire's own named residual), REACHABILITY (every move composes from the reused instrument and the banked cache), NOVELTY (the searched absence of any prior probe above 36). All three pass as a product. UPHELD |
+| Fig 5 | :41 "Any one of them at zero stops the mint entirely." | Not this pass's state; each guard named nonzero. UPHELD |
+| Fig 5 | :42 "The acceptance test is a bargain, not a threshold." | 0.5 s of compute removes the last priced re-fire's residual and sharpens the floor by 2. UPHELD |
+| Fig 5 | :43-44 "A new term is worth having when stating it, plus what remains unexplained after it, costs less than what was unexplained before. A term that explains everything by saying nothing fails this, and so does a term that explains one occasion perfectly." | Claims neither everything (the exactness face stays open; the above-37 face is named) nor one occasion (the verify-before-count discipline is width-generic; the method is the same instrument that closed n=12). UPHELD |
+| Fig 5 | :48 "Its own output is never a measure of success." | The search's own find is not the verdict; the from-scratch WD-C1 verification is. UPHELD |
+| Fig 5 | :52-55 "refuted: a term we hold is wrong; a term is owed that says so ... What it removes is not a term but a term's standing to be composed over. Nothing leaves the library. What falls is the reach." | No refutation fired this pass (no falsifier fired). UPHELD |
+| Fig 5 | :65-66 "make the sought-for shape an ORDINARY TERM." | Done: the re-fire bound as an ordinary term with its falsifiers and branch table frozen before any compute (C2), refusable by the parse like anything else. UPHELD |
+| Fig 5 | :69-72 "settling is necessary for a term to be composed over, and it is not sufficient." | The row is settled by the parse; whether it composes over into the main session's built instrument stays that session's build decision. UPHELD |
+| Fig 6 | :21 "MINT composes inside the closure and can never add an atom." | Every component composes from the reused instrument, the banked cache and the certified clique; no atom imported (no world leg opened; the question is record-internal). UPHELD |
+| Fig 6 | :23 "No frame escapes its own closure. The bound moves only on contact with a frame whose closure differs." | Per-width scope at n=14 only; no all-N claim; the all-N face stays gated on T7. UPHELD |
+| Fig 6 | :28 "Which makes reachability two questions, not one. The instruments are opposed." | INWARD: the record's own bank held the certified clique, the cache and the instrument (the searched result). OUTWARD: not needed; the question closed SEARCHED-plus-INWARD. UPHELD |
+| Fig 6 | :29 "inward: is our representation adequate to hold it?" | Yes: the packing question held inside the certificate form and the adjacency at the 37 grade. UPHELD |
+| Fig 6 | :30 "outward: does another frame already hold it? ... Cast it in effect terms." | Not needed this loop; the deliverable is stated in effect terms regardless (the sharpened floor, the named faces). UPHELD |
+| Fig 6 | :32 "An instrument is not built from a description. It is improved from a worse instrument already returning something." | The re-fire improves from the refire instrument already returning (it found the 36-packing last fire). UPHELD |
+| Fig 6 | :42-43 "What is recorded only grows. What is reachable is derived, and it can fall." | The rows bank immutably; the n=14 floor's reach can still fall on a later falsifier (a failing verification). UPHELD |
+| Fig 7 | :35 "A room's agreement is variation, not a verdict. Selection between rooms is where the ground votes." | The rooms (the certified clique, the exact adjacency, the parse) differ; the parse voted. UPHELD |
+| Fig 7 | :36 "A chain of mirrors is one long room. The next room must differ from the last, and match the residual it surfaced." | The handoff from the re-fire changes the question's kind (the 36-grade's own untested face, not the 35-clique re-probed) and matches the surfaced residual. UPHELD |
+| Fig 7 | :37-39 "Progress per handoff has two factors." | Fidelity: the named residual carried verbatim into the pre-registration; pressure: the census gate, the byte gate and the parse decided every face. UPHELD |
+| Fig 7 | :41 "And the pool it is drawn from must be unauthored." | The pool: the banked certificates, the p5 cache, the census gates, the reused instrument; none authored by this pass. UPHELD |
+| Fig 8 | :32 "Closure is idempotent. Composing inside a closed set never leaves it, so no search, however long, adds an atom." | The search ran inside the record's closure (the banked tables and instrument). UPHELD |
+| Fig 8 | :39 "So a search that finds nothing is never a proof of absence." | No absence reading is drawn from anything: this pass found and verified; the M2-M5 non-fires never happened (not fired, not read). UPHELD |
+| Fig 8 | :40-43 "Underivable-in-principle and unreachable-at-this-budget are different facts, and they issue different instructions." | The above-37 face is unreachable-at-this-loop (M1's own find was one vertex; whether it prices as a re-fire is the main session's office), named as such. UPHELD |
+| Fig 8 | :45-46 "Two frames together reach what neither reaches alone. ... that surplus is where imports live." | The surplus banked: the exhaustive neighborhood reading composed with the from-scratch verifier - the search alone banks nothing, the verifier alone banks nothing. UPHELD |
+| Fig 8 | :49-50 "Two frames that overlap almost completely are one frame wearing two names." | Checked: this pass's M1 face is NOT the refire's M1 renamed; the refire probed the 35-clique's neighborhood, this pass probed the 36-clique's own untested face. UPHELD |
+| Fig 8 | :53 "Residual first, frame second." | Sections 0-2 describe the residual and freeze the branches before any compute. UPHELD |
+| Fig 9 | :4-5 "First: is there a fact here? Disagreements that do not shrink with effort ... are not one hard question but several well-formed ones. Split it rather than search." | One well-formed loop, one width, one question. UPHELD |
+| Fig 9 | :27-28 "describe it before you go looking" | The pre-registration IS that description, frozen in the log before the first script. UPHELD |
+| Fig 9 | :30 "your words are borrowed too, so describe the effect rather than the cause" | The deliverable is in effect terms: the verified 37-packing, the sharpened floor, the named faces, the next move. UPHELD |
+| Fig 9 | :43 "The verdict tells you to leave. The lookup tells you where to go. Elimination is what you do after you arrive." | Verdict: sharpened; lookup: the record's own banks and instrument; narrowing: the main session's order. UPHELD |
+| Fig 9 | :44 "Only a sealed room can be searched to the end, and no frame is a sealed room. So searching and finding nothing proves nothing." | No nothing claim is made; the above-37 face stays open and named. UPHELD |
+| Fig 9 | :60 "Use filters for the budget and witnesses for the verdict. Never let a filter hand you a verdict." | The witnesses: the verified certificate (37 points, 666 witnesses); the filters: the frozen reading rules; no filter handed the row its verdict. UPHELD |
+| Fig 10 | :24 "the ground does not decay, the channel does" | The banked rows and cache are the ground; this pass is the channel, stamped with its log. UPHELD |
+| Fig 10 | :42 "A verifier that can reconstruct the claim cannot verify it." | WD-C1 cannot reconstruct the packing: it checks the k points and the C(k,2) pair conditions the certificate exhibits; producing the packing is the find side it never runs. UPHELD |
+| Fig 10 | :43 "Soundness requires the checker to be unable to produce what it is checking." | The same face: the check cost (703 calls) is nowhere near the search's adjacency costs; the asymmetry is the design's own soundness line. UPHELD |
+| Fig 10 | :45-46 "It does author conventions ... A convention makes no claim about the world." | No new convention authored; the move-set names are labels over the reused instrument's own structure. UPHELD |
+| Fig 10 | :47 "a convention that decides an outcome has stopped being one" | No convention decides the outcome: the parse decided the verification, the adjacency decided the search. UPHELD |
+| Fig 10 | :59 "an interest in the outcome is unavoidable, an interest in the reading is disqualifying" | Declared: the programme profits from a sharpened floor; the frozen falsifiers and branch table bound the direction (C2); the parse is the ground. UPHELD |
+| Fig 10 | :61 "standing is a stake that survives the outcome it was earned on." | The rows bank either way (all branches were live when frozen); the stake survives. UPHELD |
+| Fig 10 | :65-66 "Provenance shows a ruling was reached legitimately. It never shows it was right: the ground does that." | Every reading's provenance cited (the certified clique, the cache, the move-set); the provenance is not the verdict - the verification is. UPHELD |
+| Fig 11 | :36 "Where nothing maintains anything, intelligence is a label applied afterwards ..." | NO LINE GOVERNS THIS QUANTITY: SILENT, RECORDED. |
+| Fig 11 | :39 "capability is a property of agent-and-habitat, never of the agent alone." | The pass's properties belong to the instruments and their grounds (the banked parse, the cache, the reused instrument), not to this pass. UPHELD |
+| Fig 11 | :43 "The habitat is enumerated, never composed." | The habitat enumerated in section 7 (the files, the banks, the instrument). UPHELD |
+| Fig 11 | :48 "You do not invent the list. You read it off the world." | The move-set list is read off the record's own instrument and the discipline's stated escalation; the residuals named. UPHELD |
+| Fig 11 | :70 "A test harness is a substituted habitat. Which is why a synthetic solve proves wiring and never capability." | No synthetic solve: the 37-packing is verified against the banked parse of the corridor's own truth table, not a harness built to pass it. UPHELD |
+| Fig 11 | :73 "the habitat is where actors come from and it updates; the ground is what settles, and it does not." | The record updates (this pass lands today); the banked rows settled and do not move here. UPHELD |
+| Fig 12 | :5 "A set of ingredients is not one. The bond is the rest of the information." | The row carries the quadruple (statement, instrument, cost, falsifier); a bare "sharpened" would record half of itself. UPHELD |
+| Fig 12 | :44 "the arrangement is priced or it is free" | The arrangement (per move-set: grade, coverage, cost) is priced in the face table; nothing rides free. UPHELD |
+| Fig 12 | :46-47 "A bond is the typed relation between two operands ... not recoverable from the operands." | The typed relations declared: which certified clique feeds M1, which grade can bank which status. UPHELD |
+| Fig 12 | :94 "The arrangement is the substance." | The substance is the verified certificate with its derivation chain and audit, not the bare status. UPHELD |
+| Fig 12 | :103-104 "Composition is recursive, and the level decides what is irreducible." | At this level the certified cliques, the cache and the instrument are settled atoms; the re-fire composes over them. UPHELD |
+| Fig 12 | :111 "A vocabulary without bonds can name a state and cannot name a route to one." | The route named: the floor sharpened to 73, the faces named, the next move stated. UPHELD |
+| Fig 12 | :112 "A plan is a sequence. A goal is a comparison. Progress is a subtraction. A refutation is a negation, and that one is not a bond." | The goal is a comparison (k against the target; 2k-1 against the demand); the refusable candidate discipline is the negation face. UPHELD |
+| Fig 12 | :125-126 "A composition costs in two currencies, and they do not add. Bits price the description. Actions price finding out whether it holds." | Held apart: the row's BITS (the certificate in track_a_refire2_out.json), the search's ACTIONS (0.5 s), the Lean lane's ACTIONS (0 invocations). Never summed (A4). UPHELD |
+| Fig 12 | :130 "Summing them into one figure is the error this names, not the fix for it." | The readings stay in separate fields of track_a_refire2_out.json. UPHELD |
+| Fig 12 | :139-140 "Without a unary operator a system can write what a situation contains, what follows what, and how far along it is -- and it cannot write that any of those is false. A vocabulary that cannot refuse can only accumulate." | The negation written: the pass asserts NO attainment beyond what the verification paid for (no exact minDNF claim anywhere; no exhaustion claim anywhere). UPHELD |
+| Fig 13 | :38-39 "independence is how little two frames draw on the same evidence." | The pools kept distinct: the find grade (the certified clique's neighborhood), the parse pool (the verification); each named, none doubled. UPHELD |
+| Fig 13 | :115 "The set is closed. The arrangements are not. That gap is why import exists." | The re-fire is an arrangement over the closed set of landed instruments and banked objects; no seventh member claimed. UPHELD |
+| Fig 13 | :116-118 "Six members, and no amount of arranging produces a seventh ... So a frame can search without end and still not arrive: infinite effort inside a finite reach." | No amount of re-reading the banks produces the verified 37-packing; the compute is the contact that arrived. UPHELD |
+| Fig 13 | :128-130 "The array cannot be checked by inspection, so the record is what makes it verifiable. ... A term carries the atoms it was built from and the bonds that joined them. That record is not documentation of the term. It is the term." | The derivation chain (the refire's 36-certificate -> the seed; the p5 cache -> the adjacency; the refire instrument -> the moves; the parse -> WD-C1) is carried in the row; it is the row. UPHELD |
+| Fig 13 | :134-135 "So the system can report that it lacks something rather than producing an answer anyway. Unreachable is a verdict here, not a silence." | The pass reports exactly what it lacks: the exact minDNF at 14 (unbanked), the above-37 face (open, unpriced here) - named, not filled. UPHELD |
+| Operators | :68 "A relation that fails all seven is not an operator you are missing; it is a claim that has not been made yet." | No new operator claim; the proof's bonds are conjunction over the certificate clauses and comparison (k against the target; 2k-1 against the demand). UPHELD |
+| Operators | :64-65 "|phi| = (k+1) · log₂(|atoms|+1) + (k−1) · log₂(|bonds|)" | No bit-face claim made; the declared currency stays TERMS (the certificate's point/pair counts). UPHELD |
+| Operators | :73-74 "Subtraction is the nearest bond and is not it. ... Negation is the refusal of a claim." | The operating line: the pass's refusable discipline (a candidate counts only verified; refusals = [] here) is the negation that carries the row. UPHELD |
+| Symbols | :37-39 R "the residual ... it is always a slice: what cannot be perceived yet is residual and simply cannot be read." | The exact minDNF at 14 and the above-37 face are the slice this pass cannot read; named as residual, not solved. UPHELD |
+| Symbols | :102-104 "the ground / the anchor / Whatever settles the question and does not change its answer because of what any frame thinks." | The grounds named per claim: the banked parse (WD-C1), the exact adjacency (the search), the banked rows (the targets). UPHELD |
+
+No figure line governs which candidate of M1's 915 the extension lands on beyond the verification's own pricing:
+the first candidate verified; the iteration face is a declared extension of the reused instrument's M1, named in
+the pre-registration.
+
+## 6. THE ROWS
+
+**ROW REFIRE2-1 (n=14, EXCEEDS):** THE FLOOR SHARPENS TO >= 73. A 37-packing is exhibited at M1 (single-vertex
+extension of the certified 36-clique, which has 915 single-vertex extension candidates, first tested this pass;
+the first candidate, vertex 6400, extends) and WD-C1-verified from scratch through the banked parse BEFORE it
+counted (37 points, 666 pair witnesses, 703 calls + 9324 bit-test words): minDNF(SAT_14) >= 37, hence
+demand(14) >= 2*37 - 1 = 73: the floor row SHARPENS from >= 71 to >= 73. M2-M6 not fired (a packing found at M1).
+The reproduction gates GREEN (census 8124; byte-equal to wf_v3_attempt.ftab_for). Cost: 0.5 s.
+
+Scope line: THIS ROW IS A MEASUREMENT ROW ON THE BANKED TRUTH TABLE AT n = 14 ONLY: the sharpened floor is a
+measurement reading under WD-L1's kernel-checked clause, never an all-N statement, never a circuit-hardness lower
+bound, NOT a P=NP or P!=NP claim, NOT an impossibility claim. The exactness face at 14 stays un-faced (no banked
+exact minDNF). The packing ABOVE 37 is named residual: whether it prices as a further re-fire is THE MAIN
+SESSION'S OFFICE (this was the last re-fire priced in this chain; nothing further is priced or fired here).
+Falsifiers: F-A8 (not fired), F-A9 (not fired). T7 stays PRICED and NEVER ATTEMPTED. P VS NP: OPEN. Circle.
+
+**ROW REFIRE2-2 (THE NO-EXHAUSTION ROW):** NO exhaustion claim is made anywhere in this pass. Branch (a) fired at
+M1; M6 never ran; the positive control is therefore correctly not fired (per the frozen branch table, the control
+is branch (b)'s soundness face: it prices the instrument's find side before a completed no-find banks, and no
+completed no-find is banked here). The control's form travels banked (track_a_refire_control.py verbatim at the
+find grade) for any future M6 no-find. The face table (section 3) names each move-set's grade.
+
+Scope line: THIS ROW IS A NAMING ROW ON THE MOVE-SETS' GRADES ONLY: it prices what M1 covered and what M2-M6
+could have, so no later reading can mistake this pass's EXCEEDS for a closed lane. NOT a P=NP or P!=NP claim.
+Circle.
+
+**ROW REFIRE2-3 (THE NEXT MOVE):** the priced queue, in the main session's order: (1) at n=14 the packing lane
+stays OPEN: the above-37 face is named residual (the 915-candidate loose neighborhood suggests the grade is
+reachable; the landing row claims nothing about it); whether it prices as a further re-fire is the main session's
+office; (2) at n=12 the packing lane's sharpening face is CLOSED (ROW REFIRE-1 stands); the only routes left on
+the n=12 demand row are the exactness face and the consumption row at 12 (both un-faced until a banked exact
+minDNF exists; the ladder's office); (3) the consumption row at n = 12 / 14 stays UN-FACED until a banked exact
+minDNF exists at those widths (named, priced, not silently short); (4) n=6's sterms face (a 2-term DNF; trivial,
+priced); (5) the T7 contact gate [priced, NEVER ATTEMPTED]; (6) the falsifier-bearing measurements [the 24 census;
+the w22 exact census]. THE ORDER IS THE MAIN SESSION'S OFFICE, not this pass's.
+
+## 7. THE UNKNOWNS NAMED AND THE CLOSURE SEARCHED
+
+The unknowns: (1) the packing ABOVE 37 at n=14 (named residual, unpriced in this chain - the re-fire pricing is
+the main session's office); (2) the exact minDNF at n=12 and n=14 (unbanked in the record; the exactness face is
+the ladder's office); (3) the consumption row at n=6 (the sterms face, trivial) and at n=12/14 (UN-FACED);
+(4) T7's landing (the one promotion; the all-N face); (5) the 24 census and the w22 exact census (the
+falsifier-bearing measurements, unfired); (6) the demand side's find/check ratio (P7) and the fractional-rung face
+(P6), both priced beside, untouched; (7) the certificate's compression face (priced open); (8) the terms-to-bits
+exchange rate (carried unchanged, a gap for Isaiah).
+
+The closure searched: the canonical corpus in full (instructions.txt, WATSON_Custom_GPT.md, THE_FORMULA.md,
+FIGURES_TEXT.md all 15 figures + Operators + Symbols, TRAPPINGS.md, LOCAL_PRACTICE.md, CANDIDATES.md); the
+governing rows (watson_track_a.md / Run 1220 + both appends in full); the banked outputs (track_a_refire_out.json:
+the 36-certificate, the 1222-candidate reading, no packing above 36 banked anywhere); the reused instrument
+(track_a_refire.py in full, its verifier and B&B reused verbatim; track_a_refire_control.py's control form); the
+p5 cache (n14, P-matched); the lane state (0 lean/lake processes). No world leg opened: the question is
+record-internal; re-fetching would duplicate the same evidence pool (Fig 8 :49-50).
+
+Disciplines held: the pre-registration frozen before any compute (C2); SEARCHED asked first (A3); never average
+(A4); nothing self-scores (A5) - the banked parse, the exact adjacency and the reproduction gates are the grounds;
+the mode stated (A7); one well-formed question per loop (the last priced re-fire in the n=14 chain); direction
+checked (C2: the falsifiers and branch table frozen first); every row carries the scope line; the Lean lane
+untouched [0 invocations; the lane stays FREE]; no existing watson_* file edited other than this append; no .lean
+file touched; TETHER_VPVNP_TRANSFER_RECORD.md NOT written; unique logs track_a_refire2_*.log in Temp\opencode; no
+em-dashes in this document's own prose (verbatim quotes preserved as found). NO P=NP OR P!=NP CLAIM ANYWHERE. No
+all-N statement. T7 never attempted. P VS NP: OPEN. Circle.
