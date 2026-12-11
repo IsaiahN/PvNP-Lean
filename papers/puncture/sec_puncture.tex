@@ -1,0 +1,104 @@
+% sec_puncture.tex - the self-difference and the Puncture Clause (Runs 1218, 1219)
+\section{What this paper is, and its grade}
+\label{sec:what}
+
+This paper is about one bit. The corridor's instrument assigns to each carrier $z$ a family of masks and reads nine scalar fields off that family. Two banked instruments have been reading the same family in two ways, and they disagree on exactly one element: the empty mask, which is the carrier's own point. One of them removes it. The other keeps it. At a carrier where $f(z) = 0$ the second one degenerates.
+
+The Puncture Clause is the design decision that resolves the disagreement, and this paper states it and the design facts around it.
+
+Everything in this paper is at one grade, and the grade is stated first because it governs every row: \textbf{design grade, record-relative, definitional}. These are claims about the instrument's own bookkeeping. The punctured-cube lemma is a lemma about definitions, never a claim about the mathematics. The existence of the object the instrument would be used to find remains unmeasured and unclaimed in both directions (Run 1218's D-F2, Fig 8 :39's rule that a searched closure is named and never assumed empty). No claim about $\mathrm{P}$ versus $\mathrm{NP}$ appears anywhere in this work. The run stamps are the record's: Run 1218 (the counterexample-bank pass that exposed the degeneration) and Run 1219 (\texttt{UP-CB-1}, the generalized instrument's design pass).
+
+\section{The found disagreement}
+\label{sec:disagreement}
+
+\begin{bankedverdict}[two banked instruments disagree on the self-difference; Run 1219]
+The corridor's certificate side (\texttt{wf\_v3\_attempt.py}, \texttt{min\_hit} at line 159 and \texttt{brute\_cube\_search} at line 179) \textbf{punctures} the empty difference set out of the family. The census core (\texttt{pack\_r\_fz1} $\to$ \texttt{minimal\_family\_bigint} $\to$ \texttt{ledger\_for}) \textbf{does not}: at a carrier with $f = 0$, \texttt{rint} bit $0$, which is $z$ itself, stays set, the minimal family collapses to $\{\emptyset\}$, and all four per-row assertions fire.
+\end{bankedverdict}
+
+The mechanism is worth stating exactly, because it is the whole subject. The difference family at $z$ is built from masks $\mask{sub}$ whose membership is decided by $f(z \oplus \mask{sub})$. For the empty mask, $z \oplus \emptyset = z$, so its membership is decided by $f(z)$ itself. On the accepted side $f(z) = 1$ and the empty mask is never a member, so nothing is visible. On the $f = 0$ side it is a member, it is a subset of everything, and the minimal family of a set that contains the empty mask is the empty mask alone.
+
+Run 1218's degeneration is precisely this one unpunctuated bit. Its structural finding is what makes the bit matter: the corridor's per-row verdict face is a \emph{closure function} of the banked fields (the verdict holds iff $\tau > \nu$, verified with zero violations over all $549{,}431$ \texttt{npz} rows). So the verdict face can never be the distinguishing face. The distinguishing face has to be the satisfiability face $f(z)$, and that is exactly the face the empty mask reads.
+
+\section{The clause}
+\label{sec:clause}
+
+\begin{definition}[the Puncture Clause; Run 1219]
+\[
+  \Rstar(z) \;=\; \{\ \text{nonempty masks } \mask{sub} \;:\; f(z \oplus \mask{sub}) = 0\ \},
+\]
+adopted uniformly on both sides of the instrument. The word \emph{puncture} names the removal of the empty mask: it is the one element whose membership would make the family depend on $f(z)$, and a nonempty mask always flips at least one bit, so $z \oplus \mask{sub} \ne z$ and $\Rstar(z)$ never reads $z$.
+\end{definition}
+
+The clause is a convention, not a theorem, and it is adopted because the two instruments must agree on what the family is before either can be compared. Nothing is imported: the design unifies the corridor's own instruments (Fig 6 :32's rule that the minimal instrument is improved from one already returning something, never built from a description).
+
+\section{The design facts}
+\label{sec:facts}
+
+\begin{bankedverdict}[the nine fields extend verbatim; Run 1219]
+All nine scalar fields, $\tau$, $\nu$, $s_1$, $H$, $m$, $k$, $\tau_{\mathrm{multi}}$, depth and $ub$, extend verbatim on $\Rstar$. The census-core change is \textbf{one operation}, clearing \texttt{rint}'s bit $0$, and it is a \textbf{no-op on the accepted side}, because there $f(z) = 1$ and the empty mask was never set. The extension is therefore exactly backward-compatible by construction (D-F3).
+\end{bankedverdict}
+
+Two identities extend as design-grade derivations: $s_1^{*} + H^{*} = \nu^{*}$ by the swap argument, and $\nu^{*} \le ub^{*}$ by counting. Both are derivations about the definitions, at the same grade as the lemma.
+
+\begin{scope}[one scoped delta]
+The $\tau$ cap \textbf{flags instead of raising}. The puncture can make $\tau^{*}$ reach $n$ at $f = 0$: if every unit vector's neighbour is a zero, all $n$ singletons are in $\Rstar(z)$, so any hitting set is all of $[n]$ and $\tau^{*} = n$. This is the only place the clause changes a scalar's range, and it is named rather than absorbed.
+\end{scope}
+
+\section{The circularization test}
+\label{sec:circular}
+
+The test exists because a field defined off a family that includes $z$ would let the instrument decide its own target, which is the [S1] field-determination obstruction. The clause closes it.
+
+\begin{theorem}[the punctured-cube lemma; design grade, record-relative; Run 1219]
+Every extended field is a function of $f$ on $\{0,1\}^n \setminus \{z\}$. Flipping $f(z)$ alone leaves every field invariant. Hence no field combination computes $\mathrm{SAT}(z)$ definitionally.
+\end{theorem}
+
+\begin{proof}[the mechanism, in one line]
+Each field is computed from $\Rstar(z)$ and the derived quantities above it. A mask in $\Rstar(z)$ is nonempty, so $z \oplus \mask{sub} \ne z$, so no membership test ever evaluates $f$ at $z$. Changing $f(z)$ changes no membership, hence no field.
+\end{proof}
+
+The conclusion is the useful one: the [S1] obstruction \textbf{cannot repeat at the extended side}, because the object that would repeat it, a field that reads $f(z)$, is not in the vocabulary. This is a statement about the definitions. It does not say that the instrument \emph{cannot} compute $\mathrm{SAT}$ by some other route, only that no combination of these fields does it definitionally.
+
+The test has teeth, and the record shows them: \textbf{D-F1 fired once on the pass's own first profile draft}. The $d = 0$ profile bin \emph{is} $f(z)$ itself. It was refused and banked, so the pass caught its own circular draft before banking it. A test that has never failed anything is a mood; this one failed the draft it was aimed at.
+
+\section{Permanently excluded}
+\label{sec:excluded}
+
+\begin{scope}[the excluded list; Run 1219]
+Four things are permanently excluded from the family: $f(z)$ itself, the verdict face, the accept anchor, and the $d = 0$ profile bin.
+\end{scope}
+
+Each is excluded for the same reason. The verdict face is a closure function of the banked fields (Run 1218), so it carries no information the others lack. The accept anchor and the $d = 0$ bin both read the point itself. Including any of them would reintroduce the dependence the puncture removes, and the exclusion list is part of the clause, not an afterthought.
+
+The field list was frozen before any re-pass banks.
+
+\section{What is one-sided, and what that costs}
+\label{sec:onesided}
+
+The clause is well-defined, and it is untested on the side that matters.
+
+\begin{scope}[every bank is one-sided; Runs 1218, 1219]
+There are \textbf{no $f = 0$ rows banked anywhere}: the censuses walk the accepted population of $\mathrm{SAT}_n$ only, and every bank is one-sided. At widths 20 to 22 the satisfied side exists only as counts and histograms, with no per-row YES verdict rows to pair against (CB-F2). Without a per-row re-bank of the satisfied side, the hunt stays blocked on the YES side regardless of any $f = 0$ pass. The existence of the distinguishing pairs is \textbf{unmeasured and unclaimed in both directions} (D-F2).
+\end{scope}
+
+One near-agreement form exists and is refused: 641 keys at width 19 agree on $(s_1, k, \nu, ub)$ while spanning the classes, and they are refused per CB-F1 because they differ on $\tau$, a named closure quantity. Agreement on the fields that are themselves closures is not a distinguishing pair.
+
+\section{The chain and the priced next steps}
+\label{sec:chain}
+
+\begin{bankedverdict}[the chain's state; Run 1219]
+\texttt{UP-CB-1} is \textbf{designed and priced, never built}. \texttt{UP-CB-2} is \textbf{unblocked and well-defined for the first time}, scoped two-sided: (2a) the $f = 0$ pass over populations from $4{,}204$ to $1{,}914{,}064$ with the banked anchors; (2b) the satisfied-side per-row re-bank at 20, 21 and 22, without which the hunt stays blocked at CB-F2 on the YES side; (2c) the optional witness completion. \texttt{UP-CB-3} is unchanged behind it.
+\end{bankedverdict}
+
+The fire decision is deferred until the 25 census lands, under the census-serial discipline. \texttt{UP-CB-2a} runs at width 13 first, on the $4{,}204$-carrier population, because that is the Puncture Clause's \textbf{first live test at census grade} and the cheapest falsifier-bearing cell. The choice is the record's, and the reason is the same discipline this paper has followed throughout: a clause is only worth its definition once something has been asked to break it.
+
+\section{The no-go's status}
+\label{sec:nogo}
+
+The no-go this instrument serves has two parts, and the puncture moves neither of them conclusively.
+
+\textbf{T-NG-closure} stays a derivation sketch (never claimed proved or false). Its checkability closer is now the honest row: what remains between the sketch and checkable certificate rows is \textbf{measurement, priced, not design}. The emptiness of the certificate map at every tested width is structural, not effort: the verdict face is field-determined, and the satisfiability face has no NO-side bank to read.
+
+\textbf{T-NG-all} is unchanged, stalled at \texttt{O-NG1a/b/c}; the design prices no lift.
+
+So the correct ledger line for this paper is narrow: it unified the instruments and it proved that the extended fields cannot decide the target definitionally. It did not move the no-go, and it did not find the pairs.

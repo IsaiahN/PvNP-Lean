@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black, citecolor=blue!60!black}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{measuredlaw}[theorem]{Measured Law}
+\newtheorem{bankedverdict}[theorem]{Banked Verdict}
+\newtheorem{scope}[theorem]{Scope}
+\newtheorem{falsifier}[theorem]{Falsifier}
+
+\newcommand{\Rstar}{R^{*}}
+\newcommand{\mask}[1]{\mathrm{#1}}
+
+\title{The Puncture Clause:\\ The Self-Difference Convention That Unifies the Corridor's Instruments}
+\author{Isaiah Nwukor\thanks{ORCID: 0009-0003-6738-0730. This is a design paper of the PvNP-Lean record, built on Run 1218 and Run 1219. The technical antecedent: \emph{A Machine-Verified Antichecker Ladder}, all-versions DOI \url{https://doi.org/10.5281/zenodo.25021289}. The programme synthesis: \emph{The Antichecker Ladder Program}, DOI \url{https://doi.org/10.5281/zenodo.25088894}. This is the first version of this paper, dated December 11, 2026. The full record, every run stamp cited below, is public: \url{https://github.com/IsaiahN/PvNP-Lean}. AI assisted; the thoughts and the discipline are the author's.}}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The corridor's instrument has been read two ways, and this paper is about the one-bit difference between them. Two banked instruments, the certificate side and the census core, were found to disagree on exactly one thing: the self-difference, the empty mask corresponding to the carrier's own point $z$. The certificate side punctures it out of the family; the census core does not, and at a carrier with $f(z) = 0$ the minimal family collapses to the empty set and every per-row assertion fires. This paper states the Puncture Clause that resolves the disagreement uniformly on both sides, $R^{*}(z) = \{\text{nonempty masks } \mask{sub} : f(z \oplus \mask{sub}) = 0\}$, and the design facts that follow: the nine scalar fields extend verbatim, the census-core change is one operation that is a no-op on the accepted side, two identities extend as design-grade derivations, one scoped delta is named, and the circularization test passes. That test is the punctured-cube lemma: every extended field is a function of $f$ on $\{0,1\}^n \setminus \{z\}$, so flipping $f(z)$ alone leaves every field invariant, and no field combination can compute $\mathrm{SAT}(z)$ definitionally. The lemma is \emph{definitional, design grade, and record-relative}: it says nothing about the mathematics, the existence of the distinguishing pairs remains unmeasured and unclaimed in both directions, and no claim about $\mathrm{P}$ versus $\mathrm{NP}$ appears anywhere in this work.
+\end{abstract}
+
+\input{sec_puncture}
+\input{sec_falsifiers}
+
+\end{document}

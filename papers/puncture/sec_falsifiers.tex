@@ -1,0 +1,26 @@
+% sec_falsifiers.tex - the falsifier table for the Puncture Clause design
+\section{The falsifier table}
+\label{app:falsifiers}
+
+Each row states the claim, the falsifier that would reverse it, and its state. The rows are the record's (Runs 1218, 1219); the run stamps are the ledger's.
+
+\begin{center}
+\begin{longtable}{@{}p{1.6cm}p{4.8cm}p{5.4cm}p{2.8cm}@{}}
+\toprule
+\textbf{row} & \textbf{the claim} & \textbf{the falsifier} & \textbf{the state} \\
+\midrule
+\endhead
+\texttt{D-F1} & no adopted field depends on $f(z)$ (the punctured-cube lemma) & a field whose value changes when $f(z)$ alone is flipped & \textbf{FIRED ONCE}, on the pass's own first profile draft (the $d = 0$ bin is $f(z)$), refused and banked \\
+\texttt{D-F2} & the distinguishing pairs' existence & a banked equal-vector pair differing on $f$ & \textbf{UNMEASURED, UNCLAIMED IN BOTH DIRECTIONS} (Fig 8 :39) \\
+\texttt{D-F3} & the extension is backward-compatible on the accepted side & a carrier where clearing \texttt{rint} bit $0$ changes a field & \textbf{NO-OP BY CONSTRUCTION} ($f(z) = 1$ there) \\
+\texttt{G-3} & the refusal form & the form firing & \textbf{DID NOT FIRE} \\
+\texttt{CB-F1} & near-agreement is not agreement & agreeing on $(s_1,k,\nu,ub)$ but differing on $\tau$ & \textbf{REFUSED} (641 keys at 19) \\
+\texttt{CB-F2} & the satisfied side has per-row YES verdicts & counts and histograms only & \textbf{FIRES}: the hunt is blocked on the YES side without 2b \\
+\texttt{FD-F1} & the pairs are findable by read from the banks & no banked pair at any tested width & \textbf{REFUTED AT THE BANK LEVEL}; its fallback re-prices the kill to check grade \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section*{Acknowledgment of limits}
+
+This paper is a design note. Its central lemma is definitional and record-relative: it shows that a family of fields built on a punctured cube cannot decide the point that was punctured out, which is a statement about the definitions and not about the difficulty of the problem they describe. The clause is untested on the side where it does work, because no bank exists there yet. The pairs whose existence would settle the question are unmeasured and unclaimed in both directions. The chain's next step is priced and not built. No claim about $\mathrm{P}$ versus $\mathrm{NP}$ appears anywhere in this work; $\mathrm{P}$ versus $\mathrm{NP}$ is open, the kernel is the arbiter, and every row carries its falsifier and its stamp.
