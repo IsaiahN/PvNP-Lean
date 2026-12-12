@@ -45,7 +45,8 @@ The formalized theorem's EXACT form, with falsifiers attached:
 - CC-F3 (the build overstates): VERDICT: GREEN. Every theorem is CONDITIONAL; the premise's truth
   is never claimed; the built statement is what banks.
 
-## 3. THE BUILT CORE (new module LeanReceipts/LeanReceipts/CryptomaniaChain.lean, 13,177 bytes)
+## 3. THE BUILT CORE (new module LeanReceipts/LeanReceipts/CryptomaniaChain.lean, 15,771 bytes
+after the Run 1272 documentation addition; 13,177 bytes at first landing)
 
 Consumed, kernel-checked, corridor-facing:
 
@@ -94,14 +95,38 @@ All nine delegate to upstream kernel-checked lemmas; nothing re-proved, redefine
   [4] World-profile sharpening travels: at the protocol grade the demand face is
   Minicrypt-leaning - the keys exist, THE TRAPDOOR IS WHAT'S ABSENT.
 
+- RUN 1272 ADDITION (the user's directive, applied post-landing, documentation only): the
+  NATURAL-SELECTION/DNA OWF EXAMPLE is carried in CryptomaniaChain.lean's module documentation
+  (lines 117-160) - the protocol-shape witness's eight-face mapping at the grade line:
+  [1] the forward map cheap and available (genotype -> phenotype -> fitness; breeding or
+  simulating gives the child from the parents); [2] the inverse expensive (a SEARCH, not a
+  lookup, from descendant or fossil); [3] the map many-to-one and lossy (recombination has no
+  inverse; the phenotype stochastic - even a perfect inverter returns A PREIMAGE, NOT THE
+  ANCESTOR); [4] the distribution exists (the population IS the average-case ensemble); [5] the
+  witness inherited (DNA the accumulated record; the lineage the only provenance surviving the
+  crossings); [6] the verifier cheap and separate (the environment checks the phenotype WITHOUT
+  reconstructing the genotype); [7] the adversary real and split (readaptation SUCCEEDS ON
+  FITNESS, FAILS ON PROVENANCE - two inversions, two verdicts); [8] the caveats the same as for
+  any crypto primitive (development's poly-time computability UNESTABLISHED; average-case
+  hardness UNPROVEN, as for RSA accumulators; the model PHYSICAL, not a Turing machine).
+  GRADE LINE: the example banks at the PROTOCOL-SHAPE GRADE and is NEVER evidence for the formal
+  premise; the caveats [face 8] ARE the formal grade's open faces; the two grades never merge
+  (Run 1232's fit check). MEANING FOR THE BUILT THEOREM: the example shows WHAT the formal
+  premise would be claiming if exhibited - a fixed, poly-time, average-case-hard instance of
+  what evolution runs concretely. No theorem statements changed; the audit unchanged
+  (re-verified: build4 GREEN, 17 audit lines, [propext, Classical.choice, Quot.sound],
+  no sorryAx; OLEAN newer than source).
+
 ## 5. THE AUDIT (the acceptance test) - OUTCOME
 
 Build: `lake build LeanReceipts.CryptomaniaChain` -> Build completed successfully (9613 jobs).
 LEAN mtime 12/12/2026 08:59:54Z; OLEAN mtime 12/12/2026 09:00:19Z (OLEAN NEWER than source:
-verified); re-run confirmed up-to-date, EXIT:0. Logs: chaincert_build1.log (the substrate's
-9613-module build + the first pass's two bug classes), chaincert_build2.log (all imports
-resolved; one proof-form error left), chaincert_build3.log (GREEN, full audit), chaincert_
-uptodate.log (idempotence).
+verified); re-run confirmed up-to-date, EXIT:0. POST-LANDING RUN 1272 REBUILD: source 15,771
+bytes, OLEAN 12:47:42Z newer than source 12:45:45Z, build4 GREEN, audit unchanged. Logs:
+chaincert_build1.log (the substrate's 9613-module build + the first pass's two bug classes),
+chaincert_build2.log (all imports resolved; one proof-form error left), chaincert_build3.log
+(GREEN, full audit), chaincert_uptodate.log (idempotence), chaincert_build4.log (the Run 1272
+documentation rebuild, audit unchanged).
 
 All SEVENTEEN audited theorems - the nine chain_* theorems and the eight consumed upstream
 lemmas they delegate to (exists_polyTime_preimage_solver, inNP_prefixPreimageLang,
