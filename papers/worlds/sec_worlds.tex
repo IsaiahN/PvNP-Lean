@@ -1,0 +1,70 @@
+% sec_worlds.tex - the field guide and where P vs NP falls
+\section{What this paper is, and its grade}
+\label{sec:what}
+
+This paper has two halves. The first is a field guide to Impagliazzo's five worlds, with the definitions stated carefully and the one question this paper was asked to answer: \emph{where does $\mathrm{P}$ versus $\mathrm{NP}$ fall in that map?} The second reads a machine-verified record through the map, under one law taken from the record itself: before reading anything through a frame, check whether the frame's defining relation maps onto an instrument the record owns.
+
+Every mapping in the second half is \textbf{read-grade}: a reading, never an identification, and never a world verdict. The record's own rows carry the scope line on every cell, and this paper carries it too: \textbf{no world is selected, eliminated, or ranked}. Where the record is in tension with a world, it is in tension at the tested band, and tension is never falsification. No claim about $\mathrm{P}$ versus $\mathrm{NP}$ appears anywhere in this work.
+
+The run stamps are the record's: Runs 1228 through 1234 for the world loops and the family-separation loop, with the supporting rows cited by number.
+
+\section{The five worlds at source}
+\label{sec:five}
+
+Impagliazzo's map (1995) is a case analysis of what the world could look like once we ask about \emph{average-case} hardness and cryptography rather than only worst-case decision. Five worlds, in increasing hardness:
+
+\begin{definition}[the five worlds]
+\begin{enumerate}
+\item \textbf{Algorithmica}: $\mathrm{P} = \mathrm{NP}$. Every NP problem is easy.
+\item \textbf{Heuristica}: $\mathrm{P} \ne \mathrm{NP}$, but NP is easy on average: every distributional problem in $\mathrm{DistNP}$ is in $\mathrm{AvgP}$, so hard instances exist but do not show up under any samplable distribution.
+\item \textbf{Pessiland}: NP is hard on average, but no one-way functions exist. Hardness is present and cannot be manufactured into cryptography.
+\item \textbf{Minicrypt}: one-way functions exist, but no public-key cryptography. Secret-key cryptography, signatures and pseudorandom generators are available.
+\item \textbf{Cryptomania}: public-key cryptography exists, so trapdoor structure is manufacturable.
+\end{enumerate}
+\end{definition}
+
+The worlds are ordered by hardness, and the ordering rests on three implications that are actually known: a public-key scheme gives a one-way function; a one-way function gives average-case hard NP problems (Impagliazzo's own result); and $\mathrm{P}=\mathrm{NP}$ makes all of NP easy, so it excludes every kind of hardness. Hence
+\[
+  \text{Cryptomania} \Rightarrow \text{Minicrypt} \Rightarrow \text{Pessiland} \Rightarrow \neg\text{Heuristica} \Rightarrow \neg\text{Algorithmica},
+\]
+where the arrow reads "the left entails the right's hardness level". The converse arrows are all unknown, which is the entire content of the map: we know the tower's floor, and we do not know which floor we stand on.
+
+\subsection{Where $\mathrm{P}$ versus $\mathrm{NP}$ falls}
+
+\begin{theorem}[the exact placement]
+$\mathrm{P}=\mathrm{NP}$ if and only if the world is Algorithmica.
+\end{theorem}
+
+\begin{proof}
+If $\mathrm{P}=\mathrm{NP}$ then every NP problem is easy, which is Algorithmica. If the world is Algorithmica then $\mathrm{P}=\mathrm{NP}$ by definition.
+\end{proof}
+
+So $\mathrm{P}$ versus $\mathrm{NP}$ is \textbf{the bottom line of the tower}, and nothing more. Every world above Algorithmica is a refinement of $\mathrm{P}\ne\mathrm{NP}$: they are distinguished by \emph{average-case} hardness (Heuristica or not) and by \emph{crypto structure} (one-way functions, then trapdoors). A proof that $\mathrm{P}\ne\mathrm{NP}$ would move us off the bottom floor and leave us in one of the four upper worlds, with no indication which. That is the single most important thing to understand about the map: \textbf{$\mathrm{P}$ versus $\mathrm{NP}$ is necessary for four worlds and sufficient for none of them}.
+
+\begin{scope}[what the map does not say]
+The five worlds are a case analysis of possibilities, not a partition proved to be exhaustive in any usable sense. Nothing known rules out Pessiland, and nothing known places us in Minicrypt rather than Cryptomania. "Which world do we live in" is open in the same way "$\mathrm{P}$ versus $\mathrm{NP}$" is open, and it is strictly more refined.
+\end{scope}
+
+\section{The fit law, checked first}
+\label{sec:fit}
+
+Before reading the record through the map, the check: does each world's defining relation map onto an instrument the record owns? The record's law (Run 1144's Addendum 3, cited by every loop) requires this check first, and the answer differs by world.
+
+\begin{center}
+\begin{longtable}{@{}p{2.2cm}p{4.6cm}p{4.6cm}p{2.6cm}@{}}
+\toprule
+\textbf{world} & \textbf{the defining relation} & \textbf{the record's nearest instrument} & \textbf{the fit} \\
+\midrule
+\endhead
+Algorithmica & one quantifier over all problems: $\mathrm{P} = \mathrm{NP}$ & the per-width ladder (worst-case DNF lower bounds); no class-separation instrument & \textbf{partial}, the all-$n$ face unmeasured \\
+Heuristica & a quantifier over \emph{all samplable distributions} & one distribution (the corridor's own population) & \textbf{fails at the quantifier} \\
+Pessiland & average-case hardness \emph{and} no one-way functions & the fail shares (population statistics); no OWF instrument & \textbf{half}, the OWF face unmeasured \\
+Minicrypt & one-way functions exist & two OWF-\emph{analogues} at the band (the find/check asymmetry, the find-side targeting) & \textbf{shape only} \\
+Cryptomania & trapdoor structure & the trapdoor hunt (absence thrice-named, closure-relative) & \textbf{shape only} \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+The pattern is not accidental. The record's instruments are finite-band census instruments over one family, and every world's defining relation is a quantifier over an unenumerated population: all problems, all distributions, all widths, all adversaries. That mismatch is the frame-ground mismatch law, and it is why the second half of this paper can only produce a \emph{profile} and never a placement.
+
+One line from the record states the principle in its own words: \emph{a finite-band measurement cannot decide an all-$N$ question} (Run 1229). The map is read at the band, and every row says so.
