@@ -2,6 +2,10 @@
 
 Mode: **grounded** (the kernel settles every instance below; both modules are PROTOCOL objects, never complexity claims). One well-formed question, unbundled into its two pre-registered builds; the builds stay separate.
 
+## THE IDENTIFIER CORRECTION (Run 1312, carried 2026-12-12)
+
+Run 1312 renamed the Lean lane's tcslib identifiers (the .lean files carried there; the module name itself by Run 1310: `LeanReceipts.OracleGround` -> `LeanReceipts.AnchorGround`). The rows below spell the OLD identifiers as the lane stood at this run's landing; each now reads: `OracleGround` -> `AnchorGround`, `OracleAns` -> `AnchorAns`, `Oracle` -> `Anchor`, `Oracle2` -> `Anchor2`, `oracleOf2` -> `anchorOf2`, `OracleTM` -> `FrameTM`, `OCfg` -> `FrameCfg`, `oracleRefuse` -> `anchorRefuse`. The olean stamps named `OracleGround ...` below are the PRE-RENAME measurements, never falsified: the current stamp is AnchorGround.olean 489,480 B (940bcdee7cb71ec3, Run 1312's olean table; 489,168 B / d81132887e38b545 at Run 1310). Any tcslib `Turing.OracleTM` citation and any external literature "Oracle" title are PROVENANCE and stay verbatim. No history row's text altered - the corrections are this dated row. (The doc-side vocabulary sweep, 2026-12-12: watson_docvocab.md + docvocab_out.json.) Nothing here is, or supports, a P-versus-NP claim. P VS NP: OPEN.
+
 ## THE ONE QUESTION (the orchestrator's order, carried verbatim)
 
 [BUILD 1] DOES THE REFUSE-ROUTE'S COMPOSITION PRESERVE BOTH FACES - the refuse appends [provenance persists] AND the rightness face stays externally stated [the kernel's verdict on the refused claim is NOT derivable from the appended record] - the composition row's theorem at the corridor's standard; [BUILD 2] WHAT IS NEGATION'S ACTIONS-FACE PRICE in the record's own metering [the find side's cost for the refutation's target - E3's price form applied to the negation's choice]?

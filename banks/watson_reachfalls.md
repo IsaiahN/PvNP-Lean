@@ -2,6 +2,10 @@
 
 Loop: the orchestrator's fire (Run 1299's named next move, BUILD 3). Mode: grounded (the kernel settles every instance; the module is a PROTOCOL, never a complexity claim). The no-claim check clean: nothing here is, or supports, a P-versus-NP claim. P VS NP: OPEN.
 
+## THE IDENTIFIER CORRECTION (Run 1312, carried 2026-12-12)
+
+Run 1312 renamed the Lean lane's tcslib identifiers (the .lean files carried there; the module name itself by Run 1310: `LeanReceipts.OracleGround` -> `LeanReceipts.AnchorGround`). The rows below spell the OLD identifiers as the lane stood at this run's landing; each now reads: `OracleGround` -> `AnchorGround`, `OracleAns` -> `AnchorAns`, `Oracle` -> `Anchor`, `Oracle2` -> `Anchor2`, `oracleOf2` -> `anchorOf2`, `OracleTM` -> `FrameTM`, `OCfg` -> `FrameCfg`, `oracleRefuse` -> `anchorRefuse`. The olean stamps named `OracleGround ...` below are the PRE-RENAME measurements, never falsified: the current stamp is AnchorGround.olean 489,480 B (940bcdee7cb71ec3, Run 1312's olean table; 489,168 B / d81132887e38b545 at Run 1310). Any tcslib `Turing.OracleTM` citation and any external literature "Oracle" title are PROVENANCE and stay verbatim. No history row's text altered - the corrections are this dated row. (The doc-side vocabulary sweep, 2026-12-12: watson_docvocab.md + docvocab_out.json.) Nothing here is, or supports, a P-versus-NP claim. P VS NP: OPEN.
+
 ## THE ONE QUESTION
 
 CAN THE REACH-FALLS FACE BE DERIVED IN LEAN AT THE CORRIDOR'S STANDARD - the theorem: the REFUSAL of a claim REMOVES THE STANDING of the claim's downstream compositions, DERIVED from the append-only transition + the closure's structure, NOT STIPULATED - the reach-falls theorem's derivation face: the reach's fall follows from the record's non-deletion + the refusal's append + the closure's composition rules?

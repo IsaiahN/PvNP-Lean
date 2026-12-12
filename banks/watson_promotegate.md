@@ -2,6 +2,10 @@
 
 Mode: grounded (the kernel settles every theorem below; the module is a PROTOCOL object, never a complexity claim). Lane discipline: leanprover/lean4:v4.36.0; lake replay clean; 0 of 4 concurrent leans at open and at close; unique logs promotegate_*.log in Temp\opencode; no existing watson_* or posts file edited; no .lean outside the new module touched (the external probe script scripts/PrintAxPromoteGate.lean is NEW, the lane's standing PrintAx* pattern).
 
+## THE IDENTIFIER CORRECTION (Run 1312, carried 2026-12-12)
+
+Run 1312 renamed the Lean lane's tcslib identifiers (the .lean files carried there; the module name itself by Run 1310: `LeanReceipts.OracleGround` -> `LeanReceipts.AnchorGround`). The rows below spell the OLD identifiers as the lane stood at this run's landing; each now reads: `OracleGround` -> `AnchorGround`, `OracleAns` -> `AnchorAns`, `Oracle` -> `Anchor`, `Oracle2` -> `Anchor2`, `oracleOf2` -> `anchorOf2`, `OracleTM` -> `FrameTM`, `OCfg` -> `FrameCfg`, `oracleRefuse` -> `anchorRefuse`. The olean stamps named `OracleGround ...` below are the PRE-RENAME measurements, never falsified: the current stamp is AnchorGround.olean 489,480 B (940bcdee7cb71ec3, Run 1312's olean table; 489,168 B / d81132887e38b545 at Run 1310). Any tcslib `Turing.OracleTM` citation and any external literature "Oracle" title are PROVENANCE and stay verbatim. No history row's text altered - the corrections are this dated row. (The doc-side vocabulary sweep, 2026-12-12: watson_docvocab.md + docvocab_out.json.) Nothing here is, or supports, a P-versus-NP claim. P VS NP: OPEN.
+
 ## THE ONE QUESTION
 
 CAN THE PROMOTE GATE BUILD AT THE CORRIDOR'S STANDARD - the promote operation WITH the standing conjunct in its domain [the promoted atom carries its originating term's refusal: the promote's acceptance condition includes the originating term's standing check] - SUCH THAT THE BYPASS WITNESS FAILS UNDER THE BUILT GATE [seam_bypass_witness's composition: the promote that would accept a refuse-refused claim WITHOUT the standing conjunct is REFUSED by the built gate WITH it - the falsifier's face: the gate closes the bypass]?

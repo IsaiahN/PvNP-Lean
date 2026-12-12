@@ -2,6 +2,10 @@
 
 Mode: grounded (the kernel settles every theorem below; the module is a PROTOCOL object, never a complexity claim). Lane discipline: leanprover/lean4:v4.36.0; lake replay clean; 0 of 4 concurrent leans at open, 0 at close; unique logs reachfalls_chain_*.log in Temp\opencode; no existing watson_* or posts file edited; no .lean outside the new module touched.
 
+## THE IDENTIFIER CORRECTION (Run 1312, carried 2026-12-12)
+
+Run 1312 renamed the Lean lane's tcslib identifiers (the .lean files carried there; the module name itself by Run 1310: `LeanReceipts.OracleGround` -> `LeanReceipts.AnchorGround`). The rows below spell the OLD identifiers as the lane stood at this run's landing; each now reads: `OracleGround` -> `AnchorGround`, `OracleAns` -> `AnchorAns`, `Oracle` -> `Anchor`, `Oracle2` -> `Anchor2`, `oracleOf2` -> `anchorOf2`, `OracleTM` -> `FrameTM`, `OCfg` -> `FrameCfg`, `oracleRefuse` -> `anchorRefuse`. The olean stamps named `OracleGround ...` below are the PRE-RENAME measurements, never falsified: the current stamp is AnchorGround.olean 489,480 B (940bcdee7cb71ec3, Run 1312's olean table; 489,168 B / d81132887e38b545 at Run 1310). Any tcslib `Turing.OracleTM` citation and any external literature "Oracle" title are PROVENANCE and stay verbatim. No history row's text altered - the corrections are this dated row. (The doc-side vocabulary sweep, 2026-12-12: watson_docvocab.md + docvocab_out.json.) Nothing here is, or supports, a P-versus-NP claim. P VS NP: OPEN.
+
 ## THE ONE QUESTION
 
 CAN THE REACH-FALLS CHAIN'S THREE RESIDUAL FACES BUILD AT THE CORRIDOR'S STANDARD - [1] the deep-sub-term enumeration [the fall at every composition depth through the refused term]; [2] the run-level fold [the refusal's persistence across an arbitrary ground-step sequence]; [3] DB2's settle-seam PRICED [the promote map's relation to the refuse operation - priced, not built]?

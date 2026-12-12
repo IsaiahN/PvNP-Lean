@@ -14,6 +14,10 @@ AnchorGround.lean - the module NAME and the header VOCABULARY carried, the
 IDENTIFIERS left as the priced separate mechanical order. THIS LOOP IS THAT
 ORDER.
 
+## THE DOC-SIDE CLOSURE (the Run 1312 known unknown, closed 2026-12-12)
+
+The known unknown below ("whether any doc-side watson_* file references `Tether.Oracle*` was NOT surveyed") is CLOSED by the doc-side vocabulary sweep, 2026-12-12. The census (regex + word-boundary over the decode tree; the .lean files, TETHER_VPVNP_TRANSFER_RECORD.md and the generated site pages excluded): 7 doc-side banks carry old-identifier sites - twoanchors, reachfalls, reachfalls_chain, promotegate, db2remainders, composition_actions, and this file - plus 7 companion _out.json receipts; each now carries a dated-correction row (md) or an additive dated field (json) per the Run 1310 precedent, nothing rewritten in place. The remaining `Oracle` sites are class C (the tcslib `Turing.OracleTM` citations, provenance; the external literature titles: Baker-Gill-Solovay, the quantum-oracle corpus titles, the fetched TR26-052 text) and class D (history rows, byte-gates, olean stamps) - verbatim, untouched. No history row's text altered. Landing: watson_docvocab.md + docvocab_out.json. Nothing here is, or supports, a P-versus-NP claim. P VS NP: OPEN.
+
 ## The mapping (applied)
 
 | Old (tcslib/Lean identifier) | New (the Tether's term) | Carries |
