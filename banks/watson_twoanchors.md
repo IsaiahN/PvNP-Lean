@@ -2,6 +2,10 @@
 
 Mode: grounded (the kernel settles every instance below; both modules are PROTOCOL objects, never complexity claims). One well-formed question: CAN THE TWO LEAN-CARRYABLE ANCHORS BUILD INTO THE CORRIDOR'S LANE AT THE CORRIDOR'S STANDARD.
 
+## THE RENAME CORRECTION (the user's ruling, carried 2026-12-12)
+
+ORACLE IS NOT THE RIGHT TITLE FOR ANYTHING THE TETHER DOES. Module A RENAMED: `OracleGround.lean` -> `AnchorGround.lean` (module `LeanReceipts.AnchorGround`); the module's DOCUMENTATION vocabulary corrected to the Tether's own terms: THE ANCHOR (whatever settles the question and does not update on any frame's opinion of it; NON-NEGOTIABLE, Fig 2 :35 + LEGITIMATE, Fig 2 :36), THE GROUND (the plainer name for the same object, Symbols :102-106), THE CHANNEL ("the ground does not decay, the channel does", Fig 10 :24 - the `refuse` answer is THE CHANNEL'S DECAY FACE, not an error), THE SEAT'S OFFICE (keep the anchor reachable, Fig 10 :28-29; route what crosses; rule and record with provenance, Fig 10 :62-66); the ZERO-KNOWLEDGE CONDITION carried at the opacity's site (the maintainer's ignorance IS the verification's soundness, Fig 10 :42-43 + :84). THE TYPE'S CONTENT UNCHANGED (the three-answer face, the opacity, the non-deletion composition all stand); the identifiers keep the formalism's names (the vocabulary map carried in the module's header; an identifier-rename pass is a separate mechanical order, priced, not ordered here). THE OLEAN RE-VERIFIED after the rename: AnchorGround.olean 489168 B (d81132887e38b545), RoleSeparation.olean 575720 B (44310abb4cba9436 - its cross-reference corrected too); the external audit re-run against the renamed oleans: 38 probed = 24 [propext] + 14 axiom-free, 0 dirty, 0 errors - THE AUDIT'S FACE UNCHANGED. The tcslib formalism is now carried as the TYPE'S FORM, never the title.
+
 ## THE SEARCHED RESULT FIRST (A3)
 
 - The lane at open: no lean/lake worker running (0 of the 4-lean cap; UP-CB-2b co-resident is not a lean lane).
@@ -14,7 +18,7 @@ Stated verbatim in both module headers before any theorem: Module A's shape (the
 
 ## THE ADJUDICATION: BRANCH (a) FIRES - BOTH ANCHORS BUILD CLEAN
 
-### ANCHOR 1 - OracleGround.lean (LeanReceipts/LeanReceipts/, namespace Tether)
+### ANCHOR 1 - AnchorGround.lean (LeanReceipts/LeanReceipts/, namespace Tether; named OracleGround.lean at the landing, renamed per the user's correction - the type's content unchanged, the audit's face unchanged)
 
 - `OracleAns` (yes | no | refuse): the third answer state is an EXPLICIT constructor - `three_distinct`, `exhaustive` (OA-F2: never silently total).
 - `Oracle Sigma := List Sigma -> OracleAns`: the opaque face - the yes-set is an arbitrary A subset-of Sigma*, carried never constructed, never decided; NO operation beyond the query application; NO theorem certifies any oracle output (OA-F1; the type IS the face: relativization as a theorem).
@@ -33,8 +37,8 @@ Stated verbatim in both module headers before any theorem: Module A's shape (the
 
 ## THE LANDING (the corridor's standard, all faces)
 
-- ONE lake invocation: `lake +leanprover/lean4:v4.36.0 build LeanReceipts.TetherCore LeanReceipts.OracleGround LeanReceipts.RoleSeparation` - exit 0, no sorry anywhere.
-- THE OLEANS VERIFIED fresh-on-disk (magic `olea`, sha256 16-hex prefixes): TetherCore.olean 996640 B (7aa875e2b5f71643), OracleGround.olean 485392 B (c0584a633087f888), RoleSeparation.olean 575616 B (0325d1d4891c5f36).
+- ONE lake invocation: `lake +leanprover/lean4:v4.36.0 build LeanReceipts.TetherCore LeanReceipts.OracleGround LeanReceipts.RoleSeparation` - exit 0, no sorry anywhere. (RE-RUN after the rename as `lake +leanprover/lean4:v4.36.0 build LeanReceipts.AnchorGround LeanReceipts.RoleSeparation` - exit 0, no sorry; the stale OracleGround olean artifacts removed from the build tree.)
+- THE OLEANS VERIFIED fresh-on-disk (magic `olea`, sha256 16-hex prefixes): TetherCore.olean 996640 B (7aa875e2b5f71643), OracleGround.olean 485392 B (c0584a633087f888), RoleSeparation.olean 575616 B (0325d1d4891c5f36). (After the rename: AnchorGround.olean 489168 B (d81132887e38b545), RoleSeparation.olean 575720 B (44310abb4cba9436).)
 - THE AXIOM AUDIT, external probe importing BOTH modules against the emitted oleans (38 theorems probed): 14 axiom-free + 24 [propext]; 0 sorryAx; 0 Classical.choice; 0 Quot.sound; 0 errors. The corridor standard ([propext, Quot.sound] or cleaner) is MET with margin.
 - Discipline held: imports first; NEW modules only (OracleGround.lean, RoleSeparation.lean); no existing .lean edited; TETHER_VPVNP_TRANSFER_RECORD.md untouched; unique logs twoanchors_*.
 
