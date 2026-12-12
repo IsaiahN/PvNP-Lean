@@ -2,10 +2,11 @@
 # Prints one GO/HOLD line for the paper heartbeat. No writes.
 # The paper cadence is DAILY, gated on real progress:
 #   GO   when at least 24 hours have passed since the last mint
-#        AND at least 10 counted run-lines have landed since that mint.
+#        AND at least 10 new run-lines have landed since that mint.
 #   HOLD otherwise, with the numbers in the line.
-# So a quiet day does not mint a thin version, and a busy day still waits
-# for the daily boundary rather than publishing several times.
+# The progress counter is the ledger's MAX RUN NUMBER minus the baseline
+# (corrected 2026-12-12: a row COUNT drifts when collision rows are relabeled,
+# which once produced new=-5; the max run number is stable under relabels).
 
 $repo = 'C:\Users\Admin\Desktop\decode\PvNP-Lean'
 $ledger = Join-Path $repo 'record\TETHER_VPVNP_TRANSFER_RECORD.md'
@@ -14,14 +15,14 @@ $latFile = Join-Path $repo 'record\scripts\zenodo_latest.txt'
 
 if (-not (Test-Path $ledger)) { Write-Output 'HOLD no-ledger'; exit 0 }
 
-$count = 0
+$max = 0
 foreach ($l in [System.IO.File]::ReadLines($ledger)) {
-  if ($l -cmatch '^RUN (\d+[a-z]?)\s*-?\s*') { $count++ }
+  if ($l -cmatch '^RUN (\d+) ') { $v = [int]$Matches[1]; if ($v -gt $max) { $max = $v } }
 }
 
 $base = 0
 if (Test-Path $baseFile) { [int]::TryParse((Get-Content $baseFile -TotalCount 1).Trim(), [ref]$base) | Out-Null }
-$newRuns = $count - $base
+$newRuns = $max - $base
 
 # last mint age: paper_last_mint.txt is written by zenodo_mint.ps1 on success
 $hours = 9999
@@ -38,11 +39,11 @@ $rec = ''
 if (Test-Path $latFile) { $rec = (Get-Content $latFile -TotalCount 1).Trim() }
 
 if ($hours -lt 24) {
-  Write-Output ("HOLD cooldown new=$newRuns count=$count base=$base hours=$hours rec=$rec")
+  Write-Output ("HOLD cooldown new=$newRuns max=$max base=$base hours=$hours rec=$rec")
   exit 0
 }
 if ($newRuns -lt 10) {
-  Write-Output ("HOLD thin-day new=$newRuns count=$count base=$base hours=$hours rec=$rec")
+  Write-Output ("HOLD thin-day new=$newRuns max=$max base=$base hours=$hours rec=$rec")
   exit 0
 }
-Write-Output ("GO daily new=$newRuns count=$count base=$base hours=$hours rec=$rec")
+Write-Output ("GO daily new=$newRuns max=$max base=$base hours=$hours rec=$rec")

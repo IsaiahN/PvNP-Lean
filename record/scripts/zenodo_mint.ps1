@@ -117,9 +117,9 @@ if (-not $recId) { $recId = $draftId }
 Set-Content -Path $latestFile -Value $recId
 Set-Content -Path (Join-Path $repo 'record\scripts\paper_last_mint.txt') -Value (Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') -NoNewline
 try {
-  $cnt = 0
-  foreach ($l in [System.IO.File]::ReadLines((Join-Path $repo 'record\TETHER_VPVNP_TRANSFER_RECORD.md'))) { if ($l -match '^RUN\s+(\d+[a-z]?)') { $cnt++ } }
-  Set-Content -Path (Join-Path $repo 'record\scripts\paper_baseline.txt') -Value $cnt -NoNewline
+  $mx = 0
+  foreach ($l in [System.IO.File]::ReadLines((Join-Path $repo 'record\TETHER_VPVNP_TRANSFER_RECORD.md'))) { if ($l -cmatch '^RUN (\d+) ') { $v = [int]$Matches[1]; if ($v -gt $mx) { $mx = $v } } }
+  Set-Content -Path (Join-Path $repo 'record\scripts\paper_baseline.txt') -Value $mx -NoNewline
 } catch { Log 'baseline update failed' }
 Log ('published: doi=' + $doi + ' rec=' + $recId + ' md5=' + $sha)
 Write-Output ("published doi=" + $doi + " record=" + $recId + " md5=" + $sha)
