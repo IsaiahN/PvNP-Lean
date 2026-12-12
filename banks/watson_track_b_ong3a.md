@@ -71,7 +71,9 @@ The instrument: scripts/ong3a_ladder.py (one width per invocation; the punctured
 | 18 | 137,528 (137,528) | 124,616 (124,616) | TRUE | TRUE (262,144 = 2^18) | 458.5 | 0 | 0 | 0 | 4,566.0 | 124,616/124,616 | 0 | 0 | 0 | 0 |
 | 19 | [PENDING-19-ANCHORS] | | | | | | | | | | | | | |
 
-Every width: UP-F1w DISCHARGED (the anchors reproduce the banked rows; the accepted one-pass is the anchor's own form, a backward-compatibility measurement, not a re-census); UP-F4w DISCHARGED (identity-vs-computed divergences 0 over every accepted row at every width); UP-F2w UNFIRED (the puncture repairs the degeneration at every f = 0 carrier at every width; the four asserts plus R-integrity and the center-bit membership check silent on every row both sides); the tau cap NEVER FIRED through the widths measured; the fallback NEVER FIRED; the all-zero shape (R* empty) NEVER OBSERVED at any width through the widths measured.
+RECORD BLEMISH, NAMED (never smoothed, TRAPPINGS A8/B15's class): the bank ong3a_out.json's accepted_one_pass.elapsed_s field was computed at the final out-dict's construction, so it includes the f = 0 pass's time at every width; the LOG lines carry the correct per-pass values, and this table uses the log values. The f0_pass elapsed fields are unpolluted.
+
+Every width: UP-F1w DISCHARGED (the anchors reproduce the banked rows; the accepted one-pass is the anchor's own form, a backward-compatibility measurement, not a re-census); UP-F4w DISCHARGED (identity-vs-computed divergences 0 over every accepted row at every width); UP-F2w UNFIRED (the puncture repairs the degeneration at every f = 0 carrier at every width; the four asserts plus R-integrity and the center-bit membership check silent on every row both sides); the tau cap NEVER FIRED at any width (0 rows, both sides, through 19 - the tau* = n shape the design named reachable stays UNOBSERVED in every tested population); the fallback NEVER FIRED; the all-zero shape (R* empty, the unique-UNSAT-point carrier) NEVER OBSERVED at any width through 19.
 
 ### 4.2 THE PER-WIDTH MATCH TABLE (the pass's deliverable)
 
@@ -83,7 +85,7 @@ Every width: UP-F1w DISCHARGED (the anchors reproduce the banked rows; the accep
 | 16 | 138 | 658 | 68 | 41,823 | 9,074 (28.4 pc) | 541 (1.6 pc) | z=62784, z'=62760, (6,18,12,11,5,11,5,0,11) |
 | 17 | 191 | 1,100 | 102 | 106,777 | 12,174 (19.3 pc) | 1,000 (1.5 pc) | z=95121, z'=87507, (6,19,13,10,4,10,4,0,11) |
 | 18 | 291 | 1,772 | 170 | 281,415 | 31,894 (25.6 pc) | 2,206 (1.6 pc) | z=251138, z'=251720, (6,25,19,12,6,12,6,0,12) |
-| 19 | [PENDING-19-MATCH] | | | | | | |
+| 19 | 404 | 2,807 | 221 | 627,173 | 36,719 (14.9 pc) | 4,114 (1.5 pc) | z=470592, z'=350035, (6,27,21,12,6,12,6,0,12) |
 
 The near-miss probe returned the minimum differing-field count 0 at EVERY width measured (moot at every width: exact matches exist); the full shared-class structure is banked per width with complete z-lists both sides, so every pair is recoverable from the bank.
 
@@ -97,7 +99,7 @@ The near-miss probe returned the minimum differing-field count 0 at EVERY width 
 | 16 | {0: 61, 1: 7} | {0: 41,769, 1: 54} | [0, 1] | [0, 1] |
 | 17 | {0: 85, 1: 17} | {0: 106,523, 1: 254} | [0, 1] | [0, 1, 2] |
 | 18 | {0: 127, 1: 43} | {0: 280,312, 1: 1,103} | [0, 1, 2] | [0, 1, 2] |
-| 19 | [PENDING-19-DEPTH] | | | |
+| 19 | {0: 147, 1: 73, 2: 1} | {0: 622,738, 1: 4,434, 2: 1} | [0, 1, 2] | [0, 1, 2] |
 
 THE ANSWER'S SHAPE: the shared set does NOT stay depth-zero. At 13 and 14 every shared vector carries depth = 0; FROM 15 ONWARD the accepted side's depth-1 deficit structure ENTERS the shared classes (5 shared depth-1 classes and 18 depth-1 pairs at 15, growing to 43 classes and 1,103 pairs at 18); depth-2 exists in both populations at 18 yet enters NO shared class through the widths measured.
 
