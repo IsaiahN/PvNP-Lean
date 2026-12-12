@@ -35,9 +35,34 @@ The full frozen block is in the log (symfn_*.log, Temp/opencode); the operative 
 - **Route A (the registered hash form):** for each z in A_n, the canonical table of sat_z (f_n(z XOR x) over all x, packed to 2^(n-3) bytes) is SHA256-fingerprinted; the hash groups are the candidate classes; SY-F2 discharges by direct table comparison inside every group.
 - **Route B (the exact instrument, SY-F2's verification arm at full width):** Sym(f_n) computed exactly, two-stage: a sampled filter (any true element of Sym passes EVERY filter step, so nothing true is lost), then every survivor verified against the FULL 2^n table. The classes then follow as cosets. Route A x Route B cross-check at every width where both fired (two instruments, one object, Fig 2's independence purchase).
 
-## 4. THE RESULTS (per width; RESULTS SECTION COMPLETED AFTER THE RUN LANDED)
+## 4. THE RESULTS (per width; never averaged, SY-F3)
 
-<!-- RESULTS_PLACEHOLDER -->
+The pass ran one serial process, the pre-registration frozen in the log before any hash fired (symfn_20261212_112548.log; the two aborted earlier launches symfn_20261212_112429/112537 kept, never erased). Every width's A1 anchor matched the banked row before anything was read (SY-F1's face). Route A fired at 13..19 (the registered range); 20..22 measured by Route B only (the declared extension). Route A x Route B: MATCH at every width where both ran; 0 SHA-false collisions anywhere (SY-F2).
+
+| n | A1 accepted (match) | ftab instrument (s, priced) | Route B: \|Sym(f_n)\| (samples, guard) | Branch | Fiber classes | Route A: classes / largest / nontrivial / sha-false (hash s + verify s) | A x B |
+|---|---|---|---|---|---|---|---|
+| 13 | 3,988 (TRUE) | 0.03 | 1 (2,081, False) | (b) | 3,988 singletons | 3,988 / 1 / 0 / 0 (0.18 + 0.15) | MATCH |
+| 14 | 8,124 (TRUE) | 0.06 | 1 (2,353, False) | (b) | 8,124 singletons | 8,124 / 1 / 0 / 0 (0.63 + 0.58) | MATCH |
+| 15 | 16,554 (TRUE) | 0.13 | 1 (2,522, False) | (b) | 16,554 singletons | 16,554 / 1 / 0 / 0 (2.46 + 2.49) | MATCH |
+| 16 | 33,609 (TRUE) | 0.24 | 1 (2,596, False) | (b) | 33,609 singletons | 33,609 / 1 / 0 / 0 (10.2 + 9.87) | MATCH |
+| 17 | 68,048 (TRUE) | 0.50 | 1 (2,653, False) | (b) | 68,048 singletons | 68,048 / 1 / 0 / 0 (38.49 + 33.62) | MATCH |
+| 18 | 137,528 (TRUE) | 1.01 | 1 (2,672, False) | (b) | 137,528 singletons | 137,528 / 1 / 0 / 0 (197.23 + 181.27) | MATCH |
+| 19 | 277,778 (TRUE) | 2.04 | 1 (2,679, False) | (b) | 277,778 singletons | 277,778 / 1 / 0 / 0 (799.23 + 715.40) | MATCH |
+| 20 | 560,749 (TRUE) | 4.08 | 1 (2,688, False) | (b) | 560,749 singletons | OUT_OF_REGISTERED_RANGE | n/a |
+| 21 | 1,131,324 (TRUE) | 8.36 | 1 (2,688, False) | (b) | 1,131,324 singletons | OUT_OF_REGISTERED_RANGE | n/a |
+| 22 | 2,280,240 (TRUE) | 17.04 | 1 (2,694, False) | (b) | 2,280,240 singletons | OUT_OF_REGISTERED_RANGE | n/a |
+
+**THE ADJUDICATION: BRANCH (b) FIRES AT ALL TEN MEASURED WIDTHS.** Sym(f_n) = {0} at every measured width 13..22: no nonzero translation preserves the corridor's satisfaction predicate. Any nontrivial orbit at any measured width: NONE.
+
+**D3 (the structure named):** the translation-invariance's structure is EMPTY at every measured width. The co-classed difference set Sym(f_n) \\ {0} is the empty set: there is NO z XOR z' (nonzero) that preserves the predicate; the equivalence relation on A_n IS equality; the largest class's size is 1 at every width; the nontrivial orbits' count is 0 at every width. The Route-A hash groups confirmed the same face independently (3,988..277,778 groups, every one a singleton, 0 unverified collisions).
+
+**D4 (the GP-map's fiber face, the measured form):** z |-> sat_z is INJECTIVE on the accepted population A_n at every measured width 13..22. The GP-map's fiber partition on the genotype side is therefore the DISCRETE partition: the fibers' nonemptiness holds by construction (banked), and their MULTIPLICITY - when GP_n(z) = {C : eval_C = sat_z} holds more than one circuit - lives INSIDE each fiber (multiple circuits computing one predicate), NEVER across genotypes. Run 1303's "the fiber partition refines the corridor's measured tie partition" holds at its minimum form: singleton fibers refine any partition trivially, and the count-level necessary condition holds at 20 (560,749 singleton fiber classes vs the banked 4,483 tie vectors, largest tie class 163,232; the tie coarsening 560,749 -> 4,483 is bought by the nine frozen fields' vectors, never by predicate-sharing). The membership-level refinement is Run 1303's banked claim, not re-measured here.
+
+**THE COMMITTED DIRECTION, ADJUDICATED (C2/B8):** the expectation committed before the run (branch (b) at every width) HELD. The expectation is not evidence and scores nothing (A5): the confirmation is the measurement (two instruments, one object, MATCH at 13..19), and the branch table was frozen refusable in both directions before the fire.
+
+**THE LEDGER (measured, the two currencies held apart, Fig 12 :125-126):** bits: the tables hashed, 3,988..277,778 tables of 2^(n-3) bytes at 13..19 (Route A's form). Actions: Route A hash+verify 1,991.8 s; Route B 35.9 s; the ftab instrument (the banked wholesale dependency) 33.5 s; total fresh compute 2,061.2 s (~34.4 min), one serial process, no crash.
+
+**THE DISCLOSED DEFECT (kept, never erased, TRAPPINGS A8):** the frozen Route-A pricing rule MISPROJECTED: the per-table constant measured at 13/14 was extrapolated linearly in population x 2^n, but per-table overhead dominates at small widths, so the projections printed 0.0-0.2 s against the measured walls of 378.5 s at 18 and 1,514.6 s at 19, both over the pre-registered 300 s fire wall. The widths were fired and landed clean; the measurements stand and the walls are banked per width; the rule's letter was not what governed the outcome, and the defect is named rather than smoothed (B15's face: a gate line that does not carry its measured number is a rumor; these carry theirs).
 
 ## 5. THE FIGURE CENSUS (the all-figures rule; every figure referenced, applied or silent)
 
@@ -61,7 +86,12 @@ The full frozen block is in the log (symfn_*.log, Temp/opencode); the operative 
 
 ## 6. THE ROWS
 
-<!-- ROWS_PLACEHOLDER -->
+- **SY-L1 (THE LANDING ROW):** SYMFN THE TRANSLATION-INVARIANCE CHECK AT THE CORRIDOR'S WIDTHS FIRED, READ-GRADE OVER THE BANKED FTABS (the instrument wholesale, priced per width), PRE-REGISTERED: **BRANCH (b) FIRES AT ALL TEN MEASURED WIDTHS (13..22). Sym(f_n) = {0} AT EVERY MEASURED WIDTH:** no nonzero translation preserves the corridor's satisfaction predicate; no two accepted instances z, z' share a satisfaction predicate; z |-> sat_z is INJECTIVE on A_n; the sat-predicate classes are the SINGLETONS (class count = the accepted population at every width: 3,988 / 8,124 / 16,554 / 33,609 / 68,048 / 137,528 / 277,778 / 560,749 / 1,131,324 / 2,280,240); Route A (the registered hash form, every group collision-verified, 0 SHA-false) x Route B (the exact direct-comparison form) MATCH at 13..19. The GP-map's fiber face on the genotype side is the DISCRETE partition at the measured widths: the projection's many-to-one compression lives INSIDE each fiber (multiple circuits per predicate, the phenotype side), never across genotypes; the fiber partition trivially refines the banked tie partition at 20 (560,749 singleton classes vs 4,483 tie vectors, count-level consistent). MODE: grounded. SCOPE: TRACK-B; the banked rows (the censuses' population counts, the tie-partition row, the instrument source) as PURE READS plus ONE fresh predicate-comparison pass (Route A at 13..19, Route B at 13..22; the ftabs wholesale at the banked measured prices); zero fetches, builds, Lean, DLL rebuilds; no census re-pass; no per-row SAT beyond the wholesale ftab; TRACK-A untouched; the record not written; measured compute 2,061.2 s one serial process. P VS NP: OPEN.
+- **SY-L2 (THE STRUCTURE ROW, D3):** the translation-invariance's structure NAMED, and it is EMPTY: Sym(f_n) = {0} at every measured width; the co-classed difference set is empty; the largest class's size is 1; the nontrivial orbits' count is 0. The question "which z XOR z' differences preserve the predicate" has the measured answer: NONE at 13..22. Unmeasured widths (23..25 and beyond) are UNMEASURED and UNCLAIMED in both directions (Fig 8 :39).
+- **SY-L3 (THE DISCLOSED-DEFECT ROW):** the pre-registered Route-A pricing rule misprojected (the small-width per-table constant does not extrapolate); the fired walls at 18/19 exceeded the pre-registered 300 s fire wall (378.5 s / 1,514.6 s); the measurements stand, the walls banked, the defect disclosed and never erased.
+- **SY-L4 (THE DRIFT-CORRECTION ROW):** the spawning message's "560,749 at 14" and "224,694 accepted at 13 -> ~2.5e10 pairs" REFUSED as unbanked drift; the banked rows govern: 8,124 at 14, 3,988 at 13, C(3,988,2) = 7,953,078 pairs. The honest face stood anyway and the hash form was the registered feasible shape; the drift never entered any reading (TRAPPINGS A8/B15).
+- **SY-L5 (THE FTAB-STORE ROW):** the ftabs exist on disk NOWHERE: the corridor's satisfaction-predicate store IS the banked instrument ftab_for(n), recomputed per pass at the measured prices (this pass's own: 0.03 s at 13 .. 17.04 s at 22). The searched result banked: the store is the instrument.
+- **THE NEXT MOVE:** the genotype side of the GP-map's fiber face is now MEASURED injective at 13..22; the compression structure Run 1303 named therefore lives on the PROJECTION side: GP_n(z) = {C : eval_C = sat_z}, the circuits computing one predicate, whose multiplicity per z is unmeasured (a NEW well-formed question, one loop of its own: the phenotype-side counting at census grade, priced before any fire). Beside it, the cheap extension: Route B at 23..25 (the instrument generalizes unchanged; the ftab price doubles per width, ~35 s / ~70 s / ~140 s; Route B's share stays minutes) if the corridor wants the nontriviality face at the three remaining banked census widths. No hardness claim attaches to either; both are SEARCHED questions, never claims (the no-claim discipline).
 
 ## 7. THE CLOSURE SEARCHED AND THE UNKNOWNS
 
