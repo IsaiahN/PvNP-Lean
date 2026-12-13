@@ -58,24 +58,20 @@ try {
 }
 
 $pushed = $false
-try {
-  git push origin main 2>&1 | Out-Null
+# the token lives outside the repo, in the user's env file; never committed.
+# Token-first since 2026-12-13: the credential store's push failed silently
+# (no output, branch left ahead), while the token push landed.
+$tokFile = 'C:\Users\Admin\Desktop\.env.git-ignore-access'
+$tok = $null
+if ($env:GITHUB_TOKEN) { $tok = $env:GITHUB_TOKEN }
+elseif (Test-Path $tokFile) { $tok = (Get-Content $tokFile -TotalCount 1).Trim() }
+if ($tok) {
+  git push ('https://' + $tok + '@github.com/IsaiahN/PvNP-Lean.git') main 2>&1 | Out-Null
   $pushed = ($LASTEXITCODE -eq 0)
-} catch {
-  $pushed = $false
 }
 if (-not $pushed) {
-  # the token lives outside the repo, in the user's env file; never committed
-  $tokFile = 'C:\Users\Admin\Desktop\.env.git-ignore-access'
-  $tok = $null
-  if ($env:GITHUB_TOKEN) { $tok = $env:GITHUB_TOKEN }
-  elseif (Test-Path $tokFile) { $tok = (Get-Content $tokFile -TotalCount 1).Trim() }
-  if ($tok) {
-    try {
-      git push ('https://' + $tok + '@github.com/IsaiahN/PvNP-Lean.git') main 2>&1 | Out-Null
-      $pushed = ($LASTEXITCODE -eq 0)
-    } catch { $pushed = $false }
-  }
+  git push origin main 2>&1 | Out-Null
+  $pushed = ($LASTEXITCODE -eq 0)
 }
 if ($pushed) { Log 'pushed' } else { Log 'push failed (will retry next beat)' }
 exit 0
