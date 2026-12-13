@@ -6,29 +6,55 @@ This is the follow-up to v1. Where v1 defined the three grades and reported the 
 
 \subsection{The modules}
 
-\begin{bankedverdict}[the Tether development, module by module; the record's Tether lane]
-The kernel-checked development now names nine modules plus three probes, with the sizes read off the artifacts on the author's machine:
+\begin{bankedverdict}[the Tether development, the repository's inventory]
+The kernel-checked development at \url{https://github.com/IsaiahN/tether-lean} carries \textbf{32 Lean sources, 14{,}329 lines}, read off the artifacts. They group in three: the Tether's own ten modules and probes, the later lane's twelve, and the ten vendored corridor modules the closure consumes.
 
 \begin{center}
-\begin{longtable}{@{}p{3.2cm}p{1.4cm}p{1.4cm}p{7.0cm}@{}}
+\begin{longtable}{@{}p{1.9cm}p{3.0cm}p{1.1cm}p{1.3cm}@{}}
 \toprule
-\textbf{module} & \textbf{lines} & \textbf{bytes} & \textbf{what it certifies} \\
+\textbf{group} & \textbf{module} & \textbf{lines} & \textbf{bytes} \\
 \midrule
 \endhead
-\texttt{TetherCore} & 806 & 42{,}555 & the grammar (two kinds, lockstep definitional), the seven bonds plus negation, the closure with idempotence, the append-only transition, the per-slot residual \\
-\texttt{AnchorGround} & 538 & 28{,}925 & the ground's refusal, the opacity face \\
-\texttt{PromoteGate} & 386 & 23{,}794 & the promote gate, with the bypass-failure theorem proved rather than asserted \\
-\texttt{Seats} & 656 & 37{,}987 & the four roles as typed positions with their exact absences \\
-\texttt{Habitat} & 673 & 35{,}914 & the habitat, an inductive enumeration, never composed \\
-\texttt{Readings} & 481 & 27{,}073 & the six readings as functions in Fig 14's exact order, with the no-seventh rule \\
-\texttt{Interpretation} & 527 & 29{,}768 & the two kinds of ``same'', distinguished formally in both directions \\
-\texttt{SeatsProbe} & 41 & 1{,}347 & the probe beside the seats \\
-\texttt{HabitatProbe} & 48 & 1{,}738 & the probe beside the habitat \\
-\texttt{InterpretationProbe} & 29 & 1{,}173 & the probe beside the interpretation \\
+Tether & \texttt{TetherCore} & 806 & 42{,}555 \\
+Tether & \texttt{AnchorGround} & 538 & 28{,}925 \\
+Tether & \texttt{PromoteGate} & 386 & 23{,}794 \\
+Tether & \texttt{Seats} & 663 & 38{,}454 \\
+Tether & \texttt{Habitat} & 680 & 36{,}381 \\
+Tether & \texttt{Readings} & 481 & 27{,}073 \\
+Tether & \texttt{Interpretation} & 527 & 29{,}768 \\
+Tether & \texttt{SeatsProbe} & 41 & 1{,}347 \\
+Tether & \texttt{HabitatProbe} & 48 & 1{,}738 \\
+Tether & \texttt{InterpretationProbe} & 29 & 1{,}173 \\
+\midrule
+later lane & \texttt{CorridorBridge} & 536 & 32{,}414 \\
+later lane & \texttt{FoldIns} & 813 & 45{,}209 \\
+later lane & \texttt{FoldInsProbe} & 76 & 2{,}715 \\
+later lane & \texttt{NegActionsFace} & 199 & 11{,}820 \\
+later lane & \texttt{RoundTrip} & 470 & 25{,}124 \\
+later lane & \texttt{RoundTripProbe} & 35 & 1{,}454 \\
+later lane & \texttt{RouteDiff} & 857 & 45{,}408 \\
+later lane & \texttt{RouteDiffProbe} & 64 & 2{,}854 \\
+later lane & \texttt{CryptomaniaChain} & 256 & 15{,}771 \\
+later lane & \texttt{SeamDonTagM1} & 302 & 16{,}726 \\
+later lane & \texttt{SeamDonTagM2} & 608 & 32{,}841 \\
+later lane & \texttt{SeamDonTagM3} & 769 & 41{,}524 \\
+\midrule
+closure & \texttt{CompositionRow} & 174 & 10{,}636 \\
+closure & \texttt{DB2Remainders} & 562 & 32{,}670 \\
+closure & \texttt{ReachFalls} & 343 & 20{,}845 \\
+closure & \texttt{ReachFallsChain} & 529 & 31{,}617 \\
+closure & \texttt{RoleSeparation} & 297 & 15{,}904 \\
+closure & \texttt{SeamCoverage} & 1{,}370 & 73{,}299 \\
+closure & \texttt{Solution} & 61 & 3{,}328 \\
+closure & \texttt{Statement} & 476 & 29{,}198 \\
+closure & \texttt{WDConsumption} & 816 & 42{,}951 \\
+closure & \texttt{WDL1} & 517 & 24{,}528 \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{total}} & \textbf{14{,}329} & \\
 \bottomrule
 \end{longtable}
 \end{center}
-The modules total 4{,}067 lines and the probes 118. Each module's axiom profile was audited by its \texttt{PrintAx} companion, at the standard norm or leaner.
+The groups are the Tether's ten (4{,}199 lines), the later lane's twelve (4{,}985), and the closure's ten (5{,}145). Each module's axiom profile is audited by its \texttt{PrintAx} companion, at the standard norm or leaner.
 \end{bankedverdict}
 
 The shape of the development is worth naming. \texttt{TetherCore} holds the grammar and the laws of composition. The three semantic modules hold what v1 called Layer 3: who the seats are, where the actors come from, and how a reading works. Two modules hold the parts of the argument that had to be taken seriously as objects rather than prose: the ground, which refuses, and the gate, which cannot be bypassed.
