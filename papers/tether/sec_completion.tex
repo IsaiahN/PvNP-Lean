@@ -92,6 +92,11 @@ It does not prove the five-worlds profile, the decay chain, the one-way-function
 \label{sec:limits2}
 
 The modules are public: they live in their own repository, \url{https://github.com/IsaiahN/tether-lean}, beside the canonical figures, with the toolchain and dependency pins and the axiom-print companions, so the module table above is a third-party check rather than a report.
+\begin{bankedverdict}[the repository barrel builds; the 2026-12-13 landing]
+The root library's first full build completed successfully: \textbf{10{,}034 jobs, exit 0}, every audited theorem at $[\text{propext}, \text{Quot.sound}]$ or cleaner, no \texttt{sorryAx}, no \texttt{Classical.choice}. The build surfaced one defect no single module could see: \texttt{Interpretation} and \texttt{RoundTrip} both declared \texttt{Tether.capstone\_row}. That is the Operators Table's own one-name-two-referents error, surfacing at the kernel level, since each module built clean alone and no module imports both. \texttt{RoundTrip}'s was renamed \texttt{Tether.nonvacuity\_capstone\_row} per its own docstring, the probe's print was updated, and both files were verified byte-identical to the local lane.
+\end{bankedverdict}
+
+The two facts together are the paper's strongest statement about the repository: the sources are public, and the barrel that loads them all into one environment builds. A per-module build could not have found the collision; only the whole barrel could.
 
 The other limits are v1's. The semantic layer's conventions are the author's decisions, recorded and fixed, not theorems. The readings are graded readings. And the development is a formalization of a framework, not a validation of it: the kernel checks that the statements follow from the definitions, and the ground, not agreement, decides whether the definitions are the right ones.
 
