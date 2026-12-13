@@ -4,6 +4,14 @@ import Mathlib.Tactic
 /-!
 # SeamDonTagM3 - Run 1082's M3 PROOF PASS: THE STATUS LEMMA
 
+THE MAINTAINER RENAME (Run 1358's directive, carried 2026-12-12): the
+routing rows below hand the named gap / mint / decision to "Isaiah" (the
+person-name); each reads as handed to THE GROUND MAINTAINER (the office) -
+roles bind to offices, not people (the relationship-relative law; the
+occupant's operation delegated to the loop, Run 1055/1336). No identifier,
+theorem or type changed by this row. Nothing here is, or supports, a
+P-versus-NP claim. P VS NP: OPEN.
+
 Fired per Run 1082's row SEAM-M3 under the standing delegation (the uniform
 programme's M3 proof pass, the family order M1 then M2 then M3; M1 landed
 Run 1082's pass, M2 landed Run 1099/1100's pass). THE STATUS LEMMA: the ODD
