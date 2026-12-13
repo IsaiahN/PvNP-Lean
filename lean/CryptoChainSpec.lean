@@ -88,35 +88,40 @@ def candInv : Fin 8 → W → W
   | 6 => fun x => x * x + 1
   | 7 => fun x => x + x
 
-/-- The one-way predicate at toy grade, over the candidate language. -/
-def OneWayToy (f : W → W) : Prop :=
+/-- The one-way predicate at toy grade, over the candidate language.
+REDUCIBLE so `decide` can unfold it and discharge the finite claim
+classical-free. -/
+@[reducible] def OneWayToy (f : W → W) : Prop :=
   ∀ i : Fin 8, ∃ x : W, candInv i (f x) ≠ x
 
 /-! ### 1. THE FOUR CROSSINGS (stated hypotheses - each one's kernel-checked
 or standard home named; none proved here; the composition proves their
-SHAPE) -/
+SHAPE)
 
-/-- **H-OWF2SEP (the DEFAULT LINK - the angle's core).** Stated: a
-fixed-family one-way function's existence implies the decision classes do
-not collapse. THE KERNEL-CHECKED HOME: tether-lean's CryptomaniaChain
-consumption of `PaperLib.Computability.Complexity.OneWayFunctions.Selman`
-(the bit-by-bit inverter; `not_pEqNP` at the three grades; Selman's
-equivalence, Math. Systems Theory 25 (1992)). The statement shape here is
-the SPEC GRADE's stand-in over abstract existence props; the formal grade's
-content is the upstream theorem's, consumed at Run 1266. -/
-/-- **H-OWF2PRG (HILL).** Stated: a one-way function's existence implies a
+**H-OWF2SEP (the DEFAULT LINK - the angle's core).** Stated: a fixed-family
+one-way function's existence implies the decision classes do not collapse.
+THE KERNEL-CHECKED HOME: tether-lean's CryptomaniaChain consumption of
+`PaperLib.Computability.Complexity.OneWayFunctions.Selman` (the bit-by-bit
+inverter; `not_pEqNP` at the three grades; Selman's equivalence, Math.
+Systems Theory 25 (1992)). The statement shape below is the SPEC GRADE's
+stand-in over abstract existence props; the formal grade's content is the
+upstream theorem's, consumed at Run 1266.
+
+**H-OWF2PRG (HILL).** Stated: a one-way function's existence implies a
 pseudorandom generator's existence. THE PRICE (the heaviest link): the
 construction (the pseudoentropy generator: the hardcore-predicate
 machinery, the leftover length lemma) - stated, priced, NEVER faked as a
 theorem here. The pre-registered refuter: a candidate stretch construction
 whose toy image test fails at a toy cell - refused at the toy grade, a
-banked negative. -/
-/-- **H-PRG2PRF (GGM).** Stated: a pseudorandom generator's existence
-implies a pseudorandom function family's existence. THE PRICE: the tree
-construction (the rec stretching, the hybrid argument over the leaves).
-The pre-registered refuter: a keyed family whose separation face fails at
-a toy cell. -/
-/-- **H-PKC2OWF (the public-key entry).** Stated: a public-key encryption
+banked negative.
+
+**H-PRG2PRF (GGM).** Stated: a pseudorandom generator's existence implies a
+pseudorandom function family's existence. THE PRICE: the tree construction
+(the rec stretching, the hybrid argument over the leaves). The
+pre-registered refuter: a keyed family whose separation face fails at a
+toy cell.
+
+**H-PKC2OWF (the public-key entry).** Stated: a public-key encryption
 scheme's existence implies a one-way function's existence. THE PRICE: the
 scheme's encryption map (under the scheme's security premise) shown
 one-way; the real face carries the PUBLIC/SECRET SPLIT and the SECURITY
@@ -133,10 +138,11 @@ def piTable : W → W := ![3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8, 9, 7, 9, 3]
 
 /-- **THE TOY OWF INSTANCE (PROVED):** the table escapes every candidate
 inverter form - each closed form in the toy adversary's language fails to
-invert the table at some input. This certifies the one-way face's SHAPE
-(escape from a stated language); the real face (escape from every
-poly-time machine, with negligible average-case failure) is the named
-gap. -/
+invert the table at some input (the witness `x = 0` works against all
+eight: the table maps 0 to 3, and no candidate form carries 3 back to 0).
+This certifies the one-way face's SHAPE (escape from a stated language);
+the real face (escape from every poly-time machine, with negligible
+average-case failure) is the named gap. -/
 theorem oneWay_toy : OneWayToy piTable := by decide
 
 /-- **THE PSEUDORANDOM GENERATOR PREDICATE (toy grade):** the stretch -
@@ -153,10 +159,14 @@ def PRGToy (g : W → W × W) (outside : W × W) : Prop :=
 offset - injective (the first coordinate determines everything), with
 `(2, 2)` provably outside the image (it would force `2 + 3 = 2`). -/
 theorem prg_toy : PRGToy (fun x => (x, x + 3)) (2, 2) := by
-  refine ⟨fun a b h => (Prod.mk.injEq ..).1 h, fun hmem => ?_⟩
-  obtain ⟨x, hx⟩ := Set.mem_range.mp hmem
-  have hpair : x = 2 ∧ x + 3 = 2 := (Prod.mk.injEq ..).1 hx
-  omega
+  refine ⟨fun a b h => ?_, fun hmem => ?_⟩
+  · have h' : (a, a + 3) = (b, b + 3) := h
+    exact congrArg Prod.fst h'
+  · obtain ⟨x, hx⟩ := Set.mem_range.mp hmem
+    have h2 : x = 2 ∧ x + 3 = 2 := by simpa using hx
+    have hx2 : x = 2 := h2.1
+    subst hx2
+    exact absurd h2.2 (by decide)
 
 /-- **THE PSEUDORANDOM FUNCTION PREDICATE (toy grade):** the keyed family
 SEPARATES - distinct keys yield functions that differ somewhere (the toy
@@ -173,18 +183,19 @@ distinguishable and claims nothing. -/
 theorem prf_toy : PRFToy (fun k _ => k) := fun k _l h => ⟨0, h⟩
 
 /-- **THE PUBLIC-KEY SCHEME'S CORRECTNESS FACE (toy grade):** encrypting
-under the key and decrypting under the same key returns the message. THE
-NAMED GAP: the PUBLIC/SECRET SPLIT (the toy's keys coincide - the real
+under the key and decrypting under the same key returns the message.
+REDUCIBLE so `decide` can unfold it (the finite square, classical-free).
+THE NAMED GAP: the PUBLIC/SECRET SPLIT (the toy's keys coincide - the real
 face: the secret key inverts what the public key cannot) and the SECURITY
 premise (the scheme's one-wayness under the adversary). The toy certifies
 the correctness shape only. -/
-def PKCToy (Enc : W → W → W) (Dec : W → W → W) : Prop :=
+@[reducible] def PKCToy (Enc : W → W → W) (Dec : W → W → W) : Prop :=
   ∀ k m : W, Dec k (Enc k m) = m
 
 /-- **THE TOY SCHEME INSTANCE (PROVED):** the additive pad - `(m + k) - k
-= m` at every key and message. -/
-theorem pkc_toy : PKCToy (fun k m => m + k) (fun k c => c - k) :=
-  fun k m => by omega
+= m` at every key and message, discharged by `decide` over the finite
+square (classical-free). -/
+theorem pkc_toy : PKCToy (fun k m => m + k) (fun k c => c - k) := by decide
 
 /-! ### 3. THE COMPOSITION (the spec's certified content - the pure
 propositional shape, proved; every premise stays a hypothesis) -/
@@ -195,7 +206,7 @@ implies the decision classes do not collapse, then any public-key
 scheme's existence implies the classes do not collapse. This is the
 angle's "proves the answer by default" line at its certified core: the
 DEFAULT follows from the ENTRY crossing plus the kernel-checked link -
-proven here as propositional composition (the empty axiom profile). -/
+proven here as propositional composition. -/
 theorem composed_default
     (OWFExists PKCExists PEqNP : Prop)
     (hKO : PKCExists → OWFExists) (hOS : OWFExists → ¬PEqNP)
@@ -226,7 +237,7 @@ theorem cryptomania_chain
     `n^(-c)` bound - upstream, kernel-checked). The toy's finite escape
     certifies the shape, never this.
 (c) HILL'S CONSTRUCTION (OWF -> PRG): the lane's heaviest price - the
-    hardcore-predicate machinery (GLM's bit, the leftover length lemma),
+    hardcore-predicate machinery (the bit, the leftover length lemma),
     kernel-checkable in the corpus's form IF built; priced as a future
     pass, never faked.
 (d) GGM'S TREE (PRG -> PRF): the rec stretching + the hybrid argument
@@ -240,7 +251,9 @@ theorem cryptomania_chain
     admission test; the checks define the object) applied to OWF
     candidates; the mating to the witness-forward hunt (N4's
     structure-robustness: in-window instance engineering is FREE - the
-    hardness floor follows by the mass lemma).
+    hardness floor follows by the mass lemma); the time-budget face
+    banked at Run 1389 (the hardness certificate is a TIME-BUDGET
+    certificate - the wall as a per-cell list keyed by budget).
 THE ROUTE-CEILING ALIGNMENT: this lane is conditional end to end. Proving
 the premise unconditionally would be a hardness campaign - the corridor
 does not attempt lower bounds against any circuit class; the premise is
@@ -267,11 +280,10 @@ theorem cryptoChain_sound_toy : CryptoChainSound :=
 
 /-! ### THE AXIOM AUDIT (the discipline: every new theorem audited)
 
-THE EXPECTATION: the toy proofs are decide/rfl/omega over finite
-structures - the profiles should be EMPTY (no axioms at all, cleaner than
-the corpus's [propext, Quot.sound] standard). The composition theorems
-are propositional - also empty. The record banks whatever the audit
-returns, per theorem, with any delta named. -/
+THE EXPECTATION: the toy proofs are decide/fin_cases over finite
+structures - the profiles should be EMPTY or [propext] (the corpus's clean
+standard). The composition theorems are propositional - empty. The record
+banks whatever the audit returns, per theorem, with any delta named. -/
 
 #print axioms oneWay_toy
 #print axioms prg_toy
