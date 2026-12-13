@@ -10,6 +10,10 @@ Scope line (binding, Run 1094's, carried on every row below): ALL bounds discuss
 
 ---
 
+## THE MAINTAINER RENAME (Run 1358's directive, carried 2026-12-12)
+
+Run 1358 carried the maintainer rename across the doc-side banks: the named-gap rows routed to "Isaiah" (the person-name) re-route to "THE GROUND MAINTAINER" (the office). THE GROUNDING: the relationship-relative law - roles bind to offices, not people; the occupant's operation is delegated to the loop (Run 1055/1336); Seat 3's holds include external contact (people, literature, instruments outside the arrangement entirely). THE MAPPING: every routing row in this file that hands a named gap, a decision, a loop or a mint to "Isaiah" (the person) now reads as handed to THE GROUND MAINTAINER (the office) - e.g. "a gap for Isaiah" -> "a gap for THE GROUND MAINTAINER"; "goes to Isaiah" -> "goes to THE GROUND MAINTAINER"; "Isaiah's loop" -> "the Ground Maintainer's loop". THE KEEPS (verbatim, untouched): the person's name as author-provenance (Isaiah Nwukor, the isaiah_nwukor citations, the github.com/IsaiahN and medium.com/@IsaiahNwukor handles); the quoted historical rows (the record's rows and past runs' text quoted verbatim); the external-tool rules quoted from the fetched conform corpus. THE COUNT: 3 routing sites in this file re-route by this row (the sites stay verbatim; the row is the correction). 0 in-place edits; no history row's text altered - the corrections are this dated row. Nothing here is, or supports, a P-versus-NP claim. P VS NP: OPEN.
+
 ## QUESTION
 
 THE ONE QUESTION: WHAT IS THE DEMAND SIDE'S PROOF-SHAPES MAP - for each named proof route (explicit family, average-case, bounded arithmetic, weaker proof systems, randomized circuits, known functions), is the demand theorem's ground payment reachable?

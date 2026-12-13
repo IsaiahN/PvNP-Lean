@@ -2,6 +2,10 @@
 
 Date: 2026-12-11. Run 1209. Mode: grounded (A7), stated: the banked rosters and the banked instrument settle every instance; the reading pass produces no count it consumes (the banked A4 counts are reproduced as validity anchors before the split is read). Fired on Run 1208's landing residual (the 22 falsifier's open branch). One well-formed question per loop. No em-dashes.
 
+## THE MAINTAINER RENAME (Run 1358's directive, carried 2026-12-12)
+
+Run 1358 carried the maintainer rename across the doc-side banks: the named-gap rows routed to "Isaiah" (the person-name) re-route to "THE GROUND MAINTAINER" (the office). THE GROUNDING: the relationship-relative law - roles bind to offices, not people; the occupant's operation is delegated to the loop (Run 1055/1336); Seat 3's holds include external contact (people, literature, instruments outside the arrangement entirely). THE MAPPING: every routing row in this file that hands a named gap, a decision, a loop or a mint to "Isaiah" (the person) now reads as handed to THE GROUND MAINTAINER (the office) - e.g. "a gap for Isaiah" -> "a gap for THE GROUND MAINTAINER"; "goes to Isaiah" -> "goes to THE GROUND MAINTAINER"; "Isaiah's loop" -> "the Ground Maintainer's loop". THE KEEPS (verbatim, untouched): the person's name as author-provenance (Isaiah Nwukor, the isaiah_nwukor citations, the github.com/IsaiahN and medium.com/@IsaiahNwukor handles); the quoted historical rows (the record's rows and past runs' text quoted verbatim); the external-tool rules quoted from the fetched conform corpus. THE COUNT: 1 routing site in this file re-routes by this row (the site stay verbatim; the row is the correction). 0 in-place edits; no history row's text altered - the corrections are this dated row. Nothing here is, or supports, a P-versus-NP claim. P VS NP: OPEN.
+
 ## 0. THE QUESTION (one, well-formed)
 
 DOES THE 22 EXACT SHARE [1.5969% over the measured subset] REPRESENT THE FULL POPULATION'S SHARE - i.e. does the persistence trajectory BREAK at 22, or does the partial's unmeasured 4.7% carry enough fails to restore the nondecreasing reading?

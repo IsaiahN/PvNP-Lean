@@ -8,6 +8,10 @@ Constraints held: NO builds, NO compute; no em-dashes; NO P=NP or P!=NP claim an
 
 ---
 
+## THE MAINTAINER RENAME (Run 1358's directive, carried 2026-12-12)
+
+Run 1358 carried the maintainer rename across the doc-side banks: the named-gap rows routed to "Isaiah" (the person-name) re-route to "THE GROUND MAINTAINER" (the office). THE GROUNDING: the relationship-relative law - roles bind to offices, not people; the occupant's operation is delegated to the loop (Run 1055/1336); Seat 3's holds include external contact (people, literature, instruments outside the arrangement entirely). THE MAPPING: every routing row in this file that hands a named gap, a decision, a loop or a mint to "Isaiah" (the person) now reads as handed to THE GROUND MAINTAINER (the office) - e.g. "a gap for Isaiah" -> "a gap for THE GROUND MAINTAINER"; "goes to Isaiah" -> "goes to THE GROUND MAINTAINER"; "Isaiah's loop" -> "the Ground Maintainer's loop". THE KEEPS (verbatim, untouched): the person's name as author-provenance (Isaiah Nwukor, the isaiah_nwukor citations, the github.com/IsaiahN and medium.com/@IsaiahNwukor handles); the quoted historical rows (the record's rows and past runs' text quoted verbatim); the external-tool rules quoted from the fetched conform corpus. THE COUNT: 3 routing sites in this file re-route by this row (the sites stay verbatim; the row is the correction). 0 in-place edits; no history row's text altered - the corrections are this dated row. Nothing here is, or supports, a P-versus-NP claim. P VS NP: OPEN.
+
 ## QUESTION
 
 AT-1 (the composition test): whichever demand theorem survives must be COMPOSED WITH THE CERTIFIED CAPACITY CURVE into one statement, the composition a proof obligation in its own right. Do the two sides share a currency, do the quantifications align, and what is the resulting statement written formally?
