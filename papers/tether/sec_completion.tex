@@ -1,0 +1,74 @@
+% sec_completion.tex - the kernel-complete Tether, and why it matters (v2)
+\section{The completion}
+\label{sec:completion}
+
+This is the follow-up to v1. Where v1 defined the three grades and reported the certified core, this version reports the completed development and argues what it is for. The record's max run at the time of writing is 1358, and the development's state is what that interval built.
+
+\subsection{The modules}
+
+\begin{bankedverdict}[the Tether development, module by module; the record's Tether lane]
+The kernel-checked development now names nine modules plus three probes, with the sizes read off the artifacts on the author's machine:
+
+\begin{center}
+\begin{longtable}{@{}p{3.2cm}p{1.4cm}p{1.4cm}p{7.0cm}@{}}
+\toprule
+\textbf{module} & \textbf{lines} & \textbf{bytes} & \textbf{what it certifies} \\
+\midrule
+\endhead
+\texttt{TetherCore} & 806 & 42{,}555 & the grammar (two kinds, lockstep definitional), the seven bonds plus negation, the closure with idempotence, the append-only transition, the per-slot residual \\
+\texttt{AnchorGround} & 538 & 28{,}925 & the ground's refusal, the opacity face \\
+\texttt{PromoteGate} & 386 & 23{,}794 & the promote gate, with the bypass-failure theorem proved rather than asserted \\
+\texttt{Seats} & 656 & 37{,}987 & the four roles as typed positions with their exact absences \\
+\texttt{Habitat} & 673 & 35{,}914 & the habitat, an inductive enumeration, never composed \\
+\texttt{Readings} & 481 & 27{,}073 & the six readings as functions in Fig 14's exact order, with the no-seventh rule \\
+\texttt{Interpretation} & 527 & 29{,}768 & the two kinds of ``same'', distinguished formally in both directions \\
+\texttt{SeatsProbe} & 41 & 1{,}347 & the probe beside the seats \\
+\texttt{HabitatProbe} & 48 & 1{,}738 & the probe beside the habitat \\
+\texttt{InterpretationProbe} & 29 & 1{,}173 & the probe beside the interpretation \\
+\bottomrule
+\end{longtable}
+\end{center}
+The modules total 4{,}067 lines and the probes 118. Each module's axiom profile was audited by its \texttt{PrintAx} companion, at the standard norm or leaner.
+\end{bankedverdict}
+
+The shape of the development is worth naming. \texttt{TetherCore} holds the grammar and the laws of composition. The three semantic modules hold what v1 called Layer 3: who the seats are, where the actors come from, and how a reading works. Two modules hold the parts of the argument that had to be taken seriously as objects rather than prose: the ground, which refuses, and the gate, which cannot be bypassed.
+
+\subsection{The outside sentence}
+
+\begin{bankedverdict}[the kernel-unreachable faces; Runs 1343, 1344]
+The sentence, carried verbatim in the headers of nine of nine modules: \emph{``These are the arrangement's proof that it has an outside. The kernel-unreachable faces are not defects but the arrangement's own law: no seat checks itself; the boundary drawn as types.''}
+\end{bankedverdict}
+
+That is the clearest statement of what the development establishes, and it is the one I would put first. A metatheory cannot validate itself, as the framework says of itself and as Gödel says of any system rich enough to describe its own proofs. The kernel is the outside. The unreachable faces, the points no seat inside the arrangement can check, are not gaps to be filled but the boundary drawn as types, and the development is the arrangement's proof that it has an outside at all.
+
+\subsection{The office, not the person}
+
+\begin{bankedverdict}[the Ground Maintainer; Runs 1317, 1358]
+The seat that keeps the ground reachable is an office, and the roles bind to offices, not people. Seat 3 holds the whole arrangement and is the only seat that sees more than one level: rulings, routing, resource allocation, and external contact with the people, literature and instruments outside the arrangement entirely. The three open obligations of the programme, the two exhibition proofs and the intent face, are the office's external-contact faces, and the kernel certifies each the day it lands.
+\end{bankedverdict}
+
+\section{Why it matters}
+\label{sec:importance}
+
+Three reasons, in increasing order of weight.
+
+\textbf{One: the framework's own claims become checkable.} A metatheory that only writes prose about systems is a frame scoring itself. The development moves the framework's central laws into a kernel that does not share the framework's assumptions: idempotence of the closure, the two-kind grammar, the append-only record, the refusal of the ground. Whatever the framework says about itself can now be held against a machine that has no stake in the answer.
+
+\textbf{Two: the barrier is mechanical, not rhetorical.} The framework's power is that it includes and excludes categorically. That power is exactly what a proof assistant checks well: a theorem of the form ``nothing in this closure reaches outside it'' is a statement about an inductive definition, and the kernel verifies it. Fig 8's law, that no search adds an atom, is no longer a slogan but a property of a formal closure.
+
+\textbf{Three: it keeps the readings honest by keeping them separate.} The development certifies the structure and leaves the readings outside, and v1's no-borrowing rule holds: the corridor's receipts are not Tether receipts. A reader can now see exactly which sentences about the framework have been paid for and which are interpretations, which is the whole discipline in one artifact.
+
+\begin{scope}[what the completion does not buy]
+It does not prove the five-worlds profile, the decay chain, the one-way-function thesis, or any reading of the figures. It does not select a world. It does not settle the tension between the figures' two-state treatment of space and time and the four-manifold of physics. And it does not touch $\mathrm{P}$ versus $\mathrm{NP}$, about which no claim appears in this work.
+\end{scope}
+
+\section{The honest limits}
+\label{sec:limits2}
+
+One limit is structural and should be stated plainly: the Tether modules live in the author's Lean workspace beside the repository rather than inside it, so a reader can verify the paper's claims only by obtaining the modules from the author. The record has closed this kind of gap before, for the seam lane, by copying the sources into the repository. The same treatment is owed here, and until it is done, the module table above is a report rather than a third-party check.
+
+The other limits are v1's. The semantic layer's conventions are the author's decisions, recorded and fixed, not theorems. The readings are graded readings. And the development is a formalization of a framework, not a validation of it: the kernel checks that the statements follow from the definitions, and the ground, not agreement, decides whether the definitions are the right ones.
+
+\section*{Acknowledgment of limits}
+
+This paper documents a formal development and its meaning, and it separates what the kernel checked from what was priced and what is a reading. The certified part is the structure. The open part is whether that structure is the right description of anything, which no proof assistant can decide and no agreement can settle. What the development does give is the thing a framework usually lacks: a way for a stranger to check it. No claim about $\mathrm{P}$ versus $\mathrm{NP}$ appears anywhere in this work.
