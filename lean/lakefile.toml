@@ -12,3 +12,15 @@ rev = "v4.36.0"
 git = "https://github.com/leanprover-community/mathlib4"
 # THE LOCKSTEP PIN (run 270): the Mathlib tags match the Lean versions - the v4.36.0
 # tag pins the toolchain-matched Mathlib release (the no-rc-jump, no-toolchain change).
+
+[[require]]
+name = "FormalPapers"
+rev = "v4.36.0"
+git = "https://github.com/google-deepmind/formal-papers"
+# THE CRYPTOMANIA DEFAULT LANE'S IMPORT (Run 1392/1393): the pinned upstream
+# carries the HILL pieces kernel-checked (HardcoreLemma, Negligible,
+# ComputationalIndistinguishability, PseudorandomFunction, StatisticalDifference,
+# OneWayFunctions/Basic+Selman, the LeftoverHash statistical core, RangeAvoidance,
+# PvsNP) - the forward-chain assembly consumes them (the import move, Fig 6),
+# never a re-derivation. Materialized wholesale from the corridor's cache (Run 1393's
+# verified builds), the revs identical to tether-lean's pins.
