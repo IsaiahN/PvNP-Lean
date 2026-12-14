@@ -148,14 +148,11 @@ set_option maxRecDepth 5000000
     for k in range(CHUNKS):
         conj.append(f'(allW{R} 11 {2048 * k} = true)')
         close += '\u27e9'
-    inner = 'wchunk{R}_0'.format(R=R)
-    andchain = ''
-    for k in range(CHUNKS - 1):
-        andchain += '\u27e8'
-    andchain += 'wchunk{R}_0'.format(R=R)
-    for k in range(1, CHUNKS):
-        andchain += ', wchunk{R}_{k}'.format(R=R, k=k)
-        andchain += '\u27e9'
+    # right-nested And-intro: the Prop is right-associative, so the proof term
+    # must be too: <w0, <w1, <w2, ... <w27, w28>...>>>
+    andchain = 'wchunk{R}_{k}'.format(R=R, k=CHUNKS - 1)
+    for k in range(CHUNKS - 2, -1, -1):
+        andchain = '\u27e8wchunk{R}_{k}, '.format(R=R, k=k) + andchain + '\u27e9'
     SCAN = f'''{imports}
 
 /-!

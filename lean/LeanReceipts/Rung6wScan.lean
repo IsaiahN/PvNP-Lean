@@ -52,7 +52,7 @@ def ReceiptRung6wFull : Prop :=
     ∧ (allW6 11 57344 = true)
 
 theorem receipt_scan_rung6w_full : ReceiptRung6wFull :=
-  ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨wchunk6_0, wchunk6_1⟩, wchunk6_2⟩, wchunk6_3⟩, wchunk6_4⟩, wchunk6_5⟩, wchunk6_6⟩, wchunk6_7⟩, wchunk6_8⟩, wchunk6_9⟩, wchunk6_10⟩, wchunk6_11⟩, wchunk6_12⟩, wchunk6_13⟩, wchunk6_14⟩, wchunk6_15⟩, wchunk6_16⟩, wchunk6_17⟩, wchunk6_18⟩, wchunk6_19⟩, wchunk6_20⟩, wchunk6_21⟩, wchunk6_22⟩, wchunk6_23⟩, wchunk6_24⟩, wchunk6_25⟩, wchunk6_26⟩, wchunk6_27⟩, wchunk6_28⟩
+  ⟨wchunk6_0, ⟨wchunk6_1, ⟨wchunk6_2, ⟨wchunk6_3, ⟨wchunk6_4, ⟨wchunk6_5, ⟨wchunk6_6, ⟨wchunk6_7, ⟨wchunk6_8, ⟨wchunk6_9, ⟨wchunk6_10, ⟨wchunk6_11, ⟨wchunk6_12, ⟨wchunk6_13, ⟨wchunk6_14, ⟨wchunk6_15, ⟨wchunk6_16, ⟨wchunk6_17, ⟨wchunk6_18, ⟨wchunk6_19, ⟨wchunk6_20, ⟨wchunk6_21, ⟨wchunk6_22, ⟨wchunk6_23, ⟨wchunk6_24, ⟨wchunk6_25, ⟨wchunk6_26, ⟨wchunk6_27, wchunk6_28⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
 
 /-- THE s=6 SCAN RECEIPT (the def-upgrade alias, the landed
 receipt_scan_rung12w's shape). -/
