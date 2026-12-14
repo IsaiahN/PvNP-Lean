@@ -126,3 +126,22 @@ The proof's shape is forced to: an imported, structural, negation-priced argumen
 ## SOURCES
 
 Figures: watson/FIGURES_TEXT.md (Fig N :line). World: Kingman (J. Appl. Prob. 1982), Rohde-Olson-Chang (Nature 431, 2004), Lewanski-Grundler-Bradburd (PLOS Genetics, 2023, arXiv:2310.12070), Erdos (Bull. AMS 53, 1947), Ramsey (PLMS s2-30, 1930), the IEP compactness article, Baker-Gill-Solovay (SIAM J. Comput. 1975), Razborov-Rudich (JCSS 1997), Aaronson-Wigderson (ACM TOCT 2009), Impagliazzo (SCT'95), HILL (SIAM J. Comput. 1999), GGM (J. ACM 1986), Levin (Combinatorica 1987), Liu-Pass (FOCS 2020), Hirahara (ECCC TR23-037 / STOC 2023).
+
+---
+
+# APPENDIX: the Ouroboros / Tether repo audit (Run 1401)
+
+Ouroboros audited at all 9 branches (v2 is the documentation superset; 0 unique .md elsewhere), Tether at its 4 branches. **Neither repo contains a hardness proof or an OWF construction.** What transfers:
+
+**The most promising item (Tether): `docs/01-FOUNDATIONS/07-PHILOSOPHY.md` §16.7 with Fig 10 :70** - the branching/non-invertibility requirement: *"one-to-many going forward and non-invertible going back. Variation supplies the first; loss supplies the second"*, *"A bijection has neither"*, plus the epistemic clause *"You cannot inspect a transform for non-invertibility from inside the system running it… But you can look for branches."*
+Read honestly: branching WITNESSES non-injectivity from outside - it is necessary for one-wayness and NOT sufficient (a many-to-one map can be trivially invertible; hardness is about cost, not just loss). It is the right *external* witness shape though: the inverter cannot prove its own failure, but an outside observer can see the branching.
+
+**The runner-up:** the reification asymmetry (PHILOSOPHY :1103-1106) - process→data is cheap, description→process needs the original machine. The most literally OWF-shaped mechanism in the corpus, stated as an analogy rather than a requirement.
+
+**The counter-position (Ouroboros), kept as a conflict:** `two-streams.md:657-714` - P and NP as *"dynamic categories"*, P vs NP as a *"historical and evolutionary variable"*, and *"The 'solution' to P vs NP would therefore be an evolutionary event, not a mathematical proof."* This directly challenges the static-proof premise. It is a frame-level claim with no theorem behind it - but it is the strongest statement in either repo against the shape the figures force, and it should not be ignored.
+
+**The framework's own admission (Tether, PHILOSOPHY :1004-1010, :816):** *"a theory whose strongest results all land in the region every field has conquered is a theory of the easy half"*; region ③ Generation *"Nearly empty."* Hardness/generation is precisely where the framework has not delivered.
+
+**Cautions banked:** MDL-style arguments need the code specified and a margin (:1710-1718); Ouroboros's *"Impossibility Theorem"* and its O(log n) resonance claim are asserted, not proved - not imported; Ouroboros's prestige-vs-action non-convertibility is a structural motif (two currencies kept from collapsing), not a hardness argument.
+
+**Lego addendum:** L15 - the branching witness (non-invertibility observable externally, hardness not) - HELD as a requirement shape, governed by Fig 10 :70 and Fig 12's two currencies.
