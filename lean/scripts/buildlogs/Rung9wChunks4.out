@@ -1,0 +1,28 @@
+⚠ [2/7] Replayed LeanReceipts.Statement
+warning: LeanReceipts/Statement.lean:36:29: Variable name `rest` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _rest
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LeanReceipts/Statement.lean:37:37: Variable name `rest` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _rest
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LeanReceipts/Statement.lean:38:36: Variable name `rest` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _rest
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LeanReceipts/Statement.lean:74:81: This simp argument is unused:
+  List.replicate
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [zeros]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [6/7] Built LeanReceipts.Rung9wChunks4 (150s)
+Build completed successfully (7 jobs).
