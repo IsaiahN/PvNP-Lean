@@ -145,3 +145,15 @@ Read honestly: branching WITNESSES non-injectivity from outside - it is necessar
 **Cautions banked:** MDL-style arguments need the code specified and a margin (:1710-1718); Ouroboros's *"Impossibility Theorem"* and its O(log n) resonance claim are asserted, not proved - not imported; Ouroboros's prestige-vs-action non-convertibility is a structural motif (two currencies kept from collapsing), not a hardness argument.
 
 **Lego addendum:** L15 - the branching witness (non-invertibility observable externally, hardness not) - HELD as a requirement shape, governed by Fig 10 :70 and Fig 12's two currencies.
+
+---
+
+# APPENDIX 2: the second world pass (Run 1402) - the "more perfect" example
+
+Searched at the user's direction. Three findings, kept separate:
+
+1. **Bell/CHSH is machine-checked.** An Isabelle/HOL formalization of the CHSH inequality and Tsirelson's upper bound exists (McKague-style, arXiv:2306.12535, 2023): the local-hidden-variable assumption gives `|CHSH| <= 2`; the quantum bound is `2 sqrt 2`, derived from `C^2 = 4 - [A,A'] (x) [B,B']` and `||C^2|| <= 8`. The template [class / algebraic invariant / violator / contact] has a CHECKED INSTANCE - which makes a Lean toy port of it a concrete next piece rather than an analogy.
+2. **The population-math proofs are real.** Chang 1999 (Adv. Appl. Prob. 31, 1002-1026): the two-parent Wright-Fisher model; `T_n / lg n -> 1` in probability [the MRCA], and `U_n / ((1+zeta) lg n) -> 1` with `zeta = -1/lg(gamma) ~ 0.7698` [the IA point], proved in stages via a Poisson Galton-Watson approximation - a universal statement about ALL present-day individuals, proved by process. Rohde-Olson-Chang 2004 (Nature 431): in structured-population models the MRCA lived a few thousand years ago and every individual older than that is an ancestor of everyone. The strongest "for-all by process" instance in the search.
+3. **MIP* = RE** (Ji-Natarajan-Vidick-Wright-Yuen, STOC 2020 / J. ACM 2021): CHSH as a self-test; the entangled value `1/2 + 1/(2 sqrt 2) > 3/4`; `MIP* = RE`; Tsirelson's problem answered negatively. The sign is REVERSED from an OWF: entanglement makes provers more powerful, not less.
+
+The honest reading: the arrangement located the analogues [the user's point - the library was held, the search was the arrangement]; none is an OWF proof; the Bell port is the next checkable piece; Chang's theorem is the model of a universal-by-process proof; MIP* = RE is the strongest entanglement-is-power theorem, kept as the counter-sign.
