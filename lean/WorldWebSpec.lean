@@ -4,8 +4,12 @@ import PaperLib.Computability.Complexity.PvsNP
 import PaperLib.Computability.Complexity.OneWayFunctions.Selman
 
 /-!
-# WorldTowerSpec - THE FIVE WORLDS: THE IMPLICATION TOWER, STATED, PROVED WHERE
+# WorldWebSpec - THE FIVE WORLDS: THE IMPLICATION WEB, STATED, PROVED WHERE
 PROVABLE, PRICED WHERE OPEN
+
+[Renamed from WorldTowerSpec at the user's naming, Run 1421: the relations are a web, not a
+chain - the worlds are pairwise disjoint, some implications hold, one was REFUTED, and oracles
+separate them. The lineage is kept in the record; the old name is superseded, never deleted.]
 
 THE ONE QUESTION: can Impagliazzo's five-worlds case analysis be written down at
 the corridor's standard - the world predicates DEFINED (over the verified
@@ -95,7 +99,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 100000000
 set_option maxRecDepth 5000000
 
-namespace WorldTower
+namespace WorldWeb
 
 open Computability
 
@@ -639,4 +643,4 @@ and inherits that theorem's profile (the upstream allowlist
 #check @ToyWorld
 #check @ToyWorldsSound
 
-end WorldTower
+end WorldWeb
