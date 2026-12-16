@@ -230,6 +230,32 @@ Atom hoped for: a proved dictionary lower bound or an explicit pseudorandom CFT 
 Artifact: `papers/room_p_adscft_dictionary.md`.
 Status: BANKED at Run 1516 (disjunction-confirmed; the JLS18 attribution corrected from the primary text; the PRU-instantiation check named).
 
+## ROOM Q - the certification sweep (Room O's named piece)
+
+- DECIDES: if any survivor architecture's underlying construction admits a measure-first certification protocol WITH classical simulability [Carrasco et al. 2609.15842's route - the one named route by which a survivor falls to a second instrument family] -> register which family falls and price the certification; if the route does not reach any survivor -> close as ROUTE-INERT, keep the row open. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1517 (Room O: the eight survivors open; the certification sweep named), Run 1514 (the gates), Run 1488 (measure-first instruments).
+- ANALOGUE: a certification protocol is a second instrument reaching an object the first could not (actors / currency / anchor = protocol / certificates / the survivor family).
+- LIMIT: simulability conditions are the route's cost - state them per family; a protocol for one family does not transfer.
+
+Closure searched: Carrasco et al. 2609.15842 full text, applied family-by-family to the eight survivors.
+Atom hoped for: a survivor falling to a second instrument family.
+Artifact: `papers/room_q_certification_sweep.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM R - the Levin average-case NP-complexity sweep (named-never-opened since Run 1427)
+
+- DECIDES: if Levin's average-case NP-completeness theory [the distributional reduction theory, DistNP-complete problems, universal search] contains a bridge whose exhibit-side is statable and whose premise-side is the corridor's unfilled slot -> register the bridge and price it; if the theory supplies only the artificial-distribution completeness and the reduction barriers already banked [Feigenbaum-Fortnow, AGGM] -> close as WEBS-CONFIRMED, keep the theory's faces as named. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1427 (Levin 1986 named-not-opened), Run 1440 (the approximator chain), Run 1431 (the coAM cap), the reduction-barrier rooms.
+- ANALOGUE: a completeness theory is a web of reductions with a universal node (actors / currency / anchor = distributional problems / reductions / the universal problem).
+- LIMIT: artificial distributions are not natural families; state which distribution each theorem uses.
+
+Closure searched: Levin 1986 and the average-case NP-completeness literature, full texts where reachable.
+Atom hoped for: a statable bridge from the distributional web to the premise.
+Artifact: `papers/room_r_levin_sweep.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
