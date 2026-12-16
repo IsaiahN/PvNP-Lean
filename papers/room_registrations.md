@@ -228,7 +228,7 @@ Status: REGISTERED / OPEN / UNBANKED.
 Closure searched: BFV20 (ITCS 2020) full text - the wormhole growth paradox, the feelable/unfeelable argument, the JLS18 construction status, the Gheorghiu-Hoban LWE path.
 Atom hoped for: a proved dictionary lower bound or an explicit pseudorandom CFT family.
 Artifact: `papers/room_p_adscft_dictionary.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1516 (disjunction-confirmed; the JLS18 attribution corrected from the primary text; the PRU-instantiation check named).
 
 ## Common rules (kept intact across all four rooms)
 
