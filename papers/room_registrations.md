@@ -29,6 +29,7 @@ in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 Closure searched: the surveyed proof-technique classes and their barrier coordinate.
 Atom hoped for: a non-relativizing, non-natural, non-algebrizing technique that can reach slot (ii).
 Artifact: `papers/room_a_proof_technique.md`.
+Status: BANKED at Run 1499 (renamed closure).
 
 ## ROOM B - an atom strictly stronger than OWF at a non-relative grade
 
@@ -41,6 +42,7 @@ Artifact: `papers/room_a_proof_technique.md`.
 Closure searched: the Minicrypt equivalence class and the rungs above it.
 Atom hoped for: a non-black-box import (OWPF, injective sharp t=2 XOR, CRH, or an iO-derived atom) that is strictly stronger without a relative qualifier.
 Artifact: `papers/room_b_stronger_atom.md`.
+Status: BANKED at Run 1497 (closed as priced).
 
 ## ROOM C - the Kt-specific measure, read directly at the named authors
 
@@ -53,6 +55,7 @@ Artifact: `papers/room_b_stronger_atom.md`.
 Closure searched: class-level resource-bounded measure (already spent) -> OUTWARD to the named authors' Kt-specific measure.
 Atom hoped for: a per-string Kt measure that can bite beyond EXP-completeness.
 Artifact: `papers/room_c_kt_measure.md`.
+Status: BANKED at Run 1500 (searched at this route).
 
 ## ROOM D - a source for the NO-case witness
 
@@ -65,6 +68,7 @@ Artifact: `papers/room_c_kt_measure.md`.
 Closure searched: compression/upper-bound instruments (direction already spent) -> OUTWARD to a hardness / measure frame.
 Atom hoped for: an absence or lower-bound certificate that witnesses high predictive complexity.
 Artifact: `papers/room_d_nocase_witness.md`.
+Status: BANKED at Run 1498 (frame named, witness conditional/OWED).
 
 ---
 
@@ -79,7 +83,7 @@ Artifact: `papers/room_d_nocase_witness.md`.
 Closure searched: proof-theoretic reflection, meta-proofs, self-verification limits - the frame whose verifier cannot produce Q.
 Atom hoped for: a universal proof object for every algorithm in the class, checkable by a verifier that cannot produce Q.
 Artifact: `papers/room_e_reflection_frame.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1502 (re-entry; shadow test failed).
 
 R1 (injective sharp t=2 XOR) and R2 (super-polynomial gain for a 2^{-n}-hard permutation) from Run 1497 stay NAMED and OWED, but are NOT opened as new rooms this beat: both were already landed at Runs 1438-1439, so a fresh loop on the same closure would be repetition (guard #5); the outward move to a differing frame is Room E.
 
@@ -94,6 +98,19 @@ R1 (injective sharp t=2 XOR) and R2 (super-polynomial gain for a 2^{-n}-hard per
 Closure searched: effective / resource-bounded dimension and per-prefix Kt rates - a frame differing from both Room C's class-level measure and Room D's hardness frame.
 Atom hoped for: a per-prefix Kt rate whose value is not fixed by EXP-completeness and that converts to a universal proof object, not a bulk filter.
 Artifact: `papers/room_f_dimension_frame.md`.
+Status: BANKED at Run 1501 (class-level re-entry).
+
+## ROOM G - INWARD universal-quantifier extension of the Flattening toy (opened by Run 1502's audit)
+
+- DECIDES: if extending the Run 1495 kernel-checked Flattening toy [Q = Fin 3, A = Bool, 8 oracles] with a universal quantifier over oracles yields ONE proof object that replaces all eight instances under a non-producing verifier -> register it as a finite-model receipt for slot (ii)'s SHAPE and price the lift to the general class; if each instance still needs its own proof object, or the verifier ends up producing the object -> close as SCHEMA RE-ENTRY, keep OWED. A = B -> do not run it.
+- HOURS: one document pass first; a kernel receipt only if feasible under the lane discipline (imports first, autoImplicit off, axiom audit at the file's bottom, max 4 concurrent leans, OLEAN verification, strip BOMs, never patch .lean via PowerShell). Record NOT BUILT rather than an unverified claim.
+- PRIOR CASE: Run 1495 (Flattening, OLEAN C6EFEA330EC7FB1D, 52 audited declarations, 0 choice, 0 sorryAx), Run 1502 (Room E's INWARD), Run 1429 (Pi-2 absolute - name the theory), Fig 10 :42.
+- ANALOGUE: one certificate for all oracles vs one per oracle (actors / currency / anchor = verifier / proof object / the FORALL).
+- LIMIT: a finite model with eight oracles is a toy; the lift to all algorithms is a different scale - state the denominator and its source.
+
+Closure searched: finite-model universal quantification over the landed Flattening toy - a closure distinct from the reflection frame and the complexity-class closures.
+Atom hoped for: one proof object covering all oracles with a verifier that cannot produce it.
+Artifact: `papers/room_g_universal_toy.md` (a Lean receipt `lean/UniversalToy.lean` only if it verifies).
 Status: REGISTERED / OPEN / UNBANKED.
 
 ## Common rules (kept intact across all four rooms)
