@@ -20,6 +20,8 @@ Every substantive specification in this lane, with its verified OLEAN (sha256, f
 | `PrgKill2Converse` | the pair sectionwise condition is SUFFICIENT ONLY, NOT NECESSARY [the `gapPair` witness] - the product structure does not change the answer | `E6466CE6870C0D5D` | `[propext, Quot.sound]` | 1478 |
 | `ExactCharacterization` | the exact iff forms of the keyed and pair kills - the ALLOWLIST forward halves and the CLEAN backward halves in one file, never merged | `B0A3EBB8D9F0F962` | the clean halves AXIOM-FREE; the forward halves at exactly `[propext, Classical.choice, Quot.sound]` | 1480 |
 | `TwoCurrencies` | NO scalarization is faithful to both coordinate orders; the Pareto order is a partial order and NOT total; the toy world where the sum gets it wrong | `B8025AA4ED9424CD` | EMPTY almost everywhere; `[propext]` on two theorems only | 1493 |
+| `Flattening` | the flattened run [ask the envelope, replay offline] returns the SAME OUTPUT as the adaptive run for every oracle; nonadaptivity stated precisely; the envelope arithmetic proved; the toy exhibits the price [adaptive 2 queries, flattened 3] and covers all 8 oracles | `C6EFEA330EC7FB1D` | 2 no axioms, 21 [propext], 29 [propext, Quot.sound], 0 Classical.choice, 0 sorryAx | 1495 |
+| `UniversalToy` | ROOM G INWARD: ONE uniform proof object over all 8 oracles of the Flattening toy; the enumerative schemaProof written and REFUSED; the verifier checks a supplied object and cannot author it | `C699F956E70B25DD` | all 15 audited declarations [propext, Quot.sound], 0 Classical.choice, 0 sorryAx | 1503 |
 
 ## The strata substrate
 
