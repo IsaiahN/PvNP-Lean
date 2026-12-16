@@ -202,7 +202,7 @@ Status: BANKED at Run 1513 (frame-internal; the premise-side is quantum at all t
 Closure searched: the computable-state architecture literature (2609.30253; 2409.15248), full texts where reachable.
 Atom hoped for: a primitive-wide quantum-to-classical lift.
 Artifact: `papers/room_n_computable_state_gate.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1514 (gate-keyed; two isomer gates, both randomness-pulling; the survivors row named).
 
 ## Common rules (kept intact across all four rooms)
 
