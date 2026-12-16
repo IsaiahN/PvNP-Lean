@@ -163,7 +163,7 @@ Status: BANKED at Run 1509 (unique-seat; the census extension beyond HEP named, 
 Closure searched: the non-HEP equivalence literature.
 Atom hoped for: a second frame-invariance seat.
 Artifact: `papers/room_k_equivalence_extension.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1512 (no-second-seat-found; Room J's unique-seat verdict CONFIRMED by an independent sweep).
 
 ## ROOM L - the quantum lift (Room I's named piece)
 
