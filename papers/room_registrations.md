@@ -113,6 +113,19 @@ Atom hoped for: one proof object covering all oracles with a verifier that canno
 Artifact: `papers/room_g_universal_toy.md` + `lean/UniversalToy.lean` (OLEAN C699F956E70B25DD, EXIT 0).
 Status: BANKED at Run 1503 (finite-model SHAPE receipt; general slot (ii) still OWED).
 
+## ROOM H - the relational / parametricity frame (opened for the general-grade universal proof)
+
+- DECIDES: if relational parametricity yields ONE universal proof object valid for every instantiation (a logical relation proved once) AND a checker that verifies a supplied term without authoring it, at a non-relative grade -> register it as the slot-(ii) candidate and price the lift to algorithms; if it yields only a theorem schema, a per-instantiation argument, or a shape isomer with no complexity content -> close as SHAPE RE-ENTRY, keep OWED. A = B -> do not run it.
+- HOURS: one document pass; no builds; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1494 (answer-shape slot (ii) universal + (viii) non-producing verifier), Run 1502 (Room E: reflection yields a schema, not one object), Run 1503 (Room G: finite-model universal object, general grade OWED), Run 1486 (echo hunt: shape isomers corroborate form, never existence), loop_gct.md (GCT supplies the invariant, the violator only as a mint).
+- ANALOGUE: a polymorphic term whose correctness is proved once for all types (actors / currency / anchor = term / logical relation / the type variable).
+- LIMIT: parametricity quantifies over TYPES, not over polynomial-time algorithms - state the denominator and its source; a "for all types" is not automatically a "for all algorithms".
+
+Closure searched: relational / logical-relations semantics and parametricity (absstraction theorem, free theorems) - distinct from reflection (E), finite models (G), barriers (A), GCT, and all atom rooms.
+Atom hoped for: a universal proof object for every instantiation with a non-producing checker, transferable to slot (ii).
+Artifact: `papers/room_h_parametricity.md`.
+Status: BANKED at Run 1504 (shape re-entry; general-grade slot (ii) still OWED).
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
