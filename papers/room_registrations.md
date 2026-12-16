@@ -110,8 +110,8 @@ Status: BANKED at Run 1501 (class-level re-entry).
 
 Closure searched: finite-model universal quantification over the landed Flattening toy - a closure distinct from the reflection frame and the complexity-class closures.
 Atom hoped for: one proof object covering all oracles with a verifier that cannot produce it.
-Artifact: `papers/room_g_universal_toy.md` (a Lean receipt `lean/UniversalToy.lean` only if it verifies).
-Status: REGISTERED / OPEN / UNBANKED.
+Artifact: `papers/room_g_universal_toy.md` + `lean/UniversalToy.lean` (OLEAN C699F956E70B25DD, EXIT 0).
+Status: BANKED at Run 1503 (finite-model SHAPE receipt; general slot (ii) still OWED).
 
 ## Common rules (kept intact across all four rooms)
 
