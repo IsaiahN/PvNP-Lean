@@ -256,6 +256,19 @@ Atom hoped for: a statable bridge from the distributional web to the premise.
 Artifact: `papers/room_r_levin_sweep.md`.
 Status: BANKED at Run 1520 (webs-confirmed; Levin 1986 opened; the malign-ensemble room named).
 
+## ROOM S - the malign-ensemble room (Room R's named piece, the most premise-aimed face)
+
+- DECIDES: if a poly-time samplable MALIGN ensemble exists [Miltersen's "The complexity of malign ensembles" - the question LV92's own closing names] - i.e., worst-case hardness CONVERTS into proven average-case hardness of a fixed samplable family through it - then register the conversion and price it as the named route into the P!=NP-implies-avg-hard row; if the theory shows malign ensembles cannot exist or cannot be poly-time samplable -> close as NO-MALIGN-CONVERSION, keep the row OWED with the impossibility named. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1520 (Room R: webs-confirmed; Miltersen named by LV92's closing question), Run 1427 (the P!=NP-implies-avg-hard row OWED), Run 1440 (the coAM cap).
+- ANALOGUE: a malign ensemble is a distribution that punishes every efficient algorithm on its support (actors / currency / anchor = ensemble / failure probabilities / the fixed family).
+- LIMIT: existence vs poly-time samplability are different claims - state which Miltersen's theorems decide; a conditional existence under P!=NP is not an unconditional exhibit.
+
+Closure searched: Miltersen's malign-ensemble theory and its descendants.
+Atom hoped for: a poly-time samplable malign ensemble - the worst-case-to-average-case conversion for a fixed family.
+Artifact: `papers/room_s_malign_ensembles.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
