@@ -139,6 +139,19 @@ Atom hoped for: a fixed family with proven average-case hardness living in physi
 Artifact: `papers/room_i_quantum_gravity.md`.
 Status: BANKED at Run 1508 (converted-not-discharged; the premise stays OWED; the quantum-lift row named, not run).
 
+## ROOM J - the X-equivalence-crypto census (the frame-invariance seats, opened by Run 1508's audit)
+
+- DECIDES: if a SECOND proved equivalence between a natural phenomenon and a cryptographic/computational primitive exists -> register it as a second frame-invariance seat; if the class has exactly one proved member (Brakerski's 2211) and the rest are conjectures/disjunctions/speculations -> close as UNIQUE-SEAT, keep the census open. A = B -> do not run it.
+- HOURS: one document pass.
+- PRIOR CASE: Run 1508 (Room I: the equivalence converts, never discharges), Run 1486 (the echo hunt), Fig 6 :23 (differing closures).
+- ANALOGUE: a seat makes the premise's truth frame-invariant across two frames.
+- LIMIT: a conjecture-based disjunction is not a seat; an intra-crypto web is not a phenomenon seat.
+
+Closure searched: the phenomenon-crypto equivalence literature, opened at 2211 and its neighborhood.
+Atom hoped for: a second frame-invariance seat.
+Artifact: `papers/room_j_equivalence_census.md`.
+Status: BANKED at Run 1509 (unique-seat; the census extension beyond HEP named, not run).
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
