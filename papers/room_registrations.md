@@ -217,6 +217,19 @@ Atom hoped for: one architecture with proved average-case hardness (a quantum-fr
 Artifact: `papers/room_o_survivors_row.md`.
 Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM P - the AdS/CFT dictionary hardness, full text (the license's untried candidate)
+
+- DECIDES: if BFV20's full text yields a PROVED equivalence-shaped statement with a named exhibit-side (an explicit CFT-state family with proven pseudorandomness or a proved dictionary lower bound) -> register it as the second frame-invariance seat and price it; if the disjunction stands as conjecture-based (JLS18 assumed, the LWE path open) -> close as DISJUNCTION-CONFIRMED, keep the seat OWED, with the LWE path's status stated. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1509 (Room J: BFV20 classified from the Dagstuhl abstract and 2211's account - never full-text), Run 1512 (Room K), Run 1515 (the re-audit: bridges need validity only).
+- ANALOGUE: a disjunction is a fork, not a bridge (actors / currency / anchor = the dictionary / circuit complexity / the CFT state family).
+- LIMIT: a disjunction is not an equivalence; a conjectured construction is not a family; state which disjunct each opened theorem proves.
+
+Closure searched: BFV20 (ITCS 2020) full text - the wormhole growth paradox, the feelable/unfeelable argument, the JLS18 construction status, the Gheorghiu-Hoban LWE path.
+Atom hoped for: a proved dictionary lower bound or an explicit pseudorandom CFT family.
+Artifact: `papers/room_p_adscft_dictionary.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
