@@ -204,6 +204,19 @@ Atom hoped for: a primitive-wide quantum-to-classical lift.
 Artifact: `papers/room_n_computable_state_gate.md`.
 Status: BANKED at Run 1514 (gate-keyed; two isomer gates, both randomness-pulling; the survivors row named).
 
+## ROOM O - the survivors row (Room N's named piece)
+
+- DECIDES: if the eight Table-4 surviving architectures (2609.30253) carry PROVED hardness or proved attacks - i.e., the pullback boundary is the quantum frame's EXHIBIT CEILING rather than GKT26's technique boundary - then register which and price it; if the eight are open constructions with neither proved hardness nor attacks -> close as OPEN-CONSTRUCTIONS, keep OWED, with the ceiling-vs-boundary question named. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1514 (Room N: gate-keyed; the two randomness-pulling isomer gates; Table 4's eight survivors), Run 1513 (Room M: frame-internal), Run 1511 (Room L: three-oracle fencing).
+- ANALOGUE: a survivor list is a candidate space after a no-go sweep (actors / currency / anchor = architectures / attacks and hardness / the pullback boundary).
+- LIMIT: 'no known attack' is not proved hardness; a technique boundary is not a theorem; state which for every architecture.
+
+Closure searched: the eight surviving Microcrypt architectures and their status.
+Atom hoped for: one architecture with proved average-case hardness (a quantum-frame exhibit candidate).
+Artifact: `papers/room_o_survivors_row.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
