@@ -189,7 +189,7 @@ Status: BANKED at Run 1511 (NO-LIFT-ROUTE; the premise stays OWED).
 Closure searched: EFI's meta-complexity characterization literature (2410.04984; Batra 2610.18799), plus the NOT-SEARCHED pair from Run 1511 (Khurana-Tomer 2409.15248; Gulati-Khurana-Tomer 2609.30253).
 Atom hoped for: a named side for the hardness premise inside the EFI characterization.
 Artifact: `papers/room_m_efi_metacomplexity.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1513 (frame-internal; the premise-side is quantum at all three grades; the computable-state gate named).
 
 ## Common rules (kept intact across all four rooms)
 
