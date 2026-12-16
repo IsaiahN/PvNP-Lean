@@ -126,6 +126,19 @@ Atom hoped for: a universal proof object for every instantiation with a non-prod
 Artifact: `papers/room_h_parametricity.md`.
 Status: BANKED at Run 1504 (shape re-entry; general-grade slot (ii) still OWED).
 
+## ROOM I - the quantum-gravity candidates for the fixed family (the user's stimulus, run this beat)
+
+- DECIDES: if a black-hole or quantum object is a FIXED family with PROVEN average-case hardness -> register it as the slot-(ii)/(iii) exhibit; if every candidate is conjectured, oracle-relative, non-explicit, or implication-free -> close as CONVERTED-NOT-DISCHARGED, keep the premise OWED.
+- HOURS: one document pass.
+- PRIOR CASE: Runs 1485/1486 (the echo rooms), Run 1462 (hard-family spec), Run 1494 (answer-shape bound).
+- ANALOGUE: the user's stimulus - if the family exists, physics would be where it lives.
+- LIMIT: a Haar-random or oracle object is not a fixed family; counting gives bulk, never an exhibit.
+
+Closure searched: the HH decoding task, its conditional implications, the 2026 Haar-oracle lower bound, and the quantum one-way objects (OWSG/PRS/EFI).
+Atom hoped for: a fixed family with proven average-case hardness living in physics.
+Artifact: `papers/room_i_quantum_gravity.md`.
+Status: BANKED at Run 1508 (converted-not-discharged; the premise stays OWED; the quantum-lift row named, not run).
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
