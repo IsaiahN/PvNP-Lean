@@ -178,6 +178,10 @@ theorem toy_degree5 (k x : ZMod 7) : F k x = (x + k) ^ 5 := rfl
 coefficient triples per key. -/
 theorem toy_killDeg2 : TdpKillDeg F 2 := by decide
 
+/-- **THE TOY ESCAPES DEGREE 4** - the full enumeration over the 16,807
+coefficient 5-tuples per key; the escape is tight, since the exact degree is 5. -/
+theorem toy_killDeg4 : TdpKillDeg F 4 := by decide
+
 /-! ### 4. The family-wide kill and the exact characterization -/
 
 /-- **TDP KILL-2 (family-wide):** the family is not KEYED affine - no pair of
@@ -317,6 +321,7 @@ theorem gap_not_sectionwise : ¬ (∀ k, TdpKill2sec (gapF k)) := by
 #print axioms TdpAccept.killDeg1_iff
 #print axioms TdpAccept.toy_degree5
 #print axioms TdpAccept.toy_killDeg2
+#print axioms TdpAccept.toy_killDeg4
 #print axioms TdpAccept.tdpKill2_of_section
 #print axioms TdpAccept.toy_admitted
 #print axioms TdpAccept.id_family_not_admitted
