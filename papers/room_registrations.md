@@ -191,6 +191,19 @@ Atom hoped for: a named side for the hardness premise inside the EFI characteriz
 Artifact: `papers/room_m_efi_metacomplexity.md`.
 Status: BANKED at Run 1513 (frame-internal; the premise-side is quantum at all three grades; the computable-state gate named).
 
+## ROOM N - the computable-state gate (Room M's named piece)
+
+- DECIDES: if the quantum-to-classical implication is PRIMITIVE-WIDE - the opened full texts (2609.30253 'How Not to Build Microcrypt'; 2409.15248 the #P-hardness route) show ANY quantum one-way object lifting to classical one-wayness or NP-hardness - then register the lift route and price the formalization; if the implication is ARCHITECTURAL - keyed to the computable-state structure and absent for general quantum one-way objects - then close as GATE-KEYED, keep OWED; if the full texts are unreachable -> mark NOT SEARCHED and keep the room OPEN. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1513 (Room M: frame-internal; the computable-state gate the one opened conditional quantum-to-classical bridge - named, exhibit absent), Run 1511 (Room L: no-lift-route, fenced at three oracles), Run 1462 (the exhibit must imply the separation).
+- ANALOGUE: a gate keyed to an architecture (actors / currency / anchor = the quantum primitive / the implication theorem / the computable-state structure).
+- LIMIT: a conditional implication under an assumption is not an exhibit; state which assumption each opened theorem carries and whether it is the corridor's premise.
+
+Closure searched: the computable-state architecture literature (2609.30253; 2409.15248), full texts where reachable.
+Atom hoped for: a primitive-wide quantum-to-classical lift.
+Artifact: `papers/room_n_computable_state_gate.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
