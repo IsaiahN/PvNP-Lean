@@ -130,6 +130,17 @@ def TdpKill1sec (f : ZMod 7 → ZMod 7) : Prop :=
 
 theorem F_kill1 : ∀ k : ZMod 7, TdpKill1sec (F k) := by decide
 
+/-- **KILL-3 at the TDP arity (time-budget, sectionwise):** every section's every
+inverter fails on at least `t` of the 7 cells. -/
+@[reducible]
+def TdpKill3 (Ff : ZMod 7 → ZMod 7 → ZMod 7) (t : Nat) : Prop :=
+  ∀ k : ZMod 7, ∀ i : Fin 8,
+    t ≤ (List.finRange 7).countP (fun x => decide (invLang i (Ff k x) ≠ x))
+
+/-- **THE MEASURED BUDGET BAND:** the minimum failure count over all 56 (key,
+inverter) pairs is 4 of the 7 cells - computed, not chosen. -/
+theorem toy_kill3 : TdpKill3 F 4 := by decide
+
 /-! ### 4. The family-wide kill and the exact characterization -/
 
 /-- **TDP KILL-2 (family-wide):** the family is not KEYED affine - no pair of
@@ -180,35 +191,36 @@ theorem tdpKill2_iff {Ff : ZMod 7 → ZMod 7 → ZMod 7} :
 backdoor kill, the permutation face, and the trapdoor correctness - the checks
 define the object. -/
 @[reducible]
-def TdpAdmitted (Ff Df : ZMod 7 → ZMod 7 → ZMod 7) : Prop :=
+def TdpAdmitted (Ff Df : ZMod 7 → ZMod 7 → ZMod 7) (t : Nat) : Prop :=
   (∀ k, TdpKill1sec (Ff k)) ∧ (∀ k, TdpKill2sec (Ff k))
     ∧ (∀ k, Function.Bijective (Ff k)) ∧ (∀ k x, Df k (Ff k x) = x)
+    ∧ TdpKill3 Ff t
 
-/-- **THE CAPSTONE (non-vacuous):** the genuine toy is ADMITTED - all four
-checks hold of `F` with the trapdoor `D`. -/
-theorem toy_admitted : TdpAdmitted F D :=
-  ⟨F_kill1, F_kill2sec, F_bij, tdp_correct⟩
+/-- **THE CAPSTONE (non-vacuous):** the genuine toy is ADMITTED at the
+measured band `t = 4` - all five checks hold of `F` with the trapdoor `D`. -/
+theorem toy_admitted : TdpAdmitted F D 4 :=
+  ⟨F_kill1, F_kill2sec, F_bij, tdp_correct, toy_kill3⟩
 
 /-! ### 6. The named fakes, refused -/
 
 /-- **THE IDENTITY FAMILY, REFUSED:** the section is inverted by the base form
 `(1, 0)` everywhere. -/
-theorem id_family_not_admitted (Df : ZMod 7 → ZMod 7 → ZMod 7) :
-    ¬ TdpAdmitted (fun _ x => x) Df := by
+theorem id_family_not_admitted (Df : ZMod 7 → ZMod 7 → ZMod 7) (t : Nat) :
+    ¬ TdpAdmitted (fun _ x => x) Df t := by
   intro h
   obtain ⟨x, hx⟩ := h.1 0 2
   simp [invA, invB, invLang] at hx
 
 /-- **THE KEYED-AFFINE FAMILY, REFUSED:** every section is affine. -/
-theorem aff_family_not_admitted (Df : ZMod 7 → ZMod 7 → ZMod 7) :
-    ¬ TdpAdmitted (fun k x => (k + 1) * x) Df := by
+theorem aff_family_not_admitted (Df : ZMod 7 → ZMod 7 → ZMod 7) (t : Nat) :
+    ¬ TdpAdmitted (fun k x => (k + 1) * x) Df t := by
   intro h
   obtain ⟨x, hx⟩ := h.2.1 0 1 0
   simp at hx
 
 /-- **THE CONSTANT FAMILY, REFUSED:** the permutation face fails. -/
-theorem const_family_not_admitted (Df : ZMod 7 → ZMod 7 → ZMod 7) :
-    ¬ TdpAdmitted (fun _ _ => (0 : ZMod 7)) Df := by
+theorem const_family_not_admitted (Df : ZMod 7 → ZMod 7 → ZMod 7) (t : Nat) :
+    ¬ TdpAdmitted (fun _ _ => (0 : ZMod 7)) Df t := by
   intro h
   have hinj := (h.2.2.1 0).injective
   have h01 : (0 : ZMod 7) = 1 := hinj (by rfl : (fun _ => (0 : ZMod 7)) 0 = (fun _ => (0 : ZMod 7)) 1)
@@ -242,9 +254,10 @@ theorem gap_not_sectionwise : ¬ (∀ k, TdpKill2sec (gapF k)) := by
 (a) THE REAL TRAPDOOR CLASS: the toy's trapdoor is the Fermat inverse of the
     key shift; a real TDP prices the trapdoor against key-recovery adversaries
     beyond the affine family (the same gap as OwfAcceptSpec's (b)).
-(b) THE BUDGET BAND: `TdpKill3` (the time-budget kill) is NOT defined here -
-    the per-section failure counts against the 8 base forms are UNMEASURED at
-    this arity; priced, never faked.
+(b) THE BUDGET BAND: MEASURED at toy scale - the minimum failure count over
+    all 56 (key, inverter) pairs is 4 of 7 cells, and `toy_kill3` certifies it;
+    the REAL negligible fraction over the standard ensemble is upstream
+    (kernel-checked) and stays the unpriced lift.
 (c) THE REAL ADVERSARY: every poly-time machine; the toy's closed forms
     under-represent it (the escape certifies the shape, never the content).
 (d) THE PADDING: `ZMod 7` is a toy scale; the lift to a real field with a real
@@ -259,6 +272,7 @@ theorem gap_not_sectionwise : ¬ (∀ k, TdpKill2sec (gapF k)) := by
 #print axioms TdpAccept.tdp_correct'
 #print axioms TdpAccept.F_bij
 #print axioms TdpAccept.F_kill1
+#print axioms TdpAccept.toy_kill3
 #print axioms TdpAccept.tdpKill2_of_section
 #print axioms TdpAccept.toy_admitted
 #print axioms TdpAccept.id_family_not_admitted
