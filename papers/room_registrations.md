@@ -1,0 +1,83 @@
+# REGISTRATION OF THE FOUR NEXT ROOMS
+
+Registered this beat from the corridor's own residual: the answer-shape bound
+(Run 1494) has seven of eight slots constrained and exactly one unfilled,
+slot (ii) THE UNIVERSAL PROOF, with (iii) its witness-side twin. These four
+rooms are the independent attempts on that one slot. Each names the closure it
+searches and the atom it hopes for; none is a duplicate of another, and no two
+writers touch the same file.
+
+Scope line for every room: NO P=NP OR P!=NP CLAIM; no lower bound against any
+circuit class attempted or banked (the route-ceiling clause); the two grades
+(formal / protocol) are never merged; every conditional premise stays formally
+open; the kernel is the arbiter. Each room writes ONLY its own artifact below;
+none appends to the record and none commits (the main session stamps landings).
+
+Status: REGISTERED / OPEN / UNBANKED. A room closes only on a landing stamped
+in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
+
+---
+
+## ROOM A - a proof technique whose closure differs from the four barriers
+
+- DECIDES: if a named technique class has a coordinate differing from {relativization, natural proofs, algebrization, bounded-relativization} AND a held instrument can contact it -> open one contact loop and price the debit; if every candidate re-enters one of those closures -> close as RENAMED CLOSURE and move outward. A = B -> do not run it.
+- HOURS: one document pass; no builds; web reads only where reachable, failures marked NOT SEARCHED (never ABSENT).
+- PRIOR CASE: Run 1139 (mint-target barrier audit), Runs 1442-1451 (relativization branch), Runs 1472-1476 (adaptive reductions, flattening, HMX10), Run 1477 (average-case algorithmic method); method's five named failures #1 (rooms that rename a closure).
+- ANALOGUE: a technique is an agent and a barrier is a habitat coordinate (Fig 11); actors / currency / anchor = prover / admissibility / the named theory.
+- LIMIT: a technique whose success depends on a finite-band toy census is not scale-stable; state the denominator and its source for every "only N".
+
+Closure searched: the surveyed proof-technique classes and their barrier coordinate.
+Atom hoped for: a non-relativizing, non-natural, non-algebrizing technique that can reach slot (ii).
+Artifact: `papers/room_a_proof_technique.md`.
+
+## ROOM B - an atom strictly stronger than OWF at a non-relative grade
+
+- DECIDES: if some atom is strictly stronger than OWF at a non-oracle-relative grade AND exhibits a violator usable for slot (ii) -> register it as the separator candidate and price its formalization; if all strictness is oracle-relative or conditional -> close as PRICED, keep the gap named. A = B -> do not run it.
+- HOURS: one document pass; no builds.
+- PRIOR CASE: Run 1432 (primitive ladder: Minicrypt is an equivalence, no unconditional strict rung), Runs 1434-1440 (non-black-box CRH, OWPF, injective sharp XOR, 1/p slack), Runs 1455/1460 (iO conditional; iO and OWF are siblings), Run 1462 (hard-family spec: all candidates fail the same three unreadable rows).
+- ANALOGUE: the primitive ladder is a dependency chain (Fig 3); actors / currency / anchor = primitives / reductions / the equivalence class.
+- LIMIT: black-box and oracle-relative strictness is not real-world strictness; never average the two readings.
+
+Closure searched: the Minicrypt equivalence class and the rungs above it.
+Atom hoped for: a non-black-box import (OWPF, injective sharp t=2 XOR, CRH, or an iO-derived atom) that is strictly stronger without a relative qualifier.
+Artifact: `papers/room_b_stronger_atom.md`.
+
+## ROOM C - the Kt-specific measure, read directly at the named authors
+
+- DECIDES: if the Michel-Paulusma / Bienvenu Kt-random-sequences measure exists and reads the per-string Kt object (not the class MKtP) -> register the measure and price its bite on slot (ii); if only class-level EXP-completeness surfaces -> close as SEARCHED-AT-THIS-ROUTE, keep OWED, and name the next outward frame. A = B -> do not run it.
+- HOURS: one document pass with targeted author-page fetches; a failed fetch is NOT SEARCHED, never ABSENT.
+- PRIOR CASE: Run 1487 (instrument inventory: resource-bounded measure the one warm untried import), Run 1488 (measure TRIVIAL for MKtP: class readings fixed by EXP-completeness), Runs 1491/1492 (Kt-measure hunts returned the class-level literature; author pages named as the next attempt).
+- ANALOGUE: a measure reads HOW MUCH; it never says WHERE (Fig 1); actors / currency / anchor = sequence / density / the class.
+- LIMIT: a class-level measure and a per-string measure are different objects; never average them, and never let a ceiling become a rung.
+
+Closure searched: class-level resource-bounded measure (already spent) -> OUTWARD to the named authors' Kt-specific measure.
+Atom hoped for: a per-string Kt measure that can bite beyond EXP-completeness.
+Artifact: `papers/room_c_kt_measure.md`.
+
+## ROOM D - a source for the NO-case witness
+
+- DECIDES: if an imported hardness / lower-bound certificate from a closure differing from the learner's can witness the NO side (the forall over short h) -> name the frame, the effect-terms it predicts, and the shadow test; if every candidate is an upper bound or compressor (O2') -> close as DIRECTION WRONG, keep OWED. A = B -> do not run it.
+- HOURS: one document pass; no builds.
+- PRIOR CASE: Run 1481 (O2' is a threshold filter serving the YES-case only; No-case needs an imported lower bound), Runs 1475-1476 (adaptive schedule, flattening, HMX10 oracle-class cap), Runs 1448-1451 (Proposition P; the K^O extraction is O-monotone and mis-named).
+- ANALOGUE: the witness is always imported (Fig 9 :19) and a verifier cannot produce what it checks (Fig 10 :42); actors / currency / anchor = learner / description bits / the hardness frame.
+- LIMIT: an upper bound never implies a lower bound; the contrapositive yields only a necessary condition, never a witness.
+
+Closure searched: compression/upper-bound instruments (direction already spent) -> OUTWARD to a hardness / measure frame.
+Atom hoped for: an absence or lower-bound certificate that witnesses high predictive complexity.
+Artifact: `papers/room_d_nocase_witness.md`.
+
+---
+
+## Common rules (kept intact across all four rooms)
+
+1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
+2. Strain test. If a line governs a different quantity than the one being decided, the domain is wrong: re-census.
+3. World only corroborates. Open the source; quote with author, venue, year; never cite what you did not read. A conflict sends you back to the census; it never flips the figure's verdict.
+4. Agreement between frames sharing an evidence pool is one witness, not two.
+5. Per object, never averaged. A refuted expectation is a banked negative, never adjusted.
+6. Conflicts are kept side by side; gaps are stated as gaps; NOT FOUND is never ABSENT.
+7. Run the six-question between-loop audit after the loop; its output generates the next rooms.
+8. Check the five named failures before banking: renamed closure, anchor read too narrowly, inert vocabulary, descriptive pricing, repetition as traction.
+9. Kernel is the arbiter. Bank conclusions with a stamped record row; never append to the record without a landing; never commit another writer's file.
+
+P VS NP: OPEN. NO CLAIM ANYWHERE. THE KERNEL IS THE ARBITER.
