@@ -215,7 +215,7 @@ Status: BANKED at Run 1514 (gate-keyed; two isomer gates, both randomness-pullin
 Closure searched: the eight surviving Microcrypt architectures and their status.
 Atom hoped for: one architecture with proved average-case hardness (a quantum-frame exhibit candidate).
 Artifact: `papers/room_o_survivors_row.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1517 (open-constructions; the row doubly inert; the certification sweep named).
 
 ## ROOM P - the AdS/CFT dictionary hardness, full text (the license's untried candidate)
 
