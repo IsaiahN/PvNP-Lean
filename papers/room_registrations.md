@@ -241,7 +241,7 @@ Status: BANKED at Run 1516 (disjunction-confirmed; the JLS18 attribution correct
 Closure searched: Carrasco et al. 2609.15842 full text, applied family-by-family to the eight survivors.
 Atom hoped for: a survivor falling to a second instrument family.
 Artifact: `papers/room_q_certification_sweep.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1519 (route-inert; the survivors' genus at Property 2 = Unknown in the route's own census).
 
 ## ROOM R - the Levin average-case NP-complexity sweep (named-never-opened since Run 1427)
 
@@ -254,7 +254,7 @@ Status: REGISTERED / OPEN / UNBANKED.
 Closure searched: Levin 1986 and the average-case NP-completeness literature, full texts where reachable.
 Atom hoped for: a statable bridge from the distributional web to the premise.
 Artifact: `papers/room_r_levin_sweep.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1520 (webs-confirmed; Levin 1986 opened; the malign-ensemble room named).
 
 ## Common rules (kept intact across all four rooms)
 
