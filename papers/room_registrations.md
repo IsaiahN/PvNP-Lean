@@ -178,6 +178,19 @@ Atom hoped for: a quantum-to-classical lift with complexity implications.
 Artifact: `papers/room_l_quantum_lift.md`.
 Status: BANKED at Run 1511 (NO-LIFT-ROUTE; the premise stays OWED).
 
+## ROOM M - the meta-complexity characterization of EFI (Room L's named piece)
+
+- DECIDES: if EFI's meta-complexity characterization (arXiv:2410.04984) and Batra's EFI iff 1PRS (2610.18799) place the hardness premise on a NAMED side - i.e., characterize EFI by a classical/quantum meta-complexity class statement whose premise-side is the corridor's unfilled slot - then register that placement and price what it licenses; if the characterization is quantum-frame only, or premise-equivalent without naming a side -> close as FRAME-INTERNAL, keep OWED. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1511 (Room L: NO-LIFT-ROUTE, fenced at three oracles; the characterization named), Run 1508 (Room I), Run 1494 (the answer-shape bound: exactly (ii) unfilled), Runs 1463-1466 (the K^t-hardness and MKtP chain).
+- ANALOGUE: a characterization is a two-sided iff; the question is which side carries the premise (actors / currency / anchor = EFI / the characterization theorem / the meta-complexity class).
+- LIMIT: an oracle-relative characterization is not a placement; state which side each opened theorem proves.
+
+Closure searched: EFI's meta-complexity characterization literature (2410.04984; Batra 2610.18799), plus the NOT-SEARCHED pair from Run 1511 (Khurana-Tomer 2409.15248; Gulati-Khurana-Tomer 2609.30253).
+Atom hoped for: a named side for the hardness premise inside the EFI characterization.
+Artifact: `papers/room_m_efi_metacomplexity.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
