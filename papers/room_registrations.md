@@ -176,7 +176,7 @@ Status: REGISTERED / OPEN / UNBANKED.
 Closure searched: the quantum-cryptography primitives literature (OWSG/PRS/EFI/one-way puzzles) and its implication theorems.
 Atom hoped for: a quantum-to-classical lift with complexity implications.
 Artifact: `papers/room_l_quantum_lift.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1511 (NO-LIFT-ROUTE; the premise stays OWED).
 
 ## Common rules (kept intact across all four rooms)
 
