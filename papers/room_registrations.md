@@ -152,6 +152,32 @@ Atom hoped for: a second frame-invariance seat.
 Artifact: `papers/room_j_equivalence_census.md`.
 Status: BANKED at Run 1509 (unique-seat; the census extension beyond HEP named, not run).
 
+## ROOM K - the equivalence census beyond high-energy physics (Room J's named extension)
+
+- DECIDES: if a proved equivalence between a NON-HEP natural phenomenon (biology, chemistry, ecology, economics, CS-theory, information theory, thermodynamics) and a cryptographic/computational primitive exists -> register it as a second frame-invariance seat and price what it licenses; if the sweep returns only conjectures, one-directional implications, or analogies -> close as NO-SECOND-SEAT-FOUND, keep the census open. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1509 (Room J: unique-seat, exactly one proved phenomenon-crypto equivalence; the extension beyond HEP named, not run), Run 1486 (the echo hunt: the ten fields' SHAPE with no S4 - this room hunts EQUIVALENCES, not shape), Run 1462 (every candidate converts the premise).
+- ANALOGUE: a seat makes the premise's truth frame-invariant (Fig 6 :23: differing closures).
+- LIMIT: a one-directional implication is not a seat; an intra-field web is not a phenomenon seat; state which direction is proved for every hit.
+
+Closure searched: the non-HEP equivalence literature.
+Atom hoped for: a second frame-invariance seat.
+Artifact: `papers/room_k_equivalence_extension.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM L - the quantum lift (Room I's named piece)
+
+- DECIDES: if a theorem or a named route exists that lifts a quantum one-way object (OWSG, PRS, EFI, one-way puzzle) to the CLASSICAL fixed family with complexity implications (i.e., derives classical one-wayness or P!=NP-grade separation) -> register the route and price the formalization; if the lift is provably not known in either direction and no route is named -> close as NO-LIFT-ROUTE, keep OWED. A = B -> do not run it.
+- HOURS: one document pass; no builds.
+- PRIOR CASE: Run 1508 (Room I: OWSG existence has NO complexity implications; PRS exist at oracles with BQP=QMA; the lift named, not run), Run 1432 (Minicrypt equivalence), Run 1462 (the exhibit must imply the separation - most one-way-looking things do not).
+- ANALOGUE: a lift is a one-way implication crossing the quantum/classical boundary of the premise (actors / currency / anchor = quantum primitive / implication theorem / the classical family).
+- LIMIT: quantum-to-quantum implications are not lifts; oracle-relative results are not lifts; state which direction each opened theorem proves.
+
+Closure searched: the quantum-cryptography primitives literature (OWSG/PRS/EFI/one-way puzzles) and its implication theorems.
+Atom hoped for: a quantum-to-classical lift with complexity implications.
+Artifact: `papers/room_l_quantum_lift.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
