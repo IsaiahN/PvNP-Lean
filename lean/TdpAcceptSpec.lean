@@ -141,6 +141,43 @@ def TdpKill3 (Ff : ZMod 7 → ZMod 7 → ZMod 7) (t : Nat) : Prop :=
 inverter) pairs is 4 of the 7 cells - computed, not chosen. -/
 theorem toy_kill3 : TdpKill3 F 4 := by decide
 
+/-! ### 3b. The degree-graded inverter language (the companion, KeyedEscape pattern) -/
+
+/-- The degree-`d` polynomial inverter: the coefficient sum `sum_j c_j x^j`. -/
+def polyEval (d : Nat) (c : Fin (d + 1) → ZMod 7) (x : ZMod 7) : ZMod 7 :=
+  ∑ j : Fin (d + 1), c j * x ^ (j : Nat)
+
+/-- **KILL-DEG d (sectionwise):** the section is not a degree-`≤ d` polynomial
+map. The `d = 1` instance is the sectionwise backdoor kill `TdpKill2sec`. -/
+@[reducible]
+def TdpKillDeg (Ff : ZMod 7 → ZMod 7 → ZMod 7) (d : Nat) : Prop :=
+  ∀ k : ZMod 7, ∀ c : Fin (d + 1) → ZMod 7, ∃ x, Ff k x ≠ polyEval d c x
+
+/-- **THE CORRESPONDENCE at `d = 1`:** the degree-graded kill IS the sectionwise
+affine kill - the graded language extends the backdoor face, never replaces it. -/
+theorem killDeg1_iff {Ff : ZMod 7 → ZMod 7 → ZMod 7} :
+    TdpKillDeg Ff 1 ↔ ∀ k, TdpKill2sec (Ff k) := by
+  constructor
+  · intro h k a b
+    obtain ⟨x, hx⟩ := h k (fun j => if j = 1 then a else b)
+    refine ⟨x, ?_⟩
+    have he : polyEval 1 (fun j => if j = 1 then a else b) x = a * x + b := by
+      simp [polyEval, pow_zero, pow_one]; ring
+    exact fun hcon => hx (hcon.trans he.symm)
+  · intro h k c
+    obtain ⟨x, hx⟩ := h k (c 1) (c 0)
+    refine ⟨x, ?_⟩
+    have he : polyEval 1 c x = c 1 * x + c 0 := by
+      simp [polyEval, pow_zero, pow_one]; ring
+    exact fun hcon => hx (hcon.trans he)
+
+/-- **THE TOY'S EXACT DEGREE:** every section IS a degree-5 polynomial. -/
+theorem toy_degree5 (k x : ZMod 7) : F k x = (x + k) ^ 5 := rfl
+
+/-- **THE TOY ESCAPES DEGREE 2** - measured by enumeration over the 343
+coefficient triples per key. -/
+theorem toy_killDeg2 : TdpKillDeg F 2 := by decide
+
 /-! ### 4. The family-wide kill and the exact characterization -/
 
 /-- **TDP KILL-2 (family-wide):** the family is not KEYED affine - no pair of
@@ -258,6 +295,10 @@ theorem gap_not_sectionwise : ¬ (∀ k, TdpKill2sec (gapF k)) := by
     all 56 (key, inverter) pairs is 4 of 7 cells, and `toy_kill3` certifies it;
     the REAL negligible fraction over the standard ensemble is upstream
     (kernel-checked) and stays the unpriced lift.
+(b2) THE DEGREE FACE: the graded language `TdpKillDeg` is defined and the toy
+    is MEASURED to escape degree 2 (its exact degree is 5); the admission does
+    NOT yet carry the degree face - the upgrade is priced, not faked; degree 4
+    enumeration is the next measurement if the decide cost allows.
 (c) THE REAL ADVERSARY: every poly-time machine; the toy's closed forms
     under-represent it (the escape certifies the shape, never the content).
 (d) THE PADDING: `ZMod 7` is a toy scale; the lift to a real field with a real
@@ -273,6 +314,9 @@ theorem gap_not_sectionwise : ¬ (∀ k, TdpKill2sec (gapF k)) := by
 #print axioms TdpAccept.F_bij
 #print axioms TdpAccept.F_kill1
 #print axioms TdpAccept.toy_kill3
+#print axioms TdpAccept.killDeg1_iff
+#print axioms TdpAccept.toy_degree5
+#print axioms TdpAccept.toy_killDeg2
 #print axioms TdpAccept.tdpKill2_of_section
 #print axioms TdpAccept.toy_admitted
 #print axioms TdpAccept.id_family_not_admitted
