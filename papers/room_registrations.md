@@ -68,6 +68,34 @@ Artifact: `papers/room_d_nocase_witness.md`.
 
 ---
 
+## ROOM E - the proof-theoretic reflection / meta-proof frame (opened by Run 1499's audit)
+
+- DECIDES: if a proof-theoretic reflection / meta-proof frame whose verifier cannot produce Q yields ONE universal proof object for all algorithms in the class, not a per-algorithm schema, at a non-relative grade -> register it as the slot-(ii) candidate and price its formalization; if it returns only a per-algorithm schema or re-enters one of the four barriers -> close as RE-ENTRY, keep OWED. A = B -> do not run it.
+- HOURS: one document pass; no builds; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1499 (Room A's OUTWARD: reflection frame named, contact vs re-entry undecided), Run 1494 (answer-shape slot (viii): verifier that cannot produce Q), Run 1475 (Flattening: the verifier cannot produce what it checks, kernel receipt in a finite model), Run 1429 (Pi-2 absolute - any unprovability claim must name its theory).
+- ANALOGUE: a reader that cannot author the text it reads (Fig 10 :42); actors / currency / anchor = verifier / proof object / the un-produced claim.
+- LIMIT: one universal object for ALL algorithms vs a per-algorithm schema is a scale distinction - state the denominator and its source; reflection over a theory T must name T.
+
+Closure searched: proof-theoretic reflection, meta-proofs, self-verification limits - the frame whose verifier cannot produce Q.
+Atom hoped for: a universal proof object for every algorithm in the class, checkable by a verifier that cannot produce Q.
+Artifact: `papers/room_e_reflection_frame.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
+R1 (injective sharp t=2 XOR) and R2 (super-polynomial gain for a 2^{-n}-hard permutation) from Run 1497 stay NAMED and OWED, but are NOT opened as new rooms this beat: both were already landed at Runs 1438-1439, so a fresh loop on the same closure would be repetition (guard #5); the outward move to a differing frame is Room E.
+
+## ROOM F - the effective / resource-bounded dimension frame (opened by Run 1500's audit)
+
+- DECIDES: if a per-prefix Kt RATE in the effective/resource-bounded dimension frame yields a value NOT fixed by EXP-completeness AND converts to a universal proof object for slot (ii) rather than only a bulk filter -> register it and price its formalization; if it is class-level (fixed by EXP-completeness) or converts only to a filter -> close as CLASS-LEVEL RE-ENTRY, keep OWED. A = B -> do not run it.
+- HOURS: one document pass; no builds; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1500 (Room C: named-author Kt measure not found; dimension frame named as OUTWARD), Run 1488 (resource-bounded measure TRIVIAL for MKtP: class readings fixed by EXP-completeness), Run 1487 (instrument inventory), Run 1492 (Theorem 43: Kt and KT far apart iff EXP not in nonuniform NC1 - a measure-adjacent equivalence, not the measure itself).
+- ANALOGUE: a rate is a slope over prefixes, not a total over a class (Fig 1 per-slot, never averaged); actors / currency / anchor = prefix sequence / density rate / the class.
+- LIMIT: a class-level measure and a per-prefix rate are different objects - never average them; a ceiling is not a rung; the shadow test decides filter vs witness.
+
+Closure searched: effective / resource-bounded dimension and per-prefix Kt rates - a frame differing from both Room C's class-level measure and Room D's hardness frame.
+Atom hoped for: a per-prefix Kt rate whose value is not fixed by EXP-completeness and that converts to a universal proof object, not a bulk filter.
+Artifact: `papers/room_f_dimension_frame.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
