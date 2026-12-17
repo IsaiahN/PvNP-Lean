@@ -308,6 +308,19 @@ Atom hoped for: a uniform-grade class keying that repairs the containment at pol
 Artifact: `papers/room_v_uniform_grade.md`.
 Status: BANKED at Run 1526 (uniform-confirmed; the malign line SPENT at all grades; the Prop. 2 provenance cell located).
 
+## ROOM W - the R1 technique census (the proof-technique space for the injective sharp XOR)
+
+- DECIDES: if a named technique class exists that can prove the injective one-way sharp t=2 XOR [remove the 1/p at fixed polynomial size; Run 1439's surviving atom] without re-entering {black-box [GSV18-barred], the refuted dream-XOR form [Viola 2026], the route ceiling} -> register the class and price the contact; if every candidate technique re-enters one of those closures -> close as TECHNIQUE-RENAMED, keep R1 OWED. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Runs 1437-1439 (the state: the two-instance inequality, the sharp XOR, the 1/p pruning - the atom OWED), Run 1514 (Room N: the gates), the seat/bridge split (Run 1515).
+- ANALOGUE: a technique census after a no-go sweep [the Run 1499 pattern: the survivors are the candidate space].
+- LIMIT: 'plausible for injective f' is not a technique; state which barrier each candidate technique contacts.
+
+Closure searched: the proof-technique literature for XOR/amplification under injectivity [non-black-box amplification, hardcoded-structure methods, the injectivity-exploiting forms].
+Atom hoped for: a technique class whose coordinate dodges GSV18's black-box bar and Viola's refutation shape.
+Artifact: `papers/room_w_r1_techniques.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
