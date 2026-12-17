@@ -546,6 +546,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_ao_proof_complexity.md`.
 - Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM AP - the chained / adapter route: a measure-preserving intermediate on a registered bridge path (the user's transitivity + interface correction to Room AN)
+
+- DECIDES: WATSON pass - Room AN closed DIRECT isomorphism of the minted collapse substrate to K^t/MCSP/HN23, but bridge COMPOSITION is legitimate (Run 1473: indirect connection through OWF as third node, direct bridge owed; Run 1515: validity-only). Does an INTERMEDIATE family T exist such that (a) the minted collapse measure survives into T (T has a cheap non-producing measure discharging a forall), and (b) T sits on a registered bridge path to the Boolean class (T⇔OWF, or T⇔a bridged operand)? If yes -> name T with its two bonds as a candidate for the kernel-side build; if no -> close as NO-MEASURE-PRESERVING-INTERMEDIATE-IN-OPENED-SOURCES, atom OWED, NOT FOUND never ABSENT. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1473 [MK^tP<->GapLearn indirect through OWF - the transitivity precedent]; Run 1515 [validity-only bridges compose]; Room AN 1562 [direct isomorphism BOND-FAILS for all three operands - the negative to be routed around, not re-run]; the ANF-rank refutation [measure present, bond false - the adapter must carry the signal on BOTH sides]; Room AM [collapse enablers]; Fig 8 :39 [NOT FOUND never ABSENT].
+- ANALOGUE: PS/2 -> USB -> another channel - an adapter works only if the middle interface carries the signal on both sides [actors / currency / anchor = the intermediate family / the collapse measure / the two bonds].
+- LIMIT: an added node fixes a missing EDGE, not a measure MISMATCH - the intermediate must satisfy BOTH bonds or it is a facsimile; bridge composition transfers EXISTENCE claims (exhibits), not proof-strength; no circuit lower bound; two grades never merged; NOT FOUND never ABSENT; no kernel build in this room.
+- Closure searched: intermediate families on the existing bridged web (OWF / K^t / MCSP / GapLearn / Levin) that carry a collapse measure.
+- Atom hoped for: a named intermediate T with two verified bonds, or the named negative with the scope of the search.
+- Artifact: `papers/room_ap_adapter_route.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
