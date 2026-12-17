@@ -768,7 +768,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: unread bodies of high-leverage banked negatives, grade adjudication only.
 - Atom hoped for: body-grade confirmations, or one overturned kill naming a lead, or honest downgrades to provisional.
 - Artifact: `papers/room_bh_grade_hygiene.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1583): GRADE-HYGIENE SWEEP - nine bodies acquired, all BODY-CONFIRMS, eight grade upgrades, zero overturns/leads/downgrades; AI grade correction cited not re-run; atom OWED.
 
 ## Common rules (kept intact across all four rooms)
 
