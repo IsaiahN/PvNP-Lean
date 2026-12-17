@@ -345,7 +345,7 @@ Status: BANKED at Run 1532 (no-named-route, both horns; the CMS fine-grained fam
 Closure searched: TR18-061's bad-instance construction, body where reachable.
 Atom hoped for: the template's injectivity verdict [the permanent closure or the named block].
 Artifact: `papers/room_y_gsv18_template.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1533 (blocked, with the block mechanism CORRECTED: injectivity-blindness, not the DJMW pattern; the permanent-closure horn relocated to a sampler-aware construction).
 
 ## Common rules (kept intact across all four rooms)
 
