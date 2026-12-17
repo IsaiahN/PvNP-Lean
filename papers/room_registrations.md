@@ -522,6 +522,30 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/arithmetic_verdict_reachability.md`.
 - Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM AN - minted collapse substrate / bridge-operand isomorphism (WATSON first, then kernel build)
+
+- DECIDES: WATSON pass - does any composition of the banked collapse-atoms (degree, finite envelope, rank/measure, formal identity - the six FOI receipts) yield an artificial substrate whose FORM is isomorphic to a bridge operand (K^t / MCSP / HN23 learning) with the BOND surviving [the measure the minted substrate supports corresponds to a measure the bridged family actually has]? If yes -> name the candidate and hand it to a kernel-side toy build; if no -> close as NO-COLLAPSE-BRIDGE-ISOMORPHISM-IN-OPENED-ATOMS, keep the atom OWED, NOT FOUND never ABSENT. A = B -> do not run it.
+- HOURS: one document pass; no new source reads beyond the banked registries and the three named bridge operands.
+- PRIOR CASE: Room AM [the six-enabler reachability mechanism]; Run 1552 [FOI blueprint - six receipts bonded]; Run 1557 [InputArrangementToy - toy MV1-MV5]; Run 1473 [K^t<->GapLearn share the MDL atom, print-vs-predict bond]; Run 1463/1464/1465 [bridge operands lack collapse]; the ANF-rank refutation [same atoms, wrong bond]; Run 1515 [validity is the bridge's currency]; Fig 6 :21/:23 [mint cannot add an atom / import is the wall-mover].
+- ANALOGUE: mint an instrument from banked atoms, then prove its form exists in a bridged substrate [actors / currency / anchor = the composition / the isomorphism / the transfer of the verdict].
+- LIMIT: minting happens INSIDE the closure (Fig 6 :21), so the COLLAPSE is mintable but the BRIDGE is not - the bridge is already registered and only the isomorphism must be shown; same-bond not same-atoms (Fig 12 :117); no circuit lower bound; two grades never merged; the kernel build is a SEPARATE later pass, not part of this room.
+- Closure searched: compositions of the six collapse-atoms against the three bridge operands.
+- Atom hoped for: a named isomorphism candidate (form+bond) handed to the kernel build, or the named negative verdict.
+- Artifact: `papers/room_an_minted_bridge.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM AO - propositional proof complexity as the collapse+bridge substrate (algebraic systems)
+
+- DECIDES: assess whether propositional proof complexity - specifically its algebraic systems Nullstellensatz (degree/sparsity), Polynomial Calculus (proof degree), IPS (circuit measure) - satisfies the collapse+bridge conjunction: bridge = Cook-Reckhow (NP=coNP iff a polynomially bounded propositional proof system; NP!=coNP => P!=NP), collapse = degree/measure handles with real lower bounds. Decide per system: does its collapse handle survive the bridge to the Boolean class, or does the universal-over-all-systems gap remain? If a handle survives -> name it as a candidate for the atom; if not -> close as COLLAPSE-IN-RESTRICTED-SYSTEMS-ONLY, forall-systems gap open, atom OWED. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: the 2016 Algebraic Proof Complexity survey [Cook-Reckhow Thm 2.1; lower bounds for every pps separate NP/coNP]; Miksa-Nordstrom [PC degree via expander clustering]; Grochow-Pitassi IPS [superpoly IPS => VP!=VNP]; the 2026 JACM 'Towards P!=NP from Extended Frege lower bounds' [self-provability; feasible witnessing; conditional bridge]; Room AM [collapse+gap minimum set]; Run 1560 [why arithmetic verdict reachable].
+- ANALOGUE: a proof system is a computation whose cost is proof size [actors / currency / anchor = prover-refuter / proof size and degree / the tautology family].
+- LIMIT: Cook-Reckhow's forall is over ALL proof systems - lower bounds for restricted systems are progress, not the verdict; no circuit lower banked; the self-provability bridge is conditional on its tautology premise; two grades never merged; NOT FOUND never ABSENT.
+- Closure searched: NS / PC / IPS / Extended Frege + the self-provability bridge attempt.
+- Atom hoped for: a named surviving handle or the closed forall-systems verdict.
+- Artifact: `papers/room_ao_proof_complexity.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
