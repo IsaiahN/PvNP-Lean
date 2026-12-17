@@ -744,7 +744,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: cross-field conversion theorems carrying the missing atom pieces (not shape recurrence).
 - Atom hoped for: a named conversion with slot coverage and build gap, or the scoped kill-map with NOT FOUND never ABSENT.
 - Artifact: `papers/room_bf_cross_field_conversions.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1579): NO-CONVERTIBLE-SHOPPING-LIST IN OPENED FIELDS - seven fields killed/spent, zero leads; D5 uniform convergence closest (universal Q + non-producing check) but wrong denominator/terminus; missing object is the BOND, Run 1573 symmetry; atom OWED.
 
 ## ROOM BG - ECCC TR19-167 body-grade adjudication: upgrade or downgrade the unique-property kill
 
