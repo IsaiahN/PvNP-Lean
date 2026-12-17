@@ -486,6 +486,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_aj_full_body_source_read.md`.
 - Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM AK - the two-sided decomposition as a WATSON finding (the user's request; substrate laws vs answer-shape constraints)
+
+- DECIDES: register the two-sided decomposition [Side A: the substrate's actual laws; Side B: the theoretical shape of the answer if it exists] as a durable WATSON finding if it is consistent with every banked closure [Rooms AI/AJ 1554/1555] and produces a spec no closure contradicts; the witness that would close slot (ii)/(iii) is named as a KERNEL-CHECKED LEAN RECEIPT [universalProof : forall A, Q(A); an exhibited f; a non-producing verifier; clean axiom audit], not built here. A = B -> do not run it.
+- HOURS: one document pass; no new source reads.
+- PRIOR CASE: Rooms AI/AJ [1554/1555: no intrinsic law, no escape bond]; Run 1494 [SHAPE(Q,f) eight slots]; Runs 1552/1553 [FOI blueprint + composed toy receipt]; Fig 14 [measurement clause]; Fig 1 :27 [self-scoring]; record 10550 [witness asymmetry]; Run 1515 [validity is a bridge's only currency].
+- ANALOGUE: the two sides are the lock and the key cut from one piece of metal [actors / currency / anchor = the substrate laws / the answer constraints / the collision that would close].
+- LIMIT: the decomposition is a SPEC, not a receipt; no lower bound; two grades never merged; the Lean witness is named as the closure condition, NOT fabricated.
+- Closure searched: the banked laws and answer-shape constraints, decomposed.
+- Atom hoped for: a landable two-sided spec with the collision test stated [the substrate forbids the witness's ORIGIN, not its EXISTENCE].
+- Artifact: `papers/two_sided_decomposition.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
