@@ -358,7 +358,7 @@ Status: BANKED at Run 1533 (blocked, with the block mechanism CORRECTED: injecti
 Closure searched: the LTW05 proof body and the TR20-094 bridge body.
 Atom hoped for: the bar's crypto-grade verdict [extends or blocked].
 Artifact: `papers/room_z_crypto_grade.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1534 (EXTENDED-AT-CRYPTO-GRADE; the LTW05 bar row registered and priced; Shaltiel TR20-094 confirmed and narrowed; the two named rooms follow).
 
 ## Common rules (kept intact across all four rooms)
 
