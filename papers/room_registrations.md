@@ -498,6 +498,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/two_sided_decomposition.md`.
 - Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM AL - the framework/natural-selection direction and the ground-maintainer clause (the user's correction, as a WATSON finding)
+
+- DECIDES: register the corrected direction as a durable finding if it is consistent with the banked echo map and Run 1515 - the FRAMEWORK is upstream of natural selection [natural selection is one application of it], the CORRIDOR is the application with a GROUND MAINTAINER installed [kernel + math/science community], and the audit atom's PROVENANCE GATE therefore requires a maintainer-bearing frame [else the import collapses to a no-referent citation on source decay]. A = B -> do not run it.
+- HOURS: one document pass; no new technique claims.
+- PRIOR CASE: the user's "How Intelligence Actually Works" [fitness = the test the environment applies; no maintainer in nature]; Run 1486 [echo map: no trapdoor / no proved hardness outside cryptography]; Run 1515 [validity is a bridge's only currency; the kernel checks it]; Room AK [provenance = name the frame; liveness; same-bond]; the provenance family's five cells [no-referent / personal communication].
+- ANALOGUE: the same framework applied with and without a record-keeper [actors / currency / anchor = the application / the fitness test / the presence or absence of a maintainer].
+- LIMIT: keep the claim INTERNAL and technical - do not assert public claims about nature or anyone's beliefs; this is a framing correction, NOT a landing of the atom; no lower bound; two grades never merged.
+- Closure searched: the banked echo-map rows, Run 1515, and the user's article framing.
+- Atom hoped for: a landable corrected-direction finding with the maintainer clause on the provenance gate and named reversers.
+- Artifact: `papers/framework_direction_maintainer.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
