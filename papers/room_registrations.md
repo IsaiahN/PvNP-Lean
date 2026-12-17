@@ -708,7 +708,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: external Lean-statement site + two preprint/deposit archives against the eight-slot atom profile.
 - Atom hoped for: a named lead with its slot coverage and build gap, or the scoped kill-map with NOT FOUND never ABSENT.
 - Artifact: `papers/room_bc_external_source_hunt.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1576): NO-ATOM-IN-OPENED-EXTERNAL-SOURCES - prove2me.com NOT SEARCHED (resolved prove2.me: only banked receipts + fenced claims + a no-bridge formalism); PCP/unique-property near-misses killed per coordinate; S->W bond in none of L/S/W; atom OWED.
 
 ## Common rules (kept intact across all four rooms)
 
