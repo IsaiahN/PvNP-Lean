@@ -321,6 +321,19 @@ Atom hoped for: a technique class whose coordinate dodges GSV18's black-box bar 
 Artifact: `papers/room_w_r1_techniques.md`.
 Status: BANKED at Run 1530 (technique-renamed; the atom's home named as the unnamed empty class of injectivity-consuming non-generic reductions).
 
+## ROOM X - the injectivity-consuming-reduction question (Room W's named piece)
+
+- DECIDES: if an injectivity-consuming, non-generic reduction CAN be exhibited or designed at a named grade [the unnamed empty class Room W found: reductions whose correctness/benefit genuinely uses the one-to-one structure, which no banked closure bars and nobody has built] -> register the design and price the formalization; if the literature or a census shows the class cannot be named without collapsing into a banked closure [or the bar CAN be extended to injective-specific reductions, closing the route permanently] -> close accordingly [EXTENDED-BAR or NO-NAMED-ROUTE], keep R1 OWED. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1530 (Room W: technique-renamed; thirteen classes dispositioned; the unnamed empty class named), Runs 1437-1439 (the atom OWED), Run 1514 (the gates).
+- ANALOGUE: an injectivity-consuming reduction is a reduction that breaks on any non-injective map [actors / currency / anchor = the reduction / the one-to-one structure / the XOR atom].
+- LIMIT: a design sketch is not an exhibit; state which property each proposed reduction consumes and whether GSV18's template covers it.
+
+Closure searched: the design space for injectivity-consuming reductions [and the bar-extension route].
+Atom hoped for: one exhibited reduction in the unnamed empty class.
+Artifact: `papers/room_x_injectivity_consuming.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
