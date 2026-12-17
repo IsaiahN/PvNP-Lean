@@ -293,7 +293,7 @@ Status: BANKED at Run 1522 (reach-inert; the ask-later coordinate held by four i
 Closure searched: the three descendant texts, full where reachable.
 Atom hoped for: a re-keyed conversion with a solver-containing samplable class.
 Artifact: `papers/room_u_malign_descendants.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1524 (descendants-confirmed; the Cir(f) re-keying registered and priced AT THE ROUTE CEILING).
 
 ## Common rules (kept intact across all four rooms)
 
