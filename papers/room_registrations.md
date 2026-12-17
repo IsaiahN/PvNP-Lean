@@ -373,6 +373,19 @@ Atom hoped for: the named unwritten lemma, proved or designed.
 Artifact: `papers/room_aa_random_injection.md`.
 Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM AB - the Michel-Paulusma route (named-never-searched since Run 1491)
+
+- DECIDES: if Michel and Paulusma's Kt-measure literature [the authors Run 1491 named but whose pages never resolved] contains a Kt-SPECIFIC measure result reading the per-string Kt object rather than the class MKtP -> register it and price its bite on slot (ii); if the sweep confirms only class-level results or surfaces nothing -> close as ROUTE-CONFIRMED-EMPTY or NOT-FOUND, keep OWED. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure [six prior fetch failures across Runs 1491/1492/1500/1522 - one retry per source, then NOT SEARCHED].
+- PRIOR CASE: Run 1500 (Room C: SEARCHED-AT-THIS-ROUTE; the named-author pages), Run 1492 (the class-level literature first), Run 1491 (the room's origin).
+- ANALOGUE: a named-author route is a targeted citation sweep (actors / currency / anchor = the authors / the theorems / the per-string measure).
+- LIMIT: a class-level result is not a per-string measure; state which object each opened theorem reads.
+
+Closure searched: the Michel-Paulusma publication pages and their Kt-measure citations.
+Atom hoped for: the Kt-specific per-string measure.
+Artifact: `papers/room_ab_michel_paulusma.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
