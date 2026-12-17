@@ -280,7 +280,7 @@ Status: REGISTERED / OPEN / UNBANKED.
 Closure searched: the five named certification papers, full texts where reachable.
 Atom hoped for: an efficient measure-first protocol reaching the survivors' genus.
 Artifact: `papers/room_t_certification_reach.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1522 (reach-inert; the ask-later coordinate held by four instrument families).
 
 ## Common rules (kept intact across all four rooms)
 
