@@ -397,7 +397,7 @@ Status: BANKED at Run 1536 (route-confirmed-empty / not-found; the citation itse
 Closure searched: the encoding-aware/PCP-based and adaptive reduction literature past the AGGM cap.
 Atom hoped for: a named transfer mechanism at Wee's O.
 Artifact: `papers/room_ac_transfer_mechanism.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED (Run 1549): CAP-COORDINATE-NAMED (scoped) - Stage 2 stays OWED; the PCP-step coordinate check at O the named piece.
 
 ## ROOM AD - the instance-local verifiability mechanism (the w-remake's Option B)
 
@@ -410,7 +410,7 @@ Status: REGISTERED / OPEN / UNBANKED.
 Closure searched: the instance-local NP-verification / avoidance literature.
 Atom hoped for: a named verifiability mechanism for the NO side.
 Artifact: `papers/room_ad_instance_verification.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED (Run 1547): MECHANISM-UNNAMED - Option B stays priced; F-2 registered-not-fired.
 
 ## ROOM AE - the BGIRSV12 Appendix-B full-proof gap (Room AA's named residue)
 
@@ -436,7 +436,7 @@ Status: REGISTERED / OPEN / UNBANKED.
 Closure searched: the agnostic-learning-hardness exhibit families and the native-complexity-closure hardness literature.
 Atom hoped for: an explicit family with proven average-case hardness.
 Artifact: `papers/room_af_r3_exhibit.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 factor-gap close the named face.
 
 ## Common rules (kept intact across all four rooms)
 
