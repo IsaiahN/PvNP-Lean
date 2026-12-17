@@ -347,6 +347,19 @@ Atom hoped for: the template's injectivity verdict [the permanent closure or the
 Artifact: `papers/room_y_gsv18_template.md`.
 Status: BANKED at Run 1533 (blocked, with the block mechanism CORRECTED: injectivity-blindness, not the DJMW pattern; the permanent-closure horn relocated to a sampler-aware construction).
 
+## ROOM Z - the crypto-grade bar-extension (Room Y's named piece)
+
+- DECIDES: if the bar-extension reaches the CRYPTO grade - the LTW05 Theorem-1 proof body [the only banked lower bound whose bad-instance class is ALREADY INJECTIVE: permutations] read for whether its technique extends to injective OWF amplification beyond permutations, plus the TR20-094 bridge-body read [Shaltiel's strengthened-XOR survey] - then register whether the bar EXTENDS at the crypto grade or is BLOCKED there with the mechanism named; if the full texts are unreachable -> mark NOT SEARCHED, keep the room open. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1533 (Room Y: the GSV18 template injectivity-BLIND; the crypto-grade extension named), Run 1530 (Room W), Run 1436 (LTW05 Thm 1: the permutation amplification nearly optimal black-box).
+- ANALOGUE: the crypto-grade extension is the bar crossing into the family the atom lives in (actors / currency / anchor = the proof bodies / the techniques / the injective families).
+- LIMIT: a permutation-only result does not cover injective OWFs; state which family each opened theorem covers.
+
+Closure searched: the LTW05 proof body and the TR20-094 bridge body.
+Atom hoped for: the bar's crypto-grade verdict [extends or blocked].
+Artifact: `papers/room_z_crypto_grade.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
