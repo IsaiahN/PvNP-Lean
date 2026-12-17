@@ -31,6 +31,7 @@ Every substantive specification in this lane, with its verified OLEAN (sha256, f
 ## The strata substrate
 
 | `ComposedInstrumentToy` | the mint-leg's composed toy: one universal Q over an 8-member class, a fixed violating witness (x=6 gap), a verifier that checks but never authors; the FOI's kernel receipt | `88186962402F6421` | [propext, Quot.sound] on the four capstones; axiom-free violatingObject; 0 choice, 0 sorryAx | 1553 |
+| `InputArrangementToy` | the input as a real arrangement: MV1-MV5 (input real; YES witness checkable; NO no class witness; optimum tight; violator real & outside class) + the origin-not-existence collision capstone | `76CC8BDD8A43DB8B` | [propext] / [propext, Quot.sound]; 0 choice, 0 sorryAx | 1557 |
 `LeanReceipts/Rung6w..Rung11w` [s = 6-11 at n = 10]: 72/72 OLEANs built, verified, banked in `scripts/bank_strata611.jsonl` [Run 1412]. Peak 4.37 GB, 1.69 h serial. The mathematical residuals they do NOT discharge: the size bound fails at every stratum [residual (i), WCert mass-only].
 
 ## What the lane does NOT contain
