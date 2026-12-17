@@ -652,7 +652,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: measurement families outside AW's screened list.
 - Atom hoped for: a passing counterweight named with its law/space/witness and six-gate verdict, or the scoped kill-map.
 - Artifact: `papers/room_ax_collapse_measures.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1571): NO-OTHER-COLLAPSE-MEASURE - all family classes fail W+G; collapse needs the S->W bond; atom OWED.
 
 ## ROOM AY - the Tal/AC0 Fourier-concentration interface: a size-to-depth trade with a surviving invariant
 
@@ -664,7 +664,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: size-to-depth trades and concentration-composition interfaces in opened sources.
 - Atom hoped for: a named interface with its surviving invariant and six-gate verdict, or the scoped obstruction with the best partial trade.
 - Artifact: `papers/room_ay_concentration_interface.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1572): NO-CONCENTRATION-INTERFACE - all interfaces fail at the grade crossing; constant-depth refuted (HRST), general-grade believed false; atom OWED.
 
 ## Common rules (kept intact across all four rooms)
 
