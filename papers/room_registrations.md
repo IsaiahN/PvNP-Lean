@@ -756,7 +756,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the full body of ECCC TR19-167 across obtainable routes.
 - Atom hoped for: a body-grade confirmation/overturn of the kill, or an honest downgrade to provisional with NOT SEARCHED never ABSENT.
 - Artifact: `papers/room_bg_tr19_167_body.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1580): BODY OBTAINED, KILL UPGRADED TO BODY GRADE - ECCC Rev2 38pp + UCSD 55pp/24pp drafts via direct HTTP+pypdf; Def 2.1/Thm 4.2/section 1.2 confirm Q=not-P natural, f unexhibited, zero OWF claims (BODY-SEARCHED NOT FOUND); atom OWED.
 
 ## Common rules (kept intact across all four rooms)
 
