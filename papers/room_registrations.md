@@ -746,6 +746,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_bf_cross_field_conversions.md`.
 - Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM BG - ECCC TR19-167 body-grade adjudication: upgrade or downgrade the unique-property kill
+
+- DECIDES: WATSON pass on the loose end the user flagged: Room BD (1577) closed the Impagliazzo-Dhayal unique property at slot (ii) as STRUCTURAL IMPOSSIBILITY while its body PDF was NOT SEARCHED - a structural-impossibility verdict resting on abstracts alone is an overclaim. Obtain the full body by ANY route (ECCC PDF mirror / download endpoint, author-hosted PDF on Impagliazzo's UCSD page, arxiv version, ar5iv HTML, Semantic Scholar / author manuscript; use the browse tool if webfetch fails on application/pdf) and adjudicate. Test three precise questions the abstracts left open: (1) does the body's actual unique-property statement survive the 'universality-in-disguise Q = not-P is a large P-constructive natural property' reading, or does the body name a DIFFERENT Q that is non-natural? (2) is the violated f really 'not spelled out', or is an explicit f exhibited in the body (which would fill slot (iii))? (3) does the body contain an OWF/cryptomania-variant horn (BD's OWF-variant horn was NOT FOUND at abstract grade) or any general-grade/unpriced-currency variant? Adjudicate per question: BODY-CONFIRMS -> upgrade the kill to body grade with the exact theorem numbers and verbatim quotes; BODY-OVERTURNS -> NAME a lead with slot coverage and kernel-build gap; BODY-UNOBTAINABLE after named retries -> DOWNGRADE the verdict to PROVISIONAL-AT-ABSTRACT-GRADE, body NOT SEARCHED never ABSENT, and say so plainly. Do NOT re-run the abstract-level argument; the deliverable is the body-grade adjudication. A = B -> do not run it.
+- HOURS: one source pass; named retries across PDF routes; every failure marked NOT SEARCHED never ABSENT.
+- PRIOR CASE: Room BD 1577 [the abstract-grade kill and the three open questions]; Room BC 1576 [excerpt grade, domain drift]; Run 1515 [bridge test if a variant appears]; Run 1494 [eight slots]; the natural-proofs barrier rows (Run 1554 Room AI, Run 1566 five-attribute filter).
+- ANALOGUE: a verdict held provisional until the primary is read - the difference between 'the abstract says' and 'the theorem proves' [actors / currency / anchor = the body / the exact theorem statement / the slot verdict].
+- LIMIT: no P!=NP claim, no circuit lower bound (route ceiling), no collapse proof, two grades never merged; a lead is a named import with a kernel-build gap, NOT a receipt; no kernel build.
+- Closure searched: the full body of ECCC TR19-167 across obtainable routes.
+- Atom hoped for: a body-grade confirmation/overturn of the kill, or an honest downgrade to provisional with NOT SEARCHED never ABSENT.
+- Artifact: `papers/room_bg_tr19_167_body.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
