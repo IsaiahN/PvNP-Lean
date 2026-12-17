@@ -235,12 +235,13 @@ define the object. -/
 def TdpAdmitted (Ff Df : ZMod 7 → ZMod 7 → ZMod 7) (t : Nat) : Prop :=
   (∀ k, TdpKill1sec (Ff k)) ∧ (∀ k, TdpKill2sec (Ff k))
     ∧ (∀ k, Function.Bijective (Ff k)) ∧ (∀ k x, Df k (Ff k x) = x)
-    ∧ TdpKill3 Ff t
+    ∧ TdpKill3 Ff t ∧ TdpKillDeg Ff 4
 
 /-- **THE CAPSTONE (non-vacuous):** the genuine toy is ADMITTED at the
-measured band `t = 4` - all five checks hold of `F` with the trapdoor `D`. -/
+measured band `t = 4` - all SIX checks hold of `F` with the trapdoor `D`
+[the degree face added: the sections escape every degree-4 polynomial map]. -/
 theorem toy_admitted : TdpAdmitted F D 4 :=
-  ⟨F_kill1, F_kill2sec, F_bij, tdp_correct, toy_kill3⟩
+  ⟨F_kill1, F_kill2sec, F_bij, tdp_correct, toy_kill3, toy_killDeg4⟩
 
 /-! ### 6. The named fakes, refused -/
 
