@@ -1,0 +1,109 @@
+\section{Introduction: the instrument and the discipline}
+\label{sec:intro}
+
+\subsection{What this paper is}
+
+This paper documents an instrument: a toy ladder of SAT$_n$ instances and their
+DNF anticheckers, built so that every claim made about it is settled by a
+machine-checked certificate. The instrument instantiates, at toy scale, a
+discipline usually described and rarely practiced: \emph{a claim exists on the
+record only when a certified receipt exists whose statement is the claim}.
+Everything else is priced: evidence, falsifier, and dependency, named before
+the claim is asserted.
+
+The work has two columns, and the paper preserves them. The HELD column
+(Section~\ref{sec:certified}) contains the kernel-paid rows: each one names the
+Lean file, the theorem, the \texttt{.olean} artifact verified on disk, and its
+scope line. The PRICED column (Sections~\ref{sec:measured},
+\ref{sec:corridor}, \ref{sec:barrier}) contains the measured findings: each one
+names its evidence runs, its falsifier, and its dependency. Nothing promotes
+between the columns without a ground-payment on the record.
+
+\subsection{What this paper is not}
+
+No claim about $\mathrm{P}$ versus $\mathrm{NP}$ appears anywhere in this
+work. The constants $s = 9$ and $s = 10$ are constants, stated as constants
+(Run 954's own words). The certified tier's climb is stated as certified facts
+only. The demand side of the instrument's central race is quoted as a
+classified projection (Run 901's word: \textsc{accelerating-under-projection}),
+never as a theorem. The termination condition of the larger program this
+instrument serves is not met, and this paper is forbidden by its own record
+from claiming it (Run 210, verbatim: \textsc{the termination-condition is not
+met}).
+
+\subsection{The discipline}
+
+Three rules govern every claim, carried from the record:
+
+\begin{enumerate}
+\item \textbf{The two-column integrity rule} (Run 998's frozen form):
+\emph{the wrap document is two-column, and nothing promotes between columns
+without a ground-payment on the record.} HELD means kernel-paid: a Lean
+landing exists, named per row. PRICED means evidence plus falsifier plus
+dependency, named per row.
+\item \textbf{The falsifier registration governs every claim.} Each priced row
+cites the falsifier row that would cut it. The registration's own meta-rows
+catch the registration's own failures. A falsifier fired is not a loss: it is
+the dated evidence that the traversal is not yet at its horizon.
+\item \textbf{The kernel is the arbiter.} The axiom audit and the environment's
+dependency audits are the kernel's own instruments. A receipt that exists
+nowhere on the record has not paid. A receipt on the record without the audit
+has not paid. Certification stays revocable per its own falsifiers. The
+filters remain filters: no filter has ever handed a verdict.
+\end{enumerate}
+
+\subsection{Reading this paper}
+
+A newcomer should read three sentences first. First: the program builds
+explicit, kernel-certified NO-side certificates for a toy SAT-versus-DNF
+antichecker ladder, and a claim is HELD only where the Lean kernel paid for
+it. Second: the wall the instrument hit is a measured race between a loss
+rate fixed on the satisfied majority (the non-uniform growing band carried
+per Run 1016's correction) and a demand that accelerates under projection,
+and the loss belongs to the transformation. Third: the corridor's first variants are all
+scored and all bank as mechanism-candidates, never a corridor-transform; this
+paper is the honest map of that distance.
+
+Every number below is quoted from a banked record entry at its named run
+stamp. The full record is public:
+\url{https://github.com/IsaiahN/PvNP-Lean}.
+
+\section{The formal object}
+\label{sec:formal}
+
+\begin{definition}[The toy ladder]
+For toy widths $n \le 27$: SAT$_n$ instances and their DNF anticheckers. An
+\textbf{antichecker} is an explicit collection of objects (difference
+structures over a cover) that defeats every circuit up to a keyed budget.
+\end{definition}
+
+\begin{definition}[Carriers, masks, and the library]
+A \textbf{carrier} is a generator in the record's typed library $\Gamma$; the
+masks it carries are the packing units of the construction.
+$\atoms(\Gamma)$ denotes the primitives; $\closure(\Gamma)$ everything
+expressible by composition at any depth. A carrier's supply is
+$\maxI$ (the maximal packing units it can carry); its demand at gate keying is
+$2s+1$ packing units to defeat size-$s$ circuits.
+\end{definition}
+
+\begin{definition}[The receipts]
+The record's currency. A claim exists on the record only when a certified
+receipt exists whose statement is the claim. Three classes: kernel receipts
+(R-K, a Lean landing), frozen-registration live receipts (R-F), and exact
+doubly-computed measurements over named banked cells (R-M). Run 738's ruling
+fixed the terminal receipt's shape: four properties, the ground-decides rule,
+and no payment ever reads as a P-versus-NP claim.
+\end{definition}
+
+\begin{definition}[The demand keying]
+Run 884's declared gate keying: the demand is keyed at $2s+1$ packing units
+to defeat size-$s$ circuits.
+\end{definition}
+
+The instrument's central quantities are two:
+$\nut$ (the packing a carrier actually carries at settlement) and
+$\tau$ (the consumption the defeat requires). The difference
+$\tau - \nut$ is the carrier's \textbf{surplus}; the sign of
+$\tau - \nut$ relative to the grammar's ceiling $k(n)$ is the wall's
+geometry, and Sections~\ref{sec:measured} and \ref{sec:corridor} are the
+measurement of that geometry.
