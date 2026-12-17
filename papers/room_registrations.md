@@ -627,8 +627,8 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - LIMIT: the receipt must pass the kernel - grade stamped honestly (toy vs general); no P=NP/P!=NP claim; no circuit lower bound; two grades never merged (stamped separately); NOT FOUND never ABSENT.
 - Closure searched: the banked toy receipts, re-examined for the strongest certifiable statement.
 - Atom hoped for: a new kernel receipt packaging a facsimile shape, or the named build obstacle.
-- Artifact: lean/<name>.lean + papers/room_av_facsimile_receipt.md on landing.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Artifact: lean/FacsimileReceipt.lean (landed) + the OLEAN; papers/room_av_facsimile_receipt.md (write pending).
+- Status: BANKED (Run 1568): FacsimileReceipt landed, OLEAN 5E9A4338D8775F61, clean grade, TOY grade stamped; the corrected standard's first landing.
 
 ## Common rules (kept intact across all four rooms)
 
