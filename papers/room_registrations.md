@@ -642,6 +642,30 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_aw_boolean_degree.md`.
 - Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM AX - other measurement families that collapse the forall over algorithms into one bounded measurement
+
+- DECIDES: WATSON pass on the user's question 'are there OTHER measurements that accomplish the collapse?'. Room AW screened algebraic/combinatorial handle measures (ANF rank, Fourier norm, dimension, treewidth, K^t, SoS, Omega, circuit min, gate count) and found none passing its four tests. This room screens GENUINELY DIFFERENT measurement families not on AW's list: metric/geometric margins and covering numbers (epsilon-nets, metric entropy of the function class); entropy/information measures (mutual information, channel capacity of the truth table); descriptive/type-theoretic measures (quantifier/alternation depth as a bounded rank, finite-model width); composition/limit measures (any theorem that turns a shallow-circuit measure into a general one). For each, apply AW's four-test template verbatim [L size-respecting law; S bounded space; W cheap witness at an explicit family, not the expensive min; G six gates]. If one passes all four -> name it as a counterweight with a kernel-build gap; if not -> close as NO-OTHER-COLLAPSE-MEASURE-IN-OPENED-SOURCES with the kill-map by test, atom OWED, NOT FOUND never ABSENT. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Room AW 1570 [the four-test template and the ANF/Fourier kill-map - do not re-screen those]; Room AM 1560 [degree template]; Room AS 1566 [five-attribute filter]; Fig 1 :27/:28, Fig 6 :21/:23, Fig 9 :60.
+- ANALOGUE: the collapse is a MEASUREMENT, not a specific one [actors / currency / anchor = the measurement family / one comparable value / the bounded space].
+- LIMIT: no circuit lower bound banked (route ceiling - price the handle, never build the bound); two grades never merged; NOT FOUND never ABSENT; no kernel build in this room; do not re-screen AW's rejected measures as reach.
+- Closure searched: measurement families outside AW's screened list.
+- Atom hoped for: a passing counterweight named with its law/space/witness and six-gate verdict, or the scoped kill-map.
+- Artifact: `papers/room_ax_collapse_measures.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM AY - the Tal/AC0 Fourier-concentration interface: a size-to-depth trade with a surviving invariant
+
+- DECIDES: WATSON pass on the user's 'dont give up too soon - perhaps a tweak or interface' for Room AW's nearest miss. Tal CCC 2017 / LMN AC0 Fourier concentration is a genuine size=>bounded-envelope law but depth-restricted, restricted-class witness, TC0 ceiling. Search for the INTERFACE that would carry it to general grade: (a) any Boolean size-to-depth trade theorem (even partial, even with a priced cost) whose surviving invariant still lets the forall over algorithms collapse into a measurement; (b) any composition/lift lemma that makes Fourier concentration or low-degree influence compose across circuit layers; (c) any extension of AC0 concentration to a class whose witness is not restricted. For each candidate interface: test whether the concentration handle survives it and whether the resulting handle clears AW's four tests plus the six gates. If one survives -> name the interface, the surviving invariant, and the kernel-build gap; if none -> close as NO-CONCENTRATION-INTERFACE-IN-OPENED-SOURCES with the precise obstruction named (Boolean depth-reduction believed false; state the best partial trade found), atom OWED, NOT FOUND never ABSENT. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Room AW 1570 [C4 near-miss, TC0 ceiling]; Valiant-Skyum-Berkowitz-Rackoff depth reduction (arithmetic, the template that has no Boolean analogue); the banked 'Boolean depth reduction believed false' row; HASTAD switching lemma; Tal CCC 2017; Gopalan CCC 2013; Room AM 1560.
+- ANALOGUE: an adapter between two plugs - the AC0 concentration on one side, the general-grade collapse on the other; the middle must carry the signal [actors / currency / anchor = the interface theorem / the surviving invariant / the two grades].
+- LIMIT: no circuit lower bound banked (route ceiling); two grades never merged (a depth-restricted lift staying depth-restricted is NOT general-grade); NOT FOUND never ABSENT; no kernel build in this room.
+- Closure searched: size-to-depth trades and concentration-composition interfaces in opened sources.
+- Atom hoped for: a named interface with its surviving invariant and six-gate verdict, or the scoped obstruction with the best partial trade.
+- Artifact: `papers/room_ay_concentration_interface.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
