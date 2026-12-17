@@ -423,7 +423,7 @@ Status: BANKED (Run 1547): MECHANISM-UNNAMED - Option B stays priced; F-2 regist
 Closure searched: BGIRSV12's full text and the GT00 original, plus any expanded write-up.
 Atom hoped for: a full proof of Lemma B.1 [or the confirmed gap].
 Artifact: `papers/room_ae_bgi_fullproof.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED (Run 1550): SKETCH-CONFIRMED at every version including the JACM journal - the primary's own full-proof gap named; the V3 vocabulary sweep the only remaining source-read face.
 
 ## ROOM AF - the R3 exhibit-side at the native-closure fields (the user's steer: no-translation fields)
 
