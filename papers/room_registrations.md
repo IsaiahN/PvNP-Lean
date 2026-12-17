@@ -582,6 +582,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_ar_bridge_the_couplings.md`.
 - Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM AS - the five-attribute filter: shared failure properties of every piece, and the Kabanets-Cai convergence
+
+- DECIDES: register the five shared attributes of every failed piece [min/expensive object; bulk/average-case not per-object; unfilled reduction/conditional premise; wrong grade toy->general merge; wrong terminus] as a durable WATSON finding, together with the convergence that these are one wall (Kabanets-Cai: an efficient hardness-certifying test is an easy natural property breaking strong PRGs; Chen-Jin-Williams sharp threshold: at polynomial size witness and separation are the same object). The finding is a FILTER SPEC for vetting future pieces, NOT a supplier of the atom. A = B -> do not run it.
+- HOURS: one document pass; no new source reads (banked rows only).
+- PRIOR CASE: Rooms AN/AP/AQ/AR [1562-1565: direct isomorphism, adapter, first-link, multi-hop reachability - first-hop failures]; Rooms C/F [measure bulk ceiling]; the four-route convergence [record ~10028: Kabanets-Cai object, Chen-Jin-Williams threshold]; Fig 1 :27/:28 [self-scoring; how-much-never-where]; Fig 13 :112 [no frame manufactures it from inside].
+- ANALOGUE: five costumes, one wall - the shared attribute is the failure reason, not a coincidence [actors / currency / anchor = the failed pieces / the attribute / the convergence].
+- LIMIT: the filter is a constraint on where a piece could come from, NOT the witness; no circuit lower bound; two grades never merged; NOT FOUND never ABSENT; the spec does not supply the atom.
+- Closure searched: the banked failure rows and the convergence row.
+- Atom hoped for: a landable filter spec with the five attributes, the convergence, and the per-attribute pass/fail test for future pieces.
+- Artifact: `papers/five_attribute_filter.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
