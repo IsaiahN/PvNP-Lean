@@ -666,6 +666,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_ay_concentration_interface.md`.
 - Status: BANKED (Run 1572): NO-CONCENTRATION-INTERFACE - all interfaces fail at the grade crossing; constant-depth refuted (HRST), general-grade believed false; atom OWED.
 
+## ROOM AZ - counterfactual impact of settling P/poly vs NC on the corridor's search
+
+- DECIDES: WATSON pass on the user's request - analyze BOTH branches of the open question P/poly ⊆ NC (and its negation) as a decision-theoretic constraint on the corridor, and extract any artifact the audit atom could use. Branch TRUE (depth reduction exists): does the Boolean collapse handle appear, and would that resurrect any closed room [AW/AY/AX] or supply the size-respecting S->W handle [Room AX's named missing bond]? Branch FALSE (separation, P/poly not subset NC): does a proved nonuniform depth separation supply a NEW non-relativizing/non-natural invariant usable as the audit atom's universal Q, or only cap the interface route? Per branch: which rooms close/stay open, and what artifact (statable Q, handle, grade, gate) is produced or named. Extract the precise spec of what either branch would give the exhibit-side and the bridge-side. Close as COUNTERFACTUAL-IMPACT-MAPPED - this is a decision map, NOT a proof of either branch, NOT a circuit lower bound, atom still OWED but with a named import shape. A = B -> do not run it.
+- HOURS: one document pass; banked rows + opened sources; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Room AY 1572 [VSBR analogue believed false/open; HRST refutes constant-depth; the concentration interface obstruction]; Room AX 1571 [the S->W bond as the missing counterweight]; Room AW 1570 [no Boolean degree]; Room AM 1560 [arithmetic depth reduction template]; Atserias-Muller 2025 magnification target (NP not subset NC1 from an MCSP formula bound); Aaronson P?=NP survey (P not subset NC1 conjectured, even NEXP not subset NC1 open); route ceiling.
+- ANALOGUE: a branch analysis, not a proof - map consequences of an assumption against the banked inventory [actors / currency / anchor = the two branches / the impact on rooms / the extracted artifact].
+- LIMIT: decision map only - do NOT attempt or bank either branch (route ceiling: no circuit lower bound, no collapse proof); no P=NP/P!=NP claim; two grades never merged; NOT FOUND never ABSENT; no kernel build.
+- Closure searched: both branches of P/poly vs NC against the banked room inventory and the named missing objects.
+- Atom hoped for: a named artifact spec (handle/invariant/grade) from one branch that the audit atom or exhibit-side could import, plus the room-impact map.
+- Artifact: `papers/room_az_counterfactual_nc.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
