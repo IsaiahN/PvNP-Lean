@@ -360,6 +360,19 @@ Atom hoped for: the bar's crypto-grade verdict [extends or blocked].
 Artifact: `papers/room_z_crypto_grade.md`.
 Status: BANKED at Run 1534 (EXTENDED-AT-CRYPTO-GRADE; the LTW05 bar row registered and priced; Shaltiel TR20-094 confirmed and narrowed; the two named rooms follow).
 
+## ROOM AA - the random-injection-hardness room (Room Z's named piece)
+
+- DECIDES: if random-injection hardness [the one named unwritten lemma completing the T-0b bar extension: a random injective f from the declared family is hard to invert with the LTW05 parameters] is a NAMED result in the literature, or designable at a stated grade from banked pieces [the MalignToy/LevinIffToy pattern: declared family, declared ensemble, per-machine bond] -> register it and complete the T-0b extension; if neither named nor designable without the premise -> close as UNWRITTEN-CONFIRMED, keep the extension OWED. A = B -> do not run it.
+- HOURS: one document pass [plus one optional offline design computation, the LevinIffToy precedent]; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1534 (Room Z: the bar row registered; the one named unwritten lemma), Run 1527 (MalignToy: the finite-model pattern), Run 1436 (LTW05 Thm 1).
+- ANALOGUE: an unwritten lemma is a named hole in an otherwise complete proof (actors / currency / anchor = the lemma / the hardness parameters / the declared family).
+- LIMIT: 'random injective f is hard' at the LTW05 parameters is a COUNTING statement over injective functions - state which family and which parameters each opened or designed result uses.
+
+Closure searched: the random-injection-hardness literature and the design space.
+Atom hoped for: the named unwritten lemma, proved or designed.
+Artifact: `papers/room_aa_random_injection.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
