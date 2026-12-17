@@ -282,6 +282,19 @@ Atom hoped for: an efficient measure-first protocol reaching the survivors' genu
 Artifact: `papers/room_t_certification_reach.md`.
 Status: BANKED at Run 1522 (reach-inert; the ask-later coordinate held by four instrument families).
 
+## ROOM U - the malign-descendants room (Room S's named piece)
+
+- DECIDES: if any descendant of Miltersen's theory [Kobayashi 1993/1997; Jakoby-Reischuk-Schindelhauer 1995/1999] RE-KEYS the malignity conversion to a class that contains all correct solvers while remaining poly-time samplable or computable - i.e., repairs the structural incompleteness Room S found - then register the re-keying and price it as the route into the P!=NP-implies-avg-hard row; if every descendant keeps the per-algorithm bond or pays the same non-recursivity/non-samplability price -> close as DESCENDANTS-CONFIRMED, keep the row OWED. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure [the descendant fetches were BLOCKED at Room S - one retry per paper, then NOT SEARCHED].
+- PRIOR CASE: Run 1523 (Room S: no-malign-conversion; the descendants named), Run 1520 (Room R: webs-confirmed), Run 1427 (the P!=NP-implies-avg-hard row OWED).
+- ANALOGUE: a descendant theory re-keys its parent's bond (actors / currency / anchor = descendants / the conversion / the class containing the solvers).
+- LIMIT: a re-keying to a SUB-class that happens to contain the solvers is not a repair - the class must be guaranteed to contain them; state which class each descendant theorem uses.
+
+Closure searched: the three descendant texts, full where reachable.
+Atom hoped for: a re-keyed conversion with a solver-containing samplable class.
+Artifact: `papers/room_u_malign_descendants.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
