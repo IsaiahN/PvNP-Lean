@@ -474,6 +474,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_ai_polytime_intrinsic_law.md`.
 - Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM AJ - outward full-body source reads for the Boolean escape-bond (ROOM AI 1554 NEXT PIECE)
+
+- DECIDES: open the FULL BODIES of the three named frames and apply each shadow test verbatim - (1) the type-theoretic characterizations of P [PACMPL 2024 "Polynomial Time and Dependent Types"; LICS 2026 "LFPL Revisited and Mechanized"]: does the full text state a universal Q over PPT ALGORITHMS [not just a class characterization], violated by a fixed f, checkable by a non-producing verifier? (2) the meta-mathematics survey [ACM SIGACT News 2025, arXiv 2504.04416]: does it name an intrinsic poly-time law, or only the theory for a Pi-2 statement [Run 1429]? (3) the generation-bottleneck / arbitrary-structure boundaries [PhilPapers 2026; arXiv 2611.15773]: do they lift from the restricted model/other substrate to the general PPT class with a universal Q? If any frame passes -> register the law with its exact statement and the six-gate battery; if all fail -> close as NO-ESCAPE-BOND-IN-FULL-BODIES, keep the audit atom OWED, NOT FOUND never ABSENT. A = B -> do not run it.
+- HOURS: one document pass; fetch failures marked NOT SEARCHED on fetch failure, never ABSENT [Fig 8 :39].
+- PRIOR CASE: ROOM AI [Run 1554: all seven candidates closed; these three frames named as the only measurement-clause-shaped opened objects]; Run 1429 [theory-naming aid vs law]; Run 1515 [validity is a bridge's only currency]; Fig 14 [measurement clause, not construction]; Runs 1552-1553 [FOI blueprint + receipt].
+- ANALOGUE: a full body is a surface reading resolved at depth [actors / currency / anchor = the paper / the shadow test / the audit atom].
+- LIMIT: no lower bound against any circuit class attempted or banked; two grades never merged; the validation seat is the kernel plus the math/science community [Run 1515]; a characterization of a class is NOT a universal Q over algorithms with a violator; a Pi-2 theory-naming is NOT a law; a restricted-model boundary is NOT the general PPT class.
+- Closure searched: the three named full bodies.
+- Atom hoped for: a universal Q over PPT with an exhibited f and non-producing verifier, or the named NO-ESCAPE-BOND verdict with per-frame shadow-test outcomes.
+- Artifact: `papers/room_aj_full_body_source_read.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
