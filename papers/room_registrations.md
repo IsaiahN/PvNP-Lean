@@ -386,6 +386,58 @@ Atom hoped for: the Kt-specific per-string measure.
 Artifact: `papers/room_ab_michel_paulusma.md`.
 Status: BANKED at Run 1536 (route-confirmed-empty / not-found; the citation itself BROKEN - the name has no referent in the Kt-measure literature; the atom OWED with no named route left).
 
+## ROOM AC - the O-relativizing average-case reduction's technique class (Cor 1.4 Stage 2)
+
+- DECIDES: if a named transfer mechanism for the O-relativizing average-case reduction at Wee's O exists [the encoding-aware/PCP-based reductions and the adaptive reductions HN26's own section 1.3 names past the AGGM cap] -> register it and price the Stage 2 firing; if the technique class's own coordinates close [AGGM/HMX10-style caps reaching the adaptive/code-aware class] -> close as CAP-COORDINATE-NAMED, keep Stage 2 OWED. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1545 (Stage 1: the wall confirmed at Wee's O), Run 1544 (the two-stage scoping), Runs 1448-1451 (Proposition P; the O-monotone extraction), Runs 1472-1476 (the adaptive-reduction import and its cap).
+- ANALOGUE: a transfer mechanism is a coordinate mismatch between the reduction class and the oracle's structure [actors / currency / anchor = the reduction class / the mechanism / Wee's O].
+- LIMIT: an O-specific proof is required; a relativizing cap closes the class but never the route; state which coordinate each candidate technique touches.
+
+Closure searched: the encoding-aware/PCP-based and adaptive reduction literature past the AGGM cap.
+Atom hoped for: a named transfer mechanism at Wee's O.
+Artifact: `papers/room_ac_transfer_mechanism.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM AD - the instance-local verifiability mechanism (the w-remake's Option B)
+
+- DECIDES: if an instance-local verifiability mechanism exists for the certification instance's NO side [instance-local NP verification, avoidance [RSW22], the demi-bits result] -> register the mechanism and price the w-remake's Option B firing; if no such mechanism is named -> close as MECHANISM-UNNAMED, keep Option B priced. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1543 (the w-remake scoped: Option B needs an unnamed mechanism), Run 861 (the half-Levin unbundling: mechanism (b)'s LOW prior), Run 1496 (the trap census).
+- ANALOGUE: an instance-local verifier checks the instance's NO side without the forall over circuits [actors / currency / anchor = the instance / the verifier / the certificate].
+- LIMIT: an instance-local proof is not a global NO-side witness; state which instance class each opened mechanism verifies.
+
+Closure searched: the instance-local NP-verification / avoidance literature.
+Atom hoped for: a named verifiability mechanism for the NO side.
+Artifact: `papers/room_ad_instance_verification.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM AE - the BGIRSV12 Appendix-B full-proof gap (Room AA's named residue)
+
+- DECIDES: if a FULL proof of Lemma B.1 exists [in BGIRSV12's expanded/journal text, in Gennaro-Trevisan's original full proof, or in a subsequent write-up of the short-description counting argument] -> register it and close the sketch-to-proof gap; if only the sketch exists at every mirror -> close as SKETCH-CONFIRMED [already banked at Run 1538], with the full-proof gap named as the primary's own. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1538 (the sketch-confirmation), Room AA [BGIRSV12 Lemma B.1].
+- ANALOGUE: a sketch-to-proof check asks whether the primary supplies the full proof anywhere [actors / currency / anchor = the appendix / the full proof / the short-description counting argument].
+- LIMIT: the sketch is the authors' own label; the check must locate a full proof or confirm the gap; state which version supplies it.
+
+Closure searched: BGIRSV12's full text and the GT00 original, plus any expanded write-up.
+Atom hoped for: a full proof of Lemma B.1 [or the confirmed gap].
+Artifact: `papers/room_ae_bgi_fullproof.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM AF - the R3 exhibit-side at the native-closure fields (the user's steer: no-translation fields)
+
+- DECIDES: if an explicit family with PROVEN average-case hardness exists at a native-complexity-closure field [agnostic-learning hardness families under uniform [HN23], total MK^tP worst-case, CMMSA/GapLearn at the Pessiland frontier, the learning-hardness equivalence class] -> register the exhibit and price the formalization; if the field's exhibit-side is again conditional/oracle-relative/shape-only -> close as NO-EXHIBIT-AT-THIS-CLOSURE, keep R3 OWED. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Runs 1494/1497 (the answer-shape slot (ii)/(iii)), Run 1539 (the HN23 bridges precise), Run 1463 (total MK^tP worst-case unknown), Run 1508-1517 (the physics/quantum closures: no-translation fields searched).
+- ANALOGUE: the user's steer - the best fields need no translation, like black holes to crypto [actors / currency / anchor = the field / the hardness object / the closure].
+- LIMIT: conditional and oracle-relative results are not exhibits; state which field and which grade each opened family proves.
+
+Closure searched: the agnostic-learning-hardness exhibit families and the native-complexity-closure hardness literature.
+Atom hoped for: an explicit family with proven average-case hardness.
+Artifact: `papers/room_af_r3_exhibit.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
