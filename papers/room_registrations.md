@@ -570,6 +570,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_aq_first_upward_link.md`.
 - Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM AR - bridge AROUND each edge's coupling: reachability of the source-side requirements (the user's good-faith challenge to Room AQ)
+
+- DECIDES: the user challenged Run 1564 [Room AQ dispositioned each source requirement by DIRECT IDENTITY 'NOT a collapse enabler - unfilled'] AND added the DEGREES-OF-SEPARATION point: the bridge to a coupling may be 2, 3, or 4 hops away, not one. This room treats the bridge web as a GRAPH and does a REACHABILITY search from a collapse-bearing family to each edge's source-side requirement R_i at ARBITRARY DEPTH. Per edge U_i: decompose R_i into atoms [min, bulk hardness, circuit/proof lower bound, unfilled reduction, forall over systems/distributions]; for each atom find a PATH [collapse family -> X1 -> X2 -> ... -> R_i] where every hop is a proved implication with provenance (Run 1515 validity), and REPORT THE PATH LENGTH [2/3/4+]. A path is valid ONLY if the cheap non-producing forall-discharging measure survives the WHOLE path - price the loss at each hop (the user's Slide Rule: every adapter loses information); a path longer than the measure survives is INERT, so depth is a COST, not a free pass, and a surviving 2-hop path beats a degraded 4-hop one. If any R_i is reached by a surviving path -> name the path, its length, the per-hop measure audit, and the edge it activates, hand to a (separate) kernel build; if all remain unreachable -> close as NO-BRIDGE-AROUND-ANY-COUPLING-AT-ANY-DEPTH-IN-OPENED-SOURCES, atom OWED, NOT FOUND never ABSENT. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEACHED on failure.
+- PRIOR CASE: Room AQ 1564 [the edge inventory U1-U8 + U9 + D1-D5; the DIRECT-IDENTITY disposition this room corrects]; the user's adapter/transitivity/one-way arguments [one-way suffices; adapters carry signal on both sides; chains compose]; Rooms AM [collapse enablers], AN/AP [direct + single-intermediate closures]; the toy receipts [ZkShapeSpec, LevinIffToy, ExtrapolationToy, ComposedInstrumentToy, InputArrangementToy]; Run 1515 [validity-only bridges].
+- ANALOGUE: do not ask 'does the source already have the handle' - ask 'how many interfaces away is the requirement, and does the signal survive the trip' [actors / currency / anchor = the coupling atoms / the per-hop bridges / reachability of R_i at minimum surviving depth]. Six-degrees-of-separation framing: some couplings may be 2 hops, others 3 or 4; report the distance per target.
+- LIMIT: building a bridge requires a PROVED implication (provenance gate + kernel check), not a declared wish; the measure must survive EVERY hop (Slide Rule) - depth is a cost, a longer path that degrades the handle is worse than a shorter surviving one, and an unbounded path that loses the signal proves nothing; no circuit lower bound banked (route ceiling - several R_i are circuit-size statements, handle as targets for a bridge, never as achieved bounds); two grades never merged; NOT FOUND never ABSENT; no kernel build in this room.
+- Closure searched: the source-side requirements of U1-U8, unbundled, against the banked receipts and opened structural results.
+- Atom hoped for: a named bridge to at least one R_i with the edge it activates, or the scoped negative with per-coupling reasons.
+- Artifact: `papers/room_ar_bridge_the_couplings.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
