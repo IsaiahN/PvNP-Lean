@@ -295,6 +295,19 @@ Atom hoped for: a re-keyed conversion with a solver-containing samplable class.
 Artifact: `papers/room_u_malign_descendants.md`.
 Status: BANKED at Run 1524 (descendants-confirmed; the Cir(f) re-keying registered and priced AT THE ROUTE CEILING).
 
+## ROOM V - the uniform-grade malign face (Room U's named piece)
+
+- DECIDES: if BCGL92's JCSS journal version [locate the repeated 'Prop. 2' attribution] or Grape's primary [1990/1991] places the malign-ensemble theory at a UNIFORM grade - a class keying that repairs the containment without upgrading the premise to a circuit lower bound - then register the keying and price it; if both key to the all-algorithms/uniform grade with the same non-recursivity price, or are unreachable -> close as UNIFORM-CONFIRMED [or NOT SEARCHED if both fail to open], keep the row OWED. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure [BCGL92's journal version and Grape's primary were both unreachable at Room U - one retry per source, then NOT SEARCHED].
+- PRIOR CASE: Run 1524 (Room U: descendants-confirmed; the Cir(f) re-keying priced at the route ceiling; the uniform-grade face named), Run 1523 (Room S: the structural incompleteness), Run 1427 (the P!=NP-implies-avg-hard row OWED).
+- ANALOGUE: a journal version settles a draft's attributions (actors / currency / anchor = the journal text / the class keying / the malign premise).
+- LIMIT: a uniform-grade keying inherits the non-recursivity price unless it re-keys the class; state which class each opened text uses.
+
+Closure searched: BCGL92's JCSS journal version; Grape's primary.
+Atom hoped for: a uniform-grade class keying that repairs the containment at poly-time samplability.
+Artifact: `papers/room_v_uniform_grade.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
