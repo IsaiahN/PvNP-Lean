@@ -510,6 +510,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/framework_direction_maintainer.md`.
 - Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM AM - why the arithmetic verdict was reachable (the transfer-mechanism synthesis; the user's save request)
+
+- DECIDES: register the synthesis - the universal statement "no small circuit computes the permanent" collapses in arithmetic into a finite-dimensional subspace-dimension comparison, while in Boolean it stays a search over 2^(2^n) functions - as a durable finding if each of its six enablers is consistent with the banked record (the ANF-rank refutation, the VP/VNP import event, the arithmetic/Boolean attribute census). A = B -> do not run it.
+- HOURS: one document pass; no new source reads; the content is the user-endorsed synthesis from this session.
+- PRIOR CASE: the ANF-rank refutation (record; "ANF tensor rank <= L for a size-L circuit is FALSE"); the VP/VNP import event (record ~10352); the 2026 VP!=VNP receipts; Room AL (framework upstream / maintainer); Room AK (two-sided decomposition); the Boolean/arithmetic attribute census.
+- ANALOGUE: a universal claim is decidable when its class collapses to a measurable object [actors / currency / anchor = the circuit class / the invariant / the finite measurement].
+- LIMIT: this explains WHY a verdict was reachable in arithmetic; it is NOT a Boolean lower bound, NOT a transfer of the receipt, NOT a P vs NP claim; no circuit lower bound attempted or banked; two grades never merged.
+- Closure searched: the banked refutation, the import event, and the attribute census.
+- Atom hoped for: a landable "reachability mechanism" finding with the six enablers, the Boolean failure per enabler, and the shape of the missing Boolean handle.
+- Artifact: `papers/arithmetic_verdict_reachability.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
