@@ -616,6 +616,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: named pairwise/triple arrangements of G1-G8 with M1-M5.
 - Atom hoped for: an arrangement passing all three interface tests, or the scoped negative with the per-arrangement failure junction named.
 - Artifact: `papers/room_au_arrangement_interface_tests.md`.
+- Status: RE-OPENED (Run 1568, the user's facsimile correction) - the "all facsimiles fail" verdict is NOT banked; AU's arrangements are re-examined as Lean candidates under the corrected standard [facsimile that passes Lean is a landing, stamped with grade].
+
+## ROOM AV - re-examine banked facsimiles as Lean candidates (the user's corrected standard)
+
+- DECIDES: gather the banked toy/kernelization receipts that were previously labelled 'shape only, not the exhibit' [UniversalToy C699F956, ComposedInstrumentToy 88186962, InputArrangementToy 76CC8BDD, ExtrapolationToy 571F90F9, Flattening, ZkShapeSpec BF8703D9, LevinIffToy 871FF75F, MalignToy] and re-examine each as a CANDIDATE for a stronger Lean receipt under the user's corrected standard [a facsimile that passes Lean is a landing, with its grade stamped; indiscernibility is operational]. For each, ask: what is the STRONGEST statement it can kernel-certify, and can we build a new .lean file that packages its facsimile shape into a single receipt with a clean axiom audit? Build the strongest one. If it lands -> bank as a new OLEAN with the exact statement/grade; if a representation stalls -> close NOT BUILT with the obstacle named. A = B -> do not run it.
+- HOURS: one build pass; max four concurrent leans.
+- PRIOR CASE: the user's facsimile correction [Run 1568; 'How Intelligence Actually Works': indiscernibility operational, lineage kept, oranges drift but fine]; Room AU [the unbanked arrangement verdict this supersedes]; the two-grade rule as STAMPING not refusal; ComposedInstrumentToy/InputArrangementToy as the existing facsimile receipts.
+- ANALOGUE: a facsimile is not rejected but built and graded - the oranges change slowly and we keep the lineage [actors / currency / anchor = the facsimile / the clean axiom audit / the stamped grade].
+- LIMIT: the receipt must pass the kernel - grade stamped honestly (toy vs general); no P=NP/P!=NP claim; no circuit lower bound; two grades never merged (stamped separately); NOT FOUND never ABSENT.
+- Closure searched: the banked toy receipts, re-examined for the strongest certifiable statement.
+- Atom hoped for: a new kernel receipt packaging a facsimile shape, or the named build obstacle.
+- Artifact: lean/<name>.lean + papers/room_av_facsimile_receipt.md on landing.
 - Status: REGISTERED / OPEN / UNBANKED.
 
 ## Common rules (kept intact across all four rooms)
