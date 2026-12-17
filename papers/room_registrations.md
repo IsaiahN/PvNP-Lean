@@ -698,6 +698,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_bb_currency_pricing.md`.
 - Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM BC - outward source hunt: prove2me.com + arxiv/zenodo for the audit atom or a missing import
+
+- DECIDES: WATSON OUTWARD pass on the user's 'resources we have not tried: prove2me.com (Lean statements) and arxiv/zenodo P-vs-NP work - someone may have the piece we have not found'. Use the corridor's RICH SHAPE PROFILE as the filter, not a vague search: the audit atom's eight slots [(i) statable without naming the class, (ii) universal and PROVED, (iii) violated by exhibited f, (iv) non-natural, (v) non-relativizing, (vi) action currency, (vii) record boundary, (viii) checked by a verifier that cannot produce Q], the S->W bond Room AX/AZ named as missing (size-respecting law + bounded space -> cheap non-producing witness, general grade), and the five-attribute filter PASS-1..5 (min / bulk / conditional / toy-grade / wrong-terminus). Search three named closures: (a) prove2me.com Lean statements on P vs NP, OWF, average-case hardness, pseudorandomness, universal properties, non-producing checks; (b) arxiv P-vs-NP / average-case-hardness / OWF / meta-complexity / Lean formalization work 2020-2026; (c) zenodo P-vs-NP deposits and Lean formalization artifacts. For EVERY candidate found, score it against the eight slots + six gates + five filter passes, per object never averaged. If one clears all -> NAME it as a lead with its slot coverage, its source quote, and the kernel-build gap; if none -> close as NO-ATOM-IN-OPENED-EXTERNAL-SOURCES with the kill-map by failing slot/filter, atom OWED, NOT FOUND never ABSENT (Fig 8 :39). Do NOT re-screen AW/AX/AY's already-refused measures (ANF rank, Fourier norm, bulk, min, depth-restricted Tal) as reach. A = B -> do not run it.
+- HOURS: one document/source-pass; web reads marked NOT SEARCHED on failure, never ABSENT.
+- PRIOR CASE: Room AZ 1573 [the imported isomer and the S->W bond], Room BA 1574 [verifier-seat receipt priced neither currency], Room AW/AX/AY 1570-1572 [the refused-measure kill-maps - do not re-screen], the Answer-Shape Bound Run 1494 [the eight slots], Five-Attribute Filter Run 1566 [PASS-1..5], Corroboration-vs-Transfer split Run 1515 [a lead must be a TRANSFER bridge, validity-only, not a corroboration seat].
+- ANALOGUE: a targeted import hunt with a precise shopping list (the shape profile), not a trawl [actors / currency / anchor = external source / slot coverage / the atom].
+- LIMIT: a LEAD is a named import with a kernel-build gap, NOT a receipt; no kernel build in this room; no P!=NP claim, no circuit lower bound (route ceiling), two grades never merged; provenance discipline (author/venue/year + verbatim quote, open the full text).
+- Closure searched: external Lean-statement site + two preprint/deposit archives against the eight-slot atom profile.
+- Atom hoped for: a named lead with its slot coverage and build gap, or the scoped kill-map with NOT FOUND never ABSENT.
+- Artifact: `papers/room_bc_external_source_hunt.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
