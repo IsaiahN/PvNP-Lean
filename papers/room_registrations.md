@@ -334,6 +334,19 @@ Atom hoped for: one exhibited reduction in the unnamed empty class.
 Artifact: `papers/room_x_injectivity_consuming.md`.
 Status: BANKED at Run 1532 (no-named-route, both horns; the CMS fine-grained family the strongest find; the [Wic18] face already discharged at Run 1531 in the main session - cross-referenced, not duplicated).
 
+## ROOM Y - the GSV18-template room (Room X's named piece)
+
+- DECIDES: if the bad-instance construction in Grinberg-Shaltiel-Viola [TR18-061, opened at abstract level in Room X] ADMITS injective f - i.e., the body-level check Room X reduced the bar-extension question to - then the bar EXTENDS to injective-specific reductions and R1's route CLOSES PERMANENTLY [register the closure with the theorem]; if the construction requires non-injective structure [multiple permissible preimages, the DJMW pattern] -> the extension is BLOCKED and the route stays OPEN with the block named. A = B -> do not run it.
+- HOURS: one document pass; the full text TR18-061 is the PRIMARY object [Room X's fetch was unfetchable - retries with alternate mirrors, then NOT SEARCHED].
+- PRIOR CASE: Run 1532 (Room X: no-named-route both horns; the body-level check named), Run 1530 (Room W), Run 1439 (the 1/p pruning).
+- ANALOGUE: a bar-extension check is a template test (actors / currency / anchor = the construction / the template's requirements / injectivity).
+- LIMIT: a body-level check needs the CONSTRUCTION's actual steps - abstract-level claims do not decide it; state which step each finding uses.
+
+Closure searched: TR18-061's bad-instance construction, body where reachable.
+Atom hoped for: the template's injectivity verdict [the permanent closure or the named block].
+Artifact: `papers/room_y_gsv18_template.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
