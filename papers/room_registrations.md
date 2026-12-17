@@ -438,6 +438,30 @@ Atom hoped for: an explicit family with proven average-case hardness.
 Artifact: `papers/room_af_r3_exhibit.md`.
 Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 factor-gap close the named face.
 
+## ROOM AG - the instrument-composition design pass (the user's mint-leg: combine smaller pieces into a better instrument)
+
+- DECIDES: if the banked toy receipts and figures COMPOSE into a named instrument carrying SHAPE(Q,f)'s eight slots at the toy grade -> register the blueprint [input pieces, composition law, output Q, the violating f, the non-producing verifier, the action-currency price] and name the exact missing piece for the general lift; if the composition fails a guard -> close as COMPOSITION-BLOCKED, keep the two grades unmerged. A = B -> do not run it.
+- HOURS: one document pass.
+- PRIOR CASE: Run 1551 (the find-leg WATSON: the grammar recurs in nature but the barrier clauses do not, at the PPT class), Run 1494 (SHAPE(Q,f)), Run 1493 (the two-currencies theorem: no faithful scalarization of bits/actions), Run 1503 (UniversalToy: one universal proof object over 8 oracles, non-producing verifier), Run 1495 (the Flattening lemma: adaptive collapses to flat), Run 1541 (ExtrapolationToy: full-sample exact optimum + generalization gap at a concrete witness), Run 1528 (ZkShapeSpec: the audit negative as a theorem), Run 1529 (LevinIffToy: zero-slack transfer).
+- ANALOGUE: a better instrument is a composition of instruments, each with its own currency, bonded so the output prices finding-out [actors / currency / anchor = the banked receipts / the composition law / the missing shape].
+- LIMIT: two grades never merged - a finite-model receipt is NOT a general-grade slot (ii); no circuit lower bound attempted or banked; the kernel is the arbiter; validation seat = the kernel PLUS the math/science community [Run 1515: validity, not frame-independence, is a bridge's currency].
+- Closure searched: the banked kernel receipts and the figure lines on mint/import/composition.
+- Atom hoped for: a named, priced instrument blueprint with the exact lift-obstruction named.
+- Artifact: `papers/room_ag_instrument_composition.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM AH - the kernel-side build of the composed instrument (the mint-leg's receipt)
+
+- DECIDES: if the ROOM AG blueprint builds at toy scale in Lean, kernel-verified with a clean-grade axiom audit [0 sorryAx, 0 Classical.choice] -> land it as a new companion receipt with its OLEAN and the exact composition it certifies; if the build stalls on a representation/parse/instance obstacle -> close as NOT BUILT with the obstacle named and the design preserved in the versioned draft. A = B -> do not run it.
+- HOURS: one build pass, max four concurrent leans.
+- PRIOR CASE: ROOM AG; the build lessons [ZMod p over Fin p; @[reducible] on kill/admission defs; the single decide on the forall; the LEAN_PATH capture pattern for sibling imports; Equiv.Perm-coe enumeration stalls kernel decide; duplicate doc comments; Finset.inf blocks decide synthesis].
+- ANALOGUE: a composed receipt is a lineage - each member's axiom grade carried forward, never averaged [Fig 13 :36-39].
+- LIMIT: the composition certifies the TOY grade only; the general lift stays the premise R3; no lower bound against any circuit class; the kernel is the arbiter.
+- Closure searched: lean/ receipts and the mathlib composition patterns.
+- Atom hoped for: a verified OLEAN for the composed toy instrument, or the named obstacle.
+- Artifact: `lean/ComposedInstrumentToy.lean` (+ `papers/room_ah_composed_receipt.md` only on a landing).
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
