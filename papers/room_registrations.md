@@ -758,6 +758,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_bg_tr19_167_body.md`.
 - Status: BANKED (Run 1580): BODY OBTAINED, KILL UPGRADED TO BODY GRADE - ECCC Rev2 38pp + UCSD 55pp/24pp drafts via direct HTTP+pypdf; Def 2.1/Thm 4.2/section 1.2 confirm Q=not-P natural, f unexhibited, zero OWF claims (BODY-SEARCHED NOT FOUND); atom OWED.
 
+## ROOM BH - grade-hygiene sweep: re-adjudicate banked kills that rest on unread bodies
+
+- DECIDES: WATSON pass on the one room the between-loop audit has named repeatedly - a bounded sweep of banked NEGATIVE/closure verdicts whose evidence was body-NOT-SEARCHED, excerpt-grade, or abstract-grade, re-adjudicated with the now-proven direct-HTTP + pypdf instrument from Room BG (1580/1581). Targets to inventory first, then triage by leverage: Room AI 1554 [2024-2026 sources, full bodies NOT SEARCHED], Room AW 1570 [Boolean-degree sources body-grade NOT SEARCHED], Room AX 1571, Room BC 1576 [Prove2Me/arxiv/zenodo failed fetches], Room BF 1579 [unopened bodies], plus any other explicitly NOT SEARCHED body graded by this corridor. For EACH high-leverage candidate: attempt body acquisition (ECCC /report endpoints, author-hosted PDFs, ar5iv, browse tool; direct HTTP + pypdf; every failure NOT SEARCHED never ABSENT) and adjudicate three ways - BODY-CONFIRMS (upgrade to body grade, verdict unchanged), BODY-OVERTURNS (NAME a lead with slot coverage + Run 1515 bridge test + kernel-build gap), BODY-UNOBTAINABLE after named retries (DOWNGRADE to PROVISIONAL-AT-EXCERPT-GRADE, never ABSENT). BOUND the sweep: do NOT re-run a shape hunt or re-derive a banked gap; the deliverable is the GRADE adjudication, not a second closure argument (guards #1 and #5). A = B -> do not run it.
+- HOURS: one bounded source pass; named retries per candidate; every failure NOT SEARCHED never ABSENT.
+- PRIOR CASE: Room BG 1580/1581 [the instrument and the abstract->body upgrade, independently reproduced]; Room AI 1554 [full bodies NOT SEARCHED]; Room AW/AX 1570/1571; Room BC 1576; Room BF 1579; Run 1515 [lead test]; Runs 1482-1486 [the spent shape hunt - do NOT re-run].
+- ANALOGUE: a grade audit of the ledger - every 'NOT SEARCHED' body is an unchecked box, and BG showed one could upgrade a kill [actors / currency / anchor = each unread body / the body-grade verdict / the grade column].
+- LIMIT: no P!=NP claim, no circuit lower bound (route ceiling), no collapse proof, two grades never merged; a lead is a named import with a kernel-build gap, NOT a receipt; no kernel build; never commit another writer's file; scratch files under C:\Users\Admin\Documents\PvNP-thread\ only.
+- Closure searched: unread bodies of high-leverage banked negatives, grade adjudication only.
+- Atom hoped for: body-grade confirmations, or one overturned kill naming a lead, or honest downgrades to provisional.
+- Artifact: `papers/room_bh_grade_hygiene.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
