@@ -384,7 +384,7 @@ Status: BANKED at Run 1535 (named-genus-found; the T-0b bar extension COMPLETES 
 Closure searched: the Michel-Paulusma publication pages and their Kt-measure citations.
 Atom hoped for: the Kt-specific per-string measure.
 Artifact: `papers/room_ab_michel_paulusma.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1536 (route-confirmed-empty / not-found; the citation itself BROKEN - the name has no referent in the Kt-measure literature; the atom OWED with no named route left).
 
 ## Common rules (kept intact across all four rooms)
 
