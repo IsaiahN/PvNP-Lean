@@ -332,7 +332,7 @@ Status: BANKED at Run 1530 (technique-renamed; the atom's home named as the unna
 Closure searched: the design space for injectivity-consuming reductions [and the bar-extension route].
 Atom hoped for: one exhibited reduction in the unnamed empty class.
 Artifact: `papers/room_x_injectivity_consuming.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1532 (no-named-route, both horns; the CMS fine-grained family the strongest find; the [Wic18] face already discharged at Run 1531 in the main session - cross-referenced, not duplicated).
 
 ## Common rules (kept intact across all four rooms)
 
