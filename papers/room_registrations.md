@@ -606,6 +606,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_at_exhibit_triage.md`.
 - Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM AU - interface tests on ARRANGEMENTS: mixes of cousin genera and banked main pieces
+
+- DECIDES: apply the three interface tests [T1 two-bond: collapse-measure-in AND bridge-out with the signal carried on both sides, Room AP; T2 per-hop measure survival with depth priced as a cost, Room AR/Slide Rule; T3 five-attribute filter PASS-1..5, Room AS] to NAMED ARRANGEMENTS - compositions of the cousin genera from Run 1567's map [G1 K^t/MK^tP mins; G2 MCSP/MINKT; G3 HN23 learning; G4 random-injection; G5 Levin/DistNP; G6 GapLearn; G7 AES/SHA + Minicrypt; G8 lattices SIS/LWE] with the banked MAIN PIECES [M1 the six collapse enablers; M2 the toy OLEAN receipts; M3 the registered bridges; M4 the TDP acceptance layer; M5 the cryptomania conditional chain]. Per arrangement: does the combination supply a bond that no single constituent had? If any arrangement passes T1+T2+T3 -> name it as the first real exhibit lead with the exact kernel-build gap; if all fail -> close as NO-ARRANGEMENT-PASSES-THE-INTERFACE-TESTS, atom OWED, NOT FOUND never ABSENT. A = B -> do not run it.
+- HOURS: one document pass; banked pieces only.
+- PRIOR CASE: Run 1567 [the cousin map and the per-family killing attributes]; Rooms AP/AR [two-bond test; per-hop measure survival]; Room AS [five-attribute filter]; Rooms AM/AQ [collapse enablers; edge inventory]; Run 1515 [validity currency].
+- ANALOGUE: not a single plug but a wiring - the test is whether the ASSEMBLY carries the signal, not whether either piece does alone [actors / currency / anchor = the arrangement / the measure across junctions / passing T1+T2+T3].
+- LIMIT: composition can create a missing EDGE but not the measure itself (Fig 6 :21); same-bond not same-atoms (Fig 12 :117); toy+general merge stays forbidden; no circuit lower bound (route ceiling); two grades never merged; NOT FOUND never ABSENT; no kernel build in this room.
+- Closure searched: named pairwise/triple arrangements of G1-G8 with M1-M5.
+- Atom hoped for: an arrangement passing all three interface tests, or the scoped negative with the per-arrangement failure junction named.
+- Artifact: `papers/room_au_arrangement_interface_tests.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
