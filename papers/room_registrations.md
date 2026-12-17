@@ -558,6 +558,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_ap_adapter_route.md`.
 - Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM AQ - the first upward one-way link (the chained-interface route's missing first edge)
+
+- DECIDES: WATSON pass - Rooms AN/AP closed the DIRECT isomorphism and the SINGLE-intermediate adapter, but chains of arbitrary depth are legitimate (Run 1473 transitivity; the backbone cryptomania=>OWF=>P!=NP is a chain). Does any OPENED source supply a one-way implication of the form [a family T carrying the collapse handle - a cheap non-producing measure discharging a forall] => [OWF exists, or directly P!=NP]? That is the FIRST upward link a chain would need; the registered bridges (K^t/MCSP/GapLearn => OWF) can be chained after it. If yes -> name T and the implication with its grade, hand to a (separate, later) kernel build; if no -> close as NO-FIRST-UPWARD-LINK-IN-OPENED-SOURCES, atom OWED, NOT FOUND never ABSENT, and state that chains of any depth remain inert without this edge. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1473 [indirect connection through OWF - transitivity license]; Run 1515 [validity-only bridges - definition over-specifies IFF: a one-way implication suffices to move an existence claim]; Room AN 1562 [direct isomorphism BOND-FAILS], Room AP 1563 [no single intermediate with both bonds]; the banked one-way crossings that all point DOWN (Boolean=>arithmetic; VP=VNP=>P/poly=NP/poly); Room AM [collapse enablers]; the user's Slide Rule [every adapter loses information - the measure must survive the whole chain, not one hop].
+- ANALOGUE: RCA->HDMI->DisplayPort - a chain composes, but only if the first plug carries a signal the source can drive [actors / currency / anchor = the first upward implication / validity / the collapse handle].
+- LIMIT: chaining composes existing implications, it does not CREATE the first one; the measure must survive every lossy hop; no circuit lower banked; two grades never merged; NOT FOUND never ABSENT; no kernel build in this room.
+- Closure searched: one-way implications from collapse-bearing families to OWF / P!=NP in opened sources.
+- Atom hoped for: a named first upward link with its grade, or the scoped negative.
+- Artifact: `papers/room_aq_first_upward_link.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
