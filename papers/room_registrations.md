@@ -267,7 +267,7 @@ Status: BANKED at Run 1520 (webs-confirmed; Levin 1986 opened; the malign-ensemb
 Closure searched: Miltersen's malign-ensemble theory and its descendants.
 Atom hoped for: a poly-time samplable malign ensemble - the worst-case-to-average-case conversion for a fixed family.
 Artifact: `papers/room_s_malign_ensembles.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1523 (no-malign-conversion; the conversion structurally incomplete at every samplable grade; the malign-descendants room named).
 
 ## ROOM T - the certification-literature reach check (Room Q's named extension)
 
