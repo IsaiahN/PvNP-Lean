@@ -720,7 +720,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the two named near-misses and their tweaks in full texts.
 - Atom hoped for: a tweaked lead with slot coverage and build gap, or the scoped structural impossibility / NOT SEARCHED.
 - Artifact: `papers/room_bd_near_miss_tweaks.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1577): NEITHER-NEAR-MISS-TWEAKS-INTO-A-LEAD - PCP closed at slot (iii) (positive inclusion has no negative witness, circuit-LB premise), unique property closed at slot (ii) (universality-in-disguise = the unproved lower bound + natural property); OWF-variant NOT FOUND; atom OWED.
 
 ## ROOM BE - test the three transfer bridges individually (not lumped)
 
