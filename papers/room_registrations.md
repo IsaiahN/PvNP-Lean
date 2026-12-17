@@ -269,6 +269,19 @@ Atom hoped for: a poly-time samplable malign ensemble - the worst-case-to-averag
 Artifact: `papers/room_s_malign_ensembles.md`.
 Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM T - the certification-literature reach check (Room Q's named extension)
+
+- DECIDES: if any of the five post-2024 certification papers [Coladangelo et al. 2602.11616/2607.27184; Gupta-He-O'Donnell 2506.11355; Huang-Preskill-Soleimanifar 2404.07281; Li-Zhu 2026] yields an efficient measure-first protocol for the SURVIVORS' GENUS (random brickwork / path-recording circuits) - i.e., a route by which a survivor falls to a second instrument family where Room Q's route was inert -> register the reach and price it; if none reaches the genus -> close as REACH-INERT, keep the row open with the ceiling-vs-boundary question still named. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Run 1519 (Room Q: route-inert; the reach check named), Run 1517 (Room O: the survivors open; the ceiling-vs-boundary question named-not-decided).
+- ANALOGUE: a reach check extends one instrument's range with newer instruments (actors / currency / anchor = protocols / certificates / the genus).
+- LIMIT: each paper's protocol conditions are its own - state them per paper; a reach for one genus does not transfer.
+
+Closure searched: the five named certification papers, full texts where reachable.
+Atom hoped for: an efficient measure-first protocol reaching the survivors' genus.
+Artifact: `papers/room_t_certification_reach.md`.
+Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
