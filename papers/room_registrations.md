@@ -462,6 +462,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `lean/ComposedInstrumentToy.lean` (+ `papers/room_ah_composed_receipt.md` only on a landing).
 - Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM AI - the poly-time intrinsic structural law (the live direction from the oracle-duality / time-arrow exchange)
+
+- DECIDES: if an opened source supplies an intrinsic structural law of the poly-time substrate that NP inversion violates -> register it with its exact statement, grade, and which barrier tests it passes [non-relativizing (BGS), non-algebrizing (Aaronson-Wigderson), non-natural or conditional (RR), action currency, non-producing verifier]; if no opened source supplies one -> close as NO-INTRINSIC-LAW-IN-OPENED-SOURCES, keep the audit atom OWED, NOT FOUND never ABSENT [Fig 8 :39]. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: BGS oracles [both answers realizable -> relativizing proofs select nothing]; Aaronson-Wigderson algebrization [line 417-419: any resolution needs non-algebrizing]; RR natural proofs [conditional on PRFs]; the algebraic cousins refuted/capped [GCT obstruction refuted; ELSW shifted partial derivatives Omega(n^2)]; resource-bounded measure dead [Rooms C/F 1488-1501: EXP-completeness fixes MKtP readings]; the adversary spent [Run 1490]; Room A [Run 1499: every new-proof-technique candidate re-enters a barrier]; the FOI blueprint and composed receipt [Runs 1552-1553]; Fig 14 [the six readings: time reads the cost-ordering as a MEASUREMENT clause, not a construction; a frame cannot score itself with a quantity it also produces, Fig 1 :27].
+- ANALOGUE: an instrument reading a substrate [actors / currency / anchor = the reading / the measurement clause / the poly-time class]. Fig 14: every reading is complete for one question and blind to the others; the instrument that orders the differences cannot be the source of them.
+- LIMIT: no lower bound against any circuit class attempted or banked; two grades never merged; the kernel and the math/science community are the validation seat [Run 1515: validity is a bridge's only currency]; the law must be intrinsic to the GIVEN substrate, not contrived (a contrived substrate gives both answers, which selects none).
+- Closure searched: the proof-method / barrier literature and the structural-law candidates for poly-time.
+- Atom hoped for: an intrinsic law with an exhibited violating family, or the named NO-INTRINSIC-LAW verdict with the scope of the search.
+- Artifact: `papers/room_ai_polytime_intrinsic_law.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
