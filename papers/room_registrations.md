@@ -371,7 +371,7 @@ Status: BANKED at Run 1534 (EXTENDED-AT-CRYPTO-GRADE; the LTW05 bar row register
 Closure searched: the random-injection-hardness literature and the design space.
 Atom hoped for: the named unwritten lemma, proved or designed.
 Artifact: `papers/room_aa_random_injection.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1535 (named-genus-found; the T-0b bar extension COMPLETES at the stated grades; the kernel-side receipt named, not built).
 
 ## ROOM AB - the Michel-Paulusma route (named-never-searched since Run 1491)
 
