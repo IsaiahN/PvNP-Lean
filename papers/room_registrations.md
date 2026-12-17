@@ -678,6 +678,14 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_az_counterfactual_nc.md`.
 - Status: BANKED (Run 1573): COUNTERFACTUAL-IMPACT-MAPPED - symmetry of incompleteness on the S->W bond (each branch half, wrong grade); Atserias-Muller distinguisher a bridge-side verifier isomer only, NOT a receipt; atom OWED.
 
+## ROOM BA - verifier-seat receipt: the Atserias-Muller distinguisher as a non-producing verifier at finite grade
+
+- DECIDES: build a kernel-checked finite-model receipt for the NON-PRODUCING-VERIFIER seat, using the distinguisher/fingerprint shape extracted in Room AZ (1573) as an isomer. Under the user's corrected standard (a facsimile that passes Lean is a landing, grade stamped), instantiate: a finite candidate space, a fingerprint/distinguisher map with a provable far-apart-differ property, and a verifier that CHECKS a claimed (candidate, fingerprint) pair but has NO operation that authors a candidate from the fingerprint. Prove non-producing (many candidates share a fingerprint, so the verifier cannot recover one) + soundness (verifier accepts consistent pairs). Clean axiom audit, TOY grade stamped. If it lands -> OLEAN + exact statement; if a representation stalls -> NOT BUILT with the obstacle named. A = B -> do not run it.
+- HOURS: one build pass, max 4 concurrent leans. PRIOR CASE: Room AZ 1573 [distinguisher isomer for bridge-side verifier slot]; Room AP/ComposedInstrumentToy [existing non-producing verifier shape]; Room AM [fingerprint length ~ log m].
+- LIMIT: TOY/finite grade only - NOT the general-grade audit atom, NOT slot (ii), no claim, no circuit lower bound; two grades never merged; grade stamped honestly.
+- Artifact: `lean/VerifierSeatToy.lean` (+ OLEAN).
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
