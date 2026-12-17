@@ -299,6 +299,13 @@ theorem gap_not_sectionwise : ¬ (∀ k, TdpKill2sec (gapF k)) := by
     all 56 (key, inverter) pairs is 4 of 7 cells, and `toy_kill3` certifies it;
     the REAL negligible fraction over the standard ensemble is upstream
     (kernel-checked) and stays the unpriced lift.
+(b1b) THE HIDING-FACE HONESTY ROW [the trapdoor-class design pass, Run 1518]:
+    the toy's TRAPDOOR IS RECOVERABLE FROM THE PUBLIC FUNCTION
+    [toy_key_recoverable: k = pow5 (F k 0)] - the toy models TDP-correctness,
+    NOT TDP-hiding; the keyed face above is relative to the DECLARED keyed
+    language [keyed-affine forms, syntactically excluding the trapdoor], and
+    the convention's price is that it is enforced syntactically, never
+    information-theoretically [impossible at seven elements].
 (b2) THE DEGREE FACE: the graded language `TdpKillDeg` is defined and the toy
     is MEASURED to escape degree 2 (its exact degree is 5); the admission does
     NOT yet carry the degree face - the upgrade is priced, not faked; degree 4
@@ -321,7 +328,30 @@ theorem gap_not_sectionwise : ¬ (∀ k, TdpKill2sec (gapF k)) := by
 #print axioms TdpAccept.killDeg1_iff
 #print axioms TdpAccept.toy_degree5
 #print axioms TdpAccept.toy_killDeg2
+theorem toy_key_recoverable : ∀ k : ZMod 7, pow5 (F k 0) = k := by decide
+
+/-- **THE DECLARED KEYED LANGUAGE (Option A's face):** the keyed-affine forms
+- coefficients affine in the key. The trapdoor `D` is NOT in this language
+[non-affine in y], so the convention is ENFORCED syntactically, not asserted. -/
+def keyAa : Fin 8 -> ZMod 7 := ![0, 1, 0, 0, 0, 1, 0, 1]
+def keyAb : Fin 8 -> ZMod 7 := ![0, 0, 1, 0, 0, 1, 1, 0]
+def keyAc : Fin 8 -> ZMod 7 := ![0, 0, 0, 1, 0, 0, 1, 0]
+def keyAd : Fin 8 -> ZMod 7 := ![0, 0, 0, 0, 1, 0, 0, 1]
+@[reducible]
+def keyLang (j : Fin 8) (k x : ZMod 7) : ZMod 7 :=
+  (keyAa j * k + keyAb j) * x + (keyAc j * k + keyAd j)
+
+/-- **KILL-KEYED at the TDP arity (relative to the declared language):** no
+declared keyed form inverts every section. -/
+@[reducible]
+def TdpKillKeyed (Ff : ZMod 7 -> ZMod 7 -> ZMod 7) : Prop :=
+  ∀ j : Fin 8, ∃ k x, keyLang j k (Ff k x) ≠ x
+
+theorem toy_killKeyed : TdpKillKeyed F := by decide
+
 #print axioms TdpAccept.toy_killDeg4
+#print axioms TdpAccept.toy_key_recoverable
+#print axioms TdpAccept.toy_killKeyed
 #print axioms TdpAccept.tdpKill2_of_section
 #print axioms TdpAccept.toy_admitted
 #print axioms TdpAccept.id_family_not_admitted
