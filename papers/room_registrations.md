@@ -686,6 +686,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `lean/VerifierSeatToy.lean` (+ OLEAN 7F21EF1D373BCCB7).
 - Status: BANKED (Run 1574): VERIFIER-SEAT RECEIPT LANDED - finite-grade non-producing verifier (collision + soundness + far-apart-differ capstone clean, 0 sorryAx); TOY grade stamped, seat only - NOT the atom.
 
+## ROOM BB - pricing the two currencies for a general-grade universal Q
+
+- DECIDES: WATSON pass on the audit atom's standing requirement that BOTH CURRENCIES BE PRICED (Run 1494 slot grammar; Room AZ 1573 found both branches of P/poly vs NC fail here; Room BA 1574's verifier-seat landing priced neither). The two-currencies theorem (Run 1493, TwoCurrencies) proves NO faithful scalarization of the product order exists - so "priced" means naming, for EACH coordinate, a unit, count, source of every factor, and arithmetic, NEVER a sum. (a) BITS: where does the description of the exhibited family f come from, in what unit (Kt/K description complexity of the family, length of the distinguishing fingerprint, seed/key length), and can it be bounded independent of the universal Q? (b) ACTIONS: what is the verifier's check-cost, in what unit, over the UNBOUNDED class of PPT algorithms - can it be finite/bounded while Q is universal? Test against the banked landings [ComposedInstrumentToy, Q over 8 oracles; FacsimileBank; VerifierSeatToy - fingerprint length 8 bits, check = one equality; the class it ranges over]. If a coordinate is named for BOTH currencies with unit/count/source/arithmetic and no sum -> PRICED with the honest grade; if none -> CURRENCIES-UNPRICED-IN-OPENED-SOURCES with the precise obstruction per coordinate, atom OWED, NOT FOUND never ABSENT. A = B -> do not run it.
+- HOURS: one document pass; banked rows + opened sources; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Room AZ 1573 [both currencies fail in both branches]; TwoCurrencies Run 1493 [no faithful scalarization]; Room BA 1574 [VerifierSeatToy priced neither]; Room AM 1560 [degree gave a BIT-style size bound, Boolean actions unpriced]; Fig 12 :125-130, Fig 1 :27/:28, Fig 9 :60.
+- ANALOGUE: a price tag with unit and count on two incommensurable axes, never one total (Fig 12).
+- LIMIT: no P!=NP claim, no circuit lower bound, no route-ceiling breach; a price is descriptive-until-measured (five-failures guard #4); two grades never merged; no kernel build in this room.
+- Closure searched: currency-pricing coordinates for the audit atom across banked landings and opened sources.
+- Atom hoped for: a named coordinate per currency with unit/count/source/arithmetic, or the scoped why-not.
+- Artifact: `papers/room_bb_currency_pricing.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
