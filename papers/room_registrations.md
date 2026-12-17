@@ -630,6 +630,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: lean/FacsimileReceipt.lean (landed) + the OLEAN; papers/room_av_facsimile_receipt.md (write pending).
 - Status: BANKED (Run 1568): FacsimileReceipt landed, OLEAN 5E9A4338D8775F61, clean grade, TOY grade stamped; the corrected standard's first landing.
 
+## ROOM AW - the Boolean-side analogue of degree: a size-respecting collapse handle
+
+- DECIDES: WATSON pass, the user's sharpened question - in arithmetic, degree is the feature that counteracts the input's structure (size s => degree <= s gives a finite comparable space C(n+d,d); shifted partial derivatives turn hardness into a dimension inequality, cheap witness at the permanent). Find the BOOLEAN-side feature that plays that role: a size-respecting handle that maps every poly-time algorithm into a bounded, ordered/measurable space, so the forall over algorithms collapses into a comparable measurement, with a cheap witness at a fixed explicit family. If a candidate handle exists in opened sources -> name it, state its size-respecting law, its bounded space, its cheap witness/measurement, and the six-gate tests (non-relativizing, non-algebrizing, non-natural, per-object, general-grade, right terminus); hand to a later kernel build. If none -> close as NO-BOOLEAN-DEGREE-IN-OPENED-SOURCES, atom OWED, NOT FOUND never ABSENT. A = B -> do not run it.
+- HOURS: one document pass; web reads marked NOT SEARCHED on failure.
+- PRIOR CASE: Room AM 1560 [arithmetic reachability: degree as the six-enabler handle]; the ANF-rank refutation [size=>rank FALSE - the failed Boolean handle]; Rooms C/F [measure dead, bulk]; Room AS 1566 [five-attribute filter - a real counterweight is not a min/bulk/conditional]; Room AQ 1564 [edge inventory]; the user's analogy: algorithmic circuits had features counteracting input structure that Boolean lacked; Fig 6 :21/:23, Fig 1 :27/:28.
+- ANALOGUE: degree-in-arithmetic is the template [actors / currency / anchor = the model-side handle / bounded comparable measurement / the fixed cheap witness]. Ask what plays that role for Boolean algorithms.
+- LIMIT: a real counterweight must be size-respecting (small algorithm => small handle) and give a bounded space + cheap witness; min/bulk/conditional candidates are already refuted; no circuit lower bound banked (route ceiling - do not build the bound, price the handle); two grades never merged; NOT FOUND never ABSENT; no kernel build in this room.
+- Closure searched: named structural measures/handles on Boolean algorithms and complexity classes that are size-respecting and bounded.
+- Atom hoped for: a named Boolean-degree candidate with its law/space/witness and six-gate verdict, or the scoped negative.
+- Artifact: `papers/room_aw_boolean_degree.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
