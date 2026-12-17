@@ -696,7 +696,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: currency-pricing coordinates for the audit atom across banked landings and opened sources.
 - Atom hoped for: a named coordinate per currency with unit/count/source/arithmetic, or the scoped why-not.
 - Artifact: `papers/room_bb_currency_pricing.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1575): CURRENCIES-UNPRICED-AT-GENERAL-GRADE - both coordinates priced at own grade (bits fingerprint, actions O(1) over a finite class), neither lifts to universal Q; Atserias-Muller fingerprint breaks on sparse-NP forall/circuit-LB terminus; atom OWED.
 
 ## ROOM BC - outward source hunt: prove2me.com + arxiv/zenodo for the audit atom or a missing import
 
