@@ -732,7 +732,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the three named transfer bridges individually at full grade.
 - Atom hoped for: a per-bridge verdict with the premise-side finding and any asymmetry, or the confirmed restatement with reverser.
 - Artifact: `papers/room_be_transfer_bridges.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1578): THREE BRIDGES (B) PREMISE-EQUIVALENT FOR THREE DIFFERENT REASONS - seven asymmetries named (B2 full OWF + kernel receipt, B1/B3 io-OWF only); no premise-side HELD row so no slot discharged; atom OWED.
 
 ## ROOM BF - the shopping list in other fields under different math, converted back
 
