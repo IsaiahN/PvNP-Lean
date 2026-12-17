@@ -319,7 +319,7 @@ Status: BANKED at Run 1526 (uniform-confirmed; the malign line SPENT at all grad
 Closure searched: the proof-technique literature for XOR/amplification under injectivity [non-black-box amplification, hardcoded-structure methods, the injectivity-exploiting forms].
 Atom hoped for: a technique class whose coordinate dodges GSV18's black-box bar and Viola's refutation shape.
 Artifact: `papers/room_w_r1_techniques.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1530 (technique-renamed; the atom's home named as the unnamed empty class of injectivity-consuming non-generic reductions).
 
 ## Common rules (kept intact across all four rooms)
 
