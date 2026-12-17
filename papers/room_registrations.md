@@ -594,6 +594,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/five_attribute_filter.md`.
 - Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM AT - first application of the five-attribute filter: screen the named exhibit candidates
+
+- DECIDES: apply the Run 1566 filter [PASS-1 not a min/expensive object; PASS-2 per-object not bulk; PASS-3 proved premise not unfilled reduction; PASS-4 general-grade by construction not toy merge; PASS-5 terminates at OWF/P!=NP not derandomization] to each NAMED candidate family for the exhibit-side [K^t / MK^tP, MCSP / MINKT, HN23 agnostic learning, random-injection (BGIRSV12), Levin/Randomized-Tiling, GapLearn, and any named family from Hard-Family-Spec Run 1462's four candidates]. Per candidate: PASS/FAIL on each of the five, with the specific attribute that fails and the banked row supporting it. A candidate passing all five is the first real exhibit lead -> name it and the gap to a kernel receipt; if all fail -> close as ALL-NAMED-EXHIBIT-CANDIDATES-FAIL-THE-FILTER, atom OWED, and note that the filter predicts the failure before any loop is spent. A = B -> do not run it.
+- HOURS: one document pass; banked rows only.
+- PRIOR CASE: Run 1566 [the five-attribute filter + Kabanets-Cai convergence]; Run 1462 [the nine-row hard-family spec, four candidates pass every TESTABLE row but fail three UNREADABLE ones]; Run 1535 [random-injection named-genus-found, designed at declared grades]; Room AF 1548 [no exhibit in native fields]; Razborov 2023 'no convincing candidate family'; the bridge operands [K^t/MCSP/HN23].
+- ANALOGUE: triage before build - the filter is a screening instrument, not a supplier [actors / currency / anchor = the candidate families / the five PASS tests / triage verdicts].
+- LIMIT: the filter is a constraint, not a witness; failing the filter is NOT FOUND never ABSENT, not ABSENT; two grades never merged; no circuit lower bound; no kernel build in this room.
+- Closure searched: the named exhibit candidates against PASS-1..5.
+- Atom hoped for: a named candidate passing all five (first real lead), or the scoped all-fail triage with per-candidate attribute names.
+- Artifact: `papers/room_at_exhibit_triage.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
