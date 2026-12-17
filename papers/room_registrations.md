@@ -306,7 +306,7 @@ Status: BANKED at Run 1524 (descendants-confirmed; the Cir(f) re-keying register
 Closure searched: BCGL92's JCSS journal version; Grape's primary.
 Atom hoped for: a uniform-grade class keying that repairs the containment at poly-time samplability.
 Artifact: `papers/room_v_uniform_grade.md`.
-Status: REGISTERED / OPEN / UNBANKED.
+Status: BANKED at Run 1526 (uniform-confirmed; the malign line SPENT at all grades; the Prop. 2 provenance cell located).
 
 ## Common rules (kept intact across all four rooms)
 
