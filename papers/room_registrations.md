@@ -676,7 +676,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: both branches of P/poly vs NC against the banked room inventory and the named missing objects.
 - Atom hoped for: a named artifact spec (handle/invariant/grade) from one branch that the audit atom or exhibit-side could import, plus the room-impact map.
 - Artifact: `papers/room_az_counterfactual_nc.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1573): COUNTERFACTUAL-IMPACT-MAPPED - symmetry of incompleteness on the S->W bond (each branch half, wrong grade); Atserias-Muller distinguisher a bridge-side verifier isomer only, NOT a receipt; atom OWED.
 
 ## Common rules (kept intact across all four rooms)
 
