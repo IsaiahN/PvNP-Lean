@@ -1597,7 +1597,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: R1 (atom/slot ii) two-level decomposition alone.
 - Atom hoped for: per-part disposition, never a receipt.
 - Artifact: `papers/room_ee_r1_decomposition.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1676): SLOT-II-TWO-LEVEL-DECOMPOSITION-ASSESSED - R1 does not decompose, premise list = atom requirements restated, vacuous, slot ii unfilled; no claim.
 
 ## ROOM EF - thread T5c: apply the diagnostic to R2 (priced actions)
 
@@ -1621,7 +1621,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: R3 (unpriced action coordinate) two-level structure alone.
 - Atom hoped for: per-object disposition with OWED-unchanged or NOT-ASSESSED; never a receipt.
 - Artifact: `papers/room_eg_r3_coordinate.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1677): R3-TWO-LEVEL-ASSESSED-OWED-UNCHANGED - two-level shape yes but diagnostic pays nothing, R3 OWED; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
