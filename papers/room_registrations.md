@@ -1489,7 +1489,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the TOY→general carrier alone.
 - Atom hoped for: a named carrier with kernel gap or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_du_toy_general_carrier.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1664): TOY-GENERAL-CARRIER-NOT-FOUND - T3a; carrier = general-grade universal audit atom OUTWARD import (LEAD), 1 of 6 candidates; no claim.
 
 ## ROOM DV - thread T3b: the restricted-to-general grade crossing (C4 residuals)
 
