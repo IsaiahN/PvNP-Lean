@@ -1095,6 +1095,78 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_ck_phase_transition.md`.
 - Status: REGISTERED / OPEN / UNBANKED.
 
+## ROOM CL - premise a1-i: the F-to-w composition bond (trapdoor alignment, unbundled)
+
+- DECIDES: WATSON pass on ONE premise only - a1-i, verbatim banked status: 'THE F-TO-W COMPOSITION BOND: NO HELD ROW PRICES IT'. Question: what would price the bond from the circuit transform F to the manufactured weight vector w, per object, at general grade? No other a1/a2 premise in scope. FENCES: a named-absent premise is NOT an absence proof (Fig 8 :39), a priced premise yields only a conditional (P => candidate) step not a receipt, two grades never merged, no P/NP claim, no circuit lower bound (route ceiling), kernel arbiter. HONEST CEILING before search: BOND-PREMISE-NOT-PRICED-IN-OPENED-SOURCES with the exact missing price named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass over banked rows + opened primaries where needed; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Runs 1117/1196/1197 [z-keyed weight manufacture NAMED-ABSENT, three sub-pieces named], 1198 [named delta], 1515 [validity-only bridges], route ceiling.
+- ANALOGUE: an architect pricing the joint where two separately-built beams must meet - the joint is not either beam [actors / currency / anchor = F / w / the composition bond].
+- LIMIT: no P!=NP claim, no circuit lower bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the F-to-w composition bond alone.
+- Atom hoped for: the exact price of the bond or a per-object NOT-FOUND; never a receipt.
+- Artifact: `papers/room_cl_f_to_w_bond.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM CM - premise a1-ii: the biconditional both ways under a manufactured w (unbundled)
+
+- DECIDES: WATSON pass on ONE premise only - a1-ii, verbatim: 'THE BICONDITIONAL BOTH WAYS UNDER A MANUFACTURED w: NEITHER WAY PRICED'. Question: what would price each direction separately (F=>w and w=>F), and is one direction cheaper? Per object, never merged. FENCES: named-absent != ABSENT (Fig 8 :39), conditional = step not theorem, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: BICONDITIONAL-PREMISE-NOT-PRICED-IN-OPENED-SOURCES with each direction's missing price named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Runs 1117/1196/1197 [a1-ii neither way priced], 1198, 1515, route ceiling.
+- ANALOGUE: pricing a two-way toll separately in each direction - one side may be built where the other is not [actors / currency / anchor = F / w / the two directions].
+- LIMIT: no P!=NP claim, no circuit lower bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the biconditional under manufactured w alone.
+- Atom hoped for: per-direction prices or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_cm_biconditional.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM CN - premise a1-iii: the conformity face under z-keying (unbundled)
+
+- DECIDES: WATSON pass on ONE premise only - a1-iii, verbatim: 'THE CONFORMITY FACE UNDER z-KEYING'. Question: what would price that the manufactured w conforms to the z-keyed instance, at general grade, per object? FENCES: named-absent != ABSENT (Fig 8 :39), conditional = step not theorem, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: CONFORMITY-PREMISE-NOT-PRICED-IN-OPENED-SOURCES with the missing price named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Runs 1117/1196/1197 [carrier-keyed / z-INDEPENDENT W1..W6], 1198, route ceiling.
+- ANALOGUE: a key cut for one lock tested against a different lock - the cut must conform to the specific key [actors / currency / anchor = w / z / conformity].
+- LIMIT: no P!=NP claim, no circuit lower bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the conformity face under z-keying alone.
+- Atom hoped for: the missing price or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_cn_conformity_face.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM CO - premise a2-i: the alignment manufacture (unbundled)
+
+- DECIDES: WATSON pass on ONE premise only - a2-i, verbatim: 'THE ALIGNMENT MANUFACTURE: the identification of z's variables with the manufactured X as a banked row or priced re-keying - the nearest face AR2, unpriced at the identification'. Question: what would price the identification, and does AR2 (the nearest held face) carry any part of it? Per object. FENCES: nearest-held != carried, named-absent != ABSENT (Fig 8 :39), conditional = step not theorem, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: ALIGNMENT-PREMISE-NOT-PRICED-IN-OPENED-SOURCES with AR2's exact residual named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Runs 1196/1197/1198 [AR2 nearest held face, identification unpriced], 1117, route ceiling.
+- ANALOGUE: two parts built to the same blueprint but never fitted - the interface is named, the fitting is not [actors / currency / anchor = z's variables / manufactured X / the identification].
+- LIMIT: no P!=NP claim, no circuit lower bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the alignment manufacture alone.
+- Atom hoped for: the price of identification or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_co_alignment_manufacture.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM CP - premise a2-ii: the satisfaction price (unbundled)
+
+- DECIDES: WATSON pass on ONE premise only - a2-ii, verbatim: 'THE SATISFACTION PRICE: Pr[phi(alpha_z) = 1] >= 1-eps over the manufactured D - the sample face [Prop 4.3's Hoeffding concentration] is the form; absent from every corridor row, priced only in the chain's frame'. Question: what would price satisfaction in the corridor's frame (not the chain's), per object? FENCES: a form is not a price, named-absent != ABSENT (Fig 8 :39), conditional = step not theorem, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: SATISFACTION-PREMISE-NOT-PRICED-IN-CORRIDOR-FRAME with the form/price distinction named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Runs 1196/1197/1198 [sample face :1100-1114, priced only in chain's frame], 1117, route ceiling.
+- ANALOGUE: a concentration bound written for a different experiment - the formula is right, the instrument is not [actors / currency / anchor = manufactured D / Hoeffding form / the corridor-frame price].
+- LIMIT: no P!=NP claim, no circuit lower bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the satisfaction price alone.
+- Atom hoped for: a corridor-frame price or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_cp_satisfaction_price.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM CQ - premise a2-iii: the z-independence collision (unbundled)
+
+- DECIDES: WATSON pass on ONE premise only - a2-iii, verbatim: 'THE z-INDEPENDENCE COLLISION: the corridor's manufactures are carrier-keyed and z-INDEPENDENT [Run 1197's W1..W6], so any satisfaction manufacture must consume z [the shared F-composition point a1 named] or price per instance'. Question: what would make a manufacture consume z, or what would a per-instance price cost? Per object. FENCES: named-absent != ABSENT (Fig 8 :39), the six W1..W6 rows are banked non-carriers (no re-screen as reach), conditional = step not theorem, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: Z-INDEPENDENCE-COLLISION-NOT-RESOLVED-IN-OPENED-SOURCES with the two exit costs named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Runs 1197 [W1..W6 carrier-keyed, z-INDEPENDENT], 1196/1198 [a2 named delta], 1117, route ceiling.
+- ANALOGUE: six keys all cut from the same blank - none opens the one lock that needs a unique cut [actors / currency / anchor = W1..W6 / z-independence / the consuming manufacture].
+- LIMIT: no P!=NP claim, no circuit lower bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the z-independence collision alone.
+- Atom hoped for: a route that consumes z or its per-instance price, or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_cq_z_independence.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
