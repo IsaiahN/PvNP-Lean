@@ -1479,6 +1479,54 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_dt_t2_temporal.md`.
 - Status: BANKED (Run 1662): T2-CYCLE-DISCRIMINATOR-UNLANDED - T2d; bond-sign test before census, 2 cycles per-edge all UNLANDED both POSSIBLY TRUE, no type verdict; no claim.
 
+## ROOM DU - thread T3a: the TOY-to-general grade crossing (what carrier would bridge it)
+
+- DECIDES: WATSON pass on ONE crossing where T3's grade break recurs. THIS ROOM: the TOY→general crossing — CJ's control (Run 1613): all eight SHAPE slots co-present in one kernel-checked TOY instrument (FOI OLEAN 88186962402F6421); the sole break is the grade crossing (B1), no co-presence break. QUESTION: what carrier would lift that co-presence to general grade — i.e. what does the general-grade universal audit atom supply that the TOY instrument lacks? Per object actor/currency/anchor, never averaged. FENCES: a named carrier is a LEAD with kernel-build gap, not a receipt; TOY co-presence does NOT generalize (two grades never merged); NOT FOUND/NOT SEARCHED never ABSENT, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: TOY-GENERAL-CARRIER-NOT-FOUND-IN-OPENED-SOURCES with the missing carrier named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: CJ 1613 [FOI control, grade crossing B1, no co-presence break], Run 1552 [FOI], CH 1607 [seven-part slot ii], threads ledger 1651 [T3], route ceiling.
+- ANALOGUE: a working prototype at bench scale whose only obstacle to full scale is one unbuilt component [actors / currency / anchor = TOY instrument / grade / the carrier].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the TOY→general carrier alone.
+- Atom hoped for: a named carrier with kernel gap or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_du_toy_general_carrier.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM DV - thread T3b: the restricted-to-general grade crossing (C4 residuals)
+
+- DECIDES: WATSON pass on ONE crossing. THIS ROOM: restricted→general — C4's residuals (CR/CS/CT/CU 1623-1626): depth-restricted law, constant-d bounded space, restricted-class witness, TC0 wrong terminus — all break at the grade crossing, not co-presence. QUESTION: is the grade break the same structural fact across the four residuals, or four differently-gated grade failures mislabelled as one? Per object actor/currency/anchor, never averaged. FENCES: BUNDLE-ERASURE warns "grade break" can hide distinct causes; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: RESTRICTED-GRADE-BREAK-RESOLVED-OR-BUNDLED-IN-OPENED-SOURCES with per-residual disposition; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: CR 1623 / CS 1624 / CT 1625 / CU 1626 [C4 residuals], synthesis 1643 I1-I6, CJ 1613 [grade vs co-presence taxonomy], threads ledger 1651 [T3], route ceiling.
+- ANALOGUE: four walls all called "height" - measure each, don't average [actors / currency / anchor = four residuals / grade / break kind].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the restricted→general grade break's internal structure alone.
+- Atom hoped for: per-residual disposition, never a receipt.
+- Artifact: `papers/room_dv_restricted_grade.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM DW - thread T3c: the body-to-general crossing (oracle result as formal-theory-valued)
+
+- DECIDES: WATSON pass on ONE crossing. THIS ROOM: body→general — oracle PCP-step results (DB 1642: MZ26 unrelativized NP-hardness, no oracle model) and body-grade structural verdicts (DC 1640, DI 1644) are valued in a formal theory, NOT general slot (ii). QUESTION: what precisely separates a body-grade/oracle result from a general-grade receipt — is it a type barrier (formal-theory-valued) or just an unbuilt lift? Per object actor/currency/anchor, never averaged. FENCES: oracle result valued in a formal theory is NOT slot (ii); a named lift is a LEAD not receipt; NOT FOUND/NOT SEARCHED never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: BODY-GENERAL-BARRIER-CLASSIFIED-IN-OPENED-SOURCES with the separation named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: DB 1642 [MZ26 unrelativized only], DC 1640 [body-grade verdict], DI 1644 [conditional optimality], Run 1593, threads ledger 1651 [T3], route ceiling.
+- ANALOGUE: a proof valid inside a model but not about the world - the gap is the valuation, not the proof [actors / currency / anchor = body/oracle results / valuation / the bar].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the body→general separation alone.
+- Atom hoped for: a classification with named gap or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_dw_body_general.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM DX - thread T3d: the PASS-5 / wrong-grade terminus (grade vs nature)
+
+- DECIDES: WATSON pass on ONE crossing. THIS ROOM: the terminus grade — C5's finding (Run 1650 §3): a Pessiland conditional OWF PASSES PASS-5 (terminates at OWF) but fails slots (ii)/(iii) and PASS-1..4; the defect is wrong GRADE/nature, not wrong terminus. QUESTION: does the PASS-5/wrong-grade distinction generalize — i.e. are there other receipts that pass the terminus filter yet fail on grade, and what grades do they fail at? Per object actor/currency/anchor, never averaged. FENCES: a filter pass is not a verdict (Fig 9 :60); conditional OWF is not slot (ii); NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: PASS5-GRADE-DISTINCTION-ASSESSED-IN-OPENED-SOURCES with per-receipt grade; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1650 §3 [PASS-5 precision], Run 1566 [five-attribute filter: PASS-5 terminates at OWF/P!=NP], DI 1644 [conditional receipt grading], threads ledger 1651/1658 [T3 + standing exclusion], route ceiling.
+- ANALOGUE: a ticket valid for the right destination but the wrong class - the filter is not the verdict [actors / currency / anchor = conditional receipts / grade / the distinction].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the PASS-5/wrong-grade distinction alone.
+- Atom hoped for: a per-receipt grade map, never a receipt.
+- Artifact: `papers/room_dx_pass5_grade.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
