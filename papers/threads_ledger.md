@@ -65,6 +65,12 @@ No thread above is a receipt, a slot fill, a grade change, or a P/NP claim. The 
 - **Priority and cost annotations** (review): T3 = priority pull (organizes the whole queue — grade crossing, not co-presence); T8 = safest pull (concrete buildable target: price actions at a named crossing); T6 = cheapest pull (a ready-made room: DH full URL audit, already scoped); T1 = expensive (differing-closure frame search); T2/T4/T5/T7/T10 = medium. Costs are ratings, not prices (no unit/count/arithmetic) — a pull still needs a priced room registration.
 - **T1 ↔ T2 adjacency.** T1 (one unsupplied structure) and T2 (repair dependency cycle) are two views of one thing: T1 is the object, T2 is the dependency among its repairs. Kept separate for navigation (Fig 14 :120); pulling either must re-open the other as PRIOR CASE.
 
+## 6. T1 stamp correction (Run 1657)
+
+- DP 1656 revised the T1 convergence: **ONE POOL CONFIRMED** (Fig 2 :40) but **ONE NAMED SHAPE RELEASED**. F4 names a cross-kind bond (NAMED NOT EXHIBITED); G9 is two DISTINCT READINGS (temporal CK Q2 carrier vs simultaneity F4 bond); I1-I2 is a distinct provenance object (not a bond); J1 is five distinct non-composing closures (the "one standing bond" reading is false there).
+- **T1 now survives MUST REMAIN TRUE only as one-pool convergence of descriptions.** The "one named-not-exhibited structure" reading is WITHDRAWN - it was a bundle erasing type distinctions (BUNDLE-ERASURE applied to the convergence label itself, Fig 14 :120). The cross-kind bond remains a LEAD in F4's rows (CL/CO/CQ), but it is NOT established as one object spanning candidates.
+- Pull condition revised: only a **kernel build** is receipt-bearing for the bond; a differing-kind frame remains the named search direction (DO/DM/DN all NOT FOUND). T2 re-opened as PRIOR CASE (adjacency held).
+
 ## 5. Method rules (not pullable threads)
 
 - **T9 — granularity as the self-correcting instrument.** Per-object verification caught five wrong stamps, stale-write drift, misattribution, scope overreach. MUST REMAIN TRUE as PROCESS only; not reach, not a room. Standing rule: group for navigation, never for verdict.

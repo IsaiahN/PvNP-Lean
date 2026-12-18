@@ -33,7 +33,7 @@ Grading of that would-be object (Run 1587, verbatim): **eight slots fail (ii)/(i
 
 1. **The general-grade premise / slot (ii)** — the unfilled universal-and-proved condition on one Q (CH 1607 seven parts, BO 1590 eight fields). Formally open; the atom stays **OWED**.
 2. **Priced actions (R1/R2/R3)** — the unpriced action coordinate; a named but unpaid price (candidate 3 taxonomy).
-3. **The cross-kind identity bond** — a **LEAD**, a named target with a kernel-build gap (identity/cross-kind bond row + joining state, from CL/CO/CQ and the convergence findings). NAMED NOT EXHIBITED; not a finding, not a receipt; changes no grade.
+3. **The cross-kind identity bond** ? a **LEAD** named in F4 rows (CL/CO/CQ) with a kernel-build gap; NAMED NOT EXHIBITED. **Stamp correction (Run 1657):** DP 1656 revised the cross-candidate "one bond" convergence ? it was a bundle; the bond is NOT established as one object spanning candidates (G9 distinct readings, I1-I2 provenance object, J1 five distinct closures). It survives as a LEAD in F4 only. Not a finding, not a receipt; changes no grade.
 
 ## 5. Accumulated break taxonomy (distinctions, not receipts)
 
