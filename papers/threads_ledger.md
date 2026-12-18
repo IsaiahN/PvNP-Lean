@@ -19,13 +19,20 @@
 - Status: **MUST REMAIN TRUE** as a structural description; the reading "therefore the atom is a process" stays **POSSIBLY TRUE / UNLANDED** (CV 1629 discriminator).
 - Pull: the temporal-discriminator extension already flagged in the driver — simultaneity cycle vs temporal cycle. Not a new room yet.
 
-**T3 — Grade is the recurring break, not co-presence.** CJ's TOY control: all eight slots co-present at TOY; the break is the grade crossing. CT reproduced it inside AC⁰. C4 body-grade structural verdict. C5 wrong grade (not wrong terminus) — passes PASS-5, fails slots (ii)/(iii). C2's C4 residuals are grade/terminus-shaped, not stage-shaped. Forcing: 1613, 1625, 1640, 1644, 1645, 1650 §3.
-- Status: **MUST REMAIN TRUE** across many independent rows.
-- Pull: price the grade crossing itself rather than hunt more objects; a room that asks what general-grade carrier the TOY co-presence would need.
+**T3 — "Grade is the recurring break" LABEL RETIRED (bundle, Run 1668/1669).** Corrected: the grade crossing is a cluster of four currency gates (R-L bits / R-S space / R-W actions / CU-G5 general-grade terminus) plus two non-grade causes (G2 technique inadmissibility AW-excluded; G6 wrong terminus TC⁰ ceiling filter) separated by the valuation index (DW). Co-presence is not the recurring break; "grade" is not one thing. DU verdict: TOY→general carrier = general-grade universal audit atom as OUTWARD import (CH seven-part on ONE Q), LEAD not receipt, 1 of 6 candidates. PASS-5 (DX) is a SEPARATE gate, not coupled to grade — R3-R7 pass PASS-5+PASS-4 and die on nature; wrong-grade ≠ wrong-terminus not established. Forcing: 1613, 1625, 1640, 1644, 1645, 1650 §3, 1664-1667.
+- Status: **MUST REMAIN TRUE** as a cluster (four gates + two non-grade causes + valuation index), NOT as a single "grade break"; co-presence NOT the recurring break; carrier LEAD.
+- Pull: price the individual currency gates rather than "the grade crossing"; DU names the one carrier (audit atom) as the OUTWARD import spec.
+- **Sixth bundle correction** (T1 shape / T3 grade / C1 premises / C2 tests / C3 unit-short / C5 not-closed): bundled labels systematically hide type distinctions; per-object unbundling corrects them — PROCESS finding, not reach.
 
 **T4 — Named is not paid; spec is not receipt.** C1 spec gain not receipt; C3 toll NAMED not PAID; C5 discharge condition named not met, close not a receipt; C4 conditional OWED not receipt. Forcing: 1621, 1622, 1638, 1639, 1646, 1649, 1650.
 - Status: **MUST REMAIN TRUE** as stamp discipline (this corrected five wrong stamps).
 - Pull: a kernel build on one named target, closing either PAID or NOT BUILT — the only way to turn a LEAD into a receipt or a definitive negative.
+- **Charter clarifications (Run 1669, before rooms land — review accepted):**
+  - **Four named build targets:** DY = cross-kind **bond seat** facsimile (F4 shape: F→w + Vars(z)≡X + joining state); DZ = **universal-check seat** facsimile (non-producing verifier over a bounded class); EA = **two-currency price seat** facsimile (bits+actions unsummed, no-scalarization); EB = **build-obstacle audit** for unattempted named targets (priced designed pad CX / externalGrounding CW / general audit atom DU).
+  - **Build-feasibility anchors:** the corridor has built TOY facsimiles to clean axiom grade before — ZkShapeSpec (Run 1528, OLEAN BF8703D9) and FacsimileReceipt (Run 1568, OLEAN 5E9A4338); the Lean toolchain is PvNP-Lean/lean; the targets have TOY-grade specifications (well-typed builds). Builds are well-posed at TOY grade only.
+  - **NOT BUILT ≠ NOT FOUND (distinct epistemic states):** NOT BUILT = "we attempted the build; it did not close" (a stronger negative — may indicate unbuildability at TOY grade, a finding about the target); NOT FOUND = "we searched; did not find" (search failure). Never conflate.
+  - **PAID carries the axiom profile:** a PAID verdict names the axioms used (e.g. [propext], [propext, Quot.sound]) and records 0 sorryAx. PAID without a named axiom audit is not a clean receipt.
+  - **Two-grade fence, positive form:** a PAID TOY receipt is a TOY-grade landing, stamped TOY; it does NOT fill slot (ii) and does NOT cross the grade. The prohibition "never the general atom" is secondary to this positive stamp.
 
 **T5 — Two-level law/price structure (conditional theorem + contingent premises).** Named in C3 (Run 1639), recurred in C5 (DI's conditional optimality unless NP ⊆ coAM, Run 1644). Forcing: 1639, 1644, 1649 J5.
 - Status: **MUST REMAIN TRUE** as a reusable diagnostic; its application to other binds **POSSIBLY TRUE**.
