@@ -912,7 +912,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: Euler binary representation + Jacobi symbol / Solovay-Strassen against the atom's seats.
 - Atom hoped for: a correct classification into representation / per-instance-check / universal-bound, or a lead against the declared ceiling.
 - Artifact: `papers/room_bu_euler_jacobi_seats.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1596): EULER BINARY / JACOBI-SOLVAY-STRASSEN SEAT ANCESTORS - Euler = representation-seat ancestor, Jacobi/SS = per-instance-check-seat ancestor; both fail slot (ii)+PASS-5, NOT the atom; declared ceiling held, NOT FOUND never ABSENT.
 
 ## Common rules (kept intact across all four rooms)
 
