@@ -22,7 +22,8 @@
 
 ## 3. T5 thread status (updated)
 
-- The two-level schema is **DEFINED and usable** as a filter (Layer T / Layer P / proof-status criterion, with the "never a universal" fence load-bearing).
+- The two-level schema is **DEFINED as a TEST, not a description** (Run 1678 ED): given a bind, ask "is the floor a conditional theorem (Layer T, proved GIVEN premises) whose premise list (Layer P) is enumerated/scoped/named/price-carrying, listed-not-derived, never a universal?" — criterion = PROOF STATUS, expressed as three checks. It is decidable when the premises are explicitly stated; ED fixed the test so EE/EF/EG could apply it identically (DA clean fit, DI strain flagged and kept side by side, never smoothed).
+- **The three applications are ONE evidence pool, not three independent confirmations.** EE/EF/EG apply the same diagnostic to the same corridor's standing open objects from one record; their agreement (none qualified) is internal structure of one pool, not three lines of evidence. The R1 "price list" finding is especially fenced: a price list is not a receipt, and "the slot is a price list" does not fill the slot.
 - Its application to the three standing open objects returned: R1 non-decomposition, R2 namable-non-qualifying, R3 shape-but-unchanged. **No standing object's status moved** — slot (ii) unfilled, actions UNPRICED, R3 OWED.
 - The diagnostic is a **reusable discriminator**, not a receipt generator; its value is separating genuine two-level binds from failures wearing a two-level costume.
 
