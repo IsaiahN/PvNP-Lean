@@ -1681,7 +1681,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the PRICE break definition alone.
 - Atom hoped for: a three-way criterion, never a receipt.
 - Artifact: `papers/room_en_price_definition.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1687): PRICE-BREAK-DEFINED - T7a; three-way G/C/P partition, PRICE break face not provenance; no claim.
 
 ## ROOM EO - thread T7b: CAP-BY-COORDINATE — is it a PRICE break or a distinct face?
 
@@ -1717,7 +1717,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the two-kind taxonomy table alone.
 - Atom hoped for: a consolidated table, never a receipt.
 - Artifact: `papers/room_eq_taxonomy_consolidation.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1688): BREAK-TAXONOMY-CONSOLIDATED - T7d; two-kind table, CAP provisional pending EO, kinds stay split; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
