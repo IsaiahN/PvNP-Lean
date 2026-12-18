@@ -1093,7 +1093,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the phase/transition reading as a type-level hypothesis over the seven facets.
 - Atom hoped for: the H-PT prediction + falsifiers + substrate requirement stated, and a NEITHER-CONFIRMED-NOR-REFUTED verdict; never a receipt.
 - Artifact: `papers/room_ck_phase_transition.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1617): H-PT UNBUNDLED - composite verdict retired; five separate verdicts Q1-Q5 + specific compounds; slot (ii) unfilled, heuristic not premise/receipt; CJ left as prediction; no claim.
 
 ## ROOM CL - premise a1-i: the F-to-w composition bond (trapdoor alignment, unbundled)
 
