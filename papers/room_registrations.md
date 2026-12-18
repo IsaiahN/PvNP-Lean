@@ -1333,7 +1333,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the HN26 two-version pin and its provenance alone.
 - Atom hoped for: the pin disposition per object or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_dh_hn26_pin.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1648): HN26-PIN-PROVENANCE-CONFIRMED - ONE closure; pin Revision #1 l^{1-o(1)}, original flawed-5.10 superseded; contamination NOT FOUND (full audit NOT SEARCHED); ECCC note version-ID sufficient not theorem cert; no claim.
 
 ## ROOM DI - candidate 5b: hardness-side obstruction 1 - the coAM / NP within coAM wall
 
