@@ -1671,6 +1671,54 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_ek_scope_nuance_face.md`.
 - Status: BANKED (Run 1682): SCOPE-NUANCE-FACE-CLASSIFIED - T6d; third provenance coordinate domain, SCOPE-STAMP TEST, PROVENANCE-not-BREAK, NO prior verdict changed; no claim.
 
+## ROOM EN - thread T7a: PRICE break definition — named-but-unpaid toll, distinct from GRADE/CO-PRESENCE
+
+- DECIDES: WATSON pass on ONE question — define the PRICE break precisely before screening. Banked definition (C3 H3, Run 1639): a PRICE break is a toll that IS NAMED (the gap and cost identified) but NOT PAID (no kernel-checked receipt incurs it) — distinct from GRADE (object absent at general grade) and CO-PRESENCE (present but not co-present). TASK: fix the three-way criterion with a per-object test — what evidence licenses "grade break" vs "co-presence break" vs "price break"? Per object actor/currency/anchor, never averaged. FENCES: a definition is a filter not a verdict; T6 split — PRICE is a BREAK face (lowers object verdict via unpaid toll), NOT a PROVENANCE face (re-addresses search); NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: PRICE-BREAK-DEFINED-OR-NOT-IN-OPENED-SOURCES with the three-way criterion; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1638 H3 [PRICE defined], Run 1639 [stamp corrections], CJ 1613 [grade/co-presence taxonomy], synthesis T6 1685 [break vs provenance faces], threads ledger 1651 [T7], route ceiling.
+- ANALOGUE: three reasons a door stays shut - no key exists (grade), key exists elsewhere (co-presence), key is priced but unpaid (price) [actors / currency / anchor = bind / break kind / the toll].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the PRICE break definition alone.
+- Atom hoped for: a three-way criterion, never a receipt.
+- Artifact: `papers/room_en_price_definition.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM EO - thread T7b: CAP-BY-COORDINATE — is it a PRICE break or a distinct face?
+
+- DECIDES: WATSON pass on ONE adjacent face — CAP-BY-COORDINATE from C5 (DJ 1645, synthesis 1649 J4): the AGGM cap binds at the nonadaptive coordinate, adaptivity is a genuine coordinate change but necessary-not-sufficient (supplies no member). TASK: is cap-by-coordinate a PRICE break (a named-but-unpaid toll at a coordinate) or a distinct break kind — and does T6's break/provenance split change its classification? Per object actor/currency/anchor, never averaged. FENCES: cap-by-coordinate is not an impossibility; a coordinate change is not a receipt; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: CAP-BY-COORDINATE-CLASSIFIED-IN-OPENED-SOURCES with per-object kind; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: DJ 1645 [AGGM cap nonadaptive coordinate], synthesis 1649 J4, Run 1638 [PRICE third category], synthesis T6 1685 [break/provenance split], threads ledger 1651 [T7], route ceiling.
+- ANALOGUE: a tool banned only in left-handed use - is the ban a price of switching hands, or its own rule [actors / currency / anchor = nonadaptive coordinate / cap / the face].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: cap-by-coordinate classification alone.
+- Atom hoped for: per-object classification, never a receipt.
+- Artifact: `papers/room_eo_cap_coordinate.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM EP - thread T7c: generalization screen — do other binds show PRICE breaks?
+
+- DECIDES: WATSON pass on ONE question — screen the banked binds for PRICE breaks beyond the ones already classified (candidate 3 exits named-but-unpaid; candidate 5 instrument termini). TASK: for each named bind not already stamped PRICE (e.g. the field lineages BX/BY/BZ, the C4 tests, the premise gaps CI, the HN26 closures), does it fail at a NAMED-UNPAID toll (price break), at grade, or at co-presence? One row per bind, never averaged — the point is to test whether "grade/co-presence exhaustive" is false. FENCES: a screen is a filter not a verdict; BUNDLE-ERASURE — do not stamp a bind PRICE just because a cost was mentioned (the toll must be named AND unpaid AND load-bearing); NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: PRICE-BREAK-SCREEN-COMPLETE-IN-OPENED-SOURCES with per-bind classification; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1638 [PRICE third category], CX/CY/CZ 1634-1637 [named-unpaid exits], DL 1647 [instrument termini], CJ 1613 [grade/co-presence], synthesis T6 1685, threads ledger 1651 [T7], route ceiling.
+- ANALOGUE: re-checking old case files under a new category - which cases were actually unpaid tolls, not missing objects [actors / currency / anchor = banked binds / break kind / the toll].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: PRICE-break occurrence across other banked binds alone.
+- Atom hoped for: per-bind classification, never a receipt.
+- Artifact: `papers/room_ep_price_screen.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM EQ - thread T7d: taxonomy consolidation — break faces vs provenance faces, final table
+
+- DECIDES: WATSON pass on ONE deliverable — consolidate the two-kind taxonomy (from T6's split and T7's PRICE definition) into a single table a future room can cite: BREAK faces (GRADE, CO-PRESENCE, PRICE, + CAP-BY-COORDINATE if classified as break in EO) that LOWER an object verdict, vs PROVENANCE faces (MISATTRIBUTED TARGET, VERSION-DRIFT, SCOPE-NUANCE) that RE-ADDRESS a search with verdicts unchanged; plus the type distinctions (form≠price, filter≠carry, asymmetry≠scalar, law/price two-level, fraction≠toll). Per face actor/currency/anchor, never averaged. FENCES: a taxonomy is a filter not a verdict; consolidation must NOT re-merge the kinds T6 split; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: BREAK-TAXONOMY-CONSOLIDATED-IN-OPENED-SOURCES with the two-kind table; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: synthesis T6 1685 [break/provenance split], Run 1639 [six bundle corrections], synthesis 1649 [taxonomy +3 faces], final state 1650 §5, threads ledger 1651/1658 [T7], EO [cap classification], route ceiling.
+- ANALOGUE: a catalog with two shelves - defects in the object vs defects in the label; do not shelve a label-defect as an object-defect [actors / currency / anchor = faces / kind / the table].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the two-kind taxonomy table alone.
+- Atom hoped for: a consolidated table, never a receipt.
+- Artifact: `papers/room_eq_taxonomy_consolidation.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
