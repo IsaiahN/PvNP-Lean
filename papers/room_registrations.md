@@ -1357,7 +1357,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the AGGM cap coordinate + adaptive route alone.
 - Atom hoped for: the cap-coordinate disposition + OWED route or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_dj_aggm_cap.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1645): AGGM-CAP-COORDINATE-CONFIRMED-ROUTE-OWED - ONE closure; cap binds nonadaptive coordinate, adaptivity necessary not sufficient supplies no member; route STILL OWED, OBS-1/OBS-2 + bridge absent; closing only Pessiland exclusion; no claim.
 
 ## ROOM DK - candidate 5d: algorithm side 1 - the sigma_1 no-OWF approximator (Run 1440 OWED)
 
