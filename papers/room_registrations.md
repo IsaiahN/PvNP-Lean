@@ -1287,6 +1287,42 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_da_offset_floor.md`.
 - Status: BANKED (Run 1635): OFFSET-FLOOR-ARITHMETIC-NOT-DISCHARGED - two-sided: conditional theorem discharged (given UNITS>=1, SUM(dk)>=0), contingent not discharged (enumerated price rows); tight-at-3 reachable only by PRICE break (CX/CY) both NOT FOUND NOT PAID; scoped to opened accounting; no claim.
 
+## ROOM DB - candidate 4a: F-1, MZ26 star-projection hardness at O (body NOT SEARCHED)
+
+- DECIDES: WATSON pass on ONE failure from Run 1593's PCP-step-at-O close. F-1 verbatim: 'no source states MZ26 star-projection hardness at O under h^O at sigma1 (MZ26 body NOT SEARCHED)'. TASK: open the MZ26 body (real source, document pass) and ask whether the star-projection step carries hardness at Wee's O under the h^O convention at sigma_1. This is the one explicitly NOT SEARCHED body behind the named-not-opened face since Run 1549 - the closest thing in the corridor to an unopened decisive source. If opened, report per-object with verbatim quote + author/venue/year; if the fetch fails, status NOT SEARCHED never ABSENT. FENCES: an oracle result valued in a formal theory is NOT general slot (ii); killing the PCP horn does NOT kill RelCor 1.4 (Run 1593 fence); NOT FOUND never ABSENT, NOT SEARCHED never ABSENT, two grades never merged, no P/NP claim, no circuit bound banked (route ceiling), kernel arbiter. HONEST CEILING before search: MZ26-STAR-O-NOT-FOUND-IN-OPENED-SOURCES with the body-status named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass; open the MZ26 primary if reachable; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1593 [F-1 MZ26 body NOT SEARCHED, S1-S6 unbundling], Run 1549 [Room AC cap-coordinate named, Stage 2 OWED], Runs 1444/1448 [h^O convention, Prop P PSPACE-easy at sigma1], route ceiling.
+- ANALOGUE: the one unread page in a closed file - the page may decide the question, or may say nothing; opening it is the whole task [actors / currency / anchor = MZ26 body / star-projection hardness / the O-coordinate].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the MZ26 star-projection step at O alone.
+- Atom hoped for: a per-object body-grade verdict or NOT SEARCHED; never a receipt.
+- Artifact: `papers/room_db_mz26_star_o.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM DC - candidate 4b: F-2, Chiesa-Liu transfer mechanisms at O
+
+- DECIDES: WATSON pass on ONE failure from Run 1593. F-2 verbatim: 'Chiesa-Liu do have transfer-shaped results but at body grade all three fail to reach O: robustness needs closeness to uniform (defeated by Wee's fixed PSPACE oracle), monotonicity needs O to contain R in Def 9's sense (impossible, supp(R) full function space, O structured tuple), conditioning runs the wrong direction; non-transfer also unproved'. TASK: unbundle the three mechanisms - robustness / monotonicity / conditioning - into three per-object tests, ask whether any one survives at Wee's O, and whether the 'non-transfer also unproved' face is a separate open question. Per object actor/currency/anchor, never averaged. FENCES: body-grade failure is NOT a universal impossibility (Run 1593: possibly true not held); killing the PCP horn does NOT kill RelCor 1.4; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: CHIESA-LIU-MECHANISMS-NOT-O-REALIZABLE-IN-OPENED-SOURCES with each mechanism's obstruction named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass; banked body readings cited, opened primaries only if needed; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1593 [F-2 three mechanisms, non-transfer unproved, CL not transferred possibly true not held], Chiesa-Liu ITCS 2020 [Thms 2/5, robustness, monotonicity Def 9, conditioning], Wee TCC 2006 [4-component O], route ceiling.
+- ANALOGUE: three keys that fit a similar lock - each fails for a different reason (wrong tolerance, wrong shape, turned the wrong way) [actors / currency / anchor = robustness/monotonicity/conditioning / transfer validity / Wee's O].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the three Chiesa-Liu transfer mechanisms at O alone.
+- Atom hoped for: three per-mechanism verdicts or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_dc_chiesa_liu.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM DD - candidate 4c: Stage 2 / RelCor 1.4 status after the PCP-horn close
+
+- DECIDES: WATSON pass on ONE question from Run 1593. Verbatim: 'Stage 2 stays OWED; F-1/F-2/F-3 none fired; no lead' and the fence 'killing PCP horn does not kill RelCor 1.4'. TASK: with the PCP horn closed negative, what is the exact remaining status of Stage 2 and of the relativized Corollary 1.4 - i.e. does the corridor's OWED row (Run 1449: 'a relativized Corollary 1.4 at O - an O-relativizing average-case reduction DistNP^O not within HeurBPP^O => GapLearn^O at sigma1 not in HeurBPP^O') survive the PCP-horn close unchanged, or does the close propagate? Per object, actor/currency/anchor, never averaged. FENCES: a conditional/OWED row is not a receipt; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: STAGE2-RELCOR-STATUS-CONFIRMED-OWED-IN-OPENED-SOURCES with the surviving row named; no existence/impossibility, no lead. A = B -> do not run it.
+- HOURS: one document/source pass over banked rows; no new source needed; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1593 [Stage 2 OWED, PCP horn closed, fence], Run 1449/1450 [RelCor 1.4 OWED, relativizing route open], Run 1549 [Room AC cap-coordinate named], Run 1448 [Prop P], route ceiling.
+- ANALOGUE: one wing of a building condemned - does the rest of the structure still stand, or is its support the same one? [actors / currency / anchor = PCP horn / Stage 2 + RelCor 1.4 / the surviving OWED row].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the Stage-2 / RelCor-1.4 status after the PCP-horn close alone.
+- Atom hoped for: the surviving OWED row with its price, or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_dd_stage2_relcor.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
