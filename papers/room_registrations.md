@@ -1323,6 +1323,66 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_dd_stage2_relcor.md`.
 - Status: BANKED (Run 1641): STAGE2-RELCOR-STATUS-CONFIRMED-OWED - PCP-horn close does NOT propagate; RelCor 1.4 OWED survives unchanged, price sharpened; Stage 2 idea-gated; no claim.
 
+## ROOM DH - candidate 5a: the HN26 pin/provenance trap (two versions, which one is banked)
+
+- DECIDES: WATSON pass on ONE component of Run 1587's factor-gap close - the INSTRUMENT + PROVENANCE TRAP. Verbatim: 'ECCC's default /report/2026/052/download serves the ORIGINAL (?/polylog?, ?=?(1), flawed Lemma 5.10); the banked pin is Revision #1 (23 Jun 2026) at /report/2026/052/revision/1/download (?^{1-o(1)}, ? sufficiently large constant); both versions registered side by side with ECCC's own Changes to previous version note'. TASK: re-examine the two-version situation per object - which version's factor is the corridor's actual referent, does the flawed-lemma original contaminate any banked row that used the easy default URL, and is the 'Changes to previous version' note sufficient provenance? Per object actor/currency/anchor, never averaged. FENCES: a provenance correction is not a new finding about the gap; route ceiling (Atserias-Muller terminus is circuit-LB, not a close); closing gives only Pessiland's exclusion (conditional OWF, NOT slot ii/iii); NOT FOUND never ABSENT, two grades never merged, no P/NP claim, kernel arbiter. HONEST CEILING before search: HN26-PIN-PROVENANCE-CONFIRMED-IN-OPENED-SOURCES with the two versions and their factors named; no existence/impossibility, no gap close. A = B -> do not run it.
+- HOURS: one document/source pass over the two registered versions + banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1587 [two-version trap, flawed Lemma 5.10 original vs Revision #1], Run 1548 [R3 exhibit-side face named OPEN], route ceiling.
+- ANALOGUE: a book with two printings where the errata changes the headline result - which printing is on the shelf decides the claim [actors / currency / anchor = original vs Revision #1 / the factor exponent / ECCC's version note].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the HN26 two-version pin and its provenance alone.
+- Atom hoped for: the pin disposition per object or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_dh_hn26_pin.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM DI - candidate 5b: hardness-side obstruction 1 - the coAM / NP within coAM wall
+
+- DECIDES: WATSON pass on ONE obstruction: the coAM / NP subset coAM wall (Run 1587 hardness side). Verbatim: 'NP-hardness at l/polylog l [Thm 1.8] ... coAM at C*l [Thm 1.9] ... lower end OPTIMAL UP TO o(1) unless NP is contained in coAM'. TASK: is the lower-end factor optimal up to o(1) unless NP within coAM, and does any opened source close the coAM squeeze without that collapse? Per object actor/currency/anchor, never averaged. FENCES: coAM wall is a route ceiling, not a close; closing gives only Pessiland's exclusion (conditional OWF, NOT slot ii/iii); NOT FOUND never ABSENT, two grades never merged, no P/NP claim, no circuit bound, kernel arbiter. HONEST CEILING before search: COAM-WALL-NOT-CROSSED-IN-OPENED-SOURCES with the squeeze named; no existence/impossibility, no gap close. A = B -> do not run it.
+- HOURS: one document/source pass over banked rows; opened primaries only where ambiguous; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1587 [coAM NP-subset-coAM wall], Run 1431 [coAM squeeze, optimal up to o(1) unless NP in coAM], Runs 1449/1451, route ceiling.
+- ANALOGUE: a vise whose two jaws are proved positions - the gap can shrink only if one jaw moves, which needs a collapse [actors / currency / anchor = NP-hardness lower jaw / coAM upper jaw / the factor].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the coAM squeeze alone.
+- Atom hoped for: a per-object disposition or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_di_coam_wall.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM DJ - candidate 5c: hardness-side obstruction 2 - Thm 1.12 AGGM cap / adaptive route
+
+- DECIDES: WATSON pass on ONE obstruction: Thm 1.12 parametric-honest nonadaptive GapLearn -> coAM cap (Run 1587). Verbatim: 'HN26 Thm 1.12 [parametric-honest nonadaptive GapLearn -> coAM]; HN26 reductions are ALL NONADAPTIVE ... their non-black-box one is still coAM-capped after a description-restricted AGGM adaptation; HN26 section 1.3 NAMES adaptive reductions as the viable path; BT06 adaptive case OPEN; HMX10 O(1)-round adaptive -> coNP within AM'. TASK: does the AGGM cap bind only at the NONADAPTIVE coordinate (so adaptivity/code-access is a genuine coordinate change), and is the adaptive-honesty route still OWED? Per object actor/currency/anchor, never averaged. FENCES: an OWED route is not a receipt; AGGM cap by coordinate is not an impossibility; closing gives only Pessiland's exclusion; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: AGGM-CAP-COORDINATE-CONFIRMED-ROUTE-OWED-IN-OPENED-SOURCES with the coordinate named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass over banked rows; opened primaries only where ambiguous; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1587 [Thm 1.12 AGGM cap], the Thm 1.12 read [nonadaptive all, adaptive open, BT06/HMX10 caps at OTHER coordinates], route ceiling.
+- ANALOGUE: a tool banned only in left-handed use - the ban is on the coordinate, not the tool [actors / currency / anchor = nonadaptive vs adaptive / the cap / the GAM factor].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the AGGM cap coordinate + adaptive route alone.
+- Atom hoped for: the cap-coordinate disposition + OWED route or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_dj_aggm_cap.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM DK - candidate 5d: algorithm side 1 - the sigma_1 no-OWF approximator (Run 1440 OWED)
+
+- DECIDES: WATSON pass on ONE component: the sigma_1 approximator under NO OWF, Run 1440 standing OWED. Verbatim: 'the no-OWF approximator at sigma_1 is Run 1440 standing OWED'; and Run 1440: 'OWED - a sigma_1 approximator under NOT OWF [equivalently a polylog improvement]'. TASK: is the sigma_1 no-OWF approximator still OWED, and what exactly would discharge it (the polylog improvement at l^{1-o(1)})? Per object actor/currency/anchor, never averaged. FENCES: an OWED item is not a receipt; under NOT OWF GapLearn in HeurBPP at O(l) is HELD; closing gives only Pessiland's exclusion; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: SIGMA1-APPROXIMATOR-STILL-OWED-IN-OPENED-SOURCES with the discharge condition named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass over banked rows; opened primaries only where ambiguous; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1440 [sigma_1 approximator OWED, polylog improvement, HELD rows], Run 1587 [algorithm-side OWED], Run 1431 [Pessiland exclusion only], route ceiling.
+- ANALOGUE: a step still missing one rung - the rung is named, the step is not taken [actors / currency / anchor = sigma_1 approximator / polylog factor / the OWF absence].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the sigma_1 approximator alone.
+- Atom hoped for: the OWED disposition + discharge condition or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_dk_sigma1_approx.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM DL - candidate 5e: algorithm side 2 - improvement-instrument termini (circuit-LB / sparse-NP forall)
+
+- DECIDES: WATSON pass on ONE component: 'every improvement instrument lands at a circuit lower bound / sparse-NP forall' (Run 1587). TASK: for each NAMED improvement instrument in the banked rows (hardness magnification: Chen-Jin-Williams FOCS 2019; Hirahara FOCS 2018 / Watanabe 2020; Hirahara-Ogitsuka APPROX/RANDOM 2026; Dumer-Micciancio-Sudan FOCS'99; Moshkovitz ISAAC 2023 - all cited from Run 1431, NOT re-screened as reach), record its TERMINUS and test whether any lands somewhere other than a circuit lower bound / sparse-NP forall. One row per instrument, never averaged. FENCES: a circuit-LB terminus is a route ceiling, not a close; instruments cited not re-run as reach; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: IMPROVEMENT-INSTRUMENT-TERMINI-ALL-CEILING-IN-OPENED-SOURCES with each instrument's terminus named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass over banked rows; opened primaries only where a terminus is ambiguous; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1431 [named improvement instruments + their termini], Run 1587 [every improvement instrument lands at circuit-LB / sparse-NP forall], route ceiling.
+- ANALOGUE: several roads all ending at the same closed gate - name each road's end, don't re-walk them [actors / currency / anchor = each instrument / its terminus / the circuit-LB gate].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the named improvement-instrument termini alone.
+- Atom hoped for: a per-instrument terminus table or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_dl_instrument_termini.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
