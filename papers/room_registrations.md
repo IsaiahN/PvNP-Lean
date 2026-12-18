@@ -816,7 +816,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the shared structure of nonexistence proofs and containment theorems, and what it says about the corridor's gap.
 - Atom hoped for: two banked invariant tables with takeaways, reusable as import filters.
 - Artifact: `papers/room_bm_invariant_sets.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1588): TWO INVARIANT SETS - SET A six invariants of proved nonexistence (corridor lacks general-grade containment, invariant 2); SET B seven invariants of containment theorems (Rice blocks PPT characterization, slot (ii) needs proved universal); import filters, not receipts.
 
 ## Common rules (kept intact across all four rooms)
 
