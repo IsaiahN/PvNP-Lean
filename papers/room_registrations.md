@@ -1767,6 +1767,54 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_ew_t8_scope.md`.
 - Status: BANKED (Run 1694): T8-SCOPE-RESOLVED-RESIDUAL - ET+EV RESIDUAL launch, EU SUBSUMED close (fifth-failure), T8 not rename; no claim.
 
+## ROOM FA - thread T10a: the tested propagation edges (C4 fence, C5 OWED rows) — confirm the scoped rows
+
+- DECIDES: WATSON pass on the ALREADY-TESTED propagation cases only — confirm, per edge, that a scoped close did not discharge a linked OWED row. Banked cases: C4's PCP-horn close (DD 1641: RelCor 1.4 OWED survives unchanged, price sharpened; no propagation edge because F-1/F-2 did not fire) and C5's OWED rows (DH-DL survive the factor-gap closes). TASK: per edge, restate the before/after verdict with the row that forces "no propagation" — a confirmation of tested rows, NOT a new search. Per object actor/currency/anchor, never averaged. FENCES: a confirmation is not a new finding; OWED stays OWED; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING: PROPAGATION-TESTED-EDGES-CONFIRMED-IN-OPENED-SOURCES with per-edge disposition; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: DD 1641 [RelCor survives no edge], synthesis 1643 I4-I5 [no propagation], synthesis 1649 J4, DH-DL 1644-1648 [C5 OWED rows], threads ledger 1651 [T10], route ceiling.
+- ANALOGUE: re-reading the two case files where the door stayed shut - confirm the lock, don't pick it [actors / currency / anchor = OWED rows / propagation edges / the close].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the already-tested propagation edges alone.
+- Atom hoped for: per-edge confirmation, never a receipt.
+- Artifact: `papers/room_fa_tested_edges.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM FB - thread T10b: dependency graph between ALL standing OWED rows
+
+- DECIDES: WATSON pass on ONE deliverable — map the dependency graph between the standing OWED rows (slot (ii) / atom, R1/R2/R3 priced actions, RelCor 1.4, the three open crossings, the standing premise), using only banked rows. TASK: for each ordered pair (A → B) of OWED rows, is there a banked dependence such that discharging A would grade B? One row per pair, never averaged; mark UNTESTED pairs explicitly (never ABSENT). This is the ledger's "does any close propagate anywhere?" pull, scoped to what is banked. FENCES: a graph of OWED rows is a filter, not a verdict; UNTESTED ≠ no-edge; NOT FOUND/NOT SEARCHED never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING: OWED-DEPENDENCY-GRAPH-MAPPED-IN-OPENED-SOURCES with per-pair status (tested-no-edge / tested-edge / UNTESTED); no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1650 [standing open objects], DD 1641, synthesis 1643 I4-I5, synthesis 1649, EA 1671/ET 1696 [price rows], threads ledger 1651 [T10], route ceiling.
+- ANALOGUE: drawing the wiring diagram between unpaid accounts - which payment would clear which other account [actors / currency / anchor = OWED rows / dependency edges / the grades].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the OWED-row dependency graph alone.
+- Atom hoped for: per-pair status map, never a receipt.
+- Artifact: `papers/room_fb_owed_graph.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM FC - thread T10c: does a PAID TOY receipt propagate to any general OWED row?
+
+- DECIDES: WATSON pass on ONE specific propagation question — the only PAID receipts in the thread are TOY-grade (DY 1672 bond seat, EA 1671 price seat; both re-derivations, TOY stamped). TASK: does either PAID TOY receipt discharge, sharpen, or leave unchanged any general-grade OWED row (slot (ii), priced actions R1/R2/R3, the bond)? Apply the positive two-grade fence (1669): a PAID TOY landing is stamped TOY, fills no slot, crosses no grade. Per object actor/currency/anchor, never averaged. FENCES: TOY PAID ≠ general receipt; a sharpening is not a discharge; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING: TOY-PAID-PROPAGATION-ASSESSED-IN-OPENED-SOURCES with per-row effect (none / sharpened / discharged); no existence/impossibility, no general crossing. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: DY 1672 / EA 1671 [PAID TOY], Run 1669 [positive fence], synthesis T4 1674/1680 [re-derivations one fact], Run 1650 [standing objects], threads ledger 1651 [T10], route ceiling.
+- ANALOGUE: paying a model-scale invoice - does the receipt clear any full-scale debt [actors / currency / anchor = TOY receipts / propagation / general OWED rows].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: TOY-PAID → general-OWED propagation alone.
+- Atom hoped for: per-row effect, never a general receipt.
+- Artifact: `papers/room_fc_toy_propagation.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM FD - thread T10d: universality check — is non-propagation a law or a scoped observation?
+
+- DECIDES: WATSON pass on ONE question — the ledger holds T10 "MUST REMAIN TRUE where tested; general non-propagation POSSIBLY TRUE (not universally sampled)." TASK: from the banked cases (FA tested edges, FB graph, FC TOY propagation), decide whether "closes do not propagate between OWED rows" is a scoped observation (true where tested) or a general law of the ledger's dependency structure. What would settle it (a counter-case, a theorem, or an exhaustive census)? Per object actor/currency/anchor, never averaged. FENCES: a scoped observation is not a law; POSSIBLY TRUE stays POSSIBLY TRUE unless a banked row decides it; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING: NON-PROPAGATION-UNIVERSALITY-ASSESSED-IN-OPENED-SOURCES with the scope verdict; no existence/impossibility, no law claim. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: FA/FB/FC [sibling cases — cite when landed, else PRIOR CASE as registration only], threads ledger 1651 [T10 scope], synthesis 1643/1649, route ceiling.
+- ANALOGUE: deciding whether "these locks stayed shut" is a property of these doors or of all doors - and what test would tell [actors / currency / anchor = tested closes / scope / the law].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the scope of the non-propagation observation alone.
+- Atom hoped for: a scope verdict (scoped / law / undecided), never a receipt.
+- Artifact: `papers/room_fd_universality.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
