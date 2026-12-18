@@ -1573,7 +1573,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: build-obstacle classification of unattempted named targets alone.
 - Atom hoped for: per-target obstacle class, never a receipt.
 - Artifact: `papers/room_eb_build_obstacle_audit.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1670): BUILD-OBSTACLE-CLASSIFIED - T4d; F3 pad/audit atom/general actions structurally unbuildable TOY, externalGrounding deferred facsimile, joining state deferred TOY/barred general; obstacle != receipt; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
