@@ -1117,7 +1117,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the biconditional under manufactured w alone.
 - Atom hoped for: per-direction prices or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_cm_biconditional.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1619): BICONDITIONAL-PREMISE-NOT-PRICED - ONE premise a1-ii; F=>w and w=>F both NOT PRICED, no scalar verdict; no claim.
 
 ## ROOM CN - premise a1-iii: the conformity face under z-keying (unbundled)
 
@@ -1141,7 +1141,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the alignment manufacture alone.
 - Atom hoped for: the price of identification or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_co_alignment_manufacture.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1620): ALIGNMENT-PREMISE-NOT-PRICED - ONE premise a2-i; AR2 carries no part (form-only filter), residual R1/R2/R3 named; two conditional priced forms; no claim.
 
 ## ROOM CP - premise a2-ii: the satisfaction price (unbundled)
 
@@ -1153,7 +1153,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the satisfaction price alone.
 - Atom hoped for: a corridor-frame price or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_cp_satisfaction_price.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1618): SATISFACTION-PREMISE-NOT-PRICED-IN-CORRIDOR-FRAME - ONE premise a2-ii; chain FORM != corridor PRICE; 7 objects O1-O7; no claim.
 
 ## ROOM CQ - premise a2-iii: the z-independence collision (unbundled)
 
