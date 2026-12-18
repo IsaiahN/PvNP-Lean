@@ -780,7 +780,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: PQC standardized families and their hardness reductions against the atom profile, at full body grade.
 - Atom hoped for: a named lead with slot coverage and build gap, or the scoped kill-map with NOT FOUND never ABSENT.
 - Artifact: `papers/room_bi_post_quantum.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1585): NO-PQC-ATOM-IN-OPENED-SOURCES - seven PQC families + Module-LWE reduction screened at body grade; bridge valid but premise unproved (carries no exhibit); correct Langlois-Stehle primary + citation drift registered; 2026 break claims fenced; atom OWED.
 
 ## Common rules (kept intact across all four rooms)
 
