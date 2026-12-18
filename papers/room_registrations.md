@@ -1081,7 +1081,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: failure causes across the banked analogue screens + their consistency relations.
 - Atom hoped for: a partitioned property->break table with the consistency verdict (grade-clustered / heterogeneous / co-presence-clustered), and the TOY-control explanation; never a receipt.
 - Artifact: `papers/room_cj_break_census.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1613): BREAK-CAUSE-CENSUS-CLOSED - aggregate cluster verdict DROPPED (unbundled), FOI TOY control standalone, nine per-screen per-object break tables (B1-B8), 12 specific compounds K1-K12 replacing the cluster; no atom verdict.
 
 ## ROOM CK - H-PT: the phase/transition reading of the atom, admitted as a falsifiable search heuristic
 
