@@ -1633,7 +1633,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: per-row HN26 URL version audit alone.
 - Atom hoped for: per-row version disposition, never a receipt.
 - Artifact: `papers/room_eh_url_audit.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1684): HN26-URL-AUDIT-CONFIRMED - T6a; per-row A1-A12, contamination NOT FOUND now TESTED, one stamp BEFORE/AFTER row 11273 verdict unchanged; no claim.
 
 ## ROOM EI - thread T6b: the misattributed-target face (star-projection in HN26, not MZ26)
 
