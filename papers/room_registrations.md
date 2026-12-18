@@ -840,7 +840,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the atom's typed shape and which field each closed room lacked.
 - Atom hoped for: a banked import filter (field-by-field near-miss test), NOT a receipt.
 - Artifact: `papers/room_bo_typed_gap.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1590): TYPED GAP ANALYSIS - atom as structure (Q vs Q', capture/bond/descent/check/exhibit), bond+descent load-bearing and unfilled; six field recognizers + three correctness fixes; DESCENT as the one unhunted field - SPEC/import filter not a receipt.
 
 ## Common rules (kept intact across all four rooms)
 
