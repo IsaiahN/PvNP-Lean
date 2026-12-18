@@ -1477,7 +1477,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: temporal reading of T2's coupled cycles alone.
 - Atom hoped for: per-edge sign disposition or UNLANDED, never a receipt.
 - Artifact: `papers/room_dt_t2_temporal.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1662): T2-CYCLE-DISCRIMINATOR-UNLANDED - T2d; bond-sign test before census, 2 cycles per-edge all UNLANDED both POSSIBLY TRUE, no type verdict; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
