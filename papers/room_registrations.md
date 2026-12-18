@@ -1908,8 +1908,8 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; TOY grade only; lean/ build discipline (imports first, axiom audit at file bottom, verify by OLEAN); scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
 - Closure searched: bound-separation on one folded graph alone.
 - Atom hoped for: one of three outcome stamps, never a general receipt.
-- Artifact: `papers/room_gb3_fold_bounds.md` (+ lean/ toy file named in room).
-- Status: REGISTERED / OPEN / UNBANKED.
+- Artifact: `papers/room_gb3_fold_bounds.md` (+ lean/FoldBoundsToy.lean).
+- Status: BANKED (Run 1718): FOLD-BOUND-SEPARATION-PROVED(TOY) PAID - OLEAN EFD8D2C6070145BA recompiled hash-identical, 0 choice/sorryAx; disciplines separate at depth3 witness only; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
