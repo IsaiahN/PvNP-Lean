@@ -1813,7 +1813,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the scope of the non-propagation observation alone.
 - Atom hoped for: a scope verdict (scoped / law / undecided), never a receipt.
 - Artifact: `papers/room_fd_universality.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1700): NON-PROPAGATION-UNIVERSALITY-ASSESSED - T10d; scoped observation not law, general POSSIBLY TRUE, 3 settle routes, no claim.
 
 ## Common rules (kept intact across all four rooms)
 
