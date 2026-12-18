@@ -1741,7 +1741,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: no-scalarization as the action-price obstacle alone.
 - Atom hoped for: per-coordinate price form or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_eu_no_scalarization.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: CLOSED SUBSUMED (Run 1694, pre-check EW): EF O3/O4/O7 already returned no-scalarization disposition, A=B, fifth-failure guard - room NOT run.
 
 ## ROOM EV - thread T8c: the C5 PASS-5 / price crossing (terminus filter vs currency)
 
@@ -1765,7 +1765,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: T8-vs-T5 pull overlap alone.
 - Atom hoped for: SUBSUMED or RESIDUAL verdict, never a receipt.
 - Artifact: `papers/room_ew_t8_scope.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1694): T8-SCOPE-RESOLVED-RESIDUAL - ET+EV RESIDUAL launch, EU SUBSUMED close (fifth-failure), T8 not rename; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
