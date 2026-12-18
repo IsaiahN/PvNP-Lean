@@ -1165,7 +1165,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the z-independence collision alone.
 - Atom hoped for: a route that consumes z or its per-instance price, or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_cq_z_independence.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1614): Z-INDEPENDENCE-COLLISION-NOT-RESOLVED - ONE premise a2-iii; Exit A consume z / Exit B per-instance price, both priced, W1..W6 banked non-carriers not re-screened; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
