@@ -1285,7 +1285,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the offset-floor arithmetic alone.
 - Atom hoped for: the theorem-vs-contingent classification with rows, or NOT-DISCHARGED; never a receipt.
 - Artifact: `papers/room_da_offset_floor.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1635): OFFSET-FLOOR-ARITHMETIC-NOT-DISCHARGED - two-sided: conditional theorem discharged (given UNITS>=1, SUM(dk)>=0), contingent not discharged (enumerated price rows); tight-at-3 reachable only by PRICE break (CX/CY) both NOT FOUND NOT PAID; scoped to opened accounting; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
