@@ -1827,6 +1827,54 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_ga_scope_unfinished_untouched.md`.
 - Status: BANKED (Run 1707): UNFINISHED-UNTOUCHED-SCOPE-RESOLVED - 4 RESIDUAL launch (GA-1 SLOT->R1, GA-2 c=O(1), GA-5 general-grade bridges, GA-6 GCT census), 2 SUBSUMED close (item 3 W-remake F-1/F-2, item 4 V 1526 retries) fifth-failure - no claim.
 
+## ROOM GA-1 - FB pair SLOT -> R1 (does a slot-(ii) discharge grade the price row?)
+
+- DECIDES: WATSON pass on ONE ordered OWED pair — `SLOT → R1` (FB 1701 pair 2, UNTESTED, "none banked / reverse of E8 not banked"). NAMED TEST: take a banked slot-(ii) discharge candidate and ask whether it propagates a grade to R1's priced injective one-way sharp t=2 XOR gain — measure the bracket α₂ ≤ α₁² + 1/p (GNW95; Runs 1438/1439) before and after at fixed polynomial size; a landed row removing the 1/p slack for injective f makes the pair tested-edge; a row showing the averaging step is intrinsic (Fig 1 :22) makes it tested-no-edge. NEVER use RelCor → SLOT (FB T5 tested-no-edge). FENCES: UNTESTED ≠ no-edge, NOT FOUND/NOT SEARCHED never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: SLOT-R1-PAIR-SCORED-IN-OPENED-SOURCES with status tested-edge / tested-no-edge / UNTESTED; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows & the named bracket.
+- PRIOR CASE: FB 1701/1705, GA 1707, E8 EA 1671, Runs 1438/1439, runs 1552/1553, route ceiling.
+- ANALOGUE: tracing one untraced wire in a wiring diagram [actors / currency / anchor = SLOT→R1 pair / grade propagation / FB matrix].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the SLOT→R1 ordered pair alone.
+- Atom hoped for: per-pair status, never a receipt.
+- Artifact: `papers/room_ga1_slot_r1.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GA-2 - the c = O(1) corner at general grade (AA 1535 named-not-run)
+
+- DECIDES: WATSON pass on ONE question — AA 1535 §5 named the c = O(1) corner at general grade, "bar in (q, l), NEVER a proof in α," and never ran it. What would a general-grade disposition require, and is any such receipt present in opened sources? FENCES: a designed-grade bar is not a proof in α; TOY ≠ general; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: C-O1-CORNER-SCOPED-IN-OPENED-SOURCES with a per-object disposition (named receipt requirement / tested-no-edge / OWED); no existence/impossibility, no price paid. A = B -> do not run it.
+- HOURS: one document pass over banked rows & cited AA/BGIRSV12 bodies.
+- PRIOR CASE: AA 1535, AE 1537, 1538, Run 1440, GA 1707, route ceiling.
+- ANALOGUE: checking the one constant left out of a proved family [actors / currency / anchor = c = O(1) corner / grade / bar family].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the c = O(1) corner alone.
+- Atom hoped for: per-object disposition, never a receipt.
+- Artifact: `papers/room_ga2_c_o1.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GA-5 - general-grade HN23 learning-bridges kernelization
+
+- DECIDES: WATSON pass on ONE question — 1541 landed ExtrapolationToy at clean/TOY grade ("the toy certifies the transfer edges, never the depth machinery"); 1539/1540 named the HN23 two-way bridges; 1552/1553 named the general atom not built. What EXACTLY would a general-grade kernel-checked, non-producing receipt over the HN23 bridges require, and is any such receipt present in opened sources? Per object actor/currency/anchor, never averaged. FENCES: TOY ≠ general; a spec is not a receipt; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: GENERAL-BRIDGE-RECEIPT-NOT-FOUND-IN-OPENED-SOURCES with the named requirement; no existence/impossibility, no price paid. A = B -> do not run it.
+- HOURS: one document pass over banked rows & cited HN23 bodies.
+- PRIOR CASE: 1539/1540/1541, 1552/1553, GA 1707, route ceiling.
+- ANALOGUE: pricing the full-scale invoice after a model-scale receipt cleared [actors / currency / anchor = HN23 bridges / kernel receipt grade / general atom].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: general-grade HN23 bridge receipt alone.
+- Atom hoped for: named receipt requirement, never a receipt.
+- Artifact: `papers/room_ga5_general_bridges.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GA-6 - GCT coordinate census against the four barrier closures
+
+- DECIDES: WATSON pass on ONE question — 1499 marked the GCT coordinate census NOT SEARCHED. Census GCT's multiplicity/Kronecker coordinate against {relativization, natural proofs, algebrization, bounded-relativization} and slot (ii)'s non-producing universal, per coordinate never averaged. 1414/1502/1503/1579 are other GCT work — cite, do not re-run. FENCES: NOT SEARCHED ≠ ABSENT; a census is a filter not a verdict; two grades never merged; no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: GCT-COORDINATE-CENSUS-MAPPED-IN-OPENED-SOURCES with per-cell status tested / no-data (NOT SEARCHED), never a no-edge verdict; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows & cited GCT bodies.
+- PRIOR CASE: 1499, 1414, 1502, 1503, 1579, GA 1707, route ceiling.
+- ANALOGUE: filling one column of a mostly-empty coordinate table [actors / currency / anchor = GCT coordinate / closure contact / census cells].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: GCT coordinate census alone.
+- Atom hoped for: per-cell map, never a receipt.
+- Artifact: `papers/room_ga6_gct_census.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
