@@ -864,7 +864,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: proof-valued bond × proof-valued descent composition at general grade.
 - Atom hoped for: a named proof-valued hybrid as a lead with kernel-build gap, or the scoped per-field NOT-FOUND obstruction.
 - Artifact: `papers/room_bq_proof_valued_hybrid.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1592): PROOF-VALUED-HYBRID-NOT-FOUND-IN-OPENED-SOURCES - the last untested composition; three commuting laws break at three distinct bonds (proof-map preservation / no proof-carried decrease on all PPT / produced certificates); ceiling declared so negative is expected not impossibility; atom OWED.
 
 ## Common rules (kept intact across all four rooms)
 
