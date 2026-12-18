@@ -1729,7 +1729,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: C1 action-scale pricing alone.
 - Atom hoped for: the named receipt requirement or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_et_action_scale.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1696): ACTION-SCALE-PRICE-NOT-FOUND - T8a; SAT(z) crossing, sub-SAT(z) price spec not receipt, 7-part receipt requirement NOT FOUND, no claim.
 
 ## ROOM EU - thread T8b: no-faithful-scalarization — why actions cannot be summed into bits
 
