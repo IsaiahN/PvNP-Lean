@@ -996,7 +996,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: forward dependency reconstruction of the atom from banked field lineages.
 - Atom hoped for: a named formation dependency-order + fusion point, or per-step NOT-FOUND obstructions.
 - Artifact: `papers/room_cb_forward_formation.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1603): FORWARD-RECONSTRUCTION-NOT-FOUND - dependency order capture->bond->descent->check, fusion BY x BX at Law 1, obstruction bounded handle + PPT transfer never co-present with non-produced witness; atom OWED.
 
 ## ROOM CC - backward-time reconstruction: what the atom's spec demands as its formation prerequisites
 
@@ -1008,7 +1008,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: backward prerequisite decomposition of the atom's spec.
 - Atom hoped for: the minimal necessary prerequisite set + which are unmet, or a named spec revision.
 - Artifact: `papers/room_cc_backward_prereqs.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1602): BACKWARD-RECONSTRUCTION-NOT-FOUND - minimal prereqs M1-M6 (necessary-not-sufficient), load-bearing rank bond>capture>check, spec clarification (canonical 8) NAMED NOT BANKED; atom OWED.
 
 ## Common rules (kept intact across all four rooms)
 
