@@ -1429,7 +1429,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the identity of the converged named shape alone.
 - Atom hoped for: a per-source disposition (same shape / distinct objects); never a receipt.
 - Artifact: `papers/room_dp_bond_convergence_audit.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1656): BOND-CONVERGENCE-REVISED - T1d: one pool CONFIRMED, one named shape REVISED (F4 named / G9 distinct-readings / I1-I2 provenance / J1 five closures); T1 survives only as one-pool convergence of descriptions, one-shape released; T2 PRIOR CASE; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
