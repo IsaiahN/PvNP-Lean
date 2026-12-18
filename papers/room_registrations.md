@@ -1815,6 +1815,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_fd_universality.md`.
 - Status: BANKED (Run 1700): NON-PROPAGATION-UNIVERSALITY-ASSESSED - T10d; scoped observation not law, general POSSIBLY TRUE, 3 settle routes, no claim.
 
+## ROOM GA - scoping pre-check: the unfinished and the untouched (six named items)
+
+- DECIDES: WATSON scoping pass on ONE question — triage the six named items into RESIDUAL (genuinely distinct closure, launch a room) / SUBSUMED (an existing banked row already answers it, close under fifth-failure guard) / ALREADY-DONE (its room landed, close). Items: (1) FB's UNTESTED OWED pairs — open ONE genuinely untested pair with a named test (e.g. SLOT->R1 or SLOT->RELCOR; NOT RelCor->slot(ii), which is T5 tested-no-edge); (2) the c = O(1) corner (AA 1535 named-not-run); (3) the W-remake F-1/F-2 mechanisms (1543 scoped-not-run, AD 1547 F-2 trigger registered-not-fired); (4) the three provenance library-route retries (V 1526: JCSS numbering / Grape's body / JRS 'Prop. 2' context); (5) general-grade learning-bridges kernelization (beyond 1541's clean-grade ExtrapolationToy edge); (6) GCT coordinate census (NOT SEARCHED at 1499). Per item actor/currency/anchor, never averaged. This is a scoping resolution, NOT a re-run and NOT a build. FENCES: a scoping result is not a receipt; do not re-derive banked rows; NOT FOUND/NOT SEARCHED never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: UNFINISHED-UNTOUCHED-SCOPE-RESOLVED-IN-OPENED-SOURCES with a per-item disposition; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: EW 1694 [pre-check-before-launch precedent], FB 1701+1705 [81-pair tally], 1535 AA [c = O(1) next piece], 1543 + AD 1547 [F-1/F-2 trigger], V 1526 [provenance retries], 1539/1540/1541 [learning bridges], 1414/1554/1573 [GCT], EH 1684 [URL audit done], route ceiling.
+- ANALOGUE: triaging a queue before dispatch — check what is already on the list before leaving [actors / currency / anchor = six items / banked coverage / residual].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the six-item overlap with banked rows alone.
+- Atom hoped for: per-item triage verdict, never a receipt.
+- Artifact: `papers/room_ga_scope_unfinished_untouched.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
