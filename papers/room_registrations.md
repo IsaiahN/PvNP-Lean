@@ -1899,6 +1899,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_gb2_paradox_signature.md`.
 - Status: BANKED (Run 1714): PARADOX-IN-TIME-SIGNATURE-ASSESSED - DP/DQ/DR no drift signature at landings (payment ABSENT-IN-COMPLETE-RECORD), DS NOT SEARCHED withheld; no claim.
 
+## ROOM GB-3 - folding creates the object, bounds create the families (TOY proof build)
+
+- DECIDES: WATSON build on ONE claim at TOY grade - on ONE folded static graph (state folded into nodes, priced in bits), the two imposed disciplines separate: length-bounded path reachability (P-like) disagrees with existential-branch + cheap-check acceptance (NP-like) at an explicit finite witness. BOUNDARY form, outcomes named BEFORE search: (a) FOLD-BOUND-SEPARATION-PROVED(TOY) - folded graph defined from timed histories (product construction, bits priced), same-web flattening impossible for the order-sensitive part (GB-1 cited, not re-proved), and bounds separate at a named witness by finite decide; (b) FOLD-BOUND-SEPARATION-REFUTED(TOY) - bounds coincide on the whole finite class (claim false at toy scale, landed negative with reverser); (c) FOLD-TOY-NOT-BUILT - finite obstruction receipts (DZ precedent). DEFINITIONS BEFORE SEARCH: folding = product construction W x S (re-minting, priced in bits under declared encoding, never counted as flattening); family = bound + quantifier discipline imposed on the folded graph; price protocol same as GB-1 (bits/actions unsummed, protocol stated before results). Strain: toy P-like/NP-like names are labels for the two disciplines, NOT the classes P/NP; no scope transfer to complexity classes. FENCES: TOY stamped; NOT FOUND/NOT SEARCHED never ABSENT; two grades never merged; no scalarization; no P/NP claim; route ceiling; kernel arbiter; main session independently recompiles + hash-verifies before PAID. HONEST CEILING before search: one of the three outcome stamps; no general claim. A = B -> do not run it (outcomes differ: separation proved / refuted / not built lead to different next moves).
+- HOURS: one build pass (folded-graph toy + separation decide + room artifact); failures priced.
+- PRIOR CASE: GB-1 1715 (SelectionToy, same-web non-flattening), GB-2 1714, Flattening 1495, Run 1493, CE 1606, Map 4 (site, run 1717 stamp), route ceiling.
+- ANALOGUE: one road atlas folded from route logs - the atlas is one object; speed limits per route class are what separate the families of trips [actors / currency / anchor = timed histories / bits-actions price / verdict separation].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; TOY grade only; lean/ build discipline (imports first, axiom audit at file bottom, verify by OLEAN); scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: bound-separation on one folded graph alone.
+- Atom hoped for: one of three outcome stamps, never a general receipt.
+- Artifact: `papers/room_gb3_fold_bounds.md` (+ lean/ toy file named in room).
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
