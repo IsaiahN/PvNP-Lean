@@ -1321,7 +1321,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the Stage-2 / RelCor-1.4 status after the PCP-horn close alone.
 - Atom hoped for: the surviving OWED row with its price, or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_dd_stage2_relcor.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1641): STAGE2-RELCOR-STATUS-CONFIRMED-OWED - PCP-horn close does NOT propagate; RelCor 1.4 OWED survives unchanged, price sharpened; Stage 2 idea-gated; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
