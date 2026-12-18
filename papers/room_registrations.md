@@ -1693,7 +1693,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: cap-by-coordinate classification alone.
 - Atom hoped for: per-object classification, never a receipt.
 - Artifact: `papers/room_eo_cap_coordinate.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1689): CAP-BY-COORDINATE-CLASSIFIED - T7b; distinct not PRICE, off break shelf (verdicts unchanged) provenance-adjacent filter; no claim.
 
 ## ROOM EP - thread T7c: generalization screen — do other binds show PRICE breaks?
 
@@ -1705,7 +1705,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: PRICE-break occurrence across other banked binds alone.
 - Atom hoped for: per-bind classification, never a receipt.
 - Artifact: `papers/room_ep_price_screen.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1691): PRICE-BREAK-SCREEN-COMPLETE - T7c; 13 binds screened NO new PRICE break NOT FOUND, PRICE candidate-3 context only; no claim.
 
 ## ROOM EQ - thread T7d: taxonomy consolidation — break faces vs provenance faces, final table
 
