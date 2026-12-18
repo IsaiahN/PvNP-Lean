@@ -1309,7 +1309,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the three Chiesa-Liu transfer mechanisms at O alone.
 - Atom hoped for: three per-mechanism verdicts or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_dc_chiesa_liu.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1640): CHIESA-LIU-MECHANISMS-NOT-O-REALIZABLE - F-2 unbundled: T1/T2/T3 each FAIL body grade / POSSIBLY TRUE at O + N4 non-transfer POSSIBLY TRUE; body-grade verdict not impossibility, one pool, no claim.
 
 ## ROOM DD - candidate 4c: Stage 2 / RelCor 1.4 status after the PCP-horn close
 
