@@ -1884,8 +1884,8 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; TOY grade only; lean/ build discipline (imports first, axiom audit at file bottom, verify by OLEAN); scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
 - Closure searched: the scope of verdict-preserving same-web flattening alone.
 - Atom hoped for: one of four outcome stamps, never a general receipt.
-- Artifact: `papers/room_gb1_selection_flattening.md` (+ lean/ toy file(s) named in room).
-- Status: REGISTERED / OPEN / UNBANKED.
+- Artifact: `papers/room_gb1_selection_flattening.md` (+ lean/SelectionToy.lean).
+- Status: BANKED (Run 1715): FLATTENING-SCOPE-COMMUTING(TOY) PAID - OLEAN 03A2AD4108DB66C5 recompiled hash-identical, 0 choice/sorryAx; CV mapping abandoned, CV UNLANDED; no claim.
 
 ## ROOM GB-2 - paradox-in-time signature census (DP/DQ/DR/DS episodes)
 
