@@ -1753,7 +1753,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: PASS-5/price structure for actions alone.
 - Atom hoped for: per-object disposition, never a receipt.
 - Artifact: `papers/room_ev_pass5_price.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1695): PASS5-ACTION-STRUCTURE-ASSESSED - T8c; PASS-5 terminus vs action currency independent axes, bundle rename refused, R2 UNPRICED R3 OWED; no claim.
 
 ## ROOM EW - thread T8d: scoping audit — did T5 (EF/EG) already discharge the T8 pull?
 
