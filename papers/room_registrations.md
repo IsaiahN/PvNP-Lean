@@ -1345,7 +1345,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the coAM squeeze alone.
 - Atom hoped for: a per-object disposition or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_di_coam_wall.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1644): COAM-WALL-NOT-CROSSED - ONE closure; Q1 conditional optimality theorem YES (ceiling), Q2 no squeeze close without NP-in-coAM (NOT FOUND, bodies NOT SEARCHED); conditional receipt fails ii/iii + PASS-1..4; no claim.
 
 ## ROOM DJ - candidate 5c: hardness-side obstruction 2 - Thm 1.12 AGGM cap / adaptive route
 
