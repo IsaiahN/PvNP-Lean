@@ -948,7 +948,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: general-grade bond-transfer lineages in differing frames.
 - Atom hoped for: a named bond-lineage lead or per-class NOT-FOUND obstructions.
 - Artifact: `papers/room_bx_bond_lineage.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1598): BOND-LINEAGE-NOT-FOUND-IN-OPENED-FRAMES - transfer schema in all 7 frames, field at general denominator in none; wrong denominator+produced witness+wrong terminus; atom OWED.
 
 ## ROOM BY - lineage hunt for the CAPTURE_SOUND field (size-respecting law into an ordered arena)
 
@@ -960,7 +960,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: general-grade capture_sound lineages in differing frames.
 - Atom hoped for: a named capture-law lead or per-class NOT-FOUND obstructions.
 - Artifact: `papers/room_by_capture_lineage.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1599): CAPTURE-LINEAGE-NOT-FOUND-IN-OPENED-FRAMES - Goedel supplies capture not capture_sound; Euler binary per-instance; bulk/unbounded/self-scoring/restricted obstruction; atom OWED.
 
 ## ROOM BZ - lineage hunt for the UNIVERSAL CHECK field (verify ∀A,Q(A) without authoring it, unbounded class)
 
