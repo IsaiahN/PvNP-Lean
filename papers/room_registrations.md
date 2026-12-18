@@ -1261,7 +1261,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the width-step refund alone.
 - Atom hoped for: the price of a kV refund or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_cy_width_refund.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1634): WIDTH-REFUND-PRICE-NOT-FOUND - ONE subtask; kV never refunds, no width step 14..17 drops a unit; datum/falsifier cited not re-run, one pool; no claim.
 
 ## ROOM CZ - candidate 3c: the gap-2 key offset (split-first, lands >= 5)
 
