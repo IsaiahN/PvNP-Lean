@@ -1032,7 +1032,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: ZK<->mild-OWF bridge variants + descendants + their kernel-check status.
 - Atom hoped for: a kernel-checked variant (receipt with grade), or the exact kernelization piece named per variant.
 - Artifact: `papers/room_cf_zk_mild_owf.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1609): ZK-BRIDGE-KERNEL-GAP-UNFILLED - V1-V9 + D1-D6; one TOY/shape receipt (ZkShapeSpec BF8703D9EA049B03) grade stamped NOT bridge/atom; gap = BridgeSpec correspondence to upstream ZK module (body NOT SEARCHED); atom OWED.
 
 ## ROOM CG - the LP-pair formalism / settlement shape and its variants / descendants (lead from Run 1606 crossing 2)
 
@@ -1044,7 +1044,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: LP-pair formalism variants + descendants + kernel-build gaps.
 - Atom hoped for: the two missing parts X specified as a buildable kernel target, or a kernel-checked variant (receipt with grade).
 - Artifact: `papers/room_cg_lp_pair_formalism.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1608): LP-PAIR-FORMALISM-KERNEL-GAP-UNFILLED - V1-V7 + D1-D11; X1 recovery-as-limits (BL-2) + X2 cost/exactness (BL-3) unbanked; nativity measured shape not receipt; atom OWED.
 
 ## ROOM CH - the answer-shape junction and its variants / descendants (lead from Run 1606 crossing 3)
 
