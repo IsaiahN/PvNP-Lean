@@ -1897,7 +1897,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: drift signature in the four named episodes alone.
 - Atom hoped for: per-episode signature rows, never a general law.
 - Artifact: `papers/room_gb2_paradox_signature.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1714): PARADOX-IN-TIME-SIGNATURE-ASSESSED - DP/DQ/DR no drift signature at landings (payment ABSENT-IN-COMPLETE-RECORD), DS NOT SEARCHED withheld; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
