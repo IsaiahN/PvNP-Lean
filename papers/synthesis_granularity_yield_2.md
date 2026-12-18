@@ -36,7 +36,13 @@ G5 is the one that bears on the atom's shape: from a completely different closur
 
 ## 4. The cross-wave yield
 
-The strongest result is **G5 + G9 together**: two independent closures (Fourier/AC⁰ witness test; type-level spec analysis) point at the same thing batch-1 granularity found — an **unsupplied identity/bond structure**, NAMED NOT EXHIBITED. The temporal wave did not re-type the atom (CV UNLANDED); it showed that *whatever the type, the same gap is load-bearing*. That is a structural convergence across three batches (candidate 1's F4, candidate 2's G5, candidate 2b's G9) and must still be counted as **one evidence pool, not three witnesses**.
+The strongest **convergence in the thread** (NOT the strongest result) is **G5 + G9 together**: two independent closures (Fourier/AC⁰ witness test; type-level spec analysis) point at the same thing batch-1 granularity found — an **unsupplied identity/bond structure**, NAMED NOT EXHIBITED.
+
+**Precision on "converge":** this is **two type readings of one unsupplied structure, not an identification of the two readings**. The temporal reading (trace with an identity carrier) and the simultaneity reading (structure plus external-grounding bond) remain *distinct type assumptions*; they point at the same missing piece (an identity/bond carrier), and nothing here says the readings are the same or that one is correct. The convergence is a **named target**, not a finding about the atom.
+
+The temporal wave did not re-type the atom (CV UNLANDED); it showed that *whatever the type, the same gap is load-bearing*. That is a structural convergence across three batches (candidate 1's F4, candidate 2's G5, candidate 2b's G9) and must still be counted as **one evidence pool, not three witnesses**.
+
+**Banked stamp of this convergence: LEAD — a named target with a kernel-build gap.** It is **NOT** a finding, **NOT** a receipt, and **NOT** a mere diagnostic note. It changes no grade; the kernel-build gap is exactly what remains unfilled.
 
 ## 5. What it did NOT yield
 
