@@ -1215,6 +1215,30 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_cu_c4_gates.md`.
 - Status: BANKED (Run 1626): C4-GATES-WRONG-TERMINUS - ONE test G; G1/G3/G4 PASS restricted-grade only, G2/G5/G6 FAIL (non-algebrizing AW-excluded, general-grade vacuous, right terminus TC0 ceiling MAJORITY in TC0 = filter not separator); C4 NOT PROMOTED; no claim.
 
+## ROOM CV - temporal CI discriminator: simultaneity cycle vs temporal cycle over the premise-graph
+
+- DECIDES: WATSON pass on the NEXT TYPE-LEVEL QUESTION (user-elevated, driver-flagged after candidate 2): extend CI's circularity check with a time axis. CI 1612 banked that the seven slot-(ii) parts collapse to ONE premise with seven facets and a circularity; CK 1617 banked Q1 (both disjuncts unlanded), Q2 (carrier unmet), Q4 (disconfirmers unfired). THIS ROOM IS ONLY THE DISCRIMINATOR: for the premise-graph's cycle, is it a SIMULTANEITY cycle (parts mutually dependent co-present) or a TEMPORAL cycle (parts satisfied at different stages, flattened into a set)? Per edge, per facet, actor/currency/anchor, never averaged. CR/CS/CT/CU residuals folded in as PRIOR CASE: C4's restrictions are depth-restricted law, vacuous space, restricted-class witness, wrong terminus TC0 ceiling - each a grade/stage-shaped failure that may or may not be temporal in kind. FENCES STATED BEFORE SEARCH: a type change is a SPEC CHANGE, NOT a receipt (CK Q3 SPEC-CHANGE-CONFIRMED / SLOT-II-NOT-FILLED-BY-STAGING); NOT FOUND never ABSENT, NOT SEARCHED never ABSENT; two grades never merged; no P/NP claim, no circuit lower bound (route ceiling), kernel arbiter. HONEST CEILING: TEMPORAL-DISCRIMINATOR-UNLANDED-IN-OPENED-SOURCES - both readings stay POSSIBLY TRUE unless a banked row discriminates; no existence/impossibility, no atom verdict. A = B -> do not run it.
+- HOURS: one document/source pass over banked rows; opened primaries only where a banked row is ambiguous; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: CI 1612 [one premise seven facets + circularity], CK 1617 [Q1/Q2/Q4 banked - CITED NOT RE-RUN], Fig 14 [two readings / contact re-inserts axis], Runs 1246/1248/1250 [flattening, corridor measures timed face], BW 1605 [Ising negative], CR/CS/CT/CU 1623-1626 [C4 restricted-grade residuals], route ceiling.
+- ANALOGUE: a circuit-diagram cycle that could be a feedback loop held at one instant or a sequence looping through time - the graph looks identical; the question is the reading [actors / currency / anchor = the premise-graph / simultaneity vs stage / the discriminator].
+- LIMIT: no P!=NP claim, no circuit lower bound, no collapse, two grades never merged; a discriminator is not a receipt; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the simultaneity-vs-temporal reading of the premise-graph cycle alone.
+- Atom hoped for: a per-edge discriminator verdict, or UNLANDED with both readings POSSIBLY TRUE; never a receipt.
+- Artifact: `papers/room_cv_temporal_discriminator.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM CW - spec-revision consequence: what a revised target would look like if the temporal reading holds
+
+- DECIDES: WATSON pass on the SECOND half of the type-level question (unbundled from CV): IF the temporal reading held, what would the typed spec have to change - and does any such revision fill a slot? TASK: take the BO 1590 eight-field typed atom + the CH 1607 seven-part slot-(ii) condition + the CI 1612 one-premise-seven-facets finding, and describe the REVISED TYPE a trace/process target would require (what becomes a stage, what carries identity, what a non-producing check over a trajectory would be). Then apply the hard fence: a spec change is NOT a receipt, and slot (ii)'s `universalProof : forall A, Q(A)` on ONE Q is not filled by staging (CK Q3). Per field, actor/currency/anchor, never averaged. FENCES BEFORE SEARCH: no existence/impossibility claim, NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter; a revised spec is a filter change, never a landing. HONEST CEILING: SPEC-REVISION-SHAPE-DESCRIBED-NOT-FILLED-IN-OPENED-SOURCES - describe the shape, confirm no slot fills; no atom verdict. A = B -> do not run it.
+- HOURS: one document/source pass over the banked spec rows; no new source needed for a type-level description; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: BO 1590 [eight-field typed atom], CH 1607 [seven-part slot-ii on ONE Q], CI 1612 [one premise seven facets], CK 1617 Q3 [spec change confirmed / slot ii not filled by staging], Run 1601 [two resolutions of one target, not decay], route ceiling.
+- ANALOGUE: an architect describing the blueprints a building would need if it were a moving vehicle instead of a tower - the drawing is real, no building has been raised [actors / currency / anchor = the eight fields / revised-type description / the unfilled slot].
+- LIMIT: no P!=NP claim, no circuit lower bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the shape of a revised spec under the temporal reading, and its slot-fill status.
+- Atom hoped for: a per-field revised-type description + the explicit no-slot-fill verdict; never a receipt.
+- Artifact: `papers/room_cw_spec_revision.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
