@@ -1548,8 +1548,8 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
 - Closure searched: TOY universal-check facsimile build alone.
 - Atom hoped for: PAID (TOY receipt) or NOT BUILT; never general slot (viii).
-- Artifact: `papers/room_dz_check_facsimile_build.md` (+ optional lean/VerifierSeatToy2.lean).
-- Status: REGISTERED / OPEN / UNBANKED.
+- Artifact: `papers/room_dz_check_facsimile_build.md`.
+- Status: NOT BUILT (Run 1673): obstacle FINITE-UNIVERSAL-CHECK-COLLAPSE (finite-grade universal proofs subsingleton), kernel-verified obstruction receipts, no general slot viii, no claim.
 
 ## ROOM EA - thread T4c: build a TOY facsimile of the priced-action / two-currency seat
 
