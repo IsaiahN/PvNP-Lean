@@ -1239,6 +1239,54 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_cw_spec_revision.md`.
 - Status: BANKED (Run 1628): SPEC-REVISION-SHAPE-DESCRIBED-NOT-FILLED - two outlines (temporal TraceTarget / simultaneity + externalGrounding differing-closure bond), TOY control Run 1552 explicit, both NO-SLOT-FILL, no claim.
 
+## ROOM CX - candidate 3a: the fractional-drop pad (bump costing less than one packing unit)
+
+- DECIDES: WATSON pass on ONE price subtask from Run 1096's cell-5472 nearest miss. Banked mechanism verbatim: 'THE MISSING CONSTRUCTION IS NOT A PAD TYPE - IT IS A PRICE': (I) 'A BUMP PAD COSTING LESS THAN ONE FULL PACKING UNIT (d_nu QUANTIZED {0, -1}, 98/98)'. TASK: can a bump pad produce the depth 1 -> 2 crossing with d_nu a fraction of a packing unit, instead of the quantized -1? Falsifier already banked at Run 1096: a FRACTIONAL-d_nu PAD would reopen F1; the 98/98 + 316/316 bump census is cited, NOT re-run as reach. Per object actor/currency/anchor, never averaged. FENCES: a price is not a paid price; the pad EXISTS at quantized cost, so this is a PRICE question not a missing-object hunt; NOT FOUND never ABSENT, NOT SEARCHED never ABSENT, two grades never merged, no P/NP claim, no circuit lower bound (route ceiling), kernel arbiter. HONEST CEILING before search: FRACTIONAL-BUMP-PRICE-NOT-FOUND-IN-OPENED-SOURCES with the quantization law named; no existence/impossibility, no atom verdict. A = B -> do not run it.
+- HOURS: one document/source pass over banked rows; opened primaries only where a banked row is ambiguous; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1096 [F1 nearest miss: 98/98 d_nu in {0,-1}, 316/316 bump census, FRACTIONAL-D_NU-PAD falsifier], Run 879b [bump pad, d_nu bimodal], Runs 1552/1613 [FOI/JJ controls and break taxonomy], route ceiling.
+- ANALOGUE: a toll booth that charges only whole coins - the crossing exists, the question is whether a fractional coin can be minted [actors / currency / anchor = bump pad / d_nu units / quantization law].
+- LIMIT: no P!=NP claim, no circuit lower bound, no collapse, two grades never merged; a named price is not a receipt; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the fractional-drop bump pad alone.
+- Atom hoped for: the exact price of a fractional pad or a per-object NOT-FOUND; never a receipt.
+- Artifact: `papers/room_cx_fractional_bump.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM CY - candidate 3b: the width-step refund (a kV drop at 14..17)
+
+- DECIDES: WATSON pass on ONE price subtask from Run 1096. Banked mechanism: (II) 'A WIDTH STEP THAT REFUNDS A UNIT (kV NONDECREASING 13 -> 17)'. TASK: can any width step 14..17 refund a packing unit (kV drop), so the offset >= 4 bound could fall to <= 3? Falsifier already banked: a kV drop at 14..17 would reopen F1; the nondecreasing kV 13->17 datum is cited, NOT re-run. Per object actor/currency/anchor, never averaged. FENCES: a price is not a paid price; NOT FOUND never ABSENT, NOT SEARCHED never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: WIDTH-REFUND-PRICE-NOT-FOUND-IN-OPENED-SOURCES with the nondecreasing-kV law named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1096 [kV fresh-exact 13,13,14,15,16; dk in {0,+1}; 'THE WIDTH NEVER REFUNDS'; kV drop falsifier], Route F2c tail 15+ [priced row], route ceiling.
+- ANALOGUE: a staircase whose next step never lowers the floor - the descent exists only if one step goes down [actors / currency / anchor = width step / kV / nondecreasing law].
+- LIMIT: no P!=NP claim, no circuit lower bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the width-step refund alone.
+- Atom hoped for: the price of a kV refund or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_cy_width_refund.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM CZ - candidate 3c: the gap-2 key offset (split-first, lands >= 5)
+
+- DECIDES: WATSON pass on ONE price subtask from Run 1096. Banked mechanism: 'THE GAP-2 ANATOMY IS PRODUCIBLE: 2 PADS (the split, then the nu-preserving [1,1] -> [2] RE-KEY) PRODUCE A DEPTH-2 [2] CARRIER WITH A 20-MASK GAP-2 COMPONENT (nu_C 5, tau_C 7; 23 MASKS AT 3 PADS) - BUT AT OFFSET 5, CLIMBING TO 6'; and 'the gap-2 key needs the split first and lands >= 5'. TASK: what is the exact price of the gap-2 re-key offset, and can the split-first requirement be reordered or bought down to <= 3? The 20-23 mask degeneration bookkeeping shape is cited (C9 feed), NOT re-screened as reach. Per object actor/currency/anchor, never averaged. FENCES: a producible anatomy at offset 5 is NOT one at offset <=3; NOT FOUND never ABSENT, NOT SEARCHED never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: GAP2-KEY-OFFSET-PRICE-NOT-FOUND-IN-OPENED-SOURCES with the split-first cost named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1096 [gap-2 anatomy at offset 5 climbing to 6, split-first >= 5, C9 feed 20-23 mask split], Run 991 [gap-1 floor], route ceiling.
+- ANALOGUE: a lock that must be picked in a fixed order before the key fits - the tools exist, the ordering is the price [actors / currency / anchor = re-key pads / offset units / split-first constraint].
+- LIMIT: no P!=NP claim, no circuit lower bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the gap-2 key offset alone.
+- Atom hoped for: the exact offset price or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_cz_gap2_offset.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM DA - candidate 3d: the offset-bound arithmetic (why 3 + UNITS + SUM(dk) >= 4)
+
+- DECIDES: WATSON pass on ONE price subtask from Run 1096. Banked arithmetic verbatim: 'OFFSET(DEPTH-2 PRODUCT) = 3 + UNITS + SUM(DK) >= 4 ALWAYS; the gap-2 key needs the split first and lands >= 5; CONSISTENT WITH THE BUMP LAW, NOW 316/316 COUNTING THE FRESH 5472 -> 10944 LINK'. TASK: is the >= 4 floor a theorem of the accounting or a contingent fact of the enumerated pad space - i.e. can UNITS or SUM(dk) take a value that makes the bound tight at 3, and what would price it? This is the structural/arithmetic question behind CX-CZ; it must not re-run the 98/98 or 316/316 censuses (cited). Per object actor/currency/anchor, never averaged. FENCES: arithmetic consistency is not receipt; NOT FOUND never ABSENT, NOT SEARCHED never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: OFFSET-FLOOR-ARITHMETIC-NOT-DISCHARGED-IN-OPENED-SOURCES - classify the floor as theorem vs contingent with the row that forces each; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass over the banked arithmetic + figures; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1096 [offset formula, bump law 316/316, d_nu bimodal, nondecreasing kV], Run 879b [pad arithmetic], Run 1613 [CJ grade-vs-co-presence break taxonomy - this is a PRICE break, a third category], route ceiling.
+- ANALOGUE: an accountant checking whether a floor on a bill is a law of arithmetic or just the price list so far [actors / currency / anchor = offset formula / units / the bump law].
+- LIMIT: no P!=NP claim, no circuit lower bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the offset-floor arithmetic alone.
+- Atom hoped for: the theorem-vs-contingent classification with rows, or NOT-DISCHARGED; never a receipt.
+- Artifact: `papers/room_da_offset_floor.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
