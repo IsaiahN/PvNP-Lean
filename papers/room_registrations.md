@@ -902,6 +902,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_bt_different_descent.md`.
 - Status: BANKED (Run 1595): DIFFERENT-DESCENT-MECHANISMS-NOT-FOUND - five new well-founded classes screened, none cleared (a)-(d); failure always at capture/violation-side-decrease/terminus; sized types nearest proof-valued miss; atom OWED.
 
+## ROOM BU - Euler binary / Jacobi symbol: representation and per-instance ancestors (source-read)
+
+- DECIDES: WATSON bounded source-read on the user's explicit 'can you look into' two historical claims: (1) Euler used binary notation in correspondence/notebooks, converted π to binary, and proved uniqueness of binary representation of integers - a precursor to representation used in circuits, NOT to circuit lower bounds; (2) Jacobi generalized the Legendre symbol to the Jacobi symbol, used in primality testing (Solovay-Strassen), a per-instance check (given n, test primality), NOT a universal lower bound over a complexity class. Task: open primaries at body grade via direct HTTP + pypdf with author/venue/year + verbatim quotes - Euler's binary uniqueness proof (the product ∏(1+x^{2^k}) = ∑x^n argument, Dunham p166; Euleriana 2023 on his 1779 BBP-type π formulas), Jacobi symbol 1837 (generalization of Legendre via quadratic reciprocity), Solovay-Strassen 1977 (SIAM J. Comput. 6:84-85). For each, classify against the atom: is it a REPRESENTATION (bits/carrier) or a PER-INSTANCE CHECK (verification of a claimed certificate) or a UNIVERSAL LOWER BOUND (slot ii)? The honest ceiling, DECLARED BEFORE searching: both are almost certainly ancestors of the representation and per-instance-check seats, i.e. Fig 9 :60 filters / Fig 10 :42 checkers, NOT slot (ii) - so the expected close is a classification (ancestor-of-a-seat, not the atom) with NOT FOUND never ABSENT, never an absence claim. If, contrary to the ceiling, a source supplies a universal property over all PPT with an exhibited violator and non-producing check -> NAME a lead with field coverage + kernel-build gap. A = B -> do not run it.
+- HOURS: one bounded source pass; primaries at body grade; fetch failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1493 TwoCurrencies [the representation/price seat], Runs 1445/1480 acceptance layer [per-instance checks as a seat], Room BA 1574 [non-producing verifier seat], Run 1515 [checker/representation as seats, not bridges], Fig 9 :60, Fig 10 :42, Fig 6 :21, route ceiling.
+- ANALOGUE: locating two ancestors in the lineage of existing seats - a family tree exercise, not a new instrument [actors / currency / anchor = the historical result / the seat it anticipates / slot (ii)].
+- LIMIT: no P!=NP claim, no circuit lower bound (route ceiling), no collapse proof, two grades never merged (a per-instance check is NOT a universal over a class); a lead is a named import with kernel-build gap, NOT a receipt; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: Euler binary representation + Jacobi symbol / Solovay-Strassen against the atom's seats.
+- Atom hoped for: a correct classification into representation / per-instance-check / universal-bound, or a lead against the declared ceiling.
+- Artifact: `papers/room_bu_euler_jacobi_seats.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
