@@ -876,7 +876,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the PCP-step coordinate of RelCor 1.4 at Wee's O.
 - Atom hoped for: an O-correct PCP-step mechanism named as a lead, or the scoped not-realizable obstruction with NOT FOUND never ABSENT.
 - Artifact: `papers/room_br_pcp_step_at_o.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1593): PCP-STEP-NOT-O-REALIZABLE-IN-OPENED-SOURCES - the NAMED-NOT-OPENED face since 1549; HN26 PCP step not O-correct at Wee's O (CL transfer fails robustness/monotonicity/direction; MZ26 body NOT SEARCHED); Stage 2 stays OWED; RelCor 1.4 itself not closed.
 
 ## Common rules (kept intact across all four rooms)
 
