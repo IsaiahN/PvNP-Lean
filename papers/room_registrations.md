@@ -1657,7 +1657,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the version-drift face alone.
 - Atom hoped for: face classification + pin criterion, never a receipt.
 - Artifact: `papers/room_ej_version_drift_face.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1681): VERSION-DRIFT-FACE-CLASSIFIED - T6c; distinct from misattribution one pool, P1-P4 pin version-ID not theorem-cert, PROVENANCE-not-BREAK, NO prior verdict changed; no claim.
 
 ## ROOM EK - thread T6d: the scope-nuance face (claim true on named subset, not broader set)
 
@@ -1669,7 +1669,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the scope-nuance face alone.
 - Atom hoped for: face classification + detection test, never a receipt.
 - Artifact: `papers/room_ek_scope_nuance_face.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1682): SCOPE-NUANCE-FACE-CLASSIFIED - T6d; third provenance coordinate domain, SCOPE-STAMP TEST, PROVENANCE-not-BREAK, NO prior verdict changed; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
