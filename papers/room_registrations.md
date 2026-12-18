@@ -1825,7 +1825,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the six-item overlap with banked rows alone.
 - Atom hoped for: per-item triage verdict, never a receipt.
 - Artifact: `papers/room_ga_scope_unfinished_untouched.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1707): UNFINISHED-UNTOUCHED-SCOPE-RESOLVED - 4 RESIDUAL launch (GA-1 SLOT->R1, GA-2 c=O(1), GA-5 general-grade bridges, GA-6 GCT census), 2 SUBSUMED close (item 3 W-remake F-1/F-2, item 4 V 1526 retries) fifth-failure - no claim.
 
 ## Common rules (kept intact across all four rooms)
 
