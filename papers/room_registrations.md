@@ -1501,7 +1501,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the restricted→general grade break's internal structure alone.
 - Atom hoped for: per-residual disposition, never a receipt.
 - Artifact: `papers/room_dv_restricted_grade.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1665): RESTRICTED-GRADE-BREAK-RESOLVED-AS-BUNDLED - T3b; one causal cluster distinct currency gates, R-G bundles G2+G6 non-grade causes, no claim.
 
 ## ROOM DW - thread T3c: the body-to-general crossing (oracle result as formal-theory-valued)
 
