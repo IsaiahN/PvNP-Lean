@@ -1,0 +1,58 @@
+# Threads ledger — cross-candidate patterns and trends to confirm or pull
+
+- DECIDES: main-session index over the five granularity syntheses (Runs 1621/1631/1638/1643/1649 + stamp corrections 1622/1632/1639) and the final state (1650). NOT a new source pass, NOT a receipt, NOT a verdict. Each thread keeps its OWN status and pull condition — grouping here is navigation only (the user's distinction: grouping for clarity, unbundling for resolution). No room is opened by this ledger; a thread is pulled only by an explicit decision.
+- PRIOR CASE: Runs 1621-1650, BO 1590 / CH 1607 (spec), CJ 1613 / CI 1612 / CK 1617 (break/phase work), route ceiling.
+- LIMIT: no P=NP or P!=NP claim, no circuit bound, two grades never merged; kernel arbiter.
+
+## 1. TETHER — verbatim, before threads
+
+- **Fig 9 :60** — "Use filters for the budget and witnesses for the verdict. Never let a filter hand you a verdict." → a thread is a filter for where to look, never a verdict about the atom.
+- **Fig 14 :120** — "a bundle masquerading as one must be SPLIT before it is searched." → each thread stays separate; no master-thread verdict.
+
+## 2. Threads — each independent, with forcing rows, status, and pull condition
+
+**T1 — Concentration on one named-not-exhibited structure.** Across C1 (six premises → one cross-kind bond, S1 F4), C2 (two spec outlines → one unsupplied identity/bond from opposite readings, S2 G9), C3 (one premise with seven facets, CI), C4 (misattributed target relocated to HN26), C5 (five closures, one standing bond). Forcing rows: 1621 F4, 1632 G9, 1643 I1-I2, 1649 J1, 1650 §4.
+- Status: **MUST REMAIN TRUE** as a convergence of descriptions; **POSSIBLY TRUE / LEAD** as a property of the object (named shape, NAMED NOT EXHIBITED, one evidence pool — not N witnesses).
+- Pull: a room that opens a differing-closure frame to name or price the bond. Never fire by recombination inside our closure (Fig 6 :21).
+
+**T2 — Coupling / circularity of repairs.** C3's three exits form a cycle (CZ buy-down needs CX or CY); CI's premise graph is circular; C4's close produces no propagation edge; C5's five closures do not compose. Forcing: 1612, 1638 H5, 1643 I4, 1649 J1.
+- Status: **MUST REMAIN TRUE** as a structural description; the reading "therefore the atom is a process" stays **POSSIBLY TRUE / UNLANDED** (CV 1629 discriminator).
+- Pull: the temporal-discriminator extension already flagged in the driver — simultaneity cycle vs temporal cycle. Not a new room yet.
+
+**T3 — Grade is the recurring break, not co-presence.** CJ's TOY control: all eight slots co-present at TOY; the break is the grade crossing. CT reproduced it inside AC⁰. C4 body-grade structural verdict. C5 wrong grade (not wrong terminus) — passes PASS-5, fails slots (ii)/(iii). C2's C4 residuals are grade/terminus-shaped, not stage-shaped. Forcing: 1613, 1625, 1640, 1644, 1645, 1650 §3.
+- Status: **MUST REMAIN TRUE** across many independent rows.
+- Pull: price the grade crossing itself rather than hunt more objects; a room that asks what general-grade carrier the TOY co-presence would need.
+
+**T4 — Named is not paid; spec is not receipt.** C1 spec gain not receipt; C3 toll NAMED not PAID; C5 discharge condition named not met, close not a receipt; C4 conditional OWED not receipt. Forcing: 1621, 1622, 1638, 1639, 1646, 1649, 1650.
+- Status: **MUST REMAIN TRUE** as stamp discipline (this corrected five wrong stamps).
+- Pull: a kernel build on one named target, closing either PAID or NOT BUILT — the only way to turn a LEAD into a receipt or a definitive negative.
+
+**T5 — Two-level law/price structure (conditional theorem + contingent premises).** Named in C3 (Run 1639), recurred in C5 (DI's conditional optimality unless NP ⊆ coAM, Run 1644). Forcing: 1639, 1644, 1649 J5.
+- Status: **MUST REMAIN TRUE** as a reusable diagnostic; its application to other binds **POSSIBLY TRUE**.
+- Pull: apply the diagnostic to the standing open objects (R1/R2/R3) or any future bind.
+
+**T6 — Provenance faces: misattributed target / version drift / scope nuance.** C4 star-projection in HN26 not MZ26; C5 Revision #1 vs flawed original; C5 Run 1587 claim true on BK trio not broader set; CI's broken citation preserved as provenance cell. Forcing: 1643 I1-I2, 1649 J3/J7, 1612, 1648.
+- Status: **MUST REMAIN TRUE** as taxonomy; the DH full per-row URL audit is **NOT SEARCHED** (never ABSENT).
+- Pull: a provenance-audit room over banked citations, starting with the un-run URL audit.
+
+**T7 — PRICE as a third break category.** Defined in C3 (toll NAMED but NOT PAID) beside GRADE and CO-PRESENCE; CAP-BY-COORDINATE in C5 is adjacent. Forcing: 1638 H3, 1639, 1645, 1649 J4.
+- Status: **MUST REMAIN TRUE** as taxonomy; whether it generalizes to all binds **POSSIBLY TRUE**.
+- Pull: screen other binds for price breaks before assuming grade/co-presence are exhaustive.
+
+**T8 — The action coordinate is the unpaid common currency.** C1 action scale named (sub-SAT/SAT(z)); C3 two currencies never summed, actions unpriced; C5 PASS-5/price. Forcing: 1621, 1638 H5/F5, 1650 §4.
+- Status: **MUST REMAIN TRUE** as a standing open object.
+- Pull: a room that prices actions at one named crossing (the standing R1/R2/R3 work).
+
+**T9 — Granularity is the self-correcting instrument.** Five wrong stamps corrected (1622/1632/1639 + CK/CW/CV sent back); stale-write catches; DL scope nuance; DH provenance precision. Forcing: 1622, 1632, 1639, 1647, 1648.
+- Status: **MUST REMAIN TRUE** as PROCESS yield only — explicitly NOT mathematical progress and NOT counted as reach.
+- Pull: not a room — a standing method rule (group for navigation, never for verdict).
+
+**T10 — Closes do not propagate between OWED rows.** C4's fence verified as no propagation edge (RelCor survives, price sharpened); C5's OWED rows survive. Forcing: 1641, 1643 I4-I5, 1649.
+- Status: **MUST REMAIN TRUE** where tested; general non-propagation **POSSIBLY TRUE** (not universally sampled).
+- Pull: a room mapping the dependency graph between OWED rows — does any close propagate anywhere?
+
+## 3. What is NOT a thread
+
+No thread above is a receipt, a slot fill, a grade change, or a P/NP claim. The "one bond" is a LEAD; the "process reading" is UNLANDED; the taxonomy is a reusable vocabulary whose usefulness for finding the atom is **OPEN / POSSIBLY TRUE** (1650 §5). Threads are where to look, not what was found.
+
+P VS NP: OPEN. NO CLAIM ANYWHERE. NO CIRCUIT LOWER BOUND ATTEMPTED OR BANKED (ROUTE CEILING). NO RECEIPT. THE KERNEL IS THE ARBITER.
