@@ -1431,6 +1431,54 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_dp_bond_convergence_audit.md`.
 - Status: BANKED (Run 1656): BOND-CONVERGENCE-REVISED - T1d: one pool CONFIRMED, one named shape REVISED (F4 named / G9 distinct-readings / I1-I2 provenance / J1 five closures); T1 survives only as one-pool convergence of descriptions, one-shape released; T2 PRIOR CASE; no claim.
 
+## ROOM DQ - thread T2a: repair-dependency cycle in the premise-graph register (CI facets)
+
+- DECIDES: WATSON resolution pass on ONE register of T2 (coupling/circularity of repairs). THIS ROOM: the logical premise-graph register — CI 1612's one premise with seven facets and its circularity. QUESTION: is the cycle a genuine dependency among repair conditions (each repair presupposes another), or a flattening artifact? Per facet/edge actor/currency/anchor, never averaged. FENCES: T2's process reading stays POSSIBLY TRUE / UNLANDED (CV 1629) — this room resolves the register, not the atom's type; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. RE-OPEN T1 as PRIOR CASE (T1<->T2 adjacency, threads ledger §4/§6 — note T1 one-shape released). HONEST CEILING before search: PREMISE-CYCLE-DEPENDENCY-CONFIRMED-OR-FLATTENING-IN-OPENED-SOURCES with per-edge disposition; no existence/impossibility, no type verdict. A = B -> do not run it.
+- HOURS: one document pass over banked rows; no new source needed; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: CI 1612 [one premise seven facets circularity], CK 1617 Q1 [both disjuncts unlanded], CV 1629 [discriminator UNLANDED], threads ledger 1651/1652/1657 [T1<->T2 adjacency, T1 correction], Fig 2 :40, route ceiling.
+- ANALOGUE: a set of prerequisites where each names another as its condition - is that a real cycle or a list that looks looped [actors / currency / anchor = seven facets / dependency edges / the cycle].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: premise-graph repair cycle register alone.
+- Atom hoped for: per-edge disposition, never a receipt.
+- Artifact: `papers/room_dq_premise_cycle.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM DR - thread T2b: repair-dependency cycle in the price-exit register (candidate 3)
+
+- DECIDES: WATSON resolution pass on ONE register of T2. THIS ROOM: the price-exit register — candidate 3's three exits coupled (CZ buy-down needs CX fractional pad OR CY kV refund; both NOT FOUND; DA exit floor). QUESTION: is the coupling a genuine dependency cycle among repairs, or three independent not-founds mislabelled as coupled? Per exit actor/currency/anchor, never averaged. FENCES: all exits NAMED not PAID; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. RE-OPEN T1 as PRIOR CASE. HONEST CEILING before search: PRICE-EXIT-COUPLING-CONFIRMED-OR-INDEPENDENT-IN-OPENED-SOURCES with per-exit edges named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: CX 1636 / CY 1634 / CZ 1637 / DA 1635 [three exits + floor], synthesis 1638 H5 [exits coupled not parallel], threads ledger 1651/1657, route ceiling.
+- ANALOGUE: three locked doors where each key is behind another door - or three doors with no key at all [actors / currency / anchor = CX/CY/CZ exits / paid prices / the coupling].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: price-exit coupling register alone.
+- Atom hoped for: per-exit dependency disposition, never a receipt.
+- Artifact: `papers/room_dr_price_exit_cycle.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM DS - thread T2c: repair-dependency cycle persistence across frame classes (DM reproduction)
+
+- DECIDES: WATSON resolution pass on ONE register of T2. THIS ROOM: cross-frame persistence — DM 1654 found the repair cycle persists in *every* representation frame (each assumes its own cross-kind relation). QUESTION: is that persistence a genuine frame-invariant of the repair structure, or an artifact of how frames were selected? Per frame actor/currency/anchor, never averaged. FENCES: a frame-invariant is not a receipt; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. RE-OPEN T1 as PRIOR CASE. HONEST CEILING before search: REPAIR-CYCLE-FRAME-PERSISTENCE-ASSESSED-IN-OPENED-SOURCES with per-frame disposition; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: DM 1654 [cycle persists every representation frame], DO 1653 [oracle changes parameter not kind], DN 1655 [join-state manual/filter], threads ledger 1651/1657, route ceiling.
+- ANALOGUE: a pattern that appears in every room you check - is the pattern in the building or in your choice of rooms [actors / currency / anchor = frame classes / cycle presence / selection bias].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: cross-frame cycle persistence register alone.
+- Atom hoped for: per-frame disposition, never a receipt.
+- Artifact: `papers/room_ds_cycle_frame_persistence.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM DT - thread T2d: temporal discriminator applied to the coupled cycles (CV extension)
+
+- DECIDES: WATSON pass on ONE question: apply the bond-sign temporal discriminator (CV 1629, currently UNLANDED) to the T2 coupled cycles specifically — is the premise/facets cycle and the price-exit cycle a SIMULTANEITY cycle (parts mutually dependent co-present) or a TEMPORAL cycle (parts at different stages)? Per edge, never averaged. FENCES: both readings stay POSSIBLY TRUE unless a banked row decides an edge — this is the extension flagged as the next type-level question, but scoped to T2's cycles, not the whole atom; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. RE-OPEN T1 as PRIOR CASE (T1<->T2 adjacency; T1 one-shape released). HONEST CEILING before search: T2-CYCLE-DISCRIMINATOR-UNLANDED-IN-OPENED-SOURCES with both readings POSSIBLY TRUE; no existence/impossibility, no type verdict about the atom. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: CV 1629 [discriminator UNLANDED], CI 1612, CK 1617 Q1, synthesis 1638 H5 [exit cycle], DM 1654 [cycle persists], threads ledger 1651/1652/1657, route ceiling.
+- ANALOGUE: the same loop diagram - is it a feedback loop at one instant or a schedule looping through time [actors / currency / anchor = T2 cycles / bond sign / the discriminator].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: temporal reading of T2's coupled cycles alone.
+- Atom hoped for: per-edge sign disposition or UNLANDED, never a receipt.
+- Artifact: `papers/room_dt_t2_temporal.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
