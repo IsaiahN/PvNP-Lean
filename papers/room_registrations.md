@@ -806,6 +806,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_bk_hn26_factor_gap.md`.
 - Status: BANKED (Run 1587): FACTOR-GAP-NOT-CLOSED-IN-OPENED-SOURCES - ECCC original-vs-Revision-1 provenance trap registered, both endpoints pinned, meeting point held in no source; closing gives only conditional Pessiland exclusion, not slot (ii)/(iii); atom OWED.
 
+## ROOM BM - two invariant sets: nonexistence proofs and containment theorems (synthesis)
+
+- DECIDES: WATSON document pass banked on the user's request to SAVE two load-bearing syntheses as a run: (SET A) the six shared invariants of "search → proved nonexistence" cases [bounded/well-founded arena; containment theorem not exclusion bound; reduction/transfer implication; cheap local certificate of impossibility; invariant preserved/decreased; minimality anchoring] with its takeaway that the corridor currently has invariant II ONLY at TOY grade, arithmetic has it at general grade, Boolean does not, and the corridor's negatives are exclusion results (odd-perfect-number regime) not containment; (SET B) the seven shared invariants of containment theorems [∀→∃ collapse (degree-style measurement); arrow reversal; lower-dimensional container; local condition→global structure; effective checkable witness; barrier/preservation law; one-way transfer] with its takeaway that the PPT version fails structurally - Rice's theorem blocks a Datalog-style decidable criterion for all programs, so slot (ii) needs a PROVED universal with a non-producing witness, not a characterization. Include the mapping tables and the distinction of Family A (characterization) vs Family B (physical confinement = barrier/no-go in costume). No new claim; these are banked readings of banked/cited material. A = B -> do not run it.
+- HOURS: one document pass; figure lines quoted verbatim BEFORE verdicts; world claims cited from the earlier turns' opened sources, no new search.
+- PRIOR CASE: the two chat syntheses this run preserves; Fig 5 :65-66, Fig 6 :21/:23, Fig 12 :117, Fig 9 :60, Fig 1 :27/:28, Fig 8 :39; Rooms AI/AZ/AX/BF [barriers, symmetry, S->W bond], Run 1560 [degree positive exemplar], Run 1494 [slot (ii)].
+- ANALOGUE: a field guide with two tables - the anatomy of a proved absence, the anatomy of a containment criterion [actors / currency / anchor = the invariant / the case that exhibits it / the corridor gap].
+- LIMIT: no P!=NP claim, no circuit lower bound (route ceiling), no collapse proof, two grades never merged; these are heuristics/constraints for import, NOT receipts; no kernel build.
+- Closure searched: the shared structure of nonexistence proofs and containment theorems, and what it says about the corridor's gap.
+- Atom hoped for: two banked invariant tables with takeaways, reusable as import filters.
+- Artifact: `papers/room_bm_invariant_sets.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
