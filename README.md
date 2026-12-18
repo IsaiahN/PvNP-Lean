@@ -6,7 +6,7 @@
 > Open items are priced, not held. This file is the glanceable status board; the full derivation
 > history lives in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 
-Last updated: 17 Dec 2026, 19:37 (the table extended through the post-7-Dec strata at the record's tail Run 1586; the summary paper current at v11 (doi:10.5281/zenodo.25345243, Run 1582); the seam coverage law and the per-width supply cap closed (Run 935); the Tether library's first full barrel build, 10,034 jobs exit 0 (Run 1388); the one-way-function frontier mapped one polylog factor from Pessiland's exclusion (Runs 1425/1441); the flattening lemma and the two-currencies separation kernel-checked (Runs 1493/1495); all eleven banked facsimiles gathered into one kernel receipt (Run 1569); the run count is owned by the generated status.html, regenerated on every sync - never by this header)
+Last updated: 18 Dec 2026, 08:54 (the table extended through the frontier wave at the record's tail Run 1611; the summary paper current at v11 (doi:10.5281/zenodo.25345243, Run 1582); RandomInjToy built at the clean grade (Run 1594); the meet-in-the-middle synthesis landed (Run 1604); the run count is owned by the generated status.html, regenerated on every sync - never by this header)
 
 | Question | Status | Created | Last modified | Proof |
 |---|---|---|---|---|
@@ -52,6 +52,8 @@ Last updated: 17 Dec 2026, 19:37 (the table extended through the post-7-Dec stra
 | The facsimile bank: all eleven banked facsimiles gathered unchanged into one kernel-checked receipt under a single axiom audit (grades stamped, never merged) | **CLOSED (proven, toy)** | 17 Dec 2026 | 17 Dec 2026 | [FacsimileBank.lean](lean/FacsimileBank.lean) |
 | The verifier-seat receipt (256 candidates, 16 fingerprints; checking accepts/rejects with a collision theorem - distinct candidates, equal fingerprint, checking cannot author a candidate; TOY stamp) | **CLOSED (proven at finite grade)** | 17 Dec 2026 | 17 Dec 2026 | [VerifierSeatToy.lean](lean/VerifierSeatToy.lean) |
 | The summary paper current version (v11: the antichecker ladder with the Cryptomania conditional; every stratum through Run 1580 carried with run stamps and falsifiers) | **BANKED (deposit)** | 17 Dec 2026 | 17 Dec 2026 | [doi:10.5281/zenodo.25345243](https://doi.org/10.5281/zenodo.25345243) |
+| RandomInjToy built clean (the random-injection toy olean rebuilt and independently re-verified, EXIT 0, clean grade; the representation lesson from the earlier not-built attempt banked with it) | **CLOSED (proven, clean grade)** | 16 Dec 2026 | 18 Dec 2026 | [RandomInjToy.lean](lean/RandomInjToy.lean) |
+| The lineage and descent frontier wave (Runs 1587-1610: the HN26 factor gap not closed in opened sources; two invariant sets banked; no finite-model container for PPT; typed gap analysis; descent, proof-valued-hybrid, and PCP-step-at-O searches not found; the meet-in-the-middle synthesis of the forward and backward reconstruction rooms; the LP-pair and ZK-bridge kernel gaps named unfilled - all closed at their named grades, NOT FOUND never ABSENT, the atom still owed) | **BANKED (frontier closures)** | 18 Dec 2026 | 18 Dec 2026 | [room_cd_meet_in_middle.md](papers/room_cd_meet_in_middle.md) |
 | The general-s step (a uniform antichecker generator) | **OPEN, frontier-priced** | open problems | | |
 | EF not p-bounded; S1_2-provable anticheckers; E-hardness; OWFs | **OPEN, frontier-priced** | open problems | | |
 | P = NP or P != NP | **OPEN** | n/a | n/a | n/a |
@@ -83,7 +85,7 @@ encodings, with s-term DNFs as the proxy circuit class. The point of the toy is 
 P vs NP. The point is to have a place where every step is either machine-checked or explicitly
 priced, so that nothing quietly becomes a claim.
 
-The master derivation record (1,586 counted run-lines through Run 1586, each stamped with what was
+The master derivation record (1,611 counted run-lines through Run 1611, each stamped with what was
 found, what was wrong, and what would reverse it) is in `record/`. The interactive maps are in `docs/`
 (the live counts regenerate from the record: [status](https://isaiahn.github.io/PvNP-Lean/status.html)).
 
