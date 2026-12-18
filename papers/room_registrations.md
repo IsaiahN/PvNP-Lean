@@ -1513,7 +1513,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the body→general separation alone.
 - Atom hoped for: a classification with named gap or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_dw_body_general.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1666): BODY-GENERAL-BARRIER-CLASSIFIED - T3c; VALUATION INDEX separation, lift unbuilt LEAD, DB type-barrier / DC unbuilt-lift / DI type-barrier; no claim.
 
 ## ROOM DX - thread T3d: the PASS-5 / wrong-grade terminus (grade vs nature)
 
