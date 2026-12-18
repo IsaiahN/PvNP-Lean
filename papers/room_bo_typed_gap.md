@@ -37,8 +37,8 @@ structure Container where
   wf        : WellFounded (· ≺ ·)                    -- no infinite regress
   capture   : PPT → carrier                           -- coverage: every A lands
   bond      : ∀ A, Q' (capture A) → Q A               -- LOAD-BEARING (Run 1515, validity-only)
-  descent   : ∀ a, Q' a → ∃ b, Q' b ∧ b ≺ a           -- contradiction engine (SET A inv 5)
-  check     : ∀ a, Verify (proofOf (Q' a)) = true     -- non-producing (slot viii)
+  descent   : ∀ a, ¬ Q' a → ∃ b, ¬ Q' b ∧ b ≺ a       -- CORRECTED: violation-side (else contradicts wf)
+  check     : ∀ (p : ProofOf (∀ A, Q A)), Verify p = true  -- universal level, cheap (priced in `actions`)
 exhibit : ∃ f, ¬ Q f                                   -- slot iii
 ```
 
@@ -60,7 +60,7 @@ Each field gets a recognizer and a kill criterion, so a candidate can be triaged
 |---|---|---|
 | `capture` | size-respecting law: small A ⇒ small handle, bounded arena at general grade | ANF rank refutation; whole-space envelope (AW 1570, AX 1571) |
 | `bond` | soundness of capture w.r.t. Q **and** ∀-discharge over all PPT; validity-only one-way | finite denominator; Rice (AZ 1573, BF 1579, BN 1589) |
-| `descent` | well-founded ≺ with a strict-decrease map on ¬Q′ objects | no measure on PPT — **never tested** (see §5) |
+| `descent` | well-founded ≺ with a strict-decrease map on ¬Q′ objects | computable form killed (BP 1591: halting/Rice); **proof-valued form NOT FOUND** (no structural kill, symmetric with `bond`) |
 | `check` | cheap check of THE UNIVERSAL PROOF, non-producing | schema (Room E 1502); generating checker (Room H 1504) |
 | `exhibit` | explicit f with ¬Q(f), cheap violation | premise-equivalent bridges (BE 1578) |
 | `price` | bits + actions, unsummed, at general grade | neither currency lifts (BB 1575); generic-model-only (BJ 1586) |
@@ -105,3 +105,13 @@ Every prior room hunted `capture` (a handle / arena / bounded space), `check`, `
 The structure is a filter, not a receipt (Fig 9 :60). Forward motion = the untried `descent` field. The cheapest checkable move = a TOY-grade vacancy receipt showing the banked TOY receipts fill their fields but fail `bond`'s general ∀ — bookkeeping, stamped TOY, not reach.
 
 P VS NP: OPEN. NO CLAIM ANYWHERE. NO CIRCUIT LOWER BOUND ATTEMPTED OR BANKED (ROUTE CEILING). NO COLLAPSE PROOF. TWO GRADES NEVER MERGED. THE KERNEL IS THE ARBITER.
+
+## 9. CORRECTION (this beat, after BP 1591) — field types fixed
+
+Three type errors in the §2 structure were caught by a review after BP 1591 and fixed byte-level; the bottom line (filter, not receipt; atom OWED) is unchanged:
+- **`descent`** was written on `Q' a` (the good property) — combined with `wf` that is an infinite descent whenever Q' is inhabited, making the structure uninhabited. Corrected to the **violation side** (`¬ Q' a`), which is the actual contradiction engine and matches the §3 recognizer ("strict-decrease map on ¬Q' objects"). This was the error that mattered.
+- **`check`** was written per-element (`Verify (proofOf (Q' a))`), contradicting the artifact's own correction note (slot (viii) is at the level of the universal proof). Corrected to `Verify (proofOf (∀ A, Q A))`; cheapness is priced in the `actions` coordinate, not in the `check` proposition.
+- **Recognizer status for `descent`** over-compressed BP 1591: the kill applies to the *computable* measure (halting/Rice); the **proof-valued** form is NOT FOUND in opened sources, not structurally excluded — now stated symmetric with `bond`.
+
+Two further issues were in the chat elaboration only, not in this banked file, and are therefore not applied here: an ill-typed `no_author : ¬ (∃ f, ⊤ → ProofOf …)` (vacuous-or-false; non-production is audited from code, not typed as a proposition) and undefined `BehaviorOn/Restrict/⊒` in a `capture_sound` field (the `bond` field already carries soundness). The phrase "complete map" is retained only in the Fig 9 :60 sense (filter for the budget), never as a claim of exhaustion: every field has a tested negative **in opened sources**, and the proof-valued forms of `bond` and `descent` are NOT FOUND, never ABSENT.
+
