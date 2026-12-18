@@ -1609,7 +1609,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: R2 (priced actions) two-level structure alone.
 - Atom hoped for: premise named or NOT-ASSESSED; never a receipt.
 - Artifact: `papers/room_ef_r2_action_price.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1675): R2 two-level NAMABLE-NONQUALIFYING - premise universal unbounded fails ED criterion, real failure grade break + no-scalarization, general actions UNPRICED, no claim.
 
 ## ROOM EG - thread T5d: apply the diagnostic to R3 (unpriced action coordinate)
 
