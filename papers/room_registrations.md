@@ -1875,6 +1875,30 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_ga6_gct_census.md`.
 - Status: BANKED (Run 1710): GCT-COORDINATE-CENSUS-MAPPED - five cells (C1/C2/C5 tested, C3/C4 no-data NOT SEARCHED), no cell no-edge, never ABSENT, no claim.
 
+## ROOM GB-1 - selection-rule / flattening-criterion model (TOY build; four named outcomes)
+
+- DECIDES: WATSON build on ONE question - is the selection rule (contact/setup imposing or removing the ordering axis) a real mechanism at toy grade, and what is the scope of verdict-preserving flattening? BOUNDARY form, four outcomes named BEFORE search: (a) FLATTENING-SCOPE-COMMUTING(TOY) - commuting toy flattens verdict-preservingly, order-sensitive toy does not flatten same-web; scope = commuting fragment, CV stays UNLANDED for stated reason; (b) FLATTENING-SCOPE-WIDENED(TOY) - order-sensitive toy also flattens same-web, flat scope widens for that class, Test-3 import deprioritized (NOT subsumed); (c) SCOPE-REVISION-TRIGGER(1495) - commuting toy fails to flatten, forced re-census of Run 1495 scope (1495 receipt stands; scope stamp revised only); (d) SELECTION-TOY-NOT-BUILT - finite-grade obstruction receipts (DZ 1673 precedent), distinct from NOT FOUND. A=B guard checkable: each outcome leads to a different next move. DEFINITIONS BEFORE SEARCH: flattening = static representation of the SAME web (same atoms, same state set) preserving verdict; folding state into nodes (W x S product) is RE-MINTING a different web, priced in bits, never counted as flattening. Four measured cases: axis imposed + commuting; axis removed (flat verdict); axis imposed + order-sensitive; selection absent (both verdict predicates without setup tag, exclusivity premise stated). PRICE PROTOCOL BEFORE SEARCH (two currencies unsummed, Run 1493 grammar): bits = description length of static envelope under declared encoding; actions = adaptive query count timed; both measured per-coordinate, never summed; 1495 envelope bound (path count x per-path bound) is the expectation to reproduce or refute. Strain test stated before search: CV edges are premise-dependency, commutation is execution-step independence - mapping claimed or abandoned explicitly. FENCES: TOY stamped, fills no slot, crosses no grade; NOT FOUND/NOT SEARCHED never ABSENT; no P/NP claim; route ceiling; kernel arbiter; main session independently recompiles + hash-verifies before any PAID stamp. HONEST CEILING before search: one of the four outcome stamps above; no general claim. A = B -> do not run it.
+- HOURS: one build pass (two finite toys + room artifact); failures priced, NOT BUILT is a named outcome.
+- PRIOR CASE: Flattening Run 1495, CE 1606, CV 1629, DT 1662, CW 1628, DZ 1673, DY 1672, EA 1671, Run 1493, GA 1707-1713, route ceiling.
+- ANALOGUE: flattening a timed route to a static map - where the route's order can be dropped and where dropping it loses the destination [actors / currency / anchor = timed vs static compositions / bits-vs-actions price / verdict equality].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; TOY grade only; lean/ build discipline (imports first, axiom audit at file bottom, verify by OLEAN); scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the scope of verdict-preserving same-web flattening alone.
+- Atom hoped for: one of four outcome stamps, never a general receipt.
+- Artifact: `papers/room_gb1_selection_flattening.md` (+ lean/ toy file(s) named in room).
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GB-2 - paradox-in-time signature census (DP/DQ/DR/DS episodes)
+
+- DECIDES: WATSON census on ONE question - does the drift signature (agreement rising while evidence stays flat, no new ground payment intervening) appear in the banked convergence episodes DP 1656 / DQ 1660 / DR 1659 / DS 1661 (with T1 one-shape release 1656/1657 as anchor episode)? FIRST STEP before any verdict: per episode, record ground-payment evidence - PRESENT (kernel receipt landing / body-grade read changing a stamp / settlement by measurement, cite run) / ABSENT-IN-COMPLETE-RECORD / NOT SEARCHED. Discriminator: payment PRESENT -> corroboration candidate; payment ABSENT-in-complete-record -> drift signature; NOT SEARCHED -> no verdict for that episode. Provenance separator (Fig 8:50-52): convergent derivation vs adopted import distinguished only by the record, never by contents. FENCES: a filter is not a verdict (Fig 9 :60); NOT FOUND/NOT SEARCHED never ABSENT; one evidence pool; no P/NP claim; route ceiling; kernel arbiter. HONEST CEILING before search: PARADOX-IN-TIME-SIGNATURE-ASSESSED-IN-OPENED-SOURCES with per-episode rows; no mechanism claim beyond episodes censused. A = B -> do not run it.
+- HOURS: one document pass over banked rows (low cost, priced separately from GB-1).
+- PRIOR CASE: DP 1656, DQ 1660, DR 1659, DS 1661, DT 1662, CV 1629, GA 1707, Fig 2 collapse 1, Fig 7 mirror chain, route ceiling.
+- ANALOGUE: two navigators agreeing more and more - checking whether each agreement was bought with a new sighting or only with each other [actors / currency / anchor = episodes / agreement-vs-evidence / ground payments].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: drift signature in the four named episodes alone.
+- Atom hoped for: per-episode signature rows, never a general law.
+- Artifact: `papers/room_gb2_paradox_signature.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
