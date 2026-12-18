@@ -1623,6 +1623,54 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_eg_r3_coordinate.md`.
 - Status: BANKED (Run 1677): R3-TWO-LEVEL-ASSESSED-OWED-UNCHANGED - two-level shape yes but diagnostic pays nothing, R3 OWED; no claim.
 
+## ROOM EH - thread T6a: the full per-row URL audit (DH's un-run ready-made room)
+
+- DECIDES: WATSON provenance audit on ONE concrete task — the full per-row URL audit that DH 1648 left NOT SEARCHED. DH found contamination NOT FOUND in *opened* banked rows but explicitly did NOT run a full per-row URL audit of every row that used the HN26 default URL. TASK: for each banked row citing the HN26 report URL, determine which version it actually used (default original / flawed Lemma 5.10 vs Revision #1 pin) and whether any conclusion depends on the superseded version. Per row actor/currency/anchor, never averaged. FENCES: a provenance correction is NOT a gap finding; contamination NOT FOUND in opened rows stays that way unless this audit finds a specific row; NOT FOUND/NOT SEARCHED never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: HN26-URL-AUDIT-CONFIRMED-OR-ROW-REVISED-IN-OPENED-SOURCES with per-row version; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows' URLs; do NOT re-fetch the internet unless a row's version is ambiguous; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: DH 1648 [contamination NOT FOUND opened rows, full audit NOT SEARCHED], Run 1587 [two-version trap], threads ledger 1651/1658/1669 [T6, provenance faces], route ceiling.
+- ANALOGUE: checking every citation in a ledger against which edition of the source it actually quotes - a bookkeeping sweep [actors / currency / anchor = banked rows / version ID / the URL].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: per-row HN26 URL version audit alone.
+- Atom hoped for: per-row version disposition, never a receipt.
+- Artifact: `papers/room_eh_url_audit.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM EI - thread T6b: the misattributed-target face (star-projection in HN26, not MZ26)
+
+- DECIDES: WATSON pass on ONE provenance face — MISATTRIBUTED TARGET: the named object lives in a different source than the one searched. Banked instance: DB 1642 — star-projection is HN26 Lemma 4.9, NOT MZ26; MZ26 body unrelativized only. TASK: is this a generalizable provenance failure mode across the banked corrections, or a one-off; and what detection test would catch it before a room searches the wrong source? Per instance actor/currency/anchor, never averaged. FENCES: a detection test is a filter not a verdict; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: MISATTRIBUTION-FACE-CLASSIFIED-IN-OPENED-SOURCES with per-instance disposition + detection test; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked provenance corrections; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: DB 1642 [star-projection HN26 not MZ26], Run 1587 [provenance trap], synthesis 1643 I1-I2, threads ledger 1651/1658, route ceiling.
+- ANALOGUE: a wrong-address delivery that happened to contain a related letter - the detection test is checking the return address before opening [actors / currency / anchor = named targets / source attribution / the face].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the misattributed-target face alone.
+- Atom hoped for: face classification + detection test, never a receipt.
+- Artifact: `papers/room_ei_misattribution_face.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM EJ - thread T6c: the version-drift face (Revision #1 pin vs flawed original)
+
+- DECIDES: WATSON pass on ONE provenance face — VERSION DRIFT: right source, superseded version. Banked instance: DH 1648 — banked pin is Revision #1 (23 Jun 2026, ℓ^{1−o(1)} at large constant ℓ) vs default-URL original (ℓ/polylogℓ, flawed Lemma 5.10). TASK: is version drift a distinct failure mode from misattribution, and what pins a version unambiguously (ECCC note sufficient for version ID + factor/regime drift, NOT theorem certification)? Per instance actor/currency/anchor, never averaged. FENCES: a version ID is not theorem certification (filter ≠ verdict, Fig 9 :60); NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: VERSION-DRIFT-FACE-CLASSIFIED-IN-OPENED-SOURCES with the pin criterion; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: DH 1648 [Revision #1 vs original], Run 1587 [two versions registered side by side], DK 1646 [ECCC page factor drift], threads ledger 1651/1658/1669, route ceiling.
+- ANALOGUE: two printings of the same book with different headline results - the edition note identifies the printing, not the truth [actors / currency / anchor = HN26 versions / factor+regime / the pin].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the version-drift face alone.
+- Atom hoped for: face classification + pin criterion, never a receipt.
+- Artifact: `papers/room_ej_version_drift_face.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM EK - thread T6d: the scope-nuance face (claim true on named subset, not broader set)
+
+- DECIDES: WATSON pass on ONE provenance face — SCOPE NUANCE: a banked literal claim holds for what it named but not for the broader set. Banked instance: DL 1647 — Run 1587's "every improvement instrument lands at circuit-LB / sparse-NP ∀" confirmed for the BK algorithm-side trio, NOT verbatim over the broader six-instrument Run 1431 set (honest ceiling held all six). TASK: is scope nuance a distinct face, and what test detects a silent generalization before it happens? Per instance actor/currency/anchor, never averaged. FENCES: a scope correction is not a new finding about the object; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: SCOPE-NUANCE-FACE-CLASSIFIED-IN-OPENED-SOURCES with per-instance named-vs-broader disposition; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: DL 1647 [BK trio vs broader six-set], Run 1587/1431, threads ledger 1651/1658/1669, route ceiling.
+- ANALOGUE: a warning label accurate for the listed ingredients but not for everything on the shelf - the test is reading the fine print of what was named [actors / currency / anchor = literal claims / named subset vs broader set / the nuance].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the scope-nuance face alone.
+- Atom hoped for: face classification + detection test, never a receipt.
+- Artifact: `papers/room_ek_scope_nuance_face.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
