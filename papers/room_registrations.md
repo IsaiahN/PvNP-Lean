@@ -1525,7 +1525,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the PASS-5/wrong-grade distinction alone.
 - Atom hoped for: a per-receipt grade map, never a receipt.
 - Artifact: `papers/room_dx_pass5_grade.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1667): PASS5-GRADE-DISTINCTION-ASSESSED - T3d; distinction does not generalize (R0-R2 grade fail, R3-R7 nature, R8 wrong-terminus separate), one pool, no claim.
 
 ## Common rules (kept intact across all four rooms)
 
