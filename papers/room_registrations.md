@@ -1105,7 +1105,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the F-to-w composition bond alone.
 - Atom hoped for: the exact price of the bond or a per-object NOT-FOUND; never a receipt.
 - Artifact: `papers/room_cl_f_to_w_bond.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1616): BOND-PREMISE-NOT-PRICED - ONE premise a1-i; missing price named as cross-kind bond row (typed conversion + gap-preservation + sub-SAT actions-price); 5 slots NAMED-UNPRICED, conditional = step; no claim.
 
 ## ROOM CM - premise a1-ii: the biconditional both ways under a manufactured w (unbundled)
 
