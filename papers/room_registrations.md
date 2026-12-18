@@ -1383,6 +1383,54 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_dl_instrument_termini.md`.
 - Status: BANKED (Run 1647): IMPROVEMENT-INSTRUMENT-TERMINI-ALL-CEILING - ONE closure; 6 instruments 1 literal circuit-LB + 5 other ceilings, 0 closes/receipts/bounds; one pool; scope nuance literal claim confirmed for BK trio not broader six-set, ceiling holds all six; no claim.
 
+## ROOM DM - thread T1a: cross-kind identity bond in representation/encoding frames
+
+- DECIDES: WATSON OUTWARD hunt on ONE frame class for the named-not-exhibited cross-kind identity bond. T1 pull = a differing-closure frame that names or prices the bond. THIS ROOM: representation/encoding frames. The named shape (from CL 1616 / CO 1620 / F4): a cross-kind identity bond row carrying (i) F-to-w typed conversion, (ii) R1 identity bond `Vars(z) ≡ X`, (iii) R2 joining state across kinds. TASK: does any opened representation/encoding frame supply such a bond at general grade? Per object actor/currency/anchor, never averaged. FENCES: a named shape is NOT an exhibited object; a finding is a LEAD with kernel-build gap, NOT a receipt; OUTWARD import only (Fig 6 :23), composition inside closure cannot add atom (Fig 6 :21); NOT FOUND/NOT SEARCHED never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. RE-OPEN T2 (repair-dependency cycle, threads ledger §4) as PRIOR CASE — pulling T1 must re-open T2. HONEST CEILING before search: CROSS-KIND-BOND-NOT-FOUND-IN-REPRESENTATION-FRAMES with the named shape stated; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass; opened primaries with author/venue/year; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: threads ledger 1651/1652 [T1<->T2 adjacency], CL 1616 / CO 1620 / CQ 1614 [named shape], CK 1617 Q2 [carrier unmet], Fig 6 :21/:23, route ceiling.
+- ANALOGUE: a translator between two languages that must preserve identity of referents - the dictionary is the bond [actors / currency / anchor = representation frames / identity preservation / the bond].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: representation/encoding frames for the cross-kind bond alone.
+- Atom hoped for: a named lead with kernel gap or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_dm_rep_frame_bond.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM DN - thread T1b: cross-kind identity bond in proof/certificate-composition frames
+
+- DECIDES: WATSON OUTWARD hunt on ONE frame class. THIS ROOM: proof/certificate-composition frames (proof-carrying data, composed certificates, joining-state mechanisms) - where a bond joining two kinds could live. Same named shape as DM. TASK: does any opened proof-composition frame supply the cross-kind identity bond + joining state at general grade? Per object actor/currency/anchor, never averaged. FENCES identical to DM: named shape not exhibited, lead not receipt, OUTWARD only (Fig 6 :23), Fig 6 :21, NOT FOUND/NOT SEARCHED never ABSENT, two grades never merged, no claim. RE-OPEN T2 as PRIOR CASE. HONEST CEILING: CROSS-KIND-BOND-NOT-FOUND-IN-PROOF-COMPOSITION-FRAMES with named shape; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass; opened primaries with author/venue/year; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: threads ledger 1651/1652 [T1<->T2], CO 1620 [manufacture-together form H1-H2 a filter], CL 1616, CW 1628 [externalGrounding], Fig 6 :21/:23, route ceiling.
+- ANALOGUE: a seam joining two different materials - strong in one piece, strong in the other, untested at the seam [actors / currency / anchor = proof-composition frames / joining strength / the bond].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: proof/certificate-composition frames for the bond alone.
+- Atom hoped for: a named lead with kernel gap or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_dn_proof_frame_bond.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM DO - thread T1c: cross-kind identity bond in oracle/relativized frames
+
+- DECIDES: WATSON OUTWARD hunt on ONE frame class. THIS ROOM: oracle/relativized frames - the differing-closure case par excellence (Wee's O, relativization, algebrization). TASK: does any opened oracle/relativized frame supply the cross-kind identity bond + joining state at general grade, or supply the *external grounding* that CW's simultaneity outline named? Per object actor/currency/anchor, never averaged. FENCES: oracle result valued in a formal theory is NOT general slot (ii); named shape not exhibited; lead not receipt; Fig 6 :21/:23; NOT FOUND/NOT SEARCHED never ABSENT; two grades never merged; no claim. RE-OPEN T2 as PRIOR CASE. HONEST CEILING: CROSS-KIND-BOND-NOT-FOUND-IN-ORACLE-FRAMES with named shape; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass; opened primaries with author/venue/year; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: threads ledger 1651/1652 [T1<->T2], CW 1628 [simultaneity externalGrounding], Run 1449/1450 [RelCor OWED], Run 1641 [no propagation], Fig 6 :21/:23, route ceiling.
+- ANALOGUE: a bridge between two islands that are already connected at a different depth - the existing connection is the question [actors / currency / anchor = oracle frames / cross-kind joining / the bond].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: oracle/relativized frames for the bond alone.
+- Atom hoped for: a named lead with kernel gap or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_do_oracle_frame_bond.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM DP - thread T1d: convergence audit — one named shape or several objects?
+
+- DECIDES: WATSON audit on ONE meta-question from T1: the convergence across F4 (CL/CO/CQ bond), G9 (CW two outlines), I1/I2 (HN26 misattribution), J1 (candidate-5 five closures) was stamped **one pool, not N witnesses**. TASK: per source, does each name the SAME cross-kind identity-bond shape, or are there distinct objects that were conflated by the convergence label? Per object actor/currency/anchor, never averaged. This is a resolution check on a prior finding, NOT a new source hunt. FENCES: a convergence audit can REVISE a stamp but is not itself a finding about the atom; NOT FOUND never ABSENT, two grades never merged, no claim, kernel arbiter. RE-OPEN T2 as PRIOR CASE. HONEST CEILING: BOND-CONVERGENCE-ONE-POOL-CONFIRMED-OR-REVISED with per-source disposition; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over the four banked syntheses; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: threads ledger 1651/1652 [T1 one pool], syntheses 1621 F4 / 1632 G9 / 1643 I1-I2 / 1649 J1, Fig 2 :40, route ceiling.
+- ANALOGUE: four witnesses describing the same suspect - check whether they describe one person or four who look alike [actors / currency / anchor = the four convergence rows / shape identity / the bond].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the identity of the converged named shape alone.
+- Atom hoped for: a per-source disposition (same shape / distinct objects); never a receipt.
+- Artifact: `papers/room_dp_bond_convergence_audit.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
