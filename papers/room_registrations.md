@@ -1177,7 +1177,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: C4's size=>bounded-envelope law at general grade alone.
 - Atom hoped for: the law's grade disposition or a per-object NOT-FOUND; never a receipt.
 - Artifact: `papers/room_cr_c4_law.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1623): C4-LAW-GENERAL-GRADE-NOT-FOUND - ONE test L; size=>envelope law depth-restricted (log^(d-1)m), not general grade; f(s) vs f(s,d) partition; 8 objects, LMN/Tal one pool; no claim.
 
 ## ROOM CS - C4 nearest miss, test S: the bounded space/envelope (unbundled)
 
