@@ -1273,7 +1273,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the gap-2 key offset alone.
 - Atom hoped for: the exact offset price or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_cz_gap2_offset.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1637): GAP2-KEY-OFFSET-PRICE-NOT-FOUND - ONE subtask; gap-2 re-key = 2 units = offset 5, split-first forced, buy-down <=3 NOT FOUND; C9 cited not summed; no claim.
 
 ## ROOM DA - candidate 3d: the offset-bound arithmetic (why 3 + UNITS + SUM(dk) >= 4)
 
