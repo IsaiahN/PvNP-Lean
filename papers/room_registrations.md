@@ -852,7 +852,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: well-founded decrease mechanisms for PPT algorithms at general grade.
 - Atom hoped for: a named descent measure as a lead with kernel-build gap, or the scoped no-measure obstruction with NOT FOUND never ABSENT.
 - Artifact: `papers/room_bp_descent_field.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1591): DESCENT-NOT-FOUND-IN-OPENED-SOURCES - the last unhunted typed field; no total computable well-founded measure on PPT (halting/Rice), nearest misses SCT/WQO restricted-grade corroboration seats; descent recognizer TESTED->KILLED; atom OWED.
 
 ## Common rules (kept intact across all four rooms)
 
