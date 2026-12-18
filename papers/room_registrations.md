@@ -1801,7 +1801,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: TOY-PAID → general-OWED propagation alone.
 - Atom hoped for: per-row effect, never a general receipt.
 - Artifact: `papers/room_fc_toy_propagation.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1702): TOY-PAID-PROPAGATION-ASSESSED - T10c; PAID TOY NONE effect on 5 general OWED rows, no claim.
 
 ## ROOM FD - thread T10d: universality check — is non-propagation a law or a scoped observation?
 
