@@ -1789,7 +1789,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the OWED-row dependency graph alone.
 - Atom hoped for: per-pair status map, never a receipt.
 - Artifact: `papers/room_fb_owed_graph.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1701): OWED-DEPENDENCY-GRAPH-MAPPED - T10b; 81-pair matrix (0 edge/6 no-edge/60 UNTESTED/15 NOT RUN), UNTESTED != no-edge, no claim.
 
 ## ROOM FC - thread T10c: does a PAID TOY receipt propagate to any general OWED row?
 
