@@ -924,7 +924,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the 2026 claim wave and its utility to the corridor.
 - Atom hoped for: an inventory with per-claim utility classification, not a receipt.
 - Artifact: `papers/room_bv_2026_claims.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1597): 2026 CLAIM WAVE INVENTORIED - 16 claims with VFI/CS/FR utility; Deep Thought statement-gap; two general-grade receipt patterns named (acceptance chain + non-authoring verifier), NOT the atom; circuit-bound rows fence-only; no claim.
 
 ## ROOM BW - cross-field analogues to our TOY kernel receipts
 
