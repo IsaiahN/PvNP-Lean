@@ -1575,6 +1575,54 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_eb_build_obstacle_audit.md`.
 - Status: BANKED (Run 1670): BUILD-OBSTACLE-CLASSIFIED - T4d; F3 pad/audit atom/general actions structurally unbuildable TOY, externalGrounding deferred facsimile, joining state deferred TOY/barred general; obstacle != receipt; no claim.
 
+## ROOM ED - thread T5a: diagnostic definition — what exactly is a two-level law/price structure
+
+- DECIDES: WATSON pass on ONE question — state the diagnostic precisely before applying it. A two-level law/price structure = a conditional theorem (floor/invariant holds GIVEN premises) whose premises are themselves a price list (enumerated, not derived; "never a universal"). TASK: from the two banked instances (C3 DA offset floor, C5 DI coAM optimality) extract the exact schema — what counts as the conditional theorem, what as the contingent premise list, and the criterion that separates the levels — per object, never averaged. FENCES: a schema is a filter, not a verdict; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: TWO-LEVEL-SCHEMA-DEFINED-OR-NOT-IN-OPENED-SOURCES with the criterion named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1639 [pattern named], Run 1644 [DI instance], DA 1635 [C3 instance], Run 1631/1649 [syntheses], threads ledger 1651 [T5], route ceiling.
+- ANALOGUE: stating the rule of a game before scoring any player - the rule is not a score [actors / currency / anchor = theorem layer / premise layer / the separation criterion].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the two-level diagnostic schema alone.
+- Atom hoped for: a precise schema or NOT-DEFINED; never a receipt.
+- Artifact: `papers/room_ed_two_level_schema.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM EE - thread T5b: apply the diagnostic to R1 (atom / slot ii)
+
+- DECIDES: WATSON pass on ONE standing open object — R1 (the general-grade atom / slot (ii), the universal-and-proved condition on one Q). TASK: does R1 decompose into a conditional theorem + contingent price-list premises? Specifically: is the CH 1607 seven-part condition on ONE Q a theorem given premises that are themselves unproved prices, and what would those premises be? Per part actor/currency/anchor, never averaged. FENCES: a decomposition is not a receipt; slot (ii) stays unfilled; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: SLOT-II-TWO-LEVEL-DECOMPOSITION-ASSESSED-IN-OPENED-SOURCES with per-part disposition; no existence/impossibility, no slot fill. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: CH 1607 [seven-part slot ii], BO 1590, Run 1650 [standing open object 1], ED [schema], threads ledger 1651 [T5], route ceiling.
+- ANALOGUE: asking whether a locked door's condition is a theorem or a bill of unmet prices [actors / currency / anchor = slot-ii parts / theorem-vs-premise / the lock].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: R1 (atom/slot ii) two-level decomposition alone.
+- Atom hoped for: per-part disposition, never a receipt.
+- Artifact: `papers/room_ee_r1_decomposition.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM EF - thread T5c: apply the diagnostic to R2 (priced actions)
+
+- DECIDES: WATSON pass on ONE standing open object — R2 (priced actions, the action currency at general grade). TASK: is the action-pricing gap a conditional theorem + contingent premises (e.g. "actions are priceable given a measure on PPT algorithms" where the measure is the unproved price premise), or a genuinely different failure kind? Per object actor/currency/anchor, never averaged. FENCES: an analysis is not a price; general actions stay UNPRICED; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: ACTION-PRICE-TWO-LEVEL-ASSESSED-IN-OPENED-SOURCES with the premise named; no existence/impossibility, no price paid. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1493 [no faithful scalarization], CH slot vi, EA 1671 [TOY two-currency PAID not general], Run 1650 [standing open object 2], ED [schema], threads ledger 1651 [T5/T8 adjacency], route ceiling.
+- ANALOGUE: asking what metering device would be needed before a toll can be charged - the gap is the unbuilt meter [actors / currency / anchor = action price / measure premise / the meter].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: R2 (priced actions) two-level structure alone.
+- Atom hoped for: premise named or NOT-ASSESSED; never a receipt.
+- Artifact: `papers/room_ef_r2_action_price.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM EG - thread T5d: apply the diagnostic to R3 (unpriced action coordinate)
+
+- DECIDES: WATSON pass on ONE standing open object — R3 (the unpriced action coordinate / route-ceiling premise, distinct from R2's general priced actions: R3 is the standing premise state, R2 the priced target). TASK: does R3 exhibit the two-level structure — a conditional statement "if actions were priced then X" whose premise is itself unproved — and does applying the diagnostic change R3's status from OWED to anything? Per object actor/currency/anchor, never averaged. FENCES: a diagnostic application is not a discharge; R3 stays OWED; route ceiling forbids circuit lower bounds; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, kernel arbiter. HONEST CEILING before search: R3-TWO-LEVEL-ASSESSED-OWED-UNCHANGED-IN-OPENED-SOURCES with per-object disposition; no existence/impossibility, no discharge. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Runs 1431/1440 [Pessiland frontier], Run 1650 [standing objects], R1/R2 [sibling rooms], ED [schema], threads ledger 1651 [T5], route ceiling.
+- ANALOGUE: asking whether the oldest unpaid bill is unpaid for a priced reason or an unpriced one [actors / currency / anchor = R3 premise / theorem-vs-premise / the unpaid state].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: R3 (unpriced action coordinate) two-level structure alone.
+- Atom hoped for: per-object disposition with OWED-unchanged or NOT-ASSESSED; never a receipt.
+- Artifact: `papers/room_eg_r3_coordinate.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
