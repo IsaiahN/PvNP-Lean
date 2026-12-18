@@ -1933,7 +1933,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: lift-route dependency circularity alone.
 - Atom hoped for: per-edge forced/independent map, never a general impossibility.
 - Artifact: `papers/room_gc2_circularity_lift.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1721): CIRCULARITY-MAPPED-IN-OPENED-SOURCES - 8 FORCED / 4 INDEPENDENT / 12 UNTESTED edges, limit=>descent FORCED (forcing != supplying), L->I FORCED; no impossibility stamped, no claim.
 
 ## ROOM GC-3 - OUTWARD import hunt for the general discipline (unbundled WATSON)
 
