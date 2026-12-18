@@ -1189,7 +1189,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: C4's bounded envelope at general grade alone.
 - Atom hoped for: the space disposition or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_cs_c4_space.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1624): C4-SPACE-GENERAL-GRADE-NOT-FOUND - ONE test S; envelope log^(d-1)m constant-d only, vacuous general grade; GRADE break not co-presence; no claim.
 
 ## ROOM CT - C4 nearest miss, test W: the cheap witness (unbundled)
 
@@ -1201,7 +1201,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: C4's cheap witness at general grade alone.
 - Atom hoped for: the witness disposition or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_ct_c4_witness.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1625): C4-WITNESS-GENERAL-GRADE-NOT-FOUND - ONE test W; restricted-class witness != general-grade cheap witness; PASS-1 AC0 only, PASS-2 fails; no claim.
 
 ## ROOM CU - C4 nearest miss, test G: the six gates and terminus (unbundled)
 
