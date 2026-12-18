@@ -794,6 +794,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_bj_crypto_tweak_triage.md`.
 - Status: BANKED (Run 1586): NO-TWEAK-FORCES-THE-ATOM - factoring (subexp!=poly), P=BQP (relativized/collapse=algorithm), ECC (generic-model/Shopr premise-inert) tweaks each killed by a named property; Module-LWE carried spent from BI; atom OWED.
 
+## ROOM BK - the HN26 CMMSA/GapLearn factor-gap close (exhibit-side's named face)
+
+- DECIDES: WATSON pass on the one genuinely open, named-but-unworked face the audit surfaced - closing the ℓ factor gap in HN26 (STOC 2026 rev.1): the PROVED pin is ℓ^{1−o(1)} NP-hard approximation of CMMSA at large-constant ℓ vs O(ℓ) in coAM; Pessiland exclusion IFF CLOSING THE FACTOR GAP (named OPEN at Run 1548, Room AF; never attempted as a room; later only cited as GapLearn's killing attribute PASS-1+3+4 at Run 1567). Content: what exactly is the gap (the ℓ^{1−o(1)}→O(ℓ) interval, which side is the algorithm, which the hardness), what is the current best on each side with author/venue/year + verbatim quote, and what would a close actually require (the PCP-step / derandomization / average-case reduction machinery named at Rooms AC 1549 and the Atserias–Müller magnification target, Run 1575). HONEST CEILING stated up front: closing gives Pessiland's exclusion - an OWF CONDITIONAL on average-case hardness, NOT an unconditional OWF and NOT general slot (ii)/(iii) (Run 1431/1440: "closing gives ONLY Pessiland's exclusion"). So the win is a CONDITIONAL receipt: a tighter unconditional pin on the corridor's premise-side, not the atom. Apply the eight slots + five-attribute filter to the CLOSED object under the conditional premise; grade it honestly. If a close is reached -> name it as a conditional receipt with the exact premise and the kernel-build gap; if not -> close as FACTOR-GAP-NOT-CLOSED-IN-OPENED-SOURCES with the precise obstruction per side, atom OWED, NOT FOUND never ABSENT. A = B -> do not run it.
+- HOURS: one source pass; HN26 primary + Atserias–Müller 2025 + the pin sources opened at body grade via the direct-HTTP+pypdf instrument; fetch failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1548 Room AF [named the face OPEN, evidence not exhibit]; Run 1567 Room AT [GapLearn killed at PASS-1+3+4, open factor gap]; Runs 1431/1440 [closing gives ONLY Pessiland exclusion, conditional OWF]; Room AC 1549 [PCP-step coordinate]; Run 1575 Room BB [Atserias–Müller magnification target n^{−o(1)}-MCSP[2^{√ℓ}] ∉ FML[n^{1+δ}]]; Run 1515 [bridge test]; route ceiling.
+- ANALOGUE: narrowing an interval from both ends until they meet - the two endpoints are proved bounds, the meeting point is the open problem [actors / currency / anchor = the ℓ parameter / approximation ratio / the pin].
+- LIMIT: no P!=NP claim, no circuit lower banked (route ceiling), no collapse proof, two grades never merged; a conditional receipt is NOT slot (ii)/(iii); no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the HN26 CMMSA/GapLearn ℓ factor gap and the machinery to close it, at body grade.
+- Atom hoped for: a conditional receipt with the exact premise if the gap closes, or the scoped per-side obstruction with NOT FOUND never ABSENT.
+- Artifact: `papers/room_bk_hn26_factor_gap.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
