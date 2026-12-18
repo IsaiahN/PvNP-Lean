@@ -144,91 +144,91 @@ A "tested-no-edge" is a **filter** (Fig 9 :60): it prices the region where a pay
 
 ## 9. PER-PAIR STATUS TABLE — one row per ordered pair, never averaged
 
-Legend: **TNE** = tested-no-edge (§8); **UT** = UNTESTED (no banked edge; NOT FOUND/NOT SEARCHED never ABSENT; **not** no-edge); **NR-self** = NOT RUN (A=A); **NR-ident** = NOT RUN (A=B under banked identification, E7). Status vocabulary from the registration is spelled out in the Status column.
+Legend: **TNE** = tested-no-edge (§8); **TE** = tested-edge (0 banked; a pair would need a banked row stating that discharging A would discharge, sharpen-to-grade or propagate a grade to B); **UT** = UNTESTED (no banked edge; NOT FOUND/NOT SEARCHED never ABSENT; **not** no-edge); **NR-self** = NOT RUN (A=A); **NR-ident** = NOT RUN (A=B under banked identification, E7). The Status column spells out the registration's three statuses (tested-no-edge / tested-edge / UNTESTED) plus the two structural dispositions (NOT RUN), so every one of the 81 ordered pairs has a row. The **Forcing banked row** column names the banked row (or fence, or absence of a banked row) that fixes that pair's status. The **Reverser** column names what would move that pair to a different status — for a tested-no-edge pair, the named condition whose landing would reverse it; for an UNTESTED pair, a banked, opened row that raises the pair at grade; for a NOT RUN pair, lifting the fence in a different room. No row is averaged, summed, or given an edge-score; this is the full graph (which row depends on which), not a "no propagation found" summary.
 
-| # | A → B | Status | Banked basis |
-|---|---|---|---|
-| 1 | SLOT → SLOT | NR-self — NOT RUN (A=A) | fence; no self-edge |
-| 2 | SLOT → R1 | **UNTESTED** | no banked row says filling slot (ii) grades R1; reverse of E8 not banked |
-| 3 | SLOT → R2 | **UNTESTED** | no banked row says filling slot (ii) grades R2; E8 leaves R2 UNPRICED |
-| 4 | SLOT → R3 | **UNTESTED** | no banked row says filling slot (ii) grades R3; E7 drift kept side by side, not merged |
-| 5 | SLOT → RELCOR | **UNTESTED** | reverse of E6 not banked; RelCor gate F-1/F-2/F-3 none fired (E1) |
-| 6 | SLOT → X1 | **UNTESTED** | reverse of E2 not banked |
-| 7 | SLOT → X2 | **UNTESTED** | reverse of E3 not banked |
-| 8 | SLOT → X3 | NR-ident — NOT RUN (A=B under banked identification) | E4/E7: "same empty slot" |
-| 9 | SLOT → PREM | NR-ident — NOT RUN (A=B under banked identification) | E7: "the empty slot is the premise itself" |
-| 10 | R1 → SLOT | **UNTESTED** | no banked row says paying R1 grades slot (ii) |
-| 11 | R1 → R1 | NR-self — NOT RUN (A=A) | fence; no self-edge |
-| 12 | R1 → R2 | **UNTESTED** | E8: distinct price rows; no dependence banked |
-| 13 | R1 → R3 | **UNTESTED** | E8: distinct price rows; no dependence banked |
-| 14 | R1 → RELCOR | **UNTESTED** | no banked dependence between action price and RelCor |
-| 15 | R1 → X1 | **UNTESTED** | no banked dependence |
-| 16 | R1 → X2 | **UNTESTED** | no banked dependence |
-| 17 | R1 → X3 | **UNTESTED** | no banked dependence |
-| 18 | R1 → PREM | **UNTESTED** | E7 drift (Room EE "R1 = atom/slot (ii)" vs Run 1497 "R1 = injective XOR") kept side by side, NOT banked identity |
-| 19 | R2 → SLOT | **UNTESTED** | EF 1675/E8: action price necessary-not-sufficient; a structural note, not a tested propagation pair |
-| 20 | R2 → R1 | **UNTESTED** | E8: distinct price rows; no dependence banked |
-| 21 | R2 → R2 | NR-self — NOT RUN (A=A) | fence; no self-edge |
-| 22 | R2 → R3 | **UNTESTED** | E8: R2 priced target vs R3 premise state, distinct; no dependence banked |
-| 23 | R2 → RELCOR | **UNTESTED** | no banked dependence |
-| 24 | R2 → X1 | **UNTESTED** | no banked dependence |
-| 25 | R2 → X2 | **UNTESTED** | no banked dependence |
-| 26 | R2 → X3 | **UNTESTED** | no banked dependence |
-| 27 | R2 → PREM | **UNTESTED** | no banked row says pricing R2 pays the premise; E8 |
-| 28 | R3 → SLOT | **UNTESTED** | E7 drift; not banked identity; no tested propagation pair |
-| 29 | R3 → R1 | **UNTESTED** | E8: distinct price rows |
-| 30 | R3 → R2 | **UNTESTED** | E8: distinct price rows |
-| 31 | R3 → R3 | NR-self — NOT RUN (A=A) | fence; no self-edge |
-| 32 | R3 → RELCOR | **UNTESTED** | no banked dependence |
-| 33 | R3 → X1 | **UNTESTED** | no banked dependence |
-| 34 | R3 → X2 | **UNTESTED** | no banked dependence |
-| 35 | R3 → X3 | **UNTESTED** | no banked dependence |
-| 36 | R3 → PREM | **UNTESTED** | E7 drift ("standing premise state") kept side by side, NOT merged; no tested propagation pair |
-| 37 | RELCOR → SLOT | **tested-no-edge** | E6 (T5) — no unconditional grade; reverser stands |
-| 38 | RELCOR → R1 | **UNTESTED** | no banked dependence |
-| 39 | RELCOR → R2 | **UNTESTED** | no banked dependence |
-| 40 | RELCOR → R3 | **UNTESTED** | no banked dependence |
-| 41 | RELCOR → X1 | **UNTESTED** | no banked dependence |
-| 42 | RELCOR → X2 | **UNTESTED** | no banked dependence |
-| 43 | RELCOR → X3 | **UNTESTED** | no banked dependence |
-| 44 | RELCOR → PREM | **tested-no-edge** | E6 (T6) — HARD at O ≠ OWF^O; reverser stands |
-| 45 | RELCOR → RELCOR | NR-self — NOT RUN (A=A) | fence; no self-edge |
-| 46 | X1 → SLOT | **tested-no-edge** | E2/E5 (T1) — reverser stands |
-| 47 | X1 → R1 | **UNTESTED** | no banked dependence |
-| 48 | X1 → R2 | **UNTESTED** | no banked dependence |
-| 49 | X1 → R3 | **UNTESTED** | no banked dependence |
-| 50 | X1 → RELCOR | **UNTESTED** | no banked dependence |
-| 51 | X1 → X1 | NR-self — NOT RUN (A=A) | fence; no self-edge |
-| 52 | X1 → X2 | **UNTESTED** | E5: crossings distinct leads; no dependence banked |
-| 53 | X1 → X3 | **UNTESTED** | E5: crossings distinct leads; no dependence banked |
-| 54 | X1 → PREM | **tested-no-edge** | E2/E5/E7 (T2) — reverser stands |
-| 55 | X2 → SLOT | **tested-no-edge** | E3/E5 (T3) — reverser stands |
-| 56 | X2 → R1 | **UNTESTED** | no banked dependence |
-| 57 | X2 → R2 | **UNTESTED** | no banked dependence |
-| 58 | X2 → R3 | **UNTESTED** | no banked dependence |
-| 59 | X2 → RELCOR | **UNTESTED** | no banked dependence |
-| 60 | X2 → X1 | **UNTESTED** | reverse of pair 52 not banked |
-| 61 | X2 → X2 | NR-self — NOT RUN (A=A) | fence; no self-edge |
-| 62 | X2 → X3 | **UNTESTED** | E5: crossings distinct leads; no dependence banked |
-| 63 | X2 → PREM | **tested-no-edge** | E3/E5/E7 (T4) — reverser stands |
-| 64 | X3 → SLOT | NR-ident — NOT RUN (A=B under banked identification) | E4/E7: "same empty slot" |
-| 65 | X3 → R1 | **UNTESTED** | no banked dependence |
-| 66 | X3 → R2 | **UNTESTED** | no banked dependence |
-| 67 | X3 → R3 | **UNTESTED** | no banked dependence |
-| 68 | X3 → RELCOR | **UNTESTED** | no banked dependence |
-| 69 | X3 → X1 | **UNTESTED** | reverse of pair 53 not banked |
-| 70 | X3 → X2 | **UNTESTED** | reverse of pair 62 not banked |
-| 71 | X3 → X3 | NR-self — NOT RUN (A=A) | fence; no self-edge |
-| 72 | X3 → PREM | NR-ident — NOT RUN (A=B under banked identification) | E4/E7: same root object |
-| 73 | PREM → SLOT | NR-ident — NOT RUN (A=B under banked identification) | E7: "empty slot is the premise itself" |
-| 74 | PREM → R1 | **UNTESTED** | no banked row says paying the premise grades R1 |
-| 75 | PREM → R2 | **UNTESTED** | no banked row says paying the premise grades R2 |
-| 76 | PREM → R3 | **UNTESTED** | E7 drift kept side by side, not merged |
-| 77 | PREM → RELCOR | **UNTESTED** | reverse of E6 not banked |
-| 78 | PREM → X1 | **UNTESTED** | reverse of E2 not banked |
-| 79 | PREM → X2 | **UNTESTED** | reverse of E3 not banked |
-| 80 | PREM → X3 | NR-ident — NOT RUN (A=B under banked identification) | E4/E7: same root object |
-| 81 | PREM → PREM | NR-self — NOT RUN (A=A) | fence; no self-edge |
+| # | A → B | Status | Forcing banked row | Reverser |
+|---|---|---|---|---|
+| 1 | SLOT → SLOT | NR-self — NOT RUN (A=A) | fence; no self-edge | lift the self-pair fence (different room) |
+| 2 | SLOT → R1 | **UNTESTED** | none banked (reverse of E8 not banked) | a banked, opened row raising SLOT → R1 |
+| 3 | SLOT → R2 | **UNTESTED** | none banked; E8 leaves R2 UNPRICED | a banked, opened row raising SLOT → R2 |
+| 4 | SLOT → R3 | **UNTESTED** | none banked; E7 drift kept side by side, not merged | a banked, opened row raising SLOT → R3 |
+| 5 | SLOT → RELCOR | **UNTESTED** | none banked; reverse of E6 not banked (F-1/F-2/F-3 none fired, E1) | a banked, opened row raising SLOT → RELCOR |
+| 6 | SLOT → X1 | **UNTESTED** | none banked; reverse of E2 not banked | a banked, opened row raising SLOT → X1 |
+| 7 | SLOT → X2 | **UNTESTED** | none banked; reverse of E3 not banked | a banked, opened row raising SLOT → X2 |
+| 8 | SLOT → X3 | NR-ident — NOT RUN (A=B under banked identification) | E4/E7: "same empty slot" | a source de-identifying X3 from SLOT (different room) |
+| 9 | SLOT → PREM | NR-ident — NOT RUN (A=B under banked identification) | E7: "the empty slot is the premise itself" | a source de-identifying SLOT from PREM (different room) |
+| 10 | R1 → SLOT | **UNTESTED** | none banked | a banked, opened row raising R1 → SLOT |
+| 11 | R1 → R1 | NR-self — NOT RUN (A=A) | fence; no self-edge | lift the self-pair fence |
+| 12 | R1 → R2 | **UNTESTED** | none banked (E8: distinct price rows) | a banked, opened row raising R1 → R2 |
+| 13 | R1 → R3 | **UNTESTED** | none banked (E8: distinct price rows) | a banked, opened row raising R1 → R3 |
+| 14 | R1 → RELCOR | **UNTESTED** | none banked | a banked, opened row raising R1 → RELCOR |
+| 15 | R1 → X1 | **UNTESTED** | none banked | a banked, opened row raising R1 → X1 |
+| 16 | R1 → X2 | **UNTESTED** | none banked | a banked, opened row raising R1 → X2 |
+| 17 | R1 → X3 | **UNTESTED** | none banked | a banked, opened row raising R1 → X3 |
+| 18 | R1 → PREM | **UNTESTED** | none banked (E7 drift kept side by side, not merged) | a banked, opened row raising R1 → PREM |
+| 19 | R2 → SLOT | **UNTESTED** | none banked (EF 1675/E8: necessary-not-sufficient, a structural note) | a banked, opened row raising R2 → SLOT |
+| 20 | R2 → R1 | **UNTESTED** | none banked (E8: distinct price rows) | a banked, opened row raising R2 → R1 |
+| 21 | R2 → R2 | NR-self — NOT RUN (A=A) | fence; no self-edge | lift the self-pair fence |
+| 22 | R2 → R3 | **UNTESTED** | none banked (E8: R2 priced target vs R3 premise state, distinct) | a banked, opened row raising R2 → R3 |
+| 23 | R2 → RELCOR | **UNTESTED** | none banked | a banked, opened row raising R2 → RELCOR |
+| 24 | R2 → X1 | **UNTESTED** | none banked | a banked, opened row raising R2 → X1 |
+| 25 | R2 → X2 | **UNTESTED** | none banked | a banked, opened row raising R2 → X2 |
+| 26 | R2 → X3 | **UNTESTED** | none banked | a banked, opened row raising R2 → X3 |
+| 27 | R2 → PREM | **UNTESTED** | none banked (E8) | a banked, opened row raising R2 → PREM |
+| 28 | R3 → SLOT | **UNTESTED** | none banked (E7 drift; not banked identity) | a banked, opened row raising R3 → SLOT |
+| 29 | R3 → R1 | **UNTESTED** | none banked (E8: distinct price rows) | a banked, opened row raising R3 → R1 |
+| 30 | R3 → R2 | **UNTESTED** | none banked (E8: distinct price rows) | a banked, opened row raising R3 → R2 |
+| 31 | R3 → R3 | NR-self — NOT RUN (A=A) | fence; no self-edge | lift the self-pair fence |
+| 32 | R3 → RELCOR | **UNTESTED** | none banked | a banked, opened row raising R3 → RELCOR |
+| 33 | R3 → X1 | **UNTESTED** | none banked | a banked, opened row raising R3 → X1 |
+| 34 | R3 → X2 | **UNTESTED** | none banked | a banked, opened row raising R3 → X2 |
+| 35 | R3 → X3 | **UNTESTED** | none banked | a banked, opened row raising R3 → X3 |
+| 36 | R3 → PREM | **UNTESTED** | none banked (E7 drift kept side by side, not merged) | a banked, opened row raising R3 → PREM |
+| 37 | RELCOR → SLOT | **tested-no-edge** | E6 (T5): no unconditional grade | a non-relativizing proof reaching unconditional slot (ii) |
+| 38 | RELCOR → R1 | **UNTESTED** | none banked | a banked, opened row raising RELCOR → R1 |
+| 39 | RELCOR → R2 | **UNTESTED** | none banked | a banked, opened row raising RELCOR → R2 |
+| 40 | RELCOR → R3 | **UNTESTED** | none banked | a banked, opened row raising RELCOR → R3 |
+| 41 | RELCOR → X1 | **UNTESTED** | none banked | a banked, opened row raising RELCOR → X1 |
+| 42 | RELCOR → X2 | **UNTESTED** | none banked | a banked, opened row raising RELCOR → X2 |
+| 43 | RELCOR → X3 | **UNTESTED** | none banked | a banked, opened row raising RELCOR → X3 |
+| 44 | RELCOR → PREM | **tested-no-edge** | E6 (T6): HARD at O ≠ OWF^O | (i)–(v) of Run 1450 firing at the premise grade |
+| 45 | RELCOR → RELCOR | NR-self — NOT RUN (A=A) | fence; no self-edge | lift the self-pair fence |
+| 46 | X1 → SLOT | **tested-no-edge** | E2/E5 (T1) | the BridgeSpec-pattern correspondence lands |
+| 47 | X1 → R1 | **UNTESTED** | none banked | a banked, opened row raising X1 → R1 |
+| 48 | X1 → R2 | **UNTESTED** | none banked | a banked, opened row raising X1 → R2 |
+| 49 | X1 → R3 | **UNTESTED** | none banked | a banked, opened row raising X1 → R3 |
+| 50 | X1 → RELCOR | **UNTESTED** | none banked | a banked, opened row raising X1 → RELCOR |
+| 51 | X1 → X1 | NR-self — NOT RUN (A=A) | fence; no self-edge | lift the self-pair fence |
+| 52 | X1 → X2 | **UNTESTED** | none banked (E5: crossings distinct leads) | a banked, opened row raising X1 → X2 |
+| 53 | X1 → X3 | **UNTESTED** | none banked (E5: crossings distinct leads) | a banked, opened row raising X1 → X3 |
+| 54 | X1 → PREM | **tested-no-edge** | E2/E5/E7 (T2) | a kernel-checked ZK bridge with an exhibited family |
+| 55 | X2 → SLOT | **tested-no-edge** | E3/E5 (T3) | recovered-as-limits + cost clause paid (missing parts X/Y land) |
+| 56 | X2 → R1 | **UNTESTED** | none banked | a banked, opened row raising X2 → R1 |
+| 57 | X2 → R2 | **UNTESTED** | none banked | a banked, opened row raising X2 → R2 |
+| 58 | X2 → R3 | **UNTESTED** | none banked | a banked, opened row raising X2 → R3 |
+| 59 | X2 → RELCOR | **UNTESTED** | none banked | a banked, opened row raising X2 → RELCOR |
+| 60 | X2 → X1 | **UNTESTED** | none banked (reverse of pair 52) | a banked, opened row raising X2 → X1 |
+| 61 | X2 → X2 | NR-self — NOT RUN (A=A) | fence; no self-edge | lift the self-pair fence |
+| 62 | X2 → X3 | **UNTESTED** | none banked (E5: crossings distinct leads) | a banked, opened row raising X2 → X3 |
+| 63 | X2 → PREM | **tested-no-edge** | E3/E5/E7 (T4) | as T3 plus a premise-bearing receipt |
+| 64 | X3 → SLOT | NR-ident — NOT RUN (A=B under banked identification) | E4/E7: "same empty slot" | a source de-identifying X3 from SLOT (different room) |
+| 65 | X3 → R1 | **UNTESTED** | none banked | a banked, opened row raising X3 → R1 |
+| 66 | X3 → R2 | **UNTESTED** | none banked | a banked, opened row raising X3 → R2 |
+| 67 | X3 → R3 | **UNTESTED** | none banked | a banked, opened row raising X3 → R3 |
+| 68 | X3 → RELCOR | **UNTESTED** | none banked | a banked, opened row raising X3 → RELCOR |
+| 69 | X3 → X1 | **UNTESTED** | none banked (reverse of pair 53) | a banked, opened row raising X3 → X1 |
+| 70 | X3 → X2 | **UNTESTED** | none banked (reverse of pair 62) | a banked, opened row raising X3 → X2 |
+| 71 | X3 → X3 | NR-self — NOT RUN (A=A) | fence; no self-edge | lift the self-pair fence |
+| 72 | X3 → PREM | NR-ident — NOT RUN (A=B under banked identification) | E4/E7: same root object | a source de-identifying X3 from PREM (different room) |
+| 73 | PREM → SLOT | NR-ident — NOT RUN (A=B under banked identification) | E7: "empty slot is the premise itself" | a source de-identifying PREM from SLOT (different room) |
+| 74 | PREM → R1 | **UNTESTED** | none banked | a banked, opened row raising PREM → R1 |
+| 75 | PREM → R2 | **UNTESTED** | none banked | a banked, opened row raising PREM → R2 |
+| 76 | PREM → R3 | **UNTESTED** | none banked (E7 drift kept side by side, not merged) | a banked, opened row raising PREM → R3 |
+| 77 | PREM → RELCOR | **UNTESTED** | none banked (reverse of E6) | a banked, opened row raising PREM → RELCOR |
+| 78 | PREM → X1 | **UNTESTED** | none banked (reverse of E2) | a banked, opened row raising PREM → X1 |
+| 79 | PREM → X2 | **UNTESTED** | none banked (reverse of E3) | a banked, opened row raising PREM → X2 |
+| 80 | PREM → X3 | NR-ident — NOT RUN (A=B under banked identification) | E4/E7: same root object | a source de-identifying PREM from X3 (different room) |
+| 81 | PREM → PREM | NR-self — NOT RUN (A=A) | fence; no self-edge | lift the self-pair fence |
 
 **Tally (one row per pair, never averaged):** 81 ordered pairs = **tested-edge 0** + **tested-no-edge 6** (T1–T6) + **UNTESTED 60** + **NOT RUN (A=A) 9** + **NOT RUN (A=B identification) 6**. Every UNTESTED row is NOT SEARCHED / NOT FOUND, **never ABSENT** — an UNTESTED row is not a no-edge. Not one row assigns a grade to any standing object; the graph is a filter (Fig 9 :60).
 
@@ -243,8 +243,9 @@ Legend: **TNE** = tested-no-edge (§8); **UT** = UNTESTED (no banked edge; NOT F
 - **cost if wrong:** reading an UNTESTED pair as "no edge" would turn NOT SEARCHED/NOT FOUND into ABSENT (Fig 8 :39) and silently elevate T10's POSSIBLY TRUE to a law — that is FD's question, not this one; reading a tested-no-edge as "non-propagation proved" would let a filter hand a verdict (Fig 9 :60); summing the six no-edges into "closes never propagate" would merge distinct per-pair readings (Fig 2 :40, one pool) and bundle what must be split (Fig 14 :120).
 - **undoable:** a classification + named basis per pair, not a claim; revisable without touching any verdict.
 - **reversed by:** a banked, opened row raising any of the 60 UNTESTED pairs at grade (moves that pair to tested-edge or tested-no-edge), or one reversing a T1–T6 basis (moves that pair); none present. A differing-closure import moving a wall is allowed by Fig 6 :23 but none is banked, and none would turn this map into a payment.
+- **Scoped NOT FOUND, not ABSENT — explicit (Fig 8 :39):** the "no edge in opened rows" result (zero tested-edge pairs plus the six tested-no-edge pairs T1–T6) is a **scoped NOT FOUND over the banked, opened rows only**, **NOT ABSENT**. It does **not** prove that no propagation exists in unopened sources: every unopened body and unsearched pair stays NOT SEARCHED / NOT FOUND, never ABSENT, and the 60 UNTESTED pairs were not even raised in the bank, so "no edge" has not been tested for them. The six no-edges are outputs of the §9 matrix, not a substitute for it; their named reversers (§8 / §9) remain standing. General non-propagation stays POSSIBLY TRUE (Room FD); this verdict moves no standing object's grade and claims no law.
 
-**One pool (Fig 2 :40), not independent confirmations; per pair, never averaged; NOT FOUND never ABSENT; tested-no-edge ≠ ABSENT; two grades never merged; no edge stamped as a verdict.**
+**One pool (Fig 2 :40), not independent confirmations; per pair, never averaged; NOT FOUND never ABSENT; tested-no-edge ≠ ABSENT; "no edge in opened rows" = scoped NOT FOUND over banked rows, NOT ABSENT (Fig 8 :39), no proof about unopened sources; two grades never merged; no edge stamped as a verdict.**
 
 ---
 
