@@ -1033,6 +1033,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Atom hoped for: a kernel-checked variant (receipt with grade), or the exact kernelization piece named per variant.
 - Artifact: `papers/room_cf_zk_mild_owf.md`.
 - Status: BANKED (Run 1609): ZK-BRIDGE-KERNEL-GAP-UNFILLED - V1-V9 + D1-D6; one TOY/shape receipt (ZkShapeSpec BF8703D9EA049B03) grade stamped NOT bridge/atom; gap = BridgeSpec correspondence to upstream ZK module (body NOT SEARCHED); atom OWED.
+- Amendment (Run 1610): upstream ZK module body SEARCHED - full GMW needs NONUNIFORM OWF; uniform OWF buys only novel/incomparable GenerableZeroKnowledge; GMW.AdvicePRG 'not known to follow from uniform one-wayness'; corroborates BX wrong-denominator + CF premise-equivalent stand-in + two-grade split; CORROBORATION NOT receipt, no grade merge; CF verdict STANDS, gap specified from both sides.
 
 ## ROOM CG - the LP-pair formalism / settlement shape and its variants / descendants (lead from Run 1606 crossing 2)
 
