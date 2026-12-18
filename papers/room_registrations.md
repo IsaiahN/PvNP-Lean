@@ -830,6 +830,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_bn_finite_model_container.md`.
 - Status: BANKED (Run 1589): NO-FINITE-MODEL-CONTAINER-FOR-PPT - small-model forall is over decidable-theory models not PPT (SET B inv 1 fails at denominator); effective bound => decision procedure + Rice 1953 => criterion impossible for all PPT; Room G/BF/AI fenced; atom OWED.
 
+## ROOM BO - typed gap analysis: the atom as a Lean structure with missing fields
+
+- DECIDES: WATSON document pass banked on the user's request to preserve the 'cleaned core' typed specification of the audit atom and the field-by-field gap analysis it enables. Content: (1) a Lean structure sketch separating Q : PPT → Prop (universal property on algorithms) from Q' : Arena.Carrier → Prop (checkable property in the arena), with fields carrier/wf/capture/bond/descent/check/exhibit - the load-bearing field being bond : ∀ A, Q'(capture A) → Q A (the preservation law / S→W bond / Run 1515 validity-only transfer), and descent : ∀ a, Q' a → ∃ b, Q' b ∧ b ≺ a (the no-infinite-regress contradiction engine); (2) the field-by-field mapping of every closed room to the specific field it lacked (AW/AX: size-respecting capture; AZ/BF: the bond - L+S and W in different branches; BB: currency lift; BJ: generic-model check; BE: exhibit; E/H: non-producing check of the universal; TOY receipts: finite-domain ∀); (3) the mechanical location of Rice's obstruction: decidable Q' + bond over all programs ⇒ decidable Q, contradiction - so the denominator mismatch sits exactly in the bond field; (4) honest corrections vs the raw sketch: Exhaustible is not a Mathlib class, Big-O is =O[l] with a filter not = O(1), containment is a proof not a function, slot (viii) checks the universal proof not per-element Q'. HONEST CEILING: this is a SPEC / import filter, NOT a receipt - no kernel build, no atom filled, no claim. A = B -> do not run it.
+- HOURS: one document pass; figure lines quoted verbatim BEFORE verdicts; no new search (typed fields + gap map are banked readings from Runs 1494/1515/1554/1570-1590).
+- PRIOR CASE: Run 1588 BM [invariant sets this spec operationalizes], Run 1589 BN [Rice obstruction located in the bond field], Runs 1570-1572 [AW/AX/AY], Run 1573 AZ, Run 1579 BF, Runs 1502/1504 E/H [schema/generating checker], Run 1494 [eight slots], Fig 9 :60, Fig 12 :117, Fig 10 :42, Fig 6 :21.
+- ANALOGUE: a parts list with empty slots - each banked negative is identified by the component it failed to supply [actors / currency / anchor = the structure field / the candidate / the unfilled slot (ii)].
+- LIMIT: no P!=NP claim, no circuit lower bound (route ceiling), no collapse proof, two grades never merged; the structure is a hypothesis-shaped specification, NOT an existence assertion; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: the atom's typed shape and which field each closed room lacked.
+- Atom hoped for: a banked import filter (field-by-field near-miss test), NOT a receipt.
+- Artifact: `papers/room_bo_typed_gap.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
