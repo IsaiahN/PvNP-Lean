@@ -1645,7 +1645,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the misattributed-target face alone.
 - Atom hoped for: face classification + detection test, never a receipt.
 - Artifact: `papers/room_ei_misattribution_face.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1683): MISATTRIBUTION-FACE-CLASSIFIED - T6b; generalizable bounded (2 instances), T0-T5 gates, PROVENANCE-not-BREAK, NO prior verdict changed; no claim.
 
 ## ROOM EJ - thread T6c: the version-drift face (Revision #1 pin vs flawed original)
 
