@@ -1861,7 +1861,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: general-grade HN23 bridge receipt alone.
 - Atom hoped for: named receipt requirement, never a receipt.
 - Artifact: `papers/room_ga5_general_bridges.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1711): GENERAL-BRIDGE-RECEIPT-NOT-FOUND - six-component general-grade requirement named, TOY not general, general audit atom named-not-built; no claim.
 
 ## ROOM GA-6 - GCT coordinate census against the four barrier closures
 
