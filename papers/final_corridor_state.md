@@ -35,9 +35,14 @@ Grading of that would-be object (Run 1587, verbatim): **eight slots fail (ii)/(i
 2. **Priced actions (R1/R2/R3)** — the unpriced action coordinate; a named but unpaid price (candidate 3 taxonomy).
 3. **The cross-kind identity bond** ? a **LEAD** named in F4 rows (CL/CO/CQ) with a kernel-build gap; NAMED NOT EXHIBITED. **Stamp correction (Run 1657):** DP 1656 revised the cross-candidate "one bond" convergence ? it was a bundle; the bond is NOT established as one object spanning candidates (G9 distinct readings, I1-I2 provenance object, J1 five distinct closures). It survives as a LEAD in F4 only. Not a finding, not a receipt; changes no grade.
 
-## 5. Accumulated break taxonomy (distinctions, not receipts)
+## 5. Accumulated taxonomy (distinctions, not receipts) — TWO KINDS (corrected Runs 1685/1688/1690/1692)
 
-GRADE, CO-PRESENCE, PRICE, MISATTRIBUTED TARGET, NON-PROPAGATION, VERSION-DRIFT, CAP-BY-COORDINATE, SCOPE-NUANCE — plus the type distinctions form≠price, filter≠carry, asymmetry≠scalar, and the two-level law/price structure (conditional theorem + contingent premises).
+The former flat eight-face list was a **bundle** (BUNDLE-ERASURE, Fig 14 :120); it is now split by T6/T7 into two kinds. Canonical table: `papers/room_eq_taxonomy_consolidation.md` (EQ 1688, cap row corrected 1690).
+
+- **KIND A — BREAK faces** (lower an object verdict): GRADE, CO-PRESENCE, PRICE. PRICE has a three-way criterion (EN 1687: G / C / P = NAMED ∧ UNPAID ∧ LOAD-BEARING toll) but **one banked instance** (candidate 3); its generalization screen (EP 1691) found NO new instance (NOT FOUND, never ABSENT — POSSIBLY TRUE beyond closure).
+- **KIND B — PROVENANCE faces** (re-address a search; object verdicts unchanged): MISATTRIBUTED TARGET, VERSION-DRIFT, SCOPE-NUANCE.
+- **Not break faces:** CAP-BY-COORDINATE — reclassified by EO 1689 as a verdict-preserving filter, provenance-adjacent (sibling of SCOPE-NUANCE, not identified); NON-PROPAGATION — a structural relation between OWED rows, not a break.
+- **Filters / type distinctions (context, not faces):** FILTER-NOT-BOND, fraction≠toll, coordinate≠toll, form≠price, filter≠carry, asymmetry≠scalar, law/price two-level (conditional theorem + contingent premises).
 
 This vocabulary is **reusable** and is the genuine meta-level yield of the queue; whether it helps find the atom is **OPEN / POSSIBLY TRUE** — nothing excludes it, nothing confirms it. It is not a receipt and changes no grade.
 

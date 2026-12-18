@@ -1719,6 +1719,54 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_eq_taxonomy_consolidation.md`.
 - Status: BANKED (Run 1688): BREAK-TAXONOMY-CONSOLIDATED - T7d; two-kind table, CAP provisional pending EO, kinds stay split; no claim.
 
+## ROOM ET - thread T8a: the C1 action scale (sub-SAT(z) / SAT(z) actions-price) — what would price it
+
+- DECIDES: WATSON pass on ONE currency site — the action SCALE named in C1 (synthesis 1621 F5: sub-SAT(z)-scale actions-price, named as a spec not a paid price). TASK: can a general-grade price be attached to the SAT(z)-scale action coordinate, and what would the receipt require? Per object actor/currency/anchor, never averaged. FENCES: a named scale is not a paid price; general actions stay UNPRICED; T5's EF (R2) already found the two-level reading non-qualifying (cite, do not re-run); NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: ACTION-SCALE-PRICE-NOT-FOUND-IN-OPENED-SOURCES with the missing receipt named; no existence/impossibility, no price paid. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: synthesis 1621 F5/F8 [action scale named], EF 1675 [R2 two-level non-qualifying], Run 1493 [no scalarization], Run 1650 [standing object 2], threads ledger 1651 [T8], route ceiling.
+- ANALOGUE: a meter calibrated at toy scale - naming the units is not installing it on the unbounded line [actors / currency / anchor = action scale / price / the receipt].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: C1 action-scale pricing alone.
+- Atom hoped for: the named receipt requirement or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_et_action_scale.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM EU - thread T8b: no-faithful-scalarization — why actions cannot be summed into bits
+
+- DECIDES: WATSON pass on ONE currency site — the no-faithful-scalarization law (Run 1493, Fig 12 :125-130) that forbids summing bits and actions. TASK: is this law the standing reason the action coordinate stays unpriced, and does any opened source price actions WITHOUT scalarizing (a per-coordinate receipt)? Per object actor/currency/anchor, never averaged. FENCES: the law is a HELD row, not a new finding; a per-coordinate price is not a scalarization; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: ACTION-PRICE-WITHOUT-SCALARIZATION-NOT-FOUND-IN-OPENED-SOURCES with the per-coordinate form named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1493 [no faithful scalarization], EA 1671 [TOY two-currency PAID unsummed], DL 1647 [bit vs action counts], Run 1552 [FOI two currencies], threads ledger 1651 [T8], route ceiling.
+- ANALOGUE: two ledgers that cannot be added - the proof is that the sum misprices, not that a column is missing [actors / currency / anchor = bits and actions / no-scalarization / the per-coordinate receipt].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: no-scalarization as the action-price obstacle alone.
+- Atom hoped for: per-coordinate price form or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_eu_no_scalarization.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM EV - thread T8c: the C5 PASS-5 / price crossing (terminus filter vs currency)
+
+- DECIDES: WATSON pass on ONE currency site — C5's PASS-5 finding (synthesis 1649 J4, Run 1650 §3): a conditional OWF passes PASS-5 (terminates at OWF) but fails slots (ii)/(iii) on grade/nature; DX showed PASS-5 is a SEPARATE gate from grade. TASK: does the PASS-5/price structure illuminate the action currency — i.e. is "priced actions" another terminus-pass-that-fails-elsewhere? Per object actor/currency/anchor, never averaged. FENCES: a filter pass is not a verdict (Fig 9 :60); price analysis is not a price; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: PASS5-ACTION-STRUCTURE-ASSESSED-IN-OPENED-SOURCES with per-object disposition; no existence/impossibility, no price paid. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1650 §3 [PASS-5 precision], DX 1667 [PASS-5 separate gate], synthesis 1649 J4, Run 1566 [filter spec], threads ledger 1651 [T8], route ceiling.
+- ANALOGUE: a stamp on the right envelope but the wrong class - the gate is not the value [actors / currency / anchor = PASS-5 terminal / filter vs price / the crossing].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: PASS-5/price structure for actions alone.
+- Atom hoped for: per-object disposition, never a receipt.
+- Artifact: `papers/room_ev_pass5_price.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM EW - thread T8d: scoping audit — did T5 (EF/EG) already discharge the T8 pull?
+
+- DECIDES: WATSON audit on ONE question — T8's pull ("price actions at one named crossing") overlaps T5's R2/R3 rooms (EF 1675 "namable but non-qualifying"; EG 1677 "two-level shape but OWED unchanged"). TASK: is T8 fully subsumed by T5 — i.e. did EF/EG already answer "can actions be priced at a named crossing?" — or is there a residual T8 question the T5 applications did not touch? Per object actor/currency/anchor, never averaged. This is a scoping resolution, NOT a re-run of EF/EG. FENCES: a scoping result is not a receipt; do not re-screen EF/EG conclusions; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: T8-SCOPE-RESOLVED-SUBSUMED-OR-RESIDUAL-IN-OPENED-SOURCES with the verdict; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked rows; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: EF 1675 [R2], EG 1677 [R3], synthesis T5 1679, threads ledger 1651 [T8/T5], route ceiling.
+- ANALOGUE: checking whether a new errand is already on the list - read the list before leaving [actors / currency / anchor = T8 pull / T5 coverage / the residual].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: T8-vs-T5 pull overlap alone.
+- Atom hoped for: SUBSUMED or RESIDUAL verdict, never a receipt.
+- Artifact: `papers/room_ew_t8_scope.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
