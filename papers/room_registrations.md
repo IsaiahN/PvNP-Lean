@@ -1849,7 +1849,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the c = O(1) corner alone.
 - Atom hoped for: per-object disposition, never a receipt.
 - Artifact: `papers/room_ga2_c_o1.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1709): C-O1-CORNER-SCOPED - O1/O4 OWED (general-grade requirement named), O2/O3/O5 tested-no-edge at their grades, TOY not general, no claim.
 
 ## ROOM GA-5 - general-grade HN23 learning-bridges kernelization
 
