@@ -1560,8 +1560,8 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
 - Closure searched: TOY two-currency price receipt build alone.
 - Atom hoped for: PAID (TOY receipt) or NOT BUILT; never general priced actions.
-- Artifact: `papers/room_ea_price_facsimile_build.md` (+ optional lean/TwoCurrencyToy2.lean).
-- Status: REGISTERED / OPEN / UNBANKED.
+- Artifact: `papers/room_ea_price_facsimile_build.md` (+ lean/TwoCurrencyToy2.lean/olean).
+- Status: PAID/TOY (Run 1671): TwoCurrencyToy2 OLEAN EF5E5BECE80D6C00, EXITCODE 0, axiom audit 0 choice 0 sorryAx, honest re-derivation one fact; general actions R1/R2/R3 OWED, no claim.
 
 ## ROOM EB - thread T4d: build feasibility audit — why were the other named targets NOT BUILT?
 
