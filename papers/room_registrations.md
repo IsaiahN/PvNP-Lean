@@ -1911,6 +1911,42 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_gb3_fold_bounds.md` (+ lean/FoldBoundsToy.lean).
 - Status: BANKED (Run 1718): FOLD-BOUND-SEPARATION-PROVED(TOY) PAID - OLEAN EFD8D2C6070145BA recompiled hash-identical, 0 choice/sorryAx; disciplines separate at depth3 witness only; no claim.
 
+## ROOM GC-1 - uniform parameterized family (toy schema, one process family)
+
+- DECIDES: WATSON build on ONE question - does a SINGLE fixed process family (parameterized by n, timed adaptive histories defined once for all n) admit, for every n, a folded graph on which the two disciplines separate, with bounds b1(n), b2(n) and price functions named BEFORE search? Outcomes named before search: (a) UNIFORM-FAMILY-SEPARATION(TOY-SCHEMA) - ∀n≥N0 separation theorem over the toy family, bounds/price functions exact, same folded graph per n, checker independent; (b) UNIFORM-FAMILY-REFUTED(TOY-SCHEMA) - disciplines coincide for some/all n in the family by decide/induction; (c) UNIFORM-TOY-NOT-BUILT - finite obstruction receipts. TAUTOLOGY GUARD: process family fixed before bounds chosen; separation must be computed from graph data, not by choosing bound = witness depth per n ad hoc (bounds are named functions of n stated in the artifact header area before results). FENCES: TOY-SCHEMA stamp only - a ∀n theorem over toy predicates is NOT a general-grade receipt and NOT slot (ii); labels P-like/NP-like only; NOT FOUND never ABSENT; no scalarization; no P/NP claim; route ceiling; kernel arbiter; main session independently recompiles + hash-verifies before PAID. HONEST CEILING before search: one of the three stamps above. A = B -> do not run it.
+- HOURS: one build pass (parameterized family + room artifact); failures priced.
+- PRIOR CASE: GB-3 1718 (two-step separation toy), GB-1 1715, Flattening 1495, Run 1493, route ceiling.
+- ANALOGUE: one recipe tested at every batch size instead of one batch [actors / currency / anchor = process family / bits-actions price functions / ∀n separation].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; TOY-SCHEMA only; lean/ build discipline (imports first, axiom audit bottom, verify by OLEAN); scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: uniform toy-schema separation alone.
+- Atom hoped for: one of three stamps, never a general receipt.
+- Artifact: `papers/room_gc1_uniform_family.md` (+ lean/ toy file named in room).
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GC-2 - circularity of the lift routes (two-step order vs flat)
+
+- DECIDES: WATSON pass on ONE question - is every lift from finite toy separations to general separation circular in the precise sense that it must supply a general-grade field it purports to derive? TASK: formalize the three lift routes (uniform family, limit/descent, import) as dependency claims over the atom's fields (BO 1590 eight fields), and for each route either (i) exhibit the dependency edge to a general-grade field with the forcing banked row, or (ii) prove the route independent of that field at schema level. Dependency graph per ordered pair, never averaged (FB 1701 method); UNTESTED pairs marked, never ABSENT. Special case to decide: limit lift => descent discipline (well-founded strict decrease on violation side, BO corrected typing) - is the edge forced? FENCES: a dependency map is a filter not a verdict (Fig 9 :60); circularity at schema level is not a general impossibility theorem (Fig 8 :40 scope); NOT FOUND/NOT SEARCHED never ABSENT; no P/NP claim; route ceiling; kernel arbiter. HONEST CEILING before search: CIRCULARITY-MAPPED-IN-OPENED-SOURCES with per-edge status forced-edge / independent / UNTESTED; no existence/impossibility beyond the map. A = B -> do not run it.
+- HOURS: one document pass over banked rows (medium, priced separately from GC-1 build).
+- PRIOR CASE: GB-1 1715, GB-3 1718, FB 1701/1705 (81-pair method), CC 1602 rank, CB 1603 order, 1604 choke, CV 1629, route ceiling.
+- ANALOGUE: checking whether every road from the valley to the summit secretly requires the summit pass [actors / currency / anchor = lift routes / dependency edges / general-grade fields].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build (document/schema pass; a Lean schema theorem only if the artifact names it as separate outcome); scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: lift-route dependency circularity alone.
+- Atom hoped for: per-edge forced/independent map, never a general impossibility.
+- Artifact: `papers/room_gc2_circularity_lift.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GC-3 - OUTWARD import hunt for the general discipline (unbundled WATSON)
+
+- DECIDES: WATSON (figures primary, world secondary) on ONE question - does any opened outside frame already hold a general-grade discipline that predicts the residual's shape (same folded object, two disciplines separating/coinciding at general grade) well enough to pass the import gates? CANDIDATE HABITAT to census per object (enumerated, never composed): concurrency trace theory (Mazurkiewicz independence), configuration-graph/reachability formalizations, complexity-class definition formalizations (e.g. Formal Conjectures P/NP encodings), plus any frame the census surfaces. Per candidate: source gate (provenance, author/venue/year, body read) + shadow test (does it predict GB-1/GB-3 shape: same-web non-flattening + bound/quantifier separation?) + independence debit. FENCES: world corroborates only, never overrules figures; a candidate must hold the discipline at GENERAL grade in its own terms, toy instances do not count (grade fence); NOT FOUND/NOT SEARCHED never ABSENT; no P/NP claim; route ceiling; kernel arbiter. HONEST CEILING before search: IMPORT-CANDIDATE-ASSESSED-IN-OPENED-SOURCES with per-candidate gate table (pass/fail per gate + reverser); a pass names a candidate, it does not import it (import itself needs user decision + registration). A = B -> do not run it.
+- HOURS: one WATSON pass (figures verbatim first, then world bodies read; medium-high, priced separately).
+- PRIOR CASE: GB-1 1715, GB-3 1718, BX/BY/BZ 1598-1600, DO/DM/DN 1653-1655, AI 1554, BF 1579, route ceiling, Fig 6 :23 import gates.
+- ANALOGUE: auditioning translators for a treaty - each must hold the general text, not one page [actors / currency / anchor = candidate frames / gate costs / residual shape].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; document-only (no kernel build, no import executed); scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: outside frames holding the general discipline alone.
+- Atom hoped for: per-candidate gate table, never an import receipt.
+- Artifact: `papers/room_gc3_import_watson.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
