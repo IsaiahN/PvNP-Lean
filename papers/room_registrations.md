@@ -1225,7 +1225,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the simultaneity-vs-temporal reading of the premise-graph cycle alone.
 - Atom hoped for: a per-edge discriminator verdict, or UNLANDED with both readings POSSIBLY TRUE; never a receipt.
 - Artifact: `papers/room_cv_temporal_discriminator.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1629): TEMPORAL-DISCRIMINATOR-UNLANDED - per-edge bond-sign test, TOY control Run 1552 explicit (general-grade only), CR/CS/CT/CU residuals NOT temporal, both readings POSSIBLY TRUE, spec change not receipt, no claim.
 
 ## ROOM CW - spec-revision consequence: what a revised target would look like if the temporal reading holds
 
