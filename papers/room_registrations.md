@@ -1213,7 +1213,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: C4's six gates + terminus alone.
 - Atom hoped for: per-gate disposition or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_cu_c4_gates.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1626): C4-GATES-WRONG-TERMINUS - ONE test G; G1/G3/G4 PASS restricted-grade only, G2/G5/G6 FAIL (non-algebrizing AW-excluded, general-grade vacuous, right terminus TC0 ceiling MAJORITY in TC0 = filter not separator); C4 NOT PROMOTED; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
