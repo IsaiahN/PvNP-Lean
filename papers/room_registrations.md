@@ -1297,7 +1297,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the MZ26 star-projection step at O alone.
 - Atom hoped for: a per-object body-grade verdict or NOT SEARCHED; never a receipt.
 - Artifact: `papers/room_db_mz26_star_o.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1642): MZ26-STAR-O-NOT-FOUND - F-1 body OPENED (Minzer-Zheng STOC 2026): unrelativized NP-hardness only, no oracle model, star-projection is HN26 Lemma 4.9 not MZ26; F-1 NOT FIRED, Stage 2 OWED, RelCor survives; no claim.
 
 ## ROOM DC - candidate 4b: F-2, Chiesa-Liu transfer mechanisms at O
 
