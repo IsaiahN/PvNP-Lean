@@ -828,7 +828,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: finite/small-model properties against the general-grade PPT containment requirement.
 - Atom hoped for: a general-grade size-respecting container named as a lead, or the scoped decidability/Rice obstruction with NOT FOUND never ABSENT.
 - Artifact: `papers/room_bn_finite_model_container.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1589): NO-FINITE-MODEL-CONTAINER-FOR-PPT - small-model forall is over decidable-theory models not PPT (SET B inv 1 fails at denominator); effective bound => decision procedure + Rice 1953 => criterion impossible for all PPT; Room G/BF/AI fenced; atom OWED.
 
 ## Common rules (kept intact across all four rooms)
 
