@@ -26,7 +26,13 @@
 - **The cross-kind identity bond is still NAMED NOT EXHIBITED.** No differing-closure frame supplied it; all three frame-class hunts returned NOT FOUND (T1: DO/DM/DN), the T1 "one shape" convergence was released, and the bond survives only as a LEAD in F4 rows.
 - **No general-grade receipt, no circuit lower bound, no collapse proof, no P=NP or P≠NP claim.** Every PAID receipt is TOY-stamped and fills no slot; every route ceiling held; the kernel is the arbiter.
 
-## 4. Close
+## 4. The meta-yield, in one line (for a future room to cite)
+
+**The campaign validated the granularity principle (every bundle corrected), established the two-kind break/provenance taxonomy, produced two clean TOY kernel receipts, and confirmed the standing open objects are independent axes — but did not move the atom.** Threads were *where-to-look*; the looking clarified the landscape without moving the objects.
+
+**Same three objects, better described.** The campaign closed with the same standing open objects it began with — slot (ii)/atom, priced actions, the cross-kind bond (plus R1/R2/R3 premises) — now precisely characterized: slot (ii) is a seven-part condition on one Q that does not decompose into a theorem+price list; priced actions have a named SAT(z) crossing cost and seven-part general receipt requirement, unfilled; the bond is a differing-closure identity/joining-state shape, NAMED NOT EXHIBITED, a LEAD in F4 only. Better described, not discharged — that is the honest bottom line.
+
+## 5. Close
 
 The candidate queue (T1–T10) is exhausted; each thread was unbundled into per-object rooms, synthesized, and banked. No new room is forced, and the corridor declines to manufacture one. The standing open objects remain explicitly open: slot (ii)/atom, priced actions, the cross-kind bond, and the R1/R2/R3 premises. Nothing in the thread sequence turns any of them into a receipt — and nothing rules them out.
 
