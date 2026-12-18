@@ -1441,7 +1441,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: premise-graph repair cycle register alone.
 - Atom hoped for: per-edge disposition, never a receipt.
 - Artifact: `papers/room_dq_premise_cycle.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1660): PREMISE-CYCLE-SPLIT - T2a; 7 qualified + 6 flattening + 0 of 13 strict repair-dep; circularity definitional/one-way not mutual; no claim.
 
 ## ROOM DR - thread T2b: repair-dependency cycle in the price-exit register (candidate 3)
 
@@ -1453,7 +1453,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: price-exit coupling register alone.
 - Atom hoped for: per-exit dependency disposition, never a receipt.
 - Artifact: `papers/room_dr_price_exit_cycle.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1659): PRICE-EXIT-COUPLING-CONFIRMED-CIRCULARITY-UNLANDED - T2b; coupling confirmed, cycle not established (one-way fan-in, back-edge E5 NOT FOUND); no claim.
 
 ## ROOM DS - thread T2c: repair-dependency cycle persistence across frame classes (DM reproduction)
 
