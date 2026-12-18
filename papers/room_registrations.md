@@ -890,6 +890,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `lean/RandomInjToy.lean` (+ OLEAN), with the pass noted in `papers/room_bs_randominjtoy_build.md`.
 - Status: BANKED (Run 1594): RANDOMINJTOY OLEAN BUILT, CLEAN GRADE - OLEAN 140200B EXIT 0 (independently re-verified); bond 2/7 tight, axiom profile axiom-free + [propext] only, 0 sorryAx/choice/Quot.sound; first Lean landing since Run 1574; TOY stamped, not slot (ii).
 
+## ROOM BT - different well-founded mechanisms for the descent field (not BP/BQ's five)
+
+- DECIDES: WATSON source pass on the user's explicit 'can you watson search for more or different [analogues]' - hunt GENUINELY NEW well-founded decrease mechanisms not screened by BP 1591 (SCT/ranking, WQO, ordinal analysis, K^t, dimension) or BQ 1592 (cut-elimination, Barwise compactness, Godel-Lob provability, realizability). Candidate source classes: (1) parity-game progress measures / rankings (well-founded ranks on game graphs, violation-preserving-ish); (2) Noetherian induction / Hilbert basis / monomial orders / Grobner-basis termination (well-founded algebra); (3) homeomorphic embedding / size-change-ish supercompilation orders; (4) Knaster-Tarski fixed points over complete lattices (well-founded induction); (5) sized types / well-founded recursion in type theory. For each: does it supply (a) a well-founded order on a countable arena capturable from PPT, (b) a proof-valued violation-preserving strict decrease across all violating PPT solvers, (c) the right terminus (OWF/P!=NP, PASS-5), (d) the non-relativizing/non-natural/per-object/general-grade gates + two currencies? FENCES: BP/BQ screened five each - cite as banked, do NOT re-run; these are new source classes. Honest ceiling declared BEFORE search: the atom is a conjunction of type constraints and each known engine violates at least one - expected close is DIFFERENT-DESCENT-MECHANISMS-NOT-FOUND-IN-OPENED-SOURCES with per-class obstruction, atom OWED, NOT FOUND never ABSENT (Fig 8 :39), NOT an impossibility proof. If a mechanism clears all four conditions -> NAME a lead with field coverage + kernel-build gap (NOT a receipt). A = B -> do not run it.
+- HOURS: one source pass; primaries at body grade via direct-HTTP+pypdf; fetch failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1591 BP [five mechanisms, computable descent killed], Run 1592 BQ [five proof-valued mechanisms, hybrid NOT FOUND], Run 1590 BO [typed conjunction + three commuting laws], Run 1588 BM [SET A invariants], Fig 6 :21, Fig 8 :39, route ceiling.
+- ANALOGUE: a parts bin of well-founded engines, test each against the atom's socket [actors / currency / anchor = the mechanism / the type constraints / slot (ii)].
+- LIMIT: no P!=NP claim, no circuit lower bound (route ceiling), no collapse proof, two grades never merged (a proof-valued decrease in a formal theory is NOT general slot (ii)); a lead is a named import with kernel-build gap, NOT a receipt; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: five new well-founded decrease mechanisms against the atom's descent + gates.
+- Atom hoped for: a mechanism clearing all four conditions named as a lead, or per-class NOT-FOUND obstructions.
+- Artifact: `papers/room_bt_different_descent.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
