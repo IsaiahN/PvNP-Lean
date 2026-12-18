@@ -888,7 +888,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the RandomInjToy kernel build with corrected representation.
 - Atom hoped for: an OLEAN-verified TOY receipt with clean axiom audit, or a precisely-named representation obstacle.
 - Artifact: `lean/RandomInjToy.lean` (+ OLEAN), with the pass noted in `papers/room_bs_randominjtoy_build.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1594): RANDOMINJTOY OLEAN BUILT, CLEAN GRADE - OLEAN 140200B EXIT 0 (independently re-verified); bond 2/7 tight, axiom profile axiom-free + [propext] only, 0 sorryAx/choice/Quot.sound; first Lean landing since Run 1574; TOY stamped, not slot (ii).
 
 ## Common rules (kept intact across all four rooms)
 
