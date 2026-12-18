@@ -1167,6 +1167,54 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_cq_z_independence.md`.
 - Status: BANKED (Run 1614): Z-INDEPENDENCE-COLLISION-NOT-RESOLVED - ONE premise a2-iii; Exit A consume z / Exit B per-instance price, both priced, W1..W6 banked non-carriers not re-screened; no claim.
 
+## ROOM CR - C4 nearest miss, test L: the size=>bounded-envelope law (unbundled)
+
+- DECIDES: WATSON pass on ONE test of the four-test template applied to C4 (Tal CCC 2017 / LMN). C4 banked row: 'AC0 Fourier concentration is a GENUINE size=>bounded-envelope law, but depth-restricted with a restricted-class witness and a TC0 ceiling - fails general-grade and terminus; priced as nearest miss, NOT promoted'. TEST L ONLY: is the size=>bounded-envelope law available at general grade, or only depth-restricted? C4 is the shared object across CR/CS/CT/CU but the CLOSURE here is the law's grade, not space/witness/gates. FENCES: a genuine law at restricted grade is NOT the general-grade field; NOT FOUND never ABSENT, NOT SEARCHED never ABSENT (Fig 8 :39); a nearest miss is not a promotion; two grades never merged; no P/NP claim, no circuit lower bound (route ceiling), kernel arbiter. HONEST CEILING before search: C4-LAW-GENERAL-GRADE-NOT-FOUND-IN-OPENED-SOURCES with the depth restriction named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass; banked rows + opened primaries where needed; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: the C4 kill-map row [four-test template L/S/W/G; AC0 Fourier concentration nearest miss; 15 opened sources incl. Tal CCC 2017], Runs 1598 [BX wrong denominator], 1601 [CA three-law break], 1613 [CJ grade-vs-co-presence break map], route ceiling.
+- ANALOGUE: a measuring cup certified accurate only in a temperature range - the calibration is real, the range is the question [actors / currency / anchor = the envelope law / grade / depth restriction].
+- LIMIT: no P!=NP claim, no circuit lower bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: C4's size=>bounded-envelope law at general grade alone.
+- Atom hoped for: the law's grade disposition or a per-object NOT-FOUND; never a receipt.
+- Artifact: `papers/room_cr_c4_law.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM CS - C4 nearest miss, test S: the bounded space/envelope (unbundled)
+
+- DECIDES: WATSON pass on ONE test of the four-test template applied to C4. TEST S ONLY: does C4 supply a bounded ordered space that collapses the forall into one comparable measurement, at general grade? C4's SPACE row was killed for other measures (ANF degree envelope=whole space, circuit min, gate count) - this room asks only whether the Fourier concentration envelope is bounded in the sense slot (i) needs. FENCES: a bounded envelope at restricted grade is NOT general-grade space; killed space rows cited not re-screened as reach; NOT FOUND never ABSENT (Fig 8 :39), two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: C4-SPACE-GENERAL-GRADE-NOT-FOUND-IN-OPENED-SOURCES with the boundedness obstruction named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass; banked rows + opened primaries where needed; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: the C4 kill-map row [SPACE killed list], the four-test template L/S/W/G, Runs 1598/1601/1613, route ceiling.
+- ANALOGUE: a ruler whose markings fit the object only after the object is shrunk - the boundedness is real, the shrinking is the restriction [actors / currency / anchor = the envelope / boundedness grade / depth restriction].
+- LIMIT: no P!=NP claim, no circuit lower bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: C4's bounded envelope at general grade alone.
+- Atom hoped for: the space disposition or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_cs_c4_space.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM CT - C4 nearest miss, test W: the cheap witness (unbundled)
+
+- DECIDES: WATSON pass on ONE test of the four-test template applied to C4. TEST W ONLY: does C4 carry a cheap non-producing witness at a fixed explicit family, at general grade? The banked row says C4 has a 'restricted-class witness' - this room asks whether that witness survives the general-grade and per-object gates (PASS-1/2), keeping the wrong-terminus and self-scoring kill patterns (C7/C8/C9) cited not re-screened. FENCES: restricted-class witness is NOT general-grade cheap witness; NOT FOUND never ABSENT (Fig 8 :39), two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: C4-WITNESS-GENERAL-GRADE-NOT-FOUND-IN-OPENED-SOURCES with the restricted-class obstruction named; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass; banked rows + opened primaries where needed; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: the C4 kill-map row [WITNESS killed C2/C7/C8/C9/C10/C11/C12; restricted-class witness], the four-test template, Runs 1599 [BY capture_sound], 1613, route ceiling.
+- ANALOGUE: a key that fits only one door in a restricted building - the fit is real, the building is the restriction [actors / currency / anchor = the witness / cheapness grade / restricted class].
+- LIMIT: no P!=NP claim, no circuit lower bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: C4's cheap witness at general grade alone.
+- Atom hoped for: the witness disposition or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_ct_c4_witness.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM CU - C4 nearest miss, test G: the six gates and terminus (unbundled)
+
+- DECIDES: WATSON pass on ONE test of the four-test template applied to C4. TEST G ONLY: do the six gates hold - non-relativizing, non-algebrizing, non-natural, per-object, general-grade, right terminus - with the TC0 ceiling as the named terminus failure? The banked row: C4 'fails general-grade and terminus'; this room screens each gate per object, never averaged. FENCES: a gate satisfied at restricted grade is NOT satisfied; TC0 ceiling is a wrong terminus, not a separator; NOT FOUND never ABSENT (Fig 8 :39), two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: C4-GATES-WRONG-TERMINUS-IN-OPENED-SOURCES with each failing gate named per object; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document/source pass; banked rows + opened primaries where needed; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: the C4 kill-map row [GATES killed - algebrizing/natural for algebraic measures, wrong terminus for query/communication; TC0 ceiling], the four-test template, Runs 1601/1613/1615, route ceiling.
+- ANALOGUE: a passport valid for entry only to the wrong country - every stamp is real, the destination is the failure [actors / currency / anchor = the gate / validity / terminus].
+- LIMIT: no P!=NP claim, no circuit lower bound, no collapse, two grades never merged; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: C4's six gates + terminus alone.
+- Atom hoped for: per-gate disposition or NOT-FOUND; never a receipt.
+- Artifact: `papers/room_cu_c4_gates.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
