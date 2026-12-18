@@ -1369,7 +1369,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the sigma_1 approximator alone.
 - Atom hoped for: the OWED disposition + discharge condition or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_dk_sigma1_approx.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1646): SIGMA1-APPROXIMATOR-STILL-OWED - ONE closure; discharge condition named (O(l)->l^{1-o(1)} learner), fresh ECCC page read, no source supplies improvement; NEXT polylog improvement, no claim.
 
 ## ROOM DL - candidate 5e: algorithm side 2 - improvement-instrument termini (circuit-LB / sparse-NP forall)
 
