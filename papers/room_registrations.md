@@ -616,7 +616,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: named pairwise/triple arrangements of G1-G8 with M1-M5.
 - Atom hoped for: an arrangement passing all three interface tests, or the scoped negative with the per-arrangement failure junction named.
 - Artifact: `papers/room_au_arrangement_interface_tests.md`.
-- Status: RE-OPENED (Run 1568, the user's facsimile correction) - the "all facsimiles fail" verdict is NOT banked; AU's arrangements are re-examined as Lean candidates under the corrected standard [facsimile that passes Lean is a landing, stamped with grade].
+- Status: BANKED (Run 1584): CORRECTED-FACSIMILE DISPOSITION - six TOY landings stamped (A1/A3/A4/A8/A9/A10), four LEAD/NOT FOUND with kernel-build gaps; bond at TOY grade genuinely supplied by A10 (FacsimileReceipt/FacsimileBank), general grade no T1-T3 arrangement fires, atom OWED. Input artifact left untouched (another writer's file).
 
 ## ROOM AV - re-examine banked facsimiles as Lean candidates (the user's corrected standard)
 
