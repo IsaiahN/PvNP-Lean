@@ -804,7 +804,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the HN26 CMMSA/GapLearn ℓ factor gap and the machinery to close it, at body grade.
 - Atom hoped for: a conditional receipt with the exact premise if the gap closes, or the scoped per-side obstruction with NOT FOUND never ABSENT.
 - Artifact: `papers/room_bk_hn26_factor_gap.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1587): FACTOR-GAP-NOT-CLOSED-IN-OPENED-SOURCES - ECCC original-vs-Revision-1 provenance trap registered, both endpoints pinned, meeting point held in no source; closing gives only conditional Pessiland exclusion, not slot (ii)/(iii); atom OWED.
 
 ## Common rules (kept intact across all four rooms)
 
