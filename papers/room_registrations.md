@@ -782,6 +782,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_bi_post_quantum.md`.
 - Status: BANKED (Run 1585): NO-PQC-ATOM-IN-OPENED-SOURCES - seven PQC families + Module-LWE reduction screened at body grade; bridge valid but premise unproved (carries no exhibit); correct Langlois-Stehle primary + citation drift registered; 2026 break claims fenced; atom OWED.
 
+## ROOM BJ - tweak triage on the named crypto hardness objects (factoring / P=BQP / ECC)
+
+- DECIDES: WATSON pass on the user's 'the tweaks on the 3-4 things I just mentioned' - apply the concrete TWEAK test to each named crypto hardness object the user raised: (O1) FACTORING / factoring-in-P and the Cogentic unconditional subexponential L[1/3,105] claim; (O2) P=BQP and its oracle-separations / derandomization consequences; (O3) ECC / ECDLP and the 2026 subexponential ECDL + coordinate-proof-gap claims. (O4) MODULE-LWE is CARRIED AS SPENT (Room BI 1585 closed NO-PQC-ATOM-IN-OPENED-SOURCES at full body grade; do NOT re-screen it as reach - guard #1/#5; re-examine only if a genuinely NEW tweak is named). For each object: enumerate the concrete tweaks that could push it toward the audit atom - e.g. O1 upgrade a proven subexponential bound to polynomial, or use factoring in NP∩coNP as a witness shape; O2 turn a relativized separation into an unrelativized one, or use P=BQP => factoring-in-P as a bridge; O3 use the generic-group Ω(√n) lower bound as a universal Q, or the coordinate-proof-gap as a witness. Test each tweak against the eight slots + six gates + five-attribute filter PASS-1..5 + Run 1515 bridge test + route ceiling. NAME the property that kills each tweak (wrong grade: subexponential != polynomial; relativized; generic-model-only; conditional premise; wrong terminus; producing verifier; lower bound against a circuit class = banned). All tweaks fail -> close as NO-TWEAK-FORCES-THE-ATOM-IN-OPENED-SOURCES with a per-object kill-map, atom OWED, NOT FOUND never ABSENT. A = B -> do not run it.
+- HOURS: one document/source pass; full texts opened with author/venue/year + verbatim quotes; 2026 claims fenced as secondary/NOT SEARCHED at primary grade, never banked.
+- PRIOR CASE: BI 1585 [Module-LWE spent, do not re-screen]; BD 1577 [tweaks on PCP + unique property closed as structural impossibility - the discipline template]; AY 1572 [Tal-interface tweaks fail at grade crossing]; AZ 1573 [counterfactual symmetry]; Run 1494 [eight slots]; Run 1566 [five-attribute filter]; Run 1515 [bridge validity-only]; route ceiling.
+- ANALOGUE: an adapter bench - try each plug (tweak) on the atom's socket and name which pin is wrong [actors / currency / anchor = the tweak / the failing slot / the grade].
+- LIMIT: no P!=NP claim, no circuit lower bound attempted or banked (route ceiling), no collapse proof, two grades never merged; a subexponential bound is NOT polynomial, a relativized separation is NOT unrelativized, a generic-model bound is NOT all-PPT; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: concrete tweaks on factoring / P=BQP / ECC against the atom profile, at full body grade.
+- Atom hoped for: a per-object tweak kill-map with the killing property, or (only if a genuine new tweak surfaces) a named lead with a kernel-build gap.
+- Artifact: `papers/room_bj_crypto_tweak_triage.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
