@@ -1837,7 +1837,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the SLOT→R1 ordered pair alone.
 - Atom hoped for: per-pair status, never a receipt.
 - Artifact: `papers/room_ga1_slot_r1.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1708): SLOT-R1-PAIR-SCORED-UNTESTED - status preserved, not edge/no-edge, no banked row removes 1/p slack for injective f, RelCor->SLOT excluded; no claim.
 
 ## ROOM GA-2 - the c = O(1) corner at general grade (AA 1535 named-not-run)
 
