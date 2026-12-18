@@ -1056,7 +1056,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: answer-shape junction variants + descendants + slot-(ii) fill status.
 - Atom hoped for: the exact slot-(ii) condition with kernel gap named, or a named filler with kernel-build gap (NOT a resolution).
 - Artifact: `papers/room_ch_answer_shape_junction.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1607): ANSWER-SHAPE-JUNCTION-SLOT-II-UNFILLED - 7 fill conditions named, nothing banked satisfies; TOY = finite-forall grade-stamped, not general-grade atom; spec clarification = spec change not receipt; atom OWED.
 
 ## Common rules (kept intact across all four rooms)
 
