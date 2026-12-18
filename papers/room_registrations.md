@@ -1129,7 +1129,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the conformity face under z-keying alone.
 - Atom hoped for: the missing price or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_cn_conformity_face.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1615): CONFORMITY-PREMISE-NOT-PRICED - ONE premise a1-iii; z-keyed conformance bond named (C1/C2/C3 + min-weight tracks SAT(z)); W1..W6 z-independent carried; conditional = step; no claim.
 
 ## ROOM CO - premise a2-i: the alignment manufacture (unbundled)
 
