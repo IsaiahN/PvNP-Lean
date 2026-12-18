@@ -1945,7 +1945,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: outside frames holding the general discipline alone.
 - Atom hoped for: per-candidate gate table, never an import receipt.
 - Artifact: `papers/room_gc3_import_watson.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1722): IMPORT-CANDIDATE-ASSESSED-IN-OPENED-SOURCES - C1-C4 all fail >=1 gate (shadow/grade/independence), general discipline OWED NOT FOUND never ABSENT, no import executed; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
