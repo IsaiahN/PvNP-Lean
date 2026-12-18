@@ -1417,7 +1417,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: oracle/relativized frames for the bond alone.
 - Atom hoped for: a named lead with kernel gap or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_do_oracle_frame_bond.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1653): CROSS-KIND-BOND-NOT-FOUND-IN-ORACLE-FRAMES - T1c; differing oracle != differing kind/carrier; 7 objects NOT FOUND/OWED/NAMED-NOT-EXHIBITED; T2 PRIOR CASE; NEXT frame differing in KIND; no claim.
 
 ## ROOM DP - thread T1d: convergence audit — one named shape or several objects?
 
