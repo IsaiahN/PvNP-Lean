@@ -1020,7 +1020,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: separate P-reading and NP-reading creation/discovery lineages + their contact.
 - Atom hoped for: a named contact frame (lead, NOT receipt), or per-lineage NOT-FOUND obstructions + the meta-test result.
 - Artifact: `papers/room_ce_dual_lineage_contact.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1606): DUAL-LINEAGE-CONTACT-NOT-FOUND - two per-object lineage censuses + Fig 14 contact test; 3 named crossings as LEADS with kernel-build gap (ZK-OWF, LP-pair, answer-shape), NOT atom; user hypothesis NOT CONFIRMED/NOT REFUTED; atom OWED.
 
 ## Common rules (kept intact across all four rooms)
 
