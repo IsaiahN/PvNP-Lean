@@ -842,6 +842,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_bo_typed_gap.md`.
 - Status: BANKED (Run 1590): TYPED GAP ANALYSIS - atom as structure (Q vs Q', capture/bond/descent/check/exhibit), bond+descent load-bearing and unfilled; six field recognizers + three correctness fixes; DESCENT as the one unhunted field - SPEC/import filter not a receipt.
 
+## ROOM BP - the descent field: a well-founded strict-decrease map on a counterexample
+
+- DECIDES: WATSON source pass on the one field of the typed atom (Room BO 1590) NO room has ever been chartered to hunt: DESCENT - a well-founded strict-decrease map on a counterexample, the engine that makes order-10 / four-color / Fermat-descent nonexistence proofs work (SET A invariant 5). Question: does any opened source supply, for PPT algorithms (or a general-grade handle on them), a measure `μ` into a well-founded order with a transformation `T` such that if A violates Q then T(A) violates Q and μ(T(A)) ≺ μ(A) - i.e. the contradiction engine of the typed `descent` field? Screen named descent mechanisms in complexity: Kolmogorov/time-bounded description measures, resource-bounded dimension rates, ranking functions / well-quasi-orders on programs, term/rewrite orderings, ranking functions for termination, potential/Lyapunov-style arguments (as pure math transfers), and any 2020-2026 source proving a well-founded decrease for a class containing all PPT solvers. FENCES: distinct from AW/AX (bounded arena, not decreasing transformation), from AM 1560 (finite dimension count, not a descent map), from BF 1579 cross-field; do NOT re-run them as reach. Apply the six BO field recognizers + SET A invariants + eight slots. HONEST CEILING: PPT has no known well-founded measure - the likely result is DESCENT-NOT-FOUND-IN-OPENED-SOURCES with the precise obstruction (no total computable well-founded measure on program behavior; halting/undecidability), atom OWED, NOT FOUND never ABSENT. If a measure survives -> NAME a lead with field coverage + kernel-build gap (NOT a receipt). A = B -> do not run it.
+- HOURS: one source pass; primaries opened at body grade via direct HTTP + pypdf; fetch failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: Run 1590 Room BO [typed field named, never hunted]; SET A invariant 5 from Run 1588 BM; Room AM 1560 [arithmetic finite count - fence], Rooms AW/AX 1570/1571 [arena not descent - fence], Room BF 1579, Run 1494 [eight slots], route ceiling.
+- ANALOGUE: an infinite-descent trap - the same engine that makes Fermat/order-10 proofs work, tested for the first time on PPT [actors / currency / anchor = the measure μ / strict decrease / slot (ii)].
+- LIMIT: no P!=NP claim, no circuit lower bound (route ceiling), no collapse proof, two grades never merged (a measure on a restricted class is NOT general PPT); a lead is a named import with a kernel-build gap, NOT a receipt; no kernel build; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: well-founded decrease mechanisms for PPT algorithms at general grade.
+- Atom hoped for: a named descent measure as a lead with kernel-build gap, or the scoped no-measure obstruction with NOT FOUND never ABSENT.
+- Artifact: `papers/room_bp_descent_field.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
