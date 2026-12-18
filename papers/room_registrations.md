@@ -1381,7 +1381,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the named improvement-instrument termini alone.
 - Atom hoped for: a per-instrument terminus table or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_dl_instrument_termini.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1647): IMPROVEMENT-INSTRUMENT-TERMINI-ALL-CEILING - ONE closure; 6 instruments 1 literal circuit-LB + 5 other ceilings, 0 closes/receipts/bounds; one pool; scope nuance literal claim confirmed for BK trio not broader six-set, ceiling holds all six; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
