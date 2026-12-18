@@ -25,4 +25,8 @@ Slot (ii) remains unfilled. No general-grade selection rule, no general flatteni
 
 The GB queue is exhausted. No new room is forced. The same three standing open objects remain, now with the selection joint tested at TOY grade and scoped. Next piece only on user decision: Test-3 import registration, DS unauthored-frame test, or a GB-1 scope extension, each with DECIDES/refuter before search.
 
+## 5. Addendum - GB-3 (Run 1718, appended after the original close; prior rows stand)
+
+GB-3 landed outcome (a) FOLD-BOUND-SEPARATION-PROVED(TOY), PAID: `FoldBoundsToy` OLEAN EFD8D2C6070145BA, independently recompiled hash-identical, 0 choice/sorryAx (1 axiom-free, 4 propext, 25 propext+Quot.sound). One folded graph (15 valid nodes, 14 edges, graphBits 215 exact under declared encoding) carries both disciplines: pLike (reach ≤2 steps) and npLike (exists path ≤3 steps passing cheapCheck) agree exactly at depth ≤2 (7 targets) and disagree at every depth-3 target (8 targets), witness (3,3) = [false,true,true]. Folding creates the object (priced re-mint, never flattening); bounds create the families (toy labels only). General-grade both steps remain OWED: step 1 cost named only as bound (configurations ≤ 2^poly(n) for polynomial-space processes, bits priced per declared encoding, never bare "exponential"), step 2 discipline = bond + check triad + descent at general grade. CV mapping not extended. Test-3 import remains prioritized-but-gated on user decision; DS test likewise.
+
 P VS NP: OPEN. NO CLAIM ANYWHERE. NO CIRCUIT LOWER BOUND ATTEMPTED OR BANKED (ROUTE CEILING). NO GENERAL RECEIPT. THE KERNEL IS THE ARBITER.
