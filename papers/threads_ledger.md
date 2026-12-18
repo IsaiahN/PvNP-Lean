@@ -55,4 +55,18 @@
 
 No thread above is a receipt, a slot fill, a grade change, or a P/NP claim. The "one bond" is a LEAD; the "process reading" is UNLANDED; the taxonomy is a reusable vocabulary whose usefulness for finding the atom is **OPEN / POSSIBLY TRUE** (1650 §5). Threads are where to look, not what was found.
 
+## 4. Amendments from review (Run 1652)
+
+- **BUNDLE-ERASURE — named process finding.** A bundled status erases type distinctions that change what the object *is* (form vs price, filter vs carry, cluster vs flat, one toll vs two, one closure vs five). It is the central methodological result across the five candidates — a PROCESS finding (like the stale-write catch), NOT a mathematical result and NOT reach. Reusable diagnostic for future candidates.
+- **One pool, not five witnesses — stated as a finding, not a caveat.** The five candidates are one evidence pool examined from different angles, not five independent lines. This bears on how much weight the combined set can carry: the convergence is internal structure of one pool (Fig 2 :40), not independent confirmation.
+- **Standing exclusion (terminus-grade).** Any closing path via Pessiland's exclusion yields a conditional OWF, not slot (ii) — right terminus family (passes PASS-5), wrong grade/nature (1650 §3). Reusable negative for any line closing that way.
+- **Consolidated taxonomy** — face, definition, candidate found, kind — is already landed in `final_corridor_state.md` §5 (Run 1650); this ledger does not duplicate it.
+- **T9 is a METHOD RULE, not a pullable thread.** Its "pull condition" was "method rule, not a room" — that is a category error in a thread table. T9 is moved to the method-rules note below; the thread table contains only pullable threads.
+- **Priority and cost annotations** (review): T3 = priority pull (organizes the whole queue — grade crossing, not co-presence); T8 = safest pull (concrete buildable target: price actions at a named crossing); T6 = cheapest pull (a ready-made room: DH full URL audit, already scoped); T1 = expensive (differing-closure frame search); T2/T4/T5/T7/T10 = medium. Costs are ratings, not prices (no unit/count/arithmetic) — a pull still needs a priced room registration.
+- **T1 ↔ T2 adjacency.** T1 (one unsupplied structure) and T2 (repair dependency cycle) are two views of one thing: T1 is the object, T2 is the dependency among its repairs. Kept separate for navigation (Fig 14 :120); pulling either must re-open the other as PRIOR CASE.
+
+## 5. Method rules (not pullable threads)
+
+- **T9 — granularity as the self-correcting instrument.** Per-object verification caught five wrong stamps, stale-write drift, misattribution, scope overreach. MUST REMAIN TRUE as PROCESS only; not reach, not a room. Standing rule: group for navigation, never for verdict.
+
 P VS NP: OPEN. NO CLAIM ANYWHERE. NO CIRCUIT LOWER BOUND ATTEMPTED OR BANKED (ROUTE CEILING). NO RECEIPT. THE KERNEL IS THE ARBITER.
