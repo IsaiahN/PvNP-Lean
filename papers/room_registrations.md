@@ -936,7 +936,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: cross-field analogues of the TOY receipt shape.
 - Atom hoped for: a taxonomy with per-analogue shape-match verdict, or a lead against the ceiling.
 - Artifact: `papers/room_bw_toy_analogues.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1605): EXPANDED TOY-ANALOGUE TAXONOMY + FIELD-ANCESTOR MAP - ~25 bounded sub-genres + 8-field horizontal screen, all corroboration seats, ZERO leads, atom OWED.
 
 ## ROOM BX - lineage hunt for the BOND field (Q'-over-model ⇒ Q-over-class at general grade)
 
