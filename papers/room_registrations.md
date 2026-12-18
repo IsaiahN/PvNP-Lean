@@ -1237,7 +1237,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the shape of a revised spec under the temporal reading, and its slot-fill status.
 - Atom hoped for: a per-field revised-type description + the explicit no-slot-fill verdict; never a receipt.
 - Artifact: `papers/room_cw_spec_revision.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1628): SPEC-REVISION-SHAPE-DESCRIBED-NOT-FILLED - two outlines (temporal TraceTarget / simultaneity + externalGrounding differing-closure bond), TOY control Run 1552 explicit, both NO-SLOT-FILL, no claim.
 
 ## Common rules (kept intact across all four rooms)
 
