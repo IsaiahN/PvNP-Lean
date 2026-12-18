@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="Segoe UI, Arial, sans-serif">
+<rect width="980" height="560" fill="#0f1420"/>
+<text x="490" y="36" text-anchor="middle" font-size="24" fill="#e8ecf4" font-weight="700">One web, two readings (time removed)</text>
+<text x="490" y="60" text-anchor="middle" font-size="13" fill="#9fb0c8">CE 1606 / Run 1250 / Fig 14: P-path and NP-tree are two projections of one web</text>
+<!-- center web -->
+<rect x="330" y="150" width="320" height="150" rx="14" fill="#1b2a44" stroke="#7aa2ff" stroke-width="2"/>
+<text x="490" y="182" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">ONE WEB  W</text>
+<text x="490" y="208" text-anchor="middle" font-size="14" fill="#cfe0ff">atoms(Γ)  +  typed bonds</text>
+<text x="490" y="232" text-anchor="middle" font-size="14" fill="#cfe0ff">molecules by composition</text>
+<text x="490" y="256" text-anchor="middle" font-size="14" fill="#cfe0ff">closure(Γ) = the reach</text>
+<text x="490" y="282" text-anchor="middle" font-size="12" fill="#9fb0c8">same nodes, same bonds, either reading</text>
+<!-- P reading -->
+<rect x="36" y="150" width="252" height="190" rx="14" fill="#14263a" stroke="#58c4dc" stroke-width="2"/>
+<text x="162" y="182" text-anchor="middle" font-size="17" fill="#fff" font-weight="700">P READING: PATH</text>
+<text x="162" y="204" text-anchor="middle" font-size="12" fill="#bfe9f7">(time IMPOSED: ranking)</text>
+<text x="162" y="232" text-anchor="middle" font-size="13" fill="#dcecf5">one successor per node</text>
+<text x="162" y="254" text-anchor="middle" font-size="13" fill="#dcecf5">well-founded ranking</text>
+<text x="162" y="276" text-anchor="middle" font-size="13" fill="#dcecf5">budget spends along path</text>
+<text x="162" y="298" text-anchor="middle" font-size="13" fill="#dcecf5">accept = sink reached in time</text>
+<text x="162" y="324" text-anchor="middle" font-size="12" fill="#8fb6c9">discards branching</text>
+<!-- NP reading -->
+<rect x="692" y="150" width="252" height="190" rx="14" fill="#2a1e40" stroke="#c09aff" stroke-width="2"/>
+<text x="818" y="182" text-anchor="middle" font-size="17" fill="#fff" font-weight="700">NP READING: TREE</text>
+<text x="818" y="204" text-anchor="middle" font-size="12" fill="#d9c8ff">(time REMOVED: static)</text>
+<text x="818" y="232" text-anchor="middle" font-size="13" fill="#ece4ff">branching relation</text>
+<text x="818" y="254" text-anchor="middle" font-size="13" fill="#ece4ff">existential over branches</text>
+<text x="818" y="276" text-anchor="middle" font-size="13" fill="#ece4ff">verifier checks a branch, poly</text>
+<text x="818" y="298" text-anchor="middle" font-size="13" fill="#ece4ff">exists accepting branch?</text>
+<text x="818" y="324" text-anchor="middle" font-size="12" fill="#b9a3d9">discards ordering</text>
+<!-- arrows -->
+<path d="M330 225 L292 225" stroke="#7aa2ff" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<path d="M650 225 L688 225" stroke="#7aa2ff" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#7aa2ff"/></marker></defs>
+<!-- bottom selection -->
+<rect x="180" y="386" width="620" height="118" rx="14" fill="#1e1a14" stroke="#ffb84d" stroke-width="2"/>
+<text x="490" y="414" text-anchor="middle" font-size="16" fill="#fff" font-weight="700">SELECTION RULE = CONTACT / SETUP</text>
+<text x="490" y="438" text-anchor="middle" font-size="13" fill="#ffe2b3">which reading appears, here, now (Fig 14:100-104)</text>
+<text x="490" y="462" text-anchor="middle" font-size="13" fill="#ffe2b3">remove the time/contact axis: path and tree are the same graph</text>
+<text x="490" y="486" text-anchor="middle" font-size="13" fill="#ffe2b3">the difference lives in the reading, not in the nodes (Fig 14:87)</text>
+<text x="490" y="540" text-anchor="middle" font-size="12" fill="#9fb0c8">Paradox = superposition read as contradiction because the selection rule is absent (Fig 14:98-99)</text>
+</svg>

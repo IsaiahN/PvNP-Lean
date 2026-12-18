@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="590" viewBox="0 0 1000 590" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1000" height="590" fill="#0f1420"/>
+<text x="500" y="36" text-anchor="middle" font-size="24" fill="#e8ecf4" font-weight="700">Where the gap is</text>
+<text x="500" y="60" text-anchor="middle" font-size="13" fill="#9fb0c8">Two joints, one gap: the closure wall for the atom, and the missing selection rule between readings</text>
+<!-- superposition top -->
+<rect x="240" y="82" width="520" height="86" rx="14" fill="#2a1e40" stroke="#c09aff" stroke-width="2"/>
+<text x="500" y="108" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">SUPERPOSITION: P-path + NP-tree held together</text>
+<text x="500" y="132" text-anchor="middle" font-size="13" fill="#d9c8ff">no selection rule  =  paradox read as contradiction (Fig 14:96-99)</text>
+<text x="500" y="154" text-anchor="middle" font-size="12" fill="#b9a3d9">corridor name: the time/contact axis removed (CE 1606)</text>
+<!-- left closure -->
+<rect x="36" y="206" width="330" height="230" rx="14" fill="#16283f" stroke="#7aa2ff" stroke-width="2"/>
+<text x="201" y="236" text-anchor="middle" font-size="17" fill="#fff" font-weight="700">closure(Γ) - INSIDE</text>
+<text x="201" y="262" text-anchor="middle" font-size="13" fill="#cfe0ff">atoms(Γ) + minted molecules</text>
+<text x="201" y="286" text-anchor="middle" font-size="13" fill="#cfe0ff">TOY receipts (1552 FOI instrument)</text>
+<text x="201" y="310" text-anchor="middle" font-size="13" fill="#cfe0ff">all 8 slots co-present at TOY grade</text>
+<text x="201" y="334" text-anchor="middle" font-size="13" fill="#ffb84d">sole break here: GRADE crossing</text>
+<text x="201" y="358" text-anchor="middle" font-size="12" fill="#9fb0c8">mint composes inside; never adds an atom</text>
+<text x="201" y="380" text-anchor="middle" font-size="12" fill="#9fb0c8">Fig 6 :21</text>
+<!-- wall -->
+<line x1="430" y1="196" x2="430" y2="446" stroke="#ff6b6b" stroke-width="4" stroke-dasharray="10 7"/>
+<text x="430" y="192" text-anchor="middle" font-size="13" fill="#ff9a9a" font-weight="700">THE WALL</text>
+<text x="430" y="466" text-anchor="middle" font-size="12" fill="#ff9a9a">closure boundary</text>
+<!-- right outside -->
+<rect x="494" y="206" width="330" height="230" rx="14" fill="#2e1a2e" stroke="#ff8fb2" stroke-width="2"/>
+<text x="659" y="236" text-anchor="middle" font-size="17" fill="#fff" font-weight="700">OUTSIDE - phi* (slot ii)</text>
+<text x="659" y="262" text-anchor="middle" font-size="13" fill="#ffd3e0">general-grade universal audit atom</text>
+<text x="659" y="286" text-anchor="middle" font-size="13" fill="#ffd3e0">forall A, Q(A)  on ONE Q, proved</text>
+<text x="659" y="310" text-anchor="middle" font-size="13" fill="#ffd3e0">+ fixed f, non-producing verifier</text>
+<text x="659" y="334" text-anchor="middle" font-size="13" fill="#ffd3e0">+ unsummed price, kernel receipt</text>
+<text x="659" y="358" text-anchor="middle" font-size="12" fill="#d9a3b8">NOT FOUND in opened sources; never ABSENT</text>
+<text x="659" y="380" text-anchor="middle" font-size="12" fill="#d9a3b8">Fig 8 :39</text>
+<!-- import arrow -->
+<path d="M824 321 L470 321" stroke="#58e6a8" stroke-width="4" fill="none"/>
+<path d="M470 321 L486 314 L486 328 z" fill="#58e6a8"/>
+<text x="647" y="262" text-anchor="middle" font-size="0" fill="#58e6a8">.</text>
+<text x="647" y="352" text-anchor="middle" font-size="12" fill="#58e6a8" font-weight="700">IMPORT only (Fig 6 :23)</text>
+<text x="647" y="470" text-anchor="middle" font-size="12" fill="#8fd8b8">differing closure + source gate + shadow test</text>
+<!-- differing closure box top right -->
+<rect x="838" y="206" width="126" height="230" rx="12" fill="#123528" stroke="#58e6a8" stroke-width="2"/>
+<text x="901" y="240" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">DIFFERING</text>
+<text x="901" y="262" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">CLOSURE</text>
+<text x="901" y="292" text-anchor="middle" font-size="11" fill="#b8ecd2">frame whose</text>
+<text x="901" y="312" text-anchor="middle" font-size="11" fill="#b8ecd2">closure predicts</text>
+<text x="901" y="332" text-anchor="middle" font-size="11" fill="#b8ecd2">the shape of R</text>
+<text x="901" y="362" text-anchor="middle" font-size="11" fill="#8fd8b8">Bag: hunted BX/BY/BZ,</text>
+<text x="901" y="382" text-anchor="middle" font-size="11" fill="#8fd8b8">DO/DM/DN: NOT FOUND</text>
+<!-- crossings bottom -->
+<rect x="36" y="492" width="928" height="72" rx="14" fill="#1b1b24" stroke="#9b9bb5" stroke-width="2"/>
+<text x="500" y="516" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">NAMED CONTACT POINTS (leads, kernel gaps):  CF ZK-bridge  -  CG LP-pair X1/X2  -  CH answer-shape junction</text>
+<text x="500" y="540" text-anchor="middle" font-size="12" fill="#c9c9dd">Meet-in-the-middle choke (1604): Law 1 fusion BY(capture) x BX(bond) - bounded handle + PPT transfer + non-produced witness never co-present</text>
+</svg>

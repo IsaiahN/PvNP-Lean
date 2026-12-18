@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search Maps - PvNP Lean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pvnp.css">
+</head>
+<body>
+<div class="pvnp-banner" id="pvnp-banner">
+  <span class="q">P = NP ?</span>
+  <span class="a">OPEN - ACTIVELY WORKED</span>
+  <span class="spill progress">THE CERTIFIED TIER (24,10) (RUN 954); THE CONSTRUCTOR ANSWERED (RUN 1061): WHY-THE-TRANSPORT; THE TRANSPORT NO STRENGTHENED (RUN 1067)</span>
+<span class="ext"><a href="https://adventuresinml.substack.com/" target="_blank" rel="noopener">Substack &#8599;</a><a href="https://medium.com/@IsaiahNwukor" target="_blank" rel="noopener">Medium &#8599;</a><a href="https://www.linkedin.com/in/isaiahnwukor" target="_blank" rel="noopener">LinkedIn &#8599;</a><a href="https://github.com/IsaiahN/PvNP-Lean" target="_blank" rel="noopener"><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-1px;margin-right:4px;fill:currentColor;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>PvNP-Lean &#8599;</a></span></div>
+<button class="pvnp-hamburger" id="pvnp-hamburger" aria-label="Toggle navigation">☰</button>
+<div class="pvnp-sidebar-backdrop" id="pvnp-backdrop"></div>
+<nav class="pvnp-sidebar" id="pvnp-sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">Π?</span><span class="label">PvNP Lean</span></a>
+  <a class="navlink" href="index.html"><span class="ico">◈</span><span class="label">Hub</span></a>
+  <a class="navlink" href="STATE_OF_THE_INSTRUMENT.html"><span class="ico">★</span><span class="label">State of the Instrument</span></a>
+  <a class="navlink" href="why.html"><span class="ico">✦</span><span class="label">Why</span></a>
+  <div class="side-sep"></div>
+<details class="pvnp-group" open>
+    <summary>Record and Method</summary>
+    <a class="navlink" href="record.html"><span class="ico">≡</span><span class="label">Record</span></a>
+    <a class="navlink" href="reversers.html"><span class="ico">⇄</span><span class="label">Reversers</span></a>
+    <a class="navlink" href="watson.html"><span class="ico">⚙</span><span class="label">Watson - the engine</span></a>
+    <a class="navlink" href="definitions.html"><span class="ico">§</span><span class="label">Definitions</span></a>
+    <a class="navlink" href="axioms.html"><span class="ico">Δ</span><span class="label">Axioms</span></a>
+    <a class="navlink" href="verification.html"><span class="ico">⚙</span><span class="label">Verification</span></a>
+    <a class="navlink" href="novelty.html"><span class="ico">≠</span><span class="label">Novelty</span></a>
+    <a class="navlink" href="limitations.html"><span class="ico">∅</span><span class="label">Limitations</span></a>
+    <a class="navlink" href="provenance.html"><span class="ico">◐</span><span class="label">Provenance</span></a>
+    <a class="navlink" href="why_problems_are_hard.html"><span class="ico">∞</span><span class="label">Why Problems Stay Open</span></a>
+    <a class="navlink" href="kernel_lessons.html"><span class="ico">⚡</span><span class="label">Kernel Lessons</span></a>
+    <a class="navlink" href="watchables.html"><span class="ico">◉</span><span class="label">The Watchables</span></a>
+    <a class="navlink" href="https://zenodo.org/records/25060278" target="_blank" rel="noopener"><span class="ico">P</span><span class="label">The Paper (Zenodo)</span></a>
+  </details>
+    <div class="side-sep"></div>
+<details class="pvnp-group" open>
+    <summary>Targets (to prove)</summary>
+    <a class="navlink" href="premise_ehardness.html"><span class="ico">1</span><span class="label">Target 1: E-Hardness</span></a>
+    <a class="navlink" href="premise_owf.html"><span class="ico">2</span><span class="label">Target 2: One-Way Functions</span></a>
+    <a class="navlink" href="premise_ef.html"><span class="ico">3</span><span class="label">Target 3: EF not p-Bounded</span></a>
+    <a class="navlink" href="premise_s12.html"><span class="ico">4</span><span class="label">Target 4: S1₂-Provable Anticheckers</span></a>
+    <a class="navlink" href="watchables.html"><span class="ico">+</span><span class="label">The working targets: PT-1..PT-7 (Run 1068)</span></a>
+  </details>
+  <div class="side-sep"></div>
+  <details class="pvnp-group" open>
+    <summary>State</summary>
+    <a class="navlink" href="status.html"><span class="ico">?</span><span class="label">Status</span></a>
+    <a class="navlink" href="validation_package.html"><span class="ico">◉</span><span class="label">Validation Package</span></a>
+    <a class="navlink" href="assessor.html"><span class="ico">⌘</span><span class="label">Assessor Path</span></a>
+  </details>
+  <div class="side-sep"></div>
+  <details class="pvnp-group" open>
+    <summary>Maps and Data</summary>
+    <a class="navlink" href="problem_space_graph.html"><span class="ico">▤</span><span class="label">Problem Space Graph</span></a>
+    <a class="navlink" href="p_np_venn.html"><span class="ico">◍</span><span class="label">Venn</span></a>
+    <a class="navlink" href="search_maps.html"><span class="ico">M</span><span class="label">Search Maps</span></a>
+    <a class="navlink" href="truth_table.html"><span class="ico">⊞</span><span class="label">Truth Table</span></a>
+    <a class="navlink" href="census.html"><span class="ico">▦</span><span class="label">Census</span></a>
+    <a class="navlink" href="receipts.html"><span class="ico">✓</span><span class="label">Receipts</span></a>
+  </details>
+  <div class="side-sep"></div>
+  <details class="pvnp-sub">
+    <summary>Archive (superseded)</summary>
+    <a href="proto_instrument.html">Proto Instrument</a>
+    <a href="trackinvc_step.html">TrackInvC Step</a>
+    <a href="corrected_chain.html">Corrected Chain</a>
+    <a href="bridge_circuit_substrate.html">Circuit Substrate Bridge</a>
+    <a href="bridge_br3_ac0_rung.html">BR3 AC0 Rung Pricing</a>
+    <a href="bridge_br3cd_pricing.html">BR3-c/d Pricing</a>
+    <a href="bridge_s3_pricing.html">S3 Pricing</a>
+    <a href="bridge_s3d3_cut_topology.html">Cut/Topology Pricing</a>
+    <a href="falsifier_probe_design.html">Falsifier Probe Design (executed, Runs 700-735)</a>
+    <a href="scan_universal_statement.html">The Universal Statement Scan</a>
+  </details>
+  <details class="pvnp-group" open>
+    <summary>GitHub</summary>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Repository ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/issues" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Issues ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean/discussions" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Discussions ↗</a>
+  <a class="rail-link" href="https://github.com/IsaiahN/PvNP-Lean#readme" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> About and method ↗</a>  </details>
+
+  <div class="side-foot">
+    <span class="pvnp-status-pill open">P ?= NP: OPEN</span>
+  </div>
+</nav>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('pvnp-page');
+  try { if (localStorage.getItem('pvnp-nav') === 'c') root.classList.add('pvnp-collapsed'); } catch (e) {}
+  var col = document.getElementById('pvnp-collapse');
+  if (col) col.addEventListener('click', function () {
+    root.classList.toggle('pvnp-collapsed');
+    try { localStorage.setItem('pvnp-nav', root.classList.contains('pvnp-collapsed') ? 'c' : 'x'); } catch (e) {}
+  });
+  var hb = document.getElementById('pvnp-hamburger');
+  var bd = document.getElementById('pvnp-backdrop');
+  if (hb) hb.addEventListener('click', function () { document.body.classList.toggle('pvnp-nav-open'); });
+  if (bd) bd.addEventListener('click', function () { document.body.classList.remove('pvnp-nav-open'); });
+})();
+</script>
+<main class="pvnp-doc">
+<h1>Search Maps</h1>
+<p>Three maps of one search. The goal is bundled as direction, not as a question: pretext (the banked history), context (the live evidence pool and named crossings), and subtext (the residual actually chased) held as one bearing. Each residual then unbundles into its own named question with its own refuter. These maps draw that structure; they are not receipts and they make no claim. NOT FOUND is never ABSENT. The kernel is the arbiter.</p>
+<h2>Map 1: one web, two readings (time removed)</h2>
+<p>P and NP are the same compositional map read by two instruments: the path reading imposes a ranking (time), the tree reading drops the ordering and checks branches existentially. Remove the time axis and both are graphs on the same web; the difference lives in the reading, not the nodes (CE Run 1606, Run 1250, Fig 14). The selection rule between readings is contact.</p>
+<p><img src="assets/maps/map1_one_web_two_readings.svg" alt="Map 1: one web, P path reading and NP tree reading" style="width:100%;height:auto"></p>
+<h2>Map 2: where the gap is</h2>
+<p>The gap sits at two joints of the same map: the missing selection rule between the path and tree readings (the paradox joint), and the closure wall between everything composable from current atoms and the general-grade atom outside (Fig 6 :21 mint never adds an atom; Fig 6 :23 only a differing-closure import moves the wall). Inside the build, the choke is the Law 1 fusion of capture and bond (meet-in-the-middle, Run 1604). CF, CG and CH are the named contact points, each a lead with a kernel-build gap. NOT FOUND in opened sources, never ABSENT (Fig 8 :39).</p>
+<p><img src="assets/maps/map2_where_the_gap_is.svg" alt="Map 2: closure wall, import arrow, and the three crossings" style="width:100%;height:auto"></p>
+<h2>Map 3: the missing atom, as one conjunction</h2>
+<p>The atom is one Q with all fields at general grade at once: carrier, well-foundedness, capture (capture_sound into a bounded arena), the typed bond with joining state, violation-side descent, the universal check (U and N and C together: proved universal, non-producing, cheap in actions), an exhibited violator, and per-coordinate unsummed price (BO Run 1590 fields, descent and check typings corrected after BP 1591; CH Run 1607 seven fill conditions; BZ Run 1600 triad). Outer gates: GENERAL grade unindexed, kernel receipt with 0 sorryAx and named axiom profile, provenance and shadow test at a differing closure, PASS-1..5. Dependency order: capture, bond, descent, check. Every banked object fills a subset at TOY or restricted grade. None fills the conjunction.</p>
+<p><img src="assets/maps/map3_atom_spec.svg" alt="Map 3: the eight fields around one universal Q" style="width:100%;height:auto"></p>
+<p class="pvnp-page-stamp">page state: run 1713 &middot; hand-maintained &middot; the current run count lives in <a href="status.html">status.html</a></p></main>
+<footer class="pvnp-statusbar"><span class="dot"></span><span>PvNP Lean - the receipt layer of the tether record - no P vs NP claim without a ground-certified receipt</span></footer>
+</body>
+</html>
