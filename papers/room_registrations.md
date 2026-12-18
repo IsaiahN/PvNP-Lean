@@ -900,7 +900,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: five new well-founded decrease mechanisms against the atom's descent + gates.
 - Atom hoped for: a mechanism clearing all four conditions named as a lead, or per-class NOT-FOUND obstructions.
 - Artifact: `papers/room_bt_different_descent.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1595): DIFFERENT-DESCENT-MECHANISMS-NOT-FOUND - five new well-founded classes screened, none cleared (a)-(d); failure always at capture/violation-side-decrease/terminus; sized types nearest proof-valued miss; atom OWED.
 
 ## Common rules (kept intact across all four rooms)
 
