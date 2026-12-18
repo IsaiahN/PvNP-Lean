@@ -792,7 +792,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: concrete tweaks on factoring / P=BQP / ECC against the atom profile, at full body grade.
 - Atom hoped for: a per-object tweak kill-map with the killing property, or (only if a genuine new tweak surfaces) a named lead with a kernel-build gap.
 - Artifact: `papers/room_bj_crypto_tweak_triage.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1586): NO-TWEAK-FORCES-THE-ATOM - factoring (subexp!=poly), P=BQP (relativized/collapse=algorithm), ECC (generic-model/Shopr premise-inert) tweaks each killed by a named property; Module-LWE carried spent from BI; atom OWED.
 
 ## Common rules (kept intact across all four rooms)
 
