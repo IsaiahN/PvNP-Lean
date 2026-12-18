@@ -1777,7 +1777,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the already-tested propagation edges alone.
 - Atom hoped for: per-edge confirmation, never a receipt.
 - Artifact: `papers/room_fa_tested_edges.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1699): PROPAGATION-TESTED-EDGES-CONFIRMED - T10a; 6-edge before->after confirmation, all OWED unchanged, no claim.
 
 ## ROOM FB - thread T10b: dependency graph between ALL standing OWED rows
 
