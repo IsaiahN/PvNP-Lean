@@ -1393,7 +1393,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: representation/encoding frames for the cross-kind bond alone.
 - Atom hoped for: a named lead with kernel gap or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_dm_rep_frame_bond.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1654): CROSS-KIND-BOND-NOT-FOUND-IN-REPRESENTATION-FRAMES - T1a; O2 univalence strongest shape LEAD with kernel gap, others isomers; T2 cycle persists every frame; no claim.
 
 ## ROOM DN - thread T1b: cross-kind identity bond in proof/certificate-composition frames
 
