@@ -1465,7 +1465,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: cross-frame cycle persistence register alone.
 - Atom hoped for: per-frame disposition, never a receipt.
 - Artifact: `papers/room_ds_cycle_frame_persistence.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1661): SELECTION-BIAS-CONFOUND-LIVE - T2c; predicate S predicts cycle reproduction, frames authored+one-pool, invariance not licensed not refuted (unauthored frames NOT SEARCHED), general POSSIBLY TRUE; no claim.
 
 ## ROOM DT - thread T2d: temporal discriminator applied to the coupled cycles (CV extension)
 
