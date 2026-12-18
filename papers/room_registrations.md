@@ -1405,7 +1405,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: proof/certificate-composition frames for the bond alone.
 - Atom hoped for: a named lead with kernel gap or NOT-FOUND; never a receipt.
 - Artifact: `papers/room_dn_proof_frame_bond.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1655): CROSS-KIND-BOND-NOT-FOUND-IN-PROOF-COMPOSITION-FRAMES - T1b; join-state rows are manual/filters not the cross-kind bond, 7 objects NOT FOUND; T2 re-opened; no claim.
 
 ## ROOM DO - thread T1c: cross-kind identity bond in oracle/relativized frames
 
