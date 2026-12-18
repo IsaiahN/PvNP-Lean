@@ -1249,7 +1249,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the fractional-drop bump pad alone.
 - Atom hoped for: the exact price of a fractional pad or a per-object NOT-FOUND; never a receipt.
 - Artifact: `papers/room_cx_fractional_bump.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1636): FRACTIONAL-BUMP-PRICE-NOT-FOUND - ONE subtask; d_nu whole-unit only, -7/98 mean not a toll (averaging refused), 7 objects one pool; NEXT F3 priced designed pad; no claim.
 
 ## ROOM CY - candidate 3b: the width-step refund (a kV drop at 14..17)
 
