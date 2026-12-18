@@ -1527,6 +1527,54 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_dx_pass5_grade.md`.
 - Status: BANKED (Run 1667): PASS5-GRADE-DISTINCTION-ASSESSED - T3d; distinction does not generalize (R0-R2 grade fail, R3-R7 nature, R8 wrong-terminus separate), one pool, no claim.
 
+## ROOM DY - thread T4a: build a TOY facsimile of the cross-kind bond seat
+
+- DECIDES: WATSON build attempt on ONE named target — a TOY/finite-grade facsimile of the cross-kind identity bond seat (the F4 shape: F→w conversion + R1 Vars(z)≡X + R2 joining state, NAMED NOT EXHIBITED). Precedent: ZkShapeSpec (Run 1528) and FacsimileReceipt (Run 1568) built TOY facsimiles to clean axiom grade. TASK: can a TOY Lean facsimile of the bond seat be built (PAID) with clean axiom audit, or is it NOT BUILT with the obstacle named? NO general-grade claim — a TOY facsimile is a landing with grade stamped, NOT the atom. FENCES: two grades never merged, TOY is not slot (ii); a build is document+Lean only, no circuit lower bound (route ceiling), no P/NP claim, no existence/impossibility; kernel arbiter. HONEST CEILING before build: BOND-FACSIMILE-NOT-BUILT-WITH-OBSTACLE-NAMED; PAID only if a clean axiom-audited TOY receipt lands. A = B -> do not run it.
+- HOURS: one build pass; axiom audit mandatory (0 sorryAx, 0 Classical.choice or named allowlist); failures NOT BUILT with obstacle named, never ABSENT.
+- PRIOR CASE: Runs 1528/1568 [TOY facsimile build precedent], F4/CL/CO/CQ [bond shape], threads ledger 1651/1657 [T1 one-shape released - bond LEAD in F4 only], route ceiling.
+- ANALOGUE: forging a scale model of a joint - the model can be certified even if the full bridge cannot [actors / currency / anchor = bond seat facsimile / clean axioms / TOY grade].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; scratch under C:/Users/Admin/Documents/PvNP-thread/ only; lean artifacts under PvNP-Lean/lean.
+- Closure searched: TOY facsimile build of the bond seat alone.
+- Atom hoped for: PAID (TOY receipt, grade stamped) or NOT BUILT with obstacle; never the general-grade atom.
+- Artifact: `papers/room_dy_bond_facsimile_build.md` (+ optional lean/ZkBondSeatToy.lean).
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM DZ - thread T4b: build a TOY facsimile of the universal-check seat
+
+- DECIDES: WATSON build attempt on ONE named target — a TOY facsimile of the universal-check field (the non-producing verifier of ONE universal proof over a bounded class). Precedent: UniversalToy (Run 1503, OLEAN C699F956), VerifierSeatToy (1574). TASK: can a TOY Lean receipt of the non-producing check over a bounded class be built cleanly (PAID), or NOT BUILT? FENCES: TOY finite-∀ is a landing with grade stamped, NOT general-grade slot (viii); two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before build: CHECK-FACSIMILE-NOT-BUILT-WITH-OBSTACLE-NAMED; PAID only if clean axiom-audited TOY receipt lands. A = B -> do not run it.
+- HOURS: one build pass; axiom audit mandatory; failures NOT BUILT with obstacle named.
+- PRIOR CASE: Runs 1503/1574 [universal/verifier TOY receipts], BZ 1600 [check lineage], threads ledger 1651 [T4], route ceiling.
+- ANALOGUE: a verifier that checks a bounded proof set - certifiable at small scale, not on an unbounded class [actors / currency / anchor = check facsimile / clean axioms / bounded class].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: TOY universal-check facsimile build alone.
+- Atom hoped for: PAID (TOY receipt) or NOT BUILT; never general slot (viii).
+- Artifact: `papers/room_dz_check_facsimile_build.md` (+ optional lean/VerifierSeatToy2.lean).
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM EA - thread T4c: build a TOY facsimile of the priced-action / two-currency seat
+
+- DECIDES: WATSON build attempt on ONE named target — a TOY Lean receipt of the two-currency price grammar (bits for description, actions for check, never summed; no faithful scalarization). Precedent: TwoCurrencies theorem (banked in FOI composition, Run 1552). TASK: can a clean TOY receipt price both coordinates unsummed and prove the no-scalarization fact (PAID), or NOT BUILT? FENCES: TOY price receipt is a landing with grade stamped, NOT general-grade priced actions (standing open object); two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before build: PRICE-FACSIMILE-NOT-BUILT-WITH-OBSTACLE-NAMED; PAID only if clean axiom-audited TOY receipt lands. A = B -> do not run it.
+- HOURS: one build pass; axiom audit mandatory; failures NOT BUILT with obstacle named.
+- PRIOR CASE: Run 1552 [FOI two-currencies composition], Run 1493 [no faithful scalarization], CH 1607 [slot vi price], threads ledger 1651 [T4/T8 adjacency], route ceiling.
+- ANALOGUE: a receipt with two separate columns that cannot be added - the accounting is the proof [actors / currency / anchor = price facsimile / clean axioms / bits+actions unsummed].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: TOY two-currency price receipt build alone.
+- Atom hoped for: PAID (TOY receipt) or NOT BUILT; never general priced actions.
+- Artifact: `papers/room_ea_price_facsimile_build.md` (+ optional lean/TwoCurrencyToy2.lean).
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM EB - thread T4d: build feasibility audit — why were the other named targets NOT BUILT?
+
+- DECIDES: WATSON audit on ONE question: for the named targets NOT attempted in DY/DZ/EA (e.g. the priced general-designed pad from CX, the externalGrounding bond from CW, the general audit atom from DU), what is the build obstacle class — is each a TOY-buildable facsimile deferred, or structurally unbuildable even at TOY? Per target actor/currency/anchor, never averaged. FENCES: an obstacle class is NOT a receipt; do not claim general buildability; NOT FOUND never ABSENT, two grades never merged, no P/NP claim, route ceiling, kernel arbiter. HONEST CEILING before search: BUILD-OBSTACLE-CLASSIFIED-IN-OPENED-SOURCES with per-target class; no existence/impossibility. A = B -> do not run it.
+- HOURS: one document pass over banked named targets; failures NOT SEARCHED never ABSENT.
+- PRIOR CASE: CX 1636 [F3 priced designed pad], CW 1628 [externalGrounding], DU 1664 [audit atom LEAD], Runs 1528/1568 [build precedent], threads ledger 1651 [T4], route ceiling.
+- ANALOGUE: a workshop inventory - which unbuilt parts could be fabricated at model scale and which are impossible in any material [actors / currency / anchor = named targets / build obstacle / TOY feasibility].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; no kernel build in this audit; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: build-obstacle classification of unattempted named targets alone.
+- Atom hoped for: per-target obstacle class, never a receipt.
+- Artifact: `papers/room_eb_build_obstacle_audit.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
