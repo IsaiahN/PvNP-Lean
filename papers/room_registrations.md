@@ -984,7 +984,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: uncarved whole-shape instances in larger hard problems and their solution-invariants.
 - Atom hoped for: a solution-invariant that carves to a general-grade field-receipt, or per-case NOT-FOUND obstructions.
 - Artifact: `papers/room_ca_uncarved_ancestor.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1601): UNCARVED-ANCESTOR-NOT-FOUND - 7 bulk ancestors + invariant names, BO 3 laws break at 3 bonds; waypoint H-WP falsifiable NEITHER CONFIRMED NOR REFUTED, mechanism corrected to validity-preserving transfer; no lead, atom OWED.
 
 ## Common rules (kept intact across all four rooms)
 
