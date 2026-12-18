@@ -1536,8 +1536,8 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; scratch under C:/Users/Admin/Documents/PvNP-thread/ only; lean artifacts under PvNP-Lean/lean.
 - Closure searched: TOY facsimile build of the bond seat alone.
 - Atom hoped for: PAID (TOY receipt, grade stamped) or NOT BUILT with obstacle; never the general-grade atom.
-- Artifact: `papers/room_dy_bond_facsimile_build.md` (+ optional lean/ZkBondSeatToy.lean).
-- Status: REGISTERED / OPEN / UNBANKED.
+- Artifact: `papers/room_dy_bond_facsimile_build.md` (+ lean/ZkBondSeatToy.lean/olean).
+- Status: PAID/TOY (Run 1672): ZkBondSeatToy OLEAN 8346B61E10BEAB14 main-session recompiled hash-matched, F4 shape finite grade, axiom audit clean (0 choice/sorryAx), general bond still NAMED NOT EXHIBITED, no claim.
 
 ## ROOM DZ - thread T4b: build a TOY facsimile of the universal-check seat
 
