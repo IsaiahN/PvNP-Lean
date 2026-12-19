@@ -23,4 +23,11 @@ No weld supplied. Slot (ii) remains unfilled; priced actions OWED; bond NAMED NO
 
 The GI queue is exhausted (one room). No new room is forced. The same three standing open objects remain, with forcing-rule lineages traced from the original system to toy form. Next piece only on user decision.
 
+## 5. Addendum - breaks, lineage shape, toy-terminal fence (Run 1753)
+
+- **The three missing edges, named:** R2 whole-pair link (bound-vs-existential-check pair carried same-rule across bodies), R3 exact fixed-process ∀n link (uniform induction over one fixed process), R5 fixed-FaithfulBoth link (fixed-s strict separation vs per-point weights). These are the specific handoffs where currency or quantifier changes and no opened body carries the same forcing shape across. NOT FOUND in opened bodies, never ABSENT.
+- **Lineage shape:** two chains carry a SAME-RULE link (R1 pointer-chasing intermediate, toy-adjacent link HOMONYM; R4 oblivious-simulation toy-adjacent SAME-RULE); three chains are fragmentary with zero SAME-RULE links (R2, R3, R5, HOMONYM fragments only). Continuous/fragmentary describes link stamps in opened bodies, not likelihood of extension.
+- **Flat-map check passed:** composition tracking (origin Fig 13 lockstep + Fig 14 selection → substrate compositions → toy terminals) lines up with Map 1 (one web, two readings) and Map 4 (folding step generalized: settled compositions become atoms for the next level). Consistency finding only; no stamp upgraded.
+- **Toy-terminal fence:** toys are terminal ends of their chains at finite grade. Extending a toy (larger n, more cases) adds terminal instances and does not weld the NOT FOUND links. The next move on any chain is the general-grade composition of the origin at that break (the welds: capture, bond, descent, check, price), not a bigger toy.
+
 P VS NP: OPEN. NO CLAIM ANYWHERE. NO CIRCUIT LOWER BOUND ATTEMPTED OR BANKED (ROUTE CEILING). NO GENERAL RECEIPT. THE KERNEL IS THE ARBITER.
