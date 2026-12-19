@@ -2259,6 +2259,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_gk2_cf_upstream_build.md` (+ lean/UpstreamGenerableToy.lean).
 - Status: BANKED (Run 1759): UPSTREAM-CORRESPONDENCE-PROVED-AT-GENERABLE PAID - OLEAN 48686E121D11788C recompiled hash-identical, upstream theorems choice named; corridor lift NOT proved/refuted next piece; generable only, no claim.
 
+## ROOM GK-3 - corridor lift build (OneWayToyC -> upstream OneWay, generable scope)
+
+- DECIDES: BUILD on ONE named next piece from GK-2 (Run 1759) - the corridor lift: does corridor OneWayToyC (GenerableBridgeToy corridor shape) map to actual upstream Cslib.Crypto.OneWay (as built in GK-2 lane, oleans in lean/.lake)? Outcomes named BEFORE search: (a) CORRIDOR-LIFT-PROVED-AT-GENERABLE - Lean-checked lift statement over actual upstream OneWay definitions (axiom profile named, GENERABLE stamp, full ZK excluded); (b) CORRIDOR-LIFT-REFUTED - mismatch proved (counterexample/statement checked); (c) CORRIDOR-LIFT-NOT-BUILT - obstruction receipts (import/toolchain/shape mismatch priced). FENCES: generable != full ZK mandatory grade strain; corridor lift proved/refuted/not-built only, never full bridge; NOT FOUND/NOT SEARCHED never ABSENT; no scalarization assumed; no P/NP claim; route ceiling; kernel arbiter; main session independently recompiles + hash-verifies before PAID. HONEST CEILING before search: one of three stamps at generable grade. A = B -> do not run it (outcomes differ: lift proved unlocks upstream-route continuation, refuted closes corridor-shape route, not-built prices obstruction).
+- HOURS: one build pass (medium-high; upstream oleans already built in GK-2 lane, reuse them).
+- PRIOR CASE: GK-2 1759 (upstream correspondence proved generable, lift named next), GJ-2 1756 facsimile sub-stamps, CF 1609/1610 premise split, DY 1672, ZkShapeSpec 1528, route ceiling.
+- ANALOGUE: fitting the corridor's key blank to the upstream lock [actors / currency / anchor = corridor OneWayToyC / upstream OneWay defs / lift verdict].
+- LIMIT: no P!=NP claim, no circuit bound; generable grade only; lean/ build discipline; scratch PvNP-thread only (upstream read in place, no vendoring).
+- Closure searched: corridor-lift correspondence alone.
+- Atom hoped for: one of three stamps, never the full bridge.
+- Artifact: `papers/room_gk3_corridor_lift_build.md` (+ lean/ toy file named in room).
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
