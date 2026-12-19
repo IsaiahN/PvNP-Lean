@@ -1969,7 +1969,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: Bellman/DP recursion as general-discipline holder alone.
 - Atom hoped for: gate table, never an import receipt.
 - Artifact: `papers/room_gd2_bellman_import.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1726): IMPORT-CANDIDATE-ASSESSED(DP-Bellman) no pass - S1 FAIL currency-strain reward/argmax, S2 FAIL horizon/discount/theta != GB-3 pair, independence FAIL GB pool; no import; no claim.
 
 ## ROOM GD-3 - import candidate: recursive function theory / computability (WATSON, one candidate)
 
