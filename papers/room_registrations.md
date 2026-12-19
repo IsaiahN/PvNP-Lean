@@ -2415,6 +2415,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_gq5_signature_spec.md`.
 - Status: BANKED (Run 1784): SIGNATURE-SPEC-ASSESSED-IN-OPENED-SOURCES - axes1+4 FORM-BANKED (TOY), axes2+3 GAP-NAMED; no claim.
 
+## ROOM GQ-6 - scribd library mining (OCR index + atom/example precision search)
+
+- DECIDES: ONE document mining pass over the user-supplied local library at C:/Users/Admin/Desktop/scribd-downloader/downloads (9 physics/mathematics PDFs: Arfken 7th, Griffiths Electrodynamics 4th, General-Relativity, Griffiths Introduction to Quantum Mechanics, Maxwell's Equations explanation, Morse-Feshbach vol.1, Sahraee-Wriggers Tensor Calculus, Neuenschwander Tensor Calculus for Physics, Callahan Geometry of Spacetime). Phase 1 (main session, scratch C:/Users/Admin/Documents/PvNP-thread/scribd_library/): text-layer extraction for 5 books (2626+ pages, page-indexed) + RapidOCR front-matter for the 4 scanned books. This room: (1) full RapidOCR extraction of the 4 scanned books into scratch (page-indexed, OCR-GRADE stamps on quotes); (2) keyword mining for atom/example precision — projection/projector operators (P^2=P algebra, eigenspace projectors), orthogonal/complementary decomposition, spectral decomposition/principal directions, stress-energy/EM stress tensors, metric projector forms, parallel transport/holonomy residue, QM measurement/eigenvector/Hermitian passages — each hit quoted with book + page, graded by source grade (TEXT-LAYER vs OCR); (3) map each mined example onto taxonomy axes (Run 1782/1783) and GQ-5 signature axes, naming which signature gaps (action-price, record-boundary) physics texts do or do not fill. Outcomes per example stamped SUPPLIED-AT-SOURCE-GRADE (body quote) / ABSTRACT-STRUCTURE-ONLY (analogy without matched currency) / NOT FOUND in library (searched terms listed, never ABSENT beyond library). Gates: G1 distinct (library-mining closure vs GQ-1 candidate passes); G2 outcomes differ (mined example with page quote changes a signature axis stamp / no example found priced); G3 distinct (no banked corridor row re-run); G4 shadow stated (physics analogy != corridor receipt; OCR text != verified quote until page-checked). FENCES: library is WORLD corroboration only (Tether decides, Common Rule 3); quotes graded, OCR errors flagged; no P/NP claim; route ceiling; scratch only under C:/Users/Admin/Documents/PvNP-thread/, no vendoring of book text beyond short quoted excerpts in the artifact. HONEST CEILING before search: LIBRARY-MINING-ASSESSED-IN-OPENED-BODIES with per-example page refs.
+- HOURS: medium-high (OCR-dependent; priced honestly per book if extraction fails).
+- PRIOR CASE: Phase-1 scratch index (scribd_library/index.json, 34 keyword keys; projection/projector/metric/stress-energy hits), GQ-5 signature axes, taxonomy S12 required tuple, Common Rules 2-3 (quote verbatim, world corroborates only).
+- ANALOGUE: panning the supplied shelf for projector-shaped stones [actors / currency / anchor = mining pass / per-example stamps / page quotes].
+- LIMIT: document-only (OCR extraction is tooling, no kernel build); short quotes only; no claim.
+- Closure searched: the 9-book local library alone.
+- Atom hoped for: page-precise projector/tensor examples for the signature axes, never a general atom.
+- Artifact: `papers/room_gq6_library_mining.md` (full texts stay in scratch).
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
