@@ -2379,6 +2379,42 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_gq2_diamond_blowup.md` (+ lean/DiamondBlowupToy.lean).
 - Status: BANKED (Run 1781): UNFOLDING-BLOWUP-PROVED-TOY-SCHEMA PAID - OLEAN 7FC93C415C287DC3 recompiled hash-identical, 0 choice; ensemble document-grade; no claim.
 
+## ROOM GQ-3 - forall-n instrument schema build (tuple-complete at toy-schema grade)
+
+- DECIDES: ONE Lean build generalizing ComposedInstrumentToy (GL-1 row 39, Fin 8) to a forall-n schema: for every n, an instrument instance (sample class, Q predicate, universal property over the class, exhibited violator outside, non-producing verifier seat) with EXACT bit/action cost functions of n stated in the theorem. Outcomes named BEFORE search: (a) INSTRUMENT-SCHEMA-PROVED-TOY-SCHEMA - kernel-checked forall-n packaging (axiom profile named, 0 sorryAx target); (b) INSTRUMENT-SCHEMA-REFUTED - a named n breaks the packaging (checked counterexample); (c) INSTRUMENT-SCHEMA-NOT-BUILT - priced obstruction. Gates: G1 distinct (forall-n schema closure vs row-39 single Fin-8 instance and vs GC-1 discipline separation); G2 outcomes differ; G3 distinct (no Fin-8 instance re-run as traction); G4 shadow stated (toy-schema tuple-complete != general atom; finite forall != class forall). FENCES: TOY-SCHEMA stamp every claim; two grades never merged; route ceiling; no P/NP claim; main session independently recompiles + hash-verifies before PAID. HONEST CEILING before search: one of three stamps at toy-schema grade.
+- HOURS: medium (induction packaging; GC-1 precedent form).
+- PRIOR CASE: GL-1 rows 32/39 toy instruments, GC-1 1724 forall-n form, taxonomy required tuple (Run 1783 S12), GQ-1 watch.
+- ANALOGUE: one instrument blueprint, every size cut from it [actors / currency / anchor = schema passes / tuple completeness per n / finite classes].
+- LIMIT: lean/ build discipline; scratch under C:/Users/Admin/Documents/PvNP-thread/ only; no claim.
+- Closure searched: forall-n instrument packaging alone.
+- Atom hoped for: toy-schema tuple-complete instrument, never the general atom.
+- Artifact: `papers/room_gq3_instrument_schema.md` (+ lean/InstrumentSchemaToy.lean).
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GQ-4 - transform price table v2 (tuples + per-coordinate prices)
+
+- DECIDES: ONE document collation extending GO (Run 1773): every banked reading-transform row tupled by the six axes (taxonomy Run 1782/1783) with per-coordinate prices (bits, actions) never summed — GO six rows plus GQ-2 unfolding (1781), GB-1 flattening overhead exact form, GK-3 lift transform, GM-2 clause families as transforms. Outcomes per row named BEFORE search: PRICED-SEPARABLE (both coordinates priced independently, values quoted) / PRICE-OWED (coordinate named, no banked price) / INSEPARABLE-INSTANCE (falsifier row: a transform whose coordinates cannot be priced independently, refuser quoted). Gates: G1 distinct (tuple-extended v2 closure vs GO v1 collation); G2 outcomes differ per row; G3 distinct (GO rows cited, not re-collated as new); G4 shadow stated (sample completeness != general price theory). FENCES: per-coordinate never summed; two grades never merged; NOT FOUND never ABSENT; route ceiling; no P/NP claim. HONEST CEILING before search: PRICE-TABLE-V2-ASSESSED-IN-OPENED-SOURCES.
+- HOURS: low (collation).
+- PRIOR CASE: GO 1773 table, GB-1 1715, GB-3 1718, GC-1 1724, GK-3 1761, GM-2 1770, GQ-2 1781, taxonomy axes.
+- ANALOGUE: the same toll table with each crossing's discarded coordinate itemized [actors / currency / anchor = collation rows / per-coordinate prices / axis tuples].
+- LIMIT: document-only, no kernel build, no claim; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: banked transform rows alone.
+- Atom hoped for: per-row price stamps, never a general price theory.
+- Artifact: `papers/room_gq4_price_table_v2.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GQ-5 - violator signature specification (slot iii detector spec)
+
+- DECIDES: ONE document specification derived from the required atom tuple (taxonomy S12, Run 1783) + slots ii/iii/viii: write the finite signature a slot-(iii) violator candidate must carry to be checkable (fiber-outside membership form, action-price bound form, record-boundary cost form, non-producing verifier check form), each axis stamped: SIGNATURE-FORM-BANKED (finite checkable form stated with toy instance cited) / SIGNATURE-GAP-NAMED (axis with no finite signature form in opened sources, missing form priced). Outcomes differ per axis; no existence claim for any general violator. Gates: G1 distinct (specification closure vs GQ-1 candidate testing and vs GQ-3 build); G2 outcomes differ (form banked vs gap named move different next pieces); G3 distinct (rows 32/39 cited as instances, not re-derived); G4 shadow stated (a signature spec is a detector design, not a detection; spec != receipt). FENCES: Higgs-discipline (imagine-then-detect) stated as method, not evidence; route ceiling; two grades never merged; NOT SEARCHED never ABSENT; no P/NP claim. HONEST CEILING before search: SIGNATURE-SPEC-ASSESSED-IN-OPENED-SOURCES.
+- HOURS: low (document derivation).
+- PRIOR CASE: 1494 slots ii/iii/viii, GL-1 rows 14/15/20/32/39, taxonomy S12 required tuple, final_state_GL S5.
+- ANALOGUE: writing the decay-channel signature before building the detector [actors / currency / anchor = spec axes / per-axis stamps / finite instances].
+- LIMIT: document-only, no kernel build, no search execution, no claim; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: signature forms for the required tuple alone.
+- Atom hoped for: per-axis signature stamps, never an exhibited violator.
+- Artifact: `papers/room_gq5_signature_spec.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
