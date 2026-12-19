@@ -1983,6 +1983,54 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_gd3_recursion_import.md`.
 - Status: BANKED (Run 1725): IMPORT-CANDIDATE-ASSESSED(recursion) no pass - S1 FAIL extensional identity, S2 FAIL totality/decidability, independence FAIL TM pool; no import; no claim.
 
+## ROOM GE-1 - import candidate: online algorithms (WATSON, selection/search habitat)
+
+- DECIDES: WATSON pass on ONE candidate - online algorithms / competitive analysis. SHADOW PREDICTIONS BEFORE SEARCH: passes only if in own terms (S1) it represents answer-dependent action choice (next action a function of past inputs only, irrevocable) deriving same-web non-flattening shape (GB-1), and (S2) states bound-vs-existential-check separation on one folded object at GENERAL grade (GB-3). Competitive ratio alone (cost currency, adversary future) recorded as currency difference, not counted discipline unless mapping argued. Gates source/shadow/independence in order. NOTE: binary search + decision-tree precedent already censused as GC-3 C4 (SUBSUMED, not re-run); this room covers online-specific content only (irrevocability, adversary, competitive ratio). FENCES: world secondary; toy instances fail grade; NOT FOUND never ABSENT; no import executed; no P/NP claim; route ceiling; kernel arbiter. HONEST CEILING: IMPORT-CANDIDATE-ASSESSED(online). A = B -> do not run it.
+- HOURS: one WATSON pass (medium).
+- PRIOR CASE: GC-3 1722 C4 (decision-tree), GB-1 1715, GB-3 1718, GC-1 1724, Fig 6 gates, route ceiling.
+- ANALOGUE: answering each phone call without seeing the next caller [actors / currency / anchor = online frame / competitive-cost currency / GB shapes].
+- LIMIT: document-only, no import, no claim; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: online algorithms as general-discipline holder alone.
+- Atom hoped for: gate table, never import receipt.
+- Artifact: `papers/room_ge1_online_import.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GE-2 - import candidate: RL policies / history-dependent strategies (WATSON, one candidate)
+
+- DECIDES: WATSON pass on ONE candidate - reinforcement-learning policy formalism (π: history→action, POMDP belief update). DEDUPE FIRST: value/Bellman content belongs to GD-2; this room covers ONLY policy-as-σ representation (history-dependent strategy as function, belief update composing observation into next state). If census finds only Bellman content, stamp SUBSUMED-by-GD-2 with forcing rows. SHADOW BEFORE SEARCH: S1 policy represents answer-dependent selection deriving GB-1 non-flattening; S2 bound-vs-existential-check separation on one folded object at general grade in policy terms. Gates source/shadow/independence. FENCES as GE-1. HONEST CEILING: IMPORT-CANDIDATE-ASSESSED(RL-policies) or SUBSUMED-by-GD-2. A = B -> do not run it.
+- HOURS: one WATSON pass (medium).
+- PRIOR CASE: GD-2 (running, Bellman), GC-3 C4, GB-1 1715, GB-3 1718, Fig 1 POMDP loop, route ceiling.
+- ANALOGUE: a chess policy mapping every reached position to a move [actors / currency / anchor = policy frame / reward-vs-verdict currency / GB shapes].
+- LIMIT: document-only, no import, no claim; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: RL policy formalism as general-discipline holder alone (minus Bellman value content).
+- Atom hoped for: gate table or subsumption stamp, never import receipt.
+- Artifact: `papers/room_ge2_rl_policy_import.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GE-3 - import candidate: evolutionary selection (WATSON, one candidate)
+
+- DECIDES: WATSON pass on ONE candidate - evolutionary/genetic selection (fitness-proportional selection, generational composition lineage->lineage). SHADOW BEFORE SEARCH: S1 selection outcome composes next generation (input creates next composition) deriving GB-1 non-flattening shape in selection terms; S2 bound-vs-existential-check separation on one folded object at general grade in selection terms (fitness currency distinguished, not merged with verdict). Gates source/shadow/independence. FENCES as GE-1. HONEST CEILING: IMPORT-CANDIDATE-ASSESSED(evolutionary-selection). A = B -> do not run it.
+- HOURS: one WATSON pass (medium).
+- PRIOR CASE: GC-3 1722, GB-1 1715, GB-3 1718, Fig 7 room chain selection, Fig 11 habitat, route ceiling.
+- ANALOGUE: breeding stock chosen by measured fitness each generation [actors / currency / anchor = selection frame / fitness-vs-verdict currency / GB shapes].
+- LIMIT: document-only, no import, no claim; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: evolutionary selection as general-discipline holder alone.
+- Atom hoped for: gate table, never import receipt.
+- Artifact: `papers/room_ge3_evolution_import.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GE-4 - import candidate: active learning / Bayesian experimental design (WATSON, one candidate)
+
+- DECIDES: WATSON pass on ONE candidate - active learning + Bayesian experimental design (next query maximizes expected information given history). SHADOW BEFORE SEARCH: S1 next experiment as function of answer history deriving GB-1 non-flattening; S2 bound-vs-existential-check separation on one folded object at general grade in information terms (information gain currency distinguished from verdict, not merged). Gates source/shadow/independence. FENCES as GE-1. HONEST CEILING: IMPORT-CANDIDATE-ASSESSED(active-learning). A = B -> do not run it.
+- HOURS: one WATSON pass (medium).
+- PRIOR CASE: GC-3 1722, GB-1 1715, GB-3 1718, Fig 5 curiosity drive (seek large compressible gap), Fig 9 lookup, route ceiling.
+- ANALOGUE: choosing each next experiment by expected information from results so far [actors / currency / anchor = design frame / information-vs-verdict currency / GB shapes].
+- LIMIT: document-only, no import, no claim; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: active learning/design as general-discipline holder alone.
+- Atom hoped for: gate table, never import receipt.
+- Artifact: `papers/room_ge4_active_learning_import.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
