@@ -1993,7 +1993,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: online algorithms as general-discipline holder alone.
 - Atom hoped for: gate table, never import receipt.
 - Artifact: `papers/room_ge1_online_import.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1729): IMPORT-CANDIDATE-ASSESSED(online) no pass - S1 FAIL envelope re-mint not GB-1, S2 FAIL absent competitive currency, independence FAIL C4/GD-1 pools; no import; no claim.
 
 ## ROOM GE-2 - import candidate: RL policies / history-dependent strategies (WATSON, one candidate)
 
