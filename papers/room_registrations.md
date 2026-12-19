@@ -2043,6 +2043,42 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_gf1_vpvnp_verify.md` (build logs/hashes inside artifact; clone stays in scratch).
 - Status: WITHDRAWN before launch (user decision): owning/rebuilding the external VP!=VNP proof is not necessary for the corridor (route ceiling forbids attempting circuit lower bounds; verification is optional public good, not corridor need). No writer launched. Reopen only on explicit user go.
 
+## ROOM GG-1 - WATSON hunt: full-size predicate+rule for the GB-1 shape (answer-dependent selection)
+
+- DECIDES: WATSON (figures primary, world secondary) on ONE shape - GB-1 same-web non-flattening (Run 1715): next query depends on previous answer, no static list over same atoms reproduces histories. SHADOW PREDICTION BEFORE SEARCH: a candidate frame passes only if it supplies a FIXED predicate (not chosen per-case) plus a FORCING RULE at GENERAL grade in its own terms deriving: answer-dependent selection is not representable by static same-atom lists. Habitat enumerated (never composed): adaptive vs nonadaptive query complexity separations, decision-tree vs certificate/query models, adaptive group testing, online/adaptive lower-bound theory - per candidate census, bodies read. Gates: source (body+venue/year) / shadow S1 above / independence (C4/GB pool overlap counted honestly; GC-3 C4 precedent cited not re-run as reach). FENCES: grade fence (finite examples fail); NOT FOUND/NOT SEARCHED never ABSENT; no import executed; no P/NP claim; route ceiling (complexity lower-bound candidates fenced as objects, results not banked as corridor bounds); kernel arbiter. HONEST CEILING: FULLSIZE-PREDICATE-ASSESSED-GB1-SHAPE per candidate. A = B -> do not run it.
+- HOURS: one WATSON pass (medium-high).
+- PRIOR CASE: GB-1 1715, GC-3 1722 C4, GD-1 1723, GE-1 1729 online, Fig 6 gates, route ceiling.
+- ANALOGUE: hunting a theorem that adaptive questioning beats any fixed questionnaire, in general [actors / currency / anchor = habitat frames / separation currency / GB-1 shape].
+- LIMIT: document-only, no import, no claim; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: GB-1 shape full-size predicate+rule alone.
+- Atom hoped for: gate table, never import receipt.
+- Artifact: `papers/room_gg1_gb1_shape_watson.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GG-2 - WATSON hunt: full-size predicate+rule for the GB-3 shape (bound vs existential-check)
+
+- DECIDES: WATSON on ONE shape - GB-3 bound-vs-quantifier separation on one folded graph (Run 1718): length-bounded reachability vs existential branch + cheap check disagree on same object. SHADOW BEFORE SEARCH: candidate passes only if it supplies FIXED predicates (bound discipline + existential/check discipline, definitions fixed by the frame not tuned per case) plus FORCING RULE at GENERAL grade deriving separation/coincidence of those disciplines on one object. Habitat enumerated: complexity class definition theory (time hierarchy, Savitch/reachability, tableau/Cook-Levin formalizations), diagonalization theory, certificate/NP definitions - per candidate census + bodies. Gates source/shadow/independence in order; GC-3 C2/C3 precedents cited not re-run as reach. FENCES as GG-1. HONEST CEILING: FULLSIZE-PREDICATE-ASSESSED-GB3-SHAPE. A = B -> do not run it.
+- HOURS: one WATSON pass (medium-high).
+- PRIOR CASE: GB-3 1718, GC-3 1722 C2/C3, GD-3 1725 recursion, Fig 6 gates, route ceiling.
+- ANALOGUE: hunting a theorem that deadlines and guess-and-check separate on one map, in general [actors / currency / anchor = habitat frames / bound+quantifier currency / GB-3 shape].
+- LIMIT: document-only, no import, no claim; scratch only PvNP-thread.
+- Closure searched: GB-3 shape full-size predicate+rule alone.
+- Atom hoped for: gate table, never import receipt.
+- Artifact: `papers/room_gg2_gb3_shape_watson.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GG-3 - WATSON hunt: full-size predicate+rule for the GC-1 shape (uniform family)
+
+- DECIDES: WATSON on ONE shape - GC-1 uniform ∀n toy-schema separation (Run 1724): one fixed process family, bounds as functions of n, separation every n by induction, price functions exact. SHADOW BEFORE SEARCH: candidate passes only if it supplies FIXED predicates + FORCING RULE at GENERAL grade deriving a uniform-in-n separation principle (one schema, all n, bounds as named functions) matching GC-1 shape in its own terms. Habitat enumerated: parameterized complexity/uniformity theory, scaling/limit theorems in complexity, asymptotic separation hierarchies (time/space hierarchy uniform statements) - per candidate census + bodies; hierarchy-theorem candidates fenced at route ceiling as objects (their statements may be cited as shapes, no new bound banked). Gates source/shadow/independence. FENCES as GG-1. HONEST CEILING: FULLSIZE-PREDICATE-ASSESSED-GC1-SHAPE. A = B -> do not run it.
+- HOURS: one WATSON pass (medium-high).
+- PRIOR CASE: GC-1 1724, GB-3 1718, GC-2 1721 (uniform edges independent schema-scoped), Fig 6 gates, route ceiling.
+- ANALOGUE: hunting a scaling law that separates at every size by one formula [actors / currency / anchor = habitat frames / uniform-bound currency / GC-1 shape].
+- LIMIT: document-only, no import, no claim; scratch only PvNP-thread.
+- Closure searched: GC-1 shape full-size predicate+rule alone.
+- Atom hoped for: gate table, never import receipt.
+- Artifact: `papers/room_gg3_gc1_shape_watson.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
