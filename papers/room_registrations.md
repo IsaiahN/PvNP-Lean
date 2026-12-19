@@ -2149,7 +2149,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: bar-extension shape full-size predicate+rule alone.
 - Atom hoped for: gate table, never import receipt.
 - Artifact: `papers/room_gg9_bar_shape_watson.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1745): FULLSIZE-PREDICATE-ASSESSED-BAR-SHAPE no pass - B1 permutations-only, B2 sketch/no-bar, B3 locality predicate, B4/B5 Boolean currency fenced, B6 converse; independence PASS B3 noted; no bound/import; no claim.
 
 ## ROOM GG-10 - WATSON hunt: full-size predicate+rule for the TdpAccept shape (trapdoor acceptance)
 
