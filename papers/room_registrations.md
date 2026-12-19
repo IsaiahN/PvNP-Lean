@@ -2365,7 +2365,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: slot (ii) candidate Q-families, one per pass.
 - Atom hoped for: EXHIBITED-AT-GENERAL-GRADE - never promised by any single pass.
 - Artifact: `papers/room_gq1_slotii_watch.md` (STANDING, append-per-pass).
-- Status: REGISTERED / OPEN / STANDING (pass 1 banked Run 1776: F6 NOT SEARCHED->KILLED-AT-SLOT-vi; pass 2 banked Run 1779: F4 NOT SEARCHED->KILLED-AT-SLOT-vi; periodic passes via Ground Maintainer automation aut_28cadc874001Mw6pig4TIQj46r).
+- Status: REGISTERED / OPEN / STANDING (pass 1 banked Run 1776: F6 NOT SEARCHED->KILLED-AT-SLOT-vi; pass 2 banked Run 1779: F4 NOT SEARCHED->KILLED-AT-SLOT-vi; pass 4 banked Run 1780: F7 axis-removal projections NOT SEARCHED->KILLED-AT-SLOT-ii; periodic passes via Ground Maintainer automation aut_28cadc874001Mw6pig4TIQj46r).
 
 ## Common rules (kept intact across all four rooms)
 
