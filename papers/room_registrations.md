@@ -2235,6 +2235,30 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_gj2_cf_generable_build.md` (+ lean/GenerableBridgeToy.lean).
 - Status: BANKED (Run 1756): CF-BUILD-NOT-BUILT-AT-GENERABLE (outcome c, NOT PAID) - OLEAN 26D3799A337CD934 recompiled hash-identical, 0 choice/sorryAx; facsimile DEP-FORCED/REFUTED sub-stamps; upstream import NOT BUILT; no claim.
 
+## ROOM GK-1 - DS habitat-enumeration build (construct an unauthored pool)
+
+- DECIDES: build/census on ONE deliverable - construct, from opened bodies, a frame-class pool satisfying GJ-1 admission tests (Q-DATE/Q-INDEP/Q-MECH/Q-COMPLETE/Q-FENCE) or prove none constructible in opened bodies at stated grades. Pool membership fixed by stated unauthored mechanism (pre-question set dated before S existed Runs 1614-1620, everyone-who-qualifies enumeration, or habitat enumeration with dated boundary) BEFORE any persistence scoring. Outcomes: POOL-CONSTRUCTED (governing DS re-score becomes follow-up room, not this room) / POOL-NOT-CONSTRUCTIBLE-EXTENDED (wider habitat searched, named NOT SEARCHED cells) / HABITAT-BUILD-NOT-BUILT (enumeration obstruction receipts). FENCES: authored historical pools stay authored (GJ-1 stands); scoring on constructed pool is a separate registration; Rule 10 (construction exhibits nothing about persistence); NOT FOUND/NOT SEARCHED never ABSENT; no P/NP claim; route ceiling; kernel arbiter. HONEST CEILING before search: DS-HABITAT-BUILD-ASSESSED-IN-OPENED-SOURCES. A = B -> do not run it (outcomes differ: constructed pool unlocks DS re-score; not-constructible closes habitat at stated grades).
+- HOURS: medium census/build (pool enumeration dominates).
+- PRIOR CASE: GJ-1 1755 (11 classes fail admission, cost priced), DS 1661, GB-2 1714, Fig 10 unauthored pool, route ceiling.
+- ANALOGUE: drawing the voter roll from the census before any campaign exists [actors / currency / anchor = frame habitat / dated provenance / admission verdicts].
+- LIMIT: document-only (pool construction + admission audit; no persistence scoring in this room), no claim; scratch PvNP-thread only.
+- Closure searched: unauthored pool constructibility alone.
+- Atom hoped for: constructed pool or extended negative, never a DS verdict.
+- Artifact: `papers/room_gk1_ds_habitat_build.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GK-2 - CF upstream import build (GenerableZeroKnowledge correspondence attempt)
+
+- DECIDES: BUILD on ONE scoped claim - correspondence between corridor ZK shape (ZkShapeSpec/BridgeSpec pattern, DY bond-seat shape cited) and ACTUAL upstream CslibFrontier.Crypto.Computational.ZeroKnowledge GenerableZeroKnowledge definitions (GJ-2 named precise import; upstream read in place in .lake packages, no vendoring). Outcomes named BEFORE search: (a) UPSTREAM-CORRESPONDENCE-PROVED-AT-GENERABLE - Lean-checked correspondence over actual upstream definitions (axiom profile, hash, grade GENERABLE stamped); (b) UPSTREAM-CORRESPONDENCE-REFUTED - definition mismatch proved (counterexample statement checked); (c) UPSTREAM-IMPORT-NOT-BUILT - build obstruction receipts (toolchain/import/timeouts priced). Full ZK bridge EXCLUDED (premise split Run 1610 named in every stamp). FENCES: generable != full ZK (grade fence mandatory); NOT FOUND/NOT SEARCHED never ABSENT; no P/NP claim; route ceiling; kernel arbiter; main session independently recompiles + hash-verifies before PAID. HONEST CEILING before search: one of three stamps at generable grade over upstream definitions. A = B -> do not run it.
+- HOURS: one build pass (medium-high; upstream import/build cost dominates, timeouts priced).
+- PRIOR CASE: GJ-2 1756 (facsimile sub-stamps, precise import named), CF 1609/1610, ZkShapeSpec 1528, DY 1672, route ceiling.
+- ANALOGUE: certifying translation against the publisher's own edition, not a facsimile [actors / currency / anchor = corridor shape / upstream definitions / correspondence verdict].
+- LIMIT: no P!=NP claim, no circuit bound; generable grade only; lean/ build discipline; scratch PvNP-thread only.
+- Closure searched: upstream generable correspondence alone.
+- Atom hoped for: one of three stamps, never the full bridge.
+- Artifact: `papers/room_gk2_cf_upstream_build.md` (+ lean/ toy file named in room).
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
@@ -2246,6 +2270,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 7. Run the six-question between-loop audit after the loop; its output generates the next rooms.
 8. Check the five named failures before banking: renamed closure, anchor read too narrowly, inert vocabulary, descriptive pricing, repetition as traction.
 9. Kernel is the arbiter. Bank conclusions with a stamped record row; never append to the record without a landing; never commit another writer's file.
+11. Room gates are Tether criteria, not user whim (Run 1757 correction): a room opens when closure is distinct, DECIDES outcomes differ (A!=B checkable), fifth-failure distinctness stated, shadow stated before search. Keep opening rooms that pass those gates until the queue is exhausted (every route stamped decided/negative/gated-with-reverser). User decision gates only commitments outside corridor discipline (external claims, new habitat census scope beyond opened bodies).
 10. Dependency forcing ≠ supplying; structural exhibition = supplying at its grade (Run 1734 scoped replacement of the blanket Run 1733 form, beside named ≠ paid and spec ≠ receipt). Dependency-forced consequences exhibit necessity, never possession: no audit or synthesis may upgrade a dependency-FORCED edge (limit⇒descent, import⇒fields, crossing⇒atom) to SUPPLIED. But a genuine exhibition (type-instance whose invariants force the outcome, kernel-checked at stated grade with definitions matched) IS supplied at that grade/model and must not be denied supplied status for being "forced". Every room DECIDES declares each outcome stamp DEP-FORCED / SUPPLIED-AT-GRADE / NOT FOUND accordingly.
 
 P VS NP: OPEN. NO CLAIM ANYWHERE. THE KERNEL IS THE ARBITER.
