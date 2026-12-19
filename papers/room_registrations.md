@@ -2079,6 +2079,114 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_gg3_gc1_shape_watson.md`.
 - Status: BANKED (Run 1736): FULLSIZE-PREDICATE-ASSESSED-GC1-SHAPE no pass - shadow FAIL x5 (inclusion/threshold/absent/ratio/a.e. strains), independence PASS x4 disjoint does not rescue; no import; no claim.
 
+## ROOM GG-4 - WATSON hunt: full-size predicate+rule for the Flattening shape (envelope simulation)
+
+- DECIDES: WATSON on ONE shape - Flattening Run 1495 (adaptive envelope+replay returns SAME output for every oracle, price relocates actions->bits). SHADOW BEFORE SEARCH: candidate passes only if it supplies FIXED predicate + FORCING RULE at GENERAL grade deriving envelope simulation equality (adaptive process = static envelope verdict) with price relocation stated in own currency. Habitat: query-complexity simulation theorems, online-to-offline reductions, decision-tree evaluation simulations - census per candidate, bodies read. Gates source/shadow/independence (C4/1495 pool overlap honest). FENCES: grade fence toys fail; NOT FOUND/NOT SEARCHED never ABSENT; no import executed; no P/NP claim; route ceiling; kernel arbiter. CEILING: FULLSIZE-PREDICATE-ASSESSED-FLATTENING-SHAPE. A = B -> do not run it.
+- HOURS: one WATSON pass (medium).
+- PRIOR CASE: Flattening 1495, GB-1 1715, GC-3 1722 C4, GG-1 1735, route ceiling.
+- ANALOGUE: batch-precomputing all answers vs asking adaptively [actors / currency / anchor = simulation frames / bits-actions price / envelope equality].
+- LIMIT: document-only, no import, no claim; scratch PvNP-thread only.
+- Closure searched: Flattening shape full-size predicate+rule alone.
+- Atom hoped for: gate table, never import receipt.
+- Artifact: `papers/room_gg4_flattening_shape_watson.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GG-5 - WATSON hunt: full-size predicate+rule for the UniversalToy shape (finite forall + non-producing check)
+
+- DECIDES: WATSON on ONE shape - UniversalToy (Room G 1503: one uniform proof over all 8 oracles at finite grade, non-producing checker). SHADOW BEFORE SEARCH: candidate passes only if FIXED predicate + FORCING RULE at GENERAL grade derives universal-over-class property with non-producing check (∀A Q(A) + Verify(proofOf) cheap/non-producing) in own terms. Habitat: universal property/decidability criteria, Rice-type barriers as shapes (fenced), reflection/self-verification formalizations - census + bodies. Gates source/shadow/independence. FENCES as GG-4. CEILING: FULLSIZE-PREDICATE-ASSESSED-UNIVERSAL-SHAPE. A = B -> do not run it.
+- HOURS: one WATSON pass (medium-high).
+- PRIOR CASE: UniversalToy Room G 1503, FOI 1552, ComposedInstrument 1553, BZ 1600 universal-check lineage, GG-2 1737, route ceiling.
+- ANALOGUE: one key verified for every lock in a finite set vs every lock [actors / currency / anchor = universal frames / forall currency / UniversalToy shape].
+- LIMIT: document-only, no import, no claim; scratch only.
+- Closure searched: universal-Q shape full-size predicate+rule alone.
+- Atom hoped for: gate table, never import receipt.
+- Artifact: `papers/room_gg5_universal_shape_watson.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GG-6 - WATSON hunt: full-size predicate+rule for the TwoCurrencies shape (Pareto price, no scalarization)
+
+- DECIDES: WATSON on ONE shape - TwoCurrencies Run 1493 (bits/actions Pareto pair, faithful scalarization impossibility kernel-checked toy). SHADOW: candidate passes only if FIXED predicates + FORCING RULE at GENERAL grade derive no-faithful-scalarization (or faithful scalarization, refuting toy scope) for two-currency costs in own terms. Habitat: multi-objective optimization/Pareto theory, measurement theory representational theorems, complexity currencies (time/space tradeoffs as shapes, fenced) - census + bodies. Gates source/shadow/independence (1493 pool overlap honest). FENCES as GG-4. CEILING: FULLSIZE-PREDICATE-ASSESSED-PRICE-SHAPE. A = B -> do not run it.
+- HOURS: one WATSON pass (medium).
+- PRIOR CASE: Run 1493, EA 1671, ET 1696, EF 1675, EN 1687 PRICE criterion, GG-1 1735, route ceiling.
+- ANALOGUE: two prices no exchange rate can honestly combine [actors / currency / anchor = Pareto frames / scalarization currency / TwoCurrencies shape].
+- LIMIT: document-only, no import, no claim; scratch only.
+- Closure searched: Pareto price shape full-size predicate+rule alone.
+- Atom hoped for: gate table, never import receipt.
+- Artifact: `papers/room_gg6_price_shape_watson.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GG-7 - WATSON hunt: full-size predicate+rule for the ComposedInstrument shape (receipts compose)
+
+- DECIDES: WATSON on ONE shape - ComposedInstrumentToy AH 1553 (six banked receipts compose by typed bond law into one 8-slot TOY instrument, price Pareto pair). SHADOW: candidate passes only if FIXED predicate + FORCING RULE at GENERAL grade derives receipt composition into one instrument carrying all slots (composition preserves grades/verdicts) in own terms. Habitat: composition theorems in complexity/crypto (direct-sum, XOR, hybrid arguments as shapes-fenced), modular proof composition, instrument composition - census + bodies, route ceiling on bound claims. Gates source/shadow/independence. FENCES as GG-4. CEILING: FULLSIZE-PREDICATE-ASSESSED-COMPOSITION-SHAPE. A = B -> do not run it.
+- HOURS: one WATSON pass (medium-high).
+- PRIOR CASE: AH 1553, FOI 1552, FacsimileBank 1569, GB-3 1718, route ceiling.
+- ANALOGUE: parts certified separately shipped as one tested machine [actors / currency / anchor = composition frames / grade-preservation / ComposedInstrument shape].
+- LIMIT: document-only, no import, no claim; scratch only.
+- Closure searched: composition shape full-size predicate+rule alone.
+- Atom hoped for: gate table, never import receipt.
+- Artifact: `papers/room_gg7_composition_shape_watson.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GG-8 - WATSON hunt: full-size predicate+rule for the VerifierSeat shape (non-producing check)
+
+- DECIDES: WATSON on ONE shape - VerifierSeatToy BA 1574 (fingerprint verify by equality, no authoring op, collision accepted) + DZ 1673 finite-universal-check-collapse (NOT BUILT obstacle). SHADOW: candidate passes only if FIXED predicate + FORCING RULE at GENERAL grade derives non-producing verification (checker cannot author proof, soundness from non-access) in own terms. Habitat: zero-knowledge/verifier theory, proof-checking/PCC, certificate verification formalizations (CF/ZK overlap counted honestly, cited not re-run as reach) - census + bodies. Gates source/shadow/independence. FENCES as GG-4. CEILING: FULLSIZE-PREDICATE-ASSESSED-VERIFIER-SHAPE. A = B -> do not run it.
+- HOURS: one WATSON pass (medium).
+- PRIOR CASE: BA 1574, DZ 1673, CF 1609/1610, BZ 1600, GG-2 1737 K5, route ceiling.
+- ANALOGUE: a seal inspector who can check wax without holding the stamp [actors / currency / anchor = verifier frames / non-access currency / VerifierSeat shape].
+- LIMIT: document-only, no import, no claim; scratch only.
+- Closure searched: verifier-seat shape full-size predicate+rule alone.
+- Atom hoped for: gate table, never import receipt.
+- Artifact: `papers/room_gg8_verifier_shape_watson.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GG-9 - WATSON hunt: full-size predicate+rule for the RandomInj shape (bar extension)
+
+- DECIDES: WATSON on ONE shape - RandomInjToy BS 1594 + AA 1535 bar extension (LTW05 technique extends injective amplification, one named lemma discharged published BGIRSV12 B.1). SHADOW: candidate passes only if FIXED predicate + FORCING RULE at GENERAL grade derives bar-extension/amplification bound (weak-to-strong hardness transfer with priced loss) in own terms. Habitat: hardness amplification theory, random self-reducibility, direct-product/XOR amplification formalizations (bounds cited shapes only, route ceiling) - census + bodies. Gates source/shadow/independence (AA pool overlap honest). FENCES as GG-4. CEILING: FULLSIZE-PREDICATE-ASSESSED-BAR-SHAPE. A = B -> do not run it.
+- HOURS: one WATSON pass (medium).
+- PRIOR CASE: AA 1535, BS 1594, GA-2 1709 c=O(1) scoped, Runs 1435-1439 OWPF/XOR lineage, route ceiling.
+- ANALOGUE: one weak lock pattern amplified to every door by the same keying [actors / currency / anchor = amplification frames / hardness currency / RandomInj shape].
+- LIMIT: document-only, no import, no claim, no bound banked; scratch only.
+- Closure searched: bar-extension shape full-size predicate+rule alone.
+- Atom hoped for: gate table, never import receipt.
+- Artifact: `papers/room_gg9_bar_shape_watson.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GG-10 - WATSON hunt: full-size predicate+rule for the TdpAccept shape (trapdoor acceptance)
+
+- DECIDES: WATSON on ONE shape - TdpAcceptSpec 1505-1525 (keyed permutation + trapdoor, budget kill measured t=4/7, escape bracket tight degree<=2/<=4 escaped exact degree 5, Option A public recoverability declared). SHADOW: candidate passes only if FIXED predicate + FORCING RULE at GENERAL grade derives trapdoor acceptance criterion (manufactured candidate with per-instance certificate accepted/rejected by budget kill) in own terms. Habitat: trapdoor OWF candidate criteria/certification literature (Q/R certification sweep cited not re-run), candidate assumption frameworks - census + bodies, route ceiling (candidate hardness claims fenced as shapes). Gates source/shadow/independence. FENCES as GG-4. CEILING: FULLSIZE-PREDICATE-ASSESSED-TRAPDOOR-SHAPE. A = B -> do not run it.
+- HOURS: one WATSON pass (medium-high).
+- PRIOR CASE: TdpAcceptSpec 1505-1525, Acceptance layer 1390-1510, Rooms Q/R 1519-1520 cited, GA-5 1711, route ceiling.
+- ANALOGUE: a candidate key accepted only after measured trying-the-wrong-doors budget [actors / currency / anchor = acceptance frames / budget-kill currency / TdpAccept shape].
+- LIMIT: document-only, no import, no claim, no candidate hardness banked; scratch only.
+- Closure searched: trapdoor-acceptance shape full-size predicate+rule alone.
+- Atom hoped for: gate table, never import receipt.
+- Artifact: `papers/room_gg10_trapdoor_shape_watson.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GG-11 - WATSON hunt: full-size predicate+rule for the Chsh invariant shape
+
+- DECIDES: WATSON on ONE shape - ChshToySpec (Bell/CHSH exclusivity face: value-system exclusivity, Tsirelson-bound toy form, Run 1551 analogue census). SHADOW: candidate passes only if FIXED predicate + FORCING RULE at GENERAL grade derives exclusivity/invariant separation (local vs quantum value gap structure) in own terms applicable-shape terms, currency differences (correlation vs verdict) stated not merged. Habitat: Bell inequality/nonlocality formalizations, exclusivity principle literature, invariant-separation theorems - census + bodies. Gates source/shadow/independence (1551 pool overlap honest). FENCES as GG-4. CEILING: FULLSIZE-PREDICATE-ASSESSED-CHSH-SHAPE. A = B -> do not run it.
+- HOURS: one WATSON pass (medium).
+- PRIOR CASE: ChshToySpec, Run 1551 shape-in-nature loop, GG-2 1737, route ceiling.
+- ANALOGUE: a game no local strategy can win past a fixed score [actors / currency / anchor = Bell frames / correlation-vs-verdict currency / Chsh shape].
+- LIMIT: document-only, no import, no claim; scratch only.
+- Closure searched: CHSH invariant shape full-size predicate+rule alone.
+- Atom hoped for: gate table, never import receipt.
+- Artifact: `papers/room_gg11_chsh_shape_watson.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GG-12 - WATSON hunt: full-size predicate+rule for the InputArrangement shape (minimum viable arrangement)
+
+- DECIDES: WATSON on ONE shape - InputArrangementToy 1557 (input real arrangement MV1-MV5, non-producing verifier carried, collision constraint on ORIGIN not existence). SHADOW: candidate passes only if FIXED predicate + FORCING RULE at GENERAL grade derives arrangement-minimality criterion (minimum viable structure with exhibited inputs/verifier, origin-vs-existence constraint) in own terms. Habitat: minimum viable set/substrate formalizations, arrangement/minimality theorems, seed-lineage formalizations - census + bodies. Gates source/shadow/independence (1557/Fig13 pool overlap honest). FENCES as GG-4. CEILING: FULLSIZE-PREDICATE-ASSESSED-ARRANGEMENT-SHAPE. A = B -> do not run it.
+- HOURS: one WATSON pass (medium).
+- PRIOR CASE: InputArrangementToy 1557, Fig 13 minimum viable set, AK 1556 two-sided decomposition, GG-3 1736, route ceiling.
+- ANALOGUE: smallest working arrangement that still grows anything [actors / currency / anchor = arrangement frames / minimality currency / InputArrangement shape].
+- LIMIT: document-only, no import, no claim; scratch only.
+- Closure searched: arrangement shape full-size predicate+rule alone.
+- Atom hoped for: gate table, never import receipt.
+- Artifact: `papers/room_gg12_arrangement_shape_watson.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
