@@ -22,4 +22,8 @@ Slot (ii) remains unfilled. No DS verdict in either direction (no admitted pool)
 
 The GK queue is exhausted. No new room is forced by the landed rooms themselves; the named next pieces (DS re-score gated on a constructed pool, corridor-lift build, CG/CH general builds, new-habitat census) each pass or fail the Rule 11 Tether gates on their own registrations. The same three standing open objects remain, with CF now carrying a generable-grade receipt and DS narrowed to named cells.
 
+## 5. Addendum - GK-3 corridor lift outcome (Run 1761-1762)
+
+GK-3 landed outcome (b) CORRIDOR-LIFT-REFUTED at generable grade (scoped named enc4/liftPi pair only): liftPi is poly both directions and ppt-invertible under upstream definitions, but not injective (witness enc4 1 / enc4 3), hence not OneWay upstream, hence the corridor implication OneWayToyC → OneWay liftPi is refuted at facsimile/generable scope, kernel-checked and independently recompiled hash-identical (LEAN B902A7CCAA8C41B0, OLEAN 82759EC7E2A11BE0; choice named on 8 upstream/decide theorems, corridor faces choice-free). Other lifts/extensions and the OneWayOn variant: NOT PROVED, NOT REFUTED, never ABSENT. GK-2 generable correspondence (1759) stands untouched. The corridor-shape route through this named lift is closed; the general CF crossing remains open at upstream-import grade only. No stamp upgraded by this addendum beyond its scoped refutation.
+
 P VS NP: OPEN. NO CLAIM ANYWHERE. NO CIRCUIT LOWER BOUND ATTEMPTED OR BANKED (ROUTE CEILING). NO GENERAL RECEIPT. THE KERNEL IS THE ARBITER.
