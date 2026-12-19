@@ -2125,7 +2125,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: composition shape full-size predicate+rule alone.
 - Atom hoped for: gate table, never import receipt.
 - Artifact: `papers/room_gg7_composition_shape_watson.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1743): FULLSIZE-PREDICATE-ASSESSED-COMPOSITION-SHAPE no pass - each candidate preserves one verdict own currency, none all-8-slots; independence PASS x4 noted does not rescue; no bound/import; no claim.
 
 ## ROOM GG-8 - WATSON hunt: full-size predicate+rule for the VerifierSeat shape (non-producing check)
 
@@ -2137,7 +2137,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: verifier-seat shape full-size predicate+rule alone.
 - Atom hoped for: gate table, never import receipt.
 - Artifact: `papers/room_gg8_verifier_shape_watson.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1744): FULLSIZE-PREDICATE-ASSESSED-VERIFIER-SHAPE no pass - ZK producing-simulator, PCC full-access, PCP stipulated, NP-CERT definition-only; independence FAIL CF/BZ/GG2 pools; no import/bound; no claim.
 
 ## ROOM GG-9 - WATSON hunt: full-size predicate+rule for the RandomInj shape (bar extension)
 
