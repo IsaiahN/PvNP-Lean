@@ -2305,7 +2305,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: Selman 1992 article body alone.
 - Atom hoped for: per-item body stamps, never a supplied premise.
 - Artifact: `papers/room_gl3_selman1992_body.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1768): SELMAN1992-BODY-ASSESSED-BODY-STILL-NOT-SEARCHED (outcome c) - lawful routes priced preview/closed only, V5b stays abstract-grade; no claim.
 
 ## ROOM GL-4 - row-47 audit-profile build (CryptomaniaChain #print axioms receipt)
 
