@@ -2317,7 +2317,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: CryptomaniaChain audit profiles alone.
 - Atom hoped for: per-theorem profile receipt, never a supplied premise.
 - Artifact: `papers/room_gl4_row47_audit_build.md` (build logs in scratch, excerpts quoted in artifact).
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1777): AUDIT-RECEIPT-ASSESSED-AUDIT-PROFILE-DELTA (outcome b) - all 17 profiles [propext, Classical.choice, Quot.sound], cited cleaner profile delta; restamp next piece; no claim.
 
 ## ROOM GM-1 - Generable=>Aux at upstream grade (GL-1 row 25)
 
