@@ -2054,5 +2054,6 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 7. Run the six-question between-loop audit after the loop; its output generates the next rooms.
 8. Check the five named failures before banking: renamed closure, anchor read too narrowly, inert vocabulary, descriptive pricing, repetition as traction.
 9. Kernel is the arbiter. Bank conclusions with a stamped record row; never append to the record without a landing; never commit another writer's file.
+10. Forcing ≠ supplying (Run 1733 principle, beside named ≠ paid and spec ≠ receipt). A forced consequence is not an exhibited object: dependency edges (route needs field, limit forces descent, crossing forces atom) exhibit necessity, never possession. Every room DECIDES must declare whether each outcome stamp is FORCED (necessity shown) or SUPPLIED (receipt at stated grade shown), and no audit or synthesis may upgrade FORCED to SUPPLIED.
 
 P VS NP: OPEN. NO CLAIM ANYWHERE. THE KERNEL IS THE ARBITER.
