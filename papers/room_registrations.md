@@ -2353,7 +2353,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: correspondence faces of the three stated crossings alone.
 - Atom hoped for: per-face stamps, never a real crossing proof.
 - Artifact: `papers/room_gm3_crossings_faces.md` (+ lean/CrossingsFaceToy.lean).
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1769): CROSSINGS-FACES-PROVED-AT-CORRESPONDENCE-GRADE PAID (face grade only) - OLEAN 3A2F35187E06D43E recompiled hash-identical, 0 choice; rows 7-9 stay SPEC-ONLY; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
