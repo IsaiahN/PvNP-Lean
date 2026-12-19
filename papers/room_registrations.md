@@ -2401,7 +2401,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: banked transform rows alone.
 - Atom hoped for: per-row price stamps, never a general price theory.
 - Artifact: `papers/room_gq4_price_table_v2.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1785): PRICE-TABLE-V2-ASSESSED-IN-OPENED-SOURCES - 11 rows (4 priced-separable, 7 price-owed, 0 inseparable); no claim.
 
 ## ROOM GQ-5 - violator signature specification (slot iii detector spec)
 
@@ -2413,7 +2413,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: signature forms for the required tuple alone.
 - Atom hoped for: per-axis signature stamps, never an exhibited violator.
 - Artifact: `papers/room_gq5_signature_spec.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1784): SIGNATURE-SPEC-ASSESSED-IN-OPENED-SOURCES - axes1+4 FORM-BANKED (TOY), axes2+3 GAP-NAMED; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
