@@ -2295,6 +2295,66 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_gl2_provenance_selman.md`.
 - Status: BANKED (Run 1765): PROVENANCE-ASSESSED-IN-OPENED-SOURCES - V2-V4+V5a+V6 CONFIRMED body-verified hypothesis-grade, V1 gloss MIS-CITED row2 trigger, V5b NOT SEARCHED abstract; no claim.
 
+## ROOM GL-3 - Selman 1992 body opening (GL-2 V5b cell)
+
+- DECIDES: document opening on ONE article body - Selman, "A survey of one-way functions in complexity theory," Math. Systems Theory 25 (1992) 203-221, DOI 10.1007/BF01374525 (GL-2 V5b abstract-grade only). LAWFUL routes only (publisher/institutional preview, author copy, library holding; no circumvention): outcomes named BEFORE search: (a) BODY-OPENED-DEFINITION-MATCHED - body opened, equivalence statement + one-one/honest definition quoted and matched against upstream Basic.lean:421-425 IsWorstCaseOneWay; (b) BODY-OPENED-DEFINITION-DELTA - body opened, diff quoted (delta does NOT refute the Lean theorem V5a, different objects); (c) BODY-STILL-NOT-SEARCHED - routes/statuses named, never ABSENT. Gates: G1 distinct (publisher-article closure vs Lean-body closure of GL-2); G2 outcomes differ (matched/delta/unreachable, three next moves); G3 distinct (abstract already opened; body is the new object); G4 shadow stated (upgrading abstract-grade to body-grade, or reading a delta as refuting V5a). FENCES: opening exhibits nothing (Rule 10); hypothesis grade unchanged either way; NOT FOUND/NOT SEARCHED never ABSENT; no P/NP claim; route ceiling. HONEST CEILING before search: SELMAN1992-BODY-ASSESSED-IN-OPENED-SOURCES.
+- HOURS: low-medium, access-dependent (priced honestly if access fails).
+- PRIOR CASE: GL-2 1765 V5b ((b) cell registered here), GL-1 1763 row 2 attribution tag, final_state_GL S5.
+- ANALOGUE: opening the cited edition instead of its catalogue abstract [actors / currency / anchor = reader / definition-match / 1992 body].
+- LIMIT: document-only, no kernel build, no claim; scratch under C:/Users/Admin/Documents/PvNP-thread/gl3/ only, no vendoring.
+- Closure searched: Selman 1992 article body alone.
+- Atom hoped for: per-item body stamps, never a supplied premise.
+- Artifact: `papers/room_gl3_selman1992_body.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GL-4 - row-47 audit-profile build (CryptomaniaChain #print axioms receipt)
+
+- DECIDES: ONE kernel receipt - build tether-lean `CryptomaniaChain.lean` at public head `16bdc84ccdd7ea5bbb2444b5455d8390e28c33d9` (or a pinned rev named in-room) harvesting the `#print axioms` results (:285-301 in the GL-2-opened body) for the three `not_pEqNP` theorems + `selman_exists_worstCaseOneWay_iff_not_pEqNP` (+ `exists_polyTime_preimage_solver` face if the body prints it). Outcomes named BEFORE search: (a) AUDIT-PROFILE-CONFIRMED - per-theorem profiles `[propext, Quot.sound]` or cleaner, logs quoted; (b) AUDIT-PROFILE-DELTA - choice/other dependence named per theorem; (c) AUDIT-BUILD-NOT-BUILT - priced obstruction (toolchain/import/timeout stage + logs). Gates: G1 distinct (kernel-receipt closure vs GL-2 document closure); G2 outcomes differ; G3 distinct (no body re-read as traction); G4 shadow stated (build receipt presented as premise supply — refused, Rule 10). FENCES: profile receipt supplies provenance only, rows 2-4 stay SPEC-GRADE-HYPOTHESIS; no premise supplied; NOT FOUND never ABSENT; no P/NP claim; route ceiling; clone/build in scratch only, nothing vendored into the repo, decode/LeanReceipts lane read-only (CRLF compare only). HONEST CEILING before search: AUDIT-RECEIPT-ASSESSED-AT-NAMED-REV.
+- HOURS: medium-high, build-dependent (priced as NOT-BUILT honestly if the lane does not build in-pass).
+- PRIOR CASE: GL-2 1765 V6 audit subclaim NOT SEARCHED ((c) cell registered here), GL-1 row 47, CryptoChainSpec:22-25 audit citation.
+- ANALOGUE: running the printed acceptance test instead of reading its command list [actors / currency / anchor = builder / axiom profiles / CryptomaniaChain theorems].
+- LIMIT: scratch clone under C:/Users/Admin/Documents/PvNP-thread/gl4/ only; artifact in papers/; no other repo files; no claim (quoted conditional statements only).
+- Closure searched: CryptomaniaChain audit profiles alone.
+- Atom hoped for: per-theorem profile receipt, never a supplied premise.
+- Artifact: `papers/room_gl4_row47_audit_build.md` (build logs in scratch, excerpts quoted in artifact).
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GM-1 - Generable=>Aux at upstream grade (GL-1 row 25)
+
+- DECIDES: ONE Lean build over ACTUAL upstream definitions (`Cslib.Crypto.GenerableZeroKnowledge`, ZeroKnowledge.lean:171; `AuxiliaryInputZeroKnowledge`, :229; known direction Aux=>Generable :252 banked, not re-run). Outcomes named BEFORE search: (a) GENERABLE-IMPLIES-AUX-PROVED-UPSTREAM - checked implication statement over actual defs (axiom profile named); (b) GENERABLE-NOT-AUX-REFUTED-UPSTREAM - checked counterexample (named system/family satisfying Generable, failing Aux); (c) GENERABLE-AUX-NOT-BUILT - priced obstruction receipts. Gates: G1 distinct (upstream definitions vs GJ-2 facsimile lists); G2 outcomes differ; G3 distinct (facsimile refutation 1756 banked, not re-run, never upgraded); G4 shadow stated (upgrading facsimile `gen_not_aux` to upstream grade, or merging generable with aux/full in any stamp). FENCES: generable != full ZK mandatory grade strain; premise split named every stamp; 0 sorryAx target (sorry = (c) honesty); no P/NP claim; route ceiling; main session independently recompiles + hash-verifies before PAID. HONEST CEILING before search: one of three stamps at upstream-generable scope.
+- HOURS: medium-high (upstream oleans already built in PvNP-Lean lean/.lake from GK-2 lane; reuse).
+- PRIOR CASE: GL-1 1763 row 25, GK-2 1759 S5.3 case 3, GJ-2 1756 facsimile grade, CF 1609/1610 premise split.
+- ANALOGUE: testing whether the narrower lock fits the wider door [actors / currency / anchor = Generable system / implication validity / actual upstream defs].
+- LIMIT: lean/ build discipline; scratch under C:/Users/Admin/Documents/PvNP-thread/ only; upstream read in place, no vendoring; no claim.
+- Closure searched: Generable=>Aux over actual upstream definitions alone.
+- Atom hoped for: one of three stamps, never the full bridge.
+- Artifact: `papers/room_gm1_generable_aux.md` (+ lean/GenerableAuxToy.lean).
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GM-2 - other-lift classification + OneWayOn variant (GL-1 row 27, GK-3 S7)
+
+- DECIDES: ONE Lean build classifying the GK-3 named gaps per object, never averaged: (i) named off-window clause families for lifts agreeing with `liftPi` on 4-bit words (clause families named in-room BEFORE search, e.g. identity/constant/negation clauses): each family either refuted at its clause grade by an exhibited upstream-PPT right-inverse route, or stamped as importing the unproved one-wayness premise (DEP-FORCED/NOT FOUND, never SUPPLIED); (ii) the `OneWayOn` variant (`valid n w := decide (w.length = n)`, OneWay.lean:222) for the named lift: proved / refuted / not-built at its OWN grade (injective bridge checked false in GK-3, decides nothing about `OneWay`). Gates: G1 distinct (quantification over named clause families + OneWayOn predicate vs GK-3's single scoped pair); G2 outcomes differ per object; G3 distinct (re-running `enc4`/`liftPi` identity pair alone would fail G3 — it enters only as the banked control citation); G4 shadow stated (claiming closure over ALL lifts from named families, or merging OneWayOn grade with OneWay grade). FENCES: named-family scope in every stamp; other unnamed lifts stay NOT PROVED/NOT REFUTED never ABSENT; generable scope only; 0 sorryAx target; no P/NP claim; route ceiling; main session independently recompiles + hash-verifies before PAID. HONEST CEILING before search: per-object stamps for named clause families + OneWayOn.
+- HOURS: medium-high (GK-3 oleans/defs as banked control; upstream oleans present).
+- PRIOR CASE: GK-3 1761-1762 S7 next piece + S5.4 cases 6-7, GL-1 1763 row 27, GK-2 1759.
+- ANALOGUE: testing each named skeleton key blank, not declaring every blank cut [actors / currency / anchor = clause families / OneWay or OneWayOn verdicts / upstream defs].
+- LIMIT: lean/ build discipline; scratch under C:/Users/Admin/Documents/PvNP-thread/ only; no claim.
+- Closure searched: other-lift cell (named clause families + OneWayOn) alone.
+- Atom hoped for: per-object stamps, never all-lifts closure.
+- Artifact: `papers/room_gm2_other_lift_classification.md` (+ lean/OtherLiftToy.lean).
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GM-3 - rows 7-9 crossings at correspondence-face grade (HILL/GGM/PKC-entry)
+
+- DECIDES: ONE Lean build giving BridgeSpec-pattern correspondence faces (GK-2 precedent grade) for the three stated crossings of GL-1 rows 7-9 — HILL (OWF=>PRG), GGM (PRG=>PRF), PKC-entry (PKE=>OWF) — with each crossing's price named as an explicit hypothesis (hardcore/stretch machinery; hybrid/tree; security premise + public/secret split, per CryptoChainSpec:110-129 + priced gaps :239-248). Distinct closure named here (G1): kernel faces over corridor predicates with premises as named hypotheses, differing from both the 1390 propositional spec statements (no faces) and the upstream consumption bodies (no crossing imported or proved). Outcomes per face, named BEFORE search: FACE-PROVED-AT-CORRESPONDENCE-GRADE / FACE-MISMATCH-CHECKED / FACE-NOT-BUILT (priced obstacle). Gates: G2 outcomes differ per face; G3 distinct (no 1390 statement re-run as a face); G4 shadow stated here: presenting a correspondence face as the crossing's real proof (spec-grade-hypothesis strain). FENCES: face != crossing proof mandatory; premises stay hypotheses (SPEC-GRADE-HYPOTHESIS family); two grades never merged; 0 sorryAx target; no P/NP claim; route ceiling; main session independently recompiles + hash-verifies before PAID. HONEST CEILING before search: per-face stamps at correspondence-face grade.
+- HOURS: medium (three small faces, one file).
+- PRIOR CASE: GL-1 1763 rows 7-9 + S10 candidate (registered here with distinct closure), CryptoChainSpec 1390, GK-2 1759 precedent, GJ-2 1756 facsimile faces.
+- ANALOGUE: fitting cardboard templates to three doorways and stamping the template, not the door [actors / currency / anchor = crossing premises / face validity / corridor toy predicates].
+- LIMIT: lean/ build discipline; scratch under C:/Users/Admin/Documents/PvNP-thread/ only; no claim.
+- Closure searched: correspondence faces of the three stated crossings alone.
+- Atom hoped for: per-face stamps, never a real crossing proof.
+- Artifact: `papers/room_gm3_crossings_faces.md` (+ lean/CrossingsFaceToy.lean).
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
