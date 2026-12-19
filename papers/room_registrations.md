@@ -2199,6 +2199,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_gh1_lineage_trace.md`.
 - Status: BANKED (Run 1749): LINEAGE-TRACED-IN-OPENED-SOURCES - 9-step table stamps per step, weld list GC-2 edges distinct, tracing upgrades nothing; no claim.
 
+## ROOM GI-1 - lineage ancestors of the toy forcing rules (reverse trace, one room)
+
+- DECIDES: WATSON trace on ONE deliverable - for each banked toy forcing rule, trace its lineage BACKWARD to ancestor statements in other theories/substrates/families: (R1) GB-1 same-web non-flattening for answer-dependent selection (1715); (R2) GB-3 bound-vs-existential-check separation on one folded graph (1718); (R3) GC-1 uniform forall-n separation by induction (1724); (R4) Flattening envelope equality adaptive=static with price relocation (1495); (R5) TwoCurrencies Pareto no-faithful-scalarization (1493). Per rule: lineage chain rows (ancestor statement quoted verbatim author/venue/year + substrate/family + what changed at each handoff: object type, quantifier, currency, grade) stamped SAME-RULE (ancestor derives same forcing shape) / HOMONYM (same name/shape only, different rule) / NOT FOUND (searched, none opened). Direction matters: ancestors are EARLIER/other-substrate statements the toy rule evolved from, not candidate holders (GC-3/GD/GE/GG censuses cited for possession questions, not re-run). FENCES: genealogy is not possession (Rule 10: tracing a lineage supplies nothing at general grade); NOT FOUND/NOT SEARCHED never ABSENT; two grades never merged; no P/NP claim; route ceiling (ancestor bound statements cited as shapes only); kernel arbiter. HONEST CEILING before search: FORCING-RULE-LINEAGE-TRACED-IN-OPENED-SOURCES with per-rule chains; no existence claim beyond opened bodies. A = B -> do not run it.
+- HOURS: one WATSON trace pass (medium-high; bodies read per link).
+- PRIOR CASE: BU 1596 Euler/Jacobi seat ancestors, BF 1579 shopping-list conversions, BW 1605 toy-analogue taxonomy, CA 1601 uncarved ancestor, CB/CC 1603/1602 reconstructions, BX/BY/BZ 1598-1600 field lineages, GH-1 1749 (forward trace, distinct direction), route ceiling.
+- ANALOGUE: tracing a proverb to its first tellers in other tongues [actors / currency / anchor = forcing rules / substrate changes / R1-R5 chains].
+- LIMIT: document-only, no kernel build, no import executed, no new candidate possession hunt; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: forcing-rule ancestors per toy rule alone.
+- Atom hoped for: per-rule lineage chains, never a supplied general rule.
+- Artifact: `papers/room_gi1_forcing_lineage.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
