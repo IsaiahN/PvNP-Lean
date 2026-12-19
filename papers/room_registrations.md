@@ -2232,8 +2232,8 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - LIMIT: no P!=NP claim, no circuit bound, no collapse; generable grade only, never full ZK bridge; lean/ build discipline; scratch PvNP-thread only (upstream clone/read in place, no vendoring into repo).
 - Closure searched: generable-grade BridgeSpec correspondence alone.
 - Atom hoped for: one of three stamps at generable grade, never the bridge.
-- Artifact: `papers/room_gj2_cf_generable_build.md` (+ lean/ toy file named in room).
-- Status: REGISTERED / OPEN / UNBANKED.
+- Artifact: `papers/room_gj2_cf_generable_build.md` (+ lean/GenerableBridgeToy.lean).
+- Status: BANKED (Run 1756): CF-BUILD-NOT-BUILT-AT-GENERABLE (outcome c, NOT PAID) - OLEAN 26D3799A337CD934 recompiled hash-identical, 0 choice/sorryAx; facsimile DEP-FORCED/REFUTED sub-stamps; upstream import NOT BUILT; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
