@@ -2173,7 +2173,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: CHSH invariant shape full-size predicate+rule alone.
 - Atom hoped for: gate table, never import receipt.
 - Artifact: `papers/room_gg11_chsh_shape_watson.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1741): FULLSIZE-PREDICATE-ASSESSED-CHSH-SHAPE no pass - H1-H5 correlation currency merge forbidden, H6 single tuned predicate no pair; independence debits 1551 pool; no import/bound; no claim.
 
 ## ROOM GG-12 - WATSON hunt: full-size predicate+rule for the InputArrangement shape (minimum viable arrangement)
 
