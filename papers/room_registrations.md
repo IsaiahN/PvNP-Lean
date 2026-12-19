@@ -2389,7 +2389,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: forall-n instrument packaging alone.
 - Atom hoped for: toy-schema tuple-complete instrument, never the general atom.
 - Artifact: `papers/room_gq3_instrument_schema.md` (+ lean/InstrumentSchemaToy.lean).
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1786): INSTRUMENT-SCHEMA-PROVED-TOY-SCHEMA PAID - OLEAN 91BE03EB1E60D75D recompiled hash-identical, 0 choice; toy-schema only; no claim.
 
 ## ROOM GQ-4 - transform price table v2 (tuples + per-coordinate prices)
 
