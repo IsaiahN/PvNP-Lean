@@ -2113,7 +2113,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: Pareto price shape full-size predicate+rule alone.
 - Atom hoped for: gate table, never import receipt.
 - Artifact: `papers/room_gg6_price_shape_watson.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1738): FULLSIZE-PREDICATE-ASSESSED-PRICE-SHAPE no pass - P1 per-point weights, P2 antecedent fails, P3 fenced/TM pool; independence PASS P1/P2 does not rescue; no import; no claim.
 
 ## ROOM GG-7 - WATSON hunt: full-size predicate+rule for the ComposedInstrument shape (receipts compose)
 
