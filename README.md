@@ -6,7 +6,7 @@
 > Open items are priced, not held. This file is the glanceable status board; the full derivation
 > history lives in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 
-Last updated: 18 Dec 2026 (banked through Run 1760; threads T1-T10, GA, GB, GC, GD, GE, GG, GH, GI, GJ, GK complete with syntheses; GK-3 corridor-lift build in flight; Search Maps page live with Maps 1-5; the run count is owned by the generated status.html, regenerated on every sync - never by this header)
+Last updated: 18 Dec 2026 (banked through Run 1766; the summary paper current at v12, retitled as a survey (doi:10.5281/zenodo.25404702, Run 1766); threads T1-T10, GA, GB, GC, GD, GE, GG, GH, GI, GJ, GK complete with syntheses; GK-3 corridor-lift build in flight; Search Maps page live with Maps 1-5; the run count is owned by the generated status.html, regenerated on every sync - never by this header)
 
 ## Current corridor state (snapshot, Run 1760)
 
@@ -55,7 +55,7 @@ P vs NP remains **OPEN**. No receipt in either direction exists in this reposito
 | The minimum viable structure as a real object (MV1-MV5 proved on the concrete banked model; the violating arrangement real and outside the certified class; the origin-not-existence collision capstone) | **CLOSED (proven, clean grade, toy)** | 17 Dec 2026 | 17 Dec 2026 | [InputArrangementToy.lean](lean/InputArrangementToy.lean) |
 | The facsimile bank: all eleven banked facsimiles gathered unchanged into one kernel-checked receipt under a single axiom audit (grades stamped, never merged) | **CLOSED (proven, toy)** | 17 Dec 2026 | 17 Dec 2026 | [FacsimileBank.lean](lean/FacsimileBank.lean) |
 | The verifier-seat receipt (256 candidates, 16 fingerprints; checking accepts/rejects with a collision theorem - distinct candidates, equal fingerprint, checking cannot author a candidate; TOY stamp) | **CLOSED (proven at finite grade)** | 17 Dec 2026 | 17 Dec 2026 | [VerifierSeatToy.lean](lean/VerifierSeatToy.lean) |
-| The summary paper current version (v11: the antichecker ladder with the Cryptomania conditional; every stratum through Run 1580 carried with run stamps and falsifiers) | **BANKED (deposit)** | 17 Dec 2026 | 17 Dec 2026 | [doi:10.5281/zenodo.25345243](https://doi.org/10.5281/zenodo.25345243) |
+| The summary paper current version (v12, retitled: What P versus NP Whittles Down To - a kernel-certified survey of the ladder, the barrier rooms, and the shape of the missing atom; every stratum through Run 1765 carried with run stamps and falsifiers) | **BANKED (deposit)** | 18 Dec 2026 | 18 Dec 2026 | [doi:10.5281/zenodo.25404702](https://doi.org/10.5281/zenodo.25404702) |
 | RandomInjToy built clean (the random-injection toy olean rebuilt and independently re-verified, EXIT 0, clean grade; the representation lesson from the earlier not-built attempt banked with it) | **CLOSED (proven, clean grade)** | 16 Dec 2026 | 18 Dec 2026 | [RandomInjToy.lean](lean/RandomInjToy.lean) |
 | The lineage and descent frontier wave (Runs 1587-1610: the HN26 factor gap not closed in opened sources; two invariant sets banked; no finite-model container for PPT; typed gap analysis; descent, proof-valued-hybrid, and PCP-step-at-O searches not found; the meet-in-the-middle synthesis of the forward and backward reconstruction rooms; the LP-pair and ZK-bridge kernel gaps named unfilled - all closed at their named grades, NOT FOUND never ABSENT, the atom still owed) | **BANKED (frontier closures)** | 18 Dec 2026 | 18 Dec 2026 | [room_cd_meet_in_middle.md](papers/room_cd_meet_in_middle.md) |
 | The general-s step (a uniform antichecker generator) | **OPEN, frontier-priced** | open problems | | |
@@ -89,7 +89,7 @@ encodings, with s-term DNFs as the proxy circuit class. The point of the toy is 
 P vs NP. The point is to have a place where every step is either machine-checked or explicitly
 priced, so that nothing quietly becomes a claim.
 
-The master derivation record (1,611 counted run-lines through Run 1611, each stamped with what was
+The master derivation record (1,766 counted run-lines through Run 1766, each stamped with what was
 found, what was wrong, and what would reverse it) is in `record/`. The interactive maps are in `docs/`
 (the live counts regenerate from the record: [status](https://isaiahn.github.io/PvNP-Lean/status.html)).
 
