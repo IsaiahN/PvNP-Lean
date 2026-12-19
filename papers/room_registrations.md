@@ -2425,7 +2425,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: the 9-book local library alone.
 - Atom hoped for: page-precise projector/tensor examples for the signature axes, never a general atom.
 - Artifact: `papers/room_gq6_library_mining.md` (full texts stay in scratch).
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1788): LIBRARY-MINING-ASSESSED-IN-OPENED-BODIES - 41 rows page-graded, OCR partial priced; slot vi/vii forms NOT FOUND in library (corridor-native gaps stand); no claim.
 
 ## Common rules (kept intact across all four rooms)
 
