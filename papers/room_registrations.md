@@ -2221,7 +2221,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: unauthored-pool cycle persistence alone.
 - Atom hoped for: withheld-ceiling verdict, never a weld.
 - Artifact: `papers/room_gj1_ds_unauthored.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1755): DS-UNAUTHORED-TEST-ASSESSED-POOL-NOT-CONSTRUCTIBLE - admitted pool EMPTY (11 classes dated, all fail admission), DS remains NOT SEARCHED narrowed, confound-live stands; no claim.
 
 ## ROOM GJ-2 - CF scoped build: BridgeSpec correspondence at generable grade (premise split named)
 
