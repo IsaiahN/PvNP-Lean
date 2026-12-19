@@ -2185,7 +2185,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: arrangement shape full-size predicate+rule alone.
 - Atom hoped for: gate table, never import receipt.
 - Artifact: `papers/room_gg12_arrangement_shape_watson.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1746): FULLSIZE-PREDICATE-ASSESSED-ARRANGEMENT-SHAPE no pass - C1 empirical, C2/C3 strain halves, C4 origin half, C5 absent; independence PASS x4 does not rescue; no import; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
