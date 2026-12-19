@@ -1947,6 +1947,42 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_gc3_import_watson.md`.
 - Status: BANKED (Run 1722): IMPORT-CANDIDATE-ASSESSED-IN-OPENED-SOURCES - C1-C4 all fail >=1 gate (shadow/grade/independence), general discipline OWED NOT FOUND never ABSENT, no import executed; no claim.
 
+## ROOM GD-1 - import candidate: extensive-form game trees (WATSON, one candidate)
+
+- DECIDES: WATSON pass on ONE import candidate - extensive-form game theory. SHADOW PREDICTIONS STATED BEFORE SEARCH (falsifiers): candidate passes shadow only if, in its own terms WITHOUT adding payoffs/equilibrium as free structure, it (S1) represents answer-dependent selection (next query a function of answer history) and derives same-web non-flattening shape (GB-1), and (S2) states bound-vs-existential-check separation on one folded object (GB-3) at general grade. Gates in order: source (body read, author/venue/year), shadow S1+S2, independence (decision-tree substrate overlap with corridor C4/GB pool counted honestly). FENCES: world corroborates only; toy instances fail grade gate; NOT FOUND/NOT SEARCHED never ABSENT; no P/NP claim; route ceiling; kernel arbiter. HONEST CEILING: IMPORT-CANDIDATE-ASSESSED(games) with per-gate verdicts; a pass NAMES candidate only, import itself needs separate decision. A = B -> do not run it (outcomes differ per gate).
+- HOURS: one WATSON pass (medium).
+- PRIOR CASE: GC-3 1722 (C4 decision-tree fail independence), GB-1 1715, GB-3 1718, Fig 6 import gates, route ceiling.
+- ANALOGUE: auditioning one translator whose home language is strategic play [actors / currency / anchor = game frame / payoff-vs-verdict currency / GB shapes].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse; document-only, no import executed; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: extensive-form games as general-discipline holder alone.
+- Atom hoped for: gate table, never an import receipt.
+- Artifact: `papers/room_gd1_games_import.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GD-2 - import candidate: dynamic programming / Bellman recursion (WATSON, one candidate)
+
+- DECIDES: WATSON pass on ONE import candidate - dynamic programming / Bellman value recursion. SHADOW PREDICTIONS STATED BEFORE SEARCH: candidate passes only if, in its own terms WITHOUT changing currency from verdicts to rewards, it (S1) represents answer-dependent selection as value/state recursion deriving same-web non-flattening shape (GB-1), and (S2) states bound-vs-existential-check separation on one folded object (GB-3) at general grade. If the mapping requires an objective/argmax the residual lacks, that is a currency strain FAIL recorded with quote. Gates: source (body read Bellman/standard texts), shadow S1+S2, independence (control/optimization closure vs corridor pool). FENCES as GD-1. HONEST CEILING: IMPORT-CANDIDATE-ASSESSED(DP-Bellman); pass names only. A = B -> do not run it.
+- HOURS: one WATSON pass (medium).
+- PRIOR CASE: GC-3 1722, GB-1 1715, GB-3 1718, Run 1493 two-currency discipline, Fig 6 gates, route ceiling.
+- ANALOGUE: auditioning one translator whose home language is optimal value [actors / currency / anchor = DP frame / value-vs-verdict currency / GB shapes].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse; document-only, no import executed; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: Bellman/DP recursion as general-discipline holder alone.
+- Atom hoped for: gate table, never an import receipt.
+- Artifact: `papers/room_gd2_bellman_import.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GD-3 - import candidate: recursive function theory / computability (WATSON, one candidate)
+
+- DECIDES: WATSON pass on ONE import candidate - recursive function theory / computability discipline. SHADOW PREDICTIONS STATED BEFORE SEARCH: candidate passes only if it (S1) distinguishes answer-dependent selection enough to derive same-web non-flattening shape (GB-1) AND (S2) distinguishes bound discipline from existential-check discipline on one folded object at general grade (GB-3) - a frame representing all computation but predicting neither separation FAILS shadow as non-distinguishing (stated before search). Gates: source (body read Kleene/standard computability + modern formalizations), shadow S1+S2, independence (TM semantics shared with GB toys/Formal Conjectures pool counted honestly). FENCES as GD-1. HONEST CEILING: IMPORT-CANDIDATE-ASSESSED(recursion-computability); pass names only. A = B -> do not run it.
+- HOURS: one WATSON pass (medium).
+- PRIOR CASE: GC-3 1722 (C2/C3 fails), GB-1 1715, GB-3 1718, Fig 6 gates, route ceiling.
+- ANALOGUE: auditioning one translator whose home language is all computable functions [actors / currency / anchor = computability frame / representation-vs-discrimination / GB shapes].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse; document-only, no import executed; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: computability theory as general-discipline holder alone.
+- Atom hoped for: gate table, never an import receipt.
+- Artifact: `papers/room_gd3_recursion_import.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
