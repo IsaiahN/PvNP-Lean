@@ -2187,6 +2187,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_gg12_arrangement_shape_watson.md`.
 - Status: BANKED (Run 1746): FULLSIZE-PREDICATE-ASSESSED-ARRANGEMENT-SHAPE no pass - C1 empirical, C2/C3 strain halves, C4 origin half, C5 absent; independence PASS x4 does not rescue; no import; no claim.
 
+## ROOM GH-1 - lineage trace: Tether loop steps to corridor instantiations (one room)
+
+- DECIDES: WATSON trace on ONE deliverable - map each Tether loop step (PERCEIVE, ROUTE five bins, MINT guards+bargain, ACCEPT, SETTLE, PROMOTE incl membrane T_A/T_E/R_T, Step 7 SEARCHED/INWARD/OUTWARD, REPEAT reach-drives) from the general architecture to its corridor instantiation, stamping per step: EXHIBITED-AT-TOY/PROCESS (cite runs), OWED-AT-GENERAL (forcing row + reverser), or NOT SEARCHED cell. Deliverable is the lineage table itself: step / corridor instantiation / stamp / forcing row / weld needed. FENCES: a lineage map is a filter not a verdict (Fig 9 :60); tracing handoffs exhibits nothing new (no stamp upgrade from tracing); NOT FOUND/NOT SEARCHED never ABSENT; two grades never merged; dependency forcing != supplying (Rule 10); no P/NP claim; route ceiling; kernel arbiter. HONEST CEILING before search: LINEAGE-TRACED-IN-OPENED-SOURCES with per-step rows; no existence/impossibility beyond rows. A = B -> do not run it.
+- HOURS: one document pass over banked rows + figures (medium).
+- PRIOR CASE: GB-1 1715, GB-3 1718, GC-1 1724, GC-2 1721 (dependency edges), FB 1701/1705, T3 1668/1669, T7 1692, final states 1704/1713/1717/1732, route ceiling.
+- ANALOGUE: tracing a river from source schema to each dam it actually passes [actors / currency / anchor = loop steps / handoff stamps / forcing rows].
+- LIMIT: document-only, no kernel build, no new outside search (census closed GG), no claim; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: Tether-step to corridor-instantiation handoffs alone.
+- Atom hoped for: per-step lineage table, never a weld.
+- Artifact: `papers/room_gh1_lineage_trace.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
