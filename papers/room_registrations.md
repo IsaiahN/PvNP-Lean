@@ -2065,7 +2065,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: GB-3 shape full-size predicate+rule alone.
 - Atom hoped for: gate table, never import receipt.
 - Artifact: `papers/room_gg2_gb3_shape_watson.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1737): FULLSIZE-PREDICATE-ASSESSED-GB3-SHAPE no pass - K1-K5 shadow/independence fail per gate (bound-vs-bound, space coincidence, existential coincidence, per-bound tuning, definitions-only); no import/bound; no claim.
 
 ## ROOM GG-3 - WATSON hunt: full-size predicate+rule for the GC-1 shape (uniform family)
 
