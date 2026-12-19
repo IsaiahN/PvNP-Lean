@@ -2017,7 +2017,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: evolutionary selection as general-discipline holder alone.
 - Atom hoped for: gate table, never import receipt.
 - Artifact: `papers/room_ge3_evolution_import.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1727): IMPORT-CANDIDATE-ASSESSED(evolutionary-selection) no pass - S1 FAIL stochastic != oracle + re-mint staticization, S2 FAIL absent, independence FAIL Fig7/GB pool; no import; no claim.
 
 ## ROOM GE-4 - import candidate: active learning / Bayesian experimental design (WATSON, one candidate)
 
