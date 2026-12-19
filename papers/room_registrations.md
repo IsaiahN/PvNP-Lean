@@ -2089,7 +2089,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: Flattening shape full-size predicate+rule alone.
 - Atom hoped for: gate table, never import receipt.
 - Artifact: `papers/room_gg4_flattening_shape_watson.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1740): FULLSIZE-PREDICATE-ASSESSED-FLATTENING-SHAPE no pass - F1 DEP-FORCED-by-definition, F2 distributional, F3 staged-adaptive, F4 w.h.p. sampling, F5 ensemble; independence FAIL except F5 disjoint; no import; no claim.
 
 ## ROOM GG-5 - WATSON hunt: full-size predicate+rule for the UniversalToy shape (finite forall + non-producing check)
 
@@ -2101,7 +2101,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: universal-Q shape full-size predicate+rule alone.
 - Atom hoped for: gate table, never import receipt.
 - Artifact: `papers/room_gg5_universal_shape_watson.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1739): FULLSIZE-PREDICATE-ASSESSED-UNIVERSAL-SHAPE no pass - U1 denominator/production, U2 one-object/Verify, U3 scheme/Lob, U4 wrong polarity, U5 no-checker fenced; independence FAIL pools; no import; no claim.
 
 ## ROOM GG-6 - WATSON hunt: full-size predicate+rule for the TwoCurrencies shape (Pareto price, no scalarization)
 
