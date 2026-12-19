@@ -2211,6 +2211,30 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_gi1_forcing_lineage.md`.
 - Status: BANKED (Run 1751): FORCING-RULE-LINEAGE-TRACED-IN-OPENED-SOURCES - forward chains original->toy R1-R5 per-link stamps, genealogy != possession; no import; no claim.
 
+## ROOM GJ-1 - DS unauthored-frame test (closes GB-2 withheld cell)
+
+- DECIDES: WATSON census on ONE withheld verdict - DS 1661 selection-bias confound (predicate S "has cross-kind join" predicts cycle reproduction on T1-pulled frames). TASK in order: (1) construct the unauthored pool explicitly: frame classes whose selection was fixed BEFORE predicate S / the T1 pull existed (dated provenance per class: publication/registration date vs T1 pull Runs 1651-1655), or assembled by a stated unauthored mechanism (pre-question set, everyone-who-qualifies, habitat enumeration) - pool membership decided and dated BEFORE scoring; (2) score cycle persistence on that pool only (DQ/DR edge criteria cited, not re-derived); (3) stamp: PERSISTENCE-SURVIVES-DECONFOUNDING / COLLAPSES-UNDER-UNAUTHORED-POOL / POOL-NOT-CONSTRUCTIBLE (no qualifying class in opened bodies, NOT SEARCHED cells named, never ABSENT). FENCES: authored historical pools cannot be retroactively unauthored - DM/DN/DO stay authored evidence; pool construction is the expensive part and is priced in-artifact; Rule 10 (tracing/scoring supplies nothing); NOT FOUND/NOT SEARCHED never ABSENT; no P/NP claim; route ceiling; kernel arbiter. HONEST CEILING before search: DS-UNAUTHORED-TEST-ASSESSED-IN-OPENED-SOURCES with per-class provenance rows. A = B -> do not run it.
+- HOURS: low-medium document census (pool construction dominates; priced in artifact).
+- PRIOR CASE: DS 1661, DM 1654, DN 1655, DO 1653, DQ 1660, DR 1659, GB-2 1714 (withheld cell + decider definition), Fig 10 unauthored pool, route ceiling.
+- ANALOGUE: re-running the poll on a voter roll drawn before the campaign existed [actors / currency / anchor = frame classes / provenance dates / persistence verdict].
+- LIMIT: document-only, no import, no claim; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: unauthored-pool cycle persistence alone.
+- Atom hoped for: withheld-ceiling verdict, never a weld.
+- Artifact: `papers/room_gj1_ds_unauthored.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
+## ROOM GJ-2 - CF scoped build: BridgeSpec correspondence at generable grade (premise split named)
+
+- DECIDES: WATSON BUILD on ONE scoped claim - the CF ZK<->mild-OWF BridgeSpec correspondence at GENERABLE grade only (Run 1610 split: full GMW theorem needs NONUNIFORM premise; uniform OWF buys only GenerableZeroKnowledge, incomparable with Goldreich Def 4.3.8; GMW.AdvicePRG not known to follow from uniform one-wayness). Outcomes named BEFORE search: (a) CORRESPONDENCE-PROVED-AT-GENERABLE-GRADE - Lean-checked correspondence statement over upstream generable definitions (kernel receipt, axiom profile, grade stamped GENERABLE not full ZK); (b) CORRESPONDENCE-REFUTED-AT-GENERABLE - upstream definitions do not support even generable correspondence (counterexample/statement mismatch proved); (c) CF-BUILD-NOT-BUILT - finite obstruction receipts. Full-bridge claim is EXCLUDED by construction (premise split named in every stamp). FENCES: TOY-vs-generable grades never merged; NOT FOUND/NOT SEARCHED never ABSENT; no scalarization; no P/NP claim; route ceiling; kernel arbiter; main session independently recompiles + hash-verifies before PAID. HONEST CEILING before search: one of three stamps at generable grade only. A = B -> do not run it.
+- HOURS: one build pass (medium-high; upstream body already opened Run 1610, correspondence statement is the work).
+- PRIOR CASE: CF 1609, amendment 1610 (upstream body searched, premise split), ZkShapeSpec 1528, DY 1672, GB-1 1715, route ceiling.
+- ANALOGUE: certifying the translation between two manuals where one chapter is known to differ [actors / currency / anchor = corridor ZK shape / generable definitions / correspondence verdict].
+- LIMIT: no P!=NP claim, no circuit bound, no collapse; generable grade only, never full ZK bridge; lean/ build discipline; scratch PvNP-thread only (upstream clone/read in place, no vendoring into repo).
+- Closure searched: generable-grade BridgeSpec correspondence alone.
+- Atom hoped for: one of three stamps at generable grade, never the bridge.
+- Artifact: `papers/room_gj2_cf_generable_build.md` (+ lean/ toy file named in room).
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
