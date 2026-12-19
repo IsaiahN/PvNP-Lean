@@ -2367,6 +2367,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_gq1_slotii_watch.md` (STANDING, append-per-pass).
 - Status: REGISTERED / OPEN / STANDING (pass 1 banked Run 1776: F6 NOT SEARCHED->KILLED-AT-SLOT-vi; pass 2 banked Run 1779: F4 NOT SEARCHED->KILLED-AT-SLOT-vi; pass 4 banked Run 1780: F7 axis-removal projections NOT SEARCHED->KILLED-AT-SLOT-ii; periodic passes via Ground Maintainer automation aut_28cadc874001Mw6pig4TIQj46r).
 
+## ROOM GQ-2 - diamond unfolding blowup build (tree-reading blowup at toy-schema grade)
+
+- DECIDES: ONE Lean build on ONE precise claim inside the flat-map model (Fig 14 :61-88 one web, two instruments): there is an explicit family of webs (layered diamond graphs, width 2 per layer, all-to-all between consecutive layers, named in-room before search) whose DAG/path representation has O(n) nodes while its tree unfolding (full binary tree of paths/leaves) has 2^n leaves — representation blowup under the tree reading, for every n. Outcomes named BEFORE search: (a) UNFOLDING-BLOWUP-PROVED-TOY-SCHEMA - kernel-checked forall-n theorem over the named explicit family (node count and leaf/path count exact, axiom profile named, TOY-SCHEMA stamp); (b) UNFOLDING-BLOWUP-REFUTED - counting fails on the named family (checked counterexample); (c) UNFOLDING-BLOWUP-NOT-BUILT - priced obstruction receipts. Gates: G1 distinct (representation-counting closure vs GQ-1 candidate-queue closure and GC-1 discipline separation); G2 outcomes differ (proved family unlocks ensemble/most analysis at document grade / refuted kills the naive blowup claim / not-built prices the formalization); G3 distinct (no banked toy re-run; GC-1 counted discipline verdicts, this counts unfolding size); G4 shadow stated (unfolding blowup != NP-hardness and != circuit lower bound; tree materialization is not the NP certificate, Fig 14 :82-85 verifier poly on one branch). FENCES: route ceiling (explicit-model counting only; NO circuit/formula lower bound for Boolean functions attempted or banked); TOY-SCHEMA never general NP claim; two grades never merged; NOT FOUND never ABSENT; no P/NP claim; main session independently recompiles + hash-verifies before PAID. HONEST CEILING before search: one of three stamps at toy-schema grade. The "most representations" ensemble question is document-grade analysis inside the artifact (named ensemble + expectation/counting argument), never kernel-claimed.
+- HOURS: low-medium (Nat-recursion counting; GC-1 precedent form).
+- PRIOR CASE: GC-1 1724 toy-schema forall-n form, GB-1 1715 flattening scope, GB-3 1718 discipline counts, GO 1773 transform price collation, Fig 14 :61-88/:154-155.
+- ANALOGUE: unfolding a folded fan into every crease: linear cardboard, exponential shadows [actors / currency / anchor = web family / node-vs-leaf counts / tree reading].
+- LIMIT: lean/ build discipline; scratch under C:/Users/Admin/Documents/PvNP-thread/ only; no claim.
+- Closure searched: diamond unfolding counts alone.
+- Atom hoped for: forall-n blowup receipt at toy-schema grade, never a general NP theorem.
+- Artifact: `papers/room_gq2_diamond_blowup.md` (+ lean/DiamondBlowupToy.lean).
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
