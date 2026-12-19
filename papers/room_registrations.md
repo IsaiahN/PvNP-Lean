@@ -1957,7 +1957,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: extensive-form games as general-discipline holder alone.
 - Atom hoped for: gate table, never an import receipt.
 - Artifact: `papers/room_gd1_games_import.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1723): IMPORT-CANDIDATE-ASSESSED(games) no pass - S1 FAIL (envelope not GB-1 non-flattening; payoff smuggle), S2 FAIL absent, independence FAIL C4/GB pool; no import; no claim.
 
 ## ROOM GD-2 - import candidate: dynamic programming / Bellman recursion (WATSON, one candidate)
 
