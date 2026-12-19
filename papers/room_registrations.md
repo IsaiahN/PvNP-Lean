@@ -2329,7 +2329,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: Generable=>Aux over actual upstream definitions alone.
 - Atom hoped for: one of three stamps, never the full bridge.
 - Artifact: `papers/room_gm1_generable_aux.md` (+ lean/GenerableAuxToy.lean).
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1775, GL-inventory lane GM-1 not ROOM GM remainder 1771): GENERABLE-AUX-NOT-BUILT (outcome c; restricted subcase proved stamped separately) - OLEAN 4D2811565CD59A72 recompiled hash-identical; full implication neither proved nor refuted; no claim.
 
 ## ROOM GM-2 - other-lift classification + OneWayOn variant (GL-1 row 27, GK-3 S7)
 
