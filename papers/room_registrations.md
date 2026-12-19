@@ -2041,7 +2041,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: OpenAI VP!=VNP Lean artifact statement+definitions alone.
 - Atom hoped for: verification stamp, never a lower-bound claim.
 - Artifact: `papers/room_gf1_vpvnp_verify.md` (build logs/hashes inside artifact; clone stays in scratch).
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: WITHDRAWN before launch (user decision): owning/rebuilding the external VP!=VNP proof is not necessary for the corridor (route ceiling forbids attempting circuit lower bounds; verification is optional public good, not corridor need). No writer launched. Reopen only on explicit user go.
 
 ## Common rules (kept intact across all four rooms)
 
