@@ -2341,7 +2341,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: other-lift cell (named clause families + OneWayOn) alone.
 - Atom hoped for: per-object stamps, never all-lifts closure.
 - Artifact: `papers/room_gm2_other_lift_classification.md` (+ lean/OtherLiftToy.lean).
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1770): OTHER-LIFT-CLASSIFICATION per-object REFUTED (constant/negation families + OneWayOn own grade; identity GK-3 control) - OLEAN BE17029E5048331A recompiled hash-identical; unnamed lifts NOT PROVED/NOT REFUTED; no claim.
 
 ## ROOM GM-3 - rows 7-9 crossings at correspondence-face grade (HILL/GGM/PKC-entry)
 
