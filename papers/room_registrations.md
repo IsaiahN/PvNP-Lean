@@ -2271,6 +2271,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_gk3_corridor_lift_build.md` (+ lean/CorridorLiftToy.lean).
 - Status: BANKED (Run 1761): CORRIDOR-LIFT-REFUTED-AT-GENERABLE (outcome b scoped named lift, NOT PAID) - OLEAN 82759EC7E2A11BE0 recompiled hash-identical, choice named upstream theorems; other lifts NOT PROVED/NOT REFUTED; no claim.
 
+## ROOM GL-1 - answer inventory audit (banked answer-shaped rows under Rule 10 scoped stamps)
+
+- DECIDES: WATSON audit on ONE question - which banked corridor rows/artifacts are shaped like an answer to P vs NP (or its algebraic/PDE analogues), and what is each one's exact stamp under Rule 10 scoped principle (dependency forcing != supplying; structural exhibition = supplying at its grade)? Census per row (actors/currency/anchor): conditional chain theorems (OWF->NOT(P=NP) grades, contrapositive), matrix HELD rows touching the hole, SHAPE(Q,f) slot bound (1494) slots supplied vs unfilled, ZK verifier non-access iff OWF shape (1426/1430), acceptance-layer exact characterizations (1480), arithmetic degree enablers (Room AM 1560), GK-2 upstream generable correspondence (1759), TOY receipts (GB/GC facsimiles). Per row stamp: SUPPLIED-AT-GRADE (grade named, kernel/body receipt cited) / DEP-FORCED (necessity only) / SPEC-ONLY (named target, no exhibition) / NOT SEARCHED cell. FENCES: inventory exhibits nothing new (Rule 10, tracing/scoring supplies nothing); two grades never merged; NOT FOUND/NOT SEARCHED never ABSENT; no P/NP or VP/PDE claim banked (external claims cited as shapes only, route ceiling); no new outside search (banked rows + named artifacts only); kernel arbiter. HONEST CEILING before search: ANSWER-INVENTORY-ASSESSED-IN-OPENED-SOURCES with per-row stamps; no existence claim beyond rows. A = B -> do not run it.
+- HOURS: one document pass (medium; inventory table dominates).
+- PRIOR CASE: Runs 1266/1390 chain, 1426/1429/1430 matrix+hole, 1480 exact characterizations, 1494 shape bound, 1552-1553 FOI/instrument, 1560 Room AM, 1715/1718/1724 toys, 1759 GK-2, final states, route ceiling.
+- ANALOGUE: auditing a safe-deposit inventory: which boxes hold paper, which hold metal, which hold IOUs [actors / currency / anchor = banked rows / stamp types / grades].
+- LIMIT: document-only, no kernel build, no new proof attempt (route ceiling), no claim; scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
+- Closure searched: banked answer-shaped rows alone.
+- Atom hoped for: per-row stamp inventory, never a supplied general answer.
+- Artifact: `papers/room_gl1_answer_inventory.md`.
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
