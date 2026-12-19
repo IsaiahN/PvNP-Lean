@@ -2245,7 +2245,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: unauthored pool constructibility alone.
 - Atom hoped for: constructed pool or extended negative, never a DS verdict.
 - Artifact: `papers/room_gk1_ds_habitat_build.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1758): DS-HABITAT-BUILD-ASSESSED-POOL-NOT-CONSTRUCTIBLE-EXTENDED - K1-K13 all fail admission, extended pool EMPTY, DS NOT SEARCHED narrowed confound-live stands; no claim.
 
 ## ROOM GK-2 - CF upstream import build (GenerableZeroKnowledge correspondence attempt)
 
