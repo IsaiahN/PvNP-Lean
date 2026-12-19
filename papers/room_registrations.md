@@ -2005,7 +2005,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: RL policy formalism as general-discipline holder alone (minus Bellman value content).
 - Atom hoped for: gate table or subsumption stamp, never import receipt.
 - Artifact: `papers/room_ge2_rl_policy_import.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1730): IMPORT-CANDIDATE-ASSESSED(RL-policies) no pass - dedupe residue nonempty (not subsumed) but predictive content Bellman-side; S1 FAIL reward smuggle, S2 FAIL absent, independence FAIL GB pool; no import; no claim.
 
 ## ROOM GE-3 - import candidate: evolutionary selection (WATSON, one candidate)
 
