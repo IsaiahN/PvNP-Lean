@@ -2031,6 +2031,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_ge4_active_learning_import.md`.
 - Status: BANKED (Run 1728): IMPORT-CANDIDATE-ASSESSED(active-learning) no pass - S1 FAIL select-from-pool envelope operation, S2 FAIL absent, independence FAIL C4/GB pool; no import; no claim.
 
+## ROOM GF-1 - independent verification of OpenAI VP!=VNP Lean artifact (definition-match + rebuild)
+
+- DECIDES: verification pass on ONE external artifact - OpenAI `openai/math` Lean formalization of VP!=VNP (ClassSeparation.lean + deps, claimed Nov 23 2026). Questions in order: (V1) does the named target build clean from a fresh clone at pinned toolchain (exit code, axiom audit, sorry/native_decide/custom-axiom census, hashes logged)? (V2) do its VP/VNP/circuit/permanent definitions match textbook/Formal-Conjectures encodings (per-definition verdicts side by side, quotes)? (V3) what exactly does the formal statement NOT cover (paper border/quantitative bound vs Lean exact separation)? Outcomes named BEFORE search: (a) FORMAL-STATEMENT-VERIFIED - rebuild clean + definitions match per census; (b) FORMAL-STATEMENT-VERIFIED-WITH-GAPS - rebuild clean, definition mismatches/weaker-scope items listed per item; (c) REBUILD-FAILED - errors/hangs named with logs (toolchain, cache, timeouts priced). ROUTE CEILING FENCE: this room verifies a claimed artifact; it attempts NO new circuit lower bound and banks NO lower-bound claim of its own - stamp records verification status only. FENCES: NOT FOUND/NOT SEARCHED never ABSENT; two grades (exact vs border) never merged; no import of the result into corridor theorems; no P/NP claim (VP!=VNP claimed does not touch Boolean P vs NP); kernel arbiter (our rebuild is the ground payment). HONEST CEILING before search: one of the three stamps above. A = B -> do not run it.
+- HOURS: one verification pass (clone + targeted build may take hours; timeouts priced and named, build scope = named target module + deps only, not whole repo).
+- PRIOR CASE: DY 1672 independent recompile precedent, GC-3 1722 C3 Formal Conjectures pool, Cairo-status Dec 5 (rebuilds pass, definitions unchecked), NS lost-in-translation precedent (statement equivalence is human ground work), route ceiling.
+- ANALOGUE: re-running a sealed bid auction's tally machine oneself and comparing its ballot definitions to the printed ones [actors / currency / anchor = verifier / exit-code+axioms / formal statement].
+- LIMIT: no new lower bound attempted or banked (route ceiling); no P!=NP claim; scratch/clone under C:/Users/Admin/Documents/PvNP-thread/ only; max 4 concurrent leans, 12 GB floor applies; never commit cloned repo files into PvNP-Lean.
+- Closure searched: OpenAI VP!=VNP Lean artifact statement+definitions alone.
+- Atom hoped for: verification stamp, never a lower-bound claim.
+- Artifact: `papers/room_gf1_vpvnp_verify.md` (build logs/hashes inside artifact; clone stays in scratch).
+- Status: REGISTERED / OPEN / UNBANKED.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
