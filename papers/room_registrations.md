@@ -2256,8 +2256,8 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - LIMIT: no P!=NP claim, no circuit bound; generable grade only; lean/ build discipline; scratch PvNP-thread only.
 - Closure searched: upstream generable correspondence alone.
 - Atom hoped for: one of three stamps, never the full bridge.
-- Artifact: `papers/room_gk2_cf_upstream_build.md` (+ lean/ toy file named in room).
-- Status: REGISTERED / OPEN / UNBANKED.
+- Artifact: `papers/room_gk2_cf_upstream_build.md` (+ lean/UpstreamGenerableToy.lean).
+- Status: BANKED (Run 1759): UPSTREAM-CORRESPONDENCE-PROVED-AT-GENERABLE PAID - OLEAN 48686E121D11788C recompiled hash-identical, upstream theorems choice named; corridor lift NOT proved/refuted next piece; generable only, no claim.
 
 ## Common rules (kept intact across all four rooms)
 
