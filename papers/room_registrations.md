@@ -2268,8 +2268,8 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - LIMIT: no P!=NP claim, no circuit bound; generable grade only; lean/ build discipline; scratch PvNP-thread only (upstream read in place, no vendoring).
 - Closure searched: corridor-lift correspondence alone.
 - Atom hoped for: one of three stamps, never the full bridge.
-- Artifact: `papers/room_gk3_corridor_lift_build.md` (+ lean/ toy file named in room).
-- Status: REGISTERED / OPEN / UNBANKED.
+- Artifact: `papers/room_gk3_corridor_lift_build.md` (+ lean/CorridorLiftToy.lean).
+- Status: BANKED (Run 1761): CORRIDOR-LIFT-REFUTED-AT-GENERABLE (outcome b scoped named lift, NOT PAID) - OLEAN 82759EC7E2A11BE0 recompiled hash-identical, choice named upstream theorems; other lifts NOT PROVED/NOT REFUTED; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
