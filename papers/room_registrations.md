@@ -2365,7 +2365,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: slot (ii) candidate Q-families, one per pass.
 - Atom hoped for: EXHIBITED-AT-GENERAL-GRADE - never promised by any single pass.
 - Artifact: `papers/room_gq1_slotii_watch.md` (STANDING, append-per-pass).
-- Status: REGISTERED / OPEN / STANDING (pass 1 banked Run 1776: F6 NOT SEARCHED->KILLED-AT-SLOT-vi; pass 2 banked Run 1779: F4 NOT SEARCHED->KILLED-AT-SLOT-vi; pass 4 banked Run 1780: F7 axis-removal projections NOT SEARCHED->KILLED-AT-SLOT-ii; tuple rubric adopted Run 1783 (papers/projection_taxonomy.md SS10-12: every future pass stamps the candidate's full six-axis tuple, candidate dies at first incompletable axis at claimed grade); periodic passes via Ground Maintainer automation aut_28cadc874001Mw6pig4TIQj46r).
+- Status: REGISTERED / OPEN / STANDING (pass 1 banked Run 1776: F6 NOT SEARCHED->KILLED-AT-SLOT-vi; pass 2 banked Run 1779: F4 NOT SEARCHED->KILLED-AT-SLOT-vi; pass 4 banked Run 1780: F7 axis-removal projections NOT SEARCHED->KILLED-AT-SLOT-ii; pass 6 banked Run 1787: first composite C13/C16xC9-C11 NOT SEARCHED->KILLED-AT-SLOT-ii (A1 first incompletable); tuple rubric adopted Run 1783 (papers/projection_taxonomy.md SS10-12: every future pass stamps the candidate's full six-axis tuple, candidate dies at first incompletable axis at claimed grade); periodic passes via Ground Maintainer automation aut_28cadc874001Mw6pig4TIQj46r).
 
 ## ROOM GQ-2 - diamond unfolding blowup build (tree-reading blowup at toy-schema grade)
 
