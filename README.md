@@ -6,7 +6,11 @@
 > Open items are priced, not held. This file is the glanceable status board; the full derivation
 > history lives in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 
-Last updated: 18 Dec 2026, 08:54 (the table extended through the frontier wave at the record's tail Run 1611; the summary paper current at v11 (doi:10.5281/zenodo.25345243, Run 1582); RandomInjToy built at the clean grade (Run 1594); the meet-in-the-middle synthesis landed (Run 1604); the run count is owned by the generated status.html, regenerated on every sync - never by this header)
+Last updated: 18 Dec 2026 (banked through Run 1760; threads T1-T10, GA, GB, GC, GD, GE, GG, GH, GI, GJ, GK complete with syntheses; GK-3 corridor-lift build in flight; Search Maps page live with Maps 1-5; the run count is owned by the generated status.html, regenerated on every sync - never by this header)
+
+## Current corridor state (snapshot, Run 1760)
+
+P vs NP remains **OPEN**. No receipt in either direction exists in this repository, and no circuit lower bound is attempted or banked (route ceiling). The standing open objects are unchanged and precisely characterized: slot (ii) / the general-grade universal audit atom (owed), priced actions R1/R2/R3 (unpriced at general grade), and the cross-kind identity bond (named, not exhibited). Kernel receipts banked so far are TOY or TOY-SCHEMA grade (selection/flattening toys GB-1/GB-3/GC-1, facsimile bank, acceptance-layer specs, CF upstream correspondence proved at generable grade, Run 1759), each independently recompiled and hash-verified, none filling slot (ii) or crossing grade. Six-question audits and granularity syntheses are banked per thread in `papers/`; the visual maps (one web/two readings, where the gap is, atom spec, folding vs bounds, origin lineages) are on the generated site page `search_maps.html`. Standing discipline principles: named ≠ paid, spec ≠ receipt, and dependency forcing ≠ supplying with structural exhibition = supplying at its grade (Run 1734). Full derivation history: `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 
 | Question | Status | Created | Last modified | Proof |
 |---|---|---|---|---|
