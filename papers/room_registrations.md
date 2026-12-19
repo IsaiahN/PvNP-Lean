@@ -2377,7 +2377,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: diamond unfolding counts alone.
 - Atom hoped for: forall-n blowup receipt at toy-schema grade, never a general NP theorem.
 - Artifact: `papers/room_gq2_diamond_blowup.md` (+ lean/DiamondBlowupToy.lean).
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1781): UNFOLDING-BLOWUP-PROVED-TOY-SCHEMA PAID - OLEAN 7FC93C415C287DC3 recompiled hash-identical, 0 choice; ensemble document-grade; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
