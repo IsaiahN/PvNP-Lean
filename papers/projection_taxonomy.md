@@ -65,4 +65,31 @@ Superposed (no selection rule; paradox only when forced onto one line, :93) → 
 
 Traceless/traced is Axis 2c vs 2b at instrument-relative readability. The full kind of a projection is its tuple across Axes 1-6 plus selection state. Classification exhibits nothing (Rule 10): every kind above is instantiated by banked rows at their own grades, never merged upward.
 
+## 10. The flatmap itself, categorized
+
+The web (Fig 14 :63-69: "one discrete node space; one budget; one canonical check. No order, no single path through it: a web") is the unprojected source. The six axes apply to its *readings* (projections of it), not to it: as a composer it is the identity (singleton fibers, discards nothing, jointly covering per Fig 14 :130 "jointly covering and individually manifesting"). Tuple: discarded coordinate = none; residue fate = n/a (no crossing yet); lineage = maximally carrying (the record is the term, Fig 13 :130); fiber = injective (identity); genesis = given/imported substrate (Tether's web, corridor instantiates readings of it); cost = zero (no transform). Selection state: pre-selection substrate — both readings are projections *of* it (Fig 14 :87-88 "the two projections are the same web"), held superposed until an instrument/contact selects (Fig 14 :96-101). Operational rule: never stamp the web with a reading's tuple; stamp the reading.
+
+## 11. Transformations to both families, categorized (one tuple per transform)
+
+- **T1 Flatten (tree → path):** discards branching/order (time axis); residue = unranked remainder where order-sensitive (scope-refused, GB-1 1715); lineage = replay schedule carried at overhead (asks 2→3 via GO 1773); fiber = verdict-stable only on the commuting fragment, verdict-splitting untagged; genesis = minted toy; cost = preserving-on-fragment/overhead; selection = discipline imposed (contact-selected path reading).
+- **T2 Unfold (shared DAG → tree):** discards sharing/reconvergence (adjacency quotient); residue = leaf multiplicity in the top layer (GQ-2 1781); lineage = stripped (leaf labels carry only endpoint); fiber = exponential enumeration (nodes 2n+2 → leaves 2^n ∀n); genesis = minted explicit family; cost = exponential; selection = tree reading imposed.
+- **T3 Discipline swap (same web, other reading):** selection operation itself (superposed → contact-selected); GB-3 1718 measured bits 215/actions 2 with disagreement localized to exact witnesses; GC-1 1724 ∀n toy-schema. Lineage carried by the discipline premise; fiber = same web, split verdicts at named points.
+- **T4 Reduction to canonical complete (imported mathematics, e.g. Cook–Levin shape):** genesis = imported; lineage stripped (reduction trace not carried in certificates); fiber many-to-one onto complete instances; cost = polynomial overhead. Not a corridor receipt at general grade; cited as shape only.
+- **T5 Verify (find → check):** discards pretext/history (Fig 14 :110-113 cargo split: context travels, pretext does not); lineage stripped by construction; fiber verdict-stable any-preimage (GK-3 mechanism (i)); cost = preserving (poly check, Fig 14 :82-85 canonical verifier); selection = verifier as ground selector, non-producing (slot viii).
+- **T6 Reading-composition in one pass (R14-1, Fig 14 :151):** the hypothetical transform — "a composition holding two readings in one pass at preserved cost would end the duality; its proven non-existence would complete it." Both horns OPEN at general grade; neither banked. This is the atom's transform (see §12).
+
+## 12. The supposed atom/instrument, categorized (required tuple)
+
+The atom (slot II Q + slot III witness + slot VIII verifier, 1494) is, in Fig 14's terms, the missing instrument: "their composition into one pass is the instrument the record lacks" (Fig 14 :197-199), a setup carrying both readings' substrate (:134) whose setup table rows are the barrier shapes (:134-144). Required tuple at general grade:
+
+- Discarded coordinate: none binding — it must jointly cover both readings (path ranking *and* tree branching) without discarding either family's deciding axis; spectrum-only (ranking) or network-only (adjacency) truncations are the killed F1/F2 shapes.
+- Residue fate: remainder-carried (its traces must survive crossings as composable state, Fig 13 :88-89), not below-horizon decay.
+- Lineage: carrying — proof term + route record; verifier checks without producing (lineage kept, authorship stripped for the checker, slot viii).
+- Fiber: verdict-stable many-to-one over the algorithm space (Q holds of a class) with an exhibited violator outside the fiber (slot iii witness).
+- Genesis: exhibited — minted at general grade by structural exhibition or imported with definitions matched (GK-2 template); facsimile minting at toy grade is the current ceiling (rows 32/39).
+- Cost: priced in finding-out actions at the record boundary (slots vi/vii) — the R14-2 open cost (Fig 14 :154-155) closed for this instrument.
+- Selection state: contact-selected by construction (it *is* a selection rule made explicit), not superposed.
+
+Current best partial tuples: UniversalToy/ComposedInstrumentToy satisfy every axis at Fin-8 toy grade only; GK-2 correspondence satisfies genesis+lineage at generable scope on the premise side; no banked object completes the tuple at general grade (GL-1 row 14 SPEC-ONLY stands). Use of the grid: every future transform/atom claim entering the record carries its full tuple; a candidate dies at the first axis it cannot complete at its claimed grade (GQ-1 watch scoring rubric).
+
 P VS NP: OPEN. NO CLAIM ANYWHERE. NO CIRCUIT LOWER BOUND ATTEMPTED OR BANKED (ROUTE CEILING). TWO GRADES NEVER MERGED. NOT FOUND / NOT SEARCHED NEVER ABSENT. THE KERNEL IS THE ARBITER.
