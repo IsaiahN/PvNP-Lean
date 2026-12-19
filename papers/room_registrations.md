@@ -2161,7 +2161,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: trapdoor-acceptance shape full-size predicate+rule alone.
 - Atom hoped for: gate table, never import receipt.
 - Artifact: `papers/room_gg10_trapdoor_shape_watson.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1742): FULLSIZE-PREDICATE-ASSESSED-TRAPDOOR-SHAPE no pass - Katz stipulated, Bellare-Yung unnamed, Rabin conditional/RSA tautological, NIST filter-not-verdict, Levin reversed polarity; no hardness banked; no import; no claim.
 
 ## ROOM GG-11 - WATSON hunt: full-size predicate+rule for the Chsh invariant shape
 
