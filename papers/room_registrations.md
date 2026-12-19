@@ -2197,7 +2197,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: Tether-step to corridor-instantiation handoffs alone.
 - Atom hoped for: per-step lineage table, never a weld.
 - Artifact: `papers/room_gh1_lineage_trace.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1749): LINEAGE-TRACED-IN-OPENED-SOURCES - 9-step table stamps per step, weld list GC-2 edges distinct, tracing upgrades nothing; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
