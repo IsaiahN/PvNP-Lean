@@ -1,0 +1,96 @@
+% sec_v5.tex - the post-v4 stratum (Runs 1192-1300), the instrument side
+\section{The post-v4 stratum}
+\label{sec:postv4}
+
+This version carries the work that followed v4, from Run 1192 to Run 1300. The interval is long and it moved on several fronts at once, so the rows are grouped by the object they concern. The programme-level synthesis of the same interval lives in the companion papers and in the worlds paper (\url{https://github.com/IsaiahN/PvNP-Lean}); this section carries the instrument-side rows. Every claim keeps its run stamp, measured rows keep their falsifiers, and no row is a $\mathrm{P}$ versus $\mathrm{NP}$ claim.
+
+\subsection{The Tether's core, certified in Lean}
+\label{sec:tethercore}
+
+This is the interval's strongest formal result, and it concerns the framework itself rather than the corridor.
+
+\begin{bankedverdict}[the Tether core is Lean-certified; Runs 1283, 1297]
+\texttt{TetherCore.lean} (33{,}102 bytes, new, BOM-free) banks \textbf{36 theorems with no errors} at the corridor's exact standard $[\text{propext}, \text{Quot.sound}]$ or cleaner. The core certified: the two-kind grammar with lockstep definitional by construction, the seven bonds plus negation as an inductive, the closure with idempotence, the append-only transition, and the per-slot residual. Two further anchors build clean in the same lane (Run 1297): \texttt{OracleGround.lean}, the ground's refusal as a theorem, and a second module.
+\end{bankedverdict}
+
+\begin{bankedverdict}[the D5 gate, decided in two calls; Runs 1284, 1285]
+The Operators table's open item (the disjunction and identity glyphs' second senses) was put to the author twice. The first call, \textbf{D5-C}: parameterize both senses, the core stays invariant, the senses live in the semantics layer. The second, \textbf{D5-D}: split the glyph, with the senses specified, the second senses being \emph{definitional collapse} cases. The core is invariant under both; the choices live in the semantic layer, which is where a convention belongs.
+\end{bankedverdict}
+
+\begin{scope}[what the certification does and does not mean]
+It certifies the \emph{structure}: grammar, bonds, closure, transition, residual. It does not certify the \emph{readings}: the five-worlds assignments, the decay chain, the OWF thesis are readings and are graded as such. The direction check (a seat's office, not the loop's) was banked as a named gap for the author, with no obligation priced.
+\end{scope}
+
+\subsection{The transfer lane: the alignment state and the trapdoor face}
+\label{sec:transferlane}
+
+The lane's question was whether the alignment state (the state shared by the SAT domain and the forest world) can be constructed. The answer is a constructive absence, at several grades.
+
+\begin{bankedverdict}[the alignment state: absent, and confirmed constructively; Runs 1196-1206, 1270]
+The search rows come first: no banked candidate carries the trapdoor clauses (1196), the weight manufactures are carrier-keyed (1197), the derivation law-stops with its remainder priced (1198), and no banked row carries the alignment state (1199, 1200). The import decision read: the joint-manufacture import is \textbf{not recommended} (1201). The generation pass then fired the recursion: five state candidates enumerated from the seed's atoms under the seven bonds, all failing the layer's own first check, with the termination rule firing at the first fatal stop and levels 2 to 3 never reached (1206). Its named mechanism is the \textbf{instruction-check collision}: the instruction to build the state is answered by builds that the state's own consumer kills. The freeze still stands: the field list was frozen before any re-pass banked.
+\end{bankedverdict}
+
+The decisive counterexample is the instruction-check collision itself. A specification that asks for an object its own acceptance layer refuses cannot be satisfied by construction, so the absence is structural at this closure rather than a matter of effort. Two later reads keep the scope honest: the f = 0 pass validated the punctured ledger at width 13 (Run 1226; backward compatibility measured, the unpunctuated family collapsing on all 4{,}204 carriers, the four asserts firing on zero rows), and the cross-side hunt found the distinguishing pairs at every tested width 13 to 19 (Runs 1227, 1270). The pairs exist and the fields that were frozen do not separate them, which is the punctured-cube lemma meeting data rather than a surprise.
+
+\subsection{The censuses at 22 to 25, and the law breaks}
+\label{sec:census-v5}
+
+\begin{measuredlaw}[the width-22 to 25 census rows; Runs 1208-1210, 1225]
+The width-22 full-exact census landed partial at its cap: the exact share 1.5969\% (34{,}702 of 2{,}173{,}028), \emph{below} width 21's exact 2.2225\%. The adjudication (1210) answered the partial by a rank split of two banked rosters, and Run 1225's width-25 census then measured the share at \textbf{3.53448\%} (657{,}224 of 18{,}594{,}632), above the 24 row's exact rational, so the monotone face is kept, and \emph{below} the constant-form band floor 3.5424\% by 1{,}025 fails, so the band is \textbf{refused} at 25, banked as a refusal and never averaged. The measured increment is $+0.3120$ percentage points, the first below the $+0.32$ floor: a second consecutive sub-floor increment would name a decay law.
+\end{measuredlaw}
+
+The honest reading is unchanged: the wall is a band measurement, in tension with some worlds and never a falsification of any of them, because a finite-band measurement cannot decide an all-$N$ question.
+
+\subsection{The five worlds, and the Cryptomania conditional}
+\label{sec:worlds-v5}
+
+Six world loops ran in parallel (Runs 1228 to 1233), one per world plus a family-separation loop, each carrying the fit check first. The form of the answer is the family loop's: a \textbf{world-profile}, per face at the tested band, never a monolithic world. The supply face leans Algorithmica at the band, the demand face leans Pessiland, the transfer face has \textbf{no assignment}, and the pairs read as one world at two resolutions. No world is selected, eliminated or ranked.
+
+\begin{bankedverdict}[Cryptomania as a law, adjudicated; Run 1264]
+The synthesis admits at the \textbf{protocol-shape grade} with its conditional structure intact. The chain is `Cryptomania (trapdoor OWFs) -> OWFs -> FP != FNP -> P != NP`, plus average-case hardness, and it is field-standard, triangulated across three independent pools. \textbf{Its premise is unproven}: the bill census has no accepted payer in any surveyed corner. The chain is one-way: a proof of P $\ne$ NP buys no OWFs, so Cryptomania is the stronger bill. What a Cryptomania proof would establish is P $\ne$ NP, average-case hardness, and the first constructive trapdoor object through the record's door; what it would not establish is the time-topology reading as a physical law.
+\end{bankedverdict}
+
+\begin{bankedverdict}[the chain link kernel-checked; Run 1278]
+\texttt{CryptomaniaChain.lean} (13{,}177 bytes) proves \texttt{PEqNP -> forall f, not IsAverageCaseOneWay f}: if P = NP then nothing is one-way at the cryptographic grade. It was \textbf{found and consumed}, not rebuilt: PaperLib carries the standard predicates, the \texttt{PEqNP} collapse, Selman's equivalence and the bit-by-bit inverter at identical toolchain pins. The audit is green at $[\text{propext}, \text{Classical.choice}, \text{Quot.sound}]$, no \texttt{sorryAx}; the \texttt{Classical.choice} delta is named at substrate level and carries no conclusion.
+\end{bankedverdict}
+
+\subsection{The bill, the decay, and the arrow}
+\label{sec:bill-v5}
+
+This chain is a sequence of readings, and the record grades it as one. Its links, each banked: pay the bill at least once (1235); a discount never crosses the bill, and an unpaid discount is what the acceptance layer kills (1235); to make a perfect copy you have to have the real thing first, so the checks distinguish \emph{paid} from \emph{unpaid} and only the lineage survives (1237, 1248); the ground decides fitness, and no single ground collects the bill (1244); natural selection is a brute-force key search against an unforgiving verifier, and every ground is a lock of the same shape (1243); decay is the lockstep read as a loss channel (1246); the arrow is why the loss is irrevocable, and the trace decay is arrow-grounded (1250-1252); the bill is the mint's acceptance inequality (1258); time is the accumulated residuals in sequence (1259); and the time census found every measured lever on time to be a \emph{rate} lever, none reversing the order (1260), extended by the six-mechanism survey (1262).
+
+Two rows deserve their own line. The bill census (Runs 1239 to 1245) audited the claimed payers of the P-versus-NP bill: 9 admissible, 2 inadmissible, 12 paid families of other questions, and \textbf{the bill unpaid in every surveyed corner}. The two hot leads (an ETH refutation and a $2^{o(n)}$ 3-SAT algorithm) pass admissibility and do not cover the witness leaf, since $2^{o(n)}$ is super-polynomial. And the meta-halting loop (1266) corrected the verb from "die" to "stops for instances".
+
+\subsection{The Source reading, and the import ledger}
+\label{sec:source-v5}
+
+\begin{bankedverdict}[the operational reading; Run 1274]
+The Source is not an ontological necessity: \textbf{the acceptance layer defines the object}, and a simulacrum that passes all five checks is the answer at the check level. The record's job becomes finding the simulacrum that pays the bill. Two corrections are carried: "fool the ground" is the wrong verb, since a passing object has \emph{paid} rather than fooled anyone, and the negative results are band-scoped and grade-specific.
+\end{bankedverdict}
+
+The import ledger completed in the same interval (1275): 8 arrived rows with their discounts, 7 refused or fit-failed with the face named per refusal, and 6 priced-needed. The Levin frame-import test priced three readings cleanly, never averaged (1276).
+
+\subsection{The rate mechanism, and the price form}
+\label{sec:rate-v5}
+
+\begin{measuredlaw}[the bill's two-factor form; Run 1279]
+$\mathrm{Bill}(n) = \mathrm{Population}(n) \times \mathrm{ProbesPerCarrier}(n)$, a two-factor product with \textbf{both factors measured}: not linear in the population.
+\end{measuredlaw}
+
+\begin{measuredlaw}[the per-level fail rates grow intrinsically; Runs 1280, 1282]
+Branch (b) fires: the per-level fail rates \textbf{grow intrinsically with width at a fixed band}, rising at every adequate-mass level. Run 1282 locates the driver: the growth is \textbf{fully mediated by the fields' width-scaling}, with two amendments. That is the strongest mechanistic statement in the interval about the wall, and it is a measurement, not a proof.
+\end{measuredlaw}
+
+\subsection{The later landings}
+\label{sec:later-v5}
+
+The remaining rows, briefly. Route A's candidate-family examination banked the collapse map (1273): four techniques failing at four different faces, the family's exact definition fixed. The embeddability thread constructed the failure class formally and showed "galled implies embeddable" false as a class statement, with the ensemble mass priced from a cited analytic curve rather than guessed (1291 to 1293). The constants' inventory refused the placement rather than leaving it unfilled, and all six constants mapped into the framework's existing vocabulary with no new term coined (1294, 1295). The proper-math fishing loop found an anchor for every gap (1296). The punctured-instrument YES side was re-banked at width 20 over all 560{,}749 accepted carriers through the validated punctured ledger (1298, 11{,}868.5 seconds). And the reach-falls face derived its consolidated form rather than stipulating it (1300).
+
+\subsection{The honesty layer}
+\label{sec:honesty-v5}
+
+Three instrument readings were retracted by their own re-runs in this interval (the rank chain, the width-20 tier weakening, and the $n=21$ thinning face), each with the retraction as the deliverable. The self-audit's one inconsistency was delivered for rebuild. And the rank-split retraction is the pattern at its best: the instrument was derivation-checked, a certified counterexample killed it, the corrected valid theorem was weaker, and the programme's verdict came out stronger.
+
+\begin{scope}[the one-line state]
+The technical lineage is now v1 to v5, with the programme, puncture, worlds and Tether papers as companions. The demand side is closed on every named route; the bridge catalog is empty both ways; the two open objects are the all-$n$ demand envelope and the $P_{\mathrm{comp}}$ largeness sampler, plus the seam's general carry. The Tether's core is kernel-certified while its readings remain graded readings. No claim about $\mathrm{P}$ versus $\mathrm{NP}$ appears anywhere in this work.
+\end{scope}
