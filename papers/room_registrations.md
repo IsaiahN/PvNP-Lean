@@ -2077,7 +2077,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: GC-1 shape full-size predicate+rule alone.
 - Atom hoped for: gate table, never import receipt.
 - Artifact: `papers/room_gg3_gc1_shape_watson.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1736): FULLSIZE-PREDICATE-ASSESSED-GC1-SHAPE no pass - shadow FAIL x5 (inclusion/threshold/absent/ratio/a.e. strains), independence PASS x4 disjoint does not rescue; no import; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
