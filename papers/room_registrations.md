@@ -2355,6 +2355,18 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Artifact: `papers/room_gm3_crossings_faces.md` (+ lean/CrossingsFaceToy.lean).
 - Status: BANKED (Run 1769): CROSSINGS-FACES-PROVED-AT-CORRESPONDENCE-GRADE PAID (face grade only) - OLEAN 3A2F35187E06D43E recompiled hash-identical, 0 choice; rows 7-9 stay SPEC-ONLY; no claim.
 
+## ROOM GQ-1 - slot (ii) invention watch (STANDING / ONGOING, last search goal)
+
+- DECIDES: ONGOING WATSON watch on ONE open object - slot (ii) UNIVERSAL (1494): invent/exhibit Q with a for-every-A proof at general grade (twin slot (iii) witness in scope each pass). Each pass: name ONE candidate Q-family BEFORE testing (distinct from families already stamped in the watch artifact - re-testing a killed family is repetition, G3 fail), test it against slots (i)-(viii) + barrier rows (natural proofs (iv), relativization (v), action currency (vi), record boundary (vii), non-producing verifier (viii)), stamp per candidate: SURVIVES-TO-NEXT-TEST (no slot kills it this pass; NOT supplied) / KILLED-AT-SLOT-n (refuser row quoted) / EXHIBITED-AT-GRADE (only with kernel/body receipt at a named grade; general grade required to close the watch) / NOT SEARCHED (cell named, never ABSENT). Passes append dated sections to the standing artifact; a record row banks ONLY when a pass moves a candidate stamp (a landing). Gates per pass: G1 candidate distinct; G2 outcomes differ (survives/killed/exhibited move different next pieces); G3 fifth-failure distinctness stated; G4 shadow stated each pass (specification richness != exhibition; the forced-necessity inventory is elimination, never possession). FENCES: route ceiling (no circuit lower bound attempted or banked - Q candidates are audit predicates; circuit-LB routes excluded); two grades never merged (toy forall != general forall); NOT FOUND/NOT SEARCHED never ABSENT; no P/NP claim; kernel arbiter. HONEST CEILING: standing watch over candidate families; exhaustion = every named family stamped with guard stops named, or exhibition at general grade.
+- HOURS: low-medium per pass (one candidate); periodic via the Ground Maintainer automation (9h tick runs one pass as its work action when no residual room is open).
+- PRIOR CASE: GL-1 1763 rows 13-20 + row 32/39 toy inventions, 1494 SHAPE(Q,f) bound, final_state_GL 1764+S5 standing line, GM-3 1769 faces (rows 7-9 stay SPEC-ONLY), route ceiling.
+- ANALOGUE: testing candidate keys against the ward list, one blank at a time, stamping each cut blank [actors / currency / anchor = watch passes / candidate stamps / slot constraints].
+- LIMIT: document passes by default; a build pass only when a candidate survives to a checkable statement (named inside the artifact pass before building); scratch under C:/Users/Admin/Documents/PvNP-thread/ only; no claim.
+- Closure searched: slot (ii) candidate Q-families, one per pass.
+- Atom hoped for: EXHIBITED-AT-GENERAL-GRADE - never promised by any single pass.
+- Artifact: `papers/room_gq1_slotii_watch.md` (STANDING, append-per-pass).
+- Status: REGISTERED / OPEN / STANDING (pass 1 launched with this registration; periodic passes via Ground Maintainer automation).
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
