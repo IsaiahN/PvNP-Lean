@@ -2281,7 +2281,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: banked answer-shaped rows alone.
 - Atom hoped for: per-row stamp inventory, never a supplied general answer.
 - Artifact: `papers/room_gl1_answer_inventory.md`.
-- Status: BANKED (Run 1763): ANSWER-INVENTORY-ASSESSED-IN-OPENED-SOURCES - 47 rows stamped (28 supplied-at-grade incl TOY16/SCHEMA2/GENERABLE2/HYPOTHESIS4/PROCESS4, 11 DEP-FORCED, 5 SPEC-ONLY, 3 NOT SEARCHED), 1266 strain open; no claim. Row-2 gloss restamped Run 1767 (GL-1 §11, GLOSS-DROPPED-CONDITIONS).
+- Status: BANKED (Run 1763): ANSWER-INVENTORY-ASSESSED-IN-OPENED-SOURCES - 47 rows stamped (28 supplied-at-grade incl TOY16/SCHEMA2/GENERABLE2/HYPOTHESIS4/PROCESS4, 11 DEP-FORCED, 5 SPEC-ONLY, 3 NOT SEARCHED), 1266 strain open; no claim. Row-2 gloss restamped Run 1767 (GL-1 §11, GLOSS-DROPPED-CONDITIONS). Row-47 audit citation restamped Run 1778 (GL-1 §12, per GL-4 delta).
 
 ## ROOM GL-2 - provenance read: Selman upstream body + CryptomaniaChain consumption (GL-1 row 47)
 
