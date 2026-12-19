@@ -2281,7 +2281,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: banked answer-shaped rows alone.
 - Atom hoped for: per-row stamp inventory, never a supplied general answer.
 - Artifact: `papers/room_gl1_answer_inventory.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1763): ANSWER-INVENTORY-ASSESSED-IN-OPENED-SOURCES - 47 rows stamped (28 supplied-at-grade incl TOY16/SCHEMA2/GENERABLE2/HYPOTHESIS4/PROCESS4, 11 DEP-FORCED, 5 SPEC-ONLY, 3 NOT SEARCHED), 1266 strain open; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
