@@ -24,4 +24,12 @@ No general-grade supply in any row. No premise discharged. No circuit lower boun
 
 GL-1 queue exhausted; GL-2 provenance read in flight under Rule 11. Standing objects unchanged: slot (ii) unfilled (SPEC-ONLY), priced actions OWED, bond NAMED NOT EXHIBITED. Next pieces in cost order: GL-2 provenance verdict, then buildable rows 25/27/7-9 under Rule 11 gates.
 
+## 5. Addendum — standing sharpenings (Run 1767)
+
+- **Axis principle (standing):** "highest" is axis-relative; name the axis (definition-scope / quantifier strength / confirmation / grade) in every highest claim, beside named ≠ paid and forcing ≠ supplying (scoped, Run 1734). Unqualified "highest" claims are refused.
+- **Standing inventory line (axis-named):** "The highest thing we have ever exhibited by definition-scope is a generable-grade correspondence to someone else's definitions, and the general atom has never been supplied in any row."
+- **LANE-COLLISION (provenance face, new):** two lanes reuse one run number (Run 1266/tether-lean CryptomaniaChain consumption vs Run 1266 PvNP-Lean meta-halting loop; GL-2 V6). Citations crossing lanes must lane-qualify the run number. Sits in the T7 provenance faces beside MISATTRIBUTED TARGET / VERSION-DRIFT / SCOPE-NUANCE; the two-kind taxonomy is unchanged.
+- **GLOSS-DROPPED-CONDITIONS (provenance face, new):** a citation's gloss drops conditions the body carries (GL-2 V1); body correct, gloss scope-revision restamped (GL-1 §11, Run 1767). Right source, wrong gloss — distinct from VERSION-DRIFT (right source, wrong version); the refuser is the signature diff.
+- **Remaining provenance gaps named:** the Selman 1992 body (GL-2 V5b, abstract-grade only) — GL-3 is its decider; the row-47 audit subclaim — GL-4. No stamp in §2 is upgraded by this addendum.
+
 P VS NP: OPEN. NO CLAIM ANYWHERE. NO CIRCUIT LOWER BOUND ATTEMPTED OR BANKED (ROUTE CEILING). NO GENERAL RECEIPT. THE KERNEL IS THE ARBITER.

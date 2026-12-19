@@ -199,4 +199,8 @@ Rule 11 gates (quoted §4) applied per candidate: **(G1)** closure distinct from
 
 No other row is buildable next: supplied rows are banked (re-running = repetition, G3 fail), DEP-FORCED/SPEC-ONLY rows have no exhibited candidate to build against, and PROCESS rows are indexes.
 
+## 11. RESTAMP — row 2 gloss (Run 1767, per GL-2 V1; history not rewritten)
+
+Row 2 above stays exactly as banked at Run 1763. Its parenthetical gloss of `exists_polyTime_preimage_solver` ("under `PEqNP` every poly-time `f` admits a poly-time preimage solver", `CryptoChainSpec.lean`:18–19) is superseded by GL-2's V1 MIS-CITED verdict (Run 1765): the gloss drops hypotheses the upstream signature carries (formal-papers `73c76b4…`, Selman.lean:622–631, quoted GL-2 §6.1). Restamped bounded form: under `PEqNP`, for poly-time `f` (`hf`) with poly-time `bound` (`hbound : ComputableInPolyTime ec unaryUnit bound`) and poly-time `target` (`htarget : ComputableInPolyTime ec id target`), there exists a poly-time `g` with `∀ c, (∃ x, x.length ≤ bound c ∧ f x = target c) → f (g c) = target c`. Row 2's grade theorem (`IsAverageCaseOneWay.not_pEqNP`, GL-2 V2 CONFIRMED body-verified at SPEC-GRADE-HYPOTHESIS) is unaffected; row 2's stamp is unchanged. Named face: GLOSS-DROPPED-CONDITIONS (right source, wrong gloss; body correct, gloss restamped here — `papers/final_state_GL.md` §5). The banked 1390 header in `CryptoChainSpec.lean` is not edited.
+
 P VS NP: OPEN. NO CLAIM ANYWHERE. NO CIRCUIT LOWER BOUND ATTEMPTED OR BANKED (ROUTE CEILING). NO P=NP / P!=NP CLAIM; NO VP/NS CLAIM BANKED (EXTERNAL SHAPE ONLY, §6.1). TWO GRADES NEVER MERGED. NOT FOUND / NOT SEARCHED NEVER ABSENT. THE KERNEL IS THE ARBITER.
