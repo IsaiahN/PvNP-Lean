@@ -2209,7 +2209,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: forcing-rule ancestors per toy rule alone.
 - Atom hoped for: per-rule lineage chains, never a supplied general rule.
 - Artifact: `papers/room_gi1_forcing_lineage.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1751): FORCING-RULE-LINEAGE-TRACED-IN-OPENED-SOURCES - forward chains original->toy R1-R5 per-link stamps, genealogy != possession; no import; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
