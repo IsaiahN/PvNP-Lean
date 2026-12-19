@@ -1920,8 +1920,8 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - LIMIT: no P!=NP claim, no circuit bound, no collapse, two grades never merged; TOY-SCHEMA only; lean/ build discipline (imports first, axiom audit bottom, verify by OLEAN); scratch under C:/Users/Admin/Documents/PvNP-thread/ only.
 - Closure searched: uniform toy-schema separation alone.
 - Atom hoped for: one of three stamps, never a general receipt.
-- Artifact: `papers/room_gc1_uniform_family.md` (+ lean/ toy file named in room).
-- Status: REGISTERED / OPEN / UNBANKED.
+- Artifact: `papers/room_gc1_uniform_family.md` (+ lean/UniformFamilyToy.lean).
+- Status: BANKED (Run 1724): UNIFORM-FAMILY-SEPARATION(TOY-SCHEMA) PAID - OLEAN 6A2B5D82A7507C8C recompiled hash-identical, 0 choice/sorryAx, forall-n separation by induction, price functions exact; TOY-SCHEMA only, no claim.
 
 ## ROOM GC-2 - circularity of the lift routes (two-step order vs flat)
 
@@ -1981,7 +1981,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: computability theory as general-discipline holder alone.
 - Atom hoped for: gate table, never an import receipt.
 - Artifact: `papers/room_gd3_recursion_import.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1725): IMPORT-CANDIDATE-ASSESSED(recursion) no pass - S1 FAIL extensional identity, S2 FAIL totality/decidability, independence FAIL TM pool; no import; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
