@@ -2029,7 +2029,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: active learning/design as general-discipline holder alone.
 - Atom hoped for: gate table, never import receipt.
 - Artifact: `papers/room_ge4_active_learning_import.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1728): IMPORT-CANDIDATE-ASSESSED(active-learning) no pass - S1 FAIL select-from-pool envelope operation, S2 FAIL absent, independence FAIL C4/GB pool; no import; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
