@@ -2293,7 +2293,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - Closure searched: Selman/CryptomaniaChain provenance bodies alone.
 - Atom hoped for: per-row provenance stamps, never a supplied premise.
 - Artifact: `papers/room_gl2_provenance_selman.md`.
-- Status: REGISTERED / OPEN / UNBANKED.
+- Status: BANKED (Run 1765): PROVENANCE-ASSESSED-IN-OPENED-SOURCES - V2-V4+V5a+V6 CONFIRMED body-verified hypothesis-grade, V1 gloss MIS-CITED row2 trigger, V5b NOT SEARCHED abstract; no claim.
 
 ## Common rules (kept intact across all four rooms)
 
