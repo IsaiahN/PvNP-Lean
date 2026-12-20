@@ -2478,6 +2478,38 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - SHADOW: toy ∀ ≠ general ∀; per-string Kt at TOY/process grade is a seed, not a general cast; a general nonadaptive predicate named by stipulation is F3; do not import GQ-10's shape as a receipt (if GQ-10 lands, cite its stamp as provenance, never as supply).
 - Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Artifact: papers/room_gq11_families_4_5.md. no claim.
 
+## ROOM GQ-12 - multiplicity one as an invariant-selection rule (shape donor: Silverberg/Ribet TOC)
+
+- DECIDES: does any banked corridor row use UNIQUENESS of a representation (multiplicity-one shape: "one invariant picks the object, no tie to break") to discharge the selection seat at any honest grade? Outcomes A != B: (A) a bank-named row supplies an invariant whose uniqueness forces a single selection with a named selector and a refuter at general grade - name it before testing and score the full six-axis tuple; (B) no such row - stamp NOT SEARCHED-with-reason and name the missing content. SURVIVES only on a completed full tuple; no manufacture.
+- REFUTER stated before search: CV 1629 selection rule UNLANDED; GQ-8 (no general U, A1), GQ-9 (K‡ cast 0/6 A1), GQ-10 (U5 G3 kill, scalar price forbidden); Fig 14 :151 (a composition holding two readings in one pass at preserved cost would end the duality - a candidate must not collapse the two readings); Fig 14 :157 (projections are never verdicts - a multiplicity reading is a filter, not a verdict); TwoCurrencies 1493 non-scalar constraint. The donor (Silverberg/Ribet TOC, multiplicity one theorems) is a SHAPE ONLY from an UNVERIFIED-free but OUTSIDE source - analogy != receipt.
+- FIFTH-FAILURE DISTINCTNESS: not a re-test of GQ-8/9/10 candidates; the candidate class is a uniqueness-based selector, not a pullback U or a scalar saving. If it collapses to a killed row, stamp B with G3 reason.
+- SHADOW: a uniqueness theorem in a representation category is not a selection rule over PPT algorithms; general-grade cast required; no claim imported.
+- Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Artifact: papers/room_gq12_multiplicity_one.md. no claim.
+
+## ROOM GQ-13 - descent as a two-inequality bridge (shape donor: Weak Mordell-Weil)
+
+- DECIDES: does the corridor's bank contain a general-grade descent-shaped bridge - two independently proved directional bonds whose combination yields a class-wide statement - that survives where BSD's `ralg ≤ ran` / `ran ≤ ralg` pair failed in GQ-8 §8? A != B: (A) name the pair and test with the full six-axis tuple at honest grade; (B) no general-grade unconditional pair - stamp NOT SEARCHED-with-reason, itemise missing content. SURVIVES only on a completed tuple.
+- REFUTER before search: GQ-8 §8 - directional bonds exist only TOY-proved (ExactCharacterization 1480, LevinIffToy) or general-grade CONDITIONAL on the open OWF premise (HN23, Liu-Pass 1463); transfer horn hard=>hard never hard; refuted converses. Weak Mordell-Weil is a verified math theorem in an outside domain, SHAPE ONLY. Fig 6 :21/:23, Fig 12 :5-8.
+- FIFTH-FAILURE: distinct from GQ-8 pullback (one U) and GQ-9 cast (one K‡) - this tests a PAIR of directional bonds as the candidate object.
+- SHADOW: a descent pair in arithmetic is not a general-grade corridor pair; two filters are still two filters (Fig 9 :60) unless one is a witness; no claim imported.
+- Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Artifact: papers/room_gq13_descent_pair.md. no claim.
+
+## ROOM GQ-14 - torsion vs rank as a bounded/unbounded two-currency object
+
+- DECIDES: does any banked row exhibit a general-grade pair of one BOUNDED and one UNBOUNDED coordinate that stays unsummed and yields a class-wide statement (the torsion/rank shape), or is every such pair TOY/conditional? A != B: (A) name the row, test full tuple; (B) NOT SEARCHED-with-reason with missing content named. SURVIVES only on a completed tuple.
+- REFUTER before search: GL-1 zero general supplies; GQ-4 price table 11 rows/0 inseparable; TwoCurrencies 1493 (TOY/grammar, no FaithfulBoth, non-scalar per-coordinate bounds admissible but not exhibited at general grade); GB-3 bits 215 ‖ actions 2 toy; Fig 12 two currencies; GQ-10 single-scalar saving UNATTAINABLE.
+- FIFTH-FAILURE: distinct from GQ-11 F5 (flattening predicates) - this tests a bounded/unbounded currency pair as the object, not flattening.
+- SHADOW: boundedness at toy scale is not general boundedness; per-coordinate non-scalar is admissible, not exhibited; no claim imported.
+- Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Artifact: papers/room_gq14_torsion_rank.md. no claim.
+
+## ROOM GQ-15 - conductor as a local-to-global price at a named boundary (slot vii lead)
+
+- DECIDES: does any banked row name a per-object local count that determines a global invariant at a NAMED boundary with a keep/drop re-derivation pair - i.e. a priced bond in the slot-(vii) sense? This is the lead shape for our only record-boundary gap. A != B: (A) name the row and the boundary, test vs the GQ-5 §6 slot-vii form with the full six-axis tuple; (B) no such row - stamp NOT FOUND object-scoped / NOT SEARCHED-with-reason with the missing record-boundary content named (named record, named boundary, keep/drop pair, cross-boundary receipt). SURVIVES only on a completed tuple.
+- REFUTER before search: GQ-5 axis 3 SIGNATURE-GAP-NAMED; GQ-6 (65 rows, no vii form); GQ-7 Morse stress-energy slot-vii NOT FOUND object-scoped; GQ-10 slot-vii NOT FOUND; Fig 12 :5-8 (bond is the rest of the information; priced bond vs free bond); conductor is an outside-domain shape only.
+- FIFTH-FAILURE: distinct from GQ-7 (tested one tensor object) and GQ-10 (one scalar saving) - this tests a LOCAL-TO-GLOBAL PRICE at a boundary, a form never tested in corridor currency.
+- SHADOW: a conductor in number theory is not a record boundary; local-to-global count is not a keep/drop re-derivation pair unless exhibited; no claim imported.
+- Status: BANKED (Run 1800): CLOSED - L2G-double-dagger NOT FOUND slot-vii object-scoped + family NOT SEARCHED-with-reason (seven missing boundary items named); conductor not a record boundary; SLOT-VII FACE LEFT OPEN (mint owed). Artifact: papers/room_gq15_conductor_boundary.md. no claim.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
