@@ -2524,7 +2524,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - REFUTER before search: GQ-5 axis-3 SIGNATURE-GAP-NAMED; GQ-15 conductor local-to-global FAILED (a local count is not a keep/drop pair); GQ-7/GQ-10 slot-vii NOT FOUND; Fig 12 :5-8 priced bond vs free bond; Fig 9 :60 price is a filter not a verdict; a sum over places is not a keep/drop re-derivation unless exhibited. Donor OUTSIDE-SOURCE SHAPE only.
 - FIFTH-FAILURE: distinct from GQ-15 (one local-to-global cast) - here the object is a FINITE-SUPPORT DECOMPOSITION with a registration boundary, a form never tested; if it collapses to GQ-15 L2G or GQ-5 form, stamp B with G3 reason.
 - SHADOW: a local height decomposition is not a record boundary; finite support is not keep/drop; analogy != receipt; no claim imported.
-- Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Artifact: papers/room_gq17_local_height_boundary.md. no claim.
+- Status: BANKED (Run 1801): CLOSED - LHD-double-dagger NOT FOUND object-scoped + family NOT SEARCHED-with-reason; G3 HELD vs GQ-15; 0/6 A1; four refusals; axis-3 SIGNATURE-GAP-NAMED unchanged; SLOT-VII FACE STAYS OPEN. Artifact: papers/room_gq17_local_height_boundary.md. no claim.
 
 ## Common rules (kept intact across all four rooms)
 
