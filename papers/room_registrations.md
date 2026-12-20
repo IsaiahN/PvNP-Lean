@@ -2510,6 +2510,22 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - SHADOW: a conductor in number theory is not a record boundary; local-to-global count is not a keep/drop re-derivation pair unless exhibited; no claim imported.
 - Status: BANKED (Run 1800): CLOSED - L2G-double-dagger NOT FOUND slot-vii object-scoped + family NOT SEARCHED-with-reason (seven missing boundary items named); conductor not a record boundary; SLOT-VII FACE LEFT OPEN (mint owed). Artifact: papers/room_gq15_conductor_boundary.md. no claim.
 
+## ROOM GQ-16 - canonical height as a unique priced representative (selection + price shape)
+
+- DECIDES: does any banked corridor row name a UNIQUE representative selected from a coarse (O(1)-like) equivalence class, whose selection is forced by an exactness/fixed-point property and whose value is a price attached to a witness? Shape donor: Neron-Tate canonical height (Hindry-Silverman, Diophantine Geometry, Theorem B.4.1, p.195/OCR p.210): unique h in the O(1) class of h_D with h(φ(P)) = a·h(P), computed as lim a^{-n} h_D(φ^n(P)). OUTCOMES A != B: (A) a bank-named row with (i) an equivalence class of objects, (ii) a uniqueness theorem picking one representative, (iii) an exactness/fixed-point identity, (iv) a witness price at honest grade - name it before testing and score the full six-axis tuple; (B) no such row - stamp NOT SEARCHED-with-reason, itemise missing content. SURVIVES only on a completed full tuple; no manufacture.
+- REFUTER before search: CV 1629 selection rule UNLANDED; Fig 14 :151 (composition of two readings at preserved cost would end duality - uniqueness by stipulation is not composition); Fig 14 :157 (projections/classes are filters, not verdicts); GQ-12 (multiplicity-one selector G3 FAIL, uniqueness collapses readings by stipulation); GQ-8/9/10 (no general U, 0/6 A1, scalar saving forbidden); GQ-4 price table toy; two grades never merged. Donor is OUTSIDE-SOURCE SHAPE only - a real theorem in arithmetic, a receipt nowhere; analogy != receipt.
+- FIFTH-FAILURE: distinct from GQ-12 (uniqueness selector) - here the candidate object is a UNIQUE REPRESENTATIVE WITH AN EXACTNESS LAW AND A LIMIT CONSTRUCTION, not a bare uniqueness. If it collapses to GQ-12's U1/U3 or a killed row, stamp B with G3 reason.
+- SHADOW: an O(1) equivalence class in arithmetic is not a corridor coarse class; a limit-defined exactness is not a general-grade price receipt; no claim imported.
+- Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Artifact: papers/room_gq16_canonical_height.md. no claim.
+
+## ROOM GQ-17 - local-height decomposition as a priced record boundary (slot vii lead)
+
+- DECIDES: does any banked corridor row exhibit a GLOBAL price that decomposes as a sum of LOCAL contributions indexed by places, each local term vanishing except finitely many, with a named boundary at which the sum is registered - the shape of local height functions (Hindry-Silverman §B.8, OCR p.252-253: h_D = Σ_v λ_{D,v}, λ_{D,v}=0 for all but finitely many v, λ_{D,v}(P) ~ -log(v-adic distance))? OUTCOMES A != B: (A) name such a row with a global price, finite-support local terms, a named boundary and a registration/re-derivation pair, then test vs the GQ-5 §6 slot-vii form with the full tuple; (B) no such row - stamp NOT FOUND object-scoped for tested candidates + NOT SEARCHED-with-reason for the family with missing record-content itemised. SURVIVES only on a completed tuple.
+- REFUTER before search: GQ-5 axis-3 SIGNATURE-GAP-NAMED; GQ-15 conductor local-to-global FAILED (a local count is not a keep/drop pair); GQ-7/GQ-10 slot-vii NOT FOUND; Fig 12 :5-8 priced bond vs free bond; Fig 9 :60 price is a filter not a verdict; a sum over places is not a keep/drop re-derivation unless exhibited. Donor OUTSIDE-SOURCE SHAPE only.
+- FIFTH-FAILURE: distinct from GQ-15 (one local-to-global cast) - here the object is a FINITE-SUPPORT DECOMPOSITION with a registration boundary, a form never tested; if it collapses to GQ-15 L2G or GQ-5 form, stamp B with G3 reason.
+- SHADOW: a local height decomposition is not a record boundary; finite support is not keep/drop; analogy != receipt; no claim imported.
+- Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Artifact: papers/room_gq17_local_height_boundary.md. no claim.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
