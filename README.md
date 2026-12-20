@@ -6,7 +6,7 @@
 > Open items are priced, not held. This file is the glanceable status board; the full derivation
 > history lives in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 
-Last updated: 18 Dec 2026 (banked through Run 1766; the summary paper current at v12, retitled as a survey (doi:10.5281/zenodo.25404702, Run 1766); threads T1-T10, GA, GB, GC, GD, GE, GG, GH, GI, GJ, GK complete with syntheses; GK-3 corridor-lift build in flight; Search Maps page live with Maps 1-5; the run count is owned by the generated status.html, regenerated on every sync - never by this header)
+Last updated: 19 Dec 2026 (banked through Run 1794; the summary paper current at v12, retitled as a survey (doi:10.5281/zenodo.25404702, Run 1766); threads T1-T10, GA, GB, GC, GD, GE, GG, GH, GI, GJ, GK complete with syntheses; GK-3 corridor-lift build in flight; Search Maps page live with Maps 1-5; the run count is owned by the generated status.html, regenerated on every sync - never by this header)
 
 ## Current corridor state (snapshot, Run 1760)
 
@@ -58,6 +58,19 @@ P vs NP remains **OPEN**. No receipt in either direction exists in this reposito
 | The summary paper current version (v12, retitled: What P versus NP Whittles Down To - a kernel-certified survey of the ladder, the barrier rooms, and the shape of the missing atom; every stratum through Run 1765 carried with run stamps and falsifiers) | **BANKED (deposit)** | 18 Dec 2026 | 18 Dec 2026 | [doi:10.5281/zenodo.25404702](https://doi.org/10.5281/zenodo.25404702) |
 | RandomInjToy built clean (the random-injection toy olean rebuilt and independently re-verified, EXIT 0, clean grade; the representation lesson from the earlier not-built attempt banked with it) | **CLOSED (proven, clean grade)** | 16 Dec 2026 | 18 Dec 2026 | [RandomInjToy.lean](lean/RandomInjToy.lean) |
 | The lineage and descent frontier wave (Runs 1587-1610: the HN26 factor gap not closed in opened sources; two invariant sets banked; no finite-model container for PPT; typed gap analysis; descent, proof-valued-hybrid, and PCP-step-at-O searches not found; the meet-in-the-middle synthesis of the forward and backward reconstruction rooms; the LP-pair and ZK-bridge kernel gaps named unfilled - all closed at their named grades, NOT FOUND never ABSENT, the atom still owed) | **BANKED (frontier closures)** | 18 Dec 2026 | 18 Dec 2026 | [room_cd_meet_in_middle.md](papers/room_cd_meet_in_middle.md) |
+| Price facsimile paid at toy grade (TwoCurrencyToy2: the two-currency price seat re-derived, 26 audited theorems, the separation axiom-free; counted as one fact with the banked TwoCurrencies, grade stamped) | **CLOSED (proven, toy grade)** | 18 Dec 2026 | 18 Dec 2026 | [TwoCurrencyToy2.lean](lean/TwoCurrencyToy2.lean) |
+| Bond facsimile paid at finite grade (ZkBondSeatToy: distinct kinds, conversion, non-producing bond-check verifier; honest refusals - overlap is not a bond, state is not from operands; independently recompiled, hash-matched) | **CLOSED (proven, toy grade)** | 18 Dec 2026 | 18 Dec 2026 | [ZkBondSeatToy.lean](lean/ZkBondSeatToy.lean) |
+| SelectionToy: flattening-scope commuting histories paid at toy grade (commuting fragment definitionally flat; order-sensitive fragment separated over all short candidates; selection cases under a stated exclusivity premise) | **CLOSED (proven, toy grade)** | 18 Dec 2026 | 18 Dec 2026 | [SelectionToy.lean](lean/SelectionToy.lean) |
+| FoldBoundsToy: fold-bound separation proved at toy grade (one folded graph, two disciplines; agree iff depth <= 2, witness separates at depth 3; exact unsummed prices) | **CLOSED (proven, toy grade)** | 18 Dec 2026 | 18 Dec 2026 | [FoldBoundsToy.lean](lean/FoldBoundsToy.lean) |
+| UniformFamilyToy: uniform-family separation schema paid (one process family for all n by induction; agreement iff length <= b1(n); exact price functions; toy-schema grade) | **CLOSED (proven, toy-schema grade)** | 18 Dec 2026 | 18 Dec 2026 | [UniformFamilyToy.lean](lean/UniformFamilyToy.lean) |
+| GenerableBridgeToy: facsimile-grade correspondence sub-stamps (corridor-shape conversions refuted with supplied counterexamples; the upstream-import correspondence named as the next piece, not built this pass) | **BANKED (facsimile grade)** | 18 Dec 2026 | 18 Dec 2026 | [GenerableBridgeToy.lean](lean/GenerableBridgeToy.lean) |
+| UpstreamGenerableToy: upstream correspondence proved at generable grade over the actual upstream definitions (corridor-to-generable direction; choice enters only through upstream theorems and is reported) | **CLOSED (proven, generable grade)** | 18 Dec 2026 | 18 Dec 2026 | [UpstreamGenerableToy.lean](lean/UpstreamGenerableToy.lean) |
+| CorridorLiftToy: the named corridor lift refuted at generable grade (the lifted map is polynomial both ways but not injective, hence not one-way; the implication fails for that named pair) | **REFUTED (named lift, generable grade)** | 18 Dec 2026 | 18 Dec 2026 | [CorridorLiftToy.lean](lean/CorridorLiftToy.lean) |
+| CrossingsFaceToy: crossings faces proved at correspondence grade | **CLOSED (proven, correspondence grade)** | 18 Dec 2026 | 18 Dec 2026 | [CrossingsFaceToy.lean](lean/CrossingsFaceToy.lean) |
+| OtherLiftToy: other-lift classification refuted per named family | **CLOSED (refuted per named family)** | 18 Dec 2026 | 18 Dec 2026 | [OtherLiftToy.lean](lean/OtherLiftToy.lean) |
+| DiamondBlowupToy: unfolding blowup proved at toy-schema grade | **CLOSED (proven, toy-schema grade)** | 19 Dec 2026 | 19 Dec 2026 | [DiamondBlowupToy.lean](lean/DiamondBlowupToy.lean) |
+| InstrumentSchemaToy: instrument schema proved at toy-schema grade | **CLOSED (proven, toy-schema grade)** | 19 Dec 2026 | 19 Dec 2026 | [InstrumentSchemaToy.lean](lean/InstrumentSchemaToy.lean) |
+| The GM-GP analyses and the GQ slot-(ii) invention watch (Runs 1771-1794: remainder linear law refuted with the s=6 regime break; re-reading audit scheme and pilot; reading-transform price collation; contact transport inventory; the slot-(ii) watch killing F6/F4/F7 and six composites at named slots until the queue exhausted; projection taxonomy note; library mining assessed - all closed at their named grades, the atom still owed) | **BANKED (document wave)** | 18 Dec 2026 | 19 Dec 2026 | [room_gq1_slotii_watch.md](papers/room_gq1_slotii_watch.md) + [projection_taxonomy.md](papers/projection_taxonomy.md) |
 | The general-s step (a uniform antichecker generator) | **OPEN, frontier-priced** | open problems | | |
 | EF not p-bounded; S1_2-provable anticheckers; E-hardness; OWFs | **OPEN, frontier-priced** | open problems | | |
 | P = NP or P != NP | **OPEN** | n/a | n/a | n/a |
@@ -89,7 +102,7 @@ encodings, with s-term DNFs as the proxy circuit class. The point of the toy is 
 P vs NP. The point is to have a place where every step is either machine-checked or explicitly
 priced, so that nothing quietly becomes a claim.
 
-The master derivation record (1,766 counted run-lines through Run 1766, each stamped with what was
+The master derivation record (1,794 counted run-lines through Run 1794, each stamped with what was
 found, what was wrong, and what would reverse it) is in `record/`. The interactive maps are in `docs/`
 (the live counts regenerate from the record: [status](https://isaiahn.github.io/PvNP-Lean/status.html)).
 
