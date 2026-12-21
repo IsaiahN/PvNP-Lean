@@ -2125,7 +2125,283 @@ theorem tm2_checker_zeroPair (a b : Nat) :
     by_cases ha : a = 0 <;> by_cases hb : b = 0 <;> simp [ha, hb]
   rw [hfinRun]
 
-/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-20 standard trio - see header) -/
+/-! ## 21. TM2 compilation: composition case `succ ∘ succ`
+
+The composition constructor at base-code instance: two succ copy
+loops joined by a move loop (stack1 back to stack0), over three
+labels. Phase inductions share §18/§20 patterns. General labelled
+submachine compilation (pair/comp/prec/rfind' for arbitrary codes)
+remains the named continuation; Mathlib's `Turing.PartrecToTM2.tr`
+already implements the compilation for its List basis, which is the
+assistance a full simulation proof would import. -/
+
+def tm2SuccStmtLoop {Λ : Type} (loop : Λ)
+    (cont : Turing.OracleTM2.Stmt (fun _ : Fin 2 => Fin 2) Λ (Fin 2) 0) :
+    Turing.OracleTM2.Stmt (fun _ : Fin 2 => Fin 2) Λ (Fin 2) 0 :=
+  .peek 0 (fun _ o => if o.isSome then 1 else 0)
+    (.branch (fun s => s = 1)
+      (.pop 0 (fun _ _ => 0) (.push 1 (fun _ => 1) (.goto (fun _ => loop))))
+      (.push 1 (fun _ => 1) cont))
+
+def tm2MoveStmt {Λ : Type} (loop exit : Λ) :
+    Turing.OracleTM2.Stmt (fun _ : Fin 2 => Fin 2) Λ (Fin 2) 0 :=
+  .peek 1 (fun _ o => if o.isSome then 1 else 0)
+    (.branch (fun s => s = 1)
+      (.pop 1 (fun _ _ => 0) (.push 0 (fun _ => 1) (.goto (fun _ => loop))))
+      (.goto (fun _ => exit)))
+
+def compSuccSuccTM2 : Turing.BoolOracleFinTM2 where
+  K := Fin 2
+  KDecidableEq := inferInstance
+  KFin := inferInstance
+  k₀ := 0
+  k₁ := 1
+  kq := 0
+  Γ := fun _ => Fin 2
+  Γk₀Fin := inferInstance
+  queryAlpha := fin2EquivBool
+  Λ := Fin 3
+  ΛFin := inferInstance
+  main := 0
+  σ := Fin 2
+  σFin := inferInstance
+  initialState := 0
+  m := fun l =>
+    if l = 0 then tm2SuccStmtLoop 0 (.goto (fun _ => 1))
+    else if l = 1 then tm2MoveStmt 1 2
+    else tm2SuccStmtLoop 2 .halt
+
+def compCfg (l : Fin 3) (s0 s1 : List (Fin 2)) : compSuccSuccTM2.Cfg :=
+  ⟨some l, (0 : Fin 2), fun k : Fin 2 => if k = 0 then s0 else s1⟩
+
+def compHaltCfg (out : List (Fin 2)) : compSuccSuccTM2.Cfg :=
+  ⟨none, (0 : Fin 2), fun k : Fin 2 => if k = 0 then [] else out⟩
+
+theorem compSuccSuccTM2_step_copy0 (n : Nat) (s1 : List (Fin 2)) :
+    compSuccSuccTM2.step (fun _ => false) (compCfg 0 (List.replicate (n + 1) (1 : Fin 2)) s1)
+      = some (compCfg 0 (List.replicate n (1 : Fin 2)) (1 :: s1)) := by
+  simp [compSuccSuccTM2, tm2SuccStmtLoop, compCfg, Turing.BoolOracleFinTM2.step_def,
+    Turing.OracleTM2.step_some, Turing.OracleTM2.stepAux_peek,
+    Turing.OracleTM2.stepAux_branch, Turing.OracleTM2.stepAux_pop,
+    Turing.OracleTM2.stepAux_push, Turing.OracleTM2.stepAux_goto,
+    List.replicate_succ]
+  congr 1
+  funext k
+  fin_cases k <;> simp [Function.update, List.tail_replicate]
+
+theorem compSuccSuccTM2_step_exit0 (s1 : List (Fin 2)) :
+    compSuccSuccTM2.step (fun _ => false) (compCfg 0 [] s1)
+      = some (compCfg 1 [] (1 :: s1)) := by
+  simp [compSuccSuccTM2, tm2SuccStmtLoop, compCfg, Turing.BoolOracleFinTM2.step_def,
+    Turing.OracleTM2.step_some, Turing.OracleTM2.stepAux_peek,
+    Turing.OracleTM2.stepAux_branch, Turing.OracleTM2.stepAux_push,
+    Turing.OracleTM2.stepAux_goto, List.replicate_zero]
+  funext k
+  fin_cases k <;> simp [Function.update]
+
+theorem compSuccSuccTM2_step_move (n : Nat) (s0 : List (Fin 2)) :
+    compSuccSuccTM2.step (fun _ => false)
+        (compCfg 1 s0 (List.replicate (n + 1) (1 : Fin 2)))
+      = some (compCfg 1 (1 :: s0) (List.replicate n (1 : Fin 2))) := by
+  simp [compSuccSuccTM2, tm2MoveStmt, compCfg, Turing.BoolOracleFinTM2.step_def,
+    Turing.OracleTM2.step_some, Turing.OracleTM2.stepAux_peek,
+    Turing.OracleTM2.stepAux_branch, Turing.OracleTM2.stepAux_pop,
+    Turing.OracleTM2.stepAux_push, Turing.OracleTM2.stepAux_goto,
+    List.replicate_succ]
+  congr 1
+  funext k
+  fin_cases k <;> simp [Function.update, List.tail_replicate]
+
+theorem compSuccSuccTM2_step_move_exit (s0 : List (Fin 2)) :
+    compSuccSuccTM2.step (fun _ => false) (compCfg 1 s0 [])
+      = some (compCfg 2 s0 []) := by
+  simp [compSuccSuccTM2, tm2MoveStmt, compCfg, Turing.BoolOracleFinTM2.step_def,
+    Turing.OracleTM2.step_some, Turing.OracleTM2.stepAux_peek,
+    Turing.OracleTM2.stepAux_branch, Turing.OracleTM2.stepAux_goto,
+    List.replicate_zero]
+theorem compSuccSuccTM2_step_copy2 (n : Nat) (s1 : List (Fin 2)) :
+    compSuccSuccTM2.step (fun _ => false) (compCfg 2 (List.replicate (n + 1) (1 : Fin 2)) s1)
+      = some (compCfg 2 (List.replicate n (1 : Fin 2)) (1 :: s1)) := by
+  simp [compSuccSuccTM2, tm2SuccStmtLoop, compCfg, Turing.BoolOracleFinTM2.step_def,
+    Turing.OracleTM2.step_some, Turing.OracleTM2.stepAux_peek,
+    Turing.OracleTM2.stepAux_branch, Turing.OracleTM2.stepAux_pop,
+    Turing.OracleTM2.stepAux_push, Turing.OracleTM2.stepAux_goto,
+    List.replicate_succ]
+  congr 1
+  funext k
+  fin_cases k <;> simp [Function.update, List.tail_replicate]
+
+theorem compSuccSuccTM2_step_halt2 (s1 : List (Fin 2)) :
+    compSuccSuccTM2.step (fun _ => false) (compCfg 2 [] s1)
+      = some (compHaltCfg (1 :: s1)) := by
+  simp [compSuccSuccTM2, tm2SuccStmtLoop, compCfg, Turing.BoolOracleFinTM2.step_def,
+    Turing.OracleTM2.step_some, Turing.OracleTM2.stepAux_peek,
+    Turing.OracleTM2.stepAux_branch, Turing.OracleTM2.stepAux_push,
+    Turing.OracleTM2.stepAux_halt, List.replicate_zero, compHaltCfg]
+  congr 1
+  funext k
+  fin_cases k <;> simp [Function.update]
+
+theorem compSuccSuccTM2_phase_a :
+    ∀ (n : Nat) (s1 : List (Fin 2)),
+      tm2Run compSuccSuccTM2 (fun _ => false) (n + 1)
+          (compCfg 0 (List.replicate n (1 : Fin 2)) s1)
+        = some (compCfg 1 [] (List.replicate (n + 1) (1 : Fin 2) ++ s1)) := by
+  intro n
+  induction n with
+  | zero =>
+    intro s1
+    show compSuccSuccTM2.step (fun _ => false) (compCfg 0 [] s1) = _
+    rw [compSuccSuccTM2_step_exit0]
+    simp [List.replicate_succ]
+  | succ n ihn =>
+    intro s1
+    have hrun : tm2Run compSuccSuccTM2 (fun _ => false) (n + 2)
+          (compCfg 0 (List.replicate (n + 1) (1 : Fin 2)) s1)
+        = tm2Run compSuccSuccTM2 (fun _ => false) (n + 1)
+            (compCfg 0 (List.replicate n (1 : Fin 2)) (1 :: s1)) := by
+      have hstep := compSuccSuccTM2_step_copy0 n s1
+      simp only [tm2Run, Function.iterate_succ_apply, Option.bind_some]
+      rw [show List.replicate (n + 1) (1 : Fin 2)
+            = 1 :: List.replicate n (1 : Fin 2) from rfl] at *
+      rw [hstep]
+      rfl
+    rw [hrun, ihn (1 :: s1)]
+    congr 1
+    congr 1
+    simp [List.replicate_succ', List.append_assoc]
+
+theorem compSuccSuccTM2_phase_move :
+    ∀ (m : Nat) (s0 : List (Fin 2)),
+      tm2Run compSuccSuccTM2 (fun _ => false) (m + 1)
+          (compCfg 1 s0 (List.replicate m (1 : Fin 2)))
+        = some (compCfg 2 (List.replicate m (1 : Fin 2) ++ s0) []) := by
+  intro m
+  induction m with
+  | zero =>
+    intro s0
+    show compSuccSuccTM2.step (fun _ => false) (compCfg 1 s0 []) = _
+    rw [compSuccSuccTM2_step_move_exit]
+    simp
+  | succ m ihm =>
+    intro s0
+    have hrun : tm2Run compSuccSuccTM2 (fun _ => false) (m + 2)
+          (compCfg 1 s0 (List.replicate (m + 1) (1 : Fin 2)))
+        = tm2Run compSuccSuccTM2 (fun _ => false) (m + 1)
+            (compCfg 1 (1 :: s0) (List.replicate m (1 : Fin 2))) := by
+      have hstep := compSuccSuccTM2_step_move m s0
+      simp only [tm2Run, Function.iterate_succ_apply, Option.bind_some]
+      rw [show List.replicate (m + 1) (1 : Fin 2)
+            = 1 :: List.replicate m (1 : Fin 2) from rfl] at *
+      rw [hstep]
+      rfl
+    rw [hrun, ihm (1 :: s0)]
+    congr 1
+    congr 1
+    simp [List.replicate_succ', List.append_assoc]
+
+theorem compSuccSuccTM2_phase_c :
+    ∀ (n : Nat) (s1 : List (Fin 2)),
+      tm2Run compSuccSuccTM2 (fun _ => false) (n + 1)
+          (compCfg 2 (List.replicate n (1 : Fin 2)) s1)
+        = some (compHaltCfg (List.replicate (n + 1) (1 : Fin 2) ++ s1)) := by
+  intro n
+  induction n with
+  | zero =>
+    intro s1
+    show compSuccSuccTM2.step (fun _ => false) (compCfg 2 [] s1) = _
+    rw [compSuccSuccTM2_step_halt2]
+    simp [List.replicate_succ]
+  | succ n ihn =>
+    intro s1
+    have hrun : tm2Run compSuccSuccTM2 (fun _ => false) (n + 2)
+          (compCfg 2 (List.replicate (n + 1) (1 : Fin 2)) s1)
+        = tm2Run compSuccSuccTM2 (fun _ => false) (n + 1)
+            (compCfg 2 (List.replicate n (1 : Fin 2)) (1 :: s1)) := by
+      have hstep := compSuccSuccTM2_step_copy2 n s1
+      simp only [tm2Run, Function.iterate_succ_apply, Option.bind_some]
+      rw [show List.replicate (n + 1) (1 : Fin 2)
+            = 1 :: List.replicate n (1 : Fin 2) from rfl] at *
+      rw [hstep]
+      rfl
+    rw [hrun, ihn (1 :: s1)]
+    congr 1
+    congr 1
+    simp [List.replicate_succ', List.append_assoc]
+
+/-- Succ∘succ simulation: `3n+5` steps from unary `n` to unary `n+2`. -/
+theorem tm2_comp_succ_succ_sim (n : Nat) :
+    tm2Run compSuccSuccTM2 (fun _ => false) (3 * n + 5)
+        (compSuccSuccTM2.initList (List.replicate n (1 : Fin 2)))
+      = some (compSuccSuccTM2.haltList (List.replicate (n + 2) (1 : Fin 2))) := by
+  have hinit : compSuccSuccTM2.initList (List.replicate n (1 : Fin 2))
+      = compCfg 0 (List.replicate n (1 : Fin 2)) [] := by
+    simp only [compSuccSuccTM2, Turing.BoolOracleFinTM2.initList_def, compCfg]
+    congr 1
+    funext k
+    fin_cases k <;> simp
+  have hhalt : compSuccSuccTM2.haltList (List.replicate (n + 2) (1 : Fin 2))
+      = compHaltCfg (List.replicate (n + 2) (1 : Fin 2)) := by
+    simp only [compSuccSuccTM2, Turing.BoolOracleFinTM2.haltList_def, compHaltCfg]
+    congr 1
+    funext k
+    fin_cases k <;> simp
+  rw [hinit, hhalt]
+  have hA := compSuccSuccTM2_phase_a n []
+  have hM := compSuccSuccTM2_phase_move (n + 1) []
+  have hC := compSuccSuccTM2_phase_c (n + 1) []
+  have hrun1 : tm2Run compSuccSuccTM2 (fun _ => false) (3 * n + 5)
+        (compCfg 0 (List.replicate n (1 : Fin 2)) [])
+      = tm2Run compSuccSuccTM2 (fun _ => false) (2 * n + 4)
+          (compCfg 1 [] (List.replicate (n + 1) (1 : Fin 2))) := by
+    have hA' : (fun oc => oc.bind (compSuccSuccTM2.step (fun _ => false)))^[n + 1]
+        (some (compCfg 0 (List.replicate n (1 : Fin 2)) []))
+      = some (compCfg 1 [] (List.replicate (n + 1) (1 : Fin 2))) := by
+      simpa [tm2Run] using hA
+    simp only [tm2Run]
+    rw [show 3 * n + 5 = (2 * n + 4) + (n + 1) from by omega,
+      Function.iterate_add_apply, hA']
+  rw [hrun1]
+  have hrun2 : tm2Run compSuccSuccTM2 (fun _ => false) (2 * n + 4)
+        (compCfg 1 [] (List.replicate (n + 1) (1 : Fin 2)))
+      = tm2Run compSuccSuccTM2 (fun _ => false) (n + 2)
+          (compCfg 2 (List.replicate (n + 1) (1 : Fin 2)) []) := by
+    have hM' : (fun oc => oc.bind (compSuccSuccTM2.step (fun _ => false)))^[n + 2]
+        (some (compCfg 1 [] (List.replicate (n + 1) (1 : Fin 2))))
+      = some (compCfg 2 (List.replicate (n + 1) (1 : Fin 2)) []) := by
+      have h := compSuccSuccTM2_phase_move (n + 1) []
+      simpa [tm2Run] using h
+    simp only [tm2Run]
+    rw [show 2 * n + 4 = (n + 2) + (n + 2) from by omega,
+      Function.iterate_add_apply, hM']
+  rw [hrun2]
+  have hC' : (fun oc => oc.bind (compSuccSuccTM2.step (fun _ => false)))^[n + 2]
+      (some (compCfg 2 (List.replicate (n + 1) (1 : Fin 2)) []))
+    = some (compHaltCfg (List.replicate (n + 2) (1 : Fin 2))) := by
+    have h := compSuccSuccTM2_phase_c (n + 1) []
+    simpa [tm2Run] using h
+  simp only [tm2Run]
+  rw [hC']
+
+namespace BarrierFree
+
+variable {S : OracleSlot}
+
+/-- Impossibility bound, Boolean side: no barrier-free slot has
+oracle-independent Boolean-oracle cost. -/
+theorem not_of_costO_oracle_independent
+    (hindep : ∀ (O : S.Alg → Bool) (A : S.Alg), S.costO O A = S.cost A) :
+    ¬ BarrierFree S := by
+  intro h
+  obtain ⟨O, A, hfalse⟩ := h.breakRel
+  rw [hindep O A] at hfalse
+  have htrue := S.universalProof A
+  rw [hfalse] at htrue
+  exact Bool.false_ne_true htrue
+
+end BarrierFree
+
+/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-21 standard trio - see header) -/
 
 #print axioms SlotData.slotII_all
 #print axioms SlotData.f_not_in_cost_range
@@ -2173,5 +2449,7 @@ theorem tm2_checker_zeroPair (a b : Nat) :
 #print axioms checkerTM2_phase_a
 #print axioms checkerTM2_phase_b
 #print axioms tm2_checker_zeroPair
+#print axioms tm2_comp_succ_succ_sim
+#print axioms BarrierFree.not_of_costO_oracle_independent
 
 end SlotIIAtom
