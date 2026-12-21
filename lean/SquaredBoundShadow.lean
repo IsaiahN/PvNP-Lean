@@ -19,7 +19,12 @@ room's conjectured empty bound
 sqbound_02) the square-root base bound `psi_bound` with its
 prec-iteration lemma, plus threshold-oracle gadget families
 `gadget2b_family_sq1/sq0` attaining about `k^2/2` queries at
-infinitely many squared clock values k = a^2+a+2 (kernel).
+infinitely many squared clock values k = a^2+a+2 (kernel), and
+(loop sqbound_03) empty-oracle collapse lemmas for nested
+`rfind' query` forms (`empty_comp_right_rfind_query`,
+`empty_rfind_comp_right_eval`, `empty_rfind_comp_left_eval`)
+plus a native long-search witness `empty_hitting_long`
+refuting an `O(sqrt x)` hitting-time bound.
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized):
 the native theorems are exactly:
@@ -28,7 +33,8 @@ the native theorems are exactly:
 and `conjBound_false_sq0` (kernel `decide` is stuck on
 `Nat.sqrt`, so these two inequalities are `native_decide`),
 (4) `sq1K64_table`, (5) `sq1K64_oracle`,
-(6) `sq0K16_table`, (7) `sq0K16_oracle`.
+(6) `sq0K16_table`, (7) `sq0K16_oracle`,
+(8) `empty_hitting_long`.
 Every other theorem in this file is kernel standard trio
 (propext, Classical.choice, Quot.sound). See `#print axioms`.
 No filler existence is claimed, no P vs NP claim, no circuit
@@ -1912,6 +1918,198 @@ theorem prec_iter_le {O : Nat → Bool} {F : Nat} {cf cg : OCode}
         have h3 : m * m ≤ Nat.pair m i := sq_fst_le_pair m i
         exact Nat.le_sqrt.mpr (le_trans h3 h2)
 
+/-! ## Empty-oracle collapse of nested rfind' query forms
+
+Under the empty oracle, `rfind' query` stops after one query:
+the query answer is 0, so it returns the starting second
+component. Consequently `comp right (rfind' query)` and
+`comp left (rfind' query)` at input `pair a m` return
+`snd(unpair m)` resp. `fst(unpair m)` with one query, and the
+outer searches `rfind' (comp right (rfind' query))` resp.
+`rfind' (comp left (rfind' query))` stop at the first triangular
+resp. square index at or after `m`, within `3*sqrt m + 3` resp.
+`2*sqrt m + 2` steps. These are the nested forms in which the
+empty oracle collapses an oracle search of length up to
+`sqrt F` to length `O(sqrt m)`. The general hitting-time bound
+for arbitrary predicate codes under the empty oracle is not
+proved here (see loop_sqbound_03); these lemmas cover the
+nested-query shapes. -/
+
+theorem empty_rfind_query (f a m : Nat) (hguard : Nat.pair a m ≤ f) :
+    OEvalnQ (fun _ => false) (f + 1) (.rfind' .query) (Nat.pair a m)
+      = some (m, 1) := by
+  simp [OEvalnQ, Nat.unpair_pair, hguard]
+
+theorem empty_comp_right_rfind_query (f a m : Nat)
+    (hguard : Nat.pair a m ≤ f) (hm : m ≤ f) :
+    OEvalnQ (fun _ => false) (f + 1)
+      (.comp .right (.rfind' .query)) (Nat.pair a m)
+      = some (m.unpair.2, 1) := by
+  have h1 : OEvalnQ (fun _ => false) (f + 1) (.rfind' .query)
+      (Nat.pair a m) = some (m, 1) :=
+    empty_rfind_query f a m hguard
+  simp [OEvalnQ, Nat.unpair_pair, hguard, hm, h1]
+
+theorem empty_comp_left_rfind_query (f a m : Nat)
+    (hguard : Nat.pair a m ≤ f) (hm : m ≤ f) :
+    OEvalnQ (fun _ => false) (f + 1)
+      (.comp .left (.rfind' .query)) (Nat.pair a m)
+      = some (m.unpair.1, 1) := by
+  have h1 : OEvalnQ (fun _ => false) (f + 1) (.rfind' .query)
+      (Nat.pair a m) = some (m, 1) :=
+    empty_rfind_query f a m hguard
+  simp [OEvalnQ, Nat.unpair_pair, hguard, hm, h1]
+
+/-- Triangular numbers are exactly the indices with second unpair
+component 0: `j.unpair.2 = 0` iff `j = t*t + t` for
+`t = j.unpair.1`. -/
+theorem pair_fst_zero (j : Nat) (hj : j.unpair.2 = 0) :
+    j = j.unpair.1 * j.unpair.1 + j.unpair.1 := by
+  have h := Nat.pair_unpair j
+  rw [hj] at h
+  rw [pair_eq] at h
+  simp at h
+  omega
+
+theorem pair_snd_zero (j : Nat) (hj : j.unpair.1 = 0) :
+    j = j.unpair.2 * j.unpair.2 := by
+  have h := Nat.pair_unpair j
+  rw [hj, pair_eq] at h
+  by_cases hs : 0 < j.unpair.2
+  · rw [if_pos hs] at h
+    omega
+  · rw [if_neg hs] at h
+    have h0 : j.unpair.2 = 0 := by omega
+    rw [h0] at h ⊢
+    omega
+
+/-- Empty outer search with predicate `snd(unpair ·)`: stops at
+the first triangular index `V >= m` at which the predicate is 0,
+with `V - m + 1` queries (one inner query per step). -/
+theorem empty_rfind_comp_right_eval (V : Nat) :
+    ∀ (d m f : Nat), m + d = V → V.unpair.2 = 0 →
+      (∀ j, m ≤ j → j < V → j.unpair.2 ≠ 0) →
+      (∀ j, m ≤ j → j ≤ V → Nat.pair 1 j ≤ f - (j - m) - 1 ∧
+        j ≤ f - (j - m) - 1) →
+      OEvalnQ (fun _ => false) f
+        (.rfind' (.comp .right (.rfind' .query))) (Nat.pair 1 m)
+        = some (V, d + 1) := by
+  intro d
+  induction d with
+  | zero =>
+    intro m f hm hV _ hguard
+    have hmV : m = V := by omega
+    subst m
+    have hg := hguard V le_rfl le_rfl
+    obtain ⟨hg1, hg2⟩ := hg
+    simp at hg1 hg2
+    have hpairpos : 1 ≤ Nat.pair 1 V := by
+      rw [pair_eq]
+      split_ifs <;> omega
+    obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    have hg1' : Nat.pair 1 V ≤ f' := by omega
+    have hcomp : OEvalnQ (fun _ => false) (f' + 1)
+        (.comp .right (.rfind' .query)) (Nat.pair 1 V)
+        = some (V.unpair.2, 1) :=
+      empty_comp_right_rfind_query f' 1 V hg1 hg2
+    simp [OEvalnQ, Nat.unpair_pair, hg1', hcomp, hV]
+  | succ d ih =>
+    intro m f hm hV hbefore hguard
+    have hg := hguard m le_rfl (by omega)
+    obtain ⟨hg1, hg2⟩ := hg
+    simp at hg1 hg2
+    have hpairpos : 1 ≤ Nat.pair 1 m := by
+      rw [pair_eq]
+      split_ifs <;> omega
+    obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    have hg1' : Nat.pair 1 m ≤ f' := by omega
+    have hcomp : OEvalnQ (fun _ => false) (f' + 1)
+        (.comp .right (.rfind' .query)) (Nat.pair 1 m)
+        = some (m.unpair.2, 1) :=
+      empty_comp_right_rfind_query f' 1 m hg1 hg2
+    have hne : m.unpair.2 ≠ 0 := hbefore m le_rfl (by omega)
+    have hrec := ih (m + 1) f' (by omega) hV (by
+      intro j hj1 hj2
+      exact hbefore j (by omega) hj2) (by
+      intro j hj1 hj2
+      have h1 := hguard j (by omega) hj2
+      constructor <;> omega)
+    have hrec' : OEvalnQ (fun _ => false) f'
+        (.rfind' (.comp .right (.rfind' .query))) (Nat.pair 1 (m + 1))
+        = some (V, d + 1) := hrec
+    simp [OEvalnQ, Nat.unpair_pair, hg1', hcomp, hne, hrec']
+    omega
+
+/-- Empty outer search with predicate `fst(unpair ·)`: stops at
+the first square index `V >= m`, with `V - m + 1` queries. -/
+theorem empty_rfind_comp_left_eval (V : Nat) :
+    ∀ (d m f : Nat), m + d = V → V.unpair.1 = 0 →
+      (∀ j, m ≤ j → j < V → j.unpair.1 ≠ 0) →
+      (∀ j, m ≤ j → j ≤ V → Nat.pair 1 j ≤ f - (j - m) - 1 ∧
+        j ≤ f - (j - m) - 1) →
+      OEvalnQ (fun _ => false) f
+        (.rfind' (.comp .left (.rfind' .query))) (Nat.pair 1 m)
+        = some (V, d + 1) := by
+  intro d
+  induction d with
+  | zero =>
+    intro m f hm hV _ hguard
+    have hmV : m = V := by omega
+    subst m
+    have hg := hguard V le_rfl le_rfl
+    obtain ⟨hg1, hg2⟩ := hg
+    simp at hg1 hg2
+    have hpairpos : 1 ≤ Nat.pair 1 V := by
+      rw [pair_eq]
+      split_ifs <;> omega
+    obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    have hg1' : Nat.pair 1 V ≤ f' := by omega
+    have hcomp : OEvalnQ (fun _ => false) (f' + 1)
+        (.comp .left (.rfind' .query)) (Nat.pair 1 V)
+        = some (V.unpair.1, 1) :=
+      empty_comp_left_rfind_query f' 1 V hg1 hg2
+    simp [OEvalnQ, Nat.unpair_pair, hg1', hcomp, hV]
+  | succ d ih =>
+    intro m f hm hV hbefore hguard
+    have hg := hguard m le_rfl (by omega)
+    obtain ⟨hg1, hg2⟩ := hg
+    simp at hg1 hg2
+    have hpairpos : 1 ≤ Nat.pair 1 m := by
+      rw [pair_eq]
+      split_ifs <;> omega
+    obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    have hg1' : Nat.pair 1 m ≤ f' := by omega
+    have hcomp : OEvalnQ (fun _ => false) (f' + 1)
+        (.comp .left (.rfind' .query)) (Nat.pair 1 m)
+        = some (m.unpair.1, 1) :=
+      empty_comp_left_rfind_query f' 1 m hg1 hg2
+    have hne : m.unpair.1 ≠ 0 := hbefore m le_rfl (by omega)
+    have hrec := ih (m + 1) f' (by omega) hV (by
+      intro j hj1 hj2
+      exact hbefore j (by omega) hj2) (by
+      intro j hj1 hj2
+      have h1 := hguard j (by omega) hj2
+      constructor <;> omega)
+    have hrec' : OEvalnQ (fun _ => false) f'
+        (.rfind' (.comp .left (.rfind' .query))) (Nat.pair 1 (m + 1))
+        = some (V, d + 1) := hrec
+    simp [OEvalnQ, Nat.unpair_pair, hg1', hcomp, hne, hrec']
+    omega
+
+/-- DISCLOSED native chunk (8): a long empty search. The
+predicate `comp (rfind' (prec right query)) right` at outer
+step `j` returns the second unpair component of the inner
+search stop index; it first vanishes at the doubly triangular
+index 42, so the empty search from `m = 7` (input `pair 6 7 =
+55`, code size 7, clock fuel `63^2 = 3969`) takes 35 steps and
+123 queries. This refutes any hitting bound of the form
+`steps <= 2*sqrt(x+1) + size + 2` (here `35 > 23`). -/
+theorem empty_hitting_long :
+    OEvalnQ (fun _ => false) 3969
+      (.rfind' (.comp (.rfind' (.prec .right .query)) .right)) 55
+      = some (42, 123) := by
+  native_decide
+
 #print axioms query_bound
 #print axioms tmCost_query_bound
 #print axioms conjBound_false_sq1
@@ -1929,5 +2127,10 @@ theorem prec_iter_le {O : Nat → Bool} {F : Nat} {cf cg : OCode}
 #print axioms gadget2b_eval_from
 #print axioms gadget2b_family_sq1
 #print axioms gadget2b_family_sq0
+#print axioms empty_rfind_query
+#print axioms empty_comp_right_rfind_query
+#print axioms empty_rfind_comp_right_eval
+#print axioms empty_rfind_comp_left_eval
+#print axioms empty_hitting_long
 
 end SquaredBoundShadow
