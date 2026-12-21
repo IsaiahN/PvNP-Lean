@@ -2516,7 +2516,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - REFUTER before search: CV 1629 selection rule UNLANDED; Fig 14 :151 (composition of two readings at preserved cost would end duality - uniqueness by stipulation is not composition); Fig 14 :157 (projections/classes are filters, not verdicts); GQ-12 (multiplicity-one selector G3 FAIL, uniqueness collapses readings by stipulation); GQ-8/9/10 (no general U, 0/6 A1, scalar saving forbidden); GQ-4 price table toy; two grades never merged. Donor is OUTSIDE-SOURCE SHAPE only - a real theorem in arithmetic, a receipt nowhere; analogy != receipt.
 - FIFTH-FAILURE: distinct from GQ-12 (uniqueness selector) - here the candidate object is a UNIQUE REPRESENTATIVE WITH AN EXACTNESS LAW AND A LIMIT CONSTRUCTION, not a bare uniqueness. If it collapses to GQ-12's U1/U3 or a killed row, stamp B with G3 reason.
 - SHADOW: an O(1) equivalence class in arithmetic is not a corridor coarse class; a limit-defined exactness is not a general-grade price receipt; no claim imported.
-- Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Artifact: papers/room_gq16_canonical_height.md. no claim.
+- Status: BANKED (Run 1802): CLOSED - H-double-dagger class-distinct from GQ-12 but general-grade COLLAPSE to killed U1/U3/U5 -> G3 FAIL, OUTCOME B NOT SEARCHED-with-reason; 0/6 A1, both F3 horns fail; prediction CONFIRMED. Artifact: papers/room_gq16_canonical_height.md. no claim.
 
 ## ROOM GQ-17 - local-height decomposition as a priced record boundary (slot vii lead)
 
