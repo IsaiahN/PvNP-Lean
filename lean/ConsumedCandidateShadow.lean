@@ -1662,4 +1662,637 @@ def c3ToyBarrier : ClockBarrierV1 where
 #print axioms c3_q5_oracle_unattainable
 #print axioms c3ToyBarrier
 
+/-! ## Task 2 (loop consumedcand_02): per-point consumed cells
+
+Strict bound: at any oracle, `queries <= consumed`, and
+equality forces `consumed = 1` (every executed internal node
+charges one consumed step with no query of its own; prec
+double-counting still pays the root charge). Hence diagonal
+points `(C, C)` with `C >= 2` are empty-unattainable. -/
+
+theorem evalB2_queries_strict :
+    ∀ (B F : Nat) (c : OCode) (x : Nat) (O : Nat → Bool)
+      (y q cons : Nat),
+      evalB2 O B F c x = some (y, q, cons) →
+        q ≤ cons ∧ (q = cons → cons = 1) := by
+  intro B
+  induction B with
+  | zero =>
+    intro F c x O y q cons h
+    simp [evalB2] at h
+  | succ B ih =>
+    intro F c x O y q cons h
+    cases F with
+    | zero => simp [evalB2] at h
+    | succ F =>
+      cases c with
+      | zero =>
+        by_cases hx : x ≤ F <;> simp [evalB2, hx] at h <;> omega
+      | succ =>
+        by_cases hx : x ≤ F <;> simp [evalB2, hx] at h <;> omega
+      | left =>
+        by_cases hx : x ≤ F <;> simp [evalB2, hx] at h <;> omega
+      | right =>
+        by_cases hx : x ≤ F <;> simp [evalB2, hx] at h <;> omega
+      | query =>
+        by_cases hx : x ≤ F <;> simp [evalB2, hx] at h <;> omega
+      | pair cf cg =>
+        by_cases hx : x ≤ F
+        · cases h1 : evalB2 O B (F + 1) cf x with
+          | none => simp [evalB2, hx, h1] at h
+          | some r1 =>
+            obtain ⟨y1, q1, c1⟩ := r1
+            cases h2 : evalB2 O B (F + 1) cg x with
+            | none => simp [evalB2, hx, h1, h2] at h
+            | some r2 =>
+              obtain ⟨y2, q2, c2⟩ := r2
+              simp [evalB2, hx, h1, h2] at h
+              have i1 := (ih (F + 1) cf x O y1 q1 c1 h1).1
+              have i2 := (ih (F + 1) cg x O y2 q2 c2 h2).1
+              refine ⟨by omega, fun hh => by omega⟩
+        · simp [evalB2, hx] at h
+      | comp cf cg =>
+        by_cases hx : x ≤ F
+        · cases h1 : evalB2 O B (F + 1) cg x with
+          | none => simp [evalB2, hx, h1] at h
+          | some r1 =>
+            obtain ⟨y1, q1, c1⟩ := r1
+            cases h2 : evalB2 O B (F + 1) cf y1 with
+            | none => simp [evalB2, hx, h1, h2] at h
+            | some r2 =>
+              obtain ⟨y2, q2, c2⟩ := r2
+              simp [evalB2, hx, h1, h2] at h
+              have i1 := (ih (F + 1) cf y1 O y2 q2 c2 h2).1
+              have i2 := (ih (F + 1) cg x O y1 q1 c1 h1).1
+              refine ⟨by omega, fun hh => by omega⟩
+        · simp [evalB2, hx] at h
+      | prec cf cg =>
+        by_cases hx : x ≤ F
+        · obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+            ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+          cases m with
+          | zero =>
+            simp only [evalB2, hx, guard_true, Nat.unpaired, Nat.unpair_pair] at h
+            exact ih (F + 1) cf a O y q cons h
+          | succ n =>
+            cases h1 : evalB2 O B (F + 1) cf a with
+            | none => simp [evalB2, hx, h1] at h
+            | some r1 =>
+              obtain ⟨_b, qb, cb⟩ := r1
+              cases h2 : evalB2 O B F (.prec cf cg) (Nat.pair a n) with
+              | none => simp [evalB2, hx, h1, h2] at h
+              | some r2 =>
+                obtain ⟨i, qi, ci⟩ := r2
+                cases h3 : evalB2 O B (F + 1) cg (Nat.pair a (Nat.pair n i)) with
+                | none => simp [evalB2, hx, h1, h2, h3] at h
+                | some r3 =>
+                  obtain ⟨z, qz, cz⟩ := r3
+                  simp [evalB2, hx, h1, h2, h3] at h
+                  have i1 := (ih (F + 1) cf a O _ qb cb h1).1
+                  have i2 := (ih F (.prec cf cg) (Nat.pair a n) O i qi ci h2).1
+                  have i3 := (ih (F + 1) cg (Nat.pair a (Nat.pair n i)) O z qz cz h3).1
+                  refine ⟨by omega, fun hh => by omega⟩
+        · simp [evalB2, hx] at h
+      | rfind' cf =>
+        by_cases hx : x ≤ F
+        · obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+            ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+          cases h1 : evalB2 O B (F + 1) cf (Nat.pair a m) with
+          | none => simp [evalB2, hx, h1] at h
+          | some r1 =>
+            obtain ⟨y0, qx, cx⟩ := r1
+            have icf := (ih (F + 1) cf (Nat.pair a m) O y0 qx cx h1).1
+            by_cases hy : y0 = 0
+            · simp [evalB2, hx, h1, hy] at h
+              refine ⟨by omega, fun hh => by omega⟩
+            · cases h2 : evalB2 O B F (.rfind' cf) (Nat.pair a (m + 1)) with
+              | none => simp [evalB2, hx, h1, h2, hy] at h
+              | some r2 =>
+                obtain ⟨res, qr, cr⟩ := r2
+                simp [evalB2, hx, h1, h2, hy] at h
+                have irec := (ih F (.rfind' cf) (Nat.pair a (m + 1)) O res qr cr h2).1
+                refine ⟨by omega, fun hh => by omega⟩
+        · simp [evalB2, hx] at h
+
+/-- Diagonal points `(C, C)`, `C >= 2`, are empty-unattainable
+at the consumed clock (strict bound; the `none` case has
+actions 0). -/
+theorem costFun_empty_ne_diag {C : Nat} (hC : 2 ≤ C) (p : OCode × Nat) :
+    costFun (fun _ => false) p ≠ (C, C) := by
+  intro hh
+  unfold costFun clockFun at hh
+  cases hev : evalB2 (fun _ => false) (budgetOf p) (fuelOf p) p.1 p.2 with
+  | none =>
+    rw [hev] at hh
+    have hs := congrArg Prod.snd hh
+    dsimp only at hs
+    omega
+  | some r =>
+    obtain ⟨y, q, cons⟩ := r
+    have hb := evalB2_queries_strict (budgetOf p) (fuelOf p) p.1 p.2
+      (fun _ => false) y q cons hev
+    rw [hev] at hh
+    have h1 : cons = C := congrArg Prod.fst hh
+    have h2 : q = C := congrArg Prod.snd hh
+    have h3 := hb.2 (by omega)
+    omega
+
+/-- General pair step for `evalB2`. -/
+theorem evalB2_pair_step {O : Nat → Bool} {B F x : Nat} {cf cg : OCode}
+    {y1 y2 q1 q2 c1 c2 : Nat} (hx : x ≤ F)
+    (h1 : evalB2 O B (F + 1) cf x = some (y1, q1, c1))
+    (h2 : evalB2 O B (F + 1) cg x = some (y2, q2, c2)) :
+    evalB2 O (B + 1) (F + 1) (.pair cf cg) x
+      = some (Nat.pair y1 y2, q1 + q2, 1 + c1 + c2) := by
+  simp [evalB2, hx, h1, h2]
+
+/-- Prec at second component 0 evaluates the base code only;
+the step code is dead (its size still inflates `fuelOf`). -/
+theorem evalB2_prec_zero_step {O : Nat → Bool} {B F a : Nat} {cf cg : OCode}
+    (hx : Nat.pair a 0 ≤ F) :
+    evalB2 O (B + 1) (F + 1) (.prec cf cg) (Nat.pair a 0)
+      = evalB2 O B (F + 1) cf a := by
+  simp only [evalB2, hx, guard_true, Nat.unpaired, Nat.unpair_pair]
+  rfl
+
+/-- Iteration formula for `rfind'(query)` at input `pair 0 m`:
+the guard queries the oracle at `m^2`, so a threshold oracle
+on values below `(m+d)^2` iterates `d + 1` times. -/
+theorem evalB2_rfind'_query_iter :
+    ∀ (d m B F : Nat),
+      d + 2 ≤ B → (m + d) * (m + d) + d + 1 ≤ F →
+      evalB2 (fun v => decide (v < (m + d) * (m + d))) B F
+          (.rfind' .query) (Nat.pair 0 m)
+        = some (m + d, d + 1, 2 * (d + 1)) := by
+  intro d
+  induction d with
+  | zero =>
+    intro m B F hB hF
+    obtain ⟨B, rfl⟩ : ∃ B', B = B' + 2 := ⟨B - 2, by omega⟩
+    obtain ⟨F, rfl⟩ : ∃ F', F = F' + 1 := ⟨F - 1, by omega⟩
+    simp only [Nat.add_zero] at hF
+    have hpair := pair_zero_eq m
+    have hguard : Nat.pair 0 m ≤ F := by
+      rw [hpair]; omega
+    have hg1 : Nat.pair 0 m ≤ F + 1 := by omega
+    have hmle : m * m ≤ F := by rw [← hpair]; exact hguard
+    have hcf : evalB2 (fun v => decide (v < m * m)) (B + 1) (F + 1)
+        .query (Nat.pair 0 m) = some (0, 1, 1) := by
+      simp [evalB2, hpair, hmle]
+    simp only [Nat.add_zero] at hcf ⊢
+    have hnot : ¬ Nat.pair 0 m < m * m := by
+      rw [hpair]; exact lt_irrefl _
+    simp [evalB2, hguard, hcf, hmle, hnot, Nat.unpair_pair]
+  | succ d ih =>
+    intro m B F hB hF
+    obtain ⟨B, rfl⟩ : ∃ B', B = B' + 3 := ⟨B - 3, by omega⟩
+    obtain ⟨F, rfl⟩ : ∃ F', F = F' + 1 := ⟨F - 1, by omega⟩
+    have hpair := pair_zero_eq m
+    have hguard : Nat.pair 0 m ≤ F := by
+      rw [hpair]
+      have hle : m * m ≤ (m + (d + 1)) * (m + (d + 1)) :=
+        Nat.mul_le_mul (by omega) (by omega)
+      omega
+    have hg1 : Nat.pair 0 m ≤ F + 1 := by omega
+    have hlt : m * m < (m + (d + 1)) * (m + (d + 1)) := by
+      nlinarith [Nat.zero_le m, Nat.zero_le d]
+    have hmle : m * m ≤ F := by rw [← hpair]; exact hguard
+    have hOdec : decide (m * m < (m + (d + 1)) * (m + (d + 1))) = true := by
+      rw [decide_eq_true_eq]; exact hlt
+    have hcf : evalB2 (fun v => decide (v < (m + (d + 1)) * (m + (d + 1))))
+        (B + 2) (F + 1) .query (Nat.pair 0 m) = some (1, 1, 1) := by
+      simp [evalB2, hpair, hmle, hOdec]
+    have hrec := ih (m + 1) (B + 2) F (by omega) (by
+      have e : (m + 1) + d = m + (d + 1) := by omega
+      rw [e]
+      omega)
+    have hthr : (m + 1) + d = m + (d + 1) := by omega
+    rw [hthr] at hrec
+    rw [show (d + 1) + 1 = 1 + (d + 1) from by omega,
+      show 2 * (1 + (d + 1)) = 1 + 1 + 2 * (d + 1) from by ring]
+    have hlt' : Nat.pair 0 m < (m + (d + 1)) * (m + (d + 1)) := by
+      rw [hpair]; exact hlt
+    simp [evalB2, hguard, hg1, hcf, hrec, hlt', Nat.unpair_pair]
+
+/-- Exponential bound for the prec-wrapped `rfind'(query)`
+allotment `2^(2t+8)`. -/
+theorem pow8_bound : ∀ t, t * t + t + 1 ≤ 2 ^ (2 * t + 8) := by
+  intro t
+  induction t with
+  | zero => norm_num
+  | succ t ih =>
+    have hpow : (2 : Nat) ^ (2 * (t + 1) + 8) = 4 * 2 ^ (2 * t + 8) := by
+      rw [show 2 * (t + 1) + 8 = (2 * t + 8) + 2 by omega, pow_add]
+      ring
+    nlinarith [ih, Nat.zero_le (t * t), Nat.zero_le t]
+
+/-- Dead-branch padding at bits 2: `prec(rfind'(query), padTree s)`
+at input 0. Empty consumed is 2 for every `s` (the step code
+is dead at second component 0); oracle actions `t + 1` are
+attained for every `t` (allotment grows with `s`). -/
+def precWrapCode (s : Nat) : OCode := .prec (.rfind' .query) (padTree s)
+
+theorem codeSize_precWrapCode (s : Nat) :
+    codeSize (precWrapCode s) = 2 * s + 4 := by
+  simp [precWrapCode, codeSize, codeSize_padTree]
+  omega
+
+theorem fuelOf_precWrapCode (s : Nat) :
+    fuelOf (precWrapCode s, 0) = 2 ^ (2 * s + 8) := by
+  have h : fuelOf (precWrapCode s, 0)
+      = 2 ^ (codeSize (precWrapCode s) + 0 + 4) := rfl
+  rw [h, codeSize_precWrapCode]
+
+theorem evalB2_precWrap_at {O : Nat → Bool} {s v q c : Nat}
+    (hcf : evalB2 O (fuelOf (precWrapCode s, 0) + codeSize (precWrapCode s))
+        (fuelOf (precWrapCode s, 0)) (.rfind' .query) 0 = some (v, q, c)) :
+    evalB2 O (budgetOf (precWrapCode s, 0)) (fuelOf (precWrapCode s, 0))
+        (precWrapCode s) 0 = some (v, q, c) := by
+  obtain ⟨F, hF⟩ : ∃ F', fuelOf (precWrapCode s, 0) = F' + 1 :=
+    ⟨fuelOf (precWrapCode s, 0) - 1, by
+      rw [fuelOf_precWrapCode]
+      have hpos : 0 < 2 ^ (2 * s + 8) := Nat.pow_pos (by norm_num)
+      omega⟩
+  have hbud : budgetOf (precWrapCode s, 0)
+      = (fuelOf (precWrapCode s, 0) + codeSize (precWrapCode s)) + 1 := rfl
+  rw [hF] at hcf
+  rw [hbud, hF]
+  show evalB2 O ((F + 1 + codeSize (precWrapCode s)) + 1) (F + 1)
+      (.prec (.rfind' .query) (padTree s)) (Nat.pair 0 0) = _
+  rw [evalB2_prec_zero_step (show Nat.pair 0 0 ≤ F by
+    rw [pair_zero_eq]; simp)]
+  exact hcf
+
+theorem clockFun_precWrapCode (s : Nat) :
+    clockFun (precWrapCode s, 0) = 2 := by
+  have h := evalB2_rfind'_query_iter 0 0
+    (fuelOf (precWrapCode s, 0) + codeSize (precWrapCode s))
+    (fuelOf (precWrapCode s, 0)) (by
+      rw [fuelOf_precWrapCode, codeSize_precWrapCode]
+      have hpos : 0 < 2 ^ (2 * s + 8) := Nat.pow_pos (by norm_num)
+      omega) (by
+      rw [fuelOf_precWrapCode]
+      have hpos : 0 < 2 ^ (2 * s + 8) := Nat.pow_pos (by norm_num)
+      omega)
+  have hcf : evalB2 (fun _ => false)
+      (fuelOf (precWrapCode s, 0) + codeSize (precWrapCode s))
+      (fuelOf (precWrapCode s, 0)) (.rfind' .query) 0 = some (0, 1, 2) := by
+    simpa [pair_zero_eq] using h
+  unfold clockFun
+  show (match evalB2 (fun _ => false) (budgetOf (precWrapCode s, 0))
+    (fuelOf (precWrapCode s, 0)) (precWrapCode s) 0 with
+    | some (_, _, c) => c | none => budgetOf (precWrapCode s, 0)) = 2
+  rw [evalB2_precWrap_at hcf]
+
+/-- Oracle actions at bits 2 are unbounded: `(2, t+1)` is
+oracle-attained for every `t` (take `s = t`). -/
+theorem costFun_precWrap_oracle (t : Nat) :
+    costFun (fun v => decide (v < t * t)) (precWrapCode t, 0)
+      = (2, t + 1) := by
+  have h := evalB2_rfind'_query_iter t 0
+    (fuelOf (precWrapCode t, 0) + codeSize (precWrapCode t))
+    (fuelOf (precWrapCode t, 0)) (by
+      rw [fuelOf_precWrapCode, codeSize_precWrapCode]
+      have hb := pow8_bound t
+      omega) (by
+      rw [fuelOf_precWrapCode]
+      have hb := pow8_bound t
+      simp only [zero_add]
+      exact hb)
+  have hcf : evalB2 (fun v => decide (v < t * t))
+      (fuelOf (precWrapCode t, 0) + codeSize (precWrapCode t))
+      (fuelOf (precWrapCode t, 0)) (.rfind' .query) 0
+      = some (t, t + 1, 2 * (t + 1)) := by
+    simpa [pair_zero_eq] using h
+  unfold costFun
+  rw [clockFun_precWrapCode]
+  show (2, match evalB2 (fun v => decide (v < t * t))
+    (budgetOf (precWrapCode t, 0)) (fuelOf (precWrapCode t, 0))
+    (precWrapCode t) 0 with
+    | some (_, q, _) => q | none => 0) = (2, t + 1)
+  rw [evalB2_precWrap_at hcf]
+
+/-- Dead-branch padding at bits 4: `prec(loopCode, padTree s)`
+at input 0. Empty consumed is 4 for every `s`; oracle actions
+`t + 1` attained for every `t`. -/
+def precWrapLoopCode (s : Nat) : OCode := .prec loopCode (padTree s)
+
+theorem codeSize_precWrapLoopCode (s : Nat) :
+    codeSize (precWrapLoopCode s) = 2 * s + 6 := by
+  simp [precWrapLoopCode, codeSize, codeSize_loopCode, codeSize_padTree]
+  omega
+
+theorem fuelOf_precWrapLoopCode (s : Nat) :
+    fuelOf (precWrapLoopCode s, 0) = 2 ^ (2 * s + 10) := by
+  have h : fuelOf (precWrapLoopCode s, 0)
+      = 2 ^ (codeSize (precWrapLoopCode s) + 0 + 4) := rfl
+  rw [h, codeSize_precWrapLoopCode]
+
+theorem evalB2_precWrapLoop_at {O : Nat → Bool} {s v q c : Nat}
+    (hcf : evalB2 O
+        (fuelOf (precWrapLoopCode s, 0) + codeSize (precWrapLoopCode s))
+        (fuelOf (precWrapLoopCode s, 0)) loopCode 0 = some (v, q, c)) :
+    evalB2 O (budgetOf (precWrapLoopCode s, 0))
+        (fuelOf (precWrapLoopCode s, 0)) (precWrapLoopCode s) 0
+      = some (v, q, c) := by
+  obtain ⟨F, hF⟩ : ∃ F', fuelOf (precWrapLoopCode s, 0) = F' + 1 :=
+    ⟨fuelOf (precWrapLoopCode s, 0) - 1, by
+      rw [fuelOf_precWrapLoopCode]
+      have hpos : 0 < 2 ^ (2 * s + 10) := Nat.pow_pos (by norm_num)
+      omega⟩
+  have hbud : budgetOf (precWrapLoopCode s, 0)
+      = (fuelOf (precWrapLoopCode s, 0) + codeSize (precWrapLoopCode s)) + 1 := rfl
+  rw [hF] at hcf
+  rw [hbud, hF]
+  show evalB2 O ((F + 1 + codeSize (precWrapLoopCode s)) + 1) (F + 1)
+      (.prec loopCode (padTree s)) (Nat.pair 0 0) = _
+  rw [evalB2_prec_zero_step (show Nat.pair 0 0 ≤ F by
+    rw [pair_zero_eq]; simp)]
+  exact hcf
+
+theorem clockFun_precWrapLoopCode (s : Nat) :
+    clockFun (precWrapLoopCode s, 0) = 4 := by
+  have hcf : evalB2 (fun _ => false)
+      (fuelOf (precWrapLoopCode s, 0) + codeSize (precWrapLoopCode s))
+      (fuelOf (precWrapLoopCode s, 0)) loopCode 0 = some (0, 1, 4) := by
+    have h := evalB2_loop_iter 0 0
+      (fuelOf (precWrapLoopCode s, 0) + codeSize (precWrapLoopCode s))
+      (fuelOf (precWrapLoopCode s, 0)) (by
+      rw [fuelOf_precWrapLoopCode, codeSize_precWrapLoopCode]
+      have hpos : 0 < 2 ^ (2 * s + 10) := Nat.pow_pos (by norm_num)
+      omega) (by
+      rw [fuelOf_precWrapLoopCode]
+      have hpos : 0 < 2 ^ (2 * s + 10) := Nat.pow_pos (by norm_num)
+      omega)
+    simpa [pair_zero_eq] using h
+  unfold clockFun
+  show (match evalB2 (fun _ => false) (budgetOf (precWrapLoopCode s, 0))
+    (fuelOf (precWrapLoopCode s, 0)) (precWrapLoopCode s) 0 with
+    | some (_, _, c) => c | none => budgetOf (precWrapLoopCode s, 0)) = 4
+  rw [evalB2_precWrapLoop_at hcf]
+
+theorem costFun_precWrapLoop_oracle (t : Nat) :
+    costFun (fun k => decide (k < t)) (precWrapLoopCode t, 0)
+      = (4, t + 1) := by
+  have hcf : evalB2 (fun k => decide (k < t))
+      (fuelOf (precWrapLoopCode t, 0) + codeSize (precWrapLoopCode t))
+      (fuelOf (precWrapLoopCode t, 0)) loopCode 0
+      = some (t, t + 1, 4 * (t + 1)) := by
+    have h := evalB2_loop_iter t 0
+      (fuelOf (precWrapLoopCode t, 0) + codeSize (precWrapLoopCode t))
+      (fuelOf (precWrapLoopCode t, 0)) (by
+      rw [fuelOf_precWrapLoopCode, codeSize_precWrapLoopCode]
+      have hb := pow_bound t
+      have hle : t * t ≤ (2 * t + 6) * (2 * t + 6) :=
+        Nat.mul_le_mul (by omega) (by omega)
+      omega) (by
+      rw [fuelOf_precWrapLoopCode]
+      have hb := pow_bound t
+      have hle : t * t ≤ (2 * t + 6) * (2 * t + 6) :=
+        Nat.mul_le_mul (by omega) (by omega)
+      simp only [zero_add]
+      omega)
+    simpa [pair_zero_eq] using h
+  unfold costFun
+  rw [clockFun_precWrapLoopCode]
+  show (4, match evalB2 (fun k => decide (k < t))
+    (budgetOf (precWrapLoopCode t, 0)) (fuelOf (precWrapLoopCode t, 0))
+    (precWrapLoopCode t) 0 with
+    | some (_, q, _) => q | none => 0) = (4, t + 1)
+  rw [evalB2_precWrapLoop_at hcf]
+
+/-! ## Per-point empty witnesses at small consumed clocks
+(kernel `decide` on the closed `costFun` terms). -/
+
+theorem consumed_empty_3_2 :
+    costFun (fun _ => false) (.pair .query .query, 0) = (3, 2) := by
+  decide
+
+theorem consumed_empty_4_2 :
+    costFun (fun _ => false) (.pair .query (.rfind' .query), 0) = (4, 2) := by
+  decide
+
+theorem consumed_empty_4_3 :
+    costFun (fun _ => false) (.prec .query .query, 1) = (4, 3) := by
+  decide
+
+theorem consumed_empty_5_3 :
+    costFun (fun _ => false) (.prec .query (.rfind' .query), 1) = (5, 3) := by
+  decide
+
+theorem consumed_empty_2_0 :
+    costFun (fun _ => false) (.rfind' .zero, 0) = (2, 0) := by
+  decide
+
+theorem consumed_empty_2_1 :
+    costFun (fun _ => false) (.rfind' .query, 0) = (2, 1) := by
+  decide
+
+/-- Exhaustion points: for every `C >= 1` some code has empty
+consumed cost `(C, 0)`. Strong induction stepping by 2 via
+`pair c .zero`; the invariant is stated at arbitrary
+budget/fuel so the pair step reuses it. -/
+theorem exists_code_cons_zero :
+    ∀ C, 1 ≤ C → ∃ c, codeSize c = C ∧
+      ∀ (B F : Nat), C + 1 ≤ B → 1 ≤ F →
+        ∃ v, evalB2 (fun _ => false) B F c 0 = some (v, 0, C) := by
+  intro C
+  induction C using Nat.strong_induction_on with
+  | _ C ih =>
+    intro hC
+    rcases (show C = 1 ∨ C = 2 ∨ 3 ≤ C by omega) with rfl | rfl | hC3
+    · refine ⟨.zero, rfl, ?_⟩
+      intro B F hB hF
+      obtain ⟨B, rfl⟩ : ∃ B', B = B' + 1 := ⟨B - 1, by omega⟩
+      obtain ⟨F, rfl⟩ : ∃ F', F = F' + 1 := ⟨F - 1, by omega⟩
+      exact ⟨0, by simp [evalB2]⟩
+    · refine ⟨.rfind' .zero, rfl, ?_⟩
+      intro B F hB hF
+      obtain ⟨B, rfl⟩ : ∃ B', B = B' + 3 := ⟨B - 3, by omega⟩
+      obtain ⟨F, rfl⟩ : ∃ F', F = F' + 1 := ⟨F - 1, by omega⟩
+      refine ⟨0, ?_⟩
+      simp [evalB2, pair_zero_eq, Nat.unpair_pair]
+    · obtain ⟨c, hsize, ihc⟩ := ih (C - 2) (by omega) (by omega)
+      refine ⟨.pair c .zero, by simp [codeSize, hsize]; omega, ?_⟩
+      intro B F hB hF
+      obtain ⟨B, rfl⟩ : ∃ B', B = B' + 1 := ⟨B - 1, by omega⟩
+      obtain ⟨F, rfl⟩ : ∃ F', F = F' + 1 := ⟨F - 1, by omega⟩
+      obtain ⟨v, hv⟩ := ihc B (F + 1) (by omega) (by omega)
+      have hz : evalB2 (fun _ => false) B (F + 1) .zero 0
+          = some (0, 0, 1) := by
+        obtain ⟨B1, rfl⟩ : ∃ B', B = B' + 1 := ⟨B - 1, by omega⟩
+        simp [evalB2]
+      refine ⟨Nat.pair v 0, ?_⟩
+      rw [show C = 1 + (C - 2) + 1 from by omega]
+      exact evalB2_pair_step (Nat.zero_le F) hv hz
+
+theorem exists_costFun_empty_zero (C : Nat) (hC : 1 ≤ C) :
+    ∃ c, costFun (fun _ => false) (c, 0) = (C, 0) := by
+  obtain ⟨c, hsize, hc⟩ := exists_code_cons_zero C hC
+  refine ⟨c, ?_⟩
+  have hpos : 1 ≤ fuelOf (c, 0) := by
+    show 1 ≤ 2 ^ (codeSize c + 0 + 4)
+    exact Nat.pow_pos (by norm_num)
+  have hB : C + 1 ≤ budgetOf (c, 0) := by
+    show C + 1 ≤ fuelOf (c, 0) + codeSize c + 1
+    rw [hsize]
+    omega
+  obtain ⟨v, hv⟩ := hc (budgetOf (c, 0)) (fuelOf (c, 0)) hB hpos
+  unfold costFun clockFun
+  show (match evalB2 (fun _ => false) (budgetOf (c, 0)) (fuelOf (c, 0)) c 0 with
+      | some (_, _, cc) => cc | none => budgetOf (c, 0),
+    match evalB2 (fun _ => false) (budgetOf (c, 0)) (fuelOf (c, 0)) c 0 with
+      | some (_, q, _) => q | none => 0) = (C, 0)
+  rw [hv]
+
+/-! ## Per-point verdict theorems -/
+
+/-- C2 point `(4,4)`: GAP. Empty-unattainable by the strict
+bound; oracle-attained by the loop at threshold 4. -/
+theorem consumed_4_4_gap :
+    (∀ p, costFun (fun _ => false) p ≠ (4, 4))
+      ∧ costFun (fun k => decide (k < 3)) loopPair = (4, 4) :=
+  ⟨fun p => costFun_empty_ne_diag (by norm_num) p,
+   costFun_loop_oracle (by norm_num)⟩
+
+/-- C5 point `(2,9)`: GAP. Empty-unattainable by the bound
+`q > bits`; oracle-attained by the prec-wrapped loop search
+at bits 2 with threshold `8^2`. -/
+theorem consumed_2_9_gap :
+    (∀ p, costFun (fun _ => false) p ≠ (2, 9))
+      ∧ costFun (fun v => decide (v < 8 * 8)) (precWrapCode 8, 0)
+        = (2, 9) :=
+  ⟨fun p => costFun_empty_ne_of_gt (by norm_num),
+   costFun_precWrap_oracle 8⟩
+
+/-- T3 form: at bits 4, actions `t + 1` are oracle-attained
+for every `t` while empty actions are `< 4` or `= 1` at
+consumed 1; in particular `(4, 100)` is a GAP point. -/
+theorem consumed_T3_gap :
+    costFun (fun k => decide (k < 99)) (precWrapLoopCode 99, 0)
+      = (4, 100)
+  ∧ (∀ p, costFun (fun _ => false) p ≠ (4, 100)) :=
+  ⟨costFun_precWrapLoop_oracle 99,
+   fun p => costFun_empty_ne_of_gt (by norm_num)⟩
+
+/-! ## Finite assembly: a complete toy candidate at the
+consumed clock singling several surviving gap points.
+`Qb` is false exactly at `(0,1)`, `(2,9)`, `(4,4)`, `(4,16)`.
+This assembles at TOY grade only: `algCost` is the stipulated
+value-2 override (no consumed-grade algebraic evaluator is
+built here; `evalB2`'s Bool oracle cannot see value-2 answers,
+so `breakAlg` is not machine-grounded at this grade). The
+infinite/uniform version is obstructed by
+`qAttCons_not_bounded` above. -/
+
+def consQbMulti : Cost → Bool :=
+  fun c => if c = (0, 1) ∨ c = (2, 9) ∨ c = (4, 4) ∨ c = (4, 16)
+    then false else true
+
+theorem consQbMulti_true_of_ne {c : Cost}
+    (h1 : c ≠ (0, 1)) (h2 : c ≠ (2, 9)) (h3 : c ≠ (4, 4))
+    (h4 : c ≠ (4, 16)) : consQbMulti c = true := by
+  simp [consQbMulti, h1, h2, h3, h4]
+
+/-- TOY algebraic cost for the multi-point assembly:
+stipulated value-2 override at the loop pair. -/
+def algCostConsMulti : ((OCode × Nat) → Int) → (OCode × Nat) → Cost :=
+  fun At p =>
+    if At loopPair == 2 then (4, 16)
+    else costFun (fun k => At (OCode.query, k) = 1) p
+
+def consToyBaseMulti : ConsumedSlot where
+  oracleCost := costFun
+  algCost := algCostConsMulti
+  Qb := consQbMulti
+  f := (0, 1)
+  tm_consistent := fun _ _ => rfl
+  universal := by
+    intro p
+    show consQbMulti (costFun (fun _ => false) p) = true
+    apply consQbMulti_true_of_ne
+    · intro hcon
+      have hf : (costFun (fun _ => false) p).1 = 0 :=
+        congrArg Prod.fst hcon
+      change clockFun p = 0 at hf
+      have hpos := clockFun_pos p
+      omega
+    · exact fun h => consumed_2_9_gap.1 p h
+    · exact fun h => consumed_4_4_gap.1 p h
+    · exact fun h => costFun_empty_ne_of_gt (p := p) (by norm_num) h
+  hf_notQ := by simp [consQbMulti]
+  hf_cheap := by simp [bits, actions]
+  hf_nonzero := by simp
+  two_subU := ⟨loopPair, (OCode.zero, 0), by simp [loopPair, loopCode]⟩
+  cost_nonconstant_subU := by
+    refine ⟨loopPadPair 0, (OCode.zero, 0), ?_⟩
+    show costFun (fun _ => false) (loopPadPair 0)
+      ≠ costFun (fun _ => false) (OCode.zero, 0)
+    rw [costFun_loopPad_empty, costFun_zero_pair]
+    intro hcon
+    have hf := congrArg Prod.fst hcon
+    simp at hf
+  costA_bool := by
+    intro O p
+    show algCostConsMulti (fun a => if O a then (1 : Int) else 0) p
+      = costFun (fun k => O (OCode.query, k)) p
+    unfold algCostConsMulti
+    have hcond : ((fun a => if O a then (1 : Int) else 0) loopPair == 2)
+        = false := by
+      cases hO : O loopPair <;> simp [hO]
+    rw [if_neg (by simp [hcond] :
+      ¬ ((fun a => if O a then (1 : Int) else 0) loopPair == 2) = true)]
+    congr 1
+    funext k
+    cases hO : O (OCode.query, k) <;> simp [hO]
+
+/-- TOY complete consumed-clock candidate singling the finite
+false-set `{(0,1), (2,9), (4,4), (4,16)}`: machine-computed
+`costFun`, stipulated Qb singling and value-2 alg override.
+Bounded violators `N = 21`. This is a toy assembly, not a
+filler: the alg field is stipulated (see the section note). -/
+def consToyBarrierMulti : ConsumedBarrierSlot where
+  toConsumedSlot := consToyBaseMulti
+  breakRel := by
+    refine ⟨fun k => decide (k < 15), loopPair, ?_⟩
+    show consQbMulti (costFun (fun k => decide (k < 15)) loopPair) = false
+    rw [costFun_loop_oracle (by norm_num : 15 ≤ 15)]
+    simp [consQbMulti]
+  breakAlg := by
+    refine ⟨fun _ => 2, loopPair, ?_, ?_⟩
+    · intro a ha
+      rcases ha with h | h <;> norm_num at h
+    · show consQbMulti (algCostConsMulti (fun _ => 2) loopPair) = false
+      simp [algCostConsMulti, consQbMulti]
+  boundedViolators := by
+    refine ⟨21, ?_⟩
+    intro c hc
+    apply consQbMulti_true_of_ne
+    · intro hcon
+      subst hcon
+      simp only [bits, actions] at hc
+      omega
+    · intro hcon
+      subst hcon
+      simp only [bits, actions] at hc
+      omega
+    · intro hcon
+      subst hcon
+      simp only [bits, actions] at hc
+      omega
+    · intro hcon
+      subst hcon
+      simp only [bits, actions] at hc
+      omega
+
+#print axioms evalB2_queries_strict
+#print axioms costFun_empty_ne_diag
+#print axioms consumed_empty_3_2
+#print axioms consumed_empty_4_3
+#print axioms consumed_empty_5_3
+#print axioms exists_costFun_empty_zero
+#print axioms consumed_4_4_gap
+#print axioms consumed_2_9_gap
+#print axioms consToyBarrierMulti
+
 end ConsumedCandidateShadow
