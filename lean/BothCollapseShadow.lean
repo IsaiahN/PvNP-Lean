@@ -37,7 +37,11 @@ equation lemmas intrude), including the loop_collapse_06/07
 additions (`out0Val_spec`, `spine_depth_guard`, the `vBoundU`
 empty output bound replayed from SquaredBoundShadow sqbound_05,
 `sqCode_eval`, `comp_potential_obstruction`, `phiF_lt_altQ`,
-`phiF_altQ_conditional`); `phiF_lt_altQ` uses a disclosed
+`phiF_altQ_conditional`), including the loop_collapse_08 EB
+two-factor bound (`EBstep`/`EB`, `EB_mono_le`,
+`eval_empty_le_EB`, `tmCost_empty_le_EB`, `EB_sqCode_le`,
+`EB_rfindNest_ge`, `EB_rfindNest_crossing`), all kernel;
+`phiF_lt_altQ` uses a disclosed
 `set_option maxHeartbeats 400000`. This matches the disclosure
 pattern of CombinedClockShadow.
 -/
@@ -3031,6 +3035,628 @@ theorem phiF_altQ_conditional
     _ < altQ d := hlt
 
 
+
+/-! ## Path A item 2 (loop_collapse_08): two-factor guard-aware bound EB
+
+`EB F c x` is a fuel-recursive two-factor bound: the comp term
+takes min of the guard-range maximum of the outer code over
+inputs up to `vBoundU F cg x` and the input-independent `Bnd`
+bound; prec/rfind terms take maxima over guard-bounded inputs
+`z <= F`. Soundness (`eval_empty_le_EB`, next section) is by
+fuel induction with code induction inside, following the
+`query_bound_aux` pattern. The sqCode tower disposition:
+EB at sqCode is small (kernel `EB_sqCode_le`) because the
+comp min with Bnd (pair succ succ) = 5 kills the tower growth
+that refutes the plain (snd+2) potential; raw output magnitude
+is the wrong factor (sqCode queries are 0), guard-bounded
+inputs are the right ones. Conversely EB still overestimates
+through EBmaxOf at rfind levels: `EB_rfindNest_crossing`
+(kernel) shows EB at fuel 3d+4 for pair (rfindNest (3d+1)) zero
+is at least 3^(3d+1) > altQ d, so the EBmax form as defined is
+too weak for the altQ comparison; the corrected form must sum
+over actual step inputs (pair a j, j increasing) instead of
+taking EBmaxOf at each rfind step. -/
+
+def EBmaxOf (f : OCode → Nat → Nat) (c : OCode) : Nat → Nat
+  | 0 => f c 0
+  | B + 1 => max (EBmaxOf f c B) (f c (B + 1))
+
+theorem le_EBmaxOf {f : OCode → Nat → Nat} {c : OCode} {B z : Nat}
+    (hz : z ≤ B) : f c z ≤ EBmaxOf f c B := by
+  induction B generalizing z with
+  | zero =>
+    have hz0 : z = 0 := by omega
+    subst hz0
+    exact le_rfl
+  | succ B ih =>
+    by_cases hle : z ≤ B
+    · exact le_trans (ih hle) (le_max_left _ _)
+    · have hz1 : z = B + 1 := by omega
+      subst hz1
+      exact le_max_right _ _
+
+theorem EBmaxOf_mono_B {f : OCode → Nat → Nat} {c : OCode} {B B' : Nat}
+    (h : B ≤ B') : EBmaxOf f c B ≤ EBmaxOf f c B' := by
+  induction B', h using Nat.le_induction with
+  | base => exact le_rfl
+  | succ m _ ih => exact le_trans ih (le_max_left _ _)
+
+theorem EBmaxOf_mono_f {f g : OCode → Nat → Nat} {c : OCode}
+    (hfg : ∀ x, f c x ≤ g c x) (B : Nat) :
+    EBmaxOf f c B ≤ EBmaxOf g c B := by
+  induction B with
+  | zero => exact hfg 0
+  | succ B ih =>
+    simp only [EBmaxOf]
+    exact max_le_max ih (hfg (B + 1))
+
+theorem EBmaxOf_le {f : OCode → Nat → Nat} {c : OCode} {B M : Nat}
+    (h : ∀ z, z ≤ B → f c z ≤ M) : EBmaxOf f c B ≤ M := by
+  induction B with
+  | zero => exact h 0 le_rfl
+  | succ B ih =>
+    have h1 := ih (fun z hz => h z (by omega))
+    have h2 := h (B + 1) le_rfl
+    simp only [EBmaxOf]
+    omega
+
+/-- Max of a plain Nat-to-Nat function over inputs up to B;
+used inside EBstep where the recursive call is applied to a
+subcode (structural recursion needs full applications). -/
+def EBmaxOfC (g : Nat → Nat) : Nat → Nat
+  | 0 => g 0
+  | B + 1 => max (EBmaxOfC g B) (g (B + 1))
+
+theorem le_EBmaxOfC {g : Nat → Nat} {B z : Nat}
+    (hz : z ≤ B) : g z ≤ EBmaxOfC g B := by
+  induction B generalizing z with
+  | zero =>
+    have hz0 : z = 0 := by omega
+    subst hz0
+    exact le_rfl
+  | succ B ih =>
+    by_cases hle : z ≤ B
+    · exact le_trans (ih hle) (le_max_left _ _)
+    · have hz1 : z = B + 1 := by omega
+      subst hz1
+      exact le_max_right _ _
+
+theorem EBmaxOfC_mono_B {g : Nat → Nat} {B B' : Nat}
+    (h : B ≤ B') : EBmaxOfC g B ≤ EBmaxOfC g B' := by
+  induction B', h using Nat.le_induction with
+  | base => exact le_rfl
+  | succ m _ ih => exact le_trans ih (le_max_left _ _)
+
+theorem EBmaxOfC_mono_f {g h : Nat → Nat}
+    (hfg : ∀ x, g x ≤ h x) (B : Nat) :
+    EBmaxOfC g B ≤ EBmaxOfC h B := by
+  induction B with
+  | zero => exact hfg 0
+  | succ B ih =>
+    simp only [EBmaxOfC]
+    exact max_le_max ih (hfg (B + 1))
+
+theorem EBmaxOfC_le {g : Nat → Nat} {B M : Nat}
+    (h : ∀ z, z ≤ B → g z ≤ M) : EBmaxOfC g B ≤ M := by
+  induction B with
+  | zero => exact h 0 le_rfl
+  | succ B ih =>
+    have h1 := ih (fun z hz => h z (by omega))
+    have h2 := h (B + 1) le_rfl
+    simp only [EBmaxOfC]
+    omega
+
+/-- One fuel step of the two-factor bound, given the previous
+fuel's bound function `prev`. -/
+def EBstep (prev : OCode → Nat → Nat) (F : Nat) : OCode → Nat → Nat
+  | .zero, _ => 1
+  | .succ, _ => 1
+  | .left, _ => 1
+  | .right, _ => 1
+  | .query, _ => 1
+  | .pair cf cg, x => EBstep prev F cf x + EBstep prev F cg x
+  | .comp cf cg, x => EBstep prev F cg x
+      + min (EBmaxOfC (EBstep prev F cf) (vBoundU (F + 1) cg x))
+            (Bnd cf (F + 1))
+  | .prec cf cg, x => (x.unpair.2 + 2) * EBstep prev F cf x.unpair.1
+      + (x.unpair.2 + 1) * EBmaxOfC (EBstep prev F cg) F
+      + EBmaxOf prev (.prec cf cg) F
+  | .rfind' cf, _ => (Nat.sqrt (F + 1) + 2) * EBmaxOfC (EBstep prev F cf) F
+
+def EB : Nat → OCode → Nat → Nat
+  | 0 => fun _ _ => 0
+  | F + 1 => EBstep (EB F) F
+
+theorem EB_succ (F : Nat) (c : OCode) (x : Nat) :
+    EB (F + 1) c x = EBstep (EB F) F c x := rfl
+
+theorem EBstep_pair (prev : OCode → Nat → Nat) (F : Nat) (cf cg : OCode) (x : Nat) :
+    EBstep prev F (.pair cf cg) x = EBstep prev F cf x + EBstep prev F cg x := rfl
+
+theorem EBstep_comp (prev : OCode → Nat → Nat) (F : Nat) (cf cg : OCode) (x : Nat) :
+    EBstep prev F (.comp cf cg) x = EBstep prev F cg x
+      + min (EBmaxOfC (EBstep prev F cf) (vBoundU (F + 1) cg x)) (Bnd cf (F + 1)) := rfl
+
+theorem EBstep_prec (prev : OCode → Nat → Nat) (F : Nat) (cf cg : OCode) (x : Nat) :
+    EBstep prev F (.prec cf cg) x
+      = (x.unpair.2 + 2) * EBstep prev F cf x.unpair.1
+        + (x.unpair.2 + 1) * EBmaxOfC (EBstep prev F cg) F
+        + EBmaxOf prev (.prec cf cg) F := rfl
+
+theorem EBstep_rfind (prev : OCode → Nat → Nat) (F : Nat) (cf : OCode) (x : Nat) :
+    EBstep prev F (.rfind' cf) x
+      = (Nat.sqrt (F + 1) + 2) * EBmaxOfC (EBstep prev F cf) F := rfl
+
+theorem EBstep_leaf (prev : OCode → Nat → Nat) (F : Nat) (x : Nat) :
+    EBstep prev F .zero x = 1 ∧ EBstep prev F .succ x = 1 ∧
+    EBstep prev F .left x = 1 ∧ EBstep prev F .right x = 1 ∧
+    EBstep prev F .query x = 1 := ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem vBoundU_mono_F : ∀ {F F' : Nat}, F ≤ F' → ∀ (c : OCode) (B : Nat),
+    vBoundU F c B ≤ vBoundU F' c B := by
+  intro F F' hFF
+  intro c
+  induction c with
+  | zero => intro B; simp [vBoundU]
+  | succ => intro B; simp [vBoundU]
+  | left => intro B; simp only [vBoundU]; exact le_rfl
+  | right => intro B; simp only [vBoundU]; exact le_rfl
+  | query => intro B; simp [vBoundU]
+  | pair cf cg ihf ihg =>
+    intro B
+    simp only [vBoundU]
+    exact pair_mono_local (ihf B) (ihg B)
+  | comp cf cg ihf ihg =>
+    intro B
+    simp only [vBoundU]
+    exact le_trans (ihf (vBoundU F cg B))
+      ((vBoundU_mono F' cf) (ihg B))
+  | prec cf cg ihf ihg =>
+    intro B
+    simp only [vBoundU]
+    refine max_le_max ?_ ?_
+    · exact le_trans (ihf F) ((vBoundU_mono F' cf) hFF)
+    · exact le_trans (ihg F) ((vBoundU_mono F' cg) hFF)
+  | rfind' cf _ =>
+    intro B
+    simp only [vBoundU]
+    exact Nat.sqrt_le_sqrt hFF
+
+/-- EBstep is monotone in both the previous-fuel function and
+the fuel parameter. -/
+theorem EBstep_mono {f g : OCode → Nat → Nat} {F F' : Nat}
+    (hfg : ∀ c x, f c x ≤ g c x) (hFF : F ≤ F') :
+    ∀ (c : OCode) (x : Nat), EBstep f F c x ≤ EBstep g F' c x := by
+  intro c
+  induction c with
+  | zero => intro x; exact le_rfl
+  | succ => intro x; exact le_rfl
+  | left => intro x; exact le_rfl
+  | right => intro x; exact le_rfl
+  | query => intro x; exact le_rfl
+  | pair cf cg ihf ihg =>
+    intro x
+    rw [EBstep_pair, EBstep_pair]
+    exact Nat.add_le_add (ihf x) (ihg x)
+  | comp cf cg ihf ihg =>
+    intro x
+    rw [EBstep_comp, EBstep_comp]
+    refine Nat.add_le_add (ihg x) ?_
+    refine min_le_min ?_ (Bnd_mono cf (by omega))
+    refine le_trans (EBmaxOfC_mono_f (fun z => ihf z) _) ?_
+    · exact EBmaxOfC_mono_B (vBoundU_mono_F (by omega) cg x)
+  | prec cf cg ihf ihg =>
+    intro x
+    rw [EBstep_prec, EBstep_prec]
+    refine Nat.add_le_add (Nat.add_le_add ?_ ?_) ?_
+    · exact Nat.mul_le_mul_left _ (ihf x.unpair.1)
+    · refine Nat.mul_le_mul_left _ ?_
+      refine le_trans (EBmaxOfC_mono_f (fun z => ihg z) F) ?_
+      · exact EBmaxOfC_mono_B hFF
+    · exact le_trans (EBmaxOf_mono_f (fun x => hfg (.prec cf cg) x) F)
+        (EBmaxOf_mono_B hFF)
+  | rfind' cf ihf =>
+    intro x
+    rw [EBstep_rfind, EBstep_rfind]
+    refine Nat.mul_le_mul ?_ ?_
+    · exact Nat.add_le_add_right (Nat.sqrt_le_sqrt (by omega)) 2
+    · refine le_trans (EBmaxOfC_mono_f (fun z => ihf z) F) ?_
+      · exact EBmaxOfC_mono_B hFF
+
+theorem EB_mono_step : ∀ (F : Nat) (c : OCode) (x : Nat),
+    EB F c x ≤ EB (F + 1) c x := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro c x
+    rw [EB_succ (F + 1), EB_succ F]
+    exact EBstep_mono ihF (Nat.le_succ F) c x
+
+theorem EB_mono_le {F G : Nat} (h : F ≤ G) (c : OCode) (x : Nat) :
+    EB F c x ≤ EB G c x := by
+  induction G, h using Nat.le_induction with
+  | base => exact le_rfl
+  | succ m _ ih => exact le_trans ih (EB_mono_step m c x)
+
+/-- sqCode disposition for EB: the tower is small under EB
+because the comp min with Bnd (pair succ succ) = 5 bounds
+each squaring step, unlike the plain (snd+2) potential. -/
+theorem EB_sqCode_le : ∀ (k F : Nat), EB F (sqCode k) 0 ≤ 5 * (k + 1) := by
+  intro k
+  induction k with
+  | zero =>
+    intro F
+    cases F with
+    | zero => simp [EB]
+    | succ F =>
+      rw [EB_succ]
+      show EBstep (EB F) F .succ 0 ≤ 5 * (0 + 1)
+      simp only [EBstep]
+      omega
+  | succ k ih =>
+    intro F
+    cases F with
+    | zero => simp [EB]
+    | succ F =>
+      have hBnd5 : Bnd (.pair .succ .succ) (F + 1) = 3 := by
+        simp [Bnd, codeSize, rankR, rankP]
+      have hcomp : EB (F + 1) (sqCode (k + 1)) 0
+          = EBstep (EB F) F (sqCode k) 0
+            + min (EBmaxOfC (EBstep (EB F) F (.pair .succ .succ))
+                (vBoundU (F + 1) (sqCode k) 0))
+                (Bnd (.pair .succ .succ) (F + 1)) := rfl
+      rw [hcomp]
+      have h1 : EBstep (EB F) F (sqCode k) 0 ≤ 5 * (k + 1) := ih (F + 1)
+      have h2 : min (EBmaxOfC (EBstep (EB F) F (.pair .succ .succ))
+            (vBoundU (F + 1) (sqCode k) 0)) (Bnd (.pair .succ .succ) (F + 1))
+          ≤ 5 := by
+        rw [hBnd5]
+        exact le_trans (Nat.min_le_right _ _) (by norm_num)
+      omega
+
+def rfindNest : Nat → OCode
+  | 0 => .query
+  | d + 1 => .rfind' (rfindNest d)
+
+theorem codeSize_rfindNest : ∀ d, codeSize (rfindNest d) = d + 1 := by
+  intro d
+  induction d with
+  | zero => rfl
+  | succ d ih =>
+    rw [show rfindNest (d + 1) = .rfind' (rfindNest d) from rfl]
+    simp only [codeSize, ih]
+    omega
+
+theorem EB_rfind_step (G : Nat) (cf : OCode) (x : Nat) :
+    EB (G + 1) (.rfind' cf) x
+      = (Nat.sqrt (G + 1) + 2) * EBmaxOfC (EB (G + 1) cf) G := rfl
+
+/-- EB lower bound on nested rfind codes: EBmaxOf at each
+rfind level multiplies by (sqrt+2), so EB grows like
+(sqrt G)^depth. -/
+theorem EB_rfindNest_ge : ∀ (d : Nat), ∀ (G : Nat), d < G →
+    (Nat.sqrt (G - d) + 2) ^ d ≤ EB G (rfindNest d) 0 := by
+  intro d
+  induction d with
+  | zero =>
+    intro G hG
+    cases G with
+    | zero => omega
+    | succ G =>
+      show (Nat.sqrt (G + 1 - 0) + 2) ^ 0 ≤ EB (G + 1) .query 0
+      rw [EB_succ]
+      simp [EBstep]
+  | succ d ih =>
+    intro G hG
+    cases G with
+    | zero => omega
+    | succ G =>
+      have hdG : d < G + 1 := by omega
+      have hih := ih (G + 1) hdG
+      have hstep : EB (G + 1) (rfindNest (d + 1)) 0
+          = (Nat.sqrt (G + 1) + 2) * EBmaxOfC (EB (G + 1) (rfindNest d)) G :=
+        EB_rfind_step G (rfindNest d) 0
+      rw [hstep]
+      have hmax : EB (G + 1) (rfindNest d) 0
+          ≤ EBmaxOfC (EB (G + 1) (rfindNest d)) G :=
+        le_EBmaxOfC (Nat.zero_le G)
+      have hgoal : (Nat.sqrt (G + 1 - (d + 1)) + 2) ^ (d + 1)
+          ≤ EB (G + 1) (rfindNest d) 0 * (Nat.sqrt (G + 1) + 2) := by
+        have hsub_eq : G + 1 - (d + 1) = G - d := by omega
+        rw [hsub_eq, pow_succ]
+        refine Nat.mul_le_mul ?_ ?_
+        · refine le_trans ?_ hih
+          exact Nat.pow_le_pow_left
+            (Nat.add_le_add_right (Nat.sqrt_le_sqrt (by omega)) 2) d
+        · exact Nat.add_le_add_right (Nat.sqrt_le_sqrt (by omega)) 2
+      refine le_trans hgoal ?_
+      have hmul := Nat.mul_le_mul_right (Nat.sqrt (G + 1) + 2) hmax
+      exact le_trans hmul (le_of_eq (mul_comm _ _))
+
+/-- EB crossing instance: at fuel 3d+4 (the product clock
+value of a size-(3d+4) code at input 0), EB for
+pair (rfindNest (3d+1)) zero exceeds altQ d for all d >= 1.
+So the EBmaxOf form of the two-factor bound is too weak to
+decide GAP-PERSISTS; this is a statement about the bound
+form, not about actual empty query counts. -/
+theorem EB_rfindNest_crossing : ∀ d, 1 ≤ d →
+    altQ d < EB (3 * d + 4) (.pair (rfindNest (3 * d + 1)) .zero) 0 := by
+  intro d hd
+  have hpair : EB (3 * d + 4) (.pair (rfindNest (3 * d + 1)) .zero) 0
+      = EB (3 * d + 4) (rfindNest (3 * d + 1)) 0 + EB (3 * d + 4) .zero 0 := rfl
+  have hge := EB_rfindNest_ge (3 * d + 1) (3 * d + 4) (by omega)
+  have hsub3 : 3 * d + 4 - (3 * d + 1) = 3 := by omega
+  rw [hsub3] at hge
+  have h1le : 1 ≤ Nat.sqrt 3 := Nat.le_sqrt.mpr (by norm_num)
+  have h3le : 3 ^ (3 * d + 1) ≤ (Nat.sqrt 3 + 2) ^ (3 * d + 1) :=
+    Nat.pow_le_pow_left (by omega) _
+  have h27 : 27 * 3 ^ d ≤ 3 ^ (3 * d + 1) := by
+    have hexp : 3 * d + 1 = d + (2 * d + 1) := by ring
+    have hpow : (3 : Nat) ^ 3 ≤ 3 ^ (2 * d + 1) :=
+      Nat.pow_le_pow_right (by norm_num) (by omega)
+    calc 27 * 3 ^ d = 3 ^ 3 * 3 ^ d := by norm_num
+      _ ≤ 3 ^ (2 * d + 1) * 3 ^ d := Nat.mul_le_mul_right _ hpow
+      _ = 3 ^ (3 * d + 1) := by
+          rw [← pow_add]
+          congr 1
+          ring
+  have halt : altQ d < 3 ^ (3 * d + 1) := by
+    have h2 := altQ_eq d
+    omega
+  have hle1 : 3 ^ (3 * d + 1) ≤ EB (3 * d + 4) (rfindNest (3 * d + 1)) 0 :=
+    le_trans h3le hge
+  rw [hpair]
+  exact lt_of_lt_of_le halt (le_trans hle1 (Nat.le_add_right _ _))
+
+
+
+/-! ## EB soundness (loop_collapse_08)
+
+`eval_empty_le_EB_aux`: every successful empty evaluation at
+fuel G <= F has query count at most EB G. Proof by induction
+on F (fuel bound), with code induction at the top fuel:
+prec recursion and rfind recursion are bounded by the IH at
+smaller fuel; sibling subcalls by the code IH; comp outer
+calls by EBmaxOfC over the vBoundU range and by Bnd (the min
+in EBstep), prec cg calls by EBmaxOfC over guard inputs
+<= F. -/
+
+theorem eval_empty_le_EB_aux : ∀ F : Nat, ∀ G : Nat, G ≤ F →
+    ∀ (c : OCode) (x y q : Nat),
+      OEvalnQ (fun _ => false) G c x = some (y, q) → q ≤ EB G c x := by
+  intro F
+  induction F with
+  | zero =>
+    intro G hG c x y q h
+    have hG0 : G = 0 := by omega
+    subst hG0
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro G hG c
+    by_cases hGF : G ≤ F
+    · exact ihF G hGF c
+    · have hGeq : G = F + 1 := by omega
+      subst hGeq
+      induction c with
+      | zero =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [EB_succ, (EBstep_leaf (EB F) F x).1]
+        exact Nat.zero_le 1
+      | succ =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [EB_succ, (EBstep_leaf (EB F) F x).2.1]
+        exact Nat.zero_le 1
+      | left =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [EB_succ, (EBstep_leaf (EB F) F x).2.2.1]
+        exact Nat.zero_le 1
+      | right =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [EB_succ, (EBstep_leaf (EB F) F x).2.2.2.1]
+        exact Nat.zero_le 1
+      | query =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨_, rfl⟩ := h
+        rw [EB_succ, (EBstep_leaf (EB F) F x).2.2.2.2]
+      | pair cf cg ihf ihg =>
+        intro x y q h
+        by_cases hx : x ≤ F
+        · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+          | none => simp [OEvalnQ, hx, hf] at h
+          | some pf =>
+            cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+            | none => simp [OEvalnQ, hx, hf, hg] at h
+            | some pg =>
+              obtain ⟨yf, qf⟩ := pf
+              obtain ⟨yg, qg⟩ := pg
+              simp [OEvalnQ, hx, hf, hg] at h
+              obtain ⟨rfl, rfl⟩ := h
+              rw [EB_succ, EBstep_pair]
+              exact Nat.add_le_add (ihf x yf qf hf) (ihg x yg qg hg)
+        · simp [OEvalnQ, hx] at h
+      | comp cf cg ihf ihg =>
+        intro x y q h
+        by_cases hx : x ≤ F
+        · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hg] at h
+          | some pg =>
+            obtain ⟨yg, qg⟩ := pg
+            cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+            | none => simp [OEvalnQ, hx, hg, hf] at h
+            | some pf =>
+              obtain ⟨yf, qf⟩ := pf
+              simp [OEvalnQ, hx, hg, hf] at h
+              obtain ⟨rfl, rfl⟩ := h
+              rw [EB_succ, EBstep_comp]
+              refine Nat.add_le_add (ihg x yg qg hg) ?_
+              have h1 : qf ≤ EBmaxOfC (EBstep (EB F) F cf)
+                  (vBoundU (F + 1) cg x) :=
+                le_trans (ihf yg yf qf hf)
+                  (le_EBmaxOfC (eval_empty_output_le_vBoundU (F + 1) cg x yg qg hg))
+              have h2 : qf ≤ Bnd cf (F + 1) :=
+                query_bound_prod _ _ _ _ _ _ hf
+              exact le_min h1 h2
+        · simp [OEvalnQ, hx] at h
+      | prec cf cg ihf ihg =>
+        intro x y q h
+        obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+          ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+        by_cases hx : Nat.pair a m ≤ F
+        · cases m with
+          | zero =>
+            cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+            | none => simp [OEvalnQ, hx, hf] at h
+            | some pf =>
+              obtain ⟨yf, qb⟩ := pf
+              simp [OEvalnQ, hx, hf] at h
+              obtain ⟨rfl, rfl⟩ := h
+              have hqb : qb ≤ EBstep (EB F) F cf a := ihf a yf qb hf
+              have hun1 : (Nat.pair a 0).unpair.1 = a := by rw [Nat.unpair_pair]
+              have hun2 : (Nat.pair a 0).unpair.2 = 0 := by rw [Nat.unpair_pair]
+              rw [EB_succ, EBstep_prec, hun1, hun2]
+              omega
+          | succ m =>
+            cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+            | none => simp [OEvalnQ, hx, hf] at h
+            | some pf =>
+              obtain ⟨yf, qb⟩ := pf
+              cases hrec : OEvalnQ (fun _ => false) F (.prec cf cg)
+                  (Nat.pair a m) with
+              | none => simp [OEvalnQ, hx, hf, hrec] at h
+              | some pr =>
+                obtain ⟨i, qi⟩ := pr
+                cases hg : OEvalnQ (fun _ => false) (F + 1) cg
+                    (Nat.pair a (Nat.pair m i)) with
+                | none => simp [OEvalnQ, hx, hf, hrec, hg] at h
+                | some pg =>
+                  obtain ⟨z, qz⟩ := pg
+                  simp [OEvalnQ, hx, hf, hrec, hg] at h
+                  obtain ⟨rfl, rfl⟩ := h
+                  have hqb : qb ≤ EBstep (EB F) F cf a := ihf a yf qb hf
+                  have hqi1 : qi ≤ EB F (.prec cf cg) (Nat.pair a m) :=
+                    ihF F le_rfl (.prec cf cg) (Nat.pair a m) i qi hrec
+                  have hpairle : Nat.pair a m ≤ F :=
+                    le_trans (pair_mono_local (le_refl a) (Nat.le_succ m)) hx
+                  have hqi : qi ≤ EBmaxOf (EB F) (.prec cf cg) F :=
+                    le_trans hqi1 (le_EBmaxOf hpairle)
+                  have hqz : qz ≤ EBmaxOfC (EBstep (EB F) F cg) F :=
+                    le_trans (ihg _ z qz hg)
+                      (le_EBmaxOfC (eval_succ_guard_local hg))
+                  have hun1 : (Nat.pair a (m + 1)).unpair.1 = a := by
+                    rw [Nat.unpair_pair]
+                  have hun2 : (Nat.pair a (m + 1)).unpair.2 = m + 1 := by
+                    rw [Nat.unpair_pair]
+                  rw [EB_succ, EBstep_prec, hun1, hun2]
+                  have hm1 : EBstep (EB F) F cf a
+                      ≤ (m + 1 + 2) * EBstep (EB F) F cf a :=
+                    Nat.le_mul_of_pos_left _ (by omega)
+                  have hm2 : EBmaxOfC (EBstep (EB F) F cg) F
+                      ≤ (m + 1 + 1) * EBmaxOfC (EBstep (EB F) F cg) F :=
+                    Nat.le_mul_of_pos_left _ (by omega)
+                  omega
+        · simp [OEvalnQ, hx] at h
+      | rfind' cf ihf =>
+        intro x y q h
+        obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+          ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+        have aux : ∀ (G : Nat), G ≤ F + 1 → ∀ (a m res qr : Nat),
+            OEvalnQ (fun _ => false) G (.rfind' cf) (Nat.pair a m)
+              = some (res, qr) →
+            m ≤ res ∧ res ≤ Nat.sqrt (F + 1)
+              ∧ qr ≤ (res + 1 - m) * EBmaxOfC (EB (F + 1) cf) F := by
+          intro G
+          induction G with
+          | zero =>
+            intro _ a m res qr h
+            simp [OEvalnQ] at h
+          | succ G ihG =>
+            intro hG a m res qr h
+            have hcfb : ∀ (z yv qv : Nat),
+                OEvalnQ (fun _ => false) (G + 1) cf z = some (yv, qv) →
+                qv ≤ EBmaxOfC (EB (F + 1) cf) F := by
+              intro z yv qv hz
+              have hzle : z ≤ F :=
+                le_trans (eval_succ_guard_local hz) (by omega)
+              refine le_trans ?_ (le_EBmaxOfC hzle)
+              by_cases hle : G + 1 ≤ F
+              · exact le_trans (ihF (G + 1) hle cf z yv qv hz)
+                  (EB_mono_le (by omega) cf z)
+              · have hGF : G = F := by omega
+                subst hGF
+                exact ihf z yv qv hz
+            by_cases hx2 : Nat.pair a m ≤ G
+            · cases hf : OEvalnQ (fun _ => false) (G + 1) cf (Nat.pair a m) with
+              | none => simp [OEvalnQ, hx2, hf] at h
+              | some pf =>
+                obtain ⟨yv, qx⟩ := pf
+                have hqx := hcfb _ _ _ hf
+                by_cases hy : yv = 0
+                · simp [OEvalnQ, hx2, hf, hy] at h
+                  obtain ⟨rfl, rfl⟩ := h
+                  refine ⟨le_rfl, ?_, ?_⟩
+                  · exact Nat.le_sqrt.mpr
+                      (le_trans (sq_le_pair_right a m) (by omega))
+                  · have e1 : m + 1 - m = 1 := by omega
+                    rw [e1, one_mul]
+                    exact hqx
+                · cases hrec : OEvalnQ (fun _ => false) G (.rfind' cf)
+                      (Nat.pair a (m + 1)) with
+                  | none => simp [OEvalnQ, hx2, hf, hy, hrec] at h
+                  | some pr =>
+                    obtain ⟨res2, qr2⟩ := pr
+                    simp [OEvalnQ, hx2, hf, hy, hrec] at h
+                    obtain ⟨h1, h2⟩ := h
+                    subst h1
+                    rw [← h2]
+                    obtain ⟨hmle, hresle, hqr⟩ :=
+                      ihG (by omega) a (m + 1) res2 qr2 hrec
+                    refine ⟨by omega, hresle, ?_⟩
+                    have e1 : res2 + 1 - (m + 1) = res2 - m := by omega
+                    rw [e1] at hqr
+                    have e2 : res2 + 1 - m = (res2 - m) + 1 := by omega
+                    calc qx + qr2
+                        ≤ EBmaxOfC (EB (F + 1) cf) F
+                          + (res2 - m) * EBmaxOfC (EB (F + 1) cf) F :=
+                        Nat.add_le_add hqx hqr
+                      _ = (res2 + 1 - m) * EBmaxOfC (EB (F + 1) cf) F := by
+                          rw [e2]; ring
+            · simp [OEvalnQ, hx2] at h
+        obtain ⟨hmle, hresle, hqr⟩ := aux (F + 1) le_rfl a m y q h
+        rw [EB_succ, EBstep_rfind]
+        refine le_trans hqr ?_
+        exact Nat.mul_le_mul_right _ (by omega)
+
+theorem eval_empty_le_EB (F : Nat) (c : OCode) (x y q : Nat)
+    (h : OEvalnQ (fun _ => false) F c x = some (y, q)) :
+    q ≤ EB F c x :=
+  eval_empty_le_EB_aux F F le_rfl c x y q h
+
+theorem tmCost_empty_le_EB (F : Nat) (c : OCode) (x q : Nat)
+    (h : tmCost (fun _ => false) F c x = (F, q)) :
+    q ≤ EB F c x := by
+  cases he : OEvalnQ (fun _ => false) F c x with
+  | none =>
+    simp [tmCost, he] at h
+    omega
+  | some p =>
+    obtain ⟨y, q'⟩ := p
+    simp [tmCost, he] at h
+    obtain ⟨-, rfl⟩ := h
+    exact eval_empty_le_EB F c x y q he
+
+
 #print axioms prodK16_oracle
 #print axioms prodK16_oracleAttains
 #print axioms prodK24_oracle
@@ -3079,6 +3705,13 @@ theorem phiF_altQ_conditional
 #print axioms comp_potential_obstruction
 #print axioms phiF_lt_altQ
 #print axioms phiF_altQ_conditional
+
+#print axioms eval_empty_output_le_vBoundU
+#print axioms EB_sqCode_le
+#print axioms EB_rfindNest_crossing
+
+#print axioms eval_empty_le_EB
+#print axioms tmCost_empty_le_EB
 
 end BothCollapseShadow
 
