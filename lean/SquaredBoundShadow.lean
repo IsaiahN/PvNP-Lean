@@ -40,7 +40,11 @@ composition lemmas (`prec_right_query_empty`,
 proof of `empty_hitting_long`, and (loop sqbound_08) the
 coordinate representation lemma `eval_value_determined` for
 straight-line (prec/rfind'-free) codes via iterated unpair
-paths (`pathVal`, `coordDepth`, `straightB`).
+paths (`pathVal`, `coordDepth`, `straightB`), and (loop
+sqbound_09) Nat.pair fiber/block geometry with succ-transition
+lemmas (`fst_unpair_eq_iff`, `snd_unpair_eq_iff`,
+`max_unpair_eq_iff`, `unpair_succ_*`,
+`candidate_pair_bound_ge_k_sq`).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized):
 the native theorems are exactly:
@@ -3208,6 +3212,198 @@ theorem coordDepth_pair_le (cf cg : OCode) :
     coordDepth cg ≤ coordDepth (.pair cf cg) := by
   simp [coordDepth]
 
+/-! ## Nat.pair fiber geometry and succ transitions
+
+With the max-block pairing (`pair a b = b*b+a` if `a < b`, else
+`a*a+a+b`), the fiber of the first unpair component over `a`
+splits into an interval `{a*a+a+b : b <= a}` and a discrete set
+`{b*b+a : b > a}`; the second-component fiber over `b` splits
+dually. The max-block `{j : max (fst (unpair j)) (snd (unpair
+j)) = t}` is the interval `[t*t, t*t+2*t]`. Successor
+transitions on unpair coordinates are: in the first part of a
+block (`fst < snd`, not at its end) `fst` increments; at the
+block midpoint (`fst + 1 = snd`) it wraps to `(snd, 0)`; in the
+second part (`snd < fst`) `snd` increments; at the diagonal
+(`fst = snd`) it wraps to the next block `(0, fst+1)`. These
+are the coordinate transitions used by the block-coordinate
+hitting analysis; no general simultaneous-hit bound is proved
+from them here (see loop_sqbound_09). -/
+
+theorem fst_unpair_eq_iff {j a : Nat} :
+    j.unpair.1 = a ↔
+      (∃ b ≤ a, j = a * a + a + b) ∨ (∃ b, a < b ∧ j = b * b + a) := by
+  constructor
+  · intro h
+    obtain ⟨b, hb2⟩ : ∃ b, j.unpair.2 = b := ⟨j.unpair.2, rfl⟩
+    have hpair : Nat.pair a b = j := by
+      have h0 := Nat.pair_unpair j
+      rw [h, hb2] at h0
+      exact h0
+    by_cases hb : a < b
+    · right
+      refine ⟨b, hb, ?_⟩
+      rw [← hpair, pair_eq, if_pos hb]
+    · left
+      refine ⟨b, by omega, ?_⟩
+      rw [← hpair, pair_eq, if_neg hb]
+  · rintro (⟨b, hb, rfl⟩ | ⟨b, hb, rfl⟩)
+    · have h1 : Nat.pair a b = a * a + a + b := by
+        rw [pair_eq]
+        simp [show ¬ a < b by omega]
+      rw [← h1, Nat.unpair_pair]
+    · have h1 : Nat.pair a b = b * b + a := by
+        rw [pair_eq]
+        simp [hb]
+      rw [← h1, Nat.unpair_pair]
+
+theorem snd_unpair_eq_iff {j b : Nat} :
+    j.unpair.2 = b ↔
+      (∃ a < b, j = b * b + a) ∨ (∃ a, b ≤ a ∧ j = a * a + a + b) := by
+  constructor
+  · intro h
+    obtain ⟨a, ha1⟩ : ∃ a, j.unpair.1 = a := ⟨j.unpair.1, rfl⟩
+    have hpair : Nat.pair a b = j := by
+      have h0 := Nat.pair_unpair j
+      rw [ha1, h] at h0
+      exact h0
+    by_cases ha : a < b
+    · left
+      refine ⟨a, ha, ?_⟩
+      rw [← hpair, pair_eq, if_pos ha]
+    · right
+      refine ⟨a, by omega, ?_⟩
+      rw [← hpair, pair_eq, if_neg ha]
+  · rintro (⟨a, ha, rfl⟩ | ⟨a, ha, rfl⟩)
+    · have h1 : Nat.pair a b = b * b + a := by
+        rw [pair_eq]
+        simp [ha]
+      rw [← h1, Nat.unpair_pair]
+    · have h1 : Nat.pair a b = a * a + a + b := by
+        rw [pair_eq]
+        simp [show ¬ a < b by omega]
+      rw [← h1, Nat.unpair_pair]
+
+theorem max_unpair_eq_iff {j t : Nat} :
+    max j.unpair.1 j.unpair.2 = t ↔ t * t ≤ j ∧ j ≤ t * t + 2 * t := by
+  have hge : max j.unpair.1 j.unpair.2 * max j.unpair.1 j.unpair.2 ≤ j := by
+    by_cases h : j.unpair.1 ≤ j.unpair.2
+    · have hmax : max j.unpair.1 j.unpair.2 = j.unpair.2 :=
+        Nat.max_eq_right h
+      rw [hmax]
+      have h1 := sq_snd_le_pair j.unpair.1 j.unpair.2
+      rwa [Nat.pair_unpair] at h1
+    · have hmax : max j.unpair.1 j.unpair.2 = j.unpair.1 :=
+        Nat.max_eq_left (by omega)
+      rw [hmax]
+      have h1 := sq_fst_le_pair j.unpair.1 j.unpair.2
+      rwa [Nat.pair_unpair] at h1
+  have hle : j ≤ max j.unpair.1 j.unpair.2 * max j.unpair.1 j.unpair.2
+      + 2 * max j.unpair.1 j.unpair.2 := by
+    have hpair : Nat.pair j.unpair.1 j.unpair.2 = j := Nat.pair_unpair j
+    rw [pair_eq] at hpair
+    split_ifs at hpair with h1
+    · have hmax : max j.unpair.1 j.unpair.2 = j.unpair.2 :=
+        Nat.max_eq_right (by omega)
+      rw [hmax]
+      omega
+    · have hmax : max j.unpair.1 j.unpair.2 = j.unpair.1 :=
+        Nat.max_eq_left (by omega)
+      rw [hmax]
+      omega
+  constructor
+  · intro h
+    rw [h] at hge hle
+    exact ⟨hge, hle⟩
+  · rintro ⟨h1, h2⟩
+    have hle2 : max j.unpair.1 j.unpair.2 ≤ t := by
+      by_contra hcon
+      have hgt : t + 1 ≤ max j.unpair.1 j.unpair.2 := by omega
+      have hsq : (t + 1) * (t + 1)
+          ≤ max j.unpair.1 j.unpair.2 * max j.unpair.1 j.unpair.2 :=
+        Nat.mul_le_mul hgt hgt
+      have : t * t + 2 * t + 1 ≤ j := by
+        have hexp : (t + 1) * (t + 1) = t * t + 2 * t + 1 := by ring
+        omega
+      omega
+    have hge2 : t ≤ max j.unpair.1 j.unpair.2 := by
+      by_contra hcon
+      have hlt : max j.unpair.1 j.unpair.2 ≤ t - 1 := by omega
+      have hsq : max j.unpair.1 j.unpair.2 * max j.unpair.1 j.unpair.2
+          + 2 * max j.unpair.1 j.unpair.2 < t * t := by
+        by_cases ht0 : t = 0
+        · omega
+        · have h1 : max j.unpair.1 j.unpair.2 + 1 ≤ t := by omega
+          have h2 : (max j.unpair.1 j.unpair.2 + 1)
+              * (max j.unpair.1 j.unpair.2 + 1) ≤ t * t :=
+            Nat.mul_le_mul h1 h1
+          have hexp : (max j.unpair.1 j.unpair.2 + 1)
+              * (max j.unpair.1 j.unpair.2 + 1)
+              = max j.unpair.1 j.unpair.2 * max j.unpair.1 j.unpair.2
+                + 2 * max j.unpair.1 j.unpair.2 + 1 := by ring
+          omega
+      omega
+    omega
+
+theorem unpair_succ_fst_lt {u s : Nat} (h : u + 1 < s) :
+    (Nat.pair u s + 1).unpair = (u + 1, s) := by
+  have h1 : Nat.pair u s + 1 = Nat.pair (u + 1) s := by
+    rw [pair_eq, pair_eq]
+    simp [h, show u < s by omega]
+    ring
+  rw [h1, Nat.unpair_pair]
+
+theorem unpair_succ_fst_eq_pred {u s : Nat} (h : u + 1 = s) :
+    (Nat.pair u s + 1).unpair = (s, 0) := by
+  have h1 : Nat.pair u s + 1 = Nat.pair s 0 := by
+    rw [pair_eq, pair_eq]
+    have hlt : u < s := by omega
+    simp [hlt, show ¬ s < 0 by omega]
+    omega
+  rw [h1, Nat.unpair_pair]
+
+theorem unpair_succ_snd_lt {u s : Nat} (h : s < u) :
+    (Nat.pair u s + 1).unpair = (u, s + 1) := by
+  have h1 : Nat.pair u s + 1 = Nat.pair u (s + 1) := by
+    rw [pair_eq, pair_eq]
+    have h1' : ¬ u < s := by omega
+    have h2' : ¬ u < s + 1 := by omega
+    simp [h1', h2']
+    ring
+  rw [h1, Nat.unpair_pair]
+
+theorem unpair_succ_diag {u : Nat} :
+    (Nat.pair u u + 1).unpair = (0, u + 1) := by
+  have h1 : Nat.pair u u + 1 = Nat.pair 0 (u + 1) := by
+    rw [pair_eq, pair_eq]
+    have h1' : ¬ u < u := by omega
+    have h2' : 0 < u + 1 := by omega
+    simp [h1', h2']
+    ring
+  rw [h1, Nat.unpair_pair]
+
+/-- Units translation for the candidate pair bound: at clock
+representations with search start `m <= sqrt k` and depth
+`D >= 2`, the candidate `(sqrt m + D + sqrt k + 2)^(2^D)` is
+already at least `k^2` (before any per-step query factor), hence
+at least the gadget value `M(M+1)/2+1` scale `k^2/2` up to the
+constant comparison in loop_sqbound_09: the candidate bound
+cannot separate at depth `>= 2`. -/
+theorem candidate_pair_bound_ge_k_sq (k : Nat) (hk : 4 ≤ k) :
+    k * k ≤ (Nat.sqrt k + 2) ^ 4 := by
+  have h1 : k < (Nat.sqrt k + 1) * (Nat.sqrt k + 1) := by
+    have h := Nat.lt_succ_sqrt k
+    simpa [Nat.succ_eq_add_one] using h
+  have h2 : (Nat.sqrt k + 1) * (Nat.sqrt k + 1)
+      ≤ (Nat.sqrt k + 2) * (Nat.sqrt k + 2) :=
+    Nat.mul_le_mul (by omega) (by omega)
+  have h3 : k * k ≤ ((Nat.sqrt k + 2) * (Nat.sqrt k + 2))
+      * ((Nat.sqrt k + 2) * (Nat.sqrt k + 2)) :=
+    Nat.mul_le_mul (by omega) (by omega)
+  have h4 : ((Nat.sqrt k + 2) * (Nat.sqrt k + 2))
+      * ((Nat.sqrt k + 2) * (Nat.sqrt k + 2)) = (Nat.sqrt k + 2) ^ 4 := by
+    ring
+  omega
+
 #print axioms query_bound
 #print axioms tmCost_query_bound
 #print axioms conjBound_false_sq1
@@ -3254,5 +3450,14 @@ theorem coordDepth_pair_le (cf cg : OCode) :
 
 #print axioms eval_value_determined
 #print axioms coordDepth_pair_le
+
+#print axioms fst_unpair_eq_iff
+#print axioms snd_unpair_eq_iff
+#print axioms max_unpair_eq_iff
+#print axioms unpair_succ_fst_lt
+#print axioms unpair_succ_fst_eq_pred
+#print axioms unpair_succ_snd_lt
+#print axioms unpair_succ_diag
+#print axioms candidate_pair_bound_ge_k_sq
 
 end SquaredBoundShadow
