@@ -10,8 +10,11 @@ means, for this file:
 * no instance is constructed — no concrete `Alg`, no constant cost
   function, no toy filler of any kind;
 * every theorem is proved from the structure fields alone, for an
-  arbitrary slot satisfying them, and axiom-audited below
-  (target: no `sorryAx`, no choice; observed: none / `propext` only);
+  arbitrary slot satisfying them, and axiom-audited below (0 `sorryAx`
+  everywhere; §§0-10 core theorems: no axioms or `propext` only;
+  §§11-12 evaluation/transfer lemmas: the project-standard trio
+  `[propext, Classical.choice, Quot.sound]`, inherited from the
+  equation lemmas of the fuel-recursive evaluator);
 * anti-trivialization fields (two distinct algorithms, nonconstant
   cost) are part of the structure, so the constant-cost and
   empty/singleton tricks cannot instantiate it;
@@ -462,7 +465,262 @@ theorem code_all :
 
 end CodeBarrierSlot
 
-/-! ## Axiom audit (full kernel grade: no sorryAx, no choice) -/
+/-! ## 11. TM-transition grade: fuel-bounded oracle evaluation over codes
+
+`OCode` mirrors Mathlib's `Nat.Partrec.Code` constructors and adds one:
+`query`, answered by a Boolean oracle `O : Nat → Bool`. `OEvalnQ` mirrors
+`Nat.Partrec.Code.evaln` clause for clause, returning `(output, queries)`
+so both currencies are measured by the evaluation itself: fuel bound is
+the clock, the second component counts oracle queries. This is
+code-transition grade (still not tape-TM grade; that step remains named
+below). The transfer lemma: codes with no `query` constructor (the image
+of `embed`) evaluate independently of the oracle, so §9's behavior
+functions restrict correctly to ordinary machine codes. -/
+
+inductive OCode where
+  | zero | succ | left | right | query
+  | pair (cf cg : OCode)
+  | comp (cf cg : OCode)
+  | prec (cf cg : OCode)
+  | rfind' (cf : OCode)
+
+namespace OCode
+
+def embed : Nat.Partrec.Code → OCode
+  | .zero => .zero
+  | .succ => .succ
+  | .left => .left
+  | .right => .right
+  | .pair cf cg => .pair (embed cf) (embed cg)
+  | .comp cf cg => .comp (embed cf) (embed cg)
+  | .prec cf cg => .prec (embed cf) (embed cg)
+  | .rfind' cf => .rfind' (embed cf)
+
+end OCode
+
+/-- Fuel-bounded oracle evaluation of an `OCode`, returning the output
+and the number of oracle queries made. Mirrors `Nat.Partrec.Code.evaln`. -/
+def OEvalnQ (O : Nat → Bool) : Nat → OCode → Nat → Option (Nat × Nat)
+  | 0, _ => fun _ => Option.none
+  | k + 1, .zero => fun n => do
+    guard (n ≤ k)
+    return (0, 0)
+  | k + 1, .succ => fun n => do
+    guard (n ≤ k)
+    return (Nat.succ n, 0)
+  | k + 1, .left => fun n => do
+    guard (n ≤ k)
+    return (n.unpair.1, 0)
+  | k + 1, .right => fun n => do
+    guard (n ≤ k)
+    return (n.unpair.2, 0)
+  | k + 1, .query => fun n => do
+    guard (n ≤ k)
+    return (if O n then 1 else 0, 1)
+  | k + 1, .pair cf cg => fun n => do
+    guard (n ≤ k)
+    let (x, qx) ← OEvalnQ O (k + 1) cf n
+    let (y, qy) ← OEvalnQ O (k + 1) cg n
+    return (Nat.pair x y, qx + qy)
+  | k + 1, .comp cf cg => fun n => do
+    guard (n ≤ k)
+    let (x, qx) ← OEvalnQ O (k + 1) cg n
+    let (y, qy) ← OEvalnQ O (k + 1) cf x
+    return (y, qx + qy)
+  | k + 1, .prec cf cg => fun n => do
+    guard (n ≤ k)
+    n.unpaired fun a m =>
+      m.casesOn (OEvalnQ O (k + 1) cf a) fun y => do
+        let (_base, qb) ← OEvalnQ O (k + 1) cf a
+        let (i, qi) ← OEvalnQ O k (.prec cf cg) (Nat.pair a y)
+        let (z, qz) ← OEvalnQ O (k + 1) cg (Nat.pair a (Nat.pair y i))
+        return (z, qb + qi + qz)
+  | k + 1, .rfind' cf => fun n => do
+    guard (n ≤ k)
+    n.unpaired fun a m => do
+      let (x, qx) ← OEvalnQ O (k + 1) cf (Nat.pair a m)
+      if x = 0 then
+        return (m, qx)
+      else do
+        let (res, qr) ← OEvalnQ O k (.rfind' cf) (Nat.pair a (m + 1))
+        return (res, qx + qr)
+
+/-- Transfer lemma: query-free codes (the image of `embed`) evaluate
+independently of the oracle. This is the TM-grade restriction of §9:
+ordinary codes are the oracle-independent machines. -/
+theorem embed_eval_independent :
+    ∀ (k : Nat) (c : Nat.Partrec.Code) (n : Nat) (O1 O2 : Nat → Bool),
+      OEvalnQ O1 k (OCode.embed c) n = OEvalnQ O2 k (OCode.embed c) n := by
+  intro k
+  induction k with
+  | zero => intro c n O1 O2; simp only [OEvalnQ]
+  | succ k ihk =>
+    intro c
+    induction c with
+    | zero => intro n O1 O2; simp only [OEvalnQ, OCode.embed]
+    | succ => intro n O1 O2; simp only [OEvalnQ, OCode.embed]
+    | left => intro n O1 O2; simp only [OEvalnQ, OCode.embed]
+    | right => intro n O1 O2; simp only [OEvalnQ, OCode.embed]
+    | pair cf cg ihf ihg =>
+      intro n O1 O2
+      have hf' : ∀ m, OEvalnQ O1 (k + 1) (OCode.embed cf) m
+          = OEvalnQ O2 (k + 1) (OCode.embed cf) m := fun m => ihf m O1 O2
+      have hg' : ∀ m, OEvalnQ O1 (k + 1) (OCode.embed cg) m
+          = OEvalnQ O2 (k + 1) (OCode.embed cg) m := fun m => ihg m O1 O2
+      simp only [OCode.embed, OEvalnQ, hf', hg']
+    | comp cf cg ihf ihg =>
+      intro n O1 O2
+      have hf' : ∀ m, OEvalnQ O1 (k + 1) (OCode.embed cf) m
+          = OEvalnQ O2 (k + 1) (OCode.embed cf) m := fun m => ihf m O1 O2
+      have hg' : ∀ m, OEvalnQ O1 (k + 1) (OCode.embed cg) m
+          = OEvalnQ O2 (k + 1) (OCode.embed cg) m := fun m => ihg m O1 O2
+      simp only [OCode.embed, OEvalnQ, hg', hf']
+    | prec cf cg ihf ihg =>
+      intro n O1 O2
+      have hf' : ∀ m, OEvalnQ O1 (k + 1) (OCode.embed cf) m
+          = OEvalnQ O2 (k + 1) (OCode.embed cf) m := fun m => ihf m O1 O2
+      have hg' : ∀ m, OEvalnQ O1 (k + 1) (OCode.embed cg) m
+          = OEvalnQ O2 (k + 1) (OCode.embed cg) m := fun m => ihg m O1 O2
+      have hprec := ihk (.prec cf cg)
+      simp only [OCode.embed] at hprec
+      have hp' : ∀ m, OEvalnQ O1 k (OCode.prec (OCode.embed cf) (OCode.embed cg)) m
+          = OEvalnQ O2 k (OCode.prec (OCode.embed cf) (OCode.embed cg)) m :=
+        fun m => hprec m O1 O2
+      simp only [OCode.embed, OEvalnQ, hf', hg', hp']
+    | rfind' cf ihf =>
+      intro n O1 O2
+      have hf' : ∀ m, OEvalnQ O1 (k + 1) (OCode.embed cf) m
+          = OEvalnQ O2 (k + 1) (OCode.embed cf) m := fun m => ihf m O1 O2
+      have hrfind := ihk (.rfind' cf)
+      simp only [OCode.embed] at hrfind
+      have hr' : ∀ m, OEvalnQ O1 k (OCode.rfind' (OCode.embed cf)) m
+          = OEvalnQ O2 k (OCode.rfind' (OCode.embed cf)) m :=
+        fun m => hrfind m O1 O2
+      simp only [OCode.embed, OEvalnQ, hf', hr']
+
+/-- TM-grade cost of a clocked oracle evaluation: (fuel, queries).
+Fuel exhaustion is marked by the full fuel on the bits coordinate. -/
+def tmCost (O : Nat → Bool) (k : Nat) (c : OCode) (x : Nat) : Cost :=
+  match OEvalnQ O k c x with
+  | some (_y, q) => (k, q)
+  | none => (k, 0)
+
+/-- A machine is clocked at fuel `k` on input `x` under `O` when its
+evaluation succeeds within the bound. The clock is a field-level design
+choice: no general clocking theorem for oracle machines is claimed. -/
+def Clocked (O : Nat → Bool) (c : OCode) (x k : Nat) : Prop :=
+  (OEvalnQ O k c x).isSome
+
+theorem clocked_query (O : Nat → Bool) :
+    Clocked O .query 0 1 := by
+  show (OEvalnQ O 1 .query 0).isSome = true
+  rw [OEvalnQ]
+  simp
+
+theorem clocked_embed (c : Nat.Partrec.Code) (x k : Nat) (O : Nat → Bool) :
+    Clocked O (OCode.embed c) x k ↔ Clocked (fun _ => false) (OCode.embed c) x k := by
+  simp [Clocked, embed_eval_independent k c x O (fun _ => false)]
+
+/-! ## 12. GAP_REAL_PPT: necessity theorem and TM-grade restatement
+
+Necessity (proved): any `BarrierFree` slot's algebraic access must
+genuinely depend on non-Boolean oracle values. A slot whose algebraic
+cost factors through Boolean oracles cannot have a breaking algebraic
+witness, so `BarrierFree` is impossible there. This narrows the closure
+a filler must live in, without claiming one exists.
+
+Restatement: `TMCodeSlot` is `CodeSlot` with Boolean-oracle costs
+computed by `tmCost` from the §11 evaluation, at a fuel field. Its
+existence is the remaining open core, stated not claimed. -/
+
+theorem barrierFree_requires_nonfactoring_algebraic_access
+    (S : OracleSlot) (h : BarrierFree S) :
+    ∃ (Atild : S.Alg → Int) (A : S.Alg),
+      AlgAgreement (fun _ => false) Atild ∧ S.Qb (S.costA Atild A) = false
+        ∧ S.costA Atild A ≠ S.costO (fun _ => false) A := by
+  obtain ⟨Atild, A, hagree, hbreak⟩ := h.breakAlg
+  refine ⟨Atild, A, hagree, hbreak, ?_⟩
+  intro heq
+  rw [heq, S.costO_empty A] at hbreak
+  have htrue := S.universalProof A
+  rw [hbreak] at htrue
+  exact Bool.false_ne_true htrue
+
+structure TMCodeSlot where
+  fuel : Nat
+  oracleCost : ((OCode × Nat) → Bool) → (OCode × Nat) → Cost
+  algCost : ((OCode × Nat) → Int) → (OCode × Nat) → Cost
+  Qb : Cost → Bool
+  f : Cost
+  tm_consistent : ∀ (O : OCode × Nat → Bool) (p : OCode × Nat),
+    oracleCost O p = tmCost (fun n => O (OCode.query, n)) fuel p.1 p.2
+  universalProofTM : ∀ p, Qb (oracleCost (fun _ => false) p) = true
+  hf_notQ : Qb f = false
+  hf_cheap : bits f ≤ 1 ∧ actions f ≤ 1
+  hf_nonzero : f ≠ (0, 0)
+  two_codes : ∃ p q : OCode × Nat, p ≠ q
+  cost_nonconstant : ∃ p q : OCode × Nat,
+    oracleCost (fun _ => false) p ≠ oracleCost (fun _ => false) q
+  costA_bool : ∀ (O : (OCode × Nat) → Bool) p,
+    algCost (fun a => if O a then (1 : Int) else 0) p = oracleCost O p
+
+/-- Every TM code slot over `OCode` is an oracle slot (the §10
+reduction, now with TM-computed Boolean costs at the stated fuel). -/
+def TMCodeSlot.toOracleSlot (C : TMCodeSlot) : OracleSlot where
+  Alg := OCode × Nat
+  cost := C.oracleCost (fun _ => false)
+  Qb := C.Qb
+  f := C.f
+  universalProof := C.universalProofTM
+  hf_notQ := C.hf_notQ
+  hf_cheap := C.hf_cheap
+  hf_nonzero := C.hf_nonzero
+  two_algs := C.two_codes
+  cost_nonconstant := C.cost_nonconstant
+  costO := C.oracleCost
+  costA := C.algCost
+  costO_empty := fun _ => rfl
+  costA_bool := C.costA_bool
+
+structure TMBarrierSlot extends TMCodeSlot where
+  breakRel : ∃ (O : (OCode × Nat) → Bool) (p : OCode × Nat),
+    Qb (oracleCost O p) = false
+  breakAlg : ∃ (Atild : (OCode × Nat) → Int) (p : OCode × Nat),
+    (∀ a, Atild a = 0 ∨ Atild a = 1 → Atild a = 0)
+      ∧ Qb (algCost Atild p) = false
+  boundedViolators : ∃ N : Nat, ∀ c : Cost,
+    N ≤ bits c + actions c → Qb c = true
+
+namespace TMBarrierSlot
+
+variable (C : TMBarrierSlot)
+
+/-- The §10 package at TM grade: universal verdict over all
+code/input pairs at the empty oracle, cheap violator, all three
+barrier evasions (transferred through `toOracleSlot`). Existence of
+a `TMBarrierSlot` is the remaining open core, stated not claimed. -/
+theorem tm_code_all :
+    (∀ p, C.Qb (C.oracleCost (fun _ => false) p) = true)
+      ∧ C.Qb C.f = false ∧ bits C.f ≤ 1 ∧ actions C.f ≤ 1
+      ∧ (∃ (O : (OCode × Nat) → Bool) (p : OCode × Nat),
+          C.Qb (C.oracleCost O p) = false)
+      ∧ (∃ (Atild : (OCode × Nat) → Int) (p : OCode × Nat),
+          C.Qb (C.algCost Atild p) = false)
+      ∧ ¬ C.toTMCodeSlot.toOracleSlot.Relativizes
+      ∧ ¬ C.toTMCodeSlot.toOracleSlot.Algebrizes
+      ∧ ¬ C.toTMCodeSlot.toOracleSlot.toSlotData.IsNatural := by
+  obtain ⟨Atild, p, hagree, hbreak⟩ := C.breakAlg
+  have hbf : BarrierFree C.toTMCodeSlot.toOracleSlot := by
+    refine ⟨?_, ?_, C.boundedViolators⟩
+    · exact C.breakRel
+    · exact ⟨Atild, p, hagree, hbreak⟩
+  exact ⟨C.universalProofTM, C.hf_notQ, C.hf_cheap.1, C.hf_cheap.2,
+         C.breakRel, ⟨Atild, p, hbreak⟩,
+         hbf.not_relativizing, hbf.not_algebrizing, hbf.nonNatural⟩
+
+end TMBarrierSlot
+
+/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-12 standard trio - see header) -/
 
 #print axioms SlotData.slotII_all
 #print axioms SlotData.f_not_in_cost_range
@@ -479,5 +737,9 @@ end CodeBarrierSlot
 #print axioms SlotData.not_natural_of_bounded_violators
 #print axioms BarrierFree.all_three
 #print axioms CodeBarrierSlot.code_all
+#print axioms embed_eval_independent
+#print axioms clocked_query
+#print axioms barrierFree_requires_nonfactoring_algebraic_access
+#print axioms TMBarrierSlot.tm_code_all
 
 end SlotIIAtom

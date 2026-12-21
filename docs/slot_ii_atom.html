@@ -55,16 +55,21 @@ not transition systems; RR constructivity at TM grade).</p>
 
 <h2>Gaps that remain</h2>
 <ul>
-<li><strong>GAP_CLAUSE3 (sub-gap)</strong> — the port above is at
-oracle-behavior grade over abstract <code>Alg</code>; lifting it to
-TM transition systems with a polytime clock is not done.</li>
-<li><strong>GAP_REAL_PPT</strong> — reduced (v4 §10) to exhibiting one
-<code>CodeBarrierSlot</code> over Mathlib codes
-(<code>Nat.Partrec.Code × Nat</code>): universal verdict for every
-code/input at the empty oracle, cheap violator, and all three
-breaking witnesses (<code>CodeBarrierSlot.code_all</code>).
-Existence of that data is the RUN 1556/1607 kernel-build gap,
-unchanged and unclaimed.</li>
+<li><strong>GAP_CLAUSE3 (sub-gap, narrowed v5)</strong> — §11 adds a
+fuel-bounded oracle evaluation over codes (<code>OCode</code>,
+<code>OEvalnQ</code> mirroring Mathlib <code>evaln</code> plus a
+<code>query</code> constructor, query counting, <code>tmCost</code>,
+<code>Clocked</code>) with the transfer lemma
+<code>embed_eval_independent</code> (query-free codes are
+oracle-independent). Still open: tape-TM transition systems proper,
+and RR constructivity proved for a specific clocked checker.</li>
+<li><strong>GAP_REAL_PPT</strong> — narrowed (v5 §12): any
+<code>BarrierFree</code> slot must have genuinely non-factoring
+algebraic access (<code>barrierFree_requires_nonfactoring_algebraic_access</code>,
+proved), and the filler is restated at TM grade as one
+<code>TMBarrierSlot</code> over <code>OCode × Nat</code>
+(<code>TMBarrierSlot.tm_code_all</code>). Existence of that data is
+the RUN 1556/1607 kernel-build gap, unchanged and unclaimed.</li>
 </ul>
 </body>
 </html>
