@@ -2592,6 +2592,15 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - SHADOW: a measured per-instrument rate is not a universal rate; a partial order is not a price; analogy != receipt; route ceiling; no claim imported.
 - Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Artifact: papers/room_cv1_currency_conversion.md. no claim.
 
+## ROOM SA-1 - Structural Action as an action-native slot-vi shape (Li, Zenodo 17886403)
+
+- DECIDES: does the Structural Action functional (Y.Y.N. Li, Zenodo 10.5281/zenodo.17886403 v9; Action[psi]=sum_t lambda(s_t) over solver execution traces, lemma lambda>=1 -> Action>=T+1) supply a corridor-testable ACTION-CURRENCY price shape for slot (vi) - i.e. a witness-attached step/action count with a named finder/step model and a non-producing verifier - or is it only a self-disclaimed structural analogue (StructP != StructNP via exponent beta, NOT classical P/NP, full equivalence open)? Outcomes A != B: (A) a bank-named row with (i) action currency native (steps/traces, not height/bits-actions bookkeeping), (ii) a named step model + act recursion + exact-count theorem + act><B receipt, (iii) general-grade witness price -> name before testing and score the full six-axis tuple after the FOI/R3 screen; (B) no such row - stamp NOT SEARCHED-with-reason, itemise missing content. SURVIVES only on a completed full tuple; no manufacture.
+- REFUTER before search: claimed Lean repo github.com/papasop/P-NP returned 404 - kernel UNVERIFIED (PAID stamp impossible without main-session recompile + hash-identical OLEAN + axiom audit); source files restricted on Zenodo; OWN CAVEAT StructP/StructNP 'not identical to P/NP, full equivalence OPEN' = F3 restatement shape; claims DPLL/CDCL/Resolution lower bounds = ROUTE CEILING (no solver/circuit lower bound attempted or banked); FOI/R3 requirement card slot-vi clause (step model, act recursion, exact-count theorem, act><B receipt) - screen BEFORE tuple per Run 1809/1810; TwoCurrencies 1493 scalarization ban; BK-4 (explicit bound, wrong currency). Donor is OUTSIDE-SOURCE SHAPE only, never a receipt.
+- FIFTH-FAILURE: distinct from BK-1 (book algorithm counts) - here the currency is native execution actions, the first such donor; distinct from BK-4 (height). If it collapses to a killed price row (GQ-4/GQ-10/U5) or to F3-by-definition, stamp B with G3 reason.
+- PRE-REGISTRATION: state the two currencies, the step model, and the four route/barrier gates before search.
+- SHADOW: an unverified kernel is not a receipt; a structural analogue is not the general class; a claimed solver lower bound is not banked; analogy != receipt; no claim imported.
+- Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Source: Zenodo record 17886403 (description read in full; files restricted; Lean repo 404). Artifact: papers/room_sa1_structural_action.md. no claim.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
