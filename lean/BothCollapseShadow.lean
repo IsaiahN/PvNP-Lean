@@ -74,7 +74,23 @@ including the loop_collapse_13 trajectory bound (`ΨU`,
 `rfind_step_inputs_lt`, `eval_empty_le_EBT`,
 `tmCost_empty_le_EBT`, `precChain` with
 `precChain_eval_pair0`, `tmCost_precChain_pair0`,
-`EBT_precChain_ge`), all kernel;
+`EBT_precChain_ge`), including the loop_collapse_14
+effective-rank refinement (`ΨU2`, `effR`/`effP`,
+`ΨUeff`, `ΨUeff_le_closed`, `ΨUeff_K_bound`,
+`altQ_lt_Φeffbound`, `ΨUeff_le_ΨU2`, `EBT2Step`/`EBT2`
+with snd-gated prec prev term and stopIdx-sum rfind'
+term, `EBT2Step_mono`, `EBT2_mono_le`,
+`EBT2_le_ΨUeff`, `eval_empty_le_EBT2`,
+`tmCost_empty_le_EBT2`, `tmCost_le_ΨUeff`, precChain
+effective tests `codeSize_precChain`,
+`eff_precChain_zero`, `ΨUeff_precChain_bound`,
+`EBT2_precChain_pair0_le`, rfindNest tests
+`rankR_rfindNest`, `effR_rfindNest`,
+`ΨUeff_rfindNest_bound`, `EBT2Step_rfindNest_le`,
+`EBT2_rfindNest_le`, `EBT2_sqCode_zero`, and the
+depth-3 family `depth3Code` with
+`codeSize_depth3Code`, `eff_depth3Code_le`,
+`ΨUeff_depth3_bound`), all kernel;
 `phiF_lt_altQ` uses a disclosed
 `set_option maxHeartbeats 400000`. This matches the disclosure
 pattern of CombinedClockShadow.
@@ -6514,6 +6530,7 @@ theorem ΨU_le_closed : ∀ (c : OCode) (F : Nat),
             _ = (1 + codeSize cf) * ((F + 2) ^ (rankR cf + rankP cf) * (F + 2))
                 * (F + 1) ^ (rankP cf) * (Nat.sqrt F + 2) ^ (rankP cf) := by ring
 
+
 theorem ΨU_K_bound (c : OCode) (F : Nat) (hc : codeSize c ≤ F) :
     ΨU c F ≤ F * (F + 2) ^ (2 * F) * (F + 1) ^ F * (Nat.sqrt F + 2) ^ F := by
   obtain ⟨hR, hP⟩ := ranks_le_size c
@@ -7222,6 +7239,943 @@ theorem EBT_precChain_ge : ∀ (F d : Nat), 1 ≤ d →
         omega
 
 
+
+/- Closed form for ΨUeff with effective ranks: at inputs
+x <= F, ΨUeff c F x <= codeSize c * (F+2)^(effR+effP+1)
+* (F+1)^(effP+1) * (sqrt F+2)^effP. Prec gating: snd=0
+branch is ΨUeff cf at fst (effP prec = max(effP cf fst,
+rankP cg) with gate 0); snd>=1 branch charges
+(snd+F+1)*(sqrt F+2) factor absorbed into the
+(F+2)*(F+1) exponents via gate effP >= effP cf fst + 1. -/
+/-! ## Effective ranks and ΨUeff (loop_collapse_14)
+
+`ΨU2 c F` is ΨU (loop_13) with prec coefficient
+(F+sqrt F+2) instead of (F+sqrt F+1): the uniform cap
+used in EBT2's comp term (ΨUeff <= ΨU2 at inputs <=F,
+while ΨUeff <= ΨU fails by one in the prec coefficient
+at snd = sqrt F). `effR c x` / `effP c x` are
+trajectory-effective ranks at input x: prec contributes
+its prec-rank only when snd x >= 1 (actual rounds);
+prec cf effort is at fst x, cg effort at the guard
+bound input pair (fst x) (pair (snd x) (x+F)) (rounds
+i_j <= sqrt F <= x+F on successful trajectories,
+prec_rec_le_sqrt); comp cf effort is the uniform
+rankR/rankP of cf (its input is out0Val cg x, guarded
+only by <=F on success, so eff ranks of cf are taken
+uniformly); rfind' effort is rankR cf + 1 / rankP cf
+(search iterates up to stopIdx <= sqrt F, charged
+uniformly in ΨUeff's rfind' clause via ΨU). `ΨUeff c F x`
+mirrors ΨU with prec gated at snd x = 0 (value =
+ΨUeff cf F (fst x), matching prec-at-snd-0 = cf-at-fst
+semantics) and comp term ΨU2 cf F. All definitions are
+guard-only recursions on code (no out0Val/stopIdx). -/
+
+def ΨU2 : OCode → Nat → Nat
+  | .zero, _ => 0
+  | .succ, _ => 0
+  | .left, _ => 0
+  | .right, _ => 0
+  | .query, _ => 1
+  | .pair cf cg, F => ΨU2 cf F + ΨU2 cg F
+  | .comp cf cg, F => ΨU2 cg F + ΨU2 cf F
+  | .prec cf cg, F => (F + Nat.sqrt F + 2) * (Nat.sqrt F + 2)
+      * (ΨU2 cf F + ΨU2 cg F)
+  | .rfind' cf, F => (Nat.sqrt F + 1) * ΨU2 cf F
+
+theorem ΨU2_pair_eq (cf cg : OCode) (F : Nat) :
+    ΨU2 (.pair cf cg) F = ΨU2 cf F + ΨU2 cg F := rfl
+
+theorem ΨU2_comp_eq (cf cg : OCode) (F : Nat) :
+    ΨU2 (.comp cf cg) F = ΨU2 cg F + ΨU2 cf F := rfl
+
+theorem ΨU2_prec_eq (cf cg : OCode) (F : Nat) :
+    ΨU2 (.prec cf cg) F = (F + Nat.sqrt F + 2) * (Nat.sqrt F + 2)
+      * (ΨU2 cf F + ΨU2 cg F) := rfl
+
+theorem ΨU2_rfind_eq (cf : OCode) (F : Nat) :
+    ΨU2 (.rfind' cf) F = (Nat.sqrt F + 1) * ΨU2 cf F := rfl
+
+theorem ΨU_le_ΨU2 : ∀ (c : OCode) (F : Nat), ΨU c F ≤ ΨU2 c F := by
+  intro c
+  induction c with
+  | zero => intro F; exact le_rfl
+  | succ => intro F; exact le_rfl
+  | left => intro F; exact le_rfl
+  | right => intro F; exact le_rfl
+  | query => intro F; exact le_rfl
+  | pair cf cg ihf ihg =>
+    intro F
+    rw [ΨU_pair_eq, ΨU2_pair_eq]
+    exact Nat.add_le_add (ihf F) (ihg F)
+  | comp cf cg ihf ihg =>
+    intro F
+    rw [ΨU_comp_eq, ΨU2_comp_eq]
+    exact Nat.add_le_add (ihg F) (ihf F)
+  | prec cf cg ihf ihg =>
+    intro F
+    rw [ΨU_prec_eq, ΨU2_prec_eq]
+    refine Nat.mul_le_mul (Nat.mul_le_mul (by omega) le_rfl) ?_
+    exact Nat.add_le_add (ihf F) (ihg F)
+  | rfind' cf ihf =>
+    intro F
+    rw [ΨU_rfind_eq, ΨU2_rfind_eq]
+    exact Nat.mul_le_mul_left _ (ihf F)
+
+theorem ΨU2_mono : ∀ (c : OCode) (F : Nat), ΨU2 c F ≤ ΨU2 c (F + 1) := by
+  intro c
+  induction c with
+  | zero => intro F; exact le_rfl
+  | succ => intro F; exact le_rfl
+  | left => intro F; exact le_rfl
+  | right => intro F; exact le_rfl
+  | query => intro F; exact le_rfl
+  | pair cf cg ihf ihg =>
+    intro F
+    rw [ΨU2_pair_eq, ΨU2_pair_eq]
+    exact Nat.add_le_add (ihf F) (ihg F)
+  | comp cf cg ihf ihg =>
+    intro F
+    rw [ΨU2_comp_eq, ΨU2_comp_eq]
+    exact Nat.add_le_add (ihg F) (ihf F)
+  | prec cf cg ihf ihg =>
+    intro F
+    rw [ΨU2_prec_eq, ΨU2_prec_eq]
+    have hs : Nat.sqrt F ≤ Nat.sqrt (F + 1) := Nat.sqrt_le_sqrt (Nat.le_succ F)
+    refine Nat.mul_le_mul (Nat.mul_le_mul (by omega) (by omega)) ?_
+    exact Nat.add_le_add (ihf F) (ihg F)
+  | rfind' cf ihf =>
+    intro F
+    rw [ΨU2_rfind_eq, ΨU2_rfind_eq]
+    refine Nat.mul_le_mul ?_ (ihf F)
+    have hs : Nat.sqrt F ≤ Nat.sqrt (F + 1) := Nat.sqrt_le_sqrt (Nat.le_succ F)
+    omega
+
+theorem ΨU2_mono_le {F F' : Nat} (h : F ≤ F') (c : OCode) :
+    ΨU2 c F ≤ ΨU2 c F' := by
+  induction F', h using Nat.le_induction with
+  | base => exact le_rfl
+  | succ m _ ih => exact le_trans ih (ΨU2_mono c m)
+
+def effR : OCode → Nat → Nat
+  | .zero, _ => 0
+  | .succ, _ => 0
+  | .left, _ => 0
+  | .right, _ => 0
+  | .query, _ => 0
+  | .pair cf cg, x => max (effR cf x) (effR cg x)
+  | .comp cf cg, x => effR cg x + rankR cf
+  | .prec cf cg, x => max (effR cf x.unpair.1) (rankR cg)
+  | .rfind' cf, _ => rankR cf + 1
+
+def effP : OCode → Nat → Nat
+  | .zero, _ => 0
+  | .succ, _ => 0
+  | .left, _ => 0
+  | .right, _ => 0
+  | .query, _ => 0
+  | .pair cf cg, x => max (effP cf x) (effP cg x)
+  | .comp cf cg, x => effP cg x + rankP cf
+  | .prec cf cg, x => (if x.unpair.2 = 0 then 0 else 1)
+      + max (effP cf x.unpair.1) (rankP cg)
+  | .rfind' cf, _ => rankP cf
+
+theorem effR_pair_eq (cf cg : OCode) (x : Nat) :
+    effR (.pair cf cg) x = max (effR cf x) (effR cg x) := rfl
+
+theorem effP_pair_eq (cf cg : OCode) (x : Nat) :
+    effP (.pair cf cg) x = max (effP cf x) (effP cg x) := rfl
+
+theorem effR_comp_eq (cf cg : OCode) (x : Nat) :
+    effR (.comp cf cg) x = effR cg x + rankR cf := rfl
+
+theorem effP_comp_eq (cf cg : OCode) (x : Nat) :
+    effP (.comp cf cg) x = effP cg x + rankP cf := rfl
+
+theorem effR_prec_eq (cf cg : OCode) (x : Nat) :
+    effR (.prec cf cg) x = max (effR cf x.unpair.1) (rankR cg) := rfl
+
+theorem effP_prec_eq (cf cg : OCode) (x : Nat) :
+    effP (.prec cf cg) x = (if x.unpair.2 = 0 then 0 else 1)
+      + max (effP cf x.unpair.1) (rankP cg) := rfl
+
+theorem effR_rfind_eq (cf : OCode) (x : Nat) :
+    effR (.rfind' cf) x = rankR cf + 1 := rfl
+
+theorem effP_rfind_eq (cf : OCode) (x : Nat) :
+    effP (.rfind' cf) x = rankP cf := rfl
+
+theorem eff_le_size : ∀ (c : OCode) (x : Nat),
+    effR c x ≤ codeSize c ∧ effP c x ≤ codeSize c := by
+  intro c
+  induction c with
+  | zero =>
+    intro x
+    exact ⟨Nat.zero_le _, Nat.zero_le _⟩
+  | succ =>
+    intro x
+    exact ⟨Nat.zero_le _, Nat.zero_le _⟩
+  | left =>
+    intro x
+    exact ⟨Nat.zero_le _, Nat.zero_le _⟩
+  | right =>
+    intro x
+    exact ⟨Nat.zero_le _, Nat.zero_le _⟩
+  | query =>
+    intro x
+    exact ⟨Nat.zero_le _, Nat.zero_le _⟩
+  | pair cf cg ihf ihg =>
+    intro x
+    obtain ⟨h1, h2⟩ := ihf x
+    obtain ⟨h3, h4⟩ := ihg x
+    constructor <;> simp [effR_pair_eq, effP_pair_eq, codeSize] <;> omega
+  | comp cf cg ihf ihg =>
+    intro x
+    obtain ⟨h1, h2⟩ := ihg x
+    obtain ⟨h3, h4⟩ := ranks_le_size cf
+    constructor
+    · show effR cg x + rankR cf ≤ codeSize (.comp cf cg)
+      simp only [codeSize]
+      omega
+    · show effP cg x + rankP cf ≤ codeSize (.comp cf cg)
+      simp only [codeSize]
+      omega
+  | prec cf cg ihf ihg =>
+    intro x
+    obtain ⟨h1, h2⟩ := ihf x.unpair.1
+    obtain ⟨h3, h4⟩ := ranks_le_size cg
+    constructor
+    · show max (effR cf x.unpair.1) (rankR cg) ≤ codeSize (.prec cf cg)
+      simp only [codeSize]
+      omega
+    · show (if x.unpair.2 = 0 then 0 else 1)
+          + max (effP cf x.unpair.1) (rankP cg) ≤ codeSize (.prec cf cg)
+      simp only [codeSize]
+      split_ifs <;> omega
+  | rfind' cf ihf =>
+    intro x
+    obtain ⟨h1, h2⟩ := ranks_le_size cf
+    constructor
+    · show rankR cf + 1 ≤ codeSize (.rfind' cf)
+      simp only [codeSize]
+      omega
+    · show rankP cf ≤ codeSize (.rfind' cf)
+      simp only [codeSize]
+      omega
+
+def ΨUeff : OCode → Nat → Nat → Nat
+  | .zero, _, _ => 0
+  | .succ, _, _ => 0
+  | .left, _, _ => 0
+  | .right, _, _ => 0
+  | .query, _, _ => 1
+  | .pair cf cg, F, x => ΨUeff cf F x + ΨUeff cg F x
+  | .comp cf cg, F, x => ΨUeff cg F x + ΨU2 cf F
+  | .prec cf cg, F, x =>
+      if x.unpair.2 = 0 then ΨUeff cf F x.unpair.1
+      else (x.unpair.2 + F + 1) * (Nat.sqrt F + 2)
+        * (ΨUeff cf F x.unpair.1 + ΨU2 cg F)
+  | .rfind' cf, F, _ => (Nat.sqrt F + 1) * ΨU2 cf F
+
+theorem ΨUeff_pair_eq (cf cg : OCode) (F x : Nat) :
+    ΨUeff (.pair cf cg) F x = ΨUeff cf F x + ΨUeff cg F x := rfl
+
+theorem ΨUeff_comp_eq (cf cg : OCode) (F x : Nat) :
+    ΨUeff (.comp cf cg) F x = ΨUeff cg F x + ΨU2 cf F := rfl
+
+theorem ΨUeff_prec_eq (cf cg : OCode) (F x : Nat) :
+    ΨUeff (.prec cf cg) F x
+      = if x.unpair.2 = 0 then ΨUeff cf F x.unpair.1
+        else (x.unpair.2 + F + 1) * (Nat.sqrt F + 2)
+          * (ΨUeff cf F x.unpair.1 + ΨU2 cg F) := rfl
+
+theorem ΨUeff_rfind_eq (cf : OCode) (F x : Nat) :
+    ΨUeff (.rfind' cf) F x = (Nat.sqrt F + 1) * ΨU2 cf F := rfl
+
+theorem ΨUeff_mono_step : ∀ (c : OCode) (F x : Nat),
+    ΨUeff c F x ≤ ΨUeff c (F + 1) x := by
+  intro c
+  induction c with
+  | zero => intro F x; exact le_rfl
+  | succ => intro F x; exact le_rfl
+  | left => intro F x; exact le_rfl
+  | right => intro F x; exact le_rfl
+  | query => intro F x; exact le_rfl
+  | pair cf cg ihf ihg =>
+    intro F x
+    rw [ΨUeff_pair_eq, ΨUeff_pair_eq]
+    exact Nat.add_le_add (ihf F x) (ihg F x)
+  | comp cf cg ihf ihg =>
+    intro F x
+    rw [ΨUeff_comp_eq, ΨUeff_comp_eq]
+    exact Nat.add_le_add (ihg F x) (ΨU2_mono_le (Nat.le_succ F) cf)
+  | prec cf cg ihf ihg =>
+    intro F x
+    rw [ΨUeff_prec_eq, ΨUeff_prec_eq]
+    by_cases hsnd : x.unpair.2 = 0
+    · rw [if_pos hsnd, if_pos hsnd]
+      exact ihf F x.unpair.1
+    · rw [if_neg hsnd, if_neg hsnd]
+      have hs : Nat.sqrt F ≤ Nat.sqrt (F + 1) :=
+        Nat.sqrt_le_sqrt (Nat.le_succ F)
+      refine Nat.mul_le_mul (Nat.mul_le_mul (by omega) (by omega)) ?_
+      exact Nat.add_le_add (ihf F x.unpair.1) (ΨU2_mono_le (Nat.le_succ F) cg)
+  | rfind' cf ihf =>
+    intro F x
+    rw [ΨUeff_rfind_eq, ΨUeff_rfind_eq]
+    refine Nat.mul_le_mul ?_ (ΨU2_mono_le (Nat.le_succ F) cf)
+    have hs : Nat.sqrt F ≤ Nat.sqrt (F + 1) := Nat.sqrt_le_sqrt (Nat.le_succ F)
+    omega
+
+theorem ΨUeff_mono_le {F F' : Nat} (h : F ≤ F') (c : OCode) (x : Nat) :
+    ΨUeff c F x ≤ ΨUeff c F' x := by
+  induction F', h using Nat.le_induction with
+  | base => exact le_rfl
+  | succ m _ ih => exact le_trans ih (ΨUeff_mono_step c m x)
+
+/-- ΨUeff <= ΨU2 at inputs <= F (uniform cap). -/
+theorem ΨUeff_le_ΨU2 : ∀ (c : OCode) (F x : Nat), x ≤ F →
+    ΨUeff c F x ≤ ΨU2 c F := by
+  intro c
+  induction c with
+  | zero => intro F x _; exact le_rfl
+  | succ => intro F x _; exact le_rfl
+  | left => intro F x _; exact le_rfl
+  | right => intro F x _; exact le_rfl
+  | query => intro F x _; exact le_rfl
+  | pair cf cg ihf ihg =>
+    intro F x hx
+    rw [ΨUeff_pair_eq, ΨU2_pair_eq]
+    exact Nat.add_le_add (ihf F x hx) (ihg F x hx)
+  | comp cf cg ihf ihg =>
+    intro F x hx
+    rw [ΨUeff_comp_eq, ΨU2_comp_eq]
+    exact Nat.add_le_add (ihg F x hx) le_rfl
+  | prec cf cg ihf ihg =>
+    intro F x hx
+    rw [ΨUeff_prec_eq, ΨU2_prec_eq]
+    by_cases hsnd : x.unpair.2 = 0
+    · rw [if_pos hsnd]
+      have h1 : ΨUeff cf F x.unpair.1 ≤ ΨU2 cf F :=
+        ihf F x.unpair.1 (le_trans (le_trans (fst_unpair_le_sqrt_local x)
+          (Nat.sqrt_le_sqrt hx)) (Nat.sqrt_le_self F))
+      refine le_trans h1 ?_
+      calc ΨU2 cf F ≤ ΨU2 cf F + ΨU2 cg F := Nat.le_add_right _ _
+        _ ≤ (F + Nat.sqrt F + 2) * (Nat.sqrt F + 2) * (ΨU2 cf F + ΨU2 cg F) :=
+            Nat.le_mul_of_pos_left _ (by positivity)
+    · rw [if_neg hsnd]
+      have hsndle : x.unpair.2 ≤ Nat.sqrt F :=
+        le_trans (snd_unpair_le_sqrt_local x) (Nat.sqrt_le_sqrt hx)
+      have hsum : ΨUeff cf F x.unpair.1 + ΨU2 cg F ≤ ΨU2 cf F + ΨU2 cg F :=
+        Nat.add_le_add
+          (ihf F x.unpair.1 (le_trans (le_trans (fst_unpair_le_sqrt_local x)
+            (Nat.sqrt_le_sqrt hx)) (Nat.sqrt_le_self F))) le_rfl
+      refine Nat.mul_le_mul (Nat.mul_le_mul (by omega) le_rfl) hsum
+  | rfind' cf ihf =>
+    intro F x _
+    rw [ΨUeff_rfind_eq, ΨU2_rfind_eq]
+
+theorem ΨU2_le_closed : ∀ (c : OCode) (F : Nat),
+    ΨU2 c F ≤ codeSize c * (F + 2) ^ (rankR c + rankP c) * (F + 1) ^ (rankP c)
+      * (Nat.sqrt F + 2) ^ (rankP c) := by
+  intro c
+  induction c with
+  | zero =>
+    intro F
+    exact Nat.zero_le _
+  | succ =>
+    intro F
+    exact Nat.zero_le _
+  | left =>
+    intro F
+    exact Nat.zero_le _
+  | right =>
+    intro F
+    exact Nat.zero_le _
+  | query =>
+    intro F
+    simp [ΨU2, rankR, rankP, codeSize]
+  | pair cf cg ihf ihg =>
+    intro F
+    have hXf : ΨU2 cf F ≤ codeSize cf
+        * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+          * (F + 1) ^ (max (rankP cf) (rankP cg))
+          * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg))) := by
+      refine le_trans (ihf F) ?_
+      have e : codeSize cf * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+            * (F + 1) ^ (max (rankP cf) (rankP cg))
+            * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg)))
+          = codeSize cf * (F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+            * (F + 1) ^ (max (rankP cf) (rankP cg))
+            * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg)) := by ring
+      rw [e]
+      refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left _ ?_) ?_) ?_
+      · exact Nat.pow_le_pow_right (by omega)
+          (Nat.add_le_add (Nat.le_max_left _ _) (Nat.le_max_left _ _))
+      · exact Nat.pow_le_pow_right (by omega) (Nat.le_max_left _ _)
+      · exact Nat.pow_le_pow_right (by omega) (Nat.le_max_left _ _)
+    have hXg : ΨU2 cg F ≤ codeSize cg
+        * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+          * (F + 1) ^ (max (rankP cf) (rankP cg))
+          * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg))) := by
+      refine le_trans (ihg F) ?_
+      have e : codeSize cg * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+            * (F + 1) ^ (max (rankP cf) (rankP cg))
+            * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg)))
+          = codeSize cg * (F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+            * (F + 1) ^ (max (rankP cf) (rankP cg))
+            * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg)) := by ring
+      rw [e]
+      refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left _ ?_) ?_) ?_
+      · exact Nat.pow_le_pow_right (by omega)
+          (Nat.add_le_add (Nat.le_max_right _ _) (Nat.le_max_right _ _))
+      · exact Nat.pow_le_pow_right (by omega) (Nat.le_max_right _ _)
+      · exact Nat.pow_le_pow_right (by omega) (Nat.le_max_right _ _)
+    rw [ΨU2_pair_eq]
+    have hsize : codeSize (.pair cf cg) = 1 + codeSize cf + codeSize cg := rfl
+    have hrank : rankR (.pair cf cg) + rankP (.pair cf cg)
+        = max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg) := rfl
+    have hrankP : rankP (.pair cf cg) = max (rankP cf) (rankP cg) := rfl
+    rw [hsize, hrank, hrankP]
+    calc ΨU2 cf F + ΨU2 cg F
+        ≤ codeSize cf * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+            * (F + 1) ^ (max (rankP cf) (rankP cg))
+            * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg)))
+          + codeSize cg * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+            * (F + 1) ^ (max (rankP cf) (rankP cg))
+            * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg))) :=
+          Nat.add_le_add hXf hXg
+      _ = (codeSize cf + codeSize cg)
+          * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+            * (F + 1) ^ (max (rankP cf) (rankP cg))
+            * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg))) := by ring
+      _ ≤ (1 + codeSize cf + codeSize cg)
+          * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+            * (F + 1) ^ (max (rankP cf) (rankP cg))
+            * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg))) :=
+          Nat.mul_le_mul_right _ (by omega)
+      _ = (1 + codeSize cf + codeSize cg)
+          * (F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+          * (F + 1) ^ (max (rankP cf) (rankP cg))
+          * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg)) := by ring
+  | comp cf cg ihf ihg =>
+    intro F
+    have hXf : ΨU2 cf F ≤ codeSize cf
+        * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+          * (F + 1) ^ (max (rankP cf) (rankP cg))
+          * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg))) := by
+      refine le_trans (ihf F) ?_
+      have e : codeSize cf * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+            * (F + 1) ^ (max (rankP cf) (rankP cg))
+            * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg)))
+          = codeSize cf * (F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+            * (F + 1) ^ (max (rankP cf) (rankP cg))
+            * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg)) := by ring
+      rw [e]
+      refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left _ ?_) ?_) ?_
+      · exact Nat.pow_le_pow_right (by omega)
+          (Nat.add_le_add (Nat.le_max_left _ _) (Nat.le_max_left _ _))
+      · exact Nat.pow_le_pow_right (by omega) (Nat.le_max_left _ _)
+      · exact Nat.pow_le_pow_right (by omega) (Nat.le_max_left _ _)
+    have hXg : ΨU2 cg F ≤ codeSize cg
+        * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+          * (F + 1) ^ (max (rankP cf) (rankP cg))
+          * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg))) := by
+      refine le_trans (ihg F) ?_
+      have e : codeSize cg * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+            * (F + 1) ^ (max (rankP cf) (rankP cg))
+            * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg)))
+          = codeSize cg * (F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+            * (F + 1) ^ (max (rankP cf) (rankP cg))
+            * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg)) := by ring
+      rw [e]
+      refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left _ ?_) ?_) ?_
+      · exact Nat.pow_le_pow_right (by omega)
+          (Nat.add_le_add (Nat.le_max_right _ _) (Nat.le_max_right _ _))
+      · exact Nat.pow_le_pow_right (by omega) (Nat.le_max_right _ _)
+      · exact Nat.pow_le_pow_right (by omega) (Nat.le_max_right _ _)
+    rw [ΨU2_comp_eq]
+    have hsize : codeSize (.comp cf cg) = 1 + codeSize cf + codeSize cg := rfl
+    have hrank : rankR (.comp cf cg) + rankP (.comp cf cg)
+        = max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg) := rfl
+    have hrankP : rankP (.comp cf cg) = max (rankP cf) (rankP cg) := rfl
+    rw [hsize, hrank, hrankP]
+    calc ΨU2 cg F + ΨU2 cf F
+        ≤ codeSize cg * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+            * (F + 1) ^ (max (rankP cf) (rankP cg))
+            * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg)))
+          + codeSize cf * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+            * (F + 1) ^ (max (rankP cf) (rankP cg))
+            * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg))) :=
+          Nat.add_le_add hXg hXf
+      _ = (codeSize cf + codeSize cg)
+          * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+            * (F + 1) ^ (max (rankP cf) (rankP cg))
+            * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg))) := by ring
+      _ ≤ (1 + codeSize cf + codeSize cg)
+          * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+            * (F + 1) ^ (max (rankP cf) (rankP cg))
+            * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg))) :=
+          Nat.mul_le_mul_right _ (by omega)
+      _ = (1 + codeSize cf + codeSize cg)
+          * (F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+          * (F + 1) ^ (max (rankP cf) (rankP cg))
+          * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg)) := by ring
+  | prec cf cg ihf ihg =>
+    intro F
+    have hXf : ΨU2 cf F ≤ codeSize cf
+        * (F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+        * (F + 1) ^ (max (rankP cf) (rankP cg))
+        * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg)) := by
+      refine le_trans (ihf F) ?_
+      refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left _ ?_) ?_) ?_
+      · exact Nat.pow_le_pow_right (by omega)
+          (Nat.add_le_add (Nat.le_max_left _ _) (Nat.le_max_left _ _))
+      · exact Nat.pow_le_pow_right (by omega) (Nat.le_max_left _ _)
+      · exact Nat.pow_le_pow_right (by omega) (Nat.le_max_left _ _)
+    have hXg : ΨU2 cg F ≤ codeSize cg
+        * (F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+        * (F + 1) ^ (max (rankP cf) (rankP cg))
+        * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg)) := by
+      refine le_trans (ihg F) ?_
+      refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left _ ?_) ?_) ?_
+      · exact Nat.pow_le_pow_right (by omega)
+          (Nat.add_le_add (Nat.le_max_right _ _) (Nat.le_max_right _ _))
+      · exact Nat.pow_le_pow_right (by omega) (Nat.le_max_right _ _)
+      · exact Nat.pow_le_pow_right (by omega) (Nat.le_max_right _ _)
+    rw [ΨU2_prec_eq]
+    have hsize : codeSize (.prec cf cg) = 1 + codeSize cf + codeSize cg := rfl
+    have hrank : rankR (.prec cf cg) + rankP (.prec cf cg)
+        = max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg) + 1 := rfl
+    have hrankP : rankP (.prec cf cg) = max (rankP cf) (rankP cg) + 1 := rfl
+    rw [hsize, hrank, hrankP, pow_succ, pow_succ, pow_succ]
+    have hsum : ΨU2 cf F + ΨU2 cg F
+        ≤ (1 + codeSize cf + codeSize cg)
+          * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+            * (F + 1) ^ (max (rankP cf) (rankP cg))
+            * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg))) := by
+      calc ΨU2 cf F + ΨU2 cg F
+          ≤ codeSize cf * (F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+              * (F + 1) ^ (max (rankP cf) (rankP cg))
+              * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg))
+            + codeSize cg * (F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+              * (F + 1) ^ (max (rankP cf) (rankP cg))
+              * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg)) :=
+            Nat.add_le_add hXf hXg
+        _ = (codeSize cf + codeSize cg)
+            * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+              * (F + 1) ^ (max (rankP cf) (rankP cg))
+              * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg))) := by ring
+        _ ≤ (1 + codeSize cf + codeSize cg)
+            * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+              * (F + 1) ^ (max (rankP cf) (rankP cg))
+              * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg))) :=
+            Nat.mul_le_mul_right _ (by omega)
+    have hcoeff : (F + Nat.sqrt F + 2) * (Nat.sqrt F + 2)
+        ≤ (F + 2) * (F + 1) * (Nat.sqrt F + 2) := by
+      refine Nat.mul_le_mul_right _ ?_
+      have hsqrtF : Nat.sqrt F ≤ F := Nat.sqrt_le_self F
+      nlinarith [Nat.zero_le (F * F)]
+    calc (F + Nat.sqrt F + 2) * (Nat.sqrt F + 2) * (ΨU2 cf F + ΨU2 cg F)
+        ≤ (F + 2) * (F + 1) * (Nat.sqrt F + 2)
+          * ((1 + codeSize cf + codeSize cg)
+            * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg))
+              * (F + 1) ^ (max (rankP cf) (rankP cg))
+              * (Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg)))) :=
+          Nat.mul_le_mul hcoeff hsum
+      _ = (1 + codeSize cf + codeSize cg)
+          * ((F + 2) ^ (max (rankR cf) (rankR cg) + max (rankP cf) (rankP cg)) * (F + 2))
+          * ((F + 1) ^ (max (rankP cf) (rankP cg)) * (F + 1))
+          * ((Nat.sqrt F + 2) ^ (max (rankP cf) (rankP cg)) * (Nat.sqrt F + 2)) := by ring
+  | rfind' cf ihf =>
+    intro F
+    rw [ΨU2_rfind_eq]
+    have hsize : codeSize (.rfind' cf) = 1 + codeSize cf := rfl
+    have hrank : rankR (.rfind' cf) + rankP (.rfind' cf)
+        = (rankR cf + 1) + rankP cf := rfl
+    have hrankP : rankP (.rfind' cf) = rankP cf := rfl
+    rw [hsize, hrank, hrankP]
+    have hexp : (rankR cf + 1) + rankP cf = (rankR cf + rankP cf) + 1 := by omega
+    rw [hexp, pow_succ]
+    calc (Nat.sqrt F + 1) * ΨU2 cf F
+        ≤ (F + 2) * (codeSize cf * (F + 2) ^ (rankR cf + rankP cf)
+            * (F + 1) ^ (rankP cf) * (Nat.sqrt F + 2) ^ (rankP cf)) := by
+          refine Nat.mul_le_mul ?_ (ihf F)
+          have hsqrtF : Nat.sqrt F ≤ F := Nat.sqrt_le_self F
+          omega
+      _ ≤ (1 + codeSize cf) * ((F + 2) ^ (rankR cf + rankP cf) * (F + 2))
+          * (F + 1) ^ (rankP cf) * (Nat.sqrt F + 2) ^ (rankP cf) := by
+          have hcoeff : (F + 2) * (codeSize cf) ≤ (1 + codeSize cf) * (F + 2) := by
+            calc (F + 2) * (codeSize cf) ≤ (F + 2) * (1 + codeSize cf) :=
+                  Nat.mul_le_mul_left _ (by omega)
+              _ = (1 + codeSize cf) * (F + 2) := Nat.mul_comm _ _
+          calc (F + 2) * (codeSize cf * (F + 2) ^ (rankR cf + rankP cf)
+                * (F + 1) ^ (rankP cf) * (Nat.sqrt F + 2) ^ (rankP cf))
+              = ((F + 2) * codeSize cf) * ((F + 2) ^ (rankR cf + rankP cf)
+                * (F + 1) ^ (rankP cf) * (Nat.sqrt F + 2) ^ (rankP cf)) := by ring
+            _ ≤ ((1 + codeSize cf) * (F + 2)) * ((F + 2) ^ (rankR cf + rankP cf)
+                * (F + 1) ^ (rankP cf) * (Nat.sqrt F + 2) ^ (rankP cf)) :=
+                Nat.mul_le_mul_right _ hcoeff
+            _ = (1 + codeSize cf) * ((F + 2) ^ (rankR cf + rankP cf) * (F + 2))
+                * (F + 1) ^ (rankP cf) * (Nat.sqrt F + 2) ^ (rankP cf) := by ring
+
+theorem ΨUeff_le_closed : ∀ (c : OCode) (F x : Nat), x ≤ F →
+    ΨUeff c F x ≤ codeSize c * (F + 2) ^ (effR c x + effP c x + 1)
+      * (F + 1) ^ (effP c x + 1) * (Nat.sqrt F + 2) ^ (effP c x + 1) := by
+  intro c
+  induction c with
+  | zero =>
+    intro F x _
+    exact Nat.zero_le _
+  | succ =>
+    intro F x _
+    exact Nat.zero_le _
+  | left =>
+    intro F x _
+    exact Nat.zero_le _
+  | right =>
+    intro F x _
+    exact Nat.zero_le _
+  | query =>
+    intro F x _
+    simp only [ΨUeff, effR, effP, codeSize, Nat.zero_add, pow_one, pow_zero, mul_one, one_mul]
+    exact Nat.one_le_iff_ne_zero.mpr
+      (Nat.mul_ne_zero (Nat.mul_ne_zero (by omega) (by omega)) (by omega))
+  | pair cf cg ihf ihg =>
+    intro F x hx
+    have hXf : ΨUeff cf F x ≤ codeSize cf
+        * (F + 2) ^ (max (effR cf x) (effR cg x) + max (effP cf x) (effP cg x) + 1)
+        * (F + 1) ^ (max (effP cf x) (effP cg x) + 1)
+        * (Nat.sqrt F + 2) ^ (max (effP cf x) (effP cg x) + 1) := by
+      refine le_trans (ihf F x hx) ?_
+      refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left _ ?_) ?_) ?_
+      · exact Nat.pow_le_pow_right (by omega)
+          (by omega)
+      · exact Nat.pow_le_pow_right (by omega) (by omega)
+      · exact Nat.pow_le_pow_right (by omega) (by omega)
+    have hXg : ΨUeff cg F x ≤ codeSize cg
+        * (F + 2) ^ (max (effR cf x) (effR cg x) + max (effP cf x) (effP cg x) + 1)
+        * (F + 1) ^ (max (effP cf x) (effP cg x) + 1)
+        * (Nat.sqrt F + 2) ^ (max (effP cf x) (effP cg x) + 1) := by
+      refine le_trans (ihg F x hx) ?_
+      refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left _ ?_) ?_) ?_
+      · exact Nat.pow_le_pow_right (by omega)
+          (by omega)
+      · exact Nat.pow_le_pow_right (by omega) (by omega)
+      · exact Nat.pow_le_pow_right (by omega) (by omega)
+    rw [ΨUeff_pair_eq, effR_pair_eq, effP_pair_eq]
+    have hsize : codeSize (.pair cf cg) = 1 + codeSize cf + codeSize cg := rfl
+    rw [hsize]
+    calc ΨUeff cf F x + ΨUeff cg F x
+        ≤ codeSize cf * (F + 2) ^ (max (effR cf x) (effR cg x) + max (effP cf x) (effP cg x) + 1)
+          * (F + 1) ^ (max (effP cf x) (effP cg x) + 1)
+          * (Nat.sqrt F + 2) ^ (max (effP cf x) (effP cg x) + 1)
+          + codeSize cg * (F + 2) ^ (max (effR cf x) (effR cg x) + max (effP cf x) (effP cg x) + 1)
+          * (F + 1) ^ (max (effP cf x) (effP cg x) + 1)
+          * (Nat.sqrt F + 2) ^ (max (effP cf x) (effP cg x) + 1) :=
+          Nat.add_le_add hXf hXg
+      _ = (codeSize cf + codeSize cg)
+          * ((F + 2) ^ (max (effR cf x) (effR cg x) + max (effP cf x) (effP cg x) + 1)
+            * (F + 1) ^ (max (effP cf x) (effP cg x) + 1)
+            * (Nat.sqrt F + 2) ^ (max (effP cf x) (effP cg x) + 1)) := by ring
+      _ ≤ (1 + codeSize cf + codeSize cg)
+          * ((F + 2) ^ (max (effR cf x) (effR cg x) + max (effP cf x) (effP cg x) + 1)
+            * (F + 1) ^ (max (effP cf x) (effP cg x) + 1)
+            * (Nat.sqrt F + 2) ^ (max (effP cf x) (effP cg x) + 1)) :=
+          Nat.mul_le_mul_right _ (by omega)
+      _ = (1 + codeSize cf + codeSize cg)
+          * (F + 2) ^ (max (effR cf x) (effR cg x) + max (effP cf x) (effP cg x) + 1)
+          * (F + 1) ^ (max (effP cf x) (effP cg x) + 1)
+          * (Nat.sqrt F + 2) ^ (max (effP cf x) (effP cg x) + 1) := by ring
+  | comp cf cg ihf ihg =>
+    intro F x hx
+    have hXg : ΨUeff cg F x ≤ codeSize cg
+        * (F + 2) ^ (effR (.comp cf cg) x + effP (.comp cf cg) x + 1)
+        * (F + 1) ^ (effP (.comp cf cg) x + 1)
+        * (Nat.sqrt F + 2) ^ (effP (.comp cf cg) x + 1) := by
+      refine le_trans (ihg F x hx) ?_
+      refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left _ ?_) ?_) ?_
+      · exact Nat.pow_le_pow_right (by omega)
+          (by rw [effR_comp_eq, effP_comp_eq]; omega)
+      · exact Nat.pow_le_pow_right (by omega)
+          (by rw [effP_comp_eq]; omega)
+      · exact Nat.pow_le_pow_right (by omega)
+          (by rw [effP_comp_eq]; omega)
+    have hXf : ΨU2 cf F ≤ codeSize cf
+        * (F + 2) ^ (effR (.comp cf cg) x + effP (.comp cf cg) x + 1)
+        * (F + 1) ^ (effP (.comp cf cg) x + 1)
+        * (Nat.sqrt F + 2) ^ (effP (.comp cf cg) x + 1) := by
+      refine le_trans (ΨU2_le_closed cf F) ?_
+      refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left _ ?_) ?_) ?_
+      · exact Nat.pow_le_pow_right (by omega)
+          (by rw [effR_comp_eq, effP_comp_eq]; omega)
+      · exact Nat.pow_le_pow_right (by omega)
+          (by rw [effP_comp_eq]; omega)
+      · exact Nat.pow_le_pow_right (by omega)
+          (by rw [effP_comp_eq]; omega)
+    rw [ΨUeff_comp_eq]
+    have hsize : codeSize (.comp cf cg) = 1 + codeSize cf + codeSize cg := rfl
+    rw [hsize]
+    calc ΨUeff cg F x + ΨU2 cf F
+        ≤ codeSize cg * (F + 2) ^ (effR (.comp cf cg) x + effP (.comp cf cg) x + 1)
+            * (F + 1) ^ (effP (.comp cf cg) x + 1)
+            * (Nat.sqrt F + 2) ^ (effP (.comp cf cg) x + 1)
+          + codeSize cf * (F + 2) ^ (effR (.comp cf cg) x + effP (.comp cf cg) x + 1)
+            * (F + 1) ^ (effP (.comp cf cg) x + 1)
+            * (Nat.sqrt F + 2) ^ (effP (.comp cf cg) x + 1) :=
+          Nat.add_le_add hXg hXf
+      _ = (codeSize cf + codeSize cg)
+          * ((F + 2) ^ (effR (.comp cf cg) x + effP (.comp cf cg) x + 1)
+            * (F + 1) ^ (effP (.comp cf cg) x + 1)
+            * (Nat.sqrt F + 2) ^ (effP (.comp cf cg) x + 1)) := by ring
+      _ ≤ (1 + codeSize cf + codeSize cg)
+          * ((F + 2) ^ (effR (.comp cf cg) x + effP (.comp cf cg) x + 1)
+            * (F + 1) ^ (effP (.comp cf cg) x + 1)
+            * (Nat.sqrt F + 2) ^ (effP (.comp cf cg) x + 1)) :=
+          Nat.mul_le_mul_right _ (by omega)
+      _ = (1 + codeSize cf + codeSize cg)
+          * (F + 2) ^ (effR (.comp cf cg) x + effP (.comp cf cg) x + 1)
+          * (F + 1) ^ (effP (.comp cf cg) x + 1)
+          * (Nat.sqrt F + 2) ^ (effP (.comp cf cg) x + 1) := by ring
+  | prec cf cg ihf ihg =>
+    intro F x hx
+    obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+      ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+    have hun1 : (Nat.pair a m).unpair.1 = a := by rw [Nat.unpair_pair]
+    have hun2 : (Nat.pair a m).unpair.2 = m := by rw [Nat.unpair_pair]
+    have ha_le : a ≤ F := by
+      have h1 : a ≤ Nat.pair a m := by
+        rw [pair_eq_local]
+        split_ifs with hh <;> omega
+      omega
+    have hsize : codeSize (.prec cf cg) = 1 + codeSize cf + codeSize cg := rfl
+    rw [hsize]
+    cases m with
+    | zero =>
+      rw [ΨUeff_prec_eq, hun2, if_pos rfl, hun1]
+      have heffR : effR cf a ≤ effR (.prec cf cg) (Nat.pair a 0) := by
+        rw [effR_prec_eq, hun1]
+        exact Nat.le_max_left _ _
+      have heffP : effP cf a ≤ effP (.prec cf cg) (Nat.pair a 0) := by
+        rw [effP_prec_eq, hun2, hun1, if_pos rfl]
+        omega
+      refine le_trans (ihf F a ha_le) ?_
+      refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul (by omega) ?_) ?_) ?_
+      · exact Nat.pow_le_pow_right (by omega) (by omega)
+      · exact Nat.pow_le_pow_right (by omega) (by omega)
+      · exact Nat.pow_le_pow_right (by omega) (by omega)
+    | succ m =>
+      rw [ΨUeff_prec_eq, hun2, if_neg (by omega), hun1]
+      have hsnd : m + 1 ≤ Nat.sqrt F := by
+        have h1 := snd_unpair_le_sqrt_local (Nat.pair a (m + 1))
+        rw [hun2] at h1
+        exact le_trans h1 (Nat.sqrt_le_sqrt hx)
+      have heffR : effR cf a ≤ effR (.prec cf cg) (Nat.pair a (m + 1)) := by
+        rw [effR_prec_eq, hun1]
+        exact Nat.le_max_left _ _
+      have heffRcg : rankR cg ≤ effR (.prec cf cg) (Nat.pair a (m + 1)) := by
+        rw [effR_prec_eq, hun1]
+        exact Nat.le_max_right _ _
+      have heffPcf : effP cf a + 1 ≤ effP (.prec cf cg) (Nat.pair a (m + 1)) := by
+        rw [effP_prec_eq, hun2, hun1, if_neg (by omega)]
+        omega
+      have heffPcg : rankP cg + 1 ≤ effP (.prec cf cg) (Nat.pair a (m + 1)) := by
+        rw [effP_prec_eq, hun2, hun1, if_neg (by omega)]
+        omega
+      have hXf : ΨUeff cf F a ≤ codeSize cf
+          * (F + 2) ^ (effR (.prec cf cg) (Nat.pair a (m + 1))
+              + effP (.prec cf cg) (Nat.pair a (m + 1)))
+          * (F + 1) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)))
+          * (Nat.sqrt F + 2) ^ (effP (.prec cf cg) (Nat.pair a (m + 1))) := by
+        refine le_trans (ihf F a ha_le) ?_
+        refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left _ ?_) ?_) ?_
+        · exact Nat.pow_le_pow_right (by omega) (by omega)
+        · exact Nat.pow_le_pow_right (by omega) (by omega)
+        · exact Nat.pow_le_pow_right (by omega) (by omega)
+      have hXg : ΨU2 cg F ≤ codeSize cg
+          * (F + 2) ^ (effR (.prec cf cg) (Nat.pair a (m + 1))
+              + effP (.prec cf cg) (Nat.pair a (m + 1)))
+          * (F + 1) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)))
+          * (Nat.sqrt F + 2) ^ (effP (.prec cf cg) (Nat.pair a (m + 1))) := by
+        refine le_trans (ΨU2_le_closed cg F) ?_
+        refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left _ ?_) ?_) ?_
+        · exact Nat.pow_le_pow_right (by omega) (by omega)
+        · exact Nat.pow_le_pow_right (by omega) (by omega)
+        · exact Nat.pow_le_pow_right (by omega) (by omega)
+      have hsum : ΨUeff cf F a + ΨU2 cg F
+          ≤ (codeSize cf + codeSize cg)
+            * ((F + 2) ^ (effR (.prec cf cg) (Nat.pair a (m + 1))
+                + effP (.prec cf cg) (Nat.pair a (m + 1)))
+              * (F + 1) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)))
+              * (Nat.sqrt F + 2) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)))) := by
+        calc ΨUeff cf F a + ΨU2 cg F
+            ≤ codeSize cf * (F + 2) ^ (effR (.prec cf cg) (Nat.pair a (m + 1))
+                + effP (.prec cf cg) (Nat.pair a (m + 1)))
+              * (F + 1) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)))
+              * (Nat.sqrt F + 2) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)))
+              + codeSize cg * (F + 2) ^ (effR (.prec cf cg) (Nat.pair a (m + 1))
+                + effP (.prec cf cg) (Nat.pair a (m + 1)))
+              * (F + 1) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)))
+              * (Nat.sqrt F + 2) ^ (effP (.prec cf cg) (Nat.pair a (m + 1))) :=
+              Nat.add_le_add hXf hXg
+          _ = (codeSize cf + codeSize cg)
+              * ((F + 2) ^ (effR (.prec cf cg) (Nat.pair a (m + 1))
+                  + effP (.prec cf cg) (Nat.pair a (m + 1)))
+                * (F + 1) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)))
+                * (Nat.sqrt F + 2) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)))) := by ring
+      have hcoeff : (m + 1 + F + 1) * (Nat.sqrt F + 2)
+          ≤ (F + 2) * (F + 1) * (Nat.sqrt F + 2) := by
+        refine Nat.mul_le_mul_right _ ?_
+        have hsqrtF : Nat.sqrt F ≤ F := Nat.sqrt_le_self F
+        nlinarith [hsnd, hsqrtF, Nat.zero_le (F * F)]
+      calc (m + 1 + F + 1) * (Nat.sqrt F + 2) * (ΨUeff cf F a + ΨU2 cg F)
+          ≤ (F + 2) * (F + 1) * (Nat.sqrt F + 2)
+            * ((codeSize cf + codeSize cg)
+              * ((F + 2) ^ (effR (.prec cf cg) (Nat.pair a (m + 1))
+                  + effP (.prec cf cg) (Nat.pair a (m + 1)))
+                * (F + 1) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)))
+                * (Nat.sqrt F + 2) ^ (effP (.prec cf cg) (Nat.pair a (m + 1))))) :=
+            Nat.mul_le_mul hcoeff hsum
+        _ ≤ (1 + codeSize cf + codeSize cg)
+            * ((F + 2) ^ (effR (.prec cf cg) (Nat.pair a (m + 1))
+                + effP (.prec cf cg) (Nat.pair a (m + 1))) * (F + 2))
+            * ((F + 1) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)))
+              * (F + 1)
+              * ((Nat.sqrt F + 2) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)))
+                * (Nat.sqrt F + 2))) := by
+            have hsizele : codeSize cf + codeSize cg ≤ 1 + codeSize cf + codeSize cg := by omega
+            calc (F + 2) * (F + 1) * (Nat.sqrt F + 2)
+                  * ((codeSize cf + codeSize cg)
+                    * ((F + 2) ^ (effR (.prec cf cg) (Nat.pair a (m + 1))
+                        + effP (.prec cf cg) (Nat.pair a (m + 1)))
+                      * (F + 1) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)))
+                      * (Nat.sqrt F + 2) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)))))
+                ≤ ((F + 2) * (F + 1) * (Nat.sqrt F + 2))
+                  * ((1 + codeSize cf + codeSize cg)
+                    * ((F + 2) ^ (effR (.prec cf cg) (Nat.pair a (m + 1))
+                        + effP (.prec cf cg) (Nat.pair a (m + 1)))
+                      * (F + 1) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)))
+                      * (Nat.sqrt F + 2) ^ (effP (.prec cf cg) (Nat.pair a (m + 1))))) := by
+                  refine Nat.mul_le_mul le_rfl ?_
+                  exact Nat.mul_le_mul_right _ hsizele
+              _ = (1 + codeSize cf + codeSize cg)
+                  * ((F + 2) ^ (effR (.prec cf cg) (Nat.pair a (m + 1))
+                      + effP (.prec cf cg) (Nat.pair a (m + 1))) * (F + 2))
+                  * ((F + 1) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)))
+                    * (F + 1)
+                    * ((Nat.sqrt F + 2) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)))
+                      * (Nat.sqrt F + 2))) := by ring
+        _ = (1 + codeSize cf + codeSize cg)
+            * (F + 2) ^ (effR (.prec cf cg) (Nat.pair a (m + 1))
+                + effP (.prec cf cg) (Nat.pair a (m + 1)) + 1)
+            * (F + 1) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)) + 1)
+            * (Nat.sqrt F + 2) ^ (effP (.prec cf cg) (Nat.pair a (m + 1)) + 1) := by
+            simp only [pow_succ]
+            ring
+
+  | rfind' cf ihf =>
+    intro F x _
+    rw [ΨUeff_rfind_eq, effR_rfind_eq, effP_rfind_eq]
+    have hsize : codeSize (.rfind' cf) = 1 + codeSize cf := rfl
+    rw [hsize]
+    have hcoeff : Nat.sqrt F + 1 ≤ (F + 2) ^ 2 * (Nat.sqrt F + 2) := by
+      calc Nat.sqrt F + 1 ≤ F + 2 := by
+            have hsqrtF : Nat.sqrt F ≤ F := Nat.sqrt_le_self F
+            omega
+        _ ≤ (F + 2) ^ 2 := Nat.le_self_pow (by norm_num) _
+        _ ≤ (F + 2) ^ 2 * (Nat.sqrt F + 2) :=
+            Nat.le_mul_of_pos_right _ (by omega)
+    have h1 : (F + 1) ^ (rankP cf) ≤ (F + 1) ^ (rankP cf + 1) :=
+      Nat.pow_le_pow_right (Nat.one_le_iff_ne_zero.mpr (Nat.succ_ne_zero F)) (Nat.le_succ _)
+    have h2 : (Nat.sqrt F + 2) ^ (rankP cf) ≤ (Nat.sqrt F + 2) ^ (rankP cf + 1) :=
+      Nat.pow_le_pow_right (Nat.one_le_iff_ne_zero.mpr (by omega)) (Nat.le_succ _)
+    have h3 : (F + 2) ^ (rankR cf + rankP cf) * (F + 2) * (F + 2)
+        ≤ (F + 2) ^ (rankR cf + 1 + rankP cf + 1) := by
+      rw [show rankR cf + 1 + rankP cf + 1 = (rankR cf + rankP cf) + 2 by omega]
+      simp only [pow_succ]
+      exact le_rfl
+    calc (Nat.sqrt F + 1) * ΨU2 cf F
+        ≤ ((F + 2) ^ 2 * (Nat.sqrt F + 2)) * (codeSize cf * (F + 2) ^ (rankR cf + rankP cf)
+            * (F + 1) ^ (rankP cf) * (Nat.sqrt F + 2) ^ (rankP cf)) :=
+          Nat.mul_le_mul hcoeff (ΨU2_le_closed cf F)
+      _ = codeSize cf * ((F + 2) ^ (rankR cf + rankP cf) * (F + 2) * (F + 2))
+          * ((F + 1) ^ (rankP cf) * (Nat.sqrt F + 2) ^ (rankP cf) * (Nat.sqrt F + 2)) := by ring
+      _ ≤ (1 + codeSize cf) * ((F + 2) ^ (rankR cf + rankP cf) * (F + 2) * (F + 2))
+          * ((F + 1) ^ (rankP cf) * (Nat.sqrt F + 2) ^ (rankP cf) * (Nat.sqrt F + 2)) :=
+          Nat.mul_le_mul_right _
+            (Nat.mul_le_mul_right _ (Nat.le.intro (Nat.add_comm (codeSize cf) 1)))
+      _ ≤ (1 + codeSize cf) * ((F + 2) ^ (rankR cf + rankP cf) * (F + 2) * (F + 2))
+          * ((F + 1) ^ (rankP cf + 1) * (Nat.sqrt F + 2) ^ (rankP cf) * (Nat.sqrt F + 2)) :=
+          Nat.mul_le_mul le_rfl (Nat.mul_le_mul (Nat.mul_le_mul h1 le_rfl) le_rfl)
+      _ ≤ (1 + codeSize cf) * (F + 2) ^ (rankR cf + 1 + rankP cf + 1)
+          * ((F + 1) ^ (rankP cf + 1) * (Nat.sqrt F + 2) ^ (rankP cf + 1)) := by
+          have hs : (Nat.sqrt F + 2) ^ (rankP cf) * (Nat.sqrt F + 2)
+              = (Nat.sqrt F + 2) ^ (rankP cf + 1) := by rw [pow_succ]
+          refine Nat.mul_le_mul ?_ ?_
+          · exact Nat.mul_le_mul_left _ h3
+          · calc ((F + 1) ^ (rankP cf + 1) * (Nat.sqrt F + 2) ^ (rankP cf)) * (Nat.sqrt F + 2)
+                = (F + 1) ^ (rankP cf + 1) * ((Nat.sqrt F + 2) ^ (rankP cf) * (Nat.sqrt F + 2)) := by ring
+              _ ≤ (F + 1) ^ (rankP cf + 1) * (Nat.sqrt F + 2) ^ (rankP cf + 1) :=
+                  Nat.mul_le_mul_left _ (le_of_eq hs)
+      _ = (1 + codeSize cf) * (F + 2) ^ (rankR cf + 1 + rankP cf + 1)
+          * (F + 1) ^ (rankP cf + 1) * (Nat.sqrt F + 2) ^ (rankP cf + 1) := by ring
+
+theorem ΨUeff_K_bound (c : OCode) (F x : Nat) (hc : codeSize c ≤ F) (hx : x ≤ F) :
+    ΨUeff c F x ≤ F * (F + 2) ^ (2 * F + 1) * (F + 1) ^ (F + 1)
+      * (Nat.sqrt F + 2) ^ (F + 1) := by
+  obtain ⟨hR, hP⟩ := eff_le_size c x
+  refine le_trans (ΨUeff_le_closed c F x hx) ?_
+  refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul hc ?_) ?_) ?_
+  · exact Nat.pow_le_pow_right (by omega) (by omega)
+  · exact Nat.pow_le_pow_right (by omega) (by omega)
+  · exact Nat.pow_le_pow_right (by omega) (by omega)
+
+/-- The effective closed form at product fuel K=3d+4 still
+exceeds altQ d for all d>=1 (bound-form crossing via
+rank exponents up to size; altQ d < 3^(3d+1) <= 5^(2K)
+<= K*(K+2)^(2K+1)*(K+1)^(K+1)*(sqrt K+2)^K). -/
+theorem altQ_lt_Φeffbound : ∀ d, 1 ≤ d →
+    altQ d < (3 * d + 4) * ((3 * d + 4) + 2) ^ (2 * (3 * d + 4) + 1)
+      * ((3 * d + 4) + 1) ^ ((3 * d + 4) + 1)
+      * (Nat.sqrt (3 * d + 4) + 2) ^ (3 * d + 4) := by
+  intro d hd
+  have h27 : 27 * 3 ^ d ≤ 3 ^ (3 * d + 1) := by
+    have hexp : 3 * d + 1 = d + (2 * d + 1) := by ring
+    have hpow : (3 : Nat) ^ 3 ≤ 3 ^ (2 * d + 1) :=
+      Nat.pow_le_pow_right (by norm_num) (by omega)
+    calc 27 * 3 ^ d = 3 ^ 3 * 3 ^ d := by norm_num
+      _ ≤ 3 ^ (2 * d + 1) * 3 ^ d := Nat.mul_le_mul_right _ hpow
+      _ = 3 ^ (3 * d + 1) := by
+          rw [← pow_add]
+          congr 1
+          ring
+  have halt : altQ d < 3 ^ (3 * d + 1) := by
+    have h2 := altQ_eq d
+    omega
+  have hK : 5 ^ (2 * (3 * d + 4)) ≤ (3 * d + 4) * ((3 * d + 4) + 2) ^ (2 * (3 * d + 4) + 1)
+      * ((3 * d + 4) + 1) ^ ((3 * d + 4) + 1)
+      * (Nat.sqrt (3 * d + 4) + 2) ^ (3 * d + 4) := by
+    have h1 : (1 : Nat) ≤ 3 * d + 4 := by omega
+    have h2 : (5 : Nat) ^ (2 * (3 * d + 4)) ≤ ((3 * d + 4) + 2) ^ (2 * (3 * d + 4) + 1) :=
+      le_trans (Nat.pow_le_pow_left (by omega) _)
+        (Nat.pow_le_pow_right (by omega) (by omega))
+    have h3 : (1 : Nat) ≤ ((3 * d + 4) + 1) ^ ((3 * d + 4) + 1) :=
+      Nat.one_le_pow _ _ (by omega)
+    have h4 : (1 : Nat) ≤ (Nat.sqrt (3 * d + 4) + 2) ^ (3 * d + 4) :=
+      Nat.one_le_pow _ _ (by omega)
+    calc (5 : Nat) ^ (2 * (3 * d + 4))
+        = 1 * 5 ^ (2 * (3 * d + 4)) * 1 * 1 := by ring
+      _ ≤ (3 * d + 4) * ((3 * d + 4) + 2) ^ (2 * (3 * d + 4) + 1)
+          * ((3 * d + 4) + 1) ^ ((3 * d + 4) + 1)
+          * (Nat.sqrt (3 * d + 4) + 2) ^ (3 * d + 4) :=
+          Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul h1 h2) h3) h4
+  have hle : 3 ^ (3 * d + 1) ≤ 5 ^ (2 * (3 * d + 4)) :=
+    le_trans (Nat.pow_le_pow_left (by norm_num) _)
+      (Nat.pow_le_pow_right (by norm_num) (by omega))
+  exact lt_of_lt_of_le halt (le_trans hle hK)
+
+
+
+
 #print axioms prodK16_oracle
 #print axioms prodK16_oracleAttains
 #print axioms prodK24_oracle
@@ -7334,5 +8288,916 @@ theorem EBT_precChain_ge : ∀ (F d : Nat), 1 ≤ d →
 #print axioms tmCost_precChain_pair0
 #print axioms EBT_precChain_ge
 
+
+/-! ## EBT2: trajectory-gated EBT (loop_collapse_14)
+
+`EBT2Step` is `EBTStep` (loop_13) with three changes,
+mixing guard-only caps and actual-trajectory terms in
+the step (like EBexact2, loop_11): comp cf term is the
+uniform cap `ΨU2 cf (F+1)`; prec prev term is gated to
+0 at snd=0 (no actual recursion there; fixes the
+loop_13 precChain bound-form growth) and prec cg term
+is `ΨU2 cg (F+1)`; rfind' term is the stopIdx sum of
+`EBT2Step prev F cf` over the actual visited inputs
+pair (fst x) (snd x + k), k <= stopIdx cf x (F+1)
+(loop_10 form), instead of the uniform
+(sqrt+1)*ΨU cap. `EBT2_le_ΨUeff`: at inputs <=F,
+EBT2 F c x <= ΨUeff c F x (prec snd=0 via the gated
+prev term; snd>=1 via the ΨUeff prec coefficient
+(snd+F+1)(sqrt F+2) absorbing cf+seq+prev). Soundness
+`eval_empty_le_EBT2`/`tmCost_empty_le_EBT2` copied from
+loop_13 with ΨU2 caps. `tmCost_le_ΨUeff` is the
+composite at inputs <=F. -/
+
+def EBT2Step (prev : OCode → Nat → Nat) (F : Nat) : OCode → Nat → Nat
+  | .zero, _ => 0
+  | .succ, _ => 0
+  | .left, _ => 0
+  | .right, _ => 0
+  | .query, _ => 1
+  | .pair cf cg, x => EBT2Step prev F cf x + EBT2Step prev F cg x
+  | .comp cf cg, x => EBT2Step prev F cg x + ΨU2 cf (F + 1)
+  | .prec cf cg, x => (x.unpair.2 + 1) * EBT2Step prev F cf x.unpair.1
+      + x.unpair.2 * ΨU2 cg (F + 1)
+      + (if x.unpair.2 = 0 then 0
+        else prev (.prec cf cg) (Nat.pair x.unpair.1 (x.unpair.2 - 1)))
+  | .rfind' cf, x => EBSumOfC
+      (fun k => EBT2Step prev F cf (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+      (stopIdx cf x (F + 1))
+
+def EBT2 : Nat → OCode → Nat → Nat
+  | 0 => fun _ _ => 0
+  | F + 1 => EBT2Step (EBT2 F) F
+
+theorem EBT2_succ (F : Nat) (c : OCode) (x : Nat) :
+    EBT2 (F + 1) c x = EBT2Step (EBT2 F) F c x := rfl
+
+theorem EBT2Step_pair (prev : OCode → Nat → Nat) (F : Nat) (cf cg : OCode) (x : Nat) :
+    EBT2Step prev F (.pair cf cg) x
+      = EBT2Step prev F cf x + EBT2Step prev F cg x := rfl
+
+theorem EBT2Step_comp (prev : OCode → Nat → Nat) (F : Nat) (cf cg : OCode) (x : Nat) :
+    EBT2Step prev F (.comp cf cg) x = EBT2Step prev F cg x + ΨU2 cf (F + 1) := rfl
+
+theorem EBT2Step_prec (prev : OCode → Nat → Nat) (F : Nat) (cf cg : OCode) (x : Nat) :
+    EBT2Step prev F (.prec cf cg) x
+      = (x.unpair.2 + 1) * EBT2Step prev F cf x.unpair.1
+        + x.unpair.2 * ΨU2 cg (F + 1)
+        + (if x.unpair.2 = 0 then 0
+          else prev (.prec cf cg) (Nat.pair x.unpair.1 (x.unpair.2 - 1))) := rfl
+
+theorem EBT2Step_rfind (prev : OCode → Nat → Nat) (F : Nat) (cf : OCode) (x : Nat) :
+    EBT2Step prev F (.rfind' cf) x
+      = EBSumOfC
+        (fun k => EBT2Step prev F cf (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+        (stopIdx cf x (F + 1)) := rfl
+
+theorem EBT2Step_leaf (prev : OCode → Nat → Nat) (F : Nat) (x : Nat) :
+    EBT2Step prev F .zero x = 0 ∧ EBT2Step prev F .succ x = 0 ∧
+    EBT2Step prev F .left x = 0 ∧ EBT2Step prev F .right x = 0 ∧
+    EBT2Step prev F .query x = 1 := ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem EBT2Step_mono {f g : OCode → Nat → Nat} {F F' : Nat}
+    (hfg : ∀ c x, f c x ≤ g c x) (hFF : F ≤ F') :
+    ∀ (c : OCode) (x : Nat), EBT2Step f F c x ≤ EBT2Step g F' c x := by
+  intro c
+  induction c with
+  | zero => intro x; exact le_rfl
+  | succ => intro x; exact le_rfl
+  | left => intro x; exact le_rfl
+  | right => intro x; exact le_rfl
+  | query => intro x; exact le_rfl
+  | pair cf cg ihf ihg =>
+    intro x
+    rw [EBT2Step_pair, EBT2Step_pair]
+    exact Nat.add_le_add (ihf x) (ihg x)
+  | comp cf cg ihf ihg =>
+    intro x
+    rw [EBT2Step_comp, EBT2Step_comp]
+    exact Nat.add_le_add (ihg x) (ΨU2_mono_le (by omega) cf)
+  | prec cf cg ihf ihg =>
+    intro x
+    rw [EBT2Step_prec, EBT2Step_prec]
+    refine Nat.add_le_add (Nat.add_le_add ?_ ?_) ?_
+    · exact Nat.mul_le_mul_left _ (ihf x.unpair.1)
+    · exact Nat.mul_le_mul_left _ (ΨU2_mono_le (by omega) cg)
+    · by_cases hsnd : x.unpair.2 = 0
+      · rw [if_pos hsnd, if_pos hsnd]
+      · rw [if_neg hsnd, if_neg hsnd]
+        exact hfg (.prec cf cg) _
+  | rfind' cf ihf =>
+    intro x
+    rw [EBT2Step_rfind, EBT2Step_rfind]
+    refine le_trans (EBSumOfC_mono_f (fun k => ihf _) _) ?_
+    exact EBSumOfC_mono_B (stopIdx_mono_le (by omega) cf x)
+
+theorem EBT2_mono_step : ∀ (F : Nat) (c : OCode) (x : Nat),
+    EBT2 F c x ≤ EBT2 (F + 1) c x := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro c x
+    rw [EBT2_succ (F + 1), EBT2_succ F]
+    exact EBT2Step_mono ihF (Nat.le_succ F) c x
+
+theorem EBT2_mono_le {F G : Nat} (h : F ≤ G) (c : OCode) (x : Nat) :
+    EBT2 F c x ≤ EBT2 G c x := by
+  induction G, h using Nat.le_induction with
+  | base => exact le_rfl
+  | succ m _ ih => exact le_trans ih (EBT2_mono_step m c x)
+
+/-- EBT2 at inputs <= F is bounded by ΨUeff, for every
+code (no success hypothesis: prec snd=0 prev term is
+gated to 0; snd>=1 prev term bounded by ΨUeff prec at
+fuel F via the outer IH, then mono to fuel F+1 forms;
+rfind' stopIdx sum bounded termwise by ΨU2 cf (F+1)
+using rfind_step_inputs_lt at visited inputs). -/
+theorem EBT2_le_ΨUeff : ∀ (F : Nat) (c : OCode) (x : Nat), x ≤ F →
+    EBT2 F c x ≤ ΨUeff c F x := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x _
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x _
+      rw [EBT2_succ, (EBT2Step_leaf (EBT2 F) F x).1]
+      exact Nat.zero_le _
+    | succ =>
+      intro x _
+      rw [EBT2_succ, (EBT2Step_leaf (EBT2 F) F x).2.1]
+      exact Nat.zero_le _
+    | left =>
+      intro x _
+      rw [EBT2_succ, (EBT2Step_leaf (EBT2 F) F x).2.2.1]
+      exact Nat.zero_le _
+    | right =>
+      intro x _
+      rw [EBT2_succ, (EBT2Step_leaf (EBT2 F) F x).2.2.2.1]
+      exact Nat.zero_le _
+    | query =>
+      intro x _
+      rw [EBT2_succ, (EBT2Step_leaf (EBT2 F) F x).2.2.2.2]
+      exact le_rfl
+    | pair cf cg ihf ihg =>
+      intro x hx
+      rw [EBT2_succ, EBT2Step_pair, ΨUeff_pair_eq]
+      exact Nat.add_le_add (ihf x hx) (ihg x hx)
+    | comp cf cg ihf ihg =>
+      intro x hx
+      rw [EBT2_succ, EBT2Step_comp, ΨUeff_comp_eq]
+      exact Nat.add_le_add (ihg x hx) le_rfl
+    | prec cf cg ihf ihg =>
+      intro x hx
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      have haF : a ≤ F + 1 := by
+        have h1 : a ≤ Nat.pair a m := by
+          rw [pair_eq_local]
+          split_ifs with hh <;> omega
+        exact le_trans h1 hx
+      have hun1 : (Nat.pair a m).unpair.1 = a := by rw [Nat.unpair_pair]
+      have hun2 : (Nat.pair a m).unpair.2 = m := by rw [Nat.unpair_pair]
+      cases m with
+      | zero =>
+        have hcf : EBT2Step (EBT2 F) F cf a ≤ ΨUeff cf (F + 1) a := by
+          have h := ihf a haF
+          rwa [EBT2_succ] at h
+        rw [EBT2_succ, EBT2Step_prec, ΨUeff_prec_eq, if_pos hun2, if_pos hun2,
+          hun1, hun2]
+        omega
+      | succ m =>
+        have hun1s : (Nat.pair a (m + 1)).unpair.1 = a := by rw [Nat.unpair_pair]
+        have hun2s : (Nat.pair a (m + 1)).unpair.2 = m + 1 := by rw [Nat.unpair_pair]
+        have hun1m : (Nat.pair a m).unpair.1 = a := by rw [Nat.unpair_pair]
+        have hun2m : (Nat.pair a m).unpair.2 = m := by rw [Nat.unpair_pair]
+        have hpairmF : Nat.pair a m ≤ F := by
+          have hlt : Nat.pair a m < Nat.pair a (m + 1) := by
+            refine lt_of_le_of_ne (pair_mono_local (le_refl a) (Nat.le_succ m)) ?_
+            intro heq
+            have h2 := congrArg (fun z => z.unpair.2) heq
+            rw [Nat.unpair_pair, Nat.unpair_pair] at h2
+            omega
+          omega
+        have hsnd : m + 1 ≤ Nat.sqrt (F + 1) := by
+          have h1 := snd_unpair_le_sqrt_local (Nat.pair a (m + 1))
+          rw [hun2s] at h1
+          exact le_trans h1 (Nat.sqrt_le_sqrt hx)
+        have hcf1 : EBT2Step (EBT2 F) F cf a ≤ ΨUeff cf (F + 1) a := by
+          have h := ihf a haF
+          rwa [EBT2_succ] at h
+        have hprevF : EBT2 F (.prec cf cg) (Nat.pair a m)
+            ≤ ΨUeff (.prec cf cg) F (Nat.pair a m) :=
+          ihF (.prec cf cg) (Nat.pair a m) hpairmF
+        have hprevU : ΨUeff (.prec cf cg) F (Nat.pair a m)
+            ≤ (m + F + 1) * (Nat.sqrt (F + 1) + 2)
+              * (ΨUeff cf (F + 1) a + ΨU2 cg (F + 1)) := by
+          rw [ΨUeff_prec_eq, hun1m, hun2m]
+          by_cases hm0 : m = 0
+          · subst hm0
+            rw [if_pos rfl]
+            calc ΨUeff cf F a ≤ ΨUeff cf (F + 1) a :=
+                  ΨUeff_mono_le (Nat.le_succ F) cf a
+              _ ≤ ΨUeff cf (F + 1) a + ΨU2 cg (F + 1) := Nat.le_add_right _ _
+              _ ≤ ((0 + F + 1) * (Nat.sqrt (F + 1) + 2))
+                  * (ΨUeff cf (F + 1) a + ΨU2 cg (F + 1)) :=
+                  Nat.le_mul_of_pos_left _ (by positivity)
+          · rw [if_neg hm0]
+            refine Nat.mul_le_mul (Nat.mul_le_mul ?_ ?_) ?_
+            · omega
+            · have hs : Nat.sqrt F ≤ Nat.sqrt (F + 1) :=
+                Nat.sqrt_le_sqrt (Nat.le_succ F)
+              omega
+            · exact Nat.add_le_add (ΨUeff_mono_le (Nat.le_succ F) cf a)
+                (ΨU2_mono_le (Nat.le_succ F) cg)
+        have hsub1 : m + 1 - 1 = m := by omega
+        rw [EBT2_succ, EBT2Step_prec, ΨUeff_prec_eq, hun1s, hun2s]
+        rw [if_neg (by omega : (m + 1) ≠ 0), if_neg (by omega : (m + 1) ≠ 0),
+          hsub1]
+        calc (m + 1 + 1) * EBT2Step (EBT2 F) F cf a
+              + (m + 1) * ΨU2 cg (F + 1)
+              + EBT2 F (.prec cf cg) (Nat.pair a m)
+            ≤ (m + 1 + 1) * ΨUeff cf (F + 1) a
+              + (m + 1) * (ΨUeff cf (F + 1) a + ΨU2 cg (F + 1))
+              + (m + F + 1) * (Nat.sqrt (F + 1) + 2)
+                * (ΨUeff cf (F + 1) a + ΨU2 cg (F + 1)) :=
+              Nat.add_le_add (Nat.add_le_add
+                (Nat.mul_le_mul_left _ hcf1)
+                (Nat.mul_le_mul_left _ (Nat.le_add_left _ _)))
+                (le_trans hprevF hprevU)
+          _ ≤ ((m + 1 + 1) + (m + 1))
+                * (ΨUeff cf (F + 1) a + ΨU2 cg (F + 1))
+              + (m + F + 1) * (Nat.sqrt (F + 1) + 2)
+                * (ΨUeff cf (F + 1) a + ΨU2 cg (F + 1)) := by
+              refine Nat.add_le_add_right ?_ _
+              calc (m + 1 + 1) * ΨUeff cf (F + 1) a
+                    + (m + 1) * (ΨUeff cf (F + 1) a + ΨU2 cg (F + 1))
+                  ≤ (m + 1 + 1) * (ΨUeff cf (F + 1) a + ΨU2 cg (F + 1))
+                    + (m + 1) * (ΨUeff cf (F + 1) a + ΨU2 cg (F + 1)) :=
+                    Nat.add_le_add_right
+                      (Nat.mul_le_mul_left _ (Nat.le_add_right _ _)) _
+                _ = ((m + 1 + 1) + (m + 1))
+                    * (ΨUeff cf (F + 1) a + ΨU2 cg (F + 1)) := by ring
+          _ ≤ (2 * (Nat.sqrt (F + 1) + 2))
+                * (ΨUeff cf (F + 1) a + ΨU2 cg (F + 1))
+              + (m + F + 1) * (Nat.sqrt (F + 1) + 2)
+                * (ΨUeff cf (F + 1) a + ΨU2 cg (F + 1)) :=
+              Nat.add_le_add_right (Nat.mul_le_mul_right _ (by omega)) _
+          _ = ((m + 1) + (F + 1) + 1) * (Nat.sqrt (F + 1) + 2)
+              * (ΨUeff cf (F + 1) a + ΨU2 cg (F + 1)) := by ring
+    | rfind' cf ihf =>
+      intro x hx
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      have hun1 : (Nat.pair a m).unpair.1 = a := by rw [Nat.unpair_pair]
+      have hun2 : (Nat.pair a m).unpair.2 = m := by rw [Nat.unpair_pair]
+      rw [EBT2_succ, EBT2Step_rfind, ΨUeff_rfind_eq, hun1, hun2]
+      refine le_trans (EBSumOfC_le (g := fun k => EBT2Step (EBT2 F) F cf
+        (Nat.pair a (m + k))) (B := stopIdx cf (Nat.pair a m) (F + 1))
+        (M := ΨU2 cf (F + 1)) ?_) ?_
+      · intro j hj
+        have hjF : Nat.pair a (m + j) ≤ F + 1 := by
+          cases hev : OEvalnQ (fun _ => false) (F + 1) (.rfind' cf)
+              (Nat.pair a m) with
+          | none =>
+            have hs0 : stopIdx cf (Nat.pair a m) (F + 1) = 0 := by
+              simp [stopIdx, hev]
+            have hj0 : j = 0 := by omega
+            subst hj0
+            simpa using hx
+          | some p =>
+            obtain ⟨y, q⟩ := p
+            have hstop : stopIdx cf (Nat.pair a m) (F + 1) = y - m := by
+              have hh := stopIdx_of_eval cf (Nat.pair a m) y q (F + 1) hev
+              rwa [hun2] at hh
+            have hmy : m ≤ y :=
+              ((query_bound_aux (fun _ => false) (F + 1)).2.2 cf a m y q hev).1
+            have hlt := rfind_step_inputs_lt (F + 1) cf a m y q hev (m + j)
+              (by omega) (by omega)
+            omega
+        have h1 : EBT2 (F + 1) cf (Nat.pair a (m + j))
+            ≤ ΨUeff cf (F + 1) (Nat.pair a (m + j)) := ihf _ hjF
+        rw [EBT2_succ] at h1
+        exact le_trans h1 (ΨUeff_le_ΨU2 cf (F + 1) _ hjF)
+      · exact Nat.mul_le_mul_right _
+          (by have hh := stopIdx_le_sqrt_rfind cf (Nat.pair a m) (F + 1)
+              omega)
+
+/-! ## EBT2 soundness (loop_collapse_14)
+
+`eval_empty_le_EBT2`: successful empty evaluations at
+fuel G<=F satisfy q <= EBT2 G c x, by fuel induction
+with code induction at top fuel (copied from loop_13
+`eval_empty_le_EBT_aux`): comp cf term via
+EBT2_le_ΨUeff + ΨUeff_le_ΨU2 at the actual output
+(guard yg<=F), prec cg term likewise, rfind' via the
+shifted EBT2 sum auxiliary with stopIdx_of_eval.
+`tmCost_empty_le_EBT2`: same for (tmCost empty F c x).2
+on all inputs. `tmCost_le_ΨUeff`: composite at inputs
+<=F. -/
+
+theorem eval_empty_le_EBT2_aux : ∀ F : Nat, ∀ G : Nat, G ≤ F →
+    ∀ (c : OCode) (x y q : Nat),
+      OEvalnQ (fun _ => false) G c x = some (y, q) → q ≤ EBT2 G c x := by
+  intro F
+  induction F with
+  | zero =>
+    intro G hG c x y q h
+    have hG0 : G = 0 := by omega
+    subst hG0
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro G hG c
+    by_cases hGF : G ≤ F
+    · exact ihF G hGF c
+    · have hGeq : G = F + 1 := by omega
+      subst hGeq
+      induction c with
+      | zero =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [EBT2_succ, (EBT2Step_leaf (EBT2 F) F x).1]
+      | succ =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [EBT2_succ, (EBT2Step_leaf (EBT2 F) F x).2.1]
+      | left =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [EBT2_succ, (EBT2Step_leaf (EBT2 F) F x).2.2.1]
+      | right =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [EBT2_succ, (EBT2Step_leaf (EBT2 F) F x).2.2.2.1]
+      | query =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨_, rfl⟩ := h
+        rw [EBT2_succ, (EBT2Step_leaf (EBT2 F) F x).2.2.2.2]
+      | pair cf cg ihf ihg =>
+        intro x y q h
+        by_cases hx : x ≤ F
+        · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+          | none => simp [OEvalnQ, hx, hf] at h
+          | some pf =>
+            cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+            | none => simp [OEvalnQ, hx, hf, hg] at h
+            | some pg =>
+              obtain ⟨yf, qf⟩ := pf
+              obtain ⟨yg, qg⟩ := pg
+              simp [OEvalnQ, hx, hf, hg] at h
+              obtain ⟨rfl, rfl⟩ := h
+              rw [EBT2_succ, EBT2Step_pair]
+              exact Nat.add_le_add (ihf x yf qf hf) (ihg x yg qg hg)
+        · simp [OEvalnQ, hx] at h
+      | comp cf cg ihf ihg =>
+        intro x y q h
+        by_cases hx : x ≤ F
+        · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hg] at h
+          | some pg =>
+            obtain ⟨yg, qg⟩ := pg
+            cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+            | none => simp [OEvalnQ, hx, hg, hf] at h
+            | some pf =>
+              obtain ⟨yf, qf⟩ := pf
+              simp [OEvalnQ, hx, hg, hf] at h
+              obtain ⟨rfl, rfl⟩ := h
+              rw [EBT2_succ, EBT2Step_comp]
+              refine Nat.add_le_add (ihg x yg qg hg) ?_
+              have hgF : yg ≤ F + 1 :=
+                le_trans (eval_succ_guard_local hf) (Nat.le_succ F)
+              exact le_trans (le_trans (ihf yg yf qf hf)
+                (EBT2_le_ΨUeff (F + 1) cf yg hgF))
+                (ΨUeff_le_ΨU2 cf (F + 1) yg hgF)
+        · simp [OEvalnQ, hx] at h
+      | prec cf cg ihf ihg =>
+        intro x y q h
+        obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+          ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+        by_cases hx : Nat.pair a m ≤ F
+        · cases m with
+          | zero =>
+            cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+            | none => simp [OEvalnQ, hx, hf] at h
+            | some pf =>
+              obtain ⟨yf, qb⟩ := pf
+              simp [OEvalnQ, hx, hf] at h
+              obtain ⟨rfl, rfl⟩ := h
+              have hqb : qb ≤ EBT2Step (EBT2 F) F cf a := ihf a yf qb hf
+              have hun1 : (Nat.pair a 0).unpair.1 = a := by rw [Nat.unpair_pair]
+              have hun2 : (Nat.pair a 0).unpair.2 = 0 := by rw [Nat.unpair_pair]
+              rw [EBT2_succ, EBT2Step_prec, if_pos hun2, hun1, hun2]
+              omega
+          | succ m =>
+            cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+            | none => simp [OEvalnQ, hx, hf] at h
+            | some pf =>
+              obtain ⟨yf, qb⟩ := pf
+              cases hrec : OEvalnQ (fun _ => false) F (.prec cf cg)
+                  (Nat.pair a m) with
+              | none => simp [OEvalnQ, hx, hf, hrec] at h
+              | some pr =>
+                obtain ⟨i, qi⟩ := pr
+                cases hg : OEvalnQ (fun _ => false) (F + 1) cg
+                    (Nat.pair a (Nat.pair m i)) with
+                | none => simp [OEvalnQ, hx, hf, hrec, hg] at h
+                | some pg =>
+                  obtain ⟨z, qz⟩ := pg
+                  simp [OEvalnQ, hx, hf, hrec, hg] at h
+                  obtain ⟨rfl, rfl⟩ := h
+                  have hqb : qb ≤ EBT2Step (EBT2 F) F cf a := ihf a yf qb hf
+                  have hqi : qi ≤ EBT2 F (.prec cf cg) (Nat.pair a m) :=
+                    ihF F le_rfl (.prec cf cg) (Nat.pair a m) i qi hrec
+                  have hgF : Nat.pair a (Nat.pair m i) ≤ F + 1 :=
+                    le_trans (eval_succ_guard_local hg) (Nat.le_succ F)
+                  have hqz : qz ≤ ΨU2 cg (F + 1) :=
+                    le_trans (le_trans (ihg _ z qz hg)
+                      (EBT2_le_ΨUeff (F + 1) cg _ hgF))
+                      (ΨUeff_le_ΨU2 cg (F + 1) _ hgF)
+                  have hun1 : (Nat.pair a (m + 1)).unpair.1 = a := by
+                    rw [Nat.unpair_pair]
+                  have hun2 : (Nat.pair a (m + 1)).unpair.2 = m + 1 := by
+                    rw [Nat.unpair_pair]
+                  rw [EBT2_succ, EBT2Step_prec, hun1, hun2,
+                    if_neg (by omega : (m + 1) ≠ 0)]
+                  have hsub1 : m + 1 - 1 = m := by omega
+                  rw [hsub1]
+                  have hm1 : EBT2Step (EBT2 F) F cf a
+                      ≤ (m + 1 + 1) * EBT2Step (EBT2 F) F cf a :=
+                    Nat.le_mul_of_pos_left _ (by omega)
+                  have hm2 : ΨU2 cg (F + 1) ≤ (m + 1) * ΨU2 cg (F + 1) :=
+                    Nat.le_mul_of_pos_left _ (by omega)
+                  omega
+        · simp [OEvalnQ, hx] at h
+      | rfind' cf ihf =>
+        intro x y q h
+        obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+          ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+        have aux : ∀ (G : Nat), G ≤ F + 1 → ∀ (a m res qr : Nat),
+            OEvalnQ (fun _ => false) G (.rfind' cf) (Nat.pair a m)
+              = some (res, qr) →
+            m ≤ res
+              ∧ qr ≤ EBSumOfC (fun k => EBT2 (F + 1) cf (Nat.pair a (m + k)))
+                  (res - m) := by
+          intro G
+          induction G with
+          | zero =>
+            intro _ a m res qr h
+            simp [OEvalnQ] at h
+          | succ G ihG =>
+            intro hG a m res qr h
+            have hcfb : ∀ (z yv qv : Nat),
+                OEvalnQ (fun _ => false) (G + 1) cf z = some (yv, qv) →
+                qv ≤ EBT2 (F + 1) cf z := by
+              intro z yv qv hz
+              by_cases hle : G + 1 ≤ F
+              · exact le_trans (ihF (G + 1) hle cf z yv qv hz)
+                  (EBT2_mono_le (F := G + 1) (G := F + 1) (by omega) cf z)
+              · have hGF : G = F := by omega
+                subst hGF
+                exact ihf z yv qv hz
+            by_cases hx2 : Nat.pair a m ≤ G
+            · cases hf : OEvalnQ (fun _ => false) (G + 1) cf (Nat.pair a m) with
+              | none => simp [OEvalnQ, hx2, hf] at h
+              | some pf =>
+                obtain ⟨yv, qx⟩ := pf
+                have hqx := hcfb _ _ _ hf
+                by_cases hy : yv = 0
+                · simp [OEvalnQ, hx2, hf, hy] at h
+                  obtain ⟨rfl, rfl⟩ := h
+                  refine ⟨le_rfl, ?_⟩
+                  have h0 : EBT2 (F + 1) cf (Nat.pair a (m + 0))
+                      ≤ EBSumOfC (fun k => EBT2 (F + 1) cf (Nat.pair a (m + k)))
+                          (m - m) :=
+                    le_EBSumOfC (g := fun k => EBT2 (F + 1) cf (Nat.pair a (m + k)))
+                      (Nat.zero_le _)
+                  rw [Nat.add_zero] at h0
+                  exact le_trans hqx h0
+                · cases hrec : OEvalnQ (fun _ => false) G (.rfind' cf)
+                      (Nat.pair a (m + 1)) with
+                  | none => simp [OEvalnQ, hx2, hf, hy, hrec] at h
+                  | some pr =>
+                    obtain ⟨res2, qr2⟩ := pr
+                    simp [OEvalnQ, hx2, hf, hy, hrec] at h
+                    obtain ⟨h1, h2⟩ := h
+                    subst h1
+                    rw [← h2]
+                    obtain ⟨hmle, hqr⟩ :=
+                      ihG (by omega) a (m + 1) res2 qr2 hrec
+                    refine ⟨by omega, ?_⟩
+                    have hsplit : EBSumOfC
+                          (fun k => EBT2 (F + 1) cf (Nat.pair a (m + k)))
+                          (res2 - m)
+                        = EBT2 (F + 1) cf (Nat.pair a m)
+                          + EBSumOfC (fun k => EBT2 (F + 1) cf
+                              (Nat.pair a (m + 1 + k))) (res2 - (m + 1)) := by
+                      have hB : res2 - m = (res2 - (m + 1)) + 1 := by omega
+                      have hs := EBSumOfC_succ_split
+                        (fun k => EBT2 (F + 1) cf (Nat.pair a (m + k)))
+                        (res2 - (m + 1))
+                      rw [hB, hs]
+                      show EBT2 (F + 1) cf (Nat.pair a (m + 0))
+                          + EBSumOfC (fun k => EBT2 (F + 1) cf
+                              (Nat.pair a (m + (k + 1)))) (res2 - (m + 1))
+                        = EBT2 (F + 1) cf (Nat.pair a m)
+                          + EBSumOfC (fun k => EBT2 (F + 1) cf
+                              (Nat.pair a (m + 1 + k))) (res2 - (m + 1))
+                      have hcong : EBSumOfC
+                            (fun k => EBT2 (F + 1) cf (Nat.pair a (m + (k + 1))))
+                            (res2 - (m + 1))
+                          = EBSumOfC (fun k => EBT2 (F + 1) cf
+                              (Nat.pair a (m + 1 + k))) (res2 - (m + 1)) :=
+                        EBSumOfC_congr (fun k _ => by
+                          have hidx : m + (k + 1) = m + 1 + k := by ring
+                          rw [hidx])
+                      rw [hcong, show m + 0 = m from Nat.add_zero m]
+                    calc qx + qr2
+                        ≤ EBT2 (F + 1) cf (Nat.pair a m)
+                          + EBSumOfC (fun k => EBT2 (F + 1) cf
+                              (Nat.pair a (m + 1 + k))) (res2 - (m + 1)) :=
+                        Nat.add_le_add hqx hqr
+                      _ = EBSumOfC (fun k => EBT2 (F + 1) cf (Nat.pair a (m + k)))
+                            (res2 - m) := hsplit.symm
+            · simp [OEvalnQ, hx2] at h
+        obtain ⟨hmle, hqr⟩ := aux (F + 1) le_rfl a m y q h
+        have hun1 : (Nat.pair a m).unpair.1 = a := by rw [Nat.unpair_pair]
+        have hun2 : (Nat.pair a m).unpair.2 = m := by rw [Nat.unpair_pair]
+        have hstop : stopIdx cf (Nat.pair a m) (F + 1) = y - m := by
+          have hh := stopIdx_of_eval cf (Nat.pair a m) y q (F + 1) h
+          rwa [hun2] at hh
+        rw [EBT2_succ, EBT2Step_rfind, hun1, hun2, hstop]
+        exact hqr
+
+theorem eval_empty_le_EBT2 (F : Nat) (c : OCode) (x y q : Nat)
+    (h : OEvalnQ (fun _ => false) F c x = some (y, q)) :
+    q ≤ EBT2 F c x :=
+  eval_empty_le_EBT2_aux F F le_rfl c x y q h
+
+/-- Trajectory bound for tmCost on all inputs: failure
+case charges 0 by definition of tmCost. -/
+theorem tmCost_empty_le_EBT2 (F : Nat) (c : OCode) (x : Nat) :
+    (tmCost (fun _ => false) F c x).2 ≤ EBT2 F c x := by
+  cases he : OEvalnQ (fun _ => false) F c x with
+  | none =>
+    simp [tmCost, he]
+  | some p =>
+    obtain ⟨y, q⟩ := p
+    have h1 := eval_empty_le_EBT2 F c x y q he
+    simp [tmCost, he]
+    exact h1
+
+/-- Composite: at inputs x <= F, tmCost.2 <= ΨUeff. -/
+theorem tmCost_le_ΨUeff (F : Nat) (c : OCode) (x : Nat) (hx : x ≤ F) :
+    (tmCost (fun _ => false) F c x).2 ≤ ΨUeff c F x :=
+  le_trans (tmCost_empty_le_EBT2 F c x) (EBT2_le_ΨUeff F c x hx)
+
+/-! ## Loop_14 tests: precChain / rfindNest / sqCode / depth-3
+
+precChain: effective ranks at 0 vanish, ΨUeff bound is
+polynomial (quartic in d at F=2d+1), and EBT2 at 0 is
+<=1 at every depth (gated prev), against actual 1
+(loop_13) and EBT >= F (loop_13). rfindNest: effective
+ranks are uniform (effR=k, effP=0), so the ΨUeff closed
+form bound still grows like (F+2)^(k+1) (bound-form);
+but EBT2Step/EBT2 on rfindNest are <=1 via
+stopIdx_rfindNest_zero (loop_10), matching actual 1.
+sqCode: EBT2 at 0 is exactly 0 (comp cg term recurses,
+cf cap ΨU2 (pair succ succ)=0). depth3Code: the
+loop_06 depth-3 family head; effR<=1, effP<=T+2
+uniformly, ΨUeff bound F*(F+2)^(T+4)*(F+1)^(T+3)
+*(sqrt F+2)^(T+3) under codeSize<=F. -/
+
+theorem codeSize_precChain : ∀ d, codeSize (precChain d) = 2 * d + 1 := by
+  intro d
+  induction d with
+  | zero => rfl
+  | succ d ih =>
+    show codeSize (.prec (precChain d) .query) = 2 * (d + 1) + 1
+    simp [codeSize, ih]
+    omega
+
+theorem eff_precChain_zero : ∀ d,
+    effR (precChain d) 0 = 0 ∧ effP (precChain d) 0 = 0 := by
+  intro d
+  induction d with
+  | zero => exact ⟨rfl, rfl⟩
+  | succ d ih =>
+    have hpair00 : Nat.pair 0 0 = 0 := by rw [pair_eq_local]; norm_num
+    have hun0 : (0 : Nat).unpair = (0, 0) := by
+      rw [← hpair00]
+      exact Nat.unpair_pair 0 0
+    have hun1 : (0 : Nat).unpair.1 = 0 := by rw [hun0]
+    have hun2 : (0 : Nat).unpair.2 = 0 := by rw [hun0]
+    constructor
+    · show effR (.prec (precChain d) .query) 0 = 0
+      rw [effR_prec_eq, hun1]
+      simp [ih.1, rankR]
+    · show effP (.prec (precChain d) .query) 0 = 0
+      rw [effP_prec_eq, hun1, hun2, if_pos rfl, ih.2]
+      simp [rankP]
+
+theorem ΨUeff_precChain_bound : ∀ d,
+    ΨUeff (precChain d) (2 * d + 1) 0
+      ≤ (2 * d + 1) * (2 * d + 3) * (2 * d + 2) * (2 * d + 3) := by
+  intro d
+  have h1 := ΨUeff_le_closed (precChain d) (2 * d + 1) 0 (Nat.zero_le _)
+  rw [codeSize_precChain, (eff_precChain_zero d).1,
+    (eff_precChain_zero d).2] at h1
+  simp only [Nat.zero_add, pow_one] at h1
+  refine le_trans h1 ?_
+  have hs : Nat.sqrt (2 * d + 1) ≤ 2 * d + 1 := Nat.sqrt_le_self _
+  exact Nat.mul_le_mul le_rfl (by omega)
+
+theorem EBT2_precChain_zero_le : ∀ (F d : Nat), EBT2 F (precChain d) 0 ≤ 1 := by
+  intro F
+  induction F with
+  | zero =>
+    intro d
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro d
+    induction d with
+    | zero =>
+      show EBT2 (F + 1) .query 0 ≤ 1
+      rw [EBT2_succ]
+      exact le_of_eq (EBT2Step_leaf (EBT2 F) F 0).2.2.2.2
+    | succ d ihd =>
+      have hpair00 : Nat.pair 0 0 = 0 := by rw [pair_eq_local]; norm_num
+      have hun0 : (0 : Nat).unpair = (0, 0) := by
+        rw [← hpair00]
+        exact Nat.unpair_pair 0 0
+      have hun1 : (0 : Nat).unpair.1 = 0 := by rw [hun0]
+      have hun2 : (0 : Nat).unpair.2 = 0 := by rw [hun0]
+      show EBT2 (F + 1) (.prec (precChain d) .query) 0 ≤ 1
+      rw [EBT2_succ, EBT2Step_prec, hun1, hun2, if_pos rfl]
+      have h := ihd
+      rw [EBT2_succ] at h
+      omega
+
+theorem EBT2_precChain_pair0_le : ∀ (F d : Nat),
+    EBT2 F (precChain d) (Nat.pair 0 0) ≤ 1 := by
+  intro F d
+  have hpair00 : Nat.pair 0 0 = 0 := by rw [pair_eq_local]; norm_num
+  rw [hpair00]
+  exact EBT2_precChain_zero_le F d
+
+theorem rankR_rfindNest : ∀ k, rankR (rfindNest k) = k := by
+  intro k
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    show rankR (.rfind' (rfindNest k)) = k + 1
+    show rankR (rfindNest k) + 1 = k + 1
+    rw [ih]
+
+theorem rankP_rfindNest_zero : ∀ k, rankP (rfindNest k) = 0 := by
+  intro k
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    show rankP (.rfind' (rfindNest k)) = 0
+    show rankP (rfindNest k) = 0
+    exact ih
+
+theorem effR_rfindNest : ∀ (k x : Nat), effR (rfindNest k) x = k := by
+  intro k
+  induction k with
+  | zero => intro x; rfl
+  | succ k ih =>
+    intro x
+    show effR (.rfind' (rfindNest k)) x = k + 1
+    rw [effR_rfind_eq, rankR_rfindNest]
+
+theorem effP_rfindNest_zero : ∀ (k x : Nat), effP (rfindNest k) x = 0 := by
+  intro k
+  induction k with
+  | zero => intro x; rfl
+  | succ k ih =>
+    intro x
+    show effP (.rfind' (rfindNest k)) x = 0
+    rw [effP_rfind_eq, rankP_rfindNest_zero]
+
+theorem ΨUeff_rfindNest_bound : ∀ (k F x : Nat), x ≤ F →
+    ΨUeff (rfindNest k) F x ≤ (k + 1) * (F + 2) ^ (k + 1) * (F + 1) * (F + 2) := by
+  intro k F x hx
+  have h1 := ΨUeff_le_closed (rfindNest k) F x hx
+  rw [codeSize_rfindNest, effR_rfindNest, effP_rfindNest_zero] at h1
+  simp only [Nat.add_zero, Nat.zero_add, pow_one] at h1
+  refine le_trans h1 ?_
+  exact Nat.mul_le_mul le_rfl (by
+    have hs : Nat.sqrt F ≤ F := Nat.sqrt_le_self F
+    omega)
+
+theorem EBT2Step_rfindNest_le : ∀ (k : Nat) (prev : OCode → Nat → Nat)
+    (F z : Nat), EBT2Step prev F (rfindNest k) z ≤ 1 := by
+  intro k
+  induction k with
+  | zero =>
+    intro prev F z
+    show EBT2Step prev F .query z ≤ 1
+    exact le_of_eq (EBT2Step_leaf prev F z).2.2.2.2
+  | succ k ih =>
+    intro prev F z
+    show EBT2Step prev F (.rfind' (rfindNest k)) z ≤ 1
+    rw [EBT2Step_rfind, stopIdx_rfindNest_zero]
+    show EBT2Step prev F (rfindNest k)
+      (Nat.pair z.unpair.1 (z.unpair.2 + 0)) ≤ 1
+    rw [Nat.add_zero, Nat.pair_unpair]
+    exact ih prev F z
+
+theorem EBT2_rfindNest_le : ∀ (F k x : Nat), EBT2 F (rfindNest k) x ≤ 1 := by
+  intro F k x
+  cases F with
+  | zero => exact Nat.zero_le _
+  | succ F =>
+    rw [EBT2_succ]
+    exact EBT2Step_rfindNest_le k (EBT2 F) F x
+
+theorem EBT2_sqCode_zero : ∀ (k F : Nat), EBT2 F (sqCode k) 0 = 0 := by
+  intro k
+  induction k with
+  | zero =>
+    intro F
+    cases F with
+    | zero => rfl
+    | succ F =>
+      rw [EBT2_succ]
+      exact (EBT2Step_leaf (EBT2 F) F 0).2.1
+  | succ k ih =>
+    intro F
+    cases F with
+    | zero => rfl
+    | succ F =>
+      show EBT2 (F + 1) (.comp (.pair .succ .succ) (sqCode k)) 0 = 0
+      rw [EBT2_succ, EBT2Step_comp]
+      have h1 : EBT2Step (EBT2 F) F (sqCode k) 0 = 0 := by
+        rw [← EBT2_succ]
+        exact ih (F + 1)
+      have h2 : ΨU2 (.pair .succ .succ) (F + 1) = 0 := rfl
+      rw [h1, h2, Nat.add_zero]
+
+theorem rankR_constCode_zero : ∀ n, rankR (constCode n) = 0 := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    show rankR (.comp .succ (constCode n)) = 0
+    show max (rankR .succ) (rankR (constCode n)) = 0
+    simp [rankR, ih]
+
+theorem rankP_constCode_zero : ∀ n, rankP (constCode n) = 0 := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    show rankP (.comp .succ (constCode n)) = 0
+    show max (rankP .succ) (rankP (constCode n)) = 0
+    simp [rankP, ih]
+
+theorem rankR_queryTree_zero : ∀ n, rankR (queryTree n) = 0 := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    show rankR (.pair .query (queryTree n)) = 0
+    show max (rankR .query) (rankR (queryTree n)) = 0
+    simp [rankR, ih]
+
+theorem rankP_queryTree_zero : ∀ n, rankP (queryTree n) = 0 := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    show rankP (.pair .query (queryTree n)) = 0
+    show max (rankP .query) (rankP (queryTree n)) = 0
+    simp [rankP, ih]
+
+theorem rankR_subFrom_zero : ∀ T, rankR (subFrom T) = 0 := by
+  intro T
+  induction T with
+  | zero => rfl
+  | succ T ih =>
+    show rankR (.prec (constCode (T + 1))
+      (.comp (subFrom T) (.pair (constCode T) (.comp .left .right)))) = 0
+    show max (rankR (constCode (T + 1)))
+      (rankR (.comp (subFrom T) (.pair (constCode T) (.comp .left .right)))) = 0
+    show max (rankR (constCode (T + 1)))
+      (max (rankR (subFrom T)) (rankR (.pair (constCode T) (.comp .left .right)))) = 0
+    show max (rankR (constCode (T + 1)))
+      (max (rankR (subFrom T))
+        (max (rankR (constCode T)) (rankR (.comp .left .right)))) = 0
+    simp [rankR, rankR_constCode_zero, ih]
+
+theorem rankP_subFrom_eq : ∀ T, rankP (subFrom T) = T + 1 := by
+  intro T
+  induction T with
+  | zero => rfl
+  | succ T ih =>
+    show rankP (.prec (constCode (T + 1))
+      (.comp (subFrom T) (.pair (constCode T) (.comp .left .right)))) = T + 1 + 1
+    show max (rankP (constCode (T + 1)))
+        (rankP (.comp (subFrom T) (.pair (constCode T) (.comp .left .right)))) + 1
+      = T + 1 + 1
+    show max (rankP (constCode (T + 1)))
+        (max (rankP (subFrom T)) (rankP (.pair (constCode T) (.comp .left .right)))) + 1
+      = T + 1 + 1
+    show max (rankP (constCode (T + 1)))
+        (max (rankP (subFrom T))
+          (max (rankP (constCode T)) (rankP (.comp .left .right)))) + 1
+      = T + 1 + 1
+    simp [rankP, rankP_constCode_zero, ih, Nat.max_eq_left]
+
+/-- Depth-3 family head (loop_06 PL family):
+prec (rfind' (pair (subFrom T) (prec succ (queryTree 3)))) query. -/
+def depth3Code : Nat → OCode
+  | T => .prec (.rfind' (.pair (subFrom T) (.prec .succ (queryTree 3)))) .query
+
+theorem codeSize_depth3Code : ∀ T,
+    codeSize (depth3Code T) = 2 * T * T + 8 * T + 16 := by
+  intro T
+  show codeSize (.prec (.rfind' (.pair (subFrom T)
+    (.prec .succ (queryTree 3)))) .query) = 2 * T * T + 8 * T + 16
+  simp [codeSize, codeSize_subFrom, codeSize_queryTree]
+  ring
+
+theorem eff_depth3Code_le : ∀ (T x : Nat),
+    effR (depth3Code T) x ≤ 1 ∧ effP (depth3Code T) x ≤ T + 2 := by
+  intro T x
+  have hsubR := rankR_subFrom_zero T
+  have hsubP := rankP_subFrom_eq T
+  have htR := rankR_queryTree_zero 3
+  have htP := rankP_queryTree_zero 3
+  have hprecR : rankR (.prec .succ (queryTree 3)) = 0 := by
+    show max (rankR .succ) (rankR (queryTree 3)) = 0
+    simp [rankR, htR]
+  have hprecP : rankP (.prec .succ (queryTree 3)) = 1 := by
+    show max (rankP .succ) (rankP (queryTree 3)) + 1 = 1
+    simp [rankP, htP]
+  constructor
+  · show effR (.prec (.rfind' (.pair (subFrom T)
+      (.prec .succ (queryTree 3)))) .query) x ≤ 1
+    rw [effR_prec_eq, effR_rfind_eq]
+    have hpair : rankR (.pair (subFrom T) (.prec .succ (queryTree 3))) = 0 := by
+      show max (rankR (subFrom T)) (rankR (.prec .succ (queryTree 3))) = 0
+      simp [hsubR, hprecR]
+    rw [hpair]
+    exact (by decide : max (0 + 1) (0 : Nat) ≤ 1)
+  · show effP (.prec (.rfind' (.pair (subFrom T)
+      (.prec .succ (queryTree 3)))) .query) x ≤ T + 2
+    rw [effP_prec_eq, effP_rfind_eq]
+    have hpairP : rankP (.pair (subFrom T) (.prec .succ (queryTree 3))) ≤ T + 1 := by
+      show max (rankP (subFrom T)) (rankP (.prec .succ (queryTree 3))) ≤ T + 1
+      rw [hsubP, hprecP]
+      omega
+    have hq : rankP (.query : OCode) = 0 := rfl
+    rw [hq]
+    split_ifs with hh <;> omega
+
+theorem ΨUeff_depth3_bound (T F x : Nat) (hx : x ≤ F)
+    (hsz : codeSize (depth3Code T) ≤ F) :
+    ΨUeff (depth3Code T) F x
+      ≤ F * (F + 2) ^ (T + 4) * (F + 1) ^ (T + 3) * (Nat.sqrt F + 2) ^ (T + 3) := by
+  obtain ⟨hR, hP⟩ := eff_depth3Code_le T x
+  refine le_trans (ΨUeff_le_closed (depth3Code T) F x hx) ?_
+  refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul hsz ?_) ?_) ?_
+  · exact Nat.pow_le_pow_right (by omega) (by omega)
+  · exact Nat.pow_le_pow_right (by omega) (by omega)
+  · exact Nat.pow_le_pow_right (by omega) (by omega)
+
+
+#print axioms ΨUeff_le_closed
+#print axioms ΨUeff_K_bound
+#print axioms altQ_lt_Φeffbound
+
+#print axioms ΨUeff_le_ΨU2
+#print axioms eff_le_size
+#print axioms ΨUeff_mono_step
+
+#print axioms EBT2_le_ΨUeff
+#print axioms eval_empty_le_EBT2
+#print axioms tmCost_empty_le_EBT2
+#print axioms tmCost_le_ΨUeff
+#print axioms EBT2Step_mono
+#print axioms EBT2_precChain_pair0_le
+#print axioms ΨUeff_precChain_bound
+#print axioms EBT2_rfindNest_le
+#print axioms ΨUeff_rfindNest_bound
+#print axioms EBT2_sqCode_zero
+#print axioms eff_depth3Code_le
+#print axioms ΨUeff_depth3_bound
+#print axioms codeSize_depth3Code
+
 end BothCollapseShadow
+
 
