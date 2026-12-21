@@ -627,6 +627,382 @@ theorem tm2SimByOCode_checkerTM2 :
       change [(1 : Fin 2)] = [(0 : Fin 2)] at hstk
       simp at hstk
 
+/-! ## Increment 05: OCode-grade eq/le codes at polynomial fuel
+
+Concrete Mathlib codes for predecessor, identity, truncated subtraction,
+swap, and equality (addition of both subtractions), with evaln fuel
+bounds of nested-pair shape. These feed the eq/le TM2 simulation
+instances in increment 06. Component composition lemmas first. -/
+
+theorem evaln_comp_of {cf cg : Nat.Partrec.Code} {k n x y : Nat}
+    (hn : n ≤ k)
+    (hg : Nat.Partrec.Code.evaln (k + 1) cg n = some x)
+    (hf : Nat.Partrec.Code.evaln (k + 1) cf x = some y) :
+    Nat.Partrec.Code.evaln (k + 1) (.comp cf cg) n = some y := by
+  simp only [Nat.Partrec.Code.evaln]
+  simp [hn, hg, hf]
+
+theorem evaln_pair_of {cf cg : Nat.Partrec.Code} {k n x y : Nat}
+    (hn : n ≤ k)
+    (hf : Nat.Partrec.Code.evaln (k + 1) cf n = some x)
+    (hg : Nat.Partrec.Code.evaln (k + 1) cg n = some y) :
+    Nat.Partrec.Code.evaln (k + 1) (.pair cf cg) n = some (Nat.pair x y) := by
+  simp only [Nat.Partrec.Code.evaln]
+  simp [hn, hf, hg]
+
+theorem evaln_left_of {k n : Nat} (hn : n ≤ k) :
+    Nat.Partrec.Code.evaln (k + 1) .left n = some n.unpair.1 := by
+  simp [Nat.Partrec.Code.evaln, hn]
+
+theorem evaln_right_of {k n : Nat} (hn : n ≤ k) :
+    Nat.Partrec.Code.evaln (k + 1) .right n = some n.unpair.2 := by
+  simp [Nat.Partrec.Code.evaln, hn]
+
+theorem evaln_succ_of {k n : Nat} (hn : n ≤ k) :
+    Nat.Partrec.Code.evaln (k + 1) .succ n = some (n + 1) := by
+  simp [Nat.Partrec.Code.evaln, hn]
+
+theorem evaln_zero_of {k n : Nat} (hn : n ≤ k) :
+    Nat.Partrec.Code.evaln (k + 1) .zero n = some 0 := by
+  simp [Nat.Partrec.Code.evaln, hn]
+
+/-- Successor as a code: `n ↦ (pair (n+1) 0).1 = n+1`. -/
+def succCode : Nat.Partrec.Code := .comp .left (.pair .succ .zero)
+
+/-- Predecessor on the second component of a pair input: `pair x m ↦ m-1`
+(zero at `m = 0`). The prec step returns the predecessor index directly. -/
+def predPairCode : Nat.Partrec.Code := .prec .zero (.comp .left .right)
+
+/-- Identity on a single natural: `n ↦ predPair (n+1, n+1) = n`. -/
+def idCode : Nat.Partrec.Code := .comp predPairCode (.pair succCode succCode)
+
+/-- Predecessor on a single natural: `n ↦ predPair (n+1, n) = n-1`. -/
+def predCode : Nat.Partrec.Code := .comp predPairCode (.pair succCode idCode)
+
+/-- Truncated subtraction on pair inputs: `pair a b ↦ a - b`, primitive
+recursion on `b` with predecessor steps. -/
+def subCode : Nat.Partrec.Code :=
+  .prec idCode (.comp predCode (.comp .right .right))
+
+/-- Swap components of a pair input. -/
+def swapCode : Nat.Partrec.Code := .pair .right .left
+
+/-- `(a - b) + (b - a)` on pair inputs; zero iff `a = b`. -/
+def eqCode : Nat.Partrec.Code :=
+  .comp addCode (.pair subCode (.comp subCode swapCode))
+
+theorem evaln_succCode {k n : Nat} (h : Nat.pair (n + 1) 0 ≤ k) :
+    Nat.Partrec.Code.evaln (k + 1) succCode n = some (n + 1) := by
+  have hn : n ≤ k := by
+    have h1 : n + 1 ≤ Nat.pair (n + 1) 0 := Nat.left_le_pair _ _
+    omega
+  have hleft : Nat.Partrec.Code.evaln (k + 1) .left (Nat.pair (n + 1) 0)
+      = some (n + 1) := by
+    have hh := evaln_left_of h
+    rwa [Nat.unpair_pair] at hh
+  exact evaln_comp_of hn (evaln_pair_of hn (evaln_succ_of hn) (evaln_zero_of hn)) hleft
+
+theorem evaln_predPairCode :
+    ∀ (m x k : Nat), Nat.pair x (Nat.pair m m) + m ≤ k →
+      Nat.Partrec.Code.evaln (k + 1) predPairCode (Nat.pair x m) = some (m - 1) := by
+  intro m
+  induction m with
+  | zero =>
+    intro x k hk
+    apply evaln_prec_zero_of
+    · have h1 : Nat.pair x 0 ≤ Nat.pair x (Nat.pair 0 0) :=
+        pair_le_pair' le_rfl (Nat.zero_le _)
+      omega
+    · apply evaln_zero_of
+      have h1 : x ≤ Nat.pair x (Nat.pair 0 0) := Nat.left_le_pair _ _
+      omega
+  | succ m ih =>
+    intro x k hk
+    have hrec : Nat.Partrec.Code.evaln k predPairCode (Nat.pair x m) = some (m - 1) := by
+      have hmono : Nat.pair x (Nat.pair m m) ≤ Nat.pair x (Nat.pair (m + 1) (m + 1)) :=
+        pair_le_pair' le_rfl (pair_le_pair' (by omega) (by omega))
+      have h := ih x (k - 1) (by omega)
+      have hkk : k - 1 + 1 = k := by omega
+      rwa [hkk] at h
+    have hcg : Nat.Partrec.Code.evaln (k + 1) (.comp .left .right)
+        (Nat.pair x (Nat.pair m (m - 1))) = some m := by
+      have hg1 : Nat.pair x (Nat.pair m (m - 1)) ≤ k := by
+        have hmono : Nat.pair x (Nat.pair m (m - 1))
+            ≤ Nat.pair x (Nat.pair (m + 1) (m + 1)) :=
+          pair_le_pair' le_rfl (pair_le_pair' (by omega) (by omega))
+        omega
+      have hg2 : Nat.pair m (m - 1) ≤ k := by
+        have h1 : Nat.pair m (m - 1) ≤ Nat.pair x (Nat.pair m (m - 1)) :=
+          Nat.right_le_pair _ _
+        omega
+      have hright : Nat.Partrec.Code.evaln (k + 1) .right (Nat.pair x (Nat.pair m (m - 1)))
+          = some (Nat.pair m (m - 1)) := by
+        have hh := evaln_right_of hg1
+        rwa [Nat.unpair_pair] at hh
+      have hleft : Nat.Partrec.Code.evaln (k + 1) .left (Nat.pair m (m - 1)) = some m := by
+        have hh := evaln_left_of hg2
+        rwa [Nat.unpair_pair] at hh
+      exact evaln_comp_of hg1 hright hleft
+    have hgtop : Nat.pair x (m + 1) ≤ k := by
+      have hmono : Nat.pair x (m + 1) ≤ Nat.pair x (Nat.pair (m + 1) (m + 1)) :=
+        pair_le_pair' le_rfl (Nat.left_le_pair _ _)
+      omega
+    have h := evaln_prec_succ_of hgtop hrec hcg
+    have e : m + 1 - 1 = m := by omega
+    rw [e]
+    exact h
+
+theorem evaln_idCode {k n : Nat}
+    (h : Nat.pair (n + 1) (Nat.pair (n + 1) (n + 1)) + (n + 1) ≤ k) :
+    Nat.Partrec.Code.evaln (k + 1) idCode n = some n := by
+  have hn : n ≤ k := by
+    have h1 : n + 1 ≤ Nat.pair (n + 1) (Nat.pair (n + 1) (n + 1)) :=
+      Nat.left_le_pair _ _
+    omega
+  have hsucc : Nat.Partrec.Code.evaln (k + 1) succCode n = some (n + 1) :=
+    evaln_succCode (by
+      have hmono : Nat.pair (n + 1) 0 ≤ Nat.pair (n + 1) (Nat.pair (n + 1) (n + 1)) :=
+        pair_le_pair' le_rfl (Nat.zero_le _)
+      omega)
+  have hpair : Nat.Partrec.Code.evaln (k + 1) (.pair succCode succCode) n
+      = some (Nat.pair (n + 1) (n + 1)) :=
+    evaln_pair_of hn hsucc hsucc
+  have hid : Nat.Partrec.Code.evaln (k + 1) predPairCode (Nat.pair (n + 1) (n + 1))
+      = some n := by
+    have hh := evaln_predPairCode (n + 1) (n + 1) k h
+    have e : n + 1 - 1 = n := by omega
+    rwa [e] at hh
+  exact evaln_comp_of hn hpair hid
+
+theorem evaln_predCode {k n : Nat}
+    (h : Nat.pair (n + 1) (Nat.pair (n + 1) (n + 1)) + (n + 1) ≤ k) :
+    Nat.Partrec.Code.evaln (k + 1) predCode n = some (n - 1) := by
+  have hn : n ≤ k := by
+    have h1 : n + 1 ≤ Nat.pair (n + 1) (Nat.pair (n + 1) (n + 1)) :=
+      Nat.left_le_pair _ _
+    omega
+  have hsucc : Nat.Partrec.Code.evaln (k + 1) succCode n = some (n + 1) :=
+    evaln_succCode (by
+      have hmono : Nat.pair (n + 1) 0 ≤ Nat.pair (n + 1) (Nat.pair (n + 1) (n + 1)) :=
+        pair_le_pair' le_rfl (Nat.zero_le _)
+      omega)
+  have hid : Nat.Partrec.Code.evaln (k + 1) idCode n = some n :=
+    evaln_idCode h
+  have hpair : Nat.Partrec.Code.evaln (k + 1) (.pair succCode idCode) n
+      = some (Nat.pair (n + 1) n) :=
+    evaln_pair_of hn hsucc hid
+  have hpred : Nat.Partrec.Code.evaln (k + 1) predPairCode (Nat.pair (n + 1) n)
+      = some (n - 1) := by
+    apply evaln_predPairCode
+    have hmono : Nat.pair (n + 1) (Nat.pair n n)
+        ≤ Nat.pair (n + 1) (Nat.pair (n + 1) (n + 1)) :=
+      pair_le_pair' le_rfl (pair_le_pair' (by omega) (by omega))
+    omega
+  exact evaln_comp_of hn hpair hpred
+
+theorem evaln_subCode :
+    ∀ (b a k : Nat),
+      Nat.pair a (Nat.pair (b + 1) a) + (b + 1) ≤ k →
+      Nat.pair (a + 1) (Nat.pair (a + 1) (a + 1)) + (a + 1) + b ≤ k →
+      Nat.Partrec.Code.evaln (k + 1) subCode (Nat.pair a b) = some (a - b) := by
+  intro b
+  induction b with
+  | zero =>
+    intro a k h1 h2
+    apply evaln_prec_zero_of
+    · have hmono : Nat.pair a 0 ≤ Nat.pair a (Nat.pair (0 + 1) a) :=
+        pair_le_pair' le_rfl (Nat.zero_le _)
+      omega
+    · exact evaln_idCode (by omega)
+  | succ b ih =>
+    intro a k h1 h2
+    have hrec : Nat.Partrec.Code.evaln k subCode (Nat.pair a b) = some (a - b) := by
+      have hmono : Nat.pair a (Nat.pair (b + 1) a)
+          ≤ Nat.pair a (Nat.pair (b + 1 + 1) a) :=
+        pair_le_pair' le_rfl (pair_le_pair' (by omega) le_rfl)
+      have h := ih a (k - 1) (by omega) (by omega)
+      have hkk : k - 1 + 1 = k := by omega
+      rwa [hkk] at h
+    have hcg : Nat.Partrec.Code.evaln (k + 1)
+        (.comp predCode (.comp .right .right)) (Nat.pair a (Nat.pair b (a - b)))
+        = some (a - (b + 1)) := by
+      have hg1 : Nat.pair a (Nat.pair b (a - b)) ≤ k := by
+        have hmono : Nat.pair a (Nat.pair b (a - b))
+            ≤ Nat.pair a (Nat.pair (b + 1) a) :=
+          pair_le_pair' le_rfl (pair_le_pair' (by omega) (by omega))
+        have hmono2 : Nat.pair a (Nat.pair (b + 1) a)
+            ≤ Nat.pair a (Nat.pair (b + 1 + 1) a) :=
+          pair_le_pair' le_rfl (pair_le_pair' (by omega) le_rfl)
+        omega
+      have hg2 : Nat.pair b (a - b) ≤ k := by
+        have hh : Nat.pair b (a - b) ≤ Nat.pair a (Nat.pair b (a - b)) :=
+          Nat.right_le_pair _ _
+        omega
+      have hrr : Nat.Partrec.Code.evaln (k + 1) (.comp .right .right)
+          (Nat.pair a (Nat.pair b (a - b))) = some (a - b) := by
+        have hr1 : Nat.Partrec.Code.evaln (k + 1) .right (Nat.pair a (Nat.pair b (a - b)))
+            = some (Nat.pair b (a - b)) := by
+          have hh := evaln_right_of hg1
+          rwa [Nat.unpair_pair] at hh
+        have hr2 : Nat.Partrec.Code.evaln (k + 1) .right (Nat.pair b (a - b))
+            = some (a - b) := by
+          have hh := evaln_right_of hg2
+          rwa [Nat.unpair_pair] at hh
+        exact evaln_comp_of hg1 hr1 hr2
+      have hpred : Nat.Partrec.Code.evaln (k + 1) predCode (a - b)
+          = some (a - (b + 1)) := by
+        have hh := evaln_predCode (n := a - b) (k := k) (by
+          have hmono : Nat.pair (a - b + 1) (Nat.pair (a - b + 1) (a - b + 1))
+              ≤ Nat.pair (a + 1) (Nat.pair (a + 1) (a + 1)) :=
+            pair_le_pair' (by omega) (pair_le_pair' (by omega) (by omega))
+          omega)
+        have e : a - b - 1 = a - (b + 1) := by omega
+        rwa [e] at hh
+      exact evaln_comp_of hg1 hrr hpred
+    have hgtop : Nat.pair a (b + 1) ≤ k := by
+      have hmono : Nat.pair a (b + 1) ≤ Nat.pair a (Nat.pair (b + 1) a) :=
+        pair_le_pair' le_rfl (Nat.left_le_pair _ _)
+      have hmono2 : Nat.pair a (Nat.pair (b + 1) a)
+          ≤ Nat.pair a (Nat.pair (b + 1 + 1) a) :=
+        pair_le_pair' le_rfl (pair_le_pair' (by omega) le_rfl)
+      omega
+    exact evaln_prec_succ_of hgtop hrec hcg
+
+theorem evaln_swapCode {k a b : Nat} (h : Nat.pair a b ≤ k) :
+    Nat.Partrec.Code.evaln (k + 1) swapCode (Nat.pair a b) = some (Nat.pair b a) := by
+  have hr : Nat.Partrec.Code.evaln (k + 1) .right (Nat.pair a b) = some b := by
+    have hh := evaln_right_of h
+    rwa [Nat.unpair_pair] at hh
+  have hl : Nat.Partrec.Code.evaln (k + 1) .left (Nat.pair a b) = some a := by
+    have hh := evaln_left_of h
+    rwa [Nat.unpair_pair] at hh
+  exact evaln_pair_of h hr hl
+
+theorem evaln_eqCode {k a b : Nat}
+    (hpair : Nat.pair a b ≤ k)
+    (hsub1 : Nat.pair a (Nat.pair (b + 1) a) + (b + 1) ≤ k)
+    (hsub2 : Nat.pair (a + 1) (Nat.pair (a + 1) (a + 1)) + (a + 1) + b ≤ k)
+    (hsub1' : Nat.pair b (Nat.pair (a + 1) b) + (a + 1) ≤ k)
+    (hsub2' : Nat.pair (b + 1) (Nat.pair (b + 1) (b + 1)) + (b + 1) + a ≤ k)
+    (hadd : Nat.pair (a - b) (Nat.pair (b - a) ((a - b) + (b - a))) < k + 1) :
+    Nat.Partrec.Code.evaln (k + 1) eqCode (Nat.pair a b)
+      = some ((a - b) + (b - a)) := by
+  have hswapsub : Nat.Partrec.Code.evaln (k + 1) (.comp subCode swapCode) (Nat.pair a b)
+      = some (b - a) :=
+    evaln_comp_of hpair (evaln_swapCode hpair) (evaln_subCode a b k hsub1' hsub2')
+  have hsub : Nat.Partrec.Code.evaln (k + 1) subCode (Nat.pair a b) = some (a - b) :=
+    evaln_subCode b a k hsub1 hsub2
+  have hpairc : Nat.Partrec.Code.evaln (k + 1)
+      (.pair subCode (.comp subCode swapCode)) (Nat.pair a b)
+      = some (Nat.pair (a - b) (b - a)) :=
+    evaln_pair_of hpair hsub hswapsub
+  have haddc : Nat.Partrec.Code.evaln (k + 1) addCode (Nat.pair (a - b) (b - a))
+      = some ((a - b) + (b - a)) :=
+    evaln_addCode (k + 1) (a - b) (b - a) hadd
+  exact evaln_comp_of hpair hpairc haddc
+
+/-- Domination bound: a nested pair with all components `≤ s + 2`, plus a
+slack term `t ≤ s + 2`, is below `(4(s+2)^2+3)^2 + s + 2`. Two applications
+of `Nat.pair_lt_max_add_one_sq`. -/
+theorem pair_nested_le {x y z s t : Nat}
+    (hx : x ≤ s + 2) (hy : y ≤ s + 2) (hz : z ≤ s + 2) (ht : t ≤ s + 2) :
+    Nat.pair x (Nat.pair y z) + t ≤ (4 * (s + 2) ^ 2 + 3) ^ 2 + s + 2 := by
+  have h1 : Nat.pair y z < (s + 3) ^ 2 := by
+    have h := Nat.pair_lt_max_add_one_sq y z
+    have hmax : max y z ≤ s + 2 := max_le hy hz
+    calc Nat.pair y z < (max y z + 1) ^ 2 := h
+      _ ≤ (s + 3) ^ 2 := Nat.pow_le_pow_left (by omega) 2
+  have h3 : (s + 3) ^ 2 ≤ 4 * (s + 2) ^ 2 := by
+    calc (s + 3) ^ 2 ≤ (2 * (s + 2)) ^ 2 := Nat.pow_le_pow_left (by omega) 2
+      _ = 4 * (s + 2) ^ 2 := by ring
+  have hsq : s + 2 ≤ (s + 2) ^ 2 := by
+    calc s + 2 = (s + 2) * 1 := (mul_one _).symm
+      _ ≤ (s + 2) * (s + 2) := Nat.mul_le_mul_left _ (by omega)
+      _ = (s + 2) ^ 2 := (pow_two _).symm
+  have hle1 : x ≤ 4 * (s + 2) ^ 2 + 2 := by omega
+  have hle2 : Nat.pair y z ≤ 4 * (s + 2) ^ 2 + 2 := by omega
+  have hmax1 : max x (Nat.pair y z) + 1 ≤ 4 * (s + 2) ^ 2 + 3 := by
+    have hmax := max_le hle1 hle2
+    omega
+  have h2 : Nat.pair x (Nat.pair y z) < (max x (Nat.pair y z) + 1) ^ 2 :=
+    Nat.pair_lt_max_add_one_sq _ _
+  have h5 : (max x (Nat.pair y z) + 1) ^ 2 ≤ (4 * (s + 2) ^ 2 + 3) ^ 2 :=
+    Nat.pow_le_pow_left hmax1 2
+  omega
+
+/-- The polynomial used for the eq/le exhibits: fuel
+`2 * (4(s+2)^2+3)^2 + 2s + 6` at input size `s`, dominating two nested-pair
+bounds (each `≤ (4(s+2)^2+3)^2 + s + 2`) plus slack. -/
+noncomputable def eqLePoly : Polynomial Nat :=
+  2 * (4 * (Polynomial.X + 2) ^ 2 + 3) ^ 2 + 2 * Polynomial.X + 6
+
+theorem eqLePoly_eval (s : Nat) :
+    eqLePoly.eval s = 2 * (4 * (s + 2) ^ 2 + 3) ^ 2 + 2 * s + 6 := by
+  simp [eqLePoly, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow,
+    Polynomial.eval_X, Polynomial.eval_ofNat]
+
+/-- Equality property at TMConstructivePoly grade via `eqCode` and
+`of_code_poly`: output `(a-b)+(b-a) = 0` iff `a = b`, fuel `eqLePoly`. -/
+theorem tmConstructivePoly_eqProp (S : SlotData)
+    (hS : ∀ c : Cost, (S.Qb c = true ↔ c.1 = c.2)) :
+    TMConstructivePoly S := by
+  apply TMConstructivePoly.of_code_poly S eqCode eqLePoly
+  intro c
+  set s := c.1 + c.2 with hs
+  have hF : eqLePoly.eval s = 2 * (4 * (s + 2) ^ 2 + 3) ^ 2 + 2 * s + 6 :=
+    eqLePoly_eval s
+  have hF1 : 0 < eqLePoly.eval s := by rw [hF]; omega
+  have hk : eqLePoly.eval s - 1 + 1 = eqLePoly.eval s := by omega
+  refine ⟨(c.1 - c.2) + (c.2 - c.1), ?_, ?_⟩
+  · rw [← hk]
+    apply evaln_eqCode
+    · have hD := pair_nested_le (x := c.1) (y := c.2) (z := 0) (s := s) (t := 0)
+        (by omega) (by omega) (by omega) (by omega)
+      have hmono : Nat.pair c.1 c.2 ≤ Nat.pair c.1 (Nat.pair c.2 0) :=
+        pair_le_pair' le_rfl (Nat.left_le_pair _ _)
+      omega
+    · have hD := pair_nested_le (x := c.1) (y := c.2 + 1) (z := c.1) (s := s) (t := c.2 + 1)
+        (by omega) (by omega) (by omega) (by omega)
+      omega
+    · have hD := pair_nested_le (x := c.1 + 1) (y := c.1 + 1) (z := c.1 + 1) (s := s)
+        (t := (c.1 + 1) + c.2) (by omega) (by omega) (by omega) (by omega)
+      omega
+    · have hD := pair_nested_le (x := c.2) (y := c.1 + 1) (z := c.2) (s := s) (t := c.1 + 1)
+        (by omega) (by omega) (by omega) (by omega)
+      omega
+    · have hD := pair_nested_le (x := c.2 + 1) (y := c.2 + 1) (z := c.2 + 1) (s := s)
+        (t := (c.2 + 1) + c.1) (by omega) (by omega) (by omega) (by omega)
+      omega
+    · have hD := pair_nested_le (x := c.1 - c.2) (y := c.2 - c.1) (z := (c.1 - c.2) + (c.2 - c.1))
+        (s := s) (t := 0) (by omega) (by omega) (by omega) (by omega)
+      omega
+  · rw [hS c]
+    omega
+
+/-- `≤` property at TMConstructivePoly grade via `subCode` (`a - b = 0`
+iff `a ≤ b`) and `of_code_poly`, fuel `eqLePoly`. -/
+theorem tmConstructivePoly_leProp (S : SlotData)
+    (hS : ∀ c : Cost, (S.Qb c = true ↔ c.1 ≤ c.2)) :
+    TMConstructivePoly S := by
+  apply TMConstructivePoly.of_code_poly S subCode eqLePoly
+  intro c
+  set s := c.1 + c.2 with hs
+  have hF : eqLePoly.eval s = 2 * (4 * (s + 2) ^ 2 + 3) ^ 2 + 2 * s + 6 :=
+    eqLePoly_eval s
+  have hF1 : 0 < eqLePoly.eval s := by rw [hF]; omega
+  have hk : eqLePoly.eval s - 1 + 1 = eqLePoly.eval s := by omega
+  refine ⟨c.1 - c.2, ?_, ?_⟩
+  · rw [← hk]
+    apply evaln_subCode
+    · have hD := pair_nested_le (x := c.1) (y := c.2 + 1) (z := c.1) (s := s) (t := c.2 + 1)
+        (by omega) (by omega) (by omega) (by omega)
+      omega
+    · have hD := pair_nested_le (x := c.1 + 1) (y := c.1 + 1) (z := c.1 + 1) (s := s)
+        (t := (c.1 + 1) + c.2) (by omega) (by omega) (by omega) (by omega)
+      omega
+  · rw [hS c]
+    omega
+
 end CheckerBridges
 
 #print axioms CheckerBridges.OCode.erase_embed
@@ -655,3 +1031,13 @@ end CheckerBridges
 #print axioms CheckerBridges.tm2Run_add_of_eq
 #print axioms CheckerBridges.tm2Run_halt_unique
 #print axioms CheckerBridges.tm2SimByOCode_checkerTM2
+#print axioms CheckerBridges.evaln_succCode
+#print axioms CheckerBridges.evaln_predPairCode
+#print axioms CheckerBridges.evaln_idCode
+#print axioms CheckerBridges.evaln_predCode
+#print axioms CheckerBridges.evaln_subCode
+#print axioms CheckerBridges.evaln_swapCode
+#print axioms CheckerBridges.evaln_eqCode
+#print axioms CheckerBridges.pair_nested_le
+#print axioms CheckerBridges.tmConstructivePoly_eqProp
+#print axioms CheckerBridges.tmConstructivePoly_leProp
