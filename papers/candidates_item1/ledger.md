@@ -10,6 +10,10 @@ phase-splitting is a SPEC CHANGE, not a reading of slot (ii). The
 single global fuel is OUR modelling choice, not in RUN 1607, and the
 pump exploits exactly that. Verdicts below are scoped: SIM = simultaneous
 single-fuel (kills stand, kernel fact), V1/V2/V3 = phase variants.
+Adjudicated (loop_labelling_watson_01): a per-code clock inside a
+complete simultaneous one-Qb candidate is not phase-splitting under
+RUN 1617, and RUN 1607 fixes no clock model; N2/N3/N4 filler labels
+are UNDECIDABLE-FROM-TEXT pending P-N2/P-N3/P-N4 there.
 
 | id | shape | verdict | cause / note | date |
 |---|---|---|---|---|
@@ -48,9 +52,9 @@ Root/coverage attempt (loops item1_06/07):
 | A4 in class 1 size clocks | INDEPENDENT (clock=size): `sizeEvasionBarrier` + `sizeEvasion_not_attainable` kernel modulo disclosed native_decide spectrum chunk (`size4_all_ok`, Lean.ofReduceBool); completeness `mem_codesUpTo_self` kernel trio. 2^size/size^2 UNKNOWN (named spectrum experiment) |
 | Synthesis item1_12 | Final map in candidates.md "Attainability in real clock classes". Remaining open: 1b spectra, evalB2 projection lemma, TM2 slot structure, completeness for clock-3 natural spectrum, checker constructions. No stall: every named class verdicted or experiment named |
 | N1 attainability-Qb natural clock | PARTIAL-KILL boundedViolators (item1_16): universal/breakRel/hf kernel (`qBAtt_universal`, `qBAtt_clock3_notQ`, `qBAtt_one_zero`), bounded FAIL kernel (`qBAtt_not_bounded`: (2,N) unattainable all N). AEvalnQ+`algCostNat_bool` kernel infrastructure for N2 |
-| N2 finite-set natural clock | CANDIDATE-COMPLETE (variant, item1_17): `candidateN2` all TM-mirrored fields green, AEvalnQ algCost + AtStar breakAlg witness, kernel trio EXIT=0. SPEC-CHANGE vs SIM; not slot-(ii) filler. Checker obligation on paper only (finite table, sister machinery) |
-| N3 size-clock evaluator | CANDIDATE-COMPLETE (variant, item1_18): `candidateN3` AEvalnQ algCost, AtStar witness rfind'(pair q q) attains (4,4); native dependency REMOVED item1_20 (`decide +kernel` size4_all_ok, candidateN3 axioms trio only). Remaining native chunks in file: size3 oracle F8/F9 only (not in N3 chain) |
-| N4 consumed-clock evaluator | CANDIDATE-COMPLETE (variant, item1_18): `candidateN4` evalB2A algCost, AtLoop witness (4,16), kernel trio |
+| N2 finite-set natural clock | CANDIDATE-COMPLETE (item1_17): `candidateN2` all TM-mirrored fields green, AEvalnQ algCost + AtStar breakAlg witness, kernel trio EXIT=0. Labelling UNDECIDABLE-FROM-TEXT re clock (loop_labelling_watson_01: not staging under RUN 1617, single fuel not in RUN 1607, premise P-N2 missing); no slot-(ii) filler claim. Checker obligation on paper only (finite table, sister machinery) |
+| N3 size-clock evaluator | CANDIDATE-COMPLETE (item1_18): `candidateN3` AEvalnQ algCost, AtStar witness rfind'(pair q q) attains (4,4); native dependency REMOVED item1_20 (`decide +kernel` size4_all_ok, candidateN3 axioms trio only). Labelling UNDECIDABLE-FROM-TEXT re clock (premise P-N3 missing; loop_labelling_watson_01). Remaining native chunks in file: size3 oracle F8/F9 only (not in N3 chain) |
+| N4 consumed-clock evaluator | CANDIDATE-COMPLETE (item1_18): `candidateN4` evalB2A algCost, AtLoop witness (4,16), kernel trio. Labelling UNDECIDABLE-FROM-TEXT re clock (premise P-N4 missing; loop_labelling_watson_01) |
 | Matrix item1_15 | `papers/candidates_item1/matrix.md`: 16x13 Matrix A + Matrix B (7 parts) + Matrix C (A1-A5). Generic closures: SIM/INPUT/TM2runQ columns. Live region = UNKNOWN 1b/consumed/C3 cells + PENDING-SISTER TM2full/FINCHK + PASS-TOY ceiling cells |
 | A4 class 1b (2^size, size^2) | item1_13: spectra COINCIDE on tested points (s=3 full masks F=8,9 native_decide disclosed Lean.ofReduceBool; s=4 F=16 empty native_decide + smart-mask compiled probe). Partial derivation kernel trio: `attainable_sizeClock_small` (pump+pair padding, q' with 2q'+1<=s parity). General attainability UNKNOWN (prec-saturation experiment named) |
 | A4 in class 2 input clocks | DERIVABLE (endpoint i): `attainable_of_input_clock_witness` + poly2/const corollaries kernel trio; weakened A4' + `schema_pump_imp'` kernel. Hypotheses: sub-clock witness input with admissible pumps (full class predU=True discharges). Degenerate B(x)=x: barrier impossible by guard (A4' vacuous), on paper |

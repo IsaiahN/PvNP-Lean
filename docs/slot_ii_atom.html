@@ -159,10 +159,16 @@ Item-1 shadow scoping (papers/candidates_item1/, loops item1_01-08):
 single-fuel modelling choice (<code>CandidateShadow.no_tmBarrierSlot</code>:
 pump codes attain every (fuel,q) at the empty oracle); the single
 global fuel pinning the bits coordinate is a modelling choice in
-this file, not part of RUN 1607. Simultaneity of the seven parts
-for ONE Q is RUN 1607/1610/1617 spec; phase variants (per-code
-clocks, staged fuels, clocked subclasses) are SPEC-CHANGES under
-RUN 1617 SLOT-II-NOT-FILLED-BY-STAGING. Every pump needs an
+this file (<code>TMCodeSlot</code> section 12), not part of RUN 1607.
+Simultaneity of the seven parts
+for ONE Q is RUN 1607/1610/1617 spec; staged variants that split
+Q or the parts across phases are SPEC-CHANGES under
+RUN 1617 SLOT-II-NOT-FILLED-BY-STAGING. Per-code clocks in the
+complete simultaneous one-Qb candidates N2/N3/N4 are adjudicated
+(papers/loop_labelling_watson_01.md): not staging under RUN 1617,
+and RUN 1607 fixes no clock/cost model; their slot-(ii) filler
+label is UNDECIDABLE-FROM-TEXT pending the named clock-admissibility
+premise (P-N2/P-N3/P-N4 there). No filler is claimed. Every pump needs an
 attainability assumption (A4: some empty-oracle code attains the
 breaking (clock,q) pair); A4 is an extra axiom,
 independent of machine-grounding plus simultaneity, with a
@@ -199,11 +205,14 @@ to the finite-false-set candidate, completed as candidate N2
 (natural clock size+input+1, Qb false exactly at (1,0),(3,2),
 AEvalnQ evaluator algCost with bool-embedding theorem and a
 value-2 breakAlg witness; every TM-mirrored field kernel-green
-in one instance, variant SPEC-CHANGE and no slot-(ii)
+in one instance; clock labelling UNDECIDABLE-FROM-TEXT
+(not staging; premise P-N2 missing) and no slot-(ii)
 filler claim); secondary completions item1_18: size-clock N3
 (AEvalnQ algCost, native spectrum chunk disclosed) and
 consumed-clock N4 (evalB2A evaluator algCost), both
-CANDIDATE-COMPLETE variants kernel-green; item1_20 removes
+CANDIDATE-COMPLETE kernel-green in one instance with clock
+labelling UNDECIDABLE-FROM-TEXT (premises P-N3/P-N4 missing;
+loop_labelling_watson_01); item1_20 removes
 N3's last native_decide dependency (kernel decide +kernel on
 the size-4 spectrum chunk, standard trio only, remaining
 native chunks are off-chain size-3 oracle tables). No filler is claimed
