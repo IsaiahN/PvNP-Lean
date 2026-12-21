@@ -52,7 +52,15 @@ loop_collapse_10 EBexact exact-step bound (`stopIdx`,
 SquaredBoundShadow sqbound_08, `EBexactStep`/`EBexact`,
 `EBexact_mono_le`, `rfindNest_eval_pair0`,
 `EBexact_rfindNest_le`, `EBexact_pair_rfindNest_lt_altQ`,
-`eval_empty_le_EBexact`, `tmCost_empty_le_EBexact`), all
+`eval_empty_le_EBexact`, `tmCost_empty_le_EBexact`), including
+the loop_collapse_11 EBexact2 bound (`qCount`,
+`straight_query_count`, `EBexact2Step`/`EBexact2` comp at
+actual out0Val + prec exact intermediate sequences,
+`EBexact2Step_mono_prev`, `EBexact2Step_straight_le`,
+`rfindNest_eval_eq`, `stopIdx_rfindNest_zero`,
+`EBexactStep_rfindNest_le`, `EBexact2Step_rfindNest_le`,
+`EBexact2_sqCode_le`, `EBexact2_comp_witness_lt_altQ`,
+`eval_empty_le_EBexact2`, `tmCost_empty_le_EBexact2`), all
 kernel;
 `phiF_lt_altQ` uses a disclosed
 `set_option maxHeartbeats 400000`. This matches the disclosure
@@ -5237,6 +5245,704 @@ theorem tmCost_empty_le_EBexact (F : Nat) (c : OCode) (x q : Nat)
     exact eval_empty_le_EBexact F c x y q he
 
 
+
+/-! ## EBexact2 prerequisites (loop_collapse_11): query counts,
+stopIdx on rfindNest, EBexact2 definition
+
+`qCount cf` counts query leaves; for straight-line cf
+every query leaf executes exactly once per successful
+eval (`straight_query_count`), and EBexact2Step on
+straight cf is at most codeSize at every input
+(`EBexact2Step_straight_le`) — tower inputs from comp
+inner outputs do not inflate straight cf. `stopIdx` on
+rfindNest is 0 at every input/fuel: nest(k+1) either
+fails or stops at snd (lemma rfindNest_eval_eq:
+successful evals of nest(k+1) at pair a m have value m
+and (k=0 or m=0), by lexicographic fuel/code induction).
+Hence EBexactStep/EBexact2Step on rfindNest is <=1 at
+every input. -/
+
+def qCount : OCode → Nat
+  | .zero => 0
+  | .succ => 0
+  | .left => 0
+  | .right => 0
+  | .query => 1
+  | .pair cf cg => qCount cf + qCount cg
+  | .comp cf cg => qCount cf + qCount cg
+  | .prec _ _ => 0
+  | .rfind' _ => 0
+
+theorem straight_query_count : ∀ (cf : OCode), straightB cf = true →
+    ∀ (F z y q : Nat),
+      OEvalnQ (fun _ => false) F cf z = some (y, q) → q = qCount cf := by
+  intro cf
+  induction cf with
+  | zero =>
+    intro _ F z y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : z ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      rfl
+  | succ =>
+    intro _ F z y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : z ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      rfl
+  | left =>
+    intro _ F z y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : z ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      rfl
+  | right =>
+    intro _ F z y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : z ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      rfl
+  | query =>
+    intro _ F z y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : z ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨_, rfl⟩ := h
+      rfl
+  | pair cf cg ihf ihg =>
+    intro hst F z y q h
+    simp only [straightB, Bool.and_eq_true] at hst
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : z ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf z with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          cases hg : OEvalnQ (fun _ => false) (F + 1) cg z with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨yf, qf⟩ := pf
+            obtain ⟨yg, qg⟩ := pg
+            simp [OEvalnQ, hx, hf, hg] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have h1 := ihf hst.1 (F + 1) z yf qf hf
+            have h2 := ihg hst.2 (F + 1) z yg qg hg
+            simp only [qCount]
+            rw [h1, h2]
+      · simp [OEvalnQ, hx] at h
+  | comp cf cg ihf ihg =>
+    intro hst F z y q h
+    simp only [straightB, Bool.and_eq_true] at hst
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : z ≤ F
+      · cases hg : OEvalnQ (fun _ => false) (F + 1) cg z with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hg, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have h1 := ihg hst.2 (F + 1) z yg qg hg
+            have h2 := ihf hst.1 (F + 1) yg yf qf hf
+            simp only [qCount]
+            rw [h1, h2, Nat.add_comm]
+      · simp [OEvalnQ, hx] at h
+  | prec cf cg _ _ =>
+    intro hst
+    simp [straightB] at hst
+  | rfind' cf _ =>
+    intro hst
+    simp [straightB] at hst
+
+/-- Successful evals of rfindNest (k+1) at pair a m have
+value m, and unless k=0 also m=0 (nested search never
+stops at positive index). -/
+theorem rfindNest_eval_eq : ∀ (F k a m y q : Nat),
+    OEvalnQ (fun _ => false) F (rfindNest (k + 1)) (Nat.pair a m)
+      = some (y, q) → y = m ∧ (k = 0 ∨ m = 0) := by
+  intro F
+  induction F with
+  | zero =>
+    intro k a m y q h
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro k
+    induction k with
+    | zero =>
+      intro a m y q h
+      by_cases hx : Nat.pair a m ≤ F
+      · simp [rfindNest, OEvalnQ, hx] at h
+        obtain ⟨hy, -⟩ := h
+        exact ⟨hy.symm, Or.inl rfl⟩
+      · simp [rfindNest, OEvalnQ, hx] at h
+    | succ k ihk =>
+      intro a m y q h
+      rw [show rfindNest (k + 1 + 1) = .rfind' (rfindNest (k + 1)) from rfl] at h
+      by_cases hx : Nat.pair a m ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) (rfindNest (k + 1))
+            (Nat.pair a m) with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          obtain ⟨v, qx⟩ := pf
+          obtain ⟨hvm, hk0m⟩ := ihk a m v qx hf
+          by_cases hv0 : v = 0
+          · simp [OEvalnQ, hx, hf, hv0] at h
+            obtain ⟨rfl, -⟩ := h
+            exact ⟨rfl, Or.inr (by omega)⟩
+          · cases hrec : OEvalnQ (fun _ => false) F (.rfind' (rfindNest (k + 1)))
+                (Nat.pair a (m + 1)) with
+            | none => simp [OEvalnQ, hx, hf, hv0, hrec] at h
+            | some pr =>
+              obtain ⟨res, qr⟩ := pr
+              have hr := ihF (k + 1) a (m + 1) res qr hrec
+              simp at hr
+      · simp [OEvalnQ, hx] at h
+
+theorem stopIdx_rfindNest_zero : ∀ (k z F : Nat),
+    stopIdx (rfindNest k) z F = 0 := by
+  intro k z F
+  obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = z :=
+    ⟨z.unpair.1, z.unpair.2, Nat.pair_unpair z⟩
+  cases hev : OEvalnQ (fun _ => false) F (.rfind' (rfindNest k)) (Nat.pair a m) with
+  | none => simp [stopIdx, hev]
+  | some p =>
+    obtain ⟨y, q⟩ := p
+    have hy := (rfindNest_eval_eq F k a m y q hev).1
+    have hun2 : (Nat.pair a m).unpair.2 = m := by rw [Nat.unpair_pair]
+    simp [stopIdx, hev, hy, hun2]
+
+theorem EBexactStep_rfindNest_le : ∀ (k : Nat) (prev : OCode → Nat → Nat)
+    (F z : Nat), EBexactStep prev F (rfindNest k) z ≤ 1 := by
+  intro k
+  induction k with
+  | zero =>
+    intro prev F z
+    show EBexactStep prev F .query z ≤ 1
+    exact le_of_eq (EBexactStep_leaf prev F z).2.2.2.2
+  | succ k ih =>
+    intro prev F z
+    show EBexactStep prev F (.rfind' (rfindNest k)) z ≤ 1
+    rw [EBexactStep_rfind, stopIdx_rfindNest_zero]
+    show EBexactStep prev F (rfindNest k) (Nat.pair z.unpair.1 (z.unpair.2 + 0)) ≤ 1
+    rw [Nat.add_zero, Nat.pair_unpair]
+    exact ih prev F z
+
+/-- EBexact2: comp at the actual inner output (via
+out0Val), prec over the actual intermediate sequence
+(via out0Val of the recursive prec), rfind' via loop10
+EBexactStep terms at actual stopIdx inputs. -/
+def EBexact2Step (prev : OCode → Nat → Nat) (F : Nat) : OCode → Nat → Nat
+  | .zero, _ => 1
+  | .succ, _ => 1
+  | .left, _ => 1
+  | .right, _ => 1
+  | .query, _ => 1
+  | .pair cf cg, x => EBexact2Step prev F cf x + EBexact2Step prev F cg x
+  | .comp cf cg, x => EBexact2Step prev F cg x
+      + EBexact2Step prev F cf (out0Val cg x (F + 1))
+  | .prec cf cg, x => (x.unpair.2 + 1) * EBexact2Step prev F cf x.unpair.1
+      + EBSumOfC (fun j => EBexact2Step prev F cg
+          (Nat.pair x.unpair.1
+            (Nat.pair j (out0Val (.prec cf cg) (Nat.pair x.unpair.1 j) F))))
+          (x.unpair.2 - 1)
+      + prev (.prec cf cg) (Nat.pair x.unpair.1 (x.unpair.2 - 1))
+  | .rfind' cf, x => EBSumOfC
+      (fun k => EBexactStep (EBexact F) F cf (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+      (stopIdx cf x (F + 1))
+
+def EBexact2 : Nat → OCode → Nat → Nat
+  | 0 => fun _ _ => 0
+  | F + 1 => EBexact2Step (EBexact2 F) F
+
+theorem EBexact2_succ (F : Nat) (c : OCode) (x : Nat) :
+    EBexact2 (F + 1) c x = EBexact2Step (EBexact2 F) F c x := rfl
+
+theorem EBexact2Step_pair (prev : OCode → Nat → Nat) (F : Nat) (cf cg : OCode) (x : Nat) :
+    EBexact2Step prev F (.pair cf cg) x
+      = EBexact2Step prev F cf x + EBexact2Step prev F cg x := rfl
+
+theorem EBexact2Step_comp (prev : OCode → Nat → Nat) (F : Nat) (cf cg : OCode) (x : Nat) :
+    EBexact2Step prev F (.comp cf cg) x = EBexact2Step prev F cg x
+      + EBexact2Step prev F cf (out0Val cg x (F + 1)) := rfl
+
+theorem EBexact2Step_prec (prev : OCode → Nat → Nat) (F : Nat) (cf cg : OCode) (x : Nat) :
+    EBexact2Step prev F (.prec cf cg) x
+      = (x.unpair.2 + 1) * EBexact2Step prev F cf x.unpair.1
+        + EBSumOfC (fun j => EBexact2Step prev F cg
+            (Nat.pair x.unpair.1
+              (Nat.pair j (out0Val (.prec cf cg) (Nat.pair x.unpair.1 j) F))))
+            (x.unpair.2 - 1)
+        + prev (.prec cf cg) (Nat.pair x.unpair.1 (x.unpair.2 - 1)) := rfl
+
+theorem EBexact2Step_rfind (prev : OCode → Nat → Nat) (F : Nat) (cf : OCode) (x : Nat) :
+    EBexact2Step prev F (.rfind' cf) x
+      = EBSumOfC (fun k => EBexactStep (EBexact F) F cf
+          (Nat.pair x.unpair.1 (x.unpair.2 + k))) (stopIdx cf x (F + 1)) := rfl
+
+theorem EBexact2Step_leaf (prev : OCode → Nat → Nat) (F : Nat) (x : Nat) :
+    EBexact2Step prev F .zero x = 1 ∧ EBexact2Step prev F .succ x = 1 ∧
+    EBexact2Step prev F .left x = 1 ∧ EBexact2Step prev F .right x = 1 ∧
+    EBexact2Step prev F .query x = 1 := ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- EBexact2Step is monotone in prev at fixed fuel (the
+comp/prec out0Val/stopIdx terms use the same fuel on both
+sides). Fuel monotonicity of EBexact2 itself FAILS in
+general: out0Val cg x (F+1) jumps from the failure
+default x to the actual output yg as F grows, and
+EBexact2Step cf is not input-monotone; soundness below
+does not need fuel monotonicity (same-fuel code IH at
+comp/prec, loop10 EBexact for rfind' terms). -/
+theorem EBexact2Step_mono_prev {f g : OCode → Nat → Nat}
+    (hfg : ∀ c x, f c x ≤ g c x) (F : Nat) :
+    ∀ (c : OCode) (x : Nat), EBexact2Step f F c x ≤ EBexact2Step g F c x := by
+  intro c
+  induction c with
+  | zero => intro x; exact le_rfl
+  | succ => intro x; exact le_rfl
+  | left => intro x; exact le_rfl
+  | right => intro x; exact le_rfl
+  | query => intro x; exact le_rfl
+  | pair cf cg ihf ihg =>
+    intro x
+    rw [EBexact2Step_pair, EBexact2Step_pair]
+    exact Nat.add_le_add (ihf x) (ihg x)
+  | comp cf cg ihf ihg =>
+    intro x
+    rw [EBexact2Step_comp, EBexact2Step_comp]
+    exact Nat.add_le_add (ihg x) (ihf _)
+  | prec cf cg ihf ihg =>
+    intro x
+    rw [EBexact2Step_prec, EBexact2Step_prec]
+    refine Nat.add_le_add (Nat.add_le_add ?_ ?_) ?_
+    · exact Nat.mul_le_mul_left _ (ihf x.unpair.1)
+    · exact EBSumOfC_mono_f (fun j => ihg _) _
+    · exact hfg (.prec cf cg) _
+  | rfind' cf ihf =>
+    intro x
+    rw [EBexact2Step_rfind, EBexact2Step_rfind]
+
+theorem EBexact2Step_straight_le : ∀ (cf : OCode), straightB cf = true →
+    ∀ (prev : OCode → Nat → Nat) (F z : Nat),
+      EBexact2Step prev F cf z ≤ codeSize cf := by
+  intro cf
+  induction cf with
+  | zero =>
+    intro _ prev F z
+    exact le_of_eq (EBexact2Step_leaf prev F z).1
+  | succ =>
+    intro _ prev F z
+    exact le_of_eq (EBexact2Step_leaf prev F z).2.1
+  | left =>
+    intro _ prev F z
+    exact le_of_eq (EBexact2Step_leaf prev F z).2.2.1
+  | right =>
+    intro _ prev F z
+    exact le_of_eq (EBexact2Step_leaf prev F z).2.2.2.1
+  | query =>
+    intro _ prev F z
+    exact le_of_eq (EBexact2Step_leaf prev F z).2.2.2.2
+  | pair cf cg ihf ihg =>
+    intro hst prev F z
+    simp only [straightB, Bool.and_eq_true] at hst
+    rw [EBexact2Step_pair]
+    have h1 := ihf hst.1 prev F z
+    have h2 := ihg hst.2 prev F z
+    have hsize : codeSize (.pair cf cg) = 1 + codeSize cf + codeSize cg := rfl
+    omega
+  | comp cf cg ihf ihg =>
+    intro hst prev F z
+    simp only [straightB, Bool.and_eq_true] at hst
+    rw [EBexact2Step_comp]
+    have h1 := ihg hst.2 prev F z
+    have h2 := ihf hst.1 prev F (out0Val cg z (F + 1))
+    have hsize : codeSize (.comp cf cg) = 1 + codeSize cf + codeSize cg := rfl
+    omega
+  | prec cf cg _ _ =>
+    intro hst
+    simp [straightB] at hst
+  | rfind' cf _ =>
+    intro hst
+    simp [straightB] at hst
+
+theorem EBexact2Step_rfindNest_le : ∀ (k : Nat) (prev : OCode → Nat → Nat)
+    (F z : Nat), EBexact2Step prev F (rfindNest k) z ≤ 1 := by
+  intro k
+  induction k with
+  | zero =>
+    intro prev F z
+    show EBexact2Step prev F .query z ≤ 1
+    exact le_of_eq (EBexact2Step_leaf prev F z).2.2.2.2
+  | succ k ih =>
+    intro prev F z
+    show EBexact2Step prev F (.rfind' (rfindNest k)) z ≤ 1
+    rw [EBexact2Step_rfind, stopIdx_rfindNest_zero]
+    show EBexactStep (EBexact F) F (rfindNest k)
+      (Nat.pair z.unpair.1 (z.unpair.2 + 0)) ≤ 1
+    exact EBexactStep_rfindNest_le k (EBexact F) F _
+
+theorem codeSize_sqCode_eq : ∀ k, codeSize (sqCode k) = 4 * k + 1 := by
+  intro k
+  induction k with
+  | zero => simp [sqCode, codeSize]
+  | succ k ih =>
+    show codeSize (.comp (.pair .succ .succ) (sqCode k)) = 4 * (k + 1) + 1
+    simp only [codeSize, ih]
+    omega
+
+theorem EBexact2_sqCode_le : ∀ (k F : Nat), EBexact2 F (sqCode k) 0 ≤ 2 * k + 1 := by
+  intro k
+  induction k with
+  | zero =>
+    intro F
+    cases F with
+    | zero => simp [EBexact2]
+    | succ F =>
+      show EBexact2 (F + 1) .succ 0 ≤ 2 * 0 + 1
+      rw [EBexact2_succ, (EBexact2Step_leaf (EBexact2 F) F 0).2.1]
+  | succ k ih =>
+    intro F
+    cases F with
+    | zero => simp [EBexact2]
+    | succ F =>
+      show EBexact2 (F + 1) (.comp (.pair .succ .succ) (sqCode k)) 0
+        ≤ 2 * (k + 1) + 1
+      rw [EBexact2_succ, EBexact2Step_comp]
+      have h1 : EBexact2Step (EBexact2 F) F (sqCode k) 0 ≤ 2 * k + 1 :=
+        ih (F + 1)
+      have h2 : EBexact2Step (EBexact2 F) F (.pair .succ .succ)
+          (out0Val (sqCode k) 0 (F + 1)) = 2 := by
+        rw [EBexact2Step_pair,
+          (EBexact2Step_leaf _ _ (out0Val (sqCode k) 0 (F + 1))).2.1]
+      omega
+
+theorem altQ_gt_linear : ∀ k, 1 ≤ k → 2 * k + 2 < altQ k := by
+  intro k hk
+  induction k, hk using Nat.le_induction with
+  | base => decide
+  | succ m hm ih =>
+    have heq : altQ (m + 1) = 3 * altQ m + 1 := rfl
+    omega
+
+/-- Witness comparison for EBexact2: comp of sqCode tower
+into rfindNest 1 at its own product fuel. The tower
+output value (sqVal) enters only through out0Val into
+rfindNest 1, whose EBexact2Step is <=1 at every input;
+sqCode itself costs <=2k+1. Total <=2k+2 < altQ k. -/
+theorem EBexact2_comp_witness_lt_altQ : ∀ k, 1 ≤ k →
+    EBexact2 (4 * k + 4) (.comp (rfindNest 1) (sqCode k)) 0 < altQ k := by
+  intro k hk
+  have hsize : codeSize (.comp (rfindNest 1) (sqCode k)) = 4 * k + 4 := by
+    simp only [codeSize, codeSize_rfindNest, codeSize_sqCode_eq]
+    omega
+  show EBexact2 ((4 * k + 3) + 1) (.comp (rfindNest 1) (sqCode k)) 0 < altQ k
+  rw [EBexact2_succ, EBexact2Step_comp]
+  have h1 : EBexact2Step (EBexact2 (4 * k + 3)) (4 * k + 3) (sqCode k) 0
+      ≤ 2 * k + 1 :=
+    EBexact2_sqCode_le k (4 * k + 4)
+  have h2 : EBexact2Step (EBexact2 (4 * k + 3)) (4 * k + 3) (rfindNest 1)
+      (out0Val (sqCode k) 0 (4 * k + 4)) ≤ 1 :=
+    EBexact2Step_rfindNest_le 1 _ _ _
+  have h3 := altQ_gt_linear k hk
+  calc EBexact2Step (EBexact2 (4 * k + 3)) (4 * k + 3) (sqCode k) 0
+        + EBexact2Step (EBexact2 (4 * k + 3)) (4 * k + 3) (rfindNest 1)
+          (out0Val (sqCode k) 0 (4 * k + 4))
+      ≤ (2 * k + 1) + 1 := Nat.add_le_add h1 h2
+    _ = 2 * k + 2 := by ring
+    _ < altQ k := h3
+
+
+
+/-! ## EBexact2 soundness (loop_collapse_11): comp at actual
+output, prec over actual intermediate sequence
+
+`eval_empty_le_EBexact2_aux`: comp cf bound at the actual
+inner output yg = out0Val cg x (F+1) (out0Val_spec), no
+range/min needed; prec cg term at the last round bounded
+by the exact-sequence sum at j=snd-1
+(seqVal = out0Val prec (pair a j) F = actual intermediate
+i by out0Val_spec on the recursive eval); rfind' via the
+loop_10 EBexact auxiliary (EBexact2Step rfind' uses
+EBexactStep terms). No fuel monotonicity of EBexact2 is
+needed or claimed (see EBexact2Step_mono_prev remark). -/
+
+theorem eval_empty_le_EBexact2_aux : ∀ F : Nat, ∀ G : Nat, G ≤ F →
+    ∀ (c : OCode) (x y q : Nat),
+      OEvalnQ (fun _ => false) G c x = some (y, q) → q ≤ EBexact2 G c x := by
+  intro F
+  induction F with
+  | zero =>
+    intro G hG c x y q h
+    have hG0 : G = 0 := by omega
+    subst hG0
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro G hG c
+    by_cases hGF : G ≤ F
+    · exact ihF G hGF c
+    · have hGeq : G = F + 1 := by omega
+      subst hGeq
+      induction c with
+      | zero =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [EBexact2_succ, (EBexact2Step_leaf (EBexact2 F) F x).1]
+        exact Nat.zero_le 1
+      | succ =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [EBexact2_succ, (EBexact2Step_leaf (EBexact2 F) F x).2.1]
+        exact Nat.zero_le 1
+      | left =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [EBexact2_succ, (EBexact2Step_leaf (EBexact2 F) F x).2.2.1]
+        exact Nat.zero_le 1
+      | right =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [EBexact2_succ, (EBexact2Step_leaf (EBexact2 F) F x).2.2.2.1]
+        exact Nat.zero_le 1
+      | query =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨_, rfl⟩ := h
+        rw [EBexact2_succ, (EBexact2Step_leaf (EBexact2 F) F x).2.2.2.2]
+      | pair cf cg ihf ihg =>
+        intro x y q h
+        by_cases hx : x ≤ F
+        · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+          | none => simp [OEvalnQ, hx, hf] at h
+          | some pf =>
+            cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+            | none => simp [OEvalnQ, hx, hf, hg] at h
+            | some pg =>
+              obtain ⟨yf, qf⟩ := pf
+              obtain ⟨yg, qg⟩ := pg
+              simp [OEvalnQ, hx, hf, hg] at h
+              obtain ⟨rfl, rfl⟩ := h
+              rw [EBexact2_succ, EBexact2Step_pair]
+              exact Nat.add_le_add (ihf x yf qf hf) (ihg x yg qg hg)
+        · simp [OEvalnQ, hx] at h
+      | comp cf cg ihf ihg =>
+        intro x y q h
+        by_cases hx : x ≤ F
+        · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hg] at h
+          | some pg =>
+            obtain ⟨yg, qg⟩ := pg
+            cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+            | none => simp [OEvalnQ, hx, hg, hf] at h
+            | some pf =>
+              obtain ⟨yf, qf⟩ := pf
+              simp [OEvalnQ, hx, hg, hf] at h
+              obtain ⟨rfl, rfl⟩ := h
+              rw [EBexact2_succ, EBexact2Step_comp]
+              refine Nat.add_le_add (ihg x yg qg hg) ?_
+              have hyg : yg = out0Val cg x (F + 1) :=
+                out0Val_spec cg x (F + 1) yg qg hg
+              have hcf := ihf yg yf qf hf
+              rwa [hyg] at hcf
+        · simp [OEvalnQ, hx] at h
+      | prec cf cg ihf ihg =>
+        intro x y q h
+        obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+          ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+        by_cases hx : Nat.pair a m ≤ F
+        · cases m with
+          | zero =>
+            cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+            | none => simp [OEvalnQ, hx, hf] at h
+            | some pf =>
+              obtain ⟨yf, qb⟩ := pf
+              simp [OEvalnQ, hx, hf] at h
+              obtain ⟨rfl, rfl⟩ := h
+              have hqb : qb ≤ EBexact2Step (EBexact2 F) F cf a := ihf a yf qb hf
+              have hun1 : (Nat.pair a 0).unpair.1 = a := by rw [Nat.unpair_pair]
+              have hun2 : (Nat.pair a 0).unpair.2 = 0 := by rw [Nat.unpair_pair]
+              rw [EBexact2_succ, EBexact2Step_prec, hun1, hun2]
+              omega
+          | succ m =>
+            cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+            | none => simp [OEvalnQ, hx, hf] at h
+            | some pf =>
+              obtain ⟨yf, qb⟩ := pf
+              cases hrec : OEvalnQ (fun _ => false) F (.prec cf cg)
+                  (Nat.pair a m) with
+              | none => simp [OEvalnQ, hx, hf, hrec] at h
+              | some pr =>
+                obtain ⟨i, qi⟩ := pr
+                cases hg : OEvalnQ (fun _ => false) (F + 1) cg
+                    (Nat.pair a (Nat.pair m i)) with
+                | none => simp [OEvalnQ, hx, hf, hrec, hg] at h
+                | some pg =>
+                  obtain ⟨z, qz⟩ := pg
+                  simp [OEvalnQ, hx, hf, hrec, hg] at h
+                  obtain ⟨rfl, rfl⟩ := h
+                  have hqb : qb ≤ EBexact2Step (EBexact2 F) F cf a := ihf a yf qb hf
+                  have hqi : qi ≤ EBexact2 F (.prec cf cg) (Nat.pair a m) :=
+                    ihF F le_rfl (.prec cf cg) (Nat.pair a m) i qi hrec
+                  have hqz1 : qz ≤ EBexact2Step (EBexact2 F) F cg
+                      (Nat.pair a (Nat.pair m i)) := ihg _ z qz hg
+                  have hseq : out0Val (.prec cf cg) (Nat.pair a m) F = i :=
+                    (out0Val_spec (.prec cf cg) (Nat.pair a m) F i qi hrec).symm
+                  have h1 : EBexact2Step (EBexact2 F) F cg
+                        (Nat.pair a (Nat.pair m (out0Val (.prec cf cg) (Nat.pair a m) F)))
+                      ≤ EBSumOfC (fun j => EBexact2Step (EBexact2 F) F cg
+                          (Nat.pair a (Nat.pair j
+                            (out0Val (.prec cf cg) (Nat.pair a j) F)))) m :=
+                    le_EBSumOfC (g := fun j => EBexact2Step (EBexact2 F) F cg
+                      (Nat.pair a (Nat.pair j
+                        (out0Val (.prec cf cg) (Nat.pair a j) F)))) (le_refl m)
+                  rw [hseq] at h1
+                  have hqz : qz ≤ EBSumOfC (fun j => EBexact2Step (EBexact2 F) F cg
+                        (Nat.pair a (Nat.pair j
+                          (out0Val (.prec cf cg) (Nat.pair a j) F)))) m :=
+                    le_trans hqz1 h1
+                  have hun1 : (Nat.pair a (m + 1)).unpair.1 = a := by
+                    rw [Nat.unpair_pair]
+                  have hun2 : (Nat.pair a (m + 1)).unpair.2 = m + 1 := by
+                    rw [Nat.unpair_pair]
+                  rw [EBexact2_succ, EBexact2Step_prec, hun1, hun2]
+                  have hsub1 : m + 1 - 1 = m := by omega
+                  rw [hsub1]
+                  have hm1 : EBexact2Step (EBexact2 F) F cf a
+                      ≤ (m + 1 + 1) * EBexact2Step (EBexact2 F) F cf a :=
+                    Nat.le_mul_of_pos_left _ (by omega)
+                  omega
+        · simp [OEvalnQ, hx] at h
+      | rfind' cf ihf =>
+        intro x y q h
+        obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+          ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+        have aux : ∀ (G : Nat), G ≤ F + 1 → ∀ (a m res qr : Nat),
+            OEvalnQ (fun _ => false) G (.rfind' cf) (Nat.pair a m)
+              = some (res, qr) →
+            m ≤ res
+              ∧ qr ≤ EBSumOfC (fun k => EBexact (F + 1) cf (Nat.pair a (m + k)))
+                  (res - m) := by
+          intro G
+          induction G with
+          | zero =>
+            intro _ a m res qr h
+            simp [OEvalnQ] at h
+          | succ G ihG =>
+            intro hG a m res qr h
+            have hcfb : ∀ (z yv qv : Nat),
+                OEvalnQ (fun _ => false) (G + 1) cf z = some (yv, qv) →
+                qv ≤ EBexact (F + 1) cf z := by
+              intro z yv qv hz
+              exact le_trans (eval_empty_le_EBexact (G + 1) cf z yv qv hz)
+                (EBexact_mono_le (by omega) cf z)
+            by_cases hx2 : Nat.pair a m ≤ G
+            · cases hf : OEvalnQ (fun _ => false) (G + 1) cf (Nat.pair a m) with
+              | none => simp [OEvalnQ, hx2, hf] at h
+              | some pf =>
+                obtain ⟨yv, qx⟩ := pf
+                have hqx := hcfb _ _ _ hf
+                by_cases hy : yv = 0
+                · simp [OEvalnQ, hx2, hf, hy] at h
+                  obtain ⟨rfl, rfl⟩ := h
+                  refine ⟨le_rfl, ?_⟩
+                  have h0 : EBexact (F + 1) cf (Nat.pair a (m + 0))
+                      ≤ EBSumOfC (fun k => EBexact (F + 1) cf (Nat.pair a (m + k)))
+                          (m - m) :=
+                    le_EBSumOfC (g := fun k => EBexact (F + 1) cf (Nat.pair a (m + k)))
+                      (Nat.zero_le _)
+                  rw [Nat.add_zero] at h0
+                  exact le_trans hqx h0
+                · cases hrec : OEvalnQ (fun _ => false) G (.rfind' cf)
+                      (Nat.pair a (m + 1)) with
+                  | none => simp [OEvalnQ, hx2, hf, hy, hrec] at h
+                  | some pr =>
+                    obtain ⟨res2, qr2⟩ := pr
+                    simp [OEvalnQ, hx2, hf, hy, hrec] at h
+                    obtain ⟨h1, h2⟩ := h
+                    subst h1
+                    rw [← h2]
+                    obtain ⟨hmle, hqr⟩ :=
+                      ihG (by omega) a (m + 1) res2 qr2 hrec
+                    refine ⟨by omega, ?_⟩
+                    have hsplit : EBSumOfC
+                          (fun k => EBexact (F + 1) cf (Nat.pair a (m + k)))
+                          (res2 - m)
+                        = EBexact (F + 1) cf (Nat.pair a m)
+                          + EBSumOfC (fun k => EBexact (F + 1) cf
+                              (Nat.pair a (m + 1 + k))) (res2 - (m + 1)) := by
+                      have hB : res2 - m = (res2 - (m + 1)) + 1 := by omega
+                      have hs := EBSumOfC_succ_split
+                        (fun k => EBexact (F + 1) cf (Nat.pair a (m + k)))
+                        (res2 - (m + 1))
+                      rw [hB, hs]
+                      show EBexact (F + 1) cf (Nat.pair a (m + 0))
+                          + EBSumOfC (fun k => EBexact (F + 1) cf
+                              (Nat.pair a (m + (k + 1)))) (res2 - (m + 1))
+                        = EBexact (F + 1) cf (Nat.pair a m)
+                          + EBSumOfC (fun k => EBexact (F + 1) cf
+                              (Nat.pair a (m + 1 + k))) (res2 - (m + 1))
+                      have hcong : EBSumOfC
+                            (fun k => EBexact (F + 1) cf (Nat.pair a (m + (k + 1))))
+                            (res2 - (m + 1))
+                          = EBSumOfC (fun k => EBexact (F + 1) cf
+                              (Nat.pair a (m + 1 + k))) (res2 - (m + 1)) :=
+                        EBSumOfC_congr (fun k _ => by
+                          have hidx : m + (k + 1) = m + 1 + k := by ring
+                          rw [hidx])
+                      rw [hcong, show m + 0 = m from Nat.add_zero m]
+                    calc qx + qr2
+                        ≤ EBexact (F + 1) cf (Nat.pair a m)
+                          + EBSumOfC (fun k => EBexact (F + 1) cf
+                              (Nat.pair a (m + 1 + k))) (res2 - (m + 1)) :=
+                        Nat.add_le_add hqx hqr
+                      _ = EBSumOfC (fun k => EBexact (F + 1) cf (Nat.pair a (m + k)))
+                            (res2 - m) := hsplit.symm
+            · simp [OEvalnQ, hx2] at h
+        obtain ⟨hmle, hqr⟩ := aux (F + 1) le_rfl a m y q h
+        have hun1 : (Nat.pair a m).unpair.1 = a := by rw [Nat.unpair_pair]
+        have hun2 : (Nat.pair a m).unpair.2 = m := by rw [Nat.unpair_pair]
+        have hstop : stopIdx cf (Nat.pair a m) (F + 1) = y - m := by
+          have hh := stopIdx_of_eval cf (Nat.pair a m) y q (F + 1) h
+          rwa [hun2] at hh
+        rw [EBexact2_succ, EBexact2Step_rfind, hun1, hun2, hstop]
+        exact hqr
+
+theorem eval_empty_le_EBexact2 (F : Nat) (c : OCode) (x y q : Nat)
+    (h : OEvalnQ (fun _ => false) F c x = some (y, q)) :
+    q ≤ EBexact2 F c x :=
+  eval_empty_le_EBexact2_aux F F le_rfl c x y q h
+
+theorem tmCost_empty_le_EBexact2 (F : Nat) (c : OCode) (x q : Nat)
+    (h : tmCost (fun _ => false) F c x = (F, q)) :
+    q ≤ EBexact2 F c x := by
+  cases he : OEvalnQ (fun _ => false) F c x with
+  | none =>
+    simp [tmCost, he] at h
+    omega
+  | some p =>
+    obtain ⟨y, q'⟩ := p
+    simp [tmCost, he] at h
+    obtain ⟨-, rfl⟩ := h
+    exact eval_empty_le_EBexact2 F c x y q he
+
+
 #print axioms prodK16_oracle
 #print axioms prodK16_oracleAttains
 #print axioms prodK24_oracle
@@ -5315,6 +6021,16 @@ theorem tmCost_empty_le_EBexact (F : Nat) (c : OCode) (x q : Nat)
 #print axioms EBexact_pair_rfindNest_lt_altQ
 #print axioms eval_empty_le_EBexact
 #print axioms tmCost_empty_le_EBexact
+
+#print axioms straight_query_count
+#print axioms EBexact2Step_straight_le
+#print axioms stopIdx_rfindNest_zero
+#print axioms EBexact2_sqCode_le
+#print axioms EBexact2_comp_witness_lt_altQ
+
+#print axioms eval_empty_le_EBexact2
+#print axioms tmCost_empty_le_EBexact2
+#print axioms EBexact2Step_mono_prev
 
 end BothCollapseShadow
 
