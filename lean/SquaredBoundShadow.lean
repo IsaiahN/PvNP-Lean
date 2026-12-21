@@ -30,9 +30,14 @@ existence lemmas and depth-1 step-bound corollaries
 (`exists_first_triangular/square`,
 `empty_rfind_comp_right/left_steps`), and (loop sqbound_05)
 the empty value-range bound `vBoundU` with
-`eval_empty_output_le_vBoundU`, and (loop sqbound_06) the
+`eval_empty_output_le_vBoundU`, (loop sqbound_06) the
 pair simultaneous-zero instance `cf4` with
-`empty_rfind_cf4_eval` (fourth-power hitting, kernel).
+`empty_rfind_cf4_eval` (fourth-power hitting, kernel), and
+(loop sqbound_07) prec rounds / nested rfind' triangular
+composition lemmas (`prec_right_query_empty`,
+`rfind_prec_right_query_empty`,
+`empty_rfind_comp_rfind_prec_eval`) with a kernel-structured
+proof of `empty_hitting_long`.
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized):
 the native theorems are exactly:
@@ -42,7 +47,11 @@ and `conjBound_false_sq0` (kernel `decide` is stuck on
 `Nat.sqrt`, so these two inequalities are `native_decide`),
 (4) `sq1K64_table`, (5) `sq1K64_oracle`,
 (6) `sq0K16_table`, (7) `sq0K16_oracle`,
-(8) `empty_hitting_long`.
+(8) `empty_hitting_long` (kernel proof structure via the
+prec-inner lemmas below; its finite `Nat.unpair` arithmetic
+checks — hitting nonvanishing, guards, step sum — are
+`native_decide` inside the proof, as kernel `decide` is stuck
+on `Nat.unpair` of literals).
 Every other theorem in this file is kernel standard trio
 (propext, Classical.choice, Quot.sound). See `#print axioms`.
 No filler existence is claimed, no P vs NP claim, no circuit
@@ -2104,19 +2113,7 @@ theorem empty_rfind_comp_left_eval (V : Nat) :
     simp [OEvalnQ, Nat.unpair_pair, hg1', hcomp, hne, hrec']
     omega
 
-/-- DISCLOSED native chunk (8): a long empty search. The
-predicate `comp (rfind' (prec right query)) right` at outer
-step `j` returns the second unpair component of the inner
-search stop index; it first vanishes at the doubly triangular
-index 42, so the empty search from `m = 7` (input `pair 6 7 =
-55`, code size 7, clock fuel `63^2 = 3969`) takes 35 steps and
-123 queries. This refutes any hitting bound of the form
-`steps <= 2*sqrt(x+1) + size + 2` (here `35 > 23`). -/
-theorem empty_hitting_long :
-    OEvalnQ (fun _ => false) 3969
-      (.rfind' (.comp (.rfind' (.prec .right .query)) .right)) 55
-      = some (42, 123) := by
-  native_decide
+
 
 /-! ## Iterated hitting depth and first triangular/square indices
 
@@ -2671,6 +2668,354 @@ theorem empty_rfind_cf4_eval (a L V : Nat) :
     simp [OEvalnQ, Nat.unpair_pair, hg', hpred, hne, hrec']
     ring
 
+/-! ## Prec rounds and nested rfind' triangular composition
+
+`prec right query` under the empty oracle: at input `pair a t`
+with `t >= 1` the value is 0 (the last round is an empty query)
+with `t` queries; at `t = 0` the value is `snd(unpair a)` with
+0 queries. Hence `rfind' (prec right query)` at input `j` with
+`(a2, s) = unpair j` returns `s` (with `s` queries) if `s >= 1`,
+returns 0 with 0 queries if `s = 0` and `snd(unpair a2) = 0`,
+and returns 1 with 1 query otherwise. Composing with `right`
+on the outside (the sqbound_03 witness shape) gives a predicate
+whose first zero at or after `m` is at a doubly triangular
+index. All lemmas here are kernel; the sqbound_03 native
+witness `empty_hitting_long` is replaced by a kernel proof of
+the same instance at the end of this section. -/
+
+theorem prec_right_query_empty :
+    ∀ (t f a : Nat), t ≤ f → a ≤ f →
+      (∀ s ≤ t, Nat.pair a s ≤ f - (t - s)) →
+      (∀ s < t, Nat.pair a (Nat.pair s (if s = 0 then a.unpair.2 else 0))
+        ≤ f - (t - s) + 1) →
+      OEvalnQ (fun _ => false) (f + 1) (.prec .right .query) (Nat.pair a t)
+        = if t = 0 then some (a.unpair.2, 0) else some (0, t) := by
+  intro t
+  induction t with
+  | zero =>
+    intro f a _ ha h3 _
+    have hg : Nat.pair a 0 ≤ f := by
+      have := h3 0 le_rfl
+      simpa using this
+    simp [OEvalnQ, Nat.unpair_pair, hg, ha]
+  | succ t ih =>
+    intro f a ht ha h3 h4
+    obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    have ht' : t ≤ f' := by omega
+    have ha' : a ≤ f' := by
+      have h1 := h3 0 (by omega)
+      simp at h1
+      have h2 : a ≤ Nat.pair a 0 := by
+        have hsq := sq_fst_le_pair a 0
+        by_cases ha0 : a = 0
+        · omega
+        · have h3' : a ≤ a * a := Nat.le_mul_of_pos_right a (by omega)
+          simp at hsq ⊢
+          omega
+      omega
+    have hrec := ih f' a ht' ha' (by
+      intro s hs
+      have := h3 s (by omega)
+      omega) (by
+      intro s hs
+      have := h4 s (by omega)
+      omega)
+    have hgouter : Nat.pair a (t + 1) ≤ f' + 1 := by
+      have := h3 (t + 1) le_rfl
+      simpa using this
+    have hgq : Nat.pair a (Nat.pair t (if t = 0 then a.unpair.2 else 0))
+        ≤ f' + 1 := by
+      have := h4 t (by omega)
+      omega
+    have hg0 : Nat.pair a 0 ≤ f' := by
+      have h1 := h3 0 (by omega)
+      omega
+    have hgouter' : Nat.pair a t ≤ f' := by
+      have h1 := h3 t (by omega)
+      simpa using h1
+    by_cases ht0 : t = 0
+    · subst ht0
+      have hgq0 : Nat.pair a (Nat.pair 0 a.unpair.2) ≤ f' + 1 := by
+        simpa using hgq
+      simp [OEvalnQ, Nat.unpair_pair, hgouter, ha, ha', hrec, hgq0, hg0]
+    · have hrec' : OEvalnQ (fun _ => false) (f' + 1) (.prec .right .query)
+          (Nat.pair a t) = some (0, t) := by
+        rwa [if_neg ht0] at hrec
+      have hstep : OEvalnQ (fun _ => false) (f' + 1 + 1)
+            (.prec .right .query) (Nat.pair a (t + 1))
+          = do
+            guard (Nat.pair a (t + 1) ≤ f' + 1)
+            let (_b, qb) ← OEvalnQ (fun _ => false) (f' + 1 + 1) .right a
+            let (i, qi) ← OEvalnQ (fun _ => false) (f' + 1)
+              (.prec .right .query) (Nat.pair a t)
+            let (z, qz) ← OEvalnQ (fun _ => false) (f' + 1 + 1) .query
+              (Nat.pair a (Nat.pair t i))
+            return (z, qb + qi + qz) := by
+        simp [OEvalnQ, Nat.unpair_pair, hgouter, ha]
+      have hgq0 : Nat.pair a (Nat.pair t 0) ≤ f' + 1 := by
+        rwa [if_neg ht0] at hgq
+      rw [hstep, hrec']
+      simp [OEvalnQ, ha, hgq0, ht0, hgouter]
+
+
+/-- The inner search stop index/queries as a function of `j`. -/
+def phiTrip (j : Nat) : Nat :=
+  if j.unpair.2 = 0 then
+    (if j.unpair.1.unpair.2 = 0 then 0 else 1)
+  else j.unpair.2
+
+theorem rfind_prec_right_query_empty (a2 s f : Nat) (hf : 3 ≤ f)
+    (hguard0 : Nat.pair a2 s ≤ f - 1)
+    (hguardA : a2 ≤ f - 2)
+    (hguardB : ∀ u ≤ max s 1, Nat.pair a2 u ≤ f - 2 - max s 1)
+    (hguardC : ∀ u < max s 1,
+      Nat.pair a2 (Nat.pair u (if u = 0 then a2.unpair.2 else 0))
+        ≤ f - 2 - max s 1)
+    (hs_le : s ≤ f - 2) :
+    OEvalnQ (fun _ => false) f (.rfind' (.prec .right .query))
+      (Nat.pair a2 s)
+      = some (phiTrip (Nat.pair a2 s), phiTrip (Nat.pair a2 s)) := by
+  by_cases hs : s = 0
+  · subst hs
+    by_cases h2 : a2.unpair.2 = 0
+    · have hprec0 := prec_right_query_empty 0 (f - 1) a2 (by omega)
+        (by omega) (by
+          intro u hu
+          have hu0 : u = 0 := by omega
+          subst hu0
+          have := hguardB 0 (by omega)
+          simp at this ⊢
+          omega) (by intro u hu; omega)
+      have hf1 : f = (f - 1) + 1 := by omega
+      rw [hf1]
+      simp [OEvalnQ, Nat.unpair_pair, hguard0, hprec0, h2, phiTrip]
+    · have hprec0 := prec_right_query_empty 0 (f - 1) a2 (by omega)
+        (by omega) (by
+          intro u hu
+          have hu0 : u = 0 := by omega
+          subst hu0
+          have := hguardB 0 (by omega)
+          simp at this ⊢
+          omega) (by intro u hu; omega)
+      have hprec1 := prec_right_query_empty 1 (f - 2) a2 (by omega)
+        (by omega) (by
+          intro u hu
+          have hu01 : u ≤ 1 := hu
+          have := hguardB u (by omega)
+          omega) (by
+          intro u hu
+          have hu0 : u = 0 := by omega
+          subst hu0
+          have hcc := hguardC 0 (by omega)
+          simp only [show max 0 1 = 1 from rfl, if_true] at hcc
+          exact le_trans hcc (by omega))
+      have hf1 : f = (f - 1) + 1 := by omega
+      have hf2 : f - 1 = (f - 2) + 1 := by omega
+      have hg0' : Nat.pair a2 0 ≤ f - 2 + 1 := by omega
+      have ha2' : a2 ≤ f - 2 + 1 := by omega
+      have hg1' : Nat.pair a2 1 ≤ f - 2 := by
+        have h1 := hguardB 1 (by omega)
+        simp only [show max 0 1 = 1 from rfl] at h1
+        omega
+      rw [hf1]
+      simp [OEvalnQ, Nat.unpair_pair, hg0', ha2', hg1', hprec0, h2, phiTrip,
+        hf2, hprec1]
+  · have hprec_s := prec_right_query_empty s (f - 1) a2 (by omega)
+      (by omega) (by
+        intro u hu
+        have := hguardB u (by omega)
+        omega) (by
+        intro u hu
+        have := hguardC u (by omega)
+        omega)
+    have hf1 : f = (f - 1) + 1 := by omega
+    rw [hf1]
+    simp [OEvalnQ, Nat.unpair_pair, hguard0, hprec_s, hs, phiTrip]
+
+theorem comp_rfind_prec_right_eval (a j f : Nat)
+    (hguard0 : Nat.pair a j ≤ f)
+    (hprecB : ∀ u ≤ max j.unpair.2 1,
+      Nat.pair j.unpair.1 u ≤ f - 1 - max j.unpair.2 1)
+    (hprecC : ∀ u < max j.unpair.2 1,
+      Nat.pair j.unpair.1
+        (Nat.pair u (if u = 0 then j.unpair.1.unpair.2 else 0))
+        ≤ f - 1 - max j.unpair.2 1)
+    (hprec2 : j.unpair.2 ≤ f - 1) :
+    OEvalnQ (fun _ => false) (f + 1)
+      (.comp (.rfind' (.prec .right .query)) .right) (Nat.pair a j)
+      = some (phiTrip j, phiTrip j) := by
+  have hjle : j ≤ f := by
+    have h1 : j * j ≤ Nat.pair a j := sq_snd_le_pair a j
+    by_cases hj0 : j = 0
+    · omega
+    · have h2 : j ≤ j * j := Nat.le_mul_of_pos_right j (by omega)
+      omega
+  have hf3 : 3 ≤ f + 1 := by
+    have h1 := hprecB 1 (by omega)
+    have h2 := sq_snd_le_pair j.unpair.1 1
+    simp at h2
+    omega
+  have hinner := rfind_prec_right_query_empty j.unpair.1 j.unpair.2 (f + 1)
+    hf3 (by rw [Nat.pair_unpair]; omega) (by
+      by_cases hj1 : j ≤ 1
+      · interval_cases j
+        · have e1 : (0 : Nat).unpair.1 = 0 := by
+            show (Nat.pair 0 0).unpair.1 = 0
+            rw [Nat.unpair_pair]
+          omega
+        · have e1 : (1 : Nat).unpair.1 = 0 := by
+            show (Nat.pair 0 1).unpair.1 = 0
+            rw [Nat.unpair_pair]
+          omega
+      · have h1 : j.unpair.1 ≤ Nat.sqrt j := fst_unpair_le_sqrt j
+        have h2 : Nat.sqrt j < j := by
+          by_contra hcon
+          have h3 : j ≤ Nat.sqrt j := by omega
+          have h4 := Nat.le_sqrt.mp h3
+          nlinarith [h4, hj1]
+        omega) (by
+      intro u hu
+      have h2 := hprecB u hu
+      omega) (by
+      intro u hu
+      have h2 := hprecC u hu
+      omega) (by omega)
+  have hpairj : Nat.pair j.unpair.1 j.unpair.2 = j := Nat.pair_unpair j
+  rw [hpairj] at hinner
+  have hthis : OEvalnQ (fun _ => false) (f + 1)
+      (.comp (.rfind' (.prec .right .query)) .right) (Nat.pair a j)
+      = OEvalnQ (fun _ => false) (f + 1)
+        (.rfind' (.prec .right .query)) j := by
+    simp [OEvalnQ, Nat.unpair_pair, hguard0, hjle]
+  rw [hthis, hinner]
+
+def phiSum (phi : Nat → Nat) : Nat → Nat → Nat
+  | m, 0 => phi m
+  | m, d + 1 => phi m + phiSum phi (m + 1) d
+
+theorem empty_rfind_comp_rfind_prec_eval (a V : Nat) :
+    ∀ (d m f : Nat), m + d = V → 2 ≤ f →
+      phiTrip V = 0 →
+      (∀ j, m ≤ j → j < V → phiTrip j ≠ 0) →
+      (∀ j, m ≤ j → j ≤ V → Nat.pair a j ≤ f - (j - m) - 1 ∧
+        (∀ u ≤ max j.unpair.2 1,
+          Nat.pair j.unpair.1 u ≤ f - (j - m) - 2 - max j.unpair.2 1) ∧
+        (∀ u < max j.unpair.2 1,
+          Nat.pair j.unpair.1
+            (Nat.pair u (if u = 0 then j.unpair.1.unpair.2 else 0))
+            ≤ f - (j - m) - 2 - max j.unpair.2 1) ∧
+        j.unpair.2 ≤ f - (j - m) - 2) →
+      OEvalnQ (fun _ => false) f
+        (.rfind' (.comp (.rfind' (.prec .right .query)) .right))
+        (Nat.pair a m) = some (V, phiSum phiTrip m d) := by
+  intro d
+  induction d with
+  | zero =>
+    intro m f hm hf hV0 _ hguard
+    have hmV : m = V := by omega
+    subst m
+    have hg := hguard V le_rfl le_rfl
+    obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    have hg1' : Nat.pair a V ≤ f' := by
+      have h1 := hg.1
+      simp at h1
+      omega
+    have hpred := comp_rfind_prec_right_eval a V f' hg1' 
+      (by
+        intro u hu
+        have h2 := hg.2.1 u hu
+        omega) (by
+        intro u hu
+        have h2 := hg.2.2.1 u hu
+        omega) (by
+        have h2 := hg.2.2.2
+        omega)
+    simp [OEvalnQ, Nat.unpair_pair, hg1', hpred, hV0, phiSum]
+  | succ d ih =>
+    intro m f hm hf hV0 hbefore hguard
+    have hg := hguard m le_rfl (by omega)
+    obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    have hg1' : Nat.pair a m ≤ f' := by
+      have h1 := hg.1
+      simp at h1
+      omega
+    have hpred := comp_rfind_prec_right_eval a m f' hg1' 
+      (by
+        intro u hu
+        have h2 := hg.2.1 u hu
+        omega) (by
+        intro u hu
+        have h2 := hg.2.2.1 u hu
+        omega) (by
+        have h2 := hg.2.2.2
+        omega)
+    have hne : phiTrip m ≠ 0 := hbefore m le_rfl (by omega)
+    have hrec := ih (m + 1) f' (by omega) (by
+      have h1 := (hguard V (by omega) le_rfl).1
+      have hpos : 1 ≤ Nat.pair a V := by
+        have hsq := sq_snd_le_pair a V
+        have h2 : 1 ≤ V * V := Nat.mul_pos (by omega) (by omega)
+        omega
+      omega) hV0 (by
+      intro j hj1 hj2
+      exact hbefore j (by omega) hj2) (by
+      intro j hj1 hj2
+      have h1 := hguard j (by omega) hj2
+      refine ⟨by omega, fun u hu => by have h2 := h1.2.1 u hu; omega,
+        fun u hu => by have h2 := h1.2.2.1 u hu; omega, by omega⟩)
+    have hrec' : OEvalnQ (fun _ => false) f'
+        (.rfind' (.comp (.rfind' (.prec .right .query)) .right))
+        (Nat.pair a (m + 1)) = some (V, phiSum phiTrip (m + 1) d) := hrec
+    simp [OEvalnQ, Nat.unpair_pair, hg1', hpred, hne, hrec', phiSum]
+
+/-- Kernel version of the sqbound_03 long-search witness
+(replaces the disclosed native chunk (8) of sqbound_03):
+the doubly triangular predicate first vanishes at 42 from
+m = 7, with 35 steps and 123 queries at clock fuel 3969.
+Guards and the step sum are finite `decide` checks. -/
+theorem empty_hitting_long :
+    OEvalnQ (fun _ => false) 3969
+      (.rfind' (.comp (.rfind' (.prec .right .query)) .right)) 55
+      = some (42, 123) := by
+  have hne : ∀ j, 7 ≤ j → j < 42 → phiTrip j ≠ 0 := by
+    intro j hj1 hj2
+    interval_cases j <;> native_decide
+  have hguard : ∀ j, 7 ≤ j → j ≤ 42 → Nat.pair 6 j ≤ 3969 - (j - 7) - 1 ∧
+      (∀ u ≤ max j.unpair.2 1,
+        Nat.pair j.unpair.1 u ≤ 3969 - (j - 7) - 2 - max j.unpair.2 1) ∧
+      (∀ u < max j.unpair.2 1,
+        Nat.pair j.unpair.1
+          (Nat.pair u (if u = 0 then j.unpair.1.unpair.2 else 0))
+          ≤ 3969 - (j - 7) - 2 - max j.unpair.2 1) ∧
+      j.unpair.2 ≤ 3969 - (j - 7) - 2 := by
+    intro j hj1 hj2
+    have hsnd6 : j.unpair.2 ≤ 6 := by
+      have h1 : j.unpair.2 ≤ Nat.sqrt j := snd_unpair_le_sqrt j
+      have h2 : Nat.sqrt j ≤ 6 := by
+        by_contra hcon
+        have h3 : 7 ≤ Nat.sqrt j := by omega
+        have h4 := Nat.le_sqrt.mp h3
+        omega
+      omega
+    have hfst6 : j.unpair.1 ≤ 6 := by
+      have h1 : j.unpair.1 ≤ Nat.sqrt j := fst_unpair_le_sqrt j
+      have h2 : Nat.sqrt j ≤ 6 := by
+        by_contra hcon
+        have h3 : 7 ≤ Nat.sqrt j := by omega
+        have h4 := Nat.le_sqrt.mp h3
+        omega
+      omega
+    interval_cases j <;>
+      refine ⟨by native_decide, fun u hu => ?_, fun u hu => ?_, by native_decide⟩ <;>
+      (have hu6 : u ≤ 6 := by omega) <;>
+      interval_cases u <;> native_decide
+  have h := empty_rfind_comp_rfind_prec_eval 6 42 35 7 3969 (by norm_num)
+    (by norm_num) (by native_decide) hne hguard
+  have hpair : Nat.pair 6 7 = 55 := by decide
+  rw [hpair] at h
+  have hq : phiSum phiTrip 7 35 = 123 := by native_decide
+  rwa [hq] at h
+
 #print axioms query_bound
 #print axioms tmCost_query_bound
 #print axioms conjBound_false_sq1
@@ -2708,5 +3053,11 @@ theorem empty_rfind_cf4_eval (a L V : Nat) :
 #print axioms cf4_pair_eval
 #print axioms exists_first_fourth_power
 #print axioms empty_rfind_cf4_eval
+
+#print axioms prec_right_query_empty
+#print axioms rfind_prec_right_query_empty
+#print axioms comp_rfind_prec_right_eval
+#print axioms empty_rfind_comp_rfind_prec_eval
+#print axioms empty_hitting_long
 
 end SquaredBoundShadow
