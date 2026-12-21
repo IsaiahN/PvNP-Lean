@@ -36,6 +36,16 @@ Scoped verdicts (SIM column unchanged from first pass):
 | T3 huge q | KILL pump | UNKNOWN (pair blocked, prec active) | n/a | PASS-TOY staged | scoped: PASS-TOY branching q in subclass only |
 | T4 exhaustion-only | KILL | FAIL on paper: zero code attains (clock,0) empty | n/a | PASS-TOY staged | FAIL natural subclasses; PASS-TOY crafted singleton only |
 
+Root/coverage attempt (loops item1_06/07):
+
+| step | outcome |
+|---|---|
+| General schema `lean/CandidateCoverageShadow.lean` | kernel EXIT=0, 0 sorryAx: SchemaSlot/SchemaBarrier (clockU/clockB, predU/predB, ONE Qb, tmU/tmB machine-grounding) |
+| Conditional pump | kernel: `schema_pump_imp`, `schema_no_attainable` - Attainable (A4) implies no SchemaBarrier, any instance |
+| Derivable regimes | kernel: `attainable_of_input_clock`, `attainable_of_const_clock` (both carry named pump-closure hypotheses) |
+| Axiom labels | A1 grounding MODELLING; A2 ONE Qb SPEC; A3 simultaneity SPEC (phase drops it); A4 attainability EXTRA pending item1_07; A5 cheap/bounded/nonconstant SPEC |
+| Evasion | item1_07: evasionSlot machine-computed instance + not Attainable kernel, pending |
+
 Shadow: `lean/CandidateShadow.lean`, EXIT=0, 0 sorryAx
 (`pump_eval`, `pump_tmCost`, `no_tmBarrierSlot`,
 `engineeredCodeBarrierSlot`; standard trio axioms only).
