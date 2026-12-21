@@ -3037,7 +3037,81 @@ theorem not_of_isNaturalTM (h : S.toSlotData.IsNaturalTM) :
 
 end BarrierFree
 
-/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-24 standard trio - see header) -/
+/-! ## 25. Polytime constructivity (tightening §19)
+
+`TMConstructive` (§19) allows any fuel bound `Cost → Nat`. RR
+constructivity proper is polynomial-time decidability from the truth
+table. `TMConstructivePoly` tightens the bound to a polynomial in the
+input size `c.1 + c.2`, mirroring FormalPapers'
+`TM2ComputableInPolyTime` shape at code grade. The zero-pair property
+is exhibited at this grade: the §19 addition checker runs within the
+explicit quartic bound `(2(s+1)^2+1)^2+1`, `s = a+b`, by the pair
+upper bound `Nat.pair_lt_max_add_one_sq`. No filler instance is
+claimed; this closes the predicate-tightening residue for concrete
+properties, with the filler instance still behind existence. -/
+
+/-- Polytime TM constructivity: an `OCode` checker deciding `Qb`
+within a polynomial fuel bound in the input size. -/
+def TMConstructivePoly (S : SlotData) : Prop :=
+  ∃ (chk : OCode) (p : Polynomial Nat),
+    ∀ c : Cost, ∃ (out q : Nat),
+      OEvalnQ (fun _ => false) (p.eval (c.1 + c.2)) chk (Nat.pair c.1 c.2)
+        = some (out, q)
+        ∧ (out = 0 ↔ S.Qb c = true)
+
+theorem TMConstructivePoly.toTMConstructive (S : SlotData)
+    (h : TMConstructivePoly S) : TMConstructive S := by
+  obtain ⟨chk, p, hchk⟩ := h
+  exact ⟨chk, fun c => p.eval (c.1 + c.2), hchk⟩
+
+theorem tmConstructivePoly_zeroPair (S : SlotData)
+    (hS : ∀ c : Cost, (S.Qb c = true ↔ c.1 = 0 ∧ c.2 = 0)) :
+    TMConstructivePoly S := by
+  refine ⟨OCode.embed addCode,
+    (2 * (Polynomial.X + 1) ^ 2 + 1) ^ 2 + 1, fun c => ?_⟩
+  have hbound : Nat.pair c.1 (Nat.pair c.2 (c.1 + c.2))
+        < ((2 * (Polynomial.X + 1) ^ 2 + 1) ^ 2 + 1).eval (c.1 + c.2) := by
+      have h1 : Nat.pair c.2 (c.1 + c.2) < (c.1 + c.2 + 1) ^ 2 := by
+        have h := Nat.pair_lt_max_add_one_sq c.2 (c.1 + c.2)
+        have hmax : max c.2 (c.1 + c.2) = c.1 + c.2 :=
+          max_eq_right (Nat.le_add_left _ _)
+        rwa [hmax] at h
+      have h2 : Nat.pair c.1 (Nat.pair c.2 (c.1 + c.2))
+          < (max c.1 (Nat.pair c.2 (c.1 + c.2)) + 1) ^ 2 :=
+        Nat.pair_lt_max_add_one_sq _ _
+      have h3 : max c.1 (Nat.pair c.2 (c.1 + c.2))
+          ≤ (c.1 + c.2) + (c.1 + c.2 + 1) ^ 2 := by
+        apply max_le
+        · have : c.1 ≤ c.1 + c.2 := Nat.le_add_right _ _
+          omega
+        · omega
+      have h4 : (max c.1 (Nat.pair c.2 (c.1 + c.2)) + 1) ^ 2
+          ≤ (2 * (c.1 + c.2 + 1) ^ 2 + 1) ^ 2 := by
+        apply Nat.pow_le_pow_left
+        have hs2 : c.1 + c.2 + 1 ≤ (c.1 + c.2 + 1) ^ 2 := by
+          calc c.1 + c.2 + 1 = (c.1 + c.2 + 1) * 1 := (mul_one _).symm
+            _ ≤ (c.1 + c.2 + 1) * (c.1 + c.2 + 1) :=
+                Nat.mul_le_mul_left _ (by omega)
+            _ = (c.1 + c.2 + 1) ^ 2 := (pow_two _).symm
+        omega
+      have heval : ((2 * (Polynomial.X + 1) ^ 2 + 1) ^ 2 + 1).eval (c.1 + c.2)
+          = (2 * (c.1 + c.2 + 1) ^ 2 + 1) ^ 2 + 1 := by
+        simp [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow,
+          Polynomial.eval_X, Polynomial.eval_one, Polynomial.eval_ofNat]
+      omega
+  have hmain := evaln_addCode _ c.1 c.2 hbound
+  have hagree := embed_evalnQ_fst_eq_evaln
+    (Polynomial.eval (c.1 + c.2) ((2 * (Polynomial.X + 1) ^ 2 + 1) ^ 2 + 1))
+    addCode (Nat.pair c.1 c.2) (fun _ => false)
+  rw [hmain] at hagree
+  obtain ⟨⟨out', q⟩, hq, hout'⟩ := Option.map_eq_some_iff.mp hagree
+  simp only [Prod.fst] at hout'
+  subst hout'
+  refine ⟨c.1 + c.2, q, hq, ?_⟩
+  rw [hS c]
+  omega
+
+/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-25 standard trio - see header) -/
 
 #print axioms SlotData.slotII_all
 #print axioms SlotData.f_not_in_cost_range
@@ -3095,5 +3169,7 @@ end BarrierFree
 #print axioms leChkTM2_phase_b
 #print axioms tm2_leChecker_sim
 #print axioms BarrierFree.not_of_isNaturalTM
+#print axioms TMConstructivePoly.toTMConstructive
+#print axioms tmConstructivePoly_zeroPair
 
 end SlotIIAtom

@@ -98,8 +98,11 @@ Mathlib's ToPartrec basis with proved evaluation agreement
 (<code>eval_translateCode</code>); arithmetic primitives remain.
 §23 adds a TM2 equality checker (counter stack plus overflow flag;
 <code>tm2_eqChecker_sim</code>). §24 adds a TM2 ≤-checker reusing those
-phases (<code>tm2_leChecker_sim</code>). See papers/loop_slotii_subgaps_watson3.md,
-loop4, loop5, loop6, loop7, loop8, loop9, loop10, loop11, loop12.</li>
+phases (<code>tm2_leChecker_sim</code>). §25 tightens constructivity to a
+polynomial fuel bound (<code>TMConstructivePoly</code>, with the zero-pair
+property exhibited at that grade, <code>tmConstructivePoly_zeroPair</code>).
+See papers/loop_slotii_subgaps_watson3.md,
+loop4, loop5, loop6, loop7, loop8, loop9, loop10, loop11, loop12, loop13.</li>
 <li><strong>GAP_REAL_PPT</strong> — narrowed (v5 §12, v7 §14): any
 <code>BarrierFree</code> slot must have genuinely non-factoring
 algebraic access (proved), genuinely oracle-dependent Boolean cost
