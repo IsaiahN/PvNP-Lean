@@ -5,6 +5,9 @@ defaultTargets = ["LeanReceipts"]
 [[lean_lib]]
 name = "LeanReceipts"
 
+[[lean_lib]]
+name = "SlotIIAtom"
+
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
