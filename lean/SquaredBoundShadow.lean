@@ -51,7 +51,10 @@ chunk removal (wideTree evaluations, conjBound inequalities and
 the sq1K64 oracle are now kernel proofs), and (loop sqbound_12)
 the sq0K16 table (kernel decide+kernel) and the
 empty_hitting_long finite checks (kernel via pair
-representations).
+representations), and (loop sqbound_14) the sq0K16 oracle
+(kernel via prec_query_query_thresh1 symbolic rounds) plus
+straight-line zero-set bases (`eVal_eq_of_eval`,
+`eval_comp_succ_ne_zero`).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
@@ -61,11 +64,14 @@ Nat.sqrt antisymmetry, and gadget2b_eval_from respectively;
 sqbound_12 housekeeping additionally removed sq0K16_table
 (kernel decide+kernel at raised maxRecDepth, measured) and the
 empty_hitting_long finite checks (kernel via pair-representation
-rewrites, coordinate bounds, and phiSum unfolding)):
+rewrites, coordinate bounds, and phiSum unfolding); sqbound_14
+housekeeping additionally removed sq0K16_oracle (kernel via
+prec_query_query_thresh1 symbolic prec rounds + rfind'
+assembly by hstep equations)):
 (1) `sq1K64_table` (kernel decide measured stuck after 352s on
-the 134285-code table at fuel 64; Nat.unpair kernel reduction),
-(2) `sq0K16_oracle` (kernel simp/decide attempts stuck on
-Nat.rec unfolding of prec at literal rounds, measured).
+the 134285-code table at fuel 64, and qB64 structural-bound
+decide measured stuck at Nat.unpair literals after 46s;
+Nat.unpair kernel reduction).
 Every other theorem in this file is kernel standard trio
 (propext, Classical.choice, Quot.sound). See `#print axioms`.
 No filler existence is claimed, no P vs NP claim, no circuit
@@ -1039,28 +1045,6 @@ theorem sq0K16_table :
 theorem sq0K16_empty_ne {c : OCode} {x : Nat} (h : clockSq0 (c, x) = 16) :
     tmCost (fun _ => false) 16 c x ≠ (16, 9) :=
   sq0_empty_ne_of_table (k := 4) (by norm_num) sq0K16_table h
-
-/-- DISCLOSED native chunk (2): threshold-oracle witness at
-`(16,9)`. -/
-theorem sq0K16_oracle :
-    tmCost (fun n => decide (n ≤ 1)) 16
-      (.rfind' (.prec .query .query)) 0 = (16, 9) := by
-  native_decide
-
-theorem sq0K16_oracleAttains : OracleAttainsAt clockSq0 16 9 :=
-  ⟨.rfind' (.prec .query .query), 0, fun n => decide (n ≤ 1),
-    by decide, sq0K16_oracle⟩
-
-theorem sq0K16_gap :
-    OracleAttainsAt clockSq0 16 9 ∧ ¬ EmptyAttainsAt clockSq0 16 9 :=
-  ⟨sq0K16_oracleAttains, by
-    rintro ⟨c, x, hκ, hcost⟩
-    exact sq0K16_empty_ne hκ hcost⟩
-
-theorem clockSq0_not_attainable' : ¬ AttainableBreakingClock clockSq0 := by
-  intro hA
-  obtain ⟨c, x, hκ, hcost⟩ := hA 16 9 sq0K16_oracleAttains
-  exact sq0K16_empty_ne hκ hcost
 
 /-! ## Square-root base bound: iteration factors from the fuel guard
 
@@ -3659,6 +3643,313 @@ theorem gadget_sq_le_k_sq (M k : Nat) (hk : k = M + 2) :
     nlinarith [Nat.zero_le M]
   omega
 
+/-! ## Zero-set normal form bases for straight-line codes
+
+`eVal cf z` is the fuel-free empty-oracle value of a
+straight-line code (`straightB cf`: no `prec`/`rfind'`), defined
+by the same recursion as evaluation without fuel guards. For
+straight-line codes it agrees with every successful fuelled
+empty evaluation (`eVal_eq_of_eval`), by induction on the code.
+Zero conditions then read off syntactically: `comp succ g`
+never vanishes, and `comp cf succ` vanishes exactly at the
+predecessor-shift of `cf`'s zero set. These are the base cases
+of the zero-set normal form for straight-line predicates;
+the general simultaneous-solvability recursion over blocks
+(line sqbound_09 fiber lemmas) is not proved here. -/
+
+def eVal : OCode → Nat → Nat
+  | .zero, _ => 0
+  | .succ, z => z + 1
+  | .left, z => z.unpair.1
+  | .right, z => z.unpair.2
+  | .query, _ => 0
+  | .pair cf cg, z => Nat.pair (eVal cf z) (eVal cg z)
+  | .comp cf cg, z => eVal cf (eVal cg z)
+  | .prec _ _, _ => 0
+  | .rfind' _, _ => 0
+
+theorem eVal_eq_of_eval :
+    ∀ (cf : OCode), straightB cf = true →
+      ∀ (F j y q : Nat),
+        OEvalnQ (fun _ => false) F cf j = some (y, q) → y = eVal cf j := by
+  intro cf
+  induction cf with
+  | zero =>
+    intro _ F j y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx, eVal] at h
+      obtain ⟨rfl, -⟩ := h
+      rfl
+  | succ =>
+    intro _ F j y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx, eVal] at h
+      obtain ⟨rfl, -⟩ := h
+      rfl
+  | left =>
+    intro _ F j y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx, eVal] at h
+      obtain ⟨rfl, -⟩ := h
+      rfl
+  | right =>
+    intro _ F j y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx, eVal] at h
+      obtain ⟨rfl, -⟩ := h
+      rfl
+  | query =>
+    intro _ F j y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx, eVal] at h
+      obtain ⟨rfl, -⟩ := h
+      rfl
+  | pair cf cg ihf ihg =>
+    intro hst F j y q h
+    simp only [straightB, Bool.and_eq_true] at hst
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx] at h
+      cases h1f : OEvalnQ (fun _ => false) (F + 1) cf j with
+      | none => simp [h1f] at h
+      | some pf =>
+        obtain ⟨yf, qf⟩ := pf
+        cases h1g : OEvalnQ (fun _ => false) (F + 1) cg j with
+        | none => simp [h1f, h1g] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          have hf := ihf hst.1 (F + 1) j yf qf h1f
+          have hg := ihg hst.2 (F + 1) j yg qg h1g
+          simp [OEvalnQ, hx, h1f, h1g] at h
+          obtain ⟨hy, -⟩ := h
+          simp only [eVal]
+          rw [← hf, ← hg]
+          exact hy.symm
+  | comp cf cg ihf ihg =>
+    intro hst F j y q h
+    simp only [straightB, Bool.and_eq_true] at hst
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx] at h
+      cases h1g : OEvalnQ (fun _ => false) (F + 1) cg j with
+      | none => simp [h1g] at h
+      | some pg =>
+        obtain ⟨yg, qg⟩ := pg
+        cases h1f : OEvalnQ (fun _ => false) (F + 1) cf yg with
+        | none => simp [h1g, h1f] at h
+        | some pf =>
+          obtain ⟨yf, qf⟩ := pf
+          have hg := ihg hst.2 (F + 1) j yg qg h1g
+          have hf := ihf hst.1 (F + 1) yg yf qf h1f
+          simp [OEvalnQ, hx, h1g, h1f] at h
+          obtain ⟨hy, -⟩ := h
+          simp only [eVal]
+          rw [← hg, ← hf]
+          exact hy.symm
+  | prec cf cg _ _ =>
+    intro hst
+    simp [straightB] at hst
+  | rfind' cf _ =>
+    intro hst
+    simp [straightB] at hst
+
+/-- `comp succ g` never vanishes (empty value form). -/
+theorem eVal_comp_succ_ne_zero (g : OCode) (z : Nat) :
+    eVal (.comp .succ g) z ≠ 0 := by
+  simp [eVal]
+
+/-- `comp cf succ` zero condition is the predecessor shift. -/
+theorem eVal_comp_succ_eq (cf : OCode) (z : Nat) :
+    eVal (.comp cf .succ) z = eVal cf (z + 1) := rfl
+
+/-- Fuelled form: a successful `comp succ g` evaluation has
+nonzero output, for any `g` (no straightness needed). -/
+theorem eval_comp_succ_ne_zero {F j y q : Nat} {g : OCode}
+    (h : OEvalnQ (fun _ => false) F (.comp .succ g) j = some (y, q)) :
+    y ≠ 0 := by
+  cases F with
+  | zero => simp [OEvalnQ] at h
+  | succ F =>
+    by_cases hx : j ≤ F
+    · cases hg : OEvalnQ (fun _ => false) (F + 1) g j with
+      | none => simp [OEvalnQ, hx, hg] at h
+      | some pg =>
+        obtain ⟨yg, qg⟩ := pg
+        by_cases hyg : yg ≤ F <;>
+          simp [OEvalnQ, hx, hg, hyg] at h
+        obtain ⟨hy, -⟩ := h
+        omega
+    · simp [OEvalnQ, hx] at h
+/-! ## Symbolic prec rounds for the sq0 oracle witness
+
+`prec query query` under the threshold oracle
+`fun n => decide (n <= 1)` at input `pair 0 t`: rounds are
+symbolic (round index `t`, not literal unfolding). Round
+values are 1 for `t <= 1` and 0 afterwards (the round-`t` query
+input `pair 0 (pair t i)` exceeds 1 from round 2 on), with
+`2t+1` queries. This replaces the sqbound_12 native chunk for
+`sq0K16_oracle` by an induction on rounds. -/
+
+theorem prec_query_query_thresh1 :
+    ∀ (t f : Nat), t ≤ f →
+      (∀ s ≤ t, Nat.pair 0 s ≤ f - (t - s)) →
+      (∀ s < t, Nat.pair 0 (Nat.pair s (if s ≤ 1 then 1 else 0))
+        ≤ f - (t - s) + 1) →
+      OEvalnQ (fun n => decide (n ≤ 1)) (f + 1) (.prec .query .query)
+        (Nat.pair 0 t)
+        = some (if t ≤ 1 then 1 else 0, 2 * t + 1) := by
+  intro t
+  induction t with
+  | zero =>
+    intro f _ h3 _
+    have hg : Nat.pair 0 0 ≤ f := by
+      have := h3 0 le_rfl
+      simpa using this
+    simp [OEvalnQ, Nat.unpair_pair, hg]
+  | succ t ih =>
+    intro f ht h3 h4
+    obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    have ht' : t ≤ f' := by omega
+    have hrec := ih f' ht' (by
+      intro s hs
+      have := h3 s (by omega)
+      omega) (by
+      intro s hs
+      have := h4 s (by omega)
+      omega)
+    have hgouter : Nat.pair 0 (t + 1) ≤ f' + 1 := by
+      have := h3 (t + 1) le_rfl
+      simpa using this
+    have hstep : OEvalnQ (fun n => decide (n ≤ 1)) (f' + 1 + 1)
+          (.prec .query .query) (Nat.pair 0 (t + 1))
+        = do
+          guard (Nat.pair 0 (t + 1) ≤ f' + 1)
+          let (_b, qb) ← OEvalnQ (fun n => decide (n ≤ 1)) (f' + 1 + 1) .query 0
+          let (i, qi) ← OEvalnQ (fun n => decide (n ≤ 1)) (f' + 1)
+            (.prec .query .query) (Nat.pair 0 t)
+          let (z, qz) ← OEvalnQ (fun n => decide (n ≤ 1)) (f' + 1 + 1) .query
+            (Nat.pair 0 (Nat.pair t i))
+          return (z, qb + qi + qz) := by
+      simp [OEvalnQ, Nat.unpair_pair, hgouter]
+    by_cases ht0 : t = 0
+    · subst ht0
+      have hgq : Nat.pair 0 (Nat.pair 0 1) ≤ f' + 1 := by
+        have := h4 0 (by omega)
+        simpa using this
+      have hg1 : Nat.pair 0 1 ≤ f' + 1 := by
+        have h1 : Nat.pair 0 1 = 1 := by decide
+        omega
+      have hqeq0 : Nat.pair 0 (Nat.pair 0 1) = 1 := by decide
+      rw [hstep, hrec]
+      simp [OEvalnQ, hgq, hg1, hqeq0]
+    · have hrec' : OEvalnQ (fun n => decide (n ≤ 1)) (f' + 1)
+          (.prec .query .query) (Nat.pair 0 t)
+          = some (if t ≤ 1 then 1 else 0, 2 * t + 1) := hrec
+      have hgq : Nat.pair 0 (Nat.pair t (if t ≤ 1 then 1 else 0))
+          ≤ f' + 1 := by
+        have := h4 t (by omega)
+        omega
+      rw [hstep, hrec']
+      by_cases ht1 : t = 1
+      · subst ht1
+        have hqeq : Nat.pair 0 (Nat.pair 1 1) = 9 := by decide
+        have hgq1 : Nat.pair 0 (Nat.pair 1 1) ≤ f' + 1 := by
+          simpa using hgq
+        have hg8 : 8 ≤ f' := by
+          rw [hqeq] at hgq1
+          omega
+        have hgouter2 : Nat.pair 0 2 ≤ f' + 1 := hgouter
+        simp [OEvalnQ, hgq, hqeq, hgouter2, hg8]
+      · have ht2 : 2 ≤ t := by omega
+        have hgt : 1 < Nat.pair 0 (Nat.pair t 0) := by
+          have hX : 6 ≤ t * t + t := by
+            have h1 : 2 * 2 ≤ t * t := Nat.mul_le_mul ht2 ht2
+            omega
+          rw [pair_eq, pair_eq]
+          simp only [show ¬ t < 0 by omega, if_false,
+            show 0 < t * t + t by nlinarith [ht2], if_true, Nat.add_zero]
+          have h2 : 6 * 6 ≤ (t * t + t) * (t * t + t) :=
+            Nat.mul_le_mul hX hX
+          omega
+        have ht1' : ¬ t ≤ 1 := by omega
+        have hgq0 : Nat.pair 0 (Nat.pair t 0) ≤ f' + 1 := by
+          have h1 := hgq
+          rwa [if_neg ht1'] at h1
+        have hnot : ¬ Nat.pair 0 (Nat.pair t 0) ≤ 1 := by omega
+        have hcg : OEvalnQ (fun n => decide (n ≤ 1)) (f' + 1 + 1) .query
+            (Nat.pair 0 (Nat.pair t 0)) = some (0, 1) := by
+          simp [OEvalnQ, hgq0, hnot]
+        simp [OEvalnQ, hgq, ht1, ht1', hcg, hgouter, hgq0, hnot]
+        exact ⟨ht0, by omega⟩
+
+theorem sq0K16_oracle_kernel :
+    tmCost (fun n => decide (n ≤ 1)) 16
+      (.rfind' (.prec .query .query)) 0 = (16, 9) := by
+  have hg0 : Nat.pair 0 0 ≤ 15 := by decide
+  have hg1 : Nat.pair 0 1 ≤ 14 := by decide
+  have hg2 : Nat.pair 0 2 ≤ 13 := by decide
+  have hprec0 := prec_query_query_thresh1 0 15 (by norm_num) (by
+    intro s hs
+    interval_cases s <;> decide) (by intro s hs; omega)
+  have hprec1 := prec_query_query_thresh1 1 14 (by norm_num) (by
+    intro s hs
+    interval_cases s <;> decide) (by
+    intro s hs
+    interval_cases s <;> decide)
+  have hprec2 := prec_query_query_thresh1 2 13 (by norm_num) (by
+    intro s hs
+    interval_cases s <;> decide) (by
+    intro s hs
+    interval_cases s <;> decide)
+  show tmCost (fun n => decide (n ≤ 1)) 16 (.rfind' (.prec .query .query))
+    (Nat.pair 0 0) = (16, 9)
+  cases heval : OEvalnQ (fun n => decide (n ≤ 1)) 16
+      (.rfind' (.prec .query .query)) (Nat.pair 0 0) with
+  | none =>
+    simp [OEvalnQ, Nat.unpair_pair, hg0, hg1, hg2, hprec0, hprec1, hprec2]
+      at heval
+  | some r =>
+    obtain ⟨y, q⟩ := r
+    have heval2 := heval
+    simp [OEvalnQ, Nat.unpair_pair, hg0, hg1, hg2, hprec0, hprec1, hprec2]
+      at heval
+    obtain ⟨rfl, rfl⟩ := heval
+    simp [tmCost, heval2]
+/-- Kernel derivation (sqbound_14, via prec_query_query_thresh1 rounds): threshold-oracle witness at
+`(16,9)`. -/
+theorem sq0K16_oracle :
+    tmCost (fun n => decide (n ≤ 1)) 16
+      (.rfind' (.prec .query .query)) 0 = (16, 9) :=
+  sq0K16_oracle_kernel
+
+theorem sq0K16_oracleAttains : OracleAttainsAt clockSq0 16 9 :=
+  ⟨.rfind' (.prec .query .query), 0, fun n => decide (n ≤ 1),
+    by decide, sq0K16_oracle⟩
+
+theorem sq0K16_gap :
+    OracleAttainsAt clockSq0 16 9 ∧ ¬ EmptyAttainsAt clockSq0 16 9 :=
+  ⟨sq0K16_oracleAttains, by
+    rintro ⟨c, x, hκ, hcost⟩
+    exact sq0K16_empty_ne hκ hcost⟩
+
+theorem clockSq0_not_attainable' : ¬ AttainableBreakingClock clockSq0 := by
+  intro hA
+  obtain ⟨c, x, hκ, hcost⟩ := hA 16 9 sq0K16_oracleAttains
+  exact sq0K16_empty_ne hκ hcost
+
+
 #print axioms query_bound
 #print axioms tmCost_query_bound
 #print axioms conjBound_false_sq1
@@ -3717,5 +4008,11 @@ theorem gadget_sq_le_k_sq (M k : Nat) (hk : k = M + 2) :
 
 #print axioms eval_zeroCond
 #print axioms gadget_sq_le_k_sq
+
+#print axioms eVal_eq_of_eval
+#print axioms eval_zeroCond
+#print axioms prec_query_query_thresh1
+#print axioms sq0K16_oracle_kernel
+#print axioms sq0K16_oracle
 
 end SquaredBoundShadow
