@@ -467,3 +467,30 @@ exactly by violating attainability (singling clocks, staged
 clocks, pump-excluding subclasses); natural-clock spectra fail
 attainability only where pumps close the gap (clock 3 gap open
 pending completeness, clocks 4/5 closed by pair/prec pumps).
+
+## Attainability in real clock classes (loops item1_08-12)
+
+Question: does A4 follow from natural clocks/costs, or is it
+independent there too? Shadow: `lean/CandidateAttainShadow.lean`
+(EXIT=0, 0 sorryAx; size-clock spectrum chunk carries one
+disclosed native_decide axiom, everything else standard trio).
+
+| class | verdict | kernel core | named gap / experiment |
+|---|---|---|---|
+| 1a clock = size | INDEPENDENT (evasion at (4,4)) | `sizeEvasionBarrier`, `sizeEvasion_not_attainable`, completeness `mem_codesUpTo_self`, witness kernel decide | spectrum chunk native_decide disclosed (kernel decide stuck on generated tables) |
+| 1b clock = 2^size, size^2 | UNKNOWN | compiled probe only (2^size size3: empty/oracle both reach q=5 over masks 0..63) | spectrum tables at fuels 2^s, s^2 for s=3,4 |
+| 2 input clocks (poly, witness) | DERIVABLE | `attainable_of_input_clock_witness`, poly2/const corollaries, weakened `schema_pump_imp'` | degenerate B(x)=x boundary on paper (guard vacuity) |
+| 3 TM2 costs (steps,queries) | DERIVABLE (scoped runQ model) | `tm2_attainable_breaking`, `tm2_attainable_pos` via query-chain + pop-loop padding | TM2 slot structure itself not formalized; cost convention scoped in loop item1_10 |
+| 4 consumed clocks | INDEPENDENT (gap (4,16)) | `evalB2_queries_le_consumed`, `consumed_not_attainable`, `loopClock`/`loop_oracle_cost` | evalB2-to-tmCost projection lemma not proved; allotment choice named |
+
+Reading: attainability is exactly as strong as clock regularity.
+Allotted-fuel clocks that grow with input (class 2) or TM2
+steps-to-halt (class 3, scoped) make padding free across the
+steps/queries coordinates, so the pump lifts and the scoped
+slot is empty there. Clocks tied to program text (class 1a) or
+to empty-oracle consumed time (class 4) let oracle-branching
+codes spend hidden iteration the empty spectrum cannot match
+at the same clock; there A4 is independent and toy inhabitants
+exist (machine-computed costs, stipulated clock/Qb). No class
+above admits a filler: derived classes are empty by the pump,
+independent classes admit only the labelled toys.
