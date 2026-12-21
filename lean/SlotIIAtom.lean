@@ -3111,7 +3111,204 @@ theorem tmConstructivePoly_zeroPair (S : SlotData)
   rw [hS c]
   omega
 
-/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-25 standard trio - see header) -/
+/-! ## 26. Translation extension: left/right/pair into the ToPartrec basis
+
+§22 translated the zero/succ/comp fragment (partial, `none` elsewhere).
+This section extends the fragment with the three arithmetic primitives
+`left`, `right`, `pair`, as a superset translation `translateCodeExt`
+(§22's translation is retained unchanged). The primitives are obtained
+as fixed List-basis codes via Mathlib's `Turing.ToPartrec.Code.exists_code`
+applied to the primitive-recursive unpair/pair functions
+(`Primrec.unpair`, `Primrec₂.natPair`, through
+`Nat.Partrec'.of_prim`): chosen once by `Classical.choose`, with proved
+singleton-input evaluations. The `pair` constructor then compiles as
+`pairNatCode ∘ cons f g`. Correctness: on singleton inputs, evaluation
+commutes with `translateCodeExt` (`eval_translateCodeExt`), by the §22
+case pattern plus the new primitive cases. Remaining named constructors
+for this route: `prec`, `rfind'` (Mathlib's List-basis `Code.prec` and
+`Code.rfind` composites are the import path); once the translation is
+total on a code, `Turing.PartrecToTM2.tr_eval` gives TM2 execution
+simulation from `eval_translateCodeExt`. -/
+
+theorem exists_unpairFstCode : ∃ c : Turing.ToPartrec.Code,
+    ∀ n, c.eval [n] = Part.some [n.unpair.1] := by
+  obtain ⟨c, hc⟩ := Turing.ToPartrec.Code.exists_code
+    (f := fun v : List.Vector Nat 1 => ((v.head.unpair.1 : Nat) : Part Nat))
+    (Nat.Partrec'.of_prim
+      (Primrec.fst.comp (Primrec.unpair.comp Primrec.vector_head)))
+  refine ⟨c, fun n => ?_⟩
+  have h := hc ⟨[n], rfl⟩
+  have hhead : List.Vector.head (⟨[n], rfl⟩ : List.Vector Nat 1) = n := rfl
+  simpa [hhead] using h
+
+theorem exists_unpairSndCode : ∃ c : Turing.ToPartrec.Code,
+    ∀ n, c.eval [n] = Part.some [n.unpair.2] := by
+  obtain ⟨c, hc⟩ := Turing.ToPartrec.Code.exists_code
+    (f := fun v : List.Vector Nat 1 => ((v.head.unpair.2 : Nat) : Part Nat))
+    (Nat.Partrec'.of_prim
+      (Primrec.snd.comp (Primrec.unpair.comp Primrec.vector_head)))
+  refine ⟨c, fun n => ?_⟩
+  have h := hc ⟨[n], rfl⟩
+  have hhead : List.Vector.head (⟨[n], rfl⟩ : List.Vector Nat 1) = n := rfl
+  simpa [hhead] using h
+
+theorem exists_pairNatCode : ∃ c : Turing.ToPartrec.Code,
+    ∀ a b, c.eval [a, b] = Part.some [Nat.pair a b] := by
+  obtain ⟨c, hc⟩ := Turing.ToPartrec.Code.exists_code
+    (f := fun v : List.Vector Nat 2 => ((Nat.pair v.head v.tail.head : Nat) : Part Nat))
+    (Nat.Partrec'.of_prim
+      (Primrec.comp Primrec₂.natPair
+        (Primrec.vector_head.pair (Primrec.vector_head.comp Primrec.vector_tail))))
+  refine ⟨c, fun a b => ?_⟩
+  have h := hc ⟨[a, b], rfl⟩
+  have h1 : List.Vector.head (⟨[a, b], rfl⟩ : List.Vector Nat 2) = a := rfl
+  have h2 : List.Vector.head (List.Vector.tail (⟨[a, b], rfl⟩ : List.Vector Nat 2)) = b := rfl
+  simpa [h1, h2] using h
+
+/-- Fixed List-basis code for left unpairing on singleton inputs. -/
+noncomputable def unpairFstCode : Turing.ToPartrec.Code :=
+  Classical.choose exists_unpairFstCode
+
+theorem unpairFstCode_eval (n : Nat) :
+    unpairFstCode.eval [n] = Part.some [n.unpair.1] :=
+  Classical.choose_spec exists_unpairFstCode n
+
+/-- Fixed List-basis code for right unpairing on singleton inputs. -/
+noncomputable def unpairSndCode : Turing.ToPartrec.Code :=
+  Classical.choose exists_unpairSndCode
+
+theorem unpairSndCode_eval (n : Nat) :
+    unpairSndCode.eval [n] = Part.some [n.unpair.2] :=
+  Classical.choose_spec exists_unpairSndCode n
+
+/-- Fixed List-basis code for `Nat.pair` on two-element inputs. -/
+noncomputable def pairNatCode : Turing.ToPartrec.Code :=
+  Classical.choose exists_pairNatCode
+
+theorem pairNatCode_eval (a b : Nat) :
+    pairNatCode.eval [a, b] = Part.some [Nat.pair a b] :=
+  Classical.choose_spec exists_pairNatCode a b
+
+/-- Pair-combinator correctness: `pairNatCode ∘ cons f g` on a singleton
+input pairs the outputs of `f` and `g`, whenever `f`/`g` agree with the
+Nat-basis codes `cf`/`cg` on that input. -/
+theorem eval_pairNatTrans {f g : Turing.ToPartrec.Code}
+    {cf cg : Nat.Partrec.Code} {n : Nat}
+    (hf : f.eval [n] = (Nat.Partrec.Code.eval cf n).map (fun m => [m]))
+    (hg : g.eval [n] = (Nat.Partrec.Code.eval cg n).map (fun m => [m])) :
+    (Turing.ToPartrec.Code.comp pairNatCode
+        (Turing.ToPartrec.Code.cons f g)).eval [n]
+      = (Nat.Partrec.Code.eval (.pair cf cg) n).map (fun m => [m]) := by
+  simp only [Turing.ToPartrec.Code.comp_eval, Turing.ToPartrec.Code.cons_eval, hf, hg,
+    Nat.Partrec.Code.eval]
+  induction hcf : Nat.Partrec.Code.eval cf n using Part.induction_on with
+  | hnone =>
+    simp [Seq.seq]
+    show Part.none.bind pairNatCode.eval = Part.none
+    exact Part.bind_none _
+  | hsome x =>
+    induction hcg : Nat.Partrec.Code.eval cg n using Part.induction_on with
+    | hnone =>
+      simp [Seq.seq]
+      show Part.none.bind pairNatCode.eval = Part.none
+      exact Part.bind_none _
+    | hsome y =>
+      simp [Seq.seq]
+      show (Part.some [x, y]).bind pairNatCode.eval = Part.some [Nat.pair x y]
+      exact (Part.bind_some [x, y] pairNatCode.eval).trans (pairNatCode_eval x y)
+
+/-- Superset translation: §22's fragment plus `left`, `right`, `pair`.
+`prec` and `rfind'` still translate to `none`; they are the named
+continuation of this route. -/
+noncomputable def translateCodeExt : Nat.Partrec.Code → Option Turing.ToPartrec.Code
+  | .zero => some (.comp .zero' .tail)
+  | .succ => some .succ
+  | .left => some unpairFstCode
+  | .right => some unpairSndCode
+  | .pair cf cg =>
+    (translateCodeExt cf).bind fun f =>
+      (translateCodeExt cg).map fun g =>
+        .comp pairNatCode (.cons f g)
+  | .comp cf cg =>
+    (translateCodeExt cf).bind fun f =>
+      (translateCodeExt cg).map fun g => .comp f g
+  | .prec _ _ => none
+  | .rfind' _ => none
+
+theorem eval_translateCodeExt :
+    ∀ (c : Nat.Partrec.Code) (tc : Turing.ToPartrec.Code),
+      translateCodeExt c = some tc → ∀ n,
+        Turing.ToPartrec.Code.eval tc [n]
+          = (Nat.Partrec.Code.eval c n).map (fun m => [m]) := by
+  intro c
+  induction c with
+  | zero =>
+    intro tc htc n
+    simp [translateCodeExt] at htc
+    subst htc
+    simp only [Turing.ToPartrec.Code.eval, Nat.Partrec.Code.eval,
+      Turing.ToPartrec.Code.eval, Part.map_some]
+    simp [Part.pure_eq_some, Part.bind_some, Part.map_some]
+    show Part.some [0] = Part.map (fun m => [m]) (Part.some 0)
+    simp
+  | succ =>
+    intro tc htc n
+    simp [translateCodeExt] at htc
+    subst htc
+    simp [Turing.ToPartrec.Code.eval, Nat.Partrec.Code.eval]
+  | left =>
+    intro tc htc n
+    simp [translateCodeExt] at htc
+    subst htc
+    simp [Nat.Partrec.Code.eval, unpairFstCode_eval]
+  | right =>
+    intro tc htc n
+    simp [translateCodeExt] at htc
+    subst htc
+    simp [Nat.Partrec.Code.eval, unpairSndCode_eval]
+  | pair cf cg ihf ihg =>
+    intro tc htc n
+    simp only [translateCodeExt, Option.bind_eq_some_iff, Option.map_eq_some_iff] at htc
+    obtain ⟨f, hf, g, hg, rfl⟩ := htc
+    exact eval_pairNatTrans (ihf f hf n) (ihg g hg n)
+  | comp cf cg ihf ihg =>
+    intro tc htc n
+    simp only [translateCodeExt, Option.bind_eq_some_iff, Option.map_eq_some_iff] at htc
+    obtain ⟨f, hf, g, hg, rfl⟩ := htc
+    have e1 := ihf f hf
+    have e2 := ihg g hg
+    simp only [Turing.ToPartrec.Code.eval, Nat.Partrec.Code.eval]
+    rw [e2]
+    induction hcg : cg.eval n using Part.induction_on with
+    | hnone =>
+      show (Part.map (fun m => [m]) Part.none).bind f.eval
+          = Part.map (fun m => [m]) (Part.none.bind cf.eval)
+      have h1 : (Part.map (fun m => [m]) Part.none).bind f.eval = Part.none :=
+        (congrArg (fun p : Part (List Nat) => p.bind f.eval)
+          (Part.map_none (fun m => [m]))).trans (Part.bind_none f.eval)
+      have h2 : Part.map (fun m => [m]) (Part.none.bind cf.eval) = Part.none :=
+        (congrArg (Part.map (fun m => [m])) (Part.bind_none cf.eval)).trans
+          (Part.map_none (fun m => [m]))
+      exact h1.trans h2.symm
+    | hsome m =>
+      show (Part.map (fun m => [m]) (Part.some m)).bind f.eval
+          = Part.map (fun m => [m]) ((Part.some m).bind cf.eval)
+      have h1 : (Part.map (fun m => [m]) (Part.some m)).bind f.eval
+          = f.eval [m] :=
+        (congrArg (fun p : Part (List Nat) => p.bind f.eval)
+          (Part.map_some (fun m => [m]) m)).trans (Part.bind_some [m] f.eval)
+      have h2 : Part.map (fun m => [m]) ((Part.some m).bind cf.eval)
+          = Part.map (fun m => [m]) (cf.eval m) :=
+        congrArg (Part.map (fun m => [m])) (Part.bind_some m cf.eval)
+      exact h1.trans ((e1 m).trans h2.symm)
+  | prec cf cg _ _ =>
+    intro tc htc
+    simp [translateCodeExt] at htc
+  | rfind' cf _ =>
+    intro tc htc
+    simp [translateCodeExt] at htc
+
+/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-26 standard trio - see header) -/
 
 #print axioms SlotData.slotII_all
 #print axioms SlotData.f_not_in_cost_range
@@ -3171,5 +3368,13 @@ theorem tmConstructivePoly_zeroPair (S : SlotData)
 #print axioms BarrierFree.not_of_isNaturalTM
 #print axioms TMConstructivePoly.toTMConstructive
 #print axioms tmConstructivePoly_zeroPair
+#print axioms exists_unpairFstCode
+#print axioms exists_unpairSndCode
+#print axioms exists_pairNatCode
+#print axioms unpairFstCode_eval
+#print axioms unpairSndCode_eval
+#print axioms pairNatCode_eval
+#print axioms eval_pairNatTrans
+#print axioms eval_translateCodeExt
 
 end SlotIIAtom
