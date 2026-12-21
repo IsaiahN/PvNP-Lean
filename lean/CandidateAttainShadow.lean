@@ -2023,4 +2023,137 @@ theorem qBAtt_not_bounded :
 #print axioms qBAtt_clock3_notQ
 #print axioms qBAtt_not_bounded
 
+/-! ## Loop item1_17: candidate N2 (finite false set, natural clock,
+AEvalnQ algCost). All TM-mirrored fields in one instance. -/
+
+def qBFin : Cost → Bool :=
+  fun c => if c = (1, 0) ∨ c = (3, 2) then false else true
+
+theorem qBFin_true_of_ne {c : Cost} (h1 : c ≠ (1, 0)) (h3 : c ≠ (3, 2)) :
+    qBFin c = true := by
+  simp [qBFin, h1, h3]
+
+structure NatClockSlot17 where
+  oracleCost : ((OCode × Nat) → Bool) → (OCode × Nat) → Cost
+  algCost : ((OCode × Nat) → Int) → (OCode × Nat) → Cost
+  Qb : Cost → Bool
+  f : Cost
+  tm_consistent : ∀ (O : (OCode × Nat) → Bool) (p : OCode × Nat),
+    oracleCost O p
+      = tmCost (fun n => O (OCode.query, n)) (clockNat3 p) p.1 p.2
+  universal : ∀ p, Qb (oracleCost (fun _ => false) p) = true
+  hf_notQ : Qb f = false
+  hf_cheap : bits f ≤ 1 ∧ actions f ≤ 1
+  hf_nonzero : f ≠ (0, 0)
+  two_codes : ∃ p q : OCode × Nat, p ≠ q
+  cost_nonconstant : ∃ p q : OCode × Nat,
+    oracleCost (fun _ => false) p ≠ oracleCost (fun _ => false) q
+  costA_bool : ∀ (O : (OCode × Nat) → Bool) p,
+    algCost (fun a => if O a then (1 : Int) else 0) p = oracleCost O p
+
+structure NatClockBarrier17 extends NatClockSlot17 where
+  breakRel : ∃ (O : (OCode × Nat) → Bool) (p : OCode × Nat),
+    Qb (oracleCost O p) = false
+  breakAlg : ∃ (Atild : (OCode × Nat) → Int) (p : OCode × Nat),
+    (∀ a, Atild a = 0 ∨ Atild a = 1 → Atild a = 0)
+      ∧ Qb (algCost Atild p) = false
+  boundedViolators : ∃ N : Nat, ∀ c : Cost,
+    N ≤ bits c + actions c → Qb c = true
+
+/-- Algebraic oracle pattern for the breakAlg witness: value 2
+exactly at the first query point (query,0), else 0. -/
+def AtStar : (OCode × Nat) → Int :=
+  fun a => if a = (OCode.query, 0) then 2 else 0
+
+theorem AEvalnQ_atStar_witness :
+    AEvalnQ (fun n => AtStar (OCode.query, n)) 3 (.rfind' .query) 0
+      = some (1, 2) := by
+  simp [AEvalnQ, AtStar]
+  decide
+
+theorem algCostNat_atStar_witness :
+    algCostNat AtStar witness3Pair = (3, 2) := by
+  unfold algCostNat
+  have hclock : clockNat3 witness3Pair = 3 := rfl
+  rw [hclock]
+  simp [witness3Pair, AEvalnQ_atStar_witness]
+
+/-- CANDIDATE-COMPLETE (variant): every TM-mirrored field
+kernel-green in one instance at the natural clock.
+SPEC-CHANGE vs simultaneous single-fuel (RUN 1617 caveat);
+not a slot-(ii) filler claim. -/
+def candidateN2 : NatClockBarrier17 where
+  oracleCost := fun O p =>
+    tmCost (fun n => O (OCode.query, n)) (clockNat3 p) p.1 p.2
+  algCost := algCostNat
+  Qb := qBFin
+  f := (1, 0)
+  tm_consistent := fun _ _ => rfl
+  universal := by
+    intro p
+    obtain ⟨q, hq⟩ := tmCost_mem (fun _ => false) (clockNat3 p) p.1 p.2
+    show qBFin (tmCost (fun _ => false) (clockNat3 p) p.1 p.2) = true
+    rw [hq]
+    apply qBFin_true_of_ne
+    · intro hcon
+      have h1 := congrArg Prod.fst hcon
+      simp [clockNat3] at h1
+      have := codeSize_pos p.1
+      omega
+    · intro hcon
+      have hclock : clockNat3 p = 3 := congrArg Prod.fst hcon
+      have hq3 : q = 2 := congrArg Prod.snd hcon
+      have hcost : tmCost (fun _ => false) 3 p.1 p.2 = (3, 2) := by
+        have htmp := hq
+        rw [hclock, hq3] at htmp
+        exact htmp
+      have hmem := clock3_complete (c := p.1) (x := p.2) hclock
+      rw [hcost] at hmem
+      exact clock3_gap hmem
+  hf_notQ := by simp [qBFin]
+  hf_cheap := by simp [bits, actions]
+  hf_nonzero := by simp
+  two_codes := ⟨witness3Pair, (.zero, 1), by simp [witness3Pair]⟩
+  cost_nonconstant := by
+    refine ⟨(.zero, 1), (.query, 1), ?_⟩
+    have h1 : clockNat3 (OCode.zero, 1) = 3 := rfl
+    have h2 : clockNat3 (OCode.query, 1) = 3 := rfl
+    show tmCost (fun _ => false) (clockNat3 (OCode.zero, 1)) OCode.zero 1
+      ≠ tmCost (fun _ => false) (clockNat3 (OCode.query, 1)) OCode.query 1
+    rw [h1, h2]
+    simp [tmCost, OEvalnQ]
+  costA_bool := by
+    intro O p
+    show algCostNat (fun a => if O a then (1 : Int) else 0) p = _
+    exact algCostNat_bool O p
+  breakRel := by
+    refine ⟨fun a => Nat.testBit 1 a.2, witness3Pair, ?_⟩
+    show qBFin (tmCost (fun n => Nat.testBit 1 n) (clockNat3 witness3Pair)
+      (.rfind' .query) 0) = false
+    have h1 : clockNat3 witness3Pair = 3 := rfl
+    rw [h1, clock3_witness_oracle]
+    simp [qBFin]
+  breakAlg := by
+    refine ⟨AtStar, witness3Pair, ?_, ?_⟩
+    · intro a ha
+      by_cases h : a = (OCode.query, 0)
+      · subst h
+        simp [AtStar] at ha
+      · simp [AtStar, h]
+    · show qBFin (algCostNat AtStar witness3Pair) = false
+      rw [algCostNat_atStar_witness]
+      simp [qBFin]
+  boundedViolators := by
+    refine ⟨6, ?_⟩
+    intro c hc
+    by_cases h1 : c = (1, 0)
+    · subst h1; simp [bits, actions] at hc
+    · by_cases h3 : c = (3, 2)
+      · subst h3; simp [bits, actions] at hc
+      · exact qBFin_true_of_ne h1 h3
+
+#print axioms AEvalnQ_atStar_witness
+#print axioms algCostNat_atStar_witness
+#print axioms candidateN2
+
 end CandidateAttainShadow
