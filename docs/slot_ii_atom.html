@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>SlotIIAtom (v3) - PvNP Lean</title>
+<style>
+body { font-family: Georgia, serif; max-width: 900px; margin: 2em auto; padding: 0 1em; line-height: 1.5; }
+h1 { border-bottom: 2px solid #333; }
+code { background: rgba(148,163,184,.15); padding: .1em .3em; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+td, th { border: 1px solid #bbb; padding: 4px 8px; text-align: left; }
+</style>
+</head>
+<body>
+<p><a href="index.html">PvNP Lean</a> / Lean receipts</p>
+<h1>SlotIIAtom (v3) — slot (ii) at full kernel grade</h1>
+<p>Source: <code>lean/SlotIIAtom.lean</code> in the
+<a href="https://github.com/IsaiahN/PvNP-Lean">repository</a>
+(commits <code>c46f496c</code> v1, <code>49fbc060</code> v2, <code>ba146f79</code> v3).</p>
+<p><strong>P = NP ? OPEN — ACTIVELY WORKED.</strong> Nothing on this page
+claims P = NP either way, and no circuit lower bound is attempted.</p>
+
+<h2>What is proved</h2>
+<table>
+<tr><th>Check (RUN 1607 slot ii)</th><th>Theorem</th></tr>
+<tr><td>1. Universal proof over all algorithms</td><td><code>SlotData.check1_universal</code></td></tr>
+<tr><td>2. Q statable from Cost alone</td><td>type signature of <code>Qb : Cost → Bool</code></td></tr>
+<tr><td>4. Action currency priced at boundary</td><td><code>currencyActions_boundary</code>, <code>boundary_tight</code></td></tr>
+<tr><td>5. Fixed exhibited f, cheap violation</td><td><code>SlotData.check5</code> (+ derived <code>f_not_in_cost_range</code>, <code>f_ne_zero</code>)</td></tr>
+<tr><td>6. Non-producing verifier</td><td><code>verifierCheck_independent</code>, <code>verifier_accepts_universal</code></td></tr>
+<tr><td>7. Currencies unsummed; differing closures</td><td><code>scalarization_unfaithful</code>, <code>closures_differ</code></td></tr>
+<tr><td>All simultaneously</td><td><code>SlotData.slotII_all</code></td></tr>
+</table>
+
+<h2>Kernel grade</h2>
+<p><code>lake env lean SlotIIAtom.lean</code> exits 0. Axiom audit: every
+audited theorem depends on no axioms or <code>propext</code> only —
+0 <code>sorryAx</code>, 0 <code>Classical.choice</code>. No instance is
+constructed; there is no toy filler. Anti-trivialization fields
+(two distinct algorithms, nonconstant cost, nonzero cheap f) are part
+of <code>SlotData</code>, so constant-cost vacuity cannot instantiate it.</p>
+
+<h2>Gaps that remain</h2>
+<ul>
+<li><strong>GAP_CLAUSE3</strong> — non-natural / non-relativizing /
+non-algebrizing, stated with grounded definitions and proved of a
+filler. No such definitions exist in this project's Lean tree.</li>
+<li><strong>GAP_REAL_PPT</strong> — a <code>SlotData</code> whose
+<code>Alg</code> is the real PPT class with real resource costs.
+Existence of that data is the RUN 1556/1607 kernel-build gap,
+unchanged and unclaimed.</li>
+</ul>
+</body>
+</html>
