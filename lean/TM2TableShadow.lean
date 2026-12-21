@@ -777,6 +777,69 @@ theorem tm2ConstructivePoly_of_finiteFalseSet (S : SlotData)
     TM2ConstructivePoly S :=
   tm2ConstructivePoly_of_rejectTable S F hS
 
+/-! ## Concrete bridge instantiation (TASK 3, loop_tm2table_05)
+
+`lean/BridgeInstShadow.lean` has now landed (commits
+4e7aef7b/4e79603a), superseding the queued note above. Its
+concrete `QbBridge` (read-only this loop, not imported) is
+the finite-false-set function replayed verbatim below, and
+the queued corollary `tm2ConstructivePoly_of_finiteFalseSet`
+instantiates it at `p = X + 1`, steps `a + b + 2`.
+
+Boundary, stated plainly: this is a checker for a
+`QbBridge`-shaped carrier `SlotData` only (checker ≠
+candidate completeness). The sister objects are not
+imported and their completeness fields are not asserted
+here: `bridgeOracleSlot` in `BridgeInstShadow.lean`
+(oracle/alg cost machinery over circuit evaluation, with
+`universalBridge` etc.) and `bridgeCandidate` in
+`lean/BridgeCandidateShadow.lean` (`CircBetaBarrierSlot`
+with its own `circQb`, `f = (0, 1)`). The sister OCode-grade
+concrete carrier (fintable_04) had not landed at read time
+this loop; the carrier below mirrors the shared
+`falsePairSlot` shape of fintable_02/03 and loop_tm2table_02. -/
+
+/-- Bridge Qb replayed verbatim from `QbBridge` in
+`BridgeInstShadow.lean` (read-only, not imported): false
+exactly on `{(0, 1), (3, 6)}`. -/
+def qBBridgeReplay : Cost → Bool :=
+  fun c => !(c = (0, 1) || c = (3, 6))
+
+theorem qBBridgeReplay_agree (c : Cost) :
+    qBBridgeReplay c = true ↔ c ∉ [(0, 1), (3, 6)] := by
+  by_cases h1 : c = (0, 1) <;> by_cases h3 : c = (3, 6) <;>
+    simp [qBBridgeReplay, h1, h3]
+
+/-- Bridge carrier slot: `SlotData` mirroring
+`bridgeOracleSlot`'s Qb and `f = (0, 1)` (see the boundary
+note above; the bridge candidate objects themselves live in
+the sister files and are not imported). -/
+def slotBridgeQb : SlotData :=
+  falsePairSlot qBBridgeReplay (0, 1)
+    (by intro b; cases b <;> simp [qBBridgeReplay])
+    (by simp [qBBridgeReplay])
+    (by simp [bits, actions])
+    (by simp)
+
+/-- Concrete bridge instantiation: the carrier slot
+mirroring `QbBridge` is `TM2ConstructivePoly`, via
+`tm2ConstructivePoly_of_finiteFalseSet` at `p = X + 1`
+(exact run time `a + b + 2` steps on unary input length
+`a + b + 1`, from `tmTable_run`). -/
+theorem tm2ConstructivePoly_slotBridgeQb :
+    TM2ConstructivePoly slotBridgeQb :=
+  tm2ConstructivePoly_of_finiteFalseSet slotBridgeQb [(0, 1), (3, 6)]
+    qBBridgeReplay_agree
+
+/-- General concrete form: any slot whose `Qb` agrees
+everywhere with nonmembership in `[(0, 1), (3, 6)]` (the
+`QbBridge` false set) is `TM2ConstructivePoly` at the same
+bound. -/
+theorem tm2ConstructivePoly_of_qBBridge (S : SlotData)
+    (hS : ∀ c : Cost, (S.Qb c = true ↔ c ∉ [(0, 1), (3, 6)])) :
+    TM2ConstructivePoly S :=
+  tm2ConstructivePoly_of_finiteFalseSet S [(0, 1), (3, 6)] hS
+
 /-! ## Axiom audit (no `native_decide` anywhere in this file) -/
 
 #print axioms mem_entry_le_tabBound
@@ -810,5 +873,9 @@ theorem tm2ConstructivePoly_of_finiteFalseSet (S : SlotData)
 #print axioms tm2ConstructivePoly_candidateN3
 #print axioms tm2ConstructivePoly_of_sizeQb
 #print axioms tm2ConstructivePoly_of_finiteFalseSet
+#print axioms qBBridgeReplay_agree
+#print axioms slotBridgeQb
+#print axioms tm2ConstructivePoly_slotBridgeQb
+#print axioms tm2ConstructivePoly_of_qBBridge
 
 end Tm2TableShadow
