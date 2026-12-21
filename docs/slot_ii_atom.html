@@ -122,8 +122,30 @@ rearrangement and input-swap codes the <code>prec</code> case uses.
 <code>PartrecToTM2.tr_eval</code>: every Nat code has a TM2 execution
 simulation. Route (b) simulation completeness is closed; direct
 labelled TM2 compilation (route (a)) is not claimed.
+§§29-34 (checker track, merged from the standalone CheckerBridges module,
+WATSON loops 13c-01..07) add the checker bridges in this file: §29 the
+poly-grade <code>of_code</code> bridge (<code>TMConstructivePoly.of_code_poly</code>)
+and the query-free erase route (<code>of_erase_code</code>); §30 prec/rfind'
+fuel invariants at code grade (<code>evaln_prec_iterate</code>,
+<code>evaln_rfind'_iterate</code>, <code>evaln_prec_poly</code>); §31 the invented
+<code>TM2ConstructivePoly</code> predicate with the §20/§23/§24 machines as
+exhibits at linear bounds (<code>tm2ConstructivePoly_zeroPair</code>,
+<code>tm2ConstructivePoly_eq</code>, <code>tm2ConstructivePoly_le</code>); §32 the
+conditional TM2-to-OCode bridge (<code>TM2SimByOCode</code> named hypothesis,
+<code>TMConstructivePoly.of_tm2_of_sim</code>) with a <code>checkerTM2</code>
+simulation instance; §33 concrete eq/le OCode-grade codes at polynomial
+fuel (<code>tmConstructivePoly_eqProp</code>, <code>tmConstructivePoly_leProp</code>);
+§34 eq/le simulation instances and proved one-direction TM2-to-OCode
+translations for all three concrete properties
+(<code>tmConstructivePoly_zeroPair_of_tm2</code>, <code>tmConstructivePoly_eqProp_of_tm2</code>,
+<code>tmConstructivePoly_leProp_of_tm2</code>). The universal
+<code>TM2SimByOCode</code> hypothesis for arbitrary machines remains owed by a
+general TM2-to-OCode simulation theorem (opposite direction to the §28
+route (b) above): named, not claimed. No filler is exhibited in §§29-34.
 See papers/loop_slotii_subgaps_watson3.md,
-loop4, loop5, loop6, loop7, loop8, loop9, loop10, loop11, loop12, loop13, loop14, loop15, loop16.</li>
+loop4, loop5, loop6, loop7, loop8, loop9, loop10, loop11, loop12, loop13, loop14, loop15, loop16,
+loop_slotii_subgaps_watson13b_checker.md, loop_slotii_subgaps_watson13b_candidate.md,
+loop_slotii_subgaps_watson13c_01.md through loop_slotii_subgaps_watson13c_07.md.</li>
 <li><strong>GAP_REAL_PPT</strong> — narrowed (v5 §12, v7 §14): any
 <code>BarrierFree</code> slot must have genuinely non-factoring
 algebraic access (proved), genuinely oracle-dependent Boolean cost
