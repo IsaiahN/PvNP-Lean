@@ -1418,16 +1418,271 @@ theorem consumed_not_attainable : ¬ AttainableConsumed := by
 #print axioms costFun_empty_ne
 #print axioms consumed_not_attainable
 
+/-! ## Symbolic pair sets (loop item1_21): exact possible
+(output, queries) pairs of `evalB` over ALL oracles, by budget
+recursion. Soundness by induction on budget; subset tables by
+kernel decide+kernel. -/
+
+def pset : Nat → Nat → OCode → Nat → List (Nat × Nat)
+  | 0, _, _, _ => []
+  | _ + 1, 0, _, _ => []
+  | B + 1, F + 1, .zero, x => if x ≤ F then [(0, 0)] else []
+  | B + 1, F + 1, .succ, x => if x ≤ F then [(x + 1, 0)] else []
+  | B + 1, F + 1, .left, x => if x ≤ F then [(x.unpair.1, 0)] else []
+  | B + 1, F + 1, .right, x => if x ≤ F then [(x.unpair.2, 0)] else []
+  | B + 1, F + 1, .query, x => if x ≤ F then [(0, 1), (1, 1)] else []
+  | B + 1, F + 1, .pair cf cg, x =>
+    if x ≤ F then
+      (pset B (F + 1) cf x).flatMap fun p1 =>
+        (pset B (F + 1) cg x).map fun p2 => (Nat.pair p1.1 p2.1, p1.2 + p2.2)
+    else []
+  | B + 1, F + 1, .comp cf cg, x =>
+    if x ≤ F then
+      (pset B (F + 1) cg x).flatMap fun p1 =>
+        (pset B (F + 1) cf p1.1).map fun p2 => (p2.1, p1.2 + p2.2)
+    else []
+  | B + 1, F + 1, .prec cf cg, x =>
+    if x ≤ F then
+      x.unpaired fun a m =>
+        match m with
+        | 0 => pset B (F + 1) cf a
+        | n + 1 =>
+          (pset B (F + 1) cf a).flatMap fun p1 =>
+            (pset B F (.prec cf cg) (Nat.pair a n)).flatMap fun p2 =>
+              (pset B (F + 1) cg (Nat.pair a (Nat.pair n p2.1))).map
+                fun p3 => (p3.1, p1.2 + p2.2 + p3.2)
+    else []
+  | B + 1, F + 1, .rfind' cf, x =>
+    if x ≤ F then
+      x.unpaired fun a m =>
+        (pset B (F + 1) cf (Nat.pair a m)).flatMap fun p1 =>
+          if p1.1 = 0 then [(m, p1.2)]
+          else (pset B F (.rfind' cf) (Nat.pair a (m + 1))).map
+            fun p2 => (p2.1, p1.2 + p2.2)
+    else []
+
+theorem pset_sound :
+    ∀ (B F : Nat) (c : OCode) (x : Nat) (O : Nat → Bool) (y q : Nat),
+      evalB O B F c x = some (y, q) → (y, q) ∈ pset B F c x := by
+  intro B
+  induction B with
+  | zero =>
+    intro F c x O y q h
+    simp [evalB] at h
+  | succ B ih =>
+    intro F c x O y q h
+    cases F with
+    | zero => simp [evalB] at h
+    | succ F =>
+      cases c with
+      | zero =>
+        by_cases hx : x ≤ F <;> simp [evalB, pset, hx] at h ⊢ <;> omega
+      | succ =>
+        by_cases hx : x ≤ F <;> simp [evalB, pset, hx] at h ⊢ <;> omega
+      | left =>
+        by_cases hx : x ≤ F <;> simp [evalB, pset, hx] at h ⊢ <;> omega
+      | right =>
+        by_cases hx : x ≤ F <;> simp [evalB, pset, hx] at h ⊢ <;> omega
+      | query =>
+        by_cases hx : x ≤ F
+        · simp [evalB, pset, hx] at h ⊢
+          cases hO : O x <;> simp [hO] at h ⊢ <;> tauto
+        · simp [evalB, pset, hx] at h
+      | pair cf cg =>
+        by_cases hx : x ≤ F
+        · cases h1 : evalB O B (F + 1) cf x with
+          | none => simp [evalB, hx, h1] at h
+          | some r1 =>
+            obtain ⟨y1, q1⟩ := r1
+            cases h2 : evalB O B (F + 1) cg x with
+            | none => simp [evalB, hx, h1, h2] at h
+            | some r2 =>
+              obtain ⟨y2, q2⟩ := r2
+              simp [evalB, hx, h1, h2] at h
+              obtain ⟨rfl, rfl⟩ := h
+              simp only [pset, hx, if_true]
+              exact List.mem_flatMap.mpr ⟨(y1, q1), ih (F + 1) cf x O y1 q1 h1,
+                List.mem_map.mpr ⟨(y2, q2), ih (F + 1) cg x O y2 q2 h2, rfl⟩⟩
+        · simp [evalB, pset, hx] at h
+      | comp cf cg =>
+        by_cases hx : x ≤ F
+        · cases h1 : evalB O B (F + 1) cg x with
+          | none => simp [evalB, hx, h1] at h
+          | some r1 =>
+            obtain ⟨y1, q1⟩ := r1
+            cases h2 : evalB O B (F + 1) cf y1 with
+            | none => simp [evalB, hx, h1, h2] at h
+            | some r2 =>
+              obtain ⟨y2, q2⟩ := r2
+              simp [evalB, hx, h1, h2] at h
+              obtain ⟨rfl, rfl⟩ := h
+              simp only [pset, hx, if_true]
+              exact List.mem_flatMap.mpr ⟨(y1, q1), ih (F + 1) cg x O y1 q1 h1,
+                List.mem_map.mpr ⟨(y2, q2), ih (F + 1) cf y1 O y2 q2 h2, rfl⟩⟩
+        · simp [evalB, pset, hx] at h
+      | prec cf cg =>
+        by_cases hx : x ≤ F
+        · obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+            ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+          cases m with
+          | zero =>
+            simp only [evalB, pset, hx, guard_true, Nat.unpaired,
+              Nat.unpair_pair] at h ⊢
+            exact ih (F + 1) cf a O y q h
+          | succ n =>
+            cases h1 : evalB O B (F + 1) cf a with
+            | none => simp [evalB, hx, h1] at h
+            | some r1 =>
+              obtain ⟨_b, qb⟩ := r1
+              cases h2 : evalB O B F (.prec cf cg) (Nat.pair a n) with
+              | none => simp [evalB, hx, h1, h2] at h
+              | some r2 =>
+                obtain ⟨i, qi⟩ := r2
+                cases h3 : evalB O B (F + 1) cg (Nat.pair a (Nat.pair n i)) with
+                | none => simp [evalB, hx, h1, h2, h3] at h
+                | some r3 =>
+                  obtain ⟨z, qz⟩ := r3
+                  simp [evalB, hx, h1, h2, h3] at h
+                  obtain ⟨rfl, rfl⟩ := h
+                  simp only [pset, hx, if_true, Nat.unpaired, Nat.unpair_pair]
+                  exact List.mem_flatMap.mpr ⟨(_b, qb), ih (F + 1) cf a O _ qb h1,
+                    List.mem_flatMap.mpr ⟨(i, qi),
+                      ih F (.prec cf cg) (Nat.pair a n) O i qi h2,
+                      List.mem_map.mpr ⟨(z, qz),
+                        ih (F + 1) cg (Nat.pair a (Nat.pair n i)) O z qz h3, rfl⟩⟩⟩
+        · simp [evalB, pset, hx] at h
+      | rfind' cf =>
+        by_cases hx : x ≤ F
+        · obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+            ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+          cases h1 : evalB O B (F + 1) cf (Nat.pair a m) with
+          | none => simp [evalB, hx, h1] at h
+          | some r1 =>
+            obtain ⟨y0, qx⟩ := r1
+            by_cases hy : y0 = 0
+            · simp [evalB, hx, h1, hy] at h
+              obtain ⟨rfl, rfl⟩ := h
+              subst hy
+              simp only [pset, hx, if_true, Nat.unpaired, Nat.unpair_pair]
+              refine List.mem_flatMap.mpr ⟨(0, qx),
+                ih (F + 1) cf (Nat.pair a m) O 0 qx h1, ?_⟩
+              simp
+            · cases h2 : evalB O B F (.rfind' cf) (Nat.pair a (m + 1)) with
+              | none => simp [evalB, hx, h1, h2, hy] at h
+              | some r2 =>
+                obtain ⟨res, qr⟩ := r2
+                simp [evalB, hx, h1, h2, hy] at h
+                obtain ⟨rfl, rfl⟩ := h
+                simp only [pset, hx, if_true, Nat.unpaired, Nat.unpair_pair]
+                refine List.mem_flatMap.mpr ⟨(y0, qx),
+                  ih (F + 1) cf (Nat.pair a m) O y0 qx h1, ?_⟩
+                rw [if_neg hy]
+                exact List.mem_map.mpr ⟨(res, qr),
+                  ih F (.rfind' cf) (Nat.pair a (m + 1)) O res qr h2, rfl⟩
+        · simp [evalB, pset, hx] at h
+
+theorem costB_fst (O : Nat → Bool) (F : Nat) (c : OCode) (x : Nat) :
+    (costB O F c x).1 = F := by
+  unfold costB
+  cases evalB O (F + codeSize c + 1) F c x <;> rfl
+
+set_option maxRecDepth 100000 in
+theorem pset_subset_F8 :
+    (exactList 3).all (fun c => (List.range 8).all (fun x =>
+      (pset (8 + codeSize c + 1) 8 c x).all
+        (fun r => r.2 == 0 || r.2 == 1 || r.2 == 2 || r.2 == 3
+          || r.2 == 5))) = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem pset_subset_F9 :
+    (exactList 3).all (fun c => (List.range 9).all (fun x =>
+      (pset (9 + codeSize c + 1) 9 c x).all
+        (fun r => r.2 == 0 || r.2 == 1 || r.2 == 2 || r.2 == 3
+          || r.2 == 5))) = true := by
+  decide +kernel
+
+/-- Symbolic oracle spectrum at size 3, fuels 8/9: every oracle
+query count lies in {0,1,2,3,5} (via pset soundness, no mask
+enumeration in the proof). -/
+theorem oracle_spec3_mem (F : Nat) (hF : F = 8 ∨ F = 9)
+    (O : Nat → Bool) (c : OCode) (x : Nat)
+    (hc : c ∈ exactList 3) (hx : x < F) :
+    (costB O F c x).2 = 0 ∨ (costB O F c x).2 = 1
+    ∨ (costB O F c x).2 = 2 ∨ (costB O F c x).2 = 3
+    ∨ (costB O F c x).2 = 5 := by
+  have hsub : (pset (F + codeSize c + 1) F c x).all
+      (fun r => r.2 == 0 || r.2 == 1 || r.2 == 2 || r.2 == 3
+        || r.2 == 5) = true := by
+    rcases hF with rfl | rfl
+    · exact List.all_eq_true.mp
+        (List.all_eq_true.mp pset_subset_F8 c hc) x (List.mem_range.mpr hx)
+    · exact List.all_eq_true.mp
+        (List.all_eq_true.mp pset_subset_F9 c hc) x (List.mem_range.mpr hx)
+  cases hEval : evalB O (F + codeSize c + 1) F c x with
+  | none => simp [costB, hEval]
+  | some r =>
+    obtain ⟨y, q⟩ := r
+    have hmem := pset_sound (F + codeSize c + 1) F c x O y q hEval
+    have hq := List.all_eq_true.mp hsub (y, q) hmem
+    simp only [costB, hEval]
+    have hq2 := hq
+    simp only [beq_iff_eq, Bool.or_eq_true] at hq2
+    tauto
+
+theorem size3_F8_oracle_all_kernel :
+    (List.range 256).all (fun m => (exactList 3).all (fun c =>
+      (List.range 8).all (fun x =>
+        let v := costB (fun n => Nat.testBit m n) 8 c x
+        v == (8, 0) || v == (8, 1) || v == (8, 2) || v == (8, 3)
+          || v == (8, 5)))) = true := by
+  apply List.all_eq_true.mpr
+  intro m _
+  apply List.all_eq_true.mpr
+  intro c hc
+  apply List.all_eq_true.mpr
+  intro x hx
+  have hx8 : x < 8 := List.mem_range.mp hx
+  have hq := oracle_spec3_mem 8 (Or.inl rfl)
+    (fun n => Nat.testBit m n) c x hc hx8
+  have hcost : costB (fun n => Nat.testBit m n) 8 c x
+      = (8, (costB (fun n => Nat.testBit m n) 8 c x).2) :=
+    Prod.ext (costB_fst _ _ _ _) rfl
+  rw [hcost]
+  rcases hq with h | h | h | h | h <;> rw [h] <;> decide
+
+theorem size3_F9_oracle_all_kernel :
+    (List.range 512).all (fun m => (exactList 3).all (fun c =>
+      (List.range 9).all (fun x =>
+        let v := costB (fun n => Nat.testBit m n) 9 c x
+        v == (9, 0) || v == (9, 1) || v == (9, 2) || v == (9, 3)
+          || v == (9, 5)))) = true := by
+  apply List.all_eq_true.mpr
+  intro m _
+  apply List.all_eq_true.mpr
+  intro c hc
+  apply List.all_eq_true.mpr
+  intro x hx
+  have hx9 : x < 9 := List.mem_range.mp hx
+  have hq := oracle_spec3_mem 9 (Or.inr rfl)
+    (fun n => Nat.testBit m n) c x hc hx9
+  have hcost : costB (fun n => Nat.testBit m n) 9 c x
+      = (9, (costB (fun n => Nat.testBit m n) 9 c x).2) :=
+    Prod.ext (costB_fst _ _ _ _) rfl
+  rw [hcost]
+  rcases hq with h | h | h | h | h <;> rw [h] <;> decide
+
+
 /-! ## Task 1 (loop item1_13): class 1b spectra at s=3,4.
 
 Kernel `decide` over generated tables at these sizes failed to
 reduce in item1_08 (beta-redex code terms); the spectrum checks
-below are `native_decide` (compiled evaluation, axiom
-`Lean.ofReduceBool` disclosed in the loop record and visible in
-`#print axioms`). All other theorems in this section are kernel
-standard trio. Update item1_20: empty-spectrum chunks and the
-item1_08 size4 chunk now use kernel `decide +kernel`; only the
-two large oracle-mask chunks (F8/F9 all-masks) remain native. -/
+below were originally compiled-evaluation chunks (item1_13,
+disclosed there). Updates: item1_20 moved the empty chunks and
+the item1_08 size4 chunk to kernel `decide +kernel`; item1_21
+replaces the two oracle-mask chunks by the symbolic pset route
+above (`oracle_spec3_mem`). No compiled-evaluation proofs remain
+in this file. -/
 
 set_option maxRecDepth 100000 in
 theorem size3_F8_empty_all :
@@ -1443,7 +1698,7 @@ theorem size3_F8_oracle_all :
         let v := costB (fun n => Nat.testBit m n) 8 c x
         v == (8, 0) || v == (8, 1) || v == (8, 2) || v == (8, 3)
           || v == (8, 5)))) = true := by
-  native_decide
+  exact size3_F8_oracle_all_kernel
 
 set_option maxRecDepth 100000 in
 theorem size3_F9_empty_all :
@@ -1459,7 +1714,7 @@ theorem size3_F9_oracle_all :
         let v := costB (fun n => Nat.testBit m n) 9 c x
         v == (9, 0) || v == (9, 1) || v == (9, 2) || v == (9, 3)
           || v == (9, 5)))) = true := by
-  native_decide
+  exact size3_F9_oracle_all_kernel
 
 set_option maxRecDepth 100000 in
 theorem size4_F16_empty_all :
@@ -2540,5 +2795,11 @@ def candidateN4 : ConsumedBarrier18 where
 #print axioms algCostCons_bool
 #print axioms evalB2A_atLoop
 #print axioms candidateN4
+
+#print axioms pset_sound
+#print axioms pset_subset_F8
+#print axioms oracle_spec3_mem
+#print axioms size3_F8_oracle_all_kernel
+#print axioms size3_F9_oracle_all_kernel
 
 end CandidateAttainShadow
