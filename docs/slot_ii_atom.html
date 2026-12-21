@@ -231,5 +231,27 @@ spectra via symbolic pset soundness, kernel trio, grep-clean
 file). In the main file, §36 candidateN2Beta, §37 candidateN3Beta and §38 candidateN4Consumed are the corresponding TM-BETA/consumed instances in <code>SlotIIAtom.lean</code>. No filler is claimed
 anywhere in this scoping.</li>
 </ul>
+<p><strong>Final synthesis (2026-12-21).</strong> The whole slot-(ii)
+programme is now synthesized in
+<a href="https://github.com/IsaiahN/PvNP-Lean/blob/main/papers/final_verdict_synthesis.md">papers/final_verdict_synthesis.md</a>
+(landed records at or before commit <code>f68967f5</code> only; no new
+kernel claim). Headline: attainability of the pump condition A4 is
+classified by clock class (derived for constant, input, code-only by
+the separation iff, TM2 steps and minimal fuel; refuted at proved gap
+points for size, powers, consumed, natural, combined, squared and
+product clocks), the single-fuel TM slot, the TM2 slot under both
+conventions, and universal TM2-to-OCode simulation over arbitrary
+encodings are empty or false at their stated grades, and the
+candidates N2/N3/N4, product, squared and concrete-bridge are
+kernel-complete under EXT-G labelling only (RUN 1607-original labels
+remain undecidable-from-text). The minimum covering set stands at 7
+slots, reducible to 6 only if product attainability collapses into
+the linear both-class; the deciding lemmas are named there. Open at
+cutoff: the two persistence inductions (EmptyPhi-iter for squared
+clocks, PsiU3m2/OracleBoundProd for product), lazy iteC exactness,
+the B0 reverse direction, and one native_decide chunk
+(<code>sq1K64_table</code>) in the committed SquaredBoundShadow.
+No P=NP/P!=NP consequence and no circuit lower bound is claimed
+anywhere in the synthesis.</p>
 </body>
 </html>
