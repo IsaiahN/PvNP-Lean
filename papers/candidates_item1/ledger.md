@@ -26,15 +26,15 @@ Scoped verdicts (SIM column unchanged from first pass):
 
 | id | SIM (single fuel) | V1 natural clock size+input+1 | V1 engineered clock (toy) | V2 staged | V3 subclass |
 |---|---|---|---|---|---|
-| C1 (3,2) | KILL pump | UNKNOWN: gap kernel over generated table at clock 3; completeness lemma for size<=2 named | PASS fields (toy) | PASS-TOY staged (SPEC-CHANGE) | see item1_05 |
-| C2 band (4,2..5) | KILL pump + large | FAIL kernel: (4,2) empty at clock 4 | PASS fields (toy, generic flow) | PASS-TOY staged bounded band; unbounded still FAIL bounded | item1_05 |
-| C3 numeral q* fuel 5 | KILL pump/statability | UNKNOWN (q* unspecified); FAIL if q*=3 (prec pump) | item1_03 | PASS-TOY conditional numeral; self-ref content lost | item1_05 |
-| C4 (6,7) | KILL pump | UNKNOWN: clock-6 kernel decide stuck; compiled #eval absent empty | item1_03 | PASS-TOY staged | item1_05 |
-| C5 (2,9) | KILL pump | FAIL kernel: unattainable all masks clock 2 | item1_03 | PASS-TOY staged | item1_05 |
-| C6 branch rfind-right | n/a new | FAIL natural: guard exhaustion gives (5,0) oracle; (5,3) empty via prec pump | PASS fields toy clock 7 point (7,3) | PASS-TOY staged fuelB 7 | item1_05 |
-| T1 zero clock | KILL | FAIL kernel conditional v1_zero_imp | n/a | FAIL: v2_zero_imp (fuelU=0) | item1_05 |
-| T3 huge q | KILL pump | UNKNOWN (pair blocked, prec active) | n/a | PASS-TOY staged | item1_05 |
-| T4 exhaustion-only | KILL | FAIL on paper: zero code attains (clock,0) empty | n/a | PASS-TOY staged | item1_05 |
+| C1 (3,2) | KILL pump | UNKNOWN: gap kernel over generated table at clock 3; completeness lemma for size<=2 named | PASS fields (toy) | PASS-TOY staged (SPEC-CHANGE) | PASS-TOY subclass size<=2 input0 |
+| C2 band (4,2..5) | KILL pump + large | FAIL kernel: (4,2) empty at clock 4 | PASS fields (toy, generic flow) | PASS-TOY staged bounded band; unbounded still FAIL bounded | PASS-TOY subclass size<=2 inputs<=1 |
+| C3 numeral q* fuel 5 | KILL pump/statability | UNKNOWN (q* unspecified); FAIL if q*=3 (prec pump) | item1_03 | PASS-TOY conditional numeral; self-ref content lost | PASS iff q*<=2; FAIL guard cap q*>=3 size<=2; UNKNOWN intermediate |
+| C4 (6,7) | KILL pump | UNKNOWN: clock-6 kernel decide stuck; compiled #eval absent empty | item1_03 | PASS-TOY staged | UNKNOWN named fuel6 subclass spectrum experiment |
+| C5 (2,9) | KILL pump | FAIL kernel: unattainable all masks clock 2 | item1_03 | PASS-TOY staged | UNKNOWN leaning FAIL named fuel2 spectrum experiment |
+| C6 branch rfind-right | n/a new | FAIL natural: guard exhaustion gives (5,0) oracle; (5,3) empty via prec pump | PASS fields toy clock 7 point (7,3) | PASS-TOY staged fuelB 7 | UNKNOWN kernel all-decide size<=4 input0 fuel7; size<=2 analogue kernel PASS-TOY (5,2) |
+| T1 zero clock | KILL | FAIL kernel conditional v1_zero_imp | n/a | FAIL: v2_zero_imp (fuelU=0) | FAIL kernel v3_zero_imp |
+| T3 huge q | KILL pump | UNKNOWN (pair blocked, prec active) | n/a | PASS-TOY staged | scoped: PASS-TOY branching q in subclass only |
+| T4 exhaustion-only | KILL | FAIL on paper: zero code attains (clock,0) empty | n/a | PASS-TOY staged | FAIL natural subclasses; PASS-TOY crafted singleton only |
 
 Shadow: `lean/CandidateShadow.lean`, EXIT=0, 0 sorryAx
 (`pump_eval`, `pump_tmCost`, `no_tmBarrierSlot`,

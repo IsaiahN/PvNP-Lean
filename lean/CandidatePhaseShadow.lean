@@ -682,6 +682,182 @@ def engineeredStagedV2 : StagedBarrierV2 where
       · subst h5; simp [bits, actions] at hc
       · exact engQb53_true_of_ne h1 h5
 
+/-! ## V3: clocked subclass (SPEC-CHANGE)
+
+Global fuel, but universal/breakRel quantify only over a subclass
+predicate. Pump codes may fall outside the subclass. -/
+
+def engQb52 : Cost → Bool :=
+  fun c => if c = (1, 0) ∨ c = (5, 2) then false else true
+
+theorem engQb52_true_of_ne {c : Cost} (h1 : c ≠ (1, 0)) (h2 : c ≠ (5, 2)) :
+    engQb52 c = true := by
+  simp [engQb52, h1, h2]
+
+structure SubclassSlotV3 where
+  fuel : Nat
+  pred : (OCode × Nat) → Prop
+  oracleCost : ((OCode × Nat) → Bool) → (OCode × Nat) → Cost
+  algCost : ((OCode × Nat) → Int) → (OCode × Nat) → Cost
+  Qb : Cost → Bool
+  f : Cost
+  tm_consistent : ∀ (O : (OCode × Nat) → Bool) (p : OCode × Nat),
+    oracleCost O p = tmCost (fun n => O (OCode.query, n)) fuel p.1 p.2
+  universal : ∀ p, pred p → Qb (oracleCost (fun _ => false) p) = true
+  hf_notQ : Qb f = false
+  hf_cheap : bits f ≤ 1 ∧ actions f ≤ 1
+  hf_nonzero : f ≠ (0, 0)
+  two_sub : ∃ p q, pred p ∧ pred q ∧ p ≠ q
+  cost_nonconstant_sub : ∃ p q, pred p ∧ pred q
+    ∧ oracleCost (fun _ => false) p ≠ oracleCost (fun _ => false) q
+  costA_bool : ∀ (O : (OCode × Nat) → Bool) p,
+    algCost (fun a => if O a then (1 : Int) else 0) p = oracleCost O p
+
+structure SubclassBarrierV3 extends SubclassSlotV3 where
+  breakRel : ∃ (O : (OCode × Nat) → Bool) (p : OCode × Nat),
+    pred p ∧ Qb (oracleCost O p) = false
+  breakAlg : ∃ (Atild : (OCode × Nat) → Int) (p : OCode × Nat),
+    pred p
+      ∧ (∀ a, Atild a = 0 ∨ Atild a = 1 → Atild a = 0)
+      ∧ Qb (algCost Atild p) = false
+  boundedViolators : ∃ N : Nat, ∀ c : Cost,
+    N ≤ bits c + actions c → Qb c = true
+
+/-- V3 conditional pump: impossibility returns exactly when the
+pump family lies inside the subclass (fuel >= 1). -/
+theorem v3_pump_imp (C : SubclassBarrierV3) (hpos : 1 ≤ C.fuel)
+    (hpump : ∀ q, C.pred (pumpCode q, 0)) : False := by
+  obtain ⟨O, p, _hpred, hbreak⟩ := C.breakRel
+  obtain ⟨k, hk⟩ : ∃ k, C.fuel = k + 1 := ⟨C.fuel - 1, by omega⟩
+  obtain ⟨q', hq'⟩ := tmCost_mem (fun n => O (OCode.query, n)) C.fuel p.1 p.2
+  have hcost : C.oracleCost O p = (C.fuel, q') := by
+    rw [C.tm_consistent]; exact hq'
+  have huniv := C.universal (pumpCode q', 0) (hpump q')
+  have hemp : C.oracleCost (fun _ => false) (pumpCode q', 0)
+      = (C.fuel, q') := by
+    rw [C.tm_consistent, hk]
+    exact pump_tmCost_any (fun _ => false) k q'
+  rw [hemp] at huniv
+  rw [hcost, huniv] at hbreak
+  exact Bool.noConfusion hbreak
+
+/-- V3 zero-fuel conditional. -/
+theorem v3_zero_imp (C : SubclassBarrierV3) (h : C.fuel = 0) : False := by
+  obtain ⟨p, q, _hp, _hq, hpq⟩ := C.cost_nonconstant_sub
+  apply hpq
+  have hp : C.oracleCost (fun _ => false) p = (0, 0) := by
+    rw [C.tm_consistent, h]; exact tmCost_zero _ _ _
+  have hq : C.oracleCost (fun _ => false) q = (0, 0) := by
+    rw [C.tm_consistent, h]; exact tmCost_zero _ _ _
+  rw [hp, hq]
+
+/-- Finite subclass list: codes of size <= 2, inputs 0 or 1. -/
+def subListV3 : List (OCode × Nat) :=
+  (codesUpTo 2).flatMap fun c => [0, 1].map fun x => (c, x)
+
+def rfindQueryPair : OCode × Nat := (.rfind' .query, 0)
+
+theorem rfindQueryPair_mem : rfindQueryPair ∈ subListV3 := by decide
+
+theorem rfindQuery_empty_cost :
+    tmCost (fun _ => false) 5 (.rfind' .query) 0 = (5, 1) := by
+  rw [← costB_eq_tmCost]
+  decide
+
+theorem rfindQuery_oracle_cost :
+    tmCost (fun n => n == 0) 5 (.rfind' .query) 0 = (5, 2) := by
+  rw [← costB_eq_tmCost]
+  simp [costB, evalB, codeSize]
+  decide
+
+theorem subListV3_all_ok :
+    subListV3.all (fun p =>
+      costB (fun _ => false) 5 p.1 p.2 != (5, 2)
+      && costB (fun _ => false) 5 p.1 p.2 != (1, 0)) = true := by
+  decide
+
+def algCostV3 : ((OCode × Nat) → Int) → (OCode × Nat) → Cost :=
+  fun At p =>
+    if At (OCode.query, 0) == 2 && pairEqB p rfindQueryPair then (5, 2)
+    else tmCost (fun n => At (OCode.query, n) = 1) 5 p.1 p.2
+
+/-- TOY V3 inhabitant (machine-computed costs at fuel 5, subclass
+the finite list above, stipulated Qb/algCost override). NOT a
+filler; class restriction is a SPEC-CHANGE. -/
+def engineeredSubclassV3 : SubclassBarrierV3 where
+  fuel := 5
+  pred := fun p => p ∈ subListV3
+  oracleCost := fun O p =>
+    tmCost (fun n => O (OCode.query, n)) 5 p.1 p.2
+  algCost := algCostV3
+  Qb := engQb52
+  f := (1, 0)
+  tm_consistent := fun _ _ => rfl
+  universal := by
+    intro p hp
+    have hall := List.all_eq_true.mp subListV3_all_ok p hp
+    simp only [Bool.and_eq_true, bne_iff_ne] at hall
+    show engQb52 (tmCost (fun _ => false) 5 p.1 p.2) = true
+    rw [← costB_eq_tmCost]
+    exact engQb52_true_of_ne hall.2 hall.1
+  hf_notQ := by simp [engQb52]
+  hf_cheap := by simp [bits, actions]
+  hf_nonzero := by simp
+  two_sub := ⟨(.zero, 0), (.query, 0), by decide, by decide, by simp⟩
+  cost_nonconstant_sub := by
+    refine ⟨(.zero, 0), (.query, 0), by decide, by decide, ?_⟩
+    show tmCost (fun _ => false) 5 OCode.zero 0
+      ≠ tmCost (fun _ => false) 5 OCode.query 0
+    simp [tmCost, OEvalnQ]
+  costA_bool := by
+    intro O p
+    show algCostV3 (fun a => if O a then (1 : Int) else 0) p = _
+    unfold algCostV3
+    have hcond : ((fun a => if O a then (1 : Int) else 0) (OCode.query, 0) == 2
+        && pairEqB p rfindQueryPair) = false := by
+      cases hO : O (OCode.query, 0) <;> simp [hO]
+    rw [if_neg (by simp [hcond] : ¬ ((fun a => if O a then (1 : Int) else 0)
+      (OCode.query, 0) == 2 && pairEqB p rfindQueryPair) = true)]
+    congr 2
+    funext n
+    cases hO : O (OCode.query, n) <;> simp [hO]
+  breakRel := by
+    refine ⟨fun a => a.2 == 0, rfindQueryPair, rfindQueryPair_mem, ?_⟩
+    show engQb52 (tmCost (fun n => n == 0) 5 (.rfind' .query) 0) = false
+    rw [rfindQuery_oracle_cost]
+    simp [engQb52]
+  breakAlg := by
+    refine ⟨fun a => if pairEqB a (OCode.query, 0) then 2 else 0,
+      rfindQueryPair, rfindQueryPair_mem, ?_, ?_⟩
+    · intro a ha
+      by_cases h : pairEqB a (OCode.query, 0) = true
+      · have h2 : (if pairEqB a (OCode.query, 0) then (2 : Int) else 0) = 2 := by
+          simp [h]
+        have ha' : (if pairEqB a (OCode.query, 0) then (2 : Int) else 0) = 0
+            ∨ (if pairEqB a (OCode.query, 0) then (2 : Int) else 0) = 1 := ha
+        rw [h2] at ha'
+        omega
+      · have hb : pairEqB a (OCode.query, 0) = false := by
+          rw [Bool.eq_false_iff]; exact h
+        simp [hb]
+    · show engQb52 (algCostV3
+        (fun a => if pairEqB a (OCode.query, 0) then 2 else 0)
+        rfindQueryPair) = false
+      have hAt : (fun a => if pairEqB a (OCode.query, 0) then (2 : Int) else 0)
+          (OCode.query, 0) = 2 := by
+        simp [pairEqB, codeEqB]
+      have hpair : pairEqB rfindQueryPair rfindQueryPair = true := by
+        simp [pairEqB, rfindQueryPair, codeEqB]
+      simp [algCostV3, hAt, hpair, engQb52]
+  boundedViolators := by
+    refine ⟨8, ?_⟩
+    intro c hc
+    by_cases h1 : c = (1, 0)
+    · subst h1; simp [bits, actions] at hc
+    · by_cases h2 : c = (5, 2)
+      · subst h2; simp [bits, actions] at hc
+      · exact engQb52_true_of_ne h1 h2
+
 /- Clock 6 spectrum (`(6,7)` empty side) is NOT kernel-decided here:
 `decide` failed to reduce over the generated table (see loop record
 item1_03 for the compiled `#eval` evidence and the named experiment).
@@ -700,5 +876,10 @@ No theorem is claimed for clock 6 in this file. -/
 #print axioms v2_pump_imp
 #print axioms v2_zero_imp
 #print axioms engineeredStagedV2
+#print axioms v3_pump_imp
+#print axioms v3_zero_imp
+#print axioms engineeredSubclassV3
+#print axioms subListV3_all_ok
+#print axioms rfindQuery_oracle_cost
 
 end CandidatePhaseShadow

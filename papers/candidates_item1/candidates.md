@@ -361,3 +361,61 @@ point; bounded/checker as before):
 Checker under V2: finite-table UNKNOWN as before. breakAlg under
 V2 uses the stipulated algCost override (value 2), not an
 AEvalnQ machine; labelled toy.
+
+## Phase retest: V3 clocked subclass (loop item1_05, SPEC-CHANGE)
+
+Form: global fuel, but universal/breakRel range only over a stated
+subclass predicate on codes. Class restriction is a SPEC-CHANGE
+(the RUN 1607 universal runs over ALL PPT algorithms).
+
+Conditional pump (kernel): `v3_pump_imp` - impossibility returns
+exactly when the pump family lies inside the subclass (fuel >= 1).
+`v3_zero_imp`: fuel 0 kills subclass cost-nonconstancy.
+
+Toy inhabitant (kernel): `engineeredSubclassV3`, fuel 5, subclass
+the finite list codes of size <= 2 with inputs 0/1 (20 pairs),
+point (5,2) via `rfind'(query)` at input 0 under the oracle
+"query value 0" (`rfindQuery_oracle_cost`); universal over the
+list by kernel `decide` (`subListV3_all_ok`, propext only);
+machine-computed costs, stipulated Qb/algCost override. TOY.
+
+Retest under V3 (per candidate, subclass choices as stated):
+
+- C1 (3,2), fuel 3, subclass size<=2, input 0: PASS-TOY. Empty
+  spectrum in subclass {(3,0),(3,1)}; oracle mask bit0 gives (3,2)
+  via rfind'(query) (kernel pattern as spec_clock3_C1).
+- C2 band, fuel 4, subclass size<=2, inputs<=1: PASS-TOY. Empty
+  subclass max q=1 avoids band 2..5; oracle gives q=2 at input 0.
+  (Pair and prec pumps are size>=3, excluded.)
+- C3 numeral q*, fuel 5: PASS-TOY iff q*<=2 (subclass size<=2,
+  input 0, rfind'(query) oracle q=2). For q*>=3: FAIL in that
+  subclass (guard caps rfind at q=2); larger subclasses admitting
+  prec attain (5,3) empty (kernel prec pump). UNKNOWN for q*>=4
+  in intermediate subclasses; named experiment: fuel-5 subclass
+  spectrum decide over size<=S, input<=X lists, S=3..5.
+- C4 (6,7), fuel 6: UNKNOWN. Size<=2 subclasses cap oracle q at 2
+  (guard); pair-tree attainment needs size>=13 and is empty-side
+  too. Named experiment: fuel-6 subclass spectrum over
+  size<=S, input<=X for S=3..6 (kernel decide may hit the clock-6
+  reduction limit; compiled #eval is the fallback evidence grade).
+- C5 (2,9), fuel 2: UNKNOWN leaning FAIL. Any subclass containing
+  a q=9 code at fuel 2 (pair trees, prec amplification) also
+  attains (2,9) empty on the tested shapes; subclasses excluding
+  them cannot break. Named experiment: fuel-2 spectrum over
+  size<=18 list (kernel decide infeasible at that size; compiled
+  search is the named fallback, grade labelled).
+- C6 branchCode, fuel 7, subclass size<=4, input 0: UNKNOWN kernel.
+  On paper empty subclass spectrum avoids (7,3) (prec at input 0
+  stops at m=0; pair pumps cap at q=2 by size) and branchCode
+  oracle gives (7,3). Named experiment: kernel all-decide over
+  codesUpTo4 x {0} at fuel 7 (may hit reduction limits; the
+  size<=2 inhabitant above is the kernel-proven analogue).
+- T1 fuel 0: FAIL (`v3_zero_imp`).
+- T3 huge q: scoped PASS-TOY only for branching-attainable q
+  inside the subclass (q=2 at fuel 5 size<=2); FAIL beyond guard
+  caps. No uniform verdict.
+- T4 exhaustion (fuel,0): FAIL for natural subclasses containing
+  the zero code or an exhausting code; PASS-TOY only for crafted
+  subclasses excluding both (singleton-list craft, labelled toy).
+
+Checker under V3: finite-table UNKNOWN unchanged.
