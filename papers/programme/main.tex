@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!80!black, citecolor=blue!60!black}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{measuredlaw}[theorem]{Measured Law}
+\newtheorem{bankedverdict}[theorem]{Banked Verdict}
+\newtheorem{scope}[theorem]{Scope}
+\newtheorem{falsifier}[theorem]{Falsifier}
+
+\newcommand{\maxI}{\mathrm{maxI}}
+\newcommand{\minDNF}{\mathrm{minDNF}}
+
+\title{The Antichecker Ladder Program:\\ Instruments, a Scoped Negative Verdict, and the Route Census}
+\author{Isaiah Nwukor\thanks{ORCID: 0009-0003-6738-0730. This paper is the programme-level synthesis of the PvNP-Lean record; the technical antecedent is \emph{What P versus NP Whittles Down To} (the technical lineage, current survey version 12), all-versions DOI \url{https://doi.org/10.5281/zenodo.25021289}. This is programme paper v2, dated December 21, 2026; v1 (December 11, 2026, doi:10.5281/zenodo.25088894) is superseded in content by the update section. The full record, every run stamp cited below, is public: \url{https://github.com/IsaiahN/PvNP-Lean}. AI assisted; the thoughts and the discipline are the author's.}}
+\date{December 21, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper is the programme-level synthesis of a machine-verified antichecker ladder, rewritten after the technical paper's twelfth version. The technical paper documents an instrument: a toy corridor of SAT instances against DNF anticheckers, with every claim either kernel-paid or priced with its falsifier named. This paper documents what the programme learned by running that instrument past its original scope, and it is organised around one result and one map. The result is a scoped negative verdict stated as a finite conjunction over named indices, with no species-wide quantifier at the top: over the two named instrument classes at their banked widths, the five named routes, the strength asymmetry, and the barrier split. The map is a census of the seven routes a separation would have to travel, each banked with its arrow and its gate. Between them sit the measurements that forced the shape: the corridor's two columns are the two sides of one linear program, and the record's depth column is that pair's integrality gap (0 at the K\"onig tier over 106 of 106 cells, 1 at the seam tier, 2 at the deep tier); the demand side is then closed on every named route, by value (the family's provable ceiling sits an order of magnitude under the demand), by form (the wall is a certificate-size wall at the tested cells), and by representation (no re-encoding inside the record's closure makes the all-$n$ demand statement definitional), with the mass named four ways and priced, never blocked. Version 2 adds the post-v1 strata: the generalized coverage law, the one-way-function frontier campaign, the closure waves that tested every route composition, and the current survey framing. No claim about P versus NP appears anywhere in this work; P versus NP is open, the kernel is the arbiter, and every row carries its falsifier and its run stamp.
+\end{abstract}
+
+\section{What this paper is}
+
+This is not the technical paper. The technical lineage (now version 12, retitled \emph{What P versus NP Whittles Down To}) presents the instrument and its certified and measured rows. This paper presents what happened when the instrument was run past its original scope, and it exists because the programme outgrew the earlier title: the record no longer concerns only a toy SAT-versus-DNF separation, it concerns a scoped negative verdict, the census of the routes that verdict leaves open, and the instruments that were built and tested along the way.
+
+The discipline is unchanged and is the reason the paper can be read at all. Every claim is either HELD, meaning a Lean kernel paid for it, or PRICED, meaning a measurement with its falsifier named before the claim was asserted. Nothing promotes between the columns without a ground payment. The run stamps in this paper are the record's own.
+
+\subsection{The three objects, kept apart}
+
+Most of the confusion this paper exists to prevent comes from conflating three distinct quantities. They are kept apart throughout.
+
+\begin{definition}[the three objects]
+For the corridor's mask families at width $n$: $\nu$ is the packing number (largest set of pairwise disjoint masks); $\tau$ is the covering number (smallest hitting set); $\minDNF(\mathrm{SAT}_n)$ is the representation size (fewest terms in a DNF computing the target function). The record's depth column is $\tau - \nu$, the integrality gap of the packing and covering pair. The corridor's demand is $2\cdot\mathrm{stop}+1$ with $\mathrm{stop} = \minDNF - 1$, a representation-size statement. $\minDNF$ is neither $\nu$ nor $\tau$.
+\end{definition}
+
+\begin{scope}[why the distinction is load-bearing; Run 1091]
+The packing and covering numbers are duals of one LP; the demand is a statement about a third object. A success on the packing side therefore does not move the demand, and a lower bound on a covering relaxation does not bound the representation size. Every row in this paper states which of the three it concerns.
+\end{scope}
+
+\section{The instrument in brief}
+
+The ladder is a family of cells: widths $n$, budgets $s$, and a carrier, each with either a WITNESS at a rung or a COLLAPSE to a DNF. The certified tier is $(24, 10)$, unqualified (Run 954). The supply cap $\maxI(n) \le n-2$ holds for all $n \ge 5$, verified over $271{,}653$ accepted carriers; the range theorem $R(n) = \lfloor(k(n)-1)/2\rfloor$ has slope exactly $1/2$ and zero fitted constants. The supply function is measured exactly at 25 widths (Run 1116), and the cap is not tight except at $n = 5, 7, 8, 9$.
+
+\begin{measuredlaw}[the supply function; Run 1116]
+$\maxI$ measured exact at 25 widths, from $\maxI(5) = 3$ through $\maxI(27) = 23$; the all-$n$ Lean form costs one definitional module and one certificate-strength conversion; the grammar closure is finitely generated by exactly seven items.
+\end{measuredlaw}
+
+\section{The negative verdict, stated exactly}
+
+The programme's central claim is negative, and this section states its exact logical form, because the form is the contribution.
+
+\begin{bankedverdict}[the negative verdict's logical form; Run 1122]
+The claim has no quantifier over an unenumerated population at the top level. Its outermost connective is a finite conjunction over named indices: over the two named instrument classes at their banked widths (the corridor family V0 through V4, all-and, at $k = 6\ldots14$; the published gate-elimination and F2-degree class at $n = 6\ldots14$, complete only at 6 to 8), over the five named routes (each gated today), plus the strength asymmetry and the barrier split. Every universal quantifier lives inside its theorem component. The 13 premises are marked 5 theorem, 5 measurement, 3 decision.
+\end{bankedverdict}
+
+\begin{bankedverdict}[the overclaim refused; Run 1117]
+The tempting species-wide form is refused as a bankable form on four named promotions, each with the banked line that forbids it: all-instruments-in-a-species, all-widths, all-transforms, and self-scoring. The strongest true form is the scoped negative map as one statement, with quantifiers exact.
+\end{bankedverdict}
+
+\begin{bankedverdict}[the fourth sign excluded by category; Run 1119]
+A fourth sign, undecidable-in-system, is excluded by category rather than by proof: undecidability in a system is a status modifier, not a sign. The partition is positive, negative, meta, and ``no verdict derivable in $S$'' is the meta sign instantiated at $S$.
+\end{bankedverdict}
+
+\begin{scope}[the seven partial verdicts; Run 1111]
+The signature was converted to proof obligations: 15 names pruned, 12 with banked toy witnesses, 3 unstaged. If the supply lands fully and the demand never does, the package is a supply-side corridor theory plus a per-width demand ladder, not a separation.
+\end{scope}
+
+\section{The route census}
+
+A separation would have to travel one of a small number of named routes. The record censused seven, each banked with its arrow and its gate:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Route & The arrow, as banked & Gate \\
+\midrule
+Circuit lower bounds & the canonical route, stated; never attempted & gated, priced, not blocked (1132) \\
+NP versus coNP & the contrapositive banked as meta; asymmetry measured & branch (ii) flagged (1133) \\
+NP not in P/poly & exposure structural and threefold & minimal arrow $\Sigma_2 \ne \Pi_2$ suffices (1134) \\
+EXP versus NEXP & the padding arrow a theorem, one-directional & tightness banked (1135) \\
+PH-infinity & the minimal arrow stated & Tether mapping strains, gap named (1136) \\
+Ladder structure & the object intermediate-shaped & currency limit carried (1137) \\
+Proof complexity & the per-system arrow stated exactly & (1138) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{bankedverdict}[the mint target's barrier audit; Run 1139]
+The target survives its barrier audit calibrated: it is a genuine search space, and the barriers expose the negative branch rather than the target.
+\end{bankedverdict}
+
+\section{The wall, named}
+
+\begin{theorem}[the gap identity; Run 1091]
+At every banked cell, the primal packing integer optimum is $\nu = s_1 + H$ (identity verified 7,297 of 7,297 cells) and the dual covering integer optimum is $\tau_{\mathrm{full}} = s_1 + \tau_{\mathrm{multi}}$. LP duality makes the relaxations equal, so $\tau - \nu = (\tau - \tau^*) + (\nu^* - \nu)$. The record's depth column is the pair's integrality gap: 0 at the K\"onig tier (106 of 106 cells), 1 at the seam tier (146 carriers), 2 at the deep tier.
+\end{theorem}
+
+\begin{scope}[the trade-off clause is supply-side only; Run 1081]
+The measured trade-off clause ranges over the record's own pad and build family, never over arbitrary circuits. Its demand-side reading was refuted by the strain test.
+\end{scope}
+
+\section{The demand closure}
+
+Three passes closed the demand on every named route. They are stated together because together they are the paper's result.
+
+\begin{bankedverdict}[no re-encoding; PT-11, Run 1163]
+Resolved NO, scoped: no representation inside the record's closure makes the all-$n$ demand statement a definitional consequence under per-width-finite obligations.
+\end{bankedverdict}
+
+\begin{bankedverdict}[the slope ceiling; PT-12, Run 1164]
+Branch (a) fires on the values: the demand side's room is closed at the ceiling on every grade the record holds. The family's provable ceiling sits an order of magnitude under the demand.
+\end{bankedverdict}
+
+\begin{bankedverdict}[the demand as a certificate-size statement; PT-13, Run 1165]
+Branch (a) on the form and compression faces, branch (b) beside on the wall's shape: at every tested width, no certificate of fewer than $\mathrm{demand}(n) = 2\cdot\mathrm{stop}(n)+1$ terms composes $\mathrm{SAT}_n$'s top rung, and the family's checks stay cheap while the demand's minimum certificate size outruns the ceiling per width. The wall is a certificate-size wall at the tested cells.
+\end{bankedverdict}
+
+\begin{bankedverdict}[the tri-fold statement; Run 1166]
+The mass is one, named four ways: priced beyond every route the record holds [value], gated in form [a half-theorem, exactly one promotion], unrepresentable inside the record's closure [PT-11], and with the routes themselves gated by measurement and barrier [the fourth face]. The record says all four in its own scope language, never as an impossibility proof: the route-ceiling clause holds T7 priced-not-blocked, with a named flip condition that did not fire.
+\end{bankedverdict}
+
+\section{The seam family}
+
+The coverage law's honest residue is a family of five named lemmas. Three of the five landed, one falsifier fired, and the general carry stays staged.
+
+\begin{bankedverdict}[M4 and its fired falsifier; Runs 1123, 1129]
+M4 landed the induction assembly and the window tag-decide, and its falsifier fired on the even/local clause. M5 exists because of that: it shows the even clause's certificate is restructurally different and kernel-lands the corrected certificate. M4R re-states M4's seven assemblies over the corrected body with the second-side route as an alternative source.
+\end{bankedverdict}
+
+\begin{bankedverdict}[the parent route; Run 1143]
+Session 2 lands the parent route, the general rescue for the eleven-headed $J = 0$ collision case: 1,431 lines, kernel-checked.
+\end{bankedverdict}
+
+\begin{scope}[the residue]
+The general carry, the SeamObligation itself, stays staged. Nothing in this paper discharges it, and the rows say so rather than rounding up.
+\end{scope}
+
+\section{The decision side}
+
+The record's asymmetry is that it verifies cheaply and searches expensively. One instrument crosses part of that asymmetry.
+
+\begin{measuredlaw}[FIND-$\nu$; Runs 1095, 1127, 1142]
+Input: the mask family as monotone CNF plus an evaluation oracle. Output: the true $\nu$, exactly, at a cost strictly below the recognizer's exponential tier (greedy warm start in three deterministic orders, exact branch and bound with disjointness pruning, hard fallback reporting NOT-EXACT rather than guessing). Measurements: exact at 381 of 381 cells at 0.133 seconds with zero oracle calls; exact at 174 of 174 deep cells; the $n = 20$ calibration confirmed narrowly at the max-form.
+\end{measuredlaw}
+
+\begin{measuredlaw}[three bounds, and the anomaly resolved; Runs 1155--1161]
+At the $n = 21$ roster the instrument hit 21 cells that were NOT-EXACT under the two registered forms, and the barrier audit's falsifier condition fired for the first time. A third bound, frozen before any cell ran, closed all 21, then all 278 trigger-fired cells, exact sub-floor. The ``thinning'' anomaly was then re-adjudicated and holds same-form: it was a deep-tier face of the max-form reading, not a form-independent law.
+\end{measuredlaw}
+
+\begin{scope}[what this does and does not buy]
+FIND-$\nu$ buys the packing question. It does not move the demand, because the demand is a representation-size statement about a third object. The missing primitive is the demand-side analogue: a cheap lower bound on $\minDNF$, an incompressibility witness. It is not a half-built FIND-$\nu$; it is a different instrument, and it is unbuilt.
+\end{scope}
+
+\section{Instruments and honesty}
+
+A programme of this kind is only as good as its willingness to be wrong on the record.
+
+\begin{bankedverdict}[the self-audit; Run 1110]
+6,344 pattern hits scanned, zero violations, across the record, the corpus, the posts and the site. The audit's payload is one inconsistency: a banked scan theorem disagrees with the banked literal row set, the only possibly-wrong banked theorem found, delivered for rebuild rather than smoothed.
+\end{bankedverdict}
+
+\begin{bankedverdict}[the portcullis; Runs 1088, 1098]
+The programme's cheapest kill test was fired: re-audit every banked receipt, then re-run one heavy decide calm and compare byte-for-byte. Both legs green: 119 modules, 1,676 theorem axiom profiles, 1,669 within the standard trio or leaner, the seven sorryAx hits confined to the declared-open frontier with zero importers, the calm decide byte-identical at 1.91 GB. The certification currency did not collapse.
+\end{bankedverdict}
+
+\begin{measuredlaw}[three retractions; Runs 1097, 1141, 1160]
+Three readings were retracted by their own re-runs: the rank-split instrument fell to a certified counterexample ($f = x_1x_2 \lor x_3x_4$ has $\minDNF = 2$ but split rank 3), the width-20 ``tier weakening'' turned out to be an instrument artifact, and the $n = 21$ thinning anomaly was a form-specific face. In each case the retraction is the deliverable.
+\end{measuredlaw}
+
+\begin{measuredlaw}[calibration and base rate; Runs 1102, 1114, 1120]
+The instrument matches known answers: 25 of 25 cells at the first calibration, 12 of 12 two-rung cells at the extension, per cell never averaged. The base rate of the named attempts is effectively nil, which is reported as a fact about the programme's risk profile rather than as a result.
+\end{measuredlaw}
+
+\begin{scope}[the domain is all $n$, the boundary is cost; Run 1105]
+The object is defined for every width. The $n \le 27$ figure is a fit window, a measurement choice. Nothing but cost breaks: the ladder's per-rung cost grows about $2.2\times$ per width step, the census is exact through 19, priced at 75 minutes to 20.8 hours for 20 to 22, hours-class for 23 and 24, and memory fails at 32. No falsifier fires at any width boundary.
+\end{scope}
+
+\section{The barriers}
+
+\begin{bankedverdict}[the adversarial barrier suite; Run 1113]
+The NO side splits three ways: the certificates survive relativization, the machinery is killed by the Baker-Gill-Solovay oracle, and the algebrization bite is named. The survival map (Run 1083) found exactly one live contact: the record's certificates sit in the shape of Williams' Theorem 1.2.
+\end{bankedverdict}
+
+\section{Status since version 1}
+
+Version 1 (December 11, 2026) closed at the barrier suite. The interval since (Runs 1302 to 1794) is carried in full by the technical survey (version 12, doi:10.5281/zenodo.25404702); the programme-level deltas are these.
+
+\begin{bankedverdict}[the coverage law generalized; Runs 935, 951]
+The seam family's staged carry is partially discharged: $\mathrm{coverage\_full}$ proves the general implication from the carry to the supply cap for every $n$, with the carry discharged in Lean at the enumerated 5..9 window, and the kit's eight accept-preservation lemmas landed as proven general theorems. Section 7's residue is thereby narrowed, not closed: the general carry beyond the window stays staged, and this paper rounds nothing up.
+\end{bankedverdict}
+
+\begin{bankedverdict}[the frontier mapped; Runs 1425, 1440/1441, 1482--1486]
+The one-way-function frontier campaign culminated in a four-question matrix with two consolidating assemblies, and its sharpest quantitative statement: the average-case frontier sits one polylog factor from excluding Pessiland. The Cryptomania-echoes map then completed across ten fields: no trapdoor and no proved hardness outside cryptography, with the trapdoor clause remaining cryptography's own. The route census gains these as gated, priced rows; no route's gate is lifted by them.
+\end{bankedverdict}
+
+\begin{bankedverdict}[every composition route tested; Runs 1562--1565, 1578, 1653--1765]
+The bridge question was closed at every tested depth: no collapse-bridge isomorphism, no measure-preserving intermediate, no first upward link (with an eight-edge inventory), sixteen multi-hop paths unreachable, three transfer bridges premise-equivalent for three different reasons, seven cross-field conversions failing, and the granularity waves T1--T10 plus GA--GL unbundling every remaining premise of the answer shape. The five-attribute filter (Run 1566) triages all eight named exhibit candidates out. The census's seven routes are now joined by these closures; the gates stand.
+\end{bankedverdict}
+
+\begin{bankedverdict}[the kernel receipts since; Runs 1493--1761]
+The instrument gained kernel-paid rows at toy and generable grades: the two-currencies separation (no faithful scalarization, Run 1493), the flattening lemma at the clean grade (Run 1495), the TDP acceptance admission at six faces (Runs 1505--1525), the composed instrument and minimum viable structure (Runs 1553, 1557), the eleven-facsimile bank in one receipt (Run 1569), the verifier-seat receipt (Run 1574), and the generable-grade correspondence with the named corridor lift refuted (Runs 1759, 1761). Each sits at its stamped grade; none is merged upward, and none moves the scoped negative verdict's logical form.
+\end{bankedverdict}
+
+\section{What is not claimed}
+
+No claim about P versus NP appears anywhere in this paper. $s = 9$ and $s = 10$ are constants. The certified tier's climb is stated as certified facts only. The demand side is a scoped negative, never an impossibility proof. The seven routes are gated, not closed. The seam obligation is staged beyond the window, not discharged in full. The discipline's floor has a named, deliberate gap: some rows are measurements without a theorem, and they are labelled as such.
+
+\section{The remaining distance}
+
+At the end of the programme stratum the distance to a verdict-shaped artifact is two named items, plus two instruments that do not exist.
+
+\begin{scope}[the four open objects]
+1. The all-$n$ demand envelope: the demand theorem's uniform form, unbought on every named route, priced beyond the record's reach at every grade it holds. 2. The $P_{\mathrm{comp}}$ largeness sampler: the composition's statement-level barrier verdict is conditional on one unmeasured largeness probability; the sampler is designed and unfired. 3. The $\minDNF$ lower-bound witness: the demand-side instrument that would certify no smaller representation exists, cheaply. Named, unbuilt, and currently unpriced. 4. The SeamObligation's general carry beyond the window: narrowed by the coverage law (Section 11), still staged.
+\end{scope}
+
+\begin{scope}[one priced side experiment]
+The relaxation-hierarchy question (LP, then semidefinite, then sum-of-squares) can be asked of the covering LP, where the gap actually lives: what is the least level at which the gap closes, as a function of width? A bounded level would give a covering algorithm for the family; a linear level would be a hierarchy lower bound for the family. Neither touches the demand, because the demand is a representation size. The experiment is priced here as a side lane, not as a verdict route.
+\end{scope}
+
+\section*{Acknowledgment of limits}
+
+This paper documents a programme, not a separation. The instrument is a toy at small widths; its measured laws are measurements, not theorems; its negative verdict is scoped and stated as such; its routes are gated, not closed; its seam obligation is staged beyond the window, not discharged in full. The paper's contribution is the shape of the honesty: a negative claim with an exact logical form, a census of the ways out, instruments that were tested and retracted where they failed, and a certification layer that survived its own audit. No claim about P versus NP appears anywhere in this work.
+
+\end{document}
