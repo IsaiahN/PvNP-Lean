@@ -1421,4 +1421,131 @@ theorem consumed_not_attainable : ¬ AttainableConsumed := by
 #print axioms costFun_empty_ne
 #print axioms consumed_not_attainable
 
+/-! ## Task 1 (loop item1_13): class 1b spectra at s=3,4.
+
+Kernel `decide` over generated tables at these sizes failed to
+reduce in item1_08 (beta-redex code terms); the spectrum checks
+below are `native_decide` (compiled evaluation, axiom
+`Lean.ofReduceBool` disclosed in the loop record and visible in
+`#print axioms`). All other theorems in this section are kernel
+standard trio. -/
+
+theorem size3_F8_empty_all :
+    (exactList 3).all (fun c => (List.range 8).all (fun x =>
+      let v := costB (fun _ => false) 8 c x
+      v == (8, 0) || v == (8, 1) || v == (8, 2) || v == (8, 3)
+        || v == (8, 5))) = true := by
+  native_decide
+
+theorem size3_F8_oracle_all :
+    (List.range 256).all (fun m => (exactList 3).all (fun c =>
+      (List.range 8).all (fun x =>
+        let v := costB (fun n => Nat.testBit m n) 8 c x
+        v == (8, 0) || v == (8, 1) || v == (8, 2) || v == (8, 3)
+          || v == (8, 5)))) = true := by
+  native_decide
+
+theorem size3_F9_empty_all :
+    (exactList 3).all (fun c => (List.range 9).all (fun x =>
+      let v := costB (fun _ => false) 9 c x
+      v == (9, 0) || v == (9, 1) || v == (9, 2) || v == (9, 3)
+        || v == (9, 5))) = true := by
+  native_decide
+
+theorem size3_F9_oracle_all :
+    (List.range 512).all (fun m => (exactList 3).all (fun c =>
+      (List.range 9).all (fun x =>
+        let v := costB (fun n => Nat.testBit m n) 9 c x
+        v == (9, 0) || v == (9, 1) || v == (9, 2) || v == (9, 3)
+          || v == (9, 5)))) = true := by
+  native_decide
+
+theorem size4_F16_empty_all :
+    (exactList 4).all (fun c => (List.range 16).all (fun x =>
+      let v := costB (fun _ => false) 16 c x
+      v == (16, 0) || v == (16, 1) || v == (16, 2) || v == (16, 3)
+        || v == (16, 4) || v == (16, 5) || v == (16, 6) || v == (16, 8)
+        || v == (16, 9))) = true := by
+  native_decide
+
+/-- Pairing with zero preserves tmCost exactly (queries and
+exhaustion), at every fuel/input/oracle. -/
+theorem tmCost_pair_zero (O : Nat → Bool) (F : Nat) (c : OCode) (x : Nat) :
+    tmCost O F (.pair c .zero) x = tmCost O F c x := by
+  cases F with
+  | zero => simp [tmCost, OEvalnQ]
+  | succ k =>
+    by_cases hx : x ≤ k
+    · cases h : OEvalnQ O (k + 1) c x with
+      | none => simp [tmCost, OEvalnQ, hx, h]
+      | some r =>
+        obtain ⟨y, q⟩ := r
+        simp [tmCost, OEvalnQ, hx, h]
+    · have hg := tmCost_guard (O := O) (k := k) (c := c) (x := x) (by omega)
+      rw [hg]
+      simp [tmCost, OEvalnQ, hx]
+
+/-- Junk padding: pair with zero `k` times; size grows by 2k,
+tmCost unchanged. -/
+def padPair : OCode → Nat → OCode
+  | c, 0 => c
+  | c, k + 1 => .pair (padPair c k) .zero
+
+theorem padPair_size (c : OCode) :
+    ∀ k, codeSize (padPair c k) = codeSize c + 2 * k := by
+  intro k
+  induction k with
+  | zero => simp [padPair]
+  | succ k ih =>
+    simp [padPair, codeSize, ih]
+    omega
+
+theorem padPair_tmCost (O : Nat → Bool) (F : Nat) (c : OCode) (x : Nat) :
+    ∀ k, tmCost O F (padPair c k) x = tmCost O F c x := by
+  intro k
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    show tmCost O F (.pair (padPair c k) .zero) x = _
+    rw [tmCost_pair_zero, ih]
+
+theorem codeSize_pumpCode : ∀ q', codeSize (pumpCode q') = 2 * q' + 1 := by
+  intro q'
+  induction q' with
+  | zero => rfl
+  | succ q' ih =>
+    show codeSize (.pair .query (pumpCode q')) = _
+    simp [codeSize, ih]
+    omega
+
+/-- Partial attainability for size clocks (kernel): query counts
+`q'` with `2q'+1 <= s`, same parity, are empty-attainable at
+exact size `s` and any clock value >= 1, by pump + pair padding.
+The remaining regime (large q' at small size, via prec pumps)
+is the named open experiment in loop item1_13. -/
+theorem attainable_sizeClock_small (F : Nat → Nat) (s q' : Nat)
+    (hs : 2 * q' + 1 ≤ s) (hpar : Even (s - (2 * q' + 1)))
+    (hF : 1 ≤ F s) :
+    ∃ c, codeSize c = s
+      ∧ tmCost (fun _ => false) (F s) c 0 = (F s, q') := by
+  obtain ⟨k, hk⟩ : ∃ k, s - (2 * q' + 1) = 2 * k := by
+    obtain ⟨k, hk⟩ := hpar
+    exact ⟨k, by omega⟩
+  refine ⟨padPair (pumpCode q') k, ?_, ?_⟩
+  · rw [padPair_size, codeSize_pumpCode]
+    omega
+  · rw [padPair_tmCost]
+    obtain ⟨k0, hk0⟩ : ∃ k0, F s = k0 + 1 := ⟨F s - 1, by omega⟩
+    rw [hk0]
+    exact pump_tmCost_any (fun _ => false) k0 q' 0 (Nat.zero_le k0)
+
+#print axioms size3_F8_empty_all
+#print axioms size3_F8_oracle_all
+#print axioms size3_F9_empty_all
+#print axioms size3_F9_oracle_all
+#print axioms size4_F16_empty_all
+#print axioms tmCost_pair_zero
+#print axioms padPair_tmCost
+#print axioms attainable_sizeClock_small
+
 end CandidateAttainShadow
