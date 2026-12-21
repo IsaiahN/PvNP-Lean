@@ -746,6 +746,37 @@ theorem tm2ConstructivePoly_of_sizeQb (S : SlotData)
     TM2ConstructivePoly S :=
   tm2ConstructivePoly_of_rejectTable S [(0, 1), (4, 4)] hS
 
+/-! ## Queued interface for the bridge instantiation (TASK 3, preparatory)
+
+At the time of loop_tm2table_04, `lean/BridgeInstShadow.lean`
+did not exist in-tree (checked by path and by glob this
+loop), so no concrete bridge Qb could be read or
+instantiated. The corollary below is the preparatory queued
+interface only: when that file lands with a concrete Qb
+having a finite false set `F`, its instantiation is this
+corollary applied to its everywhere agreement proof, at
+`p = X + 1` with exact run time `a + b + 2` steps on unary
+input length `a + b + 1` (from `tmTable_run` through the
+reject bridge). If the concrete Qb instead has an infinite
+false set or is rule-based with no finite false-set
+agreement, this corollary does not apply and the exact
+agreement gap is to be named at that time. -/
+
+/-- Generic finite-false-set reject corollary (queued
+interface for the pending bridge instantiation): any slot
+whose `Qb` agrees everywhere with nonmembership in a finite
+false-set table `F` is `TM2ConstructivePoly`, via
+`tm2ConstructivePoly_of_rejectTable` at `p = X + 1` (steps
+`a + b + 2` in unary input length `a + b + 1`). This is a
+restatement of the reject bridge in the exact hypothesis
+shape a concrete finite-false-set Qb supplies; no concrete
+Qb is instantiated by this theorem. -/
+theorem tm2ConstructivePoly_of_finiteFalseSet (S : SlotData)
+    (F : List Cost)
+    (hS : ∀ c : Cost, (S.Qb c = true ↔ c ∉ F)) :
+    TM2ConstructivePoly S :=
+  tm2ConstructivePoly_of_rejectTable S F hS
+
 /-! ## Axiom audit (no `native_decide` anywhere in this file) -/
 
 #print axioms mem_entry_le_tabBound
@@ -778,5 +809,6 @@ theorem tm2ConstructivePoly_of_sizeQb (S : SlotData)
 #print axioms tm2ConstructivePoly_slotN3Qb
 #print axioms tm2ConstructivePoly_candidateN3
 #print axioms tm2ConstructivePoly_of_sizeQb
+#print axioms tm2ConstructivePoly_of_finiteFalseSet
 
 end Tm2TableShadow
