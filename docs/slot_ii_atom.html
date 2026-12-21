@@ -68,10 +68,12 @@ query-free TM2 machines are oracle-independent
 monotone (<code>TM2ClockedIn.mono</code>). §14 adds query counting inside
 a TM2 statement (<code>stepAuxQ</code> with projection theorem
 <code>tmStepQ_fst</code> to the real <code>step</code>) and the TM-grade
-constructivity predicate <code>TMConstructive</code>. Still open: a
-simulation theorem between the §11 code evaluator and TM2 execution,
-and an RR-constructive checker machine for a filler property (behind
-GAP_REAL_PPT).</li>
+constructivity predicate <code>TMConstructive</code>. §15 generalizes
+query-freeness to all <code>OCode</code>s
+(<code>queryFree_eval_independent</code>). Still open: a simulation
+theorem between the §11 code evaluator and TM2 execution, and an
+RR-constructive checker machine for a filler property (behind
+GAP_REAL_PPT). See papers/loop_slotii_subgaps_watson3.md.</li>
 <li><strong>GAP_REAL_PPT</strong> — narrowed (v5 §12, v7 §14): any
 <code>BarrierFree</code> slot must have genuinely non-factoring
 algebraic access (proved), genuinely oracle-dependent Boolean cost

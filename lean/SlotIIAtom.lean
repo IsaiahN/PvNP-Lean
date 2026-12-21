@@ -1058,7 +1058,103 @@ theorem not_barrierFree_of_algCost_oracle_independent
 
 end BarrierFree
 
-/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-14 standard trio - see header) -/
+/-! ## 15. Query-free `OCode`s in general (extends §11 embed lemma)
+
+§11 proved oracle independence for codes in the image of
+`Nat.Partrec.Code.embed`. Here the predicate is intrinsic: an `OCode`
+is query-free iff it has no `query` constructor. Independence then
+holds for *every* query-free `OCode`, and embed codes are query-free
+as a corollary. This is the common interface both TM-grade models
+satisfy (§11 code evaluation here, §13 TM2 statements there):
+query-free machines are oracle-independent. A simulation theorem
+identifying the two evaluations themselves (prec/rfind recursion vs
+TM2 goto loops) remains open and is not claimed. Axiom note: Mathlib's
+own `Nat.Partrec.Code.evaln_bound` audits at the same standard trio, so
+§§11-15 evaluator lemmas inherit that grade from the equation lemmas,
+verified this pass. -/
+
+/-- Intrinsic query-freeness of an `OCode`. -/
+def OCode.queryFree : OCode → Bool
+  | .zero => true
+  | .succ => true
+  | .left => true
+  | .right => true
+  | .query => false
+  | .pair cf cg => cf.queryFree && cg.queryFree
+  | .comp cf cg => cf.queryFree && cg.queryFree
+  | .prec cf cg => cf.queryFree && cg.queryFree
+  | .rfind' cf => cf.queryFree
+
+theorem OCode.queryFree_embed (c : Nat.Partrec.Code) :
+    (OCode.embed c).queryFree = true := by
+  induction c with
+  | zero => rfl
+  | succ => rfl
+  | left => rfl
+  | right => rfl
+  | pair cf cg ihf ihg => simp [OCode.queryFree, OCode.embed, ihf, ihg]
+  | comp cf cg ihf ihg => simp [OCode.queryFree, OCode.embed, ihf, ihg]
+  | prec cf cg ihf ihg => simp [OCode.queryFree, OCode.embed, ihf, ihg]
+  | rfind' cf ihf => simp [OCode.queryFree, OCode.embed, ihf]
+
+theorem queryFree_eval_independent :
+    ∀ (k : Nat) (s : OCode), s.queryFree = true →
+      ∀ (n : Nat) (O1 O2 : Nat → Bool),
+        OEvalnQ O1 k s n = OEvalnQ O2 k s n := by
+  intro k
+  induction k with
+  | zero => intro s _ n O1 O2; simp only [OEvalnQ]
+  | succ k ihk =>
+    intro s
+    induction s with
+    | zero => intro _ n O1 O2; simp only [OEvalnQ]
+    | succ => intro _ n O1 O2; simp only [OEvalnQ]
+    | left => intro _ n O1 O2; simp only [OEvalnQ]
+    | right => intro _ n O1 O2; simp only [OEvalnQ]
+    | query =>
+      intro h
+      simp [OCode.queryFree] at h
+    | pair cf cg ihf ihg =>
+      intro h n O1 O2
+      have h12 : cf.queryFree = true ∧ cg.queryFree = true := by
+        simpa [OCode.queryFree] using h
+      have hf' : ∀ m, OEvalnQ O1 (k + 1) cf m = OEvalnQ O2 (k + 1) cf m :=
+        fun m => ihf h12.1 m O1 O2
+      have hg' : ∀ m, OEvalnQ O1 (k + 1) cg m = OEvalnQ O2 (k + 1) cg m :=
+        fun m => ihg h12.2 m O1 O2
+      simp only [OEvalnQ, hf', hg']
+    | comp cf cg ihf ihg =>
+      intro h n O1 O2
+      have h12 : cf.queryFree = true ∧ cg.queryFree = true := by
+        simpa [OCode.queryFree] using h
+      have hf' : ∀ m, OEvalnQ O1 (k + 1) cf m = OEvalnQ O2 (k + 1) cf m :=
+        fun m => ihf h12.1 m O1 O2
+      have hg' : ∀ m, OEvalnQ O1 (k + 1) cg m = OEvalnQ O2 (k + 1) cg m :=
+        fun m => ihg h12.2 m O1 O2
+      simp only [OEvalnQ, hg', hf']
+    | prec cf cg ihf ihg =>
+      intro h n O1 O2
+      have h12 : cf.queryFree = true ∧ cg.queryFree = true := by
+        simpa [OCode.queryFree] using h
+      have hf' : ∀ m, OEvalnQ O1 (k + 1) cf m = OEvalnQ O2 (k + 1) cf m :=
+        fun m => ihf h12.1 m O1 O2
+      have hg' : ∀ m, OEvalnQ O1 (k + 1) cg m = OEvalnQ O2 (k + 1) cg m :=
+        fun m => ihg h12.2 m O1 O2
+      have hp' : ∀ m, OEvalnQ O1 k (.prec cf cg) m
+          = OEvalnQ O2 k (.prec cf cg) m :=
+        fun m => ihk (.prec cf cg) (by simpa [OCode.queryFree] using h) m O1 O2
+      simp only [OEvalnQ, hf', hg', hp']
+    | rfind' cf ihf =>
+      intro h n O1 O2
+      have hf : cf.queryFree = true := by simpa [OCode.queryFree] using h
+      have hf' : ∀ m, OEvalnQ O1 (k + 1) cf m = OEvalnQ O2 (k + 1) cf m :=
+        fun m => ihf hf m O1 O2
+      have hr' : ∀ m, OEvalnQ O1 k (.rfind' cf) m
+          = OEvalnQ O2 k (.rfind' cf) m :=
+        fun m => ihk (.rfind' cf) (by simpa [OCode.queryFree] using h) m O1 O2
+      simp only [OEvalnQ, hf', hr']
+
+/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-15 standard trio - see header) -/
 
 #print axioms SlotData.slotII_all
 #print axioms SlotData.f_not_in_cost_range
@@ -1091,5 +1187,7 @@ end BarrierFree
 #print axioms SlotData.IsNaturalTM.isNatural
 #print axioms BarrierFree.not_large
 #print axioms BarrierFree.not_barrierFree_of_algCost_oracle_independent
+#print axioms OCode.queryFree_embed
+#print axioms queryFree_eval_independent
 
 end SlotIIAtom
