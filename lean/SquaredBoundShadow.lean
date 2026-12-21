@@ -37,7 +37,10 @@ pair simultaneous-zero instance `cf4` with
 composition lemmas (`prec_right_query_empty`,
 `rfind_prec_right_query_empty`,
 `empty_rfind_comp_rfind_prec_eval`) with a kernel-structured
-proof of `empty_hitting_long`.
+proof of `empty_hitting_long`, and (loop sqbound_08) the
+coordinate representation lemma `eval_value_determined` for
+straight-line (prec/rfind'-free) codes via iterated unpair
+paths (`pathVal`, `coordDepth`, `straightB`).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized):
 the native theorems are exactly:
@@ -3016,6 +3019,195 @@ theorem empty_hitting_long :
   have hq : phiSum phiTrip 7 35 = 123 := by native_decide
   rwa [hq] at h
 
+/-! ## Coordinate representation for straight-line predicates
+
+`straightB cf` holds when `cf` contains no `prec`/`rfind'`
+constructors (leaves, `pair`, `comp` only). For such codes the
+empty-oracle output value depends only on iterated unpair
+coordinates of the input: `pathVal p j` applies a list of
+fst/snd unpair projections, and `coordDepth cf` bounds the path
+length needed (`left`/`right` need length 1, `comp` adds
+depths, `pair` takes max, other leaves need only the input
+itself). This is the representation lemma behind the
+coordinate-equation analysis of simultaneous hitting in
+loop_sqbound_08; prec/rfind' components are excluded (their
+values depend on search/iteration history, handled by the
+triangular composition lemmas of sqbound_07 for the specific
+shapes proved there). -/
+
+def pathVal : List Bool → Nat → Nat
+  | [], j => j
+  | true :: rest, j => pathVal rest j.unpair.1
+  | false :: rest, j => pathVal rest j.unpair.2
+
+def coordDepth : OCode → Nat
+  | .zero => 0
+  | .succ => 0
+  | .left => 1
+  | .right => 1
+  | .query => 0
+  | .pair cf cg => max (coordDepth cf) (coordDepth cg)
+  | .comp cf cg => coordDepth cf + coordDepth cg
+  | .prec cf cg => max (coordDepth cf) (coordDepth cg)
+  | .rfind' cf => coordDepth cf
+
+def straightB : OCode → Bool
+  | .zero => true
+  | .succ => true
+  | .left => true
+  | .right => true
+  | .query => true
+  | .pair cf cg => straightB cf && straightB cg
+  | .comp cf cg => straightB cf && straightB cg
+  | .prec _ _ => false
+  | .rfind' _ => false
+
+theorem eval_value_determined :
+    ∀ (cf : OCode), straightB cf = true →
+      ∀ (F j1 j2 y1 y2 q1 q2 : Nat),
+        OEvalnQ (fun _ => false) F cf j1 = some (y1, q1) →
+        OEvalnQ (fun _ => false) F cf j2 = some (y2, q2) →
+        (∀ p : List Bool, p.length ≤ coordDepth cf →
+          pathVal p j1 = pathVal p j2) → y1 = y2 := by
+  intro cf
+  induction cf with
+  | zero =>
+    intro _ F j1 j2 y1 y2 q1 q2 h1 h2 _
+    cases F with
+    | zero => simp [OEvalnQ] at h1
+    | succ F =>
+      by_cases hx1 : j1 ≤ F <;> by_cases hx2 : j2 ≤ F <;>
+        simp [OEvalnQ, hx1, hx2] at h1 h2
+      obtain ⟨rfl, -⟩ := h1
+      obtain ⟨rfl, -⟩ := h2
+      rfl
+  | succ =>
+    intro _ F j1 j2 y1 y2 q1 q2 h1 h2 hpaths
+    have hj : j1 = j2 := hpaths [] (by simp [coordDepth])
+    cases F with
+    | zero => simp [OEvalnQ] at h1
+    | succ F =>
+      by_cases hx1 : j1 ≤ F <;> by_cases hx2 : j2 ≤ F <;>
+        simp [OEvalnQ, hx1, hx2] at h1 h2
+      obtain ⟨rfl, -⟩ := h1
+      obtain ⟨rfl, -⟩ := h2
+      rw [hj]
+  | left =>
+    intro _ F j1 j2 y1 y2 q1 q2 h1 h2 hpaths
+    have hj := hpaths [true] (by simp [coordDepth])
+    cases F with
+    | zero => simp [OEvalnQ] at h1
+    | succ F =>
+      by_cases hx1 : j1 ≤ F <;> by_cases hx2 : j2 ≤ F <;>
+        simp [OEvalnQ, hx1, hx2] at h1 h2
+      obtain ⟨rfl, -⟩ := h1
+      obtain ⟨rfl, -⟩ := h2
+      exact hj
+  | right =>
+    intro _ F j1 j2 y1 y2 q1 q2 h1 h2 hpaths
+    have hj := hpaths [false] (by simp [coordDepth])
+    cases F with
+    | zero => simp [OEvalnQ] at h1
+    | succ F =>
+      by_cases hx1 : j1 ≤ F <;> by_cases hx2 : j2 ≤ F <;>
+        simp [OEvalnQ, hx1, hx2] at h1 h2
+      obtain ⟨rfl, -⟩ := h1
+      obtain ⟨rfl, -⟩ := h2
+      exact hj
+  | query =>
+    intro _ F j1 j2 y1 y2 q1 q2 h1 h2 _
+    cases F with
+    | zero => simp [OEvalnQ] at h1
+    | succ F =>
+      by_cases hx1 : j1 ≤ F <;> by_cases hx2 : j2 ≤ F <;>
+        simp [OEvalnQ, hx1, hx2] at h1 h2
+      obtain ⟨rfl, -⟩ := h1
+      obtain ⟨rfl, -⟩ := h2
+      rfl
+  | pair cf cg ihf ihg =>
+    intro hst F j1 j2 y1 y2 q1 q2 h1 h2 hpaths
+    simp only [straightB, Bool.and_eq_true] at hst
+    cases F with
+    | zero => simp [OEvalnQ] at h1
+    | succ F =>
+      by_cases hx1 : j1 ≤ F <;> by_cases hx2 : j2 ≤ F <;>
+        simp [OEvalnQ, hx1, hx2] at h1 h2
+      cases h1f : OEvalnQ (fun _ => false) (F + 1) cf j1 with
+      | none => simp [h1f] at h1
+      | some pf =>
+        obtain ⟨yf1, qf1⟩ := pf
+        cases h1g : OEvalnQ (fun _ => false) (F + 1) cg j1 with
+        | none => simp [h1f, h1g] at h1
+        | some pg =>
+          obtain ⟨yg1, qg1⟩ := pg
+          cases h2f : OEvalnQ (fun _ => false) (F + 1) cf j2 with
+          | none => simp [h2f] at h2
+          | some pf2 =>
+            obtain ⟨yf2, qf2⟩ := pf2
+            cases h2g : OEvalnQ (fun _ => false) (F + 1) cg j2 with
+            | none => simp [h2f, h2g] at h2
+            | some pg2 =>
+              obtain ⟨yg2, qg2⟩ := pg2
+              have heqf : yf1 = yf2 := ihf hst.1 (F + 1) j1 j2 yf1 yf2 qf1 qf2
+                h1f h2f (by
+                  intro p hp
+                  exact hpaths p (by simp [coordDepth] at hp ⊢; omega))
+              have heqg : yg1 = yg2 := ihg hst.2 (F + 1) j1 j2 yg1 yg2 qg1 qg2
+                h1g h2g (by
+                  intro p hp
+                  exact hpaths p (by simp [coordDepth] at hp ⊢; omega))
+              simp [OEvalnQ, hx1, hx2, h1f, h1g, h2f, h2g] at h1 h2
+              obtain ⟨h1y, -⟩ := h1
+              obtain ⟨h2y, -⟩ := h2
+              rw [← h1y, ← h2y, heqf, heqg]
+  | comp cf cg ihf ihg =>
+    intro hst F j1 j2 y1 y2 q1 q2 h1 h2 hpaths
+    simp only [straightB, Bool.and_eq_true] at hst
+    cases F with
+    | zero => simp [OEvalnQ] at h1
+    | succ F =>
+      by_cases hx1 : j1 ≤ F <;> by_cases hx2 : j2 ≤ F <;>
+        simp [OEvalnQ, hx1, hx2] at h1 h2
+      cases h1g : OEvalnQ (fun _ => false) (F + 1) cg j1 with
+      | none => simp [h1g] at h1
+      | some pg =>
+        obtain ⟨yg1, qg1⟩ := pg
+        cases h1f : OEvalnQ (fun _ => false) (F + 1) cf yg1 with
+        | none => simp [h1g, h1f] at h1
+        | some pf =>
+          obtain ⟨yf1, qf1⟩ := pf
+          cases h2g : OEvalnQ (fun _ => false) (F + 1) cg j2 with
+          | none => simp [h2g] at h2
+          | some pg2 =>
+            obtain ⟨yg2, qg2⟩ := pg2
+            cases h2f : OEvalnQ (fun _ => false) (F + 1) cf yg2 with
+            | none => simp [h2g, h2f] at h2
+            | some pf2 =>
+              obtain ⟨yf2, qf2⟩ := pf2
+              have heqg : yg1 = yg2 := ihg hst.2 (F + 1) j1 j2 yg1 yg2 qg1 qg2
+                h1g h2g (by
+                  intro p hp
+                  exact hpaths p (by simp [coordDepth] at hp ⊢; omega))
+              have heqf : yf1 = yf2 := ihf hst.1 (F + 1) yg1 yg2 yf1 yf2 qf1 qf2
+                h1f h2f (by
+                  intro p _
+                  rw [heqg])
+              simp [OEvalnQ, hx1, hx2, h1g, h1f, h2g, h2f] at h1 h2
+              obtain ⟨h1y, -⟩ := h1
+              obtain ⟨h2y, -⟩ := h2
+              rw [← h1y, ← h2y, heqf]
+  | prec cf cg _ _ =>
+    intro hst
+    simp [straightB] at hst
+  | rfind' cf _ =>
+    intro hst
+    simp [straightB] at hst
+
+theorem coordDepth_pair_le (cf cg : OCode) :
+    coordDepth cf ≤ coordDepth (.pair cf cg) ∧
+    coordDepth cg ≤ coordDepth (.pair cf cg) := by
+  simp [coordDepth]
+
 #print axioms query_bound
 #print axioms tmCost_query_bound
 #print axioms conjBound_false_sq1
@@ -3059,5 +3251,8 @@ theorem empty_hitting_long :
 #print axioms comp_rfind_prec_right_eval
 #print axioms empty_rfind_comp_rfind_prec_eval
 #print axioms empty_hitting_long
+
+#print axioms eval_value_determined
+#print axioms coordDepth_pair_le
 
 end SquaredBoundShadow
