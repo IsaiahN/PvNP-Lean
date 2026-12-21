@@ -55,14 +55,19 @@ not transition systems; RR constructivity at TM grade).</p>
 
 <h2>Gaps that remain</h2>
 <ul>
-<li><strong>GAP_CLAUSE3 (sub-gap, narrowed v5)</strong> — §11 adds a
+<li><strong>GAP_CLAUSE3 (sub-gap, narrowed v5+v6)</strong> — §11 adds a
 fuel-bounded oracle evaluation over codes (<code>OCode</code>,
 <code>OEvalnQ</code> mirroring Mathlib <code>evaln</code> plus a
 <code>query</code> constructor, query counting, <code>tmCost</code>,
 <code>Clocked</code>) with the transfer lemma
 <code>embed_eval_independent</code> (query-free codes are
-oracle-independent). Still open: tape-TM transition systems proper,
-and RR constructivity proved for a specific clocked checker.</li>
+oracle-independent). §13 bridges to real multi-stack TM transitions via
+FormalPapers (<code>BoolOracleFinTM2</code>, already a pinned dependency):
+query-free TM2 machines are oracle-independent
+(<code>TM2QueryFree.step_independent</code>), clocked TM2 output is
+monotone (<code>TM2ClockedIn.mono</code>). Still open: an RR-constructive
+checker machine for a filler property (behind GAP_REAL_PPT), and query
+counting inside a TM2 statement.</li>
 <li><strong>GAP_REAL_PPT</strong> — narrowed (v5 §12): any
 <code>BarrierFree</code> slot must have genuinely non-factoring
 algebraic access (<code>barrierFree_requires_nonfactoring_algebraic_access</code>,

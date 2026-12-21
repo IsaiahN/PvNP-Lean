@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 import Mathlib.Computability.PartrecCode
+import PaperLib.Computability.CountingComplexity.Oracle
 
 /-!
 # Slot (ii) Atom (v4) — full kernel grade, no toy instance
@@ -12,9 +13,10 @@ means, for this file:
 * every theorem is proved from the structure fields alone, for an
   arbitrary slot satisfying them, and axiom-audited below (0 `sorryAx`
   everywhere; §§0-10 core theorems: no axioms or `propext` only;
-  §§11-12 evaluation/transfer lemmas: the project-standard trio
+  §§11-13 evaluation/transfer lemmas: the project-standard trio
   `[propext, Classical.choice, Quot.sound]`, inherited from the
-  equation lemmas of the fuel-recursive evaluator);
+  equation lemmas of the fuel-recursive evaluator and the FormalPapers
+  TM2 bridge);
 * anti-trivialization fields (two distinct algorithms, nonconstant
   cost) are part of the structure, so the constant-cost and
   empty/singleton tricks cannot instantiate it;
@@ -720,6 +722,156 @@ theorem tm_code_all :
 
 end TMBarrierSlot
 
+/-! ## 13. New pass: further necessity, and the FormalPapers TM2 bridge
+
+Two more necessity results narrowing any filler, then the TM-transition
+bridge this pass found in-tree: DeepMind FormalPapers (already a pinned
+dependency of this project) defines multi-stack oracle Turing machines
+(`Turing.BoolOracleFinTM2`) with polynomial-time oracle classes. A
+machine all of whose statements are query-free is oracle-independent at
+transition grade: its `step` does not depend on the oracle. This is the
+tape-machine analogue of §11's `embed_eval_independent`, now over real
+TM2 configurations, and it closes the "no oracle TM model exists in
+Lean" part of GAP_CLAUSE3 by import: the model exists in-tree. What
+remains at TM grade is exhibit-specific: an RR-constructive checker
+machine for a filler property, and the filler itself. -/
+
+namespace SlotData
+
+variable (S : SlotData)
+
+/-- Usefulness is the `universalProof` field, so naturality of a slot
+reduces to largeness alone. -/
+theorem isNatural_iff_large : S.IsNatural ↔ S.Large :=
+  ⟨fun h => h.1, fun h => ⟨h, S.universalProof⟩⟩
+
+end SlotData
+
+namespace BarrierFree
+
+variable {S : OracleSlot}
+
+/-- Necessity: a barrier-free slot's Boolean-oracle cost must genuinely
+depend on the oracle. Oracle-independent costs relativize, by
+`universalProof` at the empty oracle. -/
+theorem requires_oracle_dependent_cost (h : BarrierFree S) :
+    ∃ (O : S.Alg → Bool) (A : S.Alg), S.costO O A ≠ S.cost A := by
+  obtain ⟨O, A, hfalse⟩ := h.breakRel
+  refine ⟨O, A, ?_⟩
+  intro heq
+  rw [heq] at hfalse
+  have htrue := S.universalProof A
+  rw [hfalse] at htrue
+  exact Bool.false_ne_true htrue
+
+end BarrierFree
+
+/-- Syntactic query-freeness of a FormalPapers oracle-TM statement. -/
+def stmtQueryFree {K : Type} {Γ : K → Type} {Λ σ : Type} {kq : K} :
+    Turing.OracleTM2.Stmt Γ Λ σ kq → Bool
+  | .push _ _ q => stmtQueryFree q
+  | .peek _ _ q => stmtQueryFree q
+  | .pop _ _ q => stmtQueryFree q
+  | .load _ q => stmtQueryFree q
+  | .branch _ q₁ q₂ => stmtQueryFree q₁ && stmtQueryFree q₂
+  | .goto _ => true
+  | .halt => true
+  | .query _ _ => false
+
+theorem stepAux_independent_of_queryFree {K : Type} [DecidableEq K]
+    {Γ : K → Type} {Λ σ : Type} {kq : K} (qA : Γ kq ≃ Bool) :
+    ∀ (s : Turing.OracleTM2.Stmt Γ Λ σ kq), stmtQueryFree s = true →
+      ∀ (O1 O2 : List Bool → Bool) (v : σ) (S : ∀ k, List (Γ k)),
+        Turing.OracleTM2.stepAux O1 qA s v S
+          = Turing.OracleTM2.stepAux O2 qA s v S := by
+  intro s
+  induction s with
+  | push k f q ih =>
+    intro h O1 O2 v S
+    have hq : stmtQueryFree q = true := by simpa [stmtQueryFree] using h
+    simp only [Turing.OracleTM2.stepAux_push]
+    exact ih hq O1 O2 v _
+  | peek k f q ih =>
+    intro h O1 O2 v S
+    have hq : stmtQueryFree q = true := by simpa [stmtQueryFree] using h
+    simp only [Turing.OracleTM2.stepAux_peek]
+    exact ih hq O1 O2 _ _
+  | pop k f q ih =>
+    intro h O1 O2 v S
+    have hq : stmtQueryFree q = true := by simpa [stmtQueryFree] using h
+    simp only [Turing.OracleTM2.stepAux_pop]
+    exact ih hq O1 O2 _ _
+  | load a q ih =>
+    intro h O1 O2 v S
+    have hq : stmtQueryFree q = true := by simpa [stmtQueryFree] using h
+    simp only [Turing.OracleTM2.stepAux_load]
+    exact ih hq O1 O2 _ _
+  | branch c q₁ q₂ ih₁ ih₂ =>
+    intro h O1 O2 v S
+    have h12 : stmtQueryFree q₁ = true ∧ stmtQueryFree q₂ = true := by
+      simpa [stmtQueryFree] using h
+    simp only [Turing.OracleTM2.stepAux_branch]
+    cases hc : c v <;> simp [ih₁ h12.1 O1 O2 v S, ih₂ h12.2 O1 O2 v S]
+  | goto l =>
+    intro _ O1 O2 v S
+    simp only [Turing.OracleTM2.stepAux_goto]
+  | halt =>
+    intro _ O1 O2 v S
+    simp only [Turing.OracleTM2.stepAux_halt]
+  | query f q ih =>
+    intro h
+    simp [stmtQueryFree] at h
+
+/-- A FormalPapers oracle machine all of whose statements are
+query-free does not query its oracle. -/
+def TM2QueryFree (tm : Turing.BoolOracleFinTM2) : Prop :=
+  ∀ l, stmtQueryFree (tm.m l) = true
+
+theorem TM2QueryFree.step_independent {tm : Turing.BoolOracleFinTM2}
+    (htm : TM2QueryFree tm) (O1 O2 : List Bool → Bool) (cfg : tm.Cfg) :
+    tm.step O1 cfg = tm.step O2 cfg := by
+  cases cfg with
+  | mk l v S =>
+    cases l with
+    | none => rfl
+    | some l =>
+      simp only [Turing.BoolOracleFinTM2.step_def,
+        Turing.OracleTM2.step_some]
+      congr 1
+      exact stepAux_independent_of_queryFree tm.queryAlpha (tm.m l)
+        (htm l) O1 O2 v S
+
+/-- Clocked output at TM2 grade, via FormalPapers' `EvalsToInTime`
+budget. This is the TM-grade `Clocked` of §11, over real multi-stack
+configurations: RR constructivity for a filler would be a machine
+witnessing this predicate for the violator property. -/
+def TM2ClockedIn (tm : Turing.BoolOracleFinTM2) (O : List Bool → Bool)
+    (L : List (tm.Γ tm.k₀)) (t : Nat) : Prop :=
+  ∃ L' : List (tm.Γ tm.k₁),
+    Nonempty (Turing.BoolOracleTM2OutputsInTime O tm L (some L') t)
+
+theorem TM2ClockedIn.mono {tm : Turing.BoolOracleFinTM2}
+    {O : List Bool → Bool} {L : List (tm.Γ tm.k₀)} {t₁ t₂ : Nat}
+    (h : TM2ClockedIn tm O L t₁) (hle : t₁ ≤ t₂) :
+    TM2ClockedIn tm O L t₂ := by
+  obtain ⟨L', ⟨hO⟩⟩ := h
+  exact ⟨L', ⟨hO.mono hle⟩⟩
+
+/-- Query-free TM2 machines are clocked-oracle-independent: clocking at
+any budget transfers across oracles with the same output. -/
+theorem TM2QueryFree.clockedIn_transfer {tm : Turing.BoolOracleFinTM2}
+    (htm : TM2QueryFree tm) (O1 O2 : List Bool → Bool)
+    (L : List (tm.Γ tm.k₀)) (t : Nat) :
+    TM2ClockedIn tm O1 L t → TM2ClockedIn tm O2 L t := by
+  intro h
+  obtain ⟨L', ⟨hO⟩⟩ := h
+  refine ⟨L', ⟨?_⟩⟩
+  have hstep : tm.step O1 = tm.step O2 :=
+    funext fun cfg => htm.step_independent O1 O2 cfg
+  unfold Turing.BoolOracleTM2OutputsInTime at hO ⊢
+  rw [hstep] at hO
+  exact hO
+
 /-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-12 standard trio - see header) -/
 
 #print axioms SlotData.slotII_all
@@ -741,5 +893,11 @@ end TMBarrierSlot
 #print axioms clocked_query
 #print axioms barrierFree_requires_nonfactoring_algebraic_access
 #print axioms TMBarrierSlot.tm_code_all
+#print axioms SlotData.isNatural_iff_large
+#print axioms BarrierFree.requires_oracle_dependent_cost
+#print axioms stepAux_independent_of_queryFree
+#print axioms TM2QueryFree.step_independent
+#print axioms TM2ClockedIn.mono
+#print axioms TM2QueryFree.clockedIn_transfer
 
 end SlotIIAtom
