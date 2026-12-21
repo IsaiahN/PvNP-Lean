@@ -55,7 +55,7 @@ not transition systems; RR constructivity at TM grade).</p>
 
 <h2>Gaps that remain</h2>
 <ul>
-<li><strong>GAP_CLAUSE3 (sub-gap, narrowed v5+v6)</strong> — §11 adds a
+<li><strong>GAP_CLAUSE3 (sub-gap, narrowed v5-v7)</strong> — §11 adds a
 fuel-bounded oracle evaluation over codes (<code>OCode</code>,
 <code>OEvalnQ</code> mirroring Mathlib <code>evaln</code> plus a
 <code>query</code> constructor, query counting, <code>tmCost</code>,
@@ -65,16 +65,21 @@ oracle-independent). §13 bridges to real multi-stack TM transitions via
 FormalPapers (<code>BoolOracleFinTM2</code>, already a pinned dependency):
 query-free TM2 machines are oracle-independent
 (<code>TM2QueryFree.step_independent</code>), clocked TM2 output is
-monotone (<code>TM2ClockedIn.mono</code>). Still open: an RR-constructive
-checker machine for a filler property (behind GAP_REAL_PPT), and query
-counting inside a TM2 statement.</li>
-<li><strong>GAP_REAL_PPT</strong> — narrowed (v5 §12): any
+monotone (<code>TM2ClockedIn.mono</code>). §14 adds query counting inside
+a TM2 statement (<code>stepAuxQ</code> with projection theorem
+<code>tmStepQ_fst</code> to the real <code>step</code>) and the TM-grade
+constructivity predicate <code>TMConstructive</code>. Still open: a
+simulation theorem between the §11 code evaluator and TM2 execution,
+and an RR-constructive checker machine for a filler property (behind
+GAP_REAL_PPT).</li>
+<li><strong>GAP_REAL_PPT</strong> — narrowed (v5 §12, v7 §14): any
 <code>BarrierFree</code> slot must have genuinely non-factoring
-algebraic access (<code>barrierFree_requires_nonfactoring_algebraic_access</code>,
-proved), and the filler is restated at TM grade as one
-<code>TMBarrierSlot</code> over <code>OCode × Nat</code>
-(<code>TMBarrierSlot.tm_code_all</code>). Existence of that data is
-the RUN 1556/1607 kernel-build gap, unchanged and unclaimed.</li>
+algebraic access (proved), genuinely oracle-dependent Boolean cost
+(proved), a non-large violator property (proved), and the filler is
+restated at TM grade as one <code>TMBarrierSlot</code> over
+<code>OCode × Nat</code> (<code>TMBarrierSlot.tm_code_all</code>).
+Existence of that data is the RUN 1556/1607 kernel-build gap,
+unchanged and unclaimed.</li>
 </ul>
 </body>
 </html>

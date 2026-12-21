@@ -872,7 +872,193 @@ theorem TM2QueryFree.clockedIn_transfer {tm : Turing.BoolOracleFinTM2}
   rw [hstep] at hO
   exact hO
 
-/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-12 standard trio - see header) -/
+/-! ## 14. Second new pass: TM2 query counting, TM constructivity, more bounds
+
+(a) Query counting inside a TM2 statement: `stepAuxQ` mirrors
+FormalPapers' `stepAux` clause for clause, additionally counting
+`query` nodes executed. Projection theorem: its first component is
+exactly their `stepAux`. Query-free statements count zero. This closes
+the "actions currency at TM2 grade is behavior-level" residue at
+statement grade; whole-machine simulation between §11 `OEvalnQ` and
+TM2 `step` (prec/rfind recursion vs goto loops) remains named below.
+
+(b) RR constructivity at code grade: `TMConstructive` asks for an
+`OCode` checker with a fuel bound deciding `Qb`. No filler is claimed
+to satisfy it; the predicate is the precise obligation a filler must
+meet, replacing §9's Bool-valued placeholder.
+
+(c) Two more bounds on any filler: barrier-free slots are not large
+(`BarrierFree.not_large`, via `isNatural_iff_large`), and no slot whose
+algebraic cost ignores its oracle can be barrier-free. -/
+
+/-- Instrumented statement execution: mirrors `OracleTM2.stepAux`,
+counting executed `query` nodes in the second component. -/
+def stepAuxQ {K : Type} [DecidableEq K] {Γ : K → Type} {Λ σ : Type} {kq : K}
+    (O : List Bool → Bool) (qA : Γ kq ≃ Bool) :
+    ∀ (s : Turing.OracleTM2.Stmt Γ Λ σ kq) (v : σ) (S : ∀ k, List (Γ k)),
+      Turing.TM2.Cfg Γ Λ σ × Nat
+  | .push k f q, v, S =>
+      stepAuxQ O qA q v (Function.update S k (f v :: S k))
+  | .peek k f q, v, S => stepAuxQ O qA q (f v (S k).head?) S
+  | .pop k f q, v, S =>
+      stepAuxQ O qA q (f v (S k).head?) (Function.update S k (S k).tail)
+  | .load a q, v, S => stepAuxQ O qA q (a v) S
+  | .branch c q₁ q₂, v, S =>
+      cond (c v) (stepAuxQ O qA q₁ v S) (stepAuxQ O qA q₂ v S)
+  | .goto l, v, S => (⟨some (l v), v, S⟩, 0)
+  | .halt, v, S => (⟨none, v, S⟩, 0)
+  | .query f q, v, S =>
+      let (cfg, n) := stepAuxQ O qA q (f v (O ((S kq).map qA))) S
+      (cfg, n + 1)
+
+theorem stepAuxQ_fst {K : Type} [DecidableEq K] {Γ : K → Type} {Λ σ : Type}
+    {kq : K} (qA : Γ kq ≃ Bool) :
+    ∀ (s : Turing.OracleTM2.Stmt Γ Λ σ kq) (O : List Bool → Bool) (v : σ)
+      (S : ∀ k, List (Γ k)),
+      (stepAuxQ O qA s v S).1 = Turing.OracleTM2.stepAux O qA s v S := by
+  intro s
+  induction s with
+  | push k f q ih =>
+    intro O v S
+    simp only [stepAuxQ, Turing.OracleTM2.stepAux_push, ih]
+  | peek k f q ih =>
+    intro O v S
+    simp only [stepAuxQ, Turing.OracleTM2.stepAux_peek, ih]
+  | pop k f q ih =>
+    intro O v S
+    simp only [stepAuxQ, Turing.OracleTM2.stepAux_pop, ih]
+  | load a q ih =>
+    intro O v S
+    simp only [stepAuxQ, Turing.OracleTM2.stepAux_load, ih]
+  | branch c q₁ q₂ ih₁ ih₂ =>
+    intro O v S
+    simp only [stepAuxQ, Turing.OracleTM2.stepAux_branch]
+    cases hc : c v <;> simp [hc, ih₁, ih₂]
+  | goto l =>
+    intro O v S
+    simp only [stepAuxQ, Turing.OracleTM2.stepAux_goto]
+  | halt =>
+    intro O v S
+    simp only [stepAuxQ, Turing.OracleTM2.stepAux_halt]
+  | query f q ih =>
+    intro O v S
+    simp only [stepAuxQ, Turing.OracleTM2.stepAux_query, ih]
+
+theorem stepAuxQ_count_zero_of_queryFree {K : Type} [DecidableEq K]
+    {Γ : K → Type} {Λ σ : Type} {kq : K} (qA : Γ kq ≃ Bool) :
+    ∀ (s : Turing.OracleTM2.Stmt Γ Λ σ kq), stmtQueryFree s = true →
+      ∀ (O : List Bool → Bool) (v : σ) (S : ∀ k, List (Γ k)),
+        (stepAuxQ O qA s v S).2 = 0 := by
+  intro s
+  induction s with
+  | push k f q ih =>
+    intro h O v S
+    have hq : stmtQueryFree q = true := by simpa [stmtQueryFree] using h
+    simp only [stepAuxQ]
+    exact ih hq O v _
+  | peek k f q ih =>
+    intro h O v S
+    have hq : stmtQueryFree q = true := by simpa [stmtQueryFree] using h
+    simp only [stepAuxQ]
+    exact ih hq O _ _
+  | pop k f q ih =>
+    intro h O v S
+    have hq : stmtQueryFree q = true := by simpa [stmtQueryFree] using h
+    simp only [stepAuxQ]
+    exact ih hq O _ _
+  | load a q ih =>
+    intro h O v S
+    have hq : stmtQueryFree q = true := by simpa [stmtQueryFree] using h
+    simp only [stepAuxQ]
+    exact ih hq O _ _
+  | branch c q₁ q₂ ih₁ ih₂ =>
+    intro h O v S
+    have h12 : stmtQueryFree q₁ = true ∧ stmtQueryFree q₂ = true := by
+      simpa [stmtQueryFree] using h
+    simp only [stepAuxQ]
+    cases hc : c v <;> simp [hc, ih₁ h12.1 O v S, ih₂ h12.2 O v S]
+  | goto l =>
+    intro _ O v S
+    simp only [stepAuxQ]
+  | halt =>
+    intro _ O v S
+    simp only [stepAuxQ]
+  | query f q ih =>
+    intro h
+    simp [stmtQueryFree] at h
+
+/-- One TM2 machine step with query count, via `stepAuxQ`. -/
+def tmStepQ (tm : Turing.BoolOracleFinTM2) (O : List Bool → Bool)
+    (cfg : tm.Cfg) : Option (tm.Cfg × Nat) :=
+  match cfg with
+  | ⟨none, _, _⟩ => none
+  | ⟨some l, v, S⟩ => some (stepAuxQ O tm.queryAlpha (tm.m l) v S)
+
+theorem tmStepQ_fst (tm : Turing.BoolOracleFinTM2) (O : List Bool → Bool)
+    (cfg : tm.Cfg) :
+    (tmStepQ tm O cfg).map Prod.fst = tm.step O cfg := by
+  cases cfg with
+  | mk l v S =>
+    cases l with
+    | none => rfl
+    | some l =>
+      simp only [tmStepQ, Turing.BoolOracleFinTM2.step_def,
+        Turing.OracleTM2.step_some, Option.map_some, stepAuxQ_fst]
+
+/-- RR constructivity at code grade (§11 evaluator): an `OCode` checker
+with a fuel bound deciding `Qb` on every cost. The obligation a filler
+must meet; no instance is claimed. -/
+def TMConstructive (S : SlotData) : Prop :=
+  ∃ (chk : OCode) (bound : Cost → Nat), ∀ c : Cost, ∃ (out q : Nat),
+    OEvalnQ (fun _ => false) (bound c) chk (Nat.pair c.1 c.2) = some (out, q)
+      ∧ (out = 0 ↔ S.Qb c = true)
+
+namespace SlotData
+
+variable (S : SlotData)
+
+/-- TM-grade naturality: largeness + TM constructivity + usefulness. -/
+def IsNaturalTM : Prop :=
+  S.Large ∧ TMConstructive S ∧ ∀ A : S.Alg, S.Qb (S.cost A) = true
+
+theorem IsNaturalTM.isNatural (h : S.IsNaturalTM) : S.IsNatural :=
+  ⟨h.1, h.2.2⟩
+
+theorem not_isNaturalTM_of_not_large (h : ¬ S.Large) : ¬ S.IsNaturalTM :=
+  fun hTM => h hTM.1
+
+end SlotData
+
+namespace BarrierFree
+
+variable {S : OracleSlot}
+
+/-- Bound: a barrier-free slot's violator property is not large. -/
+theorem not_large (h : BarrierFree S) : ¬ S.toSlotData.Large := by
+  intro hLarge
+  exact h.nonNatural (S.toSlotData.isNatural_iff_large.mpr hLarge)
+
+/-- Impossibility bound: no barrier-free slot has oracle-independent
+algebraic cost. Any filler must query its algebraic oracle essentially. -/
+theorem not_barrierFree_of_algCost_oracle_independent
+    (hindep : ∀ (Atild : S.Alg → Int) (A : S.Alg),
+      S.costA Atild A = S.costA (fun _ => 0) A) :
+    ¬ BarrierFree S := by
+  intro h
+  obtain ⟨Atild, A, _hagree, hbreak⟩ := h.breakAlg
+  rw [hindep Atild A] at hbreak
+  have hemp : (fun a : S.Alg => if (fun _ => false) a then (1 : Int) else 0)
+      = (fun _ : S.Alg => (0 : Int)) := funext fun (a : S.Alg) => rfl
+  have hbool := S.costA_bool (fun _ => false) A
+  rw [hemp] at hbool
+  rw [hbool, S.costO_empty A] at hbreak
+  have htrue := S.universalProof A
+  rw [hbreak] at htrue
+  exact Bool.false_ne_true htrue
+
+end BarrierFree
+
+/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-14 standard trio - see header) -/
 
 #print axioms SlotData.slotII_all
 #print axioms SlotData.f_not_in_cost_range
@@ -899,5 +1085,11 @@ theorem TM2QueryFree.clockedIn_transfer {tm : Turing.BoolOracleFinTM2}
 #print axioms TM2QueryFree.step_independent
 #print axioms TM2ClockedIn.mono
 #print axioms TM2QueryFree.clockedIn_transfer
+#print axioms stepAuxQ_fst
+#print axioms stepAuxQ_count_zero_of_queryFree
+#print axioms tmStepQ_fst
+#print axioms SlotData.IsNaturalTM.isNatural
+#print axioms BarrierFree.not_large
+#print axioms BarrierFree.not_barrierFree_of_algCost_oracle_independent
 
 end SlotIIAtom
