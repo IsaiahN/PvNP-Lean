@@ -2195,6 +2195,339 @@ theorem gated_empty :
   rw [← costB_eq_tmCost]; native_decide
 
 
+/-! ## Path A item 2 (loop_collapse_06): Out0 function and spine-depth guard
+
+`out0Val c x F` is the empty-oracle output value, read off the
+evalB replica (fuel-indexed; on failed evaluations it defaults
+to x, and the spec lemma only applies to successful ones). This
+formalizes Out0 as a function. A uniform polynomial bound on
+out0Val in x does not exist (pair nesting squares outputs:
+iterated pair(succ,succ) gives ~x^(2^depth)), so the usable
+bounds are the positional guard bounds of loop_collapse_05.
+
+`sdSpine` is prec depth along the spine (through cg of prec and
+comp, through predicates of rfind', max over pair components).
+The guard lemma bounds the second unpair component at a
+successful evaluation by iterated square roots of the fuel:
+(m-1)^(2^(d-1)) <= 2^(2^(d-1)) * (sqrt(sqrt F)+2) for spine
+depth d >= 1. Proof: spine_prec_eval_strong extracts a prec
+evaluation at the same second component with full spine depth;
+at a prec node the cg sub-evaluation at pred=m-1 has second
+component pair(m-1,i) >= (m-1)^2, and induction on code through
+cg applies. -/
+
+def out0Val (c : OCode) (x F : Nat) : Nat :=
+  match evalB (fun _ => false) (F + codeSize c + 1) F c x with
+  | some (y, _) => y
+  | none => x
+
+theorem out0Val_spec (c : OCode) (x F y q : Nat)
+    (h : OEvalnQ (fun _ => false) F c x = some (y, q)) :
+    y = out0Val c x F := by
+  have h2 : evalB (fun _ => false) (F + codeSize c + 1) F c x
+      = some (y, q) := by
+    rw [evalB_eq_OEvalnQ _ _ _ _ _ (by omega)]
+    exact h
+  simp [out0Val, h2]
+
+def sdSpine : OCode → Nat
+  | .prec _ cg => 1 + sdSpine cg
+  | .pair cf cg => max (sdSpine cf) (sdSpine cg)
+  | .comp _ cg => sdSpine cg
+  | .rfind' cf => sdSpine cf
+  | _ => 0
+
+theorem sdSpine_pos_iff_spine (c : OCode) :
+    precSpine c = true ↔ 1 ≤ sdSpine c := by
+  induction c with
+  | zero => simp [precSpine, sdSpine]
+  | succ => simp [precSpine, sdSpine]
+  | left => simp [precSpine, sdSpine]
+  | right => simp [precSpine, sdSpine]
+  | query => simp [precSpine, sdSpine]
+  | pair cf cg ih1 ih2 =>
+    simp only [precSpine, sdSpine, Bool.or_eq_true, ih1, ih2]
+    omega
+  | comp cf cg ih1 ih2 =>
+    simp [precSpine, sdSpine, ih2]
+  | prec cf cg ih1 ih2 =>
+    simp [precSpine, sdSpine]
+  | rfind' cf ih =>
+    simp [precSpine, sdSpine, ih]
+
+theorem spine_prec_eval_strong : ∀ (cf : OCode), precSpine cf = true →
+    ∀ (O : Nat → Bool) (F z y q : Nat),
+      OEvalnQ O F cf z = some (y, q) →
+      ∃ (a' m' : Nat) (cf1 cg1 : OCode) (y' q' : Nat),
+        m' = z.unpair.2 ∧ sdSpine (.prec cf1 cg1) = sdSpine cf ∧
+        OEvalnQ O F (.prec cf1 cg1) (Nat.pair a' m') = some (y', q') := by
+  intro cf
+  induction cf with
+  | zero => intro h; simp [precSpine] at h
+  | succ => intro h; simp [precSpine] at h
+  | left => intro h; simp [precSpine] at h
+  | right => intro h; simp [precSpine] at h
+  | query => intro h; simp [precSpine] at h
+  | pair cf1 cf2 ih1 ih2 =>
+    intro hsp O F z y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : z ≤ F
+      · cases hf : OEvalnQ O (F + 1) cf1 z with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          obtain ⟨y1, q1⟩ := pf
+          cases hg : OEvalnQ O (F + 1) cf2 z with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨y2, q2⟩ := pg
+            by_cases hle : sdSpine cf2 ≤ sdSpine cf1
+            · have h1 : precSpine cf1 = true :=
+                (sdSpine_pos_iff_spine cf1).mpr (by
+                  have hpos : 1 ≤ sdSpine (.pair cf1 cf2) :=
+                    (sdSpine_pos_iff_spine _).mp hsp
+                  simp only [sdSpine] at hpos
+                  omega)
+              obtain ⟨a', m', c1, c2, y', q', hm', hsd, hev⟩ :=
+                ih1 h1 O (F + 1) z y1 q1 hf
+              refine ⟨a', m', c1, c2, y', q', hm', ?_, hev⟩
+              rw [hsd]
+              simp [sdSpine, hle]
+            · have hle2 : sdSpine cf1 ≤ sdSpine cf2 := by omega
+              have h2 : precSpine cf2 = true :=
+                (sdSpine_pos_iff_spine cf2).mpr (by
+                  have hpos : 1 ≤ sdSpine (.pair cf1 cf2) :=
+                    (sdSpine_pos_iff_spine _).mp hsp
+                  simp only [sdSpine] at hpos
+                  omega)
+              obtain ⟨a', m', c1, c2, y', q', hm', hsd, hev⟩ :=
+                ih2 h2 O (F + 1) z y2 q2 hg
+              refine ⟨a', m', c1, c2, y', q', hm', ?_, hev⟩
+              rw [hsd]
+              simp [sdSpine, hle2]
+      · simp [OEvalnQ, hx] at h
+  | comp cf1 cf2 ih1 ih2 =>
+    intro hsp O F z y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : z ≤ F
+      · cases hg : OEvalnQ O (F + 1) cf2 z with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ O (F + 1) cf1 yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            obtain ⟨a', m', c1, c2, y', q', hm', hsd, hev⟩ :=
+              ih2 hsp O (F + 1) z yg qg hg
+            exact ⟨a', m', c1, c2, y', q', hm', hsd, hev⟩
+      · simp [OEvalnQ, hx] at h
+  | prec cf1 cg1 ih1 ih2 =>
+    intro hsp O F z y q h
+    refine ⟨z.unpair.1, z.unpair.2, cf1, cg1, y, q, rfl, rfl, ?_⟩
+    rw [Nat.pair_unpair]
+    exact h
+  | rfind' cf ih =>
+    intro hsp O F z y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = z :=
+        ⟨z.unpair.1, z.unpair.2, Nat.pair_unpair z⟩
+      have hm2 : (Nat.pair a m).unpair.2 = m := by
+        rw [Nat.unpair_pair]
+      by_cases hx : Nat.pair a m ≤ F
+      · cases hf : OEvalnQ O (F + 1) cf (Nat.pair a m) with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          obtain ⟨yv, qx⟩ := pf
+          obtain ⟨a', m', c1, c2, y', q', hm', hsd, hev⟩ :=
+            ih hsp O (F + 1) (Nat.pair a m) yv qx hf
+          exact ⟨a', m', c1, c2, y', q', hm', hsd, hev⟩
+      · simp [OEvalnQ, hx] at h
+
+theorem spine_depth_guard : ∀ (c : OCode) (d F x y q : Nat),
+    sdSpine c = d → 1 ≤ d →
+    OEvalnQ (fun _ => false) F c x = some (y, q) →
+    (x.unpair.2 - 1) ^ (2 ^ (d - 1)) ≤ 2 ^ (2 ^ (d - 1)) * (Nat.sqrt (Nat.sqrt F) + 2) := by
+  intro c
+  induction c with
+  | zero => intro d F x y q hd hd1 h; simp [sdSpine] at hd; omega
+  | succ => intro d F x y q hd hd1 h; simp [sdSpine] at hd; omega
+  | left => intro d F x y q hd hd1 h; simp [sdSpine] at hd; omega
+  | right => intro d F x y q hd hd1 h; simp [sdSpine] at hd; omega
+  | query => intro d F x y q hd hd1 h; simp [sdSpine] at hd; omega
+  | pair cf1 cf2 ih1 ih2 =>
+    intro d F x y q hd hd1 h
+    have hdmax : max (sdSpine cf1) (sdSpine cf2) = d := hd
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : x ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf1 x with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          obtain ⟨y1, q1⟩ := pf
+          cases hg : OEvalnQ (fun _ => false) (F + 1) cf2 x with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨y2, q2⟩ := pg
+            by_cases hle : sdSpine cf2 ≤ sdSpine cf1
+            · have hmax : sdSpine cf1 = d := by
+                simp only [sdSpine, Nat.max_eq_left hle] at hdmax
+                exact hdmax
+              exact ih1 d _ _ _ _ hmax hd1 hf
+            · have hmax : sdSpine cf2 = d := by
+                have hle2 : sdSpine cf1 ≤ sdSpine cf2 := by omega
+                simp only [sdSpine, Nat.max_eq_right hle2] at hdmax
+                exact hdmax
+              exact ih2 d _ _ _ _ hmax hd1 hg
+      · simp [OEvalnQ, hx] at h
+  | comp cf1 cf2 ih1 ih2 =>
+    intro d F x y q hd hd1 h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : x ≤ F
+      · cases hg : OEvalnQ (fun _ => false) (F + 1) cf2 x with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf1 yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            exact ih2 d _ _ _ _ hd hd1 hg
+      · simp [OEvalnQ, hx] at h
+  | prec cf1 cg1 ih1 ih2 =>
+    intro d F x y q hd hd1 h
+    obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+      ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+    have hm2 : (Nat.pair a m).unpair.2 = m := by
+      rw [Nat.unpair_pair]
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : Nat.pair a m ≤ F
+      · by_cases hcg : 1 ≤ sdSpine cg1
+        · -- depth at least 2: use cg sub-evaluation at pred = m-1
+          have hd' : d = sdSpine cg1 + 1 := by
+            simp only [sdSpine] at hd
+            omega
+          cases m with
+          | zero =>
+            simp
+          | succ m =>
+            cases hf : OEvalnQ (fun _ => false) (F + 1) cf1 a with
+            | none => simp [OEvalnQ, hx, hf] at h
+            | some pf =>
+              obtain ⟨yf, qb⟩ := pf
+              cases hrec : OEvalnQ (fun _ => false) F (.prec cf1 cg1)
+                  (Nat.pair a m) with
+              | none => simp [OEvalnQ, hx, hf, hrec] at h
+              | some pr =>
+                obtain ⟨i, qi⟩ := pr
+                cases hg : OEvalnQ (fun _ => false) (F + 1) cg1
+                    (Nat.pair a (Nat.pair m i)) with
+                | none => simp [OEvalnQ, hx, hf, hrec, hg] at h
+                | some pg =>
+                  obtain ⟨z, qz⟩ := pg
+                  have hig : (Nat.pair a (Nat.pair m i)).unpair.2 - 1
+                      = Nat.pair m i - 1 := by
+                    rw [Nat.unpair_pair]
+                  have hguard := ih2 (sdSpine cg1) _ _ _ _ rfl hcg hg
+                  have hpairge : m * m ≤ Nat.pair m i := sq_le_pair_left m i
+                  have hstep : (m * m - 1) ^ (2 ^ (sdSpine cg1 - 1))
+                      ≤ 2 ^ (2 ^ (sdSpine cg1 - 1))
+                        * (Nat.sqrt (Nat.sqrt (F + 1)) + 2) := by
+                    have hle1 : m * m - 1 ≤ Nat.pair m i - 1 := by omega
+                    have hle2 := Nat.pow_le_pow_left hle1 (2 ^ (sdSpine cg1 - 1))
+                    rw [hig] at hguard
+                    exact le_trans hle2 hguard
+                  have hgoal : m ^ (2 ^ sdSpine cg1)
+                      ≤ 2 ^ (2 ^ sdSpine cg1)
+                        * (Nat.sqrt (Nat.sqrt (F + 1)) + 2) := by
+                    by_cases hm2le : 2 ≤ m
+                    · have hle1 : m * m ≤ 2 * (m * m - 1) := by
+                        have h4 : 4 ≤ m * m := Nat.mul_le_mul hm2le hm2le
+                        omega
+                      have hpowle : (m * m) ^ (2 ^ (sdSpine cg1 - 1))
+                          ≤ (2 * (m * m - 1)) ^ (2 ^ (sdSpine cg1 - 1)) :=
+                        Nat.pow_le_pow_left hle1 _
+                      have hmulpow : (2 * (m * m - 1)) ^ (2 ^ (sdSpine cg1 - 1))
+                          = 2 ^ (2 ^ (sdSpine cg1 - 1))
+                            * (m * m - 1) ^ (2 ^ (sdSpine cg1 - 1)) := by
+                        rw [mul_pow]
+                      have h2d : 2 * 2 ^ (sdSpine cg1 - 1) = 2 ^ sdSpine cg1 := by
+                        obtain ⟨e, he⟩ : ∃ e, sdSpine cg1 = e + 1 :=
+                          ⟨sdSpine cg1 - 1, by omega⟩
+                        rw [he]
+                        simp [pow_succ]
+                        ring
+                      have hpow2eq : (m * m) ^ (2 ^ (sdSpine cg1 - 1))
+                          = m ^ (2 ^ sdSpine cg1) := by
+                        rw [← pow_two m, ← pow_mul, h2d]
+                      calc m ^ (2 ^ sdSpine cg1)
+                          = (m * m) ^ (2 ^ (sdSpine cg1 - 1)) := hpow2eq.symm
+                        _ ≤ (2 * (m * m - 1)) ^ (2 ^ (sdSpine cg1 - 1)) := hpowle
+                        _ = 2 ^ (2 ^ (sdSpine cg1 - 1))
+                            * (m * m - 1) ^ (2 ^ (sdSpine cg1 - 1)) := hmulpow
+                        _ ≤ 2 ^ (2 ^ (sdSpine cg1 - 1))
+                            * (2 ^ (2 ^ (sdSpine cg1 - 1))
+                              * (Nat.sqrt (Nat.sqrt (F + 1)) + 2)) :=
+                          Nat.mul_le_mul_left _ hstep
+                        _ = 2 ^ (2 ^ sdSpine cg1)
+                            * (Nat.sqrt (Nat.sqrt (F + 1)) + 2) := by
+                          rw [← mul_assoc, ← pow_add, ← two_mul, h2d]
+                    · have hm1 : m ≤ 1 := by omega
+                      have hle : m ^ (2 ^ sdSpine cg1) ≤ 1 := by
+                        calc m ^ (2 ^ sdSpine cg1)
+                            ≤ 1 ^ (2 ^ sdSpine cg1) :=
+                            Nat.pow_le_pow_left hm1 _
+                          _ = 1 := by simp
+                      have hpos : 0 < 2 ^ (2 ^ sdSpine cg1)
+                          * (Nat.sqrt (Nat.sqrt (F + 1)) + 2) := by positivity
+                      omega
+                  rw [hm2, hd']
+                  simp only [Nat.add_sub_cancel]
+                  exact hgoal
+        · -- spine depth exactly 1: prec_iter_le on the whole evaluation
+          obtain ⟨a', m', c1, c2, y', q', hm', hsd', hev⟩ :=
+            spine_prec_eval_strong (.prec cf1 cg1) (by simp [precSpine])
+              (fun _ => false) (F + 1) (Nat.pair a m) y q h
+          have hle := prec_iter_le (fun _ => false) F c1 c2 a' m' y' q' hev
+          have hd1eq : d = 1 := by
+            simp only [sdSpine] at hd
+            omega
+          rw [hm2] at hm'
+          rw [hd1eq, hm2]
+          show (m - 1) ^ 1 ≤ 2 ^ 1 * (Nat.sqrt (Nat.sqrt (F + 1)) + 2)
+          simp only [pow_one]
+          have hs : Nat.sqrt (Nat.sqrt F) ≤ Nat.sqrt (Nat.sqrt (F + 1)) :=
+            Nat.sqrt_le_sqrt (Nat.sqrt_le_sqrt (Nat.le_succ F))
+          omega
+      · simp [OEvalnQ, hx] at h
+  | rfind' cf ih =>
+    intro d F x y q hd hd1 h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      have hm2 : (Nat.pair a m).unpair.2 = m := by
+        rw [Nat.unpair_pair]
+      by_cases hx : Nat.pair a m ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf (Nat.pair a m) with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          obtain ⟨yv, qx⟩ := pf
+          have hcf := ih d _ _ _ _ hd hd1 hf
+          rw [hm2] at hcf ⊢
+          exact hcf
+      · simp [OEvalnQ, hx] at h
+
+
 #print axioms not_richPad_clockProd
 #print axioms not_richPad_clockProd0
 #print axioms not_richPad_clockLinS2X
@@ -2242,6 +2575,10 @@ theorem gated_empty :
 #print axioms rfind_out_le_sqrt
 #print axioms comp_mid_le
 #print axioms gated_empty
+
+#print axioms out0Val_spec
+#print axioms spine_prec_eval_strong
+#print axioms spine_depth_guard
 
 end BothCollapseShadow
 
