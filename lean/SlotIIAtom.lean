@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 import Mathlib.Computability.PartrecCode
+import Mathlib.Computability.TuringMachine.ToPartrec
 import PaperLib.Computability.CountingComplexity.Oracle
 
 /-!
@@ -2401,7 +2402,98 @@ theorem not_of_costO_oracle_independent
 
 end BarrierFree
 
-/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-21 standard trio - see header) -/
+/-! ## 22. Translation to Mathlib's ToPartrec basis (zero/succ/comp fragment)
+
+Mathlib already compiles its List-basis `Turing.ToPartrec.Code` to TM2
+(`Turing.PartrecToTM2.tr`, with `tr_eval`). The simulation gap thus
+reduces to translating `Nat.Partrec.Code` into that basis. This pass
+does the fragment with no arithmetic content: `zero`, `succ`, `comp`,
+partially (unimplemented constructors translate to `none`). The
+arithmetic primitives (`left`/`right` unpairing, `pair`, and the
+recursion/search operators `prec`/`rfind'` whose list-basis forms need
+triangular/pair arithmetic on heads) remain named. Correctness: on
+singleton inputs, evaluation commutes with translation. -/
+
+def translateCode : Nat.Partrec.Code → Option Turing.ToPartrec.Code
+  | .zero => some (.comp .zero' .tail)
+  | .succ => some .succ
+  | .left => none
+  | .right => none
+  | .pair _ _ => none
+  | .comp cf cg =>
+    (translateCode cf).bind fun f =>
+      (translateCode cg).map fun g => .comp f g
+  | .prec _ _ => none
+  | .rfind' _ => none
+
+theorem eval_translateCode :
+    ∀ (c : Nat.Partrec.Code) (tc : Turing.ToPartrec.Code),
+      translateCode c = some tc → ∀ n,
+        Turing.ToPartrec.Code.eval tc [n]
+          = (Nat.Partrec.Code.eval c n).map (fun m => [m]) := by
+  intro c
+  induction c with
+  | zero =>
+    intro tc htc n
+    simp [translateCode] at htc
+    subst htc
+    simp only [Turing.ToPartrec.Code.eval, Nat.Partrec.Code.eval,
+      Turing.ToPartrec.Code.eval, Part.map_some]
+    simp [Part.pure_eq_some, Part.bind_some, Part.map_some]
+    show Part.some [0] = Part.map (fun m => [m]) (Part.some 0)
+    simp
+  | succ =>
+    intro tc htc n
+    simp [translateCode] at htc
+    subst htc
+    simp [Turing.ToPartrec.Code.eval, Nat.Partrec.Code.eval]
+  | left =>
+    intro tc htc
+    simp [translateCode] at htc
+  | right =>
+    intro tc htc
+    simp [translateCode] at htc
+  | pair cf cg _ _ =>
+    intro tc htc
+    simp [translateCode] at htc
+  | comp cf cg ihf ihg =>
+    intro tc htc n
+    simp only [translateCode, Option.bind_eq_some_iff, Option.map_eq_some_iff] at htc
+    obtain ⟨f, hf, g, hg, rfl⟩ := htc
+    have e1 := ihf f hf
+    have e2 := ihg g hg
+    simp only [Turing.ToPartrec.Code.eval, Nat.Partrec.Code.eval]
+    rw [e2]
+    induction hcg : cg.eval n using Part.induction_on with
+    | hnone =>
+      show (Part.map (fun m => [m]) Part.none).bind f.eval
+          = Part.map (fun m => [m]) (Part.none.bind cf.eval)
+      have h1 : (Part.map (fun m => [m]) Part.none).bind f.eval = Part.none :=
+        (congrArg (fun p : Part (List Nat) => p.bind f.eval)
+          (Part.map_none (fun m => [m]))).trans (Part.bind_none f.eval)
+      have h2 : Part.map (fun m => [m]) (Part.none.bind cf.eval) = Part.none :=
+        (congrArg (Part.map (fun m => [m])) (Part.bind_none cf.eval)).trans
+          (Part.map_none (fun m => [m]))
+      exact h1.trans h2.symm
+    | hsome m =>
+      show (Part.map (fun m => [m]) (Part.some m)).bind f.eval
+          = Part.map (fun m => [m]) ((Part.some m).bind cf.eval)
+      have h1 : (Part.map (fun m => [m]) (Part.some m)).bind f.eval
+          = f.eval [m] :=
+        (congrArg (fun p : Part (List Nat) => p.bind f.eval)
+          (Part.map_some (fun m => [m]) m)).trans (Part.bind_some [m] f.eval)
+      have h2 : Part.map (fun m => [m]) ((Part.some m).bind cf.eval)
+          = Part.map (fun m => [m]) (cf.eval m) :=
+        congrArg (Part.map (fun m => [m])) (Part.bind_some m cf.eval)
+      exact h1.trans ((e1 m).trans h2.symm)
+  | prec cf cg _ _ =>
+    intro tc htc
+    simp [translateCode] at htc
+  | rfind' cf _ =>
+    intro tc htc
+    simp [translateCode] at htc
+
+/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-22 standard trio - see header) -/
 
 #print axioms SlotData.slotII_all
 #print axioms SlotData.f_not_in_cost_range
@@ -2449,6 +2541,7 @@ end BarrierFree
 #print axioms checkerTM2_phase_a
 #print axioms checkerTM2_phase_b
 #print axioms tm2_checker_zeroPair
+#print axioms eval_translateCode
 #print axioms tm2_comp_succ_succ_sim
 #print axioms BarrierFree.not_of_costO_oracle_independent
 
