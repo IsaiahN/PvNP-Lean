@@ -1003,6 +1003,283 @@ theorem tmConstructivePoly_leProp (S : SlotData)
   · rw [hS c]
     omega
 
+/-! ## Increment 06: TM2SimByOCode instances for eq/le, concrete bridge
+
+The eq/le OCode codes from increment 05 simulate `eqChkTM2`/`leChkTM2`
+via halt uniqueness (increment 04) over `tm2_eqChecker_sim` /
+`tm2_leChecker_sim`. With the concrete bridge `of_tm2_of_sim'`, each of
+the three TM2 exhibits (increment 03) yields a proved one-direction
+TM2-to-OCode translation for its property. -/
+
+theorem eqChkTM2_step_none_of_halted (cfg : eqChkTM2.Cfg) (hcfg : cfg.1 = none) :
+    eqChkTM2.step (fun _ => false) cfg = none := by
+  obtain ⟨l, v, S⟩ := cfg
+  cases l with
+  | none => rfl
+  | some l => simp at hcfg
+
+theorem leChkTM2_step_none_of_halted (cfg : leChkTM2.Cfg) (hcfg : cfg.1 = none) :
+    leChkTM2.step (fun _ => false) cfg = none := by
+  obtain ⟨l, v, S⟩ := cfg
+  cases l with
+  | none => rfl
+  | some l => simp at hcfg
+
+theorem evaln_eqCode_poly (a b : Nat) :
+    Nat.Partrec.Code.evaln (eqLePoly.eval (a + b)) eqCode (Nat.pair a b)
+      = some ((a - b) + (b - a)) := by
+  have hF : eqLePoly.eval (a + b)
+      = 2 * (4 * (a + b + 2) ^ 2 + 3) ^ 2 + 2 * (a + b) + 6 :=
+    eqLePoly_eval (a + b)
+  have hF1 : 0 < eqLePoly.eval (a + b) := by rw [hF]; omega
+  have hk : eqLePoly.eval (a + b) - 1 + 1 = eqLePoly.eval (a + b) := by omega
+  rw [← hk]
+  apply evaln_eqCode
+  · have hD := pair_nested_le (x := a) (y := b) (z := 0) (s := a + b) (t := 0)
+      (by omega) (by omega) (by omega) (by omega)
+    have hmono : Nat.pair a b ≤ Nat.pair a (Nat.pair b 0) :=
+      pair_le_pair' le_rfl (Nat.left_le_pair _ _)
+    omega
+  · have hD := pair_nested_le (x := a) (y := b + 1) (z := a) (s := a + b) (t := b + 1)
+      (by omega) (by omega) (by omega) (by omega)
+    omega
+  · have hD := pair_nested_le (x := a + 1) (y := a + 1) (z := a + 1) (s := a + b)
+      (t := (a + 1) + b) (by omega) (by omega) (by omega) (by omega)
+    omega
+  · have hD := pair_nested_le (x := b) (y := a + 1) (z := b) (s := a + b) (t := a + 1)
+      (by omega) (by omega) (by omega) (by omega)
+    omega
+  · have hD := pair_nested_le (x := b + 1) (y := b + 1) (z := b + 1) (s := a + b)
+      (t := (b + 1) + a) (by omega) (by omega) (by omega) (by omega)
+    omega
+  · have hD := pair_nested_le (x := a - b) (y := b - a) (z := (a - b) + (b - a))
+      (s := a + b) (t := 0) (by omega) (by omega) (by omega) (by omega)
+    omega
+
+theorem evaln_subCode_poly (a b : Nat) :
+    Nat.Partrec.Code.evaln (eqLePoly.eval (a + b)) subCode (Nat.pair a b)
+      = some (a - b) := by
+  have hF : eqLePoly.eval (a + b)
+      = 2 * (4 * (a + b + 2) ^ 2 + 3) ^ 2 + 2 * (a + b) + 6 :=
+    eqLePoly_eval (a + b)
+  have hF1 : 0 < eqLePoly.eval (a + b) := by rw [hF]; omega
+  have hk : eqLePoly.eval (a + b) - 1 + 1 = eqLePoly.eval (a + b) := by omega
+  rw [← hk]
+  apply evaln_subCode
+  · have hD := pair_nested_le (x := a) (y := b + 1) (z := a) (s := a + b) (t := b + 1)
+      (by omega) (by omega) (by omega) (by omega)
+    omega
+  · have hD := pair_nested_le (x := a + 1) (y := a + 1) (z := a + 1) (s := a + b)
+      (t := (a + 1) + b) (by omega) (by omega) (by omega) (by omega)
+    omega
+
+/-- Instance (unconditional): `eqChkTM2` is simulated by `embed eqCode`
+at the `eqLePoly` fuel bound, via halt uniqueness over
+`tm2_eqChecker_sim`. -/
+theorem tm2SimByOCode_eqChkTM2 :
+    TM2SimByOCode eqChkTM2
+      (fun c => List.replicate c.1 (1 : Fin 2) ++ [0] ++ List.replicate c.2 (1 : Fin 2))
+      ((0 : Fin 2) : eqChkTM2.Γ eqChkTM2.k₁) := by
+  refine ⟨OCode.embed eqCode, eqLePoly, fun c cfg t hrun hhalt => ?_⟩
+  have huniq := tm2Run_halt_unique eqChkTM2_step_none_of_halted
+    (halt := eqHaltCfg [if c.1 = c.2 then (0 : Fin 2) else (1 : Fin 2)]
+      ((List.replicate c.1 (1 : Fin 2)).drop c.2))
+    (t0 := c.1 + c.2 + 3) (tm2_eqChecker_sim c.1 c.2) rfl hrun hhalt
+  obtain ⟨-, rfl⟩ := huniq
+  have hagree := embed_evalnQ_fst_eq_evaln (eqLePoly.eval (c.1 + c.2)) eqCode
+    (Nat.pair c.1 c.2) (fun _ => false)
+  rw [evaln_eqCode_poly c.1 c.2] at hagree
+  obtain ⟨⟨out', qq⟩, hq, hout'⟩ := Option.map_eq_some_iff.mp hagree
+  have hout'eq : out' = (c.1 - c.2) + (c.2 - c.1) := hout'
+  subst hout'eq
+  refine ⟨(c.1 - c.2) + (c.2 - c.1), qq, hq, ?_⟩
+  constructor
+  · intro hsum
+    have hp : c.1 = c.2 := by omega
+    change (eqHaltCfg [if c.1 = c.2 then (0 : Fin 2) else (1 : Fin 2)]
+      ((List.replicate c.1 (1 : Fin 2)).drop c.2)).stk eqChkTM2.k₁ = [(0 : Fin 2)]
+    simp [eqHaltCfg, eqChkTM2, hp]
+  · intro hstk
+    by_cases hp : c.1 = c.2
+    · omega
+    · have hstk1 : (eqHaltCfg [if c.1 = c.2 then (0 : Fin 2) else (1 : Fin 2)]
+          ((List.replicate c.1 (1 : Fin 2)).drop c.2)).stk eqChkTM2.k₁
+          = [(1 : Fin 2)] := by
+        change (eqHaltCfg [if c.1 = c.2 then (0 : Fin 2) else (1 : Fin 2)]
+          ((List.replicate c.1 (1 : Fin 2)).drop c.2)).stk eqChkTM2.k₁
+          = [(1 : Fin 2)]
+        simp [eqHaltCfg, eqChkTM2, hp]
+      rw [hstk1] at hstk
+      change [(1 : Fin 2)] = [(0 : Fin 2)] at hstk
+      simp at hstk
+
+/-- Instance (unconditional): `leChkTM2` is simulated by `embed subCode`
+at the `eqLePoly` fuel bound, via halt uniqueness over
+`tm2_leChecker_sim`. -/
+theorem tm2SimByOCode_leChkTM2 :
+    TM2SimByOCode leChkTM2
+      (fun c => List.replicate c.1 (1 : Fin 2) ++ [0] ++ List.replicate c.2 (1 : Fin 2))
+      ((0 : Fin 2) : leChkTM2.Γ leChkTM2.k₁) := by
+  refine ⟨OCode.embed subCode, eqLePoly, fun c cfg t hrun hhalt => ?_⟩
+  have huniq := tm2Run_halt_unique leChkTM2_step_none_of_halted
+    (halt := leHaltCfg [if c.1 ≤ c.2 then (0 : Fin 2) else (1 : Fin 2)]
+      ((List.replicate c.1 (1 : Fin 2)).drop c.2))
+    (t0 := c.1 + c.2 + 3) (tm2_leChecker_sim c.1 c.2) rfl hrun hhalt
+  obtain ⟨-, rfl⟩ := huniq
+  have hagree := embed_evalnQ_fst_eq_evaln (eqLePoly.eval (c.1 + c.2)) subCode
+    (Nat.pair c.1 c.2) (fun _ => false)
+  rw [evaln_subCode_poly c.1 c.2] at hagree
+  obtain ⟨⟨out', qq⟩, hq, hout'⟩ := Option.map_eq_some_iff.mp hagree
+  have hout'eq : out' = c.1 - c.2 := hout'
+  subst hout'eq
+  refine ⟨c.1 - c.2, qq, hq, ?_⟩
+  constructor
+  · intro hsub
+    have hp : c.1 ≤ c.2 := by omega
+    change (leHaltCfg [if c.1 ≤ c.2 then (0 : Fin 2) else (1 : Fin 2)]
+      ((List.replicate c.1 (1 : Fin 2)).drop c.2)).stk leChkTM2.k₁ = [(0 : Fin 2)]
+    simp [leHaltCfg, leChkTM2, hp]
+  · intro hstk
+    by_cases hp : c.1 ≤ c.2
+    · omega
+    · have hstk1 : (leHaltCfg [if c.1 ≤ c.2 then (0 : Fin 2) else (1 : Fin 2)]
+          ((List.replicate c.1 (1 : Fin 2)).drop c.2)).stk leChkTM2.k₁
+          = [(1 : Fin 2)] := by
+        change (leHaltCfg [if c.1 ≤ c.2 then (0 : Fin 2) else (1 : Fin 2)]
+          ((List.replicate c.1 (1 : Fin 2)).drop c.2)).stk leChkTM2.k₁
+          = [(1 : Fin 2)]
+        simp [leHaltCfg, leChkTM2, hp]
+      rw [hstk1] at hstk
+      change [(1 : Fin 2)] = [(0 : Fin 2)] at hstk
+      simp at hstk
+
+/-- Concrete bridge (CONDITIONAL on the single-machine simulation
+hypothesis `hsim`, here instantiated in the corollaries below): an
+exhibit clause for one machine plus its OCode simulation yields
+`TMConstructivePoly`. -/
+theorem TMConstructivePoly.of_tm2_of_sim' (S : SlotData)
+    {tm : Turing.BoolOracleFinTM2} {p : Polynomial Nat}
+    {enc : Cost → List (tm.Γ tm.k₀)} {z o : tm.Γ tm.k₁} (hz : z ≠ o)
+    (hTM : ∀ c, ∃ (cfg : tm.Cfg) (t : Nat),
+      t ≤ p.eval (c.1 + c.2 + 1) ∧
+      tm2Run tm (fun _ => false) t (tm.initList (enc c)) = some cfg ∧
+      cfg.stk tm.k₁ = [if S.Qb c = true then z else o] ∧ cfg.1 = none)
+    (hsim : TM2SimByOCode tm enc z) :
+    TMConstructivePoly S := by
+  obtain ⟨chk, q, hsim'⟩ := hsim
+  refine ⟨chk, q, fun c => ?_⟩
+  obtain ⟨cfg, t, -, hrun, hstk, hhalt⟩ := hTM c
+  obtain ⟨out, qq, heval, hiff⟩ := hsim' c cfg t hrun hhalt
+  refine ⟨out, qq, heval, ?_⟩
+  by_cases hq : S.Qb c = true
+  · have h1 : cfg.stk tm.k₁ = [z] := by rw [hstk]; simp [hq]
+    have hout0 : out = 0 := hiff.mpr h1
+    simp [hq, hout0]
+  · have h1 : cfg.stk tm.k₁ = [o] := by rw [hstk]; simp [hq]
+    have hne : cfg.stk tm.k₁ ≠ [z] := by
+      rw [h1]
+      intro hcon
+      exact hz (List.singleton_inj.mp hcon).symm
+    have hout0 : out ≠ 0 := fun h => hne (hiff.mp h)
+    simp [hq, hout0]
+
+/-- Proved one-direction translation, zero-pair property: the S20 TM2
+exhibit clause plus the `checkerTM2` simulation instance (13c-04)
+compose to `TMConstructivePoly` through the concrete bridge. -/
+theorem tmConstructivePoly_zeroPair_of_tm2 (S : SlotData)
+    (hS : ∀ c : Cost, (S.Qb c = true ↔ c.1 = 0 ∧ c.2 = 0)) :
+    TMConstructivePoly S := by
+  apply TMConstructivePoly.of_tm2_of_sim' S
+    (tm := checkerTM2) (p := Polynomial.X + 1)
+    (enc := fun c => List.replicate c.1 (1 : Fin 2) ++ [0] ++ List.replicate c.2 (1 : Fin 2))
+    (z := ((0 : Fin 2) : checkerTM2.Γ checkerTM2.k₁))
+    (o := ((1 : Fin 2) : checkerTM2.Γ checkerTM2.k₁))
+  · intro h
+    have h' : (0 : Fin 2) = 1 := h
+    exact (by decide : (0 : Fin 2) ≠ 1) h'
+  · intro c
+    refine ⟨checkerTM2.haltList [if c.1 = 0 ∧ c.2 = 0 then (0 : Fin 2) else (1 : Fin 2)],
+      c.1 + c.2 + 2, ?_, tm2_checker_zeroPair c.1 c.2, ?_, rfl⟩
+    · have hev : (Polynomial.X + 1 : Polynomial Nat).eval (c.1 + c.2 + 1)
+          = c.1 + c.2 + 2 := by simp
+      omega
+    · by_cases hq : S.Qb c = true
+      · have hp : c.1 = 0 ∧ c.2 = 0 := (hS c).mp hq
+        simp [Turing.BoolOracleFinTM2.haltList, checkerTM2, hq, hp]
+      · have hp : ¬ (c.1 = 0 ∧ c.2 = 0) := fun h => hq ((hS c).mpr h)
+        simp [Turing.BoolOracleFinTM2.haltList, checkerTM2, hq, hp]
+  · exact tm2SimByOCode_checkerTM2
+
+/-- Proved one-direction translation, equality property: the S23 TM2
+exhibit clause plus the `eqChkTM2` simulation instance compose to
+`TMConstructivePoly` through the concrete bridge. -/
+theorem tmConstructivePoly_eqProp_of_tm2 (S : SlotData)
+    (hS : ∀ c : Cost, (S.Qb c = true ↔ c.1 = c.2)) :
+    TMConstructivePoly S := by
+  apply TMConstructivePoly.of_tm2_of_sim' S
+    (tm := eqChkTM2) (p := Polynomial.X + 2)
+    (enc := fun c => List.replicate c.1 (1 : Fin 2) ++ [0] ++ List.replicate c.2 (1 : Fin 2))
+    (z := ((0 : Fin 2) : eqChkTM2.Γ eqChkTM2.k₁))
+    (o := ((1 : Fin 2) : eqChkTM2.Γ eqChkTM2.k₁))
+  · intro h
+    have h' : (0 : Fin 2) = 1 := h
+    exact (by decide : (0 : Fin 2) ≠ 1) h'
+  · intro c
+    refine ⟨eqHaltCfg [if c.1 = c.2 then (0 : Fin 2) else (1 : Fin 2)]
+        ((List.replicate c.1 (1 : Fin 2)).drop c.2),
+      c.1 + c.2 + 3, ?_, tm2_eqChecker_sim c.1 c.2, ?_, rfl⟩
+    · have hev : (Polynomial.X + 2 : Polynomial Nat).eval (c.1 + c.2 + 1)
+          = c.1 + c.2 + 3 := by simp
+      omega
+    · have hstk : (eqHaltCfg [if c.1 = c.2 then (0 : Fin 2) else (1 : Fin 2)]
+          ((List.replicate c.1 (1 : Fin 2)).drop c.2)).stk eqChkTM2.k₁
+          = [if c.1 = c.2 then (0 : Fin 2) else (1 : Fin 2)] := by
+        simp [eqHaltCfg, eqChkTM2]
+      rw [hstk]
+      change [if c.1 = c.2 then (0 : Fin 2) else (1 : Fin 2)]
+        = [if S.Qb c = true then (0 : Fin 2) else (1 : Fin 2)]
+      by_cases hq : S.Qb c = true
+      · have hp : c.1 = c.2 := (hS c).mp hq
+        simp [hq, hp]
+      · have hp : ¬ c.1 = c.2 := fun h => hq ((hS c).mpr h)
+        simp [hq, hp]
+  · exact tm2SimByOCode_eqChkTM2
+
+/-- Proved one-direction translation, `≤` property: the S24 TM2 exhibit
+clause plus the `leChkTM2` simulation instance compose to
+`TMConstructivePoly` through the concrete bridge. -/
+theorem tmConstructivePoly_leProp_of_tm2 (S : SlotData)
+    (hS : ∀ c : Cost, (S.Qb c = true ↔ c.1 ≤ c.2)) :
+    TMConstructivePoly S := by
+  apply TMConstructivePoly.of_tm2_of_sim' S
+    (tm := leChkTM2) (p := Polynomial.X + 2)
+    (enc := fun c => List.replicate c.1 (1 : Fin 2) ++ [0] ++ List.replicate c.2 (1 : Fin 2))
+    (z := ((0 : Fin 2) : leChkTM2.Γ leChkTM2.k₁))
+    (o := ((1 : Fin 2) : leChkTM2.Γ leChkTM2.k₁))
+  · intro h
+    have h' : (0 : Fin 2) = 1 := h
+    exact (by decide : (0 : Fin 2) ≠ 1) h'
+  · intro c
+    refine ⟨leHaltCfg [if c.1 ≤ c.2 then (0 : Fin 2) else (1 : Fin 2)]
+        ((List.replicate c.1 (1 : Fin 2)).drop c.2),
+      c.1 + c.2 + 3, ?_, tm2_leChecker_sim c.1 c.2, ?_, rfl⟩
+    · have hev : (Polynomial.X + 2 : Polynomial Nat).eval (c.1 + c.2 + 1)
+          = c.1 + c.2 + 3 := by simp
+      omega
+    · have hstk : (leHaltCfg [if c.1 ≤ c.2 then (0 : Fin 2) else (1 : Fin 2)]
+          ((List.replicate c.1 (1 : Fin 2)).drop c.2)).stk leChkTM2.k₁
+          = [if c.1 ≤ c.2 then (0 : Fin 2) else (1 : Fin 2)] := by
+        simp [leHaltCfg, leChkTM2]
+      rw [hstk]
+      change [if c.1 ≤ c.2 then (0 : Fin 2) else (1 : Fin 2)]
+        = [if S.Qb c = true then (0 : Fin 2) else (1 : Fin 2)]
+      by_cases hq : S.Qb c = true
+      · have hp : c.1 ≤ c.2 := (hS c).mp hq
+        simp [hq, hp]
+      · have hp : ¬ c.1 ≤ c.2 := fun h => hq ((hS c).mpr h)
+        simp [hq, hp]
+  · exact tm2SimByOCode_leChkTM2
+
 end CheckerBridges
 
 #print axioms CheckerBridges.OCode.erase_embed
@@ -1041,3 +1318,11 @@ end CheckerBridges
 #print axioms CheckerBridges.pair_nested_le
 #print axioms CheckerBridges.tmConstructivePoly_eqProp
 #print axioms CheckerBridges.tmConstructivePoly_leProp
+#print axioms CheckerBridges.evaln_eqCode_poly
+#print axioms CheckerBridges.evaln_subCode_poly
+#print axioms CheckerBridges.tm2SimByOCode_eqChkTM2
+#print axioms CheckerBridges.tm2SimByOCode_leChkTM2
+#print axioms CheckerBridges.TMConstructivePoly.of_tm2_of_sim'
+#print axioms CheckerBridges.tmConstructivePoly_zeroPair_of_tm2
+#print axioms CheckerBridges.tmConstructivePoly_eqProp_of_tm2
+#print axioms CheckerBridges.tmConstructivePoly_leProp_of_tm2
