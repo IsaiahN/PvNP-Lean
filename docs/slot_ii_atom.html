@@ -40,13 +40,27 @@ constructed; there is no toy filler. Anti-trivialization fields
 (two distinct algorithms, nonconstant cost, nonzero cheap f) are part
 of <code>SlotData</code>, so constant-cost vacuity cannot instantiate it.</p>
 
+<h2>Clause 3 (v4): barriers ported</h2>
+<p>Baker–Gill–Solovay relativization, Razborov–Rudich natural proofs
+(<code>Large</code> + usefulness), and Aaronson–Wigderson
+algebrization are ported as predicates over an oracle-parameterized
+machine-behavior model (<code>OracleSlot</code>), with breaking-oracle
+witness data (<code>BarrierFree.all_three</code>: ¬relativizing ∧
+¬algebrizing ∧ ¬natural, proved simultaneously). Design choice stated
+in-file: a technique is its oracle-parameterized behavior, not its
+syntax. Remaining sub-gap: TM-transition grade (behavior functions,
+not transition systems; RR constructivity at TM grade).</p>
+
 <h2>Gaps that remain</h2>
 <ul>
-<li><strong>GAP_CLAUSE3</strong> — non-natural / non-relativizing /
-non-algebrizing, stated with grounded definitions and proved of a
-filler. No such definitions exist in this project's Lean tree.</li>
-<li><strong>GAP_REAL_PPT</strong> — a <code>SlotData</code> whose
-<code>Alg</code> is the real PPT class with real resource costs.
+<li><strong>GAP_CLAUSE3 (sub-gap)</strong> — the port above is at
+oracle-behavior grade over abstract <code>Alg</code>; lifting it to
+TM transition systems with a polytime clock is not done.</li>
+<li><strong>GAP_REAL_PPT</strong> — reduced (v4 §10) to exhibiting one
+<code>CodeBarrierSlot</code> over Mathlib codes
+(<code>Nat.Partrec.Code × Nat</code>): universal verdict for every
+code/input at the empty oracle, cheap violator, and all three
+breaking witnesses (<code>CodeBarrierSlot.code_all</code>).
 Existence of that data is the RUN 1556/1607 kernel-build gap,
 unchanged and unclaimed.</li>
 </ul>
