@@ -178,7 +178,13 @@ kernel standard trio); derived at TM2 grade for the scoped cost
 model (steps-to-halt, queries via <code>stepAuxQ</code>: query-chain
 plus pop-loop padding attains every breaking pair at the empty
 oracle, <code>tm2_attainable_breaking</code>, kernel standard trio),
-so the pump lifts to that TM2 cost definition. No filler is claimed
+so the pump lifts to that TM2 cost definition; independent for
+evaluator-consumed clocks (clock = steps consumed at the empty
+oracle under a stated evaluator: empty queries are bounded by
+the consumed clock itself, while an rfind loop attains 16 oracle
+queries at consumed clock 4;
+<code>CandidateAttainShadow.consumed_not_attainable</code>,
+kernel standard trio). No filler is claimed
 anywhere in this scoping.</li>
 </ul>
 </body>

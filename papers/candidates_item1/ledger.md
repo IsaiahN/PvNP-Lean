@@ -48,7 +48,7 @@ Root/coverage attempt (loops item1_06/07):
 | A4 in class 1 size clocks | INDEPENDENT (clock=size): `sizeEvasionBarrier` + `sizeEvasion_not_attainable` kernel modulo disclosed native_decide spectrum chunk (`size4_all_ok`, Lean.ofReduceBool); completeness `mem_codesUpTo_self` kernel trio. 2^size/size^2 UNKNOWN (named spectrum experiment) |
 | A4 in class 2 input clocks | DERIVABLE (endpoint i): `attainable_of_input_clock_witness` + poly2/const corollaries kernel trio; weakened A4' + `schema_pump_imp'` kernel. Hypotheses: sub-clock witness input with admissible pumps (full class predU=True discharges). Degenerate B(x)=x: barrier impossible by guard (A4' vacuous), on paper |
 | A4 in class 3 TM2 costs | DERIVABLE (endpoint i) for scoped cost model runQ (steps-to-halt, stepAuxQ queries): `tm2_attainable_breaking` + `tm2_attainable_pos` kernel trio via popChainTM padding (query chain 1 step + pop loop exact steps). Pump lifts to this TM2 cost definition; scoped TM2 slot empty there |
-| A4 in class 4 evaluator clocks | item1_11 pending |
+| A4 in class 4 evaluator clocks | INDEPENDENT (endpoint ii): `consumed_not_attainable` kernel trio via evalB2 bound queries<=consumed (empty), loopClock=4, loop_oracle_cost (4,16), costFun_empty_ne. Consumed-clock models sit outside item1_06 schema (evaluator fuel allotment != bits clock) - coverage hole named |
 
 Shadow: `lean/CandidateShadow.lean`, EXIT=0, 0 sorryAx
 (`pump_eval`, `pump_tmCost`, `no_tmBarrierSlot`,
