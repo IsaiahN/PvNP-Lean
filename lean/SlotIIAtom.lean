@@ -1786,7 +1786,91 @@ theorem tm2_succ_sim (n : Nat) :
   rw [hinit, hhalt]
   simpa using tm2_succ_sim_aux n []
 
-/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-18 standard trio - see header) -/
+/-! ## 19. Checker exhibit: TM constructivity for the zero-pair property
+
+`addCode` is the Mathlib-code addition loop (primitive recursion on the
+second component). Its `evaln` correctness within an explicit fuel bound
+is proved by induction on fuel, discharging every guard from pair
+monotonicity. Corollary: any slot whose `Qb` is the zero-pair property
+is TM-constructive, via `TMConstructive.of_code`. This exhibits the
+checker for a concrete property only; no filler has the zero-pair
+property as its `Qb` in any claimed instance, and existence in §12
+remains open. -/
+
+theorem pair_le_pair' {a a' b b' : Nat} (ha : a ≤ a') (hb : b ≤ b') :
+    Nat.pair a b ≤ Nat.pair a' b' := by
+  calc Nat.pair a b ≤ Nat.pair a b' := by
+        rcases hb.lt_or_eq with h | h
+        · exact (Nat.pair_lt_pair_right a h).le
+        · rw [h]
+    _ ≤ Nat.pair a' b' := by
+        rcases ha.lt_or_eq with h | h
+        · exact (Nat.pair_lt_pair_left b' h).le
+        · rw [h]
+
+/-- Addition as a Partrec code: primitive recursion on the second
+component of the paired input. -/
+def addCode : Nat.Partrec.Code :=
+  .prec (.pair .left .right) (.comp .succ (.comp .right .right))
+
+theorem evaln_addCode :
+    ∀ (k a b : Nat), Nat.pair a (Nat.pair b (a + b)) < k →
+      Nat.Partrec.Code.evaln k addCode (Nat.pair a b) = some (a + b) := by
+  intro k
+  induction k with
+  | zero => intro a b h; omega
+  | succ k ihk =>
+    intro a b hk
+    cases b with
+    | zero =>
+      have hle : Nat.pair a 0 ≤ k := by
+        have h1 : Nat.pair a 0 ≤ Nat.pair a (Nat.pair 0 (a + 0)) :=
+          pair_le_pair' le_rfl (Nat.zero_le _)
+        omega
+      have ha_le : a ≤ k := le_trans (Nat.left_le_pair a 0) hle
+      simp [addCode, Nat.Partrec.Code.evaln, hle, ha_le, Nat.pair_unpair]
+    | succ b =>
+      have hmono : Nat.pair a (Nat.pair b (a + b))
+          < Nat.pair a (Nat.pair (b + 1) (a + (b + 1))) :=
+        Nat.pair_lt_pair_right a
+          ((Nat.pair_lt_pair_right b (by omega)).trans
+            (Nat.pair_lt_pair_left (a + (b + 1)) (by omega)))
+      have hrec_bound : Nat.pair a (Nat.pair b (a + b)) < k := by omega
+      have hrec := ihk a b hrec_bound
+      have hcg : Nat.pair a (Nat.pair b (a + b)) ≤ k := by omega
+      have hright : Nat.pair b (a + b) ≤ k := by
+        have h1 : Nat.pair b (a + b)
+            ≤ Nat.pair a (Nat.pair b (a + b)) := Nat.right_le_pair a _
+        omega
+      have hb_le : b ≤ k := by
+        have h1 : b ≤ Nat.pair b (a + b) := Nat.left_le_pair b (a + b)
+        omega
+      have hrec' : Nat.Partrec.Code.evaln k
+            (.prec (.pair .left .right) (.comp .succ (.comp .right .right))) (Nat.pair a b)
+          = some (a + b) := hrec
+      have hguard : Nat.pair a (b + 1) ≤ k := by
+        have h1 : Nat.pair a (b + 1)
+            ≤ Nat.pair a (Nat.pair (b + 1) (a + (b + 1))) :=
+          pair_le_pair' le_rfl (Nat.left_le_pair (b + 1) (a + (b + 1)))
+        omega
+      have hab : a + b ≤ k := le_trans (Nat.right_le_pair b (a + b)) hright
+      simp only [addCode, Nat.Partrec.Code.evaln]
+      simp [Nat.unpair_pair, hrec', hcg, hright, hb_le, hguard, hab]
+      omega
+
+/-- The zero-pair property is TM-constructive: addition decides
+`a + b = 0` iff `a = 0 ∧ b = 0`, within the explicit fuel bound. -/
+theorem tmConstructive_zeroPair (S : SlotData)
+    (hS : ∀ c : Cost, (S.Qb c = true ↔ c.1 = 0 ∧ c.2 = 0)) :
+    TMConstructive S := by
+  apply TMConstructive.of_code S addCode
+    (fun c => Nat.pair c.1 (Nat.pair c.2 (c.1 + c.2)) + 1)
+  intro c
+  refine ⟨c.1 + c.2, evaln_addCode _ _ _ (Nat.lt_succ_self _), ?_⟩
+  rw [hS c]
+  omega
+
+/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-19 standard trio - see header) -/
 
 #print axioms SlotData.slotII_all
 #print axioms SlotData.f_not_in_cost_range
@@ -1829,5 +1913,7 @@ theorem tm2_succ_sim (n : Nat) :
 #print axioms BarrierFree.not_of_alg_factorization
 #print axioms tm2_zero_sim
 #print axioms tm2_succ_sim
+#print axioms evaln_addCode
+#print axioms tmConstructive_zeroPair
 
 end SlotIIAtom
