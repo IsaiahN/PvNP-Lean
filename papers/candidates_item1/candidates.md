@@ -6,6 +6,43 @@ is claimed to exist as a filler. No P=NP or P!=NP claim, and no circuit
 lower bound, is made anywhere in this file. Algorithmic-method and
 algebraic-geometry names below are design inputs and metaphors only.
 
+## Scoping amendment (loops item1_03 onward, binding on all below)
+
+Two textual facts now scope every verdict in this file:
+
+1. Simultaneity is spec, not modelling. The seven parts holding for
+   ONE Q at once is grounded in RUN 1607
+   (`record/TETHER_VPVNP_TRANSFER_RECORD.md:24457`, "NOTHING banked
+   satisfies the conjunction"), RUN 1610 (:24460, "seven parts must
+   hold for ONE Q"), and RUN 1617 (:24467,
+   "SLOT-II-NOT-FILLED-BY-STAGING", "universalProof : forall A, Q(A)
+   on ONE Q"). Splitting the seven parts across Qs, stages, or clocks
+   is a SPEC CHANGE relative to slot (ii), not a reading of it.
+2. The single global fuel is modelling. `TMCodeSlot.fuel` pinning
+   the bits coordinate of every cost to one constant is OUR TM-grade
+   modelling choice in SlotIIAtom.lean, not part of RUN 1607. The
+   pump lemma exploits exactly that choice.
+
+Accordingly every verdict below is scoped as one of:
+
+- SIMULTANEOUS SINGLE-FUEL: the original form. All C1-C5 kills there
+  stand unchanged (kernel fact `no_tmBarrierSlot`); not relitigated.
+- V1 per-code clock: SPEC-CHANGE only where simultaneity of clock is
+  dropped (one Q retained). Loop item1_03.
+- V2 staged fuels: universal and breakRel at different fuels.
+  SPEC-CHANGE (staging, RUN 1617). Loop item1_04.
+- V3 clocked subclass: quantifiers restricted to a subclass.
+  SPEC-CHANGE (class restriction). Loop item1_05.
+- Behaviour grade (free oracleCost): toy evidence only, as before.
+
+Docs amendment needed (sister simulation room owns
+`docs/slot_ii_atom.html`; not edited here): the docs gap list should
+state that `TMBarrierSlot` emptiness under the single-fuel modelling
+choice is kernel-checked in the item-1 shadow, that the choice is
+modelling rather than RUN 1607 spec, and that phase variants are
+SPEC-CHANGES per RUN 1617. Until that lands, this section is the
+record of the needed amendment.
+
 ## Common form (TM grade)
 
 `TMBarrierSlot` extends `TMCodeSlot`. Every field, with the role a
@@ -193,7 +230,7 @@ Cause: pump saturation; oracle identity invisible to the cost.
     codes for large `q` then need large inputs, moving the bits
     coordinate. UNKNOWN.
 
-## Survivors
+## Survivors (simultaneous single-fuel scope)
 
 None at TM grade. The single sharpest surviving direction is the
 repaired-form spectrum question R1/R2/R3: with a per-code or
@@ -202,3 +239,78 @@ empty-oracle spectrum at the same bits coordinate? That question is
 open, is not a candidate in the current form, and is decided by the
 named spectrum computation, not by further Q invention. Q invention
 is finished at this grade: the pump lemma shows no `Qb` choice helps.
+
+## Phase retest: V1 per-code clock (loop item1_03)
+
+Form (SPEC-CHANGE where clock simultaneity is dropped; ONE Qb
+retained): `clock : (OCode x Nat) -> Nat` replaces the global fuel;
+`oracleCost O p = tmCost (fun n => O (OCode.query, n)) (clock p)
+p.1 p.2`; all other fields as in TM grade. Kernel shadow:
+`lean/CandidatePhaseShadow.lean`, EXIT=0, 0 sorryAx.
+
+Conditional pump (kernel): `v1_pump_imp` - impossibility returns
+exactly under the extra hypothesis that the clock has one value
+`>= 1` on the whole pump family and on the breaking code.
+`v1_zero_imp`: clock identically 0 kills `cost_nonconstant`.
+
+Spectrum method: `OEvalnQ` is well-founded recursion, so kernel
+`decide` over `tmCost` gets stuck. The shadow defines a structural
+replica evaluator `evalB` (budget recursion) and proves
+`evalB_eq_OEvalnQ` (equal at sufficient budget) and
+`costB_eq_tmCost`; spectrum `decide` runs over `costB`. Table
+completeness (generated `codesUpTo n` equals all codes of size
+`<= n`) is NOT proved: named UNKNOWN, deciding lemma is the
+generation-completeness induction on codes. Spectrum verdicts below
+are over the generated table.
+
+Natural clock `size(c) + input + 1`, per candidate:
+
+- C1 point (3,2): UNKNOWN. Kernel over generated table:
+  `spec_clock3_C1` - (3,2) empty-unattainable and oracle-attainable
+  (mask 1, code rfind'(query)). Universal over ALL codes at clock 3
+  needs the size<=2 completeness lemma (named). breakAlg still needs
+  the AEvalnQ design (UNKNOWN, unchanged).
+- C2 band (4,2..5): FAIL. Kernel `spec_clock4_C2`: (4,2) IS
+  empty-attainable at clock 4 (pair of queries, size 3, input 0).
+  A tinkered band starting at q=3 is UNKNOWN (named experiment:
+  clock-4 empty spectrum maximum).
+- C3 (numeral q* at clock 5): UNKNOWN as stated (q* never fixed;
+  statability collapse unchanged). If q*=3, FAIL by the prec pump
+  below.
+- C4 point (6,7): UNKNOWN. Kernel `decide` over the clock-6 table
+  failed to reduce (no theorem claimed). Compiled #eval evidence
+  (not kernel): (6,7) absent from the empty clock-6 spectrum.
+  Oracle side over all 128 masks at clock 6 is the named experiment.
+- C5 point (2,9): FAIL. Kernel `spec_clock2_C5`: unattainable under
+  every mask oracle at clock 2 (only size-1 codes).
+- T1 zero clock: FAIL (`v1_zero_imp`).
+- T3 (huge q at fixed clock): the original pump argument fails, but
+  a prec pump replaces it at clock 5 (next item). UNKNOWN in general.
+- T4 exhaustion-only falsity: FAIL on paper. The zero code at input
+  `clock-2` attains `(clock,0)` at the empty oracle (guard passes),
+  so exhaustion costs are empty-attainable at every clock reached.
+
+New candidate C6 (branching code): `branchCode = rfind'(comp query
+right)`, input 0. Natural clock 5: FAIL. Empty cost (5,1); oracle
+true at 0,1 gives fuel exhaustion `(5,0)` because the rfind guard
+`Nat.pair 0 m <= fuel-1` fails at m=2 (pair 0 2 = 4 > 3 at fuel 4
+level... precisely: at fuel 5 the m=2 level needs pair 0 2 <= 2).
+And the intended point (5,3) is empty-attainable anyway by the prec
+pump `prec(query,query)` at input 1: kernel `spec_clock5_prec_pump`
+((5,3) in empty spectrumCosts 5, explicit witness). Prec recursion
+is a second pump mechanism the per-code clock does not block,
+because its codes are small.
+
+Engineered-clock toy (kernel): `engineeredClockBarrierV1` passes
+every V1 field with machine-computed costs: clock singles out
+branchPair `(branchCode,0)` at clock 7 (fuel 7 guards pass:
+pair 0 2 = 4 <= 4), bumps every other natural-clock-7 pair to 8,
+Qb false exactly at (1,0) and (7,3), breakRel oracle true at query
+values 0,1 gives (7,3), breakAlg via the value-2 override in
+`algCostEng`. Labelled TOY: clock and Qb stipulated (finite), costs
+machine-computed. This is an evasion of `v1_pump_imp` by violating
+its constancy hypothesis, not a filler.
+
+Checker obligation under V1: unchanged finite-table UNKNOWN
+(exact OCode checker and polynomial not exhibited); moot for the
+natural-clock FAILs, open for C1/C6-toy.

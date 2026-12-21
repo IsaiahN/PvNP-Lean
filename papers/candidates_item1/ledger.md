@@ -3,6 +3,14 @@
 Design/shadow grade only. No existence claimed for any candidate.
 Base HEAD at room launch: 97a9d5c7.
 
+Scoping (binding, loops item1_03 onward): simultaneity of the seven
+parts for ONE Q is RUN 1607/1610/1617 spec
+(record/TETHER_VPVNP_TRANSFER_RECORD.md:24457, :24460, :24467);
+phase-splitting is a SPEC CHANGE, not a reading of slot (ii). The
+single global fuel is OUR modelling choice, not in RUN 1607, and the
+pump exploits exactly that. Verdicts below are scoped: SIM = simultaneous
+single-fuel (kills stand, kernel fact), V1/V2/V3 = phase variants.
+
 | id | shape | verdict | cause / note | date |
 |---|---|---|---|---|
 | C1 | counting/compression spectrum, fuel 3, false at (3,2) | KILL | pump lemma: (3,2) attained at empty oracle | 2026-12-21 |
@@ -14,9 +22,27 @@ Base HEAD at room launch: 97a9d5c7.
 | T5 | behaviour-grade engineered CodeBarrierSlot | KILL as filler | kernel-checked inhabitant exists at Code grade (toy, stipulated oracleCost, no tm_consistent); kept as weakness evidence | 2026-12-21 |
 | R1-R3 | form repairs: per-code clock / TM2 grade / clocked subclass | OPEN QUESTION, not a candidate | spectrum-gap question at repaired form; deciding experiment named in candidates.md | 2026-12-21 |
 
+Scoped verdicts (SIM column unchanged from first pass):
+
+| id | SIM (single fuel) | V1 natural clock size+input+1 | V1 engineered clock (toy) | V2 staged | V3 subclass |
+|---|---|---|---|---|---|
+| C1 (3,2) | KILL pump | UNKNOWN: gap kernel over generated table at clock 3; completeness lemma for size<=2 named | PASS fields (toy) | see item1_04 | see item1_05 |
+| C2 band (4,2..5) | KILL pump + large | FAIL kernel: (4,2) empty at clock 4 | PASS fields (toy, generic flow) | item1_04 | item1_05 |
+| C3 numeral q* fuel 5 | KILL pump/statability | UNKNOWN (q* unspecified); FAIL if q*=3 (prec pump) | item1_03 | item1_04 | item1_05 |
+| C4 (6,7) | KILL pump | UNKNOWN: clock-6 kernel decide stuck; compiled #eval absent empty | item1_03 | item1_04 | item1_05 |
+| C5 (2,9) | KILL pump | FAIL kernel: unattainable all masks clock 2 | item1_03 | item1_04 | item1_05 |
+| C6 branch rfind-right | n/a new | FAIL natural: guard exhaustion gives (5,0) oracle; (5,3) empty via prec pump | PASS fields toy clock 7 point (7,3) | item1_04/05 | item1_05 |
+| T1 zero clock | KILL | FAIL kernel conditional v1_zero_imp | n/a | item1_04 | item1_05 |
+| T4 exhaustion-only | KILL | FAIL on paper: zero code attains (clock,0) empty | n/a | item1_04 | item1_05 |
+
 Shadow: `lean/CandidateShadow.lean`, EXIT=0, 0 sorryAx
 (`pump_eval`, `pump_tmCost`, `no_tmBarrierSlot`,
 `engineeredCodeBarrierSlot`; standard trio axioms only).
+Phase shadow: `lean/CandidatePhaseShadow.lean`, EXIT=0, 0 sorryAx
+(`evalB_eq_OEvalnQ`, `v1_pump_imp`, `v1_zero_imp`,
+`engineeredClockBarrierV1`, spectra clocks 2/3/4/5-prec; clock 6
+kernel decide stuck, compiled evidence only, no theorem claimed).
 Loop records: `papers/loop_slotii_subgaps_watson_item1_01.md`,
-`papers/loop_slotii_subgaps_watson_item1_02.md`.
+`papers/loop_slotii_subgaps_watson_item1_02.md`,
+`papers/loop_slotii_subgaps_watson_item1_03.md` onward.
 Full field-by-field tests: `papers/candidates_item1/candidates.md`.
