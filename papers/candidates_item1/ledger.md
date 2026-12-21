@@ -26,7 +26,7 @@ Scoped verdicts (SIM column unchanged from first pass):
 
 | id | SIM (single fuel) | V1 natural clock size+input+1 | V1 engineered clock (toy) | V2 staged | V3 subclass |
 |---|---|---|---|---|---|
-| C1 (3,2) | KILL pump | UNKNOWN: gap kernel over generated table at clock 3; completeness lemma for size<=2 named | PASS fields (toy) | PASS-TOY staged (SPEC-CHANGE) | PASS-TOY subclass size<=2 input0 |
+| C1 (3,2) | KILL pump | PASS-TOY at natural clock (item1_14: gap genuine over ALL codes at clock3 via completeness `mem_codesUpTo_self`+mono; `clock3EvasionBarrier` kernel trio; A4 fails at (3,2)) — was UNKNOWN item1_03 | PASS fields (toy) | PASS-TOY staged (SPEC-CHANGE) | PASS-TOY subclass size<=2 input0 |
 | C2 band (4,2..5) | KILL pump + large | FAIL kernel: (4,2) empty at clock 4 | PASS fields (toy, generic flow) | PASS-TOY staged bounded band; unbounded still FAIL bounded | PASS-TOY subclass size<=2 inputs<=1 |
 | C3 numeral q* fuel 5 | KILL pump/statability | UNKNOWN (q* unspecified); FAIL if q*=3 (prec pump) | item1_03 | PASS-TOY conditional numeral; self-ref content lost | PASS iff q*<=2; FAIL guard cap q*>=3 size<=2; UNKNOWN intermediate |
 | C4 (6,7) | KILL pump | UNKNOWN: clock-6 kernel decide stuck; compiled #eval absent empty | item1_03 | PASS-TOY staged | UNKNOWN named fuel6 subclass spectrum experiment |

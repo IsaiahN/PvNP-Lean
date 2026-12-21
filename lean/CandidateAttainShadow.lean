@@ -1548,4 +1548,173 @@ theorem attainable_sizeClock_small (F : Nat → Nat) (s q' : Nat)
 #print axioms padPair_tmCost
 #print axioms attainable_sizeClock_small
 
+/-! ## Task 2 (loop item1_14): clock-3 natural-spectrum completeness. -/
+
+theorem mem_codesUpTo2_of_size_le {c : OCode} (h : codeSize c ≤ 2) :
+    c ∈ codesUpTo 2 := by
+  have hpos := codeSize_pos c
+  have hmem := mem_codesUpTo_self c
+  have hcases : codeSize c = 1 ∨ codeSize c = 2 := by omega
+  rcases hcases with h1 | h2
+  · rw [h1] at hmem
+    have hsucc : codesBySize 2
+        = codesBySize 1 ++ [codesExactSucc (codesBySize 1) 0] :=
+      codesBySize_succ_eq (by norm_num)
+    unfold codesUpTo at hmem ⊢
+    rw [hsucc]
+    simp only [List.flatten_append, List.mem_append]
+    exact Or.inl hmem
+  · rwa [h2] at hmem
+
+/-- Clock-3 spectrum table: codes of size <= 2 at their determined
+input `2 - size` (natural clock size+input+1 = 3). -/
+def clock3Costs (O : Nat → Bool) : List Cost :=
+  (codesUpTo 2).flatMap fun c =>
+    if codeSize c ≤ 2 then [costB O 3 c (2 - codeSize c)] else []
+
+/-- Completeness: every clock-3 cost is in the generated table
+(via `mem_codesUpTo_self` completeness from item1_08). -/
+theorem clock3_complete {c : OCode} {x : Nat}
+    (h : codeSize c + x + 1 = 3) :
+    tmCost (fun _ => false) 3 c x ∈ clock3Costs (fun _ => false) := by
+  have hsize : codeSize c ≤ 2 := by omega
+  have hx : 2 - codeSize c = x := by omega
+  rw [← costB_eq_tmCost]
+  unfold clock3Costs
+  apply List.mem_flatMap.mpr
+  refine ⟨c, mem_codesUpTo2_of_size_le hsize, ?_⟩
+  simp only [hsize, if_true, hx]
+  exact List.mem_singleton_self _
+
+/-- The clock-3 gap is genuine over ALL codes (completeness above),
+not only over the generated table. -/
+theorem clock3_gap : (3, 2) ∉ clock3Costs (fun _ => false) := by
+  decide
+
+theorem clock3_witness_oracle :
+    tmCost (fun n => Nat.testBit 1 n) 3 (.rfind' .query) 0 = (3, 2) := by
+  rw [← costB_eq_tmCost]
+  decide
+
+def clockNat3 (p : OCode × Nat) : Nat := codeSize p.1 + p.2 + 1
+
+def witness3Pair : OCode × Nat := (.rfind' .query, 0)
+
+def qB3 : Cost → Bool :=
+  fun c => if c = (1, 0) ∨ c = (3, 2) then false else true
+
+theorem qB3_true_of_ne {c : Cost} (h1 : c ≠ (1, 0)) (h3 : c ≠ (3, 2)) :
+    qB3 c = true := by
+  simp [qB3, h1, h3]
+
+def algCostClock3 : ((OCode × Nat) → Int) → (OCode × Nat) → Cost :=
+  fun At p =>
+    if At witness3Pair == 2 then (3, 2)
+    else tmCost (fun n => At (OCode.query, n) = 1) (clockNat3 p) p.1 p.2
+
+/-- TOY evasion base at the NATURAL clock `size+input+1`, point
+(3,2): the C1 gap made complete. Machine-computed costs. -/
+def clock3EvasionBase : SchemaSlot where
+  clockU := clockNat3
+  clockB := clockNat3
+  predU := fun _ => True
+  predB := fun _ => True
+  oracleCostU := fun O p =>
+    tmCost (fun n => O (OCode.query, n)) (clockNat3 p) p.1 p.2
+  oracleCostB := fun O p =>
+    tmCost (fun n => O (OCode.query, n)) (clockNat3 p) p.1 p.2
+  algCost := algCostClock3
+  Qb := qB3
+  f := (1, 0)
+  tmU := fun _ _ => rfl
+  tmB := fun _ _ => rfl
+  universal := by
+    intro p _
+    obtain ⟨q, hq⟩ := tmCost_mem (fun _ => false) (clockNat3 p) p.1 p.2
+    show qB3 (tmCost (fun _ => false) (clockNat3 p) p.1 p.2) = true
+    rw [hq]
+    apply qB3_true_of_ne
+    · intro hcon
+      have h1 := congrArg Prod.fst hcon
+      simp [clockNat3] at h1
+      have := codeSize_pos p.1
+      omega
+    · intro hcon
+      have hclock : clockNat3 p = 3 := congrArg Prod.fst hcon
+      have hq3 : q = 2 := congrArg Prod.snd hcon
+      have hcost : tmCost (fun _ => false) 3 p.1 p.2 = (3, 2) := by
+        have htmp := hq
+        rw [hclock, hq3] at htmp
+        exact htmp
+      have hmem := clock3_complete (c := p.1) (x := p.2) hclock
+      rw [hcost] at hmem
+      exact clock3_gap hmem
+  hf_notQ := by simp [qB3]
+  hf_cheap := by simp [bits, actions]
+  hf_nonzero := by simp
+  two_subU := ⟨witness3Pair, (.zero, 1), trivial, trivial,
+    by simp [witness3Pair]⟩
+  cost_nonconstant_subU := by
+    refine ⟨(.zero, 1), (.query, 1), trivial, trivial, ?_⟩
+    have h1 : clockNat3 (OCode.zero, 1) = 3 := rfl
+    have h2 : clockNat3 (OCode.query, 1) = 3 := rfl
+    show tmCost (fun _ => false) (clockNat3 (OCode.zero, 1)) OCode.zero 1
+      ≠ tmCost (fun _ => false) (clockNat3 (OCode.query, 1)) OCode.query 1
+    rw [h1, h2]
+    simp [tmCost, OEvalnQ]
+  costA_bool := by
+    intro O p
+    show algCostClock3 (fun a => if O a then (1 : Int) else 0) p = _
+    unfold algCostClock3
+    have hcond : ((fun a => if O a then (1 : Int) else 0) witness3Pair == 2)
+        = false := by
+      cases hO : O witness3Pair <;> simp [hO]
+    rw [if_neg (by simp [hcond] :
+      ¬ ((fun a => if O a then (1 : Int) else 0) witness3Pair == 2) = true)]
+    congr 2
+    funext n
+    cases hO : O (OCode.query, n) <;> simp [hO]
+
+/-- TOY clock-3 evasion barrier at the natural clock. -/
+def clock3EvasionBarrier : SchemaBarrier where
+  toSchemaSlot := clock3EvasionBase
+  breakRel := by
+    refine ⟨fun a => Nat.testBit 1 a.2, witness3Pair, trivial, ?_⟩
+    show qB3 (tmCost (fun n => Nat.testBit 1 n) (clockNat3 witness3Pair)
+      (.rfind' .query) 0) = false
+    have h1 : clockNat3 witness3Pair = 3 := rfl
+    rw [h1, clock3_witness_oracle]
+    simp [qB3]
+  breakAlg := by
+    refine ⟨fun _ => 2, witness3Pair, trivial, ?_, ?_⟩
+    · intro a ha
+      rcases ha with h | h <;> norm_num at h
+    · show qB3 (algCostClock3 (fun _ => 2) witness3Pair) = false
+      simp [algCostClock3, qB3]
+  boundedViolators := by
+    refine ⟨6, ?_⟩
+    intro c hc
+    by_cases h1 : c = (1, 0)
+    · subst h1; simp [bits, actions] at hc
+    · by_cases h3 : c = (3, 2)
+      · subst h3; simp [bits, actions] at hc
+      · exact qB3_true_of_ne h1 h3
+
+theorem clock3_not_attainable : ¬ Attainable clock3EvasionBase := by
+  intro hA
+  obtain ⟨p', _hp', hcost⟩ := hA witness3Pair 2 trivial
+  have huniv := clock3EvasionBase.universal p' trivial
+  have hclock : clock3EvasionBase.clockB witness3Pair = 3 := rfl
+  rw [hclock] at hcost
+  rw [hcost] at huniv
+  have huniv' : qB3 (3, 2) = true := huniv
+  simp [qB3] at huniv'
+
+#print axioms mem_codesUpTo2_of_size_le
+#print axioms clock3_complete
+#print axioms clock3_gap
+#print axioms clock3_witness_oracle
+#print axioms clock3EvasionBarrier
+#print axioms clock3_not_attainable
+
 end CandidateAttainShadow

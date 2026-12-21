@@ -265,11 +265,13 @@ are over the generated table.
 
 Natural clock `size(c) + input + 1`, per candidate:
 
-- C1 point (3,2): UNKNOWN. Kernel over generated table:
+- C1 point (3,2): PASS-TOY (upgraded item1_14). Kernel over generated table:
   `spec_clock3_C1` - (3,2) empty-unattainable and oracle-attainable
-  (mask 1, code rfind'(query)). Universal over ALL codes at clock 3
-  needs the size<=2 completeness lemma (named). breakAlg still needs
-  the AEvalnQ design (UNKNOWN, unchanged).
+  (mask 1, code rfind'(query)). Completeness over ALL codes at clock 3
+  proved item1_14 (`clock3_complete` via `mem_codesUpTo_self`),
+  gap genuine, evasion instance `clock3EvasionBarrier` kernel.
+  breakAlg uses the stipulated value-2 override (toy), AEvalnQ
+  machine design still UNKNOWN, unchanged.
 - C2 band (4,2..5): FAIL. Kernel `spec_clock4_C2`: (4,2) IS
   empty-attainable at clock 4 (pair of queries, size 3, input 0).
   A tinkered band starting at q=3 is UNKNOWN (named experiment:
