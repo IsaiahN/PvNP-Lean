@@ -2772,7 +2772,272 @@ theorem tm2_eqChecker_sim (a b : Nat) :
         simp [hab, hflag1]
   exact hfinRun
 
-/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-23 standard trio - see header) -/
+/-! ## 24. TM2 ≤-checker (third concrete property)
+
+Same count/decrement machine as §23 with a decide stage for `a ≤ b`:
+counter residue nonempty pushes `1`; empty counter pushes `0` under
+the overflow flag as well (both subcases of `a ≤ b`). Phases A/B are
+re-proved for this machine by the §23 patterns. A third concrete
+TM-grade checker exhibit; no filler instance is claimed. -/
+
+def tm2LeStmtDecide : Turing.OracleTM2.Stmt (fun _ : Fin 3 => Fin 2) (Fin 3)
+    (Fin 2 × Fin 2) 0 :=
+  .peek 2 (fun s o => (s.1, if o.isSome then 1 else 0))
+    (.branch (fun s => s.2 = 1)
+      (.push 1 (fun _ => 1) (.load (fun _ => (0, 0)) .halt))
+      (.push 1 (fun _ => 0) (.load (fun _ => (0, 0)) .halt)))
+
+def leChkTM2 : Turing.BoolOracleFinTM2 where
+  K := Fin 3
+  KDecidableEq := inferInstance
+  KFin := inferInstance
+  k₀ := 0
+  k₁ := 1
+  kq := 0
+  Γ := fun _ => Fin 2
+  Γk₀Fin := inferInstance
+  queryAlpha := fin2EquivBool
+  Λ := Fin 3
+  ΛFin := inferInstance
+  main := 0
+  σ := Fin 2 × Fin 2
+  σFin := inferInstance
+  initialState := (0, 0)
+  m := fun l => if l = 0 then tm2EqStmtA else if l = 1 then tm2EqStmtB
+    else tm2LeStmtDecide
+
+def leCfg (l : Fin 3) (s0 s2 : List (Fin 2)) (s : Fin 2 × Fin 2) :
+    leChkTM2.Cfg :=
+  ⟨some l, s, fun k : Fin 3 => if k = 0 then s0 else if k = 1 then [] else s2⟩
+
+def leHaltCfg (out s2 : List (Fin 2)) : leChkTM2.Cfg :=
+  ⟨none, (0, 0), fun k : Fin 3 => if k = 0 then [] else if k = 1 then out else s2⟩
+
+theorem leChkTM2_step_a_one (inp s2 : List (Fin 2)) :
+    leChkTM2.step (fun _ => false) (leCfg 0 (1 :: inp) s2 (0, 0))
+      = some (leCfg 0 inp (1 :: s2) (0, 0)) := by
+  simp [leChkTM2, tm2EqStmtA, leCfg, Turing.BoolOracleFinTM2.step_def,
+    Turing.OracleTM2.step_some, Turing.OracleTM2.stepAux_peek,
+    Turing.OracleTM2.stepAux_branch, Turing.OracleTM2.stepAux_pop,
+    Turing.OracleTM2.stepAux_push, Turing.OracleTM2.stepAux_goto]
+  congr 1
+  funext k
+  fin_cases k <;> simp [Function.update]
+
+theorem leChkTM2_step_a_sep (inp s2 : List (Fin 2)) :
+    leChkTM2.step (fun _ => false) (leCfg 0 (0 :: inp) s2 (0, 0))
+      = some (leCfg 1 inp s2 (0, 0)) := by
+  simp [leChkTM2, tm2EqStmtA, leCfg, Turing.BoolOracleFinTM2.step_def,
+    Turing.OracleTM2.step_some, Turing.OracleTM2.stepAux_peek,
+    Turing.OracleTM2.stepAux_branch, Turing.OracleTM2.stepAux_pop,
+    Turing.OracleTM2.stepAux_goto]
+  congr 1
+  funext k
+  fin_cases k <;> simp [Function.update]
+
+theorem leChkTM2_step_b_one (inp : List (Fin 2)) (o : Fin 2)
+    (s2 : List (Fin 2)) :
+    leChkTM2.step (fun _ => false) (leCfg 1 (1 :: inp) s2 (o, 0))
+      = some (leCfg 1 inp s2.tail (if s2 = [] then (1 : Fin 2) else o, 0)) := by
+  cases hs2 : s2 with
+  | nil =>
+    simp [leChkTM2, tm2EqStmtB, leCfg, Turing.BoolOracleFinTM2.step_def,
+      Turing.OracleTM2.step_some, Turing.OracleTM2.stepAux_peek,
+      Turing.OracleTM2.stepAux_branch, Turing.OracleTM2.stepAux_pop,
+      Turing.OracleTM2.stepAux_goto, hs2]
+    congr 1
+    funext k
+    fin_cases k <;> simp [Function.update]
+  | cons x xs =>
+    simp [leChkTM2, tm2EqStmtB, leCfg, Turing.BoolOracleFinTM2.step_def,
+      Turing.OracleTM2.step_some, Turing.OracleTM2.stepAux_peek,
+      Turing.OracleTM2.stepAux_branch, Turing.OracleTM2.stepAux_pop,
+      Turing.OracleTM2.stepAux_goto, hs2]
+    congr 1
+    funext k
+    fin_cases k <;> simp [Function.update]
+
+theorem leChkTM2_step_b_none (s2 : List (Fin 2)) (o : Fin 2) :
+    leChkTM2.step (fun _ => false) (leCfg 1 [] s2 (o, 0))
+      = some (leCfg 2 [] s2 (o, 1)) := by
+  simp [leChkTM2, tm2EqStmtB, leCfg, Turing.BoolOracleFinTM2.step_def,
+    Turing.OracleTM2.step_some, Turing.OracleTM2.stepAux_peek,
+    Turing.OracleTM2.stepAux_branch, Turing.OracleTM2.stepAux_goto]
+
+theorem leChkTM2_step_decide (s2 : List (Fin 2)) (o : Fin 2) :
+    leChkTM2.step (fun _ => false) (leCfg 2 [] s2 (o, 1))
+      = some (leHaltCfg [if s2 = [] then (0 : Fin 2) else 1] s2) := by
+  cases hs2 : s2 with
+  | nil =>
+    fin_cases o <;>
+      simp [leChkTM2, tm2LeStmtDecide, leCfg, leHaltCfg,
+        Turing.BoolOracleFinTM2.step_def, Turing.OracleTM2.step_some,
+        Turing.OracleTM2.stepAux_peek, Turing.OracleTM2.stepAux_branch,
+        Turing.OracleTM2.stepAux_push, Turing.OracleTM2.stepAux_load,
+        Turing.OracleTM2.stepAux_halt, hs2] <;>
+      (congr 1; funext k; fin_cases k <;> simp [Function.update])
+  | cons x xs =>
+    fin_cases o <;>
+      simp [leChkTM2, tm2LeStmtDecide, leCfg, leHaltCfg,
+        Turing.BoolOracleFinTM2.step_def, Turing.OracleTM2.step_some,
+        Turing.OracleTM2.stepAux_peek, Turing.OracleTM2.stepAux_branch,
+        Turing.OracleTM2.stepAux_push, Turing.OracleTM2.stepAux_load,
+        Turing.OracleTM2.stepAux_halt, hs2] <;>
+      (congr 1; funext k; fin_cases k <;> simp [Function.update])
+
+/-- Phase A: count `a` onto the counter stack, consume separator. -/
+theorem leChkTM2_phase_a :
+    ∀ (a : Nat) (rest s2 : List (Fin 2)),
+      tm2Run leChkTM2 (fun _ => false) (a + 1)
+          (leCfg 0 (List.replicate a (1 : Fin 2) ++ [0] ++ rest) s2 (0, 0))
+        = some (leCfg 1 rest (List.replicate a (1 : Fin 2) ++ s2) (0, 0)) := by
+  intro a
+  induction a with
+  | zero =>
+    intro rest s2
+    show leChkTM2.step (fun _ => false) (leCfg 0 ([0] ++ rest) s2 (0, 0)) = _
+    rw [show ([0] ++ rest) = (0 : Fin 2) :: rest from rfl,
+      leChkTM2_step_a_sep]
+    simp
+  | succ a iha =>
+    intro rest s2
+    have hrun : tm2Run leChkTM2 (fun _ => false) (a + 2)
+          (leCfg 0 (List.replicate (a + 1) (1 : Fin 2) ++ [0] ++ rest) s2 (0, 0))
+        = tm2Run leChkTM2 (fun _ => false) (a + 1)
+            (leCfg 0 (List.replicate a (1 : Fin 2) ++ [0] ++ rest) (1 :: s2) (0, 0)) := by
+      simp only [tm2Run, Function.iterate_succ_apply, Option.bind_some]
+      rw [show List.replicate (a + 1) (1 : Fin 2) ++ [0] ++ rest
+            = 1 :: (List.replicate a (1 : Fin 2) ++ [0] ++ rest) from rfl]
+      rw [leChkTM2_step_a_one]
+      rfl
+    rw [hrun, iha rest (1 :: s2)]
+    congr 1
+    congr 1
+    simp [List.replicate_succ', List.append_assoc]
+
+/-- Phase B: decrement counter per `b` symbol, overflow flag on empty. -/
+theorem leChkTM2_phase_b :
+    ∀ (b : Nat) (c : List (Fin 2)) (o : Fin 2),
+      tm2Run leChkTM2 (fun _ => false) (b + 1)
+          (leCfg 1 (List.replicate b (1 : Fin 2)) c (o, 0))
+        = some (leCfg 2 [] (c.drop b)
+            ((if b ≤ c.length then o else 1), 1)) := by
+  intro b
+  induction b with
+  | zero =>
+    intro c o
+    show leChkTM2.step (fun _ => false) (leCfg 1 [] c (o, 0)) = _
+    rw [leChkTM2_step_b_none]
+    simp
+  | succ b ihb =>
+    intro c o
+    have hrun : tm2Run leChkTM2 (fun _ => false) (b + 2)
+          (leCfg 1 (List.replicate (b + 1) (1 : Fin 2)) c (o, 0))
+        = tm2Run leChkTM2 (fun _ => false) (b + 1)
+            (leCfg 1 (List.replicate b (1 : Fin 2)) c.tail
+              ((if c = [] then (1 : Fin 2) else o), 0)) := by
+      simp only [tm2Run, Function.iterate_succ_apply, Option.bind_some]
+      rw [show List.replicate (b + 1) (1 : Fin 2)
+            = 1 :: List.replicate b (1 : Fin 2) from rfl]
+      rw [leChkTM2_step_b_one]
+      rfl
+    rw [hrun, ihb c.tail (if c = [] then (1 : Fin 2) else o)]
+    cases c with
+    | nil => simp
+    | cons x xs =>
+      simp only [List.tail_cons, List.length_cons, List.drop_succ_cons]
+      by_cases hb : b ≤ xs.length <;> simp [hb]
+
+/-- TM2 ≤-checker simulation: `a + b + 3` steps, pushing `0` iff `a ≤ b`. -/
+theorem tm2_leChecker_sim (a b : Nat) :
+    tm2Run leChkTM2 (fun _ => false) (a + b + 3)
+        (leChkTM2.initList
+          (List.replicate a (1 : Fin 2) ++ [0] ++ List.replicate b (1 : Fin 2)))
+      = some (leHaltCfg [if a ≤ b then (0 : Fin 2) else (1 : Fin 2)]
+          ((List.replicate a (1 : Fin 2)).drop b)) := by
+  have hinit : leChkTM2.initList
+        (List.replicate a (1 : Fin 2) ++ [0] ++ List.replicate b (1 : Fin 2))
+      = leCfg 0 (List.replicate a (1 : Fin 2) ++ [0] ++ List.replicate b (1 : Fin 2))
+          [] (0, 0) := by
+    simp only [leChkTM2, Turing.BoolOracleFinTM2.initList_def, leCfg]
+    congr 1
+    funext k
+    fin_cases k <;> simp
+  rw [hinit]
+  have hA := leChkTM2_phase_a a (List.replicate b (1 : Fin 2)) []
+  have hrun1 : tm2Run leChkTM2 (fun _ => false) (a + b + 3)
+        (leCfg 0 (List.replicate a (1 : Fin 2) ++ [0] ++ List.replicate b (1 : Fin 2))
+          [] (0, 0))
+      = tm2Run leChkTM2 (fun _ => false) (b + 2)
+          (leCfg 1 (List.replicate b (1 : Fin 2))
+            (List.replicate a (1 : Fin 2)) (0, 0)) := by
+    have hA' : (fun oc => oc.bind (leChkTM2.step (fun _ => false)))^[a + 1]
+        (some (leCfg 0 (List.replicate a (1 : Fin 2) ++ [0] ++ List.replicate b (1 : Fin 2))
+          [] (0, 0)))
+      = some (leCfg 1 (List.replicate b (1 : Fin 2))
+          (List.replicate a (1 : Fin 2)) (0, 0)) := by
+      simpa [tm2Run] using hA
+    simp only [tm2Run]
+    rw [show a + b + 3 = (b + 2) + (a + 1) from by omega,
+      Function.iterate_add_apply, hA']
+  rw [hrun1]
+  have hB := leChkTM2_phase_b b (List.replicate a (1 : Fin 2)) 0
+  have hrun2 : tm2Run leChkTM2 (fun _ => false) (b + 2)
+        (leCfg 1 (List.replicate b (1 : Fin 2))
+          (List.replicate a (1 : Fin 2)) (0, 0))
+      = tm2Run leChkTM2 (fun _ => false) 1
+          (leCfg 2 [] ((List.replicate a (1 : Fin 2)).drop b)
+            ((if b ≤ a then (0 : Fin 2) else 1), 1)) := by
+    have hB' : (fun oc => oc.bind (leChkTM2.step (fun _ => false)))^[b + 1]
+        (some (leCfg 1 (List.replicate b (1 : Fin 2))
+          (List.replicate a (1 : Fin 2)) (0, 0)))
+      = some (leCfg 2 [] ((List.replicate a (1 : Fin 2)).drop b)
+          ((if b ≤ a then (0 : Fin 2) else 1), 1)) := by
+      simpa [tm2Run] using hB
+    simp only [tm2Run]
+    rw [show b + 2 = 1 + (b + 1) from by omega, Function.iterate_add_apply, hB']
+  rw [hrun2]
+  have hfin := leChkTM2_step_decide ((List.replicate a (1 : Fin 2)).drop b)
+    (if b ≤ a then (0 : Fin 2) else 1)
+  have hfinRun : tm2Run leChkTM2 (fun _ => false) 1
+        (leCfg 2 [] ((List.replicate a (1 : Fin 2)).drop b)
+          ((if b ≤ a then (0 : Fin 2) else 1), 1))
+      = some (leHaltCfg [if a ≤ b then (0 : Fin 2) else (1 : Fin 2)]
+          ((List.replicate a (1 : Fin 2)).drop b)) := by
+    show leChkTM2.step (fun _ => false)
+        (leCfg 2 [] ((List.replicate a (1 : Fin 2)).drop b)
+          ((if b ≤ a then (0 : Fin 2) else 1), 1)) = _
+    rw [hfin]
+    congr 1
+    by_cases hle : b ≤ a
+    · by_cases hab : a = b
+      · simp [hab, List.drop_replicate, hle]
+      · have hne : (List.replicate a (1 : Fin 2)).drop b ≠ [] := by
+          rw [List.drop_replicate]
+          obtain ⟨k, hk⟩ : ∃ k, a - b = k + 1 := ⟨a - b - 1, by omega⟩
+          rw [hk]
+          simp
+        simp [hle, hne, show ¬ a ≤ b by omega, show ¬ a - b = 0 by omega]
+    · have hlt : a < b := by omega
+      have hdrop : (List.replicate a (1 : Fin 2)).drop b = [] := by
+        rw [List.drop_replicate, Nat.sub_eq_zero_of_le (le_of_lt hlt)]
+        simp
+      simp [hle, hdrop, show a ≤ b by omega]
+  exact hfinRun
+
+namespace BarrierFree
+
+variable {S : OracleSlot}
+
+/-- Impossibility bound: TM-constructive naturality excludes barrier
+freeness. A filler must fail largeness or TM constructivity. -/
+theorem not_of_isNaturalTM (h : S.toSlotData.IsNaturalTM) :
+    ¬ BarrierFree S :=
+  fun hb => hb.nonNatural h.isNatural
+
+end BarrierFree
+
+/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-24 standard trio - see header) -/
 
 #print axioms SlotData.slotII_all
 #print axioms SlotData.f_not_in_cost_range
@@ -2826,5 +3091,9 @@ theorem tm2_eqChecker_sim (a b : Nat) :
 #print axioms eqChkTM2_phase_a
 #print axioms eqChkTM2_phase_b
 #print axioms tm2_eqChecker_sim
+#print axioms leChkTM2_phase_a
+#print axioms leChkTM2_phase_b
+#print axioms tm2_leChecker_sim
+#print axioms BarrierFree.not_of_isNaturalTM
 
 end SlotIIAtom
