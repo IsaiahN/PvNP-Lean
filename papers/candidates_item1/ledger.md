@@ -45,6 +45,10 @@ Root/coverage attempt (loops item1_06/07):
 | Derivable regimes | kernel: `attainable_of_input_clock`, `attainable_of_const_clock` (both carry named pump-closure hypotheses) |
 | Axiom labels | A1 grounding MODELLING; A2 ONE Qb SPEC; A3 simultaneity SPEC (phase drops it); A4 attainability EXTRA pending item1_07; A5 cheap/bounded/nonconstant SPEC |
 | Evasion | item1_07 DONE kernel: `evasionBarrier` (simultaneous, machine-computed, ONE Qb) + `evasion_not_attainable`; coverage theorem FALSE without A4; A4 is EXTRA and independent (evasion is the model). Endpoint: A1+A2+A3+A5+A4 inconsistent; without A4 phase inhabitant exists (toy) |
+| A4 in class 1 size clocks | INDEPENDENT (clock=size): `sizeEvasionBarrier` + `sizeEvasion_not_attainable` kernel modulo disclosed native_decide spectrum chunk (`size4_all_ok`, Lean.ofReduceBool); completeness `mem_codesUpTo_self` kernel trio. 2^size/size^2 UNKNOWN (named spectrum experiment) |
+| A4 in class 2 input clocks | item1_09 pending |
+| A4 in class 3 TM2 costs | item1_10 pending |
+| A4 in class 4 evaluator clocks | item1_11 pending |
 
 Shadow: `lean/CandidateShadow.lean`, EXIT=0, 0 sorryAx
 (`pump_eval`, `pump_tmCost`, `no_tmBarrierSlot`,

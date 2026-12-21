@@ -153,7 +153,24 @@ algebraic access (proved), genuinely oracle-dependent Boolean cost
 restated at TM grade as one <code>TMBarrierSlot</code> over
 <code>OCode × Nat</code> (<code>TMBarrierSlot.tm_code_all</code>).
 Existence of that data is the RUN 1556/1607 kernel-build gap,
-unchanged and unclaimed.</li>
+unchanged and unclaimed.
+Item-1 shadow scoping (papers/candidates_item1/, loops item1_01-08):
+<code>TMBarrierSlot</code> emptiness is kernel-checked under the
+single-fuel modelling choice (<code>CandidateShadow.no_tmBarrierSlot</code>:
+pump codes attain every (fuel,q) at the empty oracle); the single
+global fuel pinning the bits coordinate is a modelling choice in
+this file, not part of RUN 1607. Simultaneity of the seven parts
+for ONE Q is RUN 1607/1610/1617 spec; phase variants (per-code
+clocks, staged fuels, clocked subclasses) are SPEC-CHANGES under
+RUN 1617 SLOT-II-NOT-FILLED-BY-STAGING. Every pump needs an
+attainability assumption (A4: some empty-oracle code attains the
+breaking (clock,q) pair); A4 is an extra axiom,
+independent of machine-grounding plus simultaneity, with a
+kernel-checked separating evasion instance
+(<code>CandidateCoverageShadow.evasionBarrier</code>) and a
+size-clock evasion (<code>CandidateAttainShadow.sizeEvasionBarrier</code>,
+spectrum chunk by disclosed native_decide). No filler is claimed
+anywhere in this scoping.</li>
 </ul>
 </body>
 </html>
