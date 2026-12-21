@@ -29,9 +29,11 @@ claimed, no P vs NP claim, no circuit lower bound.
 DISCLOSED native chunks: `prodK16_oracle`, `prodK24_oracle` and
 `prodK36_oracle` are `native_decide` (kernel `decide` over evalB at
 fuels 16/24/36 failed to reduce, observed this loop; axiom
-Lean.ofReduceBool, visible in `#print axioms`). Every other theorem
-here is kernel (standard trio where the OEvalnQ equation lemmas
-intrude). This matches the disclosure pattern of
+Lean.ofReduceBool, visible in `#print axioms`). Further disclosed
+native chunks: tower instances and `phi_counterexample_eval`
+(loop_collapse_03) and `gated_empty` (loop_collapse_05). Every
+other theorem here is kernel (standard trio where the OEvalnQ
+equation lemmas intrude). This matches the disclosure pattern of
 CombinedClockShadow.
 -/
 
@@ -1909,6 +1911,290 @@ theorem tower_pairqq_empty (d : Nat) (hd : 1 ≤ d) :
         = (2 * (t + 1) + 11, 3 * t + 14 + 2) := h
       _ = (2 * (t + 1) + 11, 3 * (t + 1) + 13) := by congr 1 <;> omega
 
+/-! ## Path A item 2a: M1-general head-sensitive rfind steps
+
+`precSpine cf` holds when evaluation of cf at any input z always
+evaluates some prec subcode at an input with second component
+equal to z.unpair.2 (prec itself, a pair component at the same
+input, the cg of a comp at the same input, or inside an rfind'
+whose first cf evaluation is at the same first component). For
+such cf, rfind steps are bounded by sqrt(sqrt F)+1 for every
+oracle (`rfind_steps_le_general`), strictly stronger than the
+sqrt F+1 from `query_bound_aux` when the spine is prec-headed.
+Gated predicates pair (subFrom T) (prec succ tree) are
+prec-spine-headed through their first component. -/
+
+def precSpine : OCode → Bool
+  | .prec _ _ => true
+  | .pair cf1 cf2 => precSpine cf1 || precSpine cf2
+  | .comp _ cf2 => precSpine cf2
+  | .rfind' cf => precSpine cf
+  | _ => false
+
+theorem spine_prec_eval : ∀ (cf : OCode), precSpine cf = true →
+    ∀ (O : Nat → Bool) (F z y q : Nat),
+      OEvalnQ O F cf z = some (y, q) →
+      ∃ (a' m' : Nat) (cf1 cg1 : OCode) (y' q' : Nat),
+        m' = z.unpair.2 ∧
+        OEvalnQ O F (.prec cf1 cg1) (Nat.pair a' m') = some (y', q') := by
+  intro cf
+  induction cf with
+  | zero => intro h; simp [precSpine] at h
+  | succ => intro h; simp [precSpine] at h
+  | left => intro h; simp [precSpine] at h
+  | right => intro h; simp [precSpine] at h
+  | query => intro h; simp [precSpine] at h
+  | pair cf1 cf2 ih1 ih2 =>
+    intro hsp O F z y q h
+    simp only [precSpine, Bool.or_eq_true] at hsp
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : z ≤ F
+      · cases hf : OEvalnQ O (F + 1) cf1 z with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          obtain ⟨y1, q1⟩ := pf
+          cases hg : OEvalnQ O (F + 1) cf2 z with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨y2, q2⟩ := pg
+            rcases hsp with h1 | h2
+            · exact ih1 h1 O (F + 1) z y1 q1 hf
+            · exact ih2 h2 O (F + 1) z y2 q2 hg
+      · simp [OEvalnQ, hx] at h
+  | comp cf1 cf2 ih1 ih2 =>
+    intro hsp O F z y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : z ≤ F
+      · cases hg : OEvalnQ O (F + 1) cf2 z with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ O (F + 1) cf1 yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            exact ih2 hsp O (F + 1) z yg qg hg
+      · simp [OEvalnQ, hx] at h
+  | prec cf1 cg1 ih1 ih2 =>
+    intro hsp O F z y q h
+    refine ⟨z.unpair.1, z.unpair.2, cf1, cg1, y, q, rfl, ?_⟩
+    rw [Nat.pair_unpair]
+    exact h
+  | rfind' cf ih =>
+    intro hsp O F z y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = z :=
+        ⟨z.unpair.1, z.unpair.2, Nat.pair_unpair z⟩
+      have hm2 : (Nat.pair a m).unpair.2 = m := by
+        rw [Nat.unpair_pair]
+      by_cases hx : Nat.pair a m ≤ F
+      · cases hf : OEvalnQ O (F + 1) cf (Nat.pair a m) with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          obtain ⟨yv, qx⟩ := pf
+          obtain ⟨a', m', cf1, cg1, y', q', hm', hev⟩ :=
+            ih hsp O (F + 1) (Nat.pair a m) yv qx hf
+          exact ⟨a', m', cf1, cg1, y', q', hm', hev⟩
+      · simp [OEvalnQ, hx] at h
+
+/-- M1-general: rfind steps through any prec-spine predicate end
+at index at most sqrt(sqrt F)+1, for every oracle. -/
+theorem rfind_steps_le_general (O : Nat → Bool) : ∀ (F : Nat)
+    (cf : OCode), precSpine cf = true →
+    ∀ (a m y q : Nat),
+    OEvalnQ O (F + 1) (.rfind' cf) (Nat.pair a m) = some (y, q) →
+    y ≤ Nat.sqrt (Nat.sqrt F) + 1 := by
+  intro F
+  induction F with
+  | zero =>
+    intro cf hsp a m y q h
+    by_cases hx : Nat.pair a m ≤ 0
+    · cases hf : OEvalnQ O 1 cf (Nat.pair a m) with
+      | none => simp [OEvalnQ, hx, hf] at h
+      | some pf =>
+        obtain ⟨yv, qx⟩ := pf
+        by_cases hy : yv = 0
+        · have h2 : OEvalnQ O 1 (.rfind' cf) (Nat.pair a m)
+              = some (m, qx) := by simp [OEvalnQ, hx, hf, hy]
+          rw [h2] at h
+          simp at h
+          obtain ⟨rfl, -⟩ := h
+          obtain ⟨a', m', cf1, cg1, y', q', hm', hev⟩ :=
+            spine_prec_eval cf hsp O 1 (Nat.pair a m) yv qx hf
+          have hm2 : (Nat.pair a m).unpair.2 = m := by
+            rw [Nat.unpair_pair]
+          rw [hm2] at hm'
+          have hle := prec_iter_le O 0 cf1 cg1 a' m' y' q' hev
+          omega
+        · have h2 : OEvalnQ O 1 (.rfind' cf) (Nat.pair a m) = none := by
+            simp [OEvalnQ, hx, hf, hy]
+          rw [h2] at h
+          simp at h
+    · simp [OEvalnQ, hx] at h
+  | succ F ih =>
+    intro cf hsp a m y q h
+    by_cases hx : Nat.pair a m ≤ F + 1
+    · cases hf : OEvalnQ O (F + 1 + 1) cf (Nat.pair a m) with
+      | none => simp [OEvalnQ, hx, hf] at h
+      | some pf =>
+        obtain ⟨yv, qx⟩ := pf
+        by_cases hy : yv = 0
+        · have h2 : OEvalnQ O (F + 1 + 1) (.rfind' cf) (Nat.pair a m)
+              = some (m, qx) := by simp [OEvalnQ, hx, hf, hy]
+          rw [h2] at h
+          simp at h
+          obtain ⟨rfl, -⟩ := h
+          obtain ⟨a', m', cf1, cg1, y', q', hm', hev⟩ :=
+            spine_prec_eval cf hsp O (F + 1 + 1) (Nat.pair a m) yv qx hf
+          have hm2 : (Nat.pair a m).unpair.2 = m := by
+            rw [Nat.unpair_pair]
+          rw [hm2] at hm'
+          have hle := prec_iter_le O (F + 1) cf1 cg1 a' m' y' q' hev
+          have hs : Nat.sqrt (Nat.sqrt F) ≤ Nat.sqrt (Nat.sqrt (F + 1)) :=
+            Nat.sqrt_le_sqrt (Nat.sqrt_le_sqrt (Nat.le_succ F))
+          omega
+        · cases hrec : OEvalnQ O (F + 1) (.rfind' cf) (Nat.pair a (m + 1)) with
+          | none =>
+            have h2 : OEvalnQ O (F + 1 + 1) (.rfind' cf) (Nat.pair a m)
+                = none := by simp [OEvalnQ, hx, hf, hy, hrec]
+            rw [h2] at h
+            simp at h
+          | some pr =>
+            obtain ⟨res, qr⟩ := pr
+            have h2 : OEvalnQ O (F + 1 + 1) (.rfind' cf) (Nat.pair a m)
+                = some (res, qx + qr) := by
+              simp [OEvalnQ, hx, hf, hy, hrec]
+            rw [h2] at h
+            simp at h
+            obtain ⟨rfl, -⟩ := h
+            have hres := ih cf hsp a (m + 1) res qr hrec
+            have hs : Nat.sqrt (Nat.sqrt F) ≤ Nat.sqrt (Nat.sqrt (F + 1)) :=
+              Nat.sqrt_le_sqrt (Nat.sqrt_le_sqrt (Nat.le_succ F))
+            omega
+    · simp [OEvalnQ, hx] at h
+
+/-- M1-general corollary: query bound through prec-spine rfind. -/
+theorem rfind_spine_bound (O : Nat → Bool) (F : Nat) (cf : OCode)
+    (hsp : precSpine cf = true) (a m y q : Nat)
+    (h : OEvalnQ O F (.rfind' cf) (Nat.pair a m) = some (y, q)) :
+    q ≤ (Nat.sqrt (Nat.sqrt F) + 2) * Bnd cf F := by
+  obtain ⟨_, _, hq⟩ := (query_bound_aux O F).2.2 cf a m y q h
+  cases F with
+  | zero => simp [OEvalnQ] at h
+  | succ F =>
+    have hy := rfind_steps_le_general O F cf hsp a m y q h
+    have hs : Nat.sqrt (Nat.sqrt F) ≤ Nat.sqrt (Nat.sqrt (F + 1)) :=
+      Nat.sqrt_le_sqrt (Nat.sqrt_le_sqrt (Nat.le_succ F))
+    have hsteps : y + 1 - m ≤ Nat.sqrt (Nat.sqrt (F + 1)) + 2 := by omega
+    exact le_trans hq (Nat.mul_le_mul_right _ hsteps)
+
+/-! ## Path A item 2b: M2 guard-coupling values
+
+In successful evaluations, intermediate values at guarded calls
+are bounded by the fuel: comp intermediates are at most F, rfind
+outputs at most sqrt F, prec recursive values at most sqrt F
+(`prec_rec_le_sqrt`, loop_collapse_04). These are the Out0
+guard-coupling facts; the remaining step for a rank-independent
+empty bound is stated in loop_collapse_05. -/
+
+theorem rfind_out_le_sqrt (O : Nat → Bool) (F : Nat) (cf : OCode)
+    (a m y q : Nat)
+    (h : OEvalnQ O F (.rfind' cf) (Nat.pair a m) = some (y, q)) :
+    y ≤ Nat.sqrt F :=
+  ((query_bound_aux O F).2.2 cf a m y q h).2.1
+
+theorem comp_mid_le (O : Nat → Bool) (F : Nat) (cf cg : OCode)
+    (x z q : Nat)
+    (h : OEvalnQ O (F + 1) (.comp cf cg) x = some (z, q)) :
+    ∃ y q1 q2, OEvalnQ O (F + 1) cg x = some (y, q1)
+      ∧ OEvalnQ O (F + 1) cf y = some (z, q2) ∧ y ≤ F ∧ q1 + q2 = q := by
+  by_cases hx : x ≤ F
+  · cases hg : OEvalnQ O (F + 1) cg x with
+    | none => simp [OEvalnQ, hx, hg] at h
+    | some pg =>
+      obtain ⟨y, q1⟩ := pg
+      cases hf : OEvalnQ O (F + 1) cf y with
+      | none => simp [OEvalnQ, hx, hg, hf] at h
+      | some pf =>
+        obtain ⟨z', q2⟩ := pf
+        simp [OEvalnQ, hx, hg, hf] at h
+        obtain ⟨rfl, rfl⟩ := h
+        have hy : y ≤ F := by
+          by_contra hgt
+          push_neg at hgt
+          rw [OEvalnQ_none_of_gt O F cf y hgt] at hf
+          simp at hf
+        exact ⟨y, q1, q2, rfl, hf, hy, rfl⟩
+  · simp [OEvalnQ, hx] at h
+
+/-! ## Path A item 2c: gated wide-rfind empty instance
+
+`subFrom T` computes T - t (truncated) by prec recursion on T;
+its fuel guard forces T^4 <= F, so at fuel 412 only T <= 4 fits.
+`gatedCode` is rfind'(pair (subFrom 4) (prec succ (queryTree 170))),
+size 412, and empty-attains 1710 queries at (412, 0), above the
+[0,n] U [n+9,3n-1] interval of loop_collapse_04 (3*206-1 = 617).
+DISCLOSED native chunk (compiled evalB); the general gated
+family statement is recorded as PL evidence in loop_collapse_05. -/
+
+def constCode : Nat → OCode
+  | 0 => .zero
+  | n + 1 => .comp .succ (constCode n)
+
+theorem codeSize_constCode : ∀ n, codeSize (constCode n) = 2 * n + 1 := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    show codeSize (.comp .succ (constCode n)) = 2 * (n + 1) + 1
+    simp [codeSize, ih]
+    omega
+
+def subFrom : Nat → OCode
+  | 0 => .prec .zero .zero
+  | T + 1 => .prec (constCode (T + 1))
+      (.comp (subFrom T) (.pair (constCode T) (.comp .left .right)))
+
+theorem codeSize_subFrom : ∀ T, codeSize (subFrom T) = 2 * T * T + 8 * T + 3 := by
+  intro T
+  induction T with
+  | zero => rfl
+  | succ T ih =>
+    show codeSize (.prec (constCode (T + 1))
+      (.comp (subFrom T) (.pair (constCode T) (.comp .left .right))))
+      = 2 * (T + 1) * (T + 1) + 8 * (T + 1) + 3
+    simp [codeSize, codeSize_constCode, ih]
+    ring
+
+def queryTree : Nat → OCode
+  | 0 => .query
+  | n + 1 => .pair .query (queryTree n)
+
+theorem codeSize_queryTree : ∀ n, codeSize (queryTree n) = 2 * n + 1 := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    show codeSize (.pair .query (queryTree n)) = 2 * (n + 1) + 1
+    simp [codeSize, ih]
+    omega
+
+def gatedCode : OCode :=
+  .rfind' (.pair (subFrom 4) (.prec .succ (queryTree 170)))
+
+theorem codeSize_gatedCode : codeSize gatedCode = 412 := by
+  simp [gatedCode, codeSize, codeSize_subFrom, codeSize_queryTree]
+
+theorem gated_empty :
+    tmCost (fun _ => false) 412 gatedCode 0 = (412, 1710) := by
+  rw [← costB_eq_tmCost]; native_decide
+
+
 #print axioms not_richPad_clockProd
 #print axioms not_richPad_clockProd0
 #print axioms not_richPad_clockLinS2X
@@ -1949,6 +2235,13 @@ theorem tower_pairqq_empty (d : Nat) (hd : 1 ≤ d) :
 #print axioms tower_rfindq_junk_empty
 #print axioms tower_pairqq_junk_empty
 #print axioms tower_pairqq_empty
+
+#print axioms spine_prec_eval
+#print axioms rfind_steps_le_general
+#print axioms rfind_spine_bound
+#print axioms rfind_out_le_sqrt
+#print axioms comp_mid_le
+#print axioms gated_empty
 
 end BothCollapseShadow
 
