@@ -2599,7 +2599,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - FIFTH-FAILURE: distinct from BK-1 (book algorithm counts) - here the currency is native execution actions, the first such donor; distinct from BK-4 (height). If it collapses to a killed price row (GQ-4/GQ-10/U5) or to F3-by-definition, stamp B with G3 reason.
 - PRE-REGISTRATION: state the two currencies, the step model, and the four route/barrier gates before search.
 - SHADOW: an unverified kernel is not a receipt; a structural analogue is not the general class; a claimed solver lower bound is not banked; analogy != receipt; no claim imported.
-- Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Source: Zenodo record 17886403 (description read in full; files restricted; Lean repo 404). Artifact: papers/room_sa1_structural_action.md. no claim.
+- Status: BANKED (Run 1812): CLOSED - SA-double-dagger G3 class PASS but general FAIL (F3 by stipulation: Action>=T+1 true because lambda>=1); FOI pre-screen all four act/B clauses missing; kernel UNVERIFIED (repo 404); NOT FOUND object-scoped + NOT SEARCHED-with-reason. Artifact: papers/room_sa1_structural_action.md. no claim.
 
 ## Common rules (kept intact across all four rooms)
 
