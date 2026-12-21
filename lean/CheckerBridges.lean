@@ -55,7 +55,6 @@ theorem TMConstructivePoly.of_code_poly (S : SlotData) (chk : Nat.Partrec.Code)
     (Nat.pair c.1 c.2) (fun _ => false)
   rw [hout] at hagree
   obtain ⟨⟨out', q⟩, hq, hout'⟩ := Option.map_eq_some_iff.mp hagree
-  simp only [Prod.fst] at hout'
   subst hout'
   exact ⟨out', q, hq, hiff⟩
 
@@ -76,7 +75,6 @@ theorem TMConstructivePoly.of_erase_code (S : SlotData) (chk : OCode)
     (Nat.pair c.1 c.2)
   rw [hout] at hagree
   obtain ⟨⟨out', q⟩, hq', hout'⟩ := Option.map_eq_some_iff.mp hagree
-  simp only [Prod.fst] at hout'
   subst hout'
   exact ⟨out', q, hq', hiff⟩
 
@@ -142,6 +140,186 @@ theorem tmConstructivePoly_zeroPair_via_bridge (S : SlotData)
   rw [hS c]
   omega
 
+/-! ## Increment 02: prec/rfind' fuel invariants at code grade -/
+
+/-- Fuel monotonicity at `evaln` grade: success at fuel `k` persists at
+any larger fuel. Via Mathlib `evaln_mono`. -/
+theorem evaln_some_mono {c : Nat.Partrec.Code} {k k' n y : Nat}
+    (hk : k ≤ k') (h : Nat.Partrec.Code.evaln k c n = some y) :
+    Nat.Partrec.Code.evaln k' c n = some y := by
+  have hmem : y ∈ Nat.Partrec.Code.evaln k c n := by simp [h]
+  have hmem2 := Nat.Partrec.Code.evaln_mono hk hmem
+  exact Option.mem_def.mp hmem2
+
+/-- Guard measure: successful evaluation at fuel `k+1` on input `n`
+forces `n ≤ k` (every `evaln` clause is guarded). -/
+theorem evaln_input_le_of_succ {c : Nat.Partrec.Code} {k n y : Nat}
+    (h : Nat.Partrec.Code.evaln (k + 1) c n = some y) : n ≤ k := by
+  by_contra hgt
+  push Not at hgt
+  have hg : ¬ n ≤ k := by omega
+  have hnone : Nat.Partrec.Code.evaln (k + 1) c n = none := by
+    cases c <;> simp [Nat.Partrec.Code.evaln, hg]
+  rw [hnone] at h
+  simp at h
+
+/-- One-step prec recurrence (success form): the successor case of the
+`prec` clause, with the recursion at fuel `k` and the step at `k+1`. -/
+theorem evaln_prec_succ_of {cf cg : Nat.Partrec.Code} {k a m z w : Nat}
+    (hg : Nat.pair a (m + 1) ≤ k)
+    (hrec : Nat.Partrec.Code.evaln k (.prec cf cg) (Nat.pair a m) = some z)
+    (hcg : Nat.Partrec.Code.evaln (k + 1) cg (Nat.pair a (Nat.pair m z)) = some w) :
+    Nat.Partrec.Code.evaln (k + 1) (.prec cf cg) (Nat.pair a (m + 1)) = some w := by
+  simp only [Nat.Partrec.Code.evaln, Nat.unpaired, Nat.unpair_pair]
+  simp [hrec, hcg, hg]
+
+/-- Base case of the `prec` clause: at second component `0`, `prec`
+evaluates the base code. -/
+theorem evaln_prec_zero_of {cf cg : Nat.Partrec.Code} {k a base : Nat}
+    (hg : Nat.pair a 0 ≤ k)
+    (hcf : Nat.Partrec.Code.evaln (k + 1) cf a = some base) :
+    Nat.Partrec.Code.evaln (k + 1) (.prec cf cg) (Nat.pair a 0) = some base := by
+  simp only [Nat.Partrec.Code.evaln, Nat.unpaired, Nat.unpair_pair]
+  simp [hcf, hg]
+
+/-- One-step `rfind'` recurrence, nonzero answer: search continues at the
+next index with fuel dropped by one. -/
+theorem evaln_rfind'_succ_of {cf : Nat.Partrec.Code} {k a m x res : Nat}
+    (hg : Nat.pair a m ≤ k)
+    (hcf : Nat.Partrec.Code.evaln (k + 1) cf (Nat.pair a m) = some (x + 1))
+    (hrec : Nat.Partrec.Code.evaln k (.rfind' cf) (Nat.pair a (m + 1)) = some res) :
+    Nat.Partrec.Code.evaln (k + 1) (.rfind' cf) (Nat.pair a m) = some res := by
+  simp only [Nat.Partrec.Code.evaln, Nat.unpaired, Nat.unpair_pair]
+  simp [hcf, hrec, hg]
+
+/-- One-step `rfind'` recurrence, zero answer: search stops at the
+current index. -/
+theorem evaln_rfind'_zero_of {cf : Nat.Partrec.Code} {k a m : Nat}
+    (hg : Nat.pair a m ≤ k)
+    (hcf : Nat.Partrec.Code.evaln (k + 1) cf (Nat.pair a m) = some 0) :
+    Nat.Partrec.Code.evaln (k + 1) (.rfind' cf) (Nat.pair a m) = some m := by
+  simp only [Nat.Partrec.Code.evaln, Nat.unpaired, Nat.unpair_pair]
+  simp [hcf, hg]
+
+/-- Prec iteration bound: if the base code succeeds at every fuel `≥ B`
+and the step code succeeds at every fuel `≥ B` along the value sequence
+`F`, then `prec` succeeds at fuel `k+1` whenever `B + m ≤ k` and every
+level guard `pair a i ≤ k - (m - i)` holds. Induction on `m`; fuel drops
+by one per recursion level. -/
+theorem evaln_prec_iterate {cf cg : Nat.Partrec.Code} {a : Nat} {F : Nat → Nat} {B : Nat}
+    (hcf : ∀ k, B ≤ k → Nat.Partrec.Code.evaln k cf a = some (F 0))
+    (hcg : ∀ k i, B ≤ k →
+      Nat.Partrec.Code.evaln k cg (Nat.pair a (Nat.pair i (F i))) = some (F (i + 1))) :
+    ∀ m k, B + m ≤ k → (∀ i, i ≤ m → Nat.pair a i ≤ k - (m - i)) →
+      Nat.Partrec.Code.evaln (k + 1) (.prec cf cg) (Nat.pair a m) = some (F m) := by
+  intro m
+  induction m with
+  | zero =>
+    intro k hk hg
+    have hg0 : Nat.pair a 0 ≤ k := hg 0 (le_refl 0)
+    exact evaln_prec_zero_of hg0 (hcf (k + 1) (by omega))
+  | succ m ih =>
+    intro k hk hg
+    have hrecK : Nat.Partrec.Code.evaln k (.prec cf cg) (Nat.pair a m) = some (F m) := by
+      have h := ih (k - 1) (by omega) (fun i hi => by
+        have hgi := hg i (Nat.le_succ_of_le hi)
+        omega)
+      have hkk : k - 1 + 1 = k := by omega
+      rwa [hkk] at h
+    have hcgk : Nat.Partrec.Code.evaln (k + 1) cg (Nat.pair a (Nat.pair m (F m)))
+        = some (F (m + 1)) :=
+      hcg (k + 1) m (by omega)
+    have hgtop : Nat.pair a (m + 1) ≤ k := by
+      have h := hg (m + 1) (le_refl _)
+      omega
+    exact evaln_prec_succ_of hgtop hrecK hcgk
+
+/-- Rfind' iteration bound, from a general start index `j`: `m` nonzero
+answers followed by a zero answer at `j + m` yield result `j + m` at
+fuel `k+1`, provided `B + m ≤ k` and level guards `pair a (j+i) ≤ k - i`. -/
+theorem evaln_rfind'_iterate_aux {cf : Nat.Partrec.Code} {a : Nat} {B : Nat} :
+    ∀ (m j k : Nat),
+      B + m ≤ k →
+      (∀ i, i < m → ∀ kk, B ≤ kk →
+        ∃ x, Nat.Partrec.Code.evaln kk cf (Nat.pair a (j + i)) = some (x + 1)) →
+      (∀ kk, B ≤ kk → Nat.Partrec.Code.evaln kk cf (Nat.pair a (j + m)) = some 0) →
+      (∀ i, i ≤ m → Nat.pair a (j + i) ≤ k - i) →
+      Nat.Partrec.Code.evaln (k + 1) (.rfind' cf) (Nat.pair a j) = some (j + m) := by
+  intro m
+  induction m with
+  | zero =>
+    intro j k hk hne hzero hg
+    have hg0 : Nat.pair a j ≤ k := by
+      have h := hg 0 (le_refl 0)
+      omega
+    have hz := hzero (k + 1) (by omega)
+    have h := evaln_rfind'_zero_of hg0 hz
+    simpa using h
+  | succ m ih =>
+    intro j k hk hne hzero hg
+    have hg0 : Nat.pair a j ≤ k := by
+      have h := hg 0 (Nat.zero_le _)
+      omega
+    obtain ⟨x, hx⟩ := hne 0 (Nat.succ_pos m) (k + 1) (by omega)
+    have hrec : Nat.Partrec.Code.evaln k (.rfind' cf) (Nat.pair a (j + 1))
+        = some (j + 1 + m) := by
+      have h := ih (j + 1) (k - 1) (by omega)
+        (fun i hi kk hkk => by
+          have hne' := hne (i + 1) (by omega) kk hkk
+          obtain ⟨y, hy⟩ := hne'
+          refine ⟨y, ?_⟩
+          have hji : j + (i + 1) = j + 1 + i := by omega
+          rwa [hji] at hy)
+        (fun kk hkk => by
+          have hz := hzero kk hkk
+          have hjm : j + (m + 1) = j + 1 + m := by omega
+          rw [← hjm]
+          exact hz)
+        (fun i hi => by
+          have hgi := hg (i + 1) (by omega)
+          have hji : j + 1 + i = j + (i + 1) := by omega
+          rw [hji]
+          omega)
+      have hkk : k - 1 + 1 = k := by omega
+      rwa [hkk] at h
+    have h := evaln_rfind'_succ_of hg0 hx hrec
+    have hjm : j + (m + 1) = j + 1 + m := by omega
+    rw [hjm]
+    exact h
+
+/-- Rfind' iteration bound at start index `0` (specialisation of the aux
+lemma): the search from `pair a 0` returns `m`. -/
+theorem evaln_rfind'_iterate {cf : Nat.Partrec.Code} {a : Nat} {B : Nat}
+    (m k : Nat) (hk : B + m ≤ k)
+    (hne : ∀ i, i < m → ∀ kk, B ≤ kk →
+      ∃ x, Nat.Partrec.Code.evaln kk cf (Nat.pair a i) = some (x + 1))
+    (hzero : ∀ kk, B ≤ kk → Nat.Partrec.Code.evaln kk cf (Nat.pair a m) = some 0)
+    (hg : ∀ i, i ≤ m → Nat.pair a i ≤ k - i) :
+    Nat.Partrec.Code.evaln (k + 1) (.rfind' cf) (Nat.pair a 0) = some m := by
+  have h := evaln_rfind'_iterate_aux m 0 k hk
+    (fun i hi kk hkk => by simpa using hne i hi kk hkk)
+    (fun kk hkk => by simpa using hzero kk hkk)
+    (fun i hi => by simpa using hg i hi)
+  simpa using h
+
+/-- Poly-fuel corollary for `prec`: with `k = p.eval s`, the level guards
+follow from `pair a m + m ≤ p.eval s` by pair monotonicity in the second
+component, so polynomial fuel dominates the whole iteration provided
+`B + m ≤ p.eval s`. Conclusion fuel `(p+1).eval s`. -/
+theorem evaln_prec_poly {cf cg : Nat.Partrec.Code} {a : Nat} {F : Nat → Nat} {B : Nat}
+    (hcf : ∀ k, B ≤ k → Nat.Partrec.Code.evaln k cf a = some (F 0))
+    (hcg : ∀ k i, B ≤ k →
+      Nat.Partrec.Code.evaln k cg (Nat.pair a (Nat.pair i (F i))) = some (F (i + 1)))
+    (p : Polynomial Nat) (s m : Nat)
+    (hB : B + m ≤ p.eval s) (hg : Nat.pair a m + m ≤ p.eval s) :
+    Nat.Partrec.Code.evaln ((p + 1).eval s) (.prec cf cg) (Nat.pair a m) = some (F m) := by
+  have hfuel : (p + 1).eval s = p.eval s + 1 := by simp
+  rw [hfuel]
+  apply evaln_prec_iterate hcf hcg m (p.eval s) hB
+  intro i hi
+  have hmono : Nat.pair a i ≤ Nat.pair a m := pair_le_pair' le_rfl hi
+  omega
+
 end CheckerBridges
 
 #print axioms CheckerBridges.OCode.erase_embed
@@ -150,3 +328,13 @@ end CheckerBridges
 #print axioms CheckerBridges.TMConstructivePoly.of_embed_code_via_erase
 #print axioms CheckerBridges.pair_pair_add_lt_quartic
 #print axioms CheckerBridges.tmConstructivePoly_zeroPair_via_bridge
+#print axioms CheckerBridges.evaln_some_mono
+#print axioms CheckerBridges.evaln_input_le_of_succ
+#print axioms CheckerBridges.evaln_prec_succ_of
+#print axioms CheckerBridges.evaln_prec_zero_of
+#print axioms CheckerBridges.evaln_rfind'_succ_of
+#print axioms CheckerBridges.evaln_rfind'_zero_of
+#print axioms CheckerBridges.evaln_prec_iterate
+#print axioms CheckerBridges.evaln_rfind'_iterate_aux
+#print axioms CheckerBridges.evaln_rfind'_iterate
+#print axioms CheckerBridges.evaln_prec_poly
