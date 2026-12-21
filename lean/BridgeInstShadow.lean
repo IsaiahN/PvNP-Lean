@@ -66,11 +66,11 @@ SlotData fields over `Alg = Circ × Nat`:
 - `two_algs`, `cost_nonconstant`: CONCRETE (kernel, section 4).
 OracleSlot fields:
 - `costO`, `costO_empty`: CONCRETE (sections 4 and 6).
-- `costA`, `costA_bool`: CONCRETE in loop_bridgeinst_02 (section 6;
+- `costA`, `costA_bool`: CONCRETE (loop_bridgeinst_02, section 6;
   clamped `{0,1,2}` algebraic evaluator `AevalC`, bool-embed lemma).
 BarrierFree fields:
 - `boundedViolators`: CONCRETE (section 4, `N = 10`).
-- `breakRel`, `breakAlg`: CONCRETE in loop_bridgeinst_02 (section 6;
+- `breakRel`, `breakAlg`: CONCRETE (loop_bridgeinst_02, section 6;
   gap point `(3, 6)` at `branchCirc`, Bool and value-2 algebraic).
 TM/TMBeta grade (`TMCodeSlot`/`TMBetaSlot`, SlotIIAtom sections 12/36):
 - `tm_consistent` / `tm_consistent_beta`: NO-CONCRETE-CONTENT at this
@@ -518,6 +518,196 @@ theorem no_break_sizeBeta {Qb : Cost → Bool}
   rw [← hp']
   exact huniv p'
 
+/-! ## 6. (loop_bridgeinst_02) Algebraic evaluator, OracleSlot, breaks -/
+
+/-- Clamp an algebraic answer to `{0, 1, 2}` (AEvalnQ pattern,
+SlotIIAtom section 36: `1` stays `1`, `2` stays `2`, else `0`). -/
+def clampA (v : Int) : Nat := if v = 1 then 1 else if v = 2 then 2 else 0
+
+theorem clampA_bool (O : Nat → Bool) (n : Nat) :
+    clampA (if O n then (1 : Int) else 0) = if O n then 1 else 0 := by
+  cases h : O n <;> simp [clampA, h]
+
+/-- Algebraic circuit evaluator mirroring `evalC` accounting, with
+Nat values in `{0, 1, 2}`: gates are the Boolean operations on the
+`{0, 1}` part, extended by `2` (non-Boolean) as "neither true nor
+false" for NOT/AND/OR, and routing `iteC` to the then-branch whenever
+the condition value is not `0` (so a `2` routes like `true`; on Bool
+inputs this is exactly `evalC`). -/
+def AevalC (At : Nat → Int) (a : Nat → Bool) : Circ → Nat × Nat × Nat
+  | .constF => (0, 0, 1)
+  | .constT => (1, 0, 1)
+  | .input i => (if a i then 1 else 0, 0, 1)
+  | .oracleLeaf k => (clampA (At k), 1, 1)
+  | .notC c =>
+    let r := AevalC At a c
+    ((if r.1 = 1 then 0 else if r.1 = 0 then 1 else 2), r.2.1, r.2.2 + 1)
+  | .andC x y =>
+    let r1 := AevalC At a x
+    let r2 := AevalC At a y
+    ((if r1.1 = 1 ∧ r2.1 = 1 then 1 else if r1.1 = 0 ∨ r2.1 = 0 then 0 else 2),
+      r1.2.1 + r2.2.1, r1.2.2 + r2.2.2 + 1)
+  | .orC x y =>
+    let r1 := AevalC At a x
+    let r2 := AevalC At a y
+    ((if r1.1 = 1 ∨ r2.1 = 1 then 1 else if r1.1 = 0 ∧ r2.1 = 0 then 0 else 2),
+      r1.2.1 + r2.2.1, r1.2.2 + r2.2.2 + 1)
+  | .oracleOf c =>
+    let r := AevalC At a c
+    (clampA (At (if r.1 = 1 then 1 else 0)), r.2.1 + 1, r.2.2 + 1)
+  | .iteC cond x y =>
+    let r := AevalC At a cond
+    let r2 := if r.1 = 0 then AevalC At a y else AevalC At a x
+    (r2.1, r.2.1 + r2.2.1, r.2.2 + r2.2.2 + 1)
+
+/-- Bool-embed agreement (costA_bool at evaluator grade): value and
+both counts of `AevalC` at the Bool-embedded oracle reproduce `evalC`.
+Value correspondence is `AevalC` value `= if evalC value then 1 else 0`. -/
+theorem AevalC_bool_embed (O : Nat → Bool) (a : Nat → Bool) :
+    ∀ c, AevalC (fun n => if O n then (1 : Int) else 0) a c
+      = ((if (evalC O a c).1 then 1 else 0), (evalC O a c).2.1,
+         (evalC O a c).2.2) := by
+  intro c
+  induction c with
+  | constF => rfl
+  | constT => rfl
+  | input i => cases a i <;> rfl
+  | oracleLeaf k => cases h : O k <;> simp [AevalC, evalC, h, clampA]
+  | notC c ih =>
+    rw [show AevalC (fun n => if O n then (1 : Int) else 0) a (.notC c)
+        = ((if (AevalC (fun n => if O n then (1 : Int) else 0) a c).1 = 1 then 0
+            else if (AevalC (fun n => if O n then (1 : Int) else 0) a c).1 = 0
+              then 1 else 2),
+           (AevalC (fun n => if O n then (1 : Int) else 0) a c).2.1,
+           (AevalC (fun n => if O n then (1 : Int) else 0) a c).2.2 + 1) from rfl,
+      ih]
+    cases h : (evalC O a c).1 <;> simp [evalC, h]
+  | andC x y ihx ihy =>
+    cases hx : (evalC O a x).1 <;> cases hy : (evalC O a y).1
+      <;> simp [AevalC, evalC, ihx, ihy, hx, hy]
+  | orC x y ihx ihy =>
+    cases hx : (evalC O a x).1 <;> cases hy : (evalC O a y).1
+      <;> simp [AevalC, evalC, ihx, ihy, hx, hy]
+  | oracleOf c ih =>
+    cases h : (evalC O a c).1
+      <;> simp [AevalC, evalC, ih, h, clampA_bool]
+  | iteC cond x y ihc ihx ihy =>
+    cases h : (evalC O a cond).1
+      <;> simp [AevalC, evalC, ihc, ihx, ihy, h]
+
+/-- Alg-level Boolean oracle cost (OracleSlot `costO`): the query index
+`n` is encoded into the second component as `Nat.pair code n`. -/
+def costOAlg (O : Alg → Bool) (p : Alg) : Cost :=
+  oracleCostBridge (fun n => O (p.1, Nat.pair p.2 n)) p
+
+/-- Alg-level algebraic cost (OracleSlot `costA`), via `AevalC`. -/
+def algCostBridge (At : Alg → Int) (p : Alg) : Cost :=
+  (bridgeBeta p,
+    (AevalC (fun n => At (p.1, Nat.pair p.2 n)) (assign p.2) p.1).2.1)
+
+theorem costOAlg_empty (p : Alg) :
+    costOAlg (fun _ => false) p = costEmpty p := rfl
+
+/-- `costA_bool`, CONCRETE: Bool-embedded algebraic access reproduces
+Boolean access, from `AevalC_bool_embed` (queries component). -/
+theorem algCostBridge_bool (O : Alg → Bool) (p : Alg) :
+    algCostBridge (fun a => if O a then (1 : Int) else 0) p
+      = costOAlg O p := by
+  unfold algCostBridge costOAlg oracleCostBridge
+  rw [AevalC_bool_embed]
+
+/-- The gap circuit: lazy branch on oracle bit `0`; empty run takes the
+`constF` else-branch (steps `3`, queries `1`), while a true oracle (or
+a value-`2` algebraic answer routed to the then-branch) runs
+`oChain 4` (5 queries) for a total of `6` queries at frozen beta `3`. -/
+def branchCirc : Circ := .iteC (.oracleLeaf 0) (oChain 4) .constF
+
+theorem branchCirc_empty :
+    evalC (fun _ => false) (assign 0) branchCirc = (false, 1, 3) := by
+  decide
+
+theorem branchCirc_beta : bridgeBeta (branchCirc, 0) = 3 := by
+  unfold bridgeBeta
+  rw [branchCirc_empty]
+
+theorem branchCirc_true_oracle :
+    evalC (fun _ => true) (assign 0) branchCirc = (true, 6, 7) := by
+  decide
+
+/-- breakRel, CONCRETE: the always-true Alg-oracle lands `branchCirc`
+at the Qb-false cost `(3, 6)`. -/
+theorem breakRelBridge :
+    ∃ (O : Alg → Bool) (p : Alg), QbBridge (costOAlg O p) = false := by
+  refine ⟨fun _ => true, (branchCirc, 0), ?_⟩
+  show QbBridge (costOAlg (fun _ => true) (branchCirc, 0)) = false
+  unfold costOAlg oracleCostBridge
+  rw [branchCirc_beta, branchCirc_true_oracle]
+  simp [QbBridge]
+
+/-- Value-`2` algebraic witness oracle at the Alg level: answers `2`
+exactly at query index `0` of code `0`, else `0`. -/
+def AtTwo : Alg → Int := fun a => if (Nat.unpair a.2).2 = 0 then 2 else 0
+
+theorem AtTwo_agree_empty : AlgAgreement (fun _ => false) AtTwo := by
+  intro a ha
+  unfold AtTwo at ha ⊢
+  by_cases h : (Nat.unpair a.2).2 = 0
+  · simp only [h, ↓reduceIte] at ha ⊢; omega
+  · simp [h]
+
+theorem branchCirc_Aeval_two :
+    AevalC (fun n => AtTwo (branchCirc, Nat.pair 0 n)) (assign 0) branchCirc
+      = (2, 6, 7) := by
+  decide
+
+/-- breakAlg, CONCRETE: the value-`2` algebraic oracle (agreeing with
+the empty Bool oracle on `{0, 1}`-valued points) lands `branchCirc`
+at the Qb-false cost `(3, 6)`. -/
+theorem breakAlgBridge :
+    ∃ (Atild : Alg → Int) (p : Alg),
+      AlgAgreement (fun _ => false) Atild
+        ∧ QbBridge (algCostBridge Atild p) = false := by
+  refine ⟨AtTwo, (branchCirc, 0), AtTwo_agree_empty, ?_⟩
+  show QbBridge (algCostBridge AtTwo (branchCirc, 0)) = false
+  unfold algCostBridge
+  rw [branchCirc_beta, branchCirc_Aeval_two]
+  simp [QbBridge]
+
+/-- The bridge `OracleSlot`, fully concrete at SlotData/OracleSlot grade
+(TM grade remains NO-CONCRETE-CONTENT, `GAP_CIRCUIT_TM_GROUNDING`). -/
+def bridgeOracleSlot : OracleSlot where
+  Alg := Alg
+  cost := costEmpty
+  Qb := QbBridge
+  f := (0, 1)
+  universalProof := universalBridge
+  hf_notQ := f_notQBridge
+  hf_cheap := f_cheapBridge
+  hf_nonzero := f_nonzeroBridge
+  two_algs := two_algsBridge
+  cost_nonconstant := cost_nonconstantBridge
+  costO := costOAlg
+  costA := algCostBridge
+  costO_empty := costOAlg_empty
+  costA_bool := algCostBridge_bool
+
+/-- Barrier evasion for the bridge slot, CONCRETE. -/
+theorem bridgeBarrierFree : BarrierFree bridgeOracleSlot :=
+  ⟨breakRelBridge, breakAlgBridge, boundedViolatorsBridge⟩
+
+theorem bridge_not_relativizing :
+    ¬ bridgeOracleSlot.Relativizes :=
+  bridgeBarrierFree.not_relativizing
+
+theorem bridge_not_algebrizing :
+    ¬ bridgeOracleSlot.Algebrizes :=
+  bridgeBarrierFree.not_algebrizing
+
+theorem bridge_nonNatural :
+    ¬ bridgeOracleSlot.toSlotData.IsNatural :=
+  bridgeBarrierFree.nonNatural
+
+
 /-! ## 7. Williams skeleton (CONDITIONAL/INVENTED-SKELETON, not proved)
 
 Shape only: a runtime function `t` "beats brute force" (`t^2 < 2^(n+1)`,
@@ -570,6 +760,15 @@ theorem williams_conditional (H : WilliamsTransferHyp) (t : Circ → Nat)
 #print axioms cost_nonconstantBridge
 #print axioms sizeCost_empty_attained
 #print axioms no_break_sizeBeta
+#print axioms AevalC_bool_embed
+#print axioms algCostBridge_bool
+#print axioms branchCirc_empty
+#print axioms branchCirc_true_oracle
+#print axioms branchCirc_Aeval_two
+#print axioms breakRelBridge
+#print axioms breakAlgBridge
+#print axioms bridgeOracleSlot
+#print axioms bridgeBarrierFree
 #print axioms williams_conditional
 
 end BridgeInstShadow
