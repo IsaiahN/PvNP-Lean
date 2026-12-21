@@ -694,4 +694,260 @@ theorem tmConstructivePoly_ne44 (S : SlotData)
 #print axioms tmConstructivePoly_clock3Table
 #print axioms tmConstructivePoly_ne44
 
+/-! ## Loop fintable_02: OCode-grade checker instantiations for the
+invention candidates N2, N3, N4 (records: `papers/loop_fintable_02.md`)
+
+The Qb functions of the three invention candidates in the sister
+file `lean/CandidateAttainShadow.lean` (read-only this loop, not
+imported; that file is sister-live and not a library here) are
+replayed verbatim below:
+
+* `qBFinReplay`: candidate N2's `Qb = qBFin` (natural clock,
+  `candidateN2` there), false exactly on `{(1, 0), (3, 2)}`.
+* `qBConsReplay`: candidate N4's `Qb = qBCons` (consumed clock,
+  `candidateN4` there), false exactly on `{(0, 1), (4, 16)}`.
+* `sizeQbReplay`: candidate N3's `Qb = sizeQb` (size clock,
+  `candidateN3` there), false exactly on `{(0, 1), (4, 4)}`.
+
+In each case the false set is finite and syntactic, so the reject
+bridge `tmConstructivePoly_of_rejectTable` applies at the false-set
+table: agreement is by finite case split on the two false points
+(kernel `simp` only, no `native_decide`).
+
+Each replay is wrapped in a `SlotData` via `falsePairSlot` (Alg
+`Bool`, costs `(0, 0)` and `(2, 0)`, both `Qb`-true points outside
+every false set above; the anti-trivialization fields are checked
+kernel-side). `TMConstructivePoly` (SlotIIAtom S25) quantifies only
+over `Qb` (plus `chk` and the polynomial), but a `SlotData` still
+requires all fields, so they are filled honestly here, at the
+minimum:
+
+* filled: `Alg`, `cost` (toy two-point cost, NOT the candidate's
+  oracle/algebraic cost machinery), `Qb` (the replayed candidate
+  Qb, verbatim), `f` (each candidate's own `f`), `hf_notQ`,
+  `hf_cheap`, `hf_nonzero`, `two_algs`, `cost_nonconstant`,
+  `universalProof` (over the toy cost only, by case split on Bool);
+* NOT filled from the candidates: their clock functions, oracle
+  and algebraic cost functions, breakRel/breakAlg and
+  boundedViolators fields, and every completeness fact about them.
+  Those live in the candidates' own structures (`NatClockBarrier17`,
+  `ConsumedBarrier18`, `SchemaBarrier` there) and are neither
+  imported nor reproved here.
+
+Bound instantiation: for a false-set table `T`, the checker is
+`rejTableCode T` at fuel `(tablePoly T).eval s`, `s = a + b`, with
+`C = tableMeasure T = tableMaxEnc T + T.length` (kernel `decide`
+below), `U = 2 * (s + C + 2) ^ 2 + s + C + 10`, `M = 4 * U + 4`,
+fuel `= (4 * (M + 2) ^ 2 + 3) ^ 2 + M + 3`, an explicit degree-8
+polynomial in `s` for the fixed table (see `tablePoly_eval` and the
+per-candidate eval lemmas). Per candidate: N2 `C = 16`
+(`pair (1,0) = 2`, `pair (3,2) = 14`, length `2`); N3 `C = 26`
+(`pair (0,1) = 1`, `pair (4,4) = 24`, length `2`); N4 `C = 262`
+(`pair (0,1) = 1`, `pair (4,16) = 260`, length `2`).
+
+Dependency boundary for N3 (load-bearing): the theorem
+`tmConstructivePoly_slotN3Qb` checks the replayed Qb FUNCTION only.
+`candidateN3` as an object is a `SchemaBarrier` in the sister file
+whose completeness fields rest on `size4_all_ok` there, proved by
+`native_decide` (`Lean.ofReduceBool`). That chain is NOT imported
+here: agreement for the replayed syntactic Qb is by `simp` case
+split, and `#print axioms tmConstructivePoly_slotN3Qb` below shows
+no `Lean.ofReduceBool`. Checker for a concrete Qb is not candidate
+completeness; nothing here asserts candidateN3's clock, cost, or
+barrier fields. The same replay discipline is used for N2 and N4,
+whose candidate completeness is likewise the sister room's
+(`CandidateAttainShadow`, item1 rooms), not this file's.
+
+No filler instance is claimed (these are concrete-Qb checkers in
+the sense of zeroPair), no P=NP or P≠NP claim, no circuit lower
+bound. -/
+
+/-- Generic `SlotData` carrier for a replayed candidate Qb:
+Alg `Bool`, the two costs `(0, 0)`, `(2, 0)` (both must be
+`Qb`-true, supplied as `huni`), and the candidate's own `f`.
+This carrier is NOT the candidate object; see the section note. -/
+def falsePairSlot (Qb : Cost → Bool) (f : Cost)
+    (huni : ∀ b : Bool, Qb (if b then (2, 0) else (0, 0)) = true)
+    (hnot : Qb f = false)
+    (hcheap : bits f ≤ 1 ∧ actions f ≤ 1)
+    (hnz : f ≠ (0, 0)) : SlotData where
+  Alg := Bool
+  cost := fun b => if b then (2, 0) else (0, 0)
+  Qb := Qb
+  f := f
+  universalProof := huni
+  hf_notQ := hnot
+  hf_cheap := hcheap
+  hf_nonzero := hnz
+  two_algs := ⟨false, true, by decide⟩
+  cost_nonconstant := ⟨false, true, by decide⟩
+
+/-- N2 false-set table `[(1, 0), (3, 2)]` (candidateN2's `qBFin`
+is false exactly here). -/
+def n2FalseTable : List Cost := [(1, 0), (3, 2)]
+
+/-- N2 Qb replayed verbatim from `qBFin` in
+`CandidateAttainShadow.lean` (read-only, not imported). -/
+def qBFinReplay : Cost → Bool :=
+  fun c => if c = (1, 0) ∨ c = (3, 2) then false else true
+
+theorem qBFinReplay_agree (c : Cost) :
+    qBFinReplay c = true ↔ c ∉ n2FalseTable := by
+  by_cases h1 : c = (1, 0) <;> by_cases h3 : c = (3, 2) <;>
+    simp [qBFinReplay, n2FalseTable, h1, h3]
+
+/-- N2 carrier slot: `SlotData` mirroring `candidateN2`'s Qb
+(with the candidate's `f = (1, 0)`); see the section note. -/
+def slotN2Qb : SlotData :=
+  falsePairSlot qBFinReplay (1, 0)
+    (by intro b; cases b <;> simp [qBFinReplay])
+    (by simp [qBFinReplay])
+    (by simp [bits, actions])
+    (by simp)
+
+theorem tableMeasure_n2 : tableMeasure n2FalseTable = 16 := by decide
+
+theorem tablePoly_n2_eval (s : Nat) :
+    (tablePoly n2FalseTable).eval s
+      = fuelBoundNat (4 * (2 * (s + 18) ^ 2 + s + 26) + 4) + 1 := by
+  have hU : tableU n2FalseTable s = 2 * (s + 18) ^ 2 + s + 26 := by
+    unfold tableU
+    rw [tableMeasure_n2]
+  rw [tablePoly_eval, hU]
+
+/-- N2 (natural clock, false set `{(1, 0), (3, 2)}`): the carrier
+slot mirroring `candidateN2`'s Qb is `TMConstructivePoly`, via
+`rejTableCode n2FalseTable` at fuel `tablePoly n2FalseTable`
+(`tablePoly_n2_eval`). General form: any slot whose Qb agrees with
+nonmembership in `n2FalseTable` is. -/
+theorem tmConstructivePoly_slotN2Qb : TMConstructivePoly slotN2Qb :=
+  tmConstructivePoly_of_rejectTable slotN2Qb n2FalseTable
+    qBFinReplay_agree
+
+theorem tmConstructivePoly_of_qBFin (S : SlotData)
+    (hS : ∀ c : Cost, (S.Qb c = true ↔ c ∉ n2FalseTable)) :
+    TMConstructivePoly S :=
+  tmConstructivePoly_of_rejectTable S n2FalseTable hS
+
+/-- N4 false-set table `[(0, 1), (4, 16)]` (candidateN4's `qBCons`
+is false exactly here). -/
+def n4FalseTable : List Cost := [(0, 1), (4, 16)]
+
+/-- N4 Qb replayed verbatim from `qBCons` in
+`CandidateAttainShadow.lean` (read-only, not imported). -/
+def qBConsReplay : Cost → Bool :=
+  fun c => if c = (0, 1) ∨ c = (4, 16) then false else true
+
+theorem qBConsReplay_agree (c : Cost) :
+    qBConsReplay c = true ↔ c ∉ n4FalseTable := by
+  by_cases h1 : c = (0, 1) <;> by_cases h4 : c = (4, 16) <;>
+    simp [qBConsReplay, n4FalseTable, h1, h4]
+
+/-- N4 carrier slot: `SlotData` mirroring `candidateN4`'s Qb
+(with the candidate's `f = (0, 1)`); see the section note. -/
+def slotN4Qb : SlotData :=
+  falsePairSlot qBConsReplay (0, 1)
+    (by intro b; cases b <;> simp [qBConsReplay])
+    (by simp [qBConsReplay])
+    (by simp [bits, actions])
+    (by simp)
+
+theorem tableMeasure_n4 : tableMeasure n4FalseTable = 262 := by decide
+
+theorem tablePoly_n4_eval (s : Nat) :
+    (tablePoly n4FalseTable).eval s
+      = fuelBoundNat (4 * (2 * (s + 264) ^ 2 + s + 272) + 4) + 1 := by
+  have hU : tableU n4FalseTable s = 2 * (s + 264) ^ 2 + s + 272 := by
+    unfold tableU
+    rw [tableMeasure_n4]
+  rw [tablePoly_eval, hU]
+
+/-- N4 (consumed clock, false set `{(0, 1), (4, 16)}`): the carrier
+slot mirroring `candidateN4`'s Qb is `TMConstructivePoly`, via
+`rejTableCode n4FalseTable` at fuel `tablePoly n4FalseTable`
+(`tablePoly_n4_eval`). General form: any slot whose Qb agrees with
+nonmembership in `n4FalseTable` is. -/
+theorem tmConstructivePoly_slotN4Qb : TMConstructivePoly slotN4Qb :=
+  tmConstructivePoly_of_rejectTable slotN4Qb n4FalseTable
+    qBConsReplay_agree
+
+theorem tmConstructivePoly_of_qBCons (S : SlotData)
+    (hS : ∀ c : Cost, (S.Qb c = true ↔ c ∉ n4FalseTable)) :
+    TMConstructivePoly S :=
+  tmConstructivePoly_of_rejectTable S n4FalseTable hS
+
+/-- N3 false-set table `[(0, 1), (4, 4)]` (candidateN3's `sizeQb`
+is false exactly here). -/
+def n3FalseTable : List Cost := [(0, 1), (4, 4)]
+
+/-- N3 Qb replayed verbatim from `sizeQb` in
+`CandidateAttainShadow.lean` (read-only, not imported). -/
+def sizeQbReplay : Cost → Bool :=
+  fun c => if c = (0, 1) ∨ c = (4, 4) then false else true
+
+theorem sizeQbReplay_agree (c : Cost) :
+    sizeQbReplay c = true ↔ c ∉ n3FalseTable := by
+  by_cases h1 : c = (0, 1) <;> by_cases h4 : c = (4, 4) <;>
+    simp [sizeQbReplay, n3FalseTable, h1, h4]
+
+/-- N3 carrier slot: `SlotData` mirroring `candidateN3`'s Qb
+FUNCTION syntactically only (with `f = (0, 1)`). Deliberately NOT
+an instantiation of the `candidateN3` object: its completeness
+fields in the sister file rest on a `native_decide` theorem
+(`Lean.ofReduceBool`), which is not imported here. See the
+section note. -/
+def slotN3Qb : SlotData :=
+  falsePairSlot sizeQbReplay (0, 1)
+    (by intro b; cases b <;> simp [sizeQbReplay])
+    (by simp [sizeQbReplay])
+    (by simp [bits, actions])
+    (by simp)
+
+theorem tableMeasure_n3 : tableMeasure n3FalseTable = 26 := by decide
+
+theorem tablePoly_n3_eval (s : Nat) :
+    (tablePoly n3FalseTable).eval s
+      = fuelBoundNat (4 * (2 * (s + 28) ^ 2 + s + 36) + 4) + 1 := by
+  have hU : tableU n3FalseTable s = 2 * (s + 28) ^ 2 + s + 36 := by
+    unfold tableU
+    rw [tableMeasure_n3]
+  rw [tablePoly_eval, hU]
+
+/-- N3 syntactic-Qb checker ONLY (see the section note): the
+carrier slot mirroring `candidateN3`'s Qb function is
+`TMConstructivePoly`, axiom-clean (no `Lean.ofReduceBool`; see the
+audit below). This is not an instantiation of the `candidateN3`
+object, whose completeness chain is the sister room's and is not
+imported, reproved, or claimed here. -/
+theorem tmConstructivePoly_slotN3Qb : TMConstructivePoly slotN3Qb :=
+  tmConstructivePoly_of_rejectTable slotN3Qb n3FalseTable
+    sizeQbReplay_agree
+
+theorem tmConstructivePoly_of_sizeQb (S : SlotData)
+    (hS : ∀ c : Cost, (S.Qb c = true ↔ c ∉ n3FalseTable)) :
+    TMConstructivePoly S :=
+  tmConstructivePoly_of_rejectTable S n3FalseTable hS
+
+/-! ## Axiom audit, fintable_02 section (no `native_decide`) -/
+
+#print axioms falsePairSlot
+#print axioms qBFinReplay_agree
+#print axioms slotN2Qb
+#print axioms tableMeasure_n2
+#print axioms tablePoly_n2_eval
+#print axioms tmConstructivePoly_slotN2Qb
+#print axioms tmConstructivePoly_of_qBFin
+#print axioms qBConsReplay_agree
+#print axioms slotN4Qb
+#print axioms tableMeasure_n4
+#print axioms tablePoly_n4_eval
+#print axioms tmConstructivePoly_slotN4Qb
+#print axioms tmConstructivePoly_of_qBCons
+#print axioms sizeQbReplay_agree
+#print axioms slotN3Qb
+#print axioms tableMeasure_n3
+#print axioms tablePoly_n3_eval
+#print axioms tmConstructivePoly_slotN3Qb
+#print axioms tmConstructivePoly_of_sizeQb
+
 end FiniteTableCheckerShadow
