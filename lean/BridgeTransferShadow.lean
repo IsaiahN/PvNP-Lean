@@ -1128,6 +1128,481 @@ theorem qBridge_forced_shape :
       rw [hgap]; simp [qBridge]⟩
   exact ⟨hshape.1, hshape.2.1, hshape.2.2.1⟩
 
+/-! ## Loop_03 update: B0 coding + B1 oracle fragment (BridgeCodingShadow replay)
+
+Verbatim replays from lean/BridgeCodingShadow.lean (read-only sister,
+loop_bridgecoding_01), attribution per block. No P=NP/P!=NP claim,
+no circuit lower bound. CONDITIONAL labels preserved: the oracle
+fragment GAP below is a proved mismatch for the embed coding route,
+not an impossibility for all codings.
+-/
+
+namespace CodingReplay
+
+/-! ## 5. B1 grounding: embed query count, oracle-free discharge, oracle gap
+
+`embed_snd_eq_zero` is the query-count companion of SlotIIAtom's
+`embed_evalnQ_fst_eq_evaln` (same case pattern, attribution): a
+query-free embedded code makes 0 oracle queries on success. -/
+
+theorem embed_snd_eq_zero :
+    ∀ (k : Nat) (c : Nat.Partrec.Code) (n : Nat) (O : Nat → Bool)
+      (y q : Nat),
+      OEvalnQ O k (OCode.embed c) n = some (y, q) → q = 0 := by
+  intro k
+  induction k with
+  | zero =>
+    intro c n O y q h
+    simp [OEvalnQ] at h
+  | succ k ihk =>
+    intro c
+    induction c with
+    | zero =>
+      intro n O y q h
+      cases hg : (guard (n ≤ k) : Option Unit) with
+      | none => simp [OEvalnQ, OCode.embed, hg] at h
+      | some _ => simp [OEvalnQ, OCode.embed, hg] at h; omega
+    | succ =>
+      intro n O y q h
+      cases hg : (guard (n ≤ k) : Option Unit) with
+      | none => simp [OEvalnQ, OCode.embed, hg] at h
+      | some _ => simp [OEvalnQ, OCode.embed, hg] at h; omega
+    | left =>
+      intro n O y q h
+      cases hg : (guard (n ≤ k) : Option Unit) with
+      | none => simp [OEvalnQ, OCode.embed, hg] at h
+      | some _ => simp [OEvalnQ, OCode.embed, hg] at h; omega
+    | right =>
+      intro n O y q h
+      cases hg : (guard (n ≤ k) : Option Unit) with
+      | none => simp [OEvalnQ, OCode.embed, hg] at h
+      | some _ => simp [OEvalnQ, OCode.embed, hg] at h; omega
+    | pair cf cg ihf ihg =>
+      intro n O y q h
+      cases hg : (guard (n ≤ k) : Option Unit) with
+      | none => simp [OEvalnQ, OCode.embed, hg] at h
+      | some _ =>
+        cases hcf : OEvalnQ O (k + 1) (OCode.embed cf) n with
+        | none => simp [OEvalnQ, OCode.embed, hg, hcf] at h
+        | some p =>
+          obtain ⟨x, qx⟩ := p
+          cases hcg : OEvalnQ O (k + 1) (OCode.embed cg) n with
+          | none => simp [OEvalnQ, OCode.embed, hg, hcf, hcg] at h
+          | some p2 =>
+            obtain ⟨w, qw⟩ := p2
+            have hqx := ihf n O x qx hcf
+            have hqw := ihg n O w qw hcg
+            simp [OEvalnQ, OCode.embed, hg, hcf, hcg] at h
+            omega
+    | comp cf cg ihf ihg =>
+      intro n O y q h
+      cases hg : (guard (n ≤ k) : Option Unit) with
+      | none => simp [OEvalnQ, OCode.embed, hg] at h
+      | some _ =>
+        cases hcg : OEvalnQ O (k + 1) (OCode.embed cg) n with
+        | none => simp [OEvalnQ, OCode.embed, hg, hcg] at h
+        | some p =>
+          obtain ⟨x, qx⟩ := p
+          cases hcf : OEvalnQ O (k + 1) (OCode.embed cf) x with
+          | none => simp [OEvalnQ, OCode.embed, hg, hcg, hcf] at h
+          | some p2 =>
+            obtain ⟨w, qw⟩ := p2
+            have hqx := ihg n O x qx hcg
+            have hqw := ihf x O w qw hcf
+            simp [OEvalnQ, OCode.embed, hg, hcg, hcf] at h
+            omega
+    | prec cf cg ihf ihg =>
+      intro n O y q h
+      cases hg : (guard (n ≤ k) : Option Unit) with
+      | none => simp [OEvalnQ, OCode.embed, hg] at h
+      | some _ =>
+        obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = n :=
+          ⟨n.unpair.1, n.unpair.2, Nat.pair_unpair n⟩
+        simp only [OEvalnQ, OCode.embed, hg,
+          Option.bind_some, Nat.unpaired, Nat.unpair_pair, Option.map_bind] at h
+        cases hcf : OEvalnQ O (k + 1) (OCode.embed cf) a with
+        | none =>
+          cases m with
+          | zero => simp [hcf] at h
+          | succ y' => simp [hcf] at h
+        | some p =>
+          obtain ⟨base, qb⟩ := p
+          have hqb := ihf a O base qb hcf
+          cases m with
+          | zero => simp [hcf] at h; omega
+          | succ y' =>
+            cases hprec : OEvalnQ O k (OCode.embed (.prec cf cg)) (Nat.pair a y') with
+            | none =>
+              have hprec' : OEvalnQ O k ((OCode.embed cf).prec (OCode.embed cg))
+                  (Nat.pair a y') = none := hprec
+              simp [hcf, hprec'] at h
+            | some pp =>
+              obtain ⟨i, qi⟩ := pp
+              have hqi := ihk (.prec cf cg) (Nat.pair a y') O i qi hprec
+              have hprec' : OEvalnQ O k ((OCode.embed cf).prec (OCode.embed cg))
+                  (Nat.pair a y') = some (i, qi) := hprec
+              cases hcg : OEvalnQ O (k + 1) (OCode.embed cg)
+                  (Nat.pair a (Nat.pair y' i)) with
+              | none => simp [hcf, hprec', hcg] at h
+              | some p3 =>
+                obtain ⟨z, qz⟩ := p3
+                have hqz := ihg (Nat.pair a (Nat.pair y' i)) O z qz hcg
+                simp [hcf, hprec', hcg] at h
+                omega
+    | rfind' cf ihf =>
+      intro n O y q h
+      cases hg : (guard (n ≤ k) : Option Unit) with
+      | none => simp [OEvalnQ, OCode.embed, hg] at h
+      | some _ =>
+        obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = n :=
+          ⟨n.unpair.1, n.unpair.2, Nat.pair_unpair n⟩
+        simp only [OEvalnQ, OCode.embed, hg,
+          Option.bind_some, Nat.unpaired, Nat.unpair_pair, Option.map_bind] at h
+        cases hcf : OEvalnQ O (k + 1) (OCode.embed cf) (Nat.pair a m) with
+        | none => simp [hcf] at h
+        | some p =>
+          obtain ⟨x, qx⟩ := p
+          have hqx := ihf (Nat.pair a m) O x qx hcf
+          cases x with
+          | zero => simp [hcf] at h; omega
+          | succ x' =>
+            cases hrec : OEvalnQ O k (OCode.embed (.rfind' cf)) (Nat.pair a (m + 1)) with
+            | none =>
+              have hrec' : OEvalnQ O k ((OCode.embed cf).rfind')
+                  (Nat.pair a (m + 1)) = none := hrec
+              simp [hcf, hrec'] at h
+            | some p3 =>
+              obtain ⟨res, qr⟩ := p3
+              have hqr := ihk (.rfind' cf) (Nat.pair a (m + 1)) O res qr hrec
+              have hrec' : OEvalnQ O k ((OCode.embed cf).rfind')
+                  (Nat.pair a (m + 1)) = some (res, qr) := hrec
+              simp [hcf, hrec'] at h
+              omega
+
+/-- Query-free embedded codes have `tmCost = (fuel, 0)` at every
+fuel, oracle, and input (success: query count 0; failure: `(fuel, 0)`
+by definition of `tmCost`). -/
+theorem embed_tmCost (code : Nat.Partrec.Code) (F : Nat)
+    (O : Nat → Bool) (x : Nat) :
+    tmCost O F (OCode.embed code) x = (F, 0) := by
+  unfold tmCost
+  cases h : OEvalnQ O F (OCode.embed code) x with
+  | none => rfl
+  | some p =>
+    obtain ⟨y, q⟩ := p
+    have hq := embed_snd_eq_zero F code x O y q h
+    simp [hq]
+
+
+end CodingReplay
+
+namespace CircApp
+
+/-- Nat coding of Circ, replayed from BridgeCodingShadow section 2: -/
+def encode : Circ → Nat
+  | .constF => Nat.pair 0 0
+  | .constT => Nat.pair 1 0
+  | .input i => Nat.pair 2 i
+  | .oracleLeaf k => Nat.pair 3 k
+  | .notC c => Nat.pair 4 (encode c)
+  | .andC a b => Nat.pair 5 (Nat.pair (encode a) (encode b))
+  | .orC a b => Nat.pair 6 (Nat.pair (encode a) (encode b))
+  | .oracleOf c => Nat.pair 7 (encode c)
+  | .iteC cond a b =>
+    Nat.pair 8 (Nat.pair (encode a) (Nat.pair (encode b) (encode cond)))
+
+def decodeAux : Nat → Nat → Circ
+  | 0, _ => .constF
+  | fuel + 1, n =>
+    match n.unpair.1 with
+    | 0 => .constF
+    | 1 => .constT
+    | 2 => .input n.unpair.2
+    | 3 => .oracleLeaf n.unpair.2
+    | 4 => .notC (decodeAux fuel n.unpair.2)
+    | 5 => .andC (decodeAux fuel n.unpair.2.unpair.1)
+        (decodeAux fuel n.unpair.2.unpair.2)
+    | 6 => .orC (decodeAux fuel n.unpair.2.unpair.1)
+        (decodeAux fuel n.unpair.2.unpair.2)
+    | 7 => .oracleOf (decodeAux fuel n.unpair.2)
+    | 8 => .iteC (decodeAux fuel n.unpair.2.unpair.2.unpair.2)
+        (decodeAux fuel n.unpair.2.unpair.1)
+        (decodeAux fuel n.unpair.2.unpair.2.unpair.1)
+    | _ => .constF
+
+/-- Full decoder: fuel `n + 1` at code `n`. -/
+def decode (n : Nat) : Circ := decodeAux (n + 1) n
+
+theorem decodeAux_encode : ∀ (fuel : Nat) (c : Circ),
+    encode c < fuel → decodeAux fuel (encode c) = c := by
+  intro fuel
+  induction fuel with
+  | zero => intro c hc; omega
+  | succ fuel ih =>
+    intro c hc
+    have htag : ∀ t p : Nat, 1 ≤ t → p < Nat.pair t p := by
+      intro t p ht
+      have h := Nat.add_le_pair t p
+      omega
+    cases c with
+    | constF =>
+      simp only [encode, decodeAux, Nat.unpair_pair]
+    | constT =>
+      simp only [encode, decodeAux, Nat.unpair_pair]
+    | input i =>
+      simp only [encode, decodeAux, Nat.unpair_pair]
+    | oracleLeaf k =>
+      simp only [encode, decodeAux, Nat.unpair_pair]
+    | notC c =>
+      have hc' : Nat.pair 4 (encode c) < fuel + 1 := hc
+      have h1 := htag 4 (encode c) (by norm_num)
+      simp only [encode, decodeAux, Nat.unpair_pair]
+      rw [ih c (by omega)]
+    | andC a b =>
+      have hc' : Nat.pair 5 (Nat.pair (encode a) (encode b)) < fuel + 1 := hc
+      have hparent := htag 5 (Nat.pair (encode a) (encode b)) (by norm_num)
+      have h2a := Nat.left_le_pair (encode a) (encode b)
+      have h2b := Nat.right_le_pair (encode a) (encode b)
+      simp only [encode, decodeAux, Nat.unpair_pair]
+      rw [ih a (by omega), ih b (by omega)]
+    | orC a b =>
+      have hc' : Nat.pair 6 (Nat.pair (encode a) (encode b)) < fuel + 1 := hc
+      have hparent := htag 6 (Nat.pair (encode a) (encode b)) (by norm_num)
+      have h2a := Nat.left_le_pair (encode a) (encode b)
+      have h2b := Nat.right_le_pair (encode a) (encode b)
+      simp only [encode, decodeAux, Nat.unpair_pair]
+      rw [ih a (by omega), ih b (by omega)]
+    | oracleOf c =>
+      have hc' : Nat.pair 7 (encode c) < fuel + 1 := hc
+      have h1 := htag 7 (encode c) (by norm_num)
+      simp only [encode, decodeAux, Nat.unpair_pair]
+      rw [ih c (by omega)]
+    | iteC cond a b =>
+      have hc' : Nat.pair 8
+          (Nat.pair (encode a) (Nat.pair (encode b) (encode cond)))
+          < fuel + 1 := hc
+      have hparent := htag 8
+        (Nat.pair (encode a) (Nat.pair (encode b) (encode cond)))
+        (by norm_num)
+      have h2a := Nat.left_le_pair (encode a)
+        (Nat.pair (encode b) (encode cond))
+      have hinner := Nat.right_le_pair (encode a)
+        (Nat.pair (encode b) (encode cond))
+      have hb2 := Nat.left_le_pair (encode b) (encode cond)
+      have hbc := Nat.right_le_pair (encode b) (encode cond)
+      simp only [encode, decodeAux, Nat.unpair_pair]
+      rw [ih cond (by omega), ih a (by omega), ih b (by omega)]
+
+/-- B0 coding retraction (kernel): `decode ∘ encode = id` on `Circ`. -/
+theorem decode_encode (c : Circ) : decode (encode c) = c :=
+  decodeAux_encode (encode c + 1) c (Nat.lt_succ_self _)
+
+/-- Corollary: `encode` is injective (left inverse `decode`). -/
+theorem encode_injective : Function.Injective encode :=
+  Function.LeftInverse.injective decode_encode
+
+
+/-- Oracle-free fragment predicate (no `oracleLeaf`/`oracleOf`). -/
+def oracleFree : Circ → Bool
+  | .constF => true
+  | .constT => true
+  | .input _ => true
+  | .oracleLeaf _ => false
+  | .notC c => oracleFree c
+  | .andC a b => oracleFree a && oracleFree b
+  | .orC a b => oracleFree a && oracleFree b
+  | .oracleOf _ => false
+  | .iteC cond a b => oracleFree cond && oracleFree a && oracleFree b
+
+theorem queries_eq_zero_of_oracleFree :
+    ∀ (c : Circ), oracleFree c = true → ∀ (O a : Nat → Bool),
+      (evalC O a c).2.1 = 0 := by
+  intro c
+  induction c with
+  | constF => intro _ O a; rfl
+  | constT => intro _ O a; rfl
+  | input i => intro _ O a; rfl
+  | oracleLeaf k => intro h; simp [oracleFree] at h
+  | notC c ih =>
+    intro h O a
+    simp only [oracleFree, Bool.and_eq_true] at h
+    simp [evalC, ih h O a]
+  | andC x y ihx ihy =>
+    intro h O a
+    simp only [oracleFree, Bool.and_eq_true] at h
+    simp [evalC, ihx h.1 O a, ihy h.2 O a]
+  | orC x y ihx ihy =>
+    intro h O a
+    simp only [oracleFree, Bool.and_eq_true] at h
+    simp [evalC, ihx h.1 O a, ihy h.2 O a]
+  | oracleOf c => intro h; simp [oracleFree] at h
+  | iteC cond x y ihc ihx ihy =>
+    intro h O a
+    simp only [oracleFree, Bool.and_eq_true] at h
+    have hc := ihc h.1.1 O a
+    have hx := ihx h.1.2 O a
+    have hy := ihy h.2 O a
+    simp only [evalC]
+    cases hcond : (evalC O a cond).1 <;> simp [hc, hx, hy]
+
+
+end CircApp
+
+/-! ## Loop_03 update: B3 identification + transport, B1 oracle fragment
+
+B3 identification status: DEFEQ BY RFL. The Qb definitions in
+BridgeInstShadow (`QbBridge` :420), FiniteTableCheckerShadow
+(`qBBridgeReplay` :1117), TM2TableShadow (`qBBridgeReplay` :805)
+and this file (`qBridge`, loop_02) are textually identical:
+`fun c => !(c = (0, 1) || c = (3, 6))`. The sister checker
+theorems discharging the named hypotheses below are
+`FiniteTableCheckerShadow.tmConstructivePoly_slotBridgeQb`
+(:1151, carrier `slotBridgeQb` whose Qb field is
+`qBBridgeReplay` by the `falsePairSlot` construction) and
+`TM2TableShadow.tm2ConstructivePoly_slotBridgeQb` (:829).
+Those files are cited, not imported, so the two instantiated
+theorems below are CONDITIONAL on the named sister exhibits
+`hSister`/`hSister2`, whose statements are exactly the unfolded
+`CheckerOf`/`TM2CheckerOf` shapes for `qBBridgeReplay`. -/
+
+/-- FiniteTableCheckerShadow `qBBridgeReplay`, replayed verbatim. -/
+def qBBridgeReplay : Cost → Bool :=
+  fun c => !(c = (0, 1) || c = (3, 6))
+
+/-- BridgeInstShadow `QbBridge` form, replayed verbatim. -/
+def qBbridgeInstForm : Cost → Bool :=
+  fun c => !(c = (0, 1) || c = (3, 6))
+
+/-- Identification lemma: all four spellings are definitionally
+equal (identical lambda bodies), so rfl closes it. -/
+theorem qBridge_eq_qBBridgeReplay : qBridge = qBBridgeReplay := rfl
+
+/-- Identification lemma, BridgeInst spelling. -/
+theorem qBBridgeReplay_eq_qBbridgeInstForm :
+    qBBridgeReplay = qBbridgeInstForm := rfl
+
+/-- B3 transport across pointwise Qb equality (OCode grade):
+`TMConstructivePoly` unfolds (SlotIIAtom section 25) to the
+checker existential over `S.Qb`, so rewriting by the pointwise
+equality transports it. -/
+theorem tmConstructivePoly_congr_Qb {S T : SlotData}
+    (h : ∀ c, S.Qb c = T.Qb c) (hS : TMConstructivePoly S) :
+    TMConstructivePoly T := by
+  obtain ⟨chk, p, hchk⟩ := hS
+  refine ⟨chk, p, fun c => ?_⟩
+  obtain ⟨out, q, heval, hiff⟩ := hchk c
+  rw [h c] at hiff
+  exact ⟨out, q, heval, hiff⟩
+
+/-- TM2 checker shape for an arbitrary `Qb` (unfolded
+`TM2ConstructivePoly`, SlotIIAtom section 31). -/
+def TM2CheckerOf (Qb : Cost → Bool) : Prop :=
+  ∃ (tm : Turing.BoolOracleFinTM2) (p : Polynomial Nat)
+    (enc : Cost → List (tm.Γ tm.k₀)) (z o : tm.Γ tm.k₁),
+    z ≠ o ∧
+    (∀ c, (enc c).length = c.1 + c.2 + 1) ∧
+    ∀ c, ∃ (cfg : tm.Cfg) (t : Nat),
+      t ≤ p.eval (c.1 + c.2 + 1) ∧
+      tm2Run tm (fun _ => false) t (tm.initList (enc c)) = some cfg ∧
+      cfg.stk tm.k₁ = [if Qb c = true then z else o] ∧
+      cfg.1 = none
+
+/-- B3 transport across pointwise Qb equality (TM2 grade). -/
+theorem tm2ConstructivePoly_congr_Qb {S T : SlotData}
+    (h : ∀ c, S.Qb c = T.Qb c) (hS : TM2ConstructivePoly S) :
+    TM2ConstructivePoly T := by
+  obtain ⟨tm, p, enc, z, o, hz, hlen, hex⟩ := hS
+  refine ⟨tm, p, enc, z, o, hz, hlen, fun c => ?_⟩
+  obtain ⟨cfg, t, ht, hrun, hstk, hhalt⟩ := hex c
+  rw [h c] at hstk
+  exact ⟨cfg, t, ht, hrun, hstk, hhalt⟩
+
+theorem tm2ConstructivePoly_of_tm2CheckerOf (S : SlotData)
+    (h : TM2CheckerOf S.Qb) : TM2ConstructivePoly S := by
+  obtain ⟨tm, p, enc, z, o, hz, hlen, hex⟩ := h
+  exact ⟨tm, p, enc, z, o, hz, hlen, hex⟩
+
+/-- B3 INSTANTIATED (OCode grade), CONDITIONAL on the named sister
+exhibit `hSister` (discharged in tree by
+`FiniteTableCheckerShadow.tmConstructivePoly_slotBridgeQb`
+modulo the rfl identification above): any carrier slot whose Qb
+is pointwise `qBridge` is `TMConstructivePoly`. -/
+theorem b3_occode_instantiated (S : SlotData)
+    (hS : ∀ c, S.Qb c = qBridge c)
+    (hSister : CheckerOf qBBridgeReplay) :
+    TMConstructivePoly S :=
+  tmConstructivePoly_of_checkerOf S
+    (checkerOf_congr (fun c => (hS c).symm) hSister)
+
+/-- B3 INSTANTIATED (TM2 grade), CONDITIONAL on the named sister
+exhibit `hSister2` (discharged in tree by
+`TM2TableShadow.tm2ConstructivePoly_slotBridgeQb` modulo rfl
+identification): any carrier slot whose Qb is pointwise
+`qBridge` is `TM2ConstructivePoly`. -/
+theorem b3_tm2_instantiated (S : SlotData)
+    (hS : ∀ c, S.Qb c = qBridge c)
+    (hSister2 : TM2CheckerOf qBBridgeReplay) :
+    TM2ConstructivePoly S :=
+  tm2ConstructivePoly_of_tm2CheckerOf S
+    (by
+      obtain ⟨tm, p, enc, z, o, hz, hlen, hex⟩ := hSister2
+      refine ⟨tm, p, enc, z, o, hz, hlen, fun c => ?_⟩
+      obtain ⟨cfg, t, ht, hrun, hstk, hhalt⟩ := hex c
+      have heq : qBBridgeReplay c = S.Qb c := (hS c).symm
+      rw [heq] at hstk
+      exact ⟨cfg, t, ht, hrun, hstk, hhalt⟩)
+
+/-- B1 oracle-fragment GAP, exact BridgeCodingShadow statement
+(`b1_oracle_fragment_gap` :995) in CircApp replay form: at
+`branchCirc` the always-true oracle cost is `(3, 6)`, while every
+query-free embedded code has tmCost `(3, 0)` at fuel 3 (via
+`CodingReplay.embed_tmCost`). This is a proved mismatch for the
+embed coding route, NOT an impossibility for all codings.
+Named here as `GAP_ORACLE_FRAGMENT`; proved below, not assumed. -/
+def GAP_ORACLE_FRAGMENT : Prop :=
+  ∀ (code : Nat.Partrec.Code) (O' : Nat → Bool) (x : Nat),
+    tmCost O' (CircApp.κcons (CircApp.branchCirc, CircApp.falseA))
+        (OCode.embed code) x
+      ≠ CircApp.costκ CircApp.κcons (fun _ => true)
+          (CircApp.branchCirc, CircApp.falseA)
+
+theorem gap_oracle_fragment_proved : GAP_ORACLE_FRAGMENT := by
+  intro code O' x h
+  rw [CodingReplay.embed_tmCost] at h
+  have hcost : CircApp.costκ CircApp.κcons (fun _ => true)
+      (CircApp.branchCirc, CircApp.falseA) = (3, 6) :=
+    Prod.ext CircApp.branchCirc_empty_steps CircApp.branchCirc_oracle_queries
+  rw [hcost] at h
+  have hsnd := congrArg Prod.snd h
+  simp at hsnd
+
+/-- B1 tmCost form DISCHARGED for the oracle-free fragment
+(BridgeCodingShadow `b1_oracleFree_discharged` :977, replay form):
+for oracle-free `c`, the consumed frozen cost equals a tmCost at
+the frozen beta via an embedded code. (Any embedded code works,
+since `embed_tmCost` gives `(beta, 0)` for every embed code; the
+sister proof takes its code from `exists_evalCode`.) CONDITIONAL
+boundary: this covers only the oracle-free fragment; the oracle
+fragment is `GAP_ORACLE_FRAGMENT` above. -/
+theorem b1_oracleFree_discharged_circApp {c : CircApp.Circ}
+    (hc : CircApp.oracleFree c = true) (a : Nat → Bool) :
+    ∃ code : Nat.Partrec.Code, ∀ (O O' : Nat → Bool) (x : Nat),
+      CircApp.costκ CircApp.κcons O (c, a)
+        = tmCost O' (CircApp.κcons (c, a)) (OCode.embed code) x := by
+  refine ⟨.zero, fun O O' x => ?_⟩
+  show (CircApp.κcons (c, a), (CircApp.evalC O a c).2.1) = _
+  rw [CircApp.queries_eq_zero_of_oracleFree c hc O a,
+    CodingReplay.embed_tmCost]
+
+/-- B0 route-a retraction restated (BridgeCodingShadow
+`decode_encode`, replayed in CircApp): `decode ∘ encode = id` on
+Circ. The reverse direction (`BridgeData.encode_decode`,
+surjectivity onto all of `OCode × Nat`) is NOT discharged by this
+coding and remains OPEN; see loop_bridgetransfer_03. -/
+theorem b0_decode_encode_circApp (c : CircApp.Circ) :
+    CircApp.decode (CircApp.encode c) = c :=
+  CircApp.decode_encode c
+
 /-! ## Axiom audit -/
 
 #print axioms no_barrier_of_richPad
@@ -1149,5 +1624,16 @@ theorem qBridge_forced_shape :
 #print axioms tmConstructivePoly_of_checkerOf
 #print axioms qBridge_false_iff
 #print axioms qBridge_forced_shape
+#print axioms qBridge_eq_qBBridgeReplay
+#print axioms tmConstructivePoly_congr_Qb
+#print axioms tm2ConstructivePoly_congr_Qb
+#print axioms b3_occode_instantiated
+#print axioms b3_tm2_instantiated
+#print axioms CodingReplay.embed_tmCost
+#print axioms CircApp.decode_encode
+#print axioms CircApp.queries_eq_zero_of_oracleFree
+#print axioms gap_oracle_fragment_proved
+#print axioms b1_oracleFree_discharged_circApp
+#print axioms b0_decode_encode_circApp
 
 end BridgeTransferShadow
