@@ -48,21 +48,24 @@ lemmas (`fst_unpair_eq_iff`, `snd_unpair_eq_iff`,
 zero-condition independence (`eval_zeroCond`) with the gadget
 units lemma `gadget_sq_le_k_sq`, and (loop sqbound_11) native
 chunk removal (wideTree evaluations, conjBound inequalities and
-the sq1K64 oracle are now kernel proofs).
+the sq1K64 oracle are now kernel proofs), and (loop sqbound_12)
+the sq0K16 table (kernel decide+kernel) and the
+empty_hitting_long finite checks (kernel via pair
+representations).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
 evaluations, (2) conjBound Nat.sqrt inequalities and (5) sq1K64
 oracle from native — now kernel via prec_succ_queryTree_empty,
-Nat.sqrt antisymmetry, and gadget2b_eval_from respectively):
-(1) `sq1K64_table` (kernel decide stuck on Nat.unpair literals,
-measured this loop; table over codesUpTo 7 at fuel 64),
-(2) `sq0K16_table` (same unpair kernel stuck),
-(3) `sq0K16_oracle` (kernel simp/decide attempts stuck on
-Nat.rec unfolding of prec at literal rounds, measured this loop),
-(4) `empty_hitting_long` finite Nat.unpair arithmetic checks
-inside its kernel-structured proof (kernel decide stuck on
-Nat.unpair of literals, measured this loop).
+Nat.sqrt antisymmetry, and gadget2b_eval_from respectively;
+sqbound_12 housekeeping additionally removed sq0K16_table
+(kernel decide+kernel at raised maxRecDepth, measured) and the
+empty_hitting_long finite checks (kernel via pair-representation
+rewrites, coordinate bounds, and phiSum unfolding)):
+(1) `sq1K64_table` (kernel decide measured stuck after 352s on
+the 134285-code table at fuel 64; Nat.unpair kernel reduction),
+(2) `sq0K16_oracle` (kernel simp/decide attempts stuck on
+Nat.rec unfolding of prec at literal rounds, measured).
 Every other theorem in this file is kernel standard trio
 (propext, Classical.choice, Quot.sound). See `#print axioms`.
 No filler existence is claimed, no P vs NP claim, no circuit
@@ -1022,18 +1025,22 @@ theorem clockSq1_not_attainable' : ¬ AttainableBreakingClock clockSq1 := by
   obtain ⟨c, x, hκ, hcost⟩ := hA 64 22 sq1K64_oracleAttains
   exact sq1K64_empty_ne hκ hcost
 
-/-- DISCLOSED native chunk (6): empty spectrum at `clockSq0`
-K=16 (representations sizes <= 4) excludes `(16,9)`. -/
+set_option maxRecDepth 10000 in
+/-- Kernel decide (sqbound_12 housekeeping): empty spectrum at
+`clockSq0` K=16 (representations sizes <= 4) excludes `(16,9)`.
+Kernel `decide +kernel` at raised recursion depth evaluates the
+320-code table (measured this loop); the K=64 table still
+resists kernel decide (stuck after 352s, measured). -/
 theorem sq0K16_table :
     (codesUpTo 4).all (fun c =>
       costB (fun _ => false) 16 c (4 - codeSize c) != (16, 9)) = true := by
-  native_decide
+  decide +kernel
 
 theorem sq0K16_empty_ne {c : OCode} {x : Nat} (h : clockSq0 (c, x) = 16) :
     tmCost (fun _ => false) 16 c x ≠ (16, 9) :=
   sq0_empty_ne_of_table (k := 4) (by norm_num) sq0K16_table h
 
-/-- DISCLOSED native chunk (7): threshold-oracle witness at
+/-- DISCLOSED native chunk (2): threshold-oracle witness at
 `(16,9)`. -/
 theorem sq0K16_oracle :
     tmCost (fun n => decide (n ≤ 1)) 16
@@ -2988,9 +2995,62 @@ theorem empty_hitting_long :
     OEvalnQ (fun _ => false) 3969
       (.rfind' (.comp (.rfind' (.prec .right .query)) .right)) 55
       = some (42, 123) := by
+  have hsnd6 : ∀ j ≤ 42, j.unpair.2 ≤ 6 := by
+    intro j hj
+    have h1 : j.unpair.2 ≤ Nat.sqrt j := snd_unpair_le_sqrt j
+    have h2 : Nat.sqrt j ≤ 6 := by
+      by_contra hcon
+      have h3 : 7 ≤ Nat.sqrt j := by omega
+      have h4 := Nat.le_sqrt.mp h3
+      omega
+    omega
+  have hfst6 : ∀ j ≤ 42, j.unpair.1 ≤ 6 := by
+    intro j hj
+    have h1 : j.unpair.1 ≤ Nat.sqrt j := fst_unpair_le_sqrt j
+    have h2 : Nat.sqrt j ≤ 6 := by
+      by_contra hcon
+      have h3 : 7 ≤ Nat.sqrt j := by omega
+      have h4 := Nat.le_sqrt.mp h3
+      omega
+    omega
   have hne : ∀ j, 7 ≤ j → j < 42 → phiTrip j ≠ 0 := by
-    intro j hj1 hj2
-    interval_cases j <;> native_decide
+    intro j hj1 hj2 h0
+    simp only [phiTrip] at h0
+    by_cases hs : j.unpair.2 = 0
+    · rw [if_pos hs] at h0
+      have hfst2 : j.unpair.1.unpair.2 = 0 := by
+        by_contra hc
+        rw [if_neg hc] at h0
+        omega
+      have hu : j.unpair.1
+          = j.unpair.1.unpair.1 * j.unpair.1.unpair.1 + j.unpair.1.unpair.1 :=
+        pair_fst_zero _ hfst2
+      have hjpair : j = Nat.pair j.unpair.1 0 := by
+        have h0p := Nat.pair_unpair j
+        rw [hs] at h0p
+        exact h0p.symm
+      have hjval : j = j.unpair.1 * j.unpair.1 + j.unpair.1 := by
+        have h1 : Nat.pair j.unpair.1 0
+            = j.unpair.1 * j.unpair.1 + j.unpair.1 := by
+          rw [pair_eq, if_neg (Nat.not_lt_zero _), Nat.add_zero]
+        rw [← h1]
+        exact hjpair
+      have ht2 : j.unpair.1.unpair.1 ≤ 2 := by
+        have h1 : j.unpair.1.unpair.1 ≤ Nat.sqrt j.unpair.1 :=
+          fst_unpair_le_sqrt _
+        have h2 : Nat.sqrt j.unpair.1 ≤ 2 := by
+          by_contra hcon
+          have h3 : 3 ≤ Nat.sqrt j.unpair.1 := by omega
+          have h4 := Nat.le_sqrt.mp h3
+          have h5 := hfst6 j (by omega)
+          omega
+        omega
+      have ht_cases : j.unpair.1.unpair.1 = 0 ∨ j.unpair.1.unpair.1 = 1 ∨
+          j.unpair.1.unpair.1 = 2 := by omega
+      rcases ht_cases with h | h | h <;> rw [h] at hu <;> rw [hu] at hjval <;>
+        omega
+    · rw [if_neg hs] at h0
+      exact hs h0
   have hguard : ∀ j, 7 ≤ j → j ≤ 42 → Nat.pair 6 j ≤ 3969 - (j - 7) - 1 ∧
       (∀ u ≤ max j.unpair.2 1,
         Nat.pair j.unpair.1 u ≤ 3969 - (j - 7) - 2 - max j.unpair.2 1) ∧
@@ -3000,31 +3060,80 @@ theorem empty_hitting_long :
           ≤ 3969 - (j - 7) - 2 - max j.unpair.2 1) ∧
       j.unpair.2 ≤ 3969 - (j - 7) - 2 := by
     intro j hj1 hj2
-    have hsnd6 : j.unpair.2 ≤ 6 := by
-      have h1 : j.unpair.2 ≤ Nat.sqrt j := snd_unpair_le_sqrt j
-      have h2 : Nat.sqrt j ≤ 6 := by
-        by_contra hcon
-        have h3 : 7 ≤ Nat.sqrt j := by omega
-        have h4 := Nat.le_sqrt.mp h3
-        omega
+    have hsnd := hsnd6 j hj2
+    have hfst := hfst6 j hj2
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · have hpm := pair_mono (le_refl 6) hj2
+      have hp : Nat.pair 6 42 = 1770 := by decide
       omega
-    have hfst6 : j.unpair.1 ≤ 6 := by
-      have h1 : j.unpair.1 ≤ Nat.sqrt j := fst_unpair_le_sqrt j
-      have h2 : Nat.sqrt j ≤ 6 := by
-        by_contra hcon
-        have h3 : 7 ≤ Nat.sqrt j := by omega
-        have h4 := Nat.le_sqrt.mp h3
-        omega
+    · intro u hu
+      have hu6 : u ≤ 6 := by omega
+      have hpm := pair_mono hfst hu6
+      have hp : Nat.pair 6 6 = 48 := by decide
       omega
-    interval_cases j <;>
-      refine ⟨by native_decide, fun u hu => ?_, fun u hu => ?_, by native_decide⟩ <;>
-      (have hu6 : u ≤ 6 := by omega) <;>
-      interval_cases u <;> native_decide
+    · intro u hu
+      have hu6 : u ≤ 6 := by omega
+      have hite : (if u = 0 then j.unpair.1.unpair.2 else 0) ≤ 6 := by
+        split_ifs with hu0
+        · exact le_trans (snd_unpair_le_sqrt _)
+            (le_trans (Nat.sqrt_le_self _) hfst)
+        · omega
+      have hpm1 := pair_mono hu6 hite
+      have hp66 : Nat.pair 6 6 = 48 := by decide
+      have hpm2 := pair_mono hfst (le_trans hpm1 (le_of_eq hp66))
+      have hp48 : Nat.pair 6 48 = 2310 := by decide
+      omega
+    · omega
+  have h42 : phiTrip 42 = 0 := by
+    rw [show (42 : Nat) = Nat.pair 6 0 from by decide,
+      show (6 : Nat) = Nat.pair 2 0 from by decide]
+    simp [phiTrip, Nat.unpair_pair]
   have h := empty_rfind_comp_rfind_prec_eval 6 42 35 7 3969 (by norm_num)
-    (by norm_num) (by native_decide) hne hguard
+    (by norm_num) h42 hne hguard
   have hpair : Nat.pair 6 7 = 55 := by decide
   rw [hpair] at h
-  have hq : phiSum phiTrip 7 35 = 123 := by native_decide
+  have hq : phiSum phiTrip 7 35 = 123 := by
+    have hv7 : phiTrip 7 = 1 := by rw [show (7 : Nat) = Nat.pair 2 1 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv8 : phiTrip 8 = 2 := by rw [show (8 : Nat) = Nat.pair 2 2 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv9 : phiTrip 9 = 3 := by rw [show (9 : Nat) = Nat.pair 0 3 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv10 : phiTrip 10 = 3 := by rw [show (10 : Nat) = Nat.pair 1 3 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv11 : phiTrip 11 = 3 := by rw [show (11 : Nat) = Nat.pair 2 3 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv12 : phiTrip 12 = 1 := by rw [show (12 : Nat) = Nat.pair 3 0 from by decide, show (3 : Nat) = Nat.pair 1 1 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv13 : phiTrip 13 = 1 := by rw [show (13 : Nat) = Nat.pair 3 1 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv14 : phiTrip 14 = 2 := by rw [show (14 : Nat) = Nat.pair 3 2 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv15 : phiTrip 15 = 3 := by rw [show (15 : Nat) = Nat.pair 3 3 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv16 : phiTrip 16 = 4 := by rw [show (16 : Nat) = Nat.pair 0 4 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv17 : phiTrip 17 = 4 := by rw [show (17 : Nat) = Nat.pair 1 4 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv18 : phiTrip 18 = 4 := by rw [show (18 : Nat) = Nat.pair 2 4 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv19 : phiTrip 19 = 4 := by rw [show (19 : Nat) = Nat.pair 3 4 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv20 : phiTrip 20 = 1 := by rw [show (20 : Nat) = Nat.pair 4 0 from by decide, show (4 : Nat) = Nat.pair 0 2 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv21 : phiTrip 21 = 1 := by rw [show (21 : Nat) = Nat.pair 4 1 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv22 : phiTrip 22 = 2 := by rw [show (22 : Nat) = Nat.pair 4 2 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv23 : phiTrip 23 = 3 := by rw [show (23 : Nat) = Nat.pair 4 3 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv24 : phiTrip 24 = 4 := by rw [show (24 : Nat) = Nat.pair 4 4 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv25 : phiTrip 25 = 5 := by rw [show (25 : Nat) = Nat.pair 0 5 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv26 : phiTrip 26 = 5 := by rw [show (26 : Nat) = Nat.pair 1 5 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv27 : phiTrip 27 = 5 := by rw [show (27 : Nat) = Nat.pair 2 5 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv28 : phiTrip 28 = 5 := by rw [show (28 : Nat) = Nat.pair 3 5 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv29 : phiTrip 29 = 5 := by rw [show (29 : Nat) = Nat.pair 4 5 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv30 : phiTrip 30 = 1 := by rw [show (30 : Nat) = Nat.pair 5 0 from by decide, show (5 : Nat) = Nat.pair 1 2 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv31 : phiTrip 31 = 1 := by rw [show (31 : Nat) = Nat.pair 5 1 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv32 : phiTrip 32 = 2 := by rw [show (32 : Nat) = Nat.pair 5 2 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv33 : phiTrip 33 = 3 := by rw [show (33 : Nat) = Nat.pair 5 3 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv34 : phiTrip 34 = 4 := by rw [show (34 : Nat) = Nat.pair 5 4 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv35 : phiTrip 35 = 5 := by rw [show (35 : Nat) = Nat.pair 5 5 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv36 : phiTrip 36 = 6 := by rw [show (36 : Nat) = Nat.pair 0 6 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv37 : phiTrip 37 = 6 := by rw [show (37 : Nat) = Nat.pair 1 6 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv38 : phiTrip 38 = 6 := by rw [show (38 : Nat) = Nat.pair 2 6 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv39 : phiTrip 39 = 6 := by rw [show (39 : Nat) = Nat.pair 3 6 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv40 : phiTrip 40 = 6 := by rw [show (40 : Nat) = Nat.pair 4 6 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv41 : phiTrip 41 = 6 := by rw [show (41 : Nat) = Nat.pair 5 6 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    have hv42 : phiTrip 42 = 0 := by rw [show (42 : Nat) = Nat.pair 6 0 from by decide, show (6 : Nat) = Nat.pair 2 0 from by decide]; simp [phiTrip, Nat.unpair_pair]
+    unfold phiSum
+    repeat unfold phiSum
+    simp [hv7, hv8, hv9, hv10, hv11, hv12, hv13, hv14, hv15, hv16,
+      hv17, hv18, hv19, hv20, hv21, hv22, hv23, hv24, hv25, hv26, hv27, hv28, hv29,
+      hv30, hv31, hv32, hv33, hv34, hv35, hv36, hv37, hv38, hv39, hv40, hv41, hv42]
   rwa [hq] at h
 
 /-! ## Coordinate representation for straight-line predicates
