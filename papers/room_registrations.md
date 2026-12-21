@@ -2590,7 +2590,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - FIFTH-FAILURE: distinct from GQ-10 (single scalar saving) - this tests a NON-scalar relation explicitly permitted by the 1493 scope correction; distinct from BK-4 (which tested the price, not a conversion); if the candidate collapses to faithful scalarization, stamp B with G3 reason.
 - PRE-REGISTRATION: name the two currencies, the relation's form, its domain, and the four borders it must dodge BEFORE search.
 - SHADOW: a measured per-instrument rate is not a universal rate; a partial order is not a price; analogy != receipt; route ceiling; no claim imported.
-- Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Artifact: papers/room_cv1_currency_conversion.md. no claim.
+- Status: BANKED (Run 1811): CLOSED - NC-double-dagger class-distinct but general FAIL both horns; 0/6 A1, A6 wrong currency, four borders unmet; STAMP NOT SEARCHED-with-reason; universal rate mint-owed. Artifact: papers/room_cv1_currency_conversion.md. no claim.
 
 ## ROOM SA-1 - Structural Action as an action-native slot-vi shape (Li, Zenodo 17886403)
 
