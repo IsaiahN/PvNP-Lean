@@ -88,7 +88,10 @@ unary input length). §19 exhibits a checker for the concrete
 zero-pair property (<code>addCode</code> with proved fuel bound,
 <code>tmConstructive_zeroPair</code>); no filler instance is claimed.
 Still open: pair/comp/prec/rfind' TM2 compilation.
-See papers/loop_slotii_subgaps_watson3.md, loop4, loop5, loop6, loop7.</li>
+§20 adds a TM2 checker machine for the zero-pair property
+(<code>tm2_checker_zeroPair</code>: unary a, separator, unary b halts
+pushing 0 iff a = b = 0), the TM-grade companion to §19.
+See papers/loop_slotii_subgaps_watson3.md, loop4, loop5, loop6, loop7, loop8.</li>
 <li><strong>GAP_REAL_PPT</strong> — narrowed (v5 §12, v7 §14): any
 <code>BarrierFree</code> slot must have genuinely non-factoring
 algebraic access (proved), genuinely oracle-dependent Boolean cost

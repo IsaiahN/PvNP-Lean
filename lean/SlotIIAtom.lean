@@ -1870,7 +1870,262 @@ theorem tmConstructive_zeroPair (S : SlotData)
   rw [hS c]
   omega
 
-/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-19 standard trio - see header) -/
+/-! ## 20. TM2 checker machine for the zero-pair property
+
+A TM2-grade checker companion to §19: input is unary `a`, a `0`
+separator, unary `b` on stack 0; the machine scans with finite flags
+(seenA, seenB, seenSep, done) in its state, then pushes `0` iff both
+parts are empty, else `1`, and halts. Simulation by phase induction
+(a-part, separator, b-part, final peek) shares §18's proof pattern.
+This exhibits TM2 constructivity for the concrete zero-pair property
+only; no filler instance is claimed. -/
+
+def checkerStepState (s : Fin 2 × Fin 2 × Fin 2 × Fin 2) :
+    Option (Fin 2) → (Fin 2 × Fin 2 × Fin 2 × Fin 2)
+  | none => (s.1, s.2.1, s.2.2.1, 1)
+  | some x =>
+    if x = 0 then (s.1, s.2.1, 1, 0)
+    else if s.2.2.1 = 1 then (s.1, 1, 1, 0)
+    else (1, s.2.1, 0, 0)
+
+def tm2CheckerStmt :
+    Turing.OracleTM2.Stmt (fun _ : Fin 2 => Fin 2) (Fin 2)
+      (Fin 2 × Fin 2 × Fin 2 × Fin 2) 0 :=
+  .peek 0 checkerStepState
+    (.branch (fun s => s.2.2.2 = 1)
+      (.push 1 (fun s => if s.1 = 0 ∧ s.2.1 = 0 then (0 : Fin 2) else 1)
+        (.load (fun _ => (0, 0, 0, 0)) .halt))
+      (.pop 0 (fun s _ => (s.1, s.2.1, s.2.2.1, 0)) (.goto (fun _ => 0))))
+
+def checkerTM2 : Turing.BoolOracleFinTM2 where
+  K := Fin 2
+  KDecidableEq := inferInstance
+  KFin := inferInstance
+  k₀ := 0
+  k₁ := 1
+  kq := 0
+  Γ := fun _ => Fin 2
+  Γk₀Fin := inferInstance
+  queryAlpha := fin2EquivBool
+  Λ := Fin 2
+  ΛFin := inferInstance
+  main := 0
+  σ := Fin 2 × Fin 2 × Fin 2 × Fin 2
+  σFin := inferInstance
+  initialState := (0, 0, 0, 0)
+  m := fun _ => tm2CheckerStmt
+
+def chkCfg (inp : List (Fin 2)) (s : Fin 2 × Fin 2 × Fin 2 × Fin 2) :
+    checkerTM2.Cfg :=
+  ⟨some (0 : Fin 2), s, fun k : Fin 2 => if k = 0 then inp else []⟩
+
+def chkHaltCfg (out : List (Fin 2)) : checkerTM2.Cfg :=
+  ⟨none, (0, 0, 0, 0), fun k : Fin 2 => if k = 0 then [] else out⟩
+
+theorem checkerTM2_step_a (s : Fin 2 × Fin 2 × Fin 2 × Fin 2)
+    (hs : s.2.2.1 = 0) (hd : s.2.2.2 = 0) (rest : List (Fin 2)) :
+    checkerTM2.step (fun _ => false) (chkCfg (1 :: rest) s)
+      = some (chkCfg rest (1, s.2.1, 0, 0)) := by
+  simp [checkerTM2, tm2CheckerStmt, chkCfg, Turing.BoolOracleFinTM2.step_def,
+    Turing.OracleTM2.step_some, Turing.OracleTM2.stepAux_peek,
+    Turing.OracleTM2.stepAux_branch, Turing.OracleTM2.stepAux_pop,
+    Turing.OracleTM2.stepAux_push, Turing.OracleTM2.stepAux_goto,
+    checkerStepState, hs, hd]
+  congr 1
+  funext k
+  fin_cases k <;> simp [Function.update]
+
+theorem checkerTM2_step_sep (s : Fin 2 × Fin 2 × Fin 2 × Fin 2)
+    (hd : s.2.2.2 = 0) (rest : List (Fin 2)) :
+    checkerTM2.step (fun _ => false) (chkCfg (0 :: rest) s)
+      = some (chkCfg rest (s.1, s.2.1, 1, 0)) := by
+  simp [checkerTM2, tm2CheckerStmt, chkCfg, Turing.BoolOracleFinTM2.step_def,
+    Turing.OracleTM2.step_some, Turing.OracleTM2.stepAux_peek,
+    Turing.OracleTM2.stepAux_branch, Turing.OracleTM2.stepAux_pop,
+    Turing.OracleTM2.stepAux_push, Turing.OracleTM2.stepAux_goto,
+    checkerStepState, hd]
+  congr 1
+  funext k
+  fin_cases k <;> simp [Function.update]
+
+theorem checkerTM2_step_b (s : Fin 2 × Fin 2 × Fin 2 × Fin 2)
+    (hs : s.2.2.1 = 1) (hd : s.2.2.2 = 0) (rest : List (Fin 2)) :
+    checkerTM2.step (fun _ => false) (chkCfg (1 :: rest) s)
+      = some (chkCfg rest (s.1, 1, 1, 0)) := by
+  simp [checkerTM2, tm2CheckerStmt, chkCfg, Turing.BoolOracleFinTM2.step_def,
+    Turing.OracleTM2.step_some, Turing.OracleTM2.stepAux_peek,
+    Turing.OracleTM2.stepAux_branch, Turing.OracleTM2.stepAux_pop,
+    Turing.OracleTM2.stepAux_push, Turing.OracleTM2.stepAux_goto,
+    checkerStepState, hs, hd]
+  congr 1
+  funext k
+  fin_cases k <;> simp [Function.update]
+
+theorem checkerTM2_step_final (s : Fin 2 × Fin 2 × Fin 2 × Fin 2)
+    (hd : s.2.2.2 = 0) :
+    checkerTM2.step (fun _ => false) (chkCfg [] s)
+      = some (chkHaltCfg [if s.1 = 0 ∧ s.2.1 = 0 then (0 : Fin 2) else 1]) := by
+  simp [checkerTM2, tm2CheckerStmt, chkCfg, Turing.BoolOracleFinTM2.step_def,
+    Turing.OracleTM2.step_some, Turing.OracleTM2.stepAux_peek,
+    Turing.OracleTM2.stepAux_branch, Turing.OracleTM2.stepAux_push,
+    Turing.OracleTM2.stepAux_load, Turing.OracleTM2.stepAux_halt,
+    checkerStepState, hd, chkHaltCfg]
+  have hstk : (Function.update (fun _ : Fin 2 => ([] : List (Fin 2)))
+        1 [if s.1 = 0 ∧ s.2.1 = 0 then (0 : Fin 2) else 1])
+      = (fun k : Fin 2 => if k = 0 then [] else
+          [if s.1 = 0 ∧ s.2.1 = 0 then (0 : Fin 2) else 1]) := by
+    funext k
+    fin_cases k <;> simp [Function.update]
+  rw [hstk]
+
+/-- Phase A: scan `a` unary ones (separator flag off) in `a` steps. -/
+theorem checkerTM2_phase_a :
+    ∀ (a : Nat) (rest : List (Fin 2)) (s : Fin 2 × Fin 2 × Fin 2 × Fin 2),
+      s.2.2.1 = 0 → s.2.2.2 = 0 →
+      tm2Run checkerTM2 (fun _ => false) a
+          (chkCfg (List.replicate a (1 : Fin 2) ++ rest) s)
+        = some (chkCfg rest (if a = 0 then s else (1, s.2.1, 0, 0))) := by
+  intro a
+  induction a with
+  | zero =>
+    intro rest s _ _
+    simp [tm2Run]
+  | succ a iha =>
+    intro rest s hs hd
+    have hstep := checkerTM2_step_a s hs hd (List.replicate a (1 : Fin 2) ++ rest)
+    have hrun : tm2Run checkerTM2 (fun _ => false) (a + 1)
+          (chkCfg (List.replicate (a + 1) (1 : Fin 2) ++ rest) s)
+        = tm2Run checkerTM2 (fun _ => false) a
+            (chkCfg (List.replicate a (1 : Fin 2) ++ rest)
+              (1, s.2.1, 0, 0)) := by
+      simp only [tm2Run, Function.iterate_succ_apply, Option.bind_some]
+      rw [show List.replicate (a + 1) (1 : Fin 2) ++ rest
+            = 1 :: (List.replicate a (1 : Fin 2) ++ rest) from rfl] at *
+      rw [hstep]
+    rw [hrun, iha rest (1, s.2.1, 0, 0) rfl rfl]
+    by_cases ha : a = 0 <;> simp [ha]
+
+/-- Phase B: scan `b` unary ones (separator flag on) in `b` steps. -/
+theorem checkerTM2_phase_b :
+    ∀ (b : Nat) (rest : List (Fin 2)) (s : Fin 2 × Fin 2 × Fin 2 × Fin 2),
+      s.2.2.1 = 1 → s.2.2.2 = 0 →
+      tm2Run checkerTM2 (fun _ => false) b
+          (chkCfg (List.replicate b (1 : Fin 2) ++ rest) s)
+        = some (chkCfg rest (s.1, if b = 0 then s.2.1 else 1, 1, 0)) := by
+  intro b
+  induction b with
+  | zero =>
+    intro rest s hs hd
+    obtain ⟨x, y, z, w⟩ := s
+    change z = 1 at hs
+    change w = 0 at hd
+    subst hs; subst hd
+    simp [tm2Run]
+  | succ b ihb =>
+    intro rest s hs hd
+    have hstep := checkerTM2_step_b s hs hd (List.replicate b (1 : Fin 2) ++ rest)
+    have hrun : tm2Run checkerTM2 (fun _ => false) (b + 1)
+          (chkCfg (List.replicate (b + 1) (1 : Fin 2) ++ rest) s)
+        = tm2Run checkerTM2 (fun _ => false) b
+            (chkCfg (List.replicate b (1 : Fin 2) ++ rest)
+              (s.1, 1, 1, 0)) := by
+      simp only [tm2Run, Function.iterate_succ_apply, Option.bind_some]
+      rw [show List.replicate (b + 1) (1 : Fin 2) ++ rest
+            = 1 :: (List.replicate b (1 : Fin 2) ++ rest) from rfl] at *
+      rw [hstep]
+    rw [hrun, ihb rest (s.1, 1, 1, 0) rfl rfl]
+    by_cases hb : b = 0 <;> simp [hb]
+
+/-- TM2 checker simulation: scanning `a` ones, a separator, `b` ones
+halts in `a + b + 2` steps pushing `0` iff `a = 0 ∧ b = 0`, else `1`. -/
+theorem tm2_checker_zeroPair (a b : Nat) :
+    tm2Run checkerTM2 (fun _ => false) (a + b + 2)
+        (checkerTM2.initList
+          (List.replicate a (1 : Fin 2) ++ [0] ++ List.replicate b (1 : Fin 2)))
+      = some (checkerTM2.haltList
+          [if a = 0 ∧ b = 0 then (0 : Fin 2) else (1 : Fin 2)]) := by
+  have hinit : checkerTM2.initList
+        (List.replicate a (1 : Fin 2) ++ [0] ++ List.replicate b (1 : Fin 2))
+      = chkCfg (List.replicate a (1 : Fin 2) ++ [0] ++ List.replicate b (1 : Fin 2))
+          (0, 0, 0, 0) := by
+    simp only [checkerTM2, Turing.BoolOracleFinTM2.initList_def, chkCfg]
+    congr 1
+    funext k
+    fin_cases k <;> simp
+  have hhalt : checkerTM2.haltList
+        [if a = 0 ∧ b = 0 then (0 : Fin 2) else (1 : Fin 2)]
+      = chkHaltCfg [if a = 0 ∧ b = 0 then (0 : Fin 2) else (1 : Fin 2)] := by
+    simp only [checkerTM2, Turing.BoolOracleFinTM2.haltList_def, chkHaltCfg]
+    congr 1
+    funext k
+    fin_cases k <;> simp
+  rw [hinit, hhalt]
+  have hA := checkerTM2_phase_a a ([0] ++ List.replicate b (1 : Fin 2))
+    (0, 0, 0, 0) rfl rfl
+  have hrun1 : tm2Run checkerTM2 (fun _ => false) (a + b + 2)
+        (chkCfg (List.replicate a (1 : Fin 2) ++ [0] ++ List.replicate b (1 : Fin 2))
+          (0, 0, 0, 0))
+      = tm2Run checkerTM2 (fun _ => false) (b + 2)
+          (chkCfg ([0] ++ List.replicate b (1 : Fin 2))
+            (if a = 0 then (0, 0, 0, 0) else (1, 0, 0, 0))) := by
+    have hA' : (fun oc => oc.bind (checkerTM2.step (fun _ => false)))^[a]
+        (some (chkCfg (List.replicate a (1 : Fin 2) ++ [0] ++ List.replicate b (1 : Fin 2))
+          (0, 0, 0, 0)))
+      = some (chkCfg ([0] ++ List.replicate b (1 : Fin 2))
+          (if a = 0 then (0, 0, 0, 0) else (1, 0, 0, 0))) := by
+      simpa [tm2Run] using hA
+    simp only [tm2Run]
+    rw [show a + b + 2 = (b + 2) + a from by omega,
+      Function.iterate_add_apply, hA']
+  rw [hrun1]
+  have hsep := checkerTM2_step_sep
+    (if a = 0 then (0, 0, 0, 0) else (1, 0, 0, 0))
+    (by by_cases ha : a = 0 <;> simp [ha])
+    (List.replicate b (1 : Fin 2))
+  have hrun2 : tm2Run checkerTM2 (fun _ => false) (b + 2)
+        (chkCfg ([0] ++ List.replicate b (1 : Fin 2))
+          (if a = 0 then (0, 0, 0, 0) else (1, 0, 0, 0)))
+      = tm2Run checkerTM2 (fun _ => false) (b + 1)
+          (chkCfg (List.replicate b (1 : Fin 2))
+            ((if a = 0 then (0 : Fin 2) else 1), 0, 1, 0)) := by
+    simp only [tm2Run, Function.iterate_succ_apply, Option.bind_some]
+    rw [show ([0] ++ List.replicate b (1 : Fin 2))
+            = (0 : Fin 2) :: List.replicate b (1 : Fin 2) from rfl] at *
+    rw [hsep]
+    by_cases ha : a = 0 <;> simp [ha]
+  rw [hrun2]
+  have hB := checkerTM2_phase_b b []
+    ((if a = 0 then (0 : Fin 2) else 1), 0, 1, 0) rfl rfl
+  have hrun3 : tm2Run checkerTM2 (fun _ => false) (b + 1)
+        (chkCfg (List.replicate b (1 : Fin 2))
+          ((if a = 0 then (0 : Fin 2) else 1), 0, 1, 0))
+      = tm2Run checkerTM2 (fun _ => false) 1
+          (chkCfg [] ((if a = 0 then (0 : Fin 2) else 1),
+            (if b = 0 then (0 : Fin 2) else 1), 1, 0)) := by
+    have hB' : (fun oc => oc.bind (checkerTM2.step (fun _ => false)))^[b]
+        (some (chkCfg (List.replicate b (1 : Fin 2))
+          ((if a = 0 then (0 : Fin 2) else 1), 0, 1, 0)))
+      = some (chkCfg [] ((if a = 0 then (0 : Fin 2) else 1),
+          (if b = 0 then (0 : Fin 2) else 1), 1, 0)) := by
+      simpa [tm2Run] using hB
+    simp only [tm2Run]
+    rw [show b + 1 = 1 + b from by omega, Function.iterate_add_apply, hB']
+  rw [hrun3]
+  have hfin := checkerTM2_step_final
+    ((if a = 0 then (0 : Fin 2) else 1), (if b = 0 then (0 : Fin 2) else 1), 1, 0) rfl
+  have hfinRun : tm2Run checkerTM2 (fun _ => false) 1
+        (chkCfg [] ((if a = 0 then (0 : Fin 2) else 1),
+          (if b = 0 then (0 : Fin 2) else 1), 1, 0))
+      = some (chkHaltCfg
+          [if a = 0 ∧ b = 0 then (0 : Fin 2) else (1 : Fin 2)]) := by
+    show checkerTM2.step (fun _ => false)
+        (chkCfg [] ((if a = 0 then (0 : Fin 2) else 1),
+          (if b = 0 then (0 : Fin 2) else 1), 1, 0)) = _
+    rw [hfin]
+    by_cases ha : a = 0 <;> by_cases hb : b = 0 <;> simp [ha, hb]
+  rw [hfinRun]
+
+/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-20 standard trio - see header) -/
 
 #print axioms SlotData.slotII_all
 #print axioms SlotData.f_not_in_cost_range
@@ -1915,5 +2170,8 @@ theorem tmConstructive_zeroPair (S : SlotData)
 #print axioms tm2_succ_sim
 #print axioms evaln_addCode
 #print axioms tmConstructive_zeroPair
+#print axioms checkerTM2_phase_a
+#print axioms checkerTM2_phase_b
+#print axioms tm2_checker_zeroPair
 
 end SlotIIAtom
