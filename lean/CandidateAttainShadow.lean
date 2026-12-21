@@ -716,6 +716,345 @@ theorem attainable_input_clock_const (S : SchemaSlot) (c : Nat) (hc : 1 ≤ c)
   intro p q'
   exact ⟨0, rfl, by omega, hpump0 q'⟩
 
+/-! ## Class 3: TM2-grade costs (steps to halt, queries).
+
+Cost model defined here (scoped): `runQ` iterates `tmStepQ`
+(instrumented TM2 steps from SlotIIAtom) counting queries and
+steps-to-halt. Attainability = every oracle-attained halting
+pair (t,q) is attained at the empty oracle by some machine/input
+in exactly t steps. -/
+
+def runQ (tm : Turing.BoolOracleFinTM2) (O : List Bool → Bool) :
+    Nat → tm.Cfg → tm.Cfg × Nat × Nat
+  | 0, cfg => (cfg, 0, 0)
+  | fuel + 1, cfg =>
+    match cfg with
+    | ⟨none, _, _⟩ => (cfg, 0, 0)
+    | ⟨some l, v, S⟩ =>
+      let r := stepAuxQ O tm.queryAlpha (tm.m l) v S
+      let rest := runQ tm O fuel r.1
+      (rest.1, r.2 + rest.2.1, rest.2.2 + 1)
+
+/-- Query chain: `q'` query nodes then halt, all in one TM2 step. -/
+def chainStmt : Nat → Turing.OracleTM2.Stmt (fun _ : Fin 2 => Fin 2)
+    (Fin 2) (Fin 2) 0
+  | 0 => .halt
+  | n + 1 => .query (fun v _ => v) (chainStmt n)
+
+theorem stepAuxQ_chain (O : List Bool → Bool) :
+    ∀ (q' : Nat) (v : Fin 2) (S : ∀ k : Fin 2, List (Fin 2)),
+      stepAuxQ (K := Fin 2) (Γ := fun _ : Fin 2 => Fin 2) (Λ := Fin 2)
+          (σ := Fin 2) (kq := 0) O fin2EquivBool (chainStmt q') v S
+        = (⟨none, v, S⟩, q') := by
+  intro q'
+  induction q' with
+  | zero =>
+    intro v S
+    simp [chainStmt, stepAuxQ]
+  | succ q' ih =>
+    intro v S
+    simp [chainStmt, stepAuxQ, ih]
+
+/-- Pop-loop statement at label 0: pop one symbol per step, else
+goto the chain label 1. -/
+def popStmt : Turing.OracleTM2.Stmt (fun _ : Fin 2 => Fin 2)
+    (Fin 2) (Fin 2) 0 :=
+  .peek 0 (fun _ o => if o.isSome then 1 else 0)
+    (.branch (fun s => s = 1)
+      (.pop 0 (fun _ _ => 0) (.goto (fun _ => 0)))
+      (.goto (fun _ => 1)))
+
+/-- Padding machine family: label 0 pops input symbols one per
+step (0 queries), label 1 is the query chain. `main` selects the
+entry label (0 for >=2 steps via input pops, 1 for 1 step). -/
+def popChainTM (main : Fin 2) (q' : Nat) : Turing.BoolOracleFinTM2 where
+  K := Fin 2
+  KDecidableEq := inferInstance
+  KFin := inferInstance
+  k₀ := 0
+  k₁ := 1
+  kq := 0
+  Γ := fun _ => Fin 2
+  Γk₀Fin := inferInstance
+  queryAlpha := fin2EquivBool
+  Λ := Fin 2
+  ΛFin := inferInstance
+  main := main
+  σ := Fin 2
+  σFin := inferInstance
+  initialState := 0
+  m := fun l => if l = 0 then popStmt else chainStmt q'
+
+def popCfg (q' n : Nat) : (popChainTM 0 q').Cfg :=
+  ⟨some (0 : Fin 2), (0 : Fin 2),
+    fun k : Fin 2 => if k = 0 then List.replicate n (1 : Fin 2) else []⟩
+
+theorem popChain_init (q' a : Nat) :
+    (popChainTM 0 q').initList (List.replicate a (1 : Fin 2))
+      = popCfg q' a := by
+  simp [popChainTM, Turing.BoolOracleFinTM2.initList_def, popCfg]
+
+theorem runQ_none_fuel (tm : Turing.BoolOracleFinTM2) (O : List Bool → Bool)
+    (fuel : Nat) (v : tm.σ) (S : ∀ k, List (tm.Γ k)) :
+    runQ tm O fuel ⟨none, v, S⟩ = (⟨none, v, S⟩, 0, 0) := by
+  cases fuel <;> rfl
+
+theorem stepAuxQ_pop_empty (O : List Bool → Bool)
+    (S : ∀ k : Fin 2, List (Fin 2)) (hS : S 0 = []) :
+    stepAuxQ (K := Fin 2) (Γ := fun _ : Fin 2 => Fin 2) (Λ := Fin 2)
+        (σ := Fin 2) (kq := 0) O fin2EquivBool popStmt 0 S
+      = (⟨some (1 : Fin 2), (0 : Fin 2), S⟩, 0) := by
+  simp [popStmt, stepAuxQ, hS]
+
+theorem stepAuxQ_pop_cons (O : List Bool → Bool) (x : Fin 2)
+    (rest : List (Fin 2)) (S : ∀ k : Fin 2, List (Fin 2))
+    (hS : S 0 = x :: rest) :
+    stepAuxQ (K := Fin 2) (Γ := fun _ : Fin 2 => Fin 2) (Λ := Fin 2)
+        (σ := Fin 2) (kq := 0) O fin2EquivBool popStmt 0 S
+      = (⟨some (0 : Fin 2), (0 : Fin 2), Function.update S 0 rest⟩, 0) := by
+  simp [popStmt, stepAuxQ, hS]
+
+theorem update_popCfg_stacks (a : Nat) :
+    Function.update
+        (fun k : Fin 2 => if k = 0 then List.replicate (a + 1) (1 : Fin 2)
+          else [])
+        (0 : Fin 2) (List.replicate a (1 : Fin 2))
+      = fun k : Fin 2 => if k = 0 then List.replicate a (1 : Fin 2)
+          else [] := by
+  funext k
+  by_cases hk : k = 0
+  · subst hk; simp [Function.update]
+  · simp [Function.update, hk]
+
+theorem runQ_pop_empty_step (q' : Nat) (O : List Bool → Bool) (fuel : Nat) :
+    runQ (popChainTM 0 q') O (fuel + 1) (popCfg q' 0)
+      = ((runQ (popChainTM 0 q') O fuel
+            ⟨some (1 : Fin 2), (0 : Fin 2),
+              fun k : Fin 2 => if k = 0 then List.replicate 0 (1 : Fin 2)
+              else []⟩).1,
+         (runQ (popChainTM 0 q') O fuel
+            ⟨some (1 : Fin 2), (0 : Fin 2),
+              fun k : Fin 2 => if k = 0 then List.replicate 0 (1 : Fin 2)
+              else []⟩).2.1,
+         (runQ (popChainTM 0 q') O fuel
+            ⟨some (1 : Fin 2), (0 : Fin 2),
+              fun k : Fin 2 => if k = 0 then List.replicate 0 (1 : Fin 2)
+              else []⟩).2.2 + 1) := by
+  have hm0 : (popChainTM 0 q').m (0 : Fin 2) = popStmt := by
+    simp [popChainTM]
+  have hqA : (popChainTM 0 q').queryAlpha = fin2EquivBool := rfl
+  have hstep : stepAuxQ O (popChainTM 0 q').queryAlpha
+        ((popChainTM 0 q').m (0 : Fin 2)) (0 : Fin 2)
+        (fun k : Fin 2 => if k = 0 then List.replicate 0 (1 : Fin 2) else [])
+      = (⟨some (1 : Fin 2), (0 : Fin 2),
+          fun k : Fin 2 => if k = 0 then List.replicate 0 (1 : Fin 2)
+          else []⟩, 0) := by
+    rw [hm0, hqA]
+    exact stepAuxQ_pop_empty O
+      (fun k : Fin 2 => if k = 0 then List.replicate 0 (1 : Fin 2) else [])
+      (by decide)
+  calc runQ (popChainTM 0 q') O (fuel + 1) (popCfg q' 0)
+      = ((runQ (popChainTM 0 q') O fuel
+            (stepAuxQ O (popChainTM 0 q').queryAlpha
+              ((popChainTM 0 q').m (0 : Fin 2)) (0 : Fin 2)
+              (fun k : Fin 2 => if k = 0 then List.replicate 0 (1 : Fin 2)
+                else [])).1).1,
+         (stepAuxQ O (popChainTM 0 q').queryAlpha
+            ((popChainTM 0 q').m (0 : Fin 2)) (0 : Fin 2)
+            (fun k : Fin 2 => if k = 0 then List.replicate 0 (1 : Fin 2)
+              else [])).2
+          + (runQ (popChainTM 0 q') O fuel
+              (stepAuxQ O (popChainTM 0 q').queryAlpha
+                ((popChainTM 0 q').m (0 : Fin 2)) (0 : Fin 2)
+                (fun k : Fin 2 => if k = 0 then List.replicate 0 (1 : Fin 2)
+                  else [])).1).2.1,
+         (runQ (popChainTM 0 q') O fuel
+            (stepAuxQ O (popChainTM 0 q').queryAlpha
+              ((popChainTM 0 q').m (0 : Fin 2)) (0 : Fin 2)
+              (fun k : Fin 2 => if k = 0 then List.replicate 0 (1 : Fin 2)
+                else [])).1).2.2 + 1) := rfl
+    _ = _ := by rw [hstep]; simp
+
+theorem runQ_pop_cons_step (q' : Nat) (O : List Bool → Bool)
+    (fuel a : Nat) :
+    runQ (popChainTM 0 q') O (fuel + 1) (popCfg q' (a + 1))
+      = ((runQ (popChainTM 0 q') O fuel (popCfg q' a)).1,
+         (runQ (popChainTM 0 q') O fuel (popCfg q' a)).2.1,
+         (runQ (popChainTM 0 q') O fuel (popCfg q' a)).2.2 + 1) := by
+  have hm0 : (popChainTM 0 q').m (0 : Fin 2) = popStmt := by
+    simp [popChainTM]
+  have hqA : (popChainTM 0 q').queryAlpha = fin2EquivBool := rfl
+  have hcfg : (⟨some (0 : Fin 2), (0 : Fin 2),
+        Function.update
+          (fun k : Fin 2 => if k = 0 then List.replicate (a + 1) (1 : Fin 2)
+            else [])
+          (0 : Fin 2) (List.replicate a (1 : Fin 2))⟩ :
+      (popChainTM 0 q').Cfg) = popCfg q' a :=
+    congrArg (fun S => (⟨some (0 : Fin 2), (0 : Fin 2), S⟩ :
+      (popChainTM 0 q').Cfg)) (update_popCfg_stacks a)
+  have hstep : stepAuxQ O (popChainTM 0 q').queryAlpha
+        ((popChainTM 0 q').m (0 : Fin 2)) (0 : Fin 2)
+        (fun k : Fin 2 => if k = 0 then List.replicate (a + 1) (1 : Fin 2)
+          else [])
+      = (⟨some (0 : Fin 2), (0 : Fin 2),
+          Function.update
+            (fun k : Fin 2 => if k = 0 then List.replicate (a + 1) (1 : Fin 2)
+              else [])
+            (0 : Fin 2) (List.replicate a (1 : Fin 2))⟩, 0) := by
+    rw [hm0, hqA]
+    exact stepAuxQ_pop_cons O 1 _ _ (by exact List.replicate_succ)
+  calc runQ (popChainTM 0 q') O (fuel + 1) (popCfg q' (a + 1))
+      = ((runQ (popChainTM 0 q') O fuel
+            (stepAuxQ O (popChainTM 0 q').queryAlpha
+              ((popChainTM 0 q').m (0 : Fin 2)) (0 : Fin 2)
+              (fun k : Fin 2 => if k = 0 then List.replicate (a + 1) (1 : Fin 2)
+                else [])).1).1,
+         (stepAuxQ O (popChainTM 0 q').queryAlpha
+            ((popChainTM 0 q').m (0 : Fin 2)) (0 : Fin 2)
+            (fun k : Fin 2 => if k = 0 then List.replicate (a + 1) (1 : Fin 2)
+              else [])).2
+          + (runQ (popChainTM 0 q') O fuel
+              (stepAuxQ O (popChainTM 0 q').queryAlpha
+                ((popChainTM 0 q').m (0 : Fin 2)) (0 : Fin 2)
+                (fun k : Fin 2 => if k = 0 then List.replicate (a + 1) (1 : Fin 2)
+                  else [])).1).2.1,
+         (runQ (popChainTM 0 q') O fuel
+            (stepAuxQ O (popChainTM 0 q').queryAlpha
+              ((popChainTM 0 q').m (0 : Fin 2)) (0 : Fin 2)
+              (fun k : Fin 2 => if k = 0 then List.replicate (a + 1) (1 : Fin 2)
+                else [])).1).2.2 + 1) := rfl
+    _ = _ := by rw [hstep, hcfg]; simp
+
+theorem runQ_chain_step (main : Fin 2) (q' : Nat) (O : List Bool → Bool)
+    (fuel : Nat) (S : ∀ k : Fin 2, List (Fin 2)) :
+    runQ (popChainTM main q') O (fuel + 1)
+        ⟨some (1 : Fin 2), (0 : Fin 2), S⟩
+      = ((runQ (popChainTM main q') O fuel ⟨none, (0 : Fin 2), S⟩).1,
+         q' + (runQ (popChainTM main q') O fuel ⟨none, (0 : Fin 2), S⟩).2.1,
+         (runQ (popChainTM main q') O fuel ⟨none, (0 : Fin 2), S⟩).2.2 + 1) := by
+  have hm1 : (popChainTM main q').m (1 : Fin 2) = chainStmt q' := by
+    simp [popChainTM]
+  have hqA : (popChainTM main q').queryAlpha = fin2EquivBool := rfl
+  have hstep : stepAuxQ O (popChainTM main q').queryAlpha
+        ((popChainTM main q').m (1 : Fin 2)) (0 : Fin 2) S
+      = (⟨none, (0 : Fin 2), S⟩, q') := by
+    rw [hm1, hqA]
+    exact stepAuxQ_chain O q' (0 : Fin 2) S
+  calc runQ (popChainTM main q') O (fuel + 1)
+        ⟨some (1 : Fin 2), (0 : Fin 2), S⟩
+      = ((runQ (popChainTM main q') O fuel
+            (stepAuxQ O (popChainTM main q').queryAlpha
+              ((popChainTM main q').m (1 : Fin 2)) (0 : Fin 2) S).1).1,
+         (stepAuxQ O (popChainTM main q').queryAlpha
+            ((popChainTM main q').m (1 : Fin 2)) (0 : Fin 2) S).2
+          + (runQ (popChainTM main q') O fuel
+              (stepAuxQ O (popChainTM main q').queryAlpha
+                ((popChainTM main q').m (1 : Fin 2)) (0 : Fin 2) S).1).2.1,
+         (runQ (popChainTM main q') O fuel
+            (stepAuxQ O (popChainTM main q').queryAlpha
+              ((popChainTM main q').m (1 : Fin 2)) (0 : Fin 2) S).1).2.2 + 1) := rfl
+    _ = _ := by rw [hstep]
+
+/-- One-step-at-a-time pop phase, by induction on input length:
+`a` pops + 1 goto step + 1 chain step = a+2 steps, q' queries. -/
+theorem popChain_run (O : List Bool → Bool) :
+    ∀ (q' a : Nat),
+      runQ (popChainTM 0 q') O (a + 2) (popCfg q' a)
+        = (⟨none, (0 : Fin 2),
+            fun k : Fin 2 => if k = (0 : Fin 2) then ([] : List (Fin 2))
+            else []⟩, q', a + 2) := by
+  intro q' a
+  induction a with
+  | zero =>
+    show runQ (popChainTM 0 q') O (1 + 1) (popCfg q' 0) = _
+    have h1 := runQ_pop_empty_step q' O 1
+    have h2 : runQ (popChainTM 0 q') O 1
+          ⟨some (1 : Fin 2), (0 : Fin 2),
+            fun k : Fin 2 => if k = 0 then List.replicate 0 (1 : Fin 2)
+            else []⟩
+        = (⟨none, (0 : Fin 2),
+            fun k : Fin 2 => if k = 0 then List.replicate 0 (1 : Fin 2)
+            else []⟩, q', 1) :=
+      (runQ_chain_step 0 q' O 0
+        (fun k : Fin 2 => if k = 0 then List.replicate 0 (1 : Fin 2) else [])).trans
+        (congrArg (fun r => (r.1, q' + r.2.1, r.2.2 + 1))
+          (runQ_none_fuel (popChainTM 0 q') O 0 (0 : Fin 2)
+            (fun k : Fin 2 => if k = 0 then List.replicate 0 (1 : Fin 2)
+              else [])))
+    exact h1.trans (congrArg (fun r => (r.1, r.2.1, r.2.2 + 1)) h2)
+  | succ a ih =>
+    show runQ (popChainTM 0 q') O ((a + 2) + 1) (popCfg q' (a + 1)) = _
+    rw [runQ_pop_cons_step, ih]
+
+/-- Chain-entry machine (main = chain label): q' queries in
+exactly 1 step at any oracle. -/
+theorem chain_run (O : List Bool → Bool) (q' : Nat) :
+    ∃ cfg', runQ (popChainTM 1 q') O 1
+        ((popChainTM 1 q').initList []) = (cfg', q', 1) ∧ cfg'.1 = none := by
+  refine ⟨⟨none, (0 : Fin 2), fun k : Fin 2 => []⟩, ?_, rfl⟩
+  have hinit : (popChainTM 1 q').initList []
+      = ⟨some (1 : Fin 2), (0 : Fin 2), fun k : Fin 2 => []⟩ := by
+    simp [popChainTM, Turing.BoolOracleFinTM2.initList_def]
+  rw [hinit]
+  exact (runQ_chain_step 1 q' O 0 (fun k : Fin 2 => [])).trans
+    (congrArg (fun r => (r.1, q' + r.2.1, r.2.2 + 1))
+      (runQ_none_fuel (popChainTM 1 q') O 0 (0 : Fin 2)
+        (fun k : Fin 2 => [])))
+
+/-- TM2 attainability for breaking pairs (A4' at TM2 grade):
+every oracle-attained halting (steps, queries) pair is attained
+at the empty oracle, by the pop/chain padding machines. -/
+theorem tm2_attainable_breaking :
+    ∀ (tm : Turing.BoolOracleFinTM2) (O : List Bool → Bool)
+      (L : List (tm.Γ tm.k₀)) (t q' : Nat) (cfg : tm.Cfg),
+      runQ tm O t (tm.initList L) = (cfg, q', t) → cfg.1 = none →
+      ∃ (tm' : Turing.BoolOracleFinTM2) (L' : List (tm'.Γ tm'.k₀))
+        (cfg' : tm'.Cfg),
+        runQ tm' (fun _ => false) t (tm'.initList L') = (cfg', q', t)
+        ∧ cfg'.1 = none := by
+  intro tm O L t q' cfg hrun hhalt
+  cases t with
+  | zero =>
+    simp only [runQ, Prod.mk.injEq] at hrun
+    obtain ⟨h1, -, -⟩ := hrun
+    rw [← h1] at hhalt
+    simp [Turing.BoolOracleFinTM2.initList_def] at hhalt
+  | succ t =>
+    cases t with
+    | zero =>
+      obtain ⟨cfg', h1, h2⟩ := chain_run (fun _ => false) q'
+      exact ⟨popChainTM 1 q', [], cfg', h1, h2⟩
+    | succ a =>
+      refine ⟨popChainTM 0 q', List.replicate a (1 : Fin 2),
+        ⟨none, (0 : Fin 2),
+          fun k : Fin 2 => if k = (0 : Fin 2) then ([] : List (Fin 2))
+          else []⟩, ?_, rfl⟩
+      rw [popChain_init]
+      exact popChain_run (fun _ => false) q' a
+
+/-- Full TM2 attainability for t >= 1 (every query count). -/
+theorem tm2_attainable_pos :
+    ∀ (t q' : Nat), 1 ≤ t →
+      ∃ (tm' : Turing.BoolOracleFinTM2) (L' : List (tm'.Γ tm'.k₀))
+        (cfg' : tm'.Cfg),
+        runQ tm' (fun _ => false) t (tm'.initList L') = (cfg', q', t)
+        ∧ cfg'.1 = none := by
+  intro t q' ht
+  cases t with
+  | zero => omega
+  | succ t =>
+    cases t with
+    | zero =>
+      obtain ⟨cfg', h1, h2⟩ := chain_run (fun _ => false) q'
+      exact ⟨popChainTM 1 q', [], cfg', h1, h2⟩
+    | succ a =>
+      refine ⟨popChainTM 0 q', List.replicate a (1 : Fin 2),
+        ⟨none, (0 : Fin 2),
+          fun k : Fin 2 => if k = (0 : Fin 2) then ([] : List (Fin 2))
+          else []⟩, ?_, rfl⟩
+      rw [popChain_init]
+      exact popChain_run (fun _ => false) q' a
+
 #print axioms mem_codesUpTo_self
 #print axioms size4_all_ok
 #print axioms size4_empty_ne
@@ -726,5 +1065,9 @@ theorem attainable_input_clock_const (S : SchemaSlot) (c : Nat) (hc : 1 ≤ c)
 #print axioms attainable_of_input_clock_witness
 #print axioms attainable_input_clock_poly2
 #print axioms attainable_input_clock_const
+#print axioms stepAuxQ_chain
+#print axioms popChain_run
+#print axioms tm2_attainable_breaking
+#print axioms tm2_attainable_pos
 
 end CandidateAttainShadow

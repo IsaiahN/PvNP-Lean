@@ -47,7 +47,7 @@ Root/coverage attempt (loops item1_06/07):
 | Evasion | item1_07 DONE kernel: `evasionBarrier` (simultaneous, machine-computed, ONE Qb) + `evasion_not_attainable`; coverage theorem FALSE without A4; A4 is EXTRA and independent (evasion is the model). Endpoint: A1+A2+A3+A5+A4 inconsistent; without A4 phase inhabitant exists (toy) |
 | A4 in class 1 size clocks | INDEPENDENT (clock=size): `sizeEvasionBarrier` + `sizeEvasion_not_attainable` kernel modulo disclosed native_decide spectrum chunk (`size4_all_ok`, Lean.ofReduceBool); completeness `mem_codesUpTo_self` kernel trio. 2^size/size^2 UNKNOWN (named spectrum experiment) |
 | A4 in class 2 input clocks | DERIVABLE (endpoint i): `attainable_of_input_clock_witness` + poly2/const corollaries kernel trio; weakened A4' + `schema_pump_imp'` kernel. Hypotheses: sub-clock witness input with admissible pumps (full class predU=True discharges). Degenerate B(x)=x: barrier impossible by guard (A4' vacuous), on paper |
-| A4 in class 3 TM2 costs | item1_10 pending |
+| A4 in class 3 TM2 costs | DERIVABLE (endpoint i) for scoped cost model runQ (steps-to-halt, stepAuxQ queries): `tm2_attainable_breaking` + `tm2_attainable_pos` kernel trio via popChainTM padding (query chain 1 step + pop loop exact steps). Pump lifts to this TM2 cost definition; scoped TM2 slot empty there |
 | A4 in class 4 evaluator clocks | item1_11 pending |
 
 Shadow: `lean/CandidateShadow.lean`, EXIT=0, 0 sorryAx
