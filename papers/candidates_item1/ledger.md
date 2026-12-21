@@ -44,7 +44,7 @@ Root/coverage attempt (loops item1_06/07):
 | Conditional pump | kernel: `schema_pump_imp`, `schema_no_attainable` - Attainable (A4) implies no SchemaBarrier, any instance |
 | Derivable regimes | kernel: `attainable_of_input_clock`, `attainable_of_const_clock` (both carry named pump-closure hypotheses) |
 | Axiom labels | A1 grounding MODELLING; A2 ONE Qb SPEC; A3 simultaneity SPEC (phase drops it); A4 attainability EXTRA pending item1_07; A5 cheap/bounded/nonconstant SPEC |
-| Evasion | item1_07: evasionSlot machine-computed instance + not Attainable kernel, pending |
+| Evasion | item1_07 DONE kernel: `evasionBarrier` (simultaneous, machine-computed, ONE Qb) + `evasion_not_attainable`; coverage theorem FALSE without A4; A4 is EXTRA and independent (evasion is the model). Endpoint: A1+A2+A3+A5+A4 inconsistent; without A4 phase inhabitant exists (toy) |
 
 Shadow: `lean/CandidateShadow.lean`, EXIT=0, 0 sorryAx
 (`pump_eval`, `pump_tmCost`, `no_tmBarrierSlot`,

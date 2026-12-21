@@ -419,3 +419,51 @@ Retest under V3 (per candidate, subclass choices as stated):
   subclasses excluding both (singleton-list craft, labelled toy).
 
 Checker under V3: finite-table UNKNOWN unchanged.
+
+## Root attempt: coverage schema and evasion (loops item1_06/07)
+
+General schema (`lean/CandidateCoverageShadow.lean`, EXIT=0, 0
+sorryAx): one Qb; clockU/clockB arbitrary clock assignments;
+predU/predB arbitrary subclass predicates; oracle costs
+machine-grounded by `tmCost` at the respective clock (A1);
+universal over predU at the empty oracle; breakRel/breakAlg over
+predB; cheap f; bounded violators; nonconstant U cost. V1, V2, V3
+are instances by setting fields (equal clocks / constant unequal
+clocks / proper predicates); simultaneity A3 is clockU=clockB and
+predU=predB pointwise.
+
+Conditional endpoint (kernel): under A4 attainability (for every
+B-code p and count q', some U-code attains (clockB p, q') empty),
+no SchemaBarrier exists (`schema_pump_imp`,
+`schema_no_attainable`), for every schema instance at once.
+Attainability derives when the clock is constant (original
+single-fuel regime, `attainable_of_const_clock`) or input-only
+with pump closure and clock>input
+(`attainable_of_input_clock`); both derivations carry named
+pump-closure hypotheses on the U predicate.
+
+Evasion (kernel, loop item1_07): `evasionBarrier` is a
+SchemaBarrier instance - simultaneous (A3 holds by
+`evasion_simultaneous`), ONE Qb, machine-computed costs at the
+two-valued singling clock (7 at branchPair, 8 elsewhere), cheap
+f, bounded - and `evasion_not_attainable` proves it violates A4:
+at clock 7 the only U code is branchPair, whose empty cost is
+(7,1), never (7,3). Honest root verdict: the coverage theorem is
+FALSE without A4. A4 is an EXTRA modelling axiom, independent of
+A1+A2+A3+A5 in the schema (evasion instance is the model).
+Endpoint theorem, precise form: A1 (modelling) + A2/A3/A5 (spec)
++ A4 (extra, named) jointly inconsistent with a barrier; without
+A4 a machine-computed phase inhabitant exists (toy clock/Qb
+stipulated, costs machine-computed, labelled toy). No deciding
+experiment remains for A4's independence - the evasion instance
+is the decision. What remains open is only whether A4 follows
+from some further regularity on admissible clocks (e.g.
+input-factoring clocks, where item1_06 derives it); that
+regularity is itself a modelling choice, named here as A4'.
+
+Scoped consequence for candidates: C6's engineered-clock toy is
+the V1 face of this evasion. Phase forms admit inhabitants
+exactly by violating attainability (singling clocks, staged
+clocks, pump-excluding subclasses); natural-clock spectra fail
+attainability only where pumps close the gap (clock 3 gap open
+pending completeness, clocks 4/5 closed by pair/prec pumps).
