@@ -14,7 +14,7 @@ means, for this file:
 * every theorem is proved from the structure fields alone, for an
   arbitrary slot satisfying them, and axiom-audited below (0 `sorryAx`
   everywhere; §§0-10 core theorems: no axioms or `propext` only;
-  §§11-34 evaluation/transfer lemmas: the project-standard trio
+  §§11-35 evaluation/transfer lemmas: the project-standard trio
   `[propext, Classical.choice, Quot.sound]`, inherited from the
   equation lemmas of the fuel-recursive evaluator and the FormalPapers
   TM2 bridge);
@@ -5065,7 +5065,103 @@ theorem tmConstructivePoly_leProp_of_tm2 (S : SlotData)
         simp [hq, hp]
   · exact tm2SimByOCode_leChkTM2
 
-/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-34 standard trio - see header) -/
+/-! ## 35. Simultaneous impossibility at TM grade (single-fuel, scoped)
+
+Scope, exactly: the single global fuel of `TMCodeSlot`/`TMBarrierSlot`
+(§10-12) is a modelling choice of this TM formalization, not RUN 1607
+text. The simultaneity and one-`Q` requirements are RUN 1607 spec
+(`record/TETHER_VPVNP_TRANSFER_RECORD.md:24457` conjunction,
+`:24460` one-Q, `:24467` not-filled-by-staging). The pump below needs,
+in every regime, the extra attainability axiom A4 (for every breaking
+candidate and every query count, some code in the universal class
+attains the breaking clock with that query count at the empty
+oracle); A4 is named, not derived here. Its independence is witnessed
+by the evasion separating model in `lean/CandidateCoverageShadow.lean`
+(loop item1_07, `evasionBarrier`/`evasion_not_attainable`), so in
+generalized clock regimes the coverage conclusion is conditional on
+A4. Phase variants that split the clocks, preds, or `Q` are
+spec-changes elsewhere, not filled or refuted here.
+
+Claim made here, and only here: `TMBarrierSlot` as defined in §12 is
+empty (`no_tmBarrierSlot`), because its single fuel pins every cost
+to that fuel and the pump codes attain every query count there. No
+claim that slot (ii) in general is impossible, and no filler existence
+is claimed. The behaviour-grade toy inhabitant
+`engineeredCodeBarrierSlot` stays in `lean/CandidateShadow.lean`
+(a stipulated toy, not ported here). -/
+
+/-- Pump code: `q` executed queries, unconditional, on input 0. -/
+def pumpCode : Nat → OCode
+  | 0 => .zero
+  | n + 1 => .pair .query (pumpCode n)
+
+theorem pump_eval :
+    ∀ (k n : Nat), ∃ y,
+      OEvalnQ (fun _ => false) (k + 1) (pumpCode n) 0 = some (y, n) := by
+  intro k n
+  induction n with
+  | zero =>
+    refine ⟨0, ?_⟩
+    simp [pumpCode, OEvalnQ]
+  | succ n ih =>
+    obtain ⟨y, hy⟩ := ih
+    refine ⟨Nat.pair 0 y, ?_⟩
+    simp [pumpCode, OEvalnQ, hy]
+    omega
+
+theorem pump_tmCost (k q : Nat) :
+    tmCost (fun _ => false) (k + 1) (pumpCode q) 0 = (k + 1, q) := by
+  obtain ⟨y, hy⟩ := pump_eval k q
+  simp [tmCost, hy]
+
+theorem tmCost_zero (O : Nat → Bool) (c : OCode) (x : Nat) :
+    tmCost O 0 c x = (0, 0) := by
+  simp [tmCost, OEvalnQ]
+
+/-- Every TM cost has the fixed bits coordinate `fuel`. -/
+theorem tmCost_mem (O : Nat → Bool) (fuel : Nat) (c : OCode) (x : Nat) :
+    ∃ q, tmCost O fuel c x = (fuel, q) := by
+  unfold tmCost
+  cases h : OEvalnQ O fuel c x with
+  | none => exact ⟨0, by simp⟩
+  | some p => exact ⟨p.2, by simp⟩
+
+/-- `TMBarrierSlot` as defined (§12, single fuel) is empty: at fuel
+`k + 1` the pump codes attain every cost `(k + 1, q)` at the empty
+oracle, so `universalProofTM` forces `Qb (k + 1, q) = true` for every
+`q`, contradicting `breakRel`; at fuel 0 every cost is `(0, 0)`,
+contradicting `cost_nonconstant`. Scoped as in the §35 header: this
+is the single-fuel definition, not slot (ii) in general. -/
+theorem no_tmBarrierSlot : ¬ Nonempty TMBarrierSlot := by
+  rintro ⟨C⟩
+  cases hfuel : C.fuel with
+  | zero =>
+    obtain ⟨p, q, hpq⟩ := C.cost_nonconstant
+    apply hpq
+    have hp : C.oracleCost (fun _ => false) p = (0, 0) := by
+      rw [C.tm_consistent]
+      simp [hfuel, tmCost_zero]
+    have hq : C.oracleCost (fun _ => false) q = (0, 0) := by
+      rw [C.tm_consistent]
+      simp [hfuel, tmCost_zero]
+    rw [hp, hq]
+  | succ k =>
+    obtain ⟨O, p, hbreak⟩ := C.breakRel
+    -- Name the query count of the breaking evaluation.
+    obtain ⟨q', hq'⟩ := tmCost_mem (fun n => O (OCode.query, n)) (k + 1) p.1 p.2
+    have hcost : C.oracleCost O p = (k + 1, q') := by
+      rw [C.tm_consistent]
+      simp [hfuel, hq']
+    have huniv := C.universalProofTM (pumpCode q', 0)
+    have hemp : C.oracleCost (fun _ => false) (pumpCode q', 0) = (k + 1, q') := by
+      rw [C.tm_consistent]
+      simp [hfuel, pump_tmCost k q']
+    rw [hemp] at huniv
+    rw [hcost] at hbreak
+    rw [huniv] at hbreak
+    exact Bool.noConfusion hbreak
+
+/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-35 standard trio - see header) -/
 
 #print axioms SlotData.slotII_all
 #print axioms SlotData.f_not_in_cost_range
@@ -5187,4 +5283,9 @@ theorem tmConstructivePoly_leProp_of_tm2 (S : SlotData)
 #print axioms tmConstructivePoly_zeroPair_of_tm2
 #print axioms tmConstructivePoly_eqProp_of_tm2
 #print axioms tmConstructivePoly_leProp_of_tm2
+#print axioms pump_eval
+#print axioms pump_tmCost
+#print axioms tmCost_zero
+#print axioms tmCost_mem
+#print axioms no_tmBarrierSlot
 end SlotIIAtom
