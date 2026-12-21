@@ -1631,7 +1631,162 @@ theorem not_of_alg_factorization
 
 end BarrierFree
 
-/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-17 standard trio - see header) -/
+/-! ## 18. TM2 compilation, base cases: zero and succ simulated
+
+The §17 bridge identifies §11 evaluation with Mathlib `evaln`. TM2-side
+simulation starts here at compiler base cases: a generic single-label
+TM2 machine builder over finite alphabets (Fin 2 stacks and states, as
+`BoolOracleFinTM2` requires), the `zero` code compiled to push-and-halt,
+and the `succ` code compiled to a copy loop over unary input, with
+simulation proved by induction on input length. Remaining constructors
+(pair/comp/prec/rfind' compilation, with labelled submachines) are the
+named continuation. -/
+
+def fin2EquivBool : Fin 2 ≃ Bool where
+  toFun i := i = 1
+  invFun b := if b then 1 else 0
+  left_inv i := by fin_cases i <;> decide
+  right_inv b := by cases b <;> decide
+
+/-- Generic single-label TM2 machine over Fin 2 stacks/states. -/
+def baseTM2 (s : Turing.OracleTM2.Stmt (fun _ : Fin 2 => Fin 2) (Fin 2) (Fin 2) 0) :
+    Turing.BoolOracleFinTM2 where
+  K := Fin 2
+  KDecidableEq := inferInstance
+  KFin := inferInstance
+  k₀ := 0
+  k₁ := 1
+  kq := 0
+  Γ := fun _ => Fin 2
+  Γk₀Fin := inferInstance
+  queryAlpha := fin2EquivBool
+  Λ := Fin 2
+  ΛFin := inferInstance
+  main := 0
+  σ := Fin 2
+  σFin := inferInstance
+  initialState := 0
+  m := fun _ => s
+
+/-- Fuel-bounded TM2 execution from a configuration. -/
+def tm2Run (tm : Turing.BoolOracleFinTM2) (O : List Bool → Bool)
+    (fuel : Nat) (cfg : tm.Cfg) : Option tm.Cfg :=
+  (fun oc => oc.bind (tm.step O))^[fuel] (some cfg)
+
+/-- The `zero` code as a TM2 statement: push 0 to output, halt. -/
+def tm2ZeroStmt : Turing.OracleTM2.Stmt (fun _ : Fin 2 => Fin 2) (Fin 2) (Fin 2) 0 :=
+  .push 1 (fun _ => 0) .halt
+
+theorem tm2_zero_sim :
+    tm2Run (baseTM2 tm2ZeroStmt) (fun _ => false) 1
+        ((baseTM2 tm2ZeroStmt).initList [])
+      = some ((baseTM2 tm2ZeroStmt).haltList [(0 : Fin 2)]) := by
+  simp only [tm2Run, Function.iterate_one, Option.bind_some, baseTM2,
+    tm2ZeroStmt, Turing.BoolOracleFinTM2.step_def,
+    Turing.BoolOracleFinTM2.initList_def, Turing.BoolOracleFinTM2.haltList_def,
+    Turing.OracleTM2.step_some, Turing.OracleTM2.stepAux_push,
+    Turing.OracleTM2.stepAux_halt]
+  congr 1
+  congr 1
+  funext k
+  fin_cases k <;> simp [Function.update]
+
+/-- The `succ` code as a TM2 copy loop over unary input on stack 0,
+output on stack 1: peek; if a symbol is present pop it, push 1, loop;
+else push the extra 1 and halt. -/
+def tm2SuccStmt : Turing.OracleTM2.Stmt (fun _ : Fin 2 => Fin 2) (Fin 2) (Fin 2) 0 :=
+  .peek 0 (fun _ o => if o.isSome then 1 else 0)
+    (.branch (fun s => s = 1)
+      (.pop 0 (fun _ _ => 0)
+        (.push 1 (fun _ => 1) (.goto (fun _ => 0))))
+      (.push 1 (fun _ => 1) .halt))
+
+def succTM2 : Turing.BoolOracleFinTM2 := baseTM2 tm2SuccStmt
+
+/-- Copy-loop configuration: label 0, state 0, input `replicate n 1`
+on stack 0, accumulator `s1` on stack 1. -/
+def succCfg (n : Nat) (s1 : List (Fin 2)) : succTM2.Cfg :=
+  ⟨some (0 : Fin 2), (0 : Fin 2),
+    fun k : Fin 2 => if k = 0 then List.replicate n (1 : Fin 2) else s1⟩
+
+/-- Halted configuration with output `out` on stack 1. -/
+def succHaltCfg (out : List (Fin 2)) : succTM2.Cfg :=
+  ⟨none, (0 : Fin 2), fun k : Fin 2 => if k = 0 then [] else out⟩
+
+theorem succTM2_step_copy (n : Nat) (s1 : List (Fin 2)) :
+    succTM2.step (fun _ => false) (succCfg (n + 1) s1)
+      = some (succCfg n (1 :: s1)) := by
+  simp [succTM2, baseTM2, succCfg, Turing.BoolOracleFinTM2.step_def,
+    Turing.OracleTM2.step_some, tm2SuccStmt, Turing.OracleTM2.stepAux_peek,
+    Turing.OracleTM2.stepAux_branch, Turing.OracleTM2.stepAux_pop,
+    Turing.OracleTM2.stepAux_push, Turing.OracleTM2.stepAux_goto,
+    List.replicate_succ]
+  congr 1
+  funext k
+  fin_cases k <;> simp [Function.update, List.tail_replicate]
+
+theorem succTM2_step_halt (s1 : List (Fin 2)) :
+    succTM2.step (fun _ => false) (succCfg 0 s1)
+      = some (succHaltCfg (1 :: s1)) := by
+  simp [succTM2, baseTM2, succCfg, Turing.BoolOracleFinTM2.step_def,
+    Turing.OracleTM2.step_some, tm2SuccStmt, Turing.OracleTM2.stepAux_peek,
+    Turing.OracleTM2.stepAux_branch, Turing.OracleTM2.stepAux_push,
+    Turing.OracleTM2.stepAux_halt, List.replicate_zero]
+  have hstk : (Function.update (fun k : Fin 2 => if k = 0 then ([] : List (Fin 2)) else s1)
+        1 (1 :: s1))
+      = (fun k : Fin 2 => if k = 0 then [] else 1 :: s1) := by
+    funext k
+    fin_cases k <;> simp [Function.update]
+  simp only [succHaltCfg]
+  rw [hstk]
+  rfl
+
+/-- Succ simulation over unary input, by induction on input length:
+`n+1` TM2 steps from the copy configuration halt with output
+`replicate (n+1) 1 ++ s1`. -/
+theorem tm2_succ_sim_aux :
+    ∀ (n : Nat) (s1 : List (Fin 2)),
+      tm2Run succTM2 (fun _ => false) (n + 1) (succCfg n s1)
+        = some (succHaltCfg (List.replicate (n + 1) (1 : Fin 2) ++ s1)) := by
+  intro n
+  induction n with
+  | zero =>
+    intro s1
+    show succTM2.step (fun _ => false) (succCfg 0 s1)
+        = some (succHaltCfg (List.replicate (0 + 1) (1 : Fin 2) ++ s1))
+    rw [succTM2_step_halt]
+    congr 1
+  | succ n ihn =>
+    intro s1
+    have hstep := succTM2_step_copy n s1
+    have hrun : tm2Run succTM2 (fun _ => false) (n + 2) (succCfg (n + 1) s1)
+        = tm2Run succTM2 (fun _ => false) (n + 1) (succCfg n (1 :: s1)) := by
+      simp only [tm2Run, Function.iterate_succ_apply, Option.bind_some, hstep]
+    rw [hrun, ihn (1 :: s1)]
+    congr 1
+    congr 1
+    simp [List.replicate_succ', List.append_assoc]
+
+/-- Succ simulation from the initial configuration. -/
+theorem tm2_succ_sim (n : Nat) :
+    tm2Run succTM2 (fun _ => false) (n + 1)
+        (succTM2.initList (List.replicate n (1 : Fin 2)))
+      = some (succTM2.haltList (List.replicate (n + 1) (1 : Fin 2))) := by
+  have hinit : succTM2.initList (List.replicate n (1 : Fin 2)) = succCfg n [] := by
+    simp only [succTM2, baseTM2, Turing.BoolOracleFinTM2.initList_def, succCfg]
+    congr 1
+    funext k
+    fin_cases k <;> simp
+  have hhalt : succTM2.haltList (List.replicate (n + 1) (1 : Fin 2))
+      = succHaltCfg (List.replicate (n + 1) (1 : Fin 2)) := by
+    simp only [succTM2, baseTM2, Turing.BoolOracleFinTM2.haltList_def, succHaltCfg]
+    congr 1
+    funext k
+    fin_cases k <;> simp
+  rw [hinit, hhalt]
+  simpa using tm2_succ_sim_aux n []
+
+/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-18 standard trio - see header) -/
 
 #print axioms SlotData.slotII_all
 #print axioms SlotData.f_not_in_cost_range
@@ -1672,5 +1827,7 @@ end BarrierFree
 #print axioms queryFree_evalnQ_fst_eq_evaln_erase
 #print axioms TMConstructive.of_eval_code
 #print axioms BarrierFree.not_of_alg_factorization
+#print axioms tm2_zero_sim
+#print axioms tm2_succ_sim
 
 end SlotIIAtom
