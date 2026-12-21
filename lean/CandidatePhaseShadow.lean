@@ -540,6 +540,148 @@ theorem spec_clock2_C5 :
     ∧ (2, 9) ∉ spectrumCosts (fun _ => false) 2 := by
   constructor <;> decide
 
+/-! ## V2: staged fuels (SPEC-CHANGE, RUN 1617)
+
+Universal evaluated at `fuelU`, breakRel at `fuelB`, ONE Qb.
+Staging does not fill slot (ii) (RUN 1617 SLOT-II-NOT-FILLED-BY-STAGING);
+inhabitants below are TOY machines. -/
+
+def engQb53 : Cost → Bool :=
+  fun c => if c = (1, 0) ∨ c = (5, 3) then false else true
+
+theorem engQb53_true_of_ne {c : Cost} (h1 : c ≠ (1, 0)) (h5 : c ≠ (5, 3)) :
+    engQb53 c = true := by
+  simp [engQb53, h1, h5]
+
+structure StagedSlotV2 where
+  fuelU : Nat
+  fuelB : Nat
+  oracleCostU : ((OCode × Nat) → Bool) → (OCode × Nat) → Cost
+  oracleCostB : ((OCode × Nat) → Bool) → (OCode × Nat) → Cost
+  algCost : ((OCode × Nat) → Int) → (OCode × Nat) → Cost
+  Qb : Cost → Bool
+  f : Cost
+  tmU : ∀ (O : (OCode × Nat) → Bool) (p : OCode × Nat),
+    oracleCostU O p = tmCost (fun n => O (OCode.query, n)) fuelU p.1 p.2
+  tmB : ∀ (O : (OCode × Nat) → Bool) (p : OCode × Nat),
+    oracleCostB O p = tmCost (fun n => O (OCode.query, n)) fuelB p.1 p.2
+  universal : ∀ p, Qb (oracleCostU (fun _ => false) p) = true
+  hf_notQ : Qb f = false
+  hf_cheap : bits f ≤ 1 ∧ actions f ≤ 1
+  hf_nonzero : f ≠ (0, 0)
+  two_codes : ∃ p q : OCode × Nat, p ≠ q
+  cost_nonconstant : ∃ p q : OCode × Nat,
+    oracleCostU (fun _ => false) p ≠ oracleCostU (fun _ => false) q
+  costA_bool : ∀ (O : (OCode × Nat) → Bool) p,
+    algCost (fun a => if O a then (1 : Int) else 0) p = oracleCostB O p
+
+structure StagedBarrierV2 extends StagedSlotV2 where
+  breakRel : ∃ (O : (OCode × Nat) → Bool) (p : OCode × Nat),
+    Qb (oracleCostB O p) = false
+  breakAlg : ∃ (Atild : (OCode × Nat) → Int) (p : OCode × Nat),
+    (∀ a, Atild a = 0 ∨ Atild a = 1 → Atild a = 0)
+      ∧ Qb (algCost Atild p) = false
+  boundedViolators : ∃ N : Nat, ∀ c : Cost,
+    N ≤ bits c + actions c → Qb c = true
+
+/-- V2 conditional pump: impossibility returns exactly when the
+staged fuels coincide (and are >= 1). -/
+theorem v2_pump_imp (C : StagedBarrierV2) (hEq : C.fuelU = C.fuelB)
+    (hpos : 1 ≤ C.fuelU) : False := by
+  obtain ⟨O, p, hbreak⟩ := C.breakRel
+  obtain ⟨k, hk⟩ : ∃ k, C.fuelU = k + 1 := ⟨C.fuelU - 1, by omega⟩
+  obtain ⟨q', hq'⟩ := tmCost_mem (fun n => O (OCode.query, n)) C.fuelB p.1 p.2
+  have hcost : C.oracleCostB O p = (C.fuelB, q') := by
+    rw [C.tmB]; exact hq'
+  have huniv := C.universal (pumpCode q', 0)
+  have hemp : C.oracleCostU (fun _ => false) (pumpCode q', 0)
+      = (C.fuelB, q') := by
+    rw [← hEq, C.tmU, hk]
+    exact pump_tmCost_any (fun _ => false) k q'
+  rw [hemp] at huniv
+  rw [hcost, huniv] at hbreak
+  exact Bool.noConfusion hbreak
+
+/-- V2 zero-fuelU conditional: `cost_nonconstant` at U fails. -/
+theorem v2_zero_imp (C : StagedBarrierV2) (h : C.fuelU = 0) : False := by
+  obtain ⟨p, q, hpq⟩ := C.cost_nonconstant
+  apply hpq
+  have hp : C.oracleCostU (fun _ => false) p = (0, 0) := by
+    rw [C.tmU, h]; exact tmCost_zero _ _ _
+  have hq : C.oracleCostU (fun _ => false) q = (0, 0) := by
+    rw [C.tmU, h]; exact tmCost_zero _ _ _
+  rw [hp, hq]
+
+def algCostV2 : ((OCode × Nat) → Int) → (OCode × Nat) → Cost :=
+  fun At p =>
+    if At p == 2 then (5, 3)
+    else tmCost (fun n => At (OCode.query, n) = 1) 5 p.1 p.2
+
+/-- TOY V2 inhabitant (machine-computed oracle costs at fuels 3/5,
+stipulated Qb and algCost override). NOT a filler; staging is a
+SPEC-CHANGE (RUN 1617). -/
+def engineeredStagedV2 : StagedBarrierV2 where
+  fuelU := 3
+  fuelB := 5
+  oracleCostU := fun O p =>
+    tmCost (fun n => O (OCode.query, n)) 3 p.1 p.2
+  oracleCostB := fun O p =>
+    tmCost (fun n => O (OCode.query, n)) 5 p.1 p.2
+  algCost := algCostV2
+  Qb := engQb53
+  f := (1, 0)
+  tmU := fun _ _ => rfl
+  tmB := fun _ _ => rfl
+  universal := by
+    intro p
+    obtain ⟨q, hq⟩ := tmCost_mem (fun _ => false) 3 p.1 p.2
+    show engQb53 (tmCost (fun _ => false) 3 p.1 p.2) = true
+    rw [hq]
+    apply engQb53_true_of_ne
+    · intro hcon; simp at hcon
+    · intro hcon; simp at hcon
+  hf_notQ := by simp [engQb53]
+  hf_cheap := by simp [bits, actions]
+  hf_nonzero := by simp
+  two_codes := ⟨(.zero, 0), (.succ, 0), by simp⟩
+  cost_nonconstant := by
+    refine ⟨(pumpCode 0, 0), (pumpCode 1, 0), ?_⟩
+    show tmCost (fun _ => false) 3 (pumpCode 0) 0
+      ≠ tmCost (fun _ => false) 3 (pumpCode 1) 0
+    rw [pump_tmCost_any (fun _ => false) 2 0,
+      pump_tmCost_any (fun _ => false) 2 1]
+    decide
+  costA_bool := by
+    intro O p
+    show algCostV2 (fun a => if O a then (1 : Int) else 0) p = _
+    unfold algCostV2
+    have hcond : ((fun a => if O a then (1 : Int) else 0) p == 2) = false := by
+      cases hO : O p <;> simp [hO]
+    rw [if_neg (by simp [hcond] :
+      ¬ ((fun a => if O a then (1 : Int) else 0) p == 2) = true)]
+    congr 2
+    funext n
+    cases hO : O (OCode.query, n) <;> simp [hO]
+  breakRel := by
+    refine ⟨fun _ => true, (pumpCode 3, 0), ?_⟩
+    show engQb53 (tmCost (fun _ => true) 5 (pumpCode 3) 0) = false
+    rw [pump_tmCost_any (fun _ => true) 4 3]
+    simp [engQb53]
+  breakAlg := by
+    refine ⟨fun _ => 2, (OCode.zero, 0), ?_, ?_⟩
+    · intro a ha
+      rcases ha with h | h <;> norm_num at h
+    · show engQb53 (algCostV2 (fun _ => 2) (OCode.zero, 0)) = false
+      simp [algCostV2, engQb53]
+  boundedViolators := by
+    refine ⟨9, ?_⟩
+    intro c hc
+    by_cases h1 : c = (1, 0)
+    · subst h1; simp [bits, actions] at hc
+    · by_cases h5 : c = (5, 3)
+      · subst h5; simp [bits, actions] at hc
+      · exact engQb53_true_of_ne h1 h5
+
 /- Clock 6 spectrum (`(6,7)` empty side) is NOT kernel-decided here:
 `decide` failed to reduce over the generated table (see loop record
 item1_03 for the compiled `#eval` evidence and the named experiment).
@@ -555,5 +697,8 @@ No theorem is claimed for clock 6 in this file. -/
 #print axioms spec_clock4_C2
 #print axioms spec_clock5_prec_pump
 #print axioms spec_clock2_C5
+#print axioms v2_pump_imp
+#print axioms v2_zero_imp
+#print axioms engineeredStagedV2
 
 end CandidatePhaseShadow

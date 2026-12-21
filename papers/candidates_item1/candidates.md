@@ -314,3 +314,50 @@ its constancy hypothesis, not a filler.
 Checker obligation under V1: unchanged finite-table UNKNOWN
 (exact OCode checker and polynomial not exhibited); moot for the
 natural-clock FAILs, open for C1/C6-toy.
+
+## Phase retest: V2 staged fuels (loop item1_04, SPEC-CHANGE)
+
+Form: `fuelU` for the universal field, `fuelB` for breakRel cost,
+ONE Qb, machine costs `tmCost` at the respective fuel. This is
+staging in the RUN 1617 sense: SLOT-II-NOT-FILLED-BY-STAGING applies
+verbatim, so every PASS below is toy-grade under a SPEC-CHANGE,
+never a slot (ii) filling.
+
+Conditional pump (kernel): `v2_pump_imp` - impossibility returns
+exactly when `fuelU = fuelB >= 1`. `v2_zero_imp`: `fuelU = 0` kills
+U-side `cost_nonconstant`.
+
+Toy inhabitant (kernel): `engineeredStagedV2`, fuels 3 (U) and 5
+(B), Qb false at (1,0),(5,3), breakRel by pumpCode 3 at fuelB,
+breakAlg by the value-2 algCost override, machine-computed oracle
+costs throughout. Labelled TOY.
+
+Retest C1-C6 + T1/T3/T4 under V2 (fuelU fresh, distinct from every
+false-point bits value; fuelB = the candidate's original fuel;
+breakRel by the pump code for the false query count at fuelB;
+universal holds because U costs have bits fuelU, off every false
+point; bounded/checker as before):
+
+- C1 (3,2): PASS-TOY (fuelU 6, fuelB 3). SPEC-CHANGE.
+- C2 bounded band q=2..5 at bits 4: PASS-TOY (fuelU 7, fuelB 4,
+  pump 3 in band). The original unbounded version still FAILS
+  bounded violators under every variant. SPEC-CHANGE.
+- C3 numeral q*: PASS-TOY conditional on fixing a numeral
+  (fuelU fresh, fuelB 5, pump q*). The self-reference content still
+  collapses to the numeral (statability failure unchanged); the
+  OCode recursion-theorem UNKNOWN is moot under V2. SPEC-CHANGE.
+- C4 (6,7): PASS-TOY (fuelU 8, fuelB 6, pump 7). SPEC-CHANGE.
+- C5 (2,9): PASS-TOY (fuelU 9, fuelB 2, pump 9). SPEC-CHANGE.
+- C6 branchCode: PASS-TOY (fuelU 3, fuelB 7, branch_oracle_cost
+  (7,3) at fuelB; universal bits 3). SPEC-CHANGE.
+- T1 both fuels 0: FAIL (`v2_zero_imp` for fuelU=0; fuelB=0 break
+  cost is (0,0), already U-attained). Staging with fuelB>=1 is no
+  longer T1.
+- T3 huge q: PASS-TOY staged (pump at fuelB attains any q).
+  SPEC-CHANGE.
+- T4 exhaustion-only (false at (fuelB,0)): PASS-TOY staged
+  (fuelU != fuelB, U costs never have bits fuelB). SPEC-CHANGE.
+
+Checker under V2: finite-table UNKNOWN as before. breakAlg under
+V2 uses the stipulated algCost override (value 2), not an
+AEvalnQ machine; labelled toy.
