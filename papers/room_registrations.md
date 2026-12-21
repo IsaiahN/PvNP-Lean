@@ -2526,6 +2526,54 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - SHADOW: a local height decomposition is not a record boundary; finite support is not keep/drop; analogy != receipt; no claim imported.
 - Status: BANKED (Run 1801): CLOSED - LHD-double-dagger NOT FOUND object-scoped + family NOT SEARCHED-with-reason; G3 HELD vs GQ-15; 0/6 A1; four refusals; axis-3 SIGNATURE-GAP-NAMED unchanged; SLOT-VII FACE STAYS OPEN. Artifact: papers/room_gq17_local_height_boundary.md. no claim.
 
+## ROOM BK-1 - Algorithms in Real Algebraic Geometry: complexity/degree-bound receipts (slot vi)
+
+- DECIDES: does Basu-Pollack-Roy's Algorithms in Real Algebraic Geometry supply a corridor-testable action-price shape - a named algorithm with an explicit complexity count (degree bound, separator size, decomposition cost) attached to a witness at honest grade? Quote at grade with page refs. A != B: (A) a bank-named row with an explicit per-witness cost and a named finder/model exists -> test vs slot vi with full tuple; (B) costs are book-currency/algorithmic counts with no corridor finder receipt -> NOT FOUND object-scoped + NOT SEARCHED-with-reason.
+- REFUTER before search: GQ-5 axis 2 SIGNATURE-GAP-NAMED; GQ-4 11 rows/0 inseparable; GQ-10 single scalar saving FORBIDDEN by TwoCurrencies 1493; physics "cost"=cos/currency refusals; an algorithm's arithmetic cost is not an act(.)/B(.) receipt for a PPT verifier; donor OUTSIDE-SOURCE SHAPE only.
+- FIFTH-FAILURE: distinct from GQ-6 library mining (term sweeps) - this tests named ALGORITHM+COST rows from a book whose subject is algorithms, never mined before.
+- SHADOW: algorithmic complexity != action price; degree bound != witness receipt; no claim imported.
+- Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Source: books2_text/realalg.txt (664p). Artifact: papers/room_bk1_realalg_complexity.md. no claim.
+
+## ROOM BK-2 - Moriwaki Arakelov Geometry: arithmetic intersection + Green functions (slot vii)
+
+- DECIDES: does Moriwaki's Arakelov Geometry supply an arithmetic-intersection / Green-function shape with a named boundary term at infinity and a priced local-to-global decomposition? A != B: (A) name a row with arithmetic intersection number, Green function with boundary condition, and a priced decomposition -> test vs GQ-5 §6 slot vii with full tuple; (B) NOT FOUND object-scoped + NOT SEARCHED-with-reason.
+- REFUTER before search: GQ-5 axis 3 gap; GQ-15 conductor FAILED; GQ-17 local heights FAILED (decomposition != boundary, finite support != keep/drop); Fig 12 :5-8 priced vs free bond; donor OUTSIDE-SOURCE SHAPE only.
+- FIFTH-FAILURE: distinct from GQ-17 (local height decomposition) - this tests ARITHMETIC INTERSECTION WITH A BOUNDARY CONDITION (Green function), a different mechanism.
+- SHADOW: a Green function boundary condition is not a keep/drop re-derivation pair; no claim imported.
+- Status: REGISTERED, OPEN, UNBANKED. Source: books2_text/arakelov_moriwaki.txt (298p). Artifact: papers/room_bk2_moriwaki_arakelov.md. no claim.
+
+## ROOM BK-3 - Soule et al Lectures on Arakelov Geometry: intersection + Deligne pairing (slot vii)
+
+- DECIDES: does Soule-Abramovich-Burnol-Roessler Lectures on Arakelov Geometry supply an intersection-theory + Deligne-pairing shape with a boundary and a registration pair? A != B per BK-2. Distinct from BK-2 by object: Deligne pairing / Chern form, not Moriwaki's Green functions.
+- REFUTER before search: as BK-2 plus the specific risk that Chern-form/intersection number is a tensor-like comparandum already refused (GQ-7/GQ-10); donor OUTSIDE-SOURCE.
+- FIFTH-FAILURE: distinct from BK-2 by object (Deligne pairing, not Green function) and from GQ-7 (tensor not pairing).
+- SHADOW: no claim imported.
+- Status: REGISTERED, OPEN, UNBANKED. Source: books2_text/arakelov_soule.txt (185p). Artifact: papers/room_bk3_soule_arakelov.md. no claim.
+
+## ROOM BK-4 - Bombieri-Gubler Heights in Diophantine Geometry: effective height bounds (slot vi)
+
+- DECIDES: does Bombieri-Gubler supply an EFFECTIVE height bound / explicit constant attached to a witness (the "price" leg with a finder) at honest grade? A != B per BK-1. Distinct from BK-1 by object (effective height bound, not algorithm count).
+- REFUTER before search: GQ-5 axis 2; GQ-10 scalar saving forbidden; GQ-4; 1493 scope correction (non-scalar per-coordinate bounds admissible but not exhibited general); donor OUTSIDE-SOURCE.
+- FIFTH-FAILURE: distinct from GQ-16 (canonical height unique representative) - this tests EFFECTIVITY/EXPLICIT CONSTANTS, not uniqueness.
+- SHADOW: explicit bound in number theory is not a PPT act(.)/B(.) receipt; no claim imported.
+- Status: REGISTERED, OPEN, UNBANKED. Source: books2_text/heights_bombieri.txt (669p). Artifact: papers/room_bk4_heights_effective.md. no claim.
+
+## ROOM BK-5 - Halle-Nicaise motivic zeta functions: boundary/model skeleton (slot vii)
+
+- DECIDES: does the 44p Halle-Nicaise paper supply a motivic-zeta / skeleton / boundary shape with a named boundary and registration pair? A != B per BK-2. Distinct by object (skeleton of non-archimedean family, motivic zeta, not Green/heights).
+- REFUTER before search: as BK-2; plus motivic zeta is a generating-function invariant, not a record/drop pair unless exhibited; donor OUTSIDE-SOURCE.
+- FIFTH-FAILURE: distinct from BK-2/BK-3/GQ-15/17 by object.
+- SHADOW: no claim imported.
+- Status: REGISTERED, OPEN, UNBANKED. Source: books2_text/motivic_zeta.txt (44p). Artifact: papers/room_bk5_motivic_zeta.md. no claim.
+
+## ROOM BK-6 - Halle-Nicaise Neron component series: component group + pole (slot vii)
+
+- DECIDES: does the 30p Neron component series paper supply a component-series / pole-at-T=1 shape - a count of components under ramification with a named boundary (special fiber) and registration? A != B per BK-2. Distinct by object (Neron component group, pole order).
+- REFUTER before search: as BK-2; component count is a book currency unless a keep/drop pair is exhibited; donor OUTSIDE-SOURCE.
+- FIFTH-FAILURE: distinct from BK-5 (motivic zeta) and GQ-15 (conductor) by object.
+- SHADOW: no claim imported.
+- Status: REGISTERED, OPEN, UNBANKED. Source: books2_text/neron_component.txt (30p). Artifact: papers/room_bk6_neron_component.md. no claim.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
