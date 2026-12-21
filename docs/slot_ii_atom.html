@@ -101,22 +101,29 @@ Mathlib's ToPartrec basis with proved evaluation agreement
 phases (<code>tm2_leChecker_sim</code>). §25 tightens constructivity to a
 polynomial fuel bound (<code>TMConstructivePoly</code>, with the zero-pair
 property exhibited at that grade, <code>tmConstructivePoly_zeroPair</code>).
-§27 extends the §22 translation to the arithmetic primitives:
+§28 extends the §22 translation to the arithmetic primitives:
 <code>unpairFstCode</code>, <code>unpairSndCode</code> and
 <code>pairNatCode</code> as fixed List-basis codes (via Mathlib
 <code>exists_code</code> over <code>Primrec.unpair</code> /
 <code>Primrec₂.natPair</code>), <code>translateCodeExt</code> covering
-zero/succ/left/right/pair/comp/prec, with
+zero/succ/left/right/pair/comp/prec/rfind', with
 <code>eval_translateCodeExt</code> agreement on singleton inputs.
 §26 proves the <code>prec</code> characterization
 (<code>precTrans_eval</code>: Mathlib's List-basis <code>Code.prec</code>
 fix loop against Nat <code>prec</code>, completeness by countdown
 induction and soundness by <code>PFun.fixInduction</code>), plus the
 rearrangement and input-swap codes the <code>prec</code> case uses.
-Still open on this route: the <code>rfind'</code> translation, then
-TM2 execution via <code>tr_eval</code>.
+§27 proves the <code>rfind'</code> characterization
+(<code>rfindTrans_eval</code>: a <code>fix</code> search loop from
+<code>[m, a]</code> against Nat <code>rfind'</code> via
+<code>Nat.mem_rfind</code>). The translation is total
+(<code>translateCodeExt_total</code>), and
+<code>tm2_execute_translateCodeExt</code> composes it with Mathlib's
+<code>PartrecToTM2.tr_eval</code>: every Nat code has a TM2 execution
+simulation. Route (b) simulation completeness is closed; direct
+labelled TM2 compilation (route (a)) is not claimed.
 See papers/loop_slotii_subgaps_watson3.md,
-loop4, loop5, loop6, loop7, loop8, loop9, loop10, loop11, loop12, loop13, loop14, loop15.</li>
+loop4, loop5, loop6, loop7, loop8, loop9, loop10, loop11, loop12, loop13, loop14, loop15, loop16.</li>
 <li><strong>GAP_REAL_PPT</strong> — narrowed (v5 §12, v7 §14): any
 <code>BarrierFree</code> slot must have genuinely non-factoring
 algebraic access (proved), genuinely oracle-dependent Boolean cost
