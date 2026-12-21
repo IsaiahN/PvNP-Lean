@@ -1291,6 +1291,624 @@ theorem phi_counterexample_eval :
   rw [← costB_eq_tmCost]; native_decide
 
 
+/-! ## Path A item 2: M1, M2, M3 (loop_collapse_04)
+
+M1 (head-sensitive rfind steps): through a prec-headed predicate,
+rfind steps are at most sqrt(sqrt F)+1, not sqrt F+1, because the
+final step is a successful prec evaluation at pair a y and
+`prec_iter_le` bounds its second component y. M2 (prec intermediate
+values): in a successful prec evaluation the recursive result i
+satisfies i <= sqrt F (the cg guard pair a (pair m i) <= F forces
+i*i <= F). M3 (empty interval-filling at (K,0)): the tower codes
+are closed forms for all depths (towerCode_eval), junk padding
+codes attain 0 queries at every size, and pair sums of towers
+with pumps / rfind-pumps / junk / pair(pump,query) give the
+EmptyAttainsAt families below. Together with prod_pump_capacity
+([0,(K-1)/2] at every K) these families cover, by the arithmetic
+in loop_collapse_04, every q in [(K+17)/2, (3K-3)/2] at odd K
+(spectra arithmetic recorded there; the gap [(K+1)/2,(K+15)/2]
+at (K,0) specifically remains open). -/
+
+theorem le_pair_right (a b : Nat) : b ≤ Nat.pair a b := by
+  unfold Nat.pair
+  split
+  · nlinarith [Nat.zero_le a]
+  · omega
+
+/-- M1: rfind steps through a prec-headed predicate are bounded by
+sqrt(sqrt F)+1 (any oracle). The final step index y is the second
+component of a successful prec evaluation, so `prec_iter_le`
+applies; induction on fuel handles the recursion. -/
+theorem rfind_prec_steps_le (O : Nat → Bool) : ∀ (F : Nat)
+    (cf1 cg1 : OCode) (a m y q : Nat),
+    OEvalnQ O (F + 1) (.rfind' (.prec cf1 cg1)) (Nat.pair a m)
+      = some (y, q) →
+    y ≤ Nat.sqrt (Nat.sqrt F) + 1 := by
+  intro F
+  induction F with
+  | zero =>
+    intro cf1 cg1 a m y q h
+    by_cases hx : Nat.pair a m ≤ 0
+    · cases hf : OEvalnQ O 1 (.prec cf1 cg1) (Nat.pair a m) with
+      | none => simp [OEvalnQ, hx, hf] at h
+      | some pf =>
+        obtain ⟨yv, qx⟩ := pf
+        by_cases hy : yv = 0
+        · have h2 : OEvalnQ O 1 (.rfind' (.prec cf1 cg1)) (Nat.pair a m)
+              = some (m, qx) := by simp [OEvalnQ, hx, hf, hy]
+          rw [h2] at h
+          simp at h
+          obtain ⟨rfl, -⟩ := h
+          have hm := prec_iter_le O 0 cf1 cg1 a m yv qx hf
+          omega
+        · have h2 : OEvalnQ O 1 (.rfind' (.prec cf1 cg1)) (Nat.pair a m)
+              = none := by simp [OEvalnQ, hx, hf, hy]
+          rw [h2] at h
+          simp at h
+    · simp [OEvalnQ, hx] at h
+  | succ F ih =>
+    intro cf1 cg1 a m y q h
+    by_cases hx : Nat.pair a m ≤ F + 1
+    · cases hf : OEvalnQ O (F + 1 + 1) (.prec cf1 cg1) (Nat.pair a m) with
+      | none => simp [OEvalnQ, hx, hf] at h
+      | some pf =>
+        obtain ⟨yv, qx⟩ := pf
+        by_cases hy : yv = 0
+        · have h2 : OEvalnQ O (F + 1 + 1) (.rfind' (.prec cf1 cg1))
+              (Nat.pair a m) = some (m, qx) := by
+            simp [OEvalnQ, hx, hf, hy]
+          rw [h2] at h
+          simp at h
+          obtain ⟨rfl, -⟩ := h
+          have hm := prec_iter_le O (F + 1) cf1 cg1 a m yv qx hf
+          have hs : Nat.sqrt (Nat.sqrt F) ≤ Nat.sqrt (Nat.sqrt (F + 1)) :=
+            Nat.sqrt_le_sqrt (Nat.sqrt_le_sqrt (Nat.le_succ F))
+          omega
+        · cases hrec : OEvalnQ O (F + 1) (.rfind' (.prec cf1 cg1))
+              (Nat.pair a (m + 1)) with
+          | none =>
+            have h2 : OEvalnQ O (F + 1 + 1) (.rfind' (.prec cf1 cg1))
+                (Nat.pair a m) = none := by
+              simp [OEvalnQ, hx, hf, hy, hrec]
+            rw [h2] at h
+            simp at h
+          | some pr =>
+            obtain ⟨res, qr⟩ := pr
+            have h2 : OEvalnQ O (F + 1 + 1) (.rfind' (.prec cf1 cg1))
+                (Nat.pair a m) = some (res, qx + qr) := by
+              simp [OEvalnQ, hx, hf, hy, hrec]
+            rw [h2] at h
+            simp at h
+            obtain ⟨rfl, -⟩ := h
+            have hres := ih cf1 cg1 a (m + 1) res qr hrec
+            have hs : Nat.sqrt (Nat.sqrt F) ≤ Nat.sqrt (Nat.sqrt (F + 1)) :=
+              Nat.sqrt_le_sqrt (Nat.sqrt_le_sqrt (Nat.le_succ F))
+            omega
+    · simp [OEvalnQ, hx] at h
+
+/-- M1 corollary: queries of a prec-headed rfind are at most
+(sqrt(sqrt F)+2) times the predicate bound, via the unrolled
+rfind clause of `query_bound_aux` and `rfind_prec_steps_le`. -/
+theorem rfind_prec_bound (O : Nat → Bool) (F : Nat) (cf1 cg1 : OCode)
+    (a m y q : Nat)
+    (h : OEvalnQ O F (.rfind' (.prec cf1 cg1)) (Nat.pair a m)
+      = some (y, q)) :
+    q ≤ (Nat.sqrt (Nat.sqrt F) + 2) * Bnd (.prec cf1 cg1) F := by
+  obtain ⟨_, _, hq⟩ := (query_bound_aux O F).2.2 (.prec cf1 cg1) a m y q h
+  cases F with
+  | zero => simp [OEvalnQ] at h
+  | succ F =>
+    have hy := rfind_prec_steps_le O F cf1 cg1 a m y q h
+    have hs : Nat.sqrt (Nat.sqrt F) ≤ Nat.sqrt (Nat.sqrt (F + 1)) :=
+      Nat.sqrt_le_sqrt (Nat.sqrt_le_sqrt (Nat.le_succ F))
+    have hsteps : y + 1 - m ≤ Nat.sqrt (Nat.sqrt (F + 1)) + 2 := by omega
+    exact le_trans hq (Nat.mul_le_mul_right _ hsteps)
+
+/-- M2: in a successful prec evaluation, the recursive result i
+at the top level is at most sqrt F (any oracle; the cg guard
+pair a (pair m i) <= F forces i*i <= F). -/
+theorem prec_rec_le_sqrt (O : Nat → Bool) (F : Nat) (cf cg : OCode)
+    (a m y q : Nat)
+    (h : OEvalnQ O (F + 1) (.prec cf cg) (Nat.pair a (m + 1))
+      = some (y, q)) :
+    ∃ i qi, OEvalnQ O F (.prec cf cg) (Nat.pair a m) = some (i, qi)
+      ∧ i ≤ Nat.sqrt F ∧ qi ≤ q := by
+  have hx : Nat.pair a (m + 1) ≤ F := by
+    by_contra hgt
+    push_neg at hgt
+    rw [OEvalnQ_none_of_gt O F (.prec cf cg) _ hgt] at h
+    simp at h
+  cases hf : OEvalnQ O (F + 1) cf a with
+  | none => simp [OEvalnQ, hx, hf] at h
+  | some pf =>
+    obtain ⟨yf, qb⟩ := pf
+    cases hrec : OEvalnQ O F (.prec cf cg) (Nat.pair a m) with
+    | none => simp [OEvalnQ, hx, hf, hrec] at h
+    | some pr =>
+      obtain ⟨i, qi⟩ := pr
+      cases hg : OEvalnQ O (F + 1) cg (Nat.pair a (Nat.pair m i)) with
+      | none => simp [OEvalnQ, hx, hf, hrec, hg] at h
+      | some pg =>
+        obtain ⟨z, qz⟩ := pg
+        have hpair : z = y ∧ qb + qi + qz = q := by
+          simpa [OEvalnQ, hx, hf, hrec, hg] using h
+        obtain ⟨hy, hqeq⟩ := hpair
+        have hz : Nat.pair a (Nat.pair m i) ≤ F := by
+          by_contra hgt
+          push_neg at hgt
+          rw [OEvalnQ_none_of_gt O F cg _ hgt] at hg
+          simp at hg
+        have hi1 : i * i ≤ Nat.pair m i := sq_le_pair_right m i
+        have hi2 : Nat.pair m i ≤ Nat.pair a (Nat.pair m i) :=
+          le_pair_right a _
+        have hi : i ≤ Nat.sqrt F :=
+          Nat.le_sqrt.mpr (le_trans hi1 (le_trans hi2 hz))
+        exact ⟨i, qi, rfl, hi, by omega⟩
+
+/-! ## M3: general tower evaluations, junk codes, pair families -/
+
+theorem towerInner_at_zero : ∀ (t F : Nat), 1 ≤ F →
+    OEvalnQ (fun _ => false) F (towerInner (t + 1)) 0 = some (1, 0) := by
+  intro t F hF
+  obtain ⟨F', rfl⟩ : ∃ F', F = F' + 1 := ⟨F - 1, by omega⟩
+  have e00 : Nat.pair 0 0 = 0 := rfl
+  show OEvalnQ (fun _ => false) (F' + 1) (towerInner (t + 1)) (Nat.pair 0 0)
+    = some (1, 0)
+  simp [towerInner, OEvalnQ, e00]
+
+theorem towerInner_at_one : ∀ (t F : Nat), 2 ≤ F →
+    OEvalnQ (fun _ => false) F (towerInner t) (Nat.pair 0 1) = some (0, 3) := by
+  intro t
+  induction t with
+  | zero =>
+    intro F hF
+    obtain ⟨F', rfl⟩ : ∃ F', F = F' + 2 := ⟨F - 2, by omega⟩
+    have e01 : Nat.pair 0 1 = 1 := rfl
+    have g1 : Nat.pair 0 1 ≤ F' + 1 := by omega
+    have g0 : Nat.pair 0 0 ≤ F' := by
+      have e00 : Nat.pair 0 0 = 0 := rfl
+      omega
+    have ecg : Nat.pair 0 (Nat.pair 0 0) = 0 := rfl
+    have hf : OEvalnQ (fun _ => false) (F' + 2) .query 0 = some (0, 1) := by
+      simp [OEvalnQ]
+    have hrec : OEvalnQ (fun _ => false) (F' + 1) (.prec .query .query)
+        (Nat.pair 0 0) = some (0, 1) := by
+      have hf1 : OEvalnQ (fun _ => false) (F' + 1) .query 0 = some (0, 1) := by
+        simp [OEvalnQ]
+      simp [OEvalnQ, hf1, g0]
+    have hcg : OEvalnQ (fun _ => false) (F' + 2) .query
+        (Nat.pair 0 (Nat.pair 0 0)) = some (0, 1) := by
+      rw [ecg]
+      simp [OEvalnQ]
+    simp [towerInner, OEvalnQ, hf, hrec, hcg, g1, g0, ecg]
+  | succ t ih =>
+    intro F hF
+    obtain ⟨F', rfl⟩ : ∃ F', F = F' + 2 := ⟨F - 2, by omega⟩
+    have ihF : OEvalnQ (fun _ => false) (F' + 1 + 1) (towerInner t)
+        (Nat.pair 0 (Nat.pair 0 1)) = some (0, 3) := ih (F' + 1 + 1) (by omega)
+    have ih0 : OEvalnQ (fun _ => false) (F' + 1) (.prec .succ (towerInner t))
+        (Nat.pair 0 0) = some (1, 0) := towerInner_at_zero t (F' + 1) (by omega)
+    have hf : OEvalnQ (fun _ => false) (F' + 2) .succ 0 = some (1, 0) := by
+      simp [OEvalnQ]
+    have e01 : Nat.pair 0 1 = 1 := rfl
+    have g1 : Nat.pair 0 1 ≤ F' + 1 := by omega
+    have g0 : Nat.pair 0 0 ≤ F' := by
+      have e00 : Nat.pair 0 0 = 0 := rfl
+      omega
+    have gcg : Nat.pair 0 (Nat.pair 0 1) ≤ F' + 1 := by
+      have e1 : Nat.pair 0 (Nat.pair 0 1) = 1 := rfl
+      omega
+    have e00 : Nat.pair 0 0 = 0 := rfl
+    simp only [towerInner, OEvalnQ, Nat.unpaired, Nat.unpair_pair, hf, ih0, ihF, g1, g0, gcg, e00] <;> simp [e00]
+    exact ihF
+
+theorem towerInner_at_two : ∀ (t F : Nat), 5 ≤ F →
+    OEvalnQ (fun _ => false) F (towerInner t) (Nat.pair 0 2)
+      = some (0, 3 * t + 5) := by
+  intro t
+  induction t with
+  | zero =>
+    intro F hF
+    obtain ⟨F', rfl⟩ : ∃ F', F = F' + 5 := ⟨F - 5, by omega⟩
+    have ih1 : OEvalnQ (fun _ => false) (F' + 4) (.prec .query .query)
+        (Nat.pair 0 1) = some (0, 3) := towerInner_at_one 0 (F' + 4) (by omega)
+    have hf : OEvalnQ (fun _ => false) (F' + 5) .query 0 = some (0, 1) := by
+      simp [OEvalnQ]
+    have hcg : OEvalnQ (fun _ => false) (F' + 5) .query
+        (Nat.pair 0 (Nat.pair 1 0)) = some (0, 1) := by
+      have ecg : Nat.pair 0 (Nat.pair 1 0) = 4 := rfl
+      rw [ecg]
+      have hg4 : (4 : Nat) ≤ F' + 4 := by omega
+      simp [OEvalnQ, hg4]
+    have e01 : Nat.pair 0 1 = 1 := rfl
+    have e02 : Nat.pair 0 2 = 4 := rfl
+    have g2 : Nat.pair 0 2 ≤ F' + 4 := by omega
+    have g1 : Nat.pair 0 1 ≤ F' + 3 := by omega
+    show OEvalnQ (fun _ => false) (F' + 5) (.prec .query .query) (Nat.pair 0 2)
+      = some (0, 5)
+    unfold OEvalnQ
+    simp only [Nat.unpaired, Nat.unpair_pair, hf, ih1, hcg, g2, g1]
+    show ((guard True : Option Unit).bind fun _ =>
+      (some (0, 1)).bind fun _base =>
+      (OEvalnQ (fun _ => false) (F' + 4) (.prec .query .query)
+        (Nat.pair 0 1)).bind fun i =>
+      (OEvalnQ (fun _ => false) (F' + 5) .query
+        (Nat.pair 0 (Nat.pair 1 i.1))).bind fun z =>
+      some (z.1, _base.2 + i.2 + z.2)) = some (0, 5)
+    simp only [ih1, hcg, Option.bind_some] <;> rfl
+  | succ t ih =>
+    intro F hF
+    obtain ⟨F', rfl⟩ : ∃ F', F = F' + 5 := ⟨F - 5, by omega⟩
+    have ihF : OEvalnQ (fun _ => false) (F' + 5) (towerInner t)
+        (Nat.pair 0 (Nat.pair 1 0)) = some (0, 3 * t + 5) :=
+      ih (F' + 5) (by omega)
+    have ih1 : OEvalnQ (fun _ => false) (F' + 4) (.prec .succ (towerInner t))
+        (Nat.pair 0 1) = some (0, 3) := towerInner_at_one (t + 1) (F' + 4) (by omega)
+    have hf : OEvalnQ (fun _ => false) (F' + 5) .succ 0 = some (1, 0) := by
+      simp [OEvalnQ]
+    have e01 : Nat.pair 0 1 = 1 := rfl
+    have e02 : Nat.pair 0 2 = 4 := rfl
+    have e120 : Nat.pair 1 0 = 2 := rfl
+    have g2 : Nat.pair 0 2 ≤ F' + 4 := by omega
+    have g1 : Nat.pair 0 1 ≤ F' + 3 := by omega
+    have gcg : Nat.pair 0 (Nat.pair 1 0) ≤ F' + 4 := by
+      have e1 : Nat.pair 0 (Nat.pair 1 0) = 4 := rfl
+      omega
+    show OEvalnQ (fun _ => false) (F' + 5) (.prec .succ (towerInner t))
+      (Nat.pair 0 2) = some (0, 3 * (t + 1) + 5)
+    unfold OEvalnQ
+    simp only [Nat.unpaired, Nat.unpair_pair, hf, ih1, ihF, g2, g1, gcg]
+    show ((guard True : Option Unit).bind fun _ =>
+      (some (1, 0)).bind fun _base =>
+      (OEvalnQ (fun _ => false) (F' + 4) (.prec .succ (towerInner t))
+        (Nat.pair 0 1)).bind fun i =>
+      (OEvalnQ (fun _ => false) (F' + 5) (towerInner t)
+        (Nat.pair 0 (Nat.pair 1 i.1))).bind fun z =>
+      some (z.1, _base.2 + i.2 + z.2)) = some (0, 3 * (t + 1) + 5)
+    simp only [ih1, ihF, Option.bind_some] <;> simp
+    try simp only [Option.some.injEq, Prod.mk.injEq]
+    omega
+
+theorem towerCode_eval : ∀ (t F : Nat), 2 * t + 9 ≤ F →
+    OEvalnQ (fun _ => false) F (towerCode (t + 1)) 0 = some (2, 3 * t + 14) := by
+  intro t F hF
+  obtain ⟨F', rfl⟩ : ∃ F', F = F' + 2 * t + 9 := ⟨F - (2 * t + 9), by omega⟩
+  have hTI0 : OEvalnQ (fun _ => false) (F' + 2 * t + 9) (towerInner (t + 1)) 0
+      = some (1, 0) := towerInner_at_zero t _ (by omega)
+  have hTI1a : OEvalnQ (fun _ => false) (F' + 2 * t + 8) (towerInner (t + 1))
+      (Nat.pair 0 1) = some (0, 3) := towerInner_at_one (t + 1) _ (by omega)
+  have hTI2 : OEvalnQ (fun _ => false) (F' + 2 * t + 7) (towerInner (t + 1))
+      (Nat.pair 0 2) = some (0, 3 * t + 8) := by
+    have h := towerInner_at_two (t + 1) (F' + 2 * t + 7) (by omega)
+    calc OEvalnQ (fun _ => false) (F' + 2 * t + 7) (towerInner (t + 1))
+          (Nat.pair 0 2)
+        = some (0, 3 * (t + 1) + 5) := h
+      _ = some (0, 3 * t + 8) := by congr 1 <;> omega
+  have hu1 : Nat.unpair 1 = (0, 1) := by
+    rw [← show Nat.pair 0 1 = 1 from rfl]
+    exact Nat.unpair_pair 0 1
+  have hu2 : Nat.unpair 2 = (1, 0) := by
+    rw [← show Nat.pair 1 0 = 2 from rfl]
+    exact Nat.unpair_pair 1 0
+  have e01 : Nat.pair 0 1 = 1 := rfl
+  have e02 : Nat.pair 0 2 = 4 := rfl
+  have g00 : Nat.pair 0 0 ≤ F' + 2 * t + 8 := by
+    have e00 : Nat.pair 0 0 = 0 := rfl
+    omega
+  have g01 : Nat.pair 0 1 ≤ F' + 2 * t + 7 := by omega
+  have g02 : Nat.pair 0 2 ≤ F' + 2 * t + 6 := by omega
+  have g1F : (1 : Nat) ≤ F' + 2 * t + 8 := by omega
+  have g2F : (2 : Nat) ≤ F' + 2 * t + 6 := by omega
+  have hcf0 : OEvalnQ (fun _ => false) (F' + 2 * t + 9)
+      (.comp .right (.rfind' (towerInner (t + 1)))) 0 = some (1, 3) := by
+    have hinner : OEvalnQ (fun _ => false) (F' + 2 * t + 9)
+        (.rfind' (towerInner (t + 1))) 0 = some (1, 3) := by
+      have e00 : Nat.pair 0 0 = 0 := rfl
+      simp [OEvalnQ, hTI0, hTI1a, e00, g00, g01]
+    simp [OEvalnQ, hinner, hu1, g1F]
+  have hcf1 : OEvalnQ (fun _ => false) (F' + 2 * t + 8)
+      (.comp .right (.rfind' (towerInner (t + 1)))) (Nat.pair 0 1)
+      = some (1, 3) := by
+    have hinner : OEvalnQ (fun _ => false) (F' + 2 * t + 8)
+        (.rfind' (towerInner (t + 1))) (Nat.pair 0 1) = some (1, 3) := by
+      simp [OEvalnQ, hTI1a, g01]
+    simp [OEvalnQ, hinner, hu1, g1F, g01]
+  have hcf2 : OEvalnQ (fun _ => false) (F' + 2 * t + 7)
+      (.comp .right (.rfind' (towerInner (t + 1)))) (Nat.pair 0 2)
+      = some (0, 3 * t + 8) := by
+    have hinner : OEvalnQ (fun _ => false) (F' + 2 * t + 7)
+        (.rfind' (towerInner (t + 1))) (Nat.pair 0 2) = some (2, 3 * t + 8) := by
+      simp [OEvalnQ, hTI2, g02]
+    simp [OEvalnQ, hinner, hu2, g2F, g02]
+  show OEvalnQ (fun _ => false) (F' + 2 * t + 9) (towerCode (t + 1))
+    (Nat.pair 0 0) = some (2, 3 * t + 14)
+  cases hf0 : OEvalnQ (fun _ => false) (F' + 2 * t + 9)
+      (.comp .right (.rfind' (towerInner (t + 1)))) (Nat.pair 0 0) with
+  | none =>
+    have hcf0' : OEvalnQ (fun _ => false) (F' + 2 * t + 9)
+        (.comp .right (.rfind' (towerInner (t + 1)))) (Nat.pair 0 0)
+        = some (1, 3) := hcf0
+    rw [hf0] at hcf0'
+    simp at hcf0'
+  | some pf0 =>
+    obtain ⟨y0, q0⟩ := pf0
+    cases hf1 : OEvalnQ (fun _ => false) (F' + 2 * t + 8)
+        (.comp .right (.rfind' (towerInner (t + 1)))) (Nat.pair 0 1) with
+    | none => rw [hf1] at hcf1; simp at hcf1
+    | some pf1 =>
+      obtain ⟨y1, q1⟩ := pf1
+      cases hf2 : OEvalnQ (fun _ => false) (F' + 2 * t + 7)
+          (.comp .right (.rfind' (towerInner (t + 1)))) (Nat.pair 0 2) with
+      | none => rw [hf2] at hcf2; simp at hcf2
+      | some pf2 =>
+        obtain ⟨y2, q2⟩ := pf2
+        have h0 : y0 = 1 ∧ q0 = 3 := by
+          have h0eq : (some (y0, q0) : Option (Nat × Nat)) = some (1, 3) := by
+            rw [← hf0]; exact hcf0
+          simpa using h0eq
+        have h1 : 1 = y1 ∧ 3 = q1 := by
+          rw [hcf1] at hf1; simp at hf1; exact hf1
+        have h2 : 0 = y2 ∧ 3 * t + 8 = q2 := by
+          rw [hcf2] at hf2; simp at hf2; exact hf2
+        obtain ⟨rfl, rfl⟩ := h0
+        obtain ⟨rfl, rfl⟩ := h1
+        obtain ⟨rfl, rfl⟩ := h2
+        simp [towerCode, OEvalnQ, Nat.unpaired, Nat.unpair_pair, hf0, hf1, hf2, g00, g01, g02] <;> try simp only [Option.some.injEq, Prod.mk.injEq]
+        omega
+
+
+theorem towerCode_tmcost : ∀ (t F : Nat), 2 * t + 9 ≤ F →
+    tmCost (fun _ => false) F (towerCode (t + 1)) 0 = (F, 3 * t + 14) := by
+  intro t F hF
+  have h := towerCode_eval t F hF
+  simp [tmCost, h]
+
+def junkCode : Nat → OCode
+  | 0 => .zero
+  | s + 1 => .rfind' (junkCode s)
+
+theorem junkCode_eval_zero : ∀ (s F : Nat), 1 ≤ F →
+    OEvalnQ (fun _ => false) F (junkCode s) 0 = some (0, 0) := by
+  intro s
+  induction s with
+  | zero =>
+    intro F hF
+    obtain ⟨F', rfl⟩ : ∃ F', F = F' + 1 := ⟨F - 1, by omega⟩
+    simp [junkCode, OEvalnQ]
+  | succ s ih =>
+    intro F hF
+    obtain ⟨F', rfl⟩ : ∃ F', F = F' + 1 := ⟨F - 1, by omega⟩
+    have h1 : OEvalnQ (fun _ => false) (F' + 1) (junkCode s) 0 = some (0, 0) :=
+      ih (F' + 1) (by omega)
+    have e00 : Nat.pair 0 0 = 0 := rfl
+    simp [junkCode, OEvalnQ, h1, e00]
+
+theorem codeSize_junkCode : ∀ s, codeSize (junkCode s) = s + 1 := by
+  intro s
+  induction s with
+  | zero => rfl
+  | succ s ih =>
+    show codeSize (.rfind' (junkCode s)) = s + 1 + 1
+    simp [codeSize, ih]
+    omega
+
+theorem pair_tmcost_add (F : Nat) (hF : 1 ≤ F) (c1 c2 : OCode)
+    (q1 q2 y1 y2 : Nat)
+    (h1 : OEvalnQ (fun _ => false) F c1 0 = some (y1, q1))
+    (h2 : OEvalnQ (fun _ => false) F c2 0 = some (y2, q2)) :
+    tmCost (fun _ => false) F (.pair c1 c2) 0 = (F, q1 + q2) := by
+  obtain ⟨G, rfl⟩ : ∃ G, F = G + 1 := ⟨F - 1, by omega⟩
+  simp [tmCost, OEvalnQ, h1, h2]
+
+theorem rfindpump_eval (F u : Nat) (hF : 1 ≤ F) :
+    OEvalnQ (fun _ => false) F (.rfind' (pumpCode u)) 0 = some (0, u) := by
+  obtain ⟨G, rfl⟩ : ∃ G, F = G + 1 := ⟨F - 1, by omega⟩
+  have h1 : OEvalnQ (fun _ => false) (G + 1) (pumpCode u) 0 = some (0, u) := by
+    have h := pump_empty_zero G u 0 (Nat.zero_le G)
+    exact h
+  have e00 : Nat.pair 0 0 = 0 := rfl
+  simp [OEvalnQ, h1, e00]
+
+theorem pumpQuery_eval (F u : Nat) (hF : 1 ≤ F) :
+    OEvalnQ (fun _ => false) F (.pair (pumpCode u) .query) 0 = some (0, u + 1) := by
+  obtain ⟨G, rfl⟩ : ∃ G, F = G + 1 := ⟨F - 1, by omega⟩
+  have h1 : OEvalnQ (fun _ => false) (G + 1) (pumpCode u) 0 = some (0, u) :=
+    pump_empty_zero G u 0 (Nat.zero_le G)
+  have e00 : Nat.pair 0 0 = 0 := by unfold Nat.pair; split <;> omega
+  simp only [OEvalnQ, h1, e00]
+  simp [e00]
+
+theorem rfindQuery_empty_eval (F : Nat) (hF : 1 ≤ F) :
+    OEvalnQ (fun _ => false) F (.rfind' .query) 0 = some (0, 1) := by
+  obtain ⟨G, rfl⟩ : ∃ G, F = G + 1 := ⟨F - 1, by omega⟩
+  have e00 : Nat.pair 0 0 = 0 := by unfold Nat.pair; split <;> omega
+  simp only [OEvalnQ, e00]
+  simp [e00]
+
+theorem pairQueryQuery_empty_eval (F : Nat) (hF : 1 ≤ F) :
+    OEvalnQ (fun _ => false) F (.pair .query .query) 0 = some (0, 2) := by
+  obtain ⟨G, rfl⟩ : ∃ G, F = G + 1 := ⟨F - 1, by omega⟩
+  have e00 : Nat.pair 0 0 = 0 := by unfold Nat.pair; split <;> omega
+  simp [OEvalnQ, e00] <;> unfold Nat.pair <;> split <;> omega
+
+/-- M3 family 1: tower + pump. -/
+theorem tower_pump_empty (d u : Nat) (hd : 1 ≤ d) :
+    EmptyAttainsAt clockProd (2 * d + 2 * u + 9) (3 * d + 11 + u) := by
+  obtain ⟨t, rfl⟩ : ∃ t, d = t + 1 := ⟨d - 1, by omega⟩
+  refine ⟨.pair (towerCode (t + 1)) (pumpCode u), 0, ?_, ?_⟩
+  · show codeSize (.pair (towerCode (t + 1)) (pumpCode u)) * (0 + 1)
+      = 2 * (t + 1) + 2 * u + 9
+    simp [codeSize, codeSize_towerCode, codeSize_pumpCode]
+    omega
+  · have h1 : OEvalnQ (fun _ => false) (2 * (t + 1) + 2 * u + 9)
+        (towerCode (t + 1)) 0 = some (2, 3 * t + 14) :=
+      towerCode_eval t _ (by omega)
+    have h2 : OEvalnQ (fun _ => false) (2 * (t + 1) + 2 * u + 9)
+        (pumpCode u) 0 = some (0, u) := by
+      have h := pump_empty_zero (2 * t + 2 * u + 10) u 0 (by omega)
+      rwa [show 2 * t + 2 * u + 10 + 1 = 2 * (t + 1) + 2 * u + 9 by omega] at h
+    have h := pair_tmcost_add _ (by omega) _ _ _ _ _ _ h1 h2
+    calc tmCost (fun _ => false) (2 * (t + 1) + 2 * u + 9)
+          (.pair (towerCode (t + 1)) (pumpCode u)) 0
+        = (2 * (t + 1) + 2 * u + 9, 3 * t + 14 + u) := h
+      _ = (2 * (t + 1) + 2 * u + 9, 3 * (t + 1) + 11 + u) := by
+          exact Prod.ext rfl (by omega)
+
+/-- M3 family 2: tower + rfind-wrapped pump. -/
+theorem tower_rfindpump_empty (d u : Nat) (hd : 1 ≤ d) :
+    EmptyAttainsAt clockProd (2 * d + 2 * u + 10) (3 * d + 11 + u) := by
+  obtain ⟨t, rfl⟩ : ∃ t, d = t + 1 := ⟨d - 1, by omega⟩
+  refine ⟨.pair (towerCode (t + 1)) (.rfind' (pumpCode u)), 0, ?_, ?_⟩
+  · show codeSize (.pair (towerCode (t + 1)) (.rfind' (pumpCode u))) * (0 + 1)
+      = 2 * (t + 1) + 2 * u + 10
+    simp [codeSize, codeSize_towerCode, codeSize_pumpCode]
+    omega
+  · have h1 : OEvalnQ (fun _ => false) (2 * (t + 1) + 2 * u + 10)
+        (towerCode (t + 1)) 0 = some (2, 3 * t + 14) :=
+      towerCode_eval t _ (by omega)
+    have h2 : OEvalnQ (fun _ => false) (2 * (t + 1) + 2 * u + 10)
+        (.rfind' (pumpCode u)) 0 = some (0, u) :=
+      rfindpump_eval _ u (by omega)
+    have h := pair_tmcost_add _ (by omega) _ _ _ _ _ _ h1 h2
+    calc tmCost (fun _ => false) (2 * (t + 1) + 2 * u + 10)
+          (.pair (towerCode (t + 1)) (.rfind' (pumpCode u))) 0
+        = (2 * (t + 1) + 2 * u + 10, 3 * t + 14 + u) := h
+      _ = (2 * (t + 1) + 2 * u + 10, 3 * (t + 1) + 11 + u) := by
+          exact Prod.ext rfl (by omega)
+
+/-- M3 family 3: tower + pair(pump, query). -/
+theorem tower_pumpQuery_empty (d u : Nat) (hd : 1 ≤ d) :
+    EmptyAttainsAt clockProd (2 * d + 2 * u + 11) (3 * d + 12 + u) := by
+  obtain ⟨t, rfl⟩ : ∃ t, d = t + 1 := ⟨d - 1, by omega⟩
+  refine ⟨.pair (towerCode (t + 1)) (.pair (pumpCode u) .query), 0, ?_, ?_⟩
+  · show codeSize (.pair (towerCode (t + 1)) (.pair (pumpCode u) .query))
+        * (0 + 1) = 2 * (t + 1) + 2 * u + 11
+    simp [codeSize, codeSize_towerCode, codeSize_pumpCode]
+    omega
+  · have h1 : OEvalnQ (fun _ => false) (2 * (t + 1) + 2 * u + 11)
+        (towerCode (t + 1)) 0 = some (2, 3 * t + 14) :=
+      towerCode_eval t _ (by omega)
+    have h2 : OEvalnQ (fun _ => false) (2 * (t + 1) + 2 * u + 11)
+        (.pair (pumpCode u) .query) 0 = some (0, u + 1) :=
+      pumpQuery_eval _ u (by omega)
+    have h := pair_tmcost_add _ (by omega) _ _ _ _ _ _ h1 h2
+    calc tmCost (fun _ => false) (2 * (t + 1) + 2 * u + 11)
+          (.pair (towerCode (t + 1)) (.pair (pumpCode u) .query)) 0
+        = (2 * (t + 1) + 2 * u + 11, 3 * t + 14 + (u + 1)) := h
+      _ = (2 * (t + 1) + 2 * u + 11, 3 * (t + 1) + 12 + u) := by
+          exact Prod.ext rfl (by omega)
+
+/-- M3 family 4: tower + junk (step-3 progression, residue 2 mod 3). -/
+theorem tower_junk_empty (d s : Nat) (hd : 1 ≤ d) :
+    EmptyAttainsAt clockProd (2 * d + s + 9) (3 * d + 11) := by
+  obtain ⟨t, rfl⟩ : ∃ t, d = t + 1 := ⟨d - 1, by omega⟩
+  refine ⟨.pair (towerCode (t + 1)) (junkCode s), 0, ?_, ?_⟩
+  · show codeSize (.pair (towerCode (t + 1)) (junkCode s)) * (0 + 1)
+      = 2 * (t + 1) + s + 9
+    simp [codeSize, codeSize_towerCode, codeSize_junkCode]
+    omega
+  · have h1 : OEvalnQ (fun _ => false) (2 * (t + 1) + s + 9)
+        (towerCode (t + 1)) 0 = some (2, 3 * t + 14) :=
+      towerCode_eval t _ (by omega)
+    have h2 : OEvalnQ (fun _ => false) (2 * (t + 1) + s + 9)
+        (junkCode s) 0 = some (0, 0) :=
+      junkCode_eval_zero s _ (by omega)
+    have h := pair_tmcost_add _ (by omega) _ _ _ _ _ _ h1 h2
+    calc tmCost (fun _ => false) (2 * (t + 1) + s + 9)
+          (.pair (towerCode (t + 1)) (junkCode s)) 0
+        = (2 * (t + 1) + s + 9, 3 * t + 14 + 0) := h
+      _ = (2 * (t + 1) + s + 9, 3 * (t + 1) + 11) := by
+          exact Prod.ext rfl (by omega)
+
+/-- M3 family 5: (tower + rfind' query) + junk (residue 0 mod 3). -/
+theorem tower_rfindq_junk_empty (d s : Nat) (hd : 1 ≤ d) :
+    EmptyAttainsAt clockProd (2 * d + s + 12) (3 * d + 12) := by
+  obtain ⟨t, rfl⟩ : ∃ t, d = t + 1 := ⟨d - 1, by omega⟩
+  refine ⟨.pair (.pair (towerCode (t + 1)) (.rfind' .query)) (junkCode s), 0, ?_, ?_⟩
+  · show codeSize (.pair (.pair (towerCode (t + 1)) (.rfind' .query))
+        (junkCode s)) * (0 + 1) = 2 * (t + 1) + s + 12
+    simp [codeSize, codeSize_towerCode, codeSize_junkCode]
+    omega
+  · have h1 : OEvalnQ (fun _ => false) (2 * (t + 1) + s + 12)
+        (towerCode (t + 1)) 0 = some (2, 3 * t + 14) :=
+      towerCode_eval t _ (by omega)
+    have h2 : OEvalnQ (fun _ => false) (2 * (t + 1) + s + 12)
+        (.rfind' .query) 0 = some (0, 1) :=
+      rfindQuery_empty_eval _ (by omega)
+    have hpair : OEvalnQ (fun _ => false) (2 * (t + 1) + s + 12)
+        (.pair (towerCode (t + 1)) (.rfind' .query)) 0
+        = some (Nat.pair 2 0, 3 * t + 14 + 1) := by
+      obtain ⟨G, hG⟩ : ∃ G, 2 * (t + 1) + s + 12 = G + 1 :=
+        ⟨2 * t + s + 13, by omega⟩
+      rw [hG] at h1 h2 ⊢
+      simp [OEvalnQ, h1, h2]
+    have h3 : OEvalnQ (fun _ => false) (2 * (t + 1) + s + 12)
+        (junkCode s) 0 = some (0, 0) :=
+      junkCode_eval_zero s _ (by omega)
+    have h := pair_tmcost_add _ (by omega) _ _ _ _ _ _ hpair h3
+    calc tmCost (fun _ => false) (2 * (t + 1) + s + 12)
+          (.pair (.pair (towerCode (t + 1)) (.rfind' .query)) (junkCode s)) 0
+        = (2 * (t + 1) + s + 12, 3 * t + 14 + 1 + 0) := h
+      _ = (2 * (t + 1) + s + 12, 3 * (t + 1) + 12) := by
+          exact Prod.ext rfl (by omega)
+
+/-- M3 family 6: (tower + pair query query) + junk (residue 1 mod 3). -/
+theorem tower_pairqq_junk_empty (d s : Nat) (hd : 1 ≤ d) :
+    EmptyAttainsAt clockProd (2 * d + s + 13) (3 * d + 13) := by
+  obtain ⟨t, rfl⟩ : ∃ t, d = t + 1 := ⟨d - 1, by omega⟩
+  refine ⟨.pair (.pair (towerCode (t + 1)) (.pair .query .query))
+    (junkCode s), 0, ?_, ?_⟩
+  · show codeSize (.pair (.pair (towerCode (t + 1)) (.pair .query .query))
+        (junkCode s)) * (0 + 1) = 2 * (t + 1) + s + 13
+    simp [codeSize, codeSize_towerCode, codeSize_junkCode]
+    omega
+  · have h1 : OEvalnQ (fun _ => false) (2 * (t + 1) + s + 13)
+        (towerCode (t + 1)) 0 = some (2, 3 * t + 14) :=
+      towerCode_eval t _ (by omega)
+    have h2 : OEvalnQ (fun _ => false) (2 * (t + 1) + s + 13)
+        (.pair .query .query) 0 = some (0, 2) :=
+      pairQueryQuery_empty_eval _ (by omega)
+    have hpair : OEvalnQ (fun _ => false) (2 * (t + 1) + s + 13)
+        (.pair (towerCode (t + 1)) (.pair .query .query)) 0
+        = some (Nat.pair 2 0, 3 * t + 14 + 2) := by
+      obtain ⟨G, hG⟩ : ∃ G, 2 * (t + 1) + s + 13 = G + 1 :=
+        ⟨2 * t + s + 14, by omega⟩
+      rw [hG] at h1 h2 ⊢
+      simp [OEvalnQ, h1, h2]
+    have h3 : OEvalnQ (fun _ => false) (2 * (t + 1) + s + 13)
+        (junkCode s) 0 = some (0, 0) :=
+      junkCode_eval_zero s _ (by omega)
+    have h := pair_tmcost_add _ (by omega) _ _ _ _ _ _ hpair h3
+    calc tmCost (fun _ => false) (2 * (t + 1) + s + 13)
+          (.pair (.pair (towerCode (t + 1)) (.pair .query .query))
+            (junkCode s)) 0
+        = (2 * (t + 1) + s + 13, 3 * t + 14 + 2 + 0) := h
+      _ = (2 * (t + 1) + s + 13, 3 * (t + 1) + 13) := by
+          exact Prod.ext rfl (by omega)
+
+
+/-- M3 family 7: tower + pair query query directly (no junk):
+fills the top endpoint q=3n-2 at odd K=2n+1. -/
+theorem tower_pairqq_empty (d : Nat) (hd : 1 ≤ d) :
+    EmptyAttainsAt clockProd (2 * d + 11) (3 * d + 13) := by
+  obtain ⟨t, rfl⟩ : ∃ t, d = t + 1 := ⟨d - 1, by omega⟩
+  refine ⟨.pair (towerCode (t + 1)) (.pair .query .query), 0, ?_, ?_⟩
+  · show codeSize (.pair (towerCode (t + 1)) (.pair .query .query)) * (0 + 1)
+      = 2 * (t + 1) + 11
+    simp [codeSize, codeSize_towerCode]
+    omega
+  · have h1 : OEvalnQ (fun _ => false) (2 * (t + 1) + 11)
+        (towerCode (t + 1)) 0 = some (2, 3 * t + 14) :=
+      towerCode_eval t _ (by omega)
+    have h2 : OEvalnQ (fun _ => false) (2 * (t + 1) + 11)
+        (.pair .query .query) 0 = some (0, 2) :=
+      pairQueryQuery_empty_eval _ (by omega)
+    have h := pair_tmcost_add _ (by omega) _ _ _ _ _ _ h1 h2
+    calc tmCost (fun _ => false) (2 * (t + 1) + 11)
+          (.pair (towerCode (t + 1)) (.pair .query .query)) 0
+        = (2 * (t + 1) + 11, 3 * t + 14 + 2) := h
+      _ = (2 * (t + 1) + 11, 3 * (t + 1) + 13) := by congr 1 <;> omega
+
 #print axioms not_richPad_clockProd
 #print axioms not_richPad_clockProd0
 #print axioms not_richPad_clockLinS2X
@@ -1317,6 +1935,20 @@ theorem phi_counterexample_eval :
 #print axioms tower1_empty
 #print axioms tower16_empty
 #print axioms phi_counterexample_eval
+
+#print axioms rfind_prec_steps_le
+#print axioms rfind_prec_bound
+#print axioms prec_rec_le_sqrt
+#print axioms towerInner_at_one
+#print axioms towerInner_at_two
+#print axioms towerCode_eval
+#print axioms tower_pump_empty
+#print axioms tower_rfindpump_empty
+#print axioms tower_pumpQuery_empty
+#print axioms tower_junk_empty
+#print axioms tower_rfindq_junk_empty
+#print axioms tower_pairqq_junk_empty
+#print axioms tower_pairqq_empty
 
 end BothCollapseShadow
 
