@@ -33,8 +33,13 @@ Lean.ofReduceBool, visible in `#print axioms`). Further disclosed
 native chunks: tower instances and `phi_counterexample_eval`
 (loop_collapse_03) and `gated_empty` (loop_collapse_05). Every
 other theorem here is kernel (standard trio where the OEvalnQ
-equation lemmas intrude). This matches the disclosure pattern of
-CombinedClockShadow.
+equation lemmas intrude), including the loop_collapse_06/07
+additions (`out0Val_spec`, `spine_depth_guard`, the `vBoundU`
+empty output bound replayed from SquaredBoundShadow sqbound_05,
+`sqCode_eval`, `comp_potential_obstruction`, `phiF_lt_altQ`,
+`phiF_altQ_conditional`); `phiF_lt_altQ` uses a disclosed
+`set_option maxHeartbeats 400000`. This matches the disclosure
+pattern of CombinedClockShadow.
 -/
 
 namespace BothCollapseShadow
@@ -2537,6 +2542,495 @@ theorem spine_depth_guard : ∀ (c : OCode) (d F x y q : Nat),
 #print axioms prod_pump_range_even
 #print axioms prod_pump_capacity
 #print axioms prodK4_oracle
+
+/-! ## Path A item 2 (loop_collapse_07): vBoundU replay, pair tradeoff,
+sqCode comp obstruction, conditional Phi-altQ arithmetic
+
+`vBoundU` and `eval_empty_output_le_vBoundU` are replayed/adapted
+from SquaredBoundShadow.lean (sqbound_05, attribution; that file is
+the sqbound room's and is read-only here): the empty value-range
+bound closing the comp ingredient. `pair_add_sq_four` is the
+pair tradeoff guard: a successful guard pair a b <= F forces
+(a+b)^2 <= 4F. `sqCode` iterates pair(succ,succ) composition:
+its empty output at 0 is sqVal k >= 2^(2^k) - 1 with code size
+linear in k, so the second unpair component of a comp inner
+output exceeds any constant multiple of codeSize(comp) times
+the outer input's second component. Hence an invariant of the
+form C*codeSize c*(snd x + 2)*(F+1) cannot be closed by code
+induction at the comp case by applying the IH to the outer code
+at the inner output: the IH bound there exceeds the target by
+an arbitrarily large factor. The actual query count of the
+outer code at the transformed input is smaller (its own guards
+force snd small when it succeeds with many iterations), so a
+proof must use a guard-aware outer bound at transformed
+inputs, not the plain (snd+2) potential. This is the same
+pair-simultaneous/squaring wall the sqbound room hit in their
+squared clock. `phiF_lt_altQ` and `phiF_altQ_conditional` are
+the kernel arithmetic: IF the F-form bound held with C = 8,
+then at (K,0), K = 3d+4, d >= 8, its value 16*(3d+4)*(3d+5)
+is below altQ d. -/
+
+theorem pair_eq_local (a b : Nat) :
+    Nat.pair a b = if a < b then b * b + a else a * a + a + b := rfl
+
+theorem pair_mono_local {u u' v v' : Nat} (hu : u ≤ u') (hv : v ≤ v') :
+    Nat.pair u v ≤ Nat.pair u' v' := by
+  rw [pair_eq_local, pair_eq_local]
+  split_ifs with h1 h2 h2 h2 h2 <;> nlinarith [hu, hv,
+    Nat.zero_le u, Nat.zero_le u', Nat.zero_le v, Nat.zero_le v']
+
+theorem pair_add_sq_four (a b : Nat) :
+    (a + b) * (a + b) ≤ 4 * Nat.pair a b := by
+  rw [pair_eq_local]
+  split_ifs with h
+  · have hab : a ≤ b := by omega
+    have hmono : (a + b) * (a + b) ≤ (2 * b) * (2 * b) := by
+      apply Nat.mul_le_mul <;> omega
+    have hbb : b * b ≤ b * b + a := by omega
+    nlinarith [hmono, hbb]
+  · have hab : b ≤ a := by omega
+    have hmono : (a + b) * (a + b) ≤ (2 * a) * (2 * a) := by
+      apply Nat.mul_le_mul <;> omega
+    nlinarith [hmono]
+
+theorem snd_unpair_le_sqrt_local (x : Nat) : x.unpair.2 ≤ Nat.sqrt x := by
+  rw [Nat.le_sqrt]
+  have h := sq_le_pair_right x.unpair.1 x.unpair.2
+  rw [Nat.pair_unpair] at h
+  exact h
+
+theorem fst_unpair_le_sqrt_local (x : Nat) : x.unpair.1 ≤ Nat.sqrt x := by
+  rw [Nat.le_sqrt]
+  have h := sq_le_pair_left x.unpair.1 x.unpair.2
+  rw [Nat.pair_unpair] at h
+  exact h
+
+/-- A successful evaluation at fuel `F+1` has input at most `F`
+(top fuel guard; adapted from SquaredBoundShadow). -/
+theorem eval_succ_guard_local {O : Nat → Bool} {F : Nat} {c : OCode}
+    {z : Nat} {r : Nat × Nat} (h : OEvalnQ O (F + 1) c z = some r) :
+    z ≤ F := by
+  cases c <;> simp only [OEvalnQ] at h <;>
+    (by_cases hz : z ≤ F
+     · exact hz
+     · simp [hz] at h)
+
+/-- Empty value-range bound (adapted from SquaredBoundShadow
+sqbound_05 `vBoundU`, attribution): bounds the output of any
+successful empty evaluation of `c` at fuel `F` with input `x`. -/
+def vBoundU (F : Nat) : OCode → Nat → Nat
+  | .zero, _ => 0
+  | .succ, B => B + 1
+  | .left, B => Nat.sqrt B
+  | .right, B => Nat.sqrt B
+  | .query, _ => 0
+  | .pair cf cg, B => Nat.pair (vBoundU F cf B) (vBoundU F cg B)
+  | .comp cf cg, B => vBoundU F cf (vBoundU F cg B)
+  | .prec cf cg, _ => max (vBoundU F cf F) (vBoundU F cg F)
+  | .rfind' _, _ => Nat.sqrt F
+
+theorem vBoundU_mono (F : Nat) (c : OCode) : Monotone (vBoundU F c) := by
+  induction c with
+  | zero => intro x y _; simp [vBoundU]
+  | succ => intro x y hxy; simp only [vBoundU]; omega
+  | left => intro x y hxy; simp only [vBoundU]; exact Nat.sqrt_le_sqrt hxy
+  | right => intro x y hxy; simp only [vBoundU]; exact Nat.sqrt_le_sqrt hxy
+  | query => intro x y _; simp [vBoundU]
+  | pair cf cg ihf ihg =>
+    intro x y hxy
+    simp only [vBoundU]
+    exact pair_mono_local (ihf hxy) (ihg hxy)
+  | comp cf cg ihf ihg =>
+    intro x y hxy
+    simp only [vBoundU]
+    exact ihf (ihg hxy)
+  | prec cf cg _ _ =>
+    intro x y _
+    simp [vBoundU]
+  | rfind' cf _ =>
+    intro x y _
+    simp [vBoundU]
+
+/-- Empty output bound by `vBoundU` (adapted from
+SquaredBoundShadow sqbound_05, attribution). -/
+theorem eval_empty_output_le_vBoundU :
+    ∀ (F : Nat) (c : OCode) (x y q : Nat),
+      OEvalnQ (fun _ => false) F c x = some (y, q) → y ≤ vBoundU F c x := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x y q h
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp [vBoundU]
+    | succ =>
+      intro x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp [vBoundU]
+    | left =>
+      intro x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp only [vBoundU]
+      exact fst_unpair_le_sqrt_local x
+    | right =>
+      intro x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp only [vBoundU]
+      exact snd_unpair_le_sqrt_local x
+    | query =>
+      intro x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨hy, rfl⟩ := h
+      simp [vBoundU, hy]
+    | pair cf cg ihf ihg =>
+      intro x y q h
+      by_cases hx : x ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨yf, qf⟩ := pf
+            obtain ⟨yg, qg⟩ := pg
+            simp [OEvalnQ, hx, hf, hg] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have h1 := ihf x yf qf hf
+            have h2 := ihg x yg qg hg
+            simp only [vBoundU]
+            exact pair_mono_local h1 h2
+      · simp [OEvalnQ, hx] at h
+    | comp cf cg ihf ihg =>
+      intro x y q h
+      by_cases hx : x ≤ F
+      · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hg, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have h1 := ihg x yg qg hg
+            have h2 := ihf yg yf qf hf
+            simp only [vBoundU]
+            exact le_trans h2 ((vBoundU_mono (F + 1) cf) h1)
+      · simp [OEvalnQ, hx] at h
+    | prec cf cg ihf ihg =>
+      intro x y q h
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      by_cases hx : Nat.pair a m ≤ F
+      · cases m with
+        | zero =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+          | none => simp [OEvalnQ, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have ha : a ≤ F := eval_succ_guard_local hf
+            have h1 := ihf a yf qf hf
+            simp only [vBoundU]
+            refine le_trans h1 ?_
+            refine le_trans ((vBoundU_mono (F + 1) cf) (by omega : a ≤ F + 1)) ?_
+            exact Nat.le_max_left _ _
+        | succ m =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+          | none => simp [OEvalnQ, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qb⟩ := pf
+            cases hrec : OEvalnQ (fun _ => false) F (.prec cf cg) (Nat.pair a m) with
+            | none => simp [OEvalnQ, hx, hf, hrec] at h
+            | some pr =>
+              obtain ⟨i, qi⟩ := pr
+              cases hg : OEvalnQ (fun _ => false) (F + 1) cg
+                  (Nat.pair a (Nat.pair m i)) with
+              | none => simp [OEvalnQ, hx, hf, hrec, hg] at h
+              | some pg =>
+                obtain ⟨z, qz⟩ := pg
+                simp [OEvalnQ, hx, hf, hrec, hg] at h
+                obtain ⟨rfl, rfl⟩ := h
+                have hz : Nat.pair a (Nat.pair m i) ≤ F :=
+                  eval_succ_guard_local hg
+                have h1 := ihg _ z qz hg
+                simp only [vBoundU]
+                refine le_trans h1 ?_
+                refine le_trans ((vBoundU_mono (F + 1) cg)
+                  (by omega : Nat.pair a (Nat.pair m i) ≤ F + 1)) ?_
+                exact Nat.le_max_right _ _
+      · simp [OEvalnQ, hx] at h
+    | rfind' cf ihf =>
+      intro x y q h
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      by_cases hx : Nat.pair a m ≤ F
+      · have hmle : m ≤ Nat.sqrt F := by
+          rw [Nat.le_sqrt]
+          have hsq := sq_le_pair_right a m
+          omega
+        cases hf : OEvalnQ (fun _ => false) (F + 1) cf (Nat.pair a m) with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          obtain ⟨yv, qx⟩ := pf
+          by_cases hy : yv = 0
+          · simp [OEvalnQ, hx, hf, hy] at h
+            obtain ⟨rfl, rfl⟩ := h
+            simp only [vBoundU]
+            exact le_trans hmle (Nat.sqrt_le_sqrt (by omega))
+          · cases hrec : OEvalnQ (fun _ => false) F (.rfind' cf)
+                (Nat.pair a (m + 1)) with
+            | none => simp [OEvalnQ, hx, hf, hy, hrec] at h
+            | some pr =>
+              obtain ⟨res, qr⟩ := pr
+              simp [OEvalnQ, hx, hf, hy, hrec] at h
+              obtain ⟨rfl, rfl⟩ := h
+              have h1 := ihF (.rfind' cf) _ res qr hrec
+              simp only [vBoundU] at h1 ⊢
+              exact le_trans h1 (Nat.sqrt_le_sqrt (by omega))
+      · simp [OEvalnQ, hx] at h
+
+/-- Iterated squaring code: `comp (pair succ succ) (sqCode k)`
+squares (up to pairing) the previous output. -/
+def sqCode : Nat → OCode
+  | 0 => .succ
+  | k + 1 => .comp (.pair .succ .succ) (sqCode k)
+
+def sqVal : Nat → Nat
+  | 0 => 1
+  | k + 1 => Nat.pair (sqVal k + 1) (sqVal k + 1)
+
+theorem codeSize_sqCode_le : ∀ k, codeSize (sqCode k) ≤ 6 * k + 1 := by
+  intro k
+  induction k with
+  | zero => simp [sqCode, codeSize]
+  | succ k ih =>
+    simp only [sqCode, codeSize]
+    omega
+
+theorem sqVal_pair (k : Nat) :
+    sqVal (k + 1) = Nat.pair (sqVal k + 1) (sqVal k + 1) := rfl
+
+theorem sqVal_snd_succ (k : Nat) :
+    (sqVal (k + 1)).unpair.2 = sqVal k + 1 := by
+  rw [sqVal_pair, Nat.unpair_pair]
+
+theorem sqVal_ge_pow : ∀ k, 2 ^ (2 ^ k) ≤ sqVal k + 1 := by
+  intro k
+  induction k with
+  | zero => decide
+  | succ k ih =>
+    have hpair : sqVal (k + 1) + 1 = (sqVal k + 2) * (sqVal k + 2) := by
+      rw [sqVal_pair, pair_eq_local]
+      simp only [lt_self_iff_false, if_false]
+      ring
+    have hpow : (2 ^ (2 ^ k)) * (2 ^ (2 ^ k)) ≤ (sqVal k + 2) * (sqVal k + 2) :=
+      Nat.mul_le_mul (by omega) (by omega)
+    have h2 : 2 ^ (2 ^ (k + 1)) = (2 ^ (2 ^ k)) * (2 ^ (2 ^ k)) := by
+      rw [pow_succ]
+      rw [← pow_add]
+      congr 1
+      ring
+    rw [h2, hpair]
+    exact hpow
+
+theorem sqCode_eval : ∀ (k F : Nat), sqVal k + 1 ≤ F →
+    OEvalnQ (fun _ => false) F (sqCode k) 0 = some (sqVal k, 0) := by
+  intro k
+  induction k with
+  | zero =>
+    intro F hF
+    have h0 : (0 : Nat) ≤ F - 1 := by omega
+    cases F with
+    | zero => simp [sqVal] at hF
+    | succ G =>
+      simp [sqCode, sqVal, OEvalnQ]
+  | succ k ih =>
+    intro F hF
+    have h1 : sqVal k + 1 ≤ sqVal (k + 1) := by
+      rw [sqVal_pair]
+      have h := le_pair_right (sqVal k + 1) (sqVal k + 1)
+      omega
+    have hge : sqVal k + 1 ≤ F := by omega
+    have hsub := ih F hge
+    cases F with
+    | zero => simp [sqVal] at hF
+    | succ G =>
+      have hguardF : (0 : Nat) ≤ G := Nat.zero_le G
+      have hsucc : OEvalnQ (fun _ => false) (G + 1) .succ (sqVal k)
+          = some (sqVal k + 1, 0) := by
+        have hle : sqVal k ≤ G := by omega
+        simp [OEvalnQ, hle]
+      have hpair : OEvalnQ (fun _ => false) (G + 1) (.pair .succ .succ) (sqVal k)
+          = some (Nat.pair (sqVal k + 1) (sqVal k + 1), 0) := by
+        have hle2 : sqVal k ≤ G := by omega
+        simp [OEvalnQ, hle2, hsucc]
+      have hleG : sqVal k ≤ G := by omega
+      have hcomp : OEvalnQ (fun _ => false) (G + 1)
+          (.comp (.pair .succ .succ) (sqCode k)) 0
+          = some (Nat.pair (sqVal k + 1) (sqVal k + 1), 0) := by
+        simp [OEvalnQ, hguardF, hsub, hpair, hleG]
+      show OEvalnQ (fun _ => false) (G + 1)
+          (.comp (.pair .succ .succ) (sqCode k)) 0 = some (sqVal (k + 1), 0)
+      rw [sqVal_pair]
+      exact hcomp
+
+theorem aux_pow_ge_mul_self : ∀ n, 4 ≤ n → n * n ≤ 2 ^ n := by
+  intro n hn
+  induction n, hn using Nat.le_induction with
+  | base => norm_num
+  | succ m hm ih =>
+    have h1 : 2 ^ (m + 1) = 2 * 2 ^ m := by rw [pow_succ]; ring
+    have h2 : (m + 1) * (m + 1) ≤ 2 * (m * m) := by nlinarith
+    omega
+
+/-- Exponential beats linear: some iterate of the squaring
+tower exceeds any prescribed linear bound. -/
+theorem exists_pow_tower_gt_linear (A : Nat) :
+    ∃ k, A * (8 * k + 20) < 2 ^ (2 ^ k) := by
+  refine ⟨A + 20, ?_⟩
+  set k := A + 20 with hk
+  have hk4 : 4 ≤ k := by omega
+  have hkk : k * k ≤ 2 ^ k := aux_pow_ge_mul_self k hk4
+  have h4 : 4 ≤ 2 ^ k := by
+    calc (4 : Nat) ≤ k * k := by nlinarith [hk4]
+      _ ≤ 2 ^ k := hkk
+  have hsq : (2 ^ k) * (2 ^ k) ≤ 2 ^ (2 ^ k) := aux_pow_ge_mul_self _ h4
+  have hlin : A * (8 * k + 20) < k * k * k := by
+    have hAk : A ≤ k := by omega
+    have hk20 : 20 ≤ k := by omega
+    have h20k : 20 * k ≤ k * k := Nat.mul_le_mul hk20 (le_refl k)
+    have hquad : 8 * k + 20 < k * k := by omega
+    calc A * (8 * k + 20) ≤ k * (8 * k + 20) := Nat.mul_le_mul_right _ hAk
+      _ < k * (k * k) := Nat.mul_lt_mul_of_pos_left hquad (by omega)
+      _ = k * k * k := by ring
+  have hk_le : k ≤ 2 ^ k := le_trans (Nat.le_mul_of_pos_right k (by omega)) hkk
+  have hle : k * k * k ≤ 2 ^ (2 ^ k) := by
+    calc k * k * k ≤ (2 ^ k) * (2 ^ k) := Nat.mul_le_mul hkk hk_le
+      _ ≤ 2 ^ (2 ^ k) := hsq
+  omega
+
+/-- Comp-case induction obstruction for the (snd x + 2)
+potential: for every constant C there is a comp code whose
+inner empty output `z` at input 0 satisfies
+snd z + 2 > C * codeSize (comp cf0 (sqCode)) * (snd 0 + 2) /
+codeSize cf0 form; precisely
+`C * codeSize (.comp cf0 (sqCode k)) * 2 * codeSize cf0
+  < (snd (sqVal k) + 2) * codeSize cf0` rearranged below as
+`C * codeSize (.comp cf0 (sqCode k)) * 2 * 5 < (snd (sqVal k)+2) * 5`
+is implied by the displayed inequality with cf0 size 5.
+The statement proved: the IH bound for cf0 at the transformed
+input z (proportional to snd z + 2) exceeds C times the target
+bound for the comp code at input 0 (proportional to
+codeSize(comp) * (snd 0 + 2)) by any prescribed factor. -/
+theorem comp_potential_obstruction (C : Nat) :
+    ∃ k, C * codeSize (.comp (.prec .query .query) (sqCode k)) * 2
+      < (sqVal (k + 1)).unpair.2 + 2 := by
+  obtain ⟨j, hj⟩ := exists_pow_tower_gt_linear (C * 14 + 14)
+  refine ⟨j, ?_⟩
+  have hsize : codeSize (.comp (.prec .query .query) (sqCode j))
+      = 4 + codeSize (sqCode j) := by simp [codeSize]
+  have hle : codeSize (sqCode j) ≤ 6 * j + 1 := codeSize_sqCode_le j
+  have hsnd : (sqVal (j + 1)).unpair.2 + 2 = sqVal j + 3 := by
+    rw [sqVal_snd_succ]
+  have hge : 2 ^ (2 ^ j) ≤ sqVal j + 1 := sqVal_ge_pow j
+  rw [hsnd, hsize]
+  have hC : C * (4 + codeSize (sqCode j)) * 2 ≤ (C * 14 + 14) * (8 * j + 20) := by
+    have h1 : C * (4 + codeSize (sqCode j)) * 2 ≤ C * (4 + (6 * j + 1)) * 2 := by
+      apply Nat.mul_le_mul_right
+      apply Nat.mul_le_mul_left
+      omega
+    refine le_trans h1 ?_
+    have hA : 0 < C * 14 + 14 := by omega
+    have h2 : C * (4 + (6 * j + 1)) * 2 = C * (12 * j + 10) := by ring
+    rw [h2]
+    have h3 : C * 14 + 14 ≥ 1 := by omega
+    nlinarith [Nat.zero_le (C * j), Nat.zero_le C, Nat.zero_le j]
+  omega
+
+theorem altQ_eq : ∀ d, 2 * altQ d + 1 = 5 * 3 ^ d := by
+  intro d
+  induction d with
+  | zero => rfl
+  | succ d ih =>
+    simp only [altQ, pow_succ] at *
+    omega
+
+set_option maxHeartbeats 400000 in
+/-- Kernel arithmetic: IF the F-form empty bound held with
+C = 8, at (K,0) with K = 3d+4 its value would be
+16*(3d+4)*(3d+5), below altQ d for d >= 8. -/
+theorem phiF_lt_altQ : ∀ d, 8 ≤ d →
+    16 * (3 * d + 4) * (3 * d + 5) < altQ d := by
+  intro d hd
+  have hkey : ∀ d, 8 ≤ d →
+      32 * (3 * d + 4) * (3 * d + 5) + 2 ≤ 5 * 3 ^ d := by
+    intro d hd
+    induction d, hd using Nat.le_induction with
+    | base => norm_num
+    | succ m hm ih =>
+      have hpoly : 32 * (3 * (m + 1) + 4) * (3 * (m + 1) + 5) + 2
+          ≤ 3 * (32 * (3 * m + 4) * (3 * m + 5) + 2) := by
+        have key : 32 * (3 * (m + 1) + 4) * (3 * (m + 1) + 5) + 2
+            + (576 * (m * m) + 1152 * m + 132)
+            = 3 * (32 * (3 * m + 4) * (3 * m + 5) + 2) := by ring
+        omega
+      refine le_trans hpoly ?_
+      have h3 : 3 * (32 * (3 * m + 4) * (3 * m + 5) + 2) ≤ 3 * (5 * 3 ^ m) :=
+        Nat.mul_le_mul_left 3 ih
+      refine le_trans h3 ?_
+      have e : 5 * 3 ^ (m + 1) = 3 * (5 * 3 ^ m) := by
+        rw [pow_succ]; ring
+      rw [e]
+  have h1 := hkey d hd
+  have e : 5 * 3 ^ d = 2 * altQ d + 1 := (altQ_eq d).symm
+  have hle : 32 * (3 * d + 4) * (3 * d + 5) + 2 ≤ 2 * altQ d + 1 :=
+    le_trans h1 (le_of_eq e)
+  have hT : 32 * (3 * d + 4) * (3 * d + 5) < 2 * altQ d :=
+    Nat.lt_of_succ_le (Nat.le_of_succ_le_succ hle)
+  have h16eq : 2 * (16 * (3 * d + 4) * (3 * d + 5))
+      = 32 * (3 * d + 4) * (3 * d + 5) := by ring
+  have hlt2 : 2 * (16 * (3 * d + 4) * (3 * d + 5)) < 2 * altQ d := by
+    rw [h16eq]
+    exact hT
+  exact lt_of_mul_lt_mul_left hlt2 (Nat.zero_le 2)
+
+/-- Conditional consequence: IF the F-form bound
+`q <= 8 * codeSize c * (snd x + 2) * (F + 1)` held for all
+successful empty evaluations, THEN every empty-attained
+query count at product fuel (codeSize c, 0) with
+codeSize c = 3d+4, d >= 8, is below altQ d, i.e. the oracle
+family altCode would give GAP-PERSISTS. The hypothesis is
+NOT proved here; the comp obstruction above shows the plain
+potential cannot close the induction. -/
+theorem phiF_altQ_conditional
+    (hPhi : ∀ (c : OCode) (F x y q : Nat),
+      OEvalnQ (fun _ => false) F c x = some (y, q) →
+      q ≤ 8 * codeSize c * (x.unpair.2 + 2) * (F + 1))
+    (d : Nat) (hd : 8 ≤ d) (c : OCode) (hs : codeSize c = 3 * d + 4)
+    (y q : Nat)
+    (h : OEvalnQ (fun _ => false) (codeSize c) c 0 = some (y, q)) :
+    q < altQ d := by
+  have hq := hPhi c (codeSize c) 0 y q h
+  have h0 : (0 : Nat).unpair.2 = 0 := rfl
+  rw [h0, hs] at hq
+  have hlt := phiF_lt_altQ d hd
+  calc q ≤ 8 * (3 * d + 4) * (0 + 2) * (3 * d + 4 + 1) := hq
+    _ = 16 * (3 * d + 4) * (3 * d + 5) := by ring
+    _ < altQ d := hlt
+
+
 #print axioms prodK16_oracle
 #print axioms prodK16_oracleAttains
 #print axioms prodK24_oracle
@@ -2579,6 +3073,12 @@ theorem spine_depth_guard : ∀ (c : OCode) (d F x y q : Nat),
 #print axioms out0Val_spec
 #print axioms spine_prec_eval_strong
 #print axioms spine_depth_guard
+
+#print axioms eval_empty_output_le_vBoundU
+#print axioms sqCode_eval
+#print axioms comp_potential_obstruction
+#print axioms phiF_lt_altQ
+#print axioms phiF_altQ_conditional
 
 end BothCollapseShadow
 
