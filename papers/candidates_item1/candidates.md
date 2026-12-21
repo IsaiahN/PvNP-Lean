@@ -480,7 +480,7 @@ disclosed native_decide axiom, everything else standard trio).
 | class | verdict | kernel core | named gap / experiment |
 |---|---|---|---|
 | 1a clock = size | INDEPENDENT (evasion at (4,4)) | `sizeEvasionBarrier`, `sizeEvasion_not_attainable`, completeness `mem_codesUpTo_self`, witness kernel decide | spectrum chunk native_decide disclosed (kernel decide stuck on generated tables) |
-| 1b clock = 2^size, size^2 | UNKNOWN | compiled probe only (2^size size3: empty/oracle both reach q=5 over masks 0..63) | spectrum tables at fuels 2^s, s^2 for s=3,4 |
+| 1b clock = 2^size, size^2 | INDEPENDENT general (saturation_01 correction item1_19: s=4 gap (16,4) kernel witness pair zero (rfind' query) mask19, empty s4 exactly {0,1,2,3,5}; item1_13 "spectra coincide" held only s=3 and smart masks) | sweep spectra sizes 3,4 |
 | 2 input clocks (poly, witness) | DERIVABLE | `attainable_of_input_clock_witness`, poly2/const corollaries, weakened `schema_pump_imp'` | degenerate B(x)=x boundary on paper (guard vacuity) |
 | 3 TM2 costs (steps,queries) | DERIVABLE (scoped runQ model) | `tm2_attainable_breaking`, `tm2_attainable_pos` via query-chain + pop-loop padding | TM2 slot structure itself not formalized; cost convention scoped in loop item1_10 |
 | 4 consumed clocks | INDEPENDENT (gap (4,16)) | `evalB2_queries_le_consumed`, `consumed_not_attainable`, `loopClock`/`loop_oracle_cost` | evalB2-to-tmCost projection lemma not proved; allotment choice named |
