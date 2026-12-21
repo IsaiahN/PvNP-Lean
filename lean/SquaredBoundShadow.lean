@@ -30,7 +30,9 @@ existence lemmas and depth-1 step-bound corollaries
 (`exists_first_triangular/square`,
 `empty_rfind_comp_right/left_steps`), and (loop sqbound_05)
 the empty value-range bound `vBoundU` with
-`eval_empty_output_le_vBoundU`.
+`eval_empty_output_le_vBoundU`, and (loop sqbound_06) the
+pair simultaneous-zero instance `cf4` with
+`empty_rfind_cf4_eval` (fourth-power hitting, kernel).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized):
 the native theorems are exactly:
@@ -2461,6 +2463,214 @@ theorem eval_empty_output_le_vBoundU :
               exact le_trans h1 (Nat.sqrt_le_sqrt (by omega))
       · simp [OEvalnQ, hx] at h
 
+/-! ## Pair simultaneous hitting: the fourth-power predicate
+
+`cf4 = pair (comp left right) (comp left (comp right right))`
+has no query leaves. At input `pair a j` its empty value is
+`pair (fst (unpair j)) (fst (unpair (snd (unpair j))))` with
+0 queries: `comp left right` extracts `j` then `fst (unpair j)`,
+and the second component extracts `snd (unpair j)` then its
+first unpair component. Hence `cf4` vanishes exactly at fourth
+powers (indices `j = pair 0 (pair 0 t) = t^4`), and
+`rfind' cf4` from `pair a m` stops at the first fourth power
+at or after `m`. Pairing `cf4` with `queryTree L` gives a
+predicate with the same hitting indices and `L+1` queries per
+step. This is the pair simultaneous-zero mechanism in its
+simplest nontrivial form; the general pair bound for arbitrary
+components is not proved here. -/
+
+def cf4 : OCode :=
+  .pair (.comp .left .right) (.comp .left (.comp .right .right))
+
+theorem queryTree_empty_eval (L f z : Nat) (hz : z ≤ f) :
+    OEvalnQ (fun _ => false) (f + 1) (queryTree L) z = some (0, L + 1) := by
+  induction L generalizing z with
+  | zero =>
+    simp [queryTree, OEvalnQ, hz]
+  | succ L ih =>
+    have h1 : OEvalnQ (fun _ => false) (f + 1) .query z = some (0, 1) := by
+      simp [OEvalnQ, hz]
+    have h2 := ih z
+    have h00 : Nat.pair 0 0 = 0 := rfl
+    simp [queryTree, OEvalnQ, hz, h1, h2, h00]
+    omega
+
+theorem cf4_eval (f a j : Nat) (hguard : Nat.pair a j ≤ f) :
+    OEvalnQ (fun _ => false) (f + 1) cf4 (Nat.pair a j)
+      = some (Nat.pair j.unpair.1 j.unpair.2.unpair.1, 0) := by
+  have hjle : j ≤ f := by
+    have h1 : j * j ≤ Nat.pair a j := sq_snd_le_pair a j
+    by_cases hj0 : j = 0
+    · omega
+    · have h2 : j ≤ j * j := Nat.le_mul_of_pos_right j (by omega)
+      omega
+  have hsle : j.unpair.2 ≤ f :=
+    le_trans (snd_unpair_le_sqrt j)
+      (le_trans (Nat.sqrt_le_sqrt hjle) (Nat.sqrt_le_self f))
+  have h1 : OEvalnQ (fun _ => false) (f + 1)
+      (.comp .left .right) (Nat.pair a j)
+      = some (j.unpair.1, 0) := by
+    simp [OEvalnQ, Nat.unpair_pair, hguard, hjle]
+  have h2 : OEvalnQ (fun _ => false) (f + 1)
+      (.comp .left (.comp .right .right)) (Nat.pair a j)
+      = some (j.unpair.2.unpair.1, 0) := by
+    simp [OEvalnQ, Nat.unpair_pair, hguard, hjle, hsle]
+  simp [cf4, OEvalnQ, hguard, h1, h2]
+
+theorem cf4_pair_eval (L f a j : Nat) (hguard : Nat.pair a j ≤ f) :
+    OEvalnQ (fun _ => false) (f + 1) (.pair cf4 (queryTree L))
+      (Nat.pair a j)
+      = some (Nat.pair (Nat.pair j.unpair.1 j.unpair.2.unpair.1) 0, L + 1) := by
+  have h1 := cf4_eval f a j hguard
+  have h2 := queryTree_empty_eval L f (Nat.pair a j) hguard
+  simp [OEvalnQ, hguard, h1, h2]
+
+theorem pair_eq_zero_iff {u v : Nat} : Nat.pair u v = 0 ↔ u = 0 ∧ v = 0 := by
+  rw [pair_eq]
+  split_ifs with h
+  · constructor
+    · intro h0
+      have hv : v * v ≤ v * v + u := by omega
+      have : v * v = 0 := by omega
+      have hv0 : v = 0 := by
+        by_contra hv0
+        have : 1 ≤ v * v := Nat.mul_pos (by omega) (by omega)
+        omega
+      omega
+    · rintro ⟨rfl, rfl⟩
+      omega
+  · constructor
+    · intro h0
+      have hu : u * u ≤ u * u + u + v := by omega
+      have h1 : u * u = 0 := by omega
+      have h2 : u = 0 := by
+        by_contra hu0
+        have : 1 ≤ u * u := Nat.mul_pos (by omega) (by omega)
+        omega
+      omega
+    · rintro ⟨rfl, rfl⟩
+      simp
+
+theorem exists_first_fourth_power (m : Nat) :
+    ∃ V, m ≤ V ∧ V ≤ (Nat.sqrt (Nat.sqrt m) + 1) ^ 4 ∧
+      V.unpair.1 = 0 ∧ V.unpair.2.unpair.1 = 0 ∧
+      ∀ j, m ≤ j → j < V → j.unpair.1 ≠ 0 ∨ j.unpair.2.unpair.1 ≠ 0 := by
+  have hsq2 : Nat.sqrt (Nat.sqrt m) * Nat.sqrt (Nat.sqrt m) ≤ Nat.sqrt m := by
+    have h := Nat.sqrt_le' (Nat.sqrt m)
+    rwa [pow_two] at h
+  have hlt2 : Nat.sqrt m < (Nat.sqrt (Nat.sqrt m) + 1)
+      * (Nat.sqrt (Nat.sqrt m) + 1) := by
+    have h := Nat.lt_succ_sqrt (Nat.sqrt m)
+    simpa [Nat.succ_eq_add_one] using h
+  have hm_le_pow : m ≤ (Nat.sqrt (Nat.sqrt m) + 1) ^ 4 := by
+    by_contra hcon
+    have hcon' : (Nat.sqrt (Nat.sqrt m) + 1) ^ 4 < m :=
+      Nat.lt_of_not_ge hcon
+    have hle : (Nat.sqrt (Nat.sqrt m) + 1) * (Nat.sqrt (Nat.sqrt m) + 1)
+        ≤ Nat.sqrt m := by
+      apply Nat.le_sqrt.mpr
+      have h1 : ((Nat.sqrt (Nat.sqrt m) + 1) * (Nat.sqrt (Nat.sqrt m) + 1))
+          * ((Nat.sqrt (Nat.sqrt m) + 1) * (Nat.sqrt (Nat.sqrt m) + 1))
+          = (Nat.sqrt (Nat.sqrt m) + 1) ^ 4 := by ring
+      rw [h1]
+      omega
+    omega
+  have hpair2 : Nat.pair 0 (Nat.sqrt (Nat.sqrt m) + 1)
+      = (Nat.sqrt (Nat.sqrt m) + 1) * (Nat.sqrt (Nat.sqrt m) + 1) := by
+    rw [pair_eq]
+    have hpos : 0 < Nat.sqrt (Nat.sqrt m) + 1 := by omega
+    simp [hpos]
+  have hpair4 : Nat.pair 0 (Nat.pair 0 (Nat.sqrt (Nat.sqrt m) + 1))
+      = (Nat.sqrt (Nat.sqrt m) + 1) ^ 4 := by
+    rw [hpair2, pair_eq]
+    have hpos : 0 < (Nat.sqrt (Nat.sqrt m) + 1)
+        * (Nat.sqrt (Nat.sqrt m) + 1) := by positivity
+    simp only [hpos, if_true, Nat.add_zero]
+    ring
+  have hex : ∃ j, m ≤ j ∧ j.unpair.1 = 0 ∧ j.unpair.2.unpair.1 = 0 := by
+    refine ⟨Nat.pair 0 (Nat.pair 0 (Nat.sqrt (Nat.sqrt m) + 1)), ?_, ?_, ?_⟩
+    · rw [hpair4]
+      exact hm_le_pow
+    · rw [Nat.unpair_pair]
+    · rw [Nat.unpair_pair, Nat.unpair_pair]
+  refine ⟨Nat.find hex, (Nat.find_spec hex).1, ?_,
+    (Nat.find_spec hex).2.1, (Nat.find_spec hex).2.2, ?_⟩
+  · have hle : Nat.find hex
+        ≤ Nat.pair 0 (Nat.pair 0 (Nat.sqrt (Nat.sqrt m) + 1)) :=
+      Nat.find_min' hex ⟨by rw [hpair4]; exact hm_le_pow, by
+        rw [Nat.unpair_pair], by rw [Nat.unpair_pair, Nat.unpair_pair]⟩
+    rwa [hpair4] at hle
+  · intro j hj1 hj2
+    by_contra hj
+    have hj' := not_or.mp hj
+    have h1 : j.unpair.1 = 0 := not_not.mp hj'.1
+    have h2 : j.unpair.2.unpair.1 = 0 := not_not.mp hj'.2
+    have hle : Nat.find hex ≤ j :=
+      Nat.find_min' hex ⟨hj1, h1, h2⟩
+    omega
+
+/-- Empty search with predicate `pair cf4 (queryTree L)` stops
+at the first fourth power `V >= m` with `(V - m + 1) * (L + 1)`
+queries (one query-tree evaluation per step). -/
+theorem empty_rfind_cf4_eval (a L V : Nat) :
+    ∀ (d m f : Nat), m + d = V → 1 ≤ f →
+      V.unpair.1 = 0 → V.unpair.2.unpair.1 = 0 →
+      (∀ j, m ≤ j → j < V → j.unpair.1 ≠ 0 ∨ j.unpair.2.unpair.1 ≠ 0) →
+      (∀ j, m ≤ j → j ≤ V → Nat.pair a j ≤ f - (j - m) - 1) →
+      OEvalnQ (fun _ => false) f
+        (.rfind' (.pair cf4 (queryTree L))) (Nat.pair a m)
+        = some (V, (d + 1) * (L + 1)) := by
+  intro d
+  induction d with
+  | zero =>
+    intro m f hm hf hV1 hV2 _ hguard
+    have hmV : m = V := by omega
+    subst m
+    have hg := hguard V le_rfl le_rfl
+    simp at hg
+    obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    have hg' : Nat.pair a V ≤ f' := by omega
+    have hpred := cf4_pair_eval L f' a V hg'
+    have hval0 : Nat.pair (Nat.pair V.unpair.1 V.unpair.2.unpair.1) 0 = 0 := by
+      rw [hV1, hV2]
+      rfl
+    simp [OEvalnQ, Nat.unpair_pair, hg', hpred, hval0]
+  | succ d ih =>
+    intro m f hm hf hV1 hV2 hbefore hguard
+    have hg : Nat.pair a m ≤ f - 1 := by
+      have h1 := hguard m le_rfl (by omega)
+      simp at h1
+      omega
+    obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    have hg' : Nat.pair a m ≤ f' := by omega
+    have hpred := cf4_pair_eval L f' a m hg'
+    have hne : Nat.pair (Nat.pair m.unpair.1 m.unpair.2.unpair.1) 0 ≠ 0 := by
+      intro hcon
+      have hX : Nat.pair m.unpair.1 m.unpair.2.unpair.1 = 0 :=
+        (pair_eq_zero_iff.mp hcon).1
+      have hboth := pair_eq_zero_iff.mp hX
+      rcases hbefore m le_rfl (by omega) with h | h
+      · exact h hboth.1
+      · exact h hboth.2
+    have hf' : 1 ≤ f' := by
+      have h1 := hguard V (by omega) le_rfl
+      have hposV : 1 ≤ Nat.pair a V := by
+        have hsq := sq_snd_le_pair a V
+        have h2 : 1 ≤ V * V := Nat.mul_pos (by omega) (by omega)
+        omega
+      omega
+    have hrec := ih (m + 1) f' (by omega) hf' hV1 hV2 (by
+      intro j hj1 hj2
+      exact hbefore j (by omega) hj2) (by
+      intro j hj1 hj2
+      have h1 := hguard j (by omega) hj2
+      omega)
+    have hrec' : OEvalnQ (fun _ => false) f'
+        (.rfind' (.pair cf4 (queryTree L))) (Nat.pair a (m + 1))
+        = some (V, (d + 1) * (L + 1)) := hrec
+    simp [OEvalnQ, Nat.unpair_pair, hg', hpred, hne, hrec']
+    ring
+
 #print axioms query_bound
 #print axioms tmCost_query_bound
 #print axioms conjBound_false_sq1
@@ -2492,5 +2702,11 @@ theorem eval_empty_output_le_vBoundU :
 
 #print axioms vBoundU_mono
 #print axioms eval_empty_output_le_vBoundU
+
+#print axioms queryTree_empty_eval
+#print axioms cf4_eval
+#print axioms cf4_pair_eval
+#print axioms exists_first_fourth_power
+#print axioms empty_rfind_cf4_eval
 
 end SquaredBoundShadow
