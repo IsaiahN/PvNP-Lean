@@ -28,7 +28,9 @@ refuting an `O(sqrt x)` hitting-time bound, and (loop
 sqbound_04) a `hitDepth` measure with first triangular/square
 existence lemmas and depth-1 step-bound corollaries
 (`exists_first_triangular/square`,
-`empty_rfind_comp_right/left_steps`).
+`empty_rfind_comp_right/left_steps`), and (loop sqbound_05)
+the empty value-range bound `vBoundU` with
+`eval_empty_output_le_vBoundU`.
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized):
 the native theorems are exactly:
@@ -2257,6 +2259,208 @@ theorem empty_rfind_comp_left_steps (m f : Nat)
       intro j hj1 hj2
       exact hguard j hj1 (by omega)), by omega⟩
 
+/-! ## Empty value-range bound (comp case support)
+
+`vBoundU F c B` bounds the output of any successful empty
+evaluation of `c` at fuel `F` whose input is at most `B`. It is
+defined by recursion on the code, monotone in `B`: leaves use
+`sqrt B` for projections, `pair` uses the exact pairing of
+component bounds, `comp` feeds the inner bound into the outer,
+`prec` is bounded by `max (vBoundU F cf F) (vBoundU F cg F)`
+(the output is either a `cf` output at input `a <= F` or a `cg`
+output at a guarded input `<= F`), and `rfind'` is bounded by
+`sqrt F` (a successful stop index `v` satisfies
+`pair a v <= F`). This is the value-range component for a
+comp/pair hitting analysis; by itself it does not improve the
+query bound `psi_bound`. -/
+
+def vBoundU (F : Nat) : OCode → Nat → Nat
+  | .zero, _ => 0
+  | .succ, B => B + 1
+  | .left, B => Nat.sqrt B
+  | .right, B => Nat.sqrt B
+  | .query, _ => 0
+  | .pair cf cg, B => Nat.pair (vBoundU F cf B) (vBoundU F cg B)
+  | .comp cf cg, B => vBoundU F cf (vBoundU F cg B)
+  | .prec cf cg, _ => max (vBoundU F cf F) (vBoundU F cg F)
+  | .rfind' _, _ => Nat.sqrt F
+
+theorem pair_mono {u u' v v' : Nat} (hu : u ≤ u') (hv : v ≤ v') :
+    Nat.pair u v ≤ Nat.pair u' v' := by
+  rw [pair_eq, pair_eq]
+  split_ifs with h1 h2 h2 h2 <;> nlinarith [hu, hv,
+    Nat.zero_le u, Nat.zero_le u', Nat.zero_le v, Nat.zero_le v']
+
+theorem vBoundU_mono (F : Nat) (c : OCode) : Monotone (vBoundU F c) := by
+  induction c with
+  | zero => intro x y _; simp [vBoundU]
+  | succ => intro x y hxy; simp only [vBoundU]; omega
+  | left => intro x y hxy; simp only [vBoundU]; exact Nat.sqrt_le_sqrt hxy
+  | right => intro x y hxy; simp only [vBoundU]; exact Nat.sqrt_le_sqrt hxy
+  | query => intro x y _; simp [vBoundU]
+  | pair cf cg ihf ihg =>
+    intro x y hxy
+    simp only [vBoundU]
+    exact pair_mono (ihf hxy) (ihg hxy)
+  | comp cf cg ihf ihg =>
+    intro x y hxy
+    simp only [vBoundU]
+    exact ihf (ihg hxy)
+  | prec cf cg _ _ =>
+    intro x y _
+    simp [vBoundU]
+  | rfind' cf _ =>
+    intro x y _
+    simp [vBoundU]
+
+theorem eval_empty_output_le_vBoundU :
+    ∀ (F : Nat) (c : OCode) (x y q : Nat),
+      OEvalnQ (fun _ => false) F c x = some (y, q) → y ≤ vBoundU F c x := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x y q h
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp [vBoundU]
+    | succ =>
+      intro x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp [vBoundU]
+    | left =>
+      intro x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp only [vBoundU]
+      exact fst_unpair_le_sqrt x
+    | right =>
+      intro x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp only [vBoundU]
+      exact snd_unpair_le_sqrt x
+    | query =>
+      intro x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨hy, rfl⟩ := h
+      simp [vBoundU, hy]
+    | pair cf cg ihf ihg =>
+      intro x y q h
+      by_cases hx : x ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨yf, qf⟩ := pf
+            obtain ⟨yg, qg⟩ := pg
+            simp [OEvalnQ, hx, hf, hg] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have h1 := ihf x yf qf hf
+            have h2 := ihg x yg qg hg
+            simp only [vBoundU]
+            exact pair_mono h1 h2
+      · simp [OEvalnQ, hx] at h
+    | comp cf cg ihf ihg =>
+      intro x y q h
+      by_cases hx : x ≤ F
+      · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hg, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have h1 := ihg x yg qg hg
+            have h2 := ihf yg yf qf hf
+            simp only [vBoundU]
+            exact le_trans h2 ((vBoundU_mono (F + 1) cf) h1)
+      · simp [OEvalnQ, hx] at h
+    | prec cf cg ihf ihg =>
+      intro x y q h
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      by_cases hx : Nat.pair a m ≤ F
+      · cases m with
+        | zero =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+          | none => simp [OEvalnQ, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have ha : a ≤ F := eval_succ_guard hf
+            have h1 := ihf a yf qf hf
+            simp only [vBoundU]
+            refine le_trans h1 ?_
+            refine le_trans ((vBoundU_mono (F + 1) cf) (by omega : a ≤ F + 1)) ?_
+            exact Nat.le_max_left _ _
+        | succ m =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+          | none => simp [OEvalnQ, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qb⟩ := pf
+            cases hrec : OEvalnQ (fun _ => false) F (.prec cf cg) (Nat.pair a m) with
+            | none => simp [OEvalnQ, hx, hf, hrec] at h
+            | some pr =>
+              obtain ⟨i, qi⟩ := pr
+              cases hg : OEvalnQ (fun _ => false) (F + 1) cg
+                  (Nat.pair a (Nat.pair m i)) with
+              | none => simp [OEvalnQ, hx, hf, hrec, hg] at h
+              | some pg =>
+                obtain ⟨z, qz⟩ := pg
+                simp [OEvalnQ, hx, hf, hrec, hg] at h
+                obtain ⟨rfl, rfl⟩ := h
+                have hz : Nat.pair a (Nat.pair m i) ≤ F :=
+                  eval_succ_guard hg
+                have h1 := ihg _ z qz hg
+                simp only [vBoundU]
+                refine le_trans h1 ?_
+                refine le_trans ((vBoundU_mono (F + 1) cg)
+                  (by omega : Nat.pair a (Nat.pair m i) ≤ F + 1)) ?_
+                exact Nat.le_max_right _ _
+      · simp [OEvalnQ, hx] at h
+    | rfind' cf ihf =>
+      intro x y q h
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      by_cases hx : Nat.pair a m ≤ F
+      · have hmle : m ≤ Nat.sqrt F := by
+          rw [Nat.le_sqrt]
+          have hsq := sq_snd_le_pair a m
+          omega
+        cases hf : OEvalnQ (fun _ => false) (F + 1) cf (Nat.pair a m) with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          obtain ⟨yv, qx⟩ := pf
+          by_cases hy : yv = 0
+          · simp [OEvalnQ, hx, hf, hy] at h
+            obtain ⟨rfl, rfl⟩ := h
+            simp only [vBoundU]
+            exact le_trans hmle (Nat.sqrt_le_sqrt (by omega))
+          · cases hrec : OEvalnQ (fun _ => false) F (.rfind' cf)
+                (Nat.pair a (m + 1)) with
+            | none => simp [OEvalnQ, hx, hf, hy, hrec] at h
+            | some pr =>
+              obtain ⟨res, qr⟩ := pr
+              simp [OEvalnQ, hx, hf, hy, hrec] at h
+              obtain ⟨rfl, rfl⟩ := h
+              have h1 := ihF (.rfind' cf) _ res qr hrec
+              simp only [vBoundU] at h1 ⊢
+              exact le_trans h1 (Nat.sqrt_le_sqrt (by omega))
+      · simp [OEvalnQ, hx] at h
+
 #print axioms query_bound
 #print axioms tmCost_query_bound
 #print axioms conjBound_false_sq1
@@ -2285,5 +2489,8 @@ theorem empty_rfind_comp_left_steps (m f : Nat)
 #print axioms exists_first_square
 #print axioms empty_rfind_comp_right_steps
 #print axioms empty_rfind_comp_left_steps
+
+#print axioms vBoundU_mono
+#print axioms eval_empty_output_le_vBoundU
 
 end SquaredBoundShadow
