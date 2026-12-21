@@ -320,6 +320,137 @@ theorem evaln_prec_poly {cf cg : Nat.Partrec.Code} {a : Nat} {F : Nat → Nat} {
   have hmono : Nat.pair a i ≤ Nat.pair a m := pair_le_pair' le_rfl hi
   omega
 
+/-! ## Increment 03: TM2-grade constructivity predicate (INVENTED) and exhibits
+
+`TM2ConstructivePoly` is INVENTED this pass (no such predicate exists in
+SlotIIAtom.lean). Shape mirrors FormalPapers'
+`BoolOracleTM2ComputableInPolyTime` (machine + Polynomial time bound +
+output on every input, Oracle.lean:382-391 in the pinned checkout) at
+SlotData grade, with the output convention of the S20/S23/S24 checker
+exhibits: halted configuration, verdict symbol `z` on the output stack
+iff `Qb` holds, allowance for counter residue on other stacks (the
+eq/le halt configurations carry residue, so exact `haltList` equality
+is NOT required; the zero-pair checker happens to halt at a `haltList`).
+Time is bounded by `p.eval (c.1 + c.2 + 1)`, i.e. in the unary encoding
+length `|enc c| = c.1 + c.2 + 1`. -/
+
+/-- INVENTED: TM2-grade polynomial constructivity. An encoding of `Cost`
+as unary-with-separator inputs of length `c.1 + c.2 + 1`, a TM2 machine,
+verdict symbols `z` (accept) and `o` (reject), and a polynomial time
+bound; the machine halts within the bound pushing `[z]` iff `Qb c`. -/
+def TM2ConstructivePoly (S : SlotData) : Prop :=
+  ∃ (tm : Turing.BoolOracleFinTM2) (p : Polynomial Nat)
+    (enc : Cost → List (tm.Γ tm.k₀)) (z o : tm.Γ tm.k₁),
+    z ≠ o ∧
+    (∀ c, (enc c).length = c.1 + c.2 + 1) ∧
+    ∀ c, ∃ (cfg : tm.Cfg) (t : Nat),
+      t ≤ p.eval (c.1 + c.2 + 1) ∧
+      tm2Run tm (fun _ => false) t (tm.initList (enc c)) = some cfg ∧
+      cfg.stk tm.k₁ = [if S.Qb c = true then z else o] ∧
+      cfg.1 = none
+
+/-- Unary encoding length, shared by the three exhibits. -/
+theorem unaryEnc_length (a b : Nat) :
+    (List.replicate a (1 : Fin 2) ++ [0] ++ List.replicate b (1 : Fin 2)).length
+      = a + b + 1 := by
+  simp only [List.length_append, List.length_replicate, List.length_singleton]
+  omega
+
+/-- Exhibit: the S20 zero-pair TM2 checker (`checkerTM2`) satisfies the
+INVENTED predicate at linear bound `p = X + 1` (time `a + b + 2` on unary
+length `a + b + 1`), reusing `tm2_checker_zeroPair`. -/
+theorem tm2ConstructivePoly_zeroPair (S : SlotData)
+    (hS : ∀ c : Cost, (S.Qb c = true ↔ c.1 = 0 ∧ c.2 = 0)) :
+    TM2ConstructivePoly S := by
+  refine ⟨checkerTM2, Polynomial.X + 1,
+    fun c => List.replicate c.1 (1 : Fin 2) ++ [0] ++ List.replicate c.2 (1 : Fin 2),
+    ((0 : Fin 2) : checkerTM2.Γ checkerTM2.k₁),
+    ((1 : Fin 2) : checkerTM2.Γ checkerTM2.k₁),
+    by
+      intro h
+      have h' : (0 : Fin 2) = 1 := h
+      exact (by decide : (0 : Fin 2) ≠ 1) h',
+    fun c => unaryEnc_length c.1 c.2, fun c => ?_⟩
+  refine ⟨checkerTM2.haltList [if c.1 = 0 ∧ c.2 = 0 then (0 : Fin 2) else (1 : Fin 2)],
+    c.1 + c.2 + 2, ?_, tm2_checker_zeroPair c.1 c.2, ?_, rfl⟩
+  · have hev : (Polynomial.X + 1 : Polynomial Nat).eval (c.1 + c.2 + 1)
+        = c.1 + c.2 + 2 := by simp
+    omega
+  · by_cases hq : S.Qb c = true
+    · have hp : c.1 = 0 ∧ c.2 = 0 := (hS c).mp hq
+      simp [Turing.BoolOracleFinTM2.haltList, checkerTM2, hq, hp]
+    · have hp : ¬ (c.1 = 0 ∧ c.2 = 0) := fun h => hq ((hS c).mpr h)
+      simp [Turing.BoolOracleFinTM2.haltList, checkerTM2, hq, hp]
+
+/-- Exhibit: the S23 equality TM2 checker (`eqChkTM2`) satisfies the
+INVENTED predicate at linear bound `p = X + 2` (time `a + b + 3`),
+reusing `tm2_eqChecker_sim`. The halt configuration carries counter
+residue on stack 2; only the output stack is constrained. -/
+theorem tm2ConstructivePoly_eq (S : SlotData)
+    (hS : ∀ c : Cost, (S.Qb c = true ↔ c.1 = c.2)) :
+    TM2ConstructivePoly S := by
+  refine ⟨eqChkTM2, Polynomial.X + 2,
+    fun c => List.replicate c.1 (1 : Fin 2) ++ [0] ++ List.replicate c.2 (1 : Fin 2),
+    ((0 : Fin 2) : eqChkTM2.Γ eqChkTM2.k₁),
+    ((1 : Fin 2) : eqChkTM2.Γ eqChkTM2.k₁),
+    by
+      intro h
+      have h' : (0 : Fin 2) = 1 := h
+      exact (by decide : (0 : Fin 2) ≠ 1) h',
+    fun c => unaryEnc_length c.1 c.2, fun c => ?_⟩
+  refine ⟨eqHaltCfg [if c.1 = c.2 then (0 : Fin 2) else (1 : Fin 2)]
+      ((List.replicate c.1 (1 : Fin 2)).drop c.2),
+    c.1 + c.2 + 3, ?_, tm2_eqChecker_sim c.1 c.2, ?_, rfl⟩
+  · have hev : (Polynomial.X + 2 : Polynomial Nat).eval (c.1 + c.2 + 1)
+        = c.1 + c.2 + 3 := by simp
+    omega
+  · have hstk : (eqHaltCfg [if c.1 = c.2 then (0 : Fin 2) else (1 : Fin 2)]
+        ((List.replicate c.1 (1 : Fin 2)).drop c.2)).stk eqChkTM2.k₁
+        = [if c.1 = c.2 then (0 : Fin 2) else (1 : Fin 2)] := by
+      simp [eqHaltCfg, eqChkTM2]
+    rw [hstk]
+    change [if c.1 = c.2 then (0 : Fin 2) else (1 : Fin 2)]
+      = [if S.Qb c = true then (0 : Fin 2) else (1 : Fin 2)]
+    by_cases hq : S.Qb c = true
+    · have hp : c.1 = c.2 := (hS c).mp hq
+      simp [hq, hp]
+    · have hp : ¬ c.1 = c.2 := fun h => hq ((hS c).mpr h)
+      simp [hq, hp]
+
+/-- Exhibit: the S24 ≤ TM2 checker (`leChkTM2`) satisfies the INVENTED
+predicate at linear bound `p = X + 2` (time `a + b + 3`), reusing
+`tm2_leChecker_sim`. Halt configuration carries counter residue. -/
+theorem tm2ConstructivePoly_le (S : SlotData)
+    (hS : ∀ c : Cost, (S.Qb c = true ↔ c.1 ≤ c.2)) :
+    TM2ConstructivePoly S := by
+  refine ⟨leChkTM2, Polynomial.X + 2,
+    fun c => List.replicate c.1 (1 : Fin 2) ++ [0] ++ List.replicate c.2 (1 : Fin 2),
+    ((0 : Fin 2) : leChkTM2.Γ leChkTM2.k₁),
+    ((1 : Fin 2) : leChkTM2.Γ leChkTM2.k₁),
+    by
+      intro h
+      have h' : (0 : Fin 2) = 1 := h
+      exact (by decide : (0 : Fin 2) ≠ 1) h',
+    fun c => unaryEnc_length c.1 c.2, fun c => ?_⟩
+  refine ⟨leHaltCfg [if c.1 ≤ c.2 then (0 : Fin 2) else (1 : Fin 2)]
+      ((List.replicate c.1 (1 : Fin 2)).drop c.2),
+    c.1 + c.2 + 3, ?_, tm2_leChecker_sim c.1 c.2, ?_, rfl⟩
+  · have hev : (Polynomial.X + 2 : Polynomial Nat).eval (c.1 + c.2 + 1)
+        = c.1 + c.2 + 3 := by simp
+    omega
+  · have hstk : (leHaltCfg [if c.1 ≤ c.2 then (0 : Fin 2) else (1 : Fin 2)]
+        ((List.replicate c.1 (1 : Fin 2)).drop c.2)).stk leChkTM2.k₁
+        = [if c.1 ≤ c.2 then (0 : Fin 2) else (1 : Fin 2)] := by
+      simp [leHaltCfg, leChkTM2]
+    rw [hstk]
+    change [if c.1 ≤ c.2 then (0 : Fin 2) else (1 : Fin 2)]
+      = [if S.Qb c = true then (0 : Fin 2) else (1 : Fin 2)]
+    by_cases hq : S.Qb c = true
+    · have hp : c.1 ≤ c.2 := (hS c).mp hq
+      simp [hq, hp]
+    · have hp : ¬ c.1 ≤ c.2 := fun h => hq ((hS c).mpr h)
+      simp [hq, hp]
+
 end CheckerBridges
 
 #print axioms CheckerBridges.OCode.erase_embed
@@ -338,3 +469,7 @@ end CheckerBridges
 #print axioms CheckerBridges.evaln_rfind'_iterate_aux
 #print axioms CheckerBridges.evaln_rfind'_iterate
 #print axioms CheckerBridges.evaln_prec_poly
+#print axioms CheckerBridges.unaryEnc_length
+#print axioms CheckerBridges.tm2ConstructivePoly_zeroPair
+#print axioms CheckerBridges.tm2ConstructivePoly_eq
+#print axioms CheckerBridges.tm2ConstructivePoly_le
