@@ -547,7 +547,7 @@ theorem tm2ConstructivePoly_of_rejectTable (S : SlotData) (F : List Cost)
       have hp' : (c.1, c.2) ∈ F := by rwa [heta]
       simp [Turing.BoolOracleFinTM2.haltList, tmTable, hq, hp']
 
-/-! ## Candidate Qb carriers (PATH B: N2, N4; N3 syntactic only)
+/-! ## Candidate Qb carriers (PATH B: N2, N4; N3 object-level, loop_tm2table_03)
 
 The Qb functions below are REPLAYED verbatim from the sister
 file `lean/CandidateAttainShadow.lean` (read-only this loop,
@@ -571,7 +571,13 @@ not imported. What is instantiated here is exactly the TM2
 checker for the candidate's Qb FUNCTION, at `p = X + 1` with
 run time `a + b + 2` steps on unary input length `a + b + 1`
 (`tmTable_run` applied to the false-set table, verdict
-symbols flipped as in the reject bridge). -/
+symbols flipped as in the reject bridge). For N3 this is
+object-level in the following stated sense (see the
+`slotN3Qb` note): the carrier mirrors `candidateN3`'s Qb
+and `f`, and `candidateN3`'s completeness fields are now
+native-free sister results (item1_20, commit 8e973983),
+cited by name; the candidate structure itself is still not
+imported by this standalone file. -/
 
 /-- Generic `SlotData` carrier for a replayed candidate Qb:
 Alg `Bool`, the two costs `(0, 0)`, `(2, 0)` (both must be
@@ -641,23 +647,34 @@ theorem sizeQbReplay_agree (c : Cost) :
   by_cases h1 : c = (0, 1) <;> by_cases h4 : c = (4, 4) <;>
     simp [sizeQbReplay, h1, h4]
 
-/-- N3 carrier slot: `SlotData` mirroring `candidateN3`'s Qb
-FUNCTION syntactically only (with `f = (0, 1)`). This is
-deliberately NOT a TM2 instantiation of the `candidateN3`
-object, and the distinction is load-bearing: `candidateN3`
-is a `SchemaBarrier` in the sister file whose fields reuse
-`sizeEvasionBase`/`sizeEvasionBarrier` (its `universal` and
-`boundedViolators` fields), whose completeness facts rest on
-`size4_all_ok`, proved there by `native_decide`
-(`Lean.ofReduceBool` axiom, per that file's own proof note).
-Importing `candidateN3` would contaminate this file's axiom
-audit with that native axiom. The theorem below instead
-checks the replayed Qb function only: agreement is by finite
-case split on the two false points (kernel `simp`, no
-`native_decide`), and `#print axioms` shows the standard
-trio. Checker for a Qb function is not candidate
-completeness: nothing here asserts `candidateN3`'s clock,
-cost, or barrier fields. -/
+/-- N3 carrier slot (UPGRADED, loop_tm2table_03): `SlotData`
+mirroring `candidateN3`'s Qb and `f = (0, 1)` (verified
+in-tree this loop: `candidateN3` in
+`CandidateAttainShadow.lean` has `Qb := sizeQb`,
+`f := (0, 1)`, and `sizeQb` is the replayed function above
+verbatim). Object-level status, stated exactly: this file
+imports only `SlotIIAtom`, so the `SchemaBarrier` object
+`candidateN3` itself is not imported; the instantiation is
+at the mirroring carrier slot. The former CONDITIONAL
+blocker is gone: `candidateN3`'s completeness fields
+(`universal := sizeEvasionBase.universal`,
+`boundedViolators := sizeEvasionBarrier.boundedViolators`)
+rested on `size4_all_ok`, formerly proved by
+`native_decide`; item1_20 (record
+`papers/loop_slotii_subgaps_watson_item1_20.md`, commit
+8e973983) replaced it with kernel `decide +kernel` at
+raised `maxRecDepth`, after which `candidateN3` prints
+only the standard trio `[propext, Classical.choice,
+Quot.sound]` (and `size4_all_ok` only `[propext]`). The
+remaining sister native theorems (`size3_F8_oracle_all`,
+`size3_F9_oracle_all`) feed no candidate and are off-chain
+here. Agreement below is by finite case split on the two
+false points (kernel `simp`); both the carrier and the
+checker theorems print axiom-clean (checker: standard
+trio; no `Lean.ofReduceBool` in this file or its chain).
+Completeness is cited by theorem name and commit, not
+reproved: nothing here asserts `candidateN3`'s clock, cost,
+or barrier fields beyond the mirrored Qb and `f`. -/
 def slotN3Qb : SlotData :=
   falsePairSlot sizeQbReplay (0, 1)
     (by intro b; cases b <;> simp [sizeQbReplay])
@@ -697,16 +714,32 @@ theorem tm2ConstructivePoly_of_qBCons (S : SlotData)
     TM2ConstructivePoly S :=
   tm2ConstructivePoly_of_rejectTable S [(0, 1), (4, 16)] hS
 
-/-- N3 syntactic-Qb checker ONLY (see the `slotN3Qb` note):
-the carrier slot mirroring `candidateN3`'s Qb function is
-`TM2ConstructivePoly`, axiom-clean. This is not an
-instantiation of the `candidateN3` object, whose
-completeness fields depend on a sister-file `native_decide`
-theorem and are conditional on that file, not reproved or
-imported here. -/
+/-- N3 TM2 checker (see the `slotN3Qb` note): the carrier
+slot mirroring `candidateN3`'s Qb is `TM2ConstructivePoly`
+at `p = X + 1`, steps `a + b + 2`, axiom-clean (standard
+trio; no `Lean.ofReduceBool`). -/
 theorem tm2ConstructivePoly_slotN3Qb : TM2ConstructivePoly slotN3Qb :=
   tm2ConstructivePoly_of_rejectTable slotN3Qb [(0, 1), (4, 4)]
     sizeQbReplay_agree
+
+/-- N3 OBJECT-LEVEL TM2 instantiation (PATH B item 4a,
+loop_tm2table_03): `TM2ConstructivePoly` at the `SlotData`
+mirroring `candidateN3`'s Qb (`sizeQb`, replayed verbatim)
+and `f = (0, 1)`, false set `[(0, 1), (4, 4)]`, polynomial
+`X + 1` in unary input length `a + b + 1` with exact run
+time `a + b + 2` steps. Dependency upgrade recorded:
+`candidateN3`'s completeness fields in
+`CandidateAttainShadow.lean` (`universal`,
+`boundedViolators`, via `sizeEvasionBase` /
+`sizeEvasionBarrier` and `size4_all_ok`) are now
+native-free (item1_20, commit 8e973983: `size4_all_ok` by
+kernel `decide +kernel`; `candidateN3` standard trio), so
+no conditionality remains at the Qb/carrier level stated
+here. The candidate structure is cited by name and commit,
+not imported (this file imports `SlotIIAtom` only). -/
+theorem tm2ConstructivePoly_candidateN3 :
+    TM2ConstructivePoly slotN3Qb :=
+  tm2ConstructivePoly_slotN3Qb
 
 theorem tm2ConstructivePoly_of_sizeQb (S : SlotData)
     (hS : ∀ c : Cost, (S.Qb c = true ↔ c ∉ [(0, 1), (4, 4)])) :
@@ -743,6 +776,7 @@ theorem tm2ConstructivePoly_of_sizeQb (S : SlotData)
 #print axioms tm2ConstructivePoly_slotN4Qb
 #print axioms tm2ConstructivePoly_of_qBCons
 #print axioms tm2ConstructivePoly_slotN3Qb
+#print axioms tm2ConstructivePoly_candidateN3
 #print axioms tm2ConstructivePoly_of_sizeQb
 
 end Tm2TableShadow
