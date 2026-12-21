@@ -60,8 +60,14 @@ actual out0Val + prec exact intermediate sequences,
 `rfindNest_eval_eq`, `stopIdx_rfindNest_zero`,
 `EBexactStep_rfindNest_le`, `EBexact2Step_rfindNest_le`,
 `EBexact2_sqCode_le`, `EBexact2_comp_witness_lt_altQ`,
-`eval_empty_le_EBexact2`, `tmCost_empty_le_EBexact2`), all
-kernel;
+`eval_empty_le_EBexact2`, `tmCost_empty_le_EBexact2`), including
+the loop_collapse_12 closed forms (`out0Val_eq_match`,
+`stopIdx_le_sqrt_rfind`, `rankR_straight_zero`,
+`Bnd_straight_eq`, `EBexactStep_straight_le`,
+`EBexact2Step_rfind_straight_le`, `EBexact2Step_prec_le`,
+`EBexact2Step_prec_query_ge`, `EBexact2_comp_prec_tower_lower`,
+`tmCost_prec_tower_guard_fail`, `EBexact2Step_prec_tower_ge`),
+all kernel;
 `phiF_lt_altQ` uses a disclosed
 `set_option maxHeartbeats 400000`. This matches the disclosure
 pattern of CombinedClockShadow.
@@ -5943,6 +5949,221 @@ theorem tmCost_empty_le_EBexact2 (F : Nat) (c : OCode) (x q : Nat)
     exact eval_empty_le_EBexact2 F c x y q he
 
 
+
+/-! ## EBexact2 closed forms and tower instances (loop_collapse_12)
+
+`out0Val_eq_match`: out0Val is the OEvalnQ value on
+success and x on failure (via evalB_eq_OEvalnQ).
+`stopIdx_le_sqrt_rfind`: stopIdx cf x F <= sqrt F
+(rfind_out_le_sqrt on success, 0 on failure).
+Per-constructor closed forms for EBexact2Step:
+straight <= codeSize (loop_11), rfind' of straight
+<= (sqrt(F+1)+1)*codeSize cf (sum of <=sqrt+1 terms each
+<= size, via EBexactStep_straight_le with Bnd on
+straight codes = codeSize since ranks vanish), prec
+cf-copy factor (snd x + 1) <= sqrt x + 1
+(EBexact2Step_prec_le). Tower instance: EBexact2Step
+(prec query query) at pair t t is >= t+1 (cf copies),
+and EBexact2 of comp (prec query query) (sqCode (k+1))
+at fuel sqVal(k+1)+1 is >= sqVal k + 2 (bound-form
+growth at tower inputs), while the actual evaluation
+at a guard-failing tower input has tmCost (F,0)
+(kernel instance at fuel 4): bound-form explosion at
+failed trajectories, not saturation. -/
+
+theorem out0Val_eq_match (c : OCode) (x F : Nat) :
+    out0Val c x F = match OEvalnQ (fun _ => false) F c x with
+      | some (y, _) => y
+      | none => x := by
+  unfold out0Val
+  rw [evalB_eq_OEvalnQ (fun _ => false) (F + codeSize c + 1) F c x (by omega)]
+
+theorem stopIdx_le_sqrt_rfind (cf : OCode) (x F : Nat) :
+    stopIdx cf x F ≤ Nat.sqrt F := by
+  obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+    ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+  cases hev : OEvalnQ (fun _ => false) F (.rfind' cf) (Nat.pair a m) with
+  | none =>
+    have h0 : stopIdx cf (Nat.pair a m) F = 0 := by simp [stopIdx, hev]
+    rw [h0]
+    exact Nat.zero_le _
+  | some p =>
+    obtain ⟨y, q⟩ := p
+    have hy := rfind_out_le_sqrt (fun _ => false) F cf a m y q hev
+    have hun2 : (Nat.pair a m).unpair.2 = m := by rw [Nat.unpair_pair]
+    have h1 : stopIdx cf (Nat.pair a m) F = y - m := by
+      simp [stopIdx, hev, hun2]
+    rw [h1]
+    omega
+
+theorem rankR_straight_zero : ∀ (cf : OCode), straightB cf = true →
+    rankR cf = 0 ∧ rankP cf = 0 := by
+  intro cf
+  induction cf with
+  | zero => intro _; exact ⟨rfl, rfl⟩
+  | succ => intro _; exact ⟨rfl, rfl⟩
+  | left => intro _; exact ⟨rfl, rfl⟩
+  | right => intro _; exact ⟨rfl, rfl⟩
+  | query => intro _; exact ⟨rfl, rfl⟩
+  | pair cf cg ihf ihg =>
+    intro hst
+    simp only [straightB, Bool.and_eq_true] at hst
+    obtain ⟨h1, h2⟩ := ihf hst.1
+    obtain ⟨h3, h4⟩ := ihg hst.2
+    simp [rankR, rankP, h1, h2, h3, h4]
+  | comp cf cg ihf ihg =>
+    intro hst
+    simp only [straightB, Bool.and_eq_true] at hst
+    obtain ⟨h1, h2⟩ := ihf hst.1
+    obtain ⟨h3, h4⟩ := ihg hst.2
+    simp [rankR, rankP, h1, h2, h3, h4]
+  | prec cf cg _ _ =>
+    intro hst
+    simp [straightB] at hst
+  | rfind' cf _ =>
+    intro hst
+    simp [straightB] at hst
+
+theorem Bnd_straight_eq (cf : OCode) (hst : straightB cf = true) (F : Nat) :
+    Bnd cf F = codeSize cf := by
+  obtain ⟨h1, h2⟩ := rankR_straight_zero cf hst
+  simp [Bnd, h1, h2]
+
+theorem EBexactStep_straight_le : ∀ (cf : OCode), straightB cf = true →
+    ∀ (prev : OCode → Nat → Nat) (F z : Nat),
+      EBexactStep prev F cf z ≤ codeSize cf := by
+  intro cf
+  induction cf with
+  | zero =>
+    intro _ prev F z
+    exact le_of_eq (EBexactStep_leaf prev F z).1
+  | succ =>
+    intro _ prev F z
+    exact le_of_eq (EBexactStep_leaf prev F z).2.1
+  | left =>
+    intro _ prev F z
+    exact le_of_eq (EBexactStep_leaf prev F z).2.2.1
+  | right =>
+    intro _ prev F z
+    exact le_of_eq (EBexactStep_leaf prev F z).2.2.2.1
+  | query =>
+    intro _ prev F z
+    exact le_of_eq (EBexactStep_leaf prev F z).2.2.2.2
+  | pair cf cg ihf ihg =>
+    intro hst prev F z
+    simp only [straightB, Bool.and_eq_true] at hst
+    rw [EBexactStep_pair]
+    have h1 := ihf hst.1 prev F z
+    have h2 := ihg hst.2 prev F z
+    have hsize : codeSize (.pair cf cg) = 1 + codeSize cf + codeSize cg := rfl
+    omega
+  | comp cf cg ihf ihg =>
+    intro hst prev F z
+    simp only [straightB, Bool.and_eq_true] at hst
+    rw [EBexactStep_comp]
+    have h1 := ihg hst.2 prev F z
+    have hmin : min (EBSumOfC (EBexactStep prev F cf) (vBoundU (F + 1) cg z))
+        (Bnd cf (F + 1)) ≤ codeSize cf :=
+      le_trans (Nat.min_le_right _ _) (le_of_eq (Bnd_straight_eq cf hst.1 (F + 1)))
+    have hsize : codeSize (.comp cf cg) = 1 + codeSize cf + codeSize cg := rfl
+    omega
+  | prec cf cg _ _ =>
+    intro hst
+    simp [straightB] at hst
+  | rfind' cf _ =>
+    intro hst
+    simp [straightB] at hst
+
+theorem EBexact2Step_rfind_straight_le (cf : OCode) (hst : straightB cf = true)
+    (prev : OCode → Nat → Nat) (F x : Nat) :
+    EBexact2Step prev F (.rfind' cf) x
+      ≤ (Nat.sqrt (F + 1) + 1) * codeSize cf := by
+  rw [EBexact2Step_rfind]
+  refine le_trans (EBSumOfC_le (fun z _ =>
+    EBexactStep_straight_le cf hst (EBexact F) F _)) ?_
+  refine Nat.mul_le_mul_right _ ?_
+  have hstop := stopIdx_le_sqrt_rfind cf x (F + 1)
+  omega
+
+/-- Prec cf-copy factor closed form: (snd x + 1) copies,
+with snd x <= sqrt x (snd_unpair_le_sqrt_local). -/
+theorem EBexact2Step_prec_le (prev : OCode → Nat → Nat) (F : Nat)
+    (cf cg : OCode) (x : Nat) :
+    EBexact2Step prev F (.prec cf cg) x
+      ≤ (Nat.sqrt x + 1) * EBexact2Step prev F cf x.unpair.1
+        + EBSumOfC (fun j => EBexact2Step prev F cg
+            (Nat.pair x.unpair.1
+              (Nat.pair j (out0Val (.prec cf cg) (Nat.pair x.unpair.1 j) F))))
+            (x.unpair.2 - 1)
+        + prev (.prec cf cg) (Nat.pair x.unpair.1 (x.unpair.2 - 1)) := by
+  rw [EBexact2Step_prec]
+  refine Nat.add_le_add (Nat.add_le_add ?_ le_rfl) le_rfl
+  refine Nat.mul_le_mul_right _ ?_
+  have hsnd := snd_unpair_le_sqrt_local x
+  omega
+
+/-- Tower lower bound: EBexact2Step (prec query query)
+at pair t t is at least t+1 (cf copies at fst). -/
+theorem EBexact2Step_prec_query_ge (prev : OCode → Nat → Nat) (F t : Nat) :
+    t + 1 ≤ EBexact2Step prev F (.prec .query .query) (Nat.pair t t) := by
+  have hun1 : (Nat.pair t t).unpair.1 = t := by rw [Nat.unpair_pair]
+  have hun2 : (Nat.pair t t).unpair.2 = t := by rw [Nat.unpair_pair]
+  rw [EBexact2Step_prec, hun1, hun2, (EBexact2Step_leaf prev F t).2.2.2.2]
+  omega
+
+theorem EBexact2_comp_prec_tower_lower : ∀ k,
+    sqVal k + 2 ≤ EBexact2 (sqVal (k + 1) + 1)
+      (.comp (.prec .query .query) (sqCode (k + 1))) 0 := by
+  intro k
+  have hout : out0Val (sqCode (k + 1)) 0 (sqVal (k + 1) + 1)
+      = Nat.pair (sqVal k + 1) (sqVal k + 1) := by
+    have h1 : sqVal (k + 1)
+        = out0Val (sqCode (k + 1)) 0 (sqVal (k + 1) + 1) :=
+      out0Val_spec (sqCode (k + 1)) 0 (sqVal (k + 1) + 1) (sqVal (k + 1)) 0
+        (sqCode_eval (k + 1) (sqVal (k + 1) + 1) (le_refl _))
+    rw [sqVal_pair] at h1
+    exact h1.symm
+  calc sqVal k + 2
+      ≤ EBexact2Step (EBexact2 (sqVal (k + 1))) (sqVal (k + 1))
+          (.prec .query .query) (Nat.pair (sqVal k + 1) (sqVal k + 1)) :=
+        EBexact2Step_prec_query_ge _ _ _
+    _ = EBexact2Step (EBexact2 (sqVal (k + 1))) (sqVal (k + 1))
+          (.prec .query .query) (out0Val (sqCode (k + 1)) 0 (sqVal (k + 1) + 1)) := by
+        rw [hout]
+    _ ≤ EBexact2Step (EBexact2 (sqVal (k + 1))) (sqVal (k + 1)) (sqCode (k + 1)) 0
+          + EBexact2Step (EBexact2 (sqVal (k + 1))) (sqVal (k + 1))
+              (.prec .query .query) (out0Val (sqCode (k + 1)) 0 (sqVal (k + 1) + 1)) :=
+        Nat.le_add_left _ _
+    _ = EBexact2 (sqVal (k + 1) + 1) (.comp (.prec .query .query) (sqCode (k + 1))) 0 := by
+        rw [EBexact2_succ, EBexact2Step_comp]
+
+/-- Actual evaluation at a guard-failing tower input:
+prec at 8 with fuel 4 fails immediately, tmCost (4,0),
+while EBexact2Step (prec query query) at 8 is >= 3. -/
+theorem tmCost_prec_tower_guard_fail :
+    tmCost (fun _ => false) 4
+      (.comp (.prec .query .query) (.pair (.comp .succ .succ) (.comp .succ .succ))) 0
+      = (4, 0) := by
+  have hp22 : Nat.pair 2 2 = 8 := by rw [pair_eq_local]; norm_num
+  have hcg : OEvalnQ (fun _ => false) 4
+      (.pair (.comp .succ .succ) (.comp .succ .succ)) 0 = some (8, 0) := by
+    simp [OEvalnQ, hp22]
+  have hprec : OEvalnQ (fun _ => false) 4 (.prec .query .query) 8 = none :=
+    OEvalnQ_none_of_gt (fun _ => false) 3 (.prec .query .query) 8 (by norm_num)
+  have hcomp : OEvalnQ (fun _ => false) 4
+      (.comp (.prec .query .query) (.pair (.comp .succ .succ) (.comp .succ .succ))) 0
+      = none := by
+    have hg0 : (0 : Nat) ≤ 3 := by norm_num
+    simp [OEvalnQ, hg0, hcg, hprec]
+  simp [tmCost, hcomp]
+
+theorem EBexact2Step_prec_tower_ge (prev : OCode → Nat → Nat) (F : Nat) :
+    3 ≤ EBexact2Step prev F (.prec .query .query) 8 := by
+  have hp22 : Nat.pair 2 2 = 8 := by rw [pair_eq_local]; norm_num
+  have h := EBexact2Step_prec_query_ge prev F 2
+  rwa [hp22] at h
+
+
 #print axioms prodK16_oracle
 #print axioms prodK16_oracleAttains
 #print axioms prodK24_oracle
@@ -6031,6 +6252,13 @@ theorem tmCost_empty_le_EBexact2 (F : Nat) (c : OCode) (x q : Nat)
 #print axioms eval_empty_le_EBexact2
 #print axioms tmCost_empty_le_EBexact2
 #print axioms EBexact2Step_mono_prev
+
+#print axioms out0Val_eq_match
+#print axioms stopIdx_le_sqrt_rfind
+#print axioms EBexact2Step_rfind_straight_le
+#print axioms EBexact2Step_prec_le
+#print axioms EBexact2_comp_prec_tower_lower
+#print axioms tmCost_prec_tower_guard_fail
 
 end BothCollapseShadow
 
