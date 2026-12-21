@@ -451,6 +451,182 @@ theorem tm2ConstructivePoly_le (S : SlotData)
     · have hp : ¬ c.1 ≤ c.2 := fun h => hq ((hS c).mpr h)
       simp [hq, hp]
 
+/-! ## Increment 04: CONDITIONAL TM2-to-OCode bridge
+
+`TM2SimByOCode` is a named hypothesis (CONDITIONAL, owed by the
+simulation room): the TM2 machine's halted unary-encoding behavior is
+simulated by an OCode checker at polynomial fuel in `c.1 + c.2`. The
+bridge theorem composes any `TM2ConstructivePoly` exhibit (increment 03
+predicate) with such a simulation hypothesis. The hypothesis is
+instantiated here for one machine (`checkerTM2`, zero-pair property);
+the general instantiation for arbitrary machines/codes remains owed. -/
+
+/-- CONDITIONAL hypothesis (named, not proved in general): `tm` on unary
+encodings is simulated by an OCode checker at polynomial fuel, verdict
+`z` on the output stack corresponding to output `0`. -/
+def TM2SimByOCode (tm : Turing.BoolOracleFinTM2)
+    (enc : Cost → List (tm.Γ tm.k₀)) (z : tm.Γ tm.k₁) : Prop :=
+  ∃ (chk : OCode) (q : Polynomial Nat),
+    ∀ (c : Cost) (cfg : tm.Cfg) (t : Nat),
+      tm2Run tm (fun _ => false) t (tm.initList (enc c)) = some cfg →
+      cfg.1 = none →
+      ∃ (out qq : Nat),
+        OEvalnQ (fun _ => false) (q.eval (c.1 + c.2)) chk (Nat.pair c.1 c.2)
+          = some (out, qq) ∧
+        (out = 0 ↔ cfg.stk tm.k₁ = [z])
+
+/-- CONDITIONAL bridge: a `TM2ConstructivePoly` exhibit plus simulations
+of every TM2 machine by OCode (hypothesis `hsim`, owed by the simulation
+room in general) yield `TMConstructivePoly`. The hypothesis is an
+explicit argument; nothing here claims it has been proved in general. -/
+theorem TMConstructivePoly.of_tm2_of_sim (S : SlotData)
+    (hTM : TM2ConstructivePoly S)
+    (hsim : ∀ (tm : Turing.BoolOracleFinTM2) (enc : Cost → List (tm.Γ tm.k₀))
+      (z : tm.Γ tm.k₁), TM2SimByOCode tm enc z) :
+    TMConstructivePoly S := by
+  obtain ⟨tm, p, enc, z, o, hz, hlen, hex⟩ := hTM
+  obtain ⟨chk, q, hsim'⟩ := hsim tm enc z
+  refine ⟨chk, q, fun c => ?_⟩
+  obtain ⟨cfg, t, ht_le, hrun, hstk, hhalt⟩ := hex c
+  obtain ⟨out, qq, heval, hiff⟩ := hsim' c cfg t hrun hhalt
+  refine ⟨out, qq, heval, ?_⟩
+  by_cases hq : S.Qb c = true
+  · have h1 : cfg.stk tm.k₁ = [z] := by rw [hstk]; simp [hq]
+    have hout0 : out = 0 := hiff.mpr h1
+    simp [hq, hout0]
+  · have h1 : cfg.stk tm.k₁ = [o] := by rw [hstk]; simp [hq]
+    have hne : cfg.stk tm.k₁ ≠ [z] := by
+      rw [h1]
+      intro hcon
+      have : o = z := List.singleton_inj.mp hcon
+      exact hz this.symm
+    have hout0 : out ≠ 0 := fun h => hne (hiff.mp h)
+    simp [hq, hout0]
+
+/-- Halted configurations are step-irreducible for `checkerTM2`. -/
+theorem checkerTM2_step_none_of_halted (cfg : checkerTM2.Cfg) (hcfg : cfg.1 = none) :
+    checkerTM2.step (fun _ => false) cfg = none := by
+  obtain ⟨l, v, S⟩ := cfg
+  cases l with
+  | none => rfl
+  | some l => simp at hcfg
+
+/-- Iterating the step function on `none` stays `none`. -/
+theorem tm2Run_iterate_none (tm : Turing.BoolOracleFinTM2) (O : List Bool → Bool) :
+    ∀ s : Nat, (fun oc => oc.bind (tm.step O))^[s] (none : Option tm.Cfg) = none := by
+  intro s
+  induction s with
+  | zero => rfl
+  | succ s ih => rw [Function.iterate_succ_apply', ih]; rfl
+
+/-- Positive fuel from a halted configuration runs to `none`, when halted
+configurations are step-irreducible. -/
+theorem tm2Run_none_of_halted {tm : Turing.BoolOracleFinTM2} {O : List Bool → Bool}
+    (hstep : ∀ cfg : tm.Cfg, cfg.1 = none → tm.step O cfg = none) :
+    ∀ (s : Nat) (cfg : tm.Cfg), s ≠ 0 → cfg.1 = none → tm2Run tm O s cfg = none := by
+  intro s cfg hs hcfg
+  cases s with
+  | zero => exact absurd rfl hs
+  | succ s =>
+    have h1 : tm2Run tm O (s + 1) cfg
+        = (fun oc => oc.bind (tm.step O))^[s]
+          ((fun oc => oc.bind (tm.step O)) (some cfg)) := by
+      simp only [tm2Run, Function.iterate_succ_apply]
+    rw [h1]
+    have h2 : (fun oc => oc.bind (tm.step O)) (some cfg) = none := by
+      simp [hstep cfg hcfg]
+    rw [h2]
+    exact tm2Run_iterate_none tm O s
+
+/-- Run concatenation: an `s`-step run followed by `t` more steps. -/
+theorem tm2Run_add_of_eq {tm : Turing.BoolOracleFinTM2} {O : List Bool → Bool}
+    {s t : Nat} {cfg0 cfg1 : tm.Cfg} (h : tm2Run tm O s cfg0 = some cfg1) :
+    tm2Run tm O (s + t) cfg0 = tm2Run tm O t cfg1 := by
+  simp only [tm2Run] at h ⊢
+  rw [add_comm s t, Function.iterate_add_apply, h]
+
+/-- Halt uniqueness for `tm2Run`: if `init` reaches the halted `halt` in
+`t0` steps and halted configurations are step-irreducible, then any
+halted configuration reachable from `init` is reached in exactly `t0`
+steps and equals `halt`. (Determinism of the step function plus
+irreducibility; no simulation-room compilation hypothesis needed.) -/
+theorem tm2Run_halt_unique {tm : Turing.BoolOracleFinTM2} {O : List Bool → Bool}
+    (hstep : ∀ cfg : tm.Cfg, cfg.1 = none → tm.step O cfg = none)
+    {init halt : tm.Cfg} {t0 : Nat}
+    (hsim : tm2Run tm O t0 init = some halt) (hhalt : halt.1 = none) :
+    ∀ {t : Nat} {cfg : tm.Cfg}, tm2Run tm O t init = some cfg → cfg.1 = none →
+      t = t0 ∧ cfg = halt := by
+  intro t cfg ht hcfg
+  rcases le_total t t0 with hle | hle
+  · have hsplit := tm2Run_add_of_eq ht (t := t0 - t)
+    have he : t + (t0 - t) = t0 := by omega
+    rw [he] at hsplit
+    rw [hsplit] at hsim
+    by_cases h0 : t0 - t = 0
+    · have ht0 : t = t0 := by omega
+      subst ht0
+      rw [h0] at hsim
+      have hsim' : cfg = halt := Option.some.inj hsim
+      exact ⟨rfl, hsim'⟩
+    · have hnone := tm2Run_none_of_halted hstep (t0 - t) cfg h0 hcfg
+      rw [hnone] at hsim
+      simp at hsim
+  · have hsplit := tm2Run_add_of_eq hsim (t := t - t0)
+    have he : t0 + (t - t0) = t := by omega
+    rw [he] at hsplit
+    rw [hsplit] at ht
+    by_cases h0 : t - t0 = 0
+    · have ht0 : t = t0 := by omega
+      subst ht0
+      rw [h0] at ht
+      have ht' : halt = cfg := Option.some.inj ht
+      exact ⟨rfl, ht'.symm⟩
+    · have hnone := tm2Run_none_of_halted hstep (t - t0) halt h0 hhalt
+      rw [hnone] at ht
+      simp at ht
+
+/-- Instance of the CONDITIONAL simulation hypothesis for `checkerTM2`
+(zero-pair property): the OCode simulation is `embed addCode` at the
+quartic fuel bound. Proved here by halt uniqueness over
+`tm2_checker_zeroPair`; this instance is unconditional. -/
+theorem tm2SimByOCode_checkerTM2 :
+    TM2SimByOCode checkerTM2
+      (fun c => List.replicate c.1 (1 : Fin 2) ++ [0] ++ List.replicate c.2 (1 : Fin 2))
+      ((0 : Fin 2) : checkerTM2.Γ checkerTM2.k₁) := by
+  refine ⟨OCode.embed addCode, (2 * (Polynomial.X + 1) ^ 2 + 1) ^ 2 + 1,
+    fun c cfg t hrun hhalt => ?_⟩
+  have huniq := tm2Run_halt_unique checkerTM2_step_none_of_halted
+    (halt := checkerTM2.haltList
+      [if c.1 = 0 ∧ c.2 = 0 then (0 : Fin 2) else (1 : Fin 2)])
+    (t0 := c.1 + c.2 + 2) (tm2_checker_zeroPair c.1 c.2) rfl hrun hhalt
+  obtain ⟨-, rfl⟩ := huniq
+  have hagree := embed_evalnQ_fst_eq_evaln
+    (((2 * (Polynomial.X + 1) ^ 2 + 1) ^ 2 + 1).eval (c.1 + c.2)) addCode
+    (Nat.pair c.1 c.2) (fun _ => false)
+  rw [evaln_addCode _ _ _ (pair_pair_add_lt_quartic c.1 c.2)] at hagree
+  obtain ⟨⟨out', qq⟩, hq, hout'⟩ := Option.map_eq_some_iff.mp hagree
+  have hout'eq : out' = c.1 + c.2 := hout'
+  subst hout'eq
+  refine ⟨c.1 + c.2, qq, hq, ?_⟩
+  constructor
+  · intro hsum
+    have hp : c.1 = 0 ∧ c.2 = 0 := ⟨by omega, by omega⟩
+    change (checkerTM2.haltList
+      [if c.1 = 0 ∧ c.2 = 0 then (0 : Fin 2) else (1 : Fin 2)]).stk checkerTM2.k₁
+      = [(0 : Fin 2)]
+    simp [Turing.BoolOracleFinTM2.haltList, checkerTM2, hp]
+  · intro hstk
+    by_cases hp : c.1 = 0 ∧ c.2 = 0
+    · obtain ⟨h1, h2⟩ := hp
+      omega
+    · have hstk1 : (checkerTM2.haltList
+          [if c.1 = 0 ∧ c.2 = 0 then (0 : Fin 2) else (1 : Fin 2)]).stk
+          checkerTM2.k₁ = [(1 : Fin 2)] := by
+        simp [Turing.BoolOracleFinTM2.haltList, checkerTM2, hp]
+      rw [hstk1] at hstk
+      change [(1 : Fin 2)] = [(0 : Fin 2)] at hstk
+      simp at hstk
+
 end CheckerBridges
 
 #print axioms CheckerBridges.OCode.erase_embed
@@ -473,3 +649,9 @@ end CheckerBridges
 #print axioms CheckerBridges.tm2ConstructivePoly_zeroPair
 #print axioms CheckerBridges.tm2ConstructivePoly_eq
 #print axioms CheckerBridges.tm2ConstructivePoly_le
+#print axioms CheckerBridges.TMConstructivePoly.of_tm2_of_sim
+#print axioms CheckerBridges.checkerTM2_step_none_of_halted
+#print axioms CheckerBridges.tm2Run_none_of_halted
+#print axioms CheckerBridges.tm2Run_add_of_eq
+#print axioms CheckerBridges.tm2Run_halt_unique
+#print axioms CheckerBridges.tm2SimByOCode_checkerTM2
