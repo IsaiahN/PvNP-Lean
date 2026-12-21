@@ -14,8 +14,12 @@ not imported here), following its own attribution to
 `SlotIIAtom`. New material in this file: the `rank` measure and the
 universal query bound, the counterexample to the combined
 room's conjectured empty bound
-`q <= s + x + 2*floor(sqrt(x+1)) + 2`, and the finite gap points
-`(64,22)` at `clockSq1` and `(16,9)` at `clockSq0`.
+`q <= s + x + 2*floor(sqrt(x+1)) + 2`, the finite gap points
+`(64,22)` at `clockSq1` and `(16,9)` at `clockSq0`, and (loop
+sqbound_02) the square-root base bound `psi_bound` with its
+prec-iteration lemma, plus threshold-oracle gadget families
+`gadget2b_family_sq1/sq0` attaining about `k^2/2` queries at
+infinitely many squared clock values k = a^2+a+2 (kernel).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized):
 the native theorems are exactly:
@@ -1017,6 +1021,897 @@ theorem clockSq0_not_attainable' : ¬ AttainableBreakingClock clockSq0 := by
   obtain ⟨c, x, hκ, hcost⟩ := hA 16 9 sq0K16_oracleAttains
   exact sq0K16_empty_ne hκ hcost
 
+/-! ## Square-root base bound: iteration factors from the fuel guard
+
+`erank c` is `rank c` minus 1 for a top-level `prec`/`rfind'`
+code, else `rank c`. `fFac F c x` is the iteration factor of the
+top-level constructor at input `x` and fuel `F`: for `prec` it is
+`snd(unpair x) + 1` (the number of prec rounds), for `rfind'` it
+is `(sqrt F + 3) - snd(unpair x)` (an upper bound on remaining
+search steps: a successful step at index `j` needs
+`pair a j <= F`, hence `j <= sqrt F`), and 1 otherwise. The bound
+below is proved for every oracle: the iteration factors use only
+the fuel guard (`eval_succ_guard`, `sq_snd_le_pair`), not the
+oracle answers. It improves the base of `query_bound` from
+`F+1` to `sqrt F + 3`. At clock fuel `F = k^2` it reads
+`q <= codeSize c * (k+3)^(erank c) * fFac` with `fFac <= k+3`;
+the exponent `erank` is where an empty-specific improvement
+would have to collapse nested iteration (see loop_sqbound_02). -/
+
+theorem pair_eq (a b : Nat) :
+    Nat.pair a b = if a < b then b * b + a else a * a + a + b := rfl
+
+theorem sq_snd_le_pair (a b : Nat) : b * b ≤ Nat.pair a b := by
+  rw [pair_eq]
+  split_ifs with h
+  · omega
+  · have hba : b ≤ a := by omega
+    have hmono : b * b ≤ a * a := Nat.mul_le_mul hba hba
+    omega
+
+theorem sq_fst_le_pair (a b : Nat) : a * a ≤ Nat.pair a b := by
+  rw [pair_eq]
+  split_ifs with h
+  · have hab : a ≤ b := by omega
+    have hmono : a * a ≤ b * b := Nat.mul_le_mul hab hab
+    omega
+  · omega
+
+theorem snd_unpair_le_sqrt (x : Nat) : x.unpair.2 ≤ Nat.sqrt x := by
+  rw [Nat.le_sqrt]
+  have h := sq_snd_le_pair x.unpair.1 x.unpair.2
+  rw [Nat.pair_unpair] at h
+  exact h
+
+theorem fst_unpair_le_sqrt (x : Nat) : x.unpair.1 ≤ Nat.sqrt x := by
+  rw [Nat.le_sqrt]
+  have h := sq_fst_le_pair x.unpair.1 x.unpair.2
+  rw [Nat.pair_unpair] at h
+  exact h
+
+/-- A successful evaluation at fuel `F+1` has input at most `F`
+(the top fuel guard). -/
+theorem eval_succ_guard {O : Nat → Bool} {F : Nat} {c : OCode}
+    {z : Nat} {r : Nat × Nat} (h : OEvalnQ O (F + 1) c z = some r) :
+    z ≤ F := by
+  cases c <;> simp only [OEvalnQ] at h <;>
+    (by_cases hz : z ≤ F
+     · exact hz
+     · simp [hz] at h)
+
+def erank : OCode → Nat
+  | .zero => 0
+  | .succ => 0
+  | .left => 0
+  | .right => 0
+  | .query => 0
+  | .pair cf cg => max (rank cf) (rank cg)
+  | .comp cf cg => max (rank cf) (rank cg)
+  | .prec cf cg => max (rank cf) (rank cg)
+  | .rfind' cf => rank cf
+
+def fFac (F : Nat) : OCode → Nat → Nat
+  | .prec _ _, x => x.unpair.2 + 1
+  | .rfind' _, x => (Nat.sqrt F + 3) - x.unpair.2
+  | _, _ => 1
+
+theorem erank_le_rank (d : OCode) : erank d ≤ rank d := by
+  cases d <;> simp [erank, rank] <;> omega
+
+theorem fFac_le_sqrt_add_three (F : Nat) (c : OCode) (z : Nat)
+    (hz : z ≤ F) : fFac F c z ≤ Nat.sqrt F + 3 := by
+  have h1 : z.unpair.2 ≤ Nat.sqrt F :=
+    le_trans (snd_unpair_le_sqrt z) (Nat.sqrt_le_sqrt hz)
+  cases c <;> simp [fFac] <;> omega
+
+/-- Child factor bound: if `rank d <= E`, the Ψ-factor of `d` at
+fuel `F` and input `z <= F` is at most `codeSize d * (sqrt F+3)^E`. -/
+theorem psi_factor_le (F E : Nat) (d : OCode) (z : Nat) (hz : z ≤ F)
+    (hE : rank d ≤ E) :
+    codeSize d * (Nat.sqrt F + 3) ^ (erank d) * fFac F d z
+      ≤ codeSize d * (Nat.sqrt F + 3) ^ E := by
+  have hf : fFac F d z ≤ Nat.sqrt F + 3 :=
+    fFac_le_sqrt_add_three F d z hz
+  cases d with
+  | prec f g =>
+    have hE' : erank (.prec f g) + 1 ≤ E := by
+      simp [erank, rank] at hE ⊢
+      exact hE
+    calc codeSize (.prec f g) * (Nat.sqrt F + 3) ^ (erank (.prec f g))
+          * fFac F (.prec f g) z
+        ≤ codeSize (.prec f g) * (Nat.sqrt F + 3) ^ (erank (.prec f g))
+          * (Nat.sqrt F + 3) :=
+        Nat.mul_le_mul_left _ hf
+      _ = codeSize (.prec f g)
+          * (Nat.sqrt F + 3) ^ (erank (.prec f g) + 1) := by
+          rw [pow_succ]; ring
+      _ ≤ codeSize (.prec f g) * (Nat.sqrt F + 3) ^ E :=
+        Nat.mul_le_mul_left _
+          (Nat.pow_le_pow_right (by omega) hE')
+  | rfind' f =>
+    have hE' : erank (.rfind' f) + 1 ≤ E := by
+      simp [erank, rank] at hE ⊢
+      exact hE
+    calc codeSize (.rfind' f) * (Nat.sqrt F + 3) ^ (erank (.rfind' f))
+          * fFac F (.rfind' f) z
+        ≤ codeSize (.rfind' f) * (Nat.sqrt F + 3) ^ (erank (.rfind' f))
+          * (Nat.sqrt F + 3) :=
+        Nat.mul_le_mul_left _ hf
+      _ = codeSize (.rfind' f)
+          * (Nat.sqrt F + 3) ^ (erank (.rfind' f) + 1) := by
+          rw [pow_succ]; ring
+      _ ≤ codeSize (.rfind' f) * (Nat.sqrt F + 3) ^ E :=
+        Nat.mul_le_mul_left _
+          (Nat.pow_le_pow_right (by omega) hE')
+  | zero =>
+    simpa [codeSize, erank, fFac] using
+      Nat.one_le_pow E (Nat.sqrt F + 3) (by omega)
+  | succ =>
+    simpa [codeSize, erank, fFac] using
+      Nat.one_le_pow E (Nat.sqrt F + 3) (by omega)
+  | left =>
+    simpa [codeSize, erank, fFac] using
+      Nat.one_le_pow E (Nat.sqrt F + 3) (by omega)
+  | right =>
+    simpa [codeSize, erank, fFac] using
+      Nat.one_le_pow E (Nat.sqrt F + 3) (by omega)
+  | query =>
+    simpa [codeSize, erank, fFac] using
+      Nat.one_le_pow E (Nat.sqrt F + 3) (by omega)
+  | pair f g =>
+    have hf1 : fFac F (.pair f g) z = 1 := by simp [fFac]
+    have he : erank (.pair f g) ≤ E := by
+      simp [erank, rank] at hE ⊢
+      exact hE
+    calc codeSize (.pair f g) * (Nat.sqrt F + 3) ^ (erank (.pair f g))
+          * fFac F (.pair f g) z
+        = codeSize (.pair f g) * (Nat.sqrt F + 3) ^ (erank (.pair f g)) := by
+          rw [hf1]; ring
+      _ ≤ codeSize (.pair f g) * (Nat.sqrt F + 3) ^ E :=
+        Nat.mul_le_mul_left _
+          (Nat.pow_le_pow_right (by omega) he)
+  | comp f g =>
+    have hf1 : fFac F (.comp f g) z = 1 := by simp [fFac]
+    have he : erank (.comp f g) ≤ E := by
+      simp [erank, rank] at hE ⊢
+      exact hE
+    calc codeSize (.comp f g) * (Nat.sqrt F + 3) ^ (erank (.comp f g))
+          * fFac F (.comp f g) z
+        = codeSize (.comp f g) * (Nat.sqrt F + 3) ^ (erank (.comp f g)) := by
+          rw [hf1]; ring
+      _ ≤ codeSize (.comp f g) * (Nat.sqrt F + 3) ^ E :=
+        Nat.mul_le_mul_left _
+          (Nat.pow_le_pow_right (by omega) he)
+
+theorem psi_bound (O : Nat → Bool) :
+    ∀ (F : Nat) (c : OCode) (x y q : Nat),
+      OEvalnQ O F c x = some (y, q) →
+      q ≤ codeSize c * (Nat.sqrt F + 3) ^ (erank c) * fFac F c x := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x y q h
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    have hBmono : Nat.sqrt F + 3 ≤ Nat.sqrt (F + 1) + 3 :=
+      Nat.add_le_add_right (Nat.sqrt_le_sqrt (by omega)) 3
+    intro c
+    induction c with
+    | zero =>
+      intro x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp [codeSize, erank, fFac]
+    | succ =>
+      intro x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp [codeSize, erank, fFac]
+    | left =>
+      intro x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨-, rfl⟩ := h
+      simp [codeSize, erank, fFac]
+    | right =>
+      intro x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨-, rfl⟩ := h
+      simp [codeSize, erank, fFac]
+    | query =>
+      intro x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨-, rfl⟩ := h
+      simp [codeSize, erank, fFac]
+    | pair cf cg ihf ihg =>
+      intro x y q h
+      by_cases hx : x ≤ F
+      · cases hf : OEvalnQ O (F + 1) cf x with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          cases hg : OEvalnQ O (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨yf, qf⟩ := pf
+            obtain ⟨yg, qg⟩ := pg
+            simp [OEvalnQ, hx, hf, hg] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have h1 := ihf x yf qf hf
+            have h2 := ihg x yg qg hg
+            have h1' := le_trans h1
+              (psi_factor_le (F + 1) (max (rank cf) (rank cg)) cf x (by omega)
+                (Nat.le_max_left _ _))
+            have h2' := le_trans h2
+              (psi_factor_le (F + 1) (max (rank cf) (rank cg)) cg x (by omega)
+                (Nat.le_max_right _ _))
+            show qf + qg ≤ codeSize (.pair cf cg)
+              * (Nat.sqrt (F + 1) + 3) ^ (erank (.pair cf cg))
+              * fFac (F + 1) (.pair cf cg) x
+            simp only [codeSize, erank, fFac, Nat.mul_one]
+            calc qf + qg
+                ≤ codeSize cf * (Nat.sqrt (F + 1) + 3) ^ (max (rank cf) (rank cg))
+                  + codeSize cg
+                    * (Nat.sqrt (F + 1) + 3) ^ (max (rank cf) (rank cg)) :=
+                Nat.add_le_add h1' h2'
+              _ = (codeSize cf + codeSize cg)
+                  * (Nat.sqrt (F + 1) + 3) ^ (max (rank cf) (rank cg)) := by ring
+              _ ≤ (1 + codeSize cf + codeSize cg)
+                  * (Nat.sqrt (F + 1) + 3) ^ (max (rank cf) (rank cg)) :=
+                Nat.mul_le_mul_right _ (by omega)
+      · simp [OEvalnQ, hx] at h
+    | comp cf cg ihf ihg =>
+      intro x y q h
+      by_cases hx : x ≤ F
+      · cases hg : OEvalnQ O (F + 1) cg x with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ O (F + 1) cf yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hg, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have hyg : yg ≤ F := eval_succ_guard hf
+            have h1 := ihg x yg qg hg
+            have h2 := ihf yg yf qf hf
+            have h1' := le_trans h1
+              (psi_factor_le (F + 1) (max (rank cf) (rank cg)) cg x (by omega)
+                (Nat.le_max_right _ _))
+            have h2' := le_trans h2
+              (psi_factor_le (F + 1) (max (rank cf) (rank cg)) cf yg (by omega)
+                (Nat.le_max_left _ _))
+            show qg + qf ≤ codeSize (.comp cf cg)
+              * (Nat.sqrt (F + 1) + 3) ^ (erank (.comp cf cg))
+              * fFac (F + 1) (.comp cf cg) x
+            simp only [codeSize, erank, fFac, Nat.mul_one]
+            calc qg + qf
+                ≤ codeSize cg * (Nat.sqrt (F + 1) + 3) ^ (max (rank cf) (rank cg))
+                  + codeSize cf
+                    * (Nat.sqrt (F + 1) + 3) ^ (max (rank cf) (rank cg)) :=
+                Nat.add_le_add h1' h2'
+              _ = (codeSize cf + codeSize cg)
+                  * (Nat.sqrt (F + 1) + 3) ^ (max (rank cf) (rank cg)) := by ring
+              _ ≤ (1 + codeSize cf + codeSize cg)
+                  * (Nat.sqrt (F + 1) + 3) ^ (max (rank cf) (rank cg)) :=
+                Nat.mul_le_mul_right _ (by omega)
+      · simp [OEvalnQ, hx] at h
+    | prec cf cg ihf ihg =>
+      intro x y q h
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      by_cases hx : Nat.pair a m ≤ F
+      · cases m with
+        | zero =>
+          cases hf : OEvalnQ O (F + 1) cf a with
+          | none => simp [OEvalnQ, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have ha : a ≤ F := eval_succ_guard hf
+            have h1 := ihf a yf qf hf
+            have h1' := le_trans h1
+              (psi_factor_le (F + 1) (max (rank cf) (rank cg)) cf a (by omega)
+                (Nat.le_max_left _ _))
+            show qf ≤ codeSize (.prec cf cg)
+              * (Nat.sqrt (F + 1) + 3) ^ (erank (.prec cf cg))
+              * fFac (F + 1) (.prec cf cg) (Nat.pair a 0)
+            simp only [codeSize, erank, fFac, Nat.unpair_pair]
+            calc qf ≤ codeSize cf
+                  * (Nat.sqrt (F + 1) + 3) ^ (max (rank cf) (rank cg)) := h1'
+              _ ≤ (1 + codeSize cf + codeSize cg)
+                  * (Nat.sqrt (F + 1) + 3) ^ (max (rank cf) (rank cg))
+                  * (0 + 1) := by
+                  have hP : 0 ≤ (Nat.sqrt (F + 1) + 3)
+                      ^ (max (rank cf) (rank cg)) := Nat.zero_le _
+                  nlinarith [hP, Nat.zero_le (codeSize cf),
+                    Nat.zero_le (codeSize cg)]
+        | succ m =>
+          cases hf : OEvalnQ O (F + 1) cf a with
+          | none => simp [OEvalnQ, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qb⟩ := pf
+            cases hrec : OEvalnQ O F (.prec cf cg) (Nat.pair a m) with
+            | none => simp [OEvalnQ, hx, hf, hrec] at h
+            | some pr =>
+              obtain ⟨i, qi⟩ := pr
+              cases hg : OEvalnQ O (F + 1) cg
+                  (Nat.pair a (Nat.pair m i)) with
+              | none => simp [OEvalnQ, hx, hf, hrec, hg] at h
+              | some pg =>
+                obtain ⟨z, qz⟩ := pg
+                simp [OEvalnQ, hx, hf, hrec, hg] at h
+                obtain ⟨rfl, rfl⟩ := h
+                have ha : a ≤ F := eval_succ_guard hf
+                have hz : Nat.pair a (Nat.pair m i) ≤ F :=
+                  eval_succ_guard hg
+                have hqb := ihf a yf qb hf
+                have hqz := ihg _ z qz hg
+                have hqi := ihF (.prec cf cg) (Nat.pair a m) i qi hrec
+                have hqb' := le_trans hqb
+                  (psi_factor_le (F + 1) (max (rank cf) (rank cg)) cf a (by omega)
+                    (Nat.le_max_left _ _))
+                have hqz' := le_trans hqz
+                  (psi_factor_le (F + 1) (max (rank cf) (rank cg)) cg
+                    (Nat.pair a (Nat.pair m i)) (by omega) (Nat.le_max_right _ _))
+                have hqi' : qi ≤ (1 + codeSize cf + codeSize cg)
+                    * (Nat.sqrt (F + 1) + 3) ^ (max (rank cf) (rank cg))
+                    * (m + 1) := by
+                  have h1 : (Nat.sqrt F + 3) ^ (erank (.prec cf cg))
+                      ≤ (Nat.sqrt (F + 1) + 3)
+                        ^ (max (rank cf) (rank cg)) := by
+                    simp only [erank]
+                    exact Nat.pow_le_pow_left hBmono _
+                  have h2 : fFac F (.prec cf cg) (Nat.pair a m) = m + 1 := by
+                    simp [fFac, Nat.unpair_pair]
+                  calc qi ≤ codeSize (.prec cf cg)
+                        * (Nat.sqrt F + 3) ^ (erank (.prec cf cg))
+                        * fFac F (.prec cf cg) (Nat.pair a m) := hqi
+                    _ = (1 + codeSize cf + codeSize cg)
+                        * (Nat.sqrt F + 3) ^ (erank (.prec cf cg)) * (m + 1) := by
+                        rw [h2]; simp [codeSize]
+                    _ ≤ (1 + codeSize cf + codeSize cg)
+                        * (Nat.sqrt (F + 1) + 3)
+                          ^ (max (rank cf) (rank cg)) * (m + 1) := by
+                        apply Nat.mul_le_mul_right
+                        exact Nat.mul_le_mul_left _ h1
+                show qb + qi + qz ≤ codeSize (.prec cf cg)
+                  * (Nat.sqrt (F + 1) + 3) ^ (erank (.prec cf cg))
+                  * fFac (F + 1) (.prec cf cg) (Nat.pair a (m + 1))
+                simp only [codeSize, erank, fFac, Nat.unpair_pair]
+                nlinarith [hqb', hqz', hqi',
+                  Nat.zero_le ((Nat.sqrt (F + 1) + 3)
+                    ^ (max (rank cf) (rank cg)))]
+      · simp [OEvalnQ, hx] at h
+    | rfind' cf ihf =>
+      intro x y q h
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      by_cases hx : Nat.pair a m ≤ F
+      · have hmle : m ≤ Nat.sqrt F := by
+          rw [Nat.le_sqrt]
+          have hsq := sq_snd_le_pair a m
+          omega
+        cases hf : OEvalnQ O (F + 1) cf (Nat.pair a m) with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          obtain ⟨yv, qx⟩ := pf
+          have hqx := ihf _ yv qx hf
+          have hqx' := le_trans hqx
+            (psi_factor_le (F + 1) (rank cf) cf (Nat.pair a m) (by omega) le_rfl)
+          by_cases hy : yv = 0
+          · simp [OEvalnQ, hx, hf, hy] at h
+            obtain ⟨rfl, rfl⟩ := h
+            show qx ≤ codeSize (.rfind' cf)
+              * (Nat.sqrt (F + 1) + 3) ^ (erank (.rfind' cf))
+              * fFac (F + 1) (.rfind' cf) (Nat.pair a m)
+            simp only [codeSize, erank, fFac, Nat.unpair_pair]
+            have hm2 : m < Nat.sqrt (F + 1) + 3 := by
+              have hle := Nat.sqrt_le_sqrt (show F ≤ F + 1 by omega)
+              omega
+            calc qx ≤ codeSize cf
+                  * (Nat.sqrt (F + 1) + 3) ^ (rank cf) := hqx'
+              _ ≤ (1 + codeSize cf)
+                  * (Nat.sqrt (F + 1) + 3) ^ (rank cf) :=
+                Nat.mul_le_mul_right _ (by omega)
+              _ ≤ (1 + codeSize cf)
+                  * (Nat.sqrt (F + 1) + 3) ^ (rank cf)
+                  * ((Nat.sqrt (F + 1) + 3) - m) :=
+                Nat.le_mul_of_pos_right _ (by omega)
+          · cases hrec : OEvalnQ O F (.rfind' cf)
+                (Nat.pair a (m + 1)) with
+            | none => simp [OEvalnQ, hx, hf, hy, hrec] at h
+            | some pr =>
+              obtain ⟨res, qr⟩ := pr
+              simp [OEvalnQ, hx, hf, hy, hrec] at h
+              obtain ⟨rfl, rfl⟩ := h
+              have hqr := ihF (.rfind' cf) _ res qr hrec
+              have hqr' : qr ≤ (1 + codeSize cf)
+                  * (Nat.sqrt (F + 1) + 3) ^ (rank cf)
+                  * ((Nat.sqrt (F + 1) + 3) - (m + 1)) := by
+                have h1 : (Nat.sqrt F + 3) ^ (erank (.rfind' cf))
+                    ≤ (Nat.sqrt (F + 1) + 3) ^ (rank cf) := by
+                  simp only [erank]
+                  exact Nat.pow_le_pow_left hBmono _
+                have h2 : fFac F (.rfind' cf) (Nat.pair a (m + 1))
+                    ≤ (Nat.sqrt (F + 1) + 3) - (m + 1) := by
+                  simp only [fFac, Nat.unpair_pair]
+                  exact Nat.sub_le_sub_right hBmono _
+                calc qr ≤ codeSize (.rfind' cf)
+                      * (Nat.sqrt F + 3) ^ (erank (.rfind' cf))
+                      * fFac F (.rfind' cf) (Nat.pair a (m + 1)) := hqr
+                  _ = (1 + codeSize cf)
+                      * (Nat.sqrt F + 3) ^ (erank (.rfind' cf))
+                      * fFac F (.rfind' cf) (Nat.pair a (m + 1)) := by
+                      simp [codeSize]
+                  _ ≤ (1 + codeSize cf)
+                      * (Nat.sqrt (F + 1) + 3) ^ (rank cf)
+                      * ((Nat.sqrt (F + 1) + 3) - (m + 1)) := by
+                      apply Nat.mul_le_mul _ h2
+                      exact Nat.mul_le_mul_left _ h1
+              show qx + qr ≤ codeSize (.rfind' cf)
+                * (Nat.sqrt (F + 1) + 3) ^ (erank (.rfind' cf))
+                * fFac (F + 1) (.rfind' cf) (Nat.pair a m)
+              simp only [codeSize, erank, fFac, Nat.unpair_pair]
+              have hm2 : m < Nat.sqrt (F + 1) + 3 := by
+                have hle := Nat.sqrt_le_sqrt (show F ≤ F + 1 by omega)
+                omega
+              calc qx + qr ≤ codeSize cf
+                    * (Nat.sqrt (F + 1) + 3) ^ (rank cf)
+                    + (1 + codeSize cf)
+                      * (Nat.sqrt (F + 1) + 3) ^ (rank cf)
+                      * ((Nat.sqrt (F + 1) + 3) - (m + 1)) :=
+                  Nat.add_le_add hqx' hqr'
+                _ ≤ (1 + codeSize cf)
+                    * (Nat.sqrt (F + 1) + 3) ^ (rank cf)
+                    + (1 + codeSize cf)
+                      * (Nat.sqrt (F + 1) + 3) ^ (rank cf)
+                      * ((Nat.sqrt (F + 1) + 3) - (m + 1)) :=
+                  Nat.add_le_add_right
+                    (Nat.mul_le_mul_right _ (by omega)) _
+                _ = (1 + codeSize cf)
+                    * (Nat.sqrt (F + 1) + 3) ^ (rank cf)
+                    * (((Nat.sqrt (F + 1) + 3) - (m + 1)) + 1) := by ring
+                _ = (1 + codeSize cf)
+                    * (Nat.sqrt (F + 1) + 3) ^ (rank cf)
+                    * ((Nat.sqrt (F + 1) + 3) - m) := by
+                    congr 1
+                    omega
+      · simp [OEvalnQ, hx] at h
+
+/-- Clock form of the square-root bound, for any oracle. -/
+theorem psi_tmCost_bound (O : Nat → Bool) (F : Nat) (c : OCode)
+    (x q : Nat) (h : tmCost O F c x = (F, q)) :
+    q ≤ codeSize c * (Nat.sqrt F + 3) ^ (erank c) * fFac F c x := by
+  cases he : OEvalnQ O F c x with
+  | none =>
+    simp [tmCost, he] at h
+    omega
+  | some p =>
+    obtain ⟨y, q'⟩ := p
+    simp [tmCost, he] at h
+    obtain ⟨-, rfl⟩ := h
+    exact psi_bound O F c x y q he
+
+/-! ## Gadget family: nested rfind' search at threshold oracle
+
+Replayed with attribution from `CombinedClockShadow.lean`:
+`tmCost_guard`, `tmCost_pair_zero`, `padPair` and its two lemmas
+(pairing a code with `.zero` preserves `tmCost` exactly, at every
+fuel, input and oracle; size grows by 2 per layer).
+
+New material: the threshold-oracle evaluation of `rfind' query`
+(inner search stops at the first index whose pair exceeds the
+threshold), the two-level gadget
+`G2b = rfind' (comp right (rfind' query))` evaluated at inputs
+`pair 1 m`, and the resulting oracle gadget families at both
+squared clocks, for every `a >= 2` with `M = a^2 + a` and
+`k = M + 2`: query count `M(M+1)/2 + 1` at `clockSq1` (input 2)
+and `(M-1)M/2 + 1` at `clockSq0` (input 3), at clock value
+`k^2`, threshold `(M-2)^2 + 1`. The inner search at outer step
+`m <= M-1` stops at index `M-1` (whose second unpair component
+is `a ≠ 0`, so the outer search continues), and at step `M` it
+stops at `M` (second component 0, outer search stops). These are
+oracle-reach theorems only; no empty-side upper bound below
+these values is proved in this file. -/
+
+theorem tmCost_guard {k : Nat} {c : OCode} {x : Nat} (hx : k < x)
+    (O : Nat → Bool) :
+    tmCost O (k + 1) c x = (k + 1, 0) := by
+  have h : ¬ x ≤ k := by omega
+  cases c <;> simp [tmCost, OEvalnQ, h]
+
+theorem tmCost_pair_zero (O : Nat → Bool) (F : Nat) (c : OCode) (x : Nat) :
+    tmCost O F (.pair c .zero) x = tmCost O F c x := by
+  cases F with
+  | zero => simp [tmCost, OEvalnQ]
+  | succ k =>
+    by_cases hx : x ≤ k
+    · cases h : OEvalnQ O (k + 1) c x with
+      | none => simp [tmCost, OEvalnQ, hx, h]
+      | some r =>
+        obtain ⟨y, q⟩ := r
+        simp [tmCost, OEvalnQ, hx, h]
+    · have hg := tmCost_guard (O := O) (k := k) (c := c) (x := x) (by omega)
+      rw [hg]
+      simp [tmCost, OEvalnQ, hx]
+
+def padPair : OCode → Nat → OCode
+  | c, 0 => c
+  | c, k + 1 => .pair (padPair c k) .zero
+
+theorem padPair_size (c : OCode) :
+    ∀ k, codeSize (padPair c k) = codeSize c + 2 * k := by
+  intro k
+  induction k with
+  | zero => simp [padPair]
+  | succ k ih =>
+    simp [padPair, codeSize, ih]
+    omega
+
+theorem padPair_tmCost (O : Nat → Bool) (F : Nat) (c : OCode) (x : Nat) :
+    ∀ k, tmCost O F (padPair c k) x = tmCost O F c x := by
+  intro k
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    show tmCost O F (.pair (padPair c k) .zero) x = _
+    rw [tmCost_pair_zero, ih]
+
+/-- Inner search: `rfind' query` under the threshold oracle
+`fun n => decide (n <= T)` at input `pair a m` and fuel `F`
+stops at the first index `m + t` whose pair exceeds `T`,
+returning it with `t + 1` queries, provided every queried pair
+is within the fuel guard at its step. -/
+theorem rfind_query_threshold (T : Nat) :
+    ∀ (t F a m : Nat), t < F →
+      T < Nat.pair a (m + t) →
+      (∀ j < t, Nat.pair a (m + j) ≤ T) →
+      (∀ j ≤ t, Nat.pair a (m + j) ≤ F - j - 1) →
+      OEvalnQ (fun n => decide (n ≤ T)) F (.rfind' .query)
+        (Nat.pair a m) = some (m + t, t + 1) := by
+  intro t
+  induction t with
+  | zero =>
+    intro F a m hF hstop _ hguard
+    obtain ⟨f, rfl⟩ : ∃ f, F = f + 1 := ⟨F - 1, by omega⟩
+    have hg0 : Nat.pair a m ≤ f := by
+      have := hguard 0 (by omega)
+      simp at this
+      omega
+    have hT : ¬ Nat.pair a m ≤ T := by
+      have := hstop
+      simp at this
+      omega
+    simp [OEvalnQ, Nat.unpair_pair, hg0, hT]
+  | succ t ih =>
+    intro F a m hF hstop hbefore hguard
+    obtain ⟨f, rfl⟩ : ∃ f, F = f + 1 := ⟨F - 1, by omega⟩
+    have hg0 : Nat.pair a m ≤ f := by
+      have := hguard 0 (by omega)
+      simp at this
+      omega
+    have hT0 : Nat.pair a m ≤ T := by
+      have := hbefore 0 (by omega)
+      simpa using this
+    have hrec := ih f a (m + 1) (by omega)
+      (by
+        have h1 : m + 1 + t = m + (t + 1) := by ring
+        rw [h1]
+        exact hstop)
+      (by
+        intro j hj
+        have := hbefore (j + 1) (by omega)
+        have h1 : m + 1 + j = m + (j + 1) := by ring
+        rw [h1]
+        exact this)
+      (by
+        intro j hj
+        have hthis := hguard (j + 1) (by omega)
+        have h1 : m + 1 + j = m + (j + 1) := by ring
+        rw [h1]
+        have h2 : f + 1 - (j + 1) - 1 = f - j - 1 := by omega
+        rw [h2] at hthis
+        exact hthis)
+    simp [OEvalnQ, Nat.unpair_pair, hg0, hT0, hrec]
+    congr 1
+    omega
+
+/-- Pair values at first component 1 (used by the gadget):
+for `1 < j`, `pair 1 j = j^2 + 1`; in all cases `pair 1 j` is
+bounded by the displayed formula. -/
+theorem pair_one_lt (j : Nat) (hj : 1 < j) :
+    Nat.pair 1 j = j * j + 1 := by
+  rw [pair_eq]
+  simp [hj]
+
+theorem pair_one_le (j M : Nat) (hj : j ≤ M) (hM : 2 ≤ M) :
+    Nat.pair 1 j ≤ M * M + 1 := by
+  by_cases hj1 : 1 < j
+  · rw [pair_one_lt j hj1]
+    have hmono : j * j ≤ M * M := Nat.mul_le_mul hj hj
+    omega
+  · have hjle1 : j ≤ 1 := by omega
+    interval_cases j
+    · have h1 : Nat.pair 1 0 = 2 := rfl
+      rw [h1]
+      nlinarith [hM]
+    · have h1 : Nat.pair 1 1 = 3 := rfl
+      rw [h1]
+      nlinarith [hM]
+
+def gadget2b : OCode := .rfind' (.comp .right (.rfind' .query))
+
+theorem gadget2b_size : codeSize gadget2b = 5 := rfl
+
+
+/-- Outer two-level search. With `M = a^2 + a` (`a >= 2`),
+threshold `T = (M-2)^2 + 1`, fuel `g` at outer step `m` satisfying
+the guard inequalities below, the gadget at input `pair 1 m`
+returns `M` with `d(d+1)/2 + 1` queries, where `d = M - m`: the
+inner search stops at `M-1` (second unpair component `a ≠ 0`) for
+`m <= M-1`, and at `M` (second component 0) for `m = M`. -/
+theorem gadget2b_eval_from (a T M : Nat) (ha : 2 ≤ a)
+    (hM : M = a * a + a) (hT : T = (M - 2) * (M - 2) + 1) :
+    ∀ (d m g : Nat), m + d = M →
+      (∀ j, m ≤ j → j ≤ M → Nat.pair 1 j ≤ g - (j - m) - 1) →
+      OEvalnQ (fun n => decide (n ≤ T)) g gadget2b
+        (Nat.pair 1 m) = some (M, d * (d + 1) / 2 + 1) := by
+  have hM6 : 6 ≤ M := by
+    rw [hM]
+    nlinarith [ha]
+  have hpairM1 : Nat.pair 1 (M - 1) = (M - 1) * (M - 1) + 1 :=
+    pair_one_lt (M - 1) (by omega)
+  have hpairM : Nat.pair 1 M = M * M + 1 :=
+    pair_one_lt M (by omega)
+  have hunpairM1 : (M - 1).unpair.2 = a := by
+    have h1 : Nat.pair (a - 1) a = M - 1 := by
+      rw [pair_eq, hM]
+      have hlt : a - 1 < a := by omega
+      simp only [hlt, if_true]
+      omega
+    have h2 := Nat.unpair_pair (a - 1) a
+    rw [h1] at h2
+    have h3 : (M - 1).unpair = (a - 1, a) := h2
+    rw [h3]
+  have hunpairM : M.unpair.2 = 0 := by
+    have h1 : Nat.pair a 0 = M := by
+      rw [pair_eq, hM]
+      simp
+    have h2 := Nat.unpair_pair a 0
+    rw [h1] at h2
+    rw [h2]
+  intro d
+  induction d with
+  | zero =>
+    intro m g hm hguard
+    have hmM : m = M := by omega
+    subst m
+    have hg1 : 1 ≤ g := by
+      have h1 := hguard M le_rfl le_rfl
+      rw [hpairM] at h1
+      simp at h1
+      omega
+    obtain ⟨g', rfl⟩ : ∃ g', g = g' + 1 := ⟨g - 1, by omega⟩
+    have hinner : OEvalnQ (fun n => decide (n ≤ T)) (g' + 1)
+        (.rfind' .query) (Nat.pair 1 M) = some (M, 1) := by
+      have h := rfind_query_threshold T 0 (g' + 1) 1 M (by omega) (by
+        simp only [Nat.add_zero]
+        rw [hpairM, hT]
+        obtain ⟨n, rfl⟩ : ∃ n, M = n + 2 := ⟨M - 2, by omega⟩
+        simp only [Nat.add_sub_cancel]
+        nlinarith [Nat.zero_le n]) (by intro j hj; omega) (by
+        intro j hj
+        have hj0 : j = 0 := by omega
+        subst hj0
+        simp only [Nat.add_zero, Nat.sub_zero]
+        have h1 := hguard M le_rfl le_rfl
+        simp at h1 ⊢
+        omega)
+      simpa using h
+    have hgM : M ≤ g' := by
+      have h1 := hguard M le_rfl le_rfl
+      simp at h1
+      rw [hpairM] at h1
+      have hMM : M ≤ M * M := Nat.le_mul_of_pos_right _ (by omega)
+      omega
+    have hright : OEvalnQ (fun n => decide (n ≤ T)) (g' + 1)
+        .right M = some (0, 0) := by
+      simp [OEvalnQ, hgM, hunpairM]
+    have hgouter : Nat.pair 1 M ≤ g' := by
+      have h1 := hguard M le_rfl le_rfl
+      simp at h1
+      omega
+    simp [gadget2b, OEvalnQ, Nat.unpair_pair, hgouter, hinner, hright,
+      hunpairM, hgM]
+  | succ d ih =>
+    intro m g hm hguard
+    have hg1 : 1 ≤ g := by
+      have h1 := hguard (M - 1) (by omega) (by omega)
+      rw [hpairM1] at h1
+      have hidx : (M - 1) - m = d := by omega
+      rw [hidx] at h1
+      omega
+    obtain ⟨g', rfl⟩ : ∃ g', g = g' + 1 := ⟨g - 1, by omega⟩
+    have hinner : OEvalnQ (fun n => decide (n ≤ T)) (g' + 1)
+        (.rfind' .query) (Nat.pair 1 m) = some (M - 1, d + 1) := by
+      have h := rfind_query_threshold T d (g' + 1) 1 m (by
+        have h1 := hguard (M - 1) (by omega) (by omega)
+        rw [hpairM1] at h1
+        have hidx : (M - 1) - m = d := by omega
+        rw [hidx] at h1
+        omega) (by
+        have hidx : m + d = M - 1 := by omega
+        rw [hidx, hpairM1, hT]
+        obtain ⟨n, rfl⟩ : ∃ n, M = n + 2 := ⟨M - 2, by omega⟩
+        simp only [Nat.add_sub_cancel]
+        nlinarith [Nat.zero_le n, show 4 <= n by omega]) (by
+        intro j hj
+        have hjle : m + j ≤ M - 2 := by omega
+        have hle := pair_one_le (m + j) (M - 2) hjle (by omega)
+        rw [hT]
+        exact hle) (by
+        intro j hj
+        have h1 := hguard (m + j) (by omega) (by omega)
+        have hidx : (m + j) - m = j := by omega
+        rw [hidx] at h1
+        simpa using h1)
+      have hidx : m + d = M - 1 := by omega
+      rw [hidx] at h
+      simpa using h
+    have hgM : M - 1 ≤ g' := by
+      have h1 := hguard (M - 1) (by omega) (by omega)
+      rw [hpairM1] at h1
+      have hidx : (M - 1) - m = d := by omega
+      rw [hidx] at h1
+      have hMM : M - 1 ≤ (M - 1) * (M - 1) :=
+        Nat.le_mul_of_pos_right _ (by omega)
+      omega
+    have hright : OEvalnQ (fun n => decide (n ≤ T)) (g' + 1)
+        .right (M - 1) = some (a, 0) := by
+      simp [OEvalnQ, hgM, hunpairM1]
+    have hgouter : Nat.pair 1 m ≤ g' := by
+      have h1 := hguard m le_rfl (by omega)
+      simp at h1
+      omega
+    have hrec := ih (m + 1) g' (by omega) (by
+      intro j hj1 hj2
+      have h1 := hguard j (by omega) hj2
+      omega)
+    have hrec' : OEvalnQ (fun n => decide (n ≤ T)) g'
+        (.rfind' (.comp .right (.rfind' .query))) (Nat.pair 1 (m + 1))
+        = some (M, d * (d + 1) / 2 + 1) := hrec
+    have ha0 : a ≠ 0 := by omega
+    have hqeq : (d + 1) * (d + 2) / 2 + 1
+        = (d + 1) + (d * (d + 1) / 2 + 1) := by
+      have h1 : (d + 1) * (d + 2) = d * (d + 1) + 2 * (d + 1) := by ring
+      rw [h1, Nat.add_mul_div_left _ _ (by norm_num : 0 < 2)]
+      omega
+    simp [gadget2b, OEvalnQ, Nat.unpair_pair, hgouter, hinner, hright,
+      ha0, hrec', hqeq, hunpairM1, hgM]
+
+/-- Oracle gadget family at `clockSq1`: for every `a >= 2`, with
+`M = a^2 + a` and `k = M + 2`, the padded gadget at input 2 under
+the threshold `(M-2)^2 + 1` attains `M(M+1)/2 + 1` queries at
+clock value `k^2`. -/
+theorem gadget2b_family_sq1 (a : Nat) (ha : 2 ≤ a) :
+    OracleAttainsAt clockSq1 ((a * a + a + 2) ^ 2)
+      ((a * a + a) * (a * a + a + 1) / 2 + 1) := by
+  obtain ⟨M, hMdef⟩ : ∃ M, M = a * a + a := ⟨a * a + a, rfl⟩
+  have hM6 : 6 ≤ M := by
+    rw [hMdef]
+    nlinarith [ha]
+  obtain ⟨t, htM⟩ : ∃ t, M = 2 * t + 6 := by
+    have hev : Even (a * (a + 1)) := Nat.even_mul_succ_self a
+    obtain ⟨r, hr⟩ := hev
+    have hMeq : M = a * (a + 1) := by rw [hMdef]; ring
+    have hr2 : a * (a + 1) = 2 * r := by omega
+    have h6 : 6 ≤ a * (a + 1) := by nlinarith [ha]
+    exact ⟨r - 3, by rw [hMeq, hr2]; omega⟩
+  refine ⟨padPair gadget2b t, 2, fun n => decide (n ≤ (M - 2) * (M - 2) + 1),
+    ?_, ?_⟩
+  · show clockSq1 (padPair gadget2b t, 2) = (a * a + a + 2) ^ 2
+    rw [← hMdef]
+    simp [clockSq1, padPair_size, gadget2b_size]
+    congr 1
+    omega
+  · rw [← hMdef]
+    have heval : OEvalnQ (fun n => decide (n ≤ (M - 2) * (M - 2) + 1))
+        ((M + 2) ^ 2) gadget2b (Nat.pair 1 0)
+        = some (M, M * (M + 1) / 2 + 1) := by
+      have h := gadget2b_eval_from a ((M - 2) * (M - 2) + 1) M ha hMdef rfl
+        M 0 ((M + 2) ^ 2) (by omega) (by
+        intro j hj1 hj2
+        have hle := pair_one_le j M hj2 (by omega)
+        simp only [Nat.sub_zero]
+        have hexp : (M + 2) ^ 2 = M * M + 4 * M + 4 := by ring
+        rw [hexp]
+        omega)
+      simpa using h
+    have hpair102 : Nat.pair 1 0 = 2 := rfl
+    rw [hpair102] at heval
+    have htm : tmCost (fun n => decide (n ≤ (M - 2) * (M - 2) + 1))
+        ((M + 2) ^ 2) gadget2b 2 = ((M + 2) ^ 2, M * (M + 1) / 2 + 1) := by
+      simp [tmCost, heval]
+    rw [padPair_tmCost]
+    exact htm
+
+/-- Oracle gadget family at `clockSq0`: same padded gadget at
+input 3 (`pair 1 1`), attaining `(M-1)M/2 + 1` queries at clock
+value `(M+2)^2` where `M = a^2 + a`. -/
+theorem gadget2b_family_sq0 (a : Nat) (ha : 2 ≤ a) :
+    OracleAttainsAt clockSq0 ((a * a + a + 2) ^ 2)
+      ((a * a + a - 1) * (a * a + a) / 2 + 1) := by
+  obtain ⟨M, hMdef⟩ : ∃ M, M = a * a + a := ⟨a * a + a, rfl⟩
+  have hM6 : 6 ≤ M := by
+    rw [hMdef]
+    nlinarith [ha]
+  obtain ⟨t, htM⟩ : ∃ t, M = 2 * t + 6 := by
+    have hev : Even (a * (a + 1)) := Nat.even_mul_succ_self a
+    obtain ⟨r, hr⟩ := hev
+    have hMeq : M = a * (a + 1) := by rw [hMdef]; ring
+    have hr2 : a * (a + 1) = 2 * r := by omega
+    have h6 : 6 ≤ a * (a + 1) := by nlinarith [ha]
+    exact ⟨r - 3, by rw [hMeq, hr2]; omega⟩
+  refine ⟨padPair gadget2b t, 3, fun n => decide (n ≤ (M - 2) * (M - 2) + 1),
+    ?_, ?_⟩
+  · show clockSq0 (padPair gadget2b t, 3) = (a * a + a + 2) ^ 2
+    rw [← hMdef]
+    simp [clockSq0, padPair_size, gadget2b_size]
+    congr 1
+    omega
+  · rw [← hMdef]
+    have heval : OEvalnQ (fun n => decide (n ≤ (M - 2) * (M - 2) + 1))
+        ((M + 2) ^ 2) gadget2b (Nat.pair 1 1)
+        = some (M, (M - 1) * M / 2 + 1) := by
+      have h := gadget2b_eval_from a ((M - 2) * (M - 2) + 1) M ha hMdef rfl
+        (M - 1) 1 ((M + 2) ^ 2) (by omega) (by
+        intro j hj1 hj2
+        have hle := pair_one_le j M hj2 (by omega)
+        have hexp : (M + 2) ^ 2 = M * M + 4 * M + 4 := by ring
+        rw [hexp]
+        omega)
+      have hq : (M - 1) * ((M - 1) + 1) / 2 + 1 = (M - 1) * M / 2 + 1 := by
+        congr 1
+        rw [show (M - 1) + 1 = M by omega]
+      rw [hq] at h
+      exact h
+    have hpair113 : Nat.pair 1 1 = 3 := rfl
+    rw [hpair113] at heval
+    have htm : tmCost (fun n => decide (n ≤ (M - 2) * (M - 2) + 1))
+        ((M + 2) ^ 2) gadget2b 3 = ((M + 2) ^ 2, (M - 1) * M / 2 + 1) := by
+      simp [tmCost, heval]
+    rw [padPair_tmCost]
+    exact htm
+
+/-- Prec iteration bound (any oracle): a successful `prec`
+evaluation at fuel `F+1` with `m+1` rounds has `m <= sqrt (sqrt F)`.
+The last round evaluates `cg` at `pair a (pair m i)`, whose fuel
+guard gives `pair m i <= sqrt F`, and `m * m <= pair m i`. -/
+theorem prec_iter_le {O : Nat → Bool} {F : Nat} {cf cg : OCode}
+    {a m y q : Nat}
+    (h : OEvalnQ O (F + 1) (.prec cf cg) (Nat.pair a (m + 1))
+      = some (y, q)) :
+    m ≤ Nat.sqrt (Nat.sqrt F) := by
+  have hx : Nat.pair a (m + 1) ≤ F := eval_succ_guard h
+  cases hf : OEvalnQ O (F + 1) cf a with
+  | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+  | some pf =>
+    obtain ⟨yf, qb⟩ := pf
+    cases hrec : OEvalnQ O F (.prec cf cg) (Nat.pair a m) with
+    | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec] at h
+    | some pr =>
+      obtain ⟨i, qi⟩ := pr
+      cases hg : OEvalnQ O (F + 1) cg (Nat.pair a (Nat.pair m i)) with
+      | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+      | some pg =>
+        have hz : Nat.pair a (Nat.pair m i) ≤ F := eval_succ_guard hg
+        have h1 : Nat.pair m i * Nat.pair m i ≤ F :=
+          le_trans (sq_snd_le_pair a (Nat.pair m i)) hz
+        have h2 : Nat.pair m i ≤ Nat.sqrt F := Nat.le_sqrt.mpr h1
+        have h3 : m * m ≤ Nat.pair m i := sq_fst_le_pair m i
+        exact Nat.le_sqrt.mpr (le_trans h3 h2)
+
 #print axioms query_bound
 #print axioms tmCost_query_bound
 #print axioms conjBound_false_sq1
@@ -1027,5 +1922,12 @@ theorem clockSq0_not_attainable' : ¬ AttainableBreakingClock clockSq0 := by
 #print axioms sq0K16_table
 #print axioms sq0K16_gap
 #print axioms clockSq0_not_attainable'
+#print axioms psi_bound
+#print axioms psi_tmCost_bound
+#print axioms prec_iter_le
+#print axioms rfind_query_threshold
+#print axioms gadget2b_eval_from
+#print axioms gadget2b_family_sq1
+#print axioms gadget2b_family_sq0
 
 end SquaredBoundShadow
