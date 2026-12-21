@@ -2532,7 +2532,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - REFUTER before search: GQ-5 axis 2 SIGNATURE-GAP-NAMED; GQ-4 11 rows/0 inseparable; GQ-10 single scalar saving FORBIDDEN by TwoCurrencies 1493; physics "cost"=cos/currency refusals; an algorithm's arithmetic cost is not an act(.)/B(.) receipt for a PPT verifier; donor OUTSIDE-SOURCE SHAPE only.
 - FIFTH-FAILURE: distinct from GQ-6 library mining (term sweeps) - this tests named ALGORITHM+COST rows from a book whose subject is algorithms, never mined before.
 - SHADOW: algorithmic complexity != action price; degree bound != witness receipt; no claim imported.
-- Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Source: books2_text/realalg.txt (664p). Artifact: papers/room_bk1_realalg_complexity.md. no claim.
+- Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Source: books2_text/realalg.txt (664p). Artifact: papers/room_bk1_realalg_complexity.md. BANKED Run 1803: B NOT FOUND object-scoped + NOT SEARCHED-with-reason; best C_BR-Sample G3 FAIL (book cost != act/B receipt, scalar forbidden). no claim.
 
 ## ROOM BK-2 - Moriwaki Arakelov Geometry: arithmetic intersection + Green functions (slot vii)
 
@@ -2540,7 +2540,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - REFUTER before search: GQ-5 axis 3 gap; GQ-15 conductor FAILED; GQ-17 local heights FAILED (decomposition != boundary, finite support != keep/drop); Fig 12 :5-8 priced vs free bond; donor OUTSIDE-SOURCE SHAPE only.
 - FIFTH-FAILURE: distinct from GQ-17 (local height decomposition) - this tests ARITHMETIC INTERSECTION WITH A BOUNDARY CONDITION (Green function), a different mechanism.
 - SHADOW: a Green function boundary condition is not a keep/drop re-derivation pair; no claim imported.
-- Status: REGISTERED, OPEN, UNBANKED. Source: books2_text/arakelov_moriwaki.txt (298p). Artifact: papers/room_bk2_moriwaki_arakelov.md. no claim.
+- Status: REGISTERED, OPEN, UNBANKED. Source: books2_text/arakelov_moriwaki.txt (298p). Artifact: papers/room_bk2_moriwaki_arakelov.md. BANKED Run 1804: B NOT FOUND object-scoped + NOT SEARCHED-with-reason; boundary ZERO occurrences, infinity place-sum isomer of GQ-15/17 -> G3 collapse. no claim.
 
 ## ROOM BK-3 - Soule et al Lectures on Arakelov Geometry: intersection + Deligne pairing (slot vii)
 
@@ -2564,7 +2564,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - REFUTER before search: as BK-2; plus motivic zeta is a generating-function invariant, not a record/drop pair unless exhibited; donor OUTSIDE-SOURCE.
 - FIFTH-FAILURE: distinct from BK-2/BK-3/GQ-15/17 by object.
 - SHADOW: no claim imported.
-- Status: REGISTERED, OPEN, UNBANKED. Source: books2_text/motivic_zeta.txt (44p). Artifact: papers/room_bk5_motivic_zeta.md. no claim.
+- Status: REGISTERED, OPEN, UNBANKED. Source: books2_text/motivic_zeta.txt (44p). Artifact: papers/room_bk5_motivic_zeta.md. BANKED Run 1805: B NOT FOUND object-scoped + NOT SEARCHED-with-reason; MSK-double-dagger G3 HELD then 0/6. no claim.
 
 ## ROOM BK-6 - Halle-Nicaise Neron component series: component group + pole (slot vii)
 
@@ -2572,7 +2572,16 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - REFUTER before search: as BK-2; component count is a book currency unless a keep/drop pair is exhibited; donor OUTSIDE-SOURCE.
 - FIFTH-FAILURE: distinct from BK-5 (motivic zeta) and GQ-15 (conductor) by object.
 - SHADOW: no claim imported.
-- Status: REGISTERED, OPEN, UNBANKED. Source: books2_text/neron_component.txt (30p). Artifact: papers/room_bk6_neron_component.md. no claim.
+- Status: REGISTERED, OPEN, UNBANKED. Source: books2_text/neron_component.txt (30p). Artifact: papers/room_bk6_neron_component.md. BANKED Run 1806: B NOT FOUND object-scoped + NOT SEARCHED-with-reason; NCS-double-dagger G3 HELD, slot-vii 0/5, tuple 0/6. no claim.
+
+## ROOM AU-2 - junction requirement-card screen (AU map cited, file NOT committed)
+
+- DECIDES: take the ten named junctions of the unbanked other-writer artifact `papers/room_au_arrangement_interface_tests.md` (AU §5, derived from BANKED Runs 1563-1567) and screen each BEFORE any six-axis tuple work against the FOI requirement card (FOI blueprint Run 1552 / `room_ag_instrument_composition.md`: SHAPE(Q,f)'s eight slots + R3 = ONE proved universal property over ALL algorithms, fixed f violating at general grade, non-producing verifier, action currency, non-natural/non-relativizing). Outcomes A != B checkable: (A) at least one junction survives the screen as a DISTINCT testable object - neither the atom itself nor route-ceiling excluded nor a bare unfilled premise - with its required object named; (B) every junction collapses to (i) the R3 atom in disguise, (ii) a route-ceiling-excluded lower bound, or (iii) an unfilled premise - stamp NOT SEARCHED-with-reason with the three classes itemised. Do NOT fill tuple cells for a junction that fails the screen. SURVIVES only on a completed full tuple at general grade; no manufacture.
+- REFUTER before search: AU is UNBANKED and other-writer (cite its content as prior case only, NEVER commit its file); R-A2/R-A9 are route-ceiling excluded (worst-case lattice lower bounds); R-A4/R-A8 are the premise itself; the corridor's own Rooms AM/AN/AP/AQ/AR/AT already refused each single-piece version. FOI Run 1552 "MINT composes inside the closure and can never add an atom" (Fig 6 :21). Fig 9 :60 filters are not verdicts; Fig 12 :117 same atom different bond.
+- FIFTH-FAILURE DISTINCTNESS: distinct from AU (which scored ten arrangements under T1/T2/T3 and found no emergent bond) - this room's object is the REQUIREMENT CARD per junction, not the arrangement verdict; re-running T1/T2/T3 is a G3 fail. Distinct from GQ-8..17 (single-shape tests) - this is a screen of already-localized junctions.
+- PRE-REGISTRATION CHECKLIST (adopted as method): every future arrangement room must name its J1/J2 junctions and T3 killing attributes BEFORE search; this room applies that to AU's ten.
+- SHADOW: a junction map is a localization, not a supply; an AU reverser is named, not fired; no claim imported; route ceiling; two grades never merged.
+- Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Artifact: papers/room_au2_junction_screen.md. Source citation: AU §5 (unbanked, other-writer, not committed) + BANKED Runs 1552/1563-1567. no claim.
 
 ## Common rules (kept intact across all four rooms)
 
