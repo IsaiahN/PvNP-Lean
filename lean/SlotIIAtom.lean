@@ -3111,7 +3111,208 @@ theorem tmConstructivePoly_zeroPair (S : SlotData)
   rw [hS c]
   omega
 
-/-! ## 26. Translation extension: left/right/pair into the ToPartrec basis
+/-! ## 26. Translation extension: prec into the ToPartrec basis
+
+The superset translation below (§27) initially left `prec`
+translating to `none`. Mathlib's List basis already has
+a prec composite (Turing.ToPartrec.Code.prec, defined there via
+ix); this section proves its evaluation characterization against the
+Nat-basis prec semantics (precTrans_eval): from hypotheses that the
+step codes F/G agree with Nat codes cf/cg on singleton inputs,
+Code.prec F G on [m, a] returns the Nat primitive recursion. The
+proof mirrors Mathlib's exists_code prec case: a countdown/countup
+fix loop (precStepCode, precFixStepF) with completeness by induction
+on the countdown and soundness by PFun.fixInduction. The prec
+constructor of `translateCodeExt` (§27, edited in place) then compiles
+as Code.prec f (g after rearrangement) preceded by an input swap
+[pair a m] -> [m, a]; `rfind'` remains
+`none`, the named continuation
+of this route. -/
+
+def precStepCode (G : Turing.ToPartrec.Code) : Turing.ToPartrec.Code :=
+  .cons .tail <|
+    .cons .succ <|
+      .cons (.comp .pred .tail) <|
+        .cons (.comp G (.cons .id (.comp .tail .tail))) (.comp .tail (.comp .tail .tail))
+
+set_option backward.isDefEq.respectTransparency false in
+theorem precStepCode_eval {G : Turing.ToPartrec.Code} {cg : Nat.Partrec.Code}
+    (hG : ∀ k ih a, G.eval [k, ih, a]
+      = (Nat.Partrec.Code.eval cg (Nat.pair a (Nat.pair k ih))).map (fun m => [m]))
+    (up down acc a : Nat) :
+    (precStepCode G).eval [up, down, acc, a]
+      = (Nat.Partrec.Code.eval cg (Nat.pair a (Nat.pair up acc))).map
+          (fun z => [down, up + 1, down.pred, z, a]) := by
+  apply Part.ext
+  intro w
+  simp only [precStepCode, Turing.ToPartrec.Code.cons_eval,
+    Turing.ToPartrec.Code.comp_eval, Turing.ToPartrec.Code.tail_eval,
+    Turing.ToPartrec.Code.succ_eval, Turing.ToPartrec.Code.id_eval, Part.mem_map_iff,
+    Part.mem_some_iff, Part.pure_eq_some]
+  induction hcg : Nat.Partrec.Code.eval cg (Nat.pair a (Nat.pair up acc))
+      using Part.induction_on with
+  | hnone => simp [hcg, Part.bind_eq_bind, hG, Turing.ToPartrec.Code.pred_eval]
+  | hsome z => simp [hcg, Part.bind_eq_bind, hG, Turing.ToPartrec.Code.pred_eval, eq_comm]
+
+/-- The `PFun.fix` functional of `fix (precStepCode G)`. -/
+def precFixStepF (G : Turing.ToPartrec.Code) : List Nat → Part (List Nat ⊕ List Nat) :=
+  fun v => ((precStepCode G).eval v).map (fun w =>
+    if w.headI = 0 then Sum.inl w.tail else Sum.inr w.tail)
+
+set_option backward.isDefEq.respectTransparency false in
+theorem precTrans_eval {F G : Turing.ToPartrec.Code} {cf cg : Nat.Partrec.Code}
+    (hF : ∀ a, F.eval [a] = (Nat.Partrec.Code.eval cf a).map (fun m => [m]))
+    (hG : ∀ k ih a, G.eval [k, ih, a]
+      = (Nat.Partrec.Code.eval cg (Nat.pair a (Nat.pair k ih))).map (fun m => [m]))
+    (m a : Nat) :
+    (Turing.ToPartrec.Code.prec F G).eval [m, a]
+      = (Nat.Partrec.Code.eval (.prec cf cg) (Nat.pair a m)).map (fun x => [x]) := by
+  set Rec : Nat → Part Nat := fun k =>
+    Nat.rec (Nat.Partrec.Code.eval cf a)
+      (fun y IH => IH.bind fun i => Nat.Partrec.Code.eval cg (Nat.pair a (Nat.pair y i))) k
+  have hRec0 : Rec 0 = Nat.Partrec.Code.eval cf a := rfl
+  have hRecSucc : ∀ k, Rec (k + 1)
+      = (Rec k).bind (fun i => Nat.Partrec.Code.eval cg (Nat.pair a (Nat.pair k i))) :=
+    fun k => rfl
+  have hRHS : Nat.Partrec.Code.eval (.prec cf cg) (Nat.pair a m) = Rec m := by
+    simp [Nat.Partrec.Code.eval, Nat.unpaired, Nat.unpair_pair, Rec]
+  have hStepF : ∀ (up down acc z : Nat),
+      z ∈ Nat.Partrec.Code.eval cg (Nat.pair a (Nat.pair up acc)) →
+      (if down = 0 then Sum.inl ([up + 1, down.pred, z, a] : List Nat)
+       else Sum.inr ([up + 1, down.pred, z, a] : List Nat))
+        ∈ precFixStepF G [up, down, acc, a] := by
+    intro up down acc z hz
+    simp only [precFixStepF, precStepCode_eval hG]
+    refine Part.mem_map _ (Part.mem_map _ hz)
+  have hpeel : ∀ (d k z : Nat), z ∈ Rec (k + d) → ∃ x, x ∈ Rec k := by
+    intro d
+    induction d with
+    | zero => intro k z hz; exact ⟨z, hz⟩
+    | succ d ih =>
+      intro k z hz
+      rw [show k + (d + 1) = (k + d) + 1 from by omega, hRecSucc] at hz
+      obtain ⟨x, hx, _⟩ := Part.mem_bind_iff.mp hz
+      exact ih k x hx
+  have hcomplete : ∀ (d a₀ r z : Nat), z ∈ Rec (a₀ + d + 1) →
+      r ∈ Rec a₀ → ([a₀ + d + 1, 0, z, a] : List Nat)
+        ∈ PFun.fix (precFixStepF G) [a₀, d, r, a] := by
+    intro d
+    induction d with
+    | zero =>
+      intro a₀ r z hz hr
+      rw [show a₀ + 0 + 1 = a₀ + 1 from by omega] at hz
+      rw [hRecSucc] at hz
+      obtain ⟨i, hi, hzi⟩ := Part.mem_bind_iff.mp hz
+      have hir : r = i := (Part.mem_unique hi hr).symm
+      subst hir
+      refine PFun.mem_fix_iff.2 (Or.inl ?_)
+      have h := hStepF a₀ 0 r z hzi
+      simpa using h
+    | succ d ihd =>
+      intro a₀ r z hz hr
+      obtain ⟨x1, hx1⟩ := hpeel (d + 1) (a₀ + 1) z (by
+        rwa [show (a₀ + 1) + (d + 1) = a₀ + (d + 1) + 1 from by omega])
+      obtain ⟨cgx, hcgx⟩ : ∃ cgx, cgx ∈ Nat.Partrec.Code.eval cg
+          (Nat.pair a (Nat.pair a₀ r)) := by
+        have h1 : x1 ∈ Rec (a₀ + 1) := hx1
+        rw [hRecSucc] at h1
+        obtain ⟨i, hi, hcg⟩ := Part.mem_bind_iff.mp h1
+        have hir : r = i := (Part.mem_unique hi hr).symm
+        subst hir
+        exact ⟨_, hcg⟩
+      have hcgxRec : cgx ∈ Rec (a₀ + 1) := by
+        rw [hRecSucc]
+        exact Part.mem_bind hr hcgx
+      refine PFun.mem_fix_iff.2 (Or.inr ⟨[a₀ + 1, d, cgx, a], ?_, ?_⟩)
+      · have h := hStepF a₀ (d + 1) r cgx hcgx
+        simpa using h
+      · have hz' : z ∈ Rec ((a₀ + 1) + d + 1) := by
+          rw [show (a₀ + 1) + d + 1 = a₀ + (d + 1) + 1 from by omega]
+          exact hz
+        have h := ihd (a₀ + 1) cgx z hz' hcgxRec
+        rwa [show a₀ + 1 + d + 1 = a₀ + (d + 1) + 1 from by omega] at h
+  have hsound : ∀ (v s : List Nat), s ∈ PFun.fix (precFixStepF G) v →
+      ∀ (a₀ d r : Nat), v = [a₀, d, r, a] → r ∈ Rec a₀ →
+        ∃ z, s = [a₀ + d + 1, 0, z, a] ∧ z ∈ Rec (a₀ + d + 1) := by
+    intro v s hs
+    refine PFun.fixInduction hs (fun v₁ hv₁ ih a₀ d r hv0 hr => ?_)
+    subst hv0
+    obtain hcase | ⟨v', hv'mem, _⟩ := PFun.mem_fix_iff.1 hv₁
+    · -- exit case
+      simp only [precFixStepF] at hcase
+      obtain ⟨w, hw, hws⟩ := (Part.mem_map_iff _).mp hcase
+      rw [precStepCode_eval hG] at hw
+      obtain ⟨z, hzcg, rfl⟩ := (Part.mem_map_iff _).mp hw
+      by_cases hd : d = 0
+      · subst hd
+        simp only [List.headI_cons, if_true, List.tail_cons, Sum.inl.injEq] at hws
+        refine ⟨z, ?_, ?_⟩
+        · rw [← hws]; simp
+        · rw [show a₀ + 0 + 1 = a₀ + 1 from by omega, hRecSucc]
+          exact Part.mem_bind hr hzcg
+      · simp [hd] at hws
+    · -- step case
+      simp only [precFixStepF] at hv'mem
+      obtain ⟨w, hw, hws⟩ := (Part.mem_map_iff _).mp hv'mem
+      rw [precStepCode_eval hG] at hw
+      obtain ⟨z, hzcg, rfl⟩ := (Part.mem_map_iff _).mp hw
+      by_cases hd : d = 0
+      · subst hd
+        simp at hws
+      · have hzRec : z ∈ Rec (a₀ + 1) := by
+          rw [hRecSucc]; exact Part.mem_bind hr hzcg
+        simp only [List.headI_cons, if_neg hd, List.tail_cons, Sum.inr.injEq] at hws
+        rw [Nat.pred_eq_sub_one] at hws
+        obtain ⟨z', hs', hz'⟩ := ih _ hv'mem (a₀ + 1) (d - 1) z hws.symm hzRec
+        rw [show a₀ + 1 + (d - 1) + 1 = a₀ + d + 1 by omega] at hs' hz'
+        exact ⟨z', hs', hz'⟩
+  cases m with
+  | zero =>
+    rw [hRHS, hRec0]
+    induction hcf : Nat.Partrec.Code.eval cf a using Part.induction_on with
+    | hnone => simp [Turing.ToPartrec.Code.prec, hF, hcf]
+    | hsome y => simp [Turing.ToPartrec.Code.prec, hF, hcf]
+  | succ m =>
+    rw [hRHS]
+    apply Part.ext
+    intro w
+    simp only [Part.mem_map_iff]
+    constructor
+    · intro hw
+      simp [Turing.ToPartrec.Code.prec, hF, Part.bind_eq_bind] at hw
+      obtain ⟨a₁, a₂, ⟨ha₁, ha₂⟩, rfl⟩ := hw
+      have ha₂' : a₂ ∈ PFun.fix (precFixStepF G) [0, m, a₁, a] := by
+        convert ha₂ using 2
+        funext v
+        simp [precFixStepF, precStepCode, Turing.ToPartrec.Code.cons_eval,
+          Turing.ToPartrec.Code.comp_eval, Turing.ToPartrec.Code.tail_eval,
+          Turing.ToPartrec.Code.succ_eval, Turing.ToPartrec.Code.pred_eval,
+          Turing.ToPartrec.Code.id_eval, Part.map_bind, Part.bind_map]
+      have ha₁' : a₁ ∈ Rec 0 := ha₁
+      obtain ⟨z, hs2, hz⟩ := hsound [0, m, a₁, a] a₂ ha₂' 0 m a₁ rfl ha₁'
+      rw [zero_add] at hz
+      refine ⟨z, hz, ?_⟩
+      rw [hs2]
+      simp
+    · rintro ⟨z, hz, rfl⟩
+      simp [Turing.ToPartrec.Code.prec, hF, Part.bind_eq_bind]
+      have hz0 : z ∈ Rec (0 + (m + 1)) := by rw [zero_add]; exact hz
+      obtain ⟨cfx, hcfx⟩ := hpeel (m + 1) 0 z hz0
+      have hz' : z ∈ Rec (0 + m + 1) := by rw [zero_add]; exact hz
+      have hcfx' : cfx ∈ Rec 0 := hcfx
+      have hmem : ([0 + m + 1, 0, z, a] : List Nat)
+          ∈ PFun.fix (precFixStepF G) [0, m, cfx, a] :=
+        hcomplete m 0 cfx z hz' hcfx'
+      refine ⟨cfx, [0 + m + 1, 0, z, a], ⟨hcfx, ?_⟩, ?_⟩
+      · convert hmem using 2
+        funext v
+        simp [precFixStepF, precStepCode, Turing.ToPartrec.Code.cons_eval,
+          Turing.ToPartrec.Code.comp_eval, Turing.ToPartrec.Code.tail_eval,
+          Turing.ToPartrec.Code.succ_eval, Turing.ToPartrec.Code.pred_eval,
+          Turing.ToPartrec.Code.id_eval, Part.map_bind, Part.bind_map]
+      · simp
+
+/-! ## 27. Translation extension: left/right/pair into the ToPartrec basis
 
 §22 translated the zero/succ/comp fragment (partial, `none` elsewhere).
 This section extends the fragment with the three arithmetic primitives
@@ -3124,9 +3325,9 @@ applied to the primitive-recursive unpair/pair functions
 singleton-input evaluations. The `pair` constructor then compiles as
 `pairNatCode ∘ cons f g`. Correctness: on singleton inputs, evaluation
 commutes with `translateCodeExt` (`eval_translateCodeExt`), by the §22
-case pattern plus the new primitive cases. Remaining named constructors
-for this route: `prec`, `rfind'` (Mathlib's List-basis `Code.prec` and
-`Code.rfind` composites are the import path); once the translation is
+case pattern plus the new primitive cases and the `prec` case (§26).
+Remaining named constructor for this route: `rfind'` (Mathlib's
+List-basis `Code.rfind` composite is the import path); once the translation is
 total on a code, `Turing.PartrecToTM2.tr_eval` gives TM2 execution
 simulation from `eval_translateCodeExt`. -/
 
@@ -3189,6 +3390,32 @@ theorem pairNatCode_eval (a b : Nat) :
     pairNatCode.eval [a, b] = Part.some [Nat.pair a b] :=
   Classical.choose_spec exists_pairNatCode a b
 
+/-- Rearrangement for the `prec` step: `[k, ih, a]` to
+`[Nat.pair a (Nat.pair k ih)]`, via element getters and `pairNatCode`. -/
+noncomputable def precRearrCode : Turing.ToPartrec.Code :=
+  .comp pairNatCode (.cons (.comp .head (.comp .tail .tail))
+    (.comp pairNatCode (.cons .head (.comp .head .tail))))
+
+set_option backward.isDefEq.respectTransparency false in
+theorem precRearrCode_eval (k ih a : Nat) :
+    precRearrCode.eval [k, ih, a] = Part.some [Nat.pair a (Nat.pair k ih)] := by
+  simp [precRearrCode, Turing.ToPartrec.Code.cons_eval,
+    Turing.ToPartrec.Code.comp_eval, Turing.ToPartrec.Code.head_eval,
+    Turing.ToPartrec.Code.tail_eval, pairNatCode_eval]
+
+/-- Input swap for the `prec` translation: `[n]` to
+`[n.unpair.2, n.unpair.1]`. -/
+noncomputable def precInputSwapCode : Turing.ToPartrec.Code :=
+  .cons (.comp unpairSndCode .head) (.comp unpairFstCode .head)
+
+set_option backward.isDefEq.respectTransparency false in
+theorem precInputSwapCode_eval (n : Nat) :
+    precInputSwapCode.eval [n] = Part.some [n.unpair.2, n.unpair.1] := by
+  simp [precInputSwapCode, Turing.ToPartrec.Code.cons_eval,
+    Turing.ToPartrec.Code.comp_eval, Turing.ToPartrec.Code.head_eval,
+    unpairSndCode_eval, unpairFstCode_eval]
+
+
 /-- Pair-combinator correctness: `pairNatCode ∘ cons f g` on a singleton
 input pairs the outputs of `f` and `g`, whenever `f`/`g` agree with the
 Nat-basis codes `cf`/`cg` on that input. -/
@@ -3217,8 +3444,8 @@ theorem eval_pairNatTrans {f g : Turing.ToPartrec.Code}
       show (Part.some [x, y]).bind pairNatCode.eval = Part.some [Nat.pair x y]
       exact (Part.bind_some [x, y] pairNatCode.eval).trans (pairNatCode_eval x y)
 
-/-- Superset translation: §22's fragment plus `left`, `right`, `pair`.
-`prec` and `rfind'` still translate to `none`; they are the named
+/-- Superset translation: §22's fragment plus `left`, `right`, `pair`,
+and `prec` (§26). `rfind'` still translates to `none`; it is the named
 continuation of this route. -/
 noncomputable def translateCodeExt : Nat.Partrec.Code → Option Turing.ToPartrec.Code
   | .zero => some (.comp .zero' .tail)
@@ -3232,7 +3459,12 @@ noncomputable def translateCodeExt : Nat.Partrec.Code → Option Turing.ToPartre
   | .comp cf cg =>
     (translateCodeExt cf).bind fun f =>
       (translateCodeExt cg).map fun g => .comp f g
-  | .prec _ _ => none
+  | .prec cf cg =>
+    (translateCodeExt cf).bind fun f =>
+      (translateCodeExt cg).map fun g =>
+        Turing.ToPartrec.Code.comp
+          (Turing.ToPartrec.Code.prec f
+            (Turing.ToPartrec.Code.comp g precRearrCode)) precInputSwapCode
   | .rfind' _ => none
 
 theorem eval_translateCodeExt :
@@ -3301,14 +3533,29 @@ theorem eval_translateCodeExt :
           = Part.map (fun m => [m]) (cf.eval m) :=
         congrArg (Part.map (fun m => [m])) (Part.bind_some m cf.eval)
       exact h1.trans ((e1 m).trans h2.symm)
-  | prec cf cg _ _ =>
-    intro tc htc
-    simp [translateCodeExt] at htc
+  | prec cf cg ihf ihg =>
+    intro tc htc n
+    simp only [translateCodeExt, Option.bind_eq_some_iff, Option.map_eq_some_iff] at htc
+    obtain ⟨f, hf, g, hg, rfl⟩ := htc
+    obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = n :=
+      ⟨n.unpair.1, n.unpair.2, Nat.pair_unpair n⟩
+    have hT : ∀ k ih a', (Turing.ToPartrec.Code.comp g precRearrCode).eval [k, ih, a']
+        = (Nat.Partrec.Code.eval cg (Nat.pair a' (Nat.pair k ih))).map
+            (fun x => [x]) := by
+      intro k ih a'
+      simp only [Turing.ToPartrec.Code.comp_eval, precRearrCode_eval]
+      show (Part.some [Nat.pair a' (Nat.pair k ih)]).bind g.eval = _
+      exact (Part.bind_some _ _).trans (ihg g hg _)
+    have hS := precInputSwapCode_eval (Nat.pair a m)
+    simp only [Nat.unpair_pair] at hS
+    simp only [Turing.ToPartrec.Code.comp_eval, hS]
+    exact (Part.bind_some [m, a] _).trans
+      (precTrans_eval (fun a' => ihf f hf a') hT m a)
   | rfind' cf _ =>
     intro tc htc
     simp [translateCodeExt] at htc
 
-/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-26 standard trio - see header) -/
+/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-27 standard trio - see header) -/
 
 #print axioms SlotData.slotII_all
 #print axioms SlotData.f_not_in_cost_range
@@ -3376,5 +3623,9 @@ theorem eval_translateCodeExt :
 #print axioms pairNatCode_eval
 #print axioms eval_pairNatTrans
 #print axioms eval_translateCodeExt
+#print axioms precStepCode_eval
+#print axioms precTrans_eval
+#print axioms precRearrCode_eval
+#print axioms precInputSwapCode_eval
 
 end SlotIIAtom
