@@ -44,7 +44,9 @@ paths (`pathVal`, `coordDepth`, `straightB`), and (loop
 sqbound_09) Nat.pair fiber/block geometry with succ-transition
 lemmas (`fst_unpair_eq_iff`, `snd_unpair_eq_iff`,
 `max_unpair_eq_iff`, `unpair_succ_*`,
-`candidate_pair_bound_ge_k_sq`).
+`candidate_pair_bound_ge_k_sq`), and (loop sqbound_10) depth-0
+zero-condition independence (`eval_zeroCond`) with the gadget
+units lemma `gadget_sq_le_k_sq`.
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized):
 the native theorems are exactly:
@@ -3404,6 +3406,148 @@ theorem candidate_pair_bound_ge_k_sq (k : Nat) (hk : 4 ≤ k) :
     ring
   omega
 
+/-! ## Depth-0 predicates: zero-condition independence
+
+`cd0B cf` holds when `cf` uses only `zero`/`succ`/`query` leaves
+with `pair`/`comp` (no `left`/`right`/`prec`/`rfind'`). For such
+codes the empty output vanishing is input-independent:
+`eval_zeroCond` below. In particular a pair of cd0 predicates
+either vanishes at the first searched index or never, so its
+simultaneous hitting time is 0 whenever a successful search
+exists. This is the depth-0 base case of the block-coordinate
+hitting analysis; deeper components are handled by the
+triangular/square (depth 1) and cf4 (depth 3) instances proved
+earlier, and the general simultaneous-solvability step for
+succ-containing comps remains open (loop_sqbound_10). -/
+
+def cd0B : OCode → Bool
+  | .zero => true
+  | .succ => true
+  | .left => false
+  | .right => false
+  | .query => true
+  | .pair cf cg => cd0B cf && cd0B cg
+  | .comp cf cg => cd0B cf && cd0B cg
+  | .prec _ _ => false
+  | .rfind' _ => false
+
+def zeroCond : OCode → Prop
+  | .zero => True
+  | .succ => False
+  | .left => False
+  | .right => False
+  | .query => True
+  | .pair cf cg => zeroCond cf ∧ zeroCond cg
+  | .comp cf cg => zeroCond cf
+  | .prec _ _ => False
+  | .rfind' _ => False
+
+theorem eval_zeroCond :
+    ∀ (cf : OCode), cd0B cf = true →
+      ∀ (F j y q : Nat),
+        OEvalnQ (fun _ => false) F cf j = some (y, q) →
+        (y = 0 ↔ zeroCond cf) := by
+  intro cf
+  induction cf with
+  | zero =>
+    intro _ F j y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, -⟩ := h
+      simp [zeroCond]
+  | succ =>
+    intro _ F j y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, -⟩ := h
+      simp [zeroCond]
+  | left =>
+    intro hst
+    simp [cd0B] at hst
+  | right =>
+    intro hst
+    simp [cd0B] at hst
+  | query =>
+    intro _ F j y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, -⟩ := h
+      simp [zeroCond]
+  | pair cf cg ihf ihg =>
+    intro hst F j y q h
+    simp only [cd0B, Bool.and_eq_true] at hst
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx] at h
+      cases h1f : OEvalnQ (fun _ => false) (F + 1) cf j with
+      | none => simp [h1f] at h
+      | some pf =>
+        obtain ⟨yf, qf⟩ := pf
+        cases h1g : OEvalnQ (fun _ => false) (F + 1) cg j with
+        | none => simp [h1f, h1g] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          have hf := ihf hst.1 (F + 1) j yf qf h1f
+          have hg := ihg hst.2 (F + 1) j yg qg h1g
+          simp [OEvalnQ, hx, h1f, h1g] at h
+          obtain ⟨hy, -⟩ := h
+          simp only [zeroCond]
+          constructor
+          · intro hy0
+            have hp0 : Nat.pair yf yg = 0 := by
+              rw [hy]
+              exact hy0
+            exact ⟨hf.mp (pair_eq_zero_iff.mp hp0).1,
+              hg.mp (pair_eq_zero_iff.mp hp0).2⟩
+          · rintro ⟨hf0, hg0⟩
+            have hp0 : Nat.pair yf yg = 0 :=
+              pair_eq_zero_iff.mpr ⟨hf.mpr hf0, hg.mpr hg0⟩
+            rw [← hy]
+            exact hp0
+  | comp cf cg ihf ihg =>
+    intro hst F j y q h
+    simp only [cd0B, Bool.and_eq_true] at hst
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx] at h
+      cases h1g : OEvalnQ (fun _ => false) (F + 1) cg j with
+      | none => simp [h1g] at h
+      | some pg =>
+        obtain ⟨yg, qg⟩ := pg
+        cases h1f : OEvalnQ (fun _ => false) (F + 1) cf yg with
+        | none => simp [h1g, h1f] at h
+        | some pf =>
+          obtain ⟨yf, qf⟩ := pf
+          have hf := ihf hst.1 (F + 1) yg yf qf h1f
+          simp [OEvalnQ, hx, h1g, h1f] at h
+          obtain ⟨hy, -⟩ := h
+          simp only [zeroCond]
+          rw [← hy]
+          exact hf
+  | prec cf cg _ _ =>
+    intro hst
+    simp [cd0B] at hst
+  | rfind' cf _ =>
+    intro hst
+    simp [cd0B] at hst
+
+/-- Gadget values are at most `k^2` at sq1 family points
+`k = M + 2` (units comparison for loop_sqbound_10 record). -/
+theorem gadget_sq_le_k_sq (M k : Nat) (hk : k = M + 2) :
+    M * (M + 1) / 2 + 1 ≤ k * k := by
+  have h : M * (M + 1) + 2 ≤ 2 * (k * k) := by
+    rw [hk]
+    nlinarith [Nat.zero_le M]
+  omega
+
 #print axioms query_bound
 #print axioms tmCost_query_bound
 #print axioms conjBound_false_sq1
@@ -3459,5 +3603,8 @@ theorem candidate_pair_bound_ge_k_sq (k : Nat) (hk : 4 ≤ k) :
 #print axioms unpair_succ_snd_lt
 #print axioms unpair_succ_diag
 #print axioms candidate_pair_bound_ge_k_sq
+
+#print axioms eval_zeroCond
+#print axioms gadget_sq_le_k_sq
 
 end SquaredBoundShadow
