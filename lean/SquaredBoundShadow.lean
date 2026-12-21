@@ -54,7 +54,10 @@ empty_hitting_long finite checks (kernel via pair
 representations), and (loop sqbound_14) the sq0K16 oracle
 (kernel via prec_query_query_thresh1 symbolic rounds) plus
 straight-line zero-set bases (`eVal_eq_of_eval`,
-`eval_comp_succ_ne_zero`).
+`eval_comp_succ_ne_zero`), and (loop sqbound_15) restoration of
+the sqbound_11 wideTree/conjBound/sq1K64-oracle kernel proofs
+(lost in the sqbound_12 restructuring; re-applied with ordering
+fixes — sq1K64_table is now the sole native chunk).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
@@ -909,143 +912,6 @@ theorem tmCost_query_bound (O : Nat → Bool) (F : Nat) (c : OCode)
     obtain ⟨-, rfl⟩ := h
     exact query_bound O F c x y q he
 
-/-! ## Refutation of the conjectured linear empty bound
-
-The combined room's candidate `q <= s + x + 2*floor(sqrt(x+1)) + 2`
-(for the empty oracle, at clock fuel) is false in general. The
-counterexample is a wide query tree inside `prec`: with
-`queryTree n` the right-nested pair tree of `n+1` query leaves
-(size `2n+1`), the code `prec succ (queryTree 17)` has size 37,
-and at input `16 = pair 0 4` its `prec` iterates 4 times, each
-iteration evaluating all 18 query leaves of the tree at inputs
-below the clock fuel (empty answers make every tree output 0, so
-successive `prec` values stay 0). Empty query count is therefore
-`4 * 18 = 72`, at clockSq1 fuel `(37+16+1)^2 = 2916` (resp.
-clockSq0 fuel `(37+16)^2 = 2809`), while the conjectured bound
-gives `37 + 16 + 2*4 + 2 = 63`. The combined room's probe
-(sizes <= 5) could not see this: a wide tree needs size growing
-with the leaf count, while the bound grows only with total size
-plus the input. -/
-
-def conjBound (s x : Nat) : Nat := s + x + 2 * Nat.sqrt (x + 1) + 2
-
-/-- Right-nested pair tree of query leaves: `queryTree n` has
-`n + 1` leaves and size `2n + 1`. -/
-def queryTree : Nat → OCode
-  | 0 => .query
-  | n + 1 => .pair .query (queryTree n)
-
-theorem queryTree_size : ∀ n, codeSize (queryTree n) = 2 * n + 1 := by
-  intro n
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    simp [queryTree, codeSize, ih]
-    omega
-
-def wideTree : OCode := .prec .succ (queryTree 17)
-
-theorem wideTree_size : codeSize wideTree = 37 := by
-  show codeSize (.prec .succ (queryTree 17)) = 37
-  simp [codeSize, queryTree_size]
-
-/-- DISCLOSED native chunk (1): counterexample evaluation at
-`clockSq1` fuel 2916. -/
-theorem wideTree_sq1_eval :
-    tmCost (fun _ => false) 2916 wideTree 16 = (2916, 72) := by
-  native_decide
-
-/-- DISCLOSED native chunk (2): counterexample evaluation at
-`clockSq0` fuel 2809. -/
-theorem wideTree_sq0_eval :
-    tmCost (fun _ => false) 2809 wideTree 16 = (2809, 72) := by
-  native_decide
-
-theorem conjBound_false_sq1 :
-    ∃ c x, tmCost (fun _ => false) ((codeSize c + x + 1) ^ 2) c x
-        = ((((codeSize c + x + 1) ^ 2)), 72)
-      ∧ conjBound (codeSize c) x < 72 := by
-  refine ⟨wideTree, 16, ?_, ?_⟩
-  · have hf : (codeSize wideTree + 16 + 1) ^ 2 = 2916 := by
-      rw [wideTree_size]
-      norm_num
-    rw [hf]
-    exact wideTree_sq1_eval
-  · rw [wideTree_size]
-    native_decide
-
-theorem conjBound_false_sq0 :
-    ∃ c x, tmCost (fun _ => false) ((codeSize c + x) ^ 2) c x
-        = ((((codeSize c + x) ^ 2)), 72)
-      ∧ conjBound (codeSize c) x < 72 := by
-  refine ⟨wideTree, 16, ?_, ?_⟩
-  · have hf : (codeSize wideTree + 16) ^ 2 = 2809 := by
-      rw [wideTree_size]
-      norm_num
-    rw [hf]
-    exact wideTree_sq0_eval
-  · rw [wideTree_size]
-    native_decide
-
-/-! ## Finite gap points: `clockSq1` K=64 (q=22), `clockSq0` K=16 (q=9)
-
-Completeness lifts are the replayed `sq1_empty_ne_of_table` /
-`sq0_empty_ne_of_table`. Oracle witnesses use threshold oracles
-`fun n => decide (n <= T)`: at `clockSq1` K=64,
-`rfind' (comp right (rfind' query))` (size 5) at input 2 with
-threshold 17 attains 22 queries (nested search: the inner
-`rfind' query` runs at each outer step); at `clockSq0` K=16,
-`rfind' (prec query query)` (size 4) at input 0 with threshold 1
-attains 9 queries. -/
-
-/-- DISCLOSED native chunk (4): empty spectrum at `clockSq1`
-K=64 (representations sizes <= 7) excludes `(64,22)`. -/
-theorem sq1K64_table :
-    (codesUpTo 7).all (fun c =>
-      costB (fun _ => false) 64 c (7 - codeSize c) != (64, 22)) = true := by
-  native_decide
-
-theorem sq1K64_empty_ne {c : OCode} {x : Nat} (h : clockSq1 (c, x) = 64) :
-    tmCost (fun _ => false) 64 c x ≠ (64, 22) :=
-  sq1_empty_ne_of_table (k := 8) (by norm_num) sq1K64_table h
-
-/-- DISCLOSED native chunk (5): threshold-oracle witness at
-`(64,22)`. -/
-theorem sq1K64_oracle :
-    tmCost (fun n => decide (n ≤ 17)) 64
-      (.rfind' (.comp .right (.rfind' .query))) 2 = (64, 22) := by
-  native_decide
-
-theorem sq1K64_oracleAttains : OracleAttainsAt clockSq1 64 22 :=
-  ⟨.rfind' (.comp .right (.rfind' .query)), 2, fun n => decide (n ≤ 17),
-    by decide, sq1K64_oracle⟩
-
-theorem sq1K64_gap :
-    OracleAttainsAt clockSq1 64 22 ∧ ¬ EmptyAttainsAt clockSq1 64 22 :=
-  ⟨sq1K64_oracleAttains, by
-    rintro ⟨c, x, hκ, hcost⟩
-    exact sq1K64_empty_ne hκ hcost⟩
-
-theorem clockSq1_not_attainable' : ¬ AttainableBreakingClock clockSq1 := by
-  intro hA
-  obtain ⟨c, x, hκ, hcost⟩ := hA 64 22 sq1K64_oracleAttains
-  exact sq1K64_empty_ne hκ hcost
-
-set_option maxRecDepth 10000 in
-/-- Kernel decide (sqbound_12 housekeeping): empty spectrum at
-`clockSq0` K=16 (representations sizes <= 4) excludes `(16,9)`.
-Kernel `decide +kernel` at raised recursion depth evaluates the
-320-code table (measured this loop); the K=64 table still
-resists kernel decide (stuck after 352s, measured). -/
-theorem sq0K16_table :
-    (codesUpTo 4).all (fun c =>
-      costB (fun _ => false) 16 c (4 - codeSize c) != (16, 9)) = true := by
-  decide +kernel
-
-theorem sq0K16_empty_ne {c : OCode} {x : Nat} (h : clockSq0 (c, x) = 16) :
-    tmCost (fun _ => false) 16 c x ≠ (16, 9) :=
-  sq0_empty_ne_of_table (k := 4) (by norm_num) sq0K16_table h
-
 /-! ## Square-root base bound: iteration factors from the fuel guard
 
 `erank c` is `rank c` minus 1 for a top-level `prec`/`rfind'`
@@ -1103,6 +969,224 @@ theorem eval_succ_guard {O : Nat → Bool} {F : Nat} {c : OCode}
     (by_cases hz : z ≤ F
      · exact hz
      · simp [hz] at h)
+
+/-! ## Refutation of the conjectured linear empty bound
+
+The combined room's candidate `q <= s + x + 2*floor(sqrt(x+1)) + 2`
+(for the empty oracle, at clock fuel) is false in general. The
+counterexample is a wide query tree inside `prec`: with
+`queryTree n` the right-nested pair tree of `n+1` query leaves
+(size `2n+1`), the code `prec succ (queryTree 17)` has size 37,
+and at input `16 = pair 0 4` its `prec` iterates 4 times, each
+iteration evaluating all 18 query leaves of the tree at inputs
+below the clock fuel (empty answers make every tree output 0, so
+successive `prec` values stay 0). Empty query count is therefore
+`4 * 18 = 72`, at clockSq1 fuel `(37+16+1)^2 = 2916` (resp.
+clockSq0 fuel `(37+16)^2 = 2809`), while the conjectured bound
+gives `37 + 16 + 2*4 + 2 = 63`. The combined room's probe
+(sizes <= 5) could not see this: a wide tree needs size growing
+with the leaf count, while the bound grows only with total size
+plus the input. -/
+
+def conjBound (s x : Nat) : Nat := s + x + 2 * Nat.sqrt (x + 1) + 2
+
+/-- Right-nested pair tree of query leaves: `queryTree n` has
+`n + 1` leaves and size `2n + 1`. -/
+def queryTree : Nat → OCode
+  | 0 => .query
+  | n + 1 => .pair .query (queryTree n)
+
+theorem queryTree_size : ∀ n, codeSize (queryTree n) = 2 * n + 1 := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp [queryTree, codeSize, ih]
+    omega
+
+def wideTree : OCode := .prec .succ (queryTree 17)
+
+theorem wideTree_size : codeSize wideTree = 37 := by
+  show codeSize (.prec .succ (queryTree 17)) = 37
+  simp [codeSize, queryTree_size]
+
+theorem queryTree_empty_eval (L f z : Nat) (hz : z ≤ f) :
+    OEvalnQ (fun _ => false) (f + 1) (queryTree L) z = some (0, L + 1) := by
+  induction L generalizing z with
+  | zero =>
+    simp [queryTree, OEvalnQ, hz]
+  | succ L ih =>
+    have h1 : OEvalnQ (fun _ => false) (f + 1) .query z = some (0, 1) := by
+      simp [OEvalnQ, hz]
+    have h2 := ih z
+    have h00 : Nat.pair 0 0 = 0 := rfl
+    simp [queryTree, OEvalnQ, hz, h1, h2, h00]
+    omega
+
+theorem prec_succ_queryTree_empty (L : Nat) :
+    ∀ (m f a : Nat), m ≤ f → a ≤ f →
+      (∀ s ≤ m, Nat.pair a s ≤ f - (m - s)) →
+      (∀ s < m, Nat.pair a (Nat.pair s (if s = 0 then a + 1 else 0))
+        ≤ f - (m - s) + 1) →
+      OEvalnQ (fun _ => false) (f + 1) (.prec .succ (queryTree L))
+        (Nat.pair a m)
+        = if m = 0 then some (a + 1, 0) else some (0, m * (L + 1)) := by
+  intro m
+  induction m with
+  | zero =>
+    intro f a _ ha h3 _
+    have hg : Nat.pair a 0 ≤ f := by
+      have := h3 0 le_rfl
+      simpa using this
+    simp [OEvalnQ, Nat.unpair_pair, hg, ha]
+  | succ m ih =>
+    intro f a ht ha h3 h4
+    obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    have ht' : m ≤ f' := by omega
+    have ha' : a ≤ f' := by
+      have h1 := h3 0 (by omega)
+      simp at h1
+      have h2 : a ≤ Nat.pair a 0 := by
+        have hsq := sq_fst_le_pair a 0
+        by_cases ha0 : a = 0
+        · omega
+        · have h3' : a ≤ a * a := Nat.le_mul_of_pos_right a (by omega)
+          simp at hsq ⊢
+          omega
+      omega
+    have hrec := ih f' a ht' ha' (by
+      intro s hs
+      have := h3 s (by omega)
+      omega) (by
+      intro s hs
+      have := h4 s (by omega)
+      omega)
+    have hgouter : Nat.pair a (m + 1) ≤ f' + 1 := by
+      have := h3 (m + 1) le_rfl
+      simpa using this
+    have hstep : OEvalnQ (fun _ => false) (f' + 1 + 1)
+          (.prec .succ (queryTree L)) (Nat.pair a (m + 1))
+        = do
+          guard (Nat.pair a (m + 1) ≤ f' + 1)
+          let (_b, qb) ← OEvalnQ (fun _ => false) (f' + 1 + 1) .succ a
+          let (i, qi) ← OEvalnQ (fun _ => false) (f' + 1)
+            (.prec .succ (queryTree L)) (Nat.pair a m)
+          let (z, qz) ← OEvalnQ (fun _ => false) (f' + 1 + 1) (queryTree L)
+            (Nat.pair a (Nat.pair m i))
+          return (z, qb + qi + qz) := by
+      simp [OEvalnQ, Nat.unpair_pair, hgouter, ha]
+    by_cases hm0 : m = 0
+    · subst hm0
+      have hgq : Nat.pair a (Nat.pair 0 (a + 1)) ≤ f' + 1 := by
+        have := h4 0 (by omega)
+        simpa using this
+      rw [hstep]
+      simp [OEvalnQ, Nat.unpair_pair, hgouter, ha, ha', hrec, hgq,
+        queryTree_empty_eval]
+    · have hrec' : OEvalnQ (fun _ => false) (f' + 1)
+          (.prec .succ (queryTree L)) (Nat.pair a m)
+          = some (0, m * (L + 1)) := by
+        rwa [if_neg hm0] at hrec
+      have hgq : Nat.pair a (Nat.pair m 0) ≤ f' + 1 := by
+        have h1 := h4 m (by omega)
+        rw [if_neg hm0] at h1
+        omega
+      have hQT : OEvalnQ (fun _ => false) (f' + 1 + 1) (queryTree L)
+          (Nat.pair a (Nat.pair m 0)) = some (0, L + 1) :=
+        queryTree_empty_eval L (f' + 1) _ hgq
+      rw [hstep, hrec']
+      simp [OEvalnQ, ha, hgq, hm0, hQT, hgouter]
+      ring
+
+theorem wideTree_sq1_eval :
+    tmCost (fun _ => false) 2916 wideTree 16 = (2916, 72) := by
+  have hev := prec_succ_queryTree_empty 17 4 2915 0 (by norm_num) (by norm_num) (by
+    intro s hs
+    interval_cases s <;> decide) (by
+    intro s hs
+    interval_cases s <;> decide)
+  show tmCost (fun _ => false) 2916 (.prec .succ (queryTree 17)) (Nat.pair 0 4)
+    = (2916, 72)
+  simp [tmCost, hev]
+
+theorem wideTree_sq0_eval :
+    tmCost (fun _ => false) 2809 wideTree 16 = (2809, 72) := by
+  have hev := prec_succ_queryTree_empty 17 4 2808 0 (by norm_num) (by norm_num) (by
+    intro s hs
+    interval_cases s <;> decide) (by
+    intro s hs
+    interval_cases s <;> decide)
+  show tmCost (fun _ => false) 2809 (.prec .succ (queryTree 17)) (Nat.pair 0 4)
+    = (2809, 72)
+  simp [tmCost, hev]
+
+theorem conjBound_false_sq1 :
+    ∃ c x, tmCost (fun _ => false) ((codeSize c + x + 1) ^ 2) c x
+        = ((((codeSize c + x + 1) ^ 2)), 72)
+      ∧ conjBound (codeSize c) x < 72 := by
+  refine ⟨wideTree, 16, ?_, ?_⟩
+  · have hf : (codeSize wideTree + 16 + 1) ^ 2 = 2916 := by
+      rw [wideTree_size]
+      norm_num
+    rw [hf]
+    exact wideTree_sq1_eval
+  · rw [wideTree_size]
+    have hsqrt : Nat.sqrt 17 = 4 := by
+      apply le_antisymm
+      · by_contra hcon
+        have h5 : 5 ≤ Nat.sqrt 17 := by omega
+        have h6 := Nat.le_sqrt.mp h5
+        norm_num at h6
+      · exact Nat.le_sqrt.mpr (by norm_num)
+    show 37 + 16 + 2 * Nat.sqrt 17 + 2 < 72
+    rw [hsqrt]
+    omega
+
+theorem conjBound_false_sq0 :
+    ∃ c x, tmCost (fun _ => false) ((codeSize c + x) ^ 2) c x
+        = ((((codeSize c + x) ^ 2)), 72)
+      ∧ conjBound (codeSize c) x < 72 := by
+  refine ⟨wideTree, 16, ?_, ?_⟩
+  · have hf : (codeSize wideTree + 16) ^ 2 = 2809 := by
+      rw [wideTree_size]
+      norm_num
+    rw [hf]
+    exact wideTree_sq0_eval
+  · rw [wideTree_size]
+    have hsqrt : Nat.sqrt 17 = 4 := by
+      apply le_antisymm
+      · by_contra hcon
+        have h5 : 5 ≤ Nat.sqrt 17 := by omega
+        have h6 := Nat.le_sqrt.mp h5
+        norm_num at h6
+      · exact Nat.le_sqrt.mpr (by norm_num)
+    show 37 + 16 + 2 * Nat.sqrt 17 + 2 < 72
+    rw [hsqrt]
+    omega
+
+/-! ## Finite gap points: `clockSq1` K=64 (q=22), `clockSq0` K=16 (q=9)
+
+Completeness lifts are the replayed `sq1_empty_ne_of_table` /
+`sq0_empty_ne_of_table`. Oracle witnesses use threshold oracles
+`fun n => decide (n <= T)`: at `clockSq1` K=64,
+`rfind' (comp right (rfind' query))` (size 5) at input 2 with
+threshold 17 attains 22 queries (nested search: the inner
+`rfind' query` runs at each outer step); at `clockSq0` K=16,
+`rfind' (prec query query)` (size 4) at input 0 with threshold 1
+attains 9 queries. -/
+
+/-- DISCLOSED native chunk (1): empty spectrum at `clockSq1`
+K=64 (representations sizes <= 7) excludes `(64,22)`. -/
+theorem sq1K64_table :
+    (codesUpTo 7).all (fun c =>
+      costB (fun _ => false) 64 c (7 - codeSize c) != (64, 22)) = true := by
+  native_decide
+
+theorem sq1K64_empty_ne {c : OCode} {x : Nat} (h : clockSq1 (c, x) = 64) :
+    tmCost (fun _ => false) 64 c x ≠ (64, 22) :=
+  sq1_empty_ne_of_table (k := 8) (by norm_num) sq1K64_table h
+
+/-! ## Square-root base bound (header lemmas are before the Refutation section; see psi_bound below) -/
 
 def erank : OCode → Nat
   | .zero => 0
@@ -2462,6 +2546,49 @@ theorem eval_empty_output_le_vBoundU :
               exact le_trans h1 (Nat.sqrt_le_sqrt (by omega))
       · simp [OEvalnQ, hx] at h
 
+/-- Kernel derivation (sqbound_15, via gadget2b_eval_from): threshold-oracle witness at
+`(64,22)`. -/
+theorem sq1K64_oracle :
+    tmCost (fun n => decide (n ≤ 17)) 64
+      (.rfind' (.comp .right (.rfind' .query))) 2 = (64, 22) := by
+  have heval := gadget2b_eval_from 2 17 6 (by norm_num) rfl rfl 6 0 64
+    (by norm_num) (by
+      intro j hj1 hj2
+      interval_cases j <;> decide)
+  show tmCost (fun n => decide (n ≤ 17)) 64 gadget2b (Nat.pair 1 0) = (64, 22)
+  simp [tmCost, heval]
+
+theorem sq1K64_oracleAttains : OracleAttainsAt clockSq1 64 22 :=
+  ⟨.rfind' (.comp .right (.rfind' .query)), 2, fun n => decide (n ≤ 17),
+    by decide, sq1K64_oracle⟩
+
+theorem sq1K64_gap :
+    OracleAttainsAt clockSq1 64 22 ∧ ¬ EmptyAttainsAt clockSq1 64 22 :=
+  ⟨sq1K64_oracleAttains, by
+    rintro ⟨c, x, hκ, hcost⟩
+    exact sq1K64_empty_ne hκ hcost⟩
+
+theorem clockSq1_not_attainable' : ¬ AttainableBreakingClock clockSq1 := by
+  intro hA
+  obtain ⟨c, x, hκ, hcost⟩ := hA 64 22 sq1K64_oracleAttains
+  exact sq1K64_empty_ne hκ hcost
+
+set_option maxRecDepth 10000 in
+/-- Kernel decide (sqbound_12 housekeeping): empty spectrum at
+`clockSq0` K=16 (representations sizes <= 4) excludes `(16,9)`.
+Kernel `decide +kernel` at raised recursion depth evaluates the
+320-code table (measured this loop); the K=64 table still
+resists kernel decide (stuck after 352s, measured). -/
+theorem sq0K16_table :
+    (codesUpTo 4).all (fun c =>
+      costB (fun _ => false) 16 c (4 - codeSize c) != (16, 9)) = true := by
+  decide +kernel
+
+theorem sq0K16_empty_ne {c : OCode} {x : Nat} (h : clockSq0 (c, x) = 16) :
+    tmCost (fun _ => false) 16 c x ≠ (16, 9) :=
+  sq0_empty_ne_of_table (k := 4) (by norm_num) sq0K16_table h
+
+
 /-! ## Pair simultaneous hitting: the fourth-power predicate
 
 `cf4 = pair (comp left right) (comp left (comp right right))`
@@ -2480,19 +2607,6 @@ components is not proved here. -/
 
 def cf4 : OCode :=
   .pair (.comp .left .right) (.comp .left (.comp .right .right))
-
-theorem queryTree_empty_eval (L f z : Nat) (hz : z ≤ f) :
-    OEvalnQ (fun _ => false) (f + 1) (queryTree L) z = some (0, L + 1) := by
-  induction L generalizing z with
-  | zero =>
-    simp [queryTree, OEvalnQ, hz]
-  | succ L ih =>
-    have h1 : OEvalnQ (fun _ => false) (f + 1) .query z = some (0, 1) := by
-      simp [OEvalnQ, hz]
-    have h2 := ih z
-    have h00 : Nat.pair 0 0 = 0 := rfl
-    simp [queryTree, OEvalnQ, hz, h1, h2, h00]
-    omega
 
 theorem cf4_eval (f a j : Nat) (hguard : Nat.pair a j ≤ f) :
     OEvalnQ (fun _ => false) (f + 1) cf4 (Nat.pair a j)
@@ -4014,5 +4128,7 @@ theorem clockSq0_not_attainable' : ¬ AttainableBreakingClock clockSq0 := by
 #print axioms prec_query_query_thresh1
 #print axioms sq0K16_oracle_kernel
 #print axioms sq0K16_oracle
+
+#print axioms prec_succ_queryTree_empty
 
 end SquaredBoundShadow
