@@ -950,4 +950,114 @@ theorem tmConstructivePoly_of_sizeQb (S : SlotData)
 #print axioms tmConstructivePoly_slotN3Qb
 #print axioms tmConstructivePoly_of_sizeQb
 
+/-! ## Loop fintable_03 (PREPARATORY, queued): generic finite
+false-set corollary, ready for concrete instantiation
+
+Status at this loop's start: the sister bridge-instantiation
+file `lean/BridgeInstShadow.lean` (TASK 3's named prerequisite)
+is ABSENT in-tree. Per the queued instruction, only preparatory
+work is done here: the generic corollary below, then stop. The
+concrete instantiation is QUEUED-BLOCKED on `BridgeInstShadow`
+landing; its exact remaining work is named at the end of this
+section.
+
+Generic corollary (no new construction): any `SlotData` whose
+`Qb` has the explicit finite false-set list `F`, with agreement
+`∀ c : Cost, S.Qb c = true ↔ c ∉ F` at EVERY cost, is
+`TMConstructivePoly` via `tmConstructivePoly_of_rejectTable`
+(loop fintable_01) at fuel `tablePoly F` (`C = tableMeasure F`;
+degree 8 in `s = a + b` for fixed `F`). Two agreement spellings
+are provided for the queued instantiation: the iff form above,
+and the kernel-friendly bool forms (`Qb c = false ↔ c ∈ F`, and
+`Qb c = !(c ∈ F)`), each proved from the other by `simp`/`decide`
+case treatment only, no `native_decide`. The canonical syntactic
+Qb for a false-set list is `falseSetQb F`. -/
+
+/-- Canonical syntactic Qb with false-set list `F`: false exactly
+on the listed costs. -/
+def falseSetQb (F : List Cost) : Cost → Bool :=
+  fun c => !(c ∈ F)
+
+theorem falseSetQb_agree (F : List Cost) (c : Cost) :
+    falseSetQb F c = true ↔ c ∉ F := by
+  simp [falseSetQb]
+
+/-- Generic finite false-set corollary (preparatory for the
+queued concrete instantiation): a slot whose Qb is true exactly
+off the finite false-set list `F` is `TMConstructivePoly`. -/
+theorem tmConstructivePoly_of_falseSet (S : SlotData) (F : List Cost)
+    (hS : ∀ c : Cost, (S.Qb c = true ↔ c ∉ F)) :
+    TMConstructivePoly S :=
+  tmConstructivePoly_of_rejectTable S F hS
+
+/-- Bool spelling of the agreement hypothesis: `Qb c = false`
+exactly on `F`. Kernel conversion to the iff form, then the
+generic corollary. -/
+theorem tmConstructivePoly_of_falseSet_bool (S : SlotData) (F : List Cost)
+    (hS : ∀ c : Cost, (S.Qb c = false ↔ c ∈ F)) :
+    TMConstructivePoly S := by
+  apply tmConstructivePoly_of_falseSet S F
+  intro c
+  specialize hS c
+  constructor
+  · intro htrue hmem
+    have hfalse := hS.mpr hmem
+    rw [hfalse] at htrue
+    exact Bool.false_ne_true htrue
+  · intro hnot
+    cases hq : S.Qb c with
+    | false => exact absurd (hS.mp hq) hnot
+    | true => rfl
+
+/-- Negation spelling: `Qb c = !(c ∈ F)` pointwise. -/
+theorem tmConstructivePoly_of_falseSet_neg (S : SlotData) (F : List Cost)
+    (hS : ∀ c : Cost, S.Qb c = !(c ∈ F)) :
+    TMConstructivePoly S := by
+  apply tmConstructivePoly_of_falseSet S F
+  intro c
+  rw [hS c]
+  simp
+
+/-- The canonical false-set Qb itself, in any carrier slot
+satisfying the carrier's own field obligations, instantiates:
+any slot with `Qb = falseSetQb F` is `TMConstructivePoly`. -/
+theorem tmConstructivePoly_falseSetQb (S : SlotData) (F : List Cost)
+    (hS : ∀ c : Cost, S.Qb c = falseSetQb F c) :
+    TMConstructivePoly S := by
+  apply tmConstructivePoly_of_falseSet S F
+  intro c
+  rw [hS c]
+  exact falseSetQb_agree F c
+
+/-! ### Queued concrete instantiation (BLOCKED, exact remaining work)
+
+When `lean/BridgeInstShadow.lean` lands, the instantiation owed
+is, verbatim in form:
+
+1. read its concrete Qb (and cost) definitions;
+2. if the Qb false-set is a finite explicit list `F`, build the
+   minimal carrier `SlotData` mirroring that Qb (the
+   `falsePairSlot` pattern of fintable_02), prove agreement
+   `∀ c, S.Qb c = true ↔ c ∉ F` by kernel `simp`/`decide` (or
+   `∀ c, S.Qb c = false ↔ c ∈ F` and use
+   `tmConstructivePoly_of_falseSet_bool` above), compute
+   `C = tableMeasure F` by kernel `decide`, and conclude by
+   `tmConstructivePoly_of_falseSet`;
+3. if the false-set is infinite or rule-based, instantiate only
+   on a finite false part and prove agreement on the complement
+   region exactly as the Qb definition allows, stating the exact
+   resulting hypothesis; failing that, name the blocker.
+
+Checker for a concrete Qb is not candidate completeness (the
+fintable_02 N3 boundary): no completeness field of the sister
+object is imported or claimed by that instantiation. -/
+
+/-! ## Axiom audit, fintable_03 section (no `native_decide`) -/
+
+#print axioms falseSetQb_agree
+#print axioms tmConstructivePoly_of_falseSet
+#print axioms tmConstructivePoly_of_falseSet_bool
+#print axioms tmConstructivePoly_of_falseSet_neg
+#print axioms tmConstructivePoly_falseSetQb
+
 end FiniteTableCheckerShadow
