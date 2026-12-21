@@ -2616,7 +2616,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - FIFTH-FAILURE: distinct from SG-1 (which found cells on different objects and named the gap) - this room attempts the PRESENTATION, not another census; if the candidate is a relabeling of ComposedInstrumentToy's pair price with no new derivation, stamp B with G3 reason (instrument price != candidate signature field).
 - PRE-REGISTRATION: name the ¬Q witness, the step model, the exact-count, the bound, and the comparison's INDEPENDENT action-currency derivation BEFORE search; state which CV-1 border the derivation must dodge.
 - SHADOW: a stipulated comparison is F3 (SA-1); a relabeled error count is the SG-1 trap; a positive is TOY only; no general claim; no circuit bound; kernel arbiter; no claim imported.
-- Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Artifact: papers/room_cp1_candidate.md. no claim.
+- Status: BANKED (Run 1814): CLOSED - STAMP B CO-LOCATION-IMPOSSIBLE-AT-TOY: countSteps witness-invariant (honest and violator both n+2, only error changes); G3 FAIL (instrument price != witness field); four rescues refused; need witness-matched action count differing between Q-holders and ¬Q witness. Artifact: papers/room_cp1_candidate.md. no claim.
 
 ## Common rules (kept intact across all four rooms)
 
