@@ -14,7 +14,7 @@ means, for this file:
 * every theorem is proved from the structure fields alone, for an
   arbitrary slot satisfying them, and axiom-audited below (0 `sorryAx`
   everywhere; §§0-10 core theorems: no axioms or `propext` only;
-  §§11-36 evaluation/transfer lemmas: the project-standard trio
+  §§11-37 evaluation/transfer lemmas: the project-standard trio
   `[propext, Classical.choice, Quot.sound]`, inherited from the
   equation lemmas of the fuel-recursive evaluator and the FormalPapers
   TM2 bridge);
@@ -5952,7 +5952,203 @@ def candidateN2Beta : TMBetaBarrierSlot where
       · subst h3; simp [bits, actions] at hc
       · exact qBFin_true_of_ne h1 h3
 
-/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-36 standard trio - see header) -/
+/-! ## 37. Candidate N3 at TM-BETA (size clock)
+
+`candidateN3Beta` below is candidate N3 as a `TMBetaBarrierSlot`
+instance (section 36): one beta on both sides, `beta := sizeClock`,
+i.e. `beta p = codeSize p.1`, the P-N3* instance sentence of
+loop_labelling_watson_03 section 3 ("cost(p,O) := tmCost(O,
+codeSize(code)) on OCode x Nat, one fuel for universal and breaking
+sides"). `Qb := sizeQb` with false-set `{(0, 1), (4, 4)}` and
+`f := (0, 1)`; `oracleCost` is `tmCost` at `beta p`
+(`tm_consistent_beta` by `rfl`); `algCost := algCostSizeEv` via the
+section 36 `AEvalnQ` evaluator, exactly as in the shadow
+`candidateN3`. The universal proof is the size-4 completeness
+argument: at size 4 the empty-oracle spectrum chunk is kernel
+`decide +kernel` (`size4_all_ok`, loop item1_20, standard trio),
+inputs at or above the guard bound exhaust by `tmCost_guard`, so
+`(4, 4)` is empty-unattainable while the oracle witness
+`rfind' (pair query query)` attains it (`witness_oracle_cost`,
+`breakRel`), and `AtStar` attains it algebraically (`breakAlg`).
+
+Replayed mechanically from `lean/CandidateAttainShadow.lean`
+(`candidateN3` and the `sizeEvasionBase` proof components it
+reused), reusing section 36 machinery (`codeSize`, `costB` with
+`costB_eq_tmCost`, the generated table with `exactList`,
+`AEvalnQ` with `AEvalnQ_bool_embed`, `AtStar`). Adaptations are
+only the structure/field names of section 36 (`beta`,
+`tm_consistent_beta`, `universalProofTM`, `two_codes`,
+`cost_nonconstant`) and dropping the shadow schema's trivial
+predicates. Labelled FILLER-UNDER-EXTENDED-SPEC (EXT-G + P-N3*)
+only, per loop_labelling_watson_03 section 5; its RUN
+1607-original label remains UNDECIDABLE-FROM-TEXT, unchanged. No
+filler claim beyond that labelling, no claim about P vs NP, and
+no circuit lower bound. -/
+
+/-- Top-level fuel guard: input above the guard bound exhausts. -/
+theorem tmCost_guard {k : Nat} {c : OCode} {x : Nat} (hx : k < x)
+    (O : Nat → Bool) :
+    tmCost O (k + 1) c x = (k + 1, 0) := by
+  have h : ¬ x ≤ k := by omega
+  cases c <;> simp [tmCost, OEvalnQ, h]
+
+set_option maxRecDepth 100000 in
+/-- Kernel spectrum fact at size 4, clock = size: no size-4 code
+at input < 4 attains (4,4) at the empty oracle.
+
+PROOF NOTE (updated loop item1_20): plain `decide` over the
+generated table fails to reduce (stuck on beta-redex code terms
+from generation), but `decide +kernel` at raised maxRecDepth
+succeeds kernel-side; standard trio only (see #print axioms). -/
+theorem size4_all_ok :
+    (exactList 4).all (fun c =>
+      [0, 1, 2, 3].all (fun x => costB (fun _ => false) 4 c x != (4, 4)))
+      = true := by
+  decide +kernel
+
+theorem size4_empty_ne {c : OCode} {x : Nat}
+    (hc : codeSize c = 4) (hx : x < 4) :
+    costB (fun _ => false) 4 c x ≠ (4, 4) := by
+  have hmem : c ∈ exactList 4 := by
+    have h := mem_exactList c
+    rwa [hc] at h
+  have hxmem : x ∈ ([0, 1, 2, 3] : List Nat) := by
+    interval_cases x <;> simp
+  have hall := List.all_eq_true.mp size4_all_ok c hmem
+  have hallx := List.all_eq_true.mp hall x hxmem
+  simpa using hallx
+
+def sizeClock (p : OCode × Nat) : Nat := codeSize p.1
+
+def witnessCode : OCode := .rfind' (.prec .query .query)
+
+def witnessPair : OCode × Nat := (witnessCode, 0)
+
+theorem witnessCode_size : codeSize witnessCode = 4 := rfl
+
+theorem witness_oracle_cost :
+    tmCost (fun n => Nat.testBit 1 n) 4 witnessCode 0 = (4, 4) := by
+  rw [← costB_eq_tmCost]
+  decide
+
+def sizeQb : Cost → Bool :=
+  fun c => if c = (0, 1) ∨ c = (4, 4) then false else true
+
+theorem sizeQb_true_of_ne {c : Cost} (h1 : c ≠ (0, 1)) (h4 : c ≠ (4, 4)) :
+    sizeQb c = true := by
+  simp [sizeQb, h1, h4]
+
+def sizeWitnessPair : OCode × Nat := (.rfind' (.pair .query .query), 0)
+
+theorem AEvalnQ_atStar_size4 :
+    AEvalnQ (fun n => AtStar (OCode.query, n)) 4
+        (.rfind' (.pair .query .query)) 0
+      = some (1, 4) := by
+  simp [AEvalnQ, AtStar]
+  decide
+
+def algCostSizeEv : ((OCode × Nat) → Int) → (OCode × Nat) → Cost :=
+  fun At p =>
+    match AEvalnQ (fun n => At (OCode.query, n)) (sizeClock p) p.1 p.2 with
+    | some (_y, q) => (sizeClock p, q)
+    | none => (sizeClock p, 0)
+
+theorem algCostSizeEv_atStar :
+    algCostSizeEv AtStar sizeWitnessPair = (4, 4) := by
+  unfold algCostSizeEv
+  have hclock : sizeClock sizeWitnessPair = 4 := rfl
+  rw [hclock]
+  simp [sizeWitnessPair, AEvalnQ_atStar_size4]
+
+/-- Candidate N3 as a `TMBetaBarrierSlot` instance (EXT-G + P-N3*
+labelling, see section 37 header): `beta := sizeClock` with
+`sizeClock p = codeSize p.1`, `Qb := sizeQb` false exactly at
+`(0, 1)` and `(4, 4)`, `f := (0, 1)`, `algCost := algCostSizeEv`
+via `AEvalnQ`, bounded violators at `N = 9`. -/
+def candidateN3Beta : TMBetaBarrierSlot where
+  beta := sizeClock
+  oracleCost := fun O p =>
+    tmCost (fun n => O (OCode.query, n)) (sizeClock p) p.1 p.2
+  algCost := algCostSizeEv
+  Qb := sizeQb
+  f := (0, 1)
+  tm_consistent_beta := fun _ _ => rfl
+  universalProofTM := by
+    intro p
+    obtain ⟨q, hq⟩ := tmCost_mem (fun _ => false) (sizeClock p) p.1 p.2
+    show sizeQb (tmCost (fun _ => false) (sizeClock p) p.1 p.2) = true
+    rw [hq]
+    apply sizeQb_true_of_ne
+    · intro hcon
+      have h1 := congrArg Prod.fst hcon
+      simp [sizeClock] at h1
+      have := codeSize_pos p.1
+      omega
+    · intro hcon
+      have hsize : sizeClock p = 4 := congrArg Prod.fst hcon
+      have hq4 : q = 4 := congrArg Prod.snd hcon
+      have hcost : tmCost (fun _ => false) (sizeClock p) p.1 p.2 = (4, 4) := by
+        rw [hq, hsize, hq4]
+      rw [hsize] at hcost
+      have hsize' : codeSize p.1 = 4 := hsize
+      by_cases hx : p.2 < 4
+      · have hne := size4_empty_ne hsize' hx
+        rw [costB_eq_tmCost] at hne
+        exact hne hcost
+      · have hg := tmCost_guard (O := fun _ => false) (k := 3)
+          (c := p.1) (x := p.2) (by omega)
+        rw [hg] at hcost
+        simp at hcost
+  hf_notQ := by simp [sizeQb]
+  hf_cheap := by simp [bits, actions]
+  hf_nonzero := by simp
+  two_codes := ⟨witnessPair, (.zero, 0), by simp [witnessPair, witnessCode]⟩
+  cost_nonconstant := by
+    refine ⟨witnessPair, (.zero, 0), ?_⟩
+    have h1 : sizeClock witnessPair = 4 := witnessCode_size
+    have h2 : sizeClock (OCode.zero, 0) = 1 := rfl
+    show tmCost (fun _ => false) (sizeClock witnessPair) witnessCode 0
+      ≠ tmCost (fun _ => false) (sizeClock (OCode.zero, 0)) OCode.zero 0
+    rw [h1, h2]
+    intro hcon
+    obtain ⟨q, hq⟩ := tmCost_mem (fun _ => false) 4 witnessCode 0
+    have hz : tmCost (fun _ => false) 1 OCode.zero 0 = (1, 0) := by
+      simp [tmCost, OEvalnQ]
+    rw [hq, hz] at hcon
+    simp at hcon
+  costA_bool := by
+    intro O p
+    show algCostSizeEv (fun a => if O a then (1 : Int) else 0) p = _
+    unfold algCostSizeEv tmCost
+    rw [AEvalnQ_bool_embed]
+  breakRel := by
+    refine ⟨fun a => Nat.testBit 1 a.2, witnessPair, ?_⟩
+    show sizeQb (tmCost (fun n => Nat.testBit 1 n) (sizeClock witnessPair)
+      witnessCode 0) = false
+    have h1 : sizeClock witnessPair = 4 := witnessCode_size
+    rw [h1, witness_oracle_cost]
+    simp [sizeQb]
+  breakAlg := by
+    refine ⟨AtStar, sizeWitnessPair, ?_, ?_⟩
+    · intro a ha
+      by_cases h : a = (OCode.query, 0)
+      · subst h
+        simp [AtStar] at ha
+      · simp [AtStar, h]
+    · show sizeQb (algCostSizeEv AtStar sizeWitnessPair) = false
+      rw [algCostSizeEv_atStar]
+      simp [sizeQb]
+  boundedViolators := by
+    refine ⟨9, ?_⟩
+    intro c hc
+    by_cases h1 : c = (0, 1)
+    · subst h1; simp [bits, actions] at hc
+    · by_cases h4 : c = (4, 4)
+      · subst h4; simp [bits, actions] at hc
+      · exact sizeQb_true_of_ne h1 h4
+
+
+/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-37 standard trio - see header) -/
 
 #print axioms SlotData.slotII_all
 #print axioms SlotData.f_not_in_cost_range
@@ -6088,4 +6284,10 @@ def candidateN2Beta : TMBetaBarrierSlot where
 #print axioms AEvalnQ_atStar_witness
 #print axioms algCostNat_atStar_witness
 #print axioms candidateN2Beta
+#print axioms size4_all_ok
+#print axioms size4_empty_ne
+#print axioms witness_oracle_cost
+#print axioms AEvalnQ_atStar_size4
+#print axioms algCostSizeEv_atStar
+#print axioms candidateN3Beta
 end SlotIIAtom
