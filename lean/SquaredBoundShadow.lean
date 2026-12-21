@@ -46,21 +46,23 @@ lemmas (`fst_unpair_eq_iff`, `snd_unpair_eq_iff`,
 `max_unpair_eq_iff`, `unpair_succ_*`,
 `candidate_pair_bound_ge_k_sq`), and (loop sqbound_10) depth-0
 zero-condition independence (`eval_zeroCond`) with the gadget
-units lemma `gadget_sq_le_k_sq`.
+units lemma `gadget_sq_le_k_sq`, and (loop sqbound_11) native
+chunk removal (wideTree evaluations, conjBound inequalities and
+the sq1K64 oracle are now kernel proofs).
 
-DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized):
-the native theorems are exactly:
-(1) `wideTree_sq1_eval`, (2) `wideTree_sq0_eval`,
-(3) the `conjBound` inequalities inside `conjBound_false_sq1`
-and `conjBound_false_sq0` (kernel `decide` is stuck on
-`Nat.sqrt`, so these two inequalities are `native_decide`),
-(4) `sq1K64_table`, (5) `sq1K64_oracle`,
-(6) `sq0K16_table`, (7) `sq0K16_oracle`,
-(8) `empty_hitting_long` (kernel proof structure via the
-prec-inner lemmas below; its finite `Nat.unpair` arithmetic
-checks — hitting nonvanishing, guards, step sum — are
-`native_decide` inside the proof, as kernel `decide` is stuck
-on `Nat.unpair` of literals).
+DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
+sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
+evaluations, (2) conjBound Nat.sqrt inequalities and (5) sq1K64
+oracle from native — now kernel via prec_succ_queryTree_empty,
+Nat.sqrt antisymmetry, and gadget2b_eval_from respectively):
+(1) `sq1K64_table` (kernel decide stuck on Nat.unpair literals,
+measured this loop; table over codesUpTo 7 at fuel 64),
+(2) `sq0K16_table` (same unpair kernel stuck),
+(3) `sq0K16_oracle` (kernel simp/decide attempts stuck on
+Nat.rec unfolding of prec at literal rounds, measured this loop),
+(4) `empty_hitting_long` finite Nat.unpair arithmetic checks
+inside its kernel-structured proof (kernel decide stuck on
+Nat.unpair of literals, measured this loop).
 Every other theorem in this file is kernel standard trio
 (propext, Classical.choice, Quot.sound). See `#print axioms`.
 No filler existence is claimed, no P vs NP claim, no circuit
