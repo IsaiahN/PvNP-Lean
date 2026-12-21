@@ -440,22 +440,19 @@ theorem mem_codesUpTo_self : ∀ c : OCode, c ∈ codesUpTo (codeSize c) := by
   have := codeSize_pos c
   omega
 
+set_option maxRecDepth 100000 in
 /-- Kernel spectrum fact at size 4, clock = size: no size-4 code
 at input < 4 attains (4,4) at the empty oracle.
 
-PROOF NOTE: kernel `decide` over the generated table fails to
-reduce (stuck on beta-redex code terms from generation; observed
-for whole-list and per-component chunk statements in this loop).
-The check is therefore done by `native_decide` (compiled
-evaluation): this theorem, and everything depending on it,
-carries the `Lean.ofReduceBool` axiom, disclosed in the loop
-record item1_08 and visible in `#print axioms` below. It is NOT
-kernel decide. -/
+PROOF NOTE (updated loop item1_20): plain `decide` over the
+generated table fails to reduce (stuck on beta-redex code terms
+from generation), but `decide +kernel` at raised maxRecDepth
+succeeds kernel-side; standard trio only (see #print axioms). -/
 theorem size4_all_ok :
     (exactList 4).all (fun c =>
       [0, 1, 2, 3].all (fun x => costB (fun _ => false) 4 c x != (4, 4)))
       = true := by
-  native_decide
+  decide +kernel
 
 theorem size4_empty_ne {c : OCode} {x : Nat}
     (hc : codeSize c = 4) (hx : x < 4) :
@@ -1428,14 +1425,17 @@ reduce in item1_08 (beta-redex code terms); the spectrum checks
 below are `native_decide` (compiled evaluation, axiom
 `Lean.ofReduceBool` disclosed in the loop record and visible in
 `#print axioms`). All other theorems in this section are kernel
-standard trio. -/
+standard trio. Update item1_20: empty-spectrum chunks and the
+item1_08 size4 chunk now use kernel `decide +kernel`; only the
+two large oracle-mask chunks (F8/F9 all-masks) remain native. -/
 
+set_option maxRecDepth 100000 in
 theorem size3_F8_empty_all :
     (exactList 3).all (fun c => (List.range 8).all (fun x =>
       let v := costB (fun _ => false) 8 c x
       v == (8, 0) || v == (8, 1) || v == (8, 2) || v == (8, 3)
         || v == (8, 5))) = true := by
-  native_decide
+  decide +kernel
 
 theorem size3_F8_oracle_all :
     (List.range 256).all (fun m => (exactList 3).all (fun c =>
@@ -1445,12 +1445,13 @@ theorem size3_F8_oracle_all :
           || v == (8, 5)))) = true := by
   native_decide
 
+set_option maxRecDepth 100000 in
 theorem size3_F9_empty_all :
     (exactList 3).all (fun c => (List.range 9).all (fun x =>
       let v := costB (fun _ => false) 9 c x
       v == (9, 0) || v == (9, 1) || v == (9, 2) || v == (9, 3)
         || v == (9, 5))) = true := by
-  native_decide
+  decide +kernel
 
 theorem size3_F9_oracle_all :
     (List.range 512).all (fun m => (exactList 3).all (fun c =>
@@ -1460,13 +1461,14 @@ theorem size3_F9_oracle_all :
           || v == (9, 5)))) = true := by
   native_decide
 
+set_option maxRecDepth 100000 in
 theorem size4_F16_empty_all :
     (exactList 4).all (fun c => (List.range 16).all (fun x =>
       let v := costB (fun _ => false) 16 c x
       v == (16, 0) || v == (16, 1) || v == (16, 2) || v == (16, 3)
         || v == (16, 4) || v == (16, 5) || v == (16, 6) || v == (16, 8)
         || v == (16, 9))) = true := by
-  native_decide
+  decide +kernel
 
 /-- Pairing with zero preserves tmCost exactly (queries and
 exhaustion), at every fuel/input/oracle. -/
