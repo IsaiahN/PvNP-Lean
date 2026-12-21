@@ -24,7 +24,11 @@ infinitely many squared clock values k = a^2+a+2 (kernel), and
 `rfind' query` forms (`empty_comp_right_rfind_query`,
 `empty_rfind_comp_right_eval`, `empty_rfind_comp_left_eval`)
 plus a native long-search witness `empty_hitting_long`
-refuting an `O(sqrt x)` hitting-time bound.
+refuting an `O(sqrt x)` hitting-time bound, and (loop
+sqbound_04) a `hitDepth` measure with first triangular/square
+existence lemmas and depth-1 step-bound corollaries
+(`exists_first_triangular/square`,
+`empty_rfind_comp_right/left_steps`).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized):
 the native theorems are exactly:
@@ -2110,6 +2114,149 @@ theorem empty_hitting_long :
       = some (42, 123) := by
   native_decide
 
+/-! ## Iterated hitting depth and first triangular/square indices
+
+`hitDepth` counts nesting of the constructors that can delay an
+empty-oracle search stop: `pair`/`comp` add one level over their
+children (simultaneous-zero and composition delays, as in the
+fourth-power example `pair (comp left right)
+(comp left (comp right right))`, whose zero set is the fourth
+powers), `prec`/`rfind'` add one level over their children on
+top of that, leaves have depth 0. This is a bookkeeping
+definition for the hitting analysis in loop_sqbound_03/04; no
+general hitting bound in terms of `hitDepth` is proved here
+(the psi bound remains the proved general bound). What is
+proved: the first triangular/square index at or after `m`
+exists within `3*sqrt m + 2` resp. `2*sqrt m + 1` steps, and
+the depth-1 nested searches of the previous section therefore
+take at most that many steps (plus one query) under their guard
+hypotheses. -/
+
+def hitDepth : OCode → Nat
+  | .zero => 0
+  | .succ => 0
+  | .left => 0
+  | .right => 0
+  | .query => 0
+  | .pair cf cg => max (hitDepth cf) (hitDepth cg) + 1
+  | .comp cf cg => max (hitDepth cf) (hitDepth cg) + 1
+  | .prec cf cg => max (hitDepth cf) (hitDepth cg) + 1
+  | .rfind' cf => hitDepth cf + 1
+
+theorem hitDepth_le_size (c : OCode) : hitDepth c ≤ codeSize c := by
+  induction c with
+  | zero => simp [hitDepth, codeSize]
+  | succ => simp [hitDepth, codeSize]
+  | left => simp [hitDepth, codeSize]
+  | right => simp [hitDepth, codeSize]
+  | query => simp [hitDepth, codeSize]
+  | pair cf cg ihf ihg =>
+    simp only [hitDepth, codeSize]
+    omega
+  | comp cf cg ihf ihg =>
+    simp only [hitDepth, codeSize]
+    omega
+  | prec cf cg ihf ihg =>
+    simp only [hitDepth, codeSize]
+    omega
+  | rfind' cf ihf =>
+    simp only [hitDepth, codeSize]
+    omega
+
+theorem exists_first_triangular (m : Nat) :
+    ∃ V, m ≤ V ∧ V ≤ m + 3 * Nat.sqrt m + 2 ∧ V.unpair.2 = 0 ∧
+      ∀ j, m ≤ j → j < V → j.unpair.2 ≠ 0 := by
+  have hsq : Nat.sqrt m * Nat.sqrt m ≤ m := by
+    have h := Nat.sqrt_le' m
+    rwa [pow_two] at h
+  have hlt : m < (Nat.sqrt m + 1) * (Nat.sqrt m + 1) := by
+    have h := Nat.lt_succ_sqrt m
+    simpa [Nat.succ_eq_add_one] using h
+  have hpair : Nat.pair (Nat.sqrt m + 1) 0
+      = (Nat.sqrt m + 1) * (Nat.sqrt m + 1) + (Nat.sqrt m + 1) := by
+    rw [pair_eq]
+    simp
+  have hex : ∃ j, m ≤ j ∧ j.unpair.2 = 0 := by
+    refine ⟨Nat.pair (Nat.sqrt m + 1) 0, ?_, ?_⟩
+    · rw [hpair]
+      omega
+    · rw [Nat.unpair_pair]
+  refine ⟨Nat.find hex, (Nat.find_spec hex).1, ?_, (Nat.find_spec hex).2,
+    ?_⟩
+  · have hle : Nat.find hex ≤ Nat.pair (Nat.sqrt m + 1) 0 :=
+      Nat.find_min' hex ⟨by rw [hpair]; omega, by
+        rw [Nat.unpair_pair]⟩
+    rw [hpair] at hle
+    have hexp : (Nat.sqrt m + 1) * (Nat.sqrt m + 1)
+        = Nat.sqrt m * Nat.sqrt m + 2 * Nat.sqrt m + 1 := by ring
+    omega
+  · intro j hj1 hj2 hj0
+    have hle : Nat.find hex ≤ j :=
+      Nat.find_min' hex ⟨hj1, hj0⟩
+    omega
+
+theorem exists_first_square (m : Nat) :
+    ∃ V, m ≤ V ∧ V ≤ m + 2 * Nat.sqrt m + 1 ∧ V.unpair.1 = 0 ∧
+      ∀ j, m ≤ j → j < V → j.unpair.1 ≠ 0 := by
+  have hsq : Nat.sqrt m * Nat.sqrt m ≤ m := by
+    have h := Nat.sqrt_le' m
+    rwa [pow_two] at h
+  have hlt : m < (Nat.sqrt m + 1) * (Nat.sqrt m + 1) := by
+    have h := Nat.lt_succ_sqrt m
+    simpa [Nat.succ_eq_add_one] using h
+  have hpair : Nat.pair 0 (Nat.sqrt m + 1)
+      = (Nat.sqrt m + 1) * (Nat.sqrt m + 1) := by
+    rw [pair_eq]
+    have hpos : 0 < Nat.sqrt m + 1 := by omega
+    simp [hpos]
+  have hex : ∃ j, m ≤ j ∧ j.unpair.1 = 0 := by
+    refine ⟨Nat.pair 0 (Nat.sqrt m + 1), ?_, ?_⟩
+    · rw [hpair]
+      omega
+    · rw [Nat.unpair_pair]
+  refine ⟨Nat.find hex, (Nat.find_spec hex).1, ?_, (Nat.find_spec hex).2,
+    ?_⟩
+  · have hle : Nat.find hex ≤ Nat.pair 0 (Nat.sqrt m + 1) :=
+      Nat.find_min' hex ⟨by rw [hpair]; omega, by
+        rw [Nat.unpair_pair]⟩
+    rw [hpair] at hle
+    have hexp : (Nat.sqrt m + 1) * (Nat.sqrt m + 1)
+        = Nat.sqrt m * Nat.sqrt m + 2 * Nat.sqrt m + 1 := by ring
+    omega
+  · intro j hj1 hj2 hj0
+    have hle : Nat.find hex ≤ j :=
+      Nat.find_min' hex ⟨hj1, hj0⟩
+    omega
+
+/-- Depth-1 nested search (right form) query bound: under the
+displayed fuel guards, the empty search stops at the first
+triangular index within `3*sqrt m + 3` queries. -/
+theorem empty_rfind_comp_right_steps (m f : Nat)
+    (hguard : ∀ j, m ≤ j → j ≤ m + 3 * Nat.sqrt m + 2 →
+      Nat.pair 1 j ≤ f - (j - m) - 1 ∧ j ≤ f - (j - m) - 1) :
+    ∃ V, OEvalnQ (fun _ => false) f
+        (.rfind' (.comp .right (.rfind' .query))) (Nat.pair 1 m)
+        = some (V, V - m + 1) ∧ V - m + 1 ≤ 3 * Nat.sqrt m + 3 := by
+  obtain ⟨V, hmV, hVle, hV0, hfirst⟩ := exists_first_triangular m
+  refine ⟨V, empty_rfind_comp_right_eval V (V - m) m f (by omega) hV0
+    hfirst (by
+      intro j hj1 hj2
+      exact hguard j hj1 (by omega)), by omega⟩
+
+/-- Depth-1 nested search (left form) query bound: stops at the
+first square index within `2*sqrt m + 2` queries. -/
+theorem empty_rfind_comp_left_steps (m f : Nat)
+    (hguard : ∀ j, m ≤ j → j ≤ m + 2 * Nat.sqrt m + 1 →
+      Nat.pair 1 j ≤ f - (j - m) - 1 ∧ j ≤ f - (j - m) - 1) :
+    ∃ V, OEvalnQ (fun _ => false) f
+        (.rfind' (.comp .left (.rfind' .query))) (Nat.pair 1 m)
+        = some (V, V - m + 1) ∧ V - m + 1 ≤ 2 * Nat.sqrt m + 2 := by
+  obtain ⟨V, hmV, hVle, hV0, hfirst⟩ := exists_first_square m
+  refine ⟨V, empty_rfind_comp_left_eval V (V - m) m f (by omega) hV0
+    hfirst (by
+      intro j hj1 hj2
+      exact hguard j hj1 (by omega)), by omega⟩
+
 #print axioms query_bound
 #print axioms tmCost_query_bound
 #print axioms conjBound_false_sq1
@@ -2132,5 +2279,11 @@ theorem empty_hitting_long :
 #print axioms empty_rfind_comp_right_eval
 #print axioms empty_rfind_comp_left_eval
 #print axioms empty_hitting_long
+
+#print axioms hitDepth_le_size
+#print axioms exists_first_triangular
+#print axioms exists_first_square
+#print axioms empty_rfind_comp_right_steps
+#print axioms empty_rfind_comp_left_steps
 
 end SquaredBoundShadow
