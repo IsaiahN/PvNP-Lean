@@ -2556,7 +2556,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - REFUTER before search: GQ-5 axis 2; GQ-10 scalar saving forbidden; GQ-4; 1493 scope correction (non-scalar per-coordinate bounds admissible but not exhibited general); donor OUTSIDE-SOURCE.
 - FIFTH-FAILURE: distinct from GQ-16 (canonical height unique representative) - this tests EFFECTIVITY/EXPLICIT CONSTANTS, not uniqueness.
 - SHADOW: explicit bound in number theory is not a PPT act(.)/B(.) receipt; no claim imported.
-- Status: REGISTERED, OPEN, UNBANKED. Source: books2_text/heights_bombieri.txt (669p). Artifact: papers/room_bk4_heights_effective.md. no claim.
+- Status: BANKED (Run 1809): CLOSED - E-double-dagger G3 class PASS / general FAIL (wrong currency: height not actions); NOT FOUND object-scoped + NOT SEARCHED-with-reason, tuple 0/6 A1; slot-vi face unchanged. Artifact: papers/room_bk4_heights_effective.md. no claim.
 
 ## ROOM BK-5 - Halle-Nicaise motivic zeta functions: boundary/model skeleton (slot vii)
 
