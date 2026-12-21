@@ -652,11 +652,79 @@ theorem sizeEvasion_simultaneous :
     ∧ (∀ p, sizeEvasionBase.predU p ↔ sizeEvasionBase.predB p) :=
   ⟨fun _ => rfl, fun _ => Iff.rfl⟩
 
+/-! ## Class 2: input clocks. Attainability derived. -/
+
+/-- Weakened attainability A4': only query counts actually attained
+by a B-side (breaking) evaluation need an empty-oracle witness.
+`schema_pump_imp` only ever uses this form. -/
+def AttainableBreaking (S : SchemaSlot) : Prop :=
+  ∀ (p : OCode × Nat) (q' : Nat), S.predB p →
+    (∃ O, S.oracleCostB O p = (S.clockB p, q')) →
+    ∃ p', S.predU p'
+      ∧ S.oracleCostU (fun _ => false) p' = (S.clockB p, q')
+
+theorem schema_pump_imp' (S : SchemaBarrier)
+    (hA : AttainableBreaking S.toSchemaSlot) : False := by
+  obtain ⟨O, p, hpred, hbreak⟩ := S.breakRel
+  obtain ⟨q', hq'⟩ := tmCost_mem (fun n => O (OCode.query, n)) (S.clockB p) p.1 p.2
+  have hcostB : S.oracleCostB O p = (S.clockB p, q') := by
+    rw [S.tmB]; exact hq'
+  obtain ⟨p', hpredU, hcostU⟩ := hA p q' hpred ⟨O, hcostB⟩
+  have huniv := S.universal p' hpredU
+  rw [hcostU] at huniv
+  rw [hcostB, huniv] at hbreak
+  exact Bool.noConfusion hbreak
+
+/-- Input clocks with a sub-clock witness input carrying admissible
+pump codes: attainability (full A4) DERIVES. Pump richness is the
+`pumpCode` family at suitable inputs; no same-input restriction. -/
+theorem attainable_of_input_clock_witness (S : SchemaSlot) (B : Nat → Nat)
+    (hU : ∀ p, S.clockU p = B p.2) (hB : ∀ p, S.clockB p = B p.2)
+    (hwit : ∀ (p : OCode × Nat) (q' : Nat), ∃ x',
+      B x' = B p.2 ∧ x' < B x' ∧ S.predU (pumpCode q', x')) :
+    Attainable S := by
+  intro p q' hpred
+  obtain ⟨x', hx1, hx2, hx3⟩ := hwit p q'
+  refine ⟨(pumpCode q', x'), hx3, ?_⟩
+  have hclk : S.clockU (pumpCode q', x') = S.clockB p := by
+    rw [hU, hx1, ← hB p]
+  rw [S.tmU, hclk]
+  have hlt : x' < S.clockB p := by
+    rw [hB p]; exact hx1 ▸ hx2
+  obtain ⟨k, hk⟩ : ∃ k, S.clockB p = k + 1 := ⟨S.clockB p - 1, by omega⟩
+  rw [hk]
+  exact pump_tmCost_any (fun _ => false) k q' x' (by omega)
+
+/-- Corollary: polynomial-style input clock `x + 2` (witness = the
+same input), pump codes admissible everywhere (e.g. predU = True). -/
+theorem attainable_input_clock_poly2 (S : SchemaSlot)
+    (hU : ∀ p, S.clockU p = p.2 + 2) (hB : ∀ p, S.clockB p = p.2 + 2)
+    (hpump : ∀ (q x : Nat), S.predU (pumpCode q, x)) :
+    Attainable S := by
+  apply attainable_of_input_clock_witness S (fun x => x + 2) hU hB
+  intro p q'
+  exact ⟨p.2, rfl, by omega, hpump q' p.2⟩
+
+/-- Corollary: constant clock >= 1 seen as an input clock
+(witness input 0), recovering the single-fuel regime with the
+pump-closure hypothesis at input 0 only. -/
+theorem attainable_input_clock_const (S : SchemaSlot) (c : Nat) (hc : 1 ≤ c)
+    (hU : ∀ p, S.clockU p = c) (hB : ∀ p, S.clockB p = c)
+    (hpump0 : ∀ q, S.predU (pumpCode q, 0)) :
+    Attainable S := by
+  apply attainable_of_input_clock_witness S (fun _ => c) hU hB
+  intro p q'
+  exact ⟨0, rfl, by omega, hpump0 q'⟩
+
 #print axioms mem_codesUpTo_self
 #print axioms size4_all_ok
 #print axioms size4_empty_ne
 #print axioms sizeEvasionBarrier
 #print axioms sizeEvasion_not_attainable
 #print axioms witness_oracle_cost
+#print axioms schema_pump_imp'
+#print axioms attainable_of_input_clock_witness
+#print axioms attainable_input_clock_poly2
+#print axioms attainable_input_clock_const
 
 end CandidateAttainShadow
