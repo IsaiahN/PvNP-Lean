@@ -2583,6 +2583,15 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - SHADOW: a junction map is a localization, not a supply; an AU reverser is named, not fired; no claim imported; route ceiling; two grades never merged.
 - Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Artifact: papers/room_au2_junction_screen.md. Source citation: AU §5 (unbanked, other-writer, not committed) + BANKED Runs 1552/1563-1567. no claim.
 
+## ROOM CV-1 - non-scalar currency conversion: can a priced height bound be spent in actions?
+
+- DECIDES: does the corridor admit a PROVABLE, non-scalar relation that converts a witness-attached numeric price in one currency (BK-4's explicit height bound) into a price in the actions currency - a per-coordinate/predicate relation or ratio with a named domain and a proof - without being the forbidden scalarization? A != B checkable: (A) a bank-named relation with (i) a general-form statement, (ii) a proof it preserves the two per-coordinate orders without summing them, (iii) a general-grade application to a concrete witness family - name it before testing and score the full six-axis tuple; (B) only per-instrument measured rates exist, or any candidate relation collapses to the killed faithful-scalarization form - stamp NOT SEARCHED-with-reason and itemise the missing general-grade content. SURVIVES only on a completed full tuple; no manufacture.
+- REFUTER before search: TwoCurrencies 1493 (proved NO faithful scalarization: no single monotone Cost->Nat faithful to both coordinate orders, via incomparable pair (2,0)/(0,1)); scope correction (TOY/grammar grade, non-scalar per-coordinate bounds admissible but NOT exhibited general); Fig 12 :125-130 "two currencies do not add / summing them is the error, not the fix"; the record's RECLASSIFIED CONVERSION RATE row (measured per instrument; universal form is the OPEN THEOREM; no figure line fixes the rate); the four banked borders of the universal conversion rate - non-relativizing (BGS 1975), non-natural (RR94), density-gated (Mahaney 1982), landscape-aware (Ladner 1975); GQ-10 scalar saving FORBIDDEN; BK-4 wrong currency. Donor BK-4 is a banked source row, not a receipt for this room.
+- FIFTH-FAILURE: distinct from GQ-10 (single scalar saving) - this tests a NON-scalar relation explicitly permitted by the 1493 scope correction; distinct from BK-4 (which tested the price, not a conversion); if the candidate collapses to faithful scalarization, stamp B with G3 reason.
+- PRE-REGISTRATION: name the two currencies, the relation's form, its domain, and the four borders it must dodge BEFORE search.
+- SHADOW: a measured per-instrument rate is not a universal rate; a partial order is not a price; analogy != receipt; route ceiling; no claim imported.
+- Status: REGISTERED, OPEN, UNBANKED (2026-12-20, user direction). Artifact: papers/room_cv1_currency_conversion.md. no claim.
+
 ## Common rules (kept intact across all four rooms)
 
 1. Tether first, world second. Read `watson/FIGURES_TEXT.md`, grep the question's quantities, and QUOTE verbatim as `Fig N :line` BEFORE concluding.
