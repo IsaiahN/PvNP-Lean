@@ -21,8 +21,9 @@ gates and are robust to that choice.
 
 No filler existence is claimed, no P vs NP claim, no circuit lower
 bound. Every concrete check is kernel `decide`/`rfl` over the
-structural evaluator `evalC`; there is no `native_decide` in this
-file, so the axiom audit below itemizes no native chunk.
+structural evaluator `evalC`; there is no native-decision
+tactic anywhere in this file, so the axiom audit below
+itemizes no native chunk.
 
 ## Objects and the three betas
 
@@ -140,7 +141,14 @@ theorem sizeC_pos : ∀ c : Circ, 1 ≤ sizeC c := by
 
 /-- Queries never exceed evaluated steps, for every oracle and
 assignment: each query is an evaluated oracle gate. This is the
-circuit analogue of `evalB2_queries_le_consumed`. -/
+circuit analogue of `evalB2_queries_le_consumed`.
+Repair note (loop bridgespectra_02): the `iteC` branch proof
+uses `simp only [...] at ih ⊢` followed by `split`, the pattern
+landed in the sister `BridgeCandidateShadow` replay (read-only
+reference, not imported here; same pattern in the
+`BridgeTransferShadow` CircApp replay). The earlier
+full-`simp` by-cases branch depended on the ambient simp set
+and failed in the candidate room tree. -/
 theorem queries_le_steps (O a : Nat -> Bool) :
     ∀ c : Circ, queriesOf O a c ≤ stepsOf O a c := by
   intro c
@@ -150,30 +158,20 @@ theorem queries_le_steps (O a : Nat -> Bool) :
   | input i => simp [queriesOf, stepsOf, evalC]
   | oracleLeaf k => simp [queriesOf, stepsOf, evalC]
   | notC c ih =>
-    simp only [queriesOf, stepsOf] at ih
-    simp only [queriesOf, stepsOf, evalC]
+    simp only [queriesOf, stepsOf, evalC] at ih ⊢
     omega
   | andC x y ihx ihy =>
-    simp only [queriesOf, stepsOf] at ihx ihy
-    simp only [queriesOf, stepsOf, evalC]
+    simp only [queriesOf, stepsOf, evalC] at ihx ihy ⊢
     omega
   | orC x y ihx ihy =>
-    simp only [queriesOf, stepsOf] at ihx ihy
-    simp only [queriesOf, stepsOf, evalC]
+    simp only [queriesOf, stepsOf, evalC] at ihx ihy ⊢
     omega
   | oracleOf c ih =>
-    simp only [queriesOf, stepsOf] at ih
-    simp only [queriesOf, stepsOf, evalC]
+    simp only [queriesOf, stepsOf, evalC] at ih ⊢
     omega
   | iteC cond x y ihc ihx ihy =>
-    simp only [queriesOf, stepsOf] at ihc ihx ihy
-    by_cases h : (evalC O a cond).1 = true
-    · simp [queriesOf, stepsOf, evalC, h]
-      omega
-    · have hf : (evalC O a cond).1 = false := by
-        cases h2 : (evalC O a cond).1 <;> simp_all
-      simp [queriesOf, stepsOf, evalC, hf]
-      omega
+    simp only [queriesOf, stepsOf, evalC] at ihc ihx ihy ⊢
+    split <;> omega
 
 /-- Queries at any oracle never exceed syntactic size. The load
 bearing bound for B-size: fiber spectra at size `K` live in
@@ -187,30 +185,20 @@ theorem queries_le_size (O a : Nat -> Bool) :
   | input i => simp [queriesOf, sizeC, evalC]
   | oracleLeaf k => simp [queriesOf, sizeC, evalC]
   | notC c ih =>
-    simp only [queriesOf] at ih
-    simp only [queriesOf, sizeC, evalC]
+    simp only [queriesOf, sizeC, evalC] at ih ⊢
     omega
   | andC x y ihx ihy =>
-    simp only [queriesOf] at ihx ihy
-    simp only [queriesOf, sizeC, evalC]
+    simp only [queriesOf, sizeC, evalC] at ihx ihy ⊢
     omega
   | orC x y ihx ihy =>
-    simp only [queriesOf] at ihx ihy
-    simp only [queriesOf, sizeC, evalC]
+    simp only [queriesOf, sizeC, evalC] at ihx ihy ⊢
     omega
   | oracleOf c ih =>
-    simp only [queriesOf] at ih
-    simp only [queriesOf, sizeC, evalC]
+    simp only [queriesOf, sizeC, evalC] at ih ⊢
     omega
   | iteC cond x y ihc ihx ihy =>
-    simp only [queriesOf] at ihc ihx ihy
-    by_cases h : (evalC O a cond).1 = true
-    · simp [queriesOf, sizeC, evalC, h]
-      omega
-    · have hf : (evalC O a cond).1 = false := by
-        cases h2 : (evalC O a cond).1 <;> simp_all
-      simp [queriesOf, sizeC, evalC, hf]
-      omega
+    simp only [queriesOf, sizeC, evalC] at ihc ihx ihy ⊢
+    split <;> omega
 
 theorem steps_pos (O a : Nat -> Bool) :
     ∀ c : Circ, 1 ≤ stepsOf O a c := by
@@ -221,28 +209,20 @@ theorem steps_pos (O a : Nat -> Bool) :
   | input i => simp [stepsOf, evalC]
   | oracleLeaf k => simp [stepsOf, evalC]
   | notC c ih =>
-    simp only [stepsOf] at ih
-    simp only [stepsOf, evalC]
+    simp only [stepsOf, evalC] at ih ⊢
     omega
   | andC x y ihx ihy =>
-    simp only [stepsOf] at ihx ihy
-    simp only [stepsOf, evalC]
+    simp only [stepsOf, evalC] at ihx ihy ⊢
     omega
   | orC x y ihx ihy =>
-    simp only [stepsOf] at ihx ihy
-    simp only [stepsOf, evalC]
+    simp only [stepsOf, evalC] at ihx ihy ⊢
     omega
   | oracleOf c ih =>
-    simp only [stepsOf] at ih
-    simp only [stepsOf, evalC]
+    simp only [stepsOf, evalC] at ih ⊢
     omega
   | iteC cond x y ihc ihx ihy =>
-    simp only [stepsOf] at ihc ihx ihy
-    by_cases h : (evalC O a cond).1 = true
-    · simp [stepsOf, evalC, h]
-    · have hf : (evalC O a cond).1 = false := by
-        cases h2 : (evalC O a cond).1 <;> simp_all
-      simp [stepsOf, evalC, hf]
+    simp only [stepsOf, evalC] at ihc ihx ihy ⊢
+    split <;> omega
 
 /-! ## Gadgets: oracle chain pump and NOT padding -/
 
@@ -316,8 +296,7 @@ theorem notChain_queries (O a : Nat -> Bool) (n : Nat) (c : Circ) :
   | zero => rfl
   | succ n ih =>
     have h := ih c
-    simp only [queriesOf] at h
-    simp only [notChain, queriesOf, evalC]
+    simp only [notChain, queriesOf, evalC] at h ⊢
     exact h
 
 theorem notChain_steps (O a : Nat -> Bool) (n : Nat) (c : Circ) :
@@ -326,8 +305,7 @@ theorem notChain_steps (O a : Nat -> Bool) (n : Nat) (c : Circ) :
   | zero => simp [notChain]
   | succ n ih =>
     have h := ih c
-    simp only [stepsOf] at h
-    simp only [notChain, stepsOf, evalC]
+    simp only [notChain, stepsOf, evalC] at h ⊢
     omega
 
 def emptyO : Nat -> Bool := fun _ => false
