@@ -1060,4 +1060,112 @@ object is imported or claimed by that instantiation. -/
 #print axioms tmConstructivePoly_of_falseSet_neg
 #print axioms tmConstructivePoly_falseSetQb
 
+/-! ## Loop fintable_04: concrete instantiation at `QbBridge`
+(BridgeInstShadow, landed in 4e7aef7b/4e79603a)
+
+The queued concrete step of fintable_03, now unblocked. Read
+this loop, read-only, not imported and not edited:
+`lean/BridgeInstShadow.lean` section 4 defines
+
+`QbBridge : Cost → Bool := fun c => !(c = (0, 1) || c = (3, 6))`
+
+(false exactly at `(0, 1)`, its cheap violator `f`, and `(3, 6)`,
+the consumed-beta gap point), used as the `Qb` field of the
+concrete `bridgeOracleSlot` there (with `Alg = Circ × Nat`,
+`cost = costEmpty`, frozen-empty `bridgeBeta`, and completeness
+fields `universalBridge`, `boundedViolatorsBridge`,
+`breakRelBridge`/`breakAlgBridge`, `algCostBridge_bool` in
+loop bridgeinst_01/02 and the bridgecandidate_01 loop).
+
+Instantiation here, in the exact landing form named in
+fintable_03 D4: the Qb is replayed verbatim below as
+`qBBridgeReplay` (attribution: BridgeInstShadow section 4;
+replay, not import, so this file stays standalone against
+SlotIIAtom), its false set is the finite explicit list
+`bridgeFalseTable = [(0, 1), (3, 6)]`, agreement
+`∀ c, qBBridgeReplay c = true ↔ c ∉ bridgeFalseTable` is by
+kernel `simp` case split on the two false points, and the
+conclusion is by the fintable_03 generic corollary
+`tmConstructivePoly_of_falseSet` at fuel `tablePoly
+bridgeFalseTable`. Bound: `C = tableMeasure bridgeFalseTable =
+41` by kernel `decide` (`Nat.pair 0 1 = 1`, `Nat.pair 3 6 = 39`,
+length 2); with `s = a + b`, `U = 2 * (s + 43) ^ 2 + s + 51`,
+`M = 4 * U + 4 = 8 * (s + 43) ^ 2 + 4 * s + 208`, fuel eval
+`= (4 * (M + 2) ^ 2 + 3) ^ 2 + M + 3` (see `tablePoly_bridge_eval`).
+
+SlotData note: the carrier `slotBridgeQb` mirrors the bridge
+candidate's Qb FUNCTION only (plus its `f = (0, 1)`), via the
+fintable_02 `falsePairSlot` pattern (Alg Bool, toy costs
+`(0, 0)`/`(2, 0)`). It is NOT `bridgeOracleSlot`: the circuit
+algorithm type, `costEmpty`/`bridgeBeta` cost machinery,
+universal/bounded/break fields, and `algCostBridge_bool` are
+the sister rooms' completeness (bridgecandidate_01,
+bridgeinst_01/02), neither imported nor reproved here. Checker
+for a concrete Qb is not candidate completeness (the
+fintable_02 N3 boundary). The sister room's named TM-grounding
+gap (`GAP_CIRCUIT_TM_GROUNDING` there) is likewise that room's;
+this instantiation is at OCode grade (`TMConstructivePoly`,
+S25), which is the grade of this file. No filler instance is
+claimed, no P=NP or P≠NP claim, no circuit lower bound. -/
+
+/-- Bridge false-set table `[(0, 1), (3, 6)]` (QbBridge is false
+exactly here; BridgeInstShadow section 4). -/
+def bridgeFalseTable : List Cost := [(0, 1), (3, 6)]
+
+/-- `QbBridge` replayed verbatim from `BridgeInstShadow.lean`
+section 4 (read-only, not imported). -/
+def qBBridgeReplay : Cost → Bool :=
+  fun c => !(c = (0, 1) || c = (3, 6))
+
+theorem qBBridgeReplay_agree (c : Cost) :
+    qBBridgeReplay c = true ↔ c ∉ bridgeFalseTable := by
+  by_cases h1 : c = (0, 1) <;> by_cases h3 : c = (3, 6) <;>
+    simp [qBBridgeReplay, bridgeFalseTable, h1, h3]
+
+/-- Bridge carrier slot: `SlotData` mirroring `QbBridge` (with
+the candidate's `f = (0, 1)`); see the section note. This is
+not the sister `bridgeOracleSlot` object. -/
+def slotBridgeQb : SlotData :=
+  falsePairSlot qBBridgeReplay (0, 1)
+    (by intro b; cases b <;> simp [qBBridgeReplay])
+    (by simp [qBBridgeReplay])
+    (by simp [bits, actions])
+    (by simp)
+
+theorem tableMeasure_bridge : tableMeasure bridgeFalseTable = 41 := by
+  decide
+
+theorem tablePoly_bridge_eval (s : Nat) :
+    (tablePoly bridgeFalseTable).eval s
+      = fuelBoundNat (4 * (2 * (s + 43) ^ 2 + s + 51) + 4) + 1 := by
+  have hU : tableU bridgeFalseTable s = 2 * (s + 43) ^ 2 + s + 51 := by
+    unfold tableU
+    rw [tableMeasure_bridge]
+  rw [tablePoly_eval, hU]
+
+/-- Concrete instantiation (TASK 3 landing): the carrier slot
+mirroring `QbBridge` is `TMConstructivePoly`, via
+`rejTableCode bridgeFalseTable` at fuel `tablePoly
+bridgeFalseTable` (`tablePoly_bridge_eval`), by the generic
+corollary `tmConstructivePoly_of_falseSet`. -/
+theorem tmConstructivePoly_slotBridgeQb : TMConstructivePoly slotBridgeQb :=
+  tmConstructivePoly_of_falseSet slotBridgeQb bridgeFalseTable
+    qBBridgeReplay_agree
+
+/-- General form: any slot whose Qb agrees with nonmembership
+in `bridgeFalseTable` is `TMConstructivePoly`. -/
+theorem tmConstructivePoly_of_qBBridge (S : SlotData)
+    (hS : ∀ c : Cost, (S.Qb c = true ↔ c ∉ bridgeFalseTable)) :
+    TMConstructivePoly S :=
+  tmConstructivePoly_of_falseSet S bridgeFalseTable hS
+
+/-! ## Axiom audit, fintable_04 section (no `native_decide`) -/
+
+#print axioms qBBridgeReplay_agree
+#print axioms slotBridgeQb
+#print axioms tableMeasure_bridge
+#print axioms tablePoly_bridge_eval
+#print axioms tmConstructivePoly_slotBridgeQb
+#print axioms tmConstructivePoly_of_qBBridge
+
 end FiniteTableCheckerShadow
