@@ -40,7 +40,12 @@ empty output bound replayed from SquaredBoundShadow sqbound_05,
 `phiF_altQ_conditional`), including the loop_collapse_08 EB
 two-factor bound (`EBstep`/`EB`, `EB_mono_le`,
 `eval_empty_le_EB`, `tmCost_empty_le_EB`, `EB_sqCode_le`,
-`EB_rfindNest_ge`, `EB_rfindNest_crossing`), all kernel;
+`EB_rfindNest_ge`, `EB_rfindNest_crossing`), including the
+loop_collapse_09 EBsum sum-form bound (`EBSumOfC`,
+`EBsumStep`/`EBsum`, `EBsum_mono_le`, `sum_j2_sqrt_le`,
+`eval_empty_le_EBsum`, `tmCost_empty_le_EBsum`,
+`EBsum_rfindNest_eq`, `EBsum_rfindNest_crossing`,
+`rfindNest_empty_eval`, `tmCost_rfindNest`), all kernel;
 `phiF_lt_altQ` uses a disclosed
 `set_option maxHeartbeats 400000`. This matches the disclosure
 pattern of CombinedClockShadow.
@@ -3657,6 +3662,674 @@ theorem tmCost_empty_le_EB (F : Nat) (c : OCode) (x q : Nat)
     exact eval_empty_le_EB F c x y q he
 
 
+
+/-! ## EBsum: sum-form two-factor bound (loop_collapse_09)
+
+`EBsumStep prev F c x` replaces the EB maxima over guard
+ranges by sums over guard-admissible step inputs:
+rfind' sums EBsumStep cf over pair (fst x) j for
+j <= sqrt(F+1); prec sums cg step terms over rounds
+j <= snd x and intermediate values i <= sqrt F, with the
+recursive prec term taken at the exact input
+pair (fst x) (snd x - 1); comp keeps the min with Bnd over
+the vBoundU range sum. `EBSumOfC g B` is the finite sum of
+g over z <= B. Key arithmetic: sum_{j<=B} (j+2) <=
+(B+1)*(B+2), and at B = sqrt F this is <= 4*(F+1) for
+F >= 1 (t*t<=F for t=sqrt F via Nat.le_sqrt.mp le_rfl).
+Sister room sqbound_07 landed exact-step sums (phiSum)
+for their triangular predicate; the range-sum here is the
+guard-range analogue for arbitrary codes. -/
+
+def EBSumOfC (g : Nat → Nat) : Nat → Nat
+  | 0 => g 0
+  | B + 1 => EBSumOfC g B + g (B + 1)
+
+theorem le_EBSumOfC {g : Nat → Nat} {B z : Nat}
+    (hz : z ≤ B) : g z ≤ EBSumOfC g B := by
+  induction B generalizing z with
+  | zero =>
+    have hz0 : z = 0 := by omega
+    subst hz0
+    exact le_rfl
+  | succ B ih =>
+    by_cases hle : z ≤ B
+    · exact le_trans (ih hle) (Nat.le_add_right _ _)
+    · have hz1 : z = B + 1 := by omega
+      subst hz1
+      exact Nat.le_add_left _ _
+
+theorem EBSumOfC_mono_B {g : Nat → Nat} {B B' : Nat}
+    (h : B ≤ B') : EBSumOfC g B ≤ EBSumOfC g B' := by
+  induction B', h using Nat.le_induction with
+  | base => exact le_rfl
+  | succ m _ ih => exact le_trans ih (Nat.le_add_right _ _)
+
+theorem EBSumOfC_mono_f {g h : Nat → Nat}
+    (hfg : ∀ x, g x ≤ h x) (B : Nat) :
+    EBSumOfC g B ≤ EBSumOfC h B := by
+  induction B with
+  | zero => exact hfg 0
+  | succ B ih =>
+    simp only [EBSumOfC]
+    exact Nat.add_le_add ih (hfg (B + 1))
+
+theorem EBSumOfC_le {g : Nat → Nat} {B M : Nat}
+    (h : ∀ z, z ≤ B → g z ≤ M) : EBSumOfC g B ≤ (B + 1) * M := by
+  induction B with
+  | zero =>
+    simp only [EBSumOfC, Nat.zero_add, one_mul]
+    exact h 0 le_rfl
+  | succ B ih =>
+    have h1 := ih (fun z hz => h z (by omega))
+    have h2 := h (B + 1) le_rfl
+    simp only [EBSumOfC]
+    have hM : 0 ≤ M := Nat.zero_le M
+    calc EBSumOfC g B + g (B + 1)
+        ≤ (B + 1) * M + M := Nat.add_le_add h1 h2
+      _ = (B + 1 + 1) * M := by ring
+
+theorem EBSumOfC_congr {f g : Nat → Nat} {B : Nat}
+    (h : ∀ k, k ≤ B → f k = g k) : EBSumOfC f B = EBSumOfC g B := by
+  induction B with
+  | zero => exact h 0 le_rfl
+  | succ B ih =>
+    have ih' := ih (fun k hk => h k (by omega))
+    simp only [EBSumOfC, ih', h (B + 1) le_rfl]
+
+theorem EBSumOfC_succ_split (g : Nat → Nat) : ∀ B : Nat,
+    EBSumOfC g (B + 1) = g 0 + EBSumOfC (fun k => g (k + 1)) B := by
+  intro B
+  induction B generalizing g with
+  | zero => simp [EBSumOfC]
+  | succ B ih =>
+    show EBSumOfC g (B + 2) = g 0 + EBSumOfC (fun k => g (k + 1)) (B + 1)
+    have h1 : EBSumOfC g (B + 2) = EBSumOfC g (B + 1) + g (B + 2) := rfl
+    have h2 : EBSumOfC (fun k => g (k + 1)) (B + 1)
+        = EBSumOfC (fun k => g (k + 1)) B + g (B + 2) := rfl
+    rw [h1, ih, h2]
+    ring
+
+theorem EBSumOfC_shift_le : ∀ (g : Nat → Nat) (m B : Nat), m ≤ B →
+    EBSumOfC (fun k => g (m + k)) (B - m) ≤ EBSumOfC g B := by
+  intro g m
+  induction m generalizing g with
+  | zero =>
+    intro B _
+    have hcong : EBSumOfC (fun k => g (0 + k)) (B - 0) = EBSumOfC g B := by
+      rw [Nat.sub_zero]
+      exact EBSumOfC_congr (fun k _ => by rw [Nat.zero_add])
+    exact le_of_eq hcong
+  | succ m ih =>
+    intro B hmB
+    have hB1 : 1 ≤ B := by omega
+    have hsplit : EBSumOfC g B
+        = g 0 + EBSumOfC (fun k => g (k + 1)) (B - 1) := by
+      have hBeq : B = (B - 1) + 1 := by omega
+      conv_lhs => rw [hBeq]
+      exact EBSumOfC_succ_split g (B - 1)
+    have hsub_eq : B - 1 - m = B - (m + 1) := by omega
+    have hih := ih (fun k => g (k + 1)) (B - 1) (by omega)
+    rw [hsub_eq] at hih
+    have hcong : EBSumOfC (fun k => g (m + k + 1)) (B - (m + 1))
+        = EBSumOfC (fun k => g (m + 1 + k)) (B - (m + 1)) :=
+      EBSumOfC_congr (fun k _ => by
+        have hidx : m + k + 1 = m + 1 + k := by ring
+        rw [hidx])
+    rw [hsplit]
+    refine le_trans ?_ (Nat.le_add_left _ _)
+    rw [← hcong]
+    exact hih
+
+/-- Key arithmetic: sum_{j<=B} (j+2) <= (B+1)*(B+2). -/
+theorem sum_j2_le (B : Nat) :
+    EBSumOfC (fun j => j + 2) B ≤ (B + 1) * (B + 2) :=
+  EBSumOfC_le (fun z hz => by omega)
+
+/-- Key arithmetic at B = sqrt F: sum_{j<=sqrt F} (j+2) <=
+4*(F+1) for 1 <= F. -/
+theorem sum_j2_sqrt_le : ∀ F, 1 ≤ F →
+    EBSumOfC (fun j => j + 2) (Nat.sqrt F) ≤ 4 * (F + 1) := by
+  intro F hF
+  have ht2 : Nat.sqrt F * Nat.sqrt F ≤ F := Nat.le_sqrt.mp le_rfl
+  have htF : Nat.sqrt F ≤ F := Nat.sqrt_le_self F
+  refine le_trans (sum_j2_le (Nat.sqrt F)) ?_
+  nlinarith [ht2, htF, Nat.zero_le (Nat.sqrt F)]
+
+def EBsumStep (prev : OCode → Nat → Nat) (F : Nat) : OCode → Nat → Nat
+  | .zero, _ => 1
+  | .succ, _ => 1
+  | .left, _ => 1
+  | .right, _ => 1
+  | .query, _ => 1
+  | .pair cf cg, x => EBsumStep prev F cf x + EBsumStep prev F cg x
+  | .comp cf cg, x => EBsumStep prev F cg x
+      + min (EBSumOfC (EBsumStep prev F cf) (vBoundU (F + 1) cg x))
+            (Bnd cf (F + 1))
+  | .prec cf cg, x => (x.unpair.2 + 1) * EBsumStep prev F cf x.unpair.1
+      + EBSumOfC (fun j => EBSumOfC
+          (fun i => EBsumStep prev F cg (Nat.pair x.unpair.1 (Nat.pair j i)))
+          (Nat.sqrt F)) x.unpair.2
+      + prev (.prec cf cg) (Nat.pair x.unpair.1 (x.unpair.2 - 1))
+  | .rfind' cf, x => EBSumOfC
+      (fun j => EBsumStep prev F cf (Nat.pair x.unpair.1 j)) (Nat.sqrt (F + 1))
+
+def EBsum : Nat → OCode → Nat → Nat
+  | 0 => fun _ _ => 0
+  | F + 1 => EBsumStep (EBsum F) F
+
+theorem EBsum_succ (F : Nat) (c : OCode) (x : Nat) :
+    EBsum (F + 1) c x = EBsumStep (EBsum F) F c x := rfl
+
+theorem EBsumStep_pair (prev : OCode → Nat → Nat) (F : Nat) (cf cg : OCode) (x : Nat) :
+    EBsumStep prev F (.pair cf cg) x
+      = EBsumStep prev F cf x + EBsumStep prev F cg x := rfl
+
+theorem EBsumStep_comp (prev : OCode → Nat → Nat) (F : Nat) (cf cg : OCode) (x : Nat) :
+    EBsumStep prev F (.comp cf cg) x = EBsumStep prev F cg x
+      + min (EBSumOfC (EBsumStep prev F cf) (vBoundU (F + 1) cg x))
+            (Bnd cf (F + 1)) := rfl
+
+theorem EBsumStep_prec (prev : OCode → Nat → Nat) (F : Nat) (cf cg : OCode) (x : Nat) :
+    EBsumStep prev F (.prec cf cg) x
+      = (x.unpair.2 + 1) * EBsumStep prev F cf x.unpair.1
+        + EBSumOfC (fun j => EBSumOfC
+            (fun i => EBsumStep prev F cg (Nat.pair x.unpair.1 (Nat.pair j i)))
+            (Nat.sqrt F)) x.unpair.2
+        + prev (.prec cf cg) (Nat.pair x.unpair.1 (x.unpair.2 - 1)) := rfl
+
+theorem EBsumStep_rfind (prev : OCode → Nat → Nat) (F : Nat) (cf : OCode) (x : Nat) :
+    EBsumStep prev F (.rfind' cf) x
+      = EBSumOfC (fun j => EBsumStep prev F cf (Nat.pair x.unpair.1 j))
+          (Nat.sqrt (F + 1)) := rfl
+
+theorem EBsumStep_leaf (prev : OCode → Nat → Nat) (F : Nat) (x : Nat) :
+    EBsumStep prev F .zero x = 1 ∧ EBsumStep prev F .succ x = 1 ∧
+    EBsumStep prev F .left x = 1 ∧ EBsumStep prev F .right x = 1 ∧
+    EBsumStep prev F .query x = 1 := ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- EBsumStep monotone in prev function and fuel (EB analogue). -/
+theorem EBsumStep_mono {f g : OCode → Nat → Nat} {F F' : Nat}
+    (hfg : ∀ c x, f c x ≤ g c x) (hFF : F ≤ F') :
+    ∀ (c : OCode) (x : Nat), EBsumStep f F c x ≤ EBsumStep g F' c x := by
+  intro c
+  induction c with
+  | zero => intro x; exact le_rfl
+  | succ => intro x; exact le_rfl
+  | left => intro x; exact le_rfl
+  | right => intro x; exact le_rfl
+  | query => intro x; exact le_rfl
+  | pair cf cg ihf ihg =>
+    intro x
+    rw [EBsumStep_pair, EBsumStep_pair]
+    exact Nat.add_le_add (ihf x) (ihg x)
+  | comp cf cg ihf ihg =>
+    intro x
+    rw [EBsumStep_comp, EBsumStep_comp]
+    refine Nat.add_le_add (ihg x) ?_
+    refine min_le_min ?_ (Bnd_mono cf (by omega))
+    refine le_trans (EBSumOfC_mono_f (fun z => ihf z) _) ?_
+    · exact EBSumOfC_mono_B (vBoundU_mono_F (by omega) cg x)
+  | prec cf cg ihf ihg =>
+    intro x
+    rw [EBsumStep_prec, EBsumStep_prec]
+    refine Nat.add_le_add (Nat.add_le_add ?_ ?_) ?_
+    · exact Nat.mul_le_mul_left _ (ihf x.unpair.1)
+    · refine EBSumOfC_mono_f (fun j => ?_) _
+      refine le_trans (EBSumOfC_mono_f (fun i => ihg _) _) ?_
+      · exact EBSumOfC_mono_B (Nat.sqrt_le_sqrt hFF)
+    · exact hfg (.prec cf cg) _
+  | rfind' cf ihf =>
+    intro x
+    rw [EBsumStep_rfind, EBsumStep_rfind]
+    refine le_trans (EBSumOfC_mono_f (fun j => ihf _) _) ?_
+    · exact EBSumOfC_mono_B (Nat.sqrt_le_sqrt (by omega))
+
+theorem EBsum_mono_step : ∀ (F : Nat) (c : OCode) (x : Nat),
+    EBsum F c x ≤ EBsum (F + 1) c x := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro c x
+    rw [EBsum_succ (F + 1), EBsum_succ F]
+    exact EBsumStep_mono ihF (Nat.le_succ F) c x
+
+theorem EBsum_mono_le {F G : Nat} (h : F ≤ G) (c : OCode) (x : Nat) :
+    EBsum F c x ≤ EBsum G c x := by
+  induction G, h using Nat.le_induction with
+  | base => exact le_rfl
+  | succ m _ ih => exact le_trans ih (EBsum_mono_step m c x)
+
+
+
+/-! ## EBsum on rfindNest: exact value, crossing, actual queries
+(loop_collapse_09)
+
+EBsum on rfindNest is exact: for G>=1,
+EBsum G (rfindNest k) (pair a m) = (sqrt G + 1)^k, because
+the rfind' sum at each level ranges over j<=sqrt G of
+terms depending only on fst = a. Hence EBsum at fuel
+3d+4 for pair (rfindNest (3d+1)) zero is
+(sqrt(3d+4)+1)^(3d+1) >= 3^(3d+1) > altQ d: the
+range-sum form still crosses altQ (bound-form crossing).
+Actual empty queries are 1: rfindNest_empty_eval
+(kernel): from input 0 every level stops at its first
+step (innermost query answers 0 under the empty oracle),
+so tmCost is (G,1). Bound-crossing is not
+construction-crossing. -/
+
+theorem EBSumOfC_const (C : Nat) : ∀ B : Nat,
+    EBSumOfC (fun _ => C) B = (B + 1) * C := by
+  intro B
+  induction B with
+  | zero => simp [EBSumOfC]
+  | succ B ih =>
+    simp only [EBSumOfC]
+    rw [ih]
+    ring
+
+theorem EBsum_rfind_step (G : Nat) (cf : OCode) (x : Nat) :
+    EBsum (G + 1) (.rfind' cf) x
+      = EBSumOfC (fun j => EBsum (G + 1) cf (Nat.pair x.unpair.1 j))
+          (Nat.sqrt (G + 1)) := rfl
+
+theorem EBsum_rfindNest_eq : ∀ (k : Nat) (G a m : Nat), 1 ≤ G →
+    EBsum G (rfindNest k) (Nat.pair a m) = (Nat.sqrt G + 1) ^ k := by
+  intro k
+  induction k with
+  | zero =>
+    intro G a m hG
+    cases G with
+    | zero => omega
+    | succ G =>
+      show EBsum (G + 1) .query (Nat.pair a m) = (Nat.sqrt (G + 1) + 1) ^ 0
+      rw [EBsum_succ, (EBsumStep_leaf (EBsum G) G (Nat.pair a m)).2.2.2.2]
+      simp
+  | succ k ih =>
+    intro G a m hG
+    cases G with
+    | zero => omega
+    | succ G =>
+      have hun1 : (Nat.pair a m).unpair.1 = a := by rw [Nat.unpair_pair]
+      have hstep : EBsum (G + 1) (rfindNest (k + 1)) (Nat.pair a m)
+          = EBSumOfC (fun j => EBsum (G + 1) (rfindNest k) (Nat.pair a j))
+              (Nat.sqrt (G + 1)) := by
+        have h := EBsum_rfind_step G (rfindNest k) (Nat.pair a m)
+        rw [hun1] at h
+        exact h
+      rw [hstep]
+      have hcong : EBSumOfC (fun j => EBsum (G + 1) (rfindNest k) (Nat.pair a j))
+            (Nat.sqrt (G + 1))
+          = EBSumOfC (fun _ => (Nat.sqrt (G + 1) + 1) ^ k) (Nat.sqrt (G + 1)) :=
+        EBSumOfC_congr (fun j _ => ih (G + 1) a j (by omega))
+      rw [hcong, EBSumOfC_const, pow_succ']
+
+theorem EBsum_rfindNest_crossing : ∀ d, 1 ≤ d →
+    altQ d < EBsum (3 * d + 4) (.pair (rfindNest (3 * d + 1)) .zero) 0 := by
+  intro d hd
+  have hpair00 : Nat.pair 0 0 = 0 := by rw [pair_eq_local]; simp
+  have hnest : EBsum (3 * d + 4) (rfindNest (3 * d + 1)) 0
+      = (Nat.sqrt (3 * d + 4) + 1) ^ (3 * d + 1) := by
+    have h := EBsum_rfindNest_eq (3 * d + 1) (3 * d + 4) 0 0 (by omega)
+    rwa [hpair00] at h
+  have hpair : EBsum (3 * d + 4) (.pair (rfindNest (3 * d + 1)) .zero) 0
+      = EBsum (3 * d + 4) (rfindNest (3 * d + 1)) 0
+        + EBsum (3 * d + 4) .zero 0 := rfl
+  have hbase : 3 ≤ Nat.sqrt (3 * d + 4) + 1 := by
+    have h2 : 2 ≤ Nat.sqrt (3 * d + 4) := Nat.le_sqrt.mpr (by omega)
+    omega
+  have hpowge : 3 ^ (3 * d + 1) ≤ (Nat.sqrt (3 * d + 4) + 1) ^ (3 * d + 1) :=
+    Nat.pow_le_pow_left hbase _
+  have h27 : 27 * 3 ^ d ≤ 3 ^ (3 * d + 1) := by
+    have hexp : 3 * d + 1 = d + (2 * d + 1) := by ring
+    have hpow : (3 : Nat) ^ 3 ≤ 3 ^ (2 * d + 1) :=
+      Nat.pow_le_pow_right (by norm_num) (by omega)
+    calc 27 * 3 ^ d = 3 ^ 3 * 3 ^ d := by norm_num
+      _ ≤ 3 ^ (2 * d + 1) * 3 ^ d := Nat.mul_le_mul_right _ hpow
+      _ = 3 ^ (3 * d + 1) := by
+          rw [← pow_add]
+          congr 1
+          ring
+  have halt : altQ d < 3 ^ (3 * d + 1) := by
+    have h2 := altQ_eq d
+    omega
+  rw [hpair]
+  exact lt_of_lt_of_le halt
+    (le_trans (le_trans hpowge (le_of_eq hnest.symm)) (Nat.le_add_right _ _))
+
+/-- Actual empty evaluation of rfindNest at input 0: every
+level stops at the first step, one query total. -/
+theorem rfindNest_empty_eval : ∀ (k : Nat) (G : Nat), 1 ≤ G →
+    OEvalnQ (fun _ => false) G (rfindNest k) 0 = some (0, 1) := by
+  intro k
+  induction k with
+  | zero =>
+    intro G hG
+    cases G with
+    | zero => omega
+    | succ G =>
+      have hg : (0 : Nat) ≤ G := Nat.zero_le G
+      simp [rfindNest, OEvalnQ, hg]
+  | succ k ih =>
+    intro G hG
+    cases G with
+    | zero => omega
+    | succ G =>
+      have hpair00 : Nat.pair 0 0 = 0 := by rw [pair_eq_local]; simp
+      have hIH : OEvalnQ (fun _ => false) (G + 1) (rfindNest k) (Nat.pair 0 0)
+          = some (0, 1) := by
+        rw [hpair00]
+        exact ih (G + 1) (by omega)
+      have hun0 : (0 : Nat).unpair = (0, 0) := by
+        rw [← hpair00]
+        exact Nat.unpair_pair 0 0
+      have hg0 : (0 : Nat) ≤ G := Nat.zero_le G
+      show OEvalnQ (fun _ => false) (G + 1) (.rfind' (rfindNest k)) 0
+        = some (0, 1)
+      simp [OEvalnQ, hg0, hun0, hIH]
+
+theorem tmCost_rfindNest (k G : Nat) (hG : 1 ≤ G) :
+    tmCost (fun _ => false) G (rfindNest k) 0 = (G, 1) := by
+  have h := rfindNest_empty_eval k G hG
+  simp [tmCost, h]
+
+
+
+/-! ## EBsum soundness (loop_collapse_09)
+
+`eval_empty_le_EBsum_aux`: successful empty evaluations at
+fuel G <= F have q <= EBsum G c x, by induction on F with
+code induction at top fuel. rfind' uses the shifted-sum
+auxiliary (sums over actual step inputs pair a (m+k),
+k <= sqrt(F+1)-m, split off the first step by
+EBSumOfC_succ_split, transported to the full range sum by
+EBSumOfC_shift_le); prec uses the exact recursive term
+and the double sum over (round j, intermediate i) with
+i*i <= pair m i <= pair a (pair m i) <= F. -/
+
+theorem eval_empty_le_EBsum_aux : ∀ F : Nat, ∀ G : Nat, G ≤ F →
+    ∀ (c : OCode) (x y q : Nat),
+      OEvalnQ (fun _ => false) G c x = some (y, q) → q ≤ EBsum G c x := by
+  intro F
+  induction F with
+  | zero =>
+    intro G hG c x y q h
+    have hG0 : G = 0 := by omega
+    subst hG0
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro G hG c
+    by_cases hGF : G ≤ F
+    · exact ihF G hGF c
+    · have hGeq : G = F + 1 := by omega
+      subst hGeq
+      induction c with
+      | zero =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [EBsum_succ, (EBsumStep_leaf (EBsum F) F x).1]
+        exact Nat.zero_le 1
+      | succ =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [EBsum_succ, (EBsumStep_leaf (EBsum F) F x).2.1]
+        exact Nat.zero_le 1
+      | left =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [EBsum_succ, (EBsumStep_leaf (EBsum F) F x).2.2.1]
+        exact Nat.zero_le 1
+      | right =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [EBsum_succ, (EBsumStep_leaf (EBsum F) F x).2.2.2.1]
+        exact Nat.zero_le 1
+      | query =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨_, rfl⟩ := h
+        rw [EBsum_succ, (EBsumStep_leaf (EBsum F) F x).2.2.2.2]
+      | pair cf cg ihf ihg =>
+        intro x y q h
+        by_cases hx : x ≤ F
+        · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+          | none => simp [OEvalnQ, hx, hf] at h
+          | some pf =>
+            cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+            | none => simp [OEvalnQ, hx, hf, hg] at h
+            | some pg =>
+              obtain ⟨yf, qf⟩ := pf
+              obtain ⟨yg, qg⟩ := pg
+              simp [OEvalnQ, hx, hf, hg] at h
+              obtain ⟨rfl, rfl⟩ := h
+              rw [EBsum_succ, EBsumStep_pair]
+              exact Nat.add_le_add (ihf x yf qf hf) (ihg x yg qg hg)
+        · simp [OEvalnQ, hx] at h
+      | comp cf cg ihf ihg =>
+        intro x y q h
+        by_cases hx : x ≤ F
+        · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hg] at h
+          | some pg =>
+            obtain ⟨yg, qg⟩ := pg
+            cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+            | none => simp [OEvalnQ, hx, hg, hf] at h
+            | some pf =>
+              obtain ⟨yf, qf⟩ := pf
+              simp [OEvalnQ, hx, hg, hf] at h
+              obtain ⟨rfl, rfl⟩ := h
+              rw [EBsum_succ, EBsumStep_comp]
+              refine Nat.add_le_add (ihg x yg qg hg) ?_
+              have h1 : qf ≤ EBSumOfC (EBsumStep (EBsum F) F cf)
+                  (vBoundU (F + 1) cg x) :=
+                le_trans (ihf yg yf qf hf)
+                  (le_EBSumOfC (eval_empty_output_le_vBoundU (F + 1) cg x yg qg hg))
+              have h2 : qf ≤ Bnd cf (F + 1) :=
+                query_bound_prod _ _ _ _ _ _ hf
+              exact le_min h1 h2
+        · simp [OEvalnQ, hx] at h
+      | prec cf cg ihf ihg =>
+        intro x y q h
+        obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+          ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+        by_cases hx : Nat.pair a m ≤ F
+        · cases m with
+          | zero =>
+            cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+            | none => simp [OEvalnQ, hx, hf] at h
+            | some pf =>
+              obtain ⟨yf, qb⟩ := pf
+              simp [OEvalnQ, hx, hf] at h
+              obtain ⟨rfl, rfl⟩ := h
+              have hqb : qb ≤ EBsumStep (EBsum F) F cf a := ihf a yf qb hf
+              have hun1 : (Nat.pair a 0).unpair.1 = a := by rw [Nat.unpair_pair]
+              have hun2 : (Nat.pair a 0).unpair.2 = 0 := by rw [Nat.unpair_pair]
+              rw [EBsum_succ, EBsumStep_prec, hun1, hun2]
+              omega
+          | succ m =>
+            cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+            | none => simp [OEvalnQ, hx, hf] at h
+            | some pf =>
+              obtain ⟨yf, qb⟩ := pf
+              cases hrec : OEvalnQ (fun _ => false) F (.prec cf cg)
+                  (Nat.pair a m) with
+              | none => simp [OEvalnQ, hx, hf, hrec] at h
+              | some pr =>
+                obtain ⟨i, qi⟩ := pr
+                cases hg : OEvalnQ (fun _ => false) (F + 1) cg
+                    (Nat.pair a (Nat.pair m i)) with
+                | none => simp [OEvalnQ, hx, hf, hrec, hg] at h
+                | some pg =>
+                  obtain ⟨z, qz⟩ := pg
+                  simp [OEvalnQ, hx, hf, hrec, hg] at h
+                  obtain ⟨rfl, rfl⟩ := h
+                  have hqb : qb ≤ EBsumStep (EBsum F) F cf a := ihf a yf qb hf
+                  have hqi : qi ≤ EBsum F (.prec cf cg) (Nat.pair a m) :=
+                    ihF F le_rfl (.prec cf cg) (Nat.pair a m) i qi hrec
+                  have hi_le : i ≤ Nat.sqrt F := by
+                    have h1 : i * i ≤ Nat.pair m i := sq_le_pair_right m i
+                    have h2 : Nat.pair m i ≤ Nat.pair a (Nat.pair m i) :=
+                      le_pair_right a (Nat.pair m i)
+                    have h3 : Nat.pair a (Nat.pair m i) ≤ F :=
+                      eval_succ_guard_local hg
+                    exact Nat.le_sqrt.mpr (le_trans h1 (le_trans h2 h3))
+                  have hqz1 : qz ≤ EBsumStep (EBsum F) F cg
+                      (Nat.pair a (Nat.pair m i)) := ihg _ z qz hg
+                  have hinner : EBsumStep (EBsum F) F cg (Nat.pair a (Nat.pair m i))
+                      ≤ EBSumOfC (fun i' => EBsumStep (EBsum F) F cg
+                          (Nat.pair a (Nat.pair m i'))) (Nat.sqrt F) :=
+                    le_EBSumOfC (g := fun i' => EBsumStep (EBsum F) F cg
+                      (Nat.pair a (Nat.pair m i'))) hi_le
+                  have houter : EBSumOfC (fun i' => EBsumStep (EBsum F) F cg
+                        (Nat.pair a (Nat.pair m i'))) (Nat.sqrt F)
+                      ≤ EBSumOfC (fun j => EBSumOfC
+                          (fun i' => EBsumStep (EBsum F) F cg (Nat.pair a (Nat.pair j i')))
+                          (Nat.sqrt F)) (m + 1) :=
+                    le_EBSumOfC (g := fun j => EBSumOfC
+                      (fun i' => EBsumStep (EBsum F) F cg (Nat.pair a (Nat.pair j i')))
+                      (Nat.sqrt F)) (Nat.le_succ m)
+                  have hqz : qz ≤ EBSumOfC (fun j => EBSumOfC
+                        (fun i' => EBsumStep (EBsum F) F cg (Nat.pair a (Nat.pair j i')))
+                        (Nat.sqrt F)) (m + 1) :=
+                    le_trans hqz1 (le_trans hinner houter)
+                  have hun1 : (Nat.pair a (m + 1)).unpair.1 = a := by
+                    rw [Nat.unpair_pair]
+                  have hun2 : (Nat.pair a (m + 1)).unpair.2 = m + 1 := by
+                    rw [Nat.unpair_pair]
+                  rw [EBsum_succ, EBsumStep_prec, hun1, hun2]
+                  have hsub1 : m + 1 - 1 = m := by omega
+                  rw [hsub1]
+                  have hm1 : EBsumStep (EBsum F) F cf a
+                      ≤ (m + 1 + 1) * EBsumStep (EBsum F) F cf a :=
+                    Nat.le_mul_of_pos_left _ (by omega)
+                  omega
+        · simp [OEvalnQ, hx] at h
+      | rfind' cf ihf =>
+        intro x y q h
+        obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+          ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+        have aux : ∀ (G : Nat), G ≤ F + 1 → ∀ (a m res qr : Nat),
+            OEvalnQ (fun _ => false) G (.rfind' cf) (Nat.pair a m)
+              = some (res, qr) →
+            m ≤ res ∧ res ≤ Nat.sqrt (F + 1)
+              ∧ qr ≤ EBSumOfC (fun k => EBsum (F + 1) cf (Nat.pair a (m + k)))
+                  (Nat.sqrt (F + 1) - m) := by
+          intro G
+          induction G with
+          | zero =>
+            intro _ a m res qr h
+            simp [OEvalnQ] at h
+          | succ G ihG =>
+            intro hG a m res qr h
+            have hcfb : ∀ (z yv qv : Nat),
+                OEvalnQ (fun _ => false) (G + 1) cf z = some (yv, qv) →
+                qv ≤ EBsum (F + 1) cf z := by
+              intro z yv qv hz
+              by_cases hle : G + 1 ≤ F
+              · exact le_trans (ihF (G + 1) hle cf z yv qv hz)
+                  (EBsum_mono_le (by omega) cf z)
+              · have hGF : G = F := by omega
+                subst hGF
+                exact ihf z yv qv hz
+            by_cases hx2 : Nat.pair a m ≤ G
+            · cases hf : OEvalnQ (fun _ => false) (G + 1) cf (Nat.pair a m) with
+              | none => simp [OEvalnQ, hx2, hf] at h
+              | some pf =>
+                obtain ⟨yv, qx⟩ := pf
+                have hqx := hcfb _ _ _ hf
+                by_cases hy : yv = 0
+                · simp [OEvalnQ, hx2, hf, hy] at h
+                  obtain ⟨rfl, rfl⟩ := h
+                  refine ⟨le_rfl, ?_, ?_⟩
+                  · exact Nat.le_sqrt.mpr
+                      (le_trans (sq_le_pair_right a m) (by omega))
+                  · have h0 : EBsum (F + 1) cf (Nat.pair a (m + 0))
+                        ≤ EBSumOfC (fun k => EBsum (F + 1) cf (Nat.pair a (m + k)))
+                            (Nat.sqrt (F + 1) - m) :=
+                      le_EBSumOfC (g := fun k => EBsum (F + 1) cf (Nat.pair a (m + k)))
+                        (Nat.zero_le _)
+                    rw [Nat.add_zero] at h0
+                    exact le_trans hqx h0
+                · cases hrec : OEvalnQ (fun _ => false) G (.rfind' cf)
+                      (Nat.pair a (m + 1)) with
+                  | none => simp [OEvalnQ, hx2, hf, hy, hrec] at h
+                  | some pr =>
+                    obtain ⟨res2, qr2⟩ := pr
+                    simp [OEvalnQ, hx2, hf, hy, hrec] at h
+                    obtain ⟨h1, h2⟩ := h
+                    subst h1
+                    rw [← h2]
+                    obtain ⟨hmle, hresle, hqr⟩ :=
+                      ihG (by omega) a (m + 1) res2 qr2 hrec
+                    refine ⟨by omega, hresle, ?_⟩
+                    have hlt : m < Nat.sqrt (F + 1) := by omega
+                    have hsplit : EBSumOfC
+                          (fun k => EBsum (F + 1) cf (Nat.pair a (m + k)))
+                          (Nat.sqrt (F + 1) - m)
+                        = EBsum (F + 1) cf (Nat.pair a m)
+                          + EBSumOfC (fun k => EBsum (F + 1) cf
+                              (Nat.pair a (m + 1 + k))) (Nat.sqrt (F + 1) - (m + 1)) := by
+                      have hB : Nat.sqrt (F + 1) - m
+                          = (Nat.sqrt (F + 1) - (m + 1)) + 1 := by omega
+                      have hs := EBSumOfC_succ_split
+                        (fun k => EBsum (F + 1) cf (Nat.pair a (m + k)))
+                        (Nat.sqrt (F + 1) - (m + 1))
+                      rw [hB, hs]
+                      show EBsum (F + 1) cf (Nat.pair a (m + 0))
+                          + EBSumOfC (fun k => EBsum (F + 1) cf
+                              (Nat.pair a (m + (k + 1)))) (Nat.sqrt (F + 1) - (m + 1))
+                        = EBsum (F + 1) cf (Nat.pair a m)
+                          + EBSumOfC (fun k => EBsum (F + 1) cf
+                              (Nat.pair a (m + 1 + k))) (Nat.sqrt (F + 1) - (m + 1))
+                      have hcong : EBSumOfC
+                            (fun k => EBsum (F + 1) cf (Nat.pair a (m + (k + 1))))
+                            (Nat.sqrt (F + 1) - (m + 1))
+                          = EBSumOfC (fun k => EBsum (F + 1) cf
+                              (Nat.pair a (m + 1 + k))) (Nat.sqrt (F + 1) - (m + 1)) :=
+                        EBSumOfC_congr (fun k _ => by
+                          have hidx : m + (k + 1) = m + 1 + k := by ring
+                          rw [hidx])
+                      rw [hcong, show m + 0 = m from Nat.add_zero m]
+                    calc qx + qr2
+                        ≤ EBsum (F + 1) cf (Nat.pair a m)
+                          + EBSumOfC (fun k => EBsum (F + 1) cf
+                              (Nat.pair a (m + 1 + k))) (Nat.sqrt (F + 1) - (m + 1)) :=
+                        Nat.add_le_add hqx hqr
+                      _ = EBSumOfC (fun k => EBsum (F + 1) cf (Nat.pair a (m + k)))
+                            (Nat.sqrt (F + 1) - m) := hsplit.symm
+            · simp [OEvalnQ, hx2] at h
+        obtain ⟨hmle, hresle, hqr⟩ := aux (F + 1) le_rfl a m y q h
+        have hun1 : (Nat.pair a m).unpair.1 = a := by rw [Nat.unpair_pair]
+        rw [EBsum_succ, EBsumStep_rfind, hun1]
+        refine le_trans hqr ?_
+        exact EBSumOfC_shift_le (fun j => EBsum (F + 1) cf (Nat.pair a j)) m
+          (Nat.sqrt (F + 1)) (by omega)
+
+theorem eval_empty_le_EBsum (F : Nat) (c : OCode) (x y q : Nat)
+    (h : OEvalnQ (fun _ => false) F c x = some (y, q)) :
+    q ≤ EBsum F c x :=
+  eval_empty_le_EBsum_aux F F le_rfl c x y q h
+
+theorem tmCost_empty_le_EBsum (F : Nat) (c : OCode) (x q : Nat)
+    (h : tmCost (fun _ => false) F c x = (F, q)) :
+    q ≤ EBsum F c x := by
+  cases he : OEvalnQ (fun _ => false) F c x with
+  | none =>
+    simp [tmCost, he] at h
+    omega
+  | some p =>
+    obtain ⟨y, q'⟩ := p
+    simp [tmCost, he] at h
+    obtain ⟨-, rfl⟩ := h
+    exact eval_empty_le_EBsum F c x y q he
+
+
 #print axioms prodK16_oracle
 #print axioms prodK16_oracleAttains
 #print axioms prodK24_oracle
@@ -3712,6 +4385,18 @@ theorem tmCost_empty_le_EB (F : Nat) (c : OCode) (x q : Nat)
 
 #print axioms eval_empty_le_EB
 #print axioms tmCost_empty_le_EB
+
+#print axioms EBsum_mono_le
+#print axioms sum_j2_sqrt_le
+#print axioms EBSumOfC_shift_le
+
+#print axioms EBsum_rfindNest_eq
+#print axioms EBsum_rfindNest_crossing
+#print axioms rfindNest_empty_eval
+#print axioms tmCost_rfindNest
+
+#print axioms eval_empty_le_EBsum
+#print axioms tmCost_empty_le_EBsum
 
 end BothCollapseShadow
 
