@@ -76,7 +76,12 @@ evaluator with Mathlib <code>evaln</code> on embed codes
 to exhibiting a Mathlib code (<code>TMConstructive.of_code</code>).
 Still open: TM2-side simulation of the code evaluator, and an
 RR-constructive checker code for a filler property (behind
-GAP_REAL_PPT). See papers/loop_slotii_subgaps_watson3.md and loop4.</li>
+GAP_REAL_PPT). §17 extends the evaluator agreement to all query-free
+<code>OCode</code>s via erasure
+(<code>queryFree_evalnQ_fst_eq_evaln_erase</code>), reduces TM
+constructivity to a Mathlib <code>eval</code> checker code
+(<code>TMConstructive.of_eval_code</code>), and adds the factorization
+impossibility bound. See papers/loop_slotii_subgaps_watson3.md, loop4, loop5.</li>
 <li><strong>GAP_REAL_PPT</strong> — narrowed (v5 §12, v7 §14): any
 <code>BarrierFree</code> slot must have genuinely non-factoring
 algebraic access (proved), genuinely oracle-dependent Boolean cost

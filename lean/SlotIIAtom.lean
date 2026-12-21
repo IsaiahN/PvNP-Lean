@@ -1389,7 +1389,249 @@ theorem summary (h : BarrierFree S) :
 
 end BarrierFree
 
-/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-16 standard trio - see header) -/
+/-! ## 17. Simulation half-bridge and constructivity from `eval`
+
+Erasure: query-free `OCode`s are exactly the codes with a Mathlib
+`Nat.Partrec.Code` reading (erase the dead `query` constructor), and
+§11 evaluation at the empty oracle agrees with Mathlib `evaln` on
+*every* query-free `OCode`, not only the embed image. Together with
+§13/§14 this leaves one simulation step open: TM2-side compilation
+(prec/rfind recursion vs goto loops over finite alphabets).
+
+Constructivity bridge: a Mathlib code computing `Qb` via `eval`
+terminates at some fuel per input (`evaln_complete`); choice of bounds
+gives `TMConstructive` through `TMConstructive.of_code`. Axioms for
+§17 evaluator lemmas are the standard trio, as in §16. -/
+
+/-- Erase `query` (to constant zero, unreachable under query-freeness)
+and read an `OCode` as a Mathlib code. -/
+def OCode.erase : OCode → Nat.Partrec.Code
+  | .zero => .zero
+  | .succ => .succ
+  | .left => .left
+  | .right => .right
+  | .query => .zero
+  | .pair cf cg => .pair cf.erase cg.erase
+  | .comp cf cg => .comp cf.erase cg.erase
+  | .prec cf cg => .prec cf.erase cg.erase
+  | .rfind' cf => .rfind' cf.erase
+
+theorem queryFree_evalnQ_fst_eq_evaln_erase :
+    ∀ (k : Nat) (s : OCode), s.queryFree = true → ∀ (n : Nat),
+      (OEvalnQ (fun _ => false) k s n).map Prod.fst
+        = Nat.Partrec.Code.evaln k s.erase n := by
+  intro k
+  induction k with
+  | zero => intro s _ n; simp only [OEvalnQ, Nat.Partrec.Code.evaln, Option.map_none]
+  | succ k ihk =>
+    intro s
+    induction s with
+    | zero => intro _ n; simp [OEvalnQ, OCode.erase, Nat.Partrec.Code.evaln]
+    | succ => intro _ n; simp [OEvalnQ, OCode.erase, Nat.Partrec.Code.evaln]
+    | left => intro _ n; simp [OEvalnQ, OCode.erase, Nat.Partrec.Code.evaln]
+    | right => intro _ n; simp [OEvalnQ, OCode.erase, Nat.Partrec.Code.evaln]
+    | query =>
+      intro h
+      simp [OCode.queryFree] at h
+    | pair cf cg ihf ihg =>
+      intro h n
+      have h12 : cf.queryFree = true ∧ cg.queryFree = true := by
+        simpa [OCode.queryFree] using h
+      have hf' := ihf h12.1 n
+      have hg' := ihg h12.2 n
+      cases hcf : OEvalnQ (fun _ => false) (k + 1) cf n with
+      | none =>
+        have h1 : Nat.Partrec.Code.evaln (k + 1) cf.erase n = none := by
+          rw [← hf', hcf]; rfl
+        simp [OEvalnQ, OCode.erase, Nat.Partrec.Code.evaln, hcf, h1] <;>
+          cases h : (guard (n ≤ k) : Option Unit) <;> simp [h] <;> rfl
+      | some p =>
+        obtain ⟨x, qx⟩ := p
+        have h1 : Nat.Partrec.Code.evaln (k + 1) cf.erase n = some x := by
+          rw [← hf', hcf]; rfl
+        cases hcg : OEvalnQ (fun _ => false) (k + 1) cg n with
+        | none =>
+          have h2 : Nat.Partrec.Code.evaln (k + 1) cg.erase n = none := by
+            rw [← hg', hcg]; rfl
+          simp [OEvalnQ, OCode.erase, Nat.Partrec.Code.evaln, hcf, hcg, h1, h2] <;>
+            cases h : (guard (n ≤ k) : Option Unit) <;> simp [h] <;> rfl
+        | some p2 =>
+          obtain ⟨y, qy⟩ := p2
+          have h2 : Nat.Partrec.Code.evaln (k + 1) cg.erase n = some y := by
+            rw [← hg', hcg]; rfl
+          simp [OEvalnQ, OCode.erase, Nat.Partrec.Code.evaln, hcf, hcg, h1, h2]
+    | comp cf cg ihf ihg =>
+      intro h n
+      have h12 : cf.queryFree = true ∧ cg.queryFree = true := by
+        simpa [OCode.queryFree] using h
+      have hg' := ihg h12.2 n
+      cases hcg : OEvalnQ (fun _ => false) (k + 1) cg n with
+      | none =>
+        have h2 : Nat.Partrec.Code.evaln (k + 1) cg.erase n = none := by
+          rw [← hg', hcg]; rfl
+        simp [OEvalnQ, OCode.erase, Nat.Partrec.Code.evaln, hcg, h2]
+      | some p =>
+        obtain ⟨x, qx⟩ := p
+        have h2 : Nat.Partrec.Code.evaln (k + 1) cg.erase n = some x := by
+          rw [← hg', hcg]; rfl
+        have hf' := ihf h12.1 x
+        cases hcf : OEvalnQ (fun _ => false) (k + 1) cf x with
+        | none =>
+          have h1 : Nat.Partrec.Code.evaln (k + 1) cf.erase x = none := by
+            rw [← hf', hcf]; rfl
+          simp [OEvalnQ, OCode.erase, Nat.Partrec.Code.evaln, hcg, hcf, h2, h1]
+        | some p2 =>
+          obtain ⟨y, qy⟩ := p2
+          have h1 : Nat.Partrec.Code.evaln (k + 1) cf.erase x = some y := by
+            rw [← hf', hcf]; rfl
+          simp [OEvalnQ, OCode.erase, Nat.Partrec.Code.evaln, hcg, hcf, h2, h1]
+    | prec cf cg ihf ihg =>
+      intro h n
+      cases hg : (guard (n ≤ k) : Option Unit) with
+      | none => simp [OEvalnQ, OCode.erase, Nat.Partrec.Code.evaln, hg]
+      | some _ =>
+        obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = n :=
+          ⟨n.unpair.1, n.unpair.2, Nat.pair_unpair n⟩
+        simp only [OEvalnQ, OCode.erase, Nat.Partrec.Code.evaln, hg,
+          Option.bind_some, Nat.unpaired, Nat.unpair_pair, Option.map_bind]
+        have h12 : cf.queryFree = true ∧ cg.queryFree = true := by
+          simpa [OCode.queryFree] using h
+        cases hcf : OEvalnQ (fun _ => false) (k + 1) cf a with
+        | none =>
+          have h1 : Nat.Partrec.Code.evaln (k + 1) cf.erase a = none := by
+            have hf' := ihf h12.1 a
+            rw [← hf', hcf]; rfl
+          have hprec_none := evaln_prec_none_of_cf_none (k + 1) cf.erase cg.erase a m h1
+          cases m with
+          | zero => simp [hcf, h1, hprec_none]
+          | succ y =>
+            have h1k : Nat.Partrec.Code.evaln k cf.erase a = none :=
+              evaln_none_of_succ_none h1
+            have hprec_none_k := evaln_prec_none_of_cf_none k cf.erase cg.erase a y h1k
+            simp [hcf, h1, hprec_none_k]
+        | some p =>
+          obtain ⟨base, qb⟩ := p
+          have h1 : Nat.Partrec.Code.evaln (k + 1) cf.erase a = some base := by
+            have hf' := ihf h12.1 a
+            rw [← hf', hcf]; rfl
+          cases m with
+          | zero => simp [hcf, h1]
+          | succ y =>
+            have hp' := ihk (.prec cf cg) (by simpa [OCode.queryFree] using h)
+              (Nat.pair a y)
+            cases hprec : OEvalnQ (fun _ => false) k (.prec cf cg) (Nat.pair a y) with
+            | none =>
+              have h2 : Nat.Partrec.Code.evaln k (.prec cf.erase cg.erase) (Nat.pair a y)
+                  = none := by
+                show Nat.Partrec.Code.evaln k (OCode.erase (.prec cf cg)) (Nat.pair a y) = none
+                rw [← hp', hprec]; rfl
+              have hprec' : OEvalnQ (fun _ => false) k (.prec cf cg)
+                  (Nat.pair a y) = none := hprec
+              simp [hcf, hprec', h1, h2]
+            | some pp =>
+              obtain ⟨i, qi⟩ := pp
+              have h2 : Nat.Partrec.Code.evaln k (.prec cf.erase cg.erase) (Nat.pair a y)
+                  = some i := by
+                show Nat.Partrec.Code.evaln k (OCode.erase (.prec cf cg)) (Nat.pair a y) = some i
+                rw [← hp', hprec]; rfl
+              have hprec' : OEvalnQ (fun _ => false) k (.prec cf cg)
+                  (Nat.pair a y) = some (i, qi) := hprec
+              have hg' := ihg h12.2 (Nat.pair a (Nat.pair y i))
+              cases hcg : OEvalnQ (fun _ => false) (k + 1) cg
+                  (Nat.pair a (Nat.pair y i)) with
+              | none =>
+                have h3 : Nat.Partrec.Code.evaln (k + 1) cg.erase
+                    (Nat.pair a (Nat.pair y i)) = none := by
+                  rw [← hg', hcg]; rfl
+                simp [hcf, hprec', hcg, h1, h2, h3]
+              | some p3 =>
+                obtain ⟨z, qz⟩ := p3
+                have h3 : Nat.Partrec.Code.evaln (k + 1) cg.erase
+                    (Nat.pair a (Nat.pair y i)) = some z := by
+                  rw [← hg', hcg]; rfl
+                simp [hcf, hprec', hcg, h1, h2, h3]
+    | rfind' cf ihf =>
+      intro h n
+      cases hg : (guard (n ≤ k) : Option Unit) with
+      | none => simp [OEvalnQ, OCode.erase, Nat.Partrec.Code.evaln, hg]
+      | some _ =>
+        obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = n :=
+          ⟨n.unpair.1, n.unpair.2, Nat.pair_unpair n⟩
+        simp only [OEvalnQ, OCode.erase, Nat.Partrec.Code.evaln, hg,
+          Option.bind_some, Nat.unpaired, Nat.unpair_pair, Option.map_bind]
+        have hf' := ihf (by simpa [OCode.queryFree] using h) (Nat.pair a m)
+        cases hcf : OEvalnQ (fun _ => false) (k + 1) cf (Nat.pair a m) with
+        | none =>
+          have h1 : Nat.Partrec.Code.evaln (k + 1) cf.erase (Nat.pair a m) = none := by
+            rw [← hf', hcf]; rfl
+          simp [hcf, h1]
+        | some p =>
+          obtain ⟨x, qx⟩ := p
+          have h1 : Nat.Partrec.Code.evaln (k + 1) cf.erase (Nat.pair a m) = some x := by
+            rw [← hf', hcf]; rfl
+          cases x with
+          | zero => simp [hcf, h1]
+          | succ x' =>
+            have hr' := ihk (.rfind' cf) (by simpa [OCode.queryFree] using h)
+              (Nat.pair a (m + 1))
+            cases hrec : OEvalnQ (fun _ => false) k (.rfind' cf) (Nat.pair a (m + 1)) with
+            | none =>
+              have h2 : Nat.Partrec.Code.evaln k (.rfind' cf.erase) (Nat.pair a (m + 1))
+                  = none := by
+                show Nat.Partrec.Code.evaln k (OCode.erase (.rfind' cf)) (Nat.pair a (m + 1)) = none
+                rw [← hr', hrec]; rfl
+              have hrec' : OEvalnQ (fun _ => false) k (.rfind' cf)
+                  (Nat.pair a (m + 1)) = none := hrec
+              simp [hcf, hrec', h1, h2]
+            | some p3 =>
+              obtain ⟨res, qr⟩ := p3
+              have h2 : Nat.Partrec.Code.evaln k (.rfind' cf.erase) (Nat.pair a (m + 1))
+                  = some res := by
+                show Nat.Partrec.Code.evaln k (OCode.erase (.rfind' cf)) (Nat.pair a (m + 1)) = some res
+                rw [← hr', hrec]; rfl
+              have hrec' : OEvalnQ (fun _ => false) k (.rfind' cf)
+                  (Nat.pair a (m + 1)) = some (res, qr) := hrec
+              simp [hcf, hrec', h1, h2]
+
+/-- Constructivity from a Mathlib `eval` checker: per-input termination
+(`evaln_complete`) plus choice of bounds gives `TMConstructive` through
+`TMConstructive.of_code`. -/
+theorem TMConstructive.of_eval_code (S : SlotData) (chk : Nat.Partrec.Code)
+    (h : ∀ c : Cost, ∃ out,
+      Nat.Partrec.Code.eval chk (Nat.pair c.1 c.2) = Part.some out
+        ∧ (out = 0 ↔ S.Qb c = true)) :
+    TMConstructive S := by
+  have hex : ∀ c : Cost, ∃ (k out : Nat),
+      Nat.Partrec.Code.evaln k chk (Nat.pair c.1 c.2) = some out
+        ∧ (out = 0 ↔ S.Qb c = true) := by
+    intro c
+    obtain ⟨out, hout, hiff⟩ := h c
+    have hmem : out ∈ Nat.Partrec.Code.eval chk (Nat.pair c.1 c.2) := by
+      rw [hout]
+      exact Part.mem_some out
+    obtain ⟨k, hk⟩ := Nat.Partrec.Code.evaln_complete.mp hmem
+    exact ⟨k, out, Option.mem_def.mp hk, hiff⟩
+  choose bound outf hb using hex
+  exact TMConstructive.of_code S chk bound (fun c => ⟨outf c, hb c⟩)
+
+namespace BarrierFree
+
+variable {S : OracleSlot}
+
+/-- Impossibility bound: a slot whose algebraic cost factors through
+Boolean oracles cannot be barrier-free. -/
+theorem not_of_alg_factorization
+    (hfac : ∀ (O : S.Alg → Bool) (Atild : S.Alg → Int) (A : S.Alg),
+      AlgAgreement O Atild → S.costA Atild A = S.costO O A) :
+    ¬ BarrierFree S := by
+  intro h
+  obtain ⟨Atild, A, hagree, _hbreak, hne⟩ :=
+    barrierFree_requires_nonfactoring_algebraic_access S h
+  exact hne (hfac (fun _ => false) Atild A hagree)
+
+end BarrierFree
+
+/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-17 standard trio - see header) -/
 
 #print axioms SlotData.slotII_all
 #print axioms SlotData.f_not_in_cost_range
@@ -1427,5 +1669,8 @@ end BarrierFree
 #print axioms embed_evalnQ_fst_eq_evaln
 #print axioms TMConstructive.of_code
 #print axioms BarrierFree.summary
+#print axioms queryFree_evalnQ_fst_eq_evaln_erase
+#print axioms TMConstructive.of_eval_code
+#print axioms BarrierFree.not_of_alg_factorization
 
 end SlotIIAtom
