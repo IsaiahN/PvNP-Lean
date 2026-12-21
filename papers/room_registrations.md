@@ -2548,7 +2548,7 @@ Status: BANKED (Run 1548): NO-EXHIBIT-AT-THIS-CLOSURE - R3 stays OWED; the HN26 
 - REFUTER before search: as BK-2 plus the specific risk that Chern-form/intersection number is a tensor-like comparandum already refused (GQ-7/GQ-10); donor OUTSIDE-SOURCE.
 - FIFTH-FAILURE: distinct from BK-2 by object (Deligne pairing, not Green function) and from GQ-7 (tensor not pairing).
 - SHADOW: no claim imported.
-- Status: REGISTERED, OPEN, UNBANKED. Source: books2_text/arakelov_soule.txt (185p). Artifact: papers/room_bk3_soule_arakelov.md. no claim.
+- Status: BANKED (Run 1805): CLOSED - DP-double-dagger G3 FAIL (Green current = BK-2, tensor registration = GQ-7/GQ-10); NOT FOUND object-scoped + NOT SEARCHED-with-reason; Deligne lead closed. Artifact: papers/room_bk3_soule_arakelov.md. no claim.
 
 ## ROOM BK-4 - Bombieri-Gubler Heights in Diophantine Geometry: effective height bounds (slot vi)
 
