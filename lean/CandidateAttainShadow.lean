@@ -1717,4 +1717,310 @@ theorem clock3_not_attainable : ¬ Attainable clock3EvasionBase := by
 #print axioms clock3EvasionBarrier
 #print axioms clock3_not_attainable
 
+/-! ## Loop item1_16: AEvalnQ (algebraic evaluator) and candidate N1.
+
+`AEvalnQ` mirrors `OEvalnQ` (SlotIIAtom section 11) clause by
+clause with an Int-valued oracle: the query clause returns the
+Int answer clamped to {0,1,2} (1 if =1, 2 if =2, else 0), so
+value-2 answers are visible downstream. Queries counted as in
+OEvalnQ. -/
+
+def AEvalnQ (At : Nat → Int) : Nat → OCode → Nat → Option (Nat × Nat)
+  | 0, _ => fun _ => none
+  | k + 1, .zero => fun n => do
+    guard (n ≤ k)
+    return (0, 0)
+  | k + 1, .succ => fun n => do
+    guard (n ≤ k)
+    return (Nat.succ n, 0)
+  | k + 1, .left => fun n => do
+    guard (n ≤ k)
+    return (n.unpair.1, 0)
+  | k + 1, .right => fun n => do
+    guard (n ≤ k)
+    return (n.unpair.2, 0)
+  | k + 1, .query => fun n => do
+    guard (n ≤ k)
+    return ((if At n = 1 then 1 else if At n = 2 then 2 else 0), 1)
+  | k + 1, .pair cf cg => fun n => do
+    guard (n ≤ k)
+    let (x, qx) ← AEvalnQ At (k + 1) cf n
+    let (y, qy) ← AEvalnQ At (k + 1) cg n
+    return (Nat.pair x y, qx + qy)
+  | k + 1, .comp cf cg => fun n => do
+    guard (n ≤ k)
+    let (x, qx) ← AEvalnQ At (k + 1) cg n
+    let (y, qy) ← AEvalnQ At (k + 1) cf x
+    return (y, qx + qy)
+  | k + 1, .prec cf cg => fun n => do
+    guard (n ≤ k)
+    n.unpaired fun a m =>
+      m.casesOn (AEvalnQ At (k + 1) cf a) fun y => do
+        let (_base, qb) ← AEvalnQ At (k + 1) cf a
+        let (i, qi) ← AEvalnQ At k (.prec cf cg) (Nat.pair a y)
+        let (z, qz) ← AEvalnQ At (k + 1) cg (Nat.pair a (Nat.pair y i))
+        return (z, qb + qi + qz)
+  | k + 1, .rfind' cf => fun n => do
+    guard (n ≤ k)
+    n.unpaired fun a m => do
+      let (x, qx) ← AEvalnQ At (k + 1) cf (Nat.pair a m)
+      if x = 0 then
+        return (m, qx)
+      else do
+        let (res, qr) ← AEvalnQ At k (.rfind' cf) (Nat.pair a (m + 1))
+        return (res, qx + qr)
+
+/-- Bool-embedded algebraic access reproduces Boolean evaluation
+(costA_bool at evaluator grade, by induction on fuel/code). -/
+theorem AEvalnQ_bool_embed (O : Nat → Bool) :
+    ∀ (k : Nat) (c : OCode) (x : Nat),
+      AEvalnQ (fun n => if O n then (1 : Int) else 0) k c x
+        = OEvalnQ O k c x := by
+  intro k
+  induction k with
+  | zero => intro c x; simp [AEvalnQ, OEvalnQ]
+  | succ k ihk =>
+    intro c
+    induction c with
+    | zero => intro x; simp [AEvalnQ, OEvalnQ]
+    | succ => intro x; simp [AEvalnQ, OEvalnQ]
+    | left => intro x; simp [AEvalnQ, OEvalnQ]
+    | right => intro x; simp [AEvalnQ, OEvalnQ]
+    | query =>
+      intro x
+      cases hO : O x <;> simp [AEvalnQ, OEvalnQ, hO]
+    | pair cf cg ihf ihg =>
+      intro x
+      simp only [AEvalnQ, OEvalnQ, ihf, ihg]
+    | comp cf cg ihf ihg =>
+      intro x
+      simp only [AEvalnQ, OEvalnQ, ihf, ihg]
+    | prec cf cg ihf ihg =>
+      intro x
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      have hrec : AEvalnQ (fun n => if O n then (1 : Int) else 0) k
+            (.prec cf cg) (Nat.pair a m)
+          = OEvalnQ O k (.prec cf cg) (Nat.pair a m) := ihk _ _
+      cases hg : (guard (Nat.pair a m ≤ k) : Option Unit) with
+      | none => simp [AEvalnQ, OEvalnQ, hg]
+      | some _ =>
+        cases hcf : AEvalnQ (fun n => if O n then (1 : Int) else 0)
+            (k + 1) cf a with
+        | none =>
+          have h1 : OEvalnQ O (k + 1) cf a = none := by
+            rw [← ihf a]; exact hcf
+          simp [AEvalnQ, OEvalnQ, Nat.unpaired, Nat.unpair_pair, hg, hcf, h1]
+        | some p =>
+          obtain ⟨base, qb⟩ := p
+          have h1 : OEvalnQ O (k + 1) cf a = some (base, qb) := by
+            rw [← ihf a]; exact hcf
+          cases m with
+          | zero => simp [AEvalnQ, OEvalnQ, Nat.unpaired, Nat.unpair_pair, hg, hcf, h1]
+          | succ m =>
+            have hrec' : AEvalnQ (fun n => if O n then (1 : Int) else 0) k
+                  (.prec cf cg) (Nat.pair a m)
+                = OEvalnQ O k (.prec cf cg) (Nat.pair a m) := ihk _ _
+            cases hprec : AEvalnQ (fun n => if O n then (1 : Int) else 0) k
+                (.prec cf cg) (Nat.pair a m) with
+            | none =>
+              have h2 : OEvalnQ O k (.prec cf cg) (Nat.pair a m) = none := by
+                rw [← hrec']; exact hprec
+              simp [AEvalnQ, OEvalnQ, Nat.unpaired, Nat.unpair_pair, hg, hcf, h1, hprec, h2]
+            | some pp =>
+              obtain ⟨i, qi⟩ := pp
+              have h2 : OEvalnQ O k (.prec cf cg) (Nat.pair a m)
+                  = some (i, qi) := by
+                rw [← hrec']; exact hprec
+              cases hcg : AEvalnQ (fun n => if O n then (1 : Int) else 0)
+                  (k + 1) cg (Nat.pair a (Nat.pair m i)) with
+              | none =>
+                have h3 : OEvalnQ O (k + 1) cg (Nat.pair a (Nat.pair m i))
+                    = none := by
+                  rw [← ihg]; exact hcg
+                simp [AEvalnQ, OEvalnQ, Nat.unpaired, Nat.unpair_pair, hg, hcf, h1, hprec, h2, hcg, h3]
+              | some p3 =>
+                obtain ⟨z, qz⟩ := p3
+                have h3 : OEvalnQ O (k + 1) cg (Nat.pair a (Nat.pair m i))
+                    = some (z, qz) := by
+                  rw [← ihg]; exact hcg
+                simp [AEvalnQ, OEvalnQ, Nat.unpaired, Nat.unpair_pair, hg, hcf, h1, hprec, h2, hcg, h3]
+    | rfind' cf ihf =>
+      intro x
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      cases hg : (guard (Nat.pair a m ≤ k) : Option Unit) with
+      | none => simp [AEvalnQ, OEvalnQ, hg]
+      | some _ =>
+        cases hcf : AEvalnQ (fun n => if O n then (1 : Int) else 0)
+            (k + 1) cf (Nat.pair a m) with
+        | none =>
+          have h1 : OEvalnQ O (k + 1) cf (Nat.pair a m) = none := by
+            rw [← ihf]; exact hcf
+          simp [AEvalnQ, OEvalnQ, Nat.unpaired, Nat.unpair_pair, hg, hcf, h1]
+        | some p =>
+          obtain ⟨y0, qx⟩ := p
+          have h1 : OEvalnQ O (k + 1) cf (Nat.pair a m) = some (y0, qx) := by
+            rw [← ihf]; exact hcf
+          cases y0 with
+          | zero => simp [AEvalnQ, OEvalnQ, Nat.unpaired, Nat.unpair_pair, hg, hcf, h1]
+          | succ y0 =>
+            have hrec : AEvalnQ (fun n => if O n then (1 : Int) else 0) k
+                  (.rfind' cf) (Nat.pair a (m + 1))
+                = OEvalnQ O k (.rfind' cf) (Nat.pair a (m + 1)) := ihk _ _
+            cases hrec' : AEvalnQ (fun n => if O n then (1 : Int) else 0) k
+                (.rfind' cf) (Nat.pair a (m + 1)) with
+            | none =>
+              have h2 : OEvalnQ O k (.rfind' cf) (Nat.pair a (m + 1)) = none := by
+                rw [← hrec]; exact hrec'
+              simp [AEvalnQ, OEvalnQ, Nat.unpaired, Nat.unpair_pair, hg, hcf, h1, hrec', h2]
+            | some pp =>
+              obtain ⟨res, qr⟩ := pp
+              have h2 : OEvalnQ O k (.rfind' cf) (Nat.pair a (m + 1))
+                  = some (res, qr) := by
+                rw [← hrec]; exact hrec'
+              simp [AEvalnQ, OEvalnQ, Nat.unpaired, Nat.unpair_pair, hg, hcf, h1, hrec', h2]
+
+/-- Algebraic cost at natural clock, via AEvalnQ (tmCost shape). -/
+def algCostNat (At : (OCode × Nat) → Int) (p : OCode × Nat) : Cost :=
+  match AEvalnQ (fun n => At (OCode.query, n)) (clockNat3 p) p.1 p.2 with
+  | some (_y, q) => (clockNat3 p, q)
+  | none => (clockNat3 p, 0)
+
+theorem algCostNat_bool (O : (OCode × Nat) → Bool) (p : OCode × Nat) :
+    algCostNat (fun a => if O a then (1 : Int) else 0) p
+      = tmCost (fun n => O (OCode.query, n)) (clockNat3 p) p.1 p.2 := by
+  unfold algCostNat tmCost
+  rw [AEvalnQ_bool_embed]
+  rfl
+
+theorem codesUpTo_subset_succ (n : Nat) :
+    ∀ c ∈ codesUpTo n, c ∈ codesUpTo (n + 1) := by
+  intro c hc
+  cases n with
+  | zero => simp [codesUpTo, codesBySize] at hc
+  | succ m =>
+    unfold codesUpTo at hc ⊢
+    rw [codesBySize_succ_eq (by omega : 1 ≤ m + 1)]
+    simp only [List.flatten_append, List.mem_append, List.mem_singleton]
+    exact Or.inl hc
+
+theorem mem_codesUpTo_mono {m n : Nat} (h : m ≤ n) :
+    ∀ c ∈ codesUpTo m, c ∈ codesUpTo n := by
+  obtain ⟨d, rfl⟩ : ∃ d, n = m + d := ⟨n - m, by omega⟩
+  intro c hc
+  induction d with
+  | zero => simpa using hc
+  | succ d ih =>
+    have h1 : c ∈ codesUpTo (m + d) := ih (by omega)
+    have h2 := codesUpTo_subset_succ (m + d) c h1
+    rwa [show m + (d + 1) = (m + d) + 1 by omega]
+
+/-- Empty-oracle spectrum at clock `b` (generated table). -/
+def emptySpectrumAt (b : Nat) (O : Nat → Bool) : List Cost :=
+  (codesUpTo (b - 1)).flatMap fun c =>
+    if codeSize c ≤ b - 1 then [costB O b c (b - 1 - codeSize c)] else []
+
+theorem emptySpectrumAt3_eq : emptySpectrumAt 3 (fun _ => false)
+    = clock3Costs (fun _ => false) := rfl
+
+/-- Every empty-oracle natural-clock cost lies in its spectrum
+table (completeness at general clock, via mono). -/
+theorem empty_mem_spectrum (p : OCode × Nat) :
+    tmCost (fun _ => false) (clockNat3 p) p.1 p.2
+      ∈ emptySpectrumAt (clockNat3 p) (fun _ => false) := by
+  rw [← costB_eq_tmCost]
+  unfold emptySpectrumAt
+  apply List.mem_flatMap.mpr
+  refine ⟨p.1, ?_, ?_⟩
+  · apply mem_codesUpTo_mono (m := codeSize p.1)
+      (n := clockNat3 p - 1) (by simp [clockNat3])
+    exact mem_codesUpTo_self p.1
+  · have hle : codeSize p.1 ≤ clockNat3 p - 1 := by
+      simp [clockNat3]
+    simp only [hle, if_true]
+    have hx : clockNat3 p - 1 - codeSize p.1 = p.2 := by
+      simp [clockNat3]
+    rw [hx]
+    exact List.mem_singleton_self _
+
+/-- Candidate N1 property: empty-oracle attainability at the
+cost's own clock (decidable finite-table predicate). -/
+def qBAtt (c : Cost) : Bool :=
+  decide (c ∈ emptySpectrumAt c.1 (fun _ => false))
+
+theorem qBAtt_universal (p : OCode × Nat) :
+    qBAtt (tmCost (fun _ => false) (clockNat3 p) p.1 p.2) = true := by
+  unfold qBAtt
+  rw [decide_eq_true_eq]
+  obtain ⟨q, hq⟩ := tmCost_mem (fun _ => false) (clockNat3 p) p.1 p.2
+  have hf : (tmCost (fun _ => false) (clockNat3 p) p.1 p.2).1
+      = clockNat3 p := by rw [hq]
+  rw [hf]
+  exact empty_mem_spectrum p
+
+theorem qBAtt_clock3_notQ : qBAtt (3, 2) = false := by
+  unfold qBAtt
+  rw [decide_eq_false_iff_not]
+  rw [emptySpectrumAt3_eq]
+  exact clock3_gap
+
+theorem qBAtt_one_zero : qBAtt (1, 0) = false := by
+  decide
+
+/-- N1 obstruction (kernel): attainability-Qb has infinitely many
+violators (2,N) for every N, so boundedViolators FAILS. Clock-2
+table contains only leaf costs with q<=1. -/
+theorem qBAtt_not_bounded :
+    ¬ ∃ N : Nat, ∀ c : Cost, N ≤ bits c + actions c → qBAtt c = true := by
+  rintro ⟨N, hN⟩
+  have h := hN (2, N + 2) (by simp [bits, actions]; omega)
+  unfold qBAtt at h
+  rw [decide_eq_true_eq] at h
+  unfold emptySpectrumAt at h
+  simp only [show (3 : Nat) - 1 = 2 from rfl] at h
+  obtain ⟨c, hc, hcost⟩ := List.mem_flatMap.mp h
+  by_cases hle : codeSize c ≤ 2 - 1
+  · simp only [hle, if_true, List.mem_singleton] at hcost
+    have hc1 : codeSize c = 1 := by
+      have := codeSize_pos c; omega
+    cases c with
+    | zero =>
+      simp [costB, evalB] at hcost
+    | succ =>
+      simp [costB, evalB] at hcost
+    | left =>
+      simp [costB, evalB] at hcost
+    | right =>
+      simp [costB, evalB] at hcost
+    | query =>
+      simp [costB, evalB] at hcost
+    | pair cf cg =>
+      simp [codeSize] at hc1
+      have h1 := codeSize_pos cf
+      have h2 := codeSize_pos cg
+      omega
+    | comp cf cg =>
+      simp [codeSize] at hc1
+      have h1 := codeSize_pos cf
+      have h2 := codeSize_pos cg
+      omega
+    | prec cf cg =>
+      simp [codeSize] at hc1
+      have h1 := codeSize_pos cf
+      have h2 := codeSize_pos cg
+      omega
+    | rfind' cf =>
+      simp [codeSize] at hc1
+      have h1 := codeSize_pos cf
+      omega
+  · simp [hle] at hcost
+
+#print axioms AEvalnQ_bool_embed
+#print axioms algCostNat_bool
+#print axioms empty_mem_spectrum
+#print axioms qBAtt_universal
+#print axioms qBAtt_clock3_notQ
+#print axioms qBAtt_not_bounded
+
 end CandidateAttainShadow
