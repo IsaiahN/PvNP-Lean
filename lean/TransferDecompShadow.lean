@@ -1299,6 +1299,785 @@ theorem out_zero_iff_satOfCost {Qb : Cost → Bool} {satOfCost : Cost → Prop}
     ∀ c, D.out c = 0 ↔ satOfCost c :=
   fun c => (D.agree c).trans (H.agree_decoded c)
 
+/-! ## 13. T7-sim field discharges (loop_transfer_t7sim_02)
+
+Per-field discharge of the section-10 named fields, from clone
+source (rev 4e305867, read-only). Routing label: this is
+thoroughness work on the T7-sim subterm only; the v3-critical
+path does not consume T7 (no verdict-chain claim is made here).
+
+Clone machine forms used: `MultiTapeMachine` with transition
+table `tr : State → Option Symbol → (Fin k → Option Symbol) →
+(Oracle → Option Symbol) → Choose (Action ...)`
+(Machine.lean:156-162) and `initialConfig` with
+`Cfg.init machine.initial input` (Machine.lean:170-174);
+deterministic decider specialization means `Choose = Id`-grade
+and `Oracle = Empty`-grade upstream (`ComputableInTimeAndSpace`,
+ResourceBounds.lean:18-19,117-120; decider instance
+ThrSAT.lean:765). The upstream generic `Choose` (fair-coin table,
+Machine.lean:31-32) and oracle `query` action
+(Machine.lean:67-68) are named below as components that do NOT
+occur for the deterministic decider; they are exactly what would
+break the single-step-code form if present.
+
+Dispositions (details in each docstring):
+- init: abstract init lemmas DISCHARGED (`cloneInitCfgR_*`); the
+  section-10 literal `init_code` field is corrected to the named
+  `InitCodeField` (OPEN residual, T2-dependent computability of
+  `encode ∘ init ∘ encInput ∘ decode` from `Nat.pair`); transport
+  `iter_from_pair_of_initCode` DISCHARGED conditional on it and
+  on `step_code`.
+- step: faithful abstract `cloneStepOfR` + halt/output lemmas
+  DISCHARGED; finite-table facts DISCHARGED
+  (`cloneTrDomain_finite`, `cloneActionR_finite`); the one-step
+  OCode compilation `TransCodeField` is NAMED-OPEN with the exact
+  missing statement quoted there (finite-table compiler lemma).
+- halt/run: transport from the named `ComputesShape`
+  (ResourceBounds/ThrSAT shape, NAMED-OPEN as a field) is
+  DISCHARGED (`run_exists_of_computes`, `halt_iff_of_computes`,
+  `cloneStepSimFields_of_computes` conditional on the named
+  output-reading field).
+- iterate: prec-iteration compilation DISCHARGED at OCode grade
+  (`oevalnQ_prec_iterate`, quartic fuel bound; `precStep_of_stepCodeRun`
+  constructs the prec step code from `stepCodeRun`;
+  `base_id_embed_idCode` instantiates the identity base code from
+  the banked `evaln_idCode`). Assembly to a single checker
+  DISCHARGED conditional on the two named residuals
+  `StepsCodeField` (effective run length from pair input) and
+  `OutCodeField` (output reading), via `prec_single_of_fields`.
+  Obstruction to section 10's linear fuel bound is proved
+  (`oevalnQ_input_le`, `prec_fuel_ge_pair`): prec guards force
+  fuel `> Nat.pair s k`, so `k * (B + x + 1)` is the wrong shape;
+  the corrected bound is polynomial (quartic in codes). -/
+
+/-- Replay-shape clone configuration (no oracle channels: the
+decider specialization, cf. `Config` at Machine.lean:86-91 with
+`Oracle = Empty`). -/
+structure CloneCfgR (k : Nat) (State : Type) where
+  state : Option State
+  inputPos : Nat
+  workPos : Fin k → Nat
+  workTapes : Fin k → List Bool
+  output : List Bool
+
+/-- Initial configuration replay (`initialConfig`, Machine.lean:
+170-174: `Cfg.init machine.initial input`, positions at start,
+empty work tapes and output). -/
+def cloneInitCfgR {k : Nat} {State : Type} (q0 : State) :
+    CloneCfgR k State where
+  state := some q0
+  inputPos := 0
+  workPos := fun _ => 0
+  workTapes := fun _ => []
+  output := []
+
+theorem cloneInitCfgR_state {k : Nat} {State : Type} (q0 : State) :
+    (cloneInitCfgR (State := State) (k := k) q0).state = some q0 := rfl
+
+theorem cloneInitCfgR_inputPos {k : Nat} {State : Type} (q0 : State) :
+    (cloneInitCfgR (State := State) (k := k) q0).inputPos = 0 := rfl
+
+theorem cloneInitCfgR_output {k : Nat} {State : Type} (q0 : State) :
+    (cloneInitCfgR (State := State) (k := k) q0).output = [] := rfl
+
+/-- Head move on a position: `Fin 3` moves (neg/stay/pos), clamped
+at `0` (tape positions are `Nat`). -/
+def movePosR (p : Nat) (m : Fin 3) : Nat :=
+  ((p : Int) + (m.val : Int) - 1).toNat
+
+/-- Tape write at a position, extending with blank (`false`)
+cells beyond the current length (upstream tape semantics shape). -/
+def writeHeadR : List Bool → Nat → Bool → List Bool
+  | [], 0, b => [b]
+  | [], n + 1, b => false :: writeHeadR [] n b
+  | _ :: t, 0, b => b :: t
+  | h :: t, n + 1, b => h :: writeHeadR t n b
+
+/-- One-step action replay (deterministic `.step` case,
+Machine.lean:63-66, without oracle query symbols/answer moves). -/
+structure CloneActionR (k : Nat) (State : Type) where
+  write : Fin k → Option Bool
+  workMove : Fin k → Fin 3
+  inputMove : Fin 3
+  outSym : Option Bool
+  next : Option State
+
+/-- Apply an action (replay of `Config.step` tape part,
+Machine.lean:116-123): write/move work tapes, move input head,
+append output symbol, successor state. -/
+def cloneApplyR {k : Nat} {State : Type} (a : CloneActionR k State)
+    (cfg : CloneCfgR k State) : CloneCfgR k State where
+  state := a.next
+  inputPos := movePosR cfg.inputPos a.inputMove
+  workPos := fun i => movePosR (cfg.workPos i) (a.workMove i)
+  workTapes := fun i => match a.write i with
+    | none => cfg.workTapes i
+    | some b => writeHeadR (cfg.workTapes i) (cfg.workPos i) b
+  output := cfg.output ++ a.outSym.toList
+
+theorem cloneApplyR_state {k : Nat} {State : Type}
+    (a : CloneActionR k State) (cfg : CloneCfgR k State) :
+    (cloneApplyR a cfg).state = a.next := rfl
+
+theorem cloneApplyR_output_length_le {k : Nat} {State : Type}
+    (a : CloneActionR k State) (cfg : CloneCfgR k State) :
+    (cloneApplyR a cfg).output.length ≤ cfg.output.length + 1 := by
+  cases a.outSym <;> simp [cloneApplyR]
+
+/-- Deterministic transition-table replay (`tr` at
+`Machine.lean:161-162`, `Choose`/`Oracle` specialized away:
+no answer-symbol argument, exactly the component dichotomy
+recorded in the section docstring). -/
+abbrev CloneTrR (k : Nat) (State : Type) :=
+  State → Option Bool → (Fin k → Option Bool) → CloneActionR k State
+
+/-- Clone step replay: halted (`state = none`) stays halted;
+otherwise `tr` on the visible symbols (input head + work heads)
+is applied. -/
+def cloneStepOfR {k : Nat} {State : Type} (tr : CloneTrR k State)
+    (input : List Bool) (cfg : CloneCfgR k State) :
+    Option (CloneCfgR k State) :=
+  match cfg.state with
+  | none => none
+  | some q => some (cloneApplyR
+      (tr q input[cfg.inputPos]? (fun i => (cfg.workTapes i)[cfg.workPos i]?))
+      cfg)
+
+/-- Halt form DISCHARGED (abstract level): a halted configuration
+has no successor (`state = none`, the halt predicate of the
+upstream transducer shape). -/
+theorem cloneStepOfR_none {k : Nat} {State : Type} {tr : CloneTrR k State}
+    {input : List Bool} {cfg : CloneCfgR k State}
+    (h : cfg.state = none) :
+    cloneStepOfR tr input cfg = none := by
+  simp [cloneStepOfR, h]
+
+/-- Finite visible-transition domain DISCHARGED: state it
+depends on is finite when control is finite (`Finite State` is
+the transducer finiteness of ResourceBounds.lean:18-19). -/
+theorem cloneTrDomain_finite (k : Nat) (State : Type) [Finite State] :
+    Finite (State × Option Bool × (Fin k → Option Bool)) :=
+  inferInstance
+
+/-- Finite action set DISCHARGED (mirrors the upstream
+`Action.instFinite`, Configuration.lean:51-59). -/
+theorem cloneActionR_finite (k : Nat) (State : Type) [Finite State] :
+    Finite (CloneActionR k State) :=
+  Finite.of_injective
+    (fun a : CloneActionR k State =>
+      (a.write, a.workMove, a.inputMove, a.outSym, a.next))
+    (fun a b h => by
+      cases a; cases b
+      simp only [Prod.mk.injEq] at h
+      obtain ⟨rfl, rfl, rfl, rfl, rfl⟩ := h
+      rfl)
+
+/-- NAMED residual for `step_code` (OPEN): the finite-table
+compiler statement. Exactly: there exist an OCode step code and
+a constant `B` such that every one-step transition of
+`cloneStepOfR tr` is simulated by `stepCodeRun` on encodings.
+Finite domain + finite actions (discharged above) make this a
+table-lookup compilation; the missing lemma is the generic
+finite-table-to-`Nat.Partrec.Code` compiler with fuel bound
+`B + x + 1` (no such compiler is banked; `eqCode`/`evaln_eqCode_poly`,
+SlotIIAtom:4476,4813, are single-equality instances only).
+Components of the generic clone step that would break this form
+if present, and are absent for the deterministic decider:
+(i) non-identity `Choose` (fair-coin transition,
+Machine.lean:31-32 — `tr` would not be a function);
+(ii) oracle `query` actions with channel buffers/answer heads
+(Machine.lean:67-68,120-139);
+(iii) tape contents of unbounded length inside `encode cfg`:
+decoding them within fuel `B + x + 1` (`x = encode cfg` grows
+with tape length, so the shape is compatible in scale, but the
+decode-within-fuel lemma for the chosen encoding is itself OPEN). -/
+structure TransCodeField {k : Nat} {State : Type}
+    (tr : CloneTrR k State) (input : List Bool)
+    (encode : CloneCfgR k State → Nat) where
+  chkStep : OCode
+  B : Nat
+  code : ∀ {cfg cfg'}, cloneStepOfR tr input cfg = some cfg' →
+    stepCodeRun chkStep B (encode cfg) = some (encode cfg')
+
+/-- Corrected init field (NAMED residual, OPEN): the section-10
+literal `init_code` (`encode (init ...) = Nat.pair c.1 c.2`) is a
+coding choice, not a clone fact; the honest field is an OCode
+init code computing the encoded initial configuration from the
+pair input. Its content is T2-dependent (computability of
+`decode`/`encInput` from the cost pair). -/
+structure InitCodeField (CircT State : Type) (decode : Cost → CircT)
+    (encInput : CircT → List Bool) (init : List Bool → State)
+    (encode : State → Nat) where
+  chkInit : OCode
+  fuelInit : Cost → Nat
+  init_eval : ∀ c, ∃ q, OEvalnQ (fun _ => false) (fuelInit c) chkInit
+    (Nat.pair c.1 c.2) = some (encode (init (encInput (decode c))), q)
+
+/-- Init transport DISCHARGED conditional on `InitCodeField` and
+`step_code`: the pair input reaches the encoded initial code by
+the init code, and the clone run iterates from there. -/
+theorem iter_from_pair_of_initCode {CircT State : Type}
+    {decode : Cost → CircT} {encInput : CircT → List Bool}
+    {init : List Bool → State} {step : State → Option State}
+    {encode : State → Nat} {chkStep : OCode} {B : Nat}
+    (I : InitCodeField CircT State decode encInput init encode)
+    (hstep : ∀ st st', step st = some st' →
+      stepCodeRun chkStep B (encode st) = some (encode st'))
+    {c : Cost} {k : Nat} {st' : State}
+    (hrun : cloneRun step k (init (encInput (decode c))) = some st') :
+    ∃ x q, OEvalnQ (fun _ => false) (I.fuelInit c) I.chkInit
+        (Nat.pair c.1 c.2) = some (x, q) ∧
+      iterCodeRun chkStep B k x = some (encode st') := by
+  obtain ⟨q, hq⟩ := I.init_eval c
+  refine ⟨encode (init (encInput (decode c))), q, hq, ?_⟩
+  exact cloneRun_iterCodeRun hstep k _ _ hrun
+
+/-- NAMED `Computes` shape (OPEN as a hypothesis; quoted from
+`ComputableInOWithOutput`, ResourceBounds.lean:117-120, at the
+decider instance ThrSAT.lean:765: some machine computes
+`decideSAT` on `encAccThrCircuit 1` encodings with `encBool`
+output): the abstract clone run from the encoded decoded input
+halts with output `encOut (decideSAT (decode c))`. The upstream
+`ComputableInTimeAndSpace` definition itself lives in the
+upstream determinstic module (not in the frontier checkout);
+this is the exact transported statement needed here. -/
+structure ComputesShape (CircT State : Type) (decode : Cost → CircT)
+    (decideSAT : CircT → Bool) (encInput : CircT → List Bool)
+    (init : List Bool → State) (step : State → Option State)
+    (outputOf : State → List Bool) (encOut : Bool → List Bool) where
+  run_out : ∀ c, ∃ k st',
+    cloneRun step k (init (encInput (decode c))) = some st' ∧
+    step st' = none ∧ outputOf st' = encOut (decideSAT (decode c))
+
+/-- `run_exists` transport DISCHARGED conditional on
+`ComputesShape`: halting completeness in the section-10 form. -/
+theorem run_exists_of_computes {CircT State : Type}
+    {decode : Cost → CircT} {decideSAT : CircT → Bool}
+    {encInput : CircT → List Bool} {init : List Bool → State}
+    {step : State → Option State} {outputOf : State → List Bool}
+    {encOut : Bool → List Bool}
+    (H : ComputesShape CircT State decode decideSAT encInput init step
+      outputOf encOut) :
+    ∀ c, ∃ k st',
+      cloneRun step k (init (encInput (decode c))) = some st' ∧
+      step st' = none := by
+  intro c
+  obtain ⟨k, st', hrun, hhalt, -⟩ := H.run_out c
+  exact ⟨k, st', hrun, hhalt⟩
+
+/-- `halt_iff` transport DISCHARGED conditional on
+`ComputesShape` and output-encoding injectivity at `true/false`
+(the `encBool` distinctness): the output reading (`0` iff output
+is `encOut true`) agrees with `decideSAT` on the decoded input. -/
+theorem halt_iff_of_computes {CircT State : Type}
+    {decode : Cost → CircT} {decideSAT : CircT → Bool}
+    {encInput : CircT → List Bool} {init : List Bool → State}
+    {step : State → Option State} {outputOf : State → List Bool}
+    {encOut : Bool → List Bool} (henc : encOut true ≠ encOut false)
+    (H : ComputesShape CircT State decode decideSAT encInput init step
+      outputOf encOut)
+    {c : Cost} {k : Nat} {st' : State}
+    (hrun : cloneRun step k (init (encInput (decode c))) = some st')
+    (hout : outputOf st' = encOut (decideSAT (decode c))) :
+    ((if outputOf st' = encOut true then 0 else 1) = 0 ↔
+      decideSAT (decode c) = true) := by
+  by_cases hd : decideSAT (decode c) = true
+  · rw [hout, hd]; simp
+  · have hd' : decideSAT (decode c) = false := by
+      cases hdec : decideSAT (decode c) with
+      | false => rfl
+      | true => exact absurd hdec hd
+    have hne : encOut false ≠ encOut true := fun h => henc h.symm
+    rw [hout, hd']
+    simp [hne]
+
+/-- Full `CloneStepSimFields` assembly DISCHARGED conditional on
+the named parts: one-step code (`TransCodeField`-shape hypothesis
+`step_code`), literal init coding (`init_code`, the section-10
+coding choice), `ComputesShape` (for `run_exists`), and the
+output-reading field `hread` (NAMED residual: `outOfCode ∘ encode`
+reads `outputOf`/`encOut true` at halted states — the concrete
+encoding-dependent reading, OPEN for any specific `encode`). -/
+def cloneStepSimFields_of_computes {CircT State : Type}
+    {decode : Cost → CircT} {decideSAT : CircT → Bool}
+    {encInput : CircT → List Bool} {init : List Bool → State}
+    {step : State → Option State} {encode : State → Nat}
+    {outputOf : State → List Bool} {encOut : Bool → List Bool}
+    {outOfCode : Nat → Nat} {chkStep : OCode} {B : Nat}
+    (henc : encOut true ≠ encOut false)
+    (H : ComputesShape CircT State decode decideSAT encInput init step
+      outputOf encOut)
+    (init_code : ∀ c, encode (init (encInput (decode c))) =
+      Nat.pair c.1 c.2)
+    (step_code : ∀ st st', step st = some st' →
+      stepCodeRun chkStep B (encode st) = some (encode st'))
+    (hread : ∀ st, step st = none →
+      (outOfCode (encode st) = 0 ↔ outputOf st = encOut true)) :
+    CloneStepSimFields CircT State decode encInput init step encode
+      (fun st => decide (outputOf st = encOut true)) outOfCode := by
+  refine ⟨chkStep, B, init_code, step_code, ?_, ?_⟩
+  · intro st hhalt
+    rw [hread st hhalt]
+    simp only [decide_eq_true_eq]
+  · intro c
+    obtain ⟨k, st', hrun, hhalt, hout⟩ := H.run_out c
+    exact ⟨k, st', hrun, hhalt⟩
+
+/-! ### Prec-iteration compilation (OCode grade) -/
+
+/-- Guard measure DISCHARGED: successful evaluation at fuel
+`F + 1` on input `n` forces `n ≤ F` (every `OEvalnQ` clause is
+guarded, SlotIIAtom:506-549). -/
+theorem oevalnQ_input_le {O : Nat → Bool} {code : OCode} {F n : Nat}
+    {r : Nat × Nat}
+    (h : OEvalnQ O (F + 1) code n = some r) : n ≤ F := by
+  by_contra hgt
+  have hg : ¬ n ≤ F := hgt
+  cases code <;> simp [OEvalnQ, hg] at h
+
+/-- Prec base case DISCHARGED (OCode grade; mirrors the banked
+Partrec `evaln_prec_zero_of`, SlotIIAtom:3963-3968). -/
+theorem oevalnQ_prec_zero_of {O : Nat → Bool} {cf cg : OCode}
+    {a base k : Nat}
+    (hg : Nat.pair a 0 ≤ k)
+    (hcf : ∃ q, OEvalnQ O (k + 1) cf a = some (base, q)) :
+    ∃ q, OEvalnQ O (k + 1) (.prec cf cg) (Nat.pair a 0) = some (base, q) := by
+  obtain ⟨q, hq⟩ := hcf
+  refine ⟨q, ?_⟩
+  simp only [OEvalnQ, Nat.unpaired, Nat.unpair_pair]
+  simp [hg, hq]
+
+/-- Prec successor case DISCHARGED (OCode grade; mirrors the
+banked Partrec `evaln_prec_succ_of`, SlotIIAtom:3953-3959). The
+base code is evaluated in the clause with its value discarded
+(`_base`), so `hcf` only asserts its success (any value); the
+recursive call must return `z`. -/
+theorem oevalnQ_prec_succ_of {O : Nat → Bool} {cf cg : OCode}
+    {a m z w k : Nat}
+    (hg : Nat.pair a (m + 1) ≤ k)
+    (hcf : ∃ base q, OEvalnQ O (k + 1) cf a = some (base, q))
+    (hrec : ∃ q, OEvalnQ O k (.prec cf cg) (Nat.pair a m) = some (z, q))
+    (hcg : ∃ q, OEvalnQ O (k + 1) cg (Nat.pair a (Nat.pair m z)) =
+      some (w, q)) :
+    ∃ q, OEvalnQ O (k + 1) (.prec cf cg) (Nat.pair a (m + 1)) =
+      some (w, q) := by
+  obtain ⟨base, qb, hcf⟩ := hcf
+  obtain ⟨q1, hrec⟩ := hrec
+  obtain ⟨q2, hcg⟩ := hcg
+  refine ⟨qb + q1 + q2, ?_⟩
+  simp only [OEvalnQ, Nat.unpaired, Nat.unpair_pair]
+  simp [hg, hcf, hrec, hcg]
+
+/-- Generic composition step DISCHARGED (OCode grade; mirrors
+banked `evaln_comp_of`, SlotIIAtom:4422-4428). -/
+theorem oevalnQ_comp_of {O : Nat → Bool} {cf cg : OCode}
+    {k n x y : Nat}
+    (hg : n ≤ k)
+    (h1 : ∃ q, OEvalnQ O (k + 1) cg n = some (x, q))
+    (h2 : ∃ q, OEvalnQ O (k + 1) cf x = some (y, q)) :
+    ∃ q, OEvalnQ O (k + 1) (.comp cf cg) n = some (y, q) := by
+  obtain ⟨q1, h1⟩ := h1
+  obtain ⟨q2, h2⟩ := h2
+  refine ⟨q1 + q2, ?_⟩
+  simp [OEvalnQ, hg, h1, h2]
+
+/-- External iteration = bind-iterate DISCHARGED: `iterCodeRun`
+(section 10) is iteration of the bind-step function. -/
+theorem iterCodeRun_eq_iterate {chkStep : OCode} {B : Nat} :
+    ∀ (k s : Nat), iterCodeRun chkStep B k s =
+      ((fun o : Option Nat => o.bind (stepCodeRun chkStep B))^[k] (some s)) := by
+  intro k
+  induction k with
+  | zero => intro s; rfl
+  | succ k ih =>
+    intro s
+    have hnone : ∀ j, ((fun o : Option Nat =>
+        o.bind (stepCodeRun chkStep B))^[j] (none : Option Nat)) = none := by
+      intro j
+      induction j with
+      | zero => rfl
+      | succ j ihj =>
+        rw [Function.iterate_succ_apply', ihj]; rfl
+    simp only [iterCodeRun, Function.iterate_succ_apply]
+    cases hs : stepCodeRun chkStep B s with
+    | none =>
+      simp [hs, hnone k]
+    | some t =>
+      simp [hs, ih t]
+
+/-- Prec step-code construction DISCHARGED conditional on
+`stepCodeRun` (section 10): the code
+`.comp chkStep (.comp .right .right)` extracts the state
+component `i` from `Nat.pair a (Nat.pair y i)` and steps it, at
+any larger fuel. This is the `cg` of the iteration below. -/
+theorem precStep_of_stepCodeRun {chkStep : OCode} {B a y i t F : Nat}
+    (hstep : stepCodeRun chkStep B i = some t)
+    (hpair : Nat.pair a (Nat.pair y i) ≤ F)
+    (hpair2 : Nat.pair y i ≤ F)
+    (hfuel : B + i + 1 ≤ F + 1) :
+    ∃ q, OEvalnQ (fun _ => false) (F + 1)
+      (.comp chkStep (.comp .right .right))
+      (Nat.pair a (Nat.pair y i)) = some (t, q) := by
+  cases F with
+  | zero =>
+    obtain ⟨⟨u, qu⟩, hu, hut⟩ := Option.map_eq_some_iff.mp hstep
+    have hut' : u = t := hut
+    rw [hut'] at hu
+    have h2 : OEvalnQ (fun _ => false) 1 chkStep i = some (t, qu) :=
+      OEvalnQ_mono (B + i + 1) 1 hfuel chkStep i (fun _ => false) (t, qu) hu
+    have hpair20 : Nat.pair y i = 0 := Nat.le_zero.mp hpair2
+    have hpair0 : Nat.pair a 0 = 0 := by
+      have h1 := Nat.le_zero.mp hpair
+      rw [hpair20] at h1
+      exact h1
+    have hi0 : i = 0 := by
+      have h1 : i ≤ Nat.pair y i := Nat.right_le_pair y i
+      omega
+    rw [hi0] at h2
+    exact ⟨qu, by simp [OEvalnQ, Nat.unpair_pair, hpair, hpair2, hpair20, hpair0, h2]⟩
+  | succ F =>
+    obtain ⟨⟨u, qu⟩, hu, hut⟩ := Option.map_eq_some_iff.mp hstep
+    have hut' : u = t := hut
+    have hstep' : OEvalnQ (fun _ => false) (F + 1 + 1) chkStep i =
+        some (t, qu) := by
+      have hmono := OEvalnQ_mono (B + i + 1) (F + 1 + 1) hfuel chkStep i
+        (fun _ => false) (u, qu) hu
+      rwa [hut'] at hmono
+    refine ⟨qu, ?_⟩
+    simp [OEvalnQ, Nat.unpair_pair, hpair, hpair2, hstep']
+
+/-- Identity base code DISCHARGED from the banked Partrec
+`evaln_idCode` (SlotIIAtom:4540-4560) via
+`embed_evalnQ_fst_eq_evaln` (SlotIIAtom:1198-1201). -/
+theorem base_id_embed_idCode {s F : Nat}
+    (h : Nat.pair (s + 1) (Nat.pair (s + 1) (s + 1)) + (s + 2) ≤ F) :
+    ∃ q, OEvalnQ (fun _ => false) F (OCode.embed idCode) s =
+      some (s, q) := by
+  have hF : 1 ≤ F := by
+    have h1 : s + 1 ≤ Nat.pair (s + 1) (Nat.pair (s + 1) (s + 1)) :=
+      Nat.left_le_pair _ _
+    omega
+  have heval : Nat.Partrec.Code.evaln F idCode s = some s := by
+    have hh := evaln_idCode (k := F - 1) (n := s) (by omega)
+    rwa [Nat.sub_add_cancel hF] at hh
+  have hmap := embed_evalnQ_fst_eq_evaln F idCode s (fun _ => false)
+  rw [heval] at hmap
+  obtain ⟨⟨u, q⟩, hu, hut⟩ := Option.map_eq_some_iff.mp hmap
+  have hut' : u = s := hut
+  exact ⟨q, by rw [hu, hut']⟩
+
+/-- Prec-iteration compilation DISCHARGED conditional on the
+identity-base code (`hcf`, instantiated by
+`base_id_embed_idCode`) and the prec step code (`hcg`,
+instantiated by `precStep_of_stepCodeRun`), with an explicit
+quartic fuel bound `M = ((X+1)^2+1)^2 + B + X + 4`,
+`X = s + k + E + 3`, where `E` bounds encoded states along the
+run (`hE`, the space-bound-shaped field). Induction on the
+iteration count; fuel drops by `M` per prec level and guard
+bounds are `pair` values (see `prec_fuel_ge_pair` for why the
+section-10 linear bound `k * (B + x + 1)` cannot hold for this
+compilation). -/
+theorem oevalnQ_prec_iterate {chkStep : OCode} {B E k s : Nat}
+    {cf cg : OCode}
+    (hcf : ∀ {a F : Nat},
+      Nat.pair (a + 1) (Nat.pair (a + 1) (a + 1)) + (a + 2) ≤ F →
+      ∃ q, OEvalnQ (fun _ => false) F cf a = some (a, q))
+    (hcg : ∀ {a y i t F : Nat}, stepCodeRun chkStep B i = some t →
+      Nat.pair a (Nat.pair y i) ≤ F → Nat.pair y i ≤ F → B + i + 1 ≤ F + 1 →
+      ∃ q, OEvalnQ (fun _ => false) (F + 1) cg
+        (Nat.pair a (Nat.pair y i)) = some (t, q))
+    (hE : ∀ {m i : Nat}, m ≤ k →
+      ((fun o : Option Nat => o.bind (stepCodeRun chkStep B))^[m]
+        (some s)) = some i → i ≤ E) :
+    ∀ {m t : Nat}, m ≤ k →
+      ((fun o : Option Nat => o.bind (stepCodeRun chkStep B))^[m]
+        (some s)) = some t →
+      ∃ F, F ≤ (m + 1) * (((s + k + E + 3 + 1) ^ 2 + 1) ^ 2 + B +
+        (s + k + E + 3) + 4) ∧
+        ∃ q, OEvalnQ (fun _ => false) F (.prec cf cg) (Nat.pair s m) =
+          some (t, q) := by
+  set X := s + k + E + 3 with hX
+  set M := ((X + 1) ^ 2 + 1) ^ 2 + B + X + 4 with hM
+  have hXpos : 1 ≤ X := by omega
+  have hMpos : 1 ≤ M := by
+    have : 0 < ((X + 1) ^ 2 + 1) ^ 2 := by positivity
+    omega
+  have hXle2 : X ≤ (X + 1) ^ 2 := by
+    have h1 : X + 1 ≤ (X + 1) ^ 2 :=
+      Nat.le_self_pow (by norm_num) (X + 1)
+    omega
+  have hXleM : ∀ {n : Nat}, n ≤ X → n ≤ M - 1 := by
+    intro n hn
+    have h2 : (X + 1) ^ 2 ≤ ((X + 1) ^ 2 + 1) ^ 2 :=
+      Nat.pow_le_pow_left (by omega) 2
+    omega
+  have hpairgen : ∀ {a b : Nat}, a ≤ X → b ≤ (X + 1) ^ 2 →
+      Nat.pair a b ≤ ((X + 1) ^ 2 + 1) ^ 2 := by
+    intro a b ha hb
+    have h := Nat.pair_lt_max_add_one_sq a b
+    have hmax : max a b + 1 ≤ (X + 1) ^ 2 + 1 := by
+      have ha2 : a ≤ (X + 1) ^ 2 := by
+        have h1 : X + 1 ≤ (X + 1) ^ 2 :=
+          Nat.le_self_pow (by norm_num) (X + 1)
+        omega
+      omega
+    have hle : (max a b + 1) ^ 2 ≤ ((X + 1) ^ 2 + 1) ^ 2 :=
+      Nat.pow_le_pow_left hmax 2
+    omega
+  have hpair1 : ∀ {j : Nat}, j ≤ k → Nat.pair s j ≤ M - 1 := by
+    intro j hj
+    have hb : j ≤ (X + 1) ^ 2 := by
+      have h1 : X + 1 ≤ (X + 1) ^ 2 :=
+        Nat.le_self_pow (by norm_num) (X + 1)
+      omega
+    have h := hpairgen (a := s) (b := j) (by omega) hb
+    omega
+  have hpair2 : ∀ {a j i : Nat}, a ≤ X → j ≤ X → i ≤ X →
+      Nat.pair a (Nat.pair j i) ≤ ((X + 1) ^ 2 + 1) ^ 2 := by
+    intro a j i ha hj hi
+    have hji : Nat.pair j i ≤ (X + 1) ^ 2 := by
+      have h := Nat.pair_lt_max_add_one_sq j i
+      have hle : (max j i + 1) ^ 2 ≤ (X + 1) ^ 2 :=
+        Nat.pow_le_pow_left (by
+          have : max j i ≤ X := max_le hj hi
+          omega) 2
+      omega
+    exact hpairgen ha hji
+  have hbasefuel : ∀ {a : Nat}, a + 1 ≤ X →
+      Nat.pair (a + 1) (Nat.pair (a + 1) (a + 1)) + (a + 2) ≤ M := by
+    intro a ha
+    have h := hpair2 (a := a + 1) (j := a + 1) (i := a + 1)
+      (by omega) (by omega) (by omega)
+    omega
+  intro m
+  induction m with
+  | zero =>
+    intro t hm ht
+    simp only [Function.iterate_zero, id] at ht
+    have hts : s = t := Option.some.inj ht
+    subst hts
+    have hg : Nat.pair s 0 ≤ M - 1 := hpair1 (Nat.zero_le k)
+    obtain ⟨qb, hqb⟩ := hcf (a := s) (F := M) (hbasefuel (by omega))
+    have hMeq : M - 1 + 1 = M := Nat.sub_add_cancel hMpos
+    have hcf' : ∃ q, OEvalnQ (fun _ => false) (M - 1 + 1) cf s =
+        some (s, q) := by
+      rw [hMeq]
+      exact ⟨qb, hqb⟩
+    obtain ⟨q, hq⟩ := oevalnQ_prec_zero_of (k := M - 1) hg hcf'
+    refine ⟨M, by simp, q, ?_⟩
+    rw [← hMeq]
+    exact hq
+  | succ m ih =>
+    intro t hm ht
+    rw [Function.iterate_succ_apply'] at ht
+    cases hf : ((fun o : Option Nat =>
+        o.bind (stepCodeRun chkStep B))^[m] (some s)) with
+    | none =>
+      simp [hf] at ht
+    | some i =>
+      have hstepi : stepCodeRun chkStep B i = some t := by
+        simpa [hf] using ht
+      have hiE : i ≤ E := hE (Nat.le_of_succ_le hm) hf
+      have hiX : i ≤ X := by omega
+      obtain ⟨Fih, hFih, qih, hih⟩ := ih (Nat.le_of_succ_le hm) hf
+      -- lift the recursive call to fuel (m+2)*M - 1
+      have hKlt : (m + 1) * M ≤ (m + 2) * M - 1 := by
+        have h1 : (m + 2) * M = (m + 1) * M + M := by ring
+        omega
+      have hrec : ∃ q, OEvalnQ (fun _ => false) ((m + 2) * M - 1)
+          (.prec cf cg) (Nat.pair s m) = some (i, q) :=
+        ⟨qih, OEvalnQ_mono Fih ((m + 2) * M - 1) (hFih.trans hKlt)
+          (.prec cf cg) (Nat.pair s m) (fun _ => false) (i, qih) hih⟩
+      have hcf' : ∃ base q, OEvalnQ (fun _ => false)
+          ((m + 2) * M - 1 + 1) cf s = some (base, q) := by
+        obtain ⟨q, hq⟩ := hcf (a := s) (F := (m + 2) * M)
+          ((hbasefuel (by omega)).trans (Nat.le_mul_of_pos_left M (by omega)))
+        have hMeq : (m + 2) * M - 1 + 1 = (m + 2) * M := by
+          have : 1 ≤ (m + 2) * M :=
+            Nat.mul_pos (by omega) (by omega)
+          omega
+        rw [hMeq]
+        exact ⟨s, q, hq⟩
+      have hpairle : Nat.pair s (Nat.pair m i) ≤ (m + 2) * M - 1 := by
+        have h1 : Nat.pair s (Nat.pair m i) ≤ M - 1 := by
+          have h2 := hpair2 (a := s) (j := m) (i := i)
+            (by omega) (by omega) hiX
+          omega
+        have h3 : M ≤ (m + 2) * M := Nat.le_mul_of_pos_left M (by omega)
+        exact h1.trans (Nat.sub_le_sub_right h3 1)
+      have hpair2le : Nat.pair m i ≤ (m + 2) * M - 1 := by
+        have h1 : Nat.pair m i ≤ M - 1 := by
+          have h2 := hpairgen (a := m) (b := i) (by omega) (by
+            have h1' : X + 1 ≤ (X + 1) ^ 2 :=
+              Nat.le_self_pow (by norm_num) (X + 1)
+            omega)
+          omega
+        have h3 : M ≤ (m + 2) * M := Nat.le_mul_of_pos_left M (by omega)
+        exact h1.trans (Nat.sub_le_sub_right h3 1)
+      have hBfuel : B + i + 1 ≤ (m + 2) * M - 1 + 1 := by
+        have hMeq : (m + 2) * M - 1 + 1 = (m + 2) * M := by
+          have : 1 ≤ (m + 2) * M :=
+            Nat.mul_pos (by omega) (by omega)
+          omega
+        rw [hMeq]
+        have h1 : B + i + 1 ≤ M := by omega
+        exact h1.trans (Nat.le_mul_of_pos_left M (by omega))
+      have hcg' : ∃ q, OEvalnQ (fun _ => false) ((m + 2) * M - 1 + 1) cg
+          (Nat.pair s (Nat.pair m i)) = some (t, q) :=
+        hcg hstepi hpairle hpair2le hBfuel
+      have hg : Nat.pair s (m + 1) ≤ (m + 2) * M - 1 := by
+        have h1 := hpair1 hm
+        have h3 : M ≤ (m + 2) * M := Nat.le_mul_of_pos_left M (by omega)
+        exact h1.trans (Nat.sub_le_sub_right h3 1)
+      obtain ⟨q, hq⟩ := oevalnQ_prec_succ_of (k := (m + 2) * M - 1) hg hcf' hrec hcg'
+      refine ⟨(m + 2) * M - 1 + 1, ?_, q, hq⟩
+      have hMeq : (m + 2) * M - 1 + 1 = (m + 2) * M := by
+        have : 1 ≤ (m + 2) * M :=
+          Nat.mul_pos (by omega) (by omega)
+        omega
+      rw [hMeq]
+
+/-- Fuel obstruction DISCHARGED: any successful prec evaluation
+at `Nat.pair s k` has fuel `> Nat.pair s k` (the top-level guard).
+Hence section 10's linear iterate bound `k * (B + x + 1)` is the
+wrong shape for prec compilation whenever `Nat.pair x k` exceeds
+it (codes `x` large relative to `k`); the corrected bound is the
+quartic one in `oevalnQ_prec_iterate`. -/
+theorem prec_fuel_ge_pair {O : Nat → Bool} {cf cg : OCode}
+    {F s k : Nat} {r : Nat × Nat}
+    (h : OEvalnQ O F (.prec cf cg) (Nat.pair s k) = some r) :
+    Nat.pair s k < F := by
+  cases F with
+  | zero => simp [OEvalnQ] at h
+  | succ F =>
+    have := oevalnQ_input_le h
+    omega
+
+/-- NAMED residual (OPEN): effective run length. The prec code
+above takes the step count `k` as the second pair component;
+a single checker on input `pair c.1 c.2` alone must compute
+`k = stepsOf (Nat.pair c.1 c.2)` itself. `stepsOf` from
+`run_exists` by choice is not effective; this field is exactly
+that computability (with fuel bound). -/
+structure StepsCodeField (stepsOf : Nat → Nat) where
+  chkSteps : OCode
+  fuelSteps : Nat → Nat
+  steps_eval : ∀ x, ∃ q, OEvalnQ (fun _ => false) (fuelSteps x) chkSteps x =
+    some (Nat.pair x (stepsOf x), q)
+
+/-- NAMED residual (OPEN): output reading code. `outOfCode` is an
+arbitrary function in section 10; a single checker must compute
+it. For concrete encodings this is the halted-output reading;
+as a field it is exactly: some OCode computes `outOfCode` within
+fuel `y + 1` slack. -/
+structure OutCodeField (outOfCode : Nat → Nat) where
+  chkOut : OCode
+  out_eval : ∀ y F, y + 1 ≤ F →
+    ∃ q, OEvalnQ (fun _ => false) F chkOut y = some (outOfCode y, q)
+
+/-- Single-checker assembly DISCHARGED conditional on
+`StepsCodeField` + `OutCodeField` (both NAMED-OPEN residuals
+above) and the run encode bound `hE` (space-bound-shaped field):
+the prec iteration (input `Nat.pair x k`) compiled under the
+steps code and output code gives a single OCode checker on `x`
+with the explicit quartic-based fuel bound. This discharges
+`IterateToSingleField` modulo exactly those two named fields
+(and replaces its linear fuel bound, refuted in shape by
+`prec_fuel_ge_pair`, with the corrected bound). -/
+theorem prec_single_of_fields {chkStep : OCode} {B : Nat}
+    {stepsOf : Nat → Nat} {E : Nat → Nat → Nat} {outOfCode : Nat → Nat}
+    (S : StepsCodeField stepsOf) (U : OutCodeField outOfCode)
+    (hE : ∀ k x, ∀ {m i : Nat}, m ≤ k →
+      ((fun o : Option Nat => o.bind (stepCodeRun chkStep B))^[m]
+        (some x)) = some i → i ≤ E k x) :
+    ∃ (chk : OCode) (fuelOf : Nat → Nat → Nat),
+      (∀ {k x y : Nat}, k = stepsOf x →
+        iterCodeRun chkStep B k x = some y →
+        ∃ q, OEvalnQ (fun _ => false) (fuelOf k x) chk x =
+          some (outOfCode y, q)) ∧
+      ∀ k x, fuelOf k x ≤
+        max (S.fuelSteps x)
+          ((k + 1) * (((x + k + E k x + 3 + 1) ^ 2 + 1) ^ 2 + B +
+            (x + k + E k x + 3) + 4)) + (E k x + 1) := by
+  classical
+  refine ⟨.comp U.chkOut (.comp
+      (.prec (OCode.embed idCode)
+        (.comp chkStep (.comp .right .right))) S.chkSteps),
+    fun k x => max (S.fuelSteps x)
+      ((k + 1) * (((x + k + E k x + 3 + 1) ^ 2 + 1) ^ 2 + B +
+        (x + k + E k x + 3) + 4)) + (E k x + 1),
+    ?_, fun k x => le_rfl⟩
+  intro k x y hk hiter
+  set X := x + k + E k x + 3 with hX
+  set M := ((X + 1) ^ 2 + 1) ^ 2 + B + X + 4 with hM
+  have hMpos : 1 ≤ M := by
+    have : 0 < ((X + 1) ^ 2 + 1) ^ 2 := by positivity
+    omega
+  set FT := max (S.fuelSteps x) ((k + 1) * M) + (E k x + 1) with hFT
+  rw [iterCodeRun_eq_iterate] at hiter
+  have hyE : y ≤ E k x := hE k x le_rfl hiter
+  have hxE : x ≤ E k x := by
+    have h0 : ((fun o : Option Nat =>
+        o.bind (stepCodeRun chkStep B))^[0] (some x)) = some x := rfl
+    exact hE k x (Nat.zero_le k) h0
+  -- prec iteration at (pair x k)
+  have hprec := oevalnQ_prec_iterate (chkStep := chkStep) (B := B)
+    (E := E k x) (k := k) (s := x) (cf := OCode.embed idCode)
+    (cg := .comp chkStep (.comp .right .right))
+    (fun h => base_id_embed_idCode h)
+    (fun hstepi hp1 hp2 hfu => precStep_of_stepCodeRun hstepi hp1 hp2 hfu)
+    (fun hm hi => hE k x hm hi) le_rfl hiter
+  obtain ⟨Fprec, hFprec, q1, hq1⟩ := hprec
+  have hFTpos : 1 ≤ FT := by
+    have : 0 < (E k x + 1) := by omega
+    omega
+  have hMeq : FT - 1 + 1 = FT := Nat.sub_add_cancel hFTpos
+  -- hFprec's M-expression is the let-bound M (definitional)
+  have hMval : ((x + k + E k x + 3 + 1) ^ 2 + 1) ^ 2 + B +
+      (x + k + E k x + 3) + 4 = M := rfl
+  rw [hMval] at hFprec
+  -- lift prec result to FT - 1 + 1
+  have hprecFT : ∃ q, OEvalnQ (fun _ => false) (FT - 1 + 1)
+      (.prec (OCode.embed idCode) (.comp chkStep (.comp .right .right)))
+      (Nat.pair x k) = some (y, q) := by
+    have hle : Fprec ≤ FT - 1 + 1 := by
+      have h1 : Fprec ≤ (k + 1) * M := hFprec
+      have h2 : (k + 1) * M ≤ max (S.fuelSteps x) ((k + 1) * M) :=
+        Nat.le_max_right _ _
+      omega
+    exact ⟨q1, OEvalnQ_mono Fprec (FT - 1 + 1) hle _ _ _ _ hq1⟩
+  -- steps code at FT - 1 + 1
+  obtain ⟨q2, hq2⟩ := S.steps_eval x
+  have hstepsFT : ∃ q, OEvalnQ (fun _ => false) (FT - 1 + 1) S.chkSteps x =
+      some (Nat.pair x (stepsOf x), q) := by
+    have hle : S.fuelSteps x ≤ FT - 1 + 1 := by
+      have h2 : S.fuelSteps x ≤ max (S.fuelSteps x) ((k + 1) * M) :=
+        Nat.le_max_left _ _
+      omega
+    exact ⟨q2, OEvalnQ_mono (S.fuelSteps x) (FT - 1 + 1) hle _ _ _ _ hq2⟩
+  rw [← hk] at hstepsFT
+  -- output code at FT - 1 + 1
+  have houtFT : ∃ q, OEvalnQ (fun _ => false) (FT - 1 + 1) U.chkOut y =
+      some (outOfCode y, q) :=
+    U.out_eval y (FT - 1 + 1) (by omega)
+  -- compose: inner comp (prec ∘ steps), outer comp (out ∘ inner)
+  have hinner : ∃ q, OEvalnQ (fun _ => false) (FT - 1 + 1)
+      (.comp (.prec (OCode.embed idCode)
+        (.comp chkStep (.comp .right .right))) S.chkSteps) x =
+      some (y, q) := by
+    apply oevalnQ_comp_of (k := FT - 1) (x := Nat.pair x k)
+    · -- guard x ≤ FT - 1
+      omega
+    · exact hstepsFT
+    · exact hprecFT
+  show ∃ q, OEvalnQ (fun _ => false) FT _ x = some (outOfCode y, q)
+  rw [← hMeq]
+  apply oevalnQ_comp_of (k := FT - 1)
+  · -- guard x ≤ FT - 1 (outer comp input; hxE : x ≤ E k x)
+    omega
+  · exact hinner
+  · exact houtFT
+
 #print axioms bound_nonneg
 #print axioms accThrDecider_of_guarded
 #print axioms OEvalnQ_mono
@@ -1349,5 +2128,23 @@ theorem out_zero_iff_satOfCost {Qb : Cost → Bool} {satOfCost : Cost → Prop}
 #print axioms t7fuel_poly_of_bounds
 #print axioms checker_runs_of_tm2_port
 #print axioms agree_of_fields
+#print axioms cloneInitCfgR_state
+#print axioms cloneStepOfR_none
+#print axioms cloneTrDomain_finite
+#print axioms cloneActionR_finite
+#print axioms iter_from_pair_of_initCode
+#print axioms run_exists_of_computes
+#print axioms halt_iff_of_computes
+#print axioms cloneStepSimFields_of_computes
+#print axioms oevalnQ_input_le
+#print axioms oevalnQ_prec_zero_of
+#print axioms oevalnQ_prec_succ_of
+#print axioms oevalnQ_comp_of
+#print axioms iterCodeRun_eq_iterate
+#print axioms precStep_of_stepCodeRun
+#print axioms base_id_embed_idCode
+#print axioms oevalnQ_prec_iterate
+#print axioms prec_fuel_ge_pair
+#print axioms prec_single_of_fields
 
 end TransferDecompShadow
