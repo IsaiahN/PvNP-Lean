@@ -179,7 +179,19 @@ all-false-headed; `hitBound2_cf4_via_ess` re-derives
 `Phi=(sqrt(sqrt m)+1)^4` through the essential transfer);
 fresh values on mixed false-side essential systems bounded
 in `(a,m,code)` remain the exact open term (see
-loop_sqbound_30).
+loop_sqbound_30), and (loop sqbound_31, ZOOM false-side
+essential stratum) fresh prescription at fixed `a`
+(`pair_hit_fresh_of_prescribed`: `buildCoord` rebuild
+from a consistent prescribed `phi` matching a given hit
+on false-side essentials, bound `(B+2)^(2^D)` in the
+PRESCRIBED bound `B`; `pair_hit_fresh_or_nil` packages the
+`[]`-essential rigidity subcase `t'=t0`), assembly
+(`comp_hit_fresh_of_prescribed` arbitrary outer;
+`precRoundVal_eq_of_true_agree` for mixed ess sets), and
+fresh instances (cf4, sq26 singleton; bound via given-hit
+values disclosed); existence of consistent prescribed
+`phi <= B(a,m,code)` meeting both zeroEq systems remains
+the exact open term (see loop_sqbound_31).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
