@@ -9968,6 +9968,123 @@ theorem PhiP_cross_rep2 (m : Nat) (hm : 4 ≤ m) :
 #print axioms PhiStepP_precTower_ge
 #print axioms PhiP_cross_rep2
 
+
+/-! ## Identification vs Ψv5: counterexample family (loop_clockfreephi_15b)
+
+`EBprecG`, `Ψv5aux`, `Ψv5` replayed verbatim from
+BothCollapseShadow (Ψv4/Ψv5 sections, loop_collapse_18/27,
+read-only sister file): Ψv5aux charges comp at the clamped
+visited input `min (out0Val cg x F) (F-1)`, prec via the
+guard-clamped visited sum EBprecG, rfind' via visited
+EBSumOfC over stopIdx.  Identification `PhiAssemblySharp ≤
+C * Ψv5` is FALSE for every C: on straight codes Ψv5aux is
+identically 0 (succ clause at every budget) while Sharp is
+positive — ratio infinite at every depth of the straightNest
+family (loop_13).  No kernel numeric comparison at
+precTower4/satCode reps is banked here (Ψv5 evaluation there
+goes through the WF OEvalnQ clamp; the straight family
+already decides the identification direction). -/
+
+def EBprecG (U : OCode → Nat → Nat) (prev : OCode → Nat → Nat)
+    (F : Nat) (cf cg : OCode) (a : Nat) : Nat → Nat
+  | 0 => U cf a
+  | m + 1 => U cf a
+      + (if Nat.pair a (Nat.pair m
+            (out0Val (.prec cf cg) (Nat.pair a m) (F - 1))) ≤ F - 1
+        then U cg (Nat.pair a (Nat.pair m
+            (out0Val (.prec cf cg) (Nat.pair a m) (F - 1))))
+        else 0)
+      + prev (.prec cf cg) (Nat.pair a m)
+      + EBprecG U prev F cf cg a m
+
+def Ψv5aux (prev : OCode → Nat → Nat) (F : Nat) : Nat → OCode → Nat → Nat
+  | 0, _, _ => 0
+  | _, .zero, _ => 0
+  | _, .succ, _ => 0
+  | _, .left, _ => 0
+  | _, .right, _ => 0
+  | _, .query, _ => 1
+  | d + 1, .pair cf cg, x =>
+      Ψv5aux prev F d cf x + Ψv5aux prev F d cg x
+  | d + 1, .comp cf cg, x =>
+      Ψv5aux prev F d cg x + Ψv5aux prev F d cf (min (out0Val cg x F) (F - 1))
+  | d + 1, .prec cf cg, x =>
+      EBprecG (Ψv5aux prev F d) prev F cf cg x.unpair.1 x.unpair.2
+  | d + 1, .rfind' cf, x => EBSumOfC
+      (fun k => Ψv5aux prev F d cf (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+      (stopIdx cf x F)
+
+def Ψv5 : Nat → OCode → Nat → Nat
+  | 0, _, _ => 0
+  | F + 1, c, x => Ψv5aux (Ψv5 F) (F + 1) (codeSize c) c x
+
+theorem Ψv5aux_succ_zero : ∀ (d : Nat) (prev : OCode → Nat → Nat)
+    (F x : Nat), Ψv5aux prev F d .succ x = 0 := by
+  intro d prev F x
+  cases d with
+  | zero => rfl
+  | succ d => rfl
+
+theorem Ψv5aux_straightNest_zero : ∀ (d d' : Nat)
+    (prev : OCode → Nat → Nat) (F x : Nat),
+    Ψv5aux prev F d (straightNest d') x = 0 := by
+  intro d
+  induction d with
+  | zero => intro d' prev F x; rfl
+  | succ d ih =>
+    intro d' prev F x
+    cases d' with
+    | zero => exact Ψv5aux_succ_zero (d + 1) prev F x
+    | succ d' =>
+      have hcomp : Ψv5aux prev F (d + 1) (.comp (straightNest d') .succ) x
+          = Ψv5aux prev F d .succ x
+            + Ψv5aux prev F d (straightNest d')
+              (min (out0Val .succ x F) (F - 1)) := rfl
+      show Ψv5aux prev F (d + 1) (.comp (straightNest d') .succ) x = 0
+      rw [hcomp, Ψv5aux_succ_zero, ih]
+
+theorem Ψv5_comp_straightNest_zero : ∀ (d F x : Nat),
+    Ψv5 F (.comp (straightNest d) .succ) x = 0 := by
+  intro d F x
+  cases F with
+  | zero => rfl
+  | succ F =>
+    show Ψv5aux (Ψv5 F) (F + 1)
+      (codeSize (.comp (straightNest d) .succ))
+      (.comp (straightNest d) .succ) x = 0
+    obtain ⟨b, hb⟩ : ∃ b, codeSize (.comp (straightNest d) .succ) = b + 1 :=
+      ⟨codeSize (.comp (straightNest d) .succ) - 1, by
+        have h := codeSize_pos (.comp (straightNest d) .succ)
+        omega⟩
+    rw [hb]
+    have hcomp : Ψv5aux (Ψv5 F) (F + 1) (b + 1)
+          (.comp (straightNest d) .succ) x
+        = Ψv5aux (Ψv5 F) (F + 1) b .succ x
+          + Ψv5aux (Ψv5 F) (F + 1) b (straightNest d)
+            (min (out0Val .succ x (F + 1)) (F + 1 - 1)) := rfl
+    rw [hcomp, Ψv5aux_succ_zero, Ψv5aux_straightNest_zero]
+
+theorem PhiAssemblySharp_pos (F : Nat) (c : OCode) (x : Nat) :
+    0 < PhiAssemblySharp F c x := by
+  unfold PhiAssemblySharp PhiAssemblySharpSub
+  exact Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (codeSize_pos c)
+    (pow_pos (by omega) _)) (pow_pos (by omega) _)) (pow_pos (by norm_num) _)
+
+/-- Identification refuted: for every C, d, F, x,
+`PhiAssemblySharp ≤ C * Ψv5` fails at
+`.comp (straightNest d) .succ` (Ψv5 = 0 there, Sharp > 0;
+ratio infinite at every depth). -/
+theorem not_PhiAssemblySharp_le_mul_Psi5_comp_straightNest
+    (C d F x : Nat) :
+    ¬ PhiAssemblySharp F (.comp (straightNest d) .succ) x
+      ≤ C * Ψv5 F (.comp (straightNest d) .succ) x := by
+  rw [Ψv5_comp_straightNest_zero, Nat.mul_zero]
+  have hpos := PhiAssemblySharp_pos F (.comp (straightNest d) .succ) x
+  omega
+
+#print axioms Ψv5_comp_straightNest_zero
+#print axioms not_PhiAssemblySharp_le_mul_Psi5_comp_straightNest
+
 #print axioms eval_empty_le_PhiAssembly
 #print axioms tmCost_empty_le_PhiAssembly
 
