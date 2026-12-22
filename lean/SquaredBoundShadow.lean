@@ -12536,4 +12536,76 @@ theorem pair_hit_fresh_or_nil {cf1 cf2 : OCode}
 #print axioms pair_hit_fresh_of_prescribed
 #print axioms pair_hit_fresh_or_nil
 
+/-! ## Assembly from fresh prescription: comp pullback + prec rounds (sqbound_31 S2)
+
+- `comp_hit_fresh_of_prescribed`: `comp cf cg` hits
+  transfer to the fresh false-side rebuild `t'` with the
+  prescribed tower bound, for arbitrary outer `cf` and
+  essential inner `cg` with `[] ∉ S`: the inner value at
+  `pair a t'` equals the inner value at the given hit
+  `t0` by same-`a` split agreement (S1/sq30), and the
+  outer code is unchanged.
+- `precRoundVal_eq_of_true_agree`: prec round values for
+  a mixed essential inner `cg` (`[] ∉ S`) depend on the
+  seed parameter `a` only through the true-side values
+  `pathVal q a` for `true::q ∈ S`: if two seeds agree on
+  the true side, all round values agree (induction on
+  rounds; the round input's second component agrees by
+  the induction hypothesis). This generalises sqbound_29's
+  all-false-head `a`-independence (true side vacuous) to
+  mixed essential sets, with the true-side agreement as
+  the exact remaining hypothesis. -/
+
+theorem comp_hit_fresh_of_prescribed {cf cg : OCode}
+    {S : List (List Bool)}
+    (hdet : determinesE cg S)
+    (hdep : ∀ p ∈ S, depB2 cg p = true) (hnil : [] ∉ S)
+    (a m B t0 : Nat) (phi : List Bool → Nat)
+    (hcons : coordConsistent (coordDepth cg + 1) phi)
+    (hB : ∀ p, p.length ≤ coordDepth cg + 1 → phi p ≤ B)
+    (hm : m ≤ phi [])
+    (hmatch : ∀ q, (false :: q) ∈ S → phi q = pathVal q t0)
+    (hz : eVal (.comp cf cg) (Nat.pair a t0) = 0) :
+    ∃ t', m ≤ t' ∧ t' ≤ (B + 2) ^ (2 ^ (coordDepth cg + 1))
+      ∧ eVal (.comp cf cg) (Nat.pair a t') = 0 := by
+  have hspec : ∀ q, q.length ≤ coordDepth cg + 1 →
+      pathVal q (buildCoord (coordDepth cg + 1) phi) = phi q :=
+    fun q hq => buildCoord_spec _ phi hcons q hq
+  have ht' : buildCoord (coordDepth cg + 1) phi = phi [] := by
+    have h := hspec [] (by simp)
+    simpa [pathVal] using h
+  have hf : ∀ q, (false :: q) ∈ S →
+      pathVal q (buildCoord (coordDepth cg + 1) phi) = pathVal q t0 := by
+    intro q hqmem
+    have hlen := depB2_length_le_coordDepth (hdep (false :: q) hqmem)
+    simp only [List.length_cons] at hlen
+    rw [hspec q (by omega)]
+    exact hmatch q hqmem
+  have hval : eVal cg (Nat.pair a (buildCoord (coordDepth cg + 1) phi))
+      = eVal cg (Nat.pair a t0) :=
+    eVal_pair_eq_of_false_agree_same_a hdet a _ t0
+      (fun hmem => absurd hmem hnil) hf
+  have hbound := buildCoord_add_one_le (coordDepth cg + 1) phi B hB
+  refine ⟨buildCoord (coordDepth cg + 1) phi, by omega, by omega, ?_⟩
+  show eVal cf (eVal cg (Nat.pair a (buildCoord (coordDepth cg + 1) phi))) = 0
+  rw [hval]
+  exact hz
+
+theorem precRoundVal_eq_of_true_agree {cg : OCode}
+    {S : List (List Bool)} (hdet : determinesE cg S) (hnil : [] ∉ S)
+    {a1 a2 b : Nat}
+    (hagree : ∀ q, (true :: q) ∈ S → pathVal q a1 = pathVal q a2)
+    (s : Nat) :
+    precRoundVal cg a1 b s = precRoundVal cg a2 b s := by
+  induction s with
+  | zero => rfl
+  | succ s ih =>
+    simp only [precRoundVal]
+    rw [ih]
+    exact eVal_pair_eq_of_split_agree hdet
+      (fun hmem => absurd hmem hnil) hagree (fun q _ => rfl)
+
+#print axioms comp_hit_fresh_of_prescribed
+#print axioms precRoundVal_eq_of_true_agree
+
 end SquaredBoundShadow
