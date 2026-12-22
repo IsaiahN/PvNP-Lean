@@ -10740,4 +10740,107 @@ theorem eVal_determined_depB2 {cf : OCode} (hst : straightB cf = true)
 #print axioms depB2_comp_left_comp_right_right
 
 
+/-! ## depB2 true-head transfer; rootfree insufficiency (sqbound_23)
+
+`depB2`-truehead components (every depB2 path starts with
+`true`) are `t`-independent at `pair a t` by determination:
+all their depB2 coordinates are paths into `a`. Hence
+`Phi = m` and pair transfer with the same `Phi`, either
+side — the depth-sensitive form of sqbound_19/22 fstOnly.
+Plain depB2-rootfree (`depB2 cf [] = depB2 cf [false] =
+false`) does **not** suffice: `comp left (comp right right)`
+is depB2-rootfree but depends on `[false,false,true]`
+(counterexample below, kernel computations). -/
+
+theorem eVal_indep_of_depB2_truehead {cf : OCode}
+    (hst : straightB cf = true)
+    (hdep : ∀ p, depB2 cf p = true → ∃ q, p = true :: q) :
+    ∀ (a t t' : Nat),
+      eVal cf (Nat.pair a t) = eVal cf (Nat.pair a t') := by
+  intro a t t'
+  apply eVal_determined_depB2 hst
+  intro p hp
+  obtain ⟨q, rfl⟩ := hdep p hp
+  simp [pathVal]
+
+theorem hitBound2_of_depB2_truehead {cf : OCode}
+    (hst : straightB cf = true)
+    (hdep : ∀ p, depB2 cf p = true → ∃ q, p = true :: q) :
+    HitBound2 (fun a t => eVal cf (Nat.pair a t) = 0) (fun _ m => m) := by
+  intro a m hex
+  obtain ⟨t0, -, h0⟩ := hex
+  exact ⟨m, le_rfl, le_rfl,
+    (eVal_indep_of_depB2_truehead hst hdep a m t0).trans h0⟩
+
+theorem hitBound2_pair_depB2_truehead_right {cf cg : OCode}
+    (hcg_st : straightB cg = true)
+    (hdep : ∀ p, depB2 cg p = true → ∃ q, p = true :: q)
+    {Φ : Nat → Nat → Nat}
+    (H : HitBound2 (fun a t => eVal cf (Nat.pair a t) = 0) Φ) :
+    HitBound2 (fun a t =>
+        eVal (.pair cf cg) (Nat.pair a t) = 0) Φ := by
+  intro a m hex
+  obtain ⟨t0, ht1, ht2⟩ := hex
+  have hboth : eVal cf (Nat.pair a t0) = 0 ∧
+      eVal cg (Nat.pair a t0) = 0 := by
+    have h := ht2
+    simp only [eVal] at h
+    exact pair_eq_zero_iff.mp h
+  obtain ⟨t', ht'1, ht'2, ht'3⟩ := H a m ⟨t0, ht1, hboth.1⟩
+  refine ⟨t', ht'1, ht'2, ?_⟩
+  simp only [eVal]
+  refine pair_eq_zero_iff.mpr ⟨ht'3, ?_⟩
+  exact (eVal_indep_of_depB2_truehead hcg_st hdep a t' t0).trans hboth.2
+
+theorem hitBound2_pair_depB2_truehead_left {cf cg : OCode}
+    (hcf_st : straightB cf = true)
+    (hdep : ∀ p, depB2 cf p = true → ∃ q, p = true :: q)
+    {Φ : Nat → Nat → Nat}
+    (H : HitBound2 (fun a t => eVal cg (Nat.pair a t) = 0) Φ) :
+    HitBound2 (fun a t =>
+        eVal (.pair cf cg) (Nat.pair a t) = 0) Φ := by
+  intro a m hex
+  obtain ⟨t0, ht1, ht2⟩ := hex
+  have hboth : eVal cf (Nat.pair a t0) = 0 ∧
+      eVal cg (Nat.pair a t0) = 0 := by
+    have h := ht2
+    simp only [eVal] at h
+    exact pair_eq_zero_iff.mp h
+  obtain ⟨t', ht'1, ht'2, ht'3⟩ := H a m ⟨t0, ht1, hboth.2⟩
+  refine ⟨t', ht'1, ht'2, ?_⟩
+  simp only [eVal]
+  refine pair_eq_zero_iff.mpr ⟨?_, ht'3⟩
+  exact (eVal_indep_of_depB2_truehead hcf_st hdep a t' t0).trans hboth.1
+
+/-- depB2-rootfree does not imply `t`-independence:
+`comp left (comp right right)` is depB2-rootfree but its
+value at `pair 0 t` varies (`t=0` vs `t=16`). -/
+theorem depB2_comp_left_comp_right_right_rootfree :
+    depB2 (.comp .left (.comp .right .right)) [] = false
+      ∧ depB2 (.comp .left (.comp .right .right)) [false] = false := by
+  constructor <;> simp [depB2, depPV2f, depThroughPVf, wgt, compCount]
+
+theorem depB2_rootfree_not_indep :
+    ¬ ∀ t t', eVal (.comp .left (.comp .right .right))
+        (Nat.pair 0 t)
+      = eVal (.comp .left (.comp .right .right))
+        (Nat.pair 0 t') := by
+  intro h
+  have h1 : eVal (.comp .left (.comp .right .right))
+      (Nat.pair 0 0) = 0 := by decide
+  have h2 : eVal (.comp .left (.comp .right .right))
+      (Nat.pair 0 4) = 1 := by
+    simp only [eVal, Nat.unpair_pair]
+    rw [show (4 : Nat) = Nat.pair 0 2 from by decide, Nat.unpair_pair,
+      show (2 : Nat) = Nat.pair 1 0 from by decide, Nat.unpair_pair]
+  have h3 := h 0 4
+  rw [h1, h2] at h3
+  exact one_ne_zero h3.symm
+
+#print axioms eVal_indep_of_depB2_truehead
+#print axioms hitBound2_of_depB2_truehead
+#print axioms hitBound2_pair_depB2_truehead_right
+#print axioms hitBound2_pair_depB2_truehead_left
+#print axioms depB2_rootfree_not_indep
+
 end SquaredBoundShadow
