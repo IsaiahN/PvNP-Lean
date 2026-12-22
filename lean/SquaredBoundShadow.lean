@@ -11171,4 +11171,57 @@ theorem pair_preserve_hit_of_depB2_rootfree {cf1 cf2 : OCode}
 #print axioms depB2_length_le_coordDepth
 #print axioms pair_preserve_hit_of_depB2_rootfree
 
+/-! ## Comp with depB2-truehead inner; depB2 maximal-coord
+unboundedness (sqbound_25)
+
+ZOOM frontier stratum. `hitBound2_comp_depB2_truehead_inner`:
+inner code with depB2-truehead dependency (every depB2 path
+starts with `true`) is `t`-independent at `pair a t`
+(sqbound_23), so the comp value is `t`-independent and
+`Phi = m` for arbitrary outer `cf` — depth-sensitive form
+of sqbound_21's fstOnly-inner theorem (syntactic fstOnly
+implies depB2-truehead? Not claimed: depB2 paths of a
+fstOnly code are true-start by the same induction, but the
+converse inclusion is strict, e.g. `comp (comp left right)
+left` is depB2-truehead via `[true,true]`).
+
+Negative result: depB2 maximal-coordinate bounding is
+**false**. `depB2_maximal_coord_unbounded`: for
+`cf = comp left (comp right right)`, the depB2 path
+`[false,true,true]` is maximal (depB2 computations sqbound_23
+give `[false,false,true]` true and extensions false by the
+same unfolding) yet its coordinate value is unbounded at
+zeros of `cf` (witness `pair 0 (pair (pair 0 B) (pair 0 0))`
+for every `B`). DepB2 over-approximates via pair-disjuncts
+in `depThroughPVf`, creating spurious maximal paths;
+frontier solving needs essential (determination-minimal)
+coordinates, not syntactic maximal depB2 paths. -/
+
+theorem hitBound2_comp_depB2_truehead_inner {cf cg : OCode}
+    (hcg_st : straightB cg = true)
+    (hdep : ∀ p, depB2 cg p = true → ∃ q, p = true :: q) :
+    HitBound2 (fun a t => eVal (.comp cf cg) (Nat.pair a t) = 0)
+      (fun _ m => m) := by
+  intro a m hex
+  obtain ⟨t0, -, h0⟩ := hex
+  refine ⟨m, le_rfl, le_rfl, ?_⟩
+  show eVal cf (eVal cg (Nat.pair a m)) = 0
+  rw [eVal_indep_of_depB2_truehead hcg_st hdep a m t0]
+  exact h0
+
+/-- Spurious depB2 maximal path: coordinate `[false,true]`
+of `comp left (comp right right)` is unbounded at zeros
+(every `B` attained at `pair 0 (pair B (pair 0 0))`).
+Kernel computation by simp on symbolic pairs. -/
+theorem depB2_maximal_coord_unbounded (B : Nat) :
+    ∃ z, eVal (.comp .left (.comp .right .right)) z = 0
+      ∧ pathVal [false, true] z = B := by
+  refine ⟨Nat.pair 0 (Nat.pair B (Nat.pair 0 0)), ?_, ?_⟩
+  · have h0 : (0 : Nat).unpair = (0, 0) := by decide
+    simp only [eVal, Nat.unpair_pair, h0]
+  · simp only [pathVal, Nat.unpair_pair]
+
+#print axioms hitBound2_comp_depB2_truehead_inner
+#print axioms depB2_maximal_coord_unbounded
+
 end SquaredBoundShadow
