@@ -15794,6 +15794,441 @@ theorem EBsharp_not_lt_altQ_all : ¬ ∀ (d : Nat), 2 ≤ d → ∀ (c : OCode) 
   omega
 
 
+
+/-! ## Ψv3: guard-clamped comp (loop_collapse_22)
+
+Ψv3aux mirrors EBsharpaux (loop_21) except comp: cf
+charged at `min (out0Val cg x F, F - 1)` — the
+successful-trajectory guard cap at clause fuel F
+(OEvalnQ entry guard at fuel F+1 is input ≤ F in
+stepParam terms; at clause fuel F+1 the cap is F).
+Prec clause is EBprec unchanged (cf once per snd
+level, cg actual rounds, prev per level); rfind'
+EBT2 stopIdx sum unchanged. Soundness is DIRECT
+against tmCost (`eval_empty_le_Ψv3_aux` below,
+mirroring loop_15 `eval_empty_le_EBT3_aux`):
+- comp: on successful cg output yg, `eval_succ_guard_local`
+  (file) gives yg ≤ F from cf success, so the clamp
+  is the identity on every actually-visited cf input;
+  guard-failing inputs never arise in a successful
+  trajectory (whole eval is none, tmCost 0). The clamp
+  therefore upper-bounds every actual cf query charge
+  while charging tower outputs (satCode) only at the
+  cap. This avoids the loop_18 obstruction:
+  EBT3 ≤ clamped forms is false in general, but
+  tmCost ≤ Ψv3 holds by the guard argument.
+- prec: per-level charge matches the one-level
+  trajectory decomposition q = qb + qi + qz exactly
+  (EBprec level = cf base + cg round + prev-fuel
+  recursion term `Ψv3 F prec (pair a m)` bounding qi
+  by fuel IH, plus EBprec m ≥ 0 slack).
+- rfind': loop_15 aux verbatim (EBT2 sums, stopIdx).
+`tmCost_le_Ψv3` ∀c F x kernel below. Comparison in
+record loop_collapse_22. -/
+
+def Ψv3aux (prev : OCode → Nat → Nat) (F : Nat) : Nat → OCode → Nat → Nat
+  | 0, _, _ => 0
+  | _, .zero, _ => 0
+  | _, .succ, _ => 0
+  | _, .left, _ => 0
+  | _, .right, _ => 0
+  | _, .query, _ => 1
+  | d + 1, .pair cf cg, x =>
+      Ψv3aux prev F d cf x + Ψv3aux prev F d cg x
+  | d + 1, .comp cf cg, x =>
+      Ψv3aux prev F d cg x + Ψv3aux prev F d cf (min (out0Val cg x F) (F - 1))
+  | d + 1, .prec cf cg, x =>
+      EBprec (Ψv3aux prev F d) prev F cf cg x.unpair.1 x.unpair.2
+  | d + 1, .rfind' cf, x => EBSumOfC
+      (fun k => EBT2 F cf (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+      (stopIdx cf x F)
+
+def Ψv3 : Nat → OCode → Nat → Nat
+  | 0, _, _ => 0
+  | F + 1, c, x => Ψv3aux (Ψv3 F) (F + 1) (codeSize c) c x
+
+theorem Ψv3aux_irrel (prev : OCode → Nat → Nat) (F : Nat) :
+    ∀ (d e : Nat) (c : OCode) (x : Nat),
+      codeSize c ≤ d → codeSize c ≤ e →
+      Ψv3aux prev F d c x = Ψv3aux prev F e c x := by
+  intro d
+  induction d with
+  | zero =>
+    intro e c x hd _
+    have := codeSize_pos c
+    omega
+  | succ d ih =>
+    intro e c x hd he
+    cases e with
+    | zero =>
+      have := codeSize_pos c
+      omega
+    | succ e =>
+      cases c with
+      | zero => rfl
+      | succ => rfl
+      | left => rfl
+      | right => rfl
+      | query => rfl
+      | pair cf cg =>
+        show Ψv3aux prev F d cf x + Ψv3aux prev F d cg x
+          = Ψv3aux prev F e cf x + Ψv3aux prev F e cg x
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        have hcge : codeSize cg ≤ e := by simp only [codeSize] at he; omega
+        rw [ih e cf x hcf hcfe, ih e cg x hcg hcge]
+      | comp cf cg =>
+        show Ψv3aux prev F d cg x
+            + Ψv3aux prev F d cf (min (out0Val cg x F) (F - 1))
+          = Ψv3aux prev F e cg x
+            + Ψv3aux prev F e cf (min (out0Val cg x F) (F - 1))
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        have hcge : codeSize cg ≤ e := by simp only [codeSize] at he; omega
+        rw [ih e cg x hcg hcge, ih e cf _ hcf hcfe]
+      | prec cf cg =>
+        show EBprec (Ψv3aux prev F d) prev F cf cg x.unpair.1 x.unpair.2
+          = EBprec (Ψv3aux prev F e) prev F cf cg x.unpair.1 x.unpair.2
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        have hcge : codeSize cg ≤ e := by simp only [codeSize] at he; omega
+        exact EBprec_congr prev F cf cg x.unpair.1
+          (fun y => ih e cf y hcf hcfe) (fun y => ih e cg y hcg hcge) x.unpair.2
+      | rfind' cf => rfl
+
+theorem Ψv3aux_eq (F d : Nat) (c : OCode) (x : Nat) (h : codeSize c ≤ d) :
+    Ψv3aux (Ψv3 F) (F + 1) d c x = Ψv3 (F + 1) c x :=
+  Ψv3aux_irrel (Ψv3 F) (F + 1) d (codeSize c) c x h (Nat.le_refl _)
+
+theorem Ψv3_pair_eq (cf cg : OCode) (F x : Nat) :
+    Ψv3 (F + 1) (.pair cf cg) x = Ψv3 (F + 1) cf x + Ψv3 (F + 1) cg x := by
+  have h1 : Ψv3 (F + 1) (.pair cf cg) x
+      = Ψv3aux (Ψv3 F) (F + 1) (codeSize cf + codeSize cg + 1) (.pair cf cg) x :=
+    (Ψv3aux_eq F _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  show Ψv3aux (Ψv3 F) (F + 1) (codeSize cf + codeSize cg) cf x
+      + Ψv3aux (Ψv3 F) (F + 1) (codeSize cf + codeSize cg) cg x = _
+  rw [Ψv3aux_eq F _ _ _ (by omega), Ψv3aux_eq F _ _ _ (by omega)]
+
+theorem Ψv3_comp_eq (cf cg : OCode) (F x : Nat) :
+    Ψv3 (F + 1) (.comp cf cg) x
+      = Ψv3 (F + 1) cg x + Ψv3 (F + 1) cf (min (out0Val cg x (F + 1)) F) := by
+  have h1 : Ψv3 (F + 1) (.comp cf cg) x
+      = Ψv3aux (Ψv3 F) (F + 1) (codeSize cf + codeSize cg + 1) (.comp cf cg) x :=
+    (Ψv3aux_eq F _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  show Ψv3aux (Ψv3 F) (F + 1) (codeSize cf + codeSize cg) cg x
+      + Ψv3aux (Ψv3 F) (F + 1) (codeSize cf + codeSize cg) cf
+          (min (out0Val cg x (F + 1)) ((F + 1) - 1)) = _
+  rw [Ψv3aux_eq F _ _ _ (by omega), Ψv3aux_eq F _ _ _ (by omega),
+    show (F + 1) - 1 = F by omega]
+
+theorem Ψv3_rfind_eq (cf : OCode) (F x : Nat) :
+    Ψv3 (F + 1) (.rfind' cf) x = EBSumOfC
+      (fun k => EBT2 (F + 1) cf (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+      (stopIdx cf x (F + 1)) := by
+  have h1 : Ψv3 (F + 1) (.rfind' cf) x
+      = Ψv3aux (Ψv3 F) (F + 1) (codeSize cf + 1) (.rfind' cf) x :=
+    (Ψv3aux_eq F _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  rfl
+
+theorem Ψv3_prec_aux (cf cg : OCode) (F x : Nat) :
+    Ψv3 (F + 1) (.prec cf cg) x
+      = EBprec (Ψv3aux (Ψv3 F) (F + 1) (codeSize cf + codeSize cg))
+          (Ψv3 F) (F + 1) cf cg x.unpair.1 x.unpair.2 := by
+  have h1 : Ψv3 (F + 1) (.prec cf cg) x
+      = Ψv3aux (Ψv3 F) (F + 1) (codeSize cf + codeSize cg + 1) (.prec cf cg) x :=
+    (Ψv3aux_eq F _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  rfl
+
+theorem Ψv3_query_succ : ∀ (F x : Nat), Ψv3 (F + 1) .query x = 1 :=
+  fun F x => rfl
+
+theorem Ψv3_zero_leaf_succ : ∀ (F x : Nat), Ψv3 (F + 1) .zero x = 0 :=
+  fun F x => rfl
+
+theorem Ψv3_succ_leaf_succ : ∀ (F x : Nat), Ψv3 (F + 1) .succ x = 0 :=
+  fun F x => rfl
+
+theorem Ψv3_left_right_zero : ∀ (F x : Nat),
+    Ψv3 (F + 1) .left x = 0 ∧ Ψv3 (F + 1) .right x = 0 :=
+  fun F x => ⟨rfl, rfl⟩
+
+/-- Direct trajectory soundness for Ψv3 (kernel):
+successful empty evaluation cost ≤ Ψv3, by fuel
+induction mirroring loop_15 `eval_empty_le_EBT3_aux`
+with guard-clamped comp (clamp is identity on
+successful cf inputs by `eval_succ_guard_local`) and
+per-level prec charge. -/
+theorem eval_empty_le_Ψv3_aux : ∀ F : Nat, ∀ G : Nat, G ≤ F →
+    ∀ (c : OCode) (x y q : Nat),
+      OEvalnQ (fun _ => false) G c x = some (y, q) → q ≤ Ψv3 G c x := by
+  intro F
+  induction F with
+  | zero =>
+    intro G hG c x y q h
+    have hG0 : G = 0 := by omega
+    subst hG0
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro G hG c
+    by_cases hGF : G ≤ F
+    · exact ihF G hGF c
+    · have hGeq : G = F + 1 := by omega
+      subst hGeq
+      induction c with
+      | zero =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [Ψv3_zero_leaf_succ]
+      | succ =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [Ψv3_succ_leaf_succ]
+      | left =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [(Ψv3_left_right_zero F x).1]
+      | right =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [(Ψv3_left_right_zero F x).2]
+      | query =>
+        intro x y q h
+        by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+        obtain ⟨_, rfl⟩ := h
+        rw [Ψv3_query_succ]
+      | pair cf cg ihf ihg =>
+        intro x y q h
+        by_cases hx : x ≤ F
+        · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+          | none => simp [OEvalnQ, hx, hf] at h
+          | some pf =>
+            cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+            | none => simp [OEvalnQ, hx, hf, hg] at h
+            | some pg =>
+              obtain ⟨yf, qf⟩ := pf
+              obtain ⟨yg, qg⟩ := pg
+              simp [OEvalnQ, hx, hf, hg] at h
+              obtain ⟨rfl, rfl⟩ := h
+              rw [Ψv3_pair_eq]
+              exact Nat.add_le_add (ihf x yf qf hf) (ihg x yg qg hg)
+        · simp [OEvalnQ, hx] at h
+      | comp cf cg ihf ihg =>
+        intro x y q h
+        by_cases hx : x ≤ F
+        · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hg] at h
+          | some pg =>
+            obtain ⟨yg, qg⟩ := pg
+            cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+            | none => simp [OEvalnQ, hx, hg, hf] at h
+            | some pf =>
+              obtain ⟨yf, qf⟩ := pf
+              simp [OEvalnQ, hx, hg, hf] at h
+              obtain ⟨rfl, rfl⟩ := h
+              rw [Ψv3_comp_eq]
+              have hyg : yg = out0Val cg x (F + 1) :=
+                out0Val_spec cg x (F + 1) yg qg hg
+              have hygF : yg ≤ F := eval_succ_guard_local hf
+              rw [← hyg, Nat.min_eq_left hygF]
+              exact Nat.add_le_add (ihg x yg qg hg) (ihf yg yf qf hf)
+        · simp [OEvalnQ, hx] at h
+      | prec cf cg ihf ihg =>
+        intro x y q h
+        obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+          ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+        by_cases hx : Nat.pair a m ≤ F
+        · cases m with
+          | zero =>
+            cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+            | none => simp [OEvalnQ, hx, hf] at h
+            | some pf =>
+              obtain ⟨yf, qb⟩ := pf
+              simp [OEvalnQ, hx, hf] at h
+              obtain ⟨rfl, rfl⟩ := h
+              have hqb : qb ≤ Ψv3aux (Ψv3 F) (F + 1)
+                    (codeSize cf + codeSize cg) cf a := by
+                rw [Ψv3aux_eq F _ _ _ (by omega)]
+                exact ihf a yf qb hf
+              have hun1 : (Nat.pair a 0).unpair.1 = a := by rw [Nat.unpair_pair]
+              have hun2 : (Nat.pair a 0).unpair.2 = 0 := by rw [Nat.unpair_pair]
+              rw [Ψv3_prec_aux, hun1, hun2]
+              exact hqb
+          | succ m =>
+            cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+            | none => simp [OEvalnQ, hx, hf] at h
+            | some pf =>
+              obtain ⟨yf, qb⟩ := pf
+              cases hrec : OEvalnQ (fun _ => false) F (.prec cf cg)
+                  (Nat.pair a m) with
+              | none => simp [OEvalnQ, hx, hf, hrec] at h
+              | some pr =>
+                obtain ⟨i, qi⟩ := pr
+                cases hg : OEvalnQ (fun _ => false) (F + 1) cg
+                    (Nat.pair a (Nat.pair m i)) with
+                | none => simp [OEvalnQ, hx, hf, hrec, hg] at h
+                | some pg =>
+                  obtain ⟨z, qz⟩ := pg
+                  simp [OEvalnQ, hx, hf, hrec, hg] at h
+                  obtain ⟨rfl, rfl⟩ := h
+                  have hqb : qb ≤ Ψv3aux (Ψv3 F) (F + 1)
+                        (codeSize cf + codeSize cg) cf a := by
+                    rw [Ψv3aux_eq F _ _ _ (by omega)]
+                    exact ihf a yf qb hf
+                  have hqi : qi ≤ Ψv3 F (.prec cf cg) (Nat.pair a m) :=
+                    ihF F le_rfl (.prec cf cg) (Nat.pair a m) i qi hrec
+                  have hqz : qz ≤ Ψv3aux (Ψv3 F) (F + 1)
+                        (codeSize cf + codeSize cg) cg
+                        (Nat.pair a (Nat.pair m i)) := by
+                    rw [Ψv3aux_eq F _ _ _ (by omega)]
+                    exact ihg _ z qz hg
+                  have hseq : out0Val (.prec cf cg) (Nat.pair a m) F = i :=
+                    (out0Val_spec (.prec cf cg) (Nat.pair a m) F i qi hrec).symm
+                  have hun1 : (Nat.pair a (m + 1)).unpair.1 = a := by
+                    rw [Nat.unpair_pair]
+                  have hun2 : (Nat.pair a (m + 1)).unpair.2 = m + 1 := by
+                    rw [Nat.unpair_pair]
+                  rw [Ψv3_prec_aux, hun1, hun2]
+                  show Ψv3aux (Ψv3 F) (F + 1) (codeSize cf + codeSize cg) cf a
+                      + Ψv3aux (Ψv3 F) (F + 1) (codeSize cf + codeSize cg) cg
+                        (Nat.pair a (Nat.pair m
+                          (out0Val (.prec cf cg) (Nat.pair a m) ((F + 1) - 1))))
+                      + Ψv3 F (.prec cf cg) (Nat.pair a m)
+                      + EBprec (Ψv3aux (Ψv3 F) (F + 1) (codeSize cf + codeSize cg))
+                        (Ψv3 F) (F + 1) cf cg a m
+                    ≥ qb + qi + qz
+                  have hF1 : (F + 1) - 1 = F := by omega
+                  rw [hF1, hseq]
+                  omega
+        · simp [OEvalnQ, hx] at h
+      | rfind' cf ihf =>
+        intro x y q h
+        obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+          ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+        have aux : ∀ (G : Nat), G ≤ F + 1 → ∀ (a m res qr : Nat),
+            OEvalnQ (fun _ => false) G (.rfind' cf) (Nat.pair a m)
+              = some (res, qr) →
+            m ≤ res
+              ∧ qr ≤ EBSumOfC (fun k => EBT2 (F + 1) cf (Nat.pair a (m + k)))
+                  (res - m) := by
+          intro G
+          induction G with
+          | zero =>
+            intro _ a m res qr h
+            simp [OEvalnQ] at h
+          | succ G ihG =>
+            intro hG a m res qr h
+            have hcfb : ∀ (z yv qv : Nat),
+                OEvalnQ (fun _ => false) (G + 1) cf z = some (yv, qv) →
+                qv ≤ EBT2 (F + 1) cf z := by
+              intro z yv qv hz
+              exact le_trans (eval_empty_le_EBT2 (G + 1) cf z yv qv hz)
+                (EBT2_mono_le (by omega) cf z)
+            by_cases hx2 : Nat.pair a m ≤ G
+            · cases hf : OEvalnQ (fun _ => false) (G + 1) cf (Nat.pair a m) with
+              | none => simp [OEvalnQ, hx2, hf] at h
+              | some pf =>
+                obtain ⟨yv, qx⟩ := pf
+                have hqx := hcfb _ _ _ hf
+                by_cases hy : yv = 0
+                · simp [OEvalnQ, hx2, hf, hy] at h
+                  obtain ⟨rfl, rfl⟩ := h
+                  refine ⟨le_rfl, ?_⟩
+                  have h0 : EBT2 (F + 1) cf (Nat.pair a (m + 0))
+                      ≤ EBSumOfC (fun k => EBT2 (F + 1) cf (Nat.pair a (m + k)))
+                          (m - m) :=
+                    le_EBSumOfC (g := fun k => EBT2 (F + 1) cf (Nat.pair a (m + k)))
+                      (Nat.zero_le _)
+                  rw [Nat.add_zero] at h0
+                  exact le_trans hqx h0
+                · cases hrec : OEvalnQ (fun _ => false) G (.rfind' cf)
+                      (Nat.pair a (m + 1)) with
+                  | none => simp [OEvalnQ, hx2, hf, hy, hrec] at h
+                  | some pr =>
+                    obtain ⟨res2, qr2⟩ := pr
+                    simp [OEvalnQ, hx2, hf, hy, hrec] at h
+                    obtain ⟨h1, h2⟩ := h
+                    subst h1
+                    rw [← h2]
+                    obtain ⟨hmle, hqr⟩ :=
+                      ihG (by omega) a (m + 1) res2 qr2 hrec
+                    refine ⟨by omega, ?_⟩
+                    have hsplit : EBSumOfC
+                          (fun k => EBT2 (F + 1) cf (Nat.pair a (m + k)))
+                          (res2 - m)
+                        = EBT2 (F + 1) cf (Nat.pair a m)
+                          + EBSumOfC (fun k => EBT2 (F + 1) cf
+                              (Nat.pair a (m + 1 + k))) (res2 - (m + 1)) := by
+                      have hB : res2 - m = (res2 - (m + 1)) + 1 := by omega
+                      have hs := EBSumOfC_succ_split
+                        (fun k => EBT2 (F + 1) cf (Nat.pair a (m + k)))
+                        (res2 - (m + 1))
+                      rw [hB, hs]
+                      show EBT2 (F + 1) cf (Nat.pair a (m + 0))
+                          + EBSumOfC (fun k => EBT2 (F + 1) cf
+                              (Nat.pair a (m + (k + 1)))) (res2 - (m + 1))
+                        = EBT2 (F + 1) cf (Nat.pair a m)
+                          + EBSumOfC (fun k => EBT2 (F + 1) cf
+                              (Nat.pair a (m + 1 + k))) (res2 - (m + 1))
+                      have hcong : EBSumOfC
+                            (fun k => EBT2 (F + 1) cf (Nat.pair a (m + (k + 1))))
+                            (res2 - (m + 1))
+                          = EBSumOfC (fun k => EBT2 (F + 1) cf
+                              (Nat.pair a (m + 1 + k))) (res2 - (m + 1)) :=
+                        EBSumOfC_congr (fun k _ => by
+                          have hidx : m + (k + 1) = m + 1 + k := by ring
+                          rw [hidx])
+                      rw [hcong, show m + 0 = m from Nat.add_zero m]
+                    calc qx + qr2
+                        ≤ EBT2 (F + 1) cf (Nat.pair a m)
+                          + EBSumOfC (fun k => EBT2 (F + 1) cf
+                              (Nat.pair a (m + 1 + k))) (res2 - (m + 1)) :=
+                        Nat.add_le_add hqx hqr
+                      _ = EBSumOfC (fun k => EBT2 (F + 1) cf (Nat.pair a (m + k)))
+                            (res2 - m) := hsplit.symm
+            · simp [OEvalnQ, hx2] at h
+        obtain ⟨hmle, hqr⟩ := aux (F + 1) le_rfl a m y q h
+        have hun1 : (Nat.pair a m).unpair.1 = a := by rw [Nat.unpair_pair]
+        have hun2 : (Nat.pair a m).unpair.2 = m := by rw [Nat.unpair_pair]
+        have hstop : stopIdx cf (Nat.pair a m) (F + 1) = y - m := by
+          have hh := stopIdx_of_eval cf (Nat.pair a m) y q (F + 1) h
+          rwa [hun2] at hh
+        rw [Ψv3_rfind_eq, hun1, hun2, hstop]
+        exact hqr
+
+theorem eval_empty_le_Ψv3 (F : Nat) (c : OCode) (x y q : Nat)
+    (h : OEvalnQ (fun _ => false) F c x = some (y, q)) :
+    q ≤ Ψv3 F c x :=
+  eval_empty_le_Ψv3_aux F F le_rfl c x y q h
+
+/-- Guard-clamped soundness (kernel): tmCost ≤ Ψv3 on
+all inputs; failure case 0 by tmCost definition. The
+comp clamp is the identity on successful trajectories
+(`eval_succ_guard_local`), so no EBT3 intermediate is
+needed or available (loop_18 clamp counterexample). -/
+theorem tmCost_le_Ψv3 : ∀ (c : OCode) (F x : Nat),
+    (tmCost (fun _ => false) F c x).2 ≤ Ψv3 F c x := by
+  intro c F x
+  cases he : OEvalnQ (fun _ => false) F c x with
+  | none =>
+    simp [tmCost, he]
+  | some p =>
+    obtain ⟨y, q⟩ := p
+    have hle := eval_empty_le_Ψv3 F c x y q he
+    simp [tmCost, he]
+    exact hle
+
+
 #print axioms tmCost_le_Ψv2
 #print axioms Ψv2_straight_le
 #print axioms prod_straight_Ψv2
@@ -15812,7 +16247,18 @@ theorem EBsharp_not_lt_altQ_all : ¬ ∀ (d : Nat), 2 ≤ d → ∀ (c : OCode) 
 #print axioms EBsharp_saturation
 #print axioms EBsharp_not_lt_altQ_all
 
+#eval Ψv3 (codeSize (precChain 2) * (nestInput 2 + 1)) (precChain 2) (nestInput 2)
+#eval Ψv3 (codeSize (precChain 3) * (nestInput 3 + 1)) (precChain 3) (nestInput 3)
+#eval Ψv3 (codeSize (precChain 4) (nestInput 4 + 1)) (precChain 4) (nestInput 4)
+#eval altQ 4
+#eval Ψv3 30 (precChain 1) (Nat.pair 0 5)
+#eval Ψv3 30 (precChain 1) (Nat.pair 0 3)
+
+#print axioms eval_empty_le_Ψv3_aux
+#print axioms tmCost_le_Ψv3
+
 end BothCollapseShadow
+
 
 
 
