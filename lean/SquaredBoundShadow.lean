@@ -151,7 +151,20 @@ maximal depB2 instance for `comp (pathCode [true])
 vanishes at zeros; sqbound_25's `[false,true]` witness is
 not depB2) + semantic essentiality `essDepB2` with
 `essDepB2_subset_depB2`; essential frontier solving
-remains open (see loop_sqbound_28).
+remains open (see loop_sqbound_28), and (loop sqbound_29,
+ZOOM essential coordinates) `headsB` possible-first-
+coordinate classification of depB2 paths
+(`depPV2f_and_depThroughPVf_heads`, length-`>=2` paths
+start in `headsB`; a single head coordinate is false for
+pair second components) applied to essential sets
+(`essential_heads_classification`): all-true-head essential
+sets give `t`-independence with `Phi=m` including `comp`
+with arbitrary outer code, all-false-head essential sets
+give `a`-independence with `HitBound1`-to-`HitBound2`
+transfer, and prec rounds are constant (true-head) /
+`a`-independent (false-head); mixed essential sets with
+length-`<=1` coordinates of both heads remain the exact
+open prescription term (see loop_sqbound_29).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
