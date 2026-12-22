@@ -11504,4 +11504,72 @@ theorem pair_preserve_hit_via_ess {cf1 cf2 : OCode}
 #print axioms exists_essDepB2
 #print axioms pair_preserve_hit_via_ess
 
+/-! ## depB2 maximal path for `comp (pathCode [true]) (comp right right)` (sqbound_28)
+
+ZOOM essential-coordinate stratum. Corrects the sqbound_25
+witness path: for `cf' = comp (pathCode [true])
+(comp right right)` (value `fst (snd (snd z))`), depB2
+computation at canonical fuel gives the maximal path
+`[false,false,true,true]` (both one-step extensions false),
+and its coordinate vanishes at zeros (instance of maximal
+depB2 coordinate bounding). The sqbound_25 coordinate
+`[false,true]` is not depB2 for its code (sqbound_26), and
+`[false,true,true]` is not depB2 for `cf'` either (simp
+computation); maximal depB2 bounding in general remains
+open, instance-validated here. Semantic essentiality
+(`essDepB2`) is strictly stronger than depB2 membership:
+essential paths are depB2 paths (`essDepB2_subset_depB2`
+below, by determination). -/
+
+/-- Maximal depB2 path of `comp (pathCode [true])
+(comp right right)` is `[false,false,true,true]`, and it
+vanishes at zeros (kernel simp computations). -/
+theorem depB2_comp_pathCode_comp_right_right_maximal :
+    depB2 (.comp (pathCode [true]) (.comp .right .right))
+        [false, false, true, true] = true
+      ∧ (∀ b : Bool,
+          depB2 (.comp (pathCode [true]) (.comp .right .right))
+            ([false, false, true, true] ++ [b]) = false)
+      ∧ ∀ z, eVal (.comp (pathCode [true]) (.comp .right .right)) z
+          = 0 → pathVal [false, false, true, true] z = 0 := by
+  refine ⟨?_, ?_, ?_⟩
+  · simp [depB2, depPV2f, depThroughPVf, wgt, compCount,
+      pathCode, pathIdCode]
+  · intro b
+    cases b <;>
+      simp [depB2, depPV2f, depThroughPVf, wgt, compCount,
+        pathCode, pathIdCode]
+  · intro z hz
+    have h1 : (z.unpair.2).unpair.2.unpair.1 = 0 := by
+      simpa [eVal, pathCode, pathIdCode] using hz
+    simp only [pathVal, Nat.unpair_pair]
+    rw [h1, show (0 : Nat).unpair = (0, 0) from by decide]
+
+/-- Semantic single-path essentiality relative to the
+depB2 coordinate set. -/
+def essDepB2 (cf : OCode) (p : List Bool) : Prop :=
+  ∃ z1 z2, (∀ q, depB2 cf q = true → q ≠ p →
+      pathVal q z1 = pathVal q z2)
+    ∧ pathVal p z1 ≠ pathVal p z2 ∧ eVal cf z1 ≠ eVal cf z2
+
+/-- Essential paths are depB2 paths (by determination). -/
+theorem essDepB2_subset_depB2 {cf : OCode} (hst : straightB cf = true)
+    {p : List Bool} (h : essDepB2 cf p) : depB2 cf p = true := by
+  by_contra hdep
+  have hfalse : depB2 cf p = false := by
+    cases h2 : depB2 cf p with
+    | false => rfl
+    | true => exact absurd h2 hdep
+  obtain ⟨z1, z2, hagree, -, hevaldiff⟩ := h
+  exact hevaldiff (eVal_determined_depB2 hst z1 z2 (fun q hq =>
+    hagree q hq (fun hqp => by
+      subst hqp
+      rw [hfalse] at hq
+      simp at hq)))
+
+#print axioms depB2_comp_pathCode_comp_right_right_maximal
+#print axioms essDepB2_subset_depB2
+
+#print axioms essDepB2_subset_depB2
+
 end SquaredBoundShadow
