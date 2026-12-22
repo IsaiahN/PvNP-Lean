@@ -113,7 +113,14 @@ semantic fstOnly via depB root-freeness (`depB_length_le_one`,
 `eVal_indep_of_depB_rootfree`, pair transfer `Phi=m`) and
 `L<=3` path-pair clock gaps by min-component no-hit
 (`sq1/sq0_pathpair_L3_gap`); refined (depth-sensitive) depB
-remains the exact frontier term (see loop_sqbound_22).
+remains the exact frontier term (see loop_sqbound_22), and
+(loop sqbound_23, ZOOM refined depB) depth-sensitive
+dependency `depB2` (fuel-first mutual `depPV2f`/
+`depThroughPVf`, same-fuel comp-through arm) with
+determination (`eVal_determined_depB2`), true-head pair
+transfer `Phi=m`, and the depB2-rootfree insufficiency
+counterexample; general frontier solving at depth>=2
+remains open (see loop_sqbound_23).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
