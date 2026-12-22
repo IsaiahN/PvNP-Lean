@@ -6842,6 +6842,895 @@ theorem routedGen2_not_exact_of_count {ct route B0 B1 : OCode}
 #print axioms routedGen2_exact_imp_count
 #print axioms routedGen2_not_exact_of_count
 
+/-! ## 26. (loop_bridgecoding_11, Task 1a) Traced queries of arbitrary coding evaluations: the traced evaluator `evalT`
+
+For an arbitrary oracle-independent coding function
+`code : Nat → Circ → OCode` (no compositionality: the code at
+a circuit may be chosen by inspecting the whole syntax), the
+traced queries of one evaluation are defined here by mirroring
+`OEvalnQ` with a trace list accumulated through the same
+factorization tree (comp/pair/prec/rfind subevaluations in
+order; `query` nodes append their index):
+
+- `evalT_spec`: a traced evaluation projects to the `OEvalnQ`
+  evaluation, and the trace length is the query count.
+- `evalT_of_some`: every successful `OEvalnQ` evaluation has a
+  traced evaluation (the trace is the factorization-tree leaf
+  queries, in order).
+- `evalT_agree`: a traced evaluation is preserved under any
+  oracle agreeing on its traced indices (the per-index
+  traced-prefix invariance, for arbitrary codes/shapes).
+- `exactAt_iff_codeTrace`: per-input characterization —
+  exactness of an arbitrary coding at `(O, acode, c)` iff its
+  traced evaluation returns the evalC value bit with trace
+  length equal to the lazy evalC count.
+- `exactAt_of_agree_codeTrace`: exactness at `O` transfers to
+  `O'` agreeing on the iteC lazy trace (`traceC`, so evalC is
+  unchanged) and on the coding's own traced indices — no
+  `HasLazyTrace` hypothesis on the coding needed, the trace is
+  read off the actual evaluation. Together with sections 14,
+  16, 18, 20, 23, 25 this is the traced-prefix stratum in
+  factorization form: exactness is a statement about the
+  traced queries the coding actually makes. -/
+
+/-- Traced evaluator: mirrors `OEvalnQ`, additionally returning
+the list of queried oracle indices, in evaluation order. -/
+def evalT (O : Nat → Bool) : Nat → OCode → Nat → Option (Nat × Nat × List Nat)
+  | 0, _ => fun _ => none
+  | k + 1, .zero => fun n => do
+    guard (n ≤ k)
+    return (0, 0, [])
+  | k + 1, .succ => fun n => do
+    guard (n ≤ k)
+    return (Nat.succ n, 0, [])
+  | k + 1, .left => fun n => do
+    guard (n ≤ k)
+    return (n.unpair.1, 0, [])
+  | k + 1, .right => fun n => do
+    guard (n ≤ k)
+    return (n.unpair.2, 0, [])
+  | k + 1, .query => fun n => do
+    guard (n ≤ k)
+    return (if O n then 1 else 0, 1, [n])
+  | k + 1, .pair cf cg => fun n => do
+    guard (n ≤ k)
+    let (x, qx, lx) ← evalT O (k + 1) cf n
+    let (y, qy, ly) ← evalT O (k + 1) cg n
+    return (Nat.pair x y, qx + qy, lx ++ ly)
+  | k + 1, .comp cf cg => fun n => do
+    guard (n ≤ k)
+    let (x, qx, lx) ← evalT O (k + 1) cg n
+    let (y, qy, ly) ← evalT O (k + 1) cf x
+    return (y, qx + qy, lx ++ ly)
+  | k + 1, .prec cf cg => fun n => do
+    guard (n ≤ k)
+    n.unpaired fun a m =>
+      m.casesOn (evalT O (k + 1) cf a) fun y => do
+        let (_base, qb, lb) ← evalT O (k + 1) cf a
+        let (i, qi, li) ← evalT O k (.prec cf cg) (Nat.pair a y)
+        let (z, qz, lz) ← evalT O (k + 1) cg (Nat.pair a (Nat.pair y i))
+        return (z, qb + qi + qz, lb ++ li ++ lz)
+  | k + 1, .rfind' cf => fun n => do
+    guard (n ≤ k)
+    n.unpaired fun a m => do
+      let (x, qx, lx) ← evalT O (k + 1) cf (Nat.pair a m)
+      if x = 0 then
+        return (m, qx, lx)
+      else do
+        let (res, qr, lr) ← evalT O k (.rfind' cf) (Nat.pair a (m + 1))
+        return (res, qx + qr, lx ++ lr)
+
+/-- Traced evaluations project to `OEvalnQ` evaluations, with
+trace length the query count. -/
+theorem evalT_spec : ∀ (F : Nat) (O : Nat → Bool) (P : OCode) (n z q : Nat)
+    (l : List Nat),
+    evalT O F P n = some (z, q, l) →
+    OEvalnQ O F P n = some (z, q) ∧ l.length = q := by
+  intro F
+  induction F with
+  | zero => intro O P n z q l h; simp [evalT] at h
+  | succ k ihk =>
+    intro O P
+    induction P with
+    | zero =>
+      intro n z q l h
+      by_cases hx : n ≤ k <;> simp [evalT, OEvalnQ, hx] at h ⊢
+      obtain ⟨rfl, rfl, rfl⟩ := h
+      simp
+    | succ =>
+      intro n z q l h
+      by_cases hx : n ≤ k <;> simp [evalT, OEvalnQ, hx] at h ⊢
+      obtain ⟨rfl, rfl, rfl⟩ := h
+      simp
+    | left =>
+      intro n z q l h
+      by_cases hx : n ≤ k <;> simp [evalT, OEvalnQ, hx] at h ⊢
+      obtain ⟨rfl, rfl, rfl⟩ := h
+      simp
+    | right =>
+      intro n z q l h
+      by_cases hx : n ≤ k <;> simp [evalT, OEvalnQ, hx] at h ⊢
+      obtain ⟨rfl, rfl, rfl⟩ := h
+      simp
+    | query =>
+      intro n z q l h
+      by_cases hx : n ≤ k <;> simp [evalT, OEvalnQ, hx] at h ⊢
+      obtain ⟨rfl, rfl, rfl⟩ := h
+      simp
+    | pair cf cg ihf ihg =>
+      intro n z q l h
+      by_cases hx : n ≤ k
+      · cases hcf : evalT O (k + 1) cf n with
+        | none => simp [evalT, hx, hcf] at h
+        | some p =>
+          obtain ⟨u, qu, lu⟩ := p
+          cases hcg : evalT O (k + 1) cg n with
+          | none => simp [evalT, hx, hcf, hcg] at h
+          | some p2 =>
+            obtain ⟨v, qv, lv⟩ := p2
+            obtain ⟨h1, hl1⟩ := ihf n u qu lu hcf
+            obtain ⟨h2, hl2⟩ := ihg n v qv lv hcg
+            simp [evalT, OEvalnQ, hx, hcf, hcg] at h
+            obtain ⟨rfl, rfl, rfl⟩ := h
+            exact ⟨by simp [OEvalnQ, hx, h1, h2],
+              by simp [List.length_append, hl1, hl2]⟩
+      · simp [evalT, hx] at h
+    | comp cf cg ihf ihg =>
+      intro n z q l h
+      by_cases hx : n ≤ k
+      · cases hcg : evalT O (k + 1) cg n with
+        | none => simp [evalT, hx, hcg] at h
+        | some p =>
+          obtain ⟨u, qu, lu⟩ := p
+          cases hcf : evalT O (k + 1) cf u with
+          | none => simp [evalT, hx, hcg, hcf] at h
+          | some p2 =>
+            obtain ⟨v, qv, lv⟩ := p2
+            obtain ⟨h1, hl1⟩ := ihg n u qu lu hcg
+            obtain ⟨h2, hl2⟩ := ihf u v qv lv hcf
+            simp [evalT, OEvalnQ, hx, hcg, hcf] at h
+            obtain ⟨rfl, rfl, rfl⟩ := h
+            exact ⟨by simp [OEvalnQ, hx, h1, h2],
+              by simp [List.length_append, hl1, hl2]⟩
+      · simp [evalT, hx] at h
+    | prec cf cg ihf ihg =>
+      intro n z q l h
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = n :=
+        ⟨n.unpair.1, n.unpair.2, Nat.pair_unpair n⟩
+      by_cases hx : Nat.pair a m ≤ k
+      · simp only [evalT, hx, Option.bind_some, Nat.unpaired, Nat.unpair_pair,
+          Option.map_bind] at h
+        cases m with
+        | zero =>
+          cases hcf : evalT O (k + 1) cf a with
+          | none => simp [hcf] at h
+          | some p =>
+            obtain ⟨base, qb, lb⟩ := p
+            obtain ⟨h1, hl1⟩ := ihf a base qb lb hcf
+            simp [evalT, OEvalnQ, hx, hcf] at h
+            obtain ⟨rfl, rfl, rfl⟩ := h
+            exact ⟨by simp [OEvalnQ, hx, h1], by simpa using hl1⟩
+        | succ m' =>
+          cases hcf : evalT O (k + 1) cf a with
+          | none => simp [hcf] at h
+          | some p =>
+            obtain ⟨base, qb, lb⟩ := p
+            cases hprec : evalT O k (.prec cf cg) (Nat.pair a m') with
+            | none => simp [hcf, hprec] at h
+            | some pp =>
+              obtain ⟨i, qi, li⟩ := pp
+              cases hcg : evalT O (k + 1) cg (Nat.pair a (Nat.pair m' i)) with
+              | none => simp [hcf, hprec, hcg] at h
+              | some p3 =>
+                obtain ⟨z', qz, lz⟩ := p3
+                obtain ⟨h1, hl1⟩ := ihf a base qb lb hcf
+                obtain ⟨h2, hl2⟩ := ihk O (.prec cf cg) (Nat.pair a m') i qi li
+                  hprec
+                obtain ⟨h3, hl3⟩ := ihg (Nat.pair a (Nat.pair m' i)) z' qz lz hcg
+                simp [evalT, OEvalnQ, hx, hcf, hprec, hcg] at h
+                obtain ⟨rfl, rfl, rfl⟩ := h
+                exact ⟨by simp [OEvalnQ, hx, h1, h2, h3],
+                  by simp [List.length_append, hl1, hl2, hl3]; omega⟩
+      · simp [evalT, hx] at h
+    | rfind' cf ihf =>
+      intro n z q l h
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = n :=
+        ⟨n.unpair.1, n.unpair.2, Nat.pair_unpair n⟩
+      by_cases hx : Nat.pair a m ≤ k
+      · cases hcf : evalT O (k + 1) cf (Nat.pair a m) with
+        | none => simp [evalT, hx, hcf] at h
+        | some p =>
+          obtain ⟨u, qu, lu⟩ := p
+          cases u with
+          | zero =>
+            obtain ⟨h1, hl1⟩ := ihf (Nat.pair a m) 0 qu lu hcf
+            simp [evalT, OEvalnQ, hx, hcf, Nat.unpaired] at h
+            obtain ⟨rfl, rfl, rfl⟩ := h
+            exact ⟨by simp [OEvalnQ, hx, h1], by simpa using hl1⟩
+          | succ u' =>
+            cases hrec : evalT O k (.rfind' cf) (Nat.pair a (m + 1)) with
+            | none => simp [evalT, hx, hcf, hrec, Nat.unpaired] at h
+            | some p3 =>
+              obtain ⟨res, qr, lr⟩ := p3
+              obtain ⟨h1, hl1⟩ := ihf (Nat.pair a m) (u' + 1) qu lu hcf
+              obtain ⟨h2, hl2⟩ := ihk O (.rfind' cf) (Nat.pair a (m + 1))
+                res qr lr hrec
+              simp [evalT, OEvalnQ, hx, hcf, hrec, Nat.unpaired] at h
+              obtain ⟨rfl, rfl, rfl⟩ := h
+              exact ⟨by simp [OEvalnQ, hx, h1, h2],
+                by simp [List.length_append, hl1, hl2]⟩
+      · simp [evalT, hx] at h
+
+/-- Every successful `OEvalnQ` evaluation has a traced
+evaluation (read the trace off the factorization tree). -/
+theorem evalT_of_some : ∀ (F : Nat) (O : Nat → Bool) (P : OCode) (n z q : Nat),
+    OEvalnQ O F P n = some (z, q) →
+    ∃ l : List Nat, evalT O F P n = some (z, q, l) := by
+  intro F
+  induction F with
+  | zero => intro O P n z q h; simp [OEvalnQ] at h
+  | succ k ihk =>
+    intro O P
+    induction P with
+    | zero =>
+      intro n z q h
+      by_cases hx : n ≤ k <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      exact ⟨[], by simp [evalT, hx]⟩
+    | succ =>
+      intro n z q h
+      by_cases hx : n ≤ k <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      exact ⟨[], by simp [evalT, hx]⟩
+    | left =>
+      intro n z q h
+      by_cases hx : n ≤ k <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      exact ⟨[], by simp [evalT, hx]⟩
+    | right =>
+      intro n z q h
+      by_cases hx : n ≤ k <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      exact ⟨[], by simp [evalT, hx]⟩
+    | query =>
+      intro n z q h
+      by_cases hx : n ≤ k <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      exact ⟨[n], by simp [evalT, hx]⟩
+    | pair cf cg ihf ihg =>
+      intro n z q h
+      by_cases hx : n ≤ k
+      · cases hcf : OEvalnQ O (k + 1) cf n with
+        | none => simp [OEvalnQ, hx, hcf] at h
+        | some p =>
+          obtain ⟨u, qu⟩ := p
+          cases hcg : OEvalnQ O (k + 1) cg n with
+          | none => simp [OEvalnQ, hx, hcf, hcg] at h
+          | some p2 =>
+            obtain ⟨v, qv⟩ := p2
+            obtain ⟨lu, hlu⟩ := ihf n u qu hcf
+            obtain ⟨lv, hlv⟩ := ihg n v qv hcg
+            simp [OEvalnQ, hx, hcf, hcg] at h
+            obtain ⟨rfl, rfl⟩ := h
+            exact ⟨lu ++ lv, by simp [evalT, hx, hlu, hlv]⟩
+      · simp [OEvalnQ, hx] at h
+    | comp cf cg ihf ihg =>
+      intro n z q h
+      by_cases hx : n ≤ k
+      · cases hcg : OEvalnQ O (k + 1) cg n with
+        | none => simp [OEvalnQ, hx, hcg] at h
+        | some p =>
+          obtain ⟨u, qu⟩ := p
+          cases hcf : OEvalnQ O (k + 1) cf u with
+          | none => simp [OEvalnQ, hx, hcg, hcf] at h
+          | some p2 =>
+            obtain ⟨v, qv⟩ := p2
+            obtain ⟨lu, hlu⟩ := ihg n u qu hcg
+            obtain ⟨lv, hlv⟩ := ihf u v qv hcf
+            simp [OEvalnQ, hx, hcg, hcf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            exact ⟨lu ++ lv, by simp [evalT, hx, hlu, hlv]⟩
+      · simp [OEvalnQ, hx] at h
+    | prec cf cg ihf ihg =>
+      intro n z q h
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = n :=
+        ⟨n.unpair.1, n.unpair.2, Nat.pair_unpair n⟩
+      by_cases hx : Nat.pair a m ≤ k
+      · simp only [OEvalnQ, hx, Option.bind_some, Nat.unpaired, Nat.unpair_pair,
+          Option.map_bind] at h
+        cases m with
+        | zero =>
+          cases hcf : OEvalnQ O (k + 1) cf a with
+          | none => simp [hcf] at h
+          | some p =>
+            obtain ⟨base, qb⟩ := p
+            obtain ⟨lb, hlb⟩ := ihf a base qb hcf
+            have hcomp : (base, qb) = (z, q) := by
+              simpa [hcf] using h
+            obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. |>.mp hcomp
+            exact ⟨lb, by simp [evalT, hx, hlb]⟩
+        | succ m' =>
+          cases hcf : OEvalnQ O (k + 1) cf a with
+          | none => simp [hcf] at h
+          | some p =>
+            obtain ⟨base, qb⟩ := p
+            cases hprec : OEvalnQ O k (.prec cf cg) (Nat.pair a m') with
+            | none => simp [hcf, hprec] at h
+            | some pp =>
+              obtain ⟨i, qi⟩ := pp
+              cases hcg : OEvalnQ O (k + 1) cg
+                  (Nat.pair a (Nat.pair m' i)) with
+              | none => simp [hcf, hprec, hcg] at h
+              | some p3 =>
+                obtain ⟨z', qz⟩ := p3
+                obtain ⟨lb, hlb⟩ := ihf a base qb hcf
+                obtain ⟨li, hli⟩ := ihk O (.prec cf cg) (Nat.pair a m') i qi
+                  hprec
+                obtain ⟨lz, hlz⟩ := ihg (Nat.pair a (Nat.pair m' i)) z' qz hcg
+                have hcomp : (z', qb + qi + qz) = (z, q) := by
+                  simpa [hcf, hprec, hcg] using h
+                obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. |>.mp hcomp
+                exact ⟨lb ++ li ++ lz, by simp [evalT, hx, hlb, hli, hlz]⟩
+      · simp [OEvalnQ, hx] at h
+    | rfind' cf ihf =>
+      intro n z q h
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = n :=
+        ⟨n.unpair.1, n.unpair.2, Nat.pair_unpair n⟩
+      by_cases hx : Nat.pair a m ≤ k
+      · simp only [OEvalnQ, hx, Option.bind_some, Nat.unpaired, Nat.unpair_pair,
+          Option.map_bind] at h
+        cases hcf : OEvalnQ O (k + 1) cf (Nat.pair a m) with
+        | none => simp [hcf] at h
+        | some p =>
+          obtain ⟨u, qu⟩ := p
+          cases u with
+          | zero =>
+            obtain ⟨lu, hlu⟩ := ihf (Nat.pair a m) 0 qu hcf
+            have hcomp : (m, qu) = (z, q) := by
+              simpa [hcf] using h
+            obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. |>.mp hcomp
+            exact ⟨lu, by simp [evalT, hx, hlu, Nat.unpaired]⟩
+          | succ u' =>
+            cases hrec : OEvalnQ O k (.rfind' cf) (Nat.pair a (m + 1)) with
+            | none => simp [hcf, hrec] at h
+            | some p3 =>
+              obtain ⟨res, qr⟩ := p3
+              obtain ⟨lu, hlu⟩ := ihf (Nat.pair a m) (u' + 1) qu hcf
+              obtain ⟨lr, hlr⟩ := ihk O (.rfind' cf) (Nat.pair a (m + 1))
+                res qr hrec
+              have hcomp : (res, qu + qr) = (z, q) := by
+                simpa [hcf, hrec] using h
+              obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. |>.mp hcomp
+              exact ⟨lu ++ lr, by simp [evalT, hx, hlu, hlr, Nat.unpaired]⟩
+      · simp [OEvalnQ, hx] at h
+
+/-- Traced-prefix agreement: evaluations are unchanged by
+oracle changes agreeing on the traced indices. -/
+theorem evalT_agree : ∀ (F : Nat) (O O' : Nat → Bool) (P : OCode)
+    (n z q : Nat) (l : List Nat),
+    evalT O F P n = some (z, q, l) →
+    (∀ k ∈ l, O' k = O k) →
+    evalT O' F P n = some (z, q, l) := by
+  intro F
+  induction F with
+  | zero => intro O O' P n z q l h; simp [evalT] at h
+  | succ k ihk =>
+    intro O O' P
+    induction P with
+    | zero =>
+      intro n z q l h hag
+      by_cases hx : n ≤ k <;> simp [evalT, hx] at h ⊢
+      obtain ⟨rfl, rfl, rfl⟩ := h
+      simp
+    | succ =>
+      intro n z q l h hag
+      by_cases hx : n ≤ k <;> simp [evalT, hx] at h ⊢
+      obtain ⟨rfl, rfl, rfl⟩ := h
+      simp
+    | left =>
+      intro n z q l h hag
+      by_cases hx : n ≤ k <;> simp [evalT, hx] at h ⊢
+      obtain ⟨rfl, rfl, rfl⟩ := h
+      simp
+    | right =>
+      intro n z q l h hag
+      by_cases hx : n ≤ k <;> simp [evalT, hx] at h ⊢
+      obtain ⟨rfl, rfl, rfl⟩ := h
+      simp
+    | query =>
+      intro n z q l h hag
+      by_cases hx : n ≤ k
+      · simp only [evalT, hx, guard_true, Option.some.injEq, Prod.mk.injEq] at h
+        obtain ⟨rfl, rfl, rfl⟩ := h
+        have hOn : O' n = O n := hag n (by simp)
+        simp [evalT, hx, hOn]
+      · simp [evalT, hx] at h
+    | pair cf cg ihf ihg =>
+      intro n z q l h hag
+      by_cases hx : n ≤ k
+      · cases hcf : evalT O (k + 1) cf n with
+        | none => simp [evalT, hx, hcf] at h
+        | some p =>
+          obtain ⟨u, qu, lu⟩ := p
+          cases hcg : evalT O (k + 1) cg n with
+          | none => simp [evalT, hx, hcf, hcg] at h
+          | some p2 =>
+            obtain ⟨v, qv, lv⟩ := p2
+            have hcomp : (Nat.pair u v, qu + qv, lu ++ lv) = (z, q, l) := by
+              simpa [evalT, hx, hcf, hcg] using h
+            obtain ⟨rfl, rfl, rfl⟩ := Prod.mk.injEq .. |>.mp hcomp
+            have hf' := ihf n u qu lu hcf
+              (fun j hj => hag j (List.mem_append_left _ hj))
+            have hg' := ihg n v qv lv hcg
+              (fun j hj => hag j (List.mem_append_right _ hj))
+            simp [evalT, hx, hf', hg']
+      · simp [evalT, hx] at h
+    | comp cf cg ihf ihg =>
+      intro n z q l h hag
+      by_cases hx : n ≤ k
+      · cases hcg : evalT O (k + 1) cg n with
+        | none => simp [evalT, hx, hcg] at h
+        | some p =>
+          obtain ⟨u, qu, lu⟩ := p
+          cases hcf : evalT O (k + 1) cf u with
+          | none => simp [evalT, hx, hcg, hcf] at h
+          | some p2 =>
+            obtain ⟨v, qv, lv⟩ := p2
+            have hcomp : (v, qu + qv, lu ++ lv) = (z, q, l) := by
+              simpa [evalT, hx, hcg, hcf] using h
+            obtain ⟨rfl, rfl, rfl⟩ := Prod.mk.injEq .. |>.mp hcomp
+            have hg' := ihg n u qu lu hcg
+              (fun j hj => hag j (List.mem_append_left _ hj))
+            have hf' := ihf u v qv lv hcf
+              (fun j hj => hag j (List.mem_append_right _ hj))
+            simp [evalT, hx, hg', hf']
+      · simp [evalT, hx] at h
+    | prec cf cg ihf ihg =>
+      intro n z q l h hag
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = n :=
+        ⟨n.unpair.1, n.unpair.2, Nat.pair_unpair n⟩
+      by_cases hx : Nat.pair a m ≤ k
+      · simp only [evalT, hx, Option.bind_some, Nat.unpaired, Nat.unpair_pair,
+          Option.map_bind] at h
+        cases m with
+        | zero =>
+          cases hcf : evalT O (k + 1) cf a with
+          | none => simp [hcf] at h
+          | some p =>
+            obtain ⟨base, qb, lb⟩ := p
+            have hcomp : (base, qb, lb) = (z, q, l) := by
+              simpa [hcf] using h
+            obtain ⟨rfl, rfl, rfl⟩ := Prod.mk.injEq .. |>.mp hcomp
+            have hf' := ihf a _ _ _ hcf hag
+            simp [evalT, hx, hf']
+        | succ m' =>
+          cases hcf : evalT O (k + 1) cf a with
+          | none => simp [hcf] at h
+          | some p =>
+            obtain ⟨base, qb, lb⟩ := p
+            cases hprec : evalT O k (.prec cf cg) (Nat.pair a m') with
+            | none => simp [hcf, hprec] at h
+            | some pp =>
+              obtain ⟨i, qi, li⟩ := pp
+              cases hcg : evalT O (k + 1) cg (Nat.pair a (Nat.pair m' i)) with
+              | none => simp [hcf, hprec, hcg] at h
+              | some p3 =>
+                obtain ⟨z', qz, lz⟩ := p3
+                have hcomp : (z', qb + qi + qz, lb ++ li ++ lz) = (z, q, l) := by
+                  simpa [hcf, hprec, hcg] using h
+                have hmem : ∀ j ∈ lb ++ li ++ lz, O' j = O j := by
+                  intro j hj
+                  apply hag j
+                  have h2 : lb ++ li ++ lz = l :=
+                    congrArg Prod.snd (congrArg Prod.snd hcomp)
+                  rw [← h2]
+                  exact hj
+                have hf' := ihf a base qb lb hcf
+                  (fun j hj => hmem j (by simp [hj]))
+                have hrec' := ihk O O' (.prec cf cg) (Nat.pair a m') i qi li
+                  hprec (fun j hj => hmem j (by simp [hj]))
+                have hg' := ihg (Nat.pair a (Nat.pair m' i)) z' qz lz hcg
+                  (fun j hj => hmem j (by simp [hj]))
+                obtain ⟨rfl, rfl, rfl⟩ := Prod.mk.injEq .. |>.mp hcomp
+                simp [evalT, hx, hf', hrec', hg']
+      · simp [evalT, hx] at h
+    | rfind' cf ihf =>
+      intro n z q l h hag
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = n :=
+        ⟨n.unpair.1, n.unpair.2, Nat.pair_unpair n⟩
+      by_cases hx : Nat.pair a m ≤ k
+      · cases hcf : evalT O (k + 1) cf (Nat.pair a m) with
+        | none => simp [evalT, hx, hcf, Nat.unpaired] at h
+        | some p =>
+          obtain ⟨u, qu, lu⟩ := p
+          cases u with
+          | zero =>
+            have hcomp : (m, qu, lu) = (z, q, l) := by
+              simpa [evalT, hx, hcf, Nat.unpaired] using h
+            obtain ⟨rfl, rfl, rfl⟩ := Prod.mk.injEq .. |>.mp hcomp
+            have hf' := ihf (Nat.pair a m) 0 q l hcf hag
+            simp [evalT, hx, hf', Nat.unpaired]
+          | succ u' =>
+            cases hrec : evalT O k (.rfind' cf) (Nat.pair a (m + 1)) with
+            | none => simp [evalT, hx, hcf, hrec, Nat.unpaired] at h
+            | some p3 =>
+              obtain ⟨res, qr, lr⟩ := p3
+              have hcomp : (res, qu + qr, lu ++ lr) = (z, q, l) := by
+                simpa [evalT, hx, hcf, hrec, Nat.unpaired] using h
+              obtain ⟨rfl, rfl, rfl⟩ := Prod.mk.injEq .. |>.mp hcomp
+              have hf' := ihf (Nat.pair a m) (u' + 1) qu lu hcf
+                (fun j hj => hag j (List.mem_append_left _ hj))
+              have hrec' := ihk O O' (.rfind' cf) (Nat.pair a (m + 1))
+                res qr lr hrec
+                (fun j hj => hag j (List.mem_append_right _ hj))
+              simp [evalT, hx, hf', hrec', Nat.unpaired]
+      · simp [evalT, hx] at h
+
+/-- Per-input characterization for arbitrary codings:
+exactness iff the traced evaluation returns the value bit
+with trace length the lazy count (chosen-branch queries
+only, by the traced-prefix agreement reading). -/
+theorem exactAt_iff_codeTrace {code : Nat → Circ → OCode}
+    {O : Nat → Bool} {acode : Nat} {c : Circ} :
+    ExactAt (code acode c) O acode c ↔
+    ∃ F z q l, evalT O F (code acode c) 0 = some (z, q, l)
+      ∧ z = (if (evalC O (assign acode) c).1 then 1 else 0)
+      ∧ l.length = (evalC O (assign acode) c).2.1 := by
+  constructor
+  · rintro ⟨F, hF⟩
+    obtain ⟨l, hl⟩ := evalT_of_some F O _ 0 _ _ hF
+    obtain ⟨_, hlen⟩ := evalT_spec F O _ 0 _ _ _ hl
+    exact ⟨F, _, _, l, hl, rfl, hlen⟩
+  · rintro ⟨F, z, q, l, hl, rfl, hlen⟩
+    obtain ⟨h1, hlen2⟩ := evalT_spec F O _ 0 _ _ _ hl
+    exact ⟨F, by rw [h1, ← hlen2, hlen]⟩
+
+/-- Exactness transfer for arbitrary codings (no
+`HasLazyTrace` hypothesis): agreement on the lazy `traceC` of
+the circuit and on the coding's own traced indices preserves
+exactness at an `iteC` node. -/
+theorem exactAt_of_agree_codeTrace {code : Nat → Circ → OCode}
+    {O O' : Nat → Bool} {acode : Nat} {cond x y : Circ}
+    {F z q : Nat} {l : List Nat}
+    (hT : evalT O F (code acode (.iteC cond x y)) 0 = some (z, q, l))
+    (hz : z = (if (evalC O (assign acode) (.iteC cond x y)).1 then 1 else 0))
+    (hlen : l.length = (evalC O (assign acode) (.iteC cond x y)).2.1)
+    (hC : ∀ k ∈ traceC O (assign acode) (.iteC cond x y), O' k = O k)
+    (hL : ∀ k ∈ l, O' k = O k) :
+    ExactAt (code acode (.iteC cond x y)) O' acode (.iteC cond x y) := by
+  have hev := (evalC_trace_eq_of_agreeTrace (.iteC cond x y) O (assign acode)
+    O' (assign acode) hC (fun k _ => rfl)).1
+  have hT' := evalT_agree F O O' _ 0 z q l hT hL
+  obtain ⟨h1, hlen2⟩ := evalT_spec F O' _ 0 z q l hT'
+  refine ⟨F, ?_⟩
+  rw [h1, hz, hev, ← hlen2, hlen]
+
+/-! ## 27. (loop_bridgecoding_11, Task 1b) Index-selective exotic coding beyond the routed class
+
+Non-compositional selector: the coding inspects a whole-circuit
+index (`encode` of the `iteC` node, computed query-freely as a
+Nat function — the coding function itself is arbitrary Lean
+code on `Circ`) and parity-selects between `lazySelCode`
+(loop_09, exact unconditionally given exact subcodes) and the
+prec selector class (loop_05). Index-dependent routing in the
+spirit of loop_07 `condRoute_counterexample`, but now both
+arms are full selectors and exactness is characterized:
+
+`indexSelCode_exact_iff`: given exact subcodes, the
+index-selected coding is lazy-exact at the node iff the index
+is even, or the cond is false, or the else-branch lazy count
+vanishes — the prec arm's leak condition appears exactly on
+the odd indices. Corollary `indexSel_encode_exact_iff`
+instantiates the index at `encode (.iteC cond x y)`. -/
+
+/-- Prec-selector exactness assembly (the odd arm of the
+index-selective coding): exact when cond is false or the
+else-branch count vanishes. -/
+theorem precSelCode_exact_of {cc xc yc : OCode} {O : Nat → Bool}
+    {acode : Nat} {cond x y : Circ}
+    (hc : ExactAt cc O acode cond) (hx : ExactAt xc O acode x)
+    (hy : ExactAt yc O acode y)
+    (hcondor : (evalC O (assign acode) cond).1 = false
+      ∨ (evalC O (assign acode) y).2.1 = 0) :
+    ExactAt (precSelCode cc xc yc) O acode (.iteC cond x y) := by
+  obtain ⟨Fc, hcF⟩ := hc
+  obtain ⟨Fx, hxF⟩ := hx
+  obtain ⟨Fy, hyF⟩ := hy
+  set Fbig := max (max Fc Fx) Fy + 10 with hFbigdef
+  have hcF' := OEvalnQ_mono Fc Fbig (by omega) cc 0 O _ hcF
+  have hxF' := OEvalnQ_mono Fx Fbig (by omega) xc 0 O _ hxF
+  have hyF' := OEvalnQ_mono Fy Fbig (by omega) yc 0 O _ hyF
+  have hpair : OEvalnQ O Fbig (.pair .zero cc) 0
+      = some (Nat.pair 0
+          (if (evalC O (assign acode) cond).1 then 1 else 0),
+        (evalC O (assign acode) cond).2.1) := by
+    have h1 := OEvalnQ_pair_some O Fbig (by omega) .zero cc 0 _ _ _ _
+      (by omega) (OEvalnQ_zero_some O _ (by omega) 0 (by omega)) hcF'
+    simpa using h1
+  have hcvle : (if (evalC O (assign acode) cond).1 then 1 else 0) ≤ 1 := by
+    cases (evalC O (assign acode) cond).1 <;> simp
+  have hfalse : (evalC O (assign acode) cond).1 = false →
+      ExactAt (precSelCode cc xc yc) O acode (.iteC cond x y) := by
+    intro hc0f
+    have hcv : (if (evalC O (assign acode) cond).1 then 1 else 0) = 0 := by
+      simp [hc0f]
+    have hprec : OEvalnQ O Fbig (.prec yc (.comp xc .zero)) (Nat.pair 0 0)
+        = some ((if (evalC O (assign acode) y).1 then 1 else 0),
+          (evalC O (assign acode) y).2.1) :=
+      OEvalnQ_prec_zero_some O (Fbig - 1) yc (.comp xc .zero) 0 _ _
+        (by have e : Nat.pair 0 0 = 0 := rfl; omega)
+        (OEvalnQ_mono Fy Fbig (by omega) yc 0 O _ hyF)
+    refine ⟨Fbig, ?_⟩
+    have hwhole := OEvalnQ_comp_some O Fbig (by omega) _ _ 0 _ _ _ _
+      (by omega)
+      (by have e : Nat.pair 0
+            (if (evalC O (assign acode) cond).1 then 1 else 0) = 0 := by
+            rw [show (if (evalC O (assign acode) cond).1 then 1 else 0) = 0 from
+              by simp [hc0f]]
+            rfl
+          omega)
+      hpair (by rw [hcv]; exact hprec)
+    show OEvalnQ O Fbig (.comp (.prec yc (.comp xc .zero)) (.pair .zero cc)) 0 = _
+    rw [hwhole]
+    simp [evalC_iteC, hc0f]
+  rcases hcondor with hc0f | hqy0
+  · exact hfalse hc0f
+  · by_cases hc0 : (evalC O (assign acode) cond).1 = true
+    · have hcv : (if (evalC O (assign acode) cond).1 then 1 else 0) = 1 := by
+        simp [hc0]
+      have hyF0 : OEvalnQ O Fbig yc 0
+          = some ((if (evalC O (assign acode) y).1 then 1 else 0), 0) := by
+        rw [hqy0] at hyF'
+        exact hyF'
+      have hpairStep : Nat.pair 0 (Nat.pair 0
+            (if (evalC O (assign acode) y).1 then 1 else 0)) ≤ 1 := by
+        cases h : (evalC O (assign acode) y).1 <;> simp [h] <;> decide
+      have hstep : OEvalnQ O Fbig (.comp xc .zero) (Nat.pair 0 (Nat.pair 0
+            (if (evalC O (assign acode) y).1 then 1 else 0)))
+          = some ((if (evalC O (assign acode) x).1 then 1 else 0),
+            (evalC O (assign acode) x).2.1) := by
+        have h1 := OEvalnQ_comp_some O Fbig (by omega) xc .zero
+          (Nat.pair 0 (Nat.pair 0
+            (if (evalC O (assign acode) y).1 then 1 else 0))) 0 _ _
+          (evalC O (assign acode) x).2.1 (by omega) (by omega)
+          (OEvalnQ_zero_some O _ (by omega) _ (by omega)) hxF'
+        simpa using h1
+      have hprec : OEvalnQ O Fbig (.prec yc (.comp xc .zero)) (Nat.pair 0 1)
+          = some ((if (evalC O (assign acode) x).1 then 1 else 0),
+            (evalC O (assign acode) x).2.1) := by
+        have hfin := OEvalnQ_prec_one_some O (Fbig - 2) yc (.comp xc .zero)
+          0 _ 0 _ 0 _ _ (by have e : Nat.pair 0 1 = 1 := rfl; omega) hyF0
+          (OEvalnQ_prec_zero_some O (Fbig - 2) yc (.comp xc .zero) 0 _ 0
+            (by have e : Nat.pair 0 0 = 0 := rfl; omega)
+            (OEvalnQ_mono Fy (Fbig - 1) (by omega) yc 0 O _
+              (by rw [hqy0] at hyF; exact hyF)))
+          hstep
+        have hF'eq : Fbig - 2 + 2 = Fbig := by omega
+        rw [hF'eq] at hfin
+        simpa [hqy0] using hfin
+      refine ⟨Fbig, ?_⟩
+      have hwhole := OEvalnQ_comp_some O Fbig (by omega) _ _ 0 _ _ _ _
+        (by omega)
+        (by have e : Nat.pair 0
+              (if (evalC O (assign acode) cond).1 then 1 else 0) = 1 := by
+              rw [show (if (evalC O (assign acode) cond).1 then 1 else 0) = 1 from
+                by simp [hc0]]
+              rfl
+            omega)
+        hpair (by rw [hcv]; exact hprec)
+      show OEvalnQ O Fbig (.comp (.prec yc (.comp xc .zero)) (.pair .zero cc)) 0 = _
+      rw [hwhole]
+      simp [evalC_iteC, hc0]
+    · have hc0f : (evalC O (assign acode) cond).1 = false := by
+        cases h : (evalC O (assign acode) cond).1 with
+        | false => rfl
+        | true => exact absurd h hc0
+      exact hfalse hc0f
+
+/-- Index-selective selector: parity of a whole-circuit index
+chooses between the exotic lazy selector and the prec
+selector. -/
+def indexSelCode (cc X Y : OCode) (idx : Nat) : OCode :=
+  if idx % 2 = 0 then lazySelCode cc X Y else precSelCode cc X Y
+
+/-- Exactness characterization for the index-selective
+non-compositional coding. -/
+theorem indexSelCode_exact_iff {cc X Y : OCode} {O : Nat → Bool}
+    {acode : Nat} {cond x y : Circ} {idx : Nat}
+    (hc : ExactAt cc O acode cond) (hX : ExactAt X O acode x)
+    (hY : ExactAt Y O acode y) :
+    ExactAt (indexSelCode cc X Y idx) O acode (.iteC cond x y)
+      ↔ idx % 2 = 0 ∨ (evalC O (assign acode) cond).1 = false
+        ∨ (evalC O (assign acode) y).2.1 = 0 := by
+  by_cases hev : idx % 2 = 0
+  · constructor
+    · intro _
+      exact Or.inl hev
+    · intro _
+      have e : indexSelCode cc X Y idx = lazySelCode cc X Y := by
+        simp [indexSelCode, hev]
+      rw [e]
+      exact lazySelCode_exact hc hX hY
+  · have hodd : ¬ idx % 2 = 0 := hev
+    constructor
+    · intro hw
+      have e : indexSelCode cc X Y idx = precSelCode cc X Y := by
+        simp [indexSelCode, hodd]
+      rw [e] at hw
+      rcases precSel_exact_imp hc hX hY hw with h | h
+      · exact Or.inr (Or.inl h)
+      · exact Or.inr (Or.inr h)
+    · intro hor
+      have e : indexSelCode cc X Y idx = precSelCode cc X Y := by
+        simp [indexSelCode, hodd]
+      rw [e]
+      apply precSelCode_exact_of hc hX hY
+      rcases hor with h | h | h
+      · exact absurd h hodd
+      · exact Or.inl h
+      · exact Or.inr h
+
+/-- Whole-circuit-index instantiation: the coding inspects
+`encode` of the whole `iteC` node (query-free Nat computation
+in the coding function) to select the selector mechanism. -/
+theorem indexSel_encode_exact_iff {cc X Y : OCode} {O : Nat → Bool}
+    {acode : Nat} {cond x y : Circ}
+    (hc : ExactAt cc O acode cond) (hX : ExactAt X O acode x)
+    (hY : ExactAt Y O acode y) :
+    ExactAt (indexSelCode cc X Y (encode (.iteC cond x y))) O acode
+        (.iteC cond x y)
+      ↔ encode (.iteC cond x y) % 2 = 0
+        ∨ (evalC O (assign acode) cond).1 = false
+        ∨ (evalC O (assign acode) y).2.1 = 0 :=
+  indexSelCode_exact_iff hc hX hY
+
+/-! ## 28. (loop_bridgecoding_11, Task 2) Stage-2 vanish: traced queries on the unchosen branch
+
+`Stage2Vanish S O acode x y`: `S`'s evaluations at the stop
+inputs are invariant under oracle changes agreeing on the
+chosen branch's lazy trace — semantically, `S` spends no
+traced queries depending on the unchosen branch at either stop
+input. Results:
+
+- `twoStageRfSel_exact_of_stage2`: stop-exactness + vanish
+  give whole-selector exactness (loop_10 backward; vanish is
+  not needed for this direction).
+- `twoStageRfSel_exact_imp_stage2exact`: whole exactness
+  gives stop-exactness (loop_10 forward).
+- `stage2Vanish_not_imp_from_exact` (counterexample): vanish
+  does NOT follow from whole-selector exactness for arbitrary
+  `S`: at the all-true oracle, `S = .comp .query (constNat 2)`
+  is stop-exact for `x = oracleLeaf 1` at input 1 by coincidence
+  (querying the unchosen leaf index 2, count and value matching
+  at this oracle), the whole two-stage selector is exact, yet
+  vanish fails (flipping index 2 alone changes `S`). So the
+  remaining shape is exactly per-oracle coincidence at the
+  stop input; vanish is the correct strengthening, not a
+  consequence.
+- `twoStageFull_rfCode_precSelProgL`: loop_08 full assembly
+  with the concrete rfCode index stage (prec-headed stage 2,
+  `leakZeroAt` iff for the whole node). -/
+
+/-- Stage-2 traced-query vanishing on the unchosen branch
+(semantic agreement form). -/
+def Stage2Vanish (S : OCode) (O : Nat → Bool) (acode : Nat) (x y : Circ) :
+    Prop :=
+  (∀ (O' : Nat → Bool) (F z q : Nat),
+    (∀ k ∈ traceC O (assign acode) x, O' k = O k) →
+    OEvalnQ O F S 1 = some (z, q) → OEvalnQ O' F S 1 = some (z, q))
+  ∧ (∀ (O' : Nat → Bool) (F z q : Nat),
+    (∀ k ∈ traceC O (assign acode) y, O' k = O k) →
+    OEvalnQ O F S 0 = some (z, q) → OEvalnQ O' F S 0 = some (z, q))
+
+/-- Backward: stop-exactness (plus vanish, unused here) gives
+whole-selector exactness over the concrete rfCode stage. -/
+theorem twoStageRfSel_exact_of_stage2 {cc S : OCode} {O : Nat → Bool}
+    {acode : Nat} {cond x y : Circ}
+    (hc : ExactAt cc O acode cond)
+    (hS : ExactAtInput S (if (evalC O (assign acode) cond).1 then 1 else 0)
+      O acode (if (evalC O (assign acode) cond).1 then x else y))
+    (_hvan : Stage2Vanish S O acode x y) :
+    ExactAt (twoStageRfSel cc rfCode S) O acode (.iteC cond x y) :=
+  (twoStageRfSel_rfCode_iff hc).mpr hS
+
+/-- Forward: whole-selector exactness gives stop-exactness
+(loop_10); vanish is strictly stronger (counterexample next). -/
+theorem twoStageRfSel_exact_imp_stage2exact {cc S : OCode} {O : Nat → Bool}
+    {acode : Nat} {cond x y : Circ}
+    (hc : ExactAt cc O acode cond)
+    (hw : ExactAt (twoStageRfSel cc rfCode S) O acode (.iteC cond x y)) :
+    ExactAtInput S (if (evalC O (assign acode) cond).1 then 1 else 0)
+      O acode (if (evalC O (assign acode) cond).1 then x else y) :=
+  (twoStageRfSel_rfCode_iff hc).mp hw
+
+/-- Loop_08 full assembly over the concrete rfCode stage. -/
+theorem twoStageFull_rfCode_precSelProgL {O : Nat → Bool} {acode : Nat}
+    {cond x y : Circ}
+    (hc : ExactAt (progL acode cond) O acode cond) :
+    ExactAt (twoStageRfSel (progL acode cond) rfCode (precSelProgL acode x y))
+        O acode (.iteC cond x y)
+      ↔ leakZeroAt O (assign acode) (.iteC cond x y) := by
+  have hcvle : (if (evalC O (assign acode) cond).1 then 1 else 0) ≤ 1 := by
+    cases (evalC O (assign acode) cond).1 <;> simp
+  exact twoStageFull_exact_iff_leakZeroAt hc
+    ⟨5, rfind_rfCode_eval O 5 (by norm_num) _ hcvle⟩
+
+/-- COUNTEREXAMPLE: vanish does not follow from stop-exactness
+(per-oracle coincidence at the stop input). -/
+theorem stage2Vanish_not_imp_from_exact (acode : Nat) :
+    ∃ (S cc : OCode),
+      ExactAt (twoStageRfSel cc rfCode S) (fun _ => true) acode
+          (.iteC (.oracleLeaf 0) (.oracleLeaf 1) (.oracleLeaf 2))
+      ∧ ExactAtInput S 1 (fun _ => true) acode (.oracleLeaf 1)
+      ∧ ¬ Stage2Vanish S (fun _ => true) acode (.oracleLeaf 1) (.oracleLeaf 2) := by
+  refine ⟨.comp .query (constNat 2), progL acode (.oracleLeaf 0), ?_, ?_, ?_⟩
+  · have hcc : ExactAt (progL acode (.oracleLeaf 0)) (fun _ => true) acode
+        (.oracleLeaf 0) := by
+      obtain ⟨F, hF⟩ := (progL_exact_iff_leakZeroAt (.oracleLeaf 0)
+        (fun _ => true) acode).mpr (by simp [leakZeroAt])
+      exact ⟨F, hF⟩
+    rw [twoStageRfSel_rfCode_iff hcc]
+    have hS1 : OEvalnQ (fun _ => true) 5 (.comp .query (constNat 2)) 1
+        = some (1, 1) := by
+      have h1 := OEvalnQ_comp_some (fun _ => true) 5 (by omega) .query
+        (constNat 2) 1 2 1 0 1 (by omega) (by omega)
+        (constNat_eval_at 2 5 1 (fun _ => true) (by omega) (by omega)
+          (by omega))
+        (OEvalnQ_query_some (fun _ => true) 5 (by omega) 2 (by omega))
+      simpa using h1
+    have hce : (evalC (fun _ => true) (assign acode) (.oracleLeaf 0)).1 = true := by
+      simp [evalC]
+    simp only [hce, if_true]
+    exact ⟨5, by simpa [evalC] using hS1⟩
+  · have hS1 : OEvalnQ (fun _ => true) 5 (.comp .query (constNat 2)) 1
+        = some (1, 1) := by
+      have h1 := OEvalnQ_comp_some (fun _ => true) 5 (by omega) .query
+        (constNat 2) 1 2 1 0 1 (by omega) (by omega)
+        (constNat_eval_at 2 5 1 (fun _ => true) (by omega) (by omega)
+          (by omega))
+        (OEvalnQ_query_some (fun _ => true) 5 (by omega) 2 (by omega))
+      simpa using h1
+    exact ⟨5, by simpa [evalC] using hS1⟩
+  · intro hvan
+    have hagree : ∀ k ∈ traceC (fun _ => true) (assign acode) (.oracleLeaf 1),
+        (fun j => if j = 2 then false else true) k = (fun _ => true) k := by
+      intro k hk
+      simp only [traceC, List.mem_cons, List.not_mem_nil, or_false] at hk
+      rw [hk]
+      simp
+    have hS1 : OEvalnQ (fun _ => true) 5 (.comp .query (constNat 2)) 1
+        = some (1, 1) := by
+      have h1 := OEvalnQ_comp_some (fun _ => true) 5 (by omega) .query
+        (constNat 2) 1 2 1 0 1 (by omega) (by omega)
+        (constNat_eval_at 2 5 1 (fun _ => true) (by omega) (by omega)
+          (by omega))
+        (OEvalnQ_query_some (fun _ => true) 5 (by omega) 2 (by omega))
+      simpa using h1
+    have hS' := hvan.1 (fun j => if j = 2 then false else true) 5 1 1 hagree hS1
+    have hS'0 : OEvalnQ (fun j => if j = 2 then false else true) 5
+        (.comp .query (constNat 2)) 1 = some (0, 1) := by
+      have h1 := OEvalnQ_comp_some (fun j => if j = 2 then false else true) 5
+        (by omega) .query (constNat 2) 1 2 0 0 1 (by omega) (by omega)
+        (constNat_eval_at 2 5 1 _ (by omega) (by omega) (by omega))
+        (OEvalnQ_query_some (fun j => if j = 2 then false else true) 5
+          (by omega) 2 (by omega))
+      simpa using h1
+    rw [hS'0] at hS'
+    exact absurd (congrArg Prod.fst (Option.some.inj hS')) (by decide)
+
+#print axioms evalT_spec
+#print axioms evalT_of_some
+#print axioms evalT_agree
+#print axioms exactAt_iff_codeTrace
+#print axioms exactAt_of_agree_codeTrace
+#print axioms precSelCode_exact_of
+#print axioms indexSelCode_exact_iff
+#print axioms indexSel_encode_exact_iff
+#print axioms twoStageRfSel_exact_of_stage2
+#print axioms twoStageRfSel_exact_imp_stage2exact
+#print axioms twoStageFull_rfCode_precSelProgL
+#print axioms stage2Vanish_not_imp_from_exact
+
 /-! ## Axiom audit -/
 
 #print axioms decode_encode
