@@ -3869,4 +3869,93 @@ theorem prod_cross_d7 :
     ∧ tmCost (fun _ => false) 25 crossCode 0 = (25, 0) :=
   ⟨prod_cross_d7_Phi, prod_cross_d7_tmCost⟩
 
+/-! ## Depth-bounded persistence (positive side) -/
+
+theorem three_d_add_four_le_altQ : ∀ d, 1 ≤ d → 3 * d + 4 ≤ altQ d := by
+  intro d hd
+  induction d, hd using Nat.le_induction with
+  | base => decide
+  | succ m hm ih =>
+    show 3 * (m + 1) + 4 ≤ altQ (m + 1)
+    have hrec : altQ (m + 1) = 3 * altQ m + 1 := rfl
+    omega
+
+theorem sq1_straight_persistence {c : OCode} {x k : Nat}
+    (hst : straightB c = true) (hk : codeSize c + x + 1 = k) (hk4 : 4 ≤ k) :
+    Phi (k * k) c x ≤ (k - 2) * (k - 1) / 2 + 1 := by
+  have h1 : Phi (k * k) c x ≤ codeSize c :=
+    le_trans (Phi_le_PhiRec _ _ _) (PhiRec_straight_le c hst _ _)
+  have h2 : codeSize c ≤ k := by omega
+  have hg : k ≤ (k - 2) * (k - 1) / 2 + 1 := by
+    have hX : 2 * (k - 1) ≤ (k - 2) * (k - 1) :=
+      Nat.mul_le_mul_right _ (by omega)
+    omega
+  omega
+
+theorem sq0_straight_persistence {c : OCode} {x k : Nat}
+    (hst : straightB c = true) (hk : codeSize c + x = k) (hk6 : 6 ≤ k) :
+    Phi (k * k) c x ≤ (k - 3) * (k - 2) / 2 + 1 := by
+  have h1 : Phi (k * k) c x ≤ codeSize c :=
+    le_trans (Phi_le_PhiRec _ _ _) (PhiRec_straight_le c hst _ _)
+  have h2 : codeSize c ≤ k := by omega
+  have hg : k ≤ (k - 3) * (k - 2) / 2 + 1 := by
+    obtain ⟨t, rfl⟩ : ∃ t, k = t + 6 := ⟨k - 6, by omega⟩
+    have e1 : t + 6 - 3 = t + 3 := by omega
+    have e2 : t + 6 - 2 = t + 4 := by omega
+    rw [e1, e2]
+    have hX : 2 * (t + 6) - 2 ≤ (t + 3) * (t + 4) := by
+      rw [show (t + 3) * (t + 4) = t * t + 7 * t + 12 from by ring]
+      omega
+    omega
+  omega
+
+theorem prod_straight_persistence {c : OCode} {x d : Nat}
+    (hst : straightB c = true) (hrep : codeSize c * (x + 1) = 3 * d + 4)
+    (hd : 1 ≤ d) :
+    Phi (codeSize c * (x + 1)) c x ≤ altQ d := by
+  have h1 : Phi (codeSize c * (x + 1)) c x ≤ codeSize c :=
+    le_trans (Phi_le_PhiRec _ _ _) (PhiRec_straight_le c hst _ _)
+  have hsz : codeSize c ≤ codeSize c * (x + 1) :=
+    Nat.le_mul_of_pos_right _ (by omega)
+  have h2 := three_d_add_four_le_altQ d hd
+  omega
+
+/-- precChain (collapse def): PhiRec at input 0 is at most 1. -/
+def precChain : Nat → OCode
+  | 0 => .query
+  | d + 1 => .prec (precChain d) .query
+
+theorem PhiRec_precChain_zero : ∀ (d F : Nat), PhiRec F (precChain d) 0 ≤ 1 := by
+  intro d
+  induction d with
+  | zero =>
+    intro F
+    cases F with
+    | zero => simp [PhiRec, precChain]
+    | succ F =>
+      rw [PhiRec_succ]
+      show PhiStep (PhiRec F) F .query 0 ≤ 1
+      rw [(PhiStep_leaf _ _ 0).2.2.2.2]
+  | succ d ih =>
+    intro F
+    cases F with
+    | zero => simp [PhiRec]
+    | succ F =>
+      rw [PhiRec_succ]
+      show PhiStep (PhiRec F) F (.prec (precChain d) .query) 0 ≤ 1
+      rw [PhiStep_prec]
+      have hun2 : (0 : Nat).unpair.2 = 0 := rfl
+      rw [hun2, if_pos rfl]
+      have h1 : (0 : Nat).unpair.1 = 0 := rfl
+      rw [h1]
+      have := ih (F + 1)
+      rw [PhiRec_succ] at this
+      exact this
+
+theorem Phi_precChain_zero_le (d F : Nat) : Phi F (precChain d) 0 ≤ 1 :=
+  le_trans (Phi_le_PhiRec _ _ _) (PhiRec_precChain_zero d F)
+
+theorem Phi_rfindNest_le (d F x : Nat) : Phi F (rfindNest d) x ≤ 1 :=
+  le_trans (Phi_le_PhiRec _ _ _) (PhiRec_rfindNest_le d F x)
+
 end ClockFreePhiShadow
