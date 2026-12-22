@@ -14646,4 +14646,237 @@ theorem eVal_comp_outer_A {cg f : OCode} {k1 k2 a t : Nat}
 #print axioms eVal_comp_outer_A
 #print axioms compOuterCoords_length_le
 
+/-! ## Equality-form pullback + prec rounds for SuccLayerK (sqbound_36 S2)
+
+`pullZ_eq`: pullback agreement form (agreement on
+`pullZ g p` coordinates gives agreement of
+`pathVal p (eVal g .)`), by induction on `g`.
+`not_mem_pullZ_nil` / `not_mem_zeroCoords_nil`: the
+empty path is never a pullback/zero coordinate of a
+plain code. `eVal_eq_of_zeroCoords_agree`: plain values
+agreeing on `zeroCoords` are equal (induction via
+`pullZ_eq`). Application: `precRoundVal_layerK_eq` —
+prec round values for SuccLayerK `cg` depend on the seed
+`a` only through true-side values at `a + k`
+(preserved by hypothesis), under per-round interior
+regimes `a + k < pair i (round i)`; induction on rounds
+via the stripped core and `eVal_eq_of_zeroCoords_agree`.
+This generalises sqbound_31's `precRoundVal_eq_of_true_
+agree` (mixed ess, `[]`-free) to SuccLayerK inners. -/
+
+theorem not_mem_pullZ_nil : ∀ (g : OCode) (p : List Bool),
+    [] ∉ pullZ g p := by
+  intro g
+  induction g with
+  | zero => intro p; simp [pullZ]
+  | query => intro p; simp [pullZ]
+  | left => intro p; simp [pullZ]
+  | right => intro p; simp [pullZ]
+  | succ => intro p; simp [pullZ]
+  | pair f g ihf ihg =>
+    intro p
+    cases p with
+    | nil =>
+      simp only [pullZ, not_append]
+      exact ⟨ihf [], ihg []⟩
+    | cons b q =>
+      cases b with
+      | true => exact ihf q
+      | false => exact ihg q
+  | comp f g ihf ihg =>
+    intro p hp
+    simp only [pullZ] at hp
+    obtain ⟨r, -, hr⟩ := List.mem_flatMap.mp hp
+    exact ihg r hr
+  | prec f g _ _ => intro p; simp [pullZ]
+  | rfind' f _ => intro p; simp [pullZ]
+
+theorem not_mem_zeroCoords_nil : ∀ (cf : OCode), [] ∉ zeroCoords cf := by
+  intro cf
+  induction cf with
+  | zero => simp [zeroCoords]
+  | query => simp [zeroCoords]
+  | left => simp [zeroCoords]
+  | right => simp [zeroCoords]
+  | succ => simp [zeroCoords]
+  | pair f g ihf ihg =>
+    simp only [zeroCoords, not_append]
+    exact ⟨ihf, ihg⟩
+  | comp f g ihf ihg =>
+    intro hp
+    simp only [zeroCoords] at hp
+    obtain ⟨r, -, hr⟩ := List.mem_flatMap.mp hp
+    exact not_mem_pullZ_nil g r hr
+  | prec f g _ _ => simp [zeroCoords]
+  | rfind' f _ => simp [zeroCoords]
+
+theorem pullZ_eq : ∀ (g : OCode), plainB g = true →
+    ∀ (p : List Bool) (x y : Nat),
+    (∀ r ∈ pullZ g p, pathVal r x = pathVal r y) →
+    pathVal p (eVal g x) = pathVal p (eVal g y) := by
+  intro g
+  induction g with
+  | zero =>
+    intro _ p x y _
+    simp [eVal, pathVal_zero]
+  | query =>
+    intro _ p x y _
+    simp [eVal, pathVal_zero]
+  | left =>
+    intro _ p x y h
+    have h1 := h (true :: p) (by simp [pullZ])
+    simpa [eVal, pathVal] using h1
+  | right =>
+    intro _ p x y h
+    have h1 := h (false :: p) (by simp [pullZ])
+    simpa [eVal, pathVal] using h1
+  | succ =>
+    intro hg
+    simp [plainB] at hg
+  | pair f g ihf ihg =>
+    intro hg p x y h
+    simp only [plainB, Bool.and_eq_true] at hg
+    cases p with
+    | nil =>
+      have e1 : eVal f x = eVal f y :=
+        ihf hg.1 [] x y (fun r hr => h r (by
+          simp only [pullZ]
+          exact List.mem_append_left _ hr))
+      have e2 : eVal g x = eVal g y :=
+        ihg hg.2 [] x y (fun r hr => h r (by
+          simp only [pullZ]
+          exact List.mem_append_right _ hr))
+      simp [eVal, pathVal, e1, e2]
+    | cons b q =>
+      cases b with
+      | true =>
+        have h1 : pathVal q (eVal f x) = pathVal q (eVal f y) :=
+          ihf hg.1 q x y (fun r hr => h r (by
+            simp only [pullZ]
+            exact hr))
+        simpa [eVal, pathVal, Nat.unpair_pair] using h1
+      | false =>
+        have h1 : pathVal q (eVal g x) = pathVal q (eVal g y) :=
+          ihg hg.2 q x y (fun r hr => h r (by
+            simp only [pullZ]
+            exact hr))
+        simpa [eVal, pathVal, Nat.unpair_pair] using h1
+  | comp f g ihf ihg =>
+    intro hg p x y h
+    simp only [plainB, Bool.and_eq_true] at hg
+    simp only [eVal]
+    apply ihf hg.1 p (eVal g x) (eVal g y)
+    intro r hr
+    apply ihg hg.2 r x y
+    intro s hs
+    apply h
+    simp only [pullZ]
+    exact List.mem_flatMap.mpr ⟨r, hr, hs⟩
+  | prec f g _ _ =>
+    intro hg
+    simp [plainB] at hg
+  | rfind' f _ =>
+    intro hg
+    simp [plainB] at hg
+
+theorem eVal_eq_of_zeroCoords_agree : ∀ (cf : OCode),
+    plainB cf = true → ∀ x y : Nat,
+    (∀ p ∈ zeroCoords cf, pathVal p x = pathVal p y) →
+    eVal cf x = eVal cf y := by
+  intro cf
+  induction cf with
+  | zero =>
+    intro _ x y _
+    rfl
+  | query =>
+    intro _ x y _
+    rfl
+  | left =>
+    intro _ x y h
+    have h1 := h [true] (by simp [zeroCoords])
+    simpa [eVal, pathVal] using h1
+  | right =>
+    intro _ x y h
+    have h1 := h [false] (by simp [zeroCoords])
+    simpa [eVal, pathVal] using h1
+  | succ =>
+    intro hg
+    simp [plainB] at hg
+  | pair f g ihf ihg =>
+    intro hg x y h
+    simp only [plainB, Bool.and_eq_true] at hg
+    have e1 : eVal f x = eVal f y :=
+      ihf hg.1 x y (fun p hp => h p (by
+        simp only [zeroCoords]
+        exact List.mem_append_left _ hp))
+    have e2 : eVal g x = eVal g y :=
+      ihg hg.2 x y (fun p hp => h p (by
+        simp only [zeroCoords]
+        exact List.mem_append_right _ hp))
+    simp [eVal, e1, e2]
+  | comp f g ihf ihg =>
+    intro hg x y h
+    simp only [plainB, Bool.and_eq_true] at hg
+    simp only [eVal]
+    apply ihf hg.1 (eVal g x) (eVal g y)
+    intro p hp
+    apply pullZ_eq g hg.2 p x y
+    intro r hr
+    apply h
+    simp only [zeroCoords]
+    exact List.mem_flatMap.mpr ⟨p, hp, hr⟩
+  | prec f g _ _ =>
+    intro hg
+    simp [plainB] at hg
+  | rfind' f _ =>
+    intro hg
+    simp [plainB] at hg
+
+theorem precRoundVal_layerK_eq {cg : OCode} {k : Nat}
+    (hl : SuccLayerK k cg) {a1 a2 b : Nat}
+    (hagree : ∀ q, (true :: q) ∈ layerCoordsK k cg →
+      pathVal q (a1 + k) = pathVal q (a2 + k))
+    (s : Nat)
+    (hint1 : ∀ i, i < s →
+      a1 + k < Nat.pair i (precRoundVal cg a1 b i))
+    (hint2 : ∀ i, i < s →
+      a2 + k < Nat.pair i (precRoundVal cg a2 b i)) :
+    precRoundVal cg a1 b s = precRoundVal cg a2 b s := by
+  induction s with
+  | zero => rfl
+  | succ s ih =>
+    have ih' := ih (fun i hi => hint1 i (by omega))
+      (fun i hi => hint2 i (by omega))
+    have h1eq : precRoundVal cg a1 b (s + 1)
+        = eVal (stripSucc k cg)
+            (Nat.pair (a1 + k)
+              (Nat.pair s (precRoundVal cg a2 b s))) := by
+      simp only [precRoundVal]
+      rw [eVal_stripSucc k cg hl,
+        pair_add_interior k a1 _ (hint1 s (by omega)), ih']
+    have h2eq : precRoundVal cg a2 b (s + 1)
+        = eVal (stripSucc k cg)
+            (Nat.pair (a2 + k)
+              (Nat.pair s (precRoundVal cg a2 b s))) := by
+      simp only [precRoundVal]
+      rw [eVal_stripSucc k cg hl,
+        pair_add_interior k a2 _ (hint2 s (by omega))]
+    rw [h1eq, h2eq]
+    apply eVal_eq_of_zeroCoords_agree _ (SuccLayerK_plain_core k cg hl)
+    intro p hp
+    cases p with
+    | nil =>
+      exact absurd hp (not_mem_zeroCoords_nil _)
+    | cons bb q =>
+      cases bb with
+      | true =>
+        rw [pathVal_true_cons_pair, pathVal_true_cons_pair]
+        exact hagree q hp
+      | false =>
+        simp [pathVal, Nat.unpair_pair]
+
+#print axioms pullZ_eq
+#print axioms eVal_eq_of_zeroCoords_agree
+#print axioms precRoundVal_layerK_eq
+
 end SquaredBoundShadow
