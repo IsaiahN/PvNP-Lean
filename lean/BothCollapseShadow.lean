@@ -14063,6 +14063,297 @@ theorem Ψv2_precChain1_ge_sq : ∀ (F a m : Nat), 1 ≤ F →
       rw [e3]
       omega
 
+/-- Uniform envelope prec recursion: `aB`/`m` bound the fst/snd
+coordinates of any visited input; cg inputs are charged at the
+envelope `pair aB (pair j (max (pair aB j) (vBoundU F prec (pair aB j))))`;
+prev term is `max prevCap (same-recursion prev)`. -/
+def Uprec (U : OCode → Nat → Nat) (prevCap : Nat) (F : Nat)
+    (cf cg : OCode) (aB : Nat) : Nat → Nat
+  | 0 => U cf aB
+  | m + 1 => (m + 2) * U cf aB
+      + EBSumOfC (fun j => U cg (Nat.pair aB (Nat.pair j
+          (max (Nat.pair aB j) (vBoundU F (.prec cf cg) (Nat.pair aB j)))))) m
+      + max prevCap (Uprec U prevCap F cf cg aB m)
+
+theorem Uprec_congr {U1 U2 : OCode → Nat → Nat} (prevCap : Nat) (F : Nat)
+    (cf cg : OCode) (aB : Nat)
+    (hf : ∀ y, U1 cf y = U2 cf y) (hg : ∀ y, U1 cg y = U2 cg y) :
+    ∀ m, Uprec U1 prevCap F cf cg aB m = Uprec U2 prevCap F cf cg aB m := by
+  intro m
+  induction m with
+  | zero => exact hf aB
+  | succ m ih =>
+    show (m + 2) * U1 cf aB
+        + EBSumOfC (fun j => U1 cg (Nat.pair aB (Nat.pair j
+            (max (Nat.pair aB j) (vBoundU F (.prec cf cg) (Nat.pair aB j)))))) m
+        + max prevCap (Uprec U1 prevCap F cf cg aB m)
+      = (m + 2) * U2 cf aB
+        + EBSumOfC (fun j => U2 cg (Nat.pair aB (Nat.pair j
+            (max (Nat.pair aB j) (vBoundU F (.prec cf cg) (Nat.pair aB j)))))) m
+        + max prevCap (Uprec U2 prevCap F cf cg aB m)
+    rw [hf aB, ih]
+    congr 1
+    congr 1
+    exact EBSumOfC_congr (fun j _ => hg _)
+
+/-- Uniform envelope code recursion at fixed `(prevU, F)`: `B`
+bounds every visited input; comp feeds cf the envelope input
+`max B (vBoundU F cg B)`; rfind' charges `(sqrt F + 2)` copies of
+the max of the ΨU2 uniform cap and the envelope at visited
+inputs `pair (sqrt B) (sqrt B + sqrt F)`. -/
+def Uaux (prevU : OCode → Nat → Nat) (F : Nat) :
+    Nat → OCode → Nat → Nat
+  | 0, _, _ => 0
+  | _, .zero, _ => 0
+  | _, .succ, _ => 0
+  | _, .left, _ => 0
+  | _, .right, _ => 0
+  | _, .query, _ => 1
+  | d + 1, .pair cf cg, B =>
+      Uaux prevU F d cf B + Uaux prevU F d cg B
+  | d + 1, .comp cf cg, B =>
+      Uaux prevU F d cg B + Uaux prevU F d cf (max B (vBoundU F cg B))
+  | d + 1, .prec cf cg, B =>
+      Uprec (Uaux prevU F d)
+        (prevU (.prec cf cg) (Nat.pair (Nat.sqrt B) (Nat.sqrt B)))
+        F cf cg (Nat.sqrt B) (Nat.sqrt B)
+  | d + 1, .rfind' cf, B => (Nat.sqrt F + 2) * max
+      (ΨU2 cf (max F (Nat.pair (Nat.sqrt B) (Nat.sqrt B + Nat.sqrt F))))
+      (Uaux prevU F d cf (Nat.pair (Nat.sqrt B) (Nat.sqrt B + Nat.sqrt F)))
+
+/-- Uniform envelope `U F c B`: bounds Ψv2/ΨU3m2 effort of `c`
+at any input `≤ B` (kernel, below). Fuel recursion supplies the
+prec prev-fuel cap. -/
+def U : Nat → OCode → Nat → Nat
+  | 0, c, B => Uaux (fun _ _ => 0) 0 (codeSize c) c B
+  | F + 1, c, B => Uaux (U F) (F + 1) (codeSize c) c B
+
+theorem Uaux_irrel (prevU : OCode → Nat → Nat) (F : Nat) :
+    ∀ (d e : Nat) (c : OCode) (B : Nat),
+      codeSize c ≤ d → codeSize c ≤ e →
+      Uaux prevU F d c B = Uaux prevU F e c B := by
+  intro d
+  induction d with
+  | zero =>
+    intro e c B hd _
+    have := codeSize_pos c
+    omega
+  | succ d ih =>
+    intro e c B hd he
+    cases e with
+    | zero =>
+      have := codeSize_pos c
+      omega
+    | succ e =>
+      cases c with
+      | zero => rfl
+      | succ => rfl
+      | left => rfl
+      | right => rfl
+      | query => rfl
+      | pair cf cg =>
+        show Uaux prevU F d cf B + Uaux prevU F d cg B
+          = Uaux prevU F e cf B + Uaux prevU F e cg B
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        have hcge : codeSize cg ≤ e := by simp only [codeSize] at he; omega
+        rw [ih e cf B hcf hcfe, ih e cg B hcg hcge]
+      | comp cf cg =>
+        show Uaux prevU F d cg B + Uaux prevU F d cf (max B (vBoundU F cg B))
+          = Uaux prevU F e cg B + Uaux prevU F e cf (max B (vBoundU F cg B))
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        have hcge : codeSize cg ≤ e := by simp only [codeSize] at he; omega
+        rw [ih e cg B hcg hcge, ih e cf _ hcf hcfe]
+      | prec cf cg =>
+        show Uprec (Uaux prevU F d)
+            (prevU (.prec cf cg) (Nat.pair (Nat.sqrt B) (Nat.sqrt B)))
+            F cf cg (Nat.sqrt B) (Nat.sqrt B)
+          = Uprec (Uaux prevU F e)
+            (prevU (.prec cf cg) (Nat.pair (Nat.sqrt B) (Nat.sqrt B)))
+            F cf cg (Nat.sqrt B) (Nat.sqrt B)
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        have hcge : codeSize cg ≤ e := by simp only [codeSize] at he; omega
+        exact Uprec_congr _ F cf cg (Nat.sqrt B)
+          (fun y => ih e cf y hcf hcfe) (fun y => ih e cg y hcg hcge) (Nat.sqrt B)
+      | rfind' cf =>
+        show (Nat.sqrt F + 2) * max
+            (ΨU2 cf (max F (Nat.pair (Nat.sqrt B) (Nat.sqrt B + Nat.sqrt F))))
+            (Uaux prevU F d cf (Nat.pair (Nat.sqrt B) (Nat.sqrt B + Nat.sqrt F)))
+          = (Nat.sqrt F + 2) * max
+            (ΨU2 cf (max F (Nat.pair (Nat.sqrt B) (Nat.sqrt B + Nat.sqrt F))))
+            (Uaux prevU F e cf (Nat.pair (Nat.sqrt B) (Nat.sqrt B + Nat.sqrt F)))
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        rw [ih e cf _ hcf hcfe]
+
+theorem Uaux_eq (F d : Nat) (c : OCode) (B : Nat) (h : codeSize c ≤ d) :
+    Uaux (U F) (F + 1) d c B = U (F + 1) c B :=
+  Uaux_irrel (U F) (F + 1) d (codeSize c) c B h (Nat.le_refl _)
+
+theorem U_pair_eq (cf cg : OCode) (F B : Nat) :
+    U (F + 1) (.pair cf cg) B = U (F + 1) cf B + U (F + 1) cg B := by
+  have h1 : U (F + 1) (.pair cf cg) B
+      = Uaux (U F) (F + 1) (codeSize cf + codeSize cg + 1) (.pair cf cg) B :=
+    (Uaux_eq F _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  show Uaux (U F) (F + 1) (codeSize cf + codeSize cg) cf B
+      + Uaux (U F) (F + 1) (codeSize cf + codeSize cg) cg B = _
+  rw [Uaux_eq F _ _ _ (by omega), Uaux_eq F _ _ _ (by omega)]
+
+theorem U_comp_eq (cf cg : OCode) (F B : Nat) :
+    U (F + 1) (.comp cf cg) B
+      = U (F + 1) cg B + U (F + 1) cf (max B (vBoundU (F + 1) cg B)) := by
+  have h1 : U (F + 1) (.comp cf cg) B
+      = Uaux (U F) (F + 1) (codeSize cf + codeSize cg + 1) (.comp cf cg) B :=
+    (Uaux_eq F _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  show Uaux (U F) (F + 1) (codeSize cf + codeSize cg) cg B
+      + Uaux (U F) (F + 1) (codeSize cf + codeSize cg) cf (max B (vBoundU (F + 1) cg B)) = _
+  rw [Uaux_eq F _ _ _ (by omega), Uaux_eq F _ _ _ (by omega)]
+
+theorem U_rfind_eq (cf : OCode) (F B : Nat) :
+    U (F + 1) (.rfind' cf) B = (Nat.sqrt (F + 1) + 2) * max
+      (ΨU2 cf (max (F + 1) (Nat.pair (Nat.sqrt B) (Nat.sqrt B + Nat.sqrt (F + 1)))))
+      (U (F + 1) cf (Nat.pair (Nat.sqrt B) (Nat.sqrt B + Nat.sqrt (F + 1)))) := by
+  have h1 : U (F + 1) (.rfind' cf) B
+      = Uaux (U F) (F + 1) (codeSize cf + 1) (.rfind' cf) B :=
+    (Uaux_eq F _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  show (Nat.sqrt (F + 1) + 2) * max
+      (ΨU2 cf (max (F + 1) (Nat.pair (Nat.sqrt B) (Nat.sqrt B + Nat.sqrt (F + 1)))))
+      (Uaux (U F) (F + 1) (codeSize cf) cf (Nat.pair (Nat.sqrt B) (Nat.sqrt B + Nat.sqrt (F + 1)))) = _
+  rw [Uaux_eq F _ _ _ (Nat.le_refl _)]
+
+theorem U_prec_eq (cf cg : OCode) (F B : Nat) :
+    U (F + 1) (.prec cf cg) B
+      = Uprec (U (F + 1))
+          (U F (.prec cf cg) (Nat.pair (Nat.sqrt B) (Nat.sqrt B)))
+          (F + 1) cf cg (Nat.sqrt B) (Nat.sqrt B) := by
+  have h1 : U (F + 1) (.prec cf cg) B
+      = Uaux (U F) (F + 1) (codeSize cf + codeSize cg + 1) (.prec cf cg) B :=
+    (Uaux_eq F _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  show Uprec (Uaux (U F) (F + 1) (codeSize cf + codeSize cg))
+      (U F (.prec cf cg) (Nat.pair (Nat.sqrt B) (Nat.sqrt B)))
+      (F + 1) cf cg (Nat.sqrt B) (Nat.sqrt B) = _
+  exact Uprec_congr _ (F + 1) cf cg (Nat.sqrt B)
+    (fun y => Uaux_eq F _ cf y (by omega)) (fun y => Uaux_eq F _ cg y (by omega))
+    (Nat.sqrt B)
+
+theorem U_query_succ : ∀ (F B : Nat), U (F + 1) .query B = 1 :=
+  fun F B => rfl
+
+theorem Uprec_mono {U : OCode → Nat → Nat} (hU : ∀ c, Monotone (U c))
+    (F : Nat) (cf cg : OCode) :
+    ∀ (prevCap prevCap' aB aB' m m' : Nat), prevCap ≤ prevCap' → aB ≤ aB' →
+      m ≤ m' → Uprec U prevCap F cf cg aB m ≤ Uprec U prevCap' F cf cg aB' m' := by
+  intro prevCap prevCap' aB aB' m
+  induction m generalizing prevCap prevCap' aB aB' with
+  | zero =>
+    intro m' hprev ha _
+    show U cf aB ≤ Uprec U prevCap' F cf cg aB' m'
+    cases m' with
+    | zero => exact hU cf ha
+    | succ m'' =>
+      show U cf aB ≤ (m'' + 2) * U cf aB'
+        + EBSumOfC (fun j => U cg (Nat.pair aB' (Nat.pair j
+            (max (Nat.pair aB' j) (vBoundU F (.prec cf cg) (Nat.pair aB' j)))))) m''
+        + max prevCap' (Uprec U prevCap' F cf cg aB' m'')
+      have hle1 : U cf aB' ≤ (m'' + 2) * U cf aB' := by
+        conv_lhs => rw [← one_mul (U cf aB')]
+        exact Nat.mul_le_mul_right _ (by omega)
+      refine le_trans (le_trans (hU cf ha) hle1) ?_
+      exact le_trans (Nat.le_add_right _ _) (Nat.le_add_right _ _)
+  | succ m ihm =>
+    intro m' hprev ha hm
+    cases m' with
+    | zero => omega
+    | succ m'' =>
+      have hmm : m ≤ m'' := by omega
+      show (m + 2) * U cf aB
+          + EBSumOfC (fun j => U cg (Nat.pair aB (Nat.pair j
+              (max (Nat.pair aB j) (vBoundU F (.prec cf cg) (Nat.pair aB j)))))) m
+          + max prevCap (Uprec U prevCap F cf cg aB m)
+        ≤ (m'' + 2) * U cf aB'
+          + EBSumOfC (fun j => U cg (Nat.pair aB' (Nat.pair j
+              (max (Nat.pair aB' j) (vBoundU F (.prec cf cg) (Nat.pair aB' j)))))) m''
+          + max prevCap' (Uprec U prevCap' F cf cg aB' m'')
+      refine Nat.add_le_add (Nat.add_le_add ?_ ?_) ?_
+      · exact Nat.mul_le_mul (by omega) (hU cf ha)
+      · refine le_trans (EBSumOfC_mono_B hmm) (EBSumOfC_mono_f (fun j => ?_) m'')
+        exact hU cg (pair_mono_local ha (pair_mono_local le_rfl
+          (max_le_max (pair_mono_local ha le_rfl)
+            ((vBoundU_mono F (.prec cf cg)) (pair_mono_local ha le_rfl)))))
+      · exact max_le_max hprev (ihm prevCap prevCap' aB aB' m'' hprev ha hmm)
+
+theorem Uaux_mono_B (prevU : OCode → Nat → Nat) (F : Nat)
+    (hprev : ∀ c, Monotone (prevU c)) :
+    ∀ (d : Nat) (c : OCode) (B B' : Nat), B ≤ B' →
+      Uaux prevU F d c B ≤ Uaux prevU F d c B' := by
+  intro d
+  induction d with
+  | zero =>
+    intro c B B' _
+    exact Nat.zero_le _
+  | succ d ih =>
+    intro c B B' hBB
+    have hsqrt : Nat.sqrt B ≤ Nat.sqrt B' := Nat.sqrt_le_sqrt hBB
+    cases c with
+    | zero => exact le_rfl
+    | succ => exact le_rfl
+    | left => exact le_rfl
+    | right => exact le_rfl
+    | query => exact le_rfl
+    | pair cf cg =>
+      show Uaux prevU F d cf B + Uaux prevU F d cg B
+        ≤ Uaux prevU F d cf B' + Uaux prevU F d cg B'
+      exact Nat.add_le_add (ih cf B B' hBB) (ih cg B B' hBB)
+    | comp cf cg =>
+      show Uaux prevU F d cg B + Uaux prevU F d cf (max B (vBoundU F cg B))
+        ≤ Uaux prevU F d cg B' + Uaux prevU F d cf (max B' (vBoundU F cg B'))
+      exact Nat.add_le_add (ih cg B B' hBB)
+        (ih cf _ _ (max_le_max hBB ((vBoundU_mono F cg) hBB)))
+    | prec cf cg =>
+      show Uprec (Uaux prevU F d)
+            (prevU (.prec cf cg) (Nat.pair (Nat.sqrt B) (Nat.sqrt B)))
+            F cf cg (Nat.sqrt B) (Nat.sqrt B)
+        ≤ Uprec (Uaux prevU F d)
+            (prevU (.prec cf cg) (Nat.pair (Nat.sqrt B') (Nat.sqrt B')))
+            F cf cg (Nat.sqrt B') (Nat.sqrt B')
+      exact Uprec_mono (fun c => fun B B' h => ih c B B' h) F cf cg _ _ _ _ _ _
+        (hprev (.prec cf cg) (pair_mono_local hsqrt hsqrt)) hsqrt hsqrt
+    | rfind' cf =>
+      show (Nat.sqrt F + 2) * max
+            (ΨU2 cf (max F (Nat.pair (Nat.sqrt B) (Nat.sqrt B + Nat.sqrt F))))
+            (Uaux prevU F d cf (Nat.pair (Nat.sqrt B) (Nat.sqrt B + Nat.sqrt F)))
+        ≤ (Nat.sqrt F + 2) * max
+            (ΨU2 cf (max F (Nat.pair (Nat.sqrt B') (Nat.sqrt B' + Nat.sqrt F))))
+            (Uaux prevU F d cf (Nat.pair (Nat.sqrt B') (Nat.sqrt B' + Nat.sqrt F)))
+      refine Nat.mul_le_mul_left _ (max_le_max ?_ ?_)
+      · exact ΨU2_mono_le (max_le_max le_rfl
+          (pair_mono_local hsqrt (Nat.add_le_add_right hsqrt _))) cf
+      · exact ih cf _ _ (pair_mono_local hsqrt (Nat.add_le_add_right hsqrt _))
+
+theorem U_mono_B : ∀ (F : Nat) (c : OCode), Monotone (U F c) := by
+  intro F
+  induction F with
+  | zero =>
+    intro c B B' hBB
+    show Uaux (fun _ _ => 0) 0 (codeSize c) c B
+      ≤ Uaux (fun _ _ => 0) 0 (codeSize c) c B'
+    exact Uaux_mono_B (fun _ _ => 0) 0
+      (fun c B B' _ => le_rfl) (codeSize c) c B B' hBB
+  | succ F ihF =>
+    intro c B B' hBB
+    show Uaux (U F) (F + 1) (codeSize c) c B
+      ≤ Uaux (U F) (F + 1) (codeSize c) c B'
+    exact Uaux_mono_B (U F) (F + 1) ihF (codeSize c) c B B' hBB
+
 #print axioms ΨU3m2_precChain_nest_lt_altQ
 
 end BothCollapseShadow
