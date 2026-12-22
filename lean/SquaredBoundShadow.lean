@@ -14400,4 +14400,250 @@ theorem hitBound2_pair_layerK {k1 k2 : Nat} {cf1 cf2 : OCode}
 #print axioms pair_hit_bound_layerK
 #print axioms hitBound2_pair_layerK
 
+/-! ## Shifted-coordinate pullback + comp-outer composed form (sqbound_36 S1)
+
+PHASE 2 fill-in. `shiftCoords k pref p`: coordinate paths
+on the current input `w` equivalent to
+`pathVal p (pathVal pref w + k) = 0` under interior
+regimes along `p` (`none` = unsatisfiable terminal
+`current + k = 0` with `k >= 1`). Recursion on `p`:
+`true` accumulates the shift (`pref ++ [true]`),
+`false` unshifts (second coordinate of the interior
+shifted point is unshifted, giving one appended path).
+`pathVal_add_iff_shiftCoords`: the iff, given interior
+inequalities at every prefix of `pref ++ p`.
+`compOuterCoords coreCg coreF k`: composed coordinates
+for `eVal (comp cg f)` (cg stripped to `coreCg` with
+shift `k`, f stripped to `coreF`), with the
+unsatisfiable case encoded by the empty path.
+`eVal_comp_outer_A`: in the doubly-interior regime
+(`a + k1 < t`, interior inequalities for the composed
+shift at `w = eVal coreF (pair (a+k1) t)`), vanishing of
+`comp cg f` at `pair a t` is vanishing of all composed
+coordinates at `pair (a+k1) t`. Lengths:
+`shiftCoords_length`, `compOuterCoords_length_le`. -/
+
+theorem pathVal_append_gen : ∀ (pref q : List Bool) (w : Nat),
+    pathVal (pref ++ q) w = pathVal q (pathVal pref w) := by
+  intro pref q
+  induction q generalizing pref with
+  | nil =>
+    intro w
+    simp [pathVal]
+  | cons b q ih =>
+    intro w
+    have h1 : pref ++ b :: q = (pref ++ [b]) ++ q := by
+      simp [List.append_assoc]
+    rw [h1, ih (pref ++ [b]) w, pathVal_append pref b w]
+    rfl
+
+def shiftCoords : Nat → List Bool → List Bool →
+    Option (List (List Bool))
+  | k, pref, [] => if k = 0 then some [pref] else none
+  | k, pref, true :: q => shiftCoords k (pref ++ [true]) q
+  | _, pref, false :: q => some [pref ++ false :: q]
+
+theorem shiftCoords_length : ∀ (k : Nat) (pref p : List Bool)
+    (sc : List (List Bool)), shiftCoords k pref p = some sc →
+    ∀ r ∈ sc, r.length ≤ pref.length + p.length := by
+  intro k pref p
+  induction p generalizing pref with
+  | nil =>
+    intro sc hsc r hr
+    by_cases hk : k = 0
+    · simp [shiftCoords, hk] at hsc
+      rw [← hsc] at hr
+      simp only [List.mem_singleton] at hr
+      rw [hr]
+      simp
+    · simp [shiftCoords, hk] at hsc
+  | cons b q ih =>
+    intro sc hsc r hr
+    cases b with
+    | true =>
+      have h := ih (pref ++ [true]) sc hsc r hr
+      simp only [List.length_append, List.length_cons,
+        List.length_singleton] at h ⊢
+      omega
+    | false =>
+      simp only [shiftCoords] at hsc
+      rw [← hsc] at hr
+      simp only [List.mem_singleton] at hr
+      rw [hr]
+      simp [List.length_append]
+
+theorem pathVal_add_iff_shiftCoords : ∀ (p : List Bool) (k : Nat)
+    (pref : List Bool) (w : Nat),
+    (∀ (u sfx : List Bool), u ++ sfx = pref ++ p →
+      pathVal (u ++ [true]) w + k < pathVal (u ++ [false]) w) →
+    (pathVal p (pathVal pref w + k) = 0 ↔
+      ∃ sc, shiftCoords k pref p = some sc
+        ∧ ∀ r ∈ sc, pathVal r w = 0) := by
+  intro p
+  induction p with
+  | nil =>
+    intro k pref w _
+    by_cases hk : k = 0
+    · subst hk
+      simp [shiftCoords, pathVal]
+    · have hne : pathVal pref w + k ≠ 0 := by omega
+      simp [shiftCoords, hk, pathVal, hne]
+  | cons b q ih =>
+    intro k pref w hint
+    have h0 : pathVal (pref ++ [true]) w + k
+        < pathVal (pref ++ [false]) w :=
+      hint pref (b :: q) rfl
+    have hfst : (pathVal pref w).unpair.1
+        = pathVal (pref ++ [true]) w := by
+      rw [pathVal_append]
+      rfl
+    have hsnd : (pathVal pref w).unpair.2
+        = pathVal (pref ++ [false]) w := by
+      rw [pathVal_append]
+      rfl
+    have hpair : pathVal pref w + k
+        = Nat.pair (pathVal (pref ++ [true]) w + k)
+            (pathVal (pref ++ [false]) w) := by
+      have h1 : Nat.pair (pathVal pref w).unpair.1
+          (pathVal pref w).unpair.2 + k
+          = Nat.pair ((pathVal pref w).unpair.1 + k)
+              (pathVal pref w).unpair.2 :=
+        pair_add_interior k _ _ (by rwa [hfst, hsnd] at h0 ⊢; exact h0)
+      rwa [Nat.pair_unpair, hfst, hsnd] at h1 ⊢
+    cases b with
+    | true =>
+      have hL : pathVal (true :: q) (pathVal pref w + k)
+          = pathVal q (pathVal (pref ++ [true]) w + k) := by
+        rw [hpair]
+        simp [pathVal, Nat.unpair_pair]
+      rw [hL]
+      have hint' : ∀ (u sfx : List Bool),
+          u ++ sfx = (pref ++ [true]) ++ q →
+          pathVal (u ++ [true]) w + k < pathVal (u ++ [false]) w := by
+        intro u sfx hu
+        apply hint u sfx
+        rw [hu]
+        simp [List.append_assoc]
+      exact ih k (pref ++ [true]) w hint'
+    | false =>
+      have hL : pathVal (false :: q) (pathVal pref w + k)
+          = pathVal (pref ++ false :: q) w := by
+        rw [hpair, pathVal_append_gen (pref ++ [false]) q w]
+        simp [pathVal, Nat.unpair_pair, pathVal_append]
+      rw [hL]
+      constructor
+      · intro h
+        exact ⟨[pref ++ false :: q], rfl, fun r hr => by
+          simp only [List.mem_singleton] at hr
+          rw [hr]
+          exact h⟩
+      · rintro ⟨sc, hsc, hr⟩
+        simp only [shiftCoords] at hsc
+        rw [← hsc] at hr
+        exact hr _ (by simp)
+
+def compOuterCoords (coreCg coreF : OCode) (k : Nat) :
+    List (List Bool) :=
+  (zeroCoords coreCg).flatMap (fun p =>
+    match shiftCoords k [] p with
+    | some sc => sc.flatMap (pullZ coreF)
+    | none => [[]])
+
+theorem compOuterCoords_length_le {coreCg coreF : OCode} {k : Nat}
+    {q : List Bool} (hq : q ∈ compOuterCoords coreCg coreF k) :
+    q.length ≤ coordDepth coreCg + coordDepth coreF := by
+  rw [compOuterCoords] at hq
+  obtain ⟨p, hp, hq⟩ := List.mem_flatMap.mp hq
+  have hp1 : p.length ≤ coordDepth coreCg :=
+    zeroCoords_length_le coreCg p hp
+  cases hsc : shiftCoords k [] p with
+  | none =>
+    simp only [List.mem_singleton] at hq
+    rw [hq]
+    simp
+  | some sc =>
+    obtain ⟨r, hr, hqr⟩ := List.mem_flatMap.mp hq
+    have hr1 : r.length ≤ p.length := by
+      have h := shiftCoords_length k [] p sc hsc r hr
+      simpa using h
+    have h2 := pullZ_length_le coreF r q hqr
+    omega
+
+theorem eVal_comp_outer_A {cg f : OCode} {k1 k2 a t : Nat}
+    (hlcg : SuccLayerK k2 cg) (hlf : SuccLayerK k1 f)
+    (hre : a + k1 < t)
+    (hint : ∀ p ∈ zeroCoords (stripSucc k2 cg),
+      ∀ (u sfx : List Bool), u ++ sfx = p →
+        pathVal (u ++ [true])
+            (eVal (stripSucc k1 f) (Nat.pair (a + k1) t)) + k2
+          < pathVal (u ++ [false])
+            (eVal (stripSucc k1 f) (Nat.pair (a + k1) t))) :
+    eVal (.comp cg f) (Nat.pair a t) = 0 ↔
+      ∀ q ∈ compOuterCoords (stripSucc k2 cg) (stripSucc k1 f) k2,
+        pathVal q (Nat.pair (a + k1) t) = 0 := by
+  have hc1 : plainB (stripSucc k1 f) = true :=
+    SuccLayerK_plain_core k1 f hlf
+  have hc2 : plainB (stripSucc k2 cg) = true :=
+    SuccLayerK_plain_core k2 cg hlcg
+  have hshift : Nat.pair a t + k1 = Nat.pair (a + k1) t :=
+    pair_add_interior k1 a t hre
+  have hmain : eVal (.comp cg f) (Nat.pair a t) = 0 ↔
+      ∀ p ∈ zeroCoords (stripSucc k2 cg),
+        pathVal p (eVal (stripSucc k1 f) (Nat.pair (a + k1) t) + k2) = 0 := by
+    show eVal cg (eVal f (Nat.pair a t)) = 0 ↔ _
+    rw [eVal_stripSucc k2 cg hlcg, eVal_stripSucc k1 f hlf (Nat.pair a t),
+      hshift]
+    exact eVal_eq_zero_iff_zeroCoords _ hc2 _
+  rw [hmain]
+  constructor
+  · intro h q hq
+    rw [compOuterCoords] at hq
+    obtain ⟨p, hp, hq⟩ := List.mem_flatMap.mp hq
+    cases hsc : shiftCoords k2 [] p with
+    | none =>
+      exfalso
+      obtain ⟨sc, hsc2, -⟩ :=
+        (pathVal_add_iff_shiftCoords p k2 []
+          (eVal (stripSucc k1 f) (Nat.pair (a + k1) t))
+          (hint p hp)).mp (h p hp)
+      rw [hsc] at hsc2
+      exact Option.noConfusion hsc2
+    | some sc =>
+      have hiff := (pathVal_add_iff_shiftCoords p k2 []
+        (eVal (stripSucc k1 f) (Nat.pair (a + k1) t))
+        (hint p hp)).mp (h p hp)
+      obtain ⟨sc', hsc', hr⟩ := hiff
+      rw [hsc] at hsc'
+      obtain rfl : sc' = sc := Option.some.inj hsc'
+      obtain ⟨r, hrsc, hqr⟩ := List.mem_flatMap.mp hq
+      exact (pullZ_correct _ hc1 r _).mp (hr r hrsc) q hqr
+  · intro h p hp
+    cases hsc : shiftCoords k2 [] p with
+    | none =>
+      exfalso
+      have hmem : [] ∈ compOuterCoords (stripSucc k2 cg)
+          (stripSucc k1 f) k2 := by
+        rw [compOuterCoords]
+        exact List.mem_flatMap.mpr ⟨p, hp, by rw [hsc]; simp⟩
+      have hh := h [] hmem
+      simp only [pathVal] at hh
+      obtain ⟨-, h2⟩ := pair_eq_zero_iff.mp hh
+      omega
+    | some sc =>
+      apply (pathVal_add_iff_shiftCoords p k2 []
+        (eVal (stripSucc k1 f) (Nat.pair (a + k1) t))
+        (hint p hp)).mpr
+      refine ⟨sc, hsc, fun r hrsc => ?_⟩
+      apply (pullZ_correct _ hc1 r _).mpr
+      intro q hqr
+      apply h
+      rw [compOuterCoords]
+      exact List.mem_flatMap.mpr ⟨p, hp, by
+        rw [hsc]
+        exact List.mem_flatMap.mpr ⟨r, hrsc, hqr⟩⟩
+
+#print axioms pathVal_add_iff_shiftCoords
+#print axioms eVal_comp_outer_A
+#print axioms compOuterCoords_length_le
+
 end SquaredBoundShadow
