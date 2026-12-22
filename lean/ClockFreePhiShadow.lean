@@ -9401,6 +9401,78 @@ theorem sharp_satCode_odd_input : ∀ s, 2 ≤ s →
 #print axioms sharp_satCode_ge_altQ
 #print axioms sharp_satCode_odd_input
 
+
+/-! ## Comp reverse domination: depth family (loop_clockfreephi_13b)
+
+Loop_11 refuted `PhiCompEnv ≤ C * Phi` at `.comp .succ .succ`
+for every C.  This increment generalizes to a depth family of
+straight codes where min-form Phi is identically 0 at every
+depth (PhiStep on straight code is 0 for any prev), so the
+ratio PhiCompEnv/Phi is infinite at every depth — no explicit
+C' in (codeSize, F) can work, erank/rank exponent analysis
+notwithstanding.  The d = 0 instance also succeeds as an
+evaluation, refuting the reverse even restricted to
+successful trajectories. -/
+
+def straightNest : Nat → OCode
+  | 0 => .succ
+  | d + 1 => .comp (straightNest d) .succ
+
+theorem PhiStep_straightNest : ∀ (d : Nat) (prev : OCode → Nat → Nat)
+    (F x : Nat), PhiStep prev F (straightNest d) x = 0 := by
+  intro d
+  induction d with
+  | zero => intro prev F x; rfl
+  | succ d ih =>
+    intro prev F x
+    show PhiStep prev F (.comp (straightNest d) .succ) x = 0
+    rw [PhiStep_comp, ih]
+    rfl
+
+theorem Phi_comp_straightNest_succ : ∀ (d F x : Nat),
+    Phi F (.comp (straightNest d) .succ) x = 0 := by
+  intro d F x
+  have hRec : PhiRec F (.comp (straightNest d) .succ) x = 0 := by
+    cases F with
+    | zero => rfl
+    | succ F =>
+      rw [PhiRec_succ, PhiStep_comp, PhiStep_straightNest]
+      rfl
+  unfold Phi
+  rw [hRec]
+  simp
+
+/-- Reverse comp domination fails for every C' at every depth
+of the straightNest family: Phi is 0 while PhiCompEnv is
+positive (ratio infinite in depth). -/
+theorem not_PhiCompEnv_le_mul_Phi_straightNest (C d F x : Nat) :
+    ¬ PhiCompEnv F (straightNest d) .succ x
+      ≤ C * Phi F (.comp (straightNest d) .succ) x := by
+  rw [Phi_comp_straightNest_succ, Nat.mul_zero]
+  have hpos := PhiCompEnv_pos F (straightNest d) .succ x
+  omega
+
+/-- The d = 0 instance succeeds (fuel 3, input 0, output
+(2, 0) by kernel computation), so the reverse fails even
+restricted to successful trajectories. -/
+theorem comp_succ_succ_success :
+    OEvalnQ (fun _ => false) 3 (.comp .succ .succ) 0 = some (2, 0) := by
+  have h1 : OEvalnQ (fun _ => false) 3 .succ 0 = some (1, 0) := by
+    simp [OEvalnQ]
+  have h2 : OEvalnQ (fun _ => false) 3 .succ 1 = some (2, 0) := by
+    simp [OEvalnQ]
+  simp [OEvalnQ, h1, h2]
+
+theorem not_PhiCompEnv_le_mul_Phi_of_success (C : Nat)
+    (h : OEvalnQ (fun _ => false) 3 (.comp .succ .succ) 0 = some (2, 0)) :
+    ¬ PhiCompEnv 3 .succ .succ 0
+      ≤ C * Phi 3 (.comp .succ .succ) 0 :=
+  not_PhiCompEnv_le_mul_Phi_succ_succ C 3 0
+
+#print axioms Phi_comp_straightNest_succ
+#print axioms not_PhiCompEnv_le_mul_Phi_straightNest
+#print axioms comp_succ_succ_success
+
 #print axioms eval_empty_le_PhiAssembly
 #print axioms tmCost_empty_le_PhiAssembly
 
