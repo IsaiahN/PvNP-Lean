@@ -10354,6 +10354,13 @@ def depPV2f : Nat → OCode → List Bool → List Bool → Bool
   | f + 1, .comp a b, q, p => depThroughPVf f q a b p
   | _ + 1, .prec _ _, _, _ => false
   | _ + 1, .rfind' _, _, _ => false
+termination_by fuel g _ _ => fuel * (wgt g + 1) + wgt g
+decreasing_by all_goals (simp only [wgt]; first
+  | nlinarith [Nat.zero_le f, Nat.zero_le (wgt a), Nat.zero_le (wgt b),
+      Nat.zero_le (wgt h)]
+  | nlinarith [Nat.zero_le f, Nat.zero_le (wgt a), Nat.zero_le (wgt b)]
+  | nlinarith [Nat.zero_le f, Nat.zero_le (wgt a)]
+  | nlinarith [Nat.zero_le f])
 /-- `depThroughPVf fuel q f h p`: `pathVal q (eVal f
 (eVal h z))` depends on coordinate `pathVal p z`. -/
 def depThroughPVf : Nat → List Bool → OCode → OCode → List Bool → Bool
@@ -10369,9 +10376,16 @@ def depThroughPVf : Nat → List Bool → OCode → OCode → List Bool → Bool
       depThroughPVf f [] a h p || depThroughPVf f [] b h p
   | f + 1, true :: q, .pair a b, h, p => depThroughPVf f q a h p
   | f + 1, false :: q, .pair a b, h, p => depThroughPVf f q b h p
-  | f + 1, q, .comp a b, h, p => depThroughPVf f q a (.comp b h) p
+  | f + 1, q, .comp a b, h, p => depThroughPVf (f + 1) q a (.comp b h) p
   | _ + 1, _, .prec _ _, _, _ => false
   | _ + 1, _, .rfind' _, _, _ => false
+termination_by fuel _ f h _ => fuel * (wgt f + wgt h + 1) + wgt f
+decreasing_by all_goals (simp only [wgt]; first
+  | nlinarith [Nat.zero_le f, Nat.zero_le (wgt a), Nat.zero_le (wgt b),
+      Nat.zero_le (wgt h)]
+  | nlinarith [Nat.zero_le f, Nat.zero_le (wgt a), Nat.zero_le (wgt b)]
+  | nlinarith [Nat.zero_le f, Nat.zero_le (wgt a)]
+  | nlinarith [Nat.zero_le f])
 end
 
 /-- Number of `comp` nodes (charged in determination
@@ -10390,18 +10404,18 @@ def compCount : OCode → Nat
 
 /-- Depth-sensitive dependency of the empty value:
 `depB2 cf p` at the determination fuel bound
-`wgt cf + 3 * compCount cf` (proved in the next section). -/
+`wgt cf + compCount cf` (proved in the next section). -/
 def depB2 (cf : OCode) (p : List Bool) : Bool :=
-  depPV2f (wgt cf + 3 * compCount cf) cf [] p
+  depPV2f (wgt cf + compCount cf) cf [] p
 
 theorem depB2_comp_right_right :
     depB2 (.comp .right .right) [false, false] = true := by
-  decide
+  simp [depB2, depPV2f, depThroughPVf, wgt, compCount]
 
 theorem depB2_comp_left_comp_right_right :
     depB2 (.comp .left (.comp .right .right)) [false, false, true]
       = true := by
-  decide
+  simp [depB2, depPV2f, depThroughPVf, wgt, compCount]
 
 /-- Fuel monotonicity of the refined dependency predicates
 (mutual, by fuel induction; more fuel only unfolds more). -/
@@ -10454,11 +10468,13 @@ theorem depPV2f_and_depThroughPVf_mono : ∀ fuel : Nat,
         exact ih2 q a b p hh
       | prec a b => simp [depPV2f] at hh
       | rfind' a => simp [depPV2f] at hh
-    · intro q f h p hh
-      cases f with
-      | zero => simp [depThroughPVf] at hh
-      | query => simp [depThroughPVf] at hh
+    · intro q f h p
+      induction f generalizing q h with
+      | zero =>
+        intro hh
+        simp [depThroughPVf] at hh
       | succ =>
+        intro hh
         cases q with
         | nil =>
           simp only [depThroughPVf] at hh ⊢
@@ -10469,12 +10485,18 @@ theorem depPV2f_and_depThroughPVf_mono : ∀ fuel : Nat,
           · simp [ih1 h [true] p hf]
           · simp [ih1 h [false] p hg]
       | left =>
+        intro hh
         simp only [depThroughPVf] at hh ⊢
         exact ih1 h (true :: q) p hh
       | right =>
+        intro hh
         simp only [depThroughPVf] at hh ⊢
         exact ih1 h (false :: q) p hh
-      | pair f1 f2 =>
+      | query =>
+        intro hh
+        simp [depThroughPVf] at hh
+      | pair f1 f2 ihf1 ihf2 =>
+        intro hh
         cases q with
         | nil =>
           simp only [depThroughPVf] at hh ⊢
@@ -10489,11 +10511,16 @@ theorem depPV2f_and_depThroughPVf_mono : ∀ fuel : Nat,
           | true =>
             simp only [depThroughPVf] at hh ⊢
             exact ih2 q' f1 h p hh
-      | comp f1 f2 =>
+      | comp f1 f2 ihf1 ihf2 =>
+        intro hh
         simp only [depThroughPVf] at hh ⊢
-        exact ih2 q f1 (.comp f2 h) p hh
-      | prec f1 f2 => simp [depThroughPVf] at hh
-      | rfind' f => simp [depThroughPVf] at hh
+        exact ihf1 q (.comp f2 h) hh
+      | prec f1 f2 _ _ =>
+        intro hh
+        simp [depThroughPVf] at hh
+      | rfind' f _ =>
+        intro hh
+        simp [depThroughPVf] at hh
 
 #print axioms depB2_comp_right_right
 #print axioms depB2_comp_left_comp_right_right
