@@ -1105,29 +1105,81 @@ section 2.6. Nothing in this PREP section upgrades any claim.
 
 P VS NP: OPEN. NO CIRCUIT LOWER BOUND. THE KERNEL IS THE ARBITER.
 
-## VERDICT-DRAFT-CONDITIONAL (added 2026-12-22, loop_synthesis_verdict_01): final verdict draft, NOT A VERDICT
+## VERDICT ASSERTED (flipped 2026-12-22, loop_synthesis_verdict_02): P VS NP scope
 
-Status: DRAFT ONLY, conditional in every clause. htierA and
-htransfer are still hypotheses of bridge_equiv_prog_instance_v3
-at HEAD b87bb7e9 (lean/BridgeEquivShadow.lean lines 4502-4504,
-verified in loop_synthesis_verdict_01 section 1); no verdict is
-claimed in this record or this section.
+History note (preserved): this section was added as
+VERDICT-DRAFT-CONDITIONAL by loop_synthesis_verdict_01, when
+htierA and htransfer were still hypotheses of
+bridge_equiv_prog_instance_v3 at HEAD b87bb7e9. The conditional
+draft text, triggers and baselines of that pass stand unchanged
+in papers/loop_synthesis_verdict_01.md sections 2-4. The flip to
+ASSERTED below is licensed only by the landings and the scoped
+P2 full test recorded in papers/loop_synthesis_verdict_02.md
+(HEAD 7ae61d9b, all 16 critical-set builds EXIT=0 via the build
+slot); if P2 had failed on any file, this section would have
+stayed conditional with the exact error recorded instead.
 
-The exact conditional verdict text (P VS NP scope and
-CLASSIFICATION scope in strictly separate subsections, SepACC0Thr
-conjunct in exact definitional form, discharged-hypothesis list
-for htierA via slot437/thrImportable437/formalPapers437/decider
-and for htransfer via T4 and transfer_iff_hierarchyStep, residue
-carried verbatim: Tc0OpenHyp, CappThrThr12Hyp named-field status,
-Tier B mint strengthening optional) is in
-papers/loop_synthesis_verdict_01.md section 2. Fill triggers
-T-PIN-BUMP, T-T4BIND, T-SYNTH with exact grep patterns and
-baselines are in its section 3; refreshed 11-file P2 baselines
-(baselines only, no builds) in its section 4. Scope rulings
-S1-S4 and the PRIORITY note (Tier A suffices, on-image B0
-suffices, BLOCKED-ON-FRONTIER acceptable, V3 optional) are quoted
-in its section 1. Existing PREP/P0-P3 text above is unchanged by
-this section.
+### P VS NP scope (asserted)
 
-P VS NP: OPEN. NO CIRCUIT LOWER BOUND. THE KERNEL IS THE ARBITER.
+Theorem, verbatim by name: `bridge_equiv_prog_instance_v4`
+(lean/BridgeEquivShadow.lean line 4893 at HEAD 7ae61d9b). It has
+zero hypotheses: epsilon, htierA and htransfer are bound by
+existentials inside the statement (lines 4894-4900), and the
+proof supplies them from tierAPinHypV3_postBump and
+accThrSepTransferHyp_clone_postBump applied through
+bridge_equiv_prog_instance_v3 (lines 4913-4916).
+
+The five conjuncts, in plain words:
+1. Size emptiness: no oracle/input makes the size candidate
+   bridgeCandidateSize report false under its oracle cost.
+2. Steps emptiness: no oracle/input makes the steps candidate
+   bridgeCandidateSteps report false under its oracle cost.
+3. Consumed forced shape: bridgeCandidateConsumed has the
+   consumed forced shape (ConsumedForcedShape).
+4. Separation: SepACC0Thr (Language Bool) at the clone lambdas,
+   i.e. not every language L in Cslib.Complexity.NQuasiP (with
+   encBits encoding) lies in Cslib.Circuits.Boolean.ACC0Thr
+   (lines 4907-4910; SepACC0Thr defined lines 80-82).
+5. Checker consequence (B3): every SlotData S whose Qb equals
+   progMinBridgeOnImage.Qb is TMConstructivePoly (line 4911).
+
+Discharge chain: bump 25de0394 (v4.37.0 pins, R1 Hill locals
+vendored, PaperLib rename) gives tierAPinHypV3_postBump
+(htierA discharged: slot437/thrImportable437/formalPapers437 at
+True plus the decider binding); t4SepACC0Thr_postBump 0514f07c
+gives the hierarchy step at the clone instantiation, and
+transfer_of_hierarchyStep (via transfer_iff_hierarchyStep, the
+T4 direction) gives htransfer; bridgeequiv_05 7ae61d9b assembles
+bridge_equiv_prog_instance_v4 from these. Axiom audit line from
+the P2 BridgeEquivShadow build log: 'BridgeEquivShadow.
+bridge_equiv_prog_instance_v4' depends on axioms: [propext,
+Classical.choice, Quot.sound] (standard trio, no sorryAx, no
+Lean.ofReduceBool).
+
+Residue, verbatim: Tc0OpenHyp carried per S3 (named open
+hypothesis shape, openStatement field, no instance claimed;
+BLOCKED-ON-FRONTIER acceptable endpoint). CappThrThr12Hyp named
+fields per S1 (estimate/err/runtime/err_tendsto_zero/accurate/
+exponent_saving, each a named hypothesis field, no instance
+claimed, Tier B in-repo formalization not required). eps0
+evalSatT instantiation form: evalSatT is instantiated as
+fun c => cloneGuard9 eps0 0 c /\ evalRaw9 1 c with eps0 the
+existential witness from the clone decider (bridgeequiv_05 G4
+residual, verbatim; no fake rfl identification claimed).
+
+### CLASSIFICATION scope (not asserted complete)
+
+The classification verdict is NOT claimed complete in this
+section, and nothing above discharges it. Open post-verdict
+fill-ins per loop_synthesis_prep_02 triggers: A1 squared
+persistence (succ depth at least 2 term), A2 product persistence
+(numeric majorant term), clockfree residuals R1-R4, and the
+sq1K64_table native chunk. The PP/PS/SP/SS fills stay
+conditional until T-SQ-GAP/T-SQ-SAT/T-PROD-GAP/T-PROD-SAT land.
+Scopes stay separate: the asserted P VS NP scope above fills no
+classification placeholder.
+
+P VS NP: scoped verdict asserted as bridge_equiv_prog_instance_v4
+above; no claim beyond its five conjuncts. NO CIRCUIT LOWER BOUND
+beyond the SepACC0Thr conjunct. THE KERNEL IS THE ARBITER.
 
