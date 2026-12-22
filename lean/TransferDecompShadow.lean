@@ -708,6 +708,291 @@ theorem classifyChecker_sim : classifyChecker .t7Sim = .formalization := rfl
 theorem classifyChecker_fuel : classifyChecker .t7Fuel = .formalization := rfl
 theorem classifyChecker_agree : classifyChecker .t7Agree = .formalization := rfl
 
+/-! ## 10. T7-sim formalization (loop_transfer_t7sim_01)
+
+Clone decider signature (quoted, clone `cslib-frontier-latest` rev
+4e305867, read-only): `exists_accThrSAT_decider`
+(ThrSAT.lean:761-771) gives, for every `m d : ℕ`, constants
+`0 < ε < δ < 1`, `0 < c₀`, and `decideSAT T S` with
+`ComputableInOWithOutput decideSAT (encAccThrCircuit 1) encBool T S`
+(ThrSAT.lean:765), correctness
+`decideSAT c = true ↔ ∃ x : BitString c.1, c.2.eval m x 0 = true`
+under `topDepth ≤ d` and the encoding-length guard, and the runtime
+bound. `ComputableInOWithOutput` is defined at
+ResourceBounds.lean:117-120 (`∃ c, ComputableInTimeAndSpace ... ∧
+∀ a, (encOut (f a)).length ≤ c * (S a + 1)`; machines have binary
+alphabet and finitely many states, ResourceBounds.lean:18-19). The
+machine interface is `MultiTapeMachine`
+(Machine.lean:156-162: `initial`, transition table `tr`);
+`initialConfig` is Machine.lean:170-174.
+
+Route decision. Route (a) via `TM2SimByOCode` (SlotIIAtom:4252-4261:
+`tm : Turing.BoolOracleFinTM2`, `enc : Cost → List (tm.Γ tm.k₀)`,
+halting `tm2Run ... = some cfg` with `cfg.1 = none` simulated at
+`q.eval (c.1 + c.2)` fuel on `Nat.pair c.1 c.2`, verdict
+`cfg.stk tm.k₁ = [z]`) does NOT match the clone directly: the clone
+machine is a general deterministic multi-tape machine (not
+`BoolOracleFinTM2`), its input encoding is `encAccThrCircuit 1`
+(not a `Cost`-indexed tape list), and its output is `encBool`
+(not a `[z]` output stack). Route (a) therefore needs a named
+clone→TM2 port field (stated below as `CloneToTM2Port`, OPEN); its
+conditional bridge `checker_runs_of_tm2_port` is discharged glue.
+Primary route taken: (b) direct simulation. The one-step fields of
+`CloneStepSimFields` are NAMED hypotheses (each is one clone
+transition fact: initial-config, one-step correspondence,
+halt/output reading, run completeness), not discharged; the
+induction lifting one step to a full run
+(`cloneRun_iterCodeRun`, `t7sim_runs_of_fields`) and the fuel
+composition (`t7fuel_poly_of_bounds`) are DISCHARGED conditional
+on those fields and on the named `IterateToSingleField`
+compilation field (OPEN). No simulation content is claimed
+unconditionally. -/
+
+/-- Abstract clone run: `k` iterations of the (deterministic)
+clone step function. The step-function form is the transition-table
+fact of Machine.lean:161-162 (`tr`) at the deterministic choice. -/
+def cloneRun {State : Type} (step : State → Option State) :
+    Nat → State → Option State
+  | 0, st => some st
+  | k + 1, st => (step st).bind (cloneRun step k)
+
+/-- One external OCode step-code evaluation (output code projected
+out), at fuel `B + x + 1`. -/
+def stepCodeRun (chkStep : OCode) (B x : Nat) : Option Nat :=
+  (OEvalnQ (fun _ => false) (B + x + 1) chkStep x).map Prod.fst
+
+/-- External iteration of the step code, `k` times. -/
+def iterCodeRun (chkStep : OCode) (B : Nat) : Nat → Nat → Option Nat
+  | 0, x => some x
+  | k + 1, x => (stepCodeRun chkStep B x).bind (iterCodeRun chkStep B k)
+
+/-- NAMED clone-step hypothesis fields for T7-sim route (b). Each
+field is one clone machine transition fact (quoted in the section
+docstring); NONE is discharged here:
+- `init_code`: initial configuration correspondence
+  (`initialConfig`, Machine.lean:170-174, over the `encInput`
+  encoding of ThrSAT.lean:765);
+- `step_code`: one-step simulation correspondence (transition
+  table `tr`, Machine.lean:161-162);
+- `halt_iff`: halted-state output reading (`encBool` output of
+  `ComputableInOWithOutput`, ResourceBounds.lean:117-120);
+- `run_exists`: halting completeness of the decider machine
+  (`ComputableInTimeAndSpace` computes `decideSAT`). -/
+structure CloneStepSimFields (CircT State : Type)
+    (decode : Cost → CircT) (encInput : CircT → List Bool)
+    (init : List Bool → State) (step : State → Option State)
+    (encode : State → Nat) (haltOut : State → Bool)
+    (outOfCode : Nat → Nat) where
+  chkStep : OCode
+  B : Nat
+  init_code : ∀ c, encode (init (encInput (decode c))) = Nat.pair c.1 c.2
+  step_code : ∀ st st', step st = some st' →
+    stepCodeRun chkStep B (encode st) = some (encode st')
+  halt_iff : ∀ st, step st = none →
+    (outOfCode (encode st) = 0 ↔ haltOut st = true)
+  run_exists : ∀ c, ∃ k st',
+    cloneRun step k (init (encInput (decode c))) = some st' ∧
+    step st' = none
+
+/-- NAMED bounded-iteration compilation field (OPEN, not
+discharged): the externally iterated step code is a single OCode
+checker at fuel `fuelOf k x`, with the per-step fuel bound. This
+is the `prec`-iteration compilation owed by route (b). -/
+structure IterateToSingleField (chkStep : OCode) (B : Nat)
+    (outOfCode : Nat → Nat) where
+  chk : OCode
+  fuelOf : Nat → Nat → Nat
+  agree_iter : ∀ {k x y}, iterCodeRun chkStep B k x = some y →
+    ∃ q, OEvalnQ (fun _ => false) (fuelOf k x) chk x = some (outOfCode y, q)
+  fuelOf_le : ∀ k x, fuelOf k x ≤ k * (B + x + 1)
+
+/-- T7-sim statement in repo types: an OCode checker runs at the
+simulation fuel on `Nat.pair c.1 c.2` inputs, agreeing with the
+halted clone state's output on the SAT predicate. -/
+def T7SimRuns {CircT State : Type} (decode : Cost → CircT)
+    (encInput : CircT → List Bool) (init : List Bool → State)
+    (step : State → Option State) (haltOut : State → Bool)
+    (chk : OCode) (fuel out : Cost → Nat) : Prop :=
+  ∀ c, ∃ k st',
+    cloneRun step k (init (encInput (decode c))) = some st' ∧
+    step st' = none ∧
+    (∃ q, OEvalnQ (fun _ => false) (fuel c) chk (Nat.pair c.1 c.2)
+      = some (out c, q)) ∧
+    (out c = 0 ↔ haltOut st' = true)
+
+/-- DISCHARGED (induction, OCode grade): the one-step field lifts
+to full `k`-step runs. The step field is a hypothesis
+(`CloneStepSimFields.step_code`); the induction is proved here. -/
+theorem cloneRun_iterCodeRun {State : Type} {step : State → Option State}
+    {encode : State → Nat} {chkStep : OCode} {B : Nat}
+    (hstep : ∀ st st', step st = some st' →
+      stepCodeRun chkStep B (encode st) = some (encode st')) :
+    ∀ k st st', cloneRun step k st = some st' →
+      iterCodeRun chkStep B k (encode st) = some (encode st') := by
+  intro k
+  induction k with
+  | zero =>
+    intro st st' h
+    simp only [cloneRun, Option.some.injEq] at h
+    subst h
+    rfl
+  | succ k ih =>
+    intro st st' h
+    cases hst : step st with
+    | none => simp [cloneRun, hst] at h
+    | some st1 =>
+      have hrun : cloneRun step k st1 = some st' := by
+        simpa only [cloneRun, hst, Option.bind_some] using h
+      have h2 := ih st1 st' hrun
+      simp only [iterCodeRun, hstep st st1 hst, Option.bind_some]
+      exact h2
+
+/-- T7-sim runs DISCHARGED conditional on the named fields
+(`CloneStepSimFields` + `IterateToSingleField`, both OPEN as
+hypotheses): the induction above plus the iteration field give
+the single-checker runs statement `T7SimRuns`. The fuel function
+is `fuelOf (steps c) (pair c)` for the chosen run lengths. -/
+theorem t7sim_runs_of_fields {CircT State : Type}
+    {decode : Cost → CircT} {encInput : CircT → List Bool}
+    {init : List Bool → State} {step : State → Option State}
+    {encode : State → Nat} {haltOut : State → Bool}
+    {outOfCode : Nat → Nat}
+    (F : CloneStepSimFields CircT State decode encInput init step
+      encode haltOut outOfCode)
+    (I : IterateToSingleField F.chkStep F.B outOfCode) :
+    ∃ (chk : OCode) (fuel out : Cost → Nat),
+      T7SimRuns decode encInput init step haltOut chk fuel out := by
+  classical
+  choose kOf stOf hrun hhalt using F.run_exists
+  refine ⟨I.chk,
+    fun c => I.fuelOf (kOf c) (Nat.pair c.1 c.2),
+    fun c => outOfCode (encode (stOf c)), fun c => ?_⟩
+  refine ⟨kOf c, stOf c, hrun c, hhalt c, ?_, F.halt_iff (stOf c) (hhalt c)⟩
+  have hiter : iterCodeRun F.chkStep F.B (kOf c) (Nat.pair c.1 c.2)
+      = some (encode (stOf c)) := by
+    rw [← F.init_code c]
+    exact cloneRun_iterCodeRun F.step_code (kOf c) _ _ (hrun c)
+  obtain ⟨q, hq⟩ := I.agree_iter hiter
+  exact ⟨q, hq⟩
+
+/-- Pair-value bound (fuel half): `Nat.pair a b ≤ (a + b + 1)^2`
+(`Nat.pair_lt_max_add_one_sq`). -/
+theorem pair_le_sq (c : Cost) :
+    Nat.pair c.1 c.2 ≤ (c.1 + c.2 + 1) ^ 2 := by
+  have h := Nat.pair_lt_max_add_one_sq c.1 c.2
+  have hmax : max c.1 c.2 + 1 ≤ c.1 + c.2 + 1 := by
+    have h1 : max c.1 c.2 ≤ c.1 + c.2 :=
+      max_le (Nat.le_add_right _ _) (Nat.le_add_left _ _)
+    omega
+  exact h.le.trans (Nat.pow_le_pow_left hmax 2)
+
+/-- T7-fuel instantiation DISCHARGED conditional on the named
+simulation bounds: if the simulation fuel is
+`fuelOf (steps c) (pair c)` with `fuelOf k x ≤ k * (B + x + 1)`
+(`IterateToSingleField.fuelOf_le`) and the run length `steps c`
+is polynomially bounded in `c.1 + c.2` (NAMED hypothesis
+`hsteps`, OPEN — not discharged here; the raw ThrSAT runtime
+`T` of ThrSAT.lean:765 is exponential in `c.1`, so this bound is
+a genuine obligation on the simulation's cost measure, not a
+consequence of the clone bound as stated), then the fuel is
+bounded by the explicit polynomial
+`r * (C B + (X + 1)^2 + 1)`. -/
+theorem t7fuel_poly_of_bounds {steps fuel : Cost → Nat} {B : Nat}
+    {fuelOf : Nat → Nat → Nat}
+    (hfuel : ∀ k x, fuelOf k x ≤ k * (B + x + 1))
+    (hsteps : ∃ r : Polynomial Nat, ∀ c, steps c ≤ r.eval (c.1 + c.2))
+    (hfeq : ∀ c, fuel c = fuelOf (steps c) (Nat.pair c.1 c.2)) :
+    ∃ p : Polynomial Nat, ∀ c, fuel c ≤ p.eval (c.1 + c.2) := by
+  obtain ⟨r, hr⟩ := hsteps
+  refine ⟨r * (Polynomial.C B + (Polynomial.X + 1) ^ 2 + 1), fun c => ?_⟩
+  have hevalp : (r * (Polynomial.C B + (Polynomial.X + 1) ^ 2 + 1)).eval
+        (c.1 + c.2)
+      = r.eval (c.1 + c.2) * (B + (c.1 + c.2 + 1) ^ 2 + 1) := by
+    simp only [Polynomial.eval_mul, Polynomial.eval_add, Polynomial.eval_pow,
+      Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_one]
+  rw [hevalp, hfeq c]
+  refine (hfuel (steps c) (Nat.pair c.1 c.2)).trans ?_
+  have hpair := pair_le_sq c
+  have hbound : B + Nat.pair c.1 c.2 + 1 ≤ B + (c.1 + c.2 + 1) ^ 2 + 1 := by
+    omega
+  exact Nat.mul_le_mul (hr c) hbound
+
+/-! ### Route (a) comparison: TM2 port bridge (conditional) -/
+
+/-- NAMED clone→TM2 port field (OPEN, not discharged): the clone
+run halts exactly when the TM2 port machine halts with output
+stack `[z]` iff the clone halt output is true. This is the field
+route (a) would need on top of the banked `TM2SimByOCode`. -/
+structure CloneToTM2Port (CircT State : Type)
+    (decode : Cost → CircT) (encInput : CircT → List Bool)
+    (init : List Bool → State) (step : State → Option State)
+    (haltOut : State → Bool)
+    (tm : Turing.BoolOracleFinTM2)
+    (enc : Cost → List (tm.Γ tm.k₀)) (z : tm.Γ tm.k₁) where
+  port_run : ∀ (c : Cost) (k : Nat) (st' : State),
+    cloneRun step k (init (encInput (decode c))) = some st' →
+    step st' = none →
+    ∃ (t : Nat) (cfg : tm.Cfg),
+      tm2Run tm (fun _ => false) t (tm.initList (enc c)) = some cfg ∧
+      cfg.1 = none ∧ (cfg.stk tm.k₁ = [z] ↔ haltOut st' = true)
+
+/-- Route (a) bridge DISCHARGED (glue): the named port field plus
+the banked `TM2SimByOCode` give OCode checker runs agreeing with
+the clone halt output. The port field itself is OPEN. -/
+theorem checker_runs_of_tm2_port {CircT State : Type}
+    {decode : Cost → CircT} {encInput : CircT → List Bool}
+    {init : List Bool → State} {step : State → Option State}
+    {encode : State → Nat} {haltOut : State → Bool}
+    {outOfCode : Nat → Nat}
+    {tm : Turing.BoolOracleFinTM2}
+    {enc : Cost → List (tm.Γ tm.k₀)} {z : tm.Γ tm.k₁}
+    (F : CloneStepSimFields CircT State decode encInput init step
+      encode haltOut outOfCode)
+    (P : CloneToTM2Port CircT State decode encInput init step haltOut
+      tm enc z)
+    (hsim : TM2SimByOCode tm enc z) :
+    ∃ (chk : OCode) (p : Polynomial Nat),
+      ∀ c, ∃ k st' out q,
+        cloneRun step k (init (encInput (decode c))) = some st' ∧
+        OEvalnQ (fun _ => false) (p.eval (c.1 + c.2)) chk
+          (Nat.pair c.1 c.2) = some (out, q) ∧
+        (out = 0 ↔ haltOut st' = true) := by
+  obtain ⟨chk, p, hsim'⟩ := hsim
+  refine ⟨chk, p, fun c => ?_⟩
+  obtain ⟨k, st', hrun, hhalt⟩ := F.run_exists c
+  obtain ⟨t, cfg, ht, hcfg, hiff⟩ := P.port_run c k st' hrun hhalt
+  obtain ⟨out, q, heval, hout⟩ := hsim' c cfg t ht hcfg
+  exact ⟨k, st', out, q, hrun, heval, hout.trans hiff⟩
+
+/-! ### T7-agree prep (DEFERRED-TO-BUMP) -/
+
+/-- T7-agree named fields, DEFERRED-TO-BUMP: agreement of the
+checker output (`out c = 0`) with `Qb c = true`, via the decoded
+circuit's decider correctness. The fields bind the real T2 data
+(`decode`, `decideSAT`, `evalSat`, `Qb` at the clone types) as
+abstract parameters: that binding is T2, pending the pin bump
+(frontierlockstep_03: READY-TO-BUMP NO until the gating items
+resolve), and is NOT discharged or faked here. The conjunction
+below is exactly the residual agreement obligation. -/
+structure T7AgreeFields (CircT : Type) (decode : Cost → CircT)
+    (decideSAT : CircT → Bool) (evalSat : CircT → Prop)
+    (Qb : Cost → Bool) (out : Cost → Nat) where
+  sim_out_iff_decider : ∀ c, out c = 0 ↔ decideSAT (decode c) = true
+  decider_correct : ∀ c, decideSAT (decode c) = true ↔ evalSat (decode c)
+  qb_iff_evalSat : ∀ c, Qb c = true ↔ evalSat (decode c)
+
+/-- T7-agree DISCHARGED conditional on the named fields above
+(DEFERRED-TO-BUMP: the fields themselves are T2 data, not
+inhabited here): `out c = 0 ↔ Qb c = true` by transitivity of
+the three exact iff fields. -/
+theorem agree_of_fields {CircT : Type} {decode : Cost → CircT}
+    {decideSAT : CircT → Bool} {evalSat : CircT → Prop}
+    {Qb : Cost → Bool} {out : Cost → Nat}
+    (A : T7AgreeFields CircT decode decideSAT evalSat Qb out) :
+    ∀ c, out c = 0 ↔ Qb c = true :=
+  fun c => (A.sim_out_iff_decider c).trans
+    ((A.decider_correct c).trans (A.qb_iff_evalSat c).symm)
+
 #print axioms bound_nonneg
 #print axioms accThrDecider_of_guarded
 #print axioms OEvalnQ_mono
@@ -730,5 +1015,12 @@ theorem classifyChecker_agree : classifyChecker .t7Agree = .formalization := rfl
 #print axioms checker_of_coding
 #print axioms sep_of_guarded_and_hierarchy
 #print axioms engineering_subterms
+
+#print axioms cloneRun_iterCodeRun
+#print axioms t7sim_runs_of_fields
+#print axioms pair_le_sq
+#print axioms t7fuel_poly_of_bounds
+#print axioms checker_runs_of_tm2_port
+#print axioms agree_of_fields
 
 end TransferDecompShadow
