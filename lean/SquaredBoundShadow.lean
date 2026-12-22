@@ -12316,4 +12316,90 @@ theorem succ_pair_no_common_zeroEq' (a t : Nat) :
 #print axioms succ_pair_no_common_zeroEq
 #print axioms succ_pair_no_common_zeroEq'
 
+/-! ## cf4 short-coord solving: essential set is all-false-headed (sqbound_30 S3)
+
+Validation of the short-coord stratum on the cf4
+quadruple-power shape. depB2 computations (kernel simp at
+canonical fuel): all three short coordinates are
+non-depB2 — `depB2 cf4 [] = false`,
+`depB2 cf4 [true] = false`, `depB2 cf4 [false] = false`
+(`cf4` reads `[false,true]`-style coordinates, not
+`[false]` itself). Hence there is no length-`<=1`
+depB2 coordinate of `cf4` at all (`cf4_depB2_short` is
+vacuous), and every long depB2
+coordinate is false-headed (sqbound_29 `depB2_cf4_head`).
+So `cf4` has an essential set that is all-false-headed
+(`ess_cf4_all_false_headed`): the `[]`-rigidity and
+true-side conditions of S1 are vacuous, and the sqbound_29
+false-head transfer applies. The one-dimensional bound at
+`a = 0` (`hitBound1_cf4_zero`, from
+`exists_first_fourth_power` via
+`eVal_cf4_pair_eq_zero_iff`) therefore gives
+`hitBound2_cf4_via_ess` with
+`Phi(a,m) = (sqrt (sqrt m) + 1)^4` — the banked cf4 bound
+re-derived through essential short-coord solving. -/
+
+theorem depB2_cf4_nil : depB2 cf4 [] = false := by
+  simp [depB2, depPV2f, depThroughPVf, wgt, compCount, cf4]
+
+theorem depB2_cf4_true_singleton : depB2 cf4 [true] = false := by
+  simp [depB2, depPV2f, depThroughPVf, wgt, compCount, cf4]
+
+theorem depB2_cf4_false_singleton : depB2 cf4 [false] = false := by
+  simp [depB2, depPV2f, depThroughPVf, wgt, compCount, cf4]
+
+theorem cf4_depB2_short {p : List Bool}
+    (h : depB2 cf4 p = true) (hl : p.length ≤ 1) : p = [false] := by
+  cases p with
+  | nil =>
+    rw [depB2_cf4_nil] at h
+    simp at h
+  | cons b q =>
+    cases q with
+    | nil =>
+      cases b with
+      | true =>
+        rw [depB2_cf4_true_singleton] at h
+        simp at h
+      | false => rfl
+    | cons b2 q2 =>
+      simp only [List.length_cons] at hl
+      omega
+
+/-- `cf4` has an essential set that is all-false-headed:
+there are no short coordinates, long coordinates are
+false-headed (sqbound_29). -/
+theorem ess_cf4_all_false_headed :
+    ∃ S, (∀ p ∈ S, depB2 cf4 p = true) ∧ determinesE cf4 S
+      ∧ ∀ p ∈ S, ∃ q, p = false :: q := by
+  have hst : straightB cf4 = true := by simp [cf4, straightB]
+  obtain ⟨S, hdep, hdet, -, -⟩ := essential_heads_classification hst
+  refine ⟨S, hdep, hdet, ?_⟩
+  intro p hp
+  by_cases hlen : 2 ≤ p.length
+  · exact depB2_cf4_head hlen (hdep p hp)
+  · have hl : p.length ≤ 1 := by omega
+    rw [cf4_depB2_short (hdep p hp) hl]
+    exact ⟨[], rfl⟩
+
+theorem hitBound1_cf4_zero :
+    HitBound1 (fun t => eVal cf4 (Nat.pair 0 t) = 0)
+      (fun m => (Nat.sqrt (Nat.sqrt m) + 1) ^ 4) := by
+  intro m _
+  obtain ⟨V, hmV, hVle, hV1, hV2, -⟩ := exists_first_fourth_power m
+  exact ⟨V, hmV, hVle, (eVal_cf4_pair_eq_zero_iff 0 V).mpr ⟨hV1, hV2⟩⟩
+
+/-- cf4 Phi via essential short-coord solving: all-false-
+head essential set + one-dimensional bound at `a = 0`. -/
+theorem hitBound2_cf4_via_ess :
+    HitBound2 (fun a t => eVal cf4 (Nat.pair a t) = 0)
+      (fun _ m => (Nat.sqrt (Nat.sqrt m) + 1) ^ 4) := by
+  obtain ⟨S, -, hdet, hfalse⟩ := ess_cf4_all_false_headed
+  exact hitBound2_of_falseHead_ess_transfer hdet hfalse hitBound1_cf4_zero
+
+#print axioms depB2_cf4_nil
+#print axioms cf4_depB2_short
+#print axioms ess_cf4_all_false_headed
+#print axioms hitBound2_cf4_via_ess
+
 end SquaredBoundShadow
