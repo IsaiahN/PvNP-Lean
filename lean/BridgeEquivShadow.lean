@@ -3775,4 +3775,211 @@ theorem bridge_equiv_prog_instance {CircT : Type} {inputLenT : CircT → Nat}
 #print axioms bridge_equiv_onImage_conditional
 #print axioms bridge_equiv_prog_instance
 
+/-! ## 12. B1 field update v2 (loop_bridgeequiv_03)
+
+Discharge table incorporated from bridgecoding_14/15/16 (records
+loop_bridgecoding_14.md, _15.md, _16.md; sister BridgeCodingShadow
+read-only, landed state checked at loop start and again before
+finishing):
+
+- ite-free fragment: DISCHARGED (`sufficientFuel_prog`, section 8).
+- Lazy per-class table (loop_14, `listExact_classification`
+  completed loop_15): `lazySelCode` list-exact under ExactAt +
+  TraceListEqAt subcodes; `choiceCode` triple form under selected
+  subcode list hypotheses; `rfindSelLeaf` list-exact
+  unconditionally; `precSelCode` iff cond false or
+  `traceC y = []`; `indexSelCode` iff idx even or cond false or
+  `traceC y = []`; `twoStageRfSel` iff cond TraceListEqAt and
+  stage-2 stop ListExactInput (loop_15); `eagerSelCode` necessary
+  conditions only (no sufficiency); `routedSelCode2`
+  count-characterized with concrete list-level counterexample
+  (trace `[0,0,0]` vs `traceC [0,1,1]`). Cited by name; the evalT
+  machinery behind them is sister-side and not replayed here
+  (section 8 note).
+- Stage2Vanish (loop_15): `stage2Vanish_iff_traceUnionJoint`
+  general iff via jointly redundant traced lists (no sensitivity
+  hypothesis; joint redundancy minimal; naive per-index-flip and
+  circuit-redundant union readings refuted both directions;
+  sensitivity collapse recovers the loop_14 trace-subset iff).
+  Cited by name, sister-side.
+- Loop_16 (landed during the previous loop, commit 1ee562cb):
+  content is redundancy completion + k-way exotic coding, NOT a
+  `progAll` universal coding: `circuitRedundantIdx_decidable`,
+  `xorPairCode_joint_not_individual` family (joint invariance
+  neither implies nor is implied by per-index invariance),
+  `listExactAt_iff_evalT` normalization for arbitrary codings,
+  `indexSelKCode_listExactAt_iff` (mod-3 selection iff),
+  `kWayCoding_listExactAt_iteC`, and
+  `indexSelKCode_four_ne_parity` (compositional selector classes
+  NOT exhaustive for arbitrary codings; selection by idx % (k+1)
+  uniform in k, only k=2 proved).
+- Remaining lazy-general shapes (loop_16 not-closed list, exact):
+  general modulus k > 2 list iff (construction pattern uniform,
+  twoStage branch assembly mod-3 specific in proof); decidability
+  of stage-2 joint redundancy for concrete codes (Pi over
+  oracles/fuels, no finite test); per-input (forall-oracle) forms
+  of circuit redundancy; list-exactness packaging of `kWayCoding`
+  at non-iteC nodes; `eagerSelCode` sufficiency; `routedGen2`
+  list-level iff beyond the concrete counterexample.
+
+- Universal coding attempt (loop_17, in flight at this loop's
+  finish check): a `progAll` section (section 41) is present in
+  the sister-live uncommitted BridgeCodingShadow tree with
+  `progAll_listExactAt` (every circuit list-exact) and
+  `progAll_exactAt` (count-level corollary), built from
+  `lazySelCode` at iteC nodes over the prog kit. It has NOT
+  landed at finish check (no commit, no loop_bridgecoding_17
+  record; HEAD still loop_16 for this room), and its proof
+  dependencies (section 33 evalT assembly lemmas) are not
+  replayed here. So the count-level general lazy statement
+  remains a named hypothesis, updated to V2 below with the
+  mod-k uniformity shape companion; on landing, V2's first
+  component is expected to be discharged by replaying section
+  41 over the section 33 machinery. -/
+
+/-- Pointwise exactness of a single code for a circuit at
+sufficient fuel (replayed def shape from BridgeCodingShadow
+`ExactAt`). -/
+def ExactAtC (code : OCode) (O : Nat → Bool) (acode : Nat)
+    (c : CircReplay.Circ) : Prop :=
+  ∃ F : Nat, OEvalnQ O F code 0
+    = some ((if (CircReplay.evalC O (CircReplay.assign acode) c).1
+        then 1 else 0),
+      (CircReplay.evalC O (CircReplay.assign acode) c).2.1)
+
+/-- Remaining named hypothesis GAP_LAZY_GENERAL_V2 (count level):
+the loop_bridgeequiv_02 `GAP_LAZY_GENERAL` (some all-circuits
+exact coding family) plus mod-k uniformity: for every modulus
+`k + 1` a coding family exact at sufficient fuel whenever the
+whole-circuit index is `0` modulo `k + 1` (the loop_16 k-way
+pattern, count-level form; list-level forms per class are the
+sister-side shapes listed in the section 12 table). Named
+hypothesis only; no inhabitation claimed, and `progL` does not
+witness the first component (`progL_not_lazy_general`). -/
+def GAP_LAZY_GENERAL_V2 : Prop :=
+  GAP_LAZY_GENERAL ∧
+  ∀ k : Nat, ∃ progK : Nat → Nat → CircReplay.Circ → OCode,
+    ∀ (c : CircReplay.Circ) (O : Nat → Bool) (acode idx : Nat),
+      idx % (k + 1) = 0 →
+      ∃ F : Nat, OEvalnQ O F (progK acode idx c) 0
+        = some ((if (CircReplay.evalC O (CircReplay.assign acode) c).1
+            then 1 else 0),
+          (CircReplay.evalC O (CircReplay.assign acode) c).2.1)
+
+/-- V2 implies the loop_bridgeequiv_02 count-level hypothesis. -/
+theorem gap_v2_imp_gap : GAP_LAZY_GENERAL_V2 → GAP_LAZY_GENERAL :=
+  fun h => h.1
+
+/-- `progL` does not witness even the count-level component
+(restated `progL_not_lazy_general`; the mod-k component is
+likewise not witnessed by `progL`, whose iteC arm is the eager
+prec-shaped arm, not an index-selective family). -/
+theorem progL_not_witness_gap_v2_count :
+    ¬ ∀ (c : CircReplay.Circ) (O : Nat → Bool) (acode : Nat), ∃ F : Nat,
+      OEvalnQ O F (CircReplay.progL acode c) 0
+        = some ((if (CircReplay.evalC O (CircReplay.assign acode) c).1
+            then 1 else 0),
+          (CircReplay.evalC O (CircReplay.assign acode) c).2.1) :=
+  progL_not_lazy_general
+
+/-! ## 13. Tier A pin-set hypothesis form (loop_bridgeequiv_03)
+
+Updated htierA statement per frontierport_01 (landed d511c444;
+scratch A at this repo's v4.36.0 pins EXIT=1 after 339s on mixed
+v4.37.0 transitive pins with cache-fetch failure; scratch B at
+the v4.37.0 pin set EXIT=0, 8517 jobs, 3679.6s cold, ThrSAT built
+and `#check` resolving `exists_accThrSAT_decider`). Exact pin set
+of scratch B: toolchain leanprover/lean4:v4.37.0; no direct
+mathlib require (mathlib v4.37.0 inherited transitively through
+cslib, whose rev is 563b555c); path require on
+cslib-frontier-latest at 4e305867. Scope of scratch B, stated
+plainly: ThrSAT module ONLY (`exists_accThrSAT_decider`, the
+`AccThrDeciderHyp` endpoint); `NQuasiPNotACC0Thr` was NOT built
+in scratch B (its closure is the larger 1503-module one), and
+SlotIIAtom/FormalPapers at v4.37.0 were not compiled there
+(frontierlockstep_01 lockstep room not landed at check time).
+So the decider field below is feasible-as-pin-set upstream and
+still a named hypothesis in-repo until the scheduled lockstep
+bump plus the clone binding are done; the transfer field
+(htransfer, Williams-method simulation+hierarchy content) is
+likewise still named (scratch B built neither the separation
+endpoint nor any in-repo transfer). -/
+
+/-- Tier A decider hypothesis in named pin-set form: the
+`AccThrDeciderHyp` field, dischargeable in principle only at the
+v4.37.0 lockstep pin set of section 13 (ThrSAT scope only). -/
+structure TierAPinHyp (CircT : Type) (inputLen : CircT → Nat)
+    (evalSat : CircT → Prop) where
+  decider : AccThrDeciderHyp CircT inputLen evalSat
+
+/-- Projection: the pin-set hypothesis gives the decider field. -/
+theorem accThrDecider_of_tierAPin {CircT : Type} {inputLen : CircT → Nat}
+    {evalSat : CircT → Prop} (H : TierAPinHyp CircT inputLen evalSat) :
+    AccThrDeciderHyp CircT inputLen evalSat :=
+  H.decider
+
+/-- REFIRED at v2: `bridge_equiv_prog_instance` with htierA in
+pin-set form. Remaining hypotheses, exactly: `htierA`
+(TierAPinHyp, v4.37.0 pin set, ThrSAT-only scope; B3a port
+pending the lockstep bump) and `htransfer` (named Tier A
+transfer field; separation endpoint not built in scratch B).
+All other fields discharged as in loop_bridgeequiv_02, with the
+B1 table updated per section 12. CONDITIONAL-ON-FRONTIER-TIER-A;
+no unconditional separation claimed. -/
+theorem bridge_equiv_prog_instance_v2 {CircT : Type}
+    {inputLenT : CircT → Nat} {evalSatT : CircT → Prop} {LangT : Type}
+    {memNQuasiPT : LangT → Prop} {memACC0ThrT : LangT → Prop}
+    (htierA : TierAPinHyp CircT inputLenT evalSatT)
+    (htransfer : AccThrSepTransferHyp CircT inputLenT evalSatT LangT
+      memNQuasiPT memACC0ThrT) :
+    (¬ ∃ (O : Nat → Bool) (p : CircReplay.Obj),
+      bridgeCandidateSize.Qb (bridgeCandidateSize.oracleCost O p) = false)
+    ∧ (¬ ∃ (O : Nat → Bool) (p : CircReplay.Obj),
+      bridgeCandidateSteps.Qb (bridgeCandidateSteps.oracleCost O p) = false)
+    ∧ ConsumedForcedShape bridgeCandidateConsumed
+    ∧ SepACC0Thr LangT memNQuasiPT memACC0ThrT
+    ∧ ∀ S : SlotData, S.Qb = progMinBridgeOnImage.Qb →
+        TMConstructivePoly S :=
+  bridge_equiv_prog_instance htierA.decider htransfer
+
+/-! ## 14. Refired verdicts at the concrete slots (v2)
+
+Per-verdict remaining hypotheses: NONE for the three concrete
+slot statements below (beta identifications are `rfl` on the
+concrete slot definitions; attainability gadgets replayed in
+section 5). The conditional frontier content lives only in the
+`SepACC0Thr` conjunct of `bridge_equiv_prog_instance_v2`
+(section 13). Labels preserved: size/steps EMPTY-BY-TRANSFER,
+consumed FORCED-SHAPE. -/
+
+/-- Size verdict EMPTY-BY-TRANSFER, refired at the concrete
+size slot. Remaining hypotheses: none. -/
+theorem size_verdict_v2 :
+    ¬ ∃ (O : Nat → Bool) (p : CircReplay.Obj),
+      bridgeCandidateSize.Qb (bridgeCandidateSize.oracleCost O p) = false :=
+  size_no_barrier_of_slot bridgeCandidateSize (fun _ => rfl)
+
+/-- Steps verdict EMPTY-BY-TRANSFER (run-measured form),
+refired at the concrete steps slot. Remaining hypotheses: none
+(frozen steps form is false sister-side and not used). -/
+theorem steps_verdict_v2 :
+    ¬ ∃ (O : Nat → Bool) (p : CircReplay.Obj),
+      bridgeCandidateSteps.Qb
+        (bridgeCandidateSteps.oracleCost O p) = false :=
+  steps_no_barrier_of_slot bridgeCandidateSteps
+
+/-- Consumed verdict FORCED-SHAPE, refired at the concrete
+barrier slot. Remaining hypotheses: none. -/
+theorem consumed_verdict_v2 :
+    ConsumedForcedShape bridgeCandidateConsumed :=
+  consumed_forced_shape_of_slot bridgeCandidateConsumed (fun _ => rfl)
+
+#print axioms gap_v2_imp_gap
+#print axioms progL_not_witness_gap_v2_count
+#print axioms accThrDecider_of_tierAPin
+#print axioms bridge_equiv_prog_instance_v2
+#print axioms size_verdict_v2
+#print axioms steps_verdict_v2
+#print axioms consumed_verdict_v2
+
 end BridgeEquivShadow
