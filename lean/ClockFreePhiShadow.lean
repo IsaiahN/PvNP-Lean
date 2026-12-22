@@ -10428,6 +10428,210 @@ theorem Ψv5_lower_pow : ∀ (t j a : Nat),
 #print axioms Ψv5_precqq_fuel_mono
 #print axioms Ψv5_lower_pow
 
+
+/-! ## Ψv5 ≤ C·Sharp refuted at precqq (loop_clockfreephi_16b)
+
+At the fixed code `.prec .query .query` and fixed fuel 100,
+Ψv5 grows like `j^99` in snd (loop_16a) while Sharp grows
+like `j^72` (Env at precqq is a triple pair-nest, polynomial
+in snd).  Hence no constant C (even depending on codeSize
+and F) dominates Ψv5 by C·Sharp: the two variants are
+incomparable (loop_15 refuted the other direction). -/
+
+theorem pair_le_quad : ∀ (a b : Nat), Nat.pair a b ≤ (max a b + 2) ^ 2 := by
+  intro a b
+  rw [pair_eq]
+  by_cases h : a < b
+  · rw [if_pos h, max_eq_right h.le]
+    nlinarith [sq_nonneg b, h]
+  · rw [if_neg h, max_eq_left (by omega : b ≤ a)]
+    nlinarith [sq_nonneg a, Nat.not_lt.mp h]
+
+theorem pair_zero_eq_sq : ∀ j : Nat, Nat.pair 0 (j + 1) = (j + 1) * (j + 1) := by
+  intro j
+  rw [pair_eq, if_pos (by omega : 0 < j + 1)]
+  ring
+
+theorem Env_precqq100_le : ∀ j : Nat, 256 ≤ j + 1 →
+    PhiAssemblyEnv 100 (.prec .query .query) (Nat.pair 0 (j + 1))
+      ≤ (j + 1) ^ 18 := by
+  intro j hj
+  have hEnvEq : PhiAssemblyEnv 100 (.prec .query .query) (Nat.pair 0 (j + 1))
+      = max 100 (Nat.pair (Nat.pair 0 (j + 1))
+          (Nat.pair (Nat.pair 0 (j + 1))
+            (Nat.pair (Nat.pair 0 (j + 1)) (Nat.pair 0 (j + 1))))) := by
+    simp only [PhiAssemblyEnv, vBoundU]
+    have hmax0 : max (Nat.pair (Nat.pair 0 (j + 1)) (Nat.pair 0 (j + 1)))
+        (max 0 0) = Nat.pair (Nat.pair 0 (j + 1)) (Nat.pair 0 (j + 1)) := by
+      simp
+    rw [hmax0]
+    have hbig : Nat.pair 0 (j + 1)
+        ≤ Nat.pair (Nat.pair 0 (j + 1))
+          (Nat.pair (Nat.pair 0 (j + 1))
+            (Nat.pair (Nat.pair 0 (j + 1)) (Nat.pair 0 (j + 1)))) :=
+      le_fst_pair _ _
+    omega
+  rw [hEnvEq]
+  refine Nat.max_le.mpr ⟨?_, ?_⟩
+  · calc (100 : Nat) ≤ j + 1 := by omega
+      _ = (j + 1) ^ 1 := (pow_one _).symm
+      _ ≤ (j + 1) ^ 18 := Nat.pow_le_pow_right (by omega) (by norm_num)
+  · rw [pair_zero_eq_sq j]
+    set Y := (j + 1) * (j + 1) with hY
+    have hYeq : Y = (j + 1) ^ 2 := by rw [hY, pow_two]
+    have hle1 : Nat.pair Y Y ≤ (Y + 2) ^ 2 := by
+      have h := pair_le_quad Y Y
+      simpa using h
+    have hYle4 : Y ≤ (Y + 6) ^ 4 := by
+      calc Y ≤ Y + 6 := by omega
+        _ = (Y + 6) ^ 1 := (pow_one _).symm
+        _ ≤ (Y + 6) ^ 4 := Nat.pow_le_pow_right (by omega) (by norm_num)
+    have h2 : Nat.pair Y (Nat.pair Y Y) ≤ (Y + 6) ^ 4 := by
+      refine le_trans (pair_le_quad Y (Nat.pair Y Y)) ?_
+      have hmax : max Y (Nat.pair Y Y) ≤ (Y + 2) ^ 2 :=
+        Nat.max_le.mpr ⟨by nlinarith [sq_nonneg Y], hle1⟩
+      refine le_trans (Nat.pow_le_pow_left
+        (show max Y (Nat.pair Y Y) + 2 ≤ (Y + 2) ^ 2 + 2 by omega) 2) ?_
+      have hbase : (Y + 2) ^ 2 + 2 ≤ (Y + 6) ^ 2 := by
+        nlinarith [sq_nonneg Y]
+      calc ((Y + 2) ^ 2 + 2) ^ 2 ≤ ((Y + 6) ^ 2) ^ 2 :=
+            Nat.pow_le_pow_left hbase _
+        _ = (Y + 6) ^ 4 := by simp [← pow_mul]
+    have hY6 : (Y + 6) ^ 4 + 2 ≤ (j + 1) ^ 9 := by
+      have hle1' : Y + 6 ≤ 2 * Y := by
+        have hsq : 256 * 256 ≤ (j + 1) ^ 2 := by
+          rw [pow_two]
+          exact Nat.mul_le_mul hj hj
+        nlinarith [hsq]
+      have hX2 : 2 ≤ (j + 1) ^ 8 := by
+        calc (2 : Nat) ≤ (j + 1) ^ 1 := by rw [pow_one]; omega
+          _ ≤ (j + 1) ^ 8 := Nat.pow_le_pow_right (by omega) (by norm_num)
+      have hstep : (Y + 6) ^ 4 ≤ 16 * (j + 1) ^ 8 := by
+        calc (Y + 6) ^ 4 ≤ (2 * Y) ^ 4 := Nat.pow_le_pow_left hle1' _
+          _ = 16 * (j + 1) ^ 8 := by rw [hYeq]; ring
+      have hstep2 : 16 * (j + 1) ^ 8 + 2 ≤ (j + 1) ^ 9 := by
+        have e : (j + 1) ^ 9 = (j + 1) * (j + 1) ^ 8 := by
+          rw [pow_succ]; ring
+        rw [e]
+        calc 16 * (j + 1) ^ 8 + 2 ≤ 16 * (j + 1) ^ 8 + (j + 1) ^ 8 :=
+              Nat.add_le_add_left hX2 _
+          _ = 17 * (j + 1) ^ 8 := by ring
+          _ ≤ (j + 1) * (j + 1) ^ 8 :=
+              Nat.mul_le_mul_right _ (by omega)
+      exact le_trans (Nat.add_le_add_right hstep 2) hstep2
+    refine le_trans (pair_le_quad Y (Nat.pair Y (Nat.pair Y Y))) ?_
+    have hmax2 : max Y (Nat.pair Y (Nat.pair Y Y)) ≤ (Y + 6) ^ 4 :=
+      Nat.max_le.mpr ⟨hYle4, h2⟩
+    calc (max Y (Nat.pair Y (Nat.pair Y Y)) + 2) ^ 2
+        ≤ ((Y + 6) ^ 4 + 2) ^ 2 := Nat.pow_le_pow_left (by omega) _
+      _ ≤ ((j + 1) ^ 9) ^ 2 := Nat.pow_le_pow_left hY6 _
+      _ = (j + 1) ^ 18 := by simp [← pow_mul]
+
+theorem Sharp_precqq100_le : ∀ j : Nat, 256 ≤ j + 1 →
+    PhiAssemblySharp 100 (.prec .query .query) (Nat.pair 0 (j + 1))
+      ≤ 9 * (j + 1) ^ 76 := by
+  intro j hj
+  have hEnv := Env_precqq100_le j hj
+  have hEnv3 : PhiAssemblyEnv 100 (.prec .query .query) (Nat.pair 0 (j + 1)) + 3
+      ≤ (j + 1) ^ 19 := by
+    have e : (j + 1) ^ 19 = (j + 1) * (j + 1) ^ 18 := by
+      rw [pow_succ]; ring
+    have e2 : (j + 1) * (j + 1) ^ 18 = (j + 1) ^ 18 + j * (j + 1) ^ 18 := by ring
+    have h3 : 3 ≤ j * (j + 1) ^ 18 := by
+      have h31 : (3 : Nat) ≤ (j + 1) ^ 18 := by
+        calc (3 : Nat) ≤ (j + 1) ^ 1 := by rw [pow_one]; omega
+          _ ≤ (j + 1) ^ 18 := Nat.pow_le_pow_right (by omega) (by norm_num)
+      refine le_trans h31 ?_
+      have hpos : 0 < j := by omega
+      calc (j + 1) ^ 18 ≤ (j + 1) ^ 18 * j := Nat.le_mul_of_pos_right _ hpos
+        _ = j * (j + 1) ^ 18 := by ring
+    rw [e, e2]
+    omega
+  have hcs : codeSize (.prec .query .query) = 3 := by decide
+  have hrk : rank (.prec .query .query) = 1 := by decide
+  unfold PhiAssemblySharp PhiAssemblySharpSub
+  rw [hcs, hrk]
+  simp only [pow_one]
+  set E := PhiAssemblyEnv 100 (.prec .query .query) (Nat.pair 0 (j + 1)) with hEdef
+  have hsqrt : Nat.sqrt E + 3 ≤ E + 3 := by
+    have h := Nat.sqrt_le_self E
+    omega
+  calc 3 * (E + 3) ^ (1 + 1) * (Nat.sqrt E + 3) ^ (1 + 1) * 3
+      ≤ 3 * (E + 3) ^ (1 + 1) * (E + 3) ^ (1 + 1) * 3 := by
+        exact Nat.mul_le_mul (Nat.mul_le_mul le_rfl
+          (Nat.pow_le_pow_left hsqrt _)) le_rfl
+    _ = 9 * (E + 3) ^ 4 := by ring
+    _ ≤ 9 * (j + 1) ^ 76 := by
+        refine Nat.mul_le_mul_left _ ?_
+        calc (E + 3) ^ 4 ≤ ((j + 1) ^ 19) ^ 4 := Nat.pow_le_pow_left hEnv3 _
+          _ = (j + 1) ^ 76 := by simp [← pow_mul]
+
+/-- Ψv5 is not dominated by any constant multiple of Sharp,
+even at the fixed code `.prec .query .query` and fixed fuel
+100: for every C some snd j has
+`C * Sharp 100 precqq (pair 0 (j+1)) < Ψv5 100 precqq (pair 0 (j+1))`
+(Ψv5 ~ j^99/99! vs Sharp ~ j^72). -/
+theorem not_Psi5_le_const_mul_Sharp_precqq : ∀ C : Nat, ∃ j : Nat,
+    C * PhiAssemblySharp 100 (.prec .query .query) (Nat.pair 0 (j + 1))
+      < Ψv5 100 (.prec .query .query) (Nat.pair 0 (j + 1)) := by
+  intro C
+  refine ⟨C * (2 ^ 99 * Nat.factorial 99) * 9 + 300, ?_⟩
+  set j := C * (2 ^ 99 * Nat.factorial 99) * 9 + 300 with hjdef
+  have hj256 : 256 ≤ j + 1 := by omega
+  have hPsi : (j + 2) ^ 99 ≤ (2 ^ 99 * Nat.factorial 99)
+      * Ψv5 100 (.prec .query .query) (Nat.pair 0 (j + 1)) :=
+    Ψv5_lower_pow 99 (j + 1) 0
+  have hSharp := Sharp_precqq100_le j hj256
+  have hCle : C * PhiAssemblySharp 100 (.prec .query .query) (Nat.pair 0 (j + 1))
+      ≤ C * 9 * (j + 1) ^ 76 := by
+    calc C * PhiAssemblySharp 100 (.prec .query .query) (Nat.pair 0 (j + 1))
+        ≤ C * (9 * (j + 1) ^ 76) := Nat.mul_le_mul_left _ hSharp
+      _ = C * 9 * (j + 1) ^ 76 := by ring
+  have hKlt : C * 9 * (2 ^ 99 * Nat.factorial 99) < j + 1 := by
+    have e : C * 9 * (2 ^ 99 * Nat.factorial 99)
+        = C * (2 ^ 99 * Nat.factorial 99) * 9 := by ring
+    omega
+  have key : (C * 9 * (j + 1) ^ 76) * (2 ^ 99 * Nat.factorial 99)
+      < Ψv5 100 (.prec .query .query) (Nat.pair 0 (j + 1))
+        * (2 ^ 99 * Nat.factorial 99) := by
+    refine lt_of_lt_of_le (b := (j + 2) ^ 99) ?_ ?_
+    · calc (C * 9 * (j + 1) ^ 76) * (2 ^ 99 * Nat.factorial 99)
+          = (j + 1) ^ 76 * (C * 9 * (2 ^ 99 * Nat.factorial 99)) := by ring
+        _ < (j + 1) ^ 76 * (j + 1) :=
+          (Nat.mul_lt_mul_left (pow_pos (by omega) _)).mpr hKlt
+        _ ≤ (j + 1) ^ 76 * (j + 1) ^ 23 := by
+          refine Nat.mul_le_mul_left _ ?_
+          calc j + 1 = (j + 1) ^ 1 := (pow_one _).symm
+            _ ≤ (j + 1) ^ 23 := Nat.pow_le_pow_right (by omega) (by norm_num)
+        _ = (j + 1) ^ 99 := by rw [← pow_add]
+        _ ≤ (j + 2) ^ 99 := Nat.pow_le_pow_left (by omega) _
+    · rw [Nat.mul_comm]
+      exact hPsi
+  have hCleK : (C * PhiAssemblySharp 100 (.prec .query .query) (Nat.pair 0 (j + 1)))
+        * (2 ^ 99 * Nat.factorial 99)
+      ≤ (C * 9 * (j + 1) ^ 76) * (2 ^ 99 * Nat.factorial 99) :=
+    Nat.mul_le_mul_right _ hCle
+  exact (Nat.mul_lt_mul_right
+    (Nat.mul_pos (pow_pos (by norm_num) _) (Nat.factorial_pos _))).mp
+    (lt_of_le_of_lt hCleK key)
+
+/-- No constant C in (codeSize, F) form dominates Ψv5 by
+C·Sharp at `.prec .query .query`: the ∀C∃j refutation above
+at fixed fuel 100. -/
+theorem not_exists_const_Psi5_le_mul_Sharp_precqq :
+    ¬ ∃ C : Nat, ∀ (F : Nat) (x : Nat),
+      Ψv5 F (.prec .query .query) x
+        ≤ C * PhiAssemblySharp F (.prec .query .query) x := by
+  rintro ⟨C, hC⟩
+  obtain ⟨j, hj⟩ := not_Psi5_le_const_mul_Sharp_precqq C
+  have hle := hC 100 (Nat.pair 0 (j + 1))
+  omega
+
+#print axioms Env_precqq100_le
+#print axioms Sharp_precqq100_le
+#print axioms not_Psi5_le_const_mul_Sharp_precqq
+#print axioms not_exists_const_Psi5_le_mul_Sharp_precqq
+
 #print axioms eval_empty_le_PhiAssembly
 #print axioms tmCost_empty_le_PhiAssembly
 
