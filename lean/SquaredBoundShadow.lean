@@ -201,7 +201,17 @@ termination; `pair_hit_least_prescription`:
 `cf4_hit_least_bound`: unconditional-in-`m` form
 `(31*((sqrt (sqrt m)+1)^4)+2)^16`); uniform
 `(a,m,code)` bound on the least measure remains the
-exact open term (see loop_sqbound_32).
+exact open term (see loop_sqbound_32), and (loop
+sqbound_33, ZOOM measure stratum) zero-coordinate normal
+form for plain (succ-free) codes (`pullZ` pullback,
+`zeroCoords` iff, `plainB`) with uniform construction
+(`zeroPoint` depth-`D` vanishing point,
+`(m+2)^(2^D)` bound) giving unconditional
+`Phi_pair = (m+2)^(2^D)` in `(m,codeDepth)` for plain
+pairs (`pair_hit_bound_plain`, `hitBound2_pair_plain`);
+succ-containing straight codes (shifted-coordinate
+regime splits) remain the exact open term (see
+loop_sqbound_33).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
