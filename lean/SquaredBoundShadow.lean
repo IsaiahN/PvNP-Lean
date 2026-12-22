@@ -13593,4 +13593,124 @@ theorem plainB_cf4 : plainB cf4 = true := by decide
 #print axioms pair_hit_bound_plain
 #print axioms hitBound2_pair_plain
 
+/-! ## Succ boundary regimes: shifted-coordinate characterization (sqbound_34 S1)
+
+ZOOM regime-wise zeroPoint stratum. At a searched input
+`pair a t`, the shifted point `pair a t + 1` lies in
+exactly one of four regimes (`pair_succ_cases`, from the
+sqbound_09 `unpair_succ_*` lemmas): interior
+(`a+1 < t`: shifted point `pair (a+1) t`), midpoint wrap
+(`a+1 = t`: `pair t 0`), second-part increment
+(`t < a`: `pair a (t+1)`), diagonal wrap (`a = t`:
+`pair 0 (a+1)`). `pathVal_pair_succ_cases`: shifted
+coordinate vanishing is the conjunction of the four
+regime implications. `eVal_comp_succ_plain_cases`: for
+plain `f`, the zero condition of `comp f succ` is the
+four-regime conjunction over `zeroCoords f` at the
+shifted points. Lengths: succ adds no coordDepth
+(`coordDepth .succ = 0`), so regime conditions stay
+within the same depth bound (S3). -/
+
+theorem pair_succ_cases (a t : Nat) :
+    (a + 1 < t ∧ Nat.pair a t + 1 = Nat.pair (a + 1) t)
+    ∨ (a + 1 = t ∧ Nat.pair a t + 1 = Nat.pair t 0)
+    ∨ (t < a ∧ Nat.pair a t + 1 = Nat.pair a (t + 1))
+    ∨ (a = t ∧ Nat.pair a t + 1 = Nat.pair 0 (a + 1)) := by
+  rcases lt_trichotomy a t with h | h | h
+  · by_cases h1 : a + 1 = t
+    · refine Or.inr (Or.inl ⟨h1, ?_⟩)
+      have h2 := Nat.pair_unpair (Nat.pair a t + 1)
+      rw [unpair_succ_fst_eq_pred h1] at h2
+      exact h2.symm
+    · have hlt : a + 1 < t := by omega
+      refine Or.inl ⟨hlt, ?_⟩
+      have h2 := Nat.pair_unpair (Nat.pair a t + 1)
+      rw [unpair_succ_fst_lt hlt] at h2
+      exact h2.symm
+  · refine Or.inr (Or.inr (Or.inr ⟨h, ?_⟩))
+    have h2 := Nat.pair_unpair (Nat.pair a t + 1)
+    rw [h] at h2
+    rw [unpair_succ_diag] at h2
+    exact h2.symm
+  · refine Or.inr (Or.inr (Or.inl ⟨h, ?_⟩))
+    have h2 := Nat.pair_unpair (Nat.pair a t + 1)
+    rw [unpair_succ_snd_lt h] at h2
+    exact h2.symm
+
+theorem pathVal_pair_succ_cases (p : List Bool) (a t : Nat) :
+    pathVal p (Nat.pair a t + 1) = 0 ↔
+      (a + 1 < t → pathVal p (Nat.pair (a + 1) t) = 0)
+      ∧ (a + 1 = t → pathVal p (Nat.pair t 0) = 0)
+      ∧ (t < a → pathVal p (Nat.pair a (t + 1)) = 0)
+      ∧ (a = t → pathVal p (Nat.pair 0 (a + 1)) = 0) := by
+  cases pair_succ_cases a t with
+  | inl h =>
+    obtain ⟨hreg, heq⟩ := h
+    rw [heq]
+    constructor
+    · intro h0
+      refine ⟨fun _ => h0, fun hc => absurd hc (by omega),
+        fun hc => absurd hc (by omega), fun hc => absurd hc (by omega)⟩
+    · intro h
+      exact h.1 hreg
+  | inr h =>
+    cases h with
+    | inl h =>
+      obtain ⟨hreg, heq⟩ := h
+      rw [heq]
+      constructor
+      · intro h0
+        refine ⟨fun hc => absurd hc (by omega), fun _ => h0,
+          fun hc => absurd hc (by omega), fun hc => absurd hc (by omega)⟩
+      · intro h
+        exact h.2.1 hreg
+    | inr h =>
+      cases h with
+      | inl h =>
+        obtain ⟨hreg, heq⟩ := h
+        rw [heq]
+        constructor
+        · intro h0
+          refine ⟨fun hc => absurd hc (by omega),
+            fun hc => absurd hc (by omega), fun _ => h0,
+            fun hc => absurd hc (by omega)⟩
+        · intro h
+          exact h.2.2.1 hreg
+      | inr h =>
+        obtain ⟨hreg, heq⟩ := h
+        rw [heq]
+        constructor
+        · intro h0
+          refine ⟨fun hc => absurd hc (by omega),
+            fun hc => absurd hc (by omega),
+            fun hc => absurd hc (by omega), fun _ => h0⟩
+        · intro h
+          exact h.2.2.2 hreg
+
+theorem eVal_comp_succ_plain_cases {f : OCode} (hf : plainB f = true)
+    (a t : Nat) :
+    eVal (.comp f .succ) (Nat.pair a t) = 0 ↔
+      (a + 1 < t → ∀ p ∈ zeroCoords f, pathVal p (Nat.pair (a + 1) t) = 0)
+      ∧ (a + 1 = t → ∀ p ∈ zeroCoords f, pathVal p (Nat.pair t 0) = 0)
+      ∧ (t < a → ∀ p ∈ zeroCoords f, pathVal p (Nat.pair a (t + 1)) = 0)
+      ∧ (a = t → ∀ p ∈ zeroCoords f, pathVal p (Nat.pair 0 (a + 1)) = 0) := by
+  show eVal f (Nat.pair a t + 1) = 0 ↔ _
+  rw [eVal_eq_zero_iff_zeroCoords f hf]
+  constructor
+  · intro h
+    refine ⟨fun hr p hp => ?_, fun hr p hp => ?_,
+      fun hr p hp => ?_, fun hr p hp => ?_⟩
+    · exact ((pathVal_pair_succ_cases p a t).mp (h p hp)).1 hr
+    · exact ((pathVal_pair_succ_cases p a t).mp (h p hp)).2.1 hr
+    · exact ((pathVal_pair_succ_cases p a t).mp (h p hp)).2.2.1 hr
+    · exact ((pathVal_pair_succ_cases p a t).mp (h p hp)).2.2.2 hr
+  · intro h p hp
+    exact (pathVal_pair_succ_cases p a t).mpr
+      ⟨fun hr => h.1 hr p hp, fun hr => h.2.1 hr p hp,
+       fun hr => h.2.2.1 hr p hp, fun hr => h.2.2.2 hr p hp⟩
+
+#print axioms pair_succ_cases
+#print axioms pathVal_pair_succ_cases
+#print axioms eVal_comp_succ_plain_cases
+
 end SquaredBoundShadow
