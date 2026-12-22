@@ -234,8 +234,9 @@ anywhere in this scoping.</li>
 <p><strong>Final synthesis (2026-12-21).</strong> The whole slot-(ii)
 programme is now synthesized in
 <a href="https://github.com/IsaiahN/PvNP-Lean/blob/main/papers/final_verdict_synthesis.md">papers/final_verdict_synthesis.md</a>
-(landed records at or before commit <code>f68967f5</code> only; no new
-kernel claim). Headline: attainability of the pump condition A4 is
+(landed records at or before commit <code>f68967f5</code>, plus a dated
+addendum refreshing it to <code>67b44a6b</code>; no new kernel claim).
+Headline: attainability of the pump condition A4 is
 classified by clock class (derived for constant, input, code-only by
 the separation iff, TM2 steps and minimal fuel; refuted at proved gap
 points for size, powers, consumed, natural, combined, squared and
@@ -246,11 +247,16 @@ candidates N2/N3/N4, product, squared and concrete-bridge are
 kernel-complete under EXT-G labelling only (RUN 1607-original labels
 remain undecidable-from-text). The minimum covering set stands at 7
 slots, reducible to 6 only if product attainability collapses into
-the linear both-class; the deciding lemmas are named there. Open at
-cutoff: the two persistence inductions (EmptyPhi-iter for squared
-clocks, PsiU3m2/OracleBoundProd for product), lazy iteC exactness,
-the B0 reverse direction, and one native_decide chunk
-(<code>sq1K64_table</code>) in the committed SquaredBoundShadow.
+the linear both-class; the deciding lemmas are named there. Open at the refreshed cutoff:
+the two persistence inductions (EmptyPhi-iter for squared clocks,
+PsiU3m2/OracleBoundProd for product, the PsiU3m2 induction splice
+still unbanked), the clock-free Phi tail beyond banked slice 3, and
+one native_decide chunk
+(<code>sq1K64_table</code>) in the committed SquaredBoundShadow
+(<code>sq0K16_oracle</code> is kernel since sqbound_14). Since the
+original cutoff, section 39 now ports TM2 emptiness into this file,
+lazy iteC for progL is characterized exactly by leakZeroAt, and the
+B0 reverse is refuted globally for prog (proved on its image only).
 No P=NP/P!=NP consequence and no circuit lower bound is claimed
 anywhere in the synthesis.</p>
 </body>
