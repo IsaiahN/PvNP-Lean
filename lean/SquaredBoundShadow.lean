@@ -247,7 +247,18 @@ bound for comp-outer pairs (`pair_hit_bound_compOuter_A`
 under regime-preservation `hreg`:
 `Phi = (max m (a+I+1)+2)^(2^D)`); discharging `hreg`
 (regime control on intermediate values) remains the
-exact open term (see loop_sqbound_36).
+exact open term (see loop_sqbound_36), and (loop
+sqbound_37, PHASE 2 fill-in) hreg disposition
+(counterexample to strong hreg for all large `t`
+(`hreg_counterexample_swap`), weakened all-true-prefix
+iff `pathVal_add_iff_shiftCoords'`, unconditional
+`o=0` composed form `eVal_comp_outer_zero_A`) with
+unconditional o=0 comp-outer bound
+(`pair_hit_bound_compOuter_zero`,
+`Phi = (max m (a+I+1)+2)^(2^D)`) and succ first-hit
+bound for `rfind'` search (`hitBound1_comp_succ_plain`);
+all-true-prefix regime control for outer depth `>= 1`
+remains the exact open term (see loop_sqbound_37).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
