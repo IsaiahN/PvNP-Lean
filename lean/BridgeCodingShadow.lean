@@ -1026,10 +1026,16 @@ for Depth-2 Linear Threshold Circuits", STOC 2026, DOI
 has no `n^{2.5−ε}`-size `THR∘THR` circuits (same for `SYM∘THR`);
 Theorem 1.2 shape: a `CAPP` algorithm in time `O(2^{n−n^{O(ε)}})`.
 Provenance is NOT upgraded: in-room fetch of the ACM PDF and the
-ECCC TR26-039 page failed again at loop_bridgecoding_02 (ACM fetch
-error; ECCC maintenance page), so the verbatim text remains
-unverified in-room and the fields below stay CONDITIONAL-EXTERNAL
-on the user-supplied shapes. See papers/loop_bridgecoding_02.md.
+ECCC TR26-039 page failed again at loop_bridgecoding_02 and at
+loop_bridgecoding_06 (ACM fetch error; ECCC maintenance page; author
+slides fetch failed). At loop_bridgecoding_06 the Semantic Scholar
+API record was opened: its abstract corroborates the Theorem 1.1
+shape (f in E^NP requiring n^{2.5-eps}-size THR-o-THR circuits) and
+a 2^{n-n^{Omega(eps)}}-time algorithm (for XOR acceptance
+estimation), at abstract level only. The verbatim theorem text
+remains unverified in-room and the fields below stay
+CONDITIONAL-EXTERNAL on the user-supplied shapes. See
+papers/loop_bridgecoding_02.md and loop_bridgecoding_06.md.
 
 Shadow conventions (ours, recorded so a receiving room does not
 inherit them silently): `CappTimeShape t` says `t n · 2^{nthRoot e n}
@@ -2229,6 +2235,8 @@ theorem progL_correct : ∀ (c : Circ) (O : Nat → Bool) (acode : Nat),
       cases (evalC O (assign acode) cond).1 <;> simp
     have hvy : (if (evalC O (assign acode) y).1 then 1 else 0) ≤ 1 := by
       cases (evalC O (assign acode) y).1 <;> simp
+    have e01 : Nat.pair 0 1 = 1 := rfl
+    have e00 : Nat.pair 0 0 = 0 := rfl
     have hpair0 : Nat.pair 0
         (if (evalC O (assign acode) cond).1 then 1 else 0) ≤ 1 := by
       cases (evalC O (assign acode) cond).1 <;> decide
@@ -2286,7 +2294,7 @@ theorem progL_correct : ∀ (c : Circ) (O : Nat → Bool) (acode : Nat),
           (lazyQ O (assign acode) y)
           (if (evalC O (assign acode) x).1 then 1 else 0)
           (lazyQ O (assign acode) x)
-          (by have e : Nat.pair 0 1 = 1 := rfl; omega) hmonoY hprec0 hcg
+          (by omega) hmonoY hprec0 hcg
         simpa using hfin
       rw [OEvalnQ_comp_some O _ (by omega) _ _ _ _ _ _ _ (by have h01 : Nat.pair 0 1 = 1 := rfl; have h00 : Nat.pair 0 0 = 0 := rfl; omega) (by have h01 : Nat.pair 0 1 = 1 := rfl; have h00 : Nat.pair 0 0 = 0 := rfl; omega)
         hpair hprec]
@@ -3650,6 +3658,797 @@ theorem canLeak_iteC_of_then_query {cond x y : Circ}
   exact ⟨(exists_leakQ_pos_iff_canLeak _).mp hex,
     (leakPossibleDec_eq_true_iff _).mpr hex⟩
 
+/-! ## 16. (loop_bridgecoding_06, Task 1) Arbitrary-step prec selectors: obstruction persists
+
+Loop_05 section 14 obstructed the prec-selector class
+`precSelCode cc xc yc = .comp (.prec yc (.comp xc .zero)) (.pair
+.zero cc)`, whose step re-runs the then-subcode at input 0 ignoring
+the prec base result. Here the step is an ARBITRARY code `cg`
+(base-result reusing allowed): `precSelGenCode cc yc cg =
+.comp (.prec yc cg) (.pair .zero cc)`. The counting obstruction
+survives verbatim, because it never used the step shape: on the
+then path the prec evaluation factors (section 14 inv lemmas) as
+base `yc` at input 0 (queries = else lazy queries, by else
+exactness of `yc`), recursive prec at `pair 0 0` (again `yc` at
+fuel-1, same queries by monotonicity), plus the step `cg` at input
+`pair 0 (pair 0 (else value))` — whatever `cg` computes from the
+base result, its queries are nonnegative and additive. Hence:
+
+- `precSelGen_factor_then`: factorization at sufficient fuel with
+  explicit query equation `qcond + 2*qElse + qz` and the step
+  evaluation isolated (any `cg`, base result available in its
+  input).
+- `precSelGen_exact_imp`: exactness (pointwise, ExactAt) at the
+  iteC node forces `cond = false` or `2 * qElse ≤ qThen`: base
+  reuse cannot offset the doubled else count; it can only spend
+  the slack `qThen - 2*qElse` inside `cg`.
+- `precSelGen_exact_imp_strong` (two-oracle): if additionally the
+  selector is exact at two oracles agreeing off one then-index,
+  with cond true at both, equal cond/else counts and else value,
+  but different then values, then `2*qElse + 1 ≤ qThen`: the step
+  must spend at least one query on the flipped index (new lemma
+  `queries_zero_independent`: a zero-query evaluation is
+  oracle-independent), so even counting-permitted cases
+  (`qThen ≥ 2*qElse`) need genuine slack.
+- Corollaries: `precSelGen_not_exactAt_leakCirc` (all subcodes
+  exact leaves, any step: 2*1 ≤ 1 false) and
+  `precSelGen_not_exactAt_dupLeaf` (then-branch
+  `andC (oracleLeaf 1) (oracleLeaf 1)`, 2*1+1 ≤ 2 false via the
+  strong form; the counting-permitted case is still obstructed
+  by dependence).
+
+Not claimed: exactness constructions for arbitrary-step prec
+selectors in the slack regime (`qThen ≥ 2*qElse + 1` and step
+shortcutting): possible in principle pointwise (step computes
+then-value with fewer queries than the then subcode, e.g. by
+short-circuit/reuse inside `cg`), but no general construction is
+formalized; the obstruction theorems above are the exact boundary
+proved here: necessary conditions `cond=false ∨ 2*qElse ≤ qThen`
+(pointwise) and `2*qElse+1 ≤ qThen` (two-oracle with flipped
+then-value). -/
+
+/-- Generalized prec-selector class: arbitrary step code `cg`
+(base result available in its input), else base `yc`, cond `cc`. -/
+def precSelGenCode (cc cg yc : OCode) : OCode :=
+  .comp (.prec yc cg) (.pair .zero cc)
+
+/-- Zero-query evaluations are oracle-independent (any code,
+any fuel): if an evaluation spends no queries, its result is the
+same under every oracle. Contrapositive used below: a result that
+flips when one oracle index flips spends at least one query. -/
+theorem queries_zero_independent : ∀ (F : Nat) (P : OCode) (x : Nat)
+    (O : Nat → Bool) (y : Nat),
+    OEvalnQ O F P x = some (y, 0) → ∀ O' : Nat → Bool,
+      OEvalnQ O' F P x = some (y, 0) := by
+  intro F
+  induction F with
+  | zero =>
+    intro P x O y h
+    simp [OEvalnQ] at h
+  | succ F ihk =>
+    intro P
+    induction P with
+    | zero =>
+      intro x O y h O'
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h ⊢
+      exact h
+    | succ =>
+      intro x O y h O'
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h ⊢
+      exact h
+    | left =>
+      intro x O y h O'
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h ⊢
+      exact h
+    | right =>
+      intro x O y h O'
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h ⊢
+      exact h
+    | query =>
+      intro x O y h O'
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h ⊢
+    | pair cf cg ihf ihg =>
+      intro x O y h O'
+      by_cases hx : x ≤ F
+      · cases hcf : OEvalnQ O (F + 1) cf x with
+        | none => simp [OEvalnQ, hx, hcf] at h
+        | some p =>
+          obtain ⟨u, qu⟩ := p
+          cases hcg : OEvalnQ O (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hcf, hcg] at h
+          | some p2 =>
+            obtain ⟨w, qw⟩ := p2
+            have hh : OEvalnQ O (F + 1) (.pair cf cg) x
+                = some (Nat.pair u w, qu + qw) := by
+              simp [OEvalnQ, hx, hcf, hcg]
+            rw [hh] at h
+            have hq : qu + qw = 0 :=
+              congrArg Prod.snd (Option.some.inj h)
+            have hqu : qu = 0 := by omega
+            have hqw : qw = 0 := by omega
+            rw [hqu] at hcf
+            rw [hqw] at hcg
+            have hyy : y = Nat.pair u w := by
+              have := congrArg Prod.fst (Option.some.inj h)
+              exact this.symm
+            subst hyy
+            simp [OEvalnQ, hx, ihf x O u hcf O', ihg x O w hcg O']
+      · simp [OEvalnQ, hx] at h
+    | comp cf cg ihf ihg =>
+      intro x O y h O'
+      by_cases hx : x ≤ F
+      · cases hcg : OEvalnQ O (F + 1) cg x with
+        | none => simp [OEvalnQ, hx, hcg] at h
+        | some p =>
+          obtain ⟨u, qu⟩ := p
+          cases hcf : OEvalnQ O (F + 1) cf u with
+          | none => simp [OEvalnQ, hx, hcg, hcf] at h
+          | some p2 =>
+            obtain ⟨v, qv⟩ := p2
+            have hh : OEvalnQ O (F + 1) (.comp cf cg) x
+                = some (v, qu + qv) := by
+              simp [OEvalnQ, hx, hcg, hcf]
+            rw [hh] at h
+            have hq : qu + qv = 0 :=
+              congrArg Prod.snd (Option.some.inj h)
+            have hqu : qu = 0 := by omega
+            have hqv : qv = 0 := by omega
+            rw [hqu] at hcg
+            rw [hqv] at hcf
+            have hyy : y = v := by
+              have := congrArg Prod.fst (Option.some.inj h)
+              exact this.symm
+            rw [hyy]
+            have hu : OEvalnQ O' (F + 1) cg x = some (u, 0) :=
+              ihg x O u hcg O'
+            have hv := ihf u O v hcf O'
+            simp [OEvalnQ, hx, hu, hv]
+      · simp [OEvalnQ, hx] at h
+    | prec cf cg ihf ihg =>
+      intro x O y h O'
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      by_cases hx : Nat.pair a m ≤ F
+      · simp only [OEvalnQ, hx, Option.bind_some, Nat.unpaired, Nat.unpair_pair,
+          Option.map_bind] at h
+        cases m with
+        | zero =>
+          cases hcf : OEvalnQ O (F + 1) cf a with
+          | none => simp [hcf] at h
+          | some p =>
+            obtain ⟨base, qb⟩ := p
+            have hcomp : (base, qb) = (y, 0) := by
+              simpa [hcf] using h
+            have hqb0 : qb = 0 := (Prod.mk.injEq .. |>.mp hcomp).2
+            rw [hqb0] at hcf
+            have hf' := ihf a O base hcf O'
+            have hh' : OEvalnQ O' (F + 1) (.prec cf cg) (Nat.pair a 0)
+                = some (base, 0) := by
+              simp [OEvalnQ, hx, hf']
+            rw [← (Prod.mk.injEq .. |>.mp hcomp).1]
+            exact hh'
+        | succ m' =>
+          cases hcf : OEvalnQ O (F + 1) cf a with
+          | none => simp [hcf] at h
+          | some p =>
+            obtain ⟨base, qb⟩ := p
+            cases hprec : OEvalnQ O F (.prec cf cg) (Nat.pair a m') with
+            | none => simp [hcf, hprec] at h
+            | some pp =>
+              obtain ⟨i, qi⟩ := pp
+              cases hcg : OEvalnQ O (F + 1) cg
+                  (Nat.pair a (Nat.pair m' i)) with
+              | none => simp [hcf, hprec, hcg] at h
+              | some p3 =>
+                obtain ⟨z, qz⟩ := p3
+                have hcomp : (z, qb + qi + qz) = (y, 0) := by
+                  simpa [hcf, hprec, hcg] using h
+                have hq : qb + qi + qz = 0 :=
+                  (Prod.mk.injEq .. |>.mp hcomp).2
+                have hqb0 : qb = 0 := by omega
+                have hqi0 : qi = 0 := by omega
+                have hqz0 : qz = 0 := by omega
+                rw [hqb0] at hcf
+                rw [hqi0] at hprec
+                rw [hqz0] at hcg
+                have hf' := ihf a O base hcf O'
+                have hrec' := ihk (.prec cf cg) (Nat.pair a m') O i hprec O'
+                have hg' := ihg (Nat.pair a (Nat.pair m' i)) O z hcg O'
+                have hh' : OEvalnQ O' (F + 1) (.prec cf cg)
+                    (Nat.pair a (m' + 1)) = some (z, 0) := by
+                  simp [OEvalnQ, hx, hf', hrec', hg']
+                rw [← (Prod.mk.injEq .. |>.mp hcomp).1]
+                exact hh'
+      · simp [OEvalnQ, hx] at h
+    | rfind' cf ihf =>
+      intro x O y h O'
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      by_cases hx : Nat.pair a m ≤ F
+      · simp only [OEvalnQ, hx, Option.bind_some, Nat.unpaired, Nat.unpair_pair,
+          Option.map_bind] at h
+        cases hcf : OEvalnQ O (F + 1) cf (Nat.pair a m) with
+        | none => simp [hcf] at h
+        | some p =>
+          obtain ⟨u, qu⟩ := p
+          cases u with
+          | zero =>
+            have hcomp : (m, qu) = (y, 0) := by
+              simpa [hcf] using h
+            have hq0 : qu = 0 := (Prod.mk.injEq .. |>.mp hcomp).2
+            rw [hq0] at hcf
+            have hf' := ihf (Nat.pair a m) O 0 hcf O'
+            have hh' : OEvalnQ O' (F + 1) (.rfind' cf) (Nat.pair a m)
+                = some (m, 0) := by
+              simp [OEvalnQ, hx, hf']
+            rw [← (Prod.mk.injEq .. |>.mp hcomp).1]
+            exact hh'
+          | succ u' =>
+            cases hrec : OEvalnQ O F (.rfind' cf) (Nat.pair a (m + 1)) with
+            | none => simp [hcf, hrec] at h
+            | some p3 =>
+              obtain ⟨res, qr⟩ := p3
+              have hcomp : (res, qu + qr) = (y, 0) := by
+                simpa [hcf, hrec] using h
+              have hq : qu + qr = 0 :=
+                (Prod.mk.injEq .. |>.mp hcomp).2
+              have hqu0 : qu = 0 := by omega
+              have hqr0 : qr = 0 := by omega
+              rw [hqu0] at hcf
+              rw [hqr0] at hrec
+              have hf' := ihf (Nat.pair a m) O (u' + 1) hcf O'
+              have hrec' := ihk (.rfind' cf) (Nat.pair a (m + 1)) O res hrec O'
+              have hh' : OEvalnQ O' (F + 1) (.rfind' cf) (Nat.pair a m)
+                  = some (res, 0) := by
+                simp [OEvalnQ, hx, hf', hrec']
+              rw [← (Prod.mk.injEq .. |>.mp hcomp).1]
+              exact hh'
+      · simp [OEvalnQ, hx] at h
+
+/-- Factorization of a generalized prec selector on the then path:
+total queries are `qcond + 2*qElse + qz` for some step count `qz`,
+with the step evaluation (base result in its input) isolated. -/
+theorem precSelGen_factor_then {cc yc cg : OCode} {O : Nat → Bool}
+    {acode : Nat} {cond y : Circ}
+    (hc : ExactAt cc O acode cond) (hy : ExactAt yc O acode y)
+    (hsel : ∃ F v q, OEvalnQ O F (precSelGenCode cc cg yc) 0 = some (v, q))
+    (hcond : (evalC O (assign acode) cond).1 = true) :
+    ∃ (F qz z : Nat),
+      OEvalnQ O F (precSelGenCode cc cg yc) 0
+        = some (z, (evalC O (assign acode) cond).2.1
+          + 2 * (evalC O (assign acode) y).2.1 + qz)
+      ∧ OEvalnQ O F cg (Nat.pair 0 (Nat.pair 0
+          (if (evalC O (assign acode) y).1 then 1 else 0)))
+        = some (z, qz) := by
+  obtain ⟨Fw, v0, q0, hwF0⟩ := hsel
+  obtain ⟨Fc, hcF0⟩ := hc
+  obtain ⟨Fy, hyF0⟩ := hy
+  set F := max (max Fw Fc) Fy with hFdef
+  have hwF := OEvalnQ_mono Fw F (by omega) _ 0 O _ hwF0
+  have hcF := OEvalnQ_mono Fc F (by omega) _ 0 O _ hcF0
+  have hyF := OEvalnQ_mono Fy F (by omega) _ 0 O _ hyF0
+  obtain ⟨u1, v1, qu1, qv1, hpairF, hprecF, hv0eq, hqwhole⟩ :=
+    OEvalnQ_comp_inv O F _ _ 0 _ _ hwF
+  obtain ⟨u0, u2, qz0, q2, hzF, hccF, hu1, hqu1⟩ :=
+    OEvalnQ_pair_inv O F _ _ 0 _ _ hpairF
+  obtain ⟨hu0, hq0⟩ := OEvalnQ_zero_inv O F 0 _ _ hzF
+  have hcc : (u2, q2) = ((if (evalC O (assign acode) cond).1 then 1 else 0),
+      (evalC O (assign acode) cond).2.1) :=
+    Option.some.inj (hccF.symm.trans hcF)
+  obtain ⟨hu2, hq2⟩ := Prod.mk.injEq .. |>.mp hcc
+  have hu1' : u1 = Nat.pair 0 1 := by
+    rw [hu1, hu0, hu2, hcond]
+    simp
+  rw [hu1'] at hprecF
+  obtain ⟨base, qb, i, qi, z', qz, hcfF, hrecF, hstepF, hz', hqprec⟩ :=
+    OEvalnQ_prec_one_inv O F _ _ 0 _ _ hprecF
+  have hqb : qb = (evalC O (assign acode) y).2.1 :=
+    (Prod.mk.injEq .. |>.mp (Option.some.inj (hcfF.symm.trans hyF))).2
+  have hbase : base = (if (evalC O (assign acode) y).1 then 1 else 0) :=
+    (Prod.mk.injEq .. |>.mp (Option.some.inj (hcfF.symm.trans hyF))).1
+  obtain ⟨v2, qv2, hcf2, hiv, hqi⟩ :=
+    OEvalnQ_prec_zero_inv O (F - 1) _ _ 0 _ _ hrecF
+  have hcf2F := OEvalnQ_mono (F - 1) F (by omega) _ 0 O _ hcf2
+  have h1 : (v2, qv2) = (base, qb) :=
+    Option.some.inj (hcf2F.symm.trans hcfF)
+  have hqi2 : qi = qb := by
+    rw [hqi]
+    exact (Prod.mk.injEq .. |>.mp h1).2
+  have hi : i = (if (evalC O (assign acode) y).1 then 1 else 0) :=
+    hiv.trans ((Prod.mk.injEq .. |>.mp h1).1.trans hbase)
+  rw [hi] at hstepF
+  refine ⟨F, qz, z', ?_, hstepF⟩
+  rw [hwF]
+  have hv0 : v0 = z' := hv0eq.trans hz'
+  have hqeq : q0 = (evalC O (assign acode) cond).2.1
+      + 2 * (evalC O (assign acode) y).2.1 + qz := by omega
+  rw [hv0, hqeq]
+
+/-- OBSTRUCTION (arbitrary step): exactness of a generalized prec
+selector forces `cond = false` or `2*qElse ≤ qThen`; base-result
+reuse inside the step cannot beat the counting (`qz ≥ 0`). -/
+theorem precSelGen_exact_imp {cc yc cg : OCode} {O : Nat → Bool}
+    {acode : Nat} {cond x y : Circ}
+    (hc : ExactAt cc O acode cond) (hy : ExactAt yc O acode y)
+    (hw : ExactAt (precSelGenCode cc cg yc) O acode (.iteC cond x y)) :
+    (evalC O (assign acode) cond).1 = false
+      ∨ 2 * (evalC O (assign acode) y).2.1
+        ≤ (evalC O (assign acode) x).2.1 := by
+  by_cases hcond : (evalC O (assign acode) cond).1 = true
+  · right
+    obtain ⟨Fw, hwF0⟩ := hw
+    obtain ⟨F, qz, z, hselF, _⟩ :=
+      precSelGen_factor_then hc hy ⟨Fw, _, _, hwF0⟩ hcond
+    have e1 := OEvalnQ_mono F (max F Fw) (Nat.le_max_left F Fw) _ 0 O _ hselF
+    have e2 := OEvalnQ_mono Fw (max F Fw) (Nat.le_max_right F Fw) _ 0 O _ hwF0
+    have hqeq : (evalC O (assign acode) cond).2.1
+        + 2 * (evalC O (assign acode) y).2.1 + qz
+        = (evalC O (assign acode) (.iteC cond x y)).2.1 := by
+      have h := Option.some.inj (e1.symm.trans e2)
+      exact (Prod.mk.injEq .. |>.mp h).2
+    have hqite : (evalC O (assign acode) (.iteC cond x y)).2.1
+        = (evalC O (assign acode) cond).2.1
+          + (evalC O (assign acode) x).2.1 := by
+      simp [evalC_iteC, hcond]
+    omega
+  · left
+    cases h : (evalC O (assign acode) cond).1 with
+    | false => rfl
+    | true => exact absurd h hcond
+
+/-- OBSTRUCTION, strong two-oracle form: with exactness at two
+oracles agreeing on cond/else data but differing in the then
+value, the step must spend a genuine query (`qz ≥ 1` by
+`queries_zero_independent`), so `2*qElse + 1 ≤ qThen`. -/
+theorem precSelGen_exact_imp_strong {cc yc cg : OCode}
+    {O₁ O₂ : Nat → Bool} {acode : Nat} {cond x y : Circ}
+    (hc₁ : ExactAt cc O₁ acode cond) (hc₂ : ExactAt cc O₂ acode cond)
+    (hy₁ : ExactAt yc O₁ acode y) (hy₂ : ExactAt yc O₂ acode y)
+    (hw₁ : ExactAt (precSelGenCode cc cg yc) O₁ acode (.iteC cond x y))
+    (hw₂ : ExactAt (precSelGenCode cc cg yc) O₂ acode (.iteC cond x y))
+    (hcond₁ : (evalC O₁ (assign acode) cond).1 = true)
+    (hcond₂ : (evalC O₂ (assign acode) cond).1 = true)
+    (hqc : (evalC O₁ (assign acode) cond).2.1
+      = (evalC O₂ (assign acode) cond).2.1)
+    (hqy : (evalC O₁ (assign acode) y).2.1
+      = (evalC O₂ (assign acode) y).2.1)
+    (hvy : (evalC O₁ (assign acode) y).1 = (evalC O₂ (assign acode) y).1)
+    (hvx : (evalC O₁ (assign acode) x).1 ≠ (evalC O₂ (assign acode) x).1) :
+    2 * (evalC O₁ (assign acode) y).2.1 + 1
+      ≤ (evalC O₁ (assign acode) x).2.1 := by
+  obtain ⟨Fw₁, hwF₁0⟩ := hw₁
+  obtain ⟨Fw₂, hwF₂0⟩ := hw₂
+  obtain ⟨F₁, qz₁, z₁, hsel₁, hcg₁⟩ :=
+    precSelGen_factor_then hc₁ hy₁ ⟨Fw₁, _, _, hwF₁0⟩ hcond₁
+  obtain ⟨F₂, qz₂, z₂, hsel₂, hcg₂⟩ :=
+    precSelGen_factor_then hc₂ hy₂ ⟨Fw₂, _, _, hwF₂0⟩ hcond₂
+  have e₁ := OEvalnQ_mono F₁ (max F₁ Fw₁) (Nat.le_max_left F₁ Fw₁) _ 0 O₁ _
+    hsel₁
+  have e₂ := OEvalnQ_mono Fw₁ (max F₁ Fw₁) (Nat.le_max_right F₁ Fw₁) _ 0 O₁ _
+    hwF₁0
+  have e₃ := OEvalnQ_mono F₂ (max F₂ Fw₂) (Nat.le_max_left F₂ Fw₂) _ 0 O₂ _
+    hsel₂
+  have e₄ := OEvalnQ_mono Fw₂ (max F₂ Fw₂) (Nat.le_max_right F₂ Fw₂) _ 0 O₂ _
+    hwF₂0
+  have hz₁ : z₁ = (if (evalC O₁ (assign acode) x).1 then 1 else 0) := by
+    have h := Option.some.inj (e₁.symm.trans e₂)
+    have h1 := (Prod.mk.injEq .. |>.mp h).1
+    simpa [evalC_iteC, hcond₁] using h1
+  have hz₂ : z₂ = (if (evalC O₂ (assign acode) x).1 then 1 else 0) := by
+    have h := Option.some.inj (e₃.symm.trans e₄)
+    have h1 := (Prod.mk.injEq .. |>.mp h).1
+    simpa [evalC_iteC, hcond₂] using h1
+  have hzne : z₁ ≠ z₂ := by
+    rw [hz₁, hz₂]
+    cases hx1 : (evalC O₁ (assign acode) x).1 <;>
+      cases hx2 : (evalC O₂ (assign acode) x).1 <;> simp_all
+  have hqite₁ : (evalC O₁ (assign acode) (.iteC cond x y)).2.1
+      = (evalC O₁ (assign acode) cond).2.1
+        + (evalC O₁ (assign acode) x).2.1 := by
+    simp [evalC_iteC, hcond₁]
+  have hq₁eq : (evalC O₁ (assign acode) cond).2.1
+      + 2 * (evalC O₁ (assign acode) y).2.1 + qz₁
+      = (evalC O₁ (assign acode) cond).2.1
+        + (evalC O₁ (assign acode) x).2.1 := by
+    have h := Option.some.inj (e₁.symm.trans e₂)
+    have h2 := (Prod.mk.injEq .. |>.mp h).2
+    rw [hqite₁] at h2
+    exact h2
+  have hqz₁ : 1 ≤ qz₁ := by
+    by_contra hcon
+    push_neg at hcon
+    have hqz10 : qz₁ = 0 := by omega
+    rw [hqz10] at hcg₁
+    have hcg₂' := queries_zero_independent F₁ cg
+      (Nat.pair 0 (Nat.pair 0
+        (if (evalC O₁ (assign acode) y).1 then 1 else 0))) O₁ z₁ hcg₁ O₂
+    rw [show (if (evalC O₂ (assign acode) y).1 then 1 else 0)
+        = (if (evalC O₁ (assign acode) y).1 then 1 else 0) by rw [hvy]] at hcg₂
+    have hmono := OEvalnQ_mono F₁ (max F₁ F₂) (Nat.le_max_left _ _) _ _ O₂ _
+      hcg₂'
+    have hmono2 := OEvalnQ_mono F₂ (max F₁ F₂) (Nat.le_max_right _ _) _ _ O₂ _
+      hcg₂
+    have hzz : z₁ = z₂ :=
+      congrArg Prod.fst (Option.some.inj (hmono.symm.trans hmono2))
+    exact hzne hzz
+  omega
+
+/-- No arbitrary-step prec selector is exact at `leakCirc` under
+the true oracle (counting form). -/
+theorem precSelGen_not_exactAt_leakCirc {cc yc cg : OCode}
+    (hc : ExactAt cc (fun _ => true) 0 (.oracleLeaf 0))
+    (hy : ExactAt yc (fun _ => true) 0 (.oracleLeaf 2)) :
+    ¬ ExactAt (precSelGenCode cc cg yc) (fun _ => true) 0 leakCirc := by
+  intro hw
+  have h := precSelGen_exact_imp hc hy hw
+  have e0 : (evalC (fun _ => true) (assign 0) (.oracleLeaf 0)).1 = true := by
+    decide
+  have e1 : (evalC (fun _ => true) (assign 0) (.oracleLeaf 2)).2.1 = 1 := by
+    decide
+  have e2 : (evalC (fun _ => true) (assign 0) (.oracleLeaf 1)).2.1 = 1 := by
+    decide
+  cases h with
+  | inl h => rw [e0] at h; exact Bool.noConfusion h
+  | inr h => rw [e1, e2] at h; omega
+
+/-- Counting-permitted but dependence-obstructed: then-branch
+`andC (oracleLeaf 1) (oracleLeaf 1)` (qx = 2, vx depends on index
+1), else `oracleLeaf 2` (qy = 1): two-oracle exactness would need
+`2*1 + 1 ≤ 2`. -/
+theorem precSelGen_not_exactAt_dupLeaf {cc yc cg : OCode}
+    (hcT : ExactAt cc (fun _ => true) 0 (.oracleLeaf 0))
+    (hcU : ExactAt cc (updFun (fun _ => true) 1 false) 0 (.oracleLeaf 0))
+    (hyT : ExactAt yc (fun _ => true) 0 (.oracleLeaf 2))
+    (hyU : ExactAt yc (updFun (fun _ => true) 1 false) 0 (.oracleLeaf 2)) :
+    ¬ (ExactAt (precSelGenCode cc cg yc) (fun _ => true) 0
+        (.iteC (.oracleLeaf 0)
+          (.andC (.oracleLeaf 1) (.oracleLeaf 1)) (.oracleLeaf 2))
+      ∧ ExactAt (precSelGenCode cc cg yc)
+        (updFun (fun _ => true) 1 false) 0
+        (.iteC (.oracleLeaf 0)
+          (.andC (.oracleLeaf 1) (.oracleLeaf 1)) (.oracleLeaf 2))) := by
+  rintro ⟨hwT, hwU⟩
+  have h := precSelGen_exact_imp_strong hcT hcU hyT hyU hwT hwU
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+  have e1 : (evalC (fun _ => true) (assign 0) (.oracleLeaf 2)).2.1 = 1 := by
+    decide
+  have e2 : (evalC (fun _ => true) (assign 0)
+      (.andC (.oracleLeaf 1) (.oracleLeaf 1))).2.1 = 2 := by decide
+  rw [e1, e2] at h
+  omega
+
+/-! ## 17. (loop_bridgecoding_06, Task 2) Rfind-headed selectors: first-round factorization, exact leaf construction, general-branch boundary
+
+Two results:
+
+- `OEvalnQ_rfind_first` (kernel factorization): a successful
+  `rfind'` evaluation at `pair a m` factors through its first
+  round `rf (pair a m)`, whose queries are paid in the total;
+  if the first round returns 0 the search stops there.
+- Exact construction for leaf branches (`rfindSelLeaf_exactAt`):
+  cond and both branches are oracle leaves. The selector is
+  two-stage: a query-free `rfind'` stage computing the branch
+  index (0 = else, 1 = then) by rounds on the cond value, then a
+  query-remap stage (`.comp .query fIdxCode`, `fIdxCode`
+  query-free) querying the branch leaf's index. Total queries 2 =
+  lazy count, value exact, at sufficient fuel, every oracle.
+  This refutes any blanket "rfind-headed selectors always leak"
+  claim: the leak in the prec route came from evaluating branch
+  *programs*; here branch values are single queries remapped
+  query-freely from the index.
+
+Boundary for general branches: if both branches are arbitrary
+circuits, the second stage must run the branch program selected
+by the index — a value-conditional on a Nat input. If that stage
+is prec-headed, section 16's obstruction applies to it verbatim
+(the counting form, with the index in place of the cond flag);
+if it is rfind-headed again, the round table must encode
+(branch, value) in the stop index and the predicate code must
+spend the chosen branch's queries only on its own rounds — the
+input-conditional leak for the predicate at the off-branch round
+inputs is the same phenomenon one level down, and a general
+all-shapes impossibility theorem is NOT claimed here (the
+leaf construction shows the shape class is not uniformly
+obstructed; the traced prefix invariant for arbitrary
+two-stage selectors remains open, narrowed to the stage-2
+conditional). -/
+
+/-- First-round factorization for `rfind'`: the predicate at the
+starting index is always evaluated, and its queries are paid. -/
+theorem OEvalnQ_rfind_first : ∀ (O : Nat → Bool) (F : Nat) (rf : OCode)
+    (a m y q : Nat),
+    OEvalnQ O F (.rfind' rf) (Nat.pair a m) = some (y, q) →
+    ∃ x qx, OEvalnQ O F rf (Nat.pair a m) = some (x, qx)
+      ∧ qx ≤ q ∧ (x = 0 → y = m ∧ q = qx) := by
+  intro O F
+  induction F with
+  | zero =>
+    intro rf a m y q h
+    simp [OEvalnQ] at h
+  | succ F ihk =>
+    intro rf a m y q h
+    by_cases hg : Nat.pair a m ≤ F
+    · have hex : ∃ x qx, OEvalnQ O (F + 1) rf (Nat.pair a m)
+          = some (x, qx) := by
+        cases hrf : OEvalnQ O (F + 1) rf (Nat.pair a m) with
+        | none => simp [OEvalnQ, hg, hrf] at h
+        | some p =>
+          obtain ⟨x, qx⟩ := p
+          exact ⟨x, qx, rfl⟩
+      obtain ⟨x, qx, hrf⟩ := hex
+      · by_cases hx0 : x = 0
+        · have hh : OEvalnQ O (F + 1) (.rfind' rf) (Nat.pair a m)
+              = some (m, qx) := by
+            simp [OEvalnQ, hg, hrf, hx0]
+          rw [hh] at h
+          have hcomp := Prod.mk.injEq .. |>.mp (Option.some.inj h)
+          exact ⟨x, qx, hrf, by omega,
+            fun _ => ⟨hcomp.1.symm, hcomp.2.symm⟩⟩
+        · cases hrec : OEvalnQ O F (.rfind' rf) (Nat.pair a (m + 1)) with
+          | none => simp [OEvalnQ, hg, hrf, hrec, hx0] at h
+          | some p3 =>
+            obtain ⟨res, qr⟩ := p3
+            have hh : OEvalnQ O (F + 1) (.rfind' rf) (Nat.pair a m)
+                = some (res, qx + qr) := by
+              simp [OEvalnQ, hg, hrf, hrec, hx0]
+            rw [hh] at h
+            have hcomp := Prod.mk.injEq .. |>.mp (Option.some.inj h)
+            exact ⟨x, qx, hrf, by omega,
+              fun hx => absurd hx hx0⟩
+    · simp [OEvalnQ, hg] at h
+
+/-- `constNat` at arbitrary input (guard-bounded). -/
+theorem constNat_eval_at : ∀ (k F x : Nat) (O : Nat → Bool),
+    1 ≤ F → x ≤ F - 1 → k ≤ F - 1 →
+    OEvalnQ O F (constNat k) x = some (k, 0) := by
+  intro k
+  induction k with
+  | zero =>
+    intro F x O hF hx _
+    exact OEvalnQ_zero_some O F hF x hx
+  | succ k ih =>
+    intro F x O hF hx hk
+    have h1 := OEvalnQ_comp_some O F hF .succ (constNat k) x k (k + 1) 0 0
+      hx (by omega)
+      (ih F x O hF hx (by omega))
+      (OEvalnQ_succ_some O F hF k (by omega))
+    simpa [constNat] using h1
+
+/-- Identity code evaluation (pair of projections). -/
+theorem idCode_eval (O : Nat → Bool) (F : Nat) (hF : 1 ≤ F) (x : Nat)
+    (hx : x ≤ F - 1) :
+    OEvalnQ O F (.pair .left .right) x = some (x, 0) := by
+  have h1 := OEvalnQ_pair_some O F hF .left .right x _ _ _ _
+    hx (OEvalnQ_left_some O F hF x hx) (OEvalnQ_right_some O F hF x hx)
+  simpa [Nat.pair_unpair] using h1
+
+/-- Rfind predicate code: returns the flag component `a` at round
+`m = 0` (stop iff `a = 0`), and 0 at round `m = 1` (stop). -/
+def rfCode : OCode := .prec (.pair .left .right) .zero
+
+theorem rfCode_eval00 (O : Nat → Bool) (F : Nat) (hF : 3 ≤ F) :
+    OEvalnQ O F rfCode (Nat.pair 0 0) = some (0, 0) := by
+  obtain ⟨F', rfl⟩ : ∃ F', F = F' + 1 := ⟨F - 1, by omega⟩
+  show OEvalnQ O (F' + 1) (.prec (.pair .left .right) .zero)
+    (Nat.pair 0 0) = some (0, 0)
+  apply OEvalnQ_prec_zero_some O F' _ _ 0 0 0
+  · have e : Nat.pair 0 0 = 0 := rfl
+    omega
+  · exact idCode_eval O _ (by omega) 0 (by omega)
+
+theorem rfCode_eval10 (O : Nat → Bool) (F : Nat) (hF : 3 ≤ F) :
+    OEvalnQ O F rfCode (Nat.pair 1 0) = some (1, 0) := by
+  obtain ⟨F', rfl⟩ : ∃ F', F = F' + 1 := ⟨F - 1, by omega⟩
+  show OEvalnQ O (F' + 1) (.prec (.pair .left .right) .zero)
+    (Nat.pair 1 0) = some (1, 0)
+  apply OEvalnQ_prec_zero_some O F' _ _ 1 1 0
+  · have e : Nat.pair 1 0 = 2 := by decide
+    omega
+  · exact idCode_eval O _ (by omega) 1 (by omega)
+
+theorem rfCode_eval11 (O : Nat → Bool) (F : Nat) (hF : 4 ≤ F) :
+    OEvalnQ O F rfCode (Nat.pair 1 1) = some (0, 0) := by
+  obtain ⟨F', rfl⟩ : ∃ F', F = F' + 2 := ⟨F - 2, by omega⟩
+  show OEvalnQ O (F' + 2) (.prec (.pair .left .right) .zero)
+    (Nat.pair 1 1) = some (0, 0)
+  have e11 : Nat.pair 1 1 = 3 := by decide
+  have e10 : Nat.pair 1 0 = 2 := by decide
+  have hg1 : Nat.pair 1 1 ≤ F' + 1 := by omega
+  have hg0 : Nat.pair 1 0 ≤ F' := by omega
+  have hcf : OEvalnQ O (F' + 2) (.pair .left .right) 1 = some (1, 0) :=
+    idCode_eval O _ (by omega) 1 (by omega)
+  have hprec : OEvalnQ O (F' + 1)
+      (.prec (.pair .left .right) .zero) (Nat.pair 1 0) = some (1, 0) :=
+    OEvalnQ_prec_zero_some O F' _ _ _ _ _ hg0
+      (idCode_eval O _ (by omega) 1 (by omega))
+  have hcg : OEvalnQ O (F' + 2) (.zero : OCode)
+      (Nat.pair 1 (Nat.pair 0 1)) = some (0, 0) := by
+    apply OEvalnQ_zero_some O _ (by omega)
+    have e1 : Nat.pair 0 1 = 1 := rfl
+    rw [e1]
+    have e2 : Nat.pair 1 1 = 3 := by decide
+    omega
+  have hfin := OEvalnQ_prec_one_some O F' _ _ 1 1 0 1 0 0 0
+    hg1 hcf hprec hcg
+  simpa using hfin
+
+/-- Rfind stage: searches from round `cv`, returns index `cv`,
+zero queries (predicate query-free). -/
+theorem rfind_rfCode_eval (O : Nat → Bool) (F : Nat) (hF : 5 ≤ F)
+    (cv : Nat) (hcv : cv ≤ 1) :
+    OEvalnQ O F (.rfind' rfCode) (Nat.pair cv 0) = some (cv, 0) := by
+  interval_cases cv
+  · have hrf := rfCode_eval00 O F (by omega)
+    obtain ⟨F', rfl⟩ : ∃ F', F = F' + 1 := ⟨F - 1, by omega⟩
+    have hg : (guard (Nat.pair 0 0 ≤ F') : Option Unit) = some () := by
+      simp [show Nat.pair 0 0 ≤ F' by
+        have e : Nat.pair 0 0 = 0 := rfl; omega]
+    simp only [OEvalnQ, hg, Option.bind_some, Nat.unpaired, Nat.unpair_pair,
+      Option.map_bind]
+    simp [hrf]
+  · obtain ⟨F', rfl⟩ : ∃ F', F = F' + 1 := ⟨F - 1, by omega⟩
+    obtain ⟨F'', rfl⟩ : ∃ F'', F' = F'' + 1 := ⟨F' - 1, by omega⟩
+    have hrf1 := rfCode_eval10 O (F'' + 1 + 1) (by omega)
+    have hrf2 := rfCode_eval11 O (F'' + 1) (by omega)
+    have e10 : Nat.pair 1 0 = 2 := by decide
+    have e11 : Nat.pair 1 1 = 3 := by decide
+    have hg : (guard (Nat.pair 1 0 ≤ F'' + 1) : Option Unit) = some () := by
+      simp [show Nat.pair 1 0 ≤ F'' + 1 by omega]
+    have hg2 : (guard (Nat.pair 1 1 ≤ F'') : Option Unit) = some () := by
+      simp [show Nat.pair 1 1 ≤ F'' by omega]
+    have hrec : OEvalnQ O (F'' + 1) (.rfind' rfCode) (Nat.pair 1 1)
+        = some (1, 0) := by
+      simp [OEvalnQ, hg2, hrf2]
+    simp [OEvalnQ, hg, hrf1, hrec]
+
+/-- Index-to-query-index remap (query-free prec). -/
+def fIdxCode (jX jY : Nat) : OCode :=
+  .comp (.prec (constNat jY) (constNat jX))
+    (.pair .zero (.pair .left .right))
+
+theorem fIdxCode_eval (O : Nat → Bool) (F jX jY idx : Nat)
+    (hjX : jX + 2 ≤ F) (hjY : jY + 2 ≤ F)
+    (hjX2 : Nat.pair 0 (Nat.pair 0 jY) ≤ F - 1) (hidx : idx ≤ 1) :
+    OEvalnQ O F (fIdxCode jX jY) idx
+      = some ((if idx = 0 then jY else jX), 0) := by
+  obtain ⟨F', rfl⟩ : ∃ F', F = F' + 2 := ⟨F - 2, by omega⟩
+  have e01 : Nat.pair 0 1 = 1 := rfl
+  have e00 : Nat.pair 0 0 = 0 := rfl
+  interval_cases idx
+  · have hpair : OEvalnQ O (F' + 2) (.pair .zero (.pair .left .right)) 0
+        = some (Nat.pair 0 0, 0) := by
+      have h1 := OEvalnQ_pair_some O (F' + 2) (by omega) .zero
+        (.pair .left .right) 0 _ _ _ _ (by omega)
+        (OEvalnQ_zero_some O _ (by omega) 0 (by omega))
+        (idCode_eval O _ (by omega) 0 (by omega))
+      simpa using h1
+    have hprec : OEvalnQ O (F' + 2) (.prec (constNat jY) (constNat jX))
+        (Nat.pair 0 0) = some (jY, 0) :=
+      OEvalnQ_prec_zero_some O (F' + 1) _ _ _ _ _
+        (by omega)
+        (constNat_eval_at jY (F' + 2) 0 O (by omega) (by omega) (by omega))
+    show OEvalnQ O (F' + 2) (.comp (.prec (constNat jY) (constNat jX))
+      (.pair .zero (.pair .left .right))) 0 = _
+    rw [OEvalnQ_comp_some O _ (by omega) _ _ 0 _ _ _ _ (by omega) (by omega)
+      hpair hprec]
+    simp
+  · have hpair : OEvalnQ O (F' + 2) (.pair .zero (.pair .left .right)) 1
+        = some (Nat.pair 0 1, 0) := by
+      have h1 := OEvalnQ_pair_some O (F' + 2) (by omega) .zero
+        (.pair .left .right) 1 _ _ _ _ (by omega)
+        (OEvalnQ_zero_some O _ (by omega) 1 (by omega))
+        (idCode_eval O _ (by omega) 1 (by omega))
+      simpa using h1
+    have hprec : OEvalnQ O (F' + 2) (.prec (constNat jY) (constNat jX))
+        (Nat.pair 0 1) = some (jX, 0) := by
+      have hfin := OEvalnQ_prec_one_some O F' (constNat jY) (constNat jX)
+        0 jY 0 jY 0 jX 0 (by omega)
+        (constNat_eval_at jY (F' + 2) 0 O (by omega) (by omega) (by omega))
+        (OEvalnQ_prec_zero_some O F' (constNat jY) (constNat jX) 0 jY 0
+          (by omega)
+          (constNat_eval_at jY (F' + 1) 0 O (by omega) (by omega) (by omega)))
+        (constNat_eval_at jX (F' + 2) (Nat.pair 0 (Nat.pair 0 jY)) O
+          (by omega) hjX2 (by omega))
+      simpa using hfin
+    show OEvalnQ O (F' + 2) (.comp (.prec (constNat jY) (constNat jX))
+      (.pair .zero (.pair .left .right))) 1 = _
+    rw [OEvalnQ_comp_some O _ (by omega) _ _ 1 _ _ _ _ (by omega) (by omega)
+      hpair hprec]
+    simp
+
+/-- Rfind-headed selector for leaf cond/branches (see header). -/
+def rfindSelLeaf (c0 c1 c2 : Nat) : OCode :=
+  .comp (.comp .query (fIdxCode c1 c2))
+    (.comp (.rfind' rfCode)
+      (.pair (.comp (.pair .left .right) (.comp .query (constNat c0)))
+        .zero))
+
+/-- EXACTNESS (Task 2 construction): the rfind-headed selector is
+lazy-exact on leaf cond/branches at sufficient fuel. -/
+theorem rfindSelLeaf_exactAt (O : Nat → Bool) (acode c0 c1 c2 : Nat) :
+    ExactAt (rfindSelLeaf c0 c1 c2) O acode
+      (.iteC (.oracleLeaf c0) (.oracleLeaf c1) (.oracleLeaf c2)) := by
+  refine ⟨Nat.pair 0 (Nat.pair 0 c1) + Nat.pair 0 (Nat.pair 0 c2)
+    + (c0 + c1 + c2 + 10), ?_⟩
+  have hF5 : 5 ≤ Nat.pair 0 (Nat.pair 0 c1) + Nat.pair 0 (Nat.pair 0 c2)
+      + (c0 + c1 + c2 + 10) := by omega
+  have hc0le : c0 ≤ Nat.pair 0 (Nat.pair 0 c1) + Nat.pair 0 (Nat.pair 0 c2)
+      + (c0 + c1 + c2 + 10) - 1 := by omega
+  have hc1le : c1 + 2 ≤ Nat.pair 0 (Nat.pair 0 c1)
+      + Nat.pair 0 (Nat.pair 0 c2) + (c0 + c1 + c2 + 10) := by omega
+  have hc2le : c2 + 2 ≤ Nat.pair 0 (Nat.pair 0 c1)
+      + Nat.pair 0 (Nat.pair 0 c2) + (c0 + c1 + c2 + 10) := by omega
+  have hcvle : (if O c0 then 1 else 0) ≤ 1 := by
+    cases O c0 <;> simp
+  have hpaircv : Nat.pair (if O c0 then 1 else 0) 0 ≤ 3 :=
+    pair_le_three_of_le_one _ _ hcvle (by omega)
+  have hcond : OEvalnQ O
+      (Nat.pair 0 (Nat.pair 0 c1) + Nat.pair 0 (Nat.pair 0 c2)
+        + (c0 + c1 + c2 + 10))
+      (.comp (.pair .left .right) (.comp .query (constNat c0))) 0
+      = some ((if O c0 then 1 else 0), 1) := by
+    have h1 := OEvalnQ_comp_some O _ (by omega)
+      (.pair .left .right) (.comp .query (constNat c0)) 0
+      (if O c0 then 1 else 0) (if O c0 then 1 else 0) 1 0
+      (by omega) (by omega)
+      (OEvalnQ_comp_some O _ (by omega) .query (constNat c0) 0 c0 _ 0 1
+        (by omega) (by omega)
+        (constNat_eval_at c0 _ 0 O (by omega) (by omega) hc0le)
+        (OEvalnQ_query_some O _ (by omega) c0 (by omega)))
+      (idCode_eval O _ (by omega) _ (by omega))
+    simpa using h1
+  have hpair : OEvalnQ O
+      (Nat.pair 0 (Nat.pair 0 c1) + Nat.pair 0 (Nat.pair 0 c2)
+        + (c0 + c1 + c2 + 10))
+      (.pair (.comp (.pair .left .right) (.comp .query (constNat c0)))
+        .zero) 0
+      = some (Nat.pair (if O c0 then 1 else 0) 0, 1) := by
+    have h1 := OEvalnQ_pair_some O _ (by omega) _ .zero 0 _ _ _ _
+      (by omega) hcond (OEvalnQ_zero_some O _ (by omega) 0 (by omega))
+    simpa using h1
+  have hrfind : OEvalnQ O
+      (Nat.pair 0 (Nat.pair 0 c1) + Nat.pair 0 (Nat.pair 0 c2)
+        + (c0 + c1 + c2 + 10))
+      (.comp (.rfind' rfCode)
+        (.pair (.comp (.pair .left .right) (.comp .query (constNat c0)))
+          .zero)) 0
+      = some ((if O c0 then 1 else 0), 1) := by
+    have h1 := OEvalnQ_comp_some O _ (by omega) (.rfind' rfCode)
+      (.pair (.comp (.pair .left .right) (.comp .query (constNat c0)))
+        .zero) 0 _ _ _ _ (by omega) (by omega) hpair
+      (rfind_rfCode_eval O _ hF5 _ hcvle)
+    simpa using h1
+  have hfIdx := fIdxCode_eval O _ c1 c2 (if O c0 then 1 else 0)
+    hc1le hc2le (by omega) hcvle
+  have hu_le : (if (if O c0 then 1 else 0) = 0 then c2 else c1)
+      ≤ Nat.pair 0 (Nat.pair 0 c1) + Nat.pair 0 (Nat.pair 0 c2)
+        + (c0 + c1 + c2 + 10) - 1 := by
+    by_cases h0 : O c0 <;> simp [h0] <;> omega
+  have hstage : OEvalnQ O
+      (Nat.pair 0 (Nat.pair 0 c1) + Nat.pair 0 (Nat.pair 0 c2)
+        + (c0 + c1 + c2 + 10))
+      (.comp .query (fIdxCode c1 c2)) (if O c0 then 1 else 0)
+      = some ((if O (if (if O c0 then 1 else 0) = 0 then c2 else c1)
+          then 1 else 0), 1) := by
+    have h1 := OEvalnQ_comp_some O _ (by omega) .query (fIdxCode c1 c2)
+      (if O c0 then 1 else 0) _ _ 0 1 (by omega) hu_le hfIdx
+      (OEvalnQ_query_some O _ (by omega) _ hu_le)
+    simpa using h1
+  have hwhole := OEvalnQ_comp_some O _ (by omega)
+    (.comp .query (fIdxCode c1 c2))
+    (.comp (.rfind' rfCode)
+      (.pair (.comp (.pair .left .right) (.comp .query (constNat c0)))
+        .zero)) 0 _ _ _ _ (by omega) (by omega) hrfind hstage
+  show OEvalnQ O _ (.comp (.comp .query (fIdxCode c1 c2))
+    (.comp (.rfind' rfCode)
+      (.pair (.comp (.pair .left .right) (.comp .query (constNat c0)))
+        .zero))) 0 = _
+  rw [hwhole]
+  simp only [evalC_iteC, evalC]
+  by_cases h0 : O c0 <;> by_cases h1 : O c1 <;> by_cases h2 : O c2 <;>
+    simp [h0, h1, h2]
+
+
 /-! ## Axiom audit -/
 
 #print axioms decode_encode
@@ -3695,6 +4494,20 @@ theorem canLeak_iteC_of_then_query {cond x y : Circ}
 #print axioms leakQ_zero_not_imp_iteElseFree
 #print axioms prog_head
 #print axioms encodeProg_decode_on_image
+#print axioms queries_zero_independent
+#print axioms precSelGen_factor_then
+#print axioms precSelGen_exact_imp
+#print axioms precSelGen_exact_imp_strong
+#print axioms precSelGen_not_exactAt_leakCirc
+#print axioms precSelGen_not_exactAt_dupLeaf
+#print axioms OEvalnQ_rfind_first
+#print axioms constNat_eval_at
+#print axioms rfCode_eval00
+#print axioms rfCode_eval10
+#print axioms rfCode_eval11
+#print axioms rfind_rfCode_eval
+#print axioms fIdxCode_eval
+#print axioms rfindSelLeaf_exactAt
 #print axioms evalC_eq_of_agreeIdx
 #print axioms lazyQ_eq_of_agreeIdx
 #print axioms leakQ_eq_of_agreeIdx
