@@ -22189,6 +22189,294 @@ theorem Env5sharp_nestedRfind_clock_lt : ∀ d : Nat, 2 ≤ d →
     omega
   exact ⟨lt_of_le_of_lt hle (halt d hd), hclock⟩
 
+/-! ## StopIdx telescope + nested-rfind joint visited bound (loop_collapse_30)
+
+ZOOM visited-trajectory stratum: `stopIdx_le_of_eval`
+(kernel) — along a successful rfind search outputting
+y from snd m, visited inputs at level k have
+stopIdx <= y-(m+k) (fuel descent: each search step
+consumes one fuel level, cf tries at visited inputs
+persist upward, next-level stopIdx telescopes), and
+cf succeeds (output 0) at (a,y) at remaining fuel.
+Corollaries (kernel): `stopIdx_nestedRfind_eq_zero`
+(stopIdx of nestedRfind delta cf is 0 for delta>=1:
+nested eval either succeeds at snd x or fails, both
+stopIdx 0) and `Env5sharpaux_nestedRfind_le`:
+Env5sharpaux (nestedRfind delta cf) x
+<= (stopIdx cf x F + 1) * Bsup(x) for ALL delta —
+rfind nesting beyond level 1 is FREE (visited count
+across nesting collapses to the first-level stopIdx,
+not (sqrt F + 1)^delta as in Env5). Bsup is the
+banked Env5aux cf value at the visited bound.
+General forall-codes closed form still crosses via
+the Env5 base term Bsup (EnvY tower, loop_28/29);
+prec uniformity via EnvPrec2 composition is blocked
+by Env5sharp fuel-nonmonotonicity (comp clamp).
+Minimum stays 7; exact terms in loop_collapse_30. -/
+
+theorem rfind_out_ge_snd : ∀ (F : Nat) (cf : OCode) (a m y q : Nat),
+    OEvalnQ (fun _ => false) F (.rfind' cf) (Nat.pair a m) = some (y, q) →
+    m ≤ y := by
+  intro F
+  induction F with
+  | zero =>
+    intro cf a m y q h
+    simp [OEvalnQ] at h
+  | succ G ihG =>
+    intro cf a m y q h
+    have hun : (Nat.pair a m).unpair = (a, m) := Nat.unpair_pair a m
+    by_cases hgF : Nat.pair a m ≤ G
+    · cases hf : OEvalnQ (fun _ => false) (G + 1) cf (Nat.pair a m) with
+      | none => simp [OEvalnQ, hun, hgF, hf] at h
+      | some pf =>
+        obtain ⟨yv, qx⟩ := pf
+        by_cases hy : yv = 0
+        · simp [OEvalnQ, hun, hgF, hf, hy] at h
+          obtain ⟨rfl, rfl⟩ := h
+          exact le_refl _
+        · cases hrec : OEvalnQ (fun _ => false) G (.rfind' cf)
+              (Nat.pair a (m + 1)) with
+          | none => simp [OEvalnQ, hun, hgF, hf, hy, hrec] at h
+          | some pr =>
+            obtain ⟨y2, q2⟩ := pr
+            simp [OEvalnQ, hun, hgF, hf, hy, hrec] at h
+            obtain ⟨h1, h2⟩ := h
+            obtain rfl : y = y2 := h1.symm
+            have hh := ihG cf a (m + 1) y q2 hrec
+            omega
+    · simp [OEvalnQ, hun, hgF] at h
+
+theorem stopIdx_le_of_eval : ∀ (F : Nat) (cf : OCode) (a m y q : Nat),
+    OEvalnQ (fun _ => false) F (.rfind' cf) (Nat.pair a m) = some (y, q) →
+    (∀ k, k ≤ y - m → stopIdx cf (Nat.pair a (m + k)) F ≤ y - (m + k))
+    ∧ ∃ q', OEvalnQ (fun _ => false) (F - (y - m)) cf (Nat.pair a y)
+        = some (0, q') := by
+  intro F
+  induction F with
+  | zero =>
+    intro cf a m y q h
+    simp [OEvalnQ] at h
+  | succ G ihG =>
+    intro cf a m y q h
+    have hun : (Nat.pair a m).unpair = (a, m) := Nat.unpair_pair a m
+    have hstop0 : stopIdx cf (Nat.pair a m) (G + 1) = y - m := by
+      have hh := stopIdx_of_eval cf (Nat.pair a m) y q (G + 1) h
+      simp only [Nat.unpair_pair] at hh
+      exact hh
+    by_cases hgF : Nat.pair a m ≤ G
+    · cases hf : OEvalnQ (fun _ => false) (G + 1) cf (Nat.pair a m) with
+      | none => simp [OEvalnQ, hun, hgF, hf] at h
+      | some pf =>
+        obtain ⟨yv, qx⟩ := pf
+        by_cases hy : yv = 0
+        · subst hy
+          have hym : y = m := by
+            simp [OEvalnQ, hun, hgF, hf] at h
+            omega
+          refine ⟨fun k hk => ?_, qx, ?_⟩
+          · have hk0 : k = 0 := by omega
+            subst hk0
+            show stopIdx cf (Nat.pair a m) (G + 1) ≤ y - m
+            omega
+          · have e : (G + 1) - (y - m) = G + 1 := by omega
+            rw [e, hym]
+            exact hf
+        · cases hrec : OEvalnQ (fun _ => false) G (.rfind' cf)
+              (Nat.pair a (m + 1)) with
+          | none => simp [OEvalnQ, hun, hgF, hf, hy, hrec] at h
+          | some pr =>
+            obtain ⟨y2, q2⟩ := pr
+            simp [OEvalnQ, hun, hgF, hf, hy, hrec] at h
+            obtain ⟨h1, h2⟩ := h
+            obtain rfl : y = y2 := h1.symm
+            obtain ⟨ihTel, q', hcfy⟩ := ihG cf a (m + 1) y q2 hrec
+            have hge : m + 1 ≤ y := rfind_out_ge_snd G cf a (m + 1) y q2 hrec
+            refine ⟨fun k hk => ?_, q', ?_⟩
+            · cases k with
+              | zero =>
+                show stopIdx cf (Nat.pair a m) (G + 1) ≤ y - m
+                omega
+              | succ k' =>
+                have e1 : m + (k' + 1) = (m + 1) + k' := by omega
+                rw [e1]
+                by_cases hb : (m + 1) + k' < y
+                · have hstep : stopIdx cf (Nat.pair a ((m + 1) + k')) (G + 1)
+                      ≤ stopIdx cf (Nat.pair a ((m + 1) + k' + 1)) G + 1 := by
+                    have hun' : (Nat.pair a ((m + 1) + k')).unpair
+                        = (a, (m + 1) + k') := Nat.unpair_pair _ _
+                    by_cases hgF' : Nat.pair a ((m + 1) + k') ≤ G
+                    · cases hf' : OEvalnQ (fun _ => false) (G + 1) cf
+                          (Nat.pair a ((m + 1) + k')) with
+                      | none =>
+                        have hev : OEvalnQ (fun _ => false) (G + 1) (.rfind' cf)
+                            (Nat.pair a ((m + 1) + k')) = none := by
+                          simp [OEvalnQ, hun', hgF', hf']
+                        have h0 : stopIdx cf (Nat.pair a ((m + 1) + k')) (G + 1) = 0 := by
+                          simp [stopIdx, hev]
+                        omega
+                      | some pf =>
+                        obtain ⟨zv, qv⟩ := pf
+                        by_cases hz : zv = 0
+                        · have hev : OEvalnQ (fun _ => false) (G + 1) (.rfind' cf)
+                              (Nat.pair a ((m + 1) + k'))
+                            = some (((m + 1) + k'), qv) := by
+                            simp [OEvalnQ, hun', hgF', hf', hz]
+                          have h1 := stopIdx_of_eval cf (Nat.pair a ((m + 1) + k'))
+                            ((m + 1) + k') qv (G + 1) hev
+                          simp only [Nat.unpair_pair] at h1
+                          omega
+                        · cases hrec' : OEvalnQ (fun _ => false) G (.rfind' cf)
+                              (Nat.pair a ((m + 1) + k' + 1)) with
+                          | none =>
+                            have hev : OEvalnQ (fun _ => false) (G + 1) (.rfind' cf)
+                                (Nat.pair a ((m + 1) + k')) = none := by
+                              simp [OEvalnQ, hun', hgF', hf', hz, hrec']
+                            have h0 : stopIdx cf (Nat.pair a ((m + 1) + k')) (G + 1) = 0 := by
+                              simp [stopIdx, hev]
+                            omega
+                          | some pr =>
+                            obtain ⟨y', q'⟩ := pr
+                            have hev : OEvalnQ (fun _ => false) (G + 1) (.rfind' cf)
+                                (Nat.pair a ((m + 1) + k')) = some (y', qv + q') := by
+                              simp [OEvalnQ, hun', hgF', hf', hz, hrec']
+                            have h1 := stopIdx_of_eval cf (Nat.pair a ((m + 1) + k'))
+                              y' (qv + q') (G + 1) hev
+                            have h2 := stopIdx_of_eval cf (Nat.pair a ((m + 1) + k' + 1))
+                              y' q' G hrec'
+                            simp only [Nat.unpair_pair] at h1 h2
+                            have hge := rfind_out_ge_snd G cf a ((m + 1) + k' + 1) y' q' hrec'
+                            omega
+                    · have hev : OEvalnQ (fun _ => false) (G + 1) (.rfind' cf)
+                          (Nat.pair a ((m + 1) + k')) = none := by
+                        simp [OEvalnQ, hun', hgF']
+                      have h0 : stopIdx cf (Nat.pair a ((m + 1) + k')) (G + 1) = 0 := by
+                        simp [stopIdx, hev]
+                      omega
+                  have e2 : (m + 1) + k' + 1 = (m + 1) + (k' + 1) := by omega
+                  rw [e2] at hstep
+                  have hIH := ihTel (k' + 1) (by omega)
+                  omega
+                · have hmy : (m + 1) + k' = y := by omega
+                  rw [hmy]
+                  have hcfy1 : OEvalnQ (fun _ => false) (G + 1) cf (Nat.pair a y)
+                      = some (0, q') :=
+                    OEvalnQ_persist_le (by omega) cf (Nat.pair a y) 0 q' hcfy
+                  by_cases hgFy : Nat.pair a y ≤ G
+                  · have hev : OEvalnQ (fun _ => false) (G + 1) (.rfind' cf)
+                        (Nat.pair a y) = some (y, q') := by
+                      have huny : (Nat.pair a y).unpair = (a, y) := Nat.unpair_pair a y
+                      simp [OEvalnQ, huny, hgFy, hcfy1]
+                    have hh := stopIdx_of_eval cf (Nat.pair a y) y q' (G + 1) hev
+                    simp only [Nat.unpair_pair] at hh
+                    omega
+                  · have hev : OEvalnQ (fun _ => false) (G + 1) (.rfind' cf)
+                        (Nat.pair a y) = none := by
+                      have huny : (Nat.pair a y).unpair = (a, y) := Nat.unpair_pair a y
+                      simp [OEvalnQ, huny, hgFy]
+                    simp [stopIdx, hev]
+            · have e : (G + 1) - (y - m) = G - (y - (m + 1)) := by omega
+              rw [e]
+              exact hcfy
+    · simp [OEvalnQ, hun, hgF] at h
+
+theorem stopIdx_nestedRfind_eq_zero : ∀ (δ : Nat) (cf : OCode) (x F : Nat),
+    1 ≤ δ → stopIdx (nestedRfind δ cf) x F = 0 := by
+  intro δ cf x F hδ
+  obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+    ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+  cases hev : OEvalnQ (fun _ => false) F (.rfind' (nestedRfind δ cf))
+      (Nat.pair a m) with
+  | none => simp [stopIdx, hev]
+  | some p =>
+    obtain ⟨y, q⟩ := p
+    obtain ⟨q', hcfy⟩ := (stopIdx_le_of_eval F (nestedRfind δ cf) a m y q hev).2
+    have hge : y ≤ 0 := by
+      obtain ⟨δ', rfl⟩ : ∃ δ', δ = δ' + 1 := ⟨δ - 1, by omega⟩
+      exact rfind_out_ge_snd (F - (y - m)) (nestedRfind δ' cf) a y 0 q' hcfy
+    have hh := stopIdx_of_eval (nestedRfind δ cf) (Nat.pair a m) y q F hev
+    simp only [Nat.unpair_pair] at hh
+    omega
+
+theorem Env5sharpaux_nestedRfind_le {prevE : OCode → Nat → Nat} {F : Nat}
+    (hp : ∀ c y, prevE c y ≤ Env5 (F - 1) c y y.unpair.2) :
+    ∀ (δ D : Nat) (cf : OCode) (x : Nat), δ + codeSize cf ≤ D →
+      Env5sharpaux prevE F D (nestedRfind δ cf) x
+        ≤ (stopIdx cf x F + 1)
+          * Env5aux (fun c B m => Env5 (F - 1) c B m) F (codeSize cf) cf
+              ((Nat.sqrt x + x.unpair.2 + Nat.sqrt F + 1) ^ 2)
+              (x.unpair.2 + stopIdx cf x F) := by
+  intro δ
+  induction δ with
+  | zero =>
+    intro D cf x hD
+    refine le_trans (Env5sharpaux_le_Env5aux hp D cf x (by omega)) ?_
+    refine le_trans (Env5aux_irrel (fun c B m => Env5 (F - 1) c B m) F D
+        (codeSize cf) cf _ _ (by omega) le_rfl).le ?_
+    refine le_trans (Env5aux_mono le_rfl
+      (fun c B m B' m' hB hm => Env5_mono (F - 1) (F - 1) c B m B' m' le_rfl hB hm)
+      (codeSize cf) cf x x.unpair.2
+        ((Nat.sqrt x + x.unpair.2 + Nat.sqrt F + 1) ^ 2)
+        (x.unpair.2 + stopIdx cf x F) ?_ ?_) ?_
+    · obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      refine le_trans (pair_le_sq_add _ _) ?_
+      refine Nat.pow_le_pow_left ?_ 2
+      have hfst : a ≤ Nat.sqrt (Nat.pair a m) := fst_le_sqrt_of_pair_le le_rfl
+      simp only [Nat.unpair_pair]
+      omega
+    · omega
+    · exact Nat.le_mul_of_pos_left _ (by omega)
+  | succ δ ih =>
+    intro D cf x hD
+    cases δ with
+    | zero =>
+      obtain ⟨D', rfl⟩ : ∃ D', D = D' + 1 := ⟨D - 1, by omega⟩
+      show EBSumOfC (fun k => Env5sharpaux prevE F D' cf
+            (Nat.pair x.unpair.1 (x.unpair.2 + k))) (stopIdx cf x F) ≤ _
+      refine le_trans (EBSumOfC_le (M := Env5aux (fun c B m => Env5 (F - 1) c B m)
+        F (codeSize cf) cf ((Nat.sqrt x + x.unpair.2 + Nat.sqrt F + 1) ^ 2)
+          (x.unpair.2 + stopIdx cf x F)) ?_) (le_refl _)
+      intro k hk
+      refine le_trans (Env5sharpaux_le_Env5aux hp D' cf _ (by omega)) ?_
+      refine le_trans (Env5aux_irrel (fun c B m => Env5 (F - 1) c B m) F D'
+        (codeSize cf) cf _ _ (by omega) le_rfl).le ?_
+      refine Env5aux_mono le_rfl
+        (fun c B m B' m' hB hm => Env5_mono (F - 1) (F - 1) c B m B' m' le_rfl hB hm)
+        (codeSize cf) cf _ _ _ _ ?_ ?_
+      · obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+          ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+        refine le_trans (pair_le_sq_add _ _) ?_
+        refine Nat.pow_le_pow_left ?_ 2
+        have hfst : a ≤ Nat.sqrt (Nat.pair a m) := fst_le_sqrt_of_pair_le le_rfl
+        have hk2 : k ≤ Nat.sqrt F :=
+          le_trans hk (stopIdx_le_sqrt_rfind cf (Nat.pair a m) F)
+        simp only [Nat.unpair_pair]
+        omega
+      · simp only [Nat.unpair_pair]
+        omega
+    | succ δ' =>
+      obtain ⟨D', rfl⟩ : ∃ D', D = D' + 1 := ⟨D - 1, by omega⟩
+      show EBSumOfC (fun k => Env5sharpaux prevE F D' (nestedRfind (δ' + 1) cf)
+            (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+          (stopIdx (nestedRfind (δ' + 1) cf) x F) ≤ _
+      rw [stopIdx_nestedRfind_eq_zero (δ' + 1) cf x F (by omega)]
+      show Env5sharpaux prevE F D' (nestedRfind (δ' + 1) cf)
+          (Nat.pair x.unpair.1 (x.unpair.2 + 0)) ≤ _
+      simp only [Nat.add_zero]
+      rw [Nat.pair_unpair]
+      exact ih D' cf x (by omega)
+
+theorem Env5sharp_nestedRfind_le_gen : ∀ (F δ : Nat) (cf : OCode) (x : Nat),
+    Env5sharp (F + 1) (nestedRfind δ cf) x
+      ≤ (stopIdx cf x (F + 1) + 1)
+        * Env5aux (fun c B m => Env5 F c B m) (F + 1) (codeSize cf) cf
+            ((Nat.sqrt x + x.unpair.2 + Nat.sqrt (F + 1) + 1) ^ 2)
+            (x.unpair.2 + stopIdx cf x (F + 1)) := by
+  intro F δ cf x
+  exact Env5sharpaux_nestedRfind_le (fun c y => Env5sharp_le_Env5 F c y)
+    δ (codeSize (nestedRfind δ cf)) cf x (by rw [codeSize_nestedRfind])
+
+
 
 
 #print axioms eval_empty_le_Ψv3_aux
@@ -22287,6 +22575,11 @@ theorem Env5sharp_nestedRfind_clock_lt : ∀ d : Nat, 2 ≤ d →
 #print axioms Env5sharp_precChain1_zero_le
 #print axioms Env5sharp_nestedRfind_le
 #print axioms Env5sharp_nestedRfind_clock_lt
+#print axioms rfind_out_ge_snd
+#print axioms stopIdx_le_of_eval
+#print axioms stopIdx_nestedRfind_eq_zero
+#print axioms Env5sharpaux_nestedRfind_le
+#print axioms Env5sharp_nestedRfind_le_gen
 
 end BothCollapseShadow
 
