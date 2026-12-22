@@ -143,7 +143,15 @@ same-fuel ΨU3m2 repair (`ΨU3prec`, `ΨU3prec_congr`,
 `EBT3_not_le_ΨU3m2`, `EBT3_not_le_ΨU3m2m`,
 `ΨU3m2_comp_chain2_succ_three_eq`,
 `ΨU3m2_precChain_nest_zero_le`,
-`ΨU3m2_precChain_nest_le`, `ΨU3m2_precChain_nest_lt_altQ`), all kernel;
+`ΨU3m2_precChain_nest_le`, `ΨU3m2_precChain_nest_lt_altQ`), including the loop_collapse_19
+vBoundU-snd envelope and ΨU3m2-v2 (`out0Val_le_max_vBoundU`,
+`snd_out0Val_le_sqrt_env`, `Ψv2prec`, `Ψv2aux`, `Ψv2`,
+`Ψv2aux_irrel`, `Ψv2_pair_eq`, `Ψv2_comp_eq`, `Ψv2_rfind_eq`,
+`Ψv2_prec_eq`, `EBT3_le_Ψv2`, `Ψv2_le_U`, `ΨU3m2_le_U`,
+`ΨU3m2_comp_envelope`, `Ψv2_comp_envelope`,
+`Ψv2_comp_pairss_instance`, `Ψv2_satCode_ge`, `Ψv2_saturation`,
+`Ψv2_not_lt_altQ_all`, `satCode_tmCost_zero`), all kernel;
+no new native chunks this loop;
 `phiF_lt_altQ` uses a disclosed
 `set_option maxHeartbeats 400000`. This matches the disclosure
 pattern of CombinedClockShadow.
@@ -14772,7 +14780,262 @@ theorem Ψv2_comp_pairss_instance :
     Ψv2_precChain1_ge_sq 4 4 4 (by norm_num)
   omega
 
+/-- Pair-tower code `tpCode`: `pair succ tpCode` iterated;
+at input 0 every guard is `0 ≤ fuel`, so it evaluates at any
+fuel `≥ t+1` to the iterated-pairing tower `tpVal t`. -/
+def tpCode : Nat → OCode
+  | 0 => .succ
+  | t + 1 => .pair .succ (tpCode t)
+
+def tpVal : Nat → Nat
+  | 0 => 1
+  | t + 1 => Nat.pair 1 (tpVal t)
+
+theorem codeSize_tpCode : ∀ t, codeSize (tpCode t) = 2 * t + 1 := by
+  intro t
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    show 1 + 1 + codeSize (tpCode t) = 2 * (t + 1) + 1
+    rw [ih]
+    omega
+
+theorem tpCode_eval : ∀ (t F : Nat), t + 1 ≤ F →
+    OEvalnQ (fun _ => false) F (tpCode t) 0 = some (tpVal t, 0) := by
+  intro t
+  induction t with
+  | zero =>
+    intro F hF
+    cases F with
+    | zero => omega
+    | succ G => simp [tpCode, tpVal, OEvalnQ]
+  | succ t ih =>
+    intro F hF
+    cases F with
+    | zero => omega
+    | succ G =>
+      have htp : OEvalnQ (fun _ => false) (G + 1) (tpCode t) 0
+          = some (tpVal t, 0) := ih (G + 1) (by omega)
+      have hs : OEvalnQ (fun _ => false) (G + 1) .succ 0 = some (1, 0) := by
+        simp [OEvalnQ]
+      show OEvalnQ (fun _ => false) (G + 1) (tpCode (t + 1)) 0
+        = some (tpVal (t + 1), 0)
+      simp [tpCode, tpVal, OEvalnQ, hs, htp]
+
+theorem tpVal_ge_pow : ∀ t, 2 ^ (2 ^ t) ≤ tpVal (t + 1) := by
+  intro t
+  induction t with
+  | zero =>
+    show (2 : Nat) ^ (2 ^ 0) ≤ Nat.pair 1 1
+    rw [pair_eq_local]
+    norm_num
+  | succ t ih =>
+    have hsq : tpVal (t + 1) * tpVal (t + 1) ≤ tpVal (t + 1 + 1) :=
+      sq_le_pair_right 1 (tpVal (t + 1))
+    have hpow : (2 : Nat) ^ (2 ^ (t + 1)) = (2 ^ (2 ^ t)) * (2 ^ (2 ^ t)) := by
+      rw [← pow_add]
+      congr 1
+      rw [pow_succ]
+      ring
+    calc (2 : Nat) ^ (2 ^ (t + 1)) = (2 ^ (2 ^ t)) * (2 ^ (2 ^ t)) := hpow
+      _ ≤ tpVal (t + 1) * tpVal (t + 1) := Nat.mul_le_mul ih ih
+      _ ≤ tpVal (t + 1 + 1) := hsq
+
+theorem snd_tpVal_succ : ∀ t, (tpVal (t + 1)).unpair.2 = tpVal t :=
+  fun t => by
+    show (Nat.pair 1 (tpVal t)).unpair.2 = tpVal t
+    rw [Nat.unpair_pair]
+
+/-- Saturation code: precChain-1 (paired with zero, for parity)
+composed over the pair tower. Size `6s+7` at `t = 3s`. -/
+def satCode (s : Nat) : OCode :=
+  .comp (.pair (precChain 1) .zero) (tpCode (3 * s))
+
+theorem codeSize_satCode : ∀ s, codeSize (satCode s) = 6 * s + 7 := by
+  intro s
+  have h1 : codeSize (precChain 1) = 3 := by
+    have hh := codeSize_precChain 1
+    omega
+  show codeSize (.comp (.pair (precChain 1) .zero) (tpCode (3 * s))) = 6 * s + 7
+  simp only [codeSize, codeSize_tpCode, h1]
+  omega
+
+theorem clockProd_satCode : ∀ s, clockProd (satCode s, 0) = 6 * s + 7 := by
+  intro s
+  show codeSize (satCode s) * (0 + 1) = 6 * s + 7
+  rw [codeSize_satCode]
+  simp
+
+theorem aux_pow_le_exp19 : ∀ k, 6 * k + 19 ≤ 2 ^ (3 * k + 5) := by
+  intro k
+  induction k with
+  | zero => norm_num
+  | succ k ih =>
+    have e2 : (2 : Nat) ^ (3 * (k + 1) + 5) = 8 * 2 ^ (3 * k + 5) := by
+      rw [show 3 * (k + 1) + 5 = (3 * k + 5) + 3 by ring, pow_add]
+      norm_num
+      ring
+    rw [e2]
+    omega
+
+theorem aux_pow_le_exp : ∀ k, 4 * (k + 2) + 4 ≤ 2 ^ (3 * k + 4) := by
+  intro k
+  induction k with
+  | zero => norm_num
+  | succ k ih =>
+    have e2 : (2 : Nat) ^ (3 * (k + 1) + 4) = 8 * 2 ^ (3 * k + 4) := by
+      rw [show 3 * (k + 1) + 4 = (3 * k + 4) + 3 by ring, pow_add]
+      norm_num
+      ring
+    rw [e2]
+    omega
+
+theorem pow3_le_pow2_tower : ∀ s, 2 ≤ s → 3 ^ (2 * s + 2) ≤ 2 ^ (2 ^ (3 * s - 2)) := by
+  intro s hs
+  obtain ⟨k, rfl⟩ : ∃ k, s = k + 2 := ⟨s - 2, by omega⟩
+  have h1 : (3 : Nat) ^ (2 * (k + 2) + 2) ≤ 2 ^ (2 * (2 * (k + 2) + 2)) := by
+    calc (3 : Nat) ^ (2 * (k + 2) + 2) ≤ 4 ^ (2 * (k + 2) + 2) :=
+          Nat.pow_le_pow_left (by norm_num) _
+      _ = 2 ^ (2 * (2 * (k + 2) + 2)) := by
+          rw [show (4 : Nat) = 2 ^ 2 by norm_num, pow_mul]
+  have h2 : 2 * (2 * (k + 2) + 2) ≤ 2 ^ (3 * k + 4) := by
+    have hh := aux_pow_le_exp k
+    omega
+  have h3 : 3 * (k + 2) - 2 = 3 * k + 4 := by omega
+  rw [h3]
+  exact le_trans h1 (Nat.pow_le_pow_right (by norm_num) h2)
+
+theorem altQ_lt_pow3_succ : ∀ d, altQ d < 3 ^ (d + 1) := by
+  intro d
+  have h := altQ_eq d
+  have e : (3 : Nat) ^ (d + 1) = 3 * 3 ^ d := by rw [pow_succ]; ring
+  omega
+
+/-- Ψv2 saturation (kernel): on `satCode s` at clock
+`K = 3(2s+1)+4`, Ψv2 attains `≥ altQ (2s+1)` for all `s ≥ 2`
+(comp at the tower output `tpVal (3s)`, snd `= tpVal (3s-1)`,
+precChain-1 (snd+1)^2 charge). -/
+theorem Ψv2_satCode_ge : ∀ s, 2 ≤ s →
+    altQ (2 * s + 1) ≤ Ψv2 (6 * s + 7) (satCode s) 0 := by
+  intro s hs
+  have hout : out0Val (tpCode (3 * s)) 0 ((6 * s + 6) + 1) = tpVal (3 * s) := by
+    rw [out0Val_eq_match, tpCode_eval (3 * s) ((6 * s + 6) + 1) (by omega)]
+  have hcomp : Ψv2 (6 * s + 7) (satCode s) 0
+      = Ψv2 (6 * s + 7) (tpCode (3 * s)) 0
+        + Ψv2 (6 * s + 7) (.pair (precChain 1) .zero) (tpVal (3 * s)) := by
+    calc Ψv2 (6 * s + 7) (satCode s) 0
+        = Ψv2 ((6 * s + 6) + 1)
+            (.comp (.pair (precChain 1) .zero) (tpCode (3 * s))) 0 := rfl
+      _ = Ψv2 ((6 * s + 6) + 1) (tpCode (3 * s)) 0
+            + Ψv2 ((6 * s + 6) + 1) (.pair (precChain 1) .zero)
+                (out0Val (tpCode (3 * s)) 0 ((6 * s + 6) + 1)) :=
+          Ψv2_comp_eq _ _ _ _
+      _ = Ψv2 (6 * s + 7) (tpCode (3 * s)) 0
+            + Ψv2 (6 * s + 7) (.pair (precChain 1) .zero) (tpVal (3 * s)) := by
+          rw [hout]
+  have hpair : Ψv2 (6 * s + 7) (.pair (precChain 1) .zero) (tpVal (3 * s))
+      = Ψv2 (6 * s + 7) (precChain 1) (tpVal (3 * s)) := by
+    have hh := Ψv2_pair_eq (precChain 1) .zero (6 * s + 6) (tpVal (3 * s))
+    rw [Ψv2_zero_leaf_succ] at hh
+    simpa using hh
+  have hsnd : (tpVal (3 * s)).unpair.2 = tpVal (3 * s - 1) := by
+    have e2 : tpVal (3 * s) = tpVal ((3 * s - 1) + 1) := by
+      rw [show (3 * s - 1) + 1 = 3 * s by omega]
+    rw [e2]
+    exact snd_tpVal_succ (3 * s - 1)
+  have hge1 : (tpVal (3 * s - 1) + 1) * (tpVal (3 * s - 1) + 1)
+      ≤ Ψv2 (6 * s + 7) (precChain 1) (tpVal (3 * s)) := by
+    calc (tpVal (3 * s - 1) + 1) * (tpVal (3 * s - 1) + 1)
+        ≤ Ψv2 (6 * s + 7) (precChain 1)
+            (Nat.pair (tpVal (3 * s)).unpair.1 (tpVal (3 * s)).unpair.2) := by
+          rw [hsnd]
+          exact Ψv2_precChain1_ge_sq (6 * s + 7) _ (tpVal (3 * s - 1)) (by omega)
+      _ = Ψv2 (6 * s + 7) (precChain 1) (tpVal (3 * s)) := by
+          rw [Nat.pair_unpair]
+  have hge2 : 2 ^ (2 ^ (3 * s - 2)) ≤ tpVal (3 * s - 1) + 1 := by
+    have hh := tpVal_ge_pow (3 * s - 2)
+    rw [show 3 * s - 2 + 1 = 3 * s - 1 by omega] at hh
+    omega
+  calc altQ (2 * s + 1) ≤ 3 ^ (2 * s + 2) := le_of_lt (altQ_lt_pow3_succ _)
+    _ ≤ 2 ^ (2 ^ (3 * s - 2)) := pow3_le_pow2_tower s hs
+    _ ≤ tpVal (3 * s - 1) + 1 := hge2
+    _ ≤ (tpVal (3 * s - 1) + 1) * (tpVal (3 * s - 1) + 1) := by
+        conv_lhs => rw [← one_mul (tpVal (3 * s - 1) + 1)]
+        exact Nat.mul_le_mul_right _ (by omega)
+    _ ≤ Ψv2 (6 * s + 7) (precChain 1) (tpVal (3 * s)) := hge1
+    _ ≤ Ψv2 (6 * s + 7) (.pair (precChain 1) .zero) (tpVal (3 * s)) := by
+        rw [hpair]
+    _ ≤ Ψv2 (6 * s + 7) (satCode s) 0 := by
+        rw [hcomp]
+        exact Nat.le_add_left _ _
+
+/-- Actual tmCost on the saturation family is `(K, 0)` (kernel):
+the tower output `tpVal (3s) > K` fails the cf guard, so the
+comp evaluation is `none`. Cap saturation ≠ actual saturation. -/
+theorem satCode_tmCost_zero : ∀ s, 2 ≤ s →
+    tmCost (fun _ => false) (6 * s + 7) (satCode s) 0 = (6 * s + 7, 0) := by
+  intro s hs
+  obtain ⟨k, rfl⟩ : ∃ k, s = k + 2 := ⟨s - 2, by omega⟩
+  have htp : OEvalnQ (fun _ => false) (6 * (k + 2) + 7) (tpCode (3 * (k + 2))) 0
+      = some (tpVal (3 * (k + 2)), 0) :=
+    tpCode_eval _ _ (by omega)
+  have hlin : 6 * (k + 2) + 7 ≤ 2 ^ (3 * k + 5) := by
+    have hh := aux_pow_le_exp19 k
+    omega
+  have htp_le : 2 ^ (3 * (k + 2) - 1) ≤ tpVal (3 * (k + 2)) := by
+    have hh := tpVal_ge_pow (3 * (k + 2) - 1)
+    rw [show 3 * (k + 2) - 1 + 1 = 3 * (k + 2) by omega] at hh
+    refine le_trans ?_ hh
+    exact Nat.pow_le_pow_right (by norm_num) (by
+      have h3 : 3 * (k + 2) - 1 = 3 * k + 5 := by omega
+      rw [h3]
+      omega)
+  have hgt : ¬ tpVal (3 * (k + 2)) ≤ 6 * (k + 2) + 6 := by
+    have h3 : 3 * (k + 2) - 1 = 3 * k + 5 := by omega
+    rw [h3] at htp_le
+    omega
+  have hnone : OEvalnQ (fun _ => false) (6 * (k + 2) + 7) (satCode (k + 2)) 0
+      = none := by
+    show OEvalnQ (fun _ => false) ((6 * (k + 2) + 6) + 1)
+      (.comp (.pair (precChain 1) .zero) (tpCode (3 * (k + 2)))) 0 = none
+    simp [OEvalnQ, htp, hgt]
+  simp [tmCost, hnone]
+
+/-- Φ^exact_v2 saturation form (kernel): Ψv2 attains `≥ altQ d`
+at clock `K = 3d+4` for all odd `d = 2s+1 ≥ 5` (`s ≥ 2`). -/
+theorem Ψv2_saturation : ∀ s, 2 ≤ s →
+    altQ (2 * s + 1) ≤ Ψv2 (3 * (2 * s + 1) + 4) (satCode s) 0
+    ∧ clockProd (satCode s, 0) = 3 * (2 * s + 1) + 4 := by
+  intro s hs
+  have e : 3 * (2 * s + 1) + 4 = 6 * s + 7 := by ring
+  rw [e]
+  exact ⟨Ψv2_satCode_ge s hs, clockProd_satCode s⟩
+
+/-- No Φ^exact_v2 < altQ bound for all codes: refuted at `s = 2`
+(kernel instance of the saturation family). -/
+theorem Ψv2_not_lt_altQ_all : ¬ ∀ (d : Nat), 2 ≤ d → ∀ (c : OCode) (x : Nat),
+    clockProd (c, x) = 3 * d + 4 → Ψv2 (3 * d + 4) c x < altQ d := by
+  intro h
+  have hh := h 5 (by norm_num) (satCode 2) 0 (by rw [clockProd_satCode])
+  have hge : altQ 5 ≤ Ψv2 (3 * 5 + 4) (satCode 2) 0 :=
+    Ψv2_satCode_ge 2 (by norm_num)
+  omega
+
 #print axioms ΨU3m2_precChain_nest_lt_altQ
+
+#print axioms out0Val_le_max_vBoundU
+#print axioms snd_out0Val_le_sqrt_env
+#print axioms EBT3_le_Ψv2
+#print axioms Ψv2_precChain1_ge_sq
+#print axioms Ψv2_le_U
+#print axioms ΨU3m2_le_U
+#print axioms ΨU3m2_comp_envelope
+#print axioms Ψv2_comp_envelope
+#print axioms Ψv2_comp_pairss_instance
+#print axioms Ψv2_satCode_ge
+#print axioms satCode_tmCost_zero
+#print axioms Ψv2_saturation
+#print axioms Ψv2_not_lt_altQ_all
 
 end BothCollapseShadow
 
