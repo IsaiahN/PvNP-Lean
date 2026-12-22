@@ -9871,6 +9871,103 @@ theorem Phi_satCode_one_lt_altQ : Phi 10 (satCode 1) 0 < altQ 3 := by
 #print axioms not_odd_input_minPhi_satCode
 #print axioms Phi_satCode_one_lt_altQ
 
+
+/-! ## PhiP tower lower bound + rep2 crossing (loop_clockfreephi_15a)
+
+Adaptation of `PhiStep_precTower_ge` to PhiStepP (same prec
+term shape; loop_14 square lemmas are the d = 1 shadow), and
+the resulting PhiP-component rep2 crossing at precTower 4:
+the loop_11/13 named PhiP-tower-vs-gadget term, decided
+positive (bound-form).  Actual side (queries 0) is banked
+(`sq_cross_precTower4` family); here only the PhiP bound. -/
+
+theorem PhiStepP_precTower_ge : ∀ (d : Nat) (prev : OCode → Nat → Nat)
+    (F a S : Nat), 2 ≤ S → LB d S ≤ PhiStepP prev F (precTower d) (Nat.pair a S) := by
+  intro d
+  induction d with
+  | zero =>
+    intro prev F a S _
+    show LB 0 S ≤ PhiStepP prev F .query (Nat.pair a S)
+    rw [(PhiStepP_leaf prev F (Nat.pair a S)).2.2.2.2]
+    exact le_rfl
+  | succ d ih =>
+    intro prev F a S hS
+    have h2 : (Nat.pair a S).unpair.2 = S := by rw [Nat.unpair_pair]
+    have h1 : (Nat.pair a S).unpair.1 = a := by rw [Nat.unpair_pair]
+    have hpairge : (S - 1) * (S - 1) + (S - 1)
+        ≤ Nat.pair (S - 1) (out0Val (.prec .query (precTower d)) (Nat.pair a (S - 1)) F) := by
+      rw [pair_eq_local]
+      split_ifs with hlt
+      · have hle : (S - 1) * (S - 1)
+            ≤ out0Val (.prec .query (precTower d)) (Nat.pair a (S - 1)) F
+              * out0Val (.prec .query (precTower d)) (Nat.pair a (S - 1)) F :=
+          Nat.mul_le_mul hlt.le hlt.le
+        nlinarith [hle]
+      · omega
+    have hpair1 : 2 ≤ Nat.pair (S - 1)
+        (out0Val (.prec .query (precTower d)) (Nat.pair a (S - 1)) F) := by
+      have h1 : 1 ≤ S - 1 := by omega
+      have h11 : 1 * 1 ≤ (S - 1) * (S - 1) := Nat.mul_le_mul h1 h1
+      omega
+    have hterm : LB d (Nat.pair (S - 1) 0)
+        ≤ PhiStepP prev F (precTower d)
+          (Nat.pair a (Nat.pair (S - 1)
+            (out0Val (.prec .query (precTower d)) (Nat.pair a (S - 1)) F))) :=
+      le_trans (LB_mono d (pair_mono_local (le_refl (S - 1)) (Nat.zero_le _)))
+        (ih prev F a _ hpair1)
+    have hsum : PhiStepP prev F (precTower d)
+          (Nat.pair a (Nat.pair (S - 1)
+            (out0Val (.prec .query (precTower d)) (Nat.pair a (S - 1)) F)))
+        ≤ EBSumOfC (fun j => PhiStepP prev F (precTower d)
+            (Nat.pair a (Nat.pair j
+              (out0Val (.prec .query (precTower d)) (Nat.pair a j) F)))) (S - 1) :=
+      le_EBSumOfC (g := fun j => PhiStepP prev F (precTower d)
+            (Nat.pair a (Nat.pair j
+              (out0Val (.prec .query (precTower d)) (Nat.pair a j) F)))) (le_refl (S - 1))
+    show LB (d + 1) S ≤ PhiStepP prev F (.prec .query (precTower d)) (Nat.pair a S)
+    rw [PhiP_prec_eq, h1, h2, if_neg (by omega : ¬ S = 0),
+      (PhiStepP_leaf prev F a).2.2.2.2]
+    show (S + 1) + LB d (Nat.pair (S - 1) 0)
+      ≤ (S + 1) * 1 + EBSumOfC (fun j => PhiStepP prev F (precTower d)
+            (Nat.pair a (Nat.pair j
+              (out0Val (.prec .query (precTower d)) (Nat.pair a j) F)))) (S - 1)
+          + prev (.prec .query (precTower d)) (Nat.pair a (S - 1))
+    omega
+
+/-- PhiP-component rep2 crossing at precTower 4 (both sq
+forms, m ≥ 4): gadgetSq1-form at k = m²+2m+10 and
+gadgetSq0-form at k0 = m²+2m+9 are below
+`PhiP (k*k) (precTower 4) (pair m m)`, via
+`PhiStepP_precTower_ge` + the LB chain (LB4_gt_rep +
+rep2_le_bound, as in PhiRec_cross_rep2). -/
+theorem PhiP_cross_rep2 (m : Nat) (hm : 4 ≤ m) :
+    (m * m + 2 * m + 10 - 2) * (m * m + 2 * m + 10 - 1) / 2 + 1
+        < PhiP ((m * m + 2 * m + 10) * (m * m + 2 * m + 10))
+          (precTower 4) (Nat.pair m m)
+      ∧ (m * m + 2 * m + 9 - 3) * (m * m + 2 * m + 9 - 2) / 2 + 1
+        < PhiP ((m * m + 2 * m + 9) * (m * m + 2 * m + 9))
+          (precTower 4) (Nat.pair m m) := by
+  have hPhiP : ∀ k : Nat, 1 ≤ k →
+      LB 4 m ≤ PhiP (k * k) (precTower 4) (Nat.pair m m) := by
+    intro k hk
+    rw [show k * k = (k * k - 1) + 1 from by
+      have hpos : 0 < k * k := Nat.mul_pos hk hk
+      omega, PhiP_succ]
+    exact PhiStepP_precTower_ge 4 _ _ m m (by omega)
+  have hbound1 : m * m + 2 * m + 10 ≤ ((m - 1) * (m - 1) + (m - 2)) ^ 2 - 1 :=
+    rep2_le_bound m hm
+  have hbound0 : m * m + 2 * m + 9 ≤ ((m - 1) * (m - 1) + (m - 2)) ^ 2 - 1 :=
+    le_trans (by omega) hbound1
+  exact ⟨lt_of_le_of_lt (gadgetSq1_le_sq_of _ (by omega))
+      (lt_of_lt_of_le (LB4_gt_rep m _ hm hbound1)
+        (hPhiP _ (by omega))),
+    lt_of_le_of_lt (gadgetSq0_le_sq_of _ (by omega))
+      (lt_of_lt_of_le (LB4_gt_rep m _ hm hbound0)
+        (hPhiP _ (by omega)))⟩
+
+#print axioms PhiStepP_precTower_ge
+#print axioms PhiP_cross_rep2
+
 #print axioms eval_empty_le_PhiAssembly
 #print axioms tmCost_empty_le_PhiAssembly
 
