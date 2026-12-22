@@ -15359,4 +15359,204 @@ theorem eVal_comp_outer_A' {cg f : OCode} {k1 k2 a t : Nat}
 
 #print axioms eVal_comp_outer_A'
 
+/-! ## Unconditional o=0 comp-outer bound + rfind' succ (sqbound_37 S3)
+
+`pair_hit_bound_compOuter_zero`: comp-outer pairs with
+PLAIN outer codes (`cg_i` plain, no succ in outer
+position) and SuccLayerK inners get the unconditional
+bound `(max m (a+I+1) + 2)^(2^D)` — via S1's
+`eVal_comp_outer_zero_A` (no regime hint needed at
+outer depth `0`): case split on `a + I < t0`; regime A
+constructs via `zeroPoint` on composed false-
+projections (`[]` composed coordinates impossible by
+`not_mem_pullZ_nil` + `shiftCoords_zero`), else the
+given hit is within `a + I`. Corollary
+`hitBound2_pair_compOuter_zero`. For `rfind'`-headed
+succ: `hitBound1_comp_succ_plain` — first-hit bound for
+the succ-layer search predicate `eVal (comp f succ)`
+(plain `f`) from sq35's pair bound at `k = 1` (the input
+sq18's `rfind'_abstract_eval` consumes); general
+`rfind'`-headed succ assembly remains via that banked
+triangular form (record D4). -/
+
+theorem pair_hit_bound_compOuter_zero {cg1 cg2 f1 f2 : OCode}
+    {i1 i2 : Nat}
+    (hcg1 : plainB cg1 = true) (hlf1 : SuccLayerK i1 f1)
+    (hcg2 : plainB cg2 = true) (hlf2 : SuccLayerK i2 f2)
+    (a m : Nat)
+    (hex : ∃ t0, m ≤ t0 ∧ eVal (.comp cg1 f1) (Nat.pair a t0) = 0
+      ∧ eVal (.comp cg2 f2) (Nat.pair a t0) = 0) :
+    ∃ t', m ≤ t'
+      ∧ t' ≤ (max m (a + max i1 i2 + 1) + 2)
+          ^ (2 ^ (max (coordDepth (.comp cg1 f1))
+            (coordDepth (.comp cg2 f2))))
+      ∧ eVal (.comp cg1 f1) (Nat.pair a t') = 0
+      ∧ eVal (.comp cg2 f2) (Nat.pair a t') = 0 := by
+  obtain ⟨t0, hm0, hz1, hz2⟩ := hex
+  set I := max i1 i2 with hIdef
+  set D := max (coordDepth (.comp cg1 f1)) (coordDepth (.comp cg2 f2))
+    with hDdef
+  have hle_bound : ∀ t : Nat, t ≤ a + I →
+      t ≤ (max m (a + I + 1) + 2) ^ (2 ^ D) := by
+    intro t ht
+    have h1 : a + I ≤ max m (a + I + 1) + 2 := by omega
+    have h2 : max m (a + I + 1) + 2
+        ≤ (max m (a + I + 1) + 2) ^ (2 ^ D) := by
+      apply Nat.le_self_pow
+      have : 0 < 2 ^ D := by positivity
+      omega
+    omega
+  by_cases hre : a + I < t0
+  · have hre1 : a + i1 < t0 := by
+      have : i1 ≤ I := le_max_left _ _
+      omega
+    have hre2 : a + i2 < t0 := by
+      have : i2 ≤ I := le_max_right _ _
+      omega
+    have hfact1 := (eVal_comp_outer_zero_A hcg1 hlf1 hre1).mp hz1
+    have hfact2 := (eVal_comp_outer_zero_A hcg2 hlf2 hre2).mp hz2
+    set C1 := compOuterCoords cg1 (stripSucc i1 f1) 0 with hC1def
+    set C2 := compOuterCoords cg2 (stripSucc i2 f2) 0 with hC2def
+    set F := (C1 ++ C2).filterMap (fun p => match p with
+      | false :: q => some q
+      | _ => none) with hFdef
+    have hFcond : ∀ q ∈ F, q.length ≤ D → pathVal q t0 = 0 := by
+      intro q hq _
+      rw [hFdef] at hq
+      obtain ⟨p, hpZ, hpeq⟩ := List.mem_filterMap.mp hq
+      have hpZ' : p ∈ C1 ∨ p ∈ C2 := List.mem_append.mp hpZ
+      cases p with
+      | nil => simp at hpeq
+      | cons b p' =>
+        cases b with
+        | true => simp at hpeq
+        | false =>
+          obtain rfl : p' = q := Option.some.inj hpeq
+          cases hpZ' with
+          | inl hp1 =>
+            have h := hfact1 (false :: q) hp1
+            rwa [pathVal_false_cons_pair] at h
+          | inr hp2 =>
+            have h := hfact2 (false :: q) hp2
+            rwa [pathVal_false_cons_pair] at h
+    have hmle : max m (a + I + 1)
+        ≤ zeroPoint D F (max m (a + I + 1)) := by
+      cases zeroPoint_ge_or_zero D F (max m (a + I + 1)) with
+      | inl h => exact h
+      | inr hz0 =>
+        cases zeroPoint_zero_forces D F (max m (a + I + 1)) t0 hz0
+          hFcond with
+        | inl hm00 =>
+          have hle : a + I + 1 ≤ max m (a + I + 1) := le_max_right _ _
+          omega
+        | inr ht00 => omega
+    have hhit1 : eVal (.comp cg1 f1)
+        (Nat.pair a (zeroPoint D F (max m (a + I + 1)))) = 0 := by
+      have hre1' : a + i1 < zeroPoint D F (max m (a + I + 1)) := by
+        have hk : i1 ≤ I := le_max_left _ _
+        omega
+      apply (eVal_comp_outer_zero_A hcg1 hlf1 hre1').mpr
+      intro q hq
+      cases q with
+      | nil =>
+        exfalso
+        have hmem : ([] : List Bool) ∈ C1 := hq
+        rw [hC1def, compOuterCoords] at hmem
+        obtain ⟨p, -, hqp⟩ := List.mem_flatMap.mp hmem
+        rw [shiftCoords_zero] at hqp
+        obtain ⟨r, -, hr⟩ := List.mem_flatMap.mp hqp
+        exact not_mem_pullZ_nil _ r hr
+      | cons b s =>
+        cases b with
+        | true =>
+          rw [pathVal_true_cons_pair]
+          have h := hfact1 (true :: s) hq
+          rwa [pathVal_true_cons_pair] at h
+        | false =>
+          rw [pathVal_false_cons_pair]
+          apply zeroPoint_spec
+          · exact List.mem_filterMap.mpr
+              ⟨false :: s, List.mem_append_left _ hq, rfl⟩
+          · have hlen := compOuterCoords_length_le hq
+            have hcd2 : coordDepth (stripSucc i1 f1)
+                ≤ coordDepth f1 := coordDepth_stripSucc_le i1 f1
+            simp only [hDdef, coordDepth] at hlen ⊢
+            omega
+    have hhit2 : eVal (.comp cg2 f2)
+        (Nat.pair a (zeroPoint D F (max m (a + I + 1)))) = 0 := by
+      have hre2' : a + i2 < zeroPoint D F (max m (a + I + 1)) := by
+        have hk : i2 ≤ I := le_max_right _ _
+        omega
+      apply (eVal_comp_outer_zero_A hcg2 hlf2 hre2').mpr
+      intro q hq
+      cases q with
+      | nil =>
+        exfalso
+        have hmem : ([] : List Bool) ∈ C2 := hq
+        rw [hC2def, compOuterCoords] at hmem
+        obtain ⟨p, -, hqp⟩ := List.mem_flatMap.mp hmem
+        rw [shiftCoords_zero] at hqp
+        obtain ⟨r, -, hr⟩ := List.mem_flatMap.mp hqp
+        exact not_mem_pullZ_nil _ r hr
+      | cons b s =>
+        cases b with
+        | true =>
+          rw [pathVal_true_cons_pair]
+          have h := hfact2 (true :: s) hq
+          rwa [pathVal_true_cons_pair] at h
+        | false =>
+          rw [pathVal_false_cons_pair]
+          apply zeroPoint_spec
+          · exact List.mem_filterMap.mpr
+              ⟨false :: s, List.mem_append_right _ hq, rfl⟩
+          · have hlen := compOuterCoords_length_le hq
+            have hcd2 : coordDepth (stripSucc i2 f2)
+                ≤ coordDepth f2 := coordDepth_stripSucc_le i2 f2
+            simp only [hDdef, coordDepth] at hlen ⊢
+            omega
+    have hbound := zeroPoint_bound D F (max m (a + I + 1))
+    exact ⟨zeroPoint D F (max m (a + I + 1)),
+      le_trans (le_max_left _ _) hmle, by omega, hhit1, hhit2⟩
+  · have ht0le : t0 ≤ a + I := by omega
+    exact ⟨t0, hm0, hle_bound t0 ht0le, hz1, hz2⟩
+
+theorem hitBound2_pair_compOuter_zero {cg1 cg2 f1 f2 : OCode}
+    {i1 i2 : Nat}
+    (hcg1 : plainB cg1 = true) (hlf1 : SuccLayerK i1 f1)
+    (hcg2 : plainB cg2 = true) (hlf2 : SuccLayerK i2 f2) :
+    HitBound2 (fun a t =>
+        eVal (.pair (.comp cg1 f1) (.comp cg2 f2)) (Nat.pair a t) = 0)
+      (fun a m => (max m (a + max i1 i2 + 1) + 2)
+        ^ (2 ^ (max (coordDepth (.comp cg1 f1))
+          (coordDepth (.comp cg2 f2))))) := by
+  intro a m hex
+  obtain ⟨t0, hm0, hz⟩ := hex
+  have hz' : eVal (.comp cg1 f1) (Nat.pair a t0) = 0
+      ∧ eVal (.comp cg2 f2) (Nat.pair a t0) = 0 := by
+    have h := hz
+    simp only [eVal] at h
+    exact pair_eq_zero_iff.mp h
+  obtain ⟨t', ht1, ht2, h1', h2'⟩ :=
+    pair_hit_bound_compOuter_zero hcg1 hlf1 hcg2 hlf2 a m
+      ⟨t0, hm0, hz'.1, hz'.2⟩
+  refine ⟨t', ht1, ht2, ?_⟩
+  simp only [eVal]
+  exact pair_eq_zero_iff.mpr ⟨h1', h2'⟩
+
+theorem hitBound1_comp_succ_plain {f : OCode} (hf : plainB f = true)
+    (a : Nat) :
+    HitBound1 (fun t => eVal (.comp f .succ) (Nat.pair a t) = 0)
+      (fun m => (max m (a + 2) + 2)
+        ^ (2 ^ (coordDepth (.comp f .succ)))) := by
+  intro m hex
+  obtain ⟨t0, hm0, hz⟩ := hex
+  have hl : SuccLayerK 1 (.comp f .succ) := Or.inr ⟨f, rfl, hf⟩
+  obtain ⟨t', ht1, ht2, h1', -⟩ :=
+    pair_hit_bound_layerK hl hl a m ⟨t0, hm0, hz, hz⟩
+  exact ⟨t', ht1, by simpa using ht2, h1'⟩
+
+#print axioms pair_hit_bound_compOuter_zero
+#print axioms hitBound2_pair_compOuter_zero
+#print axioms hitBound1_comp_succ_plain
+
 end SquaredBoundShadow
