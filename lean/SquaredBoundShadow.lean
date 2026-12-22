@@ -14022,4 +14022,145 @@ theorem hitBound2_pair_layer {cf1 cf2 : OCode}
 #print axioms pair_hit_bound_layer
 #print axioms hitBound2_pair_layer
 
+/-! ## Iterated succ layers: stripped-core class (sqbound_35 S1)
+
+PHASE 2 fill-in (verdict settled elsewhere; classification
+residual A1). `SuccLayerK k cf`: `cf` is plain, or
+`cf = comp f succ` with `SuccLayerK (k-1) f` — succ
+layers stripped from the comp-inner position, depth
+`<= k`, succ under plain/pair structure admitted at the
+leaves of the stripping recursion. `stripSucc k cf`
+removes up to `k` such layers, landing on a plain core
+(`SuccLayerK_plain_core`); plain codes are untouched
+(`stripSucc_plain`). Evaluation shifts by the stripped
+count: `eVal cf z = eVal (stripSucc k cf) (z + k)`
+(`eVal_stripSucc`, induction on `k`). Stripping does not
+increase depth: `coordDepth (stripSucc k cf) <=
+coordDepth cf` (`coordDepth_stripSucc_le`, succ adds
+depth `0`). Interior shifts: `a + k < t` implies
+`pair a t + k = pair (a + k) t` (`pair_add_interior`,
+induction on `k` via `unpair_succ_fst_lt`). The layer
+coordinates are `zeroCoords` of the stripped core,
+lengths `<= coordDepth cf` (`layerCoordsK_length_le`). -/
+
+def SuccLayerK : Nat → OCode → Prop
+  | 0, cf => plainB cf = true
+  | k + 1, cf => plainB cf = true
+      ∨ ∃ f, cf = .comp f .succ ∧ SuccLayerK k f
+
+def stripSucc : Nat → OCode → OCode
+  | 0, cf => cf
+  | k + 1, .comp f .succ => stripSucc k f
+  | _, cf => cf
+
+theorem stripSucc_plain : ∀ (k : Nat) (cf : OCode),
+    plainB cf = true → stripSucc k cf = cf := by
+  intro k
+  induction k with
+  | zero =>
+    intro cf _
+    rfl
+  | succ k ih =>
+    intro cf hp
+    cases cf with
+    | comp f g =>
+      cases g with
+      | succ =>
+        simp [plainB] at hp
+      | _ =>
+        rfl
+    | _ =>
+      rfl
+
+theorem SuccLayerK_plain_core : ∀ (k : Nat) (cf : OCode),
+    SuccLayerK k cf → plainB (stripSucc k cf) = true := by
+  intro k
+  induction k with
+  | zero =>
+    intro cf h
+    exact h
+  | succ k ih =>
+    intro cf h
+    cases h with
+    | inl hp =>
+      rw [stripSucc_plain (k + 1) cf hp]
+      exact hp
+    | inr h =>
+      obtain ⟨f, rfl, hf⟩ := h
+      exact ih f hf
+
+theorem eVal_stripSucc : ∀ (k : Nat) (cf : OCode),
+    SuccLayerK k cf → ∀ z,
+    eVal cf z = eVal (stripSucc k cf) (z + k) := by
+  intro k
+  induction k with
+  | zero =>
+    intro cf _ z
+    simp [stripSucc]
+  | succ k ih =>
+    intro cf h z
+    cases h with
+    | inl hp =>
+      rw [stripSucc_plain (k + 1) cf hp]
+      simp
+    | inr h =>
+      obtain ⟨f, rfl, hf⟩ := h
+      have h1 : eVal (.comp f .succ) z = eVal f (z + 1) := rfl
+      rw [h1, ih f hf (z + 1)]
+      congr 2
+      omega
+
+theorem coordDepth_stripSucc_le : ∀ (k : Nat) (cf : OCode),
+    coordDepth (stripSucc k cf) ≤ coordDepth cf := by
+  intro k
+  induction k with
+  | zero =>
+    intro cf
+    simp [stripSucc]
+  | succ k ih =>
+    intro cf
+    cases cf with
+    | comp f g =>
+      cases g with
+      | succ =>
+        have h := ih f
+        simp only [stripSucc, coordDepth] at h ⊢
+        omega
+      | _ =>
+        simp [stripSucc]
+    | _ =>
+      simp [stripSucc]
+
+theorem pair_add_interior : ∀ (k a t : Nat), a + k < t →
+    Nat.pair a t + k = Nat.pair (a + k) t := by
+  intro k
+  induction k with
+  | zero =>
+    intro a t _
+    simp
+  | succ k ih =>
+    intro a t h
+    have h1 : Nat.pair a t + (k + 1) = (Nat.pair a t + k) + 1 := by
+      omega
+    rw [h1, ih a t (by omega)]
+    have h2 := Nat.pair_unpair (Nat.pair (a + k) t + 1)
+    rw [unpair_succ_fst_lt (by omega)] at h2
+    have h3 : a + (k + 1) = a + k + 1 := by omega
+    rw [h3]
+    exact h2.symm
+
+def layerCoordsK (k : Nat) (cf : OCode) : List (List Bool) :=
+  zeroCoords (stripSucc k cf)
+
+theorem layerCoordsK_length_le {k : Nat} {cf : OCode}
+    (hl : SuccLayerK k cf) {p : List Bool}
+    (hp : p ∈ layerCoordsK k cf) :
+    p.length ≤ coordDepth cf :=
+  le_trans (zeroCoords_length_le _ p hp)
+    (coordDepth_stripSucc_le k cf)
+
+#print axioms eVal_stripSucc
+#print axioms pair_add_interior
+#print axioms layerCoordsK_length_le
+
 end SquaredBoundShadow
