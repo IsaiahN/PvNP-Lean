@@ -13873,4 +13873,141 @@ theorem layer_facts_A {cf : OCode} {a t : Nat} (hl : LayerPlain cf)
 #print axioms layer_facts_A
 #print axioms layerCoords_length_le
 
+/-! ## Uniform Phi_pair for layer pairs, all regimes (sqbound_34 S3)
+
+Main theorem: for `LayerPlain` pairs (plain or one succ
+layer, S2), given a simultaneous hit, regime A
+(`a+1 < t0`) constructs the fresh hit
+`zeroPoint D F (max m (a+2))` via `eVal_layer_A` with
+false-side conditions from `zeroPoint_spec` (lengths by
+`layerCoords_length_le`, succ adjustment `0`); regimes
+B (`a+1 = t0`), C (`t0 < a`), D (`a = t0`) take `t' = t0`
+itself, bounded by `a+1` in those regimes. Uniform
+bound for all regimes:
+`t' <= (max m (a+2) + 2)^(2^D)`, `D = max coordDepth` —
+explicit in `(a, m, codeDepth)`, no `t0` dependence.
+Corollary `hitBound2_pair_layer`: unconditional
+`HitBound2` for layer pairs. Plain pairs recover the
+sharper sqbound_33 bound `(m+2)^(2^D)` (no `a`
+dependence); both bounds stand, layer bound is the
+succ-inclusive one. Remaining term: succ depth `>= 2`
+or succ under `pair` components in mixed positions —
+regime conditions then iterate shifts (record D4). -/
+
+theorem pair_hit_bound_layer {cf1 cf2 : OCode}
+    (hl1 : LayerPlain cf1) (hl2 : LayerPlain cf2) (a m : Nat)
+    (hex : ∃ t0, m ≤ t0 ∧ eVal cf1 (Nat.pair a t0) = 0
+      ∧ eVal cf2 (Nat.pair a t0) = 0) :
+    ∃ t', m ≤ t'
+      ∧ t' ≤ (max m (a + 2) + 2)
+          ^ (2 ^ (max (coordDepth cf1) (coordDepth cf2)))
+      ∧ eVal cf1 (Nat.pair a t') = 0
+      ∧ eVal cf2 (Nat.pair a t') = 0 := by
+  obtain ⟨t0, hm0, hz1, hz2⟩ := hex
+  set Z := layerCoords cf1 ++ layerCoords cf2 with hZdef
+  set F := Z.filterMap (fun p => match p with
+    | false :: q => some q
+    | _ => none) with hFdef
+  set D := max (coordDepth cf1) (coordDepth cf2) with hDdef
+  have hle_bound : ∀ t : Nat, t ≤ a + 1 →
+      t ≤ (max m (a + 2) + 2) ^ (2 ^ D) := by
+    intro t ht
+    have h1 : a + 1 ≤ max m (a + 2) + 2 := by omega
+    have h2 : max m (a + 2) + 2
+        ≤ (max m (a + 2) + 2) ^ (2 ^ D) := by
+      apply Nat.le_self_pow
+      have : 0 < 2 ^ D := by positivity
+      omega
+    omega
+  cases pair_succ_cases a t0 with
+  | inl h =>
+    obtain ⟨hre, -⟩ := h
+    obtain ⟨hT01, hT11, hnil1, hF1⟩ := layer_facts_A hl1 hre hz1
+    obtain ⟨hT02, hT12, hnil2, hF2⟩ := layer_facts_A hl2 hre hz2
+    have hFcond : ∀ q ∈ F, q.length ≤ D → pathVal q t0 = 0 := by
+      intro q hq _
+      rw [hFdef] at hq
+      obtain ⟨p, hpZ, hpeq⟩ := List.mem_filterMap.mp hq
+      have hpZ' : p ∈ layerCoords cf1 ∨ p ∈ layerCoords cf2 := by
+        rw [hZdef] at hpZ
+        exact List.mem_append.mp hpZ
+      cases p with
+      | nil => simp at hpeq
+      | cons b p' =>
+        cases b with
+        | true => simp at hpeq
+        | false =>
+          obtain rfl : p' = q := Option.some.inj hpeq
+          cases hpZ' with
+          | inl hp1 => exact hF1 q hp1
+          | inr hp2 => exact hF2 q hp2
+    have hF1' : ∀ q, (false :: q) ∈ layerCoords cf1 →
+        pathVal q (zeroPoint D F (max m (a + 2))) = 0 := by
+      intro q hq
+      apply zeroPoint_spec
+      · exact List.mem_filterMap.mpr
+          ⟨false :: q, List.mem_append_left _ hq, rfl⟩
+      · have hlen := layerCoords_length_le hl1 hq
+        simp only [List.length_cons] at hlen
+        simp only [hDdef]
+        omega
+    have hF2' : ∀ q, (false :: q) ∈ layerCoords cf2 →
+        pathVal q (zeroPoint D F (max m (a + 2))) = 0 := by
+      intro q hq
+      apply zeroPoint_spec
+      · exact List.mem_filterMap.mpr
+          ⟨false :: q, List.mem_append_right _ hq, rfl⟩
+      · have hlen := layerCoords_length_le hl2 hq
+        simp only [List.length_cons] at hlen
+        simp only [hDdef]
+        omega
+    have hmle : max m (a + 2) ≤ zeroPoint D F (max m (a + 2)) := by
+      cases zeroPoint_ge_or_zero D F (max m (a + 2)) with
+      | inl h => exact h
+      | inr hz0 =>
+        cases zeroPoint_zero_forces D F (max m (a + 2)) t0 hz0
+          hFcond with
+        | inl hm00 =>
+          have hle : a + 2 ≤ max m (a + 2) := le_max_right _ _
+          omega
+        | inr ht00 => omega
+    have hbound := zeroPoint_bound D F (max m (a + 2))
+    refine ⟨zeroPoint D F (max m (a + 2)), by omega, by omega,
+      eVal_layer_A hl1 hre hT01 hT11 hnil1 hF1',
+      eVal_layer_A hl2 hre hT02 hT12 hnil2 hF2'⟩
+  | inr h =>
+    cases h with
+    | inl h =>
+      obtain ⟨hreg, -⟩ := h
+      exact ⟨t0, hm0, hle_bound t0 (by omega), hz1, hz2⟩
+    | inr h =>
+      cases h with
+      | inl h =>
+        obtain ⟨hreg, -⟩ := h
+        exact ⟨t0, hm0, hle_bound t0 (by omega), hz1, hz2⟩
+      | inr h =>
+        obtain ⟨hreg, -⟩ := h
+        exact ⟨t0, hm0, hle_bound t0 (by omega), hz1, hz2⟩
+
+theorem hitBound2_pair_layer {cf1 cf2 : OCode}
+    (hl1 : LayerPlain cf1) (hl2 : LayerPlain cf2) :
+    HitBound2 (fun a t => eVal (.pair cf1 cf2) (Nat.pair a t) = 0)
+      (fun a m => (max m (a + 2) + 2)
+        ^ (2 ^ (max (coordDepth cf1) (coordDepth cf2)))) := by
+  intro a m hex
+  obtain ⟨t0, hm0, hz⟩ := hex
+  have hz' : eVal cf1 (Nat.pair a t0) = 0
+      ∧ eVal cf2 (Nat.pair a t0) = 0 := by
+    have h := hz
+    simp only [eVal] at h
+    exact pair_eq_zero_iff.mp h
+  obtain ⟨t', ht1, ht2, h1', h2'⟩ :=
+    pair_hit_bound_layer hl1 hl2 a m ⟨t0, hm0, hz'.1, hz'.2⟩
+  refine ⟨t', ht1, ht2, ?_⟩
+  simp only [eVal]
+  exact pair_eq_zero_iff.mpr ⟨h1', h2'⟩
+
+#print axioms pair_hit_bound_layer
+#print axioms hitBound2_pair_layer
+
 end SquaredBoundShadow
