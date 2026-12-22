@@ -131,7 +131,13 @@ comp with depB2-truehead inner (`Phi=m`) and the depB2
 maximal-coordinate unboundedness counterexample
 (`comp left (comp right right)`, path `[false,true]`
 unbounded at zeros — syntactic maximal depB2 bounding is
-false; see loop_sqbound_25).
+false; see loop_sqbound_25), and (loop sqbound_26, ZOOM
+essential coordinates) correction + validation: depB2 for
+`comp left (comp right right)` is the singleton
+`{[false,false,true]}` (the sqbound_25 `[false,true]`
+witness is not a depB2 path), whose coordinate vanishes at
+zeros; essential-coordinate frontier solving remains open
+(see loop_sqbound_26).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
