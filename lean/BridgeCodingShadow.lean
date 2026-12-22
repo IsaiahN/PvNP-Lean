@@ -2699,6 +2699,957 @@ theorem encodeProg_decode_on_image :
   exact Classical.choose_spec hq
 
 
+/-! ## 13. (loop_bridgecoding_05) Index sets and the lazy traced evaluator
+
+Shared infrastructure for the two tasks below.
+
+- `oracleIdx c` / `inputIdx c`: the finite lists of oracle indices
+  (oracleLeaf targets and both possible `oracleOf` query indices
+  `0, 1`) resp. assignment indices the lazy evaluation of `c` can
+  consult. `evalC`/`lazyQ`/`leakQ` depend only on the oracle and
+  assignment restricted to these lists (`*_eq_of_agreeIdx`).
+- `traceC O a c`: the list of oracle indices queried by the lazy
+  evaluation of `c` under `O, a`, in order. The traced-prefix
+  invariant for the lazy evaluator itself: if `O'` agrees with `O`
+  on `traceC O a c` and `a'` agrees with `a` on `inputIdx c`, the
+  lazy evaluation (value, steps, and trace) is identical
+  (`evalC_trace_eq_of_agreeTrace`). An evaluation of a coding has
+  the *lazy traced-prefix property* (`HasLazyTrace`) when its
+  value and query count are unchanged under every such trace-
+  agreeing oracle change. Sections 14 shows the eager/prec
+  selector classes below factor their query counts through the
+  unchosen branch evaluation, i.e. they do not have this property
+  in general; the counting/factorization form of the invariant is
+  what is proved there. -/
+
+def inputIdx : Circ → List Nat
+  | .constF => []
+  | .constT => []
+  | .input i => [i]
+  | .oracleLeaf _ => []
+  | .notC c => inputIdx c
+  | .andC x y => inputIdx x ++ inputIdx y
+  | .orC x y => inputIdx x ++ inputIdx y
+  | .oracleOf c => inputIdx c
+  | .iteC cond x y => inputIdx cond ++ inputIdx x ++ inputIdx y
+
+def oracleIdx : Circ → List Nat
+  | .constF => []
+  | .constT => []
+  | .input _ => []
+  | .oracleLeaf k => [k]
+  | .notC c => oracleIdx c
+  | .andC x y => oracleIdx x ++ oracleIdx y
+  | .orC x y => oracleIdx x ++ oracleIdx y
+  | .oracleOf c => 0 :: 1 :: oracleIdx c
+  | .iteC cond x y => oracleIdx cond ++ oracleIdx x ++ oracleIdx y
+
+theorem evalC_eq_of_agreeIdx : ∀ (c : Circ) (O a O' a' : Nat → Bool),
+    (∀ k ∈ oracleIdx c, O' k = O k) → (∀ k ∈ inputIdx c, a' k = a k) →
+    evalC O' a' c = evalC O a c := by
+  intro c
+  induction c with
+  | constF => intro O a O' a' _ _; rfl
+  | constT => intro O a O' a' _ _; rfl
+  | input i =>
+    intro O a O' a' _ ha
+    simp [evalC, ha i (by simp [inputIdx])]
+  | oracleLeaf k =>
+    intro O a O' a' hO _
+    simp [evalC, hO k (by simp [oracleIdx])]
+  | notC c ih =>
+    intro O a O' a' hO ha
+    simp [evalC_notC, ih O a O' a' hO ha]
+  | andC x y ihx ihy =>
+    intro O a O' a' hO ha
+    simp [evalC_andC,
+      ihx O a O' a' (fun k hk => hO k (List.mem_append_left _ hk))
+        (fun k hk => ha k (List.mem_append_left _ hk)),
+      ihy O a O' a' (fun k hk => hO k (List.mem_append_right _ hk))
+        (fun k hk => ha k (List.mem_append_right _ hk))]
+  | orC x y ihx ihy =>
+    intro O a O' a' hO ha
+    simp [evalC_orC,
+      ihx O a O' a' (fun k hk => hO k (List.mem_append_left _ hk))
+        (fun k hk => ha k (List.mem_append_left _ hk)),
+      ihy O a O' a' (fun k hk => hO k (List.mem_append_right _ hk))
+        (fun k hk => ha k (List.mem_append_right _ hk))]
+  | oracleOf c ih =>
+    intro O a O' a' hO ha
+    have hsub := ih O a O' a'
+      (fun k hk => hO k (List.mem_cons_of_mem 0 (List.mem_cons_of_mem 1 hk))) ha
+    have h0 : O' 0 = O 0 := hO 0 (by simp [oracleIdx])
+    have h1 : O' 1 = O 1 := hO 1 (by simp [oracleIdx])
+    by_cases hv : (evalC O a c).1 <;> simp [evalC_oracleOf, hsub, hv, h0, h1]
+  | iteC cond x y ihc ihx ihy =>
+    intro O a O' a' hO ha
+    have hc := ihc O a O' a'
+      (fun k hk => hO k (List.mem_append_left _ (List.mem_append_left _ hk)))
+      (fun k hk => ha k (List.mem_append_left _ (List.mem_append_left _ hk)))
+    have hx := ihx O a O' a'
+      (fun k hk => hO k (List.mem_append_left _ (List.mem_append_right _ hk)))
+      (fun k hk => ha k (List.mem_append_left _ (List.mem_append_right _ hk)))
+    have hy := ihy O a O' a'
+      (fun k hk => hO k (List.mem_append_right _ hk))
+      (fun k hk => ha k (List.mem_append_right _ hk))
+    by_cases hv : (evalC O a cond).1 <;> simp [evalC_iteC, hc, hv, hx, hy]
+
+theorem lazyQ_eq_of_agreeIdx : ∀ (c : Circ) (O a O' a' : Nat → Bool),
+    (∀ k ∈ oracleIdx c, O' k = O k) → (∀ k ∈ inputIdx c, a' k = a k) →
+    lazyQ O' a' c = lazyQ O a c := by
+  intro c
+  induction c with
+  | constF => intro O a O' a' _ _; rfl
+  | constT => intro O a O' a' _ _; rfl
+  | input i => intro O a O' a' _ _; rfl
+  | oracleLeaf k => intro O a O' a' _ _; rfl
+  | notC c ih =>
+    intro O a O' a' hO ha
+    simp [lazyQ, ih O a O' a' hO ha]
+  | andC x y ihx ihy =>
+    intro O a O' a' hO ha
+    simp [lazyQ,
+      ihx O a O' a' (fun k hk => hO k (List.mem_append_left _ hk))
+        (fun k hk => ha k (List.mem_append_left _ hk)),
+      ihy O a O' a' (fun k hk => hO k (List.mem_append_right _ hk))
+        (fun k hk => ha k (List.mem_append_right _ hk))]
+  | orC x y ihx ihy =>
+    intro O a O' a' hO ha
+    simp [lazyQ,
+      ihx O a O' a' (fun k hk => hO k (List.mem_append_left _ hk))
+        (fun k hk => ha k (List.mem_append_left _ hk)),
+      ihy O a O' a' (fun k hk => hO k (List.mem_append_right _ hk))
+        (fun k hk => ha k (List.mem_append_right _ hk))]
+  | oracleOf c ih =>
+    intro O a O' a' hO ha
+    simp [lazyQ, ih O a O' a'
+      (fun k hk => hO k (List.mem_cons_of_mem 0 (List.mem_cons_of_mem 1 hk))) ha]
+  | iteC cond x y ihc ihx ihy =>
+    intro O a O' a' hO ha
+    have hc := evalC_eq_of_agreeIdx cond O a O' a'
+      (fun k hk => hO k (List.mem_append_left _ (List.mem_append_left _ hk)))
+      (fun k hk => ha k (List.mem_append_left _ (List.mem_append_left _ hk)))
+    have hx := ihx O a O' a'
+      (fun k hk => hO k (List.mem_append_left _ (List.mem_append_right _ hk)))
+      (fun k hk => ha k (List.mem_append_left _ (List.mem_append_right _ hk)))
+    have hy := ihy O a O' a'
+      (fun k hk => hO k (List.mem_append_right _ hk))
+      (fun k hk => ha k (List.mem_append_right _ hk))
+    have hcc := ihc O a O' a'
+      (fun k hk => hO k (List.mem_append_left _ (List.mem_append_left _ hk)))
+      (fun k hk => ha k (List.mem_append_left _ (List.mem_append_left _ hk)))
+    by_cases hv : (evalC O a cond).1 <;> simp [lazyQ, hc, hv, hx, hy, hcc]
+
+theorem leakQ_eq_of_agreeIdx : ∀ (c : Circ) (O a O' a' : Nat → Bool),
+    (∀ k ∈ oracleIdx c, O' k = O k) → (∀ k ∈ inputIdx c, a' k = a k) →
+    leakQ O' a' c = leakQ O a c := by
+  intro c
+  induction c with
+  | constF => intro O a O' a' _ _; rfl
+  | constT => intro O a O' a' _ _; rfl
+  | input i => intro O a O' a' _ _; rfl
+  | oracleLeaf k => intro O a O' a' _ _; rfl
+  | notC c ih =>
+    intro O a O' a' hO ha
+    simp [leakQ, ih O a O' a' hO ha]
+  | andC x y ihx ihy =>
+    intro O a O' a' hO ha
+    simp [leakQ,
+      ihx O a O' a' (fun k hk => hO k (List.mem_append_left _ hk))
+        (fun k hk => ha k (List.mem_append_left _ hk)),
+      ihy O a O' a' (fun k hk => hO k (List.mem_append_right _ hk))
+        (fun k hk => ha k (List.mem_append_right _ hk))]
+  | orC x y ihx ihy =>
+    intro O a O' a' hO ha
+    simp [leakQ,
+      ihx O a O' a' (fun k hk => hO k (List.mem_append_left _ hk))
+        (fun k hk => ha k (List.mem_append_left _ hk)),
+      ihy O a O' a' (fun k hk => hO k (List.mem_append_right _ hk))
+        (fun k hk => ha k (List.mem_append_right _ hk))]
+  | oracleOf c ih =>
+    intro O a O' a' hO ha
+    simp [leakQ, ih O a O' a'
+      (fun k hk => hO k (List.mem_cons_of_mem 0 (List.mem_cons_of_mem 1 hk))) ha]
+  | iteC cond x y ihc ihx ihy =>
+    intro O a O' a' hO ha
+    have hco : ∀ k ∈ oracleIdx cond, O' k = O k :=
+      fun k hk => hO k (List.mem_append_left _ (List.mem_append_left _ hk))
+    have hca : ∀ k ∈ inputIdx cond, a' k = a k :=
+      fun k hk => ha k (List.mem_append_left _ (List.mem_append_left _ hk))
+    have hc := evalC_eq_of_agreeIdx cond O a O' a' hco hca
+    have hcc := ihc O a O' a' hco hca
+    have hcl := lazyQ_eq_of_agreeIdx cond O a O' a' hco hca
+    have hx := ihx O a O' a'
+      (fun k hk => hO k (List.mem_append_left _ (List.mem_append_right _ hk)))
+      (fun k hk => ha k (List.mem_append_left _ (List.mem_append_right _ hk)))
+    have hy := ihy O a O' a'
+      (fun k hk => hO k (List.mem_append_right _ hk))
+      (fun k hk => ha k (List.mem_append_right _ hk))
+    have hly := lazyQ_eq_of_agreeIdx y O a O' a'
+      (fun k hk => hO k (List.mem_append_right _ hk))
+      (fun k hk => ha k (List.mem_append_right _ hk))
+    by_cases hv : (evalC O a cond).1 <;> simp [leakQ, hc, hv, hx, hy, hly, hcc]
+
+/-- Lazy traced evaluator: oracle indices queried, in order. -/
+def traceC (O a : Nat → Bool) : Circ → List Nat
+  | .constF => []
+  | .constT => []
+  | .input _ => []
+  | .oracleLeaf k => [k]
+  | .notC c => traceC O a c
+  | .andC x y => traceC O a x ++ traceC O a y
+  | .orC x y => traceC O a x ++ traceC O a y
+  | .oracleOf c => traceC O a c ++ [if (evalC O a c).1 then 1 else 0]
+  | .iteC cond x y =>
+    traceC O a cond
+      ++ (if (evalC O a cond).1 then traceC O a x else traceC O a y)
+
+/-- Traced-prefix invariant for the lazy evaluator: agreement on
+the traced indices (and inputs) fixes the whole lazy evaluation. -/
+theorem evalC_trace_eq_of_agreeTrace : ∀ (c : Circ) (O a O' a' : Nat → Bool),
+    (∀ k ∈ traceC O a c, O' k = O k) → (∀ k ∈ inputIdx c, a' k = a k) →
+    evalC O' a' c = evalC O a c ∧ traceC O' a' c = traceC O a c := by
+  intro c
+  induction c with
+  | constF => intro O a O' a' _ _; exact ⟨rfl, rfl⟩
+  | constT => intro O a O' a' _ _; exact ⟨rfl, rfl⟩
+  | input i =>
+    intro O a O' a' _ ha
+    exact ⟨by simp [evalC, ha i (by simp [inputIdx])], rfl⟩
+  | oracleLeaf k =>
+    intro O a O' a' hO _
+    exact ⟨by simp [evalC, hO k (by simp [traceC])], rfl⟩
+  | notC c ih =>
+    intro O a O' a' hO ha
+    obtain ⟨h1, h2⟩ := ih O a O' a' hO ha
+    exact ⟨by simp [evalC_notC, h1], by simp [traceC, h2]⟩
+  | andC x y ihx ihy =>
+    intro O a O' a' hO ha
+    have hax : ∀ k ∈ traceC O a x, O' k = O k :=
+      fun k hk => hO k (List.mem_append_left _ hk)
+    have hay : ∀ k ∈ traceC O a y, O' k = O k :=
+      fun k hk => hO k (List.mem_append_right _ hk)
+    have hix : ∀ k ∈ inputIdx x, a' k = a k :=
+      fun k hk => ha k (List.mem_append_left _ hk)
+    have hiy : ∀ k ∈ inputIdx y, a' k = a k :=
+      fun k hk => ha k (List.mem_append_right _ hk)
+    obtain ⟨h1, h2⟩ := ihx O a O' a' hax hix
+    obtain ⟨h3, h4⟩ := ihy O a O' a' hay hiy
+    exact ⟨by simp [evalC_andC, h1, h3], by simp [traceC, h2, h4]⟩
+  | orC x y ihx ihy =>
+    intro O a O' a' hO ha
+    have hax : ∀ k ∈ traceC O a x, O' k = O k :=
+      fun k hk => hO k (List.mem_append_left _ hk)
+    have hay : ∀ k ∈ traceC O a y, O' k = O k :=
+      fun k hk => hO k (List.mem_append_right _ hk)
+    have hix : ∀ k ∈ inputIdx x, a' k = a k :=
+      fun k hk => ha k (List.mem_append_left _ hk)
+    have hiy : ∀ k ∈ inputIdx y, a' k = a k :=
+      fun k hk => ha k (List.mem_append_right _ hk)
+    obtain ⟨h1, h2⟩ := ihx O a O' a' hax hix
+    obtain ⟨h3, h4⟩ := ihy O a O' a' hay hiy
+    exact ⟨by simp [evalC_orC, h1, h3], by simp [traceC, h2, h4]⟩
+  | oracleOf c ih =>
+    intro O a O' a' hO ha
+    obtain ⟨h1, h2⟩ := ih O a O' a' (fun k hk => hO k (List.mem_append_left _ hk)) ha
+    constructor
+    · by_cases hv : (evalC O a c).1
+      · have hidx : O' 1 = O 1 := hO 1 (by simp [traceC, hv])
+        simp [evalC_oracleOf, h1, hv, hidx]
+      · have hidx : O' 0 = O 0 := hO 0 (by simp [traceC, hv])
+        simp [evalC_oracleOf, h1, hv, hidx]
+    · by_cases hv : (evalC O a c).1 <;> simp [traceC, h1, h2, hv]
+  | iteC cond x y ihc ihx ihy =>
+    intro O a O' a' hO ha
+    have hco : ∀ k ∈ traceC O a cond, O' k = O k :=
+      fun k hk => hO k (List.mem_append_left _ hk)
+    have hca : ∀ k ∈ inputIdx cond, a' k = a k :=
+      fun k hk => ha k (List.mem_append_left _ (List.mem_append_left _ hk))
+    obtain ⟨hc1, hc2⟩ := ihc O a O' a' hco hca
+    have hxA : ∀ k ∈ inputIdx x, a' k = a k :=
+      fun k hk => ha k (List.mem_append_left _ (List.mem_append_right _ hk))
+    have hyA : ∀ k ∈ inputIdx y, a' k = a k :=
+      fun k hk => ha k (List.mem_append_right _ hk)
+    by_cases hv : (evalC O a cond).1
+    · have hxO : ∀ k ∈ traceC O a x, O' k = O k := by
+        intro k hk
+        apply hO k
+        simp only [traceC, hv, if_true]
+        exact List.mem_append_right _ hk
+      obtain ⟨hx1, hx2⟩ := ihx O a O' a' hxO hxA
+      constructor
+      · simp [evalC_iteC, hc1, hv, hx1]
+      · simp [traceC, hc1, hc2, hv, hx2]
+    · have hyO : ∀ k ∈ traceC O a y, O' k = O k := by
+        intro k hk
+        apply hO k
+        simp only [traceC, hv, if_false]
+        exact List.mem_append_right _ hk
+      obtain ⟨hy1, hy2⟩ := ihy O a O' a' hyO hyA
+      constructor
+      · simp [evalC_iteC, hc1, hv, hy1]
+      · simp [traceC, hc1, hc2, hv, hy2]
+
+/-- Lazy traced-prefix property of a coding (see section header):
+successful evaluations are unchanged by oracle changes agreeing
+on the lazy trace. -/
+def HasLazyTrace (code : Nat → Circ → OCode) : Prop :=
+  ∀ (c : Circ) (O O' : Nat → Bool) (acode F z q : Nat),
+    OEvalnQ O F (code acode c) 0 = some (z, q) →
+    (∀ k ∈ traceC O (assign acode) c, O' k = O k) →
+    OEvalnQ O' F (code acode c) 0 = some (z, q)
+
+/-! ## 14. (loop_bridgecoding_05, Task 1) Traced-prefix obstruction for named eager/prec selector coding classes
+
+Attempt at the general traced-prefix invariant left open in
+loop_03/04, with the hypothesis class stated EXPLICITLY. No claim
+is made for arbitrary codings.
+
+Coding classes (single `iteC` node; subcodes `cc xc yc` and the
+assignment code are arbitrary, the coding is oracle-independent
+because codes are fixed OCode terms):
+
+- *prec-selector class* (`precSelCode cc xc yc`):
+  `.comp (.prec yc (.comp xc .zero)) (.pair .zero cc)`. This is
+  exactly the `progL` selector shape, with arbitrary subcodes in
+  place of the recursive `progL` subcodes. Restrictions that make
+  the obstruction true: the prec base is the else subcode `yc`
+  (evaluated in both arms by the `OEvalnQ` prec semantics), and
+  the prec step is `.comp xc .zero`, i.e. it re-runs the then
+  subcode at input `0` and IGNORES the base result. A prec
+  selector whose step reuses the base result (arbitrary step
+  code) is NOT in this class: the reuse can offset the base
+  query count in special cases, and no obstruction is claimed
+  there. `rfind'`-headed selectors are likewise not in the class
+  and not covered.
+- *eager-pair class* (`eagerSelCode F cc xc yc`):
+  `.comp F (.pair (.pair xc yc) cc)` for an ARBITRARY combiner
+  code `F`. This is the `prog` selector shape (section 7) with
+  arbitrary subcodes and combiner.
+
+Exactness is at sufficient fuel, pointwise at `(O, acode)`, for
+the node circuit and each subcircuit (`ExactAt`): the code at
+input `0` returns the evalC value bit and the lazy evalC query
+count of its circuit.
+
+Theorems (the traced-prefix invariant in factorization form):
+the decomposition lemmas (`OEvalnQ_*_inv`) say a successful
+eager/prec evaluation traces through its subevaluations and its
+query count is the sum of the traced parts, with the else/base
+subevaluation present on BOTH prec arms. Hence:
+
+- `precSel_exact_imp`: prec-selector exactness at an `iteC`
+  node, given exactness of the three subcodes at the same point,
+  forces `cond = false` or `(evalC y).2.1 = 0`: on the then path
+  the total is `qcond + 2*qElse + qThen`, so exactness against
+  the lazy total `qcond + qThen` forces the unchosen
+  (else-branch) traced queries to vanish. This is the
+  `leakZeroAt`-type condition at the node, for every coding in
+  the class, not only `progL`.
+- `eagerSel_exact_imp`: eager-pair exactness forces the
+  unchosen branch's lazy queries to vanish on either path (and
+  the combiner `F` to spend 0 queries there).
+
+Together with `progL_exact_iff_leakZeroAt` (loop_04) this pins
+lazy exactness for the two selector mechanisms OCode programs
+actually use for branching here (pair-eager and prec-base),
+while arbitrary-step prec selectors, `rfind'` selectors, and
+non-compositional codings remain outside the proved class. -/
+
+/-- Successful comp evaluations factor through their subcodes. -/
+theorem OEvalnQ_comp_inv : ∀ (O : Nat → Bool) (F : Nat) (cf cg : OCode)
+    (x z q : Nat),
+    OEvalnQ O F (.comp cf cg) x = some (z, q) →
+    ∃ u v qu qv, OEvalnQ O F cg x = some (u, qu)
+      ∧ OEvalnQ O F cf u = some (v, qv) ∧ z = v ∧ q = qu + qv := by
+  intro O F cf cg x z q h
+  cases F with
+  | zero => simp [OEvalnQ] at h
+  | succ F' =>
+    by_cases hx : x ≤ F'
+    · cases hcg : OEvalnQ O (F' + 1) cg x with
+      | none => simp [OEvalnQ, hx, hcg] at h
+      | some p =>
+        obtain ⟨u, qu⟩ := p
+        cases hcf : OEvalnQ O (F' + 1) cf u with
+        | none => simp [OEvalnQ, hx, hcg, hcf] at h
+        | some p2 =>
+          obtain ⟨v, qv⟩ := p2
+          simp [OEvalnQ, hx, hcg, hcf] at h
+          obtain ⟨rfl, rfl⟩ := h
+          exact ⟨u, v, qu, qv, rfl, hcf, rfl, rfl⟩
+    · simp [OEvalnQ, hx] at h
+
+/-- Successful pair evaluations factor through both subcodes. -/
+theorem OEvalnQ_pair_inv : ∀ (O : Nat → Bool) (F : Nat) (cf cg : OCode)
+    (x z q : Nat),
+    OEvalnQ O F (.pair cf cg) x = some (z, q) →
+    ∃ u v qu qv, OEvalnQ O F cf x = some (u, qu)
+      ∧ OEvalnQ O F cg x = some (v, qv) ∧ z = Nat.pair u v ∧ q = qu + qv := by
+  intro O F cf cg x z q h
+  cases F with
+  | zero => simp [OEvalnQ] at h
+  | succ F' =>
+    by_cases hx : x ≤ F'
+    · cases hcf : OEvalnQ O (F' + 1) cf x with
+      | none => simp [OEvalnQ, hx, hcf] at h
+      | some p =>
+        obtain ⟨u, qu⟩ := p
+        cases hcg : OEvalnQ O (F' + 1) cg x with
+        | none => simp [OEvalnQ, hx, hcf, hcg] at h
+        | some p2 =>
+          obtain ⟨v, qv⟩ := p2
+          simp [OEvalnQ, hx, hcf, hcg] at h
+          obtain ⟨rfl, rfl⟩ := h
+          exact ⟨u, v, qu, qv, rfl, rfl, rfl, rfl⟩
+    · simp [OEvalnQ, hx] at h
+
+/-- Successful zero evaluations have value and queries `0`. -/
+theorem OEvalnQ_zero_inv : ∀ (O : Nat → Bool) (F : Nat) (x z q : Nat),
+    OEvalnQ O F .zero x = some (z, q) → z = 0 ∧ q = 0 := by
+  intro O F x z q h
+  cases F with
+  | zero => simp [OEvalnQ] at h
+  | succ F' =>
+    by_cases hx : x ≤ F'
+    · simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      exact ⟨rfl, rfl⟩
+    · simp [OEvalnQ, hx] at h
+
+/-- Successful prec evaluations at `pair a 0` factor through the
+base code (the zero arm). -/
+theorem OEvalnQ_prec_zero_inv : ∀ (O : Nat → Bool) (F : Nat) (cf cg : OCode)
+    (a z q : Nat),
+    OEvalnQ O F (.prec cf cg) (Nat.pair a 0) = some (z, q) →
+    ∃ v qv, OEvalnQ O F cf a = some (v, qv) ∧ z = v ∧ q = qv := by
+  intro O F cf cg a z q h
+  cases F with
+  | zero => simp [OEvalnQ] at h
+  | succ F' =>
+    by_cases hg : Nat.pair a 0 ≤ F'
+    · cases hcf : OEvalnQ O (F' + 1) cf a with
+      | none => simp [OEvalnQ, hg, hcf] at h
+      | some p =>
+        obtain ⟨v, qv⟩ := p
+        simp [OEvalnQ, hg, hcf] at h
+        obtain ⟨rfl, rfl⟩ := h
+        exact ⟨v, qv, rfl, rfl, rfl⟩
+    · simp [OEvalnQ, hg] at h
+
+/-- Successful prec evaluations at `pair a 1` factor through the
+base code (paid in the succ arm), the recursive prec call at
+`pair a 0`, and the step code: the query count is the sum of the
+three traced parts. -/
+theorem OEvalnQ_prec_one_inv : ∀ (O : Nat → Bool) (F : Nat) (cf cg : OCode)
+    (a z q : Nat),
+    OEvalnQ O F (.prec cf cg) (Nat.pair a 1) = some (z, q) →
+    ∃ base qb i qi z' qz, OEvalnQ O F cf a = some (base, qb)
+      ∧ OEvalnQ O (F - 1) (.prec cf cg) (Nat.pair a 0) = some (i, qi)
+      ∧ OEvalnQ O F cg (Nat.pair a (Nat.pair 0 i)) = some (z', qz)
+      ∧ z = z' ∧ q = qb + qi + qz := by
+  intro O F cf cg a z q h
+  cases F with
+  | zero => simp [OEvalnQ] at h
+  | succ F1 =>
+    cases F1 with
+    | zero =>
+      have hge : 1 ≤ Nat.pair a 1 := Nat.right_le_pair a 1
+      simp [OEvalnQ, show ¬ Nat.pair a 1 ≤ 0 by omega] at h
+    | succ F' =>
+      by_cases hg : Nat.pair a 1 ≤ F' + 1
+      · unfold OEvalnQ at h
+        simp only [hg, Nat.unpaired, Nat.unpair_pair, Option.bind_some,
+          Option.map_bind] at h
+        cases hcf : OEvalnQ O (F' + 2) cf a with
+        | none => simp [hcf] at h
+        | some p =>
+          obtain ⟨base, qb⟩ := p
+          cases hprec : OEvalnQ O (F' + 1) (.prec cf cg) (Nat.pair a 0) with
+          | none => simp [hcf, hprec] at h
+          | some p2 =>
+            obtain ⟨i, qi⟩ := p2
+            cases hcg : OEvalnQ O (F' + 2) cg (Nat.pair a (Nat.pair 0 i)) with
+            | none => simp [hcf, hprec, hcg] at h
+            | some p3 =>
+              obtain ⟨z', qz⟩ := p3
+              simp [hcf, hprec, hcg] at h
+              have hzz := h
+              exact ⟨base, qb, i, qi, z', qz, rfl, hprec, hcg, hzz.1.symm,
+                hzz.2.symm⟩
+      · simp [OEvalnQ, hg] at h
+
+/-- Pointwise exactness of a single code for a circuit at
+sufficient fuel: value bit and lazy evalC query count. -/
+def ExactAt (code : OCode) (O : Nat → Bool) (acode : Nat) (c : Circ) : Prop :=
+  ∃ F : Nat, OEvalnQ O F code 0
+    = some ((if (evalC O (assign acode) c).1 then 1 else 0),
+      (evalC O (assign acode) c).2.1)
+
+/-- Prec-selector coding class (see section header): else-branch
+base, then-branch step at input `0` ignoring the base result,
+cond fed as the prec flag. -/
+def precSelCode (cc xc yc : OCode) : OCode :=
+  .comp (.prec yc (.comp xc .zero)) (.pair .zero cc)
+
+/-- Eager-pair selector coding class (see section header):
+arbitrary combiner over both eagerly evaluated branches. -/
+def eagerSelCode (F cc xc yc : OCode) : OCode :=
+  .comp F (.pair (.pair xc yc) cc)
+
+/-- OBSTRUCTION for the prec-selector class: exactness at the
+`iteC` node forces the cond to be false or the else-branch to
+spend 0 lazy queries at this point. -/
+theorem precSel_exact_imp {cc xc yc : OCode} {O : Nat → Bool} {acode : Nat}
+    {cond x y : Circ}
+    (hc : ExactAt cc O acode cond) (hx : ExactAt xc O acode x)
+    (hy : ExactAt yc O acode y)
+    (hw : ExactAt (precSelCode cc xc yc) O acode (.iteC cond x y)) :
+    (evalC O (assign acode) cond).1 = false
+      ∨ (evalC O (assign acode) y).2.1 = 0 := by
+  obtain ⟨Fw, hwF0⟩ := hw
+  obtain ⟨Fc, hcF0⟩ := hc
+  obtain ⟨Fx, hxF0⟩ := hx
+  obtain ⟨Fy, hyF0⟩ := hy
+  set F := max (max Fw Fc) (max Fx Fy) with hFdef
+  have hwF := OEvalnQ_mono Fw F (by omega) _ 0 O _ hwF0
+  have hcF := OEvalnQ_mono Fc F (by omega) _ 0 O _ hcF0
+  have hxF := OEvalnQ_mono Fx F (by omega) _ 0 O _ hxF0
+  have hyF := OEvalnQ_mono Fy F (by omega) _ 0 O _ hyF0
+  -- factor the whole evaluation (comp, then pair)
+  obtain ⟨u1, v1, qu1, qv1, hpairF, hprecF, _, hqwhole⟩ :=
+    OEvalnQ_comp_inv O F _ _ 0 _ _ hwF
+  obtain ⟨u0, u2, q0, q2, hzF, hccF, hu1, hqu1⟩ :=
+    OEvalnQ_pair_inv O F _ _ 0 _ _ hpairF
+  obtain ⟨hu0, hq0⟩ := OEvalnQ_zero_inv O F 0 _ _ hzF
+  have hcc : (u2, q2) = ((if (evalC O (assign acode) cond).1 then 1 else 0),
+      (evalC O (assign acode) cond).2.1) :=
+    Option.some.inj (hccF.symm.trans hcF)
+  obtain ⟨hu2, hq2⟩ := Prod.mk.injEq .. |>.mp hcc
+  cases hcond : (evalC O (assign acode) cond).1 with
+  | false => exact Or.inl rfl
+  | true =>
+    right
+    -- cond bit is 1: the prec input is `pair 0 1`
+    have hu1' : u1 = Nat.pair 0 1 := by
+      rw [hu1, hu0, hu2, hcond]
+      simp
+    rw [hu1'] at hprecF
+    obtain ⟨base, qb, i, qi, z', qz, hcfF, hrecF, hstepF, _, hqprec⟩ :=
+      OEvalnQ_prec_one_inv O F _ _ 0 _ _ hprecF
+    -- base code is yc: its queries are the else lazy queries
+    have hqb : qb = (evalC O (assign acode) y).2.1 :=
+      (Prod.mk.injEq .. |>.mp (Option.some.inj (hcfF.symm.trans hyF))).2
+    -- recursion at `pair 0 0` is again the base code at fuel F-1
+    obtain ⟨v2, qv2, hcf2, _, hqi⟩ := OEvalnQ_prec_zero_inv O (F - 1) _ _ 0 _ _ hrecF
+    have hcf2F := OEvalnQ_mono (F - 1) F (by omega) _ 0 O _ hcf2
+    have hqi2 : qi = qb := by
+      have h1 : (v2, qv2) = (base, qb) :=
+        Option.some.inj (hcf2F.symm.trans hcfF)
+      rw [hqi]
+      exact (Prod.mk.injEq .. |>.mp h1).2
+    -- step `.comp xc .zero` runs xc at input 0
+    obtain ⟨u3, v3, qzero, qxc, hzstep, hxcstep, _, hqz⟩ :=
+      OEvalnQ_comp_inv O F _ _ _ _ _ hstepF
+    obtain ⟨hu3, hqzero⟩ := OEvalnQ_zero_inv O F _ _ _ hzstep
+    rw [hu3] at hxcstep
+    have hqxc : qxc = (evalC O (assign acode) x).2.1 :=
+      (Prod.mk.injEq .. |>.mp (Option.some.inj (hxcstep.symm.trans hxF))).2
+    -- exactness equation for the whole node
+    have hqite : (evalC O (assign acode) (.iteC cond x y)).2.1
+        = (evalC O (assign acode) cond).2.1
+          + (evalC O (assign acode) x).2.1 := by
+      simp [evalC_iteC, hcond]
+    omega
+
+/-- OBSTRUCTION for the eager-pair class: exactness at the
+`iteC` node forces the unchosen branch's lazy queries to vanish
+on whichever path is taken. -/
+theorem eagerSel_exact_imp {F cc xc yc : OCode} {O : Nat → Bool}
+    {acode : Nat} {cond x y : Circ}
+    (hc : ExactAt cc O acode cond) (hx : ExactAt xc O acode x)
+    (hy : ExactAt yc O acode y)
+    (hw : ExactAt (eagerSelCode F cc xc yc) O acode (.iteC cond x y)) :
+    ((evalC O (assign acode) cond).1 = true
+        → (evalC O (assign acode) y).2.1 = 0)
+      ∧ ((evalC O (assign acode) cond).1 = false
+        → (evalC O (assign acode) x).2.1 = 0) := by
+  obtain ⟨Fw, hwF0⟩ := hw
+  obtain ⟨Fc, hcF0⟩ := hc
+  obtain ⟨Fx, hxF0⟩ := hx
+  obtain ⟨Fy, hyF0⟩ := hy
+  set F := max (max Fw Fc) (max Fx Fy) with hFdef
+  have hwF := OEvalnQ_mono Fw F (by omega) _ 0 O _ hwF0
+  have hcF := OEvalnQ_mono Fc F (by omega) _ 0 O _ hcF0
+  have hxF := OEvalnQ_mono Fx F (by omega) _ 0 O _ hxF0
+  have hyF := OEvalnQ_mono Fy F (by omega) _ 0 O _ hyF0
+  obtain ⟨u1, v1, qu1, qv1, hpairF, hFF, _, hqwhole⟩ :=
+    OEvalnQ_comp_inv O F _ _ 0 _ _ hwF
+  obtain ⟨u2, u3, q23, qcc, hpair23F, hccF, _, hqu1⟩ :=
+    OEvalnQ_pair_inv O F _ _ 0 _ _ hpairF
+  obtain ⟨ux, uy, qx, qy, hxcF, hycF, _, hq23⟩ :=
+    OEvalnQ_pair_inv O F _ _ 0 _ _ hpair23F
+  have hqc : qcc = (evalC O (assign acode) cond).2.1 :=
+    (Prod.mk.injEq .. |>.mp (Option.some.inj (hccF.symm.trans hcF))).2
+  have hqx : qx = (evalC O (assign acode) x).2.1 :=
+    (Prod.mk.injEq .. |>.mp (Option.some.inj (hxcF.symm.trans hxF))).2
+  have hqy : qy = (evalC O (assign acode) y).2.1 :=
+    (Prod.mk.injEq .. |>.mp (Option.some.inj (hycF.symm.trans hyF))).2
+  have hqite : ∀ hv : Bool, (evalC O (assign acode) cond).1 = hv →
+      (evalC O (assign acode) (.iteC cond x y)).2.1
+        = (evalC O (assign acode) cond).2.1
+          + (if hv then (evalC O (assign acode) x).2.1
+            else (evalC O (assign acode) y).2.1) := by
+    intro hv hvv
+    cases hv <;> simp [evalC_iteC, hvv]
+  constructor
+  · intro hv
+    have hqi := hqite true hv
+    simp at hqi
+    omega
+  · intro hv
+    have hqi := hqite false hv
+    simp at hqi
+    omega
+
+/-- `progL`'s `iteC` arm is the prec-selector shape. -/
+theorem progL_iteC_eq_precSel (acode : Nat) (cond x y : Circ) :
+    progL acode (.iteC cond x y)
+      = precSelCode (progL acode cond) (progL acode x) (progL acode y) :=
+  rfl
+
+/-- Pointwise exactness of `progL` on oracle leaves (any oracle):
+the subcode exactness hypothesis of `precSel_exact_imp` for the
+`leakCirc` instance below. -/
+theorem progL_leaf_exactAt (k : Nat) (O : Nat → Bool) :
+    ExactAt (progL 0 (.oracleLeaf k)) O 0 (.oracleLeaf k) := by
+  obtain ⟨F, hF⟩ := progL_correct (.oracleLeaf k) O 0
+  refine ⟨F, ?_⟩
+  simpa [lazyQ, evalC] using hF
+
+/-- The prec-selector obstruction at `leakCirc`: `progL` has no
+lazy-exact evaluation of `leakCirc` under the true oracle (the
+general-class form of `progL_leak_at_leakCirc`). -/
+theorem precSel_not_exactAt_leakCirc :
+    ¬ ExactAt (progL 0 leakCirc) (fun _ => true) 0 leakCirc := by
+  intro hw
+  have hleaves := precSel_exact_imp
+    (progL_leaf_exactAt 0 (fun _ => true))
+    (progL_leaf_exactAt 1 (fun _ => true))
+    (progL_leaf_exactAt 2 (fun _ => true)) hw
+  cases hleaves with
+  | inl h => simp [leakCirc, evalC] at h
+  | inr h => simp [leakCirc, evalC] at h
+
+/-! ## 15. (loop_bridgecoding_05, Task 2) Prec-family leak: pointwise and decidable characterizations
+
+Generalization of the loop_03 `leakCirc` witness
+(`progL_leak_at_leakCirc`), in three forms:
+
+- Pointwise node characterization (`leakQ_pos_iteC_iff`): at an
+  `iteC` node, `leakQ > 0` iff the cond leaks, or the cond is
+  true and (the then-branch leaks or the else-branch spends
+  `lazyQ > 0` queries), or the cond is false and the
+  else-branch leaks. In particular a queried else-branch under
+  a true cond is sufficient (`leakQ_pos_of_then_branch_query`:
+  cond true + `(evalC y).2.1 > 0` at the same `(O, a)` forces
+  `leakQ (iteC cond x y) > 0`), for arbitrary `cond, x, y` — the
+  prec-family leak, not just `leakCirc`. The family
+  `precLeakFamily k = iteC (oracleLeaf 0) (oracleLeaf 1)
+  (oracleLeaf k)` has `leakQ = 2` under the true oracle for
+  every `k`.
+- Decidable syntactic condition (`leakPossibleDec`): a circuit
+  can leak (`∃ O a, leakQ O a c > 0`) iff the finite search over
+  all oracle/assignment functions on the relevant index lists
+  (`oracleIdx`/`inputIdx`, section 13, via `allFuncs`) finds a
+  positive leak. This answers the "decidable syntactic
+  condition?" question exactly, not approximately: the naive
+  syntactic guesses are wrong in both directions (a queried
+  else-branch under a never-true cond leaks nowhere,
+  `unreachableElseCirc`; a constant-false cond needs no
+  else-oracle-freeness, loop_04), because reachability couples
+  the cond value and the branch query through the SAME
+  `(O, a)`. The finite-search decidability works because
+  `leakQ` depends only on `O, a` restricted to `oracleIdx c`,
+  `inputIdx c` (`leakQ_eq_of_agreeIdx`).
+- Structural recursive form (`CanLeak`): the same existential,
+  unfolded node by node with the oracle/assignment coupling
+  kept inside each `iteC` clause; `exists_leakQ_pos_iff_canLeak`
+  and `leakPossibleDec_eq_true_iff_canLeak`.
+
+No claim beyond `progL`'s leak term `leakQ` (loop_04): the
+characterizations are about where the prec coding's leak is
+positive, pointwise and existentially. -/
+
+/-- Pointwise leak positivity at an `iteC` node. -/
+theorem leakQ_pos_iteC_iff (O a : Nat → Bool) (cond x y : Circ) :
+    0 < leakQ O a (.iteC cond x y) ↔
+      0 < leakQ O a cond
+        ∨ ((evalC O a cond).1 = true
+            ∧ (0 < leakQ O a x ∨ 0 < lazyQ O a y))
+        ∨ ((evalC O a cond).1 = false ∧ 0 < leakQ O a y) := by
+  by_cases hv : (evalC O a cond).1 <;> simp [leakQ, hv] <;> omega
+
+/-- Prec-family leak, pointwise: a true cond whose else-branch
+spends lazy queries at the same point forces positive leak at
+the node, for arbitrary subcircuits. -/
+theorem leakQ_pos_of_then_branch_query {cond x y : Circ} {O a : Nat → Bool}
+    (hc : (evalC O a cond).1 = true) (hy : 0 < (evalC O a y).2.1) :
+    0 < leakQ O a (.iteC cond x y) := by
+  have h := lazyQ_eq_evalC_add_leak y O a
+  simp [leakQ, hc]
+  omega
+
+/-- Prec-family leak, existential form. -/
+theorem exists_leakQ_pos_iteC_of_then {cond x y : Circ}
+    (h : ∃ O a : Nat → Bool, (evalC O a cond).1 = true
+      ∧ 0 < (evalC O a y).2.1) :
+    ∃ O a : Nat → Bool, 0 < leakQ O a (.iteC cond x y) := by
+  obtain ⟨O, a, hc, hy⟩ := h
+  exact ⟨O, a, leakQ_pos_of_then_branch_query hc hy⟩
+
+/-- Generalized prec leak family: `leakCirc` with a variable
+else leaf index. -/
+def precLeakFamily (k : Nat) : Circ :=
+  .iteC (.oracleLeaf 0) (.oracleLeaf 1) (.oracleLeaf k)
+
+theorem precLeakFamily_leakQ (k : Nat) :
+    leakQ (fun _ => true) (assign 0) (precLeakFamily k) = 2 := by
+  simp [precLeakFamily, leakQ, lazyQ, evalC]
+
+/-- Update a Boolean function at one index. -/
+def updFun (f : Nat → Bool) (k : Nat) (b : Bool) : Nat → Bool :=
+  fun n => if n = k then b else f n
+
+/-- All Boolean functions on a finite index list, as a list:
+every `O : Nat → Bool` agrees on the list with one of them. -/
+def allFuncs : List Nat → List (Nat → Bool)
+  | [] => [fun _ => false]
+  | k :: l => (allFuncs l).map (fun f => updFun f k false)
+      ++ (allFuncs l).map (fun f => updFun f k true)
+
+theorem exists_mem_allFuncs_agree : ∀ (l : List Nat) (O : Nat → Bool),
+    ∃ f ∈ allFuncs l, ∀ k ∈ l, f k = O k := by
+  intro l
+  induction l with
+  | nil =>
+    intro O
+    exact ⟨fun _ => false, by simp [allFuncs], fun k hk => by simp at hk⟩
+  | cons k l ih =>
+    intro O
+    obtain ⟨f, hf, hagree⟩ := ih O
+    cases hOk : O k with
+    | false =>
+      refine ⟨updFun f k false, ?_, ?_⟩
+      · simp only [allFuncs]
+        exact List.mem_append_left _ (List.mem_map.mpr ⟨f, hf, rfl⟩)
+      · intro j hj
+        by_cases hjk : j = k
+        · subst hjk
+          simp [updFun, hOk]
+        · have hjl : j ∈ l := by simpa [hjk] using hj
+          simp [updFun, hjk, hagree j hjl]
+    | true =>
+      refine ⟨updFun f k true, ?_, ?_⟩
+      · simp only [allFuncs]
+        exact List.mem_append_right _ (List.mem_map.mpr ⟨f, hf, rfl⟩)
+      · intro j hj
+        by_cases hjk : j = k
+        · subst hjk
+          simp [updFun, hOk]
+        · have hjl : j ∈ l := by simpa [hjk] using hj
+          simp [updFun, hjk, hagree j hjl]
+
+/-- Decidable finite-search leak test: searches all oracle and
+assignment functions on the relevant index lists of `c`. -/
+def leakPossibleDec (c : Circ) : Bool :=
+  (allFuncs (oracleIdx c)).any fun O =>
+    (allFuncs (inputIdx c)).any fun a => decide (0 < leakQ O a c)
+
+/-- The finite-search test is exact: it fires iff some oracle
+and assignment make the leak positive. -/
+theorem leakPossibleDec_eq_true_iff : ∀ (c : Circ),
+    leakPossibleDec c = true ↔ ∃ O a : Nat → Bool, 0 < leakQ O a c := by
+  intro c
+  constructor
+  · intro h
+    obtain ⟨O, hO, hO'⟩ := List.any_eq_true.mp h
+    obtain ⟨a, _, ha⟩ := List.any_eq_true.mp hO'
+    exact ⟨O, a, of_decide_eq_true ha⟩
+  · rintro ⟨O, a, hp⟩
+    obtain ⟨O0, hO0mem, hOagr⟩ := exists_mem_allFuncs_agree (oracleIdx c) O
+    obtain ⟨a0, ha0mem, haagr⟩ := exists_mem_allFuncs_agree (inputIdx c) a
+    have hp0 : 0 < leakQ O0 a0 c := by
+      rw [leakQ_eq_of_agreeIdx c O a O0 a0 hOagr haagr]
+      exact hp
+    exact List.any_eq_true.mpr ⟨O0, hO0mem,
+      List.any_eq_true.mpr ⟨a0, ha0mem, by simp [hp0]⟩⟩
+
+/-- Structural recursive form of "leaks somewhere", with the
+`(O, a)` coupling kept inside each `iteC` clause. -/
+def CanLeak : Circ → Prop
+  | .constF => False
+  | .constT => False
+  | .input _ => False
+  | .oracleLeaf _ => False
+  | .notC c => CanLeak c
+  | .andC x y => CanLeak x ∨ CanLeak y
+  | .orC x y => CanLeak x ∨ CanLeak y
+  | .oracleOf c => CanLeak c
+  | .iteC cond x y =>
+    CanLeak cond
+      ∨ (∃ O a : Nat → Bool, (evalC O a cond).1 = true
+          ∧ (0 < leakQ O a x ∨ 0 < lazyQ O a y))
+      ∨ (∃ O a : Nat → Bool, (evalC O a cond).1 = false
+          ∧ 0 < leakQ O a y)
+
+theorem exists_leakQ_pos_iff_canLeak : ∀ (c : Circ),
+    (∃ O a : Nat → Bool, 0 < leakQ O a c) ↔ CanLeak c := by
+  intro c
+  induction c with
+  | constF =>
+    constructor
+    · rintro ⟨O, a, h⟩
+      simp [leakQ] at h
+    · intro h
+      exact False.elim h
+  | constT =>
+    constructor
+    · rintro ⟨O, a, h⟩
+      simp [leakQ] at h
+    · intro h
+      exact False.elim h
+  | input i =>
+    constructor
+    · rintro ⟨O, a, h⟩
+      simp [leakQ] at h
+    · intro h
+      exact False.elim h
+  | oracleLeaf k =>
+    constructor
+    · rintro ⟨O, a, h⟩
+      simp [leakQ] at h
+    · intro h
+      exact False.elim h
+  | notC c ih =>
+    simp only [CanLeak, leakQ]
+    exact ih
+  | andC x y ihx ihy =>
+    constructor
+    · rintro ⟨O, a, h⟩
+      simp only [leakQ] at h
+      have h' : 0 < leakQ O a x ∨ 0 < leakQ O a y := by omega
+      cases h' with
+      | inl hx => exact Or.inl (ihx.mp ⟨O, a, hx⟩)
+      | inr hy => exact Or.inr (ihy.mp ⟨O, a, hy⟩)
+    · intro h
+      cases h with
+      | inl hx =>
+        obtain ⟨O, a, hp⟩ := ihx.mpr hx
+        exact ⟨O, a, by simp [leakQ]; omega⟩
+      | inr hy =>
+        obtain ⟨O, a, hp⟩ := ihy.mpr hy
+        exact ⟨O, a, by simp [leakQ]; omega⟩
+  | orC x y ihx ihy =>
+    constructor
+    · rintro ⟨O, a, h⟩
+      simp only [leakQ] at h
+      have h' : 0 < leakQ O a x ∨ 0 < leakQ O a y := by omega
+      cases h' with
+      | inl hx => exact Or.inl (ihx.mp ⟨O, a, hx⟩)
+      | inr hy => exact Or.inr (ihy.mp ⟨O, a, hy⟩)
+    · intro h
+      cases h with
+      | inl hx =>
+        obtain ⟨O, a, hp⟩ := ihx.mpr hx
+        exact ⟨O, a, by simp [leakQ]; omega⟩
+      | inr hy =>
+        obtain ⟨O, a, hp⟩ := ihy.mpr hy
+        exact ⟨O, a, by simp [leakQ]; omega⟩
+  | oracleOf c ih =>
+    simp only [CanLeak, leakQ]
+    exact ih
+  | iteC cond x y ihc _ _ =>
+    constructor
+    · rintro ⟨O, a, h⟩
+      rw [leakQ_pos_iteC_iff] at h
+      cases h with
+      | inl hcond => exact Or.inl (ihc.mp ⟨O, a, hcond⟩)
+      | inr h =>
+        cases h with
+        | inl hthen => exact Or.inr (Or.inl ⟨O, a, hthen⟩)
+        | inr helse => exact Or.inr (Or.inr ⟨O, a, helse⟩)
+    · intro h
+      cases h with
+      | inl hcond =>
+        obtain ⟨O, a, hp⟩ := ihc.mpr hcond
+        exact ⟨O, a, (leakQ_pos_iteC_iff O a cond x y).mpr (Or.inl hp)⟩
+      | inr h =>
+        cases h with
+        | inl hthen =>
+          obtain ⟨O, a, hv, hh⟩ := hthen
+          exact ⟨O, a, (leakQ_pos_iteC_iff O a cond x y).mpr
+            (Or.inr (Or.inl ⟨hv, hh⟩))⟩
+        | inr helse =>
+          obtain ⟨O, a, hv, hh⟩ := helse
+          exact ⟨O, a, (leakQ_pos_iteC_iff O a cond x y).mpr
+            (Or.inr (Or.inr ⟨hv, hh⟩))⟩
+
+/-- The decidable test and the structural form agree. -/
+theorem leakPossibleDec_eq_true_iff_canLeak (c : Circ) :
+    leakPossibleDec c = true ↔ CanLeak c :=
+  (leakPossibleDec_eq_true_iff c).trans (exists_leakQ_pos_iff_canLeak c)
+
+/-- Naive-syntactic-failure witness: the else-branch is queried
+and the cond mentions a query, but the cond is never true, so
+the leak is nowhere positive and the decidable test agrees. -/
+def unreachableElseCirc : Circ :=
+  .iteC (.andC (.oracleLeaf 0) (.notC (.oracleLeaf 0)))
+    .constF (.oracleLeaf 1)
+
+theorem unreachableElseCirc_cond_false : ∀ O a : Nat → Bool,
+    (evalC O a (.andC (.oracleLeaf 0) (.notC (.oracleLeaf 0)))).1 = false := by
+  intro O a
+  by_cases h : O 0 <;> simp [evalC, h]
+
+theorem unreachableElseCirc_leakQ_zero : ∀ O a : Nat → Bool,
+    leakQ O a unreachableElseCirc = 0 := by
+  intro O a
+  have hc := unreachableElseCirc_cond_false O a
+  simp [unreachableElseCirc, leakQ, hc]
+
+theorem unreachableElseCirc_leakPossibleDec :
+    leakPossibleDec unreachableElseCirc = false := by
+  cases hd : leakPossibleDec unreachableElseCirc with
+  | false => rfl
+  | true =>
+    obtain ⟨O, a, hp⟩ := (leakPossibleDec_eq_true_iff _).mp hd
+    rw [unreachableElseCirc_leakQ_zero] at hp
+    omega
+
+theorem unreachableElseCirc_not_canLeak : ¬ CanLeak unreachableElseCirc := by
+  intro h
+  obtain ⟨O, a, hp⟩ := (exists_leakQ_pos_iff_canLeak _).mpr h
+  rw [unreachableElseCirc_leakQ_zero] at hp
+  omega
+
+/-- The generalized prec leak family passes the decidable test. -/
+theorem precLeakFamily_leakPossibleDec (k : Nat) :
+    leakPossibleDec (precLeakFamily k) = true :=
+  (leakPossibleDec_eq_true_iff _).mpr
+    ⟨fun _ => true, assign 0, by simp [precLeakFamily_leakQ]⟩
+
+/-- Prec-headed characterization, packaged: a true cond with a
+query-spending else-branch at one point gives both a positive
+leak at that point and `CanLeak` of the whole node. -/
+theorem canLeak_iteC_of_then_query {cond x y : Circ}
+    (h : ∃ O a : Nat → Bool, (evalC O a cond).1 = true
+      ∧ 0 < (evalC O a y).2.1) :
+    CanLeak (.iteC cond x y) ∧ leakPossibleDec (.iteC cond x y) = true := by
+  have hex : ∃ O a : Nat → Bool, 0 < leakQ O a (.iteC cond x y) := exists_leakQ_pos_iteC_of_then h
+  exact ⟨(exists_leakQ_pos_iff_canLeak _).mp hex,
+    (leakPossibleDec_eq_true_iff _).mpr hex⟩
+
 /-! ## Axiom audit -/
 
 #print axioms decode_encode
@@ -2744,5 +3695,32 @@ theorem encodeProg_decode_on_image :
 #print axioms leakQ_zero_not_imp_iteElseFree
 #print axioms prog_head
 #print axioms encodeProg_decode_on_image
+#print axioms evalC_eq_of_agreeIdx
+#print axioms lazyQ_eq_of_agreeIdx
+#print axioms leakQ_eq_of_agreeIdx
+#print axioms evalC_trace_eq_of_agreeTrace
+#print axioms OEvalnQ_comp_inv
+#print axioms OEvalnQ_pair_inv
+#print axioms OEvalnQ_zero_inv
+#print axioms OEvalnQ_prec_zero_inv
+#print axioms OEvalnQ_prec_one_inv
+#print axioms precSel_exact_imp
+#print axioms eagerSel_exact_imp
+#print axioms progL_iteC_eq_precSel
+#print axioms progL_leaf_exactAt
+#print axioms precSel_not_exactAt_leakCirc
+#print axioms leakQ_pos_iteC_iff
+#print axioms leakQ_pos_of_then_branch_query
+#print axioms exists_leakQ_pos_iteC_of_then
+#print axioms precLeakFamily_leakQ
+#print axioms exists_mem_allFuncs_agree
+#print axioms leakPossibleDec_eq_true_iff
+#print axioms exists_leakQ_pos_iff_canLeak
+#print axioms leakPossibleDec_eq_true_iff_canLeak
+#print axioms unreachableElseCirc_leakQ_zero
+#print axioms unreachableElseCirc_leakPossibleDec
+#print axioms unreachableElseCirc_not_canLeak
+#print axioms precLeakFamily_leakPossibleDec
+#print axioms canLeak_iteC_of_then_query
 
 end BridgeCodingShadow
