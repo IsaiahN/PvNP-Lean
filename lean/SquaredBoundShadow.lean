@@ -84,7 +84,15 @@ least-hit existential `HitBound2` assembly (bound-form is the
 least hit itself — no explicit form claimed), gadget-vs-tower
 bound-form crossing lemma, and the fuel-64 prec cap
 (`prec_iter_le_fuel64`); native chunk (1) survives (the cap
-alone does not bring the banked `qB64` bound to `<=21`).
+alone does not bring the banked `qB64` bound to `<=21`), and
+(loop sqbound_19, ZOOM) `fstOnlyB`/`sndOnlyB` head classes
+generalising true-head pairs (`hitBound2_pair_fstOnlyB_*`),
+simultaneous path prescription under prefix-compatibility
+(`compatP`, `nest2Val`), false-head `comp`-pathCode pullback
+at searched inputs (`hitBound2_comp_pathCode`, `compPathPhi`),
+and the nest tower bound (`nestPairBound_add_one_le`) with
+`L<=1` bound-form gadget arithmetic; native chunk (1)
+survives (see loop_sqbound_19).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
