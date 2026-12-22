@@ -3958,4 +3958,78 @@ theorem Phi_precChain_zero_le (d F : Nat) : Phi F (precChain d) 0 ≤ 1 :=
 theorem Phi_rfindNest_le (d F x : Nat) : Phi F (rfindNest d) x ≤ 1 :=
   le_trans (Phi_le_PhiRec _ _ _) (PhiRec_rfindNest_le d F x)
 
+/-- Product closed components cross on rfindNest (3d+3):
+`PhiPsi` and `Bnd` both exceed `altQ d`, while `Phi <= 1`. -/
+theorem psi_rfindNest_prod_cross (d : Nat) (hd : 1 ≤ d) :
+    altQ d < PhiPsi (3 * d + 4) (rfindNest (3 * d + 3)) 0 := by
+  have her : erank (rfindNest (3 * d + 3)) = 3 * d + 2 := by
+    have h := erank_rfindNest (3 * d + 3)
+    cases h with
+    | inl h => omega
+    | inr h => omega
+  have hsz : codeSize (rfindNest (3 * d + 3)) = 3 * d + 4 :=
+    codeSize_rfindNest (3 * d + 3)
+  have hfac : 3 ≤ fFac (3 * d + 4) (rfindNest (3 * d + 3)) 0 := by
+    show 3 ≤ fFac (3 * d + 4) (.rfind' (rfindNest (3 * d + 2))) 0
+    simp [fFac]
+  have hsqrt3 : 3 ≤ Nat.sqrt (3 * d + 4) + 3 := by omega
+  have hpow : 3 ^ d ≤ (Nat.sqrt (3 * d + 4) + 3) ^ (3 * d + 2) :=
+    le_trans (Nat.pow_le_pow_right (by norm_num) (by omega : d ≤ 3 * d + 2))
+      (Nat.pow_le_pow_left hsqrt3 _)
+  have hge : (3 * d + 4) * 3 ^ d * 3
+      ≤ PhiPsi (3 * d + 4) (rfindNest (3 * d + 3)) 0 := by
+    show (3 * d + 4) * 3 ^ d * 3
+      ≤ codeSize (rfindNest (3 * d + 3))
+        * (Nat.sqrt (3 * d + 4) + 3) ^ (erank (rfindNest (3 * d + 3)))
+        * fFac (3 * d + 4) (rfindNest (3 * d + 3)) 0
+    rw [hsz, her]
+    exact Nat.mul_le_mul (Nat.mul_le_mul le_rfl hpow) hfac
+  have halt := altQ_eq d
+  have h5 : 5 * 3 ^ d ≤ 2 * ((3 * d + 4) * 3 ^ d * 3) := by
+    nlinarith [Nat.zero_le (3 ^ d), hd]
+  omega
+
+theorem bnd_rfindNest_prod_cross (d : Nat) (hd : 1 ≤ d) :
+    altQ d < Bnd (rfindNest (3 * d + 3)) (3 * d + 4) := by
+  have hrR : rankR (rfindNest (3 * d + 3)) = 3 * d + 3 := rankR_rfindNest _
+  have hrP : rankP (rfindNest (3 * d + 3)) = 0 := rankP_rfindNest _
+  have hsz : codeSize (rfindNest (3 * d + 3)) = 3 * d + 4 :=
+    codeSize_rfindNest (3 * d + 3)
+  have hbf : 2 ≤ bfR (3 * d + 4) := by
+    have hpos : 0 < 3 * d + 4 := by omega
+    have h1 : 1 ≤ Nat.sqrt (3 * d + 4) :=
+      Nat.le_sqrt.mpr (by omega)
+    simp [bfR]
+    omega
+  have hpow : 8 ^ d ≤ (bfR (3 * d + 4)) ^ (3 * d + 3) := by
+    have h1 : 8 ^ d = 2 ^ (3 * d) := by
+      rw [show (8 : Nat) = 2 ^ 3 from by norm_num, ← pow_mul]
+    have h2 : 2 ^ (3 * d) ≤ (bfR (3 * d + 4)) ^ (3 * d) :=
+      Nat.pow_le_pow_left hbf _
+    have h3 : (bfR (3 * d + 4)) ^ (3 * d) ≤ (bfR (3 * d + 4)) ^ (3 * d + 3) :=
+      Nat.pow_le_pow_right (by omega) (by omega)
+    omega
+  have hge : (3 * d + 4) * 8 ^ d ≤ Bnd (rfindNest (3 * d + 3)) (3 * d + 4) := by
+    show (3 * d + 4) * 8 ^ d
+      ≤ codeSize (rfindNest (3 * d + 3))
+        * (bfR (3 * d + 4)) ^ (rankR (rfindNest (3 * d + 3)))
+        * (bfP (3 * d + 4)) ^ (rankP (rfindNest (3 * d + 3)))
+    rw [hsz, hrR, hrP]
+    simp only [pow_zero, Nat.mul_one]
+    exact Nat.mul_le_mul le_rfl hpow
+  have halt := altQ_eq d
+  have h5 : 5 * 3 ^ d ≤ 2 * ((3 * d + 4) * 8 ^ d) := by
+    have h38 : 3 ^ d ≤ 8 ^ d := Nat.pow_le_pow_left (by norm_num) _
+    nlinarith [h38, Nat.zero_le (8 ^ d), hd]
+  omega
+
+#print axioms eval_empty_le_Phi
+#print axioms tmCost_empty_le_Phi
+#print axioms sq1_cross
+#print axioms sq0_cross
+#print axioms prod_cross_d7
+#print axioms sq1_straight_persistence
+#print axioms prod_straight_persistence
+
+
 end ClockFreePhiShadow
