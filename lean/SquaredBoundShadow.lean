@@ -12149,4 +12149,105 @@ theorem depB2_sq26_singleton_head :
 #print axioms precRoundVal_a_indep_of_falseHead_ess
 #print axioms depB2_sq26_singleton_head
 
+/-! ## Short-coordinate split determination at searched inputs (sqbound_30 S1)
+
+ZOOM short-coordinate stratum. At a searched input
+`pair a t` the length-`<=1` coordinates read
+`pathVal [] = pair a t` (the whole input, coupling `a`
+and `t`), `pathVal [true] = a`, `pathVal [false] = t`.
+Together with sqbound_29's head split (true-head long
+coordinates read `a` alone, false-head long coordinates
+read `t` alone), determination by an essential set `S`
+at searched inputs splits into three independent
+agreement conditions: the `[]` condition, the true-side
+condition (`pathVal q a` for `true::q ∈ S`), and the
+false-side condition (`pathVal q t` for `false::q ∈ S`).
+
+`eVal_pair_eq_of_split_agree`: agreement on the three
+sides forces equal `eVal`. Same-`a` corollary
+(`eVal_pair_eq_of_false_agree_same_a`): the true side is
+automatic, so at fixed `a` only the `[]` condition
+(if `[] ∈ S`, it forces `t' = t0` — the root-coordinate
+rigidity) and the false-side values matter. Hit transfer
+(`pair_hit_of_false_agree_same_a`): a simultaneous hit at
+`t0` transfers to any `t'` matching `t0` on all false-side
+essential coordinates (and `t' = t0` if `[]` is essential
+for either component). This is the prescription-admissible
+class for block descent: fresh `t'` are constrained only
+on the false-side essentials; the remaining solving term
+(fresh values on those coordinates meeting both zeroEq
+systems, bounded in `(a,m,code)`) is D4 of the record. -/
+
+theorem pathVal_pair_true_singleton (a t : Nat) :
+    pathVal [true] (Nat.pair a t) = a := by
+  simp [pathVal, Nat.unpair_pair]
+
+theorem pathVal_pair_false_singleton (a t : Nat) :
+    pathVal [false] (Nat.pair a t) = t := by
+  simp [pathVal, Nat.unpair_pair]
+
+theorem snd_eq_of_pair_eq_pair {a t t' : Nat}
+    (h : Nat.pair a t' = Nat.pair a t) : t' = t := by
+  have hh := congrArg (fun z => z.unpair.2) h
+  simpa [Nat.unpair_pair] using hh
+
+/-- Split determination at searched inputs: `[]`-, true-
+side and false-side agreement on an essential set forces
+equal values. -/
+theorem eVal_pair_eq_of_split_agree {cf : OCode} {S : List (List Bool)}
+    (hdet : determinesE cf S) {a1 t1 a2 t2 : Nat}
+    (hnil : [] ∈ S → Nat.pair a1 t1 = Nat.pair a2 t2)
+    (htrue : ∀ q, (true :: q) ∈ S → pathVal q a1 = pathVal q a2)
+    (hfalse : ∀ q, (false :: q) ∈ S → pathVal q t1 = pathVal q t2) :
+    eVal cf (Nat.pair a1 t1) = eVal cf (Nat.pair a2 t2) := by
+  apply hdet
+  intro p hp
+  cases p with
+  | nil =>
+    simp only [pathVal]
+    exact hnil hp
+  | cons b q =>
+    cases b with
+    | true =>
+      rw [pathVal_true_cons_pair, pathVal_true_cons_pair]
+      exact htrue q hp
+    | false =>
+      rw [pathVal_false_cons_pair, pathVal_false_cons_pair]
+      exact hfalse q hp
+
+/-- Same-`a` split: true side automatic; only the `[]`
+condition (`t1 = t2` if `[] ∈ S`) and false-side values
+constrain values at fixed `a`. -/
+theorem eVal_pair_eq_of_false_agree_same_a {cf : OCode}
+    {S : List (List Bool)} (hdet : determinesE cf S) (a t1 t2 : Nat)
+    (hnil : [] ∈ S → t1 = t2)
+    (hfalse : ∀ q, (false :: q) ∈ S →
+      pathVal q t1 = pathVal q t2) :
+    eVal cf (Nat.pair a t1) = eVal cf (Nat.pair a t2) :=
+  eVal_pair_eq_of_split_agree hdet
+    (fun hmem => by rw [hnil hmem]) (fun q _ => rfl) hfalse
+
+/-- Simultaneous-hit transfer at fixed `a`: a hit at `t0`
+transfers to any `t'` agreeing on both false-side
+essential systems (and equal to `t0` if `[]` is essential
+for either component). -/
+theorem pair_hit_of_false_agree_same_a {cf1 cf2 : OCode}
+    {S1 S2 : List (List Bool)}
+    (hd1 : determinesE cf1 S1) (hd2 : determinesE cf2 S2)
+    (a t0 t' : Nat)
+    (hnil1 : [] ∈ S1 → t' = t0) (hnil2 : [] ∈ S2 → t' = t0)
+    (hf1 : ∀ q, (false :: q) ∈ S1 →
+      pathVal q t' = pathVal q t0)
+    (hf2 : ∀ q, (false :: q) ∈ S2 →
+      pathVal q t' = pathVal q t0)
+    (hz1 : eVal cf1 (Nat.pair a t0) = 0)
+    (hz2 : eVal cf2 (Nat.pair a t0) = 0) :
+    eVal cf1 (Nat.pair a t') = 0 ∧ eVal cf2 (Nat.pair a t') = 0 :=
+  ⟨(eVal_pair_eq_of_false_agree_same_a hd1 a t' t0 hnil1 hf1).trans hz1,
+   (eVal_pair_eq_of_false_agree_same_a hd2 a t' t0 hnil2 hf2).trans hz2⟩
+
+#print axioms eVal_pair_eq_of_split_agree
+#print axioms eVal_pair_eq_of_false_agree_same_a
+#print axioms pair_hit_of_false_agree_same_a
+
 end SquaredBoundShadow
