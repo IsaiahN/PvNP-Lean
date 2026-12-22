@@ -10456,7 +10456,11 @@ theorem traceSub_not_imp_from_stage2Vanish :
         evalT_prec_zero_of _ 11 _ _ 0 _ _ _
           (by simpa using hBcT 11 (fun _ => true) (by norm_num))
           (by have e : Nat.pair 0 0 = 0 := rfl; omega)
-      have h := evalT_prec_one_of (fun _ => true) 12 _ _ 0 1 2 1 2 1 2
+      have h := evalT_prec_one_of (fun _ => true) 12
+        (.comp .left (.pair (.comp .query (constNat 2))
+          (.comp .query (constNat 1))))
+        (.comp .left (.pair (.comp .query (constNat 1))
+          (.comp .query (constNat 2)))) 0 1 2 1 2 1 2
         [2, 1] [2, 1] [1, 2]
         (by simpa using hBcT 12 (fun _ => true) (by norm_num)) hrec
         (by simpa using hScT 12 (fun _ => true) (by norm_num))
@@ -10465,6 +10469,739 @@ theorem traceSub_not_imp_from_stage2Vanish :
       simpa using h
     have hmem := hsub.1 12 1 6 _ hT 2 (by simp)
     simp [traceC, evalC] at hmem
+
+
+/-! ## 37. (loop_bridgecoding_15, Task 1) Stage2Vanish general
+characterization: the naive unions fail, joint redundancy is
+the exact traced form
+
+- `CircuitRedundantIdx`: index whose flip leaves `evalC` of the
+  whole `iteC` unchanged.
+- `TraceIdxFlipInvariant`: per-index flip invariance at a stop
+  (single flips preserve the result pair).
+- `ListJointRedundant` / `TraceUnionJointVanish`: every traced
+  list at a stop is either inside the chosen trace or jointly
+  redundant (all chosen-agreeing oracle changes preserve the
+  triple's result at the same fuel).
+- `stage2Vanish_iff_traceUnionJoint`: vanish iff the traced
+  list-joint form (no sensitivity hypothesis).
+- `orStage2_naiveUnion_not_vanish` (COUNTEREXAMPLE): the OR of
+  queries 0,1 satisfies both naive unions (per-index flip form
+  and circuit-redundant form) at stop 1 with chosen trace `[]`,
+  yet vanish fails (flip both indices at once). Per-index and
+  circuit redundancy are therefore not sufficient.
+- `redundantStage2_not_circuitUnion` (COUNTEREXAMPLE): the
+  loop_14 redundant stage-2 code vanishes, but its stop-1 trace
+  contains index 2, outside the chosen trace and not
+  circuit-redundant (flip 2 changes the whole circuit when
+  cond is leaf 2). Circuit redundancy is therefore not
+  necessary either.
+- `traceSub_of_traceUnionJoint_sensitive`: under
+  flip-sensitivity at both stops the joint form collapses to
+  `TraceSubChosen` (loop_14); joint redundancy is the minimal
+  extra notion, sensitivity a sufficient way to kill it. -/
+
+/-- Circuit redundancy: flipping `j` alone leaves the lazy
+evaluation of the whole `iteC` unchanged. -/
+def CircuitRedundantIdx (O : Nat → Bool) (acode : Nat) (cond x y : Circ)
+    (j : Nat) : Prop :=
+  evalC (flipAt O j) (assign acode) (.iteC cond x y)
+    = evalC O (assign acode) (.iteC cond x y)
+
+/-- Per-index flip invariance: flipping `j` alone preserves the
+result pair of every traced evaluation containing `j`. -/
+def TraceIdxFlipInvariant (S : OCode) (O : Nat → Bool) (inp j : Nat) :
+    Prop :=
+  ∀ (F z q : Nat) (l : List Nat),
+    evalT O F S inp = some (z, q, l) → j ∈ l →
+    ∀ z' q', OEvalnQ (flipAt O j) F S inp = some (z', q') →
+    (z, q) = (z', q')
+
+/-- Joint redundancy of a traced list beyond the chosen trace:
+every oracle agreeing on the chosen trace preserves the result
+pair at the same fuel. -/
+def ListJointRedundant (S : OCode) (O : Nat → Bool) (inp : Nat)
+    (chosen l : List Nat) : Prop :=
+  ∀ (O' : Nat → Bool) (F z q : Nat),
+    evalT O F S inp = some (z, q, l) →
+    (∀ k ∈ chosen, O' k = O k) → OEvalnQ O' F S inp = some (z, q)
+
+/-- Traced list form of vanish: at each stop, every traced list
+lies in the chosen trace or is jointly redundant beyond it. -/
+def TraceUnionJointVanish (S : OCode) (O : Nat → Bool) (acode : Nat)
+    (x y : Circ) : Prop :=
+  (∀ (F z q : Nat) (l : List Nat),
+    evalT O F S 1 = some (z, q, l) →
+    (∀ k ∈ l, k ∈ traceC O (assign acode) x)
+      ∨ ListJointRedundant S O 1 (traceC O (assign acode) x) l)
+  ∧ (∀ (F z q : Nat) (l : List Nat),
+    evalT O F S 0 = some (z, q, l) →
+    (∀ k ∈ l, k ∈ traceC O (assign acode) y)
+      ∨ ListJointRedundant S O 0 (traceC O (assign acode) y) l)
+
+/-- Vanish iff the traced joint form (general, no sensitivity). -/
+theorem stage2Vanish_iff_traceUnionJoint {S : OCode} {O : Nat → Bool}
+    {acode : Nat} {x y : Circ} :
+    Stage2Vanish S O acode x y ↔ TraceUnionJointVanish S O acode x y := by
+  constructor
+  · intro hv
+    constructor
+    · intro F z q l hl
+      right
+      intro O' F' z' q' hl' hag
+      have hmax1 := evalT_mono_ge F' O S 1 z' q' l hl' (max F' F)
+        (Nat.le_max_left _ _)
+      have hmax2 := evalT_mono_ge F O S 1 z q l hl (max F' F)
+        (Nat.le_max_right _ _)
+      have heq := Option.some.inj (hmax2.symm.trans hmax1)
+      obtain ⟨hz, hrest⟩ := Prod.mk.injEq .. |>.mp heq
+      obtain ⟨hq, _⟩ := Prod.mk.injEq .. |>.mp hrest
+      subst hz; subst hq
+      exact hv.1 O' F' z q hag (evalT_spec F' O S 1 z q l hl').1
+    · intro F z q l hl
+      right
+      intro O' F' z' q' hl' hag
+      have hmax1 := evalT_mono_ge F' O S 0 z' q' l hl' (max F' F)
+        (Nat.le_max_left _ _)
+      have hmax2 := evalT_mono_ge F O S 0 z q l hl (max F' F)
+        (Nat.le_max_right _ _)
+      have heq := Option.some.inj (hmax2.symm.trans hmax1)
+      obtain ⟨hz, hrest⟩ := Prod.mk.injEq .. |>.mp heq
+      obtain ⟨hq, _⟩ := Prod.mk.injEq .. |>.mp hrest
+      subst hz; subst hq
+      exact hv.2 O' F' z q hag (evalT_spec F' O S 0 z q l hl').1
+  · intro h
+    constructor
+    · intro O' F z q hagree heval
+      obtain ⟨l, hl⟩ := evalT_of_some F O S 1 z q heval
+      rcases h.1 F z q l hl with hsub | hjoint
+      · have hT' := evalT_agree F O O' S 1 z q l hl
+          (fun k hk => hagree k (hsub k hk))
+        exact (evalT_spec F O' S 1 z q l hT').1
+      · exact hjoint O' F z q hl hagree
+    · intro O' F z q hagree heval
+      obtain ⟨l, hl⟩ := evalT_of_some F O S 0 z q heval
+      rcases h.2 F z q l hl with hsub | hjoint
+      · have hT' := evalT_agree F O O' S 0 z q l hl
+          (fun k hk => hagree k (hsub k hk))
+        exact (evalT_spec F O' S 0 z q l hT').1
+      · exact hjoint O' F z q hl hagree
+
+/-- Under flip-sensitivity, the joint form collapses to the
+traced-subset form (sensitivity kills joint redundancy). -/
+theorem traceSub_of_traceUnionJoint_sensitive {S : OCode} {O : Nat → Bool}
+    {acode : Nat} {x y : Circ}
+    (h1 : TraceFlipSensitive S O 1) (h0 : TraceFlipSensitive S O 0)
+    (h : TraceUnionJointVanish S O acode x y) :
+    TraceSubChosen S O acode x y := by
+  constructor
+  · intro F z q l hl j hj
+    by_contra hjx
+    rcases h.1 F z q l hl with hsub | hjoint
+    · exact hjx (hsub j hj)
+    · have hagree : ∀ k ∈ traceC O (assign acode) x, flipAt O j k = O k :=
+        fun k hk => flipAt_agree_of_ne (fun hkj => hjx (hkj ▸ hk))
+      have hev := hjoint (flipAt O j) F z q hl hagree
+      exact h1 F z q l hl j hj z q hev rfl
+  · intro F z q l hl j hj
+    by_contra hjy
+    rcases h.2 F z q l hl with hsub | hjoint
+    · exact hjy (hsub j hj)
+    · have hagree : ∀ k ∈ traceC O (assign acode) y, flipAt O j k = O k :=
+        fun k hk => flipAt_agree_of_ne (fun hkj => hjy (hkj ▸ hk))
+      have hev := hjoint (flipAt O j) F z q hl hagree
+      exact h0 F z q l hl j hj z q hev rfl
+
+/-- COUNTEREXAMPLE: naive per-index-flip and circuit-redundant
+unions hold for the OR stage-2 code at stop 1, yet vanish fails
+(the two indices flipped simultaneously change the result). -/
+theorem orStage2_naiveUnion_not_vanish :
+    (∀ (F z q : Nat) (l : List Nat),
+      evalT (fun _ => true) F
+          (.comp orProg (.pair (.comp .query (constNat 0))
+            (.comp .query (constNat 1)))) 1 = some (z, q, l) →
+      ∀ k ∈ l, k ∈ traceC (fun _ => true) (assign 0) .constT
+        ∨ TraceIdxFlipInvariant
+            (.comp orProg (.pair (.comp .query (constNat 0))
+              (.comp .query (constNat 1)))) (fun _ => true) 1 k)
+    ∧ (∀ (F z q : Nat) (l : List Nat),
+      evalT (fun _ => true) F
+          (.comp orProg (.pair (.comp .query (constNat 0))
+            (.comp .query (constNat 1)))) 1 = some (z, q, l) →
+      ∀ k ∈ l, k ∈ traceC (fun _ => true) (assign 0) .constT
+        ∨ CircuitRedundantIdx (fun _ => true) 0 (.oracleLeaf 2)
+            .constT .constF k)
+    ∧ ¬ Stage2Vanish
+        (.comp orProg (.pair (.comp .query (constNat 0))
+          (.comp .query (constNat 1)))) (fun _ => true) 0 .constT .constF := by
+  have hOrT : ∀ (O : Nat → Bool),
+      evalT O 30 (.comp orProg (.pair (.comp .query (constNat 0))
+          (.comp .query (constNat 1)))) 1
+        = some ((if O 0 then 1 else 0) + (if O 1 then 1 else 0)
+            - (if O 0 then 1 else 0) * (if O 1 then 1 else 0), 2, [0, 1]) := by
+    intro O
+    have hpair := evalT_pair_of O 30 _ _ 1 _ _ 1 1 [0] [1]
+      (evalT_query_const_at O 30 0 1 (by norm_num) (by norm_num))
+      (evalT_query_const_at O 30 1 1 (by norm_num) (by norm_num))
+    obtain ⟨lv, hlv⟩ := evalT_of_some 30 O orProg
+      (Nat.pair (if O 0 then 1 else 0) (if O 1 then 1 else 0))
+      ((if O 0 then 1 else 0) + (if O 1 then 1 else 0)
+        - (if O 0 then 1 else 0) * (if O 1 then 1 else 0)) 0
+      (orProg_eval O 30 _ _ (by cases O 0 <;> simp) (by cases O 1 <;> simp)
+        (by norm_num))
+    obtain ⟨_, hlen⟩ := evalT_spec 30 O orProg _ _ 0 lv hlv
+    have hlv0 : lv = [] := List.length_eq_zero_iff.mp hlen
+    rw [hlv0] at hlv
+    have h := evalT_comp_of O 30 orProg _ 1 _ _ 2 0 [0, 1] [] hpair hlv
+    simpa using h
+  have hOrTrace : ∀ (F z q : Nat) (l : List Nat),
+      evalT (fun _ => true) F
+          (.comp orProg (.pair (.comp .query (constNat 0))
+            (.comp .query (constNat 1)))) 1 = some (z, q, l) →
+      z = 1 ∧ q = 2 ∧ l = [0, 1] := by
+    intro F z q l hl
+    have h1 := evalT_mono_ge F (fun _ => true) _ 1 z q l hl (max F 30)
+      (Nat.le_max_left _ _)
+    have h2 := evalT_mono_ge 30 (fun _ => true) _ 1 _ _ _
+      (hOrT (fun _ => true)) (max F 30) (Nat.le_max_right _ _)
+    have h2' : evalT (fun _ => true) (max F 30)
+        (.comp orProg (.pair (.comp .query (constNat 0))
+          (.comp .query (constNat 1)))) 1 = some (1, 2, [0, 1]) := by
+      simpa using h2
+    have heq := Option.some.inj (h1.symm.trans h2')
+    obtain ⟨hz1, hrest⟩ := Prod.mk.injEq .. |>.mp heq
+    obtain ⟨hq2, hl01⟩ := Prod.mk.injEq .. |>.mp hrest
+    exact ⟨hz1, hq2, hl01⟩
+  have hOrFlip : ∀ j ∈ ([0, 1] : List Nat),
+      TraceIdxFlipInvariant
+        (.comp orProg (.pair (.comp .query (constNat 0))
+          (.comp .query (constNat 1)))) (fun _ => true) 1 j := by
+    intro j hj
+    intro F z q l hl _hk z' q' hev
+    obtain ⟨hz1, hq2, _⟩ := hOrTrace F z q l hl
+    obtain ⟨l', hl'⟩ := evalT_of_some F (flipAt (fun _ => true) j) _ 1 z' q' hev
+    have h1 := evalT_mono_ge F (flipAt (fun _ => true) j) _ 1 z' q' l' hl'
+      (max F 30) (Nat.le_max_left _ _)
+    have h2 := evalT_mono_ge 30 (flipAt (fun _ => true) j) _ 1 _ _ _
+      (hOrT (flipAt (fun _ => true) j)) (max F 30) (Nat.le_max_right _ _)
+    have h2' : evalT (flipAt (fun _ => true) j) (max F 30)
+        (.comp orProg (.pair (.comp .query (constNat 0))
+          (.comp .query (constNat 1)))) 1
+        = some (1, 2, [0, 1]) := by
+      rcases (by simpa using hj : j = 0 ∨ j = 1) with rfl | rfl
+      · simpa [flipAt] using h2
+      · simpa [flipAt] using h2
+    have heq := Option.some.inj (h1.symm.trans h2')
+    obtain ⟨hz'1, hrest⟩ := Prod.mk.injEq .. |>.mp heq
+    obtain ⟨hq'2, _⟩ := Prod.mk.injEq .. |>.mp hrest
+    rw [hz1, hq2, hz'1, hq'2]
+  have hOrCirc : ∀ k ∈ ([0, 1] : List Nat),
+      CircuitRedundantIdx (fun _ => true) 0 (.oracleLeaf 2) .constT .constF k := by
+    intro k hk
+    rcases (by simpa using hk : k = 0 ∨ k = 1) with rfl | rfl
+    · simp [CircuitRedundantIdx, evalC, flipAt]
+    · simp [CircuitRedundantIdx, evalC, flipAt]
+  have hOrNotVanish : ¬ Stage2Vanish
+      (.comp orProg (.pair (.comp .query (constNat 0))
+        (.comp .query (constNat 1)))) (fun _ => true) 0 .constT .constF := by
+    intro hv
+    have ht1 : evalT (fun _ => true) 30
+        (.comp orProg (.pair (.comp .query (constNat 0))
+          (.comp .query (constNat 1)))) 1 = some (1, 2, [0, 1]) := by
+      simpa using hOrT (fun _ => true)
+    have ht0 : evalT (fun _ => false) 30
+        (.comp orProg (.pair (.comp .query (constNat 0))
+          (.comp .query (constNat 1)))) 1 = some (0, 2, [0, 1]) := by
+      simpa using hOrT (fun _ => false)
+    have hev := hv.1 (fun _ => false) 30 1 2 (by simp [traceC])
+      (evalT_spec 30 _ _ 1 1 2 [0, 1] ht1).1
+    have hev2 := (evalT_spec 30 (fun _ => false) _ 1 0 2 [0, 1] ht0).1
+    rw [hev2] at hev
+    have hcontra := Option.some.inj hev
+    simp at hcontra
+  refine ⟨?_, ?_, hOrNotVanish⟩
+  · intro F z q l hl k hk
+    obtain ⟨_, _, hl01⟩ := hOrTrace F z q l hl
+    rw [hl01] at hk
+    exact Or.inr (hOrFlip k hk)
+  · intro F z q l hl k hk
+    obtain ⟨_, _, hl01⟩ := hOrTrace F z q l hl
+    rw [hl01] at hk
+    exact Or.inr (hOrCirc k hk)
+
+/-- COUNTEREXAMPLE (circuit redundancy not necessary): the
+loop_14 redundant stage-2 code vanishes, yet at stop 1 its
+trace contains index 2, which is outside the chosen trace
+`[1]` and not circuit-redundant for cond `leaf 2` (flipping 2
+changes the whole circuit evaluation). -/
+theorem redundantStage2_not_circuitUnion :
+    Stage2Vanish
+      (.prec (.comp .left (.pair (.comp .query (constNat 2))
+          (.comp .query (constNat 1))))
+        (.comp .left (.pair (.comp .query (constNat 1))
+          (.comp .query (constNat 2)))))
+      (fun _ => true) 0 (.oracleLeaf 1) (.oracleLeaf 2)
+    ∧ ∃ (F z q : Nat) (l : List Nat),
+      evalT (fun _ => true) F
+          (.prec (.comp .left (.pair (.comp .query (constNat 2))
+              (.comp .query (constNat 1))))
+            (.comp .left (.pair (.comp .query (constNat 1))
+              (.comp .query (constNat 2))))) 1 = some (z, q, l)
+      ∧ 2 ∈ l
+      ∧ 2 ∉ traceC (fun _ => true) (assign 0) (.oracleLeaf 1)
+      ∧ ¬ CircuitRedundantIdx (fun _ => true) 0 (.oracleLeaf 2)
+          (.oracleLeaf 1) (.oracleLeaf 2) 2 := by
+  have hBcT : ∀ (O : Nat → Bool) (F : Nat), 4 ≤ F →
+      evalT O F (.comp .left (.pair (.comp .query (constNat 2))
+          (.comp .query (constNat 1)))) 0
+        = some ((if O 2 then 1 else 0), 2, [2, 1]) := by
+    intro O F hF
+    have hpair := evalT_pair_of O F _ _ 0 _ _ 1 1 [2] [1]
+      (evalT_query_const_at O F 2 0 (by omega) (by omega))
+      (evalT_query_const_at O F 1 0 (by omega) (by omega))
+    have hple : Nat.pair (if O 2 then 1 else 0) (if O 1 then 1 else 0)
+        ≤ F - 1 := by
+      have h3 := pair_le_three_of_le_one (if O 2 then 1 else 0)
+        (if O 1 then 1 else 0) (by cases O 2 <;> simp)
+        (by cases O 1 <;> simp)
+      omega
+    obtain ⟨ll, hll⟩ := evalT_of_some F O .left _ _ 0
+      (by simpa [Nat.unpair_pair] using
+        OEvalnQ_left_some O F (by omega) _ hple)
+    obtain ⟨_, hlen⟩ := evalT_spec F O .left _ _ 0 ll hll
+    have hll0 : ll = [] := List.length_eq_zero_iff.mp hlen
+    rw [hll0] at hll
+    have h := evalT_comp_of O F .left _ 0 _ _ 2 0 [2, 1] [] hpair hll
+    simpa using h
+  have hScT : ∀ (O : Nat → Bool) (F : Nat), 4 ≤ F →
+      evalT O F (.comp .left (.pair (.comp .query (constNat 1))
+          (.comp .query (constNat 2)))) 1
+        = some ((if O 1 then 1 else 0), 2, [1, 2]) := by
+    intro O F hF
+    have hpair := evalT_pair_of O F _ _ 1 _ _ 1 1 [1] [2]
+      (evalT_query_const_at O F 1 1 (by omega) (by omega))
+      (evalT_query_const_at O F 2 1 (by omega) (by omega))
+    have hple : Nat.pair (if O 1 then 1 else 0) (if O 2 then 1 else 0)
+        ≤ F - 1 := by
+      have h3 := pair_le_three_of_le_one (if O 1 then 1 else 0)
+        (if O 2 then 1 else 0) (by cases O 1 <;> simp)
+        (by cases O 2 <;> simp)
+      omega
+    obtain ⟨ll, hll⟩ := evalT_of_some F O .left _ _ 0
+      (by simpa [Nat.unpair_pair] using
+        OEvalnQ_left_some O F (by omega) _ hple)
+    obtain ⟨_, hlen⟩ := evalT_spec F O .left _ _ 0 ll hll
+    have hll0 : ll = [] := List.length_eq_zero_iff.mp hlen
+    rw [hll0] at hll
+    have h := evalT_comp_of O F .left _ 1 _ _ 2 0 [1, 2] [] hpair hll
+    simpa using h
+  have hrec : evalT (fun _ => true) 11
+      (.prec (.comp .left (.pair (.comp .query (constNat 2))
+          (.comp .query (constNat 1))))
+        (.comp .left (.pair (.comp .query (constNat 1))
+          (.comp .query (constNat 2))))) (Nat.pair 0 0)
+      = some (1, 2, [2, 1]) := by
+    have h := evalT_prec_zero_of (fun _ => true) 11
+      (.comp .left (.pair (.comp .query (constNat 2)) (.comp .query (constNat 1)))) (.comp .left (.pair (.comp .query (constNat 1)) (.comp .query (constNat 2)))) 0 _ _ _
+      (by simpa using hBcT (fun _ => true) 11 (by norm_num))
+      (by have e : Nat.pair 0 0 = 0 := rfl; omega)
+    simpa using h
+  have hwhole : evalT (fun _ => true) 12
+      (.prec (.comp .left (.pair (.comp .query (constNat 2))
+          (.comp .query (constNat 1))))
+        (.comp .left (.pair (.comp .query (constNat 1))
+          (.comp .query (constNat 2))))) 1
+      = some (1, 6, [2, 1, 2, 1, 1, 2]) := by
+    have h := evalT_prec_one_of (fun _ => true) 12 _ _ 0 1 2 1 2 1 2
+      [2, 1] [2, 1] [1, 2]
+      (by simpa using hBcT (fun _ => true) 12 (by norm_num))
+      (by simpa using hrec)
+      (by rw [show Nat.pair 0 (Nat.pair 0 1) = 1 from rfl]
+          simpa using hScT (fun _ => true) 12 (by norm_num))
+      (by have e : Nat.pair 0 1 = 1 := rfl; omega)
+    simpa [show Nat.pair 0 1 = 1 from rfl] using h
+  have hnc : ¬ CircuitRedundantIdx (fun _ => true) 0 (.oracleLeaf 2)
+      (.oracleLeaf 1) (.oracleLeaf 2) 2 := by
+    intro h
+    simp [CircuitRedundantIdx, evalC, flipAt] at h
+  exact ⟨traceSub_not_imp_from_stage2Vanish.1, 12, 1, 6, [2, 1, 2, 1, 1, 2],
+    hwhole, by simp, by simp [traceC, evalC], hnc⟩
+
+/-- The loop_14 redundant-trace code satisfies the joint form
+(via the general iff and its loop_14 vanish proof). -/
+theorem redundantStage2_traceUnionJoint :
+    TraceUnionJointVanish
+      (.prec (.comp .left (.pair (.comp .query (constNat 2))
+          (.comp .query (constNat 1))))
+        (.comp .left (.pair (.comp .query (constNat 1))
+          (.comp .query (constNat 2)))))
+      (fun _ => true) 0 (.oracleLeaf 1) (.oracleLeaf 2) :=
+  stage2Vanish_iff_traceUnionJoint.mp traceSub_not_imp_from_stage2Vanish.1
+
+
+/-! ## 38. (loop_bridgecoding_15, Task 2) List-exactness
+classification completion
+
+- `ListExactInput`: list-level exactness of a code at a stop
+  input (the stage-2 analogue of `ListExactAt` at input 0).
+- `twoStageRfSel_listExactAt_iff`: for the concrete rfCode
+  stage, list-exactness of the whole two-stage selector iff
+  the cond code is list-faithful at 0 and stage 2 is
+  list-exact at the stop input for the chosen branch
+  (forward by §33 append factorization + count/length
+  splitting; backward by §33 assembly at a common fuel).
+- `listExact_classification`: the per-class table as one
+  conjunction of corollaries citing the banked theorems
+  (lazySelCode loop_14; choiceCode loop_14 trace lists;
+  rfindSelLeaf loop_14; precSelCode loop_14 iff;
+  eagerSelCode necessary conditions via loop_13 list⇒count
+  and loop_05 eagerSel obstruction; routedGen2 count iff
+  loop_10 plus the loop_14 concrete list counterexample;
+  indexSelCode loop_14 iff; twoStageRfSel the iff above).
+  Rows without a banked list theorem are stated as the
+  proved necessary conditions only; no sufficiency is
+  claimed for eagerSelCode. -/
+
+/-- List-level exactness at a stop input. -/
+def ListExactInput (P : OCode) (O : Nat → Bool) (acode inp : Nat)
+    (c : Circ) : Prop :=
+  ∃ (F z q : Nat) (l : List Nat),
+    evalT O F P inp = some (z, q, l)
+    ∧ z = (if (evalC O (assign acode) c).1 then 1 else 0)
+    ∧ q = (evalC O (assign acode) c).2.1
+    ∧ l = traceC O (assign acode) c
+
+/-- List-exactness of the two-stage rfCode selector iff cond
+list-faithfulness and stage-2 list-exactness at the stop. -/
+theorem twoStageRfSel_listExactAt_iff {cc S : OCode} {O : Nat → Bool}
+    {acode : Nat} {cond x y : Circ}
+    (hc : ExactAt cc O acode cond) :
+    ListExactAt (twoStageRfSel cc rfCode S) O acode (.iteC cond x y)
+      ↔ TraceListEqAt cc 0 O acode cond
+        ∧ ListExactInput S O acode
+            (if (evalC O (assign acode) cond).1 then 1 else 0)
+            (if (evalC O (assign acode) cond).1 then x else y) := by
+  have htrace : traceC O (assign acode) (.iteC cond x y)
+      = traceC O (assign acode) cond
+        ++ traceC O (assign acode)
+            (if (evalC O (assign acode) cond).1 then x else y) := by
+    by_cases hb : (evalC O (assign acode) cond).1 = true <;>
+      simp [traceC, evalC, hb]
+  have hbitcnt : (evalC O (assign acode) (.iteC cond x y)).1
+        = (evalC O (assign acode)
+            (if (evalC O (assign acode) cond).1 then x else y)).1
+      ∧ (evalC O (assign acode) (.iteC cond x y)).2.1
+        = (evalC O (assign acode) cond).2.1
+          + (evalC O (assign acode)
+              (if (evalC O (assign acode) cond).1 then x else y)).2.1 := by
+    by_cases hb : (evalC O (assign acode) cond).1 = true <;>
+      simp [evalC, hb]
+  constructor
+  · intro hlist
+    obtain ⟨F, z, q, hT, hz, hq⟩ := hlist
+    have hT' : evalT O F
+        (.comp S (.comp (.rfind' rfCode)
+          (.pair (.comp (.pair .left .right) cc) .zero))) 0
+        = some (z, q, traceC O (assign acode) (.iteC cond x y)) := hT
+    obtain ⟨uS, qS, lS, vS, qvS, lvS, hInner, hS, hvSeq, hqWhole, hlWhole⟩ :=
+      evalT_comp_append O F S _ 0 z q _ hT'
+    obtain ⟨uP, qP, lP, vR, qR, lR, hPack, hR, hvR, hqInner, hlInner⟩ :=
+      evalT_comp_append O F (.rfind' rfCode) _ 0 uS qS lS hInner
+    obtain ⟨u1, u2, qu1, qu2, lu1, lu2, hsub, hzero, hpackval, hqP, hlP⟩ :=
+      evalT_pair_append O F _ _ 0 uP qP lP hPack
+    obtain ⟨ucc, qcc, lcc, vid, qvid, lvid, hccF, hidF, hvid, hqu1, hlu1⟩ :=
+      evalT_comp_append O F (.pair .left .right) cc 0 u1 qu1 lu1 hsub
+    -- cond code values by ExactAt uniqueness at a common fuel
+    obtain ⟨Fc, hcF0⟩ := hc
+    have hccSpec := (evalT_spec F O cc 0 ucc qcc lcc hccF).1
+    have hccMax1 := OEvalnQ_mono F (max F Fc) (Nat.le_max_left _ _) cc 0 O _
+      hccSpec
+    have hccMax2 := OEvalnQ_mono Fc (max F Fc) (Nat.le_max_right _ _) cc 0 O _
+      hcF0
+    have hccEq := Option.some.inj (hccMax1.symm.trans hccMax2)
+    obtain ⟨hucc, hqcc⟩ := Prod.mk.injEq .. |>.mp hccEq
+    have hccLen : lcc.length = qcc :=
+      (evalT_spec F O cc 0 ucc qcc lcc hccF).2
+    have hbit1 : ucc ≤ 1 := by
+      rw [hucc]; cases (evalC O (assign acode) cond).1 <;> simp
+    -- identity half: trace [], count 0, value ucc
+    have hidMax := evalT_mono_ge F O (.pair .left .right) ucc vid qvid lvid
+      hidF (max F 1) (Nat.le_max_left _ _)
+    have hidAt : evalT O (max F 1) (.pair .left .right) ucc
+        = some (ucc, 0, []) :=
+      evalT_id_at O (max F 1) ucc (by omega) (by
+        have hg := evalT_success_guard F O (.pair .left .right) ucc vid qvid
+          lvid hidF
+        have hle := Nat.left_le_pair ucc ucc
+        omega)
+    have hidEq := Option.some.inj (hidMax.symm.trans hidAt)
+    obtain ⟨hvidEq, hrestId⟩ := Prod.mk.injEq .. |>.mp hidEq
+    obtain ⟨hqvid0, hlvid0⟩ := Prod.mk.injEq .. |>.mp hrestId
+    -- zero half: trace [], count 0, value 0
+    have hzMax := evalT_mono_ge F O .zero 0 u2 qu2 lu2 hzero (max F 1)
+      (Nat.le_max_left _ _)
+    have hzAt : evalT O (max F 1) .zero 0 = some (0, 0, []) :=
+      evalT_zero_at O (max F 1) 0 (by omega)
+    have hzEq := Option.some.inj (hzMax.symm.trans hzAt)
+    obtain ⟨hu2Eq, hrestZ⟩ := Prod.mk.injEq .. |>.mp hzEq
+    obtain ⟨hqu20, hlu20⟩ := Prod.mk.injEq .. |>.mp hrestZ
+    -- rfind half: trace [], count 0, value ucc
+    have hpackEq : uP = Nat.pair ucc 0 := by
+      rw [hpackval, hvid, hvidEq, hu2Eq]
+    obtain ⟨lR5, hlR5⟩ := evalT_of_some (max F 5) O (.rfind' rfCode)
+      (Nat.pair ucc 0) ucc 0
+      (rfind_rfCode_eval O (max F 5) (by omega) ucc hbit1)
+    obtain ⟨_, hlenR5⟩ := evalT_spec (max F 5) O (.rfind' rfCode)
+      (Nat.pair ucc 0) ucc 0 lR5 hlR5
+    have hlR50 : lR5 = [] := List.length_eq_zero_iff.mp hlenR5
+    rw [hlR50] at hlR5
+    have hRmax := evalT_mono_ge F O (.rfind' rfCode) uP vR qR lR hR
+      (max F 5) (Nat.le_max_left _ _)
+    rw [hpackEq] at hRmax
+    have hREq := Option.some.inj (hRmax.symm.trans hlR5)
+    obtain ⟨hvREq, hrestR⟩ := Prod.mk.injEq .. |>.mp hREq
+    obtain ⟨hqR0, hlR0⟩ := Prod.mk.injEq .. |>.mp hrestR
+    -- list splitting by lengths
+    have hEq : traceC O (assign acode) cond
+          ++ traceC O (assign acode)
+              (if (evalC O (assign acode) cond).1 then x else y)
+        = lcc ++ lvS := by
+      have h1 := hlWhole
+      rw [htrace, hlInner, hlP, hlu1, hlR0, hlvid0, hlu20] at h1
+      simpa using h1
+    have hlenEq : lcc.length
+        = (traceC O (assign acode) cond).length := by
+      rw [hccLen, hqcc, traceC_length]
+    have key : ∀ (a b c d : List Nat), a ++ b = c ++ d →
+        a.length = c.length → a = c ∧ b = d := by
+      intro a
+      induction a with
+      | nil =>
+        intro b c d h hlen
+        have hc0 : c = [] := List.length_eq_zero_iff.mp hlen.symm
+        subst hc0
+        exact ⟨rfl, by simpa using h⟩
+      | cons a as ih =>
+        intro b c d h hlen
+        cases c with
+        | nil => simp at hlen
+        | cons c cs =>
+          simp only [List.cons_append, List.cons.injEq] at h
+          obtain ⟨hab, hrest⟩ := ih b cs d h.2 (by simpa using hlen)
+          exact ⟨by rw [h.1, hab], hrest⟩
+    obtain ⟨hccList', hSList'⟩ := key _ _ _ _ hEq hlenEq.symm
+    have hccList : lcc = traceC O (assign acode) cond := hccList'.symm
+    have hSList : lvS = traceC O (assign acode)
+        (if (evalC O (assign acode) cond).1 then x else y) := hSList'.symm
+    constructor
+    · intro G z' q' l' hl'
+      have h1 := evalT_mono_ge G O cc 0 z' q' l' hl' (max G F)
+        (Nat.le_max_left _ _)
+      have h2 := evalT_mono_ge F O cc 0 ucc qcc lcc hccF (max G F)
+        (Nat.le_max_right _ _)
+      have heq := Option.some.inj (h1.symm.trans h2)
+      obtain ⟨_, hrest⟩ := Prod.mk.injEq .. |>.mp heq
+      obtain ⟨_, hl'eq⟩ := Prod.mk.injEq .. |>.mp hrest
+      rw [hl'eq, hccList]
+    · have huS : uS = (if (evalC O (assign acode) cond).1 then 1 else 0) := by
+        rw [hvR, hvREq, hucc]
+      rw [huS] at hS
+      refine ⟨F, vS, qvS, lvS, hS, ?_, ?_, hSList⟩
+      · rw [← hvSeq, hz, hbitcnt.1]
+      · have hqAll : q = (evalC O (assign acode) cond).2.1
+            + (evalC O (assign acode)
+                (if (evalC O (assign acode) cond).1 then x else y)).2.1 := by
+          rw [hq, hbitcnt.2]
+        omega
+  · rintro ⟨hccT, hS⟩
+    obtain ⟨Fc, hcF0⟩ := hc
+    obtain ⟨Fs, zs, qs, ls, hsF, hzs, hqs, hls⟩ := hS
+    set Fbig := max (max Fc Fs) 5 + 10 with hFdef
+    have hFbig5 : 5 ≤ Fbig := by omega
+    have hbit1 : (if (evalC O (assign acode) cond).1 then 1 else 0) ≤ 1 := by
+      cases (evalC O (assign acode) cond).1 <;> simp
+    have hcc3 : evalT O Fbig cc 0
+        = some ((if (evalC O (assign acode) cond).1 then 1 else 0),
+            (evalC O (assign acode) cond).2.1,
+            traceC O (assign acode) cond) :=
+      evalT_triple_of_exact hcF0 (by omega) hccT
+    have hid3 : evalT O Fbig (.pair .left .right)
+          (if (evalC O (assign acode) cond).1 then 1 else 0)
+        = some ((if (evalC O (assign acode) cond).1 then 1 else 0), 0, []) :=
+      evalT_id_at O Fbig _ (by omega) (by omega)
+    have hIdCc : evalT O Fbig (.comp (.pair .left .right) cc) 0
+        = some ((if (evalC O (assign acode) cond).1 then 1 else 0),
+            (evalC O (assign acode) cond).2.1,
+            traceC O (assign acode) cond) := by
+      have h := evalT_comp_of O Fbig (.pair .left .right) cc 0 _ _ _ 0
+        (traceC O (assign acode) cond) [] hcc3 hid3
+      simpa using h
+    have hz3 : evalT O Fbig .zero 0 = some (0, 0, []) :=
+      evalT_zero_at O Fbig 0 (by omega)
+    have hPack3 : evalT O Fbig
+          (.pair (.comp (.pair .left .right) cc) .zero) 0
+        = some (Nat.pair (if (evalC O (assign acode) cond).1 then 1 else 0) 0,
+            (evalC O (assign acode) cond).2.1,
+            traceC O (assign acode) cond) := by
+      have h := evalT_pair_of O Fbig _ _ 0 _ _ _ 0
+        (traceC O (assign acode) cond) [] hIdCc hz3
+      simpa using h
+    obtain ⟨lr, hlr⟩ := evalT_of_some Fbig O (.rfind' rfCode)
+      (Nat.pair (if (evalC O (assign acode) cond).1 then 1 else 0) 0)
+      (if (evalC O (assign acode) cond).1 then 1 else 0) 0
+      (rfind_rfCode_eval O Fbig hFbig5 _ hbit1)
+    obtain ⟨_, hlenr⟩ := evalT_spec Fbig O (.rfind' rfCode) _ _ 0 lr hlr
+    have hlr0 : lr = [] := List.length_eq_zero_iff.mp hlenr
+    rw [hlr0] at hlr
+    have hInner3 : evalT O Fbig
+          (.comp (.rfind' rfCode)
+            (.pair (.comp (.pair .left .right) cc) .zero)) 0
+        = some ((if (evalC O (assign acode) cond).1 then 1 else 0),
+            (evalC O (assign acode) cond).2.1,
+            traceC O (assign acode) cond) := by
+      have h := evalT_comp_of O Fbig (.rfind' rfCode) _ 0 _ _ _ 0
+        (traceC O (assign acode) cond) [] hPack3 hlr
+      simpa using h
+    have hsF2 := evalT_mono_ge Fs O S _ zs qs ls hsF Fbig (by omega)
+    have hwhole : evalT O Fbig
+          (.comp S (.comp (.rfind' rfCode)
+            (.pair (.comp (.pair .left .right) cc) .zero))) 0
+        = some (zs, (evalC O (assign acode) cond).2.1 + qs,
+            traceC O (assign acode) cond ++ ls) := by
+      have h := evalT_comp_of O Fbig S _ 0 _ _ _ qs
+        (traceC O (assign acode) cond) ls hInner3 hsF2
+      simpa using h
+    refine ⟨Fbig, zs, (evalC O (assign acode) cond).2.1 + qs, ?_, ?_, ?_⟩
+    · have hT' : evalT O Fbig (twoStageRfSel cc rfCode S) 0
+          = some (zs, (evalC O (assign acode) cond).2.1 + qs,
+              traceC O (assign acode) (.iteC cond x y)) := by
+        rw [hls, ← htrace] at hwhole
+        exact hwhole
+      exact hT'
+    · rw [hbitcnt.1]; exact hzs
+    · rw [hbitcnt.2, hqs]
+
+/-- LIST-EXACT CLASSIFICATION TABLE (corollaries; rows cite the
+banked theorems named in section 38 header). -/
+theorem listExact_classification :
+    (∀ {cc X Y : OCode} {O : Nat → Bool} {acode : Nat} {cond x y : Circ},
+      ExactAt cc O acode cond → ExactAt X O acode x → ExactAt Y O acode y →
+      TraceListEqAt cc 0 O acode cond → TraceListEqAt X 0 O acode x →
+      TraceListEqAt Y 0 O acode y →
+      ListExactAt (lazySelCode cc X Y) O acode (.iteC cond x y))
+    ∧ (∀ {X Y : OCode} {O : Nat → Bool} {acode : Nat} {x : Circ},
+        ExactAt X O acode x → TraceListEqAt X 0 O acode x →
+        ∀ (F z q : Nat) (l : List Nat),
+          evalT O F (choiceCode X Y) 1 = some (z, q, l) →
+          z = (if (evalC O (assign acode) x).1 then 1 else 0)
+          ∧ q = (evalC O (assign acode) x).2.1
+          ∧ l = traceC O (assign acode) x)
+    ∧ (∀ {X Y : OCode} {O : Nat → Bool} {acode : Nat} {y : Circ},
+        ExactAt Y O acode y → TraceListEqAt Y 0 O acode y →
+        ∀ (F z q : Nat) (l : List Nat),
+          evalT O F (choiceCode X Y) 0 = some (z, q, l) →
+          z = (if (evalC O (assign acode) y).1 then 1 else 0)
+          ∧ q = (evalC O (assign acode) y).2.1
+          ∧ l = traceC O (assign acode) y)
+    ∧ (∀ (O : Nat → Bool) (acode c0 c1 c2 : Nat),
+        ListExactAt (rfindSelLeaf c0 c1 c2) O acode
+          (.iteC (.oracleLeaf c0) (.oracleLeaf c1) (.oracleLeaf c2)))
+    ∧ (∀ {cc xc yc : OCode} {O : Nat → Bool} {acode : Nat} {cond x y : Circ},
+        ExactAt cc O acode cond → ExactAt xc O acode x →
+        ExactAt yc O acode y → TraceListEqAt cc 0 O acode cond →
+        TraceListEqAt xc 0 O acode x → TraceListEqAt yc 0 O acode y →
+        (ListExactAt (precSelCode cc xc yc) O acode (.iteC cond x y)
+          ↔ (evalC O (assign acode) cond).1 = false
+            ∨ traceC O (assign acode) y = []))
+    ∧ ((∀ {F cc xc yc : OCode} {O : Nat → Bool} {acode : Nat}
+          {cond x y : Circ},
+        ExactAt cc O acode cond → ExactAt xc O acode x →
+        ExactAt yc O acode y →
+        ListExactAt (eagerSelCode F cc xc yc) O acode (.iteC cond x y) →
+        (((evalC O (assign acode) cond).1 = true
+            → (evalC O (assign acode) y).2.1 = 0)
+          ∧ ((evalC O (assign acode) cond).1 = false
+            → (evalC O (assign acode) x).2.1 = 0)))
+      ∧ (∀ {F cc xc yc : OCode} {O : Nat → Bool} {acode : Nat}
+          {cond x y : Circ},
+        ExactAt cc O acode cond → ExactAt xc O acode x →
+        ExactAt yc O acode y →
+        (evalC O (assign acode) cond).1 = true →
+        (evalC O (assign acode) y).2.1 ≠ 0 →
+        ¬ ListExactAt (eagerSelCode F cc xc yc) O acode (.iteC cond x y)))
+    ∧ ((∀ {ct route B0 B1 : OCode} {A m' : Nat → Nat → Nat}
+          {O : Nat → Bool} {acode : Nat} {cond x y : Circ},
+        (∃ F, OEvalnQ O F ct 0
+          = some (Nat.pair (if (evalC O (assign acode) cond).1 then 1 else 0)
+              (evalC O (assign acode) cond).2.1,
+            (evalC O (assign acode) cond).2.1)) →
+        (∃ F, OEvalnQ O F route
+          (Nat.pair (if (evalC O (assign acode) cond).1 then 1 else 0)
+              (evalC O (assign acode) cond).2.1)
+          = some (Nat.pair (A (if (evalC O (assign acode) cond).1 then 1 else 0)
+                (evalC O (assign acode) cond).2.1)
+              (m' (if (evalC O (assign acode) cond).1 then 1 else 0)
+                (evalC O (assign acode) cond).2.1), 0)) →
+        (ExactAt (routedSelCode2 ct route B0 B1) O acode (.iteC cond x y)
+          ↔ RoutedArmExactGen2 A m' B0 B1 O acode cond x y))
+      ∧ (¬ ListExactAt
+          (routedSelCode2
+            (.comp (.pair (.comp .query (constNat 0)) (constNat 1)) .zero)
+            (.pair (constNat 0)
+              (.comp (.prec (constNat 0) (constNat 1)) (.pair .zero .left)))
+            (.comp .query (constNat 0))
+            (.comp .right .right))
+          (fun _ => true) 0
+          (.iteC (.oracleLeaf 0) (.andC (.oracleLeaf 1) (.oracleLeaf 1))
+            (.oracleLeaf 2))
+        ∧ ExactAt
+          (routedSelCode2
+            (.comp (.pair (.comp .query (constNat 0)) (constNat 1)) .zero)
+            (.pair (constNat 0)
+              (.comp (.prec (constNat 0) (constNat 1)) (.pair .zero .left)))
+            (.comp .query (constNat 0))
+            (.comp .right .right))
+          (fun _ => true) 0
+          (.iteC (.oracleLeaf 0) (.andC (.oracleLeaf 1) (.oracleLeaf 1))
+            (.oracleLeaf 2))))
+    ∧ (∀ {cc X Y : OCode} {O : Nat → Bool} {acode : Nat} {cond x y : Circ}
+        {idx : Nat},
+        ExactAt cc O acode cond → ExactAt X O acode x → ExactAt Y O acode y →
+        TraceListEqAt cc 0 O acode cond → TraceListEqAt X 0 O acode x →
+        TraceListEqAt Y 0 O acode y →
+        (ListExactAt (indexSelCode cc X Y idx) O acode (.iteC cond x y)
+          ↔ idx % 2 = 0 ∨ (evalC O (assign acode) cond).1 = false
+            ∨ traceC O (assign acode) y = []))
+    ∧ (∀ {cc S : OCode} {O : Nat → Bool} {acode : Nat} {cond x y : Circ},
+        ExactAt cc O acode cond →
+        (ListExactAt (twoStageRfSel cc rfCode S) O acode (.iteC cond x y)
+          ↔ TraceListEqAt cc 0 O acode cond
+            ∧ ListExactInput S O acode
+                (if (evalC O (assign acode) cond).1 then 1 else 0)
+                (if (evalC O (assign acode) cond).1 then x else y))) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩
+  · intro cc X Y O acode cond x y hc hX hY hccT hXT hYT
+    exact lazySelCode_listExactAt hc hX hY hccT hXT hYT
+  · intro X Y O acode x hX hXT
+    exact choiceCode_at_one_traceList hX hXT
+  · intro X Y O acode y hY hYT
+    exact choiceCode_at_zero_traceList hY hYT
+  · intro O acode c0 c1 c2
+    exact rfindSelLeaf_listExactAt O acode c0 c1 c2
+  · intro cc xc yc O acode cond x y hc hx hy hccT hXT hYT
+    exact precSelCode_listExactAt_iff hc hx hy hccT hXT hYT
+  · intro F cc xc yc O acode cond x y hc hx hy hlist
+    exact eagerSel_exact_imp hc hx hy (listExactAt_imp_exactAt hlist)
+  · intro F cc xc yc O acode cond x y hc hx hy hcond hne hlist
+    exact hne ((eagerSel_exact_imp hc hx hy
+      (listExactAt_imp_exactAt hlist)).1 hcond)
+  · intro ct route B0 B1 A m' O acode cond x y hct hroute
+    exact routedGen2_exact_iff_at hct hroute
+  · exact routedGen2_countExact_not_listExact
+  · intro cc X Y O acode cond x y idx hc hX hY hccT hXT hYT
+    exact indexSelCode_listExactAt_iff hc hX hY hccT hXT hYT
+  · intro cc S O acode cond x y hc
+    exact twoStageRfSel_listExactAt_iff hc
 
 /-! ## Axiom audit -/
 
@@ -10581,5 +11318,12 @@ theorem traceSub_not_imp_from_stage2Vanish :
 #print axioms traceSub_of_stage2Vanish_sensitive
 #print axioms stage2Vanish_iff_traceSub_of_sensitive
 #print axioms traceSub_not_imp_from_stage2Vanish
+#print axioms stage2Vanish_iff_traceUnionJoint
+#print axioms traceSub_of_traceUnionJoint_sensitive
+#print axioms orStage2_naiveUnion_not_vanish
+#print axioms redundantStage2_not_circuitUnion
+#print axioms redundantStage2_traceUnionJoint
+#print axioms twoStageRfSel_listExactAt_iff
+#print axioms listExact_classification
 
 end BridgeCodingShadow
