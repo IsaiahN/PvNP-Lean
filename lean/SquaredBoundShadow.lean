@@ -12070,4 +12070,70 @@ theorem ess_cf4_false_head_t_or_path :
 #print axioms ess_pathCode_true_head_fixed
 #print axioms ess_cf4_false_head_t_or_path
 
+/-! ## Prec rounds under essential head hypotheses + sq26
+validation (sqbound_29 S3)
+
+Assembly pieces feeding `prec_rounds_eval` (sqbound_18:
+round values `precRoundVal cg a b`, discharged for straight
+`cg` by `prec_rounds_eval_straight`):
+
+- True-head essential `cg`: round values are constant from
+  step `1` on — `precRoundVal cg a b (s+1) = eVal cg (pair a 0)`
+  for every `s`, because the round input's second component
+  is irrelevant (S2 `eVal_indep_of_trueHead_ess`).
+- False-head essential `cg`: round values are independent
+  of the seed parameter `a`
+  (`precRoundVal_a_indep_of_falseHead_ess`, by induction on
+  rounds), so the prec iteration at fixed `a` is the `a = 0`
+  iteration.
+
+Validation: the sqbound_26 singleton maximal coordinate
+`[false,false,true]` of `comp left (comp right right)`
+starts with `false`, as forced by `headsB = [false]`
+(S1 `depB2_head_eq` applied to the banked depB2
+computation). -/
+
+theorem precRoundVal_succ_of_trueHead_ess {cg : OCode}
+    {S : List (List Bool)} (hdet : determinesE cg S)
+    (htrue : ∀ p ∈ S, ∃ q, p = true :: q) (a b s : Nat) :
+    precRoundVal cg a b (s + 1) = eVal cg (Nat.pair a 0) := by
+  simp only [precRoundVal]
+  exact eVal_indep_of_trueHead_ess hdet htrue a
+    (Nat.pair s (precRoundVal cg a b s)) 0
+
+theorem precRoundVal_of_pos_of_trueHead_ess {cg : OCode}
+    {S : List (List Bool)} (hdet : determinesE cg S)
+    (htrue : ∀ p ∈ S, ∃ q, p = true :: q) (a b s : Nat)
+    (hs : 1 ≤ s) :
+    precRoundVal cg a b s = eVal cg (Nat.pair a 0) := by
+  obtain ⟨s', rfl⟩ : ∃ s', s = s' + 1 := ⟨s - 1, by omega⟩
+  exact precRoundVal_succ_of_trueHead_ess hdet htrue a b s'
+
+theorem precRoundVal_a_indep_of_falseHead_ess {cg : OCode}
+    {S : List (List Bool)} (hdet : determinesE cg S)
+    (hfalse : ∀ p ∈ S, ∃ q, p = false :: q) (b s a a' : Nat) :
+    precRoundVal cg a b s = precRoundVal cg a' b s := by
+  induction s generalizing a a' with
+  | zero => rfl
+  | succ s ih =>
+    simp only [precRoundVal]
+    rw [ih a a']
+    exact eVal_indep_a_of_falseHead_ess hdet hfalse a a' _
+
+/-- sqbound_26 singleton validation via heads: the maximal
+depB2 coordinate `[false,false,true]` of
+`comp left (comp right right)` starts with `false`. -/
+theorem depB2_sq26_singleton_head :
+    ∃ sfx, [false, false, true] = false :: sfx :=
+  depB2_head_eq
+    (cf := .comp .left (.comp .right .right)) (b0 := false)
+    (by intro b hb; simp [headsB] at hb; exact hb)
+    (by simp)
+    depB2_comp_left_comp_right_right
+
+#print axioms precRoundVal_succ_of_trueHead_ess
+#print axioms precRoundVal_of_pos_of_trueHead_ess
+#print axioms precRoundVal_a_indep_of_falseHead_ess
+#print axioms depB2_sq26_singleton_head
+
 end SquaredBoundShadow
