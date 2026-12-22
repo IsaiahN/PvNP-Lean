@@ -9775,4 +9775,147 @@ theorem pair_preserve_hit_of_rootfree {cf1 cf2 : OCode}
 
 #print axioms pair_preserve_hit_of_rootfree
 
+/-! ## Comp with fstOnly inner, rfind'-pair tmCost bound (sqbound_21)
+
+ZOOM (loop sqbound_21): frontier-solving stratum.
+`hitBound2_comp_fstOnly_inner`: if the inner code `cg` is
+fstOnly, `comp cf cg` at `pair a t` is independent of `t`
+(the inner value depends only on `a`), so any hit gives the
+hit at `m` itself — `Phi = m` for arbitrary outer `cf`
+(succ-outer included). `rfind'_pair_tmCost_le_of_guards`:
+for a straight pair predicate with a `HitBound2` bound
+`Phi` and per-step fuel guards, a successful `rfind'`
+search has queries `<= (Phi a m - m + 1) * codeSize (pair
+...)` (first hit `V <= Phi a m` via `Nat.find`, per-step
+counts by the exact straight bound, `phiSum` bound); with
+no simultaneous hit the search is `none` with `0` queries
+(`rfind'_pair_none_of_no_hit`, via sqbound_14
+`rfind'_none_of_forall_ne` + `eVal_eq_of_eval`). Together:
+the min-form — bound when compat hit exists, fuel/none
+term otherwise. Guard discharge at clock reps is the
+`L<=1` path-pair instantiation below (S3). -/
+
+theorem hitBound2_comp_fstOnly_inner {cf cg : OCode}
+    (hg : fstOnlyB cg = true) :
+    HitBound2 (fun a t => eVal (.comp cf cg) (Nat.pair a t) = 0)
+      (fun _ m => m) := by
+  intro a m hex
+  obtain ⟨t0, -, h0⟩ := hex
+  refine ⟨m, le_rfl, le_rfl, ?_⟩
+  show eVal cf (eVal cg (Nat.pair a m)) = 0
+  rw [eVal_fstOnlyB_indep cg hg a m t0]
+  exact h0
+
+theorem phiSum_le_of_forall_le : ∀ (phi : Nat → Nat) (C m d : Nat),
+    (∀ j, m ≤ j → j ≤ m + d → phi j ≤ C) →
+    phiSum phi m d ≤ (d + 1) * C := by
+  intro phi C m d
+  induction d generalizing m with
+  | zero =>
+    intro h
+    simp only [phiSum]
+    have h0 := h m le_rfl (by omega)
+    omega
+  | succ d ih =>
+    intro h
+    simp only [phiSum]
+    have h0 := h m le_rfl (by omega)
+    have hrec := ih (m + 1) (fun j hj1 hj2 => h j (by omega) (by omega))
+    calc phi m + phiSum phi (m + 1) d
+        ≤ C + (d + 1) * C := Nat.add_le_add h0 hrec
+      _ = (d + 2) * C := by ring
+
+/-- No simultaneous hit above `m0`: the `rfind'` search on
+the pair predicate never succeeds (disjoint case). -/
+theorem rfind'_pair_none_of_no_hit {cf1 cf2 : OCode}
+    (h1 : straightB cf1 = true) (h2 : straightB cf2 = true)
+    (a m0 : Nat)
+    (hno : ∀ t, m0 ≤ t →
+      eVal (.pair cf1 cf2) (Nat.pair a t) ≠ 0) :
+    ∀ (f t : Nat), m0 ≤ t →
+      OEvalnQ (fun _ => false) f
+        (.rfind' (.pair cf1 cf2)) (Nat.pair a t) = none := by
+  have hst : straightB (.pair cf1 cf2) = true := by
+    simp [straightB, h1, h2]
+  apply rfind'_none_of_forall_ne _ a m0 _ 
+  intro g t y q ht hev
+  have hy := eVal_eq_of_eval _ hst g (Nat.pair a t) y q hev
+  rw [hy]
+  exact hno t ht
+
+/-- Successful `rfind'` pair search under a `HitBound2`
+bound and per-step guards: queries bounded by
+`(Phi a m - m + 1) * codeSize (pair ...)` (first hit via
+`Nat.find`, per-step evals at the exact decreasing fuels). -/
+theorem rfind'_pair_tmCost_le_of_guards {cf1 cf2 : OCode}
+    (h1 : straightB cf1 = true) (h2 : straightB cf2 = true)
+    {Φ : Nat → Nat → Nat}
+    (HΦ : HitBound2 (fun a t =>
+      eVal (.pair cf1 cf2) (Nat.pair a t) = 0) Φ)
+    (a m f : Nat)
+    (hpair : ∀ j, m ≤ j → j ≤ Φ a m →
+      Nat.pair a j ≤ f - (j - m) - 1)
+    (hguard : ∀ j, m ≤ j → j ≤ Φ a m →
+      ∃ y q, OEvalnQ (fun _ => false) (f - (j - m))
+          (.pair cf1 cf2) (Nat.pair a j) = some (y, q)
+        ∧ y = eVal (.pair cf1 cf2) (Nat.pair a j)
+        ∧ q ≤ codeSize (.pair cf1 cf2))
+    (hHit : ∃ t, m ≤ t ∧
+      eVal (.pair cf1 cf2) (Nat.pair a t) = 0) :
+    ∃ q, tmCost (fun _ => false) f (.rfind' (.pair cf1 cf2))
+        (Nat.pair a m) = (f, q)
+      ∧ q ≤ (Φ a m - m + 1) * codeSize (.pair cf1 cf2) := by
+  classical
+  have hex1 : ∃ j, m ≤ j ∧
+      eVal (.pair cf1 cf2) (Nat.pair a j) = 0 := hHit
+  set V := Nat.find hex1 with hVdef
+  have hVspec := Nat.find_spec hex1
+  obtain ⟨t', ht'1, ht'2, ht'3⟩ := HΦ a m hHit
+  have hVle : V ≤ Φ a m := by
+    have hle : V ≤ t' :=
+      Nat.find_min' hex1 ⟨le_trans ht'1 (by omega), ht'3⟩
+    omega
+  have hfirst : ∀ j, m ≤ j → j < V →
+      eVal (.pair cf1 cf2) (Nat.pair a j) ≠ 0 := by
+    intro j hj1 hj2 hj0
+    have hle : V ≤ j := Nat.find_min' hex1 ⟨hj1, hj0⟩
+    omega
+  have hstep : ∀ j, m ≤ j → j ≤ V →
+      ∃ y q, OEvalnQ (fun _ => false) (f - (j - m))
+          (.pair cf1 cf2) (Nat.pair a j) = some (y, q)
+        ∧ y = eVal (.pair cf1 cf2) (Nat.pair a j)
+        ∧ q ≤ codeSize (.pair cf1 cf2) :=
+    fun j hj1 hj2 => hguard j hj1 (le_trans hj2 hVle)
+  have hstep2 : ∀ j, ∃ y q, m ≤ j → j ≤ V →
+      OEvalnQ (fun _ => false) (f - (j - m))
+          (.pair cf1 cf2) (Nat.pair a j) = some (y, q)
+        ∧ y = eVal (.pair cf1 cf2) (Nat.pair a j)
+        ∧ q ≤ codeSize (.pair cf1 cf2) := by
+    intro j
+    by_cases hj : m ≤ j ∧ j ≤ V
+    · obtain ⟨yy, qq, hyy⟩ := hstep j hj.1 hj.2
+      exact ⟨yy, qq, fun _ _ => hyy⟩
+    · exact ⟨0, 0, fun h1 h2 => absurd ⟨h1, h2⟩ hj⟩
+  choose y q hq using hstep2
+  have heval := rfind'_abstract_eval (cf := .pair cf1 cf2) (a := a)
+    (V := V) (v := y) (q := q) (V - m) m f (by omega)
+    (fun j hj1 hj2 => hpair j hj1 (le_trans hj2 hVle))
+    (fun j hj1 hj2 => (hq j hj1 hj2).1)
+    (fun j hj1 hj2 => by
+      rw [(hq j hj1 (by omega : j ≤ V)).2.1]
+      exact hfirst j hj1 hj2)
+    (by rw [(hq V hVspec.1 le_rfl).2.1]; exact hVspec.2)
+  refine ⟨phiSum q m (V - m), by simp [tmCost, heval], ?_⟩
+  have hphi := phiSum_le_of_forall_le q (codeSize (.pair cf1 cf2)) m (V - m)
+    (fun j hj1 hj2 => (hq j hj1 (by omega)).2.2)
+  have hle : V - m + 1 ≤ Φ a m - m + 1 := by omega
+  calc phiSum q m (V - m)
+      ≤ (V - m + 1) * codeSize (.pair cf1 cf2) := hphi
+    _ ≤ (Φ a m - m + 1) * codeSize (.pair cf1 cf2) :=
+        Nat.mul_le_mul_right _ hle
+
+#print axioms hitBound2_comp_fstOnly_inner
+#print axioms phiSum_le_of_forall_le
+#print axioms rfind'_pair_none_of_no_hit
+
 end SquaredBoundShadow
