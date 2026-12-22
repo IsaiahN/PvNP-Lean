@@ -14163,4 +14163,70 @@ theorem layerCoordsK_length_le {k : Nat} {cf : OCode}
 #print axioms pair_add_interior
 #print axioms layerCoordsK_length_le
 
+/-! ## Regime-A form for SuccLayerK codes (sqbound_35 S2)
+
+In the interior regime `a + k < t`, the shifted point is
+`pair (a+k) t` (`pair_add_interior`), and the value at
+`pair a t` is the plain core's value there
+(`eVal_stripSucc`). Hence one true-side hypothesis (at
+the shifted first coordinate `a+k`, unlike sqbound_34's
+two conditional sides), no `[]` condition, and false-side
+conditions at `t` give vanishing (`eVal_layerK_A`), and
+conversely a vanishing value yields exactly those
+conditions (`layerK_facts_A`); `[]` is excluded in regime
+A since `pair (a+k) t = 0` would force `t = 0 <= a+k`.
+This is sqbound_34's layer lemma with `1` replaced by
+the stripped depth `k` throughout. -/
+
+theorem eVal_layerK_A {k : Nat} {cf : OCode} {a t : Nat}
+    (hl : SuccLayerK k cf) (hre : a + k < t)
+    (hT : ∀ q, (true :: q) ∈ layerCoordsK k cf →
+      pathVal q (a + k) = 0)
+    (hnil : [] ∉ layerCoordsK k cf)
+    (hF : ∀ q, (false :: q) ∈ layerCoordsK k cf →
+      pathVal q t = 0) :
+    eVal cf (Nat.pair a t) = 0 := by
+  have hcore : plainB (stripSucc k cf) = true :=
+    SuccLayerK_plain_core k cf hl
+  rw [eVal_stripSucc k cf hl (Nat.pair a t), pair_add_interior k a t hre]
+  apply (eVal_eq_zero_iff_zeroCoords _ hcore _).mpr
+  intro p hp
+  cases p with
+  | nil => exact absurd hp hnil
+  | cons b q =>
+    cases b with
+    | true =>
+      rw [pathVal_true_cons_pair]
+      exact hT q hp
+    | false =>
+      rw [pathVal_false_cons_pair]
+      exact hF q hp
+
+theorem layerK_facts_A {k : Nat} {cf : OCode} {a t : Nat}
+    (hl : SuccLayerK k cf) (hre : a + k < t)
+    (hz : eVal cf (Nat.pair a t) = 0) :
+    (∀ q, (true :: q) ∈ layerCoordsK k cf → pathVal q (a + k) = 0)
+    ∧ [] ∉ layerCoordsK k cf
+    ∧ ∀ q, (false :: q) ∈ layerCoordsK k cf → pathVal q t = 0 := by
+  have hcore : plainB (stripSucc k cf) = true :=
+    SuccLayerK_plain_core k cf hl
+  rw [eVal_stripSucc k cf hl (Nat.pair a t),
+    pair_add_interior k a t hre] at hz
+  have hcond : ∀ p ∈ layerCoordsK k cf,
+      pathVal p (Nat.pair (a + k) t) = 0 :=
+    (eVal_eq_zero_iff_zeroCoords _ hcore _).mp hz
+  refine ⟨fun q hq => ?_, ?_, fun q hq => ?_⟩
+  · have h := hcond (true :: q) hq
+    rwa [pathVal_true_cons_pair] at h
+  · intro hmem
+    have h := hcond [] hmem
+    simp only [pathVal] at h
+    obtain ⟨-, h2⟩ := pair_eq_zero_iff.mp h
+    omega
+  · have h := hcond (false :: q) hq
+    rwa [pathVal_false_cons_pair] at h
+
+#print axioms eVal_layerK_A
+#print axioms layerK_facts_A
+
 end SquaredBoundShadow
