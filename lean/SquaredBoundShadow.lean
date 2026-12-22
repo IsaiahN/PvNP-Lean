@@ -12845,4 +12845,38 @@ theorem pair_hit_least_prescription {cf1 cf2 : OCode} {a m t0 : Nat}
 
 #print axioms pair_hit_least_prescription
 
+/-! ## cf4 least-prescription bound in `(m,code)` (sqbound_32 S3)
+
+Instance of S2 on the cf4 family where the given hit is
+itself explicit in `m`: the first fourth-power hit
+`V <= (sqrt (sqrt m) + 1)^4` (`exists_first_fourth_power`,
+hit by `eVal_cf4_pair_eq_zero_iff`). Here
+`coordDepth cf4 = 3`, so `D = 4` and
+`(pathsLE 4).length = 31`; the least-prescription bound
+becomes `t' <= (31 * (sqrt (sqrt m) + 1)^4 + 2)^16` —
+explicit in `(m, code)`, unconditional (no given-hit
+term). This is a hit-index bound (weaker than the sharp
+sqbound_30 `Phi = (sqrt (sqrt m) + 1)^4`); its role is to
+validate the least-prescription route end-to-end on a
+named family. Clock verdicts are D5 of the record. -/
+
+theorem cf4_hit_least_bound (a m : Nat) :
+    ∃ t', m ≤ t'
+      ∧ t' ≤ (31 * ((Nat.sqrt (Nat.sqrt m) + 1) ^ 4) + 2) ^ 16
+      ∧ eVal cf4 (Nat.pair a t') = 0 := by
+  obtain ⟨V, hmV, hVle, hV1, hV2, -⟩ := exists_first_fourth_power m
+  have hzV : eVal cf4 (Nat.pair a V) = 0 :=
+    (eVal_cf4_pair_eq_zero_iff a V).mpr ⟨hV1, hV2⟩
+  obtain ⟨t', -, -, -, ht1, ht2, hz1', -⟩ :=
+    pair_hit_least_prescription hmV hzV hzV (cf1 := cf4) (cf2 := cf4)
+  have hlen : (pathsLE (max (coordDepth cf4) (coordDepth cf4) + 1)).length
+      = 31 := by decide
+  have hb1 : t' ≤ (31 * V + 2) ^ 16 := by
+    rw [hlen] at ht2
+    simpa using ht2
+  exact ⟨t', ht1,
+    le_trans hb1 (Nat.pow_le_pow_left (by omega) 16), hz1'⟩
+
+#print axioms cf4_hit_least_bound
+
 end SquaredBoundShadow
