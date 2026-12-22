@@ -1071,3 +1071,37 @@ and none of them reopens a landed persistence verdict.
 
 P VS NP: OPEN. NO CIRCUIT LOWER BOUND. THE KERNEL IS THE ARBITER.
 
+## PREP (added 2026-12-22, loop_synthesis_prep_02): branch-ready fills, NOT YET VERDICTS
+
+Status: PRE-DRAFTED ONLY, as for P0-P3 above. A1 and A2 are OPEN at
+HEAD d13ed57a (verified in loop_synthesis_prep_02 section 1:
+sqbound_31 UNKNOWN both clocks; collapse_32 general bound NOT
+proved; no sqbound_32 or collapse_33 landed at finish check). No
+placeholder below is asserted; fills for unlanded results stay
+conditional until the section 4 triggers in loop_synthesis_prep_02
+land and protocol P2 passes in full.
+
+Branch fills (exact text in loop_synthesis_prep_02 section 2):
+F-SQ-COND substitutes for {{SQUARED_THEOREM}} in PP/PS while A1 is
+open (pair_hit_fresh_of_prescribed tower(B) Phi_pair conditional on
+a consistent phi, plus unconditional pure-head Phi=m / Phi1(m), cf4
+and disjoint cases); F-SQ-SAT in SP/SS only after trigger T-SQ-SAT.
+F-PROD-COND substitutes for {{PRODUCT_THEOREM}} in PP/SP while A2 is
+open (EnvPrec3 uniformity, precSatCode d0=2, stopSumB_le banked;
+Env5sharp2_prec_le_EnvPrec3 NOT landed, 0 hits at HEAD); F-PROD-SAT
+in PS/SS only after trigger T-PROD-SAT. {{MINSET}} fills with
+F-MIN6 (6 slots: constant, input-generic, code-separation,
+both-class, consumed, TM2-steps) iff PP or SS lands at both-class
+grade per the clock_grouping_coverage guard quoted in
+loop_synthesis_prep_02 section 2.5, else F-MIN7 (7 slots with
+linear-both and product-both separate, product named separator).
+
+P2 baselines at HEAD d13ed57a and landing triggers T-SQ-GAP,
+T-SQ-SAT, T-PROD-GAP, T-PROD-SAT are measured and named in
+loop_synthesis_prep_02 sections 3-4 (incl. the BothCollapseShadow
+native baseline correction to P2 step 3). The four branch
+paragraphs with fills substituted are in loop_synthesis_prep_02
+section 2.6. Nothing in this PREP section upgrades any claim.
+
+P VS NP: OPEN. NO CIRCUIT LOWER BOUND. THE KERNEL IS THE ARBITER.
+
