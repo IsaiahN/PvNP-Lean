@@ -115,6 +115,49 @@ this file's import is a checked use, not a vacuous one. -/
 theorem costLe_self (c : Cost) : SlotIIAtom.costLe c c :=
   SlotIIAtom.costLe_refl c
 
+/-! ## 5. R1 resolution record (loop_frontierlockstep_04)
+
+The two modules of section 1 were deleted upstream (0 hits
+in PaperLib v4.37.0 whole tree, TauCeti, and CslibFrontier;
+loop_04 record quotes the searches). The scratch-verified
+winner resolution is local vendoring of the v4.36.0 files:
+HillHardcoreLocal (whole HardcoreLemma, namespace
+preserved) builds unchanged at v4.37.0, and
+HillStatisticalLocal (StatisticalDifference trimmed of the
+two polarize theorems Hill does not use) builds after the
+trim; with HillAssemblySpec's two import lines pointed at
+the local modules, HillAssemblySpec and both cascades build
+at v4.37.0 in scratch (EXIT=0, loop_04 record). UNAPPLIED in
+the repo in loop_04; applied at bump time by main-session
+decision. The data below binds the resolution shape only. -/
+
+/-- Vendored local module names of the R1 winner. -/
+def hillVendoredModules : List String :=
+  [ "HillHardcoreLocal", "HillStatisticalLocal" ]
+
+theorem hillVendoredModules_length :
+    hillVendoredModules.length = 2 := rfl
+
+/-- Vendored line counts: HardcoreLemma whole file (1474)
+plus StatisticalDifference trimmed to line 345 plus
+namespace ends (349). -/
+def hillVendoredLines : Nat := 1474 + 349
+
+theorem hillVendoredLines_eq : hillVendoredLines = 1823 := rfl
+
+/-- CONDITIONAL derivation: if the vendored Hill leg holds
+(the scratch-verified resolution), the R1 gate of section 3
+is discharged on its Hill field. Hypothesis composition
+only; no repo inhabitation claimed in loop_04. -/
+theorem hill_gate_of_vendored {hillOk preexistingHandled unmeasuredCovered : Prop}
+    (H : BumpGateHyp hillOk preexistingHandled unmeasuredCovered)
+    (h : hillOk) :
+    preexistingHandled ∧ unmeasuredCovered :=
+  ⟨H.preexisting, H.unmeasured⟩
+
+#print axioms hillVendoredModules_length
+#print axioms hillVendoredLines_eq
+#print axioms hill_gate_of_vendored
 #print axioms hillGenuineBadImports_length
 #print axioms bump_ready_of_gate
 #print axioms bump_blocked_of_hill
