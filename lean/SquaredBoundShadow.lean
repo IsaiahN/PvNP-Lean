@@ -10522,6 +10522,220 @@ theorem depPV2f_and_depThroughPVf_mono : ∀ fuel : Nat,
         intro hh
         simp [depThroughPVf] at hh
 
+/-- Determination for the refined dependency predicate
+(mutual, by fuel induction; the through part by induction
+on the outer code at each fuel step, comp case via the
+f-induction hypothesis at the same fuel — the comp-through
+push preserves total weight, so symmetric bounds
+`wgt + compCount` close). Bounds:
+`wgt g + compCount g + |q| <= fuel` resp.
+`wgt f + wgt h + compCount f + compCount h + |q| + 1 <= fuel`. -/
+theorem depPV2f_and_depThroughPVf_determined : ∀ fuel : Nat,
+    (∀ (g : OCode) (q : List Bool) (z1 z2 : Nat),
+      wgt g + compCount g + q.length ≤ fuel → straightB g = true →
+      (∀ p, depPV2f fuel g q p = true → pathVal p z1 = pathVal p z2) →
+      pathVal q (eVal g z1) = pathVal q (eVal g z2)) ∧
+    (∀ (q : List Bool) (f h : OCode) (z1 z2 : Nat),
+      wgt f + wgt h + compCount f + compCount h + q.length + 1
+        ≤ fuel →
+      straightB f = true → straightB h = true →
+      (∀ p, depThroughPVf fuel q f h p = true →
+        pathVal p z1 = pathVal p z2) →
+      pathVal q (eVal f (eVal h z1))
+        = pathVal q (eVal f (eVal h z2))) := by
+  intro fuel
+  induction fuel with
+  | zero =>
+    constructor
+    · intro g q z1 z2 hb _ _
+      exfalso
+      have h1 := wgt_pos g
+      omega
+    · intro q f h z1 z2 hb _ _ _
+      exfalso
+      have h1 := wgt_pos f
+      omega
+  | succ fuel ih =>
+    obtain ⟨ih1, ih2⟩ := ih
+    constructor
+    · intro g q z1 z2 hb hst hpaths
+      cases g with
+      | zero => simp [eVal]
+      | query => simp [eVal]
+      | succ =>
+        cases q with
+        | nil =>
+          have hz : z1 = z2 := hpaths [] (by simp [depPV2f])
+          show z1 + 1 = z2 + 1
+          rw [hz]
+        | cons b q' =>
+          have hf : z1.unpair.1 = z2.unpair.1 :=
+            hpaths [true] (by simp [depPV2f])
+          have hs : z1.unpair.2 = z2.unpair.2 :=
+            hpaths [false] (by simp [depPV2f])
+          have hz : z1 = z2 := by
+            calc z1 = Nat.pair z1.unpair.1 z1.unpair.2 :=
+                  (Nat.pair_unpair _).symm
+              _ = Nat.pair z2.unpair.1 z2.unpair.2 := by rw [hf, hs]
+              _ = z2 := Nat.pair_unpair _
+          show pathVal (b :: q') (z1 + 1) = pathVal (b :: q') (z2 + 1)
+          rw [hz]
+      | left =>
+        exact hpaths (true :: q) (by simp [depPV2f])
+      | right =>
+        exact hpaths (false :: q) (by simp [depPV2f])
+      | pair f h =>
+        simp only [straightB, Bool.and_eq_true] at hst
+        cases q with
+        | nil =>
+          have e1 := ih1 f [] z1 z2 (by
+            simp only [wgt, compCount, List.length_nil] at hb ⊢; omega)
+            hst.1 (fun p hp => hpaths p (by simp [depPV2f, hp]))
+          have e2 := ih1 h [] z1 z2 (by
+            simp only [wgt, compCount, List.length_nil] at hb ⊢; omega)
+            hst.2 (fun p hp => hpaths p (by simp [depPV2f, hp]))
+          have e1' : eVal f z1 = eVal f z2 := e1
+          have e2' : eVal h z1 = eVal h z2 := e2
+          simp only [eVal, pathVal]
+          rw [e1', e2']
+        | cons b q' =>
+          cases b with
+          | false =>
+            simp only [eVal, pathVal, Nat.unpair_pair]
+            exact ih1 h q' z1 z2 (by
+              simp only [wgt, compCount, List.length_cons] at hb ⊢; omega)
+              hst.2 (fun p hp => hpaths p (by
+                simp only [depPV2f]; exact hp))
+          | true =>
+            simp only [eVal, pathVal, Nat.unpair_pair]
+            exact ih1 f q' z1 z2 (by
+              simp only [wgt, compCount, List.length_cons] at hb ⊢; omega)
+              hst.1 (fun p hp => hpaths p (by
+                simp only [depPV2f]; exact hp))
+      | comp f h =>
+        simp only [straightB, Bool.and_eq_true] at hst
+        exact ih2 q f h z1 z2 (by
+          simp only [wgt, compCount] at hb ⊢; omega)
+          hst.1 hst.2 (fun p hp => hpaths p (by
+            simp only [depPV2f]; exact hp))
+      | prec f h => simp [straightB] at hst
+      | rfind' f => simp [straightB] at hst
+    · intro q f h z1 z2
+      induction f generalizing q h with
+      | zero =>
+        intro _ _ _ _
+        simp [eVal]
+      | succ =>
+        intro hb _ hsth hpaths
+        cases q with
+        | nil =>
+          have he := ih1 h [] z1 z2 (by
+            simp only [wgt, compCount, List.length_nil] at hb ⊢; omega) hsth
+            (fun p hp => hpaths p (by
+              simp only [depThroughPVf]; exact hp))
+          have he' : eVal h z1 = eVal h z2 := he
+          show eVal h z1 + 1 = eVal h z2 + 1
+          rw [he']
+        | cons b q' =>
+          have ht : (eVal h z1).unpair.1 = (eVal h z2).unpair.1 :=
+            ih1 h [true] z1 z2 (by
+              simp only [wgt, compCount, List.length_cons, List.length_nil]
+                at hb ⊢; omega) hsth
+              (fun p hp => hpaths p (by
+                simp [depThroughPVf, hp]))
+          have hs : (eVal h z1).unpair.2 = (eVal h z2).unpair.2 :=
+            ih1 h [false] z1 z2 (by
+              simp only [wgt, compCount, List.length_cons, List.length_nil]
+                at hb ⊢; omega) hsth
+              (fun p hp => hpaths p (by
+                simp [depThroughPVf, hp]))
+          have hw : eVal h z1 = eVal h z2 := by
+            calc eVal h z1
+                = Nat.pair (eVal h z1).unpair.1 (eVal h z1).unpair.2 :=
+                  (Nat.pair_unpair _).symm
+              _ = Nat.pair (eVal h z2).unpair.1 (eVal h z2).unpair.2 := by
+                  rw [ht, hs]
+              _ = eVal h z2 := Nat.pair_unpair _
+          show pathVal (b :: q') (eVal h z1 + 1)
+            = pathVal (b :: q') (eVal h z2 + 1)
+          rw [hw]
+      | left =>
+        intro hb _ hsth hpaths
+        exact ih1 h (true :: q) z1 z2 (by
+          simp only [wgt, compCount, List.length_cons] at hb ⊢; omega) hsth
+          (fun p hp => hpaths p (by
+            simp only [depThroughPVf]; exact hp))
+      | right =>
+        intro hb _ hsth hpaths
+        exact ih1 h (false :: q) z1 z2 (by
+          simp only [wgt, compCount, List.length_cons] at hb ⊢; omega) hsth
+          (fun p hp => hpaths p (by
+            simp only [depThroughPVf]; exact hp))
+      | query =>
+        intro _ _ _ _
+        simp [eVal]
+      | pair f1 f2 ihf1 ihf2 =>
+        intro hb hstf hsth hpaths
+        simp only [straightB, Bool.and_eq_true] at hstf
+        cases q with
+        | nil =>
+          have e1 := ih2 [] f1 h z1 z2 (by
+            simp only [wgt, compCount, List.length_nil] at hb ⊢; omega)
+            hstf.1 hsth
+            (fun p hp => hpaths p (by
+              simp [depThroughPVf, hp]))
+          have e2 := ih2 [] f2 h z1 z2 (by
+            simp only [wgt, compCount, List.length_nil] at hb ⊢; omega)
+            hstf.2 hsth
+            (fun p hp => hpaths p (by
+              simp [depThroughPVf, hp]))
+          have e1' : eVal f1 (eVal h z1) = eVal f1 (eVal h z2) := e1
+          have e2' : eVal f2 (eVal h z1) = eVal f2 (eVal h z2) := e2
+          simp only [eVal, pathVal]
+          rw [e1', e2']
+        | cons b q' =>
+          cases b with
+          | false =>
+            simp only [eVal, pathVal, Nat.unpair_pair]
+            exact ih2 q' f2 h z1 z2 (by
+              simp only [wgt, compCount, List.length_cons] at hb ⊢; omega)
+              hstf.2 hsth (fun p hp => hpaths p (by
+                simp only [depThroughPVf]; exact hp))
+          | true =>
+            simp only [eVal, pathVal, Nat.unpair_pair]
+            exact ih2 q' f1 h z1 z2 (by
+              simp only [wgt, compCount, List.length_cons] at hb ⊢; omega)
+              hstf.1 hsth (fun p hp => hpaths p (by
+                simp only [depThroughPVf]; exact hp))
+      | comp f1 f2 ihf1 ihf2 =>
+        intro hb hstf hsth hpaths
+        simp only [straightB, Bool.and_eq_true] at hstf
+        have hf2st : straightB f2 = true := hstf.2
+        have hcompst : straightB (.comp f2 h) = true := by
+          simp [straightB, hf2st, hsth]
+        exact ihf1 q (.comp f2 h) (by
+          simp only [wgt, compCount] at hb ⊢; omega) hstf.1 hcompst
+          (fun p hp => hpaths p (by
+            simp only [depThroughPVf]; exact hp))
+      | prec f1 f2 _ _ =>
+        intro _ hstf _ _
+        simp [straightB] at hstf
+      | rfind' f _ =>
+        intro _ hstf _ _
+        simp [straightB] at hstf
+
+/-- `depB2` determination: equal depB2 coordinates imply
+equal empty values (straight codes). -/
+theorem eVal_determined_depB2 {cf : OCode} (hst : straightB cf = true)
+    (z1 z2 : Nat)
+    (h : ∀ p, depB2 cf p = true → pathVal p z1 = pathVal p z2) :
+    eVal cf z1 = eVal cf z2 :=
+  (depPV2f_and_depThroughPVf_determined (wgt cf + compCount cf)).1
+    cf [] z1 z2 le_rfl hst h
+
+#print axioms depPV2f_and_depThroughPVf_determined
+#print axioms eVal_determined_depB2
+
 #print axioms depB2_comp_right_right
 #print axioms depB2_comp_left_comp_right_right
 
