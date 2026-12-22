@@ -6506,6 +6506,199 @@ theorem tmCost_empty_le_PhiAssembly (F : Nat) (c : OCode) (x : Nat) :
     simp [tmCost, he]
     exact h1
 
+/-! ## Closed-form bound for PhiAssembly (loop_clockfreephi_08): envelope + bound
+
+`PhiAssemblyEnv F c x` is a recursive input envelope dominating
+every input at which a sub-bound is evaluated in the PhiAssembly
+/ PhiP unfoldings (comp: the cf envelope `max x (vBoundU F cg x)`;
+prec: cg inputs `pair fst (pair j (out0Val ..))` with
+`j <= snd - 1` and `out0Val <= max (pair fst j) (vBoundU F (.prec cf cg) (pair fst j))`,
+`vBoundU` at a prec head being input-independent; rfind': visited
+inputs `pair fst (snd + k)`, `k <= stopIdx <= sqrt F`).
+`PhiAssemblyBound F c x = codeSize c * 3^F *
+(sqrt (Env F c x) + 3)^(rank c + 1) * 3^(rank c)` is the
+closed form; the `3^F` factor absorbs the prec prev-fuel term
+(three groups each <= Bound/3 at a prec node), the
+`(sqrt Env + 3)^(rank + 1)` factor absorbs the prec copy/sum
+counts and the rfind' stopIdx count. -/
+
+/-- Recursive envelope dominating all subcall inputs. -/
+def PhiAssemblyEnv : Nat → OCode → Nat → Nat
+  | F, .zero, x => max F x
+  | F, .succ, x => max F x
+  | F, .left, x => max F x
+  | F, .right, x => max F x
+  | F, .query, x => max F x
+  | F, .pair cf cg, x =>
+      max (PhiAssemblyEnv F cf x) (PhiAssemblyEnv F cg x)
+  | F, .comp cf cg, x =>
+      max (PhiAssemblyEnv F cg x)
+        (PhiAssemblyEnv F cf (max x (vBoundU F cg x)))
+  | F, .prec cf cg, x =>
+      max (max F x)
+        (max (PhiAssemblyEnv F cf x)
+          (PhiAssemblyEnv F cg
+            (Nat.pair x
+              (Nat.pair x
+                (max (Nat.pair x x)
+                  (max (vBoundU F cf F) (vBoundU F cg F)))))))
+  | F, .rfind' cf, x =>
+      max F (PhiAssemblyEnv F cf (Nat.pair x (x + Nat.sqrt F)))
+
+/-- The closed-form bound for PhiAssembly (and for PhiP). -/
+def PhiAssemblyBound (F : Nat) (c : OCode) (x : Nat) : Nat :=
+  codeSize c * 3 ^ F * (Nat.sqrt (PhiAssemblyEnv F c x) + 3) ^ (rank c + 1)
+    * 3 ^ (rank c)
+
+theorem fst_le_self (x : Nat) : x.unpair.1 ≤ x := by
+  have h := le_fst_pair x.unpair.1 x.unpair.2
+  rwa [Nat.pair_unpair] at h
+
+theorem snd_le_self (x : Nat) : x.unpair.2 ≤ x := by
+  have h := le_snd_pair x.unpair.1 x.unpair.2
+  rwa [Nat.pair_unpair] at h
+
+theorem PhiAssemblyEnv_mono : ∀ (F G : Nat), F ≤ G →
+    ∀ (c : OCode) (x y : Nat), x ≤ y →
+    PhiAssemblyEnv F c x ≤ PhiAssemblyEnv G c y := by
+  intro F G hFG c
+  induction c with
+  | zero =>
+    intro x y hxy
+    simp only [PhiAssemblyEnv]
+    exact max_le_max hFG hxy
+  | succ =>
+    intro x y hxy
+    simp only [PhiAssemblyEnv]
+    exact max_le_max hFG hxy
+  | left =>
+    intro x y hxy
+    simp only [PhiAssemblyEnv]
+    exact max_le_max hFG hxy
+  | right =>
+    intro x y hxy
+    simp only [PhiAssemblyEnv]
+    exact max_le_max hFG hxy
+  | query =>
+    intro x y hxy
+    simp only [PhiAssemblyEnv]
+    exact max_le_max hFG hxy
+  | pair cf cg ihf ihg =>
+    intro x y hxy
+    simp only [PhiAssemblyEnv]
+    exact max_le_max (ihf x y hxy) (ihg x y hxy)
+  | comp cf cg ihf ihg =>
+    intro x y hxy
+    simp only [PhiAssemblyEnv]
+    refine max_le_max (ihg x y hxy) (ihf _ _ ?_)
+    exact max_le_max hxy
+      (le_trans (vBoundU_mono_F hFG cg x) (vBoundU_mono G cg hxy))
+  | prec cf cg ihf ihg =>
+    intro x y hxy
+    simp only [PhiAssemblyEnv]
+    refine max_le_max (max_le_max hFG hxy) (max_le_max (ihf x y hxy) (ihg _ _ ?_))
+    exact pair_mono_local hxy
+      (pair_mono_local hxy
+        (max_le_max (pair_mono_local hxy hxy)
+          (max_le_max (le_trans (vBoundU_mono_F hFG cf F) (vBoundU_mono G cf hFG))
+            (le_trans (vBoundU_mono_F hFG cg F) (vBoundU_mono G cg hFG)))))
+  | rfind' cf ihf =>
+    intro x y hxy
+    simp only [PhiAssemblyEnv]
+    exact max_le_max hFG
+      (ihf _ _ (pair_mono_local hxy
+        (Nat.add_le_add hxy (Nat.sqrt_le_sqrt hFG))))
+
+theorem le_PhiAssemblyEnv : ∀ (F : Nat) (c : OCode) (x : Nat),
+    max F x ≤ PhiAssemblyEnv F c x := by
+  intro F c
+  induction c with
+  | zero => intro x; exact le_rfl
+  | succ => intro x; exact le_rfl
+  | left => intro x; exact le_rfl
+  | right => intro x; exact le_rfl
+  | query => intro x; exact le_rfl
+  | pair cf cg ihf ihg =>
+    intro x
+    simp only [PhiAssemblyEnv]
+    exact le_trans (ihf x) (Nat.le_max_left _ _)
+  | comp cf cg ihf ihg =>
+    intro x
+    simp only [PhiAssemblyEnv]
+    exact le_trans (ihg x) (Nat.le_max_left _ _)
+  | prec cf cg _ _ =>
+    intro x
+    simp only [PhiAssemblyEnv]
+    exact Nat.le_max_left _ _
+  | rfind' cf ihf =>
+    intro x
+    simp only [PhiAssemblyEnv]
+    refine max_le_max le_rfl ?_
+    exact le_trans (le_fst_pair x _) (le_trans (Nat.le_max_right _ _) (ihf _))
+
+theorem pow3_le_of_le {a b : Nat} (h : a ≤ b) : 3 ^ a ≤ 3 ^ b :=
+  Nat.pow_le_pow_right (by norm_num) h
+
+theorem sqrt_add3_pow_le {a b m n : Nat} (hab : a ≤ b) (hmn : m ≤ n) :
+    (Nat.sqrt a + 3) ^ m ≤ (Nat.sqrt b + 3) ^ n :=
+  le_trans (Nat.pow_le_pow_left
+    (Nat.add_le_add_right (Nat.sqrt_le_sqrt hab) 3) m)
+    (Nat.pow_le_pow_right (by omega) hmn)
+
+theorem PhiAssemblyBound_mono {F G : Nat} (hFG : F ≤ G)
+    {c : OCode} {x y : Nat} (hxy : x ≤ y) :
+    PhiAssemblyBound F c x ≤ PhiAssemblyBound G c y := by
+  unfold PhiAssemblyBound
+  exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul le_rfl
+    (pow3_le_of_le hFG))
+    (sqrt_add3_pow_le (PhiAssemblyEnv_mono F G hFG c x y hxy) le_rfl))
+    le_rfl
+
+/-- Sub-code bound dominated by the parent bound (same fuel). -/
+theorem PhiAssemblyBound_le_parent {F : Nat} {c d : OCode} {z x : Nat}
+    (hsize : codeSize c ≤ codeSize d)
+    (henv : PhiAssemblyEnv F c z ≤ PhiAssemblyEnv F d x)
+    (hrank : rank c ≤ rank d) :
+    PhiAssemblyBound F c z ≤ PhiAssemblyBound F d x := by
+  unfold PhiAssemblyBound
+  exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul hsize le_rfl)
+    (sqrt_add3_pow_le henv (Nat.add_le_add_right hrank 1)))
+    (pow3_le_of_le hrank)
+
+/-- Sub-code bound with the parent envelope but own size/rank. -/
+theorem PhiAssemblyBound_le_loose {F : Nat} {c d : OCode} {z x : Nat}
+    (henv : PhiAssemblyEnv F c z ≤ PhiAssemblyEnv F d x) :
+    PhiAssemblyBound F c z
+      ≤ codeSize c * 3 ^ F
+        * (Nat.sqrt (PhiAssemblyEnv F d x) + 3) ^ (rank c + 1)
+        * 3 ^ (rank c) := by
+  unfold PhiAssemblyBound
+  exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul le_rfl le_rfl)
+    (sqrt_add3_pow_le henv le_rfl)) le_rfl
+
+/-- One fuel step buys a factor 3 (prec prev-fuel term). -/
+theorem three_mul_PhiAssemblyBound_le_succ {F : Nat} {c : OCode}
+    {z x : Nat}
+    (henv : PhiAssemblyEnv F c z ≤ PhiAssemblyEnv (F + 1) c x) :
+    3 * PhiAssemblyBound F c z ≤ PhiAssemblyBound (F + 1) c x := by
+  unfold PhiAssemblyBound
+  calc 3 * (codeSize c * 3 ^ F
+        * (Nat.sqrt (PhiAssemblyEnv F c z) + 3) ^ (rank c + 1)
+        * 3 ^ (rank c))
+      = codeSize c * 3 ^ (F + 1)
+        * (Nat.sqrt (PhiAssemblyEnv F c z) + 3) ^ (rank c + 1)
+        * 3 ^ (rank c) := by rw [pow_succ]; ring
+    _ ≤ codeSize c * 3 ^ (F + 1)
+        * (Nat.sqrt (PhiAssemblyEnv (F + 1) c x) + 3) ^ (rank c + 1)
+        * 3 ^ (rank c) :=
+      Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul le_rfl le_rfl)
+        (sqrt_add3_pow_le henv le_rfl)) le_rfl
+
+#print axioms vBoundU_mono_F
+#print axioms PhiAssemblyEnv_mono
+#print axioms le_PhiAssemblyEnv
+#print axioms three_mul_PhiAssemblyBound_le_succ
+
 #print axioms eval_empty_le_PhiAssembly
 #print axioms tmCost_empty_le_PhiAssembly
 
