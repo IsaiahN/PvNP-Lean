@@ -12686,4 +12686,104 @@ theorem singleton_hit_fresh_instance {a m t0 : Nat} (hm0 : m ≤ t0)
 #print axioms cf4_hit_fresh_instance
 #print axioms singleton_hit_fresh_instance
 
+/-! ## Least consistent prescription: descent termination (sqbound_32 S1)
+
+ZOOM prescription-existence stratum. Given a simultaneous
+hit `t0 >= m`, the assignments `phi p = pathVal p t0` is a
+consistent prescription (depth `D`) whose rebuilt index
+is `t0` itself. Block descent over essential coordinates
+is formalised as well-ordering on the measure
+`presMeasure D phi = sum of phi over pathsLE D`: the set
+of admissible prescriptions (consistent, `phi [] >= m`,
+both values zero at the rebuilt index `buildCoord D phi`)
+is nonempty, hence has a least-measure element
+(`exists_least_presAdm`, via `Nat.find`). The measure
+bounds every prescribed coordinate (`le_presMeasure`),
+and the given hit's measure is at most
+`(pathsLE D).length * t0` (`presMeasure_le_of_point`).
+The least prescription is thus a consistent solution of
+both zeroEq systems (in rebuilt-index form) with all
+values `<= presMeasure`; bounding that measure in
+`(a,m,code)` — uniformly over the given hit — is the
+remaining exact term (D4). -/
+
+def presAdm (cf1 cf2 : OCode) (a m D : Nat) (phi : List Bool → Nat) : Prop :=
+  coordConsistent D phi ∧ m ≤ phi []
+    ∧ eVal cf1 (Nat.pair a (buildCoord D phi)) = 0
+    ∧ eVal cf2 (Nat.pair a (buildCoord D phi)) = 0
+
+def presMeasure (D : Nat) (phi : List Bool → Nat) : Nat :=
+  ((pathsLE D).map phi).sum
+
+theorem le_map_sum_aux : ∀ (l : List (List Bool)) (f : List Bool → Nat)
+    (p : List Bool), p ∈ l → f p ≤ (l.map f).sum := by
+  intro l
+  induction l with
+  | nil =>
+    intro f p hp
+    simp at hp
+  | cons q l ih =>
+    intro f p hp
+    simp only [List.map_cons, List.sum_cons]
+    cases List.mem_cons.mp hp with
+    | inl h =>
+      rw [← h]
+      omega
+    | inr h =>
+      have hle := ih f p h
+      omega
+
+theorem le_presMeasure_of_mem {D : Nat} {phi : List Bool → Nat}
+    {p : List Bool} (hp : p ∈ pathsLE D) :
+    phi p ≤ presMeasure D phi :=
+  le_map_sum_aux (pathsLE D) phi p hp
+
+theorem presMeasure_le_of_point (D t0 : Nat) :
+    presMeasure D (fun p => pathVal p t0)
+      ≤ (pathsLE D).length * t0 := by
+  have hgen : ∀ (l : List (List Bool)) (f : List Bool → Nat) (B : Nat),
+      (∀ p ∈ l, f p ≤ B) → (l.map f).sum ≤ l.length * B := by
+    intro l
+    induction l with
+    | nil => intro f B _; simp
+    | cons q l ih =>
+      intro f B hB
+      simp only [List.map_cons, List.sum_cons, List.length_cons]
+      have h1 := ih f B (fun p hp => hB p (List.mem_cons_of_mem q hp))
+      have h2 := hB q (by simp)
+      calc f q + (l.map f).sum ≤ B + l.length * B :=
+            Nat.add_le_add h2 h1
+        _ = (l.length + 1) * B := by ring
+  exact hgen (pathsLE D) _ t0 (fun p _ => pathVal_le p t0)
+
+/-- Descent termination: a least-measure admissible
+prescription exists whenever a simultaneous hit
+`t0 >= m` is given. -/
+theorem exists_least_presAdm {cf1 cf2 : OCode} {a m D t0 : Nat}
+    (hm : m ≤ t0)
+    (hz1 : eVal cf1 (Nat.pair a t0) = 0)
+    (hz2 : eVal cf2 (Nat.pair a t0) = 0) :
+    ∃ phi, presAdm cf1 cf2 a m D phi
+      ∧ ∀ phi', presAdm cf1 cf2 a m D phi' →
+        presMeasure D phi ≤ presMeasure D phi' := by
+  classical
+  have hbuild : buildCoord D (fun p => pathVal p t0) = t0 := by
+    have h := buildCoord_spec D (fun p => pathVal p t0)
+      (pathVal_consistent_point t0 D) [] (by simp)
+    simpa [pathVal] using h
+  have hadm0 : presAdm cf1 cf2 a m D (fun p => pathVal p t0) :=
+    ⟨pathVal_consistent_point t0 D, hm, by rw [hbuild]; exact hz1,
+     by rw [hbuild]; exact hz2⟩
+  have hex : ∃ n, ∃ phi, presAdm cf1 cf2 a m D phi
+      ∧ presMeasure D phi = n :=
+    ⟨presMeasure D _, _, hadm0, rfl⟩
+  obtain ⟨phi, hadm, hmeas⟩ := Nat.find_spec hex
+  refine ⟨phi, hadm, fun phi' hadm' => ?_⟩
+  have hle := Nat.find_min' hex (m := presMeasure D phi')
+    ⟨phi', hadm', rfl⟩
+  omega
+
+#print axioms exists_least_presAdm
+#print axioms presMeasure_le_of_point
+
 end SquaredBoundShadow
