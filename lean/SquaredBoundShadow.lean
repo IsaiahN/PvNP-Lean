@@ -9472,4 +9472,298 @@ theorem pathVal_le : ∀ (p : List Bool) (z : Nat), pathVal p z ≤ z := by
 #print axioms depB_length_le
 #print axioms pathVal_le
 
+/-! ## Coordinate-tree prescription (sqbound_20)
+
+`buildCoord d F` builds the value whose depth-`d` coordinate
+tree is prescribed by `F` (children of node `p` are
+`p++[true]`, `p++[false]`). `coordConsistent d F` is the
+tree-consistency of the assignment; `pathVal · z` is
+consistent for every `z` (`pathVal_consistent_point`, via
+`pathVal_append`). `buildCoord_spec`: under consistency,
+`pathVal q (buildCoord d F) = F q` for `|q|<=d`.
+`buildCoord_spec_ne`: the same for nonempty paths under
+consistency only at nonempty nodes (root value free — the
+form used by the preservation theorem below).
+`buildCoord_add_one_le`: tower bound from frontier values. -/
+
+def buildCoord : Nat → (List Bool → Nat) → Nat
+  | 0, F => F []
+  | d + 1, F =>
+      Nat.pair (buildCoord d (fun q => F (true :: q)))
+        (buildCoord d (fun q => F (false :: q)))
+
+def coordConsistent (d : Nat) (F : List Bool → Nat) : Prop :=
+  ∀ p, p.length < d →
+    F p = Nat.pair (F (p ++ [true])) (F (p ++ [false]))
+
+theorem pathVal_append : ∀ (p : List Bool) (b : Bool) (z : Nat),
+    pathVal (p ++ [b]) z = pathVal [b] (pathVal p z) := by
+  intro p
+  induction p with
+  | nil => intro b z; cases b <;> rfl
+  | cons c p ih =>
+    intro b z
+    cases b <;> cases c <;> simp [pathVal, ih]
+
+theorem pathVal_consistent_point (z : Nat) (d : Nat) :
+    coordConsistent d (fun p => pathVal p z) := by
+  intro p _
+  have h1 : pathVal (p ++ [true]) z = (pathVal p z).unpair.1 :=
+    pathVal_append p true z
+  have h2 : pathVal (p ++ [false]) z = (pathVal p z).unpair.2 :=
+    pathVal_append p false z
+  calc pathVal p z
+      = Nat.pair (pathVal p z).unpair.1 (pathVal p z).unpair.2 :=
+        (Nat.pair_unpair _).symm
+    _ = Nat.pair (pathVal (p ++ [true]) z) (pathVal (p ++ [false]) z) := by
+        rw [h1, h2]
+
+theorem buildCoord_spec : ∀ (d : Nat) (F : List Bool → Nat),
+    coordConsistent d F → ∀ q, q.length ≤ d →
+      pathVal q (buildCoord d F) = F q := by
+  intro d
+  induction d with
+  | zero =>
+    intro F _ q hq
+    cases q with
+    | nil => rfl
+    | cons b r => simp at hq
+  | succ d ih =>
+    intro F hc q hq
+    have hcons_t : coordConsistent d (fun q => F (true :: q)) :=
+      fun p hp => hc (true :: p) (by
+        simp only [List.length_cons]; omega)
+    have hcons_f : coordConsistent d (fun q => F (false :: q)) :=
+      fun p hp => hc (false :: p) (by
+        simp only [List.length_cons]; omega)
+    cases q with
+    | nil =>
+      have ht : buildCoord d (fun q => F (true :: q)) = F [true] :=
+        ih _ hcons_t [] (Nat.zero_le _)
+      have hf : buildCoord d (fun q => F (false :: q)) = F [false] :=
+        ih _ hcons_f [] (Nat.zero_le _)
+      show buildCoord (d + 1) F = F []
+      simp only [buildCoord]
+      rw [ht, hf]
+      exact (hc [] (by simp)).symm
+    | cons b q' =>
+      cases b with
+      | false =>
+        simp only [buildCoord, pathVal, Nat.unpair_pair]
+        exact ih _ hcons_f q' (by
+          simp only [List.length_cons] at hq; omega)
+      | true =>
+        simp only [buildCoord, pathVal, Nat.unpair_pair]
+        exact ih _ hcons_t q' (by
+          simp only [List.length_cons] at hq; omega)
+
+theorem buildCoord_spec_ne : ∀ (d : Nat) (F : List Bool → Nat),
+    (∀ p, 0 < p.length → p.length < d →
+      F p = Nat.pair (F (p ++ [true])) (F (p ++ [false]))) →
+    ∀ q, 0 < q.length → q.length ≤ d →
+      pathVal q (buildCoord d F) = F q := by
+  intro d
+  induction d with
+  | zero =>
+    intro F _ q h0 hq
+    exfalso
+    omega
+  | succ d ih =>
+    intro F hc q h0 hq
+    cases q with
+    | nil => simp at h0
+    | cons b q' =>
+      cases b with
+      | false =>
+        simp only [buildCoord, pathVal, Nat.unpair_pair]
+        cases q' with
+        | nil =>
+          have hcons : coordConsistent d (fun q => F (false :: q)) :=
+            fun p hp => hc (false :: p) (by simp) (by
+              simp only [List.length_cons]; omega)
+          have hEq : buildCoord d (fun q => F (false :: q)) = F [false] :=
+            buildCoord_spec d _ hcons [] (Nat.zero_le _)
+          exact hEq
+        | cons b2 q'' =>
+          have hcons : ∀ p, 0 < p.length → p.length < d →
+              (fun q => F (false :: q)) p
+                = Nat.pair ((fun q => F (false :: q)) (p ++ [true]))
+                    ((fun q => F (false :: q)) (p ++ [false])) :=
+            fun p hp0 hp => hc (false :: p) (by simp)
+              (by simp only [List.length_cons]; omega)
+          exact ih _ hcons (b2 :: q'') (by simp) (by
+            simp only [List.length_cons] at hq ⊢; omega)
+      | true =>
+        simp only [buildCoord, pathVal, Nat.unpair_pair]
+        cases q' with
+        | nil =>
+          have hcons : coordConsistent d (fun q => F (true :: q)) :=
+            fun p hp => hc (true :: p) (by simp) (by
+              simp only [List.length_cons]; omega)
+          have hEq : buildCoord d (fun q => F (true :: q)) = F [true] :=
+            buildCoord_spec d _ hcons [] (Nat.zero_le _)
+          exact hEq
+        | cons b2 q'' =>
+          have hcons : ∀ p, 0 < p.length → p.length < d →
+              (fun q => F (true :: q)) p
+                = Nat.pair ((fun q => F (true :: q)) (p ++ [true]))
+                    ((fun q => F (true :: q)) (p ++ [false])) :=
+            fun p hp0 hp => hc (true :: p) (by simp)
+              (by simp only [List.length_cons]; omega)
+          exact ih _ hcons (b2 :: q'') (by simp) (by
+            simp only [List.length_cons] at hq ⊢; omega)
+
+theorem buildCoord_add_one_le : ∀ (d : Nat) (F : List Bool → Nat)
+    (M : Nat), (∀ p, p.length ≤ d → F p ≤ M) →
+    buildCoord d F + 1 ≤ (M + 2) ^ (2 ^ d) := by
+  intro d
+  induction d with
+  | zero =>
+    intro F M hM
+    have h0 := hM [] (by simp)
+    show F [] + 1 ≤ (M + 2) ^ (1 : Nat)
+    simp only [pow_one]
+    omega
+  | succ d ih =>
+    intro F M hM
+    have h1 := ih (fun q => F (true :: q)) M (fun p hp =>
+      hM (true :: p) (by simp only [List.length_cons]; omega))
+    have h2 := ih (fun q => F (false :: q)) M (fun p hp =>
+      hM (false :: p) (by simp only [List.length_cons]; omega))
+    have hmax : max (buildCoord d (fun q => F (true :: q)))
+        (buildCoord d (fun q => F (false :: q))) + 1
+        ≤ (M + 2) ^ (2 ^ d) := by omega
+    have hp1 := pair_add_one_le (buildCoord d (fun q => F (true :: q)))
+      (buildCoord d (fun q => F (false :: q)))
+    have hpow : (max (buildCoord d (fun q => F (true :: q)))
+        (buildCoord d (fun q => F (false :: q))) + 1) ^ 2
+        ≤ (M + 2) ^ (2 ^ (d + 1)) := by
+      calc (max (buildCoord d (fun q => F (true :: q)))
+            (buildCoord d (fun q => F (false :: q))) + 1) ^ 2
+          ≤ ((M + 2) ^ (2 ^ d)) ^ 2 := Nat.pow_le_pow_left hmax 2
+        _ = (M + 2) ^ (2 ^ (d + 1)) := by rw [← pow_mul, ← pow_succ]
+    simp only [buildCoord]
+    omega
+
+#print axioms pathVal_consistent_point
+#print axioms buildCoord_spec
+#print axioms buildCoord_spec_ne
+#print axioms buildCoord_add_one_le
+
+/-! ## Root-free preservation (sqbound_20)
+
+Preservation form of compat-realisation: if neither
+component reads the root coordinate `[]` nor the
+second-coordinate root `[false]` (`depB` hypotheses), then
+from a simultaneous hit at `pair a t0` the rebuilt index
+`t' = buildCoord D F'` (`F' p = pathVal p t0` for nonempty
+`p`, `F' [] = m`) is again a simultaneous hit, with
+`t' <= (max m t0 + 2)^(2^D)`, `D = max coordDepth + 1`.
+The bound depends on the given hit `t0` (frontier values
+are `t0`'s coordinates), so this is **not** a `HitBound2`
+`Phi(a,m)`; solving frontier values from the zero equations
+(fresh values, as in `hitBound2_comp_pathCode`) is the
+remaining compat-realisation step for general pairs. -/
+
+theorem pair_preserve_hit_of_rootfree {cf1 cf2 : OCode}
+    (h1 : straightB cf1 = true) (h2 : straightB cf2 = true)
+    (hd1 : depB cf1 [] = false) (hd2 : depB cf2 [] = false)
+    (hd1f : depB cf1 [false] = false) (hd2f : depB cf2 [false] = false)
+    (a m t0 : Nat)
+    (hz1 : eVal cf1 (Nat.pair a t0) = 0)
+    (hz2 : eVal cf2 (Nat.pair a t0) = 0) :
+    ∃ t', eVal cf1 (Nat.pair a t') = 0 ∧ eVal cf2 (Nat.pair a t') = 0
+      ∧ t' ≤ (max m t0 + 2)
+          ^ (2 ^ (max (coordDepth cf1) (coordDepth cf2) + 1)) := by
+  set D := max (coordDepth cf1) (coordDepth cf2) + 1 with hDdef
+  set F' : List Bool → Nat :=
+    fun p => if p = [] then m else pathVal p t0 with hF'def
+  have hF : ∀ p, p ≠ [] → F' p = pathVal p t0 := by
+    intro p hp
+    simp [hF'def, hp]
+  have hcons : ∀ p, 0 < p.length → p.length < D →
+      F' p = Nat.pair (F' (p ++ [true])) (F' (p ++ [false])) := by
+    intro p hp0 hpD
+    have hpne : p ≠ [] := by
+      cases p with
+      | nil => simp at hp0
+      | cons b r => simp
+    rw [hF p hpne, hF (p ++ [true]) (by
+      cases p with
+      | nil => simp at hp0
+      | cons b r => simp),
+      hF (p ++ [false]) (by
+      cases p with
+      | nil => simp at hp0
+      | cons b r => simp)]
+    exact pathVal_consistent_point t0 D p hpD
+  have hspec : ∀ q, 0 < q.length → q.length ≤ D →
+      pathVal q (buildCoord D F') = pathVal q t0 := by
+    intro q hq0 hqD
+    have h := buildCoord_spec_ne D F' hcons q hq0 hqD
+    rw [h]
+    exact hF q (by
+      cases q with
+      | nil => simp at hq0
+      | cons b r => simp)
+  have hdet1 : eVal cf1 (Nat.pair a (buildCoord D F'))
+      = eVal cf1 (Nat.pair a t0) := by
+    apply eVal_determined_depB cf1 h1
+    intro p hp
+    cases p with
+    | nil =>
+      rw [hd1] at hp
+      simp at hp
+    | cons b p' =>
+      cases b with
+      | true =>
+        simp only [pathVal, Nat.unpair_pair]
+      | false =>
+        cases p' with
+        | nil =>
+          rw [hd1f] at hp
+          simp at hp
+        | cons b2 p'' =>
+          have hle := depB_length_le cf1 (false :: b2 :: p'') hp
+          simp only [pathVal, Nat.unpair_pair]
+          exact hspec (b2 :: p'') (by simp) (by
+            simp only [List.length_cons] at hle ⊢
+            omega)
+  have hdet2 : eVal cf2 (Nat.pair a (buildCoord D F'))
+      = eVal cf2 (Nat.pair a t0) := by
+    apply eVal_determined_depB cf2 h2
+    intro p hp
+    cases p with
+    | nil =>
+      rw [hd2] at hp
+      simp at hp
+    | cons b p' =>
+      cases b with
+      | true =>
+        simp only [pathVal, Nat.unpair_pair]
+      | false =>
+        cases p' with
+        | nil =>
+          rw [hd2f] at hp
+          simp at hp
+        | cons b2 p'' =>
+          have hle := depB_length_le cf2 (false :: b2 :: p'') hp
+          simp only [pathVal, Nat.unpair_pair]
+          exact hspec (b2 :: p'') (by simp) (by
+            simp only [List.length_cons] at hle ⊢
+            omega)
+  refine ⟨buildCoord D F', hdet1.trans hz1, hdet2.trans hz2, ?_⟩
+  have hb := buildCoord_add_one_le D F' (max m t0) (by
+    intro p _
+    by_cases hp0 : p = []
+    · subst hp0
+      show F' [] ≤ max m t0
+      simp only [hF'def]
+      exact le_max_left _ _
+    · rw [hF p hp0]
+      exact le_trans (pathVal_le p t0) (le_max_right _ _))
+  omega
+
+#print axioms pair_preserve_hit_of_rootfree
+
 end SquaredBoundShadow
