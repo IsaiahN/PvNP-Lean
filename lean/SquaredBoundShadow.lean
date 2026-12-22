@@ -9207,4 +9207,269 @@ theorem tower_small_le_gadget_sq0 (k : Nat) (hk : 64 ≤ k) :
 #print axioms tower_small_le_gadget_sq1
 #print axioms tower_small_le_gadget_sq0
 
+/-! ## Zero-equation normal form and succ transitions (sqbound_20)
+
+ZOOM (loop sqbound_20): compat-realisation stratum.
+`zeroEq cf a t` is the zero condition of `cf` at `pair a t`
+written as equations in the two coordinates (comp case:
+`zeroEq` of the outer code at the unpair coordinates of the
+inner value). `eVal_pair_zeroEq` reads it off syntactically.
+`zeroEq_comp_succ_cases` is the predecessor-shift form for
+`comp cf succ`: the shifted point's coordinates by the four
+`unpair_succ_*` cases (interior increment / midpoint wrap /
+second-part increment / diagonal wrap) — succ shifts are
+handled as cases on `(a,t)`, never by rebuilding nest values
+(sqbound_18 D4 obstruction). `prec`/`rfind'` clauses are
+`True` (dummy `eVal` 0; straight codes exclude them). -/
+
+def zeroEq : OCode → Nat → Nat → Prop
+  | .zero, _, _ => True
+  | .succ, _, _ => False
+  | .left, a, _ => a = 0
+  | .right, _, t => t = 0
+  | .query, _, _ => True
+  | .pair f g, a, t => zeroEq f a t ∧ zeroEq g a t
+  | .comp f g, a, t =>
+      zeroEq f (eVal g (Nat.pair a t)).unpair.1
+        (eVal g (Nat.pair a t)).unpair.2
+  | .prec _ _, _, _ => True
+  | .rfind' _, _, _ => True
+
+theorem eVal_pair_zeroEq : ∀ (cf : OCode) (a t : Nat),
+    eVal cf (Nat.pair a t) = 0 ↔ zeroEq cf a t := by
+  intro cf
+  induction cf with
+  | zero => intro a t; simp [eVal, zeroEq]
+  | succ => intro a t; simp [eVal, zeroEq]
+  | left => intro a t; simp [eVal, zeroEq]
+  | right => intro a t; simp [eVal, zeroEq]
+  | query => intro a t; simp [eVal, zeroEq]
+  | pair cf cg ihf ihg =>
+    intro a t
+    simp only [eVal, zeroEq, pair_eq_zero_iff, ihf a t, ihg a t]
+  | comp cf cg ihf ihg =>
+    intro a t
+    simp only [eVal, zeroEq]
+    rw [← ihf (eVal cg (Nat.pair a t)).unpair.1
+      (eVal cg (Nat.pair a t)).unpair.2,
+      Nat.pair_unpair (eVal cg (Nat.pair a t))]
+  | prec cf cg _ _ => intro a t; simp [eVal, zeroEq]
+  | rfind' cf _ => intro a t; simp [eVal, zeroEq]
+
+/-- Predecessor-shift form: `comp cf succ` zero condition is
+`zeroEq cf` at the successor point's coordinates. -/
+theorem zeroEq_comp_succ (cf : OCode) (a t : Nat) :
+    zeroEq (.comp cf .succ) a t ↔
+      zeroEq cf (Nat.pair a t + 1).unpair.1
+        (Nat.pair a t + 1).unpair.2 := by
+  simp only [zeroEq, eVal]
+
+/-- Succ boundary case split of the shifted point
+(`unpair_succ_*`): interior increment, midpoint wrap,
+second-part increment, diagonal wrap. -/
+theorem zeroEq_comp_succ_cases (cf : OCode) (a t : Nat) :
+    zeroEq (.comp cf .succ) a t ↔
+      (a + 1 < t → zeroEq cf (a + 1) t)
+        ∧ (a + 1 = t → zeroEq cf t 0)
+        ∧ (t < a → zeroEq cf a (t + 1))
+        ∧ (a = t → zeroEq cf 0 (a + 1)) := by
+  rw [zeroEq_comp_succ]
+  constructor
+  · intro h
+    refine ⟨fun h1 => by rw [unpair_succ_fst_lt h1] at h; exact h,
+      fun h1 => by rw [unpair_succ_fst_eq_pred h1] at h; exact h,
+      fun h1 => by rw [unpair_succ_snd_lt h1] at h; exact h,
+      fun h1 => by subst h1; rw [unpair_succ_diag] at h; exact h⟩
+  · rintro ⟨h1, h2, h3, h4⟩
+    rcases lt_trichotomy a t with hlt | heq | hgt
+    · by_cases h1' : a + 1 = t
+      · rw [unpair_succ_fst_eq_pred h1']
+        exact h2 h1'
+      · have hlt' : a + 1 < t := by omega
+        rw [unpair_succ_fst_lt hlt']
+        exact h1 hlt'
+    · subst heq
+      rw [unpair_succ_diag]
+      exact h4 rfl
+    · rw [unpair_succ_snd_lt hgt]
+      exact h3 hgt
+
+#print axioms eVal_pair_zeroEq
+#print axioms zeroEq_comp_succ_cases
+
+/-! ## Dependency paths: which coordinates a straight code reads (sqbound_20)
+
+`depB cf p`: the empty value of `cf` can depend on the
+coordinate `pathVal p z`. Syntactic over-approximation:
+`succ` reads the root (`[]`), `left`/`right` read `[true]`/
+`[false]`, `pair` unions, `comp f g` reads what `g` reads
+unless `f` is constant (`constB`). Unlike sqbound_08's
+`eval_value_determined` (whose hypothesis at `p=[]` forces
+`z1=z2`), `eVal_determined_depB` is the usable form: values
+agree whenever all depB coordinates agree.
+`depB_length_le`: depB paths have length `<= coordDepth cf`.
+`pathVal_le`: coordinates are `<= z`. -/
+
+def constB : OCode → Bool
+  | .zero => true
+  | .succ => false
+  | .left => false
+  | .right => false
+  | .query => true
+  | .pair f g => constB f && constB g
+  | .comp f g => constB f || constB g
+  | .prec _ _ => true
+  | .rfind' _ => true
+
+def depB : OCode → List Bool → Bool
+  | .zero, _ => false
+  | .succ, [] => true
+  | .succ, _ :: _ => false
+  | .left, [true] => true
+  | .left, _ => false
+  | .right, [false] => true
+  | .right, _ => false
+  | .query, _ => false
+  | .pair f g, p => depB f p || depB g p
+  | .comp f g, p => !constB f && depB g p
+  | .prec _ _, _ => false
+  | .rfind' _, _ => false
+
+theorem eVal_constB : ∀ (cf : OCode), constB cf = true →
+    ∀ z z', eVal cf z = eVal cf z' := by
+  intro cf
+  induction cf with
+  | zero => intro _ z z'; rfl
+  | succ => intro hst; simp [constB] at hst
+  | left => intro hst; simp [constB] at hst
+  | right => intro hst; simp [constB] at hst
+  | query => intro _ z z'; rfl
+  | pair cf cg ihf ihg =>
+    intro hst z z'
+    simp only [constB, Bool.and_eq_true] at hst
+    simp only [eVal, ihf hst.1 z z', ihg hst.2 z z']
+  | comp cf cg ihf ihg =>
+    intro hst z z'
+    simp only [constB, Bool.or_eq_true] at hst
+    cases hst with
+    | inl hf =>
+      show eVal cf (eVal cg z) = eVal cf (eVal cg z')
+      exact ihf hf _ _
+    | inr hg =>
+      show eVal cf (eVal cg z) = eVal cf (eVal cg z')
+      rw [ihg hg z z']
+  | prec cf cg _ _ => intro _ z z'; rfl
+  | rfind' cf _ => intro _ z z'; rfl
+
+theorem eVal_determined_depB : ∀ (cf : OCode), straightB cf = true →
+    ∀ z1 z2, (∀ p, depB cf p = true → pathVal p z1 = pathVal p z2) →
+      eVal cf z1 = eVal cf z2 := by
+  intro cf
+  induction cf with
+  | zero => intro _ z1 z2 _; rfl
+  | succ =>
+    intro _ z1 z2 h
+    exact congrArg (· + 1) (h [] rfl)
+  | left =>
+    intro _ z1 z2 h
+    exact h [true] rfl
+  | right =>
+    intro _ z1 z2 h
+    exact h [false] rfl
+  | query => intro _ z1 z2 _; rfl
+  | pair cf cg ihf ihg =>
+    intro hst z1 z2 h
+    simp only [straightB, Bool.and_eq_true] at hst
+    simp only [eVal]
+    rw [ihf hst.1 z1 z2 (fun p hp => h p (by simp [depB, hp])),
+      ihg hst.2 z1 z2 (fun p hp => h p (by simp [depB, hp]))]
+  | comp cf cg ihf ihg =>
+    intro hst z1 z2 h
+    simp only [straightB, Bool.and_eq_true] at hst
+    by_cases hc : constB cf = true
+    · show eVal cf (eVal cg z1) = eVal cf (eVal cg z2)
+      exact eVal_constB cf hc _ _
+    · have hcf : constB cf = false := by
+        cases hcc : constB cf with
+        | false => rfl
+        | true => exact absurd hcc hc
+      have hg : eVal cg z1 = eVal cg z2 :=
+        ihg hst.2 z1 z2 (fun p hp => h p (by simp [depB, hcf, hp]))
+      show eVal cf (eVal cg z1) = eVal cf (eVal cg z2)
+      rw [hg]
+  | prec cf cg _ _ => intro hst; simp [straightB] at hst
+  | rfind' cf _ => intro hst; simp [straightB] at hst
+
+theorem depB_length_le : ∀ (cf : OCode) (p : List Bool),
+    depB cf p = true → p.length ≤ coordDepth cf := by
+  intro cf
+  induction cf with
+  | zero => intro p h; simp [depB] at h
+  | succ =>
+    intro p h
+    cases p with
+    | nil => simp [coordDepth]
+    | cons b r => simp [depB] at h
+  | left =>
+    intro p h
+    cases p with
+    | nil => simp [depB] at h
+    | cons b r =>
+      cases b with
+      | false => simp [depB] at h
+      | true =>
+        cases r with
+        | nil => simp [coordDepth]
+        | cons _ _ => simp [depB] at h
+  | right =>
+    intro p h
+    cases p with
+    | nil => simp [depB] at h
+    | cons b r =>
+      cases b with
+      | true => simp [depB] at h
+      | false =>
+        cases r with
+        | nil => simp [coordDepth]
+        | cons _ _ => simp [depB] at h
+  | query => intro p h; simp [depB] at h
+  | pair cf cg ihf ihg =>
+    intro p h
+    simp only [depB, Bool.or_eq_true] at h
+    simp only [coordDepth]
+    cases h with
+    | inl hf => have := ihf p hf; omega
+    | inr hg => have := ihg p hg; omega
+  | comp cf cg ihf ihg =>
+    intro p h
+    simp only [depB, Bool.and_eq_true] at h
+    have hle := ihg p h.2
+    simp only [coordDepth]
+    omega
+  | prec cf cg _ _ => intro p h; simp [depB] at h
+  | rfind' cf _ => intro p h; simp [depB] at h
+
+theorem pathVal_le : ∀ (p : List Bool) (z : Nat), pathVal p z ≤ z := by
+  intro p
+  induction p with
+  | nil => intro z; exact le_rfl
+  | cons b r ih =>
+    intro z
+    cases b with
+    | false =>
+      have h1 : z.unpair.2 ≤ z := by
+        have h := snd_le_pair z.unpair.1 z.unpair.2
+        rwa [Nat.pair_unpair] at h
+      exact le_trans (ih z.unpair.2) h1
+    | true =>
+      have h1 : z.unpair.1 ≤ z := by
+        have h := fst_le_pair z.unpair.1 z.unpair.2
+        rwa [Nat.pair_unpair] at h
+      exact le_trans (ih z.unpair.1) h1
+
+#print axioms eVal_constB
+#print axioms eVal_determined_depB
+#print axioms depB_length_le
+#print axioms pathVal_le
+
 end SquaredBoundShadow
