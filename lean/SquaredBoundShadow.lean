@@ -12250,4 +12250,70 @@ theorem pair_hit_of_false_agree_same_a {cf1 cf2 : OCode}
 #print axioms eVal_pair_eq_of_false_agree_same_a
 #print axioms pair_hit_of_false_agree_same_a
 
+/-! ## Disjoint short-coordinate systems: no-hit validations (sqbound_30 S2)
+
+When the two essential systems are disjoint, no
+simultaneous hit exists and the `rfind'` search is `none`
+(min-form fuel term, sqbound_21
+`rfind'_pair_none_of_no_hit`). Kernel validations at
+searched inputs `pair a t`:
+
+- `pair_left_right_no_hit`: the short coordinates
+  `[true]`/`[false]` with zero demands `a = 0`, `t = 0`
+  jointly force `pair a t = 0`, so no hit at any `t >= 1`
+  (the pair form of sqbound_16 `tri_sq_no_common_hit`);
+  integrated to the `rfind'` none form
+  (`rfind'_pair_left_right_none`) via the sqbound_21
+  min-form lemma.
+- `tri_sq_pair_no_common`: same disjointness in
+  component form.
+- `succ_pair_no_common_zeroEq` / `..._zeroEq`: the
+  sqbound_16 succ boundary splits (`t = a` vs
+  `t = a + 1`, via `zeroEq_comp_succ_cases` /
+  `eVal_comp_left_succ_pair_eq_zero`) are disjoint; stated
+  here in both `eVal` and `zeroEq` forms over the
+  banked `eVal_pair_succ_ne_zero`. -/
+
+theorem pair_left_right_no_hit (a t : Nat) (ht : 1 ≤ t) :
+    eVal (.pair .left .right) (Nat.pair a t) ≠ 0 := by
+  intro h
+  have h0 : Nat.pair a t = 0 := by
+    simpa [eVal, Nat.unpair_pair] using h
+  have ht0 : t = 0 := (pair_eq_zero_iff.mp h0).2
+  omega
+
+theorem rfind'_pair_left_right_none (a f t : Nat) (ht : 1 ≤ t) :
+    OEvalnQ (fun _ => false) f
+      (.rfind' (.pair .left .right)) (Nat.pair a t) = none :=
+  rfind'_pair_none_of_no_hit (by decide) (by decide) a 1
+    (fun t ht => pair_left_right_no_hit a t ht) f t ht
+
+theorem tri_sq_pair_no_common {a t : Nat} (ht : 1 ≤ t) :
+    ¬ (eVal .left (Nat.pair a t) = 0 ∧ eVal .right (Nat.pair a t) = 0) := by
+  rintro ⟨-, h2⟩
+  have ht0 : t = 0 := by simpa [eVal, Nat.unpair_pair] using h2
+  omega
+
+theorem succ_pair_no_common_zeroEq (a t : Nat) :
+    ¬ (eVal (.comp .left .succ) (Nat.pair a t) = 0 ∧
+       eVal (.comp .right .succ) (Nat.pair a t) = 0) := by
+  rintro ⟨h1, h2⟩
+  apply eVal_pair_succ_ne_zero a t
+  simp only [eVal]
+  exact pair_eq_zero_iff.mpr ⟨h1, h2⟩
+
+theorem succ_pair_no_common_zeroEq' (a t : Nat) :
+    ¬ (zeroEq (.comp .left .succ) a t ∧
+       zeroEq (.comp .right .succ) a t) := by
+  intro h
+  exact succ_pair_no_common_zeroEq a t
+    ⟨(eVal_pair_zeroEq (.comp .left .succ) a t).mpr h.1,
+     (eVal_pair_zeroEq (.comp .right .succ) a t).mpr h.2⟩
+
+#print axioms pair_left_right_no_hit
+#print axioms rfind'_pair_left_right_none
+#print axioms tri_sq_pair_no_common
+#print axioms succ_pair_no_common_zeroEq
+#print axioms succ_pair_no_common_zeroEq'
+
 end SquaredBoundShadow
