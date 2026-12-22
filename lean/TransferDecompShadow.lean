@@ -993,6 +993,324 @@ theorem agree_of_fields {CircT : Type} {decode : Cost → CircT}
   fun c => (A.sim_out_iff_decider c).trans
     ((A.decider_correct c).trans (A.qb_iff_evalSat c).symm)
 
+/-! ## 10. B0 on-image retraction (loop_transfer_decomp_03)
+
+Scope ruling S2 (brief): the on-image form of B0 suffices. The
+consumed minimum form is `MinBridgeDataOnImage`
+(BridgeEquivShadow lines 3478-3497): `decode_encode` globally
+(line 3483) plus `encode_decode` only on the range (line 3486).
+This section proves the statement-level construction: every
+injective encode admits such a decode, classically. For the
+banked Nat-coding witness this is already discharged sister-side
+(`algDecode_encode` BridgeEquivShadow:3520,
+`algEncode_decode_on_image` :3527, instance
+`progMinBridgeOnImage` :3569-3579); for the progAll witness
+(`encode c = (progAll acode c, 0)`) it is conditional on the
+named injectivity hypothesis below, which no banked theorem
+currently supplies. The GLOBAL form (`BridgeData.encode_decode`,
+BridgeTransferShadow:203) is strictly stronger: for the prog
+coding it is refuted sister-side (BridgeTransferShadow:3016,
+3236-3241; prog heads are only `.zero`/`.comp`,
+BridgeEquivShadow:3469), and for progAll no banked refutation or
+proof was found in this census -- exact remaining statement in
+the record. -/
+
+/-- B0 on-image construction DISCHARGED (statement level): any
+injective encode into a type with an inhabited domain admits a
+decode with forward retraction globally and reverse retraction
+on the range -- exactly `MinBridgeDataOnImage` B0 fields
+(BridgeEquivShadow:3483, :3486). -/
+theorem exists_onImage_retraction {α β : Type} [Inhabited α]
+    (encode : α → β) (hinj : Function.Injective encode) :
+    ∃ decode : β → α, (∀ a, decode (encode a) = a) ∧
+      ∀ p, (∃ a, encode a = p) → encode (decode p) = p := by
+  classical
+  refine ⟨fun p => if h : ∃ a, encode a = p then h.choose else default, ?_, ?_⟩
+  · intro a
+    have h : ∃ x, encode x = encode a := ⟨a, rfl⟩
+    dsimp only
+    rw [dif_pos h]
+    exact hinj h.choose_spec
+  · intro p hp
+    obtain ⟨a, rfl⟩ := hp
+    have h : ∃ x, encode x = encode a := ⟨a, rfl⟩
+    dsimp only
+    rw [dif_pos h]
+    exact h.choose_spec
+
+/-- Named injectivity hypothesis for a progAll-class coding
+(fixed assignment code folded into `coding`). OPEN-LEAN: no
+banked theorem named in the record supplies it; list/count
+exactness (`progAll_listExactAt`, BridgeCodingShadow section 41)
+does not imply injectivity. -/
+structure CodingInjectiveHyp (α : Type) (coding : α → OCode) where
+  injective : Function.Injective coding
+
+/-- B0 on-image for a progAll-class witness, conditional on the
+named injectivity hypothesis: encode `c ↦ (coding c, 0)` admits
+the on-image retraction pair. Glue discharged; the hypothesis
+is not inhabited here. -/
+theorem progAll_onImage_of_injective {α : Type} [Inhabited α]
+    {coding : α → OCode} (H : CodingInjectiveHyp α coding) :
+    ∃ decode : OCode × Nat → α,
+      (∀ a, decode (coding a, 0) = a) ∧
+      ∀ p, (∃ a, (coding a, 0) = p) → (coding (decode p), 0) = p := by
+  obtain ⟨decode, hdec, himg⟩ :=
+    exists_onImage_retraction (fun a : α => (coding a, 0))
+      (fun a b hab => H.injective (Prod.ext_iff.mp hab).1)
+  exact ⟨decode, hdec, fun p hp => himg p hp⟩
+
+/-! ## 11. BridgeData field replay and assembly glue
+
+`BridgeData` verbatim (BridgeTransferShadow lines 199-234),
+replayed; `RichPad`/`SeparatedClock` (lines 157-169) and
+`padPair` (line 114) replayed since SlotIIAtom does not carry
+them. The on-image variant replaces the global B0 field
+(line 203) by the `MinBridgeDataOnImage` pair
+(BridgeEquivShadow:3483, :3486) per ruling S2. Assembly is
+composition glue over named component hypotheses; the two
+concrete field bits provable unconditionally here are
+`hf_cheap`/`hf_nonzero` at `f = (0, 1)` and `two_algs` from
+`Nontrivial Alg`. B2 and B4 are bound as named field structures
+(statements instantiated at the witness parameters); no
+inhabitation is claimed for them, for `tm_grounded` in
+transported-oracle form, or for `status` at `beta = fuelOf`. -/
+
+/-- `padPair`, replayed from BridgeTransferShadow line 114. -/
+def padPair : OCode → Nat → OCode
+  | c, 0 => c
+  | c, k + 1 => .pair (padPair c k) .zero
+
+/-- `RichPad`, replayed from BridgeTransferShadow line 157. -/
+def RichPad (κ : OCode × Nat → Nat) : Prop :=
+  ∀ (p : OCode × Nat) (q' : Nat), 1 ≤ κ p →
+    ∃ k x, x < κ p ∧ κ (padPair (pumpCode q') k, x) = κ p
+
+/-- `SeparatedClock`, replayed from BridgeTransferShadow line 165. -/
+def SeparatedClock (κ : OCode → Nat) : Prop :=
+  ∃ (p : OCode) (q : Nat),
+    (∃ O x, tmCost O (κ p) p x = (κ p, q))
+    ∧ (∀ p' x, κ p' = κ p →
+        tmCost (fun _ => false) (κ p') p' x ≠ (κ p, q))
+
+/-- `BridgeData` replayed verbatim in field shape
+(BridgeTransferShadow lines 199-234). -/
+structure BridgeDataReplay where
+  Alg : Type
+  encode : Alg → OCode × Nat
+  decode : OCode × Nat → Alg
+  encode_decode : ∀ p, encode (decode p) = p
+  costO : (Alg → Bool) → Alg → Cost
+  costA : (Alg → Int) → Alg → Cost
+  Qb : Cost → Bool
+  f : Cost
+  beta : OCode × Nat → Nat
+  tm_grounded : ∀ (O : Alg → Bool) (A : Alg),
+    costO O A = tmCost (fun n => O (decode (OCode.query, n)))
+      (beta (encode A)) (encode A).1 (encode A).2
+  costA_bool : ∀ (O : Alg → Bool) A,
+    costA (fun a => if O a then (1 : Int) else 0) A = costO O A
+  universal : ∀ A, Qb (costO (fun _ => false) A) = true
+  hf_notQ : Qb f = false
+  hf_cheap : bits f ≤ 1 ∧ actions f ≤ 1
+  hf_nonzero : f ≠ (0, 0)
+  two_algs : ∃ A B : Alg, A ≠ B
+  cost_nonconstant : ∃ A B : Alg, costO (fun _ => false) A ≠ costO (fun _ => false) B
+  checker : ∃ (chk : OCode) (p : Polynomial Nat),
+    ∀ c : Cost, ∃ (out q : Nat),
+      OEvalnQ (fun _ => false) (p.eval (c.1 + c.2)) chk (Nat.pair c.1 c.2)
+        = some (out, q)
+      ∧ (out = 0 ↔ Qb c = true)
+  status : RichPad beta
+    ∨ ∃ κ : OCode → Nat, (∀ p, beta p = κ p.1) ∧ SeparatedClock κ
+
+/-- On-image variant of the replayed BridgeData (ruling S2):
+B0 global retraction replaced by the forward-global /
+reverse-on-image pair. All other fields identical. -/
+structure BridgeDataOnImageReplay where
+  Alg : Type
+  encode : Alg → OCode × Nat
+  decode : OCode × Nat → Alg
+  decode_encode : ∀ A, decode (encode A) = A
+  encode_decode_on_image : ∀ p, (∃ A, encode A = p) → encode (decode p) = p
+  costO : (Alg → Bool) → Alg → Cost
+  costA : (Alg → Int) → Alg → Cost
+  Qb : Cost → Bool
+  f : Cost
+  beta : OCode × Nat → Nat
+  tm_grounded : ∀ (O : Alg → Bool) (A : Alg),
+    costO O A = tmCost (fun n => O (decode (OCode.query, n)))
+      (beta (encode A)) (encode A).1 (encode A).2
+  costA_bool : ∀ (O : Alg → Bool) A,
+    costA (fun a => if O a then (1 : Int) else 0) A = costO O A
+  universal : ∀ A, Qb (costO (fun _ => false) A) = true
+  hf_notQ : Qb f = false
+  hf_cheap : bits f ≤ 1 ∧ actions f ≤ 1
+  hf_nonzero : f ≠ (0, 0)
+  two_algs : ∃ A B : Alg, A ≠ B
+  cost_nonconstant : ∃ A B : Alg, costO (fun _ => false) A ≠ costO (fun _ => false) B
+  checker : ∃ (chk : OCode) (p : Polynomial Nat),
+    ∀ c : Cost, ∃ (out q : Nat),
+      OEvalnQ (fun _ => false) (p.eval (c.1 + c.2)) chk (Nat.pair c.1 c.2)
+        = some (out, q)
+      ∧ (out = 0 ↔ Qb c = true)
+  status : RichPad beta
+    ∨ ∃ κ : OCode → Nat, (∀ p, beta p = κ p.1) ∧ SeparatedClock κ
+
+/-- `hf_cheap` at `f = (0, 1)` DISCHARGED unconditionally
+(`bits`/`actions` are the projections, SlotIIAtom:47-48). -/
+theorem hf_cheap_zero_one : bits (0, 1) ≤ 1 ∧ actions (0, 1) ≤ 1 :=
+  ⟨by decide, by decide⟩
+
+/-- `hf_nonzero` at `f = (0, 1)` DISCHARGED unconditionally. -/
+theorem hf_nonzero_zero_one : ((0, 1) : Cost) ≠ (0, 0) := by decide
+
+/-- `two_algs` from nontriviality DISCHARGED unconditionally. -/
+theorem two_algs_of_nontrivial (Alg : Type) [Nontrivial Alg] :
+    ∃ A B : Alg, A ≠ B :=
+  exists_pair_ne Alg
+
+/-- B2 field statement, instantiated at witness parameters
+(verbatim `costA_bool`, BridgeTransferShadow:216-217). Named,
+not inhabited here: OPEN for circuits sister-side
+(BridgeTransferShadow:72). -/
+structure B2Field (Alg : Type) (costO : (Alg → Bool) → Alg → Cost)
+    (costA : (Alg → Int) → Alg → Cost) where
+  costA_bool : ∀ (O : Alg → Bool) A,
+    costA (fun a => if O a then (1 : Int) else 0) A = costO O A
+
+/-- B4 field statement, instantiated at a clock
+(verbatim `status`, BridgeTransferShadow:233-234). -/
+structure B4Field (beta : OCode × Nat → Nat) where
+  status : RichPad beta
+    ∨ ∃ κ : OCode → Nat, (∀ p, beta p = κ p.1) ∧ SeparatedClock κ
+
+/-- B4 rich disjunct DISCHARGED as glue: a `RichPad` proof gives
+the status field. No `RichPad (fuelOf ∘ decode)` proof is
+claimed; that instantiation is the open B4 term. -/
+theorem b4Field_of_richPad {beta : OCode × Nat → Nat}
+    (h : RichPad beta) : B4Field beta :=
+  ⟨Or.inl h⟩
+
+/-- Assembly DISCHARGED (composition glue, on-image form):
+the named component fields -- on-image B0 pair, transported
+`tm_grounded`, B2 field, universal, `hf_notQ` at `f = (0, 1)`,
+cost-nonconstancy, checker, B4 status -- assemble the
+on-image BridgeData for the witness parameters, with
+`hf_cheap`/`hf_nonzero`/`two_algs` discharged above. Every
+hypothesis is a named field instantiation; none is inhabited
+by this theorem. -/
+def bridgeDataOnImageReplay_of_fields {Alg : Type} [Nontrivial Alg]
+    {encode : Alg → OCode × Nat} {decode : OCode × Nat → Alg}
+    {costO : (Alg → Bool) → Alg → Cost}
+    {costA : (Alg → Int) → Alg → Cost} {Qb : Cost → Bool}
+    {beta : OCode × Nat → Nat}
+    (hdec : ∀ A, decode (encode A) = A)
+    (himg : ∀ p, (∃ A, encode A = p) → encode (decode p) = p)
+    (htmg : ∀ (O : Alg → Bool) (A : Alg),
+      costO O A = tmCost (fun n => O (decode (OCode.query, n)))
+        (beta (encode A)) (encode A).1 (encode A).2)
+    (hb2 : B2Field Alg costO costA)
+    (huniv : ∀ A, Qb (costO (fun _ => false) A) = true)
+    (hfnotQ : Qb (0, 1) = false)
+    (hcostnc : ∃ A B : Alg, costO (fun _ => false) A ≠ costO (fun _ => false) B)
+    (hchk : CheckerOf Qb)
+    (hstatus : B4Field beta) :
+    BridgeDataOnImageReplay where
+  Alg := Alg
+  encode := encode
+  decode := decode
+  decode_encode := hdec
+  encode_decode_on_image := himg
+  costO := costO
+  costA := costA
+  Qb := Qb
+  f := (0, 1)
+  beta := beta
+  tm_grounded := htmg
+  costA_bool := hb2.costA_bool
+  universal := huniv
+  hf_notQ := hfnotQ
+  hf_cheap := hf_cheap_zero_one
+  hf_nonzero := hf_nonzero_zero_one
+  two_algs := two_algs_of_nontrivial Alg
+  cost_nonconstant := hcostnc
+  checker := hchk
+  status := hstatus.status
+
+/-- Frontier-conditional corollary (glue): the assembled
+on-image BridgeData together with the named Tier A hypotheses
+htierA/htransfer yields the separation conjunct, exactly the
+consumption shape of `bridge_equiv_prog_instance_v3`
+(BridgeEquivShadow:4497-4512). The Tier A hypotheses are not
+used to inhabit any B2/B4 field; they feed only the separation
+conclusion, as in the banked chain. No new frontier content. -/
+theorem bridgeDataOnImage_and_sep_of_tierA
+    {CircT : Type} {inputLenT : CircT → Nat} {evalSatT : CircT → Prop}
+    {LangT : Type} {memNQuasiPT memACC0ThrT : LangT → Prop}
+    {Alg : Type} [Nontrivial Alg]
+    {encode : Alg → OCode × Nat} {decode : OCode × Nat → Alg}
+    {costO : (Alg → Bool) → Alg → Cost}
+    {costA : (Alg → Int) → Alg → Cost} {Qb : Cost → Bool}
+    {beta : OCode × Nat → Nat}
+    (hdec : ∀ A, decode (encode A) = A)
+    (himg : ∀ p, (∃ A, encode A = p) → encode (decode p) = p)
+    (htmg : ∀ (O : Alg → Bool) (A : Alg),
+      costO O A = tmCost (fun n => O (decode (OCode.query, n)))
+        (beta (encode A)) (encode A).1 (encode A).2)
+    (hb2 : B2Field Alg costO costA)
+    (huniv : ∀ A, Qb (costO (fun _ => false) A) = true)
+    (hfnotQ : Qb (0, 1) = false)
+    (hcostnc : ∃ A B : Alg, costO (fun _ => false) A ≠ costO (fun _ => false) B)
+    (hchk : CheckerOf Qb)
+    (hstatus : B4Field beta)
+    (htierA : AccThrDeciderHyp CircT inputLenT evalSatT)
+    (htransfer : AccThrSepTransferHyp CircT inputLenT evalSatT LangT
+      memNQuasiPT memACC0ThrT) :
+    Nonempty BridgeDataOnImageReplay ∧
+      SepACC0Thr LangT memNQuasiPT memACC0ThrT :=
+  ⟨⟨bridgeDataOnImageReplay_of_fields hdec himg htmg hb2 huniv hfnotQ
+      hcostnc hchk hstatus⟩, htransfer.transfer htierA⟩
+
+/-! ## 12. T7-agree exact statement (loop_transfer_decomp_03)
+
+The remaining T7 agreement content, bound as named fields
+ready to inhabit post-bump with T2 (clone binding) data:
+`CheckerCodingDecomp.agree` (section 9) says the checker
+output decides `Qb`; agreement with satisfiability of the
+decoded circuit is the second named field below. Their
+transitivity (checker output decides decoded satisfiability)
+is discharged glue. No discharge is faked: both fields are
+hypotheses here. -/
+
+/-- T7-agree, decoded-satisfiability form: `Qb` agrees with
+satisfiability of the circuit decoded from the cost pair
+(`satOfCost` is that decoded-satisfiability predicate,
+instantiated post-bump from T2 clone data). Named, OPEN. -/
+structure DecodedSatAgreeHyp (Qb : Cost → Bool) (satOfCost : Cost → Prop) where
+  agree_decoded : ∀ c, Qb c = true ↔ satOfCost c
+
+/-- T7-agree composed form DISCHARGED (glue): checker output
+zero iff decoded satisfiability, from the decomposition's
+agree field plus `DecodedSatAgreeHyp`. The satOfCost side is
+post-bump T2 data; the statement is ready to inhabit. -/
+theorem out_zero_iff_satOfCost {Qb : Cost → Bool} {satOfCost : Cost → Prop}
+    (D : CheckerCodingDecomp Qb) (H : DecodedSatAgreeHyp Qb satOfCost) :
+    ∀ c, D.out c = 0 ↔ satOfCost c :=
+  fun c => (D.agree c).trans (H.agree_decoded c)
+
+#print axioms bound_nonneg
+#print axioms accThrDecider_of_guarded
+#print axioms OEvalnQ_mono
+#print axioms tmConstructivePoly_of_checkerOf
+#print axioms pair_enc_roundtrip
+#print axioms pair_dec_roundtrip
+#print axioms fuel_le_eval_id
+#print axioms fuel_le_eval_const
+#print axioms fuel_le_eval_trans
+#print axioms checkerOf_of_codingDecomp
+#print axioms codingDecomp_of_checkerOf
+#print axioms checkerCoding_iff_decomp
 #print axioms bound_nonneg
 #print axioms accThrDecider_of_guarded
 #print axioms OEvalnQ_mono
@@ -1015,6 +1333,15 @@ theorem agree_of_fields {CircT : Type} {decode : Cost → CircT}
 #print axioms checker_of_coding
 #print axioms sep_of_guarded_and_hierarchy
 #print axioms engineering_subterms
+#print axioms exists_onImage_retraction
+#print axioms progAll_onImage_of_injective
+#print axioms hf_cheap_zero_one
+#print axioms hf_nonzero_zero_one
+#print axioms two_algs_of_nontrivial
+#print axioms b4Field_of_richPad
+#print axioms bridgeDataOnImageReplay_of_fields
+#print axioms bridgeDataOnImage_and_sep_of_tierA
+#print axioms out_zero_iff_satOfCost
 
 #print axioms cloneRun_iterCodeRun
 #print axioms t7sim_runs_of_fields
