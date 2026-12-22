@@ -211,7 +211,19 @@ form for plain (succ-free) codes (`pullZ` pullback,
 pairs (`pair_hit_bound_plain`, `hitBound2_pair_plain`);
 succ-containing straight codes (shifted-coordinate
 regime splits) remain the exact open term (see
-loop_sqbound_33).
+loop_sqbound_33), and (loop sqbound_34, ZOOM regime-wise
+zeroPoint stratum) succ boundary regime characterization
+(`pair_succ_cases` four regimes, `pathVal_pair_succ_cases`,
+`eVal_comp_succ_plain_cases`) extended to layer codes
+(plain or one succ layer: `layerCoords`/`LayerPlain`,
+regime-A form `eVal_layer_A`/`layer_facts_A`) with
+uniform bound in all regimes (`pair_hit_bound_layer`,
+`hitBound2_pair_layer`: `Phi =
+(max m (a+2)+2)^(2^D)`, `D` = max coordDepth, succ depth
+adjustment `0`; plain pairs recover the sharper
+sqbound_33 bound); succ depth `>=2` or succ under pair
+components remains the exact open term (see
+loop_sqbound_34).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
