@@ -13964,6 +13964,105 @@ theorem Ψv2_prec_snd0_succ (cf cg : OCode) (F a : Nat) :
   have hun1 : (Nat.pair a 0).unpair.1 = a := by rw [Nat.unpair_pair]
   rw [hun1, hun2, if_pos rfl]
 
+/-- EBT3 <= Ψv2 for all fuels/codes/inputs (kernel): comp at
+actual out0Val (matches EBT3Step), prec cf same-fuel (code IH),
+prec cg sum at matching unclamped inputs, prec prev at fuel-1
+dominated by the max term (fuel IH), rfind' equality. -/
+theorem EBT3_le_Ψv2 : ∀ (F : Nat) (c : OCode) (x : Nat),
+    EBT3 F c x ≤ Ψv2 F c x := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x
+      rw [EBT3_succ, (EBT3Step_leaf (EBT3 F) F x).1, Ψv2_zero_leaf_succ]
+    | succ =>
+      intro x
+      rw [EBT3_succ, (EBT3Step_leaf (EBT3 F) F x).2.1, Ψv2_succ_leaf_succ]
+    | left =>
+      intro x
+      rw [EBT3_succ, (EBT3Step_leaf (EBT3 F) F x).2.2.1]
+      show (0 : Nat) ≤ Ψv2 (F + 1) .left x
+      exact Nat.zero_le _
+    | right =>
+      intro x
+      rw [EBT3_succ, (EBT3Step_leaf (EBT3 F) F x).2.2.2.1]
+      show (0 : Nat) ≤ Ψv2 (F + 1) .right x
+      exact Nat.zero_le _
+    | query =>
+      intro x
+      rw [EBT3_succ, (EBT3Step_leaf (EBT3 F) F x).2.2.2.2, Ψv2_query_succ]
+    | pair cf cg ihf ihg =>
+      intro x
+      rw [EBT3_succ, EBT3Step_pair, Ψv2_pair_eq]
+      exact Nat.add_le_add (ihf x) (ihg x)
+    | comp cf cg ihf ihg =>
+      intro x
+      rw [EBT3_succ, EBT3Step_comp, Ψv2_comp_eq]
+      exact Nat.add_le_add (ihg x) (ihf _)
+    | prec cf cg ihf ihg =>
+      intro x
+      rw [EBT3_succ, EBT3Step_prec, Ψv2_prec_eq]
+      by_cases hsnd : x.unpair.2 = 0
+      · rw [if_pos hsnd, if_pos hsnd]
+        exact ihf _
+      · rw [if_neg hsnd, if_neg hsnd]
+        refine Nat.add_le_add (Nat.add_le_add ?_ ?_) ?_
+        · exact Nat.mul_le_mul_left _ (ihf _)
+        · exact EBSumOfC_mono_f (fun j => ihg _) _
+        · exact le_trans (ihF (.prec cf cg) _) (Nat.le_max_left _ _)
+    | rfind' cf _ =>
+      intro x
+      rw [EBT3_succ, EBT3Step_rfind, Ψv2_rfind_eq]
+
+/-- Ψv2 precChain-1 lower bound (kernel): at fuel ≥1,
+Ψv2 (prec query query) at pair a m is at least (m+1)^2
+(cf term (m+1)·1, cg sum m·1, prev same-fuel chain). -/
+theorem Ψv2_precChain1_ge_sq : ∀ (F a m : Nat), 1 ≤ F →
+    (m + 1) * (m + 1) ≤ Ψv2 F (precChain 1) (Nat.pair a m) := by
+  intro F
+  cases F with
+  | zero => intro a m hF; omega
+  | succ F =>
+    intro a m _
+    induction m with
+    | zero =>
+      show (0 + 1) * (0 + 1) ≤ Ψv2 (F + 1) (.prec .query .query) (Nat.pair a 0)
+      rw [Ψv2_prec_snd0_succ, Ψv2_query_succ]
+    | succ m ih =>
+      have hun1 : (Nat.pair a (m + 1)).unpair.1 = a := by rw [Nat.unpair_pair]
+      have hun2 : (Nat.pair a (m + 1)).unpair.2 = m + 1 := by rw [Nat.unpair_pair]
+      show (m + 1 + 1) * (m + 1 + 1)
+        ≤ Ψv2 (F + 1) (.prec .query .query) (Nat.pair a (m + 1))
+      rw [Ψv2_prec_eq, hun1, hun2, if_neg (by omega : ¬ ((m + 1 : Nat) = 0))]
+      have hsum : EBSumOfC (fun j => Ψv2 (F + 1) .query
+            (Nat.pair a (Nat.pair j
+              (out0Val (.prec .query .query) (Nat.pair a j) F)))) (m + 1 - 1)
+          = m + 1 := by
+        have e1 : EBSumOfC (fun j => Ψv2 (F + 1) .query
+              (Nat.pair a (Nat.pair j
+                (out0Val (.prec .query .query) (Nat.pair a j) F)))) (m + 1 - 1)
+            = EBSumOfC (fun _ => (1 : Nat)) (m + 1 - 1) :=
+          EBSumOfC_congr (fun j _ => Ψv2_query_succ F _)
+        rw [e1, EBSumOfC_const]
+        simp
+      have hprev : (m + 1) * (m + 1)
+          ≤ max (Ψv2 F (.prec .query .query) (Nat.pair a (m + 1 - 1)))
+              (Ψv2 (F + 1) (.prec .query .query) (Nat.pair a (m + 1 - 1))) := by
+        refine le_trans ih ?_
+        have e2 : m + 1 - 1 = m := by omega
+        rw [e2]
+        exact Nat.le_max_right _ _
+      rw [Ψv2_query_succ, hsum]
+      have e3 : (m + 1 + 1) * (m + 1 + 1) = (m + 1) * (m + 1) + (2 * m + 3) := by ring
+      rw [e3]
+      omega
+
 #print axioms ΨU3m2_precChain_nest_lt_altQ
 
 end BothCollapseShadow
