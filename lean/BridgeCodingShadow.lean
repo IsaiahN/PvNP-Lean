@@ -11607,6 +11607,185 @@ theorem indexSelKCode_four_ne_parity {cc X Y : OCode} {O : Nat → Bool}
   · exact (indexSelCode_listExactAt_iff hc hX hY hccT hXT hYT).mpr
       (Or.inl (by norm_num))
 
+
+/-! ## 41. (loop_bridgecoding_17, B1 universal coding) progAll:
+structural-recursion lazy coding of all circuits
+
+- `progAll acode : Circ -> OCode`: const/input by constant
+  codes, oracleLeaf by query-after-constant, not/and/or by
+  the prog kit over recursive subcodings, oracleOf by
+  query-after-subcoding, iteC by `lazySelCode` over the
+  three recursive subcodings (loop_11 exotic lazy dispatch:
+  condition evaluated once, chosen branch only).
+- `traceListEqAt_of_listExactAt`: list-exactness at one
+  fuel gives `TraceListEqAt` at all fuels (mono+unique).
+- `progAll_listExactAt`: for every circuit, oracle and
+  acode, `progAll` is list-exact (exists-F form: leaf F=2,
+  oracleLeaf F=k+2, composite F = max of subcode fuels
+  and the prog-kit guard 3/20/25). Induction on Circ;
+  iteC case is loop_14 `lazySelCode_listExactAt`.
+- `progAll_exactAt`: count-level lazy exactness for all
+  Circ (B1-lazy via construction, at this model level). -/
+
+/-- Universal structural coding of circuits. -/
+def progAll (acode : Nat) : Circ → OCode
+  | .constF => constNat 0
+  | .constT => constNat 1
+  | .input i => constNat (if assign acode i then 1 else 0)
+  | .oracleLeaf k => .comp .query (constNat k)
+  | .notC c => .comp notProg (progAll acode c)
+  | .andC a b => .comp andProg
+      (.pair (progAll acode a) (progAll acode b))
+  | .orC a b => .comp orProg
+      (.pair (progAll acode a) (progAll acode b))
+  | .oracleOf c => .comp .query (progAll acode c)
+  | .iteC cond x y => lazySelCode (progAll acode cond)
+      (progAll acode x) (progAll acode y)
+
+/-- List-exactness at one fuel implies TraceListEqAt. -/
+theorem traceListEqAt_of_listExactAt {P : OCode} {O : Nat → Bool}
+    {acode : Nat} {c : Circ} (h : ListExactAt P O acode c) :
+    TraceListEqAt P 0 O acode c := by
+  obtain ⟨F, z, q, hT, -, -⟩ := h
+  intro G z' q' l' hl'
+  have h1 := evalT_mono_ge G O P 0 z' q' l' hl' (max G F)
+    (Nat.le_max_left _ _)
+  have h2 := evalT_mono_ge F O P 0 z q _ hT (max G F)
+    (Nat.le_max_right _ _)
+  have heq := Option.some.inj (h1.symm.trans h2)
+  obtain ⟨_, hrest⟩ := Prod.mk.injEq .. |>.mp heq
+  obtain ⟨_, hl⟩ := Prod.mk.injEq .. |>.mp hrest
+  exact hl
+
+/-- progAll is list-exact on every circuit. -/
+theorem progAll_listExactAt (acode : Nat) (O : Nat → Bool) :
+    ∀ c : Circ, ListExactAt (progAll acode c) O acode c := by
+  intro c
+  induction c with
+  | constF =>
+    refine ⟨2, 0, 0, ?_, rfl, rfl⟩
+    exact evalT_constNat_at 0 2 0 O (by norm_num) (by norm_num)
+  | constT =>
+    refine ⟨2, 1, 0, ?_, rfl, rfl⟩
+    exact evalT_constNat_at 1 2 0 O (by norm_num) (by norm_num)
+  | input i =>
+    refine ⟨2, (if assign acode i then 1 else 0), 0, ?_, ?_, rfl⟩
+    · exact evalT_constNat_at _ 2 0 O
+        (by cases assign acode i <;> simp) (by norm_num)
+    · cases h : assign acode i <;> simp [evalC, h]
+  | oracleLeaf k =>
+    refine ⟨k + 2, (if O k then 1 else 0), 1, ?_, ?_, rfl⟩
+    · exact evalT_query_const_at O (k + 2) k 0 (by omega) (by omega)
+    · rfl
+  | notC c ih =>
+    obtain ⟨F0, z0, q0, hT0, hz0, hq0⟩ := ih
+    set Fbig := max F0 3 with hFdef
+    have hz01 : z0 ≤ 1 := by
+      rw [hz0]; cases (evalC O (assign acode) c).1 <;> simp
+    have hsub : evalT O Fbig (progAll acode c) 0
+        = some (z0, q0, traceC O (assign acode) c) :=
+      evalT_mono_ge F0 O _ 0 z0 q0 _ hT0 Fbig (by omega)
+    obtain ⟨ln, hln⟩ := evalT_of_some Fbig O notProg z0 (1 - z0) 0
+      (notProg_eval O Fbig z0 hz01 (by omega))
+    obtain ⟨_, hlen⟩ := evalT_spec Fbig O notProg z0 (1 - z0) 0 ln hln
+    have hln0 : ln = [] := List.length_eq_zero_iff.mp hlen
+    rw [hln0] at hln
+    have hwhole := evalT_comp_of O Fbig notProg (progAll acode c) 0 z0
+      (1 - z0) q0 0 (traceC O (assign acode) c) [] hsub hln
+    refine ⟨Fbig, 1 - z0, q0, ?_, ?_, ?_⟩
+    · simpa [progAll, traceC] using hwhole
+    · cases hb : (evalC O (assign acode) c).1 <;>
+        simp [evalC, hb, hz0]
+    · rw [hq0]; simp [evalC]
+  | andC a b iha ihb =>
+    obtain ⟨Fa, za, qa, hTa, hza, hqa⟩ := iha
+    obtain ⟨Fb, zb, qb, hTb, hzb, hqb⟩ := ihb
+    set Fbig := max (max Fa Fb) 25 with hFdef
+    have hza1 : za ≤ 1 := by
+      rw [hza]; cases (evalC O (assign acode) a).1 <;> simp
+    have hzb1 : zb ≤ 1 := by
+      rw [hzb]; cases (evalC O (assign acode) b).1 <;> simp
+    have hsuba : evalT O Fbig (progAll acode a) 0
+        = some (za, qa, traceC O (assign acode) a) :=
+      evalT_mono_ge Fa O _ 0 za qa _ hTa Fbig (by omega)
+    have hsubb : evalT O Fbig (progAll acode b) 0
+        = some (zb, qb, traceC O (assign acode) b) :=
+      evalT_mono_ge Fb O _ 0 zb qb _ hTb Fbig (by omega)
+    have hpair := evalT_pair_of O Fbig _ _ 0 za zb qa qb _ _ hsuba hsubb
+    obtain ⟨ln, hln⟩ := evalT_of_some Fbig O andProg
+      (Nat.pair za zb) (za * zb) 0
+      (andProg_eval O Fbig za zb hza1 hzb1 (by omega))
+    obtain ⟨_, hlen⟩ := evalT_spec Fbig O andProg _ _ 0 ln hln
+    have hln0 : ln = [] := List.length_eq_zero_iff.mp hlen
+    rw [hln0] at hln
+    have hwhole := evalT_comp_of O Fbig andProg _ 0 _ _ _ 0 _ [] hpair hln
+    refine ⟨Fbig, za * zb, qa + qb, ?_, ?_, ?_⟩
+    · simpa [progAll, traceC] using hwhole
+    · cases ha : (evalC O (assign acode) a).1 <;>
+        cases hb : (evalC O (assign acode) b).1 <;>
+        simp [evalC, ha, hb, hza, hzb]
+    · rw [hqa, hqb]; simp [evalC]
+  | orC a b iha ihb =>
+    obtain ⟨Fa, za, qa, hTa, hza, hqa⟩ := iha
+    obtain ⟨Fb, zb, qb, hTb, hzb, hqb⟩ := ihb
+    set Fbig := max (max Fa Fb) 25 with hFdef
+    have hza1 : za ≤ 1 := by
+      rw [hza]; cases (evalC O (assign acode) a).1 <;> simp
+    have hzb1 : zb ≤ 1 := by
+      rw [hzb]; cases (evalC O (assign acode) b).1 <;> simp
+    have hsuba : evalT O Fbig (progAll acode a) 0
+        = some (za, qa, traceC O (assign acode) a) :=
+      evalT_mono_ge Fa O _ 0 za qa _ hTa Fbig (by omega)
+    have hsubb : evalT O Fbig (progAll acode b) 0
+        = some (zb, qb, traceC O (assign acode) b) :=
+      evalT_mono_ge Fb O _ 0 zb qb _ hTb Fbig (by omega)
+    have hpair := evalT_pair_of O Fbig _ _ 0 za zb qa qb _ _ hsuba hsubb
+    obtain ⟨ln, hln⟩ := evalT_of_some Fbig O orProg
+      (Nat.pair za zb) (za + zb - za * zb) 0
+      (orProg_eval O Fbig za zb hza1 hzb1 (by omega))
+    obtain ⟨_, hlen⟩ := evalT_spec Fbig O orProg _ _ 0 ln hln
+    have hln0 : ln = [] := List.length_eq_zero_iff.mp hlen
+    rw [hln0] at hln
+    have hwhole := evalT_comp_of O Fbig orProg _ 0 _ _ _ 0 _ [] hpair hln
+    refine ⟨Fbig, za + zb - za * zb, qa + qb, ?_, ?_, ?_⟩
+    · simpa [progAll, traceC] using hwhole
+    · cases ha : (evalC O (assign acode) a).1 <;>
+        cases hb : (evalC O (assign acode) b).1 <;>
+        simp [evalC, ha, hb, hza, hzb]
+    · rw [hqa, hqb]; simp [evalC]
+  | oracleOf c ih =>
+    obtain ⟨F0, z0, q0, hT0, hz0, hq0⟩ := ih
+    set Fbig := max F0 3 with hFdef
+    have hz01 : z0 ≤ 1 := by
+      rw [hz0]; cases (evalC O (assign acode) c).1 <;> simp
+    have hsub : evalT O Fbig (progAll acode c) 0
+        = some (z0, q0, traceC O (assign acode) c) :=
+      evalT_mono_ge F0 O _ 0 z0 q0 _ hT0 Fbig (by omega)
+    have hquery : evalT O Fbig .query z0
+        = some ((if O z0 then 1 else 0), 1, [z0]) :=
+      evalT_query_at O Fbig z0 (by omega)
+    have hwhole := evalT_comp_of O Fbig .query (progAll acode c) 0 z0
+      (if O z0 then 1 else 0) q0 1 (traceC O (assign acode) c) [z0]
+      hsub hquery
+    refine ⟨Fbig, (if O z0 then 1 else 0), q0 + 1, ?_, ?_, ?_⟩
+    · simpa [progAll, traceC, hz0] using hwhole
+    · rw [hz0]; rfl
+    · rw [hq0]; simp [evalC]
+  | iteC cond x y ihc ihx ihy =>
+    show ListExactAt (lazySelCode (progAll acode cond)
+      (progAll acode x) (progAll acode y)) O acode (.iteC cond x y)
+    exact lazySelCode_listExactAt (listExactAt_imp_exactAt ihc)
+      (listExactAt_imp_exactAt ihx) (listExactAt_imp_exactAt ihy)
+      (traceListEqAt_of_listExactAt ihc)
+      (traceListEqAt_of_listExactAt ihx)
+      (traceListEqAt_of_listExactAt ihy)
+
+/-- progAll is lazy-exact (count level) on every circuit:
+B1-lazy by construction at this model level. -/
+theorem progAll_exactAt (acode : Nat) (O : Nat → Bool) (c : Circ) :
+    ExactAt (progAll acode c) O acode c :=
+  listExactAt_imp_exactAt (progAll_listExactAt acode O c)
+
 /-! ## Axiom audit -/
 
 #print axioms decode_encode
@@ -11738,5 +11917,8 @@ theorem indexSelKCode_four_ne_parity {cc X Y : OCode} {O : Nat → Bool}
 #print axioms indexSelKCode_listExactAt_iff
 #print axioms kWayCoding_listExactAt_iteC
 #print axioms indexSelKCode_four_ne_parity
+#print axioms traceListEqAt_of_listExactAt
+#print axioms progAll_listExactAt
+#print axioms progAll_exactAt
 
 end BridgeCodingShadow
