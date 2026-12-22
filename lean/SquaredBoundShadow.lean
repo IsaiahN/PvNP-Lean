@@ -8737,4 +8737,185 @@ theorem hitBound2_of_sndOnlyB_transfer {cf : OCode}
 #print axioms hitBound2_pair_fstOnlyB_left
 #print axioms hitBound2_of_sndOnlyB_transfer
 
+/-! ## Simultaneous path prescription with compatibility (sqbound_19)
+
+`nest2Val p q u v m` prescribes `pathVal p t = u` and
+`pathVal q t = v` simultaneously, with sibling fill `m`.
+Prescription is not always possible: if one path is a prefix
+of the other, the prescribed values must agree along it.
+`compatP p q u v` is exactly that prefix-compatibility
+(recursive: shared heads recurse, mixed heads are free,
+`[]` cases are the remaining path equation). Under
+`compatP`, `nest2Val_spec` gives both prescriptions at the
+constructed `t`; `nest2Val_ge` bounds `t >= m` from any
+compatible hit at `t0 >= m`. `compatP_of_hit`: values taken
+from a common `t` are always compatible. This isolates where
+syndetic freedom is excluded for false-head pairs: separate
+first-hit bounds for the two components give values
+`u in Z(cf)`, `v in Z(cg)` with no compat guarantee, so no
+`Phi` in `(a,m)` follows from component bounds alone (cf.
+sqbound_16 D4 disjoint examples). -/
+
+def compatP : List Bool → List Bool → Nat → Nat → Prop
+  | [], q, u, v => pathVal q u = v
+  | (b :: p'), [], u, v => pathVal (b :: p') v = u
+  | (true :: p'), (true :: q'), u, v => compatP p' q' u v
+  | (false :: p'), (false :: q'), u, v => compatP p' q' u v
+  | _, _, _, _ => True
+
+def nest2Val : List Bool → List Bool → Nat → Nat → Nat → Nat
+  | [], _, u, _, _ => u
+  | (_ :: _), [], _, v, _ => v
+  | (true :: p'), (true :: q'), u, v, m =>
+      Nat.pair (nest2Val p' q' u v m) m
+  | (true :: p'), (false :: q'), u, v, m =>
+      Nat.pair (liftPath p' u m) (liftPath q' v m)
+  | (false :: p'), (true :: q'), u, v, m =>
+      Nat.pair (liftPath q' v m) (liftPath p' u m)
+  | (false :: p'), (false :: q'), u, v, m =>
+      Nat.pair m (nest2Val p' q' u v m)
+
+theorem compatP_of_hit : ∀ (p q : List Bool) (t : Nat),
+    compatP p q (pathVal p t) (pathVal q t) := by
+  intro p
+  induction p with
+  | nil => intro q t; exact rfl
+  | cons b r ih =>
+    cases b with
+    | false =>
+      intro q t
+      cases q with
+      | nil => exact rfl
+      | cons b2 q' =>
+        cases b2 with
+        | false => exact ih q' t.unpair.2
+        | true => exact trivial
+    | true =>
+      intro q t
+      cases q with
+      | nil => exact rfl
+      | cons b2 q' =>
+        cases b2 with
+        | true => exact ih q' t.unpair.1
+        | false => exact trivial
+
+theorem nest2Val_spec : ∀ (p q : List Bool) (u v m : Nat),
+    compatP p q u v →
+    pathVal p (nest2Val p q u v m) = u
+      ∧ pathVal q (nest2Val p q u v m) = v := by
+  intro p
+  induction p with
+  | nil =>
+    intro q u v m hc
+    exact ⟨rfl, hc⟩
+  | cons b r ih =>
+    cases b with
+    | false =>
+      intro q u v m hc
+      cases q with
+      | nil => exact ⟨hc, rfl⟩
+      | cons b2 q' =>
+        cases b2 with
+        | false =>
+          have hih := ih q' u v m hc
+          simp [nest2Val, pathVal, Nat.unpair_pair, hih.1, hih.2]
+        | true =>
+          simp [nest2Val, pathVal, Nat.unpair_pair, pathVal_liftPath]
+    | true =>
+      intro q u v m hc
+      cases q with
+      | nil => exact ⟨hc, rfl⟩
+      | cons b2 q' =>
+        cases b2 with
+        | true =>
+          have hih := ih q' u v m hc
+          simp [nest2Val, pathVal, Nat.unpair_pair, hih.1, hih.2]
+        | false =>
+          simp [nest2Val, pathVal, Nat.unpair_pair, pathVal_liftPath]
+
+theorem nest2Val_ge : ∀ (p q : List Bool) (u v m : Nat),
+    compatP p q u v →
+    (∃ t, m ≤ t ∧ pathVal p t = u ∧ pathVal q t = v) →
+    m ≤ nest2Val p q u v m := by
+  intro p
+  induction p with
+  | nil =>
+    intro q u v m _ hex
+    obtain ⟨t, ht1, ht2, -⟩ := hex
+    have ht0 : t = u := ht2
+    simp only [nest2Val]
+    omega
+  | cons b r ih =>
+    cases b with
+    | false =>
+      intro q u v m _ hex
+      cases q with
+      | nil =>
+        obtain ⟨t, ht1, -, ht3⟩ := hex
+        have ht0 : t = v := ht3
+        simp only [nest2Val]
+        omega
+      | cons b2 q' =>
+        cases b2 with
+        | false =>
+          simp only [nest2Val]
+          exact fst_le_pair m _
+        | true =>
+          obtain ⟨t, ht1, ht2, ht3⟩ := hex
+          by_cases hr : r = []
+          · by_cases hq : q' = []
+            · subst hr
+              subst hq
+              have h1 : t.unpair.2 = u := by
+                simpa [pathVal] using ht2
+              have h2 : t.unpair.1 = v := by
+                simpa [pathVal] using ht3
+              have ht0 : t = Nat.pair v u := by
+                calc t = Nat.pair t.unpair.1 t.unpair.2 :=
+                      (Nat.pair_unpair t).symm
+                  _ = Nat.pair v u := by rw [h2, h1]
+              simp [nest2Val, liftPath]
+              omega
+            · simp only [nest2Val]
+              exact le_trans (liftPath_ge hq v m) (fst_le_pair _ _)
+          · simp only [nest2Val]
+            exact le_trans (liftPath_ge hr u m) (snd_le_pair _ _)
+    | true =>
+      intro q u v m _ hex
+      cases q with
+      | nil =>
+        obtain ⟨t, ht1, -, ht3⟩ := hex
+        have ht0 : t = v := ht3
+        simp only [nest2Val]
+        omega
+      | cons b2 q' =>
+        cases b2 with
+        | true =>
+          simp only [nest2Val]
+          exact snd_le_pair _ m
+        | false =>
+          obtain ⟨t, ht1, ht2, ht3⟩ := hex
+          by_cases hr : r = []
+          · by_cases hq : q' = []
+            · subst hr
+              subst hq
+              have h1 : t.unpair.1 = u := by
+                simpa [pathVal] using ht2
+              have h2 : t.unpair.2 = v := by
+                simpa [pathVal] using ht3
+              have ht0 : t = Nat.pair u v := by
+                calc t = Nat.pair t.unpair.1 t.unpair.2 :=
+                      (Nat.pair_unpair t).symm
+                  _ = Nat.pair u v := by rw [h1, h2]
+              simp [nest2Val, liftPath]
+              omega
+            · simp only [nest2Val]
+              exact le_trans (liftPath_ge hq v m) (snd_le_pair _ _)
+          · simp only [nest2Val]
+            exact le_trans (liftPath_ge hr u m) (fst_le_pair _ _)
+
+#print axioms compatP_of_hit
+#print axioms nest2Val_spec
+#print axioms nest2Val_ge
+
 end SquaredBoundShadow
