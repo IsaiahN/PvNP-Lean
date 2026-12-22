@@ -14354,6 +14354,424 @@ theorem U_mono_B : ∀ (F : Nat) (c : OCode), Monotone (U F c) := by
       ≤ Uaux (U F) (F + 1) (codeSize c) c B'
     exact Uaux_mono_B (U F) (F + 1) ihF (codeSize c) c B B' hBB
 
+theorem EBT2_le_ΨU2_max : ∀ (F : Nat) (c : OCode) (x : Nat),
+    EBT2 F c x ≤ ΨU2 c (max F x) := by
+  intro F c x
+  exact le_trans (EBT2_mono_le (Nat.le_max_left F x) c x)
+    (le_trans (EBT2_le_ΨUeff (max F x) c x (Nat.le_max_right F x))
+      (ΨUeff_le_ΨU2 c (max F x) x (Nat.le_max_right F x)))
+
+/-- Ψv2 <= U envelope (kernel): comp cf term via out0Val envelope
++ U mono; prec via snd-chain hK (cg envelope inputs by pair/vBoundU
+mono, prevFuel term by fuel IH into prevCap); rfind' via
+EBT2 <= ΨU2(max) termwise. -/
+theorem Ψv2_le_U : ∀ (F : Nat) (c : OCode) (x : Nat),
+    Ψv2 F c x ≤ U F c x := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x
+      rw [Ψv2_zero_leaf_succ]
+      exact Nat.zero_le _
+    | succ =>
+      intro x
+      rw [Ψv2_succ_leaf_succ]
+      exact Nat.zero_le _
+    | left =>
+      intro x
+      exact Nat.zero_le _
+    | right =>
+      intro x
+      exact Nat.zero_le _
+    | query =>
+      intro x
+      rw [Ψv2_query_succ, U_query_succ]
+    | pair cf cg ihf ihg =>
+      intro x
+      rw [Ψv2_pair_eq, U_pair_eq]
+      exact Nat.add_le_add (ihf x) (ihg x)
+    | comp cf cg ihf ihg =>
+      intro x
+      rw [Ψv2_comp_eq, U_comp_eq]
+      refine Nat.add_le_add (ihg x) ?_
+      exact le_trans (ihf _) ((U_mono_B (F + 1) cf)
+        (out0Val_le_max_vBoundU cg x (F + 1)))
+    | prec cf cg ihf ihg =>
+      intro x
+      have hfst : x.unpair.1 ≤ Nat.sqrt x := fst_unpair_le_sqrt_local x
+      have hsnd : x.unpair.2 ≤ Nat.sqrt x := snd_unpair_le_sqrt_local x
+      have hK : ∀ mm, mm ≤ x.unpair.2 →
+          Ψv2 (F + 1) (.prec cf cg) (Nat.pair x.unpair.1 mm)
+            ≤ Uprec (U (F + 1))
+                (U F (.prec cf cg) (Nat.pair (Nat.sqrt x) (Nat.sqrt x)))
+                (F + 1) cf cg (Nat.sqrt x) mm := by
+        intro mm
+        induction mm with
+        | zero =>
+          intro _
+          rw [Ψv2_prec_snd0_succ]
+          show Ψv2 (F + 1) cf x.unpair.1 ≤ U (F + 1) cf (Nat.sqrt x)
+          exact le_trans (ihf _) ((U_mono_B (F + 1) cf) hfst)
+        | succ mm ihmm =>
+          intro hm
+          have hun1 : (Nat.pair x.unpair.1 (mm + 1)).unpair.1 = x.unpair.1 := by
+            rw [Nat.unpair_pair]
+          have hun2 : (Nat.pair x.unpair.1 (mm + 1)).unpair.2 = mm + 1 := by
+            rw [Nat.unpair_pair]
+          have hmm_sqrt : mm ≤ Nat.sqrt x := by omega
+          rw [Ψv2_prec_eq, hun1, hun2, if_neg (by omega : ¬ ((mm + 1 : Nat) = 0))]
+          show (mm + 1 + 1) * Ψv2 (F + 1) cf x.unpair.1
+              + EBSumOfC (fun j => Ψv2 (F + 1) cg
+                  (Nat.pair x.unpair.1
+                    (Nat.pair j (out0Val (.prec cf cg) (Nat.pair x.unpair.1 j) F))))
+                  (mm + 1 - 1)
+              + max (Ψv2 F (.prec cf cg) (Nat.pair x.unpair.1 (mm + 1 - 1)))
+                  (Ψv2 (F + 1) (.prec cf cg) (Nat.pair x.unpair.1 (mm + 1 - 1)))
+            ≤ (mm + 2) * U (F + 1) cf (Nat.sqrt x)
+              + EBSumOfC (fun j => U (F + 1) cg (Nat.pair (Nat.sqrt x) (Nat.pair j
+                  (max (Nat.pair (Nat.sqrt x) j)
+                    (vBoundU (F + 1) (.prec cf cg) (Nat.pair (Nat.sqrt x) j)))))) mm
+              + max (U F (.prec cf cg) (Nat.pair (Nat.sqrt x) (Nat.sqrt x)))
+                  (Uprec (U (F + 1))
+                    (U F (.prec cf cg) (Nat.pair (Nat.sqrt x) (Nat.sqrt x)))
+                    (F + 1) cf cg (Nat.sqrt x) mm)
+          have e_sub : mm + 1 - 1 = mm := by omega
+          rw [e_sub]
+          refine Nat.add_le_add (Nat.add_le_add ?_ ?_) ?_
+          · exact Nat.mul_le_mul_left _ (le_trans (ihf _) ((U_mono_B (F + 1) cf) hfst))
+          · refine EBSumOfC_mono_f (fun j => ?_) mm
+            refine le_trans (ihg _) ((U_mono_B (F + 1) cg) ?_)
+            refine pair_mono_local hfst (pair_mono_local le_rfl ?_)
+            refine le_trans (out0Val_le_max_vBoundU (.prec cf cg)
+              (Nat.pair x.unpair.1 j) F) ?_
+            exact max_le_max (pair_mono_local hfst le_rfl)
+              (le_trans ((vBoundU_mono F (.prec cf cg)) (pair_mono_local hfst le_rfl))
+                (vBoundU_mono_F (Nat.le_succ F) (.prec cf cg) _))
+          · refine max_le_max ?_ ?_
+            · refine le_trans (ihF (.prec cf cg) _) ((U_mono_B F (.prec cf cg)) ?_)
+              exact pair_mono_local hfst hmm_sqrt
+            · exact ihmm (by omega)
+      rw [U_prec_eq]
+      have hxpair : Ψv2 (F + 1) (.prec cf cg) x
+          = Ψv2 (F + 1) (.prec cf cg) (Nat.pair x.unpair.1 x.unpair.2) := by
+        rw [Nat.pair_unpair]
+      rw [hxpair]
+      refine le_trans (hK x.unpair.2 le_rfl) ?_
+      exact Uprec_mono (fun c => U_mono_B (F + 1) c) (F + 1) cf cg _ _ _ _ _ _
+        le_rfl le_rfl (snd_unpair_le_sqrt_local x)
+    | rfind' cf ihf =>
+      intro x
+      have hfst : x.unpair.1 ≤ Nat.sqrt x := fst_unpair_le_sqrt_local x
+      rw [Ψv2_rfind_eq, U_rfind_eq]
+      refine le_trans (EBSumOfC_le (M := max
+        (ΨU2 cf (max (F + 1) (Nat.pair (Nat.sqrt x) (Nat.sqrt x + Nat.sqrt (F + 1)))))
+        (U (F + 1) cf (Nat.pair (Nat.sqrt x) (Nat.sqrt x + Nat.sqrt (F + 1)))))
+        (fun k hk => ?_)) ?_
+      · refine le_trans (EBT2_le_ΨU2_max (F + 1) cf _) ?_
+        refine le_trans (ΨU2_mono_le (max_le_max le_rfl
+          (pair_mono_local hfst (Nat.add_le_add (snd_unpair_le_sqrt_local x)
+            (le_trans hk (stopIdx_le_sqrt_rfind cf x (F + 1)))))) cf) ?_
+        exact Nat.le_max_left _ _
+      · exact Nat.mul_le_mul_right _
+          (by have hh := stopIdx_le_sqrt_rfind cf x (F + 1); omega)
+
+theorem Uaux0_eq (d : Nat) (c : OCode) (B : Nat) (h : codeSize c ≤ d) :
+    Uaux (fun _ _ => 0) 0 d c B = U 0 c B :=
+  Uaux_irrel (fun _ _ => 0) 0 d (codeSize c) c B h (Nat.le_refl _)
+
+theorem U0_pair_eq (cf cg : OCode) (B : Nat) :
+    U 0 (.pair cf cg) B = U 0 cf B + U 0 cg B := by
+  have h1 : U 0 (.pair cf cg) B
+      = Uaux (fun _ _ => 0) 0 (codeSize cf + codeSize cg + 1) (.pair cf cg) B :=
+    (Uaux0_eq _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  show Uaux (fun _ _ => 0) 0 (codeSize cf + codeSize cg) cf B
+      + Uaux (fun _ _ => 0) 0 (codeSize cf + codeSize cg) cg B = _
+  rw [Uaux0_eq _ _ _ (by omega), Uaux0_eq _ _ _ (by omega)]
+
+theorem U0_comp_eq (cf cg : OCode) (B : Nat) :
+    U 0 (.comp cf cg) B
+      = U 0 cg B + U 0 cf (max B (vBoundU 0 cg B)) := by
+  have h1 : U 0 (.comp cf cg) B
+      = Uaux (fun _ _ => 0) 0 (codeSize cf + codeSize cg + 1) (.comp cf cg) B :=
+    (Uaux0_eq _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  show Uaux (fun _ _ => 0) 0 (codeSize cf + codeSize cg) cg B
+      + Uaux (fun _ _ => 0) 0 (codeSize cf + codeSize cg) cf (max B (vBoundU 0 cg B)) = _
+  rw [Uaux0_eq _ _ _ (by omega), Uaux0_eq _ _ _ (by omega)]
+
+theorem U0_rfind_eq (cf : OCode) (B : Nat) :
+    U 0 (.rfind' cf) B = (Nat.sqrt 0 + 2) * max
+      (ΨU2 cf (max 0 (Nat.pair (Nat.sqrt B) (Nat.sqrt B + Nat.sqrt 0))))
+      (U 0 cf (Nat.pair (Nat.sqrt B) (Nat.sqrt B + Nat.sqrt 0))) := by
+  have h1 : U 0 (.rfind' cf) B
+      = Uaux (fun _ _ => 0) 0 (codeSize cf + 1) (.rfind' cf) B :=
+    (Uaux0_eq _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  show (Nat.sqrt 0 + 2) * max
+      (ΨU2 cf (max 0 (Nat.pair (Nat.sqrt B) (Nat.sqrt B + Nat.sqrt 0))))
+      (Uaux (fun _ _ => 0) 0 (codeSize cf) cf (Nat.pair (Nat.sqrt B) (Nat.sqrt B + Nat.sqrt 0))) = _
+  rw [Uaux0_eq _ _ _ (Nat.le_refl _)]
+
+theorem U0_prec_eq (cf cg : OCode) (B : Nat) :
+    U 0 (.prec cf cg) B
+      = Uprec (U 0) 0 0 cf cg (Nat.sqrt B) (Nat.sqrt B) := by
+  have h1 : U 0 (.prec cf cg) B
+      = Uaux (fun _ _ => 0) 0 (codeSize cf + codeSize cg + 1) (.prec cf cg) B :=
+    (Uaux0_eq _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  show Uprec (Uaux (fun _ _ => 0) 0 (codeSize cf + codeSize cg)) 0 0 cf cg
+      (Nat.sqrt B) (Nat.sqrt B) = _
+  exact Uprec_congr 0 0 cf cg (Nat.sqrt B)
+    (fun y => Uaux0_eq _ cf y (by omega)) (fun y => Uaux0_eq _ cg y (by omega))
+    (Nat.sqrt B)
+
+/-- ΨU3m2 <= U envelope (kernel): same envelope charges the
+clamped ΨU3m2 (clamped inputs ≤ envelope inputs; prec prev
+same-fuel by snd IH; rfind' visited inputs ≤ envelope input). -/
+theorem ΨU3m2_le_U : ∀ (F : Nat) (c : OCode) (x : Nat),
+    ΨU3m2 c F x ≤ U F c x := by
+  intro F
+  induction F with
+  | zero =>
+    intro c
+    induction c with
+    | zero =>
+      intro x
+      rw [(ΨU3m2_leaf 0 x).1]
+      exact Nat.zero_le _
+    | succ =>
+      intro x
+      rw [(ΨU3m2_leaf 0 x).2.1]
+      exact Nat.zero_le _
+    | left =>
+      intro x
+      rw [(ΨU3m2_leaf 0 x).2.2.1]
+      exact Nat.zero_le _
+    | right =>
+      intro x
+      rw [(ΨU3m2_leaf 0 x).2.2.2.1]
+      exact Nat.zero_le _
+    | query =>
+      intro x
+      rw [ΨU3m2_query]
+      exact le_rfl
+    | pair cf cg ihf ihg =>
+      intro x
+      rw [ΨU3m2_pair_eq, U0_pair_eq]
+      exact Nat.add_le_add (ihf x) (ihg x)
+    | comp cf cg ihf ihg =>
+      intro x
+      rw [ΨU3m2_comp_eq, U0_comp_eq]
+      refine Nat.add_le_add (ihg x) ?_
+      exact le_trans (ihf _) ((U_mono_B 0 cf)
+        (le_trans (Nat.min_le_left _ _) (out0Val_le_max_vBoundU cg x 0)))
+    | prec cf cg ihf ihg =>
+      intro x
+      have hfst : x.unpair.1 ≤ Nat.sqrt x := fst_unpair_le_sqrt_local x
+      have hK : ∀ mm, mm ≤ x.unpair.2 →
+          ΨU3m2 (.prec cf cg) 0 (Nat.pair x.unpair.1 mm)
+            ≤ Uprec (U 0) 0 0 cf cg (Nat.sqrt x) mm := by
+        intro mm
+        induction mm with
+        | zero =>
+          intro _
+          rw [ΨU3m2_prec_snd0]
+          show ΨU3m2 cf 0 x.unpair.1 ≤ U 0 cf (Nat.sqrt x)
+          exact le_trans (ihf _) ((U_mono_B 0 cf) hfst)
+        | succ mm ihmm =>
+          intro hm
+          have hun1 : (Nat.pair x.unpair.1 (mm + 1)).unpair.1 = x.unpair.1 := by
+            rw [Nat.unpair_pair]
+          have hun2 : (Nat.pair x.unpair.1 (mm + 1)).unpair.2 = mm + 1 := by
+            rw [Nat.unpair_pair]
+          rw [ΨU3m2_prec_eq, hun1, hun2, if_neg (by omega : ¬ ((mm + 1 : Nat) = 0))]
+          show (mm + 1 + 1) * ΨU3m2 cf 0 x.unpair.1
+              + EBSumOfC (fun j => ΨU3m2 cg 0
+                  (min (Nat.pair x.unpair.1
+                    (Nat.pair j (out0Val (.prec cf cg) (Nat.pair x.unpair.1 j) 0))) 0))
+                  (mm + 1 - 1)
+              + ΨU3m2 (.prec cf cg) 0 (Nat.pair x.unpair.1 (mm + 1 - 1))
+            ≤ (mm + 2) * U 0 cf (Nat.sqrt x)
+              + EBSumOfC (fun j => U 0 cg (Nat.pair (Nat.sqrt x) (Nat.pair j
+                  (max (Nat.pair (Nat.sqrt x) j)
+                    (vBoundU 0 (.prec cf cg) (Nat.pair (Nat.sqrt x) j)))))) mm
+              + max 0 (Uprec (U 0) 0 0 cf cg (Nat.sqrt x) mm)
+          have e_sub : mm + 1 - 1 = mm := by omega
+          rw [e_sub]
+          refine Nat.add_le_add (Nat.add_le_add ?_ ?_) ?_
+          · exact Nat.mul_le_mul_left _ (le_trans (ihf _) ((U_mono_B 0 cf) hfst))
+          · refine EBSumOfC_mono_f (fun j => ?_) mm
+            refine le_trans (ihg _) ((U_mono_B 0 cg) ?_)
+            refine le_trans (Nat.min_le_left _ _) ?_
+            refine pair_mono_local hfst (pair_mono_local le_rfl ?_)
+            refine le_trans (out0Val_le_max_vBoundU (.prec cf cg)
+              (Nat.pair x.unpair.1 j) 0) ?_
+            exact max_le_max (pair_mono_local hfst le_rfl)
+              ((vBoundU_mono 0 (.prec cf cg)) (pair_mono_local hfst le_rfl))
+          · exact le_trans (ihmm (by omega)) (Nat.le_max_right _ _)
+      rw [U0_prec_eq]
+      have hxpair : ΨU3m2 (.prec cf cg) 0 x
+          = ΨU3m2 (.prec cf cg) 0 (Nat.pair x.unpair.1 x.unpair.2) := by
+        rw [Nat.pair_unpair]
+      rw [hxpair]
+      refine le_trans (hK x.unpair.2 le_rfl) ?_
+      exact Uprec_mono (fun c => U_mono_B 0 c) 0 cf cg _ _ _ _ _ _
+        le_rfl le_rfl (snd_unpair_le_sqrt_local x)
+    | rfind' cf ihf =>
+      intro x
+      have hfst : x.unpair.1 ≤ Nat.sqrt x := fst_unpair_le_sqrt_local x
+      rw [ΨU3m2_rfind_eq, U0_rfind_eq]
+      refine le_trans (EBSumOfC_le (M := max
+        (ΨU2 cf (max 0 (Nat.pair (Nat.sqrt x) (Nat.sqrt x + Nat.sqrt 0))))
+        (U 0 cf (Nat.pair (Nat.sqrt x) (Nat.sqrt x + Nat.sqrt 0))))
+        (fun k hk => ?_)) ?_
+      · refine le_trans (ihf _) ?_
+        refine le_trans ((U_mono_B 0 cf) ?_) (Nat.le_max_right _ _)
+        exact pair_mono_local hfst (Nat.add_le_add (snd_unpair_le_sqrt_local x)
+          (le_trans hk (stopIdx_le_sqrt_rfind cf x 0)))
+      · exact Nat.mul_le_mul_right _
+          (by have hh := stopIdx_le_sqrt_rfind cf x 0; omega)
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x
+      rw [(ΨU3m2_leaf (F + 1) x).1]
+      exact Nat.zero_le _
+    | succ =>
+      intro x
+      rw [(ΨU3m2_leaf (F + 1) x).2.1]
+      exact Nat.zero_le _
+    | left =>
+      intro x
+      rw [(ΨU3m2_leaf (F + 1) x).2.2.1]
+      exact Nat.zero_le _
+    | right =>
+      intro x
+      rw [(ΨU3m2_leaf (F + 1) x).2.2.2.1]
+      exact Nat.zero_le _
+    | query =>
+      intro x
+      rw [ΨU3m2_query, U_query_succ]
+    | pair cf cg ihf ihg =>
+      intro x
+      rw [ΨU3m2_pair_eq, U_pair_eq]
+      exact Nat.add_le_add (ihf x) (ihg x)
+    | comp cf cg ihf ihg =>
+      intro x
+      rw [ΨU3m2_comp_eq, U_comp_eq]
+      refine Nat.add_le_add (ihg x) ?_
+      exact le_trans (ihf _) ((U_mono_B (F + 1) cf)
+        (le_trans (Nat.min_le_left _ _) (out0Val_le_max_vBoundU cg x (F + 1))))
+    | prec cf cg ihf ihg =>
+      intro x
+      have hfst : x.unpair.1 ≤ Nat.sqrt x := fst_unpair_le_sqrt_local x
+      have hK : ∀ mm, mm ≤ x.unpair.2 →
+          ΨU3m2 (.prec cf cg) (F + 1) (Nat.pair x.unpair.1 mm)
+            ≤ Uprec (U (F + 1))
+                (U F (.prec cf cg) (Nat.pair (Nat.sqrt x) (Nat.sqrt x)))
+                (F + 1) cf cg (Nat.sqrt x) mm := by
+        intro mm
+        induction mm with
+        | zero =>
+          intro _
+          rw [ΨU3m2_prec_snd0]
+          show ΨU3m2 cf (F + 1) x.unpair.1 ≤ U (F + 1) cf (Nat.sqrt x)
+          exact le_trans (ihf _) ((U_mono_B (F + 1) cf) hfst)
+        | succ mm ihmm =>
+          intro hm
+          have hun1 : (Nat.pair x.unpair.1 (mm + 1)).unpair.1 = x.unpair.1 := by
+            rw [Nat.unpair_pair]
+          have hun2 : (Nat.pair x.unpair.1 (mm + 1)).unpair.2 = mm + 1 := by
+            rw [Nat.unpair_pair]
+          rw [ΨU3m2_prec_eq, hun1, hun2, if_neg (by omega : ¬ ((mm + 1 : Nat) = 0))]
+          show (mm + 1 + 1) * ΨU3m2 cf (F + 1) x.unpair.1
+              + EBSumOfC (fun j => ΨU3m2 cg (F + 1)
+                  (min (Nat.pair x.unpair.1
+                    (Nat.pair j (out0Val (.prec cf cg) (Nat.pair x.unpair.1 j) (F + 1)))) (F + 1)))
+                  (mm + 1 - 1)
+              + ΨU3m2 (.prec cf cg) (F + 1) (Nat.pair x.unpair.1 (mm + 1 - 1))
+            ≤ (mm + 2) * U (F + 1) cf (Nat.sqrt x)
+              + EBSumOfC (fun j => U (F + 1) cg (Nat.pair (Nat.sqrt x) (Nat.pair j
+                  (max (Nat.pair (Nat.sqrt x) j)
+                    (vBoundU (F + 1) (.prec cf cg) (Nat.pair (Nat.sqrt x) j)))))) mm
+              + max (U F (.prec cf cg) (Nat.pair (Nat.sqrt x) (Nat.sqrt x)))
+                  (Uprec (U (F + 1))
+                    (U F (.prec cf cg) (Nat.pair (Nat.sqrt x) (Nat.sqrt x)))
+                    (F + 1) cf cg (Nat.sqrt x) mm)
+          have e_sub : mm + 1 - 1 = mm := by omega
+          rw [e_sub]
+          refine Nat.add_le_add (Nat.add_le_add ?_ ?_) ?_
+          · exact Nat.mul_le_mul_left _ (le_trans (ihf _) ((U_mono_B (F + 1) cf) hfst))
+          · refine EBSumOfC_mono_f (fun j => ?_) mm
+            refine le_trans (ihg _) ((U_mono_B (F + 1) cg) ?_)
+            refine le_trans (Nat.min_le_left _ _) ?_
+            refine pair_mono_local hfst (pair_mono_local le_rfl ?_)
+            refine le_trans (out0Val_le_max_vBoundU (.prec cf cg)
+              (Nat.pair x.unpair.1 j) (F + 1)) ?_
+            exact max_le_max (pair_mono_local hfst le_rfl)
+              ((vBoundU_mono (F + 1) (.prec cf cg)) (pair_mono_local hfst le_rfl))
+          · exact le_trans (ihmm (by omega)) (Nat.le_max_right _ _)
+      rw [U_prec_eq]
+      have hxpair : ΨU3m2 (.prec cf cg) (F + 1) x
+          = ΨU3m2 (.prec cf cg) (F + 1) (Nat.pair x.unpair.1 x.unpair.2) := by
+        rw [Nat.pair_unpair]
+      rw [hxpair]
+      refine le_trans (hK x.unpair.2 le_rfl) ?_
+      exact Uprec_mono (fun c => U_mono_B (F + 1) c) (F + 1) cf cg _ _ _ _ _ _
+        le_rfl le_rfl (snd_unpair_le_sqrt_local x)
+    | rfind' cf ihf =>
+      intro x
+      have hfst : x.unpair.1 ≤ Nat.sqrt x := fst_unpair_le_sqrt_local x
+      rw [ΨU3m2_rfind_eq, U_rfind_eq]
+      refine le_trans (EBSumOfC_le (M := max
+        (ΨU2 cf (max (F + 1) (Nat.pair (Nat.sqrt x) (Nat.sqrt x + Nat.sqrt (F + 1)))))
+        (U (F + 1) cf (Nat.pair (Nat.sqrt x) (Nat.sqrt x + Nat.sqrt (F + 1)))))
+        (fun k hk => ?_)) ?_
+      · refine le_trans (ihf _) ?_
+        refine le_trans ((U_mono_B (F + 1) cf) ?_) (Nat.le_max_right _ _)
+        exact pair_mono_local hfst (Nat.add_le_add (snd_unpair_le_sqrt_local x)
+          (le_trans hk (stopIdx_le_sqrt_rfind cf x (F + 1))))
+      · exact Nat.mul_le_mul_right _
+          (by have hh := stopIdx_le_sqrt_rfind cf x (F + 1); omega)
+
+/-- Comp-clause envelope (kernel): ΨU3m2 cf effort at the
+unclamped actual output is charged by the uniform envelope at
+`max x (vBoundU F cg x)` — terms of `(cg, x, F)` only. -/
+theorem ΨU3m2_comp_envelope (cf cg : OCode) (F x : Nat) :
+    ΨU3m2 cf F (out0Val cg x F) ≤ U F cf (max x (vBoundU F cg x)) :=
+  le_trans (ΨU3m2_le_U F cf _) ((U_mono_B F cf) (out0Val_le_max_vBoundU cg x F))
+
+/-- Comp-clause envelope for Ψv2 (kernel). -/
+theorem Ψv2_comp_envelope (cf cg : OCode) (F x : Nat) :
+    Ψv2 F cf (out0Val cg x F) ≤ U F cf (max x (vBoundU F cg x)) :=
+  le_trans (Ψv2_le_U F cf _) ((U_mono_B F cf) (out0Val_le_max_vBoundU cg x F))
+
+/-- Loop_18 comp instance now charged (kernel): EBT3 = 24 ≤
+Ψv2 = (≥25 by the (snd+1)^2 precChain-1 bound at snd 24 = 4). -/
+theorem Ψv2_comp_pairss_instance :
+    EBT3 4 (.comp (precChain 1) (.pair .succ .succ)) 3
+      ≤ Ψv2 4 (.comp (precChain 1) (.pair .succ .succ)) 3
+    ∧ 24 ≤ Ψv2 4 (.comp (precChain 1) (.pair .succ .succ)) 3 := by
+  have hpair44 : Nat.pair 4 4 = 24 := by rw [pair_eq_local]; norm_num
+  have hcomp : Ψv2 4 (.comp (precChain 1) (.pair .succ .succ)) 3
+      = Ψv2 4 (precChain 1) (out0Val (.pair .succ .succ) 3 4) := by
+    have hh := Ψv2_comp_eq (precChain 1) (.pair .succ .succ) 3 3
+    rw [Ψv2_pair_eq, Ψv2_succ_leaf_succ] at hh
+    simpa using hh
+  refine ⟨EBT3_le_Ψv2 4 _ 3, ?_⟩
+  rw [hcomp, out0Val_pairss_three_four, ← hpair44]
+  have h25 : (25 : Nat) ≤ Ψv2 4 (precChain 1) (Nat.pair 4 4) :=
+    Ψv2_precChain1_ge_sq 4 4 4 (by norm_num)
+  omega
+
 #print axioms ΨU3m2_precChain_nest_lt_altQ
 
 end BothCollapseShadow
