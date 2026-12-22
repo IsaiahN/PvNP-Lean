@@ -2465,6 +2465,240 @@ theorem encode_decode_on_image : ∀ n : Nat,
   rw [decode_encode]
 
 
+/-! ## 11. (loop_bridgecoding_04, Task 1) Leak characterization for the prec lazy coding
+
+`progL_correct` (section 9) gives the `progL` query count as
+`lazyQ`. Here the gap between `lazyQ` and the true lazy evalC
+query count is isolated as an explicit recursive term `leakQ`:
+
+- `lazyQ_eq_evalC_add_leak`: `lazyQ O a c = (evalC O a c).2.1 +
+  leakQ O a c` for every circuit/oracle/assignment (kernel).
+  At an `iteC` node the leak contribution is `leakQ cond +
+  leakQ y` on the else path and `leakQ cond + leakQ x +
+  2 * lazyQ y` on the then path (prec base + recursion base).
+- `leakQ_eq_zero_iff` (pointwise, kernel): `leakQ O a c = 0`
+  iff the recursive pointwise condition `leakZeroAt O a c`
+  holds (at each iteC node on the taken path: sub-leaks zero,
+  and on the then path additionally `lazyQ y = 0`).
+- `progL_exact_iff_leakZeroAt` (kernel): `progL` is lazy-exact
+  at `(O, acode)` (some fuel evaluation with value and evalC
+  query count) iff `leakZeroAt O (assign acode) c`.
+- Sufficient structural fragment: `iteElseFree c = true` implies
+  `leakQ = 0` everywhere (`leakQ_eq_zero_of_iteElseFree`, from
+  `lazyQ_eq_of_iteElseFree` + the characterization), recovering
+  `progL_tmCost_exact`.
+- The structural condition is NOT necessary pointwise-universally:
+  `leakQ_zero_not_imp_iteElseFree` exhibits a circuit with
+  `leakQ = 0` for all oracles/assignments whose else-branch is
+  queried (`iteC constF (oracleLeaf 0) (oracleLeaf 1)`; cond is
+  constant-false, so the then-leak term is never paid). Exactness
+  is therefore a pointwise (oracle-dependent) property, exactly
+  `leakZeroAt`; `iteElseFree` is its clean structural sufficient
+  fragmentation. A general impossibility theorem for arbitrary
+  oracle-independent codings on the full fragment is NOT claimed
+  (it would need the traced-evaluator prefix invariant sketched
+  in section 9); the symmetric prec coding grounding the
+  then-oracle-free fragment is likewise not formalized. -/
+
+/-- Explicit leak term: `lazyQ - evalC queries`, recursively. -/
+def leakQ (O a : Nat → Bool) : Circ → Nat
+  | .constF => 0
+  | .constT => 0
+  | .input _ => 0
+  | .oracleLeaf _ => 0
+  | .notC c => leakQ O a c
+  | .andC x y => leakQ O a x + leakQ O a y
+  | .orC x y => leakQ O a x + leakQ O a y
+  | .oracleOf c => leakQ O a c
+  | .iteC cond x y =>
+    leakQ O a cond
+      + (if (evalC O a cond).1
+        then leakQ O a x + 2 * lazyQ O a y
+        else leakQ O a y)
+
+/-- Characterization: progL query count = lazy evalC count + leak. -/
+theorem lazyQ_eq_evalC_add_leak : ∀ (c : Circ) (O a : Nat → Bool),
+    lazyQ O a c = (evalC O a c).2.1 + leakQ O a c := by
+  intro c
+  induction c with
+  | constF => intro O a; rfl
+  | constT => intro O a; rfl
+  | input i => intro O a; rfl
+  | oracleLeaf k => intro O a; rfl
+  | notC c ih =>
+    intro O a
+    simp [lazyQ, leakQ, evalC_notC, ih]
+  | andC x y ihx ihy =>
+    intro O a
+    simp only [lazyQ, leakQ, evalC_andC, ihx, ihy]
+    omega
+  | orC x y ihx ihy =>
+    intro O a
+    simp only [lazyQ, leakQ, evalC_orC, ihx, ihy]
+    omega
+  | oracleOf c ih =>
+    intro O a
+    simp only [lazyQ, leakQ, evalC_oracleOf, ih]
+    omega
+  | iteC cond x y ihc ihx ihy =>
+    intro O a
+    by_cases hc : (evalC O a cond).1 <;>
+      simp [lazyQ, leakQ, evalC_iteC, hc, ihc, ihx, ihy] <;> omega
+
+/-- Pointwise leak-free condition (recursive, oracle-dependent). -/
+def leakZeroAt (O a : Nat → Bool) : Circ → Prop
+  | .constF => True
+  | .constT => True
+  | .input _ => True
+  | .oracleLeaf _ => True
+  | .notC c => leakZeroAt O a c
+  | .andC x y => leakZeroAt O a x ∧ leakZeroAt O a y
+  | .orC x y => leakZeroAt O a x ∧ leakZeroAt O a y
+  | .oracleOf c => leakZeroAt O a c
+  | .iteC cond x y =>
+    leakZeroAt O a cond
+      ∧ (if (evalC O a cond).1
+        then leakZeroAt O a x ∧ lazyQ O a y = 0
+        else leakZeroAt O a y)
+
+theorem leakQ_eq_zero_iff : ∀ (c : Circ) (O a : Nat → Bool),
+    leakQ O a c = 0 ↔ leakZeroAt O a c := by
+  intro c
+  induction c with
+  | constF => intro O a; simp [leakQ, leakZeroAt]
+  | constT => intro O a; simp [leakQ, leakZeroAt]
+  | input i => intro O a; simp [leakQ, leakZeroAt]
+  | oracleLeaf k => intro O a; simp [leakQ, leakZeroAt]
+  | notC c ih =>
+    intro O a
+    simp [leakQ, leakZeroAt, ih]
+  | andC x y ihx ihy =>
+    intro O a
+    simp [leakQ, leakZeroAt, ihx, ihy, Nat.add_eq_zero]
+  | orC x y ihx ihy =>
+    intro O a
+    simp [leakQ, leakZeroAt, ihx, ihy, Nat.add_eq_zero]
+  | oracleOf c ih =>
+    intro O a
+    simp [leakQ, leakZeroAt, ih]
+  | iteC cond x y ihc ihx ihy =>
+    intro O a
+    by_cases hc : (evalC O a cond).1 <;>
+      simp [leakQ, leakZeroAt, hc, ihc, ihx, ihy, Nat.add_eq_zero] <;>
+      omega
+
+/-- On the else-oracle-free fragment the leak vanishes everywhere. -/
+theorem leakQ_eq_zero_of_iteElseFree (c : Circ)
+    (hc : iteElseFree c = true) (O a : Nat → Bool) :
+    leakQ O a c = 0 := by
+  have h1 := lazyQ_eq_evalC_add_leak c O a
+  have h2 := lazyQ_eq_of_iteElseFree c hc O a
+  omega
+
+/-- Pointwise characterization of progL lazy-exactness. -/
+theorem progL_exact_iff_leakZeroAt (c : Circ) (O : Nat → Bool)
+    (acode : Nat) :
+    (∃ F : Nat, OEvalnQ O F (progL acode c) 0
+        = some ((if (evalC O (assign acode) c).1 then 1 else 0),
+          (evalC O (assign acode) c).2.1))
+      ↔ leakZeroAt O (assign acode) c := by
+  constructor
+  · rintro ⟨F₂, hF₂⟩
+    obtain ⟨F₁, hF₁⟩ := progL_correct c O acode
+    have hmono1 := OEvalnQ_mono F₁ (max F₁ F₂) (Nat.le_max_left F₁ F₂) _ 0 O _
+      hF₁
+    have hmono2 := OEvalnQ_mono F₂ (max F₁ F₂) (Nat.le_max_right F₁ F₂) _ 0 O _
+      hF₂
+    rw [hmono2] at hmono1
+    have hqeq : lazyQ O (assign acode) c
+        = (evalC O (assign acode) c).2.1 :=
+      (congrArg Prod.snd (Option.some.inj hmono1)).symm
+    have hleak : leakQ O (assign acode) c = 0 := by
+      have h3 := lazyQ_eq_evalC_add_leak c O (assign acode)
+      omega
+    exact (leakQ_eq_zero_iff c O (assign acode)).mp hleak
+  · intro hz
+    have hleak : leakQ O (assign acode) c = 0 :=
+      (leakQ_eq_zero_iff c O (assign acode)).mpr hz
+    obtain ⟨F, hF⟩ := progL_correct c O acode
+    refine ⟨F, ?_⟩
+    rw [lazyQ_eq_evalC_add_leak c O (assign acode), hleak, Nat.add_zero] at hF
+    exact hF
+
+/-- The structural else-free condition is not necessary: a
+constant-false cond never pays the then-branch leak, so leak is
+identically zero although the else-branch is queried. -/
+theorem leakQ_zero_not_imp_iteElseFree :
+    (∀ O a : Nat → Bool,
+      leakQ O a (.iteC .constF (.oracleLeaf 0) (.oracleLeaf 1)) = 0)
+    ∧ iteElseFree (.iteC .constF (.oracleLeaf 0) (.oracleLeaf 1))
+        = false := by
+  constructor
+  · intro O a
+    simp [leakQ, evalC]
+  · decide
+
+/-! ## 12. (loop_bridgecoding_04, Task 2) Image characterization for the prog coding
+
+Section 10 refuted BridgeData surjectivity for `encodeProg`
+(`prog_ne_rfind`: no `.rfind'` head) and retraction in the other
+direction (`encodeProg_no_retraction`: assignment-bit collisions).
+Here the image is characterized at head-constructor level, and the
+on-image reverse equation is proved for `encodeProg` (noncomputable
+section, by choice on the range) and recalled for the Nat coding:
+
+- `prog_head`: every `prog acode c` has head `.zero` or `.comp`
+  (never `.query`/`.prec`/`.rfind'`/`.left`/`.right`/`.succ` bare);
+  hence e.g. `.query`, `.prec .zero .zero`, `.rfind' .zero` are all
+  outside the image (corollaries as stated for `rfind'` in
+  section 10, same induction).
+- `encodeProg_decode_on_image`: some (necessarily noncomputable,
+  choice-based) decode satisfies `encodeProg (decode q) = q` on
+  the range of `encodeProg`. Together with
+  `encodeProg_no_retraction` this pins the BridgeData B0 status
+  for this coding: forward retraction impossible (collisions),
+  reverse on-image possible only by choice, reverse global
+  impossible (head characterization). The loop_01 Nat coding
+  remains the coding with a computable `decode o encode = id` on
+  Circ (`decode_encode`) and on-image reverse
+  (`encode_decode_on_image`, section 10), but its codomain is Nat,
+  not OCode x Nat. No OCode-valued coding with both retraction
+  directions on a named fragment is claimed. -/
+
+theorem constNat_head : ∀ k : Nat,
+    constNat k = .zero ∨ ∃ cf cg : OCode, constNat k = .comp cf cg := by
+  intro k
+  cases k with
+  | zero => exact Or.inl rfl
+  | succ k => exact Or.inr ⟨.succ, constNat k, rfl⟩
+
+/-- Head characterization of the prog image. -/
+theorem prog_head : ∀ (acode : Nat) (c : Circ),
+    prog acode c = .zero ∨ ∃ cf cg : OCode, prog acode c = .comp cf cg := by
+  intro acode c
+  cases c with
+  | constF => exact Or.inl rfl
+  | constT => exact constNat_head 1
+  | input i => exact constNat_head _
+  | oracleLeaf k => exact Or.inr ⟨.query, constNat k, rfl⟩
+  | notC c => exact Or.inr ⟨notProg, prog acode c, rfl⟩
+  | andC x y => exact Or.inr ⟨andProg, _, rfl⟩
+  | orC x y => exact Or.inr ⟨orProg, _, rfl⟩
+  | oracleOf c => exact Or.inr ⟨.query, prog acode c, rfl⟩
+  | iteC cond x y => exact Or.inr ⟨_, _, rfl⟩
+
+/-- On-image reverse equation for `encodeProg` (choice section;
+no computability claimed). -/
+theorem encodeProg_decode_on_image :
+    ∃ decode : OCode × Nat → Alg,
+      ∀ q, (∃ p, encodeProg p = q) → encodeProg (decode q) = q := by
+  classical
+  refine ⟨fun q => if h : ∃ p, encodeProg p = q
+    then Classical.choose h else (.constF, 0), fun q hq => ?_⟩
+  simp only [dif_pos hq]
+  exact Classical.choose_spec hq
+
+
 /-! ## Axiom audit -/
 
 #print axioms decode_encode
@@ -2503,5 +2737,12 @@ theorem encode_decode_on_image : ∀ n : Nat,
 #print axioms encodeProg_not_surjective
 #print axioms encodeProg_no_retraction
 #print axioms encode_decode_on_image
+#print axioms lazyQ_eq_evalC_add_leak
+#print axioms leakQ_eq_zero_iff
+#print axioms leakQ_eq_zero_of_iteElseFree
+#print axioms progL_exact_iff_leakZeroAt
+#print axioms leakQ_zero_not_imp_iteElseFree
+#print axioms prog_head
+#print axioms encodeProg_decode_on_image
 
 end BridgeCodingShadow
