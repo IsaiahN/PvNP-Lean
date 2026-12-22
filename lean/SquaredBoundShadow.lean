@@ -6185,6 +6185,171 @@ theorem hitBound2_comp_right_succ :
 #print axioms hitBound2_comp_left_succ
 #print axioms hitBound2_comp_right_succ
 
+/-! ## Prec with query head, generalized (sqbound_16)
+
+`prec_right_query_empty` (sqbound_07) is the case `cf = right`
+of the following rounds lemma: for `prec cf .query` under the
+empty oracle, if `cf` at the seed `a` evaluates (at every fuel
+`>= a`) to the same `(b, q)`, then round `t = 0` returns `(b, q)`
+and every round `t >= 1` returns `0` with `t * (q + 1) + q`
+queries (the last round is an empty query, whose output is `0`
+regardless of the recursion value). Hence `rfind' (prec cf
+.query)` stops within one step: at `s >= 1` immediately, at
+`s = 0` after at most one further round. This is `H(prec cf
+.query)` with explicit query counts; `prec cf cg` for general
+`cg` is not proved here. -/
+
+theorem prec_cf_query_empty (cf : OCode) (b q a : Nat)
+    (hcf : ∀ f, a ≤ f →
+      OEvalnQ (fun _ => false) (f + 1) cf a = some (b, q)) :
+    ∀ (t f : Nat), t ≤ f → a ≤ f →
+      (∀ s ≤ t, Nat.pair a s ≤ f - (t - s)) →
+      (∀ s < t, Nat.pair a (Nat.pair s (if s = 0 then b else 0))
+        ≤ f - (t - s) + 1) →
+      OEvalnQ (fun _ => false) (f + 1) (.prec cf .query) (Nat.pair a t)
+        = if t = 0 then some (b, q) else some (0, t * (q + 1) + q) := by
+  intro t
+  induction t with
+  | zero =>
+    intro f _ ha h3 _
+    have hg : Nat.pair a 0 ≤ f := by
+      have := h3 0 le_rfl
+      simpa using this
+    simp [OEvalnQ, Nat.unpair_pair, hg, hcf f ha]
+  | succ t ih =>
+    intro f ht ha h3 h4
+    obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    have ht' : t ≤ f' := by omega
+    have ha' : a ≤ f' := by
+      have h1 := h3 0 (by omega)
+      simp at h1
+      have h2 : a ≤ Nat.pair a 0 := by
+        have hsq := sq_fst_le_pair a 0
+        by_cases ha0 : a = 0
+        · omega
+        · have h3' : a ≤ a * a := Nat.le_mul_of_pos_right a (by omega)
+          simp at hsq ⊢
+          omega
+      omega
+    have hrec := ih f' ht' ha' (by
+      intro s hs
+      have := h3 s (by omega)
+      omega) (by
+      intro s hs
+      have := h4 s (by omega)
+      omega)
+    have hgouter : Nat.pair a (t + 1) ≤ f' + 1 := by
+      have := h3 (t + 1) le_rfl
+      simpa using this
+    have hgq : Nat.pair a (Nat.pair t (if t = 0 then b else 0))
+        ≤ f' + 1 := by
+      have := h4 t (by omega)
+      omega
+    have hcf1 := hcf (f' + 1) (by omega)
+    by_cases ht0 : t = 0
+    · subst ht0
+      have hgq0 : Nat.pair a (Nat.pair 0 b) ≤ f' + 1 := by
+        simpa using hgq
+      have hg0 : Nat.pair a 0 ≤ f' := by
+        have := h3 0 (by omega)
+        simpa using this
+      have hcf0 := hcf f' ha'
+      simp [OEvalnQ, Nat.unpair_pair, hgouter, ha, ha', hcf1, hcf0, hrec, hgq0,
+        hg0] <;> ring
+    · have hrec' : OEvalnQ (fun _ => false) (f' + 1) (.prec cf .query)
+          (Nat.pair a t) = some (0, t * (q + 1) + q) := by
+        rwa [if_neg ht0] at hrec
+      have hstep : OEvalnQ (fun _ => false) (f' + 1 + 1)
+            (.prec cf .query) (Nat.pair a (t + 1))
+          = do
+            guard (Nat.pair a (t + 1) ≤ f' + 1)
+            let (_b, qb) ← OEvalnQ (fun _ => false) (f' + 1 + 1) cf a
+            let (i, qi) ← OEvalnQ (fun _ => false) (f' + 1)
+              (.prec cf .query) (Nat.pair a t)
+            let (z, qz) ← OEvalnQ (fun _ => false) (f' + 1 + 1) .query
+              (Nat.pair a (Nat.pair t i))
+            return (z, qb + qi + qz) := by
+        simp [OEvalnQ, Nat.unpair_pair, hgouter, ha]
+      have hgq0 : Nat.pair a (Nat.pair t 0) ≤ f' + 1 := by
+        rwa [if_neg ht0] at hgq
+      rw [hstep, hrec']
+      simp [OEvalnQ, ha, hgq0, ht0, hgouter, hcf1]
+      ring
+
+/-- `rfind' (prec cf .query)` stops within one step under the
+displayed guards: at start second component `s >= 1` the prec
+value is `0`; at `s = 0` the prec value is the seed value `b`,
+stopping at `0` iff `b = 0` and at `1` otherwise. -/
+theorem rfind'_prec_cf_query_empty (cf : OCode) (b q a2 s f : Nat)
+    (hcf : ∀ g, a2 ≤ g →
+      OEvalnQ (fun _ => false) (g + 1) cf a2 = some (b, q))
+    (hf : 3 ≤ f)
+    (hguard0 : Nat.pair a2 s ≤ f - 1)
+    (hguardA : a2 ≤ f - 2)
+    (hguardB : ∀ u ≤ max s 1, Nat.pair a2 u ≤ f - 2 - max s 1)
+    (hguardC : ∀ u < max s 1,
+      Nat.pair a2 (Nat.pair u (if u = 0 then b else 0))
+        ≤ f - 2 - max s 1)
+    (hs_le : s ≤ f - 2) :
+    OEvalnQ (fun _ => false) f (.rfind' (.prec cf .query))
+        (Nat.pair a2 s)
+      = if s = 0 then
+          (if b = 0 then some (0, q) else some (1, 3 * q + 1))
+        else some (s, s * (q + 1) + q) := by
+  by_cases hs : s = 0
+  · subst hs
+    have hprec0 := prec_cf_query_empty cf b q a2 hcf 0 (f - 1) (by omega)
+      (by omega) (by
+        intro u hu
+        have hu0 : u = 0 := by omega
+        subst hu0
+        have := hguardB 0 (by omega)
+        simp at this ⊢
+        omega) (by intro u hu; omega)
+    by_cases hb : b = 0
+    · have hf1 : f = (f - 1) + 1 := by omega
+      rw [hf1]
+      simp [OEvalnQ, Nat.unpair_pair, hguard0, hprec0, hb]
+    · have hprec1 := prec_cf_query_empty cf b q a2 hcf 1 (f - 2) (by omega)
+        (by omega) (by
+          intro u hu
+          have := hguardB u (by omega)
+          omega) (by
+          intro u hu
+          have hu0 : u = 0 := by omega
+          subst hu0
+          have hcc : Nat.pair a2 (Nat.pair 0 b) ≤ f - 2 - 1 :=
+            hguardC 0 (by omega)
+          show Nat.pair a2 (Nat.pair 0 b) ≤ f - 2 - (1 - 0) + 1
+          omega)
+      have hf1 : f = (f - 1) + 1 := by omega
+      have hf2 : f - 1 = (f - 2) + 1 := by omega
+      have hg0' : Nat.pair a2 0 ≤ f - 2 + 1 := by omega
+      have ha2' : a2 ≤ f - 2 + 1 := by omega
+      have hg1' : Nat.pair a2 1 ≤ f - 2 := by
+        have h1 := hguardB 1 (by omega)
+        simp only [show max 0 1 = 1 from rfl] at h1
+        omega
+      have hcfF : OEvalnQ (fun _ => false) (f - 2 + 1 + 1) cf a2
+          = some (b, q) := hcf (f - 2 + 1) (by omega)
+      rw [hf1]
+      simp [OEvalnQ, Nat.unpair_pair, hg0', ha2', hg1', hb, hf2, hprec1,
+        hcfF] <;> ring
+  · have hprec_s := prec_cf_query_empty cf b q a2 hcf s (f - 1) (by omega)
+      (by omega) (by
+        intro u hu
+        have := hguardB u (by omega)
+        omega) (by
+        intro u hu
+        have := hguardC u (by omega)
+        omega)
+    have hf1 : f = (f - 1) + 1 := by omega
+    rw [hf1]
+    simp [OEvalnQ, Nat.unpair_pair, hguard0, hprec_s, hs]
+
+#print axioms prec_cf_query_empty
+#print axioms rfind'_prec_cf_query_empty
+
 #print axioms query_bound
 #print axioms tmCost_query_bound
 #print axioms conjBound_false_sq1
