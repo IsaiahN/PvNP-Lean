@@ -14,7 +14,7 @@ means, for this file:
 * every theorem is proved from the structure fields alone, for an
   arbitrary slot satisfying them, and axiom-audited below (0 `sorryAx`
   everywhere; §§0-10 core theorems: no axioms or `propext` only;
-  §§11-39 evaluation/transfer lemmas: the project-standard trio
+  §§11-40 evaluation/transfer lemmas: the project-standard trio
   `[propext, Classical.choice, Quot.sound]`, inherited from the
   equation lemmas of the fuel-recursive evaluator and the FormalPapers
   TM2 bridge);
@@ -7635,7 +7635,223 @@ theorem no_tm2BarrierSlot2H : ¬ Nonempty TM2BarrierSlot2H := by
       rw [huniv] at hbreak
       exact Bool.noConfusion hbreak
 
-/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-39 standard trio - see header) -/
+/-! ## 40. Product-clock candidate (TM-BETA)
+
+`productCandidate` below is the product-clock candidate as a
+`TMBetaBarrierSlot` instance (section 36): `beta := prodClock`
+with `prodClock p = codeSize p.1 * (p.2 + 1)` (replayed from
+`lean/CombinedClockShadow.lean` `clockProd`, loop
+combinedclock_01, via `lean/ProductCandidateShadow.lean`),
+`Qb := prodQb` with false-set `{(0, 1), (4, 4)}`, `f := (0, 1)`,
+`oracleCost` computed by `tmCost` at `beta p`
+(`tm_consistent_beta` by `rfl`), `algCost := algCostProd` via
+the section 36 `AEvalnQ` evaluator, bounded violators at
+`N = 9`, `breakAlg` witnessed by section 36 `AtStar`.
+
+The gap point `(4, 4)` is empty-unattainable at the product
+clock by representation case split on `s * (x + 1) = 4`:
+`(s, x)` in `{(1, 3), (2, 1), (4, 0)}`; size 4 at input 0
+reuses section 37 `size4_empty_ne`, sizes 1 and 2 are kernel
+`decide +kernel` checks over `exactList` (`prodSize1_ok`,
+`prodSize2_ok`). The oracle witness is
+`rfind' (pair query query)` at input 0 attaining `(4, 4)`
+under the delta-at-0 oracle (`prodK4_oracle`), and
+`algCostProd_atStar` attains it algebraically. This reproves
+kernel-side the gap whose CombinedClockShadow table chunk was
+compiled-only there (shadow header disclosure); no compiled
+evaluation is used here.
+
+Replayed mechanically from
+`lean/ProductCandidateShadow.lean` (loop prodcandidate_01),
+reusing section 36-37 machinery already in this file
+(`codeSize`/`codeSize_pos`, `costB` with `costB_eq_tmCost`,
+`exactList` with `mem_exactList`, `AEvalnQ` with
+`AEvalnQ_bool_embed`, `AtStar` with
+`AEvalnQ_atStar_size4`, section 35 `tmCost_mem`, section 37
+`size4_empty_ne`); statements and proofs unchanged. Labelled
+FILLER-UNDER-EXTENDED-SPEC (EXT-G + P-prod* premise admitting
+`kappa = s * (x + 1)`) only, per the shadow header following
+the labelling_03 convention; its RUN 1607-original label
+remains UNDECIDABLE-FROM-TEXT, unchanged. No filler claim
+beyond that labelling, no claim about P vs NP, and no circuit
+lower bound. Sections 35/39 emptiness statements are about
+the simultaneous single-fuel forms and are untouched. -/
+
+/-- Product clock: `size * (input + 1)` (replayed from
+`CombinedClockShadow.clockProd`). -/
+def prodClock : OCode × Nat → Nat := fun p => codeSize p.1 * (p.2 + 1)
+
+/-- Finite false-set predicate: false exactly at `(0, 1)` and `(4, 4)`. -/
+def prodQb : Cost → Bool :=
+  fun c => !(c = (0, 1) || c = (4, 4))
+
+theorem prodQb_true_of_ne {c : Cost} (h1 : c ≠ (0, 1)) (h4 : c ≠ (4, 4)) :
+    prodQb c = true := by
+  simp [prodQb, h1, h4]
+
+/-- Algebraic cost at the product clock, via `AEvalnQ` (tmCost shape). -/
+def algCostProd (At : (OCode × Nat) → Int) (p : OCode × Nat) : Cost :=
+  match AEvalnQ (fun n => At (OCode.query, n)) (prodClock p) p.1 p.2 with
+  | some (_y, q) => (prodClock p, q)
+  | none => (prodClock p, 0)
+
+theorem algCostProd_bool (O : (OCode × Nat) → Bool) (p : OCode × Nat) :
+    algCostProd (fun a => if O a then (1 : Int) else 0) p
+      = tmCost (fun n => O (OCode.query, n)) (prodClock p) p.1 p.2 := by
+  unfold algCostProd tmCost
+  rw [AEvalnQ_bool_embed]
+
+theorem prod_cases4 {s x : Nat} (h : s * (x + 1) = 4) :
+    (s = 1 ∧ x = 3) ∨ (s = 2 ∧ x = 1) ∨ (s = 4 ∧ x = 0) := by
+  have hsle : s ≤ 4 := Nat.le_of_dvd (by norm_num) ⟨x + 1, h.symm⟩
+  interval_cases s <;> omega
+
+set_option maxRecDepth 100000 in
+/-- Kernel empty spectrum at size 1, input 3, fuel 4: no leaf attains
+`(4, 4)` at the empty oracle. -/
+theorem prodSize1_ok :
+    (exactList 1).all (fun c => costB (fun _ => false) 4 c 3 != (4, 4))
+      = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- Kernel empty spectrum at size 2, input 1, fuel 4: no size-2 code
+attains `(4, 4)` at the empty oracle. -/
+theorem prodSize2_ok :
+    (exactList 2).all (fun c => costB (fun _ => false) 4 c 1 != (4, 4))
+      = true := by
+  decide +kernel
+
+theorem prodSize1_empty_ne {c : OCode} (hc : codeSize c = 1) :
+    costB (fun _ => false) 4 c 3 ≠ (4, 4) := by
+  have hmem : c ∈ exactList 1 := by
+    have h := mem_exactList c
+    rwa [hc] at h
+  have hall := List.all_eq_true.mp prodSize1_ok c hmem
+  simpa using hall
+
+theorem prodSize2_empty_ne {c : OCode} (hc : codeSize c = 2) :
+    costB (fun _ => false) 4 c 1 ≠ (4, 4) := by
+  have hmem : c ∈ exactList 2 := by
+    have h := mem_exactList c
+    rwa [hc] at h
+  have hall := List.all_eq_true.mp prodSize2_ok c hmem
+  simpa using hall
+
+/-- `(4, 4)` is empty-unattainable at the product clock: no code/input
+with `size * (x + 1) = 4` attains 4 empty queries at fuel 4. -/
+theorem prodK4_empty_ne {c : OCode} {x : Nat} (h : prodClock (c, x) = 4) :
+    tmCost (fun _ => false) 4 c x ≠ (4, 4) := by
+  have hcases := prod_cases4 (s := codeSize c) (x := x) h
+  intro hh
+  have hcost : costB (fun _ => false) 4 c x = (4, 4) := by
+    rw [costB_eq_tmCost]; exact hh
+  rcases hcases with ⟨hs, hx⟩ | ⟨hs, hx⟩ | ⟨hs, hx⟩
+  · subst hx
+    exact prodSize1_empty_ne hs hcost
+  · subst hx
+    exact prodSize2_empty_ne hs hcost
+  · subst hx
+    exact size4_empty_ne hs (by norm_num) hcost
+
+/-! ## Breaking witnesses at `(4, 4)` -/
+
+/-- Delta-at-0 oracle witness (replayed from `CombinedClockShadow`
+`prodK4_oracle`): `rfind' (pair query query)` (size 4) at input 0,
+fuel 4, attains 4 queries. Kernel decide. -/
+theorem prodK4_oracle :
+    tmCost (fun n => Nat.testBit 1 n) 4
+      (.rfind' (.pair .query .query)) 0 = (4, 4) := by
+  rw [← costB_eq_tmCost]
+  decide
+
+/-- Algebraic witness: `SlotIIAtom.AtStar` (value 2 at `(query, 0)`,
+else 0) on the same code at the product clock `4 * (0 + 1) = 4`,
+via `SlotIIAtom.AEvalnQ_atStar_size4`. -/
+theorem algCostProd_atStar :
+    algCostProd AtStar (.rfind' (.pair .query .query), 0) = (4, 4) := by
+  unfold algCostProd
+  have hclock : prodClock (.rfind' (.pair .query .query), 0) = 4 := rfl
+  rw [hclock]
+  simp [AEvalnQ_atStar_size4]
+
+/-- CANDIDATE-COMPLETE (product-clock variant): every
+`TMBetaBarrierSlot` field kernel-green in one instance at
+`beta p = size(p) * (x + 1)`. Labelled FILLER-UNDER-EXTENDED-SPEC
+(EXT-G + P-prod* premise `kappa = s * (x + 1)`) only; no RUN 1607
+label is claimed. No P=NP / P!=NP claim, no circuit lower bound. -/
+def productCandidate : TMBetaBarrierSlot where
+  beta := prodClock
+  oracleCost := fun O p =>
+    tmCost (fun n => O (OCode.query, n)) (prodClock p) p.1 p.2
+  algCost := algCostProd
+  Qb := prodQb
+  f := (0, 1)
+  tm_consistent_beta := fun _ _ => rfl
+  universalProofTM := by
+    intro p
+    obtain ⟨c, x⟩ := p
+    obtain ⟨q, hq⟩ := tmCost_mem (fun _ => false) (prodClock (c, x)) c x
+    show prodQb (tmCost (fun _ => false) (prodClock (c, x)) c x) = true
+    rw [hq]
+    apply prodQb_true_of_ne
+    · intro hcon
+      have h1 := congrArg Prod.fst hcon
+      have hpos : 0 < prodClock (c, x) :=
+        Nat.mul_pos (codeSize_pos c) (Nat.succ_pos x)
+      omega
+    · intro hcon
+      have hclock : prodClock (c, x) = 4 := congrArg Prod.fst hcon
+      have hq4 : q = 4 := congrArg Prod.snd hcon
+      have hcost : tmCost (fun _ => false) 4 c x = (4, 4) := by
+        have htmp := hq
+        rw [hclock, hq4] at htmp
+        exact htmp
+      exact prodK4_empty_ne hclock hcost
+  hf_notQ := by simp [prodQb]
+  hf_cheap := by simp [bits, actions]
+  hf_nonzero := by simp
+  two_codes := ⟨(.rfind' (.pair .query .query), 0), (.zero, 0), by decide⟩
+  cost_nonconstant := by
+    refine ⟨(.zero, 1), (.query, 1), ?_⟩
+    have h1 : prodClock (OCode.zero, 1) = 2 := rfl
+    have h2 : prodClock (OCode.query, 1) = 2 := rfl
+    show tmCost (fun _ => false) (prodClock (OCode.zero, 1)) OCode.zero 1
+      ≠ tmCost (fun _ => false) (prodClock (OCode.query, 1)) OCode.query 1
+    rw [h1, h2]
+    simp [tmCost, OEvalnQ]
+  costA_bool := by
+    intro O p
+    show algCostProd (fun a => if O a then (1 : Int) else 0) p = _
+    exact algCostProd_bool O p
+  breakRel := by
+    refine ⟨fun a => Nat.testBit 1 a.2, (.rfind' (.pair .query .query), 0), ?_⟩
+    show prodQb (tmCost (fun n => Nat.testBit 1 n)
+      (prodClock (.rfind' (.pair .query .query), 0))
+      (.rfind' (.pair .query .query)) 0) = false
+    have h1 : prodClock (.rfind' (.pair .query .query), 0) = 4 := rfl
+    rw [h1, prodK4_oracle]
+    simp [prodQb]
+  breakAlg := by
+    refine ⟨AtStar, (.rfind' (.pair .query .query), 0), ?_, ?_⟩
+    · intro a ha
+      by_cases h : a = (OCode.query, 0)
+      · subst h
+        simp [AtStar] at ha
+      · simp [AtStar, h]
+    · show prodQb (algCostProd AtStar (.rfind' (.pair .query .query), 0)) = false
+      rw [algCostProd_atStar]
+      simp [prodQb]
+  boundedViolators := by
+    refine ⟨9, ?_⟩
+    intro c hc
+    by_cases h1 : c = (0, 1)
+    · subst h1; simp [bits, actions] at hc
+    · by_cases h4 : c = (4, 4)
+      · subst h4; simp [bits, actions] at hc
+      · exact prodQb_true_of_ne h1 h4
+
+/-! ## Axiom audit (0 sorryAx everywhere; core none/propext, §§11-40 standard trio - see header) -/
 
 #print axioms SlotData.slotII_all
 #print axioms SlotData.f_not_in_cost_range
@@ -7796,4 +8012,9 @@ theorem no_tm2BarrierSlot2H : ¬ Nonempty TM2BarrierSlot2H := by
 #print axioms tm2BarrierSlot2_all
 #print axioms no_tm2BarrierSlot2
 #print axioms no_tm2BarrierSlot2H
+#print axioms prodK4_empty_ne
+#print axioms prodK4_oracle
+#print axioms algCostProd_bool
+#print axioms algCostProd_atStar
+#print axioms productCandidate
 end SlotIIAtom
