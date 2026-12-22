@@ -11579,4 +11579,320 @@ theorem essDepB2_subset_depB2 {cf : OCode} (hst : straightB cf = true)
 
 #print axioms essDepB2_subset_depB2
 
+/-! ## headsB: possible first coordinates of depB2 paths (sqbound_29)
+
+ZOOM essential-coordinate stratum. A single head coordinate
+does not suffice: pair paths start with a head of either
+component. `headsB cf` is the list of possible first steps
+of depB2 paths of `cf` of length `>= 2` (pair: append of
+component heads; comp: inner code's heads; succ exempt via
+the length disjunct, its singleton paths have length `1`).
+Theorem `depPV2f_and_depThroughPVf_heads` (mutual, fuel
+induction; through case by induction on the outer code):
+every depB2 path is `[]`, of length `<= 1`, or starts with
+an element of `headsB` of the inner code. Corollaries:
+`depB2_head_eq` (all heads equal `b0` + length `>= 2` forces
+the `b0` head) with instances `pathCode (true :: r)`
+(head `true`), `cf4` (head `false`), and the sqbound_28
+maximal instance (head `false`). -/
+
+def headsB : OCode → List Bool
+  | .left => [true]
+  | .right => [false]
+  | .succ => [true]
+  | .zero => []
+  | .query => []
+  | .pair f g => headsB f ++ headsB g
+  | .comp _ g => headsB g
+  | .prec _ _ => []
+  | .rfind' _ => []
+
+theorem depPV2f_and_depThroughPVf_heads : ∀ fuel : Nat,
+    (∀ (g : OCode) (q p : List Bool),
+      depPV2f fuel g q p = true →
+      p = [] ∨ p.length ≤ 1 ∨
+        ∃ b, b ∈ headsB g ∧ ∃ sfx, p = b :: sfx) ∧
+    (∀ (q : List Bool) (f h : OCode) (p : List Bool),
+      depThroughPVf fuel q f h p = true →
+      p = [] ∨ p.length ≤ 1 ∨
+        ∃ b, b ∈ headsB h ∧ ∃ sfx, p = b :: sfx) := by
+  intro fuel
+  induction fuel with
+  | zero =>
+    constructor
+    · intro g q p hh
+      simp [depPV2f] at hh
+    · intro q f h p hh
+      simp [depThroughPVf] at hh
+  | succ fuel ih =>
+    obtain ⟨ih1, ih2⟩ := ih
+    constructor
+    · intro g q p hh
+      cases g with
+      | zero => simp [depPV2f] at hh
+      | query => simp [depPV2f] at hh
+      | succ =>
+        cases q with
+        | nil =>
+          left
+          have hp0 : p = [] := by simpa [depPV2f] using hh
+          exact hp0
+        | cons b q' =>
+          right
+          left
+          have hp : p = [true] ∨ p = [false] := by
+            simpa [depPV2f] using hh
+          cases hp with
+          | inl hp => rw [hp]; simp
+          | inr hp => rw [hp]; simp
+      | left =>
+        right
+        right
+        have hp : p = true :: q := by simpa [depPV2f] using hh
+        exact ⟨true, by simp [headsB], q, hp⟩
+      | right =>
+        right
+        right
+        have hp : p = false :: q := by simpa [depPV2f] using hh
+        exact ⟨false, by simp [headsB], q, hp⟩
+      | pair a b =>
+        cases q with
+        | nil =>
+          have hh' : depPV2f fuel a [] p = true
+              ∨ depPV2f fuel b [] p = true := by
+            simpa [depPV2f] using hh
+          cases hh' with
+          | inl hf =>
+            have hih := ih1 a [] p hf
+            cases hih with
+            | inl h0 => exact Or.inl h0
+            | inr hrest =>
+              cases hrest with
+              | inl hlen => exact Or.inr (Or.inl hlen)
+              | inr hhead =>
+                obtain ⟨bb, hb, sfx, hsfx⟩ := hhead
+                exact Or.inr (Or.inr ⟨bb, List.mem_append_left _ hb, sfx, hsfx⟩)
+          | inr hg =>
+            have hih := ih1 b [] p hg
+            cases hih with
+            | inl h0 => exact Or.inl h0
+            | inr hrest =>
+              cases hrest with
+              | inl hlen => exact Or.inr (Or.inl hlen)
+              | inr hhead =>
+                obtain ⟨bb, hb, sfx, hsfx⟩ := hhead
+                exact Or.inr (Or.inr ⟨bb, List.mem_append_right _ hb, sfx, hsfx⟩)
+        | cons b3 q' =>
+          cases b3 with
+          | false =>
+            simp only [depPV2f] at hh
+            have hih := ih1 b q' p hh
+            cases hih with
+            | inl h0 => exact Or.inl h0
+            | inr hrest =>
+              cases hrest with
+              | inl hlen => exact Or.inr (Or.inl hlen)
+              | inr hhead =>
+                obtain ⟨bb, hb, sfx, hsfx⟩ := hhead
+                exact Or.inr (Or.inr ⟨bb, List.mem_append_right _ hb, sfx, hsfx⟩)
+          | true =>
+            simp only [depPV2f] at hh
+            have hih := ih1 a q' p hh
+            cases hih with
+            | inl h0 => exact Or.inl h0
+            | inr hrest =>
+              cases hrest with
+              | inl hlen => exact Or.inr (Or.inl hlen)
+              | inr hhead =>
+                obtain ⟨bb, hb, sfx, hsfx⟩ := hhead
+                exact Or.inr (Or.inr ⟨bb, List.mem_append_left _ hb, sfx, hsfx⟩)
+      | comp a b =>
+        simp only [depPV2f] at hh
+        have hih := ih2 q a b p hh
+        cases hih with
+        | inl h0 => exact Or.inl h0
+        | inr hrest =>
+          cases hrest with
+          | inl hlen => exact Or.inr (Or.inl hlen)
+          | inr hhead => exact Or.inr (Or.inr hhead)
+      | prec a b => simp [depPV2f] at hh
+      | rfind' a => simp [depPV2f] at hh
+    · intro q f h p
+      induction f generalizing q h with
+      | zero =>
+        intro hh
+        simp [depThroughPVf] at hh
+      | succ =>
+        intro hh
+        cases q with
+        | nil =>
+          simp only [depThroughPVf] at hh
+          have hih := ih1 h [] p hh
+          cases hih with
+          | inl h0 => exact Or.inl h0
+          | inr hrest =>
+            cases hrest with
+            | inl hlen => exact Or.inr (Or.inl hlen)
+            | inr hhead => exact Or.inr (Or.inr hhead)
+        | cons b q' =>
+          have hh' : depPV2f fuel h [true] p = true
+              ∨ depPV2f fuel h [false] p = true := by
+            simpa [depThroughPVf] using hh
+          cases hh' with
+          | inl hf =>
+            have hih := ih1 h [true] p hf
+            cases hih with
+            | inl h0 => exact Or.inl h0
+            | inr hrest =>
+              cases hrest with
+              | inl hlen => exact Or.inr (Or.inl hlen)
+              | inr hhead => exact Or.inr (Or.inr hhead)
+          | inr hg =>
+            have hih := ih1 h [false] p hg
+            cases hih with
+            | inl h0 => exact Or.inl h0
+            | inr hrest =>
+              cases hrest with
+              | inl hlen => exact Or.inr (Or.inl hlen)
+              | inr hhead => exact Or.inr (Or.inr hhead)
+      | left =>
+        intro hh
+        simp only [depThroughPVf] at hh
+        have hih := ih1 h (true :: q) p hh
+        cases hih with
+        | inl h0 => exact Or.inl h0
+        | inr hrest =>
+          cases hrest with
+          | inl hlen => exact Or.inr (Or.inl hlen)
+          | inr hhead => exact Or.inr (Or.inr hhead)
+      | right =>
+        intro hh
+        simp only [depThroughPVf] at hh
+        have hih := ih1 h (false :: q) p hh
+        cases hih with
+        | inl h0 => exact Or.inl h0
+        | inr hrest =>
+          cases hrest with
+          | inl hlen => exact Or.inr (Or.inl hlen)
+          | inr hhead => exact Or.inr (Or.inr hhead)
+      | query =>
+        intro hh
+        simp [depThroughPVf] at hh
+      | pair f1 f2 _ _ =>
+        intro hh
+        cases q with
+        | nil =>
+          have hh' : depThroughPVf fuel [] f1 h p = true
+              ∨ depThroughPVf fuel [] f2 h p = true := by
+            simpa [depThroughPVf] using hh
+          cases hh' with
+          | inl hf =>
+            have hih := ih2 [] f1 h p hf
+            cases hih with
+            | inl h0 => exact Or.inl h0
+            | inr hrest =>
+              cases hrest with
+              | inl hlen => exact Or.inr (Or.inl hlen)
+              | inr hhead => exact Or.inr (Or.inr hhead)
+          | inr hg =>
+            have hih := ih2 [] f2 h p hg
+            cases hih with
+            | inl h0 => exact Or.inl h0
+            | inr hrest =>
+              cases hrest with
+              | inl hlen => exact Or.inr (Or.inl hlen)
+              | inr hhead => exact Or.inr (Or.inr hhead)
+        | cons b q' =>
+          cases b with
+          | false =>
+            simp only [depThroughPVf] at hh
+            have hih := ih2 q' f2 h p hh
+            cases hih with
+            | inl h0 => exact Or.inl h0
+            | inr hrest =>
+              cases hrest with
+              | inl hlen => exact Or.inr (Or.inl hlen)
+              | inr hhead => exact Or.inr (Or.inr hhead)
+          | true =>
+            simp only [depThroughPVf] at hh
+            have hih := ih2 q' f1 h p hh
+            cases hih with
+            | inl h0 => exact Or.inl h0
+            | inr hrest =>
+              cases hrest with
+              | inl hlen => exact Or.inr (Or.inl hlen)
+              | inr hhead => exact Or.inr (Or.inr hhead)
+      | comp f1 f2 ihf1 _ =>
+        intro hh
+        simp only [depThroughPVf] at hh
+        have hih := ihf1 q (.comp f2 h) hh
+        cases hih with
+        | inl h0 => exact Or.inl h0
+        | inr hrest =>
+          cases hrest with
+          | inl hlen => exact Or.inr (Or.inl hlen)
+          | inr hhead => exact Or.inr (Or.inr hhead)
+      | prec f1 f2 _ _ =>
+        intro hh
+        simp [depThroughPVf] at hh
+      | rfind' f _ =>
+        intro hh
+        simp [depThroughPVf] at hh
+
+/-- Every depB2 path of length `>= 2` starts with a head in
+`headsB cf`; if all heads equal `b0`, the path starts
+with `b0`. -/
+theorem depB2_head_eq {cf : OCode} {b0 : Bool}
+    (hheads : ∀ b, b ∈ headsB cf → b = b0)
+    {p : List Bool} (hlen : 2 ≤ p.length)
+    (h : depB2 cf p = true) : ∃ sfx, p = b0 :: sfx := by
+  have hih := (depPV2f_and_depThroughPVf_heads (wgt cf + compCount cf)).1
+    cf [] p h
+  cases hih with
+  | inl h0 =>
+    rw [h0] at hlen
+    simp at hlen
+  | inr hrest =>
+    cases hrest with
+    | inl hl =>
+      omega
+    | inr hhead =>
+      obtain ⟨bb, hb, sfx, hsfx⟩ := hhead
+      rw [hheads bb hb] at hsfx
+      exact ⟨sfx, hsfx⟩
+
+/-- depB2 paths of `pathCode (true :: r)` of length `>= 2`
+start with `true` (the true-start constraint, sqbound_25). -/
+theorem depB2_pathCode_true_head {r p : List Bool}
+    (hlen : 2 ≤ p.length)
+    (h : depB2 (pathCode (true :: r)) p = true) :
+    ∃ sfx, p = true :: sfx :=
+  depB2_head_eq (cf := pathCode (true :: r)) (b0 := true)
+    (by intro b hb; simp [pathCode, headsB] at hb; exact hb) hlen h
+
+/-- depB2 paths of `cf4` of length `>= 2` start with `false`
+(validation: cf4 quadruple-power shape, heads `[false,false]`). -/
+theorem depB2_cf4_head {p : List Bool}
+    (hlen : 2 ≤ p.length) (h : depB2 cf4 p = true) :
+    ∃ sfx, p = false :: sfx :=
+  depB2_head_eq (cf := cf4) (b0 := false)
+    (by intro b hb; simp [cf4, headsB] at hb; tauto) hlen h
+
+/-- Validation on the sqbound_28 maximal instance:
+`headsB` of `comp (pathCode [true]) (comp right right)` is
+`[false]`, so its maximal depB2 path starts with `false`. -/
+theorem depB2_sq28_maximal_head :
+    ∃ sfx, [false, false, true, true] = false :: sfx :=
+  depB2_head_eq (cf := .comp (pathCode [true]) (.comp .right .right))
+    (b0 := false)
+    (by intro b hb; simp [headsB] at hb; exact hb)
+    (by simp)
+    depB2_comp_pathCode_comp_right_right_maximal.1
+
+#print axioms depPV2f_and_depThroughPVf_heads
+#print axioms depB2_head_eq
+#print axioms depB2_pathCode_true_head
+#print axioms depB2_cf4_head
+#print axioms depB2_sq28_maximal_head
+
 end SquaredBoundShadow
