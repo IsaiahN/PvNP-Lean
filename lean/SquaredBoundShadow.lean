@@ -5907,6 +5907,284 @@ theorem qB64_sound :
       simp only [qB64]
       exact le_trans haux (Nat.mul_le_mul_right _ hanti)
 
+/-! ## Succ-boundary zero normal forms and first-hit bounds (sqbound_16)
+
+The succ-shifted extractions have singleton zero sets in the
+searched index `t` at input `pair a t`, by the four-case succ
+transition split of sqbound_09 (`unpair_succ_*`): interior
+increment, midpoint wrap, second-part increment, diagonal wrap.
+`comp left succ` vanishes at `pair a t` iff `t = a` (first
+coordinate of the successor is 0 exactly at the diagonal), and
+`comp right succ` vanishes iff `t = a + 1` (second coordinate 0
+exactly at the midpoint wrap). Their pair therefore never
+vanishes: simultaneous solvability fails for every `a, t`, and
+the `rfind'` search on that pair degrades to `none` at every
+fuel (the disjoint-equation case; only the fuel term of
+`psi_bound` bounds such searches). First-hit bounds are packaged
+as `HitBound1` (search over `z`) and `HitBound2` (search over the
+second component at fixed first component `a`, the `rfind'`
+shape). Depth-0 components transfer through the fuel-free
+zero-condition (`eVal_eq_zero_iff_of_cd0`, the `eVal` form of
+`eval_zeroCond`). The triangular, square and cf4 predicates are
+validated as `HitBound2` instances with the sqbound_04/06 bounds;
+triangular and square predicates have no common hit at any
+`m >= 1`, so pair composition from separate hit bounds is false
+in general. -/
+
+theorem eVal_eq_zero_iff_of_cd0 :
+    ∀ (cf : OCode), cd0B cf = true → ∀ z, eVal cf z = 0 ↔ zeroCond cf := by
+  intro cf
+  induction cf with
+  | zero => intro _ z; simp [eVal, zeroCond]
+  | succ => intro _ z; simp [eVal, zeroCond]
+  | left => intro hst; simp [cd0B] at hst
+  | right => intro hst; simp [cd0B] at hst
+  | query => intro _ z; simp [eVal, zeroCond]
+  | pair cf cg ihf ihg =>
+    intro hst z
+    simp only [cd0B, Bool.and_eq_true] at hst
+    simp only [eVal, zeroCond, pair_eq_zero_iff, ihf hst.1 z, ihg hst.2 z]
+  | comp cf cg ihf ihg =>
+    intro hst z
+    simp only [cd0B, Bool.and_eq_true] at hst
+    simp only [eVal, zeroCond, ihf hst.1 (eVal cg z)]
+  | prec cf cg _ _ => intro hst; simp [cd0B] at hst
+  | rfind' cf _ => intro hst; simp [cd0B] at hst
+
+theorem eVal_comp_left_succ_pair_eq_zero {a t : Nat} :
+    eVal (.comp .left .succ) (Nat.pair a t) = 0 ↔ a = t := by
+  simp only [eVal]
+  rcases lt_trichotomy a t with h | h | h
+  · by_cases h1 : a + 1 = t
+    · rw [unpair_succ_fst_eq_pred h1]
+      show t = 0 ↔ a = t
+      constructor <;> intro hh <;> omega
+    · have hlt : a + 1 < t := by omega
+      rw [unpair_succ_fst_lt hlt]
+      show a + 1 = 0 ↔ a = t
+      constructor <;> intro hh <;> omega
+  · subst h
+    rw [unpair_succ_diag]
+    simp
+  · rw [unpair_succ_snd_lt h]
+    show a = 0 ↔ a = t
+    constructor <;> intro hh <;> omega
+
+theorem eVal_comp_right_succ_pair_eq_zero {a t : Nat} :
+    eVal (.comp .right .succ) (Nat.pair a t) = 0 ↔ t = a + 1 := by
+  simp only [eVal]
+  rcases lt_trichotomy a t with h | h | h
+  · by_cases h1 : a + 1 = t
+    · rw [unpair_succ_fst_eq_pred h1]
+      show 0 = 0 ↔ t = a + 1
+      constructor <;> intro hh <;> omega
+    · have hlt : a + 1 < t := by omega
+      rw [unpair_succ_fst_lt hlt]
+      show t = 0 ↔ t = a + 1
+      constructor <;> intro hh <;> omega
+  · subst h
+    rw [unpair_succ_diag]
+    show a + 1 = 0 ↔ a = a + 1
+    constructor <;> intro hh <;> omega
+  · rw [unpair_succ_snd_lt h]
+    show t + 1 = 0 ↔ t = a + 1
+    constructor <;> intro hh <;> omega
+
+/-- The two succ-shifted extractions are disjoint: their pair
+never vanishes at any searched input `pair a t`. -/
+theorem eVal_pair_succ_ne_zero (a t : Nat) :
+    eVal (.pair (.comp .left .succ) (.comp .right .succ)) (Nat.pair a t) ≠ 0 := by
+  intro h
+  have h' : Nat.pair (eVal (.comp .left .succ) (Nat.pair a t))
+      (eVal (.comp .right .succ) (Nat.pair a t)) = 0 := h
+  obtain ⟨h1, h2⟩ := pair_eq_zero_iff.mp h'
+  rw [eVal_comp_left_succ_pair_eq_zero] at h1
+  rw [eVal_comp_right_succ_pair_eq_zero] at h2
+  omega
+
+/-- Disjoint case at fuel level: the `rfind'` search for the
+succ pair above never succeeds, at any fuel or start. -/
+theorem rfind'_succ_pair_disjoint_none (f a m : Nat) :
+    OEvalnQ (fun _ => false) f
+      (.rfind' (.pair (.comp .left .succ) (.comp .right .succ)))
+      (Nat.pair a m) = none := by
+  apply rfind'_none_of_forall_ne _ a 0 _ f m (Nat.zero_le m)
+  intro g t y q _ hev
+  have hy := eVal_eq_of_eval _ (by decide) g (Nat.pair a t) y q hev
+  rw [hy]
+  exact eVal_pair_succ_ne_zero a t
+
+/-- A first-hit bound over the searched index `z`. -/
+def HitBound1 (P : Nat → Prop) (Φ : Nat → Nat) : Prop :=
+  ∀ m, (∃ j, m ≤ j ∧ P j) → ∃ j, m ≤ j ∧ j ≤ Φ m ∧ P j
+
+/-- A first-hit bound over the second component `t` at fixed
+first component `a` (the `rfind'` search shape), with bound
+`Φ a m`. -/
+def HitBound2 (P : Nat → Nat → Prop) (Φ : Nat → Nat → Nat) : Prop :=
+  ∀ a m, (∃ t, m ≤ t ∧ P a t) → ∃ t, m ≤ t ∧ t ≤ Φ a m ∧ P a t
+
+/-- Succ shift for first-hit bounds over `z`: from a bound for
+`P`, the shifted predicate `P (z+1)` (the `comp cf succ` zero
+condition, `eVal_comp_succ_eq`) has bound `Φ (m+1) - 1`. -/
+theorem hitBound1_succ_shift {P : Nat → Prop} {Φ : Nat → Nat}
+    (H : HitBound1 P Φ) :
+    HitBound1 (fun z => P (z + 1)) (fun m => Φ (m + 1) - 1) := by
+  intro m hex
+  obtain ⟨z, hz, hPz⟩ := hex
+  obtain ⟨w, hw1, hw2, hPw⟩ := H (m + 1) ⟨z + 1, by omega, hPz⟩
+  refine ⟨w - 1, by omega, ?_, ?_⟩
+  · show w - 1 ≤ Φ (m + 1) - 1
+    omega
+  · show P (w - 1 + 1)
+    rw [show w - 1 + 1 = w by omega]
+    exact hPw
+
+/-- Triangular predicate (`snd = 0`, i.e. `eVal .right` at
+`pair a t`): first hit within `3*sqrt m + 2` steps
+(sqbound_04 `exists_first_triangular`). -/
+theorem hitBound2_right_triangular :
+    HitBound2 (fun a t => t.unpair.2 = 0)
+      (fun _ m => m + 3 * Nat.sqrt m + 2) := by
+  intro a m hex
+  obtain ⟨V, hmV, hVle, hV0, -⟩ := exists_first_triangular m
+  exact ⟨V, hmV, hVle, hV0⟩
+
+/-- Square predicate (`fst = 0`, i.e. `eVal .left` at `pair a t`
+with `a` forgotten): first hit within `2*sqrt m + 1` steps
+(sqbound_04 `exists_first_square`). -/
+theorem hitBound2_left_square :
+    HitBound2 (fun a t => t.unpair.1 = 0)
+      (fun _ m => m + 2 * Nat.sqrt m + 1) := by
+  intro a m hex
+  obtain ⟨V, hmV, hVle, hV0, -⟩ := exists_first_square m
+  exact ⟨V, hmV, hVle, hV0⟩
+
+/-- Triangular and square conditions have no common solution
+except `j = 0`: separate first-hit bounds for the two components
+never compose into a pair bound in general. -/
+theorem tri_sq_no_common_hit {m : Nat} (hm : 1 ≤ m) :
+    ¬ ∃ j, m ≤ j ∧ j.unpair.1 = 0 ∧ j.unpair.2 = 0 := by
+  rintro ⟨j, hj1, hj2, hj3⟩
+  have hj0 : j = 0 := by
+    have h := Nat.pair_unpair j
+    rw [hj2, hj3] at h
+    have h00 : Nat.pair 0 0 = 0 := rfl
+    omega
+  omega
+
+theorem eVal_cf4_pair_eq_zero_iff (a j : Nat) :
+    eVal cf4 (Nat.pair a j) = 0 ↔
+      j.unpair.1 = 0 ∧ j.unpair.2.unpair.1 = 0 := by
+  simp [cf4, eVal, Nat.unpair_pair, pair_eq_zero_iff]
+
+/-- cf4 predicate: first hit within `(sqrt (sqrt m) + 1)^4`
+(sqbound_06 `exists_first_fourth_power`), validating the
+candidate formula `(√√m + 1)^4` at depth 3. -/
+theorem hitBound2_cf4 :
+    HitBound2 (fun a t => eVal cf4 (Nat.pair a t) = 0)
+      (fun _ m => (Nat.sqrt (Nat.sqrt m) + 1) ^ 4) := by
+  intro a m _
+  obtain ⟨V, hmV, hVle, hV1, hV2, -⟩ := exists_first_fourth_power m
+  exact ⟨V, hmV, hVle, (eVal_cf4_pair_eq_zero_iff a V).mpr ⟨hV1, hV2⟩⟩
+
+/-- Pair with a depth-0 component: if `cf` is cd0 and `cg` has a
+first-hit bound `Φ`, so does `pair cf cg` with the same `Φ`
+(the cd0 component is either always-zero along the search, in
+which case hits of `cg` are hits of the pair, or never). -/
+theorem hitBound2_pair_of_cd0 {cf cg : OCode} (hcf : cd0B cf = true)
+    {Φ : Nat → Nat → Nat}
+    (H : HitBound2 (fun a t => eVal cg (Nat.pair a t) = 0) Φ) :
+    HitBound2 (fun a t => eVal (.pair cf cg) (Nat.pair a t) = 0) Φ := by
+  intro a m hex
+  obtain ⟨t, ht1, ht2⟩ := hex
+  have hzc : zeroCond cf := by
+    have h1 : eVal cf (Nat.pair a t) = 0 := by
+      have h := ht2
+      simp only [eVal] at h
+      exact (pair_eq_zero_iff.mp h).1
+    exact (eVal_eq_zero_iff_of_cd0 cf hcf (Nat.pair a t)).mp h1
+  have hcg : eVal cg (Nat.pair a t) = 0 := by
+    have h := ht2
+    simp only [eVal] at h
+    exact (pair_eq_zero_iff.mp h).2
+  obtain ⟨t', ht'1, ht'2, ht'3⟩ := H a m ⟨t, ht1, hcg⟩
+  refine ⟨t', ht'1, ht'2, ?_⟩
+  have hcf0 : eVal cf (Nat.pair a t') = 0 :=
+    (eVal_eq_zero_iff_of_cd0 cf hcf (Nat.pair a t')).mpr hzc
+  simp only [eVal]
+  exact pair_eq_zero_iff.mpr ⟨hcf0, ht'3⟩
+
+theorem hitBound2_left :
+    HitBound2 (fun a t => eVal .left (Nat.pair a t) = 0) (fun _ m => m) := by
+  intro a m hex
+  obtain ⟨t, ht1, ht2⟩ := hex
+  have ha : a = 0 := by simpa [eVal] using ht2
+  refine ⟨m, le_rfl, le_rfl, ?_⟩
+  simp [eVal, ha]
+
+theorem hitBound2_right :
+    HitBound2 (fun a t => eVal .right (Nat.pair a t) = 0) (fun _ m => m) := by
+  intro a m hex
+  obtain ⟨t, ht1, ht2⟩ := hex
+  have ht0 : t = 0 := by simpa [eVal] using ht2
+  refine ⟨m, le_rfl, le_rfl, ?_⟩
+  have hm0 : m = 0 := by omega
+  simp [eVal, hm0]
+
+theorem hitBound2_succ :
+    HitBound2 (fun a t => eVal .succ (Nat.pair a t) = 0) (fun _ m => m) := by
+  intro a m hex
+  obtain ⟨t, -, ht2⟩ := hex
+  simp [eVal] at ht2
+
+theorem hitBound2_zero :
+    HitBound2 (fun a t => eVal .zero (Nat.pair a t) = 0) (fun _ m => m) := by
+  intro a m _
+  exact ⟨m, le_rfl, le_rfl, rfl⟩
+
+theorem hitBound2_query :
+    HitBound2 (fun a t => eVal .query (Nat.pair a t) = 0) (fun _ m => m) := by
+  intro a m _
+  exact ⟨m, le_rfl, le_rfl, rfl⟩
+
+/-- `comp left succ` at `pair a t`: the unique zero is `t = a`,
+so the first hit from `m` (when one exists) is at `t = a`,
+bound `Φ a m = a` (tight; beyond `a` the search is disjoint). -/
+theorem hitBound2_comp_left_succ :
+    HitBound2 (fun a t => eVal (.comp .left .succ) (Nat.pair a t) = 0)
+      (fun a _ => a) := by
+  intro a m hex
+  obtain ⟨t, ht1, ht2⟩ := hex
+  have hat : a = t := eVal_comp_left_succ_pair_eq_zero.mp ht2
+  refine ⟨a, by omega, le_rfl, ?_⟩
+  exact eVal_comp_left_succ_pair_eq_zero.mpr rfl
+
+/-- `comp right succ` at `pair a t`: the unique zero is
+`t = a + 1` (midpoint wrap), bound `Φ a m = a + 1` (tight). -/
+theorem hitBound2_comp_right_succ :
+    HitBound2 (fun a t => eVal (.comp .right .succ) (Nat.pair a t) = 0)
+      (fun a _ => a + 1) := by
+  intro a m hex
+  obtain ⟨t, ht1, ht2⟩ := hex
+  have ht : t = a + 1 := eVal_comp_right_succ_pair_eq_zero.mp ht2
+  refine ⟨a + 1, by omega, le_rfl, ?_⟩
+  exact eVal_comp_right_succ_pair_eq_zero.mpr rfl
+
+#print axioms eVal_eq_zero_iff_of_cd0
+#print axioms eVal_comp_left_succ_pair_eq_zero
+#print axioms eVal_comp_right_succ_pair_eq_zero
+#print axioms eVal_pair_succ_ne_zero
+#print axioms rfind'_succ_pair_disjoint_none
+#print axioms hitBound1_succ_shift
+#print axioms hitBound2_right_triangular
+#print axioms hitBound2_left_square
+#print axioms tri_sq_no_common_hit
+#print axioms hitBound2_cf4
+#print axioms hitBound2_pair_of_cd0
+#print axioms hitBound2_comp_left_succ
+#print axioms hitBound2_comp_right_succ
+
 #print axioms query_bound
 #print axioms tmCost_query_bound
 #print axioms conjBound_false_sq1
