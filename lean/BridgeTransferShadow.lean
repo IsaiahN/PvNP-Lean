@@ -2629,6 +2629,715 @@ theorem b1_frozen_impossible :
               (CircApp.assign p.2) p.1).1 then 1 else 0) :=
   CircApp.no_evalPreserving_at_betaCons
 
+/-! ## Loop_05 update: progL lazy coding + leak characterization (BridgeCodingShadow loop_03/04 replay)
+
+Verbatim replays from lean/BridgeCodingShadow.lean sections 9-12
+(read-only sister, loop_bridgecoding_03/04) inside CircApp:
+progL/lazyQ/progL_correct, iteElseFree fragment, leakCirc witness,
+B0 prog-image section (Alg replaced by AlgC), leakQ/leakZeroAt
+characterization, prog head image + on-image decode.
+No P=NP/P!=NP claim, no circuit lower bound.
+-/
+
+namespace CircApp
+
+/-- Pair bound used for guard estimates: `a, b ≤ 1 → pair a b ≤ 3`. -/
+theorem pair_le_three_of_le_one : ∀ a b : Nat, a ≤ 1 → b ≤ 1 →
+    Nat.pair a b ≤ 3 := by
+  intro a b ha hb
+  have hlt := Nat.pair_lt_max_add_one_sq a b
+  have hM : max a b ≤ 1 := by omega
+  have hsq : (max a b + 1) ^ 2 ≤ 4 :=
+    Nat.pow_le_pow_left (show max a b + 1 ≤ 2 by omega) 2
+  omega
+
+/-- Prec-conditional lazy coding (see section header): mirrors
+`prog` except the `iteC` arm. -/
+def progL (acode : Nat) : Circ → OCode
+  | .constF => .zero
+  | .constT => constNat 1
+  | .input i => constNat (bitOf acode i)
+  | .oracleLeaf k => .comp .query (constNat k)
+  | .notC c => .comp notProg (progL acode c)
+  | .andC x y => .comp andProg (.pair (progL acode x) (progL acode y))
+  | .orC x y => .comp orProg (.pair (progL acode x) (progL acode y))
+  | .oracleOf c => .comp .query (progL acode c)
+  | .iteC cond x y =>
+    .comp (.prec (progL acode y) (.comp (progL acode x) .zero))
+      (.pair .zero (progL acode cond))
+
+/-- Query count of `progL` programs (leak formula): at `iteC`, the
+else-branch count is paid once on the else path and twice on the
+then path (prec base + recursion base). -/
+def lazyQ (O a : Nat → Bool) : Circ → Nat
+  | .constF => 0
+  | .constT => 0
+  | .input _ => 0
+  | .oracleLeaf _ => 1
+  | .notC c => lazyQ O a c
+  | .andC x y => lazyQ O a x + lazyQ O a y
+  | .orC x y => lazyQ O a x + lazyQ O a y
+  | .oracleOf c => lazyQ O a c + 1
+  | .iteC cond x y =>
+    lazyQ O a cond
+      + (if (evalC O a cond).1
+        then 2 * lazyQ O a y + lazyQ O a x
+        else lazyQ O a y)
+
+/-- `progL` correctness at sufficient fuel, all circuits: value is
+`evalC`'s, query count is `lazyQ` (exact iff else-branch is
+query-free on then-path oracles; see `lazyQ_eq_of_iteElseFree`). -/
+theorem progL_correct : ∀ (c : Circ) (O : Nat → Bool) (acode : Nat),
+    ∃ F : Nat,
+      OEvalnQ O F (progL acode c) 0
+        = some ((if (evalC O (assign acode) c).1 then 1 else 0),
+          lazyQ O (assign acode) c) := by
+  intro c
+  induction c with
+  | constF =>
+    intro O acode
+    exact ⟨1, by simp [progL, OEvalnQ, evalC, lazyQ]⟩
+  | constT =>
+    intro O acode
+    refine ⟨2, ?_⟩
+    simp only [progL, evalC, lazyQ]
+    rw [constNat_eval 1 2 O (by norm_num)]
+    try simp [OEvalnQ]
+  | input i =>
+    intro O acode
+    refine ⟨bitOf acode i + 1, ?_⟩
+    simp only [progL, evalC, assign, lazyQ]
+    rw [constNat_eval (bitOf acode i) (bitOf acode i + 1) O (by omega),
+      bitOf_eq]
+    rfl
+  | oracleLeaf k =>
+    intro O acode
+    refine ⟨k + 1, ?_⟩
+    show OEvalnQ O (k + 1) (.comp .query (constNat k)) 0 = _
+    rw [OEvalnQ_comp_some O (k + 1) (by omega) .query (constNat k) 0 k _ 0 1
+      (by omega) (by omega) (constNat_eval k (k + 1) O (by omega))
+      (OEvalnQ_query_some O (k + 1) (by omega) k (by omega))]
+    simp only [lazyQ, evalC]
+    by_cases hk : O k <;> simp [hk]
+  | notC c ih =>
+    intro O acode
+    obtain ⟨F₁, hF₁⟩ := ih O acode
+    refine ⟨max F₁ 3, ?_⟩
+    have hmono := OEvalnQ_mono F₁ (max F₁ 3) (Nat.le_max_left F₁ 3) _ 0 O _
+      hF₁
+    have hvle : (if (evalC O (assign acode) c).1 then 1 else 0) ≤ 1 := by
+      cases (evalC O (assign acode) c).1 <;> simp
+    have hmax3 : 3 ≤ max F₁ 3 := Nat.le_max_right _ _
+    show OEvalnQ O (max F₁ 3) (.comp notProg (progL acode c)) 0 = _
+    rw [OEvalnQ_comp_some O _ (by omega) _ _ _ _ _ _ _ (by omega) (by omega)
+      hmono (notProg_eval O _ _ hvle (Nat.le_max_right _ _))]
+    simp only [lazyQ, evalC_notC]
+    by_cases hv : (evalC O (assign acode) c).1 <;> simp [hv]
+  | andC x y ihx ihy =>
+    intro O acode
+    obtain ⟨F₁, hF₁⟩ := ihx O acode
+    obtain ⟨F₂, hF₂⟩ := ihy O acode
+    refine ⟨max (max F₁ F₂) 20, ?_⟩
+    have hm1 := OEvalnQ_mono F₁ (max (max F₁ F₂) 20) (by omega) _ 0 O _ hF₁
+    have hm2 := OEvalnQ_mono F₂ (max (max F₁ F₂) 20) (by omega) _ 0 O _ hF₂
+    have hvx : (if (evalC O (assign acode) x).1 then 1 else 0) ≤ 1 := by
+      cases (evalC O (assign acode) x).1 <;> simp
+    have hvy : (if (evalC O (assign acode) y).1 then 1 else 0) ≤ 1 := by
+      cases (evalC O (assign acode) y).1 <;> simp
+    have hpairle : Nat.pair (if (evalC O (assign acode) x).1 then 1 else 0)
+        (if (evalC O (assign acode) y).1 then 1 else 0) ≤ 3 := by
+      have hlt := Nat.pair_lt_max_add_one_sq
+        (if (evalC O (assign acode) x).1 then 1 else 0)
+        (if (evalC O (assign acode) y).1 then 1 else 0)
+      have hM : max (if (evalC O (assign acode) x).1 then 1 else 0)
+          (if (evalC O (assign acode) y).1 then 1 else 0) ≤ 1 := by omega
+      have hsq : (max (if (evalC O (assign acode) x).1 then 1 else 0)
+          (if (evalC O (assign acode) y).1 then 1 else 0) + 1) ^ 2 ≤ 4 :=
+        Nat.pow_le_pow_left (show max (if (evalC O (assign acode) x).1 then 1 else 0) (if (evalC O (assign acode) y).1 then 1 else 0) + 1 ≤ 2 by omega) 2
+      omega
+    have hmax20 : 20 ≤ max (max F₁ F₂) 20 := Nat.le_max_right _ _
+    have hpair := OEvalnQ_pair_some O _ (by omega) _ _ 0 _ _ _ _ (by omega)
+      hm1 hm2
+    show OEvalnQ O _ (.comp andProg (.pair (progL acode x) (progL acode y))) 0 = _
+    rw [OEvalnQ_comp_some O _ (by omega) _ _ _ _ _ _ _ (by omega) (by omega)
+      hpair (andProg_eval O (max (max F₁ F₂) 20) _ _ hvx hvy (by omega))]
+    simp only [lazyQ, evalC_andC]
+    by_cases hx : (evalC O (assign acode) x).1 <;>
+      by_cases hy : (evalC O (assign acode) y).1 <;> simp [hx, hy]
+  | orC x y ihx ihy =>
+    intro O acode
+    obtain ⟨F₁, hF₁⟩ := ihx O acode
+    obtain ⟨F₂, hF₂⟩ := ihy O acode
+    refine ⟨max (max F₁ F₂) 20, ?_⟩
+    have hm1 := OEvalnQ_mono F₁ (max (max F₁ F₂) 20) (by omega) _ 0 O _ hF₁
+    have hm2 := OEvalnQ_mono F₂ (max (max F₁ F₂) 20) (by omega) _ 0 O _ hF₂
+    have hvx : (if (evalC O (assign acode) x).1 then 1 else 0) ≤ 1 := by
+      cases (evalC O (assign acode) x).1 <;> simp
+    have hvy : (if (evalC O (assign acode) y).1 then 1 else 0) ≤ 1 := by
+      cases (evalC O (assign acode) y).1 <;> simp
+    have hpairle : Nat.pair (if (evalC O (assign acode) x).1 then 1 else 0)
+        (if (evalC O (assign acode) y).1 then 1 else 0) ≤ 3 := by
+      have hlt := Nat.pair_lt_max_add_one_sq
+        (if (evalC O (assign acode) x).1 then 1 else 0)
+        (if (evalC O (assign acode) y).1 then 1 else 0)
+      have hM : max (if (evalC O (assign acode) x).1 then 1 else 0)
+          (if (evalC O (assign acode) y).1 then 1 else 0) ≤ 1 := by omega
+      have hsq : (max (if (evalC O (assign acode) x).1 then 1 else 0)
+          (if (evalC O (assign acode) y).1 then 1 else 0) + 1) ^ 2 ≤ 4 :=
+        Nat.pow_le_pow_left (show max (if (evalC O (assign acode) x).1 then 1 else 0) (if (evalC O (assign acode) y).1 then 1 else 0) + 1 ≤ 2 by omega) 2
+      omega
+    have hmax20 : 20 ≤ max (max F₁ F₂) 20 := Nat.le_max_right _ _
+    have hpair := OEvalnQ_pair_some O _ (by omega) _ _ 0 _ _ _ _ (by omega)
+      hm1 hm2
+    show OEvalnQ O _ (.comp orProg (.pair (progL acode x) (progL acode y))) 0 = _
+    rw [OEvalnQ_comp_some O _ (by omega) _ _ _ _ _ _ _ (by omega) (by omega)
+      hpair (orProg_eval O (max (max F₁ F₂) 20) _ _ hvx hvy (by omega))]
+    simp only [lazyQ, evalC_orC]
+    by_cases hx : (evalC O (assign acode) x).1 <;>
+      by_cases hy : (evalC O (assign acode) y).1 <;> simp [hx, hy]
+  | oracleOf c ih =>
+    intro O acode
+    obtain ⟨F₁, hF₁⟩ := ih O acode
+    refine ⟨max F₁ 2, ?_⟩
+    have hmono := OEvalnQ_mono F₁ _ (Nat.le_max_left F₁ 2) _ 0 O _ hF₁
+    have hvle : (if (evalC O (assign acode) c).1 then 1 else 0) ≤ 1 := by
+      cases (evalC O (assign acode) c).1 <;> simp
+    have hmax2 : 2 ≤ max F₁ 2 := Nat.le_max_right _ _
+    show OEvalnQ O _ (.comp .query (progL acode c)) 0 = _
+    rw [OEvalnQ_comp_some O _ (by omega) _ _ _ _ _ _ _ (by omega) (by omega)
+      hmono (OEvalnQ_query_some O _ (by omega) _ (by omega))]
+    simp only [lazyQ, evalC_oracleOf]
+    by_cases hc : (evalC O (assign acode) c).1 <;> simp [hc]
+  | iteC cond x y ihc ihx ihy =>
+    intro O acode
+    obtain ⟨Fc, hFc⟩ := ihc O acode
+    obtain ⟨Fx, hFx⟩ := ihx O acode
+    obtain ⟨Fy, hFy⟩ := ihy O acode
+    refine ⟨max (max Fc Fx) Fy + 4, ?_⟩
+    have hmonoC := OEvalnQ_mono Fc (max (max Fc Fx) Fy + 4) (by omega) _ 0 O _ hFc
+    have hmonoX := OEvalnQ_mono Fx (max (max Fc Fx) Fy + 4) (by omega) _ 0 O _ hFx
+    have hmonoY := OEvalnQ_mono Fy (max (max Fc Fx) Fy + 4) (by omega) _ 0 O _ hFy
+    have hmonoY' := OEvalnQ_mono Fy (max (max Fc Fx) Fy + 3) (by omega) _ 0 O _
+      hFy
+    have hvc : (if (evalC O (assign acode) cond).1 then 1 else 0) ≤ 1 := by
+      cases (evalC O (assign acode) cond).1 <;> simp
+    have hvy : (if (evalC O (assign acode) y).1 then 1 else 0) ≤ 1 := by
+      cases (evalC O (assign acode) y).1 <;> simp
+    have hpair0 : Nat.pair 0
+        (if (evalC O (assign acode) cond).1 then 1 else 0) ≤ 1 := by
+      cases (evalC O (assign acode) cond).1 <;> decide
+    have hpair : OEvalnQ O (max (max Fc Fx) Fy + 4)
+        (.pair .zero (progL acode cond)) 0
+        = some (Nat.pair 0
+            (if (evalC O (assign acode) cond).1 then 1 else 0),
+          0 + lazyQ O (assign acode) cond) :=
+      OEvalnQ_pair_some O _ (by omega) _ _ 0 _ _ _ _ (by omega)
+        (OEvalnQ_zero_some O _ (by omega) _ (by omega)) hmonoC
+    show OEvalnQ O _ (.comp
+      (.prec (progL acode y) (.comp (progL acode x) .zero))
+      (.pair .zero (progL acode cond))) 0 = _
+    by_cases hc : (evalC O (assign acode) cond).1
+    · have hvc1 : (if (evalC O (assign acode) cond).1 then 1 else 0)
+          = 1 := by simp [hc]
+      rw [hvc1] at hpair
+      have hprec : OEvalnQ O (max (max Fc Fx) Fy + 4)
+          (.prec (progL acode y) (.comp (progL acode x) .zero))
+          (Nat.pair 0 1)
+          = some ((if (evalC O (assign acode) x).1 then 1 else 0),
+            lazyQ O (assign acode) y + lazyQ O (assign acode) y
+              + lazyQ O (assign acode) x) := by
+        have hprec0 : OEvalnQ O (max (max Fc Fx) Fy + 3)
+            (.prec (progL acode y) (.comp (progL acode x) .zero))
+            (Nat.pair 0 0)
+            = some ((if (evalC O (assign acode) y).1 then 1 else 0),
+              lazyQ O (assign acode) y) :=
+          OEvalnQ_prec_zero_some O (max (max Fc Fx) Fy + 2) _ _ _ _ _
+            (by have e : Nat.pair 0 0 = 0 := rfl; omega) hmonoY'
+        have hcg : OEvalnQ O (max (max Fc Fx) Fy + 4)
+            (.comp (progL acode x) .zero)
+            (Nat.pair 0 (Nat.pair 0
+              (if (evalC O (assign acode) y).1 then 1 else 0)))
+            = some ((if (evalC O (assign acode) x).1 then 1 else 0),
+              lazyQ O (assign acode) x) := by
+          have hle1 : Nat.pair 0
+              (if (evalC O (assign acode) y).1 then 1 else 0) ≤ 1 := by
+            cases (evalC O (assign acode) y).1 <;> decide
+          have hle2 := pair_le_three_of_le_one 0
+            (Nat.pair 0 (if (evalC O (assign acode) y).1 then 1 else 0))
+            (by omega) hle1
+          have hd : Nat.pair 0 (Nat.pair 0
+              (if (evalC O (assign acode) y).1 then 1 else 0)) ≤ 1 := by
+            cases h : (evalC O (assign acode) y).1 <;> decide
+          have h1 := OEvalnQ_comp_some O (max (max Fc Fx) Fy + 4) (by omega) (progL acode x) .zero
+            (Nat.pair 0 (Nat.pair 0 (if (evalC O (assign acode) y).1 then 1 else 0))) 0 _ _ _
+            (by have h01 : Nat.pair 0 1 = 1 := rfl; have h00 : Nat.pair 0 0 = 0 := rfl; omega) (by have h01 : Nat.pair 0 1 = 1 := rfl; have h00 : Nat.pair 0 0 = 0 := rfl; omega)
+            (OEvalnQ_zero_some O _ (by omega) _ (by omega)) hmonoX
+          simpa using h1
+        have hfin := OEvalnQ_prec_one_some O (max (max Fc Fx) Fy + 2) _ _ 0
+          (if (evalC O (assign acode) y).1 then 1 else 0)
+          (lazyQ O (assign acode) y)
+          (if (evalC O (assign acode) y).1 then 1 else 0)
+          (lazyQ O (assign acode) y)
+          (if (evalC O (assign acode) x).1 then 1 else 0)
+          (lazyQ O (assign acode) x)
+          (by have e : Nat.pair 0 1 = 1 := rfl; omega) hmonoY hprec0 hcg
+        simpa using hfin
+      rw [OEvalnQ_comp_some O _ (by omega) _ _ _ _ _ _ _ (by have h01 : Nat.pair 0 1 = 1 := rfl; have h00 : Nat.pair 0 0 = 0 := rfl; omega) (by have h01 : Nat.pair 0 1 = 1 := rfl; have h00 : Nat.pair 0 0 = 0 := rfl; omega)
+        hpair hprec]
+      simp [lazyQ, evalC_iteC, hc, two_mul]
+    · have hvc0 : (if (evalC O (assign acode) cond).1 then 1 else 0)
+          = 0 := by simp [hc]
+      rw [hvc0] at hpair
+      have hprec : OEvalnQ O (max (max Fc Fx) Fy + 4)
+          (.prec (progL acode y) (.comp (progL acode x) .zero))
+          (Nat.pair 0 0)
+          = some ((if (evalC O (assign acode) y).1 then 1 else 0),
+            lazyQ O (assign acode) y) :=
+        OEvalnQ_prec_zero_some O (max (max Fc Fx) Fy + 3) _ _ _ _ _
+          (by have e : Nat.pair 0 0 = 0 := rfl; omega) hmonoY
+      rw [OEvalnQ_comp_some O _ (by omega) _ _ _ _ _ _ _ (by have h01 : Nat.pair 0 1 = 1 := rfl; have h00 : Nat.pair 0 0 = 0 := rfl; omega) (by have h01 : Nat.pair 0 1 = 1 := rfl; have h00 : Nat.pair 0 0 = 0 := rfl; omega)
+        hpair hprec]
+      simp [lazyQ, evalC_iteC, hc]
+
+/-- Else-oracle-free fragment predicate: every `iteC` else-branch is
+oracle-free (loop_01 predicate), recursively. -/
+def iteElseFree : Circ → Bool
+  | .constF => true
+  | .constT => true
+  | .input _ => true
+  | .oracleLeaf _ => true
+  | .oracleOf c => iteElseFree c
+  | .notC c => iteElseFree c
+  | .andC x y => iteElseFree x && iteElseFree y
+  | .orC x y => iteElseFree x && iteElseFree y
+  | .iteC cond x y =>
+    iteElseFree cond && iteElseFree x && iteElseFree y && oracleFree y
+
+/-- On the else-oracle-free fragment, `lazyQ` equals the lazy evalC
+query count (the prec leak term vanishes: else-branch queries 0). -/
+theorem lazyQ_eq_of_iteElseFree : ∀ (c : Circ), iteElseFree c = true →
+    ∀ (O a : Nat → Bool), lazyQ O a c = (evalC O a c).2.1 := by
+  intro c
+  induction c with
+  | constF => intro _ O a; rfl
+  | constT => intro _ O a; rfl
+  | input i => intro _ O a; rfl
+  | oracleLeaf k => intro _ O a; rfl
+  | notC c ih =>
+    intro h O a
+    simp only [iteElseFree] at h
+    simp [lazyQ, evalC_notC, ih h]
+  | andC x y ihx ihy =>
+    intro h O a
+    simp only [iteElseFree, Bool.and_eq_true] at h
+    simp [lazyQ, evalC_andC, ihx h.1, ihy h.2]
+  | orC x y ihx ihy =>
+    intro h O a
+    simp only [iteElseFree, Bool.and_eq_true] at h
+    simp [lazyQ, evalC_orC, ihx h.1, ihy h.2]
+  | oracleOf c ih =>
+    intro h O a
+    simp only [iteElseFree] at h
+    simp [lazyQ, evalC_oracleOf, ih h]
+  | iteC cond x y ihc ihx ihy =>
+    intro h O a
+    simp only [iteElseFree, Bool.and_eq_true] at h
+    have hqy : lazyQ O a y = 0 := by
+      rw [ihy h.1.2]
+      exact queries_eq_zero_of_oracleFree y h.2 O a
+    have hqy' : (evalC O a y).2.1 = 0 := by
+      rw [← ihy h.1.2 O a]
+      exact hqy
+    simp only [lazyQ, evalC_iteC]
+    by_cases hc : (evalC O a cond).1 <;>
+      simp [hc, ihc h.1.1.1, ihx h.1.1.2, hqy, hqy']
+
+/-- GROUNDED (Task 1): on the else-oracle-free fragment, `progL`
+preserves evalC value and lazy query count at sufficient fuel. -/
+theorem progL_tmCost_exact {c : Circ} (hc : iteElseFree c = true)
+    (O : Nat → Bool) (acode : Nat) :
+    ∃ F : Nat, tmCost O F (progL acode c) 0
+        = (F, (evalC O (assign acode) c).2.1)
+      ∧ OEvalnQ O F (progL acode c) 0
+        = some ((if (evalC O (assign acode) c).1 then 1 else 0),
+          (evalC O (assign acode) c).2.1) := by
+  obtain ⟨F, hF⟩ := progL_correct c O acode
+  rw [lazyQ_eq_of_iteElseFree c hc O (assign acode)] at hF
+  exact ⟨F, by unfold tmCost; rw [hF], hF⟩
+
+/-- Leak witness circuit for the prec coding route. -/
+def leakCirc : Circ := .iteC (.oracleLeaf 0) (.oracleLeaf 1) (.oracleLeaf 2)
+
+theorem leakCirc_lazyQ : lazyQ (fun _ => true) (assign 0) leakCirc = 4 := by
+  decide
+
+theorem leakCirc_evalC_queries :
+    (evalC (fun _ => true) (assign 0) leakCirc).2.1 = 2 := by
+  decide
+
+/-- The prec coding `progL` is not lazy-exact at `leakCirc` under
+the true oracle: its tmCost second component is 4, evalC's is 2
+(the progL-specific leak; no general-coding impossibility is
+claimed, see section header). -/
+theorem progL_leak_at_leakCirc :
+    ∃ F : Nat, tmCost (fun _ => true) F (progL 0 leakCirc) 0 = (F, 4) := by
+  obtain ⟨F, hF⟩ := progL_correct leakCirc (fun _ => true) 0
+  rw [leakCirc_lazyQ] at hF
+  exact ⟨F, by unfold tmCost; rw [hF]⟩
+
+/-- `constNat` head constructors are only `.zero`/`.comp`. -/
+theorem constNat_ne_rfind : ∀ (k : Nat) (cf : OCode),
+    constNat k ≠ .rfind' cf := by
+  intro k cf h
+  cases k with
+  | zero => simp [constNat] at h
+  | succ k => simp [constNat] at h
+
+/-- Image characterization (head form): `prog` never produces a
+`.rfind'` head code. -/
+theorem prog_ne_rfind : ∀ (acode : Nat) (c : Circ) (cf : OCode),
+    prog acode c ≠ .rfind' cf := by
+  intro acode c cf h
+  cases c with
+  | constF => simp [prog] at h
+  | constT => exact constNat_ne_rfind 1 cf h
+  | input i => exact constNat_ne_rfind _ cf h
+  | oracleLeaf k => simp [prog] at h
+  | notC c => simp [prog] at h
+  | andC x y => simp [prog] at h
+  | orC x y => simp [prog] at h
+  | oracleOf c => simp [prog] at h
+  | iteC cond x y => simp [prog] at h
+
+/-- BridgeData-shaped encoding from the section 7 programs. -/
+def encodeProg (p : AlgC) : OCode × Nat := (prog p.2 p.1, 0)
+
+/-- REFUTED (Task 2): no decode makes `encodeProg` surjective onto
+`OCode × Nat`; in particular BridgeData `encode_decode` fails for
+this coding with every decode. -/
+theorem encodeProg_not_surjective :
+    ¬ ∀ decode : OCode × Nat → AlgC, ∀ q, encodeProg (decode q) = q := by
+  intro h
+  have hh := h (fun _ => (.constF, 0)) (.rfind' .zero, 0)
+  exact prog_ne_rfind 0 .constF .zero (congrArg Prod.fst hh)
+
+/-- `prog` collides on assignment bits (`input 0` vs `input 1` at
+code 0), so no decode gives `decode o encodeProg = id` either. -/
+theorem encodeProg_no_retraction :
+    ¬ ∃ decode : OCode × Nat → AlgC, ∀ p, decode (encodeProg p) = p := by
+  rintro ⟨decode, hdec⟩
+  have hcode : encodeProg (.input 0, 0) = encodeProg (.input 1, 0) := rfl
+  have h1 := hdec (.input 0, 0)
+  have h2 := hdec (.input 1, 0)
+  rw [hcode] at h1
+  have heq : (Circ.input 0, 0) = (Circ.input 1, 0) := h1.symm.trans h2
+  exact absurd heq (by decide)
+
+/-- Positive on-image form for the loop_01 Nat coding: the reverse
+equation holds exactly on the range of `encode`. -/
+theorem encode_decode_on_image : ∀ n : Nat,
+    (∃ c : Circ, encode c = n) → encode (decode n) = n := by
+  rintro n ⟨c, rfl⟩
+  rw [decode_encode]
+
+/-- Explicit leak term: `lazyQ - evalC queries`, recursively. -/
+def leakQ (O a : Nat → Bool) : Circ → Nat
+  | .constF => 0
+  | .constT => 0
+  | .input _ => 0
+  | .oracleLeaf _ => 0
+  | .notC c => leakQ O a c
+  | .andC x y => leakQ O a x + leakQ O a y
+  | .orC x y => leakQ O a x + leakQ O a y
+  | .oracleOf c => leakQ O a c
+  | .iteC cond x y =>
+    leakQ O a cond
+      + (if (evalC O a cond).1
+        then leakQ O a x + 2 * lazyQ O a y
+        else leakQ O a y)
+
+/-- Characterization: progL query count = lazy evalC count + leak. -/
+theorem lazyQ_eq_evalC_add_leak : ∀ (c : Circ) (O a : Nat → Bool),
+    lazyQ O a c = (evalC O a c).2.1 + leakQ O a c := by
+  intro c
+  induction c with
+  | constF => intro O a; rfl
+  | constT => intro O a; rfl
+  | input i => intro O a; rfl
+  | oracleLeaf k => intro O a; rfl
+  | notC c ih =>
+    intro O a
+    simp [lazyQ, leakQ, evalC_notC, ih]
+  | andC x y ihx ihy =>
+    intro O a
+    simp only [lazyQ, leakQ, evalC_andC, ihx, ihy]
+    omega
+  | orC x y ihx ihy =>
+    intro O a
+    simp only [lazyQ, leakQ, evalC_orC, ihx, ihy]
+    omega
+  | oracleOf c ih =>
+    intro O a
+    simp only [lazyQ, leakQ, evalC_oracleOf, ih]
+    omega
+  | iteC cond x y ihc ihx ihy =>
+    intro O a
+    by_cases hc : (evalC O a cond).1 <;>
+      simp [lazyQ, leakQ, evalC_iteC, hc, ihc, ihx, ihy] <;> omega
+
+/-- Pointwise leak-free condition (recursive, oracle-dependent). -/
+def leakZeroAt (O a : Nat → Bool) : Circ → Prop
+  | .constF => True
+  | .constT => True
+  | .input _ => True
+  | .oracleLeaf _ => True
+  | .notC c => leakZeroAt O a c
+  | .andC x y => leakZeroAt O a x ∧ leakZeroAt O a y
+  | .orC x y => leakZeroAt O a x ∧ leakZeroAt O a y
+  | .oracleOf c => leakZeroAt O a c
+  | .iteC cond x y =>
+    leakZeroAt O a cond
+      ∧ (if (evalC O a cond).1
+        then leakZeroAt O a x ∧ lazyQ O a y = 0
+        else leakZeroAt O a y)
+
+theorem leakQ_eq_zero_iff : ∀ (c : Circ) (O a : Nat → Bool),
+    leakQ O a c = 0 ↔ leakZeroAt O a c := by
+  intro c
+  induction c with
+  | constF => intro O a; simp [leakQ, leakZeroAt]
+  | constT => intro O a; simp [leakQ, leakZeroAt]
+  | input i => intro O a; simp [leakQ, leakZeroAt]
+  | oracleLeaf k => intro O a; simp [leakQ, leakZeroAt]
+  | notC c ih =>
+    intro O a
+    simp [leakQ, leakZeroAt, ih]
+  | andC x y ihx ihy =>
+    intro O a
+    simp [leakQ, leakZeroAt, ihx, ihy, Nat.add_eq_zero]
+  | orC x y ihx ihy =>
+    intro O a
+    simp [leakQ, leakZeroAt, ihx, ihy, Nat.add_eq_zero]
+  | oracleOf c ih =>
+    intro O a
+    simp [leakQ, leakZeroAt, ih]
+  | iteC cond x y ihc ihx ihy =>
+    intro O a
+    by_cases hc : (evalC O a cond).1 <;>
+      simp [leakQ, leakZeroAt, hc, ihc, ihx, ihy, Nat.add_eq_zero] <;>
+      omega
+
+/-- On the else-oracle-free fragment the leak vanishes everywhere. -/
+theorem leakQ_eq_zero_of_iteElseFree (c : Circ)
+    (hc : iteElseFree c = true) (O a : Nat → Bool) :
+    leakQ O a c = 0 := by
+  have h1 := lazyQ_eq_evalC_add_leak c O a
+  have h2 := lazyQ_eq_of_iteElseFree c hc O a
+  omega
+
+/-- Pointwise characterization of progL lazy-exactness. -/
+theorem progL_exact_iff_leakZeroAt (c : Circ) (O : Nat → Bool)
+    (acode : Nat) :
+    (∃ F : Nat, OEvalnQ O F (progL acode c) 0
+        = some ((if (evalC O (assign acode) c).1 then 1 else 0),
+          (evalC O (assign acode) c).2.1))
+      ↔ leakZeroAt O (assign acode) c := by
+  constructor
+  · rintro ⟨F₂, hF₂⟩
+    obtain ⟨F₁, hF₁⟩ := progL_correct c O acode
+    have hmono1 := OEvalnQ_mono F₁ (max F₁ F₂) (Nat.le_max_left F₁ F₂) _ 0 O _
+      hF₁
+    have hmono2 := OEvalnQ_mono F₂ (max F₁ F₂) (Nat.le_max_right F₁ F₂) _ 0 O _
+      hF₂
+    rw [hmono2] at hmono1
+    have hqeq : lazyQ O (assign acode) c
+        = (evalC O (assign acode) c).2.1 :=
+      (congrArg Prod.snd (Option.some.inj hmono1)).symm
+    have hleak : leakQ O (assign acode) c = 0 := by
+      have h3 := lazyQ_eq_evalC_add_leak c O (assign acode)
+      omega
+    exact (leakQ_eq_zero_iff c O (assign acode)).mp hleak
+  · intro hz
+    have hleak : leakQ O (assign acode) c = 0 :=
+      (leakQ_eq_zero_iff c O (assign acode)).mpr hz
+    obtain ⟨F, hF⟩ := progL_correct c O acode
+    refine ⟨F, ?_⟩
+    rw [lazyQ_eq_evalC_add_leak c O (assign acode), hleak, Nat.add_zero] at hF
+    exact hF
+
+/-- The structural else-free condition is not necessary: a
+constant-false cond never pays the then-branch leak, so leak is
+identically zero although the else-branch is queried. -/
+theorem leakQ_zero_not_imp_iteElseFree :
+    (∀ O a : Nat → Bool,
+      leakQ O a (.iteC .constF (.oracleLeaf 0) (.oracleLeaf 1)) = 0)
+    ∧ iteElseFree (.iteC .constF (.oracleLeaf 0) (.oracleLeaf 1))
+        = false := by
+  constructor
+  · intro O a
+    simp [leakQ, evalC]
+  · decide
+
+theorem constNat_head : ∀ k : Nat,
+    constNat k = .zero ∨ ∃ cf cg : OCode, constNat k = .comp cf cg := by
+  intro k
+  cases k with
+  | zero => exact Or.inl rfl
+  | succ k => exact Or.inr ⟨.succ, constNat k, rfl⟩
+
+/-- Head characterization of the prog image. -/
+theorem prog_head : ∀ (acode : Nat) (c : Circ),
+    prog acode c = .zero ∨ ∃ cf cg : OCode, prog acode c = .comp cf cg := by
+  intro acode c
+  cases c with
+  | constF => exact Or.inl rfl
+  | constT => exact constNat_head 1
+  | input i => exact constNat_head _
+  | oracleLeaf k => exact Or.inr ⟨.query, constNat k, rfl⟩
+  | notC c => exact Or.inr ⟨notProg, prog acode c, rfl⟩
+  | andC x y => exact Or.inr ⟨andProg, _, rfl⟩
+  | orC x y => exact Or.inr ⟨orProg, _, rfl⟩
+  | oracleOf c => exact Or.inr ⟨.query, prog acode c, rfl⟩
+  | iteC cond x y => exact Or.inr ⟨_, _, rfl⟩
+
+/-- On-image reverse equation for `encodeProg` (choice section;
+no computability claimed). -/
+theorem encodeProg_decode_on_image :
+    ∃ decode : OCode × Nat → AlgC,
+      ∀ q, (∃ p, encodeProg p = q) → encodeProg (decode q) = q := by
+  classical
+  refine ⟨fun q => if h : ∃ p, encodeProg p = q
+    then Classical.choose h else (.constF, 0), fun q hq => ?_⟩
+  simp only [dif_pos hq]
+  exact Classical.choose_spec hq
+
+end CircApp
+
+/-! ## Loop_05 update: refined B1 (leak characterization), B0 status
+
+Refinements over loop_04 (bridgecoding_04 landed):
+- GAP_LAZY_ITEC (loop_04) is superseded for the progL route by
+  the leak characterization: progL query count is exactly
+  lazyQ = evalC queries + leakQ pointwise, and progL is
+  lazy-exact at (O, acode) iff leakZeroAt holds pointwise.
+  GAP_LAZY_ITEC as stated there (some prog family exact on ALL
+  circuits) remains OPEN in general: progL fails it at leakCirc,
+  and no general-coding impossibility is claimed (sister header).
+- B1-lazy field (precise): for progL, tmCost grounding at
+  sufficient fuel holds exactly on leakZeroAt points (theorem
+  b1_lazy_tmCost_at_leakZeroAt below); structurally,
+  iteElseFree is sufficient (progL_tmCost_exact in CircApp) but
+  not necessary pointwise (leakQ_zero_not_imp_iteElseFree).
+- Frozen-beta obstruction unchanged: b1_frozen_impossible
+  (loop_04) still refutes frozen tmCost-at-bridgeBeta grounding
+  with eval preservation on the oracle fragment, any coding.
+- B0 status table: Nat coding decode_encode proved (loop_03);
+  Nat coding on-image reverse proved
+  (b0_nat_encode_decode_on_image); prog coding global
+  surjectivity and retraction both REFUTED
+  (b0_encodeProg_not_surjective, b0_encodeProg_no_retraction);
+  prog on-image reverse by choice proved
+  (b0_encodeProg_decode_on_image); prog heads in {.zero,.comp}
+  (b0_prog_head). Global BridgeData.encode_decode remains OPEN. -/
+
+/-- Lazy characterization at BridgeData grade: progL query count
+is evalC queries plus the explicit leak term, pointwise. -/
+theorem b1_lazy_characterization (c : CircApp.Circ) (O a : Nat → Bool) :
+    CircApp.lazyQ O a c
+      = CircApp.queriesOf O a c + CircApp.leakQ O a c :=
+  CircApp.lazyQ_eq_evalC_add_leak c O a
+
+/-- B1-lazy tmCost grounding on leakZeroAt points: sufficient
+fuel exists with tmCost second coordinate the true lazy query
+count. This is the refined B1-lazy field for progL. -/
+theorem b1_lazy_tmCost_at_leakZeroAt (c : CircApp.Circ)
+    (O : Nat → Bool) (acode : Nat)
+    (hz : CircApp.leakZeroAt O (CircApp.assign acode) c) :
+    ∃ F : Nat, tmCost O F (CircApp.progL acode c) 0
+      = (F, CircApp.queriesOf O (CircApp.assign acode) c) := by
+  obtain ⟨F, hF⟩ :=
+    (CircApp.progL_exact_iff_leakZeroAt c O acode).mpr hz
+  exact ⟨F, by rw [tmCost, hF]⟩
+
+/-- Lazy fragment FORCED-SHAPE-EXACTNESS: progL lazy exactness at
+a point is equivalent to leakZeroAt there (no unconditional
+exactness claimed; leakCirc below is the forced non-exact case). -/
+theorem lazy_forced_shape_exact_iff (c : CircApp.Circ)
+    (O : Nat → Bool) (acode : Nat) :
+    (∃ F : Nat, OEvalnQ O F (CircApp.progL acode c) 0
+        = some ((if (CircApp.evalC O (CircApp.assign acode) c).1
+            then 1 else 0),
+          CircApp.queriesOf O (CircApp.assign acode) c))
+      ↔ CircApp.leakZeroAt O (CircApp.assign acode) c :=
+  CircApp.progL_exact_iff_leakZeroAt c O acode
+
+/-- Leak witness values: leakQ at leakCirc under the true oracle
+is exactly 2 (lazyQ 4 = evalC queries 2 + leak 2). -/
+theorem leakQ_at_leakCirc :
+    CircApp.leakQ (fun _ => true) (CircApp.assign 0) CircApp.leakCirc = 2 := by
+  have hsum := CircApp.lazyQ_eq_evalC_add_leak CircApp.leakCirc
+    (fun _ => true) (CircApp.assign 0)
+  rw [CircApp.leakCirc_lazyQ, CircApp.leakCirc_evalC_queries] at hsum
+  omega
+
+/-- progL is not lazy-exact at leakCirc (the progL route does not
+discharge GAP_LAZY_ITEC as stated in loop_04; a general
+impossibility for arbitrary codings is NOT claimed). -/
+theorem progL_not_exact_at_leakCirc :
+    ¬ ∃ F : Nat, OEvalnQ (fun _ => true) F
+        (CircApp.progL 0 CircApp.leakCirc) 0
+      = some ((if (CircApp.evalC (fun _ => true) (CircApp.assign 0)
+            CircApp.leakCirc).1 then 1 else 0),
+          CircApp.queriesOf (fun _ => true) (CircApp.assign 0)
+            CircApp.leakCirc) := by
+  rw [lazy_forced_shape_exact_iff]
+  intro hz
+  have h0 := (CircApp.leakQ_eq_zero_iff CircApp.leakCirc
+    (fun _ => true) (CircApp.assign 0)).mpr hz
+  rw [leakQ_at_leakCirc] at h0
+  exact absurd h0 (by decide)
+
+/-- B0: prog coding heads are only .zero/.comp (image
+characterization, replayed prog_head). -/
+theorem b0_prog_head (acode : Nat) (c : CircApp.Circ) :
+    CircApp.prog acode c = .zero
+      ∨ ∃ cf cg : OCode, CircApp.prog acode c = .comp cf cg :=
+  CircApp.prog_head acode c
+
+/-- B0: prog coding global surjectivity REFUTED (replayed
+encodeProg_not_surjective): no decode gives
+encodeProg (decode q) = q for all q. -/
+theorem b0_encodeProg_not_surjective :
+    ¬ ∀ decode : OCode × Nat → CircApp.AlgC, ∀ q,
+      CircApp.encodeProg (decode q) = q :=
+  CircApp.encodeProg_not_surjective
+
+/-- B0: prog coding retraction REFUTED (replayed
+encodeProg_no_retraction): assignment-bit collisions, no decode
+gives decode o encodeProg = id. -/
+theorem b0_encodeProg_no_retraction :
+    ¬ ∃ decode : OCode × Nat → CircApp.AlgC, ∀ p,
+      decode (CircApp.encodeProg p) = p :=
+  CircApp.encodeProg_no_retraction
+
+/-- B0: prog coding on-image reverse by choice (replayed
+encodeProg_decode_on_image): some decode satisfies the reverse
+equation on the range of encodeProg only. -/
+theorem b0_encodeProg_decode_on_image :
+    ∃ decode : OCode × Nat → CircApp.AlgC,
+      ∀ q, (∃ p, CircApp.encodeProg p = q)
+        → CircApp.encodeProg (decode q) = q :=
+  CircApp.encodeProg_decode_on_image
+
+/-- B0: Nat coding on-image reverse (replayed
+encode_decode_on_image): encode (decode n) = n on the range of
+the Nat encode. Global surjectivity onto OCode x Nat for a
+BridgeData coding remains OPEN. -/
+theorem b0_nat_encode_decode_on_image : ∀ n : Nat,
+    (∃ c : CircApp.Circ, CircApp.encode c = n)
+      → CircApp.encode (CircApp.decode n) = n :=
+  CircApp.encode_decode_on_image
+
 /-! ## Axiom audit -/
 
 #print axioms no_barrier_of_richPad
@@ -2667,5 +3376,16 @@ theorem b1_frozen_impossible :
 #print axioms CircApp.no_evalPreserving_at_betaCons
 #print axioms sufficientFuel_prog
 #print axioms b1_frozen_impossible
+#print axioms CircApp.progL_correct
+#print axioms CircApp.lazyQ_eq_evalC_add_leak
+#print axioms CircApp.leakQ_eq_zero_iff
+#print axioms CircApp.progL_exact_iff_leakZeroAt
+#print axioms b1_lazy_tmCost_at_leakZeroAt
+#print axioms lazy_forced_shape_exact_iff
+#print axioms progL_not_exact_at_leakCirc
+#print axioms b0_prog_head
+#print axioms b0_encodeProg_not_surjective
+#print axioms b0_encodeProg_decode_on_image
+#print axioms b0_nat_encode_decode_on_image
 
 end BridgeTransferShadow
