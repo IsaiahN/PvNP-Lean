@@ -191,7 +191,17 @@ PRESCRIBED bound `B`; `pair_hit_fresh_or_nil` packages the
 fresh instances (cf4, sq26 singleton; bound via given-hit
 values disclosed); existence of consistent prescribed
 `phi <= B(a,m,code)` meeting both zeroEq systems remains
-the exact open term (see loop_sqbound_31).
+the exact open term (see loop_sqbound_31), and (loop
+sqbound_32, ZOOM prescription-existence stratum) least
+consistent prescription by well-ordering
+(`exists_least_presAdm`: least-measure admissible
+assignment from a given hit, `Nat.find` descent
+termination; `pair_hit_least_prescription`:
+`Phi_pair <= ((pathsLE D).length*t0+2)^(2^D)` composite;
+`cf4_hit_least_bound`: unconditional-in-`m` form
+`(31*((sqrt (sqrt m)+1)^4)+2)^16`); uniform
+`(a,m,code)` bound on the least measure remains the
+exact open term (see loop_sqbound_32).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
