@@ -3257,7 +3257,7 @@ theorem b1_lazy_tmCost_at_leakZeroAt (c : CircApp.Circ)
       = (F, CircApp.queriesOf O (CircApp.assign acode) c) := by
   obtain ⟨F, hF⟩ :=
     (CircApp.progL_exact_iff_leakZeroAt c O acode).mpr hz
-  exact ⟨F, by rw [tmCost, hF]⟩
+  exact ⟨F, by rw [tmCost, hF]; rfl⟩
 
 /-- Lazy fragment FORCED-SHAPE-EXACTNESS: progL lazy exactness at
 a point is equivalent to leakZeroAt there (no unconditional
