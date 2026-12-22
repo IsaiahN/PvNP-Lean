@@ -630,6 +630,18 @@ squared candidates (generic corollaries 78747a13 and 2c83daa1 only).
    STOC claim (grep of those records at this refresh: no STOC
    text). Primary text remains not opened in-room.
 
+Postscript landed during this refresh (after the 67b44a6b cutoff,
+before push): collapse_18 (784e9a3f, Lean-only commit, no loop
+record landed at time of writing) completes
+PsiU3m2_le_phi3form_aux over all constructors (rfind' stopIdx sum,
+prec snd-chain, comp clamped) plus PsiU3m2_le_phi3form and the
+PsiU3m2m wrapper (mono, bound, Kbound) with altQ bound-form
+crossing, kernel per its commit message. This supersedes item 2
+above at HEAD 784e9a3f: the splice is now banked. Product
+persistence remains UNKNOWN: the crossing is bound-form only
+(collapse_16 lesson, 5af4ff1b), and no EBT3-at-most-PsiU3m2 or
+actual saturation family is claimed in 784e9a3f.
+
 Docs note: the final paragraph of docs/slot_ii_atom.html as landed
 at 50b44721 stated lazy iteC exactness and the B0 reverse direction
 simply as open at cutoff f68967f5. Items A2 and A3 above supersede
