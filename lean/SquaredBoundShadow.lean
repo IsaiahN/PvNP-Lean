@@ -236,7 +236,18 @@ shifted point `pair (a+k) t`) and uniform bound
 sq33 plain and sq34 layer bounds recovered as special
 cases, sharper forms stand); succ in comp-outer position
 over non-plain cores remains the exact open term (see
-loop_sqbound_35).
+loop_sqbound_35), and (loop sqbound_36, PHASE 2 fill-in)
+comp-outer succ pullback (`shiftCoords` interior iff,
+`compOuterCoords` composed coordinates,
+`eVal_comp_outer_A` doubly-interior iff), equality-form
+pullback (`pullZ_eq`, `eVal_eq_of_zeroCoords_agree`) with
+prec rounds for SuccLayerK inners
+(`precRoundVal_layerK_eq`), and conditional uniform
+bound for comp-outer pairs (`pair_hit_bound_compOuter_A`
+under regime-preservation `hreg`:
+`Phi = (max m (a+I+1)+2)^(2^D)`); discharging `hreg`
+(regime control on intermediate values) remains the
+exact open term (see loop_sqbound_36).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
