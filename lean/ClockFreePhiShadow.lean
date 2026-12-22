@@ -3679,5 +3679,194 @@ theorem bnd_rfindNest_sq_cross (t : Nat) (ht : 2 ≤ t) :
     exact lt_of_le_of_lt h1 h2
   exact lt_of_le_of_lt hgadget hstrict
 
+/-! ## Product-clock crossing at d = 7 -/
+
+def sqCode2 : OCode :=
+  .comp (.pair .succ .succ) (.comp (.pair .succ .succ) .succ)
+
+def crossCode : OCode := .comp (precTower 7) sqCode2
+
+theorem pair_ge_add (x o : Nat) : x * x + x ≤ Nat.pair x o := by
+  rw [pair_eq_local]
+  split_ifs with hlt
+  · have hle : x * x ≤ o * o := Nat.mul_le_mul hlt.le hlt.le
+    nlinarith [hle]
+  · omega
+
+theorem LB_mono_d_succ : ∀ (d S : Nat), 2 ≤ S → LB d S ≤ LB (d + 1) S := by
+  intro d
+  induction d with
+  | zero =>
+    intro S _
+    show LB 0 S ≤ (S + 1) + LB 0 (Nat.pair (S - 1) 0)
+    simp [LB]
+  | succ d ih =>
+    intro S hS
+    show LB (d + 1) S ≤ (S + 1) + LB (d + 1) (Nat.pair (S - 1) 0)
+    have hge : S ≤ Nat.pair (S - 1) 0 := by
+      have h1 := pair_ge_add (S - 1) 0
+      have h11 : 1 * 1 ≤ (S - 1) * (S - 1) := by
+        apply Nat.mul_le_mul <;> omega
+      omega
+    have hmono := LB_mono (d + 1) hge
+    omega
+
+theorem crossCode_size : codeSize crossCode = 25 := by
+  simp [crossCode, sqCode2, codeSize, codeSize_precTower]
+
+theorem sqCode2_eval25 :
+    OEvalnQ (fun _ => false) 25 sqCode2 0 = some (99, 0) := by
+  have hs0 : OEvalnQ (fun _ => false) 25 .succ 0 = some (1, 0) := by
+    simp [OEvalnQ]
+  have hs1 : OEvalnQ (fun _ => false) 25 .succ 1 = some (2, 0) := by
+    have hle : (1 : Nat) ≤ 24 := by norm_num
+    simp [OEvalnQ, hle]
+  have hs8 : OEvalnQ (fun _ => false) 25 .succ 8 = some (9, 0) := by
+    have hle : (8 : Nat) ≤ 24 := by norm_num
+    simp [OEvalnQ, hle]
+  have hpp22 : Nat.pair 2 2 = 8 := by decide
+  have hpp99 : Nat.pair 9 9 = 99 := by decide
+  have hpair1 : OEvalnQ (fun _ => false) 25 (.pair .succ .succ) 1 = some (8, 0) := by
+    have hle : (1 : Nat) ≤ 24 := by norm_num
+    simp [OEvalnQ, hle, hs1]
+    exact hpp22
+  have hpair8 : OEvalnQ (fun _ => false) 25 (.pair .succ .succ) 8 = some (99, 0) := by
+    have hle : (8 : Nat) ≤ 24 := by norm_num
+    simp [OEvalnQ, hle, hs8]
+    exact hpp99
+  have hinner : OEvalnQ (fun _ => false) 25 (.comp (.pair .succ .succ) .succ) 0
+      = some (8, 0) := by
+    have hle : (0 : Nat) ≤ 24 := by norm_num
+    simp [OEvalnQ, hle, hs0, hpair1]
+    exact hpp22
+  show OEvalnQ (fun _ => false) 25
+    (.comp (.pair .succ .succ) (.comp (.pair .succ .succ) .succ)) 0 = some (99, 0)
+  have hle : (0 : Nat) ≤ 24 := by norm_num
+  simp [OEvalnQ, hle, hinner]
+  exact hpp99
+
+theorem crossCode_eval_none :
+    OEvalnQ (fun _ => false) 25 crossCode 0 = none := by
+  have hprec : OEvalnQ (fun _ => false) 25 (precTower 7) 99 = none := by
+    by_contra hcon
+    cases hev : OEvalnQ (fun _ => false) 25 (precTower 7) 99 with
+    | none => exact hcon hev
+    | some p =>
+      obtain ⟨y, q⟩ := p
+      have hpair99 : Nat.pair 9 9 = 99 := by decide
+      have h1 : OEvalnQ (fun _ => false) (24 + 1)
+          (.prec .query (precTower 6)) (Nat.pair 9 (8 + 1)) = some (y, q) := by
+        rw [← hpair99] at hev
+        exact hev
+      obtain ⟨i, qi, qz, hrec, hcg⟩ := precTower_succ_components h1
+      have hi0 : i = 0 := precTower_eval_zero 7 _ _ _ _ hrec
+      rw [hi0] at hcg
+      have hguard := eval_succ_guard hcg
+      have hval : Nat.pair 9 (Nat.pair 8 0) = 5193 := by decide
+      omega
+  simp [crossCode, OEvalnQ, sqCode2_eval25, hprec]
+
+theorem prod_cross_hout : out0Val sqCode2 0 (24 + 1) = 99 :=
+  (out0Val_spec sqCode2 0 25 99 0 sqCode2_eval25).symm
+
+theorem crossCode_eq : crossCode = .comp (precTower 7) sqCode2 := rfl
+
+theorem prod_cross_comp_eq :
+    PhiStep (PhiRec 24) 24 crossCode 0
+      = PhiStep (PhiRec 24) 24 sqCode2 0
+        + PhiStep (PhiRec 24) 24 (precTower 7) (out0Val sqCode2 0 (24 + 1)) :=
+  (congrArg (fun c => PhiStep (PhiRec 24) 24 c 0) crossCode_eq).trans
+    (PhiStep_comp (PhiRec 24) 24 (precTower 7) sqCode2 0)
+
+theorem prod_cross_step :
+    PhiStep (PhiRec 24) 24 (precTower 7) 99 ≤ PhiRec 25 crossCode 0 :=
+  calc PhiStep (PhiRec 24) 24 (precTower 7) 99
+      ≤ PhiStep (PhiRec 24) 24 sqCode2 0
+        + PhiStep (PhiRec 24) 24 (precTower 7) 99 := Nat.le_add_left _ _
+    _ = PhiStep (PhiRec 24) 24 sqCode2 0
+        + PhiStep (PhiRec 24) 24 (precTower 7) (out0Val sqCode2 0 (24 + 1)) :=
+      congrArg (fun z => PhiStep (PhiRec 24) 24 sqCode2 0
+        + PhiStep (PhiRec 24) 24 (precTower 7) z) prod_cross_hout.symm
+    _ = PhiRec 25 crossCode 0 :=
+      prod_cross_comp_eq.symm.trans (PhiRec_succ 24 crossCode 0).symm
+
+theorem prod_cross_LB :
+    LB 7 9 ≤ PhiStep (PhiRec 24) 24 (precTower 7) 99 := by
+  have hpair99 : Nat.pair 9 9 = 99 := by decide
+  rw [← hpair99]
+  exact PhiStep_precTower_ge 7 _ _ 9 9 (by omega)
+
+theorem prod_cross_altLB : altQ 7 < LB 7 9 := by
+  have hmono : LB 4 9 ≤ LB 7 9 :=
+    le_trans (LB_mono_d_succ 4 9 (by norm_num))
+      (le_trans (LB_mono_d_succ 5 9 (by norm_num))
+        (LB_mono_d_succ 6 9 (by norm_num)))
+  have h2 := LB4_gt 9 (by norm_num)
+  have h3 : altQ 7 = 5467 := by decide
+  omega
+
+theorem prod_cross_d7_PhiRec : altQ 7 < PhiRec 25 crossCode 0 :=
+  lt_of_lt_of_le prod_cross_altLB (le_trans prod_cross_LB prod_cross_step)
+
+theorem altQ7_eq : altQ 7 = 5467 := by decide
+
+theorem crossCode_sqrt25 : Nat.sqrt 25 = 5 := by
+  rw [show (25 : Nat) = 5 * 5 from by norm_num]
+  exact sqrt_mul_self_eq 5
+
+theorem crossCode_sqrt5 : Nat.sqrt 5 = 2 := by
+  have hle : Nat.sqrt 5 < 3 := by
+    by_contra h
+    push_neg at h
+    have h9 := Nat.le_sqrt.mp h
+    norm_num at h9
+  have hge : 2 ≤ Nat.sqrt 5 := by
+    have h1 : Nat.sqrt (2 * 2) ≤ Nat.sqrt 5 :=
+      Nat.sqrt_le_sqrt (by norm_num)
+    rwa [sqrt_mul_self_eq] at h1
+  omega
+
+theorem crossCode_erank : erank crossCode = 7 := by
+  show erank (.comp (precTower 7) sqCode2) = 7
+  simp only [erank, rank_precTower]
+  norm_num [sqCode2, rank]
+
+theorem crossCode_fFac : fFac 25 crossCode 0 = 1 := by
+  show fFac 25 (.comp (precTower 7) sqCode2) 0 = 1
+  simp [fFac]
+
+theorem crossCode_rankR : rankR crossCode = 0 := by
+  show rankR (.comp (precTower 7) sqCode2) = 0
+  simp [rankR, rankR_precTower, sqCode2, rankR]
+
+theorem crossCode_rankP : rankP crossCode = 7 := by
+  show rankP (.comp (precTower 7) sqCode2) = 7
+  simp [rankP, rankP_precTower, sqCode2, rankP]
+
+theorem crossCode_PhiPsi_eq : PhiPsi 25 crossCode 0 = 52428800 := by
+  norm_num [PhiPsi, crossCode_size, crossCode_erank, crossCode_fFac,
+    crossCode_sqrt25]
+
+theorem crossCode_Bnd_eq : Bnd crossCode 25 = 409600 := by
+  norm_num [Bnd, bfR, bfP, crossCode_size, crossCode_rankR, crossCode_rankP,
+    crossCode_sqrt25, crossCode_sqrt5]
+
+theorem prod_cross_d7_Phi : altQ 7 < Phi 25 crossCode 0 := by
+  have hPsi : altQ 7 < PhiPsi 25 crossCode 0 := by
+    rw [crossCode_PhiPsi_eq, altQ7_eq]
+    norm_num
+  have hBnd : altQ 7 < Bnd crossCode 25 := by
+    rw [crossCode_Bnd_eq, altQ7_eq]
+    norm_num
+  exact lt_min prod_cross_d7_PhiRec (lt_min hPsi hBnd)
+
+theorem prod_cross_d7_tmCost :
+    tmCost (fun _ => false) 25 crossCode 0 = (25, 0) := by
+  simp [tmCost, crossCode_eval_none]
+
+theorem prod_cross_d7 :
+    altQ 7 < Phi 25 crossCode 0
+    ∧ tmCost (fun _ => false) 25 crossCode 0 = (25, 0) :=
+  ⟨prod_cross_d7_Phi, prod_cross_d7_tmCost⟩
 
 end ClockFreePhiShadow
