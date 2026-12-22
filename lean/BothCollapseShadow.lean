@@ -128,7 +128,22 @@ monotonicity repair and counterexamples (`ΨU3step`,
 `ΨU3_precChain_nest_zero_le`, `EBT3_precChain_nest_le`,
 `ΨU3m_precChain_nest_le`,
 `tmCost_precChain_nest_lt_altQ`,
-`ΨU3m_precChain_nest_lt_altQ`), all kernel;
+`ΨU3m_precChain_nest_lt_altQ`), including the loop_collapse_17/18
+same-fuel ΨU3m2 repair (`ΨU3prec`, `ΨU3prec_congr`,
+`ΨU3m2aux`, `ΨU3m2`, `ΨU3m2aux_irrel`,
+`ΨU3m2aux_eq`, `ΨU3m2_pair_eq`, `ΨU3m2_comp_eq`,
+`ΨU3m2_rfind_eq`, `ΨU3m2_prec_eq`, `ΨU3m2_leaf`,
+`ΨU3m2_query`, `ΨU3m2_succ_leaf`, `ΨU3m2_prec_snd0`,
+`ΨU3m2_zero_le_phi3form`, `ΨU3m2_le_phi3form_aux`,
+`ΨU3m2_le_phi3form`, `ΨU3m2m`, `ΨU3m2m_succ`,
+`ΨU3m2m_mono_succ`, `ΨU3m2m_mono_le`,
+`ΨU3m2m_le_of_all`, `ΨU3m2m_le_phi3form`,
+`ΨU3m2m_Kbound`, `altQ_lt_Phi3m2_bound`,
+`out0Val_pairss_fail`, `out0Val_pairss_three_four`,
+`EBT3_not_le_ΨU3m2`, `EBT3_not_le_ΨU3m2m`,
+`ΨU3m2_comp_chain2_succ_three_eq`,
+`ΨU3m2_precChain_nest_zero_le`,
+`ΨU3m2_precChain_nest_le`, `ΨU3m2_precChain_nest_lt_altQ`), all kernel;
 `phiF_lt_altQ` uses a disclosed
 `set_option maxHeartbeats 400000`. This matches the disclosure
 pattern of CombinedClockShadow.
@@ -13349,6 +13364,348 @@ theorem altQ_lt_Phi3m2_bound : ∀ d, 1 ≤ d →
     exact Nat.pow_le_pow_right (show (1 : Nat) ≤ Nat.sqrt (3 * d + 5) + 2 by omega) (show (3 * d + 4) + 1 ≤ (3 * d + 5) + 1 by omega)
 
 
+
+/-! ## Loop_17 counterexamples and nest actuals
+
+`EBT3_not_le_ΨU3m2` (KERNEL): EBT3 <= ΨU3m2 fails at
+c = comp (precChain 1) succ, F=1, x=4: EBT3 = 5
+(step prec at snd 4 = 2: 3*1 + 2 + 0) but ΨU3m2 = 4
+(comp clamp min (out0Val succ 4 1) 1 = 1 loses the
+snd=2 cf effort). Same instance refutes
+EBT3 <= ΨU3m2m (max-prefix wrapper value 4).
+Prec cf term IS repaired: at loop_16's instance
+(comp (precChain 2) succ, F=3, x=3) now
+ΨU3m2 = 13 = EBT3 (`ΨU3m2_comp_chain2_succ_three_eq`,
+kernel). `ΨU3m2_precChain_nest_le` (KERNEL):
+ΨU3m2 F (precChain d) (nestInput d) <= 2*3^d-1
+(same-fuel prec prev via ΨU3m2_prec_snd0 reduction
+to (i) at smaller sum); hence ΨU3m2 there is
+< altQ d0 at K_d for d>=2 (kernel corollary,
+GAP-side for the nested family, as loop_16). -/
+
+theorem ΨU3m2_chain1_one_one : ΨU3m2 (precChain 1) 1 1 = 4 := by
+  have hpair01 : Nat.pair 0 1 = 1 := by rw [pair_eq_local]; norm_num
+  have hun1 : (1 : Nat).unpair.1 = 0 := (unpair_of_pair 0 1 1 hpair01).1
+  have hun2 : (1 : Nat).unpair.2 = 1 := (unpair_of_pair 0 1 1 hpair01).2
+  show ΨU3m2 (.prec .query .query) 1 1 = 4
+  rw [ΨU3m2_prec_eq, hun1, hun2, if_neg (by norm_num : ¬ ((1 : Nat) = 0))]
+  simp only [ΨU3m2_query]
+  show (1 + 1) * (1 : Nat) + 1 + ΨU3m2 (.prec .query .query) 1 (Nat.pair 0 0) = 4
+  norm_num [ΨU3m2_prec_snd0, ΨU3m2_query]
+
+theorem out0Val_pairss_fail : ∀ (x F : Nat), F ≤ x →
+    out0Val (.pair .succ .succ) x F = x := by
+  intro x F hFx
+  rw [out0Val_eq_match]
+  cases F with
+  | zero => simp [OEvalnQ]
+  | succ F =>
+    have h : OEvalnQ (fun _ => false) (F + 1) (.pair .succ .succ) x = none := by
+      by_cases hx : x ≤ F
+      · exact absurd hx (by omega)
+      · simp [OEvalnQ, hx]
+    rw [h]
+
+theorem out0Val_pairss_three_four :
+    out0Val (.pair .succ .succ) 3 4 = 24 := by
+  have hpair44 : Nat.pair 4 4 = 24 := by rw [pair_eq_local]; norm_num
+  have h : OEvalnQ (fun _ => false) 4 (.pair .succ .succ) 3 = some (24, 0) := by
+    have hx : (3 : Nat) ≤ 3 := Nat.le_refl 3
+    simp [OEvalnQ, hx, hpair44]
+  rw [out0Val_eq_match, h]
+
+theorem ΨU3m2_chain1_four_four : ΨU3m2 (precChain 1) 4 4 = 9 := by
+  have hpair02 : Nat.pair 0 2 = 4 := by rw [pair_eq_local]; norm_num
+  have hun1 : (4 : Nat).unpair.1 = 0 := (unpair_of_pair 0 2 4 hpair02).1
+  have hun2 : (4 : Nat).unpair.2 = 2 := (unpair_of_pair 0 2 4 hpair02).2
+  have hprev : ΨU3m2 (.prec .query .query) 4 (Nat.pair 0 1) = 4 := by
+    have hpair01 : Nat.pair 0 1 = 1 := by rw [pair_eq_local]; norm_num
+    have hun11 : (1 : Nat).unpair.1 = 0 := (unpair_of_pair 0 1 1 hpair01).1
+    have hun21 : (1 : Nat).unpair.2 = 1 := (unpair_of_pair 0 1 1 hpair01).2
+    show ΨU3m2 (.prec .query .query) 4 1 = 4
+    rw [ΨU3m2_prec_eq, hun11, hun21, if_neg (by norm_num : ¬ ((1 : Nat) = 0))]
+    simp only [ΨU3m2_query]
+    show (1 + 1) * (1 : Nat) + 1 + ΨU3m2 (.prec .query .query) 4 (Nat.pair 0 0) = 4
+    norm_num [ΨU3m2_prec_snd0, ΨU3m2_query]
+  show ΨU3m2 (.prec .query .query) 4 4 = 9
+  rw [ΨU3m2_prec_eq, hun1, hun2, if_neg (by norm_num : ¬ ((2 : Nat) = 0))]
+  simp only [ΨU3m2_query]
+  show (2 + 1) * (1 : Nat) + (1 + 1)
+    + ΨU3m2 (.prec .query .query) 4 (Nat.pair 0 1) = 9
+  norm_num [hprev]
+
+theorem ΨU3m2_comp_chain1_pairss_four_three :
+    ΨU3m2 (.comp (precChain 1) (.pair .succ .succ)) 4 3 = 9 := by
+  rw [ΨU3m2_comp_eq, ΨU3m2_pair_eq, ΨU3m2_succ_leaf,
+    out0Val_pairss_three_four, Nat.min_eq_right (by norm_num : (4 : Nat) ≤ 24)]
+  simp only [Nat.zero_add]
+  exact ΨU3m2_chain1_four_four
+
+theorem EBT3_comp_chain1_pairss_four_three :
+    EBT3 4 (.comp (precChain 1) (.pair .succ .succ)) 3 = 24 := by
+  have hpair44 : Nat.pair 4 4 = 24 := by rw [pair_eq_local]; norm_num
+  have hun124 : (24 : Nat).unpair.1 = 4 := (unpair_of_pair 4 4 24 hpair44).1
+  have hun224 : (24 : Nat).unpair.2 = 4 := (unpair_of_pair 4 4 24 hpair44).2
+  have hq3 : ∀ (prev : OCode → Nat → Nat) (x : Nat),
+      EBT3Step prev 3 .query x = 1 :=
+    fun prev x => (EBT3Step_leaf prev 3 x).2.2.2.2
+  have h21 : EBT3 1 (precChain 1) 21 = 3 := by
+    have hpair41 : Nat.pair 4 1 = 21 := by rw [pair_eq_local]; norm_num
+    have hun121 : (21 : Nat).unpair.1 = 4 := (unpair_of_pair 4 1 21 hpair41).1
+    have hun221 : (21 : Nat).unpair.2 = 1 := (unpair_of_pair 4 1 21 hpair41).2
+    have hq0 : ∀ (prev : OCode → Nat → Nat) (x : Nat),
+        EBT3Step prev 0 .query x = 1 :=
+      fun prev x => (EBT3Step_leaf prev 0 x).2.2.2.2
+    show EBT3Step (EBT3 0) 0 (.prec .query .query) 21 = 3
+    rw [EBT3Step_prec, hun121, hun221, if_neg (by norm_num : ¬ ((1 : Nat) = 0))]
+    simp only [hq0]
+    show (1 + 1) * (1 : Nat) + 1 + 0 = 3
+    norm_num
+  have h22 : EBT3 2 (precChain 1) 22 = 8 := by
+    have hpair42 : Nat.pair 4 2 = 22 := by rw [pair_eq_local]; norm_num
+    have hun122 : (22 : Nat).unpair.1 = 4 := (unpair_of_pair 4 2 22 hpair42).1
+    have hun222 : (22 : Nat).unpair.2 = 2 := (unpair_of_pair 4 2 22 hpair42).2
+    have hq1 : ∀ (prev : OCode → Nat → Nat) (x : Nat),
+        EBT3Step prev 1 .query x = 1 :=
+      fun prev x => (EBT3Step_leaf prev 1 x).2.2.2.2
+    show EBT3Step (EBT3 1) 1 (.prec .query .query) 22 = 8
+    rw [EBT3Step_prec, hun122, hun222, if_neg (by norm_num : ¬ ((2 : Nat) = 0))]
+    simp only [hq1]
+    show (2 + 1) * (1 : Nat) + (1 + 1) + EBT3 1 (precChain 1) 21 = 8
+    norm_num [h21]
+  have h23 : EBT3 3 (precChain 1) 23 = 15 := by
+    have hpair43 : Nat.pair 4 3 = 23 := by rw [pair_eq_local]; norm_num
+    have hun123 : (23 : Nat).unpair.1 = 4 := (unpair_of_pair 4 3 23 hpair43).1
+    have hun223 : (23 : Nat).unpair.2 = 3 := (unpair_of_pair 4 3 23 hpair43).2
+    have hq2 : ∀ (prev : OCode → Nat → Nat) (x : Nat),
+        EBT3Step prev 2 .query x = 1 :=
+      fun prev x => (EBT3Step_leaf prev 2 x).2.2.2.2
+    show EBT3Step (EBT3 2) 2 (.prec .query .query) 23 = 15
+    rw [EBT3Step_prec, hun123, hun223, if_neg (by norm_num : ¬ ((3 : Nat) = 0))]
+    simp only [hq2]
+    show (3 + 1) * (1 : Nat) + (1 + 1 + 1) + EBT3 2 (precChain 1) 22 = 15
+    norm_num [h22]
+  rw [EBT3_succ, EBT3Step_comp, out0Val_pairss_three_four, EBT3Step_pair,
+    (EBT3Step_leaf (EBT3 3) 3 3).2.1]
+  simp only [Nat.zero_add]
+  show EBT3Step (EBT3 3) 3 (.prec .query .query) 24 = 24
+  rw [EBT3Step_prec, hun124, hun224, if_neg (by norm_num : ¬ ((4 : Nat) = 0))]
+  simp only [hq3]
+  show (4 + 1) * (1 : Nat) + (1 + 1 + 1 + 1) + EBT3 3 (precChain 1) 23 = 24
+  norm_num [h23]
+
+theorem ΨU3m2_le_ΨU3m2m : ∀ (c : OCode) (F x : Nat),
+    ΨU3m2 c F x ≤ ΨU3m2m F c x := by
+  intro c F x
+  cases F with
+  | zero => exact Nat.le_refl _
+  | succ F =>
+    rw [ΨU3m2m_succ]
+    exact Nat.le_max_left _ _
+
+theorem ΨU3m2m_four_comp_chain1_pairss :
+    ΨU3m2m 4 (.comp (precChain 1) (.pair .succ .succ)) 3 = 9 := by
+  have hpair00 : Nat.pair 0 0 = 0 := by rw [pair_eq_local]; norm_num
+  have hun0_1 : (0 : Nat).unpair.1 = 0 := (unpair_of_pair 0 0 0 hpair00).1
+  have hun0_2 : (0 : Nat).unpair.2 = 0 := (unpair_of_pair 0 0 0 hpair00).2
+  have hpair01 : Nat.pair 0 1 = 1 := by rw [pair_eq_local]; norm_num
+  have hun1_1 : (1 : Nat).unpair.1 = 0 := (unpair_of_pair 0 1 1 hpair01).1
+  have hun1_2 : (1 : Nat).unpair.2 = 1 := (unpair_of_pair 0 1 1 hpair01).2
+  have hpair10 : Nat.pair 1 0 = 2 := by rw [pair_eq_local]; norm_num
+  have hun2_1 : (2 : Nat).unpair.1 = 1 := (unpair_of_pair 1 0 2 hpair10).1
+  have hun2_2 : (2 : Nat).unpair.2 = 0 := (unpair_of_pair 1 0 2 hpair10).2
+  have hpair11 : Nat.pair 1 1 = 3 := by rw [pair_eq_local]; norm_num
+  have hun3_1 : (3 : Nat).unpair.1 = 1 := (unpair_of_pair 1 1 3 hpair11).1
+  have hun3_2 : (3 : Nat).unpair.2 = 1 := (unpair_of_pair 1 1 3 hpair11).2
+  have hle3 : ΨU3m2m 3 (.comp (precChain 1) (.pair .succ .succ)) 3 ≤ 9 := by
+    refine ΨU3m2m_le_of_all 3 9 _ _ (fun i hi => ?_)
+    interval_cases i
+    · norm_num [ΨU3m2_comp_eq, ΨU3m2_pair_eq, ΨU3m2_succ_leaf,
+        out0Val_pairss_fail, ΨU3m2_prec_snd0, ΨU3m2_query,
+        show ΨU3m2 (precChain 1) 0 0 = 1 from by
+          show ΨU3m2 (.prec .query .query) 0 (Nat.pair 0 0) = 1
+          rw [ΨU3m2_prec_snd0, ΨU3m2_query]]
+    · norm_num [ΨU3m2_comp_eq, ΨU3m2_pair_eq, ΨU3m2_succ_leaf,
+        out0Val_pairss_fail, ΨU3m2_chain1_one_one]
+    · norm_num [ΨU3m2_comp_eq, ΨU3m2_pair_eq, ΨU3m2_succ_leaf,
+        out0Val_pairss_fail]
+      show ΨU3m2 (.prec .query .query) 2 2 ≤ 9
+      norm_num [ΨU3m2_prec_eq, hun2_1, hun2_2, ΨU3m2_query]
+    · norm_num [ΨU3m2_comp_eq, ΨU3m2_pair_eq, ΨU3m2_succ_leaf,
+        out0Val_pairss_fail]
+      show ΨU3m2 (.prec .query .query) 3 3 ≤ 9
+      norm_num [ΨU3m2_prec_eq, hun3_1, hun3_2, ΨU3m2_query,
+        ΨU3m2_prec_snd0, EBSumOfC]
+  rw [ΨU3m2m_succ, ΨU3m2_comp_chain1_pairss_four_three]
+  show max (9 : Nat) (ΨU3m2m 3 (.comp (precChain 1) (.pair .succ .succ)) 3) = 9
+  omega
+
+/-- EBT3 <= ΨU3m2 fails at the comp clamp term:
+EBT3 4 (comp (precChain 1) (pair succ succ)) 3 = 24
+> ΨU3m2 = 9 (clamped cf input min 24 4 = 4 loses the
+snd=4 prec effort at the pair output 24). -/
+theorem EBT3_not_le_ΨU3m2 : ¬ ∀ (c : OCode) (F x : Nat), x ≤ F →
+    EBT3 F c x ≤ ΨU3m2 c F x := by
+  intro h
+  have hh := h (.comp (precChain 1) (.pair .succ .succ)) 4 3 (by norm_num)
+  rw [EBT3_comp_chain1_pairss_four_three,
+    ΨU3m2_comp_chain1_pairss_four_three] at hh
+  omega
+
+/-- EBT3 <= ΨU3m2m also fails at the same instance
+(max-prefix wrapper value 9 < 24). -/
+theorem EBT3_not_le_ΨU3m2m : ¬ ∀ (c : OCode) (F x : Nat), x ≤ F →
+    EBT3 F c x ≤ ΨU3m2m F c x := by
+  intro h
+  have hh := h (.comp (precChain 1) (.pair .succ .succ)) 4 3 (by norm_num)
+  rw [EBT3_comp_chain1_pairss_four_three,
+    ΨU3m2m_four_comp_chain1_pairss] at hh
+  omega
+
+
+theorem ΨU3m2_chain1_three_one : ΨU3m2 (precChain 1) 3 1 = 4 := by
+  have hpair01 : Nat.pair 0 1 = 1 := by rw [pair_eq_local]; norm_num
+  have hun1 : (1 : Nat).unpair.1 = 0 := (unpair_of_pair 0 1 1 hpair01).1
+  have hun2 : (1 : Nat).unpair.2 = 1 := (unpair_of_pair 0 1 1 hpair01).2
+  show ΨU3m2 (.prec .query .query) 3 1 = 4
+  rw [ΨU3m2_prec_eq, hun1, hun2, if_neg (by norm_num : ¬ ((1 : Nat) = 0))]
+  simp only [ΨU3m2_query]
+  show (1 + 1) * (1 : Nat) + 1 + ΨU3m2 (.prec .query .query) 3 (Nat.pair 0 0) = 4
+  norm_num [ΨU3m2_prec_snd0, ΨU3m2_query]
+
+theorem ΨU3m2_chain2_three_two : ΨU3m2 (precChain 2) 3 2 = 4 := by
+  have hpair10 : Nat.pair 1 0 = 2 := by rw [pair_eq_local]; norm_num
+  show ΨU3m2 (.prec (precChain 1) .query) 3 2 = 4
+  rw [← hpair10, ΨU3m2_prec_snd0]
+  exact ΨU3m2_chain1_three_one
+
+theorem ΨU3m2_comp_chain2_succ_three_eq :
+    ΨU3m2 (.comp (precChain 2) .succ) 3 3 = 13 := by
+  have hpair11 : Nat.pair 1 1 = 3 := by rw [pair_eq_local]; norm_num
+  have hun1 : (3 : Nat).unpair.1 = 1 := (unpair_of_pair 1 1 3 hpair11).1
+  have hun2 : (3 : Nat).unpair.2 = 1 := (unpair_of_pair 1 1 3 hpair11).2
+  rw [ΨU3m2_comp_eq, ΨU3m2_succ_leaf, out0Val_succ_fail 3 3 (Nat.le_refl 3),
+    min_eq_left (Nat.le_refl 3), Nat.zero_add]
+  show ΨU3m2 (.prec (precChain 1) .query) 3 3 = 13
+  rw [ΨU3m2_prec_eq, hun1, hun2, if_neg (by norm_num : ¬ ((1 : Nat) = 0))]
+  simp only [ΨU3m2_query]
+  have hcf1 : ΨU3m2 (precChain 1) 3 1 = 4 := ΨU3m2_chain1_three_one
+  have hpair10 : Nat.pair 1 0 = 2 := by rw [pair_eq_local]; norm_num
+  rw [hcf1]
+  show (1 + 1) * (4 : Nat) + 1 + ΨU3m2 (precChain 2) 3 2 = 13
+  norm_num [ΨU3m2_chain2_three_two]
+
+theorem ΨU3m2_precChain_nest_zero_le : ∀ d,
+    ΨU3m2 (precChain d) 0 (nestInput d) ≤ 2 * 3 ^ d - 1 := by
+  intro d
+  induction d with
+  | zero =>
+    show ΨU3m2 .query 0 0 ≤ 2 * 3 ^ 0 - 1
+    rw [ΨU3m2_query]
+    norm_num
+  | succ d ih =>
+    have hun1 : (nestInput (d + 1)).unpair.1 = nestInput d := by
+      show (Nat.pair (nestInput d) 1).unpair.1 = nestInput d
+      rw [Nat.unpair_pair]
+    have hun2 : (nestInput (d + 1)).unpair.2 = 1 := by
+      show (Nat.pair (nestInput d) 1).unpair.2 = 1
+      rw [Nat.unpair_pair]
+    have h3 : (3 : Nat) ^ (d + 1) = 3 * 3 ^ d := by rw [pow_succ]; ring
+    have hp : 1 ≤ 3 ^ d := Nat.one_le_pow _ _ (by norm_num)
+    show ΨU3m2 (.prec (precChain d) .query) 0 (nestInput (d + 1)) ≤ _
+    rw [ΨU3m2_prec_eq, hun1, hun2, if_neg (by norm_num : ¬ ((1 : Nat) = 0))]
+    simp only [ΨU3m2_query]
+    have hprev : ΨU3m2 (.prec (precChain d) .query) 0 (Nat.pair (nestInput d) 0)
+        ≤ 2 * 3 ^ d - 1 := by
+      rw [ΨU3m2_prec_snd0]
+      exact ih
+    have hprev' : ΨU3m2 (.prec (precChain d) .query) 0
+          (Nat.pair (nestInput d) (1 - 1)) ≤ 2 * 3 ^ d - 1 := by
+      rw [show (1 : Nat) - 1 = 0 from rfl]
+      exact hprev
+    show (1 + 1) * ΨU3m2 (precChain d) 0 (nestInput d) + 1
+      + ΨU3m2 (.prec (precChain d) .query) 0 (Nat.pair (nestInput d) (1 - 1))
+      ≤ 2 * 3 ^ (d + 1) - 1
+    omega
+
+theorem ΨU3m2_precChain_nest_le_aux : ∀ (N F d : Nat), F + d ≤ N →
+    ΨU3m2 (precChain d) F (nestInput d) ≤ 2 * 3 ^ d - 1 := by
+  intro N
+  induction N with
+  | zero =>
+    intro F d hFd
+    have hF : F = 0 := by omega
+    have hd : d = 0 := by omega
+    subst hF; subst hd
+    show ΨU3m2 .query 0 0 ≤ 2 * 3 ^ 0 - 1
+    rw [ΨU3m2_query]
+    norm_num
+  | succ N ihN =>
+    intro F d hFd
+    have h3 : (3 : Nat) ^ (d + 1) = 3 * 3 ^ d := by rw [pow_succ]; ring
+    have hp : 1 ≤ 3 ^ d := Nat.one_le_pow _ _ (by norm_num)
+    cases F with
+    | zero =>
+      show ΨU3m2 (precChain d) 0 (nestInput d) ≤ 2 * 3 ^ d - 1
+      exact ΨU3m2_precChain_nest_zero_le d
+    | succ F =>
+      cases d with
+      | zero =>
+        show ΨU3m2 .query (F + 1) 0 ≤ 2 * 3 ^ 0 - 1
+        rw [ΨU3m2_query]
+        norm_num
+      | succ d =>
+        have hun1 : (nestInput (d + 1)).unpair.1 = nestInput d := by
+          show (Nat.pair (nestInput d) 1).unpair.1 = nestInput d
+          rw [Nat.unpair_pair]
+        have hun2 : (nestInput (d + 1)).unpair.2 = 1 := by
+          show (Nat.pair (nestInput d) 1).unpair.2 = 1
+          rw [Nat.unpair_pair]
+        show ΨU3m2 (.prec (precChain d) .query) (F + 1) (nestInput (d + 1)) ≤ _
+        rw [ΨU3m2_prec_eq, hun1, hun2, if_neg (by norm_num : ¬ ((1 : Nat) = 0))]
+        simp only [ΨU3m2_query]
+        have hcf1 : ΨU3m2 (precChain d) (F + 1) (nestInput d)
+            ≤ 2 * 3 ^ d - 1 :=
+          ihN (F + 1) d (by omega)
+        have hprev : ΨU3m2 (.prec (precChain d) .query) (F + 1)
+              (Nat.pair (nestInput d) 0) ≤ 2 * 3 ^ d - 1 := by
+          rw [ΨU3m2_prec_snd0]
+          exact ihN (F + 1) d (by omega)
+        have hprev' : ΨU3m2 (.prec (precChain d) .query) (F + 1)
+              (Nat.pair (nestInput d) (1 - 1)) ≤ 2 * 3 ^ d - 1 := by
+          rw [show (1 : Nat) - 1 = 0 from rfl]
+          exact hprev
+        show (1 + 1) * ΨU3m2 (precChain d) (F + 1) (nestInput d) + 1
+          + ΨU3m2 (.prec (precChain d) .query) (F + 1)
+            (Nat.pair (nestInput d) (1 - 1))
+          ≤ 2 * 3 ^ (d + 1) - 1
+        omega
+
+theorem ΨU3m2_precChain_nest_le : ∀ (F d : Nat),
+    ΨU3m2 (precChain d) F (nestInput d) ≤ 2 * 3 ^ d - 1 :=
+  fun F d => ΨU3m2_precChain_nest_le_aux (F + d) F d (Nat.le_refl _)
+
+theorem ΨU3m2_precChain_nest_lt_altQ : ∀ (F d : Nat), 2 ≤ d →
+    ΨU3m2 (precChain d) F (nestInput d)
+      < altQ ((((2 * d + 1) * (nestInput d + 1)) - 4) / 3) := by
+  intro F d hd
+  have hK : (2 * d + 1) * (d + 2) ≤ (2 * d + 1) * (nestInput d + 1) :=
+    Nat.mul_le_mul_left _ (by have hh := nestInput_ge d hd; omega)
+  have hd2 : 2 * d ≤ d * d := Nat.mul_le_mul_right d hd
+  have hd0 : d + 1 ≤ (((2 * d + 1) * (nestInput d + 1)) - 4) / 3 := by
+    rw [Nat.le_div_iff_mul_le (by norm_num : (0 : Nat) < 3)]
+    have e : (2 * d + 1) * (d + 2) = 2 * (d * d) + 5 * d + 2 := by ring
+    omega
+  have hp : 1 ≤ 3 ^ d := Nat.one_le_pow _ _ (by norm_num)
+  refine lt_of_le_of_lt (ΨU3m2_precChain_nest_le F d) ?_
+  calc 2 * 3 ^ d - 1 < 2 * 3 ^ d := by omega
+    _ ≤ 3 * 3 ^ d := Nat.mul_le_mul_right _ (by norm_num)
+    _ = 3 ^ (d + 1) := by ring
+    _ ≤ 3 ^ ((((2 * d + 1) * (nestInput d + 1)) - 4) / 3) :=
+        Nat.pow_le_pow_right (by norm_num) hd0
+    _ ≤ altQ ((((2 * d + 1) * (nestInput d + 1)) - 4) / 3) := altQ_ge_pow3 _
+
+
 #print axioms ΨU3m2_le_phi3form_aux
 #print axioms ΨU3m2_le_phi3form
 #print axioms ΨU3m2m_mono_le
@@ -13356,4 +13713,11 @@ theorem altQ_lt_Phi3m2_bound : ∀ d, 1 ≤ d →
 #print axioms ΨU3m2m_Kbound
 #print axioms altQ_lt_Phi3m2_bound
 
+#print axioms EBT3_not_le_ΨU3m2
+#print axioms EBT3_not_le_ΨU3m2m
+#print axioms ΨU3m2_comp_chain2_succ_three_eq
+#print axioms ΨU3m2_precChain_nest_le
+#print axioms ΨU3m2_precChain_nest_lt_altQ
+
 end BothCollapseShadow
+
