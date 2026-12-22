@@ -11895,4 +11895,179 @@ theorem depB2_sq28_maximal_head :
 #print axioms depB2_cf4_head
 #print axioms depB2_sq28_maximal_head
 
+/-! ## Essential-coordinate head classification + fixed-coordinate
+independence (sqbound_29 S2)
+
+ZOOM essential-coordinate stratum. At a searched input
+`pair a t`, a true-head coordinate `true :: q` reads only
+`a` (`pathVal_true_cons_pair`) and a false-head coordinate
+reads only `t` (`pathVal_false_cons_pair`). Consequences
+for essential (minimal determining) sets `S`
+(sqbound_27 `exists_essDepB2`):
+
+- `essential_heads_classification`: every essential
+  coordinate of length `>= 2` starts with a head in
+  `headsB cf` (S1), so the head split a/t applies to all
+  long essential coordinates.
+- If every essential coordinate is true-headed, `eVal` at
+  `pair a t` is independent of `t`: `Phi = m`
+  (`hitBound2_of_trueHead_ess`), and `comp` with such an
+  inner code has `Phi = m` for arbitrary outer code
+  (`hitBound2_comp_trueHead_ess_inner`, semantic form of
+  sqbound_21's syntactic fstOnly inner).
+- If every essential coordinate is false-headed, `eVal`
+  at `pair a t` is independent of `a`, and a `HitBound1`
+  bound at `a = 0` transfers to `HitBound2` at all `a`
+  (`hitBound2_of_falseHead_ess_transfer`).
+
+Mixed essential sets (both heads present among length
+`<= 1` coordinates, which the length-`>= 2` classification
+does not control) remain the exact open prescription term.
+Instances: `pathCode (true :: r)` essential long
+coordinates are true-headed, hence `a`-fixed at zeros;
+`cf4` essential long coordinates are false-headed, hence
+`t`-read. -/
+
+theorem pathVal_true_cons_pair (q : List Bool) (a t : Nat) :
+    pathVal (true :: q) (Nat.pair a t) = pathVal q a := by
+  simp [pathVal, Nat.unpair_pair]
+
+theorem pathVal_false_cons_pair (q : List Bool) (a t : Nat) :
+    pathVal (false :: q) (Nat.pair a t) = pathVal q t := by
+  simp [pathVal, Nat.unpair_pair]
+
+/-- depB2 paths are `[]`, short, or start with a `headsB`
+head (S1 corollary at canonical fuel). -/
+theorem depB2_heads_mem {cf : OCode} {p : List Bool}
+    (h : depB2 cf p = true) :
+    p = [] ∨ p.length ≤ 1 ∨
+      ∃ b, b ∈ headsB cf ∧ ∃ sfx, p = b :: sfx :=
+  (depPV2f_and_depThroughPVf_heads (wgt cf + compCount cf)).1 cf [] p h
+
+/-- Essential sets exist with the head classification:
+long essential coordinates start with a `headsB` head. -/
+theorem essential_heads_classification {cf : OCode}
+    (hst : straightB cf = true) :
+    ∃ S, (∀ p ∈ S, depB2 cf p = true) ∧ determinesE cf S
+      ∧ (∀ p ∈ S, ¬ determinesE cf (S.erase p))
+      ∧ ∀ p ∈ S, 2 ≤ p.length →
+        ∃ b, b ∈ headsB cf ∧ ∃ sfx, p = b :: sfx := by
+  obtain ⟨S, hdep, hdet, hmin⟩ := exists_essDepB2 hst
+  refine ⟨S, hdep, hdet, hmin, ?_⟩
+  intro p hpS hlen
+  have hd := depB2_heads_mem (hdep p hpS)
+  cases hd with
+  | inl h0 =>
+    rw [h0] at hlen
+    simp at hlen
+  | inr hrest =>
+    cases hrest with
+    | inl hl => omega
+    | inr hhead => exact hhead
+
+/-- All-true-head essential sets: `eVal` at `pair a t` does
+not depend on `t`. -/
+theorem eVal_indep_of_trueHead_ess {cf : OCode} {S : List (List Bool)}
+    (hdet : determinesE cf S)
+    (htrue : ∀ p ∈ S, ∃ q, p = true :: q) (a t t' : Nat) :
+    eVal cf (Nat.pair a t) = eVal cf (Nat.pair a t') := by
+  apply hdet
+  intro p hp
+  obtain ⟨q, rfl⟩ := htrue p hp
+  simp only [pathVal_true_cons_pair]
+
+/-- All-false-head essential sets: `eVal` at `pair a t` does
+not depend on `a`. -/
+theorem eVal_indep_a_of_falseHead_ess {cf : OCode} {S : List (List Bool)}
+    (hdet : determinesE cf S)
+    (hfalse : ∀ p ∈ S, ∃ q, p = false :: q) (a a' t : Nat) :
+    eVal cf (Nat.pair a t) = eVal cf (Nat.pair a' t) := by
+  apply hdet
+  intro p hp
+  obtain ⟨q, rfl⟩ := hfalse p hp
+  simp only [pathVal_false_cons_pair]
+
+/-- All-true-head essential inner: hit bound `Phi = m`. -/
+theorem hitBound2_of_trueHead_ess {cf : OCode} {S : List (List Bool)}
+    (hdet : determinesE cf S)
+    (htrue : ∀ p ∈ S, ∃ q, p = true :: q) :
+    HitBound2 (fun a t => eVal cf (Nat.pair a t) = 0) (fun _ m => m) := by
+  intro a m hex
+  obtain ⟨t0, -, h0⟩ := hex
+  exact ⟨m, le_rfl, le_rfl,
+    (eVal_indep_of_trueHead_ess hdet htrue a m t0).trans h0⟩
+
+/-- `comp` with an all-true-head essential inner code: hit
+bound `Phi = m` for arbitrary outer code (semantic form of
+the sqbound_21 fstOnly inner). -/
+theorem hitBound2_comp_trueHead_ess_inner {cf cg : OCode}
+    {S : List (List Bool)} (hdet : determinesE cg S)
+    (htrue : ∀ p ∈ S, ∃ q, p = true :: q) :
+    HitBound2 (fun a t => eVal (.comp cf cg) (Nat.pair a t) = 0)
+      (fun _ m => m) := by
+  intro a m hex
+  obtain ⟨t0, -, h0⟩ := hex
+  refine ⟨m, le_rfl, le_rfl, ?_⟩
+  show eVal cf (eVal cg (Nat.pair a m)) = 0
+  rw [eVal_indep_of_trueHead_ess hdet htrue a m t0]
+  exact h0
+
+/-- All-false-head essential sets: a one-dimensional bound
+at `a = 0` transfers to all fixed `a`. -/
+theorem hitBound2_of_falseHead_ess_transfer {cf : OCode}
+    {S : List (List Bool)} (hdet : determinesE cf S)
+    (hfalse : ∀ p ∈ S, ∃ q, p = false :: q)
+    {Φ : Nat → Nat}
+    (H1 : HitBound1 (fun t => eVal cf (Nat.pair 0 t) = 0) Φ) :
+    HitBound2 (fun a t => eVal cf (Nat.pair a t) = 0)
+      (fun _ m => Φ m) := by
+  intro a m hex
+  obtain ⟨t0, hm, h0⟩ := hex
+  have h0' : eVal cf (Nat.pair 0 t0) = 0 :=
+    (eVal_indep_a_of_falseHead_ess hdet hfalse 0 a t0).trans h0
+  obtain ⟨t', hm', ht'le, ht'0⟩ := H1 m ⟨t0, hm, h0'⟩
+  exact ⟨t', hm', ht'le,
+    (eVal_indep_a_of_falseHead_ess hdet hfalse a 0 t').trans ht'0⟩
+
+/-- Instance: essential long coordinates of
+`pathCode (true :: r)` are true-headed, hence fixed by
+`a` alone at searched inputs (the true-start obstruction,
+quantified over essential sets). -/
+theorem ess_pathCode_true_head_fixed (r : List Bool) :
+    ∃ S, (∀ p ∈ S, depB2 (pathCode (true :: r)) p = true)
+      ∧ determinesE (pathCode (true :: r)) S
+      ∧ ∀ p ∈ S, 2 ≤ p.length →
+        ∃ q, p = true :: q ∧
+          ∀ a t, pathVal p (Nat.pair a t) = pathVal q a := by
+  obtain ⟨S, hdep, hdet, -, -⟩ :=
+    essential_heads_classification (straightB_pathCode (true :: r))
+  refine ⟨S, hdep, hdet, ?_⟩
+  intro p hpS hlen
+  obtain ⟨q, hq⟩ := depB2_pathCode_true_head hlen (hdep p hpS)
+  exact ⟨q, hq, fun a t => by rw [hq]; exact pathVal_true_cons_pair q a t⟩
+
+/-- Instance: essential long coordinates of `cf4` are
+false-headed, hence read `t` alone at searched inputs. -/
+theorem ess_cf4_false_head_t_or_path :
+    ∃ S, (∀ p ∈ S, depB2 cf4 p = true) ∧ determinesE cf4 S
+      ∧ ∀ p ∈ S, 2 ≤ p.length →
+        ∃ q, p = false :: q ∧
+          ∀ a t, pathVal p (Nat.pair a t) = pathVal q t := by
+  have hst : straightB cf4 = true := by simp [cf4, straightB]
+  obtain ⟨S, hdep, hdet, -, -⟩ := essential_heads_classification hst
+  refine ⟨S, hdep, hdet, ?_⟩
+  intro p hpS hlen
+  obtain ⟨q, hq⟩ := depB2_cf4_head hlen (hdep p hpS)
+  exact ⟨q, hq, fun a t => by rw [hq]; exact pathVal_false_cons_pair q a t⟩
+
+#print axioms depB2_heads_mem
+#print axioms essential_heads_classification
+#print axioms eVal_indep_of_trueHead_ess
+#print axioms eVal_indep_a_of_falseHead_ess
+#print axioms hitBound2_of_trueHead_ess
+#print axioms hitBound2_comp_trueHead_ess_inner
+#print axioms hitBound2_of_falseHead_ess_transfer
+#print axioms ess_pathCode_true_head_fixed
+#print axioms ess_cf4_false_head_t_or_path
+
 end SquaredBoundShadow
