@@ -92,7 +92,16 @@ simultaneous path prescription under prefix-compatibility
 at searched inputs (`hitBound2_comp_pathCode`, `compPathPhi`),
 and the nest tower bound (`nestPairBound_add_one_le`) with
 `L<=1` bound-form gadget arithmetic; native chunk (1)
-survives (see loop_sqbound_19).
+survives (see loop_sqbound_19), and (loop sqbound_20, ZOOM
+to compat-realisation) zero-equation normal form with succ
+4-case predecessor-shift equations (`zeroEq`,
+`zeroEq_comp_succ_cases`), dependency-path determination
+(`depB`, `eVal_determined_depB`), coordinate-tree
+prescription (`buildCoord`, `buildCoord_spec_ne`) and the
+root-free preservation theorem (`pair_preserve_hit_of_rootfree`,
+bound via the given hit — not a `Phi(a,m)`); general
+false-head pair remains reduced to compat-realisation of
+frontier values (see loop_sqbound_20).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
