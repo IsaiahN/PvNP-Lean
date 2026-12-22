@@ -8,22 +8,36 @@ name = "LeanReceipts"
 [[lean_lib]]
 name = "SlotIIAtom"
 
+[[lean_lib]]
+name = "HillHardcoreLocal"
+
+[[lean_lib]]
+name = "HillStatisticalLocal"
+
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.36.0"
+rev = "v4.37.0"
 git = "https://github.com/leanprover-community/mathlib4"
-# THE LOCKSTEP PIN (run 270): the Mathlib tags match the Lean versions - the v4.36.0
-# tag pins the toolchain-matched Mathlib release (the no-rc-jump, no-toolchain change).
+# THE LOCKSTEP PIN (runs 270, frontierlockstep_03): bumped coordinatedly to
+# v4.37.0 with the toolchain (loop_frontierlockstep_03 patch spec). Rev
+# b19a33db3379b26e9dd8e640ee93c4f0548fca0a, byte-identical across the
+# cslib-frontier, PaperLib and TauCeti v4.37.0 manifests.
 
 [[require]]
-name = "FormalPapers"
-rev = "v4.36.0"
+name = "PaperLib"
+rev = "v4.37.0"
 git = "https://github.com/google-deepmind/formal-papers"
-# THE CRYPTOMANIA DEFAULT LANE'S IMPORT (Run 1392/1393): the pinned upstream
-# carries the HILL pieces kernel-checked (HardcoreLemma, Negligible,
-# ComputationalIndistinguishability, PseudorandomFunction, StatisticalDifference,
-# OneWayFunctions/Basic+Selman, the LeftoverHash statistical core, RangeAvoidance,
-# PvsNP) - the forward-chain assembly consumes them (the import move, Fig 6),
-# never a re-derivation. Materialized wholesale from the corridor's cache (Run 1393's
-# verified builds), the revs identical to tether-lean's pins.
+# Package renamed FormalPapers -> PaperLib at v4.37.0 upstream (loop_04:
+# HardcoreLemma/StatisticalDifference modules deleted upstream; the two
+# vendored local modules above replace them for HillAssemblySpec).
+
+[[require]]
+name = "cslib-frontier"
+git = "https://github.com/cslib-community/cslib-frontier.git"
+rev = "4e3058677529fddd9cbef66184387b976c00e4b0"
+# cslib-frontier at the rev measured in loop_frontierlockstep_01/05 scratch
+# (drives cslib rev 563b555c transitively; Mathlib comes through cslib's pin
+# at the same b19a33db rev). The former FormalPapers wholesale lane (Run
+# 1392/1393, v4.36.0) is superseded by the PaperLib require above; Hill's two
+# deleted modules are replaced by the vendored local modules (loop_04).

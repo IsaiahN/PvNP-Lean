@@ -1,9 +1,9 @@
 import Mathlib.Tactic
 import PaperLib.Computability.Complexity.Negligible
-import PaperLib.Computability.Complexity.HardcoreLemma
+import HillHardcoreLocal
 import PaperLib.Computability.Complexity.ComputationalIndistinguishability
 import PaperLib.Computability.Complexity.PseudorandomFunction
-import PaperLib.Computability.Complexity.StatisticalDifference
+import HillStatisticalLocal
 import PaperLib.Computability.Complexity.OneWayFunctions.Basic
 
 /-!
