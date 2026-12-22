@@ -2988,5 +2988,696 @@ theorem tmCost_empty_le_PhiRec (F : Nat) (c : OCode) (x q : Nat)
     obtain ⟨-, rfl⟩ := h
     exact eval_empty_le_PhiRec F c x y q he
 
+/-! ## The clock-free Phi: minimum of the three proved forms -/
+
+def PhiPsi (F : Nat) (c : OCode) (x : Nat) : Nat :=
+  codeSize c * (Nat.sqrt F + 3) ^ (erank c) * fFac F c x
+
+def Phi (F : Nat) (c : OCode) (x : Nat) : Nat :=
+  min (PhiRec F c x) (min (PhiPsi F c x) (Bnd c F))
+
+theorem Phi_le_PhiRec (F : Nat) (c : OCode) (x : Nat) :
+    Phi F c x ≤ PhiRec F c x := Nat.min_le_left _ _
+
+theorem Phi_le_PhiPsi (F : Nat) (c : OCode) (x : Nat) :
+    Phi F c x ≤ PhiPsi F c x :=
+  le_trans (Nat.min_le_right _ _) (Nat.min_le_left _ _)
+
+theorem Phi_le_Bnd (F : Nat) (c : OCode) (x : Nat) :
+    Phi F c x ≤ Bnd c F :=
+  le_trans (Nat.min_le_right _ _) (Nat.min_le_right _ _)
+
+theorem eval_empty_le_Phi (F : Nat) (c : OCode) (x y q : Nat)
+    (h : OEvalnQ (fun _ => false) F c x = some (y, q)) :
+    q ≤ Phi F c x :=
+  le_min (eval_empty_le_PhiRec F c x y q h)
+    (le_min (psi_bound (fun _ => false) F c x y q h)
+      (query_bound_prod (fun _ => false) F c x y q h))
+
+theorem tmCost_empty_le_Phi (F : Nat) (c : OCode) (x : Nat) :
+    (tmCost (fun _ => false) F c x).2 ≤ Phi F c x := by
+  cases he : OEvalnQ (fun _ => false) F c x with
+  | none =>
+    simp [tmCost, he]
+  | some p =>
+    obtain ⟨y, q⟩ := p
+    have h1 := eval_empty_le_Phi F c x y q he
+    simp [tmCost, he]
+    exact h1
+
+/-- Depth measures are at most the code size. -/
+theorem rank_le_size (c : OCode) : rank c ≤ codeSize c := by
+  induction c with
+  | zero => simp [rank, codeSize]
+  | succ => simp [rank, codeSize]
+  | left => simp [rank, codeSize]
+  | right => simp [rank, codeSize]
+  | query => simp [rank, codeSize]
+  | pair cf cg ihf ihg => simp only [rank, codeSize]; omega
+  | comp cf cg ihf ihg => simp only [rank, codeSize]; omega
+  | prec cf cg ihf ihg => simp only [rank, codeSize]; omega
+  | rfind' cf ihf => simp only [rank, codeSize]; omega
+
+theorem erank_le_size (c : OCode) : erank c ≤ codeSize c :=
+  le_trans (erank_le_rank c) (rank_le_size c)
+
+theorem rankR_le_size (c : OCode) : rankR c ≤ codeSize c := by
+  induction c with
+  | zero => simp [rankR, codeSize]
+  | succ => simp [rankR, codeSize]
+  | left => simp [rankR, codeSize]
+  | right => simp [rankR, codeSize]
+  | query => simp [rankR, codeSize]
+  | pair cf cg ihf ihg => simp only [rankR, codeSize]; omega
+  | comp cf cg ihf ihg => simp only [rankR, codeSize]; omega
+  | prec cf cg ihf ihg => simp only [rankR, codeSize]; omega
+  | rfind' cf ihf => simp only [rankR, codeSize]; omega
+
+theorem rankP_le_size (c : OCode) : rankP c ≤ codeSize c := by
+  induction c with
+  | zero => simp [rankP, codeSize]
+  | succ => simp [rankP, codeSize]
+  | left => simp [rankP, codeSize]
+  | right => simp [rankP, codeSize]
+  | query => simp [rankP, codeSize]
+  | pair cf cg ihf ihg => simp only [rankP, codeSize]; omega
+  | comp cf cg ihf ihg => simp only [rankP, codeSize]; omega
+  | prec cf cg ihf ihg => simp only [rankP, codeSize]; omega
+  | rfind' cf ihf => simp only [rankP, codeSize]; omega
+
+/-- Spine-depth guard at a squared fuel `F = k*k`
+(collapse `spine_depth_guard`): the `2^(d-1)`-power saving
+in the second component survives substitution. -/
+theorem spine_depth_guard_sq (c : OCode) (d k x y q : Nat)
+    (hd : sdSpine c = d) (hd1 : 1 ≤ d)
+    (h : OEvalnQ (fun _ => false) (k * k) c x = some (y, q)) :
+    (x.unpair.2 - 1) ^ (2 ^ (d - 1))
+      ≤ 2 ^ (2 ^ (d - 1)) * (Nat.sqrt k + 2) := by
+  have hsqrt : Nat.sqrt (k * k) = k := by
+    have h1 : Nat.sqrt (k * k) * Nat.sqrt (k * k) ≤ k * k := by
+      have h := Nat.sqrt_le' (k * k)
+      rwa [pow_two] at h
+    have h2 : k * k < (Nat.sqrt (k * k) + 1) * (Nat.sqrt (k * k) + 1) := by
+      have h := Nat.lt_succ_sqrt (k * k)
+      simpa [Nat.succ_eq_add_one, pow_two] using h
+    nlinarith [h1, h2, Nat.zero_le (Nat.sqrt (k * k)), Nat.zero_le k]
+  have := spine_depth_guard c d (k * k) x y q hd hd1 h
+  rwa [hsqrt] at this
+
+
+/-! ## Substitutions: squared and product clocks
+
+Gadget values (sqbound `gadget2b_family_sq1/sq0`): at `k = M + 2`
+sq1 attains `M(M+1)/2 + 1 = (k-2)(k-1)/2 + 1`; sq0 attains
+`(M-1)M/2 + 1 = (k-3)(k-2)/2 + 1`. Product clock (collapse):
+`altCode d` at `(size, 0) = (3d+4, 0)`, fuel `3d+4`, attains
+`altQ d = (5*3^d - 1)/2` under its threshold oracle.
+
+Verdicts proved below: the unified `Phi` still crosses both
+gadgets in bound-form, driven (sq) by the prec prev/sum terms on
+`precTower 4` at `pair m m`, m >= 4 (all three components exceed
+the gadget; the actual empty evaluation fails there, tmCost
+queries 0, so this is bound weakness, not saturation), and
+(product) at the explicit instance d = 7. The closed components
+`PhiPsi`/`Bnd` also cross on `rfindNest` in both clocks, while
+`PhiRec <= 1` there (component weakness, PhiRec rescues). On the
+depth-bounded side, straight-line codes and `rfindNest`/`precChain`
+stay below both gadgets at every representation. -/
+
+theorem sqrt_mul_self_eq (k : Nat) : Nat.sqrt (k * k) = k := by
+  have h1 : Nat.sqrt (k * k) * Nat.sqrt (k * k) ≤ k * k := by
+    have h := Nat.sqrt_le' (k * k)
+    rwa [pow_two] at h
+  have h2 : k * k < (Nat.sqrt (k * k) + 1) * (Nat.sqrt (k * k) + 1) := by
+    have h := Nat.lt_succ_sqrt (k * k)
+    simpa [Nat.succ_eq_add_one, pow_two] using h
+  nlinarith [h1, h2, Nat.zero_le (Nat.sqrt (k * k)), Nat.zero_le k]
+
+/-- The prec-tower family driving the squared crossing:
+`precTower (d+1) = prec query (precTower d)`. -/
+def precTower : Nat → OCode
+  | 0 => .query
+  | d + 1 => .prec .query (precTower d)
+
+theorem codeSize_precTower : ∀ d, codeSize (precTower d) = 2 * d + 1 := by
+  intro d
+  induction d with
+  | zero => rfl
+  | succ d ih =>
+    show codeSize (.prec .query (precTower d)) = 2 * (d + 1) + 1
+    simp only [codeSize, ih]
+    omega
+
+theorem rank_precTower : ∀ d, rank (precTower d) = d := by
+  intro d
+  induction d with
+  | zero => rfl
+  | succ d ih =>
+    show max (rank .query) (rank (precTower d)) + 1 = d + 1
+    have hq : rank .query = 0 := rfl
+    rw [hq, ih]
+    omega
+
+theorem erank_precTower_succ : ∀ d, erank (precTower (d + 1)) = d := by
+  intro d
+  show max (rank .query) (rank (precTower d)) = d
+  have hq : rank .query = 0 := rfl
+  rw [hq, rank_precTower]
+  omega
+
+theorem rankR_precTower : ∀ d, rankR (precTower d) = 0 := by
+  intro d
+  induction d with
+  | zero => rfl
+  | succ d ih =>
+    show rankR (.prec .query (precTower d)) = 0
+    simp [rankR, ih]
+
+theorem rankP_precTower : ∀ d, rankP (precTower d) = d := by
+  intro d
+  induction d with
+  | zero => rfl
+  | succ d ih =>
+    show rankP (.prec .query (precTower d)) = d + 1
+    simp [rankP, ih]
+
+theorem rank_rfindNest : ∀ d, rank (rfindNest d) = d := by
+  intro d
+  induction d with
+  | zero => rfl
+  | succ d ih =>
+    show rank (rfindNest d) + 1 = d + 1
+    rw [ih]
+
+theorem erank_rfindNest : ∀ d, erank (rfindNest d) = d - 1 ∨ d = 0 := by
+  intro d
+  cases d with
+  | zero => exact Or.inr rfl
+  | succ d =>
+    refine Or.inl ?_
+    show rank (rfindNest d) = d + 1 - 1
+    rw [rank_rfindNest]
+    omega
+
+theorem rankR_rfindNest : ∀ d, rankR (rfindNest d) = d := by
+  intro d
+  induction d with
+  | zero => rfl
+  | succ d ih =>
+    show rankR (.rfind' (rfindNest d)) = d + 1
+    simp [rankR, ih]
+
+theorem rankP_rfindNest : ∀ d, rankP (rfindNest d) = 0 := by
+  intro d
+  induction d with
+  | zero => rfl
+  | succ d ih =>
+    show rankP (.rfind' (rfindNest d)) = 0
+    simp [rankP, ih]
+
+/-- One-level step lower bound for precTower (single-term sum):
+`LB (d+1) S = (S+1) + LB d (pair (S-1) 0)`. -/
+def LB : Nat → Nat → Nat
+  | 0, _ => 1
+  | d + 1, S => (S + 1) + LB d (Nat.pair (S - 1) 0)
+
+theorem LB_mono (d : Nat) : Monotone (LB d) := by
+  induction d with
+  | zero =>
+    intro x y _
+    exact le_rfl
+  | succ d ih =>
+    intro x y hxy
+    show (x + 1) + LB d (Nat.pair (x - 1) 0) ≤ (y + 1) + LB d (Nat.pair (y - 1) 0)
+    exact Nat.add_le_add (by omega)
+      (ih (pair_mono_local (Nat.sub_le_sub_right hxy 1) (le_refl 0)))
+
+theorem PhiStep_precTower_ge : ∀ (d : Nat) (prev : OCode → Nat → Nat)
+    (F a S : Nat), 2 ≤ S → LB d S ≤ PhiStep prev F (precTower d) (Nat.pair a S) := by
+  intro d
+  induction d with
+  | zero =>
+    intro prev F a S _
+    show LB 0 S ≤ PhiStep prev F .query (Nat.pair a S)
+    rw [(PhiStep_leaf prev F (Nat.pair a S)).2.2.2.2]
+    exact le_rfl
+  | succ d ih =>
+    intro prev F a S hS
+    have h2 : (Nat.pair a S).unpair.2 = S := by rw [Nat.unpair_pair]
+    have h1 : (Nat.pair a S).unpair.1 = a := by rw [Nat.unpair_pair]
+    have hpairge : (S - 1) * (S - 1) + (S - 1)
+        ≤ Nat.pair (S - 1) (out0Val (.prec .query (precTower d)) (Nat.pair a (S - 1)) F) := by
+      rw [pair_eq_local]
+      split_ifs with hlt
+      · have hle : (S - 1) * (S - 1)
+            ≤ out0Val (.prec .query (precTower d)) (Nat.pair a (S - 1)) F
+              * out0Val (.prec .query (precTower d)) (Nat.pair a (S - 1)) F :=
+          Nat.mul_le_mul hlt.le hlt.le
+        nlinarith [hle]
+      · omega
+    have hpair1 : 2 ≤ Nat.pair (S - 1)
+        (out0Val (.prec .query (precTower d)) (Nat.pair a (S - 1)) F) := by
+      have h1 : 1 ≤ S - 1 := by omega
+      have h11 : 1 * 1 ≤ (S - 1) * (S - 1) := Nat.mul_le_mul h1 h1
+      omega
+    have hterm : LB d (Nat.pair (S - 1) 0)
+        ≤ PhiStep prev F (precTower d)
+          (Nat.pair a (Nat.pair (S - 1)
+            (out0Val (.prec .query (precTower d)) (Nat.pair a (S - 1)) F))) :=
+      le_trans (LB_mono d (pair_mono_local (le_refl (S - 1)) (Nat.zero_le _)))
+        (ih prev F a _ hpair1)
+    have hsum : PhiStep prev F (precTower d)
+          (Nat.pair a (Nat.pair (S - 1)
+            (out0Val (.prec .query (precTower d)) (Nat.pair a (S - 1)) F)))
+        ≤ EBSumOfC (fun j => PhiStep prev F (precTower d)
+            (Nat.pair a (Nat.pair j
+              (out0Val (.prec .query (precTower d)) (Nat.pair a j) F)))) (S - 1) :=
+      le_EBSumOfC (g := fun j => PhiStep prev F (precTower d)
+            (Nat.pair a (Nat.pair j
+              (out0Val (.prec .query (precTower d)) (Nat.pair a j) F)))) (le_refl (S - 1))
+    show LB (d + 1) S ≤ PhiStep prev F (.prec .query (precTower d)) (Nat.pair a S)
+    rw [PhiStep_prec, h1, h2, if_neg (by omega : ¬ S = 0),
+      (PhiStep_leaf prev F a).2.2.2.2]
+    show (S + 1) + LB d (Nat.pair (S - 1) 0)
+      ≤ (S + 1) * 1 + EBSumOfC (fun j => PhiStep prev F (precTower d)
+            (Nat.pair a (Nat.pair j
+              (out0Val (.prec .query (precTower d)) (Nat.pair a j) F)))) (S - 1)
+          + prev (.prec .query (precTower d)) (Nat.pair a (S - 1))
+    omega
+
+/-- Key arithmetic for the tower lower bound at snd = m >= 4:
+with `A = (m-1)^2 - 1`, `B = A*A - 1`, one has `m^2+m+10 <= B`. -/
+theorem tower_B_ge (m : Nat) (hm : 4 ≤ m) :
+    m * m + m + 10 ≤ ((m - 1) * (m - 1) - 1) * ((m - 1) * (m - 1) - 1) - 1 := by
+  obtain ⟨t, rfl⟩ : ∃ t, m = t + 4 := ⟨m - 4, by omega⟩
+  have hA : (t + 4) * (t + 4) + (t + 4) + 11
+      ≤ ((t + 3) * (t + 3) - 1) * ((t + 3) * (t + 3) - 1) := by
+    have h1 : (t + 3) * (t + 3) - 1 = t * t + 6 * t + 8 := by
+      have h2 : (t + 3) * (t + 3) = t * t + 6 * t + 9 := by ring
+      omega
+    rw [h1]
+    nlinarith [sq_nonneg t, sq_nonneg (t * t + 6 * t + 8), Nat.zero_le t,
+      Nat.mul_le_mul (Nat.zero_le t) (Nat.zero_le t)]
+  have hsub : t + 4 - 1 = t + 3 := by omega
+  rw [hsub]
+  omega
+
+/-- `LB 4 m` exceeds `(m^2+m+10)^2` for `m >= 4` (single-term
+iteration of the LB recursion). -/
+theorem LB4_gt (m : Nat) (hm : 4 ≤ m) :
+    (m * m + m + 10) * (m * m + m + 10) < LB 4 m := by
+  have hBk := tower_B_ge m hm
+  set A : Nat := (m - 1) * (m - 1) - 1 with hAdef
+  set B : Nat := A * A - 1 with hBdef
+  have step : ∀ (d t : Nat), LB (d + 1) (Nat.pair (Nat.pair t 0 - 1) 0)
+      ≤ LB (d + 2) (Nat.pair t 0) := by
+    intro d t
+    show LB (d + 1) (Nat.pair (Nat.pair t 0 - 1) 0)
+      ≤ (Nat.pair t 0 + 1) + LB (d + 1) (Nat.pair (Nat.pair t 0 - 1) 0)
+    omega
+  have h4 : LB 3 (Nat.pair (m - 1) 0) ≤ LB 4 m := by
+    show LB 3 (Nat.pair (m - 1) 0) ≤ (m + 1) + LB 3 (Nat.pair (m - 1) 0)
+    omega
+  have h3 : LB 2 (Nat.pair (Nat.pair (m - 1) 0 - 1) 0)
+      ≤ LB 3 (Nat.pair (m - 1) 0) := step 1 (m - 1)
+  have h2 : LB 1 (Nat.pair (Nat.pair (Nat.pair (m - 1) 0 - 1) 0 - 1) 0)
+      ≤ LB 2 (Nat.pair (Nat.pair (m - 1) 0 - 1) 0) := step 0 _
+  have hBle : B ≤ Nat.pair (Nat.pair (m - 1) 0 - 1) 0 - 1 := by
+    have hX : A ≤ Nat.pair (m - 1) 0 - 1 := by
+      have h := sq_fst_le_pair (m - 1) 0
+      omega
+    have hpair : Nat.pair A 0 ≤ Nat.pair (Nat.pair (m - 1) 0 - 1) 0 :=
+      pair_mono_local hX (le_refl 0)
+    have hAA : A * A ≤ Nat.pair A 0 := sq_fst_le_pair A 0
+    omega
+  have h1 : LB 1 (Nat.pair B 0)
+      ≤ LB 1 (Nat.pair (Nat.pair (Nat.pair (m - 1) 0 - 1) 0 - 1) 0) :=
+    LB_mono 1 (pair_mono_local hBle (le_refl 0))
+  have hLB1eq : LB 1 (Nat.pair B 0) = Nat.pair B 0 + 2 := by
+    show (Nat.pair B 0 + 1) + LB 0 (Nat.pair (Nat.pair B 0 - 1) 0)
+      = Nat.pair B 0 + 2
+    simp [LB]
+  have hBsq : B * B ≤ Nat.pair B 0 := sq_fst_le_pair B 0
+  have hBk2 : (m * m + m + 10) * (m * m + m + 10) ≤ B * B :=
+    Nat.mul_le_mul hBk hBk
+  omega
+
+/-- Empty output of precTower is 0 on success (cf = query). -/
+theorem precTower_eval_zero : ∀ (d F z y q : Nat),
+    OEvalnQ (fun _ => false) F (precTower d) z = some (y, q) → y = 0 := by
+  intro d
+  induction d with
+  | zero =>
+    intro F z y q h
+    cases F with
+    | zero => simp [precTower, OEvalnQ] at h
+    | succ F =>
+      by_cases hz : z ≤ F <;> simp [precTower, OEvalnQ, hz] at h
+      obtain ⟨hy, -⟩ := h
+      exact hy.symm ▸ rfl
+  | succ d ih =>
+    intro F z y q h
+    obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = z :=
+      ⟨z.unpair.1, z.unpair.2, Nat.pair_unpair z⟩
+    cases F with
+    | zero => simp [precTower, OEvalnQ] at h
+    | succ F =>
+      by_cases hx : Nat.pair a m ≤ F
+      · cases m with
+        | zero =>
+          have haa : a ≤ a * a := by
+            by_cases ha0 : a = 0
+            · subst ha0; simp
+            · exact Nat.le_mul_of_pos_right a (Nat.pos_of_ne_zero ha0)
+          have haF : a ≤ F :=
+            le_trans (le_trans haa (sq_fst_le_pair a 0)) hx
+          have hquery : OEvalnQ (fun _ => false) (F + 1) .query a = some (0, 1) := by
+            simp [OEvalnQ, haF]
+          simp [precTower, OEvalnQ, hx, hquery] at h
+          obtain ⟨rfl, -⟩ := h
+          rfl
+        | succ m =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) .query a with
+          | none => simp [precTower, OEvalnQ, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qb⟩ := pf
+            cases hrec : OEvalnQ (fun _ => false) F (.prec .query (precTower d))
+                (Nat.pair a m) with
+            | none => simp [precTower, OEvalnQ, hx, hf, hrec] at h
+            | some pr =>
+              obtain ⟨i, qi⟩ := pr
+              cases hg : OEvalnQ (fun _ => false) (F + 1) (precTower d)
+                  (Nat.pair a (Nat.pair m i)) with
+              | none => simp [precTower, OEvalnQ, hx, hf, hrec, hg] at h
+              | some pg =>
+                obtain ⟨z, qz⟩ := pg
+                simp [precTower, OEvalnQ, hx, hf, hrec, hg] at h
+                obtain ⟨rfl, -⟩ := h
+                exact ih (F + 1) _ z qz hg
+      · simp [precTower, OEvalnQ, hx] at h
+
+/-- Components of a successful precTower evaluation at snd >= 1. -/
+theorem precTower_succ_components {O : Nat → Bool} {d F a S y q : Nat}
+    (h : OEvalnQ O (F + 1) (.prec .query (precTower d)) (Nat.pair a (S + 1))
+      = some (y, q)) :
+    ∃ (i qi qz : Nat),
+      OEvalnQ O F (.prec .query (precTower d)) (Nat.pair a S) = some (i, qi)
+      ∧ OEvalnQ O (F + 1) (precTower d) (Nat.pair a (Nat.pair S i))
+        = some (y, qz) := by
+  have hx : Nat.pair a (S + 1) ≤ F := eval_succ_guard h
+  have ha : a ≤ F := by
+    have hle : a ≤ Nat.pair a (S + 1) := by
+      have hsq := sq_fst_le_pair a (S + 1)
+      nlinarith [hsq, Nat.zero_le a]
+    omega
+  cases hf : OEvalnQ O (F + 1) .query a with
+  | none => simp [OEvalnQ, hx, ha, hf] at h
+  | some pf =>
+    obtain ⟨yf, qb⟩ := pf
+    cases hrec : OEvalnQ O F (.prec .query (precTower d)) (Nat.pair a S) with
+    | none => simp [OEvalnQ, hx, ha, hf, hrec] at h
+    | some pr =>
+      obtain ⟨i, qi⟩ := pr
+      cases hg : OEvalnQ O (F + 1) (precTower d) (Nat.pair a (Nat.pair S i)) with
+      | none => simp [OEvalnQ, hx, ha, hf, hrec, hg] at h
+      | some pg =>
+        obtain ⟨z, qz⟩ := pg
+        simp [OEvalnQ, hx, ha, hf, hrec, hg] at h
+        obtain ⟨rfl, -⟩ := h
+        exact ⟨i, qi, qz, rfl, hg⟩
+
+/-- Squared-clock crossing: `precTower 4` at `pair m m`, `m >= 4`,
+at representations `m^2+m+9 <= k <= m^2+m+10`, fuel `k*k`.
+All three Phi components exceed `k*k` (hence the gadget values
+`(k-2)(k-1)/2+1` and `(k-3)(k-2)/2+1`, both `<= k*k`), while the
+actual empty evaluation fails (guard at the second prec level),
+so tmCost queries are 0: bound-form crossing, not saturation. -/
+theorem sq_cross_precTower4 (m k : Nat) (hm : 4 ≤ m)
+    (hk1 : m * m + m + 9 ≤ k) (hk2 : k ≤ m * m + m + 10) :
+    k * k < Phi (k * k) (precTower 4) (Nat.pair m m)
+    ∧ tmCost (fun _ => false) (k * k) (precTower 4) (Nat.pair m m) = (k * k, 0) := by
+  have hk0 : 1 ≤ k := by omega
+  have hkkm1 : 1 ≤ k * k := by
+    have h := Nat.mul_le_mul hk0 hk0
+    simpa using h
+  have hF : k * k = (k * k - 1) + 1 := by omega
+  have hRec : k * k < PhiRec (k * k) (precTower 4) (Nat.pair m m) := by
+    have hstep : LB 4 m ≤ PhiStep (PhiRec (k * k - 1)) (k * k - 1)
+        (precTower 4) (Nat.pair m m) :=
+      PhiStep_precTower_ge 4 _ _ m m (by omega)
+    have hLB := LB4_gt m hm
+    have hkk : k * k ≤ (m * m + m + 10) * (m * m + m + 10) :=
+      Nat.mul_le_mul hk2 hk2
+    have hRecEq : PhiRec (k * k) (precTower 4) (Nat.pair m m)
+        = PhiStep (PhiRec (k * k - 1)) (k * k - 1) (precTower 4) (Nat.pair m m) := by
+      conv_lhs => rw [hF]
+      exact PhiRec_succ _ _ _
+    rw [hRecEq]
+    omega
+  have hPsi : k * k < PhiPsi (k * k) (precTower 4) (Nat.pair m m) := by
+    have her : erank (precTower 4) = 3 := erank_precTower_succ 3
+    have hsz : codeSize (precTower 4) = 9 := codeSize_precTower 4
+    have hfac : fFac (k * k) (precTower 4) (Nat.pair m m) = m + 1 := by
+      show fFac (k * k) (.prec .query (precTower 3)) (Nat.pair m m) = m + 1
+      simp [fFac, Nat.unpair_pair]
+    have hsqrt : Nat.sqrt (k * k) = k := sqrt_mul_self_eq k
+    have hpow3 : k * k ≤ (k + 3) * (k + 3) * (k + 3) := by
+      have h1 : k * k ≤ (k + 3) * (k + 3) := Nat.mul_le_mul (by omega) (by omega)
+      refine le_trans h1 ?_
+      have h2 : (k + 3) * (k + 3) ≤ ((k + 3) * (k + 3)) * (k + 3) :=
+        Nat.le_mul_of_pos_right _ (by omega)
+      exact h2
+    have hpos : 0 < (k + 3) * (k + 3) * (k + 3) := by positivity
+    show k * k < codeSize (precTower 4) * (Nat.sqrt (k * k) + 3) ^ (erank (precTower 4))
+      * fFac (k * k) (precTower 4) (Nat.pair m m)
+    rw [hsqrt, her, hsz, hfac]
+    have hpow : (k + 3) ^ 3 = (k + 3) * (k + 3) * (k + 3) := by ring
+    rw [hpow]
+    nlinarith [hpow3, hpos, Nat.zero_le m]
+  have hBnd : k * k < Bnd (precTower 4) (k * k) := by
+    have hsqrt : Nat.sqrt (k * k) = k := sqrt_mul_self_eq k
+    have hrR : rankR (precTower 4) = 0 := rankR_precTower 4
+    have hrP : rankP (precTower 4) = 4 := rankP_precTower 4
+    have hsz : codeSize (precTower 4) = 9 := codeSize_precTower 4
+    have hx2 : k ≤ (Nat.sqrt k + 2) * (Nat.sqrt k + 2) := by
+      have hlt := Nat.lt_succ_sqrt k
+      have hlt2 : k < (Nat.sqrt k + 1) * (Nat.sqrt k + 1) := by
+        simpa [Nat.succ_eq_add_one, pow_two] using hlt
+      have hle : (Nat.sqrt k + 1) * (Nat.sqrt k + 1)
+          ≤ (Nat.sqrt k + 2) * (Nat.sqrt k + 2) :=
+        Nat.mul_le_mul (by omega) (by omega)
+      omega
+    show k * k < codeSize (precTower 4) * (bfR (k * k)) ^ (rankR (precTower 4))
+      * (bfP (k * k)) ^ (rankP (precTower 4))
+    simp only [Bnd, bfR, bfP, hsqrt, hrR, hrP, hsz]
+    have h4 : (Nat.sqrt k + 2) ^ 4
+        = ((Nat.sqrt k + 2) * (Nat.sqrt k + 2)) * ((Nat.sqrt k + 2) * (Nat.sqrt k + 2)) := by
+      ring
+    rw [h4]
+    have hkk : k * k ≤ ((Nat.sqrt k + 2) * (Nat.sqrt k + 2))
+        * ((Nat.sqrt k + 2) * (Nat.sqrt k + 2)) := Nat.mul_le_mul hx2 hx2
+    have hpos : 0 < ((Nat.sqrt k + 2) * (Nat.sqrt k + 2))
+        * ((Nat.sqrt k + 2) * (Nat.sqrt k + 2)) := by positivity
+    simp only [pow_zero, Nat.mul_one]
+    nlinarith [hkk, hpos]
+  have hPhi : k * k < Phi (k * k) (precTower 4) (Nat.pair m m) :=
+    lt_min hRec (lt_min hPsi hBnd)
+  refine ⟨hPhi, ?_⟩
+  have hnone : OEvalnQ (fun _ => false) (k * k) (precTower 4) (Nat.pair m m) = none := by
+    by_contra hcon
+    cases hev : OEvalnQ (fun _ => false) (k * k) (precTower 4) (Nat.pair m m) with
+    | none => exact hcon hev
+    | some p =>
+      obtain ⟨y, q⟩ := p
+      have hm1 : m = (m - 1) + 1 := by omega
+      have h1 : OEvalnQ (fun _ => false) ((k * k - 1) + 1)
+          (.prec .query (precTower 3)) (Nat.pair m (m - 1 + 1)) = some (y, q) := by
+        have hkk : (k * k - 1) + 1 = k * k := by omega
+        have hm' : m - 1 + 1 = m := by omega
+        rw [hkk, hm']
+        exact hev
+      obtain ⟨i, qi, qz, hrec, hcg⟩ := precTower_succ_components h1
+      have hi0 : i = 0 := precTower_eval_zero 4 _ _ _ _ hrec
+      rw [hi0] at hcg
+      have hS1 : Nat.pair (m - 1) 0 = (Nat.pair (m - 1) 0 - 1) + 1 := by
+        have hge : 1 ≤ Nat.pair (m - 1) 0 := by
+          have h := sq_fst_le_pair (m - 1) 0
+          have : 1 * 1 ≤ (m - 1) * (m - 1) := by
+            apply Nat.mul_le_mul <;> omega
+          omega
+        omega
+      have h2 : OEvalnQ (fun _ => false) ((k * k - 1) + 1)
+          (.prec .query (precTower 2))
+          (Nat.pair m ((Nat.pair (m - 1) 0 - 1) + 1)) = some (y, qz) := by
+        rw [← hS1]
+        exact hcg
+      obtain ⟨i2, qi2, qz2, hrec2, hcg2⟩ := precTower_succ_components h2
+      have hguard := eval_succ_guard hcg2
+      have hBk := tower_B_ge m hm
+      have hS1ge : (m - 1) * (m - 1) - 1 ≤ Nat.pair (m - 1) 0 - 1 := by
+        have h := sq_fst_le_pair (m - 1) 0
+        omega
+      have hXge : Nat.pair (m - 1) 0 - 1 ≤ Nat.pair (Nat.pair (m - 1) 0 - 1) i2 := by
+        have h1ge : 1 ≤ Nat.pair (m - 1) 0 - 1 := by
+          have h := sq_fst_le_pair (m - 1) 0
+          have h33 : 3 * 3 ≤ (m - 1) * (m - 1) :=
+            Nat.mul_le_mul (by omega) (by omega)
+          omega
+        exact le_trans (Nat.le_mul_of_pos_right _ h1ge) (sq_fst_le_pair _ _)
+      have hBB : (((m - 1) * (m - 1) - 1) * ((m - 1) * (m - 1) - 1) - 1) * (((m - 1) * (m - 1) - 1) * ((m - 1) * (m - 1) - 1) - 1)
+          ≤ Nat.pair m (Nat.pair (Nat.pair (m - 1) 0 - 1) i2) := by
+        have hB1 : ((m - 1) * (m - 1) - 1) * ((m - 1) * (m - 1) - 1) - 1
+            ≤ (Nat.pair (m - 1) 0 - 1) * (Nat.pair (m - 1) 0 - 1) := by
+          have hsq2 : ((m - 1) * (m - 1) - 1) * ((m - 1) * (m - 1) - 1)
+              ≤ (Nat.pair (m - 1) 0 - 1) * (Nat.pair (m - 1) 0 - 1) :=
+            Nat.mul_le_mul hS1ge hS1ge
+          omega
+        have hB2 : (Nat.pair (m - 1) 0 - 1) * (Nat.pair (m - 1) 0 - 1)
+            ≤ Nat.pair (Nat.pair (m - 1) 0 - 1) i2 := sq_fst_le_pair _ _
+        have hB3 : (((m - 1) * (m - 1) - 1) * ((m - 1) * (m - 1) - 1) - 1) * (((m - 1) * (m - 1) - 1) * ((m - 1) * (m - 1) - 1) - 1)
+            ≤ Nat.pair (Nat.pair (m - 1) 0 - 1) i2
+              * Nat.pair (Nat.pair (m - 1) 0 - 1) i2 :=
+          Nat.mul_le_mul (le_trans hB1 hB2) (le_trans hB1 hB2)
+        exact le_trans hB3 (sq_snd_le_pair m _)
+      have hkk : k * k ≤ (m * m + m + 10) * (m * m + m + 10) :=
+        Nat.mul_le_mul hk2 hk2
+      have hBk2 : (m * m + m + 10) * (m * m + m + 10)
+          ≤ (((m - 1) * (m - 1) - 1) * ((m - 1) * (m - 1) - 1) - 1) * (((m - 1) * (m - 1) - 1) * ((m - 1) * (m - 1) - 1) - 1) :=
+        Nat.mul_le_mul hBk hBk
+      have hle1 : k * k ≤ Nat.pair m (Nat.pair (Nat.pair (m - 1) 0 - 1) i2) :=
+        le_trans hkk (le_trans hBk2 hBB)
+      omega
+  simp [tmCost, hnone]
+
+/-- sq1 crossing instance, for every `m >= 4` at
+`k = m^2+m+10` (representation `9 + pair m m + 1 = k`). -/
+theorem sq1_cross (m : Nat) (hm : 4 ≤ m) :
+    (m * m + m + 10 - 2) * (m * m + m + 10 - 1) / 2 + 1
+      < Phi ((m * m + m + 10) * (m * m + m + 10)) (precTower 4) (Nat.pair m m) := by
+  have h := (sq_cross_precTower4 m (m * m + m + 10) hm (by omega) le_rfl).1
+  refine lt_of_le_of_lt ?_ h
+  have hX : (m * m + m + 10 - 2) * (m * m + m + 10 - 1) + 2
+      ≤ (m * m + m + 10) * (m * m + m + 10) := by
+    have e1 : m * m + m + 10 - 2 = m * m + m + 8 := by omega
+    have e2 : m * m + m + 10 - 1 = m * m + m + 9 := by omega
+    rw [e1, e2]
+    nlinarith [sq_nonneg (m * m + m + 9), Nat.zero_le m]
+  omega
+
+/-- sq0 crossing instance, for every `m >= 4` at
+`k = m^2+m+9` (representation `9 + pair m m = k`). -/
+theorem sq0_cross (m : Nat) (hm : 4 ≤ m) :
+    (m * m + m + 9 - 3) * (m * m + m + 9 - 2) / 2 + 1
+      < Phi ((m * m + m + 9) * (m * m + m + 9)) (precTower 4) (Nat.pair m m) := by
+  have h := (sq_cross_precTower4 m (m * m + m + 9) hm le_rfl (by omega)).1
+  refine lt_of_le_of_lt ?_ h
+  have hX : (m * m + m + 9 - 3) * (m * m + m + 9 - 2) + 2
+      ≤ (m * m + m + 9) * (m * m + m + 9) := by
+    have e1 : m * m + m + 9 - 3 = m * m + m + 6 := by omega
+    have e2 : m * m + m + 9 - 2 = m * m + m + 7 := by omega
+    rw [e1, e2]
+    nlinarith [sq_nonneg (m * m + m + 7), Nat.zero_le m]
+  omega
+
+/-! ## Closed components cross on rfindNest (PhiRec rescues) -/
+
+theorem lt_mul_succ (X t : Nat) (hX : 0 < X) : X < (t + 2) * X := by
+  have hpos : 0 < (t + 1) * X := Nat.mul_pos (by omega) hX
+  have heq : (t + 2) * X = X + (t + 1) * X := by ring
+  omega
+
+theorem psi_rfindNest_sq_cross (t : Nat) (ht : 2 ≤ t) :
+    (t + 3 - 2) * (t + 3 - 1) / 2 + 1
+      < PhiPsi ((t + 3) * (t + 3)) (rfindNest (t + 1)) 0 := by
+  have her : erank (rfindNest (t + 1)) = t := by
+    have h := erank_rfindNest (t + 1)
+    cases h with
+    | inl h => omega
+    | inr h => omega
+  have hsz : codeSize (rfindNest (t + 1)) = t + 2 := codeSize_rfindNest (t + 1)
+  have hfac : fFac ((t + 3) * (t + 3)) (rfindNest (t + 1)) 0 = t + 6 := by
+    show fFac _ (.rfind' (rfindNest t)) 0 = t + 6
+    have hsqrt : Nat.sqrt ((t + 3) * (t + 3)) = t + 3 := sqrt_mul_self_eq (t + 3)
+    simp [fFac, hsqrt]
+  have hsqrt : Nat.sqrt ((t + 3) * (t + 3)) = t + 3 := sqrt_mul_self_eq (t + 3)
+  have hpow : (t + 6) * (t + 6) * (t + 6)
+      ≤ (t + 2) * (t + 6) ^ t * (t + 6) := by
+    have h1 : ((t + 6) * (t + 6)) * (t + 6) ≤ ((t + 6) ^ t) * (t + 6) := by
+      have h2 : (t + 6) * (t + 6) ≤ (t + 6) ^ t := by
+        have h2' : (t + 6) ^ 2 ≤ (t + 6) ^ t :=
+          Nat.pow_le_pow_right (by omega) ht
+        rwa [pow_two] at h2'
+      exact Nat.mul_le_mul_right _ h2
+    have h3 : (t + 6) ^ t * (t + 6) ≤ (t + 2) * (t + 6) ^ t * (t + 6) := by
+      have h4 : (t + 6) ^ t * (t + 6) ≤ (t + 2) * ((t + 6) ^ t * (t + 6)) := by
+        have hpos : 0 < (t + 6) ^ t * (t + 6) := by positivity
+        nlinarith [hpos]
+      calc (t + 6) ^ t * (t + 6) ≤ (t + 2) * ((t + 6) ^ t * (t + 6)) := h4
+        _ = (t + 2) * (t + 6) ^ t * (t + 6) := by ring
+    exact le_trans h1 h3
+  have hpos : 0 < (t + 6) * (t + 6) * (t + 6) := by positivity
+  have hgadget : (t + 3 - 2) * (t + 3 - 1) / 2 + 1 ≤ (t + 6) * (t + 6) * (t + 6) := by
+    have hX : (t + 3 - 2) * (t + 3 - 1) ≤ (t + 6) * (t + 6) * (t + 6) :=
+      le_trans (Nat.mul_le_mul (by omega) (by omega))
+        (Nat.le_mul_of_pos_right _ (by omega))
+    omega
+  have hstrict : (t + 6) * (t + 6) * (t + 6)
+      < (t + 2) * (t + 6) ^ t * (t + 6) := by
+    have h2 : (t + 6) * (t + 6) ≤ (t + 6) ^ t := by
+      have h2' : (t + 6) ^ 2 ≤ (t + 6) ^ t :=
+        Nat.pow_le_pow_right (by omega) ht
+      rwa [pow_two] at h2'
+    have h3 : ((t + 6) * (t + 6)) * (t + 6) ≤ (t + 6) ^ t * (t + 6) :=
+      Nat.mul_le_mul_right _ h2
+    have h4 : (t + 6) ^ t * (t + 6) < (t + 2) * ((t + 6) ^ t * (t + 6)) :=
+      lt_mul_succ _ _ (by positivity)
+    calc (t + 6) * (t + 6) * (t + 6) ≤ (t + 6) ^ t * (t + 6) := h3
+      _ < (t + 2) * ((t + 6) ^ t * (t + 6)) := h4
+      _ = (t + 2) * (t + 6) ^ t * (t + 6) := by ring
+  show (t + 3 - 2) * (t + 3 - 1) / 2 + 1
+    < codeSize (rfindNest (t + 1))
+      * (Nat.sqrt ((t + 3) * (t + 3)) + 3) ^ (erank (rfindNest (t + 1)))
+      * fFac ((t + 3) * (t + 3)) (rfindNest (t + 1)) 0
+  rw [hsqrt, her, hsz, hfac, show t + 3 + 3 = t + 6 from by omega]
+  exact lt_of_le_of_lt hgadget hstrict
+
+theorem bnd_rfindNest_sq_cross (t : Nat) (ht : 2 ≤ t) :
+    (t + 3 - 2) * (t + 3 - 1) / 2 + 1
+      < Bnd (rfindNest (t + 1)) ((t + 3) * (t + 3)) := by
+  have hrR : rankR (rfindNest (t + 1)) = t + 1 := rankR_rfindNest (t + 1)
+  have hrP : rankP (rfindNest (t + 1)) = 0 := rankP_rfindNest (t + 1)
+  have hsz : codeSize (rfindNest (t + 1)) = t + 2 := codeSize_rfindNest (t + 1)
+  have hsqrt : Nat.sqrt ((t + 3) * (t + 3)) = t + 3 := sqrt_mul_self_eq (t + 3)
+  have hpow : (t + 4) * (t + 4) ≤ (t + 2) * (t + 4) ^ (t + 1) := by
+    have h1 : (t + 4) * (t + 4) ≤ (t + 4) ^ (t + 1) := by
+      have h2 : (t + 4) ^ 2 ≤ (t + 4) ^ (t + 1) :=
+        Nat.pow_le_pow_right (by omega) (by omega)
+      rwa [pow_two] at h2
+    refine le_trans h1 ?_
+    have hpos : 0 < (t + 4) ^ (t + 1) := by positivity
+    nlinarith [hpos]
+  have hgadget : (t + 3 - 2) * (t + 3 - 1) / 2 + 1 ≤ (t + 4) * (t + 4) := by
+    have hX : (t + 3 - 2) * (t + 3 - 1) + 2 ≤ (t + 4) * (t + 4) := by
+      have e1 : t + 3 - 2 = t + 1 := by omega
+      have e2 : t + 3 - 1 = t + 2 := by omega
+      rw [e1, e2]
+      nlinarith [Nat.zero_le t, ht]
+    omega
+  show (t + 3 - 2) * (t + 3 - 1) / 2 + 1
+    < codeSize (rfindNest (t + 1))
+      * (bfR ((t + 3) * (t + 3))) ^ (rankR (rfindNest (t + 1)))
+      * (bfP ((t + 3) * (t + 3))) ^ (rankP (rfindNest (t + 1)))
+  simp only [hrR, hrP, hsz, bfR, bfP, hsqrt, pow_zero, Nat.mul_one]
+  rw [show t + 3 + 1 = t + 4 from by omega]
+  have hstrict : (t + 4) * (t + 4) < (t + 2) * (t + 4) ^ (t + 1) := by
+    have h1 : (t + 4) * (t + 4) ≤ (t + 4) ^ (t + 1) := by
+      have h2 : (t + 4) ^ 2 ≤ (t + 4) ^ (t + 1) :=
+        Nat.pow_le_pow_right (by omega) (by omega)
+      rwa [pow_two] at h2
+    have h2 : (t + 4) ^ (t + 1) < (t + 2) * (t + 4) ^ (t + 1) :=
+      lt_mul_succ _ _ (by positivity)
+    exact lt_of_le_of_lt h1 h2
+  exact lt_of_le_of_lt hgadget hstrict
+
 
 end ClockFreePhiShadow
