@@ -25310,6 +25310,270 @@ theorem Env5sharp3aux_le_numeric {prevE : OCode → Nat → Nat} {F P : Nat}
             Nat.mul_le_mul_right _ hminB
         _ = (Nat.sqrt F + 4) ^ (d + 1) := (pow_succ' _ _).symm
 
+theorem Env5sharp3aux_le_numeric_tel {prevE : OCode → Nat → Nat} {F P : Nat} :
+    ∀ (d : Nat) (c : OCode) (x v : Nat), codeSize c ≤ d →
+      (∀ c y, y ≤ (4 * x + 4 * F + 3) ^ (3 ^ d) → prevE c y ≤ P) →
+      Env5sharp3aux prevE F d c x v
+        ≤ (v + 1) * (4 * x + 4 * F + 3) ^ (3 ^ d) * (Nat.sqrt F + 4) ^ d * (P + 1) := by
+  have hB4 : 4 ≤ Nat.sqrt F + 4 := by omega
+  have hpowB : ∀ d, 2 * (Nat.sqrt F + 4) ^ d ≤ (Nat.sqrt F + 4) ^ (d + 1) := by
+    intro d
+    calc 2 * (Nat.sqrt F + 4) ^ d ≤ (Nat.sqrt F + 4) * (Nat.sqrt F + 4) ^ d :=
+          Nat.mul_le_mul_right _ (by omega)
+      _ = (Nat.sqrt F + 4) ^ (d + 1) := (pow_succ' _ _).symm
+  have hB4d : ∀ d, 4 * (Nat.sqrt F + 4) ^ d ≤ (Nat.sqrt F + 4) ^ (d + 1) := by
+    intro d
+    calc 4 * (Nat.sqrt F + 4) ^ d ≤ (Nat.sqrt F + 4) * (Nat.sqrt F + 4) ^ d :=
+          Nat.mul_le_mul_right _ hB4
+      _ = (Nat.sqrt F + 4) ^ (d + 1) := (pow_succ' _ _).symm
+  have hexp : ∀ d, 2 * 3 ^ d ≤ 3 ^ (d + 1) := by
+    intro d
+    rw [pow_succ]
+    have h := Nat.one_le_pow d 3 (by norm_num)
+    omega
+  have hexp1 : ∀ d, 2 * 3 ^ d + 1 ≤ 3 ^ (d + 1) := by
+    intro d
+    rw [pow_succ]
+    have h := Nat.one_le_pow d 3 (by norm_num)
+    omega
+  intro d
+  induction d with
+  | zero =>
+    intro c x v hd _
+    have := codeSize_pos c
+    omega
+  | succ d ih =>
+    intro c x v hd hpY
+    have hpmono : ∀ (e : Nat), e ≤ 3 ^ (d + 1) → ∀ c y, y ≤ (4 * x + 4 * F + 3) ^ e → prevE c y ≤ P :=
+      fun e he c y hy => hpY c y (le_trans hy (Nat.pow_le_pow_right (by omega) he))
+    have hfst : x.unpair.1 ≤ x :=
+      le_trans (fst_le_sqrt_of_pair_le (le_of_eq (Nat.pair_unpair x))) (Nat.sqrt_le_self x)
+    have hsnd : x.unpair.2 ≤ x :=
+      le_trans (Nat.le_sqrt.mpr (snd_sq_le_pair x)) (Nat.sqrt_le_self x)
+    have htwo : ∀ w, w ≤ 4 * x + 4 * F + 3 →
+        2 * ((v + 1) * w ^ (3 ^ d) * (Nat.sqrt F + 4) ^ d * (P + 1))
+          ≤ (v + 1) * (4 * x + 4 * F + 3) ^ (3 ^ (d + 1)) * (Nat.sqrt F + 4) ^ (d + 1) * (P + 1) := by
+      intro w hw
+      have e : 2 * ((v + 1) * w ^ (3 ^ d) * (Nat.sqrt F + 4) ^ d * (P + 1))
+          = (v + 1) * w ^ (3 ^ d) * (2 * (Nat.sqrt F + 4) ^ d) * (P + 1) := by ring
+      rw [e]
+      refine mul4_le le_rfl ?_ (hpowB d) le_rfl
+      calc w ^ (3 ^ d) ≤ (4 * x + 4 * F + 3) ^ (3 ^ d) := Nat.pow_le_pow_left hw _
+        _ ≤ (4 * x + 4 * F + 3) ^ (3 ^ (d + 1)) :=
+          Nat.pow_le_pow_right (by omega) (Nat.pow_le_pow_right (by norm_num) (Nat.le_succ d))
+    have htwo2 : ∀ w, 4 * w + 4 * F + 3 ≤ (4 * x + 4 * F + 3) ^ 2 →
+        2 * ((v + 1) * (4 * w + 4 * F + 3) ^ (3 ^ d) * (Nat.sqrt F + 4) ^ d * (P + 1))
+          ≤ (v + 1) * (4 * x + 4 * F + 3) ^ (3 ^ (d + 1)) * (Nat.sqrt F + 4) ^ (d + 1) * (P + 1) := by
+      intro w hw
+      have e : 2 * ((v + 1) * (4 * w + 4 * F + 3) ^ (3 ^ d) * (Nat.sqrt F + 4) ^ d * (P + 1))
+          = (v + 1) * (4 * w + 4 * F + 3) ^ (3 ^ d) * (2 * (Nat.sqrt F + 4) ^ d) * (P + 1) := by ring
+      rw [e]
+      refine mul4_le le_rfl ?_ (hpowB d) le_rfl
+      calc (4 * w + 4 * F + 3) ^ (3 ^ d) ≤ (4 * x + 4 * F + 3) ^ (2 * 3 ^ d) :=
+            pow3_le_of_Wle hw
+        _ ≤ (4 * x + 4 * F + 3) ^ (3 ^ (d + 1)) :=
+          Nat.pow_le_pow_right (by omega) (hexp d)
+    cases c with
+    | zero => exact Nat.zero_le _
+    | succ => exact Nat.zero_le _
+    | left => exact Nat.zero_le _
+    | right => exact Nat.zero_le _
+    | query =>
+      have hpos : 0 < (v + 1) * (4 * x + 4 * F + 3) ^ (3 ^ (d + 1))
+          * (Nat.sqrt F + 4) ^ (d + 1) * (P + 1) := by positivity
+      exact hpos
+    | pair cf cg =>
+      have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+      have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+      have h1 := ih cf x v hcf (hpmono (3 ^ d) (Nat.pow_le_pow_right (by norm_num) (Nat.le_succ d)))
+      have h2 := ih cg x v hcg (hpmono (3 ^ d) (Nat.pow_le_pow_right (by norm_num) (Nat.le_succ d)))
+      have h3 := htwo (4 * x + 4 * F + 3) le_rfl
+      show Env5sharp3aux prevE F d cf x v + Env5sharp3aux prevE F d cg x v
+        ≤ (v + 1) * (4 * x + 4 * F + 3) ^ (3 ^ (d + 1)) * (Nat.sqrt F + 4) ^ (d + 1) * (P + 1)
+      omega
+    | comp cf cg =>
+      have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+      have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+      have hWmin : 4 * min (out0Val cg x F) (F - 1) + 4 * F + 3 ≤ (4 * x + 4 * F + 3) ^ 2 :=
+        W_le_sq_of_le (by have h1 := Nat.min_le_right (out0Val cg x F) (F - 1); omega)
+      have h1 := ih cg x v hcg (hpmono (3 ^ d) (Nat.pow_le_pow_right (by norm_num) (Nat.le_succ d)))
+      have h2 := ih cf (min (out0Val cg x F) (F - 1)) v hcf (fun c y hy => hpY c y (le_trans hy (le_trans (pow3_le_of_Wle hWmin) (Nat.pow_le_pow_right (by omega) (hexp d)))))
+      have h2' : Env5sharp3aux prevE F d cf (min (out0Val cg x F) (F - 1)) v
+          ≤ (v + 1) * (4 * x + 4 * F + 3) ^ (2 * 3 ^ d) * (Nat.sqrt F + 4) ^ d * (P + 1) :=
+        le_trans h2 (mul4_le le_rfl (pow3_le_of_Wle hWmin) le_rfl le_rfl)
+      have h3 := htwo (4 * x + 4 * F + 3) le_rfl
+      have h3' : 2 * ((v + 1) * (4 * x + 4 * F + 3) ^ (2 * 3 ^ d) * (Nat.sqrt F + 4) ^ d * (P + 1))
+          ≤ (v + 1) * (4 * x + 4 * F + 3) ^ (3 ^ (d + 1)) * (Nat.sqrt F + 4) ^ (d + 1) * (P + 1) := by
+        have e : 2 * ((v + 1) * (4 * x + 4 * F + 3) ^ (2 * 3 ^ d) * (Nat.sqrt F + 4) ^ d * (P + 1))
+            = (v + 1) * (4 * x + 4 * F + 3) ^ (2 * 3 ^ d) * (2 * (Nat.sqrt F + 4) ^ d) * (P + 1) := by ring
+        rw [e]
+        exact mul4_le le_rfl (Nat.pow_le_pow_right (by omega) (hexp d)) (hpowB d) le_rfl
+      show Env5sharp3aux prevE F d cg x v
+          + Env5sharp3aux prevE F d cf (min (out0Val cg x F) (F - 1)) v
+        ≤ (v + 1) * (4 * x + 4 * F + 3) ^ (3 ^ (d + 1)) * (Nat.sqrt F + 4) ^ (d + 1) * (P + 1)
+      omega
+    | prec cf cg =>
+      have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+      have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+      have hWfst : 4 * x.unpair.1 + 4 * F + 3 ≤ (4 * x + 4 * F + 3) ^ 2 :=
+        W_le_sq_of_le (by omega)
+      have hcf' : Env5sharp3aux prevE F d cf x.unpair.1 v
+          ≤ (v + 1) * (4 * x + 4 * F + 3) ^ (2 * 3 ^ d) * (Nat.sqrt F + 4) ^ d * (P + 1) :=
+        le_trans (ih cf x.unpair.1 v hcf (fun c y hy => hpY c y (le_trans hy (le_trans (pow3_le_of_Wle hWfst) (Nat.pow_le_pow_right (by omega) (hexp d))))))
+          (mul4_le le_rfl (pow3_le_of_Wle (W_le_sq_of_le (by omega))) le_rfl le_rfl)
+      have hcgmax : maxUpTo (fun z => Env5sharp3aux prevE F d cg z v) (F - 1)
+          ≤ (v + 1) * (4 * x + 4 * F + 3) ^ (2 * 3 ^ d) * (Nat.sqrt F + 4) ^ d * (P + 1) := by
+        refine maxUpTo_le (F - 1) (fun z hz => ?_)
+        have hz2 : z ≤ x + F := by omega
+        refine le_trans (ih cg z v hcg (fun c y hy => hpY c y (le_trans hy (le_trans (pow3_le_of_Wle (W_le_sq_of_le hz2)) (Nat.pow_le_pow_right (by omega) (hexp d)))))) ?_
+        exact mul4_le le_rfl (pow3_le_of_Wle (W_le_sq_of_le hz2)) le_rfl le_rfl
+      have hpairle : ∀ j, j ≤ x.unpair.2 - 1 → Nat.pair x.unpair.1 j ≤ (4 * x + 4 * F + 3) ^ (3 ^ (d + 1)) := by
+        intro j hj
+        have h1 : Nat.pair x.unpair.1 j ≤ Nat.pair x.unpair.1 x.unpair.2 :=
+          pair_mono_local le_rfl (by omega)
+        rw [Nat.pair_unpair] at h1
+        refine le_trans h1 ?_
+        calc x ≤ 4 * x + 4 * F + 3 := by omega
+          _ = (4 * x + 4 * F + 3) ^ 1 := (pow_one _).symm
+          _ ≤ (4 * x + 4 * F + 3) ^ (3 ^ (d + 1)) :=
+            Nat.pow_le_pow_right (by omega) (Nat.one_le_pow _ _ (by norm_num))
+      have heb : EBSumOfC (fun j => prevE (.prec cf cg) (Nat.pair x.unpair.1 j)) (x.unpair.2 - 1)
+          ≤ (x.unpair.2 + 1) * P := by
+        refine le_trans (EBSumOfC_le (fun j hj => hpY _ _ (hpairle j hj))) ?_
+        exact Nat.mul_le_mul_right _ (by omega)
+      have hsum : Env5sharp3aux prevE F d cf x.unpair.1 v
+          + maxUpTo (fun z => Env5sharp3aux prevE F d cg z v) (F - 1)
+          ≤ 2 * ((v + 1) * (4 * x + 4 * F + 3) ^ (2 * 3 ^ d) * (Nat.sqrt F + 4) ^ d * (P + 1)) := by
+        omega
+      have hW1 : (4 * x + 4 * F + 3) * (4 * x + 4 * F + 3) ^ (2 * 3 ^ d)
+          ≤ (4 * x + 4 * F + 3) ^ (3 ^ (d + 1)) := by
+        calc (4 * x + 4 * F + 3) * (4 * x + 4 * F + 3) ^ (2 * 3 ^ d)
+            = (4 * x + 4 * F + 3) ^ (2 * 3 ^ d + 1) := (pow_succ' _ _).symm
+          _ ≤ (4 * x + 4 * F + 3) ^ (3 ^ (d + 1)) :=
+            Nat.pow_le_pow_right (by omega) (hexp1 d)
+      have hmain2 : 2 * ((x.unpair.2 + 1) * (Env5sharp3aux prevE F d cf x.unpair.1 v
+          + maxUpTo (fun z => Env5sharp3aux prevE F d cg z v) (F - 1)))
+          ≤ (v + 1) * (4 * x + 4 * F + 3) ^ (3 ^ (d + 1)) * (Nat.sqrt F + 4) ^ (d + 1) * (P + 1) := by
+        calc 2 * ((x.unpair.2 + 1) * (Env5sharp3aux prevE F d cf x.unpair.1 v
+              + maxUpTo (fun z => Env5sharp3aux prevE F d cg z v) (F - 1)))
+            = (x.unpair.2 + 1) * (2 * (Env5sharp3aux prevE F d cf x.unpair.1 v
+              + maxUpTo (fun z => Env5sharp3aux prevE F d cg z v) (F - 1))) := by ring
+          _ ≤ (4 * x + 4 * F + 3) * (2 * (2 * ((v + 1) * (4 * x + 4 * F + 3) ^ (2 * 3 ^ d)
+              * (Nat.sqrt F + 4) ^ d * (P + 1)))) :=
+            Nat.mul_le_mul (by omega) (Nat.mul_le_mul_left 2 hsum)
+          _ = (v + 1) * ((4 * x + 4 * F + 3) * (4 * x + 4 * F + 3) ^ (2 * 3 ^ d))
+              * (4 * (Nat.sqrt F + 4) ^ d) * (P + 1) := by ring
+          _ ≤ (v + 1) * (4 * x + 4 * F + 3) ^ (3 ^ (d + 1)) * (Nat.sqrt F + 4) ^ (d + 1) * (P + 1) :=
+            mul4_le le_rfl hW1 (hB4d d) le_rfl
+      have heb2 : 2 * ((x.unpair.2 + 1) * P)
+          ≤ (v + 1) * (4 * x + 4 * F + 3) ^ (3 ^ (d + 1)) * (Nat.sqrt F + 4) ^ (d + 1) * (P + 1) := by
+        have e : 2 * ((x.unpair.2 + 1) * P) = 1 * (x.unpair.2 + 1) * 2 * P := by ring
+        rw [e]
+        refine mul4_le (by omega) ?_ ?_ (by omega)
+        · calc x.unpair.2 + 1 ≤ 4 * x + 4 * F + 3 := by omega
+            _ = (4 * x + 4 * F + 3) ^ 1 := (pow_one _).symm
+            _ ≤ (4 * x + 4 * F + 3) ^ (3 ^ (d + 1)) :=
+              Nat.pow_le_pow_right (by omega) (Nat.one_le_pow _ _ (by norm_num))
+        · calc (2 : Nat) ≤ Nat.sqrt F + 4 := by omega
+            _ = (Nat.sqrt F + 4) ^ 1 := (pow_one _).symm
+            _ ≤ (Nat.sqrt F + 4) ^ (d + 1) :=
+              Nat.pow_le_pow_right (by omega) (by omega)
+      show (x.unpair.2 + 1) * (Env5sharp3aux prevE F d cf x.unpair.1 v
+          + maxUpTo (fun z => Env5sharp3aux prevE F d cg z v) (F - 1))
+        + EBSumOfC (fun j => prevE (.prec cf cg) (Nat.pair x.unpair.1 j)) (x.unpair.2 - 1)
+        ≤ (v + 1) * (4 * x + 4 * F + 3) ^ (3 ^ (d + 1)) * (Nat.sqrt F + 4) ^ (d + 1) * (P + 1)
+      omega
+    | rfind' cf =>
+      have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+      have hminB : min (stopIdx cf x F) v + 1 ≤ Nat.sqrt F + 4 := by
+        have h1 := stopIdx_le_sqrt_rfind cf x F
+        have h2 := Nat.min_le_left (stopIdx cf x F) v
+        omega
+      have hterm : ∀ k, k ≤ min (stopIdx cf x F) v →
+          Env5sharp3aux prevE F d cf (Nat.pair x.unpair.1 (x.unpair.2 + k)) (v - k)
+            ≤ (v + 1) * (4 * x + 4 * F + 3) ^ (2 * 3 ^ d) * (Nat.sqrt F + 4) ^ d * (P + 1) := by
+        intro k hk
+        have hk2 : k ≤ stopIdx cf x F := le_trans hk (Nat.min_le_left _ _)
+        have hkF : k ≤ F := le_trans hk2 (le_trans (stopIdx_le_sqrt_rfind cf x F) (Nat.sqrt_le_self F))
+        have hW : 4 * Nat.pair x.unpair.1 (x.unpair.2 + k) + 4 * F + 3
+            ≤ (4 * x + 4 * F + 3) ^ 2 :=
+          W_pair_le_sq hfst (by omega)
+        refine le_trans (ih cf _ (v - k) hcf (fun c y hy => hpY c y (le_trans hy (le_trans (pow3_le_of_Wle hW) (Nat.pow_le_pow_right (by omega) (hexp d)))))) ?_
+        refine mul4_le (by omega) (pow3_le_of_Wle hW) le_rfl le_rfl
+      show EBSumOfC (fun k => Env5sharp3aux prevE F d cf
+            (Nat.pair x.unpair.1 (x.unpair.2 + k)) (v - k)) (min (stopIdx cf x F) v)
+        ≤ (v + 1) * (4 * x + 4 * F + 3) ^ (3 ^ (d + 1)) * (Nat.sqrt F + 4) ^ (d + 1) * (P + 1)
+      refine le_trans (EBSumOfC_le hterm) ?_
+      have e : (min (stopIdx cf x F) v + 1)
+          * ((v + 1) * (4 * x + 4 * F + 3) ^ (2 * 3 ^ d) * (Nat.sqrt F + 4) ^ d * (P + 1))
+          = (v + 1) * (4 * x + 4 * F + 3) ^ (2 * 3 ^ d)
+            * ((min (stopIdx cf x F) v + 1) * (Nat.sqrt F + 4) ^ d) * (P + 1) := by ring
+      rw [e]
+      refine mul4_le le_rfl (Nat.pow_le_pow_right (by omega) (hexp d)) ?_ le_rfl
+      calc (min (stopIdx cf x F) v + 1) * (Nat.sqrt F + 4) ^ d
+          ≤ (Nat.sqrt F + 4) * (Nat.sqrt F + 4) ^ d :=
+            Nat.mul_le_mul_right _ hminB
+        _ = (Nat.sqrt F + 4) ^ (d + 1) := (pow_succ' _ _).symm
+
+
+theorem Env5sharp3_prec_query_not_uniform : ∀ P : Nat,
+    ∃ m, P < Env5sharp3 2 (.prec .query .query) (Nat.pair 0 m) := by
+  intro P
+  refine ⟨P, ?_⟩
+  have hsnd : (Nat.pair 0 P).unpair.2 = P := by rw [Nat.unpair_pair]
+  have h1 : (1 : Nat) ≤ maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 1 c x) 2 2 .query z
+      (stopSumB3 2 (codeSize (.prec .query .query)) (.prec .query .query) (Nat.pair 0 P))) (2 - 1) :=
+    le_maxUpTo (g := fun z => Env5sharp3aux (fun c x => Env5sharp3 1 c x) 2 2 .query z
+      (stopSumB3 2 (codeSize (.prec .query .query)) (.prec .query .query) (Nat.pair 0 P))) (2 - 1) 0 (by omega)
+  calc P < (P + 1) * 2 := by omega
+    _ ≤ (P + 1) * (1 + maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 1 c x) 2 2 .query z
+        (stopSumB3 2 (codeSize (.prec .query .query)) (.prec .query .query) (Nat.pair 0 P))) (2 - 1)) :=
+      Nat.mul_le_mul_left _ (by omega)
+    _ ≤ Env5sharp3 2 (.prec .query .query) (Nat.pair 0 P) := by
+      show (P + 1) * (1 + maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 1 c x) 2 2 .query z
+          (stopSumB3 2 (codeSize (.prec .query .query)) (.prec .query .query) (Nat.pair 0 P))) (2 - 1))
+        ≤ ((Nat.pair 0 P).unpair.2 + 1)
+          * (Env5sharp3aux (fun c x => Env5sharp3 1 c x) 2 2 .query (Nat.pair 0 P).unpair.1
+            (stopSumB3 2 (codeSize (.prec .query .query)) (.prec .query .query) (Nat.pair 0 P))
+            + maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 1 c x) 2 2 .query z
+              (stopSumB3 2 (codeSize (.prec .query .query)) (.prec .query .query) (Nat.pair 0 P))) (2 - 1))
+          + EBSumOfC (fun j => Env5sharp3 1 (.prec .query .query) (Nat.pair (Nat.pair 0 P).unpair.1 j))
+              ((Nat.pair 0 P).unpair.2 - 1)
+      rw [hsnd]
+      exact le_trans (Nat.mul_le_mul_left _ (Nat.add_le_add le_rfl le_rfl)) (Nat.le_add_right _ _)
+
+theorem pow4_gt_altQ : ∀ d, 4 ≤ d → altQ d < 4 ^ d := by
+  intro d hd
+  refine lt_of_lt_of_le (altQ_lt_pow3_succ d) ?_
+  induction d, hd using Nat.le_induction with
+  | base => norm_num
+  | succ d hd ih =>
+    calc 3 ^ (d + 1 + 1) = 3 * 3 ^ (d + 1) := pow_succ' _ _
+      _ ≤ 4 * 4 ^ d := Nat.mul_le_mul (by norm_num) ih
+      _ = 4 ^ (d + 1) := (pow_succ' _ _).symm
+
+theorem envelope_ge_pow4 {Vb Wb F P D : Nat} (hWb : 1 ≤ Wb) :
+    4 ^ D ≤ (Vb + 1) * Wb ^ (3 ^ D) * (Nat.sqrt F + 4) ^ D * (P + 1) := by
+  have hWbpos : 0 < Wb := hWb
+  calc 4 ^ D ≤ (Nat.sqrt F + 4) ^ D := Nat.pow_le_pow_left (by omega) _
+    _ ≤ ((Vb + 1) * Wb ^ (3 ^ D)) * (Nat.sqrt F + 4) ^ D := by
+      have h1 : 1 ≤ (Vb + 1) * Wb ^ (3 ^ D) :=
+        Nat.mul_pos (Nat.succ_pos Vb) (Nat.pow_pos hWbpos)
+      calc (Nat.sqrt F + 4) ^ D = 1 * (Nat.sqrt F + 4) ^ D := (one_mul _).symm
+        _ ≤ ((Vb + 1) * Wb ^ (3 ^ D)) * (Nat.sqrt F + 4) ^ D :=
+          Nat.mul_le_mul_right _ h1
+    _ ≤ ((Vb + 1) * Wb ^ (3 ^ D)) * (Nat.sqrt F + 4) ^ D * (P + 1) := by
+      calc ((Vb + 1) * Wb ^ (3 ^ D)) * (Nat.sqrt F + 4) ^ D
+          = ((Vb + 1) * Wb ^ (3 ^ D)) * (Nat.sqrt F + 4) ^ D * 1 := (mul_one _).symm
+        _ ≤ ((Vb + 1) * Wb ^ (3 ^ D)) * (Nat.sqrt F + 4) ^ D * (P + 1) :=
+          Nat.mul_le_mul_left _ (Nat.le_add_left 1 P)
+
+theorem envelope_ge_altQ : ∀ (d Vb Wb P Wb0 : Nat), 1 ≤ Wb → 4 ≤ d →
+    altQ d < (Vb + 1) * Wb ^ (3 ^ (3 * d + 4)) * (Nat.sqrt (3 * d + 4) + 4) ^ (3 * d + 4) * (P + 1) :=
+  fun d Vb Wb P _Wb0 hWb hd => lt_of_lt_of_le (pow4_gt_altQ d hd)
+    (le_trans (Nat.pow_le_pow_right (by norm_num) (by omega)) (envelope_ge_pow4 hWb))
+
+
 theorem Env5sharp3aux_nestedRfind_le_numeric {prevE : OCode → Nat → Nat} {F P : Nat}
     (hpE : ∀ c y, prevE c y ≤ Env5 (F - 1) c y y.unpair.2)
     (hp : ∀ c y, prevE c y ≤ P) :
@@ -25569,6 +25833,11 @@ theorem Env5sharp3_prec_le_numeric_closed {cf cg : OCode} (F x P : Nat)
 #print axioms Env5sharp3_Ba_le_numeric
 #print axioms Env5sharp3_Bg_le_numeric
 #print axioms Env5sharp3_prec_le_numeric_closed
+#print axioms Env5sharp3aux_le_numeric_tel
+#print axioms Env5sharp3_prec_query_not_uniform
+#print axioms pow4_gt_altQ
+#print axioms envelope_ge_pow4
+#print axioms envelope_ge_altQ
 end BothCollapseShadow
 
 
