@@ -1105,3 +1105,29 @@ section 2.6. Nothing in this PREP section upgrades any claim.
 
 P VS NP: OPEN. NO CIRCUIT LOWER BOUND. THE KERNEL IS THE ARBITER.
 
+## VERDICT-DRAFT-CONDITIONAL (added 2026-12-22, loop_synthesis_verdict_01): final verdict draft, NOT A VERDICT
+
+Status: DRAFT ONLY, conditional in every clause. htierA and
+htransfer are still hypotheses of bridge_equiv_prog_instance_v3
+at HEAD b87bb7e9 (lean/BridgeEquivShadow.lean lines 4502-4504,
+verified in loop_synthesis_verdict_01 section 1); no verdict is
+claimed in this record or this section.
+
+The exact conditional verdict text (P VS NP scope and
+CLASSIFICATION scope in strictly separate subsections, SepACC0Thr
+conjunct in exact definitional form, discharged-hypothesis list
+for htierA via slot437/thrImportable437/formalPapers437/decider
+and for htransfer via T4 and transfer_iff_hierarchyStep, residue
+carried verbatim: Tc0OpenHyp, CappThrThr12Hyp named-field status,
+Tier B mint strengthening optional) is in
+papers/loop_synthesis_verdict_01.md section 2. Fill triggers
+T-PIN-BUMP, T-T4BIND, T-SYNTH with exact grep patterns and
+baselines are in its section 3; refreshed 11-file P2 baselines
+(baselines only, no builds) in its section 4. Scope rulings
+S1-S4 and the PRIORITY note (Tier A suffices, on-image B0
+suffices, BLOCKED-ON-FRONTIER acceptable, V3 optional) are quoted
+in its section 1. Existing PREP/P0-P3 text above is unchanged by
+this section.
+
+P VS NP: OPEN. NO CIRCUIT LOWER BOUND. THE KERNEL IS THE ARBITER.
+
