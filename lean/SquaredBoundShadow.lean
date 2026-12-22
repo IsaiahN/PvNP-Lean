@@ -12608,4 +12608,70 @@ theorem precRoundVal_eq_of_true_agree {cg : OCode}
 #print axioms comp_hit_fresh_of_prescribed
 #print axioms precRoundVal_eq_of_true_agree
 
+/-! ## Fresh-prescription instances: cf4 + sq26 singleton (sqbound_31 S3)
+
+Validations of S1's fresh form on the named families
+(bound here disclosed via the given hit's values
+`pathVal p t0 <= t0`; the unconditional cf4 bound
+`Phi = (sqrt (sqrt m) + 1)^4` is sqbound_30):
+
+- `cf4_hit_fresh_instance`: cf4's essential set is
+  all-false-headed and `[]`-free (sqbound_30), so the
+  fresh theorem applies with `phi = pathVal . t0`.
+- `singleton_hit_fresh_instance`: for
+  `comp left (comp right right)`, the singleton
+  `{[false,false,true]}` determines the value
+  (`eVal` is that coordinate), is depB2 (sqbound_26),
+  and is `[]`-free and false-headed, so the fresh
+  theorem applies directly. -/
+
+theorem cf4_hit_fresh_instance {a m t0 : Nat} (hm0 : m ≤ t0)
+    (hz : eVal cf4 (Nat.pair a t0) = 0) :
+    ∃ t', m ≤ t' ∧ t' ≤ (t0 + 2) ^ (2 ^ (coordDepth cf4 + 1))
+      ∧ eVal cf4 (Nat.pair a t') = 0 := by
+  obtain ⟨S, hdep, hdet, hfalse⟩ := ess_cf4_all_false_headed
+  have hnil : [] ∉ S := by
+    intro hmem
+    obtain ⟨q, hq⟩ := hfalse [] hmem
+    simp at hq
+  obtain ⟨t', ht1, ht2, hz1', -⟩ :=
+    pair_hit_fresh_of_prescribed hdet hdet hdep hdep hnil hnil
+      a m t0 t0 (fun p => pathVal p t0)
+      (pathVal_consistent_point t0 _)
+      (fun p _ => pathVal_le p t0) hm0
+      (fun q _ => rfl) (fun q _ => rfl) hz hz
+  exact ⟨t', ht1, by simpa using ht2, hz1'⟩
+
+theorem singleton_hit_fresh_instance {a m t0 : Nat} (hm0 : m ≤ t0)
+    (hz : eVal (.comp .left (.comp .right .right)) (Nat.pair a t0) = 0) :
+    ∃ t', m ≤ t'
+      ∧ t' ≤ (t0 + 2)
+          ^ (2 ^ (coordDepth (.comp .left (.comp .right .right)) + 1))
+      ∧ eVal (.comp .left (.comp .right .right)) (Nat.pair a t') = 0 := by
+  have hev : ∀ z, eVal (.comp .left (.comp .right .right)) z
+      = pathVal [false, false, true] z := fun z => by simp [eVal, pathVal]
+  have hdet : determinesE (.comp .left (.comp .right .right))
+      [[false, false, true]] := by
+    intro z1 z2 hagree
+    have h := hagree [false, false, true] (by simp)
+    rw [hev z1, hev z2, h]
+  have hdep : ∀ p ∈ [[false, false, true]],
+      depB2 (.comp .left (.comp .right .right)) p = true := by
+    intro p hp
+    simp only [List.mem_singleton] at hp
+    rw [hp]
+    exact depB2_comp_left_comp_right_right
+  have hnil : [] ∉ [[false, false, true]] := by simp
+  have hmatch : ∀ q, (false :: q) ∈ [[false, false, true]] →
+      (fun p => pathVal p t0) q = pathVal q t0 := fun q _ => rfl
+  obtain ⟨t', ht1, ht2, hz1', -⟩ :=
+    pair_hit_fresh_of_prescribed hdet hdet hdep hdep hnil hnil
+      a m t0 t0 (fun p => pathVal p t0)
+      (pathVal_consistent_point t0 _) (fun p _ => pathVal_le p t0) hm0
+      hmatch hmatch hz hz
+  exact ⟨t', ht1, by simpa using ht2, hz1'⟩
+
+#print axioms cf4_hit_fresh_instance
+#print axioms singleton_hit_fresh_instance
+
 end SquaredBoundShadow
