@@ -13429,4 +13429,158 @@ theorem zeroPoint_zero_forces : ∀ (d : Nat) (F : List (List Bool))
 #print axioms zeroPoint_ge_or_zero
 #print axioms zeroPoint_zero_forces
 
+/-! ## Uniform Phi_pair for plain pairs (sqbound_33 S3)
+
+Main theorem: for plain (succ-free straight) `cf1 cf2`,
+given any simultaneous hit `t0 >= m`, there is a
+simultaneous hit `t'` with
+`t' <= (m+2)^(2^D)`, `D = max coordDepth` — bound
+explicit in `(m, codeDepth)` only, no `t0` and no `a`
+dependence (`pair_hit_bound_plain`). Proof: zero-
+coordinate conditions (S1) at `pair a t0`; true-side
+conditions are `a`-fixed, the `[]` condition forces
+`a = t0 = m = 0` (subcase `t' = 0`), and false-side
+conditions are met by `zeroPoint D F m` (S2), whose lower
+bound holds via `zeroPoint_ge_or_zero` +
+`zeroPoint_zero_forces` against the given hit.
+Corollary `hitBound2_pair_plain`: unconditional
+`HitBound2` for plain pairs with
+`Phi(a,m) = (m+2)^(2^D)`. Instance: `plainB_cf4`
+(`cf4` is plain; bound weaker than the sharp sqbound_30
+`(sqrt (sqrt m)+1)^4`, validation only). Succ-containing
+straight codes remain the extension term (sqbound_20
+succ splits), named in the record. -/
+
+theorem pair_hit_bound_plain {cf1 cf2 : OCode}
+    (h1 : plainB cf1 = true) (h2 : plainB cf2 = true) (a m : Nat)
+    (hex : ∃ t0, m ≤ t0 ∧ eVal cf1 (Nat.pair a t0) = 0
+      ∧ eVal cf2 (Nat.pair a t0) = 0) :
+    ∃ t', m ≤ t'
+      ∧ t' ≤ (m + 2) ^ (2 ^ (max (coordDepth cf1) (coordDepth cf2)))
+      ∧ eVal cf1 (Nat.pair a t') = 0
+      ∧ eVal cf2 (Nat.pair a t') = 0 := by
+  obtain ⟨t0, hm0, hz1, hz2⟩ := hex
+  have hZ1 : ∀ p ∈ zeroCoords cf1, pathVal p (Nat.pair a t0) = 0 :=
+    (eVal_eq_zero_iff_zeroCoords cf1 h1 _).mp hz1
+  have hZ2 : ∀ p ∈ zeroCoords cf2, pathVal p (Nat.pair a t0) = 0 :=
+    (eVal_eq_zero_iff_zeroCoords cf2 h2 _).mp hz2
+  set Z := zeroCoords cf1 ++ zeroCoords cf2 with hZdef
+  have hZ : ∀ p ∈ Z, pathVal p (Nat.pair a t0) = 0 := by
+    intro p hp
+    rw [hZdef] at hp
+    cases List.mem_append.mp hp with
+    | inl hp => exact hZ1 p hp
+    | inr hp => exact hZ2 p hp
+  by_cases hnilZ : [] ∈ Z
+  · have hpair0 : Nat.pair a t0 = 0 := by
+      have h := hZ [] hnilZ
+      simpa [pathVal] using h
+    obtain ⟨ha0, ht00⟩ := pair_eq_zero_iff.mp hpair0
+    have hm00 : m = 0 := by omega
+    refine ⟨0, by omega, Nat.zero_le _, ?_, ?_⟩
+    · apply (eVal_eq_zero_iff_zeroCoords cf1 h1 _).mpr
+      intro p _
+      have h00 : Nat.pair (0 : Nat) 0 = 0 := rfl
+      rw [ha0, ht00, h00]
+      exact pathVal_zero p 0
+    · apply (eVal_eq_zero_iff_zeroCoords cf2 h2 _).mpr
+      intro p _
+      have h00 : Nat.pair (0 : Nat) 0 = 0 := rfl
+      rw [ha0, ht00, h00]
+      exact pathVal_zero p 0
+  · set F := Z.filterMap (fun p => match p with
+      | false :: q => some q
+      | _ => none) with hFdef
+    set D := max (coordDepth cf1) (coordDepth cf2) with hDdef
+    have hFcond : ∀ q ∈ F, q.length ≤ D → pathVal q t0 = 0 := by
+      intro q hq _
+      rw [hFdef] at hq
+      obtain ⟨p, hpZ, hpeq⟩ := List.mem_filterMap.mp hq
+      cases p with
+      | nil => simp at hpeq
+      | cons b p' =>
+        cases b with
+        | true => simp at hpeq
+        | false =>
+          obtain rfl : p' = q := Option.some.inj hpeq
+          have h := hZ (false :: q) hpZ
+          rwa [pathVal_false_cons_pair] at h
+    have hhit1 : eVal cf1 (Nat.pair a (zeroPoint D F m)) = 0 := by
+      apply (eVal_eq_zero_iff_zeroCoords cf1 h1 _).mpr
+      intro p hp
+      have hpZ : p ∈ Z := List.mem_append_left _ hp
+      cases p with
+      | nil =>
+        exact absurd hpZ hnilZ
+      | cons b q =>
+        cases b with
+        | true =>
+          rw [pathVal_true_cons_pair]
+          have h := hZ (true :: q) hpZ
+          rwa [pathVal_true_cons_pair] at h
+        | false =>
+          rw [pathVal_false_cons_pair]
+          apply zeroPoint_spec
+          · exact List.mem_filterMap.mpr ⟨false :: q, hpZ, rfl⟩
+          · have hlen := zeroCoords_length_le cf1 (false :: q) hp
+            simp only [List.length_cons] at hlen
+            simp only [hDdef]
+            omega
+    have hhit2 : eVal cf2 (Nat.pair a (zeroPoint D F m)) = 0 := by
+      apply (eVal_eq_zero_iff_zeroCoords cf2 h2 _).mpr
+      intro p hp
+      have hpZ : p ∈ Z := List.mem_append_right _ hp
+      cases p with
+      | nil =>
+        exact absurd hpZ hnilZ
+      | cons b q =>
+        cases b with
+        | true =>
+          rw [pathVal_true_cons_pair]
+          have h := hZ (true :: q) hpZ
+          rwa [pathVal_true_cons_pair] at h
+        | false =>
+          rw [pathVal_false_cons_pair]
+          apply zeroPoint_spec
+          · exact List.mem_filterMap.mpr ⟨false :: q, hpZ, rfl⟩
+          · have hlen := zeroCoords_length_le cf2 (false :: q) hp
+            simp only [List.length_cons] at hlen
+            simp only [hDdef]
+            omega
+    have hmle : m ≤ zeroPoint D F m := by
+      cases zeroPoint_ge_or_zero D F m with
+      | inl h => exact h
+      | inr hz0 =>
+        cases zeroPoint_zero_forces D F m t0 hz0 hFcond with
+        | inl hm00 => omega
+        | inr ht00 => omega
+    have hbound : zeroPoint D F m
+        ≤ (m + 2) ^ (2 ^ (max (coordDepth cf1) (coordDepth cf2))) := by
+      have h := zeroPoint_bound D F m
+      simp only [hDdef] at h ⊢
+      omega
+    exact ⟨zeroPoint D F m, hmle, hbound, hhit1, hhit2⟩
+
+theorem hitBound2_pair_plain {cf1 cf2 : OCode}
+    (h1 : plainB cf1 = true) (h2 : plainB cf2 = true) :
+    HitBound2 (fun a t => eVal (.pair cf1 cf2) (Nat.pair a t) = 0)
+      (fun _ m => (m + 2) ^ (2 ^ (max (coordDepth cf1) (coordDepth cf2)))) := by
+  intro a m hex
+  obtain ⟨t0, hm0, hz⟩ := hex
+  have hz' : eVal cf1 (Nat.pair a t0) = 0
+      ∧ eVal cf2 (Nat.pair a t0) = 0 := by
+    have h := hz
+    simp only [eVal] at h
+    exact pair_eq_zero_iff.mp h
+  obtain ⟨t', ht1, ht2, h1', h2'⟩ :=
+    pair_hit_bound_plain h1 h2 a m ⟨t0, hm0, hz'.1, hz'.2⟩
+  refine ⟨t', ht1, ht2, ?_⟩
+  simp only [eVal]
+  exact pair_eq_zero_iff.mpr ⟨h1', h2'⟩
+
+theorem plainB_cf4 : plainB cf4 = true := by decide
+
+#print axioms pair_hit_bound_plain
+#print axioms hitBound2_pair_plain
+
 end SquaredBoundShadow
