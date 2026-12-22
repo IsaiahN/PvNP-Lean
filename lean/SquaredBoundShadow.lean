@@ -6350,6 +6350,405 @@ theorem rfind'_prec_cf_query_empty (cf : OCode) (b q a2 s f : Nat)
 #print axioms prec_cf_query_empty
 #print axioms rfind'_prec_cf_query_empty
 
+/-! ## Clock-unit gap for depth-1 and cf4 families (sqbound_16)
+
+At clock representations the proved depth-1 searches
+(`empty_rfind_comp_right_steps`, queries `<= 3*sqrt m + 3`) and
+the cf4 search (`empty_rfind_cf4_eval`, queries
+`(V-m+1)*(L+1)` with `V <= (sqrt (sqrt m)+1)^4`) stay strictly
+below the gadget values `M(M+1)/2+1` (sq1) resp.
+`(M-1)M/2+1` (sq0) at `k = M+2`, for the explicit families
+below (input `pair 1 m`, `m >= 4` resp. `m >= 64`; fuel guards
+discharged at fuel `k^2`). This is GAP-PERSISTS for these
+families, not a general `Φ < gadget` bound: the candidate
+bound `(sqrt m + D + sqrt k + 2)^(2^D)` still crosses gadget
+scale at depth `>= 2` (`candidate_pair_bound_ge_k_sq`), and no
+general `Φ_pair` is proved. The cf4 steps bound used here,
+`(sqrt (sqrt m)+1)^4 <= 16*sqrt k` whenever `m*m <= k`
+(clock representations have `m*m <= pair 1 m <= k`), is tighter
+in clock units than the candidate `(sqrt k + 2)^4` because
+`m <= sqrt k` at clock reps, not `m <= k`. -/
+
+theorem pair_one_le_bound16 (j : Nat) : Nat.pair 1 j ≤ j * j + j + 2 := by
+  rw [pair_eq]
+  split_ifs with h
+  · omega
+  · omega
+
+theorem pair_one_eq {m : Nat} (hm : 2 ≤ m) : Nat.pair 1 m = m * m + 1 := by
+  rw [pair_eq]
+  simp [show 1 < m by omega]
+
+theorem depth1_queries_lt_gadget_sq1 (k : Nat) (hk : 9 ≤ k) :
+    3 * Nat.sqrt k + 3 < (k - 2) * (k - 1) / 2 + 1 := by
+  obtain ⟨M, rfl⟩ : ∃ M, k = M + 2 := ⟨k - 2, by omega⟩
+  have hM : 7 ≤ M := by omega
+  have h2sqrt : 2 * Nat.sqrt (M + 2) ≤ M + 2 := by
+    have h2 : 2 ≤ Nat.sqrt (M + 2) := Nat.le_sqrt.mpr (by omega)
+    have hsq := Nat.sqrt_le' (M + 2)
+    rw [pow_two] at hsq
+    exact le_trans (Nat.mul_le_mul_right _ h2) hsq
+  have h7M : 7 * M ≤ M * M := Nat.mul_le_mul_right M hM
+  simp only [show M + 2 - 2 = M by omega, show M + 2 - 1 = M + 1 by omega]
+  have key : 2 * (3 * Nat.sqrt (M + 2) + 3) ≤ M * (M + 1) := by
+    nlinarith [h2sqrt, h7M, hM]
+  omega
+
+theorem depth1_queries_lt_gadget_sq0 (k : Nat) (hk : 9 ≤ k) :
+    3 * Nat.sqrt k + 3 < (k - 3) * (k - 2) / 2 + 1 := by
+  obtain ⟨M, rfl⟩ : ∃ M, k = M + 3 := ⟨k - 3, by omega⟩
+  have hM : 6 ≤ M := by omega
+  have h2sqrt : 2 * Nat.sqrt (M + 3) ≤ M + 3 := by
+    have h2 : 2 ≤ Nat.sqrt (M + 3) := Nat.le_sqrt.mpr (by omega)
+    have hsq := Nat.sqrt_le' (M + 3)
+    rw [pow_two] at hsq
+    exact le_trans (Nat.mul_le_mul_right _ h2) hsq
+  have h6M : 6 * M ≤ M * M := Nat.mul_le_mul_right M hM
+  simp only [show M + 3 - 3 = M by omega, show M + 3 - 2 = M + 1 by omega]
+  have key : 2 * (3 * Nat.sqrt (M + 3) + 3) ≤ M * (M + 1) := by
+    nlinarith [h2sqrt, h6M, hM]
+  omega
+
+theorem sixteen_sqrt_mul_lt_gadget_sq1 (k : Nat) (hk : 4096 ≤ k) :
+    16 * Nat.sqrt k * k < (k - 2) * (k - 1) + 2 := by
+  obtain ⟨M, rfl⟩ : ∃ M, k = M + 2 := ⟨k - 2, by omega⟩
+  have hM : 4094 ≤ M := by omega
+  have h64 : 64 ≤ Nat.sqrt (M + 2) := Nat.le_sqrt.mpr (by omega)
+  have hle : 64 * Nat.sqrt (M + 2) ≤ M + 2 := by
+    have hsq := Nat.sqrt_le' (M + 2)
+    rw [pow_two] at hsq
+    exact le_trans (Nat.mul_le_mul_right _ h64) hsq
+  have hprod := Nat.mul_le_mul_left (M + 2) hle
+  simp only [show M + 2 - 2 = M by omega, show M + 2 - 1 = M + 1 by omega]
+  nlinarith [hprod, hM]
+
+theorem sixteen_sqrt_mul_lt_gadget_sq0 (k : Nat) (hk : 4096 ≤ k) :
+    16 * Nat.sqrt k * k < (k - 3) * (k - 2) + 2 := by
+  obtain ⟨M, rfl⟩ : ∃ M, k = M + 3 := ⟨k - 3, by omega⟩
+  have hM : 4093 ≤ M := by omega
+  have h64 : 64 ≤ Nat.sqrt (M + 3) := Nat.le_sqrt.mpr (by omega)
+  have hle : 64 * Nat.sqrt (M + 3) ≤ M + 3 := by
+    have hsq := Nat.sqrt_le' (M + 3)
+    rw [pow_two] at hsq
+    exact le_trans (Nat.mul_le_mul_right _ h64) hsq
+  have hprod := Nat.mul_le_mul_left (M + 3) hle
+  simp only [show M + 3 - 3 = M by omega, show M + 3 - 2 = M + 1 by omega]
+  nlinarith [hprod, hM]
+
+/-- cf4 steps in clock units: if `m*m <= k` then
+`(sqrt (sqrt m)+1)^4 <= 16*sqrt k`. -/
+theorem cf4_steps_le_sqrt (k m : Nat) (hm1 : 1 ≤ m) (hm : m * m ≤ k) :
+    (Nat.sqrt (Nat.sqrt m) + 1) ^ 4 ≤ 16 * Nat.sqrt k := by
+  have h1m : 1 ≤ Nat.sqrt m := Nat.le_sqrt.mpr (by omega)
+  have hr1 : 1 ≤ Nat.sqrt (Nat.sqrt m) := Nat.le_sqrt.mpr (by omega)
+  have hrr : Nat.sqrt (Nat.sqrt m) * Nat.sqrt (Nat.sqrt m) ≤ Nat.sqrt m := by
+    have h := Nat.sqrt_le' (Nat.sqrt m)
+    rwa [pow_two] at h
+  have hmk : m ≤ Nat.sqrt k := Nat.le_sqrt.mpr hm
+  have hsqm : Nat.sqrt m * Nat.sqrt m ≤ m := by
+    have h := Nat.sqrt_le' m
+    rwa [pow_two] at h
+  have hr4 : (Nat.sqrt (Nat.sqrt m) * Nat.sqrt (Nat.sqrt m))
+      * (Nat.sqrt (Nat.sqrt m) * Nat.sqrt (Nat.sqrt m)) ≤ Nat.sqrt k :=
+    le_trans (Nat.mul_le_mul hrr hrr) (le_trans hsqm hmk)
+  calc (Nat.sqrt (Nat.sqrt m) + 1) ^ 4
+      ≤ (2 * Nat.sqrt (Nat.sqrt m)) ^ 4 :=
+        Nat.pow_le_pow_left (by omega) 4
+    _ = 16 * ((Nat.sqrt (Nat.sqrt m) * Nat.sqrt (Nat.sqrt m))
+        * (Nat.sqrt (Nat.sqrt m) * Nat.sqrt (Nat.sqrt m))) := by ring
+    _ ≤ 16 * Nat.sqrt k := Nat.mul_le_mul_left 16 hr4
+
+theorem cf4_queries_lt_gadget_sq1 (k m L V : Nat) (hk : 4096 ≤ k)
+    (hm1 : 1 ≤ m) (hmV : m ≤ V) (hm : m * m ≤ k) (hL : 2 * (L + 1) ≤ k)
+    (hV : V ≤ (Nat.sqrt (Nat.sqrt m) + 1) ^ 4) :
+    (V - m + 1) * (L + 1) < (k - 2) * (k - 1) / 2 + 1 := by
+  have hV16 := le_trans hV (cf4_steps_le_sqrt k m hm1 hm)
+  have h1 : (V - m + 1) * (L + 1) ≤ V * (L + 1) :=
+    Nat.mul_le_mul_right _ (by omega)
+  have h3 : 2 * (V * (L + 1)) ≤ 16 * Nat.sqrt k * k := by
+    calc 2 * (V * (L + 1)) = V * (2 * (L + 1)) := by ring
+      _ ≤ (16 * Nat.sqrt k) * k := Nat.mul_le_mul hV16 hL
+  have h4 := sixteen_sqrt_mul_lt_gadget_sq1 k hk
+  have hev : ∃ t, (k - 2) * (k - 1) = 2 * t := by
+    obtain ⟨t, ht⟩ := Nat.even_mul_succ_self (k - 2)
+    refine ⟨t, ?_⟩
+    rw [show (k - 2) * (k - 1) = (k - 2) * ((k - 2) + 1) by congr 1; omega, ht]
+    ring
+  obtain ⟨t, ht⟩ := hev
+  omega
+
+theorem cf4_queries_lt_gadget_sq0 (k m L V : Nat) (hk : 4096 ≤ k)
+    (hm1 : 1 ≤ m) (hmV : m ≤ V) (hm : m * m ≤ k) (hL : 2 * (L + 1) ≤ k)
+    (hV : V ≤ (Nat.sqrt (Nat.sqrt m) + 1) ^ 4) :
+    (V - m + 1) * (L + 1) < (k - 3) * (k - 2) / 2 + 1 := by
+  have hV16 := le_trans hV (cf4_steps_le_sqrt k m hm1 hm)
+  have h1 : (V - m + 1) * (L + 1) ≤ V * (L + 1) :=
+    Nat.mul_le_mul_right _ (by omega)
+  have h3 : 2 * (V * (L + 1)) ≤ 16 * Nat.sqrt k * k := by
+    calc 2 * (V * (L + 1)) = V * (2 * (L + 1)) := by ring
+      _ ≤ (16 * Nat.sqrt k) * k := Nat.mul_le_mul hV16 hL
+  have h4 := sixteen_sqrt_mul_lt_gadget_sq0 k hk
+  have hev : ∃ t, (k - 3) * (k - 2) = 2 * t := by
+    obtain ⟨t, ht⟩ := Nat.even_mul_succ_self (k - 3)
+    refine ⟨t, ?_⟩
+    rw [show (k - 3) * (k - 2) = (k - 3) * ((k - 3) + 1) by congr 1; omega, ht]
+    ring
+  obtain ⟨t, ht⟩ := hev
+  omega
+
+/-- Depth-1 right family at `clockSq1`, `m >= 4`: empty queries
+`<= 3*sqrt m + 3`, strictly below the sq1 gadget value at
+`k = m*m+7`. -/
+theorem depth1_right_sq1_gap (m : Nat) (hm : 4 ≤ m) :
+    ∃ q, tmCost (fun _ => false) ((m * m + 7) ^ 2)
+        (.rfind' (.comp .right (.rfind' .query))) (Nat.pair 1 m)
+        = ((m * m + 7) ^ 2, q)
+      ∧ q < (m * m + 5) * (m * m + 6) / 2 + 1
+      ∧ clockSq1 (.rfind' (.comp .right (.rfind' .query)), Nat.pair 1 m)
+        = (m * m + 7) ^ 2 := by
+  have h2sqrt : 2 * Nat.sqrt m ≤ m := by
+    have h2 : 2 ≤ Nat.sqrt m := Nat.le_sqrt.mpr (by omega)
+    have hsq := Nat.sqrt_le' m
+    rw [pow_two] at hsq
+    exact le_trans (Nat.mul_le_mul_right _ h2) hsq
+  have hguard : ∀ j, m ≤ j → j ≤ m + 3 * Nat.sqrt m + 2 →
+      Nat.pair 1 j ≤ (m * m + 7) ^ 2 - (j - m) - 1
+        ∧ j ≤ (m * m + 7) ^ 2 - (j - m) - 1 := by
+    intro j hj1 hj2
+    have hj3 : j ≤ 3 * m := by omega
+    have hpair := pair_one_le_bound16 j
+    have hkey : j * j + j + 2 + (j - m) + 1 ≤ (m * m + 7) ^ 2 := by
+      have hjj9 : j * j ≤ 9 * (m * m) := by
+        calc j * j ≤ (3 * m) * (3 * m) := Nat.mul_le_mul hj3 hj3
+          _ = 9 * (m * m) := by ring
+      have hjm : j - m ≤ 2 * m := by omega
+      have hm16 : 16 ≤ m * m := by
+        have h := Nat.mul_le_mul hm hm
+        omega
+      have hm4 : 16 * (m * m) ≤ (m * m) * (m * m) :=
+        Nat.mul_le_mul_right _ hm16
+      have hm2 : 4 * m ≤ m * m := Nat.mul_le_mul_right m hm
+      nlinarith [hjj9, hj3, hjm, hm4, hm2, hm]
+    constructor <;> omega
+  obtain ⟨V, heval, hqle⟩ :=
+    empty_rfind_comp_right_steps m ((m * m + 7) ^ 2) hguard
+  have hclock : clockSq1
+      (.rfind' (.comp .right (.rfind' .query)), Nat.pair 1 m)
+      = (m * m + 7) ^ 2 := by
+    show (codeSize (.rfind' (.comp .right (.rfind' .query)))
+      + Nat.pair 1 m + 1) ^ 2 = (m * m + 7) ^ 2
+    rw [pair_one_eq (by omega : 2 ≤ m)]
+    congr 1
+    simp [codeSize] <;> ring
+  refine ⟨V - m + 1, by simp [tmCost, heval], ?_, hclock⟩
+  have hmle : m ≤ m * m + 7 := by
+    have h4m : 4 * m ≤ m * m := Nat.mul_le_mul_right m hm
+    omega
+  have hsqrtle := Nat.sqrt_le_sqrt hmle
+  have hgad := depth1_queries_lt_gadget_sq1 (m * m + 7) (by
+    have hmm : 16 ≤ m * m := by have h := Nat.mul_le_mul hm hm; omega
+    omega)
+  rw [show m * m + 7 - 2 = m * m + 5 by omega,
+    show m * m + 7 - 1 = m * m + 6 by omega] at hgad
+  omega
+
+/-- Depth-1 right family at `clockSq0`, `m >= 4`: empty queries
+strictly below the sq0 gadget value at `k = m*m+6`. -/
+theorem depth1_right_sq0_gap (m : Nat) (hm : 4 ≤ m) :
+    ∃ q, tmCost (fun _ => false) ((m * m + 6) ^ 2)
+        (.rfind' (.comp .right (.rfind' .query))) (Nat.pair 1 m)
+        = ((m * m + 6) ^ 2, q)
+      ∧ q < (m * m + 3) * (m * m + 4) / 2 + 1
+      ∧ clockSq0 (.rfind' (.comp .right (.rfind' .query)), Nat.pair 1 m)
+        = (m * m + 6) ^ 2 := by
+  have h2sqrt : 2 * Nat.sqrt m ≤ m := by
+    have h2 : 2 ≤ Nat.sqrt m := Nat.le_sqrt.mpr (by omega)
+    have hsq := Nat.sqrt_le' m
+    rw [pow_two] at hsq
+    exact le_trans (Nat.mul_le_mul_right _ h2) hsq
+  have hguard : ∀ j, m ≤ j → j ≤ m + 3 * Nat.sqrt m + 2 →
+      Nat.pair 1 j ≤ (m * m + 6) ^ 2 - (j - m) - 1
+        ∧ j ≤ (m * m + 6) ^ 2 - (j - m) - 1 := by
+    intro j hj1 hj2
+    have hj3 : j ≤ 3 * m := by omega
+    have hpair := pair_one_le_bound16 j
+    have hkey : j * j + j + 2 + (j - m) + 1 ≤ (m * m + 6) ^ 2 := by
+      have hjj9 : j * j ≤ 9 * (m * m) := by
+        calc j * j ≤ (3 * m) * (3 * m) := Nat.mul_le_mul hj3 hj3
+          _ = 9 * (m * m) := by ring
+      have hjm : j - m ≤ 2 * m := by omega
+      have hm16 : 16 ≤ m * m := by
+        have h := Nat.mul_le_mul hm hm
+        omega
+      have hm4 : 16 * (m * m) ≤ (m * m) * (m * m) :=
+        Nat.mul_le_mul_right _ hm16
+      have hm2 : 4 * m ≤ m * m := Nat.mul_le_mul_right m hm
+      nlinarith [hjj9, hj3, hjm, hm4, hm2, hm]
+    constructor <;> omega
+  obtain ⟨V, heval, hqle⟩ :=
+    empty_rfind_comp_right_steps m ((m * m + 6) ^ 2) hguard
+  have hclock : clockSq0
+      (.rfind' (.comp .right (.rfind' .query)), Nat.pair 1 m)
+      = (m * m + 6) ^ 2 := by
+    show (codeSize (.rfind' (.comp .right (.rfind' .query)))
+      + Nat.pair 1 m) ^ 2 = (m * m + 6) ^ 2
+    rw [pair_one_eq (by omega : 2 ≤ m)]
+    congr 1
+    simp [codeSize] <;> ring
+  refine ⟨V - m + 1, by simp [tmCost, heval], ?_, hclock⟩
+  have hmle : m ≤ m * m + 6 := by
+    have h4m : 4 * m ≤ m * m := Nat.mul_le_mul_right m hm
+    omega
+  have hsqrtle := Nat.sqrt_le_sqrt hmle
+  have hgad := depth1_queries_lt_gadget_sq0 (m * m + 6) (by
+    have hmm : 16 ≤ m * m := by have h := Nat.mul_le_mul hm hm; omega
+    omega)
+  rw [show m * m + 6 - 3 = m * m + 3 by omega,
+    show m * m + 6 - 2 = m * m + 4 by omega] at hgad
+  omega
+
+/-- cf4 family at `clockSq1` with `L = m`, `m >= 64`: empty
+queries `(V-m+1)*(m+1)` strictly below the sq1 gadget value at
+`k = m*m+2*m+14` (fuel guards discharged at fuel `k^2`). -/
+theorem cf4_sq1_gap (m : Nat) (hm : 64 ≤ m) :
+    ∃ q, tmCost (fun _ => false) ((m * m + 2 * m + 14) ^ 2)
+        (.rfind' (.pair cf4 (queryTree m))) (Nat.pair 1 m)
+        = ((m * m + 2 * m + 14) ^ 2, q)
+      ∧ q < (m * m + 2 * m + 12) * (m * m + 2 * m + 13) / 2 + 1
+      ∧ clockSq1 (.rfind' (.pair cf4 (queryTree m)), Nat.pair 1 m)
+        = (m * m + 2 * m + 14) ^ 2 := by
+  obtain ⟨V, hmV, hVle, hV1, hV2, hfirst⟩ := exists_first_fourth_power m
+  have hr1 : 1 ≤ Nat.sqrt (Nat.sqrt m) := by
+    have h1m : 1 ≤ Nat.sqrt m := Nat.le_sqrt.mpr (by omega)
+    exact Nat.le_sqrt.mpr (by omega)
+  have hrr : Nat.sqrt (Nat.sqrt m) * Nat.sqrt (Nat.sqrt m) ≤ Nat.sqrt m := by
+    have h := Nat.sqrt_le' (Nat.sqrt m)
+    rwa [pow_two] at h
+  have hsqm : Nat.sqrt m * Nat.sqrt m ≤ m := by
+    have h := Nat.sqrt_le' m
+    rwa [pow_two] at h
+  have hr16 : (Nat.sqrt (Nat.sqrt m) + 1) ^ 4 ≤ 16 * m := by
+    calc (Nat.sqrt (Nat.sqrt m) + 1) ^ 4
+        ≤ (2 * Nat.sqrt (Nat.sqrt m)) ^ 4 :=
+          Nat.pow_le_pow_left (by omega) 4
+      _ = 16 * ((Nat.sqrt (Nat.sqrt m) * Nat.sqrt (Nat.sqrt m))
+          * (Nat.sqrt (Nat.sqrt m) * Nat.sqrt (Nat.sqrt m))) := by ring
+      _ ≤ 16 * m := Nat.mul_le_mul_left 16
+          (le_trans (Nat.mul_le_mul hrr hrr) hsqm)
+  have hguard : ∀ j, m ≤ j → j ≤ V →
+      Nat.pair 1 j ≤ (m * m + 2 * m + 14) ^ 2 - (j - m) - 1 := by
+    intro j hj1 hj2
+    have hj16 : j ≤ 16 * m := le_trans hj2 (le_trans hVle hr16)
+    have hpair := pair_one_le_bound16 j
+    have h256 : 256 ≤ m * m := by have h := Nat.mul_le_mul hm hm; omega
+    have hm4 : 256 * (m * m) ≤ (m * m) * (m * m) :=
+      Nat.mul_le_mul_right _ h256
+    have hkey : j * j + j + 2 + (j - m) + 1
+        ≤ (m * m + 2 * m + 14) ^ 2 := by
+      have hjj256 : j * j ≤ 256 * (m * m) := by
+        calc j * j ≤ (16 * m) * (16 * m) := Nat.mul_le_mul hj16 hj16
+          _ = 256 * (m * m) := by ring
+      have hjm : j - m ≤ 15 * m := by omega
+      nlinarith [hjj256, hj16, hjm, hm4, hm]
+    omega
+  have heval := empty_rfind_cf4_eval 1 m V (V - m) m
+    ((m * m + 2 * m + 14) ^ 2) (by omega)
+    (by
+      have hpos : 0 < (m * m + 2 * m + 14) ^ 2 := by positivity
+      omega)
+    hV1 hV2 hfirst hguard
+  have hsize : codeSize (.rfind' (.pair cf4 (queryTree m))) = 2 * m + 12 := by
+    simp [codeSize, cf4, queryTree_size] <;> ring
+  have hclock : clockSq1 (.rfind' (.pair cf4 (queryTree m)), Nat.pair 1 m)
+      = (m * m + 2 * m + 14) ^ 2 := by
+    show (codeSize (.rfind' (.pair cf4 (queryTree m)))
+      + Nat.pair 1 m + 1) ^ 2 = (m * m + 2 * m + 14) ^ 2
+    rw [hsize, pair_one_eq (by omega : 2 ≤ m)]
+    congr 1
+    ring
+  refine ⟨(V - m + 1) * (m + 1), by simp [tmCost, heval], ?_, hclock⟩
+  have hgad := cf4_queries_lt_gadget_sq1 (m * m + 2 * m + 14) m m V (by
+    have hmm : 4096 ≤ m * m := by have h := Nat.mul_le_mul hm hm; omega
+    omega) (by omega) (by omega) (by omega) (by omega) hVle
+  rw [show m * m + 2 * m + 14 - 2 = m * m + 2 * m + 12 by omega,
+    show m * m + 2 * m + 14 - 1 = m * m + 2 * m + 13 by omega] at hgad
+  exact hgad
+
+/-- cf4 family at `clockSq0` with `L = m`, `m >= 64`: empty
+queries strictly below the sq0 gadget value at
+`k = m*m+2*m+13`. -/
+theorem cf4_sq0_gap (m : Nat) (hm : 64 ≤ m) :
+    ∃ q, tmCost (fun _ => false) ((m * m + 2 * m + 13) ^ 2)
+        (.rfind' (.pair cf4 (queryTree m))) (Nat.pair 1 m)
+        = ((m * m + 2 * m + 13) ^ 2, q)
+      ∧ q < (m * m + 2 * m + 10) * (m * m + 2 * m + 11) / 2 + 1
+      ∧ clockSq0 (.rfind' (.pair cf4 (queryTree m)), Nat.pair 1 m)
+        = (m * m + 2 * m + 13) ^ 2 := by
+  obtain ⟨V, hmV, hVle, hV1, hV2, hfirst⟩ := exists_first_fourth_power m
+  have hr1 : 1 ≤ Nat.sqrt (Nat.sqrt m) := by
+    have h1m : 1 ≤ Nat.sqrt m := Nat.le_sqrt.mpr (by omega)
+    exact Nat.le_sqrt.mpr (by omega)
+  have hrr : Nat.sqrt (Nat.sqrt m) * Nat.sqrt (Nat.sqrt m) ≤ Nat.sqrt m := by
+    have h := Nat.sqrt_le' (Nat.sqrt m)
+    rwa [pow_two] at h
+  have hsqm : Nat.sqrt m * Nat.sqrt m ≤ m := by
+    have h := Nat.sqrt_le' m
+    rwa [pow_two] at h
+  have hr16 : (Nat.sqrt (Nat.sqrt m) + 1) ^ 4 ≤ 16 * m := by
+    calc (Nat.sqrt (Nat.sqrt m) + 1) ^ 4
+        ≤ (2 * Nat.sqrt (Nat.sqrt m)) ^ 4 :=
+          Nat.pow_le_pow_left (by omega) 4
+      _ = 16 * ((Nat.sqrt (Nat.sqrt m) * Nat.sqrt (Nat.sqrt m))
+          * (Nat.sqrt (Nat.sqrt m) * Nat.sqrt (Nat.sqrt m))) := by ring
+      _ ≤ 16 * m := Nat.mul_le_mul_left 16
+          (le_trans (Nat.mul_le_mul hrr hrr) hsqm)
+  have hguard : ∀ j, m ≤ j → j ≤ V →
+      Nat.pair 1 j ≤ (m * m + 2 * m + 13) ^ 2 - (j - m) - 1 := by
+    intro j hj1 hj2
+    have hj16 : j ≤ 16 * m := le_trans hj2 (le_trans hVle hr16)
+    have hpair := pair_one_le_bound16 j
+    have h256 : 256 ≤ m * m := by have h := Nat.mul_le_mul hm hm; omega
+    have hm4 : 256 * (m * m) ≤ (m * m) * (m * m) :=
+      Nat.mul_le_mul_right _ h256
+    have hkey : j * j + j + 2 + (j - m) + 1
+        ≤ (m * m + 2 * m + 13) ^ 2 := by
+      have hjj256 : j * j ≤ 256 * (m * m) := by
+        calc j * j ≤ (16 * m) * (16 * m) := Nat.mul_le_mul hj16 hj16
+          _ = 256 * (m * m) := by ring
+      have hjm : j - m ≤ 15 * m := by omega
+      nlinarith [hjj256, hj16, hjm, hm4, hm]
+    omega
+  have heval := empty_rfind_cf4_eval 1 m V (V - m) m
+    ((m * m + 2 * m + 13) ^ 2) (by omega)
+    (by
+      have hpos : 0 < (m * m + 2 * m + 13) ^ 2 := by positivity
+      omega)
+    hV1 hV2 hfirst hguard
+  have hsize : codeSize (.rfind' (.pair cf4 (queryTree m))) = 2 * m + 12 := by
+    simp [codeSize, cf4, queryTree_size] <;> ring
+  have hclock : clockSq0 (.rfind' (.pair cf4 (queryTree m)), Nat.pair 1 m)
+      = (m * m + 2 * m + 13) ^ 2 := by
+    show (codeSize (.rfind' (.pair cf4 (queryTree m)))
+      + Nat.pair 1 m) ^ 2 = (m * m + 2 * m + 13) ^ 2
+    rw [hsize, pair_one_eq (by omega : 2 ≤ m)]
+    congr 1
+    ring
+  refine ⟨(V - m + 1) * (m + 1), by simp [tmCost, heval], ?_, hclock⟩
+  have hgad := cf4_queries_lt_gadget_sq0 (m * m + 2 * m + 13) m m V (by
+    have hmm : 4096 ≤ m * m := by have h := Nat.mul_le_mul hm hm; omega
+    omega) (by omega) (by omega) (by omega) (by omega) hVle
+  rw [show m * m + 2 * m + 13 - 3 = m * m + 2 * m + 10 by omega,
+    show m * m + 2 * m + 13 - 2 = m * m + 2 * m + 11 by omega] at hgad
+  exact hgad
+
+#print axioms cf4_steps_le_sqrt
+#print axioms cf4_queries_lt_gadget_sq1
+#print axioms cf4_queries_lt_gadget_sq0
+#print axioms depth1_right_sq1_gap
+#print axioms depth1_right_sq0_gap
+#print axioms cf4_sq1_gap
+#print axioms cf4_sq0_gap
+
 #print axioms query_bound
 #print axioms tmCost_query_bound
 #print axioms conjBound_false_sq1
