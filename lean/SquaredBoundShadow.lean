@@ -12786,4 +12786,63 @@ theorem exists_least_presAdm {cf1 cf2 : OCode} {a m D t0 : Nat}
 #print axioms exists_least_presAdm
 #print axioms presMeasure_le_of_point
 
+/-! ## Phi_pair from the least prescription (sqbound_32 S2)
+
+Composition of S1 with `buildCoord_add_one_le`: the least
+admissible prescription `phi*` (depth
+`D = max coordDepth + 1`) rebuilds to a simultaneous hit
+`t' = buildCoord D phi*` with `m <= t'`, all prescribed
+values `<= B* := presMeasure D phi*` (S1
+`le_presMeasure_of_mem` via `mem_pathsLE`), hence
+`t' <= (B*+2)^(2^D)`; and `B* <= (pathsLE D).length * t0`
+for the given hit `t0` (minimality vs `pathVal . t0`).
+So `Phi_pair(cf1,cf2,a,m) <= ((pathsLE D).length*t0+2)^(2^D)`
+whenever a simultaneous hit `t0 >= m` exists — explicit
+in `(code, t0)`, with the `(a,m,code)`-uniform bound on
+`t0`/`B*` as the remaining exact term (D4). Disjoint
+systems have no `t0`, hence no admissible prescription:
+the `none` min-form (sqbound_21/30) is the complementary
+case. -/
+
+theorem pair_hit_least_prescription {cf1 cf2 : OCode} {a m t0 : Nat}
+    (hm : m ≤ t0)
+    (hz1 : eVal cf1 (Nat.pair a t0) = 0)
+    (hz2 : eVal cf2 (Nat.pair a t0) = 0) :
+    ∃ (t' : Nat) (phi : List Bool → Nat),
+      presAdm cf1 cf2 a m (max (coordDepth cf1) (coordDepth cf2) + 1) phi
+      ∧ (∀ phi', presAdm cf1 cf2 a m
+          (max (coordDepth cf1) (coordDepth cf2) + 1) phi' →
+        presMeasure (max (coordDepth cf1) (coordDepth cf2) + 1) phi
+          ≤ presMeasure (max (coordDepth cf1) (coordDepth cf2) + 1) phi')
+      ∧ t' = buildCoord (max (coordDepth cf1) (coordDepth cf2) + 1) phi
+      ∧ m ≤ t'
+      ∧ t' ≤ ((pathsLE (max (coordDepth cf1) (coordDepth cf2) + 1)).length
+          * t0 + 2)
+        ^ (2 ^ (max (coordDepth cf1) (coordDepth cf2) + 1))
+      ∧ eVal cf1 (Nat.pair a t') = 0
+      ∧ eVal cf2 (Nat.pair a t') = 0 := by
+  set D := max (coordDepth cf1) (coordDepth cf2) + 1 with hDdef
+  obtain ⟨phi, hadm, hmin⟩ := exists_least_presAdm hm hz1 hz2 (D := D)
+  have hbuild : buildCoord D (fun p => pathVal p t0) = t0 := by
+    have h := buildCoord_spec D (fun p => pathVal p t0)
+      (pathVal_consistent_point t0 D) [] (by simp)
+    simpa [pathVal] using h
+  have hadm0 : presAdm cf1 cf2 a m D (fun p => pathVal p t0) :=
+    ⟨pathVal_consistent_point t0 D, hm, by rw [hbuild]; exact hz1,
+     by rw [hbuild]; exact hz2⟩
+  have hBstar : presMeasure D phi ≤ (pathsLE D).length * t0 :=
+    le_trans (hmin _ hadm0) (presMeasure_le_of_point D t0)
+  have hcoord : ∀ p, p.length ≤ D → phi p ≤ (pathsLE D).length * t0 := by
+    intro p hp
+    exact le_trans (le_presMeasure_of_mem ((mem_pathsLE p D).mpr hp))
+      hBstar
+  have hbound := buildCoord_add_one_le D phi _ hcoord
+  have ht' : buildCoord D phi = phi [] := by
+    have h := buildCoord_spec D phi hadm.1 [] (by simp)
+    simpa [pathVal] using h
+  exact ⟨buildCoord D phi, phi, hadm, hmin, rfl, by omega, by omega,
+    hadm.2.2.1, hadm.2.2.2⟩
+
+#print axioms pair_hit_least_prescription
+
 end SquaredBoundShadow
