@@ -13176,4 +13176,257 @@ theorem zeroCoords_length_le : ∀ (cf : OCode) (p : List Bool),
 #print axioms eVal_eq_zero_iff_zeroCoords
 #print axioms zeroCoords_length_le
 
+/-! ## zeroPoint: uniform hit construction at depth `D` (sqbound_33 S2)
+
+Given a finite list `F` of coordinate paths (the
+false-side projections of the zero-coordinate lists) and
+a lower bound `m`, `zeroPoint D F m` is an index `t` at
+depth `D` with `pathVal q t = 0` for every `q ∈ F` of
+length `<= D` (`zeroPoint_spec`), built by recursion on
+`D` splitting `F` by head. Its size is uniform in the
+depth only: `zeroPoint D F m + 1 <= (m+2)^(2^D)`
+(`zeroPoint_bound`, via `pair_add_one_le`). Lower bound:
+either `m <= zeroPoint D F m`, or `zeroPoint D F m = 0`
+(`zeroPoint_ge_or_zero`); in the latter case every index
+satisfying the `F`-conditions is forced `0` unless
+`m = 0` (`zeroPoint_zero_forces`: components vanish
+recursively), which the given hit in S3 discharges. -/
+
+def zeroPoint : Nat → List (List Bool) → Nat → Nat
+  | 0, F, m => if [] ∈ F then 0 else m
+  | d + 1, F, m =>
+      if [] ∈ F then 0
+      else Nat.pair
+        (zeroPoint d
+          (F.filterMap (fun p => match p with
+            | true :: q => some q
+            | _ => none)) m)
+        (zeroPoint d
+          (F.filterMap (fun p => match p with
+            | false :: q => some q
+            | _ => none)) m)
+
+theorem zeroPoint_spec : ∀ (d : Nat) (F : List (List Bool)) (m : Nat)
+    (p : List Bool), p ∈ F → p.length ≤ d →
+    pathVal p (zeroPoint d F m) = 0 := by
+  intro d
+  induction d with
+  | zero =>
+    intro F m p hpF hlen
+    cases p with
+    | nil =>
+      have h0 : zeroPoint 0 F m = 0 := by simp [zeroPoint, hpF]
+      rw [h0]
+      rfl
+    | cons b q =>
+      simp at hlen
+  | succ d ih =>
+    intro F m p hpF hlen
+    by_cases hnil : [] ∈ F
+    · have h0 : zeroPoint (d + 1) F m = 0 := by simp [zeroPoint, hnil]
+      rw [h0]
+      exact pathVal_zero p 0
+    · have hz : zeroPoint (d + 1) F m = Nat.pair
+          (zeroPoint d (F.filterMap (fun p => match p with
+            | true :: q => some q
+            | _ => none)) m)
+          (zeroPoint d (F.filterMap (fun p => match p with
+            | false :: q => some q
+            | _ => none)) m) := by
+        simp [zeroPoint, hnil]
+      cases p with
+      | nil =>
+        exact absurd hpF hnil
+      | cons b q =>
+        cases b with
+        | true =>
+          rw [hz]
+          simp only [pathVal, Nat.unpair_pair]
+          apply ih _ _ _ _ (by
+            simp only [List.length_cons] at hlen
+            omega)
+          exact List.mem_filterMap.mpr ⟨true :: q, hpF, rfl⟩
+        | false =>
+          rw [hz]
+          simp only [pathVal, Nat.unpair_pair]
+          apply ih _ _ _ _ (by
+            simp only [List.length_cons] at hlen
+            omega)
+          exact List.mem_filterMap.mpr ⟨false :: q, hpF, rfl⟩
+
+theorem zeroPoint_bound : ∀ (d : Nat) (F : List (List Bool)) (m : Nat),
+    zeroPoint d F m + 1 ≤ (m + 2) ^ (2 ^ d) := by
+  intro d
+  induction d with
+  | zero =>
+    intro F m
+    by_cases hnil : [] ∈ F <;> simp [zeroPoint, hnil]
+  | succ d ih =>
+    intro F m
+    by_cases hnil : [] ∈ F
+    · have h0 : zeroPoint (d + 1) F m = 0 := by simp [zeroPoint, hnil]
+      rw [h0]
+      have hpos : 0 < (m + 2) ^ (2 ^ (d + 1)) := by positivity
+      omega
+    · have hz : zeroPoint (d + 1) F m = Nat.pair
+          (zeroPoint d (F.filterMap (fun p => match p with
+            | true :: q => some q
+            | _ => none)) m)
+          (zeroPoint d (F.filterMap (fun p => match p with
+            | false :: q => some q
+            | _ => none)) m) := by
+        simp [zeroPoint, hnil]
+      rw [hz]
+      have hx := ih _ m
+      have hy := ih _ m
+      have hpair := pair_add_one_le
+        (zeroPoint d (F.filterMap (fun p => match p with
+          | true :: q => some q
+          | _ => none)) m)
+        (zeroPoint d (F.filterMap (fun p => match p with
+          | false :: q => some q
+          | _ => none)) m)
+      have hmax : max
+          (zeroPoint d (F.filterMap (fun p => match p with
+            | true :: q => some q
+            | _ => none)) m)
+          (zeroPoint d (F.filterMap (fun p => match p with
+            | false :: q => some q
+            | _ => none)) m) + 1 ≤ (m + 2) ^ (2 ^ d) := by omega
+      calc Nat.pair _ _ + 1
+          ≤ (max _ _ + 1) ^ 2 := hpair
+        _ ≤ ((m + 2) ^ (2 ^ d)) ^ 2 := Nat.pow_le_pow_left hmax 2
+        _ = (m + 2) ^ (2 ^ (d + 1)) := by
+            rw [← pow_mul]
+            congr 1
+            rw [pow_succ]
+
+theorem zeroPoint_ge_or_zero : ∀ (d : Nat) (F : List (List Bool))
+    (m : Nat),
+    m ≤ zeroPoint d F m ∨ zeroPoint d F m = 0 := by
+  intro d
+  induction d with
+  | zero =>
+    intro F m
+    by_cases hnil : [] ∈ F <;> simp [zeroPoint, hnil]
+  | succ d ih =>
+    intro F m
+    by_cases hnil : [] ∈ F
+    · exact Or.inr (by simp [zeroPoint, hnil])
+    · have hz : zeroPoint (d + 1) F m = Nat.pair
+          (zeroPoint d (F.filterMap (fun p => match p with
+            | true :: q => some q
+            | _ => none)) m)
+          (zeroPoint d (F.filterMap (fun p => match p with
+            | false :: q => some q
+            | _ => none)) m) := by
+        simp [zeroPoint, hnil]
+      rw [hz]
+      cases ih _ m with
+      | inl hx =>
+        refine Or.inl (le_trans hx ?_)
+        have h1 := sq_fst_le_pair
+          (zeroPoint d (F.filterMap (fun p => match p with
+            | true :: q => some q
+            | _ => none)) m)
+          (zeroPoint d (F.filterMap (fun p => match p with
+            | false :: q => some q
+            | _ => none)) m)
+        rcases Nat.eq_zero_or_pos
+          (zeroPoint d (F.filterMap (fun p => match p with
+            | true :: q => some q
+            | _ => none)) m) with h0 | hpos
+        · omega
+        · exact le_trans (Nat.le_mul_of_pos_right _ hpos) h1
+      | inr hx =>
+        cases ih _ m with
+        | inl hy =>
+          refine Or.inl (le_trans hy ?_)
+          have h1 := sq_snd_le_pair
+            (zeroPoint d (F.filterMap (fun p => match p with
+              | true :: q => some q
+              | _ => none)) m)
+            (zeroPoint d (F.filterMap (fun p => match p with
+              | false :: q => some q
+              | _ => none)) m)
+          rcases Nat.eq_zero_or_pos
+            (zeroPoint d (F.filterMap (fun p => match p with
+              | false :: q => some q
+              | _ => none)) m) with h0 | hpos
+          · omega
+          · exact le_trans (Nat.le_mul_of_pos_right _ hpos) h1
+        | inr hy =>
+          exact Or.inr (by rw [hx, hy]; rfl)
+
+theorem zeroPoint_zero_forces : ∀ (d : Nat) (F : List (List Bool))
+    (m t : Nat), zeroPoint d F m = 0 →
+    (∀ q ∈ F, q.length ≤ d → pathVal q t = 0) →
+    m = 0 ∨ t = 0 := by
+  intro d
+  induction d with
+  | zero =>
+    intro F m t hz hcond
+    by_cases hnil : [] ∈ F
+    · right
+      have h := hcond [] hnil (by simp)
+      simpa [pathVal] using h
+    · left
+      have : zeroPoint 0 F m = m := by simp [zeroPoint, hnil]
+      omega
+  | succ d ih =>
+    intro F m t hz hcond
+    by_cases hnil : [] ∈ F
+    · right
+      have h := hcond [] hnil (by simp)
+      simpa [pathVal] using h
+    · have hz' : Nat.pair
+          (zeroPoint d (F.filterMap (fun p => match p with
+            | true :: q => some q
+            | _ => none)) m)
+          (zeroPoint d (F.filterMap (fun p => match p with
+            | false :: q => some q
+            | _ => none)) m) = 0 := by
+        have hze : zeroPoint (d + 1) F m = Nat.pair
+            (zeroPoint d (F.filterMap (fun p => match p with
+              | true :: q => some q
+              | _ => none)) m)
+            (zeroPoint d (F.filterMap (fun p => match p with
+              | false :: q => some q
+              | _ => none)) m) := by
+          simp [zeroPoint, hnil]
+        rw [← hze]
+        exact hz
+      obtain ⟨hx, hy⟩ := pair_eq_zero_iff.mp hz'
+      have ht1 : m = 0 ∨ t.unpair.1 = 0 :=
+        ih _ m t.unpair.1 hx (fun q hq hlen => by
+          have hmem : (true :: q) ∈ F :=
+            by obtain ⟨p, hp, rfl⟩ := List.mem_filterMap.mp hq; exact hp
+          have h := hcond (true :: q) hmem (by
+            simp only [List.length_cons]
+            omega)
+          simpa [pathVal] using h)
+      have ht2 : m = 0 ∨ t.unpair.2 = 0 :=
+        ih _ m t.unpair.2 hy (fun q hq hlen => by
+          have hmem : (false :: q) ∈ F :=
+            by obtain ⟨p, hp, rfl⟩ := List.mem_filterMap.mp hq; exact hp
+          have h := hcond (false :: q) hmem (by
+            simp only [List.length_cons]
+            omega)
+          simpa [pathVal] using h)
+      cases ht1 with
+      | inl hm => exact Or.inl hm
+      | inr hf =>
+        cases ht2 with
+        | inl hm => exact Or.inl hm
+        | inr hs =>
+          right
+          have h := Nat.pair_unpair t
+          rw [hf, hs] at h
+          simpa using h
+
+#print axioms zeroPoint_spec
+#print axioms zeroPoint_bound
+#print axioms zeroPoint_ge_or_zero
+#print axioms zeroPoint_zero_forces
+
 end SquaredBoundShadow
