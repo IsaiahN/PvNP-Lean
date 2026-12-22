@@ -15264,4 +15264,99 @@ theorem eVal_comp_outer_zero_A {cg f : OCode} {k a t : Nat}
 #print axioms hreg_counterexample_swap
 #print axioms eVal_comp_outer_zero_A
 
+/-! ## Weakened-hint composed iff (sqbound_37 S2)
+
+`eVal_comp_outer_A'`: sqbound_36's composed iff with the
+hint weakened to all-true prefixes only (S1's
+`pathVal_add_iff_shiftCoords'`): for each
+`p ∈ zeroCoords (stripSucc k2 cg)` and each all-true
+prefix `replicate j true` of `p`, the interior
+inequality at `w = eVal (stripSucc k1 f) (pair (a+k1) t)`
+with shift `k2`. Proof identical to sqbound_36 modulo
+the hint adaptation (`[] ++ replicate j true` is
+definitionally `replicate j true`). This is the weakest
+form the shiftCoords recursion reads; the remaining
+discharge problem for `k2 >= 1` is exactly these
+all-true-prefix inequalities at constructed points
+(record D3). -/
+
+theorem eVal_comp_outer_A' {cg f : OCode} {k1 k2 a t : Nat}
+    (hlcg : SuccLayerK k2 cg) (hlf : SuccLayerK k1 f)
+    (hre : a + k1 < t)
+    (hint : ∀ p ∈ zeroCoords (stripSucc k2 cg),
+      ∀ (j : Nat) (sfx : List Bool),
+        List.replicate j true ++ sfx = p →
+        pathVal (List.replicate j true ++ [true])
+            (eVal (stripSucc k1 f) (Nat.pair (a + k1) t)) + k2
+          < pathVal (List.replicate j true ++ [false])
+            (eVal (stripSucc k1 f) (Nat.pair (a + k1) t))) :
+    eVal (.comp cg f) (Nat.pair a t) = 0 ↔
+      ∀ q ∈ compOuterCoords (stripSucc k2 cg) (stripSucc k1 f) k2,
+        pathVal q (Nat.pair (a + k1) t) = 0 := by
+  have hc1 : plainB (stripSucc k1 f) = true :=
+    SuccLayerK_plain_core k1 f hlf
+  have hc2 : plainB (stripSucc k2 cg) = true :=
+    SuccLayerK_plain_core k2 cg hlcg
+  have hshift : Nat.pair a t + k1 = Nat.pair (a + k1) t :=
+    pair_add_interior k1 a t hre
+  have hmain : eVal (.comp cg f) (Nat.pair a t) = 0 ↔
+      ∀ p ∈ zeroCoords (stripSucc k2 cg),
+        pathVal p (eVal (stripSucc k1 f) (Nat.pair (a + k1) t) + k2) = 0 := by
+    show eVal cg (eVal f (Nat.pair a t)) = 0 ↔ _
+    rw [eVal_stripSucc k2 cg hlcg, eVal_stripSucc k1 f hlf (Nat.pair a t),
+      hshift]
+    exact eVal_eq_zero_iff_zeroCoords _ hc2 _
+  have hiff : ∀ p ∈ zeroCoords (stripSucc k2 cg),
+      pathVal p (eVal (stripSucc k1 f) (Nat.pair (a + k1) t) + k2) = 0 ↔
+        ∃ sc, shiftCoords k2 [] p = some sc
+          ∧ ∀ r ∈ sc,
+            pathVal r (eVal (stripSucc k1 f) (Nat.pair (a + k1) t)) = 0 := by
+    intro p hp
+    have h := pathVal_add_iff_shiftCoords' p k2 []
+      (eVal (stripSucc k1 f) (Nat.pair (a + k1) t))
+      (fun j sfx hj => hint p hp j sfx hj)
+    simpa using h
+  rw [hmain]
+  constructor
+  · intro h q hq
+    rw [compOuterCoords] at hq
+    obtain ⟨p, hp, hq⟩ := List.mem_flatMap.mp hq
+    cases hsc : shiftCoords k2 [] p with
+    | none =>
+      exfalso
+      obtain ⟨sc, hsc2, -⟩ := (hiff p hp).mp (h p hp)
+      rw [hsc] at hsc2
+      exact Option.noConfusion hsc2
+    | some sc =>
+      have hiffp := (hiff p hp).mp (h p hp)
+      obtain ⟨sc', hsc', hr⟩ := hiffp
+      rw [hsc] at hsc'
+      obtain rfl : sc' = sc := Option.some.inj hsc'
+      obtain ⟨r, hrsc, hqr⟩ := List.mem_flatMap.mp hq
+      exact (pullZ_correct _ hc1 r _).mp (hr r hrsc) q hqr
+  · intro h p hp
+    cases hsc : shiftCoords k2 [] p with
+    | none =>
+      exfalso
+      have hmem : [] ∈ compOuterCoords (stripSucc k2 cg)
+          (stripSucc k1 f) k2 := by
+        rw [compOuterCoords]
+        exact List.mem_flatMap.mpr ⟨p, hp, by rw [hsc]; simp⟩
+      have hh := h [] hmem
+      simp only [pathVal] at hh
+      obtain ⟨-, h2⟩ := pair_eq_zero_iff.mp hh
+      omega
+    | some sc =>
+      apply (hiff p hp).mpr
+      refine ⟨sc, hsc, fun r hrsc => ?_⟩
+      apply (pullZ_correct _ hc1 r _).mpr
+      intro q hqr
+      apply h
+      rw [compOuterCoords]
+      exact List.mem_flatMap.mpr ⟨p, hp, by
+        rw [hsc]
+        exact List.mem_flatMap.mpr ⟨r, hrsc, hqr⟩⟩
+
+#print axioms eVal_comp_outer_A'
+
 end SquaredBoundShadow
