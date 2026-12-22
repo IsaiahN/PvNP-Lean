@@ -9473,6 +9473,131 @@ theorem not_PhiCompEnv_le_mul_Phi_of_success (C : Nat)
 #print axioms not_PhiCompEnv_le_mul_Phi_straightNest
 #print axioms comp_succ_succ_success
 
+
+/-! ## Min-form Phi at satCode codes (loop_clockfreephi_14a)
+
+The PhiSubst odd input for min-form Phi is FALSE at satCode
+codes: Phi ≤ PhiPsi, and PhiPsi at satCode s is polynomial
+(codeSize 6s+7, erank 1, fFac 1 at comp) while altQ (2s+1)
+is exponential.  So `altQ (2s+1) ≤ Phi (3(2s+1)+4) (satCode s) 0`
+fails for all s ≥ 2 — only the Sharp route (loop_13) discharges
+the odd input; the min-Phi route is refuted at this family. -/
+
+theorem quad_lt_two_pow_three : ∀ t : Nat,
+    (6 * (t + 2) + 10) * (6 * (t + 2) + 10) < 2 * 3 ^ (2 * (t + 2) + 1) := by
+  intro t
+  induction t with
+  | zero => norm_num
+  | succ t ih =>
+    show (6 * (t + 3) + 10) * (6 * (t + 3) + 10) < 2 * 3 ^ (2 * (t + 3) + 1)
+    have h9 : (3 : Nat) ^ (2 * (t + 3) + 1) = 9 * 3 ^ (2 * (t + 2) + 1) := by ring
+    have hle : 6 * (t + 3) + 10 ≤ 3 * (6 * (t + 2) + 10) := by omega
+    have hmul := Nat.mul_le_mul hle hle
+    have h9x : (3 * (6 * (t + 2) + 10)) * (3 * (6 * (t + 2) + 10))
+        = 9 * ((6 * (t + 2) + 10) * (6 * (t + 2) + 10)) := by ring
+    rw [h9]
+    omega
+
+theorem erank_satCode : ∀ s, erank (satCode s) = 1 := by
+  intro s
+  show erank (.comp (.pair (precChain 1) .zero) (tpCode (3 * s))) = 1
+  simp [erank, rank, rank_tpCode, rank_precChain_one]
+
+theorem PhiPsi_satCode_le : ∀ s,
+    PhiPsi (3 * (2 * s + 1) + 4) (satCode s) 0
+      ≤ (6 * s + 10) * (6 * s + 10) := by
+  intro s
+  unfold PhiPsi
+  rw [codeSize_satCode, erank_satCode]
+  have hf : fFac (3 * (2 * s + 1) + 4) (satCode s) 0 = 1 := by
+    show fFac (3 * (2 * s + 1) + 4)
+      (.comp (.pair (precChain 1) .zero) (tpCode (3 * s))) 0 = 1
+    rfl
+  rw [hf, pow_one, Nat.mul_one]
+  refine Nat.mul_le_mul (by omega) ?_
+  have h := Nat.sqrt_le_self (3 * (2 * s + 1) + 4)
+  omega
+
+/-- Min-form Phi at satCode codes stays below altQ for all
+s ≥ 2: the PhiSubst odd input is FALSE for Φ = min-form Phi
+at this family (contrast Sharp, loop_13). -/
+theorem Phi_satCode_lt_altQ : ∀ s, 2 ≤ s →
+    Phi (3 * (2 * s + 1) + 4) (satCode s) 0 < altQ (2 * s + 1) := by
+  intro s hs
+  refine lt_of_le_of_lt (Phi_le_PhiPsi _ _ _) ?_
+  refine lt_of_le_of_lt (PhiPsi_satCode_le s) ?_
+  have hq := quad_lt_two_pow_three (s - 2)
+  rw [show s - 2 + 2 = s from by omega] at hq
+  have halt : 2 * 3 ^ (2 * s + 1) ≤ altQ (2 * s + 1) := by
+    have h := altQ_eq (2 * s + 1)
+    have hpos : 0 < 3 ^ (2 * s + 1) := pow_pos (by norm_num) _
+    omega
+  exact lt_of_lt_of_le hq halt
+
+theorem not_odd_input_minPhi_satCode :
+    ¬ ∀ s, 2 ≤ s →
+      altQ (2 * s + 1) ≤ Phi (3 * (2 * s + 1) + 4) (satCode s) 0 := by
+  intro h
+  exact absurd (h 2 le_rfl) (not_le.mpr (Phi_satCode_lt_altQ 2 le_rfl))
+
+/-- Boundary s = 1 also fails, via the Bnd component
+(Bnd (satCode 1) 10 = 39 < 67 = altQ 3, kernel computation). -/
+theorem Phi_satCode_one_lt_altQ : Phi 10 (satCode 1) 0 < altQ 3 := by
+  have hrRt : ∀ t, rankR (tpCode t) = 0 := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ t ih =>
+      show rankR (.pair .succ (tpCode t)) = 0
+      simp [rankR, ih]
+  have hrPt : ∀ t, rankP (tpCode t) = 0 := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ t ih =>
+      show rankP (.pair .succ (tpCode t)) = 0
+      simp [rankP, ih]
+  have hrR : rankR (satCode 1) = 0 := by
+    have hpc : rankR (precChain 1) = 0 := by decide
+    simp [satCode, rankR, hrRt, hpc]
+  have hrP : rankP (satCode 1) = 1 := by
+    have hpc : rankP (precChain 1) = 1 := by decide
+    simp [satCode, rankP, hrPt, hpc]
+  have h10 : Nat.sqrt 10 ≤ 3 := by
+    have h := Nat.sqrt_le' 10
+    rw [pow_two] at h
+    by_contra hc
+    push_neg at hc
+    have hle : 4 * 4 ≤ Nat.sqrt 10 * Nat.sqrt 10 := Nat.mul_le_mul hc hc
+    omega
+  have h3 : Nat.sqrt 3 ≤ 1 := by
+    have h := Nat.sqrt_le' 3
+    rw [pow_two] at h
+    by_contra hc
+    push_neg at hc
+    have hle : 2 * 2 ≤ Nat.sqrt 3 * Nat.sqrt 3 := Nat.mul_le_mul hc hc
+    omega
+  have hbf : bfP 10 ≤ 3 := by
+    unfold bfP
+    have hle : Nat.sqrt (Nat.sqrt 10) ≤ 1 :=
+      le_trans (Nat.sqrt_le_sqrt h10) h3
+    omega
+  have hBnd : Bnd (satCode 1) 10 ≤ 39 := by
+    unfold Bnd
+    rw [codeSize_satCode, hrR, hrP]
+    simp only [pow_zero, pow_one, Nat.mul_one]
+    show 13 * bfP 10 ≤ 39
+    exact Nat.mul_le_mul le_rfl hbf
+  have halt : altQ 3 = 67 := by
+    have h := altQ_eq 3
+    norm_num at h
+    omega
+  exact lt_of_le_of_lt (Phi_le_Bnd _ _ _) (lt_of_le_of_lt hBnd (by omega))
+
+#print axioms Phi_satCode_lt_altQ
+#print axioms not_odd_input_minPhi_satCode
+#print axioms Phi_satCode_one_lt_altQ
+
 #print axioms eval_empty_le_PhiAssembly
 #print axioms tmCost_empty_le_PhiAssembly
 
