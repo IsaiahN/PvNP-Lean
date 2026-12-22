@@ -223,7 +223,20 @@ uniform bound in all regimes (`pair_hit_bound_layer`,
 adjustment `0`; plain pairs recover the sharper
 sqbound_33 bound); succ depth `>=2` or succ under pair
 components remains the exact open term (see
-loop_sqbound_34).
+loop_sqbound_34), and (loop sqbound_35, PHASE 2 fill-in,
+ZOOM regime-wise zeroPoint stratum) iterated succ layers
+(`SuccLayerK`/`stripSucc` class: plain core after
+stripping succ layers from comp-inner position,
+`eVal cf z = eVal core (z+k)`, `pair_add_interior`)
+with regime-A form (`eVal_layerK_A`/`layerK_facts_A` at
+shifted point `pair (a+k) t`) and uniform bound
+(`pair_hit_bound_layerK`, `hitBound2_pair_layerK`:
+`Phi = (max m (a+max k1 k2+1)+2)^(2^D)` in
+`(a,m,codeDepth,succDepth)` for SuccLayerK pairs;
+sq33 plain and sq34 layer bounds recovered as special
+cases, sharper forms stand); succ in comp-outer position
+over non-plain cores remains the exact open term (see
+loop_sqbound_35).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
