@@ -23643,7 +23643,11 @@ theorem Env5sharp2_prec_le_EnvPrec3's {cf cg : OCode} :
   | succ F ihF =>
     intro x
     have hbud : stopSumB (F + 1) (codeSize (.prec cf cg)) (.prec cf cg) x
-        = stopSumB (F + 1) (codeSize cf + codeSize cg) cf x.unpair.1 := rfl
+        = stopSumB (F + 1) (codeSize cf + codeSize cg) cf x.unpair.1 := by
+      rw [show codeSize (.prec cf cg) = (codeSize cf + codeSize cg) + 1 from by
+        simp only [codeSize]
+        omega]
+      rfl
     have hcfb : Env5sharp2aux (fun c x => Env5sharp2 F c x) (F + 1)
           (codeSize cf + codeSize cg) cf x.unpair.1
           (stopSumB (F + 1) (codeSize (.prec cf cg)) (.prec cf cg) x)
@@ -23653,7 +23657,7 @@ theorem Env5sharp2_prec_le_EnvPrec3's {cf cg : OCode} :
       rw [hbud]
       exact le_EBSumOfC (g := fun f => Env5sharp2aux (fun c x => Env5sharp2 (f - 1) c x) f
         (codeSize cf + codeSize cg) cf x.unpair.1
-        (stopSumB f (codeSize cf + codeSize cg) cf x.unpair.1)) le_rfl
+        (stopSumB f (codeSize cf + codeSize cg) cf x.unpair.1)) (B := F + 1) (z := F + 1) le_rfl
     have hBgEq : Env5aux (fun c B m => Env5 F c B m) (F + 1)
           (codeSize cf + codeSize cg) cg F (Nat.sqrt F)
         = Env5 (F + 1) cg F (Nat.sqrt F) :=
@@ -23697,9 +23701,9 @@ theorem Env5sharp2_prec_le_EnvPrec3's {cf cg : OCode} :
             + Env5aux (fun c B m => Env5 F c B m) (F + 1)
               (codeSize cf + codeSize cg) cg F (Nat.sqrt F))
         + Env5sharp2 F (.prec cf cg) (Nat.pair x.unpair.1 0)
-        ≤ (EBSumOfC (fun f => Env5sharp2aux (fun c x => Env5sharp2 (f - 1) c x) (F + 1)
+        ≤ (EBSumOfC (fun f => Env5sharp2aux (fun c x => Env5sharp2 (f - 1) c x) f
               (codeSize cf + codeSize cg) cf x.unpair.1
-              (stopSumB (F + 1) (codeSize cf + codeSize cg) cf x.unpair.1)) (F + 1)
+              (stopSumB f (codeSize cf + codeSize cg) cf x.unpair.1)) (F + 1)
             + Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
           + EnvPrec3' (fun F' => EBSumOfC (fun f =>
                 Env5sharp2aux (fun c x => Env5sharp2 (f - 1) c x) f
@@ -23717,9 +23721,9 @@ theorem Env5sharp2_prec_le_EnvPrec3's {cf cg : OCode} :
             + Env5aux (fun c B m => Env5 F c B m) (F + 1)
               (codeSize cf + codeSize cg) cg F (Nat.sqrt F))
         + EBSumOfC (fun j => Env5sharp2 F (.prec cf cg) (Nat.pair x.unpair.1 j)) m
-        ≤ (m + 2) * (EBSumOfC (fun f => Env5sharp2aux (fun c x => Env5sharp2 (f - 1) c x) (F + 1)
+        ≤ (m + 2) * (EBSumOfC (fun f => Env5sharp2aux (fun c x => Env5sharp2 (f - 1) c x) f
               (codeSize cf + codeSize cg) cf x.unpair.1
-              (stopSumB (F + 1) (codeSize cf + codeSize cg) cf x.unpair.1)) (F + 1)
+              (stopSumB f (codeSize cf + codeSize cg) cf x.unpair.1)) (F + 1)
             + Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
           + EBSumOfC (fun j => EnvPrec3' (fun F' => EBSumOfC (fun f =>
                 Env5sharp2aux (fun c x => Env5sharp2 (f - 1) c x) f
@@ -23817,6 +23821,63 @@ theorem Env5sharp2_precSatCode_lt_altQ's : ∀ s, 4 ≤ s →
       _ = (16 * s + 18) * 2 ^ (2 * s + 4) := by
           rw [show (2 * s + 4) = (2 * s + 3) + 1 from rfl, pow_succ']
           ring
+  have harith : ∀ s, 4 ≤ s →
+      (12 * s + 13) * 2 * ((12 * s + 11) * (6 * s + 1) + (16 * s + 18) * 2 ^ (2 * s + 4))
+        < 3 ^ (4 * s + 2) := by
+    intro s hs
+    induction s, hs using Nat.le_induction with
+    | base => norm_num
+    | succ s hs ih =>
+      have hp : (2 : Nat) ^ (2 * (s + 1) + 4) = 4 * 2 ^ (2 * s + 4) := by
+        calc (2 : Nat) ^ (2 * (s + 1) + 4) = 2 ^ ((2 * s + 4) + 2) := by congr 1
+          _ = 2 ^ (2 * s + 4) * 2 ^ 2 := pow_add _ _ _
+          _ = 4 * 2 ^ (2 * s + 4) := by ring
+      have h81 : (81 : Nat) * 3 ^ (4 * s + 2) = 3 ^ (4 * (s + 1) + 2) := by
+        calc (81 : Nat) * 3 ^ (4 * s + 2) = 3 ^ 4 * 3 ^ (4 * s + 2) := by norm_num
+          _ = 3 ^ ((4 * s + 2) + 4) := by
+            rw [← pow_add]
+            congr 1
+            omega
+          _ = 3 ^ (4 * (s + 1) + 2) := by congr 1
+      have step16 : (12 * (s + 1) + 13) * 2
+            * ((12 * (s + 1) + 11) * (6 * (s + 1) + 1) + (16 * (s + 1) + 18) * 2 ^ (2 * (s + 1) + 4))
+          ≤ 16 * ((12 * s + 13) * 2
+            * ((12 * s + 11) * (6 * s + 1) + (16 * s + 18) * 2 ^ (2 * s + 4))) := by
+        calc (12 * (s + 1) + 13) * 2
+              * ((12 * (s + 1) + 11) * (6 * (s + 1) + 1) + (16 * (s + 1) + 18) * 2 ^ (2 * (s + 1) + 4))
+            = (12 * s + 25) * 2 * ((12 * s + 23) * (6 * s + 7)
+                + (16 * s + 34) * (4 * 2 ^ (2 * s + 4))) := by
+              rw [hp]; ring
+          _ ≤ (2 * (12 * s + 13)) * 2 * ((12 * s + 23) * (6 * s + 7)
+                + (16 * s + 34) * (4 * 2 ^ (2 * s + 4))) := by
+              refine Nat.mul_le_mul_right _ ?_
+              exact Nat.mul_le_mul_right _ (by omega)
+          _ ≤ (2 * (12 * s + 13)) * 2 * (8 * ((12 * s + 11) * (6 * s + 1)
+                + (16 * s + 18) * 2 ^ (2 * s + 4))) := by
+              refine Nat.mul_le_mul_left _ ?_
+              have hfirst : (12 * s + 23) * (6 * s + 7)
+                  ≤ 8 * ((12 * s + 11) * (6 * s + 1)) := by
+                calc (12 * s + 23) * (6 * s + 7)
+                    ≤ (4 * (12 * s + 11)) * (2 * (6 * s + 1)) :=
+                      Nat.mul_le_mul (by omega) (by omega)
+                  _ = 8 * ((12 * s + 11) * (6 * s + 1)) := by ring
+              have hsecond : (16 * s + 34) * (4 * 2 ^ (2 * s + 4))
+                  ≤ 8 * ((16 * s + 18) * 2 ^ (2 * s + 4)) := by
+                calc (16 * s + 34) * (4 * 2 ^ (2 * s + 4))
+                    ≤ (2 * (16 * s + 18)) * (4 * 2 ^ (2 * s + 4)) :=
+                      Nat.mul_le_mul_right _ (by omega)
+                  _ = 8 * ((16 * s + 18) * 2 ^ (2 * s + 4)) := by ring
+              omega
+          _ = 16 * ((12 * s + 13) * 2
+              * ((12 * s + 11) * (6 * s + 1) + (16 * s + 18) * 2 ^ (2 * s + 4))) := by ring
+      calc (12 * (s + 1) + 13) * 2
+            * ((12 * (s + 1) + 11) * (6 * (s + 1) + 1) + (16 * (s + 1) + 18) * 2 ^ (2 * (s + 1) + 4))
+          ≤ 16 * ((12 * s + 13) * 2
+            * ((12 * s + 11) * (6 * s + 1) + (16 * s + 18) * 2 ^ (2 * s + 4))) := step16
+        _ < 81 * 3 ^ (4 * s + 2) := by
+            have hQ : (0 : Nat) < 3 ^ (4 * s + 2) := Nat.pow_pos (by norm_num)
+            omega
+        _ = 3 ^ (4 * (s + 1) + 2) := h81
   have hBf : EBSumOfC (fun f => Env5sharp2aux (fun c x => Env5sharp2 (f - 1) c x) f
         (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (tpCode (3 * s)) 0
         (stopSumB f (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (tpCode (3 * s)) 0))
@@ -23824,18 +23885,23 @@ theorem Env5sharp2_precSatCode_lt_altQ's : ∀ s, 4 ≤ s →
       ≤ (12 * s + 11) * (6 * s + 1) := by
     have htp0 : ∀ (d t B m : Nat),
         Env5aux (fun c B m => Env5 0 c B m) 0 d (tpCode t) B m = 0 := by
-      intro d
-      induction d with
-      | zero => intro t B m; rfl
-      | succ d ih =>
-        intro t B m
-        cases t with
+      intro d t B m
+      induction t generalizing d with
+      | zero =>
+        cases d with
         | zero => rfl
-        | succ t =>
-          show Env5aux (fun c B m => Env5 0 c B m) 0 (d + 1) .succ B m
+        | succ d => rfl
+      | succ t ih =>
+        cases d with
+        | zero => rfl
+        | succ d =>
+          show Env5aux (fun c B m => Env5 0 c B m) 0 d .succ B m
               + Env5aux (fun c B m => Env5 0 c B m) 0 d (tpCode t) B m = 0
-          rw [ih t B m]
-          rfl
+          have hs0 : Env5aux (fun c B m => Env5 0 c B m) 0 d .succ B m = 0 := by
+            cases d with
+            | zero => rfl
+            | succ d => rfl
+          simp [hs0, ih]
     refine le_trans (EBSumOfC_le (M := 6 * s + 1) ?_) ?_
     · intro f _
       cases f with
@@ -23855,10 +23921,901 @@ theorem Env5sharp2_precSatCode_lt_altQ's : ∀ s, 4 ≤ s →
         refine le_trans (Env5sharp2aux_le_Env5aux (fun c y => Env5sharp2_le_Env5 f c y)
           _ (tpCode (3 * s)) 0 _ (by omega)) ?_
         refine le_trans (le_of_eq (Env5aux_eq f _ (tpCode (3 * s)) _ _ (by omega))) ?_
-        have hh := Env5_tpCode_le (3 * s) (f + 1) 0 0
+        have hh := Env5_tpCode_le (3 * s) (f + 1) 0 (0 : Nat).unpair.2
         omega
-    · calc (12 * s + 10 + 1) * (6 * s + 1) ≤ (12 * s + 11) * (6 * s + 1) :=
-          Nat.mul_le_mul_right _ (by omega)
+    · exact Nat.mul_le_mul_right _ (by omega)
+  have halt := altQ_ge_pow3 (4 * s + 2)
+  have h4 := harith s hs
+  have hle1 : 6 * s + 1 ≤ (16 * s + 18) * 2 ^ (2 * s + 4) := by
+    calc 6 * s + 1 ≤ (16 * s + 18) * 1 := by omega
+      _ ≤ (16 * s + 18) * 2 ^ (2 * s + 4) :=
+        Nat.mul_le_mul_left _ (Nat.one_le_pow _ _ (by norm_num))
+  have h6 : 6 * s + 1 ≤ 2 ^ (2 * s + 4) := by
+    have hgen : ∀ t, 6 * t + 1 ≤ 2 ^ (2 * t + 4) := by
+      intro t
+      induction t with
+      | zero => norm_num
+      | succ t ih =>
+        have h16 : (16 : Nat) ≤ 2 ^ (2 * t + 4) := by
+          calc (16 : Nat) = 2 ^ 4 := by norm_num
+            _ ≤ 2 ^ (2 * t + 4) := Nat.pow_le_pow_right (by norm_num) (by omega)
+        have e : (2 : Nat) ^ (2 * (t + 1) + 4) = 4 * 2 ^ (2 * t + 4) := by
+          calc (2 : Nat) ^ (2 * (t + 1) + 4) = 2 ^ ((2 * t + 4) + 2) := by congr 1
+            _ = 2 ^ (2 * t + 4) * 2 ^ 2 := pow_add _ _ _
+            _ = 4 * 2 ^ (2 * t + 4) := by ring
+        rw [e]
+        omega
+    exact hgen s
+  have hA : (12 * s + 11) * (6 * s + 1) ≤ (16 * s + 18) * 2 ^ (2 * s + 4) :=
+    Nat.mul_le_mul (by omega) h6
+  have hle2 : (12 * s + 10 + 1 + 2) * 2 ^ 1
+        * (EBSumOfC (fun f => Env5sharp2aux (fun c x => Env5sharp2 (f - 1) c x) f
+              (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (tpCode (3 * s)) 0
+              (stopSumB f (codeSize (tpCode (3 * s)) + codeSize (precChain 1))
+                (tpCode (3 * s)) 0)) (12 * s + 10)
+          + Env5 (12 * s + 10) (precChain 1) (12 * s + 9) (Nat.sqrt (12 * s + 9)))
+      ≤ (12 * s + 13) * 2 * ((12 * s + 11) * (6 * s + 1) + (16 * s + 18) * 2 ^ (2 * s + 4)) := by
+    calc (12 * s + 10 + 1 + 2) * 2 ^ 1
+          * (EBSumOfC (fun f => Env5sharp2aux (fun c x => Env5sharp2 (f - 1) c x) f
+                (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (tpCode (3 * s)) 0
+                (stopSumB f (codeSize (tpCode (3 * s)) + codeSize (precChain 1))
+                  (tpCode (3 * s)) 0)) (12 * s + 10)
+            + Env5 (12 * s + 10) (precChain 1) (12 * s + 9) (Nat.sqrt (12 * s + 9)))
+        ≤ (12 * s + 13) * 2 ^ 1
+          * ((12 * s + 11) * (6 * s + 1) + (16 * s + 18) * 2 ^ (2 * s + 4)) :=
+          Nat.mul_le_mul_left _ (Nat.add_le_add hBf hBg)
+      _ = (12 * s + 13) * 2 * ((12 * s + 11) * (6 * s + 1) + (16 * s + 18) * 2 ^ (2 * s + 4)) := by
+          ring
+  exact lt_of_le_of_lt (le_trans (Ψv5_le_Env5sharp2 _ _ _)
+    (le_trans (Env5sharp2_prec_le_closed's (cf := tpCode (3 * s)) (cg := precChain 1) (12 * s + 10) (Nat.pair 0 1)) hle2)) (lt_of_lt_of_le h4 halt)
+
+/-! ## Env5sharp3: sharp-form cg budget + Bsup3 (loop_collapse_35)
+
+ZOOM budget-value stratum: `Env5sharp3aux` differs
+from loop_31 Env5sharp2aux only in the prec cg
+budget: `maxUpTo (fun z => aux cg z v) (F-1)`
+(max-form over round inputs, sharp-form values —
+no Env5aux term anywhere in the clause).
+`maxUpTo` (kernel def + le_maxUpTo/maxUpTo_le/
+maxUpTo_congr/maxUpTo_mono_B). `BudOk3` adds the
+cg clause (forall y <= F-1, BudOk3 cg y v);
+`stopSumB3` prec clause is max(stopSumB3 cf
+(fst x), maxUpTo (stopSumB3 cg .) (F-1)) (kernel
+defs); `BudOk3_of_stopSumB3` (kernel). Soundness
+`Psi-v5aux_le_Env5sharp3aux` under BudOk3 with NO
+Env5-envelope hyp (hp5 dropped: cg budget is
+sharp-form, bounded via IH + le_maxUpTo);
+`Psi-v5_le_Env5sharp3`, `tmCost_le_Env5sharp3`
+(kernel). Majorant `Env5sharp3aux_le_Env5aux` +
+`Env5sharp3_le_Env5` (kernel: cg max-term
+termwise <= Env5aux at (F-1, sqrt (F-1))).
+Prec uniformity with sharp3-own budgets
+`Env5sharp3_prec_le_EnvPrec3's3` (kernel):
+Bf sum-form sharp3 cf summands (stopSumB3 prec
+clause budget equality as loop_34), Bg3 F' =
+maxUpTo (fun z => sharp3aux cg z (stopSumB3 F'
+(codeSize prec) prec x)) (F'-1) (sharp3-form,
+fuel-indexed at prec budget); closed form via
+max-envelope budgets Ba^ F = maxUpTo Bf F,
+Bg^ F = maxUpTo Bg3 F (EnvPrec3' mono pointwise
++ EnvPrec3'_le_EnvPrec): <= (F+snd+2)*2^snd*
+(Ba^ F + Bg^ F). Bsup3 (kernel):
+`Env5sharp3aux_nestedRfind_le`: nested bound
+(min(stopIdx,v)+1)*Bsup3(x,v), Bsup3 maxUpTo-form
+over visited snds at budget v, delta-free;
+Bsup3 <= Env5aux visited bound (sharp3<=Env5aux
+termwise) — numerically no gain over loop_31
+Bsup, structurally Env5-free. precSatCode via
+sharp3 (kernel): < altQ (4s+2) forall s>=4
+(d0=4 route; Bg^ bound via Env5aux max-term
+<= (16s+18)*2^(2s+4) loop_32 bound, Ba^ bound
+<= (12s+11)*(6s+1) termwise as loop_34).
+General forall-codes closed form still crosses
+via Env5-valued majorant bounds on Ba^/Bg^
+(numeric estimates pass through Env5);
+minimum stays 7. -/
+
+def maxUpTo (g : Nat → Nat) : Nat → Nat
+  | 0 => g 0
+  | n + 1 => max (g (n + 1)) (maxUpTo g n)
+
+theorem le_maxUpTo {g : Nat → Nat} : ∀ (n k : Nat), k ≤ n → g k ≤ maxUpTo g n := by
+  intro n
+  induction n with
+  | zero =>
+    intro k hk
+    have : k = 0 := by omega
+    subst this
+    exact le_refl _
+  | succ n ih =>
+    intro k hk
+    cases k with
+    | zero =>
+      refine le_trans (ih 0 (by omega)) ?_
+      show maxUpTo g n ≤ max (g (n + 1)) (maxUpTo g n)
+      exact Nat.le_max_right _ _
+    | succ k =>
+      by_cases hkn : k = n
+      · rw [hkn]
+        show g (n + 1) ≤ max (g (n + 1)) (maxUpTo g n)
+        exact Nat.le_max_left _ _
+      · have hle : k + 1 ≤ n := by omega
+        refine le_trans (ih (k + 1) hle) ?_
+        show maxUpTo g n ≤ max (g (n + 1)) (maxUpTo g n)
+        exact Nat.le_max_right _ _
+
+theorem maxUpTo_le {g : Nat → Nat} {M : Nat} : ∀ (n : Nat),
+    (∀ k, k ≤ n → g k ≤ M) → maxUpTo g n ≤ M := by
+  intro n
+  induction n with
+  | zero =>
+    intro h
+    exact h 0 le_rfl
+  | succ n ih =>
+    intro h
+    show max (g (n + 1)) (maxUpTo g n) ≤ M
+    exact max_le_iff.mpr ⟨h (n + 1) le_rfl, ih (fun k hk => h k (by omega))⟩
+
+theorem maxUpTo_congr {g h : Nat → Nat} : ∀ (n : Nat),
+    (∀ k, k ≤ n → g k = h k) → maxUpTo g n = maxUpTo h n := by
+  intro n
+  induction n with
+  | zero => intro he; exact he 0 le_rfl
+  | succ n ih =>
+    intro he
+    show max (g (n + 1)) (maxUpTo g n) = max (h (n + 1)) (maxUpTo h n)
+    rw [he (n + 1) le_rfl, ih (fun k hk => he k (by omega))]
+
+theorem maxUpTo_mono_B {g : Nat → Nat} : ∀ (n m : Nat), n ≤ m →
+    maxUpTo g n ≤ maxUpTo g m := by
+  intro n m hnm
+  induction m with
+  | zero =>
+    have : n = 0 := by omega
+    subst this
+    exact le_refl _
+  | succ m ih =>
+    cases (by omega : n ≤ m ∨ n = m + 1) with
+    | inl hnm' =>
+      exact le_trans (ih hnm') (Nat.le_max_right _ _)
+    | inr hnm' =>
+      subst hnm'
+      exact le_refl _
+
+def BudOk3 (F : Nat) : Nat → OCode → Nat → Nat → Prop
+  | 0, _, _, _ => True
+  | _, .zero, _, _ => True
+  | _, .succ, _, _ => True
+  | _, .left, _, _ => True
+  | _, .right, _, _ => True
+  | _, .query, _, _ => True
+  | d + 1, .pair cf cg, x, v => BudOk3 F d cf x v ∧ BudOk3 F d cg x v
+  | d + 1, .comp cf cg, x, v =>
+      BudOk3 F d cg x v ∧ BudOk3 F d cf (min (out0Val cg x F) (F - 1)) v
+  | d + 1, .prec cf cg, x, v =>
+      BudOk3 F d cf x.unpair.1 v ∧ ∀ y, y ≤ F - 1 → BudOk3 F d cg y v
+  | d + 1, .rfind' cf, x, v => stopIdx cf x F ≤ v
+      ∧ ∀ k, k ≤ stopIdx cf x F →
+        BudOk3 F d cf (Nat.pair x.unpair.1 (x.unpair.2 + k)) (v - k)
+
+def stopSumB3 (F : Nat) : Nat → OCode → Nat → Nat
+  | 0, _, _ => 0
+  | _, .zero, _ => 0
+  | _, .succ, _ => 0
+  | _, .left, _ => 0
+  | _, .right, _ => 0
+  | _, .query, _ => 0
+  | d + 1, .pair cf cg, x => max (stopSumB3 F d cf x) (stopSumB3 F d cg x)
+  | d + 1, .comp cf cg, x =>
+      max (stopSumB3 F d cg x) (stopSumB3 F d cf (min (out0Val cg x F) (F - 1)))
+  | d + 1, .prec cf cg, x =>
+      max (stopSumB3 F d cf x.unpair.1)
+        (maxUpTo (fun y => stopSumB3 F d cg y) (F - 1))
+  | d + 1, .rfind' cf, x => stopIdx cf x F
+      + EBSumOfC (fun k => k + stopSumB3 F d cf (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+          (stopIdx cf x F)
+
+theorem BudOk3_of_stopSumB3 : ∀ (F d : Nat) (c : OCode) (x v : Nat),
+    stopSumB3 F d c x ≤ v → BudOk3 F d c x v := by
+  intro F d
+  induction d with
+  | zero => intro c x v _; trivial
+  | succ d ih =>
+    intro c x v hv
+    cases c with
+    | zero => trivial
+    | succ => trivial
+    | left => trivial
+    | right => trivial
+    | query => trivial
+    | pair cf cg =>
+      refine ⟨ih cf x v (le_trans (Nat.le_max_left _ _) hv),
+        ih cg x v (le_trans (Nat.le_max_right _ _) hv)⟩
+    | comp cf cg =>
+      refine ⟨ih cg x v (le_trans (Nat.le_max_left _ _) hv),
+        ih cf _ v (le_trans (Nat.le_max_right _ _) hv)⟩
+    | prec cf cg =>
+      refine ⟨ih cf x.unpair.1 v (le_trans (Nat.le_max_left _ _) hv),
+        fun y hy => ih cg y v (le_trans (le_trans (le_maxUpTo (F - 1) y hy)
+          (Nat.le_max_right _ _)) hv)⟩
+    | rfind' cf =>
+      have h2 : stopSumB3 F (d + 1) (.rfind' cf) x
+          = stopIdx cf x F
+            + EBSumOfC (fun k => k + stopSumB3 F d cf (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+                (stopIdx cf x F) := rfl
+      refine ⟨by omega, fun k hk => ih cf _ (v - k) ?_⟩
+      have h1 : k + stopSumB3 F d cf (Nat.pair x.unpair.1 (x.unpair.2 + k))
+          ≤ EBSumOfC (fun k => k + stopSumB3 F d cf
+              (Nat.pair x.unpair.1 (x.unpair.2 + k))) (stopIdx cf x F) :=
+        le_EBSumOfC (g := fun k => k + stopSumB3 F d cf
+          (Nat.pair x.unpair.1 (x.unpair.2 + k))) hk
+      omega
+
+def Env5sharp3aux (prevE : OCode → Nat → Nat) (F : Nat) :
+    Nat → OCode → Nat → Nat → Nat
+  | 0, _, _, _ => 0
+  | _, .zero, _, _ => 0
+  | _, .succ, _, _ => 0
+  | _, .left, _, _ => 0
+  | _, .right, _, _ => 0
+  | _, .query, _, _ => 1
+  | d + 1, .pair cf cg, x, v =>
+      Env5sharp3aux prevE F d cf x v + Env5sharp3aux prevE F d cg x v
+  | d + 1, .comp cf cg, x, v =>
+      Env5sharp3aux prevE F d cg x v
+      + Env5sharp3aux prevE F d cf (min (out0Val cg x F) (F - 1)) v
+  | d + 1, .prec cf cg, x, v =>
+      (x.unpair.2 + 1)
+        * (Env5sharp3aux prevE F d cf x.unpair.1 v
+          + maxUpTo (fun z => Env5sharp3aux prevE F d cg z v) (F - 1))
+      + EBSumOfC (fun j => prevE (.prec cf cg) (Nat.pair x.unpair.1 j))
+          (x.unpair.2 - 1)
+  | d + 1, .rfind' cf, x, v => EBSumOfC
+      (fun k => Env5sharp3aux prevE F d cf (Nat.pair x.unpair.1 (x.unpair.2 + k)) (v - k))
+      (min (stopIdx cf x F) v)
+
+def Env5sharp3 : Nat → OCode → Nat → Nat
+  | 0, _, _ => 0
+  | F + 1, c, x => Env5sharp3aux (fun c x => Env5sharp3 F c x) (F + 1)
+      (codeSize c) c x (stopSumB3 (F + 1) (codeSize c) c x)
+
+theorem Ψv5aux_le_Env5sharp3aux {prevS : OCode → Nat → Nat}
+    {prevE : OCode → Nat → Nat} {F : Nat}
+    (hp : ∀ c x, prevS c x ≤ prevE c x) :
+    ∀ (d : Nat) (c : OCode) (x v : Nat), codeSize c ≤ d → BudOk3 F d c x v →
+      Ψv5aux prevS F d c x ≤ Env5sharp3aux prevE F d c x v := by
+  intro d
+  induction d with
+  | zero =>
+    intro c x v hd _
+    have := codeSize_pos c
+    omega
+  | succ d ih =>
+    intro c x v hd hbud
+    cases c with
+    | zero => exact le_refl _
+    | succ => exact le_refl _
+    | left => exact le_refl _
+    | right => exact le_refl _
+    | query => exact le_refl _
+    | pair cf cg =>
+      have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+      have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+      exact Nat.add_le_add (ih cf x v hcf hbud.1) (ih cg x v hcg hbud.2)
+    | comp cf cg =>
+      have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+      have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+      exact Nat.add_le_add (ih cg x v hcg hbud.1) (ih cf _ v hcf hbud.2)
+    | prec cf cg =>
+      have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+      have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+      have hfbound : Ψv5aux prevS F d cf x.unpair.1
+          ≤ Env5sharp3aux prevE F d cf x.unpair.1 v :=
+        ih cf x.unpair.1 v hcf hbud.1
+      have hgbound : ∀ y, y ≤ F - 1 →
+          Ψv5aux prevS F d cg y
+            ≤ maxUpTo (fun z => Env5sharp3aux prevE F d cg z v) (F - 1) := by
+        intro y hy
+        exact le_trans (ih cg y v hcg (hbud.2 y hy)) (le_maxUpTo (g := fun z => Env5sharp3aux prevE F d cg z v) (F - 1) y hy)
+      refine le_trans (EBprecG_le_sum_at hfbound hgbound x.unpair.2) ?_
+      show (x.unpair.2 + 1)
+          * (Env5sharp3aux prevE F d cf x.unpair.1 v
+            + maxUpTo (fun z => Env5sharp3aux prevE F d cg z v) (F - 1))
+        + EBSumOfC (fun j => prevS (.prec cf cg) (Nat.pair x.unpair.1 j))
+            (x.unpair.2 - 1)
+        ≤ (x.unpair.2 + 1)
+          * (Env5sharp3aux prevE F d cf x.unpair.1 v
+            + maxUpTo (fun z => Env5sharp3aux prevE F d cg z v) (F - 1))
+        + EBSumOfC (fun j => prevE (.prec cf cg) (Nat.pair x.unpair.1 j))
+            (x.unpair.2 - 1)
+      exact Nat.add_le_add_left
+        (EBSumOfC_mono_f_le (fun j _ => hp (.prec cf cg) (Nat.pair x.unpair.1 j))) _
+    | rfind' cf =>
+      have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+      have hmin : min (stopIdx cf x F) v = stopIdx cf x F :=
+        Nat.min_eq_left hbud.1
+      show EBSumOfC (fun k => Ψv5aux prevS F d cf (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+            (stopIdx cf x F)
+          ≤ EBSumOfC (fun k => Env5sharp3aux prevE F d cf
+              (Nat.pair x.unpair.1 (x.unpair.2 + k)) (v - k))
+            (min (stopIdx cf x F) v)
+      rw [hmin]
+      exact EBSumOfC_mono_f_le (fun k hk => ih cf _ (v - k) hcf (hbud.2 k hk))
+
+theorem Ψv5_le_Env5sharp3 : ∀ (F : Nat) (c : OCode) (x : Nat),
+    Ψv5 F c x ≤ Env5sharp3 F c x := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro c x
+    exact Ψv5aux_le_Env5sharp3aux (F := F + 1) (fun c x => ihF c x)
+      (codeSize c) c x (stopSumB3 (F + 1) (codeSize c) c x) le_rfl
+      (BudOk3_of_stopSumB3 (F + 1) (codeSize c) c x _ le_rfl)
+
+theorem tmCost_le_Env5sharp3 : ∀ (c : OCode) (F x : Nat),
+    (tmCost (fun _ => false) F c x).2 ≤ Env5sharp3 F c x :=
+  fun c F x => le_trans (tmCost_le_Ψv5 c F x) (Ψv5_le_Env5sharp3 F c x)
+
+theorem Env5sharp3aux_le_Env5aux {prevE : OCode → Nat → Nat} {F : Nat}
+    (hp : ∀ c y, prevE c y ≤ Env5 (F - 1) c y y.unpair.2) :
+    ∀ (d : Nat) (c : OCode) (x v : Nat), codeSize c ≤ d →
+      Env5sharp3aux prevE F d c x v
+        ≤ Env5aux (fun c B m => Env5 (F - 1) c B m) F d c x x.unpair.2 := by
+  intro d
+  induction d with
+  | zero =>
+    intro c x v hd
+    have := codeSize_pos c
+    omega
+  | succ d ih =>
+    intro c x v hd
+    cases c with
+    | zero => exact le_refl _
+    | succ => exact le_refl _
+    | left => exact le_refl _
+    | right => exact le_refl _
+    | query => exact le_refl _
+    | pair cf cg =>
+      have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+      have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+      exact Nat.add_le_add (ih cf x v hcf) (ih cg x v hcg)
+    | comp cf cg =>
+      have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+      have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+      have hmin : min (out0Val cg x F) (F - 1) ≤ F - 1 := Nat.min_le_right _ _
+      have hsndmin : (min (out0Val cg x F) (F - 1)).unpair.2
+          ≤ Nat.sqrt (F - 1) :=
+        Nat.le_sqrt.mpr (le_trans (snd_sq_le_pair _) hmin)
+      exact Nat.add_le_add (ih cg x v hcg)
+        (le_trans (ih cf _ v hcf)
+          (Env5aux_mono le_rfl
+            (fun c B m B' m' hB hm => Env5_mono (F - 1) (F - 1) c B m B' m' le_rfl hB hm)
+            d cf _ _ _ _ hmin hsndmin))
+    | prec cf cg =>
+      have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+      have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+      have hfst : x.unpair.1 ≤ Nat.sqrt x := by
+        have h1 : Nat.pair x.unpair.1 x.unpair.2 ≤ x := by
+          rwa [Nat.pair_unpair]
+        exact fst_le_sqrt_of_pair_le h1
+      have hsndfst : (x.unpair.1).unpair.2 ≤ Nat.sqrt (Nat.sqrt x) := by
+        have h1 : Nat.pair (x.unpair.1).unpair.1 (x.unpair.1).unpair.2
+            ≤ Nat.sqrt x := by
+          rwa [Nat.pair_unpair]
+        exact snd_le_sqrt_of_pair_le h1
+      have hfbound : Env5sharp3aux prevE F d cf x.unpair.1 v
+          ≤ Env5aux (fun c B m => Env5 (F - 1) c B m) F d cf (Nat.sqrt x)
+              (Nat.sqrt (Nat.sqrt x)) :=
+        le_trans (ih cf x.unpair.1 v hcf)
+          (Env5aux_mono le_rfl
+            (fun c B m B' m' hB hm => Env5_mono (F - 1) (F - 1) c B m B' m' le_rfl hB hm)
+            d cf _ _ _ _ hfst hsndfst)
+      have hgbound : maxUpTo (fun z => Env5sharp3aux prevE F d cg z v) (F - 1)
+          ≤ Env5aux (fun c B m => Env5 (F - 1) c B m) F d cg (F - 1)
+              (Nat.sqrt (F - 1)) := by
+        refine maxUpTo_le (F - 1) (fun z hz => ?_)
+        have hsndz : z.unpair.2 ≤ Nat.sqrt (F - 1) :=
+          Nat.le_sqrt.mpr (le_trans (snd_sq_le_pair z) hz)
+        exact le_trans (ih cg z v hcg)
+          (Env5aux_mono le_rfl
+            (fun c B m B' m' hB hm => Env5_mono (F - 1) (F - 1) c B m B' m' le_rfl hB hm)
+            d cg _ _ _ _ hz hsndz)
+      have hprev : EBSumOfC (fun j => prevE (.prec cf cg) (Nat.pair x.unpair.1 j))
+            (x.unpair.2 - 1)
+          ≤ EBSumOfC (fun j => (fun c B m => Env5 (F - 1) c B m) (.prec cf cg) x j)
+              (x.unpair.2 - 1) := by
+        apply EBSumOfC_mono_f_le
+        intro j hj
+        have h1 := hp (.prec cf cg) (Nat.pair x.unpair.1 j)
+        have hsnd : (Nat.pair x.unpair.1 j).unpair.2 = j := by
+          rw [Nat.unpair_pair]
+        rw [hsnd] at h1
+        have hpair : Nat.pair x.unpair.1 j ≤ x := by
+          have hle : Nat.pair x.unpair.1 j
+              ≤ Nat.pair x.unpair.1 x.unpair.2 :=
+            pair_mono_local le_rfl (by omega)
+          rwa [Nat.pair_unpair] at hle
+        exact le_trans h1
+          (Env5_mono (F - 1) (F - 1) (.prec cf cg) (Nat.pair x.unpair.1 j) j x j
+            le_rfl hpair le_rfl)
+      show (x.unpair.2 + 1)
+          * (Env5sharp3aux prevE F d cf x.unpair.1 v
+            + maxUpTo (fun z => Env5sharp3aux prevE F d cg z v) (F - 1))
+        + EBSumOfC (fun j => prevE (.prec cf cg) (Nat.pair x.unpair.1 j))
+            (x.unpair.2 - 1)
+        ≤ (x.unpair.2 + 1)
+          * (Env5aux (fun c B m => Env5 (F - 1) c B m) F d cf (Nat.sqrt x)
+              (Nat.sqrt (Nat.sqrt x))
+            + Env5aux (fun c B m => Env5 (F - 1) c B m) F d cg (F - 1)
+              (Nat.sqrt (F - 1)))
+        + EBSumOfC (fun j => (fun c B m => Env5 (F - 1) c B m)
+            (.prec cf cg) x j) (x.unpair.2 - 1)
+      exact Nat.add_le_add
+        (Nat.mul_le_mul_left _ (Nat.add_le_add hfbound hgbound)) hprev
+    | rfind' cf =>
+      have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+      have hfst : x.unpair.1 ≤ Nat.sqrt x := by
+        have h1 : Nat.pair x.unpair.1 x.unpair.2 ≤ x := by
+          rwa [Nat.pair_unpair]
+        exact fst_le_sqrt_of_pair_le h1
+      refine le_trans (EBSumOfC_le (M := Env5aux (fun c B m => Env5 (F - 1) c B m)
+        F d cf ((Nat.sqrt x + x.unpair.2 + Nat.sqrt F + 1) ^ 2)
+          (x.unpair.2 + Nat.sqrt F)) ?_) ?_
+      · intro k hk
+        have hk2 : k ≤ Nat.sqrt F :=
+          le_trans (le_trans hk (Nat.min_le_left _ _)) (stopIdx_le_sqrt_rfind cf x F)
+        have hpair : Nat.pair x.unpair.1 (x.unpair.2 + k)
+            ≤ (Nat.sqrt x + x.unpair.2 + Nat.sqrt F + 1) ^ 2 := by
+          refine le_trans (pair_le_sq_add _ _) ?_
+          exact Nat.pow_le_pow_left (by omega) 2
+        have hsnd2 : (Nat.pair x.unpair.1 (x.unpair.2 + k)).unpair.2
+            ≤ x.unpair.2 + Nat.sqrt F := by
+          rw [Nat.unpair_pair]
+          omega
+        exact le_trans (ih cf _ (v - k) hcf)
+          (Env5aux_mono le_rfl
+            (fun c B m B' m' hB hm => Env5_mono (F - 1) (F - 1) c B m B' m' le_rfl hB hm)
+            d cf _ _ _ _ hpair hsnd2)
+      · show (min (stopIdx cf x F) v + 1)
+            * Env5aux (fun c B m => Env5 (F - 1) c B m) F d cf
+              ((Nat.sqrt x + x.unpair.2 + Nat.sqrt F + 1) ^ 2)
+              (x.unpair.2 + Nat.sqrt F)
+          ≤ (Nat.sqrt F + 1)
+            * Env5aux (fun c B m => Env5 (F - 1) c B m) F d cf
+              ((Nat.sqrt x + x.unpair.2 + Nat.sqrt F + 1) ^ 2)
+              (x.unpair.2 + Nat.sqrt F)
+        refine Nat.mul_le_mul_right _ ?_
+        have hh := stopIdx_le_sqrt_rfind cf x F
+        omega
+
+theorem Env5sharp3_le_Env5 : ∀ (F : Nat) (c : OCode) (x : Nat),
+    Env5sharp3 F c x ≤ Env5 F c x x.unpair.2 := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro c x
+    exact Env5sharp3aux_le_Env5aux (F := F + 1) (fun c y => ihF c y) (codeSize c) c x _ le_rfl
+
+theorem Env5sharp3aux_irrel (prevE : OCode → Nat → Nat) (F : Nat) :
+    ∀ (d e : Nat) (c : OCode) (x v : Nat),
+      codeSize c ≤ d → codeSize c ≤ e →
+      Env5sharp3aux prevE F d c x v = Env5sharp3aux prevE F e c x v := by
+  intro d
+  induction d with
+  | zero =>
+    intro e c x v hd _
+    have := codeSize_pos c
+    omega
+  | succ d ih =>
+    intro e c x v hd he
+    cases e with
+    | zero =>
+      have := codeSize_pos c
+      omega
+    | succ e =>
+      cases c with
+      | zero => rfl
+      | succ => rfl
+      | left => rfl
+      | right => rfl
+      | query => rfl
+      | pair cf cg =>
+        show Env5sharp3aux prevE F d cf x v + Env5sharp3aux prevE F d cg x v
+          = Env5sharp3aux prevE F e cf x v + Env5sharp3aux prevE F e cg x v
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        have hcge : codeSize cg ≤ e := by simp only [codeSize] at he; omega
+        rw [ih e cf x v hcf hcfe, ih e cg x v hcg hcge]
+      | comp cf cg =>
+        show Env5sharp3aux prevE F d cg x v
+            + Env5sharp3aux prevE F d cf (min (out0Val cg x F) (F - 1)) v
+          = Env5sharp3aux prevE F e cg x v
+            + Env5sharp3aux prevE F e cf (min (out0Val cg x F) (F - 1)) v
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        have hcge : codeSize cg ≤ e := by simp only [codeSize] at he; omega
+        rw [ih e cg x v hcg hcge, ih e cf _ v hcf hcfe]
+      | prec cf cg =>
+        show (x.unpair.2 + 1)
+            * (Env5sharp3aux prevE F d cf x.unpair.1 v
+              + maxUpTo (fun z => Env5sharp3aux prevE F d cg z v) (F - 1))
+          + EBSumOfC (fun j => prevE (.prec cf cg) (Nat.pair x.unpair.1 j))
+              (x.unpair.2 - 1)
+          = (x.unpair.2 + 1)
+            * (Env5sharp3aux prevE F e cf x.unpair.1 v
+              + maxUpTo (fun z => Env5sharp3aux prevE F e cg z v) (F - 1))
+          + EBSumOfC (fun j => prevE (.prec cf cg) (Nat.pair x.unpair.1 j))
+              (x.unpair.2 - 1)
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        have hcge : codeSize cg ≤ e := by simp only [codeSize] at he; omega
+        rw [ih e cf x.unpair.1 v hcf hcfe,
+          maxUpTo_congr (F - 1) (fun z _ => ih e cg z v hcg hcge)]
+      | rfind' cf =>
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        exact EBSumOfC_congr (fun k _ => ih e cf _ (v - k) hcf hcfe)
+
+theorem EnvPrec3'_mono_budgets_pw {Bf Bg Bf' Bg' : Nat → Nat}
+    (h : ∀ f, Bf f ≤ Bf' f ∧ Bg f ≤ Bg' f) :
+    ∀ (F m : Nat), EnvPrec3' Bf Bg F m ≤ EnvPrec3' Bf' Bg' F m := by
+  intro F
+  induction F with
+  | zero =>
+    intro m
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro m
+    cases m with
+    | zero =>
+      show (Bf (F + 1) + Bg (F + 1)) + EnvPrec3' Bf Bg F 0
+        ≤ (Bf' (F + 1) + Bg' (F + 1)) + EnvPrec3' Bf' Bg' F 0
+      exact Nat.add_le_add (Nat.add_le_add (h (F + 1)).1 (h (F + 1)).2) (ihF 0)
+    | succ m =>
+      show (m + 2) * (Bf (F + 1) + Bg (F + 1))
+          + EBSumOfC (fun j => EnvPrec3' Bf Bg F j) m
+        ≤ (m + 2) * (Bf' (F + 1) + Bg' (F + 1))
+          + EBSumOfC (fun j => EnvPrec3' Bf' Bg' F j) m
+      exact Nat.add_le_add
+        (Nat.mul_le_mul_left _ (Nat.add_le_add (h (F + 1)).1 (h (F + 1)).2))
+        (EBSumOfC_mono_f (fun j => ihF j) m)
+
+theorem Env5sharp3_prec_le_EnvPrec3's3 {cf cg : OCode} :
+    ∀ (F : Nat) (x : Nat), Env5sharp3 F (.prec cf cg) x
+      ≤ EnvPrec3' (fun F' => EBSumOfC (fun f =>
+            Env5sharp3aux (fun c x => Env5sharp3 (f - 1) c x) f
+              (codeSize cf + codeSize cg) cf x.unpair.1
+              (max (stopSumB3 f (codeSize cf + codeSize cg) cf x.unpair.1)
+                (maxUpTo (fun y => stopSumB3 f (codeSize cf + codeSize cg) cg y) (f - 1)))) F')
+          (fun F' => maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 (F' - 1) c x) F'
+              (codeSize cg) cg z
+              (max (stopSumB3 F' (codeSize cf + codeSize cg) cf x.unpair.1)
+                (maxUpTo (fun y => stopSumB3 F' (codeSize cf + codeSize cg) cg y) (F' - 1)))) (F' - 1))
+          F x.unpair.2 := by
+  intro F
+  induction F with
+  | zero =>
+    intro x
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro x
+    have hbud : stopSumB3 (F + 1) (codeSize (.prec cf cg)) (.prec cf cg) x
+        = max (stopSumB3 (F + 1) (codeSize cf + codeSize cg) cf x.unpair.1)
+            (maxUpTo (fun y => stopSumB3 (F + 1) (codeSize cf + codeSize cg) cg y) ((F + 1) - 1)) := by
+      rw [show codeSize (.prec cf cg) = (codeSize cf + codeSize cg) + 1 from by
+        simp only [codeSize]
+        omega]
+      rfl
+    have hcfb : Env5sharp3aux (fun c x => Env5sharp3 F c x) (F + 1)
+          (codeSize cf + codeSize cg) cf x.unpair.1
+          (stopSumB3 (F + 1) (codeSize (.prec cf cg)) (.prec cf cg) x)
+        ≤ EBSumOfC (fun f => Env5sharp3aux (fun c x => Env5sharp3 (f - 1) c x) f
+            (codeSize cf + codeSize cg) cf x.unpair.1
+            (max (stopSumB3 f (codeSize cf + codeSize cg) cf x.unpair.1)
+              (maxUpTo (fun y => stopSumB3 f (codeSize cf + codeSize cg) cg y) (f - 1)))) (F + 1) := by
+      rw [hbud]
+      exact le_EBSumOfC (g := fun f => Env5sharp3aux (fun c x => Env5sharp3 (f - 1) c x) f
+        (codeSize cf + codeSize cg) cf x.unpair.1
+        (max (stopSumB3 f (codeSize cf + codeSize cg) cf x.unpair.1)
+          (maxUpTo (fun y => stopSumB3 f (codeSize cf + codeSize cg) cg y) (f - 1)))) (B := F + 1) (z := F + 1) le_rfl
+    have hBgEq : maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 F c x) (F + 1)
+          (codeSize cf + codeSize cg) cg z
+          (stopSumB3 (F + 1) (codeSize (.prec cf cg)) (.prec cf cg) x)) F
+        = maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 F c x) (F + 1)
+          (codeSize cg) cg z
+          (max (stopSumB3 (F + 1) (codeSize cf + codeSize cg) cf x.unpair.1)
+            (maxUpTo (fun y => stopSumB3 (F + 1) (codeSize cf + codeSize cg) cg y) ((F + 1) - 1)))) F := by
+      rw [hbud]
+      exact maxUpTo_congr F (fun z _ => Env5sharp3aux_irrel _ _ _ _ _ _ _ (by omega) le_rfl)
+    have hprevterm : ∀ j, Env5sharp3 F (.prec cf cg) (Nat.pair x.unpair.1 j)
+        ≤ EnvPrec3' (fun F' => EBSumOfC (fun f =>
+              Env5sharp3aux (fun c x => Env5sharp3 (f - 1) c x) f
+                (codeSize cf + codeSize cg) cf x.unpair.1
+                (max (stopSumB3 f (codeSize cf + codeSize cg) cf x.unpair.1)
+                  (maxUpTo (fun y => stopSumB3 f (codeSize cf + codeSize cg) cg y) (f - 1)))) F')
+            (fun F' => maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 (F' - 1) c x) F'
+                (codeSize cg) cg z
+                (max (stopSumB3 F' (codeSize cf + codeSize cg) cf x.unpair.1)
+                  (maxUpTo (fun y => stopSumB3 F' (codeSize cf + codeSize cg) cg y) (F' - 1)))) (F' - 1)) F j := by
+      intro j
+      have h := ihF (Nat.pair x.unpair.1 j)
+      rwa [show (Nat.pair x.unpair.1 j).unpair.1 = x.unpair.1 by
+            rw [Nat.unpair_pair],
+          show (Nat.pair x.unpair.1 j).unpair.2 = j by
+            rw [Nat.unpair_pair]] at h
+    have heq : Env5sharp3 (F + 1) (.prec cf cg) x
+        = (x.unpair.2 + 1)
+          * (Env5sharp3aux (fun c x => Env5sharp3 F c x) (F + 1)
+              (codeSize cf + codeSize cg) cf x.unpair.1
+              (stopSumB3 (F + 1) (codeSize (.prec cf cg)) (.prec cf cg) x)
+            + maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 F c x) (F + 1)
+                (codeSize cf + codeSize cg) cg z
+                (stopSumB3 (F + 1) (codeSize (.prec cf cg)) (.prec cf cg) x)) F)
+        + EBSumOfC (fun j => Env5sharp3 F (.prec cf cg) (Nat.pair x.unpair.1 j))
+            (x.unpair.2 - 1) := by
+      show Env5sharp3aux (fun c x => Env5sharp3 F c x) (F + 1)
+          (codeSize (.prec cf cg)) (.prec cf cg) x
+          (stopSumB3 (F + 1) (codeSize (.prec cf cg)) (.prec cf cg) x) = _
+      set V := stopSumB3 (F + 1) (codeSize (.prec cf cg)) (.prec cf cg) x with hV
+      rw [show codeSize (.prec cf cg) = (codeSize cf + codeSize cg) + 1 from by
+        simp only [codeSize]
+        omega]
+      rfl
+    rw [heq]
+    cases hsnd : x.unpair.2 with
+    | zero =>
+      show (0 + 1)
+          * (Env5sharp3aux (fun c x => Env5sharp3 F c x) (F + 1)
+              (codeSize cf + codeSize cg) cf x.unpair.1
+              (stopSumB3 (F + 1) (codeSize (.prec cf cg)) (.prec cf cg) x)
+            + maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 F c x) (F + 1)
+                (codeSize cf + codeSize cg) cg z
+                (stopSumB3 (F + 1) (codeSize (.prec cf cg)) (.prec cf cg) x)) F)
+        + Env5sharp3 F (.prec cf cg) (Nat.pair x.unpair.1 0)
+        ≤ (EBSumOfC (fun f => Env5sharp3aux (fun c x => Env5sharp3 (f - 1) c x) f
+              (codeSize cf + codeSize cg) cf x.unpair.1
+              (max (stopSumB3 f (codeSize cf + codeSize cg) cf x.unpair.1)
+                (maxUpTo (fun y => stopSumB3 f (codeSize cf + codeSize cg) cg y) (f - 1)))) (F + 1)
+            + maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 F c x) (F + 1)
+                (codeSize cg) cg z
+                (max (stopSumB3 (F + 1) (codeSize cf + codeSize cg) cf x.unpair.1)
+                  (maxUpTo (fun y => stopSumB3 (F + 1) (codeSize cf + codeSize cg) cg y) ((F + 1) - 1)))) F)
+          + EnvPrec3' (fun F' => EBSumOfC (fun f =>
+                Env5sharp3aux (fun c x => Env5sharp3 (f - 1) c x) f
+                  (codeSize cf + codeSize cg) cf x.unpair.1
+                  (max (stopSumB3 f (codeSize cf + codeSize cg) cf x.unpair.1)
+                    (maxUpTo (fun y => stopSumB3 f (codeSize cf + codeSize cg) cg y) (f - 1)))) F')
+              (fun F' => maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 (F' - 1) c x) F'
+                  (codeSize cg) cg z
+                  (max (stopSumB3 F' (codeSize cf + codeSize cg) cf x.unpair.1)
+                    (maxUpTo (fun y => stopSumB3 F' (codeSize cf + codeSize cg) cg y) (F' - 1)))) (F' - 1)) F 0
+      rw [hBgEq]
+      have h0 := hprevterm 0
+      omega
+    | succ m =>
+      show (m + 1 + 1)
+          * (Env5sharp3aux (fun c x => Env5sharp3 F c x) (F + 1)
+              (codeSize cf + codeSize cg) cf x.unpair.1
+              (stopSumB3 (F + 1) (codeSize (.prec cf cg)) (.prec cf cg) x)
+            + maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 F c x) (F + 1)
+                (codeSize cf + codeSize cg) cg z
+                (stopSumB3 (F + 1) (codeSize (.prec cf cg)) (.prec cf cg) x)) F)
+        + EBSumOfC (fun j => Env5sharp3 F (.prec cf cg) (Nat.pair x.unpair.1 j)) m
+        ≤ (m + 2) * (EBSumOfC (fun f => Env5sharp3aux (fun c x => Env5sharp3 (f - 1) c x) f
+              (codeSize cf + codeSize cg) cf x.unpair.1
+              (max (stopSumB3 f (codeSize cf + codeSize cg) cf x.unpair.1)
+                (maxUpTo (fun y => stopSumB3 f (codeSize cf + codeSize cg) cg y) (f - 1)))) (F + 1)
+            + maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 F c x) (F + 1)
+                (codeSize cg) cg z
+                (max (stopSumB3 (F + 1) (codeSize cf + codeSize cg) cf x.unpair.1)
+                  (maxUpTo (fun y => stopSumB3 (F + 1) (codeSize cf + codeSize cg) cg y) ((F + 1) - 1)))) F)
+          + EBSumOfC (fun j => EnvPrec3' (fun F' => EBSumOfC (fun f =>
+                Env5sharp3aux (fun c x => Env5sharp3 (f - 1) c x) f
+                  (codeSize cf + codeSize cg) cf x.unpair.1
+                  (max (stopSumB3 f (codeSize cf + codeSize cg) cf x.unpair.1)
+                    (maxUpTo (fun y => stopSumB3 f (codeSize cf + codeSize cg) cg y) (f - 1)))) F')
+              (fun F' => maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 (F' - 1) c x) F'
+                  (codeSize cg) cg z
+                  (max (stopSumB3 F' (codeSize cf + codeSize cg) cf x.unpair.1)
+                    (maxUpTo (fun y => stopSumB3 F' (codeSize cf + codeSize cg) cg y) (F' - 1)))) (F' - 1)) F j) m
+      rw [hBgEq]
+      exact Nat.add_le_add (Nat.mul_le_mul_left _
+        (Nat.add_le_add hcfb le_rfl)) (EBSumOfC_mono_f hprevterm m)
+
+theorem Env5sharp3_prec_le_closed's {cf cg : OCode} (F : Nat) (x : Nat) :
+    Env5sharp3 F (.prec cf cg) x
+      ≤ (F + x.unpair.2 + 2) * 2 ^ x.unpair.2
+        * (maxUpTo (fun f => EBSumOfC (fun g => Env5sharp3aux (fun c x => Env5sharp3 (g - 1) c x) g
+              (codeSize cf + codeSize cg) cf x.unpair.1
+              (max (stopSumB3 g (codeSize cf + codeSize cg) cf x.unpair.1)
+                (maxUpTo (fun y => stopSumB3 g (codeSize cf + codeSize cg) cg y) (g - 1)))) f) F
+          + maxUpTo (fun f => maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 (f - 1) c x) f
+              (codeSize cg) cg z
+              (max (stopSumB3 f (codeSize cf + codeSize cg) cf x.unpair.1)
+                (maxUpTo (fun y => stopSumB3 f (codeSize cf + codeSize cg) cg y) (f - 1)))) (f - 1)) F) := by
+  have hmono : ∀ F1 F2, F1 ≤ F2 →
+      maxUpTo (fun f => EBSumOfC (fun g => Env5sharp3aux (fun c x => Env5sharp3 (g - 1) c x) g
+              (codeSize cf + codeSize cg) cf x.unpair.1
+              (max (stopSumB3 g (codeSize cf + codeSize cg) cf x.unpair.1)
+                (maxUpTo (fun y => stopSumB3 g (codeSize cf + codeSize cg) cg y) (g - 1)))) f) F1
+        ≤ maxUpTo (fun f => EBSumOfC (fun g => Env5sharp3aux (fun c x => Env5sharp3 (g - 1) c x) g
+              (codeSize cf + codeSize cg) cf x.unpair.1
+              (max (stopSumB3 g (codeSize cf + codeSize cg) cf x.unpair.1)
+                (maxUpTo (fun y => stopSumB3 g (codeSize cf + codeSize cg) cg y) (g - 1)))) f) F2
+      ∧ maxUpTo (fun f => maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 (f - 1) c x) f
+              (codeSize cg) cg z
+              (max (stopSumB3 f (codeSize cf + codeSize cg) cf x.unpair.1)
+                (maxUpTo (fun y => stopSumB3 f (codeSize cf + codeSize cg) cg y) (f - 1)))) (f - 1)) F1
+        ≤ maxUpTo (fun f => maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 (f - 1) c x) f
+              (codeSize cg) cg z
+              (max (stopSumB3 f (codeSize cf + codeSize cg) cf x.unpair.1)
+                (maxUpTo (fun y => stopSumB3 f (codeSize cf + codeSize cg) cg y) (f - 1)))) (f - 1)) F2 := by
+    intro F1 F2 hF
+    exact ⟨maxUpTo_mono_B F1 F2 hF, maxUpTo_mono_B F1 F2 hF⟩
+  refine le_trans (Env5sharp3_prec_le_EnvPrec3's3 F x) ?_
+  refine le_trans (EnvPrec3'_mono_budgets_pw (Bf' := fun F' =>
+      maxUpTo (fun f => EBSumOfC (fun g => Env5sharp3aux (fun c x => Env5sharp3 (g - 1) c x) g
+              (codeSize cf + codeSize cg) cf x.unpair.1
+              (max (stopSumB3 g (codeSize cf + codeSize cg) cf x.unpair.1)
+                (maxUpTo (fun y => stopSumB3 g (codeSize cf + codeSize cg) cg y) (g - 1)))) f) F')
+    (Bg' := fun F' => maxUpTo (fun f => maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 (f - 1) c x) f
+              (codeSize cg) cg z
+              (max (stopSumB3 f (codeSize cf + codeSize cg) cf x.unpair.1)
+                (maxUpTo (fun y => stopSumB3 f (codeSize cf + codeSize cg) cg y) (f - 1)))) (f - 1)) F')
+    (fun f => ⟨le_maxUpTo f f le_rfl, le_maxUpTo f f le_rfl⟩) F x.unpair.2) ?_
+  refine le_trans (EnvPrec3'_le_EnvPrec hmono F x.unpair.2) ?_
+  refine le_trans (Nat.add_le_add (EnvPrec_le_pow2 _ _ _ _) le_rfl) ?_
+  have e : (x.unpair.2 + 1) * 2 ^ x.unpair.2
+        * (maxUpTo (fun f => EBSumOfC (fun g => Env5sharp3aux (fun c x => Env5sharp3 (g - 1) c x) g
+              (codeSize cf + codeSize cg) cf x.unpair.1
+              (max (stopSumB3 g (codeSize cf + codeSize cg) cf x.unpair.1)
+                (maxUpTo (fun y => stopSumB3 g (codeSize cf + codeSize cg) cg y) (g - 1)))) f) F
+          + maxUpTo (fun f => maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 (f - 1) c x) f
+              (codeSize cg) cg z
+              (max (stopSumB3 f (codeSize cf + codeSize cg) cf x.unpair.1)
+                (maxUpTo (fun y => stopSumB3 f (codeSize cf + codeSize cg) cg y) (f - 1)))) (f - 1)) F)
+      + (F + 1) * 2 ^ x.unpair.2
+        * (maxUpTo (fun f => EBSumOfC (fun g => Env5sharp3aux (fun c x => Env5sharp3 (g - 1) c x) g
+              (codeSize cf + codeSize cg) cf x.unpair.1
+              (max (stopSumB3 g (codeSize cf + codeSize cg) cf x.unpair.1)
+                (maxUpTo (fun y => stopSumB3 g (codeSize cf + codeSize cg) cg y) (g - 1)))) f) F
+          + maxUpTo (fun f => maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 (f - 1) c x) f
+              (codeSize cg) cg z
+              (max (stopSumB3 f (codeSize cf + codeSize cg) cf x.unpair.1)
+                (maxUpTo (fun y => stopSumB3 f (codeSize cf + codeSize cg) cg y) (f - 1)))) (f - 1)) F)
+    = (F + x.unpair.2 + 2) * 2 ^ x.unpair.2
+      * (maxUpTo (fun f => EBSumOfC (fun g => Env5sharp3aux (fun c x => Env5sharp3 (g - 1) c x) g
+              (codeSize cf + codeSize cg) cf x.unpair.1
+              (max (stopSumB3 g (codeSize cf + codeSize cg) cf x.unpair.1)
+                (maxUpTo (fun y => stopSumB3 g (codeSize cf + codeSize cg) cg y) (g - 1)))) f) F
+          + maxUpTo (fun f => maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 (f - 1) c x) f
+              (codeSize cg) cg z
+              (max (stopSumB3 f (codeSize cf + codeSize cg) cf x.unpair.1)
+                (maxUpTo (fun y => stopSumB3 f (codeSize cf + codeSize cg) cg y) (f - 1)))) (f - 1)) F) := by ring
+  exact le_of_eq e
+
+theorem Env5sharp3aux_nestedRfind_le {prevE : OCode → Nat → Nat} {F : Nat}
+    (hp : ∀ c y, prevE c y ≤ Env5 (F - 1) c y y.unpair.2) :
+    ∀ (δ D : Nat) (cf : OCode) (x v : Nat), δ + codeSize cf ≤ D →
+      Env5sharp3aux prevE F D (nestedRfind δ cf) x v
+        ≤ (min (stopIdx cf x F) v + 1)
+          * maxUpTo (fun t => Env5sharp3aux prevE F (codeSize cf) cf
+              (Nat.pair x.unpair.1 t) (v - (t - x.unpair.2)))
+              (x.unpair.2 + stopIdx cf x F) := by
+  intro δ
+  induction δ with
+  | zero =>
+    intro D cf x v hD
+    refine le_trans ?_ (Nat.le_mul_of_pos_left _ (by omega))
+    refine le_trans (le_of_eq (Env5sharp3aux_irrel prevE F D (codeSize cf) cf x v
+      (by omega) le_rfl)) ?_
+    have hle := le_maxUpTo (g := fun t => Env5sharp3aux prevE F (codeSize cf) cf
+        (Nat.pair x.unpair.1 t) (v - (t - x.unpair.2)))
+      (x.unpair.2 + stopIdx cf x F) x.unpair.2 (by omega)
+    simpa only [Nat.pair_unpair, Nat.sub_self, Nat.sub_zero] using hle
+  | succ δ ih =>
+    intro D cf x v hD
+    cases δ with
+    | zero =>
+      obtain ⟨D', rfl⟩ : ∃ D', D = D' + 1 := ⟨D - 1, by omega⟩
+      show EBSumOfC (fun k => Env5sharp3aux prevE F D' cf
+            (Nat.pair x.unpair.1 (x.unpair.2 + k)) (v - k))
+          (min (stopIdx cf x F) v) ≤ _
+      refine le_trans (EBSumOfC_le (M := maxUpTo (fun t => Env5sharp3aux prevE F (codeSize cf) cf
+            (Nat.pair x.unpair.1 t) (v - (t - x.unpair.2)))
+            (x.unpair.2 + stopIdx cf x F)) ?_) (le_refl _)
+      intro k hk
+      have hk2 : k ≤ stopIdx cf x F := le_trans hk (Nat.min_le_left _ _)
+      refine le_trans (le_of_eq (Env5sharp3aux_irrel prevE F D' (codeSize cf) cf
+        (Nat.pair x.unpair.1 (x.unpair.2 + k)) (v - k) (by omega) le_rfl)) ?_
+      have hle := le_maxUpTo (g := fun t => Env5sharp3aux prevE F (codeSize cf) cf
+          (Nat.pair x.unpair.1 t) (v - (t - x.unpair.2)))
+        (x.unpair.2 + stopIdx cf x F) (x.unpair.2 + k) (by omega)
+      simpa only [Nat.add_sub_cancel_left] using hle
+    | succ δ' =>
+      obtain ⟨D', rfl⟩ : ∃ D', D = D' + 1 := ⟨D - 1, by omega⟩
+      show EBSumOfC (fun k => Env5sharp3aux prevE F D' (nestedRfind (δ' + 1) cf)
+            (Nat.pair x.unpair.1 (x.unpair.2 + k)) (v - k))
+          (min (stopIdx (nestedRfind (δ' + 1) cf) x F) v) ≤ _
+      rw [stopIdx_nestedRfind_eq_zero (δ' + 1) cf x F (by omega),
+        Nat.min_eq_left (Nat.zero_le v)]
+      show Env5sharp3aux prevE F D' (nestedRfind (δ' + 1) cf)
+          (Nat.pair x.unpair.1 (x.unpair.2 + 0)) (v - 0) ≤ _
+      simp only [Nat.add_zero, Nat.sub_zero]
+      rw [Nat.pair_unpair]
+      refine le_trans (ih D' cf x v (by omega)) ?_
+      refine Nat.mul_le_mul_right _ ?_
+      omega
+
+theorem Env5sharp3_nestedRfind_le_gen : ∀ (F δ : Nat) (cf : OCode) (x : Nat),
+    Env5sharp3 (F + 1) (nestedRfind δ cf) x
+      ≤ (min (stopIdx cf x (F + 1)) (stopSumB3 (F + 1) (codeSize (nestedRfind δ cf)) (nestedRfind δ cf) x) + 1)
+        * maxUpTo (fun t => Env5sharp3aux (fun c x => Env5sharp3 F c x) (F + 1) (codeSize cf) cf
+            (Nat.pair x.unpair.1 t)
+            (stopSumB3 (F + 1) (codeSize (nestedRfind δ cf)) (nestedRfind δ cf) x - (t - x.unpair.2)))
+            (x.unpair.2 + stopIdx cf x (F + 1)) := by
+  intro F δ cf x
+  exact Env5sharp3aux_nestedRfind_le (fun c y => Env5sharp3_le_Env5 F c y)
+    δ (codeSize (nestedRfind δ cf)) cf x _
+    (by rw [codeSize_nestedRfind])
+
+theorem Env5sharp3_precSatCode_lt_altQ's3 : ∀ s, 4 ≤ s →
+    Ψv5 (12 * s + 10) (precSatCode s) (Nat.pair 0 1) < altQ (4 * s + 2) := by
+  intro s hs
+  have hsqrt : Nat.sqrt (12 * s + 9) ≤ 2 * s + 3 := by
+    have h1 : Nat.sqrt (12 * s + 9) ≤ Nat.sqrt ((2 * s + 3) ^ 2) := by
+      apply Nat.sqrt_le_sqrt
+      have e : (2 * s + 3) ^ 2 = 4 * s * s + 12 * s + 9 := by ring
+      rw [e]
+      omega
+    have h2 : Nat.sqrt ((2 * s + 3) ^ 2) ≤ 2 * s + 3 :=
+      sqrt_sq_le _ _ (by rw [pow_two])
+    exact le_trans h1 h2
+  have hBg : Env5 (12 * s + 10) (precChain 1) (12 * s + 9) (Nat.sqrt (12 * s + 9))
+      ≤ (16 * s + 18) * 2 ^ (2 * s + 4) := by
+    have h1 : Env5 (12 * s + 10) (precChain 1) (12 * s + 9) (Nat.sqrt (12 * s + 9))
+        ≤ EnvPrec2 (Env5 (12 * s + 10) .query (Nat.sqrt (12 * s + 9))
+            (Nat.sqrt (Nat.sqrt (12 * s + 9))))
+            (Env5 (12 * s + 10) .query (12 * s + 10 - 1)
+              (Nat.sqrt (12 * s + 10 - 1)))
+            (12 * s + 10) (Nat.sqrt (12 * s + 9)) :=
+      Env5_prec_le_EnvPrec2 (12 * s + 10) .query .query (12 * s + 9)
+        (Nat.sqrt (12 * s + 9))
+    have h2 : EnvPrec2 (Env5 (12 * s + 10) .query (Nat.sqrt (12 * s + 9))
+            (Nat.sqrt (Nat.sqrt (12 * s + 9))))
+            (Env5 (12 * s + 10) .query (12 * s + 10 - 1)
+              (Nat.sqrt (12 * s + 10 - 1)))
+            (12 * s + 10) (Nat.sqrt (12 * s + 9))
+        ≤ EnvPrec2 1 1 (12 * s + 10) (Nat.sqrt (12 * s + 9)) :=
+      EnvPrec2_mono_budgets (Env5_query_le_one _ _ _) (Env5_query_le_one _ _ _)
+        (12 * s + 10) (Nat.sqrt (12 * s + 9))
+    refine le_trans h1 (le_trans h2 ?_)
+    show EnvPrec 1 1 (12 * s + 10) (Nat.sqrt (12 * s + 9))
+        + ((12 * s + 10) + Nat.sqrt (12 * s + 9) + 1) * 2 ^ (Nat.sqrt (12 * s + 9)) * (1 + 1)
+      ≤ (16 * s + 18) * 2 ^ (2 * s + 4)
+    refine le_trans (Nat.add_le_add (EnvPrec_le_pow2 1 1 _ _) le_rfl) ?_
+    have hpow : (2 : Nat) ^ (Nat.sqrt (12 * s + 9)) ≤ 2 ^ (2 * s + 3) :=
+      Nat.pow_le_pow_right (by norm_num) hsqrt
+    calc (Nat.sqrt (12 * s + 9) + 1) * 2 ^ (Nat.sqrt (12 * s + 9)) * (1 + 1)
+          + ((12 * s + 10) + Nat.sqrt (12 * s + 9) + 1)
+            * 2 ^ (Nat.sqrt (12 * s + 9)) * (1 + 1)
+        = (12 * s + 12 + 2 * Nat.sqrt (12 * s + 9)) * 2 ^ (Nat.sqrt (12 * s + 9)) * 2 := by
+          ring
+      _ ≤ (16 * s + 18) * 2 ^ (2 * s + 3) * 2 := by
+          refine Nat.mul_le_mul (Nat.mul_le_mul ?_ hpow) le_rfl
+          omega
+      _ = (16 * s + 18) * 2 ^ (2 * s + 4) := by
+          rw [show (2 * s + 4) = (2 * s + 3) + 1 from rfl, pow_succ']
+          ring
   have harith : ∀ s, 4 ≤ s →
       (12 * s + 13) * 2 * ((12 * s + 11) * (6 * s + 1) + (16 * s + 18) * 2 ^ (2 * s + 4))
         < 3 ^ (4 * s + 2) := by
@@ -23866,10 +24823,10 @@ theorem Env5sharp2_precSatCode_lt_altQ's : ∀ s, 4 ≤ s →
     induction s, hs using Nat.le_induction with
     | base => norm_num
     | succ s hs ih =>
-      have hp : (2 : Nat) ^ (2 * (s + 1) + 6) = 4 * 2 ^ (2 * s + 6) := by
-        calc (2 : Nat) ^ (2 * (s + 1) + 6) = 2 ^ ((2 * s + 6) + 2) := by congr 1
-          _ = 2 ^ (2 * s + 6) * 2 ^ 2 := pow_add _ _ _
-          _ = 4 * 2 ^ (2 * s + 6) := by ring
+      have hp : (2 : Nat) ^ (2 * (s + 1) + 4) = 4 * 2 ^ (2 * s + 4) := by
+        calc (2 : Nat) ^ (2 * (s + 1) + 4) = 2 ^ ((2 * s + 4) + 2) := by congr 1
+          _ = 2 ^ (2 * s + 4) * 2 ^ 2 := pow_add _ _ _
+          _ = 4 * 2 ^ (2 * s + 4) := by ring
       have h81 : (81 : Nat) * 3 ^ (4 * s + 2) = 3 ^ (4 * (s + 1) + 2) := by
         calc (81 : Nat) * 3 ^ (4 * s + 2) = 3 ^ 4 * 3 ^ (4 * s + 2) := by norm_num
           _ = 3 ^ ((4 * s + 2) + 4) := by
@@ -23881,28 +24838,33 @@ theorem Env5sharp2_precSatCode_lt_altQ's : ∀ s, 4 ≤ s →
             * ((12 * (s + 1) + 11) * (6 * (s + 1) + 1) + (16 * (s + 1) + 18) * 2 ^ (2 * (s + 1) + 4))
           ≤ 16 * ((12 * s + 13) * 2
             * ((12 * s + 11) * (6 * s + 1) + (16 * s + 18) * 2 ^ (2 * s + 4))) := by
-        have e1 : (12 * (s + 1) + 13) * 2
+        calc (12 * (s + 1) + 13) * 2
               * ((12 * (s + 1) + 11) * (6 * (s + 1) + 1) + (16 * (s + 1) + 18) * 2 ^ (2 * (s + 1) + 4))
-            = (12 * s + 25) * 2
-              * ((12 * s + 23) * (6 * s + 7) + (16 * s + 34) * (4 * 2 ^ (2 * s + 4))) := by
-          rw [hp]; ring
-        have e2 : 16 * ((12 * s + 13) * 2
-              * ((12 * s + 11) * (6 * s + 1) + (16 * s + 18) * 2 ^ (2 * s + 4)))
-            = (2 * (12 * s + 13)) * 2
-              * ((12 * s + 23) * (6 * s + 7) + (16 * s + 34) * (4 * 2 ^ (2 * s + 4))
-                + ((12 * s + 11) * (6 * s + 1) + (16 * s + 18) * 2 ^ (2 * s + 4))
-                + ((12 * s + 23) * (6 * s + 7) + (16 * s + 34) * (4 * 2 ^ (2 * s + 4)))) := by
-          ring
-        rw [e1, e2]
-        refine Nat.mul_le_mul (Nat.mul_le_mul ?_ le_rfl) ?_
-        · omega
-        · have hss : s * 4 ≤ s * s := Nat.mul_le_mul_left s (by omega)
-          have hss2 : (12 * s + 23) * (6 * s + 7) + (16 * s + 34) * (4 * 2 ^ (2 * s + 4))
-              ≤ (12 * s + 23) * (6 * s + 7) + (16 * s + 34) * (4 * 2 ^ (2 * s + 4))
-              + ((12 * s + 11) * (6 * s + 1) + (16 * s + 18) * 2 ^ (2 * s + 4))
-              + ((12 * s + 23) * (6 * s + 7) + (16 * s + 34) * (4 * 2 ^ (2 * s + 4))) := by
-            omega
-          exact hss2
+            = (12 * s + 25) * 2 * ((12 * s + 23) * (6 * s + 7)
+                + (16 * s + 34) * (4 * 2 ^ (2 * s + 4))) := by
+              rw [hp]; ring
+          _ ≤ (2 * (12 * s + 13)) * 2 * ((12 * s + 23) * (6 * s + 7)
+                + (16 * s + 34) * (4 * 2 ^ (2 * s + 4))) := by
+              refine Nat.mul_le_mul_right _ ?_
+              exact Nat.mul_le_mul_right _ (by omega)
+          _ ≤ (2 * (12 * s + 13)) * 2 * (8 * ((12 * s + 11) * (6 * s + 1)
+                + (16 * s + 18) * 2 ^ (2 * s + 4))) := by
+              refine Nat.mul_le_mul_left _ ?_
+              have hfirst : (12 * s + 23) * (6 * s + 7)
+                  ≤ 8 * ((12 * s + 11) * (6 * s + 1)) := by
+                calc (12 * s + 23) * (6 * s + 7)
+                    ≤ (4 * (12 * s + 11)) * (2 * (6 * s + 1)) :=
+                      Nat.mul_le_mul (by omega) (by omega)
+                  _ = 8 * ((12 * s + 11) * (6 * s + 1)) := by ring
+              have hsecond : (16 * s + 34) * (4 * 2 ^ (2 * s + 4))
+                  ≤ 8 * ((16 * s + 18) * 2 ^ (2 * s + 4)) := by
+                calc (16 * s + 34) * (4 * 2 ^ (2 * s + 4))
+                    ≤ (2 * (16 * s + 18)) * (4 * 2 ^ (2 * s + 4)) :=
+                      Nat.mul_le_mul_right _ (by omega)
+                  _ = 8 * ((16 * s + 18) * 2 ^ (2 * s + 4)) := by ring
+              omega
+          _ = 16 * ((12 * s + 13) * 2
+              * ((12 * s + 11) * (6 * s + 1) + (16 * s + 18) * 2 ^ (2 * s + 4))) := by ring
       calc (12 * (s + 1) + 13) * 2
             * ((12 * (s + 1) + 11) * (6 * (s + 1) + 1) + (16 * (s + 1) + 18) * 2 ^ (2 * (s + 1) + 4))
           ≤ 16 * ((12 * s + 13) * 2
@@ -23911,59 +24873,117 @@ theorem Env5sharp2_precSatCode_lt_altQ's : ∀ s, 4 ≤ s →
             have hQ : (0 : Nat) < 3 ^ (4 * s + 2) := Nat.pow_pos (by norm_num)
             omega
         _ = 3 ^ (4 * (s + 1) + 2) := h81
-  have hclosed := Env5sharp2_prec_le_closed's (cf := tpCode (3 * s))
-    (cg := precChain 1) (12 * s + 10) (Nat.pair 0 1)
-  simp only [Nat.unpair_pair] at hclosed
-  have hun0 : (0 : Nat).unpair = (0, 0) := by
-    have h00 : Nat.pair 0 0 = 0 := by rw [pair_eq_local]; norm_num
-    rw [← h00]
-    exact Nat.unpair_pair 0 0
-  simp only [hun0] at hclosed
+  have hBfup : ∀ f, EBSumOfC (fun g => Env5sharp3aux (fun c x => Env5sharp3 (g - 1) c x) g
+        (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (tpCode (3 * s)) 0
+        (max (stopSumB3 g (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (tpCode (3 * s)) 0)
+          (maxUpTo (fun y => stopSumB3 g (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (precChain 1) y) (g - 1)))) f
+      ≤ (f + 1) * (6 * s + 1) := by
+    intro f
+    refine le_trans (EBSumOfC_le (M := 6 * s + 1) ?_) ?_
+    · intro g _
+      cases g with
+      | zero =>
+        have haux0 : ∀ (d t B v : Nat),
+            Env5sharp3aux (fun c x => Env5sharp3 (0 - 1) c x) 0 d (tpCode t) B v = 0 := by
+          intro d t
+          induction t generalizing d with
+          | zero =>
+            intro B v
+            cases d with
+            | zero => rfl
+            | succ d => rfl
+          | succ t ih =>
+            intro B v
+            cases d with
+            | zero => rfl
+            | succ d =>
+              show Env5sharp3aux (fun c x => Env5sharp3 (0 - 1) c x) 0 d .succ B v
+                  + Env5sharp3aux (fun c x => Env5sharp3 (0 - 1) c x) 0 d (tpCode t) B v = 0
+              have hs0 : Env5sharp3aux (fun c x => Env5sharp3 (0 - 1) c x) 0 d .succ B v = 0 := by
+                cases d with
+                | zero => rfl
+                | succ d => rfl
+              have h2 := ih d B v
+              omega
+        have hh := haux0 (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (3 * s) 0 (max (stopSumB3 0 (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (tpCode (3 * s)) 0)
+          (maxUpTo (fun y => stopSumB3 0 (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (precChain 1) y) (0 - 1)))
+        omega
+      | succ g =>
+        refine le_trans (Env5sharp3aux_le_Env5aux (fun c y => Env5sharp3_le_Env5 g c y)
+          _ (tpCode (3 * s)) 0 _ (by omega)) ?_
+        refine le_trans (le_of_eq (Env5aux_eq g _ (tpCode (3 * s)) _ _ (by omega))) ?_
+        have hh := Env5_tpCode_le (3 * s) (g + 1) 0 (0 : Nat).unpair.2
+        omega
+    · exact le_refl _
   have halt := altQ_ge_pow3 (4 * s + 2)
   have h4 := harith s hs
-  have e9 : 12 * s + 10 - 1 = 12 * s + 9 := by omega
-  rw [e9] at hclosed
-  have hle1 : 6 * s + 1 ≤ (16 * s + 18) * 2 ^ (2 * s + 4) := by
-    calc 6 * s + 1 ≤ (16 * s + 18) * 1 := by omega
-      _ ≤ (16 * s + 18) * 2 ^ (2 * s + 4) :=
-        Nat.mul_le_mul_left _ (Nat.one_le_pow _ _ (by norm_num))
-  have hle2 : (12 * s + 10 + 1 + 2) * 2 ^ 1
-        * (EBSumOfC (fun f => Env5sharp2aux (fun c x => Env5sharp2 (f - 1) c x) f
-              (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (tpCode (3 * s)) 0
-              (stopSumB f (codeSize (tpCode (3 * s)) + codeSize (precChain 1))
-                (tpCode (3 * s)) 0)) (12 * s + 10)
-          + Env5 (12 * s + 10) (precChain 1) (12 * s + 9) (Nat.sqrt (12 * s + 9)))
-      ≤ (12 * s + 13) * (16 * s + 18) * 2 ^ (2 * s + 6) := by
-    calc (12 * s + 10 + 1 + 2) * 2 ^ 1
-          * (EBSumOfC (fun f => Env5sharp2aux (fun c x => Env5sharp2 (f - 1) c x) f
-                (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (tpCode (3 * s)) 0
-                (stopSumB f (codeSize (tpCode (3 * s)) + codeSize (precChain 1))
-                  (tpCode (3 * s)) 0)) (12 * s + 10)
-            + Env5 (12 * s + 10) (precChain 1) (12 * s + 9) (Nat.sqrt (12 * s + 9)))
-        ≤ (12 * s + 13) * 2 ^ 1
+  have hBfbound : maxUpTo (fun f => EBSumOfC (fun g => Env5sharp3aux (fun c x => Env5sharp3 (g - 1) c x) g
+        (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (tpCode (3 * s)) 0
+        (max (stopSumB3 g (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (tpCode (3 * s)) 0)
+          (maxUpTo (fun y => stopSumB3 g (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (precChain 1) y) (g - 1)))) f)
+        (12 * s + 10)
+      ≤ (12 * s + 11) * (6 * s + 1) := by
+    refine maxUpTo_le (12 * s + 10) (fun f hf => ?_)
+    refine le_trans (hBfup f) ?_
+    exact Nat.mul_le_mul_right _ (by omega)
+  have hBgup : maxUpTo (fun f => maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 (f - 1) c x) f
+        (codeSize (precChain 1)) (precChain 1) z
+        (max (stopSumB3 f (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (tpCode (3 * s)) 0)
+          (maxUpTo (fun y => stopSumB3 f (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (precChain 1) y) (f - 1)))) (f - 1))
+        (12 * s + 10)
+      ≤ (16 * s + 18) * 2 ^ (2 * s + 4) := by
+    refine maxUpTo_le (12 * s + 10) (fun f hf => ?_)
+    refine le_trans ?_ hBg
+    refine maxUpTo_le (f - 1) (fun z hz => ?_)
+    cases f with
+    | zero =>
+      refine le_trans (Env5sharp3aux_le_Env5aux (fun c y => Env5sharp3_le_Env5 (0 - 1) c y)
+        _ (precChain 1) z _ (by omega)) ?_
+      refine le_trans (Env5aux_mono (Nat.le_succ 0)
+        (fun c B m B' m' hB hm => Env5_mono 0 (0 - 1) c B m B' m' (by omega) hB hm)
+        _ (precChain 1) z z.unpair.2 z z.unpair.2 le_rfl le_rfl) ?_
+      refine le_trans (le_of_eq (Env5aux_eq 0 _ (precChain 1) _ _ (by omega))) ?_
+      have hsndz : z.unpair.2 ≤ Nat.sqrt (12 * s + 9) := by
+        refine le_trans (Nat.le_sqrt.mpr (le_trans (snd_sq_le_pair z) hz)) ?_
+        exact Nat.sqrt_le_sqrt (by omega)
+      exact Env5_mono (12 * s + 10) 1 (precChain 1) z z.unpair.2 (12 * s + 9)
+        (Nat.sqrt (12 * s + 9)) (by omega) (by omega) hsndz
+    | succ g =>
+      refine le_trans (Env5sharp3aux_le_Env5aux (fun c y => Env5sharp3_le_Env5 g c y)
+        _ (precChain 1) z _ (by omega)) ?_
+      refine le_trans (le_of_eq (Env5aux_eq g _ (precChain 1) _ _ (by omega))) ?_
+      have hsndz : z.unpair.2 ≤ Nat.sqrt (12 * s + 9) := by
+        have h1 : z.unpair.2 ≤ Nat.sqrt g :=
+          Nat.le_sqrt.mpr (le_trans (snd_sq_le_pair z) hz)
+        refine le_trans h1 ?_
+        exact Nat.sqrt_le_sqrt (by omega)
+      exact Env5_mono (12 * s + 10) (g + 1) (precChain 1) z z.unpair.2 (12 * s + 9)
+        (Nat.sqrt (12 * s + 9)) hf (by omega) hsndz
+  refine lt_of_le_of_lt (le_trans (Ψv5_le_Env5sharp3 _ _ _) (le_trans (Env5sharp3_prec_le_closed's (cf := tpCode (3 * s)) (cg := precChain 1) (12 * s + 10) (Nat.pair 0 1)) ?_)) (lt_of_lt_of_le h4 halt)
+  show (12 * s + 10 + 1 + 2) * 2 ^ 1
+        * (maxUpTo (fun f => EBSumOfC (fun g => Env5sharp3aux (fun c x => Env5sharp3 (g - 1) c x) g
+        (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (tpCode (3 * s)) 0
+        (max (stopSumB3 g (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (tpCode (3 * s)) 0)
+          (maxUpTo (fun y => stopSumB3 g (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (precChain 1) y) (g - 1)))) f) (12 * s + 10)
+          + maxUpTo (fun f => maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 (f - 1) c x) f
+        (codeSize (precChain 1)) (precChain 1) z
+        (max (stopSumB3 f (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (tpCode (3 * s)) 0)
+          (maxUpTo (fun y => stopSumB3 f (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (precChain 1) y) (f - 1)))) (f - 1)) (12 * s + 10))
+      ≤ (12 * s + 13) * 2 * ((12 * s + 11) * (6 * s + 1) + (16 * s + 18) * 2 ^ (2 * s + 4))
+  calc (12 * s + 10 + 1 + 2) * 2 ^ 1
+        * (maxUpTo (fun f => EBSumOfC (fun g => Env5sharp3aux (fun c x => Env5sharp3 (g - 1) c x) g
+        (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (tpCode (3 * s)) 0
+        (max (stopSumB3 g (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (tpCode (3 * s)) 0)
+          (maxUpTo (fun y => stopSumB3 g (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (precChain 1) y) (g - 1)))) f) (12 * s + 10)
+          + maxUpTo (fun f => maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 (f - 1) c x) f
+        (codeSize (precChain 1)) (precChain 1) z
+        (max (stopSumB3 f (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (tpCode (3 * s)) 0)
+          (maxUpTo (fun y => stopSumB3 f (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (precChain 1) y) (f - 1)))) (f - 1)) (12 * s + 10))
+      ≤ (12 * s + 13) * 2 ^ 1
           * ((12 * s + 11) * (6 * s + 1) + (16 * s + 18) * 2 ^ (2 * s + 4)) :=
-          Nat.mul_le_mul_left _ (Nat.add_le_add hBf hBg)
-      _ ≤ (12 * s + 13) * 2 ^ 1 * (2 * ((16 * s + 18) * 2 ^ (2 * s + 4))) := by
-          refine Nat.mul_le_mul_left _ ?_
-          refine le_trans (Nat.add_le_add hle1 le_rfl) ?_
-          have e : (16 * s + 18) * 2 ^ (2 * s + 4) + (16 * s + 18) * 2 ^ (2 * s + 4)
-              = 2 * ((16 * s + 18) * 2 ^ (2 * s + 4)) := by ring
-          exact le_of_eq e
-      _ = (12 * s + 13) * (16 * s + 18) * 2 ^ (2 * s + 6) := by
-          rw [show (2 : Nat) ^ (2 * s + 6) = 4 * 2 ^ (2 * s + 4) from by
-            calc (2 : Nat) ^ (2 * s + 6) = 2 ^ ((2 * s + 4) + 2) := by congr 1
-              _ = 2 ^ (2 * s + 4) * 2 ^ 2 := pow_add _ _ _
-              _ = 4 * 2 ^ (2 * s + 4) := by ring]
-          ring
-  exact lt_of_le_of_lt (le_trans (Ψv5_le_Env5sharp2 _ _ _)
-    (le_trans hclosed hle2)) (lt_of_lt_of_le h4 halt)
-
-
-
-
-
-
-
+        Nat.mul_le_mul_left _ (Nat.add_le_add hBfbound hBgup)
+    _ = (12 * s + 13) * 2 * ((12 * s + 11) * (6 * s + 1) + (16 * s + 18) * 2 ^ (2 * s + 4)) := by
+        ring
 
 #print axioms eval_empty_le_Ψv3_aux
 
@@ -24085,6 +25105,17 @@ theorem Env5sharp2_precSatCode_lt_altQ's : ∀ s, 4 ≤ s →
 #print axioms Env5sharp2_prec_le_closed
 #print axioms Env5_tpCode_le
 #print axioms Env5sharp2_precSatCode_lt_altQ
+#print axioms Ψv5aux_le_Env5sharp3aux
+#print axioms Ψv5_le_Env5sharp3
+#print axioms tmCost_le_Env5sharp3
+#print axioms Env5sharp3aux_le_Env5aux
+#print axioms Env5sharp3_le_Env5
+#print axioms Env5sharp3aux_irrel
+#print axioms Env5sharp3_prec_le_EnvPrec3's3
+#print axioms Env5sharp3_prec_le_closed's
+#print axioms Env5sharp3aux_nestedRfind_le
+#print axioms Env5sharp3_nestedRfind_le_gen
+#print axioms Env5sharp3_precSatCode_lt_altQ's3
 #print axioms Env5sharp2_prec_le_EnvPrec3's
 #print axioms Env5sharp2_prec_le_closed's
 #print axioms Env5sharp2_precSatCode_lt_altQ's
