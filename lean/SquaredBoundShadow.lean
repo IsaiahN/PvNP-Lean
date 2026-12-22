@@ -10035,4 +10035,267 @@ theorem sq0_pathpair_L1_gap {p q : List Bool}
 #print axioms sq1_pathpair_L1_gap
 #print axioms sq0_pathpair_L1_gap
 
+/-! ## depB paths have length <= 1; semantic fstOnly (sqbound_22)
+
+ZOOM frontier stratum. The sqbound_20 `depB` is coarse:
+`comp` strips to the inner code, so by induction every
+depB path has length `<= 1` (`depB_length_le_one`). Hence
+sqbound_20's root-free hypotheses (`depB cf [] = false`,
+`depB cf [false] = false`) force semantic `t`-independence:
+all depB paths of a straight `cf` lie in `{[true]}`, so
+`eVal_determined_depB` gives `eVal cf (pair a t)` independent
+of `t` — strictly generalising syntactic `fstOnlyB`
+(sqbound_19; e.g. `comp zero right` qualifies semantically).
+Corollaries: `hitBound2_of_depB_rootfree` (`Phi = m`) and
+pair transfer with the same `Phi` either side. The sqbound_20
+preservation theorem under the same hypotheses is thereby
+subsumed (its rebuild bound `(max m t0+2)^(2^D)` improves to
+`Phi = m`); frontier-value solving for genuinely
+depth-`>=2` coordinates needs a refined depB (comp-stripping
+loses depth: `comp right right` reads `[false,false]`, depB
+records only `[false]`) — recorded as the exact remaining
+term in loop_sqbound_22. -/
+
+theorem depB_length_le_one : ∀ (cf : OCode) (p : List Bool),
+    depB cf p = true → p.length ≤ 1 := by
+  intro cf
+  induction cf with
+  | zero => intro p h; simp [depB] at h
+  | succ =>
+    intro p h
+    cases p with
+    | nil => simp
+    | cons b r => simp [depB] at h
+  | left =>
+    intro p h
+    cases p with
+    | nil => simp [depB] at h
+    | cons b r =>
+      cases b with
+      | false => simp [depB] at h
+      | true =>
+        cases r with
+        | nil => simp
+        | cons _ _ => simp [depB] at h
+  | right =>
+    intro p h
+    cases p with
+    | nil => simp [depB] at h
+    | cons b r =>
+      cases b with
+      | true => simp [depB] at h
+      | false =>
+        cases r with
+        | nil => simp
+        | cons _ _ => simp [depB] at h
+  | query => intro p h; simp [depB] at h
+  | pair cf cg ihf ihg =>
+    intro p h
+    simp only [depB, Bool.or_eq_true] at h
+    cases h with
+    | inl hf => exact ihf p hf
+    | inr hg => exact ihg p hg
+  | comp cf cg ihf ihg =>
+    intro p h
+    simp only [depB, Bool.and_eq_true] at h
+    exact ihg p h.2
+  | prec cf cg _ _ => intro p h; simp [depB] at h
+  | rfind' cf _ => intro p h; simp [depB] at h
+
+theorem eVal_indep_of_depB_rootfree {cf : OCode}
+    (hst : straightB cf = true) (hd0 : depB cf [] = false)
+    (hd1 : depB cf [false] = false) :
+    ∀ (a t t' : Nat),
+      eVal cf (Nat.pair a t) = eVal cf (Nat.pair a t') := by
+  intro a t t'
+  apply eVal_determined_depB cf hst
+  intro p hp
+  have hlen := depB_length_le_one cf p hp
+  cases p with
+  | nil =>
+    rw [hd0] at hp
+    simp at hp
+  | cons b r =>
+    cases b with
+    | true =>
+      cases r with
+      | nil => simp [pathVal]
+      | cons _ _ =>
+        simp only [List.length_cons] at hlen
+        omega
+    | false =>
+      cases r with
+      | nil =>
+        rw [hd1] at hp
+        simp at hp
+      | cons _ _ =>
+        simp only [List.length_cons] at hlen
+        omega
+
+theorem hitBound2_of_depB_rootfree {cf : OCode}
+    (hst : straightB cf = true) (hd0 : depB cf [] = false)
+    (hd1 : depB cf [false] = false) :
+    HitBound2 (fun a t => eVal cf (Nat.pair a t) = 0) (fun _ m => m) := by
+  intro a m hex
+  obtain ⟨t0, -, h0⟩ := hex
+  exact ⟨m, le_rfl, le_rfl,
+    (eVal_indep_of_depB_rootfree hst hd0 hd1 a m t0).trans h0⟩
+
+theorem hitBound2_pair_depB_rootfree_right {cf cg : OCode}
+    (hcg_st : straightB cg = true) (hd0 : depB cg [] = false)
+    (hd1 : depB cg [false] = false) {Φ : Nat → Nat → Nat}
+    (H : HitBound2 (fun a t => eVal cf (Nat.pair a t) = 0) Φ) :
+    HitBound2 (fun a t =>
+        eVal (.pair cf cg) (Nat.pair a t) = 0) Φ := by
+  intro a m hex
+  obtain ⟨t0, ht1, ht2⟩ := hex
+  have hboth : eVal cf (Nat.pair a t0) = 0 ∧
+      eVal cg (Nat.pair a t0) = 0 := by
+    have h := ht2
+    simp only [eVal] at h
+    exact pair_eq_zero_iff.mp h
+  obtain ⟨t', ht'1, ht'2, ht'3⟩ := H a m ⟨t0, ht1, hboth.1⟩
+  refine ⟨t', ht'1, ht'2, ?_⟩
+  simp only [eVal]
+  refine pair_eq_zero_iff.mpr ⟨ht'3, ?_⟩
+  exact (eVal_indep_of_depB_rootfree hcg_st hd0 hd1 a t' t0).trans hboth.2
+
+theorem hitBound2_pair_depB_rootfree_left {cf cg : OCode}
+    (hcf_st : straightB cf = true) (hd0 : depB cf [] = false)
+    (hd1 : depB cf [false] = false) {Φ : Nat → Nat → Nat}
+    (H : HitBound2 (fun a t => eVal cg (Nat.pair a t) = 0) Φ) :
+    HitBound2 (fun a t =>
+        eVal (.pair cf cg) (Nat.pair a t) = 0) Φ := by
+  intro a m hex
+  obtain ⟨t0, ht1, ht2⟩ := hex
+  have hboth : eVal cf (Nat.pair a t0) = 0 ∧
+      eVal cg (Nat.pair a t0) = 0 := by
+    have h := ht2
+    simp only [eVal] at h
+    exact pair_eq_zero_iff.mp h
+  obtain ⟨t', ht'1, ht'2, ht'3⟩ := H a m ⟨t0, ht1, hboth.2⟩
+  refine ⟨t', ht'1, ht'2, ?_⟩
+  simp only [eVal]
+  refine pair_eq_zero_iff.mpr ⟨?_, ht'3⟩
+  exact (eVal_indep_of_depB_rootfree hcf_st hd0 hd1 a t' t0).trans hboth.1
+
+#print axioms depB_length_le_one
+#print axioms eVal_indep_of_depB_rootfree
+#print axioms hitBound2_of_depB_rootfree
+#print axioms hitBound2_pair_depB_rootfree_right
+#print axioms hitBound2_pair_depB_rootfree_left
+
+/-! ## L<=3 path-pair clock gap by min-component no-hit (sqbound_22)
+
+Extension of sqbound_21 S3: for `|p|+|q|<=3` one component
+has length `<=1` (pigeonhole), and that component's path
+value at `pair 1 t` (`t>=m>=8`) is never `0`, so the pair
+search never succeeds: queries `0`, below gadget, both
+clocks. Trivial-family GAP only (no-hit), as sqbound_21. -/
+
+theorem sq1_pathpair_L3_gap {p q : List Bool}
+    (hL : p.length + q.length ≤ 3) (m : Nat) (hm : 8 ≤ m) :
+    ∃ qq, tmCost (fun _ => false)
+        ((m * m + 2 * (p.length + q.length) + 10) ^ 2)
+        (.rfind' (.pair (pathCode p) (pathCode q))) (Nat.pair 1 m)
+        = ((m * m + 2 * (p.length + q.length) + 10) ^ 2, qq)
+      ∧ qq < (m * m + 2 * (p.length + q.length) + 8)
+          * (m * m + 2 * (p.length + q.length) + 9) / 2 + 1
+      ∧ clockSq1 (.rfind' (.pair (pathCode p) (pathCode q)),
+          Nat.pair 1 m)
+        = (m * m + 2 * (p.length + q.length) + 10) ^ 2 := by
+  have hpath_ne : ∀ (r : List Bool), r.length ≤ 1 →
+      ∀ t, m ≤ t → pathVal r (Nat.pair 1 t) ≠ 0 := by
+    intro r hr t ht hcon
+    cases r with
+    | nil =>
+      have h1 : (1 : Nat) = 0 := (pair_eq_zero_iff.mp hcon).1
+      exact one_ne_zero h1
+    | cons b r' =>
+      cases r' with
+      | nil =>
+        cases b with
+        | false =>
+          simp only [pathVal, Nat.unpair_pair] at hcon
+          omega
+        | true =>
+          simp only [pathVal, Nat.unpair_pair] at hcon
+          exact one_ne_zero hcon
+      | cons _ _ =>
+        simp only [List.length_cons] at hr
+        omega
+  have hno : ∀ t, m ≤ t →
+      eVal (.pair (pathCode p) (pathCode q)) (Nat.pair 1 t) ≠ 0 := by
+    intro t ht hcon
+    obtain ⟨hp0, hq0⟩ := (eVal_pair_pathCode_iff p q _).mp hcon
+    by_cases hp : p.length ≤ 1
+    · exact hpath_ne p hp t ht hp0
+    · have hq1 : q.length ≤ 1 := by omega
+      exact hpath_ne q hq1 t ht hq0
+  have hnone := rfind'_pair_none_of_no_hit (straightB_pathCode p)
+    (straightB_pathCode q) 1 m hno
+    ((m * m + 2 * (p.length + q.length) + 10) ^ 2) m le_rfl
+  refine ⟨0, by simp [tmCost, hnone], by omega, ?_⟩
+  show (codeSize (.rfind' (.pair (pathCode p) (pathCode q)))
+    + Nat.pair 1 m + 1) ^ 2
+    = (m * m + 2 * (p.length + q.length) + 10) ^ 2
+  rw [pair_one_eq (by omega : 2 ≤ m)]
+  congr 1
+  simp only [codeSize, codeSize_pathCode]
+  ring
+
+theorem sq0_pathpair_L3_gap {p q : List Bool}
+    (hL : p.length + q.length ≤ 3) (m : Nat) (hm : 8 ≤ m) :
+    ∃ qq, tmCost (fun _ => false)
+        ((m * m + 2 * (p.length + q.length) + 9) ^ 2)
+        (.rfind' (.pair (pathCode p) (pathCode q))) (Nat.pair 1 m)
+        = ((m * m + 2 * (p.length + q.length) + 9) ^ 2, qq)
+      ∧ qq < (m * m + 2 * (p.length + q.length) + 6)
+          * (m * m + 2 * (p.length + q.length) + 7) / 2 + 1
+      ∧ clockSq0 (.rfind' (.pair (pathCode p) (pathCode q)),
+          Nat.pair 1 m)
+        = (m * m + 2 * (p.length + q.length) + 9) ^ 2 := by
+  have hpath_ne : ∀ (r : List Bool), r.length ≤ 1 →
+      ∀ t, m ≤ t → pathVal r (Nat.pair 1 t) ≠ 0 := by
+    intro r hr t ht hcon
+    cases r with
+    | nil =>
+      have h1 : (1 : Nat) = 0 := (pair_eq_zero_iff.mp hcon).1
+      exact one_ne_zero h1
+    | cons b r' =>
+      cases r' with
+      | nil =>
+        cases b with
+        | false =>
+          simp only [pathVal, Nat.unpair_pair] at hcon
+          omega
+        | true =>
+          simp only [pathVal, Nat.unpair_pair] at hcon
+          exact one_ne_zero hcon
+      | cons _ _ =>
+        simp only [List.length_cons] at hr
+        omega
+  have hno : ∀ t, m ≤ t →
+      eVal (.pair (pathCode p) (pathCode q)) (Nat.pair 1 t) ≠ 0 := by
+    intro t ht hcon
+    obtain ⟨hp0, hq0⟩ := (eVal_pair_pathCode_iff p q _).mp hcon
+    by_cases hp : p.length ≤ 1
+    · exact hpath_ne p hp t ht hp0
+    · have hq1 : q.length ≤ 1 := by omega
+      exact hpath_ne q hq1 t ht hq0
+  have hnone := rfind'_pair_none_of_no_hit (straightB_pathCode p)
+    (straightB_pathCode q) 1 m hno
+    ((m * m + 2 * (p.length + q.length) + 9) ^ 2) m le_rfl
+  refine ⟨0, by simp [tmCost, hnone], by omega, ?_⟩
+  show (codeSize (.rfind' (.pair (pathCode p) (pathCode q)))
+    + Nat.pair 1 m) ^ 2
+    = (m * m + 2 * (p.length + q.length) + 9) ^ 2
+  rw [pair_one_eq (by omega : 2 ≤ m)]
+  congr 1
+  simp only [codeSize, codeSize_pathCode]
+  ring
+
+#print axioms sq1_pathpair_L3_gap
+#print axioms sq0_pathpair_L3_gap
+
 end SquaredBoundShadow
