@@ -11281,4 +11281,220 @@ theorem depB2_comp_left_comp_right_right_maximal_zero
 #print axioms depB2_comp_left_comp_right_right_eq
 #print axioms depB2_comp_left_comp_right_right_maximal_zero
 
+/-! ## Essential coordinates: minimal determining subsets (sqbound_27)
+
+ZOOM essential-coordinate stratum. `determinesE cf S`:
+`eVal cf` is determined by the coordinates in the finite
+list `S`. `essDepB2 cf S`: `S` is an inclusion-minimal
+determining subset of depB2 paths (every member is
+load-bearing given the others: erasing any member breaks
+determination). Existence for every straight `cf`:
+the full depB2 path list `S0` (paths of length
+`<= coordDepth cf` with `depB2 cf p = true`) determines
+`cf` (sqbound_23 determination + sqbound_24 length bound),
+and finite minimisation (induction on list length) yields
+a minimal determining subset. `pair_preserve_hit_via_ess`:
+preservation for arbitrary straight pairs along their
+essential sets (no rootfree restriction), bound via the
+given hit — disclosed not a `Phi(a,m)`; fresh essential
+frontier values bounded in `(a,m,code)` remain the exact
+open term. -/
+
+def pathsLE : Nat → List (List Bool)
+  | 0 => [[]]
+  | d + 1 => [] :: (pathsLE d).map (fun q => true :: q)
+      ++ (pathsLE d).map (fun q => false :: q)
+
+theorem mem_pathsLE : ∀ (p : List Bool) (d : Nat),
+    p ∈ pathsLE d ↔ p.length ≤ d := by
+  intro p
+  induction p with
+  | nil =>
+    intro d
+    cases d <;> simp [pathsLE]
+  | cons b p ih =>
+    intro d
+    cases d with
+    | zero => simp [pathsLE]
+    | succ d =>
+      cases b with
+      | false =>
+        constructor
+        · intro hmem
+          cases List.mem_cons.mp hmem with
+          | inl h => simp at h
+          | inr h =>
+            cases List.mem_append.mp h with
+            | inl h =>
+              obtain ⟨q, hq, hqq⟩ := List.mem_map.mp h
+              simp at hqq
+            | inr h =>
+              obtain ⟨q, hq, hqq⟩ := List.mem_map.mp h
+              have hqp : q = p := by
+                injection hqq with _ hreq
+              rw [hqp] at hq
+              have := (ih d).mp hq
+              simp only [List.length_cons]
+              omega
+        · intro hle
+          have hp : p ∈ pathsLE d := (ih d).mpr (by
+            simp only [List.length_cons] at hle
+            omega)
+          exact List.mem_cons_of_mem _
+            (List.mem_append_right _
+              (List.mem_map.mpr ⟨p, hp, rfl⟩))
+      | true =>
+        constructor
+        · intro hmem
+          cases List.mem_cons.mp hmem with
+          | inl h => simp at h
+          | inr h =>
+            cases List.mem_append.mp h with
+            | inl h =>
+              obtain ⟨q, hq, hqq⟩ := List.mem_map.mp h
+              have hqp : q = p := by
+                injection hqq with _ hreq
+              rw [hqp] at hq
+              have := (ih d).mp hq
+              simp only [List.length_cons]
+              omega
+            | inr h =>
+              obtain ⟨q, hq, hqq⟩ := List.mem_map.mp h
+              simp at hqq
+        · intro hle
+          have hp : p ∈ pathsLE d := (ih d).mpr (by
+            simp only [List.length_cons] at hle
+            omega)
+          exact List.mem_cons_of_mem _
+            (List.mem_append_left _
+              (List.mem_map.mpr ⟨p, hp, rfl⟩))
+
+def determinesE (cf : OCode) (S : List (List Bool)) : Prop :=
+  ∀ z1 z2, (∀ p ∈ S, pathVal p z1 = pathVal p z2) →
+    eVal cf z1 = eVal cf z2
+
+theorem exists_minimal_determines_aux : ∀ (n : Nat) (cf : OCode)
+    (S : List (List Bool)), S.length ≤ n → determinesE cf S →
+    ∃ T, (∀ p ∈ T, p ∈ S) ∧ determinesE cf T
+      ∧ ∀ p ∈ T, ¬ determinesE cf (T.erase p) := by
+  intro n
+  induction n with
+  | zero =>
+    intro cf S hlen hdet
+    have hS : S = [] := by
+      cases S with
+      | nil => rfl
+      | cons b r => simp at hlen
+    subst hS
+    exact ⟨[], fun p hp => by simp at hp, hdet, fun p hp => by simp at hp⟩
+  | succ n ih =>
+    intro cf S hlen hdet
+    by_cases hmin : ∀ p ∈ S, ¬ determinesE cf (S.erase p)
+    · exact ⟨S, fun p hp => hp, hdet, hmin⟩
+    · push_neg at hmin
+      obtain ⟨p, hpS, hpdet⟩ := hmin
+      have hlen' : (S.erase p).length ≤ n := by
+        have h1 := List.length_erase_of_mem hpS
+        omega
+      obtain ⟨T, hTS, hTdet, hTmin⟩ := ih cf (S.erase p) hlen' hpdet
+      exact ⟨T, fun q hq => List.mem_of_mem_erase (hTS q hq),
+        hTdet, hTmin⟩
+
+/-- Essential coordinates exist for every straight code: a
+minimal determining subset of its depB2 paths. -/
+theorem exists_essDepB2 {cf : OCode} (hst : straightB cf = true) :
+    ∃ S, (∀ p ∈ S, depB2 cf p = true) ∧ determinesE cf S
+      ∧ ∀ p ∈ S, ¬ determinesE cf (S.erase p) := by
+  set S0 := (pathsLE (coordDepth cf)).filter (fun p => depB2 cf p)
+    with hS0def
+  have hS0det : determinesE cf S0 := by
+    intro z1 z2 hagree
+    apply eVal_determined_depB2 hst
+    intro p hp
+    exact hagree p (by
+      simp only [hS0def, List.mem_filter]
+      exact ⟨(mem_pathsLE p _).mpr (depB2_length_le_coordDepth hp), hp⟩)
+  obtain ⟨T, hTS, hTdet, hTmin⟩ :=
+    exists_minimal_determines_aux S0.length cf S0 le_rfl hS0det
+  refine ⟨T, ?_, hTdet, hTmin⟩
+  intro p hp
+  have hp0 := hTS p hp
+  simp only [hS0def, List.mem_filter] at hp0
+  exact hp0.2
+
+/-- Preservation along essential sets, arbitrary straight
+pairs (no rootfree restriction): from a simultaneous hit
+at `pair a t0`, the rebuilt index `buildCoord D (pathVal
+· t0)` is again a simultaneous hit, with bound via `t0`
+(disclosed not a `Phi(a,m)`). -/
+theorem pair_preserve_hit_via_ess {cf1 cf2 : OCode}
+    {S1 S2 : List (List Bool)}
+    (h1 : straightB cf1 = true) (h2 : straightB cf2 = true)
+    (hdet1 : determinesE cf1 S1) (hdet2 : determinesE cf2 S2)
+    (hdep1 : ∀ p ∈ S1, depB2 cf1 p = true)
+    (hdep2 : ∀ p ∈ S2, depB2 cf2 p = true)
+    (a m t0 : Nat)
+    (hz1 : eVal cf1 (Nat.pair a t0) = 0)
+    (hz2 : eVal cf2 (Nat.pair a t0) = 0) :
+    ∃ t', eVal cf1 (Nat.pair a t') = 0 ∧ eVal cf2 (Nat.pair a t') = 0
+      ∧ t' ≤ (max m t0 + 2)
+          ^ (2 ^ (max (coordDepth cf1) (coordDepth cf2) + 1)) := by
+  set D := max (coordDepth cf1) (coordDepth cf2) + 1 with hDdef
+  have hcons : coordConsistent D (fun p => pathVal p t0) :=
+    pathVal_consistent_point t0 D
+  have hspec : ∀ q, q.length ≤ D →
+      pathVal q (buildCoord D (fun p => pathVal p t0)) = pathVal q t0 :=
+    fun q hq => buildCoord_spec D _ hcons q hq
+  have ht' : buildCoord D (fun p => pathVal p t0) = t0 := hspec [] (by simp)
+  have hdet1' : eVal cf1 (Nat.pair a (buildCoord D (fun p => pathVal p t0)))
+      = eVal cf1 (Nat.pair a t0) := by
+    apply hdet1
+    intro p hp
+    have hpdep := hdep1 p hp
+    have hlen := depB2_length_le_coordDepth hpdep
+    cases p with
+    | nil =>
+      simp only [pathVal]
+      rw [ht']
+    | cons b p' =>
+      cases b with
+      | true =>
+        simp only [pathVal, Nat.unpair_pair]
+      | false =>
+        simp only [pathVal, Nat.unpair_pair]
+        exact hspec p' (by
+          simp only [List.length_cons] at hlen ⊢
+          omega)
+  have hdet2' : eVal cf2 (Nat.pair a (buildCoord D (fun p => pathVal p t0)))
+      = eVal cf2 (Nat.pair a t0) := by
+    apply hdet2
+    intro p hp
+    have hpdep := hdep2 p hp
+    have hlen := depB2_length_le_coordDepth hpdep
+    cases p with
+    | nil =>
+      simp only [pathVal]
+      rw [ht']
+    | cons b p' =>
+      cases b with
+      | true =>
+        simp only [pathVal, Nat.unpair_pair]
+      | false =>
+        simp only [pathVal, Nat.unpair_pair]
+        exact hspec p' (by
+          simp only [List.length_cons] at hlen ⊢
+          omega)
+  refine ⟨buildCoord D (fun p => pathVal p t0),
+    hdet1'.trans hz1, hdet2'.trans hz2, ?_⟩
+  have hb := buildCoord_add_one_le D (fun p => pathVal p t0)
+    (max m t0) (by
+    intro p _
+    exact le_trans (pathVal_le p t0) (le_max_right _ _))
+  omega
+
+#print axioms mem_pathsLE
+#print axioms exists_minimal_determines_aux
+#print axioms exists_essDepB2
+#print axioms pair_preserve_hit_via_ess
+
 end SquaredBoundShadow
