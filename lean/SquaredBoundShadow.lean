@@ -6757,6 +6757,264 @@ theorem cf4_sq0_gap (m : Nat) (hm : 64 ≤ m) :
 #print axioms cf4_sq1_gap
 #print axioms cf4_sq0_gap
 
+/-- Fuel-first clone of `qB64` (sqbound_17): recursion on fuel
+first, mirroring `evalB`, so kernel evaluation follows the
+fuel recursion. Measured (sqbound_17, VM `#eval` over
+`codesUpTo 7` at the actual clock parameters
+`alo=ahi=fst(7-size)`, `slo=shi=snd(7-size)`): max value 1332,
+far above 21, so `qB64_sound` cannot exclude `(64,22)` at
+K=64 — the bound is too weak at prec/rfind' resets
+(`shi:=8`), independently of decidability. Kept only as the
+measurement artifact; the native chunk is not superseded by
+this route. -/
+def qB64F : Nat → OCode → Nat → Nat → Nat → Nat → Nat → Nat
+  | 0, _, _, _, _, _, _ => 0
+  | _ + 1, .zero, _, _, _, _, _ => 0
+  | _ + 1, .succ, _, _, _, _, _ => 0
+  | _ + 1, .left, _, _, _, _, _ => 0
+  | _ + 1, .right, _, _, _, _, _ => 0
+  | _ + 1, .query, _, _, _, _, _ => 1
+  | f + 1, .pair a b, B, alo, ahi, slo, shi =>
+      qB64F f a B alo ahi slo shi + qB64F f b B alo ahi slo shi
+  | f + 1, .comp a b, B, alo, ahi, slo, shi =>
+      qB64F f b B alo ahi slo shi
+        + qB64F f a (vBoundC 64 b B) 0
+            (Nat.sqrt (vBoundC 64 b B)) 0
+            (Nat.sqrt (vBoundC 64 b B))
+  | f + 1, .prec a b, B, alo, ahi, slo, shi =>
+      min (shi + 1) 4
+        * (qB64F f a B 0 (Nat.sqrt B) 0 (Nat.sqrt B)
+          + qB64F f b 64 alo ahi 0 8)
+  | f + 1, .rfind' a, _, alo, ahi, slo, _ =>
+      rfFac a alo ahi slo * qB64F f a 64 alo ahi slo 8
+
+theorem qB64F_eq_qB64 :
+    ∀ (fuel : Nat) (c : OCode), codeSize c ≤ fuel →
+      ∀ (B alo ahi slo shi : Nat),
+        qB64F fuel c B alo ahi slo shi = qB64 c B alo ahi slo shi := by
+  intro fuel
+  induction fuel with
+  | zero =>
+    intro c hc B alo ahi slo shi
+    exfalso
+    have h1 := codeSize_pos c
+    omega
+  | succ fuel ih =>
+    intro c hc B alo ahi slo shi
+    cases c with
+    | zero => simp [qB64F, qB64]
+    | succ => simp [qB64F, qB64]
+    | left => simp [qB64F, qB64]
+    | right => simp [qB64F, qB64]
+    | query => simp [qB64F, qB64]
+    | pair cf cg =>
+      have hcf : codeSize cf ≤ fuel := by
+        simp only [codeSize] at hc
+        have h1 := codeSize_pos cg
+        omega
+      have hcg : codeSize cg ≤ fuel := by
+        simp only [codeSize] at hc
+        have h1 := codeSize_pos cf
+        omega
+      simp only [qB64F, qB64]
+      rw [ih cf hcf B alo ahi slo shi, ih cg hcg B alo ahi slo shi]
+    | comp cf cg =>
+      have hcf : codeSize cf ≤ fuel := by
+        simp only [codeSize] at hc
+        have h1 := codeSize_pos cg
+        omega
+      have hcg : codeSize cg ≤ fuel := by
+        simp only [codeSize] at hc
+        have h1 := codeSize_pos cf
+        omega
+      simp only [qB64F, qB64]
+      rw [ih cg hcg B alo ahi slo shi,
+        ih cf hcf (vBoundC 64 cg B) 0 (Nat.sqrt (vBoundC 64 cg B)) 0
+          (Nat.sqrt (vBoundC 64 cg B))]
+    | prec cf cg =>
+      have hcf : codeSize cf ≤ fuel := by
+        simp only [codeSize] at hc
+        have h1 := codeSize_pos cg
+        omega
+      have hcg : codeSize cg ≤ fuel := by
+        simp only [codeSize] at hc
+        have h1 := codeSize_pos cf
+        omega
+      simp only [qB64F, qB64]
+      rw [ih cf hcf B 0 (Nat.sqrt B) 0 (Nat.sqrt B),
+        ih cg hcg 64 alo ahi 0 8]
+    | rfind' cf =>
+      have hcf : codeSize cf ≤ fuel := by
+        simp only [codeSize] at hc
+        omega
+      simp only [qB64F, qB64]
+      rw [ih cf hcf 64 alo ahi slo 8]
+
+theorem qB64F_eq_qB64_of_size_le (c : OCode) (hc : codeSize c ≤ 8)
+    (B alo ahi slo shi : Nat) :
+    qB64F 8 c B alo ahi slo shi = qB64 c B alo ahi slo shi :=
+  qB64F_eq_qB64 8 c hc B alo ahi slo shi
+
+#print axioms qB64F_eq_qB64
+
+/-! ## Exact straight-code query bound and clock persistence (sqbound_17)
+
+For straight-line codes (no `prec`/`rfind'`) the exact query
+count of any successful evaluation is at most the code size:
+each leaf costs at most one query, `pair`/`comp` add. This is
+the exact-step content of ClockFreePhiShadow's
+`PhiStep_straight_le`/`sq1_straight_persistence` (loop
+clockfreephi_05/06, read this loop) in `tmCost` terms, and it
+is stronger than `psi_bound` on straight codes: at squared
+clock representations the actual empty query count is
+`< (k-2)(k-1)/2+1` (sq1) resp. `< (k-3)(k-2)/2+1` (sq0) for
+every straight code and `k>=4` resp. `k>=6`. Also
+`HitBound2` for `comp cf cg` with cd0 outer `cf` (bound `m`):
+the outer zero condition is input-independent. -/
+
+theorem oevalnq_query_le_codeSize_of_straight :
+    ∀ (cf : OCode), straightB cf = true →
+      ∀ (O : Nat → Bool) (F j y q : Nat),
+        OEvalnQ O F cf j = some (y, q) → q ≤ codeSize cf := by
+  intro cf
+  induction cf with
+  | zero =>
+    intro _ O F j y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp [codeSize]
+  | succ =>
+    intro _ O F j y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp [codeSize]
+  | left =>
+    intro _ O F j y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨-, rfl⟩ := h
+      simp [codeSize]
+  | right =>
+    intro _ O F j y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨-, rfl⟩ := h
+      simp [codeSize]
+  | query =>
+    intro _ O F j y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨-, rfl⟩ := h
+      simp [codeSize]
+  | pair cf cg ihf ihg =>
+    intro hst O F j y q h
+    simp only [straightB, Bool.and_eq_true] at hst
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx] at h
+      cases h1f : OEvalnQ O (F + 1) cf j with
+      | none => simp [h1f] at h
+      | some pf =>
+        obtain ⟨yf, qf⟩ := pf
+        cases h1g : OEvalnQ O (F + 1) cg j with
+        | none => simp [h1f, h1g] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          have hf := ihf hst.1 O (F + 1) j yf qf h1f
+          have hg := ihg hst.2 O (F + 1) j yg qg h1g
+          simp [OEvalnQ, hx, h1f, h1g] at h
+          obtain ⟨-, hq⟩ := h
+          simp only [codeSize]
+          omega
+  | comp cf cg ihf ihg =>
+    intro hst O F j y q h
+    simp only [straightB, Bool.and_eq_true] at hst
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : j ≤ F <;> simp [OEvalnQ, hx] at h
+      cases h1g : OEvalnQ O (F + 1) cg j with
+      | none => simp [h1g] at h
+      | some pg =>
+        obtain ⟨yg, qg⟩ := pg
+        cases h1f : OEvalnQ O (F + 1) cf yg with
+        | none => simp [h1g, h1f] at h
+        | some pf =>
+          obtain ⟨yf, qf⟩ := pf
+          have hg := ihg hst.2 O (F + 1) j yg qg h1g
+          have hf := ihf hst.1 O (F + 1) yg yf qf h1f
+          simp [OEvalnQ, hx, h1g, h1f] at h
+          obtain ⟨-, hq⟩ := h
+          simp only [codeSize]
+          omega
+  | prec cf cg _ _ =>
+    intro hst
+    simp [straightB] at hst
+  | rfind' cf _ =>
+    intro hst
+    simp [straightB] at hst
+
+theorem tmCost_query_le_codeSize_of_straight (O : Nat → Bool) (F : Nat)
+    (cf : OCode) (x q : Nat) (hst : straightB cf = true)
+    (h : tmCost O F cf x = (F, q)) : q ≤ codeSize cf := by
+  cases he : OEvalnQ O F cf x with
+  | none =>
+    simp [tmCost, he] at h
+    obtain ⟨-, rfl⟩ := h
+    exact Nat.zero_le _
+  | some p =>
+    obtain ⟨y, q'⟩ := p
+    simp [tmCost, he] at h
+    obtain ⟨-, rfl⟩ := h
+    exact oevalnq_query_le_codeSize_of_straight cf hst O F x y _ he
+
+theorem sq1_straight_tmCost_lt_gadget {c : OCode} {x k q : Nat}
+    (hst : straightB c = true) (hk : codeSize c + x + 1 = k) (hk4 : 4 ≤ k)
+    (h : tmCost (fun _ => false) (k * k) c x = (k * k, q)) :
+    q < (k - 2) * (k - 1) / 2 + 1 := by
+  have hq := tmCost_query_le_codeSize_of_straight _ _ c x q hst h
+  have hfact : 2 * (k - 1) ≤ (k - 2) * (k - 1) :=
+    Nat.mul_le_mul_right _ (by omega)
+  omega
+
+theorem sq0_straight_tmCost_lt_gadget {c : OCode} {x k q : Nat}
+    (hst : straightB c = true) (hk : codeSize c + x = k) (hk6 : 6 ≤ k)
+    (h : tmCost (fun _ => false) (k * k) c x = (k * k, q)) :
+    q < (k - 3) * (k - 2) / 2 + 1 := by
+  have hq := tmCost_query_le_codeSize_of_straight _ _ c x q hst h
+  have hfact : 3 * (k - 2) ≤ (k - 3) * (k - 2) :=
+    Nat.mul_le_mul_right _ (by omega)
+  omega
+
+theorem hitBound2_comp_of_cd0 {cf cg : OCode} (hcf : cd0B cf = true) :
+    HitBound2 (fun a t => eVal (.comp cf cg) (Nat.pair a t) = 0)
+      (fun _ m => m) := by
+  intro a m hex
+  obtain ⟨t, ht1, ht2⟩ := hex
+  have hzc : zeroCond cf :=
+    (eVal_eq_zero_iff_of_cd0 cf hcf (eVal cg (Nat.pair a t))).mp ht2
+  refine ⟨m, le_rfl, le_rfl, ?_⟩
+  exact (eVal_eq_zero_iff_of_cd0 cf hcf (eVal cg (Nat.pair a m))).mpr hzc
+
+#print axioms oevalnq_query_le_codeSize_of_straight
+#print axioms tmCost_query_le_codeSize_of_straight
+#print axioms sq1_straight_tmCost_lt_gadget
+#print axioms sq0_straight_tmCost_lt_gadget
+#print axioms hitBound2_comp_of_cd0
+
 #print axioms query_bound
 #print axioms tmCost_query_bound
 #print axioms conjBound_false_sq1
