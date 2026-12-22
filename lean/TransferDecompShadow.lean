@@ -41,17 +41,27 @@ What is proved here (kernel-checked glue only):
   extra content is discharged and none is claimed.
 - T6 arithmetic fragment: the runtime exponent saving
   `n - c₀ * n^δ ≤ n` (statement-level, `Real.rpow` nonnegativity).
+- T6 remainder (loop_transfer_decomp_02, section 8 below):
+  DISCHARGED by classical junk extension off-guard
+  (`accThrDecider_of_guarded`): guarded decider yields the full
+  unconditional `AccThrDeciderHyp` for the guarded predicate at
+  the exact abstract runtime form.
 - T7 coding-glue: composition of a decider hypothesis with a named
   checker-coding field (the abstract shape of
   `AccThrDeciderToCheckerCoding`, FrontierPortShadow lines
   235-241, with `CheckerOf Qb` abstracted as a Prop parameter here
   because this standalone file does not import `SlotIIAtom`).
   Glue only; the coding field itself is NOT inhabited here.
+- T7 decomposition (loop_transfer_decomp_02, section 9 below):
+  over the real `CheckerOf Qb` shape this file decomposes the
+  coding lemma into encoding / simulation / fuel-bound /
+  agreement subfields with exactness (`checkerCoding_iff_decomp`).
 
 Not proved, not inhabited: the clone decider binding (T2), the
 simulation content inside the clone decider (T3), the hierarchy
-contradiction step (T4), the full runtime/guard conversion (T6
-remainder), and the checker coding lemma (T7). `progAll` results
+contradiction step (T4), and the checker coding subfields
+T7-sim / T7-fuel-instantiation / T7-agree (T7-enc discharged).
+`progAll` results
 (`progAll_tmCost_at_fuelOf` at `beta = fuelOf`, BridgeEquivShadow
 lines 4331-4366) concern OCode evaluation of progAll-coded Circ
 at input 0; they are not used in this file and do not discharge
@@ -334,6 +344,382 @@ theorem engineering_subterms :
     classify .t5WitnessExtraction = .engineering ∧
     classify .t2CloneBinding = .engineering := ⟨rfl, rfl, rfl⟩
 
+/-! ## 8. T6 remainder DISCHARGED (loop_transfer_decomp_02)
+
+The remaining runtime conversion: a guarded decider (runtime
+asserted only on the guard) yields the full unconditional
+`AccThrDeciderHyp` for the guarded satisfiability predicate.
+The conversion is by classical junk extension off-guard:
+correctness is forced false off-guard (matching
+`guarded c ∧ evalSatRaw c`), and the runtime function is forced
+to `0` off-guard, where the abstract bound is nonneg. No
+off-guard content of the guarded hypothesis is used. The clone
+bound is already in `inputLen` form in `GuardedDeciderShape`
+(section 1), so no further exponent arithmetic is needed beyond
+loop_01's `saved_exponent_le` (the bound is carried verbatim
+on-guard). Conversion to the UNGUARDED satisfiability predicate
+would fail off-guard for arbitrary `T`/`decideSAT` there (the
+guarded hypothesis imposes nothing at `¬guarded c`); that is
+exactly why the guard is folded into `evalSat` (T1), and with
+that folding T6 has no residual inequality. -/
+
+open SlotIIAtom
+
+/-- Nonnegativity of the abstract runtime bound shape
+`M * 2^x + M` (the off-guard junk-extension bound). -/
+theorem bound_nonneg (M : Nat) (x : ℝ) :
+    0 ≤ (M : ℝ) * (2 : ℝ) ^ x + M := by
+  have h1 : 0 ≤ (M : ℝ) * (2 : ℝ) ^ x :=
+    mul_nonneg (Nat.cast_nonneg M) (Real.rpow_nonneg (by norm_num) x)
+  have h2 : (0 : ℝ) ≤ (M : ℝ) := Nat.cast_nonneg M
+  linarith
+
+/-- T6 DISCHARGED (runtime/guard conversion, full form): a
+guarded decider transports to the unconditional abstract
+decider hypothesis for the guarded satisfiability predicate,
+runtime in the exact form
+`M * 2^(inputLen c - c₀ * inputLen c ^δ) + M` for all `c`.
+Strengthens loop_01's on-guard form
+(`guarded_runtime_on_guard`) to the structure the bridge chain
+consumes; the guard folding is T1, the junk extension is the
+conversion. Clone type binding of `guarded`/`evalSatRaw`
+remains T2 and is not claimed. -/
+theorem accThrDecider_of_guarded {CircT : Type} {inputLen : CircT → Nat}
+    {guarded evalSatRaw : CircT → Prop}
+    (H : GuardedDeciderShape CircT inputLen guarded evalSatRaw) :
+    AccThrDeciderHyp CircT inputLen (fun c => guarded c ∧ evalSatRaw c) := by
+  classical
+  obtain ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀, decideSAT, T, hcorr, M, hruntime⟩ :=
+    H.exists_decider
+  refine ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀,
+    fun c => if guarded c then decideSAT c else false,
+    fun c => if guarded c then T c else 0, ?_, M, ?_⟩
+  · intro c
+    by_cases hg : guarded c
+    · dsimp only
+      rw [if_pos hg]
+      exact (hcorr c hg).trans (and_iff_right hg).symm
+    · dsimp only
+      rw [if_neg hg]
+      simp [hg]
+  · intro c
+    by_cases hg : guarded c
+    · dsimp only
+      rw [if_pos hg]
+      exact hruntime c hg
+    · dsimp only
+      rw [if_neg hg, Nat.cast_zero]
+      exact bound_nonneg M _
+
+/-! ## 9. T7 decomposition (loop_transfer_decomp_02)
+
+`AccThrDeciderToCheckerCoding` (FrontierPortShadow lines
+235-241) decomposes into four subfields over the real checker
+shape `CheckerOf Qb` (replayed below from FrontierPortShadow
+lines 211-216, now that `SlotIIAtom` is open):
+
+- T7-enc encoding of cost-pair inputs by `Nat.pair`:
+  DISCHARGED (banked core lemmas `Nat.unpair_pair`,
+  `Nat.pair_unpair`, used throughout SlotIIAtom).
+- T7-sim evaluator simulation: an `OCode` checker `chk` and
+  fuel/output functions with `OEvalnQ` runs at `fuel c` on
+  `Nat.pair c.1 c.2`: OPEN, formalization (see record for the
+  TM2 route and the progAll mismatch).
+- T7-fuel polynomial fuel bound `fuel c ≤ p.eval (c.1 + c.2)`:
+  statement discharged (fuel-form lemmas below: identity,
+  constant, transitivity); instantiating it for the clone
+  decider's runtime is part of T7-sim/T6-boundary, OPEN.
+- T7-agree agreement `out c = 0 ↔ Qb c = true`: OPEN,
+  formalization (needs decoded-circuit/SAT agreement, T2 data).
+
+Assembly and exactness (glue, discharged): the three named
+fields assemble to `CheckerOf Qb` via the replayed fuel
+monotonicity `OEvalnQ_mono` (replayed verbatim from
+BridgeTransferShadow lines 1700-1842 below), and conversely
+`CheckerOf Qb` yields the decomposition (choice), so the
+decomposition is exact: T7's content is precisely
+sim + fuelBound + agree over the discharged encoding. -/
+
+/-- Fuel monotonicity of `OEvalnQ` (success transfers upward).
+Replayed verbatim from `BridgeTransferShadow.OEvalnQ_mono`
+(lines 1700-1842; sister read-only, not imported). -/
+theorem OEvalnQ_mono : ∀ (F₁ F₂ : Nat), F₁ ≤ F₂ →
+    ∀ (code : OCode) (x : Nat) (O : Nat → Bool) (r : Nat × Nat),
+      OEvalnQ O F₁ code x = some r → OEvalnQ O F₂ code x = some r := by
+  intro F₁
+  induction F₁ with
+  | zero =>
+    intro F₂ _ code x O r h
+    simp [OEvalnQ] at h
+  | succ F₁ ihk =>
+    intro F₂ hF code
+    cases F₂ with
+    | zero => omega
+    | succ F₂ =>
+      have hF' : F₁ ≤ F₂ := by omega
+      induction code with
+      | zero =>
+        intro x O r h
+        by_cases hx : x ≤ F₁
+        · simp [OEvalnQ, hx, show x ≤ F₂ by omega] at h ⊢
+          exact h
+        · simp [OEvalnQ, hx] at h
+      | succ =>
+        intro x O r h
+        by_cases hx : x ≤ F₁
+        · simp [OEvalnQ, hx, show x ≤ F₂ by omega] at h ⊢
+          exact h
+        · simp [OEvalnQ, hx] at h
+      | left =>
+        intro x O r h
+        by_cases hx : x ≤ F₁
+        · simp [OEvalnQ, hx, show x ≤ F₂ by omega] at h ⊢
+          exact h
+        · simp [OEvalnQ, hx] at h
+      | right =>
+        intro x O r h
+        by_cases hx : x ≤ F₁
+        · simp [OEvalnQ, hx, show x ≤ F₂ by omega] at h ⊢
+          exact h
+        · simp [OEvalnQ, hx] at h
+      | query =>
+        intro x O r h
+        by_cases hx : x ≤ F₁
+        · simp [OEvalnQ, hx, show x ≤ F₂ by omega] at h ⊢
+          exact h
+        · simp [OEvalnQ, hx] at h
+      | pair cf cg ihf ihg =>
+        intro x O r h
+        by_cases hx : x ≤ F₁
+        · cases hcf : OEvalnQ O (F₁ + 1) cf x with
+          | none => simp [OEvalnQ, hx, hcf] at h
+          | some p =>
+            obtain ⟨u, qu⟩ := p
+            cases hcg : OEvalnQ O (F₁ + 1) cg x with
+            | none => simp [OEvalnQ, hx, hcf, hcg] at h
+            | some p2 =>
+              obtain ⟨v, qv⟩ := p2
+              simp [OEvalnQ, hx, hcf, hcg,
+                ihf x O (u, qu) hcf, ihg x O (v, qv) hcg,
+                show x ≤ F₂ by omega] at h ⊢
+              exact h
+        · simp [OEvalnQ, hx] at h
+      | comp cf cg ihf ihg =>
+        intro x O r h
+        by_cases hx : x ≤ F₁
+        · cases hcg : OEvalnQ O (F₁ + 1) cg x with
+          | none => simp [OEvalnQ, hx, hcg] at h
+          | some p =>
+            obtain ⟨u, qu⟩ := p
+            cases hcf : OEvalnQ O (F₁ + 1) cf u with
+            | none => simp [OEvalnQ, hx, hcg, hcf] at h
+            | some p2 =>
+              obtain ⟨v, qv⟩ := p2
+              have hcg' := ihg x O (u, qu) hcg
+              have hcf' := ihf u O (v, qv) hcf
+              simp [OEvalnQ, hx, hcg, hcf] at h
+              simp [OEvalnQ, show x ≤ F₂ by omega, hcg', hcf']
+              exact h
+        · simp [OEvalnQ, hx] at h
+      | prec cf cg ihf ihg =>
+        intro x O r h
+        by_cases hx : x ≤ F₁
+        · obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+            ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+          simp only [OEvalnQ, hx, Option.bind_some, Nat.unpaired, Nat.unpair_pair,
+            Option.map_bind] at h
+          simp only [OEvalnQ, hx, show Nat.pair a m ≤ F₂ by omega,
+            Option.bind_some, Nat.unpaired, Nat.unpair_pair,
+            Option.map_bind]
+          cases hcf : OEvalnQ O (F₁ + 1) cf a with
+          | none =>
+            cases m with
+            | zero => simp [hcf] at h
+            | succ y => dsimp only at h; simp [hcf] at h
+          | some p =>
+            obtain ⟨base, qb⟩ := p
+            have hcf' := ihf a O (base, qb) hcf
+            cases m with
+            | zero => simp [hcf, hcf'] at h ⊢; exact h
+            | succ y =>
+              cases hprec : OEvalnQ O F₁ (.prec cf cg) (Nat.pair a y) with
+              | none => simp [hcf, hprec] at h
+              | some pp =>
+                obtain ⟨i, qi⟩ := pp
+                have hprec' := ihk (F₂) hF' (.prec cf cg) (Nat.pair a y) O (i, qi)
+                  hprec
+                cases hcg : OEvalnQ O (F₁ + 1) cg (Nat.pair a (Nat.pair y i)) with
+                | none => simp [hcf, hprec, hcg] at h
+                | some p3 =>
+                  obtain ⟨z, qz⟩ := p3
+                  have hcg' := ihg (Nat.pair a (Nat.pair y i)) O (z, qz) hcg
+                  simp [hcf, hprec, hcg] at h
+                  simp [hcf', hprec', hcg']
+                  exact h
+        · simp [OEvalnQ, hx] at h
+      | rfind' cf ihf =>
+        intro x O r h
+        by_cases hx : x ≤ F₁
+        · obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+            ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+          simp only [OEvalnQ, hx, Option.bind_some, Nat.unpaired, Nat.unpair_pair,
+            Option.map_bind] at h
+          simp only [OEvalnQ, hx, show Nat.pair a m ≤ F₂ by omega,
+            Option.bind_some, Nat.unpaired, Nat.unpair_pair,
+            Option.map_bind]
+          cases hcf : OEvalnQ O (F₁ + 1) cf (Nat.pair a m) with
+          | none => simp [hcf] at h
+          | some p =>
+            obtain ⟨u, qu⟩ := p
+            have hcf' := ihf (Nat.pair a m) O (u, qu) hcf
+            cases u with
+            | zero => simp [hcf, hcf'] at h ⊢; exact h
+            | succ u' =>
+              cases hrec : OEvalnQ O F₁ (.rfind' cf) (Nat.pair a (m + 1)) with
+              | none => simp [hcf, hrec] at h
+              | some p3 =>
+                obtain ⟨res, qr⟩ := p3
+                have hrec' := ihk (F₂) hF' (.rfind' cf) (Nat.pair a (m + 1)) O
+                  (res, qr) hrec
+                simp [hcf, hrec] at h
+                simp [hcf', hrec']
+                exact h
+        · simp [OEvalnQ, hx] at h
+
+/-- B3 checker shape, replayed verbatim from
+`FrontierPortShadow.CheckerOf` (lines 211-216). -/
+def CheckerOf (Qb : Cost → Bool) : Prop :=
+  ∃ (chk : OCode) (p : Polynomial Nat),
+    ∀ c : Cost, ∃ (out q : Nat),
+      OEvalnQ (fun _ => false) (p.eval (c.1 + c.2)) chk (Nat.pair c.1 c.2)
+        = some (out, q)
+      ∧ (out = 0 ↔ Qb c = true)
+
+/-- B3 into `TMConstructivePoly` (replay of
+FrontierPortShadow lines 220-223, glue discharged). -/
+theorem tmConstructivePoly_of_checkerOf (S : SlotData)
+    (h : CheckerOf S.Qb) : TMConstructivePoly S := by
+  obtain ⟨chk, p, hchk⟩ := h
+  exact ⟨chk, p, hchk⟩
+
+/-- T7-enc DISCHARGED: cost-pair encoding roundtrip, forward
+direction (banked core lemma). -/
+theorem pair_enc_roundtrip (a b : Nat) :
+    (Nat.pair a b).unpair = (a, b) :=
+  Nat.unpair_pair a b
+
+/-- T7-enc DISCHARGED: cost-pair encoding roundtrip, reverse
+direction. Together: `Nat.pair` on `c.1 c.2` inputs loses no
+information; decoding a pair input recovers the cost. -/
+theorem pair_dec_roundtrip (n : Nat) :
+    Nat.pair n.unpair.1 n.unpair.2 = n :=
+  Nat.pair_unpair n
+
+/-- T7-fuel statement (identity): fuel `c.1 + c.2` is bounded by
+the identity polynomial, unconditionally. -/
+theorem fuel_le_eval_id (c : Cost) :
+    c.1 + c.2 ≤ (Polynomial.X).eval (c.1 + c.2) := by
+  simp
+
+/-- T7-fuel statement (constant): any constant fuel `k` is
+bounded by the constant polynomial `C k`, unconditionally. -/
+theorem fuel_le_eval_const (k : Nat) (c : Cost) :
+    k ≤ (Polynomial.C k).eval (c.1 + c.2) := by
+  simp
+
+/-- T7-fuel transitivity: pointwise fuel domination composes.
+The fuel-bound subfield is exactly the existence of such a
+`p` for the simulation's fuel function; this lemma is the
+composition step, discharged. -/
+theorem fuel_le_eval_trans {F G : Cost → Nat} {p : Polynomial Nat}
+    (hFG : ∀ c, F c ≤ G c) (hG : ∀ c, G c ≤ p.eval (c.1 + c.2)) :
+    ∀ c, F c ≤ p.eval (c.1 + c.2) :=
+  fun c => le_trans (hFG c) (hG c)
+
+/-- T7 decomposed named fields: simulation runs (T7-sim, OPEN),
+polynomial fuel bound (T7-fuel, OPEN for the clone simulation's
+fuel; statement-level forms above), and `Qb` agreement
+(T7-agree, OPEN). The encoding subfield needs no field: it is
+discharged above (`pair_enc_roundtrip`, `pair_dec_roundtrip`). -/
+structure CheckerCodingDecomp (Qb : Cost → Bool) where
+  chk : OCode
+  fuel : Cost → Nat
+  out : Cost → Nat
+  runs : ∀ c, ∃ q, OEvalnQ (fun _ => false) (fuel c) chk
+    (Nat.pair c.1 c.2) = some (out c, q)
+  fuelBound : ∃ p : Polynomial Nat, ∀ c, fuel c ≤ p.eval (c.1 + c.2)
+  agree : ∀ c, out c = 0 ↔ Qb c = true
+
+/-- T7 assembly DISCHARGED (glue): the three named fields give
+`CheckerOf Qb`, via fuel monotonicity at the polynomial fuel. -/
+theorem checkerOf_of_codingDecomp {Qb : Cost → Bool}
+    (D : CheckerCodingDecomp Qb) : CheckerOf Qb := by
+  obtain ⟨p, hp⟩ := D.fuelBound
+  refine ⟨D.chk, p, fun c => ?_⟩
+  obtain ⟨q, hq⟩ := D.runs c
+  exact ⟨D.out c, q,
+    OEvalnQ_mono (D.fuel c) (p.eval (c.1 + c.2)) (hp c) D.chk
+      (Nat.pair c.1 c.2) (fun _ => false) (D.out c, q) hq, D.agree c⟩
+
+/-- T7 exactness DISCHARGED (glue): `CheckerOf Qb` yields the
+decomposition (fuel = the polynomial itself, output by choice),
+so T7's content is exactly sim + fuelBound + agree over the
+discharged encoding; nothing else is hidden in the field. -/
+theorem codingDecomp_of_checkerOf {Qb : Cost → Bool}
+    (h : CheckerOf Qb) : Nonempty (CheckerCodingDecomp Qb) := by
+  obtain ⟨chk, p, hchk⟩ := h
+  choose out q hq using hchk
+  exact ⟨{
+    chk := chk
+    fuel := fun c => p.eval (c.1 + c.2)
+    out := out
+    runs := fun c => ⟨q c, (hq c).1⟩
+    fuelBound := ⟨p, fun c => le_refl _⟩
+    agree := fun c => (hq c).2 }⟩
+
+/-- T7 exactness as an iff of nonemptiness (kernel gluing of the
+two directions above). -/
+theorem checkerCoding_iff_decomp {Qb : Cost → Bool} :
+    Nonempty (CheckerOf Qb) ↔ Nonempty (CheckerCodingDecomp Qb) :=
+  ⟨fun ⟨h⟩ => codingDecomp_of_checkerOf h,
+   fun ⟨D⟩ => ⟨checkerOf_of_codingDecomp D⟩⟩
+
+/-- T7 subfield census: encoding, simulation, fuel bound,
+agreement. -/
+inductive CheckerSubterm where
+  | t7EncPair
+  | t7Sim
+  | t7Fuel
+  | t7Agree
+deriving DecidableEq, Repr
+
+/-- T7 subfield classification: encoding discharged (banked
+core pair lemmas); fuel statement-level forms discharged,
+instantiation open; simulation and agreement open
+formalization. -/
+def classifyChecker : CheckerSubterm → TermClass
+  | .t7EncPair => .engineering
+  | .t7Sim => .formalization
+  | .t7Fuel => .formalization
+  | .t7Agree => .formalization
+
+theorem classifyChecker_enc : classifyChecker .t7EncPair = .engineering := rfl
+theorem classifyChecker_sim : classifyChecker .t7Sim = .formalization := rfl
+theorem classifyChecker_fuel : classifyChecker .t7Fuel = .formalization := rfl
+theorem classifyChecker_agree : classifyChecker .t7Agree = .formalization := rfl
+
+#print axioms bound_nonneg
+#print axioms accThrDecider_of_guarded
+#print axioms OEvalnQ_mono
+#print axioms tmConstructivePoly_of_checkerOf
+#print axioms pair_enc_roundtrip
+#print axioms pair_dec_roundtrip
+#print axioms fuel_le_eval_id
+#print axioms fuel_le_eval_const
+#print axioms fuel_le_eval_trans
+#print axioms checkerOf_of_codingDecomp
+#print axioms codingDecomp_of_checkerOf
+#print axioms checkerCoding_iff_decomp
 #print axioms guarded_runtime_on_guard
 #print axioms transfer_of_hierarchyStep
 #print axioms hierarchyStep_of_transfer
