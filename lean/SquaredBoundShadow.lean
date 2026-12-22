@@ -13713,4 +13713,164 @@ theorem eVal_comp_succ_plain_cases {f : OCode} (hf : plainB f = true)
 #print axioms pathVal_pair_succ_cases
 #print axioms eVal_comp_succ_plain_cases
 
+/-! ## Layer codes: plain or one succ layer, regime-A form (sqbound_34 S2)
+
+`layerCoords cf` is `zeroCoords cf` for plain `cf`, and
+`zeroCoords f` for a succ-layer code `comp f succ` with
+plain `f` (`LayerPlain`); succ adds no coordDepth
+(`layerCoords_length_le`). Regime A (`a+1 < t`) is the
+only regime needing construction (S3): there the shifted
+point is `pair (a+1) t`.
+
+`eVal_layer_A`: in regime A, with true-side conditions
+at `a` (plain case) resp. `a+1` (succ-layer case — the
+hypotheses are conditional so each case supplies only
+the side it reads), no `[]` condition, and false-side
+conditions at `t`, the value vanishes.
+`layer_facts_A` (converse): a vanishing value in regime
+A yields exactly those conditions. Conditions are
+conditional in the same way: a plain code never needs
+the `a+1` side (its `plainB` is false for succ layers,
+and conversely), discharged by the `plainB` equations.
+Lengths stay `<= coordDepth cf` (succ adjustment `0`). -/
+
+def layerCoords (cf : OCode) : List (List Bool) :=
+  if plainB cf then zeroCoords cf
+  else match cf with
+    | .comp f .succ => zeroCoords f
+    | _ => zeroCoords cf
+
+def LayerPlain (cf : OCode) : Prop :=
+  plainB cf = true ∨ ∃ f, cf = .comp f .succ ∧ plainB f = true
+
+theorem layerCoords_length_le {cf : OCode} (hl : LayerPlain cf)
+    {p : List Bool} (hp : p ∈ layerCoords cf) :
+    p.length ≤ coordDepth cf := by
+  cases hl with
+  | inl hpB =>
+    have hlc : layerCoords cf = zeroCoords cf := by
+      simp [layerCoords, hpB]
+    rw [hlc] at hp
+    exact zeroCoords_length_le cf p hp
+  | inr h =>
+    obtain ⟨f, rfl, _⟩ := h
+    have hlc : layerCoords (.comp f .succ) = zeroCoords f := by
+      simp [layerCoords, plainB]
+    rw [hlc] at hp
+    have hlen := zeroCoords_length_le f p hp
+    simpa [coordDepth] using hlen
+
+theorem eVal_layer_A {cf : OCode} {a t : Nat} (hl : LayerPlain cf)
+    (hre : a + 1 < t)
+    (hT0 : plainB cf = true →
+      ∀ q, (true :: q) ∈ layerCoords cf → pathVal q a = 0)
+    (hT1 : (∃ f, cf = .comp f .succ ∧ plainB f = true) →
+      ∀ q, (true :: q) ∈ layerCoords cf → pathVal q (a + 1) = 0)
+    (hnil : [] ∉ layerCoords cf)
+    (hF : ∀ q, (false :: q) ∈ layerCoords cf → pathVal q t = 0) :
+    eVal cf (Nat.pair a t) = 0 := by
+  cases hl with
+  | inl hpB =>
+    have hlc : layerCoords cf = zeroCoords cf := by
+      simp [layerCoords, hpB]
+    apply (eVal_eq_zero_iff_zeroCoords cf hpB _).mpr
+    intro p hp
+    rw [← hlc] at hp
+    cases p with
+    | nil => exact absurd hp hnil
+    | cons b q =>
+      cases b with
+      | true =>
+        rw [pathVal_true_cons_pair]
+        exact hT0 hpB q hp
+      | false =>
+        rw [pathVal_false_cons_pair]
+        exact hF q hp
+  | inr h =>
+    obtain ⟨f, rfl, hf⟩ := h
+    have hlc : layerCoords (.comp f .succ) = zeroCoords f := by
+      simp [layerCoords, plainB]
+    show eVal f (Nat.pair a t + 1) = 0
+    have hshift : Nat.pair a t + 1 = Nat.pair (a + 1) t := by
+      have h2 := Nat.pair_unpair (Nat.pair a t + 1)
+      rw [unpair_succ_fst_lt hre] at h2
+      exact h2.symm
+    rw [hshift]
+    apply (eVal_eq_zero_iff_zeroCoords f hf _).mpr
+    intro p hp
+    rw [← hlc] at hp
+    cases p with
+    | nil => exact absurd hp hnil
+    | cons b q =>
+      cases b with
+      | true =>
+        rw [pathVal_true_cons_pair]
+        exact hT1 ⟨f, rfl, hf⟩ q hp
+      | false =>
+        rw [pathVal_false_cons_pair]
+        exact hF q hp
+
+theorem layer_facts_A {cf : OCode} {a t : Nat} (hl : LayerPlain cf)
+    (hre : a + 1 < t) (hz : eVal cf (Nat.pair a t) = 0) :
+    (plainB cf = true →
+      ∀ q, (true :: q) ∈ layerCoords cf → pathVal q a = 0)
+    ∧ ((∃ f, cf = .comp f .succ ∧ plainB f = true) →
+      ∀ q, (true :: q) ∈ layerCoords cf → pathVal q (a + 1) = 0)
+    ∧ [] ∉ layerCoords cf
+    ∧ ∀ q, (false :: q) ∈ layerCoords cf → pathVal q t = 0 := by
+  cases hl with
+  | inl hpB =>
+    have hlc : layerCoords cf = zeroCoords cf := by
+      simp [layerCoords, hpB]
+    have hcond : ∀ p ∈ zeroCoords cf, pathVal p (Nat.pair a t) = 0 :=
+      (eVal_eq_zero_iff_zeroCoords cf hpB _).mp hz
+    refine ⟨fun _ q hq => ?_, fun h => ?_, ?_, fun q hq => ?_⟩
+    · rw [hlc] at hq
+      have h := hcond (true :: q) hq
+      rwa [pathVal_true_cons_pair] at h
+    · obtain ⟨f, hf, -⟩ := h
+      rw [hf] at hpB
+      simp [plainB] at hpB
+    · intro hmem
+      rw [hlc] at hmem
+      have h := hcond [] hmem
+      simp only [pathVal] at h
+      have h1 := sq_fst_le_pair a t
+      have hpos : 0 < (a + 1) * (a + 1) := by positivity
+      omega
+    · rw [hlc] at hq
+      have h := hcond (false :: q) hq
+      rwa [pathVal_false_cons_pair] at h
+  | inr h =>
+    obtain ⟨f, rfl, hf⟩ := h
+    have hlc : layerCoords (.comp f .succ) = zeroCoords f := by
+      simp [layerCoords, plainB]
+    have hshift : Nat.pair a t + 1 = Nat.pair (a + 1) t := by
+      have h2 := Nat.pair_unpair (Nat.pair a t + 1)
+      rw [unpair_succ_fst_lt hre] at h2
+      exact h2.symm
+    have hcond : ∀ p ∈ zeroCoords f, pathVal p (Nat.pair (a + 1) t) = 0 := by
+      have hz2 : eVal f (Nat.pair a t + 1) = 0 := hz
+      rw [hshift] at hz2
+      exact (eVal_eq_zero_iff_zeroCoords f hf _).mp hz2
+    refine ⟨fun hpB => ?_, fun _ q hq => ?_, ?_, fun q hq => ?_⟩
+    · simp [plainB] at hpB
+    · rw [hlc] at hq
+      have h := hcond (true :: q) hq
+      rwa [pathVal_true_cons_pair] at h
+    · intro hmem
+      rw [hlc] at hmem
+      have h := hcond [] hmem
+      simp only [pathVal] at h
+      have h1 := sq_fst_le_pair (a + 1) t
+      have hpos : 0 < (a + 1) * (a + 1) := by positivity
+      omega
+    · rw [hlc] at hq
+      have h := hcond (false :: q) hq
+      rwa [pathVal_false_cons_pair] at h
+
+#print axioms eVal_layer_A
+#print axioms layer_facts_A
+#print axioms layerCoords_length_le
+
 end SquaredBoundShadow
