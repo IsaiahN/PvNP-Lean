@@ -12889,4 +12889,291 @@ theorem cf4_hit_least_bound (a m : Nat) :
 
 #print axioms cf4_hit_least_bound
 
+/-! ## Zero-coordinate normal form for plain codes (sqbound_33 S1)
+
+ZOOM measure stratum. For succ-free straight codes
+(`plainB`: no `succ`/`prec`/`rfind'`), the zero condition
+is a finite conjunction of coordinate-vanishing
+conditions: there is a list `zeroCoords cf` with
+`eVal cf z = 0 <-> forall p in zeroCoords cf,
+pathVal p z = 0`. The pullback `pullZ g p` lists the
+input coordinates equivalent to `pathVal p (eVal g z) = 0`
+(`pullZ_correct`, induction on `g`): `left`/`right`
+prepend the head, `pair` splits by `p`'s head (`p = []`
+conjoins both components), `comp` composes pullbacks,
+`zero`/`query` are vacuous (their values are `0`).
+Lengths: pullback paths grow by at most `coordDepth g`
+(`pullZ_length_le`), and `zeroCoords` paths lie within
+`coordDepth cf` (`zeroCoords_length_le`). Succ codes are
+excluded here: their shifted coordinates are the
+sqbound_20 `zeroEq_comp_succ_cases`, named as the
+remaining extension term in the record. -/
+
+def plainB : OCode → Bool
+  | .zero => true
+  | .succ => false
+  | .left => true
+  | .right => true
+  | .query => true
+  | .pair f g => plainB f && plainB g
+  | .comp f g => plainB f && plainB g
+  | .prec _ _ => false
+  | .rfind' _ => false
+
+def pullZ : OCode → List Bool → List (List Bool)
+  | .zero, _ => []
+  | .query, _ => []
+  | .left, p => [true :: p]
+  | .right, p => [false :: p]
+  | .succ, _ => []
+  | .pair f g, [] => pullZ f [] ++ pullZ g []
+  | .pair f g, true :: q => pullZ f q
+  | .pair f g, false :: q => pullZ g q
+  | .comp f g, p => (pullZ f p).flatMap (fun r => pullZ g r)
+  | .prec _ _, _ => []
+  | .rfind' _, _ => []
+
+theorem pullZ_correct : ∀ (g : OCode), plainB g = true →
+    ∀ (p : List Bool) (z : Nat),
+    pathVal p (eVal g z) = 0 ↔ ∀ q ∈ pullZ g p, pathVal q z = 0 := by
+  intro g
+  induction g with
+  | zero =>
+    intro _ p z
+    simp [pullZ, eVal, pathVal_zero]
+  | query =>
+    intro _ p z
+    simp [pullZ, eVal, pathVal_zero]
+  | left =>
+    intro _ p z
+    simp [pullZ, eVal, pathVal]
+  | right =>
+    intro _ p z
+    simp [pullZ, eVal, pathVal]
+  | succ =>
+    intro hg
+    simp [plainB] at hg
+  | pair f g ihf ihg =>
+    intro hg p z
+    simp only [plainB, Bool.and_eq_true] at hg
+    cases p with
+    | nil =>
+      simp only [pullZ, eVal, pathVal, pair_eq_zero_iff]
+      constructor
+      · intro h q hq
+        cases List.mem_append.mp hq with
+        | inl hq =>
+          exact (ihf hg.1 [] z).mp h.1 q hq
+        | inr hq =>
+          exact (ihg hg.2 [] z).mp h.2 q hq
+      · intro h
+        constructor
+        · exact (ihf hg.1 [] z).mpr
+            (fun q hq => h q (List.mem_append_left _ hq))
+        · exact (ihg hg.2 [] z).mpr
+            (fun q hq => h q (List.mem_append_right _ hq))
+    | cons b q =>
+      cases b with
+      | true =>
+        simpa [pullZ, eVal, pathVal, Nat.unpair_pair] using
+          ihf hg.1 q z
+      | false =>
+        simpa [pullZ, eVal, pathVal, Nat.unpair_pair] using
+          ihg hg.2 q z
+  | comp f g ihf ihg =>
+    intro hg p z
+    simp only [plainB, Bool.and_eq_true] at hg
+    simp only [pullZ, eVal]
+    rw [ihf hg.1 p (eVal g z)]
+    constructor
+    · intro h q hq
+      obtain ⟨r, hr, hqr⟩ := List.mem_flatMap.mp hq
+      exact (ihg hg.2 r z).mp (h r hr) q hqr
+    · intro h r hr
+      exact (ihg hg.2 r z).mpr
+        (fun q hq => h q (List.mem_flatMap.mpr ⟨r, hr, hq⟩))
+  | prec f g _ _ =>
+    intro hg
+    simp [plainB] at hg
+  | rfind' f _ =>
+    intro hg
+    simp [plainB] at hg
+
+def zeroCoords : OCode → List (List Bool)
+  | .zero => []
+  | .query => []
+  | .left => [[true]]
+  | .right => [[false]]
+  | .succ => []
+  | .pair f g => zeroCoords f ++ zeroCoords g
+  | .comp f g => (zeroCoords f).flatMap (fun r => pullZ g r)
+  | .prec _ _ => []
+  | .rfind' _ => []
+
+theorem eVal_eq_zero_iff_zeroCoords : ∀ (cf : OCode),
+    plainB cf = true → ∀ z,
+    eVal cf z = 0 ↔ ∀ p ∈ zeroCoords cf, pathVal p z = 0 := by
+  intro cf
+  induction cf with
+  | zero =>
+    intro _ z
+    simp [zeroCoords, eVal]
+  | query =>
+    intro _ z
+    simp [zeroCoords, eVal]
+  | left =>
+    intro _ z
+    simp [zeroCoords, eVal, pathVal]
+  | right =>
+    intro _ z
+    simp [zeroCoords, eVal, pathVal]
+  | succ =>
+    intro hg
+    simp [plainB] at hg
+  | pair f g ihf ihg =>
+    intro hg z
+    simp only [plainB, Bool.and_eq_true] at hg
+    simp only [zeroCoords, eVal, pair_eq_zero_iff]
+    constructor
+    · intro h q hq
+      cases List.mem_append.mp hq with
+      | inl hq => exact (ihf hg.1 z).mp h.1 q hq
+      | inr hq => exact (ihg hg.2 z).mp h.2 q hq
+    · intro h
+      constructor
+      · exact (ihf hg.1 z).mpr
+          (fun q hq => h q (List.mem_append_left _ hq))
+      · exact (ihg hg.2 z).mpr
+          (fun q hq => h q (List.mem_append_right _ hq))
+  | comp f g ihf ihg =>
+    intro hg z
+    simp only [plainB, Bool.and_eq_true] at hg
+    simp only [zeroCoords, eVal]
+    rw [ihf hg.1 (eVal g z)]
+    constructor
+    · intro h q hq
+      obtain ⟨r, hr, hqr⟩ := List.mem_flatMap.mp hq
+      exact (pullZ_correct g hg.2 r z).mp (h r hr) q hqr
+    · intro h r hr
+      exact (pullZ_correct g hg.2 r z).mpr
+        (fun q hq => h q (List.mem_flatMap.mpr ⟨r, hr, hq⟩))
+  | prec f g _ _ =>
+    intro hg
+    simp [plainB] at hg
+  | rfind' f _ =>
+    intro hg
+    simp [plainB] at hg
+
+theorem pullZ_length_le : ∀ (g : OCode) (p q : List Bool),
+    q ∈ pullZ g p → q.length ≤ p.length + coordDepth g := by
+  intro g
+  induction g with
+  | zero =>
+    intro p q hq
+    simp [pullZ] at hq
+  | query =>
+    intro p q hq
+    simp [pullZ] at hq
+  | left =>
+    intro p q hq
+    simp only [pullZ, List.mem_singleton] at hq
+    rw [hq]
+    simp [coordDepth]
+  | right =>
+    intro p q hq
+    simp only [pullZ, List.mem_singleton] at hq
+    rw [hq]
+    simp [coordDepth]
+  | succ =>
+    intro p q hq
+    simp [pullZ] at hq
+  | pair f g ihf ihg =>
+    intro p q hq
+    cases p with
+    | nil =>
+      simp only [pullZ, coordDepth] at hq ⊢
+      cases List.mem_append.mp hq with
+      | inl hq =>
+        have h := ihf [] q hq
+        simp only [List.length_nil, Nat.zero_add] at h
+        omega
+      | inr hq =>
+        have h := ihg [] q hq
+        simp only [List.length_nil, Nat.zero_add] at h
+        omega
+    | cons b p' =>
+      cases b with
+      | true =>
+        have h := ihf p' q hq
+        simp only [coordDepth, List.length_cons] at h ⊢
+        omega
+      | false =>
+        have h := ihg p' q hq
+        simp only [coordDepth, List.length_cons] at h ⊢
+        omega
+  | comp f g ihf ihg =>
+    intro p q hq
+    simp only [pullZ, coordDepth] at hq ⊢
+    obtain ⟨r, hr, hqr⟩ := List.mem_flatMap.mp hq
+    have h1 := ihf p r hr
+    have h2 := ihg r q hqr
+    omega
+  | prec f g _ _ =>
+    intro p q hq
+    simp [pullZ] at hq
+  | rfind' f _ =>
+    intro p q hq
+    simp [pullZ] at hq
+
+theorem zeroCoords_length_le : ∀ (cf : OCode) (p : List Bool),
+    p ∈ zeroCoords cf → p.length ≤ coordDepth cf := by
+  intro cf
+  induction cf with
+  | zero =>
+    intro p hp
+    simp [zeroCoords] at hp
+  | query =>
+    intro p hp
+    simp [zeroCoords] at hp
+  | left =>
+    intro p hp
+    simp only [zeroCoords, List.mem_singleton] at hp
+    rw [hp]
+    simp [coordDepth]
+  | right =>
+    intro p hp
+    simp only [zeroCoords, List.mem_singleton] at hp
+    rw [hp]
+    simp [coordDepth]
+  | succ =>
+    intro p hp
+    simp [zeroCoords] at hp
+  | pair f g ihf ihg =>
+    intro p hp
+    simp only [zeroCoords, coordDepth] at hp ⊢
+    cases List.mem_append.mp hp with
+    | inl hp =>
+      have h := ihf p hp
+      omega
+    | inr hp =>
+      have h := ihg p hp
+      omega
+  | comp f g ihf ihg =>
+    intro p hp
+    simp only [zeroCoords, coordDepth] at hp ⊢
+    obtain ⟨r, hr, hpr⟩ := List.mem_flatMap.mp hp
+    have h1 := ihf r hr
+    have h2 := pullZ_length_le g r p hpr
+    omega
+  | prec f g _ _ =>
+    intro p hp
+    simp [zeroCoords] at hp
+  | rfind' f _ =>
+    intro p hp
+    simp [zeroCoords] at hp
+
+#print axioms pullZ_correct
+#print axioms eVal_eq_zero_iff_zeroCoords
+#print axioms zeroCoords_length_le
+
 end SquaredBoundShadow
