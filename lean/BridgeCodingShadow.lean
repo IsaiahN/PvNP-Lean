@@ -12171,6 +12171,326 @@ theorem progAllBridgeSlot_tm_grounded (acode : Nat) (O : Nat → Bool)
           (evalC O (assign acode) c).2.1) :=
   (progAllBridgeSlot acode).tm_grounded O c
 
+
+/-! ## 44. (loop_bridgecoding_19, Task 1) Fuel packaging for
+arbitrary exact codings: uniformity hypothesis, choice
+fuel, and an acode-unbounded refutation
+
+- `UniformFuelBound coding` (named hypothesis): a bound
+  B(c) working for all acodes and oracles simultaneously.
+- `fuelOfC coding hU` (Classical.choose, standard trio
+  axioms) + `fuelOfC_spec` + `coding_tmCost_at_fuelOfC`:
+  tmCost form for arbitrary codings under the hypothesis.
+- `progAll_uniformFuelBound`: progAll satisfies it with
+  B = fuelOf (loop_18).
+- `evalT_constNat_necessity`: constNat success implies
+  k <= F and x < F (sharp threshold; loop_17's constNat_at
+  is the strict sufficient form).
+- `wasteCoding acode c`: progAll with a constNat-acode
+  fuel-wasting prefix (discarded, trace-empty). List-exact
+  for all acode/O/c (fuel max(fuelOf c, acode+2)).
+- `wasteCoding_no_uniform_fuel` /
+  `wasteCoding_not_uniformFuelBound`: no fuel function
+  Circ -> Nat uniform over acode works for wasteCoding.
+  So unconditional fuel packaging for arbitrary pointwise
+  ListExactAt codings is FALSE (acode-uniformity reading);
+  the named UniformFuelBound hypothesis is the exact
+  extra content. (For fixed-acode codings the analogous
+  O-uniformity is the named hypothesis above; progAll is
+  the proved instance.) -/
+
+/-- Necessity for constNat traced evaluation (sharp form:
+success at fuel F input x forces k <= F and x < F). -/
+theorem evalT_constNat_necessity : ∀ (k F x z q : Nat) (l : List Nat)
+    (O : Nat → Bool),
+    evalT O F (constNat k) x = some (z, q, l) →
+    k ≤ F ∧ x < F ∧ z = k ∧ q = 0 ∧ l = [] := by
+  intro k
+  induction k with
+  | zero =>
+    intro F x z q l O h
+    cases F with
+    | zero => simp [constNat, evalT] at h
+    | succ F' =>
+      have hx : x ≤ F' := evalT_success_guard (F' + 1) O .zero x z q l h
+      have h' : evalT O (F' + 1) OCode.zero x = some (z, q, l) := h
+      simp [evalT, hx] at h'
+      obtain ⟨rfl, rfl, rfl⟩ := h'
+      exact ⟨by omega, by omega, rfl, rfl, rfl⟩
+  | succ k ih =>
+    intro F x z q l O h
+    obtain ⟨u, qu, lu, v, qv, lv, hconst, hsucc, hv, hq, hl⟩ :=
+      evalT_comp_append O F .succ (constNat k) x z q l h
+    obtain ⟨hkF, hxF, hu, hqu, hlu⟩ := ih F x u qu lu O hconst
+    have huF : u ≤ F - 1 :=
+      evalT_success_guard F O OCode.succ u v qv lv hsucc
+    have hsucc' : evalT O F OCode.succ u = some (u + 1, 0, []) := by
+      cases F with
+      | zero => omega
+      | succ F'' => simp [evalT, show u ≤ F'' by omega]
+    have heq := Option.some.inj (hsucc.symm.trans hsucc')
+    obtain ⟨hv1, hrest⟩ := Prod.mk.injEq .. |>.mp heq
+    obtain ⟨hqv, hlv⟩ := Prod.mk.injEq .. |>.mp hrest
+    refine ⟨by omega, hxF, ?_, ?_, ?_⟩
+    · rw [hv, hv1, hu]
+    · rw [hq, hqu, hqv]
+    · rw [hl, hlv, hlu]; rfl
+
+/-- Uniform fuel bound hypothesis for a coding
+(acode-indexed, as in loop_11 CodeDependsOnFlip form). -/
+def UniformFuelBound (coding : Nat → Circ → OCode) : Prop :=
+  ∀ c : Circ, ∃ B : Nat, ∀ (acode : Nat) (O : Nat → Bool),
+    evalT O B (coding acode c) 0
+      = some ((if (evalC O (assign acode) c).1 then 1 else 0),
+          (evalC O (assign acode) c).2.1,
+          traceC O (assign acode) c)
+
+/-- Choice-extracted uniform fuel for a coding satisfying
+the named UniformFuelBound hypothesis. -/
+noncomputable def fuelOfC (coding : Nat → Circ → OCode)
+    (hU : UniformFuelBound coding) (c : Circ) : Nat :=
+  Classical.choose (hU c)
+
+/-- Spec of the choice-extracted fuel. -/
+theorem fuelOfC_spec (coding : Nat → Circ → OCode)
+    (hU : UniformFuelBound coding) (c : Circ) (acode : Nat)
+    (O : Nat → Bool) :
+    evalT O (fuelOfC coding hU c) (coding acode c) 0
+      = some ((if (evalC O (assign acode) c).1 then 1 else 0),
+          (evalC O (assign acode) c).2.1,
+          traceC O (assign acode) c) :=
+  Classical.choose_spec (hU c) acode O
+
+/-- tmCost form for arbitrary codings under UniformFuelBound. -/
+theorem coding_tmCost_at_fuelOfC (coding : Nat → Circ → OCode)
+    (hU : UniformFuelBound coding) (acode : Nat) (O : Nat → Bool)
+    (c : Circ) :
+    tmCost O (fuelOfC coding hU c) (coding acode c) 0
+      = (fuelOfC coding hU c, (evalC O (assign acode) c).2.1) := by
+  have hspec := (evalT_spec _ O _ 0 _ _ _
+    (fuelOfC_spec coding hU c acode O)).1
+  simp [tmCost, hspec]
+
+/-- progAll satisfies UniformFuelBound, with bound fuelOf. -/
+theorem progAll_uniformFuelBound :
+    UniformFuelBound (fun acode c => progAll acode c) :=
+  fun c => ⟨fuelOf c, fun acode O => progAll_evalT_at_fuelOf acode O c⟩
+
+/-- Fuel-wasting variant of progAll: a discarded
+constNat-acode prefix forces fuel > acode. -/
+def wasteCoding (acode : Nat) (c : Circ) : OCode :=
+  .comp (progAll acode c) (.comp .zero (constNat acode))
+
+/-- wasteCoding is list-exact everywhere (fuel depends on acode). -/
+theorem wasteCoding_listExactAt (acode : Nat) (O : Nat → Bool)
+    (c : Circ) :
+    ListExactAt (wasteCoding acode c) O acode c := by
+  set F := max (fuelOf c) (acode + 2) with hFdef
+  have hconst : evalT O F (constNat acode) 0 = some (acode, 0, []) :=
+    evalT_constNat_at acode F 0 O (by omega) (by omega)
+  have hzero : evalT O F OCode.zero acode = some (0, 0, []) :=
+    evalT_zero_at O F acode (by omega)
+  have hinner : evalT O F (.comp OCode.zero (constNat acode)) 0
+      = some (0, 0, []) := by
+    have h := evalT_comp_of O F OCode.zero (constNat acode) 0 acode 0 0 0
+      [] [] hconst hzero
+    simpa using h
+  have hsub := evalT_mono_ge (fuelOf c) O (progAll acode c) 0 _ _ _
+    (progAll_evalT_at_fuelOf acode O c) F (by omega)
+  have hwhole := evalT_comp_of O F (progAll acode c)
+    (.comp OCode.zero (constNat acode)) 0 0 _ 0 _ [] _ hinner hsub
+  refine ⟨F, _, _, ?_, rfl, rfl⟩
+  simpa [wasteCoding] using hwhole
+
+/-- No acode-uniform fuel function works for wasteCoding:
+at acode = Ff c + 1 the constNat prefix already exceeds
+any candidate uniform fuel Ff c. -/
+theorem wasteCoding_no_uniform_fuel :
+    ¬ ∃ Ff : Circ → Nat, ∀ (acode : Nat) (O : Nat → Bool) (c : Circ),
+      evalT O (Ff c) (wasteCoding acode c) 0
+        = some ((if (evalC O (assign acode) c).1 then 1 else 0),
+            (evalC O (assign acode) c).2.1,
+            traceC O (assign acode) c) := by
+  rintro ⟨Ff, hFf⟩
+  have h := hFf (Ff Circ.constT + 1) (fun _ => true) Circ.constT
+  have h' : evalT (fun _ => true) (Ff Circ.constT)
+      (.comp (progAll (Ff Circ.constT + 1) Circ.constT)
+        (.comp OCode.zero (constNat (Ff Circ.constT + 1)))) 0
+      = some ((if (evalC (fun _ => true) (assign (Ff Circ.constT + 1))
+            Circ.constT).1 then 1 else 0),
+          (evalC (fun _ => true) (assign (Ff Circ.constT + 1))
+            Circ.constT).2.1,
+          traceC (fun _ => true) (assign (Ff Circ.constT + 1))
+            Circ.constT) := h
+  obtain ⟨u1, qu1, lu1, v1, qv1, lv1, hinner, -, -, -, -⟩ :=
+    evalT_comp_append _ _ _ _ 0 _ _ _ h'
+  obtain ⟨u2, qu2, lu2, v2, qv2, lv2, hconst, -, -, -, -⟩ :=
+    evalT_comp_append _ _ OCode.zero (constNat (Ff Circ.constT + 1)) 0
+      _ _ _ hinner
+  obtain ⟨hkF, -, -, -, -⟩ := evalT_constNat_necessity _ _ 0 _ _ _
+    (fun _ => true) hconst
+  omega
+
+/-- wasteCoding does not satisfy UniformFuelBound. -/
+theorem wasteCoding_not_uniformFuelBound :
+    ¬ UniformFuelBound (fun acode c => wasteCoding acode c) := by
+  intro hU
+  exact wasteCoding_no_uniform_fuel
+    ⟨fuelOfC (fun acode c => wasteCoding acode c) hU,
+      fun acode O c => fuelOfC_spec _ hU c acode O⟩
+
+/-! ## 45. (loop_bridgecoding_19, Task 2) Mod-k uniformity of
+the index-selective family (dial within the family)
+
+- `indexSelGenCode k cc X Y idx`: selection by
+  `idx % (k+1)`: 0 -> lazySel, 1 -> precSel,
+  >=2 -> twoStageRfSel-with-choice.
+- `indexSelGenCode_listExactAt_iff`: for every modulus k,
+  under ExactAt + TraceListEqAt subcodes, list-exact iff
+  resid 0, or (resid 1 and cond-false-or-empty-then-trace),
+  or resid >= 2. Uniform in k: no break at any named k.
+- `indexSelGenCode_one`: k=1 recovers loop_11 parity
+  `indexSelCode` definitionally (code equality).
+- `indexSelGenCode_two`: k=2 recovers loop_16
+  `indexSelKCode` definitionally.
+- `kWayGenCoding acode k idx : Circ -> OCode`: the
+  generalized coding on all circuits; node
+  characterization uniform in k. -/
+
+/-- Generalized index-selective selector: selection by
+idx % (k+1) among lazy / prec / twoStage-choice. -/
+def indexSelGenCode (k : Nat) (cc X Y : OCode) (idx : Nat) : OCode :=
+  if idx % (k + 1) = 0 then lazySelCode cc X Y
+  else if idx % (k + 1) = 1 then precSelCode cc X Y
+  else twoStageRfSel cc rfCode (choiceCode X Y)
+
+/-- List-exactness of the generalized selector, uniform in k. -/
+theorem indexSelGenCode_listExactAt_iff (k : Nat) {cc X Y : OCode}
+    {O : Nat → Bool} {acode : Nat} {cond x y : Circ} {idx : Nat}
+    (hc : ExactAt cc O acode cond) (hX : ExactAt X O acode x)
+    (hY : ExactAt Y O acode y)
+    (hccT : TraceListEqAt cc 0 O acode cond)
+    (hXT : TraceListEqAt X 0 O acode x)
+    (hYT : TraceListEqAt Y 0 O acode y) :
+    ListExactAt (indexSelGenCode k cc X Y idx) O acode (.iteC cond x y)
+      ↔ idx % (k + 1) = 0
+        ∨ (idx % (k + 1) = 1
+          ∧ ((evalC O (assign acode) cond).1 = false
+            ∨ traceC O (assign acode) y = []))
+        ∨ 2 ≤ idx % (k + 1) := by
+  have hchoiceInput : ListExactInput (choiceCode X Y) O acode
+      (if (evalC O (assign acode) cond).1 then 1 else 0)
+      (if (evalC O (assign acode) cond).1 then x else y) := by
+    by_cases hc0 : (evalC O (assign acode) cond).1 = true
+    · have e1 : (if (evalC O (assign acode) cond).1 then 1 else 0) = 1 := by
+        simp [hc0]
+      have e2 : (if (evalC O (assign acode) cond).1 then x else y) = x := by
+        simp [hc0]
+      rw [e1, e2]
+      obtain ⟨F, hF⟩ := choiceCode_eval1 hX
+      obtain ⟨l, hl⟩ := evalT_of_some F O _ 1 _ _ hF
+      obtain ⟨hz, hq, hl'⟩ := choiceCode_at_one_traceList hX hXT F _ _ l hl
+      exact ⟨F, _, _, l, hl, hz, hq, hl'⟩
+    · have hc0' : (evalC O (assign acode) cond).1 = false := by
+        cases h : (evalC O (assign acode) cond).1 with
+        | false => rfl
+        | true => exact absurd h hc0
+      have e1 : (if (evalC O (assign acode) cond).1 then 1 else 0) = 0 := by
+        simp [hc0']
+      have e2 : (if (evalC O (assign acode) cond).1 then x else y) = y := by
+        simp [hc0']
+      rw [e1, e2]
+      obtain ⟨F, hF⟩ := choiceCode_eval0 hY
+      obtain ⟨l, hl⟩ := evalT_of_some F O _ 0 _ _ hF
+      obtain ⟨hz, hq, hl'⟩ := choiceCode_at_zero_traceList hY hYT F _ _ l hl
+      exact ⟨F, _, _, l, hl, hz, hq, hl'⟩
+  by_cases h0 : idx % (k + 1) = 0
+  · have e : indexSelGenCode k cc X Y idx = lazySelCode cc X Y := by
+      simp [indexSelGenCode, h0]
+    constructor
+    · intro _
+      exact Or.inl h0
+    · intro _
+      rw [e]
+      exact lazySelCode_listExactAt hc hX hY hccT hXT hYT
+  · by_cases h1 : idx % (k + 1) = 1
+    · have e : indexSelGenCode k cc X Y idx = precSelCode cc X Y := by
+        simp [indexSelGenCode, h0, h1]
+      rw [e, precSelCode_listExactAt_iff hc hX hY hccT hXT hYT]
+      constructor
+      · intro h
+        exact Or.inr (Or.inl ⟨h1, h⟩)
+      · intro h
+        rcases h with h | ⟨_, h⟩ | h
+        · exact absurd h h0
+        · exact h
+        · exact absurd h (by omega)
+    · have h2 : 2 ≤ idx % (k + 1) := by omega
+      have e : indexSelGenCode k cc X Y idx
+          = twoStageRfSel cc rfCode (choiceCode X Y) := by
+        simp [indexSelGenCode, h0, h1]
+      constructor
+      · intro _
+        exact Or.inr (Or.inr h2)
+      · intro _
+        rw [e]
+        exact (twoStageRfSel_listExactAt_iff hc).mpr ⟨hccT, hchoiceInput⟩
+
+/-- Generalized coding on all circuits, uniform in k. -/
+def kWayGenCoding (acode k idx : Nat) : Circ → OCode
+  | .constF => constNat 0
+  | .constT => constNat 1
+  | .input i => constNat (if assign acode i then 1 else 0)
+  | .oracleLeaf k0 => .comp .query (constNat k0)
+  | .notC c => .comp notProg (kWayGenCoding acode k idx c)
+  | .andC a b => .comp andProg
+      (.pair (kWayGenCoding acode k idx a) (kWayGenCoding acode k idx b))
+  | .orC a b => .comp orProg
+      (.pair (kWayGenCoding acode k idx a) (kWayGenCoding acode k idx b))
+  | .oracleOf c => .comp .query (kWayGenCoding acode k idx c)
+  | .iteC cond x y => indexSelGenCode k (kWayGenCoding acode k idx cond)
+      (kWayGenCoding acode k idx x) (kWayGenCoding acode k idx y) idx
+
+/-- Node characterization of the generalized coding. -/
+theorem kWayGenCoding_listExactAt_iteC (k : Nat) {acode idx : Nat}
+    {O : Nat → Bool} {cond x y : Circ}
+    (hc : ExactAt (kWayGenCoding acode k idx cond) O acode cond)
+    (hX : ExactAt (kWayGenCoding acode k idx x) O acode x)
+    (hY : ExactAt (kWayGenCoding acode k idx y) O acode y)
+    (hccT : TraceListEqAt (kWayGenCoding acode k idx cond) 0 O acode cond)
+    (hXT : TraceListEqAt (kWayGenCoding acode k idx x) 0 O acode x)
+    (hYT : TraceListEqAt (kWayGenCoding acode k idx y) 0 O acode y) :
+    ListExactAt (kWayGenCoding acode k idx (.iteC cond x y)) O acode
+        (.iteC cond x y)
+      ↔ idx % (k + 1) = 0
+        ∨ (idx % (k + 1) = 1
+          ∧ ((evalC O (assign acode) cond).1 = false
+            ∨ traceC O (assign acode) y = []))
+        ∨ 2 ≤ idx % (k + 1) := by
+  have e : kWayGenCoding acode k idx (.iteC cond x y)
+      = indexSelGenCode k (kWayGenCoding acode k idx cond)
+          (kWayGenCoding acode k idx x) (kWayGenCoding acode k idx y) idx :=
+    rfl
+  rw [e]
+  exact indexSelGenCode_listExactAt_iff k hc hX hY hccT hXT hYT
+
+/-- k = 1 recovers the parity selector definitionally. -/
+theorem indexSelGenCode_one (cc X Y : OCode) (idx : Nat) :
+    indexSelGenCode 1 cc X Y idx = indexSelCode cc X Y idx := by
+  by_cases h0 : idx % 2 = 0
+  · simp [indexSelGenCode, indexSelCode, h0]
+  · have h1 : idx % 2 = 1 := by omega
+    simp [indexSelGenCode, indexSelCode, h0, h1]
+
+/-- k = 2 recovers the loop_16 mod-3 selector definitionally. -/
+theorem indexSelGenCode_two (cc X Y : OCode) (idx : Nat) :
+    indexSelGenCode 2 cc X Y idx = indexSelKCode cc X Y idx := by
+  by_cases h0 : idx % 3 = 0
+  · simp [indexSelGenCode, indexSelKCode, h0]
+  · by_cases h1 : idx % 3 = 1
+    · simp [indexSelGenCode, indexSelKCode, h0, h1]
+    · simp [indexSelGenCode, indexSelKCode, h0, h1]
+
 /-! ## Axiom audit -/
 
 #print axioms decode_encode
@@ -12314,5 +12634,16 @@ theorem progAllBridgeSlot_tm_grounded (acode : Nat) (O : Nat → Bool)
 #print axioms progAll_tmCost_at_fuelOf
 #print axioms progAllBridgeSlot_beta
 #print axioms progAllBridgeSlot_tm_grounded
+#print axioms evalT_constNat_necessity
+#print axioms fuelOfC_spec
+#print axioms coding_tmCost_at_fuelOfC
+#print axioms progAll_uniformFuelBound
+#print axioms wasteCoding_listExactAt
+#print axioms wasteCoding_no_uniform_fuel
+#print axioms wasteCoding_not_uniformFuelBound
+#print axioms indexSelGenCode_listExactAt_iff
+#print axioms kWayGenCoding_listExactAt_iteC
+#print axioms indexSelGenCode_one
+#print axioms indexSelGenCode_two
 
 end BridgeCodingShadow
