@@ -8576,4 +8576,165 @@ theorem prec_iter_le_fuel64 {cf cg : OCode} {a m y q : Nat}
 #print axioms gadget_sq1_le_tower
 #print axioms prec_iter_le_fuel64
 
+/-! ## fstOnly/sndOnly straight classes: general true-head pair (sqbound_19)
+
+ZOOM decision (loop sqbound_19): the blocker is structural
+(simultaneous solvability in block coordinates), so this loop
+zooms into head-shape coordinate structure rather than dialing
+constants in the candidate bound.
+
+`fstOnlyB cf`: the empty value at `pair a t` is independent of
+`t` (depends only on `a`). Syntactically: `left`/`zero`/`query`
+leaves, `pair` of fstOnly components, and `comp f g` with
+`g` fstOnly (`f` arbitrary — succ in outer position is fine:
+its input is already `t`-independent). This generalises
+sqbound_18's true-head path case (`pathCode (true::r)` is
+fstOnly since its inner leaf is `left`) to arbitrary straight
+fstOnly components, e.g. `comp (comp left succ) left`.
+`eVal_fstOnlyB_indep` by induction on `cf` (comp case rewrites
+the inner `g` value). Hence `hitBound2_of_fstOnlyB` (`Phi=m`)
+and pair transfer with the same `Phi`, either side.
+
+Dually `sndOnlyB cf`: value at `pair a t` independent of `a`;
+`hitBound2_of_sndOnlyB_transfer` moves a `HitBound1` bound on
+the `t`-predicate `eVal cf (pair 0 t)=0` to `HitBound2` at
+fixed `a`. False-head general pairs remain open beyond the
+path/comp-path cases (S3 below); the exact obstruction is
+recorded at `nest2Val`/`compatP` (S2). -/
+
+def fstOnlyB : OCode → Bool
+  | .zero => true
+  | .succ => false
+  | .left => true
+  | .right => false
+  | .query => true
+  | .pair f g => fstOnlyB f && fstOnlyB g
+  | .comp _ g => fstOnlyB g
+  | .prec _ _ => false
+  | .rfind' _ => false
+
+def sndOnlyB : OCode → Bool
+  | .zero => true
+  | .succ => false
+  | .left => false
+  | .right => true
+  | .query => true
+  | .pair f g => sndOnlyB f && sndOnlyB g
+  | .comp _ g => sndOnlyB g
+  | .prec _ _ => false
+  | .rfind' _ => false
+
+theorem eVal_fstOnlyB_indep : ∀ (cf : OCode), fstOnlyB cf = true →
+    ∀ (a t t' : Nat),
+      eVal cf (Nat.pair a t) = eVal cf (Nat.pair a t') := by
+  intro cf
+  induction cf with
+  | zero => intro _ a t t'; rfl
+  | succ => intro hst; simp [fstOnlyB] at hst
+  | left => intro _ a t t'; simp [eVal]
+  | right => intro hst; simp [fstOnlyB] at hst
+  | query => intro _ a t t'; rfl
+  | pair cf cg ihf ihg =>
+    intro hst a t t'
+    simp only [fstOnlyB, Bool.and_eq_true] at hst
+    simp only [eVal, ihf hst.1 a t t', ihg hst.2 a t t']
+  | comp cf cg ihf ihg =>
+    intro hst a t t'
+    have hg : fstOnlyB cg = true := hst
+    show eVal cf (eVal cg (Nat.pair a t)) = eVal cf (eVal cg (Nat.pair a t'))
+    rw [ihg hg a t t']
+  | prec cf cg _ _ => intro hst; simp [fstOnlyB] at hst
+  | rfind' cf _ => intro hst; simp [fstOnlyB] at hst
+
+theorem eVal_sndOnlyB_indep : ∀ (cf : OCode), sndOnlyB cf = true →
+    ∀ (t a a' : Nat),
+      eVal cf (Nat.pair a t) = eVal cf (Nat.pair a' t) := by
+  intro cf
+  induction cf with
+  | zero => intro _ t a a'; rfl
+  | succ => intro hst; simp [sndOnlyB] at hst
+  | left => intro hst; simp [sndOnlyB] at hst
+  | right => intro _ t a a'; simp [eVal]
+  | query => intro _ t a a'; rfl
+  | pair cf cg ihf ihg =>
+    intro hst t a a'
+    simp only [sndOnlyB, Bool.and_eq_true] at hst
+    simp only [eVal, ihf hst.1 t a a', ihg hst.2 t a a']
+  | comp cf cg ihf ihg =>
+    intro hst t a a'
+    have hg : sndOnlyB cg = true := hst
+    show eVal cf (eVal cg (Nat.pair a t)) = eVal cf (eVal cg (Nat.pair a' t))
+    rw [ihg hg t a a']
+  | prec cf cg _ _ => intro hst; simp [sndOnlyB] at hst
+  | rfind' cf _ => intro hst; simp [sndOnlyB] at hst
+
+theorem hitBound2_of_fstOnlyB {cf : OCode} (hst : fstOnlyB cf = true) :
+    HitBound2 (fun a t => eVal cf (Nat.pair a t) = 0) (fun _ m => m) := by
+  intro a m hex
+  obtain ⟨t0, -, h0⟩ := hex
+  exact ⟨m, le_rfl, le_rfl,
+    (eVal_fstOnlyB_indep cf hst a m t0).trans h0⟩
+
+/-- Pair with a fstOnly component on the right (generalised
+true-head): same `Phi`. -/
+theorem hitBound2_pair_fstOnlyB_right {cf cg : OCode}
+    (hcg : fstOnlyB cg = true) {Φ : Nat → Nat → Nat}
+    (H : HitBound2 (fun a t => eVal cf (Nat.pair a t) = 0) Φ) :
+    HitBound2 (fun a t =>
+        eVal (.pair cf cg) (Nat.pair a t) = 0) Φ := by
+  intro a m hex
+  obtain ⟨t0, ht1, ht2⟩ := hex
+  have hboth : eVal cf (Nat.pair a t0) = 0 ∧
+      eVal cg (Nat.pair a t0) = 0 := by
+    have h := ht2
+    simp only [eVal] at h
+    exact pair_eq_zero_iff.mp h
+  obtain ⟨t', ht'1, ht'2, ht'3⟩ := H a m ⟨t0, ht1, hboth.1⟩
+  refine ⟨t', ht'1, ht'2, ?_⟩
+  simp only [eVal]
+  refine pair_eq_zero_iff.mpr ⟨ht'3, ?_⟩
+  exact (eVal_fstOnlyB_indep cg hcg a t' t0).trans hboth.2
+
+/-- Pair with a fstOnly component on the left. -/
+theorem hitBound2_pair_fstOnlyB_left {cf cg : OCode}
+    (hcf : fstOnlyB cf = true) {Φ : Nat → Nat → Nat}
+    (H : HitBound2 (fun a t => eVal cg (Nat.pair a t) = 0) Φ) :
+    HitBound2 (fun a t =>
+        eVal (.pair cf cg) (Nat.pair a t) = 0) Φ := by
+  intro a m hex
+  obtain ⟨t0, ht1, ht2⟩ := hex
+  have hboth : eVal cf (Nat.pair a t0) = 0 ∧
+      eVal cg (Nat.pair a t0) = 0 := by
+    have h := ht2
+    simp only [eVal] at h
+    exact pair_eq_zero_iff.mp h
+  obtain ⟨t', ht'1, ht'2, ht'3⟩ := H a m ⟨t0, ht1, hboth.2⟩
+  refine ⟨t', ht'1, ht'2, ?_⟩
+  simp only [eVal]
+  refine pair_eq_zero_iff.mpr ⟨?_, ht'3⟩
+  exact (eVal_fstOnlyB_indep cf hcf a t' t0).trans hboth.1
+
+/-- SndOnly transfer: a `HitBound1` bound on the
+`t`-predicate at `a=0` gives a `HitBound2` bound at every
+fixed `a` (`Phi` independent of `a`). -/
+theorem hitBound2_of_sndOnlyB_transfer {cf : OCode}
+    (hst : sndOnlyB cf = true) {Φ : Nat → Nat}
+    (H : HitBound1 (fun t => eVal cf (Nat.pair 0 t) = 0) Φ) :
+    HitBound2 (fun a t => eVal cf (Nat.pair a t) = 0)
+      (fun _ m => Φ m) := by
+  intro a m hex
+  obtain ⟨t0, ht1, ht2⟩ := hex
+  have h0' : eVal cf (Nat.pair 0 t0) = 0 :=
+    (eVal_sndOnlyB_indep cf hst t0 a 0).symm.trans ht2
+  obtain ⟨t', ht'1, ht'2, ht'3⟩ := H m ⟨t0, ht1, h0'⟩
+  exact ⟨t', ht'1, ht'2,
+    (eVal_sndOnlyB_indep cf hst t' 0 a).symm.trans ht'3⟩
+
+#print axioms eVal_fstOnlyB_indep
+#print axioms eVal_sndOnlyB_indep
+#print axioms hitBound2_of_fstOnlyB
+#print axioms hitBound2_pair_fstOnlyB_right
+#print axioms hitBound2_pair_fstOnlyB_left
+#print axioms hitBound2_of_sndOnlyB_transfer
+
 end SquaredBoundShadow
