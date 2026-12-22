@@ -16228,6 +16228,352 @@ theorem tmCost_le_Ψv3 : ∀ (c : OCode) (F x : Nat),
     simp [tmCost, he]
     exact hle
 
+/-! ## Ψv3 vs altQ comparison (loop_collapse_23): the comp
+clamp kills the satCode crossing (cf charged at
+`min (tpVal, F)`, snd `≤ F`), but the prec cg round term
+at snd ≥ 1 resurrects bound-form crossing: Ψv3 charges
+cg at `pair a (pair m (out0Val prec (pair a m) (F-1)))`
+UNCLAMPED, so a tower `i₀ = out0Val prec (pair 0 0)` from
+a tpCode cf feeds `precChain 1` a snd of tower size.
+Family `precSatCode s = .prec (tpCode (3s)) (precChain 1)`
+at `x = pair 0 1`, clock `12s+10 = 3(4s+2)+4`: Ψv3 bound
+≥ altQ (4s+2) ∀s ≥ 2 (kernel below), while actual tmCost
+= (K, 0) (cg guard fails at the tower pair input).
+Bound-form crossing alone = UNKNOWN (exact remaining
+term: guard-clamped prec cg term, cf. loop_22 comp term);
+minimum stays 7. Straight/rfindNest/precChain-0 sharpness
+for Ψv3 below (kernel). -/
+
+theorem Ψv3_straight_le : ∀ (F : Nat) (c : OCode) (x : Nat),
+    straightB c = true → Ψv3 F c x ≤ codeSize c := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x _
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x _
+      rw [Ψv3_zero_leaf_succ]
+      exact Nat.zero_le _
+    | succ =>
+      intro x _
+      rw [Ψv3_succ_leaf_succ]
+      exact Nat.zero_le _
+    | left =>
+      intro x _
+      rw [(Ψv3_left_right_zero F x).1]
+      exact Nat.zero_le _
+    | right =>
+      intro x _
+      rw [(Ψv3_left_right_zero F x).2]
+      exact Nat.zero_le _
+    | query =>
+      intro x _
+      exact le_of_eq (Ψv3_query_succ F x)
+    | pair cf cg ihf ihg =>
+      intro x hst
+      simp only [straightB, Bool.and_eq_true] at hst
+      rw [Ψv3_pair_eq]
+      have h1 := ihf x hst.1
+      have h2 := ihg x hst.2
+      simp only [codeSize]
+      omega
+    | comp cf cg ihf ihg =>
+      intro x hst
+      simp only [straightB, Bool.and_eq_true] at hst
+      rw [Ψv3_comp_eq]
+      have h1 := ihg x hst.2
+      have h2 := ihf (min (out0Val cg x (F + 1)) F) hst.1
+      simp only [codeSize]
+      omega
+    | prec cf cg _ _ =>
+      intro x hst
+      simp [straightB] at hst
+    | rfind' cf _ =>
+      intro x hst
+      simp [straightB] at hst
+
+theorem prod_straight_Ψv3 {c : OCode} {x d : Nat}
+    (hst : straightB c = true) (hrep : codeSize c * (x + 1) = 3 * d + 4)
+    (hd : 1 ≤ d) :
+    Ψv3 (codeSize c * (x + 1)) c x ≤ altQ d := by
+  have h1 : Ψv3 (codeSize c * (x + 1)) c x ≤ codeSize c :=
+    Ψv3_straight_le _ c x hst
+  have hsz : codeSize c ≤ codeSize c * (x + 1) :=
+    Nat.le_mul_of_pos_right _ (by omega)
+  have h2 := three_d_add_four_le_altQ d hd
+  omega
+
+theorem Ψv3_rfindNest_le : ∀ (F k x : Nat), Ψv3 F (rfindNest k) x ≤ 1 := by
+  intro F k x
+  cases F with
+  | zero => exact Nat.zero_le _
+  | succ F =>
+    cases k with
+    | zero =>
+      show Ψv3 (F + 1) .query x ≤ 1
+      exact le_of_eq (Ψv3_query_succ F x)
+    | succ k =>
+      show Ψv3 (F + 1) (.rfind' (rfindNest k)) x ≤ 1
+      rw [Ψv3_rfind_eq, stopIdx_rfindNest_zero]
+      show EBT2 (F + 1) (rfindNest k) (Nat.pair x.unpair.1 (x.unpair.2 + 0)) ≤ 1
+      exact EBT2_rfindNest_le (F + 1) k _
+
+theorem Ψv3_precChain_zero_le : ∀ (d F : Nat), Ψv3 F (precChain d) 0 ≤ 1 := by
+  intro d
+  induction d with
+  | zero =>
+    intro F
+    cases F with
+    | zero => exact Nat.zero_le _
+    | succ F =>
+      show Ψv3 (F + 1) .query 0 ≤ 1
+      exact le_of_eq (Ψv3_query_succ F 0)
+  | succ d ih =>
+    intro F
+    cases F with
+    | zero => exact Nat.zero_le _
+    | succ F =>
+      have hpair00 : Nat.pair 0 0 = 0 := by rw [pair_eq_local]; norm_num
+      have hun1 : (0 : Nat).unpair.1 = 0 := (unpair_of_pair 0 0 0 hpair00).1
+      have hun2 : (0 : Nat).unpair.2 = 0 := (unpair_of_pair 0 0 0 hpair00).2
+      show Ψv3 (F + 1) (.prec (precChain d) .query) 0 ≤ 1
+      rw [Ψv3_prec_aux, hun1, hun2]
+      show Ψv3aux (Ψv3 F) (F + 1) (codeSize (precChain d) + codeSize .query)
+          (precChain d) 0 ≤ 1
+      rw [Ψv3aux_eq F _ _ _ (by omega)]
+      exact ih (F + 1)
+
+theorem Ψv3_precChain1_ge : ∀ (F a m : Nat),
+    m + 1 ≤ Ψv3 (F + 1) (precChain 1) (Nat.pair a m) := by
+  intro F a m
+  have h1 : Ψv3 (F + 1) (precChain 1) (Nat.pair a m)
+      = EBprec (Ψv3aux (Ψv3 F) (F + 1) (codeSize .query + codeSize .query))
+          (Ψv3 F) (F + 1) .query .query a m := by
+    have hh := Ψv3_prec_aux .query .query F (Nat.pair a m)
+    rw [Nat.unpair_pair] at hh
+    exact hh
+  rw [h1]
+  exact EBprec_query_ge (fun y => rfl) m
+
+/-- Prec-tower saturation code for Ψv3: cf = tpCode tower
+feeds the prec cg round at snd level 1 a tower-sized
+`i₀`; cg = precChain 1 charges linearly in that snd. -/
+def precSatCode (s : Nat) : OCode :=
+  .prec (tpCode (3 * s)) (precChain 1)
+
+theorem codeSize_precSatCode : ∀ s, codeSize (precSatCode s) = 6 * s + 5 := by
+  intro s
+  have h1 : codeSize (precChain 1) = 3 := by
+    have hh := codeSize_precChain 1
+    omega
+  show codeSize (.prec (tpCode (3 * s)) (precChain 1)) = 6 * s + 5
+  simp only [codeSize, codeSize_tpCode, h1]
+  omega
+
+theorem clockProd_precSatCode : ∀ s,
+    clockProd (precSatCode s, Nat.pair 0 1) = 12 * s + 10 := by
+  intro s
+  have hp01 : Nat.pair 0 1 = 1 := by rw [pair_eq_local]; norm_num
+  show codeSize (precSatCode s) * (Nat.pair 0 1 + 1) = 12 * s + 10
+  rw [codeSize_precSatCode, hp01]
+  ring
+
+theorem aux_pow8_exp : ∀ k, 8 * k + 22 ≤ 2 ^ (3 * k + 5) := by
+  intro k
+  induction k with
+  | zero => norm_num
+  | succ k ih =>
+    have e2 : (2 : Nat) ^ (3 * (k + 1) + 5) = 8 * 2 ^ (3 * k + 5) := by
+      rw [show 3 * (k + 1) + 5 = (3 * k + 5) + 3 by ring, pow_add]
+      norm_num
+      ring
+    rw [e2]
+    omega
+
+theorem aux_pow12_exp : ∀ k, 12 * k + 34 ≤ 2 ^ (3 * k + 6) := by
+  intro k
+  induction k with
+  | zero => norm_num
+  | succ k ih =>
+    have e2 : (2 : Nat) ^ (3 * (k + 1) + 6) = 8 * 2 ^ (3 * k + 6) := by
+      rw [show 3 * (k + 1) + 6 = (3 * k + 6) + 3 by ring, pow_add]
+      norm_num
+      ring
+    rw [e2]
+    omega
+
+theorem precSatCode_eval_pair00 : ∀ s,
+    OEvalnQ (fun _ => false) (12 * s + 9)
+      (.prec (tpCode (3 * s)) (precChain 1)) (Nat.pair 0 0)
+    = some (tpVal (3 * s), 0) := by
+  intro s
+  have hcf : OEvalnQ (fun _ => false) (12 * s + 9) (tpCode (3 * s)) 0
+      = some (tpVal (3 * s), 0) :=
+    tpCode_eval (3 * s) (12 * s + 9) (by omega)
+  have hpair00 : Nat.pair 0 0 = 0 := by rw [pair_eq_local]; norm_num
+  have hun0 : (0 : Nat).unpair = (0, 0) := by
+    rw [← hpair00]
+    exact Nat.unpair_pair 0 0
+  have hg0 : (0 : Nat) ≤ 12 * s + 8 := Nat.zero_le _
+  rw [show 12 * s + 9 = (12 * s + 8) + 1 by ring, hpair00]
+  simp [OEvalnQ, hun0, hg0, hcf]
+
+/-- Ψv3 bound-form crossing via the prec cg driver
+(kernel): at `K = 3(4s+2)+4`, Ψv3 ≥ altQ (4s+2) on
+precSatCode — the snd=1 EBprec cg term at tower `i₀`. -/
+theorem Ψv3_precSatCode_ge : ∀ s, 2 ≤ s →
+    altQ (4 * s + 2) ≤ Ψv3 (12 * s + 10) (precSatCode s) (Nat.pair 0 1) := by
+  intro s hs
+  have hout : out0Val (.prec (tpCode (3 * s)) (precChain 1)) (Nat.pair 0 0)
+      ((12 * s + 10) - 1) = tpVal (3 * s) := by
+    rw [show (12 * s + 10) - 1 = 12 * s + 9 by omega, out0Val_eq_match,
+      precSatCode_eval_pair00 s]
+  have hprec : Ψv3 (12 * s + 10) (precSatCode s) (Nat.pair 0 1)
+      = EBprec (Ψv3aux (Ψv3 (12 * s + 9)) (12 * s + 10)
+          (codeSize (tpCode (3 * s)) + codeSize (precChain 1)))
+          (Ψv3 (12 * s + 9)) (12 * s + 10) (tpCode (3 * s)) (precChain 1) 0 1 := by
+    have hh := Ψv3_prec_aux (tpCode (3 * s)) (precChain 1) (12 * s + 9)
+      (Nat.pair 0 1)
+    rw [Nat.unpair_pair, show (12 * s + 9) + 1 = 12 * s + 10 by ring] at hh
+    exact hh
+  have hcgterm : Ψv3 (12 * s + 10) (precChain 1)
+        (Nat.pair 0 (Nat.pair 0 (tpVal (3 * s))))
+      ≤ Ψv3 (12 * s + 10) (precSatCode s) (Nat.pair 0 1) := by
+    rw [hprec]
+    show Ψv3 (12 * s + 10) (precChain 1)
+          (Nat.pair 0 (Nat.pair 0 (tpVal (3 * s))))
+        ≤ Ψv3aux (Ψv3 (12 * s + 9)) (12 * s + 10)
+            (codeSize (tpCode (3 * s)) + codeSize (precChain 1))
+            (tpCode (3 * s)) 0
+          + Ψv3aux (Ψv3 (12 * s + 9)) (12 * s + 10)
+            (codeSize (tpCode (3 * s)) + codeSize (precChain 1))
+            (precChain 1)
+            (Nat.pair 0 (Nat.pair 0
+              (out0Val (.prec (tpCode (3 * s)) (precChain 1)) (Nat.pair 0 0)
+                ((12 * s + 10) - 1))))
+          + Ψv3 (12 * s + 9) (.prec (tpCode (3 * s)) (precChain 1))
+            (Nat.pair 0 0)
+          + EBprec (Ψv3aux (Ψv3 (12 * s + 9)) (12 * s + 10)
+              (codeSize (tpCode (3 * s)) + codeSize (precChain 1)))
+              (Ψv3 (12 * s + 9)) (12 * s + 10) (tpCode (3 * s))
+              (precChain 1) 0 0
+    rw [hout]
+    have hU := Ψv3aux_eq (12 * s + 9)
+      (codeSize (tpCode (3 * s)) + codeSize (precChain 1)) (precChain 1)
+      (Nat.pair 0 (Nat.pair 0 (tpVal (3 * s)))) (by omega)
+    rw [show (12 * s + 9) + 1 = 12 * s + 10 by ring] at hU
+    rw [hU]
+    omega
+  have hge1 : Nat.pair 0 (tpVal (3 * s)) + 1
+      ≤ Ψv3 (12 * s + 10) (precChain 1)
+          (Nat.pair 0 (Nat.pair 0 (tpVal (3 * s)))) := by
+    have hh := Ψv3_precChain1_ge (12 * s + 9) 0 (Nat.pair 0 (tpVal (3 * s)))
+    rw [show (12 * s + 9) + 1 = 12 * s + 10 by ring] at hh
+    exact hh
+  have htp : (2 : Nat) ^ (2 ^ (3 * s - 1)) ≤ tpVal (3 * s) := by
+    have hh := tpVal_ge_pow (3 * s - 1)
+    rw [show 3 * s - 1 + 1 = 3 * s by omega] at hh
+    exact hh
+  have hexp : 8 * s + 6 ≤ 2 ^ (3 * s - 1) := by
+    have h8 := aux_pow8_exp (s - 2)
+    rw [show 3 * (s - 2) + 5 = 3 * s - 1 by omega] at h8
+    omega
+  have hpow : (3 : Nat) ^ (4 * s + 3) ≤ 2 ^ (8 * s + 6) := by
+    calc (3 : Nat) ^ (4 * s + 3) ≤ 4 ^ (4 * s + 3) :=
+          Nat.pow_le_pow_left (by norm_num) _
+      _ = 2 ^ (2 * (4 * s + 3)) := by
+          show (2 ^ 2) ^ (4 * s + 3) = 2 ^ (2 * (4 * s + 3))
+          exact (pow_mul 2 2 _).symm
+      _ = 2 ^ (8 * s + 6) := by
+          congr 1
+          ring
+  calc altQ (4 * s + 2) ≤ 3 ^ (4 * s + 3) := le_of_lt (altQ_lt_pow3_succ _)
+    _ ≤ 2 ^ (8 * s + 6) := hpow
+    _ ≤ 2 ^ (2 ^ (3 * s - 1)) :=
+        Nat.pow_le_pow_right (by norm_num) hexp
+    _ ≤ tpVal (3 * s) := htp
+    _ ≤ Nat.pair 0 (tpVal (3 * s)) := le_pair_right 0 _
+    _ ≤ Nat.pair 0 (tpVal (3 * s)) + 1 := by omega
+    _ ≤ Ψv3 (12 * s + 10) (precChain 1)
+          (Nat.pair 0 (Nat.pair 0 (tpVal (3 * s)))) := hge1
+    _ ≤ Ψv3 (12 * s + 10) (precSatCode s) (Nat.pair 0 1) := hcgterm
+
+theorem Ψv3_precSatCode_saturation : ∀ s, 2 ≤ s →
+    altQ (4 * s + 2) ≤ Ψv3 (3 * (4 * s + 2) + 4) (precSatCode s) (Nat.pair 0 1)
+    ∧ clockProd (precSatCode s, Nat.pair 0 1) = 3 * (4 * s + 2) + 4 := by
+  intro s hs
+  have e : 3 * (4 * s + 2) + 4 = 12 * s + 10 := by ring
+  rw [e]
+  exact ⟨Ψv3_precSatCode_ge s hs, clockProd_precSatCode s⟩
+
+theorem Ψv3_not_lt_altQ_all : ¬ ∀ (d : Nat), 2 ≤ d → ∀ (c : OCode) (x : Nat),
+    clockProd (c, x) = 3 * d + 4 → Ψv3 (3 * d + 4) c x < altQ d := by
+  intro h
+  have hh := h 10 (by norm_num) (precSatCode 2) (Nat.pair 0 1)
+    (by rw [clockProd_precSatCode])
+  have hge : altQ 10 ≤ Ψv3 (3 * 10 + 4) (precSatCode 2) (Nat.pair 0 1) :=
+    Ψv3_precSatCode_ge 2 (by norm_num)
+  omega
+
+/-- Actual tmCost on the Ψv3 crossing family is `(K, 0)`
+(kernel): the snd=1 cg round input `pair 0 (pair 0 tpVal)`
+fails its guard, so the prec evaluation is `none`.
+Ψv3 bound-crossing ≠ actual saturation. -/
+theorem precSatCode_tmCost_zero : ∀ s, 2 ≤ s →
+    tmCost (fun _ => false) (12 * s + 10) (precSatCode s) (Nat.pair 0 1)
+    = (12 * s + 10, 0) := by
+  intro s hs
+  obtain ⟨k, rfl⟩ : ∃ k, s = k + 2 := ⟨s - 2, by omega⟩
+  have hcf : OEvalnQ (fun _ => false) (12 * (k + 2) + 10) (tpCode (3 * (k + 2))) 0
+      = some (tpVal (3 * (k + 2)), 0) :=
+    tpCode_eval _ _ (by omega)
+  have hrec := precSatCode_eval_pair00 (k + 2)
+  have hgt : ¬ Nat.pair 0 (Nat.pair 0 (tpVal (3 * (k + 2))))
+      ≤ 12 * (k + 2) + 9 := by
+    have h1 : tpVal (3 * (k + 2))
+        ≤ Nat.pair 0 (Nat.pair 0 (tpVal (3 * (k + 2)))) :=
+      le_trans (le_pair_right 0 _) (le_pair_right 0 _)
+    have h2 : (2 : Nat) ^ (2 ^ (3 * k + 5)) ≤ tpVal (3 * (k + 2)) := by
+      have hh := tpVal_ge_pow (3 * k + 5)
+      rw [show 3 * k + 5 + 1 = 3 * (k + 2) by ring] at hh
+      exact hh
+    have h3 : (2 : Nat) ^ (3 * k + 6) ≤ 2 ^ (2 ^ (3 * k + 5)) :=
+      Nat.pow_le_pow_right (by norm_num)
+        (by have hh := aux_pow_le_exp19 k; omega)
+    have h4 := aux_pow12_exp k
+    omega
+  have hp01 : Nat.pair 0 1 = 1 := by rw [pair_eq_local]; norm_num
+  have hg1 : Nat.pair 0 1 ≤ 12 * (k + 2) + 9 := by
+    rw [hp01]
+    omega
+  have hcf' : OEvalnQ (fun _ => false) ((12 * (k + 2) + 9) + 1)
+      (tpCode (3 * (k + 2))) 0 = some (tpVal (3 * (k + 2)), 0) :=
+    tpCode_eval _ _ (by omega)
+  have hcg' : OEvalnQ (fun _ => false) ((12 * (k + 2) + 9) + 1)
+      (precChain 1) (Nat.pair 0 (Nat.pair 0 (tpVal (3 * (k + 2))))) = none := by
+    simp [OEvalnQ, precChain, hgt]
+  have hnone : OEvalnQ (fun _ => false) (12 * (k + 2) + 10)
+      (precSatCode (k + 2)) (Nat.pair 0 1) = none := by
+    show OEvalnQ (fun _ => false) ((12 * (k + 2) + 9) + 1)
+      (.prec (tpCode (3 * (k + 2))) (precChain 1)) (Nat.pair 0 1) = none
+    simp [OEvalnQ, Nat.unpair_pair, hg1, hcf', hrec, hcg']
+    intro a b hab a_2 b_2 hcgx
+    have hg00 : Nat.pair 0 0 ≤ 12 * (k + 2) + 8 := by
+      have hpair00 : Nat.pair 0 0 = 0 := by rw [pair_eq_local]; norm_num
+      rw [hpair00]
+      omega
+    have hcf8 : OEvalnQ (fun _ => false) ((12 * (k + 2) + 8) + 1)
+        (tpCode (3 * (k + 2))) 0 = some (tpVal (3 * (k + 2)), 0) :=
+      tpCode_eval _ _ (by omega)
+    simp [hg00, hcf8] at hab
+    obtain ⟨rfl, -⟩ := hab
+    rw [hcg'] at hcgx
+    cases hcgx
+  simp [tmCost, hnone]
 
 #print axioms tmCost_le_Ψv2
 #print axioms Ψv2_straight_le
@@ -16247,17 +16593,449 @@ theorem tmCost_le_Ψv3 : ∀ (c : OCode) (F x : Nat),
 #print axioms EBsharp_saturation
 #print axioms EBsharp_not_lt_altQ_all
 
-#eval Ψv3 (codeSize (precChain 2) * (nestInput 2 + 1)) (precChain 2) (nestInput 2)
-#eval Ψv3 (codeSize (precChain 3) * (nestInput 3 + 1)) (precChain 3) (nestInput 3)
-#eval Ψv3 (codeSize (precChain 4) (nestInput 4 + 1)) (precChain 4) (nestInput 4)
-#eval altQ 4
-#eval Ψv3 30 (precChain 1) (Nat.pair 0 5)
-#eval Ψv3 30 (precChain 1) (Nat.pair 0 3)
+
+/-! ## Ψv3 comparison (loop_collapse_22 continued)
+
+Kernel bounds: Ψv3 precChain1 at snd m ≤ 3·2^m − 2
+(prev-sum exact cancellation: EBprec unfold charges
+(2m+1) unit query terms plus Σ_{j<m} prev_j, and
+Σ_{j<m}(3·2^j − 2) = 3·(2^m − 1) − 2m); Ψv3
+precChain-nested ≤ 2·3^d − 1 ∀F d (snd=1 chain:
+2·cf + 1·cg + prev ≤ 2(2·3^d−1)+1+(2·3^d−1)
+≤ 2·3^{d+1}−1), hence < altQ at its clock ∀d≥2
+(loop_18 calc shape); Ψv3 satCode < altQ (2s+1)
+∀s≥2 (comp clamp min(tpVal, 6s+6) = 6s+6, snd ≤ s+3,
+precChain1 ≤ 3·2^{s+3}−2, tpCode straight ≤ 6s+1;
+arithmetic 6s+1+(3·2^{s+3}−2) < 3^{2s+1} ≤ altQ).
+Straight codes: Ψv3 ≤ codeSize ≤ altQ ∀d≥1.
+Loop_18 instance recomputed: EBT3 = 24, Ψv3 = 4
+(disclosed native_decide below; clamp at F−1=3 vs
+ΨU3m2 clamp at F=4 giving 9). General ∀codes
+Φ^v3 < altQ is NOT proved: remaining term is
+EBprec's prev-per-level sum at unbounded snd inside
+cf positions of arbitrary codes (fuel-prev chain);
+minimum stays 7. -/
+
+theorem Ψv3_prec_snd0_succ (cf cg : OCode) (F a : Nat) :
+    Ψv3 (F + 1) (.prec cf cg) (Nat.pair a 0) = Ψv3 (F + 1) cf a := by
+  rw [Ψv3_prec_aux]
+  have hun1 : (Nat.pair a 0).unpair.1 = a := by rw [Nat.unpair_pair]
+  have hun2 : (Nat.pair a 0).unpair.2 = 0 := by rw [Nat.unpair_pair]
+  rw [hun1, hun2]
+  show Ψv3aux (Ψv3 F) (F + 1) (codeSize cf + codeSize cg) cf a = _
+  exact Ψv3aux_eq F _ _ _ (by omega)
+
+theorem Ψv3_straight_le22 : ∀ (F : Nat) (c : OCode) (x : Nat),
+    straightB c = true → Ψv3 F c x ≤ codeSize c := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x _
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x _
+      rw [Ψv3_zero_leaf_succ]
+      exact Nat.zero_le _
+    | succ =>
+      intro x _
+      rw [Ψv3_succ_leaf_succ]
+      exact Nat.zero_le _
+    | left =>
+      intro x _
+      rw [(Ψv3_left_right_zero F x).1]
+      exact Nat.zero_le _
+    | right =>
+      intro x _
+      rw [(Ψv3_left_right_zero F x).2]
+      exact Nat.zero_le _
+    | query =>
+      intro x _
+      exact le_of_eq (Ψv3_query_succ F x)
+    | pair cf cg ihf ihg =>
+      intro x hst
+      simp only [straightB, Bool.and_eq_true] at hst
+      rw [Ψv3_pair_eq]
+      have h1 := ihf x hst.1
+      have h2 := ihg x hst.2
+      simp only [codeSize]
+      omega
+    | comp cf cg ihf ihg =>
+      intro x hst
+      simp only [straightB, Bool.and_eq_true] at hst
+      rw [Ψv3_comp_eq]
+      have h1 := ihg x hst.2
+      have h2 := ihf (min (out0Val cg x (F + 1)) F) hst.1
+      simp only [codeSize]
+      omega
+    | prec cf cg _ _ =>
+      intro x hst
+      simp [straightB] at hst
+    | rfind' cf _ =>
+      intro x hst
+      simp [straightB] at hst
+
+theorem prod_straight_Ψv3_22 {c : OCode} {x d : Nat}
+    (hst : straightB c = true) (hrep : codeSize c * (x + 1) = 3 * d + 4)
+    (hd : 1 ≤ d) :
+    Ψv3 (codeSize c * (x + 1)) c x ≤ altQ d := by
+  have h1 : Ψv3 (codeSize c * (x + 1)) c x ≤ codeSize c :=
+    Ψv3_straight_le _ c x hst
+  have hsz : codeSize c ≤ codeSize c * (x + 1) :=
+    Nat.le_mul_of_pos_right _ (by omega)
+  have h2 := three_d_add_four_le_altQ d hd
+  omega
+
+theorem straightB_tpCode : ∀ t, straightB (tpCode t) = true := by
+  intro t
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    show straightB (.pair .succ (tpCode t)) = true
+    simp [straightB, ih]
+
+theorem Ψv3_tpCode_le : ∀ (F t x : Nat), Ψv3 F (tpCode t) x ≤ 2 * t + 1 := by
+  intro F t x
+  have hh := Ψv3_straight_le F (tpCode t) x (straightB_tpCode t)
+  rwa [codeSize_tpCode] at hh
+
+/-- EBprec query unfold bound (kernel): cf/cg query
+terms contribute exactly 2m+1; prev terms are the
+fuel-prev prec values at snd levels 0..m−1. -/
+theorem EBprec_query_le_sum {U : OCode → Nat → Nat}
+    {prev : OCode → Nat → Nat} {F' a : Nat}
+    (hU : ∀ y, U .query y = 1) :
+    ∀ m, EBprec U prev F' .query .query a m
+      ≤ (2 * m + 1)
+        + EBSumOfC (fun j => prev (.prec .query .query) (Nat.pair a j)) (m - 1) := by
+  intro m
+  induction m with
+  | zero =>
+    show U .query a ≤ (2 * 0 + 1)
+      + EBSumOfC (fun j => prev (.prec .query .query) (Nat.pair a j)) 0
+    rw [hU a]
+    omega
+  | succ m ih =>
+    cases m with
+    | zero =>
+      show U .query a
+          + U .query (Nat.pair a (Nat.pair 0
+              (out0Val (.prec .query .query) (Nat.pair a 0) (F' - 1))))
+          + prev (.prec .query .query) (Nat.pair a 0)
+          + U .query a
+        ≤ (2 * (0 + 1) + 1)
+          + EBSumOfC (fun j => prev (.prec .query .query) (Nat.pair a j)) 0
+      rw [hU a, hU _]
+      show (1 : Nat) + 1
+          + prev (.prec .query .query) (Nat.pair a 0) + 1
+        ≤ 3 + prev (.prec .query .query) (Nat.pair a 0)
+      omega
+    | succ m =>
+      show U .query a
+          + U .query (Nat.pair a (Nat.pair (m + 1)
+              (out0Val (.prec .query .query) (Nat.pair a (m + 1)) (F' - 1))))
+          + prev (.prec .query .query) (Nat.pair a (m + 1))
+          + EBprec U prev F' .query .query a (m + 1)
+        ≤ (2 * (m + 1 + 1) + 1)
+          + EBSumOfC (fun j => prev (.prec .query .query) (Nat.pair a j))
+              (m + 1 + 1 - 1)
+      rw [hU a, hU _, show m + 1 + 1 - 1 = m + 1 by omega]
+      rw [show m + 1 - 1 = m by omega] at ih
+      have hsplit : EBSumOfC
+            (fun j => prev (.prec .query .query) (Nat.pair a j)) (m + 1)
+          = EBSumOfC (fun j => prev (.prec .query .query) (Nat.pair a j)) m
+            + prev (.prec .query .query) (Nat.pair a (m + 1)) := rfl
+      rw [hsplit]
+      omega
+
+theorem EBSumOfC_three_mul_pow_sub_two : ∀ m, 1 ≤ m →
+    EBSumOfC (fun j => 3 * 2 ^ j - 2) (m - 1) + 2 * m = 3 * (2 ^ m - 1) := by
+  intro m hm
+  induction m, hm using Nat.le_induction with
+  | base =>
+    norm_num [EBSumOfC]
+  | succ m hm ih =>
+    obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by omega⟩
+    rw [show k + 1 + 1 - 1 = k + 1 by omega]
+    rw [show k + 1 - 1 = k by omega] at ih
+    have hsplit : EBSumOfC (fun j => 3 * 2 ^ j - 2) (k + 1)
+        = EBSumOfC (fun j => 3 * 2 ^ j - 2) k + (3 * 2 ^ (k + 1) - 2) := rfl
+    rw [hsplit]
+    have e : (2 : Nat) ^ (k + 1 + 1) = 2 * 2 ^ (k + 1) := by
+      rw [pow_succ]; ring
+    rw [e]
+    have hp : 1 ≤ 2 ^ (k + 1) := Nat.one_le_pow _ _ (by norm_num)
+    omega
+
+/-- Ψv3 precChain1 exact-cancellation bound (kernel):
+Ψv3 F (precChain 1) at snd m ≤ 3·2^m − 2 for all
+fuel F (fuel-stabilized in F). -/
+theorem Ψv3_precChain1_le : ∀ (F a m : Nat),
+    Ψv3 F (precChain 1) (Nat.pair a m) ≤ 3 * 2 ^ m - 2 := by
+  intro F
+  induction F with
+  | zero =>
+    intro a m
+    exact Nat.zero_le _
+  | succ F ih =>
+    intro a m
+    have hpre : Ψv3 (F + 1) (precChain 1) (Nat.pair a m)
+        = EBprec (Ψv3aux (Ψv3 F) (F + 1) (codeSize .query + codeSize .query))
+            (Ψv3 F) (F + 1) .query .query a m := by
+      have hh := Ψv3_prec_aux .query .query F (Nat.pair a m)
+      rw [Nat.unpair_pair] at hh
+      exact hh
+    rw [hpre]
+    cases m with
+    | zero =>
+      show Ψv3aux (Ψv3 F) (F + 1) (codeSize .query + codeSize .query) .query a
+        ≤ 3 * 2 ^ 0 - 2
+      show (1 : Nat) ≤ 3 * 2 ^ 0 - 2
+      norm_num
+    | succ m =>
+      refine le_trans (EBprec_query_le_sum (fun y => rfl) (m + 1)) ?_
+      have hmono : EBSumOfC
+            (fun j => Ψv3 F (.prec .query .query) (Nat.pair a j)) ((m + 1) - 1)
+          ≤ EBSumOfC (fun j => 3 * 2 ^ j - 2) ((m + 1) - 1) :=
+        EBSumOfC_mono_f (fun j => ih a j) _
+      have hsum := EBSumOfC_three_mul_pow_sub_two (m + 1) (by omega)
+      have hp : 1 ≤ 2 ^ (m + 1) := Nat.one_le_pow _ _ (by norm_num)
+      omega
+
+/-- Ψv3 precChain-nested calibration (kernel):
+Ψv3 F (precChain d) (nestInput d) ≤ 2·3^d − 1. -/
+theorem Ψv3_precChain_nest_le : ∀ (F d : Nat),
+    Ψv3 F (precChain d) (nestInput d) ≤ 2 * 3 ^ d - 1 := by
+  intro F d
+  induction d generalizing F with
+  | zero =>
+    cases F with
+    | zero => exact Nat.zero_le _
+    | succ F =>
+      show Ψv3 (F + 1) .query 0 ≤ 2 * 3 ^ 0 - 1
+      rw [Ψv3_query_succ]
+      norm_num
+  | succ d ih =>
+    cases F with
+    | zero => exact Nat.zero_le _
+    | succ F =>
+      show Ψv3 (F + 1) (.prec (precChain d) .query)
+          (Nat.pair (nestInput d) 1) ≤ 2 * 3 ^ (d + 1) - 1
+      rw [Ψv3_prec_aux]
+      have hun1 : (Nat.pair (nestInput d) 1).unpair.1 = nestInput d := by
+        rw [Nat.unpair_pair]
+      have hun2 : (Nat.pair (nestInput d) 1).unpair.2 = 1 := by
+        rw [Nat.unpair_pair]
+      rw [hun1, hun2]
+      show Ψv3aux (Ψv3 F) (F + 1) (codeSize (precChain d) + codeSize .query)
+            (precChain d) (nestInput d)
+          + Ψv3aux (Ψv3 F) (F + 1) (codeSize (precChain d) + codeSize .query)
+            .query (Nat.pair (nestInput d) (Nat.pair 0
+              (out0Val (.prec (precChain d) .query)
+                (Nat.pair (nestInput d) 0) F)))
+          + Ψv3 F (.prec (precChain d) .query) (Nat.pair (nestInput d) 0)
+          + Ψv3aux (Ψv3 F) (F + 1) (codeSize (precChain d) + codeSize .query)
+            (precChain d) (nestInput d)
+        ≤ 2 * 3 ^ (d + 1) - 1
+      have hcf1 : Ψv3aux (Ψv3 F) (F + 1)
+            (codeSize (precChain d) + codeSize .query)
+            (precChain d) (nestInput d)
+          = Ψv3 (F + 1) (precChain d) (nestInput d) :=
+        Ψv3aux_eq F _ _ _ (by omega)
+      have hcg1 : Ψv3aux (Ψv3 F) (F + 1)
+            (codeSize (precChain d) + codeSize .query) .query
+            (Nat.pair (nestInput d) (Nat.pair 0
+              (out0Val (.prec (precChain d) .query)
+                (Nat.pair (nestInput d) 0) F))) = 1 := by
+        rw [Ψv3aux_eq F _ _ _ (by omega)]
+        exact Ψv3_query_succ F _
+      have hprev : Ψv3 F (.prec (precChain d) .query)
+            (Nat.pair (nestInput d) 0) ≤ 2 * 3 ^ d - 1 := by
+        cases F with
+        | zero => exact Nat.zero_le _
+        | succ F =>
+          rw [Ψv3_prec_snd0_succ]
+          exact ih (F + 1)
+      have hih1 : Ψv3 (F + 1) (precChain d) (nestInput d) ≤ 2 * 3 ^ d - 1 :=
+        ih (F + 1)
+      have hp3 : 1 ≤ 3 ^ d := Nat.one_le_pow _ _ (by norm_num)
+      have hpow : (3 : Nat) ^ (d + 1) = 3 * 3 ^ d := by rw [pow_succ]; ring
+      rw [hcf1, hcg1, hpow]
+      omega
+
+theorem Ψv3_precChain_nest_lt_altQ : ∀ (F d : Nat), 2 ≤ d →
+    Ψv3 F (precChain d) (nestInput d)
+      < altQ ((((2 * d + 1) * (nestInput d + 1)) - 4) / 3) := by
+  intro F d hd
+  have hK : (2 * d + 1) * (d + 2) ≤ (2 * d + 1) * (nestInput d + 1) :=
+    Nat.mul_le_mul_left _ (by have hh := nestInput_ge d hd; omega)
+  have hd2 : 2 * d ≤ d * d := Nat.mul_le_mul_right d hd
+  have hd0 : d + 1 ≤ (((2 * d + 1) * (nestInput d + 1)) - 4) / 3 := by
+    rw [Nat.le_div_iff_mul_le (by norm_num : (0 : Nat) < 3)]
+    have e : (2 * d + 1) * (d + 2) = 2 * (d * d) + 5 * d + 2 := by ring
+    omega
+  have hp : 1 ≤ 3 ^ d := Nat.one_le_pow _ _ (by norm_num)
+  refine lt_of_le_of_lt (Ψv3_precChain_nest_le F d) ?_
+  calc 2 * 3 ^ d - 1 < 2 * 3 ^ d := by omega
+    _ ≤ 3 * 3 ^ d := Nat.mul_le_mul_right _ (by norm_num)
+    _ = 3 ^ (d + 1) := by ring
+    _ ≤ 3 ^ ((((2 * d + 1) * (nestInput d + 1)) - 4) / 3) :=
+        Nat.pow_le_pow_right (by norm_num) hd0
+    _ ≤ altQ ((((2 * d + 1) * (nestInput d + 1)) - 4) / 3) := altQ_ge_pow3 _
+
+theorem snd_sq_le_pair : ∀ (z : Nat), z.unpair.2 * z.unpair.2 ≤ z := by
+  intro z
+  obtain ⟨a, b, rfl⟩ : ∃ a b, Nat.pair a b = z :=
+    ⟨z.unpair.1, z.unpair.2, Nat.pair_unpair z⟩
+  rw [Nat.unpair_pair]
+  show b * b ≤ Nat.pair a b
+  rw [pair_eq_local]
+  by_cases hab : a < b
+  · rw [if_pos hab]
+    omega
+  · rw [if_neg hab]
+    have hbb : b * b ≤ a * a := Nat.mul_le_mul (by omega) (by omega)
+    omega
+
+theorem aux_arith_sat : ∀ s, 2 ≤ s →
+    6 * s + 1 + (3 * 2 ^ (s + 3) - 2) < 3 ^ (2 * s + 1) := by
+  intro s hs
+  induction s, hs using Nat.le_induction with
+  | base => norm_num
+  | succ s hs ih =>
+    have e1 : (2 : Nat) ^ (s + 1 + 3) = 2 * 2 ^ (s + 3) := by
+      rw [show s + 1 + 3 = (s + 3) + 1 by omega, pow_succ]; ring
+    have e2 : (3 : Nat) ^ (2 * (s + 1) + 1) = 9 * 3 ^ (2 * s + 1) := by
+      rw [show 2 * (s + 1) + 1 = (2 * s + 1) + 2 by omega, pow_add]
+      norm_num
+      ring
+    rw [e1, e2]
+    have hp2 : 1 ≤ 2 ^ (s + 3) := Nat.one_le_pow _ _ (by norm_num)
+    have hp3 : 1 ≤ 3 ^ (2 * s + 1) := Nat.one_le_pow _ _ (by norm_num)
+    omega
+
+/-- Ψv3 satCode (kernel): bound-form < altQ at odd
+d=2s+1≥5 — the loop_21 EBsharp crossing is closed by
+the guard clamp on this family. -/
+theorem Ψv3_satCode_lt_altQ : ∀ s, 2 ≤ s →
+    Ψv3 (6 * s + 7) (satCode s) 0 < altQ (2 * s + 1) := by
+  intro s hs
+  have hout : out0Val (tpCode (3 * s)) 0 ((6 * s + 6) + 1) = tpVal (3 * s) := by
+    rw [out0Val_eq_match, tpCode_eval (3 * s) ((6 * s + 6) + 1) (by omega)]
+  have hgt : 6 * s + 6 < tpVal (3 * s) := by
+    have hh := tpVal_ge_pow (3 * s - 1)
+    rw [show 3 * s - 1 + 1 = 3 * s by omega] at hh
+    have hlin : 6 * s + 7 ≤ 2 ^ (3 * s - 1) := by
+      have h19 := aux_pow_le_exp19 (s - 2)
+      rw [show 3 * (s - 2) + 5 = 3 * s - 1 by omega] at h19
+      omega
+    have hle : 3 * s - 1 ≤ 2 ^ (3 * s - 1) := Nat.le_of_lt Nat.lt_two_pow_self
+    have hpow2 : (2 : Nat) ^ (3 * s - 1) ≤ 2 ^ (2 ^ (3 * s - 1)) :=
+      Nat.pow_le_pow_right (by norm_num) hle
+    omega
+  have hmin : min (out0Val (tpCode (3 * s)) 0 ((6 * s + 6) + 1)) (6 * s + 6)
+      = 6 * s + 6 := by
+    rw [hout]
+    exact Nat.min_eq_right (by omega : 6 * s + 6 ≤ tpVal (3 * s))
+  have hcomp : Ψv3 (6 * s + 7) (satCode s) 0
+      = Ψv3 (6 * s + 7) (tpCode (3 * s)) 0
+        + Ψv3 (6 * s + 7) (.pair (precChain 1) .zero) (6 * s + 6) := by
+    calc Ψv3 (6 * s + 7) (satCode s) 0
+        = Ψv3 ((6 * s + 6) + 1)
+            (.comp (.pair (precChain 1) .zero) (tpCode (3 * s))) 0 := rfl
+      _ = Ψv3 ((6 * s + 6) + 1) (tpCode (3 * s)) 0
+            + Ψv3 ((6 * s + 6) + 1) (.pair (precChain 1) .zero)
+                (min (out0Val (tpCode (3 * s)) 0 ((6 * s + 6) + 1)) (6 * s + 6)) :=
+          Ψv3_comp_eq _ _ _ _
+      _ = Ψv3 (6 * s + 7) (tpCode (3 * s)) 0
+            + Ψv3 (6 * s + 7) (.pair (precChain 1) .zero) (6 * s + 6) := by
+          rw [hmin]
+  have htp : Ψv3 (6 * s + 7) (tpCode (3 * s)) 0 ≤ 6 * s + 1 := by
+    have hh := Ψv3_tpCode_le (6 * s + 7) (3 * s) 0
+    omega
+  have hpair : Ψv3 (6 * s + 7) (.pair (precChain 1) .zero) (6 * s + 6)
+      = Ψv3 (6 * s + 7) (precChain 1) (6 * s + 6) := by
+    have hh := Ψv3_pair_eq (precChain 1) .zero (6 * s + 6) (6 * s + 6)
+    rw [Ψv3_zero_leaf_succ] at hh
+    simpa using hh
+  have hsndle : (6 * s + 6).unpair.2 ≤ s + 3 := by
+    have h1 : (6 * s + 6).unpair.2 ≤ Nat.sqrt (6 * s + 6) :=
+      Nat.le_sqrt.mpr (snd_sq_le_pair (6 * s + 6))
+    have h2 : Nat.sqrt (6 * s + 6) ≤ s + 3 := by
+      apply Nat.le_of_not_lt
+      intro hlt
+      have hle1 : (s + 3 + 1) * (s + 3 + 1)
+          ≤ Nat.sqrt (6 * s + 6) * Nat.sqrt (6 * s + 6) :=
+        Nat.mul_le_mul hlt hlt
+      have hle2 := Nat.sqrt_le (6 * s + 6)
+      have hexp : (s + 3 + 1) * (s + 3 + 1) = s * s + 8 * s + 16 := by ring
+      rw [hexp] at hle1
+      omega
+    omega
+  have hpre : Ψv3 (6 * s + 7) (precChain 1) (6 * s + 6) ≤ 3 * 2 ^ (s + 3) - 2 := by
+    have h1 : Ψv3 (6 * s + 7) (precChain 1) (6 * s + 6)
+        = Ψv3 (6 * s + 7) (precChain 1)
+            (Nat.pair (6 * s + 6).unpair.1 (6 * s + 6).unpair.2) := by
+      rw [Nat.pair_unpair]
+    rw [h1]
+    refine le_trans (Ψv3_precChain1_le _ _ _) ?_
+    exact Nat.sub_le_sub_right
+      (Nat.mul_le_mul_left 3 (Nat.pow_le_pow_right (by norm_num) hsndle)) 2
+  calc Ψv3 (6 * s + 7) (satCode s) 0
+      = Ψv3 (6 * s + 7) (tpCode (3 * s)) 0
+        + Ψv3 (6 * s + 7) (.pair (precChain 1) .zero) (6 * s + 6) := hcomp
+    _ ≤ (6 * s + 1) + (3 * 2 ^ (s + 3) - 2) := by
+        rw [hpair]
+        exact Nat.add_le_add htp hpre
+    _ < 3 ^ (2 * s + 1) := aux_arith_sat s hs
+    _ ≤ altQ (2 * s + 1) := altQ_ge_pow3 _
+
+theorem Ψv3_satCode_lt : ∀ s, 2 ≤ s →
+    Ψv3 (3 * (2 * s + 1) + 4) (satCode s) 0 < altQ (2 * s + 1)
+    ∧ clockProd (satCode s, 0) = 3 * (2 * s + 1) + 4 := by
+  intro s hs
+  have e : 3 * (2 * s + 1) + 4 = 6 * s + 7 := by ring
+  rw [e]
+  exact ⟨Ψv3_satCode_lt_altQ s hs, clockProd_satCode s⟩
+
+/-- Loop_18 instance recomputed (disclosed
+native_decide): EBT3 = 24, Ψv3 = 4 at comp
+(precChain 1) (pair succ succ), fuel 4, input 3
+(clamp min(24,3)=3; ΨU3m2 there was 9 with clamp
+at F=4, loop_18). -/
+theorem Ψv3_comp_witness_val :
+    EBT3 4 (.comp (precChain 1) (.pair .succ .succ)) 3 = 24
+    ∧ Ψv3 4 (.comp (precChain 1) (.pair .succ .succ)) 3 = 4 := by
+  native_decide
+
 
 #print axioms eval_empty_le_Ψv3_aux
 #print axioms tmCost_le_Ψv3
+#print axioms Ψv3_straight_le
+#print axioms prod_straight_Ψv3
+#print axioms Ψv3_rfindNest_le
+#print axioms Ψv3_precChain_zero_le
+#print axioms Ψv3_precChain1_ge
+#print axioms Ψv3_precSatCode_ge
+#print axioms Ψv3_precSatCode_saturation
+#print axioms Ψv3_not_lt_altQ_all
+#print axioms precSatCode_tmCost_zero
+
+#print axioms Ψv3_straight_le
+#print axioms prod_straight_Ψv3
+#print axioms EBprec_query_le_sum
+#print axioms EBSumOfC_three_mul_pow_sub_two
+#print axioms Ψv3_precChain1_le
+#print axioms Ψv3_precChain_nest_le
+#print axioms Ψv3_precChain_nest_lt_altQ
+#print axioms Ψv3_satCode_lt_altQ
+#print axioms Ψv3_satCode_lt
+#print axioms Ψv3_comp_witness_val
 
 end BothCollapseShadow
+
 
 
 
