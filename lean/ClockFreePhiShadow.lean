@@ -6358,6 +6358,157 @@ theorem test_triangular_queries_eq :
 #print axioms rfind_queries_le_PhiRfindTerm_bankedPhi_discharged
 #print axioms queries_rfind'_rfindNest_le_one
 
+/-! ## Assembly reconciliation (loop_clockfreephi_08): PhiAssembly by cases
+
+The loop_07 blockers were term-shape mismatches between the
+integrated case variants and the banked min-form Phi.  ZOOM
+decision (recorded in loop_clockfreephi_08): reconcile by
+changing the assembly TARGET to a by-cases bound built from the
+integrated variants themselves, rather than dialing constants:
+
+* pair: sum of the sub-code assembly bounds (pair split);
+* comp: `PhiCompEnv F cf cg x` (integrated envelope corollary);
+* prec: `PhiP F (.prec cf cg) x` (integrated PhiP variant);
+* rfind': `PhiRfindTerm (fun c x G => PhiAssembly G c x) cf x F`
+  (integrated conditional term, instantiated at PhiAssembly;
+  its IH is discharged below from the code-induction hypothesis
+  + persistence, mirroring the loop_07d discharge at banked Phi).
+
+No comparison PhiP <= PhiRec / PhiCompEnv vs min-form Phi is
+claimed: at the prec node the PhiStepP cg-sum is over the actual
+`out0Val` arguments whereas PhiAuxStep's prec cg-sum enumerates
+`i <= sqrt F` at fixed fst — no pointwise domination either way
+in general (loop_08 record); at comp the envelope sum and the
+min-form components are incomparable (erank exponent vs envelope
+factor).  The assembly below needs neither comparison. -/
+
+/-- The by-cases assembly bound: pair sum, comp envelope, prec
+PhiP, rfind' PhiRfindTerm over PhiAssembly itself. -/
+def PhiAssembly : Nat → OCode → Nat → Nat
+  | _, .zero, _ => 0
+  | _, .succ, _ => 0
+  | _, .left, _ => 0
+  | _, .right, _ => 0
+  | _, .query, _ => 1
+  | F, .pair cf cg, x => PhiAssembly F cf x + PhiAssembly F cg x
+  | F, .comp cf cg, x => PhiCompEnv F cf cg x
+  | F, .prec cf cg, x => PhiP F (.prec cf cg) x
+  | F, .rfind' cf, x =>
+      EBSumOfC (fun k => PhiAssembly F cf (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+        (stopIdx cf x F)
+
+theorem PhiAssembly_pair (F : Nat) (cf cg : OCode) (x : Nat) :
+    PhiAssembly F (.pair cf cg) x
+      = PhiAssembly F cf x + PhiAssembly F cg x := rfl
+
+theorem PhiAssembly_comp (F : Nat) (cf cg : OCode) (x : Nat) :
+    PhiAssembly F (.comp cf cg) x = PhiCompEnv F cf cg x := rfl
+
+theorem PhiAssembly_prec (F : Nat) (cf cg : OCode) (x : Nat) :
+    PhiAssembly F (.prec cf cg) x = PhiP F (.prec cf cg) x := rfl
+
+theorem PhiAssembly_rfind (F : Nat) (cf : OCode) (x : Nat) :
+    PhiAssembly F (.rfind' cf) x
+      = PhiRfindTerm (fun c x G => PhiAssembly G c x) cf x F := rfl
+
+/-- Assembly soundness (eval form), by induction on the code
+using the integrated case theorems: pair split + IHs, comp
+envelope corollary, prec PhiP theorem, rfind' conditional
+theorem with the IH discharged from the code IH + persistence. -/
+theorem eval_empty_le_PhiAssembly : ∀ (c : OCode) (F x y q : Nat),
+    OEvalnQ (fun _ => false) F c x = some (y, q) →
+    q ≤ PhiAssembly F c x := by
+  intro c
+  induction c with
+  | zero =>
+    intro F x y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      exact Nat.zero_le _
+  | succ =>
+    intro F x y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      exact Nat.zero_le _
+  | left =>
+    intro F x y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨-, rfl⟩ := h
+      exact Nat.zero_le _
+  | right =>
+    intro F x y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨-, rfl⟩ := h
+      exact Nat.zero_le _
+  | query =>
+    intro F x y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨-, rfl⟩ := h
+      exact le_rfl
+  | pair cf cg ihf ihg =>
+    intro F x y q h
+    cases F with
+    | zero => simp [OEvalnQ] at h
+    | succ F =>
+      obtain ⟨yf, qf, yg, qg, hf, hg, -, rfl, -⟩ :=
+        pair_eval_split F cf cg x y q h
+      exact Nat.add_le_add (ihf (F + 1) x yf qf hf) (ihg (F + 1) x yg qg hg)
+  | comp cf cg _ _ =>
+    intro F x y q h
+    exact queries_comp_le_PhiCompEnv F cf cg x y q h
+  | prec cf cg _ _ =>
+    intro F x y q h
+    exact prec_eval_le_PhiP cf cg x F y q h
+  | rfind' cf ihcf =>
+    intro F x y q h
+    have hcf : ∀ (z F' G : Nat), F' ≤ G →
+        queriesEmpty F' cf z
+          ≤ (fun c x G => PhiAssembly G c x) cf z G := by
+      intro z F' G hFG
+      cases hev : OEvalnQ (fun _ => false) F' cf z with
+      | none =>
+        rw [queriesEmpty_of_none hev]
+        exact Nat.zero_le _
+      | some p =>
+        obtain ⟨yy, qq⟩ := p
+        have hevG := OEvalnQ_persist_le_rfind hFG cf z yy qq hev
+        rw [queriesEmpty_of_eval hev]
+        exact ihcf G z yy qq hevG
+    have hle := PhiRfind_sound_of_cf_sound_CONDITIONAL_on_IH
+      (fun c x G => PhiAssembly G c x) cf hcf x F F le_rfl
+    rw [PhiAssembly_rfind]
+    rwa [queriesEmpty_of_eval h] at hle
+
+/-- Assembly soundness (tmCost form). -/
+theorem tmCost_empty_le_PhiAssembly (F : Nat) (c : OCode) (x : Nat) :
+    (tmCost (fun _ => false) F c x).2 ≤ PhiAssembly F c x := by
+  cases he : OEvalnQ (fun _ => false) F c x with
+  | none =>
+    simp [tmCost, he]
+  | some p =>
+    obtain ⟨y, q⟩ := p
+    have h1 := eval_empty_le_PhiAssembly c F x y q he
+    simp [tmCost, he]
+    exact h1
+
+#print axioms eval_empty_le_PhiAssembly
+#print axioms tmCost_empty_le_PhiAssembly
+
 #print axioms eval_empty_le_Phi
 #print axioms tmCost_empty_le_Phi
 #print axioms sq1_cross
