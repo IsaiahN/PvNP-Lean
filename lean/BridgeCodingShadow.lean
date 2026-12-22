@@ -7731,6 +7731,268 @@ theorem stage2Vanish_not_imp_from_exact (acode : Nat) :
 #print axioms twoStageFull_rfCode_precSelProgL
 #print axioms stage2Vanish_not_imp_from_exact
 
+/-! ## 29. (loop_bridgecoding_12, Task 1) Arbitrary choice-of-two codings: traced characterization and the flip-oracle obstruction
+
+Let `Coding : Circ → OCode` be an arbitrary oracle-independent
+coding function (the assignment code `acode` is a fixed
+parameter of the input encoding; no compositionality is
+assumed beyond value preservation at sufficient fuel,
+hypothesized where used as `ExactAt` at the relevant points).
+
+Coded traced queries at a point: the trace list `l` of
+`evalT O F (Coding c) 0` at any successful fuel (loop_11
+`evalT`): the `OEvalnQ` traced indices of the coding's own
+evaluation, in factorization order.
+
+- `exactAt_iff_codeTrace_circ` (per-input characterization,
+  loop_11 replayed for `Circ → OCode` codings): exactness at
+  `(O, acode, c)` iff the coded traced evaluation returns the
+  evalC value bit with trace length the lazy evalC count.
+  "Traced queries equal the lazy trace queries" is thus in
+  count form: same length (and value); list equality is
+  strictly stronger and not claimed (remaining shape:
+  reordered/redundant traces of the same length — cf. the
+  loop_11 stage-2 coincidence family).
+- Flip-oracle obstruction (`not_dependsOnFlip_of_exact`):
+  flipping one oracle index `j` outside the lazy trace of the
+  `iteC` node leaves `evalC` (hence the lazy bit and count)
+  unchanged. So if the coding is exact at both `O` and the
+  flip, its evaluation cannot depend on `O j`: value/count
+  must agree. Contrapositive reading: at exact points, any
+  genuine dependence of the coded evaluation on an
+  unchosen-branch answer (an index in `traceC` of the unchosen
+  branch but outside the node's lazy trace) is impossible.
+- `dependsOnFlip_imp_pos_queries`: such dependence spends at
+  least one query (`queries_zero_independent` contrapositive).
+- `exact_imp_unchosen_not_depend` (corollary): for a coding
+  exact at every oracle, on the then path no index of
+  `traceC y` outside the node's lazy trace is flip-depended
+  on; symmetrically `exact_imp_unchosenElse_not_depend` on
+  the else path for `traceC x`. I.e. exactness forces the
+  unchosen traced queries to vanish in dependence form:
+  traced indices may be visited redundantly only if the
+  result does not depend on their answers. -/
+
+/-- Per-input traced characterization for `Circ → OCode`
+codings (loop_11 `exactAt_iff_codeTrace` at fixed `acode`). -/
+theorem exactAt_iff_codeTrace_circ {Coding : Circ → OCode}
+    {O : Nat → Bool} {acode : Nat} {c : Circ} :
+    ExactAt (Coding c) O acode c ↔
+    ∃ F z q l, evalT O F (Coding c) 0 = some (z, q, l)
+      ∧ z = (if (evalC O (assign acode) c).1 then 1 else 0)
+      ∧ l.length = (evalC O (assign acode) c).2.1 :=
+  exactAt_iff_codeTrace (code := fun _ c => Coding c) (O := O)
+    (acode := acode) (c := c)
+
+/-- Input-general traced characterization (stage-2 form). -/
+theorem exactAtInput_iff_codeTrace {P : OCode} {inp : Nat}
+    {O : Nat → Bool} {acode : Nat} {c : Circ} :
+    ExactAtInput P inp O acode c ↔
+    ∃ F z q l, evalT O F P inp = some (z, q, l)
+      ∧ z = (if (evalC O (assign acode) c).1 then 1 else 0)
+      ∧ l.length = (evalC O (assign acode) c).2.1 := by
+  constructor
+  · rintro ⟨F, hF⟩
+    obtain ⟨l, hl⟩ := evalT_of_some F O _ _ _ _ hF
+    obtain ⟨_, hlen⟩ := evalT_spec F O _ _ _ _ _ hl
+    exact ⟨F, _, _, l, hl, rfl, hlen⟩
+  · rintro ⟨F, z, q, l, hl, rfl, hlen⟩
+    obtain ⟨h1, hlen2⟩ := evalT_spec F O _ _ _ _ _ hl
+    exact ⟨F, by rw [h1, ← hlen2, hlen]⟩
+
+/-- Flip one oracle index. -/
+def flipAt (O : Nat → Bool) (j : Nat) : Nat → Bool :=
+  fun k => if k = j then !(O j) else O k
+
+theorem flipAt_agree_of_ne {O : Nat → Bool} {j k : Nat} (h : k ≠ j) :
+    flipAt O j k = O k := by
+  simp [flipAt, h]
+
+/-- The coded evaluation at a point depends on oracle index
+`j` (flip form): flipping `j` changes the value/count pair at
+the same fuel. -/
+def CodeDependsOnFlip (code : Nat → Circ → OCode) (O : Nat → Bool)
+    (acode : Nat) (c : Circ) (j : Nat) : Prop :=
+  ∃ (F z q z' q' : Nat),
+    OEvalnQ O F (code acode c) 0 = some (z, q)
+    ∧ OEvalnQ (flipAt O j) F (code acode c) 0 = some (z', q')
+    ∧ (z, q) ≠ (z', q')
+
+/-- Flip-oracle obstruction: exactness at `O` and at the flip
+of an index outside the node's lazy trace forbids dependence
+on that index. -/
+theorem not_dependsOnFlip_of_exact {code : Nat → Circ → OCode}
+    {O : Nat → Bool} {acode : Nat} {cond x y : Circ} {j : Nat}
+    (hj : j ∉ traceC O (assign acode) (.iteC cond x y))
+    (hO : ExactAt (code acode (.iteC cond x y)) O acode (.iteC cond x y))
+    (hO' : ExactAt (code acode (.iteC cond x y)) (flipAt O j) acode
+      (.iteC cond x y)) :
+    ¬ CodeDependsOnFlip code O acode (.iteC cond x y) j := by
+  rintro ⟨F, z, q, z', q', h1, h2, hne⟩
+  have hagree : ∀ k ∈ traceC O (assign acode) (.iteC cond x y),
+      flipAt O j k = O k :=
+    fun k hk => flipAt_agree_of_ne (fun hkj => hj (hkj ▸ hk))
+  have hev := (evalC_trace_eq_of_agreeTrace (.iteC cond x y) O (assign acode)
+    (flipAt O j) (assign acode) hagree (fun k _ => rfl)).1
+  obtain ⟨F1, hF1⟩ := hO
+  obtain ⟨F2, hF2⟩ := hO'
+  set Fmax := max (max F F1) F2 with hFmaxdef
+  have h1F := OEvalnQ_mono F Fmax (by omega) _ 0 O _ h1
+  have h2F := OEvalnQ_mono F Fmax (by omega) _ 0 (flipAt O j) _ h2
+  have hF1F := OEvalnQ_mono F1 Fmax (by omega) _ 0 O _ hF1
+  have hF2F := OEvalnQ_mono F2 Fmax (by omega) _ 0 (flipAt O j) _ hF2
+  have e1 : (z, q) = ((if (evalC O (assign acode) (.iteC cond x y)).1
+        then 1 else 0),
+      (evalC O (assign acode) (.iteC cond x y)).2.1) :=
+    Option.some.inj (h1F.symm.trans hF1F)
+  have e2 : (z', q') = ((if (evalC (flipAt O j) (assign acode)
+          (.iteC cond x y)).1 then 1 else 0),
+      (evalC (flipAt O j) (assign acode) (.iteC cond x y)).2.1) :=
+    Option.some.inj (h2F.symm.trans hF2F)
+  rw [hev] at e2
+  exact hne (e1.trans e2.symm)
+
+/-- Dependence spends a query (contrapositive of
+`queries_zero_independent`). -/
+theorem dependsOnFlip_imp_pos_queries {code : Nat → Circ → OCode}
+    {O : Nat → Bool} {acode : Nat} {c : Circ} {j : Nat}
+    (hdep : CodeDependsOnFlip code O acode c j) :
+    ∃ (F z q : Nat), OEvalnQ O F (code acode c) 0 = some (z, q)
+      ∧ 1 ≤ q := by
+  obtain ⟨F, z, q, z', q', h1, h2, hne⟩ := hdep
+  refine ⟨F, z, q, h1, ?_⟩
+  by_contra hlt
+  push_neg at hlt
+  have hq0 : q = 0 := by omega
+  rw [hq0] at h1
+  have hsame := queries_zero_independent F (code acode c) 0 O z h1
+    (flipAt O j)
+  have heq : (z, q) = (z', q') := by
+    rw [hq0]
+    exact Option.some.inj (hsame.symm.trans h2)
+  exact hne heq
+
+/-- Unchosen-dependence vanishing on the then path: a coding
+exact at every oracle never flip-depends on an else-branch
+traced index outside the node's lazy trace. -/
+theorem exact_imp_unchosen_not_depend {code : Nat → Circ → OCode}
+    {O : Nat → Bool} {acode : Nat} {cond x y : Circ} {j : Nat}
+    (hex : ∀ O' : Nat → Bool,
+      ExactAt (code acode (.iteC cond x y)) O' acode (.iteC cond x y))
+    (hjx : j ∉ traceC O (assign acode) (.iteC cond x y))
+    (hcond : (evalC O (assign acode) cond).1 = true) :
+    ¬ CodeDependsOnFlip code O acode (.iteC cond x y) j := by
+  have hj : j ∉ traceC O (assign acode) (.iteC cond x y) := hjx
+  exact not_dependsOnFlip_of_exact hj (hex O) (hex (flipAt O j))
+
+/-- Unchosen-dependence vanishing on the else path. -/
+theorem exact_imp_unchosenElse_not_depend {code : Nat → Circ → OCode}
+    {O : Nat → Bool} {acode : Nat} {cond x y : Circ} {j : Nat}
+    (hex : ∀ O' : Nat → Bool,
+      ExactAt (code acode (.iteC cond x y)) O' acode (.iteC cond x y))
+    (hjc : j ∉ traceC O (assign acode) (.iteC cond x y))
+    (hcond : (evalC O (assign acode) cond).1 = false) :
+    ¬ CodeDependsOnFlip code O acode (.iteC cond x y) j := by
+  exact not_dependsOnFlip_of_exact hjc (hex O) (hex (flipAt O j))
+
+/-! ## 30. (loop_bridgecoding_12, Task 1b) Construction side: banked selectors satisfy the traced characterization
+
+Corollaries only (cite loop_08–11 theorems, via
+`exactAt_iff_codeTrace` / `exactAtInput_iff_codeTrace`):
+
+- `lazySelCode_codeTrace` (loop_09 `lazySelCode_exact`,
+  choiceCode inside): the exotic selector's coded traced
+  evaluation returns the node bit with trace length the lazy
+  count, given exact subcodes.
+- `choiceCode_codeTrace_at_stop`: `choiceCode X Y` at stop
+  input 1 (resp. 0) satisfies the input characterization for
+  `x` (resp. `y`) given subcode exactness (loop_09
+  `choiceCode_eval1/0`).
+- `rfindSelLeaf_codeTrace` (loop_06 `rfindSelLeaf_exactAt`,
+  leaf cond/branches).
+- `routedSelCode2_codeTrace` (loop_10
+  `routedGen2_exact_iff_at`): under `RoutedArmExactGen2`.
+- `twoStageRfSel_choice_codeTrace` (loop_10
+  `twoStageRfSel_choice_exact`): rfind-headed general-branch
+  selector. -/
+
+theorem lazySelCode_codeTrace {cc X Y : OCode} {O : Nat → Bool}
+    {acode : Nat} {cond x y : Circ}
+    (hc : ExactAt cc O acode cond) (hX : ExactAt X O acode x)
+    (hY : ExactAt Y O acode y) :
+    ∃ F z q l, evalT O F (lazySelCode cc X Y) 0 = some (z, q, l)
+      ∧ z = (if (evalC O (assign acode) (.iteC cond x y)).1 then 1 else 0)
+      ∧ l.length = (evalC O (assign acode) (.iteC cond x y)).2.1 :=
+  (exactAt_iff_codeTrace (code := fun _ _ => lazySelCode cc X Y)).mp (lazySelCode_exact hc hX hY)
+
+theorem choiceCode_codeTrace_at_stop1 {X Y : OCode} {O : Nat → Bool}
+    {acode : Nat} {x y : Circ}
+    (hX : ExactAt X O acode x) :
+    ∃ F z q l, evalT O F (choiceCode X Y) 1 = some (z, q, l)
+      ∧ z = (if (evalC O (assign acode) x).1 then 1 else 0)
+      ∧ l.length = (evalC O (assign acode) x).2.1 :=
+  exactAtInput_iff_codeTrace.mp (choiceCode_eval1 hX)
+
+theorem choiceCode_codeTrace_at_stop0 {X Y : OCode} {O : Nat → Bool}
+    {acode : Nat} {x y : Circ}
+    (hY : ExactAt Y O acode y) :
+    ∃ F z q l, evalT O F (choiceCode X Y) 0 = some (z, q, l)
+      ∧ z = (if (evalC O (assign acode) y).1 then 1 else 0)
+      ∧ l.length = (evalC O (assign acode) y).2.1 :=
+  exactAtInput_iff_codeTrace.mp (choiceCode_eval0 hY)
+
+theorem rfindSelLeaf_codeTrace (O : Nat → Bool) (acode c0 c1 c2 : Nat) :
+    ∃ F z q l, evalT O F (rfindSelLeaf c0 c1 c2) 0 = some (z, q, l)
+      ∧ z = (if (evalC O (assign acode)
+          (.iteC (.oracleLeaf c0) (.oracleLeaf c1) (.oracleLeaf c2))).1
+          then 1 else 0)
+      ∧ l.length = (evalC O (assign acode)
+          (.iteC (.oracleLeaf c0) (.oracleLeaf c1) (.oracleLeaf c2))).2.1 :=
+  (exactAt_iff_codeTrace (code := fun _ _ => rfindSelLeaf c0 c1 c2)).mp (rfindSelLeaf_exactAt O acode c0 c1 c2)
+
+theorem routedSelCode2_codeTrace {ct route B0 B1 : OCode}
+    {A m' : Nat → Nat → Nat} {O : Nat → Bool} {acode : Nat}
+    {cond x y : Circ}
+    (hct : ∃ F, OEvalnQ O F ct 0
+      = some (Nat.pair (if (evalC O (assign acode) cond).1 then 1 else 0)
+          (evalC O (assign acode) cond).2.1,
+        (evalC O (assign acode) cond).2.1))
+    (hroute : ∃ F, OEvalnQ O F route
+      (Nat.pair (if (evalC O (assign acode) cond).1 then 1 else 0)
+        (evalC O (assign acode) cond).2.1)
+      = some (Nat.pair (A (if (evalC O (assign acode) cond).1 then 1 else 0)
+            (evalC O (assign acode) cond).2.1)
+          (m' (if (evalC O (assign acode) cond).1 then 1 else 0)
+            (evalC O (assign acode) cond).2.1), 0))
+    (hArm : RoutedArmExactGen2 A m' B0 B1 O acode cond x y) :
+    ∃ F z q l, evalT O F (routedSelCode2 ct route B0 B1) 0 = some (z, q, l)
+      ∧ z = (if (evalC O (assign acode) (.iteC cond x y)).1 then 1 else 0)
+      ∧ l.length = (evalC O (assign acode) (.iteC cond x y)).2.1 :=
+  (exactAt_iff_codeTrace (code := fun _ _ => routedSelCode2 ct route B0 B1)).mp ((routedGen2_exact_iff_at hct hroute).mpr hArm)
+
+theorem twoStageRfSel_choice_codeTrace {cc X Y : OCode} {O : Nat → Bool}
+    {acode : Nat} {cond x y : Circ}
+    (hc : ExactAt cc O acode cond) (hX : ExactAt X O acode x)
+    (hY : ExactAt Y O acode y) :
+    ∃ F z q l,
+      evalT O F (twoStageRfSel cc rfCode (choiceCode X Y)) 0 = some (z, q, l)
+      ∧ z = (if (evalC O (assign acode) (.iteC cond x y)).1 then 1 else 0)
+      ∧ l.length = (evalC O (assign acode) (.iteC cond x y)).2.1 :=
+  (exactAt_iff_codeTrace (code := fun _ _ => twoStageRfSel cc rfCode (choiceCode X Y))).mp (twoStageRfSel_choice_exact hc hX hY)
+
+#print axioms exactAt_iff_codeTrace_circ
+#print axioms exactAtInput_iff_codeTrace
+#print axioms not_dependsOnFlip_of_exact
+#print axioms dependsOnFlip_imp_pos_queries
+#print axioms exact_imp_unchosen_not_depend
+#print axioms exact_imp_unchosenElse_not_depend
+#print axioms lazySelCode_codeTrace
+#print axioms choiceCode_codeTrace_at_stop1
+#print axioms choiceCode_codeTrace_at_stop0
+#print axioms rfindSelLeaf_codeTrace
+#print axioms routedSelCode2_codeTrace
+#print axioms twoStageRfSel_choice_codeTrace
+
 /-! ## Axiom audit -/
 
 #print axioms decode_encode
