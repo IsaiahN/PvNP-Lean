@@ -120,7 +120,13 @@ dependency `depB2` (fuel-first mutual `depPV2f`/
 determination (`eVal_determined_depB2`), true-head pair
 transfer `Phi=m`, and the depB2-rootfree insufficiency
 counterexample; general frontier solving at depth>=2
-remains open (see loop_sqbound_23).
+remains open (see loop_sqbound_23), and (loop sqbound_24,
+ZOOM depB2-path frontier) depB2 length bound
+(`depB2_length_le_coordDepth`) and depB2-rootfree
+preservation (`pair_preserve_hit_of_depB2_rootfree`, bound
+via the given hit — not a `Phi(a,m)`); fresh frontier-value
+solving at depth>=2 under depB2 remains open (see
+loop_sqbound_24).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
