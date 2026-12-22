@@ -7015,6 +7015,362 @@ theorem hitBound2_comp_of_cd0 {cf cg : OCode} (hcf : cd0B cf = true) :
 #print axioms sq0_straight_tmCost_lt_gadget
 #print axioms hitBound2_comp_of_cd0
 
+/-! ## General pair bound for path-chain components (sqbound_17)
+
+For components that are comp-chains of `left`/`right` only
+(`pathCode p`, empty value `pathVal p`), simultaneous solvability
+is decidable by head case-split: a path through the first
+component of `pair a t` becomes a condition on `a` alone, a path
+through the second becomes a condition on `t`, solved by the
+nest construction `nestPath` (sibling coordinate `m`, other
+coordinate recursive), and two paths through `t` by
+`nestPairBound` (same-head recursion, mixed heads split into
+independent nestPaths). This gives an explicit first-hit bound
+`nestPairBound2 p q a m` for `pair (pathCode p) (pathCode q)` at
+every searched input `pair a t`, for all path lists `p q` — the
+coordinate-defined restriction that excludes syndetic-set
+freedom: zero conditions are iterated unpair path equations in
+`(a,t)`, solved by prescribing coordinates, not arbitrary
+subsets of `Nat`. At cf4's paths `[false,true]`,
+`[false,false,true]` the bound is `pair 0 (pair 0 m) = m^4`
+(`m>=1`), consistent with but weaker than the sharp
+`(sqrt(sqrt m)+1)^4` of sqbound_06. Succ-containing components
+are not path chains (succ is not a coordinate projection); the
+succ singleton/disjoint cases are sqbound_16 D1/D2. -/
+
+def pathIdCode : OCode := .pair .left .right
+
+def pathCode : List Bool → OCode
+  | [] => pathIdCode
+  | true :: r => .comp (pathCode r) .left
+  | false :: r => .comp (pathCode r) .right
+
+def nestPath : List Bool → Nat → Nat
+  | [], _ => 0
+  | true :: r, m => Nat.pair (nestPath r m) m
+  | false :: r, m => Nat.pair m (nestPath r m)
+
+def nestPairBound : List Bool → List Bool → Nat → Nat
+  | [], _, _ => 0
+  | (true :: _), [], _ => 0
+  | (false :: _), [], _ => 0
+  | (true :: p'), (true :: q'), m =>
+      Nat.pair (nestPairBound p' q' m) m
+  | (true :: p'), (false :: q'), m =>
+      Nat.pair (nestPath p' m) (nestPath q' m)
+  | (false :: p'), (true :: q'), m =>
+      Nat.pair (nestPath q' m) (nestPath p' m)
+  | (false :: p'), (false :: q'), m =>
+      Nat.pair m (nestPairBound p' q' m)
+
+def nestPairBound2 : List Bool → List Bool → Nat → Nat → Nat
+  | [], _, _, _ => 0
+  | _, [], _, _ => 0
+  | (true :: _), (true :: _), _, m => m
+  | (true :: _), (false :: q'), _, m => nestPath q' m
+  | (false :: p'), (true :: _), _, m => nestPath p' m
+  | (false :: p'), (false :: q'), _, m => nestPairBound p' q' m
+
+theorem eVal_pathIdCode (z : Nat) : eVal pathIdCode z = z :=
+  Nat.pair_unpair z
+
+theorem eVal_pathCode : ∀ (p : List Bool) (z : Nat),
+    eVal (pathCode p) z = pathVal p z := by
+  intro p
+  induction p with
+  | nil =>
+    intro z
+    simp only [pathCode, pathVal]
+    exact eVal_pathIdCode z
+  | cons b r ih =>
+    cases b with
+    | false =>
+      intro z
+      simp only [pathCode, eVal, pathVal]
+      exact ih z.unpair.2
+    | true =>
+      intro z
+      simp only [pathCode, eVal, pathVal]
+      exact ih z.unpair.1
+
+theorem straightB_pathCode : ∀ p : List Bool, straightB (pathCode p) = true := by
+  intro p
+  induction p with
+  | nil => simp [pathCode, pathIdCode, straightB]
+  | cons b r ih =>
+    cases b <;> simp [pathCode, straightB, ih]
+
+theorem coordDepth_pathCode : ∀ p : List Bool,
+    coordDepth (pathCode p) = p.length + 1 := by
+  intro p
+  induction p with
+  | nil => simp [pathCode, pathIdCode, coordDepth]
+  | cons b r ih =>
+    cases b <;> simp [pathCode, coordDepth, ih] <;> omega
+
+theorem pathVal_zero : ∀ p : List Bool, pathVal p 0 = 0 := by
+  intro p
+  induction p with
+  | nil => rfl
+  | cons b r ih =>
+    cases b <;>
+      simp [pathVal, ih, show (0 : Nat).unpair = (0, 0) from by decide]
+
+theorem pathVal_nestPath : ∀ (p : List Bool) (m : Nat),
+    pathVal p (nestPath p m) = 0 := by
+  intro p
+  induction p with
+  | nil => intro m; rfl
+  | cons b r ih =>
+    cases b with
+    | false =>
+      intro m
+      simp [pathVal, nestPath, Nat.unpair_pair, ih m]
+    | true =>
+      intro m
+      simp [pathVal, nestPath, Nat.unpair_pair, ih m]
+
+theorem nestPath_ge {p : List Bool} (hp : p ≠ []) (m : Nat) :
+    m ≤ nestPath p m := by
+  cases p with
+  | nil => simp at hp
+  | cons b r =>
+    cases b with
+    | false =>
+      simp only [nestPath]
+      exact fst_le_pair m _
+    | true =>
+      simp only [nestPath]
+      exact snd_le_pair _ m
+
+theorem nestPairBound_zero : ∀ (p q : List Bool) (m : Nat),
+    pathVal p (nestPairBound p q m) = 0
+      ∧ pathVal q (nestPairBound p q m) = 0 := by
+  intro p
+  induction p with
+  | nil =>
+    intro q m
+    simp [nestPairBound, pathVal_zero]
+  | cons b r ih =>
+    cases b with
+    | false =>
+      intro q m
+      cases q with
+      | nil => simp [nestPairBound, pathVal_zero]
+      | cons b2 q' =>
+        cases b2 with
+        | false =>
+          have hih := ih q' m
+          simp [nestPairBound, pathVal, Nat.unpair_pair, hih.1, hih.2]
+        | true =>
+          simp [nestPairBound, pathVal, Nat.unpair_pair, pathVal_nestPath]
+    | true =>
+      intro q m
+      cases q with
+      | nil => simp [nestPairBound, pathVal_zero]
+      | cons b2 q' =>
+        cases b2 with
+        | false =>
+          simp [nestPairBound, pathVal, Nat.unpair_pair, pathVal_nestPath]
+        | true =>
+          have hih := ih q' m
+          simp [nestPairBound, pathVal, Nat.unpair_pair, hih.1, hih.2]
+
+theorem nestPairBound_ge : ∀ (p q : List Bool) (m : Nat),
+    (∃ t, m ≤ t ∧ pathVal p t = 0 ∧ pathVal q t = 0) →
+    m ≤ nestPairBound p q m := by
+  intro p
+  induction p with
+  | nil =>
+    intro q m hex
+    obtain ⟨t, ht1, ht2, -⟩ := hex
+    have ht00 : t = 0 := ht2
+    simp [nestPairBound]
+    omega
+  | cons b r ih =>
+    cases b with
+    | false =>
+      intro q m hex
+      cases q with
+      | nil =>
+        obtain ⟨t, ht1, -, ht3⟩ := hex
+        have ht00 : t = 0 := ht3
+        simp [nestPairBound]
+        omega
+      | cons b2 q' =>
+        cases b2 with
+        | false =>
+          simp only [nestPairBound]
+          exact fst_le_pair m _
+        | true =>
+          obtain ⟨t, ht1, ht2, ht3⟩ := hex
+          by_cases hr : r = []
+          · by_cases hq : q' = []
+            · subst hr
+              subst hq
+              have ht0 : t = 0 := by
+                have h1 : t.unpair.2 = 0 := by simpa [pathVal] using ht2
+                have h2 : t.unpair.1 = 0 := by simpa [pathVal] using ht3
+                have hpair := Nat.pair_unpair t
+                rw [h2, h1] at hpair
+                have h00 : Nat.pair 0 0 = 0 := rfl
+                rw [h00] at hpair
+                exact hpair.symm
+              simp [nestPairBound, nestPath]
+              omega
+            · simp only [nestPairBound]
+              exact le_trans (nestPath_ge hq m) (fst_le_pair _ _)
+          · simp only [nestPairBound]
+            exact le_trans (nestPath_ge hr m) (snd_le_pair _ _)
+    | true =>
+      intro q m hex
+      cases q with
+      | nil =>
+        obtain ⟨t, ht1, -, ht3⟩ := hex
+        have ht00 : t = 0 := ht3
+        simp [nestPairBound]
+        omega
+      | cons b2 q' =>
+        cases b2 with
+        | true =>
+          simp only [nestPairBound]
+          exact snd_le_pair _ m
+        | false =>
+          obtain ⟨t, ht1, ht2, ht3⟩ := hex
+          by_cases hr : r = []
+          · by_cases hq : q' = []
+            · subst hr
+              subst hq
+              have ht0 : t = 0 := by
+                have h1 : t.unpair.1 = 0 := by simpa [pathVal] using ht2
+                have h2 : t.unpair.2 = 0 := by simpa [pathVal] using ht3
+                have hpair := Nat.pair_unpair t
+                rw [h1, h2] at hpair
+                have h00 : Nat.pair 0 0 = 0 := rfl
+                rw [h00] at hpair
+                exact hpair.symm
+              simp [nestPairBound, nestPath]
+              omega
+            · simp only [nestPairBound]
+              exact le_trans (nestPath_ge hq m) (snd_le_pair _ _)
+          · simp only [nestPairBound]
+            exact le_trans (nestPath_ge hr m) (fst_le_pair _ _)
+
+theorem hitBound1_pathPair (p q : List Bool) :
+    HitBound1 (fun t => pathVal p t = 0 ∧ pathVal q t = 0)
+      (nestPairBound p q) := by
+  intro m hex
+  exact ⟨nestPairBound p q m, nestPairBound_ge p q m hex, le_rfl,
+    nestPairBound_zero p q m⟩
+
+theorem eVal_pair_pathCode_iff (p q : List Bool) (z : Nat) :
+    eVal (.pair (pathCode p) (pathCode q)) z = 0 ↔
+      pathVal p z = 0 ∧ pathVal q z = 0 := by
+  simp [eVal, eVal_pathCode, pair_eq_zero_iff]
+
+/-- General pair first-hit bound for path-chain components:
+at searched input `pair a t`, the first simultaneous hit from
+`m` (when one exists) is at most `nestPairBound2 p q a m`. -/
+theorem hitBound2_pair_pathCode (p q : List Bool) :
+    HitBound2 (fun a t =>
+        eVal (.pair (pathCode p) (pathCode q)) (Nat.pair a t) = 0)
+      (fun a m => nestPairBound2 p q a m) := by
+  intro a m hex
+  obtain ⟨t0, hm0, h0⟩ := hex
+  simp only [eVal_pair_pathCode_iff] at h0
+  obtain ⟨hp0, hq0⟩ := h0
+  cases p with
+  | nil =>
+    have h01 : a = 0 ∧ t0 = 0 := pair_eq_zero_iff.mp hp0
+    refine ⟨0, by omega, le_rfl, ?_⟩
+    simp only [eVal_pair_pathCode_iff]
+    have hpair0 : Nat.pair a 0 = 0 := by rw [h01.1]; exact rfl
+    rw [hpair0]
+    exact ⟨pathVal_zero _, pathVal_zero _⟩
+  | cons b r =>
+    cases b with
+    | false =>
+      cases q with
+      | nil =>
+        have h01 : a = 0 ∧ t0 = 0 := pair_eq_zero_iff.mp hq0
+        refine ⟨0, by omega, le_rfl, ?_⟩
+        simp only [eVal_pair_pathCode_iff]
+        have hpair0 : Nat.pair a 0 = 0 := by rw [h01.1]; exact rfl
+        rw [hpair0]
+        exact ⟨pathVal_zero _, pathVal_zero _⟩
+      | cons b2 q' =>
+        cases b2 with
+        | false =>
+          have hp0' : pathVal r t0 = 0 := by
+            simpa [pathVal] using hp0
+          have hq0' : pathVal q' t0 = 0 := by
+            simpa [pathVal] using hq0
+          refine ⟨nestPairBound r q' m,
+            nestPairBound_ge r q' m ⟨t0, hm0, hp0', hq0'⟩, le_rfl, ?_⟩
+          simp only [eVal_pair_pathCode_iff]
+          have hz := nestPairBound_zero r q' m
+          simp only [pathVal, Nat.unpair_pair]
+          exact hz
+        | true =>
+          have hp0' : pathVal r t0 = 0 := by
+            simpa [pathVal] using hp0
+          have hq0' : pathVal q' a = 0 := by
+            simpa [pathVal] using hq0
+          refine ⟨nestPath r m, ?_, le_rfl, ?_⟩
+          · cases r with
+            | nil =>
+              have ht00 : t0 = 0 := hp0'
+              simp only [nestPath]
+              omega
+            | cons _ _ => exact nestPath_ge (by simp) m
+          · simp only [eVal_pair_pathCode_iff]
+            simp only [pathVal, Nat.unpair_pair]
+            exact ⟨pathVal_nestPath r m, hq0'⟩
+    | true =>
+      cases q with
+      | nil =>
+        have h01 : a = 0 ∧ t0 = 0 := pair_eq_zero_iff.mp hq0
+        refine ⟨0, by omega, le_rfl, ?_⟩
+        simp only [eVal_pair_pathCode_iff]
+        have hpair0 : Nat.pair a 0 = 0 := by rw [h01.1]; exact rfl
+        rw [hpair0]
+        exact ⟨pathVal_zero _, pathVal_zero _⟩
+      | cons b2 q' =>
+        cases b2 with
+        | true =>
+          have hp0' : pathVal r a = 0 := by
+            simpa [pathVal] using hp0
+          have hq0' : pathVal q' a = 0 := by
+            simpa [pathVal] using hq0
+          refine ⟨m, le_rfl, le_rfl, ?_⟩
+          simp only [eVal_pair_pathCode_iff]
+          simp only [pathVal, Nat.unpair_pair]
+          exact ⟨hp0', hq0'⟩
+        | false =>
+          have hp0' : pathVal r a = 0 := by
+            simpa [pathVal] using hp0
+          have hq0' : pathVal q' t0 = 0 := by
+            simpa [pathVal] using hq0
+          refine ⟨nestPath q' m, ?_, le_rfl, ?_⟩
+          · cases q' with
+            | nil =>
+              have ht00 : t0 = 0 := hq0'
+              simp only [nestPath]
+              omega
+            | cons _ _ => exact nestPath_ge (by simp) m
+          · simp only [eVal_pair_pathCode_iff]
+            simp only [pathVal, Nat.unpair_pair]
+            exact ⟨hp0', pathVal_nestPath q' m⟩
+
+#print axioms eVal_pathCode
+#print axioms straightB_pathCode
+#print axioms coordDepth_pathCode
+#print axioms pathVal_nestPath
+#print axioms nestPairBound_zero
+#print axioms nestPairBound_ge
+#print axioms hitBound1_pathPair
+#print axioms hitBound2_pair_pathCode
+
 #print axioms query_bound
 #print axioms tmCost_query_bound
 #print axioms conjBound_false_sq1
