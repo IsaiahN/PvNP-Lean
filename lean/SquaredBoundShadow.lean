@@ -9018,4 +9018,185 @@ theorem exists_hitBound2_comp_pathCode (cf : OCode) (p : List Bool) :
 #print axioms hitBound2_comp_pathCode
 #print axioms exists_hitBound2_comp_pathCode
 
+theorem nestPath_eq_liftPath : ∀ (p : List Bool) (m : Nat),
+    nestPath p m = liftPath p 0 m := by
+  intro p
+  induction p with
+  | nil => intro m; rfl
+  | cons b r ih =>
+    cases b <;> simp [nestPath, liftPath, ih]
+
+/-- Tower bound for the nest construction (bound form):
+`nestPairBound p q m + 1 <= (m+2)^(2^(|p|+|q|))`. -/
+theorem nestPairBound_add_one_le : ∀ (p q : List Bool) (m : Nat),
+    nestPairBound p q m + 1 ≤ (m + 2) ^ (2 ^ (p.length + q.length)) := by
+  intro p
+  induction p with
+  | nil =>
+    intro q m
+    simp only [nestPairBound]
+    exact Nat.one_le_pow _ _ (by omega)
+  | cons b r ih =>
+    cases b with
+    | false =>
+      intro q m
+      cases q with
+      | nil =>
+        simp only [nestPairBound]
+        exact Nat.one_le_pow _ _ (by omega)
+      | cons b2 q' =>
+        cases b2 with
+        | false =>
+          have hih := ih q' m
+          have hP1 : m + 2 ≤ (m + 2) ^ (2 ^ (r.length + q'.length)) := by
+            have h1 : 1 ≤ 2 ^ (r.length + q'.length) :=
+              Nat.one_le_pow _ _ (by norm_num)
+            have h2 := Nat.pow_le_pow_right (show 1 ≤ m + 2 by omega) h1
+            simpa using h2
+          have hmax : max m (nestPairBound r q' m) + 1
+              ≤ (m + 2) ^ (2 ^ (r.length + q'.length)) := by omega
+          have h1 := pair_add_one_le m (nestPairBound r q' m)
+          have h2 : (max m (nestPairBound r q' m) + 1) ^ 2
+              ≤ (m + 2) ^ (2 ^ ((r.length + 1) + (q'.length + 1))) := by
+            calc (max m (nestPairBound r q' m) + 1) ^ 2
+                ≤ ((m + 2) ^ (2 ^ (r.length + q'.length))) ^ 2 :=
+                  Nat.pow_le_pow_left hmax 2
+              _ = (m + 2) ^ (2 ^ (r.length + q'.length + 1)) := by
+                  rw [← pow_mul, ← pow_succ]
+              _ ≤ (m + 2) ^ (2 ^ ((r.length + 1) + (q'.length + 1))) :=
+                  Nat.pow_le_pow_right (by omega)
+                    (Nat.pow_le_pow_right (by norm_num) (by omega))
+          simp only [nestPairBound, List.length_cons]
+          omega
+        | true =>
+          have hr1 := liftPath_add_one_le r 0 m
+          have hq1 := liftPath_add_one_le q' 0 m
+          have e1 : max (0 : Nat) m = m :=
+            Nat.max_eq_right (Nat.zero_le m)
+          rw [e1] at hr1 hq1
+          have hp1 : (m + 2) ^ (2 ^ r.length)
+              ≤ (m + 2) ^ (2 ^ (r.length + q'.length)) :=
+            Nat.pow_le_pow_right (by omega)
+              (Nat.pow_le_pow_right (by norm_num) (by omega))
+          have hp2 : (m + 2) ^ (2 ^ q'.length)
+              ≤ (m + 2) ^ (2 ^ (r.length + q'.length)) :=
+            Nat.pow_le_pow_right (by omega)
+              (Nat.pow_le_pow_right (by norm_num) (by omega))
+          have hmax : max (liftPath q' 0 m) (liftPath r 0 m) + 1
+              ≤ (m + 2) ^ (2 ^ (r.length + q'.length)) := by omega
+          have h1 := pair_add_one_le (liftPath q' 0 m) (liftPath r 0 m)
+          have h2 : (max (liftPath q' 0 m) (liftPath r 0 m) + 1) ^ 2
+              ≤ (m + 2) ^ (2 ^ ((r.length + 1) + (q'.length + 1))) := by
+            calc (max (liftPath q' 0 m) (liftPath r 0 m) + 1) ^ 2
+                ≤ ((m + 2) ^ (2 ^ (r.length + q'.length))) ^ 2 :=
+                  Nat.pow_le_pow_left hmax 2
+              _ = (m + 2) ^ (2 ^ (r.length + q'.length + 1)) := by
+                  rw [← pow_mul, ← pow_succ]
+              _ ≤ (m + 2) ^ (2 ^ ((r.length + 1) + (q'.length + 1))) :=
+                  Nat.pow_le_pow_right (by omega)
+                    (Nat.pow_le_pow_right (by norm_num) (by omega))
+          simp only [nestPairBound, List.length_cons, nestPath_eq_liftPath]
+          omega
+    | true =>
+      intro q m
+      cases q with
+      | nil =>
+        simp only [nestPairBound]
+        exact Nat.one_le_pow _ _ (by omega)
+      | cons b2 q' =>
+        cases b2 with
+        | true =>
+          have hih := ih q' m
+          have hP1 : m + 2 ≤ (m + 2) ^ (2 ^ (r.length + q'.length)) := by
+            have h1 : 1 ≤ 2 ^ (r.length + q'.length) :=
+              Nat.one_le_pow _ _ (by norm_num)
+            have h2 := Nat.pow_le_pow_right (show 1 ≤ m + 2 by omega) h1
+            simpa using h2
+          have hmax : max (nestPairBound r q' m) m + 1
+              ≤ (m + 2) ^ (2 ^ (r.length + q'.length)) := by omega
+          have h1 := pair_add_one_le (nestPairBound r q' m) m
+          have h2 : (max (nestPairBound r q' m) m + 1) ^ 2
+              ≤ (m + 2) ^ (2 ^ ((r.length + 1) + (q'.length + 1))) := by
+            calc (max (nestPairBound r q' m) m + 1) ^ 2
+                ≤ ((m + 2) ^ (2 ^ (r.length + q'.length))) ^ 2 :=
+                  Nat.pow_le_pow_left hmax 2
+              _ = (m + 2) ^ (2 ^ (r.length + q'.length + 1)) := by
+                  rw [← pow_mul, ← pow_succ]
+              _ ≤ (m + 2) ^ (2 ^ ((r.length + 1) + (q'.length + 1))) :=
+                  Nat.pow_le_pow_right (by omega)
+                    (Nat.pow_le_pow_right (by norm_num) (by omega))
+          simp only [nestPairBound, List.length_cons]
+          omega
+        | false =>
+          have hr1 := liftPath_add_one_le r 0 m
+          have hq1 := liftPath_add_one_le q' 0 m
+          have e1 : max (0 : Nat) m = m :=
+            Nat.max_eq_right (Nat.zero_le m)
+          rw [e1] at hr1 hq1
+          have hp1 : (m + 2) ^ (2 ^ r.length)
+              ≤ (m + 2) ^ (2 ^ (r.length + q'.length)) :=
+            Nat.pow_le_pow_right (by omega)
+              (Nat.pow_le_pow_right (by norm_num) (by omega))
+          have hp2 : (m + 2) ^ (2 ^ q'.length)
+              ≤ (m + 2) ^ (2 ^ (r.length + q'.length)) :=
+            Nat.pow_le_pow_right (by omega)
+              (Nat.pow_le_pow_right (by norm_num) (by omega))
+          have hmax : max (liftPath r 0 m) (liftPath q' 0 m) + 1
+              ≤ (m + 2) ^ (2 ^ (r.length + q'.length)) := by omega
+          have h1 := pair_add_one_le (liftPath r 0 m) (liftPath q' 0 m)
+          have h2 : (max (liftPath r 0 m) (liftPath q' 0 m) + 1) ^ 2
+              ≤ (m + 2) ^ (2 ^ ((r.length + 1) + (q'.length + 1))) := by
+            calc (max (liftPath r 0 m) (liftPath q' 0 m) + 1) ^ 2
+                ≤ ((m + 2) ^ (2 ^ (r.length + q'.length))) ^ 2 :=
+                  Nat.pow_le_pow_left hmax 2
+              _ = (m + 2) ^ (2 ^ (r.length + q'.length + 1)) := by
+                  rw [← pow_mul, ← pow_succ]
+              _ ≤ (m + 2) ^ (2 ^ ((r.length + 1) + (q'.length + 1))) :=
+                  Nat.pow_le_pow_right (by omega)
+                    (Nat.pow_le_pow_right (by norm_num) (by omega))
+          simp only [nestPairBound, List.length_cons, nestPath_eq_liftPath]
+          omega
+
+/-- Bound-form arithmetic (no instantiation): at clock reps
+(`m <= sqrt k`) the `L<=1` tower bound times a per-step cap
+of 9 stays below the sq1 gadget for `k>=64`. -/
+theorem tower_small_le_gadget_sq1 (k : Nat) (hk : 64 ≤ k) :
+    (Nat.sqrt k + 2) ^ 2 * 9 < (k - 2) * (k - 1) / 2 + 1 := by
+  obtain ⟨M, rfl⟩ : ∃ M, k = M + 2 := ⟨k - 2, by omega⟩
+  have hge : 8 ≤ Nat.sqrt (M + 2) := Nat.le_sqrt.mpr (by omega)
+  have hsq : Nat.sqrt (M + 2) * Nat.sqrt (M + 2) ≤ M + 2 := by
+    have h := Nat.sqrt_le' (M + 2)
+    rwa [pow_two] at h
+  have h8 : 8 * Nat.sqrt (M + 2) ≤ M + 2 :=
+    le_trans (Nat.mul_le_mul_right _ hge) hsq
+  have hkk : 64 * (M + 2) ≤ (M + 2) * (M + 2) :=
+    Nat.mul_le_mul_right _ (by omega)
+  simp only [show M + 2 - 2 = M by omega, show M + 2 - 1 = M + 1 by omega]
+  have hX : 2 * ((Nat.sqrt (M + 2) + 2) ^ 2 * 9) < M * (M + 1) + 2 := by
+    nlinarith [h8, hsq, hkk]
+  obtain ⟨t, ht⟩ := Nat.even_mul_succ_self M
+  omega
+
+/-- Bound-form arithmetic, sq0 analogue. -/
+theorem tower_small_le_gadget_sq0 (k : Nat) (hk : 64 ≤ k) :
+    (Nat.sqrt k + 2) ^ 2 * 9 < (k - 3) * (k - 2) / 2 + 1 := by
+  obtain ⟨M, rfl⟩ : ∃ M, k = M + 3 := ⟨k - 3, by omega⟩
+  have hge : 8 ≤ Nat.sqrt (M + 3) := Nat.le_sqrt.mpr (by omega)
+  have hsq : Nat.sqrt (M + 3) * Nat.sqrt (M + 3) ≤ M + 3 := by
+    have h := Nat.sqrt_le' (M + 3)
+    rwa [pow_two] at h
+  have h8 : 8 * Nat.sqrt (M + 3) ≤ M + 3 :=
+    le_trans (Nat.mul_le_mul_right _ hge) hsq
+  have hkk : 64 * (M + 3) ≤ (M + 3) * (M + 3) :=
+    Nat.mul_le_mul_right _ (by omega)
+  simp only [show M + 3 - 3 = M by omega, show M + 3 - 2 = M + 1 by omega]
+  have hX : 2 * ((Nat.sqrt (M + 3) + 2) ^ 2 * 9) < M * (M + 1) + 2 := by
+    nlinarith [h8, hsq, hkk]
+  obtain ⟨t, ht⟩ := Nat.even_mul_succ_self M
+  omega
+
+#print axioms nestPairBound_add_one_le
+#print axioms tower_small_le_gadget_sq1
+#print axioms tower_small_le_gadget_sq0
+
 end SquaredBoundShadow
