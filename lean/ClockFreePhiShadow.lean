@@ -10085,6 +10085,349 @@ theorem not_PhiAssemblySharp_le_mul_Psi5_comp_straightNest
 #print axioms Ψv5_comp_straightNest_zero
 #print axioms not_PhiAssemblySharp_le_mul_Psi5_comp_straightNest
 
+
+/-! ## Ψv5 polynomial lower bound at prec-query (loop_clockfreephi_16a)
+
+`Ψv5 (t+1) (.prec .query .query) (pair a j) ≥ (j+1)^t / (2^t · t!)`:
+the EBprecG prev-chain sums the previous fuel level over all
+rounds, giving polynomial growth in snd of degree t+1.
+Ingredients: telescope bound for power sums, EBprecG
+unfolding/prev-sum lemmas, precqq output-zero, out0Val
+dichotomy (success ⟹ 0, failure ⟹ input), EBprecG
+monotonicity in prev/fuel for query codes (guard cond
+transfer via persist), and precqq fuel monotonicity. -/
+
+theorem pow_succ_sub_le : ∀ (t i : Nat),
+    (i + 1) ^ (t + 1) ≤ i ^ (t + 1) + (t + 1) * (i + 1) ^ t := by
+  intro t
+  induction t with
+  | zero => intro i; simp
+  | succ t ih =>
+    intro i
+    show (i + 1) ^ (t + 2) ≤ i ^ (t + 2) + (t + 2) * (i + 1) ^ (t + 1)
+    have h1 : (i + 1) ^ (t + 2) = (i + 1) * (i + 1) ^ (t + 1) := by
+      rw [pow_succ]; ring
+    have h2 : (i + 1) * (i + 1) ^ (t + 1)
+        ≤ (i + 1) * (i ^ (t + 1) + (t + 1) * (i + 1) ^ t) :=
+      Nat.mul_le_mul_left _ (ih i)
+    have h3 : (i + 1) * (i ^ (t + 1) + (t + 1) * (i + 1) ^ t)
+        = (i + 1) * i ^ (t + 1) + (t + 1) * (i + 1) ^ (t + 1) := by
+      have e1 : (i + 1) ^ (t + 1) = (i + 1) * (i + 1) ^ t := by
+        rw [pow_succ]; ring
+      rw [e1]; ring
+    have h4 : (i + 1) * i ^ (t + 1) ≤ i ^ (t + 2) + (i + 1) ^ (t + 1) := by
+      have e2 : i ^ (t + 2) = i * i ^ (t + 1) := by rw [pow_succ]; ring
+      have hle : i ^ (t + 1) ≤ (i + 1) ^ (t + 1) :=
+        Nat.pow_le_pow_left (by omega) _
+      rw [e2]
+      have e3 : (i + 1) * i ^ (t + 1) = i * i ^ (t + 1) + i ^ (t + 1) := by ring
+      rw [e3]; omega
+    have hsplit : (t + 2) * (i + 1) ^ (t + 1)
+        = (t + 1) * (i + 1) ^ (t + 1) + (i + 1) ^ (t + 1) := by ring
+    rw [hsplit]
+    omega
+
+theorem telescope_sum_le : ∀ (t j : Nat),
+    (j + 1) ^ (t + 1) ≤ (t + 1) * EBSumOfC (fun i => (i + 1) ^ t) j := by
+  intro t j
+  induction j with
+  | zero =>
+    simp only [EBSumOfC, Nat.zero_add, one_pow]
+    omega
+  | succ j ih =>
+    have hE : EBSumOfC (fun i => (i + 1) ^ t) (j + 1)
+        = EBSumOfC (fun i => (i + 1) ^ t) j + ((j + 1) + 1) ^ t := rfl
+    rw [hE, Nat.mul_add]
+    have hsub := pow_succ_sub_le t (j + 1)
+    omega
+
+theorem EBSumOfC_const_mul_val : ∀ (c : Nat) (g : Nat → Nat) (B : Nat),
+    EBSumOfC (fun i => c * g i) B = c * EBSumOfC g B := by
+  intro c g B
+  induction B with
+  | zero => simp [EBSumOfC]
+  | succ B ih => simp only [EBSumOfC, ih]; ring
+
+theorem EBprecG_succ_eq (U : OCode → Nat → Nat) (prev : OCode → Nat → Nat)
+    (F : Nat) (cf cg : OCode) (a m : Nat) :
+    EBprecG U prev F cf cg a (m + 1)
+      = U cf a
+        + (if Nat.pair a (Nat.pair m
+              (out0Val (.prec cf cg) (Nat.pair a m) (F - 1))) ≤ F - 1
+          then U cg (Nat.pair a (Nat.pair m
+              (out0Val (.prec cf cg) (Nat.pair a m) (F - 1))))
+          else 0)
+        + prev (.prec cf cg) (Nat.pair a m)
+        + EBprecG U prev F cf cg a m := rfl
+
+theorem EBprecG_zero_eq (U : OCode → Nat → Nat) (prev : OCode → Nat → Nat)
+    (F : Nat) (cf cg : OCode) (a : Nat) :
+    EBprecG U prev F cf cg a 0 = U cf a := rfl
+
+theorem EBprecG_ge_prev_sum : ∀ (U prev : OCode → Nat → Nat) (F : Nat)
+    (cf cg : OCode) (a m : Nat),
+    EBSumOfC (fun i => prev (.prec cf cg) (Nat.pair a i)) m
+      ≤ EBprecG U prev F cf cg a (m + 1) := by
+  intro U prev F cf cg a m
+  induction m with
+  | zero =>
+    simp only [EBSumOfC]
+    rw [EBprecG_succ_eq]
+    omega
+  | succ m ih =>
+    simp only [EBSumOfC]
+    rw [EBprecG_succ_eq]
+    omega
+
+theorem Ψv5aux_query_one : ∀ (prev : OCode → Nat → Nat) (F x : Nat),
+    Ψv5aux prev F 2 .query x = 1 := fun prev F x => rfl
+
+theorem Ψv5_precqq_eq : ∀ (F a j : Nat),
+    Ψv5 (F + 1) (.prec .query .query) (Nat.pair a j)
+      = EBprecG (Ψv5aux (Ψv5 F) (F + 1) 2) (Ψv5 F) (F + 1)
+          .query .query a j := by
+  intro F a j
+  have hcs : codeSize (.prec .query .query) = 3 := by decide
+  show Ψv5aux (Ψv5 F) (F + 1) (codeSize (.prec .query .query))
+    (.prec .query .query) (Nat.pair a j) = _
+  rw [hcs]
+  have haux : Ψv5aux (Ψv5 F) (F + 1) 3 (.prec .query .query) (Nat.pair a j)
+      = EBprecG (Ψv5aux (Ψv5 F) (F + 1) 2) (Ψv5 F) (F + 1)
+          .query .query (Nat.pair a j).unpair.1 (Nat.pair a j).unpair.2 := rfl
+  rw [haux, Nat.unpair_pair]
+
+theorem prec_query_query_out0 : ∀ (F a m y q : Nat),
+    OEvalnQ (fun _ => false) F (.prec .query .query) (Nat.pair a m)
+      = some (y, q) → y = 0 := by
+  intro F a m y q h
+  cases F with
+  | zero => simp [OEvalnQ] at h
+  | succ F' =>
+    have hx : Nat.pair a m ≤ F' := by
+      by_contra hgt
+      push_neg at hgt
+      rw [OEvalnQ_none_of_gt _ F' _ _ hgt] at h
+      simp at h
+    have ha : a ≤ F' := le_trans (le_fst_pair a m) hx
+    have hf : OEvalnQ (fun _ => false) (F' + 1) .query a = some (0, 1) := by
+      simp [OEvalnQ, ha]
+    cases m with
+    | zero =>
+      have hval : OEvalnQ (fun _ => false) (F' + 1) (.prec .query .query)
+          (Nat.pair a 0) = some (0, 1) := by
+        simp [OEvalnQ, hx, hf]
+      rw [hval] at h
+      have h0 : (0, 1) = (y, q) := Option.some.inj h
+      have := congrArg Prod.fst h0
+      simp at this
+      exact this.symm
+    | succ m =>
+      cases hrec : OEvalnQ (fun _ => false) F' (.prec .query .query)
+          (Nat.pair a m) with
+      | none => simp [OEvalnQ, hx, hf, hrec] at h
+      | some pr =>
+        obtain ⟨i, qi⟩ := pr
+        have hg2 : Nat.pair a (Nat.pair m i) ≤ F' := by
+          by_contra hgt
+          push_neg at hgt
+          have hgnone := OEvalnQ_none_of_gt (fun _ => false) F' .query
+            (Nat.pair a (Nat.pair m i)) hgt
+          have hng : ¬ Nat.pair a (Nat.pair m i) ≤ F' := by omega
+          simp [OEvalnQ, hx, hf, hrec, hgnone, hng] at h
+        have hg : OEvalnQ (fun _ => false) (F' + 1) .query
+            (Nat.pair a (Nat.pair m i)) = some (0, 1) := by
+          simp [OEvalnQ, hg2]
+        have hval : OEvalnQ (fun _ => false) (F' + 1) (.prec .query .query)
+            (Nat.pair a (m + 1)) = some (0, 1 + qi + 1) := by
+          simp [OEvalnQ, hx, hf, hrec, hg, hg2]
+        rw [hval] at h
+        have h0 : (0, 1 + qi + 1) = (y, q) := Option.some.inj h
+        have := congrArg Prod.fst h0
+        simp at this
+        exact this.symm
+
+theorem out0Val_precqq_dichotomy : ∀ (G a m : Nat),
+    (∃ y q, OEvalnQ (fun _ => false) G (.prec .query .query) (Nat.pair a m)
+        = some (y, q)
+      ∧ out0Val (.prec .query .query) (Nat.pair a m) G = 0)
+    ∨ out0Val (.prec .query .query) (Nat.pair a m) G = Nat.pair a m := by
+  intro G a m
+  cases h : OEvalnQ (fun _ => false) G (.prec .query .query) (Nat.pair a m) with
+  | none =>
+    right
+    have h2 : evalB (fun _ => false)
+        (G + codeSize (.prec .query .query) + 1) G (.prec .query .query)
+        (Nat.pair a m) = none := by
+      rw [evalB_eq_OEvalnQ _ _ _ _ _ (by omega)]
+      exact h
+    simp [out0Val, h2]
+  | some p =>
+    obtain ⟨y, q⟩ := p
+    left
+    refine ⟨y, q, rfl, ?_⟩
+    rw [← out0Val_spec _ _ _ _ _ h]
+    exact prec_query_query_out0 G a m y q h
+
+theorem EBprecG_mono_query : ∀ (m : Nat) (U1 U2 prev1 prev2 : OCode → Nat → Nat)
+    (F1 F2 a : Nat),
+    (∀ x, U1 .query x = 1) → (∀ x, U2 .query x = 1) → F1 ≤ F2 →
+    (∀ x, prev1 (.prec .query .query) x ≤ prev2 (.prec .query .query) x) →
+    EBprecG U1 prev1 F1 .query .query a m
+      ≤ EBprecG U2 prev2 F2 .query .query a m := by
+  intro m
+  induction m with
+  | zero =>
+    intro U1 U2 prev1 prev2 F1 F2 a hU1 hU2 _ _
+    simp [EBprecG_zero_eq, hU1, hU2]
+  | succ m ih =>
+    intro U1 U2 prev1 prev2 F1 F2 a hU1 hU2 hF hprev
+    have hcond : (Nat.pair a (Nat.pair m
+          (out0Val (.prec .query .query) (Nat.pair a m) (F1 - 1))) ≤ F1 - 1) →
+        (Nat.pair a (Nat.pair m
+          (out0Val (.prec .query .query) (Nat.pair a m) (F2 - 1))) ≤ F2 - 1) := by
+      intro hc
+      rcases out0Val_precqq_dichotomy (F1 - 1) a m with hd1 | hd1
+      · obtain ⟨y, q, hsucc, hout0⟩ := hd1
+        rw [hout0] at hc
+        have hsucc2 : OEvalnQ (fun _ => false) (F2 - 1)
+            (.prec .query .query) (Nat.pair a m) = some (y, q) :=
+          OEvalnQ_persist_le_rfind (by omega) _ _ _ _ hsucc
+        have ho2 : out0Val (.prec .query .query) (Nat.pair a m) (F2 - 1) = 0 := by
+          have e1 := out0Val_spec _ _ _ _ _ hsucc2
+          have e2 := out0Val_spec _ _ _ _ _ hsucc
+          omega
+        rw [ho2]
+        omega
+      · rw [hd1] at hc
+        rcases out0Val_precqq_dichotomy (F2 - 1) a m with hd2 | hd2
+        · obtain ⟨y, q, hsucc, hout0⟩ := hd2
+          rw [hout0]
+          have hle : Nat.pair a (Nat.pair m 0)
+              ≤ Nat.pair a (Nat.pair m (Nat.pair a m)) :=
+            pair_mono_local le_rfl (pair_mono_local le_rfl (Nat.zero_le _))
+          omega
+        · rw [hd2]
+          omega
+    rw [EBprecG_succ_eq, EBprecG_succ_eq]
+    simp only [hU1, hU2]
+    have hpv := hprev (Nat.pair a m)
+    have ih' := ih U1 U2 prev1 prev2 F1 F2 a hU1 hU2 hF hprev
+    split_ifs with hc1 hc2
+    · omega
+    · exact absurd (hcond hc1) hc2
+    · omega
+    · omega
+
+theorem Ψv5_precqq_fuel_mono : ∀ (t a j : Nat),
+    Ψv5 (t + 1) (.prec .query .query) (Nat.pair a j)
+      ≤ Ψv5 (t + 1 + 1) (.prec .query .query) (Nat.pair a j) := by
+  intro t
+  induction t with
+  | zero =>
+    intro a j
+    rw [Ψv5_precqq_eq, Ψv5_precqq_eq]
+    refine EBprecG_mono_query j _ _ _ _ _ _ _ (fun x => Ψv5aux_query_one _ _ x)
+      (fun x => Ψv5aux_query_one _ _ x) (by norm_num) ?_
+    intro x
+    exact Nat.zero_le _
+  | succ t ih =>
+    intro a j
+    rw [Ψv5_precqq_eq, Ψv5_precqq_eq]
+    refine EBprecG_mono_query j _ _ _ _ _ _ _ (fun x => Ψv5aux_query_one _ _ x)
+      (fun x => Ψv5aux_query_one _ _ x) (by omega) ?_
+    intro x
+    obtain ⟨a', j', rfl⟩ : ∃ a' j', Nat.pair a' j' = x :=
+      ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+    exact ih a' j'
+
+theorem EBprecG_ge_one : ∀ (U prev : OCode → Nat → Nat) (F : Nat)
+    (cg : OCode) (a m : Nat), (∀ x, U .query x = 1) →
+    1 ≤ EBprecG U prev F .query cg a m := by
+  intro U prev F cg a m hU
+  induction m with
+  | zero =>
+    rw [EBprecG_zero_eq, hU a]
+  | succ m ih =>
+    rw [EBprecG_succ_eq]
+    have hUa := hU a
+    omega
+
+theorem Ψv5_lower_pow : ∀ (t j a : Nat),
+    (j + 1) ^ t ≤ 2 ^ t * Nat.factorial t
+      * Ψv5 (t + 1) (.prec .query .query) (Nat.pair a j) := by
+  intro t
+  induction t with
+  | zero =>
+    intro j a
+    have h1 : 1 ≤ Ψv5 (0 + 1) (.prec .query .query) (Nat.pair a j) := by
+      rw [Ψv5_precqq_eq]
+      exact EBprecG_ge_one _ _ _ _ _ _ (fun x => Ψv5aux_query_one _ _ x)
+    simp only [pow_zero, show Nat.factorial 0 = 1 from rfl,one_mul, Nat.mul_one]
+    exact h1
+  | succ t ih =>
+    intro j a
+    cases j with
+    | zero =>
+      have h1 : 1 ≤ Ψv5 (t + 1 + 1) (.prec .query .query) (Nat.pair a 0) := by
+        rw [Ψv5_precqq_eq, EBprecG_zero_eq, Ψv5aux_query_one]
+      have hK : 0 < 2 ^ (t + 1) * Nat.factorial (t + 1) :=
+        Nat.mul_pos (pow_pos (by norm_num) _) (Nat.factorial_pos _)
+      show (0 + 1) ^ (t + 1) ≤ 2 ^ (t + 1) * Nat.factorial (t + 1)
+        * Ψv5 (t + 1 + 1) (.prec .query .query) (Nat.pair a 0)
+      simp only [Nat.zero_add, one_pow]
+      calc (1 : Nat) ≤ 2 ^ (t + 1) * Nat.factorial (t + 1) := hK
+        _ ≤ 2 ^ (t + 1) * Nat.factorial (t + 1)
+            * Ψv5 (t + 1 + 1) (.prec .query .query) (Nat.pair a 0) :=
+          Nat.le_mul_of_pos_right _ h1
+    | succ j =>
+      have hprevsum : EBSumOfC
+            (fun i => Ψv5 (t + 1) (.prec .query .query) (Nat.pair a i)) j
+          ≤ Ψv5 (t + 1 + 1) (.prec .query .query) (Nat.pair a (j + 1)) := by
+        rw [Ψv5_precqq_eq]
+        exact EBprecG_ge_prev_sum _ _ _ _ _ _ _
+      have hterm : ∀ i : Nat, (i + 1) ^ t
+          ≤ 2 ^ t * Nat.factorial t
+            * Ψv5 (t + 1) (.prec .query .query) (Nat.pair a i) :=
+        fun i => ih i a
+      have hsum1 : EBSumOfC (fun i => (i + 1) ^ t) j
+          ≤ (2 ^ t * Nat.factorial t)
+            * EBSumOfC (fun i => Ψv5 (t + 1) (.prec .query .query)
+                (Nat.pair a i)) j :=
+        le_trans (EBSumOfC_mono_f hterm j)
+          (le_of_eq (EBSumOfC_const_mul_val _ _ j))
+      have hlast : ((j + 1) + 1) ^ t
+          ≤ (2 ^ t * Nat.factorial t)
+            * Ψv5 (t + 1 + 1) (.prec .query .query) (Nat.pair a (j + 1)) :=
+        le_trans (ih (j + 1) a)
+          (Nat.mul_le_mul_left _ (Ψv5_precqq_fuel_mono t a (j + 1)))
+      have htele := telescope_sum_le t (j + 1)
+      have hE : EBSumOfC (fun i => (i + 1) ^ t) (j + 1)
+          = EBSumOfC (fun i => (i + 1) ^ t) j + ((j + 1) + 1) ^ t := rfl
+      calc ((j + 1) + 1) ^ (t + 1)
+          ≤ (t + 1) * EBSumOfC (fun i => (i + 1) ^ t) (j + 1) := htele
+        _ = (t + 1) * (EBSumOfC (fun i => (i + 1) ^ t) j + ((j + 1) + 1) ^ t) := by
+          rw [hE]
+        _ ≤ (t + 1) * ((2 ^ t * Nat.factorial t)
+              * EBSumOfC (fun i => Ψv5 (t + 1) (.prec .query .query)
+                  (Nat.pair a i)) j
+            + (2 ^ t * Nat.factorial t)
+              * Ψv5 (t + 1 + 1) (.prec .query .query) (Nat.pair a (j + 1))) :=
+          Nat.mul_le_mul_left _ (Nat.add_le_add hsum1 hlast)
+        _ ≤ (t + 1) * ((2 ^ t * Nat.factorial t)
+              * Ψv5 (t + 1 + 1) (.prec .query .query) (Nat.pair a (j + 1))
+            + (2 ^ t * Nat.factorial t)
+              * Ψv5 (t + 1 + 1) (.prec .query .query) (Nat.pair a (j + 1))) :=
+          Nat.mul_le_mul_left _ (Nat.add_le_add_right
+            (Nat.mul_le_mul_left _ hprevsum) _)
+        _ = 2 ^ (t + 1) * Nat.factorial (t + 1)
+            * Ψv5 (t + 1 + 1) (.prec .query .query) (Nat.pair a (j + 1)) := by
+          rw [Nat.factorial_succ, pow_succ]
+          ring
+
+#print axioms telescope_sum_le
+#print axioms Ψv5_precqq_fuel_mono
+#print axioms Ψv5_lower_pow
+
 #print axioms eval_empty_le_PhiAssembly
 #print axioms tmCost_empty_le_PhiAssembly
 
