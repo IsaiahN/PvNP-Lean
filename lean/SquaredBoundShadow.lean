@@ -108,7 +108,12 @@ guards with the no-hit `none` case (`rfind'_pair_tmCost_le_of_guards`,
 `rfind'_pair_none_of_no_hit`), and `L<=1` path-pair clock
 gap families (`sq1/sq0_pathpair_L1_gap`); general frontier
 solving for arbitrary straight pairs remains open (see
-loop_sqbound_21).
+loop_sqbound_21), and (loop sqbound_22, ZOOM frontier)
+semantic fstOnly via depB root-freeness (`depB_length_le_one`,
+`eVal_indep_of_depB_rootfree`, pair transfer `Phi=m`) and
+`L<=3` path-pair clock gaps by min-component no-hit
+(`sq1/sq0_pathpair_L3_gap`); refined (depth-sensitive) depB
+remains the exact frontier term (see loop_sqbound_22).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
