@@ -303,7 +303,13 @@ mirroring `NoPolySizeShape`; `Tc0OpenHyp` carries it as a named
 field over an abstract `hasTc0` predicate. OPEN PROBLEM per the
 opened Williams slides quote in the header: no instance of this
 structure is claimed, and no Tier C algorithm or lower bound is
-asserted anywhere in this file. -/
+asserted anywhere in this file. Addendum (loop_frontiertier_02):
+the Tier B2 sine-activation depth-2 network win-win previewed in
+the Williams Allen Distinguished Lecture 2024 transcript
+(USER-SUPPLIED-TRANSCRIPT, gist only) does NOT change this Tier C
+status: depth-2 sine nets are a subclass pattern of threshold
+networks, not full TC0, so no TC0 algorithm or TC0 lower bound
+follows from that item either. -/
 
 /-- Abstract TC0 separation shape over a representation predicate. -/
 def Tc0SeparationShape (hasTc0 : Nat → Prop) : Prop :=
@@ -390,6 +396,65 @@ theorem witness_acceptProb : witnessXor.acceptProb = 1 / 2 := by
   rw [witness_acceptCount]
   norm_num
 
+/-! ## Addendum (loop_frontiertier_02): transcript-sourced items
+
+Provenance for this whole section: USER-SUPPLIED-TRANSCRIPT
+(full transcript of Ryan Williams, Paul G. Allen Distinguished
+Lecture 2024, "A Dogged Pursuit For Satisfaction", intro by Paul
+Beame, incl. Q&A, pasted in-session). NOT independently fetched
+in-room; the YouTube page fetch this pass returned page shell
+only (see papers/loop_frontiertier_02.md). Nothing below is
+quoted as theorem text.
+
+Tier B2 (NEW frontier item, transcript gist, FOCS work previewed
+in the talk after the STOC 2026 THR-THR result): depth-2 neural
+nets with sine activation (linear combination at least threshold
+fires). Win-win gist: either a simple AND-of-ORs-type function
+needs exponential-size depth-2 sine-activation networks, or there
+is a deterministic CNF-SAT algorithm in 2^(n/2) time (matching
+Grover, refuting SETH strongly, per the gist); disjointness
+corollary gist: subexponential depth-2 nets for disjointness give
+k-SAT in 2^(n/2) as stated in the talk. Sierpinski triangles are
+mentioned in the transcript as context for the new work. The
+skeleton below binds ONLY the disjunction shape over abstract
+Props; the exponential-size shape, the 2^(n/2) runtime shape, and
+the disjointness corollary are NOT formalized here and the gist
+is NOT a theorem statement.
+
+Tier A counting remark (transcript Q&A gist): "if you manage to
+count [satisfying assignments]... getting a counting SAT
+algorithm for a class would actually lift to get you a lower
+bound for a larger class... counting can buy you more". Maps to
+the Tier A boundary already recorded above: the clone decider
+is decision SAT only and the #SAT counting variant remains open
+upstream (cslib-frontier PR #15860 notes decision only). No
+counting field is added to AccThrDeciderHyp.
+
+Method gloss (talk informal, not a definition): a
+faster-than-brute-force CircuitSAT algorithm "reveals a weakness
+of small circuits... cannot hide a satisfying assignment as well
+as a black box can"; white-box access (seeing the whole circuit)
+vs black-box access (probing inputs/outputs only, always 2^n
+calls). The 2010 ACC story in the talk (failed CNF-SAT algebraic
+attempt, next day an ACC lower bound) is narrative context for
+the algorithmic method already skeletonized in Tier A/B above.
+Williams' stated beliefs in the transcript (Strong ETH false,
+ETH unsure, fine-grained hardness from SETH contrapositives)
+are speaker beliefs, not theorems, and bind nothing here. -/
+
+/-- TRANSCRIPT-GIST skeleton only: a win-win disjunction over
+abstract lower-shape and fast-algorithm Props (Tier B2 sine-net
+item). Neither disjunct is formalized or claimed here. -/
+structure SineNetWinWinHyp (lowerShape fastShape : Prop) where
+  winwin : lowerShape ∨ fastShape
+
+/-- CONDITIONAL derivation from the named gist field only. -/
+theorem sineNetWinWin_conditional {lowerShape fastShape : Prop}
+    (H : SineNetWinWinHyp lowerShape fastShape) :
+    lowerShape ∨ fastShape :=
+  H.winwin
+
+#print axioms sineNetWinWin_conditional
 #print axioms accThr_decider_conditional
 #print axioms capp_runtime_conditional
 #print axioms capp_accurate_conditional
