@@ -8843,6 +8843,154 @@ theorem PhiStepP_prec_le_PhiAuxStep_prec_of_succ {F : Nat}
 #print axioms PhiStepP_prec_cg_sum_le_double_sum_of_succ
 #print axioms PhiStepP_prec_le_PhiAuxStep_prec_of_succ
 
+
+/-! ## Comp comparison round 2 + min-form rep2 crossing (loop_clockfreephi_11b)
+
+Direction B holds with an explicit constant: min-form Phi at a
+comp node is at most `PhiPsi`, and `PhiPsi (comp)` is absorbed
+by `C * PhiCompEnv` since the envelope term is positive.
+Direction A is refuted for every constant C at straight code:
+Phi there is 0 while PhiCompEnv is positive. -/
+
+theorem PsiEnv_pos (F : Nat) (c : OCode) (B : Nat) :
+    0 < PsiEnv F c B := by
+  unfold PsiEnv
+  exact Nat.mul_pos (Nat.mul_pos (codeSize_pos c)
+    (pow_pos (show 0 < Nat.sqrt F + 3 by omega) _)) (by omega)
+
+theorem PhiCompEnv_pos (F : Nat) (cf cg : OCode) (x : Nat) :
+    0 < PhiCompEnv F cf cg x := by
+  have h := PsiEnv_pos F cg x
+  unfold PhiCompEnv
+  omega
+
+/-- Comp comparison, direction B: `Phi ≤ C * PhiCompEnv` with
+explicit `C = codeSize (comp cf cg) * (sqrt F + 3)^erank (comp
+cf cg)` (the PhiPsi (comp) value, fFac at comp being 1). -/
+theorem Phi_comp_le_const_mul_PhiCompEnv (F : Nat) (cf cg : OCode)
+    (x : Nat) :
+    Phi F (.comp cf cg) x
+      ≤ (codeSize (.comp cf cg) * (Nat.sqrt F + 3) ^ (erank (.comp cf cg)))
+        * PhiCompEnv F cf cg x := by
+  have h1 := Phi_le_PhiPsi F (.comp cf cg) x
+  have h2 : PhiPsi F (.comp cf cg) x
+      = codeSize (.comp cf cg) * (Nat.sqrt F + 3) ^ (erank (.comp cf cg)) := by
+    unfold PhiPsi
+    simp [fFac]
+  have h3 : 0 < PhiCompEnv F cf cg x := PhiCompEnv_pos F cf cg x
+  calc Phi F (.comp cf cg) x ≤ PhiPsi F (.comp cf cg) x := h1
+    _ = codeSize (.comp cf cg) * (Nat.sqrt F + 3) ^ (erank (.comp cf cg)) := h2
+    _ ≤ (codeSize (.comp cf cg) * (Nat.sqrt F + 3) ^ (erank (.comp cf cg)))
+        * PhiCompEnv F cf cg x := Nat.le_mul_of_pos_right _ h3
+
+theorem PhiRec_comp_succ_succ (F x : Nat) :
+    PhiRec F (.comp .succ .succ) x = 0 := by
+  cases F with
+  | zero => rfl
+  | succ F => rw [PhiRec_succ, PhiStep_comp]; rfl
+
+theorem Phi_comp_succ_succ (F x : Nat) :
+    Phi F (.comp .succ .succ) x = 0 := by
+  unfold Phi
+  rw [PhiRec_comp_succ_succ]
+  simp
+
+/-- Comp comparison, direction A refuted for every constant C:
+at straight code `.comp .succ .succ` the min-form Phi is 0
+while PhiCompEnv is positive, so no `PhiCompEnv ≤ C * Phi`
+holds (ratio unbounded, degenerate at straight code). -/
+theorem not_PhiCompEnv_le_mul_Phi_succ_succ (C F x : Nat) :
+    ¬ PhiCompEnv F .succ .succ x ≤ C * Phi F (.comp .succ .succ) x := by
+  rw [Phi_comp_succ_succ, Nat.mul_zero]
+  have hpos := PhiCompEnv_pos F .succ .succ x
+  omega
+
+/-- Extracted from the inline proof inside `sq1_cross` (rep1):
+`k*k < PhiPsi` at precTower 4 for all k, m. -/
+theorem sq_lt_PhiPsi_precTower4 (k m : Nat) :
+    k * k < PhiPsi (k * k) (precTower 4) (Nat.pair m m) := by
+  have her : erank (precTower 4) = 3 := erank_precTower_succ 3
+  have hsz : codeSize (precTower 4) = 9 := codeSize_precTower 4
+  have hfac : fFac (k * k) (precTower 4) (Nat.pair m m) = m + 1 := by
+    show fFac (k * k) (.prec .query (precTower 3)) (Nat.pair m m) = m + 1
+    simp [fFac, Nat.unpair_pair]
+  have hsqrt : Nat.sqrt (k * k) = k := sqrt_mul_self_eq k
+  have hpow3 : k * k ≤ (k + 3) * (k + 3) * (k + 3) := by
+    have h1 : k * k ≤ (k + 3) * (k + 3) := Nat.mul_le_mul (by omega) (by omega)
+    refine le_trans h1 ?_
+    exact Nat.le_mul_of_pos_right _ (by omega)
+  have hpos : 0 < (k + 3) * (k + 3) * (k + 3) := by positivity
+  show k * k < codeSize (precTower 4) * (Nat.sqrt (k * k) + 3) ^ (erank (precTower 4))
+    * fFac (k * k) (precTower 4) (Nat.pair m m)
+  rw [hsqrt, her, hsz, hfac]
+  have hpow : (k + 3) ^ 3 = (k + 3) * (k + 3) * (k + 3) := by ring
+  rw [hpow]
+  nlinarith [hpow3, hpos, Nat.zero_le m]
+
+/-- Extracted from the inline proof inside `sq1_cross` (rep1):
+`k*k < Bnd` at precTower 4 for all k. -/
+theorem sq_lt_Bnd_precTower4 (k : Nat) :
+    k * k < Bnd (precTower 4) (k * k) := by
+  have hsqrt : Nat.sqrt (k * k) = k := sqrt_mul_self_eq k
+  have hrR : rankR (precTower 4) = 0 := rankR_precTower 4
+  have hrP : rankP (precTower 4) = 4 := rankP_precTower 4
+  have hsz : codeSize (precTower 4) = 9 := codeSize_precTower 4
+  have hx2 : k ≤ (Nat.sqrt k + 2) * (Nat.sqrt k + 2) := by
+    have hlt := Nat.lt_succ_sqrt k
+    have hlt2 : k < (Nat.sqrt k + 1) * (Nat.sqrt k + 1) := by
+      simpa [Nat.succ_eq_add_one, pow_two] using hlt
+    have hle : (Nat.sqrt k + 1) * (Nat.sqrt k + 1)
+        ≤ (Nat.sqrt k + 2) * (Nat.sqrt k + 2) :=
+      Nat.mul_le_mul (by omega) (by omega)
+    omega
+  show k * k < codeSize (precTower 4) * (bfR (k * k)) ^ (rankR (precTower 4))
+    * (bfP (k * k)) ^ (rankP (precTower 4))
+  simp only [Bnd, bfR, bfP, hsqrt, hrR, hrP, hsz]
+  have h4 : (Nat.sqrt k + 2) ^ 4
+      = ((Nat.sqrt k + 2) * (Nat.sqrt k + 2)) * ((Nat.sqrt k + 2) * (Nat.sqrt k + 2)) := by
+    ring
+  rw [h4]
+  have hkk : k * k ≤ ((Nat.sqrt k + 2) * (Nat.sqrt k + 2))
+      * ((Nat.sqrt k + 2) * (Nat.sqrt k + 2)) := Nat.mul_le_mul hx2 hx2
+  have hpos : 0 < ((Nat.sqrt k + 2) * (Nat.sqrt k + 2))
+      * ((Nat.sqrt k + 2) * (Nat.sqrt k + 2)) := by positivity
+  simp only [pow_zero, Nat.mul_one]
+  nlinarith [hkk, hpos]
+
+/-- Min-form Phi rep2 crossing DISCHARGED (both sq forms):
+gadgetSq1-form at `k = m*m+2*m+10` and gadgetSq0-form at
+`k0 = m*m+2*m+9` are below `Phi (k*k) (precTower 4) (pair m m)`
+for `m ≥ 4`, via `PhiRec_cross_rep2` (loop_10b) for the PhiRec
+component and the extracted PhiPsi/Bnd bounds above for the
+other two min components (gadget ≤ k*k by
+gadgetSq1_le_sq_of / gadgetSq0_le_sq_of). -/
+theorem Phi_cross_rep2 (m : Nat) (hm : 4 ≤ m) :
+    (m * m + 2 * m + 10 - 2) * (m * m + 2 * m + 10 - 1) / 2 + 1
+        < Phi ((m * m + 2 * m + 10) * (m * m + 2 * m + 10))
+          (precTower 4) (Nat.pair m m)
+      ∧ (m * m + 2 * m + 9 - 3) * (m * m + 2 * m + 9 - 2) / 2 + 1
+        < Phi ((m * m + 2 * m + 9) * (m * m + 2 * m + 9))
+          (precTower 4) (Nat.pair m m) := by
+  obtain ⟨hRec1, hRec0⟩ := PhiRec_cross_rep2 m hm
+  constructor
+  · refine lt_min hRec1 (lt_min ?_ ?_)
+    · exact lt_of_le_of_lt (gadgetSq1_le_sq_of _ (by omega))
+        (sq_lt_PhiPsi_precTower4 _ _)
+    · exact lt_of_le_of_lt (gadgetSq1_le_sq_of _ (by omega))
+        (sq_lt_Bnd_precTower4 _)
+  · refine lt_min hRec0 (lt_min ?_ ?_)
+    · exact lt_of_le_of_lt (gadgetSq0_le_sq_of _ (by omega))
+        (sq_lt_PhiPsi_precTower4 _ _)
+    · exact lt_of_le_of_lt (gadgetSq0_le_sq_of _ (by omega))
+        (sq_lt_Bnd_precTower4 _)
+
+#print axioms PsiEnv_pos
+#print axioms Phi_comp_le_const_mul_PhiCompEnv
+#print axioms not_PhiCompEnv_le_mul_Phi_succ_succ
+#print axioms sq_lt_PhiPsi_precTower4
+#print axioms sq_lt_Bnd_precTower4
+#print axioms Phi_cross_rep2
+
 #print axioms eval_empty_le_PhiAssembly
 #print axioms tmCost_empty_le_PhiAssembly
 
