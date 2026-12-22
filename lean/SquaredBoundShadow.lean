@@ -65,7 +65,15 @@ bounds and a disjoint succ-pair search
 prec rounds (`prec_cf_query_empty`,
 `rfind'_prec_cf_query_empty`), and clock-unit gap families
 below gadget at fuel `k^2` (`depth1_right_sq1/sq0_gap`,
-`cf4_sq1/sq0_gap`, `cf4_steps_le_sqrt`).
+`cf4_sq1/sq0_gap`, `cf4_steps_le_sqrt`), and (loop sqbound_17)
+exact straight persistence (`oevalnq_query_le_codeSize_of_straight`,
+`sq1/sq0_straight_tmCost_lt_gadget`), general pair bound for
+path-chain components (`pathCode`, `nestPairBound2`,
+`hitBound2_pair_pathCode`), fuel persistence replayed from
+ClockFreePhiShadow (`OEvalnQ_succ_persist`) with straight
+prec rounds (`prec_cf_query_empty_of_straight`); `qB64F`
+measurement (max 1332 at K=64 params) recorded — native chunk
+(1) survives, see loop_sqbound_17.
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
@@ -1184,7 +1192,11 @@ threshold 17 attains 22 queries (nested search: the inner
 attains 9 queries. -/
 
 /-- DISCLOSED native chunk (1): empty spectrum at `clockSq1`
-K=64 (representations sizes <= 7) excludes `(64,22)`. -/
+K=64 (representations sizes <= 7) excludes `(64,22)`.
+Kernel routes measured stuck/too weak (sqbound_12/17 records):
+direct `decide +kernel` reduction stuck in `evalB` at
+`rfind' zero`; `qB64` bound maxes at 1332 over `codesUpTo 7`
+at actual clock params. -/
 theorem sq1K64_table :
     (codesUpTo 7).all (fun c =>
       costB (fun _ => false) 64 c (7 - codeSize c) != (64, 22)) = true := by
