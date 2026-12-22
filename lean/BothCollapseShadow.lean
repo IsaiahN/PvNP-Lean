@@ -18675,6 +18675,511 @@ theorem rfindPrecChain_tmCost : ∀ t : Nat,
     simp [OEvalnQ, hun01, hg01, hcf01]
   simp [tmCost, heval]
 
+/-! ## Ψv5: recursive-rfind variant (loop_collapse_27)
+
+Ψv5aux mirrors Ψv4aux except the rfind' clause charges
+cf recursively at visited inputs:
+`EBSumOfC (fun k => Ψv5aux prev F d cf (pair fst (snd+k)))
+(stopIdx cf x F)` (structural recursion on codeSize
+budget d, EBT2Step pattern). Comp/prec clauses are
+Ψv4's (guard-clamped). Results this loop:
+`Ψv5_precChain1_eq_Ψv4` (kernel: prev-chain values
+identical, rfind-free), `Ψv4_precChain1_ge_pow`
+(kernel: 2^m ≤ Ψv4 precChain1 at snd m, fuel ≥ m),
+`EBT2_precChain1_le_quad` (kernel: ≤ (m+1)(m+2)),
+`Ψv5_not_le_Ψv4` (kernel instance: Ψv5 > Ψv4 at
+rfind' precChain1, pair 0 6, fuel 8: 64 ≤ Ψv5,
+Ψv4 ≤ 56), and fuel-monotonicity counterexamples
+(kernel: Ψv5/Ψv4 at comp precChain1 succ, x=29:
+value ≥32 at fuel 30 but =1 at fuel 31 — the comp
+clamp min(out0Val,F-1) makes bound-form values
+fuel-nonmonotone, blocking naive Ψv5 soundness via
+fuel mono at the rfind cf step; guarded-mono route
+in the next section). -/
+
+def Ψv5aux (prev : OCode → Nat → Nat) (F : Nat) : Nat → OCode → Nat → Nat
+  | 0, _, _ => 0
+  | _, .zero, _ => 0
+  | _, .succ, _ => 0
+  | _, .left, _ => 0
+  | _, .right, _ => 0
+  | _, .query, _ => 1
+  | d + 1, .pair cf cg, x =>
+      Ψv5aux prev F d cf x + Ψv5aux prev F d cg x
+  | d + 1, .comp cf cg, x =>
+      Ψv5aux prev F d cg x + Ψv5aux prev F d cf (min (out0Val cg x F) (F - 1))
+  | d + 1, .prec cf cg, x =>
+      EBprecG (Ψv5aux prev F d) prev F cf cg x.unpair.1 x.unpair.2
+  | d + 1, .rfind' cf, x => EBSumOfC
+      (fun k => Ψv5aux prev F d cf (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+      (stopIdx cf x F)
+
+def Ψv5 : Nat → OCode → Nat → Nat
+  | 0, _, _ => 0
+  | F + 1, c, x => Ψv5aux (Ψv5 F) (F + 1) (codeSize c) c x
+
+theorem Ψv5aux_irrel (prev : OCode → Nat → Nat) (F : Nat) :
+    ∀ (d e : Nat) (c : OCode) (x : Nat),
+      codeSize c ≤ d → codeSize c ≤ e →
+      Ψv5aux prev F d c x = Ψv5aux prev F e c x := by
+  intro d
+  induction d with
+  | zero =>
+    intro e c x hd _
+    have := codeSize_pos c
+    omega
+  | succ d ih =>
+    intro e c x hd he
+    cases e with
+    | zero =>
+      have := codeSize_pos c
+      omega
+    | succ e =>
+      cases c with
+      | zero => rfl
+      | succ => rfl
+      | left => rfl
+      | right => rfl
+      | query => rfl
+      | pair cf cg =>
+        show Ψv5aux prev F d cf x + Ψv5aux prev F d cg x
+          = Ψv5aux prev F e cf x + Ψv5aux prev F e cg x
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        have hcge : codeSize cg ≤ e := by simp only [codeSize] at he; omega
+        rw [ih e cf x hcf hcfe, ih e cg x hcg hcge]
+      | comp cf cg =>
+        show Ψv5aux prev F d cg x
+            + Ψv5aux prev F d cf (min (out0Val cg x F) (F - 1))
+          = Ψv5aux prev F e cg x
+            + Ψv5aux prev F e cf (min (out0Val cg x F) (F - 1))
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        have hcge : codeSize cg ≤ e := by simp only [codeSize] at he; omega
+        rw [ih e cg x hcg hcge, ih e cf _ hcf hcfe]
+      | prec cf cg =>
+        show EBprecG (Ψv5aux prev F d) prev F cf cg x.unpair.1 x.unpair.2
+          = EBprecG (Ψv5aux prev F e) prev F cf cg x.unpair.1 x.unpair.2
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        have hcge : codeSize cg ≤ e := by simp only [codeSize] at he; omega
+        exact EBprecG_congr prev F cf cg x.unpair.1
+          (fun y => ih e cf y hcf hcfe) (fun y => ih e cg y hcg hcge) x.unpair.2
+      | rfind' cf =>
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        exact EBSumOfC_congr (fun k _ => ih e cf _ hcf hcfe)
+
+theorem Ψv5aux_eq (F d : Nat) (c : OCode) (x : Nat) (h : codeSize c ≤ d) :
+    Ψv5aux (Ψv5 F) (F + 1) d c x = Ψv5 (F + 1) c x :=
+  Ψv5aux_irrel (Ψv5 F) (F + 1) d (codeSize c) c x h (Nat.le_refl _)
+
+theorem Ψv5_pair_eq (cf cg : OCode) (F x : Nat) :
+    Ψv5 (F + 1) (.pair cf cg) x = Ψv5 (F + 1) cf x + Ψv5 (F + 1) cg x := by
+  have h1 : Ψv5 (F + 1) (.pair cf cg) x
+      = Ψv5aux (Ψv5 F) (F + 1) (codeSize cf + codeSize cg + 1) (.pair cf cg) x :=
+    (Ψv5aux_eq F _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  show Ψv5aux (Ψv5 F) (F + 1) (codeSize cf + codeSize cg) cf x
+      + Ψv5aux (Ψv5 F) (F + 1) (codeSize cf + codeSize cg) cg x = _
+  rw [Ψv5aux_eq F _ _ _ (by omega), Ψv5aux_eq F _ _ _ (by omega)]
+
+theorem Ψv5_comp_eq (cf cg : OCode) (F x : Nat) :
+    Ψv5 (F + 1) (.comp cf cg) x
+      = Ψv5 (F + 1) cg x + Ψv5 (F + 1) cf (min (out0Val cg x (F + 1)) F) := by
+  have h1 : Ψv5 (F + 1) (.comp cf cg) x
+      = Ψv5aux (Ψv5 F) (F + 1) (codeSize cf + codeSize cg + 1) (.comp cf cg) x :=
+    (Ψv5aux_eq F _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  show Ψv5aux (Ψv5 F) (F + 1) (codeSize cf + codeSize cg) cg x
+      + Ψv5aux (Ψv5 F) (F + 1) (codeSize cf + codeSize cg) cf
+          (min (out0Val cg x (F + 1)) ((F + 1) - 1)) = _
+  rw [Ψv5aux_eq F _ _ _ (by omega), Ψv5aux_eq F _ _ _ (by omega),
+    show (F + 1) - 1 = F by omega]
+
+theorem Ψv5_rfind_eq (cf : OCode) (F x : Nat) :
+    Ψv5 (F + 1) (.rfind' cf) x = EBSumOfC
+      (fun k => Ψv5aux (Ψv5 F) (F + 1) (codeSize cf) cf
+        (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+      (stopIdx cf x (F + 1)) := by
+  have h1 : Ψv5 (F + 1) (.rfind' cf) x
+      = Ψv5aux (Ψv5 F) (F + 1) (codeSize cf + 1) (.rfind' cf) x :=
+    (Ψv5aux_eq F _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  rfl
+
+theorem Ψv5_prec_aux (cf cg : OCode) (F x : Nat) :
+    Ψv5 (F + 1) (.prec cf cg) x
+      = EBprecG (Ψv5aux (Ψv5 F) (F + 1) (codeSize cf + codeSize cg))
+          (Ψv5 F) (F + 1) cf cg x.unpair.1 x.unpair.2 := by
+  have h1 : Ψv5 (F + 1) (.prec cf cg) x
+      = Ψv5aux (Ψv5 F) (F + 1) (codeSize cf + codeSize cg + 1) (.prec cf cg) x :=
+    (Ψv5aux_eq F _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  rfl
+
+theorem Ψv5_prec_snd0_succ (cf cg : OCode) (F a : Nat) :
+    Ψv5 (F + 1) (.prec cf cg) (Nat.pair a 0) = Ψv5 (F + 1) cf a := by
+  rw [Ψv5_prec_aux]
+  have hun1 : (Nat.pair a 0).unpair.1 = a := by rw [Nat.unpair_pair]
+  have hun2 : (Nat.pair a 0).unpair.2 = 0 := by rw [Nat.unpair_pair]
+  rw [hun1, hun2]
+  show Ψv5aux (Ψv5 F) (F + 1) (codeSize cf + codeSize cg) cf a = _
+  exact Ψv5aux_eq F _ _ _ (by omega)
+
+theorem Ψv5_query_succ : ∀ (F x : Nat), Ψv5 (F + 1) .query x = 1 :=
+  fun F x => rfl
+
+theorem Ψv5_zero_leaf_succ : ∀ (F x : Nat), Ψv5 (F + 1) .zero x = 0 :=
+  fun F x => rfl
+
+theorem Ψv5_succ_leaf_succ : ∀ (F x : Nat), Ψv5 (F + 1) .succ x = 0 :=
+  fun F x => rfl
+
+theorem Ψv5_left_right_zero : ∀ (F x : Nat),
+    Ψv5 (F + 1) .left x = 0 ∧ Ψv5 (F + 1) .right x = 0 :=
+  fun F x => ⟨rfl, rfl⟩
+
+theorem Ψv5_straight_le : ∀ (F : Nat) (c : OCode) (x : Nat),
+    straightB c = true → Ψv5 F c x ≤ codeSize c := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x _
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x _
+      rw [Ψv5_zero_leaf_succ]
+      exact Nat.zero_le _
+    | succ =>
+      intro x _
+      rw [Ψv5_succ_leaf_succ]
+      exact Nat.zero_le _
+    | left =>
+      intro x _
+      rw [(Ψv5_left_right_zero F x).1]
+      exact Nat.zero_le _
+    | right =>
+      intro x _
+      rw [(Ψv5_left_right_zero F x).2]
+      exact Nat.zero_le _
+    | query =>
+      intro x _
+      exact le_of_eq (Ψv5_query_succ F x)
+    | pair cf cg ihf ihg =>
+      intro x hst
+      simp only [straightB, Bool.and_eq_true] at hst
+      rw [Ψv5_pair_eq]
+      have h1 := ihf x hst.1
+      have h2 := ihg x hst.2
+      simp only [codeSize]
+      omega
+    | comp cf cg ihf ihg =>
+      intro x hst
+      simp only [straightB, Bool.and_eq_true] at hst
+      rw [Ψv5_comp_eq]
+      have h1 := ihg x hst.2
+      have h2 := ihf (min (out0Val cg x (F + 1)) F) hst.1
+      simp only [codeSize]
+      omega
+    | prec cf cg _ _ =>
+      intro x hst
+      simp [straightB] at hst
+    | rfind' cf _ =>
+      intro x hst
+      simp [straightB] at hst
+
+theorem EBprecG_congr2 {U1 U2 prev1 prev2 : OCode → Nat → Nat}
+    {F : Nat} {cf cg : OCode} {a : Nat}
+    (hp : ∀ j, prev1 (.prec cf cg) (Nat.pair a j)
+      = prev2 (.prec cf cg) (Nat.pair a j))
+    (hf : ∀ y, U1 cf y = U2 cf y) (hg : ∀ y, U1 cg y = U2 cg y) :
+    ∀ m, EBprecG U1 prev1 F cf cg a m = EBprecG U2 prev2 F cf cg a m := by
+  intro m
+  induction m with
+  | zero => exact hf a
+  | succ m ih =>
+    show U1 cf a
+        + (if Nat.pair a (Nat.pair m
+              (out0Val (.prec cf cg) (Nat.pair a m) (F - 1))) ≤ F - 1
+          then U1 cg (Nat.pair a (Nat.pair m
+              (out0Val (.prec cf cg) (Nat.pair a m) (F - 1))))
+          else 0)
+        + prev1 (.prec cf cg) (Nat.pair a m)
+        + EBprecG U1 prev1 F cf cg a m
+      = U2 cf a
+        + (if Nat.pair a (Nat.pair m
+              (out0Val (.prec cf cg) (Nat.pair a m) (F - 1))) ≤ F - 1
+          then U2 cg (Nat.pair a (Nat.pair m
+              (out0Val (.prec cf cg) (Nat.pair a m) (F - 1))))
+          else 0)
+        + prev2 (.prec cf cg) (Nat.pair a m)
+        + EBprecG U2 prev2 F cf cg a m
+    rw [hf a, hg _, hp m, ih]
+
+theorem Ψv5_precChain1_eq_Ψv4 : ∀ (F a m : Nat),
+    Ψv5 F (precChain 1) (Nat.pair a m) = Ψv4 F (precChain 1) (Nat.pair a m) := by
+  intro F
+  induction F with
+  | zero =>
+    intro a m
+    rfl
+  | succ F ihF =>
+    intro a m
+    have h5 : Ψv5 (F + 1) (precChain 1) (Nat.pair a m)
+        = EBprecG (Ψv5aux (Ψv5 F) (F + 1) (codeSize .query + codeSize .query))
+            (Ψv5 F) (F + 1) .query .query a m := by
+      have hh := Ψv5_prec_aux .query .query F (Nat.pair a m)
+      rw [Nat.unpair_pair] at hh
+      exact hh
+    have h4 : Ψv4 (F + 1) (precChain 1) (Nat.pair a m)
+        = EBprecG (Ψv4aux (Ψv4 F) (F + 1) (codeSize .query + codeSize .query))
+            (Ψv4 F) (F + 1) .query .query a m := by
+      have hh := Ψv4_prec_aux .query .query F (Nat.pair a m)
+      rw [Nat.unpair_pair] at hh
+      exact hh
+    rw [h5, h4]
+    have hp : ∀ j, Ψv5 F (.prec .query .query) (Nat.pair a j)
+        = Ψv4 F (.prec .query .query) (Nat.pair a j) :=
+      fun j => ihF a j
+    have hfU : ∀ y, Ψv5aux (Ψv5 F) (F + 1)
+          (codeSize .query + codeSize .query) .query y
+        = Ψv4aux (Ψv4 F) (F + 1) (codeSize .query + codeSize .query)
+          .query y :=
+      fun y => rfl
+    exact EBprecG_congr2 hp hfU hfU m
+
+theorem Ψv4_precChain1_ge_pow : ∀ (m F a : Nat), 1 ≤ F → m ≤ F →
+    2 ^ m ≤ Ψv4 F (precChain 1) (Nat.pair a m) := by
+  intro m
+  induction m with
+  | zero =>
+    intro F a hF _
+    cases F with
+    | zero => omega
+    | succ F =>
+      show (2 : Nat) ^ 0 ≤ Ψv4 (F + 1) (.prec .query .query) (Nat.pair a 0)
+      rw [Ψv4_prec_snd0_succ, Ψv4_query_succ]
+      exact Nat.le_refl 1
+  | succ m ih =>
+    intro F a hF hm
+    cases F with
+    | zero => omega
+    | succ F =>
+      by_cases hm0 : m = 0
+      · subst hm0
+        have hpre : Ψv4 (F + 1) (precChain 1) (Nat.pair a (0 + 1))
+            = EBprecG (Ψv4aux (Ψv4 F) (F + 1)
+                (codeSize .query + codeSize .query))
+                (Ψv4 F) (F + 1) .query .query a (0 + 1) := by
+          have hh := Ψv4_prec_aux .query .query F (Nat.pair a (0 + 1))
+          rw [Nat.unpair_pair] at hh
+          exact hh
+        rw [hpre, pow_succ]
+        show 2 ^ 0 * 2 ≤ Ψv4aux (Ψv4 F) (F + 1)
+              (codeSize .query + codeSize .query) .query a
+            + (if Nat.pair a (Nat.pair 0
+                  (out0Val (.prec .query .query) (Nat.pair a 0)
+                    ((F + 1) - 1))) ≤ (F + 1) - 1
+              then Ψv4aux (Ψv4 F) (F + 1)
+                  (codeSize .query + codeSize .query) .query
+                  (Nat.pair a (Nat.pair 0
+                    (out0Val (.prec .query .query) (Nat.pair a 0)
+                      ((F + 1) - 1))))
+              else 0)
+            + Ψv4 F (.prec .query .query) (Nat.pair a 0)
+            + EBprecG (Ψv4aux (Ψv4 F) (F + 1)
+                (codeSize .query + codeSize .query))
+                (Ψv4 F) (F + 1) .query .query a 0
+        have hcf1 : Ψv4aux (Ψv4 F) (F + 1)
+            (codeSize .query + codeSize .query) .query a = 1 := rfl
+        have htail0 : EBprecG (Ψv4aux (Ψv4 F) (F + 1)
+              (codeSize .query + codeSize .query))
+              (Ψv4 F) (F + 1) .query .query a 0 = 1 := rfl
+        omega
+      · have hpre : Ψv4 (F + 1) (precChain 1) (Nat.pair a (m + 1))
+            = EBprecG (Ψv4aux (Ψv4 F) (F + 1)
+                (codeSize .query + codeSize .query))
+                (Ψv4 F) (F + 1) .query .query a (m + 1) := by
+          have hh := Ψv4_prec_aux .query .query F (Nat.pair a (m + 1))
+          rw [Nat.unpair_pair] at hh
+          exact hh
+        have hprev : 2 ^ m ≤ Ψv4 F (.prec .query .query) (Nat.pair a m) :=
+          ih F a (by omega) (by omega)
+        have htail : 2 ^ m ≤ EBprecG (Ψv4aux (Ψv4 F) (F + 1)
+              (codeSize .query + codeSize .query))
+              (Ψv4 F) (F + 1) .query .query a m := by
+          have hh := Ψv4_prec_aux .query .query F (Nat.pair a m)
+          rw [Nat.unpair_pair] at hh
+          have h0 : 2 ^ m ≤ Ψv4 (F + 1) (.prec .query .query) (Nat.pair a m) :=
+            ih (F + 1) a (by omega) (by omega)
+          rwa [hh] at h0
+        rw [hpre, pow_succ]
+        show 2 ^ m * 2 ≤ Ψv4aux (Ψv4 F) (F + 1)
+              (codeSize .query + codeSize .query) .query a
+            + (if Nat.pair a (Nat.pair m
+                  (out0Val (.prec .query .query) (Nat.pair a m)
+                    ((F + 1) - 1))) ≤ (F + 1) - 1
+              then Ψv4aux (Ψv4 F) (F + 1)
+                  (codeSize .query + codeSize .query) .query
+                  (Nat.pair a (Nat.pair m
+                    (out0Val (.prec .query .query) (Nat.pair a m)
+                      ((F + 1) - 1))))
+              else 0)
+            + Ψv4 F (.prec .query .query) (Nat.pair a m)
+            + EBprecG (Ψv4aux (Ψv4 F) (F + 1)
+                (codeSize .query + codeSize .query))
+                (Ψv4 F) (F + 1) .query .query a m
+        have hcf1 : Ψv4aux (Ψv4 F) (F + 1)
+            (codeSize .query + codeSize .query) .query a = 1 := rfl
+        omega
+
+theorem EBT2_precChain1_le_quad : ∀ (F a m : Nat),
+    EBT2 F (precChain 1) (Nat.pair a m) ≤ (m + 1) * (m + 2) := by
+  intro F
+  induction F with
+  | zero =>
+    intro a m
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro a m
+    cases m with
+    | zero =>
+      rw [EBT2_succ]
+      show EBT2Step (EBT2 F) F (.prec .query .query) (Nat.pair a 0)
+        ≤ (0 + 1) * (0 + 2)
+      rw [EBT2Step_prec]
+      simp only [Nat.unpair_pair]
+      have h1 : EBT2Step (EBT2 F) F .query a = 1 := rfl
+      rw [h1]
+      norm_num
+    | succ m =>
+      rw [EBT2_succ]
+      show EBT2Step (EBT2 F) F (.prec .query .query) (Nat.pair a (m + 1))
+        ≤ (m + 1 + 1) * (m + 1 + 2)
+      rw [EBT2Step_prec]
+      simp only [Nat.unpair_pair]
+      have h1 : EBT2Step (EBT2 F) F .query a = 1 := rfl
+      have h2 : ΨU2 .query (F + 1) = 1 := rfl
+      rw [h1, h2, if_neg (by omega : ¬ (m + 1 = 0))]
+      have hh : EBT2 F (.prec .query .query) (Nat.pair a (m + 1 - 1))
+          ≤ (m + 1) * (m + 2) := ihF a m
+      have hexp : (m + 1 + 1) * (m + 1 + 2)
+          = (m + 1) * (m + 2) + (2 * m + 4) := by ring
+      rw [hexp]
+      omega
+
+theorem Ψv5_not_le_Ψv4 :
+    ¬ Ψv5 8 (.rfind' (precChain 1)) (Nat.pair 0 6)
+      ≤ Ψv4 8 (.rfind' (precChain 1)) (Nat.pair 0 6) := by
+  have hstop : stopIdx (precChain 1) (Nat.pair 0 6) (7 + 1) = 0 := by
+    have hg : ¬ Nat.pair 0 6 ≤ 7 := by rw [pair_eq_local]; norm_num
+    simp [stopIdx, OEvalnQ, hg]
+  have h5eq : Ψv5 8 (.rfind' (precChain 1)) (Nat.pair 0 6)
+      = Ψv5 8 (precChain 1) (Nat.pair 0 6) := by
+    show Ψv5 (7 + 1) (.rfind' (precChain 1)) (Nat.pair 0 6)
+      = Ψv5 (7 + 1) (precChain 1) (Nat.pair 0 6)
+    rw [Ψv5_rfind_eq, hstop]
+    show Ψv5aux (Ψv5 7) (7 + 1) (codeSize (precChain 1)) (precChain 1)
+        (Nat.pair (Nat.pair 0 6).unpair.1 ((Nat.pair 0 6).unpair.2 + 0))
+      = Ψv5 (7 + 1) (precChain 1) (Nat.pair 0 6)
+    simp only [Nat.unpair_pair]
+    exact Ψv5aux_eq 7 _ _ _ le_rfl
+  have h4eq : Ψv4 8 (.rfind' (precChain 1)) (Nat.pair 0 6)
+      = EBT2 8 (precChain 1) (Nat.pair 0 6) := by
+    show Ψv4 (7 + 1) (.rfind' (precChain 1)) (Nat.pair 0 6)
+      = EBT2 (7 + 1) (precChain 1) (Nat.pair 0 6)
+    rw [Ψv4_rfind_eq, hstop]
+    simp only [Nat.unpair_pair]
+    rfl
+  intro hle
+  rw [h5eq, h4eq] at hle
+  have hge : (2 : Nat) ^ 6 ≤ Ψv5 8 (precChain 1) (Nat.pair 0 6) := by
+    rw [Ψv5_precChain1_eq_Ψv4]
+    exact Ψv4_precChain1_ge_pow 6 8 0 (by norm_num) (by norm_num)
+  have hle2 := EBT2_precChain1_le_quad 8 0 6
+  omega
+
+theorem Ψv5_comp29_val : Ψv5 31 (.comp (precChain 1) .succ) 29 = 1
+    ∧ 32 ≤ Ψv5 30 (.comp (precChain 1) .succ) 29 := by
+  have hout31 : out0Val .succ 29 31 = 30 := by
+    rw [out0Val_eq_match]
+    simp [OEvalnQ]
+  have hout30 : out0Val .succ 29 30 = 30 := by
+    rw [out0Val_eq_match]
+    simp [OEvalnQ]
+  have h30 : Nat.pair 5 0 = 30 := by rw [pair_eq_local]; norm_num
+  have h29 : Nat.pair 4 5 = 29 := by rw [pair_eq_local]; norm_num
+  refine ⟨?_, ?_⟩
+  · calc Ψv5 31 (.comp (precChain 1) .succ) 29
+        = Ψv5 31 (precChain 1) 30 := by
+          rw [show (31 : Nat) = 30 + 1 by norm_num, Ψv5_comp_eq,
+            Ψv5_succ_leaf_succ, hout31]
+          norm_num
+      _ = 1 := by
+          rw [← h30, Ψv5_precChain1_eq_Ψv4]
+          show Ψv4 31 (.prec .query .query) (Nat.pair 5 0) = 1
+          rw [Ψv4_prec_snd0_succ, Ψv4_query_succ]
+  · calc (32 : Nat) = 2 ^ 5 := by norm_num
+      _ ≤ Ψv4 30 (precChain 1) (Nat.pair 4 5) :=
+          Ψv4_precChain1_ge_pow 5 30 4 (by norm_num) (by norm_num)
+      _ = Ψv5 30 (precChain 1) 29 := by
+          rw [← h29, Ψv5_precChain1_eq_Ψv4]
+      _ ≤ Ψv5 30 (.comp (precChain 1) .succ) 29 := by
+          rw [show (30 : Nat) = 29 + 1 by norm_num, Ψv5_comp_eq,
+            Ψv5_succ_leaf_succ, hout30,
+            Nat.min_eq_right (by norm_num : (29 : Nat) ≤ 30)]
+          exact Nat.le_add_left _ _
+
+theorem Ψv4_comp29_val : Ψv4 31 (.comp (precChain 1) .succ) 29 = 1
+    ∧ 32 ≤ Ψv4 30 (.comp (precChain 1) .succ) 29 := by
+  have hout31 : out0Val .succ 29 31 = 30 := by
+    rw [out0Val_eq_match]
+    simp [OEvalnQ]
+  have hout30 : out0Val .succ 29 30 = 30 := by
+    rw [out0Val_eq_match]
+    simp [OEvalnQ]
+  have h30 : Nat.pair 5 0 = 30 := by rw [pair_eq_local]; norm_num
+  have h29 : Nat.pair 4 5 = 29 := by rw [pair_eq_local]; norm_num
+  refine ⟨?_, ?_⟩
+  · calc Ψv4 31 (.comp (precChain 1) .succ) 29
+        = Ψv4 31 (precChain 1) 30 := by
+          rw [show (31 : Nat) = 30 + 1 by norm_num, Ψv4_comp_eq,
+            Ψv4_succ_leaf_succ, hout31]
+          norm_num
+      _ = 1 := by
+          rw [← h30]
+          show Ψv4 31 (.prec .query .query) (Nat.pair 5 0) = 1
+          rw [Ψv4_prec_snd0_succ, Ψv4_query_succ]
+  · calc (32 : Nat) = 2 ^ 5 := by norm_num
+      _ ≤ Ψv4 30 (precChain 1) (Nat.pair 4 5) :=
+          Ψv4_precChain1_ge_pow 5 30 4 (by norm_num) (by norm_num)
+      _ ≤ Ψv4 30 (.comp (precChain 1) .succ) 29 := by
+          rw [show (30 : Nat) = 29 + 1 by norm_num, Ψv4_comp_eq,
+            Ψv4_succ_leaf_succ, hout30,
+            Nat.min_eq_right (by norm_num : (29 : Nat) ≤ 30), h29]
+          exact Nat.le_add_left _ _
+
+theorem Ψv5_not_mono : ¬ Ψv5 30 (.comp (precChain 1) .succ) 29
+    ≤ Ψv5 31 (.comp (precChain 1) .succ) 29 := by
+  intro hle
+  have h1 := Ψv5_comp29_val.1
+  have h2 := Ψv5_comp29_val.2
+  omega
+
+theorem Ψv4_not_mono : ¬ Ψv4 30 (.comp (precChain 1) .succ) 29
+    ≤ Ψv4 31 (.comp (precChain 1) .succ) 29 := by
+  intro hle
+  have h1 := Ψv4_comp29_val.1
+  have h2 := Ψv4_comp29_val.2
+  omega
+
 #print axioms eval_empty_le_Ψv3_aux
 #print axioms tmCost_le_Ψv3
 #print axioms Ψv3_straight_le
