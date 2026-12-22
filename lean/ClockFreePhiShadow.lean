@@ -8688,6 +8688,161 @@ theorem PhiRec_cross_rep2 (m : Nat) (hm : 4 ≤ m) :
 #print axioms LB4_gt_rep
 #print axioms PhiRec_cross_rep2
 
+
+/-! ## Visited-only charging (loop_clockfreephi_11a)
+
+On successful prec trajectories the cg round inputs are
+sqrt-bounded: the cg guard at fuel F+1 forces
+`pair a (pair j i_j) <= F`, hence `i_j * i_j <= F`.  This is
+the visited-input mechanism behind the prec cg sum (cf.
+BothCollapse prec_rec_le_sqrt, loop_collapse_04, replayed in
+spirit here with the empty oracle). -/
+
+/-- On a successful prec evaluation at fuel F+1 on input
+`pair a m`, every earlier round `j < m` succeeds at fuel F
+with `out0Val` (the round output feeding the cg input)
+at most `sqrt F`. -/
+theorem prec_round_exists_le_sqrt : ∀ (m F : Nat) (cf cg : OCode)
+    (a y q : Nat),
+    OEvalnQ (fun _ => false) (F + 1) (.prec cf cg) (Nat.pair a m)
+      = some (y, q) →
+    ∀ j, j < m → ∃ z qz,
+      OEvalnQ (fun _ => false) F (.prec cf cg) (Nat.pair a j)
+        = some (z, qz)
+      ∧ out0Val (.prec cf cg) (Nat.pair a j) F ≤ Nat.sqrt F := by
+  intro m
+  induction m with
+  | zero =>
+    intro F cf cg a y q h j hj
+    exact absurd hj (Nat.not_lt_zero j)
+  | succ m ih =>
+    intro F cf cg a y q h j hj
+    have hx : Nat.pair a (m + 1) ≤ F := by
+      by_contra hgt
+      push_neg at hgt
+      rw [OEvalnQ_none_of_gt _ F _ _ hgt] at h
+      simp at h
+    cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+    | none => simp [OEvalnQ, hx, hf] at h
+    | some pf =>
+      obtain ⟨yf, qb⟩ := pf
+      cases hrec : OEvalnQ (fun _ => false) F (.prec cf cg) (Nat.pair a m) with
+      | none => simp [OEvalnQ, hx, hf, hrec] at h
+      | some pr =>
+        obtain ⟨i, qi⟩ := pr
+        cases hg : OEvalnQ (fun _ => false) (F + 1) cg
+            (Nat.pair a (Nat.pair m i)) with
+        | none => simp [OEvalnQ, hx, hf, hrec, hg] at h
+        | some pg =>
+          obtain ⟨z, qz⟩ := pg
+          by_cases hjm : j = m
+          · refine ⟨i, qi, ?_, ?_⟩
+            · rw [hjm]; exact hrec
+            have hout : out0Val (.prec cf cg) (Nat.pair a m) F = i :=
+              (out0Val_spec _ _ _ _ _ hrec).symm
+            have hguard : Nat.pair a (Nat.pair m i) ≤ F := by
+              by_contra hgt
+              push_neg at hgt
+              rw [OEvalnQ_none_of_gt _ F cg _ hgt] at hg
+              simp at hg
+            have hsq : i * i ≤ F :=
+              le_trans (le_trans (sq_le_pair_right m i)
+                (le_pair_right a _)) hguard
+            rw [hjm, hout]
+            exact Nat.le_sqrt.mpr hsq
+          · have hjm' : j < m := by omega
+            cases F with
+            | zero => simp [OEvalnQ] at hrec
+            | succ F' =>
+              obtain ⟨z, qz, hz, hzle⟩ := ih F' cf cg a i qi hrec j hjm'
+              refine ⟨z, qz,
+                OEvalnQ_persist_le_rfind (Nat.le_succ F') _ _ _ _ hz, ?_⟩
+              have hout : out0Val (.prec cf cg) (Nat.pair a j) (F' + 1) = z :=
+                (out0Val_spec _ _ _ _ _
+                  (OEvalnQ_persist_le_rfind (Nat.le_succ F') _ _ _ _ hz)).symm
+              rw [hout]
+              have hout' : out0Val (.prec cf cg) (Nat.pair a j) F' = z :=
+                (out0Val_spec _ _ _ _ _ hz).symm
+              rw [hout'] at hzle
+              exact le_trans hzle (Nat.sqrt_le_sqrt (Nat.le_succ F'))
+
+theorem EBSumOfC_le_of_bound {g h : Nat → Nat} (B : Nat)
+    (hgh : ∀ j, j ≤ B → g j ≤ h j) :
+    EBSumOfC g B ≤ EBSumOfC h B := by
+  induction B with
+  | zero => exact hgh 0 le_rfl
+  | succ B ih =>
+    simp only [EBSumOfC]
+    exact Nat.add_le_add (ih (fun j hj => hgh j (by omega)))
+      (hgh (B + 1) le_rfl)
+
+/-- Visited-only charging for the PhiStepP prec cg sum: on a
+successful prec evaluation, each actual cg round term (at the
+visited input `pair fst (pair j i_j)`, `i_j <= sqrt F`) is
+charged to its slot in the full sqrt-range double sum. -/
+theorem PhiStepP_prec_cg_sum_le_double_sum_of_succ {F : Nat}
+    {cf cg : OCode} {x y q : Nat}
+    (hm : 1 <= x.unpair.2)
+    (h : OEvalnQ (fun _ => false) (F + 1) (.prec cf cg) x = some (y, q)) :
+    EBSumOfC (fun j => PhiStepP (PhiP F) F cg
+        (Nat.pair x.unpair.1
+          (Nat.pair j (out0Val (.prec cf cg) (Nat.pair x.unpair.1 j) F))))
+        (x.unpair.2 - 1)
+      ≤ EBSumOfC (fun j => EBSumOfC
+          (fun i => PhiStepP (PhiP F) F cg
+            (Nat.pair x.unpair.1 (Nat.pair j i))) (Nat.sqrt F))
+          (x.unpair.2 - 1) := by
+  obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+    ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+  simp only [Nat.unpair_pair] at hm ⊢
+  refine EBSumOfC_le_of_bound _ (fun j hj => ?_)
+  obtain ⟨z, qz, hz, hzle⟩ :=
+    prec_round_exists_le_sqrt m F cf cg a y q h j (by omega)
+  exact le_EBSumOfC (g := fun i => PhiStepP (PhiP F) F cg (Nat.pair a (Nat.pair j i))) hzle
+
+/-- Conditional prec-node comparison: given step comparisons
+for the cf term, every cg term, and the prev term on a
+successful trajectory, the PhiStepP prec term is dominated by
+the PhiAuxStep prec term with zero slack (cg rounds via
+visited-only charging into the sqrt-range double sum, plus
+the extra j = snd term of PhiAuxStep).  The comp node is the
+sole breaker of the unconditional comparison (CE1 min-clamp);
+see loop_10a. -/
+theorem PhiStepP_prec_le_PhiAuxStep_prec_of_succ {F : Nat}
+    {cf cg : OCode} {x y q : Nat}
+    (h : OEvalnQ (fun _ => false) (F + 1) (.prec cf cg) x = some (y, q))
+    (hcf : PhiStepP (PhiP F) F cf x.unpair.1
+      ≤ PhiAuxStep (PhiAux F) F cf x.unpair.1)
+    (hcg : ∀ z, PhiStepP (PhiP F) F cg z ≤ PhiAuxStep (PhiAux F) F cg z)
+    (hprev : PhiP F (.prec cf cg) (Nat.pair x.unpair.1 (x.unpair.2 - 1))
+      ≤ PhiAux F (.prec cf cg) (Nat.pair x.unpair.1 (x.unpair.2 - 1))) :
+    PhiStepP (PhiP F) F (.prec cf cg) x
+      ≤ PhiAuxStep (PhiAux F) F (.prec cf cg) x := by
+  by_cases hsnd : x.unpair.2 = 0
+  · rw [PhiP_prec_eq, if_pos hsnd, PhiAuxStep_prec, hsnd]
+    omega
+  · rw [PhiP_prec_eq, if_neg hsnd, PhiAuxStep_prec]
+    have hcg2 : EBSumOfC (fun j => PhiStepP (PhiP F) F cg
+          (Nat.pair x.unpair.1
+            (Nat.pair j (out0Val (.prec cf cg) (Nat.pair x.unpair.1 j) F))))
+          (x.unpair.2 - 1)
+        ≤ EBSumOfC (fun j => EBSumOfC
+            (fun i => PhiAuxStep (PhiAux F) F cg
+              (Nat.pair x.unpair.1 (Nat.pair j i))) (Nat.sqrt F))
+            x.unpair.2 := by
+      refine le_trans (PhiStepP_prec_cg_sum_le_double_sum_of_succ (by omega) h) ?_
+      refine le_trans (EBSumOfC_mono_f
+        (fun j => EBSumOfC_mono_f (fun i => hcg _) _) _) ?_
+      exact EBSumOfC_mono_B (Nat.sub_le _ _)
+    have hcf2 : (x.unpair.2 + 1) * PhiStepP (PhiP F) F cf x.unpair.1
+        ≤ (x.unpair.2 + 1) * PhiAuxStep (PhiAux F) F cf x.unpair.1 :=
+      Nat.mul_le_mul_left _ hcf
+    omega
+
+#print axioms prec_round_exists_le_sqrt
+#print axioms PhiStepP_prec_cg_sum_le_double_sum_of_succ
+#print axioms PhiStepP_prec_le_PhiAuxStep_prec_of_succ
+
 #print axioms eval_empty_le_PhiAssembly
 #print axioms tmCost_empty_le_PhiAssembly
 
