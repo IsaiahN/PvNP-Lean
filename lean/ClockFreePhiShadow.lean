@@ -8991,6 +8991,214 @@ theorem Phi_cross_rep2 (m : Nat) (hm : 4 ≤ m) :
 #print axioms sq_lt_Bnd_precTower4
 #print axioms Phi_cross_rep2
 
+
+/-! ## Visited charging with explicit slack (loop_clockfreephi_12a)
+
+Strengthens loop_11's round lemma with the cg guard bound on
+the actual visited cg inputs, then bounds the PhiStepP prec
+cg sum by `snd * PhiAssemblySharp (F+1) cg F` (each visited
+term is a PhiP value at an input `≤ F`), giving domination
+of the visited sum by the PhiAuxStep sqrt double sum plus
+that explicit slack.  The CE1 prec-subinstance values are
+computed kernel-side (`decide`); the comp-node gap 8 there is
+dominated by the same slack magnitude. -/
+
+theorem prec_round_exists_guard_le : ∀ (m F : Nat) (cf cg : OCode)
+    (a y q : Nat),
+    OEvalnQ (fun _ => false) (F + 1) (.prec cf cg) (Nat.pair a m)
+      = some (y, q) →
+    ∀ j, j < m → ∃ z qz,
+      OEvalnQ (fun _ => false) F (.prec cf cg) (Nat.pair a j)
+        = some (z, qz)
+      ∧ out0Val (.prec cf cg) (Nat.pair a j) F ≤ Nat.sqrt F
+      ∧ Nat.pair a (Nat.pair j
+          (out0Val (.prec cf cg) (Nat.pair a j) F)) ≤ F := by
+  intro m
+  induction m with
+  | zero =>
+    intro F cf cg a y q h j hj
+    exact absurd hj (Nat.not_lt_zero j)
+  | succ m ih =>
+    intro F cf cg a y q h j hj
+    have hx : Nat.pair a (m + 1) ≤ F := by
+      by_contra hgt
+      push_neg at hgt
+      rw [OEvalnQ_none_of_gt _ F _ _ hgt] at h
+      simp at h
+    cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+    | none => simp [OEvalnQ, hx, hf] at h
+    | some pf =>
+      obtain ⟨yf, qb⟩ := pf
+      cases hrec : OEvalnQ (fun _ => false) F (.prec cf cg) (Nat.pair a m) with
+      | none => simp [OEvalnQ, hx, hf, hrec] at h
+      | some pr =>
+        obtain ⟨i, qi⟩ := pr
+        cases hg : OEvalnQ (fun _ => false) (F + 1) cg
+            (Nat.pair a (Nat.pair m i)) with
+        | none => simp [OEvalnQ, hx, hf, hrec, hg] at h
+        | some pg =>
+          obtain ⟨z, qz⟩ := pg
+          by_cases hjm : j = m
+          · have hout : out0Val (.prec cf cg) (Nat.pair a m) F = i :=
+              (out0Val_spec _ _ _ _ _ hrec).symm
+            have hguard : Nat.pair a (Nat.pair m i) ≤ F := by
+              by_contra hgt
+              push_neg at hgt
+              rw [OEvalnQ_none_of_gt _ F cg _ hgt] at hg
+              simp at hg
+            have hsq : i * i ≤ F :=
+              le_trans (le_trans (sq_le_pair_right m i)
+                (le_pair_right a _)) hguard
+            refine ⟨i, qi, ?_, ?_, ?_⟩
+            · rw [hjm]; exact hrec
+            · rw [hjm, hout]
+              exact Nat.le_sqrt.mpr hsq
+            · rw [hjm, hout]
+              exact hguard
+          · have hjm' : j < m := by omega
+            cases F with
+            | zero => simp [OEvalnQ] at hrec
+            | succ F' =>
+              obtain ⟨z, qz, hz, hzle, hguard⟩ :=
+                ih F' cf cg a i qi hrec j hjm'
+              have hout : out0Val (.prec cf cg) (Nat.pair a j) (F' + 1) = z :=
+                (out0Val_spec _ _ _ _ _
+                  (OEvalnQ_persist_le_rfind (Nat.le_succ F') _ _ _ _ hz)).symm
+              have hout' : out0Val (.prec cf cg) (Nat.pair a j) F' = z :=
+                (out0Val_spec _ _ _ _ _ hz).symm
+              refine ⟨z, qz,
+                OEvalnQ_persist_le_rfind (Nat.le_succ F') _ _ _ _ hz, ?_, ?_⟩
+              · rw [hout]
+                rw [hout'] at hzle
+                exact le_trans hzle (Nat.sqrt_le_sqrt (Nat.le_succ F'))
+              · rw [hout, ← hout']
+                exact le_trans hguard (Nat.le_succ F')
+
+theorem EBSumOfC_le_card_mul {g : Nat → Nat} {C B : Nat}
+    (h : ∀ j, j ≤ B → g j ≤ C) :
+    EBSumOfC g B ≤ (B + 1) * C := by
+  induction B with
+  | zero =>
+    simp only [EBSumOfC]
+    have h0 := h 0 le_rfl
+    omega
+  | succ B ih =>
+    simp only [EBSumOfC]
+    have ih' := ih (fun j hj => h j (by omega))
+    have hB := h (B + 1) le_rfl
+    have e : (B + 1 + 1) * C = (B + 1) * C + C := by ring
+    omega
+
+theorem PhiAssemblySharp_mono_x {F : Nat} (c : OCode) {x y : Nat}
+    (hxy : x ≤ y) :
+    PhiAssemblySharp F c x ≤ PhiAssemblySharp F c y := by
+  unfold PhiAssemblySharp
+  exact PhiAssemblySharpSub_mono_E
+    (PhiAssemblyEnv_mono F F le_rfl c x y hxy)
+
+/-- Visited-only charging bound: on a successful prec
+trajectory with `snd ≥ 1`, the PhiStepP cg sum over actual
+visited round inputs is at most `snd * PhiAssemblySharp
+(F+1) cg F` — each visited cg input is `≤ F` by the guard
+lemma, each term is a PhiP value, and PhiP is dominated by
+the sharp closed form. -/
+theorem PhiStepP_prec_cg_sum_le_snd_mul_sharp_of_succ {F : Nat}
+    {cf cg : OCode} {x y q : Nat}
+    (hm : 1 ≤ x.unpair.2)
+    (h : OEvalnQ (fun _ => false) (F + 1) (.prec cf cg) x = some (y, q)) :
+    EBSumOfC (fun j => PhiStepP (PhiP F) F cg
+        (Nat.pair x.unpair.1
+          (Nat.pair j (out0Val (.prec cf cg) (Nat.pair x.unpair.1 j) F))))
+        (x.unpair.2 - 1)
+      ≤ x.unpair.2 * PhiAssemblySharp (F + 1) cg F := by
+  obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+    ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+  simp only [Nat.unpair_pair] at hm ⊢
+  refine le_trans (EBSumOfC_le_card_mul (C := PhiAssemblySharp (F + 1) cg F)
+    (fun j hj => ?_)) ?_
+  · obtain ⟨z, qz, hz, hzle, hguard⟩ :=
+      prec_round_exists_guard_le m F cf cg a y q h j (by omega)
+    rw [← PhiP_succ]
+    exact le_trans (PhiP_le_PhiAssemblySharp _ _ _)
+      (PhiAssemblySharp_mono_x _ hguard)
+  · rw [Nat.sub_add_cancel hm]
+
+/-- Domination with explicit slack: the visited PhiStepP prec
+cg sum is at most the PhiAuxStep sqrt double sum plus slack
+`snd * PhiAssemblySharp (F+1) cg F` (here the slack alone
+bounds the visited sum; the double-sum term is retained as
+the comparison target shape). -/
+theorem PhiStepP_prec_cg_sum_le_double_sum_add_slack_of_succ {F : Nat}
+    {cf cg : OCode} {x y q : Nat}
+    (hm : 1 ≤ x.unpair.2)
+    (h : OEvalnQ (fun _ => false) (F + 1) (.prec cf cg) x = some (y, q)) :
+    EBSumOfC (fun j => PhiStepP (PhiP F) F cg
+        (Nat.pair x.unpair.1
+          (Nat.pair j (out0Val (.prec cf cg) (Nat.pair x.unpair.1 j) F))))
+        (x.unpair.2 - 1)
+      ≤ EBSumOfC (fun j => EBSumOfC
+          (fun i => PhiAuxStep (PhiAux F) F cg
+            (Nat.pair x.unpair.1 (Nat.pair j i))) (Nat.sqrt F))
+          (x.unpair.2 - 1)
+        + x.unpair.2 * PhiAssemblySharp (F + 1) cg F :=
+  le_trans (PhiStepP_prec_cg_sum_le_snd_mul_sharp_of_succ hm h)
+    (Nat.le_add_left _ _)
+
+/-- CE1 prec-subinstance kernel computation: at F = 148,
+cf = cg = .query, x = pair 4 4 (snd 4), the visited cg sum
+and the PhiAuxStep double sum are computed by `decide`
+(query terms are 1 definitionally; no WF unfolding needed),
+and the slack `4 * Sharp 149 .query 148` also dominates the
+comp-node gap 8 of the banked CE1 values (25 vs 17, native
+proofs in loop_10a carried). -/
+theorem EBSumOfC_const (c B : Nat) :
+    EBSumOfC (fun _ => c) B = (B + 1) * c := by
+  induction B with
+  | zero => simp [EBSumOfC]
+  | succ B ih =>
+    simp only [EBSumOfC]
+    rw [ih]
+    ring
+
+theorem prec_cmp_CE1_slack_dominates_kernel :
+    EBSumOfC (fun j => PhiStepP (PhiP 148) 148 .query
+        (Nat.pair 4 (Nat.pair j
+          (out0Val (.prec .query .query) (Nat.pair 4 j) 148)))) 3
+      ≤ EBSumOfC (fun j => EBSumOfC
+          (fun i => PhiAuxStep (PhiAux 148) 148 .query
+            (Nat.pair 4 (Nat.pair j i))) (Nat.sqrt 148)) 3
+        + 4 * PhiAssemblySharp 149 .query 148
+    ∧ 8 ≤ 4 * PhiAssemblySharp 149 .query 148 := by
+  have hv : (fun j => PhiStepP (PhiP 148) 148 .query
+        (Nat.pair 4 (Nat.pair j
+          (out0Val (.prec .query .query) (Nat.pair 4 j) 148))))
+      = fun _ => 1 := funext fun j => rfl
+  have hd : (fun j => EBSumOfC
+        (fun i => PhiAuxStep (PhiAux 148) 148 .query
+          (Nat.pair 4 (Nat.pair j i))) (Nat.sqrt 148))
+      = fun _ => Nat.sqrt 148 + 1 := by
+    funext j
+    have hi : (fun i => PhiAuxStep (PhiAux 148) 148 .query
+          (Nat.pair 4 (Nat.pair j i))) = fun _ => 1 :=
+      funext fun i => rfl
+    rw [hi, EBSumOfC_const]
+    ring
+  have hS : PhiAssemblySharp 149 .query 148
+      = 152 * (Nat.sqrt 149 + 3) := by
+    unfold PhiAssemblySharp PhiAssemblySharpSub
+    simp only [PhiAssemblyEnv, codeSize, rank]
+    norm_num
+  constructor
+  · rw [hv, hd, EBSumOfC_const, EBSumOfC_const]
+    omega
+  · rw [hS]
+    omega
+
+#print axioms prec_round_exists_guard_le
+#print axioms PhiStepP_prec_cg_sum_le_snd_mul_sharp_of_succ
+#print axioms PhiStepP_prec_cg_sum_le_double_sum_add_slack_of_succ
+#print axioms prec_cmp_CE1_slack_dominates_kernel
+
 #print axioms eval_empty_le_PhiAssembly
 #print axioms tmCost_empty_le_PhiAssembly
 
