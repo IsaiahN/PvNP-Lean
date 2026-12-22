@@ -80,10 +80,14 @@ sources and in SlotIIAtom, and a new file would only re-label them.
 
 Filename search over the clone at HEAD 4e305867 (`git ls-files`, pattern
 BoundedOracle) returns no file, and `git log --all --grep=BoundedOracle`
-returns no commit. The names OracleCallBound, BoundedOracleProgram and
-BoundedOracleReduction, with fields qcount, qlen, totalQlen and alen, were
-not located in the clone by filename; a full content grep over the clone
-timed out in this room and is not cited as evidence either way. Verdict for
+returns no commit. A content grep (`rg -l` for OracleCallBound,
+BoundedOracleProgram and BoundedOracleReduction over CslibFrontier and
+CslibFrontierTests, plus a BoundedOracle filename grep over all clone Lean
+files) completed in this room with no matches (empty output, exit 1). The
+names OracleCallBound, BoundedOracleProgram and
+BoundedOracleReduction, with fields qcount, qlen, totalQlen and alen, are
+therefore not present in the clone at this pin by content as well as by
+filename. Verdict for
 item 1a: NOT VERIFIED at clone HEAD 4e305867. No structure fields are quoted
 because none were opened. This is a pin-scoped budget fact (Fig 8 :40-42),
 not a claim that no such module exists anywhere.
