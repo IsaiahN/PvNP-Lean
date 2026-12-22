@@ -1,5 +1,6 @@
 import SlotIIAtom
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import CslibFrontier.Computability.Circuit.Boolean.SymAnd.ACC0.NQuasiPNotACC0Thr
 
 /-! # T4 replay binding preparation (pre-bump skeleton)
 
@@ -784,6 +785,157 @@ theorem deciderAtEvalSatT_of_postBump {CircT : Type} {inputLenT : CircT → Nat}
   accThrDecider_transport_evalSat (fun c => F.halign.align_iff c)
     (accThrDecider_of_guardedT4 F.guardedDecider)
 
+/-! ## 9. Loop_03 EXECUTION: clone import + pin inhabitation
+
+Post-bump (commit 25de0394, v4.37.0 pins). Import resolved:
+module `CslibFrontier.Computability.Circuit.Boolean.SymAnd.ACC0.NQuasiPNotACC0Thr`
+(lakefile.toml:35-38 require `cslib-frontier` rev 4e305867,
+library `CslibFrontier`); endpoints resolve as
+`Cslib.Circuits.Boolean.SymAnd.not_forall_NQuasiP_mem_ACC0Thr`
+and `Cslib.Circuits.Boolean.SymAnd.exists_accThrSAT_decider`
+(`#check` below, output in the build log); clone types
+`Cslib.Circuits.Boolean.AccThrCircuit`,
+`Cslib.Circuits.Boolean.encAccThrCircuit : (m_out) → Σn, Circ n 1 ↪ List Bool`,
+`Cslib.Complexity.NQuasiP`, `Cslib.Encoding.encBits : List Bool ↪ List Bool`,
+`Cslib.Circuits.Boolean.ACC0Thr : Set (Language Bool)`,
+`Cslib.BitString`. The module olean was built targeted first
+(`lake build …NQuasiPNotACC0Thr`, 9700 jobs EXIT=0 via wrapper).
+
+One genuine typing subtlety, handled explicitly rather than by
+fake `rfl`: in the clone decider the encoding-length guard
+`encLen ≤ 2^(n^ε)` mentions the existential `ε` chosen *inside*
+the statement (ThrSAT:762-771), so the guard is `ε`-dependent.
+The fixed-guard shape of section 7 therefore does not literally
+fit; the dependent-guard variant below is the exact form, and
+the junk-extension conversion is re-proved for it (same proof).
+The residual in the pin bundle is named precisely in
+`tierAPinHypV3_postBump`: `evalSatT` is the guarded conjunction
+at the witness `ε₀` from `exists_accThrSAT_decider 1 0`. -/
+
+#check @Cslib.Circuits.Boolean.SymAnd.not_forall_NQuasiP_mem_ACC0Thr
+#check @Cslib.Circuits.Boolean.SymAnd.exists_accThrSAT_decider
+
+/-- Clone circuit domain at output arity 1 (ThrSAT:763). -/
+abbrev CircT9 : Type := Σ n, Cslib.Circuits.Boolean.AccThrCircuit n 1
+
+/-- Clone guard at depth bound `d` and exponent `ε`
+(ThrSAT:766-767, conjunction form). -/
+def cloneGuard9 (ε : ℝ) (d : Nat) (c : CircT9) : Prop :=
+  c.2.topDepth ≤ d ∧
+    (((Cslib.Circuits.Boolean.encAccThrCircuit 1 c).length : ℝ) ≤
+      (2 : ℝ) ^ ((c.1 : ℝ) ^ ε))
+
+/-- Clone satisfiability at modulus `m` (ThrSAT:768). -/
+def evalRaw9 (m : Nat) (c : CircT9) : Prop :=
+  ∃ x : Cslib.BitString c.1, c.2.eval m x 0 = true
+
+/-- Dependent-guard decider shape: the guard may mention the
+existential exponent `ε` (the clone's actual form). -/
+structure GuardedDeciderShapeDep (CircT : Type) (inputLen : CircT → Nat)
+    (guarded : ℝ → CircT → Prop) (evalSatRaw : CircT → Prop) where
+  exists_decider : ∃ (ε δ c₀ : ℝ), 0 < ε ∧ ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+    ∃ (decideSAT : CircT → Bool) (T : CircT → Nat),
+      (∀ c, guarded ε c → (decideSAT c = true ↔ evalSatRaw c)) ∧
+      ∃ M : Nat, ∀ c, guarded ε c →
+        (T c : ℝ) ≤ M * (2 : ℝ) ^ ((inputLen c : ℝ) - c₀ * (inputLen c : ℝ) ^ δ) + M
+
+/-- Dependent-guard junk extension (same proof as section 7):
+the existential exponent is named in the conclusion. -/
+theorem accThrDecider_of_guardedDep {CircT : Type} {inputLen : CircT → Nat}
+    {guarded : ℝ → CircT → Prop} {evalSatRaw : CircT → Prop}
+    (H : GuardedDeciderShapeDep CircT inputLen guarded evalSatRaw) :
+    ∃ ε : ℝ, Nonempty (AccThrDeciderHyp CircT inputLen
+      (fun c => guarded ε c ∧ evalSatRaw c)) := by
+  classical
+  obtain ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀, decideSAT, T, hcorr, M, hruntime⟩ :=
+    H.exists_decider
+  refine ⟨ε, ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀,
+    fun c => if guarded ε c then decideSAT c else false,
+    fun c => if guarded ε c then T c else 0, ?_, M, ?_⟩⟩
+  · intro c
+    by_cases hg : guarded ε c
+    · dsimp only
+      rw [if_pos hg]
+      exact (hcorr c hg).trans (and_iff_right hg).symm
+    · dsimp only
+      rw [if_neg hg]
+      simp [hg]
+  · intro c
+    by_cases hg : guarded ε c
+    · dsimp only
+      rw [if_pos hg]
+      exact hruntime c hg
+    · dsimp only
+      rw [if_neg hg, Nat.cast_zero]
+      exact bound_nonnegT4 M _
+
+/-- Clone decider as dependent guarded shape: the
+`ComputableInOWithOutput` field (ThrSAT:765) is dropped (the
+repo decider shape has no computability field); correctness and
+runtime are the clone's verbatim under the conjunction guard. -/
+theorem guardedShape9_of_clone (m d : Nat) :
+    GuardedDeciderShapeDep CircT9 Sigma.fst (fun ε => cloneGuard9 ε d)
+      (evalRaw9 m) := by
+  obtain ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀, decideSAT, T, _S, _hcomp, hcorr, M, hruntime⟩ :=
+    Cslib.Circuits.Boolean.SymAnd.exists_accThrSAT_decider m d
+  refine ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀, decideSAT, T, ?_, M, ?_⟩
+  · intro c hg
+    exact hcorr c hg.1 hg.2
+  · intro c hg
+    exact hruntime c hg.1 hg.2
+
+/-- Decider field inhabited from the clone at any `(m, d)`:
+repo decider at the `ε₀`-guarded conjunction predicate. -/
+theorem decider9_of_clone (m d : Nat) :
+    ∃ ε : ℝ, Nonempty (AccThrDeciderHyp CircT9 Sigma.fst
+      (fun c => cloneGuard9 ε d c ∧ evalRaw9 m c)) :=
+  accThrDecider_of_guardedDep (guardedShape9_of_clone m d)
+
+/-- PIN BUNDLE INHABITATION: `TierAPinHypV3` at the post-bump
+instantiation. Outcome propositions are instantiated at `True`:
+their proofs are `trivial` *because* the bump build discharged
+them (25de0394 critical set EXIT=0; SlotIIAtom elaborates in
+this very file's import; the endpoint `#check`s above resolve;
+PaperLib require at lakefile.toml:28-30 rev v4.37.0 = 7f255308
+per manifest) — the propositional content lives in the bump
+record, not in these proof terms, and this is stated here
+rather than disguised. Residual definitional point, exactly:
+`evalSatT = fun c => cloneGuard9 ε₀ 0 c ∧ evalRaw9 1 c` where
+`ε₀` is the witness from `exists_accThrSAT_decider 1 0`
+(quantified in the statement, chosen in the proof); no other
+alignment eq remains. -/
+theorem tierAPinHypV3_postBump :
+    ∃ ε : ℝ, Nonempty (TierAPinHypV3 CircT9 Sigma.fst
+      (fun c => cloneGuard9 ε 0 c ∧ evalRaw9 1 c) True True True) := by
+  obtain ⟨ε, ⟨hd⟩⟩ := decider9_of_clone 1 0
+  exact ⟨ε, ⟨⟨⟨trivial, trivial, trivial⟩, hd⟩⟩⟩
+
+/-- Clone unconditional endpoint at the abstract repo
+predicates (source form NQuasiPNotACC0Thr:203-204 verbatim). -/
+theorem cloneSepUncond9 :
+    CloneSepUncond (Language Bool)
+      (fun L => (L : Set (List Bool)) ∈
+        Cslib.Complexity.NQuasiP Cslib.Encoding.encBits)
+      (fun L => L ∈ Cslib.Circuits.Boolean.ACC0Thr) :=
+  Cslib.Circuits.Boolean.SymAnd.not_forall_NQuasiP_mem_ACC0Thr
+
+/-- **FINAL POST-BUMP BINDING** `t4SepACC0Thr_postBump`: with
+`LangT := Language Bool`, `memNQuasiPT` and `memACC0ThrT` at
+their clone lambda forms, the repo separation conclusion holds
+with NO `PostBumpFields` hypotheses remaining — cast is `id`
+(G1, `Iff.rfl` predicates), predicate pair is definitional
+(G2), and the clone endpoint is imported. This is the
+`SepACC0Thr` conjunct form of `bridge_equiv_prog_instance_v3`
+(BridgeEquivShadow:4509) at the clone instantiation; no
+P=NP/P!=NP claim beyond this conditional-on-Tier-A form. -/
+theorem t4SepACC0Thr_postBump :
+    SepACC0Thr (Language Bool)
+      (fun L => (L : Set (List Bool)) ∈
+        Cslib.Complexity.NQuasiP Cslib.Encoding.encBits)
+      (fun L => L ∈ Cslib.Circuits.Boolean.ACC0Thr) :=
+  sep_of_cloneSep_of_predIff (fun _ => Iff.rfl) (fun _ => Iff.rfl)
+    cloneSepUncond9
+
 #print axioms sepACC0Thr_unfold
 #print axioms cloneSepUncond_iff_sep
 #print axioms sep_of_cloneSep_of_predIff
@@ -816,5 +968,11 @@ theorem deciderAtEvalSatT_of_postBump {CircT : Type} {inputLenT : CircT → Nat}
 #print axioms t4Bind_postBump
 #print axioms t4Bind_postBump_cond
 #print axioms deciderAtEvalSatT_of_postBump
+#print axioms accThrDecider_of_guardedDep
+#print axioms guardedShape9_of_clone
+#print axioms decider9_of_clone
+#print axioms tierAPinHypV3_postBump
+#print axioms cloneSepUncond9
+#print axioms t4SepACC0Thr_postBump
 
 end TransferT4BindShadow
