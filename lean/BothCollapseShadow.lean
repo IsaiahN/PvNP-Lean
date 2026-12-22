@@ -17841,6 +17841,264 @@ theorem Ψv4_precSatCode_lt : ∀ s, 2 ≤ s →
   rw [e]
   exact ⟨Ψv4_precSatCode_lt_altQ s hs, clockProd_precSatCode s⟩
 
+/-! ## Ψv4 prev-chain joint envelope + rfind visited
+envelope (loop_collapse_25)
+
+ZOOM (structural, successful-trajectory stratum):
+`EBprecG_le_sum` (kernel): EBprecG at snd m is at most
+`(m+1)*(Bf+Bg)` cf/cg level charges plus the prev sum
+`Σ_{j<m} prev (pair a j)` — the exact prev-chain
+decomposition (guarded cg ≤ Bg termwise). `EnvPrec Bf Bg F m`
+is the joint (fuel, snd) envelope: fuel F+1, snd m+1
+costs `(m+2)*(Bf+Bg) + Σ_{j≤m} EnvPrec .. F j` (prev at
+fuel F with smaller snd). `Ψv4_prec_le_EnvPrec` (kernel):
+uniform cf/cg budgets ∀F y bound every prec node by
+EnvPrec, by fuel induction (prev IH at fuel F, snd j).
+Closed form (kernel): `EnvPrec_le_pow`
+`EnvPrec Bf Bg F m ≤ 2^(2m+3)*(Bf+Bg)` — exponential in
+snd only, via the geometric prev sum
+`EBSumOfC_pow4_add_le`. Straight cf/cg corollary
+(kernel): `Ψv4_prec_straight_le_pow`.
+Rfind visited envelope (kernel): `Ψv4_rfind_le` —
+Ψv4 rfind' ≤ `(√F+1)*B` given EBT2 cf ≤ B at visited
+inputs `pair a (snd+k)`, k ≤ √F (banked
+`stopIdx_le_sqrt_rfind` + `EBSumOfC_le`); visited pair
+inputs satisfy `pair a j ≤ (a+j+1)^2` and components
+`a, j ≤ √B` when `pair a j ≤ B` (kernel lemmas below).
+NOT proved: recursion of budgets Bf/Bg for nested
+prec cf/cg from EnvPrec itself at clock scale, and
+EBT2 visited budgets B at clock scale. Minimum stays 7. -/
+
+theorem EBprecG_le_sum {U : OCode → Nat → Nat}
+    {prev : OCode → Nat → Nat} {F' : Nat} {cf cg : OCode} {a Bf Bg : Nat}
+    (hf : ∀ y, U cf y ≤ Bf) (hg : ∀ y, U cg y ≤ Bg) :
+    ∀ m, EBprecG U prev F' cf cg a m
+      ≤ (m + 1) * (Bf + Bg)
+        + EBSumOfC (fun j => prev (.prec cf cg) (Nat.pair a j)) (m - 1) := by
+  intro m
+  induction m with
+  | zero =>
+    show U cf a ≤ (0 + 1) * (Bf + Bg)
+      + EBSumOfC (fun j => prev (.prec cf cg) (Nat.pair a j)) 0
+    have h1 := hf a
+    omega
+  | succ m ih =>
+    cases m with
+    | zero =>
+      show U cf a
+          + (if Nat.pair a (Nat.pair 0
+                (out0Val (.prec cf cg) (Nat.pair a 0) (F' - 1))) ≤ F' - 1
+            then U cg (Nat.pair a (Nat.pair 0
+                (out0Val (.prec cf cg) (Nat.pair a 0) (F' - 1))))
+            else 0)
+          + prev (.prec cf cg) (Nat.pair a 0)
+          + U cf a
+        ≤ (0 + 1 + 1) * (Bf + Bg)
+          + EBSumOfC (fun j => prev (.prec cf cg) (Nat.pair a j)) 0
+      have h1 := hf a
+      have h2 : (if Nat.pair a (Nat.pair 0
+              (out0Val (.prec cf cg) (Nat.pair a 0) (F' - 1))) ≤ F' - 1
+            then U cg (Nat.pair a (Nat.pair 0
+                (out0Val (.prec cf cg) (Nat.pair a 0) (F' - 1))))
+            else 0) ≤ Bg := by
+        split_ifs
+        · exact hg _
+        · exact Nat.zero_le _
+      show U cf a
+          + (if Nat.pair a (Nat.pair 0
+                (out0Val (.prec cf cg) (Nat.pair a 0) (F' - 1))) ≤ F' - 1
+            then U cg (Nat.pair a (Nat.pair 0
+                (out0Val (.prec cf cg) (Nat.pair a 0) (F' - 1))))
+            else 0)
+          + prev (.prec cf cg) (Nat.pair a 0)
+          + U cf a
+        ≤ (0 + 1 + 1) * (Bf + Bg) + prev (.prec cf cg) (Nat.pair a 0)
+      omega
+    | succ m =>
+      show U cf a
+          + (if Nat.pair a (Nat.pair (m + 1)
+                (out0Val (.prec cf cg) (Nat.pair a (m + 1)) (F' - 1))) ≤ F' - 1
+            then U cg (Nat.pair a (Nat.pair (m + 1)
+                (out0Val (.prec cf cg) (Nat.pair a (m + 1)) (F' - 1))))
+            else 0)
+          + prev (.prec cf cg) (Nat.pair a (m + 1))
+          + EBprecG U prev F' cf cg a (m + 1)
+        ≤ (m + 1 + 1 + 1) * (Bf + Bg)
+          + EBSumOfC (fun j => prev (.prec cf cg) (Nat.pair a j))
+              (m + 1 + 1 - 1)
+      have h1 := hf a
+      have h2 : (if Nat.pair a (Nat.pair (m + 1)
+              (out0Val (.prec cf cg) (Nat.pair a (m + 1)) (F' - 1))) ≤ F' - 1
+            then U cg (Nat.pair a (Nat.pair (m + 1)
+                (out0Val (.prec cf cg) (Nat.pair a (m + 1)) (F' - 1))))
+            else 0) ≤ Bg := by
+        split_ifs
+        · exact hg _
+        · exact Nat.zero_le _
+      rw [show m + 1 + 1 - 1 = m + 1 by omega]
+      rw [show m + 1 - 1 = m by omega] at ih
+      have hsplit : EBSumOfC
+            (fun j => prev (.prec cf cg) (Nat.pair a j)) (m + 1)
+          = EBSumOfC (fun j => prev (.prec cf cg) (Nat.pair a j)) m
+            + prev (.prec cf cg) (Nat.pair a (m + 1)) := rfl
+      rw [hsplit]
+      have hcoef : (m + 1 + 1 + 1) * (Bf + Bg)
+          = (m + 1 + 1) * (Bf + Bg) + (Bf + Bg) := by ring
+      rw [hcoef]
+      omega
+
+/-- Joint (fuel, snd) prec envelope: prev term at
+fuel F with snd j < m (fuel and snd both decrease
+along the prev chain). -/
+def EnvPrec (Bf Bg : Nat) : Nat → Nat → Nat
+  | 0, _ => 0
+  | _, 0 => Bf
+  | F + 1, m + 1 => (m + 2) * (Bf + Bg)
+      + EBSumOfC (fun j => EnvPrec Bf Bg F j) m
+
+theorem EBSumOfC_pow4_add_le : ∀ (m U : Nat),
+    EBSumOfC (fun j => 2 ^ (2 * j + 3) * U) m + (m + 2) * U
+      ≤ 2 ^ (2 * m + 5) * U := by
+  intro m U
+  induction m with
+  | zero =>
+    show 2 ^ (2 * 0 + 3) * U + (0 + 2) * U ≤ 2 ^ (2 * 0 + 5) * U
+    show (8 : Nat) * U + 2 * U ≤ 32 * U
+    omega
+  | succ m ih =>
+    have hsplit : EBSumOfC (fun j => 2 ^ (2 * j + 3) * U) (m + 1)
+        = EBSumOfC (fun j => 2 ^ (2 * j + 3) * U) m
+          + 2 ^ (2 * m + 5) * U := rfl
+    have hmU : (m + 2) * U ≤ 2 ^ (2 * m + 5) * U :=
+      Nat.mul_le_mul_right U
+        (le_trans (Nat.le_of_lt Nat.lt_two_pow_self)
+          (Nat.pow_le_pow_right (by norm_num) (by omega)))
+    have hU2 : U ≤ (m + 2) * U :=
+      Nat.le_mul_of_pos_left U (by omega)
+    have e5 : (2 : Nat) ^ (2 * (m + 1) + 5) = 4 * 2 ^ (2 * m + 5) := by
+      rw [show 2 * (m + 1) + 5 = (2 * m + 5) + 2 by ring, pow_add]
+      norm_num
+      ring
+    have h3 : (m + 1 + 2) * U = (m + 2) * U + U := by ring
+    rw [hsplit, e5, h3]
+    have h4 : (4 * 2 ^ (2 * m + 5)) * U = 4 * (2 ^ (2 * m + 5) * U) := by ring
+    rw [h4]
+    omega
+
+theorem EnvPrec_le_pow : ∀ (Bf Bg F m : Nat),
+    EnvPrec Bf Bg F m ≤ 2 ^ (2 * m + 3) * (Bf + Bg) := by
+  intro Bf Bg F
+  induction F with
+  | zero =>
+    intro m
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro m
+    cases m with
+    | zero =>
+      show Bf ≤ 8 * (Bf + Bg)
+      omega
+    | succ m =>
+      have hsum : EBSumOfC (fun j => EnvPrec Bf Bg F j) m
+          ≤ EBSumOfC (fun j => 2 ^ (2 * j + 3) * (Bf + Bg)) m :=
+        EBSumOfC_mono_f (fun j => ihF j) m
+      have hpow := EBSumOfC_pow4_add_le m (Bf + Bg)
+      show (m + 2) * (Bf + Bg)
+          + EBSumOfC (fun j => EnvPrec Bf Bg F j) m
+        ≤ 2 ^ (2 * m + 5) * (Bf + Bg)
+      omega
+
+theorem Ψv4_prec_le_EnvPrec {cf cg : OCode} {Bf Bg : Nat}
+    (hf : ∀ F y, Ψv4 F cf y ≤ Bf) (hg : ∀ F y, Ψv4 F cg y ≤ Bg) :
+    ∀ (F a m : Nat), Ψv4 F (.prec cf cg) (Nat.pair a m)
+      ≤ EnvPrec Bf Bg F m := by
+  intro F
+  induction F with
+  | zero =>
+    intro a m
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro a m
+    cases m with
+    | zero =>
+      rw [Ψv4_prec_snd0_succ]
+      show Ψv4 (F + 1) cf a ≤ Bf
+      exact hf (F + 1) a
+    | succ m =>
+      have hun1 : (Nat.pair a (m + 1)).unpair.1 = a := by
+        rw [Nat.unpair_pair]
+      have hun2 : (Nat.pair a (m + 1)).unpair.2 = m + 1 := by
+        rw [Nat.unpair_pair]
+      rw [Ψv4_prec_aux, hun1, hun2]
+      have hf' : ∀ y, Ψv4aux (Ψv4 F) (F + 1)
+          (codeSize cf + codeSize cg) cf y ≤ Bf := by
+        intro y
+        rw [Ψv4aux_eq F _ _ _ (by omega)]
+        exact hf (F + 1) y
+      have hg' : ∀ y, Ψv4aux (Ψv4 F) (F + 1)
+          (codeSize cf + codeSize cg) cg y ≤ Bg := by
+        intro y
+        rw [Ψv4aux_eq F _ _ _ (by omega)]
+        exact hg (F + 1) y
+      refine le_trans (EBprecG_le_sum hf' hg' (m + 1)) ?_
+      show (m + 2) * (Bf + Bg)
+          + EBSumOfC (fun j => Ψv4 F (.prec cf cg) (Nat.pair a j)) m
+        ≤ (m + 2) * (Bf + Bg)
+          + EBSumOfC (fun j => EnvPrec Bf Bg F j) m
+      exact Nat.add_le_add_left (EBSumOfC_mono_f (fun j => ihF a j) m) _
+
+theorem Ψv4_prec_straight_le_pow {cf cg : OCode}
+    (hcf : straightB cf = true) (hcg : straightB cg = true)
+    (F a m : Nat) :
+    Ψv4 F (.prec cf cg) (Nat.pair a m)
+      ≤ 2 ^ (2 * m + 3) * (codeSize cf + codeSize cg) :=
+  le_trans
+    (Ψv4_prec_le_EnvPrec (fun F y => Ψv4_straight_le F cf y hcf)
+      (fun F y => Ψv4_straight_le F cg y hcg) F a m)
+    (EnvPrec_le_pow _ _ F m)
+
+theorem Ψv4_tpCode_le : ∀ (F t x : Nat), Ψv4 F (tpCode t) x ≤ 2 * t + 1 := by
+  intro F t x
+  have hh := Ψv4_straight_le F (tpCode t) x (straightB_tpCode t)
+  rwa [codeSize_tpCode] at hh
+
+theorem fst_le_sqrt_of_pair_le {a m B : Nat} (h : Nat.pair a m ≤ B) :
+    a ≤ Nat.sqrt B :=
+  Nat.le_sqrt.mpr (le_trans (sq_le_pair_left a m) h)
+
+theorem snd_le_sqrt_of_pair_le {a m B : Nat} (h : Nat.pair a m ≤ B) :
+    m ≤ Nat.sqrt B :=
+  Nat.le_sqrt.mpr (le_trans (sq_le_pair_right a m) h)
+
+theorem pair_le_sq_add (a j : Nat) : Nat.pair a j ≤ (a + j + 1) ^ 2 := by
+  rw [pair_eq_local, pow_two]
+  split_ifs with h
+  · have hexp : (a + j + 1) * (a + j + 1)
+        = j * j + (a * a + 2 * a * j + 2 * a + 2 * j + 1) := by ring
+    rw [hexp]
+    omega
+  · have hexp : (a + j + 1) * (a + j + 1)
+        = a * a + (j * j + 2 * a * j + 2 * a + 2 * j + 1) := by ring
+    rw [hexp]
+    omega
+
+/-- Rfind visited envelope (kernel): Ψv4 rfind' cost
+≤ `(√F+1)*B` whenever EBT2 cf ≤ B at all visited
+inputs `pair a (snd+k)`, k ≤ √F (stopIdx bound). -/
+theorem Ψv4_rfind_le (cf : OCode) (F x B : Nat)
+    (hB : ∀ k, k ≤ Nat.sqrt F →
+      EBT2 F cf (Nat.pair x.unpair.1 (x.unpair.2 + k)) ≤ B) :
+    Ψv4 F (.rfind' cf) x ≤ (Nat.sqrt F + 1) * B := by
+  cases F with
+  | zero => exact Nat.zero_le _
+  | succ F =>
+    rw [Ψv4_rfind_eq]
+    refine le_trans (EBSumOfC_le (M := B) ?_) ?_
+    · intro z hz
+      exact hB z (le_trans hz (stopIdx_le_sqrt_rfind cf x (F + 1)))
+    · exact Nat.mul_le_mul_right B
+        (by have hh := stopIdx_le_sqrt_rfind cf x (F + 1); omega)
+
 #print axioms eval_empty_le_Ψv3_aux
 #print axioms tmCost_le_Ψv3
 #print axioms Ψv3_straight_le
@@ -17878,6 +18136,13 @@ theorem Ψv4_precSatCode_lt : ∀ s, 2 ≤ s →
 #print axioms tmCost_le_Ψv4
 #print axioms Ψv4_precSatCode_lt_altQ
 #print axioms Ψv4_precSatCode_lt
+#print axioms EBprecG_le_sum
+#print axioms EBSumOfC_pow4_add_le
+#print axioms EnvPrec_le_pow
+#print axioms Ψv4_prec_le_EnvPrec
+#print axioms Ψv4_prec_straight_le_pow
+#print axioms Ψv4_tpCode_le
+#print axioms Ψv4_rfind_le
 
 end BothCollapseShadow
 
