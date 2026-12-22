@@ -15197,6 +15197,603 @@ theorem altQ_Φsharp_cross_odd : ∀ s, 2 ≤ s →
 
 
 
+
+/-! ## EBsharp: cf-once-per-level prec (loop_collapse_21)
+
+EBprec charges cf ONCE per snd level (coefficient 1 in
+the aux recursion at each level, total m+1 copies across
+the snd chain — matching OEvalnQ prec semantics, which
+re-evaluates cf a at every recursion level,
+SlotIIAtom:533-540), cg once per round at actual
+out0Val rounds, prev (fuel-(F) prec) once per level.
+Contrast Ψv2prec (loop_19): coefficient (m+2) at EACH
+level, i.e. (m+1)(m+2)/2 cf copies unfolded — quadratic
+inflation. Size-accounting invariant (kernel
+`EBprec_le_linear` below): at snd level m, cf copies
+≤ m+1, cg rounds ≤ m, prev terms ≤ m; total linear in m
+with unit coefficients, no per-level (√F+2) multiplier
+on cf. The literal cf-once-TOTAL reading (cf charged
+once for the whole prec node) is UNSOUND: kernel/native
+counterexample `EBonce_not_sound` below (prec query zero
+at pair 1 2, actual tmCost 2 > once-form 1; disclosed
+native_decide). Soundness: tmCost ≤ EBT3 (loop_15) ≤
+EBsharp (kernel `EBT3_le_EBsharp` below, prec case by
+snd induction `EBT3prec_le_EBprec`). Comparison:
+EBsharp bound-form still crosses altQ on satCode at
+odd d≥5 (kernel `EBsharp_satCode_ge`: linear-in-snd
+lower bound (m+1) ≤ EBprec at tower snd, which still
+dominates altQ), while actuals stay GAP-side
+(satCode actual 0 loop_19; straight ≤ altQ kernel
+below). GAP-PERSISTS for EBsharp is therefore false as
+a bound; saturation remains unattained; minimum
+stays 7. Remaining exact term: comp unclamped
+out0Val tower inputs (cf charged at guard-failing
+visited inputs) + prev-per-level sum. -/
+
+def EBprec (U : OCode → Nat → Nat) (prev : OCode → Nat → Nat)
+    (F : Nat) (cf cg : OCode) (a : Nat) : Nat → Nat
+  | 0 => U cf a
+  | m + 1 => U cf a
+      + U cg (Nat.pair a (Nat.pair m
+          (out0Val (.prec cf cg) (Nat.pair a m) (F - 1))))
+      + prev (.prec cf cg) (Nat.pair a m)
+      + EBprec U prev F cf cg a m
+
+theorem EBprec_congr {U1 U2 : OCode → Nat → Nat}
+    (prev : OCode → Nat → Nat) (F : Nat) (cf cg : OCode) (a : Nat)
+    (hf : ∀ y, U1 cf y = U2 cf y) (hg : ∀ y, U1 cg y = U2 cg y) :
+    ∀ m, EBprec U1 prev F cf cg a m = EBprec U2 prev F cf cg a m := by
+  intro m
+  induction m with
+  | zero => exact hf a
+  | succ m ih =>
+    show U1 cf a
+        + U1 cg (Nat.pair a (Nat.pair m
+            (out0Val (.prec cf cg) (Nat.pair a m) (F - 1))))
+        + prev (.prec cf cg) (Nat.pair a m)
+        + EBprec U1 prev F cf cg a m
+      = U2 cf a
+        + U2 cg (Nat.pair a (Nat.pair m
+            (out0Val (.prec cf cg) (Nat.pair a m) (F - 1))))
+        + prev (.prec cf cg) (Nat.pair a m)
+        + EBprec U2 prev F cf cg a m
+    rw [hf a, hg _, ih]
+
+/-- Size-accounting invariant (kernel): EBprec at snd
+level `m` is at most `(m+1)` copies of the per-level
+unit budget `Bf+Bg+Bp` — cf coefficient 1 per level. -/
+theorem EBprec_le_linear {U : OCode → Nat → Nat}
+    {prev : OCode → Nat → Nat} {F : Nat} {cf cg : OCode} {a Bf Bg Bp : Nat}
+    (hf : ∀ y, U cf y ≤ Bf) (hg : ∀ y, U cg y ≤ Bg)
+    (hp : ∀ y, prev (.prec cf cg) y ≤ Bp) :
+    ∀ m, EBprec U prev F cf cg a m ≤ (m + 1) * (Bf + Bg + Bp) := by
+  intro m
+  induction m with
+  | zero =>
+    show U cf a ≤ (0 + 1) * (Bf + Bg + Bp)
+    have h := hf a
+    omega
+  | succ m ih =>
+    show U cf a
+        + U cg (Nat.pair a (Nat.pair m
+            (out0Val (.prec cf cg) (Nat.pair a m) (F - 1))))
+        + prev (.prec cf cg) (Nat.pair a m)
+        + EBprec U prev F cf cg a m
+      ≤ (m + 1 + 1) * (Bf + Bg + Bp)
+    have h1 := hf a
+    have h2 := hg (Nat.pair a (Nat.pair m
+      (out0Val (.prec cf cg) (Nat.pair a m) (F - 1))))
+    have h3 := hp (Nat.pair a m)
+    have hstep : (m + 1 + 1) * (Bf + Bg + Bp)
+        = (Bf + Bg + Bp) + (m + 1) * (Bf + Bg + Bp) := by ring
+    omega
+
+def EBsharpaux (prev : OCode → Nat → Nat) (F : Nat) : Nat → OCode → Nat → Nat
+  | 0, _, _ => 0
+  | _, .zero, _ => 0
+  | _, .succ, _ => 0
+  | _, .left, _ => 0
+  | _, .right, _ => 0
+  | _, .query, _ => 1
+  | d + 1, .pair cf cg, x =>
+      EBsharpaux prev F d cf x + EBsharpaux prev F d cg x
+  | d + 1, .comp cf cg, x =>
+      EBsharpaux prev F d cg x + EBsharpaux prev F d cf (out0Val cg x F)
+  | d + 1, .prec cf cg, x =>
+      EBprec (EBsharpaux prev F d) prev F cf cg x.unpair.1 x.unpair.2
+  | d + 1, .rfind' cf, x => EBSumOfC
+      (fun k => EBT2 F cf (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+      (stopIdx cf x F)
+
+def EBsharp : Nat → OCode → Nat → Nat
+  | 0, _, _ => 0
+  | F + 1, c, x => EBsharpaux (EBsharp F) (F + 1) (codeSize c) c x
+
+theorem EBsharpaux_irrel (prev : OCode → Nat → Nat) (F : Nat) :
+    ∀ (d e : Nat) (c : OCode) (x : Nat),
+      codeSize c ≤ d → codeSize c ≤ e →
+      EBsharpaux prev F d c x = EBsharpaux prev F e c x := by
+  intro d
+  induction d with
+  | zero =>
+    intro e c x hd _
+    have := codeSize_pos c
+    omega
+  | succ d ih =>
+    intro e c x hd he
+    cases e with
+    | zero =>
+      have := codeSize_pos c
+      omega
+    | succ e =>
+      cases c with
+      | zero => rfl
+      | succ => rfl
+      | left => rfl
+      | right => rfl
+      | query => rfl
+      | pair cf cg =>
+        show EBsharpaux prev F d cf x + EBsharpaux prev F d cg x
+          = EBsharpaux prev F e cf x + EBsharpaux prev F e cg x
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        have hcge : codeSize cg ≤ e := by simp only [codeSize] at he; omega
+        rw [ih e cf x hcf hcfe, ih e cg x hcg hcge]
+      | comp cf cg =>
+        show EBsharpaux prev F d cg x + EBsharpaux prev F d cf (out0Val cg x F)
+          = EBsharpaux prev F e cg x + EBsharpaux prev F e cf (out0Val cg x F)
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        have hcge : codeSize cg ≤ e := by simp only [codeSize] at he; omega
+        rw [ih e cg x hcg hcge, ih e cf _ hcf hcfe]
+      | prec cf cg =>
+        show EBprec (EBsharpaux prev F d) prev F cf cg x.unpair.1 x.unpair.2
+          = EBprec (EBsharpaux prev F e) prev F cf cg x.unpair.1 x.unpair.2
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        have hcge : codeSize cg ≤ e := by simp only [codeSize] at he; omega
+        exact EBprec_congr prev F cf cg x.unpair.1
+          (fun y => ih e cf y hcf hcfe) (fun y => ih e cg y hcg hcge) x.unpair.2
+      | rfind' cf => rfl
+
+theorem EBsharpaux_eq (F d : Nat) (c : OCode) (x : Nat) (h : codeSize c ≤ d) :
+    EBsharpaux (EBsharp F) (F + 1) d c x = EBsharp (F + 1) c x :=
+  EBsharpaux_irrel (EBsharp F) (F + 1) d (codeSize c) c x h (Nat.le_refl _)
+
+theorem EBsharp_succ (F : Nat) (c : OCode) (x : Nat) :
+    EBsharp (F + 1) c x
+      = EBsharpaux (EBsharp F) (F + 1) (codeSize c) c x := rfl
+
+theorem EBsharp_pair_eq (cf cg : OCode) (F x : Nat) :
+    EBsharp (F + 1) (.pair cf cg) x = EBsharp (F + 1) cf x + EBsharp (F + 1) cg x := by
+  have h1 : EBsharp (F + 1) (.pair cf cg) x
+      = EBsharpaux (EBsharp F) (F + 1) (codeSize cf + codeSize cg + 1) (.pair cf cg) x :=
+    (EBsharpaux_eq F _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  show EBsharpaux (EBsharp F) (F + 1) (codeSize cf + codeSize cg) cf x
+      + EBsharpaux (EBsharp F) (F + 1) (codeSize cf + codeSize cg) cg x = _
+  rw [EBsharpaux_eq F _ _ _ (by omega), EBsharpaux_eq F _ _ _ (by omega)]
+
+theorem EBsharp_comp_eq (cf cg : OCode) (F x : Nat) :
+    EBsharp (F + 1) (.comp cf cg) x
+      = EBsharp (F + 1) cg x + EBsharp (F + 1) cf (out0Val cg x (F + 1)) := by
+  have h1 : EBsharp (F + 1) (.comp cf cg) x
+      = EBsharpaux (EBsharp F) (F + 1) (codeSize cf + codeSize cg + 1) (.comp cf cg) x :=
+    (EBsharpaux_eq F _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  show EBsharpaux (EBsharp F) (F + 1) (codeSize cf + codeSize cg) cg x
+      + EBsharpaux (EBsharp F) (F + 1) (codeSize cf + codeSize cg) cf (out0Val cg x (F + 1)) = _
+  rw [EBsharpaux_eq F _ _ _ (by omega), EBsharpaux_eq F _ _ _ (by omega)]
+
+theorem EBsharp_rfind_eq (cf : OCode) (F x : Nat) :
+    EBsharp (F + 1) (.rfind' cf) x = EBSumOfC
+      (fun k => EBT2 (F + 1) cf (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+      (stopIdx cf x (F + 1)) := by
+  have h1 : EBsharp (F + 1) (.rfind' cf) x
+      = EBsharpaux (EBsharp F) (F + 1) (codeSize cf + 1) (.rfind' cf) x :=
+    (EBsharpaux_eq F _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  rfl
+
+theorem EBsharp_prec_aux (cf cg : OCode) (F x : Nat) :
+    EBsharp (F + 1) (.prec cf cg) x
+      = EBprec (EBsharpaux (EBsharp F) (F + 1) (codeSize cf + codeSize cg))
+          (EBsharp F) (F + 1) cf cg x.unpair.1 x.unpair.2 := by
+  have h1 : EBsharp (F + 1) (.prec cf cg) x
+      = EBsharpaux (EBsharp F) (F + 1) (codeSize cf + codeSize cg + 1) (.prec cf cg) x :=
+    (EBsharpaux_eq F _ _ _ (by simp only [codeSize]; omega)).symm
+  rw [h1]
+  rfl
+
+theorem EBsharp_query_succ : ∀ (F x : Nat), EBsharp (F + 1) .query x = 1 :=
+  fun F x => rfl
+
+theorem EBsharp_zero_leaf_succ : ∀ (F x : Nat), EBsharp (F + 1) .zero x = 0 :=
+  fun F x => rfl
+
+theorem EBsharp_succ_leaf_succ : ∀ (F x : Nat), EBsharp (F + 1) .succ x = 0 :=
+  fun F x => rfl
+
+theorem EBsharp_left_right_zero : ∀ (F x : Nat),
+    EBsharp (F + 1) .left x = 0 ∧ EBsharp (F + 1) .right x = 0 :=
+  fun F x => ⟨rfl, rfl⟩
+
+/-- Prec snd induction (kernel): EBT3Step prec form at
+snd `m` is ≤ EBprec (cf once per level, cg rounds at
+actual out0Val, prev per level). -/
+theorem EBT3prec_le_EBprec {U : OCode → Nat → Nat}
+    {prevE prevS : OCode → Nat → Nat} {F : Nat} (cf cg : OCode) (a : Nat)
+    (hcf : ∀ y, EBT3Step prevE F cf y ≤ U cf y)
+    (hcg : ∀ y, EBT3Step prevE F cg y ≤ U cg y)
+    (hprev : ∀ y, prevE (.prec cf cg) y ≤ prevS (.prec cf cg) y) :
+    ∀ m, (if m = 0 then EBT3Step prevE F cf a
+        else (m + 1) * EBT3Step prevE F cf a
+          + EBSumOfC (fun j => EBT3Step prevE F cg
+              (Nat.pair a (Nat.pair j
+                (out0Val (.prec cf cg) (Nat.pair a j) F)))) (m - 1)
+          + prevE (.prec cf cg) (Nat.pair a (m - 1)))
+      ≤ EBprec U prevS (F + 1) cf cg a m := by
+  intro m
+  induction m with
+  | zero =>
+    rw [if_pos rfl]
+    exact hcf a
+  | succ m ih =>
+    cases m with
+    | zero =>
+      rw [if_neg (by omega : ¬ ((0 + 1 : Nat) = 0))]
+      have h1 := hcf a
+      have h2 := hcg (Nat.pair a (Nat.pair 0
+        (out0Val (.prec cf cg) (Nat.pair a 0) F)))
+      have h3 := hprev (Nat.pair a 0)
+      rw [if_pos rfl] at ih
+      have hih : EBT3Step prevE F cf a
+          ≤ EBprec U prevS (F + 1) cf cg a 0 := ih
+      show (0 + 1 + 1) * EBT3Step prevE F cf a
+          + EBSumOfC (fun j => EBT3Step prevE F cg
+              (Nat.pair a (Nat.pair j
+                (out0Val (.prec cf cg) (Nat.pair a j) F)))) 0
+          + prevE (.prec cf cg) (Nat.pair a 0)
+        ≤ U cf a
+          + U cg (Nat.pair a (Nat.pair 0
+              (out0Val (.prec cf cg) (Nat.pair a 0) ((F + 1) - 1))))
+          + prevS (.prec cf cg) (Nat.pair a 0)
+          + EBprec U prevS (F + 1) cf cg a 0
+      have hsum0 : EBSumOfC (fun j => EBT3Step prevE F cg
+            (Nat.pair a (Nat.pair j
+              (out0Val (.prec cf cg) (Nat.pair a j) F)))) 0
+          = EBT3Step prevE F cg (Nat.pair a (Nat.pair 0
+              (out0Val (.prec cf cg) (Nat.pair a 0) F))) := rfl
+      rw [hsum0]
+      have hF1 : (F + 1) - 1 = F := by omega
+      rw [hF1]
+      omega
+    | succ m =>
+      rw [if_neg (by omega : ¬ ((m + 1 + 1 : Nat) = 0))]
+      have h1 := hcf a
+      have h2 := hcg (Nat.pair a (Nat.pair (m + 1)
+        (out0Val (.prec cf cg) (Nat.pair a (m + 1)) F)))
+      have h3 := hprev (Nat.pair a (m + 1))
+      have hih : (m + 1 + 1) * EBT3Step prevE F cf a
+          + EBSumOfC (fun j => EBT3Step prevE F cg
+              (Nat.pair a (Nat.pair j
+                (out0Val (.prec cf cg) (Nat.pair a j) F)))) (m + 1 - 1)
+          + prevE (.prec cf cg) (Nat.pair a (m + 1 - 1))
+        ≤ EBprec U prevS (F + 1) cf cg a (m + 1) := by
+        have hh := ih
+        rw [if_neg (by omega : ¬ ((m + 1 : Nat) = 0))] at hh
+        exact hh
+      show (m + 1 + 1 + 1) * EBT3Step prevE F cf a
+          + EBSumOfC (fun j => EBT3Step prevE F cg
+              (Nat.pair a (Nat.pair j
+                (out0Val (.prec cf cg) (Nat.pair a j) F)))) (m + 1 + 1 - 1)
+          + prevE (.prec cf cg) (Nat.pair a (m + 1 + 1 - 1))
+        ≤ U cf a
+          + U cg (Nat.pair a (Nat.pair (m + 1)
+              (out0Val (.prec cf cg) (Nat.pair a (m + 1)) ((F + 1) - 1))))
+          + prevS (.prec cf cg) (Nat.pair a (m + 1))
+          + EBprec U prevS (F + 1) cf cg a (m + 1)
+      have hF1 : (F + 1) - 1 = F := by omega
+      rw [hF1]
+      have hsplit : EBSumOfC (fun j => EBT3Step prevE F cg
+            (Nat.pair a (Nat.pair j
+              (out0Val (.prec cf cg) (Nat.pair a j) F)))) (m + 1 + 1 - 1)
+          = EBSumOfC (fun j => EBT3Step prevE F cg
+              (Nat.pair a (Nat.pair j
+                (out0Val (.prec cf cg) (Nat.pair a j) F)))) (m + 1 - 1)
+            + EBT3Step prevE F cg (Nat.pair a (Nat.pair (m + 1)
+                (out0Val (.prec cf cg) (Nat.pair a (m + 1)) F))) := rfl
+      rw [hsplit]
+      have hmul : (m + 1 + 1 + 1) * EBT3Step prevE F cf a
+          = EBT3Step prevE F cf a + (m + 1 + 1) * EBT3Step prevE F cf a := by ring
+      rw [hmul]
+      have e1 : m + 1 + 1 - 1 = m + 1 := by omega
+      have e2 : m + 1 - 1 = m := by omega
+      rw [e1] 
+      omega
+
+/-- EBT3 ≤ EBsharp for all fuels/codes/inputs (kernel):
+pair/comp/rfind by code IH (comp at actual out0Val,
+rfind' equality), prec by snd induction
+`EBT3prec_le_EBprec`. -/
+theorem EBT3_le_EBsharp : ∀ (F : Nat) (c : OCode) (x : Nat),
+    EBT3 F c x ≤ EBsharp F c x := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x
+      rw [EBT3_succ, (EBT3Step_leaf (EBT3 F) F x).1, EBsharp_zero_leaf_succ]
+    | succ =>
+      intro x
+      rw [EBT3_succ, (EBT3Step_leaf (EBT3 F) F x).2.1, EBsharp_succ_leaf_succ]
+    | left =>
+      intro x
+      rw [EBT3_succ, (EBT3Step_leaf (EBT3 F) F x).2.2.1]
+      show (0 : Nat) ≤ EBsharp (F + 1) .left x
+      exact Nat.zero_le _
+    | right =>
+      intro x
+      rw [EBT3_succ, (EBT3Step_leaf (EBT3 F) F x).2.2.2.1]
+      show (0 : Nat) ≤ EBsharp (F + 1) .right x
+      exact Nat.zero_le _
+    | query =>
+      intro x
+      rw [EBT3_succ, (EBT3Step_leaf (EBT3 F) F x).2.2.2.2, EBsharp_query_succ]
+    | pair cf cg ihf ihg =>
+      intro x
+      rw [EBT3_succ, EBT3Step_pair, EBsharp_pair_eq]
+      exact Nat.add_le_add (ihf x) (ihg x)
+    | comp cf cg ihf ihg =>
+      intro x
+      rw [EBT3_succ, EBT3Step_comp, EBsharp_comp_eq]
+      exact Nat.add_le_add (ihg x) (ihf _)
+    | prec cf cg ihf ihg =>
+      intro x
+      rw [EBT3_succ, EBT3Step_prec, EBsharp_prec_aux]
+      have hcf : ∀ y, EBT3Step (EBT3 F) F cf y
+          ≤ EBsharpaux (EBsharp F) (F + 1) (codeSize cf + codeSize cg) cf y := by
+        intro y
+        rw [EBsharpaux_eq F _ _ _ (by omega)]
+        exact ihf y
+      have hcg : ∀ y, EBT3Step (EBT3 F) F cg y
+          ≤ EBsharpaux (EBsharp F) (F + 1) (codeSize cf + codeSize cg) cg y := by
+        intro y
+        rw [EBsharpaux_eq F _ _ _ (by omega)]
+        exact ihg y
+      exact EBT3prec_le_EBprec cf cg x.unpair.1 hcf hcg
+        (fun y => ihF (.prec cf cg) y) x.unpair.2
+    | rfind' cf _ =>
+      intro x
+      rw [EBT3_succ, EBT3Step_rfind, EBsharp_rfind_eq]
+
+/-- Sharp soundness (kernel): tmCost ≤ EBT3 (loop_15)
+≤ EBsharp. Failure case 0 as before. -/
+theorem tmCost_le_EBsharp : ∀ (c : OCode) (F x : Nat),
+    (tmCost (fun _ => false) F c x).2 ≤ EBsharp F c x :=
+  fun c F x => le_trans (tmCost_empty_le_EBT3 F c x) (EBT3_le_EBsharp F c x)
+
+/-- Literal cf-once-TOTAL prec form (for refutation):
+cf charged once for the whole prec node. -/
+def EBprecOnce (U : OCode → Nat → Nat) (prev : OCode → Nat → Nat)
+    (F : Nat) (cf cg : OCode) (a : Nat) : Nat → Nat
+  | 0 => U cf a
+  | m + 1 => U cg (Nat.pair a (Nat.pair m
+        (out0Val (.prec cf cg) (Nat.pair a m) (F - 1))))
+      + EBprecOnce U prev F cf cg a m
+
+def EBonceaux (prev : OCode → Nat → Nat) (F : Nat) : Nat → OCode → Nat → Nat
+  | 0, _, _ => 0
+  | _, .zero, _ => 0
+  | _, .succ, _ => 0
+  | _, .left, _ => 0
+  | _, .right, _ => 0
+  | _, .query, _ => 1
+  | d + 1, .pair cf cg, x =>
+      EBonceaux prev F d cf x + EBonceaux prev F d cg x
+  | d + 1, .comp cf cg, x =>
+      EBonceaux prev F d cg x + EBonceaux prev F d cf (out0Val cg x F)
+  | d + 1, .prec cf cg, x =>
+      EBprecOnce (EBonceaux prev F d) prev F cf cg x.unpair.1 x.unpair.2
+  | d + 1, .rfind' cf, x => EBSumOfC
+      (fun k => EBT2 F cf (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+      (stopIdx cf x F)
+
+def EBonce : Nat → OCode → Nat → Nat
+  | 0, _, _ => 0
+  | F + 1, c, x => EBonceaux (EBonce F) (F + 1) (codeSize c) c x
+
+/-- Literal cf-once-total is UNSOUND (native_decide
+instance, disclosed): actual tmCost of prec query zero
+at pair 1 2, fuel 10, is 3 (cf evaluated at the
+snd=2, snd=1 levels and the recursive snd=0 level),
+while the once-total form charges 1. Hence cf must be charged
+once PER LEVEL (EBprec), not once total. -/
+theorem EBonce_not_sound : ¬ ∀ (F : Nat) (c : OCode) (x : Nat),
+    (tmCost (fun _ => false) F c x).2 ≤ EBonce F c x := by
+  intro h
+  have h1 := h 10 (.prec .query .zero) (Nat.pair 1 2)
+  have htm : tmCost (fun _ => false) 10 (.prec .query .zero) (Nat.pair 1 2)
+      = (10, 3) := by native_decide
+  have honce : EBonce 10 (.prec .query .zero) (Nat.pair 1 2) = 1 := by
+    native_decide
+  rw [htm, honce] at h1
+  exact (by norm_num : ¬ ((10, 3) : Nat × Nat).2 ≤ 1) h1
+
+theorem EBsharp_straight_le : ∀ (F : Nat) (c : OCode) (x : Nat),
+    straightB c = true → EBsharp F c x ≤ codeSize c := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x _
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x _
+      rw [EBsharp_zero_leaf_succ]
+      exact Nat.zero_le _
+    | succ =>
+      intro x _
+      rw [EBsharp_succ_leaf_succ]
+      exact Nat.zero_le _
+    | left =>
+      intro x _
+      rw [(EBsharp_left_right_zero F x).1]
+      exact Nat.zero_le _
+    | right =>
+      intro x _
+      rw [(EBsharp_left_right_zero F x).2]
+      exact Nat.zero_le _
+    | query =>
+      intro x _
+      exact le_of_eq (EBsharp_query_succ F x)
+    | pair cf cg ihf ihg =>
+      intro x hst
+      simp only [straightB, Bool.and_eq_true] at hst
+      rw [EBsharp_pair_eq]
+      have h1 := ihf x hst.1
+      have h2 := ihg x hst.2
+      simp only [codeSize]
+      omega
+    | comp cf cg ihf ihg =>
+      intro x hst
+      simp only [straightB, Bool.and_eq_true] at hst
+      rw [EBsharp_comp_eq]
+      have h1 := ihg x hst.2
+      have h2 := ihf (out0Val cg x (F + 1)) hst.1
+      simp only [codeSize]
+      omega
+    | prec cf cg _ _ =>
+      intro x hst
+      simp [straightB] at hst
+    | rfind' cf _ =>
+      intro x hst
+      simp [straightB] at hst
+
+theorem prod_straight_EBsharp {c : OCode} {x d : Nat}
+    (hst : straightB c = true) (hrep : codeSize c * (x + 1) = 3 * d + 4)
+    (hd : 1 ≤ d) :
+    EBsharp (codeSize c * (x + 1)) c x ≤ altQ d := by
+  have h1 : EBsharp (codeSize c * (x + 1)) c x ≤ codeSize c :=
+    EBsharp_straight_le _ c x hst
+  have hsz : codeSize c ≤ codeSize c * (x + 1) :=
+    Nat.le_mul_of_pos_right _ (by omega)
+  have h2 := three_d_add_four_le_altQ d hd
+  omega
+
+theorem EBprec_query_ge {U : OCode → Nat → Nat}
+    {prev : OCode → Nat → Nat} {F' a : Nat}
+    (hU : ∀ y, U .query y = 1) :
+    ∀ m, m + 1 ≤ EBprec U prev F' .query .query a m := by
+  intro m
+  induction m with
+  | zero =>
+    show 0 + 1 ≤ U .query a
+    rw [hU a]
+  | succ m ih =>
+    show m + 1 + 1 ≤ U .query a
+        + U .query (Nat.pair a (Nat.pair m
+            (out0Val (.prec .query .query) (Nat.pair a m) (F' - 1))))
+        + prev (.prec .query .query) (Nat.pair a m)
+        + EBprec U prev F' .query .query a m
+    rw [hU a, hU _]
+    omega
+
+theorem EBsharp_precChain1_ge : ∀ (F a m : Nat),
+    m + 1 ≤ EBsharp (F + 1) (precChain 1) (Nat.pair a m) := by
+  intro F a m
+  have h1 : EBsharp (F + 1) (precChain 1) (Nat.pair a m)
+      = EBprec (EBsharpaux (EBsharp F) (F + 1) (codeSize .query + codeSize .query))
+          (EBsharp F) (F + 1) .query .query a m := by
+    have hh := EBsharp_prec_aux .query .query F (Nat.pair a m)
+    rw [Nat.unpair_pair] at hh
+    exact hh
+  rw [h1]
+  exact EBprec_query_ge (fun y => rfl) m
+
+/-- EBsharp bound-form crossing (kernel): EBsharp ≥ altQ
+at product clock K=3d+4 for odd d=2s+1≥5, via the
+linear-in-snd lower bound at tower snd (still ≫ altQ).
+Bound-form crossing ≠ attainment (satCode actual 0,
+loop_19 `satCode_tmCost_zero`). -/
+theorem EBsharp_satCode_ge : ∀ s, 2 ≤ s →
+    altQ (2 * s + 1) ≤ EBsharp (6 * s + 7) (satCode s) 0 := by
+  intro s hs
+  have hout : out0Val (tpCode (3 * s)) 0 ((6 * s + 6) + 1) = tpVal (3 * s) := by
+    rw [out0Val_eq_match, tpCode_eval (3 * s) ((6 * s + 6) + 1) (by omega)]
+  have hcomp : EBsharp (6 * s + 7) (satCode s) 0
+      = EBsharp (6 * s + 7) (tpCode (3 * s)) 0
+        + EBsharp (6 * s + 7) (.pair (precChain 1) .zero) (tpVal (3 * s)) := by
+    calc EBsharp (6 * s + 7) (satCode s) 0
+        = EBsharp ((6 * s + 6) + 1)
+            (.comp (.pair (precChain 1) .zero) (tpCode (3 * s))) 0 := rfl
+      _ = EBsharp ((6 * s + 6) + 1) (tpCode (3 * s)) 0
+            + EBsharp ((6 * s + 6) + 1) (.pair (precChain 1) .zero)
+                (out0Val (tpCode (3 * s)) 0 ((6 * s + 6) + 1)) :=
+          EBsharp_comp_eq _ _ _ _
+      _ = EBsharp (6 * s + 7) (tpCode (3 * s)) 0
+            + EBsharp (6 * s + 7) (.pair (precChain 1) .zero) (tpVal (3 * s)) := by
+          rw [hout]
+  have hpair : EBsharp (6 * s + 7) (.pair (precChain 1) .zero) (tpVal (3 * s))
+      = EBsharp (6 * s + 7) (precChain 1) (tpVal (3 * s)) := by
+    have hh := EBsharp_pair_eq (precChain 1) .zero (6 * s + 6) (tpVal (3 * s))
+    rw [EBsharp_zero_leaf_succ] at hh
+    simpa using hh
+  have hsnd : (tpVal (3 * s)).unpair.2 = tpVal (3 * s - 1) := by
+    have e2 : tpVal (3 * s) = tpVal ((3 * s - 1) + 1) := by
+      rw [show (3 * s - 1) + 1 = 3 * s by omega]
+    rw [e2]
+    exact snd_tpVal_succ (3 * s - 1)
+  have hge1 : tpVal (3 * s - 1) + 1
+      ≤ EBsharp (6 * s + 7) (precChain 1) (tpVal (3 * s)) := by
+    calc tpVal (3 * s - 1) + 1
+        ≤ EBsharp (6 * s + 7) (precChain 1)
+            (Nat.pair (tpVal (3 * s)).unpair.1 (tpVal (3 * s)).unpair.2) := by
+          rw [hsnd]
+          exact EBsharp_precChain1_ge (6 * s + 6) _ (tpVal (3 * s - 1))
+      _ = EBsharp (6 * s + 7) (precChain 1) (tpVal (3 * s)) := by
+          rw [Nat.pair_unpair]
+  have hge2 : 2 ^ (2 ^ (3 * s - 2)) ≤ tpVal (3 * s - 1) + 1 := by
+    have hh := tpVal_ge_pow (3 * s - 2)
+    rw [show 3 * s - 2 + 1 = 3 * s - 1 by omega] at hh
+    omega
+  calc altQ (2 * s + 1) ≤ 3 ^ (2 * s + 2) := le_of_lt (altQ_lt_pow3_succ _)
+    _ ≤ 2 ^ (2 ^ (3 * s - 2)) := pow3_le_pow2_tower s hs
+    _ ≤ tpVal (3 * s - 1) + 1 := hge2
+    _ ≤ EBsharp (6 * s + 7) (precChain 1) (tpVal (3 * s)) := hge1
+    _ ≤ EBsharp (6 * s + 7) (.pair (precChain 1) .zero) (tpVal (3 * s)) := by
+        rw [hpair]
+    _ ≤ EBsharp (6 * s + 7) (satCode s) 0 := by
+        rw [hcomp]
+        exact Nat.le_add_left _ _
+
+theorem EBsharp_saturation : ∀ s, 2 ≤ s →
+    altQ (2 * s + 1) ≤ EBsharp (3 * (2 * s + 1) + 4) (satCode s) 0
+    ∧ clockProd (satCode s, 0) = 3 * (2 * s + 1) + 4 := by
+  intro s hs
+  have e : 3 * (2 * s + 1) + 4 = 6 * s + 7 := by ring
+  rw [e]
+  exact ⟨EBsharp_satCode_ge s hs, clockProd_satCode s⟩
+
+theorem EBsharp_not_lt_altQ_all : ¬ ∀ (d : Nat), 2 ≤ d → ∀ (c : OCode) (x : Nat),
+    clockProd (c, x) = 3 * d + 4 → EBsharp (3 * d + 4) c x < altQ d := by
+  intro h
+  have hh := h 5 (by norm_num) (satCode 2) 0 (by rw [clockProd_satCode])
+  have hge : altQ 5 ≤ EBsharp (3 * 5 + 4) (satCode 2) 0 :=
+    EBsharp_satCode_ge 2 (by norm_num)
+  omega
+
+
 #print axioms tmCost_le_Ψv2
 #print axioms Ψv2_straight_le
 #print axioms prod_straight_Ψv2
@@ -15204,6 +15801,18 @@ theorem altQ_Φsharp_cross_odd : ∀ s, 2 ≤ s →
 #print axioms Ψv2_precChain_zero_le
 #print axioms altQ_Φsharp_cross_odd
 
+#print axioms EBprec_le_linear
+#print axioms EBT3prec_le_EBprec
+#print axioms EBT3_le_EBsharp
+#print axioms tmCost_le_EBsharp
+#print axioms EBonce_not_sound
+#print axioms EBsharp_straight_le
+#print axioms prod_straight_EBsharp
+#print axioms EBsharp_satCode_ge
+#print axioms EBsharp_saturation
+#print axioms EBsharp_not_lt_altQ_all
+
 end BothCollapseShadow
+
 
 
