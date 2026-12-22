@@ -4023,6 +4023,422 @@ theorem bnd_rfindNest_prod_cross (d : Nat) (hd : 1 ≤ d) :
     nlinarith [h38, Nat.zero_le (8 ^ d), hd]
   omega
 
+/-! ## Integrated case: pair (replayed from lean/PhiCasePair.lean, commit d0862971, loop phicasepair_01; the duplicate PhiStep_straight_le copy is omitted, the banked theorem of the same name/statement is reused) -/
+
+/-! ## Pair evaluation splits (adapted from the banked PhiRec pair case) -/
+
+theorem pair_eval_split (F : Nat) (cf cg : OCode) (x y q : Nat)
+    (h : OEvalnQ (fun _ => false) (F + 1) (.pair cf cg) x = some (y, q)) :
+    ∃ yf qf yg qg,
+      OEvalnQ (fun _ => false) (F + 1) cf x = some (yf, qf) ∧
+      OEvalnQ (fun _ => false) (F + 1) cg x = some (yg, qg) ∧
+      y = Nat.pair yf yg ∧ q = qf + qg ∧ x ≤ F := by
+  by_cases hx : x ≤ F
+  · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+    | none => simp [OEvalnQ, hx, hf] at h
+    | some pf =>
+      cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+      | none => simp [OEvalnQ, hx, hf, hg] at h
+      | some pg =>
+        obtain ⟨yf, qf⟩ := pf
+        obtain ⟨yg, qg⟩ := pg
+        simp [OEvalnQ, hx, hf, hg] at h
+        obtain ⟨rfl, rfl⟩ := h
+        exact ⟨yf, qf, yg, qg, rfl, rfl, rfl, rfl, hx⟩
+  · simp [OEvalnQ, hx] at h
+
+/-! ## The PhiStep pair-term is a sum (census: no correction needed) -/
+
+theorem PhiStep_pair_term (prev : OCode → Nat → Nat) (F : Nat)
+    (cf cg : OCode) (x : Nat) :
+    PhiStep prev F (.pair cf cg) x
+      = PhiStep prev F cf x + PhiStep prev F cg x := rfl
+
+/-! ## Sum-shape for the two closed forms (Bnd, PhiPsi) over a pair -/
+
+theorem Bnd_component_le (F : Nat) (cf cg : OCode) :
+    Bnd cf F ≤ codeSize cf *
+      ((bfR F) ^ (max (rankR cf) (rankR cg)) *
+       (bfP F) ^ (max (rankP cf) (rankP cg))) := by
+  unfold Bnd
+  have hR : (bfR F) ^ (rankR cf) ≤ (bfR F) ^ (max (rankR cf) (rankR cg)) :=
+    Nat.pow_le_pow_right (one_le_bfR F) (Nat.le_max_left _ _)
+  have hP : (bfP F) ^ (rankP cf) ≤ (bfP F) ^ (max (rankP cf) (rankP cg)) :=
+    Nat.pow_le_pow_right (by simp [bfP]) (Nat.le_max_left _ _)
+  calc codeSize cf * (bfR F) ^ (rankR cf) * (bfP F) ^ (rankP cf)
+      ≤ codeSize cf * (bfR F) ^ (max (rankR cf) (rankR cg)) *
+          (bfP F) ^ (max (rankP cf) (rankP cg)) :=
+        Nat.mul_le_mul (Nat.mul_le_mul_left _ hR) hP
+    _ = codeSize cf *
+          ((bfR F) ^ (max (rankR cf) (rankR cg)) *
+           (bfP F) ^ (max (rankP cf) (rankP cg))) := by ring
+
+theorem Bnd_add_pair_le (F : Nat) (cf cg : OCode) :
+    Bnd cf F + Bnd cg F ≤ Bnd (.pair cf cg) F := by
+  have hf := Bnd_component_le F cf cg
+  have hg0 := Bnd_component_le F cg cf
+  have hmaxR : max (rankR cg) (rankR cf) = max (rankR cf) (rankR cg) :=
+    Nat.max_comm _ _
+  have hmaxP : max (rankP cg) (rankP cf) = max (rankP cf) (rankP cg) :=
+    Nat.max_comm _ _
+  rw [hmaxR, hmaxP] at hg0
+  have hpair : Bnd (.pair cf cg) F =
+      codeSize (.pair cf cg) *
+        ((bfR F) ^ (max (rankR cf) (rankR cg)) *
+         (bfP F) ^ (max (rankP cf) (rankP cg))) := by
+    simp only [Bnd, rankR, rankP]; ring
+  rw [hpair]
+  have hsize : codeSize (.pair cf cg) = 1 + codeSize cf + codeSize cg := rfl
+  rw [hsize]
+  have heq : (1 + codeSize cf + codeSize cg) *
+        ((bfR F) ^ (max (rankR cf) (rankR cg)) *
+         (bfP F) ^ (max (rankP cf) (rankP cg)))
+      = codeSize cf * ((bfR F) ^ (max (rankR cf) (rankR cg)) *
+            (bfP F) ^ (max (rankP cf) (rankP cg)))
+        + codeSize cg * ((bfR F) ^ (max (rankR cf) (rankR cg)) *
+            (bfP F) ^ (max (rankP cf) (rankP cg)))
+        + ((bfR F) ^ (max (rankR cf) (rankR cg)) *
+           (bfP F) ^ (max (rankP cf) (rankP cg))) := by ring
+  rw [heq]
+  exact Nat.le_add_right_of_le (Nat.add_le_add hf hg0)
+
+theorem psiFactor_le_pair (F : Nat) (c cg : OCode) (x : Nat) (hx : x ≤ F) :
+    (Nat.sqrt F + 3) ^ (erank c) * fFac F c x
+      ≤ (Nat.sqrt F + 3) ^ (erank (.pair c cg)) := by
+  have hB : 1 ≤ Nat.sqrt F + 3 := by omega
+  have hfFac : fFac F c x ≤ Nat.sqrt F + 3 := fFac_le_sqrt_add_three F c x hx
+  cases c with
+  | zero =>
+    simp only [erank, fFac, pow_zero, Nat.mul_one]
+    exact Nat.one_le_pow _ _ hB
+  | succ =>
+    simp only [erank, fFac, pow_zero, Nat.mul_one]
+    exact Nat.one_le_pow _ _ hB
+  | left =>
+    simp only [erank, fFac, pow_zero, Nat.mul_one]
+    exact Nat.one_le_pow _ _ hB
+  | right =>
+    simp only [erank, fFac, pow_zero, Nat.mul_one]
+    exact Nat.one_le_pow _ _ hB
+  | query =>
+    simp only [erank, fFac, pow_zero, Nat.mul_one]
+    exact Nat.one_le_pow _ _ hB
+  | pair a b =>
+    have h1 : (Nat.sqrt F + 3) ^ (erank (.pair a b)) * fFac F (.pair a b) x
+        ≤ (Nat.sqrt F + 3) ^ (max (rank (.pair a b)) (rank cg)) := by
+      have he : erank (.pair a b) ≤ max (rank (.pair a b)) (rank cg) := by
+        simp only [erank, rank]; omega
+      have hf1 : fFac F (.pair a b) x = 1 := by simp [fFac]
+      rw [hf1, Nat.mul_one]
+      exact Nat.pow_le_pow_right hB he
+    exact h1
+  | comp a b =>
+    have he : erank (.comp a b) ≤ max (rank (.comp a b)) (rank cg) := by
+      simp only [erank, rank]; omega
+    have hf1 : fFac F (.comp a b) x = 1 := by simp [fFac]
+    rw [hf1, Nat.mul_one]
+    exact Nat.pow_le_pow_right hB he
+  | prec a b =>
+    have he : erank (.prec a b) + 1
+        ≤ erank (.pair (.prec a b) cg) := by
+      simp only [erank, rank]; omega
+    calc (Nat.sqrt F + 3) ^ (erank (.prec a b)) * fFac F (.prec a b) x
+        ≤ (Nat.sqrt F + 3) ^ (erank (.prec a b)) * (Nat.sqrt F + 3) :=
+          Nat.mul_le_mul_left _ hfFac
+      _ = (Nat.sqrt F + 3) ^ (erank (.prec a b) + 1) := by
+          rw [pow_succ]
+      _ ≤ (Nat.sqrt F + 3) ^ (erank (.pair (.prec a b) cg)) :=
+          Nat.pow_le_pow_right hB he
+  | rfind' a =>
+    have he : erank (.rfind' a) + 1 ≤ erank (.pair (.rfind' a) cg) := by
+      simp only [erank, rank]; omega
+    calc (Nat.sqrt F + 3) ^ (erank (.rfind' a)) * fFac F (.rfind' a) x
+        ≤ (Nat.sqrt F + 3) ^ (erank (.rfind' a)) * (Nat.sqrt F + 3) :=
+          Nat.mul_le_mul_left _ hfFac
+      _ = (Nat.sqrt F + 3) ^ (erank (.rfind' a) + 1) := by
+          rw [pow_succ]
+      _ ≤ (Nat.sqrt F + 3) ^ (erank (.pair (.rfind' a) cg)) :=
+          Nat.pow_le_pow_right hB he
+
+theorem PhiPsi_component_le (F : Nat) (c cg : OCode) (x : Nat) (hx : x ≤ F) :
+    PhiPsi F c x ≤ codeSize c * (Nat.sqrt F + 3) ^ (erank (.pair c cg)) := by
+  have h := psiFactor_le_pair F c cg x hx
+  unfold PhiPsi
+  calc codeSize c * (Nat.sqrt F + 3) ^ (erank c) * fFac F c x
+      = codeSize c * ((Nat.sqrt F + 3) ^ (erank c) * fFac F c x) := by ring
+    _ ≤ codeSize c * (Nat.sqrt F + 3) ^ (erank (.pair c cg)) :=
+        Nat.mul_le_mul_left _ h
+
+theorem PhiPsi_add_pair_le (F : Nat) (cf cg : OCode) (x : Nat) (hx : x ≤ F) :
+    PhiPsi F cf x + PhiPsi F cg x ≤ PhiPsi F (.pair cf cg) x := by
+  have hf := PhiPsi_component_le F cf cg x hx
+  have hg0 := PhiPsi_component_le F cg cf x hx
+  have hcomm : erank (.pair cg cf) = erank (.pair cf cg) := by
+    simp [erank, Nat.max_comm]
+  rw [hcomm] at hg0
+  have hpair : PhiPsi F (.pair cf cg) x =
+      codeSize (.pair cf cg) * (Nat.sqrt F + 3) ^ (erank (.pair cf cg)) := by
+    simp [PhiPsi, fFac]
+  rw [hpair]
+  have hsize : codeSize (.pair cf cg) = 1 + codeSize cf + codeSize cg := rfl
+  rw [hsize]
+  have heq : (1 + codeSize cf + codeSize cg) *
+        (Nat.sqrt F + 3) ^ (erank (.pair cf cg))
+      = codeSize cf * (Nat.sqrt F + 3) ^ (erank (.pair cf cg))
+        + codeSize cg * (Nat.sqrt F + 3) ^ (erank (.pair cf cg))
+        + (Nat.sqrt F + 3) ^ (erank (.pair cf cg)) := by ring
+  rw [heq]
+  exact Nat.le_add_right_of_le (Nat.add_le_add hf hg0)
+
+/-! ## Main: the PhiStep pair induction step -/
+
+theorem PhiStep_pair_sound (prev : OCode → Nat → Nat) (F : Nat)
+    (cf cg : OCode) (x y q : Nat)
+    (ihf : ∀ (yf qf : Nat),
+      OEvalnQ (fun _ => false) (F + 1) cf x = some (yf, qf) →
+      qf ≤ PhiStep prev F cf x)
+    (ihg : ∀ (yg qg : Nat),
+      OEvalnQ (fun _ => false) (F + 1) cg x = some (yg, qg) →
+      qg ≤ PhiStep prev F cg x)
+    (h : OEvalnQ (fun _ => false) (F + 1) (.pair cf cg) x = some (y, q)) :
+    q ≤ PhiStep prev F (.pair cf cg) x := by
+  obtain ⟨yf, qf, yg, qg, hf, hg, -, rfl, -⟩ := pair_eval_split F cf cg x y q h
+  rw [PhiStep_pair]
+  exact Nat.add_le_add (ihf yf qf hf) (ihg yg qg hg)
+
+/-! ## Main: Phi_pair_sound (min-form Phi, three component IH forms) -/
+
+theorem Phi_pair_sound (F : Nat) (cf cg : OCode) (x y q : Nat)
+    (ihf_rec : ∀ (yf qf : Nat),
+      OEvalnQ (fun _ => false) (F + 1) cf x = some (yf, qf) →
+      qf ≤ PhiStep (PhiRec F) F cf x)
+    (ihf_psi : ∀ (yf qf : Nat),
+      OEvalnQ (fun _ => false) (F + 1) cf x = some (yf, qf) →
+      qf ≤ PhiPsi (F + 1) cf x)
+    (ihf_bnd : ∀ (yf qf : Nat),
+      OEvalnQ (fun _ => false) (F + 1) cf x = some (yf, qf) →
+      qf ≤ Bnd cf (F + 1))
+    (ihg_rec : ∀ (yg qg : Nat),
+      OEvalnQ (fun _ => false) (F + 1) cg x = some (yg, qg) →
+      qg ≤ PhiStep (PhiRec F) F cg x)
+    (ihg_psi : ∀ (yg qg : Nat),
+      OEvalnQ (fun _ => false) (F + 1) cg x = some (yg, qg) →
+      qg ≤ PhiPsi (F + 1) cg x)
+    (ihg_bnd : ∀ (yg qg : Nat),
+      OEvalnQ (fun _ => false) (F + 1) cg x = some (yg, qg) →
+      qg ≤ Bnd cg (F + 1))
+    (h : OEvalnQ (fun _ => false) (F + 1) (.pair cf cg) x = some (y, q)) :
+    q ≤ Phi (F + 1) (.pair cf cg) x := by
+  obtain ⟨yf, qf, yg, qg, hf, hg, -, rfl, hx⟩ :=
+    pair_eval_split F cf cg x y q h
+  have hrec : qf + qg ≤ PhiRec (F + 1) (.pair cf cg) x := by
+    rw [PhiRec_succ, PhiStep_pair]
+    exact Nat.add_le_add (ihf_rec yf qf hf) (ihg_rec yg qg hg)
+  have hpsi : qf + qg ≤ PhiPsi (F + 1) (.pair cf cg) x :=
+    le_trans (Nat.add_le_add (ihf_psi yf qf hf) (ihg_psi yg qg hg))
+      (PhiPsi_add_pair_le (F + 1) cf cg x (by omega))
+  have hbnd : qf + qg ≤ Bnd (.pair cf cg) (F + 1) :=
+    le_trans (Nat.add_le_add (ihf_bnd yf qf hf) (ihg_bnd yg qg hg))
+      (Bnd_add_pair_le (F + 1) cf cg)
+  unfold Phi
+  exact le_min hrec (le_min hpsi hbnd)
+
+theorem Phi_pair_sound_tmCost (F : Nat) (cf cg : OCode) (x q : Nat)
+    (ihf_rec : ∀ (yf qf : Nat),
+      OEvalnQ (fun _ => false) (F + 1) cf x = some (yf, qf) →
+      qf ≤ PhiStep (PhiRec F) F cf x)
+    (ihf_psi : ∀ (yf qf : Nat),
+      OEvalnQ (fun _ => false) (F + 1) cf x = some (yf, qf) →
+      qf ≤ PhiPsi (F + 1) cf x)
+    (ihf_bnd : ∀ (yf qf : Nat),
+      OEvalnQ (fun _ => false) (F + 1) cf x = some (yf, qf) →
+      qf ≤ Bnd cf (F + 1))
+    (ihg_rec : ∀ (yg qg : Nat),
+      OEvalnQ (fun _ => false) (F + 1) cg x = some (yg, qg) →
+      qg ≤ PhiStep (PhiRec F) F cg x)
+    (ihg_psi : ∀ (yg qg : Nat),
+      OEvalnQ (fun _ => false) (F + 1) cg x = some (yg, qg) →
+      qg ≤ PhiPsi (F + 1) cg x)
+    (ihg_bnd : ∀ (yg qg : Nat),
+      OEvalnQ (fun _ => false) (F + 1) cg x = some (yg, qg) →
+      qg ≤ Bnd cg (F + 1))
+    (h : tmCost (fun _ => false) (F + 1) (.pair cf cg) x = (F + 1, q)) :
+    q ≤ Phi (F + 1) (.pair cf cg) x := by
+  cases he : OEvalnQ (fun _ => false) (F + 1) (.pair cf cg) x with
+  | none =>
+    simp [tmCost, he] at h
+    omega
+  | some p =>
+    obtain ⟨y, q'⟩ := p
+    simp [tmCost, he] at h
+    obtain ⟨-, rfl⟩ := h
+    exact Phi_pair_sound F cf cg x y q ihf_rec ihf_psi ihf_bnd
+      ihg_rec ihg_psi ihg_bnd he
+
+/-! ## Straight-line soundness (new here; feeds the unconditional instances) -/
+
+theorem straight_eval_le_PhiStep : ∀ (cf : OCode), straightB cf = true →
+    ∀ (prev : OCode → Nat → Nat) (F : Nat) (x y q : Nat),
+      OEvalnQ (fun _ => false) (F + 1) cf x = some (y, q) →
+      q ≤ PhiStep prev F cf x := by
+  intro cf
+  induction cf with
+  | zero =>
+    intro _ prev F x y q h
+    by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+    obtain ⟨rfl, rfl⟩ := h
+    rw [(PhiStep_leaf prev F x).1]
+  | succ =>
+    intro _ prev F x y q h
+    by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+    obtain ⟨rfl, rfl⟩ := h
+    rw [(PhiStep_leaf prev F x).2.1]
+  | left =>
+    intro _ prev F x y q h
+    by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+    obtain ⟨rfl, rfl⟩ := h
+    rw [(PhiStep_leaf prev F x).2.2.1]
+  | right =>
+    intro _ prev F x y q h
+    by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+    obtain ⟨rfl, rfl⟩ := h
+    rw [(PhiStep_leaf prev F x).2.2.2.1]
+  | query =>
+    intro _ prev F x y q h
+    by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+    obtain ⟨_, rfl⟩ := h
+    rw [(PhiStep_leaf prev F x).2.2.2.2]
+  | pair cf cg ihf ihg =>
+    intro hst prev F x y q h
+    simp only [straightB, Bool.and_eq_true] at hst
+    obtain ⟨yf, qf, yg, qg, hf, hg, -, rfl, -⟩ :=
+      pair_eval_split F cf cg x y q h
+    rw [PhiStep_pair]
+    exact Nat.add_le_add (ihf hst.1 prev F x yf qf hf)
+      (ihg hst.2 prev F x yg qg hg)
+  | comp cf cg ihf ihg =>
+    intro hst prev F x y q h
+    simp only [straightB, Bool.and_eq_true] at hst
+    by_cases hx : x ≤ F
+    · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+      | none => simp [OEvalnQ, hx, hg] at h
+      | some pg =>
+        obtain ⟨yg, qg⟩ := pg
+        cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+        | none => simp [OEvalnQ, hx, hg, hf] at h
+        | some pf =>
+          obtain ⟨yf, qf⟩ := pf
+          simp [OEvalnQ, hx, hg, hf] at h
+          obtain ⟨rfl, rfl⟩ := h
+          have hcf := ihf hst.1 prev F yg yf qf hf
+          have hyg : yg = out0Val cg x (F + 1) := by
+            have h2 : evalB (fun _ => false) (F + 1 + codeSize cg + 1) (F + 1) cg x
+                = some (yg, qg) := by
+              rw [evalB_eq_OEvalnQ _ _ _ _ _ (by omega)]
+              exact hg
+            simp [out0Val, h2]
+          rw [show PhiStep prev F (.comp cf cg) x =
+              PhiStep prev F cg x + PhiStep prev F cf (out0Val cg x (F + 1)) from rfl,
+            ← hyg]
+          exact Nat.add_le_add (ihg hst.2 prev F x yg qg hg) hcf
+    · simp [OEvalnQ, hx] at h
+  | prec cf cg _ _ =>
+    intro hst
+    simp [straightB] at hst
+  | rfind' cf _ =>
+    intro hst
+    simp [straightB] at hst
+
+theorem fFac_eq_one_of_straight (F : Nat) (c : OCode) (x : Nat)
+    (hst : straightB c = true) : fFac F c x = 1 := by
+  cases c <;> simp [straightB, fFac] at hst ⊢
+
+theorem codeSize_le_Bnd (c : OCode) (F : Nat) : codeSize c ≤ Bnd c F := by
+  unfold Bnd
+  have h1 : 1 ≤ (bfR F) ^ (rankR c) :=
+    Nat.one_le_pow _ _ (one_le_bfR F)
+  have h2 : 1 ≤ (bfP F) ^ (rankP c) :=
+    Nat.one_le_pow _ _ (by simp [bfP])
+  calc codeSize c = codeSize c * 1 * 1 := by ring
+    _ ≤ codeSize c * (bfR F) ^ (rankR c) * (bfP F) ^ (rankP c) :=
+        Nat.mul_le_mul (Nat.mul_le_mul_left _ h1) h2
+
+theorem codeSize_le_PhiPsi_of_straight (F : Nat) (c : OCode) (x : Nat)
+    (hst : straightB c = true) : codeSize c ≤ PhiPsi F c x := by
+  have hf : fFac F c x = 1 := fFac_eq_one_of_straight F c x hst
+  unfold PhiPsi
+  rw [hf, Nat.mul_one]
+  have h1 : 1 ≤ (Nat.sqrt F + 3) ^ (erank c) :=
+    Nat.one_le_pow _ _ (by omega)
+  calc codeSize c = codeSize c * 1 := by ring
+    _ ≤ codeSize c * (Nat.sqrt F + 3) ^ (erank c) :=
+        Nat.mul_le_mul_left _ h1
+
+/-- Unconditional pair soundness for straight-line components. -/
+theorem Phi_pair_sound_straight (F : Nat) (cf cg : OCode)
+    (hfst : straightB cf = true) (hgst : straightB cg = true)
+    (x y q : Nat)
+    (h : OEvalnQ (fun _ => false) (F + 1) (.pair cf cg) x = some (y, q)) :
+    q ≤ Phi (F + 1) (.pair cf cg) x := by
+  apply Phi_pair_sound F cf cg x y q _ _ _ _ _ _ h
+  · intro yf qf hf
+    rw [← PhiRec_succ F cf x]
+    exact straight_eval_le_PhiStep cf hfst (PhiRec F) F x yf qf hf
+  · intro yf qf hf
+    exact le_trans
+      (le_trans (straight_eval_le_PhiStep cf hfst (PhiRec F) F x yf qf hf)
+        (PhiStep_straight_le cf hfst (PhiRec F) F x))
+      (codeSize_le_PhiPsi_of_straight (F + 1) cf x hfst)
+  · intro yf qf hf
+    exact le_trans
+      (le_trans (straight_eval_le_PhiStep cf hfst (PhiRec F) F x yf qf hf)
+        (PhiStep_straight_le cf hfst (PhiRec F) F x))
+      (codeSize_le_Bnd cf (F + 1))
+  · intro yg qg hg
+    rw [← PhiRec_succ F cg x]
+    exact straight_eval_le_PhiStep cg hgst (PhiRec F) F x yg qg hg
+  · intro yg qg hg
+    exact le_trans
+      (le_trans (straight_eval_le_PhiStep cg hgst (PhiRec F) F x yg qg hg)
+        (PhiStep_straight_le cg hgst (PhiRec F) F x))
+      (codeSize_le_PhiPsi_of_straight (F + 1) cg x hgst)
+  · intro yg qg hg
+    exact le_trans
+      (le_trans (straight_eval_le_PhiStep cg hgst (PhiRec F) F x yg qg hg)
+        (PhiStep_straight_le cg hgst (PhiRec F) F x))
+      (codeSize_le_Bnd cg (F + 1))
+
+/-! ## Sanity instances: cf4 (replayed from sqbound) and depth-1 -/
+
+/-- sqbound's straight fourth-power code (SquaredBoundShadow line 2617). -/
+def cf4 : OCode :=
+  .pair (.comp .left .right) (.comp .left (.comp .right .right))
+
+theorem cf4_straight : straightB cf4 = true := rfl
+
+theorem cf4_query_pair_sound (F : Nat) (x y q : Nat)
+    (h : OEvalnQ (fun _ => false) (F + 1) (.pair cf4 .query) x
+      = some (y, q)) :
+    q ≤ Phi (F + 1) (.pair cf4 .query) x :=
+  Phi_pair_sound_straight F cf4 .query cf4_straight rfl x y q h
+
+theorem PhiRec_cf4_query_pair (F : Nat) (x : Nat) :
+    PhiRec (F + 1) (.pair cf4 .query) x = 1 := rfl
+
+theorem PhiRec_depth1_pair (F : Nat) (x : Nat) :
+    PhiRec (F + 1) (.pair .query .query) x = 2 := rfl
+
+theorem depth1_pair_sound (F : Nat) (x y q : Nat)
+    (h : OEvalnQ (fun _ => false) (F + 1) (.pair .query .query) x
+      = some (y, q)) :
+    q ≤ Phi (F + 1) (.pair .query .query) x :=
+  Phi_pair_sound_straight F .query .query rfl rfl x y q h
+
+#print axioms PhiStep_pair_sound
+#print axioms Phi_pair_sound
+#print axioms Phi_pair_sound_tmCost
+#print axioms Phi_pair_sound_straight
+
 #print axioms eval_empty_le_Phi
 #print axioms tmCost_empty_le_Phi
 #print axioms sq1_cross
