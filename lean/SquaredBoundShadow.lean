@@ -10303,4 +10303,93 @@ theorem sq0_pathpair_L3_gap {p q : List Bool}
 #print axioms sq1_pathpair_L3_gap
 #print axioms sq0_pathpair_L3_gap
 
+/-! ## Refined depth-sensitive dependency (sqbound_23)
+
+ZOOM (loop sqbound_23): `depB2` tracks path composition
+through comp exactly: `depB2 (comp right right) [false,false]`
+and `depB2 (comp left (comp right right)) [false,false,true]`
+hold (sqbound_22 coarse depB records only `[false]`).
+Naive depPV mutual recursion loops on `comp left g`
+(`depB2 (comp left g)` unfolds to itself via depPV `[true]`);
+the fix used here is fuel-first mutual definitions
+`depPV2f`/`depThroughPVf` (structural on fuel; every
+recursive call decreases fuel, including the comp-through
+push `comp a b ↦ comp b h` on the inner code). The measure
+for soundness is the weight `wgt` (codeSize + compCount):
+determination is stated with explicit fuel bounds
+`wgt g + |q| <= fuel` (resp. through-form), proved by
+fuel induction in the next section. `eVal` is the empty-
+oracle value throughout (query/prec/rfind' dummy clauses
+are constant there, dependency `false`). -/
+
+def wgt : OCode → Nat
+  | .zero => 1
+  | .succ => 1
+  | .left => 1
+  | .right => 1
+  | .query => 1
+  | .pair f g => 1 + wgt f + wgt g
+  | .comp f g => 2 + wgt f + wgt g
+  | .prec f g => 1 + wgt f + wgt g
+  | .rfind' f => 1 + wgt f
+
+theorem wgt_pos : ∀ cf : OCode, 1 ≤ wgt cf := by
+  intro cf
+  cases cf <;> simp [wgt] <;> omega
+
+mutual
+/-- `depPV2f fuel g q p`: `pathVal q (eVal g z)` depends on
+coordinate `pathVal p z` (fuel-first syntactic form). -/
+def depPV2f : Nat → OCode → List Bool → List Bool → Bool
+  | 0, _, _, _ => false
+  | _ + 1, .zero, _, _ => false
+  | _ + 1, .query, _, _ => false
+  | _ + 1, .succ, [], p => p == []
+  | _ + 1, .succ, _ :: _, p => p == [true] || p == [false]
+  | _ + 1, .left, q, p => p == (true :: q)
+  | _ + 1, .right, q, p => p == (false :: q)
+  | f + 1, .pair a b, [], p => depPV2f f a [] p || depPV2f f b [] p
+  | f + 1, .pair a b, true :: q, p => depPV2f f a q p
+  | f + 1, .pair a b, false :: q, p => depPV2f f b q p
+  | f + 1, .comp a b, q, p => depThroughPVf f q a b p
+  | _ + 1, .prec _ _, _, _ => false
+  | _ + 1, .rfind' _, _, _ => false
+/-- `depThroughPVf fuel q f h p`: `pathVal q (eVal f
+(eVal h z))` depends on coordinate `pathVal p z`. -/
+def depThroughPVf : Nat → List Bool → OCode → OCode → List Bool → Bool
+  | 0, _, _, _, _ => false
+  | _ + 1, _, .zero, _, _ => false
+  | _ + 1, _, .query, _, _ => false
+  | f + 1, [], .succ, h, p => depPV2f f h [] p
+  | f + 1, _ :: _, .succ, h, p =>
+      depPV2f f h [true] p || depPV2f f h [false] p
+  | f + 1, q, .left, h, p => depPV2f f h (true :: q) p
+  | f + 1, q, .right, h, p => depPV2f f h (false :: q) p
+  | f + 1, [], .pair a b, h, p =>
+      depThroughPVf f [] a h p || depThroughPVf f [] b h p
+  | f + 1, true :: q, .pair a b, h, p => depThroughPVf f q a h p
+  | f + 1, false :: q, .pair a b, h, p => depThroughPVf f q b h p
+  | f + 1, q, .comp a b, h, p => depThroughPVf f q a (.comp b h) p
+  | _ + 1, _, .prec _ _, _, _ => false
+  | _ + 1, _, .rfind' _, _, _ => false
+end
+
+/-- Depth-sensitive dependency of the empty value:
+`depB2 cf p` at the fuel bound `wgt cf` (determination
+with this fuel is proved in the next section). -/
+def depB2 (cf : OCode) (p : List Bool) : Bool :=
+  depPV2f (wgt cf) cf [] p
+
+theorem depB2_comp_right_right :
+    depB2 (.comp .right .right) [false, false] = true := by
+  decide
+
+theorem depB2_comp_left_comp_right_right :
+    depB2 (.comp .left (.comp .right .right)) [false, false, true]
+      = true := by
+  decide
+
+#print axioms depB2_comp_right_right
+#print axioms depB2_comp_left_comp_right_right
+
 end SquaredBoundShadow
