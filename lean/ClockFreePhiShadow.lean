@@ -9199,6 +9199,47 @@ theorem prec_cmp_CE1_slack_dominates_kernel :
 #print axioms PhiStepP_prec_cg_sum_le_double_sum_add_slack_of_succ
 #print axioms prec_cmp_CE1_slack_dominates_kernel
 
+
+/-! ## Substitution transfer under Sharp (loop_clockfreephi_12b)
+
+Own-file corollaries packaging the banked unconditional Sharp
+crossings at the PhiSubst input shapes: sq rep2 (both forms)
+for PhiAssemblySharp, product d7 at rfindNest 24, and product
+odd d at rfindNest (6s+6).  The min-form counterparts are
+banked separately (`Phi_cross_rep2` loop_11, `prod_cross_d7`);
+PhiSubst's abstract conditionals over `BoundFn` are not
+imported here — dispositions are stated in the loop record. -/
+
+theorem sharp_sq_cross_rep2 (m : Nat) :
+    (m * m + 2 * m + 10 - 2) * (m * m + 2 * m + 10 - 1) / 2 + 1
+        < PhiAssemblySharp ((m * m + 2 * m + 10) * (m * m + 2 * m + 10))
+          (precTower 4) (Nat.pair m m)
+      ∧ (m * m + 2 * m + 9 - 3) * (m * m + 2 * m + 9 - 2) / 2 + 1
+        < PhiAssemblySharp ((m * m + 2 * m + 9) * (m * m + 2 * m + 9))
+          (precTower 4) (Nat.pair m m) := by
+  refine ⟨sharp_precTower4_crossing m _ (by omega), ?_⟩
+  have hle : (m * m + 2 * m + 9 - 3) * (m * m + 2 * m + 9 - 2) / 2 + 1
+      ≤ (m * m + 2 * m + 9 - 2) * (m * m + 2 * m + 9 - 1) / 2 + 1 := by
+    have h1 : (m * m + 2 * m + 9 - 3) * (m * m + 2 * m + 9 - 2)
+        ≤ (m * m + 2 * m + 9 - 2) * (m * m + 2 * m + 9 - 1) :=
+      Nat.mul_le_mul (by omega) (by omega)
+    omega
+  exact lt_of_le_of_lt hle
+    (sharp_precTower4_crossing m _ (by omega))
+
+theorem sharp_prod_cross_d7_rfindNest :
+    altQ 7 < PhiAssemblySharp 25 (rfindNest 24) 0 :=
+  sharp_prod_crossing_boundform 7 (by norm_num)
+
+theorem sharp_prod_cross_odd_rfindNest (s : Nat) :
+    altQ (2 * s + 1)
+      < PhiAssemblySharp (3 * (2 * s + 1) + 4) (rfindNest (3 * (2 * s + 1) + 3)) 0 :=
+  sharp_prod_crossing_boundform _ (by omega)
+
+#print axioms sharp_sq_cross_rep2
+#print axioms sharp_prod_cross_d7_rfindNest
+#print axioms sharp_prod_cross_odd_rfindNest
+
 #print axioms eval_empty_le_PhiAssembly
 #print axioms tmCost_empty_le_PhiAssembly
 
