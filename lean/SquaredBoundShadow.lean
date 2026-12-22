@@ -14229,4 +14229,162 @@ theorem layerK_facts_A {k : Nat} {cf : OCode} {a t : Nat}
 #print axioms eVal_layerK_A
 #print axioms layerK_facts_A
 
+/-! ## Uniform Phi_pair for SuccLayerK pairs (sqbound_35 S3)
+
+Main theorem: for `SuccLayerK k1 cf1`, `SuccLayerK k2 cf2`
+(any succ depths, succ under pair components admitted by
+the class recursion), given a simultaneous hit, there is
+one with
+`t' <= (max m (a + max k1 k2 + 1) + 2)^(2^D)`,
+`D = max coordDepth` — explicit in
+`(a, m, codeDepth, succDepth)`, no `t0` dependence.
+Case split on the maximal shift: if `a + K < t0`
+(`K = max k1 k2`), regime A (S2) constructs
+`zeroPoint D F (max m (a+K+1))`; else `t0 <= a + K` and
+the given hit itself is within the bound. Corollary
+`hitBound2_pair_layerK`. Recovery: `k = 0` is the plain
+case (sqbound_33's sharper `(m+2)^(2^D)` also stands;
+this bound has the `a+K` term), `k = 1` recovers
+sqbound_34's layer bound shape. Remaining: succ in
+comp-outer position over non-plain cores (pullback of
+regime conditions through a SuccLayerK outer code) and
+prec/rfind' — record D4. Assembly: sq31 pullbacks with
+plain/layerK inners via S2 forms. -/
+
+theorem pair_hit_bound_layerK {k1 k2 : Nat} {cf1 cf2 : OCode}
+    (hl1 : SuccLayerK k1 cf1) (hl2 : SuccLayerK k2 cf2) (a m : Nat)
+    (hex : ∃ t0, m ≤ t0 ∧ eVal cf1 (Nat.pair a t0) = 0
+      ∧ eVal cf2 (Nat.pair a t0) = 0) :
+    ∃ t', m ≤ t'
+      ∧ t' ≤ (max m (a + max k1 k2 + 1) + 2)
+          ^ (2 ^ (max (coordDepth cf1) (coordDepth cf2)))
+      ∧ eVal cf1 (Nat.pair a t') = 0
+      ∧ eVal cf2 (Nat.pair a t') = 0 := by
+  obtain ⟨t0, hm0, hz1, hz2⟩ := hex
+  set K := max k1 k2 with hKdef
+  set D := max (coordDepth cf1) (coordDepth cf2) with hDdef
+  have hle_bound : ∀ t : Nat, t ≤ a + K →
+      t ≤ (max m (a + K + 1) + 2) ^ (2 ^ D) := by
+    intro t ht
+    have h1 : a + K ≤ max m (a + K + 1) + 2 := by omega
+    have h2 : max m (a + K + 1) + 2
+        ≤ (max m (a + K + 1) + 2) ^ (2 ^ D) := by
+      apply Nat.le_self_pow
+      have : 0 < 2 ^ D := by positivity
+      omega
+    omega
+  by_cases hre : a + K < t0
+  · have hre1 : a + k1 < t0 := by
+      have : k1 ≤ K := le_max_left _ _
+      omega
+    have hre2 : a + k2 < t0 := by
+      have : k2 ≤ K := le_max_right _ _
+      omega
+    obtain ⟨hT1, hnil1, hF1⟩ := layerK_facts_A hl1 hre1 hz1
+    obtain ⟨hT2, hnil2, hF2⟩ := layerK_facts_A hl2 hre2 hz2
+    set Z := layerCoordsK k1 cf1 ++ layerCoordsK k2 cf2 with hZdef
+    set F := Z.filterMap (fun p => match p with
+      | false :: q => some q
+      | _ => none) with hFdef
+    have hFcond : ∀ q ∈ F, q.length ≤ D → pathVal q t0 = 0 := by
+      intro q hq _
+      rw [hFdef] at hq
+      obtain ⟨p, hpZ, hpeq⟩ := List.mem_filterMap.mp hq
+      have hpZ' : p ∈ layerCoordsK k1 cf1
+          ∨ p ∈ layerCoordsK k2 cf2 := by
+        rw [hZdef] at hpZ
+        exact List.mem_append.mp hpZ
+      cases p with
+      | nil => simp at hpeq
+      | cons b p' =>
+        cases b with
+        | true => simp at hpeq
+        | false =>
+          obtain rfl : p' = q := Option.some.inj hpeq
+          cases hpZ' with
+          | inl hp1 => exact hF1 q hp1
+          | inr hp2 => exact hF2 q hp2
+    have hF1' : ∀ q, (false :: q) ∈ layerCoordsK k1 cf1 →
+        pathVal q (zeroPoint D F (max m (a + K + 1))) = 0 := by
+      intro q hq
+      apply zeroPoint_spec
+      · exact List.mem_filterMap.mpr
+          ⟨false :: q, List.mem_append_left _ hq, rfl⟩
+      · have hlen := layerCoordsK_length_le hl1 hq
+        simp only [List.length_cons] at hlen
+        simp only [hDdef]
+        omega
+    have hF2' : ∀ q, (false :: q) ∈ layerCoordsK k2 cf2 →
+        pathVal q (zeroPoint D F (max m (a + K + 1))) = 0 := by
+      intro q hq
+      apply zeroPoint_spec
+      · exact List.mem_filterMap.mpr
+          ⟨false :: q, List.mem_append_right _ hq, rfl⟩
+      · have hlen := layerCoordsK_length_le hl2 hq
+        simp only [List.length_cons] at hlen
+        simp only [hDdef]
+        omega
+    have hre1' : a + k1 < zeroPoint D F (max m (a + K + 1)) := by
+      cases zeroPoint_ge_or_zero D F (max m (a + K + 1)) with
+      | inl h =>
+        have hk : k1 ≤ K := le_max_left _ _
+        omega
+      | inr hz0 =>
+        cases zeroPoint_zero_forces D F (max m (a + K + 1)) t0 hz0
+          hFcond with
+        | inl hm00 =>
+          have hle : a + K + 1 ≤ max m (a + K + 1) := le_max_right _ _
+          omega
+        | inr ht00 => omega
+    have hre2' : a + k2 < zeroPoint D F (max m (a + K + 1)) := by
+      cases zeroPoint_ge_or_zero D F (max m (a + K + 1)) with
+      | inl h =>
+        have hk : k2 ≤ K := le_max_right _ _
+        omega
+      | inr hz0 =>
+        cases zeroPoint_zero_forces D F (max m (a + K + 1)) t0 hz0
+          hFcond with
+        | inl hm00 =>
+          have hle : a + K + 1 ≤ max m (a + K + 1) := le_max_right _ _
+          omega
+        | inr ht00 => omega
+    have hmle : m ≤ zeroPoint D F (max m (a + K + 1)) := by
+      cases zeroPoint_ge_or_zero D F (max m (a + K + 1)) with
+      | inl h =>
+        exact le_trans (le_max_left _ _) h
+      | inr hz0 =>
+        cases zeroPoint_zero_forces D F (max m (a + K + 1)) t0 hz0
+          hFcond with
+        | inl hm00 =>
+          have hle : a + K + 1 ≤ max m (a + K + 1) := le_max_right _ _
+          omega
+        | inr ht00 => omega
+    have hbound := zeroPoint_bound D F (max m (a + K + 1))
+    refine ⟨zeroPoint D F (max m (a + K + 1)), hmle, by omega,
+      eVal_layerK_A hl1 hre1' hT1 hnil1 hF1',
+      eVal_layerK_A hl2 hre2' hT2 hnil2 hF2'⟩
+  · have ht0le : t0 ≤ a + K := by omega
+    exact ⟨t0, hm0, hle_bound t0 ht0le, hz1, hz2⟩
+
+theorem hitBound2_pair_layerK {k1 k2 : Nat} {cf1 cf2 : OCode}
+    (hl1 : SuccLayerK k1 cf1) (hl2 : SuccLayerK k2 cf2) :
+    HitBound2 (fun a t => eVal (.pair cf1 cf2) (Nat.pair a t) = 0)
+      (fun a m => (max m (a + max k1 k2 + 1) + 2)
+        ^ (2 ^ (max (coordDepth cf1) (coordDepth cf2)))) := by
+  intro a m hex
+  obtain ⟨t0, hm0, hz⟩ := hex
+  have hz' : eVal cf1 (Nat.pair a t0) = 0
+      ∧ eVal cf2 (Nat.pair a t0) = 0 := by
+    have h := hz
+    simp only [eVal] at h
+    exact pair_eq_zero_iff.mp h
+  obtain ⟨t', ht1, ht2, h1', h2'⟩ :=
+    pair_hit_bound_layerK hl1 hl2 a m ⟨t0, hm0, hz'.1, hz'.2⟩
+  refine ⟨t', ht1, ht2, ?_⟩
+  simp only [eVal]
+  exact pair_eq_zero_iff.mpr ⟨h1', h2'⟩
+
+#print axioms pair_hit_bound_layerK
+#print axioms hitBound2_pair_layerK
+
 end SquaredBoundShadow
