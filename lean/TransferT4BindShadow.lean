@@ -441,6 +441,349 @@ theorem no_global_coding_gap :
       classifyGap .gInputLen = "engineering" :=
   ⟨rfl, rfl, rfl⟩
 
+/-! ## 6. Loop_02: per-gap conditional discharges (pre-bump)
+
+Each theorem below discharges one named gap *conditional on its
+named field*; at the post-bump instantiation every field except
+the pin bundle and the clone endpoint is discharged by `rfl`
+(lambda/identity instantiation forms proved at the end of this
+section). Nothing here imports the clone. -/
+
+/-- G1/G2 named fields: the language cast and the predicate-pair
+identification, stated over abstract clone parameters. `LangC`
+stands for clone `Language Bool`, `coe` for the
+`(L : Set (List Bool))` coercion, `f` for the cast
+`LangT → LangC` (identity at instantiation), `inNQP` for
+`· ∈ NQuasiP encBits`, `cloneACC` for `· ∈ ACC0Thr`. -/
+structure PredPairIdHyp (LangT LangC : Type) (f : LangT → LangC)
+    (coe : LangC → Set (List Bool)) (inNQP : Set (List Bool) → Prop)
+    (cloneACC : LangC → Prop)
+    (memNQuasiPT memACC0ThrT : LangT → Prop) where
+  nqp_eq : memNQuasiPT = fun L => inNQP (coe (f L))
+  acc_eq : memACC0ThrT = fun L => cloneACC (f L)
+
+/-- G2 DISCHARGED conditional on `PredPairIdHyp`: the pointwise
+predicate iff's (definitional at lambda instantiation). -/
+theorem predPairIff_of_id {LangT LangC : Type} {f : LangT → LangC}
+    {coe : LangC → Set (List Bool)} {inNQP : Set (List Bool) → Prop}
+    {cloneACC : LangC → Prop} {memNQuasiPT memACC0ThrT : LangT → Prop}
+    (H : PredPairIdHyp LangT LangC f coe inNQP cloneACC memNQuasiPT memACC0ThrT) :
+    (∀ L : LangT, memNQuasiPT L ↔ inNQP (coe (f L))) ∧
+      (∀ L : LangT, memACC0ThrT L ↔ cloneACC (f L)) := by
+  refine ⟨fun L => ?_, fun L => ?_⟩
+  · rw [H.nqp_eq]
+  · rw [H.acc_eq]
+
+/-- G1+G2 DISCHARGED conditional on the cast surjectivity field
+plus `PredPairIdHyp`: the clone unconditional conclusion
+(`¬ ∀ L : LangC, inNQP (coe L) → cloneACC L`, the abstract form
+of NQuasiPNotACC0Thr:203-204) transports to the repo conclusion.
+At instantiation `f = id`, surjectivity is `fun L => ⟨L, rfl⟩`
+and the cast is the identity on `Language Bool`. No coding
+retraction occurs (S2). -/
+theorem sep_of_cast_of_predPairId {LangT LangC : Type} {f : LangT → LangC}
+    (hf : Function.Surjective f)
+    {coe : LangC → Set (List Bool)} {inNQP : Set (List Bool) → Prop}
+    {cloneACC : LangC → Prop} {memNQuasiPT memACC0ThrT : LangT → Prop}
+    (H : PredPairIdHyp LangT LangC f coe inNQP cloneACC memNQuasiPT memACC0ThrT)
+    (hclone : ¬ ∀ L : LangC, inNQP (coe L) → cloneACC L) :
+    SepACC0Thr LangT memNQuasiPT memACC0ThrT := by
+  obtain ⟨hN, hA⟩ := predPairIff_of_id H
+  intro hall
+  apply hclone
+  intro L hL
+  obtain ⟨LT, rfl⟩ := hf L
+  exact (hA LT).1 (hall LT ((hN LT).2 hL))
+
+/-- G1 DISCHARGED at identity cast: surjectivity of `id` is
+constructive (`fun L => ⟨L, rfl⟩`), no field needed post-bump
+when `LangT := LangC`. -/
+theorem surjective_id' {α : Type} : Function.Surjective (id : α → α) :=
+  fun L => ⟨L, rfl⟩
+
+/-- G2 DISCHARGED at lambda instantiation: when the repo
+predicates are *defined* as the clone predicates composed with
+the cast, `PredPairIdHyp` holds by `rfl` fields. This is the
+exact form post-bump instantiation takes. -/
+theorem predPairIdHyp_rfl {LangT LangC : Type} {f : LangT → LangC}
+    {coe : LangC → Set (List Bool)} {inNQP : Set (List Bool) → Prop}
+    {cloneACC : LangC → Prop} :
+    PredPairIdHyp LangT LangC f coe inNQP cloneACC
+      (fun L => inNQP (coe (f L))) (fun L => cloneACC (f L)) :=
+  ⟨rfl, rfl⟩
+
+/-- G3 DISCHARGED (definitional): on `CircT := Σ n, Circ n` the
+clone length function `Sigma.fst` (ThrWitnessVerifier:111) and
+the lambda `fun c => c.1` are the same function, so the abstract
+decider hypotheses at the two length functions coincide by
+`Iff.rfl`. Combined with `accThrDecider_transport_inputLen`
+(section 2), G3 needs no post-bump field at all when
+`inputLenT := Sigma.fst` (recommended instantiation, matching
+the clone verbatim). -/
+theorem decider_sigma_fst_iff {Circ : Nat → Type}
+    {evalSat : (Σ n, Circ n) → Prop} :
+    AccThrDeciderHyp (Σ n, Circ n) Sigma.fst evalSat ↔
+      AccThrDeciderHyp (Σ n, Circ n) (fun c : Σ n, Circ n => c.1) evalSat :=
+  Iff.rfl
+
+/-- G3 runtime form: the clone runtime bound
+`M * 2^(c.1 - c₀ * c.1^δ) + M` (ThrSAT:771) is *syntactically*
+the repo bound at `inputLenT := Sigma.fst` (applied form). -/
+theorem runtime_sigma_fst_eq {Circ : Nat → Type} (c : Σ n, Circ n)
+    (M : Nat) (c₀ δ : ℝ) :
+    (M : ℝ) * (2 : ℝ) ^ (((fun c : Σ n, Circ n => c.1) c : ℝ)
+      - c₀ * (((fun c : Σ n, Circ n => c.1) c : ℝ)) ^ δ) + M =
+      (M : ℝ) * (2 : ℝ) ^ ((c.1 : ℝ) - c₀ * (c.1 : ℝ) ^ δ) + M := rfl
+
+/-- G7 DISCHARGED (weakening): an all-moduli fast premise
+restricted to `m ≥ 2` — the exact restriction the conditional
+endpoint consumes (ThrLowerBounds:218-220). Pure logic, no field. -/
+theorem fast_ge_two_of_all {Fast : Nat → Nat → Prop}
+    (hAll : ∀ m d : Nat, Fast m d) (m : Nat) (_hm : m ≥ 2) (d : Nat) :
+    Fast m d :=
+  hAll m d
+
+/-- G7 on the conditional route: a `CloneSepCond` at the
+all-moduli premise yields the clone conclusion from the
+`∀ m ≥ 2` reading by weakening (contrapositive direction of
+`fast_ge_two_of_all` composed with the endpoint field). -/
+theorem cloneSepCond_of_allModulus {Fast : Nat → Nat → Prop} {Lang : Type}
+    {cloneNQP cloneACC : Lang → Prop}
+    (hCond : CloneSepCond (∀ m ≥ 2, ∀ d, Fast m d) Lang cloneNQP cloneACC)
+    (hAll : ∀ m d : Nat, Fast m d) :
+    CloneSepUncond Lang cloneNQP cloneACC :=
+  hCond.sep_of_fast (fun m hm d => fast_ge_two_of_all hAll m hm d)
+
+/-- G7 disposition, direct route: the unconditional endpoint
+needs NO `m ≥ 2` hypothesis at the binding site. Its internal
+proof applies `exists_accThrSAT_decider m (d+3)` at whatever
+modulus the assumed containment supplies, discarding the
+`2 ≤ m` component (`⟨m, -, hLm⟩`, NQuasiPNotACC0Thr:207); the
+`m ≥ 2` restriction enters only through (i) the conditional
+endpoint's premise shape (ThrLowerBounds:219) and (ii)
+`DeciderToFastHyp` (G5), where the `∀ m ≥ 2` fast statement is
+produced by weakening the decider's `∀ m` (ThrSAT:761).
+This theorem is `hierarchyStep_of_cloneUncond` restated with
+the modulus accounting in its statement name. -/
+theorem hierarchyStep_of_cloneUncond_modulusFree {CircT : Type}
+    {inputLen : CircT → Nat} {evalSat : CircT → Prop} {Lang : Type}
+    {cloneNQP cloneACC : Lang → Prop}
+    (hclone : CloneSepUncond Lang cloneNQP cloneACC) :
+    HierarchyStepHyp CircT inputLen evalSat Lang cloneNQP cloneACC :=
+  hierarchyStep_of_cloneUncond hclone
+
+/-! ## 7. G4: eval/guard folding, composed with banked T1/T6
+
+Replays `TransferDecompShadow` section 1 (guarded shape) and
+section 8 (`accThrDecider_of_guarded`, DISCHARGED there at
+fcc999e6) — the T1 guard transport and T6 junk-extension
+conversion — then composes explicitly with the residual
+alignment field. Clone instantiation post-bump:
+`guarded c := c.2.topDepth ≤ d ∧ ((encAccThrCircuit 1 c).length : ℝ) ≤ 2^(c.1^ε)`
+(conjunction form of ThrSAT:766-767), `evalSatRaw c :=
+∃ x : BitString c.1, c.2.eval m x 0 = true` (ThrSAT:768);
+the alignment field below is then `Iff.rfl` when `evalSatT` is
+defined as the guarded conjunction. -/
+
+/-- Replay of `TransferDecompShadow.GuardedDeciderShape`
+(lines 114-120): clone-shaped guarded decider existence. -/
+structure GuardedDeciderShape (CircT : Type) (inputLen : CircT → Nat)
+    (guarded : CircT → Prop) (evalSatRaw : CircT → Prop) where
+  exists_decider : ∃ (ε δ c₀ : ℝ), 0 < ε ∧ ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+    ∃ (decideSAT : CircT → Bool) (T : CircT → Nat),
+      (∀ c, guarded c → (decideSAT c = true ↔ evalSatRaw c)) ∧
+      ∃ M : Nat, ∀ c, guarded c →
+        (T c : ℝ) ≤ M * (2 : ℝ) ^ ((inputLen c : ℝ) - c₀ * (inputLen c : ℝ) ^ δ) + M
+
+/-- Replay of TransferDecompShadow section 8 helper
+(`bound_nonneg`, lines 370-375). -/
+theorem bound_nonnegT4 (M : Nat) (x : ℝ) :
+    0 ≤ (M : ℝ) * (2 : ℝ) ^ x + M := by
+  have h1 : 0 ≤ (M : ℝ) * (2 : ℝ) ^ x :=
+    mul_nonneg (Nat.cast_nonneg M) (Real.rpow_nonneg (by norm_num) x)
+  have h2 : (0 : ℝ) ≤ (M : ℝ) := Nat.cast_nonneg M
+  linarith
+
+/-- Replay of `TransferDecompShadow.accThrDecider_of_guarded`
+(lines 387-412) DISCHARGED: guarded decider gives the full
+abstract decider at the guarded predicate (T1 folding + T6
+junk extension). Copied proof; this file does not import the
+sister shadow (same replay discipline as loop_01). -/
+theorem accThrDecider_of_guardedT4 {CircT : Type} {inputLen : CircT → Nat}
+    {guarded evalSatRaw : CircT → Prop}
+    (H : GuardedDeciderShape CircT inputLen guarded evalSatRaw) :
+    AccThrDeciderHyp CircT inputLen (fun c => guarded c ∧ evalSatRaw c) := by
+  classical
+  obtain ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀, decideSAT, T, hcorr, M, hruntime⟩ :=
+    H.exists_decider
+  refine ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀,
+    fun c => if guarded c then decideSAT c else false,
+    fun c => if guarded c then T c else 0, ?_, M, ?_⟩
+  · intro c
+    by_cases hg : guarded c
+    · dsimp only
+      rw [if_pos hg]
+      exact (hcorr c hg).trans (and_iff_right hg).symm
+    · dsimp only
+      rw [if_neg hg]
+      simp [hg]
+  · intro c
+    by_cases hg : guarded c
+    · dsimp only
+      rw [if_pos hg]
+      exact hruntime c hg
+    · dsimp only
+      rw [if_neg hg, Nat.cast_zero]
+      exact bound_nonnegT4 M _
+
+/-- G4 residual alignment field (named): the repo
+satisfiability predicate agrees pointwise with the guarded
+conjunction. DISCHARGED by `Iff.rfl` at the instantiation
+`evalSatT := fun c => guarded c ∧ evalSatRaw c`; any other
+choice of `evalSatT` owes exactly this iff and nothing else. -/
+structure EvalSatAlignHyp (CircT : Type) (guarded evalSatRaw evalSatT : CircT → Prop) where
+  align_iff : ∀ c : CircT, evalSatT c ↔ (guarded c ∧ evalSatRaw c)
+
+/-- G4 alignment at the defining instantiation is `Iff.rfl`. -/
+theorem evalSatAlignHyp_rfl {CircT : Type} {guarded evalSatRaw : CircT → Prop} :
+    EvalSatAlignHyp CircT guarded evalSatRaw
+      (fun c => guarded c ∧ evalSatRaw c) :=
+  ⟨fun _ => Iff.rfl⟩
+
+/-- Decider transport along a satisfiability iff (logic,
+discharged): correctness component rewritten by the iff;
+runtime untouched. -/
+theorem accThrDecider_transport_evalSat {CircT : Type} {inputLen : CircT → Nat}
+    {evalSat evalSat' : CircT → Prop}
+    (h : ∀ c : CircT, evalSat' c ↔ evalSat c)
+    (H : AccThrDeciderHyp CircT inputLen evalSat) :
+    AccThrDeciderHyp CircT inputLen evalSat' := by
+  obtain ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀, decideSAT, T, hcorr, M, hruntime⟩ :=
+    H.exists_decider
+  exact ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀, decideSAT, T,
+    fun c => (hcorr c).trans (h c).symm, M, hruntime⟩
+
+/-- G4 DISCHARGED conditional on `EvalSatAlignHyp`: guarded
+clone-shaped decider + alignment + hierarchy step at the repo
+predicate yield `SepACC0Thr`, by explicit composition
+`accThrDecider_of_guardedT4` → transport → T4 step. The clone
+content consumed is exactly the guarded shape at ThrSAT:761-771
+(direct route needs it only through the endpoint's internal
+proof; conditional route needs it through G5). -/
+theorem sep_of_guarded_align {CircT : Type} {inputLenT : CircT → Nat}
+    {guarded evalSatRaw evalSatT : CircT → Prop} {LangT : Type}
+    {memNQuasiPT memACC0ThrT : LangT → Prop}
+    (Hguard : GuardedDeciderShape CircT inputLenT guarded evalSatRaw)
+    (halign : EvalSatAlignHyp CircT guarded evalSatRaw evalSatT)
+    (Hstep : HierarchyStepHyp CircT inputLenT evalSatT LangT memNQuasiPT memACC0ThrT) :
+    SepACC0Thr LangT memNQuasiPT memACC0ThrT := by
+  intro hall
+  exact Hstep.step hall
+    (accThrDecider_transport_evalSat (fun c => halign.align_iff c)
+      (accThrDecider_of_guardedT4 Hguard))
+
+/-! ## 8. Post-bump binding script (loop_02 deliverable)
+
+`PostBumpFields` bundles every field the binding consumes.
+Post-bump inhabitation plan, field by field: `htierA` is the
+real `TierAPinHypV3` (its `bump` outcomes at the bumped pins and
+its `decider` from `exists_accThrSAT_decider` via G4/G5
+instantiation); `cast_surj` is `surjective_id'` at
+`LangT := Language Bool`; `predId` is `predPairIdHyp_rfl` at the
+lambda predicates; `halign` is `evalSatAlignHyp_rfl` at the
+guarded-conjunction `evalSatT`; `cloneUncond` is the imported
+`not_forall_NQuasiP_mem_ACC0Thr` (NQuasiPNotACC0Thr:203-204) at
+the abstract parameters. The remaining *non-definitional* named
+fields after this loop are therefore exactly: the pin bundle
+interior (slot/thr/fp outcomes at v4.37 + decider) and the clone
+endpoint — everything else is `rfl`-inhabitable today. -/
+
+/-- Post-bump field bundle (direct route). All fields named;
+none inhabited pre-bump beyond the `rfl` forms proved above. -/
+structure PostBumpFields (CircT : Type) (inputLenT : CircT → Nat)
+    (evalSatT guarded evalSatRaw : CircT → Prop)
+    (LangT LangC : Type) (f : LangT → LangC)
+    (coe : LangC → Set (List Bool)) (inNQP : Set (List Bool) → Prop)
+    (cloneACC : LangC → Prop)
+    (memNQuasiPT memACC0ThrT : LangT → Prop)
+    (slotOk thrOk fpOk : Prop) where
+  htierA : TierAPinHypV3 CircT inputLenT evalSatT slotOk thrOk fpOk
+  cast_surj : Function.Surjective f
+  predId : PredPairIdHyp LangT LangC f coe inNQP cloneACC memNQuasiPT memACC0ThrT
+  halign : EvalSatAlignHyp CircT guarded evalSatRaw evalSatT
+  guardedDecider : GuardedDeciderShape CircT inputLenT guarded evalSatRaw
+  /-- DEFERRED-TO-BUMP: the imported clone endpoint
+  `not_forall_NQuasiP_mem_ACC0Thr` at the abstract parameters. -/
+  cloneUncond : ¬ ∀ L : LangC, inNQP (coe L) → cloneACC L
+
+/-- POST-BUMP BINDING (direct route): from the field bundle to
+the repo `SepACC0Thr` conjunct, ready to instantiate at the
+bumped pins. Proof is `sep_of_cast_of_predPairId` applied to
+the bundle fields; the guarded-decider and alignment fields are
+carried in the bundle (they discharge G4 at instantiation and
+feed the conditional route below) and are not needed by this
+proof term, exactly as `t4Bind_uncond` does not consume
+`htierA.decider`. -/
+theorem t4Bind_postBump {CircT : Type} {inputLenT : CircT → Nat}
+    {evalSatT guarded evalSatRaw : CircT → Prop}
+    {LangT LangC : Type} {f : LangT → LangC}
+    {coe : LangC → Set (List Bool)} {inNQP : Set (List Bool) → Prop}
+    {cloneACC : LangC → Prop}
+    {memNQuasiPT memACC0ThrT : LangT → Prop}
+    {slotOk thrOk fpOk : Prop}
+    (F : PostBumpFields CircT inputLenT evalSatT guarded evalSatRaw
+      LangT LangC f coe inNQP cloneACC memNQuasiPT memACC0ThrT
+      slotOk thrOk fpOk) :
+    SepACC0Thr LangT memNQuasiPT memACC0ThrT :=
+  sep_of_cast_of_predPairId F.cast_surj F.predId F.cloneUncond
+
+/-- POST-BUMP BINDING (conditional route, G5 consumed):
+`TierAPinHypV3` + `DeciderToFastHyp` (G5, the only
+formalization-class field) + clone conditional endpoint at
+`∀ m ≥ 2` + cast/predicate fields ⇒ repo conclusion. G7 enters
+only here, as the weakening in `cloneSepCond_of_allModulus` /
+`fast_ge_two_of_all` when the fast premise is produced from the
+all-moduli decider. -/
+theorem t4Bind_postBump_cond {CircT : Type} {inputLenT : CircT → Nat}
+    {evalSatT : CircT → Prop} {Fast : Nat → Nat → Prop} {LangT LangC : Type}
+    {f : LangT → LangC}
+    {coe : LangC → Set (List Bool)} {inNQP : Set (List Bool) → Prop}
+    {cloneACC : LangC → Prop}
+    {memNQuasiPT memACC0ThrT : LangT → Prop}
+    {slotOk thrOk fpOk : Prop}
+    (htierA : TierAPinHypV3 CircT inputLenT evalSatT slotOk thrOk fpOk)
+    (hf : Function.Surjective f)
+    (Hpred : PredPairIdHyp LangT LangC f coe inNQP cloneACC memNQuasiPT memACC0ThrT)
+    (hFast : DeciderToFastHyp CircT inputLenT evalSatT (∀ m ≥ 2, ∀ d, Fast m d))
+    (hCond : CloneSepCond (∀ m ≥ 2, ∀ d, Fast m d) LangC
+      (fun L => inNQP (coe L)) cloneACC) :
+    SepACC0Thr LangT memNQuasiPT memACC0ThrT := by
+  obtain ⟨hN, hA⟩ := predPairIff_of_id Hpred
+  intro hall
+  exact (hCond.sep_of_fast (hFast.of_decider htierA.decider))
+    (fun L hL => by
+      obtain ⟨LT, rfl⟩ := hf L
+      exact (hA LT).1 (hall LT ((hN LT).2 hL)))
+
+/-- G4 at the binding site: from the bundle's guarded decider
+and alignment, the repo decider field at `evalSatT` — the exact
+term `TierAPinHypV3.decider` must equal post-bump (alignment eq
+is the residual G4 field; `rfl`-inhabitable at the guarded
+conjunction instantiation). -/
+theorem deciderAtEvalSatT_of_postBump {CircT : Type} {inputLenT : CircT → Nat}
+    {evalSatT guarded evalSatRaw : CircT → Prop}
+    {LangT LangC : Type} {f : LangT → LangC}
+    {coe : LangC → Set (List Bool)} {inNQP : Set (List Bool) → Prop}
+    {cloneACC : LangC → Prop}
+    {memNQuasiPT memACC0ThrT : LangT → Prop}
+    {slotOk thrOk fpOk : Prop}
+    (F : PostBumpFields CircT inputLenT evalSatT guarded evalSatRaw
+      LangT LangC f coe inNQP cloneACC memNQuasiPT memACC0ThrT
+      slotOk thrOk fpOk) :
+    AccThrDeciderHyp CircT inputLenT evalSatT :=
+  accThrDecider_transport_evalSat (fun c => F.halign.align_iff c)
+    (accThrDecider_of_guardedT4 F.guardedDecider)
+
 #print axioms sepACC0Thr_unfold
 #print axioms cloneSepUncond_iff_sep
 #print axioms sep_of_cloneSep_of_predIff
@@ -456,5 +799,22 @@ theorem no_global_coding_gap :
 #print axioms classifyGap_deciderToFast
 #print axioms classifyGap_inputLen
 #print axioms no_global_coding_gap
+#print axioms predPairIff_of_id
+#print axioms sep_of_cast_of_predPairId
+#print axioms surjective_id'
+#print axioms predPairIdHyp_rfl
+#print axioms decider_sigma_fst_iff
+#print axioms runtime_sigma_fst_eq
+#print axioms fast_ge_two_of_all
+#print axioms cloneSepCond_of_allModulus
+#print axioms hierarchyStep_of_cloneUncond_modulusFree
+#print axioms bound_nonnegT4
+#print axioms accThrDecider_of_guardedT4
+#print axioms evalSatAlignHyp_rfl
+#print axioms accThrDecider_transport_evalSat
+#print axioms sep_of_guarded_align
+#print axioms t4Bind_postBump
+#print axioms t4Bind_postBump_cond
+#print axioms deciderAtEvalSatT_of_postBump
 
 end TransferT4BindShadow
