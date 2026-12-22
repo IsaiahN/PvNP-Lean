@@ -15570,4 +15570,49 @@ theorem hitBound1_comp_succ_plain {f : OCode} (hf : plainB f = true)
 #print axioms hitBound2_pair_compOuter_zero
 #print axioms hitBound1_comp_succ_plain
 
+/-! ## Control counterexample at constructed points (sqbound_38 S1)
+
+PHASE 2 fill-in. The all-true-prefix interior control at
+zeroPoint-constructed points is FALSE in general for
+outer depth `o >= 1`: kernel counterexample
+`compOuter_control_counterexample` (all components by
+`decide`): outer code `comp (comp right right) succ`
+(SuccLayerK 1, core `comp right right`), inner `right`
+(plain), `a = 0`, `m = 2`.
+
+- Hit at `t0 = 4` in regime A (`0 + 0 < 4`) with
+  intermediate value `w0 = eVal right (pair 0 4) = 4`
+  satisfying the `u = []` interior inequality
+  `fst w0 + 1 < snd w0` (`4 = pair 0 2`: `0 + 1 < 2`).
+- The sq37 construction point
+  `t' = zeroPoint 3 [[false,false]] 2` (here
+  `D = 3 = coordDepth (comp cg f)`,
+  `F = {[false,false]}` the composed false-projections,
+  lower bound `max m (a+I+1) = 2`) has intermediate
+  value `w' = eVal right (pair 0 t') = t'` with
+  `fst w' + 1 < snd w'` FALSE, and is not a hit.
+
+So no proof of regime preservation from vanishing
+prescriptions alone exists; the remaining term is
+two-sided prescription (prescribe queried-prefix
+inequalities, not only vanishing) or a different
+construction (record D3). The `o = 0` unconditional
+bound (sq37) is unaffected. -/
+
+theorem compOuter_control_counterexample :
+    eVal (.comp (.comp (.comp .right .right) .succ) .right)
+        (Nat.pair 0 4) = 0
+      ∧ (0 + 0 < 4)
+      ∧ (eVal .right (Nat.pair 0 4)).unpair.1 + 1
+          < (eVal .right (Nat.pair 0 4)).unpair.2
+      ∧ eVal (.comp (.comp (.comp .right .right) .succ) .right)
+          (Nat.pair 0 (zeroPoint 3 [[false, false]] 2)) ≠ 0
+      ∧ ¬ ((eVal .right
+            (Nat.pair 0 (zeroPoint 3 [[false, false]] 2))).unpair.1 + 1
+          < (eVal .right
+            (Nat.pair 0 (zeroPoint 3 [[false, false]] 2))).unpair.2) := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide⟩
+
+#print axioms compOuter_control_counterexample
+
 end SquaredBoundShadow
