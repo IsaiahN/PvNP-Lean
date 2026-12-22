@@ -164,7 +164,22 @@ give `a`-independence with `HitBound1`-to-`HitBound2`
 transfer, and prec rounds are constant (true-head) /
 `a`-independent (false-head); mixed essential sets with
 length-`<=1` coordinates of both heads remain the exact
-open prescription term (see loop_sqbound_29).
+open prescription term (see loop_sqbound_29), and
+(loop sqbound_30, ZOOM short-coordinate stratum) split
+determination at searched inputs
+(`eVal_pair_eq_of_split_agree`: `[]`/true-side/false-side
+agreement on essential sets forces equal values; same-`a`
+false-side transfer `pair_hit_of_false_agree_same_a`, with
+`[]`-essential rigidity `t'=t0`), disjoint short-coordinate
+validations (`pair_left_right_no_hit`,
+`rfind'_pair_left_right_none`, succ-pair disjointness in
+`eVal`/`zeroEq` forms), and cf4 short-coord solving (all
+three short depB2 computations false; essential set
+all-false-headed; `hitBound2_cf4_via_ess` re-derives
+`Phi=(sqrt(sqrt m)+1)^4` through the essential transfer);
+fresh values on mixed false-side essential systems bounded
+in `(a,m,code)` remain the exact open term (see
+loop_sqbound_30).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
