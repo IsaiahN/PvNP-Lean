@@ -11786,6 +11786,391 @@ theorem progAll_exactAt (acode : Nat) (O : Nat → Bool) (c : Circ) :
     ExactAt (progAll acode c) O acode c :=
   listExactAt_imp_exactAt (progAll_listExactAt acode O c)
 
+
+/-! ## 42. (loop_bridgecoding_18, Task 1) fuelOf packaging:
+progAll traced evaluation at the explicit recursive fuel
+
+- `fuelOf : Circ -> Nat`: leaves 2 (oracleLeaf k+2),
+  notC/oracleOf max(sub,3), andC/orC max(max a b,25),
+  iteC max(max cond x y)+50 (dominates loop_14 lazySel
+  assembly: choiceCode internal fuels are subcode fuel
+  +20, assembly padding +10; 50 is a safe explicit guard).
+- `yChoiceCode_eval1_at`, `choiceCode_eval1_at`,
+  `choiceCode_eval0_at`: choiceCode evaluations at a given
+  sufficiently large fuel (explicit-fuel versions of the
+  loop_09/11 existential lemmas, for bits).
+- `progAll_evalT_at_fuelOf`: evalT of progAll at fuelOf c
+  is the canonical triple (bit, lazy count, traceC), for
+  all c, by the loop_17 induction with fuelOf in place of
+  the existentials.
+- `progAll_tmCost_at_fuelOf`: tmCost form:
+  `tmCost O (fuelOf c) (progAll acode c) 0
+   = (fuelOf c, (evalC O (assign acode) c).2.1)`. -/
+
+/-- Explicit recursive fuel for progAll (dial packaging). -/
+def fuelOf : Circ → Nat
+  | .constF => 2
+  | .constT => 2
+  | .input _ => 2
+  | .oracleLeaf k => k + 2
+  | .notC c => max (fuelOf c) 3
+  | .andC a b => max (max (fuelOf a) (fuelOf b)) 25
+  | .orC a b => max (max (fuelOf a) (fuelOf b)) 25
+  | .oracleOf c => max (fuelOf c) 3
+  | .iteC cond x y =>
+      max (max (fuelOf cond) (fuelOf x)) (fuelOf y) + 50
+
+/-- Every circuit has fuel at least 2. -/
+theorem fuelOf_pos : ∀ c : Circ, 2 ≤ fuelOf c := by
+  intro c
+  cases c <;> simp only [fuelOf] <;> omega
+
+/-- yChoiceCode at input 1 at explicit fuel >= 10. -/
+theorem yChoiceCode_eval1_at {Y : OCode} {O : Nat → Bool} {F : Nat}
+    (hF : 10 ≤ F) :
+    OEvalnQ O F (yChoiceCode Y) 1 = some (0, 0) := by
+  have h10 : OEvalnQ O 10 (yChoiceCode Y) 1 = some (0, 0) := by
+    have hpair : OEvalnQ O 10 (.pair .zero notProg) 1
+        = some (Nat.pair 0 0, 0) := by
+      have h1 := OEvalnQ_pair_some O 10 (by omega) .zero notProg 1 0
+        (1 - 1) 0 0 (by omega) (OEvalnQ_zero_some O _ (by omega) 1 (by omega))
+        (notProg_eval O 10 1 (by omega) (by omega))
+      simpa using h1
+    have hprec : OEvalnQ O 10 (.prec .zero (.comp Y .zero))
+        (Nat.pair 0 0) = some (0, 0) :=
+      OEvalnQ_prec_zero_some O 9 .zero (.comp Y .zero) 0 0 0
+        (by have e : Nat.pair 0 0 = 0 := rfl; omega)
+        (OEvalnQ_zero_some O _ (by omega) 0 (by omega))
+    have hwhole := OEvalnQ_comp_some O 10 (by omega) _ _ 1 _ _ _ _
+      (by omega) (by have e : Nat.pair 0 0 = 0 := rfl; omega) hpair hprec
+    simpa [yChoiceCode] using hwhole
+  exact OEvalnQ_mono 10 F hF _ 1 O _ h10
+
+/-- choiceCode at stop 1 at explicit fuel. -/
+theorem choiceCode_eval1_at {X Y : OCode} {O : Nat → Bool} {F vx qx : Nat}
+    (hF : 10 ≤ F) (hX : OEvalnQ O F X 0 = some (vx, qx)) :
+    OEvalnQ O F (choiceCode X Y) 1 = some (vx, qx) := by
+  have hpair : OEvalnQ O F (.pair (yChoiceCode Y) (.pair .left .right)) 1
+      = some (Nat.pair 0 1, 0 + 0) := by
+    have hid1 : OEvalnQ O F (.pair .left .right) 1 = some (1, 0) :=
+      idCode_eval O F (by omega) 1 (by omega)
+    have h1 := OEvalnQ_pair_some O F (by omega) (yChoiceCode Y)
+      (.pair .left .right) 1 0 1 0 0
+      (by omega) (yChoiceCode_eval1_at hF) hid1
+    simpa using h1
+  have hpick : OEvalnQ O F (pickCode X) (Nat.pair 0 1) = some (vx, qx) :=
+    pickCode_eval_pair1 (by omega) (by omega)
+      (by have e : Nat.pair 0 1 = 1 := rfl; omega)
+      (by have e : Nat.pair 0 0 = 0 := rfl; omega)
+      (by have e : Nat.pair 0 (Nat.pair 0 0) = 0 := rfl; omega) hX
+  have hwhole := OEvalnQ_comp_some O F (by omega) _ _ 1 _ _ _ _
+    (by omega) (by have e : Nat.pair 0 1 = 1 := rfl; omega) hpair hpick
+  simpa [choiceCode] using hwhole
+
+/-- yChoiceCode at input 0 at explicit fuel (bit values). -/
+theorem yChoiceCode_eval0_at {Y : OCode} {O : Nat → Bool} {F vy qy : Nat}
+    (hF : 10 ≤ F) (hvy : vy ≤ 1)
+    (hY : OEvalnQ O F Y 0 = some (vy, qy)) :
+    OEvalnQ O F (yChoiceCode Y) 0 = some (vy, qy) := by
+  obtain ⟨F', rfl⟩ : ∃ F', F = F' + 10 := ⟨F - 10, by omega⟩
+  have hpair : OEvalnQ O (F' + 10) (.pair .zero notProg) 0
+      = some (Nat.pair 0 1, 0) := by
+    have h1 := OEvalnQ_pair_some O (F' + 10) (by omega) .zero notProg 0 0
+      (1 - 0) 0 0 (by omega) (OEvalnQ_zero_some O _ (by omega) 0 (by omega))
+      (notProg_eval O (F' + 10) 0 (by omega) (by omega))
+    simpa using h1
+  have hprec : OEvalnQ O (F' + 10) (.prec .zero (.comp Y .zero))
+      (Nat.pair 0 1) = some (vy, 0 + 0 + qy) := by
+    have hstep : OEvalnQ O (F' + 10) (.comp Y .zero)
+        (Nat.pair 0 (Nat.pair 0 0)) = some (vy, qy) := by
+      have epair : Nat.pair 0 (Nat.pair 0 0) = 0 := rfl
+      have h1 := OEvalnQ_comp_some O (F' + 10) (by omega) Y .zero
+        (Nat.pair 0 (Nat.pair 0 0)) 0 vy 0 qy
+        (by omega)
+        (by omega) (OEvalnQ_zero_some O _ (by omega) _ (by omega)) hY
+      simpa using h1
+    have hfin := OEvalnQ_prec_one_some O (F' + 8) .zero (.comp Y .zero)
+      0 0 0 0 0 vy qy
+      (by have e : Nat.pair 0 1 = 1 := rfl; omega)
+      (OEvalnQ_zero_some O _ (by omega) 0 (by omega))
+      (OEvalnQ_prec_zero_some O (F' + 8) .zero (.comp Y .zero) 0 0 0
+        (by have e : Nat.pair 0 0 = 0 := rfl; omega)
+        (OEvalnQ_zero_some O _ (by omega) 0 (by omega))) hstep
+    exact hfin
+  have hwhole := OEvalnQ_comp_some O (F' + 10) (by omega) _ _ 0 _ _ _ _
+    (by omega) (by have e : Nat.pair 0 1 = 1 := rfl; omega) hpair hprec
+  simpa [yChoiceCode] using hwhole
+
+/-- choiceCode at stop 0 at explicit fuel (bit values). -/
+theorem choiceCode_eval0_at {X Y : OCode} {O : Nat → Bool} {F vy qy : Nat}
+    (hF : 10 ≤ F) (hvy : vy ≤ 1)
+    (hY : OEvalnQ O F Y 0 = some (vy, qy)) :
+    OEvalnQ O F (choiceCode X Y) 0 = some (vy, qy) := by
+  have hid0 : OEvalnQ O F (.pair .left .right) 0 = some (0, 0) :=
+    idCode_eval O F (by omega) 0 (by omega)
+  have hpair : OEvalnQ O F (.pair (yChoiceCode Y) (.pair .left .right)) 0
+      = some (Nat.pair vy 0, qy + 0) := by
+    have h1 := OEvalnQ_pair_some O F (by omega) (yChoiceCode Y)
+      (.pair .left .right) 0 vy 0 qy 0
+      (by omega) (yChoiceCode_eval0_at hF hvy hY) hid0
+    simpa using h1
+  have hpick : OEvalnQ O F (pickCode X) (Nat.pair vy 0) = some (vy, 0) := by
+    have hple : Nat.pair vy 0 ≤ 3 :=
+      pair_le_three_of_le_one vy 0 hvy (by norm_num)
+    exact pickCode_eval_pair0 (r := vy) (by omega) (by omega) (by omega)
+  have hple2 : Nat.pair vy 0 ≤ F - 1 := by
+    have hple : Nat.pair vy 0 ≤ 3 :=
+      pair_le_three_of_le_one vy 0 hvy (by norm_num)
+    omega
+  have hwhole := OEvalnQ_comp_some O F (by omega) _ _ 0 _ _ _ _
+    (by omega) (by omega) hpair hpick
+  simpa [choiceCode] using hwhole
+
+/-- progAll traced evaluation at the explicit fuelOf fuel:
+the canonical triple, for every circuit. -/
+theorem progAll_evalT_at_fuelOf (acode : Nat) (O : Nat → Bool) :
+    ∀ c : Circ, evalT O (fuelOf c) (progAll acode c) 0
+      = some ((if (evalC O (assign acode) c).1 then 1 else 0),
+          (evalC O (assign acode) c).2.1,
+          traceC O (assign acode) c) := by
+  intro c
+  induction c with
+  | constF =>
+    exact evalT_constNat_at 0 2 0 O (by norm_num) (by norm_num)
+  | constT =>
+    exact evalT_constNat_at 1 2 0 O (by norm_num) (by norm_num)
+  | input i =>
+    exact evalT_constNat_at _ 2 0 O
+      (by cases assign acode i <;> simp) (by norm_num)
+  | oracleLeaf k =>
+    exact evalT_query_const_at O (k + 2) k 0 (by omega) (by omega)
+  | notC c ih =>
+    have hF3 : 3 ≤ fuelOf (Circ.notC c) := by
+      simp only [fuelOf]; omega
+    have hsub : evalT O (fuelOf (Circ.notC c)) (progAll acode c) 0
+        = some ((if (evalC O (assign acode) c).1 then 1 else 0),
+            (evalC O (assign acode) c).2.1,
+            traceC O (assign acode) c) :=
+      evalT_mono_ge _ O _ 0 _ _ _ ih _ (by simp only [fuelOf]; omega)
+    obtain ⟨ln, hln⟩ := evalT_of_some (fuelOf (Circ.notC c)) O notProg
+      (if (evalC O (assign acode) c).1 then 1 else 0) (1 - (if (evalC O (assign acode) c).1 then 1 else 0)) 0
+      (notProg_eval O (fuelOf (Circ.notC c)) _
+        (by cases (evalC O (assign acode) c).1 <;> simp) (by omega))
+    obtain ⟨_, hlen⟩ := evalT_spec _ O notProg _ _ 0 ln hln
+    have hln0 : ln = [] := List.length_eq_zero_iff.mp hlen
+    rw [hln0] at hln
+    have hwhole := evalT_comp_of O _ notProg (progAll acode c) 0 _ _ _ 0
+      (traceC O (assign acode) c) [] hsub hln
+    cases hb : (evalC O (assign acode) c).1 <;>
+      simpa [progAll, traceC, evalC, hb] using hwhole
+  | andC a b iha ihb =>
+    have hF25 : 25 ≤ fuelOf (Circ.andC a b) := by
+      simp only [fuelOf]; omega
+    have hsuba : evalT O (fuelOf (Circ.andC a b)) (progAll acode a) 0
+        = some ((if (evalC O (assign acode) a).1 then 1 else 0),
+            (evalC O (assign acode) a).2.1,
+            traceC O (assign acode) a) :=
+      evalT_mono_ge _ O _ 0 _ _ _ iha _ (by simp only [fuelOf]; omega)
+    have hsubb : evalT O (fuelOf (Circ.andC a b)) (progAll acode b) 0
+        = some ((if (evalC O (assign acode) b).1 then 1 else 0),
+            (evalC O (assign acode) b).2.1,
+            traceC O (assign acode) b) :=
+      evalT_mono_ge _ O _ 0 _ _ _ ihb _ (by simp only [fuelOf]; omega)
+    have hpair := evalT_pair_of O _ _ _ 0 _ _ _ _ _ _ hsuba hsubb
+    obtain ⟨ln, hln⟩ := evalT_of_some (fuelOf (Circ.andC a b)) O andProg
+      (Nat.pair (if (evalC O (assign acode) a).1 then 1 else 0) (if (evalC O (assign acode) b).1 then 1 else 0)) ((if (evalC O (assign acode) a).1 then 1 else 0) * (if (evalC O (assign acode) b).1 then 1 else 0)) 0
+      (andProg_eval O (fuelOf (Circ.andC a b)) _ _
+        (by cases (evalC O (assign acode) a).1 <;> simp)
+        (by cases (evalC O (assign acode) b).1 <;> simp) (by omega))
+    obtain ⟨_, hlen⟩ := evalT_spec _ O andProg _ _ 0 ln hln
+    have hln0 : ln = [] := List.length_eq_zero_iff.mp hlen
+    rw [hln0] at hln
+    have hwhole := evalT_comp_of O _ andProg _ 0 _ _ _ 0 _ [] hpair hln
+    cases ha : (evalC O (assign acode) a).1 <;>
+      cases hb : (evalC O (assign acode) b).1 <;>
+      simpa [progAll, traceC, evalC, ha, hb] using hwhole
+  | orC a b iha ihb =>
+    have hF25 : 25 ≤ fuelOf (Circ.orC a b) := by
+      simp only [fuelOf]; omega
+    have hsuba : evalT O (fuelOf (Circ.orC a b)) (progAll acode a) 0
+        = some ((if (evalC O (assign acode) a).1 then 1 else 0),
+            (evalC O (assign acode) a).2.1,
+            traceC O (assign acode) a) :=
+      evalT_mono_ge _ O _ 0 _ _ _ iha _ (by simp only [fuelOf]; omega)
+    have hsubb : evalT O (fuelOf (Circ.orC a b)) (progAll acode b) 0
+        = some ((if (evalC O (assign acode) b).1 then 1 else 0),
+            (evalC O (assign acode) b).2.1,
+            traceC O (assign acode) b) :=
+      evalT_mono_ge _ O _ 0 _ _ _ ihb _ (by simp only [fuelOf]; omega)
+    have hpair := evalT_pair_of O _ _ _ 0 _ _ _ _ _ _ hsuba hsubb
+    obtain ⟨ln, hln⟩ := evalT_of_some (fuelOf (Circ.orC a b)) O orProg
+      (Nat.pair (if (evalC O (assign acode) a).1 then 1 else 0) (if (evalC O (assign acode) b).1 then 1 else 0)) ((if (evalC O (assign acode) a).1 then 1 else 0) + (if (evalC O (assign acode) b).1 then 1 else 0) - (if (evalC O (assign acode) a).1 then 1 else 0) * (if (evalC O (assign acode) b).1 then 1 else 0)) 0
+      (orProg_eval O (fuelOf (Circ.orC a b)) _ _
+        (by cases (evalC O (assign acode) a).1 <;> simp)
+        (by cases (evalC O (assign acode) b).1 <;> simp) (by omega))
+    obtain ⟨_, hlen⟩ := evalT_spec _ O orProg _ _ 0 ln hln
+    have hln0 : ln = [] := List.length_eq_zero_iff.mp hlen
+    rw [hln0] at hln
+    have hwhole := evalT_comp_of O _ orProg _ 0 _ _ _ 0 _ [] hpair hln
+    cases ha : (evalC O (assign acode) a).1 <;>
+      cases hb : (evalC O (assign acode) b).1 <;>
+      simpa [progAll, traceC, evalC, ha, hb] using hwhole
+  | oracleOf c ih =>
+    have hF3 : 3 ≤ fuelOf (Circ.oracleOf c) := by
+      simp only [fuelOf]; omega
+    have hsub : evalT O (fuelOf (Circ.oracleOf c)) (progAll acode c) 0
+        = some ((if (evalC O (assign acode) c).1 then 1 else 0),
+            (evalC O (assign acode) c).2.1,
+            traceC O (assign acode) c) :=
+      evalT_mono_ge _ O _ 0 _ _ _ ih _ (by simp only [fuelOf]; omega)
+    have hz01 : (if (evalC O (assign acode) c).1 then 1 else 0) ≤ 1 := by
+      cases (evalC O (assign acode) c).1 <;> simp
+    have hquery : evalT O (fuelOf (Circ.oracleOf c)) .query
+          (if (evalC O (assign acode) c).1 then 1 else 0)
+        = some ((if O (if (evalC O (assign acode) c).1 then 1 else 0)
+            then 1 else 0), 1,
+            [(if (evalC O (assign acode) c).1 then 1 else 0)]) :=
+      evalT_query_at O _ _ (by omega)
+    have hwhole := evalT_comp_of O _ .query (progAll acode c) 0 _ _ _ 1
+      (traceC O (assign acode) c) _ hsub hquery
+    exact hwhole
+  | iteC cond x y ihc ihx ihy =>
+    have hFge : fuelOf cond ≤ fuelOf (Circ.iteC cond x y)
+      ∧ fuelOf x ≤ fuelOf (Circ.iteC cond x y)
+      ∧ fuelOf y ≤ fuelOf (Circ.iteC cond x y)
+      ∧ 10 ≤ fuelOf (Circ.iteC cond x y) := by
+      simp only [fuelOf]; omega
+    obtain ⟨hgeC, hgeX, hgeY, hge10⟩ := hFge
+    have hsubC : evalT O (fuelOf (Circ.iteC cond x y))
+        (progAll acode cond) 0
+        = some ((if (evalC O (assign acode) cond).1 then 1 else 0),
+            (evalC O (assign acode) cond).2.1,
+            traceC O (assign acode) cond) :=
+      evalT_mono_ge _ O _ 0 _ _ _ ihc _ hgeC
+    have hsubX : evalT O (fuelOf (Circ.iteC cond x y))
+        (progAll acode x) 0
+        = some ((if (evalC O (assign acode) x).1 then 1 else 0),
+            (evalC O (assign acode) x).2.1,
+            traceC O (assign acode) x) :=
+      evalT_mono_ge _ O _ 0 _ _ _ ihx _ hgeX
+    have hsubY : evalT O (fuelOf (Circ.iteC cond x y))
+        (progAll acode y) 0
+        = some ((if (evalC O (assign acode) y).1 then 1 else 0),
+            (evalC O (assign acode) y).2.1,
+            traceC O (assign acode) y) :=
+      evalT_mono_ge _ O _ 0 _ _ _ ihy _ hgeY
+    have hTLc : TraceListEqAt (progAll acode cond) 0 O acode cond :=
+      traceListEqAt_of_listExactAt ⟨fuelOf cond, _, _, ihc, rfl, rfl⟩
+    have hTLx : TraceListEqAt (progAll acode x) 0 O acode x :=
+      traceListEqAt_of_listExactAt ⟨fuelOf x, _, _, ihx, rfl, rfl⟩
+    have hTLy : TraceListEqAt (progAll acode y) 0 O acode y :=
+      traceListEqAt_of_listExactAt ⟨fuelOf y, _, _, ihy, rfl, rfl⟩
+    have hEx : ExactAt (progAll acode x) O acode x :=
+      listExactAt_imp_exactAt ⟨fuelOf x, _, _, ihx, rfl, rfl⟩
+    have hEy : ExactAt (progAll acode y) O acode y :=
+      listExactAt_imp_exactAt ⟨fuelOf y, _, _, ihy, rfl, rfl⟩
+    by_cases hb : (evalC O (assign acode) cond).1 = true
+    · have hchO : OEvalnQ O (fuelOf (Circ.iteC cond x y))
+          (choiceCode (progAll acode x) (progAll acode y)) 1
+          = some ((if (evalC O (assign acode) x).1 then 1 else 0),
+              (evalC O (assign acode) x).2.1) :=
+        choiceCode_eval1_at hge10 (evalT_spec _ O _ 0 _ _ _ hsubX).1
+      obtain ⟨lch, hlch⟩ := evalT_of_some _ O _ 1 _ _ hchO
+      obtain ⟨hzch, hqch, hlchT⟩ :=
+        choiceCode_at_one_traceList hEx hTLx _ _ _ lch hlch
+      rw [hlchT] at hlch
+      have hsubC1 : evalT O (fuelOf (Circ.iteC cond x y))
+          (progAll acode cond) 0
+          = some (1, (evalC O (assign acode) cond).2.1,
+              traceC O (assign acode) cond) := by
+        simpa [hb] using hsubC
+      have hwhole := evalT_comp_of O _ (choiceCode (progAll acode x)
+          (progAll acode y)) (progAll acode cond) 0 _ _ _ _ _ _ hsubC1 hlch
+      simpa [progAll, lazySelCode, traceC, evalC, hb, hzch, hqch] using hwhole
+    · have hb' : (evalC O (assign acode) cond).1 = false := by
+        cases h : (evalC O (assign acode) cond).1 with
+        | false => rfl
+        | true => exact absurd h hb
+      have hvy : (if (evalC O (assign acode) y).1 then 1 else 0) ≤ 1 := by
+        cases (evalC O (assign acode) y).1 <;> simp
+      have hchO : OEvalnQ O (fuelOf (Circ.iteC cond x y))
+          (choiceCode (progAll acode x) (progAll acode y)) 0
+          = some ((if (evalC O (assign acode) y).1 then 1 else 0),
+              (evalC O (assign acode) y).2.1) :=
+        choiceCode_eval0_at hge10 hvy (evalT_spec _ O _ 0 _ _ _ hsubY).1
+      obtain ⟨lch, hlch⟩ := evalT_of_some _ O _ 0 _ _ hchO
+      obtain ⟨hzch, hqch, hlchT⟩ :=
+        choiceCode_at_zero_traceList hEy hTLy _ _ _ lch hlch
+      rw [hlchT] at hlch
+      have hsubC0 : evalT O (fuelOf (Circ.iteC cond x y))
+          (progAll acode cond) 0
+          = some (0, (evalC O (assign acode) cond).2.1,
+              traceC O (assign acode) cond) := by
+        simpa [hb'] using hsubC
+      have hwhole := evalT_comp_of O _ (choiceCode (progAll acode x)
+          (progAll acode y)) (progAll acode cond) 0 _ _ _ _ _ _ hsubC0 hlch
+      simpa [progAll, lazySelCode, traceC, evalC, hb', hzch, hqch] using hwhole
+
+/-- tmCost form of progAll at the explicit fuelOf fuel:
+the bits coordinate is the fuel, queries are the lazy count. -/
+theorem progAll_tmCost_at_fuelOf (acode : Nat) (O : Nat → Bool)
+    (c : Circ) :
+    tmCost O (fuelOf c) (progAll acode c) 0
+      = (fuelOf c, (evalC O (assign acode) c).2.1) := by
+  have hspec := (evalT_spec (fuelOf c) O (progAll acode c) 0 _ _ _
+    (progAll_evalT_at_fuelOf acode O c)).1
+  simp [tmCost, hspec]
+
+
+/-! ## 43. (loop_bridgecoding_18, Task 2) B1 slot instantiation
+for the progAll coding class (sufficient-fuel form)
+
+Scope, exactly: `ProgAllBridgeSlot acode` carries only the
+B1-shaped field (`tm_grounded` in BridgeData form, sister
+file BridgeTransferShadow, not imported here): a Circ-side
+clock `beta : Circ -> Nat` and the identity
+`tmCost O (beta c) (progAll acode c) 0
+ = (beta c, (evalC O (assign acode) c).2.1)`
+for all circuits c and oracles O. The instance
+`progAllBridgeSlot acode` takes beta := fuelOf (section 42)
+and discharges the field by `progAll_tmCost_at_fuelOf`.
+This is NOT a BridgeData instance: no encode/decode
+retraction is claimed (progAll image/surjectivity is not
+proved here; cf. loop_03 encodeProg_no_retraction for the
+prec coding), no B2/B3/B4 fields, and beta is a fuel clock
+on circuits, not a frozen bridge clock on codes: the
+loop_02 frozen-beta obstruction (no eval-preserving coding
+at frozen bridgeBeta) is unaffected, because this grounding
+is at sufficient fuel beta = fuelOf, varying with c. The
+class is progAll-coded Circ inputs at input 0 only. -/
+
+/-- B1-shaped slot for the progAll coding class (Circ-side
+fuel clock, sufficient-fuel tmCost grounding). -/
+structure ProgAllBridgeSlot (acode : Nat) where
+  beta : Circ → Nat
+  tm_grounded : ∀ (O : Nat → Bool) (c : Circ),
+    tmCost O (beta c) (progAll acode c) 0
+      = (beta c, (evalC O (assign acode) c).2.1)
+
+/-- The progAll B1 slot at beta := fuelOf. -/
+def progAllBridgeSlot (acode : Nat) : ProgAllBridgeSlot acode where
+  beta := fuelOf
+  tm_grounded := fun O c => progAll_tmCost_at_fuelOf acode O c
+
+/-- The slot clock is the explicit fuelOf clock. -/
+theorem progAllBridgeSlot_beta (acode : Nat) (c : Circ) :
+    (progAllBridgeSlot acode).beta c = fuelOf c := rfl
+
+/-- B1 grounding for progAll-coded circuits at beta=fuelOf:
+tmCost bits are the fuel, queries are the lazy count, for
+arbitrary Circ (not only iteElseFree/leakZeroAt classes). -/
+theorem progAllBridgeSlot_tm_grounded (acode : Nat) (O : Nat → Bool)
+    (c : Circ) :
+    tmCost O ((progAllBridgeSlot acode).beta c) (progAll acode c) 0
+      = ((progAllBridgeSlot acode).beta c,
+          (evalC O (assign acode) c).2.1) :=
+  (progAllBridgeSlot acode).tm_grounded O c
+
 /-! ## Axiom audit -/
 
 #print axioms decode_encode
@@ -11920,5 +12305,14 @@ theorem progAll_exactAt (acode : Nat) (O : Nat → Bool) (c : Circ) :
 #print axioms traceListEqAt_of_listExactAt
 #print axioms progAll_listExactAt
 #print axioms progAll_exactAt
+#print axioms fuelOf_pos
+#print axioms yChoiceCode_eval1_at
+#print axioms choiceCode_eval1_at
+#print axioms yChoiceCode_eval0_at
+#print axioms choiceCode_eval0_at
+#print axioms progAll_evalT_at_fuelOf
+#print axioms progAll_tmCost_at_fuelOf
+#print axioms progAllBridgeSlot_beta
+#print axioms progAllBridgeSlot_tm_grounded
 
 end BridgeCodingShadow
