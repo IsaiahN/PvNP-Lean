@@ -20333,6 +20333,436 @@ theorem Ψv5_rfindPrecChain_lt : ∀ t : Nat,
   have h2 := altQ_ge_pow3 (4 * t + 4)
   omega
 
+/-! ## Env5 clock arithmetic part 1 (loop_collapse_28)
+
+ZOOM: visited-envelope stratum with joint invariant
+through Env5 resets. `EnvPrec_mono_budgets` +
+sharper `EnvPrec_le_pow2` ((m+1)·2^m via sum identity),
+corrected envelope `EnvPrec2` (EnvPrec + (F+m+1)·2^m·U,
+matching Env5's snd0 prev term), `Env5_prec_le_EnvPrec2`
+(Env5 prec node ≤ EnvPrec2 of its cf/cg budgets at
+visited inputs), and `Env5_mono` (fuel/B/m monotonicity
+of Env5, via Env5aux_mono). Part 2 (Env5 clock bound +
+nested-rfind separation Env5 vs Ψv5) follows. -/
+
+theorem EnvPrec_mono_budgets {Bf Bg Bf' Bg' : Nat}
+    (hf : Bf ≤ Bf') (hg : Bg ≤ Bg') :
+    ∀ (F m : Nat), EnvPrec Bf Bg F m ≤ EnvPrec Bf' Bg' F m := by
+  intro F
+  induction F with
+  | zero => intro m; exact Nat.zero_le _
+  | succ F ihF =>
+    intro m
+    cases m with
+    | zero =>
+      show Bf ≤ Bf'
+      exact hf
+    | succ m =>
+      show (m + 2) * (Bf + Bg) + EBSumOfC (fun j => EnvPrec Bf Bg F j) m
+        ≤ (m + 2) * (Bf' + Bg') + EBSumOfC (fun j => EnvPrec Bf' Bg' F j) m
+      exact Nat.add_le_add
+        (Nat.mul_le_mul_left _ (by omega))
+        (EBSumOfC_mono_f (fun j => ihF j) m)
+
+theorem EBSumOfC_add_distrib (g h : Nat → Nat) :
+    ∀ n, EBSumOfC (fun j => g j + h j) n = EBSumOfC g n + EBSumOfC h n := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [EBSumOfC]
+    rw [ih]
+    omega
+
+theorem EBSumOfC_mul_right (g : Nat → Nat) (U : Nat) :
+    ∀ n, EBSumOfC (fun j => g j * U) n = EBSumOfC g n * U := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [EBSumOfC]
+    rw [ih]
+    ring
+
+theorem EBSumOfC_lin_pow_le : ∀ (F m : Nat),
+    EBSumOfC (fun j => (F + j + 1) * 2 ^ j) m ≤ (F + m + 2) * 2 ^ (m + 1) := by
+  intro F m
+  induction m with
+  | zero =>
+    show (F + 0 + 1) * 2 ^ 0 ≤ (F + 0 + 2) * 2 ^ (0 + 1)
+    omega
+  | succ m ih =>
+    show EBSumOfC (fun j => (F + j + 1) * 2 ^ j) m
+        + (F + (m + 1) + 1) * 2 ^ (m + 1)
+      ≤ (F + (m + 1) + 2) * 2 ^ (m + 1 + 1)
+    have e : (2 : Nat) ^ (m + 1 + 1) = 2 * 2 ^ (m + 1) := by
+      rw [pow_succ]; ring
+    rw [e]
+    have h2 : (F + (m + 1) + 1) * 2 ^ (m + 1)
+        ≤ (F + m + 2) * 2 ^ (m + 1) :=
+      Nat.mul_le_mul_right _ (by omega)
+    calc EBSumOfC (fun j => (F + j + 1) * 2 ^ j) m
+          + (F + (m + 1) + 1) * 2 ^ (m + 1)
+        ≤ (F + m + 2) * 2 ^ (m + 1) + (F + m + 2) * 2 ^ (m + 1) := by omega
+      _ = (F + m + 2) * (2 * 2 ^ (m + 1)) := by ring
+      _ ≤ (F + (m + 1) + 2) * (2 * 2 ^ (m + 1)) :=
+          Nat.mul_le_mul_right _ (by omega)
+
+theorem EBSumOfC_succ_mul_pow : ∀ m,
+    EBSumOfC (fun j => (j + 1) * 2 ^ j) m = m * 2 ^ (m + 1) + 1 := by
+  intro m
+  induction m with
+  | zero => norm_num [EBSumOfC]
+  | succ m ih =>
+    show EBSumOfC (fun j => (j + 1) * 2 ^ j) m + (m + 1 + 1) * 2 ^ (m + 1)
+      = (m + 1) * 2 ^ (m + 1 + 1) + 1
+    rw [ih, pow_succ]
+    ring
+
+theorem EnvPrec_le_pow2 : ∀ (Bf Bg F m : Nat),
+    EnvPrec Bf Bg F m ≤ (m + 1) * 2 ^ m * (Bf + Bg) := by
+  intro Bf Bg F
+  induction F with
+  | zero => intro m; exact Nat.zero_le _
+  | succ F ihF =>
+    intro m
+    cases m with
+    | zero =>
+      show Bf ≤ (0 + 1) * 2 ^ 0 * (Bf + Bg)
+      omega
+    | succ m =>
+      show (m + 2) * (Bf + Bg) + EBSumOfC (fun j => EnvPrec Bf Bg F j) m
+        ≤ (m + 1 + 1) * 2 ^ (m + 1) * (Bf + Bg)
+      have hsum : EBSumOfC (fun j => EnvPrec Bf Bg F j) m
+          ≤ EBSumOfC (fun j => (j + 1) * 2 ^ j * (Bf + Bg)) m :=
+        EBSumOfC_mono_f (fun j => ihF j) m
+      rw [EBSumOfC_mul_right, EBSumOfC_succ_mul_pow] at hsum
+      have hcoef : (m + 2) + (m * 2 ^ (m + 1) + 1)
+          ≤ (m + 2) * 2 ^ (m + 1) := by
+        have e : (m + 2) * 2 ^ (m + 1) = m * 2 ^ (m + 1) + 2 * 2 ^ (m + 1) := by
+          rw [pow_succ]; ring
+        have h2m : m + 3 ≤ 2 * 2 ^ (m + 1) := by
+          have hh : m + 2 < 2 ^ (m + 2) := Nat.lt_two_pow_self
+          rw [pow_succ] at hh
+          omega
+        omega
+      calc (m + 2) * (Bf + Bg)
+            + EBSumOfC (fun j => EnvPrec Bf Bg F j) m
+          ≤ (m + 2) * (Bf + Bg) + (m * 2 ^ (m + 1) + 1) * (Bf + Bg) := by
+            exact Nat.add_le_add_left hsum _
+        _ = ((m + 2) + (m * 2 ^ (m + 1) + 1)) * (Bf + Bg) := by ring
+        _ ≤ ((m + 2) * 2 ^ (m + 1)) * (Bf + Bg) :=
+            Nat.mul_le_mul_right _ hcoef
+
+def EnvPrec2 (Bf Bg F m : Nat) : Nat :=
+  EnvPrec Bf Bg F m + (F + m + 1) * 2 ^ m * (Bf + Bg)
+
+theorem EnvPrec2_mono_budgets {Bf Bg Bf' Bg' : Nat}
+    (hf : Bf ≤ Bf') (hg : Bg ≤ Bg') :
+    ∀ (F m : Nat), EnvPrec2 Bf Bg F m ≤ EnvPrec2 Bf' Bg' F m := by
+  intro F m
+  unfold EnvPrec2
+  exact Nat.add_le_add (EnvPrec_mono_budgets hf hg F m)
+    (Nat.mul_le_mul_left _ (Nat.add_le_add hf hg))
+
+theorem Env5aux_irrel (prevE : OCode → Nat → Nat → Nat) (F : Nat) :
+    ∀ (d e : Nat) (c : OCode) (B m : Nat),
+      codeSize c ≤ d → codeSize c ≤ e →
+      Env5aux prevE F d c B m = Env5aux prevE F e c B m := by
+  intro d
+  induction d with
+  | zero =>
+    intro e c B m hd _
+    have := codeSize_pos c
+    omega
+  | succ d ih =>
+    intro e c B m hd he
+    cases e with
+    | zero =>
+      have := codeSize_pos c
+      omega
+    | succ e =>
+      cases c with
+      | zero => rfl
+      | succ => rfl
+      | left => rfl
+      | right => rfl
+      | query => rfl
+      | pair cf cg =>
+        show Env5aux prevE F d cf B m + Env5aux prevE F d cg B m
+          = Env5aux prevE F e cf B m + Env5aux prevE F e cg B m
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        have hcge : codeSize cg ≤ e := by simp only [codeSize] at he; omega
+        rw [ih e cf B m hcf hcfe, ih e cg B m hcg hcge]
+      | comp cf cg =>
+        show Env5aux prevE F d cg B m
+            + Env5aux prevE F d cf (F - 1) (Nat.sqrt (F - 1))
+          = Env5aux prevE F e cg B m
+            + Env5aux prevE F e cf (F - 1) (Nat.sqrt (F - 1))
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        have hcge : codeSize cg ≤ e := by simp only [codeSize] at he; omega
+        rw [ih e cg B m hcg hcge, ih e cf _ _ hcf hcfe]
+      | prec cf cg =>
+        show (m + 1) * (Env5aux prevE F d cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+            + Env5aux prevE F d cg (F - 1) (Nat.sqrt (F - 1)))
+          + EBSumOfC (fun j => prevE (.prec cf cg) B j) (m - 1)
+          = (m + 1) * (Env5aux prevE F e cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+            + Env5aux prevE F e cg (F - 1) (Nat.sqrt (F - 1)))
+          + EBSumOfC (fun j => prevE (.prec cf cg) B j) (m - 1)
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        have hcge : codeSize cg ≤ e := by simp only [codeSize] at he; omega
+        rw [ih e cf _ _ hcf hcfe, ih e cg _ _ hcg hcge]
+      | rfind' cf =>
+        have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+        have hcfe : codeSize cf ≤ e := by simp only [codeSize] at he; omega
+        show (Nat.sqrt F + 1) * Env5aux prevE F d cf
+            ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2) (m + Nat.sqrt F)
+          = (Nat.sqrt F + 1) * Env5aux prevE F e cf
+            ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2) (m + Nat.sqrt F)
+        rw [ih e cf _ _ hcf hcfe]
+
+theorem Env5aux_eq (F d : Nat) (c : OCode) (B m : Nat)
+    (h : codeSize c ≤ d) :
+    Env5aux (fun c B m => Env5 F c B m) (F + 1) d c B m
+      = Env5 (F + 1) c B m :=
+  Env5aux_irrel _ (F + 1) d (codeSize c) c B m h (Nat.le_refl _)
+
+theorem Env5aux_mono {prevE1 prevE2 : OCode → Nat → Nat → Nat} {F1 F2 : Nat}
+    (hF : F1 ≤ F2)
+    (hp : ∀ c B m B' m', B ≤ B' → m ≤ m' → prevE1 c B m ≤ prevE2 c B' m') :
+    ∀ (d : Nat) (c : OCode) (B m B' m' : Nat), B ≤ B' → m ≤ m' →
+      Env5aux prevE1 F1 d c B m ≤ Env5aux prevE2 F2 d c B' m' := by
+  intro d
+  induction d with
+  | zero =>
+    intro c B m B' m' _ _
+    exact le_refl _
+  | succ d ih =>
+    intro c B m B' m' hB hm
+    cases c with
+    | zero => exact le_refl _
+    | succ => exact le_refl _
+    | left => exact le_refl _
+    | right => exact le_refl _
+    | query => exact le_refl _
+    | pair cf cg =>
+      exact Nat.add_le_add (ih cf B m B' m' hB hm) (ih cg B m B' m' hB hm)
+    | comp cf cg =>
+      exact Nat.add_le_add (ih cg B m B' m' hB hm)
+        (ih cf _ _ _ _ (by omega) (Nat.sqrt_le_sqrt (by omega)))
+    | prec cf cg =>
+      refine Nat.add_le_add ?_ ?_
+      · exact Nat.mul_le_mul (by omega)
+          (Nat.add_le_add
+            (ih cf _ _ _ _ (Nat.sqrt_le_sqrt hB)
+              (Nat.sqrt_le_sqrt (Nat.sqrt_le_sqrt hB)))
+            (ih cg _ _ _ _ (by omega) (Nat.sqrt_le_sqrt (by omega))))
+      · refine le_trans (EBSumOfC_mono_f_le (fun j hj =>
+          hp _ B j B' j hB le_rfl)
+          (n := m - 1)) ?_
+        exact EBSumOfC_mono_B (by omega)
+    | rfind' cf =>
+      refine Nat.mul_le_mul ?_ ?_
+      · have hh := Nat.sqrt_le_sqrt hF
+        omega
+      · refine ih cf _ _ _ _ ?_ ?_
+        · have h1 := Nat.sqrt_le_sqrt hB
+          have h2 := Nat.sqrt_le_sqrt hF
+          exact Nat.pow_le_pow_left (by omega) 2
+        · have h2 := Nat.sqrt_le_sqrt hF
+          omega
+
+theorem Env5_mono : ∀ (F2 F1 : Nat) (c : OCode) (B m B' m' : Nat),
+    F1 ≤ F2 → B ≤ B' → m ≤ m' → Env5 F1 c B m ≤ Env5 F2 c B' m' := by
+  intro F2
+  induction F2 with
+  | zero =>
+    intro F1 c B m B' m' hF _ _
+    have : F1 = 0 := by omega
+    subst this
+    exact Nat.zero_le _
+  | succ F2 ihF2 =>
+    intro F1 c B m B' m' hF hB hm
+    cases F1 with
+    | zero => exact Nat.zero_le _
+    | succ F1 =>
+      exact Env5aux_mono (F1 := F1 + 1) (F2 := F2 + 1) (by omega)
+        (fun c B m B' m' h1 h2 => ihF2 F1 c B m B' m' (by omega) h1 h2)
+        (codeSize c) c B m B' m' hB hm
+
+theorem Env5_prec_le_EnvPrec2 : ∀ (F : Nat) (cf cg : OCode) (B m : Nat),
+    Env5 F (.prec cf cg) B m
+      ≤ EnvPrec2 (Env5 F cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B)))
+          (Env5 F cg (F - 1) (Nat.sqrt (F - 1))) F m := by
+  intro F
+  induction F with
+  | zero =>
+    intro cf cg B m
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro cf cg B m
+    have hBf : Env5 F cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+        ≤ Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B)) :=
+      Env5_mono (F + 1) F cf _ _ _ _ (by omega) le_rfl le_rfl
+    have hBg : Env5 F cg (F - 1) (Nat.sqrt (F - 1))
+        ≤ Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)) :=
+      Env5_mono (F + 1) F cg _ _ _ _ (by omega) (by omega)
+        (Nat.sqrt_le_sqrt (by omega))
+    have h5eq : Env5 (F + 1) (.prec cf cg) B m
+        = (m + 1) * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+            + Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
+          + EBSumOfC (fun j => Env5 F (.prec cf cg) B j) (m - 1) := by
+      show Env5aux (fun c B m => Env5 F c B m) (F + 1)
+          (codeSize (.prec cf cg)) (.prec cf cg) B m = _
+      have hsz : codeSize (.prec cf cg) = (codeSize cf + codeSize cg) + 1 := by
+        simp only [codeSize]; omega
+      rw [hsz]
+      show (m + 1) * (Env5aux (fun c B m => Env5 F c B m) (F + 1)
+              (codeSize cf + codeSize cg) cf
+              (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+            + Env5aux (fun c B m => Env5 F c B m) (F + 1)
+              (codeSize cf + codeSize cg) cg
+              ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
+          + EBSumOfC (fun j => Env5 F (.prec cf cg) B j) (m - 1) = _
+      rw [Env5aux_eq F (codeSize cf + codeSize cg) cf (Nat.sqrt B)
+          (Nat.sqrt (Nat.sqrt B)) (by omega),
+        Env5aux_eq F (codeSize cf + codeSize cg) cg ((F + 1) - 1)
+          (Nat.sqrt ((F + 1) - 1)) (by omega)]
+    rw [h5eq]
+    cases m with
+    | zero =>
+      have ih0 : Env5 F (.prec cf cg) B 0
+          ≤ EnvPrec2 (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B)))
+              (Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1))) F 0 :=
+        le_trans (ihF cf cg B 0) (EnvPrec2_mono_budgets hBf hBg F 0)
+      have ih0' : Env5 F (.prec cf cg) B 0
+          ≤ Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+            + (F + 1)
+              * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+                + Env5 (F + 1) cg ((F + 1) - 1)
+                  (Nat.sqrt ((F + 1) - 1))) := by
+        refine le_trans ih0 ?_
+        cases F with
+        | zero => simp [EnvPrec2, EnvPrec]
+        | succ F => simp [EnvPrec2, EnvPrec]
+      have hE : EBSumOfC (fun j => Env5 F (.prec cf cg) B j) (0 - 1)
+          = Env5 F (.prec cf cg) B 0 := rfl
+      rw [hE]
+      have hRHS : EnvPrec2 (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B)))
+            (Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1))) (F + 1) 0
+          = Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+            + (F + 2)
+              * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+                + Env5 (F + 1) cg ((F + 1) - 1)
+                  (Nat.sqrt ((F + 1) - 1))) := by
+        simp [EnvPrec2, EnvPrec]
+      rw [hRHS]
+      have h1 : ∀ U : Nat, (0 + 1) * U = U := fun U => by ring
+      rw [h1]
+      have hcoef : (F + 2)
+            * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+              + Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
+          = (F + 1)
+            * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+              + Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
+            + (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+              + Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1))) := by
+        ring
+      rw [hcoef]
+      omega
+    | succ m =>
+      have hsum : EBSumOfC (fun j => Env5 F (.prec cf cg) B j) m
+          ≤ EBSumOfC (fun j => EnvPrec2
+              (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B)))
+              (Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
+              F j) m := by
+        apply EBSumOfC_mono_f_le
+        intro j _
+        exact le_trans (ihF cf cg B j) (EnvPrec2_mono_budgets hBf hBg F j)
+      have hsum2 : EBSumOfC (fun j => EnvPrec2
+            (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B)))
+            (Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1))) F j) m
+          = EBSumOfC (fun j => EnvPrec
+              (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B)))
+              (Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
+              F j) m
+            + (EBSumOfC (fun j => (F + j + 1) * 2 ^ j) m)
+              * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+                + Env5 (F + 1) cg ((F + 1) - 1)
+                  (Nat.sqrt ((F + 1) - 1))) := by
+        have hfun : (fun j => EnvPrec2
+              (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B)))
+              (Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1))) F j)
+            = (fun j => EnvPrec
+              (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B)))
+              (Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1))) F j
+              + (F + j + 1) * 2 ^ j
+                * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+                  + Env5 (F + 1) cg ((F + 1) - 1)
+                    (Nat.sqrt ((F + 1) - 1)))) := rfl
+        rw [hfun, EBSumOfC_add_distrib, EBSumOfC_mul_right]
+      have hcorr : EBSumOfC (fun j => (F + j + 1) * 2 ^ j) m
+            * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+              + Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
+          ≤ (F + m + 2) * 2 ^ (m + 1)
+            * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+              + Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1))) :=
+        Nat.mul_le_mul_right _ (EBSumOfC_lin_pow_le F m)
+      have h2m : m + 2 ≤ 2 ^ (m + 1) := by
+        have hh : m + 1 < 2 ^ (m + 1) := Nat.lt_two_pow_self
+        omega
+      have hE : (m + 2)
+            * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+              + Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
+          ≤ 2 ^ (m + 1)
+            * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+              + Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1))) :=
+        Nat.mul_le_mul_right _ h2m
+      show (m + 1 + 1)
+            * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+              + Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
+          + EBSumOfC (fun j => Env5 F (.prec cf cg) B j) m
+        ≤ EnvPrec
+              (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B)))
+              (Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
+              (F + 1) (m + 1)
+            + ((F + 1) + (m + 1) + 1) * 2 ^ (m + 1)
+              * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+                + Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
+      show (m + 1 + 1)
+            * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+              + Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
+          + EBSumOfC (fun j => Env5 F (.prec cf cg) B j) m
+        ≤ ((m + 1 + 1)
+              * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+                + Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
+            + EBSumOfC (fun j => EnvPrec
+              (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B)))
+              (Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
+              F j) m)
+          + ((F + 1) + (m + 1) + 1) * 2 ^ (m + 1)
+            * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+              + Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
+      rw [hsum2] at hsum
+      have hcoef2 : ((F + 1) + (m + 1) + 1) * 2 ^ (m + 1)
+            * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+              + Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
+          = (F + m + 2) * 2 ^ (m + 1)
+            * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+              + Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1)))
+            + 2 ^ (m + 1)
+            * (Env5 (F + 1) cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+              + Env5 (F + 1) cg ((F + 1) - 1) (Nat.sqrt ((F + 1) - 1))) := by
+        ring
+      rw [hcoef2]
+      omega
+
 #print axioms eval_empty_le_Ψv3_aux
 #print axioms tmCost_le_Ψv3
 #print axioms Ψv3_straight_le
@@ -20406,6 +20836,10 @@ theorem Ψv5_rfindPrecChain_lt : ∀ t : Nat,
 #print axioms Ψv5_satCode_lt_altQ
 #print axioms Ψv5_rfindPrecChain_le
 #print axioms Ψv5_rfindPrecChain_lt
+#print axioms EnvPrec_mono_budgets
+#print axioms EnvPrec_le_pow2
+#print axioms Env5_prec_le_EnvPrec2
+#print axioms Env5_mono
 
 end BothCollapseShadow
 
