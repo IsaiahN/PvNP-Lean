@@ -32,7 +32,7 @@ Rehearsal loop_05 scope is now ONLY the verdict-critical
 file set at v4.37 in scratch (with vendored R1 winner
 applied): SlotIIAtom.lean, BridgeEquivShadow.lean,
 BridgeTransferShadow.lean (note: genuine red at HEAD, fix
-loop_20 running in sister session — if still red in scratch
+loop_20 running in sister session  -  if still red in scratch
 copy, record RED-DEFERRED-TO-FIX20 with exact error, do not
 fix sister file here), BridgeCodingShadow.lean,
 TransferDecompShadow.lean, TransferT4BindShadow.lean,
@@ -51,7 +51,7 @@ SlotIIAtom/Mathlib/PaperLib.Oracle; lakefile
 defaultTargets=[LeanReceipts] only). During loop_06 bump
 execution, no room edits those three files; ALL other files
 (incl BridgeTransferShadow fix room, TransferDecompShadow/
-T7sim, classification leftovers) may edit freely — wrapper
+T7sim, classification leftovers) may edit freely  -  wrapper
 slot serializes builds anyway, and per-file builds are
 independent. Hill vendoring stays in the bump patch (already
 scratch-verified EXIT=0; keeps default LeanReceipts target
@@ -63,7 +63,7 @@ rehearsal time, record green), (2) B1.lean UNMEASURED-WAIVED
 (tracked but off critical set, post-verdict triage), (3) no
 quiet-window requirement beyond slot acquisition at execution
 (wrapper serializes; classification rooms finishing in
-parallel fine — they do not edit critical-set files).
+parallel fine  -  they do not edit critical-set files).
 Rollback rule rescoped: rollback only on critical-set file
 EXIT!=0 attributable to bump (non-trivial-rename), waived
 pre-existing reds excluded by name."
@@ -131,7 +131,7 @@ from each file's own log error counts, not the sequence
 aggregate).
 
 Freeze zone (revised GO): SlotIIAtom.lean,
-BridgeEquivShadow.lean, TransferT4BindShadow.lean — all
+BridgeEquivShadow.lean, TransferT4BindShadow.lean  -  all
 GREEN above. No room edits those three during loop_06.
 
 ## UNMEASURED-DEFERRED-POSTVERDICT
