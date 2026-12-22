@@ -4064,6 +4064,1849 @@ theorem clockSq0_not_attainable' : ¬ AttainableBreakingClock clockSq0 := by
   exact sq0K16_empty_ne hκ hcost
 
 
+
+/-- Capped value bound: like `vBoundU` but every component is
+capped at 64, so kernel evaluation stays on small literals.
+Sound for successful empty evaluations at fuel <= 64 whose
+output is <= 64 (`eval_empty_output_le_vBoundC`); the cap
+hypothesis is met at comp intermediates by the fuel guard. -/
+def vBoundC (F : Nat) : OCode → Nat → Nat
+  | .zero, _ => 0
+  | .succ, B => min 64 (B + 1)
+  | .left, B => min 64 (Nat.sqrt B)
+  | .right, B => min 64 (Nat.sqrt B)
+  | .query, _ => 0
+  | .pair cf cg, B => min 64 (Nat.pair (vBoundC F cf B) (vBoundC F cg B))
+  | .comp cf cg, B => vBoundC F cf (vBoundC F cg B)
+  | .prec cf cg, _ => max (vBoundC F cf F) (vBoundC F cg F)
+  | .rfind' _, _ => min 64 (Nat.sqrt F)
+
+theorem min_mono_nat {a b c d : Nat} (h1 : a ≤ b) (h2 : c ≤ d) :
+    min a c ≤ min b d := by omega
+
+theorem max_mono_nat {a b c d : Nat} (h1 : a ≤ b) (h2 : c ≤ d) :
+    max a c ≤ max b d := by omega
+
+theorem vBoundC_le (F : Nat) (c : OCode) (B : Nat) : vBoundC F c B ≤ 64 := by
+  induction c generalizing B with
+  | zero => simp [vBoundC]
+  | succ => exact Nat.min_le_left _ _
+  | left => exact Nat.min_le_left _ _
+  | right => exact Nat.min_le_left _ _
+  | query => simp [vBoundC]
+  | pair cf cg ihf ihg =>
+    exact Nat.min_le_left _ _
+  | comp cf cg ihf ihg =>
+    exact ihf _
+  | prec cf cg ihf ihg =>
+    simp only [vBoundC]
+    exact Nat.max_le.mpr ⟨ihf _, ihg _⟩
+  | rfind' cf _ => exact Nat.min_le_left _ _
+
+theorem vBoundC_mono (F : Nat) (c : OCode) : Monotone (vBoundC F c) := by
+  induction c with
+  | zero => intro x y _; simp [vBoundC]
+  | succ =>
+    intro x y hxy
+    simp only [vBoundC]
+    exact min_mono_nat le_rfl (by omega)
+  | left =>
+    intro x y hxy
+    simp only [vBoundC]
+    exact min_mono_nat le_rfl (Nat.sqrt_le_sqrt hxy)
+  | right =>
+    intro x y hxy
+    simp only [vBoundC]
+    exact min_mono_nat le_rfl (Nat.sqrt_le_sqrt hxy)
+  | pair cf cg ihf ihg =>
+    intro x y hxy
+    simp only [vBoundC]
+    exact min_mono_nat le_rfl (pair_mono (ihf hxy) (ihg hxy))
+  | query => intro x y _; simp [vBoundC]
+  | comp cf cg ihf ihg =>
+    intro x y hxy
+    simp only [vBoundC]
+    exact ihf (ihg hxy)
+  | prec cf cg _ _ =>
+    intro x y _
+    simp [vBoundC]
+  | rfind' cf _ =>
+    intro x y _
+    simp [vBoundC]
+
+theorem vBoundC_mono_F (c : OCode) : ∀ {F F' B : Nat}, F ≤ F' →
+    vBoundC F c B ≤ vBoundC F' c B := by
+  induction c with
+  | zero => intro F F' B _; simp [vBoundC]
+  | succ => intro F F' B _; simp [vBoundC]
+  | left => intro F F' B _; simp [vBoundC]
+  | right => intro F F' B _; simp [vBoundC]
+  | query => intro F F' B _; simp [vBoundC]
+  | pair cf cg ihf ihg =>
+    intro F F' B hFF
+    simp only [vBoundC]
+    exact min_mono_nat le_rfl (pair_mono (ihf hFF) (ihg hFF))
+  | comp cf cg ihf ihg =>
+    intro F F' B hFF
+    simp only [vBoundC]
+    exact le_trans (ihf hFF) ((vBoundC_mono F' cf) (ihg hFF))
+  | prec cf cg ihf ihg =>
+    intro F F' B hFF
+    simp only [vBoundC]
+    exact max_mono_nat (le_trans (ihf hFF) ((vBoundC_mono F' cf) hFF))
+      (le_trans (ihg hFF) ((vBoundC_mono F' cg) hFF))
+  | rfind' cf _ =>
+    intro F F' B hFF
+    simp only [vBoundC]
+    exact min_mono_nat le_rfl (Nat.sqrt_le_sqrt hFF)
+
+theorem eval_guard_le {O : Nat → Bool} {c : OCode} {x y q F : Nat}
+    (h : OEvalnQ O F c x = some (y, q)) : x ≤ F := by
+  cases F with
+  | zero => simp [OEvalnQ] at h
+  | succ F =>
+    have := eval_succ_guard h
+    omega
+
+theorem eval_empty_output_le_vBoundC :
+    ∀ (F : Nat), F ≤ 64 → ∀ (c : OCode) (x y q : Nat),
+      OEvalnQ (fun _ => false) F c x = some (y, q) → y ≤ 64 → y ≤ vBoundC F c x := by
+  intro F
+  induction F with
+  | zero =>
+    intro _ c x y q h _
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro hF c
+    induction c with
+    | zero =>
+      intro x y q h _
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp [vBoundC]
+    | succ =>
+      intro x y q h hy64
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp only [vBoundC]
+      exact Nat.le_min.mpr ⟨hy64, le_rfl⟩
+    | left =>
+      intro x y q h hy64
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨hyeq, rfl⟩ := h
+      subst hyeq
+      simp only [vBoundC]
+      exact Nat.le_min.mpr ⟨hy64, fst_unpair_le_sqrt x⟩
+    | right =>
+      intro x y q h hy64
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨hyeq, rfl⟩ := h
+      subst hyeq
+      simp only [vBoundC]
+      exact Nat.le_min.mpr ⟨hy64, snd_unpair_le_sqrt x⟩
+    | query =>
+      intro x y q h _
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨hy, rfl⟩ := h
+      simp [vBoundC, hy]
+    | pair cf cg ihf ihg =>
+      intro x y q h hy64
+      by_cases hx : x ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨yf, qf⟩ := pf
+            obtain ⟨yg, qg⟩ := pg
+            simp [OEvalnQ, hx, hf, hg] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have hyf64 : yf ≤ 64 := by
+              have h1 : yf * yf ≤ Nat.pair yf yg := sq_fst_le_pair yf yg
+              nlinarith [hy64, Nat.zero_le yg, Nat.zero_le yf]
+            have hyg64 : yg ≤ 64 := by
+              have h1 : yg * yg ≤ Nat.pair yf yg := sq_snd_le_pair yf yg
+              nlinarith [hy64, Nat.zero_le yf, Nat.zero_le yg]
+            have h1 := ihf x yf qf hf hyf64
+            have h2 := ihg x yg qg hg hyg64
+            simp only [vBoundC]
+            exact Nat.le_min.mpr ⟨hy64, pair_mono h1 h2⟩
+      · simp [OEvalnQ, hx] at h
+    | comp cf cg ihf ihg =>
+      intro x y q h hy64
+      by_cases hx : x ≤ F
+      · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hg, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have hyg : yg ≤ F := eval_succ_guard hf
+            have h1 := ihg x yg qg hg (by omega)
+            have h2 := ihf yg yf qf hf hy64
+            simp only [vBoundC]
+            exact le_trans h2 ((vBoundC_mono (F + 1) cf) h1)
+      · simp [OEvalnQ, hx] at h
+    | prec cf cg ihf ihg =>
+      intro x y q h hy64
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      by_cases hx : Nat.pair a m ≤ F
+      · cases m with
+        | zero =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+          | none => simp [OEvalnQ, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have ha : a ≤ F := eval_succ_guard hf
+            have h1 := ihf a yf qf hf hy64
+            simp only [vBoundC]
+            refine le_trans h1 ?_
+            refine le_trans ((vBoundC_mono (F + 1) cf) (by omega : a ≤ F + 1)) ?_
+            exact Nat.le_max_left _ _
+        | succ m =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+          | none => simp [OEvalnQ, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qb⟩ := pf
+            cases hrec : OEvalnQ (fun _ => false) F (.prec cf cg) (Nat.pair a m) with
+            | none => simp [OEvalnQ, hx, hf, hrec] at h
+            | some pr =>
+              obtain ⟨i, qi⟩ := pr
+              cases hg : OEvalnQ (fun _ => false) (F + 1) cg
+                  (Nat.pair a (Nat.pair m i)) with
+              | none => simp [OEvalnQ, hx, hf, hrec, hg] at h
+              | some pg =>
+                obtain ⟨z, qz⟩ := pg
+                simp [OEvalnQ, hx, hf, hrec, hg] at h
+                obtain ⟨rfl, rfl⟩ := h
+                have hz : Nat.pair a (Nat.pair m i) ≤ F :=
+                  eval_succ_guard hg
+                have h1 := ihg _ z qz hg hy64
+                simp only [vBoundC]
+                refine le_trans h1 ?_
+                refine le_trans ((vBoundC_mono (F + 1) cg)
+                  (by omega : Nat.pair a (Nat.pair m i) ≤ F + 1)) ?_
+                exact Nat.le_max_right _ _
+      · simp [OEvalnQ, hx] at h
+    | rfind' cf ihf =>
+      intro x y q h hy64
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      by_cases hx : Nat.pair a m ≤ F
+      · have hmle : m ≤ Nat.sqrt F := by
+          rw [Nat.le_sqrt]
+          have hsq := sq_snd_le_pair a m
+          omega
+        cases hf : OEvalnQ (fun _ => false) (F + 1) cf (Nat.pair a m) with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          obtain ⟨yv, qx⟩ := pf
+          by_cases hyv : yv = 0
+          · simp [OEvalnQ, hx, hf, hyv] at h
+            obtain ⟨rfl, rfl⟩ := h
+            simp only [vBoundC]
+            exact Nat.le_min.mpr ⟨hy64, le_trans hmle (Nat.sqrt_le_sqrt (by omega))⟩
+          · cases hrec : OEvalnQ (fun _ => false) F (.rfind' cf)
+                (Nat.pair a (m + 1)) with
+            | none => simp [OEvalnQ, hx, hf, hyv, hrec] at h
+            | some pr =>
+              obtain ⟨res, qr⟩ := pr
+              simp [OEvalnQ, hx, hf, hyv, hrec] at h
+              obtain ⟨rfl, rfl⟩ := h
+              have hrec1 := ihF (by omega) (.rfind' cf) (Nat.pair a (m + 1)) res qr hrec hy64
+              simp only [vBoundC] at hrec1 ⊢
+              have hm1 : m + 1 ≤ Nat.sqrt F := by
+                have hsq : (m + 1) * (m + 1) ≤ Nat.pair a (m + 1) :=
+                  sq_snd_le_pair a (m + 1)
+                have hguard : Nat.pair a (m + 1) ≤ F := eval_guard_le hrec
+                exact Nat.le_sqrt.mpr (le_trans hsq hguard)
+              exact Nat.le_min.mpr ⟨hy64, le_trans (le_trans hrec1 (Nat.min_le_right _ _))
+                (Nat.sqrt_le_sqrt (by omega))⟩
+      · simp [OEvalnQ, hx] at h
+
+
+/-! ## Fuel-64 empty-oracle query bound `qB64` (sqbound_16)
+
+`qB64 c B alo ahi slo shi` bounds empty-oracle queries for codes
+evaluated at fuel <= 64 with input `x <= B`, `alo <= fst x <= ahi`,
+`slo <= snd x <= shi`. The rfind' factor uses syntactic output
+classes of the predicate code (always-zero, never-zero,
+zero/nonzero only above snd>=1, above fst>=1, zero at fst=0,
+output >= snd), each sound for successful empty evaluations.
+Soundness is by induction on fuel in `qB64_sound` below; the
+finite check over `codesUpTo 7` is arithmetic only. -/
+
+def clsAZ : OCode → Bool
+  | .zero => true
+  | .succ => false
+  | .left => false
+  | .right => false
+  | .query => true
+  | .pair f g => clsAZ f && clsAZ g
+  | .comp f _ => clsAZ f
+  | .prec f g => clsAZ f && clsAZ g
+  | .rfind' _ => false
+
+def clsAZ1 : OCode → Bool
+  | .zero => true
+  | .succ => false
+  | .left => false
+  | .right => false
+  | .query => true
+  | .pair f g => clsAZ1 f && clsAZ1 g
+  | .comp f _ => clsAZ f
+  | .prec _ g => clsAZ g
+  | .rfind' _ => false
+
+def clsNZ : OCode → Bool
+  | .zero => false
+  | .succ => true
+  | .left => false
+  | .right => false
+  | .query => false
+  | .pair f g => clsNZ f || clsNZ g
+  | .comp f _ => clsNZ f
+  | .prec f g => clsNZ f && clsNZ g
+  | .rfind' _ => false
+
+def clsNZ1 : OCode → Bool
+  | .zero => false
+  | .succ => true
+  | .left => false
+  | .right => true
+  | .query => false
+  | .pair f g => clsNZ1 f || clsNZ1 g
+  | .comp f _ => clsNZ f
+  | .prec _ g => clsNZ g
+  | .rfind' _ => true
+
+def clsSNDGE : OCode → Bool
+  | .zero => false
+  | .succ => false
+  | .left => false
+  | .right => true
+  | .query => false
+  | .pair f g => clsSNDGE f || clsSNDGE g
+  | .comp _ _ => false
+  | .prec f g => clsSNDGE g && clsNZ f && clsNZ g
+  | .rfind' _ => true
+
+def clsANZ : OCode → Bool
+  | .zero => false
+  | .succ => true
+  | .left => true
+  | .right => false
+  | .query => false
+  | .pair f g => clsANZ f || clsANZ g
+  | .comp f _ => clsNZ f
+  | .prec f g => clsNZ f && clsANZ g
+  | .rfind' _ => false
+
+def clsANZ1 : OCode → Bool
+  | .zero => false
+  | .succ => true
+  | .left => true
+  | .right => false
+  | .query => false
+  | .pair f g => clsANZ1 f || clsANZ1 g
+  | .comp f _ => clsNZ f
+  | .prec _ g => clsANZ g
+  | .rfind' _ => false
+
+def clsAZ0 : OCode → Bool
+  | .zero => true
+  | .succ => false
+  | .left => true
+  | .right => true
+  | .query => true
+  | .pair f g => clsAZ0 f && clsAZ0 g
+  | .comp f g => clsAZ0 f && clsAZ0 g
+  | .prec f _ => clsAZ0 f
+  | .rfind' g => clsAZ0 g
+
+def clsAZA0 : OCode → Bool
+  | .zero => true
+  | .succ => false
+  | .left => true
+  | .right => false
+  | .query => true
+  | .pair f g => clsAZA0 f && clsAZA0 g
+  | .comp f _ => clsAZ f
+  | .prec f g => clsAZ0 f && clsAZA0 g
+  | .rfind' _ => false
+
+def rfFac (f : OCode) (alo ahi slo : Nat) : Nat :=
+  let g := 9 - slo
+  Nat.min (if clsNZ f then 0 else g)
+    (Nat.min (if clsAZ f then 1 else g)
+    (Nat.min (if clsSNDGE f then 1 else g)
+    (Nat.min (if clsNZ1 f then (if 1 ≤ slo then 0 else 1) else g)
+    (Nat.min (if clsAZ1 f then (if 1 ≤ slo then 1 else 2) else g)
+    (Nat.min (if clsANZ f && decide (1 ≤ alo) then 0 else g)
+    (Nat.min (if clsANZ1 f && decide (1 ≤ alo) then (if 1 ≤ slo then 0 else 1) else g)
+    (Nat.min (if clsAZA0 f && decide (ahi = 0) then 1 else g) g)))))))
+
+def qB64 : OCode → Nat → Nat → Nat → Nat → Nat → Nat
+  | .zero, _, _, _, _, _ => 0
+  | .succ, _, _, _, _, _ => 0
+  | .left, _, _, _, _, _ => 0
+  | .right, _, _, _, _, _ => 0
+  | .query, _, _, _, _, _ => 1
+  | .pair f g, B, alo, ahi, slo, shi =>
+      qB64 f B alo ahi slo shi + qB64 g B alo ahi slo shi
+  | .comp f g, B, alo, ahi, slo, shi =>
+      qB64 g B alo ahi slo shi
+        + qB64 f (vBoundC 64 g B) 0
+            (Nat.sqrt (vBoundC 64 g B)) 0
+            (Nat.sqrt (vBoundC 64 g B))
+  | .prec f g, B, alo, ahi, slo, shi =>
+      min (shi + 1) 4
+        * (qB64 f B 0 (Nat.sqrt B) 0 (Nat.sqrt B)
+          + qB64 g 64 alo ahi 0 8)
+  | .rfind' f, _, alo, ahi, slo, _ =>
+      rfFac f alo ahi slo * qB64 f 64 alo ahi slo 8
+
+
+theorem fst_le_pair (a b : Nat) : a ≤ Nat.pair a b := by
+  have h := sq_fst_le_pair a b
+  by_cases ha : a = 0
+  · simp [ha]
+  · nlinarith [h, Nat.zero_le b]
+
+theorem snd_le_pair (a b : Nat) : b ≤ Nat.pair a b := by
+  have h := sq_snd_le_pair a b
+  by_cases hb : b = 0
+  · simp [hb]
+  · nlinarith [h, Nat.zero_le a]
+
+theorem rfind'_output_ge_snd :
+    ∀ (F : Nat) (cf : OCode) (a m y q : Nat),
+      OEvalnQ (fun _ => false) F (.rfind' cf) (Nat.pair a m) = some (y, q) →
+      m ≤ y := by
+  intro F
+  induction F with
+  | zero =>
+    intro cf a m y q h
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro cf a m y q h
+    by_cases hx : Nat.pair a m ≤ F
+    · cases hf : OEvalnQ (fun _ => false) (F + 1) cf (Nat.pair a m) with
+      | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+      | some pf =>
+        obtain ⟨yv, qx⟩ := pf
+        by_cases hyv : yv = 0
+        · simp [OEvalnQ, Nat.unpair_pair, hx, hf, hyv] at h
+          obtain ⟨rfl, rfl⟩ := h
+          exact le_rfl
+        · cases hrec : OEvalnQ (fun _ => false) F (.rfind' cf)
+              (Nat.pair a (m + 1)) with
+          | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hyv, hrec] at h
+          | some pr =>
+            obtain ⟨res, qr⟩ := pr
+            simp [OEvalnQ, Nat.unpair_pair, hx, hf, hyv, hrec] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have := ihF cf a (m + 1) res qr hrec
+            omega
+    · simp [OEvalnQ, Nat.unpair_pair, hx] at h
+
+theorem clsAZ_sound :
+    ∀ (F : Nat) (c : OCode) (x y q : Nat),
+      OEvalnQ (fun _ => false) F c x = some (y, q) → clsAZ c = true → y = 0 := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x y q h _
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x y q h _
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      rfl
+    | succ =>
+      intro x y q h hcls
+      simp [clsAZ] at hcls
+    | left =>
+      intro x y q h hcls
+      simp [clsAZ] at hcls
+    | right =>
+      intro x y q h hcls
+      simp [clsAZ] at hcls
+    | query =>
+      intro x y q h _
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨hy, rfl⟩ := h
+      exact hy.symm
+    | pair cf cg ihf ihg =>
+      intro x y q h hcls
+      simp [clsAZ] at hcls
+      obtain ⟨hfcls, hgcls⟩ := hcls
+      by_cases hx : x ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨yf, qf⟩ := pf
+            obtain ⟨yg, qg⟩ := pg
+            simp [OEvalnQ, hx, hf, hg] at h
+            obtain ⟨rfl, rfl⟩ := h
+            exact pair_eq_zero_iff.mpr ⟨ihf x yf qf hf hfcls, ihg x yg qg hg hgcls⟩
+      · simp [OEvalnQ, hx] at h
+    | comp cf cg ihf ihg =>
+      intro x y q h hcls
+      simp [clsAZ] at hcls
+      by_cases hx : x ≤ F
+      · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hg, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            exact ihf yg yf qf hf hcls
+      · simp [OEvalnQ, hx] at h
+    | prec cf cg ihf ihg =>
+      intro x y q h hcls
+      simp [clsAZ] at hcls
+      obtain ⟨hfcls, hgcls⟩ := hcls
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      by_cases hx : Nat.pair a m ≤ F
+      · cases m with
+        | zero =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+          | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            exact ihf a yf qf hf hfcls
+        | succ m =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+          | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qb⟩ := pf
+            cases hrec : OEvalnQ (fun _ => false) F (.prec cf cg) (Nat.pair a m) with
+            | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec] at h
+            | some pr =>
+              obtain ⟨i, qi⟩ := pr
+              cases hg : OEvalnQ (fun _ => false) (F + 1) cg
+                  (Nat.pair a (Nat.pair m i)) with
+              | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+              | some pg =>
+                obtain ⟨z, qz⟩ := pg
+                simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+                obtain ⟨rfl, rfl⟩ := h
+                exact ihg _ z qz hg hgcls
+      · simp [OEvalnQ, Nat.unpair_pair, hx] at h
+    | rfind' cf ihf =>
+      intro x y q h hcls
+      simp [clsAZ] at hcls
+
+theorem clsNZ_sound :
+    ∀ (F : Nat) (c : OCode) (x y q : Nat),
+      OEvalnQ (fun _ => false) F c x = some (y, q) → clsNZ c = true → y ≠ 0 := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x y q h _
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x y q h hcls
+      simp [clsNZ] at hcls
+    | succ =>
+      intro x y q h _
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      omega
+    | left =>
+      intro x y q h hcls
+      simp [clsNZ] at hcls
+    | right =>
+      intro x y q h hcls
+      simp [clsNZ] at hcls
+    | query =>
+      intro x y q h hcls
+      simp [clsNZ] at hcls
+    | pair cf cg ihf ihg =>
+      intro x y q h hcls
+      simp [clsNZ] at hcls
+      by_cases hx : x ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨yf, qf⟩ := pf
+            obtain ⟨yg, qg⟩ := pg
+            simp [OEvalnQ, hx, hf, hg] at h
+            obtain ⟨rfl, rfl⟩ := h
+            intro h0
+            have h01 := pair_eq_zero_iff.mp h0
+            rcases hcls with h1 | h1
+            · exact ihf x yf qf hf h1 h01.1
+            · exact ihg x yg qg hg h1 h01.2
+      · simp [OEvalnQ, hx] at h
+    | comp cf cg ihf ihg =>
+      intro x y q h hcls
+      simp [clsNZ] at hcls
+      by_cases hx : x ≤ F
+      · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hg, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            exact ihf yg yf qf hf hcls
+      · simp [OEvalnQ, hx] at h
+    | prec cf cg ihf ihg =>
+      intro x y q h hcls
+      simp [clsNZ] at hcls
+      obtain ⟨hfcls, hgcls⟩ := hcls
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      by_cases hx : Nat.pair a m ≤ F
+      · cases m with
+        | zero =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+          | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            exact ihf a yf qf hf hfcls
+        | succ m =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+          | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qb⟩ := pf
+            cases hrec : OEvalnQ (fun _ => false) F (.prec cf cg) (Nat.pair a m) with
+            | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec] at h
+            | some pr =>
+              obtain ⟨i, qi⟩ := pr
+              cases hg : OEvalnQ (fun _ => false) (F + 1) cg
+                  (Nat.pair a (Nat.pair m i)) with
+              | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+              | some pg =>
+                obtain ⟨z, qz⟩ := pg
+                simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+                obtain ⟨rfl, rfl⟩ := h
+                exact ihg _ z qz hg hgcls
+      · simp [OEvalnQ, Nat.unpair_pair, hx] at h
+    | rfind' cf ihf =>
+      intro x y q h hcls
+      simp [clsNZ] at hcls
+
+theorem clsAZ0_sound :
+    ∀ (F : Nat) (c : OCode) (x y q : Nat),
+      OEvalnQ (fun _ => false) F c x = some (y, q) → clsAZ0 c = true → x = 0 → y = 0 := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x y q h _ _
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x y q h _ _
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      rfl
+    | succ =>
+      intro x y q h hcls _
+      simp [clsAZ0] at hcls
+    | left =>
+      intro x y q h _ hx0
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨hyeq, rfl⟩ := h
+      subst hyeq
+      subst hx0
+      decide
+    | right =>
+      intro x y q h _ hx0
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨hyeq, rfl⟩ := h
+      subst hyeq
+      subst hx0
+      decide
+    | query =>
+      intro x y q h _ _
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨hy, rfl⟩ := h
+      exact hy.symm
+    | pair cf cg ihf ihg =>
+      intro x y q h hcls hx0
+      simp [clsAZ0] at hcls
+      obtain ⟨hfcls, hgcls⟩ := hcls
+      by_cases hx : x ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨yf, qf⟩ := pf
+            obtain ⟨yg, qg⟩ := pg
+            simp [OEvalnQ, hx, hf, hg] at h
+            obtain ⟨rfl, rfl⟩ := h
+            exact pair_eq_zero_iff.mpr ⟨ihf x yf qf hf hfcls hx0, ihg x yg qg hg hgcls hx0⟩
+      · simp [OEvalnQ, hx] at h
+    | comp cf cg ihf ihg =>
+      intro x y q h hcls hx0
+      simp [clsAZ0] at hcls
+      obtain ⟨hfcls, hgcls⟩ := hcls
+      by_cases hx : x ≤ F
+      · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hg, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have hyg0 : yg = 0 := ihg x yg qg hg hgcls hx0
+            subst hyg0
+            exact ihf 0 yf qf hf hfcls rfl
+      · simp [OEvalnQ, hx] at h
+    | prec cf cg ihf ihg =>
+      intro x y q h hcls hx0
+      simp [clsAZ0] at hcls
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      obtain ⟨ha0, hm0⟩ := pair_eq_zero_iff.mp hx0
+      subst ha0
+      subst hm0
+      by_cases hx : Nat.pair 0 0 ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf 0 with
+        | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+        | some pf =>
+          obtain ⟨yf, qf⟩ := pf
+          simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+          obtain ⟨rfl, rfl⟩ := h
+          exact ihf 0 yf qf hf hcls rfl
+      · simp [OEvalnQ, Nat.unpair_pair, hx] at h
+    | rfind' cf ihf =>
+      intro x y q h hcls hx0
+      simp [clsAZ0] at hcls
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      obtain ⟨ha0, hm0⟩ := pair_eq_zero_iff.mp hx0
+      subst ha0
+      subst hm0
+      have hp0 : Nat.pair 0 0 = 0 := rfl
+      by_cases hx : Nat.pair 0 0 ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf (Nat.pair 0 0) with
+        | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+        | some pf =>
+          obtain ⟨yv, qx⟩ := pf
+          have hyv0 : yv = 0 := ihf (Nat.pair 0 0) yv qx hf hcls hp0
+          simp [OEvalnQ, Nat.unpair_pair, hx, hf, hyv0] at h
+          obtain ⟨rfl, rfl⟩ := h
+          rfl
+      · simp [OEvalnQ, Nat.unpair_pair, hx] at h
+
+theorem clsAZ1_sound :
+    ∀ (F : Nat) (c : OCode) (x y q : Nat),
+      OEvalnQ (fun _ => false) F c x = some (y, q) → clsAZ1 c = true →
+      1 ≤ x.unpair.2 → y = 0 := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x y q h _ _
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x y q h _ _
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      rfl
+    | succ =>
+      intro x y q h hcls _
+      simp [clsAZ1] at hcls
+    | left =>
+      intro x y q h hcls _
+      simp [clsAZ1] at hcls
+    | right =>
+      intro x y q h hcls _
+      simp [clsAZ1] at hcls
+    | query =>
+      intro x y q h _ _
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨hy, rfl⟩ := h
+      exact hy.symm
+    | pair cf cg ihf ihg =>
+      intro x y q h hcls hm
+      simp [clsAZ1] at hcls
+      obtain ⟨hfcls, hgcls⟩ := hcls
+      by_cases hx : x ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨yf, qf⟩ := pf
+            obtain ⟨yg, qg⟩ := pg
+            simp [OEvalnQ, hx, hf, hg] at h
+            obtain ⟨rfl, rfl⟩ := h
+            exact pair_eq_zero_iff.mpr ⟨ihf x yf qf hf hfcls hm, ihg x yg qg hg hgcls hm⟩
+      · simp [OEvalnQ, hx] at h
+    | comp cf cg ihf ihg =>
+      intro x y q h hcls _
+      simp [clsAZ1] at hcls
+      by_cases hx : x ≤ F
+      · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hg, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            exact clsAZ_sound (F + 1) cf yg yf qf hf hcls
+      · simp [OEvalnQ, hx] at h
+    | prec cf cg ihf ihg =>
+      intro x y q h hcls hm
+      simp [clsAZ1] at hcls
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      rw [Nat.unpair_pair] at hm
+      by_cases hx : Nat.pair a m ≤ F
+      · cases m with
+        | zero =>
+          simp at hm
+        | succ m =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+          | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qb⟩ := pf
+            cases hrec : OEvalnQ (fun _ => false) F (.prec cf cg) (Nat.pair a m) with
+            | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec] at h
+            | some pr =>
+              obtain ⟨i, qi⟩ := pr
+              cases hg : OEvalnQ (fun _ => false) (F + 1) cg
+                  (Nat.pair a (Nat.pair m i)) with
+              | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+              | some pg =>
+                obtain ⟨z, qz⟩ := pg
+                simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+                obtain ⟨rfl, rfl⟩ := h
+                exact clsAZ_sound (F + 1) cg _ z qz hg hcls
+      · simp [OEvalnQ, Nat.unpair_pair, hx] at h
+    | rfind' cf ihf =>
+      intro x y q h hcls _
+      simp [clsAZ1] at hcls
+
+theorem clsNZ1_sound :
+    ∀ (F : Nat) (c : OCode) (x y q : Nat),
+      OEvalnQ (fun _ => false) F c x = some (y, q) → clsNZ1 c = true →
+      1 ≤ x.unpair.2 → y ≠ 0 := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x y q h _ _
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x y q h hcls _
+      simp [clsNZ1] at hcls
+    | succ =>
+      intro x y q h _ _
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      omega
+    | left =>
+      intro x y q h hcls _
+      simp [clsNZ1] at hcls
+    | right =>
+      intro x y q h _ hm
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨hyeq, rfl⟩ := h
+      subst hyeq
+      omega
+    | query =>
+      intro x y q h hcls _
+      simp [clsNZ1] at hcls
+    | pair cf cg ihf ihg =>
+      intro x y q h hcls hm
+      simp [clsNZ1] at hcls
+      by_cases hx : x ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨yf, qf⟩ := pf
+            obtain ⟨yg, qg⟩ := pg
+            simp [OEvalnQ, hx, hf, hg] at h
+            obtain ⟨rfl, rfl⟩ := h
+            intro h0
+            have h01 := pair_eq_zero_iff.mp h0
+            rcases hcls with h1 | h1
+            · exact ihf x yf qf hf h1 hm h01.1
+            · exact ihg x yg qg hg h1 hm h01.2
+      · simp [OEvalnQ, hx] at h
+    | comp cf cg ihf ihg =>
+      intro x y q h hcls _
+      simp [clsNZ1] at hcls
+      by_cases hx : x ≤ F
+      · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hg, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            exact clsNZ_sound (F + 1) cf yg yf qf hf hcls
+      · simp [OEvalnQ, hx] at h
+    | prec cf cg ihf ihg =>
+      intro x y q h hcls hm
+      simp [clsNZ1] at hcls
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      rw [Nat.unpair_pair] at hm
+      by_cases hx : Nat.pair a m ≤ F
+      · cases m with
+        | zero =>
+          simp at hm
+        | succ m =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+          | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qb⟩ := pf
+            cases hrec : OEvalnQ (fun _ => false) F (.prec cf cg) (Nat.pair a m) with
+            | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec] at h
+            | some pr =>
+              obtain ⟨i, qi⟩ := pr
+              cases hg : OEvalnQ (fun _ => false) (F + 1) cg
+                  (Nat.pair a (Nat.pair m i)) with
+              | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+              | some pg =>
+                obtain ⟨z, qz⟩ := pg
+                simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+                obtain ⟨rfl, rfl⟩ := h
+                exact clsNZ_sound (F + 1) cg _ z qz hg hcls
+      · simp [OEvalnQ, Nat.unpair_pair, hx] at h
+    | rfind' cf ihf =>
+      intro x y q h _ hm
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      rw [Nat.unpair_pair] at hm
+      have hge := rfind'_output_ge_snd (F + 1) cf a m y q h
+      omega
+
+theorem clsSNDGE_sound :
+    ∀ (F : Nat) (c : OCode) (x y q : Nat),
+      OEvalnQ (fun _ => false) F c x = some (y, q) → clsSNDGE c = true →
+      x.unpair.2 ≤ y := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x y q h _
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x y q h hcls
+      simp [clsSNDGE] at hcls
+    | succ =>
+      intro x y q h hcls
+      simp [clsSNDGE] at hcls
+    | left =>
+      intro x y q h hcls
+      simp [clsSNDGE] at hcls
+    | right =>
+      intro x y q h _
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨hyeq, rfl⟩ := h
+      subst hyeq
+      exact le_rfl
+    | query =>
+      intro x y q h hcls
+      simp [clsSNDGE] at hcls
+    | pair cf cg ihf ihg =>
+      intro x y q h hcls
+      simp [clsSNDGE] at hcls
+      by_cases hx : x ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨yf, qf⟩ := pf
+            obtain ⟨yg, qg⟩ := pg
+            simp [OEvalnQ, hx, hf, hg] at h
+            obtain ⟨rfl, rfl⟩ := h
+            rcases hcls with h1 | h1
+            · exact le_trans (ihf x yf qf hf h1) (fst_le_pair yf yg)
+            · exact le_trans (ihg x yg qg hg h1) (snd_le_pair yf yg)
+      · simp [OEvalnQ, hx] at h
+    | comp cf cg ihf ihg =>
+      intro x y q h hcls
+      simp [clsSNDGE] at hcls
+    | prec cf cg ihf ihg =>
+      intro x y q h hcls
+      have h2 : (clsSNDGE cg && clsNZ cf && clsNZ cg) = true := hcls
+      obtain ⟨⟨hsg, hnf⟩, hng⟩ : (clsSNDGE cg = true ∧ clsNZ cf = true) ∧
+          clsNZ cg = true := by simpa using h2
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      rw [Nat.unpair_pair]
+      by_cases hx : Nat.pair a m ≤ F
+      · cases m with
+        | zero =>
+          simp
+        | succ m =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+          | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qb⟩ := pf
+            cases hrec : OEvalnQ (fun _ => false) F (.prec cf cg) (Nat.pair a m) with
+            | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec] at h
+            | some pr =>
+              obtain ⟨i, qi⟩ := pr
+              cases hg : OEvalnQ (fun _ => false) (F + 1) cg
+                  (Nat.pair a (Nat.pair m i)) with
+              | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+              | some pg =>
+                obtain ⟨z, qz⟩ := pg
+                simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+                obtain ⟨rfl, rfl⟩ := h
+                have hnzprec : clsNZ (.prec cf cg) = true := by
+                  simp [clsNZ, hnf, hng]
+                have hi0 : i ≠ 0 := by
+                  -- prec NZ at fuel F: use clsNZ_sound at F on hrec
+                  exact clsNZ_sound F (.prec cf cg) (Nat.pair a m) i qi hrec hnzprec
+                have hz1 : (Nat.pair a (Nat.pair m i)).unpair.2 ≤ z :=
+                  ihg _ z qz hg hsg
+                rw [Nat.unpair_pair] at hz1
+                dsimp only at hz1 ⊢
+                have hpair : m + 1 ≤ Nat.pair m i := by
+                  have hi1 : 1 ≤ i := by omega
+                  have hii : 1 ≤ i * i := by
+                    calc (1 : Nat) = 1 * 1 := by norm_num
+                      _ ≤ i * i := Nat.mul_le_mul hi1 hi1
+                  rw [pair_eq]
+                  split_ifs with hmi
+                  · omega
+                  · omega
+                omega
+      · simp [OEvalnQ, Nat.unpair_pair, hx] at h
+    | rfind' cf ihf =>
+      intro x y q h _
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      rw [Nat.unpair_pair]
+      exact rfind'_output_ge_snd (F + 1) cf a m y q h
+
+theorem clsANZ_sound :
+    ∀ (F : Nat) (c : OCode) (x y q : Nat),
+      OEvalnQ (fun _ => false) F c x = some (y, q) → clsANZ c = true →
+      1 ≤ x.unpair.1 → y ≠ 0 := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x y q h _ _
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x y q h hcls _
+      simp [clsANZ] at hcls
+    | succ =>
+      intro x y q h _ _
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      omega
+    | left =>
+      intro x y q h _ ha
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨hyeq, rfl⟩ := h
+      subst hyeq
+      omega
+    | right =>
+      intro x y q h hcls _
+      simp [clsANZ] at hcls
+    | query =>
+      intro x y q h hcls _
+      simp [clsANZ] at hcls
+    | pair cf cg ihf ihg =>
+      intro x y q h hcls ha
+      simp [clsANZ] at hcls
+      by_cases hx : x ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨yf, qf⟩ := pf
+            obtain ⟨yg, qg⟩ := pg
+            simp [OEvalnQ, hx, hf, hg] at h
+            obtain ⟨rfl, rfl⟩ := h
+            intro h0
+            have h01 := pair_eq_zero_iff.mp h0
+            rcases hcls with h1 | h1
+            · exact ihf x yf qf hf h1 ha h01.1
+            · exact ihg x yg qg hg h1 ha h01.2
+      · simp [OEvalnQ, hx] at h
+    | comp cf cg ihf ihg =>
+      intro x y q h hcls _
+      simp [clsANZ] at hcls
+      by_cases hx : x ≤ F
+      · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hg, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            exact clsNZ_sound (F + 1) cf yg yf qf hf hcls
+      · simp [OEvalnQ, hx] at h
+    | prec cf cg ihf ihg =>
+      intro x y q h hcls ha
+      simp [clsANZ] at hcls
+      obtain ⟨hfcls, hgcls⟩ := hcls
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      rw [Nat.unpair_pair] at ha
+      by_cases hx : Nat.pair a m ≤ F
+      · cases m with
+        | zero =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+          | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            exact clsNZ_sound (F + 1) cf a yf qf hf hfcls
+        | succ m =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+          | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qb⟩ := pf
+            cases hrec : OEvalnQ (fun _ => false) F (.prec cf cg) (Nat.pair a m) with
+            | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec] at h
+            | some pr =>
+              obtain ⟨i, qi⟩ := pr
+              cases hg : OEvalnQ (fun _ => false) (F + 1) cg
+                  (Nat.pair a (Nat.pair m i)) with
+              | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+              | some pg =>
+                obtain ⟨z, qz⟩ := pg
+                simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+                obtain ⟨rfl, rfl⟩ := h
+                exact ihg _ z qz hg hgcls (by rw [Nat.unpair_pair]; exact ha)
+      · simp [OEvalnQ, Nat.unpair_pair, hx] at h
+    | rfind' cf ihf =>
+      intro x y q h hcls _
+      simp [clsANZ] at hcls
+
+theorem clsANZ1_sound :
+    ∀ (F : Nat) (c : OCode) (x y q : Nat),
+      OEvalnQ (fun _ => false) F c x = some (y, q) → clsANZ1 c = true →
+      1 ≤ x.unpair.1 → 1 ≤ x.unpair.2 → y ≠ 0 := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x y q h _ _ _
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x y q h hcls _ _
+      simp [clsANZ1] at hcls
+    | succ =>
+      intro x y q h _ _ _
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      omega
+    | left =>
+      intro x y q h _ ha _
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨hyeq, rfl⟩ := h
+      subst hyeq
+      omega
+    | right =>
+      intro x y q h hcls _ _
+      simp [clsANZ1] at hcls
+    | query =>
+      intro x y q h hcls _ _
+      simp [clsANZ1] at hcls
+    | pair cf cg ihf ihg =>
+      intro x y q h hcls ha hm
+      simp [clsANZ1] at hcls
+      by_cases hx : x ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨yf, qf⟩ := pf
+            obtain ⟨yg, qg⟩ := pg
+            simp [OEvalnQ, hx, hf, hg] at h
+            obtain ⟨rfl, rfl⟩ := h
+            intro h0
+            have h01 := pair_eq_zero_iff.mp h0
+            rcases hcls with h1 | h1
+            · exact ihf x yf qf hf h1 ha hm h01.1
+            · exact ihg x yg qg hg h1 ha hm h01.2
+      · simp [OEvalnQ, hx] at h
+    | comp cf cg ihf ihg =>
+      intro x y q h hcls _ _
+      simp [clsANZ1] at hcls
+      by_cases hx : x ≤ F
+      · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hg, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            exact clsNZ_sound (F + 1) cf yg yf qf hf hcls
+      · simp [OEvalnQ, hx] at h
+    | prec cf cg ihf ihg =>
+      intro x y q h hcls ha hm
+      simp [clsANZ1] at hcls
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      rw [Nat.unpair_pair] at ha hm
+      by_cases hx : Nat.pair a m ≤ F
+      · cases m with
+        | zero =>
+          simp at hm
+        | succ m =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf a with
+          | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qb⟩ := pf
+            cases hrec : OEvalnQ (fun _ => false) F (.prec cf cg) (Nat.pair a m) with
+            | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec] at h
+            | some pr =>
+              obtain ⟨i, qi⟩ := pr
+              cases hg : OEvalnQ (fun _ => false) (F + 1) cg
+                  (Nat.pair a (Nat.pair m i)) with
+              | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+              | some pg =>
+                obtain ⟨z, qz⟩ := pg
+                simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+                obtain ⟨rfl, rfl⟩ := h
+                exact clsANZ_sound (F + 1) cg _ z qz hg hcls (by
+                  rw [Nat.unpair_pair]; exact ha)
+      · simp [OEvalnQ, Nat.unpair_pair, hx] at h
+    | rfind' cf ihf =>
+      intro x y q h hcls _ _
+      simp [clsANZ1] at hcls
+
+theorem clsAZA0_sound :
+    ∀ (F : Nat) (c : OCode) (x y q : Nat),
+      OEvalnQ (fun _ => false) F c x = some (y, q) → clsAZA0 c = true →
+      x.unpair.1 = 0 → y = 0 := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x y q h _ _
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x y q h _ _
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      rfl
+    | succ =>
+      intro x y q h hcls _
+      simp [clsAZA0] at hcls
+    | left =>
+      intro x y q h _ ha
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨hyeq, rfl⟩ := h
+      subst hyeq
+      exact ha
+    | right =>
+      intro x y q h hcls _
+      simp [clsAZA0] at hcls
+    | query =>
+      intro x y q h _ _
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨hy, rfl⟩ := h
+      exact hy.symm
+    | pair cf cg ihf ihg =>
+      intro x y q h hcls ha
+      simp [clsAZA0] at hcls
+      obtain ⟨hfcls, hgcls⟩ := hcls
+      by_cases hx : x ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨yf, qf⟩ := pf
+            obtain ⟨yg, qg⟩ := pg
+            simp [OEvalnQ, hx, hf, hg] at h
+            obtain ⟨rfl, rfl⟩ := h
+            exact pair_eq_zero_iff.mpr ⟨ihf x yf qf hf hfcls ha, ihg x yg qg hg hgcls ha⟩
+      · simp [OEvalnQ, hx] at h
+    | comp cf cg ihf ihg =>
+      intro x y q h hcls _
+      simp [clsAZA0] at hcls
+      by_cases hx : x ≤ F
+      · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hg, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            exact clsAZ_sound (F + 1) cf yg yf qf hf hcls
+      · simp [OEvalnQ, hx] at h
+    | prec cf cg ihf ihg =>
+      intro x y q h hcls ha
+      simp [clsAZA0] at hcls
+      obtain ⟨hfcls, hgcls⟩ := hcls
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      rw [Nat.unpair_pair] at ha
+      subst ha
+      by_cases hx : Nat.pair 0 m ≤ F
+      · cases m with
+        | zero =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf 0 with
+          | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            exact clsAZ0_sound (F + 1) cf 0 yf qf hf hfcls rfl
+        | succ m =>
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf 0 with
+          | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qb⟩ := pf
+            cases hrec : OEvalnQ (fun _ => false) F (.prec cf cg) (Nat.pair 0 m) with
+            | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec] at h
+            | some pr =>
+              obtain ⟨i, qi⟩ := pr
+              cases hg : OEvalnQ (fun _ => false) (F + 1) cg
+                  (Nat.pair 0 (Nat.pair m i)) with
+              | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+              | some pg =>
+                obtain ⟨z, qz⟩ := pg
+                simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+                obtain ⟨rfl, rfl⟩ := h
+                exact ihg _ z qz hg hgcls (by rw [Nat.unpair_pair])
+      · simp [OEvalnQ, Nat.unpair_pair, hx] at h
+    | rfind' cf ihf =>
+      intro x y q h hcls _
+      simp [clsAZA0] at hcls
+
+
+theorem step_min {a1 a2 b1 b2 : Nat} (h1 : a2 + 1 ≤ a1) (h2 : b2 + 1 ≤ b1) :
+    Nat.min a2 b2 + 1 ≤ Nat.min a1 b1 := by
+  rcases Nat.le_total a2 b2 with h | h
+  · have e1 : Nat.min a2 b2 = a2 := Nat.min_eq_left h
+    rw [e1]
+    exact Nat.le_min.mpr ⟨h1, le_trans (Nat.add_le_add_right h 1) h2⟩
+  · have e2 : Nat.min a2 b2 = b2 := Nat.min_eq_right h
+    rw [e2]
+    exact Nat.le_min.mpr ⟨le_trans (Nat.add_le_add_right h 1) h1, h2⟩
+
+theorem rfFac_antitone (f : OCode) (alo ahi : Nat) {s1 s2 : Nat} (h : s1 ≤ s2) :
+    rfFac f alo ahi s2 ≤ rfFac f alo ahi s1 := by
+  simp only [rfFac]
+  refine min_mono_nat ?_ (min_mono_nat ?_ (min_mono_nat ?_ (min_mono_nat ?_
+    (min_mono_nat ?_ (min_mono_nat ?_ (min_mono_nat ?_ (min_mono_nat ?_ ?_)))))))
+  all_goals (try split_ifs) <;> omega
+
+theorem rfFac_step_or_plateau (f : OCode) (alo ahi m : Nat) (hm8 : m ≤ 8) :
+    rfFac f alo ahi (m + 1) + 1 ≤ rfFac f alo ahi m ∨ clsNZ f = true ∨
+    (clsNZ1 f = true ∧ 1 ≤ m) ∨ clsSNDGE f = true ∨ (clsANZ f = true ∧ 1 ≤ alo) ∨
+    (clsANZ1 f = true ∧ 1 ≤ alo ∧ 1 ≤ m) ∨ clsAZ f = true ∨
+    (clsAZ1 f = true ∧ 1 ≤ m) ∨ (clsAZA0 f = true ∧ ahi = 0) := by
+  by_cases hNZ : clsNZ f = true
+  · exact Or.inr (Or.inl hNZ)
+  by_cases hNZ1 : clsNZ1 f = true ∧ 1 ≤ m
+  · exact Or.inr (Or.inr (Or.inl hNZ1))
+  by_cases hSND : clsSNDGE f = true
+  · exact Or.inr (Or.inr (Or.inr (Or.inl hSND)))
+  by_cases hANZ : clsANZ f = true ∧ 1 ≤ alo
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hANZ))))
+  by_cases hANZ1 : clsANZ1 f = true ∧ 1 ≤ alo ∧ 1 ≤ m
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hANZ1)))))
+  by_cases hAZ : clsAZ f = true
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hAZ))))))
+  by_cases hAZ1 : clsAZ1 f = true ∧ 1 ≤ m
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hAZ1)))))))
+  by_cases hAZA0 : clsAZA0 f = true ∧ ahi = 0
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr hAZA0)))))))
+  left
+  simp only [rfFac]
+  refine step_min ?_ (step_min ?_ (step_min ?_ (step_min ?_ (step_min ?_
+    (step_min ?_ (step_min ?_ (step_min ?_ ?_)))))))
+  all_goals (try split_ifs) <;> (try simp_all) <;> omega
+
+theorem rfFac_pos_or (f : OCode) (alo ahi m : Nat) (hm8 : m ≤ 8) :
+    1 ≤ rfFac f alo ahi m ∨ clsNZ f = true ∨
+    (clsNZ1 f = true ∧ 1 ≤ m) ∨ (clsANZ f = true ∧ 1 ≤ alo) ∨
+    (clsANZ1 f = true ∧ 1 ≤ alo ∧ 1 ≤ m) := by
+  by_cases hNZ : clsNZ f = true
+  · exact Or.inr (Or.inl hNZ)
+  by_cases hNZ1 : clsNZ1 f = true ∧ 1 ≤ m
+  · exact Or.inr (Or.inr (Or.inl hNZ1))
+  by_cases hANZ : clsANZ f = true ∧ 1 ≤ alo
+  · exact Or.inr (Or.inr (Or.inr (Or.inl hANZ)))
+  by_cases hANZ1 : clsANZ1 f = true ∧ 1 ≤ alo ∧ 1 ≤ m
+  · exact Or.inr (Or.inr (Or.inr (Or.inr hANZ1)))
+  left
+  simp only [rfFac]
+  refine Nat.le_min.mpr ⟨?_, Nat.le_min.mpr ⟨?_, Nat.le_min.mpr ⟨?_,
+    Nat.le_min.mpr ⟨?_, Nat.le_min.mpr ⟨?_, Nat.le_min.mpr ⟨?_,
+    Nat.le_min.mpr ⟨?_, Nat.le_min.mpr ⟨?_, ?_⟩⟩⟩⟩⟩⟩⟩⟩
+  all_goals (try split_ifs) <;> (try simp_all) <;> omega
+
+theorem rfind'_none_of_forall_ne (cf : OCode) (a m0 : Nat)
+    (H : ∀ (f t y q : Nat), m0 ≤ t →
+      OEvalnQ (fun _ => false) f cf (Nat.pair a t) = some (y, q) → y ≠ 0) :
+    ∀ (f t : Nat), m0 ≤ t →
+      OEvalnQ (fun _ => false) f (.rfind' cf) (Nat.pair a t) = none := by
+  intro f
+  induction f with
+  | zero =>
+    intro t _
+    simp [OEvalnQ]
+  | succ f ih =>
+    intro t ht
+    by_cases hx : Nat.pair a t ≤ f
+    · cases hf : OEvalnQ (fun _ => false) (f + 1) cf (Nat.pair a t) with
+      | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf]
+      | some pf =>
+        obtain ⟨yv, qx⟩ := pf
+        have hyv : yv ≠ 0 := H (f + 1) t yv qx ht hf
+        simp [OEvalnQ, Nat.unpair_pair, hx, hf, hyv, ih (t + 1) (by omega)]
+    · simp [OEvalnQ, Nat.unpair_pair, hx]
+
+theorem rfind'_empty_bound (cf : OCode) (alo ahi slo F0 : Nat) (hF0 : F0 ≤ 64)
+    (Hf : ∀ (f x y q : Nat), f ≤ F0 → x ≤ 64 → alo ≤ x.unpair.1 →
+      x.unpair.1 ≤ ahi → slo ≤ x.unpair.2 → x.unpair.2 ≤ 8 →
+      OEvalnQ (fun _ => false) f cf x = some (y, q) →
+      q ≤ qB64 cf 64 alo ahi slo 8) :
+    ∀ (f : Nat), f ≤ F0 → ∀ (a m y q : Nat), alo ≤ a → a ≤ ahi → slo ≤ m →
+      OEvalnQ (fun _ => false) f (.rfind' cf) (Nat.pair a m) = some (y, q) →
+      q ≤ rfFac cf alo ahi m * qB64 cf 64 alo ahi slo 8 := by
+  intro f
+  induction f with
+  | zero =>
+    intro _ a m y q _ _ _ h
+    simp [OEvalnQ] at h
+  | succ f ih =>
+    intro hf64 a m y q ha1 ha2 hm h
+    have hf64' : f ≤ F0 := by omega
+    by_cases hx : Nat.pair a m ≤ f
+    · cases hf : OEvalnQ (fun _ => false) (f + 1) cf (Nat.pair a m) with
+      | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+      | some pf =>
+        obtain ⟨yv, qx⟩ := pf
+        have hm8 : m ≤ 8 := by
+          by_contra hcon
+          have h9 : 9 ≤ m := by omega
+          have h81 : 9 * 9 ≤ m * m := Nat.mul_le_mul h9 h9
+          have hsq := sq_snd_le_pair a m
+          omega
+        have hqx : qx ≤ qB64 cf 64 alo ahi slo 8 := by
+          apply Hf (f + 1) (Nat.pair a m) yv qx (by omega) (by omega)
+          · rw [Nat.unpair_pair]; exact ha1
+          · rw [Nat.unpair_pair]; exact ha2
+          · rw [Nat.unpair_pair]; exact hm
+          · rw [Nat.unpair_pair]; exact hm8
+          · exact hf
+        by_cases hyv : yv = 0
+        · simp [OEvalnQ, Nat.unpair_pair, hx, hf, hyv] at h
+          obtain ⟨rfl, rfl⟩ := h
+          rcases rfFac_pos_or cf alo ahi m hm8 with hpos | hNZ | hNZ1 | hANZ | hANZ1
+          · calc qx ≤ qB64 cf 64 alo ahi slo 8 := hqx
+              _ = 1 * qB64 cf 64 alo ahi slo 8 := by rw [one_mul]
+              _ ≤ rfFac cf alo ahi m * qB64 cf 64 alo ahi slo 8 :=
+                Nat.mul_le_mul_right _ hpos
+          · exact absurd hyv (clsNZ_sound (f + 1) cf _ yv qx hf hNZ)
+          · obtain ⟨h1, h2⟩ := hNZ1
+            exact absurd hyv (clsNZ1_sound (f + 1) cf _ yv qx hf h1 (by
+              rw [Nat.unpair_pair]; exact h2))
+          · obtain ⟨h1, h2⟩ := hANZ
+            exact absurd hyv (clsANZ_sound (f + 1) cf _ yv qx hf h1 (by
+              rw [Nat.unpair_pair]; omega))
+          · obtain ⟨h1, h2, h3⟩ := hANZ1
+            exact absurd hyv (clsANZ1_sound (f + 1) cf _ yv qx hf h1 (by
+              rw [Nat.unpair_pair]; omega) (by rw [Nat.unpair_pair]; exact h3))
+        · cases hrec : OEvalnQ (fun _ => false) f (.rfind' cf)
+              (Nat.pair a (m + 1)) with
+          | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hyv, hrec] at h
+          | some pr =>
+            obtain ⟨res, qr⟩ := pr
+            simp [OEvalnQ, Nat.unpair_pair, hx, hf, hyv, hrec] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have hqr := ih hf64' a (m + 1) res qr ha1 ha2 (by omega) hrec
+            rcases rfFac_step_or_plateau cf alo ahi m hm8 with
+              hstep | hNZ | hNZ1 | hSND | hANZ | hANZ1 | hAZ | hAZ1 | hAZA0
+            · calc qx + qr
+                  ≤ qB64 cf 64 alo ahi slo 8
+                    + rfFac cf alo ahi (m + 1) * qB64 cf 64 alo ahi slo 8 :=
+                  Nat.add_le_add hqx hqr
+                _ = (rfFac cf alo ahi (m + 1) + 1) * qB64 cf 64 alo ahi slo 8 := by
+                  ring
+                _ ≤ rfFac cf alo ahi m * qB64 cf 64 alo ahi slo 8 :=
+                  Nat.mul_le_mul_right _ hstep
+            · exfalso
+              have hnone := rfind'_none_of_forall_ne cf a m
+                (fun f t y q _ hev => clsNZ_sound f cf (Nat.pair a t) y q hev hNZ)
+                f (m + 1) (by omega)
+              rw [hrec] at hnone
+              simp at hnone
+            · obtain ⟨h1, h2⟩ := hNZ1
+              exfalso
+              have hnone := rfind'_none_of_forall_ne cf a m
+                (fun f t y q ht hev => clsNZ1_sound f cf (Nat.pair a t) y q hev h1 (by
+                  rw [Nat.unpair_pair]; show 1 ≤ t; omega))
+                f (m + 1) (by omega)
+              rw [hrec] at hnone
+              simp at hnone
+            · exfalso
+              have hnone := rfind'_none_of_forall_ne cf a 1
+                (fun f t y q ht hev => by
+                  have hge := clsSNDGE_sound f cf (Nat.pair a t) y q hev hSND
+                  rw [Nat.unpair_pair] at hge
+                  omega)
+                f (m + 1) (by omega)
+              rw [hrec] at hnone
+              simp at hnone
+            · obtain ⟨h1, h2⟩ := hANZ
+              exfalso
+              have hnone := rfind'_none_of_forall_ne cf a m
+                (fun f t y q _ hev => clsANZ_sound f cf (Nat.pair a t) y q hev h1 (by
+                  rw [Nat.unpair_pair]; show 1 ≤ a; omega))
+                f (m + 1) (by omega)
+              rw [hrec] at hnone
+              simp at hnone
+            · obtain ⟨h1, h2, h3⟩ := hANZ1
+              exfalso
+              have hnone := rfind'_none_of_forall_ne cf a m
+                (fun f t y q ht hev => clsANZ1_sound f cf (Nat.pair a t) y q hev h1 (by
+                  rw [Nat.unpair_pair]; show 1 ≤ a; omega) (by
+                  rw [Nat.unpair_pair]; show 1 ≤ t; omega))
+                f (m + 1) (by omega)
+              rw [hrec] at hnone
+              simp at hnone
+            · exact (hyv (clsAZ_sound (f + 1) cf _ yv qx hf hAZ)).elim
+            · obtain ⟨h1, h2⟩ := hAZ1
+              exact (hyv (clsAZ1_sound (f + 1) cf _ yv qx hf h1 (by
+                rw [Nat.unpair_pair]; exact h2))).elim
+            · obtain ⟨h1, h2⟩ := hAZA0
+              have ha0 : a = 0 := by omega
+              subst ha0
+              exact (hyv (clsAZA0_sound (f + 1) cf _ yv qx hf h1 (by
+                rw [Nat.unpair_pair]))).elim
+    · simp [OEvalnQ, Nat.unpair_pair, hx] at h
+
+theorem prec_empty_bound (cf cg : OCode) (B alo ahi F0 : Nat) (hF0 : F0 ≤ 64)
+    (Hf : ∀ (f x y q : Nat), f ≤ F0 → x ≤ B → x.unpair.1 ≤ Nat.sqrt B →
+      x.unpair.2 ≤ Nat.sqrt B →
+      OEvalnQ (fun _ => false) f cf x = some (y, q) →
+      q ≤ qB64 cf B 0 (Nat.sqrt B) 0 (Nat.sqrt B))
+    (Hg : ∀ (f x y q : Nat), f ≤ F0 → x ≤ 64 → alo ≤ x.unpair.1 →
+      x.unpair.1 ≤ ahi → x.unpair.2 ≤ 8 →
+      OEvalnQ (fun _ => false) f cg x = some (y, q) →
+      q ≤ qB64 cg 64 alo ahi 0 8) :
+    ∀ (f : Nat), f ≤ F0 → ∀ (a M y q : Nat), a ≤ B → alo ≤ a → a ≤ ahi →
+      OEvalnQ (fun _ => false) f (.prec cf cg) (Nat.pair a M) = some (y, q) →
+      q ≤ (M + 1) * (qB64 cf B 0 (Nat.sqrt B) 0 (Nat.sqrt B)
+        + qB64 cg 64 alo ahi 0 8) := by
+  intro f
+  induction f with
+  | zero =>
+    intro _ a M y q _ _ _ h
+    simp [OEvalnQ] at h
+  | succ f ih =>
+    intro hf64 a M y q haB ha1 ha2 h
+    have hf64' : f ≤ F0 := by omega
+    by_cases hx : Nat.pair a M ≤ f
+    · have hfa1 : a.unpair.1 ≤ Nat.sqrt B :=
+        le_trans (fst_unpair_le_sqrt a) (Nat.sqrt_le_sqrt haB)
+      have hfa2 : a.unpair.2 ≤ Nat.sqrt B :=
+        le_trans (snd_unpair_le_sqrt a) (Nat.sqrt_le_sqrt haB)
+      cases M with
+      | zero =>
+        cases hf : OEvalnQ (fun _ => false) (f + 1) cf a with
+        | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+        | some pf =>
+          obtain ⟨yf, qf⟩ := pf
+          simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+          obtain ⟨rfl, rfl⟩ := h
+          have hq := Hf (f + 1) a yf qf (by omega) haB hfa1 hfa2 hf
+          calc qf ≤ qB64 cf B 0 (Nat.sqrt B) 0 (Nat.sqrt B) := hq
+            _ ≤ qB64 cf B 0 (Nat.sqrt B) 0 (Nat.sqrt B)
+                + qB64 cg 64 alo ahi 0 8 := Nat.le_add_right _ _
+            _ = (0 + 1) * (qB64 cf B 0 (Nat.sqrt B) 0 (Nat.sqrt B)
+                + qB64 cg 64 alo ahi 0 8) := by ring
+      | succ m =>
+        cases hf : OEvalnQ (fun _ => false) (f + 1) cf a with
+        | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf] at h
+        | some pf =>
+          obtain ⟨yf, qb⟩ := pf
+          cases hrec : OEvalnQ (fun _ => false) f (.prec cf cg) (Nat.pair a m) with
+          | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec] at h
+          | some pr =>
+            obtain ⟨i, qi⟩ := pr
+            cases hg : OEvalnQ (fun _ => false) (f + 1) cg
+                (Nat.pair a (Nat.pair m i)) with
+            | none => simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+            | some pg =>
+              obtain ⟨z, qz⟩ := pg
+              simp [OEvalnQ, Nat.unpair_pair, hx, hf, hrec, hg] at h
+              obtain ⟨rfl, rfl⟩ := h
+              have hqb := Hf (f + 1) a yf qb (by omega) haB hfa1 hfa2 hf
+              have hqi := ih hf64' a m i qi haB ha1 ha2 hrec
+              have hguard := eval_succ_guard hg
+              have hmi8 : Nat.pair m i ≤ 8 := by
+                by_contra hcon
+                have h9 : 9 ≤ Nat.pair m i := by omega
+                have h81 : 9 * 9 ≤ Nat.pair m i * Nat.pair m i :=
+                  Nat.mul_le_mul h9 h9
+                have hsq := sq_snd_le_pair a (Nat.pair m i)
+                omega
+              have hqz := Hg (f + 1) (Nat.pair a (Nat.pair m i)) z qz (by omega)
+                (by omega) (by rw [Nat.unpair_pair]; exact ha1)
+                (by rw [Nat.unpair_pair]; exact ha2)
+                (by rw [Nat.unpair_pair]; exact hmi8) hg
+              calc qb + qi + qz
+                  ≤ qB64 cf B 0 (Nat.sqrt B) 0 (Nat.sqrt B)
+                    + (m + 1) * (qB64 cf B 0 (Nat.sqrt B) 0 (Nat.sqrt B)
+                      + qB64 cg 64 alo ahi 0 8)
+                    + qB64 cg 64 alo ahi 0 8 :=
+                  Nat.add_le_add (Nat.add_le_add hqb hqi) hqz
+                _ = (m + 1 + 1) * (qB64 cf B 0 (Nat.sqrt B) 0 (Nat.sqrt B)
+                    + qB64 cg 64 alo ahi 0 8) := by ring
+    · simp [OEvalnQ, Nat.unpair_pair, hx] at h
+
+theorem qB64_sound :
+    ∀ (F : Nat), F ≤ 64 → ∀ (c : OCode) (B alo ahi slo shi x y q : Nat),
+      x ≤ B → alo ≤ x.unpair.1 → x.unpair.1 ≤ ahi → slo ≤ x.unpair.2 →
+      x.unpair.2 ≤ shi → OEvalnQ (fun _ => false) F c x = some (y, q) →
+      q ≤ qB64 c B alo ahi slo shi := by
+  intro F
+  induction F using Nat.strongRecOn with
+  | _ F ihF =>
+  intro hF64 c
+  cases F with
+  | zero =>
+    intro B alo ahi slo shi x y q _ _ _ _ _ h
+    simp [OEvalnQ] at h
+  | succ F =>
+    induction c with
+    | zero =>
+      intro B alo ahi slo shi x y q _ _ _ _ _ h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp [qB64]
+    | succ =>
+      intro B alo ahi slo shi x y q _ _ _ _ _ h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp [qB64]
+    | left =>
+      intro B alo ahi slo shi x y q _ _ _ _ _ h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨-, rfl⟩ := h
+      simp [qB64]
+    | right =>
+      intro B alo ahi slo shi x y q _ _ _ _ _ h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨-, rfl⟩ := h
+      simp [qB64]
+    | query =>
+      intro B alo ahi slo shi x y q _ _ _ _ _ h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨-, rfl⟩ := h
+      simp [qB64]
+    | pair cf cg ihf ihg =>
+      intro B alo ahi slo shi x y q hxB ha1 ha2 hm1 hm2 h
+      by_cases hx : x ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨yf, qf⟩ := pf
+            obtain ⟨yg, qg⟩ := pg
+            simp [OEvalnQ, hx, hf, hg] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have h1 := ihf B alo ahi slo shi x yf qf hxB ha1 ha2 hm1 hm2 hf
+            have h2 := ihg B alo ahi slo shi x yg qg hxB ha1 ha2 hm1 hm2 hg
+            show qf + qg ≤ qB64 (.pair cf cg) B alo ahi slo shi
+            simp only [qB64]
+            exact Nat.add_le_add h1 h2
+      · simp [OEvalnQ, hx] at h
+    | comp cf cg ihf ihg =>
+      intro B alo ahi slo shi x y q hxB ha1 ha2 hm1 hm2 h
+      by_cases hx : x ≤ F
+      · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hg, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have h1 := ihg B alo ahi slo shi x yg qg hxB ha1 ha2 hm1 hm2 hg
+            have hygF : yg ≤ F := eval_succ_guard hf
+            have hygB : yg ≤ vBoundC 64 cg B := by
+              have hv1 := eval_empty_output_le_vBoundC (F + 1) (by omega) cg x yg qg hg
+                (by omega)
+              exact le_trans hv1 (le_trans (vBoundC_mono_F cg (by omega : F + 1 ≤ 64))
+                ((vBoundC_mono 64 cg) hxB))
+            have h2 := ihf (vBoundC 64 cg B) 0 (Nat.sqrt (vBoundC 64 cg B)) 0
+              (Nat.sqrt (vBoundC 64 cg B)) yg yf qf hygB (Nat.zero_le _)
+              (le_trans (fst_unpair_le_sqrt yg) (Nat.sqrt_le_sqrt hygB))
+              (Nat.zero_le _)
+              (le_trans (snd_unpair_le_sqrt yg) (Nat.sqrt_le_sqrt hygB)) hf
+            show qg + qf ≤ qB64 (.comp cf cg) B alo ahi slo shi
+            simp only [qB64]
+            exact Nat.add_le_add h1 h2
+      · simp [OEvalnQ, hx] at h
+    | prec cf cg ihf ihg =>
+      intro B alo ahi slo shi x y q hxB ha1 ha2 hm1 hm2 h
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      rw [Nat.unpair_pair] at ha1 ha2 hm1 hm2
+      have haB : a ≤ B := le_trans (fst_le_pair a m) hxB
+      have ha1' : alo ≤ a := ha1
+      have ha2' : a ≤ ahi := ha2
+      have hm2' : m ≤ shi := hm2
+      have Hf : ∀ (f x' y' q' : Nat), f ≤ F + 1 → x' ≤ B →
+          x'.unpair.1 ≤ Nat.sqrt B → x'.unpair.2 ≤ Nat.sqrt B →
+          OEvalnQ (fun _ => false) f cf x' = some (y', q') →
+          q' ≤ qB64 cf B 0 (Nat.sqrt B) 0 (Nat.sqrt B) := by
+        intro f x' y' q' hf64 hxB' ha1' ha2' hev
+        by_cases hfeq : f = F + 1
+        · subst hfeq
+          exact ihf B 0 (Nat.sqrt B) 0 (Nat.sqrt B) x' y' q' hxB'
+            (Nat.zero_le _) ha1' (Nat.zero_le _) ha2' hev
+        · exact ihF f (by omega) (by omega) cf B 0 (Nat.sqrt B) 0 (Nat.sqrt B)
+            x' y' q' hxB' (Nat.zero_le _) ha1' (Nat.zero_le _) ha2' hev
+      have Hg : ∀ (f x' y' q' : Nat), f ≤ F + 1 → x' ≤ 64 →
+          alo ≤ x'.unpair.1 → x'.unpair.1 ≤ ahi → x'.unpair.2 ≤ 8 →
+          OEvalnQ (fun _ => false) f cg x' = some (y', q') →
+          q' ≤ qB64 cg 64 alo ahi 0 8 := by
+        intro f x' y' q' hf64 hx64 ha1' ha2' hm2' hev
+        by_cases hfeq : f = F + 1
+        · subst hfeq
+          exact ihg 64 alo ahi 0 8 x' y' q' hx64 ha1' ha2' (Nat.zero_le _) hm2' hev
+        · exact ihF f (by omega) (by omega) cg 64 alo ahi 0 8 x' y' q' hx64 ha1' ha2'
+            (Nat.zero_le _) hm2' hev
+      have haux := prec_empty_bound cf cg B alo ahi (F + 1) hF64 Hf Hg (F + 1)
+        le_rfl a m y q haB ha1' ha2' h
+      have hrounds : m + 1 ≤ min (shi + 1) 4 := by
+        apply Nat.le_min.mpr
+        constructor
+        · omega
+        · cases m with
+          | zero => omega
+          | succ m' =>
+            have hle := prec_iter_le h
+            have hsqrtF : Nat.sqrt F ≤ 7 := by
+              by_contra hcon
+              have h8 : 8 ≤ Nat.sqrt F := by omega
+              have h64 := Nat.le_sqrt.mp h8
+              omega
+            have hsqrt2 : Nat.sqrt (Nat.sqrt F) ≤ 2 := by
+              by_contra hcon
+              have h3 : 3 ≤ Nat.sqrt (Nat.sqrt F) := by omega
+              have h9 := Nat.le_sqrt.mp h3
+              omega
+            omega
+      show q ≤ qB64 (.prec cf cg) B alo ahi slo shi
+      simp only [qB64]
+      exact le_trans haux (Nat.mul_le_mul_right _ hrounds)
+    | rfind' cf ihf =>
+      intro B alo ahi slo shi x y q hxB ha1 ha2 hm1 hm2 h
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      rw [Nat.unpair_pair] at ha1 ha2 hm1 hm2
+      have ha1' : alo ≤ a := ha1
+      have ha2' : a ≤ ahi := ha2
+      have hm1' : slo ≤ m := hm1
+      have Hf : ∀ (f x' y' q' : Nat), f ≤ F + 1 → x' ≤ 64 →
+          alo ≤ x'.unpair.1 → x'.unpair.1 ≤ ahi → slo ≤ x'.unpair.2 →
+          x'.unpair.2 ≤ 8 → OEvalnQ (fun _ => false) f cf x' = some (y', q') →
+          q' ≤ qB64 cf 64 alo ahi slo 8 := by
+        intro f x' y' q' hf64 hx64 ha1' ha2' hm1' hm2' hev
+        by_cases hfeq : f = F + 1
+        · subst hfeq
+          exact ihf 64 alo ahi slo 8 x' y' q' hx64 ha1' ha2' hm1' hm2' hev
+        · exact ihF f (by omega) (by omega) cf 64 alo ahi slo 8 x' y' q' hx64 ha1' ha2'
+            hm1' hm2' hev
+      have haux := rfind'_empty_bound cf alo ahi slo (F + 1) hF64 Hf (F + 1)
+        le_rfl a m y q ha1' ha2' hm1' h
+      have hanti : rfFac cf alo ahi m ≤ rfFac cf alo ahi slo :=
+        rfFac_antitone cf alo ahi hm1'
+      show q ≤ qB64 (.rfind' cf) B alo ahi slo shi
+      simp only [qB64]
+      exact le_trans haux (Nat.mul_le_mul_right _ hanti)
+
 #print axioms query_bound
 #print axioms tmCost_query_bound
 #print axioms conjBound_false_sq1

@@ -138,3 +138,17 @@ table kernel decide (352s stuck, sqbound_12). Not searched:
 pset implementation for sq1K64 table, general Phi_pair
 induction, Lean table at K=81, empty families attaining
 gadget values at large k beyond replica ranges cited.
+
+## Salvage addendum (main session, post key-limit death)
+
+The sqbound room died (session error) after assembling SqTestCls8
+(vboundc2+qb_defs+cls_sound+q64_sound spliced before the query_bound
+axiom prints) and fixing its cls errors. Main session fixed the last
+scratch error (Bool.and_eq_true.mp unknown constant in clsSNDGE-prec
+conjunction extraction, replaced by simpa obtain with left-associated
+conjunction), verified SqTestCls8 EXIT=0, integrated it verbatim into
+lean/SquaredBoundShadow.lean (1843 insertions, 0 deletions vs HEAD),
+rebuilt EXIT=0, 0 sorryAx. One native_decide remains at
+sq1K64_empty_ne (line 1183 post-integration), disclosed. Solvability
+status unchanged from this record; persistence UNKNOWN both squared
+clocks. Scratch files deleted after temp backup of SqMinQB2/3.
