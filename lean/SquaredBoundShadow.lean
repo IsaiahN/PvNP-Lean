@@ -9918,4 +9918,114 @@ theorem rfind'_pair_tmCost_le_of_guards {cf1 cf2 : OCode}
 #print axioms phiSum_le_of_forall_le
 #print axioms rfind'_pair_none_of_no_hit
 
+theorem codeSize_pathCode : ∀ p : List Bool,
+    codeSize (pathCode p) = 2 * p.length + 3 := by
+  intro p
+  induction p with
+  | nil => simp [pathCode, pathIdCode, codeSize]
+  | cons b r ih =>
+    cases b <;> simp only [pathCode, codeSize, ih, List.length_cons] <;> omega
+
+/-- `L<=1` path-pair gap at `clockSq1`: for `|p|+|q|<=1` and
+`m>=8`, the first component path value at `pair 1 t`
+(`t>=m`) is never `0` (empty path: `pair 1 t`; `[true]`: `1`;
+`[false]`: `t>=8`), so the pair search never succeeds and
+empty queries are `0`, below the sq1 gadget. -/
+theorem sq1_pathpair_L1_gap {p q : List Bool}
+    (hL : p.length + q.length ≤ 1) (m : Nat) (hm : 8 ≤ m) :
+    ∃ qq, tmCost (fun _ => false)
+        ((m * m + 2 * (p.length + q.length) + 10) ^ 2)
+        (.rfind' (.pair (pathCode p) (pathCode q))) (Nat.pair 1 m)
+        = ((m * m + 2 * (p.length + q.length) + 10) ^ 2, qq)
+      ∧ qq < (m * m + 2 * (p.length + q.length) + 8)
+          * (m * m + 2 * (p.length + q.length) + 9) / 2 + 1
+      ∧ clockSq1 (.rfind' (.pair (pathCode p) (pathCode q)),
+          Nat.pair 1 m)
+        = (m * m + 2 * (p.length + q.length) + 10) ^ 2 := by
+  have hpath_ne : ∀ t, m ≤ t → pathVal p (Nat.pair 1 t) ≠ 0 := by
+    intro t ht hcon
+    cases p with
+    | nil =>
+      have h1 : (1 : Nat) = 0 := (pair_eq_zero_iff.mp hcon).1
+      exact one_ne_zero h1
+    | cons b r =>
+      cases r with
+      | nil =>
+        cases b with
+        | false =>
+          simp only [pathVal, Nat.unpair_pair] at hcon
+          omega
+        | true =>
+          simp only [pathVal, Nat.unpair_pair] at hcon
+          exact one_ne_zero hcon
+      | cons _ _ =>
+        simp only [List.length_cons] at hL
+        omega
+  have hno : ∀ t, m ≤ t →
+      eVal (.pair (pathCode p) (pathCode q)) (Nat.pair 1 t) ≠ 0 := by
+    intro t ht hcon
+    exact hpath_ne t ht ((eVal_pair_pathCode_iff p q _).mp hcon).1
+  have hnone := rfind'_pair_none_of_no_hit (straightB_pathCode p)
+    (straightB_pathCode q) 1 m hno
+    ((m * m + 2 * (p.length + q.length) + 10) ^ 2) m le_rfl
+  refine ⟨0, by simp [tmCost, hnone], by omega, ?_⟩
+  show (codeSize (.rfind' (.pair (pathCode p) (pathCode q)))
+    + Nat.pair 1 m + 1) ^ 2
+    = (m * m + 2 * (p.length + q.length) + 10) ^ 2
+  rw [pair_one_eq (by omega : 2 ≤ m)]
+  congr 1
+  simp only [codeSize, codeSize_pathCode]
+  ring
+
+/-- `L<=1` path-pair gap at `clockSq0` (same no-hit argument). -/
+theorem sq0_pathpair_L1_gap {p q : List Bool}
+    (hL : p.length + q.length ≤ 1) (m : Nat) (hm : 8 ≤ m) :
+    ∃ qq, tmCost (fun _ => false)
+        ((m * m + 2 * (p.length + q.length) + 9) ^ 2)
+        (.rfind' (.pair (pathCode p) (pathCode q))) (Nat.pair 1 m)
+        = ((m * m + 2 * (p.length + q.length) + 9) ^ 2, qq)
+      ∧ qq < (m * m + 2 * (p.length + q.length) + 6)
+          * (m * m + 2 * (p.length + q.length) + 7) / 2 + 1
+      ∧ clockSq0 (.rfind' (.pair (pathCode p) (pathCode q)),
+          Nat.pair 1 m)
+        = (m * m + 2 * (p.length + q.length) + 9) ^ 2 := by
+  have hpath_ne : ∀ t, m ≤ t → pathVal p (Nat.pair 1 t) ≠ 0 := by
+    intro t ht hcon
+    cases p with
+    | nil =>
+      have h1 : (1 : Nat) = 0 := (pair_eq_zero_iff.mp hcon).1
+      exact one_ne_zero h1
+    | cons b r =>
+      cases r with
+      | nil =>
+        cases b with
+        | false =>
+          simp only [pathVal, Nat.unpair_pair] at hcon
+          omega
+        | true =>
+          simp only [pathVal, Nat.unpair_pair] at hcon
+          exact one_ne_zero hcon
+      | cons _ _ =>
+        simp only [List.length_cons] at hL
+        omega
+  have hno : ∀ t, m ≤ t →
+      eVal (.pair (pathCode p) (pathCode q)) (Nat.pair 1 t) ≠ 0 := by
+    intro t ht hcon
+    exact hpath_ne t ht ((eVal_pair_pathCode_iff p q _).mp hcon).1
+  have hnone := rfind'_pair_none_of_no_hit (straightB_pathCode p)
+    (straightB_pathCode q) 1 m hno
+    ((m * m + 2 * (p.length + q.length) + 9) ^ 2) m le_rfl
+  refine ⟨0, by simp [tmCost, hnone], by omega, ?_⟩
+  show (codeSize (.rfind' (.pair (pathCode p) (pathCode q)))
+    + Nat.pair 1 m) ^ 2
+    = (m * m + 2 * (p.length + q.length) + 9) ^ 2
+  rw [pair_one_eq (by omega : 2 ≤ m)]
+  congr 1
+  simp only [codeSize, codeSize_pathCode]
+  ring
+
+#print axioms codeSize_pathCode
+#print axioms sq1_pathpair_L1_gap
+#print axioms sq0_pathpair_L1_gap
+
 end SquaredBoundShadow
