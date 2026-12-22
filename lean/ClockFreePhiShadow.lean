@@ -4439,6 +4439,544 @@ theorem depth1_pair_sound (F : Nat) (x y q : Nat)
 #print axioms Phi_pair_sound_tmCost
 #print axioms Phi_pair_sound_straight
 
+/-! ## Integrated case: comp (replayed from lean/PhiCaseComp.lean, commit fa77c829, loop_phicasecomp_01: PsiU2/EBT2/EBT3 replay chain + PsiEnv/PhiCompEnv envelope corollary; banked Phi (min-form) NOT redefined; banked precChain/stopIdx reused, copies omitted) -/
+
+theorem out0Val_eq_match (c : OCode) (x F : Nat) :
+    out0Val c x F = match OEvalnQ (fun _ => false) F c x with
+      | some (y, _) => y
+      | none => x := by
+  unfold out0Val
+  rw [evalB_eq_OEvalnQ (fun _ => false) (F + codeSize c + 1) F c x (by omega)]
+
+theorem out0Val_le_max_vBoundU (c : OCode) (x F : Nat) :
+    out0Val c x F ≤ max x (vBoundU F c x) := by
+  rw [out0Val_eq_match]
+  cases h : OEvalnQ (fun _ => false) F c x with
+  | none => exact Nat.le_max_left _ _
+  | some p =>
+    obtain ⟨y, q⟩ := p
+    exact le_trans (eval_empty_output_le_vBoundU F c x y q h)
+      (Nat.le_max_right _ _)
+
+theorem snd_out0Val_le_sqrt_env (c : OCode) (x F : Nat) :
+    (out0Val c x F).unpair.2 ≤ Nat.sqrt (max x (vBoundU F c x)) :=
+  le_trans (snd_unpair_le_sqrt_local _)
+    (Nat.sqrt_le_sqrt (out0Val_le_max_vBoundU c x F))
+
+
+/-! ## Replay M (BothCollapseShadow lines 7338-7351, loop_14; PsiU2 renamed from the source Unicode name): PsiU2 closed cap. -/
+
+def PsiU2 : OCode → Nat → Nat
+  | .zero, _ => 0
+  | .succ, _ => 0
+  | .left, _ => 0
+  | .right, _ => 0
+  | .query, _ => 1
+  | .pair cf cg, F => PsiU2 cf F + PsiU2 cg F
+  | .comp cf cg, F => PsiU2 cg F + PsiU2 cf F
+  | .prec cf cg, F => (F + Nat.sqrt F + 2) * (Nat.sqrt F + 2)
+      * (PsiU2 cf F + PsiU2 cg F)
+  | .rfind' cf, F => (Nat.sqrt F + 1) * PsiU2 cf F
+
+theorem PsiU2_pair_eq (cf cg : OCode) (F : Nat) :
+    PsiU2 (.pair cf cg) F = PsiU2 cf F + PsiU2 cg F := rfl
+
+/-! ## Replay N (BothCollapseShadow lines 8377-8395, loop_14): EBT2Step/EBT2 (needed only so EBT3Step below is the verbatim loop_15 def). -/
+
+def EBT2Step (prev : OCode → Nat → Nat) (F : Nat) : OCode → Nat → Nat
+  | .zero, _ => 0
+  | .succ, _ => 0
+  | .left, _ => 0
+  | .right, _ => 0
+  | .query, _ => 1
+  | .pair cf cg, x => EBT2Step prev F cf x + EBT2Step prev F cg x
+  | .comp cf cg, x => EBT2Step prev F cg x + PsiU2 cf (F + 1)
+  | .prec cf cg, x => (x.unpair.2 + 1) * EBT2Step prev F cf x.unpair.1
+      + x.unpair.2 * PsiU2 cg (F + 1)
+      + (if x.unpair.2 = 0 then 0
+        else prev (.prec cf cg) (Nat.pair x.unpair.1 (x.unpair.2 - 1)))
+  | .rfind' cf, x => EBSumOfC
+      (fun k => EBT2Step prev F cf (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+      (stopIdx cf x (F + 1))
+
+def EBT2 : Nat → OCode → Nat → Nat
+  | 0 => fun _ _ => 0
+  | F + 1 => EBT2Step (EBT2 F) F
+
+/-! ## Replay O (BothCollapseShadow lines 10124-10177, loop_15): EBT3Step/EBT3 + step eq lemmas (kernel-test reference bound only). -/
+
+def EBT3Step (prev : OCode → Nat → Nat) (F : Nat) : OCode → Nat → Nat
+  | .zero, _ => 0
+  | .succ, _ => 0
+  | .left, _ => 0
+  | .right, _ => 0
+  | .query, _ => 1
+  | .pair cf cg, x => EBT3Step prev F cf x + EBT3Step prev F cg x
+  | .comp cf cg, x => EBT3Step prev F cg x
+      + EBT3Step prev F cf (out0Val cg x (F + 1))
+  | .prec cf cg, x => if x.unpair.2 = 0 then EBT3Step prev F cf x.unpair.1
+      else (x.unpair.2 + 1) * EBT3Step prev F cf x.unpair.1
+        + EBSumOfC (fun j => EBT3Step prev F cg
+            (Nat.pair x.unpair.1
+              (Nat.pair j (out0Val (.prec cf cg) (Nat.pair x.unpair.1 j) F))))
+            (x.unpair.2 - 1)
+        + prev (.prec cf cg) (Nat.pair x.unpair.1 (x.unpair.2 - 1))
+  | .rfind' cf, x => EBSumOfC
+      (fun k => EBT2 (F + 1) cf (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+      (stopIdx cf x (F + 1))
+
+def EBT3 : Nat → OCode → Nat → Nat
+  | 0 => fun _ _ => 0
+  | F + 1 => EBT3Step (EBT3 F) F
+
+theorem EBT3_succ (F : Nat) (c : OCode) (x : Nat) :
+    EBT3 (F + 1) c x = EBT3Step (EBT3 F) F c x := rfl
+
+theorem EBT3Step_pair (prev : OCode → Nat → Nat) (F : Nat) (cf cg : OCode) (x : Nat) :
+    EBT3Step prev F (.pair cf cg) x
+      = EBT3Step prev F cf x + EBT3Step prev F cg x := rfl
+
+theorem EBT3Step_comp (prev : OCode → Nat → Nat) (F : Nat) (cf cg : OCode) (x : Nat) :
+    EBT3Step prev F (.comp cf cg) x = EBT3Step prev F cg x
+      + EBT3Step prev F cf (out0Val cg x (F + 1)) := rfl
+
+theorem EBT3Step_prec (prev : OCode → Nat → Nat) (F : Nat) (cf cg : OCode) (x : Nat) :
+    EBT3Step prev F (.prec cf cg) x
+      = if x.unpair.2 = 0 then EBT3Step prev F cf x.unpair.1
+        else (x.unpair.2 + 1) * EBT3Step prev F cf x.unpair.1
+          + EBSumOfC (fun j => EBT3Step prev F cg
+              (Nat.pair x.unpair.1
+                (Nat.pair j (out0Val (.prec cf cg) (Nat.pair x.unpair.1 j) F))))
+              (x.unpair.2 - 1)
+          + prev (.prec cf cg) (Nat.pair x.unpair.1 (x.unpair.2 - 1)) := rfl
+
+theorem EBT3Step_rfind (prev : OCode → Nat → Nat) (F : Nat) (cf : OCode) (x : Nat) :
+    EBT3Step prev F (.rfind' cf) x
+      = EBSumOfC (fun k => EBT2 (F + 1) cf
+          (Nat.pair x.unpair.1 (x.unpair.2 + k))) (stopIdx cf x (F + 1)) := rfl
+
+theorem EBT3Step_leaf (prev : OCode → Nat → Nat) (F : Nat) (x : Nat) :
+    EBT3Step prev F .zero x = 0 ∧ EBT3Step prev F .succ x = 0 ∧
+    EBT3Step prev F .left x = 0 ∧ EBT3Step prev F .right x = 0 ∧
+    EBT3Step prev F .query x = 1 := ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-! ## Replay P (BothCollapseShadow lines 12055-12058, attribution: loop_16): unpair_of_pair. -/
+
+theorem unpair_of_pair (a b v : Nat) (h : Nat.pair a b = v) :
+    v.unpair.1 = a ∧ v.unpair.2 = b := by
+  rw [← h, Nat.unpair_pair]
+  exact ⟨rfl, rfl⟩
+
+/-! ## Replay Q (BothCollapseShadow lines 2925-2942 + 5692-5699 + 2967-3006, attribution: loop_07 sqCode, loop_11 sqCode size): sqCode tower + eval. -/
+
+def sqCode : Nat → OCode
+  | 0 => .succ
+  | k + 1 => .comp (.pair .succ .succ) (sqCode k)
+
+def sqVal : Nat → Nat
+  | 0 => 1
+  | k + 1 => Nat.pair (sqVal k + 1) (sqVal k + 1)
+
+theorem codeSize_sqCode_le : ∀ k, codeSize (sqCode k) ≤ 6 * k + 1 := by
+  intro k
+  induction k with
+  | zero => simp [sqCode, codeSize]
+  | succ k ih =>
+    simp only [sqCode, codeSize]
+    omega
+
+theorem sqVal_pair (k : Nat) :
+    sqVal (k + 1) = Nat.pair (sqVal k + 1) (sqVal k + 1) := rfl
+
+theorem codeSize_sqCode_eq : ∀ k, codeSize (sqCode k) = 4 * k + 1 := by
+  intro k
+  induction k with
+  | zero => simp [sqCode, codeSize]
+  | succ k ih =>
+    show codeSize (.comp (.pair .succ .succ) (sqCode k)) = 4 * (k + 1) + 1
+    simp only [codeSize, ih]
+    omega
+
+theorem sqCode_eval : ∀ (k F : Nat), sqVal k + 1 ≤ F →
+    OEvalnQ (fun _ => false) F (sqCode k) 0 = some (sqVal k, 0) := by
+  intro k
+  induction k with
+  | zero =>
+    intro F hF
+    have h0 : (0 : Nat) ≤ F - 1 := by omega
+    cases F with
+    | zero => simp [sqVal] at hF
+    | succ G =>
+      simp [sqCode, sqVal, OEvalnQ]
+  | succ k ih =>
+    intro F hF
+    have h1 : sqVal k + 1 ≤ sqVal (k + 1) := by
+      rw [sqVal_pair]
+      have h := le_pair_right (sqVal k + 1) (sqVal k + 1)
+      omega
+    have hge : sqVal k + 1 ≤ F := by omega
+    have hsub := ih F hge
+    cases F with
+    | zero => simp [sqVal] at hF
+    | succ G =>
+      have hguardF : (0 : Nat) ≤ G := Nat.zero_le G
+      have hsucc : OEvalnQ (fun _ => false) (G + 1) .succ (sqVal k)
+          = some (sqVal k + 1, 0) := by
+        have hle : sqVal k ≤ G := by omega
+        simp [OEvalnQ, hle]
+      have hpair : OEvalnQ (fun _ => false) (G + 1) (.pair .succ .succ) (sqVal k)
+          = some (Nat.pair (sqVal k + 1) (sqVal k + 1), 0) := by
+        have hle2 : sqVal k ≤ G := by omega
+        simp [OEvalnQ, hle2, hsucc]
+      have hleG : sqVal k ≤ G := by omega
+      have hcomp : OEvalnQ (fun _ => false) (G + 1)
+          (.comp (.pair .succ .succ) (sqCode k)) 0
+          = some (Nat.pair (sqVal k + 1) (sqVal k + 1), 0) := by
+        simp [OEvalnQ, hguardF, hsub, hpair, hleG]
+      show OEvalnQ (fun _ => false) (G + 1)
+          (.comp (.pair .succ .succ) (sqCode k)) 0 = some (sqVal (k + 1), 0)
+      rw [sqVal_pair]
+      exact hcomp
+
+/-! ## New: envelope-uniform Psi bound (clock-free, F free)
+
+`PsiEnv F c B` charges code `c` at fuel `F` uniformly over all inputs
+`z ≤ B`: the banked `psi_bound` closed form with the input factor
+`fFac F c z` replaced by its uniform bound `sqrt (max F B) + 3`.
+For prec heads this is exactly the loop_19 snd-envelope charge
+(`snd z + 1 ≤ sqrt B + 1`); for rfind' heads it is `sqrt F + 3`. -/
+
+def PsiEnv (F : Nat) (c : OCode) (B : Nat) : Nat :=
+  codeSize c * (Nat.sqrt F + 3) ^ (erank c) * (Nat.sqrt (max F B) + 3)
+
+theorem fFac_le_sqrt_max_add_three (F : Nat) (c : OCode) (B z : Nat)
+    (hzB : z ≤ B) : fFac F c z ≤ Nat.sqrt (max F B) + 3 := by
+  have hsnd : z.unpair.2 ≤ Nat.sqrt (max F B) :=
+    le_trans (snd_unpair_le_sqrt z)
+      (Nat.sqrt_le_sqrt (le_trans hzB (Nat.le_max_right F B)))
+  have hsF : Nat.sqrt F ≤ Nat.sqrt (max F B) :=
+    Nat.sqrt_le_sqrt (Nat.le_max_left F B)
+  cases c <;> simp only [fFac] <;> omega
+
+theorem PsiEnv_mono_B (F : Nat) (c : OCode) {B B' : Nat} (hBB : B ≤ B') :
+    PsiEnv F c B ≤ PsiEnv F c B' := by
+  unfold PsiEnv
+  exact Nat.mul_le_mul_left _
+    (Nat.add_le_add_right
+      (Nat.sqrt_le_sqrt (max_le_max le_rfl hBB)) 3)
+
+theorem psi_bound_env (F : Nat) (c : OCode) (B z y q : Nat)
+    (hzB : z ≤ B)
+    (h : OEvalnQ (fun _ => false) F c z = some (y, q)) :
+    q ≤ PsiEnv F c B :=
+  le_trans (psi_bound (fun _ => false) F c z y q h)
+    (Nat.mul_le_mul_left _
+      (fFac_le_sqrt_max_add_three F c B z hzB))
+
+/-- The clock-free comp-case bound (sum-form with envelope):
+cg term at the actual input `x`, cf term uniform over the envelope
+`max x (vBoundU F cg x)` of the actual cg output. `F` is free. -/
+def PhiCompEnv (F : Nat) (cf cg : OCode) (x : Nat) : Nat :=
+  PsiEnv F cg x + PsiEnv F cf (max x (vBoundU F cg x))
+
+theorem PhiCompEnv_eq (F : Nat) (cf cg : OCode) (x : Nat) :
+    PhiCompEnv F cf cg x
+      = PsiEnv F cg x + PsiEnv F cf (max x (vBoundU F cg x)) := rfl
+
+/-- Loop_19 comp-envelope pattern at the PsiEnv level: the cf term
+at the ACTUAL cg output `out0Val cg x F` is dominated by the cf
+term uniform over the envelope `max x (vBoundU F cg x)`. -/
+theorem psiEnv_cf_at_out0Val_le_env (F : Nat) (cf cg : OCode) (x : Nat) :
+    PsiEnv F cf (out0Val cg x F)
+      ≤ PsiEnv F cf (max x (vBoundU F cg x)) :=
+  PsiEnv_mono_B F cf (out0Val_le_max_vBoundU cg x F)
+
+/-- Tower guard factor: snd of the actual cg output is at most
+`sqrt (max x (vBoundU F cg x))` (replay G restated for comp use). -/
+theorem snd_out0Val_cg_le_sqrt_env (F : Nat) (cg : OCode) (x : Nat) :
+    (out0Val cg x F).unpair.2
+      ≤ Nat.sqrt (max x (vBoundU F cg x)) :=
+  snd_out0Val_le_sqrt_env cg x F
+
+/-! ## New: main comp-case soundness (arbitrary cf cg, clock-free) -/
+
+theorem queries_comp_le_PhiCompEnv :
+    ∀ (F : Nat) (cf cg : OCode) (x y q : Nat),
+      OEvalnQ (fun _ => false) F (.comp cf cg) x = some (y, q) →
+      q ≤ PhiCompEnv F cf cg x := by
+  intro F cf cg x y q h
+  cases F with
+  | zero => simp [OEvalnQ] at h
+  | succ F =>
+    by_cases hx : x ≤ F
+    · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+      | none => simp [OEvalnQ, hx, hg] at h
+      | some pg =>
+        obtain ⟨yg, qg⟩ := pg
+        cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+        | none => simp [OEvalnQ, hx, hg, hf] at h
+        | some pf =>
+          obtain ⟨yf, qf⟩ := pf
+          simp [OEvalnQ, hx, hg, hf] at h
+          obtain ⟨rfl, rfl⟩ := h
+          have hqg : qg ≤ PsiEnv (F + 1) cg x :=
+            psi_bound_env (F + 1) cg x x yg qg le_rfl hg
+          have hyg : yg ≤ max x (vBoundU (F + 1) cg x) :=
+            le_trans (eval_empty_output_le_vBoundU (F + 1) cg x yg qg hg)
+              (Nat.le_max_right _ _)
+          have hqf : qf ≤ PsiEnv (F + 1) cf (max x (vBoundU (F + 1) cg x)) :=
+            psi_bound_env (F + 1) cf _ yg yf qf hyg hf
+          exact Nat.add_le_add hqg hqf
+    · simp [OEvalnQ, hx] at h
+
+theorem tmCost_comp_le_PhiCompEnv (F : Nat) (cf cg : OCode) (x : Nat) :
+    (tmCost (fun _ => false) F (.comp cf cg) x).2
+      ≤ PhiCompEnv F cf cg x := by
+  cases he : OEvalnQ (fun _ => false) F (.comp cf cg) x with
+  | none => simp [tmCost, he]
+  | some p =>
+    obtain ⟨y, q⟩ := p
+    have h1 := queries_comp_le_PhiCompEnv F cf cg x y q he
+    simp [tmCost, he]
+    exact h1
+
+/-! ## New: straight-line codes cost at most their size (any input)
+
+Pattern of collapse loop_11 `EBexact2Step_straight_le`, proved here
+directly for `OEvalnQ` queries. Used for the sqCode tower test: cf
+queries at a tower output are ≤ `codeSize cf` with NO input factor. -/
+
+theorem straight_queries_le_size : ∀ (F : Nat) (c : OCode),
+    straightB c = true → ∀ (x y q : Nat),
+      OEvalnQ (fun _ => false) F c x = some (y, q) → q ≤ codeSize c := by
+  intro F
+  induction F with
+  | zero =>
+    intro c _ x y q h
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro _ x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp [codeSize]
+    | succ =>
+      intro _ x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp [codeSize]
+    | left =>
+      intro _ x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨-, rfl⟩ := h
+      simp [codeSize]
+    | right =>
+      intro _ x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨-, rfl⟩ := h
+      simp [codeSize]
+    | query =>
+      intro _ x y q h
+      by_cases hx : x ≤ F <;> simp [OEvalnQ, hx] at h
+      obtain ⟨-, rfl⟩ := h
+      simp [codeSize]
+    | pair cf cg ihf ihg =>
+      intro hst x y q h
+      simp only [straightB, Bool.and_eq_true] at hst
+      by_cases hx : x ≤ F
+      · cases hf : OEvalnQ (fun _ => false) (F + 1) cf x with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨yf, qf⟩ := pf
+            obtain ⟨yg, qg⟩ := pg
+            simp [OEvalnQ, hx, hf, hg] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have h1 := ihf hst.1 x yf qf hf
+            have h2 := ihg hst.2 x yg qg hg
+            simp only [codeSize]
+            omega
+      · simp [OEvalnQ, hx] at h
+    | comp cf cg ihf ihg =>
+      intro hst x y q h
+      simp only [straightB, Bool.and_eq_true] at hst
+      by_cases hx : x ≤ F
+      · cases hg : OEvalnQ (fun _ => false) (F + 1) cg x with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hg, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have h1 := ihg hst.2 x yg qg hg
+            have h2 := ihf hst.1 yg yf qf hf
+            simp only [codeSize]
+            omega
+      · simp [OEvalnQ, hx] at h
+    | prec cf cg _ _ =>
+      intro hst
+      simp [straightB] at hst
+    | rfind' cf _ =>
+      intro hst
+      simp [straightB] at hst
+
+theorem straightB_sqCode : ∀ k, straightB (sqCode k) = true := by
+  intro k
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    show straightB (.comp (.pair .succ .succ) (sqCode k)) = true
+    simp [straightB, ih]
+
+/-- sqCode tower into a straight head: queries ≤ head size + tower
+size, at ANY input/fuel (no factor from the tower output). -/
+theorem sq_tower_straight_comp_le : ∀ (k F : Nat) (cf : OCode) (x y q : Nat),
+    straightB cf = true →
+    OEvalnQ (fun _ => false) F (.comp cf (sqCode k)) x = some (y, q) →
+    q ≤ codeSize cf + codeSize (sqCode k) := by
+  intro k F cf x y q hst h
+  cases F with
+  | zero => simp [OEvalnQ] at h
+  | succ F =>
+    by_cases hx : x ≤ F
+    · cases hg : OEvalnQ (fun _ => false) (F + 1) (sqCode k) x with
+      | none => simp [OEvalnQ, hx, hg] at h
+      | some pg =>
+        obtain ⟨yg, qg⟩ := pg
+        cases hf : OEvalnQ (fun _ => false) (F + 1) cf yg with
+        | none => simp [OEvalnQ, hx, hg, hf] at h
+        | some pf =>
+          obtain ⟨yf, qf⟩ := pf
+          simp [OEvalnQ, hx, hg, hf] at h
+          obtain ⟨rfl, rfl⟩ := h
+          have h1 : qg ≤ codeSize (sqCode k) :=
+            straight_queries_le_size (F + 1) (sqCode k)
+              (straightB_sqCode k) x yg qg hg
+          have h2 : qf ≤ codeSize cf :=
+            straight_queries_le_size (F + 1) cf hst yg yf qf hf
+          omega
+    · simp [OEvalnQ, hx] at h
+
+/-- Kernel numeric instance of the tower test: sqCode 2 at fuel 100
+outputs 99 with 0 queries (replay sqCode_eval; sqVal 2 = 99 kernel). -/
+theorem sqCode2_eval100_kernel :
+    OEvalnQ (fun _ => false) 100 (sqCode 2) 0 = some (99, 0) := by
+  have h := sqCode_eval 2 100 (by decide)
+  norm_num [sqVal] at h ⊢
+  exact h
+
+/-! ## Kernel test: loop_collapse_18 comp-clamp instance
+
+`comp (precChain 1) (pair succ succ)` at `F=4, x=3`: EBT3 charges
+24 (actual-output prec effort at snd 24 = 4; replay of the
+loop_collapse_18 kernel proof), while the clamped PsiU3m2 charged
+9. The envelope sum-form here charges the pair-ss cg term (15) plus
+the precChain-1 cf term uniform over the envelope 24 (21), total
+36 ≥ 24 (kernel `decide` on the closed terms; both sides computed).
+This is a bound-form comparison: at `F=4` the comp evaluation
+itself fails the cf guard (24 ≰ 3), so the actual query count is 0
+(loop_collapse_19 D5 shape). -/
+
+theorem out0Val_pairss_three_four_kernel :
+    out0Val (.pair .succ .succ) 3 4 = 24 := by
+  have hpair44 : Nat.pair 4 4 = 24 := by rw [pair_eq_local]; norm_num
+  have h : OEvalnQ (fun _ => false) 4 (.pair .succ .succ) 3 = some (24, 0) := by
+    have hx : (3 : Nat) ≤ 3 := Nat.le_refl 3
+    simp [OEvalnQ, hx, hpair44]
+  exact (out0Val_spec (.pair .succ .succ) 3 4 24 0 h).symm
+
+theorem EBT3_comp_chain1_pairss_four_three_kernel :
+    EBT3 4 (.comp (precChain 1) (.pair .succ .succ)) 3 = 24 := by
+  have hpair44 : Nat.pair 4 4 = 24 := by rw [pair_eq_local]; norm_num
+  have hun124 : (24 : Nat).unpair.1 = 4 := (unpair_of_pair 4 4 24 hpair44).1
+  have hun224 : (24 : Nat).unpair.2 = 4 := (unpair_of_pair 4 4 24 hpair44).2
+  have hq3 : ∀ (prev : OCode → Nat → Nat) (x : Nat),
+      EBT3Step prev 3 .query x = 1 :=
+    fun prev x => (EBT3Step_leaf prev 3 x).2.2.2.2
+  have h21 : EBT3 1 (precChain 1) 21 = 3 := by
+    have hpair41 : Nat.pair 4 1 = 21 := by rw [pair_eq_local]; norm_num
+    have hun121 : (21 : Nat).unpair.1 = 4 := (unpair_of_pair 4 1 21 hpair41).1
+    have hun221 : (21 : Nat).unpair.2 = 1 := (unpair_of_pair 4 1 21 hpair41).2
+    have hq0 : ∀ (prev : OCode → Nat → Nat) (x : Nat),
+        EBT3Step prev 0 .query x = 1 :=
+      fun prev x => (EBT3Step_leaf prev 0 x).2.2.2.2
+    show EBT3Step (EBT3 0) 0 (.prec .query .query) 21 = 3
+    rw [EBT3Step_prec, hun121, hun221, if_neg (by norm_num : ¬ ((1 : Nat) = 0))]
+    simp only [hq0]
+    show (1 + 1) * (1 : Nat) + 1 + 0 = 3
+    norm_num
+  have h22 : EBT3 2 (precChain 1) 22 = 8 := by
+    have hpair42 : Nat.pair 4 2 = 22 := by rw [pair_eq_local]; norm_num
+    have hun122 : (22 : Nat).unpair.1 = 4 := (unpair_of_pair 4 2 22 hpair42).1
+    have hun222 : (22 : Nat).unpair.2 = 2 := (unpair_of_pair 4 2 22 hpair42).2
+    have hq1 : ∀ (prev : OCode → Nat → Nat) (x : Nat),
+        EBT3Step prev 1 .query x = 1 :=
+      fun prev x => (EBT3Step_leaf prev 1 x).2.2.2.2
+    show EBT3Step (EBT3 1) 1 (.prec .query .query) 22 = 8
+    rw [EBT3Step_prec, hun122, hun222, if_neg (by norm_num : ¬ ((2 : Nat) = 0))]
+    simp only [hq1]
+    show (2 + 1) * (1 : Nat) + (1 + 1) + EBT3 1 (precChain 1) 21 = 8
+    norm_num [h21]
+  have h23 : EBT3 3 (precChain 1) 23 = 15 := by
+    have hpair43 : Nat.pair 4 3 = 23 := by rw [pair_eq_local]; norm_num
+    have hun123 : (23 : Nat).unpair.1 = 4 := (unpair_of_pair 4 3 23 hpair43).1
+    have hun223 : (23 : Nat).unpair.2 = 3 := (unpair_of_pair 4 3 23 hpair43).2
+    have hq2 : ∀ (prev : OCode → Nat → Nat) (x : Nat),
+        EBT3Step prev 2 .query x = 1 :=
+      fun prev x => (EBT3Step_leaf prev 2 x).2.2.2.2
+    show EBT3Step (EBT3 2) 2 (.prec .query .query) 23 = 15
+    rw [EBT3Step_prec, hun123, hun223, if_neg (by norm_num : ¬ ((3 : Nat) = 0))]
+    simp only [hq2]
+    show (3 + 1) * (1 : Nat) + (1 + 1 + 1) + EBT3 2 (precChain 1) 22 = 15
+    norm_num [h22]
+  rw [EBT3_succ, EBT3Step_comp, out0Val_pairss_three_four_kernel, EBT3Step_pair,
+    (EBT3Step_leaf (EBT3 3) 3 3).2.1]
+  simp only [Nat.zero_add]
+  show EBT3Step (EBT3 3) 3 (.prec .query .query) 24 = 24
+  rw [EBT3Step_prec, hun124, hun224, if_neg (by norm_num : ¬ ((4 : Nat) = 0))]
+  simp only [hq3]
+  show (4 + 1) * (1 : Nat) + (1 + 1 + 1 + 1) + EBT3 3 (precChain 1) 23 = 24
+  norm_num [h23]
+
+theorem PhiCompEnv_chain1_pairss_four_three_kernel :
+    PhiCompEnv 4 (precChain 1) (.pair .succ .succ) 3 = 36 := by
+  have henv : max 3 (vBoundU 4 (.pair .succ .succ) 3) = 24 := by decide
+  have hs43 : Nat.sqrt (max 4 3) = 2 := by norm_num
+  have hs424 : Nat.sqrt (max 4 24) = 4 := by norm_num
+  simp only [PhiCompEnv, PsiEnv, henv, hs43, hs424]
+  simp [precChain, codeSize, erank, rank]
+
+theorem PhiCompEnv_ge_EBT3_chain1_pairss_kernel :
+    EBT3 4 (.comp (precChain 1) (.pair .succ .succ)) 3
+      ≤ PhiCompEnv 4 (precChain 1) (.pair .succ .succ) 3 := by
+  rw [EBT3_comp_chain1_pairss_four_three_kernel,
+    PhiCompEnv_chain1_pairss_four_three_kernel]
+  norm_num
+
+theorem env_pairss_three_four_kernel :
+    max 3 (vBoundU 4 (.pair .succ .succ) 3) = 24 := by
+  decide
+
+theorem snd_out0Val_pairss_three_four_kernel :
+    (out0Val (.pair .succ .succ) 3 4).unpair.2 = 4 := by
+  rw [out0Val_pairss_three_four_kernel]
+  have hpair44 : Nat.pair 4 4 = 24 := by rw [pair_eq_local]; norm_num
+  exact (unpair_of_pair 4 4 24 hpair44).2
+
+#print axioms queries_comp_le_PhiCompEnv
+#print axioms tmCost_comp_le_PhiCompEnv
+#print axioms psi_bound_env
+#print axioms straight_queries_le_size
+#print axioms sq_tower_straight_comp_le
+#print axioms PhiCompEnv_ge_EBT3_chain1_pairss_kernel
+
 #print axioms eval_empty_le_Phi
 #print axioms tmCost_empty_le_Phi
 #print axioms sq1_cross
