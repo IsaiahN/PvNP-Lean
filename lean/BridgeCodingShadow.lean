@@ -11203,6 +11203,410 @@ theorem listExact_classification :
   · intro cc S O acode cond x y hc
     exact twoStageRfSel_listExactAt_iff hc
 
+
+/-! ## 39. (loop_bridgecoding_16, Task 1) Redundant-index
+characterization: decidable circuit redundancy, and joint
+flip invariance strict beyond per-index redundancy
+
+- `circuitRedundantIdx_decidable`: circuit redundancy
+  (loop_15 definition) is decidable: it is equality of two
+  concrete `evalC` triples.
+- `not_mem_oracleIdx_imp_circuitRedundant`: indices outside
+  `oracleIdx` are redundant (loop_12 agreement machinery).
+- `circuitRedundantIdx_dead_mem`: the converse fails: a dead
+  index (in `oracleIdx`, in the unchosen branch) is still
+  circuit-redundant. oracleIdx membership is sufficient,
+  not necessary; the evalC equality is the exact test.
+- `flipList` / `SetFlipInvariant`: simultaneous flip of a
+  whole index set.
+- `xorPairCode i j`: XOR of the two queried bits assembled
+  from andProg/notProg/orProg.
+- `xorPairCode_joint_not_individual`: for distinct `i,j<50`,
+  at the all-true oracle neither index is individually
+  flip-invariant for the XOR code (single flip changes the
+  value), the set {i,j} is jointly flip-invariant (double
+  flip preserves value and count), and vanish fails.
+  Generalizes loop_15's OR separation to the dual pattern:
+  joint invariance without any individual invariance. -/
+
+/-- Circuit redundancy is decidable (equality of triples). -/
+def circuitRedundantIdx_decidable (O : Nat → Bool) (acode : Nat)
+    (cond x y : Circ) (j : Nat) :
+    Decidable (CircuitRedundantIdx O acode cond x y j) :=
+  inferInstanceAs (Decidable
+    (evalC (flipAt O j) (assign acode) (.iteC cond x y)
+      = evalC O (assign acode) (.iteC cond x y)))
+
+/-- Indices outside `oracleIdx` are circuit-redundant. -/
+theorem not_mem_oracleIdx_imp_circuitRedundant {O : Nat → Bool}
+    {acode : Nat} {cond x y : Circ} {j : Nat}
+    (h : j ∉ oracleIdx (.iteC cond x y)) :
+    CircuitRedundantIdx O acode cond x y j :=
+  evalC_eq_of_agreeIdx (.iteC cond x y) O (assign acode) (flipAt O j)
+    (assign acode)
+    (fun k hk => flipAt_agree_of_ne (fun hkj => h (hkj ▸ hk)))
+    (fun k _ => rfl)
+
+/-- Dead indices are circuit-redundant despite membership. -/
+theorem circuitRedundantIdx_dead_mem :
+    CircuitRedundantIdx (fun _ => true) 0 (.oracleLeaf 0)
+        (.oracleLeaf 1) (.oracleLeaf 2) 2
+    ∧ 2 ∈ oracleIdx (.iteC (.oracleLeaf 0) (.oracleLeaf 1)
+        (.oracleLeaf 2)) := by
+  constructor
+  · simp [CircuitRedundantIdx, evalC, flipAt]
+  · simp [oracleIdx]
+
+/-- Flip a whole list of oracle indices simultaneously. -/
+def flipList (O : Nat → Bool) (js : List Nat) : Nat → Bool :=
+  fun k => if k ∈ js then !(O k) else O k
+
+/-- Set flip invariance: flipping exactly the set `js`
+preserves the result pair of every traced evaluation whose
+list contains `js`. -/
+def SetFlipInvariant (S : OCode) (O : Nat → Bool) (inp : Nat)
+    (js : List Nat) : Prop :=
+  ∀ (F z q : Nat) (l : List Nat),
+    evalT O F S inp = some (z, q, l) → js ⊆ l →
+    ∀ z' q', OEvalnQ (flipList O js) F S inp = some (z', q') →
+    (z, q) = (z', q')
+
+/-- XOR of two queried bits, via the one-bit program kit. -/
+def xorPairCode (i j : Nat) : OCode :=
+  .comp orProg (.pair
+    (.comp andProg (.pair (.comp .query (constNat i))
+      (.comp notProg (.comp .query (constNat j)))))
+    (.comp andProg (.pair (.comp notProg (.comp .query (constNat i)))
+      (.comp .query (constNat j)))))
+
+/-- Traced evaluation of the XOR-pair code at fuel 100. -/
+theorem xorPairCode_evalT (O : Nat → Bool) (i j : Nat)
+    (hi : i < 50) (hj : j < 50) :
+    evalT O 100 (xorPairCode i j) 1
+      = some ((if O i then 1 else 0) * (1 - (if O j then 1 else 0))
+          + (1 - (if O i then 1 else 0)) * (if O j then 1 else 0)
+          - ((if O i then 1 else 0) * (1 - (if O j then 1 else 0)))
+            * ((1 - (if O i then 1 else 0)) * (if O j then 1 else 0)),
+          4, [i, j, i, j]) := by
+  have hQi : evalT O 100 (.comp .query (constNat i)) 1
+      = some ((if O i then 1 else 0), 1, [i]) :=
+    evalT_query_const_at O 100 i 1 (by omega) (by norm_num)
+  have hQj : evalT O 100 (.comp .query (constNat j)) 1
+      = some ((if O j then 1 else 0), 1, [j]) :=
+    evalT_query_const_at O 100 j 1 (by omega) (by norm_num)
+  have hNotJ : evalT O 100 (.comp notProg (.comp .query (constNat j))) 1
+      = some (1 - (if O j then 1 else 0), 1, [j]) := by
+    obtain ⟨ln, hln⟩ := evalT_of_some 100 O notProg (if O j then 1 else 0) (1 - (if O j then 1 else 0)) 0
+      (notProg_eval O 100 _ (by cases O j <;> simp) (by norm_num))
+    obtain ⟨_, hlen⟩ := evalT_spec 100 O notProg _ _ 0 ln hln
+    have hln0 : ln = [] := List.length_eq_zero_iff.mp hlen
+    rw [hln0] at hln
+    have h := evalT_comp_of O 100 notProg _ 1 _ _ 1 0 [j] [] hQj hln
+    simpa using h
+  have hNotI : evalT O 100 (.comp notProg (.comp .query (constNat i))) 1
+      = some (1 - (if O i then 1 else 0), 1, [i]) := by
+    obtain ⟨ln, hln⟩ := evalT_of_some 100 O notProg (if O i then 1 else 0) (1 - (if O i then 1 else 0)) 0
+      (notProg_eval O 100 _ (by cases O i <;> simp) (by norm_num))
+    obtain ⟨_, hlen⟩ := evalT_spec 100 O notProg _ _ 0 ln hln
+    have hln0 : ln = [] := List.length_eq_zero_iff.mp hlen
+    rw [hln0] at hln
+    have h := evalT_comp_of O 100 notProg _ 1 _ _ 1 0 [i] [] hQi hln
+    simpa using h
+  have hAnd1 : evalT O 100
+      (.comp andProg (.pair (.comp .query (constNat i))
+        (.comp notProg (.comp .query (constNat j))))) 1
+      = some ((if O i then 1 else 0) * (1 - (if O j then 1 else 0)),
+          2, [i, j]) := by
+    have hpair := evalT_pair_of O 100 _ _ 1 _ _ 1 1 [i] [j] hQi hNotJ
+    obtain ⟨ln, hln⟩ := evalT_of_some 100 O andProg
+      (Nat.pair (if O i then 1 else 0) (1 - (if O j then 1 else 0))) ((if O i then 1 else 0) * (1 - (if O j then 1 else 0))) 0
+      (andProg_eval O 100 _ _ (by cases O i <;> simp)
+        (by cases O j <;> simp) (by norm_num))
+    obtain ⟨_, hlen⟩ := evalT_spec 100 O andProg _ _ 0 ln hln
+    have hln0 : ln = [] := List.length_eq_zero_iff.mp hlen
+    rw [hln0] at hln
+    have h := evalT_comp_of O 100 andProg _ 1 _ _ 2 0 [i, j] [] hpair hln
+    simpa using h
+  have hAnd2 : evalT O 100
+      (.comp andProg (.pair (.comp notProg (.comp .query (constNat i)))
+        (.comp .query (constNat j)))) 1
+      = some ((1 - (if O i then 1 else 0)) * (if O j then 1 else 0),
+          2, [i, j]) := by
+    have hpair := evalT_pair_of O 100 _ _ 1 _ _ 1 1 [i] [j] hNotI hQj
+    obtain ⟨ln, hln⟩ := evalT_of_some 100 O andProg
+      (Nat.pair (1 - (if O i then 1 else 0)) (if O j then 1 else 0)) ((1 - (if O i then 1 else 0)) * (if O j then 1 else 0)) 0
+      (andProg_eval O 100 _ _ (by cases O i <;> simp)
+        (by cases O j <;> simp) (by norm_num))
+    obtain ⟨_, hlen⟩ := evalT_spec 100 O andProg _ _ 0 ln hln
+    have hln0 : ln = [] := List.length_eq_zero_iff.mp hlen
+    rw [hln0] at hln
+    have h := evalT_comp_of O 100 andProg _ 1 _ _ 2 0 [i, j] [] hpair hln
+    simpa using h
+  have hOuter : evalT O 100 (.pair
+      (.comp andProg (.pair (.comp .query (constNat i))
+        (.comp notProg (.comp .query (constNat j)))))
+      (.comp andProg (.pair (.comp notProg (.comp .query (constNat i)))
+        (.comp .query (constNat j))))) 1
+      = some (Nat.pair ((if O i then 1 else 0) * (1 - (if O j then 1 else 0)))
+          ((1 - (if O i then 1 else 0)) * (if O j then 1 else 0)),
+          4, [i, j, i, j]) := by
+    have h := evalT_pair_of O 100 _ _ 1 _ _ 2 2 [i, j] [i, j] hAnd1 hAnd2
+    simpa using h
+  obtain ⟨ln, hln⟩ := evalT_of_some 100 O orProg
+    (Nat.pair ((if O i then 1 else 0) * (1 - (if O j then 1 else 0))) ((1 - (if O i then 1 else 0)) * (if O j then 1 else 0))) (((if O i then 1 else 0) * (1 - (if O j then 1 else 0))) + ((1 - (if O i then 1 else 0)) * (if O j then 1 else 0)) - ((if O i then 1 else 0) * (1 - (if O j then 1 else 0))) * ((1 - (if O i then 1 else 0)) * (if O j then 1 else 0))) 0
+    (orProg_eval O 100 _ _ (by cases O i <;> cases O j <;> simp)
+      (by cases O i <;> cases O j <;> simp) (by norm_num))
+  obtain ⟨_, hlen⟩ := evalT_spec 100 O orProg _ _ 0 ln hln
+  have hln0 : ln = [] := List.length_eq_zero_iff.mp hlen
+  rw [hln0] at hln
+  have h := evalT_comp_of O 100 orProg _ 1 _ _ 4 0 [i, j, i, j] []
+    hOuter hln
+  simpa [xorPairCode] using h
+
+/-- XOR pair: jointly flip-invariant as a set, neither index
+individually flip-invariant, and vanish fails. -/
+theorem xorPairCode_joint_not_individual {i j : Nat} (hij : i ≠ j)
+    (hi : i < 50) (hj : j < 50) :
+    ¬ TraceIdxFlipInvariant (xorPairCode i j) (fun _ => true) 1 i
+    ∧ ¬ TraceIdxFlipInvariant (xorPairCode i j) (fun _ => true) 1 j
+    ∧ SetFlipInvariant (xorPairCode i j) (fun _ => true) 1 [i, j]
+    ∧ ¬ Stage2Vanish (xorPairCode i j) (fun _ => true) 0
+        .constT .constF := by
+  have hji : j ≠ i := Ne.symm hij
+  have hT0 : evalT (fun _ => true) 100 (xorPairCode i j) 1
+      = some (0, 4, [i, j, i, j]) := by
+    simpa using xorPairCode_evalT (fun _ => true) i j hi hj
+  have hFlipI : OEvalnQ (flipAt (fun _ => true) i) 100 (xorPairCode i j) 1
+      = some (1, 4) := by
+    have h : evalT (flipAt (fun _ => true) i) 100 (xorPairCode i j) 1
+        = some (1, 4, [i, j, i, j]) := by
+      simpa [flipAt, hji] using xorPairCode_evalT
+        (flipAt (fun _ => true) i) i j hi hj
+    exact (evalT_spec 100 _ _ 1 1 4 _ h).1
+  have hFlipJ : OEvalnQ (flipAt (fun _ => true) j) 100 (xorPairCode i j) 1
+      = some (1, 4) := by
+    have h : evalT (flipAt (fun _ => true) j) 100 (xorPairCode i j) 1
+        = some (1, 4, [i, j, i, j]) := by
+      simpa [flipAt, hij] using xorPairCode_evalT
+        (flipAt (fun _ => true) j) i j hi hj
+    exact (evalT_spec 100 _ _ 1 1 4 _ h).1
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro hInv
+    have h := hInv 100 0 4 [i, j, i, j] hT0 (by simp) 1 4 hFlipI
+    simp at h
+  · intro hInv
+    have h := hInv 100 0 4 [i, j, i, j] hT0 (by simp) 1 4 hFlipJ
+    simp at h
+  · intro F z q l hl _hsub z' q' hev
+    have h1 := evalT_mono_ge F (fun _ => true) _ 1 z q l hl (max F 100)
+      (Nat.le_max_left _ _)
+    have h2 := evalT_mono_ge 100 (fun _ => true) _ 1 _ _ _ hT0 (max F 100)
+      (Nat.le_max_right _ _)
+    have heq := Option.some.inj (h1.symm.trans h2)
+    obtain ⟨hz0, hrest⟩ := Prod.mk.injEq .. |>.mp heq
+    obtain ⟨hq4, _⟩ := Prod.mk.injEq .. |>.mp hrest
+    obtain ⟨l'', hl''⟩ := evalT_of_some F (flipList (fun _ => true) [i, j])
+      _ 1 z' q' hev
+    have h3 := evalT_mono_ge F (flipList (fun _ => true) [i, j]) _ 1 z' q' l''
+      hl'' (max F 100) (Nat.le_max_left _ _)
+    have hC : evalT (flipList (fun _ => true) [i, j]) (max F 100)
+        (xorPairCode i j) 1 = some (0, 4, [i, j, i, j]) := by
+      have h := evalT_mono_ge 100 (flipList (fun _ => true) [i, j]) _ 1 _ _ _
+        (xorPairCode_evalT (flipList (fun _ => true) [i, j]) i j hi hj)
+        (max F 100) (Nat.le_max_right _ _)
+      simpa [flipList] using h
+    have heq2 := Option.some.inj (h3.symm.trans hC)
+    obtain ⟨hz'0, hrest2⟩ := Prod.mk.injEq .. |>.mp heq2
+    obtain ⟨hq'4, _⟩ := Prod.mk.injEq .. |>.mp hrest2
+    rw [hz0, hq4, hz'0, hq'4]
+  · intro hv
+    have hev := hv.1 (flipAt (fun _ => true) i) 100 0 4 (by simp [traceC])
+      (evalT_spec 100 _ _ 1 0 4 _ hT0).1
+    rw [hFlipI] at hev
+    have hcontra := Option.some.inj hev
+    simp at hcontra
+
+/-! ## 40. (loop_bridgecoding_16, Task 2) Arbitrary codings:
+list-exactness normalization and a k-way exotic coding
+
+- `listExactAt_iff_evalT`: for arbitrary codes (hence any
+  `coding : Circ → OCode` at a point), list-exactness is
+  exactly the existence of a traced triple with the
+  canonical (bit, lazy count, `traceC`) payload.
+- `indexSelKCode cc X Y idx`: 3-way whole-index selection
+  (`idx % 3`): lazySel / precSel / twoStageRfSel-with-choice.
+  This is outside the parity `indexSelCode` class: the
+  selection function is not determined by parity.
+- `indexSelKCode_listExactAt_iff`: under exact +
+  list-faithful subcodes, list-exact iff `idx % 3 = 0`, or
+  (`idx % 3 = 1` and cond false or `traceC y = []`), or
+  `idx % 3 = 2` (the twoStage branch is unconditional,
+  by `twoStageRfSel_listExactAt_iff` and the loop_14
+  choiceCode trace lists).
+- `kWayCoding acode idx : Circ → OCode`: the k-way coding
+  on all circuits (leaf/oracleOf/not/and/or/ite shapes;
+  only the iteC node is exotic).
+- `kWayCoding_listExactAt_iteC`: its node characterization,
+  inherited from `indexSelKCode_listExactAt_iff`.
+- `indexSelKCode_four_ne_parity`: at `idx = 4` the k-way
+  code is prec-conditional while the parity code is the
+  unconditional lazy selector: the two index-selection
+  classes are separated. No finite index-modulus table
+  exhausts index-dependent selection (the construction is
+  uniform in the modulus); compositional-selector classes
+  with internal selection (lazy/choice/prec) are therefore
+  not exhaustive for arbitrary codings. -/
+
+/-- List-exactness normalized to a canonical traced triple. -/
+theorem listExactAt_iff_evalT {P : OCode} {O : Nat → Bool}
+    {acode : Nat} {c : Circ} :
+    ListExactAt P O acode c
+      ↔ ∃ F, evalT O F P 0
+          = some ((if (evalC O (assign acode) c).1 then 1 else 0),
+              (evalC O (assign acode) c).2.1,
+              traceC O (assign acode) c) := by
+  constructor
+  · rintro ⟨F, z, q, hT, hz, hq⟩
+    rw [hz, hq] at hT
+    exact ⟨F, hT⟩
+  · rintro ⟨F, hT⟩
+    exact ⟨F, _, _, hT, rfl, rfl⟩
+
+/-- 3-way whole-index selector over the banked selector
+shapes: lazy (mod 0), prec (mod 1), twoStage-choice (mod 2). -/
+def indexSelKCode (cc X Y : OCode) (idx : Nat) : OCode :=
+  if idx % 3 = 0 then lazySelCode cc X Y
+  else if idx % 3 = 1 then precSelCode cc X Y
+  else twoStageRfSel cc rfCode (choiceCode X Y)
+
+/-- List-exactness characterization of the 3-way selector. -/
+theorem indexSelKCode_listExactAt_iff {cc X Y : OCode} {O : Nat → Bool}
+    {acode : Nat} {cond x y : Circ} {idx : Nat}
+    (hc : ExactAt cc O acode cond) (hX : ExactAt X O acode x)
+    (hY : ExactAt Y O acode y)
+    (hccT : TraceListEqAt cc 0 O acode cond)
+    (hXT : TraceListEqAt X 0 O acode x)
+    (hYT : TraceListEqAt Y 0 O acode y) :
+    ListExactAt (indexSelKCode cc X Y idx) O acode (.iteC cond x y)
+      ↔ idx % 3 = 0
+        ∨ (idx % 3 = 1
+          ∧ ((evalC O (assign acode) cond).1 = false
+            ∨ traceC O (assign acode) y = []))
+        ∨ idx % 3 = 2 := by
+  have hchoiceInput : ListExactInput (choiceCode X Y) O acode
+      (if (evalC O (assign acode) cond).1 then 1 else 0)
+      (if (evalC O (assign acode) cond).1 then x else y) := by
+    by_cases hc0 : (evalC O (assign acode) cond).1 = true
+    · have e1 : (if (evalC O (assign acode) cond).1 then 1 else 0) = 1 := by
+        simp [hc0]
+      have e2 : (if (evalC O (assign acode) cond).1 then x else y) = x := by
+        simp [hc0]
+      rw [e1, e2]
+      obtain ⟨F, hF⟩ := choiceCode_eval1 hX
+      obtain ⟨l, hl⟩ := evalT_of_some F O _ 1 _ _ hF
+      obtain ⟨hz, hq, hl'⟩ := choiceCode_at_one_traceList hX hXT F _ _ l hl
+      exact ⟨F, _, _, l, hl, hz, hq, hl'⟩
+    · have hc0' : (evalC O (assign acode) cond).1 = false := by
+        cases h : (evalC O (assign acode) cond).1 with
+        | false => rfl
+        | true => exact absurd h hc0
+      have e1 : (if (evalC O (assign acode) cond).1 then 1 else 0) = 0 := by
+        simp [hc0']
+      have e2 : (if (evalC O (assign acode) cond).1 then x else y) = y := by
+        simp [hc0']
+      rw [e1, e2]
+      obtain ⟨F, hF⟩ := choiceCode_eval0 hY
+      obtain ⟨l, hl⟩ := evalT_of_some F O _ 0 _ _ hF
+      obtain ⟨hz, hq, hl'⟩ := choiceCode_at_zero_traceList hY hYT F _ _ l hl
+      exact ⟨F, _, _, l, hl, hz, hq, hl'⟩
+  by_cases h0 : idx % 3 = 0
+  · have e : indexSelKCode cc X Y idx = lazySelCode cc X Y := by
+      simp [indexSelKCode, h0]
+    constructor
+    · intro _
+      exact Or.inl h0
+    · intro _
+      rw [e]
+      exact lazySelCode_listExactAt hc hX hY hccT hXT hYT
+  · by_cases h1 : idx % 3 = 1
+    · have e : indexSelKCode cc X Y idx = precSelCode cc X Y := by
+        simp [indexSelKCode, h0, h1]
+      rw [e, precSelCode_listExactAt_iff hc hX hY hccT hXT hYT]
+      constructor
+      · intro h
+        exact Or.inr (Or.inl ⟨h1, h⟩)
+      · intro h
+        rcases h with h | ⟨_, h⟩ | h
+        · exact absurd h h0
+        · exact h
+        · exact absurd h (by omega)
+    · have h2 : idx % 3 = 2 := by omega
+      have e : indexSelKCode cc X Y idx
+          = twoStageRfSel cc rfCode (choiceCode X Y) := by
+        simp [indexSelKCode, h0, h1]
+      constructor
+      · intro _
+        exact Or.inr (Or.inr h2)
+      · intro _
+        rw [e]
+        exact (twoStageRfSel_listExactAt_iff hc).mpr ⟨hccT, hchoiceInput⟩
+
+/-- The 3-way coding on all circuits (only iteC is exotic). -/
+def kWayCoding (acode idx : Nat) : Circ → OCode
+  | .constF => constNat 0
+  | .constT => constNat 1
+  | .input i => constNat (if assign acode i then 1 else 0)
+  | .oracleLeaf k => .comp .query (constNat k)
+  | .notC c => .comp notProg (kWayCoding acode idx c)
+  | .andC a b => .comp andProg
+      (.pair (kWayCoding acode idx a) (kWayCoding acode idx b))
+  | .orC a b => .comp orProg
+      (.pair (kWayCoding acode idx a) (kWayCoding acode idx b))
+  | .oracleOf c => .comp .query (kWayCoding acode idx c)
+  | .iteC cond x y => indexSelKCode (kWayCoding acode idx cond)
+      (kWayCoding acode idx x) (kWayCoding acode idx y) idx
+
+/-- Node characterization of the k-way coding. -/
+theorem kWayCoding_listExactAt_iteC {acode idx : Nat} {O : Nat → Bool}
+    {cond x y : Circ}
+    (hc : ExactAt (kWayCoding acode idx cond) O acode cond)
+    (hX : ExactAt (kWayCoding acode idx x) O acode x)
+    (hY : ExactAt (kWayCoding acode idx y) O acode y)
+    (hccT : TraceListEqAt (kWayCoding acode idx cond) 0 O acode cond)
+    (hXT : TraceListEqAt (kWayCoding acode idx x) 0 O acode x)
+    (hYT : TraceListEqAt (kWayCoding acode idx y) 0 O acode y) :
+    ListExactAt (kWayCoding acode idx (.iteC cond x y)) O acode
+        (.iteC cond x y)
+      ↔ idx % 3 = 0
+        ∨ (idx % 3 = 1
+          ∧ ((evalC O (assign acode) cond).1 = false
+            ∨ traceC O (assign acode) y = []))
+        ∨ idx % 3 = 2 := by
+  have e : kWayCoding acode idx (.iteC cond x y)
+      = indexSelKCode (kWayCoding acode idx cond)
+          (kWayCoding acode idx x) (kWayCoding acode idx y) idx := rfl
+  rw [e]
+  exact indexSelKCode_listExactAt_iff hc hX hY hccT hXT hYT
+
+/-- Separation: at idx 4 the k-way code is prec-conditional
+while the parity code is the unconditional lazy selector. -/
+theorem indexSelKCode_four_ne_parity {cc X Y : OCode} {O : Nat → Bool}
+    {acode : Nat} {cond x y : Circ}
+    (hc : ExactAt cc O acode cond) (hX : ExactAt X O acode x)
+    (hY : ExactAt Y O acode y)
+    (hccT : TraceListEqAt cc 0 O acode cond)
+    (hXT : TraceListEqAt X 0 O acode x)
+    (hYT : TraceListEqAt Y 0 O acode y) :
+    (ListExactAt (indexSelKCode cc X Y 4) O acode (.iteC cond x y)
+      ↔ (evalC O (assign acode) cond).1 = false
+        ∨ traceC O (assign acode) y = [])
+    ∧ ListExactAt (indexSelCode cc X Y 4) O acode (.iteC cond x y) := by
+  constructor
+  · have h := indexSelKCode_listExactAt_iff (idx := 4) hc hX hY hccT hXT hYT
+    exact h.trans (by simp)
+  · exact (indexSelCode_listExactAt_iff hc hX hY hccT hXT hYT).mpr
+      (Or.inl (by norm_num))
+
 /-! ## Axiom audit -/
 
 #print axioms decode_encode
@@ -11325,5 +11729,14 @@ theorem listExact_classification :
 #print axioms redundantStage2_traceUnionJoint
 #print axioms twoStageRfSel_listExactAt_iff
 #print axioms listExact_classification
+#print axioms circuitRedundantIdx_decidable
+#print axioms not_mem_oracleIdx_imp_circuitRedundant
+#print axioms circuitRedundantIdx_dead_mem
+#print axioms xorPairCode_evalT
+#print axioms xorPairCode_joint_not_individual
+#print axioms listExactAt_iff_evalT
+#print axioms indexSelKCode_listExactAt_iff
+#print axioms kWayCoding_listExactAt_iteC
+#print axioms indexSelKCode_four_ne_parity
 
 end BridgeCodingShadow
