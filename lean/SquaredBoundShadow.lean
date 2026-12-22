@@ -144,7 +144,14 @@ minimisation over depB2 paths) with preservation for
 arbitrary straight pairs along essential sets
 (`pair_preserve_hit_via_ess`, bound via given hit);
 fresh essential frontier values bounded in `(a,m,code)`
-remain the exact open term (see loop_sqbound_27).
+remain the exact open term (see loop_sqbound_27), and
+(loop sqbound_28, ZOOM essential coordinates) correct
+maximal depB2 instance for `comp (pathCode [true])
+(comp right right)` (maximal path `[false,false,true,true]`
+vanishes at zeros; sqbound_25's `[false,true]` witness is
+not depB2) + semantic essentiality `essDepB2` with
+`essDepB2_subset_depB2`; essential frontier solving
+remains open (see loop_sqbound_28).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
