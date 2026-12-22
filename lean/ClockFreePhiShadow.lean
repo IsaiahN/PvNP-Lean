@@ -10632,6 +10632,45 @@ theorem not_exists_const_Psi5_le_mul_Sharp_precqq :
 #print axioms not_Psi5_le_const_mul_Sharp_precqq
 #print axioms not_exists_const_Psi5_le_mul_Sharp_precqq
 
+
+/-! ## Close-out audit summary (loop_clockfreephi_17)
+
+Summary conjunction of the banked PhiAssemblySharp
+substitution discharges (loops_12/13, exact statements
+replayed — no reproof): squared crossings at all reps
+(rep1 ∀k via `sharp_precTower4_crossing`, rep2 both forms
+via `sharp_sq_cross_rep2`), product d7 at rfindNest 24,
+product odd at rfindNest (all s), and the satCodeC odd
+input for Sharp (all s ≥ 2, replayed satCode).  Min-form
+counterparts and refutations are inventoried in the loop
+record; the PhiSubst abstract conditionals themselves
+(BoundFn over PhiSubstShadow) are not imported here. -/
+
+theorem PhiAssemblySharp_substitutions_discharged :
+    (∀ (m k : Nat), 1 ≤ k →
+      (k - 2) * (k - 1) / 2 + 1
+        < PhiAssemblySharp (k * k) (precTower 4) (Nat.pair m m))
+    ∧ (∀ m : Nat,
+      (m * m + 2 * m + 10 - 2) * (m * m + 2 * m + 10 - 1) / 2 + 1
+          < PhiAssemblySharp ((m * m + 2 * m + 10) * (m * m + 2 * m + 10))
+            (precTower 4) (Nat.pair m m)
+        ∧ (m * m + 2 * m + 9 - 3) * (m * m + 2 * m + 9 - 2) / 2 + 1
+          < PhiAssemblySharp ((m * m + 2 * m + 9) * (m * m + 2 * m + 9))
+            (precTower 4) (Nat.pair m m))
+    ∧ altQ 7 < PhiAssemblySharp 25 (rfindNest 24) 0
+    ∧ (∀ s : Nat, altQ (2 * s + 1)
+        < PhiAssemblySharp (3 * (2 * s + 1) + 4)
+            (rfindNest (3 * (2 * s + 1) + 3)) 0)
+    ∧ (∀ s : Nat, 2 ≤ s → altQ (2 * s + 1)
+        ≤ PhiAssemblySharp (3 * (2 * s + 1) + 4) (satCode s) 0) :=
+  ⟨fun m k hk => sharp_precTower4_crossing m k hk,
+    fun m => sharp_sq_cross_rep2 m,
+    sharp_prod_cross_d7_rfindNest,
+    fun s => sharp_prod_cross_odd_rfindNest s,
+    sharp_satCode_odd_input⟩
+
+#print axioms PhiAssemblySharp_substitutions_discharged
+
 #print axioms eval_empty_le_PhiAssembly
 #print axioms tmCost_empty_le_PhiAssembly
 
