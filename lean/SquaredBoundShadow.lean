@@ -73,7 +73,18 @@ path-chain components (`pathCode`, `nestPairBound2`,
 ClockFreePhiShadow (`OEvalnQ_succ_persist`) with straight
 prec rounds (`prec_cf_query_empty_of_straight`); `qB64F`
 measurement (max 1332 at K=64 params) recorded — native chunk
-(1) survives, see loop_sqbound_17.
+(1) survives, see loop_sqbound_17, and (loop sqbound_18)
+abstract `rfind'` triangular assembly (`rfind'_abstract_eval`,
+`rfind'_comp_abstract_eval`, straight-comp step choice),
+general-`cg` prec rounds for straight `cg`
+(`prec_rounds_eval_straight`, `precRoundVal/Q`), explicit
+`liftPath` comp-pathCode pullback bound with tower form
+(`hitBound1_comp_pathCode`, `liftPath_add_one_le`), disclosed
+least-hit existential `HitBound2` assembly (bound-form is the
+least hit itself — no explicit form claimed), gadget-vs-tower
+bound-form crossing lemma, and the fuel-64 prec cap
+(`prec_iter_le_fuel64`); native chunk (1) survives (the cap
+alone does not bring the banked `qB64` bound to `<=21`).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
@@ -7810,5 +7821,759 @@ theorem prec_cf_query_empty_of_straight (cf : OCode)
 #print axioms sq0K16_oracle
 
 #print axioms prec_succ_queryTree_empty
+
+/-! ## Abstract rfind'/comp triangular assembly (sqbound_18)
+
+`rfind'_abstract_eval` abstracts the sqbound_07 triangular
+composition (`empty_rfind_comp_rfind_prec_eval`): given per-step
+empty evaluations `v j, q j` of the searched code `cf` at
+`pair a j` (at the exact decreasing fuels), the first zero `V`
+of `v` is reached with total queries `phiSum q m d`. The
+`comp` form discharges the per-step evaluations from a `cg`
+step value `w j` (bounded in applications by `vBoundU`,
+`eval_empty_output_le_vBoundU`) followed by a `cf` step at
+`w j`; for straight `cf cg` both steps exist at all large
+fuels (`straight_comp_step_eval_uniform`, values forced to
+`eVal` by `eVal_eq_of_eval`, query counts chosen once per
+input by `choose`). -/
+
+theorem rfind'_abstract_eval {cf : OCode} {a V : Nat} {v q : Nat → Nat} :
+    ∀ (d m f : Nat), m + d = V →
+      (∀ j, m ≤ j → j ≤ V → Nat.pair a j ≤ f - (j - m) - 1) →
+      (∀ j, m ≤ j → j ≤ V →
+        OEvalnQ (fun _ => false) (f - (j - m)) cf (Nat.pair a j)
+          = some (v j, q j)) →
+      (∀ j, m ≤ j → j < V → v j ≠ 0) → v V = 0 →
+      OEvalnQ (fun _ => false) f (.rfind' cf) (Nat.pair a m)
+        = some (V, phiSum q m d) := by
+  intro d
+  induction d with
+  | zero =>
+    intro m f hm hg hstep _ hvV
+    have hmV : m = V := by omega
+    subst m
+    have hf1 : 1 ≤ f := by
+      by_contra hc
+      have hf0 : f = 0 := by omega
+      subst hf0
+      have h := hstep V le_rfl le_rfl
+      simp [OEvalnQ] at h
+    obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    have hg1' : Nat.pair a V ≤ f' := by
+      have h1 := hg V le_rfl le_rfl
+      simp only [Nat.sub_self, Nat.sub_zero] at h1
+      omega
+    have hstepV : OEvalnQ (fun _ => false) (f' + 1) cf (Nat.pair a V)
+        = some (v V, q V) := by
+      have h := hstep V le_rfl le_rfl
+      simpa using h
+    simp [OEvalnQ, Nat.unpair_pair, hg1', hstepV, hvV, phiSum]
+  | succ d ih =>
+    intro m f hm hg hstep hbefore hvV
+    have hf1 : 1 ≤ f := by
+      by_contra hc
+      have hf0 : f = 0 := by omega
+      subst hf0
+      have h := hstep m le_rfl (by omega)
+      simp [OEvalnQ] at h
+    obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    have hg1' : Nat.pair a m ≤ f' := by
+      have h1 := hg m le_rfl (by omega)
+      simp only [Nat.sub_self, Nat.sub_zero] at h1
+      omega
+    have hstepm : OEvalnQ (fun _ => false) (f' + 1) cf (Nat.pair a m)
+        = some (v m, q m) := by
+      have h := hstep m le_rfl (by omega)
+      simpa using h
+    have hne : v m ≠ 0 := hbefore m le_rfl (by omega)
+    have hrec := ih (m + 1) f' (by omega) (by
+      intro j hj1 hj2
+      have h1 := hg j (by omega) hj2
+      omega) (by
+      intro j hj1 hj2
+      have h1 := hstep j (by omega) hj2
+      have hfeq : (f' + 1) - (j - m) = f' - (j - (m + 1)) := by omega
+      rwa [hfeq] at h1) (by
+      intro j hj1 hj2
+      exact hbefore j (by omega) hj2) hvV
+    simp [OEvalnQ, Nat.unpair_pair, hg1', hstepm, hne, hrec, phiSum]
+
+theorem comp_step_eval {cf cg : OCode} {g j w v qc qf : Nat}
+    (hj : j ≤ g)
+    (hg : OEvalnQ (fun _ => false) (g + 1) cg j = some (w, qc))
+    (hf : OEvalnQ (fun _ => false) (g + 1) cf w = some (v, qf)) :
+    OEvalnQ (fun _ => false) (g + 1) (.comp cf cg) j = some (v, qc + qf) := by
+  simp [OEvalnQ, hj, hg, hf]
+
+/-- Straight `comp` step, uniform in fuel above a per-input
+threshold: the value is forced to `eVal (.comp cf cg) j`. -/
+theorem straight_comp_step_eval_uniform {cf cg : OCode}
+    (hcf : straightB cf = true) (hcg : straightB cg = true) (j : Nat) :
+    ∃ (F0 qc qf : Nat), ∀ g, F0 ≤ g → j ≤ g →
+      OEvalnQ (fun _ => false) (g + 1) (.comp cf cg) j
+        = some (eVal (.comp cf cg) j, qc + qf) := by
+  obtain ⟨F1, w, qc, hg⟩ := straight_eval_exists cg hcg j
+  obtain ⟨F2, v, qf, hf⟩ := straight_eval_exists cf hcf w
+  have hw : w = eVal cg j := eVal_eq_of_eval cg hcg F1 j w qc hg
+  have hv : v = eVal cf w := eVal_eq_of_eval cf hcf F2 w v qf hf
+  refine ⟨max F1 F2, qc, qf, fun g hgF hj => ?_⟩
+  have hg' := OEvalnQ_persist_le (show F1 ≤ g + 1 by omega) hg
+  have hf' := OEvalnQ_persist_le (show F2 ≤ g + 1 by omega) hf
+  have hcomp : eVal (.comp cf cg) j = v := by
+    simp only [eVal]
+    rw [← hw]
+    exact hv.symm
+  rw [hcomp]
+  simp [OEvalnQ, hj, hg', hf']
+
+/-- Per-input choice of straight-comp step query counts and
+fuel thresholds (the `qc j + qf j` of `rfind'_comp_straight`). -/
+theorem straight_comp_steps_choice {cf cg : OCode}
+    (hcf : straightB cf = true) (hcg : straightB cg = true) :
+    ∃ qc qf thr : Nat → Nat, ∀ x g, thr x ≤ g → x ≤ g →
+      OEvalnQ (fun _ => false) (g + 1) (.comp cf cg) x
+        = some (eVal (.comp cf cg) x, qc x + qf x) := by
+  have h : ∀ x, ∃ F0 qc qf, ∀ g, F0 ≤ g → x ≤ g →
+      OEvalnQ (fun _ => false) (g + 1) (.comp cf cg) x
+        = some (eVal (.comp cf cg) x, qc + qf) :=
+    fun x => straight_comp_step_eval_uniform hcf hcg x
+  choose thr qc qf hstep using h
+  exact ⟨qc, qf, thr, fun x g hg hx => hstep x g hg hx⟩
+
+/-- `H(comp cf cg)` inside an `rfind'` search, abstract form:
+per-step `cg` values `w j` (in applications bounded by
+`vBoundU F cg (pair a j)` via `eval_empty_output_le_vBoundU`)
+feed per-step `cf` evaluations; the search stops at the
+first zero of the composite step values. -/
+theorem rfind'_comp_abstract_eval {cf cg : OCode} {a V : Nat}
+    {w qc qf v : Nat → Nat} :
+    ∀ (d m f : Nat), m + d = V →
+      (∀ j, m ≤ j → j ≤ V → Nat.pair a j ≤ f - (j - m) - 1) →
+      (∀ j, m ≤ j → j ≤ V →
+        OEvalnQ (fun _ => false) (f - (j - m)) cg (Nat.pair a j)
+          = some (w j, qc j)) →
+      (∀ j, m ≤ j → j ≤ V →
+        OEvalnQ (fun _ => false) (f - (j - m)) cf (w j)
+          = some (v j, qf j)) →
+      (∀ j, m ≤ j → j < V → v j ≠ 0) → v V = 0 →
+      OEvalnQ (fun _ => false) f (.rfind' (.comp cf cg)) (Nat.pair a m)
+        = some (V, phiSum (fun j => qc j + qf j) m d) := by
+  intro d m f hm hg hcgstep hcfstep hbefore hvV
+  have hstep : ∀ j, m ≤ j → j ≤ V →
+      OEvalnQ (fun _ => false) (f - (j - m)) (.comp cf cg) (Nat.pair a j)
+        = some (v j, qc j + qf j) := by
+    intro j hj1 hj2
+    have hF1 : 1 ≤ f - (j - m) := by
+      by_contra hc
+      have h0 : f - (j - m) = 0 := by omega
+      have h := hcgstep j hj1 hj2
+      rw [h0] at h
+      simp [OEvalnQ] at h
+    obtain ⟨g, hgeq⟩ : ∃ g, f - (j - m) = g + 1 :=
+      ⟨f - (j - m) - 1, by omega⟩
+    have hjg : Nat.pair a j ≤ g := by
+      have h1 := hg j hj1 hj2
+      omega
+    have hcgj := hcgstep j hj1 hj2
+    have hcfj := hcfstep j hj1 hj2
+    rw [hgeq] at hcgj hcfj
+    have hcomp := comp_step_eval hjg hcgj hcfj
+    rwa [hgeq]
+  exact rfind'_abstract_eval d m f hm hg hstep hbefore hvV
+
+/-- `H(comp cf cg)` for straight components inside `rfind'`:
+stops at the first zero of `eVal (.comp cf cg) (pair a ·)`,
+provided the fuel covers the per-step thresholds (`hthr`)
+and guards. Thresholds exist per input
+(`straight_comp_steps_choice`); a uniform bound on them in
+terms of `pair a j` is not proved here. -/
+theorem rfind'_comp_straight_eval {cf cg : OCode}
+    (hcf : straightB cf = true) (hcg : straightB cg = true) {a V : Nat}
+    {qf thr : Nat → Nat} {qc : Nat → Nat}
+    (hsteps : ∀ x g, thr x ≤ g → x ≤ g →
+      OEvalnQ (fun _ => false) (g + 1) (.comp cf cg) x
+        = some (eVal (.comp cf cg) x, qc x + qf x)) :
+    ∀ (d m f : Nat), m + d = V →
+      (∀ j, m ≤ j → j ≤ V → Nat.pair a j ≤ f - (j - m) - 1) →
+      (∀ j, m ≤ j → j ≤ V → 1 ≤ f - (j - m)) →
+      (∀ j, m ≤ j → j ≤ V → thr (Nat.pair a j) ≤ f - (j - m) - 1) →
+      (∀ j, m ≤ j → j < V → eVal (.comp cf cg) (Nat.pair a j) ≠ 0) →
+      eVal (.comp cf cg) (Nat.pair a V) = 0 →
+      OEvalnQ (fun _ => false) f (.rfind' (.comp cf cg)) (Nat.pair a m)
+        = some (V, phiSum (fun j => qc (Nat.pair a j) + qf (Nat.pair a j)) m d) := by
+  intro d m f hm hg hF1 hthr hbefore hvV
+  have hstep : ∀ j, m ≤ j → j ≤ V →
+      OEvalnQ (fun _ => false) (f - (j - m)) (.comp cf cg) (Nat.pair a j)
+        = some (eVal (.comp cf cg) (Nat.pair a j),
+          qc (Nat.pair a j) + qf (Nat.pair a j)) := by
+    intro j hj1 hj2
+    obtain ⟨g, hg2⟩ : ∃ g, f - (j - m) = g + 1 :=
+      ⟨f - (j - m) - 1, by have h1 := hF1 j hj1 hj2; omega⟩
+    have hthrg : thr (Nat.pair a j) ≤ g := by
+      have h1 := hthr j hj1 hj2
+      omega
+    have hjg : Nat.pair a j ≤ g := by
+      have h1 := hg j hj1 hj2
+      omega
+    rw [hg2]
+    exact hsteps (Nat.pair a j) g hthrg hjg
+  exact rfind'_abstract_eval d m f hm hg hstep hbefore hvV
+
+#print axioms rfind'_abstract_eval
+#print axioms comp_step_eval
+#print axioms straight_comp_step_eval_uniform
+#print axioms straight_comp_steps_choice
+#print axioms rfind'_comp_abstract_eval
+#print axioms rfind'_comp_straight_eval
+
+/-! ## Prec rounds for general straight `cg` (sqbound_18)
+
+`prec_cf_query_empty` (sqbound_16) is the case `cg = .query`
+of the following rounds lemma. Round values for straight
+`cg` are `precRoundVal cg a b` (`eVal cg` at the round input
+`pair a (pair s (previous value))`), round query counts are
+`precRoundQ q rq` (seed count `q` charged at every round,
+plus the previous total, plus that round's `cg` count).
+The abstract form (`prec_rounds_eval`) takes the `cg` step
+evaluations as hypotheses with per-round fuel thresholds
+`thr s`; the straight corollary discharges them by
+`straight_eval_exists` + persistence (`OEvalnQ_persist_le`)
+with values forced to `precRoundVal` by `eVal_eq_of_eval`
+and counts bounded by `codeSize cg`
+(`oevalnq_query_le_codeSize_of_straight`). Composing with
+`rfind'_abstract_eval` gives `H(rfind' (prec cf cg))` in
+triangular form (`rfind'_prec_abstract_eval`). -/
+
+def precRoundVal (cg : OCode) (a b : Nat) : Nat → Nat
+  | 0 => b
+  | s + 1 => eVal cg (Nat.pair a (Nat.pair s (precRoundVal cg a b s)))
+
+def precRoundQ (q : Nat) (rq : Nat → Nat) : Nat → Nat
+  | 0 => q
+  | s + 1 => q + precRoundQ q rq s + rq s
+
+theorem precRoundQ_le {q C : Nat} {rq : Nat → Nat}
+    (hq : ∀ s, rq s ≤ C) (t : Nat) :
+    precRoundQ q rq t ≤ (t + 1) * (q + C) := by
+  induction t with
+  | zero => simp [precRoundQ]
+  | succ t ih =>
+    have hrq := hq t
+    have hexp : (t + 1 + 1) * (q + C) = (t + 1) * (q + C) + (q + C) := by ring
+    simp only [precRoundQ]
+    omega
+
+theorem prec_rounds_eval {cf cg : OCode} {a b q F0 : Nat}
+    {rq thr rv : Nat → Nat}
+    (hcf : ∀ g, F0 ≤ g → a ≤ g →
+      OEvalnQ (fun _ => false) (g + 1) cf a = some (b, q))
+    (hrv0 : rv 0 = b)
+    (hcg : ∀ s g, thr s ≤ g → Nat.pair a (Nat.pair s (rv s)) ≤ g →
+      OEvalnQ (fun _ => false) (g + 1) cg (Nat.pair a (Nat.pair s (rv s)))
+        = some (rv (s + 1), rq s)) :
+    ∀ (t f : Nat), F0 + t ≤ f →
+      (∀ s ≤ t, thr s ≤ f - (t - s)) →
+      (∀ s ≤ t, Nat.pair a s ≤ f - (t - s)) →
+      (∀ s < t, Nat.pair a (Nat.pair s (rv s)) ≤ f - (t - s) + 1) →
+      OEvalnQ (fun _ => false) (f + 1) (.prec cf cg) (Nat.pair a t)
+        = some (rv t, precRoundQ q rq t) := by
+  intro t
+  induction t with
+  | zero =>
+    intro f hFt _ h3 _
+    have hg : Nat.pair a 0 ≤ f := by
+      have h1 := h3 0 le_rfl
+      simpa using h1
+    have ha : a ≤ f := by
+      have h1 := h3 0 le_rfl
+      simp at h1
+      have h2 : a ≤ Nat.pair a 0 := by
+        have hsq := sq_fst_le_pair a 0
+        by_cases ha0 : a = 0
+        · omega
+        · have h3' : a ≤ a * a := Nat.le_mul_of_pos_right a (by omega)
+          simp at hsq ⊢
+          omega
+      omega
+    simp [OEvalnQ, Nat.unpair_pair, hg, hcf f (by omega) ha, hrv0, precRoundQ]
+  | succ t ih =>
+    intro f hFt hthr h3 h4
+    obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    have ha' : a ≤ f' := by
+      have h1 := h3 0 (by omega)
+      simp at h1
+      have h2 : a ≤ Nat.pair a 0 := by
+        have hsq := sq_fst_le_pair a 0
+        by_cases ha0 : a = 0
+        · omega
+        · have h3' : a ≤ a * a := Nat.le_mul_of_pos_right a (by omega)
+          simp at hsq ⊢
+          omega
+      omega
+    have hrec := ih f' (by omega) (by
+      intro s hs
+      have h1 := hthr s (by omega)
+      omega) (by
+      intro s hs
+      have h1 := h3 s (by omega)
+      omega) (by
+      intro s hs
+      have h1 := h4 s (by omega)
+      omega)
+    have hgouter : Nat.pair a (t + 1) ≤ f' + 1 := by
+      have h1 := h3 (t + 1) le_rfl
+      simpa using h1
+    have ha1 : a ≤ f' + 1 := by omega
+    have hcf1 := hcf (f' + 1) (by omega) ha1
+    have hgq : Nat.pair a (Nat.pair t (rv t)) ≤ f' + 1 := by
+      have h1 := h4 t (by omega)
+      omega
+    have hthr_t : thr t ≤ f' + 1 := by
+      have h1 := hthr t (by omega)
+      omega
+    have hcg_t := hcg t (f' + 1) hthr_t hgq
+    have hstep : OEvalnQ (fun _ => false) (f' + 1 + 1)
+          (.prec cf cg) (Nat.pair a (t + 1))
+        = do
+          guard (Nat.pair a (t + 1) ≤ f' + 1)
+          let (_b, qb) ← OEvalnQ (fun _ => false) (f' + 1 + 1) cf a
+          let (i, qi) ← OEvalnQ (fun _ => false) (f' + 1)
+            (.prec cf cg) (Nat.pair a t)
+          let (z, qz) ← OEvalnQ (fun _ => false) (f' + 1 + 1) cg
+            (Nat.pair a (Nat.pair t i))
+          return (z, qb + qi + qz) := by
+      simp [OEvalnQ, Nat.unpair_pair, hgouter, ha1]
+    rw [hstep]
+    simp [hrec, hcf1, hcg_t, precRoundQ, hgouter]
+
+/-- `H(prec cf cg)` for straight `cf cg`: rounds values are
+`precRoundVal cg a b`, total queries `precRoundQ q rq t`
+with `rq s ≤ codeSize cg`, hence
+`queries ≤ (t+1) * (q + codeSize cg)` (`precRoundQ_le`). -/
+theorem prec_rounds_eval_straight {cf cg : OCode}
+    (hcf : straightB cf = true) (hcg : straightB cg = true) (a : Nat) :
+    ∃ (F0 b q : Nat) (rq thr : Nat → Nat),
+      (∀ s, rq s ≤ codeSize cg) ∧
+      ∀ (t f : Nat), F0 + t ≤ f →
+        (∀ s ≤ t, thr s ≤ f - (t - s)) →
+        (∀ s ≤ t, Nat.pair a s ≤ f - (t - s)) →
+        (∀ s < t, Nat.pair a (Nat.pair s (precRoundVal cg a b s))
+          ≤ f - (t - s) + 1) →
+        OEvalnQ (fun _ => false) (f + 1) (.prec cf cg) (Nat.pair a t)
+          = some (precRoundVal cg a b t, precRoundQ q rq t) := by
+  obtain ⟨F1, b, q, h1⟩ := straight_eval_exists cf hcf a
+  have hcfu : ∀ g, F1 ≤ g → a ≤ g →
+      OEvalnQ (fun _ => false) (g + 1) cf a = some (b, q) :=
+    fun g hg _ => OEvalnQ_persist_le (by omega) h1
+  have hround : ∀ s, ∃ F0 qq, qq ≤ codeSize cg ∧
+      ∀ g, F0 ≤ g → Nat.pair a (Nat.pair s (precRoundVal cg a b s)) ≤ g →
+        OEvalnQ (fun _ => false) (g + 1) cg
+          (Nat.pair a (Nat.pair s (precRoundVal cg a b s)))
+          = some (precRoundVal cg a b (s + 1), qq) := by
+    intro s
+    obtain ⟨F, y, qq, h⟩ := straight_eval_exists cg hcg
+      (Nat.pair a (Nat.pair s (precRoundVal cg a b s)))
+    have hy : y = precRoundVal cg a b (s + 1) := by
+      simp only [precRoundVal]
+      exact eVal_eq_of_eval cg hcg F _ y qq h
+    have hqq : qq ≤ codeSize cg :=
+      oevalnq_query_le_codeSize_of_straight cg hcg (fun _ => false) F _ y qq h
+    refine ⟨F, qq, hqq, fun g hg _ => ?_⟩
+    have h' := OEvalnQ_persist_le (show F ≤ g + 1 by omega) h
+    rwa [hy] at h'
+  choose thr rq hrq using hround
+  refine ⟨F1, b, q, rq, thr, fun s => (hrq s).1, fun t f hFt hthr h3 h4 =>
+    prec_rounds_eval hcfu (by simp [precRoundVal])
+      (fun s g hg1 hg2 => (hrq s).2 g hg1 hg2) t f hFt hthr h3 h4⟩
+
+/-- `H(rfind' (prec cf cg))` triangular composition: the
+abstract `rfind'` assembly (`rfind'_abstract_eval`) with
+per-step evaluations from `prec_rounds_eval`. -/
+theorem rfind'_prec_abstract_eval {cf cg : OCode} {a V b q F0 : Nat}
+    {rq thr rv : Nat → Nat}
+    (hcf : ∀ g, F0 ≤ g → a ≤ g →
+      OEvalnQ (fun _ => false) (g + 1) cf a = some (b, q))
+    (hrv0 : rv 0 = b)
+    (hcg : ∀ s g, thr s ≤ g → Nat.pair a (Nat.pair s (rv s)) ≤ g →
+      OEvalnQ (fun _ => false) (g + 1) cg (Nat.pair a (Nat.pair s (rv s)))
+        = some (rv (s + 1), rq s)) :
+    ∀ (d m f : Nat), m + d = V →
+      (∀ j, m ≤ j → j ≤ V → Nat.pair a j ≤ f - (j - m) - 1) →
+      (∀ j, m ≤ j → j ≤ V → 1 ≤ f - (j - m)) →
+      (∀ j, m ≤ j → j ≤ V → F0 + j ≤ f - (j - m) - 1) →
+      (∀ j s, m ≤ j → j ≤ V → s ≤ j →
+        thr s ≤ (f - (j - m) - 1) - (j - s)) →
+      (∀ j s, m ≤ j → j ≤ V → s ≤ j →
+        Nat.pair a s ≤ (f - (j - m) - 1) - (j - s)) →
+      (∀ j s, m ≤ j → j ≤ V → s < j →
+        Nat.pair a (Nat.pair s (rv s)) ≤ (f - (j - m) - 1) - (j - s) + 1) →
+      (∀ j, m ≤ j → j < V → rv j ≠ 0) → rv V = 0 →
+      OEvalnQ (fun _ => false) f (.rfind' (.prec cf cg)) (Nat.pair a m)
+        = some (V, phiSum (precRoundQ q rq) m d) := by
+  intro d m f hm hg hF1 hF0 hthr hpair hround hbefore hvV
+  have hstep : ∀ j, m ≤ j → j ≤ V →
+      OEvalnQ (fun _ => false) (f - (j - m)) (.prec cf cg) (Nat.pair a j)
+        = some (rv j, precRoundQ q rq j) := by
+    intro j hj1 hj2
+    have h1 := hF1 j hj1 hj2
+    have hfeq : (f - (j - m) - 1) + 1 = f - (j - m) := by omega
+    have hprec := prec_rounds_eval hcf hrv0 hcg j (f - (j - m) - 1)
+      (hF0 j hj1 hj2)
+      (fun s hs => hthr j s hj1 hj2 hs)
+      (fun s hs => hpair j s hj1 hj2 hs)
+      (fun s hs => hround j s hj1 hj2 hs)
+    rwa [hfeq] at hprec
+  exact rfind'_abstract_eval d m f hm hg hstep hbefore hvV
+
+#print axioms precRoundQ_le
+#print axioms prec_rounds_eval
+#print axioms prec_rounds_eval_straight
+#print axioms rfind'_prec_abstract_eval
+
+/-! ## Pair assembly: explicit `liftPath` pullback + head cases (sqbound_18)
+
+The syndetic obstruction (sqbound_14/16: separate first-hit
+bounds with small gaps do not compose) is avoided here only
+where the coordinate equations themselves compose:
+
+- `hitBound1_comp_pathCode`: pullback along a path chain on
+  the right of `comp`. `liftPath p w m` prescribes
+  `pathVal p · = w` with sibling coordinates `m`
+  (generalising `nestPath`, which is `liftPath p 0 m`).
+  Explicit tower bound `liftPath_add_one_le`.
+- `hitBound2_pair_pathCode_true_head` (+ left/no-head
+  variants): a path through the first component of
+  `pair a t` is a condition on `a` alone, so any `cf`-hit
+  works — same `Φ`.
+- `exists_hitBound2_of_decidable`: for ANY decidable
+  predicate a least-hit `Φ` exists by choice. This gives
+  `H(cf)` in existential form for every straight `cf`
+  (and `pair`/`comp` instances) but the bound-form is the
+  least hit itself: NO explicit form, NO clock comparison
+  is claimed from it. The false-head simultaneous case for
+  general straight `cf` (coordinate surgery on a `cf`-hit
+  does not preserve `cf`-zeros — the surgery breaks, cf.
+  record) remains open in explicit form. -/
+
+def liftPath : List Bool → Nat → Nat → Nat
+  | [], w, _ => w
+  | true :: r, w, m => Nat.pair (liftPath r w m) m
+  | false :: r, w, m => Nat.pair m (liftPath r w m)
+
+theorem pathVal_liftPath : ∀ (p : List Bool) (w m : Nat),
+    pathVal p (liftPath p w m) = w := by
+  intro p
+  induction p with
+  | nil => intro w m; rfl
+  | cons b r ih =>
+    cases b with
+    | false =>
+      intro w m
+      simp [liftPath, pathVal, Nat.unpair_pair, ih]
+    | true =>
+      intro w m
+      simp [liftPath, pathVal, Nat.unpair_pair, ih]
+
+theorem liftPath_ge {p : List Bool} (hp : p ≠ []) (w m : Nat) :
+    m ≤ liftPath p w m := by
+  cases p with
+  | nil => simp at hp
+  | cons b r =>
+    cases b with
+    | false => simp only [liftPath]; exact fst_le_pair m _
+    | true => simp only [liftPath]; exact snd_le_pair _ m
+
+theorem liftPath_mono : ∀ (p : List Bool) {w w' : Nat},
+    w ≤ w' → ∀ m, liftPath p w m ≤ liftPath p w' m := by
+  intro p
+  induction p with
+  | nil => intro w w' h m; exact h
+  | cons b r ih =>
+    cases b with
+    | false =>
+      intro w w' h m
+      simp only [liftPath]
+      exact pair_mono (le_refl m) (ih h m)
+    | true =>
+      intro w w' h m
+      simp only [liftPath]
+      exact pair_mono (ih h m) (le_refl m)
+
+theorem pair_add_one_le (u v : Nat) :
+    Nat.pair u v + 1 ≤ (max u v + 1) ^ 2 := by
+  rw [pair_eq]
+  split_ifs with h
+  · have hmax : max u v = v := Nat.max_eq_right (by omega)
+    have hexp : (v + 1) ^ 2 = v * v + 2 * v + 1 := by ring
+    rw [hmax, hexp]
+    omega
+  · have hmax : max u v = u := Nat.max_eq_left (by omega)
+    have hexp : (u + 1) ^ 2 = u * u + 2 * u + 1 := by ring
+    rw [hmax, hexp]
+    omega
+
+theorem liftPath_add_one_le : ∀ (p : List Bool) (w m : Nat),
+    liftPath p w m + 1 ≤ (max w m + 2) ^ (2 ^ p.length) := by
+  intro p
+  induction p with
+  | nil =>
+    intro w m
+    show w + 1 ≤ (max w m + 2) ^ (2 ^ 0)
+    simp only [pow_zero, pow_one]
+    omega
+  | cons b r ih =>
+    intro w m
+    have hpow1 : max w m + 2 ≤ (max w m + 2) ^ (2 ^ r.length) := by
+      have h1 : (1 : Nat) ≤ 2 ^ r.length := Nat.one_le_pow _ _ (by norm_num)
+      have h2 := Nat.pow_le_pow_right (show 1 ≤ max w m + 2 by omega) h1
+      simpa using h2
+    have hmax1 : max (liftPath r w m) m + 1 ≤ (max w m + 2) ^ (2 ^ r.length) := by
+      have h1 := ih w m
+      have h2 : m + 1 ≤ (max w m + 2) ^ (2 ^ r.length) := by omega
+      omega
+    have hle : Nat.pair (liftPath r w m) m + 1
+        ≤ (max w m + 2) ^ (2 ^ (r.length + 1)) := by
+      have h1 := pair_add_one_le (liftPath r w m) m
+      have h2 : (max (liftPath r w m) m + 1) ^ 2
+          ≤ (max w m + 2) ^ (2 ^ (r.length + 1)) := by
+        have h3 : (2 : Nat) ^ (r.length + 1) = 2 ^ r.length * 2 := by
+          rw [pow_succ]
+        rw [h3, pow_mul]
+        exact Nat.pow_le_pow_left hmax1 2
+      omega
+    have hle2 : Nat.pair m (liftPath r w m) + 1
+        ≤ (max w m + 2) ^ (2 ^ (r.length + 1)) := by
+      have h1 := pair_add_one_le m (liftPath r w m)
+      have hmax1' : max m (liftPath r w m) + 1
+          ≤ (max w m + 2) ^ (2 ^ r.length) := by
+        have e1 : max m (liftPath r w m) = max (liftPath r w m) m := by omega
+        rw [e1]; exact hmax1
+      have h2 : (max m (liftPath r w m) + 1) ^ 2
+          ≤ (max w m + 2) ^ (2 ^ (r.length + 1)) := by
+        have h3 : (2 : Nat) ^ (r.length + 1) = 2 ^ r.length * 2 := by
+          rw [pow_succ]
+        rw [h3, pow_mul]
+        exact Nat.pow_le_pow_left hmax1' 2
+      omega
+    cases b with
+    | false =>
+      simpa [liftPath] using hle2
+    | true =>
+      simpa [liftPath] using hle
+
+/-- Explicit pullback: `HitBound1` for `comp cf (pathCode p)`
+from `HitBound1` for `cf`, with bound `liftPath p (max …) m`
+(tower form in `liftPath_add_one_le`). -/
+theorem hitBound1_comp_pathCode {cf : OCode} {Φ : Nat → Nat}
+    (H : HitBound1 (fun z => eVal cf z = 0) Φ) (p : List Bool) :
+    HitBound1 (fun z => eVal (.comp cf (pathCode p)) z = 0)
+      (fun m => liftPath p (max (max (Φ m) (Φ 0)) m) m) := by
+  intro m hex
+  obtain ⟨z0, hz0, h0⟩ := hex
+  have h0' : eVal cf (pathVal p z0) = 0 := by
+    have heq : eVal (.comp cf (pathCode p)) z0 = eVal cf (pathVal p z0) := by
+      simp [eVal, eVal_pathCode]
+    rwa [heq] at h0
+  cases p with
+  | nil =>
+    obtain ⟨w, hw1, hw2, hw3⟩ := H m ⟨z0, hz0, by simpa [pathVal] using h0'⟩
+    refine ⟨w, hw1, ?_, ?_⟩
+    · show w ≤ liftPath [] (max (max (Φ m) (Φ 0)) m) m
+      simp [liftPath]
+      omega
+    · show eVal (.comp cf (pathCode [])) w = 0
+      simp [eVal, eVal_pathCode, pathVal]
+      exact hw3
+  | cons b r =>
+    obtain ⟨w, -, hw2, hw3⟩ := H 0 ⟨pathVal (b :: r) z0, Nat.zero_le _, h0'⟩
+    refine ⟨liftPath (b :: r) w m, liftPath_ge (by simp) w m, ?_, ?_⟩
+    · show liftPath (b :: r) w m
+        ≤ liftPath (b :: r) (max (max (Φ m) (Φ 0)) m) m
+      apply liftPath_mono
+      omega
+    · have heq : eVal (.comp cf (pathCode (b :: r))) (liftPath (b :: r) w m)
+          = eVal cf (pathVal (b :: r) (liftPath (b :: r) w m)) := by
+        simp [eVal, eVal_pathCode]
+      show eVal (.comp cf (pathCode (b :: r))) (liftPath (b :: r) w m) = 0
+      rw [heq, pathVal_liftPath]
+      exact hw3
+
+/-- Pair with a true-head path component on the right: the
+path condition at `pair a t` is on `a` alone (`pathVal r a`),
+so the first `cf`-hit is a pair-hit with the same `Φ`. -/
+theorem hitBound2_pair_pathCode_true_head {cf : OCode} {Φ : Nat → Nat → Nat}
+    (H : HitBound2 (fun a t => eVal cf (Nat.pair a t) = 0) Φ) (r : List Bool) :
+    HitBound2 (fun a t =>
+        eVal (.pair cf (pathCode (true :: r))) (Nat.pair a t) = 0) Φ := by
+  intro a m hex
+  obtain ⟨t0, ht1, ht2⟩ := hex
+  have hboth : eVal cf (Nat.pair a t0) = 0 ∧
+      eVal (pathCode (true :: r)) (Nat.pair a t0) = 0 := by
+    have h := ht2
+    simp only [eVal] at h
+    exact pair_eq_zero_iff.mp h
+  have hpath : pathVal r a = 0 := by
+    rw [eVal_pathCode] at hboth
+    simp only [pathVal, Nat.unpair_pair] at hboth
+    exact hboth.2
+  obtain ⟨t', ht'1, ht'2, ht'3⟩ := H a m ⟨t0, ht1, hboth.1⟩
+  refine ⟨t', ht'1, ht'2, ?_⟩
+  simp only [eVal]
+  refine pair_eq_zero_iff.mpr ⟨ht'3, ?_⟩
+  rw [eVal_pathCode]
+  simp only [pathVal, Nat.unpair_pair]
+  exact hpath
+
+/-- Pair with a true-head path component on the left. -/
+theorem hitBound2_pair_pathCode_true_head_left {cf : OCode}
+    {Φ : Nat → Nat → Nat}
+    (H : HitBound2 (fun a t => eVal cf (Nat.pair a t) = 0) Φ) (r : List Bool) :
+    HitBound2 (fun a t =>
+        eVal (.pair (pathCode (true :: r)) cf) (Nat.pair a t) = 0) Φ := by
+  intro a m hex
+  obtain ⟨t0, ht1, ht2⟩ := hex
+  have hboth : eVal (pathCode (true :: r)) (Nat.pair a t0) = 0 ∧
+      eVal cf (Nat.pair a t0) = 0 := by
+    have h := ht2
+    simp only [eVal] at h
+    exact pair_eq_zero_iff.mp h
+  have hpath : pathVal r a = 0 := by
+    rw [eVal_pathCode] at hboth
+    simp only [pathVal, Nat.unpair_pair] at hboth
+    exact hboth.1
+  obtain ⟨t', ht'1, ht'2, ht'3⟩ := H a m ⟨t0, ht1, hboth.2⟩
+  refine ⟨t', ht'1, ht'2, ?_⟩
+  simp only [eVal]
+  refine pair_eq_zero_iff.mpr ⟨?_, ht'3⟩
+  rw [eVal_pathCode]
+  simp only [pathVal, Nat.unpair_pair]
+  exact hpath
+
+/-- Pair with the identity path component on the right:
+existence forces `a = t0 = m = 0`; bound `Φ' a m = m`. -/
+theorem hitBound2_pair_pathIdCode {cf : OCode} {Φ : Nat → Nat → Nat}
+    (H : HitBound2 (fun a t => eVal cf (Nat.pair a t) = 0) Φ) :
+    HitBound2 (fun a t =>
+        eVal (.pair cf (pathCode [])) (Nat.pair a t) = 0) (fun _ m => m) := by
+  intro a m hex
+  obtain ⟨t0, ht1, ht2⟩ := hex
+  have hboth : eVal cf (Nat.pair a t0) = 0 ∧
+      eVal (pathCode []) (Nat.pair a t0) = 0 := by
+    have h := ht2
+    simp only [eVal] at h
+    exact pair_eq_zero_iff.mp h
+  rw [eVal_pathCode] at hboth
+  simp only [pathVal] at hboth
+  obtain ⟨ha, ht0⟩ := pair_eq_zero_iff.mp hboth.2
+  have hm0 : m = 0 := by omega
+  refine ⟨0, by omega, by omega, ?_⟩
+  simp only [eVal]
+  refine pair_eq_zero_iff.mpr ⟨?_, ?_⟩
+  · rw [ht0] at hboth
+    exact hboth.1
+  · rw [eVal_pathCode]
+    show Nat.pair a 0 = 0
+    rw [ha]
+    rfl
+
+/-- Least-hit existential assembly (DISCLOSED bound-form):
+for any decidable predicate some `Φ` bounds the first hit —
+by choice, the least hit itself. Applied to `eVal cf` this
+is `H(cf)` for every code `cf` in existential form only;
+no explicit `Φ`, no clock-units comparison follows. For
+`prec`/`rfind'` the `eVal` clauses are dummy `0`, so the
+fuelled assembly is `rfind'_abstract_eval` /
+`prec_rounds_eval` above, not this theorem. -/
+theorem exists_hitBound2_of_decidable (P : Nat → Nat → Prop)
+    (hP : ∀ a t, Decidable (P a t)) : ∃ Φ, HitBound2 P Φ := by
+  classical
+  refine ⟨fun a m => if h : ∃ t, m ≤ t ∧ P a t then Nat.find h else m,
+    fun a m hex => ?_⟩
+  obtain ⟨t0, ht0⟩ := hex
+  have h1 : ∃ t, m ≤ t ∧ P a t := ⟨t0, ht0⟩
+  refine ⟨Nat.find h1, (Nat.find_spec h1).1, ?_, (Nat.find_spec h1).2⟩
+  show Nat.find h1
+    ≤ (if h : ∃ t, m ≤ t ∧ P a t then Nat.find h else m)
+  rw [dif_pos h1]
+
+theorem exists_hitBound2_eVal (cf : OCode) :
+    ∃ Φ, HitBound2 (fun a t => eVal cf (Nat.pair a t) = 0) Φ :=
+  exists_hitBound2_of_decidable _ (fun a t => Nat.decEq _ _)
+
+theorem exists_hitBound2_pair_eVal (cf cg : OCode) :
+    ∃ Φ, HitBound2 (fun a t => eVal (.pair cf cg) (Nat.pair a t) = 0) Φ :=
+  exists_hitBound2_eVal _
+
+theorem exists_hitBound2_comp_eVal (cf cg : OCode) :
+    ∃ Φ, HitBound2 (fun a t => eVal (.comp cf cg) (Nat.pair a t) = 0) Φ :=
+  exists_hitBound2_eVal _
+
+#print axioms liftPath_add_one_le
+#print axioms hitBound1_comp_pathCode
+#print axioms hitBound2_pair_pathCode_true_head
+#print axioms hitBound2_pair_pathCode_true_head_left
+#print axioms hitBound2_pair_pathIdCode
+#print axioms exists_hitBound2_of_decidable
+#print axioms exists_hitBound2_eVal
+
+/-! ## Φ clock-units integration + fuel-64 prec cap (sqbound_18)
+
+Bound-form crossing (kernel arithmetic only): the sq1
+gadget value `(k-2)(k-1)/2+1` at `k=M+2` is at most
+`(√k+2)^(2^D)` for every `D ≥ 2` — the tower shape of
+`liftPath_add_one_le` therefore cannot separate from the
+gadget by bound-form at depth `≥ 2` (cf.
+`candidate_pair_bound_ge_k_sq`, sqbound_09). This is a
+bound-form statement, not an attainment: actual empty
+attainment below gadget for straight codes is
+`sq1/sq0_straight_tmCost_lt_gadget` (sqbound_17, all
+`k ≥ 4`/`k ≥ 6`), depth-1/cf4 families are sqbound_16,
+and the oracle gadget attainment is
+`gadget2b_family_sq1/sq0`. No empty attainment family
+`≥` gadget is proved in this file; general-`Φ` vs gadget
+remains UNKNOWN with the exact terms named in the record. -/
+
+theorem gadget_sq1_le_tower {k D : Nat} (hk : 4 ≤ k) (hD : 2 ≤ D) :
+    (k - 2) * (k - 1) / 2 + 1 ≤ (Nat.sqrt k + 2) ^ (2 ^ D) := by
+  have hg := gadget_sq_le_k_sq (k - 2) k (by omega)
+  have hsub : k - 2 + 1 = k - 1 := by omega
+  rw [hsub] at hg
+  have hpow : (Nat.sqrt k + 2) ^ 4 ≤ (Nat.sqrt k + 2) ^ (2 ^ D) := by
+    apply Nat.pow_le_pow_right (by omega)
+    have h1 : (2 : Nat) ^ 2 ≤ 2 ^ D := Nat.pow_le_pow_right (by norm_num) hD
+    norm_num at h1 ⊢
+    exact h1
+  have hkk := candidate_pair_bound_ge_k_sq k hk
+  omega
+
+/-- Fuel-64 prec cap from `prec_iter_le`: a successful prec
+evaluation at fuel 64 (`63+1`) at input `pair a (m+1)` has
+`m ≤ √(√63) = 2`. This is the fuel-aware rounds cap noted
+for the native-finish route; alone it does not imply the
+`qB64` bound `≤ 21` at K=64 params (banked VM max 1332,
+sqbound_17), so `sq1K64_table` remains native. -/
+theorem prec_iter_le_fuel64 {cf cg : OCode} {a m y q : Nat}
+    (h : OEvalnQ (fun _ => false) 64 (.prec cf cg) (Nat.pair a (m + 1))
+      = some (y, q)) : m ≤ 2 := by
+  have h1 := prec_iter_le h
+  have e1 : Nat.sqrt 63 = 7 := by
+    apply le_antisymm
+    · by_contra hcon
+      have h5 : 8 ≤ Nat.sqrt 63 := by omega
+      have h6 := Nat.le_sqrt.mp h5
+      norm_num at h6
+    · exact Nat.le_sqrt.mpr (by norm_num)
+  have e2 : Nat.sqrt 7 = 2 := by
+    apply le_antisymm
+    · by_contra hcon
+      have h5 : 3 ≤ Nat.sqrt 7 := by omega
+      have h6 := Nat.le_sqrt.mp h5
+      norm_num at h6
+    · exact Nat.le_sqrt.mpr (by norm_num)
+  rw [e1, e2] at h1
+  exact h1
+
+#print axioms gadget_sq1_le_tower
+#print axioms prec_iter_le_fuel64
 
 end SquaredBoundShadow
