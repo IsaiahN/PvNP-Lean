@@ -11229,4 +11229,50 @@ theorem depB2_maximal_coord_unbounded (B : Nat) :
 #print axioms hitBound2_comp_depB2_truehead_inner
 #print axioms depB2_maximal_coord_unbounded
 
+/-! ## depB2 singleton for `comp left (comp right right)` (sqbound_26)
+
+Correction to sqbound_25 D2 framing: coordinate
+`[false,true]` for `cf = comp left (comp right right)` is
+**not** a depB2 path (computation below: depB2 is the
+singleton `{[false,false,true]}`), so
+`depB2_maximal_coord_unbounded` (sqbound_25) exhibits an
+unbounded non-depB2 coordinate at zeros — it does not refute
+maximal depB2 coordinate bounding. The unique maximal depB2
+coordinate `[false,false,true]` vanishes at zeros
+(validation instance below). Essential-coordinate frontier
+solving remains open in exactly this sense: depB2 paths are
+sound determinations (sqbound_23), maximal-coordinate
+bounding at zeros is plausible but unproved in general,
+and fresh frontier-value solving needs essential paths. -/
+
+/-- depB2 of `comp left (comp right right)` is the singleton
+`{[false,false,true]}` (kernel computation by simp
+unfolding the fuel-first defs at the canonical fuel). -/
+theorem depB2_comp_left_comp_right_right_eq (r : List Bool) :
+    depB2 (.comp .left (.comp .right .right)) r = true ↔
+      r = [false, false, true] := by
+  simp only [depB2, depPV2f, depThroughPVf, wgt, compCount]
+  constructor
+  · intro h
+    simpa using h
+  · intro h
+    rw [h]
+    rfl
+
+/-- Validation instance: the unique depB2 coordinate of
+`comp left (comp right right)` vanishes at its zeros
+(it is the value itself). -/
+theorem depB2_comp_left_comp_right_right_maximal_zero
+    (z : Nat)
+    (hz : eVal (.comp .left (.comp .right .right)) z = 0) :
+    pathVal [false, false, true] z = 0 := by
+  have heq : pathVal [false, false, true] z
+      = eVal (.comp .left (.comp .right .right)) z := by
+    simp [eVal, pathVal]
+  rw [heq]
+  exact hz
+
+#print axioms depB2_comp_left_comp_right_right_eq
+#print axioms depB2_comp_left_comp_right_right_maximal_zero
+
 end SquaredBoundShadow
