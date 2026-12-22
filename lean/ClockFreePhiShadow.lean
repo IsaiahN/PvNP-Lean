@@ -8563,6 +8563,131 @@ theorem comp_env_not_le_phi_instance :
 #print axioms comp_env_not_le_phi_instance
 
 
+
+/-! ## PhiRec rep2 crossing discharge (loop_clockfreephi_10b)
+
+The PhiSubst `hPhiRecCrossRep` input (ff95841a: gadgetSq1 /
+gadgetSq0 crossing for the PhiRec component at the corrected
+representatives `k = m*m+2*m+10`, `k0 = m*m+2*m+9`, input
+`pair m m`) is DISCHARGED here for the banked PhiRec: the
+PhiRec value at precTower 4 dominates LB 4 m
+(PhiStep_precTower_ge), and LB 4 m exceeds the squared
+representatives by the LB 2/LB 3 chain below (LB 4 m is a
+4-fold pair tower in m).  This is a PhiRec-component crossing;
+it does not by itself give the min-form Phi crossing at rep2
+(the banked min-form crossing at rep1 `m*m+m+10` is already
+unconditional via sq1_cross), and it does not transfer through
+PhiAssembly (comparison obstructed, loop_10a). -/
+
+theorem sq_le_pair_sub (S : Nat) : (S - 1) * (S - 1) ≤ Nat.pair (S - 1) 0 := by
+  rw [pair_eq, if_neg (by omega)]
+  omega
+
+theorem LB2_ge_sq_sub_one : ∀ S, (S - 1) * (S - 1) ≤ LB 2 S := by
+  intro S
+  have hpair := sq_le_pair_sub S
+  show (S - 1) * (S - 1) ≤ (S + 1) + ((Nat.pair (S - 1) 0 + 1) + 1)
+  omega
+
+theorem LB3_ge : ∀ S, ((S - 1) * (S - 1) - 1) * ((S - 1) * (S - 1) - 1)
+    ≤ LB 3 S := by
+  intro S
+  have hpair : (S - 1) * (S - 1) ≤ Nat.pair (S - 1) 0 := sq_le_pair_sub S
+  have hbase : (S - 1) * (S - 1) - 1 ≤ Nat.pair (S - 1) 0 - 1 := by omega
+  have h2 := Nat.pow_le_pow_left hbase 2
+  rw [pow_two, pow_two] at h2
+  exact le_trans h2 (le_trans (LB2_ge_sq_sub_one (Nat.pair (S - 1) 0))
+    (Nat.le_add_left _ _))
+
+theorem LB4_gt_rep (m k : Nat) (hm : 4 ≤ m)
+    (hk : k ≤ ((m - 1) * (m - 1) + (m - 2)) ^ 2 - 1) :
+    k * k < LB 4 m := by
+  have hP : (m - 1) * (m - 1) + (m - 1) ≤ Nat.pair (m - 1) 0 := by
+    rw [pair_eq, if_neg (by omega)]
+    omega
+  have hbase : ((m - 1) * (m - 1) + (m - 2)) ^ 2 - 1
+      ≤ ((Nat.pair (m - 1) 0 - 1) * (Nat.pair (m - 1) 0 - 1) - 1) := by
+    have h1 : (m - 1) * (m - 1) + (m - 2) ≤ Nat.pair (m - 1) 0 - 1 := by
+      omega
+    have h2 : ((m - 1) * (m - 1) + (m - 2)) ^ 2
+        ≤ (Nat.pair (m - 1) 0 - 1) ^ 2 :=
+      Nat.pow_le_pow_left h1 2
+    have hsq : (Nat.pair (m - 1) 0 - 1) ^ 2
+        = (Nat.pair (m - 1) 0 - 1) * (Nat.pair (m - 1) 0 - 1) := by ring
+    omega
+  have hdef : LB 4 m = (m + 1) + LB 3 (Nat.pair (m - 1) 0) := rfl
+  have hle : k * k ≤ LB 3 (Nat.pair (m - 1) 0) := by
+    refine le_trans (Nat.mul_le_mul hk hk) ?_
+    have h2 := Nat.pow_le_pow_left hbase 2
+    rw [pow_two (((m - 1) * (m - 1) + (m - 2)) ^ 2 - 1),
+      pow_two ((Nat.pair (m - 1) 0 - 1) * (Nat.pair (m - 1) 0 - 1) - 1)] at h2
+    exact le_trans h2 (LB3_ge (Nat.pair (m - 1) 0))
+  omega
+
+theorem rep2_le_bound (m : Nat) (hm : 4 ≤ m) :
+    m * m + 2 * m + 10 ≤ ((m - 1) * (m - 1) + (m - 2)) ^ 2 - 1 := by
+  obtain ⟨t, rfl⟩ : ∃ t, m = t + 4 := ⟨m - 4, by omega⟩
+  show (t + 4) * (t + 4) + 2 * (t + 4) + 10
+    ≤ ((t + 3) * (t + 3) + (t + 2)) ^ 2 - 1
+  have h1 : t + 6 ≤ (t + 3) * (t + 3) + (t + 2) := by
+    have hexp : (t + 3) * (t + 3) + (t + 2) = t * t + 7 * t + 11 := by ring
+    omega
+  have h2 : (t + 6) ^ 2 ≤ ((t + 3) * (t + 3) + (t + 2)) ^ 2 :=
+    Nat.pow_le_pow_left h1 2
+  have hexp3 : (t + 6) ^ 2 = t * t + 12 * t + 36 := by ring
+  have hexp0 : (t + 4) * (t + 4) = t * t + 8 * t + 16 := by ring
+  omega
+
+theorem gadgetSq1_le_sq_of (k : Nat) (hk : 2 ≤ k) :
+    (k - 2) * (k - 1) / 2 + 1 ≤ k * k := by
+  obtain ⟨t, rfl⟩ : ∃ t, k = t + 2 := ⟨k - 2, by omega⟩
+  show (t + 2 - 2) * (t + 2 - 1) / 2 + 1 ≤ (t + 2) * (t + 2)
+  have hdiv : t * (t + 1) / 2 ≤ t * (t + 1) := Nat.div_le_self _ _
+  have hexp : (t + 2) * (t + 2) = t * (t + 1) + (3 * t + 4) := by ring
+  have he : t + 2 - 2 = t := by omega
+  have he2 : t + 2 - 1 = t + 1 := by omega
+  rw [he, he2]
+  omega
+
+theorem gadgetSq0_le_sq_of (k : Nat) (hk : 3 ≤ k) :
+    (k - 3) * (k - 2) / 2 + 1 ≤ k * k := by
+  obtain ⟨t, rfl⟩ : ∃ t, k = t + 3 := ⟨k - 3, by omega⟩
+  show (t + 3 - 3) * (t + 3 - 2) / 2 + 1 ≤ (t + 3) * (t + 3)
+  have hdiv : t * (t + 1) / 2 ≤ t * (t + 1) := Nat.div_le_self _ _
+  have hexp : (t + 3) * (t + 3) = t * (t + 1) + (5 * t + 9) := by ring
+  have he : t + 3 - 3 = t := by omega
+  have he2 : t + 3 - 2 = t + 1 := by omega
+  rw [he, he2]
+  omega
+
+theorem PhiRec_cross_rep2 (m : Nat) (hm : 4 ≤ m) :
+    (m * m + 2 * m + 10 - 2) * (m * m + 2 * m + 10 - 1) / 2 + 1
+        < PhiRec ((m * m + 2 * m + 10) * (m * m + 2 * m + 10))
+          (precTower 4) (Nat.pair m m)
+      ∧ (m * m + 2 * m + 9 - 3) * (m * m + 2 * m + 9 - 2) / 2 + 1
+        < PhiRec ((m * m + 2 * m + 9) * (m * m + 2 * m + 9))
+          (precTower 4) (Nat.pair m m) := by
+  have hPhiRec : ∀ k : Nat, 1 ≤ k →
+      LB 4 m ≤ PhiRec (k * k) (precTower 4) (Nat.pair m m) := by
+    intro k hk
+    rw [show k * k = (k * k - 1) + 1 from by
+      have hpos : 0 < k * k := Nat.mul_pos hk hk
+      omega, PhiRec_succ]
+    exact PhiStep_precTower_ge 4 _ _ m m (by omega)
+  have hbound1 : m * m + 2 * m + 10 ≤ ((m - 1) * (m - 1) + (m - 2)) ^ 2 - 1 :=
+    rep2_le_bound m hm
+  have hbound0 : m * m + 2 * m + 9 ≤ ((m - 1) * (m - 1) + (m - 2)) ^ 2 - 1 :=
+    le_trans (by omega) hbound1
+  exact ⟨lt_of_le_of_lt (gadgetSq1_le_sq_of _ (by omega))
+      (lt_of_lt_of_le (LB4_gt_rep m _ hm hbound1)
+        (hPhiRec _ (by omega))),
+    lt_of_le_of_lt (gadgetSq0_le_sq_of _ (by omega))
+      (lt_of_lt_of_le (LB4_gt_rep m _ hm hbound0)
+        (hPhiRec _ (by omega)))⟩
+
+#print axioms LB4_gt_rep
+#print axioms PhiRec_cross_rep2
+
 #print axioms eval_empty_le_PhiAssembly
 #print axioms tmCost_empty_le_PhiAssembly
 
