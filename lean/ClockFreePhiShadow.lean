@@ -8520,26 +8520,285 @@ the banked min-form Phi there is <= PhiRec = 25, so
 `PhiAssembly (.comp cf cg) <= Phi (.comp cf cg)` fails at
 C = 1 (PhiAssembly comp is PhiCompEnv by the loop_08 def). -/
 
+
+/-! ## Kernel helpers for CE replacement (loop_clockfreephi_14b)
+
+Exact square values for the PhiP/PhiRec prev chains at
+`.prec .query .query`, the prec-query evaluation at concrete
+guards, and the PhiAuxStep/Bnd bounds at the CE1 instance —
+all kernel, replacing the loop_10a `native-decide` proofs
+(statements unchanged). -/
+
+theorem EBSumOfC_const_val (c B : Nat) :
+    EBSumOfC (fun _ => c) B = (B + 1) * c := by
+  induction B with
+  | zero => simp [EBSumOfC]
+  | succ B ih =>
+    simp only [EBSumOfC]
+    rw [ih]
+    ring
+
+theorem PhiP_prec_query_query_sq : ∀ (j F a : Nat), j < F →
+    PhiP F (.prec .query .query) (Nat.pair a j) = (j + 1) ^ 2 := by
+  intro j
+  induction j with
+  | zero =>
+    intro F a hF
+    cases F with
+    | zero => omega
+    | succ F' =>
+      rw [PhiP_succ, PhiP_prec_eq]
+      simp [Nat.unpair_pair, PhiStepP]
+  | succ j ih =>
+    intro F a hF
+    cases F with
+    | zero => omega
+    | succ F' =>
+      have hprev := ih F' a (by omega)
+      have hcg : (fun j' => PhiStepP (PhiP F') F' .query
+          (Nat.pair a (Nat.pair j' (out0Val (.prec .query .query)
+            (Nat.pair a j') F')))) = fun _ => 1 :=
+        funext fun j' => rfl
+      have hcf : PhiStepP (PhiP F') F' .query a = 1 := rfl
+      rw [PhiP_succ, PhiP_prec_eq]
+      simp only [Nat.unpair_pair]
+      rw [if_neg (by omega : ¬ (j + 1 = 0)), hcf, hcg, EBSumOfC_const_val]
+      simp only [Nat.add_sub_cancel]
+      rw [hprev]
+      ring
+
+theorem PhiRec_prec_query_query_sq : ∀ (j F a : Nat), j < F →
+    PhiRec F (.prec .query .query) (Nat.pair a j) = (j + 1) ^ 2 := by
+  intro j
+  induction j with
+  | zero =>
+    intro F a hF
+    cases F with
+    | zero => omega
+    | succ F' =>
+      rw [PhiRec_succ, PhiStep_prec]
+      simp [Nat.unpair_pair, PhiStep]
+  | succ j ih =>
+    intro F a hF
+    cases F with
+    | zero => omega
+    | succ F' =>
+      have hprev := ih F' a (by omega)
+      have hcg : (fun j' => PhiStep (PhiRec F') F' .query
+          (Nat.pair a (Nat.pair j' (out0Val (.prec .query .query)
+            (Nat.pair a j') F')))) = fun _ => 1 :=
+        funext fun j' => rfl
+      have hcf : PhiStep (PhiRec F') F' .query a = 1 := rfl
+      rw [PhiRec_succ, PhiStep_prec]
+      simp only [Nat.unpair_pair]
+      rw [if_neg (by omega : ¬ (j + 1 = 0)), hcf, hcg, EBSumOfC_const_val]
+      simp only [Nat.add_sub_cancel]
+      rw [hprev]
+      ring
+
+theorem pair_succ_succ_eval : ∀ (F : Nat), 4 ≤ F →
+    OEvalnQ (fun _ => false) F (.pair .succ .succ) 3
+      = some (Nat.pair 4 4, 0) := by
+  intro F hF
+  obtain ⟨F', rfl⟩ : ∃ F', F = F' + 1 := ⟨F - 1, by omega⟩
+  simp [OEvalnQ, show 3 ≤ F' by omega]
+
+theorem prec_query_query_eval : ∀ (j F a : Nat),
+    (∀ j', j' ≤ j → Nat.pair a (Nat.pair (j' - 1) 0) + (j - j') + 1 ≤ F) →
+    OEvalnQ (fun _ => false) F (.prec .query .query) (Nat.pair a j)
+      = some (0, 2 * j + 1) := by
+  intro j
+  induction j with
+  | zero =>
+    intro F a H
+    have hF : 1 ≤ F := by have h0 := H 0 le_rfl; omega
+    obtain ⟨F', rfl⟩ : ∃ F', F = F' + 1 := ⟨F - 1, by omega⟩
+    have h0 := H 0 le_rfl
+    simp only [show (0 : Nat) - 1 = 0 from rfl, Nat.sub_self] at h0
+    have hpair : Nat.pair a (Nat.pair 0 0) ≤ F' := by omega
+    have haF : a ≤ F' := le_trans (le_fst_pair a _) hpair
+    have hf : OEvalnQ (fun _ => false) (F' + 1) .query a = some (0, 1) := by
+      simp [OEvalnQ, haF]
+    have htop : Nat.pair a 0 ≤ F' :=
+      le_trans (pair_mono_local le_rfl (Nat.zero_le _)) hpair
+    show OEvalnQ (fun _ => false) (F' + 1) (.prec .query .query)
+      (Nat.pair a 0) = some (0, 1)
+    simp [OEvalnQ, htop, hf]
+  | succ j ih =>
+    intro F a H
+    have hF : 1 ≤ F := by have hh := H (j + 1) le_rfl; omega
+    obtain ⟨F', rfl⟩ : ∃ F', F = F' + 1 := ⟨F - 1, by omega⟩
+    have htopj : Nat.pair a (Nat.pair j 0) ≤ F' := by
+      have hh := H (j + 1) le_rfl
+      simp only [Nat.add_sub_cancel, Nat.sub_self] at hh
+      omega
+    have htop : Nat.pair a (j + 1) ≤ F' := by
+      cases j with
+      | zero =>
+        show Nat.pair a 1 ≤ F'
+        have hh0 := H 0 (by omega)
+        simp only [show (0 : Nat) - 1 = 0 from rfl] at hh0
+        have h00 : Nat.pair (0 : Nat) 0 = 0 := by decide
+        rw [h00] at hh0
+        have hle : Nat.pair a 1 ≤ Nat.pair a 0 + 1 := by
+          rw [pair_eq, pair_eq]
+          split_ifs <;> omega
+        omega
+      | succ j =>
+        have hle1 : j + 2 ≤ Nat.pair (j + 1) 0 := by
+          rw [pair_eq, if_neg (Nat.not_lt_zero _)]
+          have hge : j + 1 ≤ (j + 1) * (j + 1) :=
+            Nat.le_mul_of_pos_right _ (by omega)
+          omega
+        exact le_trans (pair_mono_local le_rfl hle1) htopj
+    have hf : OEvalnQ (fun _ => false) (F' + 1) .query a = some (0, 1) := by
+      have haF : a ≤ F' := le_trans (le_fst_pair a _) htopj
+      simp [OEvalnQ, haF]
+    have hrec : OEvalnQ (fun _ => false) F' (.prec .query .query)
+        (Nat.pair a j) = some (0, 2 * j + 1) := by
+      refine ih F' a (fun j' hj' => ?_)
+      have hh := H j' (by omega)
+      omega
+    have hg : OEvalnQ (fun _ => false) (F' + 1) .query
+        (Nat.pair a (Nat.pair j 0)) = some (0, 1) := by
+      simp [OEvalnQ, htopj]
+    simp [OEvalnQ, htop, htopj, hf, hrec, hg] <;> ring
+
+theorem PhiAuxStep_prec_query_query_pair44_ge :
+    70 ≤ PhiAuxStep (PhiAux 148) 148 (.prec .query .query) (Nat.pair 4 4) := by
+  rw [PhiAuxStep_prec]
+  simp only [Nat.unpair_pair]
+  have hcf : PhiAuxStep (PhiAux 148) 148 .query 4 = 1 := rfl
+  have hcg : (fun j => EBSumOfC
+        (fun i => PhiAuxStep (PhiAux 148) 148 .query
+          (Nat.pair 4 (Nat.pair j i))) (Nat.sqrt 148))
+      = fun _ => (Nat.sqrt 148 + 1) * 1 := by
+    funext j
+    have hi : (fun i => PhiAuxStep (PhiAux 148) 148 .query
+          (Nat.pair 4 (Nat.pair j i))) = fun _ => 1 :=
+      funext fun i => rfl
+    rw [hi, EBSumOfC_const_val]
+  rw [hcf, hcg, EBSumOfC_const_val]
+  have hs : 12 ≤ Nat.sqrt 148 := Nat.le_sqrt.mpr (by norm_num)
+  omega
+
+theorem Bnd_prec_query_query_149_le :
+    Bnd (.prec .query .query) (148 + 1) ≤ 15 := by
+  have hcs : codeSize (.prec .query .query) = 3 := by decide
+  have hrR : rankR (.prec .query .query) = 0 := by decide
+  have hrP : rankP (.prec .query .query) = 1 := by decide
+  have hsqrt1 : Nat.sqrt (148 + 1) ≤ 12 := by
+    have h := Nat.sqrt_le' (148 + 1)
+    rw [pow_two] at h
+    by_contra hc
+    push_neg at hc
+    have hle : 13 * 13 ≤ Nat.sqrt (148 + 1) * Nat.sqrt (148 + 1) :=
+      Nat.mul_le_mul hc hc
+    omega
+  have hsqrt2 : Nat.sqrt 12 ≤ 3 := by
+    have h := Nat.sqrt_le' 12
+    rw [pow_two] at h
+    by_contra hc
+    push_neg at hc
+    have hle : 4 * 4 ≤ Nat.sqrt 12 * Nat.sqrt 12 := Nat.mul_le_mul hc hc
+    omega
+  have hbf : bfP (148 + 1) ≤ 5 := by
+    unfold bfP
+    have hle : Nat.sqrt (Nat.sqrt (148 + 1)) ≤ 3 :=
+      le_trans (Nat.sqrt_le_sqrt hsqrt1) hsqrt2
+    omega
+  unfold Bnd
+  rw [hcs, hrR, hrP]
+  simp only [pow_zero, pow_one, Nat.mul_one]
+  exact Nat.mul_le_mul le_rfl hbf
+
+theorem OEvalnQ_comp_of_eval : ∀ (F : Nat) (cf cg : OCode) (x y z q r : Nat),
+    x < F → OEvalnQ (fun _ => false) F cg x = some (y, q) →
+    OEvalnQ (fun _ => false) F cf y = some (z, r) →
+    OEvalnQ (fun _ => false) F (.comp cf cg) x = some (z, q + r) := by
+  intro F cf cg x y z q r hx hg hf
+  obtain ⟨G, rfl⟩ : ∃ G, F = G + 1 := ⟨F - 1, by omega⟩
+  simp [OEvalnQ, show x ≤ G by omega, hg, hf]
+
 theorem prec_cmp_CE1_success :
     OEvalnQ (fun _ => false) 149
       (.comp (.prec .query .query) (.pair .succ .succ)) 3
-      = some (0, 9) := by native_decide
+      = some (0, 9) := by
+  have hg := pair_succ_succ_eval 149 (by norm_num)
+  have hf : OEvalnQ (fun _ => false) 149 (.prec .query .query)
+      (Nat.pair 4 4) = some (0, 9) :=
+    prec_query_query_eval 4 149 4 (by
+      intro j' hj'
+      interval_cases j' <;> decide)
+  exact OEvalnQ_comp_of_eval 149 _ _ 3 _ 0 0 9 (by norm_num) hg hf
 
 theorem prec_cmp_CE1_not_le :
     ¬ PhiStepP (PhiP 148) 148
         (.comp (.prec .query .query) (.pair .succ .succ)) 3
       ≤ PhiAuxStep (PhiAux 148) 148
         (.comp (.prec .query .query) (.pair .succ .succ)) 3 := by
-  native_decide
+  intro h
+  have hcgP : PhiStepP (PhiP 148) 148 (.pair .succ .succ) 3 = 0 := rfl
+  have hout : out0Val (.pair .succ .succ) 3 (148 + 1) = Nat.pair 4 4 :=
+    (out0Val_spec _ _ _ _ _ (pair_succ_succ_eval (148 + 1) (by norm_num))).symm
+  have hP : PhiStepP (PhiP 148) 148
+        (.comp (.prec .query .query) (.pair .succ .succ)) 3 = 25 := by
+    rw [PhiStepP_comp, hcgP, hout]
+    have hh : PhiStepP (PhiP 148) 148 (.prec .query .query) (Nat.pair 4 4)
+        = (4 + 1) ^ 2 := by
+      have hhs := PhiP_succ 148 (.prec .query .query) (Nat.pair 4 4)
+      rw [← hhs]
+      exact PhiP_prec_query_query_sq 4 149 4 (by norm_num)
+    rw [hh]
+    norm_num
+  have hcgA : PhiAuxStep (PhiAux 148) 148 (.pair .succ .succ) 3 = 2 := rfl
+  have hA : PhiAuxStep (PhiAux 148) 148
+        (.comp (.prec .query .query) (.pair .succ .succ)) 3
+      = 2 + Bnd (.prec .query .query) (148 + 1) := by
+    rw [PhiAuxStep_comp, hcgA]
+    have hv : vBoundU (148 + 1) (.pair .succ .succ) 3 = 24 := by decide
+    rw [hv, min_eq_right (le_trans Bnd_prec_query_query_149_le
+      (le_trans (by norm_num)
+        (le_trans PhiAuxStep_prec_query_query_pair44_ge
+          (le_EBSumOfC (g := PhiAuxStep (PhiAux 148) 148 (.prec .query .query))
+            (B := 24) (z := Nat.pair 4 4) (by decide)))))]
+  have hB := Bnd_prec_query_query_149_le
+  omega
 
 theorem prec_cmp_CE2_success :
     OEvalnQ (fun _ => false) 3 (.prec .query .query) 2
-      = some (0, 1) := by native_decide
+      = some (0, 1) := by
+  have hf : OEvalnQ (fun _ => false) 3 .query 1 = some (0, 1) := by
+    simp [OEvalnQ]
+  have h2 : (2 : Nat) = Nat.pair 1 0 := by decide
+  rw [h2]
+  have htop : Nat.pair 1 0 ≤ 2 := by decide
+  simp [OEvalnQ, htop, hf]
 
 theorem prec_cmp_CE2_not_le :
     ¬ PhiAuxStep (PhiAux 2) 2 (.prec .query .query) 2
       ≤ PhiStepP (PhiP 2) 2 (.prec .query .query) 2 := by
-  native_decide
+  intro h
+  have hP : PhiStepP (PhiP 2) 2 (.prec .query .query) 2 = 1 := by
+    rw [show (2 : Nat) = Nat.pair 1 0 from by decide, PhiP_prec_eq]
+    simp [Nat.unpair_pair, PhiStepP]
+  have hA : 3 ≤ PhiAuxStep (PhiAux 2) 2 (.prec .query .query) 2 := by
+    show 3 ≤ PhiAuxStep (PhiAux 2) 2 (.prec .query .query) (Nat.pair 1 0)
+    rw [PhiAuxStep_prec]
+    simp only [Nat.unpair_pair]
+    have hq : PhiAuxStep (PhiAux 2) 2 .query 1 = 1 := rfl
+    have hcg : (fun j => EBSumOfC
+          (fun i => PhiAuxStep (PhiAux 2) 2 .query (Nat.pair 1 (Nat.pair j i)))
+          (Nat.sqrt 2)) = fun _ => (Nat.sqrt 2 + 1) * 1 := by
+      funext j
+      have hi : (fun i => PhiAuxStep (PhiAux 2) 2 .query
+            (Nat.pair 1 (Nat.pair j i))) = fun _ => 1 :=
+        funext fun i => rfl
+      rw [hi, EBSumOfC_const_val]
+    rw [hq, hcg, EBSumOfC_const_val]
+    have hs2 : 1 ≤ Nat.sqrt 2 := Nat.le_sqrt.mpr (by norm_num)
+    omega
+  omega
 
 theorem comp_env_not_le_phi_instance :
     ¬ PhiCompEnv 25 (.prec .query .query) (.pair .succ .succ) 3
@@ -8552,7 +8811,21 @@ theorem comp_env_not_le_phi_instance :
   have hPhi : Phi 25 (.comp (.prec .query .query) (.pair .succ .succ)) 3
       ≤ 25 := by
     refine le_trans (Phi_le_PhiRec 25 _ 3) ?_
-    native_decide
+    have hRec : PhiRec 25 (.comp (.prec .query .query) (.pair .succ .succ)) 3
+        = 25 := by
+      rw [PhiRec_succ, PhiStep_comp]
+      have hcg : PhiStep (PhiRec 24) 24 (.pair .succ .succ) 3 = 0 := rfl
+      have hout : out0Val (.pair .succ .succ) 3 (24 + 1) = Nat.pair 4 4 :=
+        (out0Val_spec _ _ _ _ _
+          (pair_succ_succ_eval (24 + 1) (by norm_num))).symm
+      have hh : PhiStep (PhiRec 24) 24 (.prec .query .query) (Nat.pair 4 4)
+          = (4 + 1) ^ 2 := by
+        have hhs := PhiRec_succ 24 (.prec .query .query) (Nat.pair 4 4)
+        rw [← hhs]
+        exact PhiRec_prec_query_query_sq 4 25 4 (by norm_num)
+      rw [hcg, hout, hh]
+      norm_num
+    exact le_of_eq hRec
   rw [hEnv] at h
   omega
 
