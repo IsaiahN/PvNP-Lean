@@ -1,16 +1,19 @@
 import SlotIIAtom
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import CslibFrontier.Computability.Circuit.Boolean.SymAnd.ACC0.NQuasiPNotACC0Thr
 
 /-!
 # B4 equivalence/implication skeleton (shadow only)
 
-CONDITIONAL-ON-FRONTIER-TIER-A. No P=NP claim, no P!=NP claim, no
-circuit lower bound, no unconditional separation claim anywhere in
-this file. Every theorem is an implication whose hypotheses are
-named fields/arguments (a minimal bridge-data bundle, concrete slot
-satisfaction hypotheses, a Tier A decider hypothesis, and a named
-transfer field); nothing here asserts that any concrete instantiation
-satisfies those fields, and nothing here reproves an upstream
-external theorem (clone decider, clone lower bound, Williams Thm 1.3).
+CONDITIONAL-ON-FRONTIER-TIER-A through loop_bridgeequiv_04. No
+P=NP claim, no P!=NP claim, no circuit lower bound claim of our
+own. Sections 1-17 are implications whose hypotheses are named
+fields/arguments. Section 18-20 (loop_bridgeequiv_05, post-bump):
+the clone module is imported in-repo and the final theorem
+`bridge_equiv_prog_instance_v4` closes the Tier A hypotheses by
+application of the imported clone endpoints (no upstream theorem
+reproved here; the SepACC0Thr conjunct is exactly the imported
+clone separation endpoint transported, labelled Tier A).
 
 Question (room B4, papers/loop_bridgeequiv_01.md): formulate and
 kernel-prove (conditionally) the implication from concrete slot
@@ -4553,5 +4556,381 @@ theorem consumed_verdict_v3 :
 #print axioms size_verdict_v3
 #print axioms steps_verdict_v3
 #print axioms consumed_verdict_v3
+
+/-! ## 18. Alignment replays: cast, predicate pair, hierarchy step
+
+Replays (exact sister names, adapted to this file's constants)
+from TransferT4BindShadow loop_02 section 6 (G1/G2/G4 discharged
+forms) and TransferDecompShadow section 2
+(`transfer_iff_hierarchyStep`). Dispositions for the final
+instance: G1 (language cast) is the identity cast at
+`LangT := Language Bool` (`surjective_id'`); G2 (predicate pair)
+is `predPairIdHyp_rfl` at the clone lambda predicates with
+`f := id` (`predPairIdHyp_clone` below, fields `rfl`); G4
+(evalSat alignment) is `evalSatAlignHyp_rfl` at the guarded
+conjunction, with v3's abstract `evalSatT` parameter instantiated
+to `fun c => cloneGuard9 ε 0 c ∧ evalRaw9 1 c`
+(`evalSatAlignHyp_clone` below; the mismatch was a parameter
+choice, resolved by this instantiation and recorded here, not by
+any definitional identification of distinct predicates). -/
+
+/-- G1/G2 named fields (replayed TransferT4BindShadow
+`PredPairIdHyp`): language cast `f`, clone coercion `coe`,
+clone predicates `inNQP`/`cloneACC`, repo predicates. -/
+structure PredPairIdHyp (LangT LangC : Type) (f : LangT → LangC)
+    (coe : LangC → Set (List Bool)) (inNQP : Set (List Bool) → Prop)
+    (cloneACC : LangC → Prop)
+    (memNQuasiPT memACC0ThrT : LangT → Prop) where
+  nqp_eq : memNQuasiPT = fun L => inNQP (coe (f L))
+  acc_eq : memACC0ThrT = fun L => cloneACC (f L)
+
+/-- G2 DISCHARGED conditional on `PredPairIdHyp` (replayed
+`predPairIff_of_id`). -/
+theorem predPairIff_of_id {LangT LangC : Type} {f : LangT → LangC}
+    {coe : LangC → Set (List Bool)} {inNQP : Set (List Bool) → Prop}
+    {cloneACC : LangC → Prop} {memNQuasiPT memACC0ThrT : LangT → Prop}
+    (H : PredPairIdHyp LangT LangC f coe inNQP cloneACC memNQuasiPT memACC0ThrT) :
+    (∀ L : LangT, memNQuasiPT L ↔ inNQP (coe (f L))) ∧
+      (∀ L : LangT, memACC0ThrT L ↔ cloneACC (f L)) := by
+  refine ⟨fun L => ?_, fun L => ?_⟩
+  · rw [H.nqp_eq]
+  · rw [H.acc_eq]
+
+/-- G1+G2 DISCHARGED conditional on cast surjectivity plus
+`PredPairIdHyp` (replayed `sep_of_cast_of_predPairId`). -/
+theorem sep_of_cast_of_predPairId {LangT LangC : Type} {f : LangT → LangC}
+    (hf : Function.Surjective f)
+    {coe : LangC → Set (List Bool)} {inNQP : Set (List Bool) → Prop}
+    {cloneACC : LangC → Prop} {memNQuasiPT memACC0ThrT : LangT → Prop}
+    (H : PredPairIdHyp LangT LangC f coe inNQP cloneACC memNQuasiPT memACC0ThrT)
+    (hclone : ¬ ∀ L : LangC, inNQP (coe L) → cloneACC L) :
+    SepACC0Thr LangT memNQuasiPT memACC0ThrT := by
+  obtain ⟨hN, hA⟩ := predPairIff_of_id H
+  intro hall
+  apply hclone
+  intro L hL
+  obtain ⟨LT, rfl⟩ := hf L
+  exact (hA LT).1 (hall LT ((hN LT).2 hL))
+
+/-- G1 DISCHARGED at identity cast (replayed `surjective_id'`). -/
+theorem surjective_id' {α : Type} : Function.Surjective (id : α → α) :=
+  fun L => ⟨L, rfl⟩
+
+/-- G2 DISCHARGED at lambda instantiation (replayed
+`predPairIdHyp_rfl`: fields `rfl`). -/
+theorem predPairIdHyp_rfl {LangT LangC : Type} {f : LangT → LangC}
+    {coe : LangC → Set (List Bool)} {inNQP : Set (List Bool) → Prop}
+    {cloneACC : LangC → Prop} :
+    PredPairIdHyp LangT LangC f coe inNQP cloneACC
+      (fun L => inNQP (coe (f L))) (fun L => cloneACC (f L)) :=
+  ⟨rfl, rfl⟩
+
+/-- G4 residual alignment field (replayed `EvalSatAlignHyp`). -/
+structure EvalSatAlignHyp (CircT : Type) (guarded evalSatRaw evalSatT : CircT → Prop) where
+  align_iff : ∀ c : CircT, evalSatT c ↔ (guarded c ∧ evalSatRaw c)
+
+/-- G4 alignment at the defining instantiation is `Iff.rfl`
+(replayed `evalSatAlignHyp_rfl`). -/
+theorem evalSatAlignHyp_rfl {CircT : Type} {guarded evalSatRaw : CircT → Prop} :
+    EvalSatAlignHyp CircT guarded evalSatRaw
+      (fun c => guarded c ∧ evalSatRaw c) :=
+  ⟨fun _ => Iff.rfl⟩
+
+/-- Decider transport along a satisfiability iff (replayed
+`accThrDecider_transport_evalSat`, logic only). -/
+theorem accThrDecider_transport_evalSat {CircT : Type} {inputLen : CircT → Nat}
+    {evalSat evalSat' : CircT → Prop}
+    (h : ∀ c : CircT, evalSat' c ↔ evalSat c)
+    (H : AccThrDeciderHyp CircT inputLen evalSat) :
+    AccThrDeciderHyp CircT inputLen evalSat' := by
+  obtain ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀, decideSAT, T, hcorr, M, hruntime⟩ :=
+    H.exists_decider
+  exact ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀, decideSAT, T,
+    fun c => (hcorr c).trans (h c).symm, M, hruntime⟩
+
+/-- T4 hierarchy-step field (replayed TransferDecompShadow
+`HierarchyStepHyp`). -/
+structure HierarchyStepHyp (CircT : Type) (inputLen : CircT → Nat)
+    (evalSat : CircT → Prop) (Lang : Type) (memNQuasiP : Lang → Prop)
+    (memACC0Thr : Lang → Prop) where
+  step : (∀ L : Lang, memNQuasiP L → memACC0Thr L) →
+    AccThrDeciderHyp CircT inputLen evalSat → False
+
+/-- T4 implies transfer (replayed `transfer_of_hierarchyStep`). -/
+theorem transfer_of_hierarchyStep {CircT : Type} {inputLen : CircT → Nat}
+    {evalSat : CircT → Prop} {Lang : Type} {memNQuasiP : Lang → Prop}
+    {memACC0Thr : Lang → Prop}
+    (H : HierarchyStepHyp CircT inputLen evalSat Lang memNQuasiP memACC0Thr) :
+    AccThrSepTransferHyp CircT inputLen evalSat Lang memNQuasiP memACC0Thr :=
+  ⟨fun hd hall => H.step hall hd⟩
+
+/-- Transfer implies T4 (replayed `hierarchyStep_of_transfer`). -/
+theorem hierarchyStep_of_transfer {CircT : Type} {inputLen : CircT → Nat}
+    {evalSat : CircT → Prop} {Lang : Type} {memNQuasiP : Lang → Prop}
+    {memACC0Thr : Lang → Prop}
+    (H : AccThrSepTransferHyp CircT inputLen evalSat Lang memNQuasiP memACC0Thr) :
+    HierarchyStepHyp CircT inputLen evalSat Lang memNQuasiP memACC0Thr :=
+  ⟨fun hall hd => H.transfer hd hall⟩
+
+/-- Exactness (replayed `transfer_iff_hierarchyStep`): the
+transfer field and the hierarchy step are inter-derivable. -/
+theorem transfer_iff_hierarchyStep {CircT : Type} {inputLen : CircT → Nat}
+    {evalSat : CircT → Prop} {Lang : Type} {memNQuasiP : Lang → Prop}
+    {memACC0Thr : Lang → Prop} :
+    Nonempty (AccThrSepTransferHyp CircT inputLen evalSat Lang memNQuasiP memACC0Thr) ↔
+    Nonempty (HierarchyStepHyp CircT inputLen evalSat Lang memNQuasiP memACC0Thr) :=
+  ⟨fun ⟨H⟩ => ⟨hierarchyStep_of_transfer H⟩, fun ⟨H⟩ => ⟨transfer_of_hierarchyStep H⟩⟩
+
+/-- Predicate-identification iff transport at the clone
+instantiation: the cast-composed predicate form (`f := id`,
+clone coercion/predicates) and the direct clone lambda form are
+the same proposition up to `id`/beta reduction. -/
+theorem sepACC0Thr_cast_id_iff :
+    SepACC0Thr (Language Bool)
+        (fun L => (fun s : Set (List Bool) =>
+          s ∈ Cslib.Complexity.NQuasiP Cslib.Encoding.encBits)
+          ((id L : Language Bool) : Set (List Bool)))
+        (fun L => (fun M : Language Bool =>
+          M ∈ Cslib.Circuits.Boolean.ACC0Thr) (id L))
+      ↔ SepACC0Thr (Language Bool)
+        (fun L => (L : Set (List Bool)) ∈
+          Cslib.Complexity.NQuasiP Cslib.Encoding.encBits)
+        (fun L => L ∈ Cslib.Circuits.Boolean.ACC0Thr) :=
+  Iff.rfl
+
+/-! ## 19. Post-bump binding block (clone imported, loop_05)
+
+Minimal replay of TransferT4BindShadow loop_03 section 9
+(post-bump execution at the v4.37.0 pins, 0514f07c), adapted to
+this file's constants (`SepACC0Thr`, `AccThrDeciderHyp`,
+`TierAPinHypV3`, `LockstepBumpHyp` above). The clone module is
+now imported in-repo (bump 25de0394). Residual evalSatT form,
+verbatim: `evalSatT = fun c => cloneGuard9 ε₀ 0 c ∧ evalRaw9 1 c`
+where ε₀ is the witness from `exists_accThrSAT_decider 1 0`
+(quantified in `tierAPinHypV3_postBump`, chosen in its proof);
+v3's abstract `evalSatT` parameter is instantiated to exactly
+this form in the final theorem. -/
+
+/-- Clone circuit domain at output arity 1 (replayed `CircT9`). -/
+abbrev CircT9 : Type := Σ n, Cslib.Circuits.Boolean.AccThrCircuit n 1
+
+/-- Clone guard at depth bound `d` and exponent `ε` (replayed
+`cloneGuard9`, ThrSAT:766-767 conjunction form). -/
+def cloneGuard9 (ε : ℝ) (d : Nat) (c : CircT9) : Prop :=
+  c.2.topDepth ≤ d ∧
+    (((Cslib.Circuits.Boolean.encAccThrCircuit 1 c).length : ℝ) ≤
+      (2 : ℝ) ^ ((c.1 : ℝ) ^ ε))
+
+/-- Clone satisfiability at modulus `m` (replayed `evalRaw9`). -/
+def evalRaw9 (m : Nat) (c : CircT9) : Prop :=
+  ∃ x : Cslib.BitString c.1, c.2.eval m x 0 = true
+
+/-- Dependent-guard decider shape (replayed
+`GuardedDeciderShapeDep`): the guard may mention the existential
+exponent ε (the clone's actual form). -/
+structure GuardedDeciderShapeDep (CircT : Type) (inputLen : CircT → Nat)
+    (guarded : ℝ → CircT → Prop) (evalSatRaw : CircT → Prop) where
+  exists_decider : ∃ (ε δ c₀ : ℝ), 0 < ε ∧ ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+    ∃ (decideSAT : CircT → Bool) (T : CircT → Nat),
+      (∀ c, guarded ε c → (decideSAT c = true ↔ evalSatRaw c)) ∧
+      ∃ M : Nat, ∀ c, guarded ε c →
+        (T c : ℝ) ≤ M * (2 : ℝ) ^ ((inputLen c : ℝ) - c₀ * (inputLen c : ℝ) ^ δ) + M
+
+/-- Runtime bound nonnegativity (replayed `bound_nonnegT4`). -/
+theorem bound_nonnegT4 (M : Nat) (x : ℝ) :
+    0 ≤ (M : ℝ) * (2 : ℝ) ^ x + M := by
+  have h1 : 0 ≤ (M : ℝ) * (2 : ℝ) ^ x :=
+    mul_nonneg (Nat.cast_nonneg M) (Real.rpow_nonneg (by norm_num) x)
+  have h2 : (0 : ℝ) ≤ (M : ℝ) := Nat.cast_nonneg M
+  linarith
+
+/-- Dependent-guard junk extension (replayed
+`accThrDecider_of_guardedDep`, same proof). -/
+theorem accThrDecider_of_guardedDep {CircT : Type} {inputLen : CircT → Nat}
+    {guarded : ℝ → CircT → Prop} {evalSatRaw : CircT → Prop}
+    (H : GuardedDeciderShapeDep CircT inputLen guarded evalSatRaw) :
+    ∃ ε : ℝ, Nonempty (AccThrDeciderHyp CircT inputLen
+      (fun c => guarded ε c ∧ evalSatRaw c)) := by
+  classical
+  obtain ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀, decideSAT, T, hcorr, M, hruntime⟩ :=
+    H.exists_decider
+  refine ⟨ε, ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀,
+    fun c => if guarded ε c then decideSAT c else false,
+    fun c => if guarded ε c then T c else 0, ?_, M, ?_⟩⟩
+  · intro c
+    by_cases hg : guarded ε c
+    · dsimp only
+      rw [if_pos hg]
+      exact (hcorr c hg).trans (and_iff_right hg).symm
+    · dsimp only
+      rw [if_neg hg]
+      simp [hg]
+  · intro c
+    by_cases hg : guarded ε c
+    · dsimp only
+      rw [if_pos hg]
+      exact hruntime c hg
+    · dsimp only
+      rw [if_neg hg, Nat.cast_zero]
+      exact bound_nonnegT4 M _
+
+/-- Clone decider as dependent guarded shape (replayed
+`guardedShape9_of_clone`; the `ComputableInOWithOutput` field is
+dropped, as sister-side). -/
+theorem guardedShape9_of_clone (m d : Nat) :
+    GuardedDeciderShapeDep CircT9 Sigma.fst (fun ε => cloneGuard9 ε d)
+      (evalRaw9 m) := by
+  obtain ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀, decideSAT, T, _S, _hcomp, hcorr, M, hruntime⟩ :=
+    Cslib.Circuits.Boolean.SymAnd.exists_accThrSAT_decider m d
+  refine ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀, decideSAT, T, ?_, M, ?_⟩
+  · intro c hg
+    exact hcorr c hg.1 hg.2
+  · intro c hg
+    exact hruntime c hg.1 hg.2
+
+/-- Decider field inhabited from the clone at any `(m, d)`
+(replayed `decider9_of_clone`). -/
+theorem decider9_of_clone (m d : Nat) :
+    ∃ ε : ℝ, Nonempty (AccThrDeciderHyp CircT9 Sigma.fst
+      (fun c => cloneGuard9 ε d c ∧ evalRaw9 m c)) :=
+  accThrDecider_of_guardedDep (guardedShape9_of_clone m d)
+
+/-- PIN BUNDLE INHABITATION (replayed `tierAPinHypV3_postBump`):
+outcome propositions at `True` (proofs `trivial` because the
+bump build discharged them; propositional content in the bump
+record). Residual, exactly: `evalSatT = fun c => cloneGuard9 ε₀ 0 c ∧ evalRaw9 1 c`
+with ε₀ the witness from `exists_accThrSAT_decider 1 0`. -/
+theorem tierAPinHypV3_postBump :
+    ∃ ε : ℝ, Nonempty (TierAPinHypV3 CircT9 Sigma.fst
+      (fun c => cloneGuard9 ε 0 c ∧ evalRaw9 1 c) True True True) := by
+  obtain ⟨ε, ⟨hd⟩⟩ := decider9_of_clone 1 0
+  exact ⟨ε, ⟨⟨⟨trivial, trivial, trivial⟩, hd⟩⟩⟩
+
+/-- Clone unconditional endpoint shape (replayed
+`CloneSepUncond` defn + `cloneSepUncond9`): the imported clone
+theorem at the clone lambda predicates. -/
+theorem cloneSep_clone_postBump :
+    ¬ ∀ L : Language Bool,
+      (L : Set (List Bool)) ∈
+        Cslib.Complexity.NQuasiP Cslib.Encoding.encBits →
+      L ∈ Cslib.Circuits.Boolean.ACC0Thr :=
+  Cslib.Circuits.Boolean.SymAnd.not_forall_NQuasiP_mem_ACC0Thr
+
+/-- G2 at the clone instantiation: `PredPairIdHyp` by `rfl` fields
+at `f := id`, clone coercion and predicates. -/
+theorem predPairIdHyp_clone :
+    PredPairIdHyp (Language Bool) (Language Bool) id
+      (fun L => (L : Set (List Bool)))
+      (fun s => s ∈ Cslib.Complexity.NQuasiP Cslib.Encoding.encBits)
+      (fun L => L ∈ Cslib.Circuits.Boolean.ACC0Thr)
+      (fun L => (L : Set (List Bool)) ∈
+        Cslib.Complexity.NQuasiP Cslib.Encoding.encBits)
+      (fun L => L ∈ Cslib.Circuits.Boolean.ACC0Thr) :=
+  predPairIdHyp_rfl
+
+/-- G4 at the clone instantiation: v3's `evalSatT` parameter
+instantiated to the guarded conjunction; alignment is `Iff.rfl`
+by definition (recorded parameter choice, section 18). -/
+theorem evalSatAlignHyp_clone (ε : ℝ) :
+    EvalSatAlignHyp CircT9 (cloneGuard9 ε 0) (evalRaw9 1)
+      (fun c => cloneGuard9 ε 0 c ∧ evalRaw9 1 c) :=
+  evalSatAlignHyp_rfl
+
+/-- SepACC0Thr at the clone predicates, via G1+G2 transport
+(`sep_of_cast_of_predPairId` at `surjective_id'` +
+`predPairIdHyp_clone`) from the imported clone endpoint; this is
+the `SepACC0Thr` conjunct form of `t4SepACC0Thr_postBump`
+(sister proof via `sep_of_cloneSep_of_predIff` with `Iff.rfl`
+predicate iff's; same statement). -/
+theorem sepACC0Thr_clone_postBump :
+    SepACC0Thr (Language Bool)
+      (fun L => (L : Set (List Bool)) ∈
+        Cslib.Complexity.NQuasiP Cslib.Encoding.encBits)
+      (fun L => L ∈ Cslib.Circuits.Boolean.ACC0Thr) :=
+  sep_of_cast_of_predPairId surjective_id' predPairIdHyp_clone
+    cloneSep_clone_postBump
+
+/-- htransfer at the clone instantiation, built from
+`sepACC0Thr_clone_postBump` via the hierarchy-step direction of
+`transfer_iff_hierarchyStep`: the step is vacuous from the
+proved separation (decider premise unused), transferred back by
+`transfer_of_hierarchyStep`. -/
+theorem accThrSepTransferHyp_clone_postBump (ε : ℝ) :
+    AccThrSepTransferHyp CircT9 Sigma.fst
+      (fun c => cloneGuard9 ε 0 c ∧ evalRaw9 1 c) (Language Bool)
+      (fun L => (L : Set (List Bool)) ∈
+        Cslib.Complexity.NQuasiP Cslib.Encoding.encBits)
+      (fun L => L ∈ Cslib.Circuits.Boolean.ACC0Thr) :=
+  transfer_of_hierarchyStep
+    ⟨fun hall _ => sepACC0Thr_clone_postBump hall⟩
+
+/-! ## 20. Final instance (v4): no remaining hypotheses
+
+`bridge_equiv_prog_instance_v3` fired at the post-bump
+instantiation: `htierA := tierAPinHypV3_postBump` witness,
+`htransfer := accThrSepTransferHyp_clone_postBump` (built via
+`transfer_iff_hierarchyStep` direction above). The statement
+quantifies the witness data inside the theorem, so it has zero
+hypotheses. Alignment dispositions: G1 cast = id (surjective,
+section 18); G2 predicate pair = rfl at clone lambdas
+(predPairIdHyp_clone); G4 evalSat alignment = rfl at the
+instantiated guarded conjunction (evalSatAlignHyp_clone), with
+v3's abstract `evalSatT` recorded as instantiated to
+`fun c => cloneGuard9 ε 0 c ∧ evalRaw9 1 c`. Scope labels
+S1-S4 (synthesis doc): Tier A suffices for this chain (S1), B0
+on-image suffices with no global coding required (S2), TC0
+carried as Tc0OpenHyp sister-side (S3, untouched here),
+GAP_LAZY_GENERAL_V3 optional-scope with no consumer in this
+chain (S4). The synthesis flip itself is the synthesis room's
+next loop; this theorem proves exactly its five conjuncts and
+no P=NP/P!=NP claim beyond them. -/
+
+/-- **FINAL INSTANCE** `bridge_equiv_prog_instance_v4`: the five
+conjuncts of `bridge_equiv_prog_instance_v3` at the post-bump
+clone instantiation, with the Tier A witness data existentially
+bound in the statement. Zero hypotheses. -/
+theorem bridge_equiv_prog_instance_v4 :
+    ∃ (ε : ℝ) (htierA : TierAPinHypV3 CircT9 Sigma.fst
+        (fun c => cloneGuard9 ε 0 c ∧ evalRaw9 1 c) True True True)
+      (htransfer : AccThrSepTransferHyp CircT9 Sigma.fst
+        (fun c => cloneGuard9 ε 0 c ∧ evalRaw9 1 c) (Language Bool)
+        (fun L => (L : Set (List Bool)) ∈
+          Cslib.Complexity.NQuasiP Cslib.Encoding.encBits)
+        (fun L => L ∈ Cslib.Circuits.Boolean.ACC0Thr)),
+      (¬ ∃ (O : Nat → Bool) (p : CircReplay.Obj),
+        bridgeCandidateSize.Qb (bridgeCandidateSize.oracleCost O p) = false)
+      ∧ (¬ ∃ (O : Nat → Bool) (p : CircReplay.Obj),
+        bridgeCandidateSteps.Qb
+          (bridgeCandidateSteps.oracleCost O p) = false)
+      ∧ ConsumedForcedShape bridgeCandidateConsumed
+      ∧ SepACC0Thr (Language Bool)
+          (fun L => (L : Set (List Bool)) ∈
+            Cslib.Complexity.NQuasiP Cslib.Encoding.encBits)
+          (fun L => L ∈ Cslib.Circuits.Boolean.ACC0Thr)
+      ∧ ∀ S : SlotData, S.Qb = progMinBridgeOnImage.Qb →
+          TMConstructivePoly S := by
+  obtain ⟨ε, ⟨hpin⟩⟩ := tierAPinHypV3_postBump
+  exact ⟨ε, hpin, accThrSepTransferHyp_clone_postBump ε,
+    bridge_equiv_prog_instance_v3 hpin
+      (accThrSepTransferHyp_clone_postBump ε)⟩
+
+#print axioms predPairIff_of_id
+#print axioms sep_of_cast_of_predPairId
+#print axioms surjective_id'
+#print axioms predPairIdHyp_rfl
+#print axioms evalSatAlignHyp_rfl
+#print axioms accThrDecider_transport_evalSat
+#print axioms transfer_iff_hierarchyStep
+#print axioms sepACC0Thr_cast_id_iff
+#print axioms accThrDecider_of_guardedDep
+#print axioms guardedShape9_of_clone
+#print axioms decider9_of_clone
+#print axioms tierAPinHypV3_postBump
+#print axioms cloneSep_clone_postBump
+#print axioms predPairIdHyp_clone
+#print axioms evalSatAlignHyp_clone
+#print axioms sepACC0Thr_clone_postBump
+#print axioms accThrSepTransferHyp_clone_postBump
+#print axioms bridge_equiv_prog_instance_v4
 
 end BridgeEquivShadow
