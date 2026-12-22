@@ -13012,3 +13012,348 @@ theorem ΨU3m2_zero_le_phi3form : ∀ (c : OCode) (x : Nat), x ≤ 2 →
     exact le_trans (ihf x hx)
       (Φ3form_mono_size (by simp only [codeSize]; omega))
 
+theorem ΨU3m2_le_phi3form_aux : ∀ F, ∀ i, i ≤ F → ∀ (c : OCode) (x : Nat),
+    x ≤ F + 2 → ΨU3m2 c i x ≤ Φ3form (F + 1) c := by
+  intro F
+  induction F with
+  | zero =>
+    intro i hi c x hx
+    have hi0 : i = 0 := by omega
+    subst hi0
+    exact ΨU3m2_zero_le_phi3form c x hx
+  | succ F ihF =>
+    intro i hi c
+    induction c generalizing i with
+    | zero =>
+      intro x _
+      exact Nat.zero_le _
+    | succ =>
+      intro x _
+      exact Nat.zero_le _
+    | left =>
+      intro x _
+      exact Nat.zero_le _
+    | right =>
+      intro x _
+      exact Nat.zero_le _
+    | query =>
+      intro x _
+      show (1 : Nat) ≤ Φ3form (F + 2) .query
+      unfold Φ3form
+      simp only [codeSize]
+      exact Nat.one_le_iff_ne_zero.mpr (by positivity)
+    | pair cf cg ihf ihg =>
+      intro x hx
+      rw [ΨU3m2_pair_eq]
+      exact le_trans (Nat.add_le_add
+        (le_trans (ihf (i := i) (by omega) x hx) (Φ3form_mono (show F + 1 + 1 ≤ F + 2 by omega) cf))
+        (le_trans (ihg (i := i) (by omega) x hx) (Φ3form_mono (show F + 1 + 1 ≤ F + 2 by omega) cg)))
+        (Φ3form_pair_add_le (F + 2) cf cg)
+    | comp cf cg ihf ihg =>
+      intro x hx
+      rw [ΨU3m2_comp_eq]
+      have hswap : Φ3form (F + 2) cg + Φ3form (F + 2) cf
+          ≤ Φ3form (F + 2) (.comp cf cg) := by
+        rw [Nat.add_comm (Φ3form (F + 2) cg) (Φ3form (F + 2) cf)]
+        exact Φ3form_comp_add_le (F + 2) cf cg
+      refine le_trans (Nat.add_le_add
+        (le_trans (ihg (i := i) (by omega) x hx) (Φ3form_mono (show F + 1 + 1 ≤ F + 2 by omega) cg))
+        (le_trans (ihf (i := i) (by omega) _
+          (by have hh := Nat.min_le_right (out0Val cg x i) i; omega))
+          (Φ3form_mono (show F + 1 + 1 ≤ F + 2 by omega) cf))) hswap
+    | prec cf cg ihf ihg =>
+      intro x hx
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      have hsqrtF2 : Nat.sqrt (F + 3) ≤ F + 2 := by
+        by_contra hc
+        push_neg at hc
+        have h1 : (F + 3) * (F + 3)
+            ≤ Nat.sqrt (F + 3) * Nat.sqrt (F + 3) := Nat.mul_le_mul hc hc
+        have h2 : Nat.sqrt (F + 3) * Nat.sqrt (F + 3) ≤ F + 3 :=
+          Nat.sqrt_le _
+        nlinarith [Nat.zero_le (F * F)]
+      have haF : a ≤ F + 2 := by
+        have hh := fst_unpair_le_sqrt_local (Nat.pair a m)
+        rw [Nat.unpair_pair] at hh
+        exact le_trans hh (le_trans (Nat.sqrt_le_sqrt hx) hsqrtF2)
+      have hmF : m ≤ F + 2 := by
+        have hh := snd_unpair_le_sqrt_local (Nat.pair a m)
+        rw [Nat.unpair_pair] at hh
+        exact le_trans hh (le_trans (Nat.sqrt_le_sqrt hx) hsqrtF2)
+      have hK : ∀ mm, mm ≤ F + 2 →
+          ΨU3m2 (.prec cf cg) i (Nat.pair a mm)
+            ≤ (mm + 1) * ((mm + 1) * Φ3form (F + 2) cf
+              + mm * Φ3form (F + 2) cg) := by
+        intro mm
+        induction mm with
+        | zero =>
+          intro _
+          rw [ΨU3m2_prec_snd0]
+          have h1 : ΨU3m2 cf i a ≤ Φ3form (F + 2) cf :=
+            le_trans (ihf (i := i) (by omega) a (by omega))
+              (Φ3form_mono (show F + 1 + 1 ≤ F + 2 by omega) cf)
+          simpa using h1
+        | succ mm ihmm =>
+          intro hm
+          have hun1 : (Nat.pair a (mm + 1)).unpair.1 = a := by
+            rw [Nat.unpair_pair]
+          have hun2 : (Nat.pair a (mm + 1)).unpair.2 = mm + 1 := by
+            rw [Nat.unpair_pair]
+          rw [ΨU3m2_prec_eq, hun1, hun2, if_neg (by omega)]
+          have hcf1 : ΨU3m2 cf i a ≤ Φ3form (F + 2) cf :=
+            le_trans (ihf (i := i) (by omega) a (by omega))
+              (Φ3form_mono (show F + 1 + 1 ≤ F + 2 by omega) cf)
+          have hsum : EBSumOfC (fun j => ΨU3m2 cg i
+                (min (Nat.pair a (Nat.pair j
+                  (out0Val (.prec cf cg) (Nat.pair a j) i))) i)) (mm + 1 - 1)
+              ≤ (mm + 1) * Φ3form (F + 2) cg := by
+            have h1 := EBSumOfC_le (g := fun j => ΨU3m2 cg i
+                (min (Nat.pair a (Nat.pair j
+                  (out0Val (.prec cf cg) (Nat.pair a j) i))) i))
+              (B := mm + 1 - 1) (M := Φ3form (F + 2) cg)
+              (fun j _ => le_trans (ihg (i := i) (by omega) _
+                (by have hh := Nat.min_le_right (Nat.pair a (Nat.pair j (out0Val (.prec cf cg) (Nat.pair a j) i))) i; omega))
+                (Φ3form_mono (show F + 1 + 1 ≤ F + 2 by omega) cg))
+            have h2 : mm + 1 - 1 + 1 = mm + 1 := by omega
+            rwa [h2] at h1
+          have hprev : ΨU3m2 (.prec cf cg) i (Nat.pair a mm)
+              ≤ (mm + 1) * ((mm + 1) * Φ3form (F + 2) cf
+                + mm * Φ3form (F + 2) cg) :=
+            ihmm (by omega)
+          have hprev' : ΨU3m2 (.prec cf cg) i (Nat.pair a (mm + 1 - 1))
+              ≤ (mm + 1) * ((mm + 1) * Φ3form (F + 2) cf
+                + mm * Φ3form (F + 2) cg) := by
+            rw [show mm + 1 - 1 = mm by omega]
+            exact hprev
+          calc (mm + 1 + 1) * ΨU3m2 cf i a
+                + EBSumOfC (fun j => ΨU3m2 cg i
+                    (min (Nat.pair a (Nat.pair j
+                      (out0Val (.prec cf cg) (Nat.pair a j) i))) i)) (mm + 1 - 1)
+                + ΨU3m2 (.prec cf cg) i (Nat.pair a (mm + 1 - 1))
+              ≤ (mm + 1 + 1) * Φ3form (F + 2) cf + (mm + 1) * Φ3form (F + 2) cg
+                + (mm + 1) * ((mm + 1) * Φ3form (F + 2) cf
+                  + mm * Φ3form (F + 2) cg) :=
+                Nat.add_le_add
+                  (Nat.add_le_add (Nat.mul_le_mul_left _ hcf1) hsum) hprev'
+            _ ≤ (mm + 1 + 1) * ((mm + 1 + 1) * Φ3form (F + 2) cf
+                + (mm + 1) * Φ3form (F + 2) cg) := by
+                have hprev2 : (mm + 1) * ((mm + 1) * Φ3form (F + 2) cf
+                      + mm * Φ3form (F + 2) cg)
+                    ≤ (mm + 1) * ((mm + 1 + 1) * Φ3form (F + 2) cf
+                      + (mm + 1) * Φ3form (F + 2) cg) :=
+                  Nat.mul_le_mul_left _
+                    (Nat.add_le_add
+                      (Nat.mul_le_mul (by omega) le_rfl)
+                      (Nat.mul_le_mul (by omega) le_rfl))
+                calc (mm + 1 + 1) * Φ3form (F + 2) cf + (mm + 1) * Φ3form (F + 2) cg
+                      + (mm + 1) * ((mm + 1) * Φ3form (F + 2) cf
+                        + mm * Φ3form (F + 2) cg)
+                    ≤ (mm + 1 + 1) * Φ3form (F + 2) cf + (mm + 1) * Φ3form (F + 2) cg
+                      + (mm + 1) * ((mm + 1 + 1) * Φ3form (F + 2) cf
+                        + (mm + 1) * Φ3form (F + 2) cg) :=
+                      Nat.add_le_add_left hprev2 _
+                  _ = (mm + 1 + 1) * ((mm + 1 + 1) * Φ3form (F + 2) cf
+                      + (mm + 1) * Φ3form (F + 2) cg) := by ring
+      have hbound := hK m hmF
+      have hP1cf : Φ3form (F + 2) cf ≤ codeSize (.prec cf cg)
+          * ((F + 2) + 2) ^ (2 * codeSize (.prec cf cg))
+          * ((F + 2) + 1) ^ (codeSize (.prec cf cg))
+          * (Nat.sqrt (F + 2) + 2) ^ (codeSize (.prec cf cg)) := by
+        unfold Φ3form
+        refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul ?_ ?_) ?_) ?_
+        · simp only [codeSize]; omega
+        · exact Nat.pow_le_pow_right (by omega) (by simp only [codeSize]; omega)
+        · exact Nat.pow_le_pow_right (by omega) (by simp only [codeSize]; omega)
+        · exact Nat.pow_le_pow_right (by omega) (by simp only [codeSize]; omega)
+      have hP1cg : Φ3form (F + 2) cg ≤ codeSize (.prec cf cg)
+          * ((F + 2) + 2) ^ (2 * codeSize (.prec cf cg))
+          * ((F + 2) + 1) ^ (codeSize (.prec cf cg))
+          * (Nat.sqrt (F + 2) + 2) ^ (codeSize (.prec cf cg)) := by
+        unfold Φ3form
+        refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul ?_ ?_) ?_) ?_
+        · simp only [codeSize]; omega
+        · exact Nat.pow_le_pow_right (by omega) (by simp only [codeSize]; omega)
+        · exact Nat.pow_le_pow_right (by omega) (by simp only [codeSize]; omega)
+        · exact Nat.pow_le_pow_right (by omega) (by simp only [codeSize]; omega)
+      refine le_trans hbound ?_
+      calc (m + 1) * ((m + 1) * Φ3form (F + 2) cf + m * Φ3form (F + 2) cg)
+          ≤ (m + 1) * ((m + 1) * (codeSize (.prec cf cg)
+              * ((F + 2) + 2) ^ (2 * codeSize (.prec cf cg))
+              * ((F + 2) + 1) ^ (codeSize (.prec cf cg))
+              * (Nat.sqrt (F + 2) + 2) ^ (codeSize (.prec cf cg)))
+            + m * (codeSize (.prec cf cg)
+              * ((F + 2) + 2) ^ (2 * codeSize (.prec cf cg))
+              * ((F + 2) + 1) ^ (codeSize (.prec cf cg))
+              * (Nat.sqrt (F + 2) + 2) ^ (codeSize (.prec cf cg)))) :=
+            Nat.mul_le_mul_left _
+              (Nat.add_le_add (Nat.mul_le_mul_left _ hP1cf)
+                (Nat.mul_le_mul_left _ hP1cg))
+        _ = ((m + 1) * (2 * m + 1)) * (codeSize (.prec cf cg)
+            * ((F + 2) + 2) ^ (2 * codeSize (.prec cf cg))
+            * ((F + 2) + 1) ^ (codeSize (.prec cf cg))
+            * (Nat.sqrt (F + 2) + 2) ^ (codeSize (.prec cf cg))) := by ring
+        _ ≤ ((F + 4) * (F + 3) * (Nat.sqrt (F + 2) + 2)) * (codeSize (.prec cf cg)
+            * ((F + 2) + 2) ^ (2 * codeSize (.prec cf cg))
+            * ((F + 2) + 1) ^ (codeSize (.prec cf cg))
+            * (Nat.sqrt (F + 2) + 2) ^ (codeSize (.prec cf cg))) :=
+            Nat.mul_le_mul_right _ (le_trans (coeff_le_phi3 F m (by omega))
+              (Nat.mul_le_mul (Nat.mul_le_mul (by omega) (by omega))
+                (by have hs := Nat.sqrt_le_sqrt (show F + 1 ≤ F + 2 by omega); omega)))
+        _ = Φ3form (F + 2) (.prec cf cg) := by
+            unfold Φ3form
+            simp only [codeSize]
+            rw [pow_succ, pow_succ, pow_succ]
+            ring
+    | rfind' cf ihf =>
+      intro x hx
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      have hun1 : (Nat.pair a m).unpair.1 = a := by rw [Nat.unpair_pair]
+      have hun2 : (Nat.pair a m).unpair.2 = m := by rw [Nat.unpair_pair]
+      rw [ΨU3m2_rfind_eq, hun1, hun2]
+      have hterm : ∀ j, j ≤ stopIdx cf (Nat.pair a m) i →
+          ΨU3m2 cf i (Nat.pair a (m + j)) ≤ Φ3form (F + 2) cf := by
+        intro j hj
+        cases hev : OEvalnQ (fun _ => false) i (.rfind' cf) (Nat.pair a m) with
+        | none =>
+          have hs0 : stopIdx cf (Nat.pair a m) i = 0 := by
+            simp [stopIdx, hev]
+          have hj0 : j = 0 := by omega
+          subst hj0
+          exact le_trans (ihf (i := i) (by omega) _ hx)
+            (Φ3form_mono (show F + 1 + 1 ≤ F + 2 by omega) cf)
+        | some p =>
+          obtain ⟨y, q⟩ := p
+          have hmy : m ≤ y :=
+            ((query_bound_aux (fun _ => false) i).2.2 cf a m y q hev).1
+          have hstop : stopIdx cf (Nat.pair a m) i = y - m := by
+            have hh := stopIdx_of_eval cf (Nat.pair a m) y q i hev
+            rwa [hun2] at hh
+          have hlt := rfind_step_inputs_lt i cf a m y q hev (m + j)
+            (by omega) (by omega)
+          exact le_trans (ihf (i := i) (by omega) _ (by omega))
+            (Φ3form_mono (show F + 1 + 1 ≤ F + 2 by omega) cf)
+      refine le_trans (EBSumOfC_le hterm) ?_
+      have hP1 : Φ3form (F + 2) cf ≤ codeSize (.rfind' cf)
+          * ((F + 2) + 2) ^ (2 * codeSize (.rfind' cf))
+          * ((F + 2) + 1) ^ (codeSize (.rfind' cf))
+          * (Nat.sqrt (F + 2) + 2) ^ (codeSize (.rfind' cf)) := by
+        unfold Φ3form
+        refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul ?_ ?_) ?_) ?_
+        · simp only [codeSize]; omega
+        · exact Nat.pow_le_pow_right (by omega) (by simp only [codeSize]; omega)
+        · exact Nat.pow_le_pow_right (by omega) (by simp only [codeSize]; omega)
+        · exact Nat.pow_le_pow_right (by omega) (by simp only [codeSize]; omega)
+      calc (stopIdx cf (Nat.pair a m) i + 1) * Φ3form (F + 2) cf
+          ≤ (F + 4) * (codeSize (.rfind' cf)
+              * ((F + 2) + 2) ^ (2 * codeSize (.rfind' cf))
+              * ((F + 2) + 1) ^ (codeSize (.rfind' cf))
+              * (Nat.sqrt (F + 2) + 2) ^ (codeSize (.rfind' cf))) :=
+            Nat.mul_le_mul (by
+              have hh := stopIdx_le_sqrt_rfind cf (Nat.pair a m) i
+              have hs := Nat.sqrt_le_self i
+              omega) hP1
+        _ ≤ ((F + 4) * (F + 3) * (Nat.sqrt (F + 2) + 2)) * (codeSize (.rfind' cf)
+              * ((F + 2) + 2) ^ (2 * codeSize (.rfind' cf))
+              * ((F + 2) + 1) ^ (codeSize (.rfind' cf))
+              * (Nat.sqrt (F + 2) + 2) ^ (codeSize (.rfind' cf))) :=
+            Nat.mul_le_mul_right _ (by
+              calc (F + 4) ≤ (F + 4) * (F + 3) :=
+                    Nat.le_mul_of_pos_right _ (by omega)
+                _ ≤ ((F + 4) * (F + 3)) * (Nat.sqrt (F + 2) + 2) :=
+                    Nat.le_mul_of_pos_right _ (by omega))
+        _ = Φ3form (F + 2) (.rfind' cf) := by
+            unfold Φ3form
+            simp only [codeSize]
+            rw [pow_succ, pow_succ, pow_succ]
+            ring
+
+theorem ΨU3m2_le_phi3form (c : OCode) (F x : Nat) (hx : x ≤ F) :
+    ΨU3m2 c F x ≤ Φ3form (F + 1) c :=
+  ΨU3m2_le_phi3form_aux F F (Nat.le_refl F) c x (by omega)
+
+/-- Max-prefix wrapper around ΨU3m2: fuel-monotone
+by construction. -/
+def ΨU3m2m : Nat → OCode → Nat → Nat
+  | 0, c, x => ΨU3m2 c 0 x
+  | F + 1, c, x => max (ΨU3m2 c (F + 1) x) (ΨU3m2m F c x)
+
+theorem ΨU3m2m_succ (F : Nat) (c : OCode) (x : Nat) :
+    ΨU3m2m (F + 1) c x = max (ΨU3m2 c (F + 1) x) (ΨU3m2m F c x) := rfl
+
+theorem ΨU3m2m_mono_succ : ∀ (F : Nat) (c : OCode) (x : Nat),
+    ΨU3m2m F c x ≤ ΨU3m2m (F + 1) c x := by
+  intro F c x
+  rw [ΨU3m2m_succ]
+  exact Nat.le_max_right _ _
+
+theorem ΨU3m2m_mono_le {F F' : Nat} (h : F ≤ F') (c : OCode) (x : Nat) :
+    ΨU3m2m F c x ≤ ΨU3m2m F' c x := by
+  induction F', h using Nat.le_induction with
+  | base => exact le_rfl
+  | succ m _ ih => exact le_trans ih (ΨU3m2m_mono_succ m c x)
+
+theorem ΨU3m2m_le_of_all : ∀ (F B : Nat) (c : OCode) (x : Nat),
+    (∀ i, i ≤ F → ΨU3m2 c i x ≤ B) → ΨU3m2m F c x ≤ B := by
+  intro F
+  induction F with
+  | zero =>
+    intro B c x hB
+    exact hB 0 (Nat.le_refl 0)
+  | succ F ihF =>
+    intro B c x hB
+    rw [ΨU3m2m_succ]
+    refine Nat.max_le.mpr ⟨hB (F + 1) (Nat.le_refl (F + 1)), ?_⟩
+    exact ihF B c x (fun i hi => hB i (by omega))
+
+theorem ΨU3m2m_le_phi3form : ∀ (F : Nat) (c : OCode) (x : Nat), x ≤ F + 2 →
+    ΨU3m2m F c x ≤ Φ3form (F + 1) c := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x hx
+    exact ΨU3m2_zero_le_phi3form c x hx
+  | succ F ihF =>
+    intro c x hx
+    rw [ΨU3m2m_succ]
+    refine Nat.max_le.mpr ⟨?_, ?_⟩
+    · exact ΨU3m2_le_phi3form_aux (F + 1) (F + 1) (Nat.le_refl _) c x hx
+    · exact ΨU3m2m_le_of_all F (Φ3form (F + 2) c) c x
+        (fun i hi => ΨU3m2_le_phi3form_aux (F + 1) i (by omega) c x hx)
+
+theorem ΨU3m2m_Kbound (c : OCode) (F x : Nat) (hc : codeSize c ≤ F) (hx : x ≤ F) :
+    ΨU3m2m F c x ≤ (F + 1) * ((F + 1) + 2) ^ (2 * (F + 1) + 1)
+      * ((F + 1) + 1) ^ ((F + 1) + 1) * (Nat.sqrt (F + 1) + 2) ^ ((F + 1) + 1) := by
+  refine le_trans (ΨU3m2m_le_phi3form F c x (by omega)) ?_
+  unfold Φ3form
+  refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul ?_ ?_) ?_) ?_
+  · omega
+  · exact Nat.pow_le_pow_right (by omega) (by omega)
+  · exact Nat.pow_le_pow_right (by omega) (by omega)
+  · exact Nat.pow_le_pow_right (by omega) (by omega)
+
+theorem altQ_lt_Phi3m2_bound : ∀ d, 1 ≤ d →
+    altQ d < (3 * d + 5) * ((3 * d + 5) + 2) ^ (2 * (3 * d + 5) + 1)
+      * ((3 * d + 5) + 1) ^ ((3 * d + 5) + 1)
+      * (Nat.sqrt (3 * d + 5) + 2) ^ ((3 * d + 5) + 1) := by
+  intro d hd
+  refine lt_of_lt_of_le (altQ_lt_Phi3bound d hd) ?_
+  refine Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul ?_ ?_) ?_) ?_
+  · omega
+  · refine le_trans (Nat.pow_le_pow_left (show (3 * d + 4) + 2 ≤ (3 * d + 5) + 2 by omega) (2 * (3 * d + 4) + 1)) ?_
+    exact Nat.pow_le_pow_right (show (1 : Nat) ≤ (3 * d + 5) + 2 by omega) (show 2 * (3 * d + 4) + 1 ≤ 2 * (3 * d + 5) + 1 by omega)
+  · refine le_trans (Nat.pow_le_pow_left (show (3 * d + 4) + 1 ≤ (3 * d + 5) + 1 by omega) ((3 * d + 4) + 1)) ?_
+    exact Nat.pow_le_pow_right (show (1 : Nat) ≤ (3 * d + 5) + 1 by omega) (show (3 * d + 4) + 1 ≤ (3 * d + 5) + 1 by omega)
+  · refine le_trans (Nat.pow_le_pow_left (show Nat.sqrt (3 * d + 4) + 2 ≤ Nat.sqrt (3 * d + 5) + 2 by have hs := Nat.sqrt_le_sqrt (show 3 * d + 4 ≤ 3 * d + 5 by omega); omega) ((3 * d + 4) + 1)) ?_
+    exact Nat.pow_le_pow_right (show (1 : Nat) ≤ Nat.sqrt (3 * d + 5) + 2 by omega) (show (3 * d + 4) + 1 ≤ (3 * d + 5) + 1 by omega)
+
+
+#print axioms ΨU3m2_le_phi3form_aux
+#print axioms ΨU3m2_le_phi3form
+#print axioms ΨU3m2m_mono_le
+#print axioms ΨU3m2m_le_phi3form
+#print axioms ΨU3m2m_Kbound
+#print axioms altQ_lt_Phi3m2_bound
+
+end BothCollapseShadow
