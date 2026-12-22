@@ -20333,9 +20333,433 @@ theorem Ψv5_rfindPrecChain_lt : ∀ t : Nat,
   have h2 := altQ_ge_pow3 (4 * t + 4)
   omega
 
-/-! ## Env5 clock arithmetic part 1 (loop_collapse_28)
+def nestedRfind : Nat → OCode → OCode
+  | 0, c => c
+  | δ + 1, c => .rfind' (nestedRfind δ c)
 
-ZOOM: visited-envelope stratum with joint invariant
+theorem codeSize_nestedRfind : ∀ (δ : Nat) (c : OCode),
+    codeSize (nestedRfind δ c) = δ + codeSize c := by
+  intro δ
+  induction δ with
+  | zero => intro c; simp [nestedRfind]
+  | succ δ ih =>
+    intro c
+    show codeSize (.rfind' (nestedRfind δ c)) = δ + 1 + codeSize c
+    simp only [codeSize, ih]
+    omega
+
+theorem nestedRfind_eval_zero : ∀ (δ F : Nat), 1 ≤ F →
+    ∃ q, OEvalnQ (fun _ => false) F (nestedRfind δ (precChain 1)) 0
+      = some (0, q) := by
+  intro δ
+  induction δ with
+  | zero =>
+    intro F hF
+    exact ⟨1, precChain_eval_pair0 1 F hF⟩
+  | succ δ ih =>
+    intro F hF
+    obtain ⟨F', rfl⟩ : ∃ F', F = F' + 1 := ⟨F - 1, by omega⟩
+    obtain ⟨q, hq⟩ := ih (F' + 1) (by omega)
+    refine ⟨q, ?_⟩
+    have hun0 : (0 : Nat).unpair = (0, 0) := by
+      have h00 : Nat.pair 0 0 = 0 := by rw [pair_eq_local]; norm_num
+      rw [← h00]
+      exact Nat.unpair_pair 0 0
+    show OEvalnQ (fun _ => false) (F' + 1)
+        (.rfind' (nestedRfind δ (precChain 1))) 0 = some (0, q)
+    have h00 : Nat.pair 0 0 = 0 := by rw [pair_eq_local]; norm_num
+    simp [OEvalnQ, hun0, h00, hq]
+
+theorem Ψv5_nestedRfind_le_one : ∀ (F δ : Nat),
+    Ψv5 F (nestedRfind δ (precChain 1)) 0 ≤ 1 := by
+  intro F δ
+  induction δ generalizing F with
+  | zero =>
+    show Ψv5 F (precChain 1) 0 ≤ 1
+    rw [Ψv5_precChain_eq]
+    exact Ψv4_precChain_zero_le 1 F
+  | succ δ ih =>
+    cases F with
+    | zero => exact Nat.zero_le _
+    | succ F =>
+      have hun0 : (0 : Nat).unpair = (0, 0) := by
+        have h00 : Nat.pair 0 0 = 0 := by rw [pair_eq_local]; norm_num
+        rw [← h00]
+        exact Nat.unpair_pair 0 0
+      have hstop : stopIdx (nestedRfind δ (precChain 1)) 0 (F + 1) = 0 := by
+        obtain ⟨q, hq⟩ := nestedRfind_eval_zero (δ + 1) (F + 1) (by omega)
+        have hh := stopIdx_of_eval (nestedRfind δ (precChain 1)) 0 0 q (F + 1) hq
+        rwa [hun0] at hh
+      show Ψv5 (F + 1) (.rfind' (nestedRfind δ (precChain 1))) 0 ≤ 1
+      rw [Ψv5_rfind_eq, hstop]
+      show Ψv5aux (Ψv5 F) (F + 1) (codeSize (nestedRfind δ (precChain 1)))
+          (nestedRfind δ (precChain 1))
+          (Nat.pair (0 : Nat).unpair.1 ((0 : Nat).unpair.2 + 0)) ≤ 1
+      simp only [hun0]
+      rw [Ψv5aux_eq F _ _ _ (Nat.le_refl _)]
+      exact ih (F + 1)
+
+theorem Env5aux_nestedRfind_ge : ∀ (prevE : OCode → Nat → Nat → Nat)
+    (F d δ B m : Nat), δ + 3 ≤ d →
+    (Nat.sqrt F + 1) ^ δ
+      ≤ Env5aux prevE F d (nestedRfind δ (precChain 1)) B m := by
+  intro prevE F d δ
+  induction δ generalizing d with
+  | zero =>
+    intro B m _
+    obtain ⟨d'', rfl⟩ : ∃ k, d = k + 3 := ⟨d - 3, by omega⟩
+    show (Nat.sqrt F + 1) ^ 0
+      ≤ (m + 1) * (Env5aux prevE F (d'' + 2) .query
+            (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+          + Env5aux prevE F (d'' + 2) .query
+            (F - 1) (Nat.sqrt (F - 1)))
+        + EBSumOfC (fun j => prevE (.prec .query .query) B j) (m - 1)
+    have hq1 : Env5aux prevE F (d'' + 2) .query
+        (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B)) = 1 := rfl
+    have hq2 : Env5aux prevE F (d'' + 2) .query
+        (F - 1) (Nat.sqrt (F - 1)) = 1 := rfl
+    rw [hq1, hq2, pow_zero]
+    omega
+  | succ δ ih =>
+    intro B m hd
+    obtain ⟨d'', rfl⟩ : ∃ k, d = k + 1 := ⟨d - 1, by omega⟩
+    show (Nat.sqrt F + 1) ^ (δ + 1)
+      ≤ (Nat.sqrt F + 1)
+        * Env5aux prevE F d'' (nestedRfind δ (precChain 1))
+          ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2) (m + Nat.sqrt F)
+    rw [pow_succ']
+    exact Nat.mul_le_mul_left _ (ih _ _ _ (by omega))
+
+theorem Env5_nestedRfind_ge : ∀ (F δ B m : Nat), 1 ≤ F →
+    (Nat.sqrt (F - 1) + 1) ^ δ
+      ≤ Env5 F (nestedRfind δ (precChain 1)) B m := by
+  intro F δ B m hF
+  obtain ⟨F', rfl⟩ : ∃ k, F = k + 1 := ⟨F - 1, by omega⟩
+  show (Nat.sqrt (F' + 1 - 1) + 1) ^ δ
+    ≤ Env5aux (fun c B m => Env5 F' c B m) (F' + 1)
+      (codeSize (nestedRfind δ (precChain 1)))
+      (nestedRfind δ (precChain 1)) B m
+  refine le_trans ?_
+    (Env5aux_nestedRfind_ge _ (F' + 1)
+      (codeSize (nestedRfind δ (precChain 1))) δ B m ?_)
+  · exact Nat.pow_le_pow_left (by
+      rw [show F' + 1 - 1 = F' by omega]
+      have hh := Nat.sqrt_le_sqrt (by omega : F' ≤ F' + 1)
+      omega) δ
+  · rw [codeSize_nestedRfind]
+    have hh : codeSize (precChain 1) = 3 := by
+      have h1 := codeSize_precChain 1
+      omega
+    omega
+
+theorem Env5_nestedRfind_clock_ge : ∀ d : Nat, 2 ≤ d →
+    altQ d ≤ Env5 (3 * d + 4) (nestedRfind (3 * d + 1) (precChain 1)) 0 0 := by
+  intro d hd
+  have hδ := Env5_nestedRfind_ge (3 * d + 4) (3 * d + 1) 0 0 (by omega)
+  have hsqrt : (3 : Nat) ≤ Nat.sqrt (3 * d + 4 - 1) :=
+    Nat.le_sqrt.mpr (by omega)
+  have hlt : altQ d < Env5 (3 * d + 4) (nestedRfind (3 * d + 1) (precChain 1))
+      0 0 := by
+    calc altQ d < 3 ^ (d + 1) := altQ_lt_pow3_succ _
+      _ ≤ 4 ^ (d + 1) := Nat.pow_le_pow_left (by norm_num) _
+      _ ≤ 4 ^ (3 * d + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
+      _ ≤ (Nat.sqrt (3 * d + 4 - 1) + 1) ^ (3 * d + 1) :=
+          Nat.pow_le_pow_left (by omega) _
+      _ ≤ Env5 (3 * d + 4) (nestedRfind (3 * d + 1) (precChain 1)) 0 0 := hδ
+  exact le_of_lt hlt
+
+theorem Ψv5_nestedRfind_clock_lt : ∀ d : Nat, 2 ≤ d →
+    Ψv5 (3 * d + 4) (nestedRfind (3 * d + 1) (precChain 1)) 0 < altQ d
+    ∧ clockProd (nestedRfind (3 * d + 1) (precChain 1), 0) = 3 * d + 4 := by
+  intro d hd
+  have hle := Ψv5_nestedRfind_le_one (3 * d + 4) (3 * d + 1)
+  have h9 : (9 : Nat) ≤ 3 ^ d := by
+    calc (9 : Nat) = 3 ^ 2 := by norm_num
+      _ ≤ 3 ^ d := Nat.pow_le_pow_right (by norm_num) hd
+  have h2 := altQ_ge_pow3 d
+  have hclock : clockProd (nestedRfind (3 * d + 1) (precChain 1), 0)
+      = 3 * d + 4 := by
+    show codeSize (nestedRfind (3 * d + 1) (precChain 1)) * (0 + 1) = 3 * d + 4
+    rw [codeSize_nestedRfind]
+    have hh : codeSize (precChain 1) = 3 := by
+      have h1 := codeSize_precChain 1
+      omega
+    omega
+  exact ⟨by omega, hclock⟩
+
+def EnvBase (F B : Nat) : Nat :=
+  (B + F + 2) * (Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F)
+
+def EnvX (F B : Nat) : Nat :=
+  4 * EnvBase F B * (F + 2) * (B + F + 2)
+
+def EnvY (F B : Nat) : Nat :=
+  EnvX F B * (Nat.sqrt F + 1)
+
+theorem EnvBase_pos : ∀ F B : Nat, 0 < EnvBase F B := by
+  intro F B
+  unfold EnvBase
+  positivity
+
+theorem EnvBase_ge_pow : ∀ F B : Nat, 2 ^ (Nat.sqrt B + F) ≤ EnvBase F B := by
+  intro F B
+  unfold EnvBase
+  exact Nat.le_mul_of_pos_left _ (by positivity)
+
+theorem EnvBase_ge_mid : ∀ F B : Nat,
+    Nat.sqrt B + Nat.sqrt F + 1 ≤ EnvBase F B := by
+  intro F B
+  unfold EnvBase
+  refine le_trans (Nat.le_mul_of_pos_left _ (by omega : 0 < B + F + 2)) ?_
+  exact Nat.le_mul_of_pos_right _ (Nat.pow_pos (by norm_num))
+
+theorem EnvBase_ge_lin : ∀ F B : Nat, B + F + 2 ≤ EnvBase F B := by
+  intro F B
+  unfold EnvBase
+  refine le_trans (Nat.le_mul_of_pos_right _
+    (by omega : (0 : Nat) < Nat.sqrt B + Nat.sqrt F + 1)) ?_
+  exact Nat.le_mul_of_pos_right _ (Nat.pow_pos (by norm_num))
+
+theorem EnvBase_mono : ∀ {F1 F2 B1 B2 : Nat}, F1 ≤ F2 → B1 ≤ B2 →
+    EnvBase F1 B1 ≤ EnvBase F2 B2 := by
+  intro F1 F2 B1 B2 hF hB
+  unfold EnvBase
+  refine Nat.mul_le_mul (Nat.mul_le_mul (by omega) ?_) ?_
+  · have h1 := Nat.sqrt_le_sqrt hB
+    have h2 := Nat.sqrt_le_sqrt hF
+    omega
+  · exact Nat.pow_le_pow_right (by norm_num) (by
+      have h1 := Nat.sqrt_le_sqrt hB
+      omega)
+
+theorem EnvX_ge_base : ∀ F B : Nat, EnvBase F B ≤ EnvX F B := by
+  intro F B
+  unfold EnvX
+  calc EnvBase F B ≤ 4 * EnvBase F B :=
+        Nat.le_mul_of_pos_left _ (by norm_num)
+    _ ≤ (4 * EnvBase F B) * (F + 2) :=
+        Nat.le_mul_of_pos_right _ (by omega)
+    _ ≤ ((4 * EnvBase F B) * (F + 2)) * (B + F + 2) :=
+        Nat.le_mul_of_pos_right _ (by omega)
+
+theorem EnvX_ge_four : ∀ F B : Nat, 4 ≤ EnvX F B := by
+  intro F B
+  unfold EnvX
+  have h1 : (1 : Nat) ≤ EnvBase F B := EnvBase_pos F B
+  calc (4 : Nat) ≤ 4 * EnvBase F B := by
+        conv_lhs => rw [← mul_one 4]
+        exact Nat.mul_le_mul_left 4 h1
+    _ ≤ (4 * EnvBase F B) * (F + 2) :=
+        Nat.le_mul_of_pos_right _ (by omega)
+    _ ≤ ((4 * EnvBase F B) * (F + 2)) * (B + F + 2) :=
+        Nat.le_mul_of_pos_right _ (by omega)
+
+theorem EnvY_ge_X : ∀ F B : Nat, EnvX F B ≤ EnvY F B := by
+  intro F B
+  unfold EnvY
+  exact Nat.le_mul_of_pos_right _ (by omega)
+
+theorem EnvY_ge_four : ∀ F B : Nat, 4 ≤ EnvY F B :=
+  fun F B => le_trans (EnvX_ge_four F B) (EnvY_ge_X F B)
+
+theorem EnvY_ge_base : ∀ F B : Nat, EnvBase F B ≤ EnvY F B :=
+  fun F B => le_trans (EnvX_ge_base F B) (EnvY_ge_X F B)
+
+theorem EnvY_mono : ∀ {F1 F2 B1 B2 : Nat}, F1 ≤ F2 → B1 ≤ B2 →
+    EnvY F1 B1 ≤ EnvY F2 B2 := by
+  intro F1 F2 B1 B2 hF hB
+  unfold EnvY EnvX
+  refine Nat.mul_le_mul ?_ ?_
+  · refine Nat.mul_le_mul ?_ ?_
+    · exact Nat.mul_le_mul (Nat.mul_le_mul le_rfl
+        (EnvBase_mono hF hB)) (by omega)
+    · omega
+  · have hh := Nat.sqrt_le_sqrt hF
+    omega
+
+theorem sqrt_sq_le : ∀ (S B : Nat), B ≤ S * S → Nat.sqrt B ≤ S := by
+  intro S B hB
+  by_contra h
+  have h1 : S < Nat.sqrt B := Nat.lt_of_not_le h
+  have h2 : (S + 1) * (S + 1) ≤ Nat.sqrt B * Nat.sqrt B :=
+    Nat.mul_le_mul h1 h1
+  have h3 := Nat.sqrt_le B
+  have hexp : (S + 1) * (S + 1) = S * S + (2 * S + 1) := by ring
+  omega
+
+theorem sqrt_add_le : ∀ B F : Nat,
+    Nat.sqrt (B + F) ≤ Nat.sqrt B + Nat.sqrt F + 1 := by
+  intro B F
+  apply sqrt_sq_le
+  have hB : B < (Nat.sqrt B + 1) * (Nat.sqrt B + 1) := by
+    by_contra h
+    have hle : Nat.sqrt B + 1 ≤ Nat.sqrt B :=
+      Nat.le_sqrt.mpr (by omega)
+    omega
+  have hF : F < (Nat.sqrt F + 1) * (Nat.sqrt F + 1) := by
+    by_contra h
+    have hle : Nat.sqrt F + 1 ≤ Nat.sqrt F :=
+      Nat.le_sqrt.mpr (by omega)
+    omega
+  have hexp : (Nat.sqrt B + Nat.sqrt F + 1) * (Nat.sqrt B + Nat.sqrt F + 1) + 1
+      = (Nat.sqrt B + 1) * (Nat.sqrt B + 1)
+        + (Nat.sqrt F + 1) * (Nat.sqrt F + 1)
+        + 2 * Nat.sqrt B * Nat.sqrt F := by ring
+  omega
+
+theorem EnvY_ge_sqrtBF : ∀ F B : Nat, Nat.sqrt B + F + 1 ≤ EnvY F B := by
+  intro F B
+  have hpow : Nat.sqrt B + F + 1 ≤ 2 ^ (Nat.sqrt B + F) := by
+    have hh : Nat.sqrt B + F < 2 ^ (Nat.sqrt B + F) := Nat.lt_two_pow_self
+    omega
+  have hstep : Nat.sqrt B + F + 1
+      ≤ (Nat.sqrt B + Nat.sqrt F + 1) * (F + 2) := by
+    have e : (Nat.sqrt B + Nat.sqrt F + 1) * (F + 2)
+        = Nat.sqrt B * F + Nat.sqrt F * F + 2 * Nat.sqrt B
+          + 2 * Nat.sqrt F + F + 2 := by ring
+    have hFF : Nat.sqrt F ≤ Nat.sqrt F * F ∨ F = 0 := by
+      by_cases hF0 : F = 0
+      · exact Or.inr hF0
+      · exact Or.inl (Nat.le_mul_of_pos_right _ (by omega))
+    omega
+  refine le_trans hstep ?_
+  calc (Nat.sqrt B + Nat.sqrt F + 1) * (F + 2)
+      ≤ EnvBase F B * (F + 2) :=
+        Nat.mul_le_mul_right _ (EnvBase_ge_mid F B)
+    _ ≤ EnvX F B := by
+        unfold EnvX
+        calc EnvBase F B * (F + 2) ≤ (4 * EnvBase F B) * (F + 2) :=
+              Nat.mul_le_mul_right _
+                (Nat.le_mul_of_pos_left _ (by norm_num))
+          _ ≤ ((4 * EnvBase F B) * (F + 2)) * (B + F + 2) :=
+              Nat.le_mul_of_pos_right _ (by omega : (0 : Nat) < B + F + 2)
+    _ ≤ EnvY F B := EnvY_ge_X F B
+
+theorem EnvY_ge_Fm : ∀ F B m : Nat, m ≤ Nat.sqrt B + F → F + m + 1 ≤ EnvY F B := by
+  intro F B m hm
+  have hsqrtB : Nat.sqrt B ≤ B := Nat.sqrt_le_self B
+  have h1 : F + m + 1 ≤ 2 * (B + F + 2) := by omega
+  refine le_trans h1 ?_
+  calc 2 * (B + F + 2) ≤ 4 * (B + F + 2) :=
+        Nat.mul_le_mul_right _ (by norm_num)
+    _ ≤ (4 * EnvBase F B) * (F + 2) * (B + F + 2) := by
+        calc (4 : Nat) * (B + F + 2) ≤ (4 * EnvBase F B) * (B + F + 2) := by
+              have hbase : (1 : Nat) ≤ EnvBase F B := EnvBase_pos F B
+              exact Nat.mul_le_mul_right _ (by omega)
+          _ ≤ ((4 * EnvBase F B) * (F + 2)) * (B + F + 2) :=
+              Nat.mul_le_mul_right _
+                (Nat.le_mul_of_pos_right _ (by omega : (0 : Nat) < F + 2))
+    _ ≤ EnvY F B := by
+        unfold EnvY EnvX
+        exact Nat.le_mul_of_pos_right _ (by omega)
+
+theorem EnvY_reset_comp : ∀ F B : Nat, EnvY F (F - 1) ≤ EnvY F B ^ 8 := by
+  intro F B
+  have h4 : (4 : Nat) ≤ EnvY F B := EnvY_ge_four F B
+  have hA : (F - 1) + F + 2 ≤ EnvY F B := by
+    have hsqrtB : Nat.sqrt B ≤ B := Nat.sqrt_le_self B
+    have h1 : (F - 1) + F + 2 ≤ 2 * (B + F + 2) := by omega
+    refine le_trans h1 ?_
+    calc 2 * (B + F + 2) ≤ 4 * (B + F + 2) :=
+          Nat.mul_le_mul_right _ (by norm_num)
+      _ ≤ EnvY F B := by
+          unfold EnvY EnvX
+          calc 4 * (B + F + 2) ≤ (4 * EnvBase F B) * (B + F + 2) := by
+                have hbase : (1 : Nat) ≤ EnvBase F B := EnvBase_pos F B
+                exact Nat.mul_le_mul_right _ (by omega)
+            _ ≤ ((4 * EnvBase F B) * (F + 2)) * (B + F + 2) :=
+                Nat.mul_le_mul_right _
+                  (Nat.le_mul_of_pos_right _ (by omega : (0 : Nat) < F + 2))
+            _ ≤ (((4 * EnvBase F B) * (F + 2)) * (B + F + 2))
+                * (Nat.sqrt F + 1) :=
+                Nat.le_mul_of_pos_right _ (by omega)
+  have hBfac : Nat.sqrt (F - 1) + Nat.sqrt F + 1 ≤ EnvY F B := by
+    have h1 : Nat.sqrt (F - 1) ≤ Nat.sqrt B + Nat.sqrt F + 1 := by
+      refine le_trans (Nat.sqrt_le_sqrt (by omega : F - 1 ≤ B + F)) ?_
+      exact sqrt_add_le B F
+    have h2 : 2 * (Nat.sqrt B + Nat.sqrt F + 1) ≤ EnvY F B := by
+      calc 2 * (Nat.sqrt B + Nat.sqrt F + 1)
+          ≤ 4 * (Nat.sqrt B + Nat.sqrt F + 1) :=
+            Nat.mul_le_mul_right _ (by norm_num)
+        _ ≤ 4 * EnvBase F B := Nat.mul_le_mul_left 4 (EnvBase_ge_mid F B)
+        _ ≤ EnvY F B := by
+            unfold EnvY EnvX
+            calc (4 : Nat) * EnvBase F B
+                ≤ ((4 * EnvBase F B) * (F + 2)) * (B + F + 2) := by
+                  refine le_trans
+                    (Nat.le_mul_of_pos_right _ (by omega : (0 : Nat) < F + 2)) ?_
+                  exact Nat.le_mul_of_pos_right _ (by omega : (0 : Nat) < B + F + 2)
+              _ ≤ (((4 * EnvBase F B) * (F + 2)) * (B + F + 2))
+                  * (Nat.sqrt F + 1) :=
+                  Nat.le_mul_of_pos_right _ (by omega)
+    omega
+  have hC : 2 ^ (Nat.sqrt (F - 1) + F) ≤ EnvY F B ^ 2 := by
+    have h1 : Nat.sqrt (F - 1) ≤ Nat.sqrt B + Nat.sqrt F + 1 := by
+      refine le_trans (Nat.sqrt_le_sqrt (by omega : F - 1 ≤ B + F)) ?_
+      exact sqrt_add_le B F
+    have h2 : (2 : Nat) ^ (Nat.sqrt B + F) ≤ EnvBase F B := EnvBase_ge_pow F B
+    have h3 : (2 : Nat) ^ (Nat.sqrt F + 1) ≤ EnvBase F B := by
+      have hh := Nat.sqrt_le_self F
+      calc (2 : Nat) ^ (Nat.sqrt F + 1)
+          ≤ 2 ^ (Nat.sqrt B + F + 1) :=
+            Nat.pow_le_pow_right (by norm_num) (by omega)
+        _ = 2 * 2 ^ (Nat.sqrt B + F) := by rw [pow_succ']
+        _ ≤ (B + F + 2) * (Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F) := by
+            refine Nat.mul_le_mul_right _ ?_
+            calc (2 : Nat) ≤ 2 * 1 := by norm_num
+              _ ≤ (B + F + 2) * (Nat.sqrt B + Nat.sqrt F + 1) :=
+                  Nat.mul_le_mul (by omega) (by omega)
+        _ = EnvBase F B := rfl
+    calc 2 ^ (Nat.sqrt (F - 1) + F)
+        ≤ 2 ^ (Nat.sqrt B + F) * 2 ^ (Nat.sqrt F + 1) := by
+          rw [← pow_add]
+          exact Nat.pow_le_pow_right (by norm_num) (by omega)
+      _ ≤ EnvBase F B * EnvBase F B := Nat.mul_le_mul h2 h3
+      _ ≤ EnvY F B * EnvY F B :=
+          Nat.mul_le_mul (EnvY_ge_base F B) (EnvY_ge_base F B)
+      _ = EnvY F B ^ 2 := by rw [pow_two]
+  have hEnvBase : EnvBase F (F - 1) ≤ EnvY F B ^ 4 := by
+    unfold EnvBase
+    calc ((F - 1) + F + 2) * (Nat.sqrt (F - 1) + Nat.sqrt F + 1)
+          * 2 ^ (Nat.sqrt (F - 1) + F)
+        ≤ (EnvY F B * EnvY F B) * 2 ^ (Nat.sqrt (F - 1) + F) :=
+          Nat.mul_le_mul_right _ (Nat.mul_le_mul hA hBfac)
+      _ ≤ (EnvY F B * EnvY F B) * (EnvY F B ^ 2) :=
+          Nat.mul_le_mul_left _ hC
+      _ = EnvY F B ^ 4 := by ring
+  have hF2 : (F + 2 : Nat) ≤ EnvY F B := by
+    refine le_trans ?_ (EnvY_ge_X F B)
+    unfold EnvX
+    calc (F + 2 : Nat) ≤ (4 * EnvBase F B) * (F + 2) :=
+          Nat.le_mul_of_pos_left _
+            (Nat.mul_pos (by norm_num) (EnvBase_pos F B))
+      _ ≤ ((4 * EnvBase F B) * (F + 2)) * (B + F + 2) :=
+          Nat.le_mul_of_pos_right _ (by omega)
+  have hsqrtF1 : Nat.sqrt F + 1 ≤ EnvY F B := by
+    refine le_trans ?_ (EnvY_ge_X F B)
+    refine le_trans (by omega : Nat.sqrt F + 1 ≤ Nat.sqrt B + Nat.sqrt F + 1) ?_
+    refine le_trans (EnvBase_ge_mid F B) ?_
+    unfold EnvX
+    calc EnvBase F B ≤ 4 * EnvBase F B :=
+          Nat.le_mul_of_pos_left _ (by norm_num)
+      _ ≤ (4 * EnvBase F B) * (F + 2) :=
+          Nat.le_mul_of_pos_right _ (by omega)
+      _ ≤ ((4 * EnvBase F B) * (F + 2)) * (B + F + 2) :=
+          Nat.le_mul_of_pos_right _ (by omega)
+  unfold EnvY EnvX at *
+  calc 4 * EnvBase F (F - 1) * (F + 2) * ((F - 1) + F + 2)
+        * (Nat.sqrt F + 1)
+      ≤ EnvY F B * (EnvY F B ^ 4) * EnvY F B * EnvY F B * EnvY F B := by
+        refine Nat.mul_le_mul
+          (Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul ?_ ?_) ?_) ?_) ?_
+        · exact h4
+        · exact hEnvBase
+        · exact hF2
+        · exact hA
+        · exact hsqrtF1
+    _ = EnvY F B ^ 8 := by ring
+
+/- ZOOM: visited-envelope stratum with joint invariant
 through Env5 resets. `EnvPrec_mono_budgets` +
 sharper `EnvPrec_le_pow2` ((m+1)·2^m via sum identity),
 corrected envelope `EnvPrec2` (EnvPrec + (F+m+1)·2^m·U,
@@ -20763,6 +21187,650 @@ theorem Env5_prec_le_EnvPrec2 : ∀ (F : Nat) (cf cg : OCode) (B m : Nat),
       rw [hcoef2]
       omega
 
+theorem EnvY_reset_rfind : ∀ (F B m : Nat), m ≤ Nat.sqrt B + F →
+    EnvY F ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2) ≤ EnvY F B ^ 9 := by
+  intro F B m hm
+  have hsqrtB : Nat.sqrt B ≤ B := Nat.sqrt_le_self B
+  have hsqrtF : Nat.sqrt F ≤ F := Nat.sqrt_le_self F
+  have hBv1 : (Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2 + F + 2 ≤ EnvY F B := by
+    have hbase : Nat.sqrt B + m + Nat.sqrt F + 1
+        ≤ 2 * (Nat.sqrt B + Nat.sqrt F + 1) * (F + 2) := by
+      have e : (Nat.sqrt B + Nat.sqrt F + 1) * (F + 2)
+          = Nat.sqrt B * F + Nat.sqrt F * F + 2 * Nat.sqrt B
+            + 2 * Nat.sqrt F + F + 2 := by ring
+      have e2 : 2 * (Nat.sqrt B + Nat.sqrt F + 1) * (F + 2)
+          = 2 * ((Nat.sqrt B + Nat.sqrt F + 1) * (F + 2)) := by ring
+      rw [e2]
+      omega
+    have hpow1 : (Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2
+        ≤ 2 * (Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F)
+          * (F + 2) * (B + F + 2) := by
+      calc (Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2
+          ≤ ((Nat.sqrt B + Nat.sqrt F + 1) * (F + 2)) ^ 2 :=
+            Nat.pow_le_pow_left (by
+              have e : (Nat.sqrt B + Nat.sqrt F + 1) * (F + 2)
+                  = Nat.sqrt B * F + Nat.sqrt F * F + 2 * Nat.sqrt B
+                    + 2 * Nat.sqrt F + F + 2 := by ring
+              omega) 2
+        _ = ((Nat.sqrt B + Nat.sqrt F + 1) * (F + 2))
+            * ((Nat.sqrt B + Nat.sqrt F + 1) * (F + 2)) := by
+            rw [pow_two]
+        _ ≤ (2 * 2 ^ (Nat.sqrt B + F) * (B + F + 2))
+            * ((Nat.sqrt B + Nat.sqrt F + 1) * (F + 2)) := by
+            refine Nat.mul_le_mul_right _ ?_
+            calc (Nat.sqrt B + Nat.sqrt F + 1) * (F + 2)
+                ≤ (Nat.sqrt B + F + 1) * (F + 2) :=
+                  Nat.mul_le_mul_right _ (by omega)
+              _ ≤ 2 ^ (Nat.sqrt B + F) * (B + F + 2) :=
+                  Nat.mul_le_mul (by
+                    have hh : Nat.sqrt B + F < 2 ^ (Nat.sqrt B + F) :=
+                      Nat.lt_two_pow_self
+                    omega) (by omega)
+              _ ≤ 2 * 2 ^ (Nat.sqrt B + F) * (B + F + 2) := by
+                  have hpos : (0:Nat) < 2 ^ (Nat.sqrt B + F) * (B + F + 2) := by
+                    positivity
+                  calc 2 ^ (Nat.sqrt B + F) * (B + F + 2)
+                      ≤ 2 * (2 ^ (Nat.sqrt B + F) * (B + F + 2)) :=
+                        Nat.le_mul_of_pos_left _ (by norm_num)
+                    _ = 2 * 2 ^ (Nat.sqrt B + F) * (B + F + 2) := by ring
+        _ = 2 * (Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F)
+            * (F + 2) * (B + F + 2) := by ring
+    have hF2 : (F + 2 : Nat)
+        ≤ 2 * (Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F)
+          * (F + 2) * (B + F + 2) := by
+      calc (F + 2 : Nat) ≤ 1 * (F + 2) := by norm_num
+        _ ≤ (2 * (Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F)
+              * (B + F + 2)) * (F + 2) := by
+            refine Nat.mul_le_mul_right _ ?_
+            have hpos : (0 : Nat)
+                < 2 * (Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F)
+                  * (B + F + 2) := by positivity
+            omega
+        _ = 2 * (Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F)
+            * (F + 2) * (B + F + 2) := by ring
+    have hEnvBase : (Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F)
+        ≤ EnvBase F B := by
+      calc (Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F)
+          = 1 * ((Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F)) := by ring
+        _ ≤ (B + F + 2) * ((Nat.sqrt B + Nat.sqrt F + 1)
+            * 2 ^ (Nat.sqrt B + F)) :=
+            Nat.mul_le_mul_right _ (by omega)
+        _ = EnvBase F B := by unfold EnvBase; ring
+    have hYge : 2 * (Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F)
+          * (F + 2) * (B + F + 2)
+        ≤ EnvY F B := by
+      calc 2 * (Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F)
+            * (F + 2) * (B + F + 2)
+          = 2 * ((Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F))
+            * (F + 2) * (B + F + 2) := by ring
+        _ ≤ 2 * EnvBase F B * (F + 2) * (B + F + 2) :=
+            Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul le_rfl hEnvBase)
+              le_rfl) le_rfl
+        _ ≤ 4 * EnvBase F B * (F + 2) * (B + F + 2) :=
+            Nat.mul_le_mul (Nat.mul_le_mul
+              (Nat.mul_le_mul (by norm_num : (2:Nat) ≤ 4) le_rfl) le_rfl) le_rfl
+        _ ≤ EnvY F B := by
+            calc 4 * EnvBase F B * (F + 2) * (B + F + 2)
+                ≤ (4 * EnvBase F B * (F + 2) * (B + F + 2))
+                  * (Nat.sqrt F + 1) :=
+                  Nat.le_mul_of_pos_right _ (by omega)
+              _ = EnvY F B := rfl
+    have h2Y : 2 * (2 * (Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F)
+          * (F + 2) * (B + F + 2)) ≤ EnvY F B := by
+      calc 2 * (2 * (Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F)
+            * (F + 2) * (B + F + 2))
+          = 4 * ((Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F))
+            * (F + 2) * (B + F + 2) := by ring
+        _ ≤ 4 * EnvBase F B * (F + 2) * (B + F + 2) :=
+            Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul le_rfl hEnvBase)
+              le_rfl) le_rfl
+        _ ≤ EnvY F B := by
+            calc 4 * EnvBase F B * (F + 2) * (B + F + 2)
+                ≤ (4 * EnvBase F B * (F + 2) * (B + F + 2))
+                  * (Nat.sqrt F + 1) :=
+                  Nat.le_mul_of_pos_right _ (by omega)
+              _ = EnvY F B := rfl
+    omega
+  have hBv2 : Nat.sqrt ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2) + Nat.sqrt F + 1
+      ≤ EnvY F B := by
+    have hsq : Nat.sqrt ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2)
+        ≤ Nat.sqrt B + m + Nat.sqrt F + 1 :=
+      sqrt_sq_le _ _ (by rw [pow_two])
+    have hEnv : (Nat.sqrt B + Nat.sqrt F + 1) * (Nat.sqrt B + F + 1)
+        ≤ EnvBase F B := by
+      calc (Nat.sqrt B + Nat.sqrt F + 1) * (Nat.sqrt B + F + 1)
+          ≤ (Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F) := by
+            refine Nat.mul_le_mul_left _ ?_
+            have hh : Nat.sqrt B + F < 2 ^ (Nat.sqrt B + F) :=
+              Nat.lt_two_pow_self
+            omega
+        _ ≤ (B + F + 2) * (Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F) := by
+            refine Nat.mul_le_mul_right _ ?_
+            exact Nat.le_mul_of_pos_left _ (by omega)
+        _ = EnvBase F B := rfl
+    have hmid : 2 * Nat.sqrt B + F + 2 * Nat.sqrt F + 2
+        ≤ 4 * (Nat.sqrt B + Nat.sqrt F + 1) * (Nat.sqrt B + F + 1) := by
+      have hBB : Nat.sqrt B ≤ Nat.sqrt B * Nat.sqrt B :=
+        (Nat.eq_zero_or_pos (Nat.sqrt B)).elim (fun h => by simp [h])
+          (fun h => Nat.le_mul_of_pos_right _ h)
+      have hFF : Nat.sqrt F ≤ Nat.sqrt F * F :=
+        (Nat.eq_zero_or_pos (Nat.sqrt F)).elim (fun h => by simp [h])
+          (fun h => Nat.le_mul_of_pos_right _ (lt_of_lt_of_le h (Nat.sqrt_le_self F)))
+      have e : 4 * (Nat.sqrt B + Nat.sqrt F + 1) * (Nat.sqrt B + F + 1)
+          = 4 * (Nat.sqrt B * Nat.sqrt B + Nat.sqrt B * F + Nat.sqrt B
+            + Nat.sqrt F * Nat.sqrt B + Nat.sqrt F * F + Nat.sqrt F
+            + Nat.sqrt B + F + 1) := by ring
+      omega
+    refine le_trans (by omega : Nat.sqrt ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2)
+        + Nat.sqrt F + 1 ≤ 2 * Nat.sqrt B + F + 2 * Nat.sqrt F + 2) ?_
+    refine le_trans hmid ?_
+    refine le_trans (b := 4 * EnvBase F B) ?_ ?_
+    · calc 4 * (Nat.sqrt B + Nat.sqrt F + 1) * (Nat.sqrt B + F + 1)
+          = 4 * ((Nat.sqrt B + Nat.sqrt F + 1) * (Nat.sqrt B + F + 1)) := by ring
+        _ ≤ 4 * EnvBase F B := Nat.mul_le_mul_left 4 hEnv
+    · calc (4 : Nat) * EnvBase F B
+          ≤ ((4 * EnvBase F B) * (F + 2)) * (B + F + 2) * (Nat.sqrt F + 1) := by
+            refine le_trans (Nat.le_mul_of_pos_right _ (by omega : (0:Nat) < F + 2)) ?_
+            refine le_trans (Nat.le_mul_of_pos_right _ (by omega : (0:Nat) < B + F + 2)) ?_
+            exact Nat.le_mul_of_pos_right _ (by omega : (0:Nat) < Nat.sqrt F + 1)
+        _ = EnvY F B := rfl
+  have hC2 : 2 ^ (Nat.sqrt ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2) + F)
+      ≤ EnvY F B ^ 3 := by
+    have hsq : Nat.sqrt ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2)
+        ≤ Nat.sqrt B + m + Nat.sqrt F + 1 :=
+      sqrt_sq_le _ _ (by rw [pow_two])
+    have h2F1 : (2 : Nat) ^ (Nat.sqrt F + 1) ≤ EnvBase F B := by
+      calc (2 : Nat) ^ (Nat.sqrt F + 1)
+          ≤ 2 ^ (Nat.sqrt B + F) * 2 := by
+            calc (2 : Nat) ^ (Nat.sqrt F + 1)
+                ≤ 2 ^ (Nat.sqrt B + F + 1) :=
+                  Nat.pow_le_pow_right (by norm_num) (by
+                    have hh := Nat.sqrt_le_self F
+                    omega)
+              _ = 2 ^ (Nat.sqrt B + F) * 2 := (pow_succ' _ _).trans (mul_comm _ _)
+        _ ≤ (B + F + 2) * (Nat.sqrt B + Nat.sqrt F + 1) * 2 ^ (Nat.sqrt B + F) := by
+            have h2le : (2:Nat) ≤ (B + F + 2) * (Nat.sqrt B + Nat.sqrt F + 1) := by
+              calc (2:Nat) ≤ 2 * 1 := by norm_num
+                _ ≤ (B + F + 2) * (Nat.sqrt B + Nat.sqrt F + 1) :=
+                    Nat.mul_le_mul (by omega) (by omega)
+            calc 2 ^ (Nat.sqrt B + F) * 2
+                ≤ 2 ^ (Nat.sqrt B + F)
+                  * ((B + F + 2) * (Nat.sqrt B + Nat.sqrt F + 1)) :=
+                  Nat.mul_le_mul_left _ h2le
+              _ = (B + F + 2) * (Nat.sqrt B + Nat.sqrt F + 1)
+                  * 2 ^ (Nat.sqrt B + F) := by ring
+        _ = EnvBase F B := rfl
+    calc 2 ^ (Nat.sqrt ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2) + F)
+        ≤ 2 ^ (Nat.sqrt B + F) * 2 ^ (m + Nat.sqrt F + 1) := by
+          rw [← pow_add]
+          exact Nat.pow_le_pow_right (by norm_num) (by omega)
+      _ ≤ EnvBase F B * (EnvBase F B * EnvBase F B) := by
+          refine Nat.mul_le_mul (EnvBase_ge_pow F B) ?_
+          calc (2 : Nat) ^ (m + Nat.sqrt F + 1)
+              ≤ 2 ^ (Nat.sqrt B + F) * 2 ^ (Nat.sqrt F + 1) := by
+                rw [← pow_add]
+                exact Nat.pow_le_pow_right (by norm_num) (by omega)
+            _ ≤ EnvBase F B * EnvBase F B :=
+                Nat.mul_le_mul (EnvBase_ge_pow F B) h2F1
+      _ = EnvBase F B ^ 3 := by ring
+      _ ≤ EnvY F B ^ 3 :=
+          Nat.pow_le_pow_left (EnvY_ge_base F B) 3
+  have hEnvBaseBv : EnvBase F ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2)
+      ≤ EnvY F B ^ 5 := by
+    unfold EnvBase
+    calc ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2 + F + 2)
+          * (Nat.sqrt ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2)
+            + Nat.sqrt F + 1)
+          * 2 ^ (Nat.sqrt ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2) + F)
+        ≤ (EnvY F B * EnvY F B) * 2 ^ (Nat.sqrt ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2) + F) :=
+          Nat.mul_le_mul_right _ (Nat.mul_le_mul hBv1 hBv2)
+      _ ≤ (EnvY F B * EnvY F B) * (EnvY F B ^ 3) :=
+          Nat.mul_le_mul_left _ hC2
+      _ = EnvY F B ^ 5 := by ring
+  have hF2 : (F + 2 : Nat) ≤ EnvY F B := by
+    refine le_trans ?_ (EnvY_ge_X F B)
+    unfold EnvX
+    calc (F + 2 : Nat) ≤ (4 * EnvBase F B) * (F + 2) :=
+          Nat.le_mul_of_pos_left _
+            (Nat.mul_pos (by norm_num) (EnvBase_pos F B))
+      _ ≤ ((4 * EnvBase F B) * (F + 2)) * (B + F + 2) :=
+          Nat.le_mul_of_pos_right _ (by omega)
+  have hsqrtF1 : Nat.sqrt F + 1 ≤ EnvY F B := by
+    refine le_trans (by omega : Nat.sqrt F + 1 ≤ Nat.sqrt B + Nat.sqrt F + 1) ?_
+    exact le_trans (EnvBase_ge_mid F B) (EnvY_ge_base F B)
+  have h4 : (4 : Nat) ≤ EnvY F B := by exact EnvY_ge_four F B
+  refine le_trans (b := EnvY F B * (EnvY F B ^ 5) * EnvY F B * EnvY F B * EnvY F B) ?_ ?_
+  · show 4 * EnvBase F ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2) * (F + 2)
+        * (((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2) + F + 2)
+        * (Nat.sqrt F + 1)
+      ≤ EnvY F B * (EnvY F B ^ 5) * EnvY F B * EnvY F B * EnvY F B
+    refine Nat.mul_le_mul
+      (Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul ?_ ?_) ?_) ?_) ?_
+    · exact h4
+    · exact hEnvBaseBv
+    · exact hF2
+    · exact hBv1
+    · exact hsqrtF1
+  · calc EnvY F B * (EnvY F B ^ 5) * EnvY F B * EnvY F B * EnvY F B
+        = EnvY F B ^ 9 := by ring
+      _ ≤ EnvY F B ^ 9 := le_rfl
+
+theorem Env5aux_bound_clock {prevE : OCode → Nat → Nat → Nat} {F : Nat}
+    (hp : ∀ c B m, m ≤ Nat.sqrt B + (F - 1) →
+      prevE c B m ≤ EnvY F B ^ (10 ^ (codeSize c + 4)))
+    (hpPrec : ∀ cf cg B j, prevE (.prec cf cg) B j
+      ≤ EnvPrec2 (prevE cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B)))
+          (prevE cg ((F - 1) - 1) (Nat.sqrt ((F - 1) - 1))) (F - 1) j) :
+    ∀ (d : Nat) (c : OCode) (B m : Nat), codeSize c ≤ d →
+      m ≤ Nat.sqrt B + F →
+      Env5aux prevE F d c B m ≤ EnvY F B ^ (10 ^ (d + 4)) := by
+  intro d
+  induction d with
+  | zero =>
+    intro c B m _ _
+    exact Nat.zero_le _
+  | succ d ih =>
+    intro c B m hd hm
+    cases c with
+    | zero => exact Nat.zero_le _
+    | succ => exact Nat.zero_le _
+    | left => exact Nat.zero_le _
+    | right => exact Nat.zero_le _
+    | query =>
+      have h1 : (1 : Nat) ≤ EnvY F B ^ (10 ^ (d + 1 + 4)) :=
+        Nat.one_le_pow _ _ (by
+          have hh := EnvY_ge_four F B
+          omega)
+      exact h1
+    | pair cf cg =>
+      have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+      have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+      have h1 := ih cf B m hcf hm
+      have h2 := ih cg B m hcg hm
+      have hX1 : (1 : Nat) ≤ EnvY F B := by
+        have hh := EnvY_ge_four F B
+        omega
+      calc Env5aux prevE F d cf B m + Env5aux prevE F d cg B m
+          ≤ EnvY F B ^ (10 ^ (d + 4)) + EnvY F B ^ (10 ^ (d + 4)) :=
+            Nat.add_le_add h1 h2
+        _ = 2 * EnvY F B ^ (10 ^ (d + 4)) := by ring
+        _ ≤ EnvY F B * EnvY F B ^ (10 ^ (d + 4)) :=
+            Nat.mul_le_mul_right _
+              (le_trans (by norm_num : (2:Nat) ≤ 4) (EnvY_ge_four F B))
+        _ = EnvY F B ^ (10 ^ (d + 4) + 1) :=
+            (pow_succ' _ _).symm
+        _ ≤ EnvY F B ^ (10 ^ (d + 1 + 4)) :=
+            Nat.pow_le_pow_right hX1 (by
+              have hh : (10 : Nat) ^ (d + 1 + 4) = 10 * 10 ^ (d + 4) := pow_succ' 10 _
+              have hpos : (0 : Nat) < 10 ^ (d + 4) :=
+                Nat.pow_pos (by norm_num)
+              omega)
+    | comp cf cg =>
+      have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+      have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+      have hcg1 : (1 : Nat) ≤ codeSize cg := codeSize_pos cg
+      have hcfle : codeSize cf + 4 ≤ d + 3 := by
+        have h1 : codeSize cf + codeSize cg + 1 ≤ d + 1 := by
+          have := hd
+          simp only [codeSize] at this
+          omega
+        omega
+      have hcgterm := ih cg B m hcg hm
+      have hcfterm : Env5aux prevE F d cf (F - 1) (Nat.sqrt (F - 1))
+          ≤ EnvY F B ^ (10 ^ (d + 1 + 4) - 1) := by
+        refine le_trans (ih cf (F - 1) (Nat.sqrt (F - 1)) hcf (by
+          have hh := Nat.sqrt_le_sqrt (by omega : F - 1 ≤ F)
+          omega)) ?_
+        refine le_trans (Nat.pow_le_pow_left (EnvY_reset_comp F B) _) ?_
+        calc (EnvY F B ^ 8) ^ (10 ^ (d + 4))
+            = EnvY F B ^ (8 * 10 ^ (d + 4)) := by rw [← pow_mul]
+          _ ≤ EnvY F B ^ (10 ^ (d + 1 + 4) - 1) :=
+              Nat.pow_le_pow_right (by
+                have hh := EnvY_ge_four F B
+                omega) (by
+                have e1 : (10 : Nat) ^ (d + 1 + 4) = 10 * 10 ^ (d + 4) := pow_succ' 10 _
+                have hpos : (0 : Nat) < 10 ^ (d + 4) := Nat.pow_pos (by norm_num)
+                omega)
+      have hX1 : (1 : Nat) ≤ EnvY F B := by
+        have hh := EnvY_ge_four F B
+        omega
+      calc Env5aux prevE F d cg B m
+            + Env5aux prevE F d cf (F - 1) (Nat.sqrt (F - 1))
+          ≤ EnvY F B ^ (10 ^ (d + 1 + 4) - 1)
+            + EnvY F B ^ (10 ^ (d + 1 + 4) - 1) :=
+            Nat.add_le_add (le_trans hcgterm
+              (Nat.pow_le_pow_right hX1 (by
+                have hh : (10 : Nat) ^ (d + 1 + 4) = 10 * 10 ^ (d + 4) := pow_succ' 10 _
+                omega))) hcfterm
+        _ = 2 * EnvY F B ^ (10 ^ (d + 1 + 4) - 1) := by ring
+        _ ≤ EnvY F B * EnvY F B ^ (10 ^ (d + 1 + 4) - 1) :=
+            Nat.mul_le_mul_right _
+              (le_trans (by norm_num : (2:Nat) ≤ 4) (EnvY_ge_four F B))
+        _ ≤ EnvY F B ^ (10 ^ (d + 1 + 4)) := by
+            have hh : (1:Nat) ≤ 10 ^ (d + 1 + 4) := Nat.pow_pos (by norm_num)
+            refine le_of_eq ?_
+            calc EnvY F B * EnvY F B ^ (10 ^ (d + 1 + 4) - 1)
+                = EnvY F B ^ (10 ^ (d + 1 + 4) - 1 + 1) := (pow_succ' _ _).symm
+              _ = EnvY F B ^ (10 ^ (d + 1 + 4)) := by rw [Nat.sub_add_cancel hh]
+    | prec cf cg =>
+      have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+      have hcg : codeSize cg ≤ d := by simp only [codeSize] at hd; omega
+      have hcf1 : (1 : Nat) ≤ codeSize cf := codeSize_pos cf
+      have hcg1 : (1 : Nat) ≤ codeSize cg := codeSize_pos cg
+      have hcfle : codeSize cf ≤ d - 1 := by
+        have h1 : codeSize cf + codeSize cg + 1 ≤ d + 1 := by
+          have := hd
+          simp only [codeSize] at this
+          omega
+        omega
+      have hcgle : codeSize cg ≤ d - 1 := by
+        have h1 : codeSize cf + codeSize cg + 1 ≤ d + 1 := by
+          have := hd
+          simp only [codeSize] at this
+          omega
+        omega
+      have hX1 : (1 : Nat) ≤ EnvY F B := by
+        have hh := EnvY_ge_four F B
+        omega
+      have hBf : Env5aux prevE F d cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+          ≤ EnvY F B ^ (10 ^ (d + 4)) := by
+        refine le_trans (ih cf _ _ hcf (by
+          have h1 := Nat.sqrt_le_sqrt (Nat.sqrt_le_self B)
+          have h2 := Nat.sqrt_le_self B
+          omega)) ?_
+        exact Nat.pow_le_pow_left
+          (EnvY_mono le_rfl (Nat.sqrt_le_self B)) _
+      have hBg : Env5aux prevE F d cg (F - 1) (Nat.sqrt (F - 1))
+          ≤ EnvY F B ^ (8 * 10 ^ (d + 4)) := by
+        refine le_trans (ih cg _ _ hcg (by
+          have hh := Nat.sqrt_le_sqrt (by omega : F - 1 ≤ F)
+          omega)) ?_
+        refine le_trans (Nat.pow_le_pow_left (EnvY_reset_comp F B) _) ?_
+        calc (EnvY F B ^ 8) ^ (10 ^ (d + 4))
+            = EnvY F B ^ (8 * 10 ^ (d + 4)) := by rw [← pow_mul]
+          _ ≤ EnvY F B ^ (8 * 10 ^ (d + 4)) := le_rfl
+      have hmain : (m + 1)
+            * (Env5aux prevE F d cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+              + Env5aux prevE F d cg (F - 1) (Nat.sqrt (F - 1)))
+          ≤ EnvY F B ^ (10 ^ (d + 1 + 4) - 1) := by
+        have hmY : m + 1 ≤ EnvY F B := by
+          have h1 : m ≤ Nat.sqrt B + F := hm
+          have h2 := EnvY_ge_sqrtBF F B
+          omega
+        calc (m + 1)
+              * (Env5aux prevE F d cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+                + Env5aux prevE F d cg (F - 1) (Nat.sqrt (F - 1)))
+            ≤ EnvY F B * (EnvY F B ^ (10 ^ (d + 4))
+                + EnvY F B ^ (8 * 10 ^ (d + 4))) :=
+              Nat.mul_le_mul hmY (Nat.add_le_add hBf hBg)
+          _ ≤ EnvY F B * (EnvY F B ^ (8 * 10 ^ (d + 4))
+                + EnvY F B ^ (8 * 10 ^ (d + 4))) := by
+              refine Nat.mul_le_mul_left _ ?_
+              exact Nat.add_le_add
+                (Nat.pow_le_pow_right hX1 (by
+                  have hh : (0 : Nat) < 10 ^ (d + 3) := Nat.pow_pos (by norm_num)
+                  have e : (10 : Nat) ^ (d + 4) = 10 * 10 ^ (d + 3) := pow_succ' 10 _
+                  omega)) le_rfl
+          _ = 2 * EnvY F B ^ (8 * 10 ^ (d + 4) + 1) := by ring
+          _ ≤ EnvY F B ^ (10 ^ (d + 1 + 4) - 1) := by
+              have e1 : (10 : Nat) ^ (d + 1 + 4) = 10 * 10 ^ (d + 4) := pow_succ' 10 _
+              have e2 : (10 : Nat) ^ (d + 4) = 10 * 10 ^ (d + 3) := pow_succ' 10 _
+              have hpos : (0 : Nat) < 10 ^ (d + 3) := Nat.pow_pos (by norm_num)
+              have hY2 : (2 : Nat) ≤ EnvY F B := by
+                have hh := EnvY_ge_four F B
+                omega
+              calc 2 * EnvY F B ^ (8 * 10 ^ (d + 4) + 1)
+                  ≤ EnvY F B * EnvY F B ^ (8 * 10 ^ (d + 4) + 1) :=
+                    Nat.mul_le_mul_right _ hY2
+                _ = EnvY F B ^ (8 * 10 ^ (d + 4) + 2) :=
+                    (pow_succ' _ _).symm
+                _ ≤ EnvY F B ^ (10 ^ (d + 1 + 4) - 1) :=
+                    Nat.pow_le_pow_right hX1 (by omega)
+      have eexp : (10 : Nat) ^ (d + 1 + 4) = 10 * 10 ^ (d + 4) := pow_succ' 10 _
+      have hhexp : (0:Nat) < 10 ^ (d + 4) := Nat.pow_pos (by norm_num)
+      have hprevsum : EBSumOfC (fun j => prevE (.prec cf cg) B j) (m - 1)
+          ≤ EnvY F B ^ (10 ^ (d + 1 + 4) - 1) := by
+        have hBf' : prevE cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+            ≤ EnvY F B ^ (10 ^ (d + 3)) := by
+          refine le_trans (hp cf _ _ (by
+            have h1 := Nat.sqrt_le_sqrt (Nat.sqrt_le_self B)
+            have h2 := Nat.sqrt_le_self B
+            omega)) ?_
+          refine le_trans (Nat.pow_le_pow_left
+            (EnvY_mono le_rfl (Nat.sqrt_le_self B)) _) ?_
+          exact Nat.pow_le_pow_right hX1
+            (Nat.pow_le_pow_right (by norm_num) (by omega))
+        have hBg' : prevE cg ((F - 1) - 1) (Nat.sqrt ((F - 1) - 1))
+            ≤ EnvY F B ^ (10 ^ (d + 4)) := by
+          refine le_trans (hp cg _ _ (by omega)) ?_
+          refine le_trans (Nat.pow_le_pow_left
+            (le_trans (EnvY_mono le_rfl (by omega : (F - 1) - 1 ≤ F - 1))
+              (EnvY_reset_comp F B)) _) ?_
+          calc (EnvY F B ^ 8) ^ (10 ^ (codeSize cg + 4))
+              = EnvY F B ^ (8 * 10 ^ (codeSize cg + 4)) := by rw [← pow_mul]
+            _ ≤ EnvY F B ^ (10 ^ (d + 4)) :=
+                Nat.pow_le_pow_right hX1 (by
+                  have e1 : (10 : Nat) ^ (d + 4) = 10 * 10 ^ (d + 3) := pow_succ' 10 _
+                  have hpos : (0 : Nat) < 10 ^ (d + 3) := Nat.pow_pos (by norm_num)
+                  have hge : 10 ^ (codeSize cg + 4) ≤ 10 ^ (d + 3) :=
+                    Nat.pow_le_pow_right (by norm_num) (by omega)
+                  calc 8 * 10 ^ (codeSize cg + 4)
+                      ≤ 8 * 10 ^ (d + 3) := Nat.mul_le_mul_left 8 hge
+                    _ ≤ 10 ^ (d + 4) := by rw [e1]; omega)
+        have hsumle : EBSumOfC (fun j => prevE (.prec cf cg) B j) (m - 1)
+            ≤ EBSumOfC (fun j => EnvPrec2
+                (EnvY F B ^ (10 ^ (d + 3))) (EnvY F B ^ (10 ^ (d + 4)))
+                (F - 1) j) (m - 1) := by
+          apply EBSumOfC_mono_f_le
+          intro j _
+          refine le_trans (hpPrec cf cg B j) ?_
+          exact EnvPrec2_mono_budgets hBf' hBg' _ _
+        have hEnv2le : ∀ j, EnvPrec2 (EnvY F B ^ (10 ^ (d + 3)))
+              (EnvY F B ^ (10 ^ (d + 4))) (F - 1) j
+            ≤ ((j + 1) * 2 ^ j + (F + j + 1) * 2 ^ j)
+              * (EnvY F B ^ (10 ^ (d + 3)) + EnvY F B ^ (10 ^ (d + 4))) := by
+          intro j
+          unfold EnvPrec2
+          have hcoef : (F - 1 + j + 1) * 2 ^ j
+              ≤ (F + j + 1) * 2 ^ j :=
+            Nat.mul_le_mul_right _ (by omega)
+          calc EnvPrec (EnvY F B ^ (10 ^ (d + 3))) (EnvY F B ^ (10 ^ (d + 4))) (F - 1) j
+                + (F - 1 + j + 1) * 2 ^ j
+                  * (EnvY F B ^ (10 ^ (d + 3)) + EnvY F B ^ (10 ^ (d + 4)))
+              ≤ (j + 1) * 2 ^ j
+                  * (EnvY F B ^ (10 ^ (d + 3)) + EnvY F B ^ (10 ^ (d + 4)))
+                + (F + j + 1) * 2 ^ j
+                  * (EnvY F B ^ (10 ^ (d + 3)) + EnvY F B ^ (10 ^ (d + 4))) :=
+                Nat.add_le_add (EnvPrec_le_pow2 _ _ _ _)
+                  (Nat.mul_le_mul_right _ hcoef)
+            _ = ((j + 1) * 2 ^ j + (F + j + 1) * 2 ^ j)
+                * (EnvY F B ^ (10 ^ (d + 3)) + EnvY F B ^ (10 ^ (d + 4))) := by ring
+        have hsum2 : EBSumOfC (fun j => EnvPrec2
+              (EnvY F B ^ (10 ^ (d + 3))) (EnvY F B ^ (10 ^ (d + 4)))
+              (F - 1) j) (m - 1)
+            ≤ ((m + 1) * 2 ^ m + (F + m + 1) * 2 ^ m)
+              * (EnvY F B ^ (10 ^ (d + 3)) + EnvY F B ^ (10 ^ (d + 4))) := by
+          calc EBSumOfC (fun j => EnvPrec2
+                (EnvY F B ^ (10 ^ (d + 3))) (EnvY F B ^ (10 ^ (d + 4)))
+                (F - 1) j) (m - 1)
+              ≤ EBSumOfC (fun j => ((j + 1) * 2 ^ j + (F + j + 1) * 2 ^ j)
+                * (EnvY F B ^ (10 ^ (d + 3)) + EnvY F B ^ (10 ^ (d + 4)))) (m - 1) :=
+                EBSumOfC_mono_f_le (fun j _ => hEnv2le j)
+            _ = (EBSumOfC (fun j => (j + 1) * 2 ^ j + (F + j + 1) * 2 ^ j) (m - 1))
+                * (EnvY F B ^ (10 ^ (d + 3)) + EnvY F B ^ (10 ^ (d + 4))) :=
+                EBSumOfC_mul_right _ _ _
+            _ ≤ ((m + 1) * 2 ^ m + (F + m + 1) * 2 ^ m)
+                * (EnvY F B ^ (10 ^ (d + 3)) + EnvY F B ^ (10 ^ (d + 4))) := by
+                refine Nat.mul_le_mul_right _ ?_
+                rw [EBSumOfC_add_distrib]
+                refine Nat.add_le_add ?_ ?_
+                · cases m with
+                  | zero =>
+                    show (0 + 1) * 2 ^ 0 ≤ (0 + 1) * 2 ^ 0
+                    exact le_rfl
+                  | succ m' =>
+                    rw [show m' + 1 - 1 = m' by omega, EBSumOfC_succ_mul_pow]
+                    calc m' * 2 ^ (m' + 1) + 1
+                        ≤ m' * 2 ^ (m' + 1) + 2 * 2 ^ (m' + 1) := by
+                          have hpos : (0:Nat) < 2 ^ (m' + 1) := Nat.pow_pos (by norm_num)
+                          omega
+                      _ = (m' + 2) * 2 ^ (m' + 1) := by ring
+                · cases m with
+                  | zero =>
+                    show (F + 0 + 1) * 2 ^ 0 ≤ (F + 0 + 1) * 2 ^ 0
+                    omega
+                  | succ m' =>
+                    have hh := EBSumOfC_lin_pow_le F m'
+                    calc EBSumOfC (fun j => (F + j + 1) * 2 ^ j) m'
+                        ≤ (F + m' + 2) * 2 ^ (m' + 1) := hh
+                      _ = (F + (m' + 1) + 1) * 2 ^ (m' + 1) := rfl
+        calc EBSumOfC (fun j => prevE (.prec cf cg) B j) (m - 1)
+            ≤ EBSumOfC (fun j => EnvPrec2
+                (EnvY F B ^ (10 ^ (d + 3))) (EnvY F B ^ (10 ^ (d + 4)))
+                (F - 1) j) (m - 1) := hsumle
+          _ ≤ ((m + 1) * 2 ^ m + (F + m + 1) * 2 ^ m)
+              * (EnvY F B ^ (10 ^ (d + 3)) + EnvY F B ^ (10 ^ (d + 4))) := hsum2
+          _ ≤ EnvY F B ^ (10 ^ (d + 1 + 4) - 1) := by
+              have hmY2 : (m + 1) * 2 ^ m ≤ EnvY F B := by
+                calc (m + 1) * 2 ^ m
+                    ≤ (Nat.sqrt B + F + 1) * 2 ^ (Nat.sqrt B + F) :=
+                      Nat.mul_le_mul (by omega)
+                        (Nat.pow_le_pow_right (by norm_num) hm)
+                  _ ≤ ((B + F + 2) * (Nat.sqrt B + Nat.sqrt F + 1))
+                      * 2 ^ (Nat.sqrt B + F) := by
+                      refine Nat.mul_le_mul_right _ ?_
+                      calc Nat.sqrt B + F + 1
+                          ≤ (Nat.sqrt B + Nat.sqrt F + 1) * (F + 2) := by
+                            have e : (Nat.sqrt B + Nat.sqrt F + 1) * (F + 2)
+                                = Nat.sqrt B * F + Nat.sqrt F * F
+                                  + 2 * Nat.sqrt B + 2 * Nat.sqrt F + F + 2 := by
+                              ring
+                            omega
+                        _ ≤ (Nat.sqrt B + Nat.sqrt F + 1) * (B + F + 2) :=
+                            Nat.mul_le_mul_left _ (by omega)
+                        _ = (B + F + 2) * (Nat.sqrt B + Nat.sqrt F + 1) := by ring
+                  _ = EnvBase F B := rfl
+                  _ ≤ EnvY F B := EnvY_ge_base F B
+              have hFm2 : (F + m + 1) * 2 ^ m ≤ EnvY F B ^ 2 := by
+                calc (F + m + 1) * 2 ^ m
+                    ≤ EnvY F B * EnvY F B :=
+                      Nat.mul_le_mul (EnvY_ge_Fm F B m hm)
+                        (le_trans (Nat.pow_le_pow_right (by norm_num) hm)
+                          (le_trans (EnvBase_ge_pow F B) (EnvY_ge_base F B)))
+                  _ = EnvY F B ^ 2 := by rw [pow_two]
+              have hBg1 : EnvY F B ^ (10 ^ (d + 3)) + EnvY F B ^ (10 ^ (d + 4))
+                  ≤ 2 * EnvY F B ^ (10 ^ (d + 4)) := by
+                have h1 : EnvY F B ^ (10 ^ (d + 3))
+                    ≤ EnvY F B ^ (10 ^ (d + 4)) :=
+                  Nat.pow_le_pow_right hX1
+                    (Nat.pow_le_pow_right (by norm_num) (by omega))
+                omega
+              have hYY : EnvY F B + EnvY F B ^ 2 ≤ 2 * EnvY F B ^ 2 := by
+                have h1 : EnvY F B ≤ EnvY F B ^ 2 := by
+                  calc EnvY F B = EnvY F B * 1 := by ring
+                    _ ≤ EnvY F B * EnvY F B :=
+                        Nat.mul_le_mul_left _
+                          (le_trans (by norm_num : (1:Nat) ≤ 4) (EnvY_ge_four F B))
+                    _ = EnvY F B ^ 2 := by rw [pow_two]
+                omega
+              calc ((m + 1) * 2 ^ m + (F + m + 1) * 2 ^ m)
+                    * (EnvY F B ^ (10 ^ (d + 3)) + EnvY F B ^ (10 ^ (d + 4)))
+                  ≤ (EnvY F B + EnvY F B ^ 2)
+                    * (2 * EnvY F B ^ (10 ^ (d + 4))) :=
+                    Nat.mul_le_mul (Nat.add_le_add hmY2 hFm2) hBg1
+                _ ≤ (2 * EnvY F B ^ 2) * (2 * EnvY F B ^ (10 ^ (d + 4))) :=
+                    Nat.mul_le_mul_right _ hYY
+                _ = 4 * EnvY F B ^ (10 ^ (d + 4) + 2) := by ring
+                _ ≤ EnvY F B ^ (10 ^ (d + 1 + 4) - 1) := by
+                    calc 4 * EnvY F B ^ (10 ^ (d + 4) + 2)
+                        ≤ EnvY F B * EnvY F B ^ (10 ^ (d + 4) + 2) :=
+                          Nat.mul_le_mul_right _ (EnvY_ge_four F B)
+                      _ = EnvY F B ^ (10 ^ (d + 4) + 3) :=
+                        (pow_succ' _ _).symm
+                      _ ≤ EnvY F B ^ (10 ^ (d + 1 + 4) - 1) :=
+                          Nat.pow_le_pow_right hX1 (by omega)
+      calc (m + 1) * (Env5aux prevE F d cf (Nat.sqrt B) (Nat.sqrt (Nat.sqrt B))
+            + Env5aux prevE F d cg (F - 1) (Nat.sqrt (F - 1)))
+          + EBSumOfC (fun j => prevE (.prec cf cg) B j) (m - 1)
+        ≤ EnvY F B ^ (10 ^ (d + 1 + 4) - 1)
+          + EnvY F B ^ (10 ^ (d + 1 + 4) - 1) :=
+          Nat.add_le_add hmain hprevsum
+        _ = 2 * EnvY F B ^ (10 ^ (d + 1 + 4) - 1) := by ring
+        _ ≤ EnvY F B * EnvY F B ^ (10 ^ (d + 1 + 4) - 1) :=
+          Nat.mul_le_mul_right _
+            (le_trans (by norm_num : (2:Nat) ≤ 4) (EnvY_ge_four F B))
+        _ = EnvY F B ^ (10 ^ (d + 1 + 4)) := by
+          have hh : (1:Nat) ≤ 10 ^ (d + 1 + 4) := Nat.pow_pos (by norm_num)
+          calc EnvY F B * EnvY F B ^ (10 ^ (d + 1 + 4) - 1)
+              = EnvY F B ^ (10 ^ (d + 1 + 4) - 1 + 1) := (pow_succ' _ _).symm
+            _ = EnvY F B ^ (10 ^ (d + 1 + 4)) := by rw [Nat.sub_add_cancel hh]
+    | rfind' cf =>
+      have hcf : codeSize cf ≤ d := by simp only [codeSize] at hd; omega
+      have hX1 : (1 : Nat) ≤ EnvY F B := by
+        have hh := EnvY_ge_four F B
+        omega
+      have hsqrtBv : Nat.sqrt B + Nat.sqrt F
+          ≤ Nat.sqrt ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2) :=
+        Nat.le_sqrt.mpr (by
+          rw [← pow_two]
+          exact Nat.pow_le_pow_left (by omega) 2)
+      have hcfbound : Env5aux prevE F d cf
+            ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2) (m + Nat.sqrt F)
+          ≤ EnvY F B ^ (10 ^ (d + 1 + 4) - 1) := by
+        refine le_trans (ih cf _ _ hcf (by omega)) ?_
+        refine le_trans (Nat.pow_le_pow_left (EnvY_reset_rfind F B m hm) _) ?_
+        calc (EnvY F B ^ 9) ^ (10 ^ (d + 4))
+            = EnvY F B ^ (9 * 10 ^ (d + 4)) := by rw [← pow_mul]
+          _ ≤ EnvY F B ^ (10 ^ (d + 1 + 4) - 1) :=
+              Nat.pow_le_pow_right hX1 (by
+                have e : (10 : Nat) ^ (d + 1 + 4) = 10 * 10 ^ (d + 4) := pow_succ' 10 _
+                have hh : (0:Nat) < 10 ^ (d + 4) := Nat.pow_pos (by norm_num)
+                omega)
+      show (Nat.sqrt F + 1)
+          * Env5aux prevE F d cf ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2)
+            (m + Nat.sqrt F)
+        ≤ EnvY F B ^ (10 ^ (d + 1 + 4))
+      calc (Nat.sqrt F + 1)
+            * Env5aux prevE F d cf ((Nat.sqrt B + m + Nat.sqrt F + 1) ^ 2)
+              (m + Nat.sqrt F)
+          ≤ (Nat.sqrt F + 1) * EnvY F B ^ (10 ^ (d + 1 + 4) - 1) :=
+            Nat.mul_le_mul_left _ hcfbound
+        _ ≤ EnvY F B * EnvY F B ^ (10 ^ (d + 1 + 4) - 1) := by
+            refine Nat.mul_le_mul_right _ ?_
+            calc Nat.sqrt F + 1 ≤ Nat.sqrt B + Nat.sqrt F + 1 := by omega
+              _ ≤ EnvBase F B := EnvBase_ge_mid F B
+              _ ≤ EnvY F B := EnvY_ge_base F B
+        _ = EnvY F B ^ (10 ^ (d + 1 + 4)) := by
+            have hh : (1:Nat) ≤ 10 ^ (d + 1 + 4) := Nat.pow_pos (by norm_num)
+            calc EnvY F B * EnvY F B ^ (10 ^ (d + 1 + 4) - 1)
+                = EnvY F B ^ (10 ^ (d + 1 + 4) - 1 + 1) := (pow_succ' _ _).symm
+              _ = EnvY F B ^ (10 ^ (d + 1 + 4)) := by rw [Nat.sub_add_cancel hh]
+
+theorem Env5_bound_clock : ∀ (F : Nat) (c : OCode) (B m : Nat),
+    m ≤ Nat.sqrt B + F →
+    Env5 F c B m ≤ EnvY F B ^ (10 ^ (codeSize c + 4)) := by
+  intro F
+  induction F with
+  | zero =>
+    intro c B m _
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro c B m hm
+    refine Env5aux_bound_clock (prevE := fun c B m => Env5 F c B m)
+      (F := F + 1) ?_ ?_ (codeSize c) c B m le_rfl hm
+    · intro c B m hm2
+      refine le_trans (ihF c B m ?_) ?_
+      · omega
+      · exact Nat.pow_le_pow_left
+          (EnvY_mono (by omega : F ≤ F + 1) le_rfl) _
+    · intro cf cg B j
+      exact Env5_prec_le_EnvPrec2 F cf cg B j
+
+
+#print axioms eval_empty_le_Ψv3_aux
+
+
+
 #print axioms eval_empty_le_Ψv3_aux
 #print axioms tmCost_le_Ψv3
 #print axioms Ψv3_straight_le
@@ -20840,6 +21908,13 @@ theorem Env5_prec_le_EnvPrec2 : ∀ (F : Nat) (cf cg : OCode) (B m : Nat),
 #print axioms EnvPrec_le_pow2
 #print axioms Env5_prec_le_EnvPrec2
 #print axioms Env5_mono
+#print axioms Ψv5_nestedRfind_le_one
+#print axioms Env5_nestedRfind_clock_ge
+#print axioms Ψv5_nestedRfind_clock_lt
+#print axioms EnvY_reset_comp
+#print axioms EnvY_reset_rfind
+#print axioms Env5aux_bound_clock
+#print axioms Env5_bound_clock
 
 end BothCollapseShadow
 
