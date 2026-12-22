@@ -10850,4 +10850,319 @@ theorem depB2_rootfree_not_indep :
 #print axioms hitBound2_pair_depB2_truehead_left
 #print axioms depB2_rootfree_not_indep
 
+/-! ## depB2 length bound and depB2-rootfree preservation (sqbound_24)
+
+ZOOM frontier stratum. `depB2_length_le_one` analogue for
+the refined predicate: depB2 paths have length
+`<= coordDepth cf` (`depPV2f`/`depThroughPVf` length bounds
+by mutual fuel induction; through-comp case by induction
+on the outer code). `pair_preserve_hit_of_depB2_rootfree`:
+preservation (sqbound_20 form) under depB2-rootfree
+hypotheses (`depB2 cf [] = depB2 cf [false] = false`),
+strictly wider than the coarse-depB version — e.g.
+`comp left (comp right right)` qualifies depB2-wise
+(sqbound_23 computations) but not coarse-depB-wise.
+Bound remains via the given hit `(max m t0 + 2)^(2^D)`,
+disclosed not a `Phi(a,m)`; fresh frontier-value solving
+at depth>=2 under depB2 remains the exact open term. -/
+
+theorem depPV2f_and_depThroughPVf_length_le : ∀ fuel : Nat,
+    (∀ (g : OCode) (q p : List Bool),
+      depPV2f fuel g q p = true → p.length ≤ q.length + coordDepth g) ∧
+    (∀ (q : List Bool) (f h : OCode) (p : List Bool),
+      depThroughPVf fuel q f h p = true →
+      p.length ≤ q.length + coordDepth f + coordDepth h) := by
+  intro fuel
+  induction fuel with
+  | zero =>
+    constructor
+    · intro g q p h
+      simp [depPV2f] at h
+    · intro q f h p h
+      simp [depThroughPVf] at h
+  | succ fuel ih =>
+    obtain ⟨ih1, ih2⟩ := ih
+    constructor
+    · intro g q p hh
+      cases g with
+      | zero => simp [depPV2f] at hh
+      | query => simp [depPV2f] at hh
+      | succ =>
+        cases q with
+        | nil =>
+          simp only [depPV2f] at hh
+          have : p = [] := by
+            cases p with
+            | nil => rfl
+            | cons b r =>
+              simp at hh
+          simp [this, coordDepth]
+        | cons b q' =>
+          simp only [depPV2f] at hh
+          obtain (hf | hg) : _ ∨ _ := by simpa using hh
+          · have hp : p = [true] := by
+              cases p with
+              | nil => simp at hf
+              | cons b1 r =>
+                cases b1 with
+                | false => simp at hf
+                | true =>
+                  cases r with
+                  | nil => rfl
+                  | cons _ _ => simp at hf
+            simp [hp, coordDepth]
+          · have hp : p = [false] := by
+              cases p with
+              | nil => simp at hg
+              | cons b1 r =>
+                cases b1 with
+                | true => simp at hg
+                | false =>
+                  cases r with
+                  | nil => rfl
+                  | cons _ _ => simp at hg
+            simp [hp, coordDepth]
+      | left =>
+        have hp : p = true :: q := by
+          simp only [depPV2f] at hh
+          cases p with
+          | nil => simp at hh
+          | cons b r =>
+            cases b with
+            | false => simp at hh
+            | true =>
+              have h2 : (true :: r) = (true :: q) := by
+                simpa using hh
+              cases h2
+              rfl
+        simp [hp, coordDepth]
+      | right =>
+        have hp : p = false :: q := by
+          simp only [depPV2f] at hh
+          cases p with
+          | nil => simp at hh
+          | cons b r =>
+            cases b with
+            | true => simp at hh
+            | false =>
+              have h2 : (false :: r) = (false :: q) := by
+                simpa using hh
+              cases h2
+              rfl
+        simp [hp, coordDepth]
+      | pair a b =>
+        cases q with
+        | nil =>
+          have hh' : depPV2f fuel a [] p = true
+              ∨ depPV2f fuel b [] p = true := by
+            simpa [depPV2f] using hh
+          cases hh' with
+          | inl hf =>
+            have := ih1 a [] p hf
+            simp only [coordDepth]
+            omega
+          | inr hg =>
+            have := ih1 b [] p hg
+            simp only [coordDepth]
+            omega
+        | cons b3 q' =>
+          cases b3 with
+          | false =>
+            simp only [depPV2f] at hh
+            have := ih1 b q' p hh
+            simp only [coordDepth, List.length_cons]
+            omega
+          | true =>
+            simp only [depPV2f] at hh
+            have := ih1 a q' p hh
+            simp only [coordDepth, List.length_cons]
+            omega
+      | comp a b =>
+        simp only [depPV2f] at hh
+        have := ih2 q a b p hh
+        simp only [coordDepth] at this ⊢
+        omega
+      | prec a b => simp [depPV2f] at hh
+      | rfind' a => simp [depPV2f] at hh
+    · intro q f h p hh
+      induction f generalizing q h with
+      | zero => simp [depThroughPVf] at hh
+      | succ =>
+        cases q with
+        | nil =>
+          simp only [depThroughPVf] at hh
+          have := ih1 h [] p hh
+          simp only [coordDepth] at this ⊢
+          omega
+        | cons b q' =>
+          have hh' : depPV2f fuel h [true] p = true
+              ∨ depPV2f fuel h [false] p = true := by
+            simpa [depThroughPVf] using hh
+          cases hh' with
+          | inl hf =>
+            have := ih1 h [true] p hf
+            simp only [coordDepth, List.length_cons, List.length_nil] at this ⊢
+            omega
+          | inr hg =>
+            have := ih1 h [false] p hg
+            simp only [coordDepth, List.length_cons, List.length_nil] at this ⊢
+            omega
+      | left =>
+        simp only [depThroughPVf] at hh
+        have := ih1 h (true :: q) p hh
+        simp only [coordDepth, List.length_cons] at this ⊢
+        omega
+      | right =>
+        simp only [depThroughPVf] at hh
+        have := ih1 h (false :: q) p hh
+        simp only [coordDepth, List.length_cons] at this ⊢
+        omega
+      | query => simp [depThroughPVf] at hh
+      | pair f1 f2 ihf1 ihf2 =>
+        cases q with
+        | nil =>
+          have hh' : depThroughPVf fuel [] f1 h p = true
+              ∨ depThroughPVf fuel [] f2 h p = true := by
+            simpa [depThroughPVf] using hh
+          cases hh' with
+          | inl hf =>
+            have := ih2 [] f1 h p hf
+            simp only [coordDepth, List.length_nil] at this ⊢
+            omega
+          | inr hg =>
+            have := ih2 [] f2 h p hg
+            simp only [coordDepth, List.length_nil] at this ⊢
+            omega
+        | cons b q' =>
+          cases b with
+          | false =>
+            simp only [depThroughPVf] at hh
+            have := ih2 q' f2 h p hh
+            simp only [coordDepth, List.length_cons] at this ⊢
+            omega
+          | true =>
+            simp only [depThroughPVf] at hh
+            have := ih2 q' f1 h p hh
+            simp only [coordDepth, List.length_cons] at this ⊢
+            omega
+      | comp f1 f2 ihf1 ihf2 =>
+        simp only [depThroughPVf] at hh
+        have := ihf1 q (.comp f2 h) hh
+        simp only [coordDepth] at this ⊢
+        omega
+      | prec f1 f2 _ _ => simp [depThroughPVf] at hh
+      | rfind' f _ => simp [depThroughPVf] at hh
+
+theorem depB2_length_le_coordDepth {cf : OCode} {p : List Bool}
+    (h : depB2 cf p = true) : p.length ≤ coordDepth cf := by
+  have h1 := (depPV2f_and_depThroughPVf_length_le
+    (wgt cf + compCount cf)).1 cf [] p h
+  simpa using h1
+
+/-- Preservation under depB2-rootfree hypotheses (bound via
+the given hit, disclosed not a `Phi(a,m)`). -/
+theorem pair_preserve_hit_of_depB2_rootfree {cf1 cf2 : OCode}
+    (h1 : straightB cf1 = true) (h2 : straightB cf2 = true)
+    (hd1 : depB2 cf1 [] = false) (hd2 : depB2 cf2 [] = false)
+    (hd1f : depB2 cf1 [false] = false)
+    (hd2f : depB2 cf2 [false] = false)
+    (a m t0 : Nat)
+    (hz1 : eVal cf1 (Nat.pair a t0) = 0)
+    (hz2 : eVal cf2 (Nat.pair a t0) = 0) :
+    ∃ t', eVal cf1 (Nat.pair a t') = 0 ∧ eVal cf2 (Nat.pair a t') = 0
+      ∧ t' ≤ (max m t0 + 2)
+          ^ (2 ^ (max (coordDepth cf1) (coordDepth cf2) + 1)) := by
+  set D := max (coordDepth cf1) (coordDepth cf2) + 1 with hDdef
+  set F' : List Bool → Nat :=
+    fun p => if p = [] then m else pathVal p t0 with hF'def
+  have hF : ∀ p, p ≠ [] → F' p = pathVal p t0 := by
+    intro p hp
+    simp [hF'def, hp]
+  have hcons : ∀ p, 0 < p.length → p.length < D →
+      F' p = Nat.pair (F' (p ++ [true])) (F' (p ++ [false])) := by
+    intro p hp0 hpD
+    have hpne : p ≠ [] := by
+      cases p with
+      | nil => simp at hp0
+      | cons b r => simp
+    rw [hF p hpne, hF (p ++ [true]) (by
+      cases p with
+      | nil => simp at hp0
+      | cons b r => simp),
+      hF (p ++ [false]) (by
+      cases p with
+      | nil => simp at hp0
+      | cons b r => simp)]
+    exact pathVal_consistent_point t0 D p hpD
+  have hspec : ∀ q, 0 < q.length → q.length ≤ D →
+      pathVal q (buildCoord D F') = pathVal q t0 := by
+    intro q hq0 hqD
+    have h := buildCoord_spec_ne D F' hcons q hq0 hqD
+    rw [h]
+    exact hF q (by
+      cases q with
+      | nil => simp at hq0
+      | cons b r => simp)
+  have hdet1 : eVal cf1 (Nat.pair a (buildCoord D F'))
+      = eVal cf1 (Nat.pair a t0) := by
+    apply eVal_determined_depB2 h1
+    intro p hp
+    cases p with
+    | nil =>
+      rw [hd1] at hp
+      simp at hp
+    | cons b p' =>
+      cases b with
+      | true =>
+        simp only [pathVal, Nat.unpair_pair]
+      | false =>
+        cases p' with
+        | nil =>
+          rw [hd1f] at hp
+          simp at hp
+        | cons b2 p'' =>
+          have hle := depB2_length_le_coordDepth (cf := cf1) hp
+          simp only [pathVal, Nat.unpair_pair]
+          exact hspec (b2 :: p'') (by simp) (by
+            simp only [List.length_cons] at hle ⊢
+            omega)
+  have hdet2 : eVal cf2 (Nat.pair a (buildCoord D F'))
+      = eVal cf2 (Nat.pair a t0) := by
+    apply eVal_determined_depB2 h2
+    intro p hp
+    cases p with
+    | nil =>
+      rw [hd2] at hp
+      simp at hp
+    | cons b p' =>
+      cases b with
+      | true =>
+        simp only [pathVal, Nat.unpair_pair]
+      | false =>
+        cases p' with
+        | nil =>
+          rw [hd2f] at hp
+          simp at hp
+        | cons b2 p'' =>
+          have hle := depB2_length_le_coordDepth (cf := cf2) hp
+          simp only [pathVal, Nat.unpair_pair]
+          exact hspec (b2 :: p'') (by simp) (by
+            simp only [List.length_cons] at hle ⊢
+            omega)
+  refine ⟨buildCoord D F', hdet1.trans hz1, hdet2.trans hz2, ?_⟩
+  have hb := buildCoord_add_one_le D F' (max m t0) (by
+    intro p _
+    by_cases hp0 : p = []
+    · subst hp0
+      show F' [] ≤ max m t0
+      simp only [hF'def]
+      exact le_max_left _ _
+    · rw [hF p hp0]
+      exact le_trans (pathVal_le p t0) (le_max_right _ _))
+  omega
+
+#print axioms depPV2f_and_depThroughPVf_length_le
+#print axioms depB2_length_le_coordDepth
+#print axioms pair_preserve_hit_of_depB2_rootfree
+
 end SquaredBoundShadow
