@@ -6425,6 +6425,423 @@ theorem routedArmExact_iff_gen {A m' : Nat → Nat} {B0 B1 : OCode}
 #print axioms routedGen_exact_iff_at
 #print axioms routedArmExact_iff_gen
 
+/-! ## 24. (loop_bridgecoding_10, Task 1) General-branch rfind: arbitrary stage 2 over the concrete rfCode index stage
+
+Loop_07 `twoStageRfSel_exact_iff_at` already characterizes an
+arbitrary stage-2 code `S` against a hypothesis-form rfind
+stage, and loop_08 `twoStageFull_exact_iff_leakZeroAt` plugged
+in the progL prec stage-2. Here the remaining instantiations:
+
+- `twoStageRfSel_rfCode_iff`: the index stage is the CONCRETE
+  `rfCode` of loop_06 (`rfind_rfCode_eval`: returns the cond
+  bit at 0 queries from round 0), so for arbitrary `S`:
+  two-stage exactness at an oracle iff `S` is exact at the stop
+  index for the chosen branch. Query counts split as
+  index-stage queries (0 beyond cond) + stage-2 queries at the
+  stop index — the `ExactAt` count on the nose.
+- `twoStageRfSel_choice_exact`: stage 2 = loop_09 `choiceCode
+  X Y` (arbitrary branch codes, general Circ now): with exact
+  `cc`, `X`, `Y`, the rfind-headed selector is lazy-exact at
+  the node for branches of any shape (the rfindSelLeaf
+  construction of loop_06 generalized from leaf branches, via
+  query-remap at stage 1 replaced by `choiceCode` dispatch at
+  the stop index).
+- `twoStageRfSel_rfCode_prec_imp` /
+  `_prec_imp_strong`: prec-headed stage-2 corollaries — the
+  loop_07 `precStage2_exact_imp(_strong)` obstructions (which
+  are loop_06 `precSelGen` at stage 2) stated for the concrete
+  rfCode index stage. -/
+
+/-- Concrete rfCode index stage for arbitrary stage 2. -/
+theorem twoStageRfSel_rfCode_iff {cc S : OCode} {O : Nat → Bool}
+    {acode : Nat} {cond x y : Circ}
+    (hc : ExactAt cc O acode cond) :
+    ExactAt (twoStageRfSel cc rfCode S) O acode (.iteC cond x y)
+      ↔ ExactAtInput S (if (evalC O (assign acode) cond).1 then 1 else 0)
+          O acode (if (evalC O (assign acode) cond).1 then x else y) := by
+  have hcvle : (if (evalC O (assign acode) cond).1 then 1 else 0) ≤ 1 := by
+    cases (evalC O (assign acode) cond).1 <;> simp
+  exact twoStageRfSel_exact_iff_at hc
+    ⟨5, rfind_rfCode_eval O 5 (by norm_num) _ hcvle⟩
+
+/-- General branches through the rfCode index stage with the
+loop_09 two-program choice as stage 2: exact whenever the
+cond/branch subcodes are exact. -/
+theorem twoStageRfSel_choice_exact {cc X Y : OCode} {O : Nat → Bool}
+    {acode : Nat} {cond x y : Circ}
+    (hc : ExactAt cc O acode cond) (hX : ExactAt X O acode x)
+    (hY : ExactAt Y O acode y) :
+    ExactAt (twoStageRfSel cc rfCode (choiceCode X Y)) O acode
+      (.iteC cond x y) := by
+  rw [twoStageRfSel_rfCode_iff hc]
+  by_cases hc0 : (evalC O (assign acode) cond).1 = true
+  · have e1 : (if (evalC O (assign acode) cond).1 then 1 else 0) = 1 := by
+      simp [hc0]
+    have ex : (if (evalC O (assign acode) cond).1 then x else y) = x := by
+      simp [hc0]
+    rw [e1, ex]
+    exact choiceCode_eval1 hX
+  · have hc0f : (evalC O (assign acode) cond).1 = false := by
+      cases h : (evalC O (assign acode) cond).1 with
+      | false => rfl
+      | true => exact absurd h hc0
+    have e0 : (if (evalC O (assign acode) cond).1 then 1 else 0) = 0 := by
+      simp [hc0f]
+    have ey : (if (evalC O (assign acode) cond).1 then x else y) = y := by
+      simp [hc0f]
+    rw [e0, ey]
+    exact choiceCode_eval0 hY
+
+/-- Prec-headed stage 2 over the concrete rfCode stage,
+counting corollary (loop_07 `precStage2_exact_imp`). -/
+theorem twoStageRfSel_rfCode_prec_imp {cc byc bcg : OCode}
+    {O : Nat → Bool} {acode : Nat} {cond x y : Circ}
+    (hc : ExactAt cc O acode cond)
+    (hbyc : ExactAtInput byc 0 O acode y)
+    (hw : ExactAt (twoStageRfSel cc rfCode (.prec byc bcg)) O acode
+      (.iteC cond x y))
+    (hcond : (evalC O (assign acode) cond).1 = true) :
+    2 * (evalC O (assign acode) y).2.1
+      ≤ (evalC O (assign acode) x).2.1 := by
+  have hcvle : (if (evalC O (assign acode) cond).1 then 1 else 0) ≤ 1 := by
+    cases (evalC O (assign acode) cond).1 <;> simp
+  exact precStage2_exact_imp hc
+    ⟨5, rfind_rfCode_eval O 5 (by norm_num) _ hcvle⟩ hbyc hw hcond
+
+/-- Prec-headed stage 2 over the concrete rfCode stage, strong
+two-oracle corollary (loop_07 `precStage2_exact_imp_strong`). -/
+theorem twoStageRfSel_rfCode_prec_imp_strong {cc byc bcg : OCode}
+    {O₁ O₂ : Nat → Bool} {acode : Nat} {cond x y : Circ}
+    (hc₁ : ExactAt cc O₁ acode cond) (hc₂ : ExactAt cc O₂ acode cond)
+    (hbyc₁ : ExactAtInput byc 0 O₁ acode y)
+    (hbyc₂ : ExactAtInput byc 0 O₂ acode y)
+    (hw₁ : ExactAt (twoStageRfSel cc rfCode (.prec byc bcg)) O₁ acode
+      (.iteC cond x y))
+    (hw₂ : ExactAt (twoStageRfSel cc rfCode (.prec byc bcg)) O₂ acode
+      (.iteC cond x y))
+    (hcond₁ : (evalC O₁ (assign acode) cond).1 = true)
+    (hcond₂ : (evalC O₂ (assign acode) cond).1 = true)
+    (hqc : (evalC O₁ (assign acode) cond).2.1
+      = (evalC O₂ (assign acode) cond).2.1)
+    (hqy : (evalC O₁ (assign acode) y).2.1
+      = (evalC O₂ (assign acode) y).2.1)
+    (hvy : (evalC O₁ (assign acode) y).1 = (evalC O₂ (assign acode) y).1)
+    (hvx : (evalC O₁ (assign acode) x).1 ≠ (evalC O₂ (assign acode) x).1) :
+    2 * (evalC O₁ (assign acode) y).2.1 + 1
+      ≤ (evalC O₁ (assign acode) x).2.1 := by
+  have hcvle₁ : (if (evalC O₁ (assign acode) cond).1 then 1 else 0) ≤ 1 := by
+    cases (evalC O₁ (assign acode) cond).1 <;> simp
+  have hcvle₂ : (if (evalC O₂ (assign acode) cond).1 then 1 else 0) ≤ 1 := by
+    cases (evalC O₂ (assign acode) cond).1 <;> simp
+  exact precStage2_exact_imp_strong hc₁ hc₂
+    ⟨5, rfind_rfCode_eval O₁ 5 (by norm_num) _ hcvle₁⟩
+    ⟨5, rfind_rfCode_eval O₂ 5 (by norm_num) _ hcvle₂⟩
+    hbyc₁ hbyc₂ hw₁ hw₂ hcond₁ hcond₂ hqc hqy hvy hvx
+
+/-! ## 25. (loop_bridgecoding_10, Task 2) Routing by (cond value, cond query count)
+
+Loop_09 routing sees only the cond value `cv`. Here the route
+may also see the cond query count `qc = (evalC cond).2.1`. The
+count is only available to the route if some subcode outputs
+`pair cv qc` as its VALUE while spending exactly `qc` queries
+(a count-tracking cond code; stated as the hypothesis `hct`,
+existence not claimed — inside a single `comp`, `OEvalnQ`'s
+count component is summed, not passed). Selector:
+`routedSelCode2 ct route B0 B1 = .comp (.prec B0 B1)
+(.comp route ct)` with route functions
+`A m' : Nat → Nat → Nat` on `(cv, qc)`.
+
+- `RoutedArmExactGen2`: per cond value, the prec-chain at
+  routed level `m' cv qc` (base input `A cv qc`) returns the
+  chosen branch bit and lazy count.
+- `routedGen2_exact_iff_at`: exactness iff `RoutedArmExactGen2`
+  (both directions, arbitrary `m'`, no level hypothesis), by
+  the same factorization as loop_09 with the count tracked
+  through `hct`.
+- Leak reading (`routedGen2_exact_imp_count`): exactness on
+  the then path forces `(m' 1 qc + 1) * qb ≤ qx` where `qb` is
+  B0's count at `A 1 qc` (precChain_count). Routing by count
+  to a higher prec level multiplies the base copies: e.g.
+  `qb = 1`, `qx = 1`, route sends `(1, qc)` to level 1 gives
+  `2 ≤ 1`, impossible — count-routing leaks exactly through
+  the `(m' + 1) * qb` term (`routedGen2_not_exact_of_count`). -/
+
+/-- Selector routed by (cond value, cond query count), via a
+count-tracking cond code `ct`. -/
+def routedSelCode2 (ct route B0 B1 : OCode) : OCode :=
+  .comp (.prec B0 B1) (.comp route ct)
+
+/-- Per-arm conditions for count-routed selectors. -/
+def RoutedArmExactGen2 (A m' : Nat → Nat → Nat) (B0 B1 : OCode)
+    (O : Nat → Bool) (acode : Nat) (cond x y : Circ) : Prop :=
+  ((evalC O (assign acode) cond).1 = false →
+    PrecChain B0 B1 O (A 0 (evalC O (assign acode) cond).2.1)
+      (m' 0 (evalC O (assign acode) cond).2.1)
+      (if (evalC O (assign acode) y).1 then 1 else 0)
+      (evalC O (assign acode) y).2.1)
+  ∧ ((evalC O (assign acode) cond).1 = true →
+    PrecChain B0 B1 O (A 1 (evalC O (assign acode) cond).2.1)
+      (m' 1 (evalC O (assign acode) cond).2.1)
+      (if (evalC O (assign acode) x).1 then 1 else 0)
+      (evalC O (assign acode) x).2.1)
+
+/-- Count-routed exactness characterization (per oracle). -/
+theorem routedGen2_exact_iff_at {ct route B0 B1 : OCode}
+    {A m' : Nat → Nat → Nat} {O : Nat → Bool} {acode : Nat}
+    {cond x y : Circ}
+    (hct : ∃ F, OEvalnQ O F ct 0
+      = some (Nat.pair (if (evalC O (assign acode) cond).1 then 1 else 0)
+          (evalC O (assign acode) cond).2.1,
+        (evalC O (assign acode) cond).2.1))
+    (hroute : ∃ F, OEvalnQ O F route
+      (Nat.pair (if (evalC O (assign acode) cond).1 then 1 else 0)
+        (evalC O (assign acode) cond).2.1)
+      = some (Nat.pair (A (if (evalC O (assign acode) cond).1 then 1 else 0)
+            (evalC O (assign acode) cond).2.1)
+          (m' (if (evalC O (assign acode) cond).1 then 1 else 0)
+            (evalC O (assign acode) cond).2.1), 0)) :
+    ExactAt (routedSelCode2 ct route B0 B1) O acode (.iteC cond x y)
+      ↔ RoutedArmExactGen2 A m' B0 B1 O acode cond x y := by
+  obtain ⟨Fct, hctF0⟩ := hct
+  obtain ⟨Fr, hrFF⟩ := hroute
+  have hcvle : (if (evalC O (assign acode) cond).1 then 1 else 0) ≤ 1 := by
+    cases (evalC O (assign acode) cond).1 <;> simp
+  constructor
+  · intro hw
+    obtain ⟨Fw, hwF0⟩ := hw
+    set F := max (max Fw Fct) Fr + 2 with hFdef
+    have hwF := OEvalnQ_mono Fw F (by omega) _ 0 O _ hwF0
+    have hctF := OEvalnQ_mono Fct F (by omega) _ 0 O _ hctF0
+    have hrF := OEvalnQ_mono Fr F (by omega) _ _ O _ hrFF
+    have hF1 : 1 ≤ F := by omega
+    obtain ⟨u1, v1, qu1, qv1, hrouteCompF, hprecF, hv1eq, hqwhole⟩ :=
+      OEvalnQ_comp_inv O F _ _ 0 _ _ hwF
+    obtain ⟨u2, v2, qu2, qv2, hctF', hrouteF, hv2eq, hqu1⟩ :=
+      OEvalnQ_comp_inv O F _ _ 0 _ _ hrouteCompF
+    have hctv : (u2, qu2) = ((Nat.pair
+        (if (evalC O (assign acode) cond).1 then 1 else 0)
+        (evalC O (assign acode) cond).2.1),
+        (evalC O (assign acode) cond).2.1) :=
+      Option.some.inj (hctF'.symm.trans hctF)
+    obtain ⟨hu2, hqu2⟩ := Prod.mk.injEq .. |>.mp hctv
+    have hrouteComp : (v2, qv2) = (Nat.pair
+        (A (if (evalC O (assign acode) cond).1 then 1 else 0)
+          (evalC O (assign acode) cond).2.1)
+        (m' (if (evalC O (assign acode) cond).1 then 1 else 0)
+          (evalC O (assign acode) cond).2.1), 0) := by
+      rw [hu2] at hrouteF
+      exact Option.some.inj (hrouteF.symm.trans hrF)
+    obtain ⟨hv2, hqv2⟩ := Prod.mk.injEq .. |>.mp hrouteComp
+    have hu1 : u1 = Nat.pair
+        (A (if (evalC O (assign acode) cond).1 then 1 else 0)
+          (evalC O (assign acode) cond).2.1)
+        (m' (if (evalC O (assign acode) cond).1 then 1 else 0)
+          (evalC O (assign acode) cond).2.1) := by
+      rw [hv2eq, hv2]
+    rw [hu1] at hprecF
+    have hqite : ∀ hv : Bool, (evalC O (assign acode) cond).1 = hv →
+        (evalC O (assign acode) (.iteC cond x y)).2.1
+          = (evalC O (assign acode) cond).2.1
+            + (if hv then (evalC O (assign acode) x).2.1
+              else (evalC O (assign acode) y).2.1) := by
+      intro hv hvv
+      cases hv <;> simp [evalC_iteC, hvv]
+    have hvite : ∀ hv : Bool, (evalC O (assign acode) cond).1 = hv →
+        (if (evalC O (assign acode) (.iteC cond x y)).1 then 1 else 0)
+          = (if (evalC O (assign acode)
+              (if hv then x else y)).1 then 1 else 0) := by
+      intro hv hvv
+      cases hv <;> simp [evalC_iteC, hvv]
+    have hqtot : (evalC O (assign acode) (.iteC cond x y)).2.1
+        = (evalC O (assign acode) cond).2.1 + qv1 := by
+      omega
+    by_cases hc0 : (evalC O (assign acode) cond).1 = true
+    · have hcv : (if (evalC O (assign acode) cond).1 then 1 else 0)
+          = 1 := by simp [hc0]
+      have hqv1val : v1 = (if (evalC O (assign acode) x).1 then 1 else 0) := by
+        have h2 := hvite true hc0
+        simp at h2
+        exact hv1eq.symm.trans h2
+      have hq1 : qv1 = (evalC O (assign acode) x).2.1 := by
+        have hqi := hqite true hc0
+        simp at hqi
+        omega
+      constructor
+      · intro h
+        simp [hc0] at h
+      · intro _
+        rw [hcv, hqv1val, hq1] at hprecF
+        exact (precChain_iff_eval
+          (m' 1 (evalC O (assign acode) cond).2.1)
+          (A 1 (evalC O (assign acode) cond).2.1) _ _).mpr ⟨F, hprecF⟩
+    · have hc0f : (evalC O (assign acode) cond).1 = false := by
+        cases h : (evalC O (assign acode) cond).1 with
+        | false => rfl
+        | true => exact absurd h hc0
+      have hcv : (if (evalC O (assign acode) cond).1 then 1 else 0)
+          = 0 := by simp [hc0f]
+      have hqv1val : v1 = (if (evalC O (assign acode) y).1 then 1 else 0) := by
+        have h2 := hvite false hc0f
+        simp at h2
+        exact hv1eq.symm.trans h2
+      have hq1 : qv1 = (evalC O (assign acode) y).2.1 := by
+        have hqi := hqite false hc0f
+        simp at hqi
+        omega
+      constructor
+      · intro _
+        rw [hcv, hqv1val, hq1] at hprecF
+        exact (precChain_iff_eval
+          (m' 0 (evalC O (assign acode) cond).2.1)
+          (A 0 (evalC O (assign acode) cond).2.1) _ _).mpr ⟨F, hprecF⟩
+      · intro h
+        simp [hc0f] at h
+  · intro hArm
+    have hrouteAll : ∀ Fbig : Nat, max Fct Fr ≤ Fbig → 4 ≤ Fbig →
+        Nat.pair 0 (evalC O (assign acode) cond).2.1 ≤ Fbig - 1 →
+        Nat.pair 1 (evalC O (assign acode) cond).2.1 ≤ Fbig - 1 →
+        OEvalnQ O Fbig (.comp route ct) 0
+          = some (Nat.pair (A (if (evalC O (assign acode) cond).1 then 1 else 0)
+                (evalC O (assign acode) cond).2.1)
+              (m' (if (evalC O (assign acode) cond).1 then 1 else 0)
+                (evalC O (assign acode) cond).2.1),
+            (evalC O (assign acode) cond).2.1) := by
+      intro Fbig hFbig hFbig4 e0 e1
+      have hctF := OEvalnQ_mono Fct Fbig (by omega) _ 0 O _ hctF0
+      have hrF := OEvalnQ_mono Fr Fbig (by omega) _ _ O _ hrFF
+      have hpaircv : Nat.pair (if (evalC O (assign acode) cond).1 then 1 else 0)
+          (evalC O (assign acode) cond).2.1 ≤ Fbig - 1 := by
+        cases hcv0 : (evalC O (assign acode) cond).1 <;> simp [hcv0]
+        · exact e0
+        · exact e1
+      have h1 := OEvalnQ_comp_some O Fbig (by omega) route ct 0 _ _ _ _
+        (by omega) hpaircv hctF hrF
+      simpa using h1
+    by_cases hc0 : (evalC O (assign acode) cond).1 = true
+    · have hcv : (if (evalC O (assign acode) cond).1 then 1 else 0)
+          = 1 := by simp [hc0]
+      obtain ⟨Fp, hpF⟩ :=
+        (precChain_iff_eval (m' 1 (evalC O (assign acode) cond).2.1)
+          (A 1 (evalC O (assign acode) cond).2.1) _ _).mp (hArm.2 hc0)
+      set Fbig := Nat.pair (A 0 (evalC O (assign acode) cond).2.1)
+            (m' 0 (evalC O (assign acode) cond).2.1)
+          + Nat.pair (A 1 (evalC O (assign acode) cond).2.1)
+            (m' 1 (evalC O (assign acode) cond).2.1)
+          + Nat.pair 0 (evalC O (assign acode) cond).2.1
+          + Nat.pair 1 (evalC O (assign acode) cond).2.1
+          + (max (max Fp Fct) Fr) + 4 with hFbigdef
+      have hrouteComp := hrouteAll Fbig (by omega) (by omega) (by omega) (by omega)
+      refine ⟨Fbig, ?_⟩
+      have hpF' := OEvalnQ_mono Fp Fbig (by omega) _ _ O _ hpF
+      have hpairA : Nat.pair (A (if (evalC O (assign acode) cond).1 then 1 else 0)
+            (evalC O (assign acode) cond).2.1)
+          (m' (if (evalC O (assign acode) cond).1 then 1 else 0)
+            (evalC O (assign acode) cond).2.1)
+          = Nat.pair (A 1 (evalC O (assign acode) cond).2.1)
+            (m' 1 (evalC O (assign acode) cond).2.1) := by rw [hcv]
+      have hwhole := OEvalnQ_comp_some O Fbig (by omega) (.prec B0 B1)
+        (.comp route ct) 0 _ _ _ _ (by omega) (by omega)
+        hrouteComp (by rw [hpairA]; exact hpF')
+      show OEvalnQ O Fbig (.comp (.prec B0 B1) (.comp route ct)) 0 = _
+      rw [hwhole]
+      simp [evalC_iteC, hc0]
+    · have hc0f : (evalC O (assign acode) cond).1 = false := by
+        cases h : (evalC O (assign acode) cond).1 with
+        | false => rfl
+        | true => exact absurd h hc0
+      have hcv : (if (evalC O (assign acode) cond).1 then 1 else 0)
+          = 0 := by simp [hc0f]
+      obtain ⟨Fp, hpF⟩ :=
+        (precChain_iff_eval (m' 0 (evalC O (assign acode) cond).2.1)
+          (A 0 (evalC O (assign acode) cond).2.1) _ _).mp (hArm.1 hc0f)
+      set Fbig := Nat.pair (A 0 (evalC O (assign acode) cond).2.1)
+            (m' 0 (evalC O (assign acode) cond).2.1)
+          + Nat.pair (A 1 (evalC O (assign acode) cond).2.1)
+            (m' 1 (evalC O (assign acode) cond).2.1)
+          + Nat.pair 0 (evalC O (assign acode) cond).2.1
+          + Nat.pair 1 (evalC O (assign acode) cond).2.1
+          + (max (max Fp Fct) Fr) + 4 with hFbigdef
+      have hrouteComp := hrouteAll Fbig (by omega) (by omega) (by omega) (by omega)
+      refine ⟨Fbig, ?_⟩
+      have hpF' := OEvalnQ_mono Fp Fbig (by omega) _ _ O _ hpF
+      have hpairA : Nat.pair (A (if (evalC O (assign acode) cond).1 then 1 else 0)
+            (evalC O (assign acode) cond).2.1)
+          (m' (if (evalC O (assign acode) cond).1 then 1 else 0)
+            (evalC O (assign acode) cond).2.1)
+          = Nat.pair (A 0 (evalC O (assign acode) cond).2.1)
+            (m' 0 (evalC O (assign acode) cond).2.1) := by rw [hcv]
+      have hwhole := OEvalnQ_comp_some O Fbig (by omega) (.prec B0 B1)
+        (.comp route ct) 0 _ _ _ _ (by omega) (by omega)
+        hrouteComp (by rw [hpairA]; exact hpF')
+      show OEvalnQ O Fbig (.comp (.prec B0 B1) (.comp route ct)) 0 = _
+      rw [hwhole]
+      simp [evalC_iteC, hc0f]
+
+/-- Counting leak for count-routing on the then path:
+exactness forces `(m' 1 qc + 1) * qb ≤ qx`. -/
+theorem routedGen2_exact_imp_count {ct route B0 B1 : OCode}
+    {A m' : Nat → Nat → Nat} {O : Nat → Bool} {acode : Nat}
+    {cond x y : Circ} {v qb : Nat}
+    (hct : ∃ F, OEvalnQ O F ct 0
+      = some (Nat.pair (if (evalC O (assign acode) cond).1 then 1 else 0)
+          (evalC O (assign acode) cond).2.1,
+        (evalC O (assign acode) cond).2.1))
+    (hroute : ∃ F, OEvalnQ O F route
+      (Nat.pair (if (evalC O (assign acode) cond).1 then 1 else 0)
+        (evalC O (assign acode) cond).2.1)
+      = some (Nat.pair (A (if (evalC O (assign acode) cond).1 then 1 else 0)
+            (evalC O (assign acode) cond).2.1)
+          (m' (if (evalC O (assign acode) cond).1 then 1 else 0)
+            (evalC O (assign acode) cond).2.1), 0))
+    (hB0 : ∃ F, OEvalnQ O F B0 (A 1 (evalC O (assign acode) cond).2.1)
+      = some (v, qb))
+    (hcond : (evalC O (assign acode) cond).1 = true)
+    (hex : ExactAt (routedSelCode2 ct route B0 B1) O acode
+      (.iteC cond x y)) :
+    (m' 1 (evalC O (assign acode) cond).2.1 + 1) * qb
+      ≤ (evalC O (assign acode) x).2.1 := by
+  have hchain := ((routedGen2_exact_iff_at hct hroute).mp hex).2 hcond
+  obtain ⟨qb', steps, v', _, hqx, ⟨F', hB0'⟩⟩ := precChain_count _ _ _ _ hchain
+  obtain ⟨Fb, hFb⟩ := hB0
+  obtain ⟨_, hqq⟩ := OEvalnQ_some_unique hFb hB0'
+  rw [← hqq] at hqx
+  omega
+
+/-- Count-routing mismatch obstruction: if the routed level
+already forces more base copies than the lazy count allows,
+the count-routed selector is not exact. -/
+theorem routedGen2_not_exact_of_count {ct route B0 B1 : OCode}
+    {A m' : Nat → Nat → Nat} {O : Nat → Bool} {acode : Nat}
+    {cond x y : Circ} {v qb : Nat}
+    (hct : ∃ F, OEvalnQ O F ct 0
+      = some (Nat.pair (if (evalC O (assign acode) cond).1 then 1 else 0)
+          (evalC O (assign acode) cond).2.1,
+        (evalC O (assign acode) cond).2.1))
+    (hroute : ∃ F, OEvalnQ O F route
+      (Nat.pair (if (evalC O (assign acode) cond).1 then 1 else 0)
+        (evalC O (assign acode) cond).2.1)
+      = some (Nat.pair (A (if (evalC O (assign acode) cond).1 then 1 else 0)
+            (evalC O (assign acode) cond).2.1)
+          (m' (if (evalC O (assign acode) cond).1 then 1 else 0)
+            (evalC O (assign acode) cond).2.1), 0))
+    (hB0 : ∃ F, OEvalnQ O F B0 (A 1 (evalC O (assign acode) cond).2.1)
+      = some (v, qb))
+    (hcond : (evalC O (assign acode) cond).1 = true)
+    (hmis : (evalC O (assign acode) x).2.1
+      < (m' 1 (evalC O (assign acode) cond).2.1 + 1) * qb) :
+    ¬ ExactAt (routedSelCode2 ct route B0 B1) O acode (.iteC cond x y) := by
+  intro hex
+  have hle := routedGen2_exact_imp_count hct hroute hB0 hcond hex
+  omega
+
+#print axioms twoStageRfSel_rfCode_iff
+#print axioms twoStageRfSel_choice_exact
+#print axioms twoStageRfSel_rfCode_prec_imp
+#print axioms twoStageRfSel_rfCode_prec_imp_strong
+#print axioms routedGen2_exact_iff_at
+#print axioms routedGen2_exact_imp_count
+#print axioms routedGen2_not_exact_of_count
+
 /-! ## Axiom audit -/
 
 #print axioms decode_encode
