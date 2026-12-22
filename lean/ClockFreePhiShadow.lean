@@ -9240,6 +9240,167 @@ theorem sharp_prod_cross_odd_rfindNest (s : Nat) :
 #print axioms sharp_prod_cross_d7_rfindNest
 #print axioms sharp_prod_cross_odd_rfindNest
 
+
+/-! ## satCode stratum: Sharp lower bound at satCode codes (loop_clockfreephi_13a)
+
+`tpCode`/`tpVal`/`satCode` replayed from BothCollapseShadow
+(loop_23, read-only sister file; `precChain` already in this
+file with the same definition).  The envelope at a comp node
+charges cf at the envelope input `max x (vBoundU F cg x)`, so
+`PhiAssemblyEnv F (satCode s) 0 ≥ vBoundU F (tpCode (3s)) 0
+= tpVal`-scale `≥ 3^(3s)`, while `altQ (2s+1) ≤ 3^(2s+3)`.
+Hence `altQ (2s+1) ≤ PhiAssemblySharp (3(2s+1)+4) (satCode s) 0`
+for all s ≥ 1: the PhiSubst odd-input shape is DISCHARGED for
+Sharp at satCode codes (own-file replay; shape-match to
+PhiSubst's `satCodeC`, cross-file instantiation not performed). -/
+
+def tpCode : Nat → OCode
+  | 0 => .succ
+  | t + 1 => .pair .succ (tpCode t)
+
+def tpVal : Nat → Nat
+  | 0 => 1
+  | t + 1 => Nat.pair 1 (tpVal t)
+
+def satCode (s : Nat) : OCode :=
+  .comp (.pair (precChain 1) .zero) (tpCode (3 * s))
+
+theorem codeSize_tpCode : ∀ t, codeSize (tpCode t) = 2 * t + 1 := by
+  intro t
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    show codeSize (.pair .succ (tpCode t)) = 2 * (t + 1) + 1
+    simp only [codeSize, ih]
+    omega
+
+theorem tpVal_succ_ge : ∀ t, 3 ^ (t + 1) ≤ tpVal (t + 1) := by
+  intro t
+  induction t with
+  | zero => decide
+  | succ t ih =>
+    show 3 ^ (t + 2) ≤ Nat.pair 1 (tpVal (t + 1))
+    refine le_trans ?_ (sq_le_pair_right 1 (tpVal (t + 1)))
+    calc 3 ^ (t + 2) ≤ 3 ^ (t + 1 + (t + 1)) :=
+          Nat.pow_le_pow_right (by norm_num) (by omega)
+      _ = 3 ^ (t + 1) * 3 ^ (t + 1) := pow_add _ _ _
+      _ ≤ tpVal (t + 1) * tpVal (t + 1) := Nat.mul_le_mul ih ih
+
+theorem vBoundU_tpCode_ge : ∀ (t F : Nat), tpVal t ≤ vBoundU F (tpCode t) 0 := by
+  intro t
+  induction t with
+  | zero => intro F; exact le_rfl
+  | succ t ih =>
+    intro F
+    show Nat.pair 1 (tpVal t) ≤ vBoundU F (.pair .succ (tpCode t)) 0
+    exact pair_mono_local le_rfl (ih F)
+
+theorem rank_tpCode : ∀ t, rank (tpCode t) = 0 := by
+  intro t
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    show rank (.pair .succ (tpCode t)) = 0
+    simp [rank, ih]
+
+theorem rank_precChain_one : rank (precChain 1) = 1 := by decide
+
+theorem rank_satCode : ∀ s, rank (satCode s) = 1 := by
+  intro s
+  show rank (.comp (.pair (precChain 1) .zero) (tpCode (3 * s))) = 1
+  simp [rank, rank_tpCode, rank_precChain_one]
+
+theorem codeSize_satCode : ∀ s, codeSize (satCode s) = 6 * s + 7 := by
+  intro s
+  have hpc : codeSize (precChain 1) = 3 := by decide
+  show codeSize (.comp (.pair (precChain 1) .zero) (tpCode (3 * s))) = 6 * s + 7
+  simp only [codeSize, hpc, codeSize_tpCode]
+  omega
+
+theorem env_satCode_ge : ∀ (F s : Nat), 1 ≤ s →
+    3 ^ (3 * s) ≤ PhiAssemblyEnv F (satCode s) 0 := by
+  intro F s hs
+  have h1 : vBoundU F (tpCode (3 * s)) 0 ≤ PhiAssemblyEnv F (satCode s) 0 := by
+    show vBoundU F (tpCode (3 * s)) 0
+      ≤ PhiAssemblyEnv F (.comp (.pair (precChain 1) .zero) (tpCode (3 * s))) 0
+    refine le_trans ?_ (Nat.le_max_right _ _)
+    refine le_trans (Nat.le_max_right 0 _) ?_
+    exact le_trans (Nat.le_max_right _ _) (le_PhiAssemblyEnv F _ _)
+  have h2 : tpVal (3 * s) ≤ vBoundU F (tpCode (3 * s)) 0 :=
+    vBoundU_tpCode_ge _ _
+  have h3 : 3 ^ (3 * s) ≤ tpVal (3 * s) := by
+    have h := tpVal_succ_ge (3 * s - 1)
+    have he : 3 * s - 1 + 1 = 3 * s := by omega
+    rwa [he] at h
+  exact le_trans h3 (le_trans h2 h1)
+
+theorem altQ_le_three_pow : ∀ d, altQ d ≤ 3 ^ (d + 2) := by
+  intro d
+  have h := altQ_eq d
+  have h9 : (3 : Nat) ^ (d + 2) = 9 * 3 ^ d := by ring
+  rw [h9]
+  omega
+
+/-- Sharp at satCode codes dominates altQ at odd indices:
+`altQ (2s+1) ≤ PhiAssemblySharp (3(2s+1)+4) (satCode s) 0`
+for all s ≥ 1 (hence the PhiSubst odd input for s ≥ 2,
+at the replayed satCode definition). -/
+theorem sharp_satCode_ge_altQ : ∀ s, 1 ≤ s →
+    altQ (2 * s + 1)
+      ≤ PhiAssemblySharp (3 * (2 * s + 1) + 4) (satCode s) 0 := by
+  intro s hs
+  have hEnv := env_satCode_ge (3 * (2 * s + 1) + 4) s hs
+  have hrank := rank_satCode s
+  have hge : (PhiAssemblyEnv (3 * (2 * s + 1) + 4) (satCode s) 0) ^ 2
+      ≤ PhiAssemblySharp (3 * (2 * s + 1) + 4) (satCode s) 0 := by
+    unfold PhiAssemblySharp PhiAssemblySharpSub
+    rw [hrank]
+    calc (PhiAssemblyEnv (3 * (2 * s + 1) + 4) (satCode s) 0) ^ 2
+        = PhiAssemblyEnv (3 * (2 * s + 1) + 4) (satCode s) 0
+          * PhiAssemblyEnv (3 * (2 * s + 1) + 4) (satCode s) 0 := by ring
+      _ ≤ (PhiAssemblyEnv (3 * (2 * s + 1) + 4) (satCode s) 0 + 3)
+          * (PhiAssemblyEnv (3 * (2 * s + 1) + 4) (satCode s) 0 + 3) :=
+        Nat.mul_le_mul (by omega) (by omega)
+      _ = (PhiAssemblyEnv (3 * (2 * s + 1) + 4) (satCode s) 0 + 3) ^ (1 + 1) := by ring
+      _ ≤ codeSize (satCode s)
+          * (PhiAssemblyEnv (3 * (2 * s + 1) + 4) (satCode s) 0 + 3) ^ (1 + 1) :=
+        Nat.le_mul_of_pos_left _ (codeSize_pos _)
+      _ ≤ (codeSize (satCode s)
+          * (PhiAssemblyEnv (3 * (2 * s + 1) + 4) (satCode s) 0 + 3) ^ (1 + 1))
+          * (Nat.sqrt (PhiAssemblyEnv (3 * (2 * s + 1) + 4) (satCode s) 0) + 3) ^ (1 + 1) :=
+        Nat.le_mul_of_pos_right _ (pow_pos (by omega) _)
+      _ ≤ ((codeSize (satCode s)
+          * (PhiAssemblyEnv (3 * (2 * s + 1) + 4) (satCode s) 0 + 3) ^ (1 + 1))
+          * (Nat.sqrt (PhiAssemblyEnv (3 * (2 * s + 1) + 4) (satCode s) 0) + 3) ^ (1 + 1))
+          * 3 ^ 1 :=
+        Nat.le_mul_of_pos_right _ (pow_pos (by norm_num) _)
+  have hsq : 3 ^ (6 * s)
+      ≤ (PhiAssemblyEnv (3 * (2 * s + 1) + 4) (satCode s) 0) ^ 2 := by
+    have h1 : 3 ^ (3 * s) * 3 ^ (3 * s)
+        ≤ PhiAssemblyEnv (3 * (2 * s + 1) + 4) (satCode s) 0
+          * PhiAssemblyEnv (3 * (2 * s + 1) + 4) (satCode s) 0 :=
+      Nat.mul_le_mul hEnv hEnv
+    have h2 : (3 : Nat) ^ (6 * s) = 3 ^ (3 * s) * 3 ^ (3 * s) := by
+      rw [← pow_add]
+      have he : 3 * s + 3 * s = 6 * s := by ring
+      rw [he]
+    rw [h2, pow_two]
+    exact h1
+  have halt : altQ (2 * s + 1) ≤ 3 ^ (6 * s) :=
+    le_trans (altQ_le_three_pow _)
+      (Nat.pow_le_pow_right (by norm_num) (by omega))
+  exact le_trans halt (le_trans hsq hge)
+
+/-- PhiSubst odd-input shape for Sharp at satCode codes. -/
+theorem sharp_satCode_odd_input : ∀ s, 2 ≤ s →
+    altQ (2 * s + 1)
+      ≤ PhiAssemblySharp (3 * (2 * s + 1) + 4) (satCode s) 0 :=
+  fun s hs => sharp_satCode_ge_altQ s (by omega)
+
+#print axioms env_satCode_ge
+#print axioms sharp_satCode_ge_altQ
+#print axioms sharp_satCode_odd_input
+
 #print axioms eval_empty_le_PhiAssembly
 #print axioms tmCost_empty_le_PhiAssembly
 
