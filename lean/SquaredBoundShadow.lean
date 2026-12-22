@@ -57,7 +57,15 @@ straight-line zero-set bases (`eVal_eq_of_eval`,
 `eval_comp_succ_ne_zero`), and (loop sqbound_15) restoration of
 the sqbound_11 wideTree/conjBound/sq1K64-oracle kernel proofs
 (lost in the sqbound_12 restructuring; re-applied with ordering
-fixes — sq1K64_table is now the sole native chunk).
+fixes — sq1K64_table is now the sole native chunk), and (loop
+sqbound_16) succ-boundary zero normal forms with first-hit
+bounds and a disjoint succ-pair search
+(`eVal_comp_left/right_succ_pair_eq_zero`,
+`rfind'_succ_pair_disjoint_none`, `hitBound1/2_*`), generalised
+prec rounds (`prec_cf_query_empty`,
+`rfind'_prec_cf_query_empty`), and clock-unit gap families
+below gadget at fuel `k^2` (`depth1_right_sq1/sq0_gap`,
+`cf4_sq1/sq0_gap`, `cf4_steps_le_sqrt`).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
