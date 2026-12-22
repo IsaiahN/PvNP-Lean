@@ -7371,6 +7371,367 @@ theorem hitBound2_pair_pathCode (p q : List Bool) :
 #print axioms hitBound1_pathPair
 #print axioms hitBound2_pair_pathCode
 
+/-! ## Fuel persistence (sqbound_17, replayed from ClockFreePhiShadow)
+
+OEvalnQ_succ_persist below is replayed verbatim (local names
+eval_succ_guard_local/pair_eq_local/pair_mono_local renamed to
+this file's eval_succ_guard/pair_eq/pair_mono) from
+ClockFreePhiShadow.lean lines 956-1114 (loop clockfreephi_05
+replay of collapse persistence; that file is read-only here and
+its PhiRec/stopIdx machinery is not duplicated). One extra
+fuel step preserves any successful evaluation, at any oracle. -/
+
+theorem OEvalnQ_succ_persist : ∀ (O : Nat → Bool) (F : Nat),
+    ∀ (c : OCode) (x y q : Nat),
+      OEvalnQ O F c x = some (y, q) → OEvalnQ O (F + 1) c x = some (y, q) := by
+  intro O F
+  induction F with
+  | zero =>
+    intro c x y q h
+    simp [OEvalnQ] at h
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x y q h
+      by_cases hx : x ≤ F
+      · have hx1 : x ≤ F + 1 := by omega
+        simp [OEvalnQ, hx, hx1] at h ⊢
+        obtain ⟨rfl, rfl⟩ := h
+        exact ⟨rfl, rfl⟩
+      · simp [OEvalnQ, hx] at h
+    | succ =>
+      intro x y q h
+      by_cases hx : x ≤ F
+      · have hx1 : x ≤ F + 1 := by omega
+        simp [OEvalnQ, hx, hx1] at h ⊢
+        obtain ⟨rfl, rfl⟩ := h
+        exact ⟨rfl, rfl⟩
+      · simp [OEvalnQ, hx] at h
+    | left =>
+      intro x y q h
+      by_cases hx : x ≤ F
+      · have hx1 : x ≤ F + 1 := by omega
+        simp [OEvalnQ, hx, hx1] at h ⊢
+        obtain ⟨rfl, rfl⟩ := h
+        exact ⟨rfl, rfl⟩
+      · simp [OEvalnQ, hx] at h
+    | right =>
+      intro x y q h
+      by_cases hx : x ≤ F
+      · have hx1 : x ≤ F + 1 := by omega
+        simp [OEvalnQ, hx, hx1] at h ⊢
+        obtain ⟨rfl, rfl⟩ := h
+        exact ⟨rfl, rfl⟩
+      · simp [OEvalnQ, hx] at h
+    | query =>
+      intro x y q h
+      by_cases hx : x ≤ F
+      · have hx1 : x ≤ F + 1 := by omega
+        simp [OEvalnQ, hx] at h
+        obtain ⟨hy, rfl⟩ := h
+        simp [OEvalnQ, hx1, hy]
+      · simp [OEvalnQ, hx] at h
+    | pair cf cg ihf ihg =>
+      intro x y q h
+      by_cases hx : x ≤ F
+      · have hx1 : x ≤ F + 1 := by omega
+        cases hf : OEvalnQ O (F + 1) cf x with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          cases hg : OEvalnQ O (F + 1) cg x with
+          | none => simp [OEvalnQ, hx, hf, hg] at h
+          | some pg =>
+            obtain ⟨yf, qf⟩ := pf
+            obtain ⟨yg, qg⟩ := pg
+            simp [OEvalnQ, hx, hf, hg] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have hf' := ihf x yf qf hf
+            have hg' := ihg x yg qg hg
+            simp [OEvalnQ, hx1, hf', hg']
+      · simp [OEvalnQ, hx] at h
+    | comp cf cg ihf ihg =>
+      intro x y q h
+      by_cases hx : x ≤ F
+      · have hx1 : x ≤ F + 1 := by omega
+        cases hg : OEvalnQ O (F + 1) cg x with
+        | none => simp [OEvalnQ, hx, hg] at h
+        | some pg =>
+          obtain ⟨yg, qg⟩ := pg
+          cases hf : OEvalnQ O (F + 1) cf yg with
+          | none => simp [OEvalnQ, hx, hg, hf] at h
+          | some pf =>
+            obtain ⟨yf, qf⟩ := pf
+            simp [OEvalnQ, hx, hg, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have hg' := ihg x yg qg hg
+            have hf' := ihf yg yf qf hf
+            simp [OEvalnQ, hx1, hg', hf']
+      · simp [OEvalnQ, hx] at h
+    | prec cf cg ihf ihg =>
+      intro x y q h
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      by_cases hx : Nat.pair a m ≤ F
+      · have hx1 : Nat.pair a m ≤ F + 1 := by omega
+        cases m with
+        | zero =>
+          cases hf : OEvalnQ O (F + 1) cf a with
+          | none => simp [OEvalnQ, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qb⟩ := pf
+            simp [OEvalnQ, hx, hf] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have hf' := ihf a yf qb hf
+            simp [OEvalnQ, hx1, hf']
+        | succ m =>
+          cases hf : OEvalnQ O (F + 1) cf a with
+          | none => simp [OEvalnQ, hx, hf] at h
+          | some pf =>
+            obtain ⟨yf, qb⟩ := pf
+            cases hrec : OEvalnQ O F (.prec cf cg) (Nat.pair a m) with
+            | none => simp [OEvalnQ, hx, hf, hrec] at h
+            | some pr =>
+              obtain ⟨i, qi⟩ := pr
+              cases hg : OEvalnQ O (F + 1) cg (Nat.pair a (Nat.pair m i)) with
+              | none => simp [OEvalnQ, hx, hf, hrec, hg] at h
+              | some pg =>
+                obtain ⟨z, qz⟩ := pg
+                simp [OEvalnQ, hx, hf, hrec, hg] at h
+                obtain ⟨rfl, rfl⟩ := h
+                have hf' := ihf a yf qb hf
+                have hrec' := ihF (.prec cf cg) (Nat.pair a m) i qi hrec
+                have hg' := ihg _ z qz hg
+                have ha_le : a ≤ F + 1 := by
+                  have h1 : a ≤ Nat.pair a (m + 1) := by
+                    rw [pair_eq]
+                    split_ifs with hh <;> omega
+                  omega
+                have hpairm_le : Nat.pair a m ≤ F :=
+                  le_trans (pair_mono (le_refl a) (Nat.le_succ m)) hx
+                have hcg_le : Nat.pair a (Nat.pair m i) ≤ F + 1 := by
+                  have hcc := eval_succ_guard hg
+                  omega
+                rw [OEvalnQ]
+                simp [hx1, ha_le, hpairm_le, hcg_le, hf', hrec', hg']
+      · simp [OEvalnQ, hx] at h
+    | rfind' cf ihf =>
+      intro x y q h
+      obtain ⟨a, m, rfl⟩ : ∃ a m, Nat.pair a m = x :=
+        ⟨x.unpair.1, x.unpair.2, Nat.pair_unpair x⟩
+      by_cases hx : Nat.pair a m ≤ F
+      · have hx1 : Nat.pair a m ≤ F + 1 := by omega
+        cases hf : OEvalnQ O (F + 1) cf (Nat.pair a m) with
+        | none => simp [OEvalnQ, hx, hf] at h
+        | some pf =>
+          obtain ⟨yv, qx⟩ := pf
+          by_cases hy : yv = 0
+          · simp [OEvalnQ, hx, hf, hy] at h
+            obtain ⟨rfl, rfl⟩ := h
+            have hf' := ihf _ yv qx hf
+            simp [OEvalnQ, hx1, hf', hy]
+          · cases hrec : OEvalnQ O F (.rfind' cf) (Nat.pair a (m + 1)) with
+            | none => simp [OEvalnQ, hx, hf, hy, hrec] at h
+            | some pr =>
+              obtain ⟨res, qr⟩ := pr
+              simp [OEvalnQ, hx, hf, hy, hrec] at h
+              obtain ⟨rfl, rfl⟩ := h
+              have hf' := ihf _ yv qx hf
+              have hrec' := ihF (.rfind' cf) (Nat.pair a (m + 1)) res qr hrec
+              simp [OEvalnQ, hx1, hf', hy, hrec']
+      · simp [OEvalnQ, hx] at h
+
+theorem OEvalnQ_persist_le {O : Nat → Bool} {F G c_x y q : Nat} {c : OCode}
+    (hFG : F ≤ G) (h : OEvalnQ O F c c_x = some (y, q)) :
+    OEvalnQ O G c c_x = some (y, q) := by
+  obtain ⟨d, rfl⟩ : ∃ d, G = F + d := ⟨G - F, by omega⟩
+  induction d with
+  | zero => simpa using h
+  | succ d ih =>
+    rw [show F + (d + 1) = (F + d) + 1 by ring]
+    exact OEvalnQ_succ_persist O (F + d) c c_x y q (ih (by omega))
+
+/-- Every straight-line code evaluates successfully at some
+fuel (empty oracle; fuel chosen from intermediate values). -/
+theorem straight_eval_exists :
+    ∀ (cf : OCode), straightB cf = true → ∀ x,
+      ∃ F y q, OEvalnQ (fun _ => false) F cf x = some (y, q) := by
+  intro cf
+  induction cf with
+  | zero =>
+    intro _ x
+    exact ⟨x + 1, 0, 0, by simp [OEvalnQ]⟩
+  | succ =>
+    intro _ x
+    exact ⟨x + 1, x + 1, 0, by simp [OEvalnQ]⟩
+  | left =>
+    intro _ x
+    exact ⟨x + 1, x.unpair.1, 0, by simp [OEvalnQ]⟩
+  | right =>
+    intro _ x
+    exact ⟨x + 1, x.unpair.2, 0, by simp [OEvalnQ]⟩
+  | query =>
+    intro _ x
+    exact ⟨x + 1, 0, 1, by simp [OEvalnQ]⟩
+  | pair cf cg ihf ihg =>
+    intro hst x
+    simp only [straightB, Bool.and_eq_true] at hst
+    obtain ⟨F1, yf, qf, hf⟩ := ihf hst.1 x
+    obtain ⟨F2, yg, qg, hg⟩ := ihg hst.2 x
+    obtain ⟨M, hM1, hM2, hM3⟩ : ∃ M, F1 ≤ M + 1 ∧ F2 ≤ M + 1 ∧ x ≤ M :=
+      ⟨max (max F1 F2) (x + 1) - 1,
+        by omega, by omega, by omega⟩
+    refine ⟨M + 1, Nat.pair yf yg, qf + qg, ?_⟩
+    have hf' := OEvalnQ_persist_le hM1 hf
+    have hg' := OEvalnQ_persist_le hM2 hg
+    simp [OEvalnQ, hM3, hf', hg']
+  | comp cf cg ihf ihg =>
+    intro hst x
+    simp only [straightB, Bool.and_eq_true] at hst
+    obtain ⟨F1, yg, qg, hg⟩ := ihg hst.2 x
+    obtain ⟨F2, y, qf, hf⟩ := ihf hst.1 yg
+    obtain ⟨M, hM1, hM2, hM3, hM4⟩ :
+        ∃ M, F1 ≤ M + 1 ∧ F2 ≤ M + 1 ∧ x ≤ M ∧ yg ≤ M :=
+      ⟨max (max (max F1 F2) (x + 1)) (yg + 1) - 1,
+        by omega, by omega, by omega, by omega⟩
+    refine ⟨M + 1, y, qg + qf, ?_⟩
+    have hg' := OEvalnQ_persist_le hM1 hg
+    have hf' := OEvalnQ_persist_le hM2 hf
+    simp [OEvalnQ, hM3, hM4, hg', hf']
+  | prec cf cg _ _ =>
+    intro hst
+    simp [straightB] at hst
+  | rfind' cf _ =>
+    intro hst
+    simp [straightB] at hst
+
+/-- Threshold form of `prec_cf_query_empty` (sqbound_16): the
+seed evaluation of `cf` is only needed at fuels `>= F0`. -/
+theorem prec_cf_query_empty_from (cf : OCode) (b q a F0 : Nat)
+    (hcf : ∀ g, F0 ≤ g → a ≤ g →
+      OEvalnQ (fun _ => false) (g + 1) cf a = some (b, q)) :
+    ∀ (t f : Nat), F0 + t ≤ f →
+      (∀ s ≤ t, Nat.pair a s ≤ f - (t - s)) →
+      (∀ s < t, Nat.pair a (Nat.pair s (if s = 0 then b else 0))
+        ≤ f - (t - s) + 1) →
+      OEvalnQ (fun _ => false) (f + 1) (.prec cf .query) (Nat.pair a t)
+        = if t = 0 then some (b, q) else some (0, t * (q + 1) + q) := by
+  intro t
+  induction t with
+  | zero =>
+    intro f hFt h3 _
+    have ha : a ≤ f := by
+      have h1 := h3 0 le_rfl
+      simp at h1
+      have h2 : a ≤ Nat.pair a 0 := by
+        have hsq := sq_fst_le_pair a 0
+        by_cases ha0 : a = 0
+        · omega
+        · have h3' : a ≤ a * a := Nat.le_mul_of_pos_right a (by omega)
+          simp at hsq ⊢
+          omega
+      omega
+    have hg : Nat.pair a 0 ≤ f := by
+      have := h3 0 le_rfl
+      simpa using this
+    simp [OEvalnQ, Nat.unpair_pair, hg, hcf f (by omega) ha]
+  | succ t ih =>
+    intro f hFt h3 h4
+    obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    have ha' : a ≤ f' := by
+      have h1 := h3 0 (by omega)
+      simp at h1
+      have h2 : a ≤ Nat.pair a 0 := by
+        have hsq := sq_fst_le_pair a 0
+        by_cases ha0 : a = 0
+        · omega
+        · have h3' : a ≤ a * a := Nat.le_mul_of_pos_right a (by omega)
+          simp at hsq ⊢
+          omega
+      omega
+    have hrec := ih f' (by omega) (by
+      intro s hs
+      have := h3 s (by omega)
+      omega) (by
+      intro s hs
+      have := h4 s (by omega)
+      omega)
+    have hgouter : Nat.pair a (t + 1) ≤ f' + 1 := by
+      have := h3 (t + 1) le_rfl
+      simpa using this
+    have hgq : Nat.pair a (Nat.pair t (if t = 0 then b else 0))
+        ≤ f' + 1 := by
+      have := h4 t (by omega)
+      omega
+    have hcf1 := hcf (f' + 1) (by omega) (by omega)
+    by_cases ht0 : t = 0
+    · subst ht0
+      have hgq0 : Nat.pair a (Nat.pair 0 b) ≤ f' + 1 := by
+        simpa using hgq
+      have hg0 : Nat.pair a 0 ≤ f' := by
+        have := h3 0 (by omega)
+        simpa using this
+      have hcf0 := hcf f' (by omega) ha'
+      simp [OEvalnQ, Nat.unpair_pair, hgouter, ha', hcf1, hcf0, hrec, hgq0,
+        hg0] <;> ring
+    · have hrec' : OEvalnQ (fun _ => false) (f' + 1) (.prec cf .query)
+          (Nat.pair a t) = some (0, t * (q + 1) + q) := by
+        rwa [if_neg ht0] at hrec
+      have hstep : OEvalnQ (fun _ => false) (f' + 1 + 1)
+            (.prec cf .query) (Nat.pair a (t + 1))
+          = do
+            guard (Nat.pair a (t + 1) ≤ f' + 1)
+            let (_b, qb) ← OEvalnQ (fun _ => false) (f' + 1 + 1) cf a
+            let (i, qi) ← OEvalnQ (fun _ => false) (f' + 1)
+              (.prec cf .query) (Nat.pair a t)
+            let (z, qz) ← OEvalnQ (fun _ => false) (f' + 1 + 1) .query
+              (Nat.pair a (Nat.pair t i))
+            return (z, qb + qi + qz) := by
+        have ha1 : a ≤ f' + 1 := by omega
+        simp [OEvalnQ, Nat.unpair_pair, hgouter, ha1]
+      have hgq0 : Nat.pair a (Nat.pair t 0) ≤ f' + 1 := by
+        rwa [if_neg ht0] at hgq
+      rw [hstep, hrec']
+      have ha1 : a ≤ f' + 1 := by omega
+      simp [OEvalnQ, ha1, hgq0, ht0, hgouter, hcf1] <;> ring
+
+/-- `H(prec cf .query)` for straight-line `cf`: seed evaluation
+is fuel-uniform above the existence threshold (persistence),
+so the prec rounds lemma applies with `F0 + t <= f`. -/
+theorem prec_cf_query_empty_of_straight (cf : OCode)
+    (hst : straightB cf = true) (a : Nat) :
+    ∃ (F0 b q : Nat),
+      (∀ g, F0 ≤ g → a ≤ g →
+        OEvalnQ (fun _ => false) (g + 1) cf a = some (b, q)) ∧
+      ∀ (t f : Nat), F0 + t ≤ f →
+        (∀ s ≤ t, Nat.pair a s ≤ f - (t - s)) →
+        (∀ s < t, Nat.pair a (Nat.pair s (if s = 0 then b else 0))
+          ≤ f - (t - s) + 1) →
+        OEvalnQ (fun _ => false) (f + 1) (.prec cf .query) (Nat.pair a t)
+          = if t = 0 then some (b, q) else some (0, t * (q + 1) + q) := by
+  obtain ⟨F1, b, q, h1⟩ := straight_eval_exists cf hst a
+  refine ⟨F1, b, q, fun g hg _ => OEvalnQ_persist_le (by omega) h1, ?_⟩
+  intro t f hFt h3 h4
+  have ha : a ≤ f := by
+    have h1' := h3 0 (by omega)
+    simp at h1'
+    have h2 : a ≤ Nat.pair a 0 := by
+      have hsq := sq_fst_le_pair a 0
+      by_cases ha0 : a = 0
+      · omega
+      · have h3' : a ≤ a * a := Nat.le_mul_of_pos_right a (by omega)
+        simp at hsq ⊢
+        omega
+    omega
+  exact prec_cf_query_empty_from cf b q a F1
+    (fun g hg _ => OEvalnQ_persist_le (by omega) h1) t f hFt h3 h4
+
+#print axioms OEvalnQ_succ_persist
+#print axioms OEvalnQ_persist_le
+#print axioms straight_eval_exists
+#print axioms prec_cf_query_empty_from
+#print axioms prec_cf_query_empty_of_straight
+
 #print axioms query_bound
 #print axioms tmCost_query_bound
 #print axioms conjBound_false_sq1
