@@ -7127,6 +7127,285 @@ theorem PhiP_le_PhiAssemblyBound : ∀ (F : Nat) (c : OCode) (x : Nat),
 
 #print axioms PhiP_le_PhiAssemblyBound
 
+
+/-- Closed-form bound for the assembly target, by code induction:
+pair by the subcode bounds, comp by the PsiEnv envelope terms,
+prec by `PhiP_le_PhiAssemblyBound`, rfind' by the stopIdx count
+absorbed into the rank exponent. -/
+theorem PhiAssembly_le_PhiAssemblyBound : ∀ (c : OCode) (F x : Nat),
+    PhiAssembly F c x ≤ PhiAssemblyBound F c x := by
+  intro c
+  induction c with
+  | zero =>
+    intro F x
+    exact Nat.zero_le _
+  | succ =>
+    intro F x
+    exact Nat.zero_le _
+  | left =>
+    intro F x
+    exact Nat.zero_le _
+  | right =>
+    intro F x
+    exact Nat.zero_le _
+  | query =>
+    intro F x
+    exact one_le_PhiAssemblyBound _ _ _
+  | pair cf cg ihf ihg =>
+    intro F x
+    rw [PhiAssembly_pair]
+    have hbc : PhiAssemblyBound F cf x
+        ≤ codeSize cf * (3 ^ F
+          * (Nat.sqrt (PhiAssemblyEnv F (.pair cf cg) x) + 3)
+            ^ (rank (.pair cf cg) + 1)
+          * 3 ^ (rank (.pair cf cg))) := by
+      refine le_trans (PhiAssemblyBound_le_loose
+        (d := .pair cf cg) (x := x) (z := x) ?_) ?_
+      · simp only [PhiAssemblyEnv]; exact Nat.le_max_left _ _
+      · have hP : (Nat.sqrt (PhiAssemblyEnv F (.pair cf cg) x) + 3)
+            ^ (rank cf + 1)
+            ≤ (Nat.sqrt (PhiAssemblyEnv F (.pair cf cg) x) + 3)
+              ^ (rank (.pair cf cg) + 1) :=
+          Nat.pow_le_pow_right (by omega)
+            (by simp only [rank]; omega)
+        have hR : 3 ^ (rank cf) ≤ 3 ^ (rank (.pair cf cg)) :=
+          pow3_le_of_le (by simp only [rank]; exact Nat.le_max_left _ _)
+        calc codeSize cf * 3 ^ F
+              * (Nat.sqrt (PhiAssemblyEnv F (.pair cf cg) x) + 3)
+                ^ (rank cf + 1) * 3 ^ (rank cf)
+            ≤ codeSize cf * 3 ^ F
+              * (Nat.sqrt (PhiAssemblyEnv F (.pair cf cg) x) + 3)
+                ^ (rank (.pair cf cg) + 1) * 3 ^ (rank (.pair cf cg)) :=
+            Nat.mul_le_mul (Nat.mul_le_mul le_rfl hP) hR
+          _ = codeSize cf * (3 ^ F
+              * (Nat.sqrt (PhiAssemblyEnv F (.pair cf cg) x) + 3)
+                ^ (rank (.pair cf cg) + 1)
+              * 3 ^ (rank (.pair cf cg))) := by ring
+    have hbg : PhiAssemblyBound F cg x
+        ≤ codeSize cg * (3 ^ F
+          * (Nat.sqrt (PhiAssemblyEnv F (.pair cf cg) x) + 3)
+            ^ (rank (.pair cf cg) + 1)
+          * 3 ^ (rank (.pair cf cg))) := by
+      refine le_trans (PhiAssemblyBound_le_loose
+        (d := .pair cf cg) (x := x) (z := x) ?_) ?_
+      · simp only [PhiAssemblyEnv]; exact Nat.le_max_right _ _
+      · have hP : (Nat.sqrt (PhiAssemblyEnv F (.pair cf cg) x) + 3)
+            ^ (rank cg + 1)
+            ≤ (Nat.sqrt (PhiAssemblyEnv F (.pair cf cg) x) + 3)
+              ^ (rank (.pair cf cg) + 1) :=
+          Nat.pow_le_pow_right (by omega)
+            (by simp only [rank]; omega)
+        have hR : 3 ^ (rank cg) ≤ 3 ^ (rank (.pair cf cg)) :=
+          pow3_le_of_le (by simp only [rank]; exact Nat.le_max_right _ _)
+        calc codeSize cg * 3 ^ F
+              * (Nat.sqrt (PhiAssemblyEnv F (.pair cf cg) x) + 3)
+                ^ (rank cg + 1) * 3 ^ (rank cg)
+            ≤ codeSize cg * 3 ^ F
+              * (Nat.sqrt (PhiAssemblyEnv F (.pair cf cg) x) + 3)
+                ^ (rank (.pair cf cg) + 1) * 3 ^ (rank (.pair cf cg)) :=
+            Nat.mul_le_mul (Nat.mul_le_mul le_rfl hP) hR
+          _ = codeSize cg * (3 ^ F
+              * (Nat.sqrt (PhiAssemblyEnv F (.pair cf cg) x) + 3)
+                ^ (rank (.pair cf cg) + 1)
+              * 3 ^ (rank (.pair cf cg))) := by ring
+    calc PhiAssembly F cf x + PhiAssembly F cg x
+        ≤ codeSize cf * (3 ^ F
+            * (Nat.sqrt (PhiAssemblyEnv F (.pair cf cg) x) + 3)
+              ^ (rank (.pair cf cg) + 1) * 3 ^ (rank (.pair cf cg)))
+          + codeSize cg * (3 ^ F
+            * (Nat.sqrt (PhiAssemblyEnv F (.pair cf cg) x) + 3)
+              ^ (rank (.pair cf cg) + 1) * 3 ^ (rank (.pair cf cg))) :=
+        Nat.add_le_add (le_trans (ihf F x) hbc) (le_trans (ihg F x) hbg)
+      _ = (codeSize cf + codeSize cg) * (3 ^ F
+            * (Nat.sqrt (PhiAssemblyEnv F (.pair cf cg) x) + 3)
+              ^ (rank (.pair cf cg) + 1) * 3 ^ (rank (.pair cf cg))) := by ring
+      _ ≤ codeSize (.pair cf cg) * (3 ^ F
+            * (Nat.sqrt (PhiAssemblyEnv F (.pair cf cg) x) + 3)
+              ^ (rank (.pair cf cg) + 1) * 3 ^ (rank (.pair cf cg))) :=
+        Nat.mul_le_mul_right _ (by simp only [codeSize]; omega)
+      _ = PhiAssemblyBound F (.pair cf cg) x := by
+        unfold PhiAssemblyBound; ring
+  | comp cf cg _ _ =>
+    intro F x
+    rw [PhiAssembly_comp, PhiCompEnv_eq]
+    have hEnvCg : PhiAssemblyEnv F cg x
+        ≤ PhiAssemblyEnv F (.comp cf cg) x := by
+      simp only [PhiAssemblyEnv]; exact Nat.le_max_left _ _
+    have hEnvCf : PhiAssemblyEnv F cf (max x (vBoundU F cg x))
+        ≤ PhiAssemblyEnv F (.comp cf cg) x := by
+      simp only [PhiAssemblyEnv]; exact Nat.le_max_right _ _
+    have hFle : F ≤ PhiAssemblyEnv F (.comp cf cg) x :=
+      le_trans (Nat.le_max_left _ _) (le_PhiAssemblyEnv F (.comp cf cg) x)
+    have hcg : PsiEnv F cg x
+        ≤ codeSize cg * (3 ^ F
+          * (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+            ^ (rank (.comp cf cg) + 1) * 3 ^ (rank (.comp cf cg))) := by
+      have h1 : (Nat.sqrt F + 3) ^ (erank cg)
+          ≤ (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+            ^ (rank (.comp cf cg)) :=
+        le_trans (Nat.pow_le_pow_left
+          (Nat.add_le_add_right (Nat.sqrt_le_sqrt hFle) 3) _)
+          (Nat.pow_le_pow_right (by omega)
+            (le_trans (erank_le_rank cg)
+              (by simp only [rank]; exact Nat.le_max_right _ _)))
+      have h2 : Nat.sqrt (max F x) + 3
+          ≤ Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3 :=
+        Nat.add_le_add_right (Nat.sqrt_le_sqrt
+          (le_trans (le_PhiAssemblyEnv F cg x) hEnvCg)) 3
+      calc PsiEnv F cg x
+          = (codeSize cg * (Nat.sqrt F + 3) ^ (erank cg))
+            * (Nat.sqrt (max F x) + 3) := rfl
+        _ ≤ (codeSize cg
+            * (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+              ^ (rank (.comp cf cg)))
+            * (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3) :=
+            Nat.mul_le_mul (Nat.mul_le_mul_left _ h1) h2
+        _ = codeSize cg
+            * (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+              ^ (rank (.comp cf cg) + 1) := by
+            rw [pow_succ]; ring
+        _ ≤ codeSize cg * (3 ^ F
+            * (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+              ^ (rank (.comp cf cg) + 1) * 3 ^ (rank (.comp cf cg))) := by
+            refine Nat.mul_le_mul_left _ ?_
+            calc (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+                  ^ (rank (.comp cf cg) + 1)
+                ≤ 3 ^ F * (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+                  ^ (rank (.comp cf cg) + 1) :=
+                Nat.le_mul_of_pos_left _
+                  (Nat.pow_pos (show (0 : Nat) < 3 by norm_num))
+              _ ≤ 3 ^ F * (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+                  ^ (rank (.comp cf cg) + 1) * 3 ^ (rank (.comp cf cg)) :=
+                Nat.le_mul_of_pos_right _
+                  (Nat.pow_pos (show (0 : Nat) < 3 by norm_num))
+    have hcf : PsiEnv F cf (max x (vBoundU F cg x))
+        ≤ codeSize cf * (3 ^ F
+          * (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+            ^ (rank (.comp cf cg) + 1) * 3 ^ (rank (.comp cf cg))) := by
+      have h1 : (Nat.sqrt F + 3) ^ (erank cf)
+          ≤ (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+            ^ (rank (.comp cf cg)) :=
+        le_trans (Nat.pow_le_pow_left
+          (Nat.add_le_add_right (Nat.sqrt_le_sqrt hFle) 3) _)
+          (Nat.pow_le_pow_right (by omega)
+            (le_trans (erank_le_rank cf)
+              (by simp only [rank]; exact Nat.le_max_left _ _)))
+      have h2 : Nat.sqrt (max F (max x (vBoundU F cg x))) + 3
+          ≤ Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3 :=
+        Nat.add_le_add_right (Nat.sqrt_le_sqrt
+          (le_trans (le_PhiAssemblyEnv F cf _) hEnvCf)) 3
+      calc PsiEnv F cf (max x (vBoundU F cg x))
+          = (codeSize cf * (Nat.sqrt F + 3) ^ (erank cf))
+            * (Nat.sqrt (max F (max x (vBoundU F cg x))) + 3) := rfl
+        _ ≤ (codeSize cf
+            * (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+              ^ (rank (.comp cf cg)))
+            * (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3) :=
+            Nat.mul_le_mul (Nat.mul_le_mul_left _ h1) h2
+        _ = codeSize cf
+            * (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+              ^ (rank (.comp cf cg) + 1) := by
+            rw [pow_succ]; ring
+        _ ≤ codeSize cf * (3 ^ F
+            * (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+              ^ (rank (.comp cf cg) + 1) * 3 ^ (rank (.comp cf cg))) := by
+            refine Nat.mul_le_mul_left _ ?_
+            calc (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+                  ^ (rank (.comp cf cg) + 1)
+                ≤ 3 ^ F * (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+                  ^ (rank (.comp cf cg) + 1) :=
+                Nat.le_mul_of_pos_left _
+                  (Nat.pow_pos (show (0 : Nat) < 3 by norm_num))
+              _ ≤ 3 ^ F * (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+                  ^ (rank (.comp cf cg) + 1) * 3 ^ (rank (.comp cf cg)) :=
+                Nat.le_mul_of_pos_right _
+                  (Nat.pow_pos (show (0 : Nat) < 3 by norm_num))
+    calc PsiEnv F cg x + PsiEnv F cf (max x (vBoundU F cg x))
+        ≤ codeSize cg * (3 ^ F
+            * (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+              ^ (rank (.comp cf cg) + 1) * 3 ^ (rank (.comp cf cg)))
+          + codeSize cf * (3 ^ F
+            * (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+              ^ (rank (.comp cf cg) + 1) * 3 ^ (rank (.comp cf cg))) :=
+        Nat.add_le_add hcg hcf
+      _ = (codeSize cg + codeSize cf) * (3 ^ F
+            * (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+              ^ (rank (.comp cf cg) + 1) * 3 ^ (rank (.comp cf cg))) := by ring
+      _ ≤ codeSize (.comp cf cg) * (3 ^ F
+            * (Nat.sqrt (PhiAssemblyEnv F (.comp cf cg) x) + 3)
+              ^ (rank (.comp cf cg) + 1) * 3 ^ (rank (.comp cf cg))) :=
+        Nat.mul_le_mul_right _ (by simp only [codeSize]; omega)
+      _ = PhiAssemblyBound F (.comp cf cg) x := by
+        unfold PhiAssemblyBound; ring
+  | prec cf cg _ _ =>
+    intro F x
+    rw [PhiAssembly_prec]
+    exact PhiP_le_PhiAssemblyBound F (.prec cf cg) x
+  | rfind' cf ihcf =>
+    intro F x
+    rw [PhiAssembly_rfind]
+    simp only [PhiRfindTerm]
+    have hterm : ∀ k, k ≤ stopIdx cf x F →
+        PhiAssembly F cf (Nat.pair x.unpair.1 (x.unpair.2 + k))
+        ≤ codeSize cf * 3 ^ F
+          * (Nat.sqrt (PhiAssemblyEnv F (.rfind' cf) x) + 3)
+            ^ (rank cf + 1) * 3 ^ (rank cf) := by
+      intro k hk
+      refine le_trans (ihcf F _) (PhiAssemblyBound_le_loose
+        (d := .rfind' cf) (x := x)
+        (z := Nat.pair x.unpair.1 (x.unpair.2 + k)) ?_)
+      refine le_trans (PhiAssemblyEnv_mono F F le_rfl cf _
+        (Nat.pair x (x + Nat.sqrt F)) ?_) ?_
+      · have hstop : stopIdx cf x F ≤ Nat.sqrt F :=
+          stopIdx_le_sqrt_rfind cf x F
+        have hsnd := snd_unpair_le_sqrt x
+        have hsx : Nat.sqrt x ≤ x := Nat.sqrt_le_self x
+        exact pair_mono_local (fst_le_self x) (by omega)
+      · simp only [PhiAssemblyEnv]
+        exact Nat.le_max_right _ _
+    have e2 : (Nat.sqrt (PhiAssemblyEnv F (.rfind' cf) x) + 3)
+          ^ (rank cf + 2)
+        = (Nat.sqrt (PhiAssemblyEnv F (.rfind' cf) x) + 3)
+          ^ (rank cf + 1)
+          * (Nat.sqrt (PhiAssemblyEnv F (.rfind' cf) x) + 3) := by
+      rw [show rank cf + 2 = (rank cf + 1) + 1 from by omega]
+      exact pow_succ _ _
+    have hcnt : stopIdx cf x F + 1
+        ≤ Nat.sqrt (PhiAssemblyEnv F (.rfind' cf) x) + 3 := by
+      have h1 := stopIdx_le_sqrt_rfind cf x F
+      have h2 : F ≤ PhiAssemblyEnv F (.rfind' cf) x :=
+        le_trans (Nat.le_max_left _ _)
+          (le_PhiAssemblyEnv F (.rfind' cf) x)
+      have h3 := Nat.sqrt_le_sqrt h2
+      omega
+    calc EBSumOfC (fun k => PhiAssembly F cf
+            (Nat.pair x.unpair.1 (x.unpair.2 + k))) (stopIdx cf x F)
+        ≤ (stopIdx cf x F + 1)
+          * (codeSize cf * 3 ^ F
+            * (Nat.sqrt (PhiAssemblyEnv F (.rfind' cf) x) + 3)
+              ^ (rank cf + 1) * 3 ^ (rank cf)) :=
+        EBSumOfC_le hterm
+      _ ≤ (Nat.sqrt (PhiAssemblyEnv F (.rfind' cf) x) + 3)
+          * (codeSize cf * 3 ^ F
+            * (Nat.sqrt (PhiAssemblyEnv F (.rfind' cf) x) + 3)
+              ^ (rank cf + 1) * 3 ^ (rank cf)) :=
+        Nat.mul_le_mul_right _ hcnt
+      _ = codeSize cf * 3 ^ F
+          * (Nat.sqrt (PhiAssemblyEnv F (.rfind' cf) x) + 3)
+            ^ (rank cf + 2) * 3 ^ (rank cf) := by
+        rw [e2]; ring
+      _ ≤ PhiAssemblyBound F (.rfind' cf) x := by
+        unfold PhiAssemblyBound
+        have hr1 : rank cf + 2 ≤ rank (.rfind' cf) + 1 := by
+          simp only [rank]; omega
+        have hr2 : rank cf ≤ rank (.rfind' cf) := by
+          simp only [rank]; omega
+        exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul
+          (by simp only [codeSize]; omega) le_rfl)
+          (Nat.pow_le_pow_right (by omega) hr1)) (pow3_le_of_le hr2)
+
+#print axioms PhiAssembly_le_PhiAssemblyBound
+
 #print axioms eval_empty_le_PhiAssembly
 #print axioms tmCost_empty_le_PhiAssembly
 
