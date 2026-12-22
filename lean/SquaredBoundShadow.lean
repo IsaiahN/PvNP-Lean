@@ -126,7 +126,12 @@ ZOOM depB2-path frontier) depB2 length bound
 preservation (`pair_preserve_hit_of_depB2_rootfree`, bound
 via the given hit — not a `Phi(a,m)`); fresh frontier-value
 solving at depth>=2 under depB2 remains open (see
-loop_sqbound_24).
+loop_sqbound_24), and (loop sqbound_25, ZOOM depB2 frontier)
+comp with depB2-truehead inner (`Phi=m`) and the depB2
+maximal-coordinate unboundedness counterexample
+(`comp left (comp right right)`, path `[false,true]`
+unbounded at zeros — syntactic maximal depB2 bounding is
+false; see loop_sqbound_25).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
