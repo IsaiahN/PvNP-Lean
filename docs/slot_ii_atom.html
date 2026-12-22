@@ -234,8 +234,8 @@ anywhere in this scoping.</li>
 <p><strong>Final synthesis (2026-12-21).</strong> The whole slot-(ii)
 programme is now synthesized in
 <a href="https://github.com/IsaiahN/PvNP-Lean/blob/main/papers/final_verdict_synthesis.md">papers/final_verdict_synthesis.md</a>
-(landed records at or before commit <code>f68967f5</code>, plus a dated
-addendum refreshing it to <code>67b44a6b</code>; no new kernel claim).
+(landed records at or before commit <code>f68967f5</code>, plus dated
+addenda refreshing it to <code>dac00c13</code>; no new kernel claim).
 Headline: attainability of the pump condition A4 is
 classified by clock class (derived for constant, input, code-only by
 the separation iff, TM2 steps and minimal fuel; refuted at proved gap
@@ -249,13 +249,19 @@ remain undecidable-from-text). The minimum covering set stands at 7
 slots, reducible to 6 only if product attainability collapses into
 the linear both-class; the deciding lemmas are named there. Open at the refreshed cutoff:
 the two persistence inductions (EmptyPhi-iter for squared clocks,
-PsiU3m2/OracleBoundProd for product; the PsiU3m2 closed form itself
-landed in collapse_18, bound-form crossing only), the clock-free Phi tail beyond banked slice 3, and
+now isolated at general straight-pair simultaneous solvability by
+sqbound_16; product actual persistence after collapse_19, where
+EBT3 domination is proved only for the v2 envelope cap whose
+attainments saturate in bound form while actual tmCost guard-fails),
+the clock-free Phi tail beyond banked slice 3, and
 one native_decide chunk
 (<code>sq1K64_table</code>) in the committed SquaredBoundShadow
 (<code>sq0K16_oracle</code> is kernel since sqbound_14). Since the
-original cutoff, section 39 now ports TM2 emptiness into this file,
-lazy iteC for progL is characterized exactly by leakZeroAt, and the
+original cutoff, sections 39-42 now port TM2 emptiness and the
+product, squared and bridge candidates into this file,
+lazy iteC for progL is characterized exactly by leakZeroAt and
+obstructed for the prec-selector and eager-pair classes
+(bridgecoding_05), and the
 B0 reverse is refuted globally for prog (proved on its image only).
 No P=NP/P!=NP consequence and no circuit lower bound is claimed
 anywhere in the synthesis.</p>

@@ -650,3 +650,211 @@ respectively), so the docs paragraph is minimally edited at this
 refresh to say so; its cutoff clause now points to this addendum.
 
 P VS NP: OPEN. NO CIRCUIT LOWER BOUND. THE KERNEL IS THE ARBITER.
+
+## Addendum 2 on 2026-12-21 (refresh to HEAD dac00c13)
+
+Scope: append-only. Cutoff is HEAD
+dac00c1305039dace09549f9c3ec51ff6ca64912. The first addendum above
+(cutoff 67b44a6b, salvaged with its postscript at 0af589f3 after
+this room died mid-refresh) is history and is not rewritten, except
+that its collapse_18 postscript is corrected in item B3 below by
+the later landed collapse_18 record. Commits landed since
+67b44a6b and cited here, all verified by git rev-parse: 784e9a3f,
+732beec8 (this synthesis, first addendum), 10117a2b, 26faf1a3,
+01aeaa7d, c980af70, 3653e3da, 361cbb31, 5149de69, c144ded7,
+3dfb86d9, d89ea7ac, 6fa7f0f7, ea497b75, 6d0be5d0, db1331e4,
+d4cae34d, dac00c13, and 5f485e66 (sqbound_14 salvage integrate,
+sq1K64 sole native chunk reaffirmed there). Untracked
+lean/PhiSlice2-6 files in the tree at this refresh start are
+PENDING-RUNNING-ROOM (session field name unknown here) and are
+used as fact nowhere below; clockfree claims enter only through
+landed commits. Anything landing after dac00c13 during this
+refresh is likewise pending for this addendum, by the same cutoff
+discipline that produced the first addendum postscript.
+
+### B1. Main-file ports: sections 39-42
+
+Section 39 (TM2 emptiness in SlotIIAtom) was already addendum item
+A1 at the 67b44a6b cutoff (77f7b9f5) and stands. Sections 40-42
+now port the remaining candidates into the main file, ending their
+shadow-only status from original section 4:
+
+- Section 40, product candidate (commit c980af70, record
+  papers/loop_slotii_integration_05.md): productCandidate :
+  TMBetaBarrierSlot in SlotIIAtom, beta = prodClock = size*(x+1),
+  false-set {(0,1),(4,4)}, f=(0,1), N=9, replayed from
+  ProductCandidateShadow. Lake build EXIT=0, standard trio,
+  0 sorryAx (c980af70). Label unchanged: FILLER-UNDER-EXTENDED-SPEC
+  (EXT-G+P-prod*) only.
+- Section 41, squared candidates (commit 01aeaa7d, record
+  papers/loop_slotii_integration_06.md): candidateSq1Beta
+  (beta=(s+x+1)^2, false-set {(0,1),(9,2)}, N=12) and
+  candidateSq0Beta (beta=(s+x)^2, false-set {(0,1),(4,2)}, N=7)
+  as TMBetaBarrierSlot instances in SlotIIAtom, replayed from
+  SquaredCandidateShadow reusing section 36 machinery; gap points
+  (9,2)/(4,2) by kernel case analyses. EXIT=0, standard trio,
+  0 sorryAx (01aeaa7d). Labels unchanged:
+  FILLER-UNDER-EXTENDED-SPEC (EXT-G+P-sq1* resp. P-sq0*);
+  RUN 1607-original UNDECIDABLE-FROM-TEXT.
+- Section 42, bridge candidate (commit 26faf1a3, record
+  papers/loop_slotii_integration_07.md): CircBetaBarrierSlot and
+  bridgeCandidate replayed verbatim from BridgeCandidateShadow
+  into SlotIIAtom at betaCons (frozen-empty steps), false-set
+  {(0,1),(3,6)}, f=(0,1), N=10, AtStarC breakAlg; gap (3,6) by
+  steps_pos plus queries_le_steps. EXIT=0, bridgeCandidate
+  standard trio, witnesses axiom-free (26faf1a3). Label unchanged:
+  FILLER-UNDER-EXTENDED-SPEC (EXT-G+P-concrete*) only. Caveat
+  carried in the section 42 header from the shadow: the evaluator
+  is replayed from the BridgeSpectraShadow stand-in via
+  BridgeCandidateShadow; if a different evaluator (e.g. eager IF)
+  were adopted, the (3,6) witness would need rechecking
+  (loop_slotii_integration_07.md).
+
+No checker-grade change follows from these ports: sections 40-41
+are candidate instances, not finite-table checker instantiations,
+and section 5/A4 checker status (concrete bridge Qb checkers at
+4139bab4 and cad5912f; product/squared concrete checkers not
+landed) stands unchanged at this cutoff.
+
+### B2. B1 trichotomy, refined final form
+
+Addendum A2 stated: ite-free grounded at sufficient fuel, frozen
+obstructed, lazy iteC characterized for progL by leakZeroAt with
+the general gap open. Two landed records refine the third arm
+without closing it in general:
+
+- Bridgecoding_05 (361cbb31, papers/loop_bridgecoding_05.md):
+  traced-prefix obstruction proved for two named coding classes.
+  precSel_exact_imp: in the prec-selector class (base = else
+  branch, step ignoring the base result at the prec input,
+  arbitrary subcodes), exactness at a node forces the condition
+  false or the else branch's lazy queries zero there.
+  eagerSel_exact_imp: in the eager-pair class with arbitrary
+  combiner, exactness forces the unchosen branch's queries to
+  vanish. progL's iteC arm is a prec selector by rfl
+  (progL_iteC_eq_precSel) and is not exact at leakCirc
+  (precSel_not_exactAt_leakCirc). Explicitly NOT covered: arbitrary-step
+  prec, rfind-headed, and non-compositional codings; the
+  all-codings obstruction remains OPEN, narrowed to those shapes
+  (361cbb31 VERDICT). The prec-family leak is generalized
+  pointwise (leakQ_pos_iteC_iff, CanLeak,
+  precLeakFamily leakQ = 2 for all k) and is decidable by an exact
+  finite search (leakPossibleDec iff some oracle and assignment
+  give leakQ above 0); the naive syntactic sufficient condition
+  unreachableElseCirc is refuted (361cbb31).
+- Bridgetransfer_05 (3653e3da, papers/loop_bridgetransfer_05.md):
+  the leak characterization is replayed at BridgeData grade
+  (b1_lazy_characterization, b1_lazy_tmCost_at_leakZeroAt at
+  sufficient fuel, lazy_forced_shape_exact_iff) and the per-beta
+  verdicts are refired unchanged: size and steps
+  EMPTY-BY-TRANSFER, consumed FORCED-SHAPE with the candidate
+  standing under P-concrete* and not under frozen tmCost B1.
+  B1-frozen-impossible unchanged. The B0 table there records:
+  Nat coding decode_encode plus on-image reverse proved, prog
+  image heads {.zero,.comp}, prog global surjectivity and
+  retraction refuted, on-image reverse by choice, global
+  encode_decode for prog OPEN in the sense of A3 (refuted as a
+  two-sided retraction on all of OCode x Nat).
+
+Final form at this cutoff: (i) ite-free discharged at sufficient
+fuel; (ii) frozen-beta tmCost with eval preservation impossible
+for every coding; (iii) lazy iteC exact for progL exactly on
+leakZeroAt points, obstructed for the prec-selector and eager-pair
+classes by traced-prefix counting, decidable per circuit by
+leakPossibleDec, and open for arbitrary codings outside those
+classes. No all-codings impossibility is claimed anywhere.
+
+### B3. Product side: collapse_18 refutation, collapse_19 envelope
+
+Correction to the first addendum postscript: it reported
+784e9a3f (Lean-only) as completing PsiU3m2_le_phi3form_aux and
+noted no EBT3 claim. The later landed collapse_18 record
+(10117a2b, papers/loop_collapse_18.md) proves the auxiliary
+induction and the PsiU3m2m wrapper AND refutes EBT3 at most
+PsiU3m2 and EBT3 at most PsiU3m2m at the comp clamp (kernel
+counterexamples; the loop_16 prec-cf instance now matches
+PsiU3m2 = EBT3 = 13). Product persistence there remained open
+only at the named comp-envelope term; minimum stays 7
+(10117a2b).
+
+Collapse_19 (commits 6d0be5d0, ea497b75, 6fa7f0f7, db1331e4,
+d4cae34d; record dac00c13, papers/loop_collapse_19.md) closes that
+comp-envelope term by changing the cap, not by proving actual
+saturation: a vBoundU/snd envelope lemma is proved, PsiU3m2v2 is
+defined unclamped, and EBT3 at most PsiU3m2v2 is proved for all
+fuels, codes and inputs (ea497b75; dac00c13 VERDICT). The loop_18
+counterexample instance is charged by the envelope (24 or more,
+kernel). The Phi-exact-v2 cap then SATURATES in bound form:
+cap attainments at least altQ infinitely often at K=3d+4
+(pair-tower family, d=2s+1 at least 5; d4cae34d), while actual
+tmCost on that same family is (K,0) by guard failure, kernel
+(d4cae34d; dac00c13 VERDICT). General all-codes actual below altQ
+is NOT proved; the exact remaining term is a sharp
+successful-trajectory bound below Phi3form/U scale (dac00c13
+VERDICT and REMAINING). Product persistence (actual gap) is
+therefore unchanged UNKNOWN, and the minimum covering set stays
+7 (dac00c13). Bound-form saturation of the v2 cap must not be
+read as actual saturation: this is the collapse_16 lesson
+(5af4ff1b) firing again on the repaired envelope.
+
+### B4. Squared side: sqbound_16 verdicts
+
+Sqbound_16 (Lean commits 5149de69, c144ded7, 3dfb86d9; record
+d89ea7ac, papers/loop_sqbound_16.md) isolates the squared
+blocker further without closing it. Proved: H for
+zero/query/left/right/succ; H(comp cf succ) at HitBound1 level as
+a shift and H(comp left/right succ) at HitBound2 as tight
+singleton bounds; H(pair cf cg) only for cd0 components, leaves
+and named instances, with general simultaneous solvability now
+REFUTED as a free composition (succ-pair disjoint counterexample,
+rfind' returning none at every tested pair); H(prec cf query)
+with fuel-uniform seed, general cg open; H(rfind' cf) at the
+sqbound_07 triangular shapes plus the one-step prec-query case
+(d89ea7ac VERDICT). Depth-1 and cf4 families now carry
+clock-units GAP-PERSISTS statements both clocks (depth-1 for
+m at least 4, cf4 for m at least 64, actual zero-set gaps below
+gadget values at fuel k^2; 3dfb86d9) - these are proved families
+below the gadget, not a general persistence theorem. Both
+squared clocks: persistence UNKNOWN, DERIVED-ABOVE-B0 not earned,
+squared slot unresolved in the minimum-7 set (d89ea7ac VERDICT).
+Remaining lemma isolated to simultaneous solvability for general
+straight pairs (cannot follow from component bounds alone, per
+the D4 counterexample) and general H(comp)/H(prec cf cg). This is
+the EmptyPhi-iter successor form of section 3's named lemma.
+
+### B5. Native chunks and clockfree status at this cutoff
+
+SquaredBoundShadow native inventory at HEAD dac00c13: exactly one
+native_decide token, at sq1K64_table (line about 1183), untouched
+by sqbound_16 (d89ea7ac D7; also reaffirmed in the sqbound_14
+salvage integrate 5f485e66). sq0K16_oracle and sq0K16_table
+remain kernel (d9fb4790 and 29b22a0e; see A6 item 4). No other
+native chunk is landed in that file at this cutoff.
+
+ClockFreePhi at this cutoff: the last landed clockfree commit is
+still ac0a0dae (slice 3 banked, EXIT=0 serialized). Slices 1-3
+stand banked as in A6 item 3 (aeb8a0b6, 0c3e3e41, ac0a0dae); the
+product-clock section and persistence tail after slice 3 remain
+unbanked at dac00c13. Slice files beyond slice 3 present untracked
+in the tree at this refresh start are PENDING-RUNNING-ROOM, not
+landed facts, and no slice-4-or-later build result is claimed here.
+
+STOC 2026: unchanged at this cutoff. None of the records landed
+since f68967f5 (bridgecoding_03/04/05, bridgetransfer_04/05,
+collapse_18/19, sqbound_16, integration_05/06/07) contains STOC
+theorem text (grep at this refresh: no STOC hits in those
+records); Theorems 1.1/1.2 remain USER-SUPPLIED-VERBATIM
+conditional-external skeleton fields with the E^NP caveat
+(f68967f5), primary text still not opened in-room.
+
+Docs note: the docs final paragraph as salvaged at 0af589f3
+already pointed to the first addendum; its open-list wording
+(PsiU3m2 closed form landed, bound-form crossing only) is now
+superseded in detail by B3 (EBT3 domination proved only for the
+v2 envelope cap, whose attainments saturate while actual tmCost
+guard-fails) and its candidate sentence does not yet name the
+sections 40-42 main-file ports. The paragraph is therefore
+minimally edited at this refresh; no other docs text is touched.
+
+P VS NP: OPEN. NO CIRCUIT LOWER BOUND. THE KERNEL IS THE ARBITER.
+
