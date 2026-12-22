@@ -454,6 +454,62 @@ theorem sineNetWinWin_conditional {lowerShape fastShape : Prop}
     lowerShape ∨ fastShape :=
   H.winwin
 
+/-! ## Addendum (loop_frontiertier_03): Jukna textbook mapping
+
+Source: Jukna, "Boolean Function Complexity: Advances and
+Frontiers", version July 14 2011, user-supplied .docx, text
+reused from a main-session python zipfile+XML extraction
+(48842 paragraphs; .docx/txt NOT committed to this repo).
+Verbatim quotes and line refs: papers/loop_frontiertier_03.md.
+Jukna text is external textbook exposition; NOTHING in this
+section is a theorem proved here, and no field below claims a
+Jukna statement as a kernel result. Formulas in the extraction
+are partly garbled; only clean prose is quoted in the record.
+
+B4 equivalence skeleton steps, mapped to existing fields
+(comments only; BridgeEquivShadow is read-only sister input,
+not edited):
+1. Simulation step: Jukna sec. 12.7.1, Theorem 12.27 (Yao 1990,
+   Beigel-Tarui 1994): ACC0 circuits are efficiently simulated
+   by symmetric depth-2 circuits, the symmetric circuit findable
+   in time 2^r (Allender-Gore 1994). Skeleton home: no dedicated
+   field in this file; the simulation is inside the proof of
+   the Tier A decider existence (AccThrDeciderHyp.exists_decider,
+   clone SYM-AND compilation) and inside the unnamed method
+   content of ThrThrLowerHyp.transfer. A future B4 room may
+   bind it as its own named simulation field; not done here.
+2. Fast SAT step: Jukna App. A.4.1: ACC0 satisfiability decidable
+   in time 2^(n - n^Omega(1)) (formula garbled in extraction;
+   prose quoted in record). Skeleton home: AccThrDeciderHyp
+   .exists_decider at Tier A (clone exists_accThrSAT_decider
+   shape); CappRuntimeShape/CappThrThrHyp.fast at Tier B.
+   Sister read-only mirror: BridgeEquivShadow FastSatShadow
+   feeding WilliamsSepTransferHyp.transfer.
+3. Hierarchy contradiction step: Jukna App. A.4.1: ACC0 containing
+   NEXP would give subexponential nondeterministic decisions for
+   NEXP languages, contradicting the nondeterministic time
+   hierarchy; hence super-polynomial ACC0 size for succinct
+   3-SAT. Skeleton home: the named transfer fields only,
+   ThrThrLowerHyp.transfer here and AccThrSepTransferHyp /
+   WilliamsSepTransferHyp.transfer in BridgeEquivShadow
+   (read-only). The hierarchy step itself is not modelled.
+4. Target-language step: Jukna's succinct 3-SAT definition
+   (sec. 12.7 and App. A.4.1). Skeleton home: none here; the
+   clone Tier A separation is stated against NQuasiP/ACC0Thr
+   class predicates (loop_frontiertier_01 Tier A), and any
+   succinct-3SAT binding belongs to a transfer room.
+
+Tier C note (B3c shape): Jukna Research Problem 12.26 (2011),
+"Prove or disprove that Majority in ACC0", predates TC0
+frontier terminology (0 hits for "TC0" in the extraction;
+threshold material is sec. 11.10 plus symmetric/depth-2
+circuits, Ch. 11-12). It neither strengthens nor weakens
+Tc0OpenHyp: different class (ACC0 vs TC0), open then, and the
+Tier C statement here rests on the Williams slides quote.
+Majority for prime-modulus ACC0 is resolved negatively in
+Jukna sec. 12.7 / App. A.4.1 explicitness caveat; composite
+modulus remains unclear there. Ancestor material only. -/
+
 #print axioms sineNetWinWin_conditional
 #print axioms accThr_decider_conditional
 #print axioms capp_runtime_conditional
