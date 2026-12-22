@@ -137,7 +137,14 @@ essential coordinates) correction + validation: depB2 for
 `{[false,false,true]}` (the sqbound_25 `[false,true]`
 witness is not a depB2 path), whose coordinate vanishes at
 zeros; essential-coordinate frontier solving remains open
-(see loop_sqbound_26).
+(see loop_sqbound_26), and (loop sqbound_27, ZOOM essential
+coordinates) essential depB2 sets as minimal determining
+subsets (`determinesE`, `exists_essDepB2` by finite
+minimisation over depB2 paths) with preservation for
+arbitrary straight pairs along essential sets
+(`pair_preserve_hit_via_ess`, bound via given hit);
+fresh essential frontier values bounded in `(a,m,code)`
+remain the exact open term (see loop_sqbound_27).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
