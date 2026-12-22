@@ -7406,6 +7406,130 @@ theorem PhiAssembly_le_PhiAssemblyBound : ∀ (c : OCode) (F x : Nat),
 
 #print axioms PhiAssembly_le_PhiAssemblyBound
 
+
+/-! ## Sharp closed form (loop_clockfreephi_09): PhiAssemblySharp without 3^F
+
+Decision (dial-or-zoom, loop_09): the `3^F` factor in
+PhiAssemblyBound is a structural overestimate — the PhiP prec
+prev-fuel term is only taken when `snd >= 1`, and the prev chain
+decreases `snd`, not fuel.  Zoom to visited-input estimates:
+unrolling the prec prev chain over snd levels charges
+`sum_{t<=snd} (t+1)` cf copies and `sum_{t<=snd} t` cg rounds
+(the (snd+1)-copies-per-level prec clause of PhiStepP; cf.
+BothCollapse EBprec, which charges cf once per level for its
+own EBT3prec form — a different prec charging, not replayed
+here).  The quadratic snd factor is absorbed by one extra
+`(Env + 3)` exponent level per prec rank.  Result:
+`PhiAssemblySharp F c x = codeSize c * (Env F c x + 3)^(rank c + 1)
+* (sqrt (Env F c x) + 3)^(rank c + 1) * 3^(rank c)` — no `3^F`. -/
+
+/-- Size/rank factor at a fixed envelope value. -/
+def PhiAssemblySharpSub (d : OCode) (E : Nat) : Nat :=
+  codeSize d * (E + 3) ^ (rank d + 1) * (Nat.sqrt E + 3) ^ (rank d + 1)
+    * 3 ^ (rank d)
+
+/-- The sharp closed form: PhiAssemblyBound without the `3^F`. -/
+def PhiAssemblySharp (F : Nat) (c : OCode) (x : Nat) : Nat :=
+  PhiAssemblySharpSub c (PhiAssemblyEnv F c x)
+
+theorem PhiAssemblySharpSub_mono_E {d : OCode} {E E' : Nat} (h : E ≤ E') :
+    PhiAssemblySharpSub d E ≤ PhiAssemblySharpSub d E' := by
+  unfold PhiAssemblySharpSub
+  exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul le_rfl
+    (Nat.pow_le_pow_left (by omega) _))
+    (Nat.pow_le_pow_left (Nat.add_le_add_right (Nat.sqrt_le_sqrt h) 3) _))
+    le_rfl
+
+theorem one_le_PhiAssemblySharp (F : Nat) (c : OCode) (x : Nat) :
+    1 ≤ PhiAssemblySharp F c x := by
+  unfold PhiAssemblySharp PhiAssemblySharpSub
+  exact Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (codeSize_pos c)
+    (Nat.pow_pos (show (0 : Nat) < PhiAssemblyEnv F c x + 3 by omega)))
+    (Nat.pow_pos (show (0 : Nat) < Nat.sqrt (PhiAssemblyEnv F c x) + 3 by omega)))
+    (Nat.pow_pos (show (0 : Nat) < 3 by norm_num))
+
+/-- One prec step, strengthened: if the cf term at `fst x` and
+every cg term at its visited input are bounded by the sharp
+sub-bounds at the prec envelope, and the prev-fuel term obeys
+the strengthened bound at fuel F (coefficients at snd-1), then
+the doubled prec bound at fuel F+1 holds with the exact
+quadratic coefficients (snd+1)(snd+2) / snd(snd+1). -/
+theorem PhiP_prec_strengthened_succ {F : Nat} {cf cg : OCode} {x : Nat}
+    (hcf : PhiP (F + 1) cf x.unpair.1
+      ≤ PhiAssemblySharpSub cf (PhiAssemblyEnv (F + 1) (.prec cf cg) x))
+    (hcg : ∀ j, j ≤ x.unpair.2 - 1 →
+      PhiP (F + 1) cg
+        (Nat.pair x.unpair.1
+          (Nat.pair j (out0Val (.prec cf cg) (Nat.pair x.unpair.1 j) F)))
+      ≤ PhiAssemblySharpSub cg (PhiAssemblyEnv (F + 1) (.prec cf cg) x))
+    (hprev : 2 * PhiP F (.prec cf cg) (Nat.pair x.unpair.1 (x.unpair.2 - 1))
+      ≤ ((x.unpair.2 - 1) + 1) * ((x.unpair.2 - 1) + 2)
+          * PhiAssemblySharpSub cf (PhiAssemblyEnv (F + 1) (.prec cf cg) x)
+        + (x.unpair.2 - 1) * ((x.unpair.2 - 1) + 1)
+          * PhiAssemblySharpSub cg (PhiAssemblyEnv (F + 1) (.prec cf cg) x)) :
+    2 * PhiP (F + 1) (.prec cf cg) x
+      ≤ (x.unpair.2 + 1) * (x.unpair.2 + 2)
+          * PhiAssemblySharpSub cf (PhiAssemblyEnv (F + 1) (.prec cf cg) x)
+        + x.unpair.2 * (x.unpair.2 + 1)
+          * PhiAssemblySharpSub cg (PhiAssemblyEnv (F + 1) (.prec cf cg) x) := by
+  by_cases hsnd : x.unpair.2 = 0
+  · rw [PhiP_succ, PhiP_prec_eq, if_pos hsnd,
+      ← PhiP_succ F cf x.unpair.1, hsnd]
+    have h2 := Nat.mul_le_mul_left 2 hcf
+    omega
+  · rw [PhiP_succ, PhiP_prec_eq, if_neg hsnd,
+      ← PhiP_succ F cf x.unpair.1]
+    have hfun : (fun j => PhiStepP (PhiP F) F cg
+          (Nat.pair x.unpair.1
+            (Nat.pair j (out0Val (.prec cf cg) (Nat.pair x.unpair.1 j) F))))
+        = (fun j => PhiP (F + 1) cg
+          (Nat.pair x.unpair.1
+            (Nat.pair j (out0Val (.prec cf cg) (Nat.pair x.unpair.1 j) F)))) :=
+      funext fun j => (PhiP_succ F cg _).symm
+    rw [hfun]
+    have hcf2 : 2 * ((x.unpair.2 + 1) * PhiP (F + 1) cf x.unpair.1)
+        ≤ 2 * ((x.unpair.2 + 1)
+          * PhiAssemblySharpSub cf (PhiAssemblyEnv (F + 1) (.prec cf cg) x)) :=
+      Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left _ hcf)
+    have hcg2 : 2 * EBSumOfC (fun j => PhiP (F + 1) cg
+          (Nat.pair x.unpair.1
+            (Nat.pair j (out0Val (.prec cf cg) (Nat.pair x.unpair.1 j) F))))
+          (x.unpair.2 - 1)
+        ≤ 2 * (x.unpair.2
+          * PhiAssemblySharpSub cg (PhiAssemblyEnv (F + 1) (.prec cf cg) x)) := by
+      have hsum := EBSumOfC_le hcg
+      rw [show x.unpair.2 - 1 + 1 = x.unpair.2 from by omega] at hsum
+      exact Nat.mul_le_mul_left 2 hsum
+    have eA : 2 * ((x.unpair.2 + 1)
+          * PhiAssemblySharpSub cf (PhiAssemblyEnv (F + 1) (.prec cf cg) x))
+        + x.unpair.2 * (x.unpair.2 + 1)
+          * PhiAssemblySharpSub cf (PhiAssemblyEnv (F + 1) (.prec cf cg) x)
+        = (x.unpair.2 + 1) * (x.unpair.2 + 2)
+          * PhiAssemblySharpSub cf (PhiAssemblyEnv (F + 1) (.prec cf cg) x) := by
+      ring
+    have eB : 2 * (x.unpair.2
+          * PhiAssemblySharpSub cg (PhiAssemblyEnv (F + 1) (.prec cf cg) x))
+        + (x.unpair.2 - 1) * x.unpair.2
+          * PhiAssemblySharpSub cg (PhiAssemblyEnv (F + 1) (.prec cf cg) x)
+        = x.unpair.2 * (x.unpair.2 + 1)
+          * PhiAssemblySharpSub cg (PhiAssemblyEnv (F + 1) (.prec cf cg) x) := by
+      obtain ⟨s, hs⟩ : ∃ s, x.unpair.2 = s + 1 := ⟨x.unpair.2 - 1, by omega⟩
+      rw [hs]
+      simp only [Nat.add_sub_cancel]
+      ring
+    have hc1 : (x.unpair.2 - 1 + 1) * ((x.unpair.2 - 1) + 2)
+        = x.unpair.2 * (x.unpair.2 + 1) := by
+      obtain ⟨s, hs⟩ : ∃ s, x.unpair.2 = s + 1 := ⟨x.unpair.2 - 1, by omega⟩
+      rw [hs]
+      simp only [Nat.add_sub_cancel]
+    have hc2 : (x.unpair.2 - 1) * ((x.unpair.2 - 1) + 1)
+        = (x.unpair.2 - 1) * x.unpair.2 := by
+      rw [show x.unpair.2 - 1 + 1 = x.unpair.2 from by omega]
+    rw [hc1, hc2] at hprev
+    omega
+
+#print axioms PhiP_prec_strengthened_succ
+
 #print axioms eval_empty_le_PhiAssembly
 #print axioms tmCost_empty_le_PhiAssembly
 
