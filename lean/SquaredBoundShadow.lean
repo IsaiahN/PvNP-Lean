@@ -8918,4 +8918,104 @@ theorem nest2Val_ge : ∀ (p q : List Bool) (u v m : Nat),
 #print axioms nest2Val_spec
 #print axioms nest2Val_ge
 
+theorem exists_hitBound1_of_decidable (P : Nat → Prop)
+    (hP : ∀ t, Decidable (P t)) : ∃ Φ, HitBound1 P Φ := by
+  classical
+  refine ⟨fun m => if h : ∃ t, m ≤ t ∧ P t then Nat.find h else m,
+    fun m hex => ?_⟩
+  obtain ⟨t0, ht0⟩ := hex
+  have h1 : ∃ t, m ≤ t ∧ P t := ⟨t0, ht0⟩
+  refine ⟨Nat.find h1, (Nat.find_spec h1).1, ?_, (Nat.find_spec h1).2⟩
+  show Nat.find h1 ≤ (if h : ∃ t, m ≤ t ∧ P t then Nat.find h else m)
+  rw [dif_pos h1]
+
+/-- Bound for `comp cf (pathCode p)` at searched inputs:
+`[]` needs `HitBound2 cf`; true-head is `a`-only (`m`);
+`[false]` is `HitBound1 cf` at `m`; longer false-heads lift a
+`cf`-hit `u <= Phi 0` along the tail path. -/
+def compPathΦ (Φ : Nat → Nat) (Φ2 : Nat → Nat → Nat) :
+    List Bool → Nat → Nat → Nat
+  | [], a, m => Φ2 a m
+  | (true :: _), _, m => m
+  | (false :: []), _, m => Φ m
+  | (false :: _ :: r), _, m => (max (Φ 0) m + 2) ^ (2 ^ (r.length + 1))
+
+/-- `H(comp cf (pathCode p))` at searched inputs, explicit
+`Phi` from `HitBound1/HitBound2` of `cf` (false-head case via
+`liftPath` pullback along the tail path, values bounded by
+`Phi 0` — no gap argument, no nest-rebuild of a hit: the
+prescribed value `u` is a fresh `cf`-hit from `HitBound1 cf`
+at `0`, then lifted). -/
+theorem hitBound2_comp_pathCode {cf : OCode} {Φ : Nat → Nat}
+    {Φ2 : Nat → Nat → Nat}
+    (H1 : HitBound1 (fun z => eVal cf z = 0) Φ)
+    (H2 : HitBound2 (fun a t => eVal cf (Nat.pair a t) = 0) Φ2)
+    (p : List Bool) :
+    HitBound2 (fun a t =>
+        eVal (.comp cf (pathCode p)) (Nat.pair a t) = 0)
+      (fun a m => compPathΦ Φ Φ2 p a m) := by
+  intro a m hex
+  obtain ⟨t0, hm0, h0⟩ := hex
+  have h : eVal cf (pathVal p (Nat.pair a t0)) = 0 := by
+    have hh := h0
+    simp only [eVal, eVal_pathCode] at hh
+    exact hh
+  cases p with
+  | nil =>
+    have hf0 : eVal cf (Nat.pair a t0) = 0 := h
+    obtain ⟨t', ht'1, ht'2, ht'3⟩ := H2 a m ⟨t0, hm0, hf0⟩
+    refine ⟨t', ht'1, ht'2, ?_⟩
+    simp only [eVal, eVal_pathCode, pathVal]
+    exact ht'3
+  | cons b r =>
+    cases b with
+    | false =>
+      cases r with
+      | nil =>
+        have hf0 : eVal cf t0 = 0 := by
+          simpa [pathVal] using h
+        obtain ⟨t', ht'1, ht'2, ht'3⟩ := H1 m ⟨t0, hm0, hf0⟩
+        refine ⟨t', ht'1, ht'2, ?_⟩
+        simp only [eVal, eVal_pathCode, pathVal, Nat.unpair_pair]
+        exact ht'3
+      | cons b2 r' =>
+        have hf0 : eVal cf (pathVal (b2 :: r') t0) = 0 := by
+          simpa [pathVal] using h
+        obtain ⟨u, -, hu2, hu3⟩ :=
+          H1 0 ⟨pathVal (b2 :: r') t0, Nat.zero_le _, hf0⟩
+        refine ⟨liftPath (b2 :: r') u m, liftPath_ge (by simp) u m, ?_, ?_⟩
+        · have hle := liftPath_add_one_le (b2 :: r') u m
+          simp only [List.length_cons] at hle
+          have hmono : (max u m + 2) ^ (2 ^ (r'.length + 1))
+              ≤ (max (Φ 0) m + 2) ^ (2 ^ (r'.length + 1)) :=
+            Nat.pow_le_pow_left (by omega) _
+          show liftPath (b2 :: r') u m
+            ≤ (max (Φ 0) m + 2) ^ (2 ^ (r'.length + 1))
+          omega
+        · simp only [eVal, eVal_pathCode, pathVal, Nat.unpair_pair]
+          rw [pathVal_liftPath]
+          exact hu3
+    | true =>
+      have hf0 : eVal cf (pathVal r a) = 0 := by
+        simpa [pathVal] using h
+      refine ⟨m, le_rfl, le_rfl, ?_⟩
+      simp only [eVal, eVal_pathCode, pathVal, Nat.unpair_pair]
+      exact hf0
+
+/-- Existential form for arbitrary `cf` (values from the
+least-hit choice bounds of sqbound_18 D5, here also
+`HitBound1`): `comp cf (pathCode p)` has a `HitBound2`. -/
+theorem exists_hitBound2_comp_pathCode (cf : OCode) (p : List Bool) :
+    ∃ Φ2, HitBound2 (fun a t =>
+        eVal (.comp cf (pathCode p)) (Nat.pair a t) = 0) Φ2 := by
+  obtain ⟨Φ1, H1⟩ := exists_hitBound1_of_decidable
+    (fun z => eVal cf z = 0) (fun z => Nat.decEq _ _)
+  obtain ⟨Φ2, H2⟩ := exists_hitBound2_eVal cf
+  exact ⟨fun a m => compPathΦ Φ1 Φ2 p a m,
+    hitBound2_comp_pathCode H1 H2 p⟩
+
+#print axioms exists_hitBound1_of_decidable
+#print axioms hitBound2_comp_pathCode
+#print axioms exists_hitBound2_comp_pathCode
+
 end SquaredBoundShadow
