@@ -858,3 +858,216 @@ minimally edited at this refresh; no other docs text is touched.
 
 P VS NP: OPEN. NO CIRCUIT LOWER BOUND. THE KERNEL IS THE ARBITER.
 
+## PRE-DRAFTED APPENDIX (added 2026-12-21, loop_synthesis_prep_01): final-verdict branches, NOT YET VERDICTS
+
+Status of this appendix: PRE-DRAFTED ONLY. Nothing below is a verdict.
+No branch wording below may be quoted as a landed result. Integration
+after a landing is mechanical only if the full-test protocol in section
+P2 passes in full and the placeholders are filled from landed theorem
+names; until then every branch sentence is conditional in form and in
+fact. Drafted against Addendum 2 above (cutoff dac00c13) and the loop
+records loop_sqbound_16, loop_collapse_19, loop_clockfreephi_06,
+loop_bridgecoding_05, loop_bridgetransfer_05 and
+loop_slotii_integration_05/06/07. Post-cutoff fragments checked at prep
+time (clockfree slices 4 to 6 banked, collapse_20, sqbound_17 sections
+1 to 3) decide neither persistence outcome: persistence stays UNKNOWN
+in both clocks and the minimum stays 7 in those records, so no branch
+below is unconditional today.
+
+### P0. The two pending outcomes, defined for integration use
+
+- Squared outcome (clocks (s+x+1)^2 and (s+x)^2, the rescaled
+  sum-type both-clocks, slot 4 representative in section 6 above):
+  GAP-PERSISTS means gap points at arbitrarily large clock values in
+  clock units (the EmptyPhi-iter successor form ending at general
+  straight-pair simultaneous solvability and general H(comp) and
+  H(prec cf cg), loop_sqbound_16 VERDICT). SATURATES-BY-DEPTH means a
+  landed actual theorem of DERIVED-ABOVE-B0 form: beyond an explicit
+  bound stated in the theorem, empty spectra attain the oracle gadget
+  values at every depth. Bound-form crossing alone is neither outcome
+  (collapse_16 lesson, section 3 above; loop_sqbound_16 D6 note).
+- Product outcome (clock s*(x+1), slot 5): GAP-PERSISTS means actual
+  gap points at arbitrarily large K (loop_collapse_19 REMAINING: a
+  sharp successful-trajectory bound below Phi3form/U scale deciding
+  all-codes tmCost below altQ at K=3d+4). SATURATES means actual
+  saturation above an explicit bound stated in the theorem (empty
+  spectra coincide with oracle spectra above that bound). Attainments
+  of a cap at or above altQ are bound-form saturation only and do not
+  fill the product placeholder (loop_collapse_19 D4/D5: the v2 cap
+  saturates on failed trajectories while actual tmCost on the same
+  family is (K,0) by guard failure).
+- Squared theorems are read at slot 4 only through the rescaling
+  noted in papers/clock_grouping_coverage.md G3 (monotone rescaling
+  of the bits coordinate preserves attainability status; squared is
+  a function of the linear clock alone, product is not). If a landed
+  squared theorem covers only one of the two squared clocks, the
+  integration step records that scope explicitly and does not extend
+  the wording to the other clock.
+
+### P1. Branch table and exact draft final-paragraph wording
+
+Placeholders, to be filled only from landed theorem names and their
+stated bounds: `{{SQUARED_THEOREM}}`, `{{PRODUCT_THEOREM}}`,
+`{{MINSET}}`. `{{MINSET}}` is filled with the covering set named in
+the branch sentence (6-slot or 7-slot list from section 6). A branch
+collapses slots 4 and 5 into one both-class only when both landed
+theorems are stated at both-class grade (covering the sum-type and
+product-type clocks in the same outcome form); the protocol in P2
+checks the landed statements before `{{MINSET}}` is filled with the
+6-slot list. If the theorems land per-clock only, `{{MINSET}}` keeps
+the 7-slot list and the integration record states why. This guard is
+part of every branch below and is not optional.
+
+Branch PP (squared GAP-PERSISTS and product GAP-PERSISTS), draft
+wording IF both land at both-class grade:
+
+> Final verdict, conditional on `{{SQUARED_THEOREM}}` and
+> `{{PRODUCT_THEOREM}}` passing protocol P2 in full: the squared
+> clocks GAP-PERSISTS (`{{SQUARED_THEOREM}}`) and the product clock
+> GAP-PERSISTS (`{{PRODUCT_THEOREM}}`); slots 4 and 5 collapse into
+> one both-class and the minimum covering set is `{{MINSET}}` (6
+> slots: constant, input-generic, code-separation, both-class,
+> consumed, TM2-steps).
+
+Branch PS (squared GAP-PERSISTS and product SATURATES), draft
+wording IF both land:
+
+> Final verdict, conditional on `{{SQUARED_THEOREM}}` and
+> `{{PRODUCT_THEOREM}}` passing protocol P2 in full: the squared
+> clocks GAP-PERSISTS (`{{SQUARED_THEOREM}}`) while the product
+> clock SATURATES above the bound in `{{PRODUCT_THEOREM}}`; the
+> product clock is the separator between slots 4 and 5 and the
+> minimum covering set is `{{MINSET}}` (7 slots: constant,
+> input-generic, code-separation, linear-both, product-both,
+> consumed, TM2-steps).
+
+Branch SP (squared SATURATES-BY-DEPTH and product GAP-PERSISTS),
+draft wording IF both land:
+
+> Final verdict, conditional on `{{SQUARED_THEOREM}}` and
+> `{{PRODUCT_THEOREM}}` passing protocol P2 in full: the squared
+> clocks SATURATE-BY-DEPTH above the bound in
+> `{{SQUARED_THEOREM}}` while the product clock GAP-PERSISTS
+> (`{{PRODUCT_THEOREM}}`); the product clock is the separator
+> between slots 4 and 5 and the minimum covering set is
+> `{{MINSET}}` (7 slots: constant, input-generic, code-separation,
+> linear-both, product-both, consumed, TM2-steps).
+
+Branch SS (squared SATURATES-BY-DEPTH and product SATURATES), draft
+wording IF both land at both-class grade:
+
+> Final verdict, conditional on `{{SQUARED_THEOREM}}` and
+> `{{PRODUCT_THEOREM}}` passing protocol P2 in full: the squared
+> clocks SATURATE-BY-DEPTH above the bound in
+> `{{SQUARED_THEOREM}}` and the product clock SATURATES above the
+> bound in `{{PRODUCT_THEOREM}}`; slots 4 and 5 collapse into one
+> both-class and the minimum covering set is `{{MINSET}}` (6 slots:
+> constant, input-generic, code-separation, both-class, consumed,
+> TM2-steps).
+
+Branch-independent sentences appended after whichever branch
+paragraph is selected (exact draft text, no placeholders):
+
+> Bridge residue, final form: B1 stands as a trichotomy (ite-free
+> grounded at sufficient fuel; frozen bridgeBeta tmCost with eval
+> preservation impossible for every coding; lazy iteC exact for
+> progL exactly on leakZeroAt points, with pointwise leakQ
+> characterization, traced-prefix obstruction proved for the
+> prec-selector and eager-pair classes, exact decidable test
+> leakPossibleDec, and the all-codings obstruction open for
+> arbitrary-step prec, rfind-headed and non-compositional codings;
+> loop_bridgecoding_05, loop_bridgetransfer_05). B0 stands as:
+> Nat coding decode_encode and on-image reverse proved, prog
+> coding global surjectivity and retraction refuted, on-image
+> reverse proved by choice, and a global two-sided OCode-valued
+> coding open (loop_bridgetransfer_05 section 2). STOC 2026
+> Theorems 1.1 and 1.2 remain USER-SUPPLIED-VERBATIM
+> conditional-external skeleton fields with the E^NP caveat;
+> primary text has not been opened in-room and provenance is not
+> upgraded. SquaredBoundShadow carries exactly one native_decide
+> chunk, sq1K64_table, untouched by sqbound_16 (loop_sqbound_16
+> D7); that chunk is a named residue below, not part of either
+> persistence theorem unless its axiom inventory says otherwise.
+
+### P2. Full-test protocol checklist (mandatory before any branch is promoted)
+
+Run serialized, pass-alone, from the lean/ directory. No parallel
+lake invocations (memory-contention lesson recorded in
+loop_clockfreephi_02 through _06).
+
+1. Build order: SlotIIAtom first (`lake build SlotIIAtom`, EXIT=0),
+   then each shadow file containing a cited landing, one at a time
+   (at minimum SquaredBoundShadow and BothCollapseShadow, plus
+   ClockFreePhiShadow, BridgeCodingShadow, BridgeTransferShadow or
+   any file named by the landed theorems). Record EXIT codes.
+2. sorryAx grep: search the built files and build output for
+   `sorryAx`, `sorry` and `admit`; expected count 0 in source, and
+   0 sorryAx in every axiom print.
+3. Native token grep, per file: count `native_decide` in each built
+   file separately. Expected inventory at integration: exactly 1 in
+   SquaredBoundShadow at sq1K64_table (loop_sqbound_16 D7), unless
+   the landing removes or replaces that chunk, in which case the
+   diff is recorded; 0 in every other built file. Any new native
+   token fails the protocol until separately adjudicated.
+4. Axiom inventory diff: print axioms for `{{SQUARED_THEOREM}}`,
+   `{{PRODUCT_THEOREM}}` and every new theorem they depend on, and
+   diff against the synthesis section 2 grades (no axioms or
+   propext only at early grades; standard trio propext,
+   Classical.choice, Quot.sound at project grade; 0 sorryAx
+   throughout). Lean.ofReduceBool anywhere in either theorem's
+   inventory fails that branch (the sq1K64_table chunk is the only
+   named Lean.ofReduceBool source at cutoff, and neither persistence
+   theorem may depend on it).
+5. Statement-scope check: read the landed statements. Confirm
+   actual (not bound-form) persistence or saturation, the clock(s)
+   quantified over, and whether the both-class collapse condition
+   in P1 holds before `{{MINSET}}` is filled with 6.
+6. Placeholder sweep: after filling, grep this appendix and the
+   integration record for `{{`; expected count 0 outside this
+   appendix's own placeholder definitions. Mark the appendix
+   superseded by the integration addendum; do not edit branch
+   wording silently.
+7. Docs sweep: only after steps 1 to 6 pass, the final paragraph
+   of docs/slot_ii_atom.html may be updated to the selected branch
+   paragraph plus the branch-independent sentences. Before that,
+   docs stay at the dac00c13 wording.
+
+### P3. What remains open in each branch
+
+In every branch PP, PS, SP and SS, once protocol P2 passes, nothing
+mathematical remains open in the attainability classification by
+clock class beyond the named residues below. The residues are the
+same in all four branches; no branch outcome discharges any of them,
+and none of them reopens a landed persistence verdict.
+
+1. B1 in general form: traced-prefix obstruction for arbitrary
+   codings (arbitrary-step prec, rfind-headed, non-compositional)
+   remains OPEN; proved only for the prec-selector and eager-pair
+   classes (loop_bridgecoding_05 VERDICT).
+2. B0 as a computable OCode-valued two-sided coding on a named
+   sublanguage remains OPEN; on-image reverse only, global prog
+   directions refuted (loop_bridgetransfer_05 section 2).
+3. sq1K64_table native chunk in SquaredBoundShadow (exactly one
+   native_decide token, loop_sqbound_16 D7): kernel-decide stuck on
+   Nat.unpair literals; an engineering residue, checked by protocol
+   step 4 to be outside both persistence theorems.
+4. STOC 2026 primary text access: Theorems 1.1/1.2 remain
+   USER-SUPPLIED-VERBATIM conditional-external skeleton fields with
+   the E^NP caveat (f68967f5); provenance residue, not a derivation.
+5. Concrete finite-table checker instantiations for the product
+   and squared candidates: generic corollaries landed, concrete
+   records not landed at dac00c13 (Addendum 2 B1 note); checker-grade
+   residue, not candidate existence.
+6. Restricted-encoding TM2-to-OCode compiler lemma named missing
+   in papers/loop_tm2toocode_01.md (725dc8c4); universal over
+   arbitrary encodings is false.
+7. Clock-free Phi full unification beyond named fragments
+   (uniform product crossing family in the PhiRec component beyond
+   d=7, persistence beyond the straight-line fragment;
+   loop_clockfreephi_06): remains open as an instrument statement
+   unless a landed persistence theorem is itself stated clock-free;
+   it does not reopen squared or product clock verdicts landed at
+   their own clock grades.
+
+P VS NP: OPEN. NO CIRCUIT LOWER BOUND. THE KERNEL IS THE ARBITER.
+
