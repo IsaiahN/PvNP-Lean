@@ -101,7 +101,14 @@ prescription (`buildCoord`, `buildCoord_spec_ne`) and the
 root-free preservation theorem (`pair_preserve_hit_of_rootfree`,
 bound via the given hit — not a `Phi(a,m)`); general
 false-head pair remains reduced to compat-realisation of
-frontier values (see loop_sqbound_20).
+frontier values (see loop_sqbound_20), and (loop sqbound_21,
+ZOOM frontier-solving) `comp` with fstOnly inner (`Phi=m`),
+`rfind'` pair tmCost bound from `HitBound2` under per-step
+guards with the no-hit `none` case (`rfind'_pair_tmCost_le_of_guards`,
+`rfind'_pair_none_of_no_hit`), and `L<=1` path-pair clock
+gap families (`sq1/sq0_pathpair_L1_gap`); general frontier
+solving for arbitrary straight pairs remains open (see
+loop_sqbound_21).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
