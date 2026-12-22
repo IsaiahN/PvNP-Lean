@@ -12417,4 +12417,123 @@ theorem hitBound2_cf4_via_ess :
 #print axioms ess_cf4_all_false_headed
 #print axioms hitBound2_cf4_via_ess
 
+/-! ## Fresh prescription on the false side at fixed `a` (sqbound_31 S1)
+
+ZOOM false-side essential stratum. Split determination
+(sqbound_30 S1) says that at fixed `a`, `eVal cf (pair a t)`
+is governed by the true-side values `pathVal q a` (fixed),
+the false-side values `pathVal q t` for `false::q` in the
+essential set, and — only if `[]` is essential — the whole
+input `pair a t` (rigidity: `t` is then forced).
+
+`pair_hit_fresh_of_prescribed` (no-`[]` case): given a
+consistent prescription `phi` on coordinates (depth
+`D = max coordDepth + 1`), bounded by `B` at depth `<= D`,
+with `phi [] >= m`, matching a given simultaneous hit
+`t0` on all false-side essential projections, the rebuilt
+index `t' = buildCoord D phi` is again a simultaneous hit
+at `a`, with `m <= t' <= (B+2)^(2^D)` — the tower bound of
+`buildCoord_add_one_le` in terms of the PRESCRIBED bound
+`B`, not the given hit `t0`. True-side coordinates need no
+prescription (a-fixed); false-side coordinates are read
+off `buildCoord_spec`.
+
+`pair_hit_fresh_or_nil`: dropping the no-`[]` hypothesis,
+the same conclusion holds with the bound disjunct
+`t' <= (B+2)^(2^D)` OR `t' = t0` (the `[]`-essential
+rigidity subcase; bound via the given hit, disclosed).
+The remaining exact term is the existence of a consistent
+`phi <= B(a,m,code)` matching both zeroEq systems on the
+false-side essentials (fresh solving, D4 of the record);
+transfer from a given hit is this theorem. -/
+
+theorem pair_hit_fresh_of_prescribed {cf1 cf2 : OCode}
+    {S1 S2 : List (List Bool)}
+    (hd1 : determinesE cf1 S1) (hd2 : determinesE cf2 S2)
+    (hdep1 : ∀ p ∈ S1, depB2 cf1 p = true)
+    (hdep2 : ∀ p ∈ S2, depB2 cf2 p = true)
+    (hnil1 : [] ∉ S1) (hnil2 : [] ∉ S2)
+    (a m B t0 : Nat) (phi : List Bool → Nat)
+    (hcons : coordConsistent
+      (max (coordDepth cf1) (coordDepth cf2) + 1) phi)
+    (hB : ∀ p, p.length ≤ max (coordDepth cf1) (coordDepth cf2) + 1 →
+      phi p ≤ B)
+    (hm : m ≤ phi [])
+    (hmatch1 : ∀ q, (false :: q) ∈ S1 → phi q = pathVal q t0)
+    (hmatch2 : ∀ q, (false :: q) ∈ S2 → phi q = pathVal q t0)
+    (hz1 : eVal cf1 (Nat.pair a t0) = 0)
+    (hz2 : eVal cf2 (Nat.pair a t0) = 0) :
+    ∃ t', m ≤ t'
+      ∧ t' ≤ (B + 2) ^ (2 ^ (max (coordDepth cf1) (coordDepth cf2) + 1))
+      ∧ eVal cf1 (Nat.pair a t') = 0
+      ∧ eVal cf2 (Nat.pair a t') = 0 := by
+  set D := max (coordDepth cf1) (coordDepth cf2) + 1 with hDdef
+  have hspec : ∀ q, q.length ≤ D →
+      pathVal q (buildCoord D phi) = phi q :=
+    fun q hq => buildCoord_spec D phi hcons q hq
+  have ht' : buildCoord D phi = phi [] := by
+    have h := hspec [] (by simp [hDdef])
+    simpa [pathVal] using h
+  have hf1 : ∀ q, (false :: q) ∈ S1 →
+      pathVal q (buildCoord D phi) = pathVal q t0 := by
+    intro q hqmem
+    have hlen := depB2_length_le_coordDepth (hdep1 (false :: q) hqmem)
+    simp only [List.length_cons] at hlen
+    have hle : q.length ≤ D := by
+      simp only [hDdef]
+      omega
+    rw [hspec q hle]
+    exact hmatch1 q hqmem
+  have hf2 : ∀ q, (false :: q) ∈ S2 →
+      pathVal q (buildCoord D phi) = pathVal q t0 := by
+    intro q hqmem
+    have hlen := depB2_length_le_coordDepth (hdep2 (false :: q) hqmem)
+    simp only [List.length_cons] at hlen
+    have hle : q.length ≤ D := by
+      simp only [hDdef]
+      omega
+    rw [hspec q hle]
+    exact hmatch2 q hqmem
+  have hbound := buildCoord_add_one_le D phi B hB
+  obtain ⟨hz1', hz2'⟩ := pair_hit_of_false_agree_same_a hd1 hd2 a t0
+    (buildCoord D phi)
+    (fun hmem => absurd hmem hnil1) (fun hmem => absurd hmem hnil2)
+    hf1 hf2 hz1 hz2
+  exact ⟨buildCoord D phi, by omega, by omega, hz1', hz2'⟩
+
+/-- Fresh prescription with the `[]`-essential subcase:
+bound by the prescribed tower, or `t' = t0` forced when
+`[]` is essential for either component. -/
+theorem pair_hit_fresh_or_nil {cf1 cf2 : OCode}
+    {S1 S2 : List (List Bool)}
+    (hd1 : determinesE cf1 S1) (hd2 : determinesE cf2 S2)
+    (hdep1 : ∀ p ∈ S1, depB2 cf1 p = true)
+    (hdep2 : ∀ p ∈ S2, depB2 cf2 p = true)
+    (a m B t0 : Nat) (phi : List Bool → Nat)
+    (hcons : coordConsistent
+      (max (coordDepth cf1) (coordDepth cf2) + 1) phi)
+    (hB : ∀ p, p.length ≤ max (coordDepth cf1) (coordDepth cf2) + 1 →
+      phi p ≤ B)
+    (hm : m ≤ phi [])
+    (hm0 : m ≤ t0)
+    (hmatch1 : ∀ q, (false :: q) ∈ S1 → phi q = pathVal q t0)
+    (hmatch2 : ∀ q, (false :: q) ∈ S2 → phi q = pathVal q t0)
+    (hz1 : eVal cf1 (Nat.pair a t0) = 0)
+    (hz2 : eVal cf2 (Nat.pair a t0) = 0) :
+    ∃ t', m ≤ t'
+      ∧ (t' ≤ (B + 2) ^ (2 ^ (max (coordDepth cf1) (coordDepth cf2) + 1))
+        ∨ t' = t0)
+      ∧ eVal cf1 (Nat.pair a t') = 0
+      ∧ eVal cf2 (Nat.pair a t') = 0 := by
+  by_cases hnil : [] ∈ S1 ∨ [] ∈ S2
+  · exact ⟨t0, hm0, Or.inr rfl, hz1, hz2⟩
+  · push_neg at hnil
+    obtain ⟨t', ht1, ht2, hz1', hz2'⟩ :=
+      pair_hit_fresh_of_prescribed hd1 hd2 hdep1 hdep2 hnil.1 hnil.2
+        a m B t0 phi hcons hB hm hmatch1 hmatch2 hz1 hz2
+    exact ⟨t', ht1, Or.inl ht2, hz1', hz2'⟩
+
+#print axioms pair_hit_fresh_of_prescribed
+#print axioms pair_hit_fresh_or_nil
+
 end SquaredBoundShadow
