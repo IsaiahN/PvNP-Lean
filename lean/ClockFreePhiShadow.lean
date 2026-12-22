@@ -8496,6 +8496,73 @@ theorem sharp_prod_boundform_crossing_actual_le_one (d : Nat) (hd : 1 ≤ d) :
 #print axioms sharp_sq1_boundform_crossing_actual_zero
 #print axioms sharp_prod_boundform_crossing_actual_le_one
 
+
+/-! ## Comparison obstructions (loop_clockfreephi_10): prec/comp
+term comparisons fail on successful trajectories (kernel
+counterexamples by decide on concrete instances).
+
+CE1: at `cf = .prec .query .query`, `cg = .pair .succ .succ`,
+fuel 149, input 3, the comp evaluation succeeds
+(`OEvalnQ .. 25 (.comp cf cg) 3 = some (0, 9)`), the cg output
+is `pair 4 4 = 24`, the PhiStepP prec effort at 24 is 25
+(quadratic snd unrolling through the PhiP prev chain), while
+PhiAuxStep's comp clause clamps the cf effort to
+`min (EBSumOfC .. 24) (Bnd cf 149) = Bnd cf 149 = 15`, giving
+PhiAuxStep total 17 < 25: `PhiStepP <= PhiAuxStep` fails on a
+successful trajectory.
+CE2 (reverse): at `.prec .query .query`, fuel 3, input 2
+(snd 0), the prec evaluation succeeds with 1 query, PhiStepP
+term is 1, while PhiAuxStep's ungated prec clause (double sum
+over `i <= sqrt F` plus the PhiAux prev chain) is 8:
+`PhiAuxStep <= PhiStepP` fails on a successful trajectory.
+CE3 (comp, C = 1): PhiCompEnv at the CE1 instance is 48 while
+the banked min-form Phi there is <= PhiRec = 25, so
+`PhiAssembly (.comp cf cg) <= Phi (.comp cf cg)` fails at
+C = 1 (PhiAssembly comp is PhiCompEnv by the loop_08 def). -/
+
+theorem prec_cmp_CE1_success :
+    OEvalnQ (fun _ => false) 149
+      (.comp (.prec .query .query) (.pair .succ .succ)) 3
+      = some (0, 9) := by native_decide
+
+theorem prec_cmp_CE1_not_le :
+    ¬ PhiStepP (PhiP 148) 148
+        (.comp (.prec .query .query) (.pair .succ .succ)) 3
+      ≤ PhiAuxStep (PhiAux 148) 148
+        (.comp (.prec .query .query) (.pair .succ .succ)) 3 := by
+  native_decide
+
+theorem prec_cmp_CE2_success :
+    OEvalnQ (fun _ => false) 3 (.prec .query .query) 2
+      = some (0, 1) := by native_decide
+
+theorem prec_cmp_CE2_not_le :
+    ¬ PhiAuxStep (PhiAux 2) 2 (.prec .query .query) 2
+      ≤ PhiStepP (PhiP 2) 2 (.prec .query .query) 2 := by
+  native_decide
+
+theorem comp_env_not_le_phi_instance :
+    ¬ PhiCompEnv 25 (.prec .query .query) (.pair .succ .succ) 3
+      ≤ Phi 25 (.comp (.prec .query .query) (.pair .succ .succ)) 3 := by
+  intro h
+  have hEnv : PhiCompEnv 25 (.prec .query .query) (.pair .succ .succ) 3
+      = 48 := by
+    norm_num [PhiCompEnv, PsiEnv, vBoundU, erank, codeSize, rank,
+      show Nat.pair 4 4 = 24 from by decide]
+  have hPhi : Phi 25 (.comp (.prec .query .query) (.pair .succ .succ)) 3
+      ≤ 25 := by
+    refine le_trans (Phi_le_PhiRec 25 _ 3) ?_
+    native_decide
+  rw [hEnv] at h
+  omega
+
+#print axioms prec_cmp_CE1_success
+#print axioms prec_cmp_CE1_not_le
+#print axioms prec_cmp_CE2_success
+#print axioms prec_cmp_CE2_not_le
+#print axioms comp_env_not_le_phi_instance
+
+
 #print axioms eval_empty_le_PhiAssembly
 #print axioms tmCost_empty_le_PhiAssembly
 
