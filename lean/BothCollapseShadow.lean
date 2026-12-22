@@ -150,7 +150,11 @@ vBoundU-snd envelope and ΨU3m2-v2 (`out0Val_le_max_vBoundU`,
 `Ψv2_prec_eq`, `EBT3_le_Ψv2`, `Ψv2_le_U`, `ΨU3m2_le_U`,
 `ΨU3m2_comp_envelope`, `Ψv2_comp_envelope`,
 `Ψv2_comp_pairss_instance`, `Ψv2_satCode_ge`, `Ψv2_saturation`,
-`Ψv2_not_lt_altQ_all`, `satCode_tmCost_zero`), all kernel;
+`Ψv2_not_lt_altQ_all`, `satCode_tmCost_zero`), including loop_collapse_20
+Φ^sharp:=Ψv2 (`tmCost_le_Ψv2`, `Ψv2_left_right_zero`,
+`Ψv2_straight_le`, `three_d_add_four_le_altQ`,
+`prod_straight_Ψv2`, `Ψv2_rfindNest_le`,
+`Ψv2_precChain_zero_le`, `altQ_Φsharp_cross_odd`), all kernel;
 no new native chunks this loop;
 `phiF_lt_altQ` uses a disclosed
 `set_option maxHeartbeats 400000`. This matches the disclosure
@@ -13714,6 +13718,7 @@ theorem ΨU3m2_precChain_nest_lt_altQ : ∀ (F d : Nat), 2 ≤ d →
     _ ≤ altQ ((((2 * d + 1) * (nestInput d + 1)) - 4) / 3) := altQ_ge_pow3 _
 
 
+
 #print axioms ΨU3m2_le_phi3form_aux
 #print axioms ΨU3m2_le_phi3form
 #print axioms ΨU3m2m_mono_le
@@ -15037,5 +15042,168 @@ theorem Ψv2_not_lt_altQ_all : ¬ ∀ (d : Nat), 2 ≤ d → ∀ (c : OCode) (x 
 #print axioms Ψv2_saturation
 #print axioms Ψv2_not_lt_altQ_all
 
+/-! ## Φ^sharp := Ψv2 (loop_collapse_20)
+
+Sharp trajectory bound: Φ^sharp c x F := Ψv2 F c x
+(loop_19: same-fuel prec via Ψv2prec (cf term
+(m+2) copies at visited snd, cg sum at actual
+rounds out0Val prec · (F−1), prev max of fuel-(F−1)
+and same-fuel prec), comp at unclamped actual
+out0Val, rfind' EBT2 stopIdx sum). Soundness chain:
+tmCost ≤ EBT3 (loop_15) ≤ Ψv2 (loop_19
+EBT3_le_Ψv2), hence `tmCost_le_Ψv2` (kernel).
+Closed-form comparison: Φ^sharp bound-form crosses
+altQ on satCode pair-tower family at odd d=2s+1≥5
+(loop_19 Ψv2_saturation, kernel) while actual
+tmCost there is 0 (satCode_tmCost_zero, guard
+failure) — bound-form saturation ≠ attainment,
+as in clockfree prod_cross_d7 (altQ 7 < Phi 25
+crossCode 0 ∧ tmCost = (25,0), ClockFreePhiShadow
+slices 4–6, read-only cross-check; their Phi/PhiPsi
+lineage is parallel, not imported). Sharp side:
+straight codes Ψv2 ≤ codeSize (kernel below,
+mirroring clockfree prod_straight_persistence);
+rfindNest Ψv2 ≤ 1 and precChain at 0 Ψv2 ≤ 1
+(kernel below, mirroring clockfree Phi_rfindNest_le
+/ Phi_precChain_zero_le). General Φ^sharp < altQ
+for all codes is NOT proved: remaining exact term
+is Ψv2prec's (m+2) cf copies + Σ_{j≤m} cg sum at
+visited snd≥1 prec levels (factor (√F+2) per level
+in any (F+2)^poly(size) closed form; cf-once
+EBsharp variant named in record). Minimum stays 7. -/
+
+theorem tmCost_le_Ψv2 : ∀ (c : OCode) (F x : Nat),
+    (tmCost (fun _ => false) F c x).2 ≤ Ψv2 F c x :=
+  fun c F x => le_trans (tmCost_empty_le_EBT3 F c x) (EBT3_le_Ψv2 F c x)
+
+theorem Ψv2_left_right_zero : ∀ (F x : Nat),
+    Ψv2 (F + 1) .left x = 0 ∧ Ψv2 (F + 1) .right x = 0 :=
+  fun F x => ⟨rfl, rfl⟩
+
+theorem Ψv2_straight_le : ∀ (F : Nat) (c : OCode) (x : Nat),
+    straightB c = true → Ψv2 F c x ≤ codeSize c := by
+  intro F
+  induction F with
+  | zero =>
+    intro c x _
+    exact Nat.zero_le _
+  | succ F ihF =>
+    intro c
+    induction c with
+    | zero =>
+      intro x _
+      rw [Ψv2_zero_leaf_succ]
+      exact Nat.zero_le _
+    | succ =>
+      intro x _
+      rw [Ψv2_succ_leaf_succ]
+      exact Nat.zero_le _
+    | left =>
+      intro x _
+      rw [(Ψv2_left_right_zero F x).1]
+      exact Nat.zero_le _
+    | right =>
+      intro x _
+      rw [(Ψv2_left_right_zero F x).2]
+      exact Nat.zero_le _
+    | query =>
+      intro x _
+      exact le_of_eq (Ψv2_query_succ F x)
+    | pair cf cg ihf ihg =>
+      intro x hst
+      simp only [straightB, Bool.and_eq_true] at hst
+      rw [Ψv2_pair_eq]
+      have h1 := ihf x hst.1
+      have h2 := ihg x hst.2
+      simp only [codeSize]
+      omega
+    | comp cf cg ihf ihg =>
+      intro x hst
+      simp only [straightB, Bool.and_eq_true] at hst
+      rw [Ψv2_comp_eq]
+      have h1 := ihg x hst.2
+      have h2 := ihf (out0Val cg x (F + 1)) hst.1
+      simp only [codeSize]
+      omega
+    | prec cf cg _ _ =>
+      intro x hst
+      simp [straightB] at hst
+    | rfind' cf _ =>
+      intro x hst
+      simp [straightB] at hst
+
+theorem three_d_add_four_le_altQ : ∀ d, 1 ≤ d → 3 * d + 4 ≤ altQ d := by
+  intro d hd
+  induction d, hd using Nat.le_induction with
+  | base => decide
+  | succ m hm ih =>
+    show 3 * (m + 1) + 4 ≤ altQ (m + 1)
+    have hrec : altQ (m + 1) = 3 * altQ m + 1 := rfl
+    omega
+
+theorem prod_straight_Ψv2 {c : OCode} {x d : Nat}
+    (hst : straightB c = true) (hrep : codeSize c * (x + 1) = 3 * d + 4)
+    (hd : 1 ≤ d) :
+    Ψv2 (codeSize c * (x + 1)) c x ≤ altQ d := by
+  have h1 : Ψv2 (codeSize c * (x + 1)) c x ≤ codeSize c :=
+    Ψv2_straight_le _ c x hst
+  have hsz : codeSize c ≤ codeSize c * (x + 1) :=
+    Nat.le_mul_of_pos_right _ (by omega)
+  have h2 := three_d_add_four_le_altQ d hd
+  omega
+
+theorem Ψv2_rfindNest_le : ∀ (F k x : Nat), Ψv2 F (rfindNest k) x ≤ 1 := by
+  intro F k x
+  cases F with
+  | zero => exact Nat.zero_le _
+  | succ F =>
+    cases k with
+    | zero =>
+      show Ψv2 (F + 1) .query x ≤ 1
+      exact le_of_eq (Ψv2_query_succ F x)
+    | succ k =>
+      show Ψv2 (F + 1) (.rfind' (rfindNest k)) x ≤ 1
+      rw [Ψv2_rfind_eq, stopIdx_rfindNest_zero]
+      show EBT2 (F + 1) (rfindNest k) (Nat.pair x.unpair.1 (x.unpair.2 + 0)) ≤ 1
+      exact EBT2_rfindNest_le (F + 1) k _
+
+theorem Ψv2_precChain_zero_le : ∀ (d F : Nat), Ψv2 F (precChain d) 0 ≤ 1 := by
+  intro d
+  induction d with
+  | zero =>
+    intro F
+    cases F with
+    | zero => exact Nat.zero_le _
+    | succ F =>
+      show Ψv2 (F + 1) .query 0 ≤ 1
+      exact le_of_eq (Ψv2_query_succ F 0)
+  | succ d ih =>
+    intro F
+    cases F with
+    | zero => exact Nat.zero_le _
+    | succ F =>
+      have hpair00 : Nat.pair 0 0 = 0 := by rw [pair_eq_local]; norm_num
+      have hun1 : (0 : Nat).unpair.1 = 0 := (unpair_of_pair 0 0 0 hpair00).1
+      have hun2 : (0 : Nat).unpair.2 = 0 := (unpair_of_pair 0 0 0 hpair00).2
+      show Ψv2 (F + 1) (.prec (precChain d) .query) 0 ≤ 1
+      rw [Ψv2_prec_eq, hun1, hun2, if_pos rfl]
+      exact ih (F + 1)
+
+/-- Φ^sharp bound-form crossing at odd d≥5 (kernel,
+loop_19 satCode saturation restated at K=3d+4). -/
+theorem altQ_Φsharp_cross_odd : ∀ s, 2 ≤ s →
+    altQ (2 * s + 1) ≤ Ψv2 (3 * (2 * s + 1) + 4) (satCode s) 0 :=
+  fun s hs => (Ψv2_saturation s hs).1
+
+
+
+#print axioms tmCost_le_Ψv2
+#print axioms Ψv2_straight_le
+#print axioms prod_straight_Ψv2
+#print axioms Ψv2_rfindNest_le
+#print axioms Ψv2_precChain_zero_le
+#print axioms altQ_Φsharp_cross_odd
+
 end BothCollapseShadow
+
 
