@@ -10426,6 +10426,7 @@ theorem Ψv5_lower_pow : ∀ (t j a : Nat),
 
 #print axioms telescope_sum_le
 #print axioms Ψv5_precqq_fuel_mono
+-- SALVAGE (loop_18b/c): print restored under -M 16384 (loop_18c Tier-1); previously removed after GMP alloc failure at this #print (loop_18 record; theorem unchanged):
 #print axioms Ψv5_lower_pow
 
 
@@ -10670,6 +10671,111 @@ theorem PhiAssemblySharp_substitutions_discharged :
     sharp_satCode_odd_input⟩
 
 #print axioms PhiAssemblySharp_substitutions_discharged
+
+
+/-! ## Residuals R2/R4 + PhiSubst input packaging (loop_clockfreephi_18)
+
+R2: Sharp sq0 at rep1 was an unnamed corollary (banked ∀k
+sq1 crossing + pointwise gadgetSq0 ≤ gadgetSq1-form);
+packaged here.  R4: Sharp at crossCode decided directly by
+banked Sharp machinery (rank ≥ 7 factor) — dial-shaped, no
+new crossing computation.  R1: PhiSubst conditional input
+shapes (gadgetSq1/gadgetSq0/altQP/satCodeC/crossCodeC defs
+verified identical in form to own-file gadgetSq-form/altQ/
+satCode/crossCode) discharged in-file for Ψ = PhiAssemblySharp
+only; literal cross-file application inside PhiSubstShadow
+(read-only) not performed — see record residuals. -/
+
+theorem gadgetSq0form_le_sq1form : ∀ k : Nat,
+    (k - 3) * (k - 2) / 2 + 1 ≤ (k - 2) * (k - 1) / 2 + 1 := by
+  intro k
+  have h1 : (k - 3) * (k - 2) ≤ (k - 2) * (k - 1) :=
+    Nat.mul_le_mul (by omega) (by omega)
+  omega
+
+/-- R2: Sharp sq0 crossing at all reps (in particular rep1),
+from `sharp_precTower4_crossing` + gadget domination. -/
+theorem sharp_sq0_cross_all : ∀ (m k : Nat), 1 ≤ k →
+    (k - 3) * (k - 2) / 2 + 1
+      < PhiAssemblySharp (k * k) (precTower 4) (Nat.pair m m) :=
+  fun m k hk => lt_of_le_of_lt (gadgetSq0form_le_sq1form k)
+    (sharp_precTower4_crossing m k hk)
+
+/-- R2 at rep1 parameter k = m*m+m+9 (sq0_cross shape). -/
+theorem sharp_sq0_cross_rep1 : ∀ m : Nat,
+    (m * m + m + 9 - 3) * (m * m + m + 9 - 2) / 2 + 1
+      < PhiAssemblySharp ((m * m + m + 9) * (m * m + m + 9))
+          (precTower 4) (Nat.pair m m) :=
+  fun m => sharp_sq0_cross_all m _ (by omega)
+
+theorem rank_crossCode_ge_seven : 7 ≤ rank crossCode := by
+  calc (7 : Nat) = rank (precTower 7) := (rank_precTower 7).symm
+    _ ≤ max (rank (precTower 7)) (rank sqCode2) := Nat.le_max_left _ _
+    _ = rank crossCode := rfl
+
+/-- R4: Sharp at crossCode, d = 7 — decided by the rank
+factor alone: Sharp ≥ (Env+3)^(rank+1) ≥ 28^8 > 5467 = altQ 7
+(Env ≥ 25 by le_PhiAssemblyEnv, rank crossCode ≥ 7). -/
+theorem PhiAssemblySharpSub_ge_pow : ∀ (c : OCode) (E : Nat),
+    (E + 3) ^ (rank c + 1) ≤ PhiAssemblySharpSub c E := by
+  intro c E
+  unfold PhiAssemblySharpSub
+  calc (E + 3) ^ (rank c + 1)
+      ≤ codeSize c * (E + 3) ^ (rank c + 1) :=
+      Nat.le_mul_of_pos_left _ (codeSize_pos _)
+    _ ≤ (codeSize c * (E + 3) ^ (rank c + 1))
+        * (Nat.sqrt E + 3) ^ (rank c + 1) :=
+      Nat.le_mul_of_pos_right _ (pow_pos (by omega) _)
+    _ ≤ ((codeSize c * (E + 3) ^ (rank c + 1))
+        * (Nat.sqrt E + 3) ^ (rank c + 1)) * 3 ^ rank c :=
+      Nat.le_mul_of_pos_right _ (pow_pos (by norm_num) _)
+
+theorem sharp_crossCode_d7 :
+    altQ 7 < PhiAssemblySharp 25 crossCode 0 := by
+  have hEnv : 25 ≤ PhiAssemblyEnv 25 crossCode 0 :=
+    le_trans (Nat.le_max_left 25 0) (le_PhiAssemblyEnv 25 crossCode 0)
+  have hrank := rank_crossCode_ge_seven
+  have hge : (PhiAssemblyEnv 25 crossCode 0 + 3) ^ (rank crossCode + 1)
+      ≤ PhiAssemblySharp 25 crossCode 0 :=
+    PhiAssemblySharpSub_ge_pow crossCode _
+  have hpow : (28 : Nat) ^ 8
+      ≤ (PhiAssemblyEnv 25 crossCode 0 + 3) ^ (rank crossCode + 1) :=
+    le_trans (Nat.pow_le_pow_right (by norm_num) (by omega))
+      (Nat.pow_le_pow_left (by omega) _)
+  have halt : altQ 7 = 5467 := by decide
+  rw [halt]
+  refine lt_of_lt_of_le ?_ (le_trans hpow hge)
+  norm_num
+
+/-- R1 packaging: PhiSubst `hPhiRecCrossRep` input shape at
+Ψ = PhiAssemblySharp (∀ m ≥ 4, both gadget forms at rep2). -/
+theorem phisubst_hPhiRecCrossRep_sharp : ∀ m : Nat, 4 ≤ m →
+    (m * m + 2 * m + 10 - 2) * (m * m + 2 * m + 10 - 1) / 2 + 1
+        < PhiAssemblySharp ((m * m + 2 * m + 10) * (m * m + 2 * m + 10))
+          (precTower 4) (Nat.pair m m)
+      ∧ (m * m + 2 * m + 9 - 3) * (m * m + 2 * m + 9 - 2) / 2 + 1
+        < PhiAssemblySharp ((m * m + 2 * m + 9) * (m * m + 2 * m + 9))
+          (precTower 4) (Nat.pair m m) :=
+  fun m _ => sharp_sq_cross_rep2 m
+
+/-- R1 packaging: PhiSubst `not_prodGap_of_cross_d7` input
+shape at Ψ = PhiAssemblySharp (crossCode). -/
+theorem phisubst_prod_cross_d7_sharp :
+    altQ 7 < PhiAssemblySharp 25 crossCode 0 :=
+  sharp_crossCode_d7
+
+/-- R1 packaging: PhiSubst `not_prodGap_of_cross_odd` input
+shape at Ψ = PhiAssemblySharp, satCode codes (s ≥ 2). -/
+theorem phisubst_prod_cross_odd_sharp_satCode : ∀ s : Nat, 2 ≤ s →
+    altQ (2 * s + 1)
+      ≤ PhiAssemblySharp (3 * (2 * s + 1) + 4) (satCode s) 0 :=
+  sharp_satCode_odd_input
+
+#print axioms sharp_sq0_cross_rep1
+#print axioms sharp_crossCode_d7
+#print axioms phisubst_hPhiRecCrossRep_sharp
+#print axioms phisubst_prod_cross_d7_sharp
+#print axioms phisubst_prod_cross_odd_sharp_satCode
 
 #print axioms eval_empty_le_PhiAssembly
 #print axioms tmCost_empty_le_PhiAssembly
