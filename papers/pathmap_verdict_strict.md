@@ -549,3 +549,41 @@ Updated N2.B open terms: 4 -> 4 named, with the Alman-Williams reduction DISPROV
 Thm 4.5 coverage carried under the bounded-weight hypothesis
 (`MissingLemma_Thm45AvgCoverageBounded`, `MissingLemma_Thm45PartitionSelectionBounded`).
 No paper-strength residue is claimed discharged. No P=NP/P!=NP claim.
+
+---
+
+## ADDENDUM 2026-12-23 (mint_25): mint_23's corrected engine ALSO refuted; the reduction re-established on the POINTWISE field
+
+`papers/loop_frontierb3b_mint_25.md` attempts mint_23's corrected engine
+`MissingLemma_AlmanWilliams1hotSUM` (N2.B.4). Kernel receipt: separate file
+`lean/FrontierB3bMint25.lean` built via the serialized slot, EXIT=0, trio
+axioms, 0 sorryAx (Lean 01d8e5b7).
+
+- N2.B.4 `MissingLemma_AlmanWilliams1hotSUM`: **REFUTED** for the whole-subcube
+  reading (`not_missingLemma_AlmanWilliams1hotSUM`). mint_23 fixed the TARGET
+  (`1hotSUM`, not the transform's threshold output) but kept mint_22's
+  WHOLE-SUBCUBE matching requirement. At `m = 2^t` the top bit of the sum is the
+  AND of all `m` bits (`oneHotSumBits_top`; exact ANF degree `2^k`, numeric
+  `mint25_anf_check.py`), so on the full cube (`I = univ`) no degree-`D` gate with
+  `D <= m^{1/2} < m` matches it (`poly_sum_zero_plain` + banked `andTarget_sum`):
+  the r-filter is empty, the fraction is `0`, and `1 - errProb m <= 0` forces
+  `errProb m >= 1` eventually. So that field is uninhabited, not open.
+- N2.B.4 the REAL gap: the paper's Alman-Williams 2015 / CTW Lemma 5.1
+  approximation is **POINTWISE** (`∀x, Pr_r[match at x] >= 1-1/m^{ω(1)}`, slides
+  mint_23 :36-41), NOT whole-subcube. The corrected POINTWISE fields are NAMED:
+  `MissingLemma_AlmanWilliams1hotSUMPointwise` (1hotSUM form) and
+  `MissingLemma_AlmanWilliamsPointwise` (transform targets). Both uninhabited.
+- N2.B.4 reduction: `thm52SpecOnly_of_pointwise` (DISCHARGED) reduces the
+  paper-strength `MissingLemma_Thm52LowDegreeFamilySpecOnly` to the pointwise
+  transform-target engine (pointwise ⇒ average, Fubini/counting) — replacing
+  mint_22's vacuous `thm52SpecOnly_of_almanWilliams`. **The reduction is LIVE
+  again, on the correct (pointwise) field.**
+- N2.B.5 `MissingLemma_Thm45AvgCoverageBounded` (mint_24): unchanged.
+- N2.B.6 `dial_46`: O (unchanged, NOT landed).
+
+Updated N2.B open terms: 4 -> 5 named, sharpened: the two whole-subcube engines
+are CLOSED (refuted); the paper's POINTWISE engine is NAMED
+(`MissingLemma_AlmanWilliamsPointwise` / `…1hotSUMPointwise`) and the paper-strength
+Thm 5.2 is REDUCED to it (DISCHARGED); the Thm 4.5 bounded-weight fields and
+`dial_46` unchanged. No paper-strength residue is claimed discharged. No P=NP/P!=NP
+claim.
