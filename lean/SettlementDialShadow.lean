@@ -1711,6 +1711,83 @@ def accMajProfileEstimator_of_summary {CircD : Nat → Type}
   ⟨H.estimate, H.err, H.runtime, H.fast, H.err_tendsto_zero,
     fun d c C hb hC => H.accurate_summary d c C (himp d C hb) hC⟩
 
+/-! ## 14. loop_08: Gaussian/moment and inclusion–exclusion
+estimator fields (both refused off their guards)
+
+Gaussian closure (paper §1): propagating mean/variance (order-2
+moments, covariance included) and closing with a Gaussian CDF
+factors through moments `≤ 2` of the layer sum, hence inherits
+the finite-difference bias `δ_2/2 ≥ 1/24` on the paper's exact
+rational pair (identical mean/variance, acceptance `3/4` vs
+`2/3`). Order-`r` Edgeworth closure inherits `δ_r = Θ(1/r)` and
+the dial/gen_01 recurrence incompatibility at `(d,c) = (3,2)`.
+The field below is the refusing statement; no instance claimed.
+
+Inclusion–exclusion (paper §2): over top-layer gates, cost
+`2^{#top}` subset evaluations; at `#top = Θ(n^c)` this exceeds
+the runtime shape by the exact term saved in the paper, and
+Bonferroni truncation at order `τ ≪ #top` diverges. The field
+below binds the restricted form (top-bounded guard, which
+collapses to the §8 DP classes where subset evaluations are
+exact); no general instance claimed. -/
+
+/-- Gaussian/moment estimator field (named, REFUSED at order 2
+by the paper's exact pair; order-`r` form refused by the
+recurrence/cost incompatibility). Accuracy is asserted here
+only as the missing field. -/
+structure MissingLemma_GaussianMomentHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection of the Gaussian/moment field only. -/
+theorem gaussianMoment_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MissingLemma_GaussianMomentHyp CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate d c C hC
+
+/-- Inclusion–exclusion estimator field (named): accuracy only
+under the `topBounded` guard (top-gate count within the savings
+budget AND subset evaluations exact — the conjunction under
+which the paper records the restricted form; at
+`#top = Θ(n^c)` the `2^{#top}` term refuses the guard). -/
+structure MissingLemma_InclusionExclusionHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (topBounded : ∀ d, CircD d → Prop) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate_topbounded : ∀ (d c : Nat) (C : CircD d), topBounded d C →
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection of the inclusion–exclusion field. -/
+theorem inclusionExclusion_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {topBounded : ∀ d, CircD d → Prop}
+    (H : MissingLemma_InclusionExclusionHyp CircD inputLen size
+      acceptProb topBounded)
+    (d c : Nat) (C : CircD d) (ht : topBounded d C)
+    (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate_topbounded d c C ht hC
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -1774,5 +1851,7 @@ def accMajProfileEstimator_of_summary {CircD : Nat → Type}
 #print axioms decisionTreeCells_conditional
 #print axioms profileCountBound_conditional
 #print axioms accMajProfileEstimator_of_summary
+#print axioms gaussianMoment_conditional
+#print axioms inclusionExclusion_conditional
 
 end SettlementDialShadow
