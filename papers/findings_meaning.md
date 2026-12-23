@@ -4,6 +4,22 @@ Framework-free statement of what the depth-2 -> depth-3 work actually establishe
 mathematics. No Tether/WATSON terminology. No P vs NP claim. Records-only; the Lean
 receipts are in `lean/`; the raw loops are in `papers/loop_settlement_dial_5*.md`.
 
+## Scope and evidence stamps
+
+Every claim below carries its scope and evidence grade:
+
+| Claim | Stamp |
+|---|---|
+| No poly-range state works (13 candidates) | **scoped negative**, tested candidate families only (not a universal impossibility proof) |
+| Exponential-range argument (`2^{Theta(n)}`) | **state-based recursions only** (does not bound non-state algorithms) |
+| Read-layer exchangeability explains the failure | **structural lens, not proven exhaustive** of all possible depth-3 algorithms |
+| `T => depth-3 CAPP` | **claimed reduction, one-way, not kernel-proven** (`CAPP => T` not claimed) |
+| "Ground-certified" / exact measurements | **Python exact computation**, not a Lean kernel proof |
+| Non-natural pool contains only proof methods | **known objects only** (does not exclude a future non-natural state) |
+| GCT border-multiplicity gap (`n=3,4` only; none at `n>=5`) | **scoped, small-n** (not a general-n theorem) |
+| Agreement across ~60 loops | **mostly one evidence pool** (shared Python machinery; `dial_59` vs `dial_60` is independent) |
+| `T` must be non-natural | **claimed, needs re-derivation** (natural-proofs constrains lower-bound proofs; the Williams/algorithmic method already evades it, so requiring the algorithm component itself to be non-natural may conflate algorithm and proof) |
+
 ## The setup
 
 A depth-d threshold circuit is a stack of layers, each layer a threshold gate reading the
@@ -37,12 +53,13 @@ its law is from uniform-over-count-classes), not the depth per se.
 - The exact sufficient state is the **joint distribution of the read layer**, of **range
   `2^{Theta(n)}`** -- exponential. (It is compact to *write down* in `O(n log n)` bits, but a
   recursion must carry a *distribution over the range*, which is exponential.)
-- **No poly-size state works** for the general (asymmetric-wiring) circuit: 13 candidate
-  states tested exactly, all leave a positive residual (floor `~1e-2`).
-- **Non-natural candidates add nothing:** a PRF-derived state behaves like a random hash; a
-  "learned" state likewise; an advice/lookup state gives residual zero *trivially for any
-  state* (it is just the ground conditional, law of total probability) -- a falsifier, not a
-  recursion.
+- **No poly-size state in the tested candidate families works** for the general
+  (asymmetric-wiring) circuit: 13 candidate states tested by exact computation, all leave a
+  positive residual (floor `~1e-2`).
+- **Known non-natural candidates add nothing:** a PRF-derived state behaves like a random
+  hash; a "learned" state likewise; an advice/lookup state gives residual zero *trivially for
+  any state* (it is just the ground conditional, law of total probability) -- a falsifier, not
+  a recursion.
 - The **only** poly-size exact state is when the read map is **count-measurable** (depends
   only on the count): there the recursion is exact with an `n+1`-size state, for every value
   of the exchangeability defect.
@@ -84,10 +101,11 @@ its law is from uniform-over-count-classes), not the depth per se.
 
 **A precise, measured characterization of the depth-2 -> depth-3 barrier in threshold-circuit
 CAPP, from the "can a layer-count recursion do it?" angle.** The boundary is the read layer's
-exchangeability; the exact state is exponential; no poly-size state -- natural or
-non-natural -- works for the general circuit; the only escape is a restricted class. A sharp
-scoped negative with a new order parameter, confirming rather than overturning what the field
-believes -- making the wall concrete, local, and measurable instead of folklore.
+exchangeability; the exact state for state-based recursions is exponential; no poly-size state
+in the tested candidate families -- natural or non-natural -- works for the general circuit;
+the only escape in this class is a restricted stratum. A sharp scoped negative with a new order
+parameter, confirming rather than overturning what the field believes -- making the wall
+concrete, local, and measurable instead of folklore.
 
 It does **not** move P vs NP, and it does **not** produce the depth-3 algorithm. It tells you
 **exactly why the obvious way to build one fails, and exactly where.**

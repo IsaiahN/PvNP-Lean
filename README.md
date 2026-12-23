@@ -20,11 +20,13 @@ CircuitSAT/CAPP algorithm beyond ACC0, formalized in-repo, in three tiers.
   the block-support bound `hL`** and **reduced** Thm 5.2 (probabilistic correctness) and
   `sens_bound` to two named residues — the paper's own low-degree randomized family and the
   Thm-4.5 partition selection. Transfer and a scoped depth-2 synthesis follow the algorithm.
-- **Tier C (depth-3 TC0)** — a **scoped negative, ground-certified**. The depth-2→depth-3
-  boundary is the **exchangeability of the layer the recursion reads**; the exact state is
-  exponential (`2^{Theta(n)}`); **no poly-size state — natural or non-natural — works** for the
-  general circuit. A barrier for a *class of methods*, **not** a lower bound and **not** a
-  P vs NP result. Full framework-free statement: [papers/findings_meaning.md](papers/findings_meaning.md).
+- **Tier C (depth-3 TC0)** — a **scoped negative (Python exact computation, not a kernel
+  proof)**. The depth-2→depth-3 boundary is the **exchangeability of the layer the recursion
+  reads**; the exact state for state-based recursions is exponential (`2^{Theta(n)}`); **no
+  poly-size state in the tested candidate families works** for the general circuit (a scoped
+  barrier for a *class of methods*, **not** a universal impossibility proof, **not** a lower
+  bound, and **not** a P vs NP result). Full framework-free statement with scope/grade stamps:
+  [papers/findings_meaning.md](papers/findings_meaning.md).
 
 Neither tier claims P = NP or P != NP. The terminal P=?NP receipt remains NOT DELIVERED.
 
