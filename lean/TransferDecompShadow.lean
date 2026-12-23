@@ -1,5 +1,6 @@
 import SlotIIAtom
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import CslibFrontier.Computability.Circuit.Boolean.SymAnd.ACC0.NQuasiPNotACC0Thr
 
 /-!
 # Transfer decomposition shadow (loop_transfer_decomp_01)
@@ -2122,6 +2123,275 @@ theorem prec_single_of_fields {chkStep : OCode} {B : Nat}
 #print axioms bridgeDataOnImage_and_sep_of_tierA
 #print axioms out_zero_iff_satOfCost
 
+/-! ## 14. T7-agree binding at the clone instantiation (loop_transfer_decomp_04)
+
+Post-bump T2 data (TransferT4BindShadow Sec. 9, replayed here
+with attribution; sister file read-only): the clone decider
+`exists_accThrSAT_decider` imported at v4.37 pins gives, via the
+dependent-guard junk extension, `AccThrDeciderHyp` at
+`evalSatT = fun c => cloneGuard9 ε₀ 0 c ∧ evalRaw9 1 c`
+(`decider9_of_clone`). This section binds `DecodedSatAgreeHyp`
+(Sec. 12) at that instantiation: with `satOfCost` the
+evalSatT-on-decoded-cost predicate and `Qb` its decidable
+form, agreement is DISCHARGED unconditionally, and correctness
+transports through EvalSatAlignHyp form (TransferT4BindShadow
+G4, lines 645-652, replayed). Residual mismatch, named not
+faked: the progAll witness codes repo `Circ`, the clone codes
+`CircT9`; identifying the two decodeCost maps is
+`ProgAllCloneAlignHyp` below (OPEN, not inhabited). -/
+
+/-- Clone circuit domain at output arity 1 (replayed from
+TransferT4BindShadow:819). -/
+abbrev CircT9 : Type := Σ n, Cslib.Circuits.Boolean.AccThrCircuit n 1
+
+/-- Clone guard at depth bound `d` and exponent `ε`
+(replayed from TransferT4BindShadow:823). -/
+def cloneGuard9 (ε : ℝ) (d : Nat) (c : CircT9) : Prop :=
+  c.2.topDepth ≤ d ∧
+    (((Cslib.Circuits.Boolean.encAccThrCircuit 1 c).length : ℝ) ≤
+      (2 : ℝ) ^ ((c.1 : ℝ) ^ ε))
+
+/-- Clone satisfiability at modulus `m` (replayed from
+TransferT4BindShadow:829). -/
+def evalRaw9 (m : Nat) (c : CircT9) : Prop :=
+  ∃ x : Cslib.BitString c.1, c.2.eval m x 0 = true
+
+/-- Dependent-guard decider shape (replayed from
+TransferT4BindShadow:834; guard mentions the witness `ε`). -/
+structure GuardedDeciderShapeDep (CircT : Type) (inputLen : CircT → Nat)
+    (guarded : ℝ → CircT → Prop) (evalSatRaw : CircT → Prop) where
+  exists_decider : ∃ (ε δ c₀ : ℝ), 0 < ε ∧ ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+    ∃ (decideSAT : CircT → Bool) (T : CircT → Nat),
+      (∀ c, guarded ε c → (decideSAT c = true ↔ evalSatRaw c)) ∧
+      ∃ M : Nat, ∀ c, guarded ε c →
+        (T c : ℝ) ≤ M * (2 : ℝ) ^ ((inputLen c : ℝ) - c₀ * (inputLen c : ℝ) ^ δ) + M
+
+/-- Dependent-guard junk extension (replayed from
+TransferT4BindShadow:844, proof identical with this file's
+`bound_nonneg`). -/
+theorem accThrDecider_of_guardedDep {CircT : Type} {inputLen : CircT → Nat}
+    {guarded : ℝ → CircT → Prop} {evalSatRaw : CircT → Prop}
+    (H : GuardedDeciderShapeDep CircT inputLen guarded evalSatRaw) :
+    ∃ ε : ℝ, Nonempty (AccThrDeciderHyp CircT inputLen
+      (fun c => guarded ε c ∧ evalSatRaw c)) := by
+  classical
+  obtain ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀, decideSAT, T, hcorr, M, hruntime⟩ :=
+    H.exists_decider
+  refine ⟨ε, ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀,
+    fun c => if guarded ε c then decideSAT c else false,
+    fun c => if guarded ε c then T c else 0, ?_, M, ?_⟩⟩
+  · intro c
+    by_cases hg : guarded ε c
+    · dsimp only
+      rw [if_pos hg]
+      exact (hcorr c hg).trans (and_iff_right hg).symm
+    · dsimp only
+      rw [if_neg hg]
+      simp [hg]
+  · intro c
+    by_cases hg : guarded ε c
+    · dsimp only
+      rw [if_pos hg]
+      exact hruntime c hg
+    · dsimp only
+      rw [if_neg hg, Nat.cast_zero]
+      exact bound_nonneg M _
+
+/-- Clone decider as dependent guarded shape (replayed from
+TransferT4BindShadow:876; `ComputableInOWithOutput` dropped,
+as there). -/
+theorem guardedShape9_of_clone (m d : Nat) :
+    GuardedDeciderShapeDep CircT9 Sigma.fst (fun ε => cloneGuard9 ε d)
+      (evalRaw9 m) := by
+  obtain ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀, decideSAT, T, _S, _hcomp, hcorr, M, hruntime⟩ :=
+    Cslib.Circuits.Boolean.SymAnd.exists_accThrSAT_decider m d
+  refine ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀, decideSAT, T, ?_, M, ?_⟩
+  · intro c hg
+    exact hcorr c hg.1 hg.2
+  · intro c hg
+    exact hruntime c hg.1 hg.2
+
+/-- Decider field inhabited from the clone at any `(m, d)`
+(replayed from TransferT4BindShadow:889). -/
+theorem decider9_of_clone (m d : Nat) :
+    ∃ ε : ℝ, Nonempty (AccThrDeciderHyp CircT9 Sigma.fst
+      (fun c => cloneGuard9 ε d c ∧ evalRaw9 m c)) :=
+  accThrDecider_of_guardedDep (guardedShape9_of_clone m d)
+
+/-- G4 alignment field replayed (TransferT4BindShadow:645):
+repo satisfiability predicate agrees pointwise with the
+guarded conjunction. -/
+structure EvalSatAlignHyp (CircT : Type) (guarded evalSatRaw evalSatT : CircT → Prop) where
+  align_iff : ∀ c : CircT, evalSatT c ↔ (guarded c ∧ evalSatRaw c)
+
+/-- G4 alignment at the defining instantiation is `Iff.rfl`
+(replayed from TransferT4BindShadow:649). -/
+theorem evalSatAlignHyp_rfl {CircT : Type} {guarded evalSatRaw : CircT → Prop} :
+    EvalSatAlignHyp CircT guarded evalSatRaw
+      (fun c => guarded c ∧ evalSatRaw c) :=
+  ⟨fun _ => Iff.rfl⟩
+
+/-- Decider transport along a satisfiability iff (replayed
+from TransferT4BindShadow:657). -/
+theorem accThrDecider_transport_evalSat {CircT : Type} {inputLen : CircT → Nat}
+    {evalSat evalSat' : CircT → Prop}
+    (h : ∀ c : CircT, evalSat' c ↔ evalSat c)
+    (H : AccThrDeciderHyp CircT inputLen evalSat) :
+    AccThrDeciderHyp CircT inputLen evalSat' := by
+  obtain ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀, decideSAT, T, hcorr, M, hruntime⟩ :=
+    H.exists_decider
+  exact ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀, decideSAT, T,
+    fun c => (hcorr c).trans (h c).symm, M, hruntime⟩
+
+/-- T7-agree DISCHARGED at the clone instantiation: for any
+cost-decoding `decodeCost` and exponent `ε`, the decidable
+`Qb` form agrees with decoded clone satisfiability
+`cloneGuard9 ε 0 ∧ evalRaw9 1` on decoded costs. This is
+`DecodedSatAgreeHyp` (Sec. 12) inhabited with
+`satOfCost := fun c => cloneGuard9 ε 0 (decodeCost c) ∧
+evalRaw9 1 (decodeCost c)` (the `evalSatT` instantiation form
+of `tierAPinHypV3_postBump`, pulled back along `decodeCost`). -/
+theorem decodedSatAgreeHyp_clone9 (decodeCost : Cost → CircT9) (ε : ℝ) :
+    DecodedSatAgreeHyp
+      (fun c => @decide (cloneGuard9 ε 0 (decodeCost c) ∧ evalRaw9 1 (decodeCost c))
+        (Classical.propDecidable _))
+      (fun c => cloneGuard9 ε 0 (decodeCost c) ∧ evalRaw9 1 (decodeCost c)) := by
+  classical
+  exact ⟨fun c => by simp only [decide_eq_true_eq]⟩
+
+/-- Alignment iff between the Cost-level decoded predicate and
+the CircT9-level `evalSatT` (G4 form at Cost index): at the
+defining instantiation it is `Iff.rfl`. -/
+theorem costDecodeAlignHyp_rfl (ε : ℝ) (decodeCost : Cost → CircT9) :
+    ∀ c : Cost,
+      (cloneGuard9 ε 0 (decodeCost c) ∧ evalRaw9 1 (decodeCost c)) ↔
+      (fun x : CircT9 => cloneGuard9 ε 0 x ∧ evalRaw9 1 x) (decodeCost c) :=
+  fun _ => Iff.rfl
+
+/-- Clone correctness transported to cost inputs DISCHARGED:
+the witness decider from `decider9_of_clone 1 0`, precomposed
+with any `decodeCost`, decides exactly the decoded guarded
+satisfiability predicate. -/
+theorem clone_correctness_of_cost (decodeCost : Cost → CircT9) :
+    ∃ ε : ℝ, ∃ decideSAT : CircT9 → Bool,
+      ∀ c, decideSAT (decodeCost c) = true ↔
+        (cloneGuard9 ε 0 (decodeCost c) ∧ evalRaw9 1 (decodeCost c)) := by
+  obtain ⟨ε, ⟨hd⟩⟩ := decider9_of_clone 1 0
+  obtain ⟨_, _, _, _, _, _, _, decideSAT, _, hcorr, _, _⟩ := hd.exists_decider
+  exact ⟨ε, decideSAT, fun c => hcorr (decodeCost c)⟩
+
+/-- T7-agree composed DISCHARGED at the clone instantiation:
+for any checker decomposition at the decidable clone `Qb`,
+output zero iff decoded guarded clone satisfiability
+(via `out_zero_iff_satOfCost` + `decodedSatAgreeHyp_clone9`). -/
+theorem t7agree_clone9_instantiated (decodeCost : Cost → CircT9) (ε : ℝ)
+    (D : CheckerCodingDecomp
+      (fun c => @decide (cloneGuard9 ε 0 (decodeCost c) ∧ evalRaw9 1 (decodeCost c))
+        (Classical.propDecidable _))) :
+    ∀ c, D.out c = 0 ↔
+      (cloneGuard9 ε 0 (decodeCost c) ∧ evalRaw9 1 (decodeCost c)) :=
+  out_zero_iff_satOfCost D (decodedSatAgreeHyp_clone9 decodeCost ε)
+
+/-- NAMED residual mismatch (OPEN, not inhabited): the progAll
+witness codes repo circuits (`CircP` abstracted here), the
+clone codes `CircT9`. Identifying decoded satisfiability
+across the two cost decodings at fixed `ε` is exactly this
+field; no banked theorem supplies it, and the progAll-witness
+instantiation of T7-agree remains conditional on it. The
+clone instantiation above is unconditional. -/
+structure ProgAllCloneAlignHyp (CircP : Type) (evalSatP : CircP → Prop)
+    (ε : ℝ) where
+  decodeCostC : Cost → CircT9
+  decodeCostP : Cost → CircP
+  align_iff : ∀ c, evalSatP (decodeCostP c) ↔
+    (cloneGuard9 ε 0 (decodeCostC c) ∧ evalRaw9 1 (decodeCostC c))
+
+/-! ## 15. B1 transported alignment (loop_transfer_decomp_04)
+
+Exact equations recorded in loop_transfer_decomp_03 Sec. 1 (B1):
+beta-on-encode and oracle read-off. Dispositions here:
+beta-on-encode is DISCHARGED conditional on `decode_encode`
+(congrArg), and false unconditionally (concrete counterexample
+below) -- so the decode_encode hypothesis is necessary, and the
+on-image decode of Sec. 10 supplies it at the progAll witness
+conditional on `CodingInjectiveHyp`. Oracle read-off as a
+funext equation is likewise conditional (counterexample below);
+the transported B1 field at BridgeTransferShadow:212-214 shape
+is DISCHARGED conditional on both named alignments
+(`tm_grounded_of_exact_and_align`). This is the weakest form
+proved here; a trace-weakened oracle alignment (agreement only
+on queried inputs) is strictly weaker and is named in the
+record, not proved (OEvalnQ trace machinery not replayed). -/
+
+/-- Beta-on-encode alignment DISCHARGED conditional on
+`decode_encode`: `fuelOf (decode (progC c, 0)) = fuelOf c`. -/
+theorem beta_on_encode_of_decode_encode {CircT : Type}
+    {progC : CircT → OCode} {fuelOfC : CircT → Nat}
+    {decodeC : OCode × Nat → CircT}
+    (hdec : ∀ c, decodeC (progC c, 0) = c) (c : CircT) :
+    fuelOfC (decodeC (progC c, 0)) = fuelOfC c :=
+  congrArg fuelOfC (hdec c)
+
+/-- Beta-on-encode is FALSE unconditionally: concrete
+counterexample (`fuelOfC = id`, constant decode to `0`,
+`progC = const .zero`, at `c = 1`: `0 ≠ 1`, by decide).
+Hence `decode_encode` (or Sec. 10's injective construction)
+is a necessary hypothesis, not bookkeeping. -/
+theorem beta_on_encode_counterexample :
+    ∃ (fuelOfC : Nat → Nat) (decodeC : OCode × Nat → Nat)
+      (progC : Nat → OCode) (c : Nat),
+      fuelOfC (decodeC (progC c, 0)) ≠ fuelOfC c :=
+  ⟨id, fun _ => 0, fun _ => .zero, 1, by decide⟩
+
+/-- Oracle read-off alignment is FALSE unconditionally:
+concrete counterexample (constant decode, constant oracles
+disagreeing at every `n`, by decide/simp). The transported
+oracle `(fun n => O (decodeC (query, n)))` is a genuine
+hypothesis, not a definitional identity. -/
+theorem oracle_align_counterexample :
+    ¬ ∀ (decodeC : OCode × Nat → Nat) (O Onat : Nat → Bool),
+      (fun n => O (decodeC (OCode.query, n))) = Onat := by
+  intro h
+  have := congrFun (h (fun _ => 0) (fun _ => true) (fun _ => false)) 0
+  simp at this
+
+/-- B1 TRANSPORTED FORM DISCHARGED conditional on the two
+named alignments: `decode_encode` (beta-on-encode) and oracle
+read-off (`horacle`, funext form). Conclusion is the
+BridgeData B1 statement shape (BridgeTransferShadow:212-214)
+at `encode c = (progC c, 0)`, `beta p = fuelOfC (decodeC p)`,
+with `costO` tied to the Nat-oracle exactness value by
+`hcost`. The Nat-oracle exactness input shape is exactly
+`progAll_tmCost_at_fuelOf` (BridgeEquivShadow:4331) abstracted
+at the witness parameters; `hcost` is the witness cost
+definition obligation. No alignment is faked: both appear as
+hypotheses, and the counterexamples above show both are
+necessary in general. -/
+theorem tm_grounded_of_exact_and_align {CircT : Type}
+    {progC : CircT → OCode} {fuelOfC : CircT → Nat}
+    {decodeC : OCode × Nat → CircT}
+    {costO : (CircT → Bool) → CircT → Cost}
+    {evalQ : (Nat → Bool) → CircT → Nat}
+    {OnatOf : (CircT → Bool) → (Nat → Bool)}
+    (hdec : ∀ c, decodeC (progC c, 0) = c)
+    (hexact : ∀ (Onat : Nat → Bool) (c : CircT),
+      tmCost Onat (fuelOfC c) (progC c) 0 = (fuelOfC c, evalQ Onat c))
+    (horacle : ∀ (O : CircT → Bool) (n : Nat),
+      O (decodeC (OCode.query, n)) = OnatOf O n)
+    (hcost : ∀ (O : CircT → Bool) (c : CircT),
+      costO O c = (fuelOfC c, evalQ (OnatOf O) c)) :
+    ∀ (O : CircT → Bool) (c : CircT),
+      costO O c =
+        tmCost (fun n => O (decodeC (OCode.query, n)))
+          (fuelOfC (decodeC (progC c, 0))) (progC c) 0 := by
+  intro O c
+  have hbeta : fuelOfC (decodeC (progC c, 0)) = fuelOfC c :=
+    beta_on_encode_of_decode_encode hdec c
+  have hor : (fun n => O (decodeC (OCode.query, n))) = OnatOf O :=
+    funext (horacle O)
+  rw [hcost O c, hbeta, hor]
+  exact (hexact (OnatOf O) c).symm
+
 #print axioms cloneRun_iterCodeRun
 #print axioms t7sim_runs_of_fields
 #print axioms pair_le_sq
@@ -2146,5 +2416,17 @@ theorem prec_single_of_fields {chkStep : OCode} {B : Nat}
 #print axioms oevalnQ_prec_iterate
 #print axioms prec_fuel_ge_pair
 #print axioms prec_single_of_fields
+#print axioms accThrDecider_of_guardedDep
+#print axioms guardedShape9_of_clone
+#print axioms decider9_of_clone
+#print axioms evalSatAlignHyp_rfl
+#print axioms accThrDecider_transport_evalSat
+#print axioms decodedSatAgreeHyp_clone9
+#print axioms clone_correctness_of_cost
+#print axioms t7agree_clone9_instantiated
+#print axioms beta_on_encode_of_decode_encode
+#print axioms beta_on_encode_counterexample
+#print axioms oracle_align_counterexample
+#print axioms tm_grounded_of_exact_and_align
 
 end TransferDecompShadow
