@@ -1,0 +1,634 @@
+import SlotIIAtom
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-! # TC0 dial-turn skeleton (loop_settlement_dial_01, Part 1)
+
+CONDITIONAL mathematics only. No P=NP claim, no P!=NP claim, no
+circuit lower bound claim of our own. `SepTC0` below is a
+*milestone-not-settlement* shape per the original done-when: it is
+the negated-universal statement an estimator at TC0 grade would
+give via the named transfer field, not a settlement.
+
+Import discipline (same as `TransferT4BindShadow.lean:14-22` and
+`FrontierTC0Shadow.lean:17-22`): sister shadows are not importable
+modules, so this file imports `SlotIIAtom` and Mathlib's `Pow.Real`
+only and replays sister shapes verbatim with attribution. Nothing
+here imports the clone and no clone TC0 endpoint is claimed to
+exist (none was found opened; see the paper).
+
+## What is checked first (Part 1 brief): is BridgeEquivShadow v3
+predicate-generic?
+
+`bridge_equiv_prog_instance_v3` (BridgeEquivShadow:4500-4515) is
+generic in the language type and the two membership predicates
+(`LangT`, `memNQuasiPT`, `memACC0ThrT` are parameters), and its
+size/steps/consumed/TM conjuncts are predicate-independent concrete
+verdicts (`size_verdict_v3`/`steps_verdict_v3`/
+`consumed_verdict_v3`, BridgeEquivShadow:4527-4544, no remaining
+hypotheses). It is Tier-A-specific in its *premise* types:
+`htierA : TierAPinHypV3` carries an `AccThrDeciderHyp` (decision
+form, SAT) and `htransfer` consumes that decider type. A TC0
+estimator is not an `AccThrDeciderHyp`, so v3 cannot be applied at
+TC0 predicates by substitution. This file therefore proves the TC0
+analogs: `SepTC0Hyp` (estimator bundle, §2, replaying the
+`Tc0EstimatorHyp` components of FrontierTC0Shadow:53-60 under the
+sharpened `∀ d c` + size-guard form), `Tc0SepTransferHyp`,
+`HierarchyStepTC0Hyp`, and `transfer_iff_hierarchyStep_Tc0` (§3),
+plus `Tc0PinHypV3` in place of `TierAPinHypV3` (§4). The four
+predicate-independent verdict conjuncts are carried as named
+abstract Props (`SizeEmpty` etc. as hypothesis arguments): at
+import they discharge by the BridgeEquivShadow v3 verdicts above;
+here they are not re-proved and not disguised as proved.
+
+Kernel-proved transports at TC0 predicates: G1 cast (identity
+surjectivity + `sepTC0_of_cast_of_predPairId_Tc0`), G2 predicate
+pair (`PredPairIdHypTC0`, `predPairIff_of_id_Tc0`,
+`predPairIdHyp_rfl_Tc0`), G3 inputLen (pointwise transport
+`sepTC0Hyp_transport_inputLen` and the definitional sigma form
+`sepTC0Hyp_sigma_fst_equiv`). Remaining named fields, verbatim, are
+the estimator manufacture targets of Part 2 (§6): the star-mixed
+bound, the star estimator, and the uniform sign-rank/approx-degree
+lemma. No instance of any of them is claimed. -/
+
+namespace SettlementDialShadow
+
+/-! ## 1. Replayed shapes (FrontierTC0Shadow, verbatim) -/
+
+/-- Replay of `FrontierTC0Shadow.Tc0RuntimeShape` (lines 37-40):
+some `0 < ε < δ < 1`, `0 < c₀`, constant `M`, with
+`t n ≤ M * 2^(n - c₀ * n^δ) + M`. -/
+def Tc0RuntimeShape (t : Nat → Nat) : Prop :=
+  ∃ (ε δ c₀ : ℝ), 0 < ε ∧ ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+    ∃ M : Nat, ∀ n,
+      (t n : ℝ) ≤ M * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M
+
+/-- Replay of `FrontierTC0Shadow.Tc0EstimatorHyp` (lines 53-60):
+deterministic estimate, error tending to 0, runtime in
+`Tc0RuntimeShape`, accuracy against the abstract `acceptProb`.
+Kept verbatim here because §2 sharpens it; no instance claimed. -/
+structure Tc0EstimatorHyp (Circ : Type) (inputLen : Circ → Nat)
+    (acceptProb : Circ → ℝ) where
+  estimate : Circ → ℝ
+  err : Nat → ℝ
+  runtime : Nat → Nat
+  fast : Tc0RuntimeShape runtime
+  err_tendsto_zero : Filter.Tendsto err Filter.atTop (nhds 0)
+  accurate : ∀ C : Circ, |estimate C - acceptProb C| ≤ err (inputLen C)
+
+/-- Replay of `FrontierTC0Shadow.Tc0TransferHyp` (lines 78-79):
+fast runtime implies the negated separation shape. Superseded in
+§3 by the estimator-premise transfer, recorded for the census. -/
+structure Tc0TransferHyp (t : Nat → Nat) (hasTc0 : Nat → Prop) where
+  transfer : Tc0RuntimeShape t → ¬ ∀ n, hasTc0 n
+
+/-! ## 2. The TC0 estimator bundle (`SepTC0Hyp`) and `SepTC0`
+
+`SepTC0Hyp` sharpens the replayed `Tc0EstimatorHyp` components in
+exactly the two advertised places: the fields are quantified over
+every depth bound `d` and size exponent `c`, and accuracy is
+guarded by the size cap `size C ≤ (inputLen C)^c` (the CAPP form:
+depth-`d`, size-`≤ n^c` circuits, error `o(1)`, time
+`2^(n - n^Ω(1))` via `Tc0RuntimeShape`). The unguarded single-type
+form above cannot express either sharpening. -/
+
+/-- TC0 analog of `BridgeEquivShadow.SepACC0Thr` (lines 83-85):
+not every language in the NEXP-class predicate is in the TC0
+predicate. Milestone-not-settlement shape; no claim attached. -/
+def SepTC0 (Lang : Type) (memNEXP : Lang → Prop)
+    (memTC0 : Lang → Prop) : Prop :=
+  ¬ ∀ L : Lang, memNEXP L → memTC0 L
+
+/-- Clone-shaped unconditional conclusion at TC0 predicates
+(abstract form, replay of `CloneSepUncond`): same negated
+universal, carried so the G1/G2 transports have a `TC0` target.
+No clone theorem of this form is imported or claimed. -/
+def CloneSepTC0 (Lang : Type) (cloneNEXP cloneTC0 : Lang → Prop) : Prop :=
+  ¬ ∀ L : Lang, cloneNEXP L → cloneTC0 L
+
+/-- **Estimator bundle (named, NOT inhabited).** For every depth
+bound `d` and size exponent `c`: a deterministic estimate function
+at depth `d`, an error sequence tending to 0, a runtime in
+`Tc0RuntimeShape`, and accuracy on circuits of size at most
+`(inputLen C)^c`. Field-for-field the `Tc0EstimatorHyp`
+components replayed above, under `∀ d c` and the size guard. -/
+structure SepTC0Hyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate : ∀ (d c : Nat) (C : CircD d), size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection: guarded accuracy at given `(d, c)`. -/
+theorem sepTC0Hyp_accurate_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : SepTC0Hyp CircD inputLen size acceptProb) (d c : Nat)
+    (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate d c C hC
+
+/-- CONDITIONAL projection: runtime shape at given `(d, c)`. -/
+theorem sepTC0Hyp_runtime_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : SepTC0Hyp CircD inputLen size acceptProb) (d c : Nat) :
+    Tc0RuntimeShape (H.runtime d c) :=
+  H.fast d c
+
+/-- CONDITIONAL projection: error `o(1)` at given `(d, c)`. -/
+theorem sepTC0Hyp_err_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : SepTC0Hyp CircD inputLen size acceptProb) (d c : Nat) :
+    Filter.Tendsto (H.err d c) Filter.atTop (nhds 0) :=
+  H.err_tendsto_zero d c
+
+/-! ## 3. Transfer analogs (the Tier-A-specific part, re-proved)
+
+`AccThrSepTransferHyp` (BridgeEquivShadow:124-128) consumes the
+`AccThrDeciderHyp` type; substituting TC0 predicates does not type
+check there. The estimator-premise versions below are the exact
+analogs, and `transfer_iff_hierarchyStep_Tc0` is the replay of
+`transfer_iff_hierarchyStep` (BridgeEquivShadow:4677-4682) at the
+estimator premise. The diagonalization content stays in the named
+`transfer` field, as in the sister file. -/
+
+/-- TC0 analog of `AccThrSepTransferHyp`: the estimator bundle
+implies `SepTC0`. Named field, not inhabited. -/
+structure Tc0SepTransferHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (Lang : Type) (memNEXP memTC0 : Lang → Prop) where
+  transfer : SepTC0Hyp CircD inputLen size acceptProb →
+    SepTC0 Lang memNEXP memTC0
+
+/-- TC0 analog of `HierarchyStepHyp` (T4 at TC0 predicates):
+containment plus the estimator bundle is contradictory. -/
+structure HierarchyStepTC0Hyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (Lang : Type) (memNEXP memTC0 : Lang → Prop) where
+  step : (∀ L : Lang, memNEXP L → memTC0 L) →
+    SepTC0Hyp CircD inputLen size acceptProb → False
+
+/-- T4 implies transfer (replay). -/
+theorem transfer_of_hierarchyStep_Tc0 {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {Lang : Type} {memNEXP memTC0 : Lang → Prop}
+    (H : HierarchyStepTC0Hyp CircD inputLen size acceptProb Lang memNEXP memTC0) :
+    Tc0SepTransferHyp CircD inputLen size acceptProb Lang memNEXP memTC0 :=
+  ⟨fun hd hall => H.step hall hd⟩
+
+/-- Transfer implies T4 (replay). -/
+theorem hierarchyStep_of_transfer_Tc0 {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {Lang : Type} {memNEXP memTC0 : Lang → Prop}
+    (H : Tc0SepTransferHyp CircD inputLen size acceptProb Lang memNEXP memTC0) :
+    HierarchyStepTC0Hyp CircD inputLen size acceptProb Lang memNEXP memTC0 :=
+  ⟨fun hall hd => H.transfer hd hall⟩
+
+/-- Exactness (replay of `transfer_iff_hierarchyStep` at the
+estimator premise): the transfer field and the TC0 hierarchy step
+are inter-derivable. Pure logic, discharged. -/
+theorem transfer_iff_hierarchyStep_Tc0 {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {Lang : Type} {memNEXP memTC0 : Lang → Prop} :
+    Nonempty (Tc0SepTransferHyp CircD inputLen size acceptProb Lang memNEXP memTC0) ↔
+    Nonempty (HierarchyStepTC0Hyp CircD inputLen size acceptProb Lang memNEXP memTC0) :=
+  ⟨fun ⟨H⟩ => ⟨hierarchyStep_of_transfer_Tc0 H⟩,
+   fun ⟨H⟩ => ⟨transfer_of_hierarchyStep_Tc0 H⟩⟩
+
+/-- CONDITIONAL derivation (replay of `sepACC0Thr_of_tierA`):
+estimator bundle plus named transfer field give `SepTC0`. -/
+theorem sepTC0_of_estimator {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {Lang : Type} {memNEXP memTC0 : Lang → Prop}
+    (htransfer : Tc0SepTransferHyp CircD inputLen size acceptProb Lang memNEXP memTC0)
+    (hest : SepTC0Hyp CircD inputLen size acceptProb) :
+    SepTC0 Lang memNEXP memTC0 :=
+  htransfer.transfer hest
+
+/-- Contrapositive direction (replay of `not_tierA_of_not_sep`):
+if `SepTC0` fails, no estimator bundle coexists with the transfer. -/
+theorem not_estimator_of_not_sepTC0 {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {Lang : Type} {memNEXP memTC0 : Lang → Prop}
+    (htransfer : Tc0SepTransferHyp CircD inputLen size acceptProb Lang memNEXP memTC0)
+    (hnotsep : ¬ SepTC0 Lang memNEXP memTC0) :
+    SepTC0Hyp CircD inputLen size acceptProb → False :=
+  fun hd => hnotsep (htransfer.transfer hd)
+
+/-! ## 4. Pin bundle and final instance (v3/v4 forms at TC0)
+
+`Tc0PinHypV3` is the `TierAPinHypV3` analog (BridgeEquivShadow:
+4479-4482): the lockstep bump fields plus the estimator bundle in
+place of the decider field. The final theorem mirrors the five
+conjuncts of `bridge_equiv_prog_instance_v4` (BridgeEquivShadow:
+4892-4915) with TC0 predicates substituted in the fourth conjunct;
+conjuncts 1, 2, 3, 5 are the predicate-independent verdicts,
+carried here as named Props because the concrete slot objects live
+in the non-importable sister file (discharge at import:
+`size_verdict_v3`, `steps_verdict_v3`, `consumed_verdict_v3` at
+BridgeEquivShadow:4527-4544, and the B3 checker conclusion). -/
+
+/-- Replay of `BridgeEquivShadow.LockstepBumpHyp` (lines 4463-4466). -/
+structure LockstepBumpHyp (slotOk thrOk fpOk : Prop) : Prop where
+  slot437 : slotOk
+  thrImportable437 : thrOk
+  formalPapers437 : fpOk
+
+/-- TC0 analog of `TierAPinHypV3`: bump fields plus the estimator
+bundle. Named bundle, not inhabited. -/
+structure Tc0PinHypV3 (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (slotOk thrOk fpOk : Prop) where
+  bump : LockstepBumpHyp slotOk thrOk fpOk
+  estimator : SepTC0Hyp CircD inputLen size acceptProb
+
+/-- Pin projection: the TC0 bundle gives the three bump outcomes
+(replay of `bump_feasible_of_hyp`). -/
+theorem bump_of_tc0Pin {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ} {slotOk thrOk fpOk : Prop}
+    (H : Tc0PinHypV3 CircD inputLen size acceptProb slotOk thrOk fpOk) :
+    slotOk ∧ thrOk ∧ fpOk :=
+  ⟨H.bump.slot437, H.bump.thrImportable437, H.bump.formalPapers437⟩
+
+/-- Pin projection: the TC0 bundle gives the estimator field.
+(Definition, not theorem: the estimator bundle is data, a `Type`,
+not a proposition.) -/
+def estimator_of_tc0Pin {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ} {slotOk thrOk fpOk : Prop}
+    (H : Tc0PinHypV3 CircD inputLen size acceptProb slotOk thrOk fpOk) :
+    SepTC0Hyp CircD inputLen size acceptProb :=
+  H.estimator
+
+/-- **TC0 FINAL INSTANCE (v3 form, conditional).** Mirror of
+`bridge_equiv_prog_instance_v3` (BridgeEquivShadow:4500-4515) at
+TC0 predicates: the four predicate-independent verdict Props are
+named hypotheses (discharge at import per §4 header), the
+separation conjunct is `SepTC0` via the estimator-pin plus the
+named transfer field (through `transfer_iff_hierarchyStep_Tc0`
+grade). Proves nothing about the estimator itself. -/
+theorem tc0_prog_instance_final {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {LangT : Type} {memNEXPT memTC0T : LangT → Prop}
+    {slotOk thrOk fpOk : Prop}
+    {SizeEmpty StepsEmpty ConsumedForced TmPoly : Prop}
+    (htierC : Tc0PinHypV3 CircD inputLen size acceptProb slotOk thrOk fpOk)
+    (htransfer : Tc0SepTransferHyp CircD inputLen size acceptProb LangT
+      memNEXPT memTC0T)
+    (hsize : SizeEmpty) (hsteps : StepsEmpty)
+    (hconsumed : ConsumedForced) (htm : TmPoly) :
+    SizeEmpty ∧ StepsEmpty ∧ ConsumedForced ∧
+      SepTC0 LangT memNEXPT memTC0T ∧ TmPoly :=
+  ⟨hsize, hsteps, hconsumed,
+    sepTC0_of_estimator htransfer htierC.estimator, htm⟩
+
+/-! ## 5. Transports G1/G2/G3 at TC0 predicates (replay, discharged)
+
+Replays of `TransferT4BindShadow` §6 (G1 cast, G2 predicate pair)
+and §2/§6 G3 (inputLen), with `cloneTC0` in place of `cloneACC`.
+All conditional-on-named-field forms are discharged here; at the
+lambda/identity instantiation the fields are `rfl` (proved below),
+exactly as in loop_02 of the sister file. -/
+
+/-- G1/G2 named fields at TC0 predicates (replay of
+`PredPairIdHyp`): `f` is the language cast, `coe` the
+`(L : Set (List Bool))` coercion, `inNEXP` the NEXP-class
+predicate on sets, `cloneTC0` the TC0 predicate on the clone type. -/
+structure PredPairIdHypTC0 (LangT LangC : Type) (f : LangT → LangC)
+    (coe : LangC → Set (List Bool)) (inNEXP : Set (List Bool) → Prop)
+    (cloneTC0 : LangC → Prop)
+    (memNEXPT memTC0T : LangT → Prop) where
+  nexp_eq : memNEXPT = fun L => inNEXP (coe (f L))
+  tc0_eq : memTC0T = fun L => cloneTC0 (f L)
+
+/-- G2 DISCHARGED conditional on `PredPairIdHypTC0`. -/
+theorem predPairIff_of_id_Tc0 {LangT LangC : Type} {f : LangT → LangC}
+    {coe : LangC → Set (List Bool)} {inNEXP : Set (List Bool) → Prop}
+    {cloneTC0 : LangC → Prop} {memNEXPT memTC0T : LangT → Prop}
+    (H : PredPairIdHypTC0 LangT LangC f coe inNEXP cloneTC0 memNEXPT memTC0T) :
+    (∀ L : LangT, memNEXPT L ↔ inNEXP (coe (f L))) ∧
+      (∀ L : LangT, memTC0T L ↔ cloneTC0 (f L)) := by
+  refine ⟨fun L => ?_, fun L => ?_⟩
+  · rw [H.nexp_eq]
+  · rw [H.tc0_eq]
+
+/-- G1+G2 DISCHARGED conditional on cast surjectivity plus
+`PredPairIdHypTC0`: the clone-shaped TC0 conclusion transports to
+`SepTC0`. At `f = id` surjectivity is constructive (next theorem);
+no coding retraction occurs. -/
+theorem sepTC0_of_cast_of_predPairId_Tc0 {LangT LangC : Type}
+    {f : LangT → LangC} (hf : Function.Surjective f)
+    {coe : LangC → Set (List Bool)} {inNEXP : Set (List Bool) → Prop}
+    {cloneTC0 : LangC → Prop} {memNEXPT memTC0T : LangT → Prop}
+    (H : PredPairIdHypTC0 LangT LangC f coe inNEXP cloneTC0 memNEXPT memTC0T)
+    (hclone : CloneSepTC0 LangC (fun L => inNEXP (coe L)) cloneTC0) :
+    SepTC0 LangT memNEXPT memTC0T := by
+  obtain ⟨hN, hA⟩ := predPairIff_of_id_Tc0 H
+  intro hall
+  apply hclone
+  intro L hL
+  obtain ⟨LT, rfl⟩ := hf L
+  exact (hA LT).1 (hall LT ((hN LT).2 hL))
+
+/-- G1 DISCHARGED at identity cast. -/
+theorem surjective_id_Tc0 {α : Type} : Function.Surjective (id : α → α) :=
+  fun L => ⟨L, rfl⟩
+
+/-- G2 DISCHARGED at lambda instantiation: `PredPairIdHypTC0`
+holds by `rfl` fields when the repo predicates are defined as the
+clone predicates composed with the cast. -/
+theorem predPairIdHyp_rfl_Tc0 {LangT LangC : Type} {f : LangT → LangC}
+    {coe : LangC → Set (List Bool)} {inNEXP : Set (List Bool) → Prop}
+    {cloneTC0 : LangC → Prop} :
+    PredPairIdHypTC0 LangT LangC f coe inNEXP cloneTC0
+      (fun L => inNEXP (coe (f L))) (fun L => cloneTC0 (f L)) :=
+  ⟨rfl, rfl⟩
+
+/-- DEFINITIONAL: `CloneSepTC0` and `SepTC0` coincide under
+identical predicates (both unfold to the same negated universal). -/
+theorem cloneSepTC0_iff_sepTC0 {Lang : Type}
+    {cloneNEXP cloneTC0 : Lang → Prop} :
+    CloneSepTC0 Lang cloneNEXP cloneTC0 ↔
+      SepTC0 Lang cloneNEXP cloneTC0 :=
+  Iff.rfl
+
+/-- G3 DISCHARGED (transport): pointwise-equal length functions
+give the same estimator bundle. Runtime/depth fields are
+untouched; the size guard and error index rewrite by `hLen`. -/
+def sepTC0Hyp_transport_inputLen {CircD : Nat → Type}
+    {inputLen inputLen' size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (hLen : ∀ d (C : CircD d), inputLen d C = inputLen' d C)
+    (H : SepTC0Hyp CircD inputLen size acceptProb) :
+    SepTC0Hyp CircD inputLen' size acceptProb := by
+  refine ⟨H.estimate, H.err, H.runtime, H.fast, H.err_tendsto_zero,
+    fun d c C hsize => ?_⟩
+  have hsize' : size d C ≤ (inputLen d C) ^ c := by
+    rw [hLen d C]; exact hsize
+  have h := H.accurate d c C hsize'
+  rwa [hLen d C] at h
+
+/-- G3 DISCHARGED (definitional): on the constant sigma family
+`CircD := fun _ => Σ n, Circ n`, the length functions
+`fun _ => Sigma.fst` and `fun _ c => c.1` coincide, so the
+estimator bundles at the two length functions are the same type
+up to `Iff.rfl`. At the instantiation `inputLen := fun _ => Sigma.fst`
+(recommended, clone-style) G3 needs no field at all. -/
+def sepTC0Hyp_sigma_fst_equiv {Circ : Nat → Type}
+    {size : ∀ d, (Σ n, Circ n) → Nat}
+    {acceptProb : ∀ d, (Σ n, Circ n) → ℝ} :
+    SepTC0Hyp (fun _ => Σ n, Circ n) (fun _ => Sigma.fst) size acceptProb ≃
+      SepTC0Hyp (fun _ => Σ n, Circ n)
+        (fun _ (c : Σ n, Circ n) => c.1) size acceptProb :=
+  Equiv.refl _
+
+/-- Post-bump-style field bundle at TC0 (conditional route).
+Fields: the pin bundle (estimator manufacture target inside, §6),
+the named transfer, G1 cast surjectivity, G2 predicate pair, and
+the four predicate-independent verdicts. The cast/predicate fields
+are carried for the G1/G2 discharge at instantiation; the proof
+below consumes the estimator route, exactly as
+`t4Bind_postBump_cond` consumes the decider route. -/
+structure PostBumpFieldsTC0 (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (LangT LangC : Type) (f : LangT → LangC)
+    (coe : LangC → Set (List Bool)) (inNEXP : Set (List Bool) → Prop)
+    (cloneTC0 : LangC → Prop)
+    (memNEXPT memTC0T : LangT → Prop)
+    (slotOk thrOk fpOk : Prop)
+    (SizeEmpty StepsEmpty ConsumedForced TmPoly : Prop) where
+  htierC : Tc0PinHypV3 CircD inputLen size acceptProb slotOk thrOk fpOk
+  htransfer : Tc0SepTransferHyp CircD inputLen size acceptProb LangT
+    memNEXPT memTC0T
+  cast_surj : Function.Surjective f
+  predId : PredPairIdHypTC0 LangT LangC f coe inNEXP cloneTC0 memNEXPT memTC0T
+  hsize : SizeEmpty
+  hsteps : StepsEmpty
+  hconsumed : ConsumedForced
+  htm : TmPoly
+
+/-- POST-BUMP BINDING at TC0 predicates: from the field bundle to
+`SepTC0`, via the estimator route (`sepTC0_of_estimator` on the
+pin's estimator field); cast/predicate fields are the G1/G2
+discharges carried in the bundle. -/
+theorem tBindTC0_postBump {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {LangT LangC : Type} {f : LangT → LangC}
+    {coe : LangC → Set (List Bool)} {inNEXP : Set (List Bool) → Prop}
+    {cloneTC0 : LangC → Prop}
+    {memNEXPT memTC0T : LangT → Prop}
+    {slotOk thrOk fpOk : Prop}
+    {SizeEmpty StepsEmpty ConsumedForced TmPoly : Prop}
+    (F : PostBumpFieldsTC0 CircD inputLen size acceptProb LangT LangC f coe
+      inNEXP cloneTC0 memNEXPT memTC0T slotOk thrOk fpOk
+      SizeEmpty StepsEmpty ConsumedForced TmPoly) :
+    SepTC0 LangT memNEXPT memTC0T :=
+  sepTC0_of_estimator F.htransfer F.htierC.estimator
+
+/-- Five-conjunct final form from the bundle (v4 mirror at TC0). -/
+theorem tc0_final_of_postBump {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {LangT LangC : Type} {f : LangT → LangC}
+    {coe : LangC → Set (List Bool)} {inNEXP : Set (List Bool) → Prop}
+    {cloneTC0 : LangC → Prop}
+    {memNEXPT memTC0T : LangT → Prop}
+    {slotOk thrOk fpOk : Prop}
+    {SizeEmpty StepsEmpty ConsumedForced TmPoly : Prop}
+    (F : PostBumpFieldsTC0 CircD inputLen size acceptProb LangT LangC f coe
+      inNEXP cloneTC0 memNEXPT memTC0T slotOk thrOk fpOk
+      SizeEmpty StepsEmpty ConsumedForced TmPoly) :
+    SizeEmpty ∧ StepsEmpty ∧ ConsumedForced ∧
+      SepTC0 LangT memNEXPT memTC0T ∧ TmPoly :=
+  ⟨F.hsize, F.hsteps, F.hconsumed, tBindTC0_postBump F, F.htm⟩
+
+/-! ## 6. Manufacture targets (Part 2 named fields, verbatim)
+
+These structures are the exact remaining fields of §2 specialized
+to the two Part 2 families. No instance is claimed for any of
+them; the paper records which field fails which ground check and
+on which exact term. -/
+
+/-- Star-partition mixed-charge bound (Family A target): the
+number of input variables in gates with nonzero mixed residual on
+the star cell, `mixedVars`, is at most `(inputLen C)^k` for a
+fixed exponent `k`, on circuits under the size cap. This is the
+field the dial/zoom rounds refuse (paper §A). -/
+structure MissingLemma_StarMixedBoundHyp (CircD : Nat → Type)
+    (inputLen size mixedVars : ∀ d, CircD d → Nat) (k : Nat) where
+  bound : ∀ (d c : Nat) (C : CircD d), size d C ≤ (inputLen d C) ^ c →
+    mixedVars d C ≤ (inputLen d C) ^ k
+
+/-- CONDITIONAL projection of the star mixed-charge field only. -/
+theorem starMixedBound_conditional {CircD : Nat → Type}
+    {inputLen size mixedVars : ∀ d, CircD d → Nat} {k : Nat}
+    (H : MissingLemma_StarMixedBoundHyp CircD inputLen size mixedVars k)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    mixedVars d C ≤ (inputLen d C) ^ k :=
+  H.bound d c C hC
+
+/-- Star estimator (Family A target): accuracy exactly under the
+mixed-vars budget `mixedVars C ≤ (inputLen C)^k`, error `o(1)`,
+runtime in `Tc0RuntimeShape`, quantified over all `(d, c)`. -/
+structure MissingLemma_StarEstimatorHyp (CircD : Nat → Type)
+    (inputLen size mixedVars : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) (k : Nat) where
+  starEst : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate_guarded : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    mixedVars d C ≤ (inputLen d C) ^ k →
+    |starEst d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection of the star estimator accuracy field. -/
+theorem starEstimator_conditional {CircD : Nat → Type}
+    {inputLen size mixedVars : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ} {k : Nat}
+    (H : MissingLemma_StarEstimatorHyp CircD inputLen size mixedVars acceptProb k)
+    (d c : Nat) (C : CircD d)
+    (hC : size d C ≤ (inputLen d C) ^ c)
+    (hmix : mixedVars d C ≤ (inputLen d C) ^ k) :
+    |H.starEst d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate_guarded d c C hC hmix
+
+/-- Algebraic/sign-rank estimator, uniform form (Family B target,
+answering the round-4 C5'' product-degree term): a single
+exponent `α ∈ (0,1)` and a single error sequence `errU → 0`,
+both chosen *before* the `∀ d c` quantification, with
+per-circuit degree at most `(inputLen C)^α` and accuracy at
+`errU`. The uniformity fields (`α` and `errU` outside `∀ d c`)
+are the exact strengthening the C5'' kill showed the per-level
+recurrence cannot supply (paper §B). -/
+structure MissingLemma_SignRankApproxHypV2 (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  approxProb : ∀ (d c : Nat), CircD d → ℝ
+  deg : ∀ (d c : Nat), CircD d → Nat
+  alpha : ℝ
+  errU : Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  halpha : 0 < alpha ∧ alpha < 1
+  err_tendsto_zero : Filter.Tendsto errU Filter.atTop (nhds 0)
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  deg_bound : ∀ (d c : Nat) (C : CircD d), size d C ≤ (inputLen d C) ^ c →
+    (deg d c C : ℝ) ≤ (inputLen d C : ℝ) ^ alpha
+  accurate_uniform : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |approxProb d c C - acceptProb d C| ≤ errU (inputLen d C)
+
+/-- CONDITIONAL projections of the uniform algebraic fields. -/
+theorem signRankApprox_deg_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MissingLemma_SignRankApproxHypV2 CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    (H.deg d c C : ℝ) ≤ (inputLen d C : ℝ) ^ H.alpha :=
+  H.deg_bound d c C hC
+
+theorem signRankApprox_accurate_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MissingLemma_SignRankApproxHypV2 CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.approxProb d c C - acceptProb d C| ≤ H.errU (inputLen d C) :=
+  H.accurate_uniform d c C hC
+
+/-! ## 7. Gap census (kernel classification) -/
+
+/-- Gaps between the filed skeleton and an inhabited TC0
+estimator manufacture. `gCast`/`gPredPair`/`gInputLen` are the
+discharged transports of §5 at the target predicates; the
+remaining three are the research fields of §6 (plus the named
+transfer, whose content is the Williams diagonalization and is
+carried, not proved, exactly as in the sister files). -/
+inductive DialGap where
+  | gCast        -- G1: language cast, discharged at id (§5)
+  | gPredPair    -- G2: predicate pair, discharged at lambda (§5)
+  | gInputLen    -- G3: inputLen/sigma form, discharged (§5)
+  | gEstimatorStar   -- Family A: star estimator fields (§6)
+  | gEstimatorAlg    -- Family B: uniform algebraic fields (§6)
+  | gTransfer    -- named Tc0SepTransferHyp field (§3)
+  | gVerdicts    -- size/steps/consumed/TM verdicts, replay at import
+  deriving DecidableEq, Repr
+
+/-- Difficulty classification: transports and verdicts are
+engineering (definitional/replay); estimator manufacture and the
+transfer diagonalization are research. -/
+def classifyDialGap : DialGap → String
+  | .gCast => "engineering"
+  | .gPredPair => "engineering"
+  | .gInputLen => "engineering"
+  | .gEstimatorStar => "research"
+  | .gEstimatorAlg => "research"
+  | .gTransfer => "research"
+  | .gVerdicts => "engineering"
+
+theorem classifyDialGap_star :
+    classifyDialGap .gEstimatorStar = "research" := rfl
+
+theorem classifyDialGap_inputLen :
+    classifyDialGap .gInputLen = "engineering" := rfl
+
+theorem classifyDialGap_alg :
+    classifyDialGap .gEstimatorAlg = "research" := rfl
+
+/-- No-global-coding witness (S2, replay): the transport fields
+of §5 need no coding/surjectivity beyond the identity cast; every
+engineering gap above is a predicate/length identification on
+fixed types. -/
+theorem no_global_coding_gap_Tc0 :
+    classifyDialGap .gPredPair = "engineering" ∧
+      classifyDialGap .gInputLen = "engineering" ∧
+      classifyDialGap .gCast = "engineering" :=
+  ⟨rfl, rfl, rfl⟩
+
+#print axioms sepTC0Hyp_accurate_conditional
+#print axioms sepTC0Hyp_runtime_conditional
+#print axioms sepTC0Hyp_err_conditional
+#print axioms transfer_iff_hierarchyStep_Tc0
+#print axioms sepTC0_of_estimator
+#print axioms not_estimator_of_not_sepTC0
+#print axioms bump_of_tc0Pin
+#print axioms estimator_of_tc0Pin
+#print axioms tc0_prog_instance_final
+#print axioms predPairIff_of_id_Tc0
+#print axioms sepTC0_of_cast_of_predPairId_Tc0
+#print axioms surjective_id_Tc0
+#print axioms predPairIdHyp_rfl_Tc0
+#print axioms cloneSepTC0_iff_sepTC0
+#print axioms sepTC0Hyp_transport_inputLen
+#print axioms sepTC0Hyp_sigma_fst_equiv
+#print axioms tBindTC0_postBump
+#print axioms tc0_final_of_postBump
+#print axioms starMixedBound_conditional
+#print axioms starEstimator_conditional
+#print axioms signRankApprox_deg_conditional
+#print axioms signRankApprox_accurate_conditional
+#print axioms classifyDialGap_star
+#print axioms classifyDialGap_inputLen
+#print axioms classifyDialGap_alg
+#print axioms no_global_coding_gap_Tc0
+
+end SettlementDialShadow
