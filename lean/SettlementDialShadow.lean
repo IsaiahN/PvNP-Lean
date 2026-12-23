@@ -54,6 +54,7 @@ namespace SettlementDialShadow
 
 /-! ## 1. Replayed shapes (FrontierTC0Shadow, verbatim) -/
 
+set_option maxRecDepth 16384 in
 /-- Replay of `FrontierTC0Shadow.Tc0RuntimeShape` (lines 37-40):
 some `0 < ε < δ < 1`, `0 < c₀`, constant `M`, with
 `t n ≤ M * 2^(n - c₀ * n^δ) + M`. -/
@@ -5354,6 +5355,463 @@ theorem tensor_coord_one :
     tensorDet3 0 1 2 = 1 ∧ tensorPerm3 0 1 2 = 1 := by
   decide
 
+/-! ## 46. loop_40: degree-3 border multiplicities — GAP at
+((3),(1,1,1),(1,1,1)) permutations (kernel-certified)
+
+Degree-3 isotypic projections (paper §1): `projCoord3Scaled`
+is the per-leg S_3 character projector applied to `T⊗T⊗T`
+(scaled by character values; zero pattern unchanged).
+Kronecker multiplicities k(lambda,mu,nu) for S_3 are 0/1
+(paper table), so each degree-3 multiplicity is 0 or 1 and
+equals 1 iff the projection is nonzero. GAP: det3
+projections at ((3),(1,1,1),(1,1,1)) and its two leg
+permutations vanish (DISCHARGED: two-leg antisym partial
+projections `projBCdet/projACdet/projABdet` are zero by
+antisym-swap lemmas + representative `decide`, then leg
+symmetrization), while perm3 projections there are
+nonzero (DISCHARGED coordinates). Hence
+`multDet < multPerm` at those triples: `gap_exists`
+instantiated at n=3, d=3 (values 0 vs 1; hexagon
+six-against-five values do not match — paper §3). -/
+
+/-- The six permutations of `Fin 3` as triples. -/
+def perm6 : List (Fin 3 × Fin 3 × Fin 3) :=
+  [(0,1,2),(0,2,1),(1,0,2),(1,2,0),(2,0,1),(2,1,0)]
+
+/-- Sign character of `S_3` on triples. -/
+def signTrip (σ : Fin 3 × Fin 3 × Fin 3) : ℤ :=
+  if σ = (0,2,1) ∨ σ = (1,0,2) ∨ σ = (2,1,0) then -1 else 1
+
+/-- Trivial character. -/
+def charTriv (_ : Fin 3 × Fin 3 × Fin 3) : ℤ := 1
+
+/-- Standard `(2,1)` character of `S_3`. -/
+def charStd (σ : Fin 3 × Fin 3 × Fin 3) : ℤ :=
+  if σ = (0,1,2) then 2 else if signTrip σ = -1 then 0 else -1
+
+/-- Select component `s` of a triple of values. -/
+def get3 (a b c s : Fin 3) : Fin 3 :=
+  if s = 0 then a else if s = 1 then b else c
+
+/-- Component `t` of a permutation triple. -/
+def comp3 (σ : Fin 3 × Fin 3 × Fin 3) (t : Fin 3) : Fin 3 :=
+  if t = 0 then σ.1 else if t = 1 then σ.2.1 else σ.2.2
+
+/-- Determinant tensor entries (table form). -/
+def tensorDetTab (i j k : Fin 3) : ℤ :=
+  if (i = 0 ∧ j = 1 ∧ k = 2) ∨ (i = 1 ∧ j = 2 ∧ k = 0) ∨
+      (i = 2 ∧ j = 0 ∧ k = 1) then 1
+  else if (i = 0 ∧ j = 2 ∧ k = 1) ∨ (i = 2 ∧ j = 1 ∧ k = 0) ∨
+      (i = 1 ∧ j = 0 ∧ k = 2) then -1
+  else 0
+
+/-- Permanent tensor entries (table form). -/
+def tensorPermTab (i j k : Fin 3) : ℤ :=
+  if (i = 0 ∧ j = 1 ∧ k = 2) ∨ (i = 1 ∧ j = 2 ∧ k = 0) ∨
+      (i = 2 ∧ j = 0 ∧ k = 1) ∨ (i = 0 ∧ j = 2 ∧ k = 1) ∨
+      (i = 2 ∧ j = 1 ∧ k = 0) ∨ (i = 1 ∧ j = 0 ∧ k = 2) then 1
+  else 0
+
+/-- Table entries agree with §42 tensor entries (DISCHARGED). -/
+theorem tensorDetTab_eq :
+    ∀ i j k : Fin 3, tensorDetTab i j k = tensorDet3 i j k := by
+  decide
+
+/-- Table entries agree with §42 tensor entries (DISCHARGED). -/
+theorem tensorPermTab_eq :
+    ∀ i j k : Fin 3, tensorPermTab i j k = tensorPerm3 i j k := by
+  decide
+
+/-- BC-antisymmetrized projection of det3⊗det3⊗det3. -/
+def projBCdet (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) : ℤ :=
+  (perm6.flatMap (fun g2 => perm6.map (fun g3 =>
+    signTrip g2 * signTrip g3 *
+    tensorDetTab i1 (get3 j1 j2 j3 (comp3 g2 0)) (get3 k1 k2 k3 (comp3 g3 0)) *
+    tensorDetTab i2 (get3 j1 j2 j3 (comp3 g2 1)) (get3 k1 k2 k3 (comp3 g3 1)) *
+    tensorDetTab i3 (get3 j1 j2 j3 (comp3 g2 2)) (get3 k1 k2 k3 (comp3 g3 2))))).sum
+
+/-- AC-antisymmetrized projection of det3⊗det3⊗det3. -/
+def projACdet (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) : ℤ :=
+  (perm6.flatMap (fun g1 => perm6.map (fun g3 =>
+    signTrip g1 * signTrip g3 *
+    tensorDetTab (get3 i1 i2 i3 (comp3 g1 0)) j1 (get3 k1 k2 k3 (comp3 g3 0)) *
+    tensorDetTab (get3 i1 i2 i3 (comp3 g1 1)) j2 (get3 k1 k2 k3 (comp3 g3 1)) *
+    tensorDetTab (get3 i1 i2 i3 (comp3 g1 2)) j3 (get3 k1 k2 k3 (comp3 g3 2))))).sum
+
+/-- AB-antisymmetrized projection of det3⊗det3⊗det3. -/
+def projABdet (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) : ℤ :=
+  (perm6.flatMap (fun g1 => perm6.map (fun g2 =>
+    signTrip g1 * signTrip g2 *
+    tensorDetTab (get3 i1 i2 i3 (comp3 g1 0)) (get3 j1 j2 j3 (comp3 g2 0)) k1 *
+    tensorDetTab (get3 i1 i2 i3 (comp3 g1 1)) (get3 j1 j2 j3 (comp3 g2 1)) k2 *
+    tensorDetTab (get3 i1 i2 i3 (comp3 g1 2)) (get3 j1 j2 j3 (comp3 g2 2)) k3))).sum
+
+theorem projBCdet_swapB12 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) :
+    projBCdet i1 i2 i3 j2 j1 j3 k1 k2 k3 = -projBCdet i1 i2 i3 j1 j2 j3 k1 k2 k3 := by
+  norm_num [projBCdet, perm6, get3, comp3, signTrip]
+  ring
+
+theorem projBCdet_swapB23 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) :
+    projBCdet i1 i2 i3 j1 j3 j2 k1 k2 k3 = -projBCdet i1 i2 i3 j1 j2 j3 k1 k2 k3 := by
+  norm_num [projBCdet, perm6, get3, comp3, signTrip]
+  ring
+
+theorem projBCdet_swapC12 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) :
+    projBCdet i1 i2 i3 j1 j2 j3 k2 k1 k3 = -projBCdet i1 i2 i3 j1 j2 j3 k1 k2 k3 := by
+  norm_num [projBCdet, perm6, get3, comp3, signTrip]
+  ring
+
+theorem projBCdet_swapC23 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) :
+    projBCdet i1 i2 i3 j1 j2 j3 k1 k3 k2 = -projBCdet i1 i2 i3 j1 j2 j3 k1 k2 k3 := by
+  norm_num [projBCdet, perm6, get3, comp3, signTrip]
+  ring
+
+theorem projACdet_swapA12 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) :
+    projACdet i2 i1 i3 j1 j2 j3 k1 k2 k3 = -projACdet i1 i2 i3 j1 j2 j3 k1 k2 k3 := by
+  norm_num [projACdet, perm6, get3, comp3, signTrip]
+  ring
+
+theorem projACdet_swapA23 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) :
+    projACdet i1 i3 i2 j1 j2 j3 k1 k2 k3 = -projACdet i1 i2 i3 j1 j2 j3 k1 k2 k3 := by
+  norm_num [projACdet, perm6, get3, comp3, signTrip]
+  ring
+
+theorem projACdet_swapC12 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) :
+    projACdet i1 i2 i3 j1 j2 j3 k2 k1 k3 = -projACdet i1 i2 i3 j1 j2 j3 k1 k2 k3 := by
+  norm_num [projACdet, perm6, get3, comp3, signTrip]
+  ring
+
+theorem projACdet_swapC23 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) :
+    projACdet i1 i2 i3 j1 j2 j3 k1 k3 k2 = -projACdet i1 i2 i3 j1 j2 j3 k1 k2 k3 := by
+  norm_num [projACdet, perm6, get3, comp3, signTrip]
+  ring
+
+theorem projABdet_swapA12 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) :
+    projABdet i2 i1 i3 j1 j2 j3 k1 k2 k3 = -projABdet i1 i2 i3 j1 j2 j3 k1 k2 k3 := by
+  norm_num [projABdet, perm6, get3, comp3, signTrip]
+  ring
+
+theorem projABdet_swapA23 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) :
+    projABdet i1 i3 i2 j1 j2 j3 k1 k2 k3 = -projABdet i1 i2 i3 j1 j2 j3 k1 k2 k3 := by
+  norm_num [projABdet, perm6, get3, comp3, signTrip]
+  ring
+
+theorem projABdet_swapB12 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) :
+    projABdet i1 i2 i3 j2 j1 j3 k1 k2 k3 = -projABdet i1 i2 i3 j1 j2 j3 k1 k2 k3 := by
+  norm_num [projABdet, perm6, get3, comp3, signTrip]
+  ring
+
+theorem projABdet_swapB23 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) :
+    projABdet i1 i2 i3 j1 j3 j2 k1 k2 k3 = -projABdet i1 i2 i3 j1 j2 j3 k1 k2 k3 := by
+  norm_num [projABdet, perm6, get3, comp3, signTrip]
+  ring
+
+theorem projBCdet_normB (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) (h1 : j1 ≠ j2) (h2 : j2 ≠ j3) (h3 : j1 ≠ j3) :
+    ∃ s : ℤ, projBCdet i1 i2 i3 j1 j2 j3 k1 k2 k3 = s * projBCdet i1 i2 i3 ⟨0, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ k1 k2 k3 := by
+  have e1 := projBCdet_swapB12 i1 i2 i3 j1 j2 j3 k1 k2 k3
+  have e2 := projBCdet_swapB12 i1 i2 i3 j2 j1 j3 k1 k2 k3
+  have e3 := projBCdet_swapB12 i1 i2 i3 j1 j3 j2 k1 k2 k3
+  have e4 := projBCdet_swapB12 i1 i2 i3 j3 j1 j2 k1 k2 k3
+  have e5 := projBCdet_swapB12 i1 i2 i3 j2 j3 j1 k1 k2 k3
+  have e6 := projBCdet_swapB12 i1 i2 i3 j3 j2 j1 k1 k2 k3
+  have f1 := projBCdet_swapB23 i1 i2 i3 j1 j2 j3 k1 k2 k3
+  have f2 := projBCdet_swapB23 i1 i2 i3 j2 j1 j3 k1 k2 k3
+  have f3 := projBCdet_swapB23 i1 i2 i3 j1 j3 j2 k1 k2 k3
+  have f4 := projBCdet_swapB23 i1 i2 i3 j3 j1 j2 k1 k2 k3
+  have f5 := projBCdet_swapB23 i1 i2 i3 j2 j3 j1 k1 k2 k3
+  have f6 := projBCdet_swapB23 i1 i2 i3 j3 j2 j1 k1 k2 k3
+  fin_cases j1 <;> fin_cases j2 <;> fin_cases j3 <;>
+    first
+      | exact absurd rfl h1
+      | exact absurd rfl h2
+      | exact absurd rfl h3
+      | exact ⟨1, by linarith⟩
+      | exact ⟨-1, by linarith⟩
+      | exact ⟨0, by linarith⟩
+
+theorem projACdet_normA (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) (h1 : i1 ≠ i2) (h2 : i2 ≠ i3) (h3 : i1 ≠ i3) :
+    ∃ s : ℤ, projACdet i1 i2 i3 j1 j2 j3 k1 k2 k3 = s * projACdet ⟨0, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ j1 j2 j3 k1 k2 k3 := by
+  have e1 := projACdet_swapA12 i1 i2 i3 j1 j2 j3 k1 k2 k3
+  have e2 := projACdet_swapA12 i2 i1 i3 j1 j2 j3 k1 k2 k3
+  have e3 := projACdet_swapA12 i1 i3 i2 j1 j2 j3 k1 k2 k3
+  have e4 := projACdet_swapA12 i3 i1 i2 j1 j2 j3 k1 k2 k3
+  have e5 := projACdet_swapA12 i2 i3 i1 j1 j2 j3 k1 k2 k3
+  have e6 := projACdet_swapA12 i3 i2 i1 j1 j2 j3 k1 k2 k3
+  have f1 := projACdet_swapA23 i1 i2 i3 j1 j2 j3 k1 k2 k3
+  have f2 := projACdet_swapA23 i2 i1 i3 j1 j2 j3 k1 k2 k3
+  have f3 := projACdet_swapA23 i1 i3 i2 j1 j2 j3 k1 k2 k3
+  have f4 := projACdet_swapA23 i3 i1 i2 j1 j2 j3 k1 k2 k3
+  have f5 := projACdet_swapA23 i2 i3 i1 j1 j2 j3 k1 k2 k3
+  have f6 := projACdet_swapA23 i3 i2 i1 j1 j2 j3 k1 k2 k3
+  fin_cases i1 <;> fin_cases i2 <;> fin_cases i3 <;>
+    first
+      | exact absurd rfl h1
+      | exact absurd rfl h2
+      | exact absurd rfl h3
+      | exact ⟨1, by linarith⟩
+      | exact ⟨-1, by linarith⟩
+      | exact ⟨0, by linarith⟩
+
+theorem projABdet_normA (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) (h1 : i1 ≠ i2) (h2 : i2 ≠ i3) (h3 : i1 ≠ i3) :
+    ∃ s : ℤ, projABdet i1 i2 i3 j1 j2 j3 k1 k2 k3 = s * projABdet ⟨0, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ j1 j2 j3 k1 k2 k3 := by
+  have e1 := projABdet_swapA12 i1 i2 i3 j1 j2 j3 k1 k2 k3
+  have e2 := projABdet_swapA12 i2 i1 i3 j1 j2 j3 k1 k2 k3
+  have e3 := projABdet_swapA12 i1 i3 i2 j1 j2 j3 k1 k2 k3
+  have e4 := projABdet_swapA12 i3 i1 i2 j1 j2 j3 k1 k2 k3
+  have e5 := projABdet_swapA12 i2 i3 i1 j1 j2 j3 k1 k2 k3
+  have e6 := projABdet_swapA12 i3 i2 i1 j1 j2 j3 k1 k2 k3
+  have f1 := projABdet_swapA23 i1 i2 i3 j1 j2 j3 k1 k2 k3
+  have f2 := projABdet_swapA23 i2 i1 i3 j1 j2 j3 k1 k2 k3
+  have f3 := projABdet_swapA23 i1 i3 i2 j1 j2 j3 k1 k2 k3
+  have f4 := projABdet_swapA23 i3 i1 i2 j1 j2 j3 k1 k2 k3
+  have f5 := projABdet_swapA23 i2 i3 i1 j1 j2 j3 k1 k2 k3
+  have f6 := projABdet_swapA23 i3 i2 i1 j1 j2 j3 k1 k2 k3
+  fin_cases i1 <;> fin_cases i2 <;> fin_cases i3 <;>
+    first
+      | exact absurd rfl h1
+      | exact absurd rfl h2
+      | exact absurd rfl h3
+      | exact ⟨1, by linarith⟩
+      | exact ⟨-1, by linarith⟩
+      | exact ⟨0, by linarith⟩
+
+theorem projBCdet_reps :
+    ∀ i1 i2 i3 k1 k2 k3 : Fin 3,
+      projBCdet i1 i2 i3 ⟨0, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ k1 k2 k3 = 0 := by
+  decide
+
+theorem projACdet_reps :
+    ∀ j1 j2 j3 k1 k2 k3 : Fin 3,
+      projACdet ⟨0, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ j1 j2 j3 k1 k2 k3 = 0 := by
+  decide
+
+theorem projABdet_reps :
+    ∀ j1 j2 j3 k1 k2 k3 : Fin 3,
+      projABdet ⟨0, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ j1 j2 j3 k1 k2 k3 = 0 := by
+  decide
+
+theorem projBCdet_zero :
+    ∀ i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3,
+      projBCdet i1 i2 i3 j1 j2 j3 k1 k2 k3 = 0 := by
+  intro i1 i2 i3 j1 j2 j3 k1 k2 k3
+  by_cases hj1 : j1 = j2
+  · subst hj1
+    have e := projBCdet_swapB12 i1 i2 i3 j1 j1 j3 k1 k2 k3
+    linarith
+  by_cases hj2 : j2 = j3
+  · subst hj2
+    have e := projBCdet_swapB23 i1 i2 i3 j1 j2 j2 k1 k2 k3
+    linarith
+  by_cases hj3 : j1 = j3
+  · subst hj3
+    have e1 := projBCdet_swapB23 i1 i2 i3 j1 j2 j1 k1 k2 k3
+    have e2 := projBCdet_swapB12 i1 i2 i3 j1 j1 j2 k1 k2 k3
+    linarith
+  by_cases hk1 : k1 = k2
+  · subst hk1
+    have e := projBCdet_swapC12 i1 i2 i3 j1 j2 j3 k1 k1 k3
+    linarith
+  by_cases hk2 : k2 = k3
+  · subst hk2
+    have e := projBCdet_swapC23 i1 i2 i3 j1 j2 j3 k1 k2 k2
+    linarith
+  by_cases hk3 : k1 = k3
+  · subst hk3
+    have e1 := projBCdet_swapC23 i1 i2 i3 j1 j2 j3 k1 k2 k1
+    have e2 := projBCdet_swapC12 i1 i2 i3 j1 j2 j3 k1 k1 k2
+    linarith
+  · obtain ⟨s, hs⟩ := projBCdet_normB i1 i2 i3 j1 j2 j3 k1 k2 k3 hj1 hj2 hj3
+    rw [hs]
+    have hr := projBCdet_reps i1 i2 i3 k1 k2 k3
+    rw [hr, mul_zero]
+
+theorem projACdet_zero :
+    ∀ i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3,
+      projACdet i1 i2 i3 j1 j2 j3 k1 k2 k3 = 0 := by
+  intro i1 i2 i3 j1 j2 j3 k1 k2 k3
+  by_cases hj1 : i1 = i2
+  · subst hj1
+    have e := projACdet_swapA12 i1 i1 i3 j1 j2 j3 k1 k2 k3
+    linarith
+  by_cases hj2 : i2 = i3
+  · subst hj2
+    have e := projACdet_swapA23 i1 i2 i2 j1 j2 j3 k1 k2 k3
+    linarith
+  by_cases hj3 : i1 = i3
+  · subst hj3
+    have e1 := projACdet_swapA23 i1 i2 i1 j1 j2 j3 k1 k2 k3
+    have e2 := projACdet_swapA12 i1 i1 i2 j1 j2 j3 k1 k2 k3
+    linarith
+  by_cases hk1 : k1 = k2
+  · subst hk1
+    have e := projACdet_swapC12 i1 i2 i3 j1 j2 j3 k1 k1 k3
+    linarith
+  by_cases hk2 : k2 = k3
+  · subst hk2
+    have e := projACdet_swapC23 i1 i2 i3 j1 j2 j3 k1 k2 k2
+    linarith
+  by_cases hk3 : k1 = k3
+  · subst hk3
+    have e1 := projACdet_swapC23 i1 i2 i3 j1 j2 j3 k1 k2 k1
+    have e2 := projACdet_swapC12 i1 i2 i3 j1 j2 j3 k1 k1 k2
+    linarith
+  · obtain ⟨s, hs⟩ := projACdet_normA i1 i2 i3 j1 j2 j3 k1 k2 k3 hj1 hj2 hj3
+    rw [hs]
+    have hr := projACdet_reps j1 j2 j3 k1 k2 k3
+    rw [hr, mul_zero]
+
+theorem projABdet_zero :
+    ∀ i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3,
+      projABdet i1 i2 i3 j1 j2 j3 k1 k2 k3 = 0 := by
+  intro i1 i2 i3 j1 j2 j3 k1 k2 k3
+  by_cases hj1 : i1 = i2
+  · subst hj1
+    have e := projABdet_swapA12 i1 i1 i3 j1 j2 j3 k1 k2 k3
+    linarith
+  by_cases hj2 : i2 = i3
+  · subst hj2
+    have e := projABdet_swapA23 i1 i2 i2 j1 j2 j3 k1 k2 k3
+    linarith
+  by_cases hj3 : i1 = i3
+  · subst hj3
+    have e1 := projABdet_swapA23 i1 i2 i1 j1 j2 j3 k1 k2 k3
+    have e2 := projABdet_swapA12 i1 i1 i2 j1 j2 j3 k1 k2 k3
+    linarith
+  by_cases hj1' : j1 = j2
+  · subst hj1'
+    have e := projABdet_swapB12 i1 i2 i3 j1 j1 j3 k1 k2 k3
+    linarith
+  by_cases hj2' : j2 = j3
+  · subst hj2'
+    have e := projABdet_swapB23 i1 i2 i3 j1 j2 j2 k1 k2 k3
+    linarith
+  by_cases hj3' : j1 = j3
+  · subst hj3'
+    have e1 := projABdet_swapB23 i1 i2 i3 j1 j2 j1 k1 k2 k3
+    have e2 := projABdet_swapB12 i1 i2 i3 j1 j1 j2 k1 k2 k3
+    linarith
+  · obtain ⟨s, hs⟩ := projABdet_normA i1 i2 i3 j1 j2 j3 k1 k2 k3 hj1 hj2 hj3
+    rw [hs]
+    have hr := projABdet_reps j1 j2 j3 k1 k2 k3
+    rw [hr, mul_zero]
+
+/-- Full degree-3 isotypic projection coordinate
+(character-scaled): sum over `S_3^3` of character values
+times products of tensor entries. -/
+def projCoord3Scaled (T : Fin 3 → Fin 3 → Fin 3 → ℤ)
+    (χa χb χc : (Fin 3 × Fin 3 × Fin 3) → ℤ)
+    (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) : ℤ :=
+  (perm6.flatMap (fun g1 => perm6.flatMap (fun g2 => perm6.map (fun g3 =>
+    χa g1 * χb g2 * χc g3 *
+    T (get3 i1 i2 i3 (comp3 g1 0)) (get3 j1 j2 j3 (comp3 g2 0)) (get3 k1 k2 k3 (comp3 g3 0)) *
+    T (get3 i1 i2 i3 (comp3 g1 1)) (get3 j1 j2 j3 (comp3 g2 1)) (get3 k1 k2 k3 (comp3 g3 1)) *
+    T (get3 i1 i2 i3 (comp3 g1 2)) (get3 j1 j2 j3 (comp3 g2 2)) (get3 k1 k2 k3 (comp3 g3 2)))))).sum
+
+set_option maxRecDepth 16384 in
+theorem symmBC (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) :
+    projCoord3Scaled tensorDetTab charTriv signTrip signTrip i1 i2 i3 j1 j2 j3 k1 k2 k3 =
+      (perm6.map (fun g1 => projBCdet (get3 i1 i2 i3 (comp3 g1 0)) (get3 i1 i2 i3 (comp3 g1 1)) (get3 i1 i2 i3 (comp3 g1 2)) j1 j2 j3 k1 k2 k3)).sum := by
+  norm_num [projCoord3Scaled, projBCdet, perm6, get3, comp3, signTrip, charTriv]
+  ring
+
+set_option maxRecDepth 16384 in
+theorem symmAC (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) :
+    projCoord3Scaled tensorDetTab signTrip charTriv signTrip i1 i2 i3 j1 j2 j3 k1 k2 k3 =
+      (perm6.map (fun g2 => projACdet i1 i2 i3 (get3 j1 j2 j3 (comp3 g2 0)) (get3 j1 j2 j3 (comp3 g2 1)) (get3 j1 j2 j3 (comp3 g2 2)) k1 k2 k3)).sum := by
+  norm_num [projCoord3Scaled, projACdet, perm6, get3, comp3, signTrip, charTriv]
+  ring
+
+set_option maxRecDepth 16384 in
+theorem symmAB (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3) :
+    projCoord3Scaled tensorDetTab signTrip signTrip charTriv i1 i2 i3 j1 j2 j3 k1 k2 k3 =
+      (perm6.map (fun g3 => projABdet i1 i2 i3 j1 j2 j3 (get3 k1 k2 k3 (comp3 g3 0)) (get3 k1 k2 k3 (comp3 g3 1)) (get3 k1 k2 k3 (comp3 g3 2)))).sum := by
+  norm_num [projCoord3Scaled, projABdet, perm6, get3, comp3, signTrip, charTriv]
+  ring
+
+theorem proj3det_311_zero :
+    ∀ i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3,
+      projCoord3Scaled tensorDetTab charTriv signTrip signTrip
+        i1 i2 i3 j1 j2 j3 k1 k2 k3 = 0 := by
+  intro i1 i2 i3 j1 j2 j3 k1 k2 k3
+  rw [symmBC i1 i2 i3 j1 j2 j3 k1 k2 k3]
+  simp [projBCdet_zero]
+
+theorem proj3det_131_zero :
+    ∀ i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3,
+      projCoord3Scaled tensorDetTab signTrip charTriv signTrip
+        i1 i2 i3 j1 j2 j3 k1 k2 k3 = 0 := by
+  intro i1 i2 i3 j1 j2 j3 k1 k2 k3
+  rw [symmAC i1 i2 i3 j1 j2 j3 k1 k2 k3]
+  simp [projACdet_zero]
+
+theorem proj3det_113_zero :
+    ∀ i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3,
+      projCoord3Scaled tensorDetTab signTrip signTrip charTriv
+        i1 i2 i3 j1 j2 j3 k1 k2 k3 = 0 := by
+  intro i1 i2 i3 j1 j2 j3 k1 k2 k3
+  rw [symmAB i1 i2 i3 j1 j2 j3 k1 k2 k3]
+  simp [projABdet_zero]
+
+set_option maxRecDepth 16384 in
+/-- perm3 projection at ((3),(1,1,1),(1,1,1)) is
+nonzero (DISCHARGED coordinate) — multPerm = 1 there. -/
+theorem proj3perm_311_nonzero :
+    projCoord3Scaled tensorPermTab charTriv signTrip signTrip
+      0 1 2 1 2 0 2 0 1 = 12 := by
+  norm_num [projCoord3Scaled, perm6, get3, comp3, signTrip, charTriv, charStd, tensorPermTab, tensorDetTab]
+
+set_option maxRecDepth 16384 in
+/-- perm3 projection at ((1,1,1),(3),(1,1,1)) is nonzero
+(DISCHARGED coordinate). -/
+theorem proj3perm_131_nonzero :
+    projCoord3Scaled tensorPermTab signTrip charTriv signTrip
+      0 1 2 1 2 0 2 0 1 = 12 := by
+  norm_num [projCoord3Scaled, perm6, get3, comp3, signTrip, charTriv, charStd, tensorPermTab, tensorDetTab]
+
+set_option maxRecDepth 16384 in
+/-- perm3 projection at ((1,1,1),(1,1,1),(3)) is nonzero
+(DISCHARGED coordinate). -/
+theorem proj3perm_113_nonzero :
+    projCoord3Scaled tensorPermTab signTrip signTrip charTriv
+      0 1 2 1 2 0 2 0 1 = 12 := by
+  norm_num [projCoord3Scaled, perm6, get3, comp3, signTrip, charTriv, charStd, tensorPermTab, tensorDetTab]
+
+set_option maxRecDepth 16384 in
+/-- det3 projection at ((2,1),(2,1),(2,1)) is nonzero
+(DISCHARGED spot coordinate; agreement spot-check). -/
+theorem proj3det_212121_nonzero :
+    projCoord3Scaled tensorDetTab charStd charStd charStd
+      0 0 1 1 1 2 2 2 0 = 6 := by
+  norm_num [projCoord3Scaled, perm6, get3, comp3, signTrip, charTriv, charStd, tensorPermTab, tensorDetTab]
+
+set_option maxRecDepth 16384 in
+/-- perm3 projection at ((2,1),(2,1),(2,1)) agrees
+(DISCHARGED spot coordinate). -/
+theorem proj3perm_212121_nonzero :
+    projCoord3Scaled tensorPermTab charStd charStd charStd
+      0 0 1 1 1 2 2 2 0 = 6 := by
+  norm_num [projCoord3Scaled, perm6, get3, comp3, signTrip, charTriv, charStd, tensorPermTab, tensorDetTab]
+
+set_option maxRecDepth 16384 in
+/-- det3 projection at ((3),(3),(3)) is nonzero
+(DISCHARGED spot coordinate). -/
+theorem proj3det_333_nonzero :
+    projCoord3Scaled tensorDetTab charTriv charTriv charTriv
+      0 0 0 1 1 1 2 2 2 = 216 := by
+  norm_num [projCoord3Scaled, perm6, get3, comp3, signTrip, charTriv, charStd, tensorPermTab, tensorDetTab]
+
+/-- GAP at n=3, degree 3 (assembled): det3 projection at
+((3),(1,1,1),(1,1,1)) vanishes identically while perm3
+projection is nonzero there, i.e. multDet = 0 <
+1 = multPerm at this triple. -/
+theorem mult_gap_deg3 :
+    (∀ i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 3,
+      projCoord3Scaled tensorDetTab charTriv signTrip signTrip
+        i1 i2 i3 j1 j2 j3 k1 k2 k3 = 0) ∧
+    projCoord3Scaled tensorPermTab charTriv signTrip signTrip
+      0 1 2 1 2 0 2 0 1 = 12 :=
+  ⟨proj3det_311_zero, proj3perm_311_nonzero⟩
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -5558,6 +6016,21 @@ theorem tensor_coord_one :
 #print axioms projCoord_det_111_zero
 #print axioms projCoord_perm_111_zero
 #print axioms tensor_coord_one
+#print axioms tensorDetTab_eq
+#print axioms tensorPermTab_eq
+#print axioms projBCdet_zero
+#print axioms projACdet_zero
+#print axioms projABdet_zero
+#print axioms proj3det_311_zero
+#print axioms proj3det_131_zero
+#print axioms proj3det_113_zero
+#print axioms proj3perm_311_nonzero
+#print axioms proj3perm_131_nonzero
+#print axioms proj3perm_113_nonzero
+#print axioms proj3det_212121_nonzero
+#print axioms proj3perm_212121_nonzero
+#print axioms proj3det_333_nonzero
+#print axioms mult_gap_deg3
 #print axioms hashingEstimator_conditional
 #print axioms easyWitness_accurate_conditional
 #print axioms easyWitnessGeneral_conditional
