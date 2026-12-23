@@ -1645,6 +1645,72 @@ theorem accMajProfile_prog_instance_final {CircD : Nat → Type}
   ⟨hsize, hsteps, hconsumed,
     sepAccMajProfile_of_estimator htransfer htierC.estimator, htm⟩
 
+/-! ## 13. loop_07: decision-tree cell lower bound field and
+profile-count bound field
+
+Decision-tree runtime (paper §1): any partition of Maj_n into
+Maj-constant subcubes needs at least `2·C(n,(n+1)/2)` cells
+(each const-1 subcube contains at most one middle-layer point),
+so a decision-tree-partition estimator pays at least that many
+cell evaluations: saving exponent `Θ(log n)`, check-4 failing
+term against `2^{n−n^Ω(1)}`. The field below is the exact
+cell/runtime lower bound; no escaping decision-tree family on
+F_repMaj^d is claimed (the coordinate-split binomial escape
+outside the decision-tree model is recorded in the paper). -/
+
+/-- Decision-tree cell-count field (named; paper proves the
+bound for all Maj-constant subcube partitions): at least
+`2·C(n,(n+1)/2)` cells and runtime at least the cell count. -/
+structure MissingLemma_DecisionTreeCellsHyp (n cells runtime : Nat) where
+  cells_ge : 2 * Nat.choose n ((n + 1) / 2) ≤ cells
+  runtime_ge_cells : cells ≤ runtime
+
+/-- CONDITIONAL projection of the decision-tree cell bound. -/
+theorem decisionTreeCells_conditional (n cells runtime : Nat)
+    (H : MissingLemma_DecisionTreeCellsHyp n cells runtime) :
+    2 * Nat.choose n ((n + 1) / 2) ≤ cells ∧ cells ≤ runtime :=
+  ⟨H.cells_ge, H.runtime_ge_cells⟩
+
+/-! Profile counts (paper §2): for a shared block of size `s`
+read by majority gates, `#profiles ≤ 2^s` always, and
+`log₂(#profiles) ≥ t` when `t` coordinates are read as
+singletons (the profile map then determines those coordinates).
+Whole-block reads give `#profiles = s+1`; generic reads give
+`2^s`. The saving condition over blocks is
+`Σ log₂(#profiles_b) ≤ n − n^Ω(1)` (paper theorem). -/
+
+/-- Profile-count bound field (named): upper bound `2^s` and
+singleton-coverage lower bound `t ≤ log₂(#profiles)`. -/
+structure MissingLemma_ProfileCountBoundHyp (s t P : Nat) where
+  upper : P ≤ 2 ^ s
+  lower_singleton : t ≤ Nat.log 2 P
+
+/-- CONDITIONAL projection of the profile-count bounds. -/
+theorem profileCountBound_conditional (s t P : Nat)
+    (H : MissingLemma_ProfileCountBoundHyp s t P) :
+    P ≤ 2 ^ s ∧ t ≤ Nat.log 2 P :=
+  ⟨H.upper, H.lower_singleton⟩
+
+/-- A summary-state estimator (§11) restricts to the
+profile-state bundle of §12 under `boundedProfile ⇒
+boundedSummary` (profile guard at least as strong as the
+summary guard on whole-block read structures). DISCHARGED
+construction; the converse (profile estimator from summary
+estimator at generic reads) is exactly the dial_06 dichotomy
+and is not asserted. -/
+def accMajProfileEstimator_of_summary {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {summaryStates profileStates : ∀ d, CircD d → Nat}
+    {boundedSummary boundedProfile : ∀ d, CircD d → Prop}
+    (himp : ∀ d (C : CircD d), boundedProfile d C → boundedSummary d C)
+    (H : AccMajSummaryEstimatorHyp CircD inputLen size acceptProb
+      summaryStates boundedSummary) :
+    AccMajProfileEstimatorHyp CircD inputLen size acceptProb
+      profileStates boundedProfile :=
+  ⟨H.estimate, H.err, H.runtime, H.fast, H.err_tendsto_zero,
+    fun d c C hb hC => H.accurate_summary d c C (himp d C hb) hC⟩
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -1705,5 +1771,8 @@ theorem accMajProfile_prog_instance_final {CircD : Nat → Type}
 #print axioms transfer_iff_hierarchyStep_AccMajProfile
 #print axioms sepAccMajProfile_of_estimator
 #print axioms accMajProfile_prog_instance_final
+#print axioms decisionTreeCells_conditional
+#print axioms profileCountBound_conditional
+#print axioms accMajProfileEstimator_of_summary
 
 end SettlementDialShadow
