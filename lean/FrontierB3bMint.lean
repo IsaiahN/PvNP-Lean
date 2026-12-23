@@ -2075,6 +2075,124 @@ theorem sensTotal_le {n h : Nat} (C : XorThrThr2 n h) :
         Nat.add_le_add (hside C.left) (hside C.right)
     _ = 2 * h * (n * 2 ^ n) := by ring
 
+/-! ## Stage 7 (mint_04): shared evaluation op-counts
+
+DISCHARGED here:
+- `naive_total_opCount`: naive per-column poly evaluation
+  over all specs costs `(∑_w 2^|I| · transformOpCount)
+  = 2^n · transformOpCount` (spec/column counts are the
+  discharged `spec_card_nat`/`column_card_eq`).
+- `sharedOpCount_eq_naive`: evaluating the poly layer once
+  per assignment (shared across columns) costs exactly the
+  same `2^n · transformOpCount`. For THIS procedure shape
+  (evaluate indicator polys per assignment), sharing across
+  columns yields no saving: the total is a partition sum
+  over the same assignments either way. This is a barrier
+  for the per-assignment-evaluation shape only, not for
+  Lemma 5.3's mechanism (which sums polys over gate-output
+  patterns / columns collectively — unformalized, inside
+  the named `lemma53_saving` field of mint_03).
+- `transformOpCount_le_of_deg_count`: IF every transform
+  poly gate has degree ≤ `D` and at most `M` monomials,
+  THEN `transformOpCount ≤ 3·M·(D+1)`. This is the exact
+  discharge condition for `FastEstimateHyp.opCount_bound`
+  at paper shape: named family fields supplying `(D, M)`
+  bounds for gated circuits (Thm 5.2: degree `n^{1-ε/6}`,
+  `m+1` outputs) plus `MissingLemma_Transform32_v2`'s O(1)
+  degree clause for the degree part. Our exact polys give
+  `D = 2h` (discharged, `transform_degreeBound`) and
+  `M ≤ 2^{2h}` (component of `polyOpCount_indicatorPoly_le`),
+  hence only the exponential bound of mint_03. With degree
+  staying `2h`, `opCount_bound` at polynomial shape is
+  false-shaped for this poly family; it is discharged
+  exactly under the `(D, M)` family hypotheses stated here. -/
+
+/-- Number of specifications, Nat form (cf. discharged
+`spec_card_proved` over ℝ). -/
+theorem spec_card_nat {n : Nat} (I : Finset (Fin n)) :
+    Fintype.card (Spec I) = 2 ^ (n - I.card) := by
+  have hsub : Fintype.card {i // i ∉ I} = n - I.card := by
+    rw [Fintype.card_congr
+      (Equiv.subtypeEquivRight (fun i => Finset.mem_compl.symm)),
+      Fintype.card_coe]
+    simp [Finset.card_compl]
+  simp only [Spec, Fintype.card_pi, Fintype.card_bool,
+    Finset.prod_const, Finset.card_univ, hsub]
+
+/-- DISCHARGED: naive per-column evaluation over all specs
+costs `2^n · transformOpCount` in total. -/
+theorem naive_total_opCount {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) :
+    (∑ w : Spec I, (2 ^ I.card * transformOpCount C)) =
+      2 ^ n * transformOpCount C := by
+  have hI : I.card ≤ n := by
+    have hle := Finset.card_le_univ I
+    simpa using hle
+  have h2 : (2 : ℕ) ^ (n - I.card) * 2 ^ I.card = 2 ^ n := by
+    rw [← pow_add, Nat.sub_add_cancel hI]
+  calc (∑ w : Spec I, (2 ^ I.card * transformOpCount C))
+      = (2 : ℕ) ^ (n - I.card) *
+          (2 ^ I.card * transformOpCount C) := by
+        rw [Finset.sum_const, Finset.card_univ, spec_card_nat]
+        simp only [nsmul_eq_mul, Nat.cast_id]
+    _ = ((2 : ℕ) ^ (n - I.card) * 2 ^ I.card) *
+          transformOpCount C := by ring
+    _ = 2 ^ n * transformOpCount C := by rw [h2]
+
+/-- Shared-evaluation cost: evaluate the poly layer once per
+assignment (`2^n` assignments), reuse across columns. -/
+def sharedOpCount {n h : Nat} (C : XorThrThr2 n h) : Nat :=
+  2 ^ n * transformOpCount C
+
+/-- DISCHARGED (barrier for this shape): shared evaluation
+costs exactly the naive per-column total. Sharing across
+columns alone gives no saving for per-assignment poly
+evaluation; any saving must come from smaller polys
+(Thm 5.2 family, named) and collective summation
+(Lemma 5.3, named `lemma53_saving`). -/
+theorem sharedOpCount_eq_naive {n h : Nat}
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) :
+    sharedOpCount C =
+      ∑ w : Spec I, (2 ^ I.card * transformOpCount C) := by
+  unfold sharedOpCount
+  rw [naive_total_opCount]
+
+/-- DISCHARGED (implication): a gate of degree ≤ `D` with at
+most `M` monomials costs at most `M · (D+1)`. -/
+theorem polyOpCount_le_of_deg_count {ι : Type*}
+    (G : PolyF2Gate ι) {D M : Nat}
+    (hdeg : G.DegreeBound D) (hmons : G.mons.card ≤ M) :
+    polyOpCount G ≤ M * (D + 1) := by
+  unfold polyOpCount
+  calc (∑ s ∈ G.mons, (s.card + 1))
+      ≤ ∑ _s ∈ G.mons, (D + 1) :=
+        Finset.sum_le_sum (fun s hs =>
+          Nat.add_le_add_right (hdeg s hs) 1)
+    _ = G.mons.card * (D + 1) := by
+        simp only [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
+    _ ≤ M * (D + 1) := by
+        apply Nat.mul_le_mul_right
+        exact hmons
+
+/-- DISCHARGED (exact `opCount_bound` discharge condition):
+if every transform poly gate has degree ≤ `D` and at most
+`M` monomials, the total op count is ≤ `3·M·(D+1)`. Hence
+`FastEstimateHyp.opCount_bound` follows from named family
+bounds `(D, M)` for gated circuits (degree part:
+`MissingLemma_Transform32_v2`; count part: Thm 5.2 output
+count/degree shape). Our exact polys instantiate
+`D = 2h`, `M ≤ 2^{2h}` only. -/
+theorem transformOpCount_le_of_deg_count {n h : Nat}
+    (C : XorThrThr2 n h) {D M : Nat}
+    (hdeg : ∀ i, ((transform C).poly i).DegreeBound D)
+    (hmons : ∀ i, ((transform C).poly i).mons.card ≤ M) :
+    transformOpCount C ≤ 3 * (M * (D + 1)) := by
+  unfold transformOpCount
+  refine (Finset.sum_le_card_nsmul _ _ (M * (D + 1)) ?_).trans_eq ?_
+  · intro i _
+    exact polyOpCount_le_of_deg_count _ (hdeg i) (hmons i)
+  · simp [nsmul_eq_mul]
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -2110,5 +2228,8 @@ theorem sensTotal_le {n h : Nat} (C : XorThrThr2 n h) :
 #print axioms sum_badFull_mul_le
 #print axioms exists_good_partition
 #print axioms sensTotal_le
+#print axioms naive_total_opCount
+#print axioms sharedOpCount_eq_naive
+#print axioms transformOpCount_le_of_deg_count
 
 end FrontierB3bMint
