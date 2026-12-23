@@ -402,3 +402,42 @@ Updated N2.B open terms: 5 -> 3 named (`MissingLemma_Thm52LowDegreeFamily`,
 `MissingLemma_SensitivityPaper`, dial_46 pipeline); `hL` closed;
 Thm5.2 and sens_bound narrowed to their exact paper-strength
 residues. No P=NP/P!=NP claim.
+
+---
+
+## ADDENDUM 2026-12-23 (mint_21): N2.B.4-B.5 closed
+
+`papers/loop_frontierb3b_mint_21.md` closes the two named
+MissingLemmas left by mint_20. Kernel receipt: main chain
+EXIT=0, trio axioms, 0 sorryAx (`thm52_lowDegreeFamily_discharged`,
+`not_missingLemma_SensitivityPaper`). Paper text re-fetched
+(Chen-Tal-Wang, STOC 2026, doi 10.1145/3798129.3800802 / ECCC
+TR26-039).
+
+- N2.B.4 `MissingLemma_Thm52LowDegreeFamily (ε)`: **DISCHARGED**
+  (D). `thm52_lowDegreeFamily_discharged`: witness degree 0,
+  `Rr=1`, `Aa=8`, constant POLY_F2 gates; joint correctness
+  fraction `= 1` on every column. The discharge uses the formal
+  `achoice` reading the assignment `x` (the paper's `a(z,r)`
+  reads only the column spec `z`). The paper-strength statement
+  is re-named `MissingLemma_Thm52LowDegreeFamilySpec` (spec-only
+  `achoice` + good-column `nonConstCount ≤ B`) — the exact
+  residue, equal to CTW Lemma 5.1 / Thm 5.2.
+- N2.B.5 `MissingLemma_SensitivityPaper (ε)`: **REFUTED**
+  (`not_missingLemma_SensitivityPaper`, `0<ε<1`). The gated
+  sensitivity field forces `2^n ≤ sensBound n` eventually
+  (dictator circuit, `sensTotal ≥ 2^n`), which forces the
+  averaging error `errBadOfAveraging ≥ 1` eventually
+  (`eventually_gap_paper`: gap holds from `n ≈ 10^{47}` at
+  ε=0.5). The true residue is the paper's **Thm 4.5 partition
+  selection**, re-named `MissingLemma_Thm45PartitionSelection`.
+- N2.B.6 `dial_46`: O (unchanged, NOT landed).
+
+Updated N2.B open terms: 3 -> 3 named
+(`MissingLemma_Thm52LowDegreeFamilySpec`,
+`MissingLemma_Thm45PartitionSelection`, dial_46 pipeline). The
+count is unchanged but both mint_20 residues are now closed (one
+discharged, one refuted) and their replacements are the paper's
+own theorems (CTW Lemma 5.1 / Thm 5.2 and Thm 4.5); `dial_46`
+is the only term outside the paper's own theorems. No P=NP/P!=NP
+claim.
