@@ -79,6 +79,22 @@ lock, load gate CPU<85% + free RAM>3GB, stale reclaim 30 min).
 Explicit-file git commits only. Serialized builds; parallel rooms are
 parallel in thinking, queued in elaboration.
 
+## Search end vs generation end (crossover rule)
+- WATSON (world search) corroborates what already exists and finds
+  fully/partly built work to build upon. It cuts down the PROBLEM
+  space: where to look, which domains/strata govern.
+- At the narrow/deep end, the Tether becomes a GENERATIVE tool: it
+  manufactures candidates shaped by qualitative ground data (named
+  failing terms, actuals, counterexamples), cutting down the SOLUTION
+  space: which candidates survive.
+- Crossover signal: Doppler source of closures. Closures from search
+  (text acquired, endpoint found) = shallow end. Closures from
+  generation (candidate refuted on named term, stratum bound proved,
+  construction discharged) = deep end. Allocate rooms accordingly:
+  shallow -> search rooms; deep -> parallel generate/test/rescope rooms.
+- Search never certifies; generation never self-certifies. Ground
+  (kernel/actuals) certifies candidates; world corroborates.
+
 ## Roles
 - Kernel: certifies proof validity for the formalized statement.
 - Community/world: certifies statement fidelity (means what it claims)
