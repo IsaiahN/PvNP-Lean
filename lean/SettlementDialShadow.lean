@@ -2992,6 +2992,110 @@ theorem tm2Overhead_conditional {opSteps tm2Steps : Nat → Nat} {a : Nat}
     tm2Steps t ≤ t ^ (a + 1) + t :=
   H.bound t
 
+/-! ## 25. loop_19: OCode counting bound (k-vs-size tradeoff,
+all-functions form) and reverse TM2 overhead field
+
+Counting (paper §1): OCode codes are injectively encoded into
+`Nat` (`encodeOCode` below, offsets by constructor mod 4), so
+codes with encoding `≤ M` number at most `M+1`
+(`card_codes_encode_le`, DISCHARGED). With canonical fuel
+`(len+2)^k` each code realizes one behavior, so arbitrary
+prescribed behavior tables on inputs of length `≤ N` need
+encoding bound `≥ 2^{#inputs}` — the dial_18 endpoints as a
+theorem for all-functions realization. For the single SAT
+behavior there is no counting obstruction (paper §1 scope). -/
+
+/-- Injective Nat encoding of OCode (constructor offsets mod 4:
+pair ≡1, comp ≡2, prec ≡3, rfind' ≡0 mod 4 above the constants). -/
+def encodeOCode : SlotIIAtom.OCode → Nat
+  | .zero => 0
+  | .succ => 1
+  | .left => 2
+  | .right => 3
+  | .query => 4
+  | .pair a b => 5 + 4 * Nat.pair (encodeOCode a) (encodeOCode b)
+  | .comp a b => 6 + 4 * Nat.pair (encodeOCode a) (encodeOCode b)
+  | .prec a b => 7 + 4 * Nat.pair (encodeOCode a) (encodeOCode b)
+  | .rfind' a => 8 + 4 * encodeOCode a
+
+/-- Helper: equal offset pairing expressions give equal components. -/
+theorem pair_encode_inj_gen {k x₁ x₂ y₁ y₂ : Nat}
+    (h : k + 4 * Nat.pair x₁ x₂ = k + 4 * Nat.pair y₁ y₂) :
+    x₁ = y₁ ∧ x₂ = y₂ := by
+  have h2 : Nat.pair x₁ x₂ = Nat.pair y₁ y₂ := by omega
+  have h3 := congrArg Nat.unpair h2
+  simpa [Nat.unpair_pair] using h3
+
+/-- The encoding is injective (constructor cases by mod-4
+offset and bounds; binary cases by `Nat.unpair_pair`). -/
+theorem encodeOCode_injective : Function.Injective encodeOCode := by
+  intro a b h
+  induction a generalizing b with
+  | zero =>
+    cases b <;> simp only [encodeOCode] at h <;> first | rfl | omega
+  | succ =>
+    cases b <;> simp only [encodeOCode] at h <;> first | rfl | omega
+  | left =>
+    cases b <;> simp only [encodeOCode] at h <;> first | rfl | omega
+  | right =>
+    cases b <;> simp only [encodeOCode] at h <;> first | rfl | omega
+  | query =>
+    cases b <;> simp only [encodeOCode] at h <;> first | rfl | omega
+  | pair a₁ a₂ ih₁ ih₂ =>
+    cases b <;> simp only [encodeOCode] at h <;>
+      first
+        | rfl
+        | omega
+        | (obtain ⟨h1, h2⟩ := pair_encode_inj_gen h; rw [ih₁ h1, ih₂ h2])
+  | comp a₁ a₂ ih₁ ih₂ =>
+    cases b <;> simp only [encodeOCode] at h <;>
+      first
+        | rfl
+        | omega
+        | (obtain ⟨h1, h2⟩ := pair_encode_inj_gen h; rw [ih₁ h1, ih₂ h2])
+  | prec a₁ a₂ ih₁ ih₂ =>
+    cases b <;> simp only [encodeOCode] at h <;>
+      first
+        | rfl
+        | omega
+        | (obtain ⟨h1, h2⟩ := pair_encode_inj_gen h; rw [ih₁ h1, ih₂ h2])
+  | rfind' a ih =>
+    cases b <;> simp only [encodeOCode] at h <;>
+      first
+        | rfl
+        | omega
+        | exact congrArg SlotIIAtom.OCode.rfind' (ih (by omega))
+
+/-- Counting bound (DISCHARGED): codes with encoding `≤ M`
+number at most `M+1`. With canonical fuel each code realizes
+one behavior, so prescribing arbitrary behavior tables on
+`≤ N`-length inputs needs `M + 1 ≥` (#tables) — the paper's
+tradeoff theorem for all-functions realization. -/
+theorem card_codes_encode_le (s : Finset SlotIIAtom.OCode) (M : Nat)
+    (h : ∀ c ∈ s, encodeOCode c ≤ M) : s.card ≤ M + 1 := by
+  have hcard : s.card ≤ (Finset.range (M + 1)).card := by
+    apply Finset.card_le_card_of_injOn (f := encodeOCode)
+    · intro c hc
+      exact Finset.mem_range.mpr (Nat.lt_succ_of_le (h c hc))
+    · intro c₁ _ c₂ _ hcc
+      exact encodeOCode_injective hcc
+  simpa using hcard
+
+/-- Reverse TM2 overhead field (named): families where OCode
+steps are linear in `n` but TM2 steps are exponential
+(unary-output family of paper §2 — `tm2_execute_translateCodeExt`
+route, no finite overhead exponent `a`). -/
+structure MissingLemma_TM2ReverseOverheadHyp
+    (opSteps tm2Steps : Nat → Nat) where
+  lower : ∀ n : Nat, 2 ^ n ≤ tm2Steps n
+  upper_op : ∀ n : Nat, opSteps n ≤ n + 1
+
+/-- CONDITIONAL projection of the reverse-overhead field. -/
+theorem tm2ReverseOverhead_conditional {opSteps tm2Steps : Nat → Nat}
+    (H : MissingLemma_TM2ReverseOverheadHyp opSteps tm2Steps) (n : Nat) :
+    2 ^ n ≤ tm2Steps n ∧ opSteps n ≤ n + 1 :=
+  ⟨H.lower n, H.upper_op n⟩
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -3103,6 +3207,9 @@ theorem tm2Overhead_conditional {opSteps tm2Steps : Nat → Nat} {a : Nat}
 #print axioms nonempty_depthReduction_of_sepTC0Hyp
 #print axioms finiteRouteA_conditional
 #print axioms tm2Overhead_conditional
+#print axioms encodeOCode_injective
+#print axioms card_codes_encode_le
+#print axioms tm2ReverseOverhead_conditional
 #print axioms circuitSATSpeedup_conditional
 #print axioms nexpNpTransfer_conditional
 #print axioms efWitness_conditional
