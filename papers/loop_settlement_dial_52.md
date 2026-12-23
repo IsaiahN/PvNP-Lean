@@ -9,12 +9,17 @@ uncommitted). **No Lean build.** `lean/*.lean` NOT touched (sister
 settlement-dial session owns `lean/SettlementDialShadow.lean`; its
 uncommitted edit + untracked `FrontierB3bShadow.olean`/`buildlog.txt`
 present throughout, untouched). No P=NP/P!=NP claim, no TC0 claim.
-HEAD check: start **`90cfb04c`** (`papers pathmap_verdict_strict`); no
-movement during the room. **dial_51 did NOT land** (no record/commit at
-finish-check). Read first (all present except dial_51):
+HEAD check: start **`90cfb04c`** (`papers pathmap_verdict_strict`);
+**HEAD moved mid-room** — the sister session landed **dial_51
+`fd84ae8e`** (Live-Literal Lemma attempt) and **cycle04 `172e2e98`**
+(instrument correction) while this room ran. **Finish HEAD `172e2e98`**
+(this record committed on top). **dial_51 DID land** (fd84ae8e); this
+room read dial_48/49/50 in full and dial_51/cycle04 at finish-check (see
+§7 caveat). Read first (all present):
 `papers/loop_settlement_dial_48.md`, `_49.md`, `_50.md`,
-`papers/tier3_loop_cycle01..03.md`, `papers/watson_tier3_import.md`,
-`papers/watson_tier3_floor_tails.md`, `papers/watson_tier3_degree_relocated.md`.
+`papers/tier3_loop_cycle01..04.md`, `papers/watson_tier3_import.md`,
+`papers/watson_tier3_floor_tails.md`,
+`papers/watson_tier3_degree_relocated.md`.
 
 DECIDES: run the user's **instrumented equidistant-candidate /
 ground-selection / δ-descent loop** on the depth-3 estimator space: (1)
@@ -248,6 +253,20 @@ order axis after ≥3 refinements (net shift 0 for rounds 3–6).
   measures the proxy gap (0.0222 vs 0.0108) exactly.
 - **WATSON-2.** Tail = c.g.f. = moment object; the four methods are all
   moment functionals at order r → the floor is the same object's.
+- **dial_51 / cycle04 (instrument correction) — SCOPING CAVEAT.** dial_51
+  (`fd84ae8e`) proves the dial_48/49 death families are **degenerate for
+  the literal/big split instrument** (every family all-big or all-literal,
+  none mixed), so cycle03's absence verdict was measured on a degenerate
+  instrument. This is a caveat about the **literal/big split** instrument
+  (Nag OP 8.2, exponent 3→3.5), **NOT** about the **moment/tail estimator**
+  instrument dial_52 tests: the death families are exactly the instrument
+  that **exercises** the moment object (dial_49/50 confirmed LP/Edgeworth/
+  Cramér floors on them; they are non-degenerate there — the floor is on
+  their shape, not on a vacuous regime). So dial_52's plateau is **scoped
+  to the moment/tail estimator axis**; it makes no claim about the
+  literal/big-split core, which cycle05 (`dial_53` + `WATSON-4`, thin
+  high-multiplicity f~4 OR-family) is now building. dial_52 and dial_53
+  test different instruments; neither subsumes the other.
 
 ## DOPPLER (breadth metrics)
 
@@ -303,6 +322,8 @@ skeleton** (no survivor). No P=NP/P!=NP claim. Tier B governs settlement.
   the running best point **per method over all grid points**; (4) first
   `dist_threshold_fix` had garbled index lines → rewritten; validation
   diff 0 confirms.
-- HEAD: start **`90cfb04c`** (`papers pathmap_verdict_strict`), no
-  movement. **dial_51 not landed** at finish-check. This room's committed
+- HEAD: start **`90cfb04c`** (`papers pathmap_verdict_strict`); **mid-room**
+  sister session landed **dial_51 `fd84ae8e`** + **cycle04 `172e2e98`**
+  (finish HEAD `172e2e98`, this record committed on top). dial_51 DID
+  land (contrary to the start-of-room expectation). This room's committed
   file: this record only (scripts uncommitted in temp).
