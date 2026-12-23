@@ -11502,6 +11502,142 @@ theorem colorFamilyC_good_count {n h : Nat}
     Finset.card_range _
   omega
 
+/-! ## Stage 52 (mint_19): scaled per-step runtime + refutation
+
+Per-step cost at `|P| = r` (mint_14 cost model):
+`∑_{x∉P} |Spec (insert x P)| · perEvalCost` with
+`|Spec (insert x P)| = 2^{n-r-1} ≤ 2^{n-r}`
+(`spec_univ_card_eq`, mint_15 proof equality form).
+Scaled bound DISCHARGED (`greedyStepCost_scaled_le`):
+`≤ (2h)·n²·2^{n-r}` for all `r ≤ k`.
+Uniform final-spec bound REFUTED
+(`not_uniform_perStep_finalSpec`): at `r = 0` the
+cost is `n·2^{n-1}·(2h)·n > (2h)·n²·2^{n-k}` whenever
+`k ≥ 2` — exact factor `2^{k-1}` over the final-spec
+form. `MintHypF3.runtime_rel` (per-step final-spec,
+all steps) is therefore REFUTED-as-uniform; it holds
+at the final step only (mint_17/18). Restated total
+form `runtime_rel2` (mint_16) stands. `MintHypF4`
+adds `runtime_rel_scaled` (scaled per-step form as
+field on `Hd.runtime` total bound
+`(2h)·n²·2^{n+1}`-shape via geometric sum mint_15). -/
+
+/-- DISCHARGED (spec count equality): `|Spec I| =
+2^{n-|I|}`. -/
+theorem spec_univ_card_eq {n : Nat} (I : Finset (Fin n)) :
+    (Finset.univ : Finset (Spec I)).card = 2 ^ (n - I.card) := by
+  have h1 : Fintype.card (Spec I) = 2 ^ (n - I.card) := by
+    simp only [Spec, Fintype.card_fun, Fintype.card_bool]
+    congr 1
+    rw [Fintype.card_subtype]
+    have hset : Finset.univ.filter (fun i : Fin n => i ∉ I) =
+        Finset.univ \ I := by
+      ext i
+      simp
+    rw [hset, Finset.card_sdiff]
+    simp
+  rw [Finset.card_univ, h1]
+
+/-- DISCHARGED (scaled per-step bound): greedy step
+at `|P| = r` costs `≤ (2h)·n²·2^{n-r}` in the
+spec-enumeration cost model. -/
+theorem greedyStepCost_scaled_le {n h : Nat}
+    (P : Finset (Fin n)) :
+    (∑ x ∈ Finset.univ \ P,
+      (Finset.univ : Finset (Spec (insert x P))).card *
+        perEvalCost h n) ≤
+      (2 * h) * n * n * 2 ^ (n - P.card) := by
+  calc (∑ x ∈ Finset.univ \ P,
+        (Finset.univ : Finset (Spec (insert x P))).card *
+          perEvalCost h n)
+      ≤ ∑ _x ∈ Finset.univ \ P,
+          (2 ^ (n - P.card) * perEvalCost h n) := by
+        apply Finset.sum_le_sum
+        intro x hx
+        rw [Finset.mem_sdiff] at hx
+        refine (Nat.mul_le_mul_right _
+          (spec_univ_card_le (insert x P))).trans ?_
+        have hcard : (insert x P).card = P.card + 1 :=
+          Finset.card_insert_of_notMem hx.2
+        have hle : n - (insert x P).card ≤ n - P.card := by
+          rw [hcard]
+          omega
+        exact Nat.mul_le_mul_right _
+          (Nat.pow_le_pow_right (by norm_num) hle)
+    _ = (Finset.univ \ P).card *
+          (2 ^ (n - P.card) * perEvalCost h n) := by
+        rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
+    _ ≤ n * (2 ^ (n - P.card) * perEvalCost h n) := by
+        have hcardle : (Finset.univ \ P).card ≤ n := by
+          have h1 := Finset.card_le_univ (Finset.univ \ P)
+          simpa using h1
+        exact Nat.mul_le_mul hcardle (Nat.le_refl _)
+    _ = (2 * h) * n * n * 2 ^ (n - P.card) := by
+        unfold perEvalCost
+        ring
+
+/-- DISCHARGED (refutation of uniform final-spec
+per-step bound): at `r = 0` the cost exceeds
+`(2h)·n²·2^{n-k}` by factor `2^{k-1}` (`k ≥ 2`). -/
+theorem not_uniform_perStep_finalSpec {n h k : Nat}
+    (hk : 2 ≤ k) (hkn : k ≤ n) (hh : 0 < h) (hn : 0 < n) :
+    ¬ (∀ (P : Finset (Fin n)), P.card < k →
+      (∑ x ∈ Finset.univ \ P,
+        (Finset.univ : Finset (Spec (insert x P))).card *
+          perEvalCost h n) ≤ (2 * h) * n * n * 2 ^ (n - k)) := by
+  intro hall
+  have h0 := hall ∅ (by simp only [Finset.card_empty]; omega)
+  have hLHS : (∑ x ∈ Finset.univ \ (∅ : Finset (Fin n)),
+        (Finset.univ : Finset (Spec (insert x ∅))).card *
+          perEvalCost h n) =
+      n * (2 ^ (n - 1) * perEvalCost h n) := by
+    have hterm : ∀ x : Fin n,
+        (Finset.univ : Finset (Spec (insert x ∅))).card *
+          perEvalCost h n =
+          2 ^ (n - 1) * perEvalCost h n := by
+      intro x
+      rw [spec_univ_card_eq]
+      congr 2
+    rw [Finset.sum_congr rfl (fun x _ => hterm x)]
+    simp [Finset.sum_const, nsmul_eq_mul, mul_comm]
+  rw [hLHS] at h0
+  have hlt : (2 : ℕ) ^ (n - k) < 2 ^ (n - 1) :=
+    Nat.pow_lt_pow_right (by norm_num) (by omega)
+  have hpos : 0 < (2 * h) * n * n := by positivity
+  have hle : n * (2 ^ (n - 1) * perEvalCost h n) ≤
+      (2 * h) * n * n * 2 ^ (n - k) := h0
+  unfold perEvalCost at hle
+  have hle2 : ((2 * h) * n * n) * 2 ^ (n - 1) ≤
+      ((2 * h) * n * n) * 2 ^ (n - k) := by
+    nlinarith [hle]
+  have hle3 : (2 : ℕ) ^ (n - 1) ≤ 2 ^ (n - k) :=
+    Nat.le_of_mul_le_mul_left hle2 hpos
+  omega
+
+/-- MintHypF4 bundle: MintHypF3 fields with
+`runtime_rel2` replaced by the scaled total form
+`runtime_rel_scaled` (geometric spec-halving total,
+mint_15/16 shapes). -/
+structure MintHypF4 where
+  ε : ℝ
+  hε0 : 0 < ε
+  hε1 : ε < 1
+  Hd : MintHypD
+  Hf : FastEstimateHyp
+  W0 : Nat
+  suppMin : Nat → Nat
+  hS : Hd.sizeBound = sizeBoundSeq ε
+  hk : Hd.partK = partKSeq ε
+  hB : Hd.boundB = boundBSeq ε
+  hm : suppMin = suppMinSeq
+  hW : ∀ {n h : Nat} (C : XorThrThr2 n h),
+    sizeOf C ≤ Hd.sizeBound n →
+    ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+    ∀ j, BoundedWeight W0 (D.hidden j)
+  runtime_rel_scaled : ∀ {n h : Nat} (C : XorThrThr2 n h),
+    sizeOf C ≤ Hd.sizeBound n →
+    Hd.runtime n ≤ (2 * h) * n * n * 2 ^ (n + 1)
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
