@@ -477,3 +477,37 @@ Updated N2.B open terms: 3 -> 4 named
 `Thm52LowDegreeFamilySpec`). Both remaining paper-strength terms are the
 paper's OWN engine lemmas (Alman-Williams list approximation;
 random-restriction coverage). No P=NP/P!=NP claim.
+
+---
+
+## ADDENDUM 2026-12-23 (mint_24): N2.B.4-B.5 MODELLING GAPS fixed
+
+`papers/loop_frontierb3b_mint_24.md` fixes the TWO MODELLING GAPS mint_22 named
+in prose (unbounded `Int` weights; spec-only `achoice` typing). Kernel receipt:
+main rebuilt via the serialized slot, `MAIN_EXIT=0`, trio axioms, 0 sorryAx
+(Lean 643ad8e9).
+
+- **Gap 1 (unbounded `Int` weights) FIXED.** New named field
+  `BoundedWeightCircuit C W` (both XOR sides' hidden gates satisfy the in-repo
+  `BoundedWeight W`), and the paper-faithful statements
+  `MissingLemma_Thm45AvgCoverageBounded (ε)` (the coverage bound carried UNDER
+  the bounded-weight hypothesis — now EXPRESSIBLE) and
+  `MissingLemma_Thm45PartitionSelectionBounded (ε)`. Reductions DISCHARGED:
+  `thm45_of_avgCoverageBounded` (Markov, `W` passes through) and
+  `thm45AvgCoverageBounded_of_unbounded` (mint_22's unbounded statement implies
+  the bounded one). The repo's own EO/Sperner machinery (mint_07/mint_08) is
+  exactly the bounded instance.
+- **Gap 2 (spec-only `achoice` typing) FIXED.** New named type
+  `SpecOnlyChoice n Rr Aa := (I) → Spec I → Fin Rr → Fin Aa`; well-formedness
+  witness `specOnlyChoice_val_lt`; the Thm 5.2 engine is restated with the
+  first-class spec-only typing as
+  `MissingLemma_AlmanWilliamsLowDegListSpecOnly (ε)`, with
+  `almanWilliamsSpecOnly_iff : MissingLemma_AlmanWilliamsLowDegList ε ↔
+  MissingLemma_AlmanWilliamsLowDegListSpecOnly ε` DISCHARGED by `Iff.rfl`
+  (definitional).
+- N2.B.6 `dial_46`: O (unchanged, NOT landed).
+
+Updated N2.B open terms: 4 -> 4 named, MODEL-CORRECTED. The two engines
+(`MissingLemma_AlmanWilliamsLowDegListSpecOnly`, `MissingLemma_Thm45AvgCoverageBounded`)
+are now well-formed statements (defs typecheck); the reduce-loop is CAPPED (not
+reduced further). No engine is claimed proved. No P=NP/P!=NP claim.
