@@ -6266,6 +6266,422 @@ theorem no_saving_of_choice_exponent_ge {n t u : Nat}
     (2 : ℕ) ^ n ≤ 2 ^ (n - t + u) :=
   Nat.pow_le_pow_right (by norm_num) (by omega)
 
+/-! ## Stage 28 (mint_11): hypergeometric moment tail
+
+Exact hypergeometric counting replaces mint_10's Markov
+packaged condition. For `T = suppAll g`, `s = |T|`:
+`∑_{|I|=k} C(|T∩I|, t) = C(s,t)·C(n-t, k-t)` (double count
+over `t`-subsets `U ⊆ T`, `U ⊆ I`), and Markov on the
+`t`-th binomial moment gives, for `j0 ≤ s`, `t ≤ j0`:
+
+`#{I : |T∩I| ≥ j0} · ((n-t+1)(j0-t+1))^t ≤ C(n,k)·(s·k)^t`
+
+(cross-multiplied Nat form via `Nat.choose_mul` and
+descFactorial bounds — no division). Union over `2h`
+gates (`exists_partition_support_ge_hyper`) under the
+packaged moment condition
+`(2h)·(s_g·k)^t < ((n-t+1)(j0_g-t+1))^t`, `j0_g = s_g-m0+1`.
+Paper-parameter reading (loop record): the condition is
+a margin condition `s_g - m0 ≳ s_g·k/n + t`; with
+`s_g ~ n/2`, `t ~ k/8` it holds with ratio `~4/5` and
+`(5/4)^t` eventually beats `2h ~ n^{2.5}` — but gates
+with `s_g ≤ m0` (e.g. coordinate gates) have tail `= 1`:
+exact obstruction, unchanged. This is Thm 4.5's
+selection content (existence by counting); searching
+for `I` at Thm 4.5 runtime is not modelled (see
+MintHypF doc). -/
+
+/-- DISCHARGED (counting): `k`-sets containing a fixed
+`t`-set `U` number `C(n-t, k-t)`. -/
+theorem card_powersetCard_filter_subset {n : Nat}
+    (U : Finset (Fin n)) {k t : Nat} (hU : U.card = t)
+    (htk : t ≤ k) :
+    ((Finset.powersetCard k Finset.univ).filter
+      (fun I => U ⊆ I)).card = (n - t).choose (k - t) := by
+  have hbij : ((Finset.powersetCard k Finset.univ).filter
+        (fun I => U ⊆ I)).card =
+      (Finset.powersetCard (k - t) (Finset.univ \ U)).card := by
+    apply Finset.card_bij (fun I _ => I \ U)
+    · intro I hI
+      rw [Finset.mem_filter, Finset.mem_powersetCard] at hI
+      rw [Finset.mem_powersetCard]
+      refine ⟨?_, ?_⟩
+      · intro x hx
+        rw [Finset.mem_sdiff] at hx ⊢
+        exact ⟨Finset.mem_univ x, hx.2⟩
+      · rw [Finset.card_sdiff, Finset.inter_eq_left.mpr hI.2, hI.1.2, hU]
+    · intro I hI J hJ hEq
+      rw [Finset.mem_filter] at hI hJ
+      have eI : I \ U ∪ U = I := Finset.sdiff_union_of_subset hI.2
+      have eJ : J \ U ∪ U = J := Finset.sdiff_union_of_subset hJ.2
+      rw [← eI, ← eJ, hEq]
+    · intro V hV
+      rw [Finset.mem_powersetCard] at hV
+      have hdisj : Disjoint V U := by
+        rw [Finset.disjoint_left]
+        intro x hxV hxU
+        have hx := hV.1 hxV
+        rw [Finset.mem_sdiff] at hx
+        exact hx.2 hxU
+      refine ⟨V ∪ U, ?_, ?_⟩
+      · rw [Finset.mem_filter, Finset.mem_powersetCard]
+        refine ⟨⟨Finset.subset_univ _, ?_⟩, Finset.subset_union_right⟩
+        rw [Finset.card_union_of_disjoint hdisj, hV.2, hU,
+          Nat.sub_add_cancel htk]
+      · ext x
+        simp only [Finset.mem_sdiff, Finset.mem_union]
+        constructor
+        · rintro ⟨hx | hx, hxU⟩
+          · exact hx
+          · exact (hxU hx).elim
+        · intro hx
+          exact ⟨Or.inl hx, Finset.disjoint_left.mp hdisj hx⟩
+  rw [hbij, Finset.card_powersetCard]
+  have hc : (Finset.univ \ U).card = n - t := by
+    rw [Finset.card_sdiff,
+      Finset.inter_eq_left.mpr (Finset.subset_univ U), hU]
+    simp
+  rw [hc]
+
+/-- DISCHARGED (hypergeometric moment identity):
+`∑_{|I|=k} C(|T∩I|, t) = C(|T|,t)·C(n-t, k-t)`. -/
+theorem sum_choose_card_inter_powersetCard {n : Nat}
+    (T : Finset (Fin n)) {k t : Nat} (htk : t ≤ k) :
+    (∑ I ∈ Finset.powersetCard k Finset.univ,
+      (T ∩ I).card.choose t) =
+      T.card.choose t * (n - t).choose (k - t) := by
+  have h1 : ∀ I : Finset (Fin n), (T ∩ I).card.choose t =
+      ∑ U ∈ Finset.powersetCard t T,
+        (if U ⊆ I then (1 : Nat) else 0) := by
+    intro I
+    have hset : Finset.powersetCard t (T ∩ I) =
+        (Finset.powersetCard t T).filter (fun U => U ⊆ I) := by
+      ext U
+      simp only [Finset.mem_powersetCard, Finset.mem_filter]
+      constructor
+      · rintro ⟨hsub, hcard⟩
+        exact ⟨⟨Finset.Subset.trans hsub
+          Finset.inter_subset_left, hcard⟩,
+          Finset.Subset.trans hsub Finset.inter_subset_right⟩
+      · rintro ⟨⟨hsubT, hcard⟩, hsubI⟩
+        exact ⟨Finset.subset_inter hsubT hsubI, hcard⟩
+    calc (T ∩ I).card.choose t
+        = (Finset.powersetCard t (T ∩ I)).card := by
+          rw [Finset.card_powersetCard]
+      _ = ∑ U ∈ Finset.powersetCard t T,
+            (if U ⊆ I then (1 : Nat) else 0) := by
+          rw [hset, Finset.card_filter]
+  rw [Finset.sum_congr rfl (fun I _ => h1 I), Finset.sum_comm]
+  calc (∑ U ∈ Finset.powersetCard t T,
+        ∑ I ∈ Finset.powersetCard k Finset.univ,
+          (if U ⊆ I then (1 : Nat) else 0))
+      = ∑ _U ∈ Finset.powersetCard t T,
+          (n - t).choose (k - t) := by
+        apply Finset.sum_congr rfl
+        intro U hU
+        rw [Finset.mem_powersetCard] at hU
+        rw [← Finset.card_filter]
+        exact card_powersetCard_filter_subset U hU.2 htk
+    _ = T.card.choose t * (n - t).choose (k - t) := by
+        rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id,
+          Finset.card_powersetCard]
+
+/-- DISCHARGED: `(m-t+1)^t ≤ m.descFactorial t` for
+`t ≤ m`. -/
+theorem pow_le_descFactorial_self : ∀ {m t : Nat}, t ≤ m →
+    (m - t + 1) ^ t ≤ m.descFactorial t := by
+  intro m t
+  induction t with
+  | zero => intro; simp
+  | succ t ih =>
+    intro ht
+    have ht' : t ≤ m := le_trans (Nat.le_succ t) ht
+    have e1 : m - (t + 1) + 1 = m - t := by omega
+    rw [e1, Nat.descFactorial_succ, pow_succ']
+    exact Nat.mul_le_mul_left _
+      ((Nat.pow_le_pow_left (by omega) t).trans (ih ht'))
+
+/-- DISCHARGED: `m.descFactorial t ≤ m^t`. -/
+theorem descFactorial_le_pow_self : ∀ {m t : Nat},
+    m.descFactorial t ≤ m ^ t := by
+  intro m t
+  induction t with
+  | zero => simp
+  | succ t ih =>
+    rw [Nat.descFactorial_succ, pow_succ']
+    exact Nat.mul_le_mul (Nat.sub_le m t) ih
+
+/-- DISCHARGED (hypergeometric moment tail, product
+form): `#{I : |T∩I| ≥ j0} · ((n-t+1)(j0-t+1))^t ≤
+C(n,k)·(|T|·k)^t`. -/
+theorem card_bad_support_le_moment {n : Nat}
+    (T : Finset (Fin n)) {k t j0 : Nat}
+    (htk : t ≤ k) (htj : t ≤ j0) (hj0 : j0 ≤ T.card)
+    (hkn : k ≤ n) :
+    ((Finset.powersetCard k Finset.univ).filter
+      (fun I => j0 ≤ (T ∩ I).card)).card *
+        (((n - t + 1) * (j0 - t + 1)) ^ t) ≤
+      n.choose k * ((T.card * k) ^ t) := by
+  have hmarkov : ((Finset.powersetCard k Finset.univ).filter
+        (fun I => j0 ≤ (T ∩ I).card)).card * j0.choose t ≤
+      T.card.choose t * (n - t).choose (k - t) := by
+    calc ((Finset.powersetCard k Finset.univ).filter
+            (fun I => j0 ≤ (T ∩ I).card)).card * j0.choose t
+        = ∑ _I ∈ (Finset.powersetCard k Finset.univ).filter
+            (fun I => j0 ≤ (T ∩ I).card), j0.choose t := by
+          simp [Finset.sum_const, nsmul_eq_mul]
+      _ ≤ ∑ I ∈ (Finset.powersetCard k Finset.univ).filter
+            (fun I => j0 ≤ (T ∩ I).card), (T ∩ I).card.choose t :=
+          Finset.sum_le_sum (fun I hI =>
+            Nat.choose_le_choose t
+              (Finset.mem_filter.mp hI).2)
+      _ ≤ ∑ I ∈ Finset.powersetCard k Finset.univ,
+            (T ∩ I).card.choose t :=
+          Finset.sum_le_sum_of_subset_of_nonneg
+            (Finset.filter_subset _ _)
+            (fun I _ _ => Nat.zero_le _)
+      _ = T.card.choose t * (n - t).choose (k - t) :=
+          sum_choose_card_inter_powersetCard T htk
+  have hfact : ∀ m : Nat, Nat.factorial t * m.choose t ≤ m ^ t := by
+    intro m
+    rw [← Nat.descFactorial_eq_factorial_mul_choose]
+    exact descFactorial_le_pow_self
+  have hnk : t ≤ n := le_trans htk hkn
+  have hid : n.choose t * (n - t).choose (k - t) =
+      n.choose k * k.choose t := (Nat.choose_mul htk).symm
+  have hkey : ((Finset.powersetCard k Finset.univ).filter
+        (fun I => j0 ≤ (T ∩ I).card)).card *
+        (Nat.factorial t * j0.choose t) * (Nat.factorial t * n.choose t) ≤
+      n.choose k * ((T.card * k) ^ t) := by
+    calc ((Finset.powersetCard k Finset.univ).filter
+            (fun I => j0 ≤ (T ∩ I).card)).card *
+          (Nat.factorial t * j0.choose t) * (Nat.factorial t * n.choose t)
+        = (Nat.factorial t * (((Finset.powersetCard k Finset.univ).filter
+            (fun I => j0 ≤ (T ∩ I).card)).card *
+            j0.choose t)) * (Nat.factorial t * n.choose t) := by ring
+      _ ≤ (Nat.factorial t * (T.card.choose t * (n - t).choose (k - t))) *
+            (Nat.factorial t * n.choose t) :=
+          Nat.mul_le_mul_right _
+            (Nat.mul_le_mul_left _ hmarkov)
+      _ = (Nat.factorial t * T.card.choose t) *
+            (Nat.factorial t * (n.choose t * (n - t).choose (k - t))) := by
+          ring
+      _ = (Nat.factorial t * T.card.choose t) *
+            (Nat.factorial t * (n.choose k * k.choose t)) := by rw [hid]
+      _ = ((Nat.factorial t * T.card.choose t) * (Nat.factorial t * k.choose t)) *
+            n.choose k := by ring
+      _ ≤ (T.card ^ t * k ^ t) * n.choose k :=
+          Nat.mul_le_mul_right _
+            (Nat.mul_le_mul (hfact T.card) (hfact k))
+      _ = n.choose k * ((T.card * k) ^ t) := by
+          rw [mul_pow]; ring
+  have hn1 : (n - t + 1) ^ t ≤ Nat.factorial t * n.choose t := by
+    rw [← Nat.descFactorial_eq_factorial_mul_choose]
+    exact pow_le_descFactorial_self hnk
+  have hj1 : (j0 - t + 1) ^ t ≤ Nat.factorial t * j0.choose t := by
+    rw [← Nat.descFactorial_eq_factorial_mul_choose]
+    exact pow_le_descFactorial_self htj
+  calc ((Finset.powersetCard k Finset.univ).filter
+          (fun I => j0 ≤ (T ∩ I).card)).card *
+        (((n - t + 1) * (j0 - t + 1)) ^ t)
+      = ((Finset.powersetCard k Finset.univ).filter
+          (fun I => j0 ≤ (T ∩ I).card)).card *
+          ((n - t + 1) ^ t * (j0 - t + 1) ^ t) := by rw [mul_pow]
+    _ ≤ ((Finset.powersetCard k Finset.univ).filter
+          (fun I => j0 ≤ (T ∩ I).card)).card *
+          ((Nat.factorial t * n.choose t) * (Nat.factorial t * j0.choose t)) :=
+        Nat.mul_le_mul_left _ (Nat.mul_le_mul hn1 hj1)
+    _ = ((Finset.powersetCard k Finset.univ).filter
+          (fun I => j0 ≤ (T ∩ I).card)).card *
+          (Nat.factorial t * j0.choose t) * (Nat.factorial t * n.choose t) := by ring
+    _ ≤ n.choose k * ((T.card * k) ^ t) := hkey
+
+/-- DISCHARGED (hypergeometric union, packaged
+condition): under the per-gate moment packaged
+condition, some `k`-partition has outside support
+`≥ m0` at every hidden gate. At paper parameters the
+packaged condition is the margin condition discussed
+in the section doc; gates with `s_g ≤ m0` violate it
+(tail `= 1`, exact obstruction). -/
+theorem exists_partition_support_ge_hyper {n h : Nat}
+    (C : XorThrThr2 n h) {k m0 t : Nat}
+    (hk : 0 < k) (hkn : k ≤ n) (hm0 : 0 < m0) (htk : t ≤ k)
+    (hpack : ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+      ∀ j, m0 ≤ (suppAll (D.hidden j)).card ∧
+        t ≤ (suppAll (D.hidden j)).card - m0 + 1 ∧
+        (2 * h) * (((suppAll (D.hidden j)).card * k) ^ t) <
+          (((n - t + 1) *
+            (((suppAll (D.hidden j)).card - m0 + 1) - t + 1)) ^ t)) :
+    ∃ I : Finset (Fin n), I.card = k ∧
+      ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+        ∀ j, m0 ≤ (suppOutside (D.hidden j) I).card := by
+  by_cases hh : h = 0
+  · subst hh
+    have hne : (Finset.powersetCard k
+        (Finset.univ : Finset (Fin n))).Nonempty := by
+      rw [← Finset.card_pos, Finset.card_powersetCard]
+      simp only [Finset.card_univ, Fintype.card_fin]
+      exact Nat.choose_pos hkn
+    obtain ⟨I, hI⟩ := hne
+    exact ⟨I, (Finset.mem_powersetCard.mp hI).2,
+      fun D _ j => Fin.elim0 j⟩
+  · have hh0 : 0 < h := Nat.pos_of_ne_zero hh
+    have hgatebound : ∀ (D : ThrThr2 n h),
+        D = C.left ∨ D = C.right → ∀ j,
+        (((Finset.powersetCard k Finset.univ).filter
+          (fun I => (suppOutside (D.hidden j) I).card < m0)).card *
+          (2 * h) < n.choose k) := by
+      intro D hD j
+      by_cases hbad0 : ((Finset.powersetCard k Finset.univ).filter
+          (fun I => (suppOutside (D.hidden j) I).card <
+            m0)).card = 0
+      · rw [hbad0]
+        simpa using Nat.choose_pos hkn
+      have hbadpos : 0 < ((Finset.powersetCard k Finset.univ).filter
+          (fun I => (suppOutside (D.hidden j) I).card <
+            m0)).card := Nat.pos_of_ne_zero hbad0
+      obtain ⟨hm0s, htj, hlt⟩ := hpack D hD j
+      set g := D.hidden j with hgdef
+      set s := (suppAll g).card with hsdef
+      set j0 := s - m0 + 1 with hj0def
+      have hbadEq : ((Finset.powersetCard k Finset.univ).filter
+            (fun I => (suppOutside g I).card < m0)) =
+          ((Finset.powersetCard k Finset.univ).filter
+            (fun I => j0 ≤ ((suppAll g) ∩ I).card)) := by
+        apply Finset.filter_congr
+        intro I _
+        have heq := suppOutsideCount_eq g I
+        have hle : ((suppAll g) ∩ I).card ≤ s :=
+          Finset.card_le_card Finset.inter_subset_left
+        constructor <;> intro hbad <;> omega
+      have hmoment := card_bad_support_le_moment (suppAll g)
+        htk htj (show j0 ≤ (suppAll g).card by omega) hkn
+      rw [← hbadEq] at hmoment
+      have hpos : 0 < (s * k) ^ t := by
+        apply Nat.pow_pos
+        have hs1 : 0 < s := by omega
+        exact Nat.mul_pos hs1 hk
+      have hmul : (((Finset.powersetCard k Finset.univ).filter
+            (fun I => (suppOutside g I).card < m0)).card *
+            (2 * h)) * ((s * k) ^ t) <
+          (n.choose k) * ((s * k) ^ t) := by
+        calc (((Finset.powersetCard k Finset.univ).filter
+                (fun I => (suppOutside g I).card < m0)).card *
+              (2 * h)) * ((s * k) ^ t)
+            = ((Finset.powersetCard k Finset.univ).filter
+                (fun I => (suppOutside g I).card < m0)).card *
+              ((2 * h) * ((s * k) ^ t)) := by ring
+          _ < ((Finset.powersetCard k Finset.univ).filter
+                (fun I => (suppOutside g I).card < m0)).card *
+              (((n - t + 1) * (j0 - t + 1)) ^ t) :=
+              mul_lt_mul_of_pos_left hlt hbadpos
+          _ ≤ n.choose k * ((s * k) ^ t) := hmoment
+      exact Nat.lt_of_mul_lt_mul_right hmul
+    set BadL : Fin h → Finset (Finset (Fin n)) := fun j =>
+      (Finset.powersetCard k Finset.univ).filter
+        (fun I => (suppOutside (C.left.hidden j) I).card < m0)
+      with hBadLdef
+    set BadR : Fin h → Finset (Finset (Fin n)) := fun j =>
+      (Finset.powersetCard k Finset.univ).filter
+        (fun I => (suppOutside (C.right.hidden j) I).card < m0)
+      with hBadRdef
+    set U : Finset (Finset (Fin n)) :=
+      (Finset.univ.biUnion BadL) ∪ (Finset.univ.biUnion BadR)
+      with hUdef
+    have hsumL : (∑ j, (BadL j).card) * (2 * h) <
+        h * n.choose k := by
+      have h1 : (∑ j, (BadL j).card * (2 * h)) <
+          ∑ _j : Fin h, n.choose k :=
+        Finset.sum_lt_sum_of_nonempty ⟨⟨0, hh0⟩, Finset.mem_univ _⟩
+          (fun j _ => hgatebound C.left (Or.inl rfl) j)
+      rw [← Finset.sum_mul] at h1
+      refine h1.trans_eq ?_
+      simp [Finset.sum_const, nsmul_eq_mul]
+    have hsumR : (∑ j, (BadR j).card) * (2 * h) <
+        h * n.choose k := by
+      have h1 : (∑ j, (BadR j).card * (2 * h)) <
+          ∑ _j : Fin h, n.choose k :=
+        Finset.sum_lt_sum_of_nonempty ⟨⟨0, hh0⟩, Finset.mem_univ _⟩
+          (fun j _ => hgatebound C.right (Or.inr rfl) j)
+      rw [← Finset.sum_mul] at h1
+      refine h1.trans_eq ?_
+      simp [Finset.sum_const, nsmul_eq_mul]
+    have hUbound : U.card < n.choose k := by
+      have hUle : U.card ≤ (∑ j, (BadL j).card) +
+          (∑ j, (BadR j).card) :=
+        (Finset.card_union_le _ _).trans
+          (Nat.add_le_add Finset.card_biUnion_le
+            Finset.card_biUnion_le)
+      have hmul : ((∑ j, (BadL j).card) +
+            (∑ j, (BadR j).card)) * (2 * h) <
+          n.choose k * (2 * h) := by
+        rw [Nat.add_mul]
+        have h := Nat.add_lt_add hsumL hsumR
+        refine h.trans_eq ?_
+        ring
+      have hlt : (∑ j, (BadL j).card) +
+            (∑ j, (BadR j).card) < n.choose k :=
+        Nat.lt_of_mul_lt_mul_right hmul
+      omega
+    have hcardpow : (Finset.powersetCard k
+        (Finset.univ : Finset (Fin n))).card = n.choose k := by
+      rw [Finset.card_powersetCard]
+      simp
+    have hex : ∃ I ∈ Finset.powersetCard k Finset.univ,
+        I ∉ U := by
+      by_contra hnone
+      push_neg at hnone
+      have hle := Finset.card_le_card hnone
+      rw [hcardpow] at hle
+      omega
+    obtain ⟨I, hImem, hInot⟩ := hex
+    have hkI : I.card = k := (Finset.mem_powersetCard.mp hImem).2
+    refine ⟨I, hkI, ?_⟩
+    intro D hD j
+    by_contra hbad
+    push_neg at hbad
+    apply hInot
+    rw [hUdef, Finset.mem_union]
+    rcases hD with rfl | rfl
+    · left
+      rw [Finset.mem_biUnion]
+      exact ⟨j, Finset.mem_univ j, by
+        rw [hBadLdef]
+        exact Finset.mem_filter.mpr ⟨hImem, hbad⟩⟩
+    · right
+      rw [Finset.mem_biUnion]
+      exact ⟨j, Finset.mem_univ j, by
+        rw [hBadRdef]
+        exact Finset.mem_filter.mpr ⟨hImem, hbad⟩⟩
+
+/-- DISCHARGED (hypergeometric `𝒥` form): under the
+packaged moment condition, the good-support family is
+nonempty (singleton form) and `hsupp|𝒥` holds. -/
+theorem exists_J_hsupp_of_hyperpack {n h : Nat}
+    (C : XorThrThr2 n h) {k m0 t : Nat}
+    (hk : 0 < k) (hkn : k ≤ n) (hm0 : 0 < m0) (htk : t ≤ k)
+    (hpack : ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+      ∀ j, m0 ≤ (suppAll (D.hidden j)).card ∧
+        t ≤ (suppAll (D.hidden j)).card - m0 + 1 ∧
+        (2 * h) * (((suppAll (D.hidden j)).card * k) ^ t) <
+          (((n - t + 1) *
+            (((suppAll (D.hidden j)).card - m0 + 1) - t + 1)) ^ t)) :
+    ∃ 𝒥 : Finset (Finset (Fin n)),
+      𝒥 ⊆ Finset.powersetCard k Finset.univ ∧ 𝒥.Nonempty ∧
+      ∀ I ∈ 𝒥, ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+        ∀ j, m0 ≤ (suppOutside (D.hidden j) I).card := by
+  obtain ⟨I, hkI, hgood⟩ :=
+    exists_partition_support_ge_hyper C hk hkn hm0 htk hpack
+  refine ⟨{I}, ?_, Finset.singleton_nonempty I, ?_⟩
+  · intro x hx
+    rw [Finset.mem_singleton] at hx
+    rw [hx, Finset.mem_powersetCard]
+    exact ⟨Finset.subset_univ _, hkI⟩
+  · intro x hx D hD j
+    rw [Finset.mem_singleton] at hx
+    rw [hx]
+    exact hgood D hD j
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
