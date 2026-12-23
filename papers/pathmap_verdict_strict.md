@@ -679,3 +679,29 @@ Updated N2.B open terms: 4 -> 4 named, model-corrected (`MissingLemma_AlmanWilli
 `dial_46`), with mint_25's literal-`√m` `1hotSUM` field CLOSED (refuted) and
 both `razborovSmolensky_OR` and the bounded-output-weight `1hotSUM → Pointwise`
 link DISCHARGED. No P=NP/P!=NP claim.
+
+---
+
+## ADDENDUM 2026-12-23 (mint_28): Tier B conditional assembly + transfer landed
+
+`papers/loop_frontierb3b_mint_28.md` records the conditional assembly.
+
+Kernel receipt: `lean/FrontierB3bMint28.lean` built via wrapper `powershell -ExecutionPolicy Bypass -File C:\Users\Admin\Desktop\decode\lean-build-slot.ps1 -Mode Run -Owner mint-28 -Command "cd lean; lake env lean -R . FrontierB3bMint28.lean"` with `FrontierB3bMint27.olean` built first. EXIT=0, 0 sorryAx, trio axioms `[propext, Classical.choice, Quot.sound]`.
+
+Assembly:
+* Conditional depth-2 THR∘THR CAPP algorithm `CAPP_ThrThr_depth2_of_engines` stated with hypotheses exactly:
+  * `MissingLemma_AlmanWilliams1hotSUMPointwiseTilde γ`
+  * `MissingLemma_LTFWeightIndepRestriction`
+* Bounded-weight Thm 4.5 used unconditionally via Mint26 discharged universal-W0 theorems.
+* Transfer `transfer_ThrThr_to_frontier` maps conditional CAPP to frontier-link statement for depth-2 circuits, keeping conditional nature explicit.
+* Any sub-step requiring uncited external theorem isolated as named field: `MissingLemma_AlmanWilliamsPointwise_unbounded` for unbounded output weights.
+
+Verdict: CONDITIONAL ASSEMBLY LANDED / PARTIAL with named remaining fields.
+
+Updated Tier B open-field list:
+* `MissingLemma_AlmanWilliams1hotSUMPointwiseTilde γ` — cited, capped
+* `MissingLemma_AlmanWilliamsPointwise` — unbounded output weights, named
+* `MissingLemma_LTFWeightIndepRestriction` — cited, capped
+* `dial_46` pipeline — open
+
+No P=NP/P!=NP claim.
