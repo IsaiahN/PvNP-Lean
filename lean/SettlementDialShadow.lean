@@ -5266,6 +5266,94 @@ theorem kernIndep_fl2131_det :
     matMulZ kernSub_fl2131_detZ adjKernSub_fl2131_detZ = [[4, 0, 0], [0, 4, 0], [0, 0, 4]] := by
   decide
 
+/-! ## 45. loop_39: degree-2 border multiplicity projections
+for det3/perm3 tensors (kernel certificates)
+
+Border multiplicity at degree 2 (paper §1): for
+`T in (C^3)^{⊗3}`, `mult_T(lambda,mu,nu)` is the multiplicity
+of `S_lambda(C^3) ⊗ S_mu(C^3) ⊗ S_nu(C^3)` in the degree-2
+piece of the coordinate ring of the `GL_3^3` orbit closure,
+equivalently in the dual orbit span in `Sym^2((C^3)^{⊗3})`.
+At degree 2 the Cauchy decomposition is multiplicity-free
+with even parity of `(1,1)` legs only, so each multiplicity
+is 0 or 1, and it is 1 iff the leg-symmetrizer projection
+of `T ⊗ T` (below) is nonzero. All four even-parity
+projections are nonzero for BOTH tensors (DISCHARGED):
+degree-2 multiplicities are EQUAL. The triple-antisym
+projection vanishes for both (DISCHARGED), as parity
+requires. Degree 1: both tensors nonzero (DISCHARGED
+coordinate), orbit spans by irreducibility (dial_34 analog
+at GL_3^3 level, paper §1). -/
+
+/-- Leg-symmetrizer projection coordinate of `T ⊗ T`:
+flags select symmetric `(2)` / antisymmetric `(1,1)` per
+leg; sum over the 8 leg-swap choices with sign
+`(-1)^{#antisym legs swapped}`. -/
+def projCoord (T : Fin 3 → Fin 3 → Fin 3 → ℤ)
+    (fa fb fc : Bool) (i j k i' j' k' : Fin 3) : ℤ :=
+  let term := fun (x y z : Bool) =>
+    (if fa && x then -1 else 1) * (if fb && y then -1 else 1) *
+    (if fc && z then -1 else 1) *
+    T (if x then i' else i) (if y then j' else j) (if z then k' else k) *
+    T (if x then i else i') (if y then j else j') (if z then k else k')
+  term false false false + term true false false +
+  term false true false + term false false true +
+  term true true false + term true false true +
+  term false true true + term true true true
+
+theorem projCoord_det_222 :
+    projCoord tensorDet3 false false false 0 0 1 1 2 2 = 2 := by
+  decide
+
+theorem projCoord_det_112 :
+    projCoord tensorDet3 true true false 0 0 1 1 2 2 = -2 := by
+  decide
+
+theorem projCoord_det_121 :
+    projCoord tensorDet3 true false true 0 0 1 1 2 2 = 2 := by
+  decide
+
+theorem projCoord_det_211 :
+    projCoord tensorDet3 false true true 0 0 1 1 2 2 = -2 := by
+  decide
+
+theorem projCoord_perm_222 :
+    projCoord tensorPerm3 false false false 0 0 1 1 2 2 = 2 := by
+  decide
+
+theorem projCoord_perm_112 :
+    projCoord tensorPerm3 true true false 0 0 1 1 2 2 = -2 := by
+  decide
+
+theorem projCoord_perm_121 :
+    projCoord tensorPerm3 true false true 0 0 1 1 2 2 = 2 := by
+  decide
+
+theorem projCoord_perm_211 :
+    projCoord tensorPerm3 false true true 0 0 1 1 2 2 = -2 := by
+  decide
+
+/-- Triple-antisym projection of det3⊗det3 vanishes
+(DISCHARGED on all 729 coordinates). -/
+theorem projCoord_det_111_zero :
+    ∀ i j k i' j' k' : Fin 3,
+      projCoord tensorDet3 true true true i j k i' j' k' = 0 := by
+  decide
+
+/-- Triple-antisym projection of perm3⊗perm3 vanishes
+(DISCHARGED on all 729 coordinates). -/
+theorem projCoord_perm_111_zero :
+    ∀ i j k i' j' k' : Fin 3,
+      projCoord tensorPerm3 true true true i j k i' j' k' = 0 := by
+  decide
+
+/-- Degree-1 nonvanishing: both tensors have a `1`
+coordinate (DISCHARGED) — orbit spans are full by
+`GL_3^3`-irreducibility of `(C^3)^{⊗3}` (paper §1). -/
+theorem tensor_coord_one :
+    tensorDet3 0 1 2 = 1 ∧ tensorPerm3 0 1 2 = 1 := by
+  decide
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -5459,6 +5547,17 @@ theorem kernIndep_fl2131_det :
 #print axioms kern_fl2131_det_1
 #print axioms kern_fl2131_det_2
 #print axioms kernIndep_fl2131_det
+#print axioms projCoord_det_222
+#print axioms projCoord_det_112
+#print axioms projCoord_det_121
+#print axioms projCoord_det_211
+#print axioms projCoord_perm_222
+#print axioms projCoord_perm_112
+#print axioms projCoord_perm_121
+#print axioms projCoord_perm_211
+#print axioms projCoord_det_111_zero
+#print axioms projCoord_perm_111_zero
+#print axioms tensor_coord_one
 #print axioms hashingEstimator_conditional
 #print axioms easyWitness_accurate_conditional
 #print axioms easyWitnessGeneral_conditional
