@@ -794,6 +794,235 @@ theorem accMaj_prog_instance_final {CircD : Nat → Type}
   ⟨hsize, hsteps, hconsumed,
     sepAccMaj_of_estimator htransfer htierC.estimator, htm⟩
 
+/-! ## 9. loop_03: independent-children ACC0[MAJ] (generalised
+restricted class) and the correlated-DP failing field
+
+Rescope from §8: disjoint supports are sufficient but not
+necessary for the distribution DP. The exact requirement is
+mutual independence of the children of every gate. The class
+below is ACC0[MAJ]-indep (depth `> 2`, size `≤ n^c`, children
+mutually independent at every gate), MILESTONE-ONLY, not TC0 and
+not general ACC0[MAJ]. The paper records the computed family
+(shared-block majority, `m = 101`) on which the unguarded
+correlated DP field below fails by the exact term `0.311880`
+(limit `5/16`); that field is therefore named-and-refused
+off-class, and the `indep` guard is load-bearing. -/
+
+/-- Generalised restricted separation shape (loop_03):
+not every language in the NEXP-class predicate is in the
+independent-children ACC0[MAJ] predicate. Milestone-only. -/
+def SepAccMajGen (Lang : Type) (memNEXP : Lang → Prop)
+    (memAccMajGen : Lang → Prop) : Prop :=
+  ¬ ∀ L : Lang, memNEXP L → memAccMajGen L
+
+/-- Independent-children estimator bundle (named, NOT inhabited
+in Lean): the §8 components under the mutual-independence guard
+`indep` in place of disjointness. Accuracy (the DP convolution
+field) is asserted only on `indep`-satisfying circuits. -/
+structure AccMajGenEstimatorHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (indep : ∀ d, CircD d → Prop) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate_indep : ∀ (d c : Nat) (C : CircD d), indep d C →
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection: independent-children accuracy. -/
+theorem accMajGenEstimator_accurate_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {indep : ∀ d, CircD d → Prop}
+    (H : AccMajGenEstimatorHyp CircD inputLen size acceptProb indep)
+    (d c : Nat) (C : CircD d) (hind : indep d C)
+    (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate_indep d c C hind hC
+
+/-- An independent-children estimator restricts to the disjoint
+bundle of §8 under any pointwise implication
+`disjoint ⇒ indep` (on disjoint circuits the DP accuracy field
+of the generalised bundle applies). The converse direction is
+false in general and is not asserted: disjointness is the
+stronger circuit restriction. DISCHARGED construction. -/
+def accMajEstimator_of_accMajGenEstimator {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {disjoint indep : ∀ d, CircD d → Prop}
+    (himp : ∀ d (C : CircD d), disjoint d C → indep d C)
+    (H : AccMajGenEstimatorHyp CircD inputLen size acceptProb indep) :
+    AccMajEstimatorHyp CircD inputLen size acceptProb disjoint :=
+  ⟨H.estimate, H.err, H.runtime, H.fast, H.err_tendsto_zero,
+    fun d c C hdisj hC => H.accurate_indep d c C (himp d C hdisj) hC⟩
+
+/-- The general TC0 estimator bundle restricts to the
+independent-children bundle (guard dropped). DISCHARGED
+construction; note this direction is not used for the survivor
+claim (the survivor's estimator is the DP, §8/§9 fields). -/
+def accMajGenEstimator_of_sepTC0Hyp {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {indep : ∀ d, CircD d → Prop}
+    (H : SepTC0Hyp CircD inputLen size acceptProb) :
+    AccMajGenEstimatorHyp CircD inputLen size acceptProb indep :=
+  ⟨H.estimate, H.err, H.runtime, H.fast, H.err_tendsto_zero,
+    fun d c C _ hC => H.accurate d c C hC⟩
+
+/-- **Correlated DP field (named, REFUSED off-class by the
+paper's computed shared-block family).** Unguarded accuracy for
+the product-law DP on general depth-`>2` majority circuits:
+asserted here only as the exact missing field; the paper
+computes its failure term on overlapping supports, so no
+instance is claimed anywhere. -/
+structure MissingLemma_CorrelatedMajDPHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate_general : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection of the correlated-DP field only. -/
+theorem correlatedMajDP_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MissingLemma_CorrelatedMajDPHyp CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate_general d c C hC
+
+/-- Partition charge/savings tradeoff field (named; the paper
+proves the bound candidate-internally for subcube partitions on
+F_repMaj^d and exhibits the charge-only escapes). Parameters:
+`mu` = total mass of mixed cells, `s` = savings exponent
+`n − log₂(#cells)`, `avgCharge` = size-weighted average
+`mixedVars`. The field is the exact tradeoff
+`mu + 2^{-s} ≥ |middle layer| / 2^n` with `avgCharge ≥ mu`. -/
+structure MissingLemma_PartitionChargeTradeoffHyp
+    (n : Nat) (mu s avgCharge : ℝ) where
+  bound : mu + (2 : ℝ) ^ (-s) ≥
+    (Nat.choose n ((n + 1) / 2) : ℝ) / (2 : ℝ) ^ n
+  charge_ge_mu : avgCharge ≥ mu
+
+/-- CONDITIONAL projection of the tradeoff field only. -/
+theorem partitionTradeoff_conditional (n : Nat)
+    (mu s avgCharge : ℝ)
+    (H : MissingLemma_PartitionChargeTradeoffHyp n mu s avgCharge) :
+    mu + (2 : ℝ) ^ (-s) ≥
+      (Nat.choose n ((n + 1) / 2) : ℝ) / (2 : ℝ) ^ n ∧ avgCharge ≥ mu :=
+  ⟨H.bound, H.charge_ge_mu⟩
+
+/-- Restricted transfer field at the independent-children class
+(named, not inhabited): diagonalization content as in §3/§8. -/
+structure AccMajGenSepTransferHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (indep : ∀ d, CircD d → Prop)
+    (Lang : Type) (memNEXP memAccMajGen : Lang → Prop) where
+  transfer : AccMajGenEstimatorHyp CircD inputLen size acceptProb indep →
+    SepAccMajGen Lang memNEXP memAccMajGen
+
+/-- Hierarchy step at the independent-children class (named). -/
+structure HierarchyStepAccMajGenHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (indep : ∀ d, CircD d → Prop)
+    (Lang : Type) (memNEXP memAccMajGen : Lang → Prop) where
+  step : (∀ L : Lang, memNEXP L → memAccMajGen L) →
+    AccMajGenEstimatorHyp CircD inputLen size acceptProb indep → False
+
+/-- T4 implies generalised transfer (replay). -/
+theorem transfer_of_hierarchyStep_AccMajGen {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {indep : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMajGen : Lang → Prop}
+    (H : HierarchyStepAccMajGenHyp CircD inputLen size acceptProb indep
+      Lang memNEXP memAccMajGen) :
+    AccMajGenSepTransferHyp CircD inputLen size acceptProb indep
+      Lang memNEXP memAccMajGen :=
+  ⟨fun hd hall => H.step hall hd⟩
+
+/-- Generalised transfer implies T4 (replay). -/
+theorem hierarchyStep_of_transfer_AccMajGen {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {indep : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMajGen : Lang → Prop}
+    (H : AccMajGenSepTransferHyp CircD inputLen size acceptProb indep
+      Lang memNEXP memAccMajGen) :
+    HierarchyStepAccMajGenHyp CircD inputLen size acceptProb indep
+      Lang memNEXP memAccMajGen :=
+  ⟨fun hall hd => H.transfer hd hall⟩
+
+/-- Exactness at the independent-children class (replay). -/
+theorem transfer_iff_hierarchyStep_AccMajGen {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {indep : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMajGen : Lang → Prop} :
+    Nonempty (AccMajGenSepTransferHyp CircD inputLen size acceptProb indep
+        Lang memNEXP memAccMajGen) ↔
+      Nonempty (HierarchyStepAccMajGenHyp CircD inputLen size acceptProb indep
+        Lang memNEXP memAccMajGen) :=
+  ⟨fun ⟨H⟩ => ⟨hierarchyStep_of_transfer_AccMajGen H⟩,
+   fun ⟨H⟩ => ⟨transfer_of_hierarchyStep_AccMajGen H⟩⟩
+
+/-- CONDITIONAL derivation at the independent-children class:
+estimator plus named transfer give `SepAccMajGen`
+(milestone-only). -/
+theorem sepAccMajGen_of_estimator {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {indep : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMajGen : Lang → Prop}
+    (htransfer : AccMajGenSepTransferHyp CircD inputLen size acceptProb indep
+      Lang memNEXP memAccMajGen)
+    (hest : AccMajGenEstimatorHyp CircD inputLen size acceptProb indep) :
+    SepAccMajGen Lang memNEXP memAccMajGen :=
+  htransfer.transfer hest
+
+/-- Generalised pin bundle (replay of §8 shape): bump fields plus
+the independent-children estimator bundle. Named, not inhabited. -/
+structure AccMajGenPinHypV3 (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (indep : ∀ d, CircD d → Prop)
+    (slotOk thrOk fpOk : Prop) where
+  bump : LockstepBumpHyp slotOk thrOk fpOk
+  estimator : AccMajGenEstimatorHyp CircD inputLen size acceptProb indep
+
+/-- **GENERALISED FINAL INSTANCE (conditional, milestone-only).**
+Five-conjunct mirror at the independent-children class; verdict
+conjuncts named as in §8. Not TC0, not general ACC0[MAJ]. -/
+theorem accMajGen_prog_instance_final {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {indep : ∀ d, CircD d → Prop}
+    {LangT : Type} {memNEXPT memAccMajGenT : LangT → Prop}
+    {slotOk thrOk fpOk : Prop}
+    {SizeEmpty StepsEmpty ConsumedForced TmPoly : Prop}
+    (htierC : AccMajGenPinHypV3 CircD inputLen size acceptProb indep
+      slotOk thrOk fpOk)
+    (htransfer : AccMajGenSepTransferHyp CircD inputLen size acceptProb indep
+      LangT memNEXPT memAccMajGenT)
+    (hsize : SizeEmpty) (hsteps : StepsEmpty)
+    (hconsumed : ConsumedForced) (htm : TmPoly) :
+    SizeEmpty ∧ StepsEmpty ∧ ConsumedForced ∧
+      SepAccMajGen LangT memNEXPT memAccMajGenT ∧ TmPoly :=
+  ⟨hsize, hsteps, hconsumed,
+    sepAccMajGen_of_estimator htransfer htierC.estimator, htm⟩
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -827,5 +1056,13 @@ theorem accMaj_prog_instance_final {CircD : Nat → Type}
 #print axioms transfer_iff_hierarchyStep_AccMaj
 #print axioms sepAccMaj_of_estimator
 #print axioms accMaj_prog_instance_final
+#print axioms accMajGenEstimator_accurate_conditional
+#print axioms accMajEstimator_of_accMajGenEstimator
+#print axioms accMajGenEstimator_of_sepTC0Hyp
+#print axioms correlatedMajDP_conditional
+#print axioms partitionTradeoff_conditional
+#print axioms transfer_iff_hierarchyStep_AccMajGen
+#print axioms sepAccMajGen_of_estimator
+#print axioms accMajGen_prog_instance_final
 
 end SettlementDialShadow
