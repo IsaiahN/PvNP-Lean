@@ -9874,6 +9874,183 @@ theorem greedy_total_runtime_rel2 {n h k : Nat}
   ⟨exists_good_partition_greedy Bad hk hbad,
     sum_fiberUpdateCost_le hk⟩
 
+/-! ## Stage 45 (mint_16): a(z,r) reconstruction, joint fraction
+
+Fragment reconstruction (loop_research_tcb_01 full
+Thm 5.2 quote): deterministic algorithm outputs
+multi-output polys `{P_{r,a}}`, `r ∈ [2^{n^{ε/100}}]`,
+degree `n^{1-ε/6}`, and a choice `a(z,r)` per pair
+`(z,r)`, s.t. for good `z`:
+`Pr_{r∼[2^{n^{ε/100}}], x∼Column_z(I)}
+[1hotSUM(C(x)) = P_{r,a(z,r)}(C(x))] ≥ 1 - 2^{-n^{ε/500}}`.
+So `r` is the randomness index (uniform finite
+family), `a` the poly index selected per `(z,r)`,
+probability over `(r,x)` jointly. In-file structured
+family: `r ∈ range (2^B)` bit patterns (mint_13/14),
+`a(z,r) := 0` constant choice (single index in
+`Fin Aa`, `Aa ≥ 1`), `P_{r,a} := choiceFamily3Poly`
+(mint_13 restriction family, degree `≤ B` general
+gates). Correctness per `(r,x)` under live-covers
+condition: mint_14 `choiceFamily3_correct_of_live`
+(all outputs, all `a`).
+
+DISCHARGED (joint fraction, conditional on mint_14
+fields `hcount`/`hcodes` applied uniformly over the
+column, plus support bound `Smax`):
+`#{ (r,x) good } / (2^B · |Column|) ≥ 1 - Smax/2`
+(`choiceFamily3_joint_correct_fraction`, summing
+mint_14 per-`x` counts). DISCHARGED (obstruction
+term): if some `x` in the column has a support code
+`≥ B`, joint good count `≤ 2^B·(|Column|-1)`
+(`choiceFamily3_joint_count_le_of_code_ge`) — at
+paper parameters (`B ~ n^{ε/100}`, codes in
+`[0,4h)`) the conditional fields fail for typical
+columns, and the obstruction applies: fraction
+`≤ 1 - 1/|Column|` in the best case and `0` when
+every `x` has a large code. Paper's `a(z,r)` depends
+on `z` through the *construction* (polys themselves
+are `z`-independent except via `a`); our constant
+`a` choice is the degenerate case — z-dependent `a`
+selection cannot avoid the covering obstruction for
+restriction families (per-`x` good sets are empty
+once a code `≥ B` appears in that `x`'s support,
+regardless of `a`). -/
+
+/-- Joint good-pair count equals the sum of per-`x`
+good counts. -/
+theorem choiceFamily3_joint_card_eq_sum {n h : Nat}
+    (C : XorThrThr2 n h) {B : Nat} (I : Finset (Fin n))
+    (z : Fin n → Bool) :
+    (((Finset.range (2 ^ B)) ×ˢ (Column n I z)).filter
+      (fun p => ∀ v ∈ oneHotSupport C p.2,
+        (p.1 / 2 ^ varCode v) % 2 = 1)).card =
+      ∑ x ∈ Column n I z,
+        (((Finset.range (2 ^ B)).filter (fun r =>
+          ∀ v ∈ oneHotSupport C x,
+            (r / 2 ^ varCode v) % 2 = 1)).card) := by
+  rw [Finset.card_filter, Finset.sum_product_right]
+  apply Finset.sum_congr rfl
+  intro x _
+  show (∑ r ∈ Finset.range (2 ^ B),
+      (if ∀ v ∈ oneHotSupport C x,
+        (r / 2 ^ varCode v) % 2 = 1 then (1 : ℕ) else 0)) =
+    ((Finset.range (2 ^ B)).filter (fun r =>
+      ∀ v ∈ oneHotSupport C x,
+        (r / 2 ^ varCode v) % 2 = 1)).card
+  rw [← Finset.card_filter]
+
+/-- DISCHARGED (joint fraction, conditional on
+mint_14 `hcount`/`hcodes` over the column + support
+bound `Smax`): correct fraction `≥ 1 - Smax/2`. -/
+theorem choiceFamily3_joint_correct_fraction {n h : Nat}
+    (C : XorThrThr2 n h) {B Smax : Nat} (hB : 1 ≤ B)
+    (I : Finset (Fin n)) (z : Fin n → Bool)
+    (hcount : ∀ v : (Fin h ⊕ Fin h) × Fin 2,
+      ((Finset.range (2 ^ B)).filter
+        (fun r => (r / 2 ^ varCode v) % 2 = 0)).card ≤
+        2 ^ (B - 1))
+    (hcodes : ∀ x ∈ Column n I z,
+      ∀ v ∈ oneHotSupport C x, varCode v < B)
+    (hSmax : ∀ x ∈ Column n I z,
+      (oneHotSupport C x).card ≤ Smax) :
+    1 - (Smax : ℝ) / 2 ≤
+      ((((Finset.range (2 ^ B)) ×ˢ (Column n I z)).filter
+        (fun p => ∀ v ∈ oneHotSupport C p.2,
+          (p.1 / 2 ^ varCode v) % 2 = 1)).card : ℝ) /
+        ((2 : ℝ) ^ B * ((Column n I z).card : ℝ)) := by
+  have hcolpos : (0 : ℝ) < ((Column n I z).card : ℝ) := by
+    exact_mod_cast (column_nonempty I z).card_pos
+  have h2Bpos : (0 : ℝ) < (2 : ℝ) ^ B := by positivity
+  have hperX : ∀ x ∈ Column n I z,
+      2 ^ B ≤ ((Finset.range (2 ^ B)).filter (fun r =>
+          ∀ v ∈ oneHotSupport C x,
+            (r / 2 ^ varCode v) % 2 = 1)).card +
+        (oneHotSupport C x).card * 2 ^ (B - 1) := by
+    intro x hx
+    have hgood := choiceFamily3_good_count C hB x hcount
+      (hcodes x hx)
+    omega
+  have hsumNat : (Column n I z).card * 2 ^ B ≤
+      (((Finset.range (2 ^ B)) ×ˢ (Column n I z)).filter
+        (fun p => ∀ v ∈ oneHotSupport C p.2,
+          (p.1 / 2 ^ varCode v) % 2 = 1)).card +
+        (Column n I z).card * (Smax * 2 ^ (B - 1)) := by
+    rw [choiceFamily3_joint_card_eq_sum]
+    calc (Column n I z).card * 2 ^ B
+        = ∑ _x ∈ Column n I z, 2 ^ B := by
+          rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
+      _ ≤ ∑ x ∈ Column n I z,
+            (((Finset.range (2 ^ B)).filter (fun r =>
+              ∀ v ∈ oneHotSupport C x,
+                (r / 2 ^ varCode v) % 2 = 1)).card +
+              (Smax * 2 ^ (B - 1))) := by
+          apply Finset.sum_le_sum
+          intro x hx
+          have h1 := hperX x hx
+          have h2 : (oneHotSupport C x).card * 2 ^ (B - 1) ≤
+              Smax * 2 ^ (B - 1) :=
+            Nat.mul_le_mul (hSmax x hx) (Nat.le_refl _)
+          omega
+      _ = (∑ x ∈ Column n I z,
+            (((Finset.range (2 ^ B)).filter (fun r =>
+              ∀ v ∈ oneHotSupport C x,
+                (r / 2 ^ varCode v) % 2 = 1)).card)) +
+            (Column n I z).card * (Smax * 2 ^ (B - 1)) := by
+          rw [Finset.sum_add_distrib, Finset.sum_const,
+            nsmul_eq_mul, Nat.cast_id]
+  have hcast : ((Column n I z).card : ℝ) * (2 : ℝ) ^ B ≤
+      ((((Finset.range (2 ^ B)) ×ˢ (Column n I z)).filter
+        (fun p => ∀ v ∈ oneHotSupport C p.2,
+          (p.1 / 2 ^ varCode v) % 2 = 1)).card : ℝ) +
+        ((Column n I z).card : ℝ) *
+          ((Smax : ℝ) * (2 : ℝ) ^ (B - 1)) := by
+    exact_mod_cast hsumNat
+  have h2B : (2 : ℝ) ^ B = 2 * (2 : ℝ) ^ (B - 1) := by
+    obtain ⟨m, rfl⟩ : ∃ m, B = m + 1 :=
+      ⟨B - 1, by omega⟩
+    rw [pow_succ]
+    simp only [Nat.add_sub_cancel]
+    ring
+  rw [le_div_iff₀ (mul_pos h2Bpos hcolpos)]
+  have heq : (1 - (Smax : ℝ) / 2) *
+        ((2 : ℝ) ^ B * ((Column n I z).card : ℝ)) =
+      ((Column n I z).card : ℝ) * (2 : ℝ) ^ B -
+        ((Column n I z).card : ℝ) *
+          ((Smax : ℝ) * (2 : ℝ) ^ (B - 1)) := by
+    rw [h2B]
+    ring
+  rw [heq]
+  linarith [hcast]
+
+/-- DISCHARGED (joint obstruction): if some column
+point has a support code `≥ B`, joint good count
+`≤ 2^B·(|Column|-1)`. -/
+theorem choiceFamily3_joint_count_le_of_code_ge {n h : Nat}
+    (C : XorThrThr2 n h) {B : Nat} (I : Finset (Fin n))
+    (z : Fin n → Bool) (x0 : Fin n → Bool)
+    (hx0 : x0 ∈ Column n I z)
+    (hv : ∃ v ∈ oneHotSupport C x0, B ≤ varCode v) :
+    (((Finset.range (2 ^ B)) ×ˢ (Column n I z)).filter
+      (fun p => ∀ v ∈ oneHotSupport C p.2,
+        (p.1 / 2 ^ varCode v) % 2 = 1)).card ≤
+      2 ^ B * ((Column n I z).card - 1) := by
+  rw [choiceFamily3_joint_card_eq_sum]
+  have hzero : ((Finset.range (2 ^ B)).filter (fun r =>
+        ∀ v ∈ oneHotSupport C x0,
+          (r / 2 ^ varCode v) % 2 = 1)).card = 0 :=
+    choiceFamily3_good_count_eq_zero C x0 hv
+  have hsplit := Finset.add_sum_erase (Column n I z)
+    (fun x => ((Finset.range (2 ^ B)).filter (fun r =>
+      ∀ v ∈ oneHotSupport C x,
+        (r / 2 ^ varCode v) % 2 = 1)).card) hx0
+  rw [← hsplit, hzero, zero_add]
+  refine (Finset.sum_le_card_nsmul _ _ (2 ^ B)
+    (fun x _ => ?_)).trans_eq ?_
+  · refine (Finset.card_le_card (Finset.filter_subset _ _)).trans ?_
+    rw [Finset.card_range]
+  · rw [nsmul_eq_mul, Nat.cast_id,
+      Finset.card_erase_of_mem hx0, mul_comm]
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -9968,6 +10145,8 @@ theorem greedy_total_runtime_rel2 {n h k : Nat}
 #print axioms eventually_hpackHyper_large
 #print axioms capp12_gated_of_mintHypF3
 #print axioms greedy_total_runtime_rel2
+#print axioms choiceFamily3_joint_correct_fraction
+#print axioms choiceFamily3_joint_count_le_of_code_ge
 #print axioms absWeightIn_le_inter
 #print axioms absWeightIn_mul_FmaxSpec_le_inter
 #print axioms sum_absWeightIn_mul_FmaxSpec_mul_le
