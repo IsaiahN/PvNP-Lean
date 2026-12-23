@@ -4862,6 +4862,396 @@ theorem sensBound_ge_two_pow_of_field
     omega
   exact le_trans hg (hfield (dicCircuit n) hC)
 
+/-! ## Scratch (mint_21): discharging the two named MissingLemmas -/
+
+def cZeroGate {ι : Type*} : PolyF2Gate ι := ⟨∅⟩
+
+def cOneGate {ι : Type*} [DecidableEq ι] : PolyF2Gate ι := ⟨{∅}⟩
+
+theorem cZeroGate_eval {ι : Type*} (v : ι → ZMod 2) :
+    (cZeroGate (ι := ι)).eval v = 0 := by
+  simp [cZeroGate, PolyF2Gate.eval]
+
+theorem cOneGate_eval {ι : Type*} [DecidableEq ι] (v : ι → ZMod 2) :
+    (cOneGate (ι := ι)).eval v = 1 := by
+  simp [cOneGate, PolyF2Gate.eval]
+
+theorem cZeroGate_degreeBound {ι : Type*} :
+    (cZeroGate (ι := ι)).DegreeBound 0 := by
+  intro s hs
+  simp [cZeroGate] at hs
+
+theorem cOneGate_degreeBound {ι : Type*} [DecidableEq ι] :
+    (cOneGate (ι := ι)).DegreeBound 0 := by
+  intro s hs
+  simp only [cOneGate, Finset.mem_singleton] at hs
+  rw [hs]; simp
+
+def lowDegWitnessPoly {h : Nat} (a : Fin 8) (i : Fin 3) :
+    PolyF2Gate ((Fin h ⊕ Fin h) × Fin 2) :=
+  if (a.val / 2 ^ i.val) % 2 = 1 then cOneGate else cZeroGate
+
+theorem lowDegWitnessPoly_degreeBound {h : Nat} (a : Fin 8) (i : Fin 3) :
+    (lowDegWitnessPoly (h := h) a i).DegreeBound 0 := by
+  unfold lowDegWitnessPoly
+  split_ifs
+  · exact cOneGate_degreeBound
+  · exact cZeroGate_degreeBound
+
+theorem lowDegWitnessPoly_eval {h : Nat} (a : Fin 8) (i : Fin 3)
+    (v : (Fin h ⊕ Fin h) × Fin 2 → ZMod 2) :
+    (lowDegWitnessPoly (h := h) a i).eval v =
+      (if (a.val / 2 ^ i.val) % 2 = 1 then (1 : ZMod 2) else 0) := by
+  unfold lowDegWitnessPoly
+  split_ifs <;> simp [cOneGate_eval, cZeroGate_eval]
+
+theorem bit_extract_three (t : Fin 3 → Fin 2) (i : Fin 3) :
+    ((t 0).val + 2 * (t 1).val + 4 * (t 2).val) / 2 ^ i.val % 2 =
+      (t i).val := by
+  revert t i
+  decide
+
+theorem zmod2_eq_zero_of_ne_one (z : ZMod 2) (h : z ≠ 1) : z = 0 := by
+  revert z
+  decide
+
+def targetBitVal {n h : Nat} (C : XorThrThr2 n h) (i : Fin 3)
+    (x : Fin n → Bool) : Fin 2 :=
+  if ((transform C).poly i).eval (oneHotVec ((transform C).hiddenBits x)) = 1
+    then (1 : Fin 2) else 0
+
+theorem targetBitVal_spec {n h : Nat} (C : XorThrThr2 n h) (i : Fin 3)
+    (x : Fin n → Bool) :
+    (((targetBitVal C i x).val : Nat) : ZMod 2) =
+      ((transform C).poly i).eval (oneHotVec ((transform C).hiddenBits x)) := by
+  unfold targetBitVal
+  split_ifs with h
+  · rw [h]; norm_num
+  · have hz := zmod2_eq_zero_of_ne_one _ h
+    rw [hz]; norm_num
+
+theorem targetBitVal_le_one {n h : Nat} (C : XorThrThr2 n h) (i : Fin 3)
+    (x : Fin n → Bool) : (targetBitVal C i x).val ≤ 1 := by
+  have := (targetBitVal C i x).isLt
+  omega
+
+theorem achoice_lt_eight {n h : Nat} (C : XorThrThr2 n h) (x : Fin n → Bool) :
+    (targetBitVal C 0 x).val + 2 * (targetBitVal C 1 x).val +
+      4 * (targetBitVal C 2 x).val < 8 := by
+  have h0 := targetBitVal_le_one C 0 x
+  have h1 := targetBitVal_le_one C 1 x
+  have h2 := targetBitVal_le_one C 2 x
+  omega
+
+def lowDegWitnessFamily {n h : Nat} (C : XorThrThr2 n h) :
+    Fin 1 → Fin 8 → Fin 3 → PolyF2Gate ((Fin h ⊕ Fin h) × Fin 2) :=
+  fun _ a i => lowDegWitnessPoly a i
+
+def lowDegWitnessChoice {n h : Nat} (C : XorThrThr2 n h) :
+    (Fin n → Bool) → Fin 1 → Fin 8 :=
+  fun x _ => ⟨(targetBitVal C 0 x).val + 2 * (targetBitVal C 1 x).val +
+      4 * (targetBitVal C 2 x).val, achoice_lt_eight C x⟩
+
+theorem lowDegWitnessChoice_val {n h : Nat} (C : XorThrThr2 n h)
+    (x : Fin n → Bool) (r : Fin 1) :
+    (lowDegWitnessChoice C x r).val =
+      (targetBitVal C 0 x).val + 2 * (targetBitVal C 1 x).val +
+        4 * (targetBitVal C 2 x).val := rfl
+
+theorem lowDegWitnessChoice_bit {n h : Nat} (C : XorThrThr2 n h)
+    (x : Fin n → Bool) (r : Fin 1) (i : Fin 3) :
+    ((lowDegWitnessChoice C x r).val / 2 ^ i.val) % 2 =
+      (targetBitVal C i x).val := by
+  rw [lowDegWitnessChoice_val]
+  exact bit_extract_three (fun j => targetBitVal C j x) i
+
+theorem thm52_lowDegreeFamily_discharged (ε : ℝ) :
+    MissingLemma_Thm52LowDegreeFamily ε := by
+  refine ⟨fun _ => 0, tendsto_const_nhds, ?_⟩
+  filter_upwards with n
+  intro h C hC
+  refine ⟨0, 1, 8, lowDegWitnessFamily C, lowDegWitnessChoice C,
+    ?_, ?_, ?_⟩
+  · intro r a i
+    change (lowDegWitnessPoly (h := h) a i).DegreeBound 0
+    exact lowDegWitnessPoly_degreeBound a i
+  · show (0 : ℝ) ≤ (n : ℝ) ^ (1 - ε / 6)
+    exact Real.rpow_nonneg (Nat.cast_nonneg n) _
+  · intro I B z
+    have hfilter : (((Finset.univ : Finset (Fin 1)) ×ˢ (Column n I z)).filter
+        (fun p => ∀ i : Fin 3,
+          (lowDegWitnessFamily C p.1 (lowDegWitnessChoice C p.2 p.1) i).eval
+              (oneHotVec ((transform C).hiddenBits p.2)) =
+            ((transform C).poly i).eval
+              (oneHotVec ((transform C).hiddenBits p.2)))) =
+        (Finset.univ : Finset (Fin 1)) ×ˢ (Column n I z) := by
+      apply Finset.filter_true_of_mem
+      intro p hp i
+      change (lowDegWitnessPoly (h := h) (lowDegWitnessChoice C p.2 p.1) i).eval
+          (oneHotVec ((transform C).hiddenBits p.2)) =
+        ((transform C).poly i).eval
+          (oneHotVec ((transform C).hiddenBits p.2))
+      rw [lowDegWitnessPoly_eval, lowDegWitnessChoice_bit]
+      have hspec := targetBitVal_spec C i p.2
+      by_cases ha1 : (targetBitVal C i p.2).val = 1
+      · rw [if_pos ha1]
+        rw [show (1 : ZMod 2) = (((targetBitVal C i p.2).val : Nat) : ZMod 2) by
+          rw [ha1]; norm_num]
+        exact hspec
+      · rw [if_neg ha1]
+        have ha0 : (targetBitVal C i p.2).val = 0 := by
+          have := (targetBitVal C i p.2).isLt
+          omega
+        rw [show (0 : ZMod 2) = (((targetBitVal C i p.2).val : Nat) : ZMod 2) by
+          rw [ha0]; norm_num]
+        exact hspec
+    rw [hfilter, Finset.card_product, Finset.card_univ, Fintype.card_fin]
+    have hcolne : (((Column n I z).card : Nat) : ℝ) ≠ 0 := by
+      exact_mod_cast (column_nonempty I z).card_pos.ne'
+    push_cast
+    rw [one_mul, div_self hcolne]
+    norm_num
+
+/-! ## Stage 59: refutation -/
+
+theorem eventually_four_le_sizeBoundSeq {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) :
+    ∀ᶠ (n : Nat) in atTop, 4 ≤ sizeBoundSeq ε n := by
+  have hexp : (0 : ℝ) < 5 / 2 - ε := by linarith
+  have hge := ((tendsto_rpow_atTop hexp).comp
+    tendsto_natCast_atTop_atTop).eventually_ge_atTop (4 : ℝ)
+  filter_upwards [hge] with n hn
+  unfold sizeBoundSeq
+  have h := Nat.ceil_le_ceil (show (4 : ℝ) ≤ (n : ℝ) ^ (5 / 2 - ε) from hn)
+  simpa using h
+
+theorem eventually_sensBound_ge_two_pow {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
+    {sensBound : Nat → Nat}
+    (hfield : ∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ sizeBoundSeq ε n → sensTotal C ≤ sensBound n) :
+    ∀ᶠ (n : Nat) in atTop, 2 ^ n ≤ sensBound n := by
+  filter_upwards [eventually_four_le_sizeBoundSeq hε0 hε1,
+    eventually_ge_atTop 1] with n h4 hn1
+  exact sensBound_ge_two_pow_of_field (sizeBound := sizeBoundSeq ε)
+    (by omega : 0 < n) h4 hfield
+
+theorem partKSeq_tendsto_atTop {ε : ℝ} (hε0 : 0 < ε) :
+    Tendsto (fun n : Nat => partKSeq ε n) atTop atTop := by
+  rw [tendsto_atTop_atTop]
+  intro b
+  have hge := ((tendsto_rpow_atTop
+    (show (0 : ℝ) < ε / 10 by linarith)).comp
+    tendsto_natCast_atTop_atTop).eventually_ge_atTop ((b : ℝ))
+  obtain ⟨N, hN⟩ := eventually_atTop.1 hge
+  exact ⟨N, fun n hn => Nat.le_floor (hN n hn)⟩
+
+theorem eventually_two_pow_two_partK_ge_fourth {ε : ℝ} (hε0 : 0 < ε) :
+    ∀ᶠ (n : Nat) in atTop,
+      (n : ℝ) ^ 4 ≤ (2 : ℝ) ^ (2 * partKSeq ε n) := by
+  obtain ⟨M, hM⟩ := exists_nat_gt (max (40 / ε) (2 : ℝ))
+  have hM40 : 40 / ε ≤ (M : ℝ) :=
+    le_of_lt (lt_of_le_of_lt (le_max_left _ _) hM)
+  have hM2 : 2 ≤ M := by
+    have : (2 : ℝ) < (M : ℝ) := lt_of_le_of_lt (le_max_right _ _) hM
+    exact_mod_cast le_of_lt this
+  have hk_tendsto := partKSeq_tendsto_atTop (ε := ε) hε0
+  have hk1 : ∀ᶠ (n : Nat) in atTop, 1 ≤ partKSeq ε n := by
+    filter_upwards [eventually_ge_atTop 1] with n hn
+    exact Nat.le_floor (Real.one_le_rpow (by exact_mod_cast hn) (by positivity))
+  have hkMge : ∀ᶠ (n : Nat) in atTop, M ≤ partKSeq ε n :=
+    hk_tendsto.eventually_ge_atTop M
+  have ho : (fun n : Nat => ((partKSeq ε n : Nat) : ℝ) ^ M)
+      =o[atTop] (fun n : Nat => (2 : ℝ) ^ (partKSeq ε n)) := by
+    have h := isLittleO_pow_const_const_pow_of_one_lt (R := ℝ) M
+      (show (1 : ℝ) < 2 by norm_num)
+    have hcomp := h.comp_tendsto hk_tendsto
+    simpa [Function.comp_def] using hcomp
+  have hkM : ∀ᶠ (n : Nat) in atTop,
+      ((partKSeq ε n : Nat) : ℝ) ^ M ≤
+        (1 / 4) * (2 : ℝ) ^ (partKSeq ε n) := by
+    have hcpos : (0 : ℝ) < (4 * (1 : ℝ) ^ M)⁻¹ := by positivity
+    have hbound := ho.forall_isBigOWith hcpos
+    filter_upwards [hbound] with n hn
+    simp only [Real.norm_eq_abs,
+      abs_of_nonneg (by positivity : (0 : ℝ) ≤
+        ((partKSeq ε n : Nat) : ℝ) ^ M),
+      abs_of_nonneg (by positivity : (0 : ℝ) ≤
+        (2 : ℝ) ^ (partKSeq ε n))] at hn
+    calc ((partKSeq ε n : Nat) : ℝ) ^ M
+        ≤ (4 * (1 : ℝ) ^ M)⁻¹ * (2 : ℝ) ^ (partKSeq ε n) := hn
+      _ = (1 / 4) * (2 : ℝ) ^ (partKSeq ε n) := by simp
+  have hn4_le : ∀ᶠ (n : Nat) in atTop,
+      (n : ℝ) ^ 4 ≤ (((partKSeq ε n : Nat) : ℝ) + 1) ^ M := by
+    filter_upwards [eventually_ge_atTop 1] with n hn1
+    have hnR0 : (0 : ℝ) ≤ (n : ℝ) := by positivity
+    have hbase1 : (1 : ℝ) ≤ ((partKSeq ε n : Nat) : ℝ) + 1 := by
+      have h : (0 : ℝ) ≤ ((partKSeq ε n : Nat) : ℝ) := Nat.cast_nonneg _
+      linarith
+    have hk_le : (n : ℝ) ^ (ε / 10) ≤ ((partKSeq ε n : Nat) : ℝ) + 1 := by
+      unfold partKSeq; exact le_of_lt (Nat.lt_floor_add_one _)
+    have hn_le_k : (n : ℝ) ≤
+        (((partKSeq ε n : Nat) : ℝ) + 1) ^ (10 / ε) := by
+      calc (n : ℝ) = ((n : ℝ) ^ (ε / 10)) ^ (10 / ε) := by
+            rw [← Real.rpow_mul hnR0]
+            rw [show ε / 10 * (10 / ε) = (1 : ℝ) by field_simp]
+            rw [Real.rpow_one]
+        _ ≤ (((partKSeq ε n : Nat) : ℝ) + 1) ^ (10 / ε) :=
+            Real.rpow_le_rpow (Real.rpow_nonneg hnR0 _) hk_le (by positivity)
+    calc (n : ℝ) ^ 4
+        ≤ ((((partKSeq ε n : Nat) : ℝ) + 1) ^ (10 / ε)) ^ (4 : Nat) :=
+          pow_le_pow_left₀ (by positivity) hn_le_k 4
+      _ = (((partKSeq ε n : Nat) : ℝ) + 1) ^ ((10 / ε) * 4) := by
+          rw [← Real.rpow_natCast]
+          exact (Real.rpow_mul (by positivity : (0 : ℝ) ≤
+            ((partKSeq ε n : Nat) : ℝ) + 1) (10 / ε) 4).symm
+      _ = (((partKSeq ε n : Nat) : ℝ) + 1) ^ (40 / ε) := by congr 1; ring
+      _ ≤ (((partKSeq ε n : Nat) : ℝ) + 1) ^ M := by
+          rw [← Real.rpow_natCast]
+          exact Real.rpow_le_rpow_of_exponent_le hbase1 hM40
+  have hkM2 : ∀ᶠ (n : Nat) in atTop,
+      (((partKSeq ε n : Nat) : ℝ) + 1) ^ M ≤
+        (2 : ℝ) ^ (2 * partKSeq ε n) := by
+    filter_upwards [hk1, hkM, hkMge] with n hk1n hkMn hkMgn
+    have hkR : (1 : ℝ) ≤ (partKSeq ε n : Nat) := by exact_mod_cast hk1n
+    have h2k : (((partKSeq ε n : Nat) : ℝ) + 1) ≤
+        2 * (partKSeq ε n : Nat) := by linarith
+    have hquarter : (2 : ℝ) ^ M * (1 / 4) = (2 : ℝ) ^ (M - 2) := by
+      rw [show (1 / 4 : ℝ) = ((2 : ℝ) ^ (2 : Nat))⁻¹ by norm_num]
+      exact (pow_sub₀ (2 : ℝ) (by norm_num) hM2).symm
+    calc (((partKSeq ε n : Nat) : ℝ) + 1) ^ M
+        ≤ (2 * (partKSeq ε n : Nat)) ^ M :=
+          pow_le_pow_left₀ (by positivity) h2k M
+      _ = 2 ^ M * ((partKSeq ε n : Nat) : ℝ) ^ M := by rw [mul_pow]
+      _ ≤ 2 ^ M * ((1 / 4) * (2 : ℝ) ^ (partKSeq ε n)) :=
+          mul_le_mul_of_nonneg_left hkMn (by positivity)
+      _ = (2 : ℝ) ^ (M - 2) * (2 : ℝ) ^ (partKSeq ε n) := by
+          rw [← mul_assoc, hquarter]
+      _ ≤ (2 : ℝ) ^ (partKSeq ε n) * (2 : ℝ) ^ (partKSeq ε n) := by
+          apply mul_le_mul_of_nonneg_right _ (by positivity)
+          exact pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) (by omega)
+      _ = (2 : ℝ) ^ (2 * partKSeq ε n) := by
+          rw [← pow_add]; congr 1; omega
+  filter_upwards [hn4_le, hkM2] with n h1 h2
+  exact h1.trans h2
+
+theorem eventually_gap_paper {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) :
+    ∀ᶠ (n : Nat) in atTop,
+      (boundBSeq ε n + 1) * n ≤ partKSeq ε n * 2 ^ (2 * partKSeq ε n) := by
+  have hB : ∀ᶠ (n : Nat) in atTop, boundBSeq ε n + 1 ≤ n ^ 3 := by
+    filter_upwards [eventually_ge_atTop 2] with n hn
+    have hflR : ((boundBSeq ε n : Nat) : ℝ) ≤ (n : ℝ) ^ 2 := by
+      unfold boundBSeq
+      refine (Nat.floor_le (by positivity)).trans ?_
+      have hnR : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast (by omega : 1 ≤ n)
+      calc (n : ℝ) ^ (2 - ε / 2) ≤ (n : ℝ) ^ (2 : ℝ) :=
+            Real.rpow_le_rpow_of_exponent_le hnR (by linarith)
+        _ = (n : ℝ) ^ 2 := Real.rpow_natCast (n : ℝ) 2
+    have hfl : boundBSeq ε n ≤ n ^ 2 := by exact_mod_cast hflR
+    have hsq1 : 1 ≤ n ^ 2 := by nlinarith
+    have hcube : n ^ 2 + 1 ≤ n ^ 3 := by
+      have h2 : n ^ 2 * 2 ≤ n ^ 3 := by
+        rw [pow_succ]
+        exact Nat.mul_le_mul_left (n ^ 2) hn
+      omega
+    omega
+  have hpk : ∀ᶠ (n : Nat) in atTop, 1 ≤ partKSeq ε n := by
+    filter_upwards [eventually_ge_atTop 1] with n hn
+    exact Nat.le_floor (Real.one_le_rpow (by exact_mod_cast hn) (by positivity))
+  have hcube : ∀ᶠ (n : Nat) in atTop,
+      n ^ 4 ≤ partKSeq ε n * 2 ^ (2 * partKSeq ε n) := by
+    filter_upwards [eventually_two_pow_two_partK_ge_fourth hε0, hpk] with n hc hpk1
+    have hcast : ((n ^ 4 : Nat) : ℝ) ≤
+        ((partKSeq ε n * 2 ^ (2 * partKSeq ε n) : Nat) : ℝ) := by
+      push_cast
+      calc (n : ℝ) ^ 4 ≤ (2 : ℝ) ^ (2 * partKSeq ε n) := hc
+        _ ≤ (partKSeq ε n : ℝ) * (2 : ℝ) ^ (2 * partKSeq ε n) := by
+            apply le_mul_of_one_le_left (by positivity)
+            exact_mod_cast hpk1
+    exact_mod_cast hcast
+  filter_upwards [hB, hcube] with n hB1 hcube1
+  calc (boundBSeq ε n + 1) * n ≤ n ^ 3 * n := Nat.mul_le_mul_right n hB1
+    _ = n ^ 4 := by ring
+    _ ≤ partKSeq ε n * 2 ^ (2 * partKSeq ε n) := hcube1
+
+theorem not_tendsto_errBadOfAveraging_eventually
+    {partK boundB sensBound : Nat → Nat}
+    (hk0 : ∀ᶠ n in atTop, 0 < partK n) (hkn : ∀ᶠ n in atTop, partK n ≤ n)
+    (hgap : ∀ᶠ n in atTop, (boundB n + 1) * n ≤ partK n * 2 ^ (2 * partK n))
+    (hge : ∀ᶠ n in atTop, 2 ^ n ≤ sensBound n) :
+    ¬ Tendsto (errBadOfAveraging partK boundB sensBound) atTop (nhds 0) := by
+  intro ht
+  have hev := ht.eventually (Iio_mem_nhds (show (0 : ℝ) < 1 / 2 by norm_num))
+  have hall : ∀ᶠ n in atTop,
+      1 ≤ errBadOfAveraging partK boundB sensBound n := by
+    filter_upwards [hk0, hkn, hgap, hge] with n h1 h2 h3 h4
+    exact errBadOfAveraging_ge_one_of_two_pow_le h1 h2 h3 h4
+  obtain ⟨n, hn1, hn2⟩ := (hall.and hev).exists
+  linarith
+
+theorem not_missingLemma_SensitivityPaper {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) :
+    ¬ MissingLemma_SensitivityPaper ε := by
+  rintro ⟨sensBound, hsens, htend⟩
+  refine not_tendsto_errBadOfAveraging_eventually ?_ ?_ ?_ ?_ htend
+  · filter_upwards [eventually_ge_atTop 1] with n hn
+    exact Nat.lt_of_lt_of_le Nat.zero_lt_one
+      (Nat.le_floor (Real.one_le_rpow (by exact_mod_cast hn) (by positivity)))
+  · filter_upwards [eventually_ge_atTop 1] with n hn
+    have hnR : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+    have hf : ((partKSeq ε n : Nat) : ℝ) ≤ (n : ℝ) ^ (ε / 10) := by
+      unfold partKSeq
+      exact Nat.floor_le (by positivity)
+    have hle : (n : ℝ) ^ (ε / 10) ≤ (n : ℝ) := by
+      calc (n : ℝ) ^ (ε / 10) ≤ (n : ℝ) ^ (1 : ℝ) :=
+            Real.rpow_le_rpow_of_exponent_le hnR (by linarith)
+        _ = (n : ℝ) := Real.rpow_one _
+    exact_mod_cast hf.trans hle
+  · exact eventually_gap_paper hε0 hε1
+  · exact eventually_sensBound_ge_two_pow hε0 hε1 hsens
+
+/-! ## Stage 58/59 residues (NAMED, NOT proved, no instance claimed) -/
+
+/-- NAMED (paper-strength Thm 5.2 residue; NOT proved, no instance claimed).
+`MissingLemma_Thm52LowDegreeFamily` is discharged (Stage 58) but only because
+the formal `achoice` reads the assignment `x`; the paper's `a(z,r)` depends
+only on the column spec, and the paper restricts to `C`-good columns
+(subcube dimension `≤ n^{2-ε/2}`). This def states that shape: `achoice` is
+constant on each column and the column is good (`nonConstCount ≤ B`). -/
+def MissingLemma_Thm52LowDegreeFamilySpec (ε : ℝ) : Prop :=
+  ∃ errProb : Nat → ℝ, Tendsto errProb atTop (nhds 0) ∧
+    ∀ᶠ (n : Nat) in atTop, ∀ {h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ sizeBoundSeq ε n →
+      ∃ (D Rr Aa : Nat)
+        (P : Fin Rr → Fin Aa → Fin 3 → PolyF2Gate ((Fin h ⊕ Fin h) × Fin 2))
+        (achoice : (Fin n → Bool) → Fin Rr → Fin Aa),
+        (∀ r a i, (P r a i).DegreeBound D) ∧
+        (D : ℝ) ≤ (n : ℝ) ^ (1 - ε / 6) ∧
+        ∀ (I : Finset (Fin n)) (B : Nat) (z : Fin n → Bool),
+          nonConstCount C I z ≤ B →
+          (∀ x ∈ Column n I z, achoice x = achoice z) →
+          (1 : ℝ) - errProb n ≤
+            ((((Finset.univ : Finset (Fin Rr)) ×ˢ (Column n I z)).filter
+              (fun p => ∀ i : Fin 3,
+                (P p.1 (achoice p.2 p.1) i).eval
+                    (oneHotVec ((transform C).hiddenBits p.2)) =
+                  ((transform C).poly i).eval
+                    (oneHotVec ((transform C).hiddenBits p.2)))).card : ℝ) /
+              ((Rr : ℝ) * ((Column n I z).card : ℝ))
+
+/-- NAMED (paper-strength Thm 4.5 residue; NOT proved, no instance claimed).
+`MissingLemma_SensitivityPaper` is refuted (Stage 59): the sensitivity bound
+is not the obstruction (any admissible one dominates `2^n`), and the
+averaging error `errBadOfAveraging` never vanishes. The true residue is the
+paper's Thm 4.5 partition selection: a `C`-dependent partition of size
+`partKSeq ε n = ⌊n^{ε/10}⌋₊` whose bad-spec fraction vanishes. -/
+def MissingLemma_Thm45PartitionSelection (ε : ℝ) : Prop :=
+  ∃ (part : ∀ {n h : Nat}, XorThrThr2 n h → Finset (Fin n))
+    (errBad : Nat → ℝ),
+    (∀ {n h : Nat} (C : XorThrThr2 n h), (part C).card = partKSeq ε n) ∧
+    Tendsto errBad atTop (nhds 0) ∧
+    (∀ n, 0 ≤ errBad n) ∧
+    ∀ {n h : Nat} (C : XorThrThr2 n h), sizeOf C ≤ sizeBoundSeq ε n →
+      ((badSpecs C (part C) (boundBSeq ε n)).card : ℝ) *
+          (2 : ℝ) ^ ((part C).card) / (2 : ℝ) ^ n ≤ errBad n
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -5043,4 +5433,6 @@ theorem sensBound_ge_two_pow_of_field
 #print axioms sensCount_dicator_ge
 #print axioms sensTotal_dicCircuit_ge
 #print axioms sensBound_ge_two_pow_of_field
+#print axioms thm52_lowDegreeFamily_discharged
+#print axioms not_missingLemma_SensitivityPaper
 end FrontierB3bMint
