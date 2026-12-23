@@ -1243,6 +1243,207 @@ theorem accMajShared_prog_instance_final {CircD : Nat → Type}
   ⟨hsize, hsteps, hconsumed,
     sepAccMajShared_of_estimator htransfer htierC.estimator, htm⟩
 
+/-! ## 11. loop_05: dense-coset bound field and summary-state
+shared estimator
+
+Dense cosets (paper §1): for coset partitions with `mv` varying
+coordinates the fibre-average argument gives
+`mu ≥ E_a[min(p_L(a), 1 − p_L(a))]` regardless of the dial_04
+cap, where the expectation is over fixed-coordinate patterns.
+The named field below is the resulting lower bound in the
+constant-suppressed form `c·√mv ≤ mu·√n` for some `c > 0`
+(the paper computes the exact binomial expectation and its
+regimes; the constant is carried existentially, as in the
+runtime shapes). -/
+
+/-- Dense-coset lower-bound field (named): mixed mass `mu` for a
+coset partition on `n` coordinates with `mv` varying coordinates
+is at least `c·√(mv/n)` for some absolute `c > 0`. The paper
+proves the sharper expectation form candidate-internally; this
+field is its constant-suppressed ordinary-term binding. -/
+structure MissingLemma_DenseCosetBoundHyp (n mv : Nat) (mu : ℝ) where
+  bound_exists : ∃ c : ℝ, 0 < c ∧
+    c * Real.sqrt (mv : ℝ) ≤ mu * Real.sqrt (n : ℝ)
+
+/-- CONDITIONAL projection of the dense-coset bound field. -/
+theorem denseCosetBound_conditional (n mv : Nat) (mu : ℝ)
+    (H : MissingLemma_DenseCosetBoundHyp n mv mu) :
+    ∃ c : ℝ, 0 < c ∧ c * Real.sqrt (mv : ℝ) ≤ mu * Real.sqrt (n : ℝ) :=
+  H.bound_exists
+
+/-! Summary-state enumeration (paper §2): shared blocks enter
+majority gates only through their Hamming sum, so the shared
+assignment enumeration `2^{w_d}` is replaced by block-sum states
+`∏_ℓ (s_ℓ + 1)`, exact, with the guard carried by
+`boundedSummary`. This is a second, wider conditional survivor
+shape at the shared-bounded class; milestone-only. -/
+
+/-- Summary-state separation shape (loop_05, milestone-only). -/
+def SepAccMajSummary (Lang : Type) (memNEXP : Lang → Prop)
+    (memAccMajSummary : Lang → Prop) : Prop :=
+  ¬ ∀ L : Lang, memNEXP L → memAccMajSummary L
+
+/-- Summary-state estimator bundle (named, NOT inhabited in
+Lean): accuracy only under the `boundedSummary` guard (block-sum
+state count within the savings budget, paper §2). -/
+structure AccMajSummaryEstimatorHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (summaryStates : ∀ d, CircD d → Nat)
+    (boundedSummary : ∀ d, CircD d → Prop) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate_summary : ∀ (d c : Nat) (C : CircD d), boundedSummary d C →
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection: summary-state accuracy. -/
+theorem accMajSummaryEstimator_accurate_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {summaryStates : ∀ d, CircD d → Nat}
+    {boundedSummary : ∀ d, CircD d → Prop}
+    (H : AccMajSummaryEstimatorHyp CircD inputLen size acceptProb
+      summaryStates boundedSummary)
+    (d c : Nat) (C : CircD d) (hb : boundedSummary d C)
+    (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate_summary d c C hb hC
+
+/-- A summary-state estimator restricts to the shared-bounded
+bundle of §10 under any pointwise implication
+`boundedShared ⇒ boundedSummary` (the summary guard is the
+wider one in the paper's accounting; the implication is carried
+as the argument). DISCHARGED construction. -/
+def accMajSharedEstimator_of_summary {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {sharedVars : ∀ d, CircD d → Nat}
+    {boundedShared boundedSummary : ∀ d, CircD d → Prop}
+    {summaryStates : ∀ d, CircD d → Nat}
+    (himp : ∀ d (C : CircD d), boundedShared d C → boundedSummary d C)
+    (H : AccMajSummaryEstimatorHyp CircD inputLen size acceptProb
+      summaryStates boundedSummary) :
+    AccMajSharedEstimatorHyp CircD inputLen size acceptProb
+      sharedVars boundedShared :=
+  ⟨H.estimate, H.err, H.runtime, H.fast, H.err_tendsto_zero,
+    fun d c C hb hC => H.accurate_summary d c C (himp d C hb) hC⟩
+
+/-- Summary-state transfer field (named, not inhabited). -/
+structure AccMajSummarySepTransferHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (summaryStates : ∀ d, CircD d → Nat)
+    (boundedSummary : ∀ d, CircD d → Prop)
+    (Lang : Type) (memNEXP memAccMajSummary : Lang → Prop) where
+  transfer : AccMajSummaryEstimatorHyp CircD inputLen size acceptProb
+      summaryStates boundedSummary →
+    SepAccMajSummary Lang memNEXP memAccMajSummary
+
+/-- Hierarchy step at the summary-state class (named). -/
+structure HierarchyStepAccMajSummaryHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (summaryStates : ∀ d, CircD d → Nat)
+    (boundedSummary : ∀ d, CircD d → Prop)
+    (Lang : Type) (memNEXP memAccMajSummary : Lang → Prop) where
+  step : (∀ L : Lang, memNEXP L → memAccMajSummary L) →
+    AccMajSummaryEstimatorHyp CircD inputLen size acceptProb
+      summaryStates boundedSummary → False
+
+/-- T4 implies summary-state transfer (replay). -/
+theorem transfer_of_hierarchyStep_AccMajSummary {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {summaryStates : ∀ d, CircD d → Nat}
+    {boundedSummary : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMajSummary : Lang → Prop}
+    (H : HierarchyStepAccMajSummaryHyp CircD inputLen size acceptProb
+      summaryStates boundedSummary Lang memNEXP memAccMajSummary) :
+    AccMajSummarySepTransferHyp CircD inputLen size acceptProb
+      summaryStates boundedSummary Lang memNEXP memAccMajSummary :=
+  ⟨fun hd hall => H.step hall hd⟩
+
+/-- Summary-state transfer implies T4 (replay). -/
+theorem hierarchyStep_of_transfer_AccMajSummary {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {summaryStates : ∀ d, CircD d → Nat}
+    {boundedSummary : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMajSummary : Lang → Prop}
+    (H : AccMajSummarySepTransferHyp CircD inputLen size acceptProb
+      summaryStates boundedSummary Lang memNEXP memAccMajSummary) :
+    HierarchyStepAccMajSummaryHyp CircD inputLen size acceptProb
+      summaryStates boundedSummary Lang memNEXP memAccMajSummary :=
+  ⟨fun hall hd => H.transfer hd hall⟩
+
+/-- Exactness at the summary-state class (replay). -/
+theorem transfer_iff_hierarchyStep_AccMajSummary {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {summaryStates : ∀ d, CircD d → Nat}
+    {boundedSummary : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMajSummary : Lang → Prop} :
+    Nonempty (AccMajSummarySepTransferHyp CircD inputLen size acceptProb
+        summaryStates boundedSummary Lang memNEXP memAccMajSummary) ↔
+      Nonempty (HierarchyStepAccMajSummaryHyp CircD inputLen size acceptProb
+        summaryStates boundedSummary Lang memNEXP memAccMajSummary) :=
+  ⟨fun ⟨H⟩ => ⟨hierarchyStep_of_transfer_AccMajSummary H⟩,
+   fun ⟨H⟩ => ⟨transfer_of_hierarchyStep_AccMajSummary H⟩⟩
+
+/-- CONDITIONAL derivation at the summary-state class:
+estimator plus named transfer give `SepAccMajSummary`
+(milestone-only). -/
+theorem sepAccMajSummary_of_estimator {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {summaryStates : ∀ d, CircD d → Nat}
+    {boundedSummary : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMajSummary : Lang → Prop}
+    (htransfer : AccMajSummarySepTransferHyp CircD inputLen size acceptProb
+      summaryStates boundedSummary Lang memNEXP memAccMajSummary)
+    (hest : AccMajSummaryEstimatorHyp CircD inputLen size acceptProb
+      summaryStates boundedSummary) :
+    SepAccMajSummary Lang memNEXP memAccMajSummary :=
+  htransfer.transfer hest
+
+/-- Summary-state pin bundle (replay of §8–§10 shape). -/
+structure AccMajSummaryPinHypV3 (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (summaryStates : ∀ d, CircD d → Nat)
+    (boundedSummary : ∀ d, CircD d → Prop)
+    (slotOk thrOk fpOk : Prop) where
+  bump : LockstepBumpHyp slotOk thrOk fpOk
+  estimator : AccMajSummaryEstimatorHyp CircD inputLen size acceptProb
+    summaryStates boundedSummary
+
+/-- **SUMMARY-STATE FINAL INSTANCE (conditional,
+milestone-only).** Five-conjunct mirror; verdict conjuncts
+named as before. Not TC0, not general ACC0[MAJ]. -/
+theorem accMajSummary_prog_instance_final {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {summaryStates : ∀ d, CircD d → Nat}
+    {boundedSummary : ∀ d, CircD d → Prop}
+    {LangT : Type} {memNEXPT memAccMajSummaryT : LangT → Prop}
+    {slotOk thrOk fpOk : Prop}
+    {SizeEmpty StepsEmpty ConsumedForced TmPoly : Prop}
+    (htierC : AccMajSummaryPinHypV3 CircD inputLen size acceptProb
+      summaryStates boundedSummary slotOk thrOk fpOk)
+    (htransfer : AccMajSummarySepTransferHyp CircD inputLen size acceptProb
+      summaryStates boundedSummary LangT memNEXPT memAccMajSummaryT)
+    (hsize : SizeEmpty) (hsteps : StepsEmpty)
+    (hconsumed : ConsumedForced) (htm : TmPoly) :
+    SizeEmpty ∧ StepsEmpty ∧ ConsumedForced ∧
+      SepAccMajSummary LangT memNEXPT memAccMajSummaryT ∧ TmPoly :=
+  ⟨hsize, hsteps, hconsumed,
+    sepAccMajSummary_of_estimator htransfer htierC.estimator, htm⟩
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -1291,5 +1492,11 @@ theorem accMajShared_prog_instance_final {CircD : Nat → Type}
 #print axioms transfer_iff_hierarchyStep_AccMajShared
 #print axioms sepAccMajShared_of_estimator
 #print axioms accMajShared_prog_instance_final
+#print axioms denseCosetBound_conditional
+#print axioms accMajSummaryEstimator_accurate_conditional
+#print axioms accMajSharedEstimator_of_summary
+#print axioms transfer_iff_hierarchyStep_AccMajSummary
+#print axioms sepAccMajSummary_of_estimator
+#print axioms accMajSummary_prog_instance_final
 
 end SettlementDialShadow
