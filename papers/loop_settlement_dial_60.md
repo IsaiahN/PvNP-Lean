@@ -114,6 +114,7 @@ The step is **exact iff the layer it READS is exchangeable given its count**. La
 
 | `d` | `acc_exact` | `acc_rec` | gap | `corr_l1` | `χ_l1` | `band_l1` | `tv_l1` | `tv_l2` | `tv_l3` | `tv_l4` |
 |---|---|---|---|---|---|---|---|---|---|---|
+| **1** | 0.387207 | 0.387207 | **+0.00e+00** | — (no hidden layer; top inputs `= x`, corr 0) | — | 0.1934 | — | — | — | — |
 | **2** | 0.467041 | 0.467041 | **+0.00e+00** | +0.4246 | 0.4363 | 0.2734 | **0.00e+00** | — | — | — |
 | **3** | 0.493896 | 0.490746 | **+3.15e−03** | +0.4246 | 0.4363 | 0.2734 | 0.00e+00 | **1.14e−02** | — | — |
 | **4** | 0.498291 | 0.496982 | +1.31e−03 | +0.4246 | 0.4363 | 0.2734 | 0.00e+00 | 1.14e−02 | 1.14e−02 | — |
@@ -314,6 +315,88 @@ object the recursion must carry is the **middle-law summary that is not a varian
 
 ---
 
+## §8. THE SHIFT OPERATOR (steer #3) — characterize `d=1 → d=2`, then apply it to `d=2 → d=3`
+
+**Steer #3:** *first* characterize the shift already seen (`d=1 → d=2`): what stayed
+**invariant**, what **changed**, what **covered** the change; *then* apply the same
+operator one level (`d=2 → d=3`); *then* check against the banked depth-3 work.
+
+### 8.1 The `d=1 → d=2` shift table (measured, IRM, `n=12`, `s=7`, `θ=n//2+1`)
+
+| facet | `d=1` (THR∘x) | `d=2` (THR∘THR) | `d=3` (THR∘THR∘THR) | role |
+|---|---|---|---|---|
+| **top gate** | single symmetric count THR | single symmetric count THR | single symmetric count THR | **INVARIANT** |
+| **acceptance** `= P[W ≥ θ]` (a functional of the count dist) | yes | yes | yes | **INVARIANT** |
+| **count-recursion base** `ν₀ = Bin(n,½)` | exact | exact | exact | **INVARIANT** |
+| **boundary band** `P[count = θ]` (CLT form `≍1/√n`) | 0.1934 | 0.0632 | 0.0203 | **INVARIANT** (form) |
+| **residual order** (charge floor `β=1/2`, dial_58) | — | — | 2nd moment | **INVARIANT** (form) |
+| **top gate's INPUTS** | `x` | `L1` | `L2` | — |
+| **input correlation** | **+0.0000** (i.i.d. raw) | **+0.4246** (correlated THR outputs) | **+0.8247** | **CHANGED** |
+| **a hidden layer appears** | none | 1 (layer 1) | 2 | **CHANGED** |
+| **count recursion exact?** | **yes** (`tv=0`) | **yes** (`tv_l1=0`) | **NO** (`tv_l2=1.14e−2`) | — |
+| **read layer of the step / its `χ`** | — | `x` / **`χ₀=0.000`** | `x`,`L1` / **`χ₁=0.436`** | the operator |
+| **residual after covering** | 0 | **0** (o(1)) | **1.14e−2** (NOT o(1)) | — |
+
+### 8.2 The operator, stated once
+
+- **INVARIANT (`d → d+1`).** The top gate is a **single symmetric count THR**; the
+  acceptance is a functional of the **top-input count distribution**; the count-recursion
+  **base** `Bin(n,½)` is exact (the raw input `x` is always the base); the **boundary-band
+  form** (`P[count=θ] ≍ 1/√n`) and the **residual-charge floor** `β=1/2` (dial_58) hold at
+  every depth. *Measured at `d=1,2,3` (Table 8.1).*
+- **CHANGED (`d → d+1`).** A **hidden gate layer is inserted**; the top gate's inputs
+  change from **i.i.d. raw bits** to **correlated threshold outputs** (input correlation
+  `0 → 0.42 → 0.82`); the count recursion **gains a step whose READ layer moves one level
+  deeper** — from the raw input toward the hidden layers.
+- **COVER (`d → d+1`).** The **count / weight-histogram state** (the exact residualization
+  / scalar collapse). It is available **iff the recursion's read layer is exchangeable
+  given its count** (`χ = 0`). The raw input `x` is *always* exchangeable (`χ₀ = 0`); a
+  hidden layer generally is not.
+  - **`d=1 → d=2`:** the new step still reads the **raw input** `x` (`χ₀ = 0`) → the cover
+    holds → **exact** (residual `0`).
+  - **`d=2 → d=3`:** the new step must read **layer 1** (`χ₁ = 0.436 > 0`) → the cover
+    **fails** → residual `1.14e−2`.
+
+### 8.3 The extrapolated `d=2 → d=3` shift
+
+Apply the operator once more: a second hidden layer appears, the top's inputs become
+`L2` (corr `0.82`), **and** the recursion's second step reads `L1` (`χ₁>0`). The `d=2`
+cover (the count state reading the exchangeable raw input) **does NOT generalize** — after
+one use the raw-input exchangeability is **exhausted**; there is no exchangeable layer
+left to read.
+- **CHANGED:** correlation depth `+1` **and** the read layer moves **off the raw input**
+  onto a hidden layer with `χ>0`.
+- **COVER that would be needed:** a state that carries the read layer's **JOINT
+  configuration** (`D_res = 2^{Θ(n)}`), i.e. the weight-histogram must be broken
+  (dial_57 / WATSON-8 F4).
+- **EXACT TERM where the `d=2` cover fails:** the read layer's exchangeability defect
+  `χ₁ = 0.436`; equivalently `D_res = 1020 @ n=12` (`log₂ ≈ n−2.8`; **dial_54 `2^{n−k}`**),
+  and the scalar collapse fails (**dial_48 `≤ 2.4e−06`**).
+
+### 8.4 Match against the banked depth-3 work — **MATCH**
+
+| banked object | source | this room's shift quantity | verdict |
+|---|---|---|---|
+| **C2** `MissingLemma_MidWireRestrictionHyp` (`lean/FrontierTC0Shadow.lean:123`) | the depth-`d → d−1` restriction | **the count recursion step** (restrict + collapse the read layer) | **MATCH** |
+| **C8** `MissingLemma_MiddleDecorrelationHyp` (`:148`): *"middle variables may be treated as the inputs of the recursion"* | the decorrelation bond | **the read layer is exchangeable given count (`χ = 0`)** | **MATCH** — holds at `d=2` (middle `= x`, `χ₀=0`), **fails at `d=3`** (middle `= L1`, `χ₁=0.44`) |
+| **depth-3 scalar collapse `≤ 2.4e−06 @ n=80`** | dial_48 | **the cover (count/scalar state) fails**; `tv_l2>0` | **MATCH** |
+| **NULL coupling / measure-preserving round trip** | dial_49 | the `d=2` cover is **exact** (residual `0`) — a null round trip; the `d=3` round trip is **non-null** (`tv_l2=1.14e−2`) | **MATCH** |
+| **`D_res = 2^{n−k}` injective** | dial_54 | **`D_res_l1 = 2^{Θ(n)}`** (`1020@n=12`, `38425@n=18`) | **MATCH** |
+| **boundary band `p = Θ(K/√L)`** | dial_55/56 | **INVARIANT** band form `P[count=θ] ≍ 1/√n` | **MATCH** |
+| **weight-histogram reduction, product-breaking inert** | dial_57 | the cover **is** the weight histogram; it is insufficient at `d=3` → **break the histogram** | **MATCH** |
+| **variance/Pythagoras identity, `β=1/2` floor** | dial_58 | the count-recursion residual is **2nd-order** (mean exact) | **MATCH** |
+| **F1 non-scalar per-level object; F4 break the histogram; F5 supply correlation** | WATSON-8 | the exact state is the **JOINT** (non-scalar, breaks the histogram, supplies the correlations) | **MATCH** |
+
+**Verdict of the shift operator.** The extrapolated `d=2 → d=3` shift **MATCHES** the
+banked depth-3 work exactly: the failure is the **middle-layer decorrelation (C8)** —
+the `d=2` cover (the count state reading the exchangeable raw input) is used up after one
+level, and the `d=3` step must read a hidden layer (`χ₁>0`), so the **scalar collapse
+(dial_48) fails**, `D_res = 2^{n−k}` (dial_54) becomes the exact state, and the
+weight-histogram (dial_57) must be broken. **The operator is confirmed by the manual
+depth-3 work it predicts.**
+
+---
+
 ## VERDICT
 
 - **The depth-sweep table (`d × family × {acceptance, layer-input correlation, boundary
@@ -336,6 +419,16 @@ object the recursion must carry is the **middle-law summary that is not a varian
 - **`n=#` analogue.** A **persistent stratum change** (χ grows, `D_res` exponential),
   not a small-depth artifact; the acceptance-gap magnitude is family-dependent (vanishes
   for exchangeable ensembles, persists for structured families).
+- **The shift operator (`d=1→d=2`, then `d=2→d=3`; §8).** INVARIANT: the top is a single
+  symmetric count THR; the acceptance is a functional of the top-input count distribution;
+  the boundary-band form; the residual-charge floor. CHANGED: a hidden layer is inserted
+  and the top's inputs become correlated (corr `0→0.42→0.82`); the recursion's READ layer
+  moves one level deeper. COVER: the count/weight-histogram state — available iff the read
+  layer is exchangeable (`χ=0`); the raw input `x` always is (`χ₀=0`), a hidden layer is
+  not. `d=1→d=2` reads `x` (cover holds, exact); `d=2→d=3` reads `L1` (`χ₁=0.44`, cover
+  fails). **The extrapolated `d=2→d=3` shift MATCHES the banked depth-3 work exactly**
+  (C2/C8, dial_48 collapse, dial_49 NULL, dial_54 `D_res=2^{n−k}`, dial_57 histogram,
+  dial_58 variance).
 
 **Flag to the main session.** The recursion's state must be the **layer joint**
 (`D_res = 2^{Θ(n)}`, = dial_54's `2^{n−k}`); the count/weight-histogram state is the
@@ -409,7 +502,9 @@ governs settlement; depth-3 TC0 is a milestone toward Tier C. No kernel evidence
   (`n`-sweep) → `dial60e_results.json`; `dial60f.py` (multi-seed) →
   `dial60f_results.json`; `dial60g.py` (48/24-seed ensemble mean) →
   `dial60g_results.json`; `dial60h.py` (structured families) →
-  `dial60h_results.json`; `extract_tables.py`, `final_tables.py` (report dumps).
+  `dial60h_results.json`; `dial60i.py` (**the `d=1 → d=2` shift table + `d=2 → d=3`
+  extrapolation**) → `dial60i_results.json`; `extract_tables.py`, `final_tables.py`
+  (report dumps).
 - **Exactness.** The circuit, the count recursion, `χ`, the weight histogram, `D_res`
   and the acceptance are computed by **full `2^n` enumeration** with exact integer /
   `Fraction` counts (`n ≤ 18`); no sampling in the decisive small-`n` results. The
@@ -435,9 +530,14 @@ dial_59/60 named as the test); `papers/watson_tier3_recursive.md` (WATSON-8 `8f4
 F1–F5 shape, the recursion must be NEW, frame named, object import-unavailable);
 `papers/tier3_loop_cycle12.md` (TERMINATION at `7/2`); `papers/loop_settlement_dial_58.md`
 (variance/Pythagoras charge floor, S1/S2/S3 absent); `papers/loop_settlement_dial_57.md`
-(weight-histogram reduction, product-breaking inert); `papers/loop_settlement_dial_55.md`
+(weight-histogram reduction, product-breaking inert); `papers/loop_settlement_dial_56.md`
+(nonlinear non-coset leaves capped at `c = 3/2`, threshold boundary band);
+`papers/loop_settlement_dial_55.md`
 (`E = 2 + c`, `c = 3/2`, band); `papers/loop_settlement_dial_54.md` (`D_res = 2^{n−k}`
 injective); `papers/loop_settlement_dial_53.md` (rank-1 collapse); `papers/loop_settlement_dial_49.md`
 (NULL/measure-preserving round trip); `papers/loop_settlement_dial_48.md` (depth-3 scalar
-collapse `≤ 2.4e-06`); `lean/FrontierTC0Shadow.lean` (C2 `:123` / C8 `:148`).
+collapse `≤ 2.4e-06`); `lean/FrontierTC0Shadow.lean` (C1–C8 named missing lemmas:
+C2 `MissingLemma_MidWireRestrictionHyp` `:123`, C8 `MissingLemma_MiddleDecorrelationHyp`
+`:148` — *"middle variables may be treated as the inputs of the recursion"*; C3
+`SumConstraintCountHyp`, C5 `RealThrApproxHyp`, etc.).
 Sibling scratch read: `Temp\opencode\dial59\dial59a/b/c` (not evidence).
