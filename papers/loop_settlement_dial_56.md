@@ -123,6 +123,7 @@ move; `slope(p)` = least-squares `d log p / d log L`; `(1+α) = c = 1 − slope(
 | curved star | `e_j+e_{j+1}` | `L+1` | 2 | no | 8…20 | −0.29 | 1.29 | 3/2 |
 | curved_quad star | `e_j+e_{j+1}(+e_{j+2})` | `L+1` | 3 | no | 8…20 | −0.30 | 1.30 | 3/2 |
 | triple star | `wt≤1` + one triple | `L+2` | 3 | no | 8…20 | −0.36 | 1.36 | 3/2 |
+| product star×quad | star ⊕ quadratic graph | `~2^{L/2}·L` | `~L/2` | no | 6, 8, 10 | **+0.32** | 0.68 | ≤1 |
 | quadgraph | graph of deg-2 form | `2^{L−1}` | `~L` | no | 8…12 | **+0.09** | 0.91 | ≤1 |
 | quadpred | zeros of deg-2 predicate | `~2^{L−1}` | `~L/2` | no | 8…14 | **+0.13** | 0.87 | ≤1 |
 | cubic graph | graph of deg-3 form | `2^{L−1}` | `~L` | no | 8 | — | (p√L≈0.84) | ≤1 |
@@ -156,7 +157,7 @@ weight-2 (`L ≤ 60`) both confirm the limit `−1/2`. **`α = 1/2` is the ceili
 
 ### (a) Does any concrete nonlinear partition achieve `α > 1/2`?
 
-**No.** Across **twelve** concrete families (§2) — quadratic-graph, deg-2-predicate,
+**No.** Across **thirteen** concrete families (§2) — quadratic-graph, deg-2-predicate,
 cubic-graph, product/interleaved nonlinear, nested/recursive, curved-star,
 curved-quad-star, sparse-star, weight-`≤2` ball, random, plus the affine subcube
 control — the mixed-decay exponent is **`c ≤ 3/2`** (`α ≤ 1/2`), with the
@@ -231,15 +232,15 @@ the threshold band-width is a property of the gate, not the cell.
 
 ## DOPPLER
 
-Candidates generated: **12 partition families** × per-family `L` ladder
+Candidates generated: **13 partition families** × per-family `L` ladder
 (`L = 8…20`, plus analytic star/weight-2 to `L = 60…800`) × adversarial `θ` band
 (`θ ∈ [L−4, L+4]`) = **~150 exact `p(L)` cells**; plus **6 brute validations**
 (exact `Q`-method vs direct `z×u×v` enumeration, `match = True`), **1
 one-sided-absorption check** (`p = 0`), and a **partial-support gate scan**
 (support fraction `∈ {1, 1/2, 1/4}`, star + weight-2: exponent unchanged,
-constant only). Filter pass rate: **`c > 3/2` = FAILS 12/12 families** (best
+constant only). Filter pass rate: **`c > 3/2` = FAILS 13/13 families** (best
 `c → 3/2` exactly for the `O(1)`-move cells; `c ≤ 1` for large-move cells).
-Classes covered: 12 cell geometries × 2–3 `L` regimes × adversarial `θ` × 3
+Classes covered: 13 cell geometries × 2–3 `L` regimes × adversarial `θ` × 3
 support fractions. `N_before 1` (dial_55's residual: "nonlinear non-coset leaf
 partition `c > 3/2`"); `N_after 1` (the class is built and measured; verdict
 **sharpened**: no tested nonlinear leaf reaches `c > 3/2`; the cap is the
