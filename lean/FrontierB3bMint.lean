@@ -1354,6 +1354,195 @@ theorem bad_bound_gated {n h : Nat} (C : XorThrThr2 n h)
   simp only [Finset.card_empty, Nat.cast_zero, zero_mul, zero_div]
   exact herr
 
+/-! ## Stage 5 (mint_03): fast per-column estimate, conditional saving
+
+Procedure (DISCHARGED as a function): `fastColumnEstimate`
+evaluates the transformed circuit (its POLY_F2 layer over
+one-hot hidden bits, `transformOpCount` below) on every
+assignment of the column and averages — the Thm 5.2-style
+multi-output evaluation shape, with our exact indicator
+polys in place of the paper's randomized degree-
+`n^{1-ε/6}` polys. DISCHARGED: `fastColumnEstimate_eq`
+(it equals `columnAcceptProb` exactly, via
+`eval_transform`), `transformOpCount_le` (our polys cost at
+most `3 · 2^{2h} · (2h+1)` operations in the monomial-count
+measure below — exponential in `h`, NOT the paper's bound).
+
+Runtime saving is conditional on the NAMED analytic fields
+of `FastEstimateHyp` (each verbatim in its doc):
+`opCount_bound` (per-output poly evaluation cost, paper
+shape from Thm 5.2) and `lemma53_saving` (total runtime in
+`exponent_saving` shape, from Lemma 5.3's total bound over
+all columns via shared evaluation — the sharing mechanism
+is not formalized; naive accounting from the DISCHARGED
+counts `spec_card_proved` × `column_card_eq` gives
+`2^n · opCount`, no saving). `exponent_saving_of_fast` and
+`capp12_of_fast` are the conditional compositions: with
+`FastEstimateHyp` assumed, `exponent_saving` is discharged
+and `CappThrThr12Hyp` assembled (MintHyp at the degenerate
+partition `∅`, where `bad_bound` is discharged per mint_02;
+faithful `C`-dependent partitions are outside the banked
+`MintHyp.part` shape — see `sizeGate_dichotomy`). -/
+
+/-- Operation count of a monomial-list gate in the naive
+measure: one unit per variable occurrence plus one per
+monomial. -/
+def polyOpCount {ι : Type*} (G : PolyF2Gate ι) : Nat :=
+  ∑ s ∈ G.mons, (s.card + 1)
+
+/-- Total operation count of the transform's POLY_F2 layer. -/
+def transformOpCount {n h : Nat} (C : XorThrThr2 n h) : Nat :=
+  ∑ i, polyOpCount ((transform C).poly i)
+
+/-- DISCHARGED: an indicator polynomial over `κ` costs at
+most `2^|κ| · (|κ|+1)` (at most all assignments as monomials,
+each of size at most `|κ|`). -/
+theorem polyOpCount_indicatorPoly_le {κ : Type*} [Fintype κ]
+    [DecidableEq κ] (P : (κ → Bool) → Prop) [DecidablePred P] :
+    polyOpCount (indicatorPoly P) ≤
+      2 ^ (Fintype.card κ) * (Fintype.card κ + 1) := by
+  have hmem : ∀ s ∈ (indicatorPoly P).mons,
+      s.card + 1 ≤ Fintype.card κ + 1 := by
+    intro s hs
+    obtain ⟨a, _, rfl⟩ := Finset.mem_image.mp hs
+    have hle : (monomialOf a).card ≤ Fintype.card κ :=
+      Finset.card_image_le.trans_eq Finset.card_univ
+    omega
+  have hcard : (indicatorPoly P).mons.card ≤
+      2 ^ (Fintype.card κ) := by
+    show ((Finset.univ.filter P).image monomialOf).card ≤ _
+    refine (Finset.card_image_le.trans
+      (Finset.card_filter_le _ _)).trans_eq ?_
+    simp [Fintype.card_pi]
+  unfold polyOpCount
+  calc (∑ s ∈ (indicatorPoly P).mons, (s.card + 1))
+      ≤ ∑ _s ∈ (indicatorPoly P).mons, (Fintype.card κ + 1) :=
+        Finset.sum_le_sum hmem
+    _ = (indicatorPoly P).mons.card * (Fintype.card κ + 1) := by
+        simp only [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
+    _ ≤ 2 ^ (Fintype.card κ) * (Fintype.card κ + 1) := by
+        apply Nat.mul_le_mul_right
+        exact hcard
+
+/-- DISCHARGED: the transform's total poly operation count
+is at most `3 · 2^{2h} · (2h+1)` in the naive measure. -/
+theorem transformOpCount_le {n h : Nat} (C : XorThrThr2 n h) :
+    transformOpCount C ≤ 3 * (2 ^ (2 * h) * (2 * h + 1)) := by
+  have hc : Fintype.card (Fin h ⊕ Fin h) = 2 * h := by
+    simp [Fintype.card_sum, two_mul]
+  have hgate : ∀ i : Fin 3,
+      polyOpCount ((transform C).poly i) ≤
+        2 ^ (2 * h) * (2 * h + 1) := by
+    intro i
+    fin_cases i
+    · have hle := polyOpCount_indicatorPoly_le
+        (κ := Fin h ⊕ Fin h) (outPredL C)
+      rwa [hc] at hle
+    · have hle := polyOpCount_indicatorPoly_le
+        (κ := Fin h ⊕ Fin h) (outPredR C)
+      rwa [hc] at hle
+    · have hle := polyOpCount_indicatorPoly_le
+        (κ := Fin h ⊕ Fin h)
+        (fun b => outPredL C b ∧ outPredR C b)
+      rwa [hc] at hle
+  unfold transformOpCount
+  refine (Finset.sum_le_card_nsmul _ _
+    (2 ^ (2 * h) * (2 * h + 1)) (fun i _ => hgate i)).trans_eq ?_
+  simp [nsmul_eq_mul]
+
+/-- The fast per-column estimate procedure: evaluate the
+transformed circuit (multi-output POLY_F2 layer over one-hot
+hidden bits) on every assignment of the column and average. -/
+noncomputable def fastColumnEstimate {n h : Nat}
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) (w : Spec I) : ℝ :=
+  (((Column n I (extendSpec w)).filter
+    (fun x => (transform C).eval x = true)).card : ℝ) /
+      ((Column n I (extendSpec w)).card : ℝ)
+
+/-- DISCHARGED: the procedure is exact against the column
+acceptance probability (by `eval_transform`). Accuracy is
+not the issue; runtime is the named part below. -/
+theorem fastColumnEstimate_eq {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (w : Spec I) :
+    fastColumnEstimate C I w =
+      columnAcceptProb C I (extendSpec w) := by
+  have hfilter : (Column n I (extendSpec w)).filter
+        (fun x => (transform C).eval x = true) =
+      (Column n I (extendSpec w)).filter
+        (fun x => C.eval x = true) := by
+    apply Finset.filter_congr
+    intro x _
+    rw [eval_transform]
+  unfold fastColumnEstimate columnAcceptProb columnAcceptCount
+  rw [hfilter]
+
+/-- NAMED analytic bundle for the runtime side (accuracy of
+`fastColumnEstimate` is discharged above). Fields verbatim:
+- `runtime`, `opBound`, `sizeBound`: data choices (declared
+  step count of the fast procedure; per-output poly
+  evaluation cost bound; size gate `S(n)` shape).
+- `opCount_bound`: NAMED analytic hypothesis — for
+  size-gated circuits (`sizeOf C ≤ sizeBound n`), the poly
+  evaluation cost is at most `opBound n` (paper shape:
+  Thm 5.2's `m+1` outputs of degree `n^{1-ε/6}`; our exact
+  polys satisfy only the exponential
+  `transformOpCount_le`, discharged separately).
+- `lemma53_saving`: NAMED analytic hypothesis — the total
+  runtime (over all columns, shared evaluation) has the
+  `2^{n-c₀·n^δ}` saving form per `ε ∈ (0,1)` (Lemma 5.3
+  total bound `O(2^{n-n^{ε/50}})`; Claim 6.1.1 exponent
+  `ε/100`). The shared-evaluation mechanism is not
+  formalized; naive accounting from the discharged counts
+  (`spec_card_proved`, `column_card_eq`) is `2^n · opCount`.
+No field is inhabited here. -/
+structure FastEstimateHyp where
+  runtime : Nat → Nat
+  opBound : Nat → Nat
+  sizeBound : Nat → Nat
+  opCount_bound : ∀ {n h : Nat} (C : XorThrThr2 n h),
+    sizeOf C ≤ sizeBound n → transformOpCount C ≤ opBound n
+  lemma53_saving : ∀ ε : ℝ, 0 < ε → ε < 1 →
+    ∃ (δ c₀ : ℝ) (M : Nat), ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+      ∀ n, (runtime n : ℝ) ≤
+        M * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M
+
+/-- CONDITIONAL: `exponent_saving` for the fast runtime,
+from the named `lemma53_saving` field only. -/
+theorem exponent_saving_of_fast (H : FastEstimateHyp) :
+    ∀ ε : ℝ, 0 < ε → ε < 1 →
+      ∃ (δ c₀ : ℝ) (M : Nat), ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+        ∀ n, (H.runtime n : ℝ) ≤
+          M * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M :=
+  H.lemma53_saving
+
+/-- CONDITIONAL assembly (degenerate partition): a `MintHyp`
+instance from `FastEstimateHyp`, with `part = ∅` (where
+`bad_bound` is discharged, mint_02 `bad_bound_degenerate`;
+`errBad = 0`). -/
+noncomputable def mintHypOfFast (H : FastEstimateHyp) :
+    MintHyp where
+  part := fun _ => ∅
+  partCardBound := fun _ => 0
+  boundB := fun _ => 0
+  errBad := fun _ => 0
+  runtime := H.runtime
+  strongPart := fun n => ⟨by simp, by simp⟩
+  errBad_tendsto := tendsto_const_nhds
+  errBad_nonneg := fun _ => le_refl 0
+  bad_bound := by
+    intro n h C
+    simp [badSpecs_empty_card]
+  exponent_saving := H.lemma53_saving
+
+/-- CONDITIONAL (mint_03 composition): `CappThrThr12Hyp`
+from the named `FastEstimateHyp` analytic fields only —
+accuracy via the discharged `claim611Hyp_proved`, runtime
+saving via `lemma53_saving`. No unconditional fast CAPP
+claim: `lemma53_saving` and `opCount_bound` are unproved. -/
+noncomputable def capp12_of_fast (H : FastEstimateHyp) :
+    CappThrThr12Hyp :=
+  capp12OfMintHyp_only (mintHypOfFast H)
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -1381,5 +1570,9 @@ theorem bad_bound_gated {n h : Nat} (C : XorThrThr2 n h)
 #print axioms goodColumn_of_two_h_le
 #print axioms sizeGate_dichotomy
 #print axioms bad_bound_gated
+#print axioms transformOpCount_le
+#print axioms fastColumnEstimate_eq
+#print axioms exponent_saving_of_fast
+#print axioms capp12_of_fast
 
 end FrontierB3bMint
