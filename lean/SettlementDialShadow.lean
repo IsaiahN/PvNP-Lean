@@ -3876,6 +3876,79 @@ def quantumSimTransport_conditional {CircD : Nat → Type}
     SepTC0Hyp CircD inputLen size acceptProb :=
   sepTC0Hyp_of_quantumSim H simTime hfast
 
+/-! ## 35. loop_29: expanded-width cap and measure/PCR transfer
+fields
+
+Measure method (paper §1): expanded width is at most `n`
+(`expandedWidth_le_n`, DISCHARGED) and modus-ponens monotone
+(`expanded_mp_mono`, DISCHARGED); the extension step is the
+unique jump (dial_26 `width_collapse_example`). Hence any
+measure-gap size lower bound is at most `n` times the jump
+budget — no superpolynomial conclusion from width alone.
+PCR transfer (paper §2): degree lower bound plus a simulation
+field would give the EF lower bound; the simulation direction
+needed is false on PHP (poly EF proofs vs Ω(n) PCR degree,
+exact term in paper). -/
+
+/-- Expanded width is at most `n` (DISCHARGED). -/
+theorem expandedWidth_le_n {n : Nat} (σ : Fin n → Finset (Fin n))
+    (lines : List (Finset (Fin n))) :
+    expandedWidth σ lines ≤ n := by
+  induction lines with
+  | nil => simp [expandedWidth]
+  | cons F rest ih =>
+    simp only [expandedWidth, List.foldr_cons]
+    apply Nat.max_le.mpr
+    constructor
+    · exact le_trans (Finset.card_le_univ _) (by simp)
+    · exact ih
+
+/-- Modus-ponens monotonicity of expanded width (DISCHARGED):
+the conclusion's expanded vars are a subset of the major
+premise's. -/
+theorem expanded_mp_mono {n : Nat} (σ : Fin n → Finset (Fin n))
+    (A C : Finset (Fin n)) :
+    (expandedLine σ C).card ≤ (expandedLine σ (A ∪ C)).card := by
+  apply Finset.card_le_card
+  unfold expandedLine
+  exact Finset.biUnion_subset_biUnion_of_subset_left σ
+    Finset.subset_union_right
+
+/-- Measure-method field (named): a measure on formulas,
+bounded by `n` on every formula (kernel cap above for the
+width instance), with per-step jump budget `J` along an
+abstract step relation. Size lower bound = gap/J form. -/
+structure MeasureLBHyp (n J B : Nat) (measure : Finset (Fin n) → Nat)
+    (axioms : Finset (Finset (Fin n)))
+    (step : Finset (Fin n) → Finset (Fin n) → Prop) where
+  measure_le : ∀ F : Finset (Fin n), measure F ≤ n
+  axiom_bound : ∀ F ∈ axioms, measure F ≤ B
+  jump_bound : ∀ F G : Finset (Fin n), step F G →
+    measure G ≤ measure F + J
+
+/-- CONDITIONAL projection of the measure field. -/
+theorem measureLB_conditional {n J B : Nat}
+    {measure : Finset (Fin n) → Nat}
+    {axioms : Finset (Finset (Fin n))}
+    {step : Finset (Fin n) → Finset (Fin n) → Prop}
+    (H : MeasureLBHyp n J B measure axioms step)
+    (F G : Finset (Fin n)) (h : step F G) :
+    measure G ≤ measure F + J :=
+  H.jump_bound F G h
+
+/-- PCR-to-EF transfer field (named, REFUSED in the needed
+direction by the paper's PHP exact term): a PCR degree lower
+bound plus a simulation field (EF proofs to PCR proofs)
+implies the EF lower bound. -/
+structure PcrToEfHyp (pcrDegLB simField efLB : Prop) where
+  transfer : pcrDegLB → simField → efLB
+
+/-- CONDITIONAL projection of the PCR transfer field. -/
+theorem pcrToEf_conditional {pcrDegLB simField efLB : Prop}
+    (H : PcrToEfHyp pcrDegLB simField efLB)
+    (hdeg : pcrDegLB) (hsim : simField) : efLB :=
+  H.transfer hdeg hsim
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -3985,6 +4058,10 @@ def quantumSimTransport_conditional {CircD : Nat → Type}
 #print axioms sepTC0Hyp_of_quantumSim
 #print axioms fourierGrowthRoute_conditional
 #print axioms quantumSimTransport_conditional
+#print axioms expandedWidth_le_n
+#print axioms expanded_mp_mono
+#print axioms measureLB_conditional
+#print axioms pcrToEf_conditional
 #print axioms depth2Approx_accurate_conditional
 #print axioms depth2Construction_conditional
 #print axioms sepTC0Hyp_of_depthReduction
