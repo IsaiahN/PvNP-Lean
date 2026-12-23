@@ -4610,6 +4610,284 @@ theorem legWedgePerm_zero :
     [0, 0, 0, 0, 0, 0, 0, 0, 0]] := by
   decide
 
+/-! ## 43. loop_37: linear Koszul-Pieri flattenings for det3/perm3
+(kernel-certified ranks at tractable sizes)
+
+Construction (paper §1): for alpha with alpha' = alpha + one
+box, the linear map `B* (x) S_alpha(A) -> S_{alpha'}(A) (x) C`
+is `T_B (x) Id` followed by the Pieri projection
+`S_alpha(A) (x) A -> S_{alpha'}(A)` (Young symmetrizer of
+alpha' applied with the T-leg at the extra box). Opened
+basis: Gondi arXiv:2508.17845v2 (fetched): Pieri maps are the
+unique GL-invariant maps `S_lambda V (x) Sym^d V -> S_{lambda'} V`;
+Young flattening bound `Rk(T) >= ceil(rk(T')/r)`. Koszul case
+alpha=(1^p): SEARCH-TEXT (arXiv:1608.07486 snippet):
+"T wedge_p_A : B* (x) wedge^p A -> wedge^{p+1} A (x) C by first
+taking T_B (x) Id ... and then projecting to wedge^{p+1} A (x) C".
+
+Ranks certified below (integer-scaled matrices, adjugate
+minor certificates + kernel vectors): (1)->(1,1): det 9,
+perm 8; (1)->(2): det 8, perm 9; (1,1)->(2,1): 9=9;
+(1,1)->(1,1,1): 3=3. Larger flattenings
+((2)->(2,1) 18=18, (2)->(3) 15/18, (2,1)->(2,2) 18=18,
+(2,1)->(3,1) 21/24) are exact-fraction python only
+(paper §2): minor adjugates at those sizes are prohibitive
+literals. -/
+
+/-- Rows selected by index list. -/
+def rowsOf (idxs : List Nat) (M : List (List ℤ)) : List (List ℤ) :=
+  (M.zipIdx.filter (fun p => idxs.contains p.2)).map Prod.fst
+
+/-- Integer matrix-vector product. -/
+def matVecZ (M : List (List ℤ)) (v : List ℤ) : List ℤ :=
+  M.map (fun row => ((row.zip v).map (fun p => p.1 * p.2)).sum)
+
+def fl11_detZ : List (List ℤ) :=
+  [[0, 0, 0, 0, 0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 1, 0],
+    [-1, 0, 0, 0, -1, 0, 0, 0, 0],
+    [0, 0, 0, -1, 0, 0, 0, 0, 0],
+    [1, 0, 0, 0, 0, 0, 0, 0, 1],
+    [0, 0, 0, 0, 0, -1, 0, 0, 0],
+    [0, 0, 0, 0, -1, 0, 0, 0, -1],
+    [0, 1, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0, 0, 0, 0]]
+def adj_fl11_detZ : List (List ℤ) :=
+  [[0, 0, 1, 0, -1, 0, -1, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, -2, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, -2],
+    [0, 0, 0, 2, 0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 1, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0, 2, 0, 0, 0],
+    [-2, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, -2, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, -1, 0, -1, 0, 1, 0, 0]]
+/-- Minor certificate fl11_det: submatrix times adjugate is
+`-2 I` (DISCHARGED by decide) — rank >= 9. -/
+theorem cert_fl11_det :
+    matMulZ fl11_detZ adj_fl11_detZ = [[-2, 0, 0, 0, 0, 0, 0, 0, 0], [0, -2, 0, 0, 0, 0, 0, 0, 0], [0, 0, -2, 0, 0, 0, 0, 0, 0], [0, 0, 0, -2, 0, 0, 0, 0, 0], [0, 0, 0, 0, -2, 0, 0, 0, 0], [0, 0, 0, 0, 0, -2, 0, 0, 0], [0, 0, 0, 0, 0, 0, -2, 0, 0], [0, 0, 0, 0, 0, 0, 0, -2, 0], [0, 0, 0, 0, 0, 0, 0, 0, -2]] := by
+  decide
+
+def fl11_permZ : List (List ℤ) :=
+  [[0, 0, 0, 0, 0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, -1, 0],
+    [1, 0, 0, 0, -1, 0, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0, 0, 0],
+    [1, 0, 0, 0, 0, 0, 0, 0, -1],
+    [0, 0, 0, 0, 0, -1, 0, 0, 0],
+    [0, 0, 0, 0, 1, 0, 0, 0, -1],
+    [0, 1, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, -1, 0, 0, 0, 0, 0, 0]]
+def adj_fl11_permZ : List (List ℤ) :=
+  [[0, 0, 0, 0, -1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, -1, 0],
+    [0, 0, 0, 0, 0, 0, 0, 1],
+    [0, 0, 0, -1, 0, 0, 0, 0],
+    [0, 0, 1, 0, -1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 1, 0, 0],
+    [-1, 0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0, 0, 0]]
+/-- Minor certificate fl11_perm: submatrix times adjugate is
+`-1 I` (DISCHARGED by decide) — rank >= 8. -/
+theorem cert_fl11_perm :
+    matMulZ (rowsOf [0, 1, 2, 3, 4, 5, 7, 8] (colsOf [0, 1, 2, 3, 4, 5, 6, 7] fl11_permZ)) adj_fl11_permZ = [[-1, 0, 0, 0, 0, 0, 0, 0], [0, -1, 0, 0, 0, 0, 0, 0], [0, 0, -1, 0, 0, 0, 0, 0], [0, 0, 0, -1, 0, 0, 0, 0], [0, 0, 0, 0, -1, 0, 0, 0], [0, 0, 0, 0, 0, -1, 0, 0], [0, 0, 0, 0, 0, 0, -1, 0], [0, 0, 0, 0, 0, 0, 0, -1]] := by
+  decide
+
+def kern_fl11_permZ : List ℤ :=
+  [1, 0, 0, 0, 1, 0, 0, 0, 1]
+/-- Kernel certificate fl11_perm: matrix times kernel vector
+is zero (DISCHARGED by decide) — rank <= 8. -/
+theorem kern_fl11_perm :
+    matVecZ fl11_permZ kern_fl11_permZ = [0, 0, 0, 0, 0, 0, 0, 0, 0] := by
+  decide
+
+def fl12_detZ : List (List ℤ) :=
+  [[0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, -2, 0, 0],
+    [0, 0, 0, 2, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, -1, 0],
+    [-1, 0, 0, 0, 1, 0, 0, 0, 0],
+    [0, 0, 0, -1, 0, 0, 0, 0, 0],
+    [1, 0, 0, 0, 0, 0, 0, 0, -1],
+    [0, 0, 0, 0, 0, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 2, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, -2, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, -1, 0, 0, 0, 1],
+    [0, 1, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, -1, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, -2, 0, 0, 0],
+    [0, 0, 2, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]]
+def adj_fl12_detZ : List (List ℤ) :=
+  [[0, 0, 0, 0, -8, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 4, 0],
+    [0, 0, 0, 0, 0, 0, 0, 8],
+    [0, -4, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, -8, -8, 0, 0, 0],
+    [0, 0, 0, 0, 0, -8, 0, 0],
+    [4, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 8, 0, 0, 0, 0, 0]]
+/-- Minor certificate fl12_det: submatrix times adjugate is
+`-8 I` (DISCHARGED by decide) — rank >= 8. -/
+theorem cert_fl12_det :
+    matMulZ (rowsOf [1, 2, 4, 5, 7, 8, 11, 14] (colsOf [0, 1, 2, 3, 4, 5, 6, 7] fl12_detZ)) adj_fl12_detZ = [[-8, 0, 0, 0, 0, 0, 0, 0], [0, -8, 0, 0, 0, 0, 0, 0], [0, 0, -8, 0, 0, 0, 0, 0], [0, 0, 0, -8, 0, 0, 0, 0], [0, 0, 0, 0, -8, 0, 0, 0], [0, 0, 0, 0, 0, -8, 0, 0], [0, 0, 0, 0, 0, 0, -8, 0], [0, 0, 0, 0, 0, 0, 0, -8]] := by
+  decide
+
+def kern_fl12_detZ : List ℤ :=
+  [1, 0, 0, 0, 1, 0, 0, 0, 1]
+/-- Kernel certificate fl12_det: matrix times kernel vector
+is zero (DISCHARGED by decide) — rank <= 8. -/
+theorem kern_fl12_det :
+    matVecZ fl12_detZ kern_fl12_detZ = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] := by
+  decide
+
+def fl12_permZ : List (List ℤ) :=
+  [[0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 2, 0, 0],
+    [0, 0, 0, 2, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 1, 0],
+    [1, 0, 0, 0, 1, 0, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0, 0, 0],
+    [1, 0, 0, 0, 0, 0, 0, 0, 1],
+    [0, 0, 0, 0, 0, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 2, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 2, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 1, 0, 0, 0, 1],
+    [0, 1, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 2, 0, 0, 0],
+    [0, 0, 2, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]]
+def adj_fl12_permZ : List (List ℤ) :=
+  [[0, 0, 0, 8, 8, 0, 0, -8, 0],
+    [0, 0, 0, 0, 0, 0, 8, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 16],
+    [0, 8, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 8, -8, 0, 0, 8, 0],
+    [0, 0, 0, 0, 0, 16, 0, 0, 0],
+    [8, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 16, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, -8, 8, 0, 0, 8, 0]]
+/-- Minor certificate fl12_perm: submatrix times adjugate is
+`16 I` (DISCHARGED by decide) — rank >= 9. -/
+theorem cert_fl12_perm :
+    matMulZ (rowsOf [1, 2, 4, 5, 7, 8, 11, 12, 14] (colsOf [0, 1, 2, 3, 4, 5, 6, 7, 8] fl12_permZ)) adj_fl12_permZ = [[16, 0, 0, 0, 0, 0, 0, 0, 0], [0, 16, 0, 0, 0, 0, 0, 0, 0], [0, 0, 16, 0, 0, 0, 0, 0, 0], [0, 0, 0, 16, 0, 0, 0, 0, 0], [0, 0, 0, 0, 16, 0, 0, 0, 0], [0, 0, 0, 0, 0, 16, 0, 0, 0], [0, 0, 0, 0, 0, 0, 16, 0, 0], [0, 0, 0, 0, 0, 0, 0, 16, 0], [0, 0, 0, 0, 0, 0, 0, 0, 16]] := by
+  decide
+
+def flw21_detZ : List (List ℤ) :=
+  [[0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, -4, 0, 0],
+    [0, 0, 0, 4, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, -4, 0],
+    [0, 0, 0, 0, 4, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 2, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [-2, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 2, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, -2],
+    [0, -2, 0, 0, 0, 2, 0, 0, 0],
+    [0, 0, 0, -2, 0, 0, 0, 0, 0],
+    [2, 0, 0, 0, 0, 0, 0, 0, 2],
+    [0, 0, 0, 0, 0, -2, 0, 0, 0],
+    [0, 0, 0, 0, -2, 0, 0, 0, 0],
+    [0, 2, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 4],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, -4, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, -2, 0, 0, 0],
+    [0, 0, 2, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]]
+def adj_flw21_detZ : List (List ℤ) :=
+  [[0, 0, 0, 0, -8192, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, -8192, -8192, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, -4096],
+    [0, 4096, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 4096, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, -8192, 0],
+    [-4096, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, -4096, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, -8192, 0, 0, 0]]
+/-- Minor certificate flw21_det: submatrix times adjugate is
+`16384 I` (DISCHARGED by decide) — rank >= 9. -/
+theorem cert_flw21_det :
+    matMulZ (rowsOf [1, 2, 4, 5, 8, 10, 11, 14, 20] (colsOf [0, 1, 2, 3, 4, 5, 6, 7, 8] flw21_detZ)) adj_flw21_detZ = [[16384, 0, 0, 0, 0, 0, 0, 0, 0], [0, 16384, 0, 0, 0, 0, 0, 0, 0], [0, 0, 16384, 0, 0, 0, 0, 0, 0], [0, 0, 0, 16384, 0, 0, 0, 0, 0], [0, 0, 0, 0, 16384, 0, 0, 0, 0], [0, 0, 0, 0, 0, 16384, 0, 0, 0], [0, 0, 0, 0, 0, 0, 16384, 0, 0], [0, 0, 0, 0, 0, 0, 0, 16384, 0], [0, 0, 0, 0, 0, 0, 0, 0, 16384]] := by
+  decide
+
+def flw21_permZ : List (List ℤ) :=
+  [[0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 4, 0, 0],
+    [0, 0, 0, 4, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 4, 0],
+    [0, 0, 0, 0, 4, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 2, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [2, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 2, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 2],
+    [0, 2, 0, 0, 0, 2, 0, 0, 0],
+    [0, 0, 0, 2, 0, 0, 0, 0, 0],
+    [2, 0, 0, 0, 0, 0, 0, 0, -2],
+    [0, 0, 0, 0, 0, -2, 0, 0, 0],
+    [0, 0, 0, 0, 2, 0, 0, 0, 0],
+    [0, 2, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 4],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 4, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 2, 0, 0, 0],
+    [0, 0, 2, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]]
+def adj_flw21_permZ : List (List ℤ) :=
+  [[0, 0, 0, 0, 8192, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 8192, 8192, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 4096],
+    [0, 4096, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 4096, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, -8192, 0],
+    [4096, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 4096, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 8192, 0, 0, 0]]
+/-- Minor certificate flw21_perm: submatrix times adjugate is
+`16384 I` (DISCHARGED by decide) — rank >= 9. -/
+theorem cert_flw21_perm :
+    matMulZ (rowsOf [1, 2, 4, 5, 8, 10, 11, 14, 20] (colsOf [0, 1, 2, 3, 4, 5, 6, 7, 8] flw21_permZ)) adj_flw21_permZ = [[16384, 0, 0, 0, 0, 0, 0, 0, 0], [0, 16384, 0, 0, 0, 0, 0, 0, 0], [0, 0, 16384, 0, 0, 0, 0, 0, 0], [0, 0, 0, 16384, 0, 0, 0, 0, 0], [0, 0, 0, 0, 16384, 0, 0, 0, 0], [0, 0, 0, 0, 0, 16384, 0, 0, 0], [0, 0, 0, 0, 0, 0, 16384, 0, 0], [0, 0, 0, 0, 0, 0, 0, 16384, 0], [0, 0, 0, 0, 0, 0, 0, 0, 16384]] := by
+  decide
+
+def flw111_detZ : List (List ℤ) :=
+  [[0, 0, 0, -2, 0, 0, 0, -2, 0],
+    [2, 0, 0, 0, 0, 0, 0, 0, -2],
+    [0, 2, 0, 0, 0, 2, 0, 0, 0]]
+def adj_flw111_detZ : List (List ℤ) :=
+  [[0, -4, 0],
+    [0, 0, -4],
+    [4, 0, 0]]
+/-- Minor certificate flw111_det: submatrix times adjugate is
+`-8 I` (DISCHARGED by decide) — rank >= 3. -/
+theorem cert_flw111_det :
+    matMulZ (rowsOf [0, 1, 2] (colsOf [0, 1, 3] flw111_detZ)) adj_flw111_detZ = [[-8, 0, 0], [0, -8, 0], [0, 0, -8]] := by
+  decide
+
+def flw111_permZ : List (List ℤ) :=
+  [[0, 0, 0, 2, 0, 0, 0, -2, 0],
+    [2, 0, 0, 0, 0, 0, 0, 0, 2],
+    [0, -2, 0, 0, 0, 2, 0, 0, 0]]
+def adj_flw111_permZ : List (List ℤ) :=
+  [[0, -4, 0],
+    [0, 0, 4],
+    [-4, 0, 0]]
+/-- Minor certificate flw111_perm: submatrix times adjugate is
+`-8 I` (DISCHARGED by decide) — rank >= 3. -/
+theorem cert_flw111_perm :
+    matMulZ (rowsOf [0, 1, 2] (colsOf [0, 1, 3] flw111_permZ)) adj_flw111_permZ = [[-8, 0, 0], [0, -8, 0], [0, 0, -8]] := by
+  decide
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -4781,6 +5059,16 @@ theorem legWedgePerm_zero :
 #print axioms certLeg_wedge2_det
 #print axioms legSymDet_zero
 #print axioms legWedgePerm_zero
+#print axioms cert_fl11_det
+#print axioms cert_fl11_perm
+#print axioms kern_fl11_perm
+#print axioms cert_fl12_det
+#print axioms kern_fl12_det
+#print axioms cert_fl12_perm
+#print axioms cert_flw21_det
+#print axioms cert_flw21_perm
+#print axioms cert_flw111_det
+#print axioms cert_flw111_perm
 #print axioms hashingEstimator_conditional
 #print axioms easyWitness_accurate_conditional
 #print axioms easyWitnessGeneral_conditional
