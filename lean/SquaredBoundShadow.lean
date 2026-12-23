@@ -270,7 +270,18 @@ under all-true-prefix `hreg'`, same tower bound), and
 prec seed transfer (`precRoundVal_layerK_seed_agree`);
 two-sided prescription / per-round regime control for
 outer depth `>= 1` remains the exact open term (see
-loop_sqbound_38).
+loop_sqbound_38), and (loop sqbound_39, PHASE 2 fill-in)
+two-sided prescription (`twoSidedPoint`/`bndTS`:
+vanishing + inflated false-branch lower bounds;
+queried-prefix inequality `twoSidedPoint_ineq_at` at
+non-forced nodes; construction validated on the
+sq38 counterexample instance by decide) with conditional
+comp-outer bound under CoordialPrefix inners
+(`pair_hit_bound_compOuter_twoSided`, bound
+`bndTS O D (max m (a+I+O+1))`); discharging its
+`hhitint`/`hV` hypotheses (interior at the given hit +
+no composed path extending queried false-branches)
+remains the exact open term (see loop_sqbound_39).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
