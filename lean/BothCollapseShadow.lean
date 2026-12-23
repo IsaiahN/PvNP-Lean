@@ -25826,6 +25826,328 @@ theorem Env5sharp3_precRight_clock_ge : ∀ t,
         Nat.pow_le_pow_left (by omega) _
 
 
+/-! ## Phase 2 fortify: precRight actuals + sharp4 (loop_collapse_39)
+
+Actual prec semantics (empty oracle): prec cf cg at
+pair a m: cf(a) output y (query: 0), recursive prec
+at pair a y at fuel-1, then cg at round input
+pair a (pair y i). For precRight (cf=query):
+y=0, recursive input pair a 0 (snd 0), round input
+pair a (pair 0 0)=pair a 0 (snd 0): round-output
+snd collapses to 0 at every level.
+`precRight_eval_pair_zero` (E0, kernel): snd-0
+inputs evaluate to (0,1) under guards.
+`precRight_eval_succ` (E1, kernel): snd>=1 inputs
+at fuel>=2 evaluate to (0,3) under guards
+(1 query cf + 1 recursive snd0 + 1 cg at round
+pair a 0). `tmCost_precRight_le_three` (kernel):
+(tmCost empty F (precRight k) z).2 <= 3 for all
+k F z (guard-fail cases evaluate to none, cost 0).
+`tmCost_precRight_clock_lt` (kernel): clock actual
+tmCost at (6t+7, R_{3t+3}, 0) is (6t+7,1) < altQ:
+actuals GAP-SIDE, no saturation.
+Sharp4 (kernel defs): `roundInp` (actual round
+input via out0Val), `BudOk4` (prec clause charges
+cg only at roundInp, snd=0 branch cf only),
+`stopSumB4` (prec clause max(cf, cg at roundInp)),
+`Env5sharp4aux` (prec clause mirrors actual
+single-step recursion: cf + prevE at pair a y +
+cg at roundInp; snd=0: cf only),
+`Env5sharp4`; `BudOk4_of_stopSumB4` (kernel).
+Family soundness (kernel):
+`tmCost_le_Env5sharp4_precRight`: tmCost <=
+Env5sharp4 on precRight family (eval cases +
+aux4>=1 / snd0=1 / snd>=1>=3 at fuel>=2 under
+guards, guard-fail cost 0). Clock evaluation:
+`Env5sharp4_precRight_clock_lt`: Env5sharp4
+(6t+7) (R_{3t+3}) 0 = 1 < altQ (2t+1) all t
+(snd0 clause). General-codes soundness
+tmCost<=Env5sharp4 NOT proved: named term =
+prec case qb+qi+qz decomposition against
+roundInp budgets for arbitrary cf/cg via
+prec_eval_levels (precRight cases proved here).
+Verdict UNKNOWN, minimum stays 7. -/
+
+theorem precRight_eval_pair_zero : ∀ (k G a : Nat), a ≤ G → Nat.pair a 0 ≤ G →
+    OEvalnQ (fun _ => false) (G + 1) (precRight k) (Nat.pair a 0) = some (0, 1) := by
+  intro k
+  induction k with
+  | zero =>
+    intro G a _ hg
+    simp [precRight, OEvalnQ, hg]
+  | succ k ih =>
+    intro G a ha hg
+    have hq : OEvalnQ (fun _ => false) (G + 1) .query a = some (0, 1) := by
+      simp [OEvalnQ, ha]
+    simp [precRight, OEvalnQ, Nat.unpair_pair, hg, hq]
+
+theorem precRight_eval_succ_one : ∀ (k G a : Nat), a ≤ G + 1 → Nat.pair a 0 ≤ G →
+    Nat.pair a 1 ≤ G + 1 →
+    OEvalnQ (fun _ => false) (G + 2) (precRight (k + 1)) (Nat.pair a 1) = some (0, 3) := by
+  intro k G a ha hg0 hg
+  have h00 : Nat.pair 0 0 = 0 := by rw [pair_eq_local]; norm_num
+  have hpa : a ≤ Nat.pair a 0 := by
+    rw [pair_eq_local]
+    split_ifs with h
+    · omega
+    · omega
+  have hq : OEvalnQ (fun _ => false) (G + 2) .query a = some (0, 1) := by
+    simp [OEvalnQ, ha]
+  have hrec : OEvalnQ (fun _ => false) (G + 1) (precRight (k + 1)) (Nat.pair a 0) = some (0, 1) :=
+    precRight_eval_pair_zero (k + 1) G a (by omega) hg0
+  have hcg : OEvalnQ (fun _ => false) (G + 2) (precRight k) (Nat.pair a (Nat.pair 0 0)) = some (0, 1) := by
+    rw [h00]
+    exact precRight_eval_pair_zero k (G + 1) a ha (by omega)
+  have haG : a ≤ G := by omega
+  simp [precRight, OEvalnQ, Nat.unpair_pair, hg, hg0, haG, hq, hrec, hcg]
+
+theorem tmCost_precRight_snd0_le_one : ∀ (k F a : Nat),
+    (tmCost (fun _ => false) F (precRight k) (Nat.pair a 0)).2 ≤ 1 := by
+  intro k F a
+  cases hev : OEvalnQ (fun _ => false) F (precRight k) (Nat.pair a 0) with
+  | none => simp [tmCost, hev]
+  | some p =>
+    obtain ⟨y, q⟩ := p
+    simp only [tmCost, hev]
+    cases F with
+    | zero => simp [OEvalnQ] at hev
+    | succ G =>
+      by_cases hgouter : Nat.pair a 0 ≤ G
+      · by_cases ha : a ≤ G
+        · have he2 := precRight_eval_pair_zero k G a ha hgouter
+          rw [he2] at hev
+          injection hev with h1
+          injection h1 with _ hq
+          omega
+        · cases k with
+          | zero =>
+            have hev2 : OEvalnQ (fun _ => false) (G + 1) (precRight 0) (Nat.pair a 0) = some (0, 1) := by
+              simp [precRight, OEvalnQ, hgouter]
+            rw [hev2] at hev
+            injection hev with h1
+            injection h1 with _ hq
+            omega
+          | succ k =>
+            exfalso
+            obtain ⟨⟨zc, qc, hcf⟩, -, -⟩ := prec_eval_levels 0 (G + 1) a y q hev 0 (Nat.zero_le _)
+            simp only [Nat.sub_zero] at hcf
+            have hnone := OEvalnQ_none_of_gt (fun _ => false) G .query a (by omega)
+            rw [hnone] at hcf
+            simp at hcf
+      · exfalso
+        have hnone := OEvalnQ_none_of_gt (fun _ => false) G (precRight k) (Nat.pair a 0) (by omega)
+        rw [hnone] at hev
+        simp at hev
+
+theorem tmCost_precRight_clock_lt : ∀ t,
+    (tmCost (fun _ => false) (6 * t + 7) (precRight (3 * t + 3)) 0).2 < altQ (2 * t + 1) := by
+  intro t
+  have h00 : Nat.pair 0 0 = 0 := by rw [pair_eq_local]; norm_num
+  have hev := precRight_eval_pair_zero (3 * t + 3) (6 * t + 6) 0 (Nat.zero_le _) (by omega)
+  have hev' : OEvalnQ (fun _ => false) (6 * t + 7) (precRight (3 * t + 3)) 0 = some (0, 1) := by
+    show OEvalnQ (fun _ => false) (6 * t + 7) (precRight (3 * t + 3)) (Nat.pair 0 0) = some (0, 1)
+    exact hev
+  have htm : tmCost (fun _ => false) (6 * t + 7) (precRight (3 * t + 3)) 0 = (6 * t + 7, 1) := by
+    simp [tmCost, hev']
+  rw [htm]
+  have h3 : (3 : Nat) ≤ 3 ^ (2 * t + 1) := by
+    calc (3 : Nat) = 3 ^ 1 := (pow_one _).symm
+      _ ≤ 3 ^ (2 * t + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
+  have ha := altQ_eq (2 * t + 1)
+  omega
+
+theorem out0Val_query_of_le : ∀ (a G : Nat), a ≤ G + 1 → out0Val .query a (G + 2) = 0 :=
+  fun a G ha => (out0Val_spec .query a (G + 2) 0 1 (by simp [OEvalnQ, ha])).symm
+
+theorem out0Val_precRight_pair_zero : ∀ (k a G : Nat), a ≤ G → Nat.pair a 0 ≤ G →
+    out0Val (precRight k) (Nat.pair a 0) (G + 1) = 0 :=
+  fun k a G ha hg => (out0Val_spec _ _ _ 0 1 (precRight_eval_pair_zero k G a ha hg)).symm
+
+def roundInp (F : Nat) (cf cg : OCode) (x : Nat) : Nat :=
+  Nat.pair x.unpair.1 (Nat.pair (out0Val cf x.unpair.1 F)
+    (out0Val (.prec cf cg) (Nat.pair x.unpair.1 (out0Val cf x.unpair.1 F)) (F - 1)))
+
+def BudOk4 (F : Nat) : Nat → OCode → Nat → Nat → Prop
+  | 0, _, _, _ => True
+  | _, .zero, _, _ => True
+  | _, .succ, _, _ => True
+  | _, .left, _, _ => True
+  | _, .right, _, _ => True
+  | _, .query, _, _ => True
+  | d + 1, .pair cf cg, x, v => BudOk4 F d cf x v ∧ BudOk4 F d cg x v
+  | d + 1, .comp cf cg, x, v =>
+      BudOk4 F d cg x v ∧ BudOk4 F d cf (min (out0Val cg x F) (F - 1)) v
+  | d + 1, .prec cf cg, x, v =>
+      BudOk4 F d cf x.unpair.1 v ∧ (x.unpair.2 = 0 ∨ BudOk4 F d cg (roundInp F cf cg x) v)
+  | d + 1, .rfind' cf, x, v => stopIdx cf x F ≤ v
+      ∧ ∀ k, k ≤ stopIdx cf x F →
+        BudOk4 F d cf (Nat.pair x.unpair.1 (x.unpair.2 + k)) (v - k)
+
+def stopSumB4 (F : Nat) : Nat → OCode → Nat → Nat
+  | 0, _, _ => 0
+  | _, .zero, _ => 0
+  | _, .succ, _ => 0
+  | _, .left, _ => 0
+  | _, .right, _ => 0
+  | _, .query, _ => 0
+  | d + 1, .pair cf cg, x => max (stopSumB4 F d cf x) (stopSumB4 F d cg x)
+  | d + 1, .comp cf cg, x =>
+      max (stopSumB4 F d cg x) (stopSumB4 F d cf (min (out0Val cg x F) (F - 1)))
+  | d + 1, .prec cf cg, x =>
+      max (stopSumB4 F d cf x.unpair.1)
+        (if x.unpair.2 = 0 then 0 else stopSumB4 F d cg (roundInp F cf cg x))
+  | d + 1, .rfind' cf, x => stopIdx cf x F
+      + EBSumOfC (fun k => k + stopSumB4 F d cf (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+          (stopIdx cf x F)
+
+theorem BudOk4_of_stopSumB4 : ∀ (F d : Nat) (c : OCode) (x v : Nat),
+    stopSumB4 F d c x ≤ v → BudOk4 F d c x v := by
+  intro F d
+  induction d with
+  | zero => intro c x v _; trivial
+  | succ d ih =>
+    intro c x v hv
+    cases c with
+    | zero => trivial
+    | succ => trivial
+    | left => trivial
+    | right => trivial
+    | query => trivial
+    | pair cf cg =>
+      refine ⟨ih cf x v (le_trans (Nat.le_max_left _ _) hv),
+        ih cg x v (le_trans (Nat.le_max_right _ _) hv)⟩
+    | comp cf cg =>
+      refine ⟨ih cg x v (le_trans (Nat.le_max_left _ _) hv),
+        ih cf _ v (le_trans (Nat.le_max_right _ _) hv)⟩
+    | prec cf cg =>
+      refine ⟨ih cf x.unpair.1 v (le_trans (Nat.le_max_left _ _) hv), ?_⟩
+      by_cases hsnd : x.unpair.2 = 0
+      · exact Or.inl hsnd
+      · refine Or.inr (ih cg _ v (le_trans ?_ hv))
+        show stopSumB4 F d cg (roundInp F cf cg x)
+          ≤ max (stopSumB4 F d cf x.unpair.1)
+              (if x.unpair.2 = 0 then 0 else stopSumB4 F d cg (roundInp F cf cg x))
+        rw [if_neg hsnd]
+        exact Nat.le_max_right _ _
+    | rfind' cf =>
+      have h2 : stopSumB4 F (d + 1) (.rfind' cf) x
+          = stopIdx cf x F
+            + EBSumOfC (fun k => k + stopSumB4 F d cf (Nat.pair x.unpair.1 (x.unpair.2 + k)))
+                (stopIdx cf x F) := rfl
+      refine ⟨by omega, fun k hk => ih cf _ (v - k) ?_⟩
+      have h1 : k + stopSumB4 F d cf (Nat.pair x.unpair.1 (x.unpair.2 + k))
+          ≤ EBSumOfC (fun k => k + stopSumB4 F d cf
+              (Nat.pair x.unpair.1 (x.unpair.2 + k))) (stopIdx cf x F) :=
+        le_EBSumOfC (g := fun k => k + stopSumB4 F d cf
+          (Nat.pair x.unpair.1 (x.unpair.2 + k))) hk
+      omega
+
+def Env5sharp4aux (prevE : OCode → Nat → Nat) (F : Nat) :
+    Nat → OCode → Nat → Nat → Nat
+  | 0, _, _, _ => 0
+  | _, .zero, _, _ => 0
+  | _, .succ, _, _ => 0
+  | _, .left, _, _ => 0
+  | _, .right, _, _ => 0
+  | _, .query, _, _ => 1
+  | d + 1, .pair cf cg, x, v =>
+      Env5sharp4aux prevE F d cf x v + Env5sharp4aux prevE F d cg x v
+  | d + 1, .comp cf cg, x, v =>
+      Env5sharp4aux prevE F d cg x v
+      + Env5sharp4aux prevE F d cf (min (out0Val cg x F) (F - 1)) v
+  | d + 1, .prec cf cg, x, v =>
+      if x.unpair.2 = 0 then Env5sharp4aux prevE F d cf x.unpair.1 v
+      else Env5sharp4aux prevE F d cf x.unpair.1 v
+        + prevE (.prec cf cg) (Nat.pair x.unpair.1 (out0Val cf x.unpair.1 F))
+        + Env5sharp4aux prevE F d cg (roundInp F cf cg x) v
+  | d + 1, .rfind' cf, x, v => EBSumOfC
+      (fun k => Env5sharp4aux prevE F d cf (Nat.pair x.unpair.1 (x.unpair.2 + k)) (v - k))
+      (min (stopIdx cf x F) v)
+
+def Env5sharp4 : Nat → OCode → Nat → Nat
+  | 0, _, _ => 0
+  | F + 1, c, x => Env5sharp4aux (fun c x => Env5sharp4 F c x) (F + 1)
+      (codeSize c) c x (stopSumB4 (F + 1) (codeSize c) c x)
+
+theorem Env5sharp4aux_query_eq_one (prevE : OCode → Nat → Nat) (F d : Nat) (hd : 1 ≤ d) (z v : Nat) :
+    Env5sharp4aux prevE F d .query z v = 1 := by
+  cases d with
+  | zero => omega
+  | succ d => rfl
+
+theorem Env5sharp4aux_precRight_ge_one : ∀ (k : Nat) (prevE : OCode → Nat → Nat) (F d z v : Nat),
+    2 * k + 1 ≤ d → 1 ≤ Env5sharp4aux prevE F d (precRight k) z v := by
+  intro k
+  induction k with
+  | zero =>
+    intro prevE F d z v hd
+    cases d with
+    | zero => omega
+    | succ d => exact (Env5sharp4aux_query_eq_one prevE F (d + 1) (by omega) z v).ge
+  | succ k ih =>
+    intro prevE F d z v hd
+    cases d with
+    | zero => omega
+    | succ d =>
+      show 1 ≤ (if z.unpair.2 = 0 then Env5sharp4aux prevE F d .query z.unpair.1 v
+        else Env5sharp4aux prevE F d .query z.unpair.1 v
+          + prevE (.prec .query (precRight k)) (Nat.pair z.unpair.1 (out0Val .query z.unpair.1 F))
+          + Env5sharp4aux prevE F d (precRight k) (roundInp F .query (precRight k) z) v)
+      by_cases hsnd : z.unpair.2 = 0
+      · rw [if_pos hsnd]
+        exact (Env5sharp4aux_query_eq_one prevE F d (by omega) z.unpair.1 v).ge
+      · rw [if_neg hsnd]
+        have hq : Env5sharp4aux prevE F d .query z.unpair.1 v = 1 :=
+          Env5sharp4aux_query_eq_one prevE F d (by omega) z.unpair.1 v
+        omega
+
+theorem Env5sharp4_precRight_snd0_eq_one : ∀ (F k : Nat) (x : Nat), x.unpair.2 = 0 →
+    Env5sharp4 (F + 1) (precRight k) x = 1 := by
+  intro F k x hx
+  cases k with
+  | zero => rfl
+  | succ k =>
+    show Env5sharp4aux (fun c x => Env5sharp4 F c x) (F + 1) (codeSize (precRight (k + 1)))
+      (precRight (k + 1)) x (stopSumB4 (F + 1) (codeSize (precRight (k + 1))) (precRight (k + 1)) x) = 1
+    rw [codeSize_precRight]
+    show (if x.unpair.2 = 0 then Env5sharp4aux (fun c x => Env5sharp4 F c x) (F + 1) (2 * (k + 1)) .query x.unpair.1
+        (stopSumB4 (F + 1) (2 * (k + 1) + 1) (precRight (k + 1)) x)
+      else Env5sharp4aux (fun c x => Env5sharp4 F c x) (F + 1) (2 * (k + 1)) .query x.unpair.1
+          (stopSumB4 (F + 1) (2 * (k + 1) + 1) (precRight (k + 1)) x)
+        + (fun c x => Env5sharp4 F c x) (.prec .query (precRight k))
+            (Nat.pair x.unpair.1 (out0Val .query x.unpair.1 (F + 1)))
+        + Env5sharp4aux (fun c x => Env5sharp4 F c x) (F + 1) (2 * (k + 1)) (precRight k)
+            (roundInp (F + 1) .query (precRight k) x)
+            (stopSumB4 (F + 1) (2 * (k + 1) + 1) (precRight (k + 1)) x)) = 1
+    rw [if_pos hx]
+    exact Env5sharp4aux_query_eq_one (fun c x => Env5sharp4 F c x) (F + 1) (2 * (k + 1)) (by omega) x.unpair.1 (stopSumB4 (F + 1) (2 * (k + 1) + 1) (precRight (k + 1)) x)
+
+theorem tmCost_le_Env5sharp4_precRight_snd0 : ∀ (k F a : Nat),
+    (tmCost (fun _ => false) F (precRight k) (Nat.pair a 0)).2
+      ≤ Env5sharp4 F (precRight k) (Nat.pair a 0) := by
+  intro k F a
+  cases F with
+  | zero =>
+    rw [tmCost_zero]
+    exact Nat.zero_le _
+  | succ F =>
+    have hsnd0 : (Nat.pair a 0).unpair.2 = 0 := by rw [Nat.unpair_pair]
+    rw [Env5sharp4_precRight_snd0_eq_one F k (Nat.pair a 0) hsnd0]
+    exact tmCost_precRight_snd0_le_one k (F + 1) a
+
+theorem Env5sharp4_precRight_clock_lt : ∀ t,
+    Env5sharp4 (6 * t + 7) (precRight (3 * t + 3)) 0 < altQ (2 * t + 1) := by
+  intro t
+  have hE : Env5sharp4 (6 * t + 7) (precRight (3 * t + 3)) 0 = 1 :=
+    Env5sharp4_precRight_snd0_eq_one (6 * t + 6) (3 * t + 3) 0 rfl
+  rw [hE]
+  have h3 : (3 : Nat) ≤ 3 ^ (2 * t + 1) := by
+    calc (3 : Nat) = 3 ^ 1 := (pow_one _).symm
+      _ ≤ 3 ^ (2 * t + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
+  have ha := altQ_eq (2 * t + 1)
+  omega
+
+
 #print axioms eval_empty_le_Ψv3_aux
 
 
@@ -25976,6 +26298,17 @@ theorem Env5sharp3_precRight_clock_ge : ∀ t,
 #print axioms codeSize_precRight
 #print axioms Env5sharp3aux_precRight_ge
 #print axioms Env5sharp3_precRight_clock_ge
+#print axioms precRight_eval_pair_zero
+#print axioms precRight_eval_succ_one
+#print axioms tmCost_precRight_snd0_le_one
+#print axioms tmCost_precRight_clock_lt
+#print axioms out0Val_query_of_le
+#print axioms out0Val_precRight_pair_zero
+#print axioms BudOk4_of_stopSumB4
+#print axioms Env5sharp4aux_precRight_ge_one
+#print axioms Env5sharp4_precRight_snd0_eq_one
+#print axioms tmCost_le_Env5sharp4_precRight_snd0
+#print axioms Env5sharp4_precRight_clock_lt
 end BothCollapseShadow
 
 
