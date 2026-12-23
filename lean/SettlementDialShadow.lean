@@ -3204,6 +3204,120 @@ theorem wireTruncComposition_conditional {CircD : Nat → Type}
     |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
   H.accurate d c C hC
 
+/-! ## 27. loop_21: subclass-approximation and restriction-recursion
+estimator fields (both refused general)
+
+Subclass approximation (paper §1): approximate by an
+independent-children circuit (§9 class), estimate exactly by
+DP. Approximation error is Θ(1) on every banked test family
+(shared-block →5/16, random-subset shifted 0.179379 exact,
+nested →0.5): the composed field below is refused general.
+Restriction-recursion (paper §2): residual switching works
+(Θ(k/√n) nonconst prob on majority gates) but exact averaging
+over restrictions costs coverage `4^n`; deterministic sampling
+is adversarially biased. Milestone-only labels carried. -/
+
+/-- Subclass-approximation estimator bundle (named): approximant
+map into an independent-children circuit type, composed
+accuracy field (approximation error + DP error). -/
+structure SubclassApproxEstimatorHyp (CircD CircI : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (inputLenI : ∀ d, CircI d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (acceptProbI : ∀ d, CircI d → ℝ) where
+  approx : ∀ d, CircD d → CircI d
+  estimateI : ∀ (d c : Nat), CircI d → ℝ
+  errApp : ∀ (d c : Nat), Nat → ℝ
+  errI : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  errApp_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (errApp d c) Filter.atTop (nhds 0)
+  errI_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (errI d c) Filter.atTop (nhds 0)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimateI d c (approx d C) - acceptProb d C| ≤
+      errApp d c (inputLen d C) + errI d c (inputLenI d (approx d C))
+
+/-- CONDITIONAL projection: subclass-approximation accuracy. -/
+theorem subclassApprox_accurate_conditional {CircD CircI : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {inputLenI : ∀ d, CircI d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {acceptProbI : ∀ d, CircI d → ℝ}
+    (H : SubclassApproxEstimatorHyp CircD CircI inputLen size inputLenI
+      acceptProb acceptProbI)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimateI d c (H.approx d C) - acceptProb d C| ≤
+      H.errApp d c (inputLen d C) + H.errI d c (inputLenI d (H.approx d C)) :=
+  H.accurate d c C hC
+
+/-- General subclass-approximation field (named, REFUSED by
+the paper's exact eps_app terms on all three test families). -/
+structure MissingLemma_SubclassApproxHyp (CircD CircI : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (inputLenI : ∀ d, CircI d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (acceptProbI : ∀ d, CircI d → ℝ) where
+  approx : ∀ d, CircD d → CircI d
+  errApp : ∀ (d c : Nat), Nat → ℝ
+  constrRuntime : ∀ (d c : Nat), Nat → Nat
+  runtime : ∀ (d c : Nat), Nat → Nat
+  errApp_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (errApp d c) Filter.atTop (nhds 0)
+  constr_bound : ∀ (d c : Nat) (C : CircD d),
+    constrRuntime d c (inputLen d C) ≤ runtime d c (inputLen d C)
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  accurate_approx : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |acceptProbI d (approx d C) - acceptProb d C| ≤
+      errApp d c (inputLen d C)
+
+/-- CONDITIONAL projection of the subclass-approximation field. -/
+theorem subclassApproxGeneral_conditional {CircD CircI : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {inputLenI : ∀ d, CircI d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {acceptProbI : ∀ d, CircI d → ℝ}
+    (H : MissingLemma_SubclassApproxHyp CircD CircI inputLen size inputLenI
+      acceptProb acceptProbI)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |acceptProbI d (H.approx d C) - acceptProb d C| ≤
+      H.errApp d c (inputLen d C) :=
+  H.accurate_approx d c C hC
+
+/-- Restriction-recursion field (named, REFUSED general by the
+paper: exact averaging coverage `4^n`; deterministic sampling
+adversarially biased). Runtime field carries the
+restrictions × residual decomposition. -/
+structure MissingLemma_RestrictionRecursionHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  numRestrictions : ∀ (d c : Nat), CircD d → Nat
+  residualCost : ∀ (d c : Nat), CircD d → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  total_bound : ∀ (d c : Nat) (C : CircD d),
+    numRestrictions d c C * residualCost d c C ≤
+      runtime d c (inputLen d C)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection of the restriction-recursion field. -/
+theorem restrictionRecursion_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MissingLemma_RestrictionRecursionHyp CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate d c C hC
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -3322,6 +3436,9 @@ theorem wireTruncComposition_conditional {CircD : Nat → Type}
 #print axioms easyWitnessGeneral_conditional
 #print axioms prgTc0Estimator_of_wireTrunc
 #print axioms wireTruncComposition_conditional
+#print axioms subclassApprox_accurate_conditional
+#print axioms subclassApproxGeneral_conditional
+#print axioms restrictionRecursion_conditional
 #print axioms circuitSATSpeedup_conditional
 #print axioms nexpNpTransfer_conditional
 #print axioms efWitness_conditional
