@@ -5252,6 +5252,289 @@ def MissingLemma_Thm45PartitionSelection (ε : ℝ) : Prop :=
       ((badSpecs C (part C) (boundBSeq ε n)).card : ℝ) *
           (2 : ℝ) ^ ((part C).card) / (2 : ℝ) ^ n ≤ errBad n
 
+/-! ## Stage 60 (mint_22): Thm 5.2 paper-strength residue (spec-only achoice)
+
+mint_21's `MissingLemma_Thm52LowDegreeFamilySpec` (Stage 58 def) is DISCHARGED
+here (`thm52_lowDegreeFamilySpec_discharged`): the SAME constant-polynomial
+artifact that discharges `MissingLemma_Thm52LowDegreeFamily` also discharges it,
+because the two extra clauses (`nonConstCount C I z ≤ B`, `∀ x ∈ Column, achoice x
+= achoice z`) are IMPLICATION premises, and the witness `achoice x r =` (target
+bits at `x`) makes the filter true on the whole column (joint fraction `1`). So
+that def is NOT the paper-strength statement: its `achoice` is typed
+`(Fin n → Bool) → …` and READS `x`.
+
+The paper-strength statement needs `a(z,r)` to read ONLY the column spec `z` and
+to work on every C-good column (bound `n^{2-ε/2}`). It is re-named here
+`MissingLemma_Thm52LowDegreeFamilySpecOnly` (achoice typed over the column `I` and
+the spec `Spec I`). Its engine is the Alman-Williams 2015 low-degree
+list-approximation of `1hotSUM` over `F₂` (degree `Õ(√m)`) on subcubes, which CTW
+Lemma 5.1 iterates; named `MissingLemma_AlmanWilliamsLowDegList` (pointwise: for
+`≥ 1-errProb` of `r`, ONE listed polynomial matches the target on the WHOLE
+column). REDUCTION DISCHARGED: `thm52SpecOnly_of_almanWilliams` (whole-column
+match for a `1-errProb` fraction of `r` implies the joint `(r,x)` fraction `≥
+1-errProb`). -/
+
+theorem thm52_lowDegreeFamilySpec_discharged (ε : ℝ) :
+    MissingLemma_Thm52LowDegreeFamilySpec ε := by
+  refine ⟨fun _ => 0, tendsto_const_nhds, ?_⟩
+  filter_upwards with n
+  intro h C hC
+  refine ⟨0, 1, 8, lowDegWitnessFamily C, lowDegWitnessChoice C, ?_, ?_, ?_⟩
+  · intro r a i
+    change (lowDegWitnessPoly (h := h) a i).DegreeBound 0
+    exact lowDegWitnessPoly_degreeBound a i
+  · show (0 : ℝ) ≤ (n : ℝ) ^ (1 - ε / 6)
+    exact Real.rpow_nonneg (Nat.cast_nonneg n) _
+  · intro I B z _hgood _hconst
+    have hfilter : (((Finset.univ : Finset (Fin 1)) ×ˢ (Column n I z)).filter
+        (fun p => ∀ i : Fin 3,
+          (lowDegWitnessFamily C p.1 (lowDegWitnessChoice C p.2 p.1) i).eval
+              (oneHotVec ((transform C).hiddenBits p.2)) =
+            ((transform C).poly i).eval
+              (oneHotVec ((transform C).hiddenBits p.2)))) =
+        (Finset.univ : Finset (Fin 1)) ×ˢ (Column n I z) := by
+      apply Finset.filter_true_of_mem
+      intro p hp i
+      change (lowDegWitnessPoly (h := h) (lowDegWitnessChoice C p.2 p.1) i).eval
+          (oneHotVec ((transform C).hiddenBits p.2)) =
+        ((transform C).poly i).eval
+          (oneHotVec ((transform C).hiddenBits p.2))
+      rw [lowDegWitnessPoly_eval, lowDegWitnessChoice_bit]
+      have hspec := targetBitVal_spec C i p.2
+      by_cases ha1 : (targetBitVal C i p.2).val = 1
+      · rw [if_pos ha1]
+        rw [show (1 : ZMod 2) = (((targetBitVal C i p.2).val : Nat) : ZMod 2) by
+          rw [ha1]; norm_num]
+        exact hspec
+      · rw [if_neg ha1]
+        have ha0 : (targetBitVal C i p.2).val = 0 := by
+          have := (targetBitVal C i p.2).isLt
+          omega
+        rw [show (0 : ZMod 2) = (((targetBitVal C i p.2).val : Nat) : ZMod 2) by
+          rw [ha0]; norm_num]
+        exact hspec
+    rw [hfilter, Finset.card_product, Finset.card_univ, Fintype.card_fin]
+    have hcolne : (((Column n I z).card : Nat) : ℝ) ≠ 0 := by
+      exact_mod_cast (column_nonempty I z).card_pos.ne'
+    push_cast
+    rw [one_mul, div_self hcolne]
+    norm_num
+
+/-- NAMED (paper-strength Thm 5.2; NOT proved, no instance claimed). Same shape
+as `MissingLemma_Thm52LowDegreeFamilySpec` but the `achoice` READS ONLY the
+column spec: typed `(I) → Spec I → Fin Rr → Fin Aa`, so it cannot depend on the
+free coordinates inside `Column(I) z`. This is CTW Lemma 5.1 / Thm 5.2. -/
+def MissingLemma_Thm52LowDegreeFamilySpecOnly (ε : ℝ) : Prop :=
+  ∃ errProb : Nat → ℝ, Tendsto errProb atTop (nhds 0) ∧
+    ∀ᶠ (n : Nat) in atTop, ∀ {h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ sizeBoundSeq ε n →
+      ∃ (D Rr Aa : Nat)
+        (P : Fin Rr → Fin Aa → Fin 3 → PolyF2Gate ((Fin h ⊕ Fin h) × Fin 2))
+        (achoice : (I : Finset (Fin n)) → Spec I → Fin Rr → Fin Aa),
+        (∀ r a i, (P r a i).DegreeBound D) ∧
+        (D : ℝ) ≤ (n : ℝ) ^ (1 - ε / 6) ∧
+        ∀ (I : Finset (Fin n)) (w : Spec I),
+          GoodColumn C I (extendSpec w) (boundBSeq ε n) →
+          (1 : ℝ) - errProb n ≤
+            ((((Finset.univ : Finset (Fin Rr)) ×ˢ (Column n I (extendSpec w))).filter
+              (fun p => ∀ i : Fin 3,
+                (P p.1 (achoice I w p.1) i).eval
+                    (oneHotVec ((transform C).hiddenBits p.2)) =
+                  ((transform C).poly i).eval
+                    (oneHotVec ((transform C).hiddenBits p.2)))).card : ℝ) /
+              ((Rr : ℝ) * ((Column n I (extendSpec w)).card : ℝ))
+
+/-- NAMED (the paper's engine; NOT proved, no instance claimed). The Alman-Williams
+2015 low-degree LIST approximation of `1hotSUM` over `F₂`, in the pointwise form
+CTW Lemma 5.1 uses: for every C-good column there is a spec-only `achoice` such
+that for `≥ 1-errProb` of the list indices `r`, the listed polynomial `P r (achoice
+r)` matches the target on the WHOLE column (degree `≤ n^{1-ε/6}`). -/
+def MissingLemma_AlmanWilliamsLowDegList (ε : ℝ) : Prop :=
+  ∃ errProb : Nat → ℝ, Tendsto errProb atTop (nhds 0) ∧
+    ∀ᶠ (n : Nat) in atTop, ∀ {h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ sizeBoundSeq ε n →
+      ∃ (D Rr Aa : Nat) (_hRr : 0 < Rr)
+        (P : Fin Rr → Fin Aa → Fin 3 → PolyF2Gate ((Fin h ⊕ Fin h) × Fin 2))
+        (achoice : (I : Finset (Fin n)) → Spec I → Fin Rr → Fin Aa),
+        (∀ r a i, (P r a i).DegreeBound D) ∧
+        (D : ℝ) ≤ (n : ℝ) ^ (1 - ε / 6) ∧
+        ∀ (I : Finset (Fin n)) (w : Spec I),
+          GoodColumn C I (extendSpec w) (boundBSeq ε n) →
+          (1 : ℝ) - errProb n ≤
+            (((Finset.univ : Finset (Fin Rr)).filter
+              (fun r => ∀ x ∈ Column n I (extendSpec w), ∀ i : Fin 3,
+                (P r (achoice I w r) i).eval
+                    (oneHotVec ((transform C).hiddenBits x)) =
+                  ((transform C).poly i).eval
+                    (oneHotVec ((transform C).hiddenBits x)))).card : ℝ) /
+              (Rr : ℝ)
+
+/-- DISCHARGED (REDUCTION): the pointwise engine implies the paper-strength
+spec-only statement — a whole-column match for a `1-errProb` fraction of `r`
+forces the joint `(r,x)` fraction `≥ 1-errProb`. -/
+theorem thm52SpecOnly_of_almanWilliams {ε : ℝ}
+    (h : MissingLemma_AlmanWilliamsLowDegList ε) :
+    MissingLemma_Thm52LowDegreeFamilySpecOnly ε := by
+  obtain ⟨errProb, herr, hev⟩ := h
+  refine ⟨errProb, herr, ?_⟩
+  filter_upwards [hev] with n hn
+  intro h C hC
+  obtain ⟨D, Rr, Aa, hRr, P, achoice, hdeg, hD, hcol⟩ := hn C hC
+  refine ⟨D, Rr, Aa, P, achoice, hdeg, hD, ?_⟩
+  intro I w hg
+  have hb := hcol I w hg
+  set col : Finset (Fin n → Bool) := Column n I (extendSpec w) with hcol_def
+  set S : Finset (Fin Rr) := Finset.univ.filter (fun r =>
+    ∀ x ∈ col, ∀ i : Fin 3,
+      (P r (achoice I w r) i).eval (oneHotVec ((transform C).hiddenBits x)) =
+        ((transform C).poly i).eval (oneHotVec ((transform C).hiddenBits x))) with hS_def
+  have hSbound : (1 : ℝ) - errProb n ≤ (S.card : ℝ) / (Rr : ℝ) := hb
+  have hsub : S ×ˢ col ⊆ ((Finset.univ : Finset (Fin Rr)) ×ˢ col).filter
+      (fun p => ∀ i : Fin 3,
+        (P p.1 (achoice I w p.1) i).eval (oneHotVec ((transform C).hiddenBits p.2)) =
+          ((transform C).poly i).eval (oneHotVec ((transform C).hiddenBits p.2))) := by
+    intro p hp
+    obtain ⟨hpr, hpx⟩ := Finset.mem_product.mp hp
+    rw [Finset.mem_filter]
+    refine ⟨Finset.mem_product.mpr ⟨Finset.mem_univ _, hpx⟩, ?_⟩
+    rw [hS_def, Finset.mem_filter] at hpr
+    exact hpr.2 p.2 hpx
+  have hcard : S.card * col.card ≤ (((Finset.univ : Finset (Fin Rr)) ×ˢ col).filter
+      (fun p => ∀ i : Fin 3,
+        (P p.1 (achoice I w p.1) i).eval (oneHotVec ((transform C).hiddenBits p.2)) =
+          ((transform C).poly i).eval (oneHotVec ((transform C).hiddenBits p.2)))).card := by
+    rw [← Finset.card_product]
+    exact Finset.card_le_card hsub
+  have hRrpos : (0 : ℝ) < (Rr : ℝ) := by exact_mod_cast hRr
+  have hcolpos : (0 : ℝ) < (col.card : ℝ) := by
+    rw [hcol_def]
+    exact_mod_cast (column_nonempty I (extendSpec w)).card_pos
+  rw [le_div_iff₀ (mul_pos hRrpos hcolpos)]
+  have hb2 : ((1 : ℝ) - errProb n) * (Rr : ℝ) ≤ (S.card : ℝ) := by
+    rw [le_div_iff₀ hRrpos] at hSbound
+    exact hSbound
+  calc ((1 : ℝ) - errProb n) * ((Rr : ℝ) * (col.card : ℝ))
+      = (((1 : ℝ) - errProb n) * (Rr : ℝ)) * (col.card : ℝ) := by ring
+    _ ≤ (S.card : ℝ) * (col.card : ℝ) :=
+        mul_le_mul_of_nonneg_right hb2 (le_of_lt hcolpos)
+    _ = ((S.card * col.card : ℕ) : ℝ) := by push_cast; ring
+    _ ≤ ((((Finset.univ : Finset (Fin Rr)) ×ˢ col).filter
+        (fun p => ∀ i : Fin 3,
+          (P p.1 (achoice I w p.1) i).eval (oneHotVec ((transform C).hiddenBits p.2)) =
+            ((transform C).poly i).eval (oneHotVec ((transform C).hiddenBits p.2)))).card : ℝ) := by
+        exact_mod_cast hcard
+
+/-! ## Stage 61 (mint_22): Thm 4.5 partition-selection residue
+
+`MissingLemma_Thm45PartitionSelection` (mint_21 Stage 59 def). PARTIAL DISCHARGE:
+`thm45_smallGate` — when `2h ≤ boundBSeq ε n` every column is good, so the
+bad-spec fraction is `0` for every partition. REDUCTION DISCHARGED:
+`thm45_of_avgCoverage` — the target follows by Markov from the AVERAGE
+non-constant-gate count `≤ boundBSeq · o(1)` (named
+`MissingLemma_Thm45AvgCoverage`), because `badSpecs·(B+1) ≤ Σ_w nonConstCount`
+(`badSpecs_mul_le_sum_nonConstCount`). The average bound is the paper's
+random-restriction content; the sensitivity-averaging route
+(`exists_good_partition`) gives only `k·2^{2k}·S/(B+1)` which DIVERGES (numeric
+check `mint22_numeric_check.py`), so it cannot close it. -/
+
+theorem badSpecs_mul_le_sum_nonConstCount {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (B : Nat) :
+    (badSpecs C I B).card * (B + 1) ≤
+      ∑ w : Spec I, nonConstCount C I (extendSpec w) := by
+  have h1 : (badSpecs C I B).card * (B + 1) =
+      ∑ w ∈ Finset.univ.filter (fun w : Spec I => ¬ GoodSpec C I B w), (B + 1) := by
+    unfold badSpecs
+    rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
+  rw [h1]
+  refine (Finset.sum_le_sum ?_).trans
+    (Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+      (fun w _ _ => Nat.zero_le _))
+  intro w hw
+  rw [Finset.mem_filter] at hw
+  have h2 : ¬ nonConstCount C I (extendSpec w) ≤ B := hw.2
+  omega
+
+theorem thm45_smallGate {ε : ℝ} {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (hB : 2 * h ≤ boundBSeq ε n) :
+    ((badSpecs C I (boundBSeq ε n)).card : ℝ) *
+        (2 : ℝ) ^ (I.card) / (2 : ℝ) ^ n ≤ 0 := by
+  rw [badSpecs_eq_empty_of_two_h_le C I hB]
+  simp
+
+theorem partKSeq_le_self {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) (n : Nat) :
+    partKSeq ε n ≤ n := by
+  rcases Nat.eq_zero_or_pos n with hn | hn
+  · subst hn
+    simp [partKSeq, Real.zero_rpow (ne_of_gt (by linarith : (0 : ℝ) < ε / 10))]
+  · have hnR : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+    have hle : ((partKSeq ε n : ℕ) : ℝ) ≤ (n : ℝ) := by
+      refine (Nat.floor_le (by positivity)).trans ?_
+      calc (n : ℝ) ^ (ε / 10) ≤ (n : ℝ) ^ (1 : ℝ) :=
+            Real.rpow_le_rpow_of_exponent_le hnR (by linarith)
+        _ = (n : ℝ) := Real.rpow_one _
+    exact_mod_cast hle
+
+/-- NAMED (the paper's Thm 4.5 core; NOT proved, no instance claimed): the AVERAGE
+number of non-constant gates over a good partition's columns is `boundBSeq · o(1)`
+— the random-restriction content. Markov then gives the bad-spec fraction. -/
+def MissingLemma_Thm45AvgCoverage (ε : ℝ) : Prop :=
+  ∃ (part : ∀ {n h : Nat}, XorThrThr2 n h → Finset (Fin n))
+    (errAvg : Nat → ℝ),
+    (∀ {n h : Nat} (C : XorThrThr2 n h), (part C).card = partKSeq ε n) ∧
+    Tendsto errAvg atTop (nhds 0) ∧
+    (∀ n, 0 ≤ errAvg n) ∧
+    ∀ {n h : Nat} (C : XorThrThr2 n h), sizeOf C ≤ sizeBoundSeq ε n →
+      (∑ w : Spec (part C),
+          (nonConstCount C (part C) (extendSpec w) : ℝ)) /
+          (2 : ℝ) ^ (n - (part C).card) ≤
+        (boundBSeq ε n : ℝ) * errAvg n
+
+/-- DISCHARGED (REDUCTION): the average-coverage core implies the paper's
+Thm 4.5 partition selection (Markov on `badSpecs_mul_le_sum_nonConstCount`). -/
+theorem thm45_of_avgCoverage {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
+    (h : MissingLemma_Thm45AvgCoverage ε) :
+    MissingLemma_Thm45PartitionSelection ε := by
+  obtain ⟨part, errAvg, hcard, herr, hnonneg, havg⟩ := h
+  refine ⟨part, errAvg, hcard, herr, hnonneg, ?_⟩
+  intro n h C hC
+  have hmark := badSpecs_mul_le_sum_nonConstCount C (part C) (boundBSeq ε n)
+  have hk : (part C).card ≤ n := (hcard C).trans_le (partKSeq_le_self hε0 hε1 n)
+  have havg' := havg C hC
+  have hsum_le : (∑ w : Spec (part C),
+        (nonConstCount C (part C) (extendSpec w) : ℝ)) ≤
+      (boundBSeq ε n : ℝ) * errAvg n * (2 : ℝ) ^ (n - (part C).card) := by
+    have h2pos : (0 : ℝ) < (2 : ℝ) ^ (n - (part C).card) := by positivity
+    rw [div_le_iff₀ h2pos] at havg'
+    exact havg'
+  have hbad_le : ((badSpecs C (part C) (boundBSeq ε n)).card : ℝ) ≤
+      errAvg n * (2 : ℝ) ^ (n - (part C).card) := by
+    have hmarkR : ((badSpecs C (part C) (boundBSeq ε n)).card : ℝ) *
+        ((boundBSeq ε n : ℝ) + 1) ≤
+        (∑ w : Spec (part C), (nonConstCount C (part C) (extendSpec w) : ℝ)) := by
+      exact_mod_cast hmark
+    have hden : (0 : ℝ) < (boundBSeq ε n : ℝ) + 1 := by positivity
+    have hEnn : (0 : ℝ) ≤ errAvg n * (2 : ℝ) ^ (n - (part C).card) :=
+      mul_nonneg (hnonneg n) (by positivity)
+    have step : ((badSpecs C (part C) (boundBSeq ε n)).card : ℝ) ≤
+        ((boundBSeq ε n : ℝ) * errAvg n * (2 : ℝ) ^ (n - (part C).card)) /
+          ((boundBSeq ε n : ℝ) + 1) := by
+      rw [le_div_iff₀ hden]
+      exact hmarkR.trans hsum_le
+    refine step.trans ?_
+    rw [div_le_iff₀ hden]
+    nlinarith [hEnn]
+  have h2n : (2 : ℝ) ^ n = (2 : ℝ) ^ ((part C).card) *
+      (2 : ℝ) ^ (n - (part C).card) := by
+    rw [← pow_add]; congr 1; omega
+  rw [h2n]
+  rw [div_le_iff₀ (by positivity : (0 : ℝ) <
+    (2 : ℝ) ^ ((part C).card) * (2 : ℝ) ^ (n - (part C).card))]
+  calc ((badSpecs C (part C) (boundBSeq ε n)).card : ℝ) * (2 : ℝ) ^ ((part C).card)
+      ≤ (errAvg n * (2 : ℝ) ^ (n - (part C).card)) * (2 : ℝ) ^ ((part C).card) :=
+        mul_le_mul_of_nonneg_right hbad_le (by positivity)
+    _ = errAvg n * ((2 : ℝ) ^ ((part C).card) * (2 : ℝ) ^ (n - (part C).card)) := by
+        ring
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -5435,4 +5718,10 @@ def MissingLemma_Thm45PartitionSelection (ε : ℝ) : Prop :=
 #print axioms sensBound_ge_two_pow_of_field
 #print axioms thm52_lowDegreeFamily_discharged
 #print axioms not_missingLemma_SensitivityPaper
+#print axioms thm52_lowDegreeFamilySpec_discharged
+#print axioms thm52SpecOnly_of_almanWilliams
+#print axioms badSpecs_mul_le_sum_nonConstCount
+#print axioms thm45_smallGate
+#print axioms partKSeq_le_self
+#print axioms thm45_of_avgCoverage
 end FrontierB3bMint
