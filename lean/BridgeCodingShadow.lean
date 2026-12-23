@@ -12491,6 +12491,444 @@ theorem indexSelGenCode_two (cc X Y : OCode) (idx : Nat) :
     · simp [indexSelGenCode, indexSelKCode, h0, h1]
     · simp [indexSelGenCode, indexSelKCode, h0, h1]
 
+
+/-! ## 46. (loop_bridgecoding_21, Phase 2) progAll injectivity:
+refuted in general, exact fragment characterization
+
+Verdict: REFUTED in general. Counterexamples (kernel):
+`progAll acode (.oracleOf .constF) = progAll acode (.oracleLeaf 0)`
+for every acode (both `.comp .query .zero`), and at acode 0,
+`progAll 0 .constF = progAll 0 (.input 0)` (both constNat 0).
+Hence no CodingInjectiveHyp instance for progAll
+(TransferDecompShadow section: Function.Injective coding is
+the named hypothesis; it is not inhabited by progAll).
+
+Characterization: `injClean` (no input nodes; oracleOf only
+over non-const-shaped subcodes) is the injective fragment,
+and `collapseInput acode` (inputs replaced by constF/constT
+per assign bit; oracleOf over constF/constT collapsed to
+oracleLeaf 0/1) is a code-preserving retraction onto it:
+`progAll_collapseInput`,
+`collapseInput_eq_iff_injClean`, and
+`progAll_injClean_injective`. Every non-clean circuit has
+the distinct collapse mate with identical progAll code, so
+the fragment is exact for this collapse. -/
+
+/-- constNat is injective in the constant. -/
+theorem constNat_inj {k k' : Nat} (h : constNat k = constNat k') :
+    k = k' := by
+  induction k generalizing k' with
+  | zero =>
+    cases k' with
+    | zero => rfl
+    | succ k' => simp [constNat] at h
+  | succ k ih =>
+    cases k' with
+    | zero => simp [constNat] at h
+    | succ k' =>
+      simp [constNat] at h
+      exact congrArg Nat.succ (ih h)
+
+/-- Counterexample 1: oracleOf constF collides with oracleLeaf 0
+for every acode. -/
+theorem progAll_oracleOf_constF_collision (acode : Nat) :
+    progAll acode (Circ.oracleOf Circ.constF)
+      = progAll acode (Circ.oracleLeaf 0) := rfl
+
+/-- Counterexample 2: constF collides with input 0 at acode 0. -/
+theorem progAll_constF_input_collision :
+    progAll 0 Circ.constF = progAll 0 (Circ.input 0) := rfl
+
+/-- progAll is not injective at any acode. -/
+theorem progAll_not_injective (acode : Nat) :
+    ¬ Function.Injective (progAll acode) := by
+  intro hInj
+  have h := hInj (progAll_oracleOf_constF_collision acode)
+  exact (by decide : (Circ.oracleOf Circ.constF : Circ)
+    ≠ Circ.oracleLeaf 0) h
+
+/-- When progAll c is a constant code, c is const-shaped or
+an input with the matching assign bit. -/
+theorem progAll_eq_constNat {acode : Nat} {c : Circ} {k : Nat}
+    (h : progAll acode c = constNat k) :
+    (k = 0 ∧ (c = Circ.constF
+      ∨ ∃ i, c = Circ.input i ∧ assign acode i = false))
+    ∨ (k = 1 ∧ (c = Circ.constT
+      ∨ ∃ i, c = Circ.input i ∧ assign acode i = true)) := by
+  cases c with
+  | constF => exact Or.inl ⟨(constNat_inj h).symm, Or.inl rfl⟩
+  | constT => exact Or.inr ⟨(constNat_inj h).symm, Or.inl rfl⟩
+  | input i =>
+    have hk := constNat_inj h
+    cases hb : assign acode i with
+    | false =>
+      refine Or.inl ⟨?_, Or.inr ⟨i, rfl, hb⟩⟩
+      simpa [progAll, hb] using hk.symm
+    | true =>
+      refine Or.inr ⟨?_, Or.inr ⟨i, rfl, hb⟩⟩
+      simpa [progAll, hb] using hk.symm
+  | oracleLeaf k0 => cases k <;>
+      simp [progAll, constNat] at h
+  | notC c0 => cases k <;>
+      simp [progAll, constNat, notProg] at h
+  | andC a b => cases k <;>
+      simp [progAll, constNat, andProg] at h
+  | orC a b => cases k <;>
+      simp [progAll, constNat, orProg] at h
+  | oracleOf c0 => cases k <;>
+      simp [progAll, constNat] at h
+  | iteC cond x y => cases k <;>
+      simp [progAll, constNat, lazySelCode, choiceCode, pickCode,
+        yChoiceCode, notProg] at h
+
+/-- Const-shaped circuits (constF/constT only). -/
+def constShaped : Circ → Prop
+  | .constF => True
+  | .constT => True
+  | _ => False
+
+/-- The injective fragment: no inputs; oracleOf only over
+non-const-shaped subcodes. -/
+def injClean : Circ → Prop
+  | .constF => True
+  | .constT => True
+  | .input _ => False
+  | .oracleLeaf _ => True
+  | .notC c => injClean c
+  | .andC a b => injClean a ∧ injClean b
+  | .orC a b => injClean a ∧ injClean b
+  | .oracleOf c => injClean c ∧ ¬ constShaped c
+  | .iteC cond x y => injClean cond ∧ injClean x ∧ injClean y
+
+/-- Collapse inputs to consts (per assign bit) and
+oracleOf-over-const to oracleLeaf; code-preserving. -/
+def collapseInput (acode : Nat) : Circ → Circ
+  | .constF => .constF
+  | .constT => .constT
+  | .input i => if assign acode i then .constT else .constF
+  | .oracleLeaf k => .oracleLeaf k
+  | .notC c => .notC (collapseInput acode c)
+  | .andC a b => .andC (collapseInput acode a) (collapseInput acode b)
+  | .orC a b => .orC (collapseInput acode a) (collapseInput acode b)
+  | .oracleOf c => match collapseInput acode c with
+    | .constF => .oracleLeaf 0
+    | .constT => .oracleLeaf 1
+    | c' => .oracleOf c'
+  | .iteC cond x y => .iteC (collapseInput acode cond)
+      (collapseInput acode x) (collapseInput acode y)
+
+/-- collapseInput preserves the progAll code. -/
+theorem progAll_collapseInput (acode : Nat) :
+    ∀ c : Circ, progAll acode (collapseInput acode c)
+      = progAll acode c := by
+  intro c
+  induction c with
+  | constF => rfl
+  | constT => rfl
+  | input i => cases hb : assign acode i <;> simp [collapseInput, progAll, hb]
+  | oracleLeaf k => rfl
+  | notC c ih => simp [collapseInput, progAll, ih]
+  | andC a b iha ihb => simp [collapseInput, progAll, iha, ihb]
+  | orC a b iha ihb => simp [collapseInput, progAll, iha, ihb]
+  | oracleOf c ih =>
+    cases hcol : collapseInput acode c with
+    | constF =>
+      have e : collapseInput acode (Circ.oracleOf c) = Circ.oracleLeaf 0 := by
+        simp [collapseInput, hcol]
+      have hc0 : progAll acode c = constNat 0 := by
+        rw [← ih, hcol]; rfl
+      rw [e]; simp [progAll, hc0]
+    | constT =>
+      have e : collapseInput acode (Circ.oracleOf c) = Circ.oracleLeaf 1 := by
+        simp [collapseInput, hcol]
+      have hc1 : progAll acode c = constNat 1 := by
+        rw [← ih, hcol]; rfl
+      rw [e]; simp [progAll, hc1]
+    | input i => simp_all [collapseInput, progAll]
+    | oracleLeaf k => simp_all [collapseInput, progAll]
+    | notC c0 => simp_all [collapseInput, progAll]
+    | andC a0 b0 => simp_all [collapseInput, progAll]
+    | orC a0 b0 => simp_all [collapseInput, progAll]
+    | oracleOf c0 => simp_all [collapseInput, progAll]
+    | iteC cond0 x0 y0 => simp_all [collapseInput, progAll]
+  | iteC cond x y ihc ihx ihy =>
+    simp [collapseInput, progAll, ihc, ihx, ihy]
+
+/-- collapseInput at oracleOf over a non-const-shaped fixpoint. -/
+theorem collapseInput_oracleOf_of_ne (acode : Nat) (c : Circ)
+    (hcc : collapseInput acode c = c) (h1 : c ≠ Circ.constF)
+    (h2 : c ≠ Circ.constT) :
+    collapseInput acode (Circ.oracleOf c) = Circ.oracleOf c := by
+  show (match collapseInput acode c with
+    | Circ.constF => Circ.oracleLeaf 0
+    | Circ.constT => Circ.oracleLeaf 1
+    | c' => Circ.oracleOf c') = Circ.oracleOf c
+  rw [hcc]
+  cases c with
+  | constF => exact absurd rfl h1
+  | constT => exact absurd rfl h2
+  | input i => rfl
+  | oracleLeaf k => rfl
+  | notC c0 => rfl
+  | andC a0 b0 => rfl
+  | orC a0 b0 => rfl
+  | oracleOf c0 => rfl
+  | iteC cond0 x0 y0 => rfl
+
+/-- Clean circuits are exactly the collapse fixpoints (forward). -/
+theorem collapseInput_eq_of_injClean (acode : Nat) :
+    ∀ c : Circ, injClean c → collapseInput acode c = c := by
+  intro c
+  induction c with
+  | constF => intro _; rfl
+  | constT => intro _; rfl
+  | input i => intro h; simp [injClean] at h
+  | oracleLeaf k => intro _; rfl
+  | notC c ih => intro h; simp [collapseInput, ih h]
+  | andC a b iha ihb =>
+    intro h; simp [collapseInput, iha h.1, ihb h.2]
+  | orC a b iha ihb =>
+    intro h; simp [collapseInput, iha h.1, ihb h.2]
+  | oracleOf c ih =>
+    intro h
+    have hc1 : injClean c := h.1
+    have hc2 : ¬ constShaped c := h.2
+    have hcc : collapseInput acode c = c := ih hc1
+    have hne1 : c ≠ Circ.constF := fun he => hc2 (by rw [he]; exact trivial)
+    have hne2 : c ≠ Circ.constT := fun he => hc2 (by rw [he]; exact trivial)
+    exact collapseInput_oracleOf_of_ne acode c hcc hne1 hne2
+  | iteC cond x y ihc ihx ihy =>
+    intro h; simp [collapseInput, ihc h.1, ihx h.2.1, ihy h.2.2]
+
+/-- Clean circuits are exactly the collapse fixpoints (backward). -/
+theorem injClean_of_collapseInput_eq (acode : Nat) :
+    ∀ c : Circ, collapseInput acode c = c → injClean c := by
+  intro c
+  induction c with
+  | constF => intro _; trivial
+  | constT => intro _; trivial
+  | input i =>
+    intro h
+    cases hb : assign acode i <;> simp [collapseInput, hb] at h
+  | oracleLeaf k => intro _; trivial
+  | notC c ih =>
+    intro h
+    simp only [collapseInput, Circ.notC.injEq] at h
+    exact ih h
+  | andC a b iha ihb =>
+    intro h
+    simp only [collapseInput, Circ.andC.injEq] at h
+    exact ⟨iha h.1, ihb h.2⟩
+  | orC a b iha ihb =>
+    intro h
+    simp only [collapseInput, Circ.orC.injEq] at h
+    exact ⟨iha h.1, ihb h.2⟩
+  | oracleOf c ih =>
+    intro h
+    have hcc : collapseInput acode c = c := by
+      cases hcol : collapseInput acode c with
+      | constF => simp [collapseInput, hcol] at h
+      | constT => simp [collapseInput, hcol] at h
+      | input i => simp [collapseInput, hcol] at h; exact h
+      | oracleLeaf k => simp [collapseInput, hcol] at h; exact h
+      | notC c0 => simp [collapseInput, hcol] at h; exact h
+      | andC a0 b0 => simp [collapseInput, hcol] at h; exact h
+      | orC a0 b0 => simp [collapseInput, hcol] at h; exact h
+      | oracleOf c0 => simp [collapseInput, hcol] at h; exact h
+      | iteC cond0 x0 y0 => simp [collapseInput, hcol] at h; exact h
+    have hnc : ¬ constShaped c := by
+      cases c with
+      | constF => simp [collapseInput] at h
+      | constT => simp [collapseInput] at h
+      | input i => simp [constShaped]
+      | oracleLeaf k => simp [constShaped]
+      | notC c0 => simp [constShaped]
+      | andC a0 b0 => simp [constShaped]
+      | orC a0 b0 => simp [constShaped]
+      | oracleOf c0 => simp [constShaped]
+      | iteC cond0 x0 y0 => simp [constShaped]
+    exact ⟨ih hcc, hnc⟩
+  | iteC cond x y ihc ihx ihy =>
+    intro h
+    simp only [collapseInput, Circ.iteC.injEq] at h
+    exact ⟨ihc h.1, ihx h.2.1, ihy h.2.2⟩
+
+/-- InjClean iff fixpoint of collapseInput (exact fragment). -/
+theorem collapseInput_eq_iff_injClean (acode : Nat) (c : Circ) :
+    collapseInput acode c = c ↔ injClean c :=
+  ⟨injClean_of_collapseInput_eq acode c,
+   collapseInput_eq_of_injClean acode c⟩
+
+/-- Every non-clean circuit has a distinct collapse mate with
+the same progAll code (fragment maximality witnesses). -/
+theorem not_injClean_has_collapse_mate (acode : Nat) (c : Circ)
+    (h : ¬ injClean c) :
+    collapseInput acode c ≠ c
+    ∧ progAll acode (collapseInput acode c) = progAll acode c :=
+  ⟨fun heq => h ((collapseInput_eq_iff_injClean acode c).mp heq),
+   progAll_collapseInput acode c⟩
+
+/-- progAll is injective on the injClean fragment. -/
+theorem progAll_injClean_injective (acode : Nat) :
+    ∀ {c1 c2 : Circ}, injClean c1 → injClean c2 →
+      progAll acode c1 = progAll acode c2 → c1 = c2 := by
+  intro c1
+  induction c1 with
+  | constF =>
+    intro c2 _ hc2 h
+    cases c2 <;>
+      simp [progAll, notProg, andProg, orProg, lazySelCode, choiceCode,
+        pickCode, yChoiceCode, constNat, injClean] at h hc2 ⊢
+  | constT =>
+    intro c2 _ hc2 h
+    cases c2 <;>
+      simp [progAll, notProg, andProg, orProg, lazySelCode, choiceCode,
+        pickCode, yChoiceCode, constNat, injClean] at h hc2 ⊢
+  | input i =>
+    intro c2 hc1 _ _
+    simp [injClean] at hc1
+  | oracleLeaf k =>
+    intro c2 _ hc2 h
+    cases c2 with
+    | constF => simp [progAll, constNat] at h
+    | constT => simp [progAll, constNat] at h
+    | input i => simp [injClean] at hc2
+    | oracleLeaf k2 =>
+      simp [progAll, constNat] at h
+      exact congrArg Circ.oracleLeaf (constNat_inj h)
+    | notC c => simp [progAll, notProg, constNat] at h
+    | andC a b => simp [progAll, andProg, constNat] at h
+    | orC a b => simp [progAll, orProg, constNat] at h
+    | oracleOf c =>
+      simp [progAll, constNat] at h
+      obtain ⟨-, hc⟩ | ⟨-, hc⟩ := progAll_eq_constNat h.symm
+      · have hc2' : injClean c ∧ ¬ constShaped c := hc2
+        rcases hc with rfl | ⟨i, rfl, _⟩
+        · simp [constShaped] at hc2'
+        · simp [injClean] at hc2'
+      · have hc2' : injClean c ∧ ¬ constShaped c := hc2
+        rcases hc with rfl | ⟨i, rfl, _⟩
+        · simp [constShaped] at hc2'
+        · simp [injClean] at hc2'
+    | iteC cond x y =>
+      simp [progAll, lazySelCode, choiceCode, pickCode, yChoiceCode, notProg, constNat] at h
+  | notC c ih =>
+    intro c2 hc1 hc2 h
+    cases c2 with
+    | constF => simp [progAll, notProg, constNat] at h
+    | constT => simp [progAll, notProg, constNat] at h
+    | input i => simp [injClean] at hc2
+    | oracleLeaf k => simp [progAll, notProg, constNat] at h
+    | notC c2 =>
+      have hc1' : injClean c := hc1
+      have hc2' : injClean c2 := hc2
+      simp [progAll, notProg, constNat] at h
+      exact congrArg Circ.notC (ih hc1' hc2' h)
+    | andC a b => simp [progAll, notProg, andProg] at h
+    | orC a b => simp [progAll, notProg, orProg] at h
+    | oracleOf c2 => simp [progAll, notProg, constNat] at h
+    | iteC cond x y =>
+      simp [progAll, notProg, lazySelCode, choiceCode, pickCode, yChoiceCode, notProg, constNat] at h
+  | andC a b iha ihb =>
+    intro c2 hc1 hc2 h
+    cases c2 with
+    | constF => simp [progAll, andProg, constNat] at h
+    | constT => simp [progAll, andProg, constNat] at h
+    | input i => simp [injClean] at hc2
+    | oracleLeaf k => simp [progAll, andProg, constNat] at h
+    | notC c => simp [progAll, andProg, notProg] at h
+    | andC a2 b2 =>
+      have hc1' : injClean a ∧ injClean b := hc1
+      have hc2' : injClean a2 ∧ injClean b2 := hc2
+      simp [progAll, andProg, constNat] at h
+      rw [iha hc1'.1 hc2'.1 h.1, ihb hc1'.2 hc2'.2 h.2]
+    | orC a2 b2 => simp [progAll, andProg, orProg] at h
+    | oracleOf c2 => simp [progAll, andProg, constNat] at h
+    | iteC cond x y =>
+      simp [progAll, andProg, lazySelCode, choiceCode, pickCode, yChoiceCode, notProg, constNat] at h
+  | orC a b iha ihb =>
+    intro c2 hc1 hc2 h
+    cases c2 with
+    | constF => simp [progAll, orProg, constNat] at h
+    | constT => simp [progAll, orProg, constNat] at h
+    | input i => simp [injClean] at hc2
+    | oracleLeaf k => simp [progAll, orProg, constNat] at h
+    | notC c => simp [progAll, orProg, notProg] at h
+    | andC a2 b2 => simp [progAll, orProg, andProg] at h
+    | orC a2 b2 =>
+      have hc1' : injClean a ∧ injClean b := hc1
+      have hc2' : injClean a2 ∧ injClean b2 := hc2
+      simp [progAll, orProg, constNat] at h
+      rw [iha hc1'.1 hc2'.1 h.1, ihb hc1'.2 hc2'.2 h.2]
+    | oracleOf c2 => simp [progAll, orProg, constNat] at h
+    | iteC cond x y =>
+      simp [progAll, orProg, lazySelCode, choiceCode, pickCode, yChoiceCode, notProg, constNat] at h
+  | oracleOf c ih =>
+    intro c2 hc1 hc2 h
+    cases c2 with
+    | constF => simp [progAll, constNat] at h
+    | constT => simp [progAll, constNat] at h
+    | input i => simp [injClean] at hc2
+    | oracleLeaf k =>
+      simp [progAll, constNat] at h
+      obtain ⟨-, hc⟩ | ⟨-, hc⟩ := progAll_eq_constNat h
+      · have hc1' : injClean c ∧ ¬ constShaped c := hc1
+        rcases hc with rfl | ⟨i, rfl, _⟩
+        · simp [constShaped] at hc1'
+        · simp [injClean] at hc1'
+      · have hc1' : injClean c ∧ ¬ constShaped c := hc1
+        rcases hc with rfl | ⟨i, rfl, _⟩
+        · simp [constShaped] at hc1'
+        · simp [injClean] at hc1'
+    | notC c2 => simp [progAll, notProg, constNat] at h
+    | andC a b => simp [progAll, andProg, constNat] at h
+    | orC a b => simp [progAll, orProg, constNat] at h
+    | oracleOf c2 =>
+      have hc1' : injClean c ∧ ¬ constShaped c := hc1
+      have hc2' : injClean c2 ∧ ¬ constShaped c2 := hc2
+      have hc1c : injClean c := hc1'.1
+      have hc2c : injClean c2 := hc2'.1
+      simp [progAll, constNat] at h
+      exact congrArg Circ.oracleOf (ih hc1c hc2c h)
+    | iteC cond x y =>
+      simp [progAll, lazySelCode, choiceCode, pickCode, yChoiceCode, notProg, constNat] at h
+  | iteC cond x y ihc ihx ihy =>
+    intro c2 hc1 hc2 h
+    cases c2 with
+    | constF => simp [progAll, lazySelCode, choiceCode, pickCode, yChoiceCode, notProg, constNat] at h
+    | constT => simp [progAll, lazySelCode, choiceCode, pickCode, yChoiceCode, notProg, constNat] at h
+    | input i => simp [injClean] at hc2
+    | oracleLeaf k => simp [progAll, lazySelCode, choiceCode, pickCode, yChoiceCode, notProg, constNat] at h
+    | notC c => simp [progAll, lazySelCode, choiceCode, pickCode,
+        yChoiceCode, notProg, constNat] at h
+    | andC a b => simp [progAll, lazySelCode, choiceCode, pickCode,
+        yChoiceCode, andProg, constNat] at h
+    | orC a b => simp [progAll, lazySelCode, choiceCode, pickCode,
+        yChoiceCode, orProg, constNat] at h
+    | oracleOf c2 => simp [progAll, lazySelCode, choiceCode, pickCode, yChoiceCode, notProg, constNat] at h
+    | iteC cond2 x2 y2 =>
+      have hc1' : injClean cond ∧ injClean x ∧ injClean y := hc1
+      have hc2' : injClean cond2 ∧ injClean x2 ∧ injClean y2 := hc2
+      simp [progAll, lazySelCode, choiceCode, pickCode, yChoiceCode,
+        notProg] at h
+      have hx : progAll acode x = progAll acode x2 := h.1.1
+      have hy : progAll acode y = progAll acode y2 := h.1.2
+      have hcc : progAll acode cond = progAll acode cond2 := h.2
+      have e1 : cond = cond2 := ihc hc1'.1 hc2'.1 hcc
+      have e2 : x = x2 := ihx hc1'.2.1 hc2'.2.1 hx
+      have e3 : y = y2 := ihy hc1'.2.2 hc2'.2.2 hy
+      exact ((congrArg (fun t => Circ.iteC t x y) e1).trans
+        (congrArg (fun t => Circ.iteC cond2 t y) e2)).trans
+        (congrArg (Circ.iteC cond2 x2) e3)
+
+/-- Fragment form of CodingInjectiveHyp.injective for progAll:
+the coding restricted to injClean circuits is injective. -/
+theorem progAll_injClean_subtype_injective (acode : Nat) :
+    Function.Injective
+      (fun c : {c : Circ // injClean c} => progAll acode c.1) := by
+  intro c1 c2 h
+  exact Subtype.ext (progAll_injClean_injective acode c1.2 c2.2 h)
+
 /-! ## Axiom audit -/
 
 #print axioms decode_encode
@@ -12645,5 +13083,18 @@ theorem indexSelGenCode_two (cc X Y : OCode) (idx : Nat) :
 #print axioms kWayGenCoding_listExactAt_iteC
 #print axioms indexSelGenCode_one
 #print axioms indexSelGenCode_two
+#print axioms constNat_inj
+#print axioms progAll_oracleOf_constF_collision
+#print axioms progAll_constF_input_collision
+#print axioms progAll_not_injective
+#print axioms progAll_eq_constNat
+#print axioms progAll_collapseInput
+#print axioms collapseInput_oracleOf_of_ne
+#print axioms collapseInput_eq_of_injClean
+#print axioms injClean_of_collapseInput_eq
+#print axioms collapseInput_eq_iff_injClean
+#print axioms not_injClean_has_collapse_mate
+#print axioms progAll_injClean_injective
+#print axioms progAll_injClean_subtype_injective
 
 end BridgeCodingShadow
