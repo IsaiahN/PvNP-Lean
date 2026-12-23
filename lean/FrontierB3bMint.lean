@@ -9838,6 +9838,42 @@ theorem capp12_gated_of_mintHypF3 (H : MintHypF3) :
       simp only [Nat.cast_zero, zero_div]
       positivity
 
+/-! ## Stage 44 (mint_16): runtime_rel2 composition
+
+`greedy_total_runtime_rel2`: greedy correctness
+(mint_13 `exists_good_partition_greedy`, potential
+argument) composed with spec-halving cost
+(mint_15 `sum_fiberUpdateCost_le`): total
+`∑_{r<k} fiberUpdateCost h n r ≤ (2h)·n·2^{n+1}`.
+`MintHypF3.runtime_rel2` is exactly this bound shape
+as a field on `Hd.runtime`.
+
+Disposition vs `MintHypD.runtime`: checked in-file,
+`MintHypD.runtime` is a bare data field with no
+relation to `part` anywhere in MintHypD/MintHypF/
+MintHypF2. It is therefore DEFUNCT as a runtime
+statement (carried only because MintHypD is banked):
+superseded at F3 level by `runtime_rel2`, whose bound
+is the spec-halving total discharged here. Greedy
+potential correctness is discharged (mint_13);
+per-step cost in this accounting is spec enumeration
+(mint_15), NOT the `runtime_rel` final-spec form —
+the two relations are different shapes and both are
+recorded verbatim. -/
+
+/-- DISCHARGED (greedy correctness + spec-halving
+total in runtime_rel2 shape). -/
+theorem greedy_total_runtime_rel2 {n h k : Nat}
+    (Bad : Finset (Finset (Fin n))) (hk : k ≤ n)
+    (hbad : (badCompletions Bad (∅ : Finset (Fin n)) k).card <
+      (completionsCount (∅ : Finset (Fin n)) k).card) :
+    (∃ I, I.card = k ∧ I ∉ Bad ∧
+      potential Bad I k ≤ potential Bad (∅ : Finset (Fin n)) k) ∧
+    (∑ r ∈ Finset.range k, fiberUpdateCost h n r) ≤
+      (2 * h) * n * 2 ^ (n + 1) :=
+  ⟨exists_good_partition_greedy Bad hk hbad,
+    sum_fiberUpdateCost_le hk⟩
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -9931,6 +9967,7 @@ theorem capp12_gated_of_mintHypF3 (H : MintHypF3) :
 #print axioms choiceFamily3_good_count
 #print axioms eventually_hpackHyper_large
 #print axioms capp12_gated_of_mintHypF3
+#print axioms greedy_total_runtime_rel2
 #print axioms absWeightIn_le_inter
 #print axioms absWeightIn_mul_FmaxSpec_le_inter
 #print axioms sum_absWeightIn_mul_FmaxSpec_mul_le
