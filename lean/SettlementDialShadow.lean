@@ -2542,6 +2542,157 @@ theorem tensorOverlap_conditional {CircD : Nat → Type}
     |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
   H.accurate_weakbounded d c C hw hC
 
+/-! ## 21. loop_15: depth-reduction approximation estimator
+(construction-runtime field) and the general construction field
+
+Approximation object (paper §1): a depth-2 approximant `C'`
+with acceptance within `errA`, of bounded size. Acceptance-only
+existence is trivial (one tuned majority gate, error
+`O(1/√n)` by binomial point-probability gaps — paper), so the
+content is entirely the *construction runtime* field below:
+finding `C'` is equivalent to the estimator problem itself.
+Composed with the dial_14 depth-2 moment estimator this gives
+the conditional form; milestone-only. -/
+
+/-- Depth-2 approximation field (named): a map from depth-d
+circuits to depth-2 circuits (here an abstract second circuit
+type `CircD2`) preserving input length, with acceptance error
+`errA` and bounded approximant size. -/
+structure Depth2ApproxHyp (CircD CircD2 : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (inputLen2 : ∀ d, CircD2 d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (acceptProb2 : ∀ d, CircD2 d → ℝ) where
+  approx : ∀ d, CircD d → CircD2 d
+  errA : ∀ (d c : Nat), Nat → ℝ
+  sizeBound : ∀ (d c : Nat), Nat → Nat
+  len_pres : ∀ d (C : CircD d), inputLen2 d (approx d C) = inputLen d C
+  errA_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (errA d c) Filter.atTop (nhds 0)
+  accurate_approx : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |acceptProb2 d (approx d C) - acceptProb d C| ≤
+      errA d c (inputLen d C)
+
+/-- CONDITIONAL projection: depth-2 approximation accuracy. -/
+theorem depth2Approx_accurate_conditional {CircD CircD2 : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {inputLen2 : ∀ d, CircD2 d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {acceptProb2 : ∀ d, CircD2 d → ℝ}
+    (H : Depth2ApproxHyp CircD CircD2 inputLen size inputLen2
+      acceptProb acceptProb2)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |acceptProb2 d (H.approx d C) - acceptProb d C| ≤
+      H.errA d c (inputLen d C) :=
+  H.accurate_approx d c C hC
+
+/-- Depth-reduction construction-runtime field (named, REFUSED
+in general by the paper: finding a depth-2 approximant with
+acceptance error o(1) inside the shape is equivalent to the
+estimator problem — existential approximants are trivial,
+construction is the content). -/
+structure MissingLemma_Depth2ConstructionHyp (CircD CircD2 : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (inputLen2 : ∀ d, CircD2 d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (acceptProb2 : ∀ d, CircD2 d → ℝ) where
+  approx : ∀ d, CircD d → CircD2 d
+  errA : ∀ (d c : Nat), Nat → ℝ
+  constrRuntime : ∀ (d c : Nat), Nat → Nat
+  runtime : ∀ (d c : Nat), Nat → Nat
+  errA_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (errA d c) Filter.atTop (nhds 0)
+  constr_bound : ∀ (d c : Nat) (C : CircD d),
+    constrRuntime d c (inputLen d C) ≤ runtime d c (inputLen d C)
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  accurate_approx : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |acceptProb2 d (approx d C) - acceptProb d C| ≤
+      errA d c (inputLen d C)
+
+/-- CONDITIONAL projection of the construction field. -/
+theorem depth2Construction_conditional {CircD CircD2 : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {inputLen2 : ∀ d, CircD2 d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {acceptProb2 : ∀ d, CircD2 d → ℝ}
+    (H : MissingLemma_Depth2ConstructionHyp CircD CircD2 inputLen size
+      inputLen2 acceptProb acceptProb2)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |acceptProb2 d (H.approx d C) - acceptProb d C| ≤
+      H.errA d c (inputLen d C) :=
+  H.accurate_approx d c C hC
+
+/-- Composed depth-reduction estimator bundle (named):
+approximation (above) composed with a depth-2 estimator;
+error is the sum field, runtime carries construction inside
+`fast`. Milestone-only. -/
+structure DepthReductionEstimatorHyp (CircD CircD2 : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (inputLen2 : ∀ d, CircD2 d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (acceptProb2 : ∀ d, CircD2 d → ℝ) where
+  approx : ∀ d, CircD d → CircD2 d
+  estimate2 : ∀ (d c : Nat), CircD2 d → ℝ
+  errA : ∀ (d c : Nat), Nat → ℝ
+  err2 : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  constrRuntime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  errA_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (errA d c) Filter.atTop (nhds 0)
+  err2_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err2 d c) Filter.atTop (nhds 0)
+  constr_bound : ∀ (d c : Nat) (C : CircD d),
+    constrRuntime d c (inputLen d C) ≤ runtime d c (inputLen d C)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate2 d c (approx d C) - acceptProb d C| ≤
+      errA d c (inputLen d C) + err2 d c (inputLen2 d (approx d C))
+
+/-- A depth-reduction estimator is a `SepTC0Hyp` estimator
+given length preservation of the approximant (hypothesis
+argument; the summed error sequence tends to 0 by
+`Filter.Tendsto.add`). DISCHARGED construction. -/
+def sepTC0Hyp_of_depthReduction {CircD CircD2 : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {inputLen2 : ∀ d, CircD2 d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {acceptProb2 : ∀ d, CircD2 d → ℝ}
+    (H : DepthReductionEstimatorHyp CircD CircD2 inputLen size inputLen2
+      acceptProb acceptProb2)
+    (hlen : ∀ d (C : CircD d),
+      inputLen2 d (H.approx d C) = inputLen d C) :
+    SepTC0Hyp CircD inputLen size acceptProb where
+  estimate := fun d c C => H.estimate2 d c (H.approx d C)
+  err := fun d c n => H.errA d c n + H.err2 d c n
+  runtime := H.runtime
+  fast := H.fast
+  err_tendsto_zero := fun d c => by
+    simpa using (H.errA_tendsto_zero d c).add (H.err2_tendsto_zero d c)
+  accurate := by
+    intro d c C hC
+    have h := H.accurate d c C hC
+    rwa [hlen d C] at h
+
+/-- Depth-reduction estimator plus named TC0 transfer give
+`SepTC0` (composition). Milestone-only. -/
+theorem sepTC0_of_depthReduction {CircD CircD2 : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {inputLen2 : ∀ d, CircD2 d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {acceptProb2 : ∀ d, CircD2 d → ℝ}
+    {Lang : Type} {memNEXP memTC0 : Lang → Prop}
+    (htransfer : Tc0SepTransferHyp CircD inputLen size acceptProb Lang
+      memNEXP memTC0)
+    (H : DepthReductionEstimatorHyp CircD CircD2 inputLen size inputLen2
+      acceptProb acceptProb2)
+    (hlen : ∀ d (C : CircD d),
+      inputLen2 d (H.approx d C) = inputLen d C) :
+    SepTC0 Lang memNEXP memTC0 :=
+  sepTC0_of_estimator htransfer (sepTC0Hyp_of_depthReduction H hlen)
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -2634,5 +2785,9 @@ theorem tensorOverlap_conditional {CircD : Nat → Type}
 #print axioms gaussianOverlap_conditional
 #print axioms momentClosureDepth2_conditional
 #print axioms tensorOverlap_conditional
+#print axioms depth2Approx_accurate_conditional
+#print axioms depth2Construction_conditional
+#print axioms sepTC0Hyp_of_depthReduction
+#print axioms sepTC0_of_depthReduction
 
 end SettlementDialShadow
