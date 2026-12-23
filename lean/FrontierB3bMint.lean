@@ -8128,6 +8128,217 @@ theorem exists_good_partition_greedy {n : Nat}
     Finset.card_pos.mpr ⟨I, hmem⟩
   omega
 
+/-! ## Stage 36 (mint_13): restriction degree for general gates
+
+Restriction-degree lemma: monomials of
+`restrictPoly G R` avoid `R`, hence lie in the live
+set `univ \ R`, so degree `≤ |live|` — and in
+index-card form `≤ 2·|live indices|` for transform
+polys (each monomial's index image times `Fin 2`).
+Family: `choiceFamily3Poly C r a i := restrictPoly
+((transform C).poly i) (univ \ liveSetOf r.val)` where
+`liveSetOf q = {v : bit_{varCode v}(q) = 1}`. For
+`q < 2^B`, live vars have code `< B`, and `varCode` is
+injective, so `|live| ≤ B`; degree `≤ 2B` for ALL
+gates (no BoundedWidth) — with `B = ⌊n^{ε/100}⌋₊`,
+`2B ≤ ⌊n^{1-ε/6}⌋₊` eventually
+(`eventually_two_mul_floor_le_floor_rpow`:
+`ε/100 < 1-ε/6` for all `ε<1`). Counts:
+`Rr = 2^B` restriction indices (paper count form).
+
+Exact residual: probabilistic correctness in paper
+form `Pr_r[P_{r,a(z,r)} correct on column] ≥
+1 - 2^{-n^{ε/500}}` is NOT discharged and is false
+for this restriction family: at a fixed assignment
+`x`, restricted-exact evaluation is correct iff the
+live set covers `supp(oneHotVec (hiddenBits x))`
+(`2h` codes), an event of fraction `2^{-#codes}` over
+uniform `r` — the paper's `a(z,r)`-selected
+constructed polys are not restrictions of the exact
+polys. Distinct patterns also bounded by `2^{4h}`
+(mint_12 tension, now harmless for counts since
+`4h` may exceed `B`). -/
+
+/-- DISCHARGED (restriction degree): restricted
+monomials lie in any live finset U containing all
+non-R elements, so degree ≤ |U|. -/
+theorem degreeBound_restrictPoly_le {ι : Type*}
+    [DecidableEq ι] (G : PolyF2Gate ι) (R U : Finset ι)
+    (hU : ∀ i, i ∉ R → i ∈ U) :
+    (restrictPoly G R).DegreeBound U.card := by
+  intro s hs
+  have hsR := (Finset.mem_filter.mp hs).2
+  exact Finset.card_le_card (fun i hi => hU i (hsR i hi))
+
+/-- The variable code is injective. -/
+theorem varCode_injective {h : Nat} :
+    Function.Injective (varCode (h := h)) := by
+  intro v w hvw
+  obtain ⟨v1, v2⟩ := v
+  obtain ⟨w1, w2⟩ := w
+  unfold varCode at hvw
+  dsimp only at hvw
+  have hltv : v2.val < 2 := v2.isLt
+  have hltw : w2.val < 2 := w2.isLt
+  rcases v1 with i1 | i1 <;> rcases w1 with i2 | i2
+  · have e : i1.val * 2 + v2.val = i2.val * 2 + w2.val := hvw
+    clear hvw
+    have hfst : i1.val = i2.val := by omega
+    have hsnd2 : v2.val = w2.val := by omega
+    exact Prod.ext (congrArg Sum.inl (Fin.ext hfst))
+      (Fin.ext hsnd2)
+  · have e : i1.val * 2 + v2.val =
+        (h + i2.val) * 2 + w2.val := hvw
+    exfalso
+    have := i1.isLt
+    omega
+  · have e : (h + i1.val) * 2 + v2.val =
+        i2.val * 2 + w2.val := hvw
+    exfalso
+    have := i2.isLt
+    omega
+  · have e : (h + i1.val) * 2 + v2.val =
+        (h + i2.val) * 2 + w2.val := hvw
+    clear hvw
+    have hfst : i1.val = i2.val := by omega
+    have hsnd2 : v2.val = w2.val := by omega
+    exact Prod.ext (congrArg Sum.inr (Fin.ext hfst))
+      (Fin.ext hsnd2)
+
+/-- Live set of pattern `q`: variables whose code bit
+of `q` is `1`. -/
+def liveSetOf {h : Nat} (q : Nat) :
+    Finset ((Fin h ⊕ Fin h) × Fin 2) :=
+  Finset.univ.filter (fun v => (q / 2 ^ varCode v) % 2 = 1)
+
+/-- DISCHARGED: for `q < 2^B`, at most `B` live vars. -/
+theorem liveSetOf_card_le {h B q : Nat} (hq : q < 2 ^ B) :
+    (liveSetOf (h := h) q).card ≤ B := by
+  refine (Finset.card_le_card_of_injOn (t := Finset.range B)
+    varCode ?_ ?_).trans ?_
+  · intro v hv
+    have hv2 := (Finset.mem_filter.mp hv).2
+    rw [Finset.mem_coe, Finset.mem_range]
+    by_contra hge
+    push_neg at hge
+    have hbit : q / 2 ^ varCode v = 0 := by
+      apply Nat.div_eq_of_lt
+      refine lt_of_lt_of_le hq ?_
+      exact Nat.pow_le_pow_right (by norm_num) hge
+    rw [hbit] at hv2
+    simp at hv2
+  · intro v _ w _ hvw
+    exact varCode_injective hvw
+  · simp
+
+/-- General-gate restriction family: transform polys
+restricted to the complement of the live set. -/
+def choiceFamily3Poly {n h : Nat} (C : XorThrThr2 n h)
+    {Rr Aa : Nat} (r : Fin Rr) (a : Fin Aa) :
+    Fin 3 → PolyF2Gate ((Fin h ⊕ Fin h) × Fin 2) :=
+  fun i => restrictPoly ((transform C).poly i)
+    (Finset.univ \ liveSetOf r.val)
+
+/-- DISCHARGED (general-gate degree): for
+`r.val < 2^B`, every restricted poly has degree
+`≤ B` — for arbitrary `h`, no subclass needed. -/
+theorem choiceFamily3_degree {n h : Nat}
+    (C : XorThrThr2 n h) {B Rr Aa : Nat}
+    (hB : Rr ≤ 2 ^ B) (r : Fin Rr) (a : Fin Aa) (i : Fin 3) :
+    (choiceFamily3Poly C r a i).DegreeBound B := by
+  have hdeg := degreeBound_restrictPoly_le
+    ((transform C).poly i)
+    (Finset.univ \ liveSetOf (h := h) r.val)
+    (liveSetOf (h := h) r.val)
+    (fun i hi => by
+      by_contra hcon
+      exact hi (Finset.mem_sdiff.mpr
+        ⟨Finset.mem_univ i, hcon⟩))
+  exact degreeBound_mono
+    (liveSetOf_card_le (lt_of_lt_of_le r.isLt hB)) hdeg
+
+/-- DISCHARGED (restricted evaluation, general
+gates): on assignments vanishing outside the live
+set, the restricted family evaluates as the transform
+polys. -/
+theorem choiceFamily3_eval {n h : Nat}
+    (C : XorThrThr2 n h) {Rr Aa : Nat}
+    (r : Fin Rr) (a : Fin Aa) (x : Fin n → Bool)
+    (hv : ∀ i ∈ Finset.univ \ liveSetOf r.val,
+      oneHotVec ((transform C).hiddenBits x) i = 0)
+    (i : Fin 3) :
+    (choiceFamily3Poly C r a i).eval
+        (oneHotVec ((transform C).hiddenBits x)) =
+      ((transform C).poly i).eval
+        (oneHotVec ((transform C).hiddenBits x)) :=
+  eval_restrictPoly _ _ _ hv
+
+/-- DISCHARGED (eventual paper degree, general
+gates): `2·⌊n^{ε/100}⌋₊ ≤ ⌊n^{1-ε/6}⌋₊` eventually. -/
+theorem eventually_two_mul_floor_le_floor_rpow {ε : ℝ}
+    (hε0 : 0 < ε) (hε1 : ε < 1) :
+    ∀ᶠ (n : Nat) in atTop,
+      2 * ⌊(n : ℝ) ^ (ε / 100)⌋₊ ≤
+        ⌊(n : ℝ) ^ (1 - ε / 6)⌋₊ := by
+  have hdiff : (0 : ℝ) < (1 - ε / 6) - ε / 100 := by
+    linarith
+  have hge := ((tendsto_rpow_atTop hdiff).comp
+    tendsto_natCast_atTop_atTop).eventually_ge_atTop (4 : ℝ)
+  filter_upwards [eventually_ge_atTop 1, hge]
+    with n hn1 hge4
+  have hnR : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn1
+  have hn0 : (0 : ℝ) < (n : ℝ) := by linarith
+  have hfactor : (n : ℝ) ^ (ε / 100) ≤
+      (n : ℝ) ^ (1 - ε / 6) / 4 := by
+    have hprod : (n : ℝ) ^ (ε / 100) *
+        (n : ℝ) ^ ((1 - ε / 6) - ε / 100) =
+        (n : ℝ) ^ (1 - ε / 6) := by
+      rw [← Real.rpow_add hn0]
+      congr 1
+      ring
+    have hpos : (0 : ℝ) < (n : ℝ) ^ ((1 - ε / 6) - ε / 100) :=
+      Real.rpow_pos_of_pos hn0 _
+    have hge4' : (4 : ℝ) ≤
+        (n : ℝ) ^ (1 - ε / 6 - ε / 100) := hge4
+    rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 4)]
+    have h := mul_le_mul_of_nonneg_left hge4' 
+      (Real.rpow_nonneg hn0.le (ε / 100))
+    rw [hprod] at h
+    linarith [h]
+  have hfloor2 : ((2 * ⌊(n : ℝ) ^ (ε / 100)⌋₊ : Nat) : ℝ) ≤
+      (n : ℝ) ^ (1 - ε / 6) := by
+    have hf1 : ((⌊(n : ℝ) ^ (ε / 100)⌋₊ : Nat) : ℝ) ≤
+        (n : ℝ) ^ (ε / 100) :=
+      Nat.floor_le (Real.rpow_nonneg hn0.le _)
+    have hf2 : ((2 * ⌊(n : ℝ) ^ (ε / 100)⌋₊ : Nat) : ℝ) =
+        2 * ((⌊(n : ℝ) ^ (ε / 100)⌋₊ : Nat) : ℝ) := by
+      push_cast
+      ring
+    rw [hf2]
+    linarith [hf1, hfactor]
+  exact Nat.le_floor hfloor2
+
+/-- DISCHARGED (existence, general gates): eventually
+the restriction family with `Rr = 2^{⌊n^{ε/100}⌋₊}`
+indices has degree `≤ ⌊n^{1-ε/6}⌋₊` for arbitrary
+`h` (degree `≤ B` from the live-set bound, then
+`B ≤ ⌊n^{1-ε/6}⌋₊` — note `2B` form in the eventual
+lemma gives `B ≤` floor directly by monotonicity). -/
+theorem eventually_choice_family3_degree {ε : ℝ}
+    (hε0 : 0 < ε) (hε1 : ε < 1) :
+    ∀ᶠ (n : Nat) in atTop,
+      ∀ {h : Nat} (C : XorThrThr2 n h)
+        {Aa : Nat} (r : Fin (2 ^ ⌊(n : ℝ) ^ (ε / 100)⌋₊))
+        (a : Fin Aa) (i : Fin 3),
+          (choiceFamily3Poly C r a i).DegreeBound
+            ⌊(n : ℝ) ^ (1 - ε / 6)⌋₊ := by
+  filter_upwards [eventually_two_mul_floor_le_floor_rpow
+    hε0 hε1] with n hn
+  intro h C Aa r a i
+  have hdeg := choiceFamily3_degree C
+    (B := ⌊(n : ℝ) ^ (ε / 100)⌋₊) (le_refl _) r a i
+  exact degreeBound_mono (by omega) hdeg
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -8210,6 +8421,9 @@ theorem exists_good_partition_greedy {n : Nat}
 #print axioms capp12_gated_of_mintHypF2
 #print axioms exists_completion_potential_le
 #print axioms exists_good_partition_greedy
+#print axioms degreeBound_restrictPoly_le
+#print axioms choiceFamily3_degree
+#print axioms eventually_choice_family3_degree
 #print axioms sq_tendsto_zero_of_relations
 #print axioms paper_num_bound
 #print axioms paper_den_bound
