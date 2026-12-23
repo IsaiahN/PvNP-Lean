@@ -2241,6 +2241,107 @@ theorem sepTC0_of_whiteBoxSupport {CircD : Nat → Type}
     SepTC0 Lang memNEXP memTC0 :=
   sepTC0_of_estimator htransfer (sepTC0Hyp_of_whiteBoxSupport H)
 
+/-! ## 18. loop_12: pattern-realization support estimator and
+the pattern search/counting bound field
+
+Pattern-realization (paper §1): enumerate gate-output patterns
+of the circuit, find one witness input per pattern, weight by
+pattern frequencies. Runtime is `#patterns × search + counting`;
+the field below makes that decomposition explicit inside the
+runtime shape. On F_repMaj^d and the threshold-shift family
+(pattern count 2) the construction fits trivially; on the
+identity-gate family (`#patterns = 2^n`) enumeration alone
+exceeds the shape — the exact failing term. The search/counting
+bound field is refused in general (paper §§1–2: counting
+argument collapses to the open estimator field). -/
+
+/-- Pattern-realization estimator bundle (named): estimate,
+error, runtime with the pattern/search/counting decomposition
+inside the runtime bound. -/
+structure PatternRealizationEstimatorHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  patterns : ∀ (d c : Nat), CircD d → Nat
+  searchCost : ∀ (d c : Nat), CircD d → Nat
+  countingCost : ∀ (d c : Nat), CircD d → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  total_bound : ∀ (d c : Nat) (C : CircD d),
+    patterns d c C * searchCost d c C + countingCost d c C ≤
+      runtime d c (inputLen d C)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection: pattern-realization accuracy. -/
+theorem patternRealization_accurate_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : PatternRealizationEstimatorHyp CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate d c C hC
+
+/-- CONDITIONAL projection: pattern total-cost decomposition. -/
+theorem patternRealization_total_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : PatternRealizationEstimatorHyp CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) :
+    H.patterns d c C * H.searchCost d c C + H.countingCost d c C ≤
+      H.runtime d c (inputLen d C) :=
+  H.total_bound d c C
+
+/-- Pattern-search/counting bound field (named, REFUSED in
+general by the paper: `#patterns = 2^n` identity family forces
+the total above the shape; counting pattern frequencies is
+the original counting problem). -/
+structure MissingLemma_PatternSearchHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (runtime : ∀ (d c : Nat), Nat → Nat) where
+  patterns : ∀ (d c : Nat), CircD d → Nat
+  searchCost : ∀ (d c : Nat), CircD d → Nat
+  countingCost : ∀ (d c : Nat), CircD d → Nat
+  total_bound : ∀ (d c : Nat) (C : CircD d),
+    patterns d c C * searchCost d c C + countingCost d c C ≤
+      runtime d c (inputLen d C)
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+
+/-- CONDITIONAL projection of the pattern search bound field. -/
+theorem patternSearch_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {runtime : ∀ (d c : Nat), Nat → Nat}
+    (H : MissingLemma_PatternSearchHyp CircD inputLen size runtime)
+    (d c : Nat) (C : CircD d) :
+    H.patterns d c C * H.searchCost d c C + H.countingCost d c C ≤
+      runtime d c (inputLen d C) :=
+  H.total_bound d c C
+
+/-- A pattern-realization estimator is a `SepTC0Hyp` estimator
+(pattern decomposition forgotten). DISCHARGED construction. -/
+def sepTC0Hyp_of_patternRealization {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : PatternRealizationEstimatorHyp CircD inputLen size acceptProb) :
+    SepTC0Hyp CircD inputLen size acceptProb :=
+  ⟨H.estimate, H.err, H.runtime, H.fast, H.err_tendsto_zero, H.accurate⟩
+
+/-- Pattern-realization estimator plus named TC0 transfer give
+`SepTC0` (composition). Milestone-only. -/
+theorem sepTC0_of_patternRealization {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {Lang : Type} {memNEXP memTC0 : Lang → Prop}
+    (htransfer : Tc0SepTransferHyp CircD inputLen size acceptProb Lang
+      memNEXP memTC0)
+    (H : PatternRealizationEstimatorHyp CircD inputLen size acceptProb) :
+    SepTC0 Lang memNEXP memTC0 :=
+  sepTC0_of_estimator htransfer (sepTC0Hyp_of_patternRealization H)
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -2320,5 +2421,10 @@ theorem sepTC0_of_whiteBoxSupport {CircD : Nat → Type}
 #print axioms whiteBoxSupport_accurate_conditional
 #print axioms sepTC0Hyp_of_whiteBoxSupport
 #print axioms sepTC0_of_whiteBoxSupport
+#print axioms patternRealization_accurate_conditional
+#print axioms patternRealization_total_conditional
+#print axioms patternSearch_conditional
+#print axioms sepTC0Hyp_of_patternRealization
+#print axioms sepTC0_of_patternRealization
 
 end SettlementDialShadow
