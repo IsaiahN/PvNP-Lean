@@ -511,3 +511,41 @@ Updated N2.B open terms: 4 -> 4 named, MODEL-CORRECTED. The two engines
 (`MissingLemma_AlmanWilliamsLowDegListSpecOnly`, `MissingLemma_Thm45AvgCoverageBounded`)
 are now well-formed statements (defs typecheck); the reduce-loop is CAPPED (not
 reduced further). No engine is claimed proved. No P=NP/P!=NP claim.
+
+---
+
+## ADDENDUM 2026-12-23 (mint_23): the Alman-Williams reduction is DEAD
+
+`papers/loop_frontierb3b_mint_23.md` attempts the two engine sub-lemmas mint_22
+left (N2.B.4 `MissingLemma_AlmanWilliamsLowDegList`, N2.B.5
+`MissingLemma_Thm45AvgCoverage`). Kernel receipt: main rebuilt via the serialized
+slot, `MAIN_EXIT=0`, trio axioms, 0 sorryAx (Lean 495293e5).
+
+- N2.B.4 `MissingLemma_AlmanWilliamsLowDegList (ε)`: **REFUTED** for `0<ε<1`
+  (`not_missingLemma_AlmanWilliamsLowDegList`). Its target is
+  `(transform C).poly i = indicatorPoly (outPredL C)` — the circuit's THRESHOLD
+  OUTPUT — not the paper's `1hotSUM`. The AND circuit (n coordinate gates/side,
+  `outT = n`) has, on the full column `I = univ`, target bit 0 = the AND of `n`
+  one-hot variables (exact degree `n`); a degree-`D` monomial-list gate with
+  `D ≤ n^{1-ε/6} < n` cannot match it on the whole column
+  (`mono_sum_zero`/`poly_sum_zero`: full-cube sum of a low-degree monomial
+  vanishes via the `x ↦ update x j0 (!x j0)` involution; `andTarget_sum`: the
+  AND sums to `1`). So the r-fraction is `0` and `errProb n ≥ 1` eventually.
+  Hence `thm52SpecOnly_of_almanWilliams` is **VACUOUS** — N2.B.4 is NOT reduced
+  by it. mint_24's `MissingLemma_AlmanWilliamsLowDegListSpecOnly` is
+  definitionally equal (`almanWilliamsSpecOnly_iff`), so it is ALSO refuted
+  (`not_missingLemma_AlmanWilliamsLowDegListSpecOnly`): that "well-formed named
+  field" is uninhabited, not open. The corrected engine is re-named
+  `MissingLemma_AlmanWilliams1hotSUM` (the Alman-Williams 2015 pointwise list
+  approximation of `1hotSUM`, degree `~√m`; slides fetched this loop).
+- N2.B.5 `MissingLemma_Thm45AvgCoverage (ε)`: **REDUCED/re-stated** (by mint_24,
+  643ad8e9) to the bounded-weight `MissingLemma_Thm45AvgCoverageBounded ε`; the
+  exact gap is the unbounded `Int` weights. mint_23 confirms the reduction and
+  adds no duplicate Lean.
+- N2.B.6 `dial_46`: O (unchanged, NOT landed).
+
+Updated N2.B open terms: 4 -> 4 named, with the Alman-Williams reduction DISPROVED
+(engine refuted; correct engine `MissingLemma_AlmanWilliams1hotSUM` named) and the
+Thm 4.5 coverage carried under the bounded-weight hypothesis
+(`MissingLemma_Thm45AvgCoverageBounded`, `MissingLemma_Thm45PartitionSelectionBounded`).
+No paper-strength residue is claimed discharged. No P=NP/P!=NP claim.
