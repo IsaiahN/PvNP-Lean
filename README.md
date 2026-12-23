@@ -6,7 +6,27 @@
 > Open items are priced, not held. This file is the glanceable status board; the full derivation
 > history lives in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 
-Last updated: 19 Dec 2026 (banked through Run 1794; the summary paper current at v12, retitled as a survey (doi:10.5281/zenodo.25404702, Run 1766); threads T1-T10, GA, GB, GC, GD, GE, GG, GH, GI, GJ, GK complete with syntheses; GK-3 corridor-lift build in flight; Search Maps page live with Maps 1-5; the run count is owned by the generated status.html, regenerated on every sync - never by this header)
+Last updated: 23 Dec 2026 (the frontier-link programme; see the section below and [papers/findings_meaning.md](papers/findings_meaning.md). The prior status board — banked through Run 1794; the summary paper at v12; threads T1-T10 etc. — is retained beneath it. The run count is owned by the generated status.html, regenerated on every sync — never by this header)
+
+## The frontier-link programme (Tier A/B/C) — current
+
+The remaining critical item of the programme is the **frontier link**: a fast
+CircuitSAT/CAPP algorithm beyond ACC0, formalized in-repo, in three tiers.
+
+- **Tier A (ACC0-THR decider import binding)** — **DONE** (kernel, commit `25de0394`).
+- **Tier B (depth-2 THR∘THR CAPP)** — the **live work**. The bridge chain is complete
+  (`bridge_equiv_prog_instance_v4`, zero hypotheses, commit `7ae61d9b`; T4 `0514f07c`). The
+  depth-2 algorithm ("the mint") is formalized stage by stage; `mint_20` (`9df97c2e`) **closed
+  the block-support bound `hL`** and **reduced** Thm 5.2 (probabilistic correctness) and
+  `sens_bound` to two named residues — the paper's own low-degree randomized family and the
+  Thm-4.5 partition selection. Transfer and a scoped depth-2 synthesis follow the algorithm.
+- **Tier C (depth-3 TC0)** — a **scoped negative, ground-certified**. The depth-2→depth-3
+  boundary is the **exchangeability of the layer the recursion reads**; the exact state is
+  exponential (`2^{Theta(n)}`); **no poly-size state — natural or non-natural — works** for the
+  general circuit. A barrier for a *class of methods*, **not** a lower bound and **not** a
+  P vs NP result. Full framework-free statement: [papers/findings_meaning.md](papers/findings_meaning.md).
+
+Neither tier claims P = NP or P != NP. The terminal P=?NP receipt remains NOT DELIVERED.
 
 ## Current corridor state (snapshot, Run 1760)
 
@@ -74,6 +94,8 @@ P vs NP remains **OPEN**. No receipt in either direction exists in this reposito
 | Figure 14 (The Readings Projections, provisional) enters the canonical set: six readings as projections of one web, superposition defined and paradox dissolved by contact, the complete statement (collapse or completion) named open | **BANKED (framework; provisional)** | 12 Dec 2026 | 12 Dec 2026 | [Figure_14_The_Readings_Projections.svg](https://github.com/IsaiahN/tether-lean/blob/main/figures/Figure_14_The_Readings_Projections.svg) |
 | The general-s step (a uniform antichecker generator) | **OPEN, frontier-priced** | open problems | | |
 | EF not p-bounded; S1_2-provable anticheckers; E-hardness; OWFs | **OPEN, frontier-priced** | open problems | | |
+| Depth-2 → depth-3 boundary (read-layer exchangeability; scoped negative, ground-certified; no poly-size state, natural or non-natural) | **BANKED (measured, Python ground)** | 23 Dec 2026 | 23 Dec 2026 | [findings_meaning.md](papers/findings_meaning.md) |
+| Tier B depth-2 THR∘THR CAPP ("the mint"): `hL` closed; Thm 5.2 + `sens_bound` reduced to two named residues | **PARTIAL (kernel)** | 23 Dec 2026 | 23 Dec 2026 | [FrontierB3bMint.lean](lean/FrontierB3bMint.lean) (`9df97c2e`) |
 | P = NP or P != NP | **OPEN** | n/a | n/a | n/a |
 
 The Created and Last modified columns are the file-system times of the proof source that
