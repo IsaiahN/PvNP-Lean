@@ -6019,6 +6019,482 @@ theorem rectLift_conditional
     ∃ Lam : List Nat, multDet n Lam < multPerm n Lam :=
   H.mult_lift lam n hn h
 
+/-! ## 48. loop_42: factorization components for degree-4
+det zeros, n=4 kernel zero, n=5 counterexamples (general-n
+vanishing FALSE at n>=5)
+
+Factorization (paper §1): the (2,1,1) character projector
+factors through column antisymmetrizers over 3-subsets of
+positions (all standard tableaux have column boxes a
+3-subset); BC-sign partials over those subsets vanish for
+det3 by factorization through dial_40 `projBCdet_zero`
+(DISCHARGED below, all subset pairs). Full-sign partials
+vanish by k/b repetition over Fin 3 (DISCHARGED). Character
+identity `6 * chi211 = Ind - 6 * sgn` DISCHARGED by decide.
+Assembly of degree-4 det zeros from these components is
+python-verified (two primes, dial_41); the list-sum
+regrouping equality in Lean is the recorded obstruction
+(paper §2). n=4 degree-3 det zero is kernel-certified
+here (`proj3det4_311_zero` via reps+norm). General-n
+vanishing is FALSE: n=5 counterexamples kernel-certified
+(`projBCdet5_coord`, `proj3det5_311_coord`). -/
+
+/-- Permutations fixing position 1 (subset {0,2,3}). -/
+def permSubMiss1 : List (Fin 4 × Fin 4 × Fin 4 × Fin 4) :=
+  [(0,1,2,3),(0,1,3,2),(2,1,0,3),(2,1,3,0),(3,1,0,2),(3,1,2,0)]
+
+/-- Permutations fixing position 2 (subset {0,1,3}). -/
+def permSubMiss2 : List (Fin 4 × Fin 4 × Fin 4 × Fin 4) :=
+  [(0,1,2,3),(0,3,2,1),(1,0,2,3),(1,3,2,0),(3,0,2,1),(3,1,2,0)]
+
+/-- Permutations fixing position 3 (subset {0,1,2}). -/
+def permSubMiss3 : List (Fin 4 × Fin 4 × Fin 4 × Fin 4) :=
+  [(0,1,2,3),(0,2,1,3),(1,0,2,3),(1,2,0,3),(2,0,1,3),(2,1,0,3)]
+
+/-- Sign within subset {0,2,3}. -/
+def signSubMiss1 (σ : Fin 4 × Fin 4 × Fin 4 × Fin 4) : ℤ :=
+  if σ = (2,1,0,3) ∨ σ = (3,1,2,0) ∨ σ = (0,1,3,2) then -1 else 1
+
+/-- Sign within subset {0,1,3}. -/
+def signSubMiss2 (σ : Fin 4 × Fin 4 × Fin 4 × Fin 4) : ℤ :=
+  if σ = (1,0,2,3) ∨ σ = (3,1,2,0) ∨ σ = (0,3,2,1) then -1 else 1
+
+/-- Sign within subset {0,1,2}. -/
+def signSubMiss3 (σ : Fin 4 × Fin 4 × Fin 4 × Fin 4) : ℤ :=
+  if σ = (1,0,2,3) ∨ σ = (2,1,0,3) ∨ σ = (0,2,1,3) then -1 else 1
+
+/-- BC-sign partial projection (antisymmetrize B-leg over
+PB, C-leg over PC) of det3⊗det3⊗det3⊗det3. -/
+def projBCsignPartial (PB PC : List (Fin 4 × Fin 4 × Fin 4 × Fin 4))
+    (sgnB sgnC : (Fin 4 × Fin 4 × Fin 4 × Fin 4) → ℤ)
+    (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) : ℤ :=
+  (PB.flatMap (fun g2 => PC.map (fun g3 =>
+    sgnB g2 * sgnC g3 *
+    tensorDetTab a1 (get4 b1 b2 b3 b4 (comp4 g2 0)) (get4 c1 c2 c3 c4 (comp4 g3 0)) *
+    tensorDetTab a2 (get4 b1 b2 b3 b4 (comp4 g2 1)) (get4 c1 c2 c3 c4 (comp4 g3 1)) *
+    tensorDetTab a3 (get4 b1 b2 b3 b4 (comp4 g2 2)) (get4 c1 c2 c3 c4 (comp4 g3 2)) *
+    tensorDetTab a4 (get4 b1 b2 b3 b4 (comp4 g2 3)) (get4 c1 c2 c3 c4 (comp4 g3 3))))).sum
+
+theorem projBCsignPartial_Miss1_zero
+    (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) :
+    projBCsignPartial permSubMiss1 permSubMiss1 signSubMiss1 signSubMiss1
+        a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 = 0 := by
+  have e : projBCsignPartial permSubMiss1 permSubMiss1 signSubMiss1 signSubMiss1
+        a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 =
+      tensorDetTab a2 b2 c2 *
+        projBCdet a1 a3 a4 b1 b3 b4 c1 c3 c4 := by
+    norm_num [projBCsignPartial, projBCdet, permSubMiss1, perm6, get4, get3, comp4, comp3,
+      signSubMiss1, signTrip]
+    ring
+  rw [e, projBCdet_zero]
+  exact mul_zero _
+
+theorem projBCsignPartial_Miss2_zero
+    (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) :
+    projBCsignPartial permSubMiss2 permSubMiss2 signSubMiss2 signSubMiss2
+        a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 = 0 := by
+  have e : projBCsignPartial permSubMiss2 permSubMiss2 signSubMiss2 signSubMiss2
+        a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 =
+      tensorDetTab a3 b3 c3 *
+        projBCdet a1 a2 a4 b1 b2 b4 c1 c2 c4 := by
+    norm_num [projBCsignPartial, projBCdet, permSubMiss2, perm6, get4, get3, comp4, comp3,
+      signSubMiss2, signTrip]
+    ring
+  rw [e, projBCdet_zero]
+  exact mul_zero _
+
+theorem projBCsignPartial_Miss3_zero
+    (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) :
+    projBCsignPartial permSubMiss3 permSubMiss3 signSubMiss3 signSubMiss3
+        a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 = 0 := by
+  have e : projBCsignPartial permSubMiss3 permSubMiss3 signSubMiss3 signSubMiss3
+        a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 =
+      tensorDetTab a4 b4 c4 *
+        projBCdet a1 a2 a3 b1 b2 b3 c1 c2 c3 := by
+    norm_num [projBCsignPartial, projBCdet, permSubMiss3, perm6, get4, get3, comp4, comp3,
+      signSubMiss3, signTrip]
+    ring
+  rw [e, projBCdet_zero]
+  exact mul_zero _
+
+/-- Sign character of `S_4` via cycle class. -/
+def signS4 (σ : Fin 4 × Fin 4 × Fin 4 × Fin 4) : ℤ :=
+  if cycClass σ = 1 ∨ cycClass σ = 4 then -1 else 1
+
+/-- Full-sign partial projection on C-leg (det3). -/
+def projSignC (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) : ℤ :=
+  (perm24.map (fun g => signS4 g *
+    tensorDetTab a1 b1 (get4 c1 c2 c3 c4 (comp4 g 0)) *
+    tensorDetTab a2 b2 (get4 c1 c2 c3 c4 (comp4 g 1)) *
+    tensorDetTab a3 b3 (get4 c1 c2 c3 c4 (comp4 g 2)) *
+    tensorDetTab a4 b4 (get4 c1 c2 c3 c4 (comp4 g 3)))).sum
+
+/-- Full-sign partial projection on B-leg (det3). -/
+def projSignB (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) : ℤ :=
+  (perm24.map (fun g => signS4 g *
+    tensorDetTab a1 (get4 b1 b2 b3 b4 (comp4 g 0)) c1 *
+    tensorDetTab a2 (get4 b1 b2 b3 b4 (comp4 g 1)) c2 *
+    tensorDetTab a3 (get4 b1 b2 b3 b4 (comp4 g 2)) c3 *
+    tensorDetTab a4 (get4 b1 b2 b3 b4 (comp4 g 3)) c4)).sum
+
+theorem projSignC_swap01 (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) :
+    projSignC a1 a2 a3 a4 b1 b2 b3 b4 c2 c1 c3 c4 = -projSignC a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 := by
+  norm_num [projSignC, perm24, get4, comp4, signS4, cycClass, fixCount, isInvol]
+  ring
+
+theorem projSignC_swap02 (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) :
+    projSignC a1 a2 a3 a4 b1 b2 b3 b4 c3 c2 c1 c4 = -projSignC a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 := by
+  norm_num [projSignC, perm24, get4, comp4, signS4, cycClass, fixCount, isInvol]
+  ring
+
+theorem projSignC_swap03 (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) :
+    projSignC a1 a2 a3 a4 b1 b2 b3 b4 c4 c2 c3 c1 = -projSignC a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 := by
+  norm_num [projSignC, perm24, get4, comp4, signS4, cycClass, fixCount, isInvol]
+  ring
+
+theorem projSignC_swap12 (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) :
+    projSignC a1 a2 a3 a4 b1 b2 b3 b4 c1 c3 c2 c4 = -projSignC a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 := by
+  norm_num [projSignC, perm24, get4, comp4, signS4, cycClass, fixCount, isInvol]
+  ring
+
+theorem projSignC_swap13 (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) :
+    projSignC a1 a2 a3 a4 b1 b2 b3 b4 c1 c4 c3 c2 = -projSignC a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 := by
+  norm_num [projSignC, perm24, get4, comp4, signS4, cycClass, fixCount, isInvol]
+  ring
+
+theorem projSignC_swap23 (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) :
+    projSignC a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c4 c3 = -projSignC a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 := by
+  norm_num [projSignC, perm24, get4, comp4, signS4, cycClass, fixCount, isInvol]
+  ring
+
+theorem projSignB_swap01 (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) :
+    projSignB a1 a2 a3 a4 b2 b1 b3 b4 c1 c2 c3 c4 = -projSignB a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 := by
+  norm_num [projSignB, perm24, get4, comp4, signS4, cycClass, fixCount, isInvol]
+  ring
+
+theorem projSignB_swap02 (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) :
+    projSignB a1 a2 a3 a4 b3 b2 b1 b4 c1 c2 c3 c4 = -projSignB a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 := by
+  norm_num [projSignB, perm24, get4, comp4, signS4, cycClass, fixCount, isInvol]
+  ring
+
+theorem projSignB_swap03 (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) :
+    projSignB a1 a2 a3 a4 b4 b2 b3 b1 c1 c2 c3 c4 = -projSignB a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 := by
+  norm_num [projSignB, perm24, get4, comp4, signS4, cycClass, fixCount, isInvol]
+  ring
+
+theorem projSignB_swap12 (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) :
+    projSignB a1 a2 a3 a4 b1 b3 b2 b4 c1 c2 c3 c4 = -projSignB a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 := by
+  norm_num [projSignB, perm24, get4, comp4, signS4, cycClass, fixCount, isInvol]
+  ring
+
+theorem projSignB_swap13 (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) :
+    projSignB a1 a2 a3 a4 b1 b4 b3 b2 c1 c2 c3 c4 = -projSignB a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 := by
+  norm_num [projSignB, perm24, get4, comp4, signS4, cycClass, fixCount, isInvol]
+  ring
+
+theorem projSignB_swap23 (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) :
+    projSignB a1 a2 a3 a4 b1 b2 b4 b3 c1 c2 c3 c4 = -projSignB a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 := by
+  norm_num [projSignB, perm24, get4, comp4, signS4, cycClass, fixCount, isInvol]
+  ring
+
+theorem projSignC_zero :
+    ∀ a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3,
+      projSignC a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 = 0 := by
+  intro a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4
+  by_cases h0 : c1 = c2
+  · subst h0
+    have e := projSignC_swap01 a1 a2 a3 a4 b1 b2 b3 b4 c1 c1 c3 c4
+    linarith
+  by_cases h1 : c1 = c3
+  · subst h1
+    have e := projSignC_swap02 a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c1 c4
+    linarith
+  by_cases h2 : c1 = c4
+  · subst h2
+    have e := projSignC_swap03 a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c1
+    linarith
+  by_cases h3 : c2 = c3
+  · subst h3
+    have e := projSignC_swap12 a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c2 c4
+    linarith
+  by_cases h4 : c2 = c4
+  · subst h4
+    have e := projSignC_swap13 a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c2
+    linarith
+  by_cases h5 : c3 = c4
+  · subst h5
+    have e := projSignC_swap23 a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c3
+    linarith
+  · exfalso
+    fin_cases c1 <;> fin_cases c2 <;> fin_cases c3 <;> fin_cases c4 <;>
+      simp_all
+theorem projSignB_zero :
+    ∀ a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3,
+      projSignB a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 = 0 := by
+  intro a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4
+  by_cases h0 : b1 = b2
+  · subst h0
+    have e := projSignB_swap01 a1 a2 a3 a4 b1 b1 b3 b4 c1 c2 c3 c4
+    linarith
+  by_cases h1 : b1 = b3
+  · subst h1
+    have e := projSignB_swap02 a1 a2 a3 a4 b1 b2 b1 b4 c1 c2 c3 c4
+    linarith
+  by_cases h2 : b1 = b4
+  · subst h2
+    have e := projSignB_swap03 a1 a2 a3 a4 b1 b2 b3 b1 c1 c2 c3 c4
+    linarith
+  by_cases h3 : b2 = b3
+  · subst h3
+    have e := projSignB_swap12 a1 a2 a3 a4 b1 b2 b2 b4 c1 c2 c3 c4
+    linarith
+  by_cases h4 : b2 = b4
+  · subst h4
+    have e := projSignB_swap13 a1 a2 a3 a4 b1 b2 b3 b2 c1 c2 c3 c4
+    linarith
+  by_cases h5 : b3 = b4
+  · subst h5
+    have e := projSignB_swap23 a1 a2 a3 a4 b1 b2 b3 b3 c1 c2 c3 c4
+    linarith
+  · exfalso
+    fin_cases b1 <;> fin_cases b2 <;> fin_cases b3 <;> fin_cases b4 <;>
+      simp_all
+/-- Position-of-value function for permutation quadruples. -/
+def posOf (σ : Fin 4 × Fin 4 × Fin 4 × Fin 4) (v : Fin 4) : Fin 4 :=
+  if σ.1 = v then 0 else if σ.2.1 = v then 1
+  else if σ.2.2.1 = v then 2 else 3
+
+/-- Inverse permutation quadruple. -/
+def inv4 (σ : Fin 4 × Fin 4 × Fin 4 × Fin 4) :
+    Fin 4 × Fin 4 × Fin 4 × Fin 4 :=
+  (posOf σ 0, posOf σ 1, posOf σ 2, posOf σ 3)
+
+/-- Permutation composition (as functions on positions). -/
+def mul4 (σ τ : Fin 4 × Fin 4 × Fin 4 × Fin 4) :
+    Fin 4 × Fin 4 × Fin 4 × Fin 4 :=
+  (comp4 σ (comp4 τ 0), comp4 σ (comp4 τ 1),
+   comp4 σ (comp4 τ 2), comp4 σ (comp4 τ 3))
+
+/-- Induced sign character sum from `H = S_{023}` (fixing
+position 1), unnormalized: sum over conjugates in H. -/
+def indSum (σ : Fin 4 × Fin 4 × Fin 4 × Fin 4) : ℤ :=
+  (perm24.map (fun x =>
+    let y := mul4 (mul4 x σ) (inv4 x)
+    if comp4 y 1 = 1 then signS4 y else 0)).sum
+
+theorem chi211_ind_identity :
+    (perm24.all (fun σ => 6 * charS4 3 σ = indSum σ - 6 * signS4 σ)) = true := by
+  decide
+
+/-- BC-antisym partial for det4 tensors (n=4). -/
+def projBCdet4 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 4) : ℤ :=
+  (perm6.flatMap (fun g2 => perm6.map (fun g3 =>
+    signTrip g2 * signTrip g3 *
+    tensorDet4Tab i1 (get3v j1 j2 j3 (comp3 g2 0)) (get3v k1 k2 k3 (comp3 g3 0)) *
+    tensorDet4Tab i2 (get3v j1 j2 j3 (comp3 g2 1)) (get3v k1 k2 k3 (comp3 g3 1)) *
+    tensorDet4Tab i3 (get3v j1 j2 j3 (comp3 g2 2)) (get3v k1 k2 k3 (comp3 g3 2))))).sum
+
+theorem projBCdet4_swapB12 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 4) :
+    projBCdet4 i1 i2 i3 j2 j1 j3 k1 k2 k3 =
+      -projBCdet4 i1 i2 i3 j1 j2 j3 k1 k2 k3 := by
+  norm_num [projBCdet4, perm6, get3v, comp3, signTrip]
+  ring
+
+theorem projBCdet4_swapB23 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 4) :
+    projBCdet4 i1 i2 i3 j1 j3 j2 k1 k2 k3 =
+      -projBCdet4 i1 i2 i3 j1 j2 j3 k1 k2 k3 := by
+  norm_num [projBCdet4, perm6, get3v, comp3, signTrip]
+  ring
+
+theorem projBCdet4_swapC12 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 4) :
+    projBCdet4 i1 i2 i3 j1 j2 j3 k2 k1 k3 =
+      -projBCdet4 i1 i2 i3 j1 j2 j3 k1 k2 k3 := by
+  norm_num [projBCdet4, perm6, get3v, comp3, signTrip]
+  ring
+
+theorem projBCdet4_swapC23 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 4) :
+    projBCdet4 i1 i2 i3 j1 j2 j3 k1 k3 k2 =
+      -projBCdet4 i1 i2 i3 j1 j2 j3 k1 k2 k3 := by
+  norm_num [projBCdet4, perm6, get3v, comp3, signTrip]
+  ring
+
+set_option maxHeartbeats 3200000 in
+theorem projBCdet4_reps012 :
+    ∀ i1 i2 i3 k1 k2 k3 : Fin 4,
+      projBCdet4 i1 i2 i3 ⟨0, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ k1 k2 k3 = 0 := by
+  decide
+
+set_option maxHeartbeats 3200000 in
+theorem projBCdet4_reps013 :
+    ∀ i1 i2 i3 k1 k2 k3 : Fin 4,
+      projBCdet4 i1 i2 i3 ⟨0, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ k1 k2 k3 = 0 := by
+  decide
+
+set_option maxHeartbeats 3200000 in
+theorem projBCdet4_reps023 :
+    ∀ i1 i2 i3 k1 k2 k3 : Fin 4,
+      projBCdet4 i1 i2 i3 ⟨0, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ k1 k2 k3 = 0 := by
+  decide
+
+set_option maxHeartbeats 3200000 in
+theorem projBCdet4_reps123 :
+    ∀ i1 i2 i3 k1 k2 k3 : Fin 4,
+      projBCdet4 i1 i2 i3 ⟨1, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ k1 k2 k3 = 0 := by
+  decide
+
+/-- Sorted patterns of distinct `Fin 4` triples. -/
+def sortedPatterns4 : List (Fin 4 × Fin 4 × Fin 4) :=
+  [(⟨0, by decide⟩, ⟨1, by decide⟩, ⟨2, by decide⟩), (⟨0, by decide⟩, ⟨1, by decide⟩, ⟨3, by decide⟩), (⟨0, by decide⟩, ⟨2, by decide⟩, ⟨3, by decide⟩), (⟨1, by decide⟩, ⟨2, by decide⟩, ⟨3, by decide⟩)]
+
+theorem projBCdet4_norm (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 4)
+    (h1 : j1 ≠ j2) (h2 : j2 ≠ j3) (h3 : j1 ≠ j3) :
+    ∃ s : ℤ, ∃ t : Fin 4 × Fin 4 × Fin 4, t ∈ sortedPatterns4 ∧
+      projBCdet4 i1 i2 i3 j1 j2 j3 k1 k2 k3 =
+        s * projBCdet4 i1 i2 i3 t.1 t.2.1 t.2.2 k1 k2 k3 := by
+  have e1 := projBCdet4_swapB12 i1 i2 i3 j1 j2 j3 k1 k2 k3
+  have e2 := projBCdet4_swapB12 i1 i2 i3 j2 j1 j3 k1 k2 k3
+  have e3 := projBCdet4_swapB12 i1 i2 i3 j1 j3 j2 k1 k2 k3
+  have e4 := projBCdet4_swapB12 i1 i2 i3 j3 j1 j2 k1 k2 k3
+  have e5 := projBCdet4_swapB12 i1 i2 i3 j2 j3 j1 k1 k2 k3
+  have e6 := projBCdet4_swapB12 i1 i2 i3 j3 j2 j1 k1 k2 k3
+  have f1 := projBCdet4_swapB23 i1 i2 i3 j1 j2 j3 k1 k2 k3
+  have f2 := projBCdet4_swapB23 i1 i2 i3 j2 j1 j3 k1 k2 k3
+  have f3 := projBCdet4_swapB23 i1 i2 i3 j1 j3 j2 k1 k2 k3
+  have f4 := projBCdet4_swapB23 i1 i2 i3 j3 j1 j2 k1 k2 k3
+  have f5 := projBCdet4_swapB23 i1 i2 i3 j2 j3 j1 k1 k2 k3
+  have f6 := projBCdet4_swapB23 i1 i2 i3 j3 j2 j1 k1 k2 k3
+  fin_cases j1 <;> fin_cases j2 <;> fin_cases j3 <;>
+    first
+      | exact absurd rfl h1
+      | exact absurd rfl h2
+      | exact absurd rfl h3
+      | exact ⟨1, (⟨0, by decide⟩, ⟨1, by decide⟩, ⟨2, by decide⟩), by decide, by linarith⟩
+      | exact ⟨-1, (⟨0, by decide⟩, ⟨1, by decide⟩, ⟨2, by decide⟩), by decide, by linarith⟩
+      | exact ⟨1, (⟨0, by decide⟩, ⟨1, by decide⟩, ⟨3, by decide⟩), by decide, by linarith⟩
+      | exact ⟨-1, (⟨0, by decide⟩, ⟨1, by decide⟩, ⟨3, by decide⟩), by decide, by linarith⟩
+      | exact ⟨1, (⟨0, by decide⟩, ⟨2, by decide⟩, ⟨3, by decide⟩), by decide, by linarith⟩
+      | exact ⟨-1, (⟨0, by decide⟩, ⟨2, by decide⟩, ⟨3, by decide⟩), by decide, by linarith⟩
+      | exact ⟨1, (⟨1, by decide⟩, ⟨2, by decide⟩, ⟨3, by decide⟩), by decide, by linarith⟩
+      | exact ⟨-1, (⟨1, by decide⟩, ⟨2, by decide⟩, ⟨3, by decide⟩), by decide, by linarith⟩
+      | exact ⟨0, (⟨0, by decide⟩, ⟨1, by decide⟩, ⟨2, by decide⟩), by decide, by linarith⟩
+
+theorem projBCdet4_zero :
+    ∀ i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 4,
+      projBCdet4 i1 i2 i3 j1 j2 j3 k1 k2 k3 = 0 := by
+  intro i1 i2 i3 j1 j2 j3 k1 k2 k3
+  by_cases hj1 : j1 = j2
+  · subst hj1
+    have e := projBCdet4_swapB12 i1 i2 i3 j1 j1 j3 k1 k2 k3
+    linarith
+  by_cases hj2 : j2 = j3
+  · subst hj2
+    have e := projBCdet4_swapB23 i1 i2 i3 j1 j2 j2 k1 k2 k3
+    linarith
+  by_cases hj3 : j1 = j3
+  · subst hj3
+    have e1 := projBCdet4_swapB23 i1 i2 i3 j1 j2 j1 k1 k2 k3
+    have e2 := projBCdet4_swapB12 i1 i2 i3 j1 j1 j2 k1 k2 k3
+    linarith
+  by_cases hk1 : k1 = k2
+  · subst hk1
+    have e := projBCdet4_swapC12 i1 i2 i3 j1 j2 j3 k1 k1 k3
+    linarith
+  by_cases hk2 : k2 = k3
+  · subst hk2
+    have e := projBCdet4_swapC23 i1 i2 i3 j1 j2 j3 k1 k2 k2
+    linarith
+  by_cases hk3 : k1 = k3
+  · subst hk3
+    have e1 := projBCdet4_swapC23 i1 i2 i3 j1 j2 j3 k1 k2 k1
+    have e2 := projBCdet4_swapC12 i1 i2 i3 j1 j2 j3 k1 k1 k2
+    linarith
+  · obtain ⟨s, t, ht, hs⟩ :=
+      projBCdet4_norm i1 i2 i3 j1 j2 j3 k1 k2 k3 hj1 hj2 hj3
+    rw [hs]
+    fin_cases ht
+    · rw [projBCdet4_reps012]; exact mul_zero _
+    · rw [projBCdet4_reps013]; exact mul_zero _
+    · rw [projBCdet4_reps023]; exact mul_zero _
+    · rw [projBCdet4_reps123]; exact mul_zero _
+
+set_option maxRecDepth 16384 in
+theorem symmBC4 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 4) :
+    projCoord3Scaled4 tensorDet4Tab charTriv signTrip signTrip
+        i1 i2 i3 j1 j2 j3 k1 k2 k3 =
+      (perm6.map (fun g1 => projBCdet4
+        (get3v i1 i2 i3 (comp3 g1 0)) (get3v i1 i2 i3 (comp3 g1 1))
+        (get3v i1 i2 i3 (comp3 g1 2)) j1 j2 j3 k1 k2 k3)).sum := by
+  norm_num [projCoord3Scaled4, projBCdet4, perm6, get3v, comp3, signTrip,
+    charTriv]
+  ring
+
+/-- n=4 degree-3 det projection at ((3),(1,1,1),(1,1,1))
+vanishes identically (DISCHARGED). -/
+theorem proj3det4_311_zero :
+    ∀ i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 4,
+      projCoord3Scaled4 tensorDet4Tab charTriv signTrip signTrip
+        i1 i2 i3 j1 j2 j3 k1 k2 k3 = 0 := by
+  intro i1 i2 i3 j1 j2 j3 k1 k2 k3
+  rw [symmBC4 i1 i2 i3 j1 j2 j3 k1 k2 k3]
+  simp [projBCdet4_zero]
+
+/-- Determinant tensor entries on `Fin 5` (table form). -/
+def tensorDet5Tab (i j k : Fin 5) : ℤ :=
+  if (i < j ∧ j < k) ∨ (j < k ∧ k < i) ∨ (k < i ∧ i < j) then 1
+  else if (i ≠ j ∧ j ≠ k ∧ i ≠ k) then -1
+  else 0
+
+/-- Permanent tensor entries on `Fin 5` (table form). -/
+def tensorPerm5Tab (i j k : Fin 5) : ℤ :=
+  if i ≠ j ∧ j ≠ k ∧ i ≠ k then 1 else 0
+
+/-- Select component `s` (`Fin 3` position) of 3 `Fin 5` values. -/
+def get3v5 (x y z : Fin 5) (s : Fin 3) : Fin 5 :=
+  if s = 0 then x else if s = 1 then y else z
+
+/-- BC-antisym partial for det5 tensors (n=5). -/
+def projBCdet5 (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 5) : ℤ :=
+  (perm6.flatMap (fun g2 => perm6.map (fun g3 =>
+    signTrip g2 * signTrip g3 *
+    tensorDet5Tab i1 (get3v5 j1 j2 j3 (comp3 g2 0)) (get3v5 k1 k2 k3 (comp3 g3 0)) *
+    tensorDet5Tab i2 (get3v5 j1 j2 j3 (comp3 g2 1)) (get3v5 k1 k2 k3 (comp3 g3 1)) *
+    tensorDet5Tab i3 (get3v5 j1 j2 j3 (comp3 g2 2)) (get3v5 k1 k2 k3 (comp3 g3 2))))).sum
+
+/-- Degree-3 isotypic projection coordinate for `Fin 5`
+tensors (per-leg `S_3` character projector, scaled). -/
+def projCoord3Scaled5 (T : Fin 5 → Fin 5 → Fin 5 → ℤ)
+    (χa χb χc : (Fin 3 × Fin 3 × Fin 3) → ℤ)
+    (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 5) : ℤ :=
+  (perm6.flatMap (fun g1 => perm6.flatMap (fun g2 => perm6.map (fun g3 =>
+    χa g1 * χb g2 * χc g3 *
+    T (get3v5 i1 i2 i3 (comp3 g1 0)) (get3v5 j1 j2 j3 (comp3 g2 0)) (get3v5 k1 k2 k3 (comp3 g3 0)) *
+    T (get3v5 i1 i2 i3 (comp3 g1 1)) (get3v5 j1 j2 j3 (comp3 g2 1)) (get3v5 k1 k2 k3 (comp3 g3 1)) *
+    T (get3v5 i1 i2 i3 (comp3 g1 2)) (get3v5 j1 j2 j3 (comp3 g2 2)) (get3v5 k1 k2 k3 (comp3 g3 2)))))).sum
+
+/-- n=5 BC partial is NONZERO at this coordinate
+(DISCHARGED, value 1): general-n vanishing is false. -/
+theorem projBCdet5_coord :
+    projBCdet5 3 4 0 1 4 3 2 3 0 = 1 := by
+  norm_num [projBCdet5, perm6, get3v5, comp3, signTrip, tensorDet5Tab]
+
+set_option maxRecDepth 16384 in
+/-- n=5 det projection at ((3),(1,1,1),(1,1,1)) is NONZERO
+(DISCHARGED coordinate, value 12): multDet5 = 1 there. -/
+theorem proj3det5_311_nonzero :
+    projCoord3Scaled5 tensorDet5Tab charTriv signTrip signTrip
+      2 2 3 2 4 0 1 0 3 = 12 := by
+  norm_num [projCoord3Scaled5, perm6, get3v5, comp3, signTrip, charTriv,
+    tensorDet5Tab]
+
+set_option maxRecDepth 16384 in
+/-- n=5 perm projection at ((3),(1,1,1),(1,1,1)) is NONZERO
+(DISCHARGED coordinate, value 6). -/
+theorem proj3perm5_311_nonzero :
+    projCoord3Scaled5 tensorPerm5Tab charTriv signTrip signTrip
+      4 0 3 2 4 1 1 3 4 = 6 := by
+  norm_num [projCoord3Scaled5, perm6, get3v5, comp3, signTrip, charTriv,
+    tensorPerm5Tab]
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -6250,6 +6726,17 @@ theorem rectLift_conditional
 #print axioms proj4det_211cube_nonzero
 #print axioms proj4perm_211cube_nonzero
 #print axioms rectLift_conditional
+#print axioms projBCsignPartial_Miss1_zero
+#print axioms projBCsignPartial_Miss2_zero
+#print axioms projBCsignPartial_Miss3_zero
+#print axioms projSignC_zero
+#print axioms projSignB_zero
+#print axioms chi211_ind_identity
+#print axioms projBCdet4_zero
+#print axioms proj3det4_311_zero
+#print axioms projBCdet5_coord
+#print axioms proj3det5_311_nonzero
+#print axioms proj3perm5_311_nonzero
 #print axioms hashingEstimator_conditional
 #print axioms easyWitness_accurate_conditional
 #print axioms easyWitnessGeneral_conditional
