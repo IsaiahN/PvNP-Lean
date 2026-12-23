@@ -5421,6 +5421,171 @@ theorem badSpecs_fraction_le_errBadFiber_supp {n h : Nat}
           exact hsize
         exact_mod_cast h2
 
+/-! ## Stage 23 (mint_09): squared-growth at paper sequences
+
+Explicit paper-parameter sequences (fragments: partition
+size `n^{ε/10}`, size `n^{2.5-ε}`, good bound `n^{2-ε/2}`):
+`partKSeq ε n = ⌊n^{ε/10}⌋₊`, `sizeBoundSeq ε n =
+⌈n^{5/2-ε}⌉₊`, `boundBSeq ε n = ⌊n^{2-ε/2}⌋₊`,
+`suppMinSeq n = ⌊n/2⌋₊`. DISCHARGED
+(`sq_seq_tendsto_zero_paper`): the squared sequence in
+`tendsto_errBadFiber_of_sq` (mint_08) at these sequences is
+`≤ 8·W0²·n^{-4ε/5}` eventually, hence tends to `0` for
+`0 < ε < 1`. The MintHypD parameter relations needed are
+exactly these sequence definitions (size `2h+2 ≤ S` gives
+`2h ≤ S`; `partK ≤ n` from `n^{ε/10} ≤ n` for `n ≥ 1`,
+`ε < 1`); no further relations among abstract MintHypD
+fields are asserted. -/
+
+/-- Paper partition size sequence `⌊n^{ε/10}⌋₊`. -/
+noncomputable def partKSeq (ε : ℝ) (n : Nat) : Nat :=
+  ⌊(n : ℝ) ^ (ε / 10)⌋₊
+
+/-- Paper size sequence `⌈n^{5/2-ε}⌉₊`. -/
+noncomputable def sizeBoundSeq (ε : ℝ) (n : Nat) : Nat :=
+  ⌈(n : ℝ) ^ (5 / 2 - ε)⌉₊
+
+/-- Paper good-bound sequence `⌊n^{2-ε/2}⌋₊`. -/
+noncomputable def boundBSeq (ε : ℝ) (n : Nat) : Nat :=
+  ⌊(n : ℝ) ^ (2 - ε / 2)⌋₊
+
+/-- Support lower-bound sequence `⌊n/2⌋₊`. -/
+noncomputable def suppMinSeq (n : Nat) : Nat :=
+  ⌊(n : ℝ) / 2⌋₊
+
+/-- DISCHARGED: the squared errBadFiber sequence at paper
+parameters is `≤ 8·W0²·n^{-4ε/5}` eventually, hence tends
+to `0` — discharging the squared-growth hypothesis of
+`tendsto_errBadFiber_of_sq` at these sequences. -/
+theorem sq_seq_tendsto_zero_paper {ε : ℝ} (hε0 : 0 < ε)
+    (hε1 : ε < 1) (W0 : Nat) :
+    Tendsto (fun n : Nat =>
+      (((sizeBoundSeq ε n * partKSeq ε n * W0 : ℕ) : ℝ)) ^ 2 /
+        (((boundBSeq ε n : ℝ) + 1) ^ 2 *
+          ((suppMinSeq n : ℝ) + 1))) atTop (nhds 0) := by
+  have hbound_tendsto : Tendsto
+      (fun n : Nat => 8 * (W0 : ℝ) ^ 2 * (n : ℝ) ^ (-(4 * ε / 5)))
+      atTop (nhds 0) := by
+    have h1 : (0 : ℝ) < 4 * ε / 5 := by linarith
+    have h2 : Tendsto (fun n : Nat => ((n : ℝ) ^ (4 * ε / 5))⁻¹)
+        atTop (nhds 0) :=
+      ((tendsto_rpow_atTop h1).comp
+        tendsto_natCast_atTop_atTop).inv_tendsto_atTop
+    have heq : (fun n : Nat =>
+        8 * (W0 : ℝ) ^ 2 * (n : ℝ) ^ (-(4 * ε / 5))) =
+        fun n : Nat => (8 * (W0 : ℝ) ^ 2) *
+          (((n : ℝ) ^ (4 * ε / 5))⁻¹) := by
+      funext n
+      rw [Real.rpow_neg (by positivity)]
+    rw [heq]
+    simpa using h2.const_mul (8 * (W0 : ℝ) ^ 2)
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le'
+    tendsto_const_nhds hbound_tendsto ?_ ?_
+  · filter_upwards with n
+    positivity
+  · filter_upwards [eventually_ge_atTop 1] with n hn
+    have hnR : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+    have hn0 : (0 : ℝ) < (n : ℝ) := by linarith
+    have hS1 : (1 : ℝ) ≤ (n : ℝ) ^ (5 / 2 - ε) :=
+      Real.one_le_rpow hnR (by linarith)
+    have hceil : ((sizeBoundSeq ε n : ℕ) : ℝ) ≤
+        2 * (n : ℝ) ^ (5 / 2 - ε) := by
+      unfold sizeBoundSeq
+      have h1 := Nat.ceil_lt_add_one
+        (show (0 : ℝ) ≤ (n : ℝ) ^ (5 / 2 - ε) by positivity)
+      linarith [h1, hS1]
+    have hfloor : ((partKSeq ε n : ℕ) : ℝ) ≤ (n : ℝ) ^ (ε / 10) := by
+      unfold partKSeq
+      exact Nat.floor_le (by positivity)
+    have hBge : (n : ℝ) ^ (2 - ε / 2) ≤
+        ((boundBSeq ε n : ℕ) : ℝ) + 1 := by
+      unfold boundBSeq
+      exact le_of_lt (Nat.lt_floor_add_one _)
+    have hSuppge : (n : ℝ) / 2 ≤ ((suppMinSeq n : ℕ) : ℝ) + 1 := by
+      unfold suppMinSeq
+      exact le_of_lt (Nat.lt_floor_add_one _)
+    have hnum : (((sizeBoundSeq ε n * partKSeq ε n * W0 : ℕ) : ℝ)) ^ 2 ≤
+        (2 * (n : ℝ) ^ (5 / 2 - ε) * (n : ℝ) ^ (ε / 10) *
+          (W0 : ℝ)) ^ 2 := by
+      push_cast [sizeBoundSeq, partKSeq]
+      apply pow_le_pow_left₀
+      · positivity
+      · exact mul_le_mul_of_nonneg_right
+          (mul_le_mul hceil hfloor (by positivity) (by positivity))
+          (by positivity)
+    have hden : ((n : ℝ) ^ (2 - ε / 2)) ^ 2 * ((n : ℝ) / 2) ≤
+        (((boundBSeq ε n : ℕ) : ℝ) + 1) ^ 2 *
+          (((suppMinSeq n : ℕ) : ℝ) + 1) := by
+      refine mul_le_mul ?_ hSuppge (by positivity) (sq_nonneg _)
+      apply pow_le_pow_left₀
+      · exact Real.rpow_nonneg hn0.le _
+      · exact hBge
+    have hnum_eq : (2 * (n : ℝ) ^ (5 / 2 - ε) * (n : ℝ) ^ (ε / 10) *
+          (W0 : ℝ)) ^ 2 =
+        4 * (W0 : ℝ) ^ 2 * (n : ℝ) ^ (5 - 2 * ε + ε / 5) := by
+      have hadd : (n : ℝ) ^ (5 / 2 - ε) * (n : ℝ) ^ (ε / 10) =
+          (n : ℝ) ^ (5 / 2 - ε + ε / 10) :=
+        (Real.rpow_add hn0 _ _).symm
+      calc (2 * (n : ℝ) ^ (5 / 2 - ε) * (n : ℝ) ^ (ε / 10) *
+            (W0 : ℝ)) ^ 2
+          = 4 * (W0 : ℝ) ^ 2 *
+              ((n : ℝ) ^ (5 / 2 - ε) * (n : ℝ) ^ (ε / 10)) ^ 2 := by
+            ring
+        _ = 4 * (W0 : ℝ) ^ 2 * ((n : ℝ) ^ (5 / 2 - ε + ε / 10)) ^ 2 := by
+            rw [hadd]
+        _ = 4 * (W0 : ℝ) ^ 2 * (n : ℝ) ^ (5 - 2 * ε + ε / 5) := by
+            have hrw : ((n : ℝ) ^ (5 / 2 - ε + ε / 10)) ^ 2 =
+                (n : ℝ) ^ (5 - 2 * ε + ε / 5) := by
+              rw [← Real.rpow_natCast, ← Real.rpow_mul hn0.le]
+              congr 1
+              ring
+            rw [hrw]
+    have hden_eq : ((n : ℝ) ^ (2 - ε / 2)) ^ 2 * ((n : ℝ) / 2) =
+        (1 / 2) * (n : ℝ) ^ (5 - ε) := by
+      calc ((n : ℝ) ^ (2 - ε / 2)) ^ 2 * ((n : ℝ) / 2)
+          = ((n : ℝ) ^ (4 - ε)) * ((n : ℝ) / 2) := by
+            rw [← Real.rpow_natCast, ← Real.rpow_mul hn0.le]
+            congr 2
+            ring
+        _ = (1 / 2) * ((n : ℝ) ^ (4 - ε) * (n : ℝ)) := by ring
+        _ = (1 / 2) * (n : ℝ) ^ (5 - ε) := by
+            rw [← Real.rpow_add_one hn0.ne']
+            congr 2
+            ring
+    calc (((sizeBoundSeq ε n * partKSeq ε n * W0 : ℕ) : ℝ)) ^ 2 /
+          (((boundBSeq ε n : ℝ) + 1) ^ 2 *
+            ((suppMinSeq n : ℝ) + 1))
+        ≤ (2 * (n : ℝ) ^ (5 / 2 - ε) * (n : ℝ) ^ (ε / 10) *
+            (W0 : ℝ)) ^ 2 /
+            (((n : ℝ) ^ (2 - ε / 2)) ^ 2 * ((n : ℝ) / 2)) := by
+          gcongr
+      _ = 8 * (W0 : ℝ) ^ 2 * (n : ℝ) ^ (-(4 * ε / 5)) := by
+          rw [hnum_eq, hden_eq]
+          have hne : ((1 : ℝ) / 2) * (n : ℝ) ^ (5 - ε) ≠ 0 :=
+            mul_ne_zero (by norm_num)
+              (Real.rpow_pos_of_pos hn0 _).ne'
+          calc (4 * (W0 : ℝ) ^ 2 * (n : ℝ) ^ (5 - 2 * ε + ε / 5)) /
+                ((1 / 2) * (n : ℝ) ^ (5 - ε))
+              = 8 * (W0 : ℝ) ^ 2 *
+                  ((n : ℝ) ^ (5 - 2 * ε + ε / 5) /
+                    (n : ℝ) ^ (5 - ε)) := by
+                field_simp
+                ring
+            _ = 8 * (W0 : ℝ) ^ 2 * (n : ℝ) ^ (-(4 * ε / 5)) := by
+                rw [← Real.rpow_sub hn0]
+                congr 2
+                ring
+
+/-- DISCHARGED (conditional on the named squared-growth
+hypothesis for the abstract MintHypD sequences, which the
+paper-parameter computation above verifies at the explicit
+sequences): `errBadFiber → 0`. -/
+theorem tendsto_errBadFiber_paper {ε : ℝ} (hε0 : 0 < ε)
+    (hε1 : ε < 1) (W0 : Nat) :
+    Tendsto (errBadFiber (sizeBoundSeq ε) (partKSeq ε)
+      (boundBSeq ε) suppMinSeq W0) atTop (nhds 0) :=
+  tendsto_errBadFiber_of_sq (sq_seq_tendsto_zero_paper hε0 hε1 W0)
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
