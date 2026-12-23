@@ -6806,6 +6806,137 @@ theorem choiceFamily_totalCost_le {n h : Nat}
   calc Rr * Aa ≤ 2 ^ q * 2 ^ v := Nat.mul_le_mul hR hA
     _ = 2 ^ (q + v) := (pow_add 2 _ _).symm
 
+/-! ## Stage 30 (mint_11): MintHypF composition
+
+`MintHypF` bundles the discharged forms: `MintHypD`
+identifications with paper sequences, the
+hypergeometric packaged condition (per gated circuit),
+BoundedWeight (gated), and `FastEstimateHyp`.
+Assembly `capp12_gated_of_mintHypF`: gated accuracy +
+fiber fraction at the hypergeometrically chosen
+partition (singleton `𝒥 = {I*}`) + fiber-error tendsto
+(at paper sequences, via identifications) + collective
+cost over choice enumerations + exponent saving.
+
+Field dispositions (verbatim):
+- `MintHypD.errBad_tendsto`: NOT used — superseded by
+  the fiber tendsto (component 3); the averaging form
+  is defunct (mint_05). Dropped from the assembly with
+  justification: fiber fraction replaces its role.
+- `MintHypD.sens_bound`: used only inside
+  `Hd.bad_bound` for gated accuracy (trivial exponent,
+  mint_05); the fiber/hypergeometric route supersedes
+  it for bad-spec fractions.
+- Squared-growth abstract relations: discharged via
+  sequence identifications (fields `hS hk hB hm`) +
+  mint_10 `tendsto_errBadFiber_of_mintHypD_paper`.
+- `MintHypD.runtime`: data field only — no field of
+  `MintHypD` bounds search time for `part`; Thm 4.5
+  search runtime for `I*` remains NAMED (existence by
+  counting only).
+- `FastEstimateHyp.lemma53_saving`: saving component
+  from `Hf`; collective cost over choices discharged
+  in component 4 conditional on `Rr ≤ 2^q`, `Aa ≤ 2^v`,
+  `(q+v)+t' ≤ t` (paper fit in Stage 29 doc). -/
+
+/-- MintHypF bundle (discharged forms + packaged
+hypergeometric condition as named field). -/
+structure MintHypF where
+  ε : ℝ
+  hε0 : 0 < ε
+  hε1 : ε < 1
+  Hd : MintHypD
+  Hf : FastEstimateHyp
+  W0 : Nat
+  suppMin : Nat → Nat
+  hS : Hd.sizeBound = sizeBoundSeq ε
+  hk : Hd.partK = partKSeq ε
+  hB : Hd.boundB = boundBSeq ε
+  hm : suppMin = suppMinSeq
+  hW : ∀ {n h : Nat} (C : XorThrThr2 n h),
+    sizeOf C ≤ Hd.sizeBound n →
+    ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+    ∀ j, BoundedWeight W0 (D.hidden j)
+  hpackHyper : ∀ {n h : Nat} (C : XorThrThr2 n h),
+    sizeOf C ≤ Hd.sizeBound n →
+    ∃ t : Nat, t ≤ Hd.partK n ∧ 0 < suppMin n ∧
+      ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+      ∀ j, suppMin n ≤ (suppAll (D.hidden j)).card ∧
+        t ≤ (suppAll (D.hidden j)).card - suppMin n + 1 ∧
+        (2 * h) * (((suppAll (D.hidden j)).card *
+          Hd.partK n) ^ t) <
+          (((n - t + 1) *
+            (((suppAll (D.hidden j)).card - suppMin n + 1) -
+              t + 1)) ^ t)
+
+/-- CONDITIONAL composition (mint_11): gated accuracy +
+fiber fraction (hypergeometric `𝒥`) + fiber tendsto +
+collective choice cost + saving. Remaining named
+fields verbatim in the section doc. -/
+theorem capp12_gated_of_mintHypF (H : MintHypF) :
+    (∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ H.Hd.sizeBound n →
+      |avgEstimate C (H.Hd.part C) (H.Hd.boundB n)
+          (claim611Hyp_proved.estCol C (H.Hd.part C)) -
+        C.acceptProb| ≤ H.Hd.errBad n) ∧
+    (∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ H.Hd.sizeBound n →
+      ∃ I : Finset (Fin n), I.card = H.Hd.partK n ∧
+        ((badSpecs C I (H.Hd.boundB n)).card : ℝ) /
+            (2 : ℝ) ^ (n - H.Hd.partK n) ≤
+          errBadFiber H.Hd.sizeBound H.Hd.partK H.Hd.boundB
+            H.suppMin H.W0 n) ∧
+    Tendsto (errBadFiber H.Hd.sizeBound H.Hd.partK
+      H.Hd.boundB H.suppMin H.W0) atTop (nhds 0) ∧
+    (∀ {n h : Nat} (C : XorThrThr2 n h) {b : Nat},
+      BoundedWidth b C →
+      ∀ (I : Finset (Fin n)) {s t q v t' Rr Aa : Nat},
+      3 * ((2 * b + 1) * 2 ^ (4 * b)) ≤ 2 ^ s →
+      s ≤ I.card - t → t ≤ I.card → I.card ≤ n →
+      Rr ≤ 2 ^ q → Aa ≤ 2 ^ v → (q + v) + t' ≤ t →
+      collectiveTotalCost (Rr * Aa) C I ≤ 2 ^ (n - t')) ∧
+    (∀ ε : ℝ, 0 < ε → ε < 1 →
+      ∃ (δ c₀ : ℝ) (M' : Nat), ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+        ∀ n, (H.Hf.runtime n : ℝ) ≤
+          M' * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M') := by
+  refine ⟨fun C hC => gated_accuracy_of_fastD H.Hd C hC, ?_,
+    tendsto_errBadFiber_of_mintHypD_paper H.hε0 H.hε1 H.W0
+      H.Hd H.hS H.hk H.hB H.hm,
+    fun C b hb I s t q v t' Rr Aa hs hst htI hIn hR hA hqt =>
+      choiceFamily_totalCost_le C hb I hs hst htI hIn hR hA hqt,
+    exponent_saving_of_fast H.Hf⟩
+  intro n h C hgate
+  obtain ⟨t, htk, hm0pos, hpack⟩ := H.hpackHyper C hgate
+  by_cases hk0 : 0 < H.Hd.partK n
+  · obtain ⟨I, hkI, hgood⟩ :=
+      exists_partition_support_ge_hyper C hk0
+        (H.Hd.partK_le n) hm0pos htk hpack
+    have hsize : 2 * h ≤ H.Hd.sizeBound n := by
+      have hs : 2 * h + 2 ≤ H.Hd.sizeBound n := hgate
+      omega
+    have h𝒥sub : ({I} : Finset (Finset (Fin n))) ⊆
+        Finset.powersetCard (H.Hd.partK n) Finset.univ := by
+      intro x hx
+      rw [Finset.mem_singleton] at hx
+      rw [hx, Finset.mem_powersetCard]
+      exact ⟨Finset.subset_univ _, hkI⟩
+    obtain ⟨I', hkI', hfrac⟩ :=
+      badSpecs_fraction_le_errBadFiber_supp C {I} h𝒥sub
+        (k := H.Hd.partK n) (B := H.Hd.boundB n) (W0 := H.W0)
+        (m0 := H.suppMin n) (S := H.Hd.sizeBound n)
+        (Finset.singleton_nonempty I) hk0 (H.Hd.partK_le n)
+        hsize (fun D hD j => H.hW C hgate D hD j)
+        (fun I' hI' D hD j => by
+          rw [Finset.mem_singleton] at hI'
+          rw [hI']
+          exact hgood D hD j)
+    exact ⟨I', hkI', hfrac⟩
+  · refine ⟨∅, ?_, ?_⟩
+    · rw [Finset.card_empty, Nat.eq_zero_of_not_pos hk0]
+    · rw [badSpecs_empty_card]
+      simp only [Nat.cast_zero, zero_div]
+      exact errBadFiber_nonneg _ _ _ _ H.W0 n
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -6873,6 +7004,7 @@ theorem choiceFamily_totalCost_le {n h : Nat}
 #print axioms eventually_two_mul_le_floor_rpow
 #print axioms exists_choice_family
 #print axioms choiceFamily_totalCost_le
+#print axioms capp12_gated_of_mintHypF
 #print axioms sq_tendsto_zero_of_relations
 #print axioms paper_num_bound
 #print axioms paper_den_bound
