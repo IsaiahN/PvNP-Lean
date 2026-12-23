@@ -1788,6 +1788,212 @@ theorem inclusionExclusion_conditional {CircD : Nat → Type}
     |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
   H.accurate_topbounded d c C ht hC
 
+/-! ## 15. loop_09: PRG wire-bounded estimator (HHTT-opened
+restricted survivor), L2-composition and small-bias refused fields
+
+PRG estimator (paper §1): averaging over an opened PRG sample
+space (Hatami–Hoza–Tal–Tell, FOCS 2021 / ECCC TR21-002: depth-d
+LTF circuits with `n^{1+δ}` wires, `δ = 2^{−O(d)}`, seed
+`O(n^{1−δ})`, error `2^{−n^δ}` — author-page quote in the
+paper) gives a deterministic estimator inside the runtime
+shape on the wire-bounded class. The guard `wireBounded`
+carries the `n^{1+δ}`-wires budget; general size-`n^c`
+circuits with `Θ(n^{c+1})` wires are outside it.
+MILESTONE-ONLY (wire-bounded TC0, not TC0, not a settlement).
+The L2-composition and small-bias fields below are the exact
+refused statements of paper §§2–3. -/
+
+/-- Wire-bounded separation shape (loop_09): not every language
+in the NEXP-class predicate is in the wire-bounded TC0
+predicate. Milestone-only. -/
+def SepTc0Wire (Lang : Type) (memNEXP : Lang → Prop)
+    (memTc0Wire : Lang → Prop) : Prop :=
+  ¬ ∀ L : Lang, memNEXP L → memTc0Wire L
+
+/-- PRG sample-space estimator bundle (named): averaging over
+the sample space; accuracy asserted only under the
+`wireBounded` guard (wire budget of the opened HHTT theorem)
+and size cap. The fooling content is the `accurate_wirebounded`
+field, discharged in the paper by citation of the opened
+theorem at the restricted wire class, not formalized here. -/
+structure PrgTc0EstimatorHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (wireBounded : ∀ d, CircD d → Prop) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate_wirebounded : ∀ (d c : Nat) (C : CircD d), wireBounded d C →
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection: wire-bounded PRG accuracy. -/
+theorem prgTc0Estimator_accurate_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {wireBounded : ∀ d, CircD d → Prop}
+    (H : PrgTc0EstimatorHyp CircD inputLen size acceptProb wireBounded)
+    (d c : Nat) (C : CircD d) (hw : wireBounded d C)
+    (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate_wirebounded d c C hw hC
+
+/-- Wire-bounded transfer field (named, not inhabited). -/
+structure PrgTc0SepTransferHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (wireBounded : ∀ d, CircD d → Prop)
+    (Lang : Type) (memNEXP memTc0Wire : Lang → Prop) where
+  transfer : PrgTc0EstimatorHyp CircD inputLen size acceptProb wireBounded →
+    SepTc0Wire Lang memNEXP memTc0Wire
+
+/-- Hierarchy step at the wire-bounded class (named). -/
+structure HierarchyStepTc0WireHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (wireBounded : ∀ d, CircD d → Prop)
+    (Lang : Type) (memNEXP memTc0Wire : Lang → Prop) where
+  step : (∀ L : Lang, memNEXP L → memTc0Wire L) →
+    PrgTc0EstimatorHyp CircD inputLen size acceptProb wireBounded → False
+
+/-- T4 implies wire-bounded transfer (replay). -/
+theorem transfer_of_hierarchyStep_Tc0Wire {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {wireBounded : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memTc0Wire : Lang → Prop}
+    (H : HierarchyStepTc0WireHyp CircD inputLen size acceptProb wireBounded
+      Lang memNEXP memTc0Wire) :
+    PrgTc0SepTransferHyp CircD inputLen size acceptProb wireBounded
+      Lang memNEXP memTc0Wire :=
+  ⟨fun hd hall => H.step hall hd⟩
+
+/-- Wire-bounded transfer implies T4 (replay). -/
+theorem hierarchyStep_of_transfer_Tc0Wire {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {wireBounded : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memTc0Wire : Lang → Prop}
+    (H : PrgTc0SepTransferHyp CircD inputLen size acceptProb wireBounded
+      Lang memNEXP memTc0Wire) :
+    HierarchyStepTc0WireHyp CircD inputLen size acceptProb wireBounded
+      Lang memNEXP memTc0Wire :=
+  ⟨fun hall hd => H.transfer hd hall⟩
+
+/-- Exactness at the wire-bounded class (replay). -/
+theorem transfer_iff_hierarchyStep_Tc0Wire {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {wireBounded : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memTc0Wire : Lang → Prop} :
+    Nonempty (PrgTc0SepTransferHyp CircD inputLen size acceptProb wireBounded
+        Lang memNEXP memTc0Wire) ↔
+      Nonempty (HierarchyStepTc0WireHyp CircD inputLen size acceptProb
+        wireBounded Lang memNEXP memTc0Wire) :=
+  ⟨fun ⟨H⟩ => ⟨hierarchyStep_of_transfer_Tc0Wire H⟩,
+   fun ⟨H⟩ => ⟨transfer_of_hierarchyStep_Tc0Wire H⟩⟩
+
+/-- CONDITIONAL derivation at the wire-bounded class: PRG
+estimator plus named transfer give `SepTc0Wire`
+(milestone-only). -/
+theorem sepTc0Wire_of_estimator {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {wireBounded : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memTc0Wire : Lang → Prop}
+    (htransfer : PrgTc0SepTransferHyp CircD inputLen size acceptProb
+      wireBounded Lang memNEXP memTc0Wire)
+    (hest : PrgTc0EstimatorHyp CircD inputLen size acceptProb wireBounded) :
+    SepTc0Wire Lang memNEXP memTc0Wire :=
+  htransfer.transfer hest
+
+/-- Wire-bounded pin bundle (replay of §8–§12 shape). -/
+structure Tc0WirePinHypV3 (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (wireBounded : ∀ d, CircD d → Prop)
+    (slotOk thrOk fpOk : Prop) where
+  bump : LockstepBumpHyp slotOk thrOk fpOk
+  estimator : PrgTc0EstimatorHyp CircD inputLen size acceptProb wireBounded
+
+/-- **WIRE-BOUNDED FINAL INSTANCE (conditional,
+milestone-only).** Five-conjunct mirror; verdict conjuncts
+named as before. Not TC0. -/
+theorem tc0Wire_prog_instance_final {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {wireBounded : ∀ d, CircD d → Prop}
+    {LangT : Type} {memNEXPT memTc0WireT : LangT → Prop}
+    {slotOk thrOk fpOk : Prop}
+    {SizeEmpty StepsEmpty ConsumedForced TmPoly : Prop}
+    (htierC : Tc0WirePinHypV3 CircD inputLen size acceptProb wireBounded
+      slotOk thrOk fpOk)
+    (htransfer : PrgTc0SepTransferHyp CircD inputLen size acceptProb
+      wireBounded LangT memNEXPT memTc0WireT)
+    (hsize : SizeEmpty) (hsteps : StepsEmpty)
+    (hconsumed : ConsumedForced) (htm : TmPoly) :
+    SizeEmpty ∧ StepsEmpty ∧ ConsumedForced ∧
+      SepTc0Wire LangT memNEXPT memTc0WireT ∧ TmPoly :=
+  ⟨hsize, hsteps, hconsumed,
+    sepTc0Wire_of_estimator htransfer htierC.estimator, htm⟩
+
+/-- L2-composition field (named, REFUSED in general by the
+paper's recurrence: anticoncentration does not contract below
+the total-influence amplification for majority gates, and
+per-level re-approximation at degree `D` leaves
+`η(D) = Θ(1)` for `D = o(√m)` on Maj_m). -/
+structure MissingLemma_L2ApproxCompositionHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection of the L2-composition field only. -/
+theorem l2ApproxComposition_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MissingLemma_L2ApproxCompositionHyp CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate d c C hC
+
+/-- Small-bias TC0 field (named, REFUSED in general by the
+paper: per-gate fooling composes only under independence of
+layer outputs; overlapping supports (dial_03 common-cause
+term) and whole-circuit Fourier L1 growth break the recursion
+at general depth). -/
+structure MissingLemma_SmallBiasTc0Hyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection of the small-bias field only. -/
+theorem smallBiasTc0_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MissingLemma_SmallBiasTc0Hyp CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate d c C hC
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -1853,5 +2059,11 @@ theorem inclusionExclusion_conditional {CircD : Nat → Type}
 #print axioms accMajProfileEstimator_of_summary
 #print axioms gaussianMoment_conditional
 #print axioms inclusionExclusion_conditional
+#print axioms prgTc0Estimator_accurate_conditional
+#print axioms transfer_iff_hierarchyStep_Tc0Wire
+#print axioms sepTc0Wire_of_estimator
+#print axioms tc0Wire_prog_instance_final
+#print axioms l2ApproxComposition_conditional
+#print axioms smallBiasTc0_conditional
 
 end SettlementDialShadow
