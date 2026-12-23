@@ -9289,6 +9289,90 @@ theorem badSpecs_fraction_small_avg {n h : Nat}
         push_cast
         ring
 
+/-! ## Stage 41 (mint_15): incremental fiber updates
+
+Update procedure: when greedy extends `P` to
+`insert x P`, bad-spec fibers are recomputed over
+the restricted spec set (`|Spec (insert x P)| =
+2^{n-|P|-1}` — no monotonicity shortcut exists:
+coordinate gate `g = x` has `gateBadSpecs g P = 0`
+but `gateBadSpecs g (insert x P) = 2^{n-1}`, recorded
+as the exact obstruction to a monotone update).
+Cost model:
+`fiberUpdateCost h n r = (2h)·2^{n-r}·n` per step at
+`|P| = r` (specs of the restricted column
+`2^{n-r-1} ≤ 2^{n-r}`, times per-spec gate eval
+`(2h)·n` in mint_14's model). Geometric total
+DISCHARGED: `∑_{r<k} fiberUpdateCost ≤ (2h)·n·2^{n+1}`.
+
+Exact gap vs `runtime_rel` shape `(2h)·n²·2^{n-k}`:
+geometric total `= 2^{k+1}·((2h)·n·2^{n-k})` — spec-halving
+updates still exceed runtime_rel by factor `2^{k+1}/n`
+in the bound (intermediate steps have `2^{n-r}` specs,
+not final `2^{n-k}`). Matching runtime_rel needs
+completions-count enumeration (`C(n-r,k-r)` per step,
+mint_14 crude form) with incremental updates over
+completions — not formalized; `runtime_rel` remains
+the named per-step hypothesis. -/
+
+/-- DISCHARGED (spec count): specs of any I number
+at most 2^(n-|I|). -/
+theorem spec_univ_card_le {n : Nat} (I : Finset (Fin n)) :
+    (Finset.univ : Finset (Spec I)).card ≤ 2 ^ (n - I.card) := by
+  have h1 : Fintype.card (Spec I) = 2 ^ (n - I.card) := by
+    simp only [Spec, Fintype.card_fun, Fintype.card_bool]
+    congr 1
+    rw [Fintype.card_subtype]
+    have hset : Finset.univ.filter (fun i : Fin n => i ∉ I) =
+        Finset.univ \ I := by
+      ext i
+      simp
+    rw [hset, Finset.card_sdiff]
+    simp
+  rw [Finset.card_univ, h1]
+
+/-- Incremental per-step cost at `|P| = r`: restricted
+specs `≤ 2^{n-r}` times per-spec gate evals. -/
+def fiberUpdateCost (h n r : Nat) : Nat :=
+  (2 * h) * 2 ^ (n - r) * n
+
+/-- DISCHARGED (geometric fiber sum):
+`∑_{r<k} 2^{n-r} + 2^{n-k+1} = 2^{n+1}` for `k ≤ n`. -/
+theorem geom_two_pow_sub_add : ∀ {n k : Nat}, k ≤ n →
+    (∑ r ∈ Finset.range k, 2 ^ (n - r)) + 2 ^ (n - k + 1) =
+      2 ^ (n + 1) := by
+  intro n k
+  induction k with
+  | zero => intro; simp [pow_succ]
+  | succ k ih =>
+    intro hk
+    have ih' := ih (by omega)
+    rw [Finset.sum_range_succ]
+    have e1 : n - (k + 1) + 1 = n - k := by omega
+    have e2 : (2 : ℕ) ^ (n - k) + 2 ^ (n - k) =
+        2 ^ (n - k + 1) := by
+      rw [pow_succ]
+      ring
+    rw [e1]
+    omega
+
+/-- DISCHARGED (incremental total): geometric sum of
+per-step update costs `≤ (2h)·n·2^{n+1}`; exact gap
+vs runtime_rel shape in the section doc. -/
+theorem sum_fiberUpdateCost_le {n h k : Nat} (hk : k ≤ n) :
+    (∑ r ∈ Finset.range k, fiberUpdateCost h n r) ≤
+      (2 * h) * n * 2 ^ (n + 1) := by
+  have hgeom := geom_two_pow_sub_add hk
+  unfold fiberUpdateCost
+  rw [Finset.sum_congr rfl (g := fun r => ((2 * h) * n) * 2 ^ (n - r))
+    (fun r _ => by ring), ← Finset.mul_sum]
+  have hle : (∑ r ∈ Finset.range k, (2 : ℕ) ^ (n - r)) ≤
+      2 ^ (n + 1) := (Nat.le_add_right _ _).trans_eq hgeom
+  calc ((2 * h) * n) * (∑ r ∈ Finset.range k, (2 : ℕ) ^ (n - r))
+      ≤ ((2 * h) * n) * 2 ^ (n + 1) :=
+        Nat.mul_le_mul_left _ hle
+    _ = (2 * h) * n * 2 ^ (n + 1) := by ring
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -9384,6 +9468,8 @@ theorem badSpecs_fraction_small_avg {n h : Nat}
 #print axioms absWeightIn_mul_FmaxSpec_le_inter
 #print axioms sum_absWeightIn_mul_FmaxSpec_mul_le
 #print axioms badSpecs_fraction_small_avg
+#print axioms spec_univ_card_le
+#print axioms sum_fiberUpdateCost_le
 #print axioms sq_tendsto_zero_of_relations
 #print axioms paper_num_bound
 #print axioms paper_den_bound
