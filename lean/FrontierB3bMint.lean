@@ -7869,6 +7869,265 @@ theorem capp12_gated_of_mintHypF2 (H : MintHypF2) :
       simp only [Nat.cast_zero, zero_div]
       exact errBadFiber_nonneg _ _ _ _ H.W0 n
 
+/-! ## Stage 35 (mint_13): greedy potential correctness
+
+Sequential greedy selection: `potential Bad P k` is the
+fraction of bad completions of a partial choice `P`.
+Counting identity (`sum_badCompletions_insert`):
+`∑_{x∉P} badCompl(P∪{x}) = (k-|P|)·badCompl(P)` (each
+bad completion counted once per element outside `P`).
+Hence some `x∉P` does not increase the potential
+(`exists_step_potential_le`, averaging), and iteration
+(`exists_completion_potential_le`) reaches a full
+`I ⊇ P` with potential `≤` initial. If the initial
+bad fraction is `< 1`, the reached `I` is good
+(`exists_good_partition_greedy`). Cost accounting is
+mint_12 Stage 33 (`greedySearchCost_le`, conditional
+on the per-step fiber-recompute bound, which remains
+the named hypothesis inside `MintHypF2.runtime_rel`). -/
+
+/-- Completions of a partial choice `P`. -/
+def completionsCount {n : Nat} (P : Finset (Fin n))
+    (k : Nat) : Finset (Finset (Fin n)) :=
+  (Finset.powersetCard k Finset.univ).filter (fun I => P ⊆ I)
+
+/-- Bad completions of `P` (w.r.t. `Bad`). -/
+def badCompletions {n : Nat} (Bad : Finset (Finset (Fin n)))
+    (P : Finset (Fin n)) (k : Nat) :
+    Finset (Finset (Fin n)) :=
+  (Finset.powersetCard k Finset.univ).filter
+    (fun I => P ⊆ I ∧ I ∈ Bad)
+
+/-- Bad-completion fraction (potential). -/
+noncomputable def potential {n : Nat}
+    (Bad : Finset (Finset (Fin n))) (P : Finset (Fin n))
+    (k : Nat) : ℝ :=
+  (badCompletions Bad P k).card / (completionsCount P k).card
+
+/-- DISCHARGED (counting identity): summing bad
+completions over one-step extensions multiplies by
+`k - |P|`. -/
+theorem sum_badCompletions_insert {n : Nat}
+    (Bad : Finset (Finset (Fin n))) (P : Finset (Fin n))
+    {k : Nat} (hPk : P.card ≤ k) :
+    (∑ x ∈ Finset.univ \ P,
+      (badCompletions Bad (insert x P) k).card) =
+      (k - P.card) * (badCompletions Bad P k).card := by
+  have hterm : ∀ x : Fin n,
+      (badCompletions Bad (insert x P) k).card =
+        ∑ I ∈ Finset.powersetCard k Finset.univ,
+          (if insert x P ⊆ I ∧ I ∈ Bad then (1 : Nat) else 0) := by
+    intro x
+    unfold badCompletions
+    rw [Finset.card_filter]
+  calc (∑ x ∈ Finset.univ \ P,
+        (badCompletions Bad (insert x P) k).card)
+      = ∑ x ∈ Finset.univ \ P,
+          ∑ I ∈ Finset.powersetCard k Finset.univ,
+            (if insert x P ⊆ I ∧ I ∈ Bad then (1 : Nat)
+              else 0) :=
+        Finset.sum_congr rfl (fun x _ => hterm x)
+    _ = ∑ I ∈ Finset.powersetCard k Finset.univ,
+          ∑ x ∈ Finset.univ \ P,
+            (if insert x P ⊆ I ∧ I ∈ Bad then (1 : Nat)
+              else 0) := Finset.sum_comm
+    _ = ∑ I ∈ (Finset.powersetCard k Finset.univ).filter
+          (fun I => P ⊆ I ∧ I ∈ Bad), (k - P.card) := by
+        rw [Finset.sum_filter]
+        apply Finset.sum_congr rfl
+        intro I hI
+        rw [Finset.mem_powersetCard] at hI
+        by_cases hbad : P ⊆ I ∧ I ∈ Bad
+        · rw [if_pos hbad]
+          have hcard : (I \ P).card = k - P.card := by
+            rw [Finset.card_sdiff, Finset.inter_eq_left.mpr hbad.1,
+              hI.2]
+          have hinner : ∀ x ∈ Finset.univ \ P,
+              (if insert x P ⊆ I ∧ I ∈ Bad then (1 : Nat)
+                else 0) = (if x ∈ I then (1 : Nat) else 0) := by
+            intro x hx
+            by_cases hxI : x ∈ I
+            · have e1 : insert x P ⊆ I ∧ I ∈ Bad :=
+                ⟨Finset.insert_subset hxI hbad.1, hbad.2⟩
+              rw [if_pos e1, if_pos hxI]
+            · have e2 : ¬ (insert x P ⊆ I ∧ I ∈ Bad) :=
+                fun h => hxI (Finset.insert_subset_iff.mp h.1).1
+              rw [if_neg e2, if_neg hxI]
+          rw [Finset.sum_congr rfl hinner, ← Finset.card_filter]
+          have hset : (Finset.univ \ P).filter (fun x => x ∈ I) =
+              I \ P := by
+            ext y
+            simp only [Finset.mem_filter, Finset.mem_sdiff,
+              Finset.mem_univ, true_and]
+            exact ⟨fun h => ⟨h.2, h.1⟩, fun h => ⟨h.2, h.1⟩⟩
+          rw [hset, hcard]
+        · rw [if_neg hbad]
+          apply Finset.sum_eq_zero
+          intro x _
+          rw [if_neg]
+          intro h
+          apply hbad
+          exact ⟨Finset.insert_subset_iff.mp h.1 |>.2, h.2⟩
+    _ = (k - P.card) * (badCompletions Bad P k).card := by
+        unfold badCompletions
+        rw [Finset.sum_const, nsmul_eq_mul]
+        simp [mul_comm]
+
+/-- DISCHARGED (corollary for all completions). -/
+theorem sum_completionsCount_insert {n : Nat}
+    (P : Finset (Fin n)) {k : Nat} (hPk : P.card ≤ k) :
+    (∑ x ∈ Finset.univ \ P,
+      (completionsCount (insert x P) k).card) =
+      (k - P.card) * (completionsCount P k).card := by
+  have h := sum_badCompletions_insert Finset.univ P hPk
+  have e : ∀ Q : Finset (Fin n),
+      badCompletions Finset.univ Q k = completionsCount Q k := by
+    intro Q
+    ext I
+    simp [badCompletions, completionsCount]
+  simp_rw [e] at h
+  exact h
+
+/-- DISCHARGED (greedy step): some next coordinate
+does not increase the bad-completion potential. -/
+theorem exists_step_potential_le {n : Nat}
+    (Bad : Finset (Finset (Fin n))) {k : Nat}
+    (P : Finset (Fin n)) (hPk : P.card < k) (hk : k ≤ n) :
+    ∃ x, x ∉ P ∧
+      potential Bad (insert x P) k ≤ potential Bad P k := by
+  by_contra hcon
+  push_neg at hcon
+  have hcompl : ∀ Q : Finset (Fin n), Q.card ≤ k →
+      (completionsCount Q k).card =
+        (n - Q.card).choose (k - Q.card) := by
+    intro Q hQ
+    exact card_powersetCard_filter_subset Q rfl hQ
+  have hr : P.card < n := lt_of_lt_of_le hPk hk
+  have hne : (Finset.univ \ P).Nonempty := by
+    have hc : (Finset.univ \ P).card = n - P.card := by
+      rw [Finset.card_sdiff]
+      simp
+    rw [← Finset.card_pos, hc]
+    omega
+  have hterm : ∀ x ∈ Finset.univ \ P,
+      (badCompletions Bad P k).card *
+          (completionsCount (insert x P) k).card <
+        (badCompletions Bad (insert x P) k).card *
+          (completionsCount P k).card := by
+    intro x hx
+    rw [Finset.mem_sdiff] at hx
+    have hlt := hcon x hx.2
+    have hc1 : (0 : ℝ) < (completionsCount P k).card := by
+      rw [hcompl P hPk.le]
+      exact_mod_cast Nat.choose_pos (by omega)
+    have hcardx : (insert x P).card = P.card + 1 :=
+      Finset.card_insert_of_notMem hx.2
+    have hc2 : (0 : ℝ) <
+        (completionsCount (insert x P) k).card := by
+      rw [hcompl (insert x P) (by omega)]
+      exact_mod_cast Nat.choose_pos (by omega)
+    have hltR : (badCompletions Bad P k).card *
+          (completionsCount (insert x P) k).card <
+        (badCompletions Bad (insert x P) k).card *
+          (completionsCount P k).card := by
+      unfold potential at hlt
+      rw [div_lt_iff₀ hc1, div_mul_eq_mul_div,
+        lt_div_iff₀ hc2] at hlt
+      exact_mod_cast hlt
+    exact_mod_cast hltR
+  have hsumlt : (∑ x ∈ Finset.univ \ P,
+        (badCompletions Bad P k).card *
+          (completionsCount (insert x P) k).card) <
+      ∑ x ∈ Finset.univ \ P,
+        (badCompletions Bad (insert x P) k).card *
+          (completionsCount P k).card :=
+    Finset.sum_lt_sum_of_nonempty hne hterm
+  rw [← Finset.mul_sum, sum_completionsCount_insert P hPk.le,
+    ← Finset.sum_mul, sum_badCompletions_insert Bad P hPk.le]
+    at hsumlt
+  have heq : (badCompletions Bad P k).card *
+        ((k - P.card) * (completionsCount P k).card) =
+      ((k - P.card) * (badCompletions Bad P k).card) *
+        (completionsCount P k).card := by ring
+  rw [heq] at hsumlt
+  exact lt_irrefl _ hsumlt
+
+/-- DISCHARGED (greedy iteration): a completion of
+`P` exists whose potential is at most `P`'s. -/
+theorem exists_completion_potential_le {n : Nat}
+    (Bad : Finset (Finset (Fin n))) {k : Nat} (hk : k ≤ n) :
+    ∀ (m : Nat) (P : Finset (Fin n)), P.card + m = k →
+      ∃ I, P ⊆ I ∧ I.card = k ∧
+        potential Bad I k ≤ potential Bad P k := by
+  intro m
+  induction m with
+  | zero =>
+    intro P hP
+    exact ⟨P, Finset.Subset.refl P, by omega, le_refl _⟩
+  | succ m ih =>
+    intro P hP
+    have hPk : P.card < k := by omega
+    obtain ⟨x, hxP, hxle⟩ :=
+      exists_step_potential_le Bad P hPk hk
+    obtain ⟨I, hPI, hkI, hpot⟩ := ih (insert x P) (by
+      rw [Finset.card_insert_of_notMem hxP]
+      omega)
+    exact ⟨I, (Finset.subset_insert x P).trans hPI, hkI,
+      le_trans hpot hxle⟩
+
+/-- DISCHARGED (greedy correctness): if bad sets are
+not all `k`-sets, greedy completion reaches a good
+`I` of size `k` with potential no larger than the
+initial bad fraction. -/
+theorem exists_good_partition_greedy {n : Nat}
+    (Bad : Finset (Finset (Fin n))) {k : Nat} (hk : k ≤ n)
+    (hbad : (badCompletions Bad (∅ : Finset (Fin n)) k).card <
+      (completionsCount (∅ : Finset (Fin n)) k).card) :
+    ∃ I, I.card = k ∧ I ∉ Bad ∧
+      potential Bad I k ≤ potential Bad ∅ k := by
+  obtain ⟨I, -, hkI, hpot⟩ :=
+    exists_completion_potential_le Bad hk k ∅ (by simp)
+  have hcomplI : (completionsCount I k).card = 1 := by
+    have h1 : (completionsCount I k).card =
+        (n - I.card).choose (k - I.card) :=
+      card_powersetCard_filter_subset I rfl (by omega)
+    rw [hkI] at h1
+    simpa using h1
+  have hcompl0 : (0 : ℝ) <
+      (completionsCount (∅ : Finset (Fin n)) k).card := by
+    have h1 : (completionsCount (∅ : Finset (Fin n)) k).card =
+        (n - 0).choose (k - 0) :=
+      card_powersetCard_filter_subset ∅ rfl (Nat.zero_le k)
+    rw [h1]
+    exact_mod_cast Nat.choose_pos hk
+  have hfrac : potential Bad ∅ k < 1 := by
+    unfold potential
+    rw [div_lt_one hcompl0]
+    exact_mod_cast hbad
+  have hbadI : (badCompletions Bad I k).card = 0 := by
+    have hle : ((badCompletions Bad I k).card : ℝ) < 1 := by
+      have h2 : potential Bad I k =
+          ((badCompletions Bad I k).card : ℝ) := by
+        unfold potential
+        rw [hcomplI]
+        simp
+      rw [h2] at hpot
+      linarith [hpot, hfrac]
+    by_contra hne
+    have : (1 : ℝ) ≤ ((badCompletions Bad I k).card : ℝ) := by
+      exact_mod_cast Nat.pos_of_ne_zero hne
+    linarith
+  refine ⟨I, hkI, ?_, hpot⟩
+  intro hIBad
+  have hmem : I ∈ badCompletions Bad I k := by
+    unfold badCompletions
+    rw [Finset.mem_filter, Finset.mem_powersetCard]
+    exact ⟨⟨Finset.subset_univ _, hkI⟩,
+      Finset.Subset.refl I, hIBad⟩
+  have hcardpos : 0 < (badCompletions Bad I k).card :=
+    Finset.card_pos.mpr ⟨I, hmem⟩
+  omega
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -7902,15 +8161,20 @@ theorem capp12_gated_of_mintHypF2 (H : MintHypF2) :
 #print axioms capp12_of_fast
 #print axioms exists_pivotal_pair_of_nonconst
 #print axioms sum_badFull_mul_le
+#print axioms exists_good_partition
 #print axioms sensTotal_le
 #print axioms naive_total_opCount
 #print axioms sharedOpCount_eq_naive
 #print axioms transformOpCount_le_of_deg_count
 #print axioms gateBadSpecs_le
+#print axioms exists_good_partition_fiber
+#print axioms exists_good_partition_eo
 #print axioms FmaxSpec_eq_FmaxSpecAbs
 #print axioms fiberAbs_card_le
 #print axioms absWeightIn_mul_FmaxSpec_le
+#print axioms exists_good_partition_eoOf
 #print axioms heo_of_boundedWeight
+#print axioms exists_good_partition_eoOf_of_gates
 #print axioms exists_large_weight_wsizeOf1
 #print axioms natAbs_lt_two_pow_wsizeOf_left
 #print axioms capp12_gated_of_eoOf_mint08
@@ -7944,6 +8208,8 @@ theorem capp12_gated_of_mintHypF2 (H : MintHypF2) :
 #print axioms eventually_exists_gate_margin
 #print axioms eventually_hpackHyper_paper2
 #print axioms capp12_gated_of_mintHypF2
+#print axioms exists_completion_potential_le
+#print axioms exists_good_partition_greedy
 #print axioms sq_tendsto_zero_of_relations
 #print axioms paper_num_bound
 #print axioms paper_den_bound
