@@ -3731,6 +3731,44 @@ theorem transformOpCount_of_boundedWidth {n h : Nat}
   transformOpCount_le_of_deg_count C
     (fun i => (transform_degreeBound_of_width C hb i).1) hmons
 
+/-! ## Stage 14 (mint_06): gated composition on the subclass
+
+`capp12_gated_of_boundedWidth`: gated accuracy (banked
+`gated_accuracy_of_fastD`, mint_04) + subclass op-count
+bound (Stage 13) + runtime saving shape (banked
+`exponent_saving_of_fast`, mint_03), conditional on exactly
+the named fields: `MintHypD` fields (`sens_bound`,
+`errBad_tendsto`, gated `bad_bound` discharged in mint_04
+from averaging + `sens_bound`), `FastEstimateHyp` fields
+(`opCount_bound` — now discharged on the subclass from the
+monomial-count family bound `hmons` below — and
+`lemma53_saving`), and the EO fiber hypothesis `heo` of
+Stage 12 if the fiber-route `bad_bound` is used in place of
+the averaging one. No unconditional claim. -/
+
+/-- CONDITIONAL composition (mint_06): gated accuracy +
+subclass op-count bound + saving shape. -/
+theorem capp12_gated_of_boundedWidth (Hd : MintHypD)
+    (Hf : FastEstimateHyp) {b M : Nat}
+    (hmons : ∀ {n h : Nat} (C : XorThrThr2 n h),
+      BoundedWidth b C →
+      ∀ i, ((transform C).poly i).mons.card ≤ M) :
+    (∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ Hd.sizeBound n →
+      |avgEstimate C (Hd.part C) (Hd.boundB n)
+          (claim611Hyp_proved.estCol C (Hd.part C)) -
+        C.acceptProb| ≤ Hd.errBad n) ∧
+    (∀ {n h : Nat} (C : XorThrThr2 n h), BoundedWidth b C →
+      transformOpCount C ≤ 3 * (M * (2 * b + 1))) ∧
+    (∀ ε : ℝ, 0 < ε → ε < 1 →
+      ∃ (δ c₀ : ℝ) (M' : Nat), ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+        ∀ n, (Hf.runtime n : ℝ) ≤
+          M' * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M') :=
+  ⟨fun C hC => gated_accuracy_of_fastD Hd C hC,
+    fun C hb => transformOpCount_of_boundedWidth C hb
+      (hmons C hb),
+    exponent_saving_of_fast Hf⟩
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -3788,5 +3826,6 @@ theorem transformOpCount_of_boundedWidth {n h : Nat}
 #print axioms symbolicOpCount_le_of_mons
 #print axioms transform_v2_of_boundedWidth
 #print axioms transformOpCount_of_boundedWidth
+#print axioms capp12_gated_of_boundedWidth
 
 end FrontierB3bMint
