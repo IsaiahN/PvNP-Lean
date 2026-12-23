@@ -3742,6 +3742,88 @@ theorem width_collapse_example {n : Nat} (hn : 0 < n)
     ∃ ext : Finset (Fin n), ext.card = 1 ∧ ∀ (_ : Unit), True := by
   exact ⟨{⟨0, hn⟩}, Finset.card_singleton _, fun _ => trivial⟩
 
+/-! ## 33. loop_27: expanded-width measure (collapse to unfolded
+size) and quantum simulation composition field
+
+Expanded width (paper §1): lines are variable sets, extension
+definitions given by a substitution `σ`; expanded line =
+union of substituted definitions. Restriction (erasing a
+variable) is monotone for expanded width (DISCHARGED), but
+expanded width is bounded by unfolded size (DISCHARGED) —
+the measure collapses to size, so expanded-width lower
+bounds give nothing beyond size lower bounds. -/
+
+/-- Expanded line under substitution `σ`. -/
+def expandedLine {n : Nat} (σ : Fin n → Finset (Fin n))
+    (F : Finset (Fin n)) : Finset (Fin n) :=
+  F.biUnion σ
+
+/-- Expanded width of a derivation (list of lines). -/
+def expandedWidth {n : Nat} (σ : Fin n → Finset (Fin n))
+    (lines : List (Finset (Fin n))) : Nat :=
+  lines.foldr (fun F acc => max (expandedLine σ F).card acc) 0
+
+/-- Unfolded size of a derivation. -/
+def unfoldedSize {n : Nat} (σ : Fin n → Finset (Fin n))
+    (lines : List (Finset (Fin n))) : Nat :=
+  (lines.map (fun F => (expandedLine σ F).card)).sum
+
+/-- Expanded width ≤ unfolded size (DISCHARGED: max ≤ sum,
+induction on lines) — the collapse-to-size term. -/
+theorem expandedWidth_le_unfoldedSize {n : Nat} (σ : Fin n → Finset (Fin n))
+    (lines : List (Finset (Fin n))) :
+    expandedWidth σ lines ≤ unfoldedSize σ lines := by
+  induction lines with
+  | nil => simp [expandedWidth, unfoldedSize]
+  | cons F rest ih =>
+    simp only [expandedWidth, unfoldedSize, List.foldr_cons, List.map_cons,
+      List.sum_cons]
+    exact Nat.max_le.mpr ⟨Nat.le_add_right _ _,
+      le_trans ih (Nat.le_add_left _ _)⟩
+
+/-- Restriction monotonicity (DISCHARGED): erasing a variable
+from a line shrinks its expansion. -/
+theorem expandedLine_erase_mono {n : Nat} (σ : Fin n → Finset (Fin n))
+    (F : Finset (Fin n)) (v : Fin n) :
+    (expandedLine σ (F.erase v)).card ≤ (expandedLine σ F).card := by
+  apply Finset.card_le_card
+  unfold expandedLine
+  exact Finset.biUnion_subset_biUnion_of_subset_left σ (Finset.erase_subset v F)
+
+/-- Quantum simulation field (named): classical simulation
+step-count as a function `simTime` of quantum steps, with the
+overhead-exponent bound. Shape preservation for the
+exponential estimator shape needs the `a = 0` form
+(`simTime t ≤ 2t`); `a ≥ 1` breaks the exponent (paper §2). -/
+structure MissingLemma_QuantumSimulationHyp (simTime : Nat → Nat) (a : Nat) where
+  bound : ∀ t : Nat, simTime t ≤ t ^ (a + 1) + t
+
+/-- CONDITIONAL projection of the quantum simulation field. -/
+theorem quantumSimulation_conditional {simTime : Nat → Nat} {a : Nat}
+    (H : MissingLemma_QuantumSimulationHyp simTime a) (t : Nat) :
+    simTime t ≤ t ^ (a + 1) + t :=
+  H.bound t
+
+/-- Quantum simulation at overhead exponent `a = 0` composed
+with a quantum estimator gives a classical `SepTC0Hyp`
+estimator, given the composed runtime shape as hypothesis.
+DISCHARGED construction (the shape hypothesis is the named
+content — paper §2 exponent arithmetic). -/
+def sepTC0Hyp_of_quantumSim {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : QuantumEstimatorHyp CircD inputLen size acceptProb)
+    (simTime : Nat → Nat)
+    (hfast : ∀ d c, Tc0RuntimeShape
+      (fun n => simTime (H.runtime d c n))) :
+    SepTC0Hyp CircD inputLen size acceptProb where
+  estimate := H.estimate
+  err := H.err
+  runtime := fun d c n => simTime (H.runtime d c n)
+  fast := hfast
+  err_tendsto_zero := H.err_tendsto_zero
+  accurate := H.accurate
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -3845,6 +3927,10 @@ theorem width_collapse_example {n : Nat} (hn : 0 < n)
 #print axioms quantumEstimator_accurate_conditional
 #print axioms sepTc0Quantum_of_quantumEstimator
 #print axioms width_collapse_example
+#print axioms expandedWidth_le_unfoldedSize
+#print axioms expandedLine_erase_mono
+#print axioms quantumSimulation_conditional
+#print axioms sepTC0Hyp_of_quantumSim
 #print axioms depth2Approx_accurate_conditional
 #print axioms depth2Construction_conditional
 #print axioms sepTC0Hyp_of_depthReduction
