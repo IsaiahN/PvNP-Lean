@@ -1023,6 +1023,226 @@ theorem accMajGen_prog_instance_final {CircD : Nat → Type}
   ⟨hsize, hsteps, hconsumed,
     sepAccMajGen_of_estimator htransfer htierC.estimator, htm⟩
 
+/-! ## 10. loop_04: shared-bounded ACC0[MAJ] (correlated DP) and
+the coset partition tradeoff field
+
+Correlated DP (paper §1): enumerate assignments to the shared
+variables (parameter `w = sharedVars`, the max shared-component
+size), run the product DP conditionally on each assignment, and
+aggregate by the law of total probability. Exactness (error 0 in
+the paper's computed family) is conditional on component
+independence given the shared assignment; that content is the
+`accurate_shared` field below, guarded by `boundedShared`, which
+carries the savings condition `2^w · poly` fitting the runtime
+shape (`w ≤ n − n^Ω(1)` in the paper's accounting). General
+ACC0[MAJ] is not claimed: unbounded shared components make the
+`2^w` factor brute force. MILESTONE-ONLY. -/
+
+/-- Shared-bounded separation shape (loop_04): not every language
+in the NEXP-class predicate is in the shared-bounded ACC0[MAJ]
+predicate. Milestone-only, not a settlement. -/
+def SepAccMajShared (Lang : Type) (memNEXP : Lang → Prop)
+    (memAccMajShared : Lang → Prop) : Prop :=
+  ¬ ∀ L : Lang, memNEXP L → memAccMajShared L
+
+/-- Shared-bounded estimator bundle (named, NOT inhabited in
+Lean): estimate/error/runtime fields as before, accuracy only
+under the `boundedShared` guard (shared-component size budget
+with savings, paper §1) and the size cap. The exactness content
+— conditional product DP aggregated over shared assignments —
+is the `accurate_shared` field. -/
+structure AccMajSharedEstimatorHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (sharedVars : ∀ d, CircD d → Nat)
+    (boundedShared : ∀ d, CircD d → Prop) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate_shared : ∀ (d c : Nat) (C : CircD d), boundedShared d C →
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection: shared-bounded accuracy. -/
+theorem accMajSharedEstimator_accurate_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {sharedVars : ∀ d, CircD d → Nat}
+    {boundedShared : ∀ d, CircD d → Prop}
+    (H : AccMajSharedEstimatorHyp CircD inputLen size acceptProb
+      sharedVars boundedShared)
+    (d c : Nat) (C : CircD d) (hb : boundedShared d C)
+    (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate_shared d c C hb hC
+
+/-- An independent-children estimator (§9) restricts to the
+shared-bounded bundle under any pointwise implication
+`boundedShared ⇒ indep`. DISCHARGED construction (the converse
+aggregation content is the paper's conditional DP, carried by
+the `accurate_shared` field of a native instance). -/
+def accMajSharedEstimator_of_accMajGenEstimator {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {sharedVars : ∀ d, CircD d → Nat}
+    {boundedShared indep : ∀ d, CircD d → Prop}
+    (himp : ∀ d (C : CircD d), boundedShared d C → indep d C)
+    (H : AccMajGenEstimatorHyp CircD inputLen size acceptProb indep) :
+    AccMajSharedEstimatorHyp CircD inputLen size acceptProb
+      sharedVars boundedShared :=
+  ⟨H.estimate, H.err, H.runtime, H.fast, H.err_tendsto_zero,
+    fun d c C hb hC => H.accurate_indep d c C (himp d C hb) hC⟩
+
+/-- The general TC0 estimator bundle restricts to the
+shared-bounded bundle (guard dropped). DISCHARGED construction. -/
+def accMajSharedEstimator_of_sepTC0Hyp {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {sharedVars : ∀ d, CircD d → Nat}
+    {boundedShared : ∀ d, CircD d → Prop}
+    (H : SepTC0Hyp CircD inputLen size acceptProb) :
+    AccMajSharedEstimatorHyp CircD inputLen size acceptProb
+      sharedVars boundedShared :=
+  ⟨H.estimate, H.err, H.runtime, H.fast, H.err_tendsto_zero,
+    fun d c C _ hC => H.accurate d c C hC⟩
+
+/-- Coset (non-subcube) partition tradeoff field (named; paper
+§2 proves the parametric form candidate-internally for cosets
+of a linear code with `mv` varying coordinates and dimension
+`k`, and computes the small cases). Parameters: `mu` = total
+mass of mixed cosets, `avgCharge` = size-weighted average
+`mixedVars` (for cosets `avgCharge = mv · mu` when every coset
+has the same varying-coordinate set, the content of `bound`).
+The `min 1 (C(mv, mv/2) / 2^k)` term is the const-coset
+middle-layer multiplicity ratio bound of the paper. -/
+structure MissingLemma_CosetChargeTradeoffHyp
+    (n mv k : Nat) (mu avgCharge : ℝ) where
+  bound : avgCharge ≥ (mv : ℝ) * mu
+  mu_bound : mu + min 1 ((Nat.choose mv (mv / 2) : ℝ) / (2 : ℝ) ^ k) ≥
+    (Nat.choose n ((n + 1) / 2) : ℝ) / (2 : ℝ) ^ n
+
+/-- CONDITIONAL projection of the coset tradeoff fields. -/
+theorem cosetTradeoff_conditional (n mv k : Nat) (mu avgCharge : ℝ)
+    (H : MissingLemma_CosetChargeTradeoffHyp n mv k mu avgCharge) :
+    avgCharge ≥ (mv : ℝ) * mu ∧
+      mu + min 1 ((Nat.choose mv (mv / 2) : ℝ) / (2 : ℝ) ^ k) ≥
+        (Nat.choose n ((n + 1) / 2) : ℝ) / (2 : ℝ) ^ n :=
+  ⟨H.bound, H.mu_bound⟩
+
+/-- Shared-bounded transfer field (named, not inhabited). -/
+structure AccMajSharedSepTransferHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (sharedVars : ∀ d, CircD d → Nat)
+    (boundedShared : ∀ d, CircD d → Prop)
+    (Lang : Type) (memNEXP memAccMajShared : Lang → Prop) where
+  transfer : AccMajSharedEstimatorHyp CircD inputLen size acceptProb
+      sharedVars boundedShared →
+    SepAccMajShared Lang memNEXP memAccMajShared
+
+/-- Hierarchy step at the shared-bounded class (named). -/
+structure HierarchyStepAccMajSharedHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (sharedVars : ∀ d, CircD d → Nat)
+    (boundedShared : ∀ d, CircD d → Prop)
+    (Lang : Type) (memNEXP memAccMajShared : Lang → Prop) where
+  step : (∀ L : Lang, memNEXP L → memAccMajShared L) →
+    AccMajSharedEstimatorHyp CircD inputLen size acceptProb
+      sharedVars boundedShared → False
+
+/-- T4 implies shared-bounded transfer (replay). -/
+theorem transfer_of_hierarchyStep_AccMajShared {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {sharedVars : ∀ d, CircD d → Nat}
+    {boundedShared : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMajShared : Lang → Prop}
+    (H : HierarchyStepAccMajSharedHyp CircD inputLen size acceptProb
+      sharedVars boundedShared Lang memNEXP memAccMajShared) :
+    AccMajSharedSepTransferHyp CircD inputLen size acceptProb
+      sharedVars boundedShared Lang memNEXP memAccMajShared :=
+  ⟨fun hd hall => H.step hall hd⟩
+
+/-- Shared-bounded transfer implies T4 (replay). -/
+theorem hierarchyStep_of_transfer_AccMajShared {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {sharedVars : ∀ d, CircD d → Nat}
+    {boundedShared : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMajShared : Lang → Prop}
+    (H : AccMajSharedSepTransferHyp CircD inputLen size acceptProb
+      sharedVars boundedShared Lang memNEXP memAccMajShared) :
+    HierarchyStepAccMajSharedHyp CircD inputLen size acceptProb
+      sharedVars boundedShared Lang memNEXP memAccMajShared :=
+  ⟨fun hall hd => H.transfer hd hall⟩
+
+/-- Exactness at the shared-bounded class (replay). -/
+theorem transfer_iff_hierarchyStep_AccMajShared {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {sharedVars : ∀ d, CircD d → Nat}
+    {boundedShared : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMajShared : Lang → Prop} :
+    Nonempty (AccMajSharedSepTransferHyp CircD inputLen size acceptProb
+        sharedVars boundedShared Lang memNEXP memAccMajShared) ↔
+      Nonempty (HierarchyStepAccMajSharedHyp CircD inputLen size acceptProb
+        sharedVars boundedShared Lang memNEXP memAccMajShared) :=
+  ⟨fun ⟨H⟩ => ⟨hierarchyStep_of_transfer_AccMajShared H⟩,
+   fun ⟨H⟩ => ⟨transfer_of_hierarchyStep_AccMajShared H⟩⟩
+
+/-- CONDITIONAL derivation at the shared-bounded class:
+estimator plus named transfer give `SepAccMajShared`
+(milestone-only). -/
+theorem sepAccMajShared_of_estimator {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {sharedVars : ∀ d, CircD d → Nat}
+    {boundedShared : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMajShared : Lang → Prop}
+    (htransfer : AccMajSharedSepTransferHyp CircD inputLen size acceptProb
+      sharedVars boundedShared Lang memNEXP memAccMajShared)
+    (hest : AccMajSharedEstimatorHyp CircD inputLen size acceptProb
+      sharedVars boundedShared) :
+    SepAccMajShared Lang memNEXP memAccMajShared :=
+  htransfer.transfer hest
+
+/-- Shared-bounded pin bundle (replay of §8/§9 shape). -/
+structure AccMajSharedPinHypV3 (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (sharedVars : ∀ d, CircD d → Nat)
+    (boundedShared : ∀ d, CircD d → Prop)
+    (slotOk thrOk fpOk : Prop) where
+  bump : LockstepBumpHyp slotOk thrOk fpOk
+  estimator : AccMajSharedEstimatorHyp CircD inputLen size acceptProb
+    sharedVars boundedShared
+
+/-- **SHARED-BOUNDED FINAL INSTANCE (conditional,
+milestone-only).** Five-conjunct mirror; verdict conjuncts
+named as before. Not TC0, not general ACC0[MAJ]. -/
+theorem accMajShared_prog_instance_final {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {sharedVars : ∀ d, CircD d → Nat}
+    {boundedShared : ∀ d, CircD d → Prop}
+    {LangT : Type} {memNEXPT memAccMajSharedT : LangT → Prop}
+    {slotOk thrOk fpOk : Prop}
+    {SizeEmpty StepsEmpty ConsumedForced TmPoly : Prop}
+    (htierC : AccMajSharedPinHypV3 CircD inputLen size acceptProb
+      sharedVars boundedShared slotOk thrOk fpOk)
+    (htransfer : AccMajSharedSepTransferHyp CircD inputLen size acceptProb
+      sharedVars boundedShared LangT memNEXPT memAccMajSharedT)
+    (hsize : SizeEmpty) (hsteps : StepsEmpty)
+    (hconsumed : ConsumedForced) (htm : TmPoly) :
+    SizeEmpty ∧ StepsEmpty ∧ ConsumedForced ∧
+      SepAccMajShared LangT memNEXPT memAccMajSharedT ∧ TmPoly :=
+  ⟨hsize, hsteps, hconsumed,
+    sepAccMajShared_of_estimator htransfer htierC.estimator, htm⟩
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -1064,5 +1284,12 @@ theorem accMajGen_prog_instance_final {CircD : Nat → Type}
 #print axioms transfer_iff_hierarchyStep_AccMajGen
 #print axioms sepAccMajGen_of_estimator
 #print axioms accMajGen_prog_instance_final
+#print axioms accMajSharedEstimator_accurate_conditional
+#print axioms accMajSharedEstimator_of_accMajGenEstimator
+#print axioms accMajSharedEstimator_of_sepTC0Hyp
+#print axioms cosetTradeoff_conditional
+#print axioms transfer_iff_hierarchyStep_AccMajShared
+#print axioms sepAccMajShared_of_estimator
+#print axioms accMajShared_prog_instance_final
 
 end SettlementDialShadow
