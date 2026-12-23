@@ -87,6 +87,32 @@ ordinary Kronecker (the border version is what GCT uses).
   first census test would be a homological invariant of threshold-circuit
   varieties stabilizing to a multiplicity/rank gap.
 
+## Corrections (user-supplied update, 2026-12-23 session)
+- BIP full text IS open access: JAMS DOI 10.1090/jams/908; arXiv:1604.06431v3
+  full 26pp text substitutes partial body. Occurrence impossible; multiplicity
+  obstructions not ruled out.
+- Servedio-Tan ITCS17 PDF public (Dagstuhl LIPIcs 2017.30). Agnostic follow-up
+  identified: Karchmer arXiv:2311.06690 (PMLR 237:654-682, 2024), savings
+  s(n)~n/(k+1) sublog-degree PTF/SYM+ (abstract-level, verify in opened text).
+- 2025 "Algebraic Obstructions..." (Lee, arXiv:2511.22856) WITHDRAWN v3
+  2025-12-20: proof explicitly not justified, NO PDF available. Regime-split
+  match to our n=3,4 vs n=5,6 data is HYPOTHESIS ONLY, never evidence.
+- arXiv:2611.35712 is NOT Joshi et al. (it is Minh Le looped transformers).
+  Joshi et al. = arXiv:2503.07932 (CoT-observed vs latent, linear-threshold
+  base classes). Follow-up Magen-Joshi-Vardi arXiv:2610.17283: single AR
+  threshold neuron simulates poly TM + threshold circuits depth-independent.
+- PRG seed LB: NO published Omega(n) seed lower bound for general TC0 found;
+  HHTT tight vs known circuit LBs (Prop 4.11), no LB even size n^1.1 LTF.
+  PRG stratum NOT closed by seed LB.
+- Border multiplicity n=3 d>=2: NO peer-reviewed table found (BIP is
+  occurrence-only; DIP arXiv:1901.04576 is Chow/Veronese setting not
+  perm/det table; Zenodo claims not peer-reviewed). Compute directly or
+  record missing.
+- Route weighting (user): TC0 estimator ~55-60%, mint finishing ~25-30%
+  if within one gate, proof/GCT ~10-15% only after border table shows
+  stable gap. Sequence: mint_19 to next gate first, main loop TC0
+  estimator, GCT sidecar after border table.
+
 ## Read-first order (supplier's list)
 1. Servedio-Tan ITCS 2017. 2. Kearns-Valiant 1994. 3. HHTT FOCS 2021.
 4. AIM survey arXiv:1506.01022. 5. Briand-Orellana-Rosas 2011.
