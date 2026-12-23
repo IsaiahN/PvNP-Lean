@@ -10051,6 +10051,258 @@ theorem choiceFamily3_joint_count_le_of_code_ge {n h : Nat}
   · rw [nsmul_eq_mul, Nat.cast_id,
       Finset.card_erase_of_mem hx0, mul_comm]
 
+/-! ## Stage 46 (mint_17): bad_bound normalization + tendsto
+
+Normalization (read verbatim from `MintHypD.bad_bound`):
+`((badSpecs C (part C) (boundB n)).card : ℝ) *
+(2:ℝ)^((part C).card) / (2:ℝ)^n ≤ errBad n` — i.e.
+`badSpecs / 2^{n-|part C|}`: the fraction of COLUMNS
+(specs) that are bad at the chosen partition. Not an
+average over gates, not a max over gates: a union-type
+column fraction. Mint_14/16 split bounds are in exactly
+this normalization.
+
+DISCHARGED (conditional tendsto): under MintHypF3 plus
+the named `#small` growth field `hsmall` (small-count
+term `≤ errSmall n → 0`), the MintHypF3 fraction bound
+(namely `errBadFiber + errSmall`) tends to `0`:
+`mintHypF3_fraction_tendsto_conditional`.
+
+REFUTED (bound-form tendsto without growth field):
+`not_tendsto_smallTerm_bound_paper` — at paper
+sequences the small-term bound expression with
+`#small = sizeBoundSeq` (all gates small) is
+`≳ c·n^{1/2-2ε/5} → ∞`, in particular does not tend
+to `0`. This refutes tendsto of the mint_14/16
+two-type *bound*, not of the actual bad fraction
+(which sharper per-gate analysis could still send
+to `0` — mint_15 averaging shows the bound is lossy
+exactly when many gates are simultaneously small). -/
+
+/-- DISCHARGED (conditional tendsto): MintHypF3
+fraction `≤ errBadFiber + errSmall` eventually, hence
+the bound tends to `0` under the named `#small`
+growth field `hsmall`. -/
+theorem mintHypF3_fraction_tendsto_conditional
+    (H : MintHypF3) (errSmall : Nat → ℝ)
+    (herr0 : Tendsto errSmall atTop (nhds 0))
+    (hsmall : ∀ᶠ (n : Nat) in atTop,
+      ∀ {h : Nat} (C : XorThrThr2 n h),
+        sizeOf C ≤ H.Hd.sizeBound n →
+        ((((H.Hd.partK n * H.W0 : ℕ)) : ℝ) /
+            ((H.Hd.boundB n : ℝ) + 1)) *
+          ((((Finset.univ.filter (fun j =>
+              ¬ LargeSupport H.ε (C.left.hidden j))).card +
+            (Finset.univ.filter (fun j =>
+              ¬ LargeSupport H.ε (C.right.hidden j))).card : ℕ) : ℝ)) ≤
+          errSmall n) :
+    ∀ᶠ (n : Nat) in atTop, ∀ {h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ H.Hd.sizeBound n →
+      ∃ I : Finset (Fin n), I.card = H.Hd.partK n ∧
+        ((badSpecs C I (H.Hd.boundB n)).card : ℝ) /
+            (2 : ℝ) ^ (n - H.Hd.partK n) ≤
+          errBadFiber H.Hd.sizeBound H.Hd.partK H.Hd.boundB
+            H.suppMin H.W0 n + errSmall n := by
+  filter_upwards [(capp12_gated_of_mintHypF3 H).2.1, hsmall]
+    with n hn hsmalln
+  intro h C hgate
+  obtain ⟨I, hkI, hfrac⟩ := hn C hgate
+  refine ⟨I, hkI, hfrac.trans ?_⟩
+  have hsize : 2 * h ≤ H.Hd.sizeBound n := by
+    have hs : 2 * h + 2 ≤ H.Hd.sizeBound n := hgate
+    omega
+  have hlargeCount : ((Finset.univ.filter (fun j =>
+          LargeSupport H.ε (C.left.hidden j))).card +
+        (Finset.univ.filter (fun j =>
+          LargeSupport H.ε (C.right.hidden j))).card : ℕ) ≤
+      H.Hd.sizeBound n := by
+    have hL := Finset.card_filter_add_card_filter_not
+      (s := (Finset.univ : Finset (Fin h)))
+      (p := fun j => LargeSupport H.ε (C.left.hidden j))
+    have hR := Finset.card_filter_add_card_filter_not
+      (s := (Finset.univ : Finset (Fin h)))
+      (p := fun j => LargeSupport H.ε (C.right.hidden j))
+    simp only [Finset.card_univ, Fintype.card_fin] at hL hR
+    omega
+  have hlargeTerm : ((((H.Hd.partK n * H.W0 : ℕ)) : ℝ) /
+        ((H.Hd.boundB n : ℝ) + 1)) *
+      ((((Finset.univ.filter (fun j =>
+          LargeSupport H.ε (C.left.hidden j))).card +
+        (Finset.univ.filter (fun j =>
+          LargeSupport H.ε (C.right.hidden j))).card : ℕ) : ℝ) /
+        Real.sqrt ((H.suppMin n : ℝ) + 1)) ≤
+      errBadFiber H.Hd.sizeBound H.Hd.partK H.Hd.boundB
+        H.suppMin H.W0 n := by
+    unfold errBadFiber
+    have hnum : ((H.Hd.partK n * H.W0 : ℕ) : ℝ) *
+          (((Finset.univ.filter (fun j =>
+              LargeSupport H.ε (C.left.hidden j))).card +
+            (Finset.univ.filter (fun j =>
+              LargeSupport H.ε (C.right.hidden j))).card : ℕ) : ℝ) ≤
+        ((H.Hd.sizeBound n * H.Hd.partK n * H.W0 : ℕ) : ℝ) := by
+      have h1 : (((Finset.univ.filter (fun j =>
+              LargeSupport H.ε (C.left.hidden j))).card +
+            (Finset.univ.filter (fun j =>
+              LargeSupport H.ε (C.right.hidden j))).card : ℕ) : ℝ) ≤
+          (H.Hd.sizeBound n : ℝ) := by
+        exact_mod_cast hlargeCount
+      calc ((H.Hd.partK n * H.W0 : ℕ) : ℝ) *
+            (((Finset.univ.filter (fun j =>
+              LargeSupport H.ε (C.left.hidden j))).card +
+            (Finset.univ.filter (fun j =>
+              LargeSupport H.ε (C.right.hidden j))).card : ℕ) : ℝ)
+          ≤ ((H.Hd.partK n * H.W0 : ℕ) : ℝ) *
+              (H.Hd.sizeBound n : ℝ) :=
+            mul_le_mul_of_nonneg_left h1 (by positivity)
+        _ = ((H.Hd.sizeBound n * H.Hd.partK n * H.W0 : ℕ) : ℝ) := by
+            push_cast
+            ring
+    rw [div_mul_div_comm]
+    exact div_le_div_of_nonneg_right hnum (by positivity)
+  have hdecomp : ((((H.Hd.partK n * H.W0 : ℕ)) : ℝ) /
+        ((H.Hd.boundB n : ℝ) + 1)) *
+      (((((Finset.univ.filter (fun j =>
+            ¬ LargeSupport H.ε (C.left.hidden j))).card +
+          (Finset.univ.filter (fun j =>
+            ¬ LargeSupport H.ε (C.right.hidden j))).card : ℕ) : ℝ) +
+        (((Finset.univ.filter (fun j =>
+            LargeSupport H.ε (C.left.hidden j))).card +
+          (Finset.univ.filter (fun j =>
+            LargeSupport H.ε (C.right.hidden j))).card : ℕ) : ℝ) /
+          Real.sqrt ((H.suppMin n : ℝ) + 1))) =
+      ((((H.Hd.partK n * H.W0 : ℕ)) : ℝ) /
+          ((H.Hd.boundB n : ℝ) + 1)) *
+        ((((Finset.univ.filter (fun j =>
+            ¬ LargeSupport H.ε (C.left.hidden j))).card +
+          (Finset.univ.filter (fun j =>
+            ¬ LargeSupport H.ε (C.right.hidden j))).card : ℕ) : ℝ)) +
+        ((((H.Hd.partK n * H.W0 : ℕ)) : ℝ) /
+          ((H.Hd.boundB n : ℝ) + 1)) *
+          ((((Finset.univ.filter (fun j =>
+              LargeSupport H.ε (C.left.hidden j))).card +
+            (Finset.univ.filter (fun j =>
+              LargeSupport H.ε (C.right.hidden j))).card : ℕ) : ℝ) /
+            Real.sqrt ((H.suppMin n : ℝ) + 1)) := by
+    ring
+  rw [hdecomp]
+  exact (add_le_add (hsmalln C hgate) hlargeTerm).trans_eq
+    (add_comm _ _)
+
+/-- DISCHARGED (refutation of bound-form tendsto):
+at paper sequences the all-small bound expression
+does not tend to `0` (it tends to `atTop`). -/
+theorem not_tendsto_smallTerm_bound_paper {ε : ℝ}
+    (hε0 : 0 < ε) (hε1 : ε < 1) {W0 : Nat} (hW0 : 0 < W0) :
+    ¬ Tendsto (fun n : Nat =>
+      (((sizeBoundSeq ε n * partKSeq ε n * W0 : ℕ)) : ℝ) /
+        ((boundBSeq ε n : ℝ) + 1)) atTop (nhds 0) := by
+  have hexp : (0 : ℝ) < 1 / 2 - 2 * ε / 5 := by linarith
+  have htop : Tendsto (fun n : Nat =>
+      (((sizeBoundSeq ε n * partKSeq ε n * W0 : ℕ)) : ℝ) /
+        ((boundBSeq ε n : ℝ) + 1)) atTop atTop := by
+    have ht : Tendsto (fun n : Nat =>
+        ((W0 : ℝ) / 8) * (n : ℝ) ^ (1 / 2 - 2 * ε / 5))
+        atTop atTop :=
+      ((tendsto_rpow_atTop hexp).comp
+        tendsto_natCast_atTop_atTop).const_mul_atTop
+        (by positivity : (0 : ℝ) < (W0 : ℝ) / 8)
+    refine tendsto_atTop_mono' atTop ?_ ht
+    have hrpow2 : ∀ᶠ (n : Nat) in atTop,
+        (2 : ℝ) ≤ (n : ℝ) ^ (ε / 10) :=
+      ((tendsto_rpow_atTop (show (0 : ℝ) < ε / 10 by
+        linarith)).comp
+        tendsto_natCast_atTop_atTop).eventually_ge_atTop 2
+    filter_upwards [eventually_ge_atTop 1, hrpow2]
+      with n hn1 hr2
+    have hnR : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn1
+    have hn0 : (0 : ℝ) < (n : ℝ) := by linarith
+    have hceil : (n : ℝ) ^ (5 / 2 - ε) ≤
+        ((sizeBoundSeq ε n : ℕ) : ℝ) := by
+      unfold sizeBoundSeq
+      exact Nat.le_ceil _
+    have hpartk : (n : ℝ) ^ (ε / 10) / 2 ≤
+        ((partKSeq ε n : Nat) : ℝ) := by
+      have hf : ((partKSeq ε n : Nat) : ℝ) ≥
+          (n : ℝ) ^ (ε / 10) - 1 := by
+        have h1 := Nat.lt_floor_add_one ((n : ℝ) ^ (ε / 10))
+        have h2 : ((partKSeq ε n : Nat) : ℝ) =
+            ((⌊(n : ℝ) ^ (ε / 10)⌋₊ : Nat) : ℝ) := rfl
+        rw [h2]
+        linarith [h1]
+      linarith [hf, hr2]
+    have hbound : ((boundBSeq ε n : Nat) : ℝ) + 1 ≤
+        4 * (n : ℝ) ^ (2 - ε / 2) := by
+      have hf : ((boundBSeq ε n : Nat) : ℝ) ≤
+          (n : ℝ) ^ (2 - ε / 2) := by
+        unfold boundBSeq
+        exact Nat.floor_le (Real.rpow_nonneg hn0.le _)
+      have h1 : (1 : ℝ) ≤ (n : ℝ) ^ (2 - ε / 2) :=
+        Real.one_le_rpow hnR (by linarith)
+      linarith [hf, h1]
+    have hprod : (n : ℝ) ^ (5 / 2 - ε) * (n : ℝ) ^ (ε / 10) /
+        (n : ℝ) ^ (2 - ε / 2) =
+        (n : ℝ) ^ (1 / 2 - 2 * ε / 5) := by
+      rw [← Real.rpow_add hn0, ← Real.rpow_sub hn0]
+      congr 1
+      ring
+    have hW0R : (0 : ℝ) < (W0 : ℝ) := by exact_mod_cast hW0
+    have hnum : ((W0 : ℝ) / 8) * (n : ℝ) ^ (1 / 2 - 2 * ε / 5) ≤
+        (((sizeBoundSeq ε n * partKSeq ε n * W0 : ℕ)) : ℝ) /
+          ((boundBSeq ε n : ℝ) + 1) := by
+      rw [le_div_iff₀ (by
+        have : (0 : ℝ) < ((boundBSeq ε n : Nat) : ℝ) + 1 := by
+          positivity
+        linarith [this])]
+      have h1 : (n : ℝ) ^ (5 / 2 - ε) * (n : ℝ) ^ (ε / 10) ≤
+          ((sizeBoundSeq ε n : Nat) : ℝ) *
+            ((partKSeq ε n : Nat) : ℝ) * 2 := by
+        have ha := mul_le_mul hceil (by linarith [hpartk] :
+          (n : ℝ) ^ (ε / 10) ≤
+            2 * ((partKSeq ε n : Nat) : ℝ))
+          (Real.rpow_nonneg hn0.le _)
+          (by positivity)
+        linarith [ha]
+      have hden : ((boundBSeq ε n : ℝ) + 1) ≤
+          4 * (n : ℝ) ^ (2 - ε / 2) := hbound
+      have hCne : (n : ℝ) ^ (2 - ε / 2) ≠ 0 :=
+        (Real.rpow_pos_of_pos hn0 _).ne'
+      calc ((W0 : ℝ) / 8) * (n : ℝ) ^ (1 / 2 - 2 * ε / 5) *
+            (((boundBSeq ε n : Nat) : ℝ) + 1)
+          ≤ ((W0 : ℝ) / 8) * (n : ℝ) ^ (1 / 2 - 2 * ε / 5) *
+              (4 * (n : ℝ) ^ (2 - ε / 2)) := by
+            apply mul_le_mul_of_nonneg_left hden
+            positivity
+        _ = ((W0 : ℝ) / 2) * ((n : ℝ) ^ (5 / 2 - ε) *
+              (n : ℝ) ^ (ε / 10)) := by
+            rw [← hprod]
+            field_simp
+            ring
+        _ ≤ ((sizeBoundSeq ε n : Nat) : ℝ) *
+              ((partKSeq ε n : Nat) : ℝ) * (W0 : ℝ) := by
+            have h2 := mul_le_mul_of_nonneg_left h1
+              (show (0 : ℝ) ≤ (W0 : ℝ) / 2 by positivity)
+            have e : ((sizeBoundSeq ε n : Nat) : ℝ) *
+                  ((partKSeq ε n : Nat) : ℝ) * (W0 : ℝ) =
+                ((W0 : ℝ) / 2) * (((sizeBoundSeq ε n : Nat) : ℝ) *
+                  ((partKSeq ε n : Nat) : ℝ) * 2) := by ring
+            rw [e]
+            exact h2
+        _ = ((sizeBoundSeq ε n * partKSeq ε n * W0 : ℕ) : ℝ) := by
+            push_cast
+            ring
+    exact hnum
+  intro h0
+  have hlt : ∀ᶠ (n : Nat) in atTop,
+      (((sizeBoundSeq ε n * partKSeq ε n * W0 : ℕ)) : ℝ) /
+        ((boundBSeq ε n : ℝ) + 1) < 1 :=
+    h0.eventually (Iio_mem_nhds zero_lt_one)
+  have hge : ∀ᶠ (n : Nat) in atTop,
+      (1 : ℝ) ≤ (((sizeBoundSeq ε n * partKSeq ε n * W0 : ℕ)) : ℝ) /
+        ((boundBSeq ε n : ℝ) + 1) :=
+    htop.eventually_ge_atTop 1
+  obtain ⟨n, hn1, hn2⟩ := (hlt.and hge).exists
+  linarith
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -10146,6 +10398,8 @@ theorem choiceFamily3_joint_count_le_of_code_ge {n h : Nat}
 #print axioms capp12_gated_of_mintHypF3
 #print axioms greedy_total_runtime_rel2
 #print axioms choiceFamily3_joint_correct_fraction
+#print axioms mintHypF3_fraction_tendsto_conditional
+#print axioms not_tendsto_smallTerm_bound_paper
 #print axioms choiceFamily3_joint_count_le_of_code_ge
 #print axioms absWeightIn_le_inter
 #print axioms absWeightIn_mul_FmaxSpec_le_inter
