@@ -281,7 +281,20 @@ comp-outer bound under CoordialPrefix inners
 `bndTS O D (max m (a+I+O+1))`); discharging its
 `hhitint`/`hV` hypotheses (interior at the given hit +
 no composed path extending queried false-branches)
-remains the exact open term (see loop_sqbound_39).
+remains the exact open term (see loop_sqbound_39), and
+(loop sqbound_40, PHASE 2 fill-in) hhitint disposition
+(`compOuter_boundary_only_hits`: kernel family
+`comp (comp left succ) right` where all hits are
+boundary-regime and diagonal hits `pair x x` exist for
+all `x` — no doubly-interior hit at any bound, so
+`hhitint` is not dischargeable in general), weakened
+queried inequality (`twoSidedPoint_ineq_at'` needs only
+`hsnd0`/`hsnd2`, finite `prefixB` form for hV) with
+conditional bound (`pair_hit_bound_compOuter_twoSided'`)
+and instance discharge by computation
+(`compOuter_instance_bound` on the sq38 codes);
+boundary-regime constructions for outer depth `>= 1`
+remain the exact open term (see loop_sqbound_40).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
