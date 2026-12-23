@@ -829,6 +829,162 @@ def MissingLemma_Transform32_v2 : Prop :=
         ∀ i, (T.poly i).DegreeBound D ∧
           ∀ s ∈ (T.poly i).mons, (s.image Prod.fst).card ≤ D
 
+/-! ## Stage 3 discharge (mint_02 stage B): Claim611Hyp fields
+
+Dependency order per task: `spec_card` and `spec_sum_identity`
+(mint_01 named fields, exact statements there) are discharged
+here for our definitions; the per-column estimator is exact
+enumeration (`estimateColumn`), so `col_accurate` holds with
+`colErr = 0`. The constructed instance `claim611Hyp_proved`
+therefore DISCHARGES the whole `Claim611Hyp` bundle at the
+accuracy level. No runtime saving is claimed for it: runtime
+lives only in `MintHyp.exponent_saving`, still named (Stage C
+below records why, and the exact missing construction). -/
+
+/-- Assignments in a column are equivalent to assignments on
+`I` (extend by the specification outside `I`). -/
+def columnEquiv {n : Nat} (I : Finset (Fin n)) (z : Fin n → Bool) :
+    (Column n I z) ≃ (I → Bool) where
+  toFun x i := x.1 i.1
+  invFun g := ⟨fun i => if h : i ∈ I then g ⟨i, h⟩ else z i, by
+    rw [mem_column]
+    intro i hi
+    exact dif_neg hi⟩
+  left_inv x := by
+    apply Subtype.ext
+    funext i
+    by_cases hi : i ∈ I
+    · show (if h : i ∈ I then x.1 i else z i) = x.1 i
+      rw [dif_pos hi]
+    · have hx : x.1 i = z i := (mem_column.mp x.2) i hi
+      show (if h : i ∈ I then x.1 i else z i) = x.1 i
+      rw [dif_neg hi]
+      exact hx.symm
+  right_inv g := by
+    funext ⟨i, hi⟩
+    show (if h : i ∈ I then g ⟨i, h⟩ else z i) = g ⟨i, hi⟩
+    rw [dif_pos hi]
+
+/-- DISCHARGED: a column has exactly `2^|I|` elements. -/
+theorem column_card_eq {n : Nat} (I : Finset (Fin n))
+    (z : Fin n → Bool) : (Column n I z).card = 2 ^ I.card := by
+  rw [← Fintype.card_coe (Column n I z),
+    Fintype.card_congr (columnEquiv I z)]
+  simp [Fintype.card_pi, Fintype.card_coe]
+
+/-- DISCHARGED (`Claim611Hyp.spec_card` field): the number of
+specifications is `2^{n-|I|}`. -/
+theorem spec_card_proved {n : Nat} (I : Finset (Fin n)) :
+    (Fintype.card (Spec I) : ℝ) = (2 : ℝ) ^ (n - I.card) := by
+  have hsub : Fintype.card {i // i ∉ I} = n - I.card := by
+    rw [Fintype.card_congr
+      (Equiv.subtypeEquivRight (fun i => Finset.mem_compl.symm)),
+      Fintype.card_coe]
+    simp [Finset.card_compl]
+  have h1 : Fintype.card (Spec I) = 2 ^ (n - I.card) := by
+    simp only [Spec, Fintype.card_pi, Fintype.card_bool,
+      Finset.prod_const, Finset.card_univ, hsub]
+  exact_mod_cast h1
+
+/-- DISCHARGED: accepted counts over all specifications sum
+to the acceptance count (fiberwise partition of the accepted
+assignments by their restriction to `[n]\I`). -/
+theorem sum_columnAcceptCount_spec {n h : Nat}
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) :
+    ∑ w : Spec I, columnAcceptCount C I (extendSpec w) =
+      C.acceptCount := by
+  have hcol : ∀ w : Spec I, Column n I (extendSpec w) =
+      Finset.univ.filter
+        (fun x => (fun i : {i // i ∉ I} => x i.1) = w) := by
+    intro w
+    ext x
+    simp only [mem_column, Finset.mem_filter, Finset.mem_univ,
+      true_and]
+    constructor
+    · intro hx
+      funext ⟨i, hi⟩
+      rw [← extendSpec_apply w hi]
+      exact hx i hi
+    · intro hx i hi
+      have hxi := congrFun hx ⟨i, hi⟩
+      rw [extendSpec_apply w hi]
+      exact hxi
+  have hfib : C.acceptCount =
+      ∑ w : Spec I,
+        ((Finset.univ.filter (fun x => C.eval x = true)).filter
+          (fun x => (fun i : {i // i ∉ I} => x i.1) = w)).card := by
+    unfold XorThrThr2.acceptCount
+    exact Finset.card_eq_sum_card_fiberwise
+      (fun x _ => Finset.mem_univ _)
+  rw [hfib]
+  apply Finset.sum_congr rfl
+  intro w _
+  unfold columnAcceptCount
+  rw [hcol w]
+  congr 1
+  ext x
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  exact ⟨fun hx => ⟨hx.2, hx.1⟩, fun hx => ⟨hx.2, hx.1⟩⟩
+
+/-- DISCHARGED (`Claim611Hyp.spec_sum_identity` field):
+averaging the exact column probabilities over all specs
+recovers the acceptance probability. -/
+theorem spec_sum_identity_proved {n h : Nat}
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) :
+    ∑ w : Spec I, columnAcceptProb C I (extendSpec w) =
+      (2 : ℝ) ^ (n - I.card) * C.acceptProb := by
+  have hI : I.card ≤ n := by
+    have hle := Finset.card_le_univ I
+    simpa using hle
+  have hterm : ∀ w : Spec I,
+      columnAcceptProb C I (extendSpec w) =
+        (columnAcceptCount C I (extendSpec w) : ℝ) /
+          (2 : ℝ) ^ I.card := by
+    intro w
+    unfold columnAcceptProb
+    rw [column_card_eq]
+    simp
+  have hsum : (∑ w : Spec I,
+        columnAcceptProb C I (extendSpec w)) =
+      ∑ w : Spec I, (columnAcceptCount C I (extendSpec w) : ℝ) /
+        (2 : ℝ) ^ I.card :=
+    Finset.sum_congr rfl (fun w _ => hterm w)
+  rw [hsum, ← Finset.sum_div, ← Nat.cast_sum,
+    sum_columnAcceptCount_spec]
+  unfold XorThrThr2.acceptProb
+  have h2n : (2 : ℝ) ^ n =
+      (2 : ℝ) ^ (n - I.card) * (2 : ℝ) ^ I.card := by
+    rw [← pow_add, Nat.sub_add_cancel hI]
+  have hne1 : (2 : ℝ) ^ (n - I.card) ≠ 0 :=
+    pow_ne_zero _ (by norm_num)
+  have hne2 : (2 : ℝ) ^ I.card ≠ 0 :=
+    pow_ne_zero _ (by norm_num)
+  rw [h2n]
+  field_simp
+
+/-- DISCHARGED instance: the whole `Claim611Hyp` bundle,
+with exact-enumeration per-column estimates and `colErr = 0`.
+Accuracy-level discharge only; no runtime saving is in this
+bundle (see `MintHyp.exponent_saving`, Stage C). -/
+noncomputable def claim611Hyp_proved : Claim611Hyp where
+  estCol := fun {n h} (C : XorThrThr2 n h) (I : Finset (Fin n))
+    (w : Spec I) => estimateColumn C I (extendSpec w)
+  colErr := fun _ => 0
+  colErr_tendsto := tendsto_const_nhds
+  colErr_nonneg := fun _ => le_refl 0
+  col_accurate := by
+    intro n h C I B w _
+    simp [estimateColumn]
+  spec_sum_identity := fun {n h} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) => spec_sum_identity_proved C I
+  spec_card := fun {n} (I : Finset (Fin n)) => spec_card_proved I
+
+/-- CONDITIONAL assembly with only `MintHyp` named remaining:
+`capp12OfMint` at the discharged `Claim611Hyp` instance. -/
+noncomputable def capp12OfMintHyp_only (H : MintHyp) :
+    CappThrThr12Hyp :=
+  capp12OfMint H claim611Hyp_proved
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -844,5 +1000,10 @@ def MissingLemma_Transform32_v2 : Prop :=
 #print axioms eval_transform
 #print axioms acceptCount_transform
 #print axioms transform_degreeBound
+#print axioms column_card_eq
+#print axioms spec_card_proved
+#print axioms spec_sum_identity_proved
+#print axioms claim611Hyp_proved
+#print axioms capp12OfMintHyp_only
 
 end FrontierB3bMint
