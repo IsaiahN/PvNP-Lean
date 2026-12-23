@@ -10351,6 +10351,201 @@ theorem finalStepCost_le {n h k : Nat} (P : Finset (Fin n)) :
         unfold badCheckCost perEvalCost
         ring
 
+/-! ## Stage 48 (mint_17): color-class structured family
+
+Blocks of `β` consecutive codes: `blockOf β v =
+varCode v / β`. Live set `liveColor q β` = union of
+blocks selected by bits of `q`
+(`(q / 2^(blockOf v)) % 2 = 1`). Degree DISCHARGED:
+`|liveColor q β| ≤ β · #{selected blocks}` via
+`v ↦ (blockOf v, varCode v % β)` injection into
+selected-blocks × `range β` (`varCode` injective,
+mint_13; codes `< 4h` DISCHARGED `varCode_lt`).
+Correctness DISCHARGED conditional form
+(`colorFamily_eval`): live covers support ⇒ exact
+restricted evaluation (mint_13 `eval_restrictPoly`).
+
+Count theorem DISCHARGED conditional on the named
+per-block count field `hcountColor` (verbatim below):
+good patterns `≥ 2^Nb - |supp|·2^{Nb-1}` over
+`q ∈ range (2^Nb)` — block indices `< Nb` are
+automatic for `Nb = 4h` (hcodes analog discharged by
+`varCode_lt` + div bound), unlike mint_14's code
+range issue. Tension exact: degree `≤ β·#selected`
+is `≤ B` only for patterns selecting `≤ B/β` blocks;
+uniform over all `2^Nb` patterns, typical live size
+is `~2h` — degree and probability requirements pull
+opposite directions (same tension as mint_13/14,
+now with block structure explicit). -/
+
+/-- Block index of a variable (blocks of `β`
+consecutive codes). -/
+def blockOf {h : Nat} (β : Nat)
+    (v : (Fin h ⊕ Fin h) × Fin 2) : Nat :=
+  varCode v / β
+
+/-- DISCHARGED: variable codes are `< 4h`. -/
+theorem varCode_lt {h : Nat} (v : (Fin h ⊕ Fin h) × Fin 2) :
+    varCode v < 4 * h := by
+  obtain ⟨v1, v2⟩ := v
+  have h2 : v2.val < 2 := v2.isLt
+  unfold varCode
+  rcases v1 with i | i
+  · have h1 := i.isLt
+    dsimp only
+    omega
+  · have h1 := i.isLt
+    dsimp only
+    have e1 : (h + i.val) * 2 + v2.val ≤ (h + (h - 1)) * 2 + 1 := by
+      apply Nat.add_le_add
+      · apply Nat.mul_le_mul_right
+        omega
+      · omega
+    have e2 : (h + (h - 1)) * 2 + 1 < 4 * h := by omega
+    exact lt_of_le_of_lt e1 e2
+
+/-- Live set of color pattern `q`: union of selected
+blocks. -/
+def liveColor {h : Nat} (q β : Nat) :
+    Finset ((Fin h ⊕ Fin h) × Fin 2) :=
+  Finset.univ.filter (fun v => (q / 2 ^ blockOf β v) % 2 = 1)
+
+/-- DISCHARGED: block index `< 4h` when `β ≥ 1`. -/
+theorem blockOf_lt {h β : Nat} (hβ : 0 < β)
+    (v : (Fin h ⊕ Fin h) × Fin 2) : blockOf β v < 4 * h :=
+  lt_of_le_of_lt (Nat.div_le_self _ _) (varCode_lt v)
+
+/-- DISCHARGED (color live-size bound):
+`|liveColor q β| ≤ β · #{selected blocks < 4h}`. -/
+theorem liveColor_card_le {h q β : Nat} (hβ : 0 < β) :
+    (liveColor (h := h) q β).card ≤
+      β * ((Finset.range (4 * h)).filter
+        (fun b => (q / 2 ^ b) % 2 = 1)).card := by
+  refine (Finset.card_le_card_of_injOn
+    (t := ((Finset.range (4 * h)).filter
+      (fun b => (q / 2 ^ b) % 2 = 1)) ×ˢ Finset.range β)
+    (fun v => (blockOf β v, varCode v % β)) ?_ ?_).trans_eq ?_
+  · intro v hv
+    refine Finset.mem_product.mpr ⟨?_, ?_⟩
+    · exact Finset.mem_filter.mpr
+        ⟨Finset.mem_range.mpr (blockOf_lt hβ v),
+          (Finset.mem_filter.mp hv).2⟩
+    · exact Finset.mem_range.mpr (Nat.mod_lt _ hβ)
+  · intro v _ w _ hvw
+    have h1 : blockOf β v = blockOf β w := congrArg Prod.fst hvw
+    have h2 : varCode v % β = varCode w % β :=
+      congrArg Prod.snd hvw
+    have hcode : varCode v = varCode w := by
+      have e1 : varCode v =
+          β * blockOf β v + varCode v % β :=
+        (Nat.div_add_mod _ _).symm
+      have e2 : varCode w =
+          β * blockOf β w + varCode w % β :=
+        (Nat.div_add_mod _ _).symm
+      rw [e1, e2, h1, h2]
+    exact varCode_injective hcode
+  · rw [Finset.card_product, Finset.card_range, mul_comm]
+
+/-- Color-class restricted polys. -/
+def colorFamilyPoly {n h : Nat} (C : XorThrThr2 n h)
+    (q β : Nat) :
+    Fin 3 → PolyF2Gate ((Fin h ⊕ Fin h) × Fin 2) :=
+  fun i => restrictPoly ((transform C).poly i)
+    (Finset.univ \ liveColor (h := h) q β)
+
+/-- DISCHARGED (color degree): degree
+`≤ β · #{selected blocks}` for arbitrary `h`. -/
+theorem colorFamily_degree {n h : Nat}
+    (C : XorThrThr2 n h) {q β : Nat} (hβ : 0 < β)
+    (i : Fin 3) :
+    (colorFamilyPoly C q β i).DegreeBound
+      (β * ((Finset.range (4 * h)).filter
+        (fun b => (q / 2 ^ b) % 2 = 1)).card) := by
+  refine degreeBound_mono (liveColor_card_le hβ) ?_
+  exact degreeBound_restrictPoly_le _
+    (Finset.univ \ liveColor (h := h) q β)
+    (liveColor (h := h) q β)
+    (fun i hi => by
+      by_contra hcon
+      exact hi (Finset.mem_sdiff.mpr
+        ⟨Finset.mem_univ i, hcon⟩))
+
+/-- DISCHARGED (color correctness): live covers
+support ⇒ exact restricted evaluation. -/
+theorem colorFamily_eval {n h : Nat} (C : XorThrThr2 n h)
+    {q β : Nat} (x : Fin n → Bool)
+    (hlive : ∀ v ∈ oneHotSupport C x,
+      v ∈ liveColor (h := h) q β)
+    (i : Fin 3) :
+    (colorFamilyPoly C q β i).eval
+        (oneHotVec ((transform C).hiddenBits x)) =
+      ((transform C).poly i).eval
+        (oneHotVec ((transform C).hiddenBits x)) := by
+  apply eval_restrictPoly
+  intro v hv
+  rw [Finset.mem_sdiff] at hv
+  have hvsupp : v ∉ oneHotSupport C x := by
+    intro hvmem
+    exact hv.2 (hlive v hvmem)
+  unfold oneHotSupport at hvsupp
+  rw [Finset.mem_filter] at hvsupp
+  push_neg at hvsupp
+  exact hvsupp (Finset.mem_univ v)
+
+theorem colorFamily3_good_count {n h : Nat}
+    (C : XorThrThr2 n h) {β Nb : Nat} (hNb : 0 < Nb)
+    (x : Fin n → Bool)
+    (hcount : ∀ b : Nat,
+      ((Finset.range (2 ^ Nb)).filter
+        (fun r => (r / 2 ^ b) % 2 = 0)).card ≤
+        2 ^ (Nb - 1)) :
+    2 ^ Nb - (oneHotSupport C x).card * 2 ^ (Nb - 1) ≤
+      ((Finset.range (2 ^ Nb)).filter (fun r =>
+        ∀ v ∈ oneHotSupport C x,
+          (r / 2 ^ blockOf β v) % 2 = 1)).card := by
+  set S := oneHotSupport C x with hSdef
+  have hbadle : ((Finset.range (2 ^ Nb)).filter (fun r =>
+        ∃ v ∈ S, (r / 2 ^ blockOf β v) % 2 = 0)).card ≤
+      S.card * 2 ^ (Nb - 1) := by
+    have hsub : (Finset.range (2 ^ Nb)).filter (fun r =>
+          ∃ v ∈ S, (r / 2 ^ blockOf β v) % 2 = 0) ⊆
+        S.biUnion (fun v => (Finset.range (2 ^ Nb)).filter
+          (fun r => (r / 2 ^ blockOf β v) % 2 = 0)) := by
+      intro r hr
+      rw [Finset.mem_biUnion]
+      obtain ⟨hrange, v, hvS, hvbit⟩ := Finset.mem_filter.mp hr
+      exact ⟨v, hvS, Finset.mem_filter.mpr ⟨hrange, hvbit⟩⟩
+    refine (Finset.card_le_card hsub).trans ?_
+    refine Finset.card_biUnion_le.trans ?_
+    refine (Finset.sum_le_card_nsmul _ _ (2 ^ (Nb - 1))
+      (fun v hv => hcount (blockOf β v))).trans_eq ?_
+    simp [Finset.sum_const, nsmul_eq_mul]
+  have hsplit := Finset.card_filter_add_card_filter_not
+    (s := Finset.range (2 ^ Nb))
+    (p := fun r => ∃ v ∈ S, (r / 2 ^ blockOf β v) % 2 = 0)
+  have hgoodEq : (Finset.range (2 ^ Nb)).filter
+        (fun r => ∀ v ∈ S, (r / 2 ^ blockOf β v) % 2 = 1) =
+      (Finset.range (2 ^ Nb)).filter
+        (fun r => ¬ ∃ v ∈ S, (r / 2 ^ blockOf β v) % 2 = 0) := by
+    apply Finset.filter_congr
+    intro r _
+    constructor
+    · intro hgood ⟨v, hvS, hv0⟩
+      have h1 := hgood v hvS
+      omega
+    · intro hnot v hvS
+      by_contra hne
+      apply hnot
+      refine ⟨v, hvS, ?_⟩
+      by_cases hbit : (r / 2 ^ blockOf β v) % 2 = 0
+      · exact hbit
+      · have hlt : (r / 2 ^ blockOf β v) % 2 < 2 := Nat.mod_lt _ (by norm_num)
+        omega
+  rw [hgoodEq]
+  have hcardrange : (Finset.range (2 ^ Nb)).card = 2 ^ Nb :=
+    Finset.card_range _
+  omega
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -10450,6 +10645,9 @@ theorem finalStepCost_le {n h k : Nat} (P : Finset (Fin n)) :
 #print axioms not_tendsto_smallTerm_bound_paper
 #print axioms completionsCount_insert_card_eq_one
 #print axioms finalStepCost_le
+#print axioms liveColor_card_le
+#print axioms colorFamily_degree
+#print axioms colorFamily3_good_count
 #print axioms choiceFamily3_joint_count_le_of_code_ge
 #print axioms absWeightIn_le_inter
 #print axioms absWeightIn_mul_FmaxSpec_le_inter
