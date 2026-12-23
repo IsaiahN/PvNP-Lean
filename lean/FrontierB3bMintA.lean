@@ -1,0 +1,4212 @@
+import FrontierB3bShadow
+import Mathlib.Data.Nat.Choose.Lucas
+import Mathlib.Combinatorics.SetFamily.LYM
+
+/-!
+# Tier B (THR-THR) CAPP mint, stage 1: definitions (room frontierb3b_mint_01)
+
+Imports and replays by name the read-only definitions of
+`lean/FrontierB3bShadow.lean` (`ThrGate`, `ThrThr2`, `XorThrThr2`,
+`CappThrThr12Hyp`, `acceptCount`/`acceptProb`). Nothing in that
+file is edited. Build note: `FrontierB3bShadow` is not a lakefile
+lib; its olean is built beside its source and copied into
+`.lake/build/lib/lean/` (on the search path) by the build command
+recorded in `papers/loop_frontierb3b_mint_01.md`.
+
+CONDITIONAL-ONLY mint. This file proves NO circuit lower bound,
+constructs NO unconditional CAPP algorithm, and claims nothing
+about P vs NP. Paper-shaped content is built ONLY on
+SEARCH-TEXT-OPENED fragments banked in
+`papers/loop_frontierb3b_01.md` (plus the 2026-12-22 hourly
+main-session addendum recorded in the mint_01 loop file).
+Anything beyond those fragments is labelled
+UNGROUNDED-MINTING-TARGET and carried as a named field, never
+as a definition claimed to match the paper.
+
+Stage 1 (this section): definitions only.
+- DISCHARGED (definitions in this file, chosen minimally):
+  `ColumnPartition`, `Column`, `GateNonConstOnColumn`,
+  `nonConstHiddenCount`, `GoodThrThr2`, `nonConstCount`,
+  `GoodColumn`, `oneHotBit`, `oneHotVec` (the 1hotSUM encoding),
+  `PolyF2Gate` (monomial-list shape), `TransformedCircuit`
+  (SUM∘POLY_F2∘1hotSUM∘THR target shape).
+- Fragment justification: partition/good columns from
+  "a partition I ∈ ( [n] nε/10 ). For any z ∈ {0, 1}[n]\I, we
+  say Column(I) z is C-good, if at most n2−ε/2 gates in C are
+  non-constant on Column" (truncated in return) and "Below we
+  present a deterministic algorithm for finding a partition
+  where most columns are good."
+- UNGROUNDED / not modelled here: which gates the truncated
+  good-column count ranges over (here: hidden gates of both
+  XOR sides; the paper tail is truncated), the exact value
+  `n^{2-ε/2}` of the bound (here: a Nat parameter `B`), the
+  exponent `ε/10` sizing `|I|` (here: `I` is an arbitrary finite
+  subset; sizing bounds are Stage 3 named fields), and the
+  internal definition of the paper's 1hotSUM gate (here: the
+  minimal one-hot encoding of each THR output bit; only the
+  gate name and its position in SUM∘POLY_F2[O(1)]∘1hotSUM∘THR
+  are fragment-grounded).
+-/
+
+namespace FrontierB3bMint
+
+open FrontierB3bShadow
+
+/-! ## Stage 1a: column partitions and columns
+
+Fragment: "a partition I ∈ ( [n] nε/10 )" and, for
+`z ∈ {0,1}^{[n]\I}`, "Column(I) z". Modelling choice (above):
+`I` is an arbitrary `Finset (Fin n)`; the sizing exponent is
+not part of the definition. -/
+
+/-- A column partition index set: the coordinate set `I` left
+free inside each column. -/
+structure ColumnPartition (n : Nat) where
+  I : Finset (Fin n)
+
+/-- The column `Column(I) z`: all assignments agreeing with the
+specification `z` on every coordinate outside `I`. Only the
+values of `z` outside `I` matter (see `column_congr`). -/
+def Column (n : Nat) (I : Finset (Fin n)) (z : Fin n → Bool) :
+    Finset (Fin n → Bool) :=
+  Finset.univ.filter (fun x => ∀ i ∉ I, x i = z i)
+
+theorem mem_column {n : Nat} {I : Finset (Fin n)} {z x : Fin n → Bool} :
+    x ∈ Column n I z ↔ ∀ i ∉ I, x i = z i := by
+  simp [Column]
+
+/-- DISCHARGED: a column depends only on the specification
+values outside `I`. -/
+theorem column_congr {n : Nat} {I : Finset (Fin n)} {z z' : Fin n → Bool}
+    (h : ∀ i ∉ I, z i = z' i) : Column n I z = Column n I z' := by
+  ext x
+  simp only [mem_column]
+  constructor
+  · intro hx i hi
+    rw [hx i hi, h i hi]
+  · intro hx i hi
+    rw [hx i hi, h i hi]
+
+/-- DISCHARGED: a column has at most `2^|I|` elements (assignments
+inside a column are distinguished by their `I`-coordinates). -/
+theorem column_card_le {n : Nat} (I : Finset (Fin n)) (z : Fin n → Bool) :
+    (Column n I z).card ≤ 2 ^ I.card := by
+  refine (Finset.card_le_card_of_injOn (fun x (i : I) => x i.1)
+    (fun x _ => Finset.mem_univ _) ?_).trans_eq ?_
+  · intro x hx y hy hxy
+    simp only [Finset.mem_coe, mem_column] at hx hy
+    funext i
+    by_cases hi : i ∈ I
+    · have h := congrFun hxy ⟨i, hi⟩
+      exact h
+    · rw [hx i hi, hy i hi]
+  · simp
+
+/-! ## Stage 1b: non-constant gates on a column and good columns
+
+Fragment: "at most n2−ε/2 gates in C are non-constant on
+Column" (truncated). DISCHARGED as definitions with the bound
+as a Nat parameter `B` and the counted gates = hidden gates
+of both XOR sides; the paper's exact gate range and exponent
+are UNGROUNDED-MINTING-TARGET (truncated tail), recorded in
+the mint_01 loop file, not modelled. -/
+
+/-- A threshold gate is non-constant on a set of assignments
+if it takes both values there. (`abbrev` so that decidability
+of the bounded-exists form is found by instance synthesis
+when counting gates.) -/
+abbrev GateNonConstOnColumn {n : Nat} (g : ThrGate n)
+    (S : Finset (Fin n → Bool)) : Prop :=
+  ∃ x ∈ S, ∃ y ∈ S, g.eval x ≠ g.eval y
+
+/-- Number of hidden gates of one `ThrThr2` circuit that are
+non-constant on the column `Column(I) z`. -/
+def nonConstHiddenCount {n h : Nat} (C : ThrThr2 n h)
+    (I : Finset (Fin n)) (z : Fin n → Bool) : Nat :=
+  (Finset.univ.filter
+    (fun j => GateNonConstOnColumn (C.hidden j) (Column n I z))).card
+
+/-- A `ThrThr2` circuit is good on a column at bound `B` if at
+most `B` of its hidden gates are non-constant there. -/
+def GoodThrThr2 {n h : Nat} (C : ThrThr2 n h) (I : Finset (Fin n))
+    (z : Fin n → Bool) (B : Nat) : Prop :=
+  nonConstHiddenCount C I z ≤ B
+
+/-- Number of hidden gates of an `XorThrThr2` circuit (both
+sides) non-constant on the column. -/
+def nonConstCount {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (z : Fin n → Bool) : Nat :=
+  nonConstHiddenCount C.left I z + nonConstHiddenCount C.right I z
+
+/-- `C`-good column at bound `B` (parameterized form of the
+fragment's "C-good" predicate). (`abbrev` for decidability
+when filtering specs in Stage 3.) -/
+abbrev GoodColumn {n h : Nat} (C : XorThrThr2 n h) (I : Finset (Fin n))
+    (z : Fin n → Bool) (B : Nat) : Prop :=
+  nonConstCount C I z ≤ B
+
+/-- DISCHARGED: goodness of a column depends only on the
+specification values outside `I`. -/
+theorem goodColumn_congr {n h : Nat} {C : XorThrThr2 n h}
+    {I : Finset (Fin n)} {z z' : Fin n → Bool} {B : Nat}
+    (h : ∀ i ∉ I, z i = z' i) :
+    GoodColumn C I z B ↔ GoodColumn C I z' B := by
+  unfold GoodColumn nonConstCount nonConstHiddenCount
+  rw [column_congr h]
+
+/-! ## Stage 1c: 1hotSUM encoding shape and the target circuit type
+
+Fragment: "SYM ⊆ POLYF2 [O(1)] ◦ 1hotSUM, where the SYM gate on
+the left hand side may have poly(n) many wires to each input";
+hourly addendum: "Apply Item 2 of Lemma 3.4 to C's middle
+layer, we transform C into an ..." (truncated; output shape
+beyond the composition name is not in the fragment).
+DISCHARGED as definitions: the minimal one-hot encoding of a
+hidden bit (true ↦ e₁, false ↦ e₀ over `ZMod 2`), a POLY_F2
+gate as a finite monomial list, and the target type
+SUM∘POLY_F2∘1hotSUM∘THR (reading the composition bottom-up:
+THR layer, then 1hotSUM expansion of each THR bit, then a
+POLY_F2 layer of three gates, then one integer SUM output
+gate). The paper's internal 1hotSUM definition and the O(1)
+degree clause are UNGROUNDED-MINTING-TARGET here (Stage 2
+names the missing clause). -/
+
+/-- One-hot encoding of one bit over `F₂`: index `1` carries
+the bit, index `0` carries its negation. Minimal shape only. -/
+def oneHotBit (b : Bool) : Fin 2 → ZMod 2 :=
+  fun i => if i = 1 then (if b then 1 else 0) else (if b then 0 else 1)
+
+/-- One-hot expansion of a vector of hidden bits: variable
+`(j, 1)` carries bit `j`, variable `(j, 0)` carries `¬bit j`. -/
+def oneHotVec {κ : Type*} (b : κ → Bool) : κ × Fin 2 → ZMod 2 :=
+  fun p => if p.2 = 1 then (if b p.1 then 1 else 0)
+           else (if b p.1 then 0 else 1)
+
+theorem oneHotVec_snd_one {κ : Type*} (b : κ → Bool) (j : κ) :
+    oneHotVec b (j, 1) = (if b j then 1 else 0) := by
+  simp [oneHotVec]
+
+theorem oneHotVec_snd_zero {κ : Type*} (b : κ → Bool) (j : κ) :
+    oneHotVec b (j, 0) = (if b j then 0 else 1) := by
+  simp [oneHotVec]
+
+/-- A POLY_F2 gate in minimal monomial-list shape: a finite
+set of monomials (finite subsets of the variable index type),
+evaluated over `F₂` as the sum of monomial products. No
+degree bound is carried by the type; degree bounds are
+statements about this data (Stage 2). -/
+structure PolyF2Gate (ι : Type*) where
+  mons : Finset (Finset ι)
+
+namespace PolyF2Gate
+
+/-- Evaluation of a monomial-list gate over `F₂`. -/
+def eval {ι : Type*} (G : PolyF2Gate ι) (v : ι → ZMod 2) : ZMod 2 :=
+  ∑ s ∈ G.mons, ∏ i ∈ s, v i
+
+/-- Every monomial has cardinality at most `D`. -/
+def DegreeBound {ι : Type*} (G : PolyF2Gate ι) (D : Nat) : Prop :=
+  ∀ s ∈ G.mons, s.card ≤ D
+
+end PolyF2Gate
+
+/-- The Stage 2 target shape, minimally:
+SUM ∘ POLY_F2 ∘ 1hotSUM ∘ THR. Bottom: a THR layer indexed by
+`κ`; each THR bit is one-hot expanded (`oneHotVec`); a POLY_F2
+layer of three gates over the expanded variables; one integer
+SUM output gate over the three POLY_F2 outputs (weights
+`sumW`, threshold `sumT`; a POLY_F2 output contributes its
+`1`-indicator value). -/
+structure TransformedCircuit (n : Nat) (κ : Type*) where
+  thr : κ → ThrGate n
+  poly : Fin 3 → PolyF2Gate (κ × Fin 2)
+  sumW : Fin 3 → Int
+  sumT : Int
+
+namespace TransformedCircuit
+
+/-- Hidden bits after the THR layer. -/
+def hiddenBits {n : Nat} {κ : Type*} (T : TransformedCircuit n κ)
+    (x : Fin n → Bool) : κ → Bool :=
+  fun j => (T.thr j).eval x
+
+/-- Evaluation: THR bits → one-hot expansion → POLY_F2 layer →
+integer SUM output gate. -/
+def eval {n : Nat} {κ : Type*} (T : TransformedCircuit n κ)
+    (x : Fin n → Bool) : Bool :=
+  decide (T.sumT ≤ ∑ i, T.sumW i *
+    (if (T.poly i).eval (oneHotVec (T.hiddenBits x)) = 1 then (1 : Int) else 0))
+
+/-- Exact acceptance count of the transformed shape. -/
+def acceptCount {n : Nat} {κ : Type*} (T : TransformedCircuit n κ) : Nat :=
+  (Finset.univ.filter (fun x => T.eval x = true)).card
+
+end TransformedCircuit
+
+/-! ## Stage 3 (statement-level shapes; conditional compositions)
+
+Per the 2026-12-22 scope ruling and priority rearrangement
+(recorded in `papers/loop_frontierb3b_mint_01.md`): Tier B
+stages beyond faithful definitions are OPTIONAL-STRENGTHENING,
+not gating. This section therefore contains statement-level
+shapes only: the Claim 6.1.1 averaging estimator shape
+(`p̃ := (1/2^{n-|I|}) * sum_{z in A} ...`, summand truncated
+in the fragment; ours is the mint shape with per-spec
+estimates in place of the truncated summand), and conditional
+theorems composing NAMED hypothesis fields. No field below is
+discharged against the paper; the exponent saving stays NAMED
+because the averaging construction here enumerates all specs
+and exact column counts — it yields no `2^{n-n^{Ω(ε)}}` saving.
+The paper's Claim 6.1.1 exponents (`n^{ε/100}` hypothesis,
+`n^{ε/200}` conclusion) and Thm 4.5 runtime (`2^{n/2+o(n)}`)
+live inside the named fields, unproved. -/
+
+open Filter
+
+/-- A column specification: values on the complement of `I`,
+i.e. an element of `{0,1}^{[n]\I}` (fragment shape). -/
+abbrev Spec {n : Nat} (I : Finset (Fin n)) : Type :=
+  {i // i ∉ I} → Bool
+
+/-- Extend a specification to a full assignment (arbitrary
+`false` on `I`; only complement values matter, cf.
+`column_congr`). -/
+def extendSpec {n : Nat} {I : Finset (Fin n)} (w : Spec I) :
+    Fin n → Bool :=
+  fun i => if h : i ∉ I then w ⟨i, h⟩ else false
+
+theorem extendSpec_apply {n : Nat} {I : Finset (Fin n)} (w : Spec I)
+    {i : Fin n} (h : i ∉ I) : extendSpec w i = w ⟨i, h⟩ := by
+  unfold extendSpec
+  rw [dif_pos h]
+
+/-- Goodness of a specification: the column it names is
+`C`-good at bound `B`. -/
+abbrev GoodSpec {n h : Nat} (C : XorThrThr2 n h) (I : Finset (Fin n))
+    (B : Nat) (w : Spec I) : Prop :=
+  GoodColumn C I (extendSpec w) B
+
+/-- The bad specifications: specs whose column is not good.
+The estimator below "gives up" on these (fragment: "Our
+algorithm would just "give up" on the bad z's"). -/
+def badSpecs {n h : Nat} (C : XorThrThr2 n h) (I : Finset (Fin n))
+    (B : Nat) : Finset (Spec I) :=
+  Finset.univ.filter (fun w => ¬ GoodSpec C I B w)
+
+/-- Exact accepted count inside one column, by enumeration.
+This is the computable per-column procedure of Stage 3 (a
+`Finset.filter` card); its runtime saving is NOT claimed. -/
+def columnAcceptCount {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (z : Fin n → Bool) : Nat :=
+  ((Column n I z).filter (fun x => C.eval x = true)).card
+
+/-- Exact acceptance probability inside one column:
+`#{accepted in column} / |column|`. -/
+noncomputable def columnAcceptProb {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (z : Fin n → Bool) : ℝ :=
+  (columnAcceptCount C I z : ℝ) / ((Column n I z).card : ℝ)
+
+/-- The per-column estimation procedure: exact enumeration.
+DISCHARGED exactness (error `0` against `columnAcceptProb`,
+`estimateColumn_exact` below); no runtime claim. -/
+noncomputable def estimateColumn {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (z : Fin n → Bool) : ℝ :=
+  columnAcceptProb C I z
+
+theorem column_nonempty {n : Nat} (I : Finset (Fin n)) (z : Fin n → Bool) :
+    (Column n I z).Nonempty :=
+  ⟨z, by simp [mem_column]⟩
+
+theorem columnAcceptProb_nonneg {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (z : Fin n → Bool) :
+    0 ≤ columnAcceptProb C I z := by
+  unfold columnAcceptProb
+  positivity
+
+theorem columnAcceptProb_le_one {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (z : Fin n → Bool) :
+    columnAcceptProb C I z ≤ 1 := by
+  unfold columnAcceptProb
+  rw [div_le_one (by exact_mod_cast (column_nonempty I z).card_pos)]
+  exact_mod_cast Finset.card_filter_le _ _
+
+/-- DISCHARGED: the enumeration procedure is exact against the
+column acceptance probability (by definition). -/
+theorem estimateColumn_exact {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (z : Fin n → Bool) :
+    |estimateColumn C I z - columnAcceptProb C I z| = 0 := by
+  simp [estimateColumn]
+
+/-- Claim 6.1.1 averaging shape (mint form): average the
+per-spec estimates over the good specifications `A`, with
+denominator `2^{n-|I|}` as in the fragment
+`p̃ := (1/2^{n-|I|}) * sum_{z in A} ...` (summand truncated
+in the paper fragment; here the summand is the named-field
+per-column estimate `estCol w`). -/
+noncomputable def avgEstimate {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (B : Nat) (estCol : Spec I → ℝ) : ℝ :=
+  (∑ w ∈ Finset.univ.filter (fun w => GoodSpec C I B w), estCol w) /
+    (2 : ℝ) ^ (n - I.card)
+
+/-- NAMED hypothesis bundle making `CappThrThr12Hyp` faithful
+at statement level. Every field is a NAMED-HYPOTHESIS (data
+fields are choices, bound fields are unproved):
+- `part`, `partCardBound`, `strongPart`: the partition choice
+  and its sizing (fragment: Thm 4.5 finds `I` of size
+  `n^{ε/10}` in `2^{n/2+o(n)}` time, "at least ..." tail
+  truncated; runtime and exponent not modelled).
+- `boundB`: the good-column bound (fragment shape
+  `n^{2-ε/2}`, not Nat-modelled).
+- `errBad`, `errBad_tendsto`: the `o(1)` error tail.
+- `bad_bound`: bad-spec fraction bound (fragment: giving up
+  on bad columns incurs additive error `1/n^{ε/3}`; here the
+  parameterized form `|bad|·2^{|I|}/2^n ≤ errBad n`).
+- `runtime`, `exponent_saving`: Thm 1.2 runtime shape, NAMED
+  (see section doc: no saving is proved by the averaging
+  construction; the Claim 6.1.1 `ε/100 → ε/200` step is
+  inside this field, unproved). -/
+structure MintHyp where
+  part : ∀ n : Nat, Finset (Fin n)
+  partCardBound : Nat → Nat
+  boundB : Nat → Nat
+  errBad : Nat → ℝ
+  runtime : Nat → Nat
+  strongPart : ∀ n : Nat, (part n).card ≤ n ∧
+    (part n).card ≤ partCardBound n
+  errBad_tendsto : Tendsto errBad atTop (nhds 0)
+  errBad_nonneg : ∀ n : Nat, 0 ≤ errBad n
+  bad_bound : ∀ {n h : Nat} (C : XorThrThr2 n h),
+    ((badSpecs C (part n) (boundB n)).card : ℝ) *
+      (2 : ℝ) ^ ((part n).card) / (2 : ℝ) ^ n ≤ errBad n
+  exponent_saving : ∀ ε : ℝ, 0 < ε → ε < 1 →
+    ∃ (δ c₀ : ℝ) (M : Nat), ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+      ∀ n, (runtime n : ℝ) ≤ M * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M
+
+/-- NAMED Claim 6.1.1 hypothesis bundle (statement level):
+- `estCol`, `colErr`, `col_accurate`: the assumed deterministic
+  per-column estimator within `1/n^{ω(1)}` for each `z ∈ A`
+  (fragment hypothesis, exponent not modelled), here the
+  parameterized bound `colErr n` on good specs only.
+- `spec_sum_identity`: exact statement of the spec-summation
+  identity for our definitions (averaging over all specs
+  recovers the acceptance probability). NAMED in this loop
+  per the scope ruling; its proof is a dischargeable
+  combinatorial identity and is OPTIONAL-STRENGTHENING.
+- `spec_card`: `|Spec I| = 2^{n-|I|}` as reals (denominator
+  of the averaging shape). NAMED here with exact statement. -/
+structure Claim611Hyp where
+  estCol : ∀ {n h : Nat}, XorThrThr2 n h → (I : Finset (Fin n)) →
+    Spec I → ℝ
+  colErr : Nat → ℝ
+  colErr_tendsto : Tendsto colErr atTop (nhds 0)
+  colErr_nonneg : ∀ n : Nat, 0 ≤ colErr n
+  col_accurate : ∀ {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (B : Nat) (w : Spec I),
+    GoodSpec C I B w →
+    |estCol C I w - columnAcceptProb C I (extendSpec w)| ≤ colErr n
+  spec_sum_identity : ∀ {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)),
+    ∑ w : Spec I, columnAcceptProb C I (extendSpec w) =
+      (2 : ℝ) ^ (n - I.card) * C.acceptProb
+  spec_card : ∀ {n : Nat} (I : Finset (Fin n)),
+    (Fintype.card (Spec I) : ℝ) = (2 : ℝ) ^ (n - I.card)
+
+/-- CONDITIONAL (Claim 6.1.1 shape): from the named bundles
+only, the averaged estimator is accurate with error at most
+the per-column error plus the bad-spec error. Hypothesis
+composition over `MintHyp`/`Claim611Hyp` fields; proves
+neither the per-column estimator nor the bad-spec bound. -/
+theorem claim611_conditional (H : MintHyp) (H6 : Claim611Hyp)
+    {n h : Nat} (C : XorThrThr2 n h) :
+    |avgEstimate C (H.part n) (H.boundB n)
+        (H6.estCol C (H.part n)) - C.acceptProb| ≤
+      H6.colErr n + H.errBad n := by
+  set I := H.part n with hIdef
+  set B := H.boundB n with hBdef
+  set D : ℝ := (2 : ℝ) ^ (n - I.card) with hDdef
+  have hD : 0 < D := by rw [hDdef]; positivity
+  have hIcard : I.card ≤ n := (H.strongPart n).1
+  have h2n : (2 : ℝ) ^ n = D * (2 : ℝ) ^ I.card := by
+    rw [hDdef, ← pow_add, Nat.sub_add_cancel hIcard]
+  set A : Finset (Spec I) :=
+    Finset.univ.filter (fun w => GoodSpec C I B w) with hAdef
+  set Bad : Finset (Spec I) := badSpecs C I B with hBaddef
+  set f : Spec I → ℝ := fun w => columnAcceptProb C I (extendSpec w)
+  set est : Spec I → ℝ := H6.estCol C I with hestdef
+  have hid : (∑ w : Spec I, f w) = D * C.acceptProb := by
+    have h := H6.spec_sum_identity C I
+    rw [← hDdef] at h
+    exact h
+  have hsplit : (∑ w ∈ A, f w) + (∑ w ∈ Bad, f w) = ∑ w : Spec I, f w :=
+    Finset.sum_filter_add_sum_filter_not _ _ _
+  have hAeq : (∑ w ∈ A, f w) = D * C.acceptProb - (∑ w ∈ Bad, f w) := by
+    linarith [hid, hsplit]
+  -- First error piece: per-column estimation error on good specs.
+  have hpiece1 : |(∑ w ∈ A, est w) / D - (∑ w ∈ A, f w) / D| ≤
+      H6.colErr n := by
+    have h1 : (∑ w ∈ A, est w) / D - (∑ w ∈ A, f w) / D =
+        (∑ w ∈ A, (est w - f w)) / D := by
+      rw [← sub_div, ← Finset.sum_sub_distrib]
+    rw [h1, abs_div, abs_of_pos hD]
+    have h2 : |∑ w ∈ A, (est w - f w)| ≤ (A.card : ℝ) * H6.colErr n := by
+      refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+      refine (Finset.sum_le_card_nsmul A (fun w => |est w - f w|)
+        (H6.colErr n) ?_).trans_eq ?_
+      · intro w hw
+        rw [hAdef, Finset.mem_filter] at hw
+        exact H6.col_accurate C I B w hw.2
+      · simp [nsmul_eq_mul]
+    have h3 : (A.card : ℝ) ≤ D := by
+      have hc : (A.card : ℝ) ≤ (Fintype.card (Spec I) : ℝ) := by
+        exact_mod_cast A.card_le_univ.trans_eq (by simp)
+      rwa [H6.spec_card I, ← hDdef] at hc
+    have h4 : (A.card : ℝ) * H6.colErr n / D ≤ H6.colErr n := by
+      have h5 : (A.card : ℝ) * H6.colErr n ≤ D * H6.colErr n :=
+        mul_le_mul_of_nonneg_right h3 (H6.colErr_nonneg n)
+      exact (div_le_iff₀ hD).mpr (by linarith [h5])
+    exact (div_le_div_of_nonneg_right h2 hD.le).trans h4
+  -- Second error piece: giving up on bad specs.
+  have hpiece2 : |(∑ w ∈ A, f w) / D - C.acceptProb| ≤ H.errBad n := by
+    have h1 : (∑ w ∈ A, f w) / D - C.acceptProb =
+        -((∑ w ∈ Bad, f w) / D) := by
+      rw [hAeq]; field_simp; ring
+    rw [h1, abs_neg, abs_div, abs_of_pos hD]
+    have h2 : |∑ w ∈ Bad, f w| ≤ (Bad.card : ℝ) := by
+      refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+      refine (Finset.sum_le_card_nsmul Bad (fun w => |f w|) 1 ?_).trans_eq ?_
+      · intro w _
+        rw [abs_of_nonneg (columnAcceptProb_nonneg C I _)]
+        exact columnAcceptProb_le_one C I _
+      · simp [nsmul_eq_mul]
+    have h3 : (Bad.card : ℝ) / D ≤ H.errBad n := by
+      have hb := H.bad_bound C
+      have heq : (Bad.card : ℝ) / D =
+          (Bad.card : ℝ) * (2 : ℝ) ^ I.card / (2 : ℝ) ^ n := by
+        rw [h2n, mul_div_mul_right _ _ (pow_ne_zero _ (by norm_num : (2:ℝ) ≠ 0))]
+      rw [heq]
+      exact hb
+    exact (div_le_div_of_nonneg_right h2 hD.le).trans h3
+  have hdecomp : avgEstimate C I B est - C.acceptProb =
+      ((∑ w ∈ A, est w) / D - (∑ w ∈ A, f w) / D) +
+        ((∑ w ∈ A, f w) / D - C.acceptProb) := by
+    unfold avgEstimate
+    rw [hAdef, hDdef]; ring
+  rw [hdecomp]
+  exact (abs_add_le _ _).trans (add_le_add hpiece1 hpiece2)
+
+/-- CONDITIONAL assembly (statement level): from the named
+`MintHyp`/`Claim611Hyp` bundles only, an instance of the
+read-only `CappThrThr12Hyp` shape, with estimator the
+Claim 6.1.1 averaging estimator, error `colErr + errBad`
+(tends to `0` by the named fields), and the NAMED
+`exponent_saving` field passed through unchanged. The
+saving is not proved by this construction (see section doc). -/
+noncomputable def capp12OfMint (H : MintHyp) (H6 : Claim611Hyp) :
+    CappThrThr12Hyp where
+  estimate := fun {n h} (C : XorThrThr2 n h) =>
+    avgEstimate C (H.part n) (H.boundB n) (H6.estCol C (H.part n))
+  err := fun n => H6.colErr n + H.errBad n
+  runtime := H.runtime
+  err_tendsto_zero := by
+    simpa using H6.colErr_tendsto.add H.errBad_tendsto
+  accurate := fun {n h} (C : XorThrThr2 n h) =>
+    claim611_conditional H H6 C
+  exponent_saving := H.exponent_saving
+
+/-! ## Stage 2 gap statement (OPTIONAL-STRENGTHENING, not proved)
+
+Per the priority rearrangement, the transform construction is
+NOT attempted in this loop. The exact missing clause is
+recorded as a Prop statement only. Fragment basis: "SYM ⊆
+POLYF2 [O(1)] ◦ 1hotSUM, where the SYM gate on the left hand
+side may have poly(n) many wires to each input" and (hourly
+addendum) "Apply Item 2 of Lemma 3.4 to C's middle layer, we
+transform C into an ..." (truncated). Modelling choice
+(UNGROUNDED-MINTING-TARGET beyond the fragment wording): the
+SYM subclass is modelled as constant-weight output gates
+(output depends only on the count of true hidden bits). -/
+
+/-- Symmetric output gate shape: constant hidden weights. -/
+abbrev SymmetricOut {n h : Nat} (C : ThrThr2 n h) : Prop :=
+  ∃ w t : Int, C.outW = (fun _ => w) ∧ C.outT = t
+
+/-- The SYM subclass of `XorThrThr2` (modelling choice, see
+section doc). -/
+abbrev SymmetricXor {n h : Nat} (C : XorThrThr2 n h) : Prop :=
+  SymmetricOut C.left ∧ SymmetricOut C.right
+
+/-- MISSING (named Prop statement, NOT proved, no instance
+claimed): some constant degree `D` such that every symmetric
+`XorThrThr2` circuit transforms into the
+SUM∘POLY_F2∘1hotSUM∘THR shape with acceptance preserved
+exactly and every POLY_F2 gate of degree at most `D`
+(the fragment's `POLYF2 [O(1)]` clause). -/
+def MissingLemma_Transform32 : Prop :=
+  ∃ D : Nat, ∀ {n h : Nat} (C : XorThrThr2 n h), SymmetricXor C →
+    ∃ T : TransformedCircuit n (Fin h ⊕ Fin h),
+      (∀ x, T.eval x = C.eval x) ∧
+        ∀ i, (T.poly i).DegreeBound D
+
+/-! ## Stage 2 (mint_02): transform construction
+
+Fragment basis (loop_frontierb3b_01 + hourly addendum +
+loop_research_tcb_01 W2, all SEARCH-TEXT-OPENED):
+- "SYM ⊆ POLYF2 [O(1)] ◦ 1hotSUM, where the SYM gate on the
+  left hand side may have poly(n) many wires to each input".
+- Hourly: "Apply Item 2 of Lemma 3.4 to C's middle layer, we
+  transform C into an ..." (truncated at fragment edge).
+- Thm 6.1 proof step 1 tail (research_tcb_01 W2): transform
+  to a circuit C* "where crucially each POLYF2[O(1)] gate has
+  only O(1) many different 1hotSUM" (truncated; what follows
+  "1hotSUM" is not in the fragment).
+- Thm 5.2 (research_tcb_01 W2): a collection of m =
+  O(n^{2.5-ε}) LTF gates and a partition I are given, and
+  multi-output polynomials of degree n^{1-ε/6} are output
+  with `1hotSUM(C(x)) = P_{r,a(z,r)}(C(x))` holding with
+  probability ≥ 1 - 2^{-n^{ε/500}} over the choice of r and
+  `x ∼ Column_z(I)` for good z. (Randomized agreement, not
+  exact identity; degree n^{1-ε/6}, not O(1).)
+
+DISCHARGED here: an explicit transform of EVERY
+`XorThrThr2` circuit (not only the symmetric subclass) into
+the `TransformedCircuit` shape of Stage 1, with acceptance
+preserved exactly (`eval_transform`, `acceptCount_transform`)
+and every POLY_F2 gate of degree at most `Fintype.card κ = 2h`
+(`transform_degreeBound`). Construction: the THR layer is
+all hidden gates of both sides; each output threshold gate
+(and their conjunction) is realized by the exact indicator
+polynomial over F₂ of its hidden-bit assignment set, evaluated
+on the one-hot expansion (`oneHotVec`); the integer SUM output
+gate computes `a + b - 2ab` (weights `![1,1,-2]`, threshold 1),
+which is XOR on bits.
+
+NOT discharged (named gap `MissingLemma_Transform32_v2`
+below): the O(1) degree clause and the "O(1) many different
+1hotSUM" per-gate clause of the fragment, the restriction to
+middle-layer SYM gates with poly(n) wires per input, and the
+paper's internal 1hotSUM definition (here `oneHotVec` is the
+minimal shape the construction needs; fields depending on
+that choice are UNGROUNDED-MINTING-TARGET). Our degree bound
+`2h` is exact-construction grade, not the paper's O(1). -/
+
+/-- The monomial selecting assignment `a`: the product over
+`j` of the one-hot variable matching `a j`. -/
+def monomialOf {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (a : κ → Bool) : Finset (κ × Fin 2) :=
+  Finset.univ.image (fun j => (j, if a j then (1 : Fin 2) else 0))
+
+theorem monomialOf_injective {κ : Type*} [Fintype κ] [DecidableEq κ] :
+    Function.Injective (monomialOf (κ := κ)) := by
+  intro a a' h
+  have key : ∀ (b : κ → Bool) (j : κ),
+      ((j, (1 : Fin 2)) ∈ monomialOf b) ↔ b j = true := by
+    intro b j
+    constructor
+    · intro hj
+      simp only [monomialOf, Finset.mem_image, Finset.mem_univ,
+        true_and] at hj
+      obtain ⟨i, hi⟩ := hj
+      have hij : i = j := congrArg Prod.fst hi
+      subst hij
+      have h2 := congrArg Prod.snd hi
+      cases hb : b i <;> simp [hb] at h2 ⊢
+    · intro hj
+      simp only [monomialOf, Finset.mem_image, Finset.mem_univ,
+        true_and]
+      exact ⟨j, by simp [hj]⟩
+  funext j
+  rw [Bool.eq_iff_iff, ← key a j, ← key a' j, h]
+
+/-- DISCHARGED: the monomial of `a` evaluated on the one-hot
+expansion of `b` is the exact indicator of `a = b` over F₂. -/
+theorem prod_monomialOf_oneHot {κ : Type*} [Fintype κ]
+    [DecidableEq κ] (a b : κ → Bool) :
+    ∏ i ∈ monomialOf a, oneHotVec b i =
+      (if a = b then (1 : ZMod 2) else 0) := by
+  have hinj : ∀ j ∈ (Finset.univ : Finset κ),
+      ∀ j' ∈ (Finset.univ : Finset κ),
+      (fun j => (j, if a j then (1 : Fin 2) else 0)) j =
+        (fun j => (j, if a j then (1 : Fin 2) else 0)) j' → j = j' :=
+    fun j _ j' _ h => congrArg Prod.fst h
+  rw [monomialOf, Finset.prod_image hinj]
+  have hfac : ∀ j : κ, oneHotVec b (j, if a j then (1 : Fin 2) else 0) =
+      (if a j = b j then (1 : ZMod 2) else 0) := by
+    intro j
+    cases ha : a j <;> cases hb : b j <;> simp [oneHotVec, ha, hb]
+  rw [Finset.prod_congr rfl (fun j _ => hfac j)]
+  by_cases hab : a = b
+  · subst hab
+    simp
+  · rw [if_neg hab]
+    obtain ⟨j, hj⟩ := not_forall.mp (fun hc => hab (funext hc))
+    exact Finset.prod_eq_zero (Finset.mem_univ j) (by simp [hj])
+
+/-- The exact indicator polynomial of a predicate on hidden
+assignments: monomials are the selecting monomials of the
+assignments satisfying the predicate. -/
+def indicatorPoly {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (P : (κ → Bool) → Prop) [DecidablePred P] :
+    PolyF2Gate (κ × Fin 2) where
+  mons := (Finset.univ.filter P).image monomialOf
+
+/-- DISCHARGED: on one-hot inputs, the indicator polynomial
+evaluates to the predicate's truth indicator over F₂. -/
+theorem eval_indicatorPoly_oneHot {κ : Type*} [Fintype κ]
+    [DecidableEq κ] (P : (κ → Bool) → Prop) [DecidablePred P]
+    (b : κ → Bool) :
+    (indicatorPoly P).eval (oneHotVec b) =
+      (if P b then (1 : ZMod 2) else 0) := by
+  have hsum : (indicatorPoly P).eval (oneHotVec b) =
+      ∑ a ∈ Finset.univ.filter P,
+        (if a = b then (1 : ZMod 2) else 0) := by
+    unfold PolyF2Gate.eval indicatorPoly
+    rw [Finset.sum_image (fun a _ a' _ h =>
+      monomialOf_injective h)]
+    exact Finset.sum_congr rfl (fun a _ => prod_monomialOf_oneHot a b)
+  rw [hsum, Finset.sum_ite_eq']
+  simp
+
+/-- DISCHARGED: every indicator-polynomial gate has degree at
+most `|κ|` (each monomial has one variable per hidden index). -/
+theorem degreeBound_indicatorPoly {κ : Type*} [Fintype κ]
+    [DecidableEq κ] (P : (κ → Bool) → Prop) [DecidablePred P] :
+    (indicatorPoly P).DegreeBound (Fintype.card κ) := by
+  intro s hs
+  simp only [indicatorPoly, Finset.mem_image] at hs
+  obtain ⟨a, _, rfl⟩ := hs
+  refine Finset.card_image_le.trans_eq ?_
+  simp [monomialOf]
+
+/-- Output predicate of the left circuit, as a predicate on
+combined hidden assignments `b : Fin h ⊕ Fin h → Bool`. -/
+abbrev outPredL {n h : Nat} (C : XorThrThr2 n h)
+    (b : Fin h ⊕ Fin h → Bool) : Prop :=
+  C.left.outT ≤ ∑ j, C.left.outW j *
+    (if b (Sum.inl j) then (1 : Int) else 0)
+
+/-- Output predicate of the right circuit. -/
+abbrev outPredR {n h : Nat} (C : XorThrThr2 n h)
+    (b : Fin h ⊕ Fin h → Bool) : Prop :=
+  C.right.outT ≤ ∑ j, C.right.outW j *
+    (if b (Sum.inr j) then (1 : Int) else 0)
+
+/-- The transform construction (DISCHARGED as a function):
+hidden gates of both sides as the THR layer; indicator
+polynomials for the left output, right output, and their
+conjunction; integer SUM gate with weights `![1,1,-2]`,
+threshold `1` (computes XOR of the two outputs). -/
+def transform {n h : Nat} (C : XorThrThr2 n h) :
+    TransformedCircuit n (Fin h ⊕ Fin h) where
+  thr := Sum.elim C.left.hidden C.right.hidden
+  poly := ![indicatorPoly (outPredL C), indicatorPoly (outPredR C),
+    indicatorPoly (fun b => outPredL C b ∧ outPredR C b)]
+  sumW := ![1, 1, -2]
+  sumT := 1
+
+theorem outPredL_hiddenBits {n h : Nat} (C : XorThrThr2 n h)
+    (x : Fin n → Bool) :
+    outPredL C ((transform C).hiddenBits x) ↔
+      C.left.eval x = true := by
+  unfold outPredL FrontierB3bShadow.ThrThr2.eval
+    TransformedCircuit.hiddenBits transform
+  rw [decide_eq_true_eq]
+  exact Iff.rfl
+
+theorem outPredR_hiddenBits {n h : Nat} (C : XorThrThr2 n h)
+    (x : Fin n → Bool) :
+    outPredR C ((transform C).hiddenBits x) ↔
+      C.right.eval x = true := by
+  unfold outPredR FrontierB3bShadow.ThrThr2.eval
+    TransformedCircuit.hiddenBits transform
+  rw [decide_eq_true_eq]
+  exact Iff.rfl
+
+/-- DISCHARGED (acceptance preservation, pointwise): the
+transformed circuit evaluates exactly as the original XOR
+circuit on every assignment. -/
+theorem eval_transform {n h : Nat} (C : XorThrThr2 n h)
+    (x : Fin n → Bool) :
+    (transform C).eval x = C.eval x := by
+  have eL : (indicatorPoly (outPredL C)).eval
+        (oneHotVec ((transform C).hiddenBits x)) =
+      (if C.left.eval x = true then (1 : ZMod 2) else 0) := by
+    rw [eval_indicatorPoly_oneHot]
+    by_cases hl : C.left.eval x = true
+    · have hP : outPredL C ((transform C).hiddenBits x) :=
+        (outPredL_hiddenBits C x).mpr hl
+      rw [if_pos hP, if_pos hl]
+    · have hP : ¬ outPredL C ((transform C).hiddenBits x) :=
+        fun hp => hl ((outPredL_hiddenBits C x).mp hp)
+      rw [if_neg hP, if_neg hl]
+  have eR : (indicatorPoly (outPredR C)).eval
+        (oneHotVec ((transform C).hiddenBits x)) =
+      (if C.right.eval x = true then (1 : ZMod 2) else 0) := by
+    rw [eval_indicatorPoly_oneHot]
+    by_cases hr : C.right.eval x = true
+    · have hP : outPredR C ((transform C).hiddenBits x) :=
+        (outPredR_hiddenBits C x).mpr hr
+      rw [if_pos hP, if_pos hr]
+    · have hP : ¬ outPredR C ((transform C).hiddenBits x) :=
+        fun hp => hr ((outPredR_hiddenBits C x).mp hp)
+      rw [if_neg hP, if_neg hr]
+  have eLR : (indicatorPoly
+        (fun b => outPredL C b ∧ outPredR C b)).eval
+        (oneHotVec ((transform C).hiddenBits x)) =
+      (if C.left.eval x = true ∧ C.right.eval x = true
+        then (1 : ZMod 2) else 0) := by
+    rw [eval_indicatorPoly_oneHot]
+    by_cases hl : C.left.eval x = true <;>
+      by_cases hr : C.right.eval x = true
+    · have hP : outPredL C ((transform C).hiddenBits x) ∧
+          outPredR C ((transform C).hiddenBits x) :=
+        ⟨(outPredL_hiddenBits C x).mpr hl,
+          (outPredR_hiddenBits C x).mpr hr⟩
+      rw [if_pos hP, if_pos ⟨hl, hr⟩]
+    · have hP : ¬ (outPredL C ((transform C).hiddenBits x) ∧
+          outPredR C ((transform C).hiddenBits x)) := by
+        rintro ⟨-, hp⟩
+        exact hr ((outPredR_hiddenBits C x).mp hp)
+      rw [if_neg hP, if_neg (fun hh => hr hh.2)]
+    · have hP : ¬ (outPredL C ((transform C).hiddenBits x) ∧
+          outPredR C ((transform C).hiddenBits x)) := by
+        rintro ⟨hp, -⟩
+        exact hl ((outPredL_hiddenBits C x).mp hp)
+      rw [if_neg hP, if_neg (fun hh => hl hh.1)]
+    · have hP : ¬ (outPredL C ((transform C).hiddenBits x) ∧
+          outPredR C ((transform C).hiddenBits x)) := by
+        rintro ⟨hp, -⟩
+        exact hl ((outPredL_hiddenBits C x).mp hp)
+      rw [if_neg hP, if_neg (fun hh => hl hh.1)]
+  have p0 : (transform C).poly (0 : Fin 3) =
+      indicatorPoly (outPredL C) := rfl
+  have p1 : (transform C).poly (1 : Fin 3) =
+      indicatorPoly (outPredR C) := rfl
+  have p2 : (transform C).poly (2 : Fin 3) =
+      indicatorPoly (fun b => outPredL C b ∧ outPredR C b) := rfl
+  have w0 : (transform C).sumW (0 : Fin 3) = (1 : Int) := rfl
+  have w1 : (transform C).sumW (1 : Fin 3) = (1 : Int) := rfl
+  have w2 : (transform C).sumW (2 : Fin 3) = (-2 : Int) := rfl
+  have t0 : (transform C).sumT = (1 : Int) := rfl
+  unfold TransformedCircuit.eval FrontierB3bShadow.XorThrThr2.eval
+  rw [Fin.sum_univ_three, p0, p1, p2, w0, w1, w2, t0, eL, eR, eLR]
+  cases hl : C.left.eval x <;> cases hr : C.right.eval x <;>
+    simp [hl, hr]
+
+/-- DISCHARGED: acceptance counts are preserved exactly by
+the transform. -/
+theorem acceptCount_transform {n h : Nat} (C : XorThrThr2 n h) :
+    (transform C).acceptCount = C.acceptCount := by
+  unfold TransformedCircuit.acceptCount XorThrThr2.acceptCount
+  congr 1
+  apply Finset.filter_congr
+  intro x _
+  rw [eval_transform]
+
+/-- DISCHARGED: every POLY_F2 gate of the transform has
+degree at most `Fintype.card (Fin h ⊕ Fin h) = 2h`. This is
+the exact-construction degree bound; the paper's O(1) clause
+is `MissingLemma_Transform32_v2` below, not proved here. -/
+theorem transform_degreeBound {n h : Nat} (C : XorThrThr2 n h)
+    (i : Fin 3) :
+    ((transform C).poly i).DegreeBound
+      (Fintype.card (Fin h ⊕ Fin h)) := by
+  fin_cases i
+  · exact degreeBound_indicatorPoly _
+  · exact degreeBound_indicatorPoly _
+  · exact degreeBound_indicatorPoly _
+
+/-- REFINED MISSING CLAUSE (named Prop statement, NOT proved,
+no instance claimed): the fragment's O(1) content —
+some constant `D` such that every symmetric `XorThrThr2`
+circuit (modelling choice as in mint_01) transforms into the
+shape with acceptance preserved exactly, every POLY_F2 gate
+of degree at most `D`, and every monomial mentioning at most
+`D` distinct hidden indices (formalization of the truncated
+"only O(1) many different 1hotSUM" clause; the index-count
+reading of that tail is UNGROUNDED-MINTING-TARGET). -/
+def MissingLemma_Transform32_v2 : Prop :=
+  ∃ D : Nat, ∀ {n h : Nat} (C : XorThrThr2 n h), SymmetricXor C →
+    ∃ T : TransformedCircuit n (Fin h ⊕ Fin h),
+      (∀ x, T.eval x = C.eval x) ∧
+        ∀ i, (T.poly i).DegreeBound D ∧
+          ∀ s ∈ (T.poly i).mons, (s.image Prod.fst).card ≤ D
+
+/-! ## Stage 3 discharge (mint_02 stage B): Claim611Hyp fields
+
+Dependency order per task: `spec_card` and `spec_sum_identity`
+(mint_01 named fields, exact statements there) are discharged
+here for our definitions; the per-column estimator is exact
+enumeration (`estimateColumn`), so `col_accurate` holds with
+`colErr = 0`. The constructed instance `claim611Hyp_proved`
+therefore DISCHARGES the whole `Claim611Hyp` bundle at the
+accuracy level. No runtime saving is claimed for it: runtime
+lives only in `MintHyp.exponent_saving`, still named (Stage C
+below records why, and the exact missing construction). -/
+
+/-- Assignments in a column are equivalent to assignments on
+`I` (extend by the specification outside `I`). -/
+def columnEquiv {n : Nat} (I : Finset (Fin n)) (z : Fin n → Bool) :
+    (Column n I z) ≃ (I → Bool) where
+  toFun x i := x.1 i.1
+  invFun g := ⟨fun i => if h : i ∈ I then g ⟨i, h⟩ else z i, by
+    rw [mem_column]
+    intro i hi
+    exact dif_neg hi⟩
+  left_inv x := by
+    apply Subtype.ext
+    funext i
+    by_cases hi : i ∈ I
+    · show (if h : i ∈ I then x.1 i else z i) = x.1 i
+      rw [dif_pos hi]
+    · have hx : x.1 i = z i := (mem_column.mp x.2) i hi
+      show (if h : i ∈ I then x.1 i else z i) = x.1 i
+      rw [dif_neg hi]
+      exact hx.symm
+  right_inv g := by
+    funext ⟨i, hi⟩
+    show (if h : i ∈ I then g ⟨i, h⟩ else z i) = g ⟨i, hi⟩
+    rw [dif_pos hi]
+
+/-- DISCHARGED: a column has exactly `2^|I|` elements. -/
+theorem column_card_eq {n : Nat} (I : Finset (Fin n))
+    (z : Fin n → Bool) : (Column n I z).card = 2 ^ I.card := by
+  rw [← Fintype.card_coe (Column n I z),
+    Fintype.card_congr (columnEquiv I z)]
+  simp [Fintype.card_pi, Fintype.card_coe]
+
+/-- DISCHARGED (`Claim611Hyp.spec_card` field): the number of
+specifications is `2^{n-|I|}`. -/
+theorem spec_card_proved {n : Nat} (I : Finset (Fin n)) :
+    (Fintype.card (Spec I) : ℝ) = (2 : ℝ) ^ (n - I.card) := by
+  have hsub : Fintype.card {i // i ∉ I} = n - I.card := by
+    rw [Fintype.card_congr
+      (Equiv.subtypeEquivRight (fun i => Finset.mem_compl.symm)),
+      Fintype.card_coe]
+    simp [Finset.card_compl]
+  have h1 : Fintype.card (Spec I) = 2 ^ (n - I.card) := by
+    simp only [Spec, Fintype.card_pi, Fintype.card_bool,
+      Finset.prod_const, Finset.card_univ, hsub]
+  exact_mod_cast h1
+
+/-- DISCHARGED: accepted counts over all specifications sum
+to the acceptance count (fiberwise partition of the accepted
+assignments by their restriction to `[n]\I`). -/
+theorem sum_columnAcceptCount_spec {n h : Nat}
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) :
+    ∑ w : Spec I, columnAcceptCount C I (extendSpec w) =
+      C.acceptCount := by
+  have hcol : ∀ w : Spec I, Column n I (extendSpec w) =
+      Finset.univ.filter
+        (fun x => (fun i : {i // i ∉ I} => x i.1) = w) := by
+    intro w
+    ext x
+    simp only [mem_column, Finset.mem_filter, Finset.mem_univ,
+      true_and]
+    constructor
+    · intro hx
+      funext ⟨i, hi⟩
+      rw [← extendSpec_apply w hi]
+      exact hx i hi
+    · intro hx i hi
+      have hxi := congrFun hx ⟨i, hi⟩
+      rw [extendSpec_apply w hi]
+      exact hxi
+  have hfib : C.acceptCount =
+      ∑ w : Spec I,
+        ((Finset.univ.filter (fun x => C.eval x = true)).filter
+          (fun x => (fun i : {i // i ∉ I} => x i.1) = w)).card := by
+    unfold XorThrThr2.acceptCount
+    exact Finset.card_eq_sum_card_fiberwise
+      (fun x _ => Finset.mem_univ _)
+  rw [hfib]
+  apply Finset.sum_congr rfl
+  intro w _
+  unfold columnAcceptCount
+  rw [hcol w]
+  congr 1
+  ext x
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  exact ⟨fun hx => ⟨hx.2, hx.1⟩, fun hx => ⟨hx.2, hx.1⟩⟩
+
+/-- DISCHARGED (`Claim611Hyp.spec_sum_identity` field):
+averaging the exact column probabilities over all specs
+recovers the acceptance probability. -/
+theorem spec_sum_identity_proved {n h : Nat}
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) :
+    ∑ w : Spec I, columnAcceptProb C I (extendSpec w) =
+      (2 : ℝ) ^ (n - I.card) * C.acceptProb := by
+  have hI : I.card ≤ n := by
+    have hle := Finset.card_le_univ I
+    simpa using hle
+  have hterm : ∀ w : Spec I,
+      columnAcceptProb C I (extendSpec w) =
+        (columnAcceptCount C I (extendSpec w) : ℝ) /
+          (2 : ℝ) ^ I.card := by
+    intro w
+    unfold columnAcceptProb
+    rw [column_card_eq]
+    simp
+  have hsum : (∑ w : Spec I,
+        columnAcceptProb C I (extendSpec w)) =
+      ∑ w : Spec I, (columnAcceptCount C I (extendSpec w) : ℝ) /
+        (2 : ℝ) ^ I.card :=
+    Finset.sum_congr rfl (fun w _ => hterm w)
+  rw [hsum, ← Finset.sum_div, ← Nat.cast_sum,
+    sum_columnAcceptCount_spec]
+  unfold XorThrThr2.acceptProb
+  have h2n : (2 : ℝ) ^ n =
+      (2 : ℝ) ^ (n - I.card) * (2 : ℝ) ^ I.card := by
+    rw [← pow_add, Nat.sub_add_cancel hI]
+  have hne1 : (2 : ℝ) ^ (n - I.card) ≠ 0 :=
+    pow_ne_zero _ (by norm_num)
+  have hne2 : (2 : ℝ) ^ I.card ≠ 0 :=
+    pow_ne_zero _ (by norm_num)
+  rw [h2n]
+  field_simp
+
+/-- DISCHARGED instance: the whole `Claim611Hyp` bundle,
+with exact-enumeration per-column estimates and `colErr = 0`.
+Accuracy-level discharge only; no runtime saving is in this
+bundle (see `MintHyp.exponent_saving`, Stage C). -/
+noncomputable def claim611Hyp_proved : Claim611Hyp where
+  estCol := fun {n h} (C : XorThrThr2 n h) (I : Finset (Fin n))
+    (w : Spec I) => estimateColumn C I (extendSpec w)
+  colErr := fun _ => 0
+  colErr_tendsto := tendsto_const_nhds
+  colErr_nonneg := fun _ => le_refl 0
+  col_accurate := by
+    intro n h C I B w _
+    simp [estimateColumn]
+  spec_sum_identity := fun {n h} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) => spec_sum_identity_proved C I
+  spec_card := fun {n} (I : Finset (Fin n)) => spec_card_proved I
+
+/-- CONDITIONAL assembly with only `MintHyp` named remaining:
+`capp12OfMint` at the discharged `Claim611Hyp` instance. -/
+noncomputable def capp12OfMintHyp_only (H : MintHyp) :
+    CappThrThr12Hyp :=
+  capp12OfMint H claim611Hyp_proved
+
+/-! ## Stage 3 discharge attack (mint_02 stage C): MintHyp fields
+
+Dependency order: `Claim611Hyp` is discharged (Stage B). For
+`MintHyp`, fields split as follows (recorded in
+`papers/loop_frontierb3b_mint_02.md`):
+- `part`, `partCardBound`, `boundB`, `errBad`, `runtime`:
+  data choices, discharged trivially for any chosen values.
+- `strongPart`, `errBad_tendsto`, `errBad_nonneg`: provable
+  for degenerate choices (e.g. `part = ∅`, `errBad = 0`).
+- `bad_bound`: DISCHARGED for the degenerate partition
+  `I = ∅` (`bad_bound_degenerate` below: every column is a
+  singleton, every gate is constant on it, no bad specs).
+  For every `I` with an element `a ∈ I`, `bad_bound` at any
+  bound function `B n` is FALSE over all `XorThrThr2` circuits
+  (`exists_not_goodColumn_of_mem`: `B+1` copies of the
+  coordinate gate `x_a` are non-constant on every column), so
+  at faithful partition sizes the field genuinely needs the
+  paper's size gate (Thm 4.5 / collection size
+  `O(n^{2.5-ε})`, research_tcb_01 W2), which the minimal
+  datatype does not model. The degenerate discharge is
+  labelled as such; it is not the paper's partition.
+- `exponent_saving`: still NAMED. The discharged estimator
+  (`estimateColumn` enumeration inside `avgEstimate`) has no
+  runtime saving. The exact missing construction is
+  `MissingLemma_PerColumnFastEstimate` below (Thm 5.2
+  multi-output polynomials of degree `n^{1-ε/6}` with
+  randomized agreement `1hotSUM(C(x)) = P_{r,a(z,r)}(C(x))`
+  w.h.p. on good columns; Lemma 5.3 evaluation step at
+  `O(2^{n-n^{ε/50}})`; Claim 6.1.1 hypothesis exponents
+  `ε/100 → ε/200` — none of these exponents is modelled in
+  the parameterized statement). -/
+
+/-- DISCHARGED: no gate is non-constant on a singleton-shape
+column `Column(∅) z` (any two of its elements are equal). -/
+theorem gateConstOnEmptyColumn {n : Nat} (g : ThrGate n)
+    (z : Fin n → Bool) :
+    ¬ GateNonConstOnColumn g (Column n ∅ z) := by
+  rintro ⟨x, hx, y, hy, hxy⟩
+  apply hxy
+  rw [mem_column] at hx hy
+  have hxy' : x = y := funext fun i =>
+    (hx i (Finset.notMem_empty i)).trans
+      (hy i (Finset.notMem_empty i)).symm
+  rw [hxy']
+
+theorem nonConstHiddenCount_empty {n h : Nat}
+    (C : ThrThr2 n h) (z : Fin n → Bool) :
+    nonConstHiddenCount C ∅ z = 0 := by
+  unfold nonConstHiddenCount
+  rw [Finset.filter_false_of_mem
+    (fun j _ => gateConstOnEmptyColumn (C.hidden j) z),
+    Finset.card_empty]
+
+/-- DISCHARGED: at the degenerate partition `I = ∅`, every
+column is good at every bound `B`. -/
+theorem goodColumn_empty {n h : Nat} (C : XorThrThr2 n h)
+    (z : Fin n → Bool) (B : Nat) : GoodColumn C ∅ z B := by
+  show nonConstCount C ∅ z ≤ B
+  unfold nonConstCount
+  rw [nonConstHiddenCount_empty, nonConstHiddenCount_empty]
+  simp
+
+theorem badSpecs_empty_card {n h : Nat} (C : XorThrThr2 n h)
+    (B : Nat) : (badSpecs C ∅ B).card = 0 := by
+  have hempty : Finset.univ.filter
+      (fun w => ¬ GoodSpec C ∅ B w) = ∅ :=
+    Finset.filter_false_of_mem
+      (fun w _ hw => hw (goodColumn_empty C (extendSpec w) B))
+  unfold badSpecs
+  rw [hempty]
+  rfl
+
+/-- DISCHARGED (degenerate instance of `MintHyp.bad_bound`):
+at `I = ∅` there are no bad specs, so the bad-spec bound
+holds with `errBad = 0`. Labelled degenerate: `I = ∅` is not
+the paper's `n^{ε/10}`-sized partition. -/
+theorem bad_bound_degenerate {n h : Nat} (C : XorThrThr2 n h)
+    (B : Nat) :
+    ((badSpecs C ∅ B).card : ℝ) *
+        (2 : ℝ) ^ ((∅ : Finset (Fin n)).card) /
+          (2 : ℝ) ^ n ≤ 0 := by
+  rw [badSpecs_empty_card]
+  simp
+
+/-- Coordinate gate `x ↦ x a` (used for the counterexample). -/
+def coordGate {n : Nat} (a : Fin n) : ThrGate n :=
+  ⟨fun i => if i = a then (1 : Int) else 0, 1⟩
+
+/-- Constant-false gate. -/
+def constFalseGate (n : Nat) : ThrGate n :=
+  ⟨fun _ => 0, 1⟩
+
+theorem eval_coordGate {n : Nat} (a : Fin n) (x : Fin n → Bool) :
+    (coordGate a).eval x = x a := by
+  show decide ((1 : Int) ≤ ∑ i, (if i = a then (1 : Int) else 0) *
+    (if x i then (1 : Int) else 0)) = x a
+  rw [Finset.sum_eq_single a]
+  · cases hx : x a <;> simp [hx]
+  · intro i _ hia
+    simp [hia]
+  · simp
+
+theorem eval_constFalseGate {n : Nat} (x : Fin n → Bool) :
+    (constFalseGate n).eval x = false := by
+  show decide ((1 : Int) ≤ ∑ i, (0 : Int) *
+    (if x i then (1 : Int) else 0)) = false
+  simp
+
+/-- DISCHARGED: the coordinate gate at `a ∈ I` is non-constant
+on every `I`-column (flip coordinate `a` inside the column). -/
+theorem gateNonConst_coordGate {n : Nat} {I : Finset (Fin n)}
+    {a : Fin n} (ha : a ∈ I) (z : Fin n → Bool) :
+    GateNonConstOnColumn (coordGate a) (Column n I z) := by
+  refine ⟨Function.update z a false, ?_,
+    Function.update z a true, ?_, ?_⟩
+  · rw [mem_column]
+    intro i hi
+    have hne : i ≠ a := by
+      rintro rfl
+      exact hi ha
+    simp [Function.update_apply, hne]
+  · rw [mem_column]
+    intro i hi
+    have hne : i ≠ a := by
+      rintro rfl
+      exact hi ha
+    simp [Function.update_apply, hne]
+  · simp [eval_coordGate, Function.update_apply]
+
+theorem not_gateNonConst_constFalse {n : Nat}
+    (S : Finset (Fin n → Bool)) :
+    ¬ GateNonConstOnColumn (constFalseGate n) S := by
+  rintro ⟨x, -, y, -, hxy⟩
+  exact hxy (by simp [eval_constFalseGate])
+
+/-- Left counterexample circuit: `k` copies of the coordinate
+gate `x_a` as hidden gates. -/
+def badLeft {n : Nat} (a : Fin n) (k : Nat) : ThrThr2 n k :=
+  { hidden := fun _ => coordGate a, outW := fun _ => 1, outT := 1 }
+
+/-- Right counterexample circuit: constant-false hidden gates. -/
+def badRight (n k : Nat) : ThrThr2 n k :=
+  { hidden := fun _ => constFalseGate n, outW := fun _ => 1,
+    outT := 1 }
+
+theorem nonConstHiddenCount_badLeft {n : Nat}
+    {I : Finset (Fin n)} {a : Fin n} (ha : a ∈ I) (k : Nat)
+    (z : Fin n → Bool) :
+    nonConstHiddenCount (badLeft a k) I z = k := by
+  unfold nonConstHiddenCount badLeft
+  rw [Finset.filter_true_of_mem (fun j _ =>
+    gateNonConst_coordGate ha z)]
+  simp
+
+theorem nonConstHiddenCount_badRight {n : Nat}
+    (I : Finset (Fin n)) (k : Nat) (z : Fin n → Bool) :
+    nonConstHiddenCount (badRight n k) I z = 0 := by
+  unfold nonConstHiddenCount badRight
+  rw [Finset.filter_false_of_mem
+    (fun j _ => not_gateNonConst_constFalse _),
+    Finset.card_empty]
+
+/-- DISCHARGED (impossibility at faithful partitions):
+whenever `a ∈ I`, for every bound `B` there is a circuit
+(`B+1` copies of `x_a`) with NO good column at bound `B`.
+Hence `MintHyp.bad_bound` with error tending to `0` cannot
+hold over all circuits at any `|I| ≥ 1` partition choice;
+the paper's size restriction is load-bearing and is not
+modelled by the minimal datatype. -/
+theorem exists_not_goodColumn_of_mem {n : Nat}
+    {I : Finset (Fin n)} {a : Fin n} (ha : a ∈ I) (B : Nat) :
+    ∃ C : XorThrThr2 n (B + 1), ∀ z, ¬ GoodColumn C I z B := by
+  refine ⟨⟨badLeft a (B + 1), badRight n (B + 1)⟩, ?_⟩
+  intro z hgood
+  have hcnt : nonConstCount
+      ⟨badLeft a (B + 1), badRight n (B + 1)⟩ I z = B + 1 := by
+    show nonConstHiddenCount (badLeft a (B + 1)) I z +
+      nonConstHiddenCount (badRight n (B + 1)) I z = B + 1
+    rw [nonConstHiddenCount_badLeft ha,
+      nonConstHiddenCount_badRight]
+  have hle : nonConstCount
+      ⟨badLeft a (B + 1), badRight n (B + 1)⟩ I z ≤ B := hgood
+  rw [hcnt] at hle
+  omega
+
+/-- MISSING CONSTRUCTION (named Prop statement, NOT proved,
+no instance claimed) — the exact step `exponent_saving`
+needs: a per-column estimator accurate on good columns whose
+runtime has the Thm 1.2 saving shape. Fragment basis:
+Thm 5.2 (multi-output polynomials of degree `n^{1-ε/6}` with
+`1hotSUM(C(x)) = P_{r,a(z,r)}(C(x))` with probability
+`≥ 1 - 2^{-n^{ε/500}}` on good columns), Lemma 5.3
+(evaluation at `O(2^{n-n^{ε/50}})`), Claim 6.1.1 hypothesis
+(`O(2^{n-n^{ε/100}})` per column, error `1/n^{ω(1)}`).
+Formalizing the randomized multi-output polynomial
+evaluation (including the choice `a(z,r)`) is part of this
+missing construction; exponents are parameterized in the
+`ε < δ` shape of `exponent_saving`, not modelled exactly.
+Our discharged `estimateColumn` does NOT satisfy the runtime
+clause (it enumerates the column). -/
+def MissingLemma_PerColumnFastEstimate : Prop :=
+  ∃ (estCol : ∀ {n h : Nat}, XorThrThr2 n h →
+      (I : Finset (Fin n)) → Spec I → ℝ)
+    (colErr : Nat → ℝ) (colRuntime : Nat → Nat),
+    Tendsto colErr atTop (nhds 0) ∧
+    (∀ {n h : Nat} (C : XorThrThr2 n h) (I : Finset (Fin n))
+      (B : Nat) (w : Spec I), GoodSpec C I B w →
+      |estCol C I w - columnAcceptProb C I (extendSpec w)| ≤
+        colErr n) ∧
+    ∀ ε : ℝ, 0 < ε → ε < 1 →
+      ∃ (δ c₀ : ℝ) (M : Nat), ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+        ∀ n, (colRuntime n : ℝ) ≤
+          M * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M
+
+/-! ## Stage 4 (mint_03): size gate and exact bad_bound dichotomy
+
+Fragment basis for a gate-count size measure (SEARCH-TEXT-OPENED):
+- Cor 6.2 (frontierb3b_01): "ENP does not have THR ◦ THR circuits
+  with ≤ O(n2.5−ε) gates".
+- Thm 5.2 (research_tcb_01 W2): "a collection of m =
+  O(n^{2.5-eps}) linear threshold gates".
+- Thm 6.1 head: "⊕2 ◦THRO(n2.5−2ε) ◦THR".
+Minimal size measure (UNGROUNDED-MINTING-TARGET beyond gate
+count: wire count and weight bit-length are not modelled,
+research_tcb_01 residue G6): `sizeOf C = 2h+2` (h hidden gates
++ 1 output gate per side), and for the transformed shape
+`|κ| + 4` (THR gates + 3 POLY_F2 gates + 1 SUM gate).
+
+DISCHARGED here: the exact threshold deciding `bad_bound`
+over size-gated circuits at a FIXED partition `I` (any `I`):
+with `hmax = (S-2)/2`, either every size-≤`S` circuit is good
+on every column at bound `B` (when `2·hmax ≤ B`), or some
+size-≤`S` circuit is bad on EVERY column at bound `B` (when
+`B < 2·hmax`, witness: `hmax` copies of the coordinate gate
+`x_a`, `a ∈ I`, on both sides). Consequence recorded for
+Stage C: at paper parameter shapes (`S ~ n^{2.5}`, `B ~
+n^{2-ε/2}`, so `S ≫ B`) the second horn applies — a
+`C`-independent partition cannot make most columns good for
+all gated circuits; the paper's Thm 4.5 partition depends on
+the circuit/collection. `MintHyp.part` is `C`-independent by
+its banked shape, so its `bad_bound` field at faithful
+partitions is a genuine named residue (gate + `C`-dependent
+partition), not a missing proof. -/
+
+/-- Gate-count size of an `XorThrThr2` circuit (minimal
+measure; see section doc). -/
+def sizeOf {n h : Nat} (_C : XorThrThr2 n h) : Nat := 2 * h + 2
+
+/-- Gate-count size of a transformed circuit: THR gates plus
+the 4 upper gates (3 POLY_F2 + 1 SUM). -/
+def TransformedCircuit.sizeOf {n : Nat} {κ : Type*} [Fintype κ]
+    (T : TransformedCircuit n κ) : Nat :=
+  Fintype.card κ + 4
+
+/-- DISCHARGED: the transform's size is the original size
+plus the 2 extra upper gates (3 POLY_F2 + SUM vs 2 outputs). -/
+theorem sizeOf_transform {n h : Nat} (C : XorThrThr2 n h) :
+    (transform C).sizeOf = sizeOf C + 2 := by
+  unfold TransformedCircuit.sizeOf sizeOf
+  rw [Fintype.card_sum, Fintype.card_fin]
+  ring
+
+theorem nonConstHiddenCount_le {n h : Nat} (C : ThrThr2 n h)
+    (I : Finset (Fin n)) (z : Fin n → Bool) :
+    nonConstHiddenCount C I z ≤ h := by
+  unfold nonConstHiddenCount
+  refine (Finset.card_filter_le _ _).trans_eq ?_
+  simp
+
+/-- DISCHARGED: if `2h ≤ B` every column is good (both sides
+contribute at most `h` non-constant hidden gates). -/
+theorem goodColumn_of_two_h_le {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (z : Fin n → Bool) {B : Nat}
+    (hB : 2 * h ≤ B) : GoodColumn C I z B := by
+  show nonConstCount C I z ≤ B
+  unfold nonConstCount
+  have h1 := nonConstHiddenCount_le C.left I z
+  have h2 := nonConstHiddenCount_le C.right I z
+  omega
+
+theorem badSpecs_eq_empty_of_two_h_le {n h : Nat}
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) {B : Nat}
+    (hB : 2 * h ≤ B) : badSpecs C I B = ∅ := by
+  have hempty : Finset.univ.filter
+      (fun w => ¬ GoodSpec C I B w) = ∅ :=
+    Finset.filter_false_of_mem
+      (fun w _ hw => hw (goodColumn_of_two_h_le C I
+        (extendSpec w) hB))
+  unfold badSpecs
+  exact hempty
+
+/-- DISCHARGED (counterexample within the gate): `h0` copies
+of `x_a` on BOTH sides have size `2h0+2` and are bad on every
+column at bound `B` whenever `B < 2h0`. -/
+theorem exists_not_goodColumn_gated {n : Nat}
+    {I : Finset (Fin n)} {a : Fin n} (ha : a ∈ I)
+    {S B h0 : Nat} (hsize : 2 * h0 + 2 ≤ S) (hB : B < 2 * h0) :
+    ∃ C : XorThrThr2 n h0, sizeOf C ≤ S ∧
+      ∀ z, ¬ GoodColumn C I z B := by
+  refine ⟨⟨badLeft a h0, badLeft a h0⟩, ?_, ?_⟩
+  · show 2 * h0 + 2 ≤ S
+    exact hsize
+  · intro z hgood
+    have hcnt : nonConstCount
+        ⟨badLeft a h0, badLeft a h0⟩ I z = 2 * h0 := by
+      show nonConstHiddenCount (badLeft a h0) I z +
+        nonConstHiddenCount (badLeft a h0) I z = 2 * h0
+      rw [nonConstHiddenCount_badLeft ha]
+      ring
+    have hle : nonConstCount
+        ⟨badLeft a h0, badLeft a h0⟩ I z ≤ B := hgood
+    rw [hcnt] at hle
+    omega
+
+/-- DISCHARGED (exact size-gate dichotomy at a fixed
+partition): with `hmax = (S-2)/2`, `2·hmax ≤ B` iff every
+size-≤`S` circuit is good everywhere at bound `B`; otherwise
+some size-≤`S` circuit is bad everywhere. The threshold is
+exact: gate threshold `S` vs bound `B` decides via
+`2·((S-2)/2)` vs `B`. -/
+theorem sizeGate_dichotomy {n : Nat} {I : Finset (Fin n)}
+    {a : Fin n} (ha : a ∈ I) (S B : Nat) :
+    (2 * ((S - 2) / 2) ≤ B →
+      ∀ {h : Nat} (C : XorThrThr2 n h), sizeOf C ≤ S →
+        ∀ z, GoodColumn C I z B) ∧
+    (B < 2 * ((S - 2) / 2) →
+      ∃ C : XorThrThr2 n ((S - 2) / 2), sizeOf C ≤ S ∧
+        ∀ z, ¬ GoodColumn C I z B) := by
+  constructor
+  · intro hrel h C hsize z
+    apply goodColumn_of_two_h_le
+    have hh : h ≤ (S - 2) / 2 := by
+      have hs : 2 * h + 2 ≤ S := hsize
+      omega
+    omega
+  · intro hB
+    exact exists_not_goodColumn_gated ha (by omega) hB
+
+/-- DISCHARGED: a circuit bad on every column has all specs
+bad, so its bad fraction is `1` (the second dichotomy horn
+refutes any `bad_bound` with `errBad < 1` at that gate). -/
+theorem badSpecs_card_eq_full_of_not_good {n h : Nat}
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) (B : Nat)
+    (hbad : ∀ z, ¬ GoodColumn C I z B) :
+    (badSpecs C I B).card = Fintype.card (Spec I) := by
+  unfold badSpecs
+  rw [Finset.filter_true_of_mem (fun w _ => hbad (extendSpec w)),
+    Finset.card_univ]
+
+/-- DISCHARGED (size-gated `bad_bound`, restated): under the
+gate relation `2·((S-2)/2) ≤ B`, every size-≤`S` circuit has
+no bad specs, so the `MintHyp.bad_bound` inequality holds
+with that `errBad`. Outside the relation the bound is false
+in general (dichotomy, second horn). -/
+theorem bad_bound_gated {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (B S : Nat) (errBad : ℝ)
+    (hsize : sizeOf C ≤ S) (hrel : 2 * ((S - 2) / 2) ≤ B)
+    (herr : 0 ≤ errBad) :
+    ((badSpecs C I B).card : ℝ) * (2 : ℝ) ^ I.card /
+      (2 : ℝ) ^ n ≤ errBad := by
+  have hh : h ≤ (S - 2) / 2 := by
+    have hs : 2 * h + 2 ≤ S := hsize
+    omega
+  have hempty : badSpecs C I B = ∅ :=
+    badSpecs_eq_empty_of_two_h_le C I (by omega)
+  rw [hempty]
+  simp only [Finset.card_empty, Nat.cast_zero, zero_mul, zero_div]
+  exact herr
+
+/-! ## Stage 5 (mint_03): fast per-column estimate, conditional saving
+
+Procedure (DISCHARGED as a function): `fastColumnEstimate`
+evaluates the transformed circuit (its POLY_F2 layer over
+one-hot hidden bits, `transformOpCount` below) on every
+assignment of the column and averages — the Thm 5.2-style
+multi-output evaluation shape, with our exact indicator
+polys in place of the paper's randomized degree-
+`n^{1-ε/6}` polys. DISCHARGED: `fastColumnEstimate_eq`
+(it equals `columnAcceptProb` exactly, via
+`eval_transform`), `transformOpCount_le` (our polys cost at
+most `3 · 2^{2h} · (2h+1)` operations in the monomial-count
+measure below — exponential in `h`, NOT the paper's bound).
+
+Runtime saving is conditional on the NAMED analytic fields
+of `FastEstimateHyp` (each verbatim in its doc):
+`opCount_bound` (per-output poly evaluation cost, paper
+shape from Thm 5.2) and `lemma53_saving` (total runtime in
+`exponent_saving` shape, from Lemma 5.3's total bound over
+all columns via shared evaluation — the sharing mechanism
+is not formalized; naive accounting from the DISCHARGED
+counts `spec_card_proved` × `column_card_eq` gives
+`2^n · opCount`, no saving). `exponent_saving_of_fast` and
+`capp12_of_fast` are the conditional compositions: with
+`FastEstimateHyp` assumed, `exponent_saving` is discharged
+and `CappThrThr12Hyp` assembled (MintHyp at the degenerate
+partition `∅`, where `bad_bound` is discharged per mint_02;
+faithful `C`-dependent partitions are outside the banked
+`MintHyp.part` shape — see `sizeGate_dichotomy`). -/
+
+/-- Operation count of a monomial-list gate in the naive
+measure: one unit per variable occurrence plus one per
+monomial. -/
+def polyOpCount {ι : Type*} (G : PolyF2Gate ι) : Nat :=
+  ∑ s ∈ G.mons, (s.card + 1)
+
+/-- Total operation count of the transform's POLY_F2 layer. -/
+def transformOpCount {n h : Nat} (C : XorThrThr2 n h) : Nat :=
+  ∑ i, polyOpCount ((transform C).poly i)
+
+/-- DISCHARGED: an indicator polynomial over `κ` costs at
+most `2^|κ| · (|κ|+1)` (at most all assignments as monomials,
+each of size at most `|κ|`). -/
+theorem polyOpCount_indicatorPoly_le {κ : Type*} [Fintype κ]
+    [DecidableEq κ] (P : (κ → Bool) → Prop) [DecidablePred P] :
+    polyOpCount (indicatorPoly P) ≤
+      2 ^ (Fintype.card κ) * (Fintype.card κ + 1) := by
+  have hmem : ∀ s ∈ (indicatorPoly P).mons,
+      s.card + 1 ≤ Fintype.card κ + 1 := by
+    intro s hs
+    obtain ⟨a, _, rfl⟩ := Finset.mem_image.mp hs
+    have hle : (monomialOf a).card ≤ Fintype.card κ :=
+      Finset.card_image_le.trans_eq Finset.card_univ
+    omega
+  have hcard : (indicatorPoly P).mons.card ≤
+      2 ^ (Fintype.card κ) := by
+    show ((Finset.univ.filter P).image monomialOf).card ≤ _
+    refine (Finset.card_image_le.trans
+      (Finset.card_filter_le _ _)).trans_eq ?_
+    simp [Fintype.card_pi]
+  unfold polyOpCount
+  calc (∑ s ∈ (indicatorPoly P).mons, (s.card + 1))
+      ≤ ∑ _s ∈ (indicatorPoly P).mons, (Fintype.card κ + 1) :=
+        Finset.sum_le_sum hmem
+    _ = (indicatorPoly P).mons.card * (Fintype.card κ + 1) := by
+        simp only [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
+    _ ≤ 2 ^ (Fintype.card κ) * (Fintype.card κ + 1) := by
+        apply Nat.mul_le_mul_right
+        exact hcard
+
+/-- DISCHARGED: the transform's total poly operation count
+is at most `3 · 2^{2h} · (2h+1)` in the naive measure. -/
+theorem transformOpCount_le {n h : Nat} (C : XorThrThr2 n h) :
+    transformOpCount C ≤ 3 * (2 ^ (2 * h) * (2 * h + 1)) := by
+  have hc : Fintype.card (Fin h ⊕ Fin h) = 2 * h := by
+    simp [Fintype.card_sum, two_mul]
+  have hgate : ∀ i : Fin 3,
+      polyOpCount ((transform C).poly i) ≤
+        2 ^ (2 * h) * (2 * h + 1) := by
+    intro i
+    fin_cases i
+    · have hle := polyOpCount_indicatorPoly_le
+        (κ := Fin h ⊕ Fin h) (outPredL C)
+      rwa [hc] at hle
+    · have hle := polyOpCount_indicatorPoly_le
+        (κ := Fin h ⊕ Fin h) (outPredR C)
+      rwa [hc] at hle
+    · have hle := polyOpCount_indicatorPoly_le
+        (κ := Fin h ⊕ Fin h)
+        (fun b => outPredL C b ∧ outPredR C b)
+      rwa [hc] at hle
+  unfold transformOpCount
+  refine (Finset.sum_le_card_nsmul _ _
+    (2 ^ (2 * h) * (2 * h + 1)) (fun i _ => hgate i)).trans_eq ?_
+  simp [nsmul_eq_mul]
+
+/-- The fast per-column estimate procedure: evaluate the
+transformed circuit (multi-output POLY_F2 layer over one-hot
+hidden bits) on every assignment of the column and average. -/
+noncomputable def fastColumnEstimate {n h : Nat}
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) (w : Spec I) : ℝ :=
+  (((Column n I (extendSpec w)).filter
+    (fun x => (transform C).eval x = true)).card : ℝ) /
+      ((Column n I (extendSpec w)).card : ℝ)
+
+/-- DISCHARGED: the procedure is exact against the column
+acceptance probability (by `eval_transform`). Accuracy is
+not the issue; runtime is the named part below. -/
+theorem fastColumnEstimate_eq {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (w : Spec I) :
+    fastColumnEstimate C I w =
+      columnAcceptProb C I (extendSpec w) := by
+  have hfilter : (Column n I (extendSpec w)).filter
+        (fun x => (transform C).eval x = true) =
+      (Column n I (extendSpec w)).filter
+        (fun x => C.eval x = true) := by
+    apply Finset.filter_congr
+    intro x _
+    rw [eval_transform]
+  unfold fastColumnEstimate columnAcceptProb columnAcceptCount
+  rw [hfilter]
+
+/-- NAMED analytic bundle for the runtime side (accuracy of
+`fastColumnEstimate` is discharged above). Fields verbatim:
+- `runtime`, `opBound`, `sizeBound`: data choices (declared
+  step count of the fast procedure; per-output poly
+  evaluation cost bound; size gate `S(n)` shape).
+- `opCount_bound`: NAMED analytic hypothesis — for
+  size-gated circuits (`sizeOf C ≤ sizeBound n`), the poly
+  evaluation cost is at most `opBound n` (paper shape:
+  Thm 5.2's `m+1` outputs of degree `n^{1-ε/6}`; our exact
+  polys satisfy only the exponential
+  `transformOpCount_le`, discharged separately).
+- `lemma53_saving`: NAMED analytic hypothesis — the total
+  runtime (over all columns, shared evaluation) has the
+  `2^{n-c₀·n^δ}` saving form per `ε ∈ (0,1)` (Lemma 5.3
+  total bound `O(2^{n-n^{ε/50}})`; Claim 6.1.1 exponent
+  `ε/100`). The shared-evaluation mechanism is not
+  formalized; naive accounting from the discharged counts
+  (`spec_card_proved`, `column_card_eq`) is `2^n · opCount`.
+No field is inhabited here. -/
+structure FastEstimateHyp where
+  runtime : Nat → Nat
+  opBound : Nat → Nat
+  sizeBound : Nat → Nat
+  opCount_bound : ∀ {n h : Nat} (C : XorThrThr2 n h),
+    sizeOf C ≤ sizeBound n → transformOpCount C ≤ opBound n
+  lemma53_saving : ∀ ε : ℝ, 0 < ε → ε < 1 →
+    ∃ (δ c₀ : ℝ) (M : Nat), ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+      ∀ n, (runtime n : ℝ) ≤
+        M * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M
+
+/-- CONDITIONAL: `exponent_saving` for the fast runtime,
+from the named `lemma53_saving` field only. -/
+theorem exponent_saving_of_fast (H : FastEstimateHyp) :
+    ∀ ε : ℝ, 0 < ε → ε < 1 →
+      ∃ (δ c₀ : ℝ) (M : Nat), ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+        ∀ n, (H.runtime n : ℝ) ≤
+          M * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M :=
+  H.lemma53_saving
+
+/-- CONDITIONAL assembly (degenerate partition): a `MintHyp`
+instance from `FastEstimateHyp`, with `part = ∅` (where
+`bad_bound` is discharged, mint_02 `bad_bound_degenerate`;
+`errBad = 0`). -/
+noncomputable def mintHypOfFast (H : FastEstimateHyp) :
+    MintHyp where
+  part := fun _ => ∅
+  partCardBound := fun _ => 0
+  boundB := fun _ => 0
+  errBad := fun _ => 0
+  runtime := H.runtime
+  strongPart := fun n => ⟨by simp, by simp⟩
+  errBad_tendsto := tendsto_const_nhds
+  errBad_nonneg := fun _ => le_refl 0
+  bad_bound := by
+    intro n h C
+    simp [badSpecs_empty_card]
+  exponent_saving := H.lemma53_saving
+
+/-- CONDITIONAL (mint_03 composition): `CappThrThr12Hyp`
+from the named `FastEstimateHyp` analytic fields only —
+accuracy via the discharged `claim611Hyp_proved`, runtime
+saving via `lemma53_saving`. No unconditional fast CAPP
+claim: `lemma53_saving` and `opCount_bound` are unproved. -/
+noncomputable def capp12_of_fast (H : FastEstimateHyp) :
+    CappThrThr12Hyp :=
+  capp12OfMintHyp_only (mintHypOfFast H)
+
+/-! ## Stage 6 (mint_04): C-dependent partition by averaging
+
+Fragment basis: Thm 4.5 (loop_frontierb3b_01 hourly addendum):
+"Using Theorem 4.5, in 2^{n/2+o(n)} time, we can find a
+partition I in ([n] choose n^{eps/10}) such that at least ..."
+(truncated; the "at least" clause — presumably a fraction of
+good columns — is NOT in the opened fragment, and the
+partition-finding runtime is a separate named residue, not
+modelled here). What is DISCHARGED here is the counting/
+averaging kernel: for every circuit `C`, bound `B`, and
+`0 < k ≤ n`, some `I` with `|I| = k` has bad-column count
+bounded by the explicit sensitivity average below
+(`exists_good_partition`). The sensitivity is intrinsic:
+`PivotalPairs g` = adjacent assignment pairs `(x, i)` where
+flipping coordinate `i` changes `g`. Key step
+(`exists_pivotal_pair_of_nonconst`, DISCHARGED): if a gate is
+non-constant on a column, some adjacent pivotal pair lies in
+the column (walk a Hamming path inside the column). Double
+counting over `(I, z)` with `|I| = k` then bounds the average
+bad count by `(n-1).choose (k-1) · 2^k · sensTotal / (B+1)`
+in the form stated in `sum_badFull_mul_le`. Honest scope
+(recorded in mint_04 loop file): this union-bound-over-pairs
+counting loses a factor `2^k` against the true probability
+that a column is bad, so at paper parameters
+(`k ~ n^{ε/10}`, gated size `S`, bound `B`) the resulting
+fraction bound is vacuous without a sensitivity input
+(`sens_bound`, named in Stage 3) — Thm 4.5's own argument
+(2^{n/2+o(n)} search) is not in the opened fragments and is
+not reproduced. The `C`-dependent choice itself (existence
+per circuit, via `Classical.choose` in Stage 3) is the
+discharged content. -/
+
+/-- Adjacent pivotal pairs of a gate: pairs `(x, i)` where
+flipping coordinate `i` changes the gate value. -/
+def PivotalPairs {n : Nat} (g : ThrGate n) :
+    Finset ((Fin n → Bool) × Fin n) :=
+  (Finset.univ ×ˢ Finset.univ).filter
+    (fun p => g.eval p.1 ≠
+      g.eval (Function.update p.1 p.2 (!p.1 p.2)))
+
+/-- Sensitivity count of a gate: number of adjacent pivotal
+pairs. -/
+def sensCount {n : Nat} (g : ThrGate n) : Nat :=
+  (PivotalPairs g).card
+
+/-- Total sensitivity of an `XorThrThr2` circuit (both hidden
+layers). -/
+def sensTotal {n h : Nat} (C : XorThrThr2 n h) : Nat :=
+  (∑ j, sensCount (C.left.hidden j)) +
+    (∑ j, sensCount (C.right.hidden j))
+
+/-- Bad-column count for full specifications `z` (each bad
+spec contributes `2^|I|` full specifications). -/
+def badFullCount {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (B : Nat) : Nat :=
+  (Finset.univ.filter (fun z => ¬ GoodColumn C I z B)).card
+
+theorem exists_pivotal_pair_aux {n : Nat} (g : ThrGate n)
+    (I : Finset (Fin n)) (z : Fin n → Bool) :
+    ∀ d : Nat, ∀ x y : Fin n → Bool,
+      (Finset.univ.filter (fun i => x i ≠ y i)).card = d →
+      x ∈ Column n I z → y ∈ Column n I z →
+      g.eval x ≠ g.eval y →
+      ∃ u, u ∈ Column n I z ∧ ∃ i ∈ I,
+        g.eval u ≠ g.eval (Function.update u i (!u i)) := by
+  intro d
+  induction d using Nat.strong_induction_on with
+  | _ d IH =>
+    intro x y hd hx hy hne
+    by_cases hd0 : d = 0
+    · subst hd0
+      exfalso
+      apply hne
+      have hempty : Finset.univ.filter (fun i => x i ≠ y i) = ∅ :=
+        Finset.card_eq_zero.mp hd
+      have hxy : x = y := by
+        funext i
+        by_contra hii
+        have : i ∈ Finset.univ.filter (fun i => x i ≠ y i) := by
+          simp [hii]
+        rw [hempty] at this
+        exact (Finset.notMem_empty i) this
+      rw [hxy]
+    · have hpos : 0 < (Finset.univ.filter
+          (fun i => x i ≠ y i)).card := by omega
+      obtain ⟨i0, hi0⟩ := Finset.card_pos.mp hpos
+      rw [Finset.mem_filter] at hi0
+      have hi0I : i0 ∈ I := by
+        by_contra hi0I
+        exact hi0.2 ((mem_column.mp hx i0 hi0I).trans
+          (mem_column.mp hy i0 hi0I).symm)
+      set u := Function.update x i0 (y i0) with hu
+      have humem : u ∈ Column n I z := by
+        rw [mem_column]
+        intro i hi
+        have hne_i : i ≠ i0 := by
+          rintro rfl
+          exact hi hi0I
+        show Function.update x i0 (y i0) i = z i
+        rw [Function.update_apply, if_neg hne_i]
+        exact (mem_column.mp hx) i hi
+      have hd' : (Finset.univ.filter
+          (fun i => u i ≠ y i)).card = d - 1 := by
+        have hset : Finset.univ.filter (fun i => u i ≠ y i) =
+            (Finset.univ.filter (fun i => x i ≠ y i)).erase i0 := by
+          ext i
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+            Finset.mem_erase]
+          constructor
+          · intro h
+            by_cases hii : i = i0
+            · subst hii
+              simp [hu, Function.update_apply] at h
+            · refine ⟨hii, ?_⟩
+              have hui : u i = x i := by
+                show Function.update x i0 (y i0) i = x i
+                rw [Function.update_apply, if_neg hii]
+              rwa [hui] at h
+          · rintro ⟨hii, hxy⟩
+            show u i ≠ y i
+            have hui : u i = x i := by
+              show Function.update x i0 (y i0) i = x i
+              rw [Function.update_apply, if_neg hii]
+            rwa [hui]
+        rw [hset, Finset.card_erase_of_mem (by
+          rw [Finset.mem_filter]
+          exact ⟨Finset.mem_univ i0, hi0.2⟩), hd]
+      by_cases h1 : g.eval u ≠ g.eval x
+      · refine ⟨x, hx, i0, hi0I, ?_⟩
+        have hupd : Function.update x i0 (!x i0) = u := by
+          show Function.update x i0 (!x i0) =
+            Function.update x i0 (y i0)
+          congr 1
+          cases hx0 : x i0 <;> cases hy0 : y i0 <;> simp_all
+        rw [hupd]
+        exact Ne.symm h1
+      · push_neg at h1
+        exact IH (d - 1) (by omega) u y hd' humem hy
+          (by rw [h1]; exact hne)
+
+/-- DISCHARGED: a gate non-constant on a column has an
+adjacent pivotal pair inside the column (Hamming path). -/
+theorem exists_pivotal_pair_of_nonconst {n : Nat}
+    (g : ThrGate n) {I : Finset (Fin n)} {z x y : Fin n → Bool}
+    (hx : x ∈ Column n I z) (hy : y ∈ Column n I z)
+    (hne : g.eval x ≠ g.eval y) :
+    ∃ u, u ∈ Column n I z ∧ ∃ i ∈ I,
+      g.eval u ≠ g.eval (Function.update u i (!u i)) :=
+  exists_pivotal_pair_aux g I z _ x y rfl hx hy hne
+
+theorem card_powersetCard_mem {n : Nat} (i : Fin n) {k : Nat}
+    (hk : 0 < k) :
+    ((Finset.powersetCard k Finset.univ).filter
+      (fun I => i ∈ I)).card = (n - 1).choose (k - 1) := by
+  have hbij : ((Finset.powersetCard k Finset.univ).filter
+        (fun I => i ∈ I)).card =
+      ((Finset.univ.erase i).powersetCard (k - 1)).card := by
+    apply Finset.card_bij (fun I _ => I.erase i)
+    · intro I hI
+      simp only [Finset.mem_filter, Finset.mem_powersetCard]
+        at hI ⊢
+      refine ⟨Finset.erase_subset_erase i hI.1.1, ?_⟩
+      rw [Finset.card_erase_of_mem hI.2, hI.1.2]
+    · intro I hI J hJ h
+      simp only [Finset.mem_filter, Finset.mem_powersetCard,
+        Finset.subset_univ, true_and] at hI hJ
+      have hcong := congrArg (insert i) h
+      rwa [Finset.insert_erase hI.2, Finset.insert_erase hJ.2]
+        at hcong
+    · intro J hJ
+      have hiJ : i ∉ J := fun hiJ =>
+        (Finset.mem_erase.mp
+          ((Finset.mem_powersetCard.mp hJ).1 hiJ)).1 rfl
+      refine ⟨insert i J, ?_, Finset.erase_insert hiJ⟩
+      rw [Finset.mem_filter, Finset.mem_powersetCard]
+      refine ⟨⟨Finset.subset_univ _, ?_⟩,
+        Finset.mem_insert_self i J⟩
+      rw [Finset.card_insert_of_notMem hiJ,
+        (Finset.mem_powersetCard.mp hJ).2]
+      omega
+  rw [hbij, Finset.card_powersetCard,
+    Finset.card_erase_of_mem (Finset.mem_univ i),
+    Finset.card_univ, Fintype.card_fin]
+
+/-- DISCHARGED: number of pairs `(I, z)` with `|I| = k`,
+`i ∈ I`, and `z` agreeing with `u` outside `I`. -/
+theorem sum_powersetCard_pair {n : Nat} (u : Fin n → Bool)
+    (i : Fin n) {k : Nat} (hk : 0 < k) :
+    (∑ I ∈ Finset.powersetCard k Finset.univ,
+      ∑ z : Fin n → Bool,
+        (if i ∈ I ∧ (∀ j ∉ I, z j = u j) then (1 : Nat)
+          else 0)) = (n - 1).choose (k - 1) * 2 ^ k := by
+  have hinner : ∀ I ∈ Finset.powersetCard k Finset.univ,
+      (∑ z : Fin n → Bool,
+        (if i ∈ I ∧ (∀ j ∉ I, z j = u j) then (1 : Nat)
+          else 0)) = if i ∈ I then 2 ^ k else 0 := by
+    intro I hI
+    by_cases hi : i ∈ I
+    · rw [if_pos hi, ← Finset.card_filter]
+      have hset : Finset.univ.filter
+          (fun z => i ∈ I ∧ ∀ j ∉ I, z j = u j) =
+          Column n I u := by
+        ext z
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+          mem_column]
+        exact ⟨fun h => h.2, fun h => ⟨hi, h⟩⟩
+      rw [hset, column_card_eq,
+        (Finset.mem_powersetCard.mp hI).2]
+    · rw [if_neg hi]
+      exact Finset.sum_eq_zero (fun z _ =>
+        if_neg (fun h => hi h.1))
+  rw [Finset.sum_congr rfl hinner, ← Finset.sum_filter,
+    Finset.sum_const, card_powersetCard_mem i hk]
+  simp only [nsmul_eq_mul, Nat.cast_id]
+
+/-- DISCHARGED (per-gate double count): summed over all
+`|I| = k` partitions and specifications `z`, the number of
+columns where `g` is non-constant is at most
+`sensCount g · (n-1).choose (k-1) · 2^k` (union bound over
+adjacent pivotal pairs in the column). -/
+theorem sum_ind_nonconst_le {n : Nat} (g : ThrGate n)
+    {k : Nat} (hk : 0 < k) :
+    (∑ I ∈ Finset.powersetCard k Finset.univ,
+      ∑ z : Fin n → Bool,
+        (if GateNonConstOnColumn g (Column n I z)
+          then (1 : Nat) else 0)) ≤
+      sensCount g * ((n - 1).choose (k - 1) * 2 ^ k) := by
+  have hpoint : ∀ (I : Finset (Fin n)) (z : Fin n → Bool),
+      (if GateNonConstOnColumn g (Column n I z)
+        then (1 : Nat) else 0) ≤
+      ∑ p ∈ PivotalPairs g,
+        (if p.2 ∈ I ∧ (∀ j ∉ I, z j = p.1 j)
+          then (1 : Nat) else 0) := by
+    intro I z
+    by_cases hnc : GateNonConstOnColumn g (Column n I z)
+    · rw [if_pos hnc]
+      obtain ⟨x, hx, y, hy, hne⟩ := hnc
+      obtain ⟨u, hu, i, hiI, hpiv⟩ :=
+        exists_pivotal_pair_of_nonconst g hx hy hne
+      have hmem : (u, i) ∈ PivotalPairs g := by
+        simp only [PivotalPairs, Finset.mem_filter,
+          Finset.mem_product, Finset.mem_univ, true_and]
+        exact hpiv
+      have hind : (if i ∈ I ∧ (∀ j ∉ I, z j = u j)
+          then (1 : Nat) else 0) = 1 :=
+        if_pos ⟨hiI, fun j hj =>
+          ((mem_column.mp hu) j hj).symm⟩
+      calc (1 : Nat) = (if i ∈ I ∧ (∀ j ∉ I, z j = u j)
+              then (1 : Nat) else 0) := hind.symm
+        _ ≤ ∑ p ∈ PivotalPairs g,
+              (if p.2 ∈ I ∧ (∀ j ∉ I, z j = p.1 j)
+                then (1 : Nat) else 0) :=
+            Finset.single_le_sum
+              (f := fun p => if p.2 ∈ I ∧
+                (∀ j ∉ I, z j = p.1 j) then (1 : Nat) else 0)
+              (fun _ _ => Nat.zero_le _) hmem
+    · rw [if_neg hnc]
+      exact Nat.zero_le _
+  calc (∑ I ∈ Finset.powersetCard k Finset.univ,
+        ∑ z : Fin n → Bool,
+          (if GateNonConstOnColumn g (Column n I z)
+            then (1 : Nat) else 0))
+      ≤ ∑ I ∈ Finset.powersetCard k Finset.univ,
+          ∑ z : Fin n → Bool,
+            ∑ p ∈ PivotalPairs g,
+              (if p.2 ∈ I ∧ (∀ j ∉ I, z j = p.1 j)
+                then (1 : Nat) else 0) :=
+        Finset.sum_le_sum (fun I _ =>
+          Finset.sum_le_sum (fun z _ => hpoint I z))
+    _ = ∑ z : Fin n → Bool,
+          ∑ I ∈ Finset.powersetCard k Finset.univ,
+            ∑ p ∈ PivotalPairs g,
+              (if p.2 ∈ I ∧ (∀ j ∉ I, z j = p.1 j)
+                then (1 : Nat) else 0) := Finset.sum_comm
+    _ = ∑ z : Fin n → Bool,
+          ∑ p ∈ PivotalPairs g,
+            ∑ I ∈ Finset.powersetCard k Finset.univ,
+              (if p.2 ∈ I ∧ (∀ j ∉ I, z j = p.1 j)
+                then (1 : Nat) else 0) :=
+        Finset.sum_congr rfl (fun z _ => Finset.sum_comm)
+    _ = ∑ p ∈ PivotalPairs g,
+          ∑ z : Fin n → Bool,
+            ∑ I ∈ Finset.powersetCard k Finset.univ,
+              (if p.2 ∈ I ∧ (∀ j ∉ I, z j = p.1 j)
+                then (1 : Nat) else 0) := Finset.sum_comm
+    _ = ∑ p ∈ PivotalPairs g,
+          ∑ I ∈ Finset.powersetCard k Finset.univ,
+            ∑ z : Fin n → Bool,
+              (if p.2 ∈ I ∧ (∀ j ∉ I, z j = p.1 j)
+                then (1 : Nat) else 0) :=
+        Finset.sum_congr rfl (fun p _ => Finset.sum_comm)
+    _ = ∑ _p ∈ PivotalPairs g,
+          ((n - 1).choose (k - 1) * 2 ^ k) :=
+        Finset.sum_congr rfl (fun p _ =>
+          sum_powersetCard_pair p.1 p.2 hk)
+    _ = sensCount g * ((n - 1).choose (k - 1) * 2 ^ k) := by
+        simp only [sensCount, Finset.sum_const, nsmul_eq_mul,
+          Nat.cast_id]
+
+/-- DISCHARGED (per-layer double count): summed over all
+`|I| = k` partitions and specifications, the total
+non-constant hidden-gate count is at most
+`(∑_j sensCount (hidden j)) · (n-1).choose (k-1) · 2^k`. -/
+theorem sum_nonConstHidden_le {n h : Nat} (D : ThrThr2 n h)
+    {k : Nat} (hk : 0 < k) :
+    (∑ I ∈ Finset.powersetCard k Finset.univ,
+      ∑ z : Fin n → Bool, nonConstHiddenCount D I z) ≤
+      (∑ j, sensCount (D.hidden j)) *
+        ((n - 1).choose (k - 1) * 2 ^ k) := by
+  have h1 : ∀ (I : Finset (Fin n)) (z : Fin n → Bool),
+      nonConstHiddenCount D I z =
+        ∑ j, (if GateNonConstOnColumn (D.hidden j)
+          (Column n I z) then (1 : Nat) else 0) := by
+    intro I z
+    unfold nonConstHiddenCount
+    rw [Finset.card_filter]
+  have hsum : (∑ I ∈ Finset.powersetCard k Finset.univ,
+        ∑ z : Fin n → Bool, nonConstHiddenCount D I z) =
+      ∑ j, ∑ I ∈ Finset.powersetCard k Finset.univ,
+        ∑ z : Fin n → Bool,
+          (if GateNonConstOnColumn (D.hidden j)
+            (Column n I z) then (1 : Nat) else 0) := by
+    rw [Finset.sum_congr rfl (fun I _ =>
+      Finset.sum_congr rfl (fun z _ => h1 I z))]
+    calc (∑ I ∈ Finset.powersetCard k Finset.univ,
+          ∑ z : Fin n → Bool,
+            ∑ j, (if GateNonConstOnColumn (D.hidden j)
+              (Column n I z) then (1 : Nat) else 0))
+        = ∑ z : Fin n → Bool,
+            ∑ I ∈ Finset.powersetCard k Finset.univ,
+              ∑ j, (if GateNonConstOnColumn (D.hidden j)
+                (Column n I z) then (1 : Nat) else 0) :=
+          Finset.sum_comm
+      _ = ∑ z : Fin n → Bool,
+            ∑ j, ∑ I ∈ Finset.powersetCard k Finset.univ,
+              (if GateNonConstOnColumn (D.hidden j)
+                (Column n I z) then (1 : Nat) else 0) :=
+          Finset.sum_congr rfl (fun z _ => Finset.sum_comm)
+      _ = ∑ j, ∑ z : Fin n → Bool,
+            ∑ I ∈ Finset.powersetCard k Finset.univ,
+              (if GateNonConstOnColumn (D.hidden j)
+                (Column n I z) then (1 : Nat) else 0) :=
+          Finset.sum_comm
+      _ = ∑ j, ∑ I ∈ Finset.powersetCard k Finset.univ,
+            ∑ z : Fin n → Bool,
+              (if GateNonConstOnColumn (D.hidden j)
+                (Column n I z) then (1 : Nat) else 0) :=
+          Finset.sum_congr rfl (fun j _ => Finset.sum_comm)
+  rw [hsum]
+  calc (∑ j, ∑ I ∈ Finset.powersetCard k Finset.univ,
+        ∑ z : Fin n → Bool,
+          (if GateNonConstOnColumn (D.hidden j)
+            (Column n I z) then (1 : Nat) else 0))
+      ≤ ∑ j, sensCount (D.hidden j) *
+          ((n - 1).choose (k - 1) * 2 ^ k) :=
+        Finset.sum_le_sum (fun j _ =>
+          sum_ind_nonconst_le (D.hidden j) hk)
+    _ = (∑ j, sensCount (D.hidden j)) *
+          ((n - 1).choose (k - 1) * 2 ^ k) := by
+        rw [Finset.sum_mul]
+
+/-- DISCHARGED (Markov step): summed over all `|I| = k`
+partitions, `(∑_I badFullCount) · (B+1)` is at most
+`(n-1).choose (k-1) · 2^k · sensTotal C`. -/
+theorem sum_badFull_mul_le {n h : Nat} (C : XorThrThr2 n h)
+    {k : Nat} (hk : 0 < k) (B : Nat) :
+    (∑ I ∈ Finset.powersetCard k Finset.univ,
+      badFullCount C I B) * (B + 1) ≤
+      (n - 1).choose (k - 1) * 2 ^ k * sensTotal C := by
+  have hmarkov : ∀ I : Finset (Fin n),
+      badFullCount C I B * (B + 1) ≤
+        ∑ z : Fin n → Bool, nonConstCount C I z := by
+    intro I
+    have h1 : badFullCount C I B * (B + 1) =
+        ∑ z ∈ Finset.univ.filter
+          (fun z => ¬ GoodColumn C I z B), (B + 1) := by
+      unfold badFullCount
+      rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
+    rw [h1]
+    refine (Finset.sum_le_sum ?_).trans
+      (Finset.sum_le_sum_of_subset_of_nonneg
+        (Finset.filter_subset _ _)
+        (fun z _ _ => Nat.zero_le _))
+    intro z hz
+    rw [Finset.mem_filter] at hz
+    have h2 : ¬ nonConstCount C I z ≤ B := hz.2
+    omega
+  have hsum1 : (∑ I ∈ Finset.powersetCard k Finset.univ,
+        badFullCount C I B) * (B + 1) ≤
+      ∑ I ∈ Finset.powersetCard k Finset.univ,
+        ∑ z : Fin n → Bool, nonConstCount C I z := by
+    rw [Finset.sum_mul]
+    exact Finset.sum_le_sum (fun I _ => hmarkov I)
+  have hsplit : (∑ I ∈ Finset.powersetCard k Finset.univ,
+        ∑ z : Fin n → Bool, nonConstCount C I z) =
+      (∑ I ∈ Finset.powersetCard k Finset.univ,
+        ∑ z : Fin n → Bool,
+          nonConstHiddenCount C.left I z) +
+      (∑ I ∈ Finset.powersetCard k Finset.univ,
+        ∑ z : Fin n → Bool,
+          nonConstHiddenCount C.right I z) := by
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro I _
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro z _
+    rfl
+  refine hsum1.trans ?_
+  rw [hsplit]
+  have hL := sum_nonConstHidden_le C.left hk
+  have hR := sum_nonConstHidden_le C.right hk
+  have htot : (∑ j, sensCount (C.left.hidden j)) *
+        ((n - 1).choose (k - 1) * 2 ^ k) +
+      (∑ j, sensCount (C.right.hidden j)) *
+        ((n - 1).choose (k - 1) * 2 ^ k) =
+      (n - 1).choose (k - 1) * 2 ^ k * sensTotal C := by
+    unfold sensTotal
+    ring
+  rw [← htot]
+  exact Nat.add_le_add hL hR
+
+/-- DISCHARGED: bad specifications inject into bad full
+specifications via `extendSpec`. -/
+theorem badSpecs_card_le_badFull {n h : Nat}
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) (B : Nat) :
+    (badSpecs C I B).card ≤ badFullCount C I B := by
+  unfold badSpecs badFullCount
+  refine Finset.card_le_card_of_injOn (fun w => extendSpec w)
+    ?_ ?_
+  · intro w hw
+    simp only [Finset.mem_coe, Finset.mem_filter,
+      Finset.mem_univ, true_and] at hw ⊢
+    exact hw
+  · intro w1 _ w2 _ h
+    funext ⟨i, hi⟩
+    have hh : extendSpec w1 i = extendSpec w2 i := congrFun h i
+    rwa [extendSpec_apply w1 hi, extendSpec_apply w2 hi] at hh
+
+/-- DISCHARGED (averaging existence, `C`-dependent
+partition): for every circuit `C` and `0 < k ≤ n`, there is
+a partition `I` of size `k` whose bad-specification count
+(at bound `B`) satisfies the explicit sensitivity bound,
+in both full-specification and spec form. Picking the
+minimizer over `powersetCard k` is the averaging step; the
+paper's Thm 4.5 search runtime (`2^{n/2+o(n)}`) is a
+separate named residue, not modelled. -/
+theorem exists_good_partition {n h : Nat} (C : XorThrThr2 n h)
+    {k B : Nat} (hk0 : 0 < k) (hkn : k ≤ n) :
+    ∃ I : Finset (Fin n), I.card = k ∧
+      badFullCount C I B * (B + 1) * (n.choose k) ≤
+        (n - 1).choose (k - 1) * 2 ^ k * sensTotal C ∧
+      (badSpecs C I B).card * (B + 1) * (n.choose k) ≤
+        (n - 1).choose (k - 1) * 2 ^ k * sensTotal C := by
+  have hex : ∃ I : Finset (Fin n), I.card = k ∧
+      badFullCount C I B * (B + 1) * (n.choose k) ≤
+        (n - 1).choose (k - 1) * 2 ^ k * sensTotal C := by
+    by_contra hcon
+    push_neg at hcon
+    have hsum := sum_badFull_mul_le C hk0 B
+    have hcard : (Finset.powersetCard k
+        (Finset.univ : Finset (Fin n))).card = n.choose k := by
+      simp [Finset.card_powersetCard]
+    have hpos : 0 < (Finset.powersetCard k
+        (Finset.univ : Finset (Fin n))).card := by
+      rw [hcard]
+      exact Nat.choose_pos hkn
+    obtain ⟨I0, hI0⟩ := Finset.card_pos.mp hpos
+    have hlt : (∑ _I ∈ Finset.powersetCard k Finset.univ,
+          ((n - 1).choose (k - 1) * 2 ^ k * sensTotal C)) <
+        ∑ I ∈ Finset.powersetCard k Finset.univ,
+          badFullCount C I B * (B + 1) * (n.choose k) :=
+      Finset.sum_lt_sum_of_nonempty ⟨I0, hI0⟩
+        (fun I hI => hcon I (Finset.mem_powersetCard.mp hI).2)
+    have hL : (∑ _I ∈ Finset.powersetCard k
+          (Finset.univ : Finset (Fin n)),
+          ((n - 1).choose (k - 1) * 2 ^ k * sensTotal C)) =
+        (n.choose k) *
+          ((n - 1).choose (k - 1) * 2 ^ k * sensTotal C) := by
+      rw [Finset.sum_const, hcard]
+      simp only [nsmul_eq_mul, Nat.cast_id]
+    have hR : (∑ I ∈ Finset.powersetCard k Finset.univ,
+          badFullCount C I B * (B + 1) * (n.choose k)) =
+        (∑ I ∈ Finset.powersetCard k Finset.univ,
+          badFullCount C I B * (B + 1)) * (n.choose k) := by
+      rw [← Finset.sum_mul]
+    rw [hL, hR] at hlt
+    have hsum' : (∑ I ∈ Finset.powersetCard k Finset.univ,
+          badFullCount C I B * (B + 1)) ≤
+        (n - 1).choose (k - 1) * 2 ^ k * sensTotal C := by
+      rw [← Finset.sum_mul]
+      exact hsum
+    have hle : (∑ I ∈ Finset.powersetCard k Finset.univ,
+          badFullCount C I B * (B + 1)) * (n.choose k) ≤
+        (n.choose k) *
+          ((n - 1).choose (k - 1) * 2 ^ k * sensTotal C) := by
+      rw [mul_comm (n.choose k) ((n - 1).choose (k - 1) *
+        2 ^ k * sensTotal C)]
+      apply Nat.mul_le_mul_right
+      exact hsum'
+    exact lt_irrefl _ (hlt.trans_le hle)
+  obtain ⟨I, hkI, hineq⟩ := hex
+  refine ⟨I, hkI, hineq, ?_⟩
+  refine (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
+    (badSpecs_card_le_badFull C I B))).trans hineq
+
+/-- DISCHARGED: sensitivity of one gate is at most
+`n · 2^n` (trivial count). -/
+theorem sensCount_le {n : Nat} (g : ThrGate n) :
+    sensCount g ≤ n * 2 ^ n := by
+  unfold sensCount PivotalPairs
+  refine (Finset.card_filter_le _ _).trans_eq ?_
+  simp [Finset.card_product, mul_comm]
+
+/-- DISCHARGED: total sensitivity is at most
+`2h · (n · 2^n)` (trivial count; the paper's saving needs
+the named sensitivity input of Stage 3, not this bound). -/
+theorem sensTotal_le {n h : Nat} (C : XorThrThr2 n h) :
+    sensTotal C ≤ 2 * h * (n * 2 ^ n) := by
+  have hside : ∀ D : ThrThr2 n h,
+      (∑ j, sensCount (D.hidden j)) ≤ h * (n * 2 ^ n) := by
+    intro D
+    refine (Finset.sum_le_card_nsmul _ _ (n * 2 ^ n)
+      (fun j _ => sensCount_le _)).trans_eq ?_
+    simp
+  unfold sensTotal
+  calc (∑ j, sensCount (C.left.hidden j)) +
+        (∑ j, sensCount (C.right.hidden j))
+      ≤ h * (n * 2 ^ n) + h * (n * 2 ^ n) :=
+        Nat.add_le_add (hside C.left) (hside C.right)
+    _ = 2 * h * (n * 2 ^ n) := by ring
+
+/-! ## Stage 7 (mint_04): shared evaluation op-counts
+
+DISCHARGED here:
+- `naive_total_opCount`: naive per-column poly evaluation
+  over all specs costs `(∑_w 2^|I| · transformOpCount)
+  = 2^n · transformOpCount` (spec/column counts are the
+  discharged `spec_card_nat`/`column_card_eq`).
+- `sharedOpCount_eq_naive`: evaluating the poly layer once
+  per assignment (shared across columns) costs exactly the
+  same `2^n · transformOpCount`. For THIS procedure shape
+  (evaluate indicator polys per assignment), sharing across
+  columns yields no saving: the total is a partition sum
+  over the same assignments either way. This is a barrier
+  for the per-assignment-evaluation shape only, not for
+  Lemma 5.3's mechanism (which sums polys over gate-output
+  patterns / columns collectively — unformalized, inside
+  the named `lemma53_saving` field of mint_03).
+- `transformOpCount_le_of_deg_count`: IF every transform
+  poly gate has degree ≤ `D` and at most `M` monomials,
+  THEN `transformOpCount ≤ 3·M·(D+1)`. This is the exact
+  discharge condition for `FastEstimateHyp.opCount_bound`
+  at paper shape: named family fields supplying `(D, M)`
+  bounds for gated circuits (Thm 5.2: degree `n^{1-ε/6}`,
+  `m+1` outputs) plus `MissingLemma_Transform32_v2`'s O(1)
+  degree clause for the degree part. Our exact polys give
+  `D = 2h` (discharged, `transform_degreeBound`) and
+  `M ≤ 2^{2h}` (component of `polyOpCount_indicatorPoly_le`),
+  hence only the exponential bound of mint_03. With degree
+  staying `2h`, `opCount_bound` at polynomial shape is
+  false-shaped for this poly family; it is discharged
+  exactly under the `(D, M)` family hypotheses stated here. -/
+
+/-- Number of specifications, Nat form (cf. discharged
+`spec_card_proved` over ℝ). -/
+theorem spec_card_nat {n : Nat} (I : Finset (Fin n)) :
+    Fintype.card (Spec I) = 2 ^ (n - I.card) := by
+  have hsub : Fintype.card {i // i ∉ I} = n - I.card := by
+    rw [Fintype.card_congr
+      (Equiv.subtypeEquivRight (fun i => Finset.mem_compl.symm)),
+      Fintype.card_coe]
+    simp [Finset.card_compl]
+  simp only [Spec, Fintype.card_pi, Fintype.card_bool,
+    Finset.prod_const, Finset.card_univ, hsub]
+
+/-- DISCHARGED: naive per-column evaluation over all specs
+costs `2^n · transformOpCount` in total. -/
+theorem naive_total_opCount {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) :
+    (∑ w : Spec I, (2 ^ I.card * transformOpCount C)) =
+      2 ^ n * transformOpCount C := by
+  have hI : I.card ≤ n := by
+    have hle := Finset.card_le_univ I
+    simpa using hle
+  have h2 : (2 : ℕ) ^ (n - I.card) * 2 ^ I.card = 2 ^ n := by
+    rw [← pow_add, Nat.sub_add_cancel hI]
+  calc (∑ w : Spec I, (2 ^ I.card * transformOpCount C))
+      = (2 : ℕ) ^ (n - I.card) *
+          (2 ^ I.card * transformOpCount C) := by
+        rw [Finset.sum_const, Finset.card_univ, spec_card_nat]
+        simp only [nsmul_eq_mul, Nat.cast_id]
+    _ = ((2 : ℕ) ^ (n - I.card) * 2 ^ I.card) *
+          transformOpCount C := by ring
+    _ = 2 ^ n * transformOpCount C := by rw [h2]
+
+/-- Shared-evaluation cost: evaluate the poly layer once per
+assignment (`2^n` assignments), reuse across columns. -/
+def sharedOpCount {n h : Nat} (C : XorThrThr2 n h) : Nat :=
+  2 ^ n * transformOpCount C
+
+/-- DISCHARGED (barrier for this shape): shared evaluation
+costs exactly the naive per-column total. Sharing across
+columns alone gives no saving for per-assignment poly
+evaluation; any saving must come from smaller polys
+(Thm 5.2 family, named) and collective summation
+(Lemma 5.3, named `lemma53_saving`). -/
+theorem sharedOpCount_eq_naive {n h : Nat}
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) :
+    sharedOpCount C =
+      ∑ w : Spec I, (2 ^ I.card * transformOpCount C) := by
+  unfold sharedOpCount
+  rw [naive_total_opCount]
+
+/-- DISCHARGED (implication): a gate of degree ≤ `D` with at
+most `M` monomials costs at most `M · (D+1)`. -/
+theorem polyOpCount_le_of_deg_count {ι : Type*}
+    (G : PolyF2Gate ι) {D M : Nat}
+    (hdeg : G.DegreeBound D) (hmons : G.mons.card ≤ M) :
+    polyOpCount G ≤ M * (D + 1) := by
+  unfold polyOpCount
+  calc (∑ s ∈ G.mons, (s.card + 1))
+      ≤ ∑ _s ∈ G.mons, (D + 1) :=
+        Finset.sum_le_sum (fun s hs =>
+          Nat.add_le_add_right (hdeg s hs) 1)
+    _ = G.mons.card * (D + 1) := by
+        simp only [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
+    _ ≤ M * (D + 1) := by
+        apply Nat.mul_le_mul_right
+        exact hmons
+
+/-- DISCHARGED (exact `opCount_bound` discharge condition):
+if every transform poly gate has degree ≤ `D` and at most
+`M` monomials, the total op count is ≤ `3·M·(D+1)`. Hence
+`FastEstimateHyp.opCount_bound` follows from named family
+bounds `(D, M)` for gated circuits (degree part:
+`MissingLemma_Transform32_v2`; count part: Thm 5.2 output
+count/degree shape). Our exact polys instantiate
+`D = 2h`, `M ≤ 2^{2h}` only. -/
+theorem transformOpCount_le_of_deg_count {n h : Nat}
+    (C : XorThrThr2 n h) {D M : Nat}
+    (hdeg : ∀ i, ((transform C).poly i).DegreeBound D)
+    (hmons : ∀ i, ((transform C).poly i).mons.card ≤ M) :
+    transformOpCount C ≤ 3 * (M * (D + 1)) := by
+  unfold transformOpCount
+  refine (Finset.sum_le_card_nsmul _ _ (M * (D + 1)) ?_).trans_eq ?_
+  · intro i _
+    exact polyOpCount_le_of_deg_count _ (hdeg i) (hmons i)
+  · simp [nsmul_eq_mul]
+
+/-! ## Stage 8 (mint_04): MintHypD (C-dependent partition) + gated composition
+
+`MintHypD` is the `C`-dependent-partition analogue of the
+banked `MintHyp`: `part` now depends on the circuit (Thm 4.5
+shape), `bad_bound` is gated by `sizeOf C ≤ sizeBound n`, and
+its form is the discharged averaging bound with
+`errBad := errBadOfAveraging partK boundB sensBound`
+(`(n-1).choose (k-1) · 2^k · sensBound /
+((B+1) · n.choose k · 2^{n-k})`, `k = partK n`).
+`mintHypD_of_averaging` constructs the instance from the
+averaging existence theorem (Stage 6) with `part` chosen per
+circuit via `Classical.choose`; remaining NAMED fields in
+that instance: `sens_bound` (sensitivity bound for gated
+circuits — trivially available at `sensBound n = 2h·n·2^n`
+scale via `sensTotal_le`, but at paper shape it is the
+threshold-gate sensitivity input) and `errBad_tendsto`
+(the averaging bound does NOT tend to `0` at paper
+parameters — the `2^k` union-bound loss plus gated size vs
+bound — so `o(1)` error at faithful shapes still needs
+Thm 4.5-strength partition selection, named here exactly).
+Accuracy is assembled gated
+(`gated_accuracy_of_fastD`): the read-only
+`CappThrThr12Hyp.accurate` quantifies over ALL circuits and
+cannot be assembled at faithful partitions (mint_03
+dichotomy, second horn); the gated statement is the
+faithful form. `exponent_saving` remains conditional on
+`FastEstimateHyp` (mint_03). -/
+
+/-- Generalized Claim 6.1.1 averaging accuracy at a fixed
+`I`, from the exact hypotheses used (adaptation of the
+banked `claim611_conditional` proof). -/
+theorem avgEstimate_accurate {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (B : Nat) (estCol : Spec I → ℝ)
+    (colErrVal errBadVal : ℝ)
+    (hcolErr_nonneg : 0 ≤ colErrVal) (hIcard : I.card ≤ n)
+    (hacc : ∀ w : Spec I, GoodSpec C I B w →
+      |estCol w - columnAcceptProb C I (extendSpec w)| ≤
+        colErrVal)
+    (hident : ∑ w : Spec I,
+        columnAcceptProb C I (extendSpec w) =
+      (2 : ℝ) ^ (n - I.card) * C.acceptProb)
+    (hcard : (Fintype.card (Spec I) : ℝ) =
+      (2 : ℝ) ^ (n - I.card))
+    (hbad : ((badSpecs C I B).card : ℝ) * (2 : ℝ) ^ I.card /
+      (2 : ℝ) ^ n ≤ errBadVal) :
+    |avgEstimate C I B estCol - C.acceptProb| ≤
+      colErrVal + errBadVal := by
+  set D : ℝ := (2 : ℝ) ^ (n - I.card) with hDdef
+  have hD : 0 < D := by rw [hDdef]; positivity
+  have h2n : (2 : ℝ) ^ n = D * (2 : ℝ) ^ I.card := by
+    rw [hDdef, ← pow_add, Nat.sub_add_cancel hIcard]
+  set A : Finset (Spec I) :=
+    Finset.univ.filter (fun w => GoodSpec C I B w) with hAdef
+  set Bad : Finset (Spec I) := badSpecs C I B with hBaddef
+  set f : Spec I → ℝ := fun w => columnAcceptProb C I (extendSpec w)
+  set est : Spec I → ℝ := estCol with hestdef
+  have hid : (∑ w : Spec I, f w) = D * C.acceptProb :=
+    hident
+  have hsplit : (∑ w ∈ A, f w) + (∑ w ∈ Bad, f w) =
+      ∑ w : Spec I, f w :=
+    Finset.sum_filter_add_sum_filter_not _ _ _
+  have hAeq : (∑ w ∈ A, f w) =
+      D * C.acceptProb - (∑ w ∈ Bad, f w) := by
+    linarith [hid, hsplit]
+  have hpiece1 : |(∑ w ∈ A, est w) / D - (∑ w ∈ A, f w) / D| ≤
+      colErrVal := by
+    have h1 : (∑ w ∈ A, est w) / D - (∑ w ∈ A, f w) / D =
+        (∑ w ∈ A, (est w - f w)) / D := by
+      rw [← sub_div, ← Finset.sum_sub_distrib]
+    rw [h1, abs_div, abs_of_pos hD]
+    have h2 : |∑ w ∈ A, (est w - f w)| ≤
+        (A.card : ℝ) * colErrVal := by
+      refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+      refine (Finset.sum_le_card_nsmul A (fun w => |est w - f w|)
+        colErrVal ?_).trans_eq ?_
+      · intro w hw
+        rw [hAdef, Finset.mem_filter] at hw
+        exact hacc w hw.2
+      · simp [nsmul_eq_mul]
+    have h3 : (A.card : ℝ) ≤ D := by
+      have hc : (A.card : ℝ) ≤ (Fintype.card (Spec I) : ℝ) := by
+        exact_mod_cast A.card_le_univ.trans_eq (by simp)
+      rwa [hcard] at hc
+    have h4 : (A.card : ℝ) * colErrVal / D ≤ colErrVal := by
+      have h5 : (A.card : ℝ) * colErrVal ≤ D * colErrVal :=
+        mul_le_mul_of_nonneg_right h3 hcolErr_nonneg
+      exact (div_le_iff₀ hD).mpr (by linarith [h5])
+    exact (div_le_div_of_nonneg_right h2 hD.le).trans h4
+  have hpiece2 : |(∑ w ∈ A, f w) / D - C.acceptProb| ≤
+      errBadVal := by
+    have h1 : (∑ w ∈ A, f w) / D - C.acceptProb =
+        -((∑ w ∈ Bad, f w) / D) := by
+      rw [hAeq]; field_simp; ring
+    rw [h1, abs_neg, abs_div, abs_of_pos hD]
+    have h2 : |∑ w ∈ Bad, f w| ≤ (Bad.card : ℝ) := by
+      refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+      refine (Finset.sum_le_card_nsmul Bad (fun w => |f w|) 1
+        ?_).trans_eq ?_
+      · intro w _
+        rw [abs_of_nonneg (columnAcceptProb_nonneg C I _)]
+        exact columnAcceptProb_le_one C I _
+      · simp [nsmul_eq_mul]
+    have h3 : (Bad.card : ℝ) / D ≤ errBadVal := by
+      have hb := hbad
+      have heq : (Bad.card : ℝ) / D =
+          (Bad.card : ℝ) * (2 : ℝ) ^ I.card / (2 : ℝ) ^ n := by
+        rw [h2n, mul_div_mul_right _ _
+          (pow_ne_zero _ (by norm_num : (2 : ℝ) ≠ 0))]
+      rw [heq]
+      exact hb
+    exact (div_le_div_of_nonneg_right h2 hD.le).trans h3
+  have hdecomp : avgEstimate C I B est - C.acceptProb =
+      ((∑ w ∈ A, est w) / D - (∑ w ∈ A, f w) / D) +
+        ((∑ w ∈ A, f w) / D - C.acceptProb) := by
+    unfold avgEstimate
+    rw [hAdef, hDdef]; ring
+  rw [hdecomp]
+  exact (abs_add_le _ _).trans (add_le_add hpiece1 hpiece2)
+
+/-- The averaging error bound as a real function of the
+data parameters (see `MintHypD` doc). -/
+noncomputable def errBadOfAveraging (partK boundB sensBound :
+    Nat → Nat) (n : Nat) : ℝ :=
+  ((n - 1).choose (partK n - 1) : ℝ) * (2 : ℝ) ^ (partK n) *
+      (sensBound n : ℝ) /
+    (((boundB n : ℝ) + 1) * (n.choose (partK n) : ℝ) *
+      (2 : ℝ) ^ (n - partK n))
+
+theorem errBadOfAveraging_nonneg (partK boundB sensBound :
+    Nat → Nat) (n : Nat) :
+    0 ≤ errBadOfAveraging partK boundB sensBound n := by
+  unfold errBadOfAveraging
+  positivity
+
+/-- `C`-dependent-partition analogue of `MintHyp` (Thm 4.5
+shape): `part` depends on the circuit, `bad_bound` is gated
+by size, `sens_bound` and `errBad_tendsto` are the remaining
+named inputs at faithful shapes. -/
+structure MintHypD where
+  partK : Nat → Nat
+  boundB : Nat → Nat
+  sizeBound : Nat → Nat
+  sensBound : Nat → Nat
+  errBad : Nat → ℝ
+  runtime : Nat → Nat
+  part : ∀ {n h : Nat}, XorThrThr2 n h → Finset (Fin n)
+  partK_le : ∀ n : Nat, partK n ≤ n
+  part_card : ∀ {n h : Nat} (C : XorThrThr2 n h),
+    (part C).card = partK n
+  errBad_tendsto : Tendsto errBad atTop (nhds 0)
+  errBad_nonneg : ∀ n : Nat, 0 ≤ errBad n
+  sens_bound : ∀ {n h : Nat} (C : XorThrThr2 n h),
+    sizeOf C ≤ sizeBound n → sensTotal C ≤ sensBound n
+  bad_bound : ∀ {n h : Nat} (C : XorThrThr2 n h),
+    sizeOf C ≤ sizeBound n →
+    ((badSpecs C (part C) (boundB n)).card : ℝ) *
+        (2 : ℝ) ^ ((part C).card) / (2 : ℝ) ^ n ≤ errBad n
+
+/-- CONDITIONAL instance: `MintHypD` from the averaging
+existence theorem, with `part` chosen per circuit. Remaining
+named inputs: `hsens` (sensitivity bound) and `herr`
+(`o(1)` decay of the averaging error — false-shaped at
+paper parameters from this averaging route alone; see
+section doc). `bad_bound` itself is DISCHARGED here from
+`exists_good_partition` + `hsens`. -/
+noncomputable def mintHypD_of_averaging
+    (partK boundB sizeBound sensBound runtime : Nat → Nat)
+    (hpartK : ∀ n, partK n ≤ n)
+    (hsens : ∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ sizeBound n → sensTotal C ≤ sensBound n)
+    (herr : Tendsto (errBadOfAveraging partK boundB sensBound)
+      atTop (nhds 0)) : MintHypD where
+  partK := partK
+  boundB := boundB
+  sizeBound := sizeBound
+  sensBound := sensBound
+  errBad := errBadOfAveraging partK boundB sensBound
+  runtime := runtime
+  part := fun {n h} (C : XorThrThr2 n h) =>
+    if hpos : 0 < partK n then
+      Classical.choose (exists_good_partition (B := boundB n)
+        C hpos (hpartK n))
+    else ∅
+  partK_le := hpartK
+  part_card := by
+    intro n h C
+    by_cases hpos : 0 < partK n
+    · rw [dif_pos hpos]
+      exact (Classical.choose_spec
+        (exists_good_partition (B := boundB n) C hpos
+          (hpartK n))).1
+    · rw [dif_neg hpos, Finset.card_empty,
+        Nat.eq_zero_of_not_pos hpos]
+  errBad_tendsto := herr
+  errBad_nonneg := fun n => errBadOfAveraging_nonneg _ _ _ n
+  sens_bound := hsens
+  bad_bound := by
+    intro n h C hgate
+    by_cases hpos : 0 < partK n
+    · rw [dif_pos hpos]
+      have hex := Classical.choose_spec
+        (exists_good_partition (B := boundB n) C hpos (hpartK n))
+      have hpartcard :
+          (Classical.choose (exists_good_partition
+            (B := boundB n) C hpos (hpartK n))).card =
+          partK n := hex.1
+      have hNat : (badSpecs C (Classical.choose
+            (exists_good_partition (B := boundB n) C hpos
+              (hpartK n))) (boundB n)).card *
+          (boundB n + 1) * (n.choose (partK n)) ≤
+          (n - 1).choose (partK n - 1) * 2 ^ (partK n) *
+            sensBound n := by
+        refine (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
+          (badSpecs_card_le_badFull C _ _))).trans ?_
+        refine hex.2.1.trans ?_
+        apply Nat.mul_le_mul_left
+        exact hsens C hgate
+      rw [hpartcard]
+      have hcast : ((badSpecs C (Classical.choose
+            (exists_good_partition (B := boundB n) C hpos
+              (hpartK n))) (boundB n)).card : ℝ) *
+          ((boundB n : ℝ) + 1) * (n.choose (partK n) : ℝ) ≤
+          ((n - 1).choose (partK n - 1) : ℝ) *
+            (2 : ℝ) ^ (partK n) * (sensBound n : ℝ) := by
+        exact_mod_cast hNat
+      have h2n : (2 : ℝ) ^ n = (2 : ℝ) ^ (partK n) *
+          (2 : ℝ) ^ (n - partK n) := by
+        rw [← pow_add, Nat.add_sub_cancel' (hpartK n)]
+      have hc : (0 : ℝ) < (n.choose (partK n) : ℝ) := by
+        exact_mod_cast Nat.choose_pos (hpartK n)
+      have hden1 : (0 : ℝ) < ((boundB n : ℝ) + 1) *
+          (n.choose (partK n) : ℝ) *
+          (2 : ℝ) ^ (n - partK n) :=
+        mul_pos (mul_pos (by positivity) hc) (by positivity)
+      have hden2 : (0 : ℝ) < (2 : ℝ) ^ n := by positivity
+      unfold errBadOfAveraging
+      rw [h2n, div_le_iff₀ (mul_pos (by positivity) (by positivity)),
+        div_mul_eq_mul_div, le_div_iff₀ hden1]
+      calc ((badSpecs C (Classical.choose
+              (exists_good_partition (B := boundB n) C hpos
+                (hpartK n))) (boundB n)).card : ℝ) *
+            (2 : ℝ) ^ (partK n) *
+            (((boundB n : ℝ) + 1) * (n.choose (partK n) : ℝ) *
+              (2 : ℝ) ^ (n - partK n))
+          = (((badSpecs C (Classical.choose
+                (exists_good_partition (B := boundB n) C hpos
+                  (hpartK n))) (boundB n)).card : ℝ) *
+              ((boundB n : ℝ) + 1) *
+              (n.choose (partK n) : ℝ)) *
+              ((2 : ℝ) ^ (partK n) * (2 : ℝ) ^ (n - partK n)) := by
+            ring
+        _ ≤ ((((n - 1).choose (partK n - 1) : ℝ) *
+              (2 : ℝ) ^ (partK n) * (sensBound n : ℝ))) *
+              ((2 : ℝ) ^ (partK n) *
+                (2 : ℝ) ^ (n - partK n)) :=
+            mul_le_mul_of_nonneg_right hcast (by positivity)
+    · rw [dif_neg hpos, badSpecs_empty_card]
+      simp only [Nat.cast_zero, zero_mul, zero_div]
+      exact errBadOfAveraging_nonneg _ _ _ n
+
+/-- CONDITIONAL (gated accuracy): the Claim 6.1.1 averaging
+estimator at the `C`-dependent partition is accurate on
+size-gated circuits, from `MintHypD` fields + the discharged
+`claim611Hyp_proved` (exact per-column estimates). -/
+theorem gated_accuracy_of_fastD (Hd : MintHypD)
+    {n h : Nat} (C : XorThrThr2 n h)
+    (hgate : sizeOf C ≤ Hd.sizeBound n) :
+    |avgEstimate C (Hd.part C) (Hd.boundB n)
+        (claim611Hyp_proved.estCol C (Hd.part C)) -
+      C.acceptProb| ≤ Hd.errBad n := by
+  have hacc : ∀ w : Spec (Hd.part C),
+      GoodSpec C (Hd.part C) (Hd.boundB n) w →
+      |claim611Hyp_proved.estCol C (Hd.part C) w -
+        columnAcceptProb C (Hd.part C) (extendSpec w)| ≤ 0 :=
+    fun w hw => claim611Hyp_proved.col_accurate C _ _ w hw
+  have h := avgEstimate_accurate C (Hd.part C) (Hd.boundB n)
+    (claim611Hyp_proved.estCol C (Hd.part C)) 0 (Hd.errBad n)
+    (le_refl 0)
+    (by rw [Hd.part_card]; exact Hd.partK_le n)
+    hacc
+    (claim611Hyp_proved.spec_sum_identity C (Hd.part C))
+    (claim611Hyp_proved.spec_card (Hd.part C))
+    (Hd.bad_bound C hgate)
+  simpa using h
+
+/-- CONDITIONAL composition (mint_04): gated accuracy from
+`MintHypD` + saving from `FastEstimateHyp`. The ungated
+read-only `CappThrThr12Hyp` is NOT assembled here: its
+`accurate` field quantifies over all circuits, which the
+mint_03 dichotomy shows is false-shaped at faithful
+partitions; the gated statement is the faithful form. -/
+theorem capp12_gated_of_fastD (Hd : MintHypD)
+    (Hf : FastEstimateHyp) :
+    (∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ Hd.sizeBound n →
+      |avgEstimate C (Hd.part C) (Hd.boundB n)
+          (claim611Hyp_proved.estCol C (Hd.part C)) -
+        C.acceptProb| ≤ Hd.errBad n) ∧
+    (∀ ε : ℝ, 0 < ε → ε < 1 →
+      ∃ (δ c₀ : ℝ) (M : Nat), ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+        ∀ n, (Hf.runtime n : ℝ) ≤
+          M * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M) :=
+  ⟨fun C hC => gated_accuracy_of_fastD Hd C hC,
+    exponent_saving_of_fast Hf⟩
+
+/-! ## Stage 9 (mint_05): sens_bound at trivial exponent + exact non-vacuity computation
+
+DISCHARGED here:
+- `sens_bound_trivial`: `sensTotal C ≤ sizeBound n · n · 2^n`
+  for gated `C` (from `sensTotal_le`, mint_04) — the
+  `MintHypD.sens_bound` field at exponent `a` with
+  `sensTotal ≤ n^a · 2^n`-form coefficient `sizeBound·n`.
+- `errBadOfAveraging_eq`: the averaging error reduces to
+  `(k · 2^k · sensBound) / ((B+1) · n · 2^{n-k})`
+  (`k = partK n`, `B = boundB n`) via
+  `k · C(n,k) = n · C(n-1,k-1)`.
+- `errBadOfAveraging_trivial_ge_one` + 
+  `not_tendsto_errBadOfAveraging_trivial`: at the trivial
+  sensitivity bound, whenever `B+1 ≤ k · S · 2^{2k}`
+  (`S = sizeBound n`), `errBad ≥ 1` for all `n`, so
+  `errBad_tendsto` is REFUTED (not merely unproved) at that
+  sensitivity level. Non-vacuity computation (record):
+  fraction < 1 needs `sensBound < (B+1)·n/(k·2^{2k})`;
+  proved coefficient is `S·n`; gap factor
+  `S·k·2^{2k}/(B+1)`, superpolynomial at paper parameters
+  (`k ~ n^{ε/10}`) — dominated by the averaging `2^{2k}`
+  loss, not by the polynomial sensitivity exponent. Even
+  `sensBound = 1` (avg sensitivity ≤ 1 total) would need
+  `2^{2k} < (B+1)·n/k`, false at `k = n^{ε/10}`. Exact
+  required bound: `sensTotal ≤ 2^n · (B+1)·n/(k·2^{2k})`,
+  impossible since a single non-constant gate already has
+  `sensCount ≥ 2^n`-scale… precisely: required coefficient
+  `< 1` vs any non-constant gate contribution `≥ 1` in
+  units of `2^n` after averaging over its pivotal pairs is
+  itself `2^{k}`-lossy. Named residue:
+  `errBad_tendsto` at faithful shapes (Thm 4.5-strength
+  partition selection). -/
+
+/-- DISCHARGED (`MintHypD.sens_bound` at trivial exponent):
+gated sensitivity `sensTotal C ≤ sizeBound n · n · 2^n`. -/
+theorem sens_bound_trivial_at {n h : Nat} (C : XorThrThr2 n h)
+    (S : Nat) (hC : sizeOf C ≤ S) :
+    sensTotal C ≤ S * n * 2 ^ n := by
+  have h2h : 2 * h ≤ S := by
+    have hs : 2 * h + 2 ≤ S := hC
+    omega
+  calc sensTotal C ≤ 2 * h * (n * 2 ^ n) := sensTotal_le C
+    _ ≤ S * n * 2 ^ n := by
+        rw [show S * n * 2 ^ n = S * (n * 2 ^ n) by ring]
+        apply Nat.mul_le_mul_right
+        exact h2h
+
+/-- DISCHARGED: `errBadOfAveraging` in reduced form
+`k·2^k·sensBound / ((B+1)·n·2^{n-k})`. -/
+theorem errBadOfAveraging_eq {partK boundB sensBound : Nat → Nat}
+    {n : Nat} (hk0 : 0 < partK n) (hkn : partK n ≤ n) :
+    errBadOfAveraging partK boundB sensBound n =
+      ((partK n : ℝ) * (2 : ℝ) ^ (partK n) *
+        (sensBound n : ℝ)) /
+      (((boundB n : ℝ) + 1) * (n : ℝ) *
+        (2 : ℝ) ^ (n - partK n)) := by
+  have hn : 0 < n := by omega
+  have hchooseNat : n.choose (partK n) * (partK n) =
+      n * ((n - 1).choose (partK n - 1)) := by
+    obtain ⟨k', hk'⟩ : ∃ k', partK n = k' + 1 :=
+      ⟨partK n - 1, by omega⟩
+    rw [hk']
+    have h := Nat.add_one_mul_choose_eq (n - 1) k'
+    rw [Nat.sub_add_cancel hn] at h
+    rw [Nat.add_sub_cancel]
+    exact h.symm
+  have hchoose : (n.choose (partK n) : ℝ) * (partK n : ℝ) =
+      (n : ℝ) * ((n - 1).choose (partK n - 1) : ℝ) := by
+    exact_mod_cast hchooseNat
+  have hcpos : (0 : ℝ) < (n.choose (partK n) : ℝ) := by
+    exact_mod_cast Nat.choose_pos hkn
+  have hd1 : ((boundB n : ℝ) + 1) * (n.choose (partK n) : ℝ) *
+      (2 : ℝ) ^ (n - partK n) ≠ 0 := by
+    refine mul_ne_zero (mul_ne_zero ?_ ?_) ?_
+    · positivity
+    · exact_mod_cast (Nat.choose_pos hkn).ne'
+    · exact pow_ne_zero _ (by norm_num)
+  have hd2 : ((boundB n : ℝ) + 1) * (n : ℝ) *
+      (2 : ℝ) ^ (n - partK n) ≠ 0 := by
+    refine mul_ne_zero (mul_ne_zero ?_ ?_) ?_
+    · positivity
+    · exact_mod_cast hn.ne'
+    · exact pow_ne_zero _ (by norm_num)
+  unfold errBadOfAveraging
+  rw [div_eq_div_iff hd1 hd2]
+  linear_combination
+    (-(((boundB n : ℝ) + 1) * (2 : ℝ) ^ (partK n) *
+      (sensBound n : ℝ) * (2 : ℝ) ^ (n - partK n))) * hchoose
+
+/-- DISCHARGED (non-vacuity failure at trivial sensitivity):
+with `sensBound n = sizeBound n · n · 2^n`, the averaging
+error is `≥ 1` whenever `B+1 ≤ k · S · 2^{2k}`. -/
+theorem errBadOfAveraging_trivial_ge_one
+    {partK boundB sizeBound : Nat → Nat} {n : Nat}
+    (hk0 : 0 < partK n) (hkn : partK n ≤ n)
+    (hgap : boundB n + 1 ≤
+      partK n * sizeBound n * 2 ^ (2 * partK n)) :
+    1 ≤ errBadOfAveraging partK boundB
+      (fun n => sizeBound n * n * 2 ^ n) n := by
+  have hn : 0 < n := by omega
+  rw [errBadOfAveraging_eq hk0 hkn]
+  push_cast
+  rw [le_div_iff₀ (mul_pos (mul_pos (by positivity)
+    (by exact_mod_cast hn)) (by positivity))]
+  have hcast : ((boundB n : ℝ) + 1) ≤
+      (partK n : ℝ) * (sizeBound n : ℝ) *
+        (2 : ℝ) ^ (2 * partK n) := by
+    exact_mod_cast hgap
+  have h2 : (2 : ℝ) ^ (partK n) * (2 : ℝ) ^ n =
+      (2 : ℝ) ^ (2 * partK n) * (2 : ℝ) ^ (n - partK n) := by
+    rw [← pow_add, ← pow_add]
+    congr 1
+    omega
+  calc (1 : ℝ) * (((boundB n : ℝ) + 1) * (n : ℝ) *
+        (2 : ℝ) ^ (n - partK n))
+      = ((boundB n : ℝ) + 1) * ((n : ℝ) *
+          (2 : ℝ) ^ (n - partK n)) := by ring
+    _ ≤ ((partK n : ℝ) * (sizeBound n : ℝ) *
+          (2 : ℝ) ^ (2 * partK n)) * ((n : ℝ) *
+          (2 : ℝ) ^ (n - partK n)) :=
+        mul_le_mul_of_nonneg_right hcast (by positivity)
+    _ = (partK n : ℝ) * (2 : ℝ) ^ (partK n) *
+          ((sizeBound n : ℝ) * (n : ℝ) * (2 : ℝ) ^ n) := by
+        linear_combination
+          (-((partK n : ℝ) * (sizeBound n : ℝ) * (n : ℝ))) * h2
+
+/-- DISCHARGED (refutation): at the trivial sensitivity
+bound, if the gap condition `B+1 ≤ k·S·2^{2k}` holds for
+all `n`, then `errBadOfAveraging` does NOT tend to `0`.
+Hence `MintHypD.errBad_tendsto` at faithful parameters
+cannot come from this averaging bound at any sensitivity
+level with `sensBound ≥ sizeBound·n·2^n`-scale; the exact
+required coefficient is `< (B+1)·n/(k·2^{2k})`. -/
+theorem not_tendsto_errBadOfAveraging_trivial
+    {partK boundB sizeBound : Nat → Nat}
+    (hk0 : ∀ n, 0 < partK n) (hkn : ∀ n, partK n ≤ n)
+    (hgap : ∀ n, boundB n + 1 ≤
+      partK n * sizeBound n * 2 ^ (2 * partK n)) :
+    ¬ Tendsto (errBadOfAveraging partK boundB
+      (fun n => sizeBound n * n * 2 ^ n)) atTop (nhds 0) := by
+  intro ht
+  have hev := ht.eventually (Iio_mem_nhds
+    (show (0 : ℝ) < (1 : ℝ) / 2 by norm_num))
+  obtain ⟨n, hn⟩ := hev.exists
+  have hn' : errBadOfAveraging partK boundB
+      (fun n => sizeBound n * n * 2 ^ n) n < (1 : ℝ) / 2 := hn
+  have hge := errBadOfAveraging_trivial_ge_one (hk0 n) (hkn n)
+    (hgap n)
+  linarith
+
+/-! ## Stage 10 (mint_05): Transform32_v2 degree lower bound
+
+Verdict: the O(1)-degree clause of
+`MissingLemma_Transform32_v2` is FALSE for unrestricted
+hidden width `h`, already for the majority output gate.
+DISCHARGED here (`maj_degree_lower`): for `h = 2^m + 1`
+(`m ≥ 1`), any monomial-list gate over `Fin h × Fin 2` with
+`DegreeBound D` representing the majority indicator
+`[wt ≥ 2^{m-1}+1]` on one-hot inputs has `D ≥ 2^m = h - 1`.
+Proof kernel: the functional
+`Φ(G) = ∑_{b : b_{j0} = false} G.eval (oneHotVec b)` over F₂.
+Each monomial contributes `0` if `|s| + 1 < h`
+(`sum_monomial_oneHot_eq_zero`: its pattern class inside the
+half-cube has even cardinality `2^{h-|T|}`, `|T| ≤ |s|+1`),
+hence `Φ(G) = 0` when `D + 1 < h`
+(`sum_eval_oneHot_j0_eq_zero`). But for majority,
+`Φ = #{b : b_{j0} = false, wt ≥ t}` cast to F₂ equals `1`
+(`maj_count_odd`): the count is `∑_{s ≥ t} C(2^m, s)`, odd
+since `C(2^m, s)` is even for `0 < s < 2^m`
+(`even_choose_two_pow`, via Lucas) and the top term is `1`.
+Consequently `MissingLemma_Transform32_v2` as stated
+(uniform constant `D` for all `h`) is DISPROVED for the
+majority family `h = 2^m + 1` within this shape: the
+paper's O(1) clause must use additional structure absent
+from the fragments (SYM middle gates with poly(n) wires per
+input and the specific 1hotSUM internal definition; the
+transformed gate there is not the unrestricted majority
+indicator over `h` free THR bits). Gated form: `D ≥ h-1`
+with `h ≤ sizeBound/2` from the size gate — our exact
+transform's `D = 2h` is within a factor 2 of optimal for
+this shape (`transform_degreeBound` vs `maj_degree_lower`).
+The v2 statement remains in file as the named gap for the
+paper-shaped subclass; its unrestricted reading is refuted
+by the majority family (recorded, statement not edited). -/
+
+theorem sum_ite_eq_card_cast {α : Type*} (P : α → Prop)
+    [DecidablePred P] (s : Finset α) :
+    (∑ b ∈ s, (if P b then (1 : ZMod 2) else 0)) =
+      ((s.filter P).card : ZMod 2) := by
+  simp only [Finset.card_filter, Nat.cast_sum, Nat.cast_ite,
+    Nat.cast_one, Nat.cast_zero]
+
+theorem exists_bit_lt {m s : Nat} (hs0 : 0 < s) (hs : s < 2 ^ m) :
+    ∃ i < m, s / 2 ^ i % 2 = 1 := by
+  induction m generalizing s with
+  | zero =>
+    simp at hs
+    omega
+  | succ m ih =>
+    by_cases h2 : s % 2 = 1
+    · exact ⟨0, by omega, by simp [h2]⟩
+    · have hs2 : 0 < s / 2 := by omega
+      have hslt : s / 2 < 2 ^ m := by
+        have hpow : (2 : ℕ) ^ (m + 1) = 2 * 2 ^ m :=
+          pow_succ' 2 m
+        omega
+      obtain ⟨i, hi, hbit⟩ := ih hs2 hslt
+      refine ⟨i + 1, by omega, ?_⟩
+      have heq : s / 2 ^ (i + 1) = (s / 2) / 2 ^ i := by
+        rw [pow_succ', Nat.div_div_eq_div_mul]
+      rw [heq]
+      exact hbit
+
+/-- DISCHARGED (Lucas): `C(2^m, s)` is even for `0 < s < 2^m`. -/
+theorem even_choose_two_pow {m s : Nat} (hs0 : 0 < s)
+    (hs : s < 2 ^ m) : Even ((2 ^ m).choose s) := by
+  obtain ⟨i, hi, hbit⟩ := exists_bit_lt hs0 hs
+  have h1 : (2 : ℕ) ^ m < 2 ^ (m + 1) := by
+    rw [pow_succ']
+    have hpos : 0 < (2 : ℕ) ^ m := pow_pos (by norm_num) m
+    omega
+  have h2 : s < 2 ^ (m + 1) :=
+    lt_of_lt_of_le hs
+      (Nat.pow_le_pow_right (by norm_num) (Nat.le_succ m))
+  have hluc := Choose.choose_modEq_prod_range_choose_nat
+    (p := 2) (a := m + 1) (n := 2 ^ m) (k := s) h1 h2
+  have hdiv : (2 ^ m) / 2 ^ i = 2 ^ (m - i) := by
+    have hmul : (2 : ℕ) ^ i * 2 ^ (m - i) = 2 ^ m := by
+      rw [← pow_add, Nat.add_sub_cancel' hi.le]
+    rw [← hmul, Nat.mul_div_cancel_left _
+      (pow_pos (by norm_num) i)]
+  have hmod0 : (2 ^ m) / 2 ^ i % 2 = 0 := by
+    rw [hdiv]
+    obtain ⟨t, ht⟩ : ∃ t, m - i = t + 1 :=
+      ⟨m - i - 1, by omega⟩
+    rw [ht, pow_succ, mul_comm (2 ^ t) 2]
+    exact Nat.mul_mod_right 2 (2 ^ t)
+  have hprod : (∏ j ∈ Finset.range (m + 1),
+      ((2 ^ m) / 2 ^ j % 2).choose (s / 2 ^ j % 2)) = 0 := by
+    apply Finset.prod_eq_zero
+      (Finset.mem_range.mpr (by omega : i < m + 1))
+    rw [hmod0, hbit]
+    exact Nat.choose_eq_zero_of_lt (by norm_num)
+  rw [hprod] at hluc
+  exact even_iff_two_dvd.mpr (Nat.modEq_zero_iff_dvd.mp hluc)
+
+/-- DISCHARGED: a monomial pattern class inside the
+half-cube `{b | b j0 = false}` has even cardinality when
+`|s| + 1 < h` (it is a column of size `2^{h-|T|}`, `|T| ≤
+|s|+1`, or empty when inconsistent). -/
+theorem card_pattern_even {h : Nat}
+    (s : Finset (Fin h × Fin 2)) (j0 : Fin h)
+    (hs : s.card + 1 < h) :
+    Even ((Finset.univ.filter (fun b : Fin h → Bool =>
+      b j0 = false ∧ ∀ p ∈ s, oneHotVec b p = 1)).card) := by
+  by_cases hboth : ∃ j, (j, 0) ∈ s ∧ (j, 1) ∈ s
+  · obtain ⟨j, h0s, h1s⟩ := hboth
+    have hempty : Finset.univ.filter (fun b : Fin h → Bool =>
+        b j0 = false ∧ ∀ p ∈ s, oneHotVec b p = 1) = ∅ := by
+      apply Finset.filter_false_of_mem
+      intro b _ hb
+      have h0 := hb.2 (j, 0) h0s
+      have h1 := hb.2 (j, 1) h1s
+      rw [oneHotVec_snd_zero] at h0
+      rw [oneHotVec_snd_one] at h1
+      cases hbv : b j <;> simp [hbv] at h0 h1
+    rw [hempty, Finset.card_empty]
+    exact ⟨0, by simp⟩
+  by_cases hj0 : (j0, 1) ∈ s
+  · have hempty : Finset.univ.filter (fun b : Fin h → Bool =>
+        b j0 = false ∧ ∀ p ∈ s, oneHotVec b p = 1) = ∅ := by
+      apply Finset.filter_false_of_mem
+      intro b _ hb
+      have h1 := hb.2 (j0, 1) hj0
+      rw [oneHotVec_snd_one] at h1
+      cases hbv : b j0 <;> simp [hbv] at h1 hb
+    rw [hempty, Finset.card_empty]
+    exact ⟨0, by simp⟩
+  · have hcons : ∀ j : Fin h, ¬ ((j, 0) ∈ s ∧ (j, 1) ∈ s) :=
+      fun j hj => hboth ⟨j, hj⟩
+    set T : Finset (Fin h) := insert j0 (s.image Prod.fst) with hTdef
+    set z0 : Fin h → Bool :=
+      fun j => if (j, 1) ∈ s then true else false with hz0def
+    have hset : Finset.univ.filter (fun b : Fin h → Bool =>
+        b j0 = false ∧ ∀ p ∈ s, oneHotVec b p = 1) =
+        Column h (Finset.univ \ T) z0 := by
+      ext b
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+        mem_column, Finset.mem_sdiff, not_not]
+      constructor
+      · rintro ⟨hj0b, hp⟩ j hjT
+        rw [Finset.mem_insert] at hjT
+        rcases hjT with hjeq | hjimg
+        · rw [hjeq]
+          show b j0 = z0 j0
+          rw [hj0b]
+          show (false : Bool) =
+            (if (j0, 1) ∈ s then true else false)
+          rw [if_neg hj0]
+        · obtain ⟨p, hps, hpeq⟩ := Finset.mem_image.mp hjimg
+          obtain ⟨jj, c⟩ := p
+          simp only [] at hpeq
+          subst hpeq
+          have hp1 := hp (jj, c) hps
+          have hc : c = 0 ∨ c = 1 := by
+            fin_cases c <;> simp
+          show b jj = z0 jj
+          rcases hc with rfl | rfl
+          · have hnot1 : (jj, 1) ∉ s :=
+              fun h1 => hcons jj ⟨hps, h1⟩
+            have hbj : b jj = false := by
+              rw [oneHotVec_snd_zero] at hp1
+              cases hbv : b jj <;> simp [hbv] at hp1 ⊢
+            rw [hbj]
+            show (false : Bool) =
+              (if (jj, 1) ∈ s then true else false)
+            rw [if_neg hnot1]
+          · have hbj : b jj = true := by
+              rw [oneHotVec_snd_one] at hp1
+              cases hbv : b jj <;> simp [hbv] at hp1 ⊢
+            rw [hbj]
+            show (true : Bool) =
+              (if (jj, 1) ∈ s then true else false)
+            rw [if_pos hps]
+      · intro hcol
+        have hbj0 : b j0 = z0 j0 :=
+          hcol j0 (Finset.mem_insert_self j0 _)
+        have hz0j0 : z0 j0 = false := by
+          show (if (j0, 1) ∈ s then true else false) = false
+          rw [if_neg hj0]
+        refine ⟨by rw [hbj0, hz0j0], ?_⟩
+        intro p hp
+        obtain ⟨j, c⟩ := p
+        have hjT : j ∈ T :=
+          Finset.mem_insert_of_mem
+            (Finset.mem_image.mpr ⟨(j, c), hp, rfl⟩)
+        have hbj : b j = z0 j := hcol j hjT
+        have hc : c = 0 ∨ c = 1 := by
+          fin_cases c <;> simp
+        rcases hc with rfl | rfl
+        · have hnot1 : (j, 1) ∉ s :=
+            fun h1 => hcons j ⟨hp, h1⟩
+          have hbjf : b j = false := by
+            rw [hbj]
+            show (if (j, 1) ∈ s then true else false) = false
+            rw [if_neg hnot1]
+          rw [oneHotVec_snd_zero, hbjf]
+          simp
+        · have hbjt : b j = true := by
+            rw [hbj]
+            show (if (j, 1) ∈ s then true else false) = true
+            rw [if_pos hp]
+          rw [oneHotVec_snd_one, hbjt]
+          simp
+    rw [hset, column_card_eq]
+    have hTcard : T.card ≤ s.card + 1 := by
+      calc T.card ≤ (s.image Prod.fst).card + 1 :=
+            Finset.card_insert_le _ _
+        _ ≤ s.card + 1 :=
+            Nat.add_le_add_right Finset.card_image_le 1
+    have hcompl : (Finset.univ \ T).card = h - T.card := by
+      rw [Finset.card_sdiff_of_subset (Finset.subset_univ T),
+        Finset.card_univ, Fintype.card_fin]
+    rw [hcompl]
+    have hm1 : 1 ≤ h - T.card := by omega
+    obtain ⟨t, ht⟩ : ∃ t, h - T.card = t + 1 :=
+      ⟨h - T.card - 1, by omega⟩
+    rw [ht, pow_succ]
+    exact ⟨2 ^ t, by ring⟩
+
+/-- DISCHARGED: one monomial of size `≤ D` with `D + 1 < h`
+contributes `0` to `Φ` (its pattern count is even). -/
+theorem sum_monomial_oneHot_eq_zero {h : Nat}
+    (s : Finset (Fin h × Fin 2)) (j0 : Fin h) {D : Nat}
+    (hsD : s.card ≤ D) (hD : D + 1 < h) :
+    (∑ b ∈ Finset.univ.filter (fun b : Fin h → Bool =>
+      b j0 = false), ∏ p ∈ s, oneHotVec b p) = 0 := by
+  have hprod : ∀ b : Fin h → Bool,
+      (∏ p ∈ s, oneHotVec b p) =
+        (if ∀ p ∈ s, oneHotVec b p = 1 then (1 : ZMod 2)
+          else 0) := by
+    intro b
+    by_cases hb : ∀ p ∈ s, oneHotVec b p = 1
+    · rw [if_pos hb]
+      exact Finset.prod_eq_one (fun p hp => hb p hp)
+    · rw [if_neg hb]
+      push_neg at hb
+      obtain ⟨p, hps, hp1⟩ := hb
+      obtain ⟨j, c⟩ := p
+      apply Finset.prod_eq_zero hps
+      have hc : c = 0 ∨ c = 1 := by
+        fin_cases c <;> simp
+      rcases hc with rfl | rfl
+      · rw [oneHotVec_snd_zero] at hp1 ⊢
+        cases hbv : b j <;> simp [hbv] at hp1 ⊢
+      · rw [oneHotVec_snd_one] at hp1 ⊢
+        cases hbv : b j <;> simp [hbv] at hp1 ⊢
+  rw [Finset.sum_congr rfl (fun b _ => hprod b),
+    sum_ite_eq_card_cast, Finset.filter_filter]
+  have hev := card_pattern_even s j0 (by omega)
+  obtain ⟨r, hr⟩ := hev
+  rw [hr]
+  have h2z : ((2 : ℕ) : ZMod 2) = 0 := by decide
+  calc ((r + r : ℕ) : ZMod 2) = ((2 : ℕ) : ZMod 2) * (r : ZMod 2) := by
+        push_cast; ring
+    _ = 0 := by rw [h2z]; exact zero_mul _
+
+/-- DISCHARGED: `Φ(G) = 0` for every gate of degree
+`D` with `D + 1 < h` (sum over monomials). -/
+theorem sum_eval_oneHot_j0_eq_zero {h : Nat}
+    (G : PolyF2Gate (Fin h × Fin 2)) (j0 : Fin h) {D : Nat}
+    (hdeg : G.DegreeBound D) (hD : D + 1 < h) :
+    (∑ b ∈ Finset.univ.filter (fun b : Fin h → Bool =>
+      b j0 = false), G.eval (oneHotVec b)) = 0 := by
+  unfold PolyF2Gate.eval
+  rw [Finset.sum_comm]
+  exact Finset.sum_eq_zero (fun s hs =>
+    sum_monomial_oneHot_eq_zero s j0 (hdeg s hs) hD)
+
+/-- DISCHARGED: weight-`s` fiber inside the half-cube
+`{b | b j0 = false}` has cardinality `C(2^m, s)`. -/
+theorem card_weight_fiber {m : Nat} (j0 : Fin (2 ^ m + 1))
+    (s : Nat) :
+    ((Finset.univ.filter (fun b : Fin (2 ^ m + 1) → Bool =>
+      b j0 = false ∧
+        (∑ j, (if b j then (1 : Nat) else 0)) = s))).card =
+      (2 ^ m).choose s := by
+  have hbij : ((Finset.univ.filter
+        (fun b : Fin (2 ^ m + 1) → Bool => b j0 = false ∧
+          (∑ j, (if b j then (1 : Nat) else 0)) = s))).card =
+      ((Finset.univ.erase j0).powersetCard s).card := by
+    apply Finset.card_bij
+      (fun b _ => Finset.univ.filter (fun j => b j = true))
+    · intro b hb
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        at hb
+      rw [Finset.mem_powersetCard]
+      refine ⟨?_, ?_⟩
+      · intro j hj
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+          at hj
+        rw [Finset.mem_erase]
+        refine ⟨fun h => ?_, Finset.mem_univ j⟩
+        subst h
+        rw [hb.1] at hj
+        exact Bool.false_ne_true hj
+      · have hwt : (Finset.univ.filter
+            (fun j => b j = true)).card =
+            ∑ j, (if b j then (1 : Nat) else 0) := by
+          rw [Finset.card_filter]
+        rw [hwt]
+        exact hb.2
+    · intro b1 _ b2 _ h
+      funext j
+      have hj : (j ∈ Finset.univ.filter (fun j => b1 j = true)) ↔
+          (j ∈ Finset.univ.filter (fun j => b2 j = true)) := by
+        rw [h]
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        at hj
+      cases hb1j : b1 j <;> cases hb2j : b2 j <;> simp_all
+    · intro T hT
+      have hT' := Finset.mem_powersetCard.mp hT
+      have hj0T : j0 ∉ T := fun hj =>
+        (Finset.mem_erase.mp (hT'.1 hj)).1 rfl
+      refine ⟨fun j => decide (j ∈ T), ?_, ?_⟩
+      · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        refine ⟨?_, ?_⟩
+        · show decide (j0 ∈ T) = false
+          simp only [decide_eq_false_iff_not]
+          exact hj0T
+        · have hsum : (∑ j, (if decide (j ∈ T)
+              then (1 : Nat) else 0)) = T.card := by
+            simp [Finset.sum_boole]
+          exact hsum.trans hT'.2
+      · ext j
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+          decide_eq_true_eq]
+  rw [hbij, Finset.card_powersetCard,
+    Finset.card_erase_of_mem (Finset.mem_univ j0),
+    Finset.card_univ, Fintype.card_fin]
+  simp
+
+/-- DISCHARGED: for `h = 2^m + 1` (`m ≥ 1`), majority with
+threshold `2^{m-1} + 1` has odd count in the half-cube
+`{b | b j0 = false}` (only the top binomial term survives
+mod 2, by Lucas). -/
+theorem maj_count_odd {m : Nat} (hm : 1 ≤ m)
+    (j0 : Fin (2 ^ m + 1)) :
+    Odd ((Finset.univ.filter (fun b : Fin (2 ^ m + 1) → Bool =>
+      b j0 = false ∧
+        2 ^ (m - 1) + 1 ≤
+          ∑ j, (if b j then (1 : Nat) else 0))).card) := by
+  obtain ⟨m', rfl⟩ := Nat.exists_eq_succ_of_ne_zero
+    (show m ≠ 0 by omega)
+  have hcard : (Finset.univ.filter
+        (fun b : Fin (2 ^ (m' + 1) + 1) → Bool =>
+          b j0 = false ∧
+            2 ^ m' + 1 ≤
+              ∑ j, (if b j then (1 : Nat) else 0))).card =
+      ∑ s ∈ Finset.Ico (2 ^ m' + 1) (2 ^ (m' + 1) + 1),
+        (2 ^ (m' + 1)).choose s := by
+    have hmaps : ∀ b ∈ Finset.univ.filter
+        (fun b : Fin (2 ^ (m' + 1) + 1) → Bool =>
+          b j0 = false ∧
+            2 ^ m' + 1 ≤
+              ∑ j, (if b j then (1 : Nat) else 0)),
+        (∑ j, (if b j then (1 : Nat) else 0)) ∈
+          Finset.Ico (2 ^ m' + 1) (2 ^ (m' + 1) + 1) := by
+      intro b hb
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        at hb
+      rw [Finset.mem_Ico]
+      refine ⟨hb.2, ?_⟩
+      have hsplit : (∑ j, (if b j then (1 : Nat) else 0)) =
+          ∑ j ∈ Finset.univ.erase j0,
+            (if b j then (1 : Nat) else 0) := by
+        rw [← Finset.add_sum_erase Finset.univ _
+          (Finset.mem_univ j0)]
+        simp [hb.1]
+      rw [hsplit]
+      refine ((Finset.sum_le_card_nsmul (Finset.univ.erase j0)
+        (fun j => if b j then (1 : Nat) else 0) 1
+        (fun j _ => by cases hb2 : b j <;> decide)).trans_eq
+        ?_).trans_lt (show (2 ^ (m' + 1) : Nat) < 2 ^ (m' + 1) + 1
+          from Nat.lt_succ_self _)
+      simp only [nsmul_eq_mul, Nat.cast_id,
+        Finset.card_erase_of_mem (Finset.mem_univ j0),
+        Finset.card_univ, Fintype.card_fin, Nat.add_sub_cancel,
+        mul_one]
+    rw [Finset.card_eq_sum_card_fiberwise hmaps]
+    apply Finset.sum_congr rfl
+    intro s hs
+    rw [Finset.mem_Ico] at hs
+    have hset : (Finset.univ.filter
+          (fun b : Fin (2 ^ (m' + 1) + 1) → Bool =>
+            b j0 = false ∧
+              2 ^ m' + 1 ≤
+                ∑ j, (if b j then (1 : Nat) else 0))).filter
+        (fun b => (∑ j, (if b j then (1 : Nat) else 0)) = s) =
+        Finset.univ.filter (fun b : Fin (2 ^ (m' + 1) + 1) →
+          Bool => b j0 = false ∧
+            (∑ j, (if b j then (1 : Nat) else 0)) = s) := by
+      ext b
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      constructor
+      · rintro ⟨⟨h1, -⟩, h2⟩
+        exact ⟨h1, h2⟩
+      · rintro ⟨h1, h2⟩
+        exact ⟨⟨h1, by omega⟩, h2⟩
+    rw [hset]
+    exact card_weight_fiber j0 s
+  have hcast : (((Finset.univ.filter
+        (fun b : Fin (2 ^ (m' + 1) + 1) → Bool =>
+          b j0 = false ∧
+            2 ^ m' + 1 ≤
+              ∑ j, (if b j then (1 : Nat) else 0))).card : ℕ) :
+        ZMod 2) = 1 := by
+    rw [hcard, Nat.cast_sum,
+      Finset.sum_eq_single (2 ^ (m' + 1))]
+    · simp
+    · intro s hs hne
+      rw [Finset.mem_Ico] at hs
+      have hev := even_choose_two_pow (m := m' + 1) (s := s)
+        (by omega) (by omega)
+      obtain ⟨r, hr⟩ := hev
+      rw [hr]
+      have h2z : ((2 : ℕ) : ZMod 2) = 0 := by decide
+      calc ((r + r : ℕ) : ZMod 2) =
+            ((2 : ℕ) : ZMod 2) * (r : ZMod 2) := by
+            push_cast; ring
+        _ = 0 := by rw [h2z]; exact zero_mul _
+    · intro hmem
+      exfalso
+      apply hmem
+      rw [Finset.mem_Ico]
+      have hpow : (1 : ℕ) ≤ 2 ^ m' := Nat.one_le_two_pow
+      have h2m : (2 : ℕ) ^ (m' + 1) = 2 * 2 ^ m' := pow_succ' 2 m'
+      omega
+  have hmod : ((Finset.univ.filter
+        (fun b : Fin (2 ^ (m' + 1) + 1) → Bool =>
+          b j0 = false ∧
+            2 ^ m' + 1 ≤
+              ∑ j, (if b j then (1 : Nat) else 0))).card) % 2 = 1 := by
+    have hcast' : (((Finset.univ.filter
+          (fun b : Fin (2 ^ (m' + 1) + 1) → Bool =>
+            b j0 = false ∧
+              2 ^ m' + 1 ≤
+                ∑ j, (if b j then (1 : Nat) else 0))).card : ℕ) :
+          ZMod 2) = ((1 : ℕ) : ZMod 2) := by
+      rw [Nat.cast_one]
+      exact hcast
+    have h := (ZMod.natCast_eq_natCast_iff _ _ 2).mp hcast'
+    exact h
+  exact Nat.odd_iff.mpr hmod
+
+/-- DISCHARGED (degree lower bound): representing majority
+on `h = 2^m + 1` variables (`m ≥ 1`) by a monomial-list gate
+over one-hot variables requires degree `D ≥ 2^m = h - 1`.
+Hence no uniform `O(1)` degree `D` works for all `h` in
+this shape: `MissingLemma_Transform32_v2`'s O(1) clause is
+false for unrestricted `h` (majority family); at gated `h`
+the bound is `D ≥ h - 1` with `h ≤ sizeBound/2`. -/
+theorem maj_degree_lower {m : Nat} (hm : 1 ≤ m)
+    (j0 : Fin (2 ^ m + 1))
+    (G : PolyF2Gate (Fin (2 ^ m + 1) × Fin 2)) {D : Nat}
+    (hdeg : G.DegreeBound D)
+    (hrep : ∀ b : Fin (2 ^ m + 1) → Bool,
+      G.eval (oneHotVec b) =
+        (if 2 ^ (m - 1) + 1 ≤
+          ∑ j, (if b j then (1 : Nat) else 0)
+          then (1 : ZMod 2) else 0)) :
+    2 ^ m ≤ D := by
+  by_contra hlt
+  push_neg at hlt
+  have hzero := sum_eval_oneHot_j0_eq_zero G j0 hdeg
+    (show D + 1 < 2 ^ m + 1 by omega)
+  have hone : (∑ b ∈ Finset.univ.filter
+      (fun b : Fin (2 ^ m + 1) → Bool => b j0 = false),
+      G.eval (oneHotVec b)) = 1 := by
+    rw [Finset.sum_congr rfl (fun b _ => hrep b),
+      sum_ite_eq_card_cast, Finset.filter_filter]
+    have hodd := maj_count_odd hm j0
+    obtain ⟨r, hr⟩ := hodd
+    rw [hr, Nat.cast_add, Nat.cast_mul, Nat.cast_one,
+      show ((2 : ℕ) : ZMod 2) = 0 from by decide]
+    simp
+  rw [hone] at hzero
+  exact one_ne_zero hzero
+
+/-! ## Stage 11 (mint_05): symbolic shared evaluation op-count
+
+Symbolic shared evaluation: instead of evaluating polys per
+assignment, for each specification `w` (column) determine
+each monomial's restriction to the column once (a monomial
+over one-hot variables restricts to either `0` or the
+indicator of a single assignment of the column), and reuse
+across columns. Cost model discharged here as definitions
+and bounds only (`symbolicOpCount_le`,
+`symbolicOpCount_le_of_mons`): total
+`(#specs) · (total monomials) + 2^n`. Analysis (record):
+with our exact polys `total monomials ≤ 3·2^{2h}`, symbolic
+is worse than naive unless the `(D, M)` family fields of
+mint_04 Stage 2 supply `M(n)` with `log2 M(n) ≲ k`; the
+paper's Lemma 5.3 saving mechanism is collective summation
+over the Thm 5.2 choices `a(z, r)` (randomized multi-output
+polys over gate outputs), not monomial sharing, and remains
+the named `lemma53_saving` field. No saving is claimed from
+symbolic sharing for this poly family. -/
+
+/-- Symbolic shared-evaluation cost: per-specification
+monomial-restriction work plus one pass over all assignments. -/
+def symbolicOpCount {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) : Nat :=
+  (Fintype.card (Spec I)) *
+    (∑ i, ((transform C).poly i).mons.card) + 2 ^ n
+
+/-- DISCHARGED: symbolic cost in spec-count form. -/
+theorem symbolicOpCount_le {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) :
+    symbolicOpCount C I ≤
+      (2 : ℕ) ^ (n - I.card) *
+        (∑ i, ((transform C).poly i).mons.card) + 2 ^ n := by
+  unfold symbolicOpCount
+  rw [spec_card_nat]
+
+/-- DISCHARGED (conditional form): given a monomial-count
+bound `M` for the transform family of `C`, symbolic cost is
+at most `2^{n-|I|} · M + 2^n`. At paper parameters the
+saving form `2^{n-n^{ε/100}}` would require
+`log2 M ≲ |I| - n^{ε/100}` (named family input); with our
+exact polys `M ≤ 3·2^{2h}` this is false-shaped. -/
+theorem symbolicOpCount_le_of_mons {n h : Nat}
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) {M : Nat}
+    (hM : (∑ i, ((transform C).poly i).mons.card) ≤ M) :
+    symbolicOpCount C I ≤
+      (2 : ℕ) ^ (n - I.card) * M + 2 ^ n := by
+  refine (symbolicOpCount_le C I).trans ?_
+  apply Nat.add_le_add_right
+  apply Nat.mul_le_mul_left
+  exact hM
+
+/-! ## Stage 12 (mint_06): joint (I,w) fiber counting (Thm 4.5 route)
+
+Improvement over mint_04/05 pivotal-pair averaging: count
+`(I, w)` pairs jointly at spec level. For a gate `g` and
+partition `I`, a specification `w` is bad (gate non-constant
+on its column) only if the outside weight
+`B_I(w) = ∑_{j∉I} w_j·bit(w_j)` lies in the interval
+`[t - P_I, t - N_I - 1]` of length `W_I`
+(`P_I`/`N_I` = positive/negative inside weight sums,
+`W_I = ∑_{j∈I} |w_j|`): the column's attainable sums lie in
+`[B_I + N_I, B_I + P_I]`, and non-constancy straddles `t`.
+Hence `gateBadSpecs g I ≤ W_I · FmaxSpec g I` where
+`FmaxSpec` is the largest fiber of `B_I` over specs
+(`gateBadSpecs_le`, DISCHARGED). Averaging over `I`
+(`exists_good_partition_fiber`, DISCHARGED) gives a
+`C`-dependent partition whose bad-spec count is bounded by
+the fiber quantity — no `2^k` extension loss (specs, not
+full assignments). The remaining analytic input is the
+Erdős–Littlewood–Offord fiber bound, named exactly in
+`exists_good_partition_eo`'s hypothesis `heo`:
+`(W_I(g) + 1) · FmaxSpec g I ≤ eoBound` for all gates `I`.
+At unit weights Sperner/antichain gives
+`FmaxSpec ≤ C(n-|I|, ⌊(n-|I|)/2⌋)` (sign-flip reduction;
+not formalized here — no Sperner file in the local Mathlib
+tree checked this loop), whence fraction
+`≤ 2h·(k+1)·C(n-k,⌊(n-k)/2⌋)/((B+1)·2^{n-k})`, i.e.
+`~ 2h(k+1)/((B+1)√(n-k))` — at paper parameters
+`n^{-2ε/5}`-scale, NON-vacuous (record computation);
+general weights need `W_I`-aware EO (named `heo`).
+Fragment basis as in Stage 6 (Thm 4.5 truncated tail;
+search runtime unmodelled). -/
+
+/-- Outside weight sum of a gate at specification `w`
+(values on `Fin n` agreeing with `w` outside `I`). -/
+def weightOutside {n : Nat} (g : ThrGate n) (I : Finset (Fin n))
+    (z : Fin n → Bool) : ℤ :=
+  ∑ j ∈ Finset.univ.filter (fun j => j ∉ I),
+    g.w j * (if z j then (1 : ℤ) else 0)
+
+/-- Positive inside weight sum. -/
+def posWeightIn {n : Nat} (g : ThrGate n) (I : Finset (Fin n)) : ℤ :=
+  ∑ j ∈ I.filter (fun j => 0 < g.w j), g.w j
+
+/-- Negative inside weight sum. -/
+def negWeightIn {n : Nat} (g : ThrGate n) (I : Finset (Fin n)) : ℤ :=
+  ∑ j ∈ I.filter (fun j => g.w j < 0), g.w j
+
+/-- Total absolute inside weight. -/
+def absWeightIn {n : Nat} (g : ThrGate n) (I : Finset (Fin n)) :
+    Nat :=
+  ∑ j ∈ I, (g.w j).natAbs
+
+/-- Largest fiber of the outside weight over specifications. -/
+def FmaxSpec {n : Nat} (g : ThrGate n) (I : Finset (Fin n)) :
+    Nat :=
+  (Finset.univ.image
+    (fun w : Spec I => weightOutside g I (extendSpec w))).sup
+    (fun s => (Finset.univ.filter
+      (fun w : Spec I =>
+        weightOutside g I (extendSpec w) = s)).card)
+
+/-- Bad specifications of a single gate at `I`. -/
+def gateBadSpecs {n : Nat} (g : ThrGate n) (I : Finset (Fin n)) :
+    Nat :=
+  (Finset.univ.filter (fun w : Spec I =>
+    GateNonConstOnColumn g (Column n I (extendSpec w)))).card
+
+theorem sum_split_weight {n : Nat} (g : ThrGate n)
+    {I : Finset (Fin n)} {z x : Fin n → Bool}
+    (hx : x ∈ Column n I z) :
+    (∑ j, g.w j * (if x j then (1 : ℤ) else 0)) =
+      weightOutside g I z +
+        ∑ j ∈ I, g.w j * (if x j then (1 : ℤ) else 0) := by
+  have hfilter : Finset.univ.filter (fun j => j ∈ I) = I := by
+    ext j
+    simp
+  have hsum : (∑ j, g.w j * (if x j then (1 : ℤ) else 0)) =
+      (∑ j ∈ I, g.w j * (if x j then (1 : ℤ) else 0)) +
+        ∑ j ∈ Finset.univ.filter (fun j => j ∉ I),
+          g.w j * (if x j then (1 : ℤ) else 0) := by
+    rw [← Finset.sum_filter_add_sum_filter_not Finset.univ
+      (fun j => j ∈ I), hfilter]
+  rw [hsum, add_comm]
+  congr 1
+  unfold weightOutside
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [Finset.mem_filter] at hj
+  rw [(mem_column.mp hx) j hj.2]
+
+theorem inside_sum_bounds {n : Nat} (g : ThrGate n)
+    (I : Finset (Fin n)) (x : Fin n → Bool) :
+    negWeightIn g I ≤
+        ∑ j ∈ I, g.w j * (if x j then (1 : ℤ) else 0) ∧
+      (∑ j ∈ I, g.w j * (if x j then (1 : ℤ) else 0)) ≤
+        posWeightIn g I := by
+  constructor
+  · have hterm : ∀ j ∈ I,
+        (if g.w j < 0 then g.w j else 0) ≤
+          g.w j * (if x j then (1 : ℤ) else 0) := by
+      intro j _
+      by_cases hj : g.w j < 0
+      · rw [if_pos hj]
+        cases hb : x j <;> simp [hb, hj.le]
+      · rw [if_neg hj]
+        cases hb : x j <;> simp [hb, le_of_not_gt hj]
+    calc negWeightIn g I =
+          ∑ j ∈ I, (if g.w j < 0 then g.w j else 0) := by
+          unfold negWeightIn
+          rw [Finset.sum_filter]
+      _ ≤ ∑ j ∈ I, g.w j * (if x j then (1 : ℤ) else 0) :=
+          Finset.sum_le_sum hterm
+  · have hterm : ∀ j ∈ I,
+        g.w j * (if x j then (1 : ℤ) else 0) ≤
+          (if 0 < g.w j then g.w j else 0) := by
+      intro j _
+      by_cases hj : 0 < g.w j
+      · rw [if_pos hj]
+        cases hb : x j <;> simp [hb, hj.le]
+      · rw [if_neg hj]
+        cases hb : x j <;> simp [hb, le_of_not_gt hj]
+    calc (∑ j ∈ I, g.w j * (if x j then (1 : ℤ) else 0))
+        ≤ ∑ j ∈ I, (if 0 < g.w j then g.w j else 0) :=
+          Finset.sum_le_sum hterm
+      _ = posWeightIn g I := by
+          unfold posWeightIn
+          rw [Finset.sum_filter]
+
+theorem absWeightIn_cast {n : Nat} (g : ThrGate n)
+    (I : Finset (Fin n)) :
+    ((absWeightIn g I : ℕ) : ℤ) =
+      posWeightIn g I - negWeightIn g I := by
+  have hterm : ∀ j ∈ I, ((g.w j).natAbs : ℤ) =
+      (if 0 < g.w j then g.w j
+        else if g.w j < 0 then -(g.w j) else 0) := by
+    intro j _
+    rw [Int.natCast_natAbs]
+    rcases lt_trichotomy (g.w j) 0 with h | h | h
+    · rw [abs_of_neg h, if_neg (not_lt.mpr h.le), if_pos h]
+    · simp [h]
+    · rw [abs_of_pos h, if_pos h]
+  have hsplit : (∑ j ∈ I, ((g.w j).natAbs : ℤ)) =
+      (∑ j ∈ I.filter (fun j => 0 < g.w j), g.w j) +
+        (∑ j ∈ I.filter (fun j => g.w j < 0), -(g.w j)) := by
+    rw [Finset.sum_congr rfl hterm,
+      ← Finset.sum_filter_add_sum_filter_not I
+        (fun j => 0 < g.w j)]
+    congr 1
+    · apply Finset.sum_congr rfl
+      intro j hj
+      rw [Finset.mem_filter] at hj
+      rw [if_pos hj.2]
+    · rw [← Finset.sum_filter_add_sum_filter_not
+        (I.filter (fun j => ¬ 0 < g.w j)) (fun j => g.w j < 0)]
+      have hff : (I.filter (fun j => ¬ 0 < g.w j)).filter
+          (fun j => g.w j < 0) = I.filter (fun j => g.w j < 0) := by
+        ext j
+        simp only [Finset.mem_filter, not_lt]
+        constructor
+        · rintro ⟨⟨h1, -⟩, h2⟩
+          exact ⟨h1, h2⟩
+        · rintro ⟨h1, h2⟩
+          exact ⟨⟨h1, by omega⟩, h2⟩
+      rw [hff]
+      have h1 : (∑ j ∈ I.filter (fun j => g.w j < 0),
+          (if 0 < g.w j then g.w j
+            else if g.w j < 0 then -(g.w j) else 0)) =
+          ∑ j ∈ I.filter (fun j => g.w j < 0), -(g.w j) := by
+        apply Finset.sum_congr rfl
+        intro j hj
+        rw [Finset.mem_filter] at hj
+        rw [if_neg (by omega), if_pos hj.2]
+      have h2 : (∑ j ∈ (I.filter (fun j => ¬ 0 < g.w j)).filter
+            (fun j => ¬ g.w j < 0),
+          (if 0 < g.w j then g.w j
+            else if g.w j < 0 then -(g.w j) else 0)) = 0 := by
+        apply Finset.sum_eq_zero
+        intro j hj
+        rw [Finset.mem_filter, Finset.mem_filter] at hj
+        rw [if_neg hj.1.2, if_neg hj.2]
+      rw [h1, h2, add_zero]
+  unfold absWeightIn posWeightIn negWeightIn
+  rw [Nat.cast_sum, hsplit]
+  simp only [Finset.sum_neg_distrib, sub_eq_add_neg]
+
+/-- DISCHARGED (fiber bound): bad specs of one gate are
+contained in the weight interval of length `W_I + 1`, each
+fiber at most `FmaxSpec`. -/
+theorem gateBadSpecs_le {n : Nat} (g : ThrGate n)
+    (I : Finset (Fin n)) :
+    gateBadSpecs g I ≤
+      absWeightIn g I * FmaxSpec g I := by
+  have hsubset : Finset.univ.filter (fun w : Spec I =>
+        GateNonConstOnColumn g (Column n I (extendSpec w))) ⊆
+      Finset.univ.filter (fun w : Spec I =>
+        weightOutside g I (extendSpec w) ∈
+          Finset.Icc (g.t - posWeightIn g I)
+            (g.t - negWeightIn g I - 1)) := by
+    intro w hw
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      at hw ⊢
+    obtain ⟨x, hx, y, hy, hne⟩ := hw
+    have hSx := sum_split_weight g hx
+    have hSy := sum_split_weight g hy
+    obtain ⟨hxlo, hxhi⟩ := inside_sum_bounds g I x
+    obtain ⟨hylo, hyhi⟩ := inside_sum_bounds g I y
+    have hSfalse : ∀ u : Fin n → Bool, g.eval u = false →
+        (∑ j, g.w j * (if u j then (1 : ℤ) else 0)) < g.t := by
+      intro u hu
+      unfold ThrGate.eval at hu
+      rw [decide_eq_false_iff_not] at hu
+      omega
+    have hStrue : ∀ u : Fin n → Bool, g.eval u = true →
+        g.t ≤ ∑ j, g.w j * (if u j then (1 : ℤ) else 0) := by
+      intro u hu
+      unfold ThrGate.eval at hu
+      rwa [decide_eq_true_eq] at hu
+    have hval : (g.eval x = false ∧ g.eval y = true) ∨
+        (g.eval x = true ∧ g.eval y = false) := by
+      cases hx2 : g.eval x <;> cases hy2 : g.eval y <;> simp_all
+    rw [Finset.mem_Icc]
+    rcases hval with ⟨hxf, hyt⟩ | ⟨hxt, hyf⟩
+    · have h1 := hSfalse x hxf
+      have h2 := hStrue y hyt
+      constructor <;> omega
+    · have h1 := hStrue x hxt
+      have h2 := hSfalse y hyf
+      constructor <;> omega
+  calc gateBadSpecs g I
+      ≤ (Finset.univ.filter (fun w : Spec I =>
+          weightOutside g I (extendSpec w) ∈
+            Finset.Icc (g.t - posWeightIn g I)
+              (g.t - negWeightIn g I - 1))).card :=
+        Finset.card_le_card hsubset
+    _ = ∑ s ∈ Finset.Icc (g.t - posWeightIn g I)
+          (g.t - negWeightIn g I - 1),
+          (Finset.univ.filter (fun w : Spec I =>
+            weightOutside g I (extendSpec w) = s)).card := by
+        have hmaps : ∀ w ∈ Finset.univ.filter (fun w : Spec I =>
+            weightOutside g I (extendSpec w) ∈
+              Finset.Icc (g.t - posWeightIn g I)
+                (g.t - negWeightIn g I - 1)),
+            weightOutside g I (extendSpec w) ∈
+              Finset.Icc (g.t - posWeightIn g I)
+                (g.t - negWeightIn g I - 1) := by
+          intro w hw
+          exact (Finset.mem_filter.mp hw).2
+        rw [Finset.card_eq_sum_card_fiberwise hmaps]
+        apply Finset.sum_congr rfl
+        intro s hs
+        have hset : (Finset.univ.filter (fun w : Spec I =>
+              weightOutside g I (extendSpec w) ∈
+                Finset.Icc (g.t - posWeightIn g I)
+                  (g.t - negWeightIn g I - 1))).filter
+            (fun w => weightOutside g I (extendSpec w) = s) =
+            Finset.univ.filter (fun w : Spec I =>
+              weightOutside g I (extendSpec w) = s) := by
+          ext w
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+          constructor
+          · rintro ⟨-, h2⟩
+            exact h2
+          · intro h2
+            exact ⟨by rw [h2]; exact hs, h2⟩
+        rw [hset]
+    _ ≤ (Finset.Icc (g.t - posWeightIn g I)
+          (g.t - negWeightIn g I - 1)).card * FmaxSpec g I := by
+        refine (Finset.sum_le_card_nsmul _ _ (FmaxSpec g I) ?_).trans_eq ?_
+        · intro s _
+          by_cases hne : (Finset.univ.filter (fun w : Spec I =>
+              weightOutside g I (extendSpec w) = s)).Nonempty
+          · obtain ⟨w, hw⟩ := hne
+            have hseq : s = weightOutside g I (extendSpec w) :=
+              ((Finset.mem_filter.mp hw).2).symm
+            have hmem : s ∈ Finset.univ.image
+                (fun w : Spec I =>
+                  weightOutside g I (extendSpec w)) := by
+              rw [hseq]
+              exact Finset.mem_image_of_mem _ (Finset.mem_univ w)
+            rw [hseq] at hmem ⊢
+            unfold FmaxSpec
+            exact Finset.le_sup (f := fun s =>
+              (Finset.univ.filter (fun w : Spec I =>
+                weightOutside g I (extendSpec w) = s)).card) hmem
+          · rw [Finset.not_nonempty_iff_eq_empty.mp hne,
+              Finset.card_empty]
+            exact Nat.zero_le _
+        · simp only [nsmul_eq_mul, Nat.cast_id]
+    _ = absWeightIn g I * FmaxSpec g I := by
+        congr 1
+        have h2 : (g.t - negWeightIn g I - 1) + 1 -
+            (g.t - posWeightIn g I) =
+            ((absWeightIn g I : ℕ) : ℤ) := by
+          linear_combination -(absWeightIn_cast g I)
+        rw [Int.card_Icc, h2, Int.toNat_natCast]
+
+/-- DISCHARGED (existence via fiber averaging): some `I` of
+size `k` has bad-spec count bounded by the fiber quantity
+`∑_{I'} ∑_g (W_{I'}(g)+1)·FmaxSpec g I'` (Markov over specs
++ per-gate fiber bound). -/
+theorem exists_good_partition_fiber {n h : Nat}
+    (C : XorThrThr2 n h) {k B : Nat} (hk0 : 0 < k) (hkn : k ≤ n) :
+    ∃ I : Finset (Fin n), I.card = k ∧
+      (badSpecs C I B).card * (B + 1) * (n.choose k) ≤
+        ∑ I' ∈ Finset.powersetCard k Finset.univ,
+          ((∑ j, absWeightIn (C.left.hidden j) I' *
+            FmaxSpec (C.left.hidden j) I') +
+          (∑ j, absWeightIn (C.right.hidden j) I' *
+            FmaxSpec (C.right.hidden j) I')) := by
+  have hmarkov : ∀ I : Finset (Fin n),
+      (badSpecs C I B).card * (B + 1) ≤
+        ∑ w : Spec I, nonConstCount C I (extendSpec w) := by
+    intro I
+    have h1 : (badSpecs C I B).card * (B + 1) =
+        ∑ w ∈ Finset.univ.filter
+          (fun w : Spec I => ¬ GoodSpec C I B w), (B + 1) := by
+      unfold badSpecs
+      rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
+    rw [h1]
+    refine (Finset.sum_le_sum ?_).trans
+      (Finset.sum_le_sum_of_subset_of_nonneg
+        (Finset.filter_subset _ _)
+        (fun w _ _ => Nat.zero_le _))
+    intro w hw
+    rw [Finset.mem_filter] at hw
+    have h2 : ¬ nonConstCount C I (extendSpec w) ≤ B := hw.2
+    omega
+  have hgate : ∀ (D : ThrThr2 n h) (I : Finset (Fin n)),
+      (∑ w : Spec I, nonConstHiddenCount D I (extendSpec w)) ≤
+        ∑ j, absWeightIn (D.hidden j) I *
+          FmaxSpec (D.hidden j) I := by
+    intro D I
+    have h1 : ∀ w : Spec I, nonConstHiddenCount D I (extendSpec w) =
+        ∑ j, (if GateNonConstOnColumn (D.hidden j)
+          (Column n I (extendSpec w)) then (1 : Nat) else 0) := by
+      intro w
+      unfold nonConstHiddenCount
+      rw [Finset.card_filter]
+    have h2 : (∑ w : Spec I, nonConstHiddenCount D I (extendSpec w)) =
+        ∑ j, gateBadSpecs (D.hidden j) I := by
+      rw [Finset.sum_congr rfl (fun w _ => h1 w),
+        Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro j _
+      unfold gateBadSpecs
+      rw [Finset.card_filter]
+    rw [h2]
+    exact Finset.sum_le_sum (fun j _ =>
+      gateBadSpecs_le (D.hidden j) I)
+  have hsum : (∑ I ∈ Finset.powersetCard k Finset.univ,
+        (badSpecs C I B).card) * (B + 1) ≤
+      ∑ I' ∈ Finset.powersetCard k Finset.univ,
+        ((∑ j, absWeightIn (C.left.hidden j) I' *
+          FmaxSpec (C.left.hidden j) I') +
+        (∑ j, absWeightIn (C.right.hidden j) I' *
+          FmaxSpec (C.right.hidden j) I')) := by
+    rw [Finset.sum_mul]
+    refine Finset.sum_le_sum (fun I _ => ?_)
+    refine (hmarkov I).trans ?_
+    have hsplit : (∑ w : Spec I,
+          nonConstCount C I (extendSpec w)) =
+        (∑ w : Spec I,
+          nonConstHiddenCount C.left I (extendSpec w)) +
+        (∑ w : Spec I,
+          nonConstHiddenCount C.right I (extendSpec w)) := by
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro w _
+      rfl
+    rw [hsplit]
+    exact Nat.add_le_add (hgate C.left I) (hgate C.right I)
+  by_contra hcon
+  push_neg at hcon
+  have hcard : (Finset.powersetCard k
+      (Finset.univ : Finset (Fin n))).card = n.choose k := by
+    simp [Finset.card_powersetCard]
+  have hpos : 0 < (Finset.powersetCard k
+      (Finset.univ : Finset (Fin n))).card := by
+    rw [hcard]
+    exact Nat.choose_pos hkn
+  obtain ⟨I0, hI0⟩ := Finset.card_pos.mp hpos
+  have hlt : (∑ _I ∈ Finset.powersetCard k (Finset.univ : Finset (Fin n)),
+        ((∑ I' ∈ Finset.powersetCard k Finset.univ,
+          ((∑ j, absWeightIn (C.left.hidden j) I' *
+            FmaxSpec (C.left.hidden j) I') +
+          (∑ j, absWeightIn (C.right.hidden j) I' *
+            FmaxSpec (C.right.hidden j) I'))))) <
+      ∑ I ∈ Finset.powersetCard k Finset.univ,
+        (badSpecs C I B).card * (B + 1) * (n.choose k) :=
+    Finset.sum_lt_sum_of_nonempty ⟨I0, hI0⟩
+      (fun I hI => hcon I (Finset.mem_powersetCard.mp hI).2)
+  have hL : (∑ _I ∈ Finset.powersetCard k (Finset.univ : Finset (Fin n)),
+        ((∑ I' ∈ Finset.powersetCard k Finset.univ,
+          ((∑ j, absWeightIn (C.left.hidden j) I' *
+            FmaxSpec (C.left.hidden j) I') +
+          (∑ j, absWeightIn (C.right.hidden j) I' *
+            FmaxSpec (C.right.hidden j) I'))))) =
+      (n.choose k) * (∑ I' ∈ Finset.powersetCard k Finset.univ,
+        ((∑ j, absWeightIn (C.left.hidden j) I' *
+          FmaxSpec (C.left.hidden j) I') +
+        (∑ j, absWeightIn (C.right.hidden j) I' *
+          FmaxSpec (C.right.hidden j) I'))) := by
+    rw [Finset.sum_const, hcard]
+    simp only [nsmul_eq_mul, Nat.cast_id]
+  have hR : (∑ I ∈ Finset.powersetCard k Finset.univ,
+        (badSpecs C I B).card * (B + 1) * (n.choose k)) =
+      (∑ I ∈ Finset.powersetCard k Finset.univ,
+        (badSpecs C I B).card * (B + 1)) * (n.choose k) := by
+    rw [← Finset.sum_mul]
+  rw [hL, hR] at hlt
+  have hle : (∑ I ∈ Finset.powersetCard k Finset.univ,
+        (badSpecs C I B).card * (B + 1)) * (n.choose k) ≤
+      (n.choose k) * (∑ I' ∈ Finset.powersetCard k Finset.univ,
+        ((∑ j, absWeightIn (C.left.hidden j) I' *
+          FmaxSpec (C.left.hidden j) I') +
+        (∑ j, absWeightIn (C.right.hidden j) I' *
+          FmaxSpec (C.right.hidden j) I'))) := by
+    rw [mul_comm (n.choose k) _]
+    apply Nat.mul_le_mul_right
+    rw [← Finset.sum_mul]
+    exact hsum
+  exact lt_irrefl _ (hlt.trans_le hle)
+
+/-- CONDITIONAL (EO form): given the named fiber bound
+`heo : (W_I(g)+1)·FmaxSpec g I ≤ eoBound` for all gates `I`
+(Erdős–Littlewood–Offord/Sperner input, not formalized),
+some queue partition has
+`badSpecs·(B+1) ≤ 2h·eoBound`. Fraction form:
+`badSpecs/2^{n-k} ≤ 2h·eoBound/((B+1)·2^{n-k})`; at unit
+weights with Sperner `eoBound ≈ (k+1)·C(n-k,⌊(n-k)/2⌋)`,
+this is `~2h(k+1)/((B+1)√(n-k))`, non-vacuous at paper
+parameters (record computation in mint_06 loop file). -/
+theorem exists_good_partition_eo {n h : Nat}
+    (C : XorThrThr2 n h) {k B eoBound : Nat}
+    (hk0 : 0 < k) (hkn : k ≤ n)
+    (heo : ∀ (g : ThrGate n) (I : Finset (Fin n)),
+      absWeightIn g I * FmaxSpec g I ≤ eoBound) :
+    ∃ I : Finset (Fin n), I.card = k ∧
+      (badSpecs C I B).card * (B + 1) ≤ 2 * h * eoBound := by
+  obtain ⟨I, hkI, hineq⟩ := exists_good_partition_fiber C hk0 hkn
+  refine ⟨I, hkI, Nat.le_of_mul_le_mul_left ?_
+    (Nat.choose_pos hkn)⟩
+  have hcard : (Finset.powersetCard k
+      (Finset.univ : Finset (Fin n))).card = n.choose k := by
+    simp [Finset.card_powersetCard]
+  calc (n.choose k) * ((badSpecs C I B).card * (B + 1))
+      = (badSpecs C I B).card * (B + 1) * (n.choose k) := by
+        ring
+    _ ≤ ∑ I' ∈ Finset.powersetCard k Finset.univ,
+          ((∑ j, absWeightIn (C.left.hidden j) I' *
+            FmaxSpec (C.left.hidden j) I') +
+          (∑ j, absWeightIn (C.right.hidden j) I' *
+            FmaxSpec (C.right.hidden j) I')) := hineq
+    _ ≤ ∑ _I' ∈ Finset.powersetCard k (Finset.univ : Finset (Fin n)),
+          (2 * h * eoBound) := by
+        apply Finset.sum_le_sum
+        intro I' _
+        have hside : ∀ D : ThrThr2 n h,
+            (∑ j, absWeightIn (D.hidden j) I' *
+              FmaxSpec (D.hidden j) I') ≤ h * eoBound := by
+          intro D
+          refine (Finset.sum_le_card_nsmul _ _ eoBound
+            (fun j _ => heo _ _)).trans_eq ?_
+          simp
+        calc (∑ j, absWeightIn (C.left.hidden j) I' *
+              FmaxSpec (C.left.hidden j) I') +
+            (∑ j, absWeightIn (C.right.hidden j) I' *
+              FmaxSpec (C.right.hidden j) I')
+            ≤ h * eoBound + h * eoBound :=
+              Nat.add_le_add (hside C.left) (hside C.right)
+          _ = 2 * h * eoBound := by ring
+    _ = (n.choose k) * (2 * h * eoBound) := by
+        rw [Finset.sum_const, hcard]
+        simp only [nsmul_eq_mul, Nat.cast_id]
+
+/-! ## Stage 13 (mint_06): width-bounded subclass transform
+
+Fragment basis (loop_frontierb3b_01 + research_tcb_01 W2):
+Lemma 3.4 item 2 applied to the middle layer, each
+`POLY_F2[O(1)]` gate has only `O(1)` many different 1hotSUM
+inputs (tail truncated). The exact paper subclass predicate
+(SYM middle gates, poly(n) wires per input, internal 1hotSUM
+definition) is underdetermined by the opened fragments, and
+mint_05 (`maj_degree_lower`) refutes uniform O(1) degree for
+unrestricted `h` in our one-hot shape. Minimal predicate
+making the O(1) clause true here (UNGROUNDED-MINTING-TARGET
+identification with the paper subclass): `BoundedWidth b C
+↔ h ≤ b`. DISCHARGED: on this subclass the existing
+`transform` has degree ≤ `2b` and monomial index-card ≤ `2b`
+(constant in `n`), with acceptance preservation banked
+(`eval_transform`); `transform_v2_of_boundedWidth` is the
+`MissingLemma_Transform32_v2` clause restricted to the
+subclass. Boundary compatibility: majority on `h = 2^m+1`
+needs degree `≥ h-1`, so for `2b < h-1` majority circuits
+are outside `BoundedWidth b` — the predicate excludes
+exactly the lower-bound family at large `h`. -/
+
+/-- Width-bounded subclass predicate (minimal predicate for
+the O(1)-degree clause in this shape; see section doc). -/
+def BoundedWidth (b : Nat) {n h : Nat} (_C : XorThrThr2 n h) :
+    Prop :=
+  h ≤ b
+
+/-- DISCHARGED: on `BoundedWidth b` circuits every transform
+poly gate has degree and index-card at most `2b`. -/
+theorem transform_degreeBound_of_width {n h : Nat}
+    (C : XorThrThr2 n h) {b : Nat} (hb : BoundedWidth b C)
+    (i : Fin 3) :
+    ((transform C).poly i).DegreeBound (2 * b) ∧
+      ∀ s ∈ ((transform C).poly i).mons,
+        (s.image Prod.fst).card ≤ 2 * b := by
+  have hb' : h ≤ b := hb
+  have hc : Fintype.card (Fin h ⊕ Fin h) = 2 * h := by
+    simp [Fintype.card_sum, two_mul]
+  have hdeg := transform_degreeBound C i
+  constructor
+  · intro s hs
+    have h1 := hdeg s hs
+    rw [hc] at h1
+    omega
+  · intro s hs
+    refine Finset.card_image_le.trans ?_
+    have h1 := hdeg s hs
+    rw [hc] at h1
+    omega
+
+/-- DISCHARGED (restricted `Transform32_v2` clause): on
+`BoundedWidth b` circuits the transform preserves acceptance
+exactly with O(1) (in `n`) degree/index bounds readable off
+`b`. -/
+theorem transform_v2_of_boundedWidth {b n h : Nat}
+    (C : XorThrThr2 n h) (hb : BoundedWidth b C) :
+    ∃ T : TransformedCircuit n (Fin h ⊕ Fin h),
+      (∀ x, T.eval x = C.eval x) ∧
+        ∀ i, (T.poly i).DegreeBound (2 * b) ∧
+          ∀ s ∈ (T.poly i).mons,
+            (s.image Prod.fst).card ≤ 2 * b :=
+  ⟨transform C, fun x => eval_transform C x,
+    fun i => transform_degreeBound_of_width C hb i⟩
+
+/-- DISCHARGED: on `BoundedWidth b` circuits,
+`opCount_bound` follows from a monomial-count family bound
+`M` (the remaining named input), via
+`transformOpCount_le_of_deg_count` at `D = 2b`. -/
+theorem transformOpCount_of_boundedWidth {n h : Nat}
+    (C : XorThrThr2 n h) {b M : Nat} (hb : BoundedWidth b C)
+    (hmons : ∀ i, ((transform C).poly i).mons.card ≤ M) :
+    transformOpCount C ≤ 3 * (M * (2 * b + 1)) :=
+  transformOpCount_le_of_deg_count C
+    (fun i => (transform_degreeBound_of_width C hb i).1) hmons
+
+/-! ## Stage 14 (mint_06): gated composition on the subclass
+
+`capp12_gated_of_boundedWidth`: gated accuracy (banked
+`gated_accuracy_of_fastD`, mint_04) + subclass op-count
+bound (Stage 13) + runtime saving shape (banked
+`exponent_saving_of_fast`, mint_03), conditional on exactly
+the named fields: `MintHypD` fields (`sens_bound`,
+`errBad_tendsto`, gated `bad_bound` discharged in mint_04
+from averaging + `sens_bound`), `FastEstimateHyp` fields
+(`opCount_bound` — now discharged on the subclass from the
+monomial-count family bound `hmons` below — and
+`lemma53_saving`), and the EO fiber hypothesis `heo` of
+Stage 12 if the fiber-route `bad_bound` is used in place of
+the averaging one. No unconditional claim. -/
+
+/-- CONDITIONAL composition (mint_06): gated accuracy +
+subclass op-count bound + saving shape. -/
+theorem capp12_gated_of_boundedWidth (Hd : MintHypD)
+    (Hf : FastEstimateHyp) {b M : Nat}
+    (hmons : ∀ {n h : Nat} (C : XorThrThr2 n h),
+      BoundedWidth b C →
+      ∀ i, ((transform C).poly i).mons.card ≤ M) :
+    (∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ Hd.sizeBound n →
+      |avgEstimate C (Hd.part C) (Hd.boundB n)
+          (claim611Hyp_proved.estCol C (Hd.part C)) -
+        C.acceptProb| ≤ Hd.errBad n) ∧
+    (∀ {n h : Nat} (C : XorThrThr2 n h), BoundedWidth b C →
+      transformOpCount C ≤ 3 * (M * (2 * b + 1))) ∧
+    (∀ ε : ℝ, 0 < ε → ε < 1 →
+      ∃ (δ c₀ : ℝ) (M' : Nat), ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+        ∀ n, (Hf.runtime n : ℝ) ≤
+          M' * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M') :=
+  ⟨fun C hC => gated_accuracy_of_fastD Hd C hC,
+    fun C hb => transformOpCount_of_boundedWidth C hb
+      (hmons C hb),
+    exponent_saving_of_fast Hf⟩
+
+/-! ## Stage 15 (mint_07): EO fiber bound on bounded weights
+
+Sign-flip reduction: `weightOutside` fibers equal
+`weightAbsOutside` fibers (flip specs at negative-weight
+coordinates; constant shift), so the antichain/Sperner bound
+applies to `FmaxSpec` after normalization. `heo` discharge
+is conditional on `BoundedWeight W0` (weight-independent
+uniform bound is FALSE: scaling inside weights scales
+`W_I` with fibers unchanged — recorded via the weighted
+size counterexample in Stage 16; the uniform form needs
+the `W0` factor). -/
+
+/-- Bounded-weight predicate (parallel to `BoundedWidth`). -/
+def BoundedWeight (W0 : Nat) {n : Nat} (g : ThrGate n) : Prop :=
+  ∀ j, (g.w j).natAbs ≤ W0
+
+/-- Nonzero-weight outside coordinates. -/
+def suppOutside {n : Nat} (g : ThrGate n) (I : Finset (Fin n)) :
+    Finset (Fin n) :=
+  (Finset.univ \ I).filter (fun j => g.w j ≠ 0)
+
+/-- Zero-weight outside coordinates. -/
+def zerosOutside {n : Nat} (g : ThrGate n) (I : Finset (Fin n)) :
+    Finset (Fin n) :=
+  (Finset.univ \ I).filter (fun j => g.w j = 0)
+
+/-- Absolute outside weight sum. -/
+def weightAbsOutside {n : Nat} (g : ThrGate n)
+    (I : Finset (Fin n)) (z : Fin n → Bool) : ℤ :=
+  ∑ j ∈ Finset.univ.filter (fun j => j ∉ I),
+    ((g.w j).natAbs : ℤ) * (if z j then (1 : ℤ) else 0)
+
+/-- Largest fiber of the absolute outside weight. -/
+def FmaxSpecAbs {n : Nat} (g : ThrGate n) (I : Finset (Fin n)) :
+    Nat :=
+  (Finset.univ.image
+    (fun w : Spec I => weightAbsOutside g I (extendSpec w))).sup
+    (fun s => (Finset.univ.filter
+      (fun w : Spec I =>
+        weightAbsOutside g I (extendSpec w) = s)).card)
+
+/-- Constant shift from sign flips. -/
+def negConstOutside {n : Nat} (g : ThrGate n)
+    (I : Finset (Fin n)) : ℤ :=
+  ∑ j ∈ (Finset.univ.filter (fun j => j ∉ I)).filter
+    (fun j => g.w j < 0), g.w j
+
+/-- Flip a specification at negative-weight coordinates. -/
+def flipSpec {n : Nat} (g : ThrGate n) (I : Finset (Fin n))
+    (w : Spec I) : Spec I :=
+  fun j => if g.w j.1 < 0 then !(w j) else w j
+
+theorem flipSpec_involutive {n : Nat} (g : ThrGate n)
+    (I : Finset (Fin n)) (w : Spec I) :
+    flipSpec g I (flipSpec g I w) = w := by
+  funext ⟨j, hj⟩
+  show (if g.w j < 0 then !(flipSpec g I w ⟨j, hj⟩)
+    else flipSpec g I w ⟨j, hj⟩) = w ⟨j, hj⟩
+  by_cases hjw : g.w j < 0 <;> simp [flipSpec, hjw]
+
+theorem weightOutside_flip {n : Nat} (g : ThrGate n)
+    (I : Finset (Fin n)) (w : Spec I) :
+    weightOutside g I (extendSpec (flipSpec g I w)) =
+      weightAbsOutside g I (extendSpec w) +
+        negConstOutside g I := by
+  have hterm : ∀ j ∈ Finset.univ.filter (fun j => j ∉ I),
+      g.w j * (if extendSpec (flipSpec g I w) j
+          then (1 : ℤ) else 0) =
+        ((g.w j).natAbs : ℤ) *
+            (if extendSpec w j then (1 : ℤ) else 0) +
+          (if g.w j < 0 then g.w j else 0) := by
+    intro j hj
+    rw [Finset.mem_filter] at hj
+    rw [extendSpec_apply (flipSpec g I w) hj.2,
+      extendSpec_apply w hj.2]
+    show g.w j * (if flipSpec g I w ⟨j, hj.2⟩
+        then (1 : ℤ) else 0) = _
+    by_cases hjw : g.w j < 0
+    · have hflip : flipSpec g I w ⟨j, hj.2⟩ = !(w ⟨j, hj.2⟩) := by
+        show (if g.w j < 0 then !(w ⟨j, hj.2⟩) else w ⟨j, hj.2⟩) =
+          !(w ⟨j, hj.2⟩)
+        rw [if_pos hjw]
+      rw [hflip, if_pos hjw, Int.natCast_natAbs, abs_of_neg hjw]
+      cases hb : w ⟨j, hj.2⟩ <;> simp [hb] <;> ring
+    · have hflip : flipSpec g I w ⟨j, hj.2⟩ = w ⟨j, hj.2⟩ := by
+        show (if g.w j < 0 then !(w ⟨j, hj.2⟩) else w ⟨j, hj.2⟩) =
+          w ⟨j, hj.2⟩
+        rw [if_neg hjw]
+      rw [hflip, if_neg hjw, Int.natCast_natAbs,
+        abs_of_nonneg (le_of_not_gt hjw)]
+      cases hb : w ⟨j, hj.2⟩ <;> simp [hb]
+  unfold weightOutside weightAbsOutside negConstOutside
+  rw [Finset.sum_congr rfl hterm, Finset.sum_add_distrib]
+  congr 1
+  simp only [Finset.sum_filter, ite_and]
+
+/-- DISCHARGED (fiber equality under sign flip):
+`FmaxSpec = FmaxSpecAbs`. -/
+theorem FmaxSpec_eq_FmaxSpecAbs {n : Nat} (g : ThrGate n)
+    (I : Finset (Fin n)) :
+    FmaxSpec g I = FmaxSpecAbs g I := by
+  have hfiber : ∀ s : ℤ,
+      (Finset.univ.filter (fun w : Spec I =>
+        weightOutside g I (extendSpec w) = s)).card =
+      (Finset.univ.filter (fun w : Spec I =>
+        weightAbsOutside g I (extendSpec w) =
+          s - negConstOutside g I)).card := by
+    intro s
+    apply Finset.card_bij (fun w _ => flipSpec g I w)
+    · intro w hw
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        at hw ⊢
+      have h := weightOutside_flip g I (flipSpec g I w)
+      rw [flipSpec_involutive] at h
+      omega
+    · intro w1 _ w2 _ h
+      have hinv := flipSpec_involutive g I
+      have e1 : flipSpec g I (flipSpec g I w1) = w1 := hinv w1
+      have e2 : flipSpec g I (flipSpec g I w2) = w2 := hinv w2
+      rw [← e1, ← e2, h]
+    · intro w hw
+      refine ⟨flipSpec g I w, ?_, flipSpec_involutive g I w⟩
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        at hw ⊢
+      have h := weightOutside_flip g I w
+      omega
+  apply le_antisymm
+  · unfold FmaxSpec FmaxSpecAbs
+    apply Finset.sup_le
+    intro s hs
+    obtain ⟨w, -, rfl⟩ := Finset.mem_image.mp hs
+    rw [hfiber]
+    have hmem : (weightOutside g I (extendSpec w) -
+        negConstOutside g I) ∈ Finset.univ.image
+        (fun w : Spec I => weightAbsOutside g I (extendSpec w)) := by
+      have h := weightOutside_flip g I (flipSpec g I w)
+      rw [flipSpec_involutive] at h
+      rw [h, add_sub_cancel_right]
+      exact Finset.mem_image_of_mem _ (Finset.mem_univ _)
+    exact Finset.le_sup (f := fun s : ℤ =>
+      (Finset.univ.filter (fun w : Spec I =>
+        weightAbsOutside g I (extendSpec w) = s)).card) hmem
+  · unfold FmaxSpec FmaxSpecAbs
+    apply Finset.sup_le
+    intro s hs
+    obtain ⟨w, -, rfl⟩ := Finset.mem_image.mp hs
+    have h := hfiber (weightAbsOutside g I (extendSpec w) +
+      negConstOutside g I)
+    rw [add_sub_cancel_right] at h
+    rw [← h]
+    have hmem : (weightAbsOutside g I (extendSpec w) +
+        negConstOutside g I) ∈ Finset.univ.image
+        (fun w : Spec I => weightOutside g I (extendSpec w)) := by
+      rw [← weightOutside_flip g I w]
+      exact Finset.mem_image_of_mem _ (Finset.mem_univ _)
+    exact Finset.le_sup (f := fun s : ℤ =>
+      (Finset.univ.filter (fun w : Spec I =>
+        weightOutside g I (extendSpec w) = s)).card) hmem
+
+/-- Support pattern of a specification: coordinates in
+`suppOutside` where the extended spec is true, as a finset of
+the subtype. -/
+def suppTypeOf {n : Nat} (g : ThrGate n) (I : Finset (Fin n))
+    (w : Spec I) : Finset {j // j ∈ suppOutside g I} :=
+  Finset.univ.filter (fun j => extendSpec w j.1 = true)
+
+/-- DISCHARGED: absolute outside weight is the sum of
+`|w_j|` over the support pattern. -/
+theorem weightAbsOutside_eq_sum_suppType {n : Nat}
+    (g : ThrGate n) (I : Finset (Fin n)) (w : Spec I) :
+    weightAbsOutside g I (extendSpec w) =
+      ∑ j ∈ suppTypeOf g I w, ((g.w j.1).natAbs : ℤ) := by
+  have h1 : weightAbsOutside g I (extendSpec w) =
+      ∑ j ∈ (Finset.univ \ I).filter
+        (fun j => extendSpec w j = true),
+        ((g.w j).natAbs : ℤ) := by
+    unfold weightAbsOutside
+    have hset : Finset.univ.filter (fun j => j ∉ I) =
+        Finset.univ \ I := by
+      ext j
+      simp [Finset.mem_sdiff]
+    rw [hset, Finset.sum_filter]
+    apply Finset.sum_congr rfl
+    intro j _
+    cases hb : extendSpec w j <;> simp [hb]
+  have h2 : (∑ j ∈ suppTypeOf g I w, ((g.w j.1).natAbs : ℤ)) =
+      ∑ j ∈ (suppOutside g I).filter
+        (fun j => extendSpec w j = true),
+        ((g.w j).natAbs : ℤ) := by
+    apply Finset.sum_bij (fun j _ => j.1)
+    · intro j hj
+      have hj1 : extendSpec w j.1 = true := by
+        simpa only [suppTypeOf, Finset.mem_filter, Finset.mem_univ,
+          true_and] using hj
+      exact Finset.mem_filter.mpr ⟨j.2, hj1⟩
+    · intro j1 _ j2 _ h
+      exact Subtype.ext h
+    · intro j hj
+      simp only [suppOutside, Finset.mem_filter, Finset.mem_sdiff,
+        Finset.mem_univ, true_and] at hj
+      obtain ⟨⟨hjI, hj0⟩, hjext⟩ := hj
+      refine ⟨⟨j, by simp [suppOutside, hjI, hj0]⟩, ?_, rfl⟩
+      simp only [suppTypeOf, Finset.mem_filter, Finset.mem_univ,
+        true_and]
+      exact hjext
+    · intro j _
+      rfl
+  have h3 : (∑ j ∈ (Finset.univ \ I).filter
+        (fun j => extendSpec w j = true),
+        ((g.w j).natAbs : ℤ)) =
+      ∑ j ∈ (suppOutside g I).filter
+        (fun j => extendSpec w j = true),
+        ((g.w j).natAbs : ℤ) := by
+    rw [← Finset.sum_filter_add_sum_filter_not
+      ((Finset.univ \ I).filter (fun j => extendSpec w j = true))
+      (fun j => g.w j = 0)]
+    have hff : ((Finset.univ \ I).filter
+          (fun j => extendSpec w j = true)).filter
+        (fun j => ¬ g.w j = 0) =
+        (suppOutside g I).filter
+          (fun j => extendSpec w j = true) := by
+      ext j
+      simp only [suppOutside, Finset.mem_filter, Finset.mem_sdiff,
+        Finset.mem_univ, true_and, not_not]
+      tauto
+    rw [hff]
+    have hzero : (∑ j ∈ ((Finset.univ \ I).filter
+          (fun j => extendSpec w j = true)).filter
+          (fun j => g.w j = 0), ((g.w j).natAbs : ℤ)) = 0 := by
+      apply Finset.sum_eq_zero
+      intro j hj
+      rw [Finset.mem_filter, Finset.mem_filter] at hj
+      simp [hj.2]
+    rw [hzero, zero_add]
+  rw [h1, h3, ← h2]
+
+/-- DISCHARGED (antichain fiber bound): a fiber of the
+absolute outside weight has cardinality at most
+`2^{zeros} · C(m', ⌊m'/2⌋)` (supports form an antichain in
+the Boolean lattice on the support subtype; Sperner via
+Mathlib LYM file). -/
+theorem fiberAbs_card_le {n : Nat} (g : ThrGate n)
+    (I : Finset (Fin n)) (s : ℤ) :
+    (Finset.univ.filter (fun w : Spec I =>
+      weightAbsOutside g I (extendSpec w) = s)).card ≤
+      2 ^ (zerosOutside g I).card *
+        ((suppOutside g I).card.choose
+          ((suppOutside g I).card / 2)) := by
+  set 𝒜 := (Finset.univ.filter (fun w : Spec I =>
+    weightAbsOutside g I (extendSpec w) = s)).image
+    (suppTypeOf g I) with hAdef
+  have hanti : IsAntichain (· ⊆ ·)
+      (𝒜 : Set (Finset {j // j ∈ suppOutside g I})) := by
+    intro A hA B hB hne hsub
+    obtain ⟨wA, hwA, rfl⟩ :=
+      Finset.mem_image.mp (Finset.mem_coe.mp hA)
+    obtain ⟨wB, hwB, rfl⟩ :=
+      Finset.mem_image.mp (Finset.mem_coe.mp hB)
+    have hwA2 : weightAbsOutside g I (extendSpec wA) = s :=
+      (Finset.mem_filter.mp hwA).2
+    have hwB2 : weightAbsOutside g I (extendSpec wB) = s :=
+      (Finset.mem_filter.mp hwB).2
+    rw [weightAbsOutside_eq_sum_suppType] at hwA2 hwB2
+    obtain ⟨j, hjB, hjA⟩ : ∃ j ∈ suppTypeOf g I wB,
+        j ∉ suppTypeOf g I wA := by
+      by_contra hc
+      apply hne
+      exact Finset.Subset.antisymm hsub
+        (fun x hx => by by_contra hxA; exact hc ⟨x, hx, hxA⟩)
+    have hdiffpos : 0 < ∑ j ∈ (suppTypeOf g I wB) \
+        (suppTypeOf g I wA), ((g.w j.1).natAbs : ℤ) := by
+      apply Finset.sum_pos
+      · intro j hj
+        rw [Finset.mem_sdiff] at hj
+        have hj0 : g.w j.1 ≠ 0 :=
+          (Finset.mem_filter.mp j.2).2
+        have hpos : (g.w j.1).natAbs ≠ 0 := by
+          simp only [Int.natAbs_eq_zero, ne_eq]
+          exact hj0
+        exact_mod_cast Nat.pos_of_ne_zero hpos
+      · exact ⟨j, Finset.mem_sdiff.mpr ⟨hjB, hjA⟩⟩
+    have hdiff : (∑ j ∈ suppTypeOf g I wB,
+          ((g.w j.1).natAbs : ℤ)) =
+        (∑ j ∈ suppTypeOf g I wA, ((g.w j.1).natAbs : ℤ)) +
+          ∑ j ∈ (suppTypeOf g I wB) \ (suppTypeOf g I wA),
+            ((g.w j.1).natAbs : ℤ) := by
+      have h := Finset.sum_sdiff hsub
+        (f := fun j : {j // j ∈ suppOutside g I} =>
+          ((g.w j.1).natAbs : ℤ))
+      linarith [h]
+    linarith [hwA2, hwB2, hdiffpos, hdiff]
+  have hsperner : 𝒜.card ≤
+      (suppOutside g I).card.choose ((suppOutside g I).card / 2) := by
+    have h := hanti.sperner
+    rwa [Fintype.card_coe] at h
+  calc (Finset.univ.filter (fun w : Spec I =>
+        weightAbsOutside g I (extendSpec w) = s)).card
+      = ∑ T ∈ 𝒜, ((Finset.univ.filter (fun w : Spec I =>
+          weightAbsOutside g I (extendSpec w) = s)).filter
+          (fun w => suppTypeOf g I w = T)).card := by
+        rw [Finset.card_eq_sum_card_fiberwise (f := suppTypeOf g I)
+          (fun w hw => Finset.mem_image_of_mem _ hw)]
+    _ ≤ ∑ _T ∈ 𝒜, 2 ^ (zerosOutside g I).card := by
+        apply Finset.sum_le_sum
+        intro T _
+        refine (Finset.card_le_card_of_injOn
+          (fun (w : Spec I) (j : {j // j ∈ zerosOutside g I}) =>
+            w ⟨j.1, (Finset.mem_sdiff.mp
+              (Finset.mem_filter.mp j.2).1).2⟩)
+          (fun w _ => Finset.mem_univ _) ?_).trans_eq ?_
+        · intro w1 hw1 w2 hw2 h
+          simp only [Finset.mem_coe, Finset.mem_filter,
+            Finset.mem_univ, true_and] at hw1 hw2
+          funext ⟨j, hj⟩
+          by_cases hj0 : g.w j = 0
+          · have hzmem : (⟨j, by
+                simp [zerosOutside, hj, hj0]⟩ :
+                {j // j ∈ zerosOutside g I}) ∈ Finset.univ :=
+              Finset.mem_univ _
+            have hh := congrFun h ⟨j, by
+              simp [zerosOutside, hj, hj0]⟩
+            exact hh
+          · have hjsupp : j ∈ suppOutside g I := by
+              simp [suppOutside, hj, hj0]
+            have hmem : ∀ v : Spec I,
+                (⟨j, hjsupp⟩ : {j // j ∈ suppOutside g I}) ∈
+                  suppTypeOf g I v ↔
+                extendSpec v j = true := by
+              intro v
+              simp [suppTypeOf]
+            have hext : extendSpec w1 j = extendSpec w2 j := by
+              cases h1 : extendSpec w1 j <;>
+                cases h2 : extendSpec w2 j
+              · rfl
+              · exfalso
+                have hm1 : (⟨j, hjsupp⟩ :
+                    {j // j ∈ suppOutside g I}) ∉
+                    suppTypeOf g I w1 := by
+                  rw [hmem]; simp [h1]
+                have hm2 : (⟨j, hjsupp⟩ :
+                    {j // j ∈ suppOutside g I}) ∈
+                    suppTypeOf g I w2 := by
+                  rw [hmem]; simp [h2]
+                rw [hw1.2] at hm1
+                rw [hw2.2] at hm2
+                exact hm1 hm2
+              · exfalso
+                have hm1 : (⟨j, hjsupp⟩ :
+                    {j // j ∈ suppOutside g I}) ∈
+                    suppTypeOf g I w1 := by
+                  rw [hmem]; simp [h1]
+                have hm2 : (⟨j, hjsupp⟩ :
+                    {j // j ∈ suppOutside g I}) ∉
+                    suppTypeOf g I w2 := by
+                  rw [hmem]; simp [h2]
+                rw [hw1.2] at hm1
+                rw [hw2.2] at hm2
+                exact hm2 hm1
+              · rfl
+            rw [← extendSpec_apply w1 hj,
+              ← extendSpec_apply w2 hj]
+            exact hext
+        · simp [Fintype.card_pi, Fintype.card_coe]
+    _ = 𝒜.card * 2 ^ (zerosOutside g I).card := by
+        rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
+    _ ≤ ((suppOutside g I).card.choose
+          ((suppOutside g I).card / 2)) *
+          2 ^ (zerosOutside g I).card :=
+        Nat.mul_le_mul_right _ hsperner
+    _ = 2 ^ (zerosOutside g I).card *
+          ((suppOutside g I).card.choose
+            ((suppOutside g I).card / 2)) := mul_comm _ _
+
+/-- DISCHARGED: `FmaxSpecAbs` bounded by the Sperner form. -/
+theorem FmaxSpecAbs_le {n : Nat} (g : ThrGate n)
+    (I : Finset (Fin n)) :
+    FmaxSpecAbs g I ≤
+      2 ^ (zerosOutside g I).card *
+        ((suppOutside g I).card.choose
+          ((suppOutside g I).card / 2)) := by
+  unfold FmaxSpecAbs
+  apply Finset.sup_le
+  intro s hs
+  obtain ⟨w, -, rfl⟩ := Finset.mem_image.mp hs
+  exact fiberAbs_card_le g I _
+
+/-- DISCHARGED (EO bound on bounded-weight gates, explicit
+gate-dependent form): `W_I(g)·FmaxSpec g I ≤
+(|I|·W0) · (2^{zeros} · C(m', ⌊m'/2⌋))`. -/
+theorem absWeightIn_mul_FmaxSpec_le {n : Nat} (g : ThrGate n)
+    {W0 : Nat} (hW : BoundedWeight W0 g) (I : Finset (Fin n)) :
+    absWeightIn g I * FmaxSpec g I ≤
+      (I.card * W0) *
+        (2 ^ (zerosOutside g I).card *
+          ((suppOutside g I).card.choose
+            ((suppOutside g I).card / 2))) := by
+  have h1 : absWeightIn g I ≤ I.card * W0 := by
+    unfold absWeightIn
+    refine (Finset.sum_le_card_nsmul _ _ W0
+      (fun j _ => hW j)).trans_eq ?_
+    simp only [nsmul_eq_mul, Nat.cast_id]
+  have h2 : FmaxSpec g I ≤
+      2 ^ (zerosOutside g I).card *
+        ((suppOutside g I).card.choose
+          ((suppOutside g I).card / 2)) := by
+    rw [FmaxSpec_eq_FmaxSpecAbs]
+    exact FmaxSpecAbs_le g I
+  exact Nat.mul_le_mul h1 h2
+
+/-- DISCHARGED (EO-instantiated existence, gate-dependent
+bound): some `I` of size `k` has bad-spec count bounded by
+the fiber quantity with `(W+1)` replaced by the EO bound
+per gate. -/
+theorem exists_good_partition_eoOf {n h : Nat}
+    (C : XorThrThr2 n h) {k B W0 : Nat} (hk0 : 0 < k)
+    (hkn : k ≤ n)
+    (hW : ∀ (D : ThrThr2 n h) (j0 : Fin h),
+      BoundedWeight W0 (D.hidden j0)) :
+    ∃ I : Finset (Fin n), I.card = k ∧
+      (badSpecs C I B).card * (B + 1) * (n.choose k) ≤
+        ∑ I' ∈ Finset.powersetCard k Finset.univ,
+          ((∑ j, (I'.card * W0) *
+            (2 ^ (zerosOutside (C.left.hidden j) I').card *
+              ((suppOutside (C.left.hidden j) I').card.choose
+                ((suppOutside (C.left.hidden j) I').card / 2)))) +
+          (∑ j, (I'.card * W0) *
+            (2 ^ (zerosOutside (C.right.hidden j) I').card *
+              ((suppOutside (C.right.hidden j) I').card.choose
+                ((suppOutside (C.right.hidden j) I').card / 2))))) := by
+  obtain ⟨I, hkI, hineq⟩ := exists_good_partition_fiber C hk0 hkn
+  refine ⟨I, hkI, hineq.trans ?_⟩
+  apply Finset.sum_le_sum
+  intro I' _
+  apply Nat.add_le_add
+  · exact Finset.sum_le_sum (fun j _ =>
+      absWeightIn_mul_FmaxSpec_le _ (hW C.left j) I')
+  · exact Finset.sum_le_sum (fun j _ =>
+      absWeightIn_mul_FmaxSpec_le _ (hW C.right j) I')
+
+end FrontierB3bMint
