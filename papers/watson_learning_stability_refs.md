@@ -135,6 +135,25 @@ counting polynomials (inverse-poly accuracy) -> signed rectangular
 multiplication (low-rank). Missing: single construction combining all
 for arbitrary depth-d polynomial-size THR (Nag closest, wire-dependent).
 
+## Lockstep cobble guess (user, 2026-12-23)
+Wire-charged random restriction + exact residualization + multiscale
+counting polynomials + signed rectangular multiplication + probabilistic-
+rank bottom layer + weight-DP escape hatch. Sequence: (0) Chen-Williams
+MAJ normalization; (1) pre-screen easy circuits -> exact weight-DP n+1
+states (Tamaki exact #SAT depth-2 subquadratic = testbed); (2) wire-
+charged restriction: leave n-n^delta live, charge by wires touching live
+vars not gates/treewidth (Nag TR26-167 depth-two); (3) exact
+residualization: remove const-0/1 bottom gates, advice -> scalar offset
+per column, deterministic zero bad columns (global counting identity,
+not per-level propagator — answers moment-recurrence constraint);
+(4) multiscale counting polys inverse-poly accuracy + signed rectangular
+multiplication of joint half-score lists (Peres noise stability +
+Coppersmith rectangular multiplication; CTW depth-2 main source);
+(5) probabilistic rank bottom layer for 3-PTF (Limaye MFCS25; general
+THR bottom extension open); (6) HHTT PRG shortcut wire-bounded subclass.
+Missing: arbitrary-depth composition theorem (all pieces depth-2 or
+restricted; Nag depth-two wire-charged). Dial_46 tests assembly.
+
 ## Read-first order (supplier's list)
 1. Servedio-Tan ITCS 2017. 2. Kearns-Valiant 1994. 3. HHTT FOCS 2021.
 4. AIM survey arXiv:1506.01022. 5. Briand-Orellana-Rosas 2011.
