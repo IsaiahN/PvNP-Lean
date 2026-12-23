@@ -4292,6 +4292,80 @@ theorem exists_good_partition_eoOf_of_gates {n h : Nat}
   · exact Finset.sum_le_sum (fun j _ =>
       absWeightIn_mul_FmaxSpec_le _ (hW C.right (Or.inr rfl) j) I')
 
+/-! ## Stage 17 (mint_07): weighted size gate
+
+Minimal weighted size (UNGROUNDED-MINTING-TARGET beyond gate
+count; Cor 6.2 quote says "gates", weight bit-length not in
+the fragment): `wsizeOf1 g = 1 + ∑_j (log2|w_j| + 1)`,
+`wsizeOf C` = sum over all gates' weighted sizes + output
+weights + 2. DISCHARGED verdicts:
+- `natAbs_lt_two_pow_wsizeOf1`: every weight `< 2^{wsizeOf1}`.
+- `exists_large_weight_wsizeOf1`: for every `S ≥ 2` a gate of
+  weighted size `≤ S` with weight `2^{S-2}` — so a weighted
+  size gate `S` does NOT force `Wmax = O(1)` (one gate can
+  carry exponential weight within budget). Consequently any
+  uniform `eoBound` depending on `Wmax` exponentially (or on
+  `W_I` without a `BoundedWeight` predicate) is vacuous at
+  paper parameters `S ~ n^{2.5-ε}`: the EO discharge of
+  Stage 16 is exactly on the `BoundedWeight W0` subclass,
+  parallel to `BoundedWidth`. -/
+
+/-- Weighted size of one threshold gate (minimal measure). -/
+def wsizeOf1 {n : Nat} (g : ThrGate n) : Nat :=
+  1 + ∑ j, (Nat.log 2 (g.w j).natAbs + 1)
+
+/-- Weighted size of an `XorThrThr2` circuit. -/
+def wsizeOf {n h : Nat} (C : XorThrThr2 n h) : Nat :=
+  (∑ j, wsizeOf1 (C.left.hidden j)) +
+    (∑ j, wsizeOf1 (C.right.hidden j)) +
+    (∑ j, (Nat.log 2 (C.left.outW j).natAbs + 1)) +
+    (∑ j, (Nat.log 2 (C.right.outW j).natAbs + 1)) + 2
+
+/-- DISCHARGED: every weight is `< 2^{wsizeOf1 g}`. -/
+theorem natAbs_lt_two_pow_wsizeOf1 {n : Nat} (g : ThrGate n)
+    (j : Fin n) :
+    (g.w j).natAbs < 2 ^ (wsizeOf1 g) := by
+  have hterm : Nat.log 2 (g.w j).natAbs + 1 ≤ wsizeOf1 g := by
+    have hle := Finset.single_le_sum
+      (f := fun j => Nat.log 2 (g.w j).natAbs + 1)
+      (fun j _ => Nat.zero_le _) (Finset.mem_univ j)
+    unfold wsizeOf1
+    omega
+  rcases Nat.eq_zero_or_pos (g.w j).natAbs with hz | hz
+  · rw [hz]
+    exact Nat.pow_pos (by norm_num)
+  · exact (Nat.lt_pow_succ_log_self (by norm_num) _).trans_le
+      (Nat.pow_le_pow_right (by norm_num) hterm)
+
+/-- DISCHARGED (weighted gate does not force `Wmax = O(1)`):
+for every `S ≥ 2` there is a gate of weighted size `≤ S`
+with weight `2^{S-2}`. -/
+theorem exists_large_weight_wsizeOf1 {S : Nat} (hS : 2 ≤ S) :
+    ∃ g : ThrGate 1, wsizeOf1 g ≤ S ∧
+      (g.w 0).natAbs = 2 ^ (S - 2) := by
+  refine ⟨⟨fun _ => ((2 ^ (S - 2) : ℕ) : ℤ), 0⟩, ?_, ?_⟩
+  · unfold wsizeOf1
+    have hlog : Nat.log 2 (2 ^ (S - 2)) = S - 2 :=
+      Nat.log_pow (by norm_num) (S - 2)
+    simp only [Finset.univ_unique, Finset.sum_singleton,
+      Int.natAbs_natCast, hlog]
+    omega
+  · simp
+
+/-- DISCHARGED: under weighted size `≤ S`, left hidden
+weights are `< 2^S` (exponential in the gate budget — the
+weighted gate alone gives no polynomial `Wmax` control). -/
+theorem natAbs_lt_two_pow_wsizeOf_left {n h : Nat}
+    (C : XorThrThr2 n h) (j : Fin h) (i : Fin n) :
+    ((C.left.hidden j).w i).natAbs < 2 ^ (wsizeOf C) := by
+  refine (natAbs_lt_two_pow_wsizeOf1 _ i).trans_le
+    (Nat.pow_le_pow_right (by norm_num) ?_)
+  have hle := Finset.single_le_sum
+    (f := fun j => wsizeOf1 (C.left.hidden j))
+    (fun j _ => Nat.zero_le _) (Finset.mem_univ j)
+  unfold wsizeOf
+  omega
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -4339,6 +4413,8 @@ theorem exists_good_partition_eoOf_of_gates {n h : Nat}
 #print axioms exists_good_partition_eoOf
 #print axioms heo_of_boundedWeight
 #print axioms exists_good_partition_eoOf_of_gates
+#print axioms exists_large_weight_wsizeOf1
+#print axioms natAbs_lt_two_pow_wsizeOf_left
 #print axioms avgEstimate_accurate
 #print axioms mintHypD_of_averaging
 #print axioms gated_accuracy_of_fastD
