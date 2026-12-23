@@ -39,6 +39,33 @@ WATSON-6 `papers/watson_tier3_boundaryband.md` (commit 5e1f280f).
 - dial_58: test concrete residual-charge contractions for sub-sqrt.
 - dial_57 (running): the partition-axis test (B(V)); WATSON-6 predicts it caps.
 
+## Cycle 11 partition-axis leg (dial_57, commit 55b3d1e1) -- CONFIRMS WATSON-6
+
+`papers/loop_settlement_dial_57.md`: B(V) = max_theta Pr[Delta_T(z,m) != 0] over a
+leaf's joint move set V (r=2 two-block cell, symmetric counting gate), computed
+exactly, brute-validated (star B*sqrt L -> 2/sqrt pi = 1.1284).
+
+- KEY STRUCTURAL FINDING (weight-histogram reduction): under the symmetric
+  counting gate the per-move-pair mixed difference depends only on (|u|,|v|), so
+  B(V) = max_theta Sum (N(w1,w2)/|V|) p_theta(w1,w2) -- B(V) is a functional of
+  the leaf's JOINT WEIGHT HISTOGRAM ALONE; the PRODUCT-BREAKING IS INERT. Strict
+  strengthening of dial_56.
+- 14 leaves tested (affine subspaces/codes, low-degree GF(2) varieties, Hamming
+  balls/spheres, parity/sum/rank constraints, random, extremal two-half): ALL have
+  B(V)*sqrt L -> const > 0. Three showed a finite-L slope just past -1/2 but
+  extending to L=48..256 they converge to a positive constant (0.565, 0.565,
+  0.4235; c_tail ~ 1.5) -- ARTIFACTS, not escapes.
+- VERDICT: (a) no concrete non-product leaf escapes; (b) the cap is the SAME
+  threshold boundary band (universal B(V) <= Pr[Bin(2L,1/2) in (4K+1)-band] ~
+  K/sqrt L), strengthened by the weight-histogram reduction; (c) the PARTITION
+  AXIS IS TERMINAL -- the residual cannot be a non-product coupling of the
+  two-half split; it must BREAK the weight-histogram reduction (an ASYMMETRIC
+  gate) or RELOCATE to the RESIDUAL-CHARGE AXIS (Nag section 7 item 1) --
+  confirming WATSON-6 5e1f280f.
+- The boundary band is NOT escape-able by any leaf of the tested class; the only
+  B(V)=0 leaf is the degenerate single-restriction one (Delta=0), excluded by
+  dial_54/55.
+
 ## Route ledger (carried blocker)
 
 - MOMENT/TAIL: CLOSED.
