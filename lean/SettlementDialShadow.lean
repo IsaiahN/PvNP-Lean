@@ -2447,6 +2447,101 @@ theorem sepTC0_of_meta {CircD : Nat → Type}
     SepTC0 Lang memNEXP memTC0 :=
   sepTC0_of_estimator htransfer (sepTC0Hyp_of_meta H)
 
+/-! ## 20. loop_14: Gaussian-overlap, moment-closure depth-2 and
+thresholded-overlap estimator fields (all refused general)
+
+On the dial_13 adversarial family (random-subset majority
+gates under a majority top): Gaussian closure with exact
+overlap covariance has Θ(1) bias at shifted thresholds in the
+limit (non-Gaussian equicorrelated limit law `2Φ(Z)−1`,
+computed in the paper); order-`r` moment closure inherits the
+dial_08 `δ_r` shape term at depth 2; thresholded overlap-graph
+DP either retains a giant component (exponential states) or
+drops all correlation (independence bias, computed). Fields
+below are the exact refused statements. -/
+
+/-- Gaussian-overlap estimator field (named, REFUSED general):
+mean/covariance propagation with exact pairwise overlaps and
+Gaussian closure at the top gate. -/
+structure MissingLemma_GaussianOverlapHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection of the Gaussian-overlap field. -/
+theorem gaussianOverlap_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MissingLemma_GaussianOverlapHyp CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate d c C hC
+
+/-- Moment-closure depth-2 field (named, REFUSED at fixed
+order by the dial_08 shape term; growing order by the
+recurrence/cost incompatibility). The `order` field is the
+closure order dial. -/
+structure MissingLemma_MomentClosureDepth2Hyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  order : ∀ (d c : Nat), Nat → Nat
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection of the moment-closure field. -/
+theorem momentClosureDepth2_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MissingLemma_MomentClosureDepth2Hyp CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate d c C hC
+
+/-- Thresholded-overlap DP estimator field (named): accuracy
+only under the `weakBounded` guard (thresholded overlap graph
+components within budget with dropped-edge bias o(1)). The
+paper shows the guard is vacuous-in-practice on random subsets
+(giant component or independence bias). -/
+structure TensorOverlapEstimatorHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (weakBounded : ∀ d, CircD d → Prop) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate_weakbounded : ∀ (d c : Nat) (C : CircD d), weakBounded d C →
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection of the thresholded-overlap field. -/
+theorem tensorOverlap_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {weakBounded : ∀ d, CircD d → Prop}
+    (H : TensorOverlapEstimatorHyp CircD inputLen size acceptProb weakBounded)
+    (d c : Nat) (C : CircD d) (hw : weakBounded d C)
+    (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate_weakbounded d c C hw hC
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -2536,5 +2631,8 @@ theorem sepTC0_of_meta {CircD : Nat → Type}
 #print axioms metaSelection_conditional
 #print axioms sepTC0Hyp_of_meta
 #print axioms sepTC0_of_meta
+#print axioms gaussianOverlap_conditional
+#print axioms momentClosureDepth2_conditional
+#print axioms tensorOverlap_conditional
 
 end SettlementDialShadow
