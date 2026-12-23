@@ -113,6 +113,28 @@ ordinary Kronecker (the border version is what GCT uses).
   stable gap. Sequence: mint_19 to next gate first, main loop TC0
   estimator, GCT sidecar after border table.
 
+## TC0 estimator pipeline resources (user-supplied update 2)
+Closest papers (verify IDs before citation):
+- Chen-Williams CCC 2019 (LIPIcs 10.4230/LIPIcs.CCC.2019.19): THR<->MAJ
+  equivalence - reformulate depth-d THR in MAJ basis first.
+- Chen-Tal-Wang STOC 2026 (DOI 10.1145/3798129.3800802; ECCC TR26-039):
+  depth-2 CAPP pipeline (already banked mint).
+- HHTT FOCS 2021 (ECCC TR21-002): wire-bounded depth-d PRG.
+- Nag ECCC TR26-167 (2026): wire-charged depth-d extension (Hamming-star/
+  wire-charge line dial_11-12).
+- Limaye-Srinivasan-Srinivasan MFCS 2025 (LIPIcs.MFCS.2025.67):
+  probabilistic rank for degree-3 PTFs; open gap extending to arbitrary
+  THR bottom gates; single 3-PTF nontrivial SAT unclear per supplier.
+- Tamaki 2025 (Springer 10.1007/978-981-96-0668-9_20): exact #SAT depth-2
+  subquadratic symmetric/threshold gates (stronger than CAPP testbed).
+Framework: Williams 2011/2014 algorithmic method; Oliveira survey
+ECCC TR13-117 (wisdom.weizmann.ac.il/~oded/oliveira.pdf).
+Pipeline (CTW+Nag): random restriction (leave n-n^delta live) -> exact
+residualization (remove const gates, scalar offset/column) -> multiscale
+counting polynomials (inverse-poly accuracy) -> signed rectangular
+multiplication (low-rank). Missing: single construction combining all
+for arbitrary depth-d polynomial-size THR (Nag closest, wire-dependent).
+
 ## Read-first order (supplier's list)
 1. Servedio-Tan ITCS 2017. 2. Kearns-Valiant 1994. 3. HHTT FOCS 2021.
 4. AIM survey arXiv:1506.01022. 5. Briand-Orellana-Rosas 2011.
