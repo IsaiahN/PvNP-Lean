@@ -3824,6 +3824,58 @@ def sepTC0Hyp_of_quantumSim {CircD : Nat → Type}
   err_tendsto_zero := H.err_tendsto_zero
   accurate := H.accurate
 
+/-! ## 34. loop_28: Fourier-growth route field and quantum
+simulation transport field
+
+Fourier growth (paper §1): growth lower bound for an explicit
+family plus a growth-to-size transfer would give the TC0
+separation shape. On F_repMaj (Maj_n itself) the growth is
+realized by one majority gate of size `n`, so the transfer
+cannot yield a superpolynomial conclusion — refused shape
+below. Quantum simulation (paper §2): acceptance-value
+simulation transports a quantum estimator to a classical
+`SepTC0Hyp` (construction, modulo the composed shape
+hypothesis); state simulation is strictly stronger. -/
+
+/-- Fourier-growth route field (named, REFUSED in superpoly
+form by the paper's Maj growth computation): growth premise
+implies `SepTC0`. -/
+structure FourierGrowthRouteHyp (Lang : Type)
+    (memNEXP memTC0 : Lang → Prop) (growthLB : Prop) where
+  transfer : growthLB → SepTC0 Lang memNEXP memTC0
+
+/-- CONDITIONAL projection of the Fourier-growth route. -/
+theorem fourierGrowthRoute_conditional {Lang : Type}
+    {memNEXP memTC0 : Lang → Prop} {growthLB : Prop}
+    (H : FourierGrowthRouteHyp Lang memNEXP memTC0 growthLB)
+    (h : growthLB) :
+    SepTC0 Lang memNEXP memTC0 :=
+  H.transfer h
+
+/-- Quantum-simulation transport field (named): acceptance-
+value simulation (simTime with the composed shape hypothesis)
+transports any quantum estimator to a classical estimator.
+The composed-shape hypothesis is the exact remaining content
+(paper §2 exponent arithmetic). -/
+structure QuantumSimTransportHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  simTime : Nat → Nat
+  transport : ∀ (H : QuantumEstimatorHyp CircD inputLen size acceptProb),
+    (∀ d c, Tc0RuntimeShape (fun n => simTime (H.runtime d c n))) →
+    SepTC0Hyp CircD inputLen size acceptProb
+
+/-- CONDITIONAL projection: quantum simulation transport
+instantiated via the dial_27 composition construction. -/
+def quantumSimTransport_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (simTime : Nat → Nat)
+    (H : QuantumEstimatorHyp CircD inputLen size acceptProb)
+    (hfast : ∀ d c, Tc0RuntimeShape (fun n => simTime (H.runtime d c n))) :
+    SepTC0Hyp CircD inputLen size acceptProb :=
+  sepTC0Hyp_of_quantumSim H simTime hfast
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -3931,6 +3983,8 @@ def sepTC0Hyp_of_quantumSim {CircD : Nat → Type}
 #print axioms expandedLine_erase_mono
 #print axioms quantumSimulation_conditional
 #print axioms sepTC0Hyp_of_quantumSim
+#print axioms fourierGrowthRoute_conditional
+#print axioms quantumSimTransport_conditional
 #print axioms depth2Approx_accurate_conditional
 #print axioms depth2Construction_conditional
 #print axioms sepTC0Hyp_of_depthReduction
