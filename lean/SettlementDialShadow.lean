@@ -2168,6 +2168,79 @@ theorem wireTruncation_conditional {CircD : Nat → Type}
     |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
   H.accurate d c C hC
 
+/-! ## 17. loop_11: white-box support estimator (meta-barrier scope)
+
+White-box model (paper §1): the estimator may choose its
+support set depending on the circuit description; support size
+alone lower-bounds nothing on a single family (escape: support
+`{0^n, 1^n}` with equal weights is exact on F_repMaj). The
+meaningful uniform form — support choice plus evaluation
+inside the runtime shape, for all circuits in the class — is
+exactly a `SepTC0Hyp` estimator in support-average form; the
+construction below discharges that direction. The converse
+(lower bound against uniform white-box estimators) is the
+open estimator field itself, not a counting theorem.
+Milestone-only labels carried. -/
+
+/-- White-box support estimator bundle (named): estimate given
+as a weighted average over a circuit-dependent support of size
+at most `2^{budgetBits}`; accuracy field as in §2. The support
+*construction* cost is inside `runtime`/`fast` (the paper's
+scope distinction: support size alone is vacuous, §17 paper). -/
+structure WhiteBoxSupportEstimatorHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (budgetBits : ∀ d, CircD d → Nat) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  supportSize : ∀ (d c : Nat), CircD d → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  supportSize_bound : ∀ (d c : Nat) (C : CircD d),
+    supportSize d c C ≤ 2 ^ (budgetBits d C)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection: white-box accuracy field. -/
+theorem whiteBoxSupport_accurate_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {budgetBits : ∀ d, CircD d → Nat}
+    (H : WhiteBoxSupportEstimatorHyp CircD inputLen size acceptProb budgetBits)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate d c C hC
+
+/-- A uniform white-box support estimator (construction inside
+the runtime shape) is a `SepTC0Hyp` estimator: the support
+restriction is additional structure, the estimator fields are
+identical. DISCHARGED construction — this direction is the
+exact scope statement of the paper's meta-barrier theorem. -/
+def sepTC0Hyp_of_whiteBoxSupport {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {budgetBits : ∀ d, CircD d → Nat}
+    (H : WhiteBoxSupportEstimatorHyp CircD inputLen size acceptProb budgetBits) :
+    SepTC0Hyp CircD inputLen size acceptProb :=
+  ⟨H.estimate, H.err, H.runtime, H.fast, H.err_tendsto_zero, H.accurate⟩
+
+/-- Uniform white-box support estimator plus the named TC0
+transfer field give `SepTC0` (composition of the construction
+above with `sepTC0_of_estimator`). Milestone-only. -/
+theorem sepTC0_of_whiteBoxSupport {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {budgetBits : ∀ d, CircD d → Nat}
+    {Lang : Type} {memNEXP memTC0 : Lang → Prop}
+    (htransfer : Tc0SepTransferHyp CircD inputLen size acceptProb Lang
+      memNEXP memTC0)
+    (H : WhiteBoxSupportEstimatorHyp CircD inputLen size acceptProb budgetBits) :
+    SepTC0 Lang memNEXP memTC0 :=
+  sepTC0_of_estimator htransfer (sepTC0Hyp_of_whiteBoxSupport H)
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -2244,5 +2317,8 @@ theorem wireTruncation_conditional {CircD : Nat → Type}
 #print axioms sepTc0Trunc_of_estimator
 #print axioms tc0Trunc_prog_instance_final
 #print axioms wireTruncation_conditional
+#print axioms whiteBoxSupport_accurate_conditional
+#print axioms sepTC0Hyp_of_whiteBoxSupport
+#print axioms sepTC0_of_whiteBoxSupport
 
 end SettlementDialShadow
