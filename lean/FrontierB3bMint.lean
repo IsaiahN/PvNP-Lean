@@ -2193,6 +2193,311 @@ theorem transformOpCount_le_of_deg_count {n h : Nat}
     exact polyOpCount_le_of_deg_count _ (hdeg i) (hmons i)
   · simp [nsmul_eq_mul]
 
+/-! ## Stage 8 (mint_04): MintHypD (C-dependent partition) + gated composition
+
+`MintHypD` is the `C`-dependent-partition analogue of the
+banked `MintHyp`: `part` now depends on the circuit (Thm 4.5
+shape), `bad_bound` is gated by `sizeOf C ≤ sizeBound n`, and
+its form is the discharged averaging bound with
+`errBad := errBadOfAveraging partK boundB sensBound`
+(`(n-1).choose (k-1) · 2^k · sensBound /
+((B+1) · n.choose k · 2^{n-k})`, `k = partK n`).
+`mintHypD_of_averaging` constructs the instance from the
+averaging existence theorem (Stage 6) with `part` chosen per
+circuit via `Classical.choose`; remaining NAMED fields in
+that instance: `sens_bound` (sensitivity bound for gated
+circuits — trivially available at `sensBound n = 2h·n·2^n`
+scale via `sensTotal_le`, but at paper shape it is the
+threshold-gate sensitivity input) and `errBad_tendsto`
+(the averaging bound does NOT tend to `0` at paper
+parameters — the `2^k` union-bound loss plus gated size vs
+bound — so `o(1)` error at faithful shapes still needs
+Thm 4.5-strength partition selection, named here exactly).
+Accuracy is assembled gated
+(`gated_accuracy_of_fastD`): the read-only
+`CappThrThr12Hyp.accurate` quantifies over ALL circuits and
+cannot be assembled at faithful partitions (mint_03
+dichotomy, second horn); the gated statement is the
+faithful form. `exponent_saving` remains conditional on
+`FastEstimateHyp` (mint_03). -/
+
+/-- Generalized Claim 6.1.1 averaging accuracy at a fixed
+`I`, from the exact hypotheses used (adaptation of the
+banked `claim611_conditional` proof). -/
+theorem avgEstimate_accurate {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (B : Nat) (estCol : Spec I → ℝ)
+    (colErrVal errBadVal : ℝ)
+    (hcolErr_nonneg : 0 ≤ colErrVal) (hIcard : I.card ≤ n)
+    (hacc : ∀ w : Spec I, GoodSpec C I B w →
+      |estCol w - columnAcceptProb C I (extendSpec w)| ≤
+        colErrVal)
+    (hident : ∑ w : Spec I,
+        columnAcceptProb C I (extendSpec w) =
+      (2 : ℝ) ^ (n - I.card) * C.acceptProb)
+    (hcard : (Fintype.card (Spec I) : ℝ) =
+      (2 : ℝ) ^ (n - I.card))
+    (hbad : ((badSpecs C I B).card : ℝ) * (2 : ℝ) ^ I.card /
+      (2 : ℝ) ^ n ≤ errBadVal) :
+    |avgEstimate C I B estCol - C.acceptProb| ≤
+      colErrVal + errBadVal := by
+  set D : ℝ := (2 : ℝ) ^ (n - I.card) with hDdef
+  have hD : 0 < D := by rw [hDdef]; positivity
+  have h2n : (2 : ℝ) ^ n = D * (2 : ℝ) ^ I.card := by
+    rw [hDdef, ← pow_add, Nat.sub_add_cancel hIcard]
+  set A : Finset (Spec I) :=
+    Finset.univ.filter (fun w => GoodSpec C I B w) with hAdef
+  set Bad : Finset (Spec I) := badSpecs C I B with hBaddef
+  set f : Spec I → ℝ := fun w => columnAcceptProb C I (extendSpec w)
+  set est : Spec I → ℝ := estCol with hestdef
+  have hid : (∑ w : Spec I, f w) = D * C.acceptProb :=
+    hident
+  have hsplit : (∑ w ∈ A, f w) + (∑ w ∈ Bad, f w) =
+      ∑ w : Spec I, f w :=
+    Finset.sum_filter_add_sum_filter_not _ _ _
+  have hAeq : (∑ w ∈ A, f w) =
+      D * C.acceptProb - (∑ w ∈ Bad, f w) := by
+    linarith [hid, hsplit]
+  have hpiece1 : |(∑ w ∈ A, est w) / D - (∑ w ∈ A, f w) / D| ≤
+      colErrVal := by
+    have h1 : (∑ w ∈ A, est w) / D - (∑ w ∈ A, f w) / D =
+        (∑ w ∈ A, (est w - f w)) / D := by
+      rw [← sub_div, ← Finset.sum_sub_distrib]
+    rw [h1, abs_div, abs_of_pos hD]
+    have h2 : |∑ w ∈ A, (est w - f w)| ≤
+        (A.card : ℝ) * colErrVal := by
+      refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+      refine (Finset.sum_le_card_nsmul A (fun w => |est w - f w|)
+        colErrVal ?_).trans_eq ?_
+      · intro w hw
+        rw [hAdef, Finset.mem_filter] at hw
+        exact hacc w hw.2
+      · simp [nsmul_eq_mul]
+    have h3 : (A.card : ℝ) ≤ D := by
+      have hc : (A.card : ℝ) ≤ (Fintype.card (Spec I) : ℝ) := by
+        exact_mod_cast A.card_le_univ.trans_eq (by simp)
+      rwa [hcard] at hc
+    have h4 : (A.card : ℝ) * colErrVal / D ≤ colErrVal := by
+      have h5 : (A.card : ℝ) * colErrVal ≤ D * colErrVal :=
+        mul_le_mul_of_nonneg_right h3 hcolErr_nonneg
+      exact (div_le_iff₀ hD).mpr (by linarith [h5])
+    exact (div_le_div_of_nonneg_right h2 hD.le).trans h4
+  have hpiece2 : |(∑ w ∈ A, f w) / D - C.acceptProb| ≤
+      errBadVal := by
+    have h1 : (∑ w ∈ A, f w) / D - C.acceptProb =
+        -((∑ w ∈ Bad, f w) / D) := by
+      rw [hAeq]; field_simp; ring
+    rw [h1, abs_neg, abs_div, abs_of_pos hD]
+    have h2 : |∑ w ∈ Bad, f w| ≤ (Bad.card : ℝ) := by
+      refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+      refine (Finset.sum_le_card_nsmul Bad (fun w => |f w|) 1
+        ?_).trans_eq ?_
+      · intro w _
+        rw [abs_of_nonneg (columnAcceptProb_nonneg C I _)]
+        exact columnAcceptProb_le_one C I _
+      · simp [nsmul_eq_mul]
+    have h3 : (Bad.card : ℝ) / D ≤ errBadVal := by
+      have hb := hbad
+      have heq : (Bad.card : ℝ) / D =
+          (Bad.card : ℝ) * (2 : ℝ) ^ I.card / (2 : ℝ) ^ n := by
+        rw [h2n, mul_div_mul_right _ _
+          (pow_ne_zero _ (by norm_num : (2 : ℝ) ≠ 0))]
+      rw [heq]
+      exact hb
+    exact (div_le_div_of_nonneg_right h2 hD.le).trans h3
+  have hdecomp : avgEstimate C I B est - C.acceptProb =
+      ((∑ w ∈ A, est w) / D - (∑ w ∈ A, f w) / D) +
+        ((∑ w ∈ A, f w) / D - C.acceptProb) := by
+    unfold avgEstimate
+    rw [hAdef, hDdef]; ring
+  rw [hdecomp]
+  exact (abs_add_le _ _).trans (add_le_add hpiece1 hpiece2)
+
+/-- The averaging error bound as a real function of the
+data parameters (see `MintHypD` doc). -/
+noncomputable def errBadOfAveraging (partK boundB sensBound :
+    Nat → Nat) (n : Nat) : ℝ :=
+  ((n - 1).choose (partK n - 1) : ℝ) * (2 : ℝ) ^ (partK n) *
+      (sensBound n : ℝ) /
+    (((boundB n : ℝ) + 1) * (n.choose (partK n) : ℝ) *
+      (2 : ℝ) ^ (n - partK n))
+
+theorem errBadOfAveraging_nonneg (partK boundB sensBound :
+    Nat → Nat) (n : Nat) :
+    0 ≤ errBadOfAveraging partK boundB sensBound n := by
+  unfold errBadOfAveraging
+  positivity
+
+/-- `C`-dependent-partition analogue of `MintHyp` (Thm 4.5
+shape): `part` depends on the circuit, `bad_bound` is gated
+by size, `sens_bound` and `errBad_tendsto` are the remaining
+named inputs at faithful shapes. -/
+structure MintHypD where
+  partK : Nat → Nat
+  boundB : Nat → Nat
+  sizeBound : Nat → Nat
+  sensBound : Nat → Nat
+  errBad : Nat → ℝ
+  runtime : Nat → Nat
+  part : ∀ {n h : Nat}, XorThrThr2 n h → Finset (Fin n)
+  partK_le : ∀ n : Nat, partK n ≤ n
+  part_card : ∀ {n h : Nat} (C : XorThrThr2 n h),
+    (part C).card = partK n
+  errBad_tendsto : Tendsto errBad atTop (nhds 0)
+  errBad_nonneg : ∀ n : Nat, 0 ≤ errBad n
+  sens_bound : ∀ {n h : Nat} (C : XorThrThr2 n h),
+    sizeOf C ≤ sizeBound n → sensTotal C ≤ sensBound n
+  bad_bound : ∀ {n h : Nat} (C : XorThrThr2 n h),
+    sizeOf C ≤ sizeBound n →
+    ((badSpecs C (part C) (boundB n)).card : ℝ) *
+        (2 : ℝ) ^ ((part C).card) / (2 : ℝ) ^ n ≤ errBad n
+
+/-- CONDITIONAL instance: `MintHypD` from the averaging
+existence theorem, with `part` chosen per circuit. Remaining
+named inputs: `hsens` (sensitivity bound) and `herr`
+(`o(1)` decay of the averaging error — false-shaped at
+paper parameters from this averaging route alone; see
+section doc). `bad_bound` itself is DISCHARGED here from
+`exists_good_partition` + `hsens`. -/
+noncomputable def mintHypD_of_averaging
+    (partK boundB sizeBound sensBound runtime : Nat → Nat)
+    (hpartK : ∀ n, partK n ≤ n)
+    (hsens : ∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ sizeBound n → sensTotal C ≤ sensBound n)
+    (herr : Tendsto (errBadOfAveraging partK boundB sensBound)
+      atTop (nhds 0)) : MintHypD where
+  partK := partK
+  boundB := boundB
+  sizeBound := sizeBound
+  sensBound := sensBound
+  errBad := errBadOfAveraging partK boundB sensBound
+  runtime := runtime
+  part := fun {n h} (C : XorThrThr2 n h) =>
+    if hpos : 0 < partK n then
+      Classical.choose (exists_good_partition (B := boundB n)
+        C hpos (hpartK n))
+    else ∅
+  partK_le := hpartK
+  part_card := by
+    intro n h C
+    by_cases hpos : 0 < partK n
+    · rw [dif_pos hpos]
+      exact (Classical.choose_spec
+        (exists_good_partition (B := boundB n) C hpos
+          (hpartK n))).1
+    · rw [dif_neg hpos, Finset.card_empty,
+        Nat.eq_zero_of_not_pos hpos]
+  errBad_tendsto := herr
+  errBad_nonneg := fun n => errBadOfAveraging_nonneg _ _ _ n
+  sens_bound := hsens
+  bad_bound := by
+    intro n h C hgate
+    by_cases hpos : 0 < partK n
+    · rw [dif_pos hpos]
+      have hex := Classical.choose_spec
+        (exists_good_partition (B := boundB n) C hpos (hpartK n))
+      have hpartcard :
+          (Classical.choose (exists_good_partition
+            (B := boundB n) C hpos (hpartK n))).card =
+          partK n := hex.1
+      have hNat : (badSpecs C (Classical.choose
+            (exists_good_partition (B := boundB n) C hpos
+              (hpartK n))) (boundB n)).card *
+          (boundB n + 1) * (n.choose (partK n)) ≤
+          (n - 1).choose (partK n - 1) * 2 ^ (partK n) *
+            sensBound n := by
+        refine (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
+          (badSpecs_card_le_badFull C _ _))).trans ?_
+        refine hex.2.1.trans ?_
+        apply Nat.mul_le_mul_left
+        exact hsens C hgate
+      rw [hpartcard]
+      have hcast : ((badSpecs C (Classical.choose
+            (exists_good_partition (B := boundB n) C hpos
+              (hpartK n))) (boundB n)).card : ℝ) *
+          ((boundB n : ℝ) + 1) * (n.choose (partK n) : ℝ) ≤
+          ((n - 1).choose (partK n - 1) : ℝ) *
+            (2 : ℝ) ^ (partK n) * (sensBound n : ℝ) := by
+        exact_mod_cast hNat
+      have h2n : (2 : ℝ) ^ n = (2 : ℝ) ^ (partK n) *
+          (2 : ℝ) ^ (n - partK n) := by
+        rw [← pow_add, Nat.add_sub_cancel' (hpartK n)]
+      have hc : (0 : ℝ) < (n.choose (partK n) : ℝ) := by
+        exact_mod_cast Nat.choose_pos (hpartK n)
+      have hden1 : (0 : ℝ) < ((boundB n : ℝ) + 1) *
+          (n.choose (partK n) : ℝ) *
+          (2 : ℝ) ^ (n - partK n) :=
+        mul_pos (mul_pos (by positivity) hc) (by positivity)
+      have hden2 : (0 : ℝ) < (2 : ℝ) ^ n := by positivity
+      unfold errBadOfAveraging
+      rw [h2n, div_le_iff₀ (mul_pos (by positivity) (by positivity)),
+        div_mul_eq_mul_div, le_div_iff₀ hden1]
+      calc ((badSpecs C (Classical.choose
+              (exists_good_partition (B := boundB n) C hpos
+                (hpartK n))) (boundB n)).card : ℝ) *
+            (2 : ℝ) ^ (partK n) *
+            (((boundB n : ℝ) + 1) * (n.choose (partK n) : ℝ) *
+              (2 : ℝ) ^ (n - partK n))
+          = (((badSpecs C (Classical.choose
+                (exists_good_partition (B := boundB n) C hpos
+                  (hpartK n))) (boundB n)).card : ℝ) *
+              ((boundB n : ℝ) + 1) *
+              (n.choose (partK n) : ℝ)) *
+              ((2 : ℝ) ^ (partK n) * (2 : ℝ) ^ (n - partK n)) := by
+            ring
+        _ ≤ ((((n - 1).choose (partK n - 1) : ℝ) *
+              (2 : ℝ) ^ (partK n) * (sensBound n : ℝ))) *
+              ((2 : ℝ) ^ (partK n) *
+                (2 : ℝ) ^ (n - partK n)) :=
+            mul_le_mul_of_nonneg_right hcast (by positivity)
+    · rw [dif_neg hpos, badSpecs_empty_card]
+      simp only [Nat.cast_zero, zero_mul, zero_div]
+      exact errBadOfAveraging_nonneg _ _ _ n
+
+/-- CONDITIONAL (gated accuracy): the Claim 6.1.1 averaging
+estimator at the `C`-dependent partition is accurate on
+size-gated circuits, from `MintHypD` fields + the discharged
+`claim611Hyp_proved` (exact per-column estimates). -/
+theorem gated_accuracy_of_fastD (Hd : MintHypD)
+    {n h : Nat} (C : XorThrThr2 n h)
+    (hgate : sizeOf C ≤ Hd.sizeBound n) :
+    |avgEstimate C (Hd.part C) (Hd.boundB n)
+        (claim611Hyp_proved.estCol C (Hd.part C)) -
+      C.acceptProb| ≤ Hd.errBad n := by
+  have hacc : ∀ w : Spec (Hd.part C),
+      GoodSpec C (Hd.part C) (Hd.boundB n) w →
+      |claim611Hyp_proved.estCol C (Hd.part C) w -
+        columnAcceptProb C (Hd.part C) (extendSpec w)| ≤ 0 :=
+    fun w hw => claim611Hyp_proved.col_accurate C _ _ w hw
+  have h := avgEstimate_accurate C (Hd.part C) (Hd.boundB n)
+    (claim611Hyp_proved.estCol C (Hd.part C)) 0 (Hd.errBad n)
+    (le_refl 0)
+    (by rw [Hd.part_card]; exact Hd.partK_le n)
+    hacc
+    (claim611Hyp_proved.spec_sum_identity C (Hd.part C))
+    (claim611Hyp_proved.spec_card (Hd.part C))
+    (Hd.bad_bound C hgate)
+  simpa using h
+
+/-- CONDITIONAL composition (mint_04): gated accuracy from
+`MintHypD` + saving from `FastEstimateHyp`. The ungated
+read-only `CappThrThr12Hyp` is NOT assembled here: its
+`accurate` field quantifies over all circuits, which the
+mint_03 dichotomy shows is false-shaped at faithful
+partitions; the gated statement is the faithful form. -/
+theorem capp12_gated_of_fastD (Hd : MintHypD)
+    (Hf : FastEstimateHyp) :
+    (∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ Hd.sizeBound n →
+      |avgEstimate C (Hd.part C) (Hd.boundB n)
+          (claim611Hyp_proved.estCol C (Hd.part C)) -
+        C.acceptProb| ≤ Hd.errBad n) ∧
+    (∀ ε : ℝ, 0 < ε → ε < 1 →
+      ∃ (δ c₀ : ℝ) (M : Nat), ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+        ∀ n, (Hf.runtime n : ℝ) ≤
+          M * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M) :=
+  ⟨fun C hC => gated_accuracy_of_fastD Hd C hC,
+    exponent_saving_of_fast Hf⟩
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -2231,5 +2536,9 @@ theorem transformOpCount_le_of_deg_count {n h : Nat}
 #print axioms naive_total_opCount
 #print axioms sharedOpCount_eq_naive
 #print axioms transformOpCount_le_of_deg_count
+#print axioms avgEstimate_accurate
+#print axioms mintHypD_of_averaging
+#print axioms gated_accuracy_of_fastD
+#print axioms capp12_gated_of_fastD
 
 end FrontierB3bMint
