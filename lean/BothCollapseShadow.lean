@@ -25691,6 +25691,141 @@ theorem Env5sharp3_prec_le_numeric_closed {cf cg : OCode} (F x P : Nat)
     (Env5sharp3_Ba_le_numeric F x P hpU) (Env5sharp3_Bg_le_numeric F x P hpU))
 
 
+/-! ## Phase 2 fortify: functional crossing family (loop_collapse_38)
+
+`precRight` right-nested prec family: R_0=query,
+R_{k+1}=prec query R_k, codeSize=2k+1.
+`Env5sharp3aux_precRight_ge` (kernel): for any
+prevE F d z v with 2k+1<=d and z<=F-1,
+(z.unpair.2+1)^k <= Env5sharp3aux prevE F d (R_k) z v
+(induction: prec clause >= (snd+1)*maxUpTo cg
+>= (snd+1)*aux(R_k) at the same visited input z;
+EBSum prevE term dropped >=0). Trajectory-sensitive:
+charged at visited input z itself, no envelope.
+`Env5sharp3_precRight_clock_ge` (kernel crossing):
+forall t, altQ (2t+1) < Env5sharp3 (6t+7)
+(R_{3t+3}) 0 at clock rep codeSize*(0+1)=6t+7
+=3*(2t+1)+4: one prec step at input 0 to visited
+z0=pair 0 (sqrt(6t+6)) (snd=sqrt(6t+6)>=2,
+z0<=6t+6 via pair_eq_local + sqrt_mul_self),
+then (snd z0+1)^(3t+2) >= 3^(3t+2) >= 3^(2t+2)
+> altQ (2t+1) (altQ_lt_pow3_succ).
+BOUND-FORM crossing of Env5sharp3 bound function
+at clock reps, infinitely often (all t):
+functional sharp3 upper bound cannot prove
+GAP-PERSISTS product at clock reps. NOT saturation:
+no tmCost attainment >= altQ proved (tmCost<=Psi-v5
+banked soundness gives no lower bound; actual
+precRight tmCost recursion via round outputs not
+formalized here). Per-code maxUpTo instantiation
+(loop_37 named term) is superseded for this
+family: crossing is prevE-free (lower bound drops
+EBSum prevE term), so no instantiation rescues
+the comparison. Verdict UNKNOWN, minimum stays 7.
+-/
+
+def precRight : Nat → OCode
+  | 0 => .query
+  | n + 1 => .prec .query (precRight n)
+
+theorem codeSize_precRight : ∀ n, codeSize (precRight n) = 2 * n + 1 := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    calc codeSize (precRight (n + 1)) = 1 + 1 + codeSize (precRight n) := rfl
+      _ = 2 * (n + 1) + 1 := by omega
+
+theorem Env5sharp3aux_precRight_ge : ∀ (k : Nat) (prevE : OCode → Nat → Nat) (F d z v : Nat),
+    2 * k + 1 ≤ d → z ≤ F - 1 →
+    (z.unpair.2 + 1) ^ k ≤ Env5sharp3aux prevE F d (precRight k) z v := by
+  intro k
+  induction k with
+  | zero =>
+    intro prevE F d z v hd _
+    cases d with
+    | zero => omega
+    | succ d => exact le_refl _
+  | succ k ih =>
+    intro prevE F d z v hd hz
+    cases d with
+    | zero => omega
+    | succ d =>
+      have ihk := ih prevE F d z v (by omega) hz
+      have hmax : Env5sharp3aux prevE F d (precRight k) z v
+          ≤ maxUpTo (fun z => Env5sharp3aux prevE F d (precRight k) z v) (F - 1) :=
+        le_maxUpTo (g := fun z => Env5sharp3aux prevE F d (precRight k) z v) (F - 1) z hz
+      show (z.unpair.2 + 1) ^ (k + 1)
+        ≤ (z.unpair.2 + 1) * (Env5sharp3aux prevE F d .query z.unpair.1 v
+            + maxUpTo (fun z => Env5sharp3aux prevE F d (precRight k) z v) (F - 1))
+          + EBSumOfC (fun j => prevE (.prec .query (precRight k)) (Nat.pair z.unpair.1 j))
+              (z.unpair.2 - 1)
+      calc (z.unpair.2 + 1) ^ (k + 1) = (z.unpair.2 + 1) * (z.unpair.2 + 1) ^ k :=
+            pow_succ' _ _
+        _ ≤ (z.unpair.2 + 1) * maxUpTo (fun z => Env5sharp3aux prevE F d (precRight k) z v) (F - 1) :=
+          Nat.mul_le_mul_left _ (le_trans ihk hmax)
+        _ ≤ (z.unpair.2 + 1) * (Env5sharp3aux prevE F d .query z.unpair.1 v
+            + maxUpTo (fun z => Env5sharp3aux prevE F d (precRight k) z v) (F - 1)) :=
+          Nat.mul_le_mul_left _ (Nat.le_add_left _ _)
+        _ ≤ (z.unpair.2 + 1) * (Env5sharp3aux prevE F d .query z.unpair.1 v
+            + maxUpTo (fun z => Env5sharp3aux prevE F d (precRight k) z v) (F - 1))
+          + EBSumOfC (fun j => prevE (.prec .query (precRight k)) (Nat.pair z.unpair.1 j))
+              (z.unpair.2 - 1) :=
+          Nat.le_add_right _ _
+
+theorem Env5sharp3_precRight_clock_ge : ∀ t,
+    altQ (2 * t + 1) < Env5sharp3 (6 * t + 7) (precRight (3 * t + 3)) 0 := by
+  intro t
+  have hm : 2 ≤ Nat.sqrt (6 * t + 6) := Nat.le_sqrt.mpr (by omega)
+  have hz0le : Nat.pair 0 (Nat.sqrt (6 * t + 6)) ≤ 6 * t + 6 := by
+    rw [pair_eq_local]
+    split_ifs with h
+    · simp only [Nat.add_zero]
+      exact Nat.le_sqrt.mp le_rfl
+    · have hm0 : Nat.sqrt (6 * t + 6) = 0 := by omega
+      simp [hm0]
+  have hsnd0 : (Nat.pair 0 (Nat.sqrt (6 * t + 6))).unpair.2 = Nat.sqrt (6 * t + 6) := by
+    rw [Nat.unpair_pair]
+  have h00 : (0 : Nat).unpair.2 = 0 := rfl
+  have hge : (Nat.sqrt (6 * t + 6) + 1) ^ (3 * t + 2)
+      ≤ Env5sharp3 (6 * t + 7) (precRight (3 * t + 3)) 0 := by
+    have hlemma := Env5sharp3aux_precRight_ge (3 * t + 2)
+      (fun c x => Env5sharp3 (6 * t + 6) c x) (6 * t + 7) (2 * (3 * t + 3))
+      (Nat.pair 0 (Nat.sqrt (6 * t + 6)))
+      (stopSumB3 (6 * t + 7) (2 * (3 * t + 3) + 1) (precRight (3 * t + 3)) 0)
+      (by omega) (by omega)
+    rw [hsnd0] at hlemma
+    show (Nat.sqrt (6 * t + 6) + 1) ^ (3 * t + 2)
+      ≤ Env5sharp3aux (fun c x => Env5sharp3 (6 * t + 6) c x) (6 * t + 7)
+          (codeSize (precRight (3 * t + 3))) (precRight (3 * t + 3)) 0
+          (stopSumB3 (6 * t + 7) (codeSize (precRight (3 * t + 3))) (precRight (3 * t + 3)) 0)
+    rw [codeSize_precRight]
+    show (Nat.sqrt (6 * t + 6) + 1) ^ (3 * t + 2)
+      ≤ ((0 : Nat).unpair.2 + 1)
+          * (Env5sharp3aux (fun c x => Env5sharp3 (6 * t + 6) c x) (6 * t + 7) (2 * (3 * t + 3))
+              .query (0 : Nat).unpair.1
+              (stopSumB3 (6 * t + 7) (2 * (3 * t + 3) + 1) (precRight (3 * t + 3)) 0)
+            + maxUpTo (fun z => Env5sharp3aux (fun c x => Env5sharp3 (6 * t + 6) c x) (6 * t + 7)
+                (2 * (3 * t + 3)) (precRight (3 * t + 2)) z
+                (stopSumB3 (6 * t + 7) (2 * (3 * t + 3) + 1) (precRight (3 * t + 3)) 0)) (6 * t + 7 - 1))
+          + EBSumOfC (fun j => Env5sharp3 (6 * t + 6) (.prec .query (precRight (3 * t + 2)))
+              (Nat.pair (0 : Nat).unpair.1 j)) ((0 : Nat).unpair.2 - 1)
+    refine le_trans hlemma ?_
+    refine le_trans (le_maxUpTo (g := fun z => Env5sharp3aux (fun c x => Env5sharp3 (6 * t + 6) c x)
+        (6 * t + 7) (2 * (3 * t + 3)) (precRight (3 * t + 2)) z
+        (stopSumB3 (6 * t + 7) (2 * (3 * t + 3) + 1) (precRight (3 * t + 3)) 0)) (6 * t + 7 - 1)
+        (Nat.pair 0 (Nat.sqrt (6 * t + 6))) (by omega)) ?_
+    rw [h00]
+    simp only [Nat.zero_add, one_mul]
+    exact le_trans (Nat.le_add_left _ _) (Nat.le_add_right _ _)
+  refine lt_of_lt_of_le (altQ_lt_pow3_succ (2 * t + 1)) ?_
+  refine le_trans ?_ hge
+  calc 3 ^ (2 * t + 1 + 1) ≤ 3 ^ (3 * t + 2) :=
+        Nat.pow_le_pow_right (by norm_num) (by omega)
+    _ ≤ (Nat.sqrt (6 * t + 6) + 1) ^ (3 * t + 2) :=
+        Nat.pow_le_pow_left (by omega) _
+
+
 #print axioms eval_empty_le_Ψv3_aux
 
 
@@ -25838,6 +25973,9 @@ theorem Env5sharp3_prec_le_numeric_closed {cf cg : OCode} (F x P : Nat)
 #print axioms pow4_gt_altQ
 #print axioms envelope_ge_pow4
 #print axioms envelope_ge_altQ
+#print axioms codeSize_precRight
+#print axioms Env5sharp3aux_precRight_ge
+#print axioms Env5sharp3_precRight_clock_ge
 end BothCollapseShadow
 
 
