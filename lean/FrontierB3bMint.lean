@@ -1,4 +1,5 @@
 import FrontierB3bShadow
+import Mathlib.Data.Nat.Choose.Lucas
 
 /-!
 # Tier B (THR-THR) CAPP mint, stage 1: definitions (room frontierb3b_mint_01)
@@ -2648,6 +2649,485 @@ theorem not_tendsto_errBadOfAveraging_trivial
     (hgap n)
   linarith
 
+/-! ## Stage 10 (mint_05): Transform32_v2 degree lower bound
+
+Verdict: the O(1)-degree clause of
+`MissingLemma_Transform32_v2` is FALSE for unrestricted
+hidden width `h`, already for the majority output gate.
+DISCHARGED here (`maj_degree_lower`): for `h = 2^m + 1`
+(`m ≥ 1`), any monomial-list gate over `Fin h × Fin 2` with
+`DegreeBound D` representing the majority indicator
+`[wt ≥ 2^{m-1}+1]` on one-hot inputs has `D ≥ 2^m = h - 1`.
+Proof kernel: the functional
+`Φ(G) = ∑_{b : b_{j0} = false} G.eval (oneHotVec b)` over F₂.
+Each monomial contributes `0` if `|s| + 1 < h`
+(`sum_monomial_oneHot_eq_zero`: its pattern class inside the
+half-cube has even cardinality `2^{h-|T|}`, `|T| ≤ |s|+1`),
+hence `Φ(G) = 0` when `D + 1 < h`
+(`sum_eval_oneHot_j0_eq_zero`). But for majority,
+`Φ = #{b : b_{j0} = false, wt ≥ t}` cast to F₂ equals `1`
+(`maj_count_odd`): the count is `∑_{s ≥ t} C(2^m, s)`, odd
+since `C(2^m, s)` is even for `0 < s < 2^m`
+(`even_choose_two_pow`, via Lucas) and the top term is `1`.
+Consequently `MissingLemma_Transform32_v2` as stated
+(uniform constant `D` for all `h`) is DISPROVED for the
+majority family `h = 2^m + 1` within this shape: the
+paper's O(1) clause must use additional structure absent
+from the fragments (SYM middle gates with poly(n) wires per
+input and the specific 1hotSUM internal definition; the
+transformed gate there is not the unrestricted majority
+indicator over `h` free THR bits). Gated form: `D ≥ h-1`
+with `h ≤ sizeBound/2` from the size gate — our exact
+transform's `D = 2h` is within a factor 2 of optimal for
+this shape (`transform_degreeBound` vs `maj_degree_lower`).
+The v2 statement remains in file as the named gap for the
+paper-shaped subclass; its unrestricted reading is refuted
+by the majority family (recorded, statement not edited). -/
+
+theorem sum_ite_eq_card_cast {α : Type*} (P : α → Prop)
+    [DecidablePred P] (s : Finset α) :
+    (∑ b ∈ s, (if P b then (1 : ZMod 2) else 0)) =
+      ((s.filter P).card : ZMod 2) := by
+  simp only [Finset.card_filter, Nat.cast_sum, Nat.cast_ite,
+    Nat.cast_one, Nat.cast_zero]
+
+theorem exists_bit_lt {m s : Nat} (hs0 : 0 < s) (hs : s < 2 ^ m) :
+    ∃ i < m, s / 2 ^ i % 2 = 1 := by
+  induction m generalizing s with
+  | zero =>
+    simp at hs
+    omega
+  | succ m ih =>
+    by_cases h2 : s % 2 = 1
+    · exact ⟨0, by omega, by simp [h2]⟩
+    · have hs2 : 0 < s / 2 := by omega
+      have hslt : s / 2 < 2 ^ m := by
+        have hpow : (2 : ℕ) ^ (m + 1) = 2 * 2 ^ m :=
+          pow_succ' 2 m
+        omega
+      obtain ⟨i, hi, hbit⟩ := ih hs2 hslt
+      refine ⟨i + 1, by omega, ?_⟩
+      have heq : s / 2 ^ (i + 1) = (s / 2) / 2 ^ i := by
+        rw [pow_succ', Nat.div_div_eq_div_mul]
+      rw [heq]
+      exact hbit
+
+/-- DISCHARGED (Lucas): `C(2^m, s)` is even for `0 < s < 2^m`. -/
+theorem even_choose_two_pow {m s : Nat} (hs0 : 0 < s)
+    (hs : s < 2 ^ m) : Even ((2 ^ m).choose s) := by
+  obtain ⟨i, hi, hbit⟩ := exists_bit_lt hs0 hs
+  have h1 : (2 : ℕ) ^ m < 2 ^ (m + 1) := by
+    rw [pow_succ']
+    have hpos : 0 < (2 : ℕ) ^ m := pow_pos (by norm_num) m
+    omega
+  have h2 : s < 2 ^ (m + 1) :=
+    lt_of_lt_of_le hs
+      (Nat.pow_le_pow_right (by norm_num) (Nat.le_succ m))
+  have hluc := Choose.choose_modEq_prod_range_choose_nat
+    (p := 2) (a := m + 1) (n := 2 ^ m) (k := s) h1 h2
+  have hdiv : (2 ^ m) / 2 ^ i = 2 ^ (m - i) := by
+    have hmul : (2 : ℕ) ^ i * 2 ^ (m - i) = 2 ^ m := by
+      rw [← pow_add, Nat.add_sub_cancel' hi.le]
+    rw [← hmul, Nat.mul_div_cancel_left _
+      (pow_pos (by norm_num) i)]
+  have hmod0 : (2 ^ m) / 2 ^ i % 2 = 0 := by
+    rw [hdiv]
+    obtain ⟨t, ht⟩ : ∃ t, m - i = t + 1 :=
+      ⟨m - i - 1, by omega⟩
+    rw [ht, pow_succ, mul_comm (2 ^ t) 2]
+    exact Nat.mul_mod_right 2 (2 ^ t)
+  have hprod : (∏ j ∈ Finset.range (m + 1),
+      ((2 ^ m) / 2 ^ j % 2).choose (s / 2 ^ j % 2)) = 0 := by
+    apply Finset.prod_eq_zero
+      (Finset.mem_range.mpr (by omega : i < m + 1))
+    rw [hmod0, hbit]
+    exact Nat.choose_eq_zero_of_lt (by norm_num)
+  rw [hprod] at hluc
+  exact even_iff_two_dvd.mpr (Nat.modEq_zero_iff_dvd.mp hluc)
+
+/-- DISCHARGED: a monomial pattern class inside the
+half-cube `{b | b j0 = false}` has even cardinality when
+`|s| + 1 < h` (it is a column of size `2^{h-|T|}`, `|T| ≤
+|s|+1`, or empty when inconsistent). -/
+theorem card_pattern_even {h : Nat}
+    (s : Finset (Fin h × Fin 2)) (j0 : Fin h)
+    (hs : s.card + 1 < h) :
+    Even ((Finset.univ.filter (fun b : Fin h → Bool =>
+      b j0 = false ∧ ∀ p ∈ s, oneHotVec b p = 1)).card) := by
+  by_cases hboth : ∃ j, (j, 0) ∈ s ∧ (j, 1) ∈ s
+  · obtain ⟨j, h0s, h1s⟩ := hboth
+    have hempty : Finset.univ.filter (fun b : Fin h → Bool =>
+        b j0 = false ∧ ∀ p ∈ s, oneHotVec b p = 1) = ∅ := by
+      apply Finset.filter_false_of_mem
+      intro b _ hb
+      have h0 := hb.2 (j, 0) h0s
+      have h1 := hb.2 (j, 1) h1s
+      rw [oneHotVec_snd_zero] at h0
+      rw [oneHotVec_snd_one] at h1
+      cases hbv : b j <;> simp [hbv] at h0 h1
+    rw [hempty, Finset.card_empty]
+    exact ⟨0, by simp⟩
+  by_cases hj0 : (j0, 1) ∈ s
+  · have hempty : Finset.univ.filter (fun b : Fin h → Bool =>
+        b j0 = false ∧ ∀ p ∈ s, oneHotVec b p = 1) = ∅ := by
+      apply Finset.filter_false_of_mem
+      intro b _ hb
+      have h1 := hb.2 (j0, 1) hj0
+      rw [oneHotVec_snd_one] at h1
+      cases hbv : b j0 <;> simp [hbv] at h1 hb
+    rw [hempty, Finset.card_empty]
+    exact ⟨0, by simp⟩
+  · have hcons : ∀ j : Fin h, ¬ ((j, 0) ∈ s ∧ (j, 1) ∈ s) :=
+      fun j hj => hboth ⟨j, hj⟩
+    set T : Finset (Fin h) := insert j0 (s.image Prod.fst) with hTdef
+    set z0 : Fin h → Bool :=
+      fun j => if (j, 1) ∈ s then true else false with hz0def
+    have hset : Finset.univ.filter (fun b : Fin h → Bool =>
+        b j0 = false ∧ ∀ p ∈ s, oneHotVec b p = 1) =
+        Column h (Finset.univ \ T) z0 := by
+      ext b
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+        mem_column, Finset.mem_sdiff, not_not]
+      constructor
+      · rintro ⟨hj0b, hp⟩ j hjT
+        rw [Finset.mem_insert] at hjT
+        rcases hjT with hjeq | hjimg
+        · rw [hjeq]
+          show b j0 = z0 j0
+          rw [hj0b]
+          show (false : Bool) =
+            (if (j0, 1) ∈ s then true else false)
+          rw [if_neg hj0]
+        · obtain ⟨p, hps, hpeq⟩ := Finset.mem_image.mp hjimg
+          obtain ⟨jj, c⟩ := p
+          simp only [] at hpeq
+          subst hpeq
+          have hp1 := hp (jj, c) hps
+          have hc : c = 0 ∨ c = 1 := by
+            fin_cases c <;> simp
+          show b jj = z0 jj
+          rcases hc with rfl | rfl
+          · have hnot1 : (jj, 1) ∉ s :=
+              fun h1 => hcons jj ⟨hps, h1⟩
+            have hbj : b jj = false := by
+              rw [oneHotVec_snd_zero] at hp1
+              cases hbv : b jj <;> simp [hbv] at hp1 ⊢
+            rw [hbj]
+            show (false : Bool) =
+              (if (jj, 1) ∈ s then true else false)
+            rw [if_neg hnot1]
+          · have hbj : b jj = true := by
+              rw [oneHotVec_snd_one] at hp1
+              cases hbv : b jj <;> simp [hbv] at hp1 ⊢
+            rw [hbj]
+            show (true : Bool) =
+              (if (jj, 1) ∈ s then true else false)
+            rw [if_pos hps]
+      · intro hcol
+        have hbj0 : b j0 = z0 j0 :=
+          hcol j0 (Finset.mem_insert_self j0 _)
+        have hz0j0 : z0 j0 = false := by
+          show (if (j0, 1) ∈ s then true else false) = false
+          rw [if_neg hj0]
+        refine ⟨by rw [hbj0, hz0j0], ?_⟩
+        intro p hp
+        obtain ⟨j, c⟩ := p
+        have hjT : j ∈ T :=
+          Finset.mem_insert_of_mem
+            (Finset.mem_image.mpr ⟨(j, c), hp, rfl⟩)
+        have hbj : b j = z0 j := hcol j hjT
+        have hc : c = 0 ∨ c = 1 := by
+          fin_cases c <;> simp
+        rcases hc with rfl | rfl
+        · have hnot1 : (j, 1) ∉ s :=
+            fun h1 => hcons j ⟨hp, h1⟩
+          have hbjf : b j = false := by
+            rw [hbj]
+            show (if (j, 1) ∈ s then true else false) = false
+            rw [if_neg hnot1]
+          rw [oneHotVec_snd_zero, hbjf]
+          simp
+        · have hbjt : b j = true := by
+            rw [hbj]
+            show (if (j, 1) ∈ s then true else false) = true
+            rw [if_pos hp]
+          rw [oneHotVec_snd_one, hbjt]
+          simp
+    rw [hset, column_card_eq]
+    have hTcard : T.card ≤ s.card + 1 := by
+      calc T.card ≤ (s.image Prod.fst).card + 1 :=
+            Finset.card_insert_le _ _
+        _ ≤ s.card + 1 :=
+            Nat.add_le_add_right Finset.card_image_le 1
+    have hcompl : (Finset.univ \ T).card = h - T.card := by
+      rw [Finset.card_sdiff_of_subset (Finset.subset_univ T),
+        Finset.card_univ, Fintype.card_fin]
+    rw [hcompl]
+    have hm1 : 1 ≤ h - T.card := by omega
+    obtain ⟨t, ht⟩ : ∃ t, h - T.card = t + 1 :=
+      ⟨h - T.card - 1, by omega⟩
+    rw [ht, pow_succ]
+    exact ⟨2 ^ t, by ring⟩
+
+/-- DISCHARGED: one monomial of size `≤ D` with `D + 1 < h`
+contributes `0` to `Φ` (its pattern count is even). -/
+theorem sum_monomial_oneHot_eq_zero {h : Nat}
+    (s : Finset (Fin h × Fin 2)) (j0 : Fin h) {D : Nat}
+    (hsD : s.card ≤ D) (hD : D + 1 < h) :
+    (∑ b ∈ Finset.univ.filter (fun b : Fin h → Bool =>
+      b j0 = false), ∏ p ∈ s, oneHotVec b p) = 0 := by
+  have hprod : ∀ b : Fin h → Bool,
+      (∏ p ∈ s, oneHotVec b p) =
+        (if ∀ p ∈ s, oneHotVec b p = 1 then (1 : ZMod 2)
+          else 0) := by
+    intro b
+    by_cases hb : ∀ p ∈ s, oneHotVec b p = 1
+    · rw [if_pos hb]
+      exact Finset.prod_eq_one (fun p hp => hb p hp)
+    · rw [if_neg hb]
+      push_neg at hb
+      obtain ⟨p, hps, hp1⟩ := hb
+      obtain ⟨j, c⟩ := p
+      apply Finset.prod_eq_zero hps
+      have hc : c = 0 ∨ c = 1 := by
+        fin_cases c <;> simp
+      rcases hc with rfl | rfl
+      · rw [oneHotVec_snd_zero] at hp1 ⊢
+        cases hbv : b j <;> simp [hbv] at hp1 ⊢
+      · rw [oneHotVec_snd_one] at hp1 ⊢
+        cases hbv : b j <;> simp [hbv] at hp1 ⊢
+  rw [Finset.sum_congr rfl (fun b _ => hprod b),
+    sum_ite_eq_card_cast, Finset.filter_filter]
+  have hev := card_pattern_even s j0 (by omega)
+  obtain ⟨r, hr⟩ := hev
+  rw [hr]
+  have h2z : ((2 : ℕ) : ZMod 2) = 0 := by decide
+  calc ((r + r : ℕ) : ZMod 2) = ((2 : ℕ) : ZMod 2) * (r : ZMod 2) := by
+        push_cast; ring
+    _ = 0 := by rw [h2z]; exact zero_mul _
+
+/-- DISCHARGED: `Φ(G) = 0` for every gate of degree
+`D` with `D + 1 < h` (sum over monomials). -/
+theorem sum_eval_oneHot_j0_eq_zero {h : Nat}
+    (G : PolyF2Gate (Fin h × Fin 2)) (j0 : Fin h) {D : Nat}
+    (hdeg : G.DegreeBound D) (hD : D + 1 < h) :
+    (∑ b ∈ Finset.univ.filter (fun b : Fin h → Bool =>
+      b j0 = false), G.eval (oneHotVec b)) = 0 := by
+  unfold PolyF2Gate.eval
+  rw [Finset.sum_comm]
+  exact Finset.sum_eq_zero (fun s hs =>
+    sum_monomial_oneHot_eq_zero s j0 (hdeg s hs) hD)
+
+/-- DISCHARGED: weight-`s` fiber inside the half-cube
+`{b | b j0 = false}` has cardinality `C(2^m, s)`. -/
+theorem card_weight_fiber {m : Nat} (j0 : Fin (2 ^ m + 1))
+    (s : Nat) :
+    ((Finset.univ.filter (fun b : Fin (2 ^ m + 1) → Bool =>
+      b j0 = false ∧
+        (∑ j, (if b j then (1 : Nat) else 0)) = s))).card =
+      (2 ^ m).choose s := by
+  have hbij : ((Finset.univ.filter
+        (fun b : Fin (2 ^ m + 1) → Bool => b j0 = false ∧
+          (∑ j, (if b j then (1 : Nat) else 0)) = s))).card =
+      ((Finset.univ.erase j0).powersetCard s).card := by
+    apply Finset.card_bij
+      (fun b _ => Finset.univ.filter (fun j => b j = true))
+    · intro b hb
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        at hb
+      rw [Finset.mem_powersetCard]
+      refine ⟨?_, ?_⟩
+      · intro j hj
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+          at hj
+        rw [Finset.mem_erase]
+        refine ⟨fun h => ?_, Finset.mem_univ j⟩
+        subst h
+        rw [hb.1] at hj
+        exact Bool.false_ne_true hj
+      · have hwt : (Finset.univ.filter
+            (fun j => b j = true)).card =
+            ∑ j, (if b j then (1 : Nat) else 0) := by
+          rw [Finset.card_filter]
+        rw [hwt]
+        exact hb.2
+    · intro b1 _ b2 _ h
+      funext j
+      have hj : (j ∈ Finset.univ.filter (fun j => b1 j = true)) ↔
+          (j ∈ Finset.univ.filter (fun j => b2 j = true)) := by
+        rw [h]
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        at hj
+      cases hb1j : b1 j <;> cases hb2j : b2 j <;> simp_all
+    · intro T hT
+      have hT' := Finset.mem_powersetCard.mp hT
+      have hj0T : j0 ∉ T := fun hj =>
+        (Finset.mem_erase.mp (hT'.1 hj)).1 rfl
+      refine ⟨fun j => decide (j ∈ T), ?_, ?_⟩
+      · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        refine ⟨?_, ?_⟩
+        · show decide (j0 ∈ T) = false
+          simp only [decide_eq_false_iff_not]
+          exact hj0T
+        · have hsum : (∑ j, (if decide (j ∈ T)
+              then (1 : Nat) else 0)) = T.card := by
+            simp [Finset.sum_boole]
+          exact hsum.trans hT'.2
+      · ext j
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+          decide_eq_true_eq]
+  rw [hbij, Finset.card_powersetCard,
+    Finset.card_erase_of_mem (Finset.mem_univ j0),
+    Finset.card_univ, Fintype.card_fin]
+  simp
+
+/-- DISCHARGED: for `h = 2^m + 1` (`m ≥ 1`), majority with
+threshold `2^{m-1} + 1` has odd count in the half-cube
+`{b | b j0 = false}` (only the top binomial term survives
+mod 2, by Lucas). -/
+theorem maj_count_odd {m : Nat} (hm : 1 ≤ m)
+    (j0 : Fin (2 ^ m + 1)) :
+    Odd ((Finset.univ.filter (fun b : Fin (2 ^ m + 1) → Bool =>
+      b j0 = false ∧
+        2 ^ (m - 1) + 1 ≤
+          ∑ j, (if b j then (1 : Nat) else 0))).card) := by
+  obtain ⟨m', rfl⟩ := Nat.exists_eq_succ_of_ne_zero
+    (show m ≠ 0 by omega)
+  have hcard : (Finset.univ.filter
+        (fun b : Fin (2 ^ (m' + 1) + 1) → Bool =>
+          b j0 = false ∧
+            2 ^ m' + 1 ≤
+              ∑ j, (if b j then (1 : Nat) else 0))).card =
+      ∑ s ∈ Finset.Ico (2 ^ m' + 1) (2 ^ (m' + 1) + 1),
+        (2 ^ (m' + 1)).choose s := by
+    have hmaps : ∀ b ∈ Finset.univ.filter
+        (fun b : Fin (2 ^ (m' + 1) + 1) → Bool =>
+          b j0 = false ∧
+            2 ^ m' + 1 ≤
+              ∑ j, (if b j then (1 : Nat) else 0)),
+        (∑ j, (if b j then (1 : Nat) else 0)) ∈
+          Finset.Ico (2 ^ m' + 1) (2 ^ (m' + 1) + 1) := by
+      intro b hb
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        at hb
+      rw [Finset.mem_Ico]
+      refine ⟨hb.2, ?_⟩
+      have hsplit : (∑ j, (if b j then (1 : Nat) else 0)) =
+          ∑ j ∈ Finset.univ.erase j0,
+            (if b j then (1 : Nat) else 0) := by
+        rw [← Finset.add_sum_erase Finset.univ _
+          (Finset.mem_univ j0)]
+        simp [hb.1]
+      rw [hsplit]
+      refine ((Finset.sum_le_card_nsmul (Finset.univ.erase j0)
+        (fun j => if b j then (1 : Nat) else 0) 1
+        (fun j _ => by cases hb2 : b j <;> decide)).trans_eq
+        ?_).trans_lt (show (2 ^ (m' + 1) : Nat) < 2 ^ (m' + 1) + 1
+          from Nat.lt_succ_self _)
+      simp only [nsmul_eq_mul, Nat.cast_id,
+        Finset.card_erase_of_mem (Finset.mem_univ j0),
+        Finset.card_univ, Fintype.card_fin, Nat.add_sub_cancel,
+        mul_one]
+    rw [Finset.card_eq_sum_card_fiberwise hmaps]
+    apply Finset.sum_congr rfl
+    intro s hs
+    rw [Finset.mem_Ico] at hs
+    have hset : (Finset.univ.filter
+          (fun b : Fin (2 ^ (m' + 1) + 1) → Bool =>
+            b j0 = false ∧
+              2 ^ m' + 1 ≤
+                ∑ j, (if b j then (1 : Nat) else 0))).filter
+        (fun b => (∑ j, (if b j then (1 : Nat) else 0)) = s) =
+        Finset.univ.filter (fun b : Fin (2 ^ (m' + 1) + 1) →
+          Bool => b j0 = false ∧
+            (∑ j, (if b j then (1 : Nat) else 0)) = s) := by
+      ext b
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      constructor
+      · rintro ⟨⟨h1, -⟩, h2⟩
+        exact ⟨h1, h2⟩
+      · rintro ⟨h1, h2⟩
+        exact ⟨⟨h1, by omega⟩, h2⟩
+    rw [hset]
+    exact card_weight_fiber j0 s
+  have hcast : (((Finset.univ.filter
+        (fun b : Fin (2 ^ (m' + 1) + 1) → Bool =>
+          b j0 = false ∧
+            2 ^ m' + 1 ≤
+              ∑ j, (if b j then (1 : Nat) else 0))).card : ℕ) :
+        ZMod 2) = 1 := by
+    rw [hcard, Nat.cast_sum,
+      Finset.sum_eq_single (2 ^ (m' + 1))]
+    · simp
+    · intro s hs hne
+      rw [Finset.mem_Ico] at hs
+      have hev := even_choose_two_pow (m := m' + 1) (s := s)
+        (by omega) (by omega)
+      obtain ⟨r, hr⟩ := hev
+      rw [hr]
+      have h2z : ((2 : ℕ) : ZMod 2) = 0 := by decide
+      calc ((r + r : ℕ) : ZMod 2) =
+            ((2 : ℕ) : ZMod 2) * (r : ZMod 2) := by
+            push_cast; ring
+        _ = 0 := by rw [h2z]; exact zero_mul _
+    · intro hmem
+      exfalso
+      apply hmem
+      rw [Finset.mem_Ico]
+      have hpow : (1 : ℕ) ≤ 2 ^ m' := Nat.one_le_two_pow
+      have h2m : (2 : ℕ) ^ (m' + 1) = 2 * 2 ^ m' := pow_succ' 2 m'
+      omega
+  have hmod : ((Finset.univ.filter
+        (fun b : Fin (2 ^ (m' + 1) + 1) → Bool =>
+          b j0 = false ∧
+            2 ^ m' + 1 ≤
+              ∑ j, (if b j then (1 : Nat) else 0))).card) % 2 = 1 := by
+    have hcast' : (((Finset.univ.filter
+          (fun b : Fin (2 ^ (m' + 1) + 1) → Bool =>
+            b j0 = false ∧
+              2 ^ m' + 1 ≤
+                ∑ j, (if b j then (1 : Nat) else 0))).card : ℕ) :
+          ZMod 2) = ((1 : ℕ) : ZMod 2) := by
+      rw [Nat.cast_one]
+      exact hcast
+    have h := (ZMod.natCast_eq_natCast_iff _ _ 2).mp hcast'
+    exact h
+  exact Nat.odd_iff.mpr hmod
+
+/-- DISCHARGED (degree lower bound): representing majority
+on `h = 2^m + 1` variables (`m ≥ 1`) by a monomial-list gate
+over one-hot variables requires degree `D ≥ 2^m = h - 1`.
+Hence no uniform `O(1)` degree `D` works for all `h` in
+this shape: `MissingLemma_Transform32_v2`'s O(1) clause is
+false for unrestricted `h` (majority family); at gated `h`
+the bound is `D ≥ h - 1` with `h ≤ sizeBound/2`. -/
+theorem maj_degree_lower {m : Nat} (hm : 1 ≤ m)
+    (j0 : Fin (2 ^ m + 1))
+    (G : PolyF2Gate (Fin (2 ^ m + 1) × Fin 2)) {D : Nat}
+    (hdeg : G.DegreeBound D)
+    (hrep : ∀ b : Fin (2 ^ m + 1) → Bool,
+      G.eval (oneHotVec b) =
+        (if 2 ^ (m - 1) + 1 ≤
+          ∑ j, (if b j then (1 : Nat) else 0)
+          then (1 : ZMod 2) else 0)) :
+    2 ^ m ≤ D := by
+  by_contra hlt
+  push_neg at hlt
+  have hzero := sum_eval_oneHot_j0_eq_zero G j0 hdeg
+    (show D + 1 < 2 ^ m + 1 by omega)
+  have hone : (∑ b ∈ Finset.univ.filter
+      (fun b : Fin (2 ^ m + 1) → Bool => b j0 = false),
+      G.eval (oneHotVec b)) = 1 := by
+    rw [Finset.sum_congr rfl (fun b _ => hrep b),
+      sum_ite_eq_card_cast, Finset.filter_filter]
+    have hodd := maj_count_odd hm j0
+    obtain ⟨r, hr⟩ := hodd
+    rw [hr, Nat.cast_add, Nat.cast_mul, Nat.cast_one,
+      show ((2 : ℕ) : ZMod 2) = 0 from by decide]
+    simp
+  rw [hone] at hzero
+  exact one_ne_zero hzero
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -2694,5 +3174,9 @@ theorem not_tendsto_errBadOfAveraging_trivial
 #print axioms errBadOfAveraging_eq
 #print axioms errBadOfAveraging_trivial_ge_one
 #print axioms not_tendsto_errBadOfAveraging_trivial
+#print axioms even_choose_two_pow
+#print axioms card_pattern_even
+#print axioms maj_count_odd
+#print axioms maj_degree_lower
 
 end FrontierB3bMint
