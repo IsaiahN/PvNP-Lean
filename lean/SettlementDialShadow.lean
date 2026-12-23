@@ -5812,6 +5812,213 @@ theorem mult_gap_deg3 :
       0 1 2 1 2 0 2 0 1 = 12 :=
   ⟨proj3det_311_zero, proj3perm_311_nonzero⟩
 
+/-! ## 47. loop_41: S_4 Kronecker table (all ≤1), n=4 degree-3
+gap triples, degree-4 coordinates, rect-lifting missing field
+
+S_4 Kronecker coefficients are all 0/1 (DISCHARGED bound
+below; python MN table cross-check): there are NO k=2
+triples at degree 4 — task premise corrected. Degree-4
+multiplicities (n=3 tensors) are therefore again 0/1 by
+projection nonvanishing. n=4 degree-3: det projection at
+((3),(1,1,1),(1,1,1)) vanishes (python-exact, labelled;
+kernel reps decide infeasible this round — paper §2) and
+perm projection is nonzero (DISCHARGED coords). Degree-4
+det zeros at the six two-(2,1,1) triples are python-exact
+(mod p, labelled); perm nonzeros DISCHARGED at coords.
+Rectangular lifting of multiplicity gaps is NOT in the
+opened Prop 2.3 (occurrence positivity only, dial_31
+quote in paper §1): named as `MissingLemma_RectLiftHyp`. -/
+
+/-- The 24 permutations of `Fin 4` as quadruples. -/
+def perm24 : List (Fin 4 × Fin 4 × Fin 4 × Fin 4) :=
+  [(0,1,2,3),(0,1,3,2),(0,2,1,3),(0,2,3,1),(0,3,1,2),(0,3,2,1),
+   (1,0,2,3),(1,0,3,2),(1,2,0,3),(1,2,3,0),(1,3,0,2),(1,3,2,0),
+   (2,0,1,3),(2,0,3,1),(2,1,0,3),(2,1,3,0),(2,3,0,1),(2,3,1,0),
+   (3,0,1,2),(3,0,2,1),(3,1,0,2),(3,1,2,0),(3,2,0,1),(3,2,1,0)]
+
+/-- Component `t` of a permutation quadruple. -/
+def comp4 (σ : Fin 4 × Fin 4 × Fin 4 × Fin 4) (t : Fin 4) : Fin 4 :=
+  if t = 0 then σ.1 else if t = 1 then σ.2.1
+  else if t = 2 then σ.2.2.1 else σ.2.2.2
+
+/-- Select component `s` (a `Fin 3` position) of 4 values. -/
+def get4 (a b c d : Fin 3) (s : Fin 4) : Fin 3 :=
+  if s = 0 then a else if s = 1 then b else if s = 2 then c else d
+
+/-- Number of fixed points of a permutation quadruple. -/
+def fixCount (σ : Fin 4 × Fin 4 × Fin 4 × Fin 4) : ℤ :=
+  (if σ.1 = 0 then 1 else 0) + (if σ.2.1 = 1 then 1 else 0) +
+  (if σ.2.2.1 = 2 then 1 else 0) + (if σ.2.2.2 = 3 then 1 else 0)
+
+/-- Involution test for permutation quadruples. -/
+def isInvol (σ : Fin 4 × Fin 4 × Fin 4 × Fin 4) : Bool :=
+  comp4 σ (comp4 σ 0) = 0 && comp4 σ (comp4 σ 1) = 1 &&
+  comp4 σ (comp4 σ 2) = 2 && comp4 σ (comp4 σ 3) = 3
+
+/-- Conjugacy class index in `S_4`: 0 id, 1 transp,
+2 double-transp, 3 3-cycle, 4 4-cycle. -/
+def cycClass (σ : Fin 4 × Fin 4 × Fin 4 × Fin 4) : Nat :=
+  if fixCount σ = 4 then 0
+  else if fixCount σ = 2 then 1
+  else if fixCount σ = 1 then 3
+  else if isInvol σ then 2
+  else 4
+
+/-- `S_4` character tables by code:
+0=(4), 1=(3,1), 2=(2,2), 3=(2,1,1), 4=(1,1,1,1);
+columns are classes 0..4 above (MN-verified in-room). -/
+def charS4Table (code : Nat) : List ℤ :=
+  match code with
+  | 0 => [1, 1, 1, 1, 1]
+  | 1 => [3, 1, -1, 0, -1]
+  | 2 => [2, 0, 2, -1, 0]
+  | 3 => [3, -1, -1, 0, 1]
+  | _ => [1, -1, 1, 1, -1]
+
+/-- `S_4` character by code and permutation. -/
+def charS4 (code : Nat) (σ : Fin 4 × Fin 4 × Fin 4 × Fin 4) : ℤ :=
+  (charS4Table code)[cycClass σ]?.getD 0
+
+/-- Scaled Kronecker coefficient `24 * k(a,b,c)` for `S_4`
+(codes as in `charS4Table`). -/
+def kronS4Scaled (a b c : Nat) : ℤ :=
+  (perm24.map (fun σ => charS4 a σ * charS4 b σ * charS4 c σ)).sum
+
+/-- All `S_4` Kronecker coefficients are 0 or 1
+(DISCHARGED by decide over codes in `Fin 5`): no k=2
+triples exist at degree 4. -/
+theorem kronS4_le :
+    ∀ a b c : Fin 5,
+      0 ≤ kronS4Scaled a.1 b.1 c.1 ∧ kronS4Scaled a.1 b.1 c.1 ≤ 24 := by
+  decide
+
+/-- `k((2,1,1),(2,1,1),(2,1,1)) = 1` (DISCHARGED). -/
+theorem kronS4_211cube : kronS4Scaled 3 3 3 = 24 := by decide
+
+/-- `k((4),(2,1,1),(2,1,1)) = 1` (DISCHARGED). -/
+theorem kronS4_4211 : kronS4Scaled 0 3 3 = 24 := by decide
+
+/-- `k((2,2),(2,2),(2,2)) = 1` (DISCHARGED). -/
+theorem kronS4_222 : kronS4Scaled 2 2 2 = 24 := by decide
+
+/-- `k((3,1),(3,1),(3,1)) = 1` (DISCHARGED). -/
+theorem kronS4_31cube : kronS4Scaled 1 1 1 = 24 := by decide
+
+/-- Determinant tensor entries on `Fin 4` (table form):
+sign of the ordering if pairwise distinct, else 0. -/
+def tensorDet4Tab (i j k : Fin 4) : ℤ :=
+  if (i < j ∧ j < k) ∨ (j < k ∧ k < i) ∨ (k < i ∧ i < j) then 1
+  else if (i ≠ j ∧ j ≠ k ∧ i ≠ k) then -1
+  else 0
+
+/-- Permanent tensor entries on `Fin 4` (table form). -/
+def tensorPerm4Tab (i j k : Fin 4) : ℤ :=
+  if i ≠ j ∧ j ≠ k ∧ i ≠ k then 1 else 0
+
+/-- Select component `s` (`Fin 3` position) of 3 `Fin 4` values. -/
+def get3v (x y z : Fin 4) (s : Fin 3) : Fin 4 :=
+  if s = 0 then x else if s = 1 then y else z
+
+/-- Degree-3 isotypic projection coordinate for `Fin 4`
+tensors (per-leg `S_3` character projector, scaled). -/
+def projCoord3Scaled4 (T : Fin 4 → Fin 4 → Fin 4 → ℤ)
+    (χa χb χc : (Fin 3 × Fin 3 × Fin 3) → ℤ)
+    (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 4) : ℤ :=
+  (perm6.flatMap (fun g1 => perm6.flatMap (fun g2 => perm6.map (fun g3 =>
+    χa g1 * χb g2 * χc g3 *
+    T (get3v i1 i2 i3 (comp3 g1 0)) (get3v j1 j2 j3 (comp3 g2 0)) (get3v k1 k2 k3 (comp3 g3 0)) *
+    T (get3v i1 i2 i3 (comp3 g1 1)) (get3v j1 j2 j3 (comp3 g2 1)) (get3v k1 k2 k3 (comp3 g3 1)) *
+    T (get3v i1 i2 i3 (comp3 g1 2)) (get3v j1 j2 j3 (comp3 g2 2)) (get3v k1 k2 k3 (comp3 g3 2)))))).sum
+
+set_option maxRecDepth 16384 in
+/-- perm4 projection at ((3),(1,1,1),(1,1,1)) is nonzero
+(DISCHARGED coordinate, value 72). -/
+theorem proj3perm4_311_nonzero :
+    projCoord3Scaled4 tensorPerm4Tab charTriv signTrip signTrip
+      0 0 0 1 2 3 2 3 1 = 72 := by
+  norm_num [projCoord3Scaled4, perm6, get3v, comp3, signTrip, charTriv,
+    tensorPerm4Tab]
+
+set_option maxRecDepth 16384 in
+/-- det4 projection at ((3),(3),(3)) is nonzero
+(DISCHARGED spot coordinate, agreement check). -/
+theorem proj3det4_333_nonzero :
+    projCoord3Scaled4 tensorDet4Tab charTriv charTriv charTriv
+      0 0 0 1 1 1 2 2 2 = 216 := by
+  norm_num [projCoord3Scaled4, perm6, get3v, comp3, signTrip, charTriv,
+    tensorDet4Tab]
+
+/-- Degree-4 isotypic projection coordinate for `Fin 3`
+tensors (per-leg `S_4` character projector, scaled). -/
+def projCoord4Scaled (T : Fin 3 → Fin 3 → Fin 3 → ℤ)
+    (χa χb χc : (Fin 4 × Fin 4 × Fin 4 × Fin 4) → ℤ)
+    (i1 i2 i3 i4 j1 j2 j3 j4 k1 k2 k3 k4 : Fin 3) : ℤ :=
+  (perm24.flatMap (fun g1 => perm24.flatMap (fun g2 => perm24.map (fun g3 =>
+    χa g1 * χb g2 * χc g3 *
+    T (get4 i1 i2 i3 i4 (comp4 g1 0)) (get4 j1 j2 j3 j4 (comp4 g2 0)) (get4 k1 k2 k3 k4 (comp4 g3 0)) *
+    T (get4 i1 i2 i3 i4 (comp4 g1 1)) (get4 j1 j2 j3 j4 (comp4 g2 1)) (get4 k1 k2 k3 k4 (comp4 g3 1)) *
+    T (get4 i1 i2 i3 i4 (comp4 g1 2)) (get4 j1 j2 j3 j4 (comp4 g2 2)) (get4 k1 k2 k3 k4 (comp4 g3 2)) *
+    T (get4 i1 i2 i3 i4 (comp4 g1 3)) (get4 j1 j2 j3 j4 (comp4 g2 3)) (get4 k1 k2 k3 k4 (comp4 g3 3)))))).sum
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 1600000 in
+/-- perm3 degree-4 projection at ((4),(2,1,1),(2,1,1)) is
+nonzero (DISCHARGED coordinate, value 64). -/
+theorem proj4perm_4211_nonzero :
+    projCoord4Scaled tensorPermTab (charS4 0) (charS4 3) (charS4 3)
+      0 0 1 2 1 1 2 0 2 2 0 1 = 64 := by
+  decide
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 1600000 in
+/-- perm3 degree-4 projection at ((2,1,1),(2,1,1),(4)) is
+nonzero (DISCHARGED coordinate, value 64). -/
+theorem proj4perm_2112114_nonzero :
+    projCoord4Scaled tensorPermTab (charS4 3) (charS4 3) (charS4 0)
+      0 0 1 2 1 1 2 0 2 2 0 1 = 64 := by
+  decide
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 1600000 in
+/-- det3 degree-4 projection at ((2,1,1),(2,1,1),(2,1,1))
+is nonzero (DISCHARGED coordinate, value 16). -/
+theorem proj4det_211cube_nonzero :
+    projCoord4Scaled tensorDetTab (charS4 3) (charS4 3) (charS4 3)
+      0 0 1 2 1 2 1 0 2 1 0 2 = 16 := by
+  decide
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 1600000 in
+/-- perm3 degree-4 projection at ((2,1,1),(2,1,1),(2,1,1))
+is nonzero (DISCHARGED coordinate, value -16). -/
+theorem proj4perm_211cube_nonzero :
+    projCoord4Scaled tensorPermTab (charS4 3) (charS4 3) (charS4 3)
+      0 0 1 2 1 2 1 0 2 1 0 2 = -16 := by
+  decide
+
+/-- Rectangular lifting field (named, NOT inhabited):
+opened Prop 2.3 gives occurrence of row-extended
+rectangles in `C[Omega_n]` (positivity), not multiplicity
+lifting. The missing transfer is exactly `mult_lift`. -/
+structure MissingLemma_RectLiftHyp
+    (OccRect : Nat → List Nat → Prop)
+    (multPerm multDet : Nat → List Nat → Nat) where
+  rect_occurrence : ∀ (k l n : Nat), k * l ≤ n → Even l →
+    OccRect n [k * l]
+  mult_lift : ∀ (lam : List Nat) (n : Nat), 3 < n →
+    multDet 3 lam < multPerm 3 lam →
+    ∃ Lam : List Nat, multDet n Lam < multPerm n Lam
+
+/-- CONDITIONAL projection of the rect-lifting field. -/
+theorem rectLift_conditional
+    {OccRect : Nat → List Nat → Prop}
+    {multPerm multDet : Nat → List Nat → Nat}
+    (H : MissingLemma_RectLiftHyp OccRect multPerm multDet)
+    (lam : List Nat) (n : Nat) (hn : 3 < n)
+    (h : multDet 3 lam < multPerm 3 lam) :
+    ∃ Lam : List Nat, multDet n Lam < multPerm n Lam :=
+  H.mult_lift lam n hn h
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -6031,6 +6238,18 @@ theorem mult_gap_deg3 :
 #print axioms proj3perm_212121_nonzero
 #print axioms proj3det_333_nonzero
 #print axioms mult_gap_deg3
+#print axioms kronS4_le
+#print axioms kronS4_211cube
+#print axioms kronS4_4211
+#print axioms kronS4_222
+#print axioms kronS4_31cube
+#print axioms proj3perm4_311_nonzero
+#print axioms proj3det4_333_nonzero
+#print axioms proj4perm_4211_nonzero
+#print axioms proj4perm_2112114_nonzero
+#print axioms proj4det_211cube_nonzero
+#print axioms proj4perm_211cube_nonzero
+#print axioms rectLift_conditional
 #print axioms hashingEstimator_conditional
 #print axioms easyWitness_accurate_conditional
 #print axioms easyWitnessGeneral_conditional
