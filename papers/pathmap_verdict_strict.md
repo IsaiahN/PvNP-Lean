@@ -441,3 +441,39 @@ discharged, one refuted) and their replacements are the paper's
 own theorems (CTW Lemma 5.1 / Thm 5.2 and Thm 4.5); `dial_46`
 is the only term outside the paper's own theorems. No P=NP/P!=NP
 claim.
+
+---
+
+## ADDENDUM 2026-12-23 (mint_22): N2.B.4-B.5 paper-strength residues
+
+`papers/loop_frontierb3b_mint_22.md` attempts the two paper-strength
+residues left by mint_21. Kernel receipt: main rebuilt via the
+serialized slot, `MAIN_EXIT=0`, trio axioms, 0 sorryAx.
+
+- N2.B.4 mint_21's `MissingLemma_Thm52LowDegreeFamilySpec (ε)`:
+  **DISCHARGED** (`thm52_lowDegreeFamilySpec_discharged`) — the SAME
+  constant-polynomial artifact discharges it (the "constant on the
+  column" premise is vacuous on hard columns), so mint_21's def is NOT
+  paper-strength. The true paper-strength residue is re-named
+  `MissingLemma_Thm52LowDegreeFamilySpecOnly (ε)` (achoice typed
+  `(I) → Spec I → Fin Rr → Fin Aa`, good columns at `boundBSeq ε n`)
+  and **REDUCED** to `MissingLemma_AlmanWilliamsLowDegList (ε)` (the
+  Alman-Williams 2015 low-degree `1hotSUM` list approximation, degree
+  `n^{1-ε/6}`, pointwise on the good column); the reduction
+  `thm52SpecOnly_of_almanWilliams` is DISCHARGED.
+- N2.B.5 `MissingLemma_Thm45PartitionSelection (ε)`: **PARTIAL**
+  (`thm45_smallGate`: when `2h ≤ boundBSeq ε n` every column is good,
+  bad-spec fraction `0`) + **REDUCED** to
+  `MissingLemma_Thm45AvgCoverage (ε)` (average non-constant-gate count
+  `≤ boundBSeq · o(1)`); the Markov reduction `thm45_of_avgCoverage` is
+  DISCHARGED. The sensitivity-averaging route (`exists_good_partition`)
+  diverges (`k·2^{2k}·S/(B+1)`); the paper's random-restriction coverage
+  bound is the true gap and needs bounded weights.
+- N2.B.6 `dial_46`: O (unchanged, NOT landed).
+
+Updated N2.B open terms: 3 -> 4 named
+(`MissingLemma_AlmanWilliamsLowDegList`,
+`MissingLemma_Thm45AvgCoverage`, dial_46, plus the now-closed
+`Thm52LowDegreeFamilySpec`). Both remaining paper-strength terms are the
+paper's OWN engine lemmas (Alman-Williams list approximation;
+random-restriction coverage). No P=NP/P!=NP claim.
