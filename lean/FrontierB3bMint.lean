@@ -1543,6 +1543,538 @@ noncomputable def capp12_of_fast (H : FastEstimateHyp) :
     CappThrThr12Hyp :=
   capp12OfMintHyp_only (mintHypOfFast H)
 
+/-! ## Stage 6 (mint_04): C-dependent partition by averaging
+
+Fragment basis: Thm 4.5 (loop_frontierb3b_01 hourly addendum):
+"Using Theorem 4.5, in 2^{n/2+o(n)} time, we can find a
+partition I in ([n] choose n^{eps/10}) such that at least ..."
+(truncated; the "at least" clause — presumably a fraction of
+good columns — is NOT in the opened fragment, and the
+partition-finding runtime is a separate named residue, not
+modelled here). What is DISCHARGED here is the counting/
+averaging kernel: for every circuit `C`, bound `B`, and
+`0 < k ≤ n`, some `I` with `|I| = k` has bad-column count
+bounded by the explicit sensitivity average below
+(`exists_good_partition`). The sensitivity is intrinsic:
+`PivotalPairs g` = adjacent assignment pairs `(x, i)` where
+flipping coordinate `i` changes `g`. Key step
+(`exists_pivotal_pair_of_nonconst`, DISCHARGED): if a gate is
+non-constant on a column, some adjacent pivotal pair lies in
+the column (walk a Hamming path inside the column). Double
+counting over `(I, z)` with `|I| = k` then bounds the average
+bad count by `(n-1).choose (k-1) · 2^k · sensTotal / (B+1)`
+in the form stated in `sum_badFull_mul_le`. Honest scope
+(recorded in mint_04 loop file): this union-bound-over-pairs
+counting loses a factor `2^k` against the true probability
+that a column is bad, so at paper parameters
+(`k ~ n^{ε/10}`, gated size `S`, bound `B`) the resulting
+fraction bound is vacuous without a sensitivity input
+(`sens_bound`, named in Stage 3) — Thm 4.5's own argument
+(2^{n/2+o(n)} search) is not in the opened fragments and is
+not reproduced. The `C`-dependent choice itself (existence
+per circuit, via `Classical.choose` in Stage 3) is the
+discharged content. -/
+
+/-- Adjacent pivotal pairs of a gate: pairs `(x, i)` where
+flipping coordinate `i` changes the gate value. -/
+def PivotalPairs {n : Nat} (g : ThrGate n) :
+    Finset ((Fin n → Bool) × Fin n) :=
+  (Finset.univ ×ˢ Finset.univ).filter
+    (fun p => g.eval p.1 ≠
+      g.eval (Function.update p.1 p.2 (!p.1 p.2)))
+
+/-- Sensitivity count of a gate: number of adjacent pivotal
+pairs. -/
+def sensCount {n : Nat} (g : ThrGate n) : Nat :=
+  (PivotalPairs g).card
+
+/-- Total sensitivity of an `XorThrThr2` circuit (both hidden
+layers). -/
+def sensTotal {n h : Nat} (C : XorThrThr2 n h) : Nat :=
+  (∑ j, sensCount (C.left.hidden j)) +
+    (∑ j, sensCount (C.right.hidden j))
+
+/-- Bad-column count for full specifications `z` (each bad
+spec contributes `2^|I|` full specifications). -/
+def badFullCount {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (B : Nat) : Nat :=
+  (Finset.univ.filter (fun z => ¬ GoodColumn C I z B)).card
+
+theorem exists_pivotal_pair_aux {n : Nat} (g : ThrGate n)
+    (I : Finset (Fin n)) (z : Fin n → Bool) :
+    ∀ d : Nat, ∀ x y : Fin n → Bool,
+      (Finset.univ.filter (fun i => x i ≠ y i)).card = d →
+      x ∈ Column n I z → y ∈ Column n I z →
+      g.eval x ≠ g.eval y →
+      ∃ u, u ∈ Column n I z ∧ ∃ i ∈ I,
+        g.eval u ≠ g.eval (Function.update u i (!u i)) := by
+  intro d
+  induction d using Nat.strong_induction_on with
+  | _ d IH =>
+    intro x y hd hx hy hne
+    by_cases hd0 : d = 0
+    · subst hd0
+      exfalso
+      apply hne
+      have hempty : Finset.univ.filter (fun i => x i ≠ y i) = ∅ :=
+        Finset.card_eq_zero.mp hd
+      have hxy : x = y := by
+        funext i
+        by_contra hii
+        have : i ∈ Finset.univ.filter (fun i => x i ≠ y i) := by
+          simp [hii]
+        rw [hempty] at this
+        exact (Finset.notMem_empty i) this
+      rw [hxy]
+    · have hpos : 0 < (Finset.univ.filter
+          (fun i => x i ≠ y i)).card := by omega
+      obtain ⟨i0, hi0⟩ := Finset.card_pos.mp hpos
+      rw [Finset.mem_filter] at hi0
+      have hi0I : i0 ∈ I := by
+        by_contra hi0I
+        exact hi0.2 ((mem_column.mp hx i0 hi0I).trans
+          (mem_column.mp hy i0 hi0I).symm)
+      set u := Function.update x i0 (y i0) with hu
+      have humem : u ∈ Column n I z := by
+        rw [mem_column]
+        intro i hi
+        have hne_i : i ≠ i0 := by
+          rintro rfl
+          exact hi hi0I
+        show Function.update x i0 (y i0) i = z i
+        rw [Function.update_apply, if_neg hne_i]
+        exact (mem_column.mp hx) i hi
+      have hd' : (Finset.univ.filter
+          (fun i => u i ≠ y i)).card = d - 1 := by
+        have hset : Finset.univ.filter (fun i => u i ≠ y i) =
+            (Finset.univ.filter (fun i => x i ≠ y i)).erase i0 := by
+          ext i
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+            Finset.mem_erase]
+          constructor
+          · intro h
+            by_cases hii : i = i0
+            · subst hii
+              simp [hu, Function.update_apply] at h
+            · refine ⟨hii, ?_⟩
+              have hui : u i = x i := by
+                show Function.update x i0 (y i0) i = x i
+                rw [Function.update_apply, if_neg hii]
+              rwa [hui] at h
+          · rintro ⟨hii, hxy⟩
+            show u i ≠ y i
+            have hui : u i = x i := by
+              show Function.update x i0 (y i0) i = x i
+              rw [Function.update_apply, if_neg hii]
+            rwa [hui]
+        rw [hset, Finset.card_erase_of_mem (by
+          rw [Finset.mem_filter]
+          exact ⟨Finset.mem_univ i0, hi0.2⟩), hd]
+      by_cases h1 : g.eval u ≠ g.eval x
+      · refine ⟨x, hx, i0, hi0I, ?_⟩
+        have hupd : Function.update x i0 (!x i0) = u := by
+          show Function.update x i0 (!x i0) =
+            Function.update x i0 (y i0)
+          congr 1
+          cases hx0 : x i0 <;> cases hy0 : y i0 <;> simp_all
+        rw [hupd]
+        exact Ne.symm h1
+      · push_neg at h1
+        exact IH (d - 1) (by omega) u y hd' humem hy
+          (by rw [h1]; exact hne)
+
+/-- DISCHARGED: a gate non-constant on a column has an
+adjacent pivotal pair inside the column (Hamming path). -/
+theorem exists_pivotal_pair_of_nonconst {n : Nat}
+    (g : ThrGate n) {I : Finset (Fin n)} {z x y : Fin n → Bool}
+    (hx : x ∈ Column n I z) (hy : y ∈ Column n I z)
+    (hne : g.eval x ≠ g.eval y) :
+    ∃ u, u ∈ Column n I z ∧ ∃ i ∈ I,
+      g.eval u ≠ g.eval (Function.update u i (!u i)) :=
+  exists_pivotal_pair_aux g I z _ x y rfl hx hy hne
+
+theorem card_powersetCard_mem {n : Nat} (i : Fin n) {k : Nat}
+    (hk : 0 < k) :
+    ((Finset.powersetCard k Finset.univ).filter
+      (fun I => i ∈ I)).card = (n - 1).choose (k - 1) := by
+  have hbij : ((Finset.powersetCard k Finset.univ).filter
+        (fun I => i ∈ I)).card =
+      ((Finset.univ.erase i).powersetCard (k - 1)).card := by
+    apply Finset.card_bij (fun I _ => I.erase i)
+    · intro I hI
+      simp only [Finset.mem_filter, Finset.mem_powersetCard]
+        at hI ⊢
+      refine ⟨Finset.erase_subset_erase i hI.1.1, ?_⟩
+      rw [Finset.card_erase_of_mem hI.2, hI.1.2]
+    · intro I hI J hJ h
+      simp only [Finset.mem_filter, Finset.mem_powersetCard,
+        Finset.subset_univ, true_and] at hI hJ
+      have hcong := congrArg (insert i) h
+      rwa [Finset.insert_erase hI.2, Finset.insert_erase hJ.2]
+        at hcong
+    · intro J hJ
+      have hiJ : i ∉ J := fun hiJ =>
+        (Finset.mem_erase.mp
+          ((Finset.mem_powersetCard.mp hJ).1 hiJ)).1 rfl
+      refine ⟨insert i J, ?_, Finset.erase_insert hiJ⟩
+      rw [Finset.mem_filter, Finset.mem_powersetCard]
+      refine ⟨⟨Finset.subset_univ _, ?_⟩,
+        Finset.mem_insert_self i J⟩
+      rw [Finset.card_insert_of_notMem hiJ,
+        (Finset.mem_powersetCard.mp hJ).2]
+      omega
+  rw [hbij, Finset.card_powersetCard,
+    Finset.card_erase_of_mem (Finset.mem_univ i),
+    Finset.card_univ, Fintype.card_fin]
+
+/-- DISCHARGED: number of pairs `(I, z)` with `|I| = k`,
+`i ∈ I`, and `z` agreeing with `u` outside `I`. -/
+theorem sum_powersetCard_pair {n : Nat} (u : Fin n → Bool)
+    (i : Fin n) {k : Nat} (hk : 0 < k) :
+    (∑ I ∈ Finset.powersetCard k Finset.univ,
+      ∑ z : Fin n → Bool,
+        (if i ∈ I ∧ (∀ j ∉ I, z j = u j) then (1 : Nat)
+          else 0)) = (n - 1).choose (k - 1) * 2 ^ k := by
+  have hinner : ∀ I ∈ Finset.powersetCard k Finset.univ,
+      (∑ z : Fin n → Bool,
+        (if i ∈ I ∧ (∀ j ∉ I, z j = u j) then (1 : Nat)
+          else 0)) = if i ∈ I then 2 ^ k else 0 := by
+    intro I hI
+    by_cases hi : i ∈ I
+    · rw [if_pos hi, ← Finset.card_filter]
+      have hset : Finset.univ.filter
+          (fun z => i ∈ I ∧ ∀ j ∉ I, z j = u j) =
+          Column n I u := by
+        ext z
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+          mem_column]
+        exact ⟨fun h => h.2, fun h => ⟨hi, h⟩⟩
+      rw [hset, column_card_eq,
+        (Finset.mem_powersetCard.mp hI).2]
+    · rw [if_neg hi]
+      exact Finset.sum_eq_zero (fun z _ =>
+        if_neg (fun h => hi h.1))
+  rw [Finset.sum_congr rfl hinner, ← Finset.sum_filter,
+    Finset.sum_const, card_powersetCard_mem i hk]
+  simp only [nsmul_eq_mul, Nat.cast_id]
+
+/-- DISCHARGED (per-gate double count): summed over all
+`|I| = k` partitions and specifications `z`, the number of
+columns where `g` is non-constant is at most
+`sensCount g · (n-1).choose (k-1) · 2^k` (union bound over
+adjacent pivotal pairs in the column). -/
+theorem sum_ind_nonconst_le {n : Nat} (g : ThrGate n)
+    {k : Nat} (hk : 0 < k) :
+    (∑ I ∈ Finset.powersetCard k Finset.univ,
+      ∑ z : Fin n → Bool,
+        (if GateNonConstOnColumn g (Column n I z)
+          then (1 : Nat) else 0)) ≤
+      sensCount g * ((n - 1).choose (k - 1) * 2 ^ k) := by
+  have hpoint : ∀ (I : Finset (Fin n)) (z : Fin n → Bool),
+      (if GateNonConstOnColumn g (Column n I z)
+        then (1 : Nat) else 0) ≤
+      ∑ p ∈ PivotalPairs g,
+        (if p.2 ∈ I ∧ (∀ j ∉ I, z j = p.1 j)
+          then (1 : Nat) else 0) := by
+    intro I z
+    by_cases hnc : GateNonConstOnColumn g (Column n I z)
+    · rw [if_pos hnc]
+      obtain ⟨x, hx, y, hy, hne⟩ := hnc
+      obtain ⟨u, hu, i, hiI, hpiv⟩ :=
+        exists_pivotal_pair_of_nonconst g hx hy hne
+      have hmem : (u, i) ∈ PivotalPairs g := by
+        simp only [PivotalPairs, Finset.mem_filter,
+          Finset.mem_product, Finset.mem_univ, true_and]
+        exact hpiv
+      have hind : (if i ∈ I ∧ (∀ j ∉ I, z j = u j)
+          then (1 : Nat) else 0) = 1 :=
+        if_pos ⟨hiI, fun j hj =>
+          ((mem_column.mp hu) j hj).symm⟩
+      calc (1 : Nat) = (if i ∈ I ∧ (∀ j ∉ I, z j = u j)
+              then (1 : Nat) else 0) := hind.symm
+        _ ≤ ∑ p ∈ PivotalPairs g,
+              (if p.2 ∈ I ∧ (∀ j ∉ I, z j = p.1 j)
+                then (1 : Nat) else 0) :=
+            Finset.single_le_sum
+              (f := fun p => if p.2 ∈ I ∧
+                (∀ j ∉ I, z j = p.1 j) then (1 : Nat) else 0)
+              (fun _ _ => Nat.zero_le _) hmem
+    · rw [if_neg hnc]
+      exact Nat.zero_le _
+  calc (∑ I ∈ Finset.powersetCard k Finset.univ,
+        ∑ z : Fin n → Bool,
+          (if GateNonConstOnColumn g (Column n I z)
+            then (1 : Nat) else 0))
+      ≤ ∑ I ∈ Finset.powersetCard k Finset.univ,
+          ∑ z : Fin n → Bool,
+            ∑ p ∈ PivotalPairs g,
+              (if p.2 ∈ I ∧ (∀ j ∉ I, z j = p.1 j)
+                then (1 : Nat) else 0) :=
+        Finset.sum_le_sum (fun I _ =>
+          Finset.sum_le_sum (fun z _ => hpoint I z))
+    _ = ∑ z : Fin n → Bool,
+          ∑ I ∈ Finset.powersetCard k Finset.univ,
+            ∑ p ∈ PivotalPairs g,
+              (if p.2 ∈ I ∧ (∀ j ∉ I, z j = p.1 j)
+                then (1 : Nat) else 0) := Finset.sum_comm
+    _ = ∑ z : Fin n → Bool,
+          ∑ p ∈ PivotalPairs g,
+            ∑ I ∈ Finset.powersetCard k Finset.univ,
+              (if p.2 ∈ I ∧ (∀ j ∉ I, z j = p.1 j)
+                then (1 : Nat) else 0) :=
+        Finset.sum_congr rfl (fun z _ => Finset.sum_comm)
+    _ = ∑ p ∈ PivotalPairs g,
+          ∑ z : Fin n → Bool,
+            ∑ I ∈ Finset.powersetCard k Finset.univ,
+              (if p.2 ∈ I ∧ (∀ j ∉ I, z j = p.1 j)
+                then (1 : Nat) else 0) := Finset.sum_comm
+    _ = ∑ p ∈ PivotalPairs g,
+          ∑ I ∈ Finset.powersetCard k Finset.univ,
+            ∑ z : Fin n → Bool,
+              (if p.2 ∈ I ∧ (∀ j ∉ I, z j = p.1 j)
+                then (1 : Nat) else 0) :=
+        Finset.sum_congr rfl (fun p _ => Finset.sum_comm)
+    _ = ∑ _p ∈ PivotalPairs g,
+          ((n - 1).choose (k - 1) * 2 ^ k) :=
+        Finset.sum_congr rfl (fun p _ =>
+          sum_powersetCard_pair p.1 p.2 hk)
+    _ = sensCount g * ((n - 1).choose (k - 1) * 2 ^ k) := by
+        simp only [sensCount, Finset.sum_const, nsmul_eq_mul,
+          Nat.cast_id]
+
+/-- DISCHARGED (per-layer double count): summed over all
+`|I| = k` partitions and specifications, the total
+non-constant hidden-gate count is at most
+`(∑_j sensCount (hidden j)) · (n-1).choose (k-1) · 2^k`. -/
+theorem sum_nonConstHidden_le {n h : Nat} (D : ThrThr2 n h)
+    {k : Nat} (hk : 0 < k) :
+    (∑ I ∈ Finset.powersetCard k Finset.univ,
+      ∑ z : Fin n → Bool, nonConstHiddenCount D I z) ≤
+      (∑ j, sensCount (D.hidden j)) *
+        ((n - 1).choose (k - 1) * 2 ^ k) := by
+  have h1 : ∀ (I : Finset (Fin n)) (z : Fin n → Bool),
+      nonConstHiddenCount D I z =
+        ∑ j, (if GateNonConstOnColumn (D.hidden j)
+          (Column n I z) then (1 : Nat) else 0) := by
+    intro I z
+    unfold nonConstHiddenCount
+    rw [Finset.card_filter]
+  have hsum : (∑ I ∈ Finset.powersetCard k Finset.univ,
+        ∑ z : Fin n → Bool, nonConstHiddenCount D I z) =
+      ∑ j, ∑ I ∈ Finset.powersetCard k Finset.univ,
+        ∑ z : Fin n → Bool,
+          (if GateNonConstOnColumn (D.hidden j)
+            (Column n I z) then (1 : Nat) else 0) := by
+    rw [Finset.sum_congr rfl (fun I _ =>
+      Finset.sum_congr rfl (fun z _ => h1 I z))]
+    calc (∑ I ∈ Finset.powersetCard k Finset.univ,
+          ∑ z : Fin n → Bool,
+            ∑ j, (if GateNonConstOnColumn (D.hidden j)
+              (Column n I z) then (1 : Nat) else 0))
+        = ∑ z : Fin n → Bool,
+            ∑ I ∈ Finset.powersetCard k Finset.univ,
+              ∑ j, (if GateNonConstOnColumn (D.hidden j)
+                (Column n I z) then (1 : Nat) else 0) :=
+          Finset.sum_comm
+      _ = ∑ z : Fin n → Bool,
+            ∑ j, ∑ I ∈ Finset.powersetCard k Finset.univ,
+              (if GateNonConstOnColumn (D.hidden j)
+                (Column n I z) then (1 : Nat) else 0) :=
+          Finset.sum_congr rfl (fun z _ => Finset.sum_comm)
+      _ = ∑ j, ∑ z : Fin n → Bool,
+            ∑ I ∈ Finset.powersetCard k Finset.univ,
+              (if GateNonConstOnColumn (D.hidden j)
+                (Column n I z) then (1 : Nat) else 0) :=
+          Finset.sum_comm
+      _ = ∑ j, ∑ I ∈ Finset.powersetCard k Finset.univ,
+            ∑ z : Fin n → Bool,
+              (if GateNonConstOnColumn (D.hidden j)
+                (Column n I z) then (1 : Nat) else 0) :=
+          Finset.sum_congr rfl (fun j _ => Finset.sum_comm)
+  rw [hsum]
+  calc (∑ j, ∑ I ∈ Finset.powersetCard k Finset.univ,
+        ∑ z : Fin n → Bool,
+          (if GateNonConstOnColumn (D.hidden j)
+            (Column n I z) then (1 : Nat) else 0))
+      ≤ ∑ j, sensCount (D.hidden j) *
+          ((n - 1).choose (k - 1) * 2 ^ k) :=
+        Finset.sum_le_sum (fun j _ =>
+          sum_ind_nonconst_le (D.hidden j) hk)
+    _ = (∑ j, sensCount (D.hidden j)) *
+          ((n - 1).choose (k - 1) * 2 ^ k) := by
+        rw [Finset.sum_mul]
+
+/-- DISCHARGED (Markov step): summed over all `|I| = k`
+partitions, `(∑_I badFullCount) · (B+1)` is at most
+`(n-1).choose (k-1) · 2^k · sensTotal C`. -/
+theorem sum_badFull_mul_le {n h : Nat} (C : XorThrThr2 n h)
+    {k : Nat} (hk : 0 < k) (B : Nat) :
+    (∑ I ∈ Finset.powersetCard k Finset.univ,
+      badFullCount C I B) * (B + 1) ≤
+      (n - 1).choose (k - 1) * 2 ^ k * sensTotal C := by
+  have hmarkov : ∀ I : Finset (Fin n),
+      badFullCount C I B * (B + 1) ≤
+        ∑ z : Fin n → Bool, nonConstCount C I z := by
+    intro I
+    have h1 : badFullCount C I B * (B + 1) =
+        ∑ z ∈ Finset.univ.filter
+          (fun z => ¬ GoodColumn C I z B), (B + 1) := by
+      unfold badFullCount
+      rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
+    rw [h1]
+    refine (Finset.sum_le_sum ?_).trans
+      (Finset.sum_le_sum_of_subset_of_nonneg
+        (Finset.filter_subset _ _)
+        (fun z _ _ => Nat.zero_le _))
+    intro z hz
+    rw [Finset.mem_filter] at hz
+    have h2 : ¬ nonConstCount C I z ≤ B := hz.2
+    omega
+  have hsum1 : (∑ I ∈ Finset.powersetCard k Finset.univ,
+        badFullCount C I B) * (B + 1) ≤
+      ∑ I ∈ Finset.powersetCard k Finset.univ,
+        ∑ z : Fin n → Bool, nonConstCount C I z := by
+    rw [Finset.sum_mul]
+    exact Finset.sum_le_sum (fun I _ => hmarkov I)
+  have hsplit : (∑ I ∈ Finset.powersetCard k Finset.univ,
+        ∑ z : Fin n → Bool, nonConstCount C I z) =
+      (∑ I ∈ Finset.powersetCard k Finset.univ,
+        ∑ z : Fin n → Bool,
+          nonConstHiddenCount C.left I z) +
+      (∑ I ∈ Finset.powersetCard k Finset.univ,
+        ∑ z : Fin n → Bool,
+          nonConstHiddenCount C.right I z) := by
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro I _
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro z _
+    rfl
+  refine hsum1.trans ?_
+  rw [hsplit]
+  have hL := sum_nonConstHidden_le C.left hk
+  have hR := sum_nonConstHidden_le C.right hk
+  have htot : (∑ j, sensCount (C.left.hidden j)) *
+        ((n - 1).choose (k - 1) * 2 ^ k) +
+      (∑ j, sensCount (C.right.hidden j)) *
+        ((n - 1).choose (k - 1) * 2 ^ k) =
+      (n - 1).choose (k - 1) * 2 ^ k * sensTotal C := by
+    unfold sensTotal
+    ring
+  rw [← htot]
+  exact Nat.add_le_add hL hR
+
+/-- DISCHARGED: bad specifications inject into bad full
+specifications via `extendSpec`. -/
+theorem badSpecs_card_le_badFull {n h : Nat}
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) (B : Nat) :
+    (badSpecs C I B).card ≤ badFullCount C I B := by
+  unfold badSpecs badFullCount
+  refine Finset.card_le_card_of_injOn (fun w => extendSpec w)
+    ?_ ?_
+  · intro w hw
+    simp only [Finset.mem_coe, Finset.mem_filter,
+      Finset.mem_univ, true_and] at hw ⊢
+    exact hw
+  · intro w1 _ w2 _ h
+    funext ⟨i, hi⟩
+    have hh : extendSpec w1 i = extendSpec w2 i := congrFun h i
+    rwa [extendSpec_apply w1 hi, extendSpec_apply w2 hi] at hh
+
+/-- DISCHARGED (averaging existence, `C`-dependent
+partition): for every circuit `C` and `0 < k ≤ n`, there is
+a partition `I` of size `k` whose bad-specification count
+(at bound `B`) satisfies the explicit sensitivity bound,
+in both full-specification and spec form. Picking the
+minimizer over `powersetCard k` is the averaging step; the
+paper's Thm 4.5 search runtime (`2^{n/2+o(n)}`) is a
+separate named residue, not modelled. -/
+theorem exists_good_partition {n h : Nat} (C : XorThrThr2 n h)
+    {k B : Nat} (hk0 : 0 < k) (hkn : k ≤ n) :
+    ∃ I : Finset (Fin n), I.card = k ∧
+      badFullCount C I B * (B + 1) * (n.choose k) ≤
+        (n - 1).choose (k - 1) * 2 ^ k * sensTotal C ∧
+      (badSpecs C I B).card * (B + 1) * (n.choose k) ≤
+        (n - 1).choose (k - 1) * 2 ^ k * sensTotal C := by
+  have hex : ∃ I : Finset (Fin n), I.card = k ∧
+      badFullCount C I B * (B + 1) * (n.choose k) ≤
+        (n - 1).choose (k - 1) * 2 ^ k * sensTotal C := by
+    by_contra hcon
+    push_neg at hcon
+    have hsum := sum_badFull_mul_le C hk0 B
+    have hcard : (Finset.powersetCard k
+        (Finset.univ : Finset (Fin n))).card = n.choose k := by
+      simp [Finset.card_powersetCard]
+    have hpos : 0 < (Finset.powersetCard k
+        (Finset.univ : Finset (Fin n))).card := by
+      rw [hcard]
+      exact Nat.choose_pos hkn
+    obtain ⟨I0, hI0⟩ := Finset.card_pos.mp hpos
+    have hlt : (∑ _I ∈ Finset.powersetCard k Finset.univ,
+          ((n - 1).choose (k - 1) * 2 ^ k * sensTotal C)) <
+        ∑ I ∈ Finset.powersetCard k Finset.univ,
+          badFullCount C I B * (B + 1) * (n.choose k) :=
+      Finset.sum_lt_sum_of_nonempty ⟨I0, hI0⟩
+        (fun I hI => hcon I (Finset.mem_powersetCard.mp hI).2)
+    have hL : (∑ _I ∈ Finset.powersetCard k
+          (Finset.univ : Finset (Fin n)),
+          ((n - 1).choose (k - 1) * 2 ^ k * sensTotal C)) =
+        (n.choose k) *
+          ((n - 1).choose (k - 1) * 2 ^ k * sensTotal C) := by
+      rw [Finset.sum_const, hcard]
+      simp only [nsmul_eq_mul, Nat.cast_id]
+    have hR : (∑ I ∈ Finset.powersetCard k Finset.univ,
+          badFullCount C I B * (B + 1) * (n.choose k)) =
+        (∑ I ∈ Finset.powersetCard k Finset.univ,
+          badFullCount C I B * (B + 1)) * (n.choose k) := by
+      rw [← Finset.sum_mul]
+    rw [hL, hR] at hlt
+    have hsum' : (∑ I ∈ Finset.powersetCard k Finset.univ,
+          badFullCount C I B * (B + 1)) ≤
+        (n - 1).choose (k - 1) * 2 ^ k * sensTotal C := by
+      rw [← Finset.sum_mul]
+      exact hsum
+    have hle : (∑ I ∈ Finset.powersetCard k Finset.univ,
+          badFullCount C I B * (B + 1)) * (n.choose k) ≤
+        (n.choose k) *
+          ((n - 1).choose (k - 1) * 2 ^ k * sensTotal C) := by
+      rw [mul_comm (n.choose k) ((n - 1).choose (k - 1) *
+        2 ^ k * sensTotal C)]
+      apply Nat.mul_le_mul_right
+      exact hsum'
+    exact lt_irrefl _ (hlt.trans_le hle)
+  obtain ⟨I, hkI, hineq⟩ := hex
+  refine ⟨I, hkI, hineq, ?_⟩
+  refine (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
+    (badSpecs_card_le_badFull C I B))).trans hineq
+
+/-- DISCHARGED: sensitivity of one gate is at most
+`n · 2^n` (trivial count). -/
+theorem sensCount_le {n : Nat} (g : ThrGate n) :
+    sensCount g ≤ n * 2 ^ n := by
+  unfold sensCount PivotalPairs
+  refine (Finset.card_filter_le _ _).trans_eq ?_
+  simp [Finset.card_product, mul_comm]
+
+/-- DISCHARGED: total sensitivity is at most
+`2h · (n · 2^n)` (trivial count; the paper's saving needs
+the named sensitivity input of Stage 3, not this bound). -/
+theorem sensTotal_le {n h : Nat} (C : XorThrThr2 n h) :
+    sensTotal C ≤ 2 * h * (n * 2 ^ n) := by
+  have hside : ∀ D : ThrThr2 n h,
+      (∑ j, sensCount (D.hidden j)) ≤ h * (n * 2 ^ n) := by
+    intro D
+    refine (Finset.sum_le_card_nsmul _ _ (n * 2 ^ n)
+      (fun j _ => sensCount_le _)).trans_eq ?_
+    simp
+  unfold sensTotal
+  calc (∑ j, sensCount (C.left.hidden j)) +
+        (∑ j, sensCount (C.right.hidden j))
+      ≤ h * (n * 2 ^ n) + h * (n * 2 ^ n) :=
+        Nat.add_le_add (hside C.left) (hside C.right)
+    _ = 2 * h * (n * 2 ^ n) := by ring
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -1574,5 +2106,9 @@ noncomputable def capp12_of_fast (H : FastEstimateHyp) :
 #print axioms fastColumnEstimate_eq
 #print axioms exponent_saving_of_fast
 #print axioms capp12_of_fast
+#print axioms exists_pivotal_pair_of_nonconst
+#print axioms sum_badFull_mul_le
+#print axioms exists_good_partition
+#print axioms sensTotal_le
 
 end FrontierB3bMint
