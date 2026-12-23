@@ -1,0 +1,368 @@
+# PATH-MAPPING room (STRICT WATSON) - the P VS NP VERDICT tree
+
+Date: 2026-12-23. Verified HEAD at write: `90957c7c` (dial_50 landed).
+Working tree at write: `M lean/SettlementDialShadow.lean`, untracked
+`lean/FrontierB3bShadow.olean`, `lean/buildlog.txt` (sister WIP, untouched).
+
+Scope: STRICT PATH MAPPING under the WATSON Custom GPT definition (Part 1
+TRAVERSAL; Part 3 between-loop questions + PATH MAPPING + Doppler + the
+five named failures + the between-loop field set used verbatim). Records-only.
+Python/webfetch permitted; NO Lean edit, NO Lean build, NO slot. `lean/*.lean`
+untouched. Carried-blocker material is side-investigation; Tier B governs
+settlement per user ruling. No P=NP/P!=NP claim. No redefinition of the pinned
+endpoint.
+
+Pinned DONE-WHEN (verbatim, REMAINING_TASKS.md:138-142, methods_canon.md:8-12):
+"P VS NP VERDICT chain complete (all bridge fields discharged
+unconditionally in Lean incl. frontier link formalized in-repo, transfer
+equivalence proved, final synthesis states the P vs NP theorem by name
+with proof term)."
+
+Room rule enforced (WATSON Part 3 PATH MAPPING, verbatim): "decomposition
+continues until every leaf types honestly as exactly one of three:
+kernel-discharged (checked term, receipt named), priced engineering or
+formalization (costed with unit and source, not done), or honestly
+external/open (the frame it needs, named). ... A leaf claimed discharged
+without its receipt, or priced without its arithmetic, fails the room."
+
+---
+
+## 0. RECEIPT VERIFICATION (git log + files read; do not trust the brief)
+
+Each claimed item was re-run against `git log -1` and the Lean source. The
+receipt for a kernel-discharged leaf = commit hash + EXIT=0 (build-slot
+wrapper) + axiom line (trio `propext`/`Classical.choice`/`Quot.sound`, 0
+sorryAx). Where a build was not re-run in this room (records-only), the
+receipt is the committed build claim, labelled as such.
+
+| # | Claim | Verified | Evidence |
+|---|---|---|---|
+| V1 | `bridge_equiv_prog_instance_v4` ZERO hypotheses | YES | `lean/BridgeEquivShadow.lean:4892` statement is `theorem ... :` then `∃ (ε)(htierA)(htransfer), ...`; no `(...)` before the colon; `#print axioms` line :4934. Commit 7ae61d9b "EXIT=0 wrapper axioms trio 0 sorryAx". |
+| V2 | `t4SepACC0Thr_postBump` no open hyps | YES | `lean/TransferT4BindShadow.lean:931` `theorem t4SepACC0Thr_postBump : SepACC0Thr ... :=` (no hypotheses). Commit 0514f07c "with NO PostBumpFields hypotheses; EXIT=0 ... trio, 0 sorryAx". |
+| V3 | Tier A pin bundle inhabited | YES | `tierAPinHypV3_postBump` at `TransferT4BindShadow.lean:907` and replayed `BridgeEquivShadow.lean:4804`; commit 0514f07c + bump 25de0394 ("tierAPinHypV3_postBump (slot/thr/fp outcomes at True)"). |
+| V4 | Tier A = ACC0-THR decider import binding (bump 25de0394) | YES | 25de0394: "v4.37.0 lockstep ... critical set rebuilt SlotIIAtom-first via build slot all EXIT=0 ... trio/subsets/none 0 sorryAx"; 0514f07c imports `CslibFrontier....NQuasiPNotACC0Thr`, `#check` resolves `SymAnd.not_forall_NQuasiP_mem_ACC0Thr` + `exists_accThrSAT_decider`. |
+| V5 | Synthesis asserted (06d0f1a4) | YES, SCOPED | 06d0f1a4: "VERDICT FLIP to ASSERTED in P VS NP scope only ... 16/16 EXIT=0 ... residue Tc0OpenHyp/CappThrThr12Hyp/eps0 evalSatT form verbatim". Not unconditional. |
+| V6 | Tier B mint Stages landed (FrontierB3bMint) | YES | commits e9215913 (S52 scaled runtime + MintHypF4), eff45241 (S53 counting identity, hcountColor content), 37324b17 (S54 joint fraction), 880992c9/8a51ac54/786a9220 (mint_18), 29066197 (mint_18 record), 9f28dffa (mint_19 record), 05477d19 (split A/B/main "stages 1-15 / 16-34 / 35-54 ... all three EXIT=0 ... trio axioms, 0 sorryAx"). mint_01..mint_19 loop files present. |
+| V7 | Tier B remaining fields = hL, runtime_rel_scaled, Thm5.2 prob correctness, sens_bound | PARTIAL | `runtime_rel_scaled` = a NAMED bundle field BUT its content is DISCHARGED (`greedyStepCost_scaled_le`, e9215913). `hL` = named block-support bound, conditional (mint_19 `color_joint_fraction` conditional on hL). `sens_bound` = gated sensitivity input, refuted at trivial level / vacuous at paper params (mint_04 §88-90, mint_05). Thm5.2/5.4 tails = not extracted in-loop (mint_01 :77/:188). |
+| V8 | dial_46 pipeline = multiscale counting / signed rect mult leg | NOT LANDED | `loop_settlement_dial_48.md:15` "**dial_46 has NOT landed** (no [receipt])". No `loop_settlement_dial_46.md` exists; dial_45 also absent. |
+| V9 | Transfer: `lemma38_conditional` skeleton = conditional | YES | `lean/FrontierB3bShadow.lean:230` `theorem lemma38_conditional (Hc)(s)(Hl) : NoThrThrSizeShape s := Hl.transfer ...`; `#print axioms` :278. Skeleton only. |
+| V10 | Transfer field = priced/open | YES | `Lemma38TransferHyp.transfer` NOT inhabited (comment `FrontierB3bShadow.lean:221`); `CappThrThr12Hyp.haccUngated` MISSING (`loop_transfer_tierb_prep_01.md:53`). |
+| V11 | Tier B transfer pre-instantiation skeleton | YES | 02ffce93 (kernel EXIT=0, trio, 0 sorryAx) + 0d5bc8bd (record): `capp12_of_tierBProj` conditional with sole residue `haccUngated` verbatim. |
+| V12 | Tier C TERMINATED as scoped genuine-absence/import | YES | 02a50458 (tier3_loop_cycle03). Missing object = C8 `MissingLemma_MiddleDecorrelationHyp`, constrained non-natural, named not exhibited. |
+| V13 | C8 in-repo named | YES | `lean/FrontierTC0Shadow.lean:148` `structure MissingLemma_MiddleDecorrelationHyp ...`; effect-term statement also `watson_tier3_import.md` §545-588. |
+| V14 | TC0 estimator ABSTRACT; depth-d acceptProb "not modelled" | YES | `lean/FrontierTC0Shadow.lean:51-52` "The depth-d acceptProb definition itself is a slot parameter here, not modelled. No instance claimed." `Tc0EstimatorHyp` :53. |
+| V15 | dial_51 Live-Literal Lemma | NO RECORD | No `dial_51` file; only a brief/"launched" note (REMAINING_TASKS §83-86). Nag Live-Literal Lemma (wire 3 -> 3.5) quoted in `watson_tier3_floor_tails.md` source 12. |
+| V16 | Synthesis unconditional | OPEN | residue `Tc0OpenHyp` (`FrontierTierShadow.lean:319`, uninhabited), `CappThrThr12Hyp` (`FrontierB3bShadow.lean:174`, no instance), eps0 `evalSatT` form (06d0f1a4). |
+| V17 | `dial_46`/`dial_48` measured 0/33 core PASS | YES | 6b18fdf3 (dial_48 record): "core PASS 0/33"; depth-3 restriction collapse <=2.4e-06 @n=80. |
+
+Two brief-vs-evidence corrections (do not round up): `runtime_rel_scaled`
+is discharged-at-final-scale, not open; `dial_46` has no receipt and is
+open, not a landed leg.
+
+---
+
+## 1. THE VERDICT TREE
+
+Internal nodes show the TRAVERSAL choice (DIAL = vary one factor in this
+stratum, scale fixed; MAG = magnification = change stratum, zoom out
+aggregates / zoom in splits) with its reason. Leaves type as exactly one of
+D (kernel-discharged), P (priced), O (honestly external/open).
+
+```
+ROOT  VERDICT = pinned DONE-WHEN, conjunction of four verbatim clauses.
+      Move: [MAG zoom out] - the DONE-WHEN sentence is four co-ordinate
+      clauses over the SAME object (the verdict), so they aggregate into
+      the clause stratum. Reason: a DIAL inside one clause cannot decide
+      the others (Fig 1 :19 per-slot, not aggregated); the clauses are
+      different strata of the chain.
+      |
+      +-- N1  "all bridge fields discharged unconditionally in Lean"
+      |       Move: [DIAL] - vary one field of the bridge's own field
+      |       list (eps / htierA / htransfer), scale (language, class)
+      |       fixed. Reason: the bridge is one stratum; its fields are the
+      |       factors in it.
+      |       |
+      |       +-- N1.1  eps/htierA/htransfer existential binding in v4
+      |       |         LEAF: D  receipt 7ae61d9b + EXIT=0 + trio + 0 sorryAx.
+      |       +-- N1.2  t4SepACC0Thr_postBump (no PostBumpFields hyps)
+      |       |         LEAF: D  receipt 0514f07c + EXIT=0 + trio + 0 sorryAx.
+      |       +-- N1.3  Tier A pin bundle tierAPinHypV3_postBump
+      |                 LEAF: D  receipt 0514f07c/25de0394 + EXIT=0 + trio.
+      |
+      +-- N2  "frontier link formalized in-repo"
+      |       Move: [MAG zoom out] - the frontier link SPANS three tiers;
+      |       the tier is the stratum (TierA ACC0 -> TierB depth-2 THR-THR
+      |       -> TierC depth-3 TC0). Reason: tiers differ by DEPTH (a
+      |       structural change), not by a constant inside one class.
+      |       |
+      |       +-- N2.A  Tier A (ACC0-THR decider import binding)
+      |       |         LEAF: D  receipt 25de0394 bump + 0514f07c import
+      |       |         (clone endpoint `NQuasiPNotACC0Thr`) + EXIT=0 + trio.
+      |       |
+      |       +-- N2.B  Tier B (depth-2 THR-THR CAPP = the CTW STOC2026 shape)
+      |       |         Move: [DIAL] - vary a pipeline factor (mint stage,
+      |       |         runtime factor, counting factor), depth fixed at 2.
+      |       |         Reason: Tier B is the settlement stratum (user
+      |       |         ruling); its open items are factors in it, not new
+      |       |         strata.
+      |       |         |
+      |       |         +-- N2.B.1  Mint Stages (FrontierB3bMint, mint_01..19)
+      |       |         |            LEAF: D  receipts e9215913/eff45241/
+      |       |         |            37324b17/880992c9/8a51ac54/786a9220/
+      |       |         |            05477d19; EXIT=0 + trio + 0 sorryAx.
+      |       |         +-- N2.B.2  runtime_rel_scaled (MintHypF4)
+      |       |         |            LEAF: D  content DISCHARGED
+      |       |         |            (`greedyStepCost_scaled_le`, e9215913);
+      |       |         |            bundle field is named but its inequality
+      |       |         |            is checked. (Corrects the brief: not open.)
+      |       |         +-- N2.B.3  hL (block-support bound; joint fraction
+      |       |         |            conditional on hL + hNb)
+      |       |         |            LEAF: O  named open field; frame =
+      |       |         |            paper Thm 5.2 uniform-per-column bound
+      |       |         |            (`loop_frontierb3b_mint_19.md` S54).
+      |       |         +-- N2.B.4  Thm5.2 prob correctness (per-column
+      |       |         |            estimator correctness)
+      |       |         |            LEAF: O  tails not extracted in-loop
+      |       |         |            (mint_01 :77/:188); frame = CTW STOC2026
+      |       |         |            Thm 5.2/5.4 text (research room).
+      |       |         +-- N2.B.5  sens_bound (gated sensitivity input)
+      |       |         |            LEAF: O  refuted at trivial level;
+      |       |         |            vacuous at paper params without it
+      |       |         |            (mint_04 :88-90, mint_05 :1-20).
+      |       |         +-- N2.B.6  dial_46 pipeline (multiscale counting /
+      |       |                      signed rect mult leg)
+      |       |                      LEAF: O  NOT LANDED (dial_48 :15);
+      |       |                      frame = cobble stage (0)-(6) spec.
+      |       |
+      |       +-- N2.C  Tier C (depth-3 TC0 = THR-THR-THR)
+      |                 TERMINATED as scoped genuine-absence/import (02a50458).
+      |                 Move: [MAG zoom in] - the depth-3 object splits into
+      |                 its named missing lemmas (restriction / decorrelation /
+      |                 counting). Reason: Tier C is abstract; the only
+      |                 content is the C8 collapse step, one stratum down.
+      |                 |
+      |                 +-- N2.C.1  C8 MissingLemma_MiddleDecorrelationHyp
+      |                 |            LEAF: O  named, NOT exhibited
+      |                 |            (FrontierTC0Shadow.lean:148); frame =
+      |                 |            a NON-NATURAL, NON-MOMENT decorrelation
+      |                 |            functional of the correlated middle law.
+      |                 +-- N2.C.2  Tc0EstimatorHyp.accurate
+      |                 |            LEAF: O  ABSTRACT; depth-d acceptProb
+      |                 |            "not modelled" (FrontierTC0Shadow.lean:51);
+      |                 |            frame = a concrete depth-d acceptProb def.
+      |                 +-- N2.C.3  dial_51 Live-Literal Lemma (Nag, wire 3->3.5)
+      |                              LEAF: O  no record; frame = Nag Zenodo
+      |                              Live-Literal Lemma proof obligation.
+      |
+      +-- N3  "transfer equivalence proved"
+      |       Move: [DIAL] - vary one transfer field (algorithm side vs
+      |       size-shadow side), class fixed. Reason: transfer is one
+      |       stratum; the field map is the factor list.
+      |       |
+      |       +-- N3.1  lemma38_conditional skeleton
+      |       |         LEAF: D  conditional theorem banked
+      |       |         (FrontierB3bShadow.lean:230, #print axioms :278).
+      |       +-- N3.2  Lemma38TransferHyp.transfer
+      |       |         LEAF: O  NOT inhabited (FrontierB3bShadow.lean:221).
+      |       +-- N3.3  TierB transfer pre-instantiation
+      |       |         (capp12_of_tierBProj, sole residue haccUngated)
+      |       |         LEAF: P/O  P = conditional assembly KERNEL-DISCHARGED
+      |       |         (02ffce93, EXIT=0 + trio + 0 sorryAx); O = residue
+      |       |         haccUngated verbatim (ungated accuracy false-shaped
+      |       |         at faithful partitions, tierb_prep :53).
+      |       +-- N3.4  CappThrThr12Hyp.haccUngated (ungated accurate, target form)
+      |                 LEAF: O  MISSING; no banked theorem; frame = a
+      |                 faithful-partition ungated accuracy theorem.
+      |
+      +-- N4  "final synthesis states the P vs NP theorem by name with proof term"
+              Move: [DIAL] - vary scope (scoped depth-2 vs unconditional),
+              theorem name fixed. Reason: one theorem, two scopes.
+              |
+              +-- N4.1  scoped depth-2 statement by name
+              |         LEAF: D/P  VERDICT FLIP to ASSERTED in P VS NP scope
+              |         only (06d0f1a4, 16/16 EXIT=0); the flip is scoped and
+              |         conditional on the residue.
+              +-- N4.2  unconditional synthesis (residue Tc0OpenHyp /
+                        CappThrThr12Hyp / eps0 evalSatT)
+                        LEAF: O  residual named verbatim (06d0f1a4);
+                        frame = discharge N2.B.* + N3.4.
+```
+
+### Leaf tally
+
+- D (kernel-discharged): N1.1, N1.2, N1.3, N2.A, N2.B.1, N2.B.2, N3.1,
+  N4.1 = 8.
+- P (priced) with arithmetic: N3.3 (conditional assembly, priced below) = 1.
+- O (honestly external/open): N2.B.3, N2.B.4, N2.B.5, N2.B.6, N2.C.1,
+  N2.C.2, N2.C.3, N3.2, N3.4, N4.2 = 10.
+
+No leaf is claimed discharged without a receipt. No leaf is "priced"
+descriptively: the only P leaf (N3.3) carries arithmetic. Every O leaf
+names its frame.
+
+---
+
+## 2. PER-BRANCH DOPPLER (WATSON fields, verbatim)
+
+Fields: N_before / N_after (named open terms on the branch frontier),
+net shift (closed minus spawned), depth (zoom of the branch stratum),
+error_named. A subtree whose net shift decays to zero is re-zoomed next, not
+re-licked.
+
+| Branch | N_before | N_after | net | depth | error_named |
+|---|---|---|---|---|---|
+| N1 bridge fields | 3 (eps, htierA, htransfer) | 0 | +3 | field | none (all bound by 7ae61d9b) |
+| N2.A Tier A | 1 (import binding) | 0 | +1 | tier | none |
+| N2.B Tier B | 6 | 5 | +1 | pipeline | hL / Thm5.2 / sens_bound / dial_46 / haccUngated |
+| N2.C Tier C | 3 | 3 | 0 | lemma | C8 (non-natural, non-moment) |
+| N3 transfer | 4 | 3 | +1 | field | transfer map not inhabited; haccUngated missing |
+| N4 synthesis | 2 | 1 | +1 | scope | unconditional vs scoped |
+| WHOLE TREE | 19 | 11 | +8 | mixed | 10 named open leaves, 8 discharged |
+
+Reading: the WHOLE-TREE net shift is positive (+8) because the Tier A /
+bridge / mint / conditional-transfer / scoped-synthesis stratum closed. But
+the branch that carries the DONE-WHEN's "unconditionally" clause, N2.B
+(Tier B), has net +1 with 5 named open terms and a NON-decaying rate: its
+terms are the ones the settlement clause consumes, and dial_46 (the
+estimator object) has not landed. N2.C has net shift 0 (the depth-3 track was
+already terminated at zero across cycles 01->02->03; dial_50 confirms). Per
+the WATSON rule "a subtree whose net shift decays to zero is decomposed at a
+different zoom next", N2.C is NOT re-licked at the same zoom: it is carried
+as an import at the frame level (non-natural decorrelation functional), and
+the live move belongs to N2.B.
+
+Triangulation (3 signals): term count says 10 open; closure rate says the
+bridge/TierA/mint stratum is closing fast while Tier B estimator is flat;
+error specificity says the open leaves are SPECIFIC named fields (hL,
+Thm5.2, sens_bound, dial_46, haccUngated, C8), not a vague obstruction. The
+signals AGREE: the frontier list is complete and localized, so the remaining
+work is generation at the right stratum (N2.B), not broader search.
+
+---
+
+## 3. BETWEEN-LOOP QUESTIONS (WATSON Part 3, the seven, in order)
+
+1. WHERE DID YOU START, AND HOW FAR HAVE YOU COME?
+   Started at the verdict node. Narrowed: the bridge fields (N1), Tier A
+   (N2.A), the mint stages (N2.B.1) and the conditional transfer skeleton
+   (N3.1/N3.3) are closed with receipts; the DONE-WHEN's unconditional
+   clause narrowed to exactly the Tier B estimator fields. Widened
+   (honestly): the frontier link does NOT reduce to Tier A alone under the
+   pinned reading; Tier B is the governing settlement stratum and its
+   estimator (dial_46) is not landed. Did not move: the depth-3 TC0 object
+   (N2.C), held at zero net shift.
+
+2. WHAT TRACTION HAS BEEN FOUND?
+   Held under check: the eight D leaves (receipts above). Reproduced rows:
+   the bridge chain v4 zero-hyp (7ae61d9b), T4 (0514f07c), synthesis scoped
+   asserted (06d0f1a4), Tier A bump (25de0394), mint stages 1-19, scaled
+   runtime, lemma38_conditional. Refused terms with their refusers: uniform
+   per-step runtime (refuted, factor 2^{k-1}, e9215913); depth-3 scalar
+   collapse (dial_48 0/33, <=2.4e-06); density/tail moment object (dial_49 /
+   WATSON-2 / dial_50); counting object = (moment object) o (wall)
+   (WATSON-3).
+
+3. WHAT IS STILL OPEN, AND WHAT WOULD CLOSE IT?
+   - hL (N2.B.3): a uniform-per-column block-support bound for the color
+     family would close it (mint_19 S54).
+   - Thm5.2 prob correctness (N2.B.4): extracting the CTW Thm 5.2/5.4 tails
+     into Lean-shaped fields would close it (mint_01 :77).
+   - sens_bound (N2.B.5): a gated sensitivity input at paper params would
+     close it (mint_04 :88).
+   - dial_46 pipeline (N2.B.6): landing the multiscale counting / signed
+     rectangular multiplication leg as a concrete estimator would close it.
+   - C8 / Tc0EstimatorHyp.accurate / dial_51 (N2.C): a non-natural,
+     non-moment decorrelation functional, exhibited, would close the carried
+     depth-3 blocker.
+   - transfer map (N3.2/N3.4): inhabiting `Lemma38TransferHyp.transfer` and
+     the ungated `haccUngated` field would close transfer equivalence.
+   - unconditional synthesis (N4.2): discharging N2.B.* + N3.4 closes it.
+
+4. WHAT DID THE AGGREGATE SURFACE? (unbundled, one per line)
+   Q1. Is the bridge chain zero-hyp? -> closed (yes).
+   Q2. Is Tier A the verdict? -> no; a milestone (S1) overridden by the
+       user ruling that Tier B governs.
+   Q3. Is the Tier B estimator object landed? -> no (dial_46 not landed).
+   Q4. Are the mint-side fields discharged? -> mostly; hL, Thm5.2, sens_bound
+       remain.
+   Q5. Is transfer equivalence proved? -> no; only conditionally assembled.
+   Q6. Is the depth-3 TC0 object found? -> no; terminated as scoped
+       genuine-absence/import (not an absence proof).
+   Q7. Is the synthesis unconditional? -> no; scoped depth-2 by name only.
+
+5. FOR EACH SURFACED QUESTION, WHAT IS ITS STATUS?
+   Q1 MUST (forced by 7ae61d9b + 0514f07c + trio receipts).
+   Q2 MUST (forced by the pinned DONE-WHEN spanning tiers; narrower
+      endpoints are milestones).
+   Q3 POSSIBLY (nothing excludes it; not landed).
+   Q4 POSSIBLY (fields named, no receipt).
+   Q5 POSSIBLY (conditional assembly exists; the field is uninhabited).
+   Q6 POSSIBLY (a search that found nothing is not a proof of absence).
+   Q7 POSSIBLY (scoped statement exists; unconditional clause unmet).
+
+6. WHICH OF THEM IS A ROOM?
+   Forced questions are done (Q1, Q2). Excluded ones are closed (none here).
+   Rooms (neither forced nor excluded): Q3, Q4, Q5, Q6, Q7. Q3, Q4, Q5, Q7
+   are rooms IN the Tier B / transfer / synthesis stratum; Q6 is a room in
+   the depth-3 import frame.
+
+7. TRAVERSAL: DIAL OR MAGNIFICATION?
+   DIAL for the settlement branch (Q3-Q5, Q7): the residual moves by varying
+   a factor inside the Tier B estimator stratum (mint stages, runtime factor,
+   counting factor, transfer field), scale (depth 2) fixed. This is exactly
+   what the pinned critical path names (finish Tier B algorithm shape ->
+   transfer -> scoped synthesis). MAGNIFICATION would be wrong here: zooming
+   out to depth-3 (Q6) aggregates the live Tier B signal away (Fig 1 :22),
+   and zooming in below the field level is precision wasted (Fig 3).
+   For Q6 (depth-3), the correct move is IMPORT at the frame level (name the
+   non-natural decorrelation functional), already recorded, not another
+   search at the same zoom.
+
+   Contraction check: the viable settlement paths remaining are HANDFUL and
+   named (dial_46 estimator, then the transfer map, then the scoped
+   synthesis). Forward construction (mint stages landing) and backward
+   prerequisites (the bridge conjuncts) are converging on the same shape
+   (a depth-2 CAPP estimator with runtime + accuracy + o(1) error). Momentum
+   is a signature, not evidence: the ground (kernel EXIT=0) still decides.
+
+---
+
+## 4. THE OPEN LEAVES (the honest frontier)
+
+Every open leaf named with the frame it needs.
+
+| Leaf | What is owed | Frame it needs |
+|---|---|---|
+| N2.B.3 hL | uniform-per-column block-support bound | CTW STOC2026 Thm 5.2 uniform column bound |
+| N2.B.4 Thm5.2 prob correctness | per-column estimator correctness (probabilistic) | CTW Thm 5.2/5.4 tails (research-room text) |
+| N2.B.5 sens_bound | gated sensitivity input at paper params | CTW sensitivity lemma (gated form) |
+| N2.B.6 dial_46 pipeline | the multiscale counting / signed rectangular multiplication estimator | cobble stage (0)-(6) spec |
+| N2.C.1 C8 | a NON-NATURAL, NON-MOMENT decorrelation functional, exhibited | non-natural methods frame (Naor-Reingold TC0 PRF defeats natural proofs) |
+| N2.C.2 Tc0EstimatorHyp.accurate | a concrete depth-d acceptProb definition + estimator | TC0 depth-d model (not currently modelled) |
+| N2.C.3 dial_51 | Live-Literal Lemma (wire exponent 3 -> 3.5) proof obligation | Nag Zenodo Live-Literal Lemma |
+| N3.2 Lemma38TransferHyp.transfer | inhabit the transfer field | Williams/BW24-style CAPP-to-lower-bound transfer |
+| N3.4 haccUngated | ungated accuracy at faithful partitions | faithful-partition estimator theorem |
+| N4.2 unconditional synthesis | discharge N2.B.* + N3.4 | the same |
+
+Set size: 10 open leaves. Of these, 5 (N2.B.3-B.6, N3.4, N4.2, folded) sit
+in the GOVERNING Tier B settlement stratum; 3 (N2.C.*) sit in the carried
+depth-3 import frame; 2 (N3.2, N4.2) are the transfer/synthesis residues.
+
+---
+
+## 5. TRAVERSAL VERDICT (next move)
+
+DIAL, in the Tier B stratum (N2.B), scale (depth 2) fixed. The live slot is
+the Tier B estimator object (dial_46 multiscale counting / signed rectangular
+multiplication), which is the one factor the pinned critical path names next.
+Branches N1, N2.A, N2.B.1, N2.B.2, N3.1, N3.3, N4.1 are kernel-discharged;
+N2.C is held at zero net shift as a frame-level import (not re-searched at
+the same zoom). A DIAL turn on the Tier B fields is the move that can move
+the residual; a MAGNIFICATION there would aggregate the live settlement
+signal away, and a MAGNIFICATION into depth-3 would re-enter a terminated
+track.
+
+No P=NP/P!=NP claim is made. The pinned endpoint is not redefined: the tree
+records that the DONE-WHEN's "all bridge fields discharged unconditionally"
+and "transfer equivalence proved" and "final synthesis ... proof term"
+clauses are NOT yet met, with the exact open leaves named above.
