@@ -8339,6 +8339,494 @@ theorem eventually_choice_family3_degree {ε : ℝ}
     (B := ⌊(n : ℝ) ^ (ε / 100)⌋₊) (le_refl _) r a i
   exact degreeBound_mono (by omega) hdeg
 
+/-! ## Stage 37 (mint_14): membership split, large/small gates
+
+Split: `LargeSupport ε g` gates (margin predicate,
+mint_13 `GateMarginOK` per-gate form) are handled by
+the hypergeometric route
+(`exists_partition_support_ge_hyper_large`: packaged
+condition and conclusion quantified over large gates
+only); small gates contribute via the fiber bound
+without the `√(m0+1)` saving
+(`badSpecs_fraction_split`: fraction
+`≤ (k·W0/(B+1))·(#small + #large/√(m0+1))`, from
+mint_09's proof with per-gate case split; small-gate
+term uses `C(m,⌊m/2⌋) ≤ 2^m`).
+Paper verdict: the small term dominates unless
+`#small ≪ S` — the split bound does not close at
+paper parameters without `GateMarginOK` membership
+for (almost) all gates; it discharges the two-type
+bad_bound form with the exact count dependence. -/
+
+/-- Large-support gate predicate (margin form). -/
+noncomputable def LargeSupport (ε : ℝ) {n : Nat} (g : ThrGate n) : Prop :=
+  suppMinSeq n + 2 * partKSeq ε n ≤ (suppAll g).card
+
+noncomputable instance decidableLargeSupport (ε : ℝ) {n : Nat}
+    (g : ThrGate n) : Decidable (LargeSupport ε g) :=
+  Nat.decLe _ _
+
+theorem exists_partition_support_ge_hyper_large {n h : Nat}
+    (C : XorThrThr2 n h) {k m0 t : Nat} {ε : ℝ}
+    (hk : 0 < k) (hkn : k ≤ n) (hm0 : 0 < m0) (htk : t ≤ k)
+    (hpack : ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+      ∀ j, LargeSupport ε (D.hidden j) →
+        m0 ≤ (suppAll (D.hidden j)).card ∧
+        t ≤ (suppAll (D.hidden j)).card - m0 + 1 ∧
+        (2 * h) * (((suppAll (D.hidden j)).card * k) ^ t) <
+          (((n - t + 1) *
+            (((suppAll (D.hidden j)).card - m0 + 1) - t + 1)) ^ t)) :
+    ∃ I : Finset (Fin n), I.card = k ∧
+      ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+        ∀ j, LargeSupport ε (D.hidden j) →
+        m0 ≤ (suppOutside (D.hidden j) I).card := by
+  by_cases hh : h = 0
+  · subst hh
+    have hne : (Finset.powersetCard k
+        (Finset.univ : Finset (Fin n))).Nonempty := by
+      rw [← Finset.card_pos, Finset.card_powersetCard]
+      simp only [Finset.card_univ, Fintype.card_fin]
+      exact Nat.choose_pos hkn
+    obtain ⟨I, hI⟩ := hne
+    exact ⟨I, (Finset.mem_powersetCard.mp hI).2,
+      fun D _ j => Fin.elim0 j⟩
+  · have hh0 : 0 < h := Nat.pos_of_ne_zero hh
+    have hgatebound : ∀ (D : ThrThr2 n h),
+        D = C.left ∨ D = C.right → ∀ j,
+        (((Finset.powersetCard k Finset.univ).filter
+          (fun I => LargeSupport ε (D.hidden j) ∧
+            (suppOutside (D.hidden j) I).card < m0)).card *
+          (2 * h) < n.choose k) := by
+      intro D hD j
+      by_cases hbad0 : ((Finset.powersetCard k Finset.univ).filter
+          (fun I => LargeSupport ε (D.hidden j) ∧
+            (suppOutside (D.hidden j) I).card < m0)).card = 0
+      · rw [hbad0]
+        simpa using Nat.choose_pos hkn
+      have hbadpos : 0 < ((Finset.powersetCard k Finset.univ).filter
+          (fun I => LargeSupport ε (D.hidden j) ∧
+            (suppOutside (D.hidden j) I).card < m0)).card :=
+        Nat.pos_of_ne_zero hbad0
+      have hl : LargeSupport ε (D.hidden j) := by
+        by_contra hnl
+        apply hbad0
+        have hempty : ((Finset.powersetCard k Finset.univ).filter
+            (fun I => LargeSupport ε (D.hidden j) ∧
+              (suppOutside (D.hidden j) I).card < m0)) = ∅ :=
+          Finset.filter_false_of_mem (fun I _ hh => hnl hh.1)
+        rw [hempty]
+        exact Finset.card_empty
+      obtain ⟨hm0s, htj, hlt⟩ := hpack D hD j hl
+      set g := D.hidden j with hgdef
+      set s := (suppAll g).card with hsdef
+      set j0 := s - m0 + 1 with hj0def
+      have hbadEq : ((Finset.powersetCard k Finset.univ).filter
+            (fun I => LargeSupport ε g ∧
+              (suppOutside g I).card < m0)) =
+          ((Finset.powersetCard k Finset.univ).filter
+            (fun I => j0 ≤ ((suppAll g) ∩ I).card)) := by
+        apply Finset.filter_congr
+        intro I _
+        have heq := suppOutsideCount_eq g I
+        have hle : ((suppAll g) ∩ I).card ≤ s :=
+          Finset.card_le_card Finset.inter_subset_left
+        constructor
+        · intro hbad
+          have h2 := hbad.2
+          omega
+        · intro hbad
+          exact ⟨hl, by omega⟩
+      have hmoment := card_bad_support_le_moment (suppAll g)
+        htk htj (show j0 ≤ (suppAll g).card by omega) hkn
+      rw [← hbadEq] at hmoment
+      have hpos : 0 < (s * k) ^ t := by
+        apply Nat.pow_pos
+        have hs1 : 0 < s := by omega
+        exact Nat.mul_pos hs1 hk
+      have hmul : (((Finset.powersetCard k Finset.univ).filter
+            (fun I => LargeSupport ε g ∧ (suppOutside g I).card < m0)).card *
+            (2 * h)) * ((s * k) ^ t) <
+          (n.choose k) * ((s * k) ^ t) := by
+        calc (((Finset.powersetCard k Finset.univ).filter
+                (fun I => LargeSupport ε g ∧ (suppOutside g I).card < m0)).card *
+              (2 * h)) * ((s * k) ^ t)
+            = ((Finset.powersetCard k Finset.univ).filter
+                (fun I => LargeSupport ε g ∧ (suppOutside g I).card < m0)).card *
+              ((2 * h) * ((s * k) ^ t)) := by ring
+          _ < ((Finset.powersetCard k Finset.univ).filter
+                (fun I => LargeSupport ε g ∧ (suppOutside g I).card < m0)).card *
+              (((n - t + 1) * (j0 - t + 1)) ^ t) :=
+              mul_lt_mul_of_pos_left hlt hbadpos
+          _ ≤ n.choose k * ((s * k) ^ t) := hmoment
+      exact Nat.lt_of_mul_lt_mul_right hmul
+    set BadL : Fin h → Finset (Finset (Fin n)) := fun j =>
+      (Finset.powersetCard k Finset.univ).filter
+        (fun I => LargeSupport ε (C.left.hidden j) ∧
+        (suppOutside (C.left.hidden j) I).card < m0)
+      with hBadLdef
+    set BadR : Fin h → Finset (Finset (Fin n)) := fun j =>
+      (Finset.powersetCard k Finset.univ).filter
+        (fun I => LargeSupport ε (C.right.hidden j) ∧
+        (suppOutside (C.right.hidden j) I).card < m0)
+      with hBadRdef
+    set U : Finset (Finset (Fin n)) :=
+      (Finset.univ.biUnion BadL) ∪ (Finset.univ.biUnion BadR)
+      with hUdef
+    have hsumL : (∑ j, (BadL j).card) * (2 * h) <
+        h * n.choose k := by
+      have h1 : (∑ j, (BadL j).card * (2 * h)) <
+          ∑ _j : Fin h, n.choose k :=
+        Finset.sum_lt_sum_of_nonempty ⟨⟨0, hh0⟩, Finset.mem_univ _⟩
+          (fun j _ => hgatebound C.left (Or.inl rfl) j)
+      rw [← Finset.sum_mul] at h1
+      refine h1.trans_eq ?_
+      simp [Finset.sum_const, nsmul_eq_mul]
+    have hsumR : (∑ j, (BadR j).card) * (2 * h) <
+        h * n.choose k := by
+      have h1 : (∑ j, (BadR j).card * (2 * h)) <
+          ∑ _j : Fin h, n.choose k :=
+        Finset.sum_lt_sum_of_nonempty ⟨⟨0, hh0⟩, Finset.mem_univ _⟩
+          (fun j _ => hgatebound C.right (Or.inr rfl) j)
+      rw [← Finset.sum_mul] at h1
+      refine h1.trans_eq ?_
+      simp [Finset.sum_const, nsmul_eq_mul]
+    have hUbound : U.card < n.choose k := by
+      have hUle : U.card ≤ (∑ j, (BadL j).card) +
+          (∑ j, (BadR j).card) :=
+        (Finset.card_union_le _ _).trans
+          (Nat.add_le_add Finset.card_biUnion_le
+            Finset.card_biUnion_le)
+      have hmul : ((∑ j, (BadL j).card) +
+            (∑ j, (BadR j).card)) * (2 * h) <
+          n.choose k * (2 * h) := by
+        rw [Nat.add_mul]
+        have h := Nat.add_lt_add hsumL hsumR
+        refine h.trans_eq ?_
+        ring
+      have hlt : (∑ j, (BadL j).card) +
+            (∑ j, (BadR j).card) < n.choose k :=
+        Nat.lt_of_mul_lt_mul_right hmul
+      omega
+    have hcardpow : (Finset.powersetCard k
+        (Finset.univ : Finset (Fin n))).card = n.choose k := by
+      rw [Finset.card_powersetCard]
+      simp
+    have hex : ∃ I ∈ Finset.powersetCard k Finset.univ,
+        I ∉ U := by
+      by_contra hnone
+      push_neg at hnone
+      have hle := Finset.card_le_card hnone
+      rw [hcardpow] at hle
+      omega
+    obtain ⟨I, hImem, hInot⟩ := hex
+    have hkI : I.card = k := (Finset.mem_powersetCard.mp hImem).2
+    refine ⟨I, hkI, ?_⟩
+    intro D hD j hl
+    by_contra hbad
+    push_neg at hbad
+    apply hInot
+    rw [hUdef, Finset.mem_union]
+    rcases hD with rfl | rfl
+    · left
+      rw [Finset.mem_biUnion]
+      exact ⟨j, Finset.mem_univ j, by
+        rw [hBadLdef]
+        exact Finset.mem_filter.mpr ⟨hImem, hl, hbad⟩⟩
+    · right
+      rw [Finset.mem_biUnion]
+      exact ⟨j, Finset.mem_univ j, by
+        rw [hBadRdef]
+        exact Finset.mem_filter.mpr ⟨hImem, hl, hbad⟩⟩
+
+theorem badSpecs_fraction_split {n h : Nat}
+    (C : XorThrThr2 n h) {k B W0 m0 S : Nat} {ε : ℝ}
+    (𝒥 : Finset (Finset (Fin n)))
+    (h𝒥sub : 𝒥 ⊆ Finset.powersetCard k Finset.univ)
+    (h𝒥ne : 𝒥.Nonempty) (hk0 : 0 < k) (hkn : k ≤ n)
+    (hsize : 2 * h ≤ S)
+    (hW : ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+      ∀ j, BoundedWeight W0 (D.hidden j))
+    (hsupp : ∀ I' ∈ 𝒥, ∀ (D : ThrThr2 n h),
+      D = C.left ∨ D = C.right →
+      ∀ j, LargeSupport ε (D.hidden j) →
+        m0 ≤ (suppOutside (D.hidden j) I').card) :
+    ∃ I : Finset (Fin n), I.card = k ∧
+      ((badSpecs C I B).card : ℝ) / (2 : ℝ) ^ (n - k) ≤
+        (((k * W0 : ℕ) : ℝ) / ((B : ℝ) + 1)) *
+          ((((Finset.univ.filter (fun j => ¬ LargeSupport ε (C.left.hidden j))).card +
+          (Finset.univ.filter (fun j => ¬ LargeSupport ε (C.right.hidden j))).card : ℕ) : ℝ) + (((Finset.univ.filter (fun j => LargeSupport ε (C.left.hidden j))).card +
+          (Finset.univ.filter (fun j => LargeSupport ε (C.right.hidden j))).card : ℕ) : ℝ) / Real.sqrt ((m0 : ℝ) + 1)) := by
+  obtain ⟨I, hI𝒥, hineq⟩ :=
+    exists_good_partition_fiber_supp C (B := B) 𝒥 h𝒥sub h𝒥ne
+  have hkI : I.card = k :=
+    (Finset.mem_powersetCard.mp (h𝒥sub hI𝒥)).2
+  refine ⟨I, hkI, ?_⟩
+  have hterm : ∀ (I' : Finset (Fin n)) (g : ThrGate n),
+      I'.card = k → BoundedWeight W0 g →
+      (LargeSupport ε g → m0 ≤ (suppOutside g I').card) →
+      (((I'.card * W0) *
+        (2 ^ (zerosOutside g I').card *
+          ((suppOutside g I').card.choose
+            ((suppOutside g I').card / 2))) : ℕ) : ℝ) ≤
+        ((k * W0 : ℕ) : ℝ) * (2 : ℝ) ^ (n - k) *
+          (if LargeSupport ε g then
+            (Real.sqrt ((m0 : ℝ) + 1))⁻¹ else 1) := by
+    intro I' g hkI' hgW hlarge
+    by_cases hl : LargeSupport ε g
+    · have hm' := hlarge hl
+      rw [if_pos hl]
+      have hsqNat : (((I'.card * W0) *
+            (2 ^ (zerosOutside g I').card *
+              ((suppOutside g I').card.choose
+                ((suppOutside g I').card / 2)))) ^ 2) * (m0 + 1) ≤
+          ((k * W0) * (2 ^ (n - k))) ^ 2 := by
+        have hfibsq : ((2 ^ (zerosOutside g I').card *
+              ((suppOutside g I').card.choose
+                ((suppOutside g I').card / 2))) ^ 2) * (m0 + 1) ≤
+            (2 ^ (n - k)) ^ 2 := by
+          refine (Nat.mul_le_mul_left _
+            (Nat.add_le_add_right hm' 1)).trans ?_
+          calc ((2 ^ (zerosOutside g I').card *
+                ((suppOutside g I').card.choose
+                  ((suppOutside g I').card / 2))) ^ 2) *
+                ((suppOutside g I').card + 1)
+              = (2 ^ (zerosOutside g I').card) ^ 2 *
+                  (((suppOutside g I').card.choose
+                    ((suppOutside g I').card / 2)) ^ 2 *
+                    ((suppOutside g I').card + 1)) := by ring
+            _ ≤ (2 ^ (zerosOutside g I').card) ^ 2 *
+                  4 ^ ((suppOutside g I').card) :=
+                Nat.mul_le_mul_left _ (choose_sq_mul_succ_le _)
+            _ = (2 ^ (n - k)) ^ 2 := by
+                have hcard := supp_add_zeros_card g I'
+                rw [hkI'] at hcard
+                have h1 : (2 ^ (zerosOutside g I').card) ^ 2 *
+                    4 ^ ((suppOutside g I').card) =
+                    4 ^ ((zerosOutside g I').card +
+                      (suppOutside g I').card) := by
+                  rw [← pow_mul, show (4 : ℕ) = 2 ^ 2 from by
+                    norm_num, ← pow_mul, ← pow_add, ← pow_mul]
+                  congr 1
+                  ring
+                rw [h1, show (zerosOutside g I').card +
+                  (suppOutside g I').card = n - k by omega,
+                  show (4 : ℕ) = 2 ^ 2 from by norm_num, ← pow_mul,
+                  ← pow_mul]
+                congr 1
+                ring
+        calc (((I'.card * W0) *
+              (2 ^ (zerosOutside g I').card *
+                ((suppOutside g I').card.choose
+                  ((suppOutside g I').card / 2)))) ^ 2) * (m0 + 1)
+            = ((I'.card * W0) ^ 2) *
+                (((2 ^ (zerosOutside g I').card *
+                  ((suppOutside g I').card.choose
+                    ((suppOutside g I').card / 2))) ^ 2) *
+                  (m0 + 1)) := by ring
+          _ ≤ ((I'.card * W0) ^ 2) * (2 ^ (n - k)) ^ 2 :=
+              Nat.mul_le_mul_left _ hfibsq
+          _ = ((k * W0) * (2 ^ (n - k))) ^ 2 := by
+              rw [hkI']; ring
+      have hcast : ((((I'.card * W0) *
+            (2 ^ (zerosOutside g I').card *
+              ((suppOutside g I').card.choose
+                ((suppOutside g I').card / 2))) : ℕ) : ℝ)) ^ 2 *
+          ((m0 : ℝ) + 1) ≤
+          (((k * W0) * (2 ^ (n - k)) : ℕ) : ℝ) ^ 2 := by
+        exact_mod_cast hsqNat
+      have htermnn : (0 : ℝ) ≤ (((I'.card * W0) *
+          (2 ^ (zerosOutside g I').card *
+            ((suppOutside g I').card.choose
+              ((suppOutside g I').card / 2))) : ℕ) : ℝ) := by
+        positivity
+      have hsq2 : ((((I'.card * W0) *
+            (2 ^ (zerosOutside g I').card *
+              ((suppOutside g I').card.choose
+                ((suppOutside g I').card / 2))) : ℕ) : ℝ) *
+          Real.sqrt ((m0 : ℝ) + 1)) ^ 2 ≤
+          (((k * W0 : ℕ) : ℝ) * (2 : ℝ) ^ (n - k)) ^ 2 := by
+        calc ((((I'.card * W0) *
+                (2 ^ (zerosOutside g I').card *
+                  ((suppOutside g I').card.choose
+                    ((suppOutside g I').card / 2))) : ℕ) : ℝ) *
+              Real.sqrt ((m0 : ℝ) + 1)) ^ 2
+            = ((((I'.card * W0) *
+                (2 ^ (zerosOutside g I').card *
+                  ((suppOutside g I').card.choose
+                    ((suppOutside g I').card / 2))) : ℕ) : ℝ)) ^ 2 *
+                ((m0 : ℝ) + 1) := by
+              rw [mul_pow, Real.sq_sqrt (by positivity)]
+          _ ≤ ((((k * W0) * (2 ^ (n - k)) : ℕ) : ℝ)) ^ 2 := hcast
+          _ = (((k * W0 : ℕ) : ℝ) * (2 : ℝ) ^ (n - k)) ^ 2 := by
+              push_cast; ring
+      have habs := abs_le_of_sq_le_sq hsq2
+        (show (0 : ℝ) ≤ ((k * W0 : ℕ) : ℝ) * (2 : ℝ) ^ (n - k) by
+          positivity)
+      rw [abs_of_nonneg (mul_nonneg htermnn (Real.sqrt_nonneg _))]
+        at habs
+      have hle := (le_div_iff₀ (Real.sqrt_pos.mpr
+          (show (0 : ℝ) < (m0 : ℝ) + 1 by positivity))).mpr habs
+      exact hle.trans_eq (div_eq_mul_inv _ _)
+    · rw [if_neg hl, mul_one]
+      have hNat : ((I'.card * W0) *
+            (2 ^ (zerosOutside g I').card *
+              ((suppOutside g I').card.choose
+                ((suppOutside g I').card / 2))) : ℕ) ≤
+          (k * W0) * 2 ^ (n - k) := by
+        rw [hkI']
+        calc (k * W0) * (2 ^ (zerosOutside g I').card *
+              ((suppOutside g I').card.choose
+                ((suppOutside g I').card / 2)))
+            ≤ (k * W0) * (2 ^ (zerosOutside g I').card *
+                2 ^ (suppOutside g I').card) :=
+              Nat.mul_le_mul_left _
+                (Nat.mul_le_mul_left _
+                  (Nat.choose_le_two_pow _ _))
+          _ = (k * W0) * 2 ^ (n - k) := by
+              rw [← pow_add]
+              congr 1
+              congr 1
+              have hcard := supp_add_zeros_card g I'
+              omega
+      exact_mod_cast hNat
+  have hsumif : ∀ (D : ThrThr2 n h),
+      (∑ j : Fin h, (if LargeSupport ε (D.hidden j) then
+          (Real.sqrt ((m0 : ℝ) + 1))⁻¹ else (1 : ℝ))) =
+        (((Finset.univ.filter (fun j =>
+            ¬ LargeSupport ε (D.hidden j))).card : ℕ) : ℝ) +
+          (((Finset.univ.filter (fun j =>
+            LargeSupport ε (D.hidden j))).card : ℕ) : ℝ) *
+            (Real.sqrt ((m0 : ℝ) + 1))⁻¹ := by
+    intro D
+    rw [← Finset.sum_filter_add_sum_filter_not Finset.univ
+      (fun j => LargeSupport ε (D.hidden j))
+      (fun j => if LargeSupport ε (D.hidden j) then
+        (Real.sqrt ((m0 : ℝ) + 1))⁻¹ else (1 : ℝ))]
+    rw [Finset.sum_congr rfl (g := fun _ => (1 : ℝ))
+      (fun j hj => if_neg (Finset.mem_filter.mp hj).2),
+      Finset.sum_congr rfl (g := fun _ =>
+        (Real.sqrt ((m0 : ℝ) + 1))⁻¹)
+      (fun j hj => if_pos (Finset.mem_filter.mp hj).2)]
+    simp only [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
+    ring
+  have hsumR : (((badSpecs C I B).card * (B + 1) *
+        𝒥.card : ℕ) : ℝ) ≤
+      (𝒥.card : ℝ) * (((k * W0 : ℕ) : ℝ) * (2 : ℝ) ^ (n - k)) *
+        ((((Finset.univ.filter (fun j => ¬ LargeSupport ε (C.left.hidden j))).card +
+          (Finset.univ.filter (fun j => ¬ LargeSupport ε (C.right.hidden j))).card : ℕ) : ℝ) + (((Finset.univ.filter (fun j => LargeSupport ε (C.left.hidden j))).card +
+          (Finset.univ.filter (fun j => LargeSupport ε (C.right.hidden j))).card : ℕ) : ℝ) * (Real.sqrt ((m0 : ℝ) + 1))⁻¹) := by
+    have hcast : (((badSpecs C I B).card * (B + 1) *
+          𝒥.card : ℕ) : ℝ) ≤
+        Nat.cast (∑ I' ∈ 𝒥,
+          ((∑ j, absWeightIn (C.left.hidden j) I' *
+            FmaxSpec (C.left.hidden j) I') +
+          (∑ j, absWeightIn (C.right.hidden j) I' *
+            FmaxSpec (C.right.hidden j) I'))) := by
+      exact_mod_cast hineq
+    refine hcast.trans ?_
+    rw [Nat.cast_sum]
+    refine (Finset.sum_le_sum (g := fun _I' : Finset (Fin n) =>
+      (((k * W0 : ℕ) : ℝ) * (2 : ℝ) ^ (n - k)) *
+        ((((Finset.univ.filter (fun j => ¬ LargeSupport ε (C.left.hidden j))).card +
+          (Finset.univ.filter (fun j => ¬ LargeSupport ε (C.right.hidden j))).card : ℕ) : ℝ) + (((Finset.univ.filter (fun j => LargeSupport ε (C.left.hidden j))).card +
+          (Finset.univ.filter (fun j => LargeSupport ε (C.right.hidden j))).card : ℕ) : ℝ) *
+          (Real.sqrt ((m0 : ℝ) + 1))⁻¹)) (fun I' hI' => ?_)).trans_eq ?_
+    · have hkI' : I'.card = k :=
+        (Finset.mem_powersetCard.mp (h𝒥sub hI')).2
+      rw [Nat.cast_add, Nat.cast_sum, Nat.cast_sum]
+      have hLbound : (∑ j, (((absWeightIn (C.left.hidden j) I' *
+              FmaxSpec (C.left.hidden j) I') : ℕ) : ℝ)) ≤
+          ∑ j : Fin h, ((k * W0 : ℕ) : ℝ) * (2 : ℝ) ^ (n - k) *
+            (if LargeSupport ε (C.left.hidden j) then
+              (Real.sqrt ((m0 : ℝ) + 1))⁻¹ else 1) := by
+        apply Finset.sum_le_sum
+        intro j _
+        have hle1 : (((absWeightIn (C.left.hidden j) I' *
+              FmaxSpec (C.left.hidden j) I') : ℕ) : ℝ) ≤
+            (((I'.card * W0) *
+              (2 ^ (zerosOutside (C.left.hidden j) I').card *
+                ((suppOutside (C.left.hidden j) I').card.choose
+                  ((suppOutside (C.left.hidden j) I').card / 2))) : ℕ) : ℝ) := by
+          exact_mod_cast absWeightIn_mul_FmaxSpec_le _
+            (hW C.left (Or.inl rfl) j) I'
+        refine hle1.trans ?_
+        have hh := hterm I' _ hkI' (hW C.left (Or.inl rfl) j)
+          (fun hl => hsupp I' hI' C.left (Or.inl rfl) j hl)
+        push_cast at hh ⊢
+        exact hh
+      have hRbound : (∑ j, (((absWeightIn (C.right.hidden j) I' *
+              FmaxSpec (C.right.hidden j) I') : ℕ) : ℝ)) ≤
+          ∑ j : Fin h, ((k * W0 : ℕ) : ℝ) * (2 : ℝ) ^ (n - k) *
+            (if LargeSupport ε (C.right.hidden j) then
+              (Real.sqrt ((m0 : ℝ) + 1))⁻¹ else 1) := by
+        apply Finset.sum_le_sum
+        intro j _
+        have hle1 : (((absWeightIn (C.right.hidden j) I' *
+              FmaxSpec (C.right.hidden j) I') : ℕ) : ℝ) ≤
+            (((I'.card * W0) *
+              (2 ^ (zerosOutside (C.right.hidden j) I').card *
+                ((suppOutside (C.right.hidden j) I').card.choose
+                  ((suppOutside (C.right.hidden j) I').card / 2))) : ℕ) : ℝ) := by
+          exact_mod_cast absWeightIn_mul_FmaxSpec_le _
+            (hW C.right (Or.inr rfl) j) I'
+        refine hle1.trans ?_
+        have hh := hterm I' _ hkI' (hW C.right (Or.inr rfl) j)
+          (fun hl => hsupp I' hI' C.right (Or.inr rfl) j hl)
+        push_cast at hh ⊢
+        exact hh
+      have hsum2 : (∑ j, (((absWeightIn (C.left.hidden j) I' *
+              FmaxSpec (C.left.hidden j) I') : ℕ) : ℝ)) +
+            (∑ j, (((absWeightIn (C.right.hidden j) I' *
+              FmaxSpec (C.right.hidden j) I') : ℕ) : ℝ)) ≤
+          (∑ j : Fin h, ((k * W0 : ℕ) : ℝ) * (2 : ℝ) ^ (n - k) *
+            (if LargeSupport ε (C.left.hidden j) then
+              (Real.sqrt ((m0 : ℝ) + 1))⁻¹ else 1)) +
+          (∑ j : Fin h, ((k * W0 : ℕ) : ℝ) * (2 : ℝ) ^ (n - k) *
+            (if LargeSupport ε (C.right.hidden j) then
+              (Real.sqrt ((m0 : ℝ) + 1))⁻¹ else 1)) :=
+        add_le_add hLbound hRbound
+      refine hsum2.trans_eq ?_
+      rw [← Finset.mul_sum, ← Finset.mul_sum,
+        hsumif C.left, hsumif C.right]
+      push_cast
+      ring
+    · simp only [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
+      ring
+  have hJpos : (0 : ℝ) < (𝒥.card : ℝ) := by
+    exact_mod_cast Finset.card_pos.mpr h𝒥ne
+  have hCnk : ((n.choose k : ℕ) : ℝ) ≠ 0 := by
+    exact_mod_cast (Nat.choose_pos hkn).ne'
+  have hB1 : ((B : ℝ) + 1) ≠ 0 := by positivity
+  have h2pow : (2 : ℝ) ^ (n - k) ≠ 0 := pow_ne_zero _ (by norm_num)
+  have hsqrtne : Real.sqrt ((m0 : ℝ) + 1) ≠ 0 :=
+    Real.sqrt_ne_zero'.mpr (by positivity)
+  have hJne : (𝒥.card : ℝ) ≠ 0 := ne_of_gt hJpos
+  have hsumR' : ((badSpecs C I B).card : ℝ) * ((B : ℝ) + 1) *
+        (𝒥.card : ℝ) ≤
+      (𝒥.card : ℝ) * (((k * W0 : ℕ) : ℝ) * (2 : ℝ) ^ (n - k)) *
+        ((((Finset.univ.filter (fun j => ¬ LargeSupport ε (C.left.hidden j))).card +
+          (Finset.univ.filter (fun j => ¬ LargeSupport ε (C.right.hidden j))).card : ℕ) : ℝ) + (((Finset.univ.filter (fun j => LargeSupport ε (C.left.hidden j))).card +
+          (Finset.univ.filter (fun j => LargeSupport ε (C.right.hidden j))).card : ℕ) : ℝ) * (Real.sqrt ((m0 : ℝ) + 1))⁻¹) := by
+    push_cast at hsumR ⊢
+    exact hsumR
+  calc ((badSpecs C I B).card : ℝ) / (2 : ℝ) ^ (n - k)
+      = (((badSpecs C I B).card : ℝ) * ((B : ℝ) + 1) *
+          (𝒥.card : ℝ)) /
+          (((B : ℝ) + 1) * (𝒥.card : ℝ) * (2 : ℝ) ^ (n - k)) := by
+        field_simp
+    _ ≤ (((𝒥.card : ℝ) * (((k * W0 : ℕ) : ℝ) *
+            (2 : ℝ) ^ (n - k)) *
+          ((((Finset.univ.filter (fun j => ¬ LargeSupport ε (C.left.hidden j))).card +
+          (Finset.univ.filter (fun j => ¬ LargeSupport ε (C.right.hidden j))).card : ℕ) : ℝ) + (((Finset.univ.filter (fun j => LargeSupport ε (C.left.hidden j))).card +
+          (Finset.univ.filter (fun j => LargeSupport ε (C.right.hidden j))).card : ℕ) : ℝ) * (Real.sqrt ((m0 : ℝ) + 1))⁻¹))) /
+          (((B : ℝ) + 1) * (𝒥.card : ℝ) * (2 : ℝ) ^ (n - k)) :=
+        div_le_div_of_nonneg_right hsumR' (by positivity)
+    _ = (((k * W0 : ℕ) : ℝ) / ((B : ℝ) + 1)) *
+          ((((Finset.univ.filter (fun j => ¬ LargeSupport ε (C.left.hidden j))).card +
+          (Finset.univ.filter (fun j => ¬ LargeSupport ε (C.right.hidden j))).card : ℕ) : ℝ) + (((Finset.univ.filter (fun j => LargeSupport ε (C.left.hidden j))).card +
+          (Finset.univ.filter (fun j => LargeSupport ε (C.right.hidden j))).card : ℕ) : ℝ) / Real.sqrt ((m0 : ℝ) + 1)) := by
+        field_simp
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -8424,6 +8912,8 @@ theorem eventually_choice_family3_degree {ε : ℝ}
 #print axioms degreeBound_restrictPoly_le
 #print axioms choiceFamily3_degree
 #print axioms eventually_choice_family3_degree
+#print axioms exists_partition_support_ge_hyper_large
+#print axioms badSpecs_fraction_split
 #print axioms sq_tendsto_zero_of_relations
 #print axioms paper_num_bound
 #print axioms paper_den_bound
