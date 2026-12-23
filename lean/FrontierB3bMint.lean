@@ -9037,6 +9037,258 @@ theorem choiceFamily3_good_count {n h : Nat}
     Finset.card_range _
   omega
 
+/-! ## Stage 40 (mint_15): small-gate averaged fraction
+
+Refinement of mint_14's small term: `absWeightIn`
+is supported on `suppAll g ∩ I`, not all of `I`
+(`absWeightIn_le_inter`). Averaging over
+`𝒥 = powersetCard k univ` (mint_10 double count
+`∑_I |supp∩I| = s·C(n-1,k-1)`), the per-gate averaged
+fiber term gains the factor `s_g·k/n`:
+`badSpecs_fraction_small_avg` DISCHARGED for
+all-small circuits (every gate `s_g ≤ Smax`):
+fraction `≤ (2h·Smax·k·W0)/(n·(B+1))`.
+
+Paper verdict (exact exponent computation): at
+`Smax ~ n/2` (largest small gates, just below margin)
+the bound is `~ n^{1/2-2ε/5} ≫ 1` — saturates, does
+not close. At `Smax = O(1)` (e.g. 2-var gates) it is
+`n^{-1/2-2ε/5} → 0` — closes. Threshold:
+`Smax = o(n·(B+1)/((2h)·k·W0)) = o(n^{1/2+2ε/5})`
+at paper sequences. So membership discharge is
+complete exactly for small gates below that threshold;
+gates in `[n^{1/2+2ε/5}, suppMinSeq+2k]` remain the
+saturating term (mint_14 split bound applies there). -/
+
+/-- DISCHARGED: `absWeightIn` is supported on
+`suppAll g ∩ I`. -/
+theorem absWeightIn_le_inter {n : Nat} (g : ThrGate n)
+    {W0 : Nat} (hW : BoundedWeight W0 g) (I : Finset (Fin n)) :
+    absWeightIn g I ≤ ((suppAll g) ∩ I).card * W0 := by
+  have hsum : absWeightIn g I =
+      ∑ j ∈ I.filter (fun j => g.w j ≠ 0), (g.w j).natAbs := by
+    unfold absWeightIn
+    rw [Finset.sum_filter]
+    apply Finset.sum_congr rfl
+    intro j _
+    by_cases hj : g.w j ≠ 0
+    · rw [if_pos hj]
+    · have hj0 : g.w j = 0 := by simpa using hj
+      rw [if_neg hj, hj0]
+      simp
+  rw [hsum]
+  refine (Finset.sum_le_card_nsmul _ _ W0
+    (fun j _ => hW j)).trans_eq ?_
+  simp only [nsmul_eq_mul, Nat.cast_id]
+  congr 1
+  congr 1
+  ext j
+  simp only [suppAll, Finset.mem_filter, Finset.mem_inter,
+    Finset.mem_univ, true_and]
+  exact ⟨fun h => ⟨h.2, h.1⟩, fun h => ⟨h.2, h.1⟩⟩
+
+/-- DISCHARGED (refined EO bound): fiber term with
+`|suppAll g ∩ I|` in place of `|I|`. -/
+theorem absWeightIn_mul_FmaxSpec_le_inter {n : Nat}
+    (g : ThrGate n) {W0 : Nat} (hW : BoundedWeight W0 g)
+    (I : Finset (Fin n)) :
+    absWeightIn g I * FmaxSpec g I ≤
+      (((suppAll g) ∩ I).card * W0) *
+        (2 ^ (zerosOutside g I).card *
+          ((suppOutside g I).card.choose
+            ((suppOutside g I).card / 2))) := by
+  have h2 : FmaxSpec g I ≤
+      2 ^ (zerosOutside g I).card *
+        ((suppOutside g I).card.choose
+          ((suppOutside g I).card / 2)) := by
+    rw [FmaxSpec_eq_FmaxSpecAbs]
+    exact FmaxSpecAbs_le g I
+  exact Nat.mul_le_mul (absWeightIn_le_inter g hW I) h2
+
+/-- DISCHARGED (averaged small-gate fiber sum, Nat
+product form): `(∑_I absWeightIn·FmaxSpec)·n ≤
+|suppAll g|·k·W0·2^{n-k}·C(n,k)`. -/
+theorem sum_absWeightIn_mul_FmaxSpec_mul_le {n : Nat}
+    (g : ThrGate n) {W0 k : Nat} (hW : BoundedWeight W0 g)
+    (hk0 : 0 < k) (hkn : k ≤ n) :
+    (∑ I' ∈ Finset.powersetCard k Finset.univ,
+      absWeightIn g I' * FmaxSpec g I') * n ≤
+      (suppAll g).card * k * W0 * 2 ^ (n - k) * n.choose k := by
+  have hid : n * ((n - 1).choose (k - 1)) =
+      k * n.choose k := by
+    have h := Nat.choose_mul (show 1 ≤ k from hk0)
+      (n := n) (k := k) (s := 1)
+    simp only [Nat.choose_one_right] at h
+    calc n * ((n - 1).choose (k - 1)) = n.choose k * k := h.symm
+      _ = k * n.choose k := mul_comm _ _
+  have hpow : ∀ I' : Finset (Fin n),
+      2 ^ (zerosOutside g I').card *
+          ((suppOutside g I').card.choose
+            ((suppOutside g I').card / 2)) ≤
+        2 ^ (n - I'.card) := by
+    intro I'
+    calc 2 ^ (zerosOutside g I').card *
+          ((suppOutside g I').card.choose
+            ((suppOutside g I').card / 2))
+        ≤ 2 ^ (zerosOutside g I').card *
+            2 ^ (suppOutside g I').card :=
+          Nat.mul_le_mul_left _ (Nat.choose_le_two_pow _ _)
+      _ = 2 ^ (n - I'.card) := by
+          rw [← pow_add]
+          congr 1
+          have hcard := supp_add_zeros_card g I'
+          omega
+  calc (∑ I' ∈ Finset.powersetCard k Finset.univ,
+        absWeightIn g I' * FmaxSpec g I') * n
+      ≤ (∑ I' ∈ Finset.powersetCard k Finset.univ,
+          (((suppAll g) ∩ I').card * W0) * 2 ^ (n - k)) * n := by
+        apply Nat.mul_le_mul _ (Nat.le_refl n)
+        apply Finset.sum_le_sum
+        intro I' hI'
+        have hkI' : I'.card = k :=
+          (Finset.mem_powersetCard.mp hI').2
+        refine (absWeightIn_mul_FmaxSpec_le_inter g hW I').trans ?_
+        rw [← hkI']
+        exact Nat.mul_le_mul_left _ (hpow I')
+    _ = ((suppAll g).card * ((n - 1).choose (k - 1))) *
+          (W0 * 2 ^ (n - k)) * n := by
+        rw [Finset.sum_mul]
+        rw [Finset.sum_congr rfl (g := fun I' =>
+          (((suppAll g) ∩ I').card * (W0 * 2 ^ (n - k))) * n)
+          (fun I' _ => by ring)]
+        rw [← Finset.sum_mul, ← Finset.sum_mul,
+          sum_card_inter_powersetCard (suppAll g) hk0]
+    _ = (suppAll g).card * (n * ((n - 1).choose (k - 1))) *
+          (W0 * 2 ^ (n - k)) := by ring
+    _ = (suppAll g).card * k * W0 * 2 ^ (n - k) *
+          n.choose k := by
+        rw [hid]
+        ring
+
+/-- DISCHARGED (all-small fraction, averaged):
+for circuits whose gates all have support
+`≤ Smax`, some `k`-partition has bad-spec fraction
+`≤ (2h·Smax·k·W0)/(n·(B+1))`. -/
+theorem badSpecs_fraction_small_avg {n h : Nat}
+    (C : XorThrThr2 n h) {k B W0 Smax : Nat}
+    (hk0 : 0 < k) (hkn : k ≤ n)
+    (hW : ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+      ∀ j, BoundedWeight W0 (D.hidden j))
+    (hSmax : ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+      ∀ j, (suppAll (D.hidden j)).card ≤ Smax) :
+    ∃ I : Finset (Fin n), I.card = k ∧
+      ((badSpecs C I B).card : ℝ) / (2 : ℝ) ^ (n - k) ≤
+        (((2 * h * Smax * k * W0 : ℕ)) : ℝ) /
+          ((n : ℝ) * ((B : ℝ) + 1)) := by
+  set 𝒥 := Finset.powersetCard k (Finset.univ : Finset (Fin n)) with h𝒥def
+  have h𝒥sub : 𝒥 ⊆ Finset.powersetCard k Finset.univ :=
+    Finset.Subset.refl _
+  have h𝒥ne : 𝒥.Nonempty := by
+    rw [← Finset.card_pos, h𝒥def, Finset.card_powersetCard]
+    simp only [Finset.card_univ, Fintype.card_fin]
+    exact Nat.choose_pos hkn
+  obtain ⟨I, hI𝒥, hineq⟩ :=
+    exists_good_partition_fiber_supp C 𝒥 h𝒥sub h𝒥ne
+  have hkI : I.card = k :=
+    (Finset.mem_powersetCard.mp hI𝒥).2
+  refine ⟨I, hkI, ?_⟩
+  have hcard𝒥 : 𝒥.card = n.choose k := by
+    rw [h𝒥def, Finset.card_powersetCard]
+    simp
+  have hperGate : ∀ (g : ThrGate n), BoundedWeight W0 g →
+      (suppAll g).card ≤ Smax →
+      (∑ I' ∈ 𝒥, absWeightIn g I' * FmaxSpec g I') * n ≤
+        Smax * k * W0 * 2 ^ (n - k) * n.choose k := by
+    intro g hgW hgS
+    refine (sum_absWeightIn_mul_FmaxSpec_mul_le g hgW
+      hk0 hkn).trans ?_
+    exact Nat.mul_le_mul
+      (Nat.mul_le_mul
+        (Nat.mul_le_mul
+          (Nat.mul_le_mul hgS (Nat.le_refl _)) (Nat.le_refl _))
+        (Nat.le_refl _))
+      (Nat.le_refl _)
+  have hNatBound : (∑ I' ∈ 𝒥,
+        ((∑ j, absWeightIn (C.left.hidden j) I' *
+            FmaxSpec (C.left.hidden j) I') +
+          (∑ j, absWeightIn (C.right.hidden j) I' *
+            FmaxSpec (C.right.hidden j) I'))) * n ≤
+      2 * h * Smax * k * W0 * 2 ^ (n - k) * n.choose k := by
+    rw [Finset.sum_add_distrib,
+      Finset.sum_comm (f := fun I' j =>
+        absWeightIn (C.left.hidden j) I' *
+          FmaxSpec (C.left.hidden j) I'),
+      Finset.sum_comm (f := fun I' j =>
+        absWeightIn (C.right.hidden j) I' *
+          FmaxSpec (C.right.hidden j) I'),
+      add_mul]
+    have hL : (∑ j, ∑ I' ∈ 𝒥, absWeightIn (C.left.hidden j) I' *
+          FmaxSpec (C.left.hidden j) I') * n ≤
+        h * (Smax * k * W0 * 2 ^ (n - k) * n.choose k) := by
+      rw [Finset.sum_mul]
+      refine (Finset.sum_le_sum (fun j _ =>
+        hperGate _ (hW C.left (Or.inl rfl) j)
+          (hSmax C.left (Or.inl rfl) j))).trans_eq ?_
+      simp only [Finset.sum_const, Finset.card_univ,
+        Fintype.card_fin, nsmul_eq_mul, Nat.cast_id]
+    have hR : (∑ j, ∑ I' ∈ 𝒥, absWeightIn (C.right.hidden j) I' *
+          FmaxSpec (C.right.hidden j) I') * n ≤
+        h * (Smax * k * W0 * 2 ^ (n - k) * n.choose k) := by
+      rw [Finset.sum_mul]
+      refine (Finset.sum_le_sum (fun j _ =>
+        hperGate _ (hW C.right (Or.inr rfl) j)
+          (hSmax C.right (Or.inr rfl) j))).trans_eq ?_
+      simp only [Finset.sum_const, Finset.card_univ,
+        Fintype.card_fin, nsmul_eq_mul, Nat.cast_id]
+    refine (Nat.add_le_add hL hR).trans_eq ?_
+    ring
+  have hn0 : (0 : ℝ) < (n : ℝ) := by
+    have h1 : 0 < n := lt_of_lt_of_le hk0 hkn
+    exact_mod_cast h1
+  have hCnkpos : (0 : ℝ) < (n.choose k : ℝ) := by
+    exact_mod_cast Nat.choose_pos hkn
+  have hineqR : ((badSpecs C I B).card : ℝ) * ((B : ℝ) + 1) *
+        (n.choose k : ℝ) ≤
+      (((2 * h * Smax * k * W0 * 2 ^ (n - k) * n.choose k : ℕ) : ℝ) /
+        (n : ℝ)) := by
+    have h1 : ((badSpecs C I B).card : ℝ) * ((B : ℝ) + 1) *
+          (n.choose k : ℝ) ≤
+        ((∑ I' ∈ 𝒥, ((∑ j, absWeightIn (C.left.hidden j) I' *
+            FmaxSpec (C.left.hidden j) I') +
+            (∑ j, absWeightIn (C.right.hidden j) I' *
+              FmaxSpec (C.right.hidden j) I'))) : ℝ) := by
+      rw [← hcard𝒥]
+      exact_mod_cast hineq
+    refine h1.trans ?_
+    rw [le_div_iff₀ hn0]
+    have h2 : (((∑ I' ∈ 𝒥, ((∑ j, absWeightIn (C.left.hidden j) I' *
+            FmaxSpec (C.left.hidden j) I') +
+            (∑ j, absWeightIn (C.right.hidden j) I' *
+              FmaxSpec (C.right.hidden j) I'))) * n : ℕ) : ℝ) ≤
+        ((2 * h * Smax * k * W0 * 2 ^ (n - k) * n.choose k : ℕ) : ℝ) := by
+      exact_mod_cast hNatBound
+    push_cast at h2 ⊢
+    linarith [h2]
+  have hB1 : ((B : ℝ) + 1) ≠ 0 := by positivity
+  have h2pow : (2 : ℝ) ^ (n - k) ≠ 0 := pow_ne_zero _ (by norm_num)
+  have hCnkne : (n.choose k : ℝ) ≠ 0 := ne_of_gt hCnkpos
+  have hnne : (n : ℝ) ≠ 0 := ne_of_gt hn0
+  calc ((badSpecs C I B).card : ℝ) / (2 : ℝ) ^ (n - k)
+      = (((badSpecs C I B).card : ℝ) * ((B : ℝ) + 1) *
+          (n.choose k : ℝ)) /
+          (((B : ℝ) + 1) * (n.choose k : ℝ) * (2 : ℝ) ^ (n - k)) := by
+        field_simp
+    _ ≤ ((((2 * h * Smax * k * W0 * 2 ^ (n - k) *
+            n.choose k : ℕ) : ℝ) / (n : ℝ)) /
+          (((B : ℝ) + 1) * (n.choose k : ℝ) *
+            (2 : ℝ) ^ (n - k))) :=
+        div_le_div_of_nonneg_right hineqR (by positivity)
+    _ = (((2 * h * Smax * k * W0 : ℕ)) : ℝ) /
+          ((n : ℝ) * ((B : ℝ) + 1)) := by
+        field_simp
+        push_cast
+        ring
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -9128,6 +9380,10 @@ theorem choiceFamily3_good_count {n h : Nat}
 #print axioms greedyCrude_eq_mul_runtimeRel
 #print axioms choiceFamily3_correct_of_live
 #print axioms choiceFamily3_good_count
+#print axioms absWeightIn_le_inter
+#print axioms absWeightIn_mul_FmaxSpec_le_inter
+#print axioms sum_absWeightIn_mul_FmaxSpec_mul_le
+#print axioms badSpecs_fraction_small_avg
 #print axioms sq_tendsto_zero_of_relations
 #print axioms paper_num_bound
 #print axioms paper_den_bound
