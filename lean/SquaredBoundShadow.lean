@@ -16680,4 +16680,190 @@ theorem pair_hit_bound_compOuter_twoSided {o1 o2 i1 i2 : Nat}
 
 #print axioms pair_hit_bound_compOuter_twoSided
 
+/-! ## Weakened queried inequality + boundary-only hits (sqbound_40 S1)
+
+PHASE 2 fill-in. `twoSidedPoint_ineq_at'`: the queried
+interior inequality needs only `hsnd0`
+(`(u++[false]) ∉ V`, for remaining depth `1`) and
+`hsnd2` (no `V`-path extending `u++[false,true]`, via
+the fst-grandchild forcing argument) — not full `hsnd`
+(no extensions of `u++[false]`): at remaining depth
+`>= 2`, `S = 0` forces the fst-grandchild `0`, whose
+zero-forcing paths all extend `[false,true]`.
+`prefixB x r := r.take x.length = x` (decidable finite
+prefix check); `forall_append_not_mem_iff_prefixB`:
+`∀ sfx, x ++ sfx ∉ V` iff `∀ r ∈ V, prefixB x r = false`
+— hV-style hypotheses are finite decidable checks on
+the (finite, computable) composed-coordinate lists.
+`compOuter_boundary_only_hits`: kernel family
+(outer `comp (comp left succ) right`-shape:
+`comp (comp .left .succ) .right`, `a = 0`) where every
+hit is boundary-regime (`fst = snd` diagonal hits at
+`pair x x` exist for all `x`; no interior hit at any
+`t`) — `hhitint` is NOT dischargeable in general by
+choosing a doubly-interior hit. -/
+
+theorem twoSidedPoint_ineq_at' {o d : Nat} {V : List (List Bool)}
+    {lo : Nat} {u : List Bool} (hlen : u.length < d)
+    (hpre : ∀ r ∈ V, ∀ sfx, r ++ sfx ≠ u)
+    (hsnd0 : (u ++ [false]) ∉ V)
+    (hsnd2 : ∀ sfx, (u ++ [false, true]) ++ sfx ∉ V) :
+    pathVal (u ++ [true]) (twoSidedPoint o d V lo) + o
+      < pathVal (u ++ [false]) (twoSidedPoint o d V lo) := by
+  have hstrip : pathVal u (twoSidedPoint o d V lo)
+      = twoSidedPoint o (d - u.length) (stripPath V u)
+          (loAlong o d V lo u) :=
+    pathVal_twoSidedPoint_strip o d V lo u (by omega) hpre
+  obtain ⟨d', hd'⟩ : ∃ d', d - u.length = d' + 1 :=
+    ⟨d - u.length - 1, by omega⟩
+  have hnode : [] ∉ stripPath V u := by
+    rw [mem_stripPath]
+    intro hmem
+    exact hpre u hmem [] (by simp)
+  have hzsub : twoSidedPoint o (d - u.length) (stripPath V u)
+        (loAlong o d V lo u)
+      = Nat.pair
+        (twoSidedPoint o d' (stripB (stripPath V u) true)
+          (loAlong o d V lo u))
+        (twoSidedPoint o d' (stripB (stripPath V u) false)
+          (bndTS o d' (loAlong o d V lo u) + o + 1)) := by
+    rw [hd']
+    simp [twoSidedPoint, hnode]
+  have hfst : pathVal (u ++ [true]) (twoSidedPoint o d V lo)
+      = twoSidedPoint o d' (stripB (stripPath V u) true)
+          (loAlong o d V lo u) := by
+    rw [pathVal_append_gen u [true] (twoSidedPoint o d V lo), hstrip, hzsub]
+    simp [pathVal, Nat.unpair_pair]
+  have hsndv : pathVal (u ++ [false]) (twoSidedPoint o d V lo)
+      = twoSidedPoint o d' (stripB (stripPath V u) false)
+          (bndTS o d' (loAlong o d V lo u) + o + 1) := by
+    rw [pathVal_append_gen u [false] (twoSidedPoint o d V lo), hstrip, hzsub]
+    simp [pathVal, Nat.unpair_pair]
+  rw [hfst, hsndv]
+  have hFle := twoSidedPoint_le_bndTS o d' (stripB (stripPath V u) true)
+    (loAlong o d V lo u)
+  have hSge : bndTS o d' (loAlong o d V lo u) + o + 1
+        ≤ twoSidedPoint o d' (stripB (stripPath V u) false)
+            (bndTS o d' (loAlong o d V lo u) + o + 1)
+      ∨ twoSidedPoint o d' (stripB (stripPath V u) false)
+            (bndTS o d' (loAlong o d V lo u) + o + 1) = 0 :=
+    twoSidedPoint_ge_or_zero o d' _ _
+  cases hSge with
+  | inl hS =>
+    omega
+  | inr hS0 =>
+    exfalso
+    cases d' with
+    | zero =>
+      have hmem : [false] ∈ stripPath V u := by
+        have h1 : twoSidedPoint o 0 (stripB (stripPath V u) false)
+            (bndTS o 0 (loAlong o d V lo u) + o + 1) = 0 := hS0
+        by_cases h2 : [] ∈ stripB (stripPath V u) false
+        · exact mem_stripB.mp h2
+        · have h3 : bndTS o 0 (loAlong o d V lo u) + o + 1 = 0 := by
+            simpa [twoSidedPoint, h2] using h1
+          exact absurd h3 (by omega)
+      have hmem2 : (u ++ [false]) ∈ V := by
+        have h2 := (mem_stripPath V u [false]).mp hmem
+        simpa using h2
+      exact hsnd0 hmem2
+    | succ d'' =>
+      have hzS : Nat.pair
+          (twoSidedPoint o d'' (stripB (stripB (stripPath V u) false) true)
+            (bndTS o (d'' + 1) (loAlong o d V lo u) + o + 1))
+          (twoSidedPoint o d'' (stripB (stripB (stripPath V u) false) false)
+            (bndTS o d'' (bndTS o (d'' + 1) (loAlong o d V lo u) + o + 1)
+              + o + 1)) = 0 := by
+        have hnode2 : [] ∉ stripB (stripPath V u) false := by
+          rw [mem_stripB]
+          intro hmem
+          have h2 := (mem_stripPath V u [false]).mp hmem
+          exact hsnd0 (by simpa using h2)
+        have hze : twoSidedPoint o (d'' + 1) (stripB (stripPath V u) false)
+            (bndTS o (d'' + 1) (loAlong o d V lo u) + o + 1)
+          = Nat.pair
+            (twoSidedPoint o d'' (stripB (stripB (stripPath V u) false) true)
+              (bndTS o (d'' + 1) (loAlong o d V lo u) + o + 1))
+            (twoSidedPoint o d'' (stripB (stripB (stripPath V u) false) false)
+              (bndTS o d'' (bndTS o (d'' + 1) (loAlong o d V lo u) + o + 1)
+                + o + 1)) := by
+          simp [twoSidedPoint, hnode2]
+        rw [← hze]
+        exact hS0
+      obtain ⟨hF1, -⟩ := pair_eq_zero_iff.mp hzS
+      cases twoSidedPoint_eq_zero o d''
+          (stripB (stripB (stripPath V u) false) true)
+          (bndTS o (d'' + 1) (loAlong o d V lo u) + o + 1) hF1 with
+      | inl h0 =>
+        have : 0 < bndTS o (d'' + 1) (loAlong o d V lo u) + o + 1 := by omega
+        omega
+      | inr h =>
+        obtain ⟨r, hr, -⟩ := h
+        have hmem : (u ++ [false, true]) ++ r ∈ V := by
+          have h1 : (true :: r) ∈ stripB (stripPath V u) false :=
+            mem_stripB.mp hr
+          have h2 : (false :: true :: r) ∈ stripPath V u :=
+            mem_stripB.mp h1
+          have h3 := (mem_stripPath V u (false :: true :: r)).mp h2
+          simpa [List.append_assoc] using h3
+        exact hsnd2 r hmem
+
+def prefixB (x r : List Bool) : Bool :=
+  decide (r.take x.length = x)
+
+theorem forall_append_not_mem_iff_prefixB {V : List (List Bool)}
+    {x : List Bool} :
+    (∀ sfx, x ++ sfx ∉ V) ↔ ∀ r ∈ V, prefixB x r = false := by
+  constructor
+  · intro h r hr
+    by_contra hcon
+    have hpre : r.take x.length = x := by
+      have : prefixB x r = true := by
+        cases hb : prefixB x r with
+        | false => exact absurd hb hcon
+        | true => rfl
+      simpa [prefixB] using this
+    exact h (r.drop x.length) (by
+      have h2 : x ++ r.drop x.length = r := by
+        calc x ++ r.drop x.length
+            = r.take x.length ++ r.drop x.length := by rw [hpre]
+          _ = r := List.take_append_drop x.length r
+      rw [h2]
+      exact hr)
+  · intro h sfx hmem
+    have hpre : (x ++ sfx).take x.length = x := by
+      rw [List.take_left]
+    have := h (x ++ sfx) hmem
+    simp [prefixB, hpre] at this
+
+theorem compOuter_boundary_only_hits :
+    (∀ t : Nat,
+      eVal (.comp (.comp .left .succ) .right) (Nat.pair 0 t) = 0 →
+      ¬ ((eVal .right (Nat.pair 0 t)).unpair.1 + 1
+        < (eVal .right (Nat.pair 0 t)).unpair.2))
+    ∧ (∀ x : Nat,
+      eVal (.comp (.comp .left .succ) .right) (Nat.pair 0 (Nat.pair x x)) = 0) := by
+  constructor
+  · intro t ht
+    obtain ⟨x, y, rfl⟩ : ∃ x y, t = Nat.pair x y :=
+      ⟨t.unpair.1, t.unpair.2, (Nat.pair_unpair t).symm⟩
+    obtain ⟨y1, y2, rfl⟩ : ∃ y1 y2, y = Nat.pair y1 y2 :=
+      ⟨y.unpair.1, y.unpair.2, (Nat.pair_unpair y).symm⟩
+    simp only [eVal, Nat.unpair_pair] at ht ⊢
+    rcases pair_succ_cases y1 y2 with ⟨hreg, heq⟩ | ⟨hreg, heq⟩
+      | ⟨hreg, heq⟩ | ⟨hreg, heq⟩ <;>
+      rw [heq] at ht <;>
+      simp [Nat.unpair_pair] at ht <;>
+      omega
+  · intro x
+    have heq : Nat.pair x x + 1 = Nat.pair 0 (x + 1) := by
+      have h2 := Nat.pair_unpair (Nat.pair x x + 1)
+      rw [unpair_succ_diag] at h2
+      exact h2.symm
+    simp [eVal, Nat.unpair_pair, heq]
+
+#print axioms twoSidedPoint_ineq_at'
+#print axioms compOuter_boundary_only_hits
+#print axioms forall_append_not_mem_iff_prefixB
+
 end SquaredBoundShadow
