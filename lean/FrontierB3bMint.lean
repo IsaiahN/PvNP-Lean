@@ -4874,6 +4874,170 @@ theorem badSpecs_fraction_le_errBadFiber {n h : Nat}
           exact hsize
         exact_mod_cast h2
 
+/-! ## Stage 21 (mint_08): monomial count on BoundedWidth + composition
+
+`mons_card_le_of_boundedWidth` DISCHARGED: on
+`BoundedWidth b`, each transform poly gate has at most
+`(2b+1)·2^{4b}` monomials (constant in `n` for fixed `b`):
+monomials are subsets of the `4h ≤ 4b` one-hot variables of
+size `≤ 2b`, counted by `∑_{d≤2b} C(4b,d) ≤ (2b+1)·2^{4b}`.
+Hence `log2 M = O(b) ≪ k = n^{ε/10}` at paper parameters for
+fixed `b`. `symbolicOpCount_sub_le_of_boundedWidth`
+DISCHARGED: symbolic cost minus the `2^n` full pass is
+`≤ 2^{n-|I|} · 3(2b+1)2^{4b}`; the exact failing term for a
+pure `2^{n-n^{ε/100}}` saving is the `+2^n` full-assignment
+pass in `symbolicOpCount` (mint_05), so `lemma53_saving`
+remains named for the collective mechanism. -/
+
+/-- DISCHARGED (monomial count on BoundedWidth): at most
+`(2b+1)·2^{4b}` monomials per transform gate. -/
+theorem mons_card_le_of_boundedWidth {n h : Nat}
+    (C : XorThrThr2 n h) {b : Nat} (hb : BoundedWidth b C)
+    (i : Fin 3) :
+    ((transform C).poly i).mons.card ≤ (2 * b + 1) * 2 ^ (4 * b) := by
+  have hb' : h ≤ b := hb
+  have hN : Fintype.card ((Fin h ⊕ Fin h) × Fin 2) ≤ 4 * b := by
+    have heq : Fintype.card ((Fin h ⊕ Fin h) × Fin 2) = 4 * h := by
+      rw [Fintype.card_prod, Fintype.card_sum, Fintype.card_fin,
+        Fintype.card_fin]
+      ring
+    omega
+  have hsub : ((transform C).poly i).mons ⊆
+      Finset.univ.powerset.filter (fun s => s.card ≤ 2 * b) := by
+    intro s hs
+    rw [Finset.mem_filter, Finset.mem_powerset]
+    exact ⟨Finset.subset_univ _,
+      (transform_degreeBound_of_width C hb i).1 s hs⟩
+  refine (Finset.card_le_card hsub).trans ?_
+  calc (Finset.univ.powerset.filter
+        (fun s : Finset ((Fin h ⊕ Fin h) × Fin 2) =>
+          s.card ≤ 2 * b)).card
+      = ∑ d ∈ Finset.range (2 * b + 1),
+          ((Finset.univ.powerset.filter
+            (fun s : Finset ((Fin h ⊕ Fin h) × Fin 2) =>
+              s.card ≤ 2 * b)).filter
+            (fun s => s.card = d)).card := by
+        rw [Finset.card_eq_sum_card_fiberwise
+          (f := fun s : Finset ((Fin h ⊕ Fin h) × Fin 2) => s.card)]
+        · intro s hs
+          have hs2 : s.card ≤ 2 * b := (Finset.mem_filter.mp hs).2
+          exact Finset.mem_range.mpr
+            (show s.card < 2 * b + 1 by omega)
+    _ = ∑ d ∈ Finset.range (2 * b + 1),
+          (((Finset.univ : Finset ((Fin h ⊕ Fin h) × Fin 2)).powersetCard
+            d).card) := by
+        apply Finset.sum_congr rfl
+        intro d hd
+        have hd2 : d ≤ 2 * b := by
+          have := Finset.mem_range.mp hd
+          omega
+        congr 1
+        ext s
+        simp only [Finset.mem_filter, Finset.mem_powerset,
+          Finset.subset_univ, true_and, Finset.mem_powersetCard]
+        constructor
+        · rintro ⟨-, h2⟩
+          exact h2
+        · intro h2
+          exact ⟨by omega, h2⟩
+    _ ≤ ∑ _d ∈ Finset.range (2 * b + 1), 2 ^ (4 * b) := by
+        apply Finset.sum_le_sum
+        intro d hd
+        rw [Finset.card_powersetCard, Finset.card_univ]
+        by_cases hdN : d ≤ Fintype.card ((Fin h ⊕ Fin h) × Fin 2)
+        · calc (Fintype.card ((Fin h ⊕ Fin h) × Fin 2)).choose d
+              ≤ ∑ j ∈ Finset.range
+                  (Fintype.card ((Fin h ⊕ Fin h) × Fin 2) + 1),
+                (Fintype.card ((Fin h ⊕ Fin h) × Fin 2)).choose j :=
+                Finset.single_le_sum (fun j _ => Nat.zero_le _)
+                  (Finset.mem_range.mpr (by omega))
+            _ = 2 ^ (Fintype.card ((Fin h ⊕ Fin h) × Fin 2)) :=
+                Nat.sum_range_choose _
+            _ ≤ 2 ^ (4 * b) :=
+                Nat.pow_le_pow_right (by norm_num) hN
+        · rw [Nat.choose_eq_zero_of_lt (by omega)]
+          exact Nat.zero_le _
+    _ = (2 * b + 1) * 2 ^ (4 * b) := by
+        simp only [Finset.sum_const, Finset.card_range,
+          nsmul_eq_mul, Nat.cast_id]
+
+/-- DISCHARGED: symbolic cost minus the full `2^n` pass is
+`≤ 2^{n-|I|} · 3(2b+1)2^{4b}` on `BoundedWidth b`. The
+`+2^n` term is the exact obstruction to a pure
+`2^{n-n^{ε/100}}` saving for this procedure shape. -/
+theorem symbolicOpCount_sub_le_of_boundedWidth {n h : Nat}
+    (C : XorThrThr2 n h) {b : Nat} (hb : BoundedWidth b C)
+    (I : Finset (Fin n)) :
+    symbolicOpCount C I - 2 ^ n ≤
+      (2 : ℕ) ^ (n - I.card) * (3 * ((2 * b + 1) * 2 ^ (4 * b))) := by
+  have hM : (∑ i, ((transform C).poly i).mons.card) ≤
+      3 * ((2 * b + 1) * 2 ^ (4 * b)) := by
+    refine (Finset.sum_le_card_nsmul _ _
+      ((2 * b + 1) * 2 ^ (4 * b))
+      (fun i _ => mons_card_le_of_boundedWidth C hb i)).trans_eq ?_
+    simp only [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+      Nat.cast_id]
+  have hle := symbolicOpCount_le_of_mons C I hM
+  omega
+
+/-- CONDITIONAL composition (mint_08): gated accuracy
+(banked) + fiber bad fraction (`errBadFiber`, Stage 20) +
+subclass op-count (monomial bound discharged above) +
+saving shape (banked). Remaining named fields verbatim:
+`MintHypD.sens_bound`, `MintHypD.errBad_tendsto` (averaging
+form; fiber form is `tendsto_errBadFiber_of_sq` conditional
+on the named squared-growth hypothesis), `suppMin` support
+lower bound, `FastEstimateHyp.lemma53_saving`. -/
+theorem capp12_gated_of_eoOf_mint08 (Hd : MintHypD)
+    (Hf : FastEstimateHyp) {b W0 : Nat} {suppMin : Nat → Nat}
+    (hW : ∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ Hd.sizeBound n →
+      ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+      ∀ j, BoundedWeight W0 (D.hidden j))
+    (hsupp : ∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ Hd.sizeBound n →
+      ∀ I' : Finset (Fin n), I'.card = Hd.partK n →
+      ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+      ∀ j, suppMin n ≤ (suppOutside (D.hidden j) I').card) :
+    (∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ Hd.sizeBound n →
+      |avgEstimate C (Hd.part C) (Hd.boundB n)
+          (claim611Hyp_proved.estCol C (Hd.part C)) -
+        C.acceptProb| ≤ Hd.errBad n) ∧
+    (∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ Hd.sizeBound n →
+      ∃ I : Finset (Fin n), I.card = Hd.partK n ∧
+        ((badSpecs C I (Hd.boundB n)).card : ℝ) /
+            (2 : ℝ) ^ (n - Hd.partK n) ≤
+          errBadFiber Hd.sizeBound Hd.partK Hd.boundB suppMin
+            W0 n) ∧
+    (∀ {n h : Nat} (C : XorThrThr2 n h), BoundedWidth b C →
+      transformOpCount C ≤
+        3 * (((2 * b + 1) * 2 ^ (4 * b)) * (2 * b + 1))) ∧
+    (∀ ε : ℝ, 0 < ε → ε < 1 →
+      ∃ (δ c₀ : ℝ) (M' : Nat), ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+        ∀ n, (Hf.runtime n : ℝ) ≤
+          M' * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M') := by
+  refine ⟨fun C hC => gated_accuracy_of_fastD Hd C hC, ?_,
+    fun C hb => transformOpCount_of_boundedWidth C hb
+      (fun i => mons_card_le_of_boundedWidth C hb i),
+    exponent_saving_of_fast Hf⟩
+  intro n h C hgate
+  by_cases hk0 : 0 < Hd.partK n
+  · have hsize : 2 * h ≤ Hd.sizeBound n := by
+      have hs : 2 * h + 2 ≤ Hd.sizeBound n := hgate
+      omega
+    obtain ⟨I, hkI, hfrac⟩ :=
+      badSpecs_fraction_le_errBadFiber C hk0 (Hd.partK_le n)
+        hsize (fun D hD j => hW C hgate D hD j)
+        (fun I' hkI' D hD j => hsupp C hgate I' hkI' D hD j)
+    exact ⟨I, hkI, hfrac⟩
+  · refine ⟨∅, ?_, ?_⟩
+    · rw [Finset.card_empty, Nat.eq_zero_of_not_pos hk0]
+    · rw [badSpecs_empty_card]
+      simp only [Nat.cast_zero, zero_mul, zero_div]
+      exact errBadFiber_nonneg _ _ _ _ W0 n
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -4923,7 +5087,7 @@ theorem badSpecs_fraction_le_errBadFiber {n h : Nat}
 #print axioms exists_good_partition_eoOf_of_gates
 #print axioms exists_large_weight_wsizeOf1
 #print axioms natAbs_lt_two_pow_wsizeOf_left
-#print axioms capp12_gated_of_eoOf
+#print axioms capp12_gated_of_eoOf_mint08
 #print axioms centralBinom_sq_mul_le
 #print axioms choose_sq_mul_succ_le
 #print axioms fiberAbs_sq_mul_le
