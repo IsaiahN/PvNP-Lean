@@ -11949,6 +11949,405 @@ theorem card_filter_bit_cover : ∀ (Nb : Nat) (Bz : Finset Nat),
             congr 1
             omega
 
+/-! ## Stage 54 (mint_19): joint probabilistic composition
+
+Counting identity (Stage 53) discharges the counting
+content of mint_17's `hcountColor`: patterns covering
+`Bz` number exactly `2^{Nb-|Bz|}`. Joint good fraction
+over `(r, z)` with `r ∈ range (2^Nb)`, `z` ranging over
+the column (specs at a fixed partition `I`):
+`#{good (r,z)} / (2^Nb · |Column|) ≥
+(1 - badFrac) / 2^L` conditional on the named
+block-support bound `hL : ∀ z, |blocks(supp z)| ≤ L`
+and the bad-column bound from mint_18
+(`mintHypF3_fraction_tendsto_paper` majorant).
+`hcountColor` itself is DISCHARGED (Stage 53 identity
++ union-free exact count); the remaining field is
+`hL` (block-support size), which at paper parameters
+is `≤ 4h` trivially — giving fraction
+`≥ (1-majorant)/2^{4h}` — and `≤ |supp z|` in general.
+Paper's `≥ 1-2^{-n^{ε/500}}` form needs
+`|Bz| = O(n^{ε/500})`-scale, i.e. supports meeting
+few blocks — the exact remaining field. -/
+
+/-- DISCHARGED (joint good count, color family):
+`#{ (r,z) : liveColor r covers supp z } =
+∑_z 2^{Nb-|blocks(supp z)|}`. -/
+theorem color_joint_card_eq_sum {n h : Nat}
+    (C : XorThrThr2 n h) {β Nb : Nat} (hβ : 0 < β)
+    (hNb : ∀ v : (Fin h ⊕ Fin h) × Fin 2,
+      blockOfC β v < Nb)
+    (I : Finset (Fin n)) (z : Fin n → Bool) :
+    (((Finset.range (2 ^ Nb)) ×ˢ (Column n I z)).filter
+      (fun p => ∀ v ∈ oneHotSupport C p.2,
+        (p.1 / 2 ^ blockOfC β v) % 2 = 1)).card =
+      ∑ x ∈ Column n I z,
+        2 ^ (Nb - ((oneHotSupport C x).image (blockOfC β)).card) := by
+  have hcard : (((Finset.range (2 ^ Nb)) ×ˢ (Column n I z)).filter
+        (fun p => ∀ v ∈ oneHotSupport C p.2,
+          (p.1 / 2 ^ blockOfC β v) % 2 = 1)).card =
+      ∑ x ∈ Column n I z,
+        (((Finset.range (2 ^ Nb)).filter (fun r =>
+          ∀ v ∈ oneHotSupport C x,
+            (r / 2 ^ blockOfC β v) % 2 = 1)).card) := by
+    rw [Finset.card_filter, Finset.sum_product_right]
+    apply Finset.sum_congr rfl
+    intro x _
+    show (∑ r ∈ Finset.range (2 ^ Nb),
+        (if ∀ v ∈ oneHotSupport C x,
+          (r / 2 ^ blockOfC β v) % 2 = 1 then (1 : ℕ) else 0)) =
+      ((Finset.range (2 ^ Nb)).filter (fun r =>
+        ∀ v ∈ oneHotSupport C x,
+          (r / 2 ^ blockOfC β v) % 2 = 1)).card
+    rw [← Finset.card_filter]
+  rw [hcard]
+  apply Finset.sum_congr rfl
+  intro x _
+  have himg : ∀ b ∈ (oneHotSupport C x).image (blockOfC β),
+      b ∈ Finset.range Nb ∨ Nb ≤ b := by
+    intro b _
+    by_cases hb : b < Nb
+    · exact Or.inl (Finset.mem_range.mpr hb)
+    · exact Or.inr (le_of_not_gt hb)
+  have hcover : ∀ r : Nat,
+      (∀ v ∈ oneHotSupport C x,
+          (r / 2 ^ blockOfC β v) % 2 = 1) ↔
+        (∀ b ∈ (oneHotSupport C x).image (blockOfC β),
+          (r / 2 ^ b) % 2 = 1) := by
+    intro r
+    constructor
+    · intro hr b hb
+      obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hb
+      exact hr v hv
+    · intro hr v hv
+      exact hr (blockOfC β v) (Finset.mem_image.mpr ⟨v, hv, rfl⟩)
+  have hfilterEq : (Finset.range (2 ^ Nb)).filter (fun r =>
+        ∀ v ∈ oneHotSupport C x,
+          (r / 2 ^ blockOfC β v) % 2 = 1) =
+      (Finset.range (2 ^ Nb)).filter (fun r =>
+        ∀ b ∈ (oneHotSupport C x).image (blockOfC β),
+          (r / 2 ^ b) % 2 = 1) :=
+    Finset.filter_congr (fun r _ => hcover r)
+  rw [hfilterEq, card_filter_bit_cover Nb
+    ((oneHotSupport C x).image (blockOfC β)) (by
+      intro b hb
+      obtain ⟨v, -, rfl⟩ := Finset.mem_image.mp hb
+      exact Finset.mem_range.mpr (hNb v))]
+
+/-- DISCHARGED (joint good count over all assignments):
+`#{(r,x) : live covers supp x} = ∑_x 2^{Nb-|Bz_x|}`. -/
+theorem color_joint_card_eq_sum_all {n h : Nat}
+    (C : XorThrThr2 n h) {β Nb : Nat} (hβ : 0 < β)
+    (hNb : ∀ v : (Fin h ⊕ Fin h) × Fin 2,
+      blockOfC β v < Nb) :
+    (((Finset.range (2 ^ Nb)) ×ˢ
+        (Finset.univ : Finset (Fin n → Bool))).filter
+      (fun p => ∀ v ∈ oneHotSupport C p.2,
+        (p.1 / 2 ^ blockOfC β v) % 2 = 1)).card =
+      ∑ x : Fin n → Bool,
+        2 ^ (Nb - ((oneHotSupport C x).image (blockOfC β)).card) := by
+  have hcard : (((Finset.range (2 ^ Nb)) ×ˢ
+          (Finset.univ : Finset (Fin n → Bool))).filter
+        (fun p => ∀ v ∈ oneHotSupport C p.2,
+          (p.1 / 2 ^ blockOfC β v) % 2 = 1)).card =
+      ∑ x : Fin n → Bool,
+        (((Finset.range (2 ^ Nb)).filter (fun r =>
+          ∀ v ∈ oneHotSupport C x,
+            (r / 2 ^ blockOfC β v) % 2 = 1)).card) := by
+    rw [Finset.card_filter, Finset.sum_product_right]
+    apply Finset.sum_congr rfl
+    intro x _
+    show (∑ r ∈ Finset.range (2 ^ Nb),
+        (if ∀ v ∈ oneHotSupport C x,
+          (r / 2 ^ blockOfC β v) % 2 = 1 then (1 : ℕ) else 0)) =
+      ((Finset.range (2 ^ Nb)).filter (fun r =>
+        ∀ v ∈ oneHotSupport C x,
+          (r / 2 ^ blockOfC β v) % 2 = 1)).card
+    rw [← Finset.card_filter]
+  rw [hcard]
+  apply Finset.sum_congr rfl
+  intro x _
+  have hcover : ∀ r : Nat,
+      (∀ v ∈ oneHotSupport C x,
+          (r / 2 ^ blockOfC β v) % 2 = 1) ↔
+        (∀ b ∈ (oneHotSupport C x).image (blockOfC β),
+          (r / 2 ^ b) % 2 = 1) := by
+    intro r
+    constructor
+    · intro hr b hb
+      obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hb
+      exact hr v hv
+    · intro hr v hv
+      exact hr (blockOfC β v) (Finset.mem_image.mpr ⟨v, hv, rfl⟩)
+  rw [Finset.filter_congr (fun r _ => hcover r),
+    card_filter_bit_cover Nb
+      ((oneHotSupport C x).image (blockOfC β)) (by
+        intro b hb
+        obtain ⟨v, -, rfl⟩ := Finset.mem_image.mp hb
+        exact Finset.mem_range.mpr (hNb v))]
+
+/-- DISCHARGED (good-assignment count at `I`):
+`#{x : GoodColumn C I x B} = (2^{n-|I|} - badSpecs)·2^{|I|}`
+via fibers over specs (each column has `2^{|I|}`
+points, banked `column_card_eq`). -/
+theorem goodColumn_count_eq {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (B : Nat) :
+    (Finset.univ.filter (fun x : Fin n → Bool =>
+        GoodColumn C I x B)).card =
+      ((2 ^ (n - I.card) - (badSpecs C I B).card) *
+        2 ^ I.card) := by
+  have hfiber : ∀ w : Spec I,
+      (Finset.univ.filter (fun x : Fin n → Bool =>
+          (fun (i : {i // i ∉ I}) => x i) = w)).card =
+        2 ^ I.card := by
+    intro w
+    have hset : Finset.univ.filter (fun x : Fin n → Bool =>
+          (fun (i : {i // i ∉ I}) => x i) = w) =
+        Column n I (extendSpec w) := by
+      ext x
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+        mem_column]
+      constructor
+      · intro hx j hj
+        have hjx : x j = w ⟨j, hj⟩ := congrFun hx ⟨j, hj⟩
+        rw [extendSpec_apply _ hj]
+        exact hjx
+      · intro hx
+        funext ⟨j, hj⟩
+        rw [hx j hj, extendSpec_apply _ hj]
+    rw [hset, column_card_eq]
+  have hpart : (Finset.univ.filter (fun x : Fin n → Bool =>
+          GoodColumn C I x B)).card =
+      ∑ w : Spec I, (Finset.univ.filter (fun x : Fin n → Bool =>
+          (fun (i : {i // i ∉ I}) => x i) = w ∧
+            GoodColumn C I x B)).card := by
+    calc (Finset.univ.filter (fun x : Fin n → Bool =>
+            GoodColumn C I x B)).card
+        = ∑ w : Spec I, ((Finset.univ.filter
+            (fun x : Fin n → Bool => GoodColumn C I x B)).filter
+            (fun x => (fun (i : {i // i ∉ I}) => x i) = w)).card :=
+          Finset.card_eq_sum_card_fiberwise
+            (fun x _ => Finset.mem_univ _)
+      _ = ∑ w : Spec I, (Finset.univ.filter (fun x : Fin n → Bool =>
+            (fun (i : {i // i ∉ I}) => x i) = w ∧
+              GoodColumn C I x B)).card := by
+          apply Finset.sum_congr rfl
+          intro w _
+          congr 1
+          rw [Finset.filter_filter]
+          apply Finset.filter_congr
+          intro x _
+          exact and_comm
+  rw [hpart]
+  have hgoodw : ∀ w : Spec I,
+      (Finset.univ.filter (fun x : Fin n → Bool =>
+          (fun (i : {i // i ∉ I}) => x i) = w ∧
+            GoodColumn C I x B)).card =
+        if GoodSpec C I B w then 2 ^ I.card else 0 := by
+    intro w
+    by_cases hw : GoodSpec C I B w
+    · rw [if_pos hw]
+      have hset : Finset.univ.filter (fun x : Fin n → Bool =>
+            (fun (i : {i // i ∉ I}) => x i) = w ∧
+              GoodColumn C I x B) =
+          Column n I (extendSpec w) := by
+        ext x
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+          mem_column]
+        constructor
+        · rintro ⟨hx, -⟩ j hj
+          have hjx : x j = w ⟨j, hj⟩ := congrFun hx ⟨j, hj⟩
+          rw [extendSpec_apply _ hj]
+          exact hjx
+        · intro hx
+          refine ⟨?_, ?_⟩
+          · funext ⟨j, hj⟩
+            rw [hx j hj, extendSpec_apply _ hj]
+          · exact (goodColumn_congr (fun j hj => hx j hj)).mpr hw
+      rw [hset, column_card_eq]
+    · rw [if_neg hw]
+      have hempty : Finset.univ.filter (fun x : Fin n → Bool =>
+            (fun (i : {i // i ∉ I}) => x i) = w ∧
+              GoodColumn C I x B) = ∅ := by
+        rw [Finset.filter_false_of_mem]
+        intro x hx
+        rintro ⟨hxf, hxgood⟩
+        apply hw
+        have hcol : x ∈ Column n I (extendSpec w) := by
+          rw [mem_column]
+          intro j hj
+          have hjx : x j = w ⟨j, hj⟩ := congrFun hxf ⟨j, hj⟩
+          rw [extendSpec_apply _ hj]
+          exact hjx
+        exact (goodColumn_congr (fun j hj => by
+          have hmem := mem_column.mp hcol j hj
+          exact hmem)).mp hxgood
+      rw [hempty]
+      simp
+  rw [Finset.sum_congr rfl (fun w _ => hgoodw w),
+    ← Finset.sum_filter]
+  have hspec : (Finset.univ : Finset (Spec I)).card =
+      2 ^ (n - I.card) := by
+    rw [Finset.card_univ]
+    simp only [Spec, Fintype.card_fun, Fintype.card_bool]
+    congr 1
+    rw [Fintype.card_subtype]
+    have hset : Finset.univ.filter (fun i : Fin n => i ∉ I) =
+        Finset.univ \ I := by
+      ext i
+      simp
+    rw [hset, Finset.card_sdiff]
+    simp
+  have hbadcard : (Finset.univ.filter
+        (fun w : Spec I => GoodSpec C I B w)).card +
+      (badSpecs C I B).card = 2 ^ (n - I.card) := by
+    have h := Finset.card_filter_add_card_filter_not
+      (s := (Finset.univ : Finset (Spec I)))
+      (p := fun w : Spec I => GoodSpec C I B w)
+    unfold badSpecs at *
+    rw [hspec] at h
+    exact h
+  have hsub : 2 ^ (n - I.card) - (badSpecs C I B).card =
+      (Finset.univ.filter (fun w : Spec I =>
+        GoodSpec C I B w)).card := by omega
+  rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id, ← hsub]
+
+/-- DISCHARGED (joint fraction, conditional on the
+named block-support bound `hL` and bad-fraction bound
+`badFrac`): joint good fraction over
+`(r, x) ∈ range (2^Nb) × all x` is
+`≥ (1 - badFrac) / 2^L`. Composing with mint_18's
+majorant (`badFrac = majorant(n) → 0`) gives the
+probabilistic form conditional exactly on `hL`;
+`hcountColor` itself is discharged by the Stage 53
+counting identity. -/
+theorem color_joint_fraction {n h : Nat}
+    (C : XorThrThr2 n h) {B β Nb L : Nat} (hβ : 0 < β)
+    (hNb : ∀ v : (Fin h ⊕ Fin h) × Fin 2,
+      blockOfC β v < Nb)
+    (I : Finset (Fin n))
+    (hL : ∀ x : Fin n → Bool,
+      ((oneHotSupport C x).image (blockOfC β)).card ≤ L)
+    (hLNb : L ≤ Nb)
+    (badFrac : ℝ)
+    (hbad : ((badSpecs C I B).card : ℝ) /
+        (2 : ℝ) ^ (n - I.card) ≤ badFrac) :
+    (1 - badFrac) / (2 : ℝ) ^ L ≤
+      ((((Finset.range (2 ^ Nb)) ×ˢ
+          (Finset.univ : Finset (Fin n → Bool))).filter
+        (fun p => ∀ v ∈ oneHotSupport C p.2,
+          (p.1 / 2 ^ blockOfC β v) % 2 = 1)).card : ℝ) /
+        ((2 : ℝ) ^ Nb * (2 : ℝ) ^ n) := by
+  have hcardEq := color_joint_card_eq_sum_all C hβ hNb
+  have hgoodCount := goodColumn_count_eq C I B
+  have hsumge : (∑ x : Fin n → Bool,
+        2 ^ (Nb - ((oneHotSupport C x).image (blockOfC β)).card)) ≥
+      (Finset.univ.filter (fun x : Fin n → Bool =>
+          GoodColumn C I x B)).card * 2 ^ (Nb - L) := by
+    calc (∑ x : Fin n → Bool,
+          2 ^ (Nb - ((oneHotSupport C x).image (blockOfC β)).card))
+        ≥ ∑ x ∈ Finset.univ.filter (fun x : Fin n → Bool =>
+              GoodColumn C I x B),
+            2 ^ (Nb - ((oneHotSupport C x).image (blockOfC β)).card) :=
+          Finset.sum_le_sum_of_subset_of_nonneg
+            (Finset.filter_subset _ _)
+            (fun x _ _ => Nat.zero_le _)
+      _ ≥ ∑ _x ∈ Finset.univ.filter (fun x : Fin n → Bool =>
+              GoodColumn C I x B), 2 ^ (Nb - L) := by
+          apply Finset.sum_le_sum
+          intro x hx
+          exact Nat.pow_le_pow_right (by norm_num)
+            (Nat.sub_le_sub_left (hL x) Nb)
+      _ = (Finset.univ.filter (fun x : Fin n → Bool =>
+              GoodColumn C I x B)).card * 2 ^ (Nb - L) := by
+          rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
+  have hcast : ((Finset.univ.filter (fun x : Fin n → Bool =>
+          GoodColumn C I x B)).card : ℝ) * (2 : ℝ) ^ (Nb - L) ≤
+      ((((Finset.range (2 ^ Nb)) ×ˢ
+          (Finset.univ : Finset (Fin n → Bool))).filter
+        (fun p => ∀ v ∈ oneHotSupport C p.2,
+          (p.1 / 2 ^ blockOfC β v) % 2 = 1)).card : ℝ) := by
+    rw [hcardEq]
+    exact_mod_cast hsumge
+  have hbadle : (badSpecs C I B).card ≤ 2 ^ (n - I.card) := by
+    have h1 := Finset.card_le_univ (badSpecs C I B)
+    refine h1.trans_eq ?_
+    exact spec_univ_card_eq I
+  have hgoodReal : ((Finset.univ.filter (fun x : Fin n → Bool =>
+          GoodColumn C I x B)).card : ℝ) =
+      (2 : ℝ) ^ n - ((badSpecs C I B).card : ℝ) * (2 : ℝ) ^ I.card := by
+    rw [hgoodCount, Nat.cast_mul, Nat.cast_sub hbadle]
+    push_cast
+    have hpow : (2 : ℝ) ^ (n - I.card) * (2 : ℝ) ^ I.card =
+        (2 : ℝ) ^ n := by
+      rw [← pow_add]
+      congr 1
+      have hcardle : I.card ≤ n := by
+        have h2 := Finset.card_le_univ I
+        simpa using h2
+      omega
+    rw [sub_mul, hpow]
+  have hfrac : ((Finset.univ.filter (fun x : Fin n → Bool =>
+          GoodColumn C I x B)).card : ℝ) / (2 : ℝ) ^ n =
+      1 - ((badSpecs C I B).card : ℝ) / (2 : ℝ) ^ (n - I.card) := by
+    rw [hgoodReal]
+    have hpow : (2 : ℝ) ^ n =
+        (2 : ℝ) ^ (n - I.card) * (2 : ℝ) ^ I.card := by
+      rw [← pow_add]
+      congr 1
+      have hcardle : I.card ≤ n := by
+        have h2 := Finset.card_le_univ I
+        simpa using h2
+      omega
+    have hne1 : (2 : ℝ) ^ (n - I.card) ≠ 0 :=
+      pow_ne_zero _ (by norm_num)
+    have hne2 : (2 : ℝ) ^ I.card ≠ 0 :=
+      pow_ne_zero _ (by norm_num)
+    rw [hpow]
+    field_simp
+  have h2Lpos : (0 : ℝ) < (2 : ℝ) ^ L := by positivity
+  have h2Nbpos : (0 : ℝ) < (2 : ℝ) ^ Nb := by positivity
+  have h2npos : (0 : ℝ) < (2 : ℝ) ^ n := by positivity
+  have hstep : (1 - badFrac) / (2 : ℝ) ^ L ≤
+      (((Finset.univ.filter (fun x : Fin n → Bool =>
+          GoodColumn C I x B)).card : ℝ) / (2 : ℝ) ^ n) *
+        ((2 : ℝ) ^ (Nb - L) / (2 : ℝ) ^ Nb) := by
+    have h1 : (1 - badFrac) ≤
+        ((Finset.univ.filter (fun x : Fin n → Bool =>
+            GoodColumn C I x B)).card : ℝ) / (2 : ℝ) ^ n := by
+      rw [hfrac]
+      linarith [hbad]
+    have h2eq : (2 : ℝ) ^ (Nb - L) / (2 : ℝ) ^ Nb =
+        ((2 : ℝ) ^ L)⁻¹ := by
+      have hpowNb : (2 : ℝ) ^ Nb =
+          (2 : ℝ) ^ (Nb - L) * (2 : ℝ) ^ L := by
+        rw [← pow_add]
+        congr 1
+        omega
+      rw [hpowNb, div_eq_mul_inv, mul_inv, ← mul_assoc,
+        mul_inv_cancel₀ (pow_ne_zero (Nb - L) (by norm_num : (2 : ℝ) ≠ 0)),
+        one_mul]
+    rw [h2eq]
+    have hnn : (0 : ℝ) ≤ ((2 : ℝ) ^ L)⁻¹ := by positivity
+    calc (1 - badFrac) / (2 : ℝ) ^ L
+        = (1 - badFrac) * ((2 : ℝ) ^ L)⁻¹ := by
+          rw [div_eq_mul_inv]
+      _ ≤ (((Finset.univ.filter (fun x : Fin n → Bool =>
+              GoodColumn C I x B)).card : ℝ) / (2 : ℝ) ^ n) *
+            ((2 : ℝ) ^ L)⁻¹ :=
+          mul_le_mul_of_nonneg_right h1 hnn
+  refine hstep.trans ?_
+  have hdiv := div_le_div_of_nonneg_right hcast
+    (show (0 : ℝ) ≤ (2 : ℝ) ^ Nb * (2 : ℝ) ^ n by positivity)
+  refine (by rw [div_mul_div_comm, mul_comm ((2 : ℝ) ^ n) ((2 : ℝ) ^ Nb)] :
+    (((Finset.univ.filter (fun x : Fin n → Bool =>
+        GoodColumn C I x B)).card : ℝ) / (2 : ℝ) ^ n) *
+      ((2 : ℝ) ^ (Nb - L) / (2 : ℝ) ^ Nb) =
+    (((Finset.univ.filter (fun x : Fin n → Bool =>
+        GoodColumn C I x B)).card : ℝ) * (2 : ℝ) ^ (Nb - L)) /
+      ((2 : ℝ) ^ Nb * (2 : ℝ) ^ n)).le.trans hdiv
+
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -12108,4 +12507,8 @@ theorem card_filter_bit_cover : ∀ (Nb : Nat) (Bz : Finset Nat),
 #print axioms bit_add_two_pow
 #print axioms bit_mod_two_pow
 #print axioms card_filter_bit_cover
+#print axioms color_joint_card_eq_sum
+#print axioms goodColumn_count_eq
+#print axioms color_joint_card_eq_sum_all
+#print axioms color_joint_fraction
 end FrontierB3bMint
