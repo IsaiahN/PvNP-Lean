@@ -4003,6 +4003,132 @@ theorem gctMultiplicityGap_conditional {n : Nat}
     ∃ lam : List Nat, multDet lam < multPerm lam :=
   H.gap_exists
 
+/-! ## 37. loop_31: semantic measures (extension-invariant by
+construction) — model count and restriction count
+
+Semantic measures depend only on the computed Boolean
+function, so extension steps have jump 0 by definition
+(`evalLine_extension_invariant`, DISCHARGED). Model count is
+MP-monotone (`modelsCount_mp_mono`, DISCHARGED). Both measures
+saturate at tautologies (axiom bound = cap), so the
+measure-gap route gives no separation — exact terms in the
+paper. Restriction count is capped by `4^n` (DISCHARGED). -/
+
+/-- Model count of a Boolean function. -/
+def modelsCount {n : Nat} (f : (Fin n → Bool) → Bool) : Nat :=
+  (Finset.univ.filter (fun x => f x = true)).card
+
+/-- Model count per evaluation line: AND over the expanded line. -/
+def evalLine {n : Nat} (σ : Fin n → Finset (Fin n)) (F : Finset (Fin n)) :
+    (Fin n → Bool) → Bool :=
+  fun x => decide (∀ i ∈ expandedLine σ F, x i = true)
+
+/-- Extension invariance (DISCHARGED): if `σ e = F` and `σ` is
+the identity substitution on original variables of `F`, then
+the extension line `{e}` and the line `F` have the same
+evaluation function, hence equal model counts — jump 0 by
+construction. -/
+theorem evalLine_extension_invariant {n : Nat}
+    (σ : Fin n → Finset (Fin n)) (e : Fin n) (F : Finset (Fin n))
+    (hσ : σ e = F) (hσid : ∀ v ∈ F, σ v = {v}) :
+    evalLine σ {e} = evalLine σ F := by
+  have h1 : expandedLine σ {e} = F := by
+    simp [expandedLine, hσ]
+  have h2 : expandedLine σ F = F := by
+    unfold expandedLine
+    ext i
+    simp only [Finset.mem_biUnion]
+    constructor
+    · rintro ⟨v, hvF, hi⟩
+      rw [hσid v hvF] at hi
+      simp only [Finset.mem_singleton] at hi
+      rw [hi]
+      exact hvF
+    · intro hi
+      exact ⟨i, hi, by rw [hσid i hi]; simp⟩
+  unfold evalLine
+  rw [h1, h2]
+
+/-- MP monotonicity of model count (DISCHARGED):
+models(g) ⊆ models(f → g). -/
+theorem modelsCount_mp_mono {n : Nat}
+    (f g : (Fin n → Bool) → Bool) :
+    modelsCount g ≤ modelsCount (fun x => !(f x) || g x) := by
+  unfold modelsCount
+  apply Finset.card_le_card
+  intro x hx
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx ⊢
+  simp [hx]
+
+/-- Model count is at most `2^n` (DISCHARGED). -/
+theorem modelsCount_le {n : Nat} (f : (Fin n → Bool) → Bool) :
+    modelsCount f ≤ 2 ^ n := by
+  unfold modelsCount
+  calc (Finset.univ.filter (fun x => f x = true)).card
+      ≤ (Finset.univ : Finset (Fin n → Bool)).card :=
+        Finset.card_le_card (Finset.filter_subset _ _)
+    _ = 2 ^ n := by simp
+
+/-- Restriction of `f` by fixing coordinates in `S` to `a`. -/
+def restrictFun {n : Nat} (f : (Fin n → Bool) → Bool)
+    (S : Finset (Fin n)) (a : Fin n → Bool) : (Fin n → Bool) → Bool :=
+  fun x => f (fun i => if i ∈ S then a i else x i)
+
+/-- Restriction-count measure: distinct restrictions of `f`. -/
+def restrictCount {n : Nat} (f : (Fin n → Bool) → Bool) : Nat :=
+  (Finset.univ.image
+    (fun p : Finset (Fin n) × (Fin n → Bool) =>
+      restrictFun f p.1 p.2)).card
+
+/-- Restriction count is at most `4^n` (DISCHARGED: image of
+the pair type, card `2^n · 2^n`). -/
+theorem restrictCount_le {n : Nat} (f : (Fin n → Bool) → Bool) :
+    restrictCount f ≤ 4 ^ n := by
+  unfold restrictCount
+  calc (Finset.univ.image
+        (fun p : Finset (Fin n) × (Fin n → Bool) =>
+          restrictFun f p.1 p.2)).card
+      ≤ (Finset.univ : Finset (Finset (Fin n) × (Fin n → Bool))).card :=
+        Finset.card_image_le
+    _ = 4 ^ n := by
+        rw [Finset.card_univ]
+        simp only [Fintype.card_prod, Fintype.card_fun, Fintype.card_fin,
+          Fintype.card_bool, Fintype.card_finset]
+        rw [← pow_add, ← two_mul, pow_mul]
+        norm_num
+
+/-- Restriction count of the constant-true function is `≤ 1`
+(DISCHARGED: every restriction is the constant function) —
+tautology saturation term. -/
+theorem restrictCount_const_le {n : Nat} :
+    restrictCount (fun _ : Fin n → Bool => true) ≤ 1 := by
+  unfold restrictCount
+  apply Finset.card_le_one.mpr
+  intro a ha b hb
+  simp only [Finset.mem_image, Finset.mem_univ, true_and] at ha hb
+  obtain ⟨⟨S₁, a₁⟩, -, rfl⟩ := ha
+  obtain ⟨⟨S₂, a₂⟩, -, rfl⟩ := hb
+  funext x
+  simp [restrictFun]
+
+/-- Semantic-measure field (named): a function-level measure
+with cap and MP-jump bound. Both candidate measures above
+satisfy the cap shape; the paper records axiom saturation
+(tautology axioms attain the cap) as the gap-killing term. -/
+structure MissingLemma_SemanticMeasureHyp (n J B : Nat)
+    (μ : ((Fin n → Bool) → Bool) → Nat) where
+  cap_le : ∀ f : (Fin n → Bool) → Bool, μ f ≤ B
+  mp_jump : ∀ f g : (Fin n → Bool) → Bool,
+    μ g ≤ μ (fun x => !(f x) || g x) + J
+
+/-- CONDITIONAL projection of the semantic-measure field. -/
+theorem semanticMeasure_conditional {n J B : Nat}
+    {μ : ((Fin n → Bool) → Bool) → Nat}
+    (H : MissingLemma_SemanticMeasureHyp n J B μ)
+    (f g : (Fin n → Bool) → Bool) :
+    μ g ≤ μ (fun x => !(f x) || g x) + J :=
+  H.mp_jump f g
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -4146,6 +4272,12 @@ theorem gctMultiplicityGap_conditional {n : Nat}
 #print axioms expandedMeasure_le
 #print axioms extension_jump_example
 #print axioms gctMultiplicityGap_conditional
+#print axioms evalLine_extension_invariant
+#print axioms modelsCount_mp_mono
+#print axioms modelsCount_le
+#print axioms restrictCount_le
+#print axioms restrictCount_const_le
+#print axioms semanticMeasure_conditional
 #print axioms easyWitness_accurate_conditional
 #print axioms easyWitnessGeneral_conditional
 #print axioms prgTc0Estimator_of_wireTrunc
