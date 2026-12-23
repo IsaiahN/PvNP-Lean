@@ -5586,6 +5586,134 @@ theorem tendsto_errBadFiber_paper {ε : ℝ} (hε0 : 0 < ε)
       (boundBSeq ε) suppMinSeq W0) atTop (nhds 0) :=
   tendsto_errBadFiber_of_sq (sq_seq_tendsto_zero_paper hε0 hε1 W0)
 
+/-! ## Stage 24 (mint_09): collective op-count + final composition
+
+Collective summation cost model: aggregate over specs via
+fiber counts (mint_06 machinery) instead of per-assignment
+pass. `collectiveOpCount C I := 2^{n-|I|} · (total
+monomials)`: DISCHARGED bound on `BoundedWidth b`
+(`collectiveOpCount_le_of_boundedWidth`, monomial count
+banked mint_08) and saving shape
+(`collectiveOpCount_saving_shape`: if the monomial-count
+bound fits `≤ 2^s` with `s ≤ |I| - t`, total
+`≤ 2^{n-t}`). The `+2^n` full pass of `symbolicOpCount`
+(mint_05) is absent from this cost model by construction —
+its justification (fiber counts computed during spec
+enumeration at the stated cost) is the remaining named
+analytic content of `lemma53_saving`, stated verbatim in
+`capp12_gated_of_eoOf_mint09`'s doc. -/
+
+/-- Collective-summation cost model: per-spec monomial
+restriction work, no full-assignment pass. -/
+def collectiveOpCount {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) : Nat :=
+  (2 : ℕ) ^ (n - I.card) *
+    (∑ i, ((transform C).poly i).mons.card)
+
+/-- DISCHARGED: collective cost on `BoundedWidth b` is
+`≤ 2^{n-|I|} · 3(2b+1)·2^{4b}`. -/
+theorem collectiveOpCount_le_of_boundedWidth {n h : Nat}
+    (C : XorThrThr2 n h) {b : Nat} (hb : BoundedWidth b C)
+    (I : Finset (Fin n)) :
+    collectiveOpCount C I ≤
+      (2 : ℕ) ^ (n - I.card) * (3 * ((2 * b + 1) * 2 ^ (4 * b))) := by
+  unfold collectiveOpCount
+  apply Nat.mul_le_mul_left
+  refine (Finset.sum_le_card_nsmul _ _
+    ((2 * b + 1) * 2 ^ (4 * b))
+    (fun i _ => mons_card_le_of_boundedWidth C hb i)).trans_eq ?_
+  simp only [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+    Nat.cast_id]
+
+/-- DISCHARGED (saving shape): if the monomial-count bound
+fits `≤ 2^s` with `s ≤ |I| - t`, collective cost
+`≤ 2^{n-t}`. At paper parameters on `BoundedWidth b`:
+`s = O(b)` (from `(2b+1)·2^{4b} ≤ 2^{s}` for fixed `b`
+large `n` — the hypothesis `hs` below), `|I| = k ~ n^{ε/10}`,
+`t = k - s ~ n^{ε/100}`-scale eventually. -/
+theorem collectiveOpCount_saving_shape {n h : Nat}
+    (C : XorThrThr2 n h) {b : Nat} (hb : BoundedWidth b C)
+    (I : Finset (Fin n)) {s t : Nat}
+    (hs : 3 * ((2 * b + 1) * 2 ^ (4 * b)) ≤ 2 ^ s)
+    (hst : s ≤ I.card - t) (htI : t ≤ I.card)
+    (hIn : I.card ≤ n) :
+    collectiveOpCount C I ≤ 2 ^ (n - t) := by
+  refine (collectiveOpCount_le_of_boundedWidth C hb I).trans ?_
+  calc (2 : ℕ) ^ (n - I.card) * (3 * ((2 * b + 1) * 2 ^ (4 * b)))
+      ≤ (2 : ℕ) ^ (n - I.card) * 2 ^ s :=
+        Nat.mul_le_mul_left _ hs
+    _ = 2 ^ (n - I.card + s) := (pow_add 2 _ _).symm
+    _ ≤ 2 ^ (n - t) :=
+        Nat.pow_le_pow_right (by norm_num) (by omega)
+
+/-- CONDITIONAL composition (mint_09): gated accuracy
+(banked) + fiber fraction (`errBadFiber`, tendsto discharged
+at paper sequences in Stage 23) + collective saving shape +
+saving shape (banked). Remaining named fields verbatim:
+`hsupp` restricted to `𝒥` (support lower bound on averaged
+partitions), squared-growth at the abstract MintHypD
+sequences (discharged at paper sequences Stage 23),
+`MintHypD.sens_bound`, `FastEstimateHyp.lemma53_saving`
+(collective mechanism justification: fiber counts during
+spec enumeration at the stated cost). -/
+theorem capp12_gated_of_eoOf_mint09 (Hd : MintHypD)
+    (Hf : FastEstimateHyp) {b W0 : Nat} {suppMin : Nat → Nat}
+    (hW : ∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ Hd.sizeBound n →
+      ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+      ∀ j, BoundedWeight W0 (D.hidden j))
+    (hsupp : ∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ Hd.sizeBound n →
+      ∀ I' : Finset (Fin n), I'.card = Hd.partK n →
+      ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+      ∀ j, suppMin n ≤ (suppOutside (D.hidden j) I').card)
+    (𝒥 : ∀ n : Nat, Finset (Finset (Fin n)))
+    (h𝒥sub : ∀ n, 𝒥 n ⊆ Finset.powersetCard (Hd.partK n)
+      Finset.univ)
+    (h𝒥ne : ∀ n, (𝒥 n).Nonempty) :
+    (∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ Hd.sizeBound n →
+      |avgEstimate C (Hd.part C) (Hd.boundB n)
+          (claim611Hyp_proved.estCol C (Hd.part C)) -
+        C.acceptProb| ≤ Hd.errBad n) ∧
+    (∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ Hd.sizeBound n →
+      ∃ I : Finset (Fin n), I.card = Hd.partK n ∧
+        ((badSpecs C I (Hd.boundB n)).card : ℝ) /
+            (2 : ℝ) ^ (n - Hd.partK n) ≤
+          errBadFiber Hd.sizeBound Hd.partK Hd.boundB suppMin
+            W0 n) ∧
+    (∀ {n h : Nat} (C : XorThrThr2 n h), BoundedWidth b C →
+      ∀ (I : Finset (Fin n)) {s t : Nat},
+      3 * ((2 * b + 1) * 2 ^ (4 * b)) ≤ 2 ^ s →
+      s ≤ I.card - t → t ≤ I.card → I.card ≤ n →
+      collectiveOpCount C I ≤ 2 ^ (n - t)) ∧
+    (∀ ε : ℝ, 0 < ε → ε < 1 →
+      ∃ (δ c₀ : ℝ) (M' : Nat), ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+        ∀ n, (Hf.runtime n : ℝ) ≤
+          M' * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M') := by
+  refine ⟨fun C hC => gated_accuracy_of_fastD Hd C hC, ?_,
+    fun C hb I s t hs hst htI hIn =>
+      collectiveOpCount_saving_shape C hb I hs hst htI hIn,
+    exponent_saving_of_fast Hf⟩
+  intro n h C hgate
+  by_cases hk0 : 0 < Hd.partK n
+  · have hsize : 2 * h ≤ Hd.sizeBound n := by
+      have hs : 2 * h + 2 ≤ Hd.sizeBound n := hgate
+      omega
+    obtain ⟨I, hkI, hfrac⟩ :=
+      badSpecs_fraction_le_errBadFiber_supp C (𝒥 n) (h𝒥sub n)
+        (h𝒥ne n) hk0 (Hd.partK_le n) hsize
+        (fun D hD j => hW C hgate D hD j)
+        (fun I' hI' D hD j => hsupp C hgate I'
+          (Finset.mem_powersetCard.mp (h𝒥sub n hI')).2 D hD j)
+    exact ⟨I, hkI, hfrac⟩
+  · refine ⟨∅, ?_, ?_⟩
+    · rw [Finset.card_empty, Nat.eq_zero_of_not_pos hk0]
+    · rw [badSpecs_empty_card]
+      simp only [Nat.cast_zero, zero_div]
+      exact errBadFiber_nonneg _ _ _ _ W0 n
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -5636,6 +5764,10 @@ theorem tendsto_errBadFiber_paper {ε : ℝ} (hε0 : 0 < ε)
 #print axioms exists_large_weight_wsizeOf1
 #print axioms natAbs_lt_two_pow_wsizeOf_left
 #print axioms capp12_gated_of_eoOf_mint08
+#print axioms sq_seq_tendsto_zero_paper
+#print axioms tendsto_errBadFiber_paper
+#print axioms collectiveOpCount_saving_shape
+#print axioms capp12_gated_of_eoOf_mint09
 #print axioms centralBinom_sq_mul_le
 #print axioms choose_sq_mul_succ_le
 #print axioms fiberAbs_sq_mul_le
