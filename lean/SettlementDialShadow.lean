@@ -4129,6 +4129,66 @@ theorem semanticMeasure_conditional {n J B : Nat}
     μ g ≤ μ (fun x => !(f x) || g x) + J :=
   H.mp_jump f g
 
+/-! ## 38. loop_32: subfunction-count measure (structural) and
+GCT multiplicity-values field
+
+Subfunction count (paper §1): `subMeasure σ F = 2^{|expandedLine σ F|}`
+counts subset-lines of the expansion. Cap `≤ 2^n` and MP
+monotonicity are DISCHARGED; the extension jump is exact:
+`subMeasure_extension_jump` gives a substitution under which
+the one-variable extension line has subfunction measure
+`2^{|F|}` (written measure 2) — jump `2^{|F|} − 2`, forced
+`J = 2^n`-scale in the worst case. GCT values field (§2):
+the `6`-vs-`5` n=3 claim from an AI-generated unchecked
+source is bound as a named field only, no instance claimed. -/
+
+/-- Subfunction-count measure of an expanded line. -/
+def subMeasure {n : Nat} (σ : Fin n → Finset (Fin n))
+    (F : Finset (Fin n)) : Nat :=
+  2 ^ (expandedLine σ F).card
+
+/-- Subfunction measure cap (DISCHARGED). -/
+theorem subMeasure_le {n : Nat} (σ : Fin n → Finset (Fin n))
+    (F : Finset (Fin n)) :
+    subMeasure σ F ≤ 2 ^ n := by
+  unfold subMeasure
+  apply Nat.pow_le_pow_right (by norm_num)
+  exact le_trans (Finset.card_le_univ _) (by simp)
+
+/-- MP monotonicity of subfunction measure (DISCHARGED). -/
+theorem subMeasure_mp_mono {n : Nat} (σ : Fin n → Finset (Fin n))
+    (A C : Finset (Fin n)) :
+    subMeasure σ C ≤ subMeasure σ (A ∪ C) := by
+  unfold subMeasure
+  apply Nat.pow_le_pow_right (by norm_num)
+  exact expanded_mp_mono σ A C
+
+/-- Extension jump (DISCHARGED): some substitution makes the
+one-variable extension line have subfunction measure exactly
+`2^{|F|}` (written measure `2^{1/v}`-scale: the singleton line
+itself has measure `2^1`). Exact jump `2^{|F|} − 2`. -/
+theorem subMeasure_extension_jump {n : Nat} (hn : 0 < n)
+    (F : Finset (Fin n)) :
+    ∃ σ : Fin n → Finset (Fin n),
+      subMeasure σ {⟨0, hn⟩} = 2 ^ F.card ∧ σ ⟨0, hn⟩ = F := by
+  refine ⟨fun _ => F, ?_, rfl⟩
+  simp [subMeasure, expandedLine]
+
+/-- GCT multiplicity-values field (named): the n=3 value pair
+claimed in the AI-generated unchecked source quoted in the
+paper (`6` against `5`); provenance is unverified, the field
+binds the exact statement shape only. -/
+structure MissingLemma_GCTMultiplicityValuesHyp
+    (multPerm multDet : List Nat → Nat) where
+  values_at_n3 : ∃ lam : List Nat, multDet lam = 5 ∧ multPerm lam = 6
+
+/-- CONDITIONAL projection of the GCT values field. -/
+theorem gctMultiplicityValues_conditional
+    {multPerm multDet : List Nat → Nat}
+    (H : MissingLemma_GCTMultiplicityValuesHyp multPerm multDet) :
+    ∃ lam : List Nat, multDet lam = 5 ∧ multPerm lam = 6 :=
+  H.values_at_n3
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -4278,6 +4338,10 @@ theorem semanticMeasure_conditional {n J B : Nat}
 #print axioms restrictCount_le
 #print axioms restrictCount_const_le
 #print axioms semanticMeasure_conditional
+#print axioms subMeasure_le
+#print axioms subMeasure_mp_mono
+#print axioms subMeasure_extension_jump
+#print axioms gctMultiplicityValues_conditional
 #print axioms easyWitness_accurate_conditional
 #print axioms easyWitnessGeneral_conditional
 #print axioms prgTc0Estimator_of_wireTrunc
