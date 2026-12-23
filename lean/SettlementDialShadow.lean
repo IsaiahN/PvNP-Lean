@@ -1994,6 +1994,180 @@ theorem smallBiasTc0_conditional {CircD : Nat → Type}
     |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
   H.accurate d c C hC
 
+/-! ## 16. loop_10: wire-truncation estimator (decay-profile
+survivor class) and the general truncation refused field
+
+Truncation (paper §1): keep the largest-|weight| wires up to
+the HHTT total budget `n^{1+δ(d)}`, then PRG-estimate the
+truncated circuit (§15 machinery). Per-gate flip probability
+is controlled by the dropped/total standard-deviation ratio
+(anticoncentration of the gate's linear form): geometric
+weight decay gives ratio `2^{−W}` (exact flip terms in the
+paper); equal weights (majority) give ratio →1 with flip
+`= 1/2` at the computed parameters. The survivor class is
+decay-profile circuits under the budget guard; general
+truncation is the refused field below. MILESTONE-ONLY. -/
+
+/-- Truncated-circuit separation shape (loop_10): not every
+language in the NEXP-class predicate is in the decay-profile
+truncated TC0 predicate. Milestone-only. -/
+def SepTc0Trunc (Lang : Type) (memNEXP : Lang → Prop)
+    (memTc0Trunc : Lang → Prop) : Prop :=
+  ¬ ∀ L : Lang, memNEXP L → memTc0Trunc L
+
+/-- Wire-truncation estimator bundle (named): accuracy only
+under the `truncBounded` guard (weight-decay profile with
+dropped-ratio budget + truncated wire total within the HHTT
+budget; paper §1). The truncation-error content is the
+`accurate_truncbounded` field. -/
+structure WireTruncEstimatorHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (truncBounded : ∀ d, CircD d → Prop) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate_truncbounded : ∀ (d c : Nat) (C : CircD d), truncBounded d C →
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection: truncation-guarded accuracy. -/
+theorem wireTruncEstimator_accurate_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {truncBounded : ∀ d, CircD d → Prop}
+    (H : WireTruncEstimatorHyp CircD inputLen size acceptProb truncBounded)
+    (d c : Nat) (C : CircD d) (ht : truncBounded d C)
+    (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate_truncbounded d c C ht hC
+
+/-- Truncation transfer field (named, not inhabited). -/
+structure WireTruncSepTransferHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (truncBounded : ∀ d, CircD d → Prop)
+    (Lang : Type) (memNEXP memTc0Trunc : Lang → Prop) where
+  transfer : WireTruncEstimatorHyp CircD inputLen size acceptProb truncBounded →
+    SepTc0Trunc Lang memNEXP memTc0Trunc
+
+/-- Hierarchy step at the truncation class (named). -/
+structure HierarchyStepTc0TruncHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (truncBounded : ∀ d, CircD d → Prop)
+    (Lang : Type) (memNEXP memTc0Trunc : Lang → Prop) where
+  step : (∀ L : Lang, memNEXP L → memTc0Trunc L) →
+    WireTruncEstimatorHyp CircD inputLen size acceptProb truncBounded → False
+
+/-- T4 implies truncation transfer (replay). -/
+theorem transfer_of_hierarchyStep_Tc0Trunc {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {truncBounded : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memTc0Trunc : Lang → Prop}
+    (H : HierarchyStepTc0TruncHyp CircD inputLen size acceptProb truncBounded
+      Lang memNEXP memTc0Trunc) :
+    WireTruncSepTransferHyp CircD inputLen size acceptProb truncBounded
+      Lang memNEXP memTc0Trunc :=
+  ⟨fun hd hall => H.step hall hd⟩
+
+/-- Truncation transfer implies T4 (replay). -/
+theorem hierarchyStep_of_transfer_Tc0Trunc {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {truncBounded : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memTc0Trunc : Lang → Prop}
+    (H : WireTruncSepTransferHyp CircD inputLen size acceptProb truncBounded
+      Lang memNEXP memTc0Trunc) :
+    HierarchyStepTc0TruncHyp CircD inputLen size acceptProb truncBounded
+      Lang memNEXP memTc0Trunc :=
+  ⟨fun hall hd => H.transfer hd hall⟩
+
+/-- Exactness at the truncation class (replay). -/
+theorem transfer_iff_hierarchyStep_Tc0Trunc {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {truncBounded : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memTc0Trunc : Lang → Prop} :
+    Nonempty (WireTruncSepTransferHyp CircD inputLen size acceptProb truncBounded
+        Lang memNEXP memTc0Trunc) ↔
+      Nonempty (HierarchyStepTc0TruncHyp CircD inputLen size acceptProb
+        truncBounded Lang memNEXP memTc0Trunc) :=
+  ⟨fun ⟨H⟩ => ⟨hierarchyStep_of_transfer_Tc0Trunc H⟩,
+   fun ⟨H⟩ => ⟨transfer_of_hierarchyStep_Tc0Trunc H⟩⟩
+
+/-- CONDITIONAL derivation at the truncation class: estimator
+plus named transfer give `SepTc0Trunc` (milestone-only). -/
+theorem sepTc0Trunc_of_estimator {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {truncBounded : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memTc0Trunc : Lang → Prop}
+    (htransfer : WireTruncSepTransferHyp CircD inputLen size acceptProb
+      truncBounded Lang memNEXP memTc0Trunc)
+    (hest : WireTruncEstimatorHyp CircD inputLen size acceptProb truncBounded) :
+    SepTc0Trunc Lang memNEXP memTc0Trunc :=
+  htransfer.transfer hest
+
+/-- Truncation pin bundle (replay of §8–§15 shape). -/
+structure Tc0TruncPinHypV3 (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (truncBounded : ∀ d, CircD d → Prop)
+    (slotOk thrOk fpOk : Prop) where
+  bump : LockstepBumpHyp slotOk thrOk fpOk
+  estimator : WireTruncEstimatorHyp CircD inputLen size acceptProb truncBounded
+
+/-- **TRUNCATION FINAL INSTANCE (conditional,
+milestone-only).** Five-conjunct mirror; verdict conjuncts
+named as before. Not TC0. -/
+theorem tc0Trunc_prog_instance_final {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {truncBounded : ∀ d, CircD d → Prop}
+    {LangT : Type} {memNEXPT memTc0TruncT : LangT → Prop}
+    {slotOk thrOk fpOk : Prop}
+    {SizeEmpty StepsEmpty ConsumedForced TmPoly : Prop}
+    (htierC : Tc0TruncPinHypV3 CircD inputLen size acceptProb truncBounded
+      slotOk thrOk fpOk)
+    (htransfer : WireTruncSepTransferHyp CircD inputLen size acceptProb
+      truncBounded LangT memNEXPT memTc0TruncT)
+    (hsize : SizeEmpty) (hsteps : StepsEmpty)
+    (hconsumed : ConsumedForced) (htm : TmPoly) :
+    SizeEmpty ∧ StepsEmpty ∧ ConsumedForced ∧
+      SepTc0Trunc LangT memNEXPT memTc0TruncT ∧ TmPoly :=
+  ⟨hsize, hsteps, hconsumed,
+    sepTc0Trunc_of_estimator htransfer htierC.estimator, htm⟩
+
+/-- General wire-truncation field (named, REFUSED in general
+by the paper's equal-weight term: Maj truncation flip
+`1/2` at computed parameters, amplified Θ(√m) per level). -/
+structure MissingLemma_WireTruncationHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection of the general truncation field. -/
+theorem wireTruncation_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MissingLemma_WireTruncationHyp CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate d c C hC
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -2065,5 +2239,10 @@ theorem smallBiasTc0_conditional {CircD : Nat → Type}
 #print axioms tc0Wire_prog_instance_final
 #print axioms l2ApproxComposition_conditional
 #print axioms smallBiasTc0_conditional
+#print axioms wireTruncEstimator_accurate_conditional
+#print axioms transfer_iff_hierarchyStep_Tc0Trunc
+#print axioms sepTc0Trunc_of_estimator
+#print axioms tc0Trunc_prog_instance_final
+#print axioms wireTruncation_conditional
 
 end SettlementDialShadow
