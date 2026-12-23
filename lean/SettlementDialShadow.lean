@@ -3318,6 +3318,158 @@ theorem restrictionRecursion_conditional {CircD : Nat → Type}
     |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
   H.accurate d c C hC
 
+/-! ## 28. loop_22: subfunction (BDD-style) DP estimator and the
+general residual-count field
+
+Residual DP (paper §1): nodes are canonical residual circuits
+after fixing a prefix of variables (gate-wise threshold+offset
+form); counting by DAG traversal with weights `2^{remaining}`
+is exact by conditioning. Runtime is `#distinct residuals ×
+transition cost`. Residual counts: F_repMaj^d `O(n^2)` nodes
+(threshold parameter only), F_nested `m+1` states per level
+(interval index), identity+top-Maj `O(n^2)`; random-subset
+adversarial family `2^t` residuals at level `t` (subset-sum
+injectivity, brute-forced at n=14: full `2^t` at every t) —
+general runtime refused by that term. -/
+
+/-- Subfunction-DP estimator bundle (named): accuracy only
+under the `boundedResidual` guard (distinct-residual count
+within budget). -/
+structure SubfunctionDPEstimatorHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (residualCount : ∀ d, CircD d → Nat)
+    (boundedResidual : ∀ d, CircD d → Prop) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate_residualbounded : ∀ (d c : Nat) (C : CircD d),
+    boundedResidual d C → size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection: subfunction-DP accuracy. -/
+theorem subfunctionDP_accurate_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {residualCount : ∀ d, CircD d → Nat}
+    {boundedResidual : ∀ d, CircD d → Prop}
+    (H : SubfunctionDPEstimatorHyp CircD inputLen size acceptProb
+      residualCount boundedResidual)
+    (d c : Nat) (C : CircD d) (hb : boundedResidual d C)
+    (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate_residualbounded d c C hb hC
+
+/-- General subfunction-DP field (named, REFUSED in general by
+the paper: random-subset family forces `2^t` residuals at
+level `t`, total `2^{n+1}` nodes). Runtime carries the
+`#residuals × transition` decomposition. -/
+structure MissingLemma_SubfunctionDPHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  residualCount : ∀ (d c : Nat), CircD d → Nat
+  transCost : ∀ (d c : Nat), CircD d → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  total_bound : ∀ (d c : Nat) (C : CircD d),
+    residualCount d c C * transCost d c C ≤ runtime d c (inputLen d C)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection of the general subfunction-DP field. -/
+theorem subfunctionDPGeneral_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MissingLemma_SubfunctionDPHyp CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate d c C hC
+
+/-! ## 29. loop_17/23: settlement-route implication skeletons
+(proof complexity, GCT, monotone, SETH)
+
+Conditional shapes only (paper dial_23): each structure binds
+one opened implication theorem's *statement shape* with its
+hypotheses as named Prop parameters. No instance is claimed
+for any field. Landing forms are the census Route A/B shapes
+(dial_16 §2): implication to `SepTc0Wire`/`¬∀ memNEXP →
+memPPoly` grade as stated per structure (milestone scope
+recorded in the paper, not in these field types). -/
+
+/-- Proof-complexity route field (named): an EF/iEF lower-bound
+premise plus simulation/derandomization lemmas imply the
+TC0 separation shape. Opened implication shapes are quoted in
+the paper (Pich–Santhanam 2023 form; Arteche et al. ICALP
+2024 conditional iEF form). -/
+structure ProofComplexityRouteHyp (Lang : Type)
+    (memNEXP memTC0 : Lang → Prop)
+    (efLB simLemmas : Prop) where
+  transfer : efLB → simLemmas → SepTC0 Lang memNEXP memTC0
+
+/-- CONDITIONAL projection of the proof-complexity route. -/
+theorem proofComplexityRoute_conditional {Lang : Type}
+    {memNEXP memTC0 : Lang → Prop} {efLB simLemmas : Prop}
+    (H : ProofComplexityRouteHyp Lang memNEXP memTC0 efLB simLemmas)
+    (hlb : efLB) (hsim : simLemmas) :
+    SepTC0 Lang memNEXP memTC0 :=
+  H.transfer hlb hsim
+
+/-- GCT route field (named): an occurrence/multiplicity
+obstruction premise plus the padding/translation lemmas imply
+the P/poly-grade negated containment. Opened obstruction
+existence is open (paper §2); no instance claimed. -/
+structure GCTRouteHyp (Lang : Type)
+    (memNEXP memPPoly : Lang → Prop)
+    (obstruction paddingLemmas : Prop) where
+  transfer : obstruction → paddingLemmas →
+    ¬ ∀ L : Lang, memNEXP L → memPPoly L
+
+/-- CONDITIONAL projection of the GCT route. -/
+theorem gctRoute_conditional {Lang : Type}
+    {memNEXP memPPoly : Lang → Prop}
+    {obstruction paddingLemmas : Prop}
+    (H : GCTRouteHyp Lang memNEXP memPPoly obstruction paddingLemmas)
+    (ho : obstruction) (hp : paddingLemmas) :
+    ¬ ∀ L : Lang, memNEXP L → memPPoly L :=
+  H.transfer ho hp
+
+/-- Monotone route field (named): a monotone-circuit lower
+bound premise implies separation only against the monotone
+class predicate (gap to general circuits recorded in the
+paper; no general conclusion is bound here). -/
+structure MonotoneRouteHyp (Lang : Type)
+    (memNEXP memMono : Lang → Prop) (monoLB : Prop) where
+  transfer : monoLB → ¬ ∀ L : Lang, memNEXP L → memMono L
+
+/-- CONDITIONAL projection of the monotone route. -/
+theorem monotoneRoute_conditional {Lang : Type}
+    {memNEXP memMono : Lang → Prop} {monoLB : Prop}
+    (H : MonotoneRouteHyp Lang memNEXP memMono monoLB)
+    (hlb : monoLB) :
+    ¬ ∀ L : Lang, memNEXP L → memMono L :=
+  H.transfer hlb
+
+/-- SETH route field (named): SETH as an assumption-shaped
+premise implies the stated fine-grained lower-bound shape
+(a Prop parameter). SETH itself settles nothing
+unconditionally (paper §3). -/
+structure SethRouteHyp (seth speedupFalse : Prop) where
+  transfer : seth → speedupFalse
+
+/-- CONDITIONAL projection of the SETH route. -/
+theorem sethRoute_conditional {seth speedupFalse : Prop}
+    (H : SethRouteHyp seth speedupFalse) (hs : seth) :
+    speedupFalse :=
+  H.transfer hs
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -3410,6 +3562,10 @@ theorem restrictionRecursion_conditional {CircD : Nat → Type}
 #print axioms gaussianOverlap_conditional
 #print axioms momentClosureDepth2_conditional
 #print axioms tensorOverlap_conditional
+#print axioms proofComplexityRoute_conditional
+#print axioms gctRoute_conditional
+#print axioms monotoneRoute_conditional
+#print axioms sethRoute_conditional
 #print axioms depth2Approx_accurate_conditional
 #print axioms depth2Construction_conditional
 #print axioms sepTC0Hyp_of_depthReduction
@@ -3439,6 +3595,8 @@ theorem restrictionRecursion_conditional {CircD : Nat → Type}
 #print axioms subclassApprox_accurate_conditional
 #print axioms subclassApproxGeneral_conditional
 #print axioms restrictionRecursion_conditional
+#print axioms subfunctionDP_accurate_conditional
+#print axioms subfunctionDPGeneral_conditional
 #print axioms circuitSATSpeedup_conditional
 #print axioms nexpNpTransfer_conditional
 #print axioms efWitness_conditional
