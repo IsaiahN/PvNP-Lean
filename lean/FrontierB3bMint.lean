@@ -7200,6 +7200,175 @@ theorem eventually_hpackHyper_paper {ε : ℝ}
           pow_le_pow_left₀ (by positivity) hDge _
   exact_mod_cast hltR
 
+/-! ## Stage 32 (mint_12): nontrivial restriction choice family
+
+`restrictPoly G R`: monomials meeting `R` are dropped
+(variable restriction `v i = 0` on `R`). Evaluation is
+exact on assignments vanishing on `R`
+(`eval_restrictPoly`), and degree bounds are preserved
+(monomial subset). Restriction patterns are bit
+patterns: `patternOf q = {v : bit_{code v}(q) = 0}` for
+an explicit variable code, so `P_{r,a}` genuinely
+depends on `r + a` (mint_11's family was constant).
+`P_{r,a} :=` restrict the transform polys by
+`patternOf (r.val + a.val)`; counts `Rr Aa`
+parameterized (paper form `Rr = 2^{⌊n^{ε/100}⌋₊}`).
+
+Degree: restriction does not increase degree, so on
+`BoundedWidth b` the family has degree `≤ 2b`, hence
+`≤ ⌊n^{1-ε/6}⌋₊` eventually
+(`eventually_choice_family2_degree_floor`, from
+mint_11 `eventually_two_mul_le_floor_rpow`).
+
+Residuals (exact): (i) distinct patterns number at
+most `2^{#vars} ≤ 2^{4h}` — on `BoundedWidth b`
+(`h ≤ b`) at most `2^{4b}`, so the paper count
+`2^{n^{ε/100}}` distinct restrictions is impossible
+on the subclass; for general gates (`h` large) the
+degree bound `2h` exceeds the paper floor. The two
+requirements (many distinct restrictions, low degree)
+are met in opposite regimes in this construction.
+(ii) correctness is the exact restricted-evaluation
+form under the pattern-vanishing hypothesis on the
+assignment, not the paper's probabilistic
+`a(z,r)` approximation statement. -/
+
+/-- Variable restriction of a poly gate: drop
+monomials meeting `R`. -/
+def restrictPoly {ι : Type*} [DecidableEq ι] (G : PolyF2Gate ι)
+    (R : Finset ι) : PolyF2Gate ι where
+  mons := G.mons.filter (fun s => ∀ i ∈ s, i ∉ R)
+
+/-- DISCHARGED: restricted monomials are a subset. -/
+theorem restrictPoly_mons_subset {ι : Type*} [DecidableEq ι]
+    (G : PolyF2Gate ι) (R : Finset ι) :
+    (restrictPoly G R).mons ⊆ G.mons := by
+  intro s hs
+  exact (Finset.mem_filter.mp hs).1
+
+/-- DISCHARGED: degree bounds pass to subsets. -/
+theorem degreeBound_of_mons_subset {ι : Type*}
+    {G G' : PolyF2Gate ι} {D : Nat}
+    (hsub : G'.mons ⊆ G.mons) (hD : G.DegreeBound D) :
+    G'.DegreeBound D :=
+  fun s hs => hD s (hsub hs)
+
+/-- DISCHARGED: degree bounds weaken upward. -/
+theorem degreeBound_mono {ι : Type*} {G : PolyF2Gate ι}
+    {D₁ D₂ : Nat} (h : D₁ ≤ D₂) (hD : G.DegreeBound D₁) :
+    G.DegreeBound D₂ :=
+  fun s hs => le_trans (hD s hs) h
+
+/-- DISCHARGED (restricted evaluation): on assignments
+vanishing on `R`, the restricted poly evaluates
+exactly as the original. -/
+theorem eval_restrictPoly {ι : Type*} [DecidableEq ι] (G : PolyF2Gate ι)
+    (R : Finset ι) (v : ι → ZMod 2)
+    (hv : ∀ i ∈ R, v i = 0) :
+    (restrictPoly G R).eval v = G.eval v := by
+  show (∑ s ∈ G.mons.filter (fun s => ∀ i ∈ s, i ∉ R),
+      ∏ i ∈ s, v i) = ∑ s ∈ G.mons, ∏ i ∈ s, v i
+  rw [Finset.sum_filter]
+  apply Finset.sum_congr rfl
+  intro s _
+  by_cases hs : ∀ i ∈ s, i ∉ R
+  · rw [if_pos hs]
+  · rw [if_neg hs]
+    push_neg at hs
+    obtain ⟨i, hi, hiR⟩ := hs
+    exact (Finset.prod_eq_zero hi (hv i hiR)).symm
+
+/-- Explicit variable code for hidden-bit indices. -/
+def varCode {h : Nat} (v : (Fin h ⊕ Fin h) × Fin 2) : Nat :=
+  (match v.1 with
+   | Sum.inl i => i.val
+   | Sum.inr i => h + i.val) * 2 + v.2.val
+
+/-- Bit restriction pattern of `q`: variables whose
+code-indexed bit of `q` is `0`. -/
+def patternOf {h : Nat} (q : Nat) :
+    Finset ((Fin h ⊕ Fin h) × Fin 2) :=
+  Finset.univ.filter (fun v => (q / 2 ^ varCode v) % 2 = 0)
+
+/-- Nontrivial choice family: transform polys
+restricted by the `(r + a)` bit pattern. -/
+def choiceFamily2Poly {n h : Nat} (C : XorThrThr2 n h)
+    {Rr Aa : Nat} (r : Fin Rr) (a : Fin Aa) :
+    Fin 3 → PolyF2Gate ((Fin h ⊕ Fin h) × Fin 2) :=
+  fun i => restrictPoly ((transform C).poly i)
+    (patternOf (r.val + a.val))
+
+/-- DISCHARGED: degree `≤ 2h` for the restricted
+family (restriction does not increase degree). -/
+theorem choiceFamily2_degree {n h : Nat}
+    (C : XorThrThr2 n h) {Rr Aa : Nat}
+    (r : Fin Rr) (a : Fin Aa) (i : Fin 3) :
+    (choiceFamily2Poly C r a i).DegreeBound
+      (Fintype.card (Fin h ⊕ Fin h)) :=
+  degreeBound_of_mons_subset
+    (restrictPoly_mons_subset _ _) (transform_degreeBound C i)
+
+/-- DISCHARGED: degree `≤ 2b` on `BoundedWidth b`. -/
+theorem choiceFamily2_degree_of_width {n h : Nat}
+    (C : XorThrThr2 n h) {b : Nat} (hb : BoundedWidth b C)
+    {Rr Aa : Nat} (r : Fin Rr) (a : Fin Aa) (i : Fin 3) :
+    (choiceFamily2Poly C r a i).DegreeBound (2 * b) :=
+  degreeBound_of_mons_subset
+    (restrictPoly_mons_subset _ _)
+    ((transform_degreeBound_of_width C hb i).1)
+
+/-- DISCHARGED (restricted-circuit evaluation on
+column assignments): if the assignment's one-hot
+hidden bits vanish on the `(r+a)` pattern, every
+restricted poly evaluates as the transform poly. -/
+theorem choiceFamily2_eval {n h : Nat}
+    (C : XorThrThr2 n h) {Rr Aa : Nat}
+    (r : Fin Rr) (a : Fin Aa) (x : Fin n → Bool)
+    (hv : ∀ i ∈ patternOf (r.val + a.val),
+      oneHotVec ((transform C).hiddenBits x) i = 0)
+    (i : Fin 3) :
+    (choiceFamily2Poly C r a i).eval
+        (oneHotVec ((transform C).hiddenBits x)) =
+      ((transform C).poly i).eval
+        (oneHotVec ((transform C).hiddenBits x)) :=
+  eval_restrictPoly _ _ _ hv
+
+/-- DISCHARGED (existence on the subclass): the
+restricted family exists with degree `≤ 2b` and
+exact restricted evaluation. -/
+theorem exists_choice_family2_of_boundedWidth {n h : Nat}
+    (C : XorThrThr2 n h) {b : Nat} (hb : BoundedWidth b C)
+    {Rr Aa : Nat} :
+    ∃ P : Fin Rr → Fin Aa → Fin 3 →
+        PolyF2Gate ((Fin h ⊕ Fin h) × Fin 2),
+      (∀ r a i, (P r a i).DegreeBound (2 * b)) ∧
+      ∀ r a x,
+        (∀ i ∈ patternOf (r.val + a.val),
+          oneHotVec ((transform C).hiddenBits x) i = 0) →
+        ∀ i, (P r a i).eval
+            (oneHotVec ((transform C).hiddenBits x)) =
+          ((transform C).poly i).eval
+            (oneHotVec ((transform C).hiddenBits x)) :=
+  ⟨choiceFamily2Poly C,
+    fun r a i => choiceFamily2_degree_of_width C hb r a i,
+    fun r a x hv i => choiceFamily2_eval C r a x hv i⟩
+
+/-- DISCHARGED (paper degree form on the subclass):
+eventually the restricted family has degree
+`≤ ⌊n^{1-ε/6}⌋₊` on `BoundedWidth b` circuits. -/
+theorem eventually_choice_family2_degree_floor {ε : ℝ}
+    (hε0 : 0 < ε) (hε1 : ε < 1) (b : Nat) :
+    ∀ᶠ (n : Nat) in atTop,
+      ∀ {h : Nat} (C : XorThrThr2 n h), BoundedWidth b C →
+        ∀ {Rr Aa : Nat} (r : Fin Rr) (a : Fin Aa) (i : Fin 3),
+          (choiceFamily2Poly C r a i).DegreeBound
+            ⌊(n : ℝ) ^ (1 - ε / 6)⌋₊ := by
+  filter_upwards [eventually_two_mul_le_floor_rpow hε0 hε1 b]
+    with n hn
+  intro h C hb Rr Aa r a i
+  exact degreeBound_mono hn
+    (choiceFamily2_degree_of_width C hb r a i)
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -7269,6 +7438,11 @@ theorem eventually_hpackHyper_paper {ε : ℝ}
 #print axioms choiceFamily_totalCost_le
 #print axioms capp12_gated_of_mintHypF
 #print axioms eventually_hpackHyper_paper
+#print axioms eval_restrictPoly
+#print axioms choiceFamily2_degree_of_width
+#print axioms choiceFamily2_eval
+#print axioms exists_choice_family2_of_boundedWidth
+#print axioms eventually_choice_family2_degree_floor
 #print axioms sq_tendsto_zero_of_relations
 #print axioms paper_num_bound
 #print axioms paper_den_bound
