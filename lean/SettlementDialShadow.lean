@@ -604,6 +604,196 @@ theorem no_global_coding_gap_Tc0 :
       classifyDialGap .gCast = "engineering" :=
   ⟨rfl, rfl, rfl⟩
 
+/-! ## 8. loop_02: restricted ACC0[MAJ] milestone (M4 sub-target)
+
+MILESTONE-ONLY shapes: the restricted class below is ACC0[MAJ]
+at depth `> 2` *with the disjoint-support restriction* (children
+of every gate have pairwise disjoint input supports; the
+read-once/disjoint subclass for which the distribution-DP
+estimator of the paper is exact). This is not TC0, not general
+ACC0[MAJ] (shared supports reintroduce the gen_02 correlation
+bias), and `SepAccMaj` is a milestone statement, not a
+settlement. The estimator fields are named, not inhabited in
+Lean; the paper records the DP argument candidate-internally. -/
+
+/-- Restricted separation shape (M4): not every language in the
+NEXP-class predicate is in the restricted ACC0[MAJ] predicate.
+Milestone-only; no settlement claim. -/
+def SepAccMaj (Lang : Type) (memNEXP : Lang → Prop)
+    (memAccMaj : Lang → Prop) : Prop :=
+  ¬ ∀ L : Lang, memNEXP L → memAccMaj L
+
+/-- Restricted estimator bundle (named, NOT inhabited): the
+`SepTC0Hyp` components under the disjoint-support guard. Accuracy
+is asserted only on circuits satisfying `disjoint d C` (the
+read-once restriction) under the size cap — exactly the subclass
+where gated distribution convolutions are exact. -/
+structure AccMajEstimatorHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (disjoint : ∀ d, CircD d → Prop) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate_disjoint : ∀ (d c : Nat) (C : CircD d), disjoint d C →
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection: restricted accuracy at `(d, c)`. -/
+theorem accMajEstimator_accurate_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {disjoint : ∀ d, CircD d → Prop}
+    (H : AccMajEstimatorHyp CircD inputLen size acceptProb disjoint)
+    (d c : Nat) (C : CircD d) (hdisj : disjoint d C)
+    (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate_disjoint d c C hdisj hC
+
+/-- CONDITIONAL projection: restricted runtime shape. -/
+theorem accMajEstimator_runtime_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {disjoint : ∀ d, CircD d → Prop}
+    (H : AccMajEstimatorHyp CircD inputLen size acceptProb disjoint)
+    (d c : Nat) : Tc0RuntimeShape (H.runtime d c) :=
+  H.fast d c
+
+/-- The general TC0 estimator bundle restricts to the restricted
+bundle (disjoint guard dropped on the accuracy field): the
+restricted class hypothesis is strictly weaker. Construction,
+discharged. -/
+def accMajEstimator_of_sepTC0Hyp {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {disjoint : ∀ d, CircD d → Prop}
+    (H : SepTC0Hyp CircD inputLen size acceptProb) :
+    AccMajEstimatorHyp CircD inputLen size acceptProb disjoint :=
+  ⟨H.estimate, H.err, H.runtime, H.fast, H.err_tendsto_zero,
+    fun d c C _ hC => H.accurate d c C hC⟩
+
+/-- The star estimator (dial_01 §6) is a restricted estimator
+under the star-budget predicate as the restriction: accuracy on
+budget-satisfying circuits is exactly its guarded field.
+Construction, discharged; the budget field itself remains the
+named `MissingLemma_StarMixedBoundHyp`. -/
+def accMajEstimator_of_star {CircD : Nat → Type}
+    {inputLen size mixedVars : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ} {k : Nat}
+    (H : MissingLemma_StarEstimatorHyp CircD inputLen size mixedVars
+      acceptProb k) :
+    AccMajEstimatorHyp CircD inputLen size acceptProb
+      (fun d C => mixedVars d C ≤ (inputLen d C) ^ k) :=
+  ⟨H.starEst, H.err, H.runtime, H.fast, H.err_tendsto_zero,
+    fun d c C hmix hC => H.accurate_guarded d c C hC hmix⟩
+
+/-- Restricted transfer field (named, not inhabited): Williams
+diagonalization content at the restricted class, as in §3. -/
+structure AccMajSepTransferHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (disjoint : ∀ d, CircD d → Prop)
+    (Lang : Type) (memNEXP memAccMaj : Lang → Prop) where
+  transfer : AccMajEstimatorHyp CircD inputLen size acceptProb disjoint →
+    SepAccMaj Lang memNEXP memAccMaj
+
+/-- Restricted hierarchy step (named): containment in the
+restricted class plus the restricted estimator is contradictory. -/
+structure HierarchyStepAccMajHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (disjoint : ∀ d, CircD d → Prop)
+    (Lang : Type) (memNEXP memAccMaj : Lang → Prop) where
+  step : (∀ L : Lang, memNEXP L → memAccMaj L) →
+    AccMajEstimatorHyp CircD inputLen size acceptProb disjoint → False
+
+/-- T4 implies restricted transfer (replay). -/
+theorem transfer_of_hierarchyStep_AccMaj {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {disjoint : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMaj : Lang → Prop}
+    (H : HierarchyStepAccMajHyp CircD inputLen size acceptProb disjoint
+      Lang memNEXP memAccMaj) :
+    AccMajSepTransferHyp CircD inputLen size acceptProb disjoint
+      Lang memNEXP memAccMaj :=
+  ⟨fun hd hall => H.step hall hd⟩
+
+/-- Restricted transfer implies T4 (replay). -/
+theorem hierarchyStep_of_transfer_AccMaj {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {disjoint : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMaj : Lang → Prop}
+    (H : AccMajSepTransferHyp CircD inputLen size acceptProb disjoint
+      Lang memNEXP memAccMaj) :
+    HierarchyStepAccMajHyp CircD inputLen size acceptProb disjoint
+      Lang memNEXP memAccMaj :=
+  ⟨fun hall hd => H.transfer hd hall⟩
+
+/-- Exactness at the restricted class (replay of
+`transfer_iff_hierarchyStep_Tc0`). -/
+theorem transfer_iff_hierarchyStep_AccMaj {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {disjoint : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMaj : Lang → Prop} :
+    Nonempty (AccMajSepTransferHyp CircD inputLen size acceptProb disjoint
+        Lang memNEXP memAccMaj) ↔
+      Nonempty (HierarchyStepAccMajHyp CircD inputLen size acceptProb disjoint
+        Lang memNEXP memAccMaj) :=
+  ⟨fun ⟨H⟩ => ⟨hierarchyStep_of_transfer_AccMaj H⟩,
+   fun ⟨H⟩ => ⟨transfer_of_hierarchyStep_AccMaj H⟩⟩
+
+/-- CONDITIONAL derivation at the restricted class: restricted
+estimator plus named transfer give `SepAccMaj` (milestone-only). -/
+theorem sepAccMaj_of_estimator {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {disjoint : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMaj : Lang → Prop}
+    (htransfer : AccMajSepTransferHyp CircD inputLen size acceptProb disjoint
+      Lang memNEXP memAccMaj)
+    (hest : AccMajEstimatorHyp CircD inputLen size acceptProb disjoint) :
+    SepAccMaj Lang memNEXP memAccMaj :=
+  htransfer.transfer hest
+
+/-- Restricted pin bundle (replay of `Tc0PinHypV3` shape): bump
+fields plus the restricted estimator bundle. Named, not inhabited. -/
+structure AccMajPinHypV3 (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (disjoint : ∀ d, CircD d → Prop)
+    (slotOk thrOk fpOk : Prop) where
+  bump : LockstepBumpHyp slotOk thrOk fpOk
+  estimator : AccMajEstimatorHyp CircD inputLen size acceptProb disjoint
+
+/-- **RESTRICTED FINAL INSTANCE (conditional, milestone-only).**
+Five-conjunct mirror at the restricted class; the four verdict
+conjuncts are named Props as in `tc0_prog_instance_final`
+(discharge at import), the separation conjunct is `SepAccMaj`.
+Not TC0, not a settlement. -/
+theorem accMaj_prog_instance_final {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {disjoint : ∀ d, CircD d → Prop}
+    {LangT : Type} {memNEXPT memAccMajT : LangT → Prop}
+    {slotOk thrOk fpOk : Prop}
+    {SizeEmpty StepsEmpty ConsumedForced TmPoly : Prop}
+    (htierC : AccMajPinHypV3 CircD inputLen size acceptProb disjoint
+      slotOk thrOk fpOk)
+    (htransfer : AccMajSepTransferHyp CircD inputLen size acceptProb disjoint
+      LangT memNEXPT memAccMajT)
+    (hsize : SizeEmpty) (hsteps : StepsEmpty)
+    (hconsumed : ConsumedForced) (htm : TmPoly) :
+    SizeEmpty ∧ StepsEmpty ∧ ConsumedForced ∧
+      SepAccMaj LangT memNEXPT memAccMajT ∧ TmPoly :=
+  ⟨hsize, hsteps, hconsumed,
+    sepAccMaj_of_estimator htransfer htierC.estimator, htm⟩
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -630,5 +820,12 @@ theorem no_global_coding_gap_Tc0 :
 #print axioms classifyDialGap_inputLen
 #print axioms classifyDialGap_alg
 #print axioms no_global_coding_gap_Tc0
+#print axioms accMajEstimator_accurate_conditional
+#print axioms accMajEstimator_runtime_conditional
+#print axioms accMajEstimator_of_sepTC0Hyp
+#print axioms accMajEstimator_of_star
+#print axioms transfer_iff_hierarchyStep_AccMaj
+#print axioms sepAccMaj_of_estimator
+#print axioms accMaj_prog_instance_final
 
 end SettlementDialShadow
