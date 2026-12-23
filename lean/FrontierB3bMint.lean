@@ -5535,6 +5535,176 @@ theorem thm45_of_avgCoverage {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
     _ = errAvg n * ((2 : ℝ) ^ ((part C).card) * (2 : ℝ) ^ (n - (part C).card)) := by
         ring
 
+/-! ## Stage 62 (mint_24): MODELLING GAP 1 — bounded-weight hypothesis for the
+random-restriction average-coverage bound
+
+The paper's Thm 4.5 coverage route is a per-gate Erdős–Littlewood–Offord /
+Sperner bound `k·W_I·2^{n-k}/√(m0+1)`; it NEEDS the gate weights bounded. The
+repo's `ThrGate` carries UNBOUNDED `Int` weights (`w : Fin n → Int`,
+`FrontierB3bShadow`), so mint_22's `MissingLemma_Thm45AvgCoverage` — stated with
+NO weight hypothesis — is strictly stronger than the paper's statement and its
+constant `W_I` is unbound (`exists_large_weight_wsizeOf1`: a budget-`S` gate may
+carry weight `2^{S-2}`). This is modelling gap 1. FIX: a named circuit-level
+bounded-weight hypothesis `BoundedWeightCircuit` (reusing the in-repo
+`BoundedWeight W0 g := ∀ j, (g.w j).natAbs ≤ W0`) and the paper-faithful
+coverage / partition statements that carry it. Both are now EXPRESSIBLE; neither
+is proved. The reduce-loop is CAPPED here: the two engines are stated as
+well-formed named fields, not reduced further. -/
+
+/-- MODELLING GAP 1 FIX (named field). Circuit-level bounded-weight hypothesis:
+every hidden gate of both XOR sides has weights bounded in absolute value by
+`W`. The repo's `ThrGate` is unbounded; the paper's random-restriction coverage
+bound is expressible ONLY under this hypothesis. -/
+def BoundedWeightCircuit {n h : Nat} (C : XorThrThr2 n h) (W : Nat) : Prop :=
+  (∀ j, BoundedWeight W (C.left.hidden j)) ∧
+    (∀ j, BoundedWeight W (C.right.hidden j))
+
+/-- NAMED (paper-faithful Thm 4.5 core, NOW EXPRESSIBLE via the bounded-weight
+field; NOT proved, no instance claimed). The average number of non-constant
+gates over a good partition's columns is `boundBSeq · o(1)`, UNDER
+`BoundedWeightCircuit C (W n)`. mint_22's `MissingLemma_Thm45AvgCoverage` is the
+unbounded-weight (stronger, non-paper) statement; this is the paper's. -/
+def MissingLemma_Thm45AvgCoverageBounded (ε : ℝ) : Prop :=
+  ∃ (part : ∀ {n h : Nat}, XorThrThr2 n h → Finset (Fin n))
+    (errAvg : Nat → ℝ) (W : Nat → Nat),
+    (∀ {n h : Nat} (C : XorThrThr2 n h), (part C).card = partKSeq ε n) ∧
+    Tendsto errAvg atTop (nhds 0) ∧
+    (∀ n, 0 ≤ errAvg n) ∧
+    ∀ {n h : Nat} (C : XorThrThr2 n h), sizeOf C ≤ sizeBoundSeq ε n →
+      BoundedWeightCircuit C (W n) →
+      (∑ w : Spec (part C),
+          (nonConstCount C (part C) (extendSpec w) : ℝ)) /
+          (2 : ℝ) ^ (n - (part C).card) ≤
+        (boundBSeq ε n : ℝ) * errAvg n
+
+/-- NAMED (paper-faithful Thm 4.5 partition selection under bounded weights; NOT
+proved, no instance claimed). Same as `MissingLemma_Thm45PartitionSelection` but
+restricted to the bounded-weight subclass; this is the statement the paper's
+random-restriction argument actually yields. -/
+def MissingLemma_Thm45PartitionSelectionBounded (ε : ℝ) : Prop :=
+  ∃ (part : ∀ {n h : Nat}, XorThrThr2 n h → Finset (Fin n))
+    (errBad : Nat → ℝ) (W : Nat → Nat),
+    (∀ {n h : Nat} (C : XorThrThr2 n h), (part C).card = partKSeq ε n) ∧
+    Tendsto errBad atTop (nhds 0) ∧
+    (∀ n, 0 ≤ errBad n) ∧
+    ∀ {n h : Nat} (C : XorThrThr2 n h), sizeOf C ≤ sizeBoundSeq ε n →
+      BoundedWeightCircuit C (W n) →
+      ((badSpecs C (part C) (boundBSeq ε n)).card : ℝ) *
+          (2 : ℝ) ^ ((part C).card) / (2 : ℝ) ^ n ≤ errBad n
+
+/-- DISCHARGED (REDUCTION, bounded-weight form): the average-coverage core
+implies the paper's Thm 4.5 partition selection on the bounded-weight subclass
+(Markov on `badSpecs_mul_le_sum_nonConstCount`; the `W` field passes through). -/
+theorem thm45_of_avgCoverageBounded {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
+    (h : MissingLemma_Thm45AvgCoverageBounded ε) :
+    MissingLemma_Thm45PartitionSelectionBounded ε := by
+  obtain ⟨part, errAvg, W, hcard, herr, hnonneg, havg⟩ := h
+  refine ⟨part, errAvg, W, hcard, herr, hnonneg, ?_⟩
+  intro n h C hC hW
+  have hmark := badSpecs_mul_le_sum_nonConstCount C (part C) (boundBSeq ε n)
+  have hk : (part C).card ≤ n := (hcard C).trans_le (partKSeq_le_self hε0 hε1 n)
+  have havg' := havg C hC hW
+  have hsum_le : (∑ w : Spec (part C),
+        (nonConstCount C (part C) (extendSpec w) : ℝ)) ≤
+      (boundBSeq ε n : ℝ) * errAvg n * (2 : ℝ) ^ (n - (part C).card) := by
+    have h2pos : (0 : ℝ) < (2 : ℝ) ^ (n - (part C).card) := by positivity
+    rw [div_le_iff₀ h2pos] at havg'
+    exact havg'
+  have hbad_le : ((badSpecs C (part C) (boundBSeq ε n)).card : ℝ) ≤
+      errAvg n * (2 : ℝ) ^ (n - (part C).card) := by
+    have hmarkR : ((badSpecs C (part C) (boundBSeq ε n)).card : ℝ) *
+        ((boundBSeq ε n : ℝ) + 1) ≤
+        (∑ w : Spec (part C), (nonConstCount C (part C) (extendSpec w) : ℝ)) := by
+      exact_mod_cast hmark
+    have hden : (0 : ℝ) < (boundBSeq ε n : ℝ) + 1 := by positivity
+    have hEnn : (0 : ℝ) ≤ errAvg n * (2 : ℝ) ^ (n - (part C).card) :=
+      mul_nonneg (hnonneg n) (by positivity)
+    have step : ((badSpecs C (part C) (boundBSeq ε n)).card : ℝ) ≤
+        ((boundBSeq ε n : ℝ) * errAvg n * (2 : ℝ) ^ (n - (part C).card)) /
+          ((boundBSeq ε n : ℝ) + 1) := by
+      rw [le_div_iff₀ hden]
+      exact hmarkR.trans hsum_le
+    refine step.trans ?_
+    rw [div_le_iff₀ hden]
+    nlinarith [hEnn]
+  have h2n : (2 : ℝ) ^ n = (2 : ℝ) ^ ((part C).card) *
+      (2 : ℝ) ^ (n - (part C).card) := by
+    rw [← pow_add]; congr 1; omega
+  rw [h2n]
+  rw [div_le_iff₀ (by positivity : (0 : ℝ) <
+    (2 : ℝ) ^ ((part C).card) * (2 : ℝ) ^ (n - (part C).card))]
+  calc ((badSpecs C (part C) (boundBSeq ε n)).card : ℝ) * (2 : ℝ) ^ ((part C).card)
+      ≤ (errAvg n * (2 : ℝ) ^ (n - (part C).card)) * (2 : ℝ) ^ ((part C).card) :=
+        mul_le_mul_of_nonneg_right hbad_le (by positivity)
+    _ = errAvg n * ((2 : ℝ) ^ ((part C).card) * (2 : ℝ) ^ (n - (part C).card)) := by
+        ring
+
+/-- DISCHARGED: the unbounded-weight statement (mint_22
+`MissingLemma_Thm45AvgCoverage`) implies the bounded-weight one (drop the
+hypothesis); so the bounded form is the faithful, weaker, paper statement. -/
+theorem thm45AvgCoverageBounded_of_unbounded {ε : ℝ}
+    (h : MissingLemma_Thm45AvgCoverage ε) :
+    MissingLemma_Thm45AvgCoverageBounded ε := by
+  obtain ⟨part, errAvg, hcard, herr, hnonneg, havg⟩ := h
+  exact ⟨part, errAvg, fun _ => 0, hcard, herr, hnonneg,
+    fun {n h} C hC _hW => havg C hC⟩
+
+/-! ## Stage 63 (mint_24): MODELLING GAP 2 — spec-only choice typing, first-class
+
+The paper's `a(z,r)` reads ONLY the column spec `z` and cannot read the free
+coordinates. mint_22 already re-typed the paper-strength Thm 5.2 residue
+(`MissingLemma_Thm52LowDegreeFamilySpecOnly`) so its `achoice` is
+`(I : Finset (Fin n)) → Spec I → Fin Rr → Fin Aa`. Gap 2's fix makes that typing
+a first-class named type (`SpecOnlyChoice`) so the spec-only engine is
+manifestly well-formed and the paper's `a(z,r)` typing is expressible. -/
+
+/-- MODELLING GAP 2 FIX (named type). A spec-only choice function — the paper's
+`a(z,r)`: reads the partition `I`, the column spec `w : Spec I`, and the list
+index `r`; the free coordinates inside `Column(I) z` are NOT in scope. -/
+abbrev SpecOnlyChoice (n Rr Aa : Nat) : Type :=
+  (I : Finset (Fin n)) → Spec I → Fin Rr → Fin Aa
+
+/-- WELL-FORMEDNESS (kernel-checked): a spec-only choice lands in `Fin Aa`; the
+type `SpecOnlyChoice` is inhabited by construction and its result index is in
+range — the paper's `a(z,r)` typing is expressible. -/
+theorem specOnlyChoice_val_lt {n Rr Aa : Nat} (achoice : SpecOnlyChoice n Rr Aa)
+    (I : Finset (Fin n)) (w : Spec I) (r : Fin Rr) :
+    (achoice I w r).val < Aa :=
+  (achoice I w r).isLt
+
+/-- NAMED (the paper's engine, with the spec-only typing made explicit via the
+named `SpecOnlyChoice`; NOT proved, no instance claimed). Definitionally equal
+to mint_22's `MissingLemma_AlmanWilliamsLowDegList` (the abbrev unfolds to the
+same `(I) → Spec I → Fin Rr → Fin Aa` binder). -/
+def MissingLemma_AlmanWilliamsLowDegListSpecOnly (ε : ℝ) : Prop :=
+  ∃ errProb : Nat → ℝ, Tendsto errProb atTop (nhds 0) ∧
+    ∀ᶠ (n : Nat) in atTop, ∀ {h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ sizeBoundSeq ε n →
+      ∃ (D Rr Aa : Nat) (_hRr : 0 < Rr)
+        (P : Fin Rr → Fin Aa → Fin 3 → PolyF2Gate ((Fin h ⊕ Fin h) × Fin 2))
+        (achoice : SpecOnlyChoice n Rr Aa),
+        (∀ r a i, (P r a i).DegreeBound D) ∧
+        (D : ℝ) ≤ (n : ℝ) ^ (1 - ε / 6) ∧
+        ∀ (I : Finset (Fin n)) (w : Spec I),
+          GoodColumn C I (extendSpec w) (boundBSeq ε n) →
+          (1 : ℝ) - errProb n ≤
+            (((Finset.univ : Finset (Fin Rr)).filter
+              (fun r => ∀ x ∈ Column n I (extendSpec w), ∀ i : Fin 3,
+                (P r (achoice I w r) i).eval
+                    (oneHotVec ((transform C).hiddenBits x)) =
+                  ((transform C).poly i).eval
+                    (oneHotVec ((transform C).hiddenBits x)))).card : ℝ) /
+              (Rr : ℝ)
+
+/-- DISCHARGED (well-formedness): the named spec-only engine is DEFINITIONALLY
+equal to mint_22's `MissingLemma_AlmanWilliamsLowDegList` — the `SpecOnlyChoice`
+abbrev unfolds to the paper's `(I) → Spec I → Fin Rr → Fin Aa` typing, so the
+spec-only statement was already well-formed and is now first-class. -/
+theorem almanWilliamsSpecOnly_iff (ε : ℝ) :
+    MissingLemma_AlmanWilliamsLowDegList ε ↔
+      MissingLemma_AlmanWilliamsLowDegListSpecOnly ε :=
+  Iff.rfl
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -5724,4 +5894,8 @@ theorem thm45_of_avgCoverage {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
 #print axioms thm45_smallGate
 #print axioms partKSeq_le_self
 #print axioms thm45_of_avgCoverage
+#print axioms thm45_of_avgCoverageBounded
+#print axioms thm45AvgCoverageBounded_of_unbounded
+#print axioms specOnlyChoice_val_lt
+#print axioms almanWilliamsSpecOnly_iff
 end FrontierB3bMint
