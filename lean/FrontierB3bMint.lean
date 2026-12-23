@@ -8827,6 +8827,96 @@ theorem badSpecs_fraction_split {n h : Nat}
           (Finset.univ.filter (fun j => LargeSupport ε (C.right.hidden j))).card : ℕ) : ℝ) / Real.sqrt ((m0 : ℝ) + 1)) := by
         field_simp
 
+/-! ## Stage 38 (mint_14): per-step fiber-recompute cost
+
+Cost model (explicit definitions, not asymptotic
+claims): evaluating `badCompletions Bad P k` by
+enumeration costs one gate-evaluation pass per
+completion: `perEvalCost h n := (2*h)*n` (2h hidden
+gates × n-coordinate weight sums — `weightOutside` /
+`gateBadSpecs` definitions sum over `≤ n` coordinates
+per gate per spec). `badComplEvalCost` multiplies by
+the completion count `≤ 2^n`
+(`completionsCount_card_le`, from mint_11's
+`card_powersetCard_filter_subset`).
+`greedyStepCost` sums over `≤ n` candidate coordinates;
+`greedyTotalCostCrude` over `k` steps:
+`≤ k·n·(2^n·(2h·n))` DISCHARGED.
+
+Exact gap vs `MintHypF2.runtime_rel` shape
+`(2h)·n²·2^{n-k}`: crude per-eval enumerates ALL
+completions of partial choices (`C(n-r,k-r)` at step
+`r`, up to `2^n` at `r=0`), whereas `runtime_rel`
+assumes per-step cost at final-spec scale
+`2^{n-k}·(2h)`. Ratio `k·2^k` at paper parameters.
+Matching `runtime_rel` requires incremental fiber
+updates across steps (not modelled) — that hypothesis
+remains inside `runtime_rel` as named field; the
+crude bound above is the discharged form. -/
+
+/-- Per-completion evaluation cost model: `2h` gates
+× `n` coordinates. -/
+def perEvalCost (h n : Nat) : Nat :=
+  (2 * h) * n
+
+/-- DISCHARGED: completions of any partial choice
+number at most `2^n`. -/
+theorem completionsCount_card_le {n : Nat}
+    (P : Finset (Fin n)) (k : Nat) (hPk : P.card ≤ k) :
+    (completionsCount P k).card ≤ 2 ^ n := by
+  have h1 : (completionsCount P k).card =
+      (n - P.card).choose (k - P.card) :=
+    card_powersetCard_filter_subset P rfl hPk
+  rw [h1]
+  exact (Nat.choose_le_two_pow _ _).trans
+    (Nat.pow_le_pow_right (by norm_num) (Nat.sub_le n P.card))
+
+/-- Cost of evaluating bad completions by enumeration
+at partial choice `P`. -/
+def badComplEvalCost {n : Nat} (h : Nat)
+    (Bad : Finset (Finset (Fin n))) (P : Finset (Fin n))
+    (k : Nat) : Nat :=
+  (completionsCount P k).card * perEvalCost h n
+
+/-- DISCHARGED: one greedy step (all candidate
+coordinates) costs at most `n · (2^n · (2h·n))`. -/
+theorem greedyStepCost_le {n : Nat} (h k : Nat)
+    (Bad : Finset (Finset (Fin n))) (P : Finset (Fin n))
+    (hPk : P.card < k) :
+    (∑ x ∈ Finset.univ \ P,
+      badComplEvalCost h Bad (insert x P) k) ≤
+      n * (2 ^ n * perEvalCost h n) := by
+  refine (Finset.sum_le_card_nsmul _ _
+    (2 ^ n * perEvalCost h n) (fun x hx => ?_)).trans ?_
+  · unfold badComplEvalCost
+    rw [Finset.mem_sdiff] at hx
+    have hle : (insert x P).card ≤ k := by
+      have h1 := Finset.card_insert_of_notMem hx.2
+      omega
+    exact Nat.mul_le_mul
+      (completionsCount_card_le (insert x P) k hle)
+      (Nat.le_refl _)
+  · have hcardle : (Finset.univ \ P).card ≤ n := by
+      have h1 := Finset.card_le_univ (Finset.univ \ P)
+      simpa using h1
+    simp only [nsmul_eq_mul, Nat.cast_id]
+    exact Nat.mul_le_mul hcardle (Nat.le_refl _)
+
+/-- DISCHARGED (exact gap vs runtime_rel shape): the
+crude total `k · (step bound)` equals
+`(k·2^k) · ((2h)·n²·2^{n-k})` — the exact factor by
+which intermediate-completions enumeration exceeds
+the `runtime_rel` form. -/
+theorem greedyCrude_eq_mul_runtimeRel {n h k : Nat}
+    (hk : k ≤ n) :
+    k * (n * (2 ^ n * perEvalCost h n)) =
+      (k * 2 ^ k) * ((2 * h) * n * n * 2 ^ (n - k)) := by
+  have h2n : (2 : ℕ) ^ n = 2 ^ k * 2 ^ (n - k) := by
+    rw [← pow_add, Nat.add_sub_cancel' hk]
+  unfold perEvalCost
+  rw [h2n]
+  ring
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -8914,6 +9004,8 @@ theorem badSpecs_fraction_split {n h : Nat}
 #print axioms eventually_choice_family3_degree
 #print axioms exists_partition_support_ge_hyper_large
 #print axioms badSpecs_fraction_split
+#print axioms greedyStepCost_le
+#print axioms greedyCrude_eq_mul_runtimeRel
 #print axioms sq_tendsto_zero_of_relations
 #print axioms paper_num_bound
 #print axioms paper_den_bound
