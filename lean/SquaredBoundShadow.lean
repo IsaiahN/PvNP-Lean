@@ -17197,4 +17197,101 @@ theorem pair_hit_bound_compOuter_twoSided' {o1 o2 i1 i2 : Nat}
     le_trans (le_max_left _ _) hmle, hbound, hhit1, hhit2⟩
 
 #print axioms pair_hit_bound_compOuter_twoSided'
+/-! ## Instance discharge: sq38 codes under weakened hV' (sqbound_40 S3)
+
+`compOuter_instance_bound`: the sq38 counterexample codes
+(`comp (comp right right) succ` outer depth 1, `right`
+inner, both pair components) satisfy S2's hypotheses by
+computation: CoordialPrefix `right` with `c = [false]`
+(`c' = []`), hit at `t0 = 4` (sq38 decide component),
+`hhitint` by decide on the unique zero-coordinate,
+`hV'` components by finite computation on the explicit
+composed lists (`compOuterCoords = [[false,false,false]]`,
+`Vt = [[false,false]]`: hsnd0 `[false] ∉ Vt`,
+hsnd2 extensions of `[false,true]` absent, hpre appends
+nonempty). Conclusion: simultaneous hit within
+`bndTS 1 (max cd cd) (max 2 (0+0+1+1))` — the two-sided
+construction's bound (not the explicit point of sq39 S2,
+whose existence the theorem re-derives). Prec per-round
+analog remains the D4 term (record). -/
+
+theorem compOuter_instance_bound :
+    ∃ t', 2 ≤ t'
+      ∧ t' ≤ bndTS (max 1 1)
+          (max (coordDepth (.comp (.comp (.comp .right .right) .succ) .right))
+            (coordDepth (.comp (.comp (.comp .right .right) .succ) .right)))
+          (max 2 (0 + max 0 0 + max 1 1 + 1))
+      ∧ eVal (.comp (.comp (.comp .right .right) .succ) .right)
+          (Nat.pair 0 t') = 0 := by
+  have hcg : SuccLayerK 1 (.comp (.comp .right .right) .succ) :=
+    Or.inr ⟨.comp .right .right, rfl, by decide⟩
+  have hf : SuccLayerK 0 .right := by decide
+  have hcoord : ∀ u z, pathVal u (eVal (stripSucc 0 .right) z)
+      = pathVal ([false] ++ u) z := fun u z => rfl
+  have hhitint : ∀ p ∈ zeroCoords (.comp .right .right),
+      ∀ (j : Nat) (sfx : List Bool),
+        List.replicate j true ++ sfx = p →
+        pathVal (([] ++ List.replicate j true) ++ [true]) 4 + 1
+          < pathVal (([] ++ List.replicate j true) ++ [false]) 4 := by
+    intro p hp j sfx hj
+    simp only [zeroCoords, pullZ] at hp
+    obtain rfl : p = [false, false] := by simpa using hp
+    cases j with
+    | zero => decide
+    | succ j' =>
+      simp [List.replicate_succ] at hj
+  have hV : ∀ p ∈ zeroCoords (.comp .right .right),
+      ∀ (j : Nat) (sfx : List Bool),
+        List.replicate j true ++ sfx = p →
+        (∀ r ∈ ((compOuterCoords (.comp .right .right) .right 1
+              ++ compOuterCoords (.comp .right .right) .right 1).filterMap
+            (fun q => match q with
+              | false :: q' => some q'
+              | _ => none)),
+          ∀ sfx2, r ++ sfx2 ≠ [] ++ List.replicate j true)
+        ∧ ((([] ++ List.replicate j true) ++ [false])
+            ∉ ((compOuterCoords (.comp .right .right) .right 1
+              ++ compOuterCoords (.comp .right .right) .right 1).filterMap
+            (fun q => match q with
+              | false :: q' => some q'
+              | _ => none)))
+        ∧ (∀ sfx2, (([] ++ List.replicate j true) ++ [false, true]) ++ sfx2
+            ∉ ((compOuterCoords (.comp .right .right) .right 1
+              ++ compOuterCoords (.comp .right .right) .right 1).filterMap
+            (fun q => match q with
+              | false :: q' => some q'
+              | _ => none))) := by
+    intro p hp j sfx hj
+    simp only [zeroCoords, pullZ] at hp
+    obtain rfl : p = [false, false] := by simpa using hp
+    cases j with
+    | zero =>
+      have hVt : ((compOuterCoords (stripSucc 1
+              (.comp (.comp .right .right) .succ))
+              (stripSucc 0 .right) 1
+            ++ compOuterCoords (stripSucc 1
+              (.comp (.comp .right .right) .succ))
+              (stripSucc 0 .right) 1).filterMap
+          (fun q => match q with
+            | false :: q' => some q'
+            | _ => none)) = [[false, false]] := by decide
+      rw [hVt]
+      refine ⟨?_, by simp, ?_⟩
+      · intro r hr sfx2 _
+        simp only [List.mem_singleton] at hr
+        subst hr
+        simp
+      · intro sfx2 hmem
+        simp only [List.mem_singleton] at hmem
+        simp at hmem
+    | succ j' =>
+      simp [List.replicate_succ] at hj
+  obtain ⟨t', ht1, ht2, hz1', -⟩ :=
+    pair_hit_bound_compOuter_twoSided' hcg hf hcg hf
+      hcoord hcoord (by decide) (by decide) 0 2 4 (by norm_num)
+      (by decide) (by decide) (by norm_num) hhitint hhitint hV hV
+  exact ⟨t', ht1, ht2, hz1'⟩
+
+#print axioms compOuter_instance_bound
+
 end SquaredBoundShadow
