@@ -4485,6 +4485,382 @@ theorem color_joint_fraction {n h : Nat}
         GoodColumn C I x B)).card : ℝ) * (2 : ℝ) ^ (Nb - L)) /
       ((2 : ℝ) ^ Nb * (2 : ℝ) ^ n)).le.trans hdiv
 
+/-! ## Stage 55 (mint_20): `hL` block-support bound DISCHARGED
+
+Mint_19's `color_joint_fraction` carried the block-support
+bound `hL : ∀ x, |blocks(supp x)| ≤ L` as a named hypothesis
+(N2.B.3 in `pathmap_verdict_strict.md`). DISCHARGED here:
+`oneHotSupport` has exactly one variable per hidden bit
+(`oneHotSupport_eq_image`), so its block image has cardinality
+`≤ 2h` (`blockSupport_card_le_two_h`) — sharper than the
+record's trivial `4h`; and given `hNb` the image sits inside
+`range Nb`, so `hL` holds with `L = Nb` (`blockSupport_le_Nb`).
+`color_joint_fraction_of_hNb` is `color_joint_fraction` with
+the `hL` hypothesis removed. The paper-scale form (`|Bz|` at
+`O(n^{ε/500})` scale, `loop_frontierb3b_mint_19.md` S54) is NOT
+reached this way and is named in Stage 56: even a tiny `L`
+leaves the bound `(1-badFrac)/2^L`, never `1-o(1)`. -/
+
+theorem oneHotVec_ne_zero_iff {κ : Type*} (b : κ → Bool) (j : κ) (s : Fin 2) :
+    oneHotVec b (j, s) ≠ 0 ↔ s = (if b j then (1 : Fin 2) else 0) := by
+  cases hb : b j <;> fin_cases s <;> simp [oneHotVec, hb]
+
+theorem oneHotSupport_mem_iff {n h : Nat} (C : XorThrThr2 n h)
+    (x : Fin n → Bool) (j : Fin h ⊕ Fin h) (s : Fin 2) :
+    (j, s) ∈ oneHotSupport C x ↔
+      s = (if (transform C).hiddenBits x j then (1 : Fin 2) else 0) := by
+  unfold oneHotSupport
+  rw [Finset.mem_filter]
+  simp only [Finset.mem_univ, true_and]
+  exact oneHotVec_ne_zero_iff _ _ _
+
+theorem oneHotSupport_eq_image {n h : Nat} (C : XorThrThr2 n h)
+    (x : Fin n → Bool) :
+    oneHotSupport C x = Finset.univ.image
+      (fun j : Fin h ⊕ Fin h =>
+        (j, if (transform C).hiddenBits x j then (1 : Fin 2) else 0)) := by
+  ext v
+  obtain ⟨j, s⟩ := v
+  rw [oneHotSupport_mem_iff, Finset.mem_image]
+  constructor
+  · intro hs
+    exact ⟨j, Finset.mem_univ _, by rw [hs]⟩
+  · rintro ⟨j', _, hjs⟩
+    have h1 : j' = j := congrArg Prod.fst hjs
+    rw [h1] at hjs
+    have h2 : (if (transform C).hiddenBits x j then (1 : Fin 2) else 0) = s :=
+      congrArg Prod.snd hjs
+    rw [h2]
+
+theorem oneHotSupport_card_le_two_h {n h : Nat} (C : XorThrThr2 n h)
+    (x : Fin n → Bool) :
+    (oneHotSupport C x).card ≤ 2 * h := by
+  rw [oneHotSupport_eq_image]
+  calc (Finset.univ.image (fun j : Fin h ⊕ Fin h =>
+        (j, if (transform C).hiddenBits x j then (1 : Fin 2) else 0))).card
+      ≤ (Finset.univ : Finset (Fin h ⊕ Fin h)).card := Finset.card_image_le
+    _ = 2 * h := by
+        rw [Finset.card_univ, Fintype.card_sum, Fintype.card_fin]
+        omega
+
+theorem blockSupport_card_le_two_h {n h β : Nat} (C : XorThrThr2 n h)
+    (x : Fin n → Bool) :
+    ((oneHotSupport C x).image (blockOfC β)).card ≤ 2 * h :=
+  (Finset.card_image_le).trans (oneHotSupport_card_le_two_h C x)
+
+theorem oneHotSupport_nonempty {n h : Nat} (C : XorThrThr2 n h) (hh : 0 < h)
+    (x : Fin n → Bool) : (oneHotSupport C x).Nonempty := by
+  refine ⟨(Sum.inl ⟨0, hh⟩, if (transform C).hiddenBits x (Sum.inl ⟨0, hh⟩)
+    then (1 : Fin 2) else 0), ?_⟩
+  rw [oneHotSupport_mem_iff]
+
+theorem blockSupport_image_nonempty {n h β : Nat} (C : XorThrThr2 n h)
+    (hh : 0 < h) (x : Fin n → Bool) :
+    0 < ((oneHotSupport C x).image (blockOfC β)).card :=
+  Finset.card_pos.mpr ((oneHotSupport_nonempty C hh x).image _)
+
+theorem blockSupport_le_Nb {n h β Nb : Nat} (C : XorThrThr2 n h)
+    (hNb : ∀ v : (Fin h ⊕ Fin h) × Fin 2, blockOfC β v < Nb)
+    (x : Fin n → Bool) :
+    ((oneHotSupport C x).image (blockOfC β)).card ≤ Nb := by
+  refine (Finset.card_le_card ?_).trans_eq (Finset.card_range Nb)
+  intro b hb
+  obtain ⟨v, _, rfl⟩ := Finset.mem_image.mp hb
+  exact Finset.mem_range.mpr (hNb v)
+
+/-- DISCHARGED (`hL` discharged): `color_joint_fraction` with the named
+block-support hypothesis `hL` replaced by the structural `hNb` bound. -/
+theorem color_joint_fraction_of_hNb {n h : Nat} (C : XorThrThr2 n h)
+    {B β Nb : Nat} (hβ : 0 < β)
+    (hNb : ∀ v : (Fin h ⊕ Fin h) × Fin 2, blockOfC β v < Nb)
+    (I : Finset (Fin n)) (badFrac : ℝ)
+    (hbad : ((badSpecs C I B).card : ℝ) /
+        (2 : ℝ) ^ (n - I.card) ≤ badFrac) :
+    (1 - badFrac) / (2 : ℝ) ^ Nb ≤
+      ((((Finset.range (2 ^ Nb)) ×ˢ
+          (Finset.univ : Finset (Fin n → Bool))).filter
+        (fun p => ∀ v ∈ oneHotSupport C p.2,
+          (p.1 / 2 ^ blockOfC β v) % 2 = 1)).card : ℝ) /
+        ((2 : ℝ) ^ Nb * (2 : ℝ) ^ n) :=
+  color_joint_fraction C hβ hNb I (fun x => blockSupport_le_Nb C hNb x)
+    (le_refl Nb) badFrac hbad
+
+/-! ## Stage 56 (mint_20): Thm 5.2 probabilistic correctness
+
+Field N2.B.4. Two exact facts:
+
+- DISCHARGED (probability-1 form): the exact-transform choice
+  family `choiceFamilyCircuit` is correct on every `(r,x)` for
+  every general-gate circuit (`choiceFamily_eval`), so its joint
+  correctness fraction on any column is exactly `1`
+  (`thm52_exact_family_correct_fraction`). This is the literal
+  "returns the right answer with the right probability" content,
+  at probability `1`, with NO degree restriction.
+- REFUTED (restriction/color route): the joint good fraction of
+  the color family is `≤ 1/2` for every `h ≥ 1`
+  (`color_joint_good_fraction_le_half`), because every one-hot
+  support is nonempty, so `|Bz_x| ≥ 1` and each term is
+  `2^{-|Bz_x|} ≤ 1/2`. Hence the restriction/color families can
+  NEVER reach the paper's `≥ 1 - 2^{-n^{ε/500}}` form
+  (`1/2 < 1 - 2^{-n^{ε/500}}` for `n ≥ 1`), independent of `hL`.
+
+The paper's low-degree randomized family (degree `≤ n^{1-ε/6}`,
+correctness `≥ 1 - errProb` with `errProb → 0`, on good columns,
+general gates) remains the named residue
+`MissingLemma_Thm52LowDegreeFamily`. -/
+
+theorem color_joint_good_fraction_le_half {n h : Nat} (C : XorThrThr2 n h)
+    {β Nb : Nat} (hβ : 0 < β)
+    (hNb : ∀ v : (Fin h ⊕ Fin h) × Fin 2, blockOfC β v < Nb)
+    (hh : 0 < h) :
+    ((((Finset.range (2 ^ Nb)) ×ˢ
+        (Finset.univ : Finset (Fin n → Bool))).filter
+      (fun p => ∀ v ∈ oneHotSupport C p.2,
+        (p.1 / 2 ^ blockOfC β v) % 2 = 1)).card : ℝ) /
+      ((2 : ℝ) ^ Nb * (2 : ℝ) ^ n) ≤ 1 / 2 := by
+  rw [color_joint_card_eq_sum_all C hβ hNb]
+  have hterm : ∀ x : Fin n → Bool,
+      2 ^ (Nb - ((oneHotSupport C x).image (blockOfC β)).card) ≤ 2 ^ (Nb - 1) := by
+    intro x
+    exact Nat.pow_le_pow_right (by norm_num)
+      (Nat.sub_le_sub_left (blockSupport_image_nonempty C hh x) Nb)
+  have hsum : (∑ x : Fin n → Bool,
+        2 ^ (Nb - ((oneHotSupport C x).image (blockOfC β)).card)) ≤
+      2 ^ n * 2 ^ (Nb - 1) := by
+    calc (∑ x : Fin n → Bool,
+          2 ^ (Nb - ((oneHotSupport C x).image (blockOfC β)).card))
+        ≤ ∑ _x : Fin n → Bool, 2 ^ (Nb - 1) :=
+          Finset.sum_le_sum (fun x _ => hterm x)
+      _ = 2 ^ n * 2 ^ (Nb - 1) := by
+          rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+          congr 1
+          simp [Fintype.card_fun, Fintype.card_bool, Fintype.card_fin]
+  have hcast : ((∑ x : Fin n → Bool,
+        2 ^ (Nb - ((oneHotSupport C x).image (blockOfC β)).card) : ℕ) : ℝ) ≤
+      (2 : ℝ) ^ n * (2 : ℝ) ^ (Nb - 1) := by exact_mod_cast hsum
+  have hNb1 : 1 ≤ Nb := by
+    have h := hNb (Sum.inl ⟨0, hh⟩, 0)
+    omega
+  have hpow : (2 : ℝ) ^ Nb = 2 * (2 : ℝ) ^ (Nb - 1) := by
+    obtain ⟨m, rfl⟩ : ∃ m, Nb = m + 1 := ⟨Nb - 1, by omega⟩
+    rw [pow_succ]
+    simp only [Nat.add_sub_cancel]
+    ring
+  rw [div_le_iff₀ (by positivity : (0 : ℝ) < (2 : ℝ) ^ Nb * (2 : ℝ) ^ n)]
+  have heq : (2 : ℝ) ^ n * (2 : ℝ) ^ (Nb - 1) =
+      (1 / 2) * ((2 : ℝ) ^ Nb * (2 : ℝ) ^ n) := by
+    rw [hpow]; ring
+  linarith [hcast, heq.le]
+
+/-- DISCHARGED (Thm 5.2 correctness, probability-1 form): the exact-transform
+family is correct on every `(r,x)`, so its joint fraction on any column is `1`. -/
+theorem thm52_exact_family_correct_fraction {n h : Nat} (C : XorThrThr2 n h)
+    {Rr Aa : Nat} (hRr : 0 < Rr) (hAa : 0 < Aa)
+    (I : Finset (Fin n)) (z : Fin n → Bool) :
+    ((((Finset.univ : Finset (Fin Rr)) ×ˢ (Column n I z)).filter
+        (fun p => (choiceFamilyCircuit C p.1 ⟨0, hAa⟩).eval p.2
+          = C.eval p.2)).card : ℝ) /
+      ((Rr : ℝ) * ((Column n I z).card : ℝ)) = 1 := by
+  have hfilter : ((Finset.univ : Finset (Fin Rr)) ×ˢ (Column n I z)).filter
+        (fun p => (choiceFamilyCircuit C p.1 ⟨0, hAa⟩).eval p.2 = C.eval p.2) =
+      (Finset.univ : Finset (Fin Rr)) ×ˢ (Column n I z) :=
+    Finset.filter_true_of_mem (fun p _ => choiceFamily_eval C p.1 ⟨0, hAa⟩ p.2)
+  rw [hfilter, Finset.card_product, Finset.card_univ, Fintype.card_fin]
+  have hRne : (Rr : ℝ) ≠ 0 := by exact_mod_cast hRr.ne'
+  have hcolne : ((Column n I z).card : ℝ) ≠ 0 := by
+    exact_mod_cast (column_nonempty I z).card_pos.ne'
+  rw [Nat.cast_mul]
+  exact div_self (mul_ne_zero hRne hcolne)
+
+/-- NAMED (Thm 5.2 low-degree randomized family; NOT proved, no instance
+claimed). The paper needs a family of degree `≤ n^{1-ε/6}` whose
+`a(z,r)`-selected joint `(r,x)` correctness probability is `≥ 1 - errProb n`
+with `errProb → 0`, on every column, for general gates. In-file: the
+exact-transform family has probability `1` but degree `2h`; the restriction
+(`choiceFamily3Poly`) and color (`colorFamilyPolyC`) families have degree `≤ B`
+but joint probability `≤ 1/2` (refuted above). -/
+def MissingLemma_Thm52LowDegreeFamily (ε : ℝ) : Prop :=
+  ∃ errProb : Nat → ℝ, Tendsto errProb atTop (nhds 0) ∧
+    ∀ᶠ (n : Nat) in atTop, ∀ {h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ sizeBoundSeq ε n →
+      ∃ (D Rr Aa : Nat)
+        (P : Fin Rr → Fin Aa → Fin 3 → PolyF2Gate ((Fin h ⊕ Fin h) × Fin 2))
+        (achoice : (Fin n → Bool) → Fin Rr → Fin Aa),
+        (∀ r a i, (P r a i).DegreeBound D) ∧
+        (D : ℝ) ≤ (n : ℝ) ^ (1 - ε / 6) ∧
+        ∀ (I : Finset (Fin n)) (B : Nat) (z : Fin n → Bool),
+          (1 : ℝ) - errProb n ≤
+            ((((Finset.univ : Finset (Fin Rr)) ×ˢ (Column n I z)).filter
+              (fun p => ∀ i : Fin 3,
+                (P p.1 (achoice p.2 p.1) i).eval
+                    (oneHotVec ((transform C).hiddenBits p.2)) =
+                  ((transform C).poly i).eval
+                    (oneHotVec ((transform C).hiddenBits p.2)))).card : ℝ) /
+              ((Rr : ℝ) * ((Column n I z).card : ℝ))
+
+/-! ## Stage 57 (mint_20): `sens_bound` discharged; averaging route refuted
+
+Field N2.B.5. The `MintHypD.sens_bound` field holds at the
+trivial/sharp scale `sensBound n := sizeBound n · n · 2^n`
+(`sens_bound_field_trivial`, from `sens_bound_trivial_at` +
+`sensTotal_le`). DISCHARGED (refutation, generalised from
+mint_05's trivial-only form): any sensitivity bound valid for
+gated circuits dominates `2^n` — the dictator circuit has
+`sensTotal ≥ 2^n` and size `4`
+(`sensTotal_dicCircuit_ge`, `sensBound_ge_two_pow_of_field`) —
+and whenever the paper gap `(B+1)·n ≤ k·2^{2k}` holds, the
+averaging error is `≥ 1`
+(`errBadOfAveraging_ge_one_of_two_pow_le`), so it does NOT tend
+to `0` (`not_tendsto_errBadOfAveraging_two_pow`). Hence NO
+sensitivity bound makes `errBad_tendsto` hold through the
+averaging route at paper parameters; the residue is the
+Thm-4.5-strength partition selection, named
+`MissingLemma_SensitivityPaper`. -/
+
+/-- DISCHARGED (`MintHypD.sens_bound` at trivial scale, packaged): the field
+holds with `sensBound n := sizeBound n · n · 2^n`. -/
+theorem sens_bound_field_trivial (sizeBound : Nat → Nat) :
+    ∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ sizeBound n → sensTotal C ≤ sizeBound n * n * 2 ^ n :=
+  fun {n h} C hC => sens_bound_trivial_at C (sizeBound n) hC
+
+/-- NAMED (paper gated sensitivity input; NOT proved, no instance claimed):
+a sensitivity bound whose averaging error tends to `0`. Refuted below for the
+averaging route at every scale; the paper's own partition-selection input
+(Thm 4.5) is the residue. -/
+def MissingLemma_SensitivityPaper (ε : ℝ) : Prop :=
+  ∃ sensBound : Nat → Nat,
+    (∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ sizeBoundSeq ε n → sensTotal C ≤ sensBound n) ∧
+    Tendsto (errBadOfAveraging (partKSeq ε) (boundBSeq ε) sensBound)
+      atTop (nhds 0)
+
+theorem errBadOfAveraging_ge_one_of_two_pow_le
+    {partK boundB sensBound : Nat → Nat} {n : Nat}
+    (hk0 : 0 < partK n) (hkn : partK n ≤ n)
+    (hB : (boundB n + 1) * n ≤ partK n * 2 ^ (2 * partK n))
+    (hge : 2 ^ n ≤ sensBound n) :
+    1 ≤ errBadOfAveraging partK boundB sensBound n := by
+  have hn : 0 < n := lt_of_lt_of_le hk0 hkn
+  rw [errBadOfAveraging_eq hk0 hkn]
+  rw [le_div_iff₀ (mul_pos (mul_pos (by positivity)
+    (by exact_mod_cast hn)) (by positivity))]
+  simp only [one_mul]
+  have h2 : (2 : ℝ) ^ (partK n) * (2 : ℝ) ^ n =
+      (2 : ℝ) ^ (2 * partK n) * (2 : ℝ) ^ (n - partK n) := by
+    rw [← pow_add, ← pow_add]
+    congr 1
+    omega
+  have hgeR : (2 : ℝ) ^ n ≤ (sensBound n : ℝ) := by exact_mod_cast hge
+  have hBR : ((boundB n : ℝ) + 1) * (n : ℝ) ≤
+      (partK n : ℝ) * (2 : ℝ) ^ (2 * partK n) := by exact_mod_cast hB
+  have hstep1 : ((boundB n : ℝ) + 1) * (n : ℝ) * (2 : ℝ) ^ (n - partK n) ≤
+      ((partK n : ℝ) * (2 : ℝ) ^ (2 * partK n)) *
+        (2 : ℝ) ^ (n - partK n) :=
+    mul_le_mul_of_nonneg_right hBR (by positivity)
+  have hcore : (2 : ℝ) ^ (2 * partK n) * (2 : ℝ) ^ (n - partK n) ≤
+      (2 : ℝ) ^ (partK n) * (sensBound n : ℝ) := by
+    calc (2 : ℝ) ^ (2 * partK n) * (2 : ℝ) ^ (n - partK n)
+        = (2 : ℝ) ^ (partK n) * (2 : ℝ) ^ n := h2.symm
+      _ ≤ (2 : ℝ) ^ (partK n) * (sensBound n : ℝ) :=
+          mul_le_mul_of_nonneg_left hgeR (by positivity)
+  have hstep3 : (partK n : ℝ) * (2 : ℝ) ^ (2 * partK n) *
+        (2 : ℝ) ^ (n - partK n) ≤
+      (partK n : ℝ) * (2 : ℝ) ^ (partK n) * (sensBound n : ℝ) := by
+    calc (partK n : ℝ) * (2 : ℝ) ^ (2 * partK n) * (2 : ℝ) ^ (n - partK n)
+        = (partK n : ℝ) * ((2 : ℝ) ^ (2 * partK n) *
+            (2 : ℝ) ^ (n - partK n)) := by ring
+      _ ≤ (partK n : ℝ) * ((2 : ℝ) ^ (partK n) * (sensBound n : ℝ)) :=
+          mul_le_mul_of_nonneg_left hcore (by positivity)
+      _ = (partK n : ℝ) * (2 : ℝ) ^ (partK n) * (sensBound n : ℝ) := by ring
+  exact hstep1.trans hstep3
+
+theorem not_tendsto_errBadOfAveraging_two_pow
+    {partK boundB sensBound : Nat → Nat}
+    (hk0 : ∀ n, 0 < partK n) (hkn : ∀ n, partK n ≤ n)
+    (hgap : ∀ n, (boundB n + 1) * n ≤ partK n * 2 ^ (2 * partK n))
+    (hge : ∀ n, 2 ^ n ≤ sensBound n) :
+    ¬ Tendsto (errBadOfAveraging partK boundB sensBound) atTop (nhds 0) := by
+  intro ht
+  have hev := ht.eventually (Iio_mem_nhds
+    (show (0 : ℝ) < (1 : ℝ) / 2 by norm_num))
+  obtain ⟨n, hn⟩ := hev.exists
+  have hn' : errBadOfAveraging partK boundB sensBound n < (1 : ℝ) / 2 := hn
+  have hge1 := errBadOfAveraging_ge_one_of_two_pow_le (hk0 n) (hkn n)
+    (hgap n) (hge n)
+  linarith
+
+/-- The single dictator gate `x_0` (weight 1 on coordinate 0, threshold 1). -/
+def dictatorGate (n : Nat) : ThrGate n :=
+  ⟨fun i => if i.val = 0 then 1 else 0, 1⟩
+
+theorem dictatorGate_eval {n : Nat} (hn : 0 < n) (x : Fin n → Bool) :
+    (dictatorGate n).eval x = x ⟨0, hn⟩ := by
+  unfold dictatorGate ThrGate.eval
+  have hsum : (∑ i, (if i.val = 0 then (1 : Int) else 0) *
+      (if x i then (1 : Int) else 0)) = (if x ⟨0, hn⟩ then (1 : Int) else 0) := by
+    rw [Finset.sum_eq_single ⟨0, hn⟩]
+    · simp
+    · intro i _ hi
+      have hiv : i.val ≠ 0 := by
+        intro h
+        exact hi (Fin.ext h)
+      simp [hiv]
+    · intro h0
+      exact absurd (Finset.mem_univ (⟨0, hn⟩ : Fin n)) h0
+  rw [hsum]
+  cases hx : x ⟨0, hn⟩ <;> simp [hx]
+
+theorem sensCount_dicator_ge {n : Nat} (hn : 0 < n) :
+    2 ^ n ≤ sensCount (dictatorGate n) := by
+  have hpiv : ∀ x : Fin n → Bool,
+      (dictatorGate n).eval x ≠
+        (dictatorGate n).eval (Function.update x ⟨0, hn⟩ (!x ⟨0, hn⟩)) := by
+    intro x
+    rw [dictatorGate_eval hn, dictatorGate_eval hn]
+    cases hx : x ⟨0, hn⟩ <;> simp [Function.update_apply, hx]
+  have hsub : (Finset.univ : Finset (Fin n → Bool)).image
+        (fun x => (x, (⟨0, hn⟩ : Fin n))) ⊆ PivotalPairs (dictatorGate n) := by
+    intro p hp
+    obtain ⟨x, _, rfl⟩ := Finset.mem_image.mp hp
+    rw [PivotalPairs, Finset.mem_filter, Finset.mem_product]
+    exact ⟨⟨Finset.mem_univ _, Finset.mem_univ _⟩, hpiv x⟩
+  have hcard : ((Finset.univ : Finset (Fin n → Bool)).image
+        (fun x => (x, (⟨0, hn⟩ : Fin n)))).card = 2 ^ n := by
+    rw [Finset.card_image_of_injective _ (fun x y h => congrArg Prod.fst h)]
+    simp [Fintype.card_fun, Fintype.card_bool, Fintype.card_fin]
+  rw [← hcard]
+  exact Finset.card_le_card hsub
+
+/-- The dictator circuit: the same dictator gate on both XOR sides. -/
+def dicCircuit (n : Nat) : XorThrThr2 n 1 :=
+  ⟨⟨fun _ => dictatorGate n, fun _ => 1, 1⟩,
+   ⟨fun _ => dictatorGate n, fun _ => 1, 1⟩⟩
+
+theorem sensTotal_dicCircuit_ge {n : Nat} (hn : 0 < n) :
+    2 ^ n ≤ sensTotal (dicCircuit n) := by
+  have h1 := sensCount_dicator_ge (n := n) hn
+  have hleft : (∑ j : Fin 1, sensCount ((dicCircuit n).left.hidden j)) =
+      sensCount (dictatorGate n) := by simp [dicCircuit]
+  have hright : (∑ j : Fin 1, sensCount ((dicCircuit n).right.hidden j)) =
+      sensCount (dictatorGate n) := by simp [dicCircuit]
+  unfold sensTotal
+  rw [hleft, hright]
+  omega
+
+/-- DISCHARGED: any sensitivity bound valid for gated circuits dominates `2^n`
+(the dictator circuit has `sensTotal ≥ 2^n` and size `4`). -/
+theorem sensBound_ge_two_pow_of_field
+    {sizeBound sensBound : Nat → Nat} {n : Nat} (hn : 0 < n)
+    (hsize : 4 ≤ sizeBound n)
+    (hfield : ∀ {h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ sizeBound n → sensTotal C ≤ sensBound n) :
+    2 ^ n ≤ sensBound n := by
+  have hg := sensTotal_dicCircuit_ge (n := n) hn
+  have hC : sizeOf (dicCircuit n) ≤ sizeBound n := by
+    show 2 * 1 + 2 ≤ sizeBound n
+    omega
+  exact le_trans hg (hfield (dicCircuit n) hC)
 
 #print axioms column_congr
 #print axioms column_card_le
@@ -4649,4 +5025,22 @@ theorem color_joint_fraction {n h : Nat}
 #print axioms goodColumn_count_eq
 #print axioms color_joint_card_eq_sum_all
 #print axioms color_joint_fraction
+#print axioms oneHotVec_ne_zero_iff
+#print axioms oneHotSupport_mem_iff
+#print axioms oneHotSupport_eq_image
+#print axioms oneHotSupport_card_le_two_h
+#print axioms blockSupport_card_le_two_h
+#print axioms oneHotSupport_nonempty
+#print axioms blockSupport_image_nonempty
+#print axioms blockSupport_le_Nb
+#print axioms color_joint_fraction_of_hNb
+#print axioms color_joint_good_fraction_le_half
+#print axioms thm52_exact_family_correct_fraction
+#print axioms sens_bound_field_trivial
+#print axioms errBadOfAveraging_ge_one_of_two_pow_le
+#print axioms not_tendsto_errBadOfAveraging_two_pow
+#print axioms dictatorGate_eval
+#print axioms sensCount_dicator_ge
+#print axioms sensTotal_dicCircuit_ge
+#print axioms sensBound_ge_two_pow_of_field
 end FrontierB3bMint
