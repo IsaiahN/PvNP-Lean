@@ -632,3 +632,50 @@ Updated N2.B open terms: 5 -> 4 named (`MissingLemma_AlmanWilliamsPointwise`,
 engine (`MissingLemma_Thm45AvgCoverageUniform` +
 `MissingLemma_Thm45PartitionSelectionUniform`) is CLOSED (DISCHARGED
 unconditionally). No P=NP/P!=NP claim.
+
+---
+
+## ADDENDUM 2026-12-23 (mint_27): `MissingLemma_AlmanWilliams1hotSUMPointwise` REFUTED (Smolensky 1993 `MAJ` lower bound); Razborov–Smolensky `OR` DISCHARGED; corrected `Õ(√m)` engine NAMED and reduced to bounded-output-weight `AlmanWilliamsPointwise`
+
+`papers/loop_frontierb3b_mint_27.md` attempts the FIRST engine
+`MissingLemma_AlmanWilliams1hotSUMPointwise` (N2.B.4, mint_25 Stage 65) and its
+link to `MissingLemma_AlmanWilliamsPointwise`. Kernel receipt: separate file
+`lean/FrontierB3bMint27.lean` (importing `FrontierB3bMint25`, namespace
+`FrontierB3bMint.Mint27`) built via the serialized slot (owner `mint-27`),
+`EXIT=0`, 0 warnings, 0 errors, 0 `sorryAx`, trio axioms
+`[propext, Classical.choice, Quot.sound]` (Lean `7267d670`).
+
+- N2.B.4 `MissingLemma_AlmanWilliams1hotSUMPointwise` (mint_25): **REFUTED**
+  (`not_missingLemma_AlmanWilliams1hotSUMPointwise`). Mint_25 fixed the
+  whole-subcube bug to pointwise, but kept literal `D ≤ m^{1/2}` (dropping the
+  `Õ` / `√(log(1/δ))` factor from Alman–Williams 2015's `O(√(m log(1/δ)))`). At
+  `m = 2^t - 1 = 2k + 1`, bit `t - 1` of `oneHotSumBits` is `MAJ_m`
+  (`oneHotSumBits_maj`); by Smolensky's (1993) linear-algebraic degree lower
+  bound (`smolensky_maj_card_le`) plus an elementary binomial-tail lower bound
+  (`binom_tail_ge_const`), any degree-`D ≤ √m` polynomial disagrees with `MAJ_m`
+  on at least `smolenskyTailConst = 1 / (2 * (Real.exp 32 + 1)) > 0` fraction of
+  `{0,1}^m` (numerically `→ 1 - Φ(2) ≈ 0.02275`), contradicting `errProb → 0`.
+- N2.B.4 genuine building block: full `PolyF2Gate` ring algebra +
+  `razborovSmolensky_OR` (**DISCHARGED** unconditionally: degree-`k`
+  probabilistic `F₂`-polynomial for `OR_m` with exact pointwise error `≤ (1/2)^k`).
+- N2.B.4 corrected engine & reduction:
+  - **NAMED (CAPPED):** `MissingLemma_AlmanWilliams1hotSUMPointwiseTilde (γ)`
+    (degree `D ≤ m^{1/2 + γ}`, `γ > 0`, matching `Õ(√m)` / Alman–Williams 2015
+    and consistent with Smolensky's lower bound; uninhabited, no instance claimed).
+  - **DISCHARGED (REDUCTION):** `almanWilliamsPointwiseOutBounded_of_1hotSUMTilde`
+    reduces `MissingLemma_AlmanWilliamsPointwiseOutBounded ε W0` (universal
+    output-weight bound `W0 : Nat`, `0 < ε < 1`) to
+    `MissingLemma_AlmanWilliams1hotSUMPointwiseTilde γ` (`0 < γ < ε / 24`) via
+    good-column literal-repetition slot reduction (`m = B · W0`), literal
+    substitution (`gateSubstLit`), and `L = ⌈log₂(m+1)⌉`-bit threshold
+    composition (`gateComposeBoolFn`) at degree `2 · L · m^{1/2 + γ} ≤ n^{1 - ε/6}`.
+  - Unbounded `Int` output weights (`MissingLemma_AlmanWilliamsPointwise ε`)
+    remain separately open.
+- N2.B.5 `MissingLemma_LTFWeightIndepRestriction` (mint_26): unchanged.
+- N2.B.6 `dial_46`: O (unchanged, NOT landed).
+
+Updated N2.B open terms: 4 -> 4 named, model-corrected (`MissingLemma_AlmanWilliams1hotSUMPointwiseTilde`,
+`MissingLemma_AlmanWilliamsPointwise`, `MissingLemma_LTFWeightIndepRestriction`,
+`dial_46`), with mint_25's literal-`√m` `1hotSUM` field CLOSED (refuted) and
+both `razborovSmolensky_OR` and the bounded-output-weight `1hotSUM → Pointwise`
+link DISCHARGED. No P=NP/P!=NP claim.
