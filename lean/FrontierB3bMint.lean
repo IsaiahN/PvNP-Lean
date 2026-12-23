@@ -10546,6 +10546,719 @@ theorem colorFamily3_good_count {n h : Nat}
     Finset.card_range _
   omega
 
+/-! ## Stage 49 (mint_18): actual fraction tendsto via √-averaged bound
+
+Normalization (mint_17): column fraction. Per-gate
+averaged term with √ saving: `C(m,⌊m/2⌋) ≤ 2^m/√(m+1)`
+(mint_08 `fiberAbs_sq_mul_le`) and `suppOut ≥ s-k`
+pointwise, so averaged over `𝒥 = powersetCard`:
+per-gate contribution
+`≤ (s_g·k·W0)/(n·(B+1)·√(s_g-k+1))`
+(`badSpecs_fraction_avg_sqrt`, via mint_15
+`absWeightIn_le_inter` + mint_10 double count).
+Summing with `s/√(s-k+1) ≤ 2k+√(2n)` for `s ≤ n`
+(`supp_div_sqrt_le`): fraction
+`≤ majorant(n) := (2h·k·W0·(2k+√(2n)))/(n·(B+1))`
+for the `I` chosen by averaging — for ALL gates, no
+split, no `Smax`. At paper sequences the majorant is
+`≤ C·n^{-ε/5}` eventually, hence `→ 0`
+(`tendsto_majorant_paper`): actual fraction tendsto
+DISCHARGED at paper sequences under MintHypD
+identifications + BoundedWeight. This resolves
+mint_17's bound-form saturation: the √ saving with
+averaging gains the missing `√n` factor. -/
+
+/-- DISCHARGED: `s/√(s-k+1) ≤ 2k+√(2n)` for `s ≤ n`. -/
+theorem supp_div_sqrt_le {s k n : Nat} (hs : s ≤ n)
+    (hk : k ≤ n) (hk0 : 0 < k) :
+    (s : ℝ) / Real.sqrt ((s - k + 1 : ℕ) : ℝ) ≤
+      2 * (k : ℝ) + Real.sqrt (2 * (n : ℝ)) := by
+  have hsqrt1 : (1 : ℝ) ≤ Real.sqrt ((s - k + 1 : ℕ) : ℝ) := by
+    rw [Real.one_le_sqrt]
+    exact_mod_cast Nat.succ_le_succ (Nat.zero_le _)
+  by_cases hcase : s < 2 * k
+  · refine (div_le_self (by positivity) hsqrt1).trans ?_
+    have hcast : (s : ℝ) ≤ 2 * (k : ℝ) := by
+      exact_mod_cast (le_of_lt hcase)
+    have hsqrt0 : (0 : ℝ) ≤ Real.sqrt (2 * (n : ℝ)) :=
+      Real.sqrt_nonneg _
+    linarith [hcast, hsqrt0]
+  · have hs2k : 2 * k ≤ s := le_of_not_gt hcase
+    have hge : (s : ℝ) / 2 ≤ ((s - k + 1 : ℕ) : ℝ) := by
+      have hNat : s ≤ 2 * (s - k + 1) := by omega
+      have hcast : (s : ℝ) ≤ 2 * ((s - k + 1 : ℕ) : ℝ) := by
+        exact_mod_cast hNat
+      push_cast at hcast ⊢
+      linarith [hcast]
+    have hsqrtge : Real.sqrt ((s : ℝ) / 2) ≤
+        Real.sqrt ((s - k + 1 : ℕ) : ℝ) :=
+      Real.sqrt_le_sqrt hge
+    have hspos : (0 : ℝ) < (s : ℝ) / 2 := by
+      have h1 : 0 < s := lt_of_lt_of_le (by omega) hs2k
+      have h2 : (0 : ℝ) < (s : ℝ) := by exact_mod_cast h1
+      linarith
+    have h1 : (s : ℝ) / Real.sqrt ((s - k + 1 : ℕ) : ℝ) ≤
+        (s : ℝ) / Real.sqrt ((s : ℝ) / 2) :=
+      div_le_div_of_nonneg_left (by positivity)
+        (Real.sqrt_pos.mpr hspos) hsqrtge
+    refine h1.trans ?_
+    have h2 : (s : ℝ) / Real.sqrt ((s : ℝ) / 2) =
+        Real.sqrt (2 * (s : ℝ)) := by
+      rw [div_eq_iff (Real.sqrt_pos.mpr hspos).ne',
+        ← Real.sqrt_mul (by positivity : (0 : ℝ) ≤ 2 * s),
+        show 2 * (s : ℝ) * ((s : ℝ) / 2) = (s : ℝ) ^ 2 by ring,
+        Real.sqrt_sq (by positivity)]
+    rw [h2]
+    have hle : Real.sqrt (2 * (s : ℝ)) ≤
+        Real.sqrt (2 * (n : ℝ)) :=
+      Real.sqrt_le_sqrt (by exact_mod_cast Nat.mul_le_mul_left 2 hs)
+    have hsqrt0 : (0 : ℝ) ≤ 2 * (k : ℝ) := by positivity
+    linarith [hle, hsqrt0]
+
+/-- DISCHARGED (√-refined per-gate term): fiber term
+with `|supp∩I|` factor and `1/√(suppOut+1)` saving. -/
+theorem absWeightIn_mul_FmaxSpec_le_sqrt {n : Nat}
+    (g : ThrGate n) {W0 : Nat} (hW : BoundedWeight W0 g)
+    (I : Finset (Fin n)) :
+    ((absWeightIn g I * FmaxSpec g I : ℕ) : ℝ) ≤
+      (((suppAll g) ∩ I).card * W0 : ℕ) *
+        (2 : ℝ) ^ (n - I.card) /
+          Real.sqrt (((suppOutside g I).card : ℝ) + 1) := by
+  have hNat : absWeightIn g I * FmaxSpec g I ≤
+      (((suppAll g) ∩ I).card * W0) *
+        (2 ^ (zerosOutside g I).card *
+          ((suppOutside g I).card.choose
+            ((suppOutside g I).card / 2))) :=
+    absWeightIn_mul_FmaxSpec_le_inter g hW I
+  have hfibsq : (((2 ^ (zerosOutside g I).card *
+        ((suppOutside g I).card.choose
+          ((suppOutside g I).card / 2)) : ℕ) : ℝ)) ^ 2 *
+        (((suppOutside g I).card : ℝ) + 1) ≤
+      ((2 : ℝ) ^ (n - I.card)) ^ 2 := by
+    have hsq := choose_sq_mul_succ_le (suppOutside g I).card
+    have hcard := supp_add_zeros_card g I
+    have hNat : (2 ^ (zerosOutside g I).card *
+          ((suppOutside g I).card.choose
+            ((suppOutside g I).card / 2))) ^ 2 *
+          ((suppOutside g I).card + 1) ≤
+        (2 ^ (n - I.card)) ^ 2 := by
+      calc (2 ^ (zerosOutside g I).card *
+            ((suppOutside g I).card.choose
+              ((suppOutside g I).card / 2))) ^ 2 *
+            ((suppOutside g I).card + 1)
+          = (2 ^ (zerosOutside g I).card) ^ 2 *
+              (((suppOutside g I).card.choose
+                ((suppOutside g I).card / 2)) ^ 2 *
+                ((suppOutside g I).card + 1)) := by ring
+        _ ≤ (2 ^ (zerosOutside g I).card) ^ 2 *
+              4 ^ ((suppOutside g I).card) :=
+            Nat.mul_le_mul_left _ hsq
+        _ = (2 ^ (n - I.card)) ^ 2 := by
+            rw [show (4 : ℕ) ^ ((suppOutside g I).card) =
+              2 ^ (2 * (suppOutside g I).card) from by
+              rw [show (4 : ℕ) = 2 ^ 2 by norm_num, ← pow_mul],
+              ← pow_mul, ← pow_add, ← pow_mul]
+            congr 1
+            omega
+    exact_mod_cast hNat
+  have hfibnn : (0 : ℝ) ≤ ((2 ^ (zerosOutside g I).card *
+      ((suppOutside g I).card.choose
+        ((suppOutside g I).card / 2)) : ℕ) : ℝ) := by positivity
+  have hfib : ((2 ^ (zerosOutside g I).card *
+        ((suppOutside g I).card.choose
+          ((suppOutside g I).card / 2)) : ℕ) : ℝ) ≤
+      (2 : ℝ) ^ (n - I.card) /
+        Real.sqrt (((suppOutside g I).card : ℝ) + 1) := by
+    have hsq2 : (((2 ^ (zerosOutside g I).card *
+          ((suppOutside g I).card.choose
+            ((suppOutside g I).card / 2)) : ℕ) : ℝ) *
+        Real.sqrt (((suppOutside g I).card : ℝ) + 1)) ^ 2 ≤
+        ((2 : ℝ) ^ (n - I.card)) ^ 2 := by
+      calc (((2 ^ (zerosOutside g I).card *
+              ((suppOutside g I).card.choose
+                ((suppOutside g I).card / 2)) : ℕ) : ℝ) *
+            Real.sqrt (((suppOutside g I).card : ℝ) + 1)) ^ 2
+          = (((2 ^ (zerosOutside g I).card *
+              ((suppOutside g I).card.choose
+                ((suppOutside g I).card / 2)) : ℕ) : ℝ)) ^ 2 *
+              (((suppOutside g I).card : ℝ) + 1) := by
+            rw [mul_pow, Real.sq_sqrt (by positivity)]
+        _ ≤ ((2 : ℝ) ^ (n - I.card)) ^ 2 := hfibsq
+    have habs := abs_le_of_sq_le_sq hsq2
+      (by positivity : (0 : ℝ) ≤ (2 : ℝ) ^ (n - I.card))
+    rw [abs_of_nonneg (mul_nonneg hfibnn (Real.sqrt_nonneg _))]
+      at habs
+    exact (le_div_iff₀ (Real.sqrt_pos.mpr
+      (show (0 : ℝ) < ((suppOutside g I).card : ℝ) + 1 by
+        positivity))).mpr habs
+  refine (by exact_mod_cast hNat : ((absWeightIn g I *
+      FmaxSpec g I : ℕ) : ℝ) ≤
+      ((((suppAll g) ∩ I).card * W0 : ℕ) : ℝ) *
+        ((2 ^ (zerosOutside g I).card *
+          ((suppOutside g I).card.choose
+            ((suppOutside g I).card / 2)) : ℕ) : ℝ)).trans ?_
+  have hfactor : (0 : ℝ) ≤
+      (((suppAll g) ∩ I).card * W0 : ℕ) := by positivity
+  calc ((((suppAll g) ∩ I).card * W0 : ℕ) : ℝ) *
+        ((2 ^ (zerosOutside g I).card *
+          ((suppOutside g I).card.choose
+            ((suppOutside g I).card / 2)) : ℕ) : ℝ)
+      ≤ ((((suppAll g) ∩ I).card * W0 : ℕ) : ℝ) *
+          ((2 : ℝ) ^ (n - I.card) /
+            Real.sqrt (((suppOutside g I).card : ℝ) + 1)) :=
+        mul_le_mul_of_nonneg_left hfib hfactor
+    _ = ((((suppAll g) ∩ I).card * W0 : ℕ) : ℝ) *
+          (2 : ℝ) ^ (n - I.card) /
+            Real.sqrt (((suppOutside g I).card : ℝ) + 1) := by
+        rw [mul_div_assoc]
+
+/-- DISCHARGED (√-averaged fraction, all gates):
+some `k`-partition has column fraction
+`≤ (k·W0/(n·(B+1)))·∑_g s_g/√(s_g-k+1)`. -/
+theorem badSpecs_fraction_avg_sqrt2 {n h : Nat}
+    (C : XorThrThr2 n h) {k B W0 : Nat}
+    (hk0 : 0 < k) (hkn : k ≤ n)
+    (hW : ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+      ∀ j, BoundedWeight W0 (D.hidden j)) :
+    ∃ I : Finset (Fin n), I.card = k ∧
+      ((badSpecs C I B).card : ℝ) / (2 : ℝ) ^ (n - k) ≤
+        (((k * W0 : ℕ) : ℝ) / ((n : ℝ) * ((B : ℝ) + 1))) *
+          (((∑ j : Fin h, ((suppAll (C.left.hidden j)).card : ℝ) /
+              Real.sqrt (((suppAll (C.left.hidden j)).card - k + 1 : ℕ) : ℝ)) +
+            (∑ j : Fin h, ((suppAll (C.right.hidden j)).card : ℝ) /
+              Real.sqrt (((suppAll (C.right.hidden j)).card - k + 1 : ℕ) : ℝ)))) := by
+  set 𝒥 := Finset.powersetCard k (Finset.univ : Finset (Fin n))
+    with h𝒥def
+  have h𝒥sub : 𝒥 ⊆ Finset.powersetCard k Finset.univ :=
+    Finset.Subset.refl _
+  have h𝒥ne : 𝒥.Nonempty := by
+    rw [← Finset.card_pos, h𝒥def, Finset.card_powersetCard]
+    simp only [Finset.card_univ, Fintype.card_fin]
+    exact Nat.choose_pos hkn
+  obtain ⟨I, hI𝒥, hineq⟩ :=
+    exists_good_partition_fiber_supp C 𝒥 h𝒥sub h𝒥ne
+  have hkI : I.card = k :=
+    (Finset.mem_powersetCard.mp hI𝒥).2
+  refine ⟨I, hkI, ?_⟩
+  have hcard𝒥 : 𝒥.card = n.choose k := by
+    rw [h𝒥def, Finset.card_powersetCard]
+    simp
+  have htermSqrt : ∀ (I' : Finset (Fin n)) (g : ThrGate n),
+      I'.card = k → BoundedWeight W0 g →
+      ((absWeightIn g I' * FmaxSpec g I' : ℕ) : ℝ) ≤
+        (((suppAll g) ∩ I').card * W0 : ℕ) *
+          (2 : ℝ) ^ (n - k) /
+            Real.sqrt (((suppAll g).card - k + 1 : ℕ) : ℝ) := by
+    intro I' g hkI' hgW
+    have h1 := absWeightIn_mul_FmaxSpec_le_sqrt g hgW I'
+    have hsuppOut : (suppAll g).card - k ≤
+        (suppOutside g I').card := by
+      have heq := suppOutsideCount_eq g I'
+      have hle : ((suppAll g) ∩ I').card ≤ k := by
+        rw [← hkI']
+        exact Finset.card_le_card Finset.inter_subset_right
+      omega
+    have hsqrtge : Real.sqrt
+          (((suppAll g).card - k + 1 : ℕ) : ℝ) ≤
+        Real.sqrt (((suppOutside g I').card : ℝ) + 1) := by
+      apply Real.sqrt_le_sqrt
+      have hcast : (((suppAll g).card - k + 1 : ℕ) : ℝ) ≤
+          ((suppOutside g I').card : ℝ) + 1 := by
+        exact_mod_cast (by omega :
+          (suppAll g).card - k + 1 ≤ (suppOutside g I').card + 1)
+      exact hcast
+    have hnum : (0 : ℝ) ≤
+        (((suppAll g) ∩ I').card * W0 : ℕ) * (2 : ℝ) ^ (n - k) := by
+      positivity
+    have hsqrtpos : (0 : ℝ) <
+        Real.sqrt (((suppAll g).card - k + 1 : ℕ) : ℝ) :=
+      Real.sqrt_pos.mpr (by
+        have : (0 : ℝ) < (((suppAll g).card - k + 1 : ℕ) : ℝ) := by
+          exact_mod_cast Nat.succ_pos _
+        linarith [this])
+    refine h1.trans ?_
+    rw [hkI'] at h1 ⊢
+    exact div_le_div_of_nonneg_left hnum hsqrtpos hsqrtge
+  have hperGate : ∀ (g : ThrGate n), BoundedWeight W0 g →
+      ((∑ I' ∈ 𝒥, absWeightIn g I' * FmaxSpec g I' : ℕ) : ℝ) ≤
+        ((suppAll g).card : ℝ) / Real.sqrt (((suppAll g).card - k + 1 : ℕ) : ℝ) *
+          ((W0 : ℝ) * (2 : ℝ) ^ (n - k) *
+            ((n - 1).choose (k - 1) : ℝ)) := by
+    intro g hgW
+    have hsumCast : ((∑ I' ∈ 𝒥, absWeightIn g I' *
+          FmaxSpec g I' : ℕ) : ℝ) =
+        ∑ I' ∈ 𝒥, ((absWeightIn g I' * FmaxSpec g I' : ℕ) : ℝ) := by
+      push_cast
+      rfl
+    rw [hsumCast]
+    calc (∑ I' ∈ 𝒥, ((absWeightIn g I' * FmaxSpec g I' : ℕ) : ℝ))
+        ≤ ∑ I' ∈ 𝒥, ((((suppAll g) ∩ I').card * W0 : ℕ) : ℝ) *
+            (2 : ℝ) ^ (n - k) /
+              Real.sqrt (((suppAll g).card - k + 1 : ℕ) : ℝ) :=
+          Finset.sum_le_sum (fun I' hI' =>
+            htermSqrt I' g
+              (Finset.mem_powersetCard.mp (h𝒥sub hI')).2 hgW)
+      _ = (((suppAll g).card : ℝ) *
+            ((n - 1).choose (k - 1) : ℝ)) *
+            ((W0 : ℝ) * (2 : ℝ) ^ (n - k) /
+              Real.sqrt (((suppAll g).card - k + 1 : ℕ) : ℝ)) := by
+          rw [← Finset.sum_div]
+          have hterm2 : ∀ I' : Finset (Fin n),
+              ((((suppAll g) ∩ I').card * W0 : ℕ) : ℝ) *
+                (2 : ℝ) ^ (n - k) =
+              (((suppAll g) ∩ I').card : ℝ) *
+                ((W0 : ℝ) * (2 : ℝ) ^ (n - k)) := by
+            intro I'
+            push_cast
+            ring
+          rw [Finset.sum_congr rfl (g := fun I' =>
+            (((suppAll g) ∩ I').card : ℝ) *
+              ((W0 : ℝ) * (2 : ℝ) ^ (n - k)))
+            (fun I' _ => hterm2 I')]
+          rw [← Finset.sum_mul]
+          have hsumInter : ((∑ I' ∈ 𝒥, ((suppAll g) ∩ I').card : ℕ) : ℝ) =
+              ((suppAll g).card : ℝ) *
+                ((n - 1).choose (k - 1) : ℝ) := by
+            have h1 := sum_card_inter_powersetCard (suppAll g) hk0
+            rw [h𝒥def]
+            exact_mod_cast h1
+          have hsumCast2 : ((∑ I' ∈ 𝒥, ((suppAll g) ∩ I').card : ℕ) : ℝ) =
+              ∑ I' ∈ 𝒥, (((suppAll g) ∩ I').card : ℝ) := by
+            push_cast
+            rfl
+          rw [← hsumCast2, hsumInter]
+          ring
+      _ = ((suppAll g).card : ℝ) /
+            Real.sqrt (((suppAll g).card - k + 1 : ℕ) : ℝ) *
+            ((W0 : ℝ) * (2 : ℝ) ^ (n - k) *
+              ((n - 1).choose (k - 1) : ℝ)) := by
+          field_simp
+  have hsumR : ((∑ I' ∈ 𝒥, ((∑ j, absWeightIn (C.left.hidden j) I' *
+            FmaxSpec (C.left.hidden j) I') +
+            (∑ j, absWeightIn (C.right.hidden j) I' *
+              FmaxSpec (C.right.hidden j) I'))) : ℝ) ≤
+      (((∑ j : Fin h, ((suppAll (C.left.hidden j)).card : ℝ) /
+          Real.sqrt (((suppAll (C.left.hidden j)).card - k + 1 : ℕ) : ℝ)) +
+        (∑ j : Fin h, ((suppAll (C.right.hidden j)).card : ℝ) /
+          Real.sqrt (((suppAll (C.right.hidden j)).card - k + 1 : ℕ) : ℝ))) *
+        ((W0 : ℝ) * (2 : ℝ) ^ (n - k) *
+          ((n - 1).choose (k - 1) : ℝ))) := by
+    have hcastSum : ((∑ I' ∈ 𝒥, ((∑ j, absWeightIn (C.left.hidden j) I' *
+            FmaxSpec (C.left.hidden j) I') +
+            (∑ j, absWeightIn (C.right.hidden j) I' *
+              FmaxSpec (C.right.hidden j) I'))) : ℝ) =
+        (∑ I' ∈ 𝒥, (((∑ j, absWeightIn (C.left.hidden j) I' *
+            FmaxSpec (C.left.hidden j) I') : ℕ) : ℝ)) +
+          (∑ I' ∈ 𝒥, (((∑ j, absWeightIn (C.right.hidden j) I' *
+            FmaxSpec (C.right.hidden j) I') : ℕ) : ℝ)) := by
+      push_cast
+      rw [Finset.sum_add_distrib]
+    rw [hcastSum]
+    have hside : ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+        (∑ I' ∈ 𝒥, (((∑ j, absWeightIn (D.hidden j) I' *
+            FmaxSpec (D.hidden j) I') : ℕ) : ℝ)) ≤
+          (∑ j : Fin h, ((suppAll (D.hidden j)).card : ℝ) /
+            Real.sqrt (((suppAll (D.hidden j)).card - k + 1 : ℕ) : ℝ)) *
+            ((W0 : ℝ) * (2 : ℝ) ^ (n - k) *
+              ((n - 1).choose (k - 1) : ℝ)) := by
+      intro D hD
+      have hcast2 : (∑ I' ∈ 𝒥,
+            (((∑ j, absWeightIn (D.hidden j) I' *
+              FmaxSpec (D.hidden j) I') : ℕ) : ℝ)) =
+          ∑ j : Fin h, ((∑ I' ∈ 𝒥, absWeightIn (D.hidden j) I' *
+              FmaxSpec (D.hidden j) I' : ℕ) : ℝ) := by
+        simp only [Nat.cast_sum]
+        rw [Finset.sum_comm]
+      rw [hcast2, Finset.sum_mul]
+      exact Finset.sum_le_sum (fun j _ =>
+        hperGate _ (hW D hD j))
+    have hL := hside C.left (Or.inl rfl)
+    have hR := hside C.right (Or.inr rfl)
+    have h := add_le_add hL hR
+    refine h.trans_eq ?_
+    ring
+  have hnR : (0 : ℝ) < (n : ℝ) := by
+    have h1 : 0 < n := lt_of_lt_of_le hk0 hkn
+    exact_mod_cast h1
+  have hCnkpos : (0 : ℝ) < (n.choose k : ℝ) := by
+    exact_mod_cast Nat.choose_pos hkn
+  have hCnkne : (n.choose k : ℝ) ≠ 0 := ne_of_gt hCnkpos
+  have hnne : (n : ℝ) ≠ 0 := ne_of_gt hnR
+  have hB1ne : ((B : ℝ) + 1) ≠ 0 := by positivity
+  have h2powne : (2 : ℝ) ^ (n - k) ≠ 0 := pow_ne_zero _ (by norm_num)
+  have hineqR : ((badSpecs C I B).card : ℝ) * ((B : ℝ) + 1) *
+        (n.choose k : ℝ) ≤
+      (((∑ j : Fin h, ((suppAll (C.left.hidden j)).card : ℝ) /
+          Real.sqrt (((suppAll (C.left.hidden j)).card - k + 1 : ℕ) : ℝ)) +
+        (∑ j : Fin h, ((suppAll (C.right.hidden j)).card : ℝ) /
+          Real.sqrt (((suppAll (C.right.hidden j)).card - k + 1 : ℕ) : ℝ))) *
+        ((W0 : ℝ) * (2 : ℝ) ^ (n - k) *
+          ((n - 1).choose (k - 1) : ℝ))) := by
+    have h1 : ((badSpecs C I B).card : ℝ) * ((B : ℝ) + 1) *
+          (n.choose k : ℝ) ≤
+        ((∑ I' ∈ 𝒥, ((∑ j, absWeightIn (C.left.hidden j) I' *
+            FmaxSpec (C.left.hidden j) I') +
+            (∑ j, absWeightIn (C.right.hidden j) I' *
+              FmaxSpec (C.right.hidden j) I'))) : ℝ) := by
+      rw [← hcard𝒥]
+      exact_mod_cast hineq
+    exact h1.trans hsumR
+  have hidR : (n : ℝ) * (((n - 1).choose (k - 1) : ℕ) : ℝ) =
+      (k : ℝ) * ((n.choose k : ℕ) : ℝ) := by
+    have h := Nat.choose_mul (show 1 ≤ k from hk0)
+      (n := n) (k := k) (s := 1)
+    simp only [Nat.choose_one_right] at h
+    have hcast : ((n.choose k * k : ℕ) : ℝ) =
+        ((n * ((n - 1).choose (k - 1)) : ℕ) : ℝ) := by
+      exact_mod_cast h
+    push_cast at hcast
+    linarith [hcast]
+  calc ((badSpecs C I B).card : ℝ) / (2 : ℝ) ^ (n - k)
+      = (((badSpecs C I B).card : ℝ) * ((B : ℝ) + 1) *
+          (n.choose k : ℝ)) /
+          (((B : ℝ) + 1) * (n.choose k : ℝ) * (2 : ℝ) ^ (n - k)) := by
+        field_simp
+    _ ≤ (((∑ j : Fin h, ((suppAll (C.left.hidden j)).card : ℝ) /
+            Real.sqrt (((suppAll (C.left.hidden j)).card - k + 1 : ℕ) : ℝ)) +
+          (∑ j : Fin h, ((suppAll (C.right.hidden j)).card : ℝ) /
+            Real.sqrt (((suppAll (C.right.hidden j)).card - k + 1 : ℕ) : ℝ))) *
+          ((W0 : ℝ) * (2 : ℝ) ^ (n - k) *
+            ((n - 1).choose (k - 1) : ℝ))) /
+          (((B : ℝ) + 1) * (n.choose k : ℝ) * (2 : ℝ) ^ (n - k)) :=
+        div_le_div_of_nonneg_right hineqR (by positivity)
+    _ = (((k * W0 : ℕ) : ℝ) / ((n : ℝ) * ((B : ℝ) + 1))) *
+          (((∑ j : Fin h, ((suppAll (C.left.hidden j)).card : ℝ) /
+            Real.sqrt (((suppAll (C.left.hidden j)).card - k + 1 : ℕ) : ℝ)) +
+          (∑ j : Fin h, ((suppAll (C.right.hidden j)).card : ℝ) /
+            Real.sqrt (((suppAll (C.right.hidden j)).card - k + 1 : ℕ) : ℝ)))) := by
+        have hCfrac : (((n - 1).choose (k - 1) : ℕ) : ℝ) /
+            ((n.choose k : ℕ) : ℝ) = (k : ℝ) / (n : ℝ) := by
+          rw [div_eq_div_iff hCnkne hnne]
+          linear_combination hidR
+        have e1 : (((∑ j : Fin h, ((suppAll (C.left.hidden j)).card : ℝ) /
+              Real.sqrt (((suppAll (C.left.hidden j)).card - k + 1 : ℕ) : ℝ)) +
+            (∑ j : Fin h, ((suppAll (C.right.hidden j)).card : ℝ) /
+              Real.sqrt (((suppAll (C.right.hidden j)).card - k + 1 : ℕ) : ℝ))) *
+            ((W0 : ℝ) * (2 : ℝ) ^ (n - k) *
+              ((n - 1).choose (k - 1) : ℝ))) /
+            (((B : ℝ) + 1) * (n.choose k : ℝ) * (2 : ℝ) ^ (n - k)) =
+          ((((∑ j : Fin h, ((suppAll (C.left.hidden j)).card : ℝ) /
+              Real.sqrt (((suppAll (C.left.hidden j)).card - k + 1 : ℕ) : ℝ)) +
+            (∑ j : Fin h, ((suppAll (C.right.hidden j)).card : ℝ) /
+              Real.sqrt (((suppAll (C.right.hidden j)).card - k + 1 : ℕ) : ℝ))) *
+            (W0 : ℝ) / ((B : ℝ) + 1)) *
+            ((((n - 1).choose (k - 1) : ℕ) : ℝ) /
+              ((n.choose k : ℕ) : ℝ))) := by
+          field_simp
+        rw [e1, hCfrac]
+        push_cast
+        field_simp
+
+/-- DISCHARGED (majorant corollary): fraction
+`≤ (2h·k·W0·(2k+√(2n)))/(n·(B+1))` for all gates. -/
+theorem badSpecs_fraction_avg_sqrt2_le_majorant {n h : Nat}
+    (C : XorThrThr2 n h) {k B W0 : Nat}
+    (hk0 : 0 < k) (hkn : k ≤ n)
+    (hW : ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+      ∀ j, BoundedWeight W0 (D.hidden j)) :
+    ∃ I : Finset (Fin n), I.card = k ∧
+      ((badSpecs C I B).card : ℝ) / (2 : ℝ) ^ (n - k) ≤
+        (((2 * h * k * W0 : ℕ)) : ℝ) *
+          (2 * (k : ℝ) + Real.sqrt (2 * (n : ℝ))) /
+            ((n : ℝ) * ((B : ℝ) + 1)) := by
+  obtain ⟨I, hkI, hfrac⟩ :=
+    badSpecs_fraction_avg_sqrt2 C hk0 hkn hW
+  refine ⟨I, hkI, hfrac.trans ?_⟩
+  have hsumBound : ∀ (D : ThrThr2 n h),
+      D = C.left ∨ D = C.right →
+      (∑ j : Fin h, ((suppAll (D.hidden j)).card : ℝ) /
+        Real.sqrt (((suppAll (D.hidden j)).card - k + 1 : ℕ) : ℝ)) ≤
+        (h : ℝ) * (2 * (k : ℝ) + Real.sqrt (2 * (n : ℝ))) := by
+    intro D hD
+    refine (Finset.sum_le_card_nsmul _ _
+      (2 * (k : ℝ) + Real.sqrt (2 * (n : ℝ))) (fun j _ => ?_)).trans_eq ?_
+    · apply supp_div_sqrt_le _ _ hk0
+      · have h1 := Finset.card_le_univ (suppAll (D.hidden j))
+        simpa using h1
+      · exact hkn
+    · simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+        nsmul_eq_mul, Nat.cast_id]
+  have hL := hsumBound C.left (Or.inl rfl)
+  have hR := hsumBound C.right (Or.inr rfl)
+  have hnn : (0 : ℝ) ≤ ((k * W0 : ℕ) : ℝ) / ((n : ℝ) * ((B : ℝ) + 1)) := by
+    positivity
+  have hle : (((k * W0 : ℕ) : ℝ) / ((n : ℝ) * ((B : ℝ) + 1))) *
+        (((∑ j : Fin h, ((suppAll (C.left.hidden j)).card : ℝ) /
+            Real.sqrt (((suppAll (C.left.hidden j)).card - k + 1 : ℕ) : ℝ))) +
+          (∑ j : Fin h, ((suppAll (C.right.hidden j)).card : ℝ) /
+            Real.sqrt (((suppAll (C.right.hidden j)).card - k + 1 : ℕ) : ℝ))) ≤
+      (((2 * h * k * W0 : ℕ)) : ℝ) *
+        (2 * (k : ℝ) + Real.sqrt (2 * (n : ℝ))) /
+          ((n : ℝ) * ((B : ℝ) + 1)) := by
+    have hsum2 : (((∑ j : Fin h, ((suppAll (C.left.hidden j)).card : ℝ) /
+            Real.sqrt (((suppAll (C.left.hidden j)).card - k + 1 : ℕ) : ℝ))) +
+          (∑ j : Fin h, ((suppAll (C.right.hidden j)).card : ℝ) /
+            Real.sqrt (((suppAll (C.right.hidden j)).card - k + 1 : ℕ) : ℝ))) ≤
+        ((2 * h : ℕ) : ℝ) * (2 * (k : ℝ) + Real.sqrt (2 * (n : ℝ))) := by
+      have h := add_le_add hL hR
+      refine h.trans_eq ?_
+      push_cast
+      ring
+    have hmul := mul_le_mul_of_nonneg_left hsum2 hnn
+    refine hmul.trans_eq ?_
+    field_simp
+    push_cast
+    ring
+  exact hle
+
+/-- DISCHARGED (majorant tendsto at paper sequences):
+the majorant with `2h` replaced by `sizeBoundSeq`
+tends to `0` (`≤ C·n^{-ε/5}` eventually). -/
+theorem tendsto_majorant_paper2 {ε : ℝ}
+    (hε0 : 0 < ε) (hε1 : ε < 1) (W0 : Nat) :
+    Tendsto (fun n : Nat =>
+      (((sizeBoundSeq ε n * partKSeq ε n * W0 : ℕ)) : ℝ) *
+        (2 * ((partKSeq ε n : Nat) : ℝ) +
+          Real.sqrt (2 * (n : ℝ))) /
+          ((n : ℝ) * ((boundBSeq ε n : ℝ) + 1))) atTop (nhds 0) := by
+  have hbound_tendsto : Tendsto
+      (fun n : Nat => (8 * (W0 : ℝ) + 8) * (n : ℝ) ^ (-(ε / 5)))
+      atTop (nhds 0) := by
+    have h1 : (0 : ℝ) < ε / 5 := by linarith
+    have h2 : Tendsto (fun n : Nat => ((n : ℝ) ^ (ε / 5))⁻¹)
+        atTop (nhds 0) :=
+      ((tendsto_rpow_atTop h1).comp
+        tendsto_natCast_atTop_atTop).inv_tendsto_atTop
+    have heq : (fun n : Nat =>
+        (8 * (W0 : ℝ) + 8) * (n : ℝ) ^ (-(ε / 5))) =
+        fun n : Nat => (8 * (W0 : ℝ) + 8) *
+          (((n : ℝ) ^ (ε / 5))⁻¹) := by
+      funext n
+      rw [Real.rpow_neg (by positivity)]
+    rw [heq]
+    simpa using h2.const_mul (8 * (W0 : ℝ) + 8)
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le'
+    tendsto_const_nhds hbound_tendsto ?_ ?_
+  · filter_upwards with n
+    positivity
+  · have hrpow2 : ∀ᶠ (n : Nat) in atTop,
+        (2 : ℝ) ≤ (n : ℝ) ^ (ε / 10) :=
+      ((tendsto_rpow_atTop (show (0 : ℝ) < ε / 10 by
+        linarith)).comp
+        tendsto_natCast_atTop_atTop).eventually_ge_atTop 2
+    filter_upwards [eventually_ge_atTop 1, hrpow2]
+      with n hn1 hr2
+    have hnR : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn1
+    have hn0 : (0 : ℝ) < (n : ℝ) := by linarith
+    have hW0R : (0 : ℝ) ≤ (W0 : ℝ) := by positivity
+    have hsize : ((sizeBoundSeq ε n : Nat) : ℝ) ≤
+        2 * (n : ℝ) ^ (5 / 2 - ε) := by
+      have hceil : ((sizeBoundSeq ε n : Nat) : ℝ) ≤
+          (n : ℝ) ^ (5 / 2 - ε) + 1 := by
+        unfold sizeBoundSeq
+        exact le_of_lt (Nat.ceil_lt_add_one (by positivity))
+      have h1 : (1 : ℝ) ≤ (n : ℝ) ^ (5 / 2 - ε) :=
+        Real.one_le_rpow hnR (by linarith)
+      linarith [hceil, h1]
+    have hpartk : ((partKSeq ε n : Nat) : ℝ) ≤
+        (n : ℝ) ^ (ε / 10) := by
+      unfold partKSeq
+      exact Nat.floor_le (Real.rpow_nonneg hn0.le _)
+    have hpartk2 : (n : ℝ) ^ (ε / 10) / 2 ≤
+        ((partKSeq ε n : Nat) : ℝ) := by
+      have hf : ((partKSeq ε n : Nat) : ℝ) ≥
+          (n : ℝ) ^ (ε / 10) - 1 := by
+        have h1 := Nat.lt_floor_add_one ((n : ℝ) ^ (ε / 10))
+        have h2 : ((partKSeq ε n : Nat) : ℝ) =
+            ((⌊(n : ℝ) ^ (ε / 10)⌋₊ : Nat) : ℝ) := rfl
+        rw [h2]
+        linarith [h1]
+      linarith [hf, hr2]
+    have hBge : (n : ℝ) ^ (2 - ε / 2) ≤
+        ((boundBSeq ε n : Nat) : ℝ) + 1 := by
+      unfold boundBSeq
+      exact le_of_lt (Nat.lt_floor_add_one _)
+    have hsqrtle : Real.sqrt (2 * (n : ℝ)) ≤
+        2 * Real.sqrt (n : ℝ) := by
+      have h1 : Real.sqrt (2 * (n : ℝ)) ≤ Real.sqrt (4 * (n : ℝ)) :=
+        Real.sqrt_le_sqrt (by linarith [hn0])
+      refine h1.trans_eq ?_
+      rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4),
+        show Real.sqrt (4 : ℝ) = 2 by
+          rw [show (4 : ℝ) = (2 : ℝ) ^ 2 by norm_num,
+            Real.sqrt_sq (by norm_num)]]
+    have hfactor : 2 * ((partKSeq ε n : Nat) : ℝ) +
+        Real.sqrt (2 * (n : ℝ)) ≤ 4 * Real.sqrt (n : ℝ) := by
+      have hsqrt1 : Real.sqrt (n : ℝ) ≤
+          2 * Real.sqrt (n : ℝ) := by
+        have hnn : (0 : ℝ) ≤ Real.sqrt (n : ℝ) :=
+          Real.sqrt_nonneg _
+        linarith [hnn]
+      have hkhalf : ((partKSeq ε n : Nat) : ℝ) ≤
+          Real.sqrt (n : ℝ) := by
+        have h1 : ((partKSeq ε n : Nat) : ℝ) ≤
+            (n : ℝ) ^ (1 / 2 : ℝ) :=
+          hpartk.trans (Real.rpow_le_rpow_of_exponent_le hnR
+            (by linarith))
+        rw [Real.sqrt_eq_rpow]
+        exact h1
+      linarith [hsqrtle, hkhalf, hsqrt1]
+    have hnum : (((sizeBoundSeq ε n * partKSeq ε n * W0 : ℕ)) : ℝ) *
+          (2 * ((partKSeq ε n : Nat) : ℝ) +
+            Real.sqrt (2 * (n : ℝ))) ≤
+        (8 * (W0 : ℝ) + 8) * (n : ℝ) ^ (-(ε / 5)) *
+          ((n : ℝ) * ((boundBSeq ε n : ℝ) + 1)) := by
+      have hden : (n : ℝ) * ((boundBSeq ε n : ℝ) + 1) ≥
+          (n : ℝ) ^ (3 - ε / 2) := by
+        have h1 : (n : ℝ) * (n : ℝ) ^ (2 - ε / 2) =
+            (n : ℝ) ^ (3 - ε / 2) := by
+          rw [show (3 : ℝ) - ε / 2 = 1 + (2 - ε / 2) by ring,
+            Real.rpow_add hn0, Real.rpow_one]
+        have h2 := mul_le_mul_of_nonneg_left hBge hn0.le
+        rw [h1] at h2
+        linarith [h2]
+      have hnumle : (((sizeBoundSeq ε n * partKSeq ε n * W0 : ℕ)) : ℝ) *
+            (2 * ((partKSeq ε n : Nat) : ℝ) +
+              Real.sqrt (2 * (n : ℝ))) ≤
+          (8 * (W0 : ℝ)) * (n : ℝ) ^ (3 - 9 * ε / 10) := by
+        have hprod1 : ((sizeBoundSeq ε n : Nat) : ℝ) *
+              ((partKSeq ε n : Nat) : ℝ) * (W0 : ℝ) ≤
+            2 * (W0 : ℝ) * (n : ℝ) ^ (5 / 2 - ε) *
+              (n : ℝ) ^ (ε / 10) := by
+          have ha := mul_le_mul hsize hpartk
+            (by positivity : (0 : ℝ) ≤
+              ((partKSeq ε n : Nat) : ℝ))
+            (by positivity : (0 : ℝ) ≤
+              2 * (n : ℝ) ^ (5 / 2 - ε))
+          have hb := mul_le_mul_of_nonneg_right ha
+            (show (0 : ℝ) ≤ (W0 : ℝ) by positivity)
+          push_cast at hb ⊢
+          nlinarith [hb]
+        have hprod2 : (((sizeBoundSeq ε n * partKSeq ε n * W0 : ℕ)) : ℝ) *
+              (2 * ((partKSeq ε n : Nat) : ℝ) +
+                Real.sqrt (2 * (n : ℝ))) ≤
+            (2 * (W0 : ℝ) * (n : ℝ) ^ (5 / 2 - ε) *
+              (n : ℝ) ^ (ε / 10)) * (4 * Real.sqrt (n : ℝ)) := by
+          have hnn1 : (0 : ℝ) ≤
+              (((sizeBoundSeq ε n * partKSeq ε n * W0 : ℕ)) : ℝ) := by
+            positivity
+          have hnn2 : (0 : ℝ) ≤
+              2 * (W0 : ℝ) * (n : ℝ) ^ (5 / 2 - ε) *
+                (n : ℝ) ^ (ε / 10) := by positivity
+          have hcast : (((sizeBoundSeq ε n * partKSeq ε n * W0 : ℕ)) : ℝ) =
+              ((sizeBoundSeq ε n : Nat) : ℝ) *
+                ((partKSeq ε n : Nat) : ℝ) * (W0 : ℝ) := by
+            push_cast
+            ring
+          rw [hcast]
+          exact mul_le_mul hprod1 hfactor (by positivity) hnn2
+        refine hprod2.trans_eq ?_
+        have e1 : (2 * (W0 : ℝ) * (n : ℝ) ^ (5 / 2 - ε) *
+              (n : ℝ) ^ (ε / 10)) * (4 * Real.sqrt (n : ℝ)) =
+            8 * (W0 : ℝ) * (n : ℝ) ^ (3 - 9 * ε / 10) := by
+          rw [Real.sqrt_eq_rpow,
+            show (2 * (W0 : ℝ) * (n : ℝ) ^ (5 / 2 - ε) *
+                (n : ℝ) ^ (ε / 10)) * (4 * (n : ℝ) ^ (1 / 2 : ℝ)) =
+              (8 * (W0 : ℝ)) * (((n : ℝ) ^ (5 / 2 - ε) *
+                (n : ℝ) ^ (ε / 10)) * (n : ℝ) ^ (1 / 2 : ℝ)) by ring,
+            ← Real.rpow_add hn0, ← Real.rpow_add hn0]
+          congr 1
+          ring
+        exact e1
+      refine hnumle.trans ?_
+      have hA : (8 * (W0 : ℝ)) * (n : ℝ) ^ (3 - 9 * ε / 10) ≤
+          (8 * (W0 : ℝ) + 8) * (n : ℝ) ^ (3 - ε / 2 - ε / 5) := by
+        have h1 : (n : ℝ) ^ (3 - 9 * ε / 10) ≤
+            (n : ℝ) ^ (3 - ε / 2 - ε / 5) :=
+          Real.rpow_le_rpow_of_exponent_le hnR (by linarith)
+        have h2 : (0 : ℝ) ≤ (n : ℝ) ^ (3 - ε / 2 - ε / 5) :=
+          Real.rpow_nonneg hn0.le _
+        nlinarith [h1, h2, hW0R,
+          mul_nonneg (sub_nonneg.mpr h1) hW0R]
+      have hB : (8 * (W0 : ℝ) + 8) * (n : ℝ) ^ (3 - ε / 2 - ε / 5) ≤
+          (8 * (W0 : ℝ) + 8) * (n : ℝ) ^ (-(ε / 5)) *
+            ((n : ℝ) * ((boundBSeq ε n : ℝ) + 1)) := by
+        have h3 : (n : ℝ) ^ (3 - ε / 2 - ε / 5) =
+            (n : ℝ) ^ (-(ε / 5)) * (n : ℝ) ^ (3 - ε / 2) := by
+          rw [← Real.rpow_add hn0]
+          congr 1
+          ring
+        have h4 : (n : ℝ) ^ (-(ε / 5)) * (n : ℝ) ^ (3 - ε / 2) ≤
+            (n : ℝ) ^ (-(ε / 5)) *
+              ((n : ℝ) * ((boundBSeq ε n : ℝ) + 1)) :=
+          mul_le_mul_of_nonneg_left hden (Real.rpow_nonneg hn0.le _)
+        have h5 := mul_le_mul_of_nonneg_left h4
+          (show (0 : ℝ) ≤ 8 * (W0 : ℝ) + 8 by positivity)
+        rw [← h3] at h5
+        refine h5.trans_eq ?_
+        ring
+      exact hA.trans hB
+    exact (div_le_iff₀ (mul_pos hn0
+      (show (0 : ℝ) < ((boundBSeq ε n : ℝ) + 1) by positivity))).mpr hnum
+
+/-- DISCHARGED (actual fraction tendsto at paper
+sequences, MintHypF3 form): eventually every gated
+circuit has a partition with fraction
+`≤ majorant(n) → 0` (`tendsto_majorant_paper2`). -/
+theorem mintHypF3_fraction_tendsto_paper (H : MintHypF3) :
+    ∀ᶠ (n : Nat) in atTop, ∀ {h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ H.Hd.sizeBound n →
+      ∃ I : Finset (Fin n), I.card = H.Hd.partK n ∧
+        ((badSpecs C I (H.Hd.boundB n)).card : ℝ) /
+            (2 : ℝ) ^ (n - H.Hd.partK n) ≤
+          (((sizeBoundSeq H.ε n * partKSeq H.ε n * H.W0 : ℕ)) : ℝ) *
+            (2 * ((partKSeq H.ε n : Nat) : ℝ) +
+              Real.sqrt (2 * (n : ℝ))) /
+              ((n : ℝ) * ((boundBSeq H.ε n : ℝ) + 1)) := by
+  have hrpow2 : ∀ᶠ (n : Nat) in atTop,
+      (2 : ℝ) ≤ (n : ℝ) ^ (H.ε / 10) :=
+    ((tendsto_rpow_atTop (show (0 : ℝ) < H.ε / 10 by
+      linarith [H.hε0])).comp
+      tendsto_natCast_atTop_atTop).eventually_ge_atTop 2
+  filter_upwards [hrpow2] with n hr2
+  intro h C hgate
+  have hkEq : H.Hd.partK n = partKSeq H.ε n := congrFun H.hk n
+  have hk0 : 0 < H.Hd.partK n := by
+    rw [hkEq]
+    have h1 : ((2 : Nat) : ℝ) ≤ (n : ℝ) ^ (H.ε / 10) := by
+      simpa using hr2
+    have h2 : 2 ≤ ⌊(n : ℝ) ^ (H.ε / 10)⌋₊ := Nat.le_floor h1
+    unfold partKSeq
+    omega
+  have hkn : H.Hd.partK n ≤ n := H.Hd.partK_le n
+  obtain ⟨I, hkI, hfrac⟩ :=
+    badSpecs_fraction_avg_sqrt2_le_majorant C hk0 hkn
+      (fun D hD j => H.hW C hgate D hD j)
+  refine ⟨I, hkI, hfrac.trans ?_⟩
+  have h2h : 2 * h ≤ sizeBoundSeq H.ε n := by
+    have hs : 2 * h + 2 ≤ H.Hd.sizeBound n := hgate
+    rw [H.hS] at hs
+    omega
+  have hkEq' : H.Hd.partK n = partKSeq H.ε n := hkEq
+  have hBndEq : H.Hd.boundB n = boundBSeq H.ε n :=
+    congrFun H.hB n
+  rw [hkEq', hBndEq]
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  have hnum : (((2 * h * partKSeq H.ε n * H.W0 : ℕ)) : ℝ) ≤
+      (((sizeBoundSeq H.ε n * partKSeq H.ε n * H.W0 : ℕ)) : ℝ) := by
+    rw [← hkEq']
+    exact_mod_cast Nat.mul_le_mul
+      (Nat.mul_le_mul h2h (Nat.le_refl _)) (Nat.le_refl _)
+  have hfactor : (0 : ℝ) ≤
+      2 * ((partKSeq H.ε n : Nat) : ℝ) + Real.sqrt (2 * (n : ℝ)) := by
+    positivity
+  calc (((2 * h * partKSeq H.ε n * H.W0 : ℕ)) : ℝ) *
+        (2 * ((partKSeq H.ε n : Nat) : ℝ) +
+          Real.sqrt (2 * (n : ℝ)))
+      ≤ (((sizeBoundSeq H.ε n * partKSeq H.ε n * H.W0 : ℕ)) : ℝ) *
+          (2 * ((partKSeq H.ε n : Nat) : ℝ) +
+            Real.sqrt (2 * (n : ℝ))) :=
+        mul_le_mul_of_nonneg_right hnum hfactor
+    _ = (((sizeBoundSeq H.ε n * partKSeq H.ε n * H.W0 : ℕ)) : ℝ) *
+          (2 * ((partKSeq H.ε n : Nat) : ℝ) +
+            Real.sqrt (2 * (n : ℝ))) := rfl
+
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -10635,6 +11348,9 @@ theorem colorFamily3_good_count {n h : Nat}
 #print axioms badSpecs_fraction_split
 #print axioms greedyStepCost_le
 #print axioms greedyCrude_eq_mul_runtimeRel
+#print axioms badSpecs_fraction_avg_sqrt2
+#print axioms tendsto_majorant_paper2
+#print axioms mintHypF3_fraction_tendsto_paper
 #print axioms choiceFamily3_correct_of_live
 #print axioms choiceFamily3_good_count
 #print axioms eventually_hpackHyper_large
@@ -10643,11 +11359,6 @@ theorem colorFamily3_good_count {n h : Nat}
 #print axioms choiceFamily3_joint_correct_fraction
 #print axioms mintHypF3_fraction_tendsto_conditional
 #print axioms not_tendsto_smallTerm_bound_paper
-#print axioms completionsCount_insert_card_eq_one
-#print axioms finalStepCost_le
-#print axioms liveColor_card_le
-#print axioms colorFamily_degree
-#print axioms colorFamily3_good_count
 #print axioms choiceFamily3_joint_count_le_of_code_ge
 #print axioms absWeightIn_le_inter
 #print axioms absWeightIn_mul_FmaxSpec_le_inter
