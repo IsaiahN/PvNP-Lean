@@ -6163,6 +6163,109 @@ theorem not_tendsto_sq_partK_le_sample :
       _ ≤ (n : ℝ) ^ 2 := pow_le_pow_left₀ (by norm_num) h2 2
   linarith
 
+/-! ## Stage 27 (mint_10): collective procedure + lemma53 saving shape
+
+Procedure formalized: `collectiveEstimate` enumerates specs
+`w : Spec I`, evaluates the exact per-column estimate on the
+good specs, and averages with denominator `2^{n-|I|}`
+(`avgEstimate` shape). Correctness DISCHARGED:
+`collectiveEstimate_eq` — it equals the average of
+`columnAcceptProb` over good specs (per-column exactness is
+banked `estimateColumn_exact`; accuracy against
+`acceptProb` then follows from banked `avgEstimate_accurate`
+under its named hypotheses).
+
+Cost model: `collectiveTotalCost R C I = R · collectiveOpCount C I`
+where `R` counts Thm 5.2 choices `a(z,r)` enumerated
+(fragment, loop_research_tcb_01: `r ~ [2^{n^{ε/100}}]`, polys
+`Pr,a` of degree `n^{1-ε/6}`). DISCHARGED saving shape
+(`collectiveTotalCost_le`): if `R ≤ 2^u`, the BoundedWidth
+monomial bound fits `≤ 2^s` with `s ≤ |I|-t`, and
+`u + t' ≤ t`, total `≤ 2^{n-t'}`. Paper fit: `u ~ n^{ε/100}`,
+`t ~ |I| ~ n^{ε/10} ≫ u`, `t' = n^{ε/100}` satisfies
+`u + t' ≤ t` eventually — no exponent collision at paper
+parameters (exact criterion: collision iff `u ≥ t`,
+`no_saving_of_choice_exponent_ge`). Remaining named residue
+inside `lemma53_saving`: (i) our exact indicator polys are
+NOT Thm 5.2's degree-`n^{1-ε/6}` polys — the choice count
+`R ≤ 2^{n^{ε/100}}` for a Thm 5.2-style family realizing
+`1hotSUM` on good columns is the unproved analytic input;
+(ii) fiber counts computed during spec enumeration at
+`collectiveOpCount` cost (the `+2^n` pass avoidance from
+mint_09) is a cost-model definition here, not a procedural
+theorem. -/
+
+/-- Collective procedure: spec enumeration + per-column
+exact estimates averaged over good specs. -/
+noncomputable def collectiveEstimate {n h : Nat}
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) (B : Nat) : ℝ :=
+  avgEstimate C I B (fun w => estimateColumn C I (extendSpec w))
+
+/-- DISCHARGED correctness: the collective estimate is the
+average of `columnAcceptProb` over good specs. -/
+theorem collectiveEstimate_eq {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (B : Nat) :
+    collectiveEstimate C I B =
+      (∑ w ∈ Finset.univ.filter (fun w => GoodSpec C I B w),
+        columnAcceptProb C I (extendSpec w)) /
+        (2 : ℝ) ^ (n - I.card) := by
+  simp [collectiveEstimate, avgEstimate, estimateColumn]
+
+/-- DISCHARGED accuracy (conditional on the banked
+`avgEstimate_accurate` hypotheses, with per-column error
+`0`): the collective estimate approximates `acceptProb`
+with error `≤ errBadVal` under the bad-spec fraction
+hypothesis `hbad`. -/
+theorem collectiveEstimate_accurate {n h : Nat}
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) (B : Nat)
+    (errBadVal : ℝ) (hIcard : I.card ≤ n)
+    (hident : ∑ w : Spec I,
+        columnAcceptProb C I (extendSpec w) =
+      (2 : ℝ) ^ (n - I.card) * C.acceptProb)
+    (hcard : (Fintype.card (Spec I) : ℝ) =
+      (2 : ℝ) ^ (n - I.card))
+    (hbad : ((badSpecs C I B).card : ℝ) * (2 : ℝ) ^ I.card /
+      (2 : ℝ) ^ n ≤ errBadVal) :
+    |collectiveEstimate C I B - C.acceptProb| ≤ errBadVal := by
+  have h := avgEstimate_accurate C I B
+    (fun w => estimateColumn C I (extendSpec w)) 0 errBadVal
+    le_rfl hIcard (fun w _ => by simp [estimateColumn])
+    hident hcard hbad
+  simpa [collectiveEstimate] using h
+
+/-- Total collective cost over `R` enumerated choices. -/
+def collectiveTotalCost {n h : Nat} (R : Nat)
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) : Nat :=
+  R * collectiveOpCount C I
+
+/-- DISCHARGED (saving shape with choice enumeration):
+`R ≤ 2^u`, BoundedWidth monomial bound `≤ 2^s`,
+`s ≤ |I|-t`, `u + t' ≤ t` give total `≤ 2^{n-t'}`. -/
+theorem collectiveTotalCost_le {n h : Nat} (R : Nat)
+    (C : XorThrThr2 n h) {b : Nat} (hb : BoundedWidth b C)
+    (I : Finset (Fin n)) {s t u t' : Nat}
+    (hs : 3 * ((2 * b + 1) * 2 ^ (4 * b)) ≤ 2 ^ s)
+    (hst : s ≤ I.card - t) (htI : t ≤ I.card)
+    (hIn : I.card ≤ n) (hR : R ≤ 2 ^ u) (hut : u + t' ≤ t) :
+    collectiveTotalCost R C I ≤ 2 ^ (n - t') := by
+  unfold collectiveTotalCost
+  calc R * collectiveOpCount C I
+      ≤ 2 ^ u * 2 ^ (n - t) :=
+        Nat.mul_le_mul hR
+          (collectiveOpCount_saving_shape C hb I hs hst htI hIn)
+    _ = 2 ^ (u + (n - t)) := (pow_add 2 _ _).symm
+    _ ≤ 2 ^ (n - t') :=
+        Nat.pow_le_pow_right (by norm_num) (by omega)
+
+/-- DISCHARGED (exact collision criterion): if the choice
+exponent `u` is at least the saving exponent `t`, the
+bound `2^{n-t+u}` is `≥ 2^n` — no saving is concluded.
+At paper parameters `u ~ n^{ε/100} ≪ t ~ n^{ε/10}`. -/
+theorem no_saving_of_choice_exponent_ge {n t u : Nat}
+    (h : t ≤ u) (ht : t ≤ n) :
+    (2 : ℕ) ^ n ≤ 2 ^ (n - t + u) :=
+  Nat.pow_le_pow_right (by norm_num) (by omega)
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -6222,6 +6325,15 @@ theorem not_tendsto_sq_partK_le_sample :
 #print axioms exists_partition_support_ge
 #print axioms hsupp_of_support_ge
 #print axioms exists_J_hsupp_of_packaged
+#print axioms sq_tendsto_zero_of_relations
+#print axioms paper_num_bound
+#print axioms paper_den_bound
+#print axioms tendsto_errBadFiber_of_mintHypD_paper
+#print axioms not_tendsto_sq_partK_le_sample
+#print axioms collectiveEstimate_eq
+#print axioms collectiveEstimate_accurate
+#print axioms collectiveTotalCost_le
+#print axioms no_saving_of_choice_exponent_ge
 #print axioms centralBinom_sq_mul_le
 #print axioms choose_sq_mul_succ_le
 #print axioms fiberAbs_sq_mul_le
