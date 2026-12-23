@@ -4366,6 +4366,69 @@ theorem natAbs_lt_two_pow_wsizeOf_left {n h : Nat}
   unfold wsizeOf
   omega
 
+/-! ## Stage 18 (mint_07): composition on bounded-weight subclass
+
+`capp12_gated_of_eoOf`: gated accuracy (banked
+`gated_accuracy_of_fastD`) + EO-form bad bound existence
+(`exists_good_partition_eoOf_of_gates`, Stage 16, on the
+`BoundedWeight` subclass) + subclass op-count
+(`transformOpCount_of_boundedWidth`, mint_06) + saving shape
+(`exponent_saving_of_fast`, mint_03). Remaining named fields
+verbatim: `MintHypD.sens_bound` (trivial exponent only),
+`MintHypD.errBad_tendsto` (refuted at trivial sensitivity;
+fiber-route fraction is DISCHARGED in Nat form above, its
+`o(1)` decay at paper parameters is the named residue),
+`FastEstimateHyp.lemma53_saving`, monomial-count family
+bound `hmons`, EO fiber bound in gate-dependent form
+DISCHARGED in Stage 16 (uniform `heo` only on
+`BoundedWeight`). -/
+
+theorem capp12_gated_of_eoOf (Hd : MintHypD)
+    (Hf : FastEstimateHyp) {b M W0 : Nat}
+    (hW : ∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ Hd.sizeBound n →
+      ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+      ∀ j, BoundedWeight W0 (D.hidden j))
+    (hmons : ∀ {n h : Nat} (C : XorThrThr2 n h),
+      BoundedWidth b C →
+      ∀ i, ((transform C).poly i).mons.card ≤ M) :
+    (∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ Hd.sizeBound n →
+      |avgEstimate C (Hd.part C) (Hd.boundB n)
+          (claim611Hyp_proved.estCol C (Hd.part C)) -
+        C.acceptProb| ≤ Hd.errBad n) ∧
+    (∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ Hd.sizeBound n →
+      ∃ I : Finset (Fin n), I.card = Hd.partK n ∧
+        (badSpecs C I (Hd.boundB n)).card *
+            (Hd.boundB n + 1) * (n.choose (Hd.partK n)) ≤
+          ∑ I' ∈ Finset.powersetCard (Hd.partK n) Finset.univ,
+            ((∑ j, (I'.card * W0) *
+              (2 ^ (zerosOutside (C.left.hidden j) I').card *
+                ((suppOutside (C.left.hidden j) I').card.choose
+                  ((suppOutside (C.left.hidden j) I').card / 2)))) +
+            (∑ j, (I'.card * W0) *
+              (2 ^ (zerosOutside (C.right.hidden j) I').card *
+                ((suppOutside (C.right.hidden j) I').card.choose
+                  ((suppOutside (C.right.hidden j) I').card / 2)))))) ∧
+    (∀ {n h : Nat} (C : XorThrThr2 n h), BoundedWidth b C →
+      transformOpCount C ≤ 3 * (M * (2 * b + 1))) ∧
+    (∀ ε : ℝ, 0 < ε → ε < 1 →
+      ∃ (δ c₀ : ℝ) (M' : Nat), ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+        ∀ n, (Hf.runtime n : ℝ) ≤
+          M' * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M') := by
+  refine ⟨fun C hC => gated_accuracy_of_fastD Hd C hC, ?_,
+    fun C hb => transformOpCount_of_boundedWidth C hb
+      (hmons C hb),
+    exponent_saving_of_fast Hf⟩
+  intro n h C hgate
+  by_cases hk0 : 0 < Hd.partK n
+  · exact exists_good_partition_eoOf_of_gates C hk0
+      (Hd.partK_le n) (fun D hD j => hW C hgate D hD j)
+  · refine ⟨∅, ?_, ?_⟩
+    · rw [Finset.card_empty, Nat.eq_zero_of_not_pos hk0]
+    · simp [badSpecs_empty_card]
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -4415,6 +4478,7 @@ theorem natAbs_lt_two_pow_wsizeOf_left {n h : Nat}
 #print axioms exists_good_partition_eoOf_of_gates
 #print axioms exists_large_weight_wsizeOf1
 #print axioms natAbs_lt_two_pow_wsizeOf_left
+#print axioms capp12_gated_of_eoOf
 #print axioms avgEstimate_accurate
 #print axioms mintHypD_of_averaging
 #print axioms gated_accuracy_of_fastD
