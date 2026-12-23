@@ -6682,6 +6682,130 @@ theorem exists_J_hsupp_of_hyperpack {n h : Nat}
     rw [hx]
     exact hgood D hD j
 
+/-! ## Stage 29 (mint_11): Thm 5.2 choice family
+
+Fragment (loop_research_tcb_01, Thm 5.2): outputs
+`{P_{r,a} ∈ (F₂[x₁,…,x_m])^{m+1}}` of degree
+`n^{1-ε/6}`, a choice `a(z,r)` per pair `(z,r)`,
+`r ~ [2^{n^{ε/100}}]`, correctness on good columns
+with probability `≥ 1 - 2^{-n^{ε/500}}` over `r`.
+(In-continuation fragment shape also gives
+`a ∈ [n^{10 log n}]`; that exponent is not in the
+local records and is labelled as task-supplied.)
+
+In-file family: `P_{r,a} :=` the transform polys
+(constant in `r, a`) — exact realization on every
+assignment (hence every good column, every `r`:
+probability-1 form). Indices parameterized by
+counts `Rr Aa : Nat`. Degree: general `≤ 2h`;
+on `BoundedWidth b`, `≤ 2b`, and `2b ≤ ⌊n^{1-ε/6}⌋₊`
+eventually (DISCHARGED). Cost with choice
+enumeration DISCHARGED via mint_10 shape
+(`u = q + v`).
+
+Honest label: this is the exact-transform family,
+NOT the paper's randomized low-degree family.
+Thm 5.2 existence at degree `n^{1-ε/6}` for
+general gated circuits remains the named residue
+in MintHypF; on the BoundedWidth subclass the
+degree clause is discharged (eventually). -/
+
+/-- Choice-family polys `P_{r,a}` (exact transform
+family, constant in `r, a`). -/
+def choiceFamilyPoly {n h : Nat} (C : XorThrThr2 n h)
+    {Rr Aa : Nat} (r : Fin Rr) (a : Fin Aa) :
+    Fin 3 → PolyF2Gate ((Fin h ⊕ Fin h) × Fin 2) :=
+  (transform C).poly
+
+/-- The choice-family circuit at `(r, a)`. -/
+def choiceFamilyCircuit {n h : Nat} (C : XorThrThr2 n h)
+    {Rr Aa : Nat} (r : Fin Rr) (a : Fin Aa) :
+    TransformedCircuit n (Fin h ⊕ Fin h) :=
+  ⟨(transform C).thr, choiceFamilyPoly C r a,
+    (transform C).sumW, (transform C).sumT⟩
+
+/-- DISCHARGED: every choice-family circuit evaluates
+exactly as `C`, for all `r, a` (hence on every good
+column, with probability 1 over `r`). -/
+theorem choiceFamily_eval {n h : Nat} (C : XorThrThr2 n h)
+    {Rr Aa : Nat} (r : Fin Rr) (a : Fin Aa)
+    (x : Fin n → Bool) :
+    (choiceFamilyCircuit C r a).eval x = C.eval x :=
+  eval_transform C x
+
+/-- DISCHARGED: general degree bound `≤ 2h` for the
+choice family. -/
+theorem choiceFamily_degree {n h : Nat} (C : XorThrThr2 n h)
+    {Rr Aa : Nat} (r : Fin Rr) (a : Fin Aa) (i : Fin 3) :
+    (choiceFamilyPoly C r a i).DegreeBound
+      (Fintype.card (Fin h ⊕ Fin h)) :=
+  transform_degreeBound C i
+
+/-- DISCHARGED: degree bound `≤ 2b` on
+`BoundedWidth b`. -/
+theorem choiceFamily_degree_of_width {n h : Nat}
+    (C : XorThrThr2 n h) {b : Nat} (hb : BoundedWidth b C)
+    {Rr Aa : Nat} (r : Fin Rr) (a : Fin Aa) (i : Fin 3) :
+    (choiceFamilyPoly C r a i).DegreeBound (2 * b) :=
+  (transform_degreeBound_of_width C hb i).1
+
+/-- DISCHARGED: the paper degree form
+`2b ≤ ⌊n^{1-ε/6}⌋₊` holds eventually (fixed `b`,
+`0 < ε < 1`). -/
+theorem eventually_two_mul_le_floor_rpow {ε : ℝ}
+    (hε0 : 0 < ε) (hε1 : ε < 1) (b : Nat) :
+    ∀ᶠ (n : Nat) in atTop,
+      2 * b ≤ ⌊(n : ℝ) ^ (1 - ε / 6)⌋₊ := by
+  have hexp : (0 : ℝ) < 1 - ε / 6 := by linarith
+  have ht : Tendsto (fun n : Nat => (n : ℝ) ^ (1 - ε / 6))
+      atTop atTop :=
+    (tendsto_rpow_atTop hexp).comp tendsto_natCast_atTop_atTop
+  have hge := ht.eventually_ge_atTop ((2 * b : Nat) : ℝ)
+  filter_upwards [hge] with n hn
+  exact Nat.le_floor hn
+
+/-- DISCHARGED (existence form): the choice family
+exists in-file with exact evaluation for all indices;
+the choice function `a(z, r)` may be taken constant. -/
+theorem exists_choice_family {n h : Nat} (C : XorThrThr2 n h)
+    {Rr Aa : Nat} (hAa : 0 < Aa) {I : Finset (Fin n)} :
+    ∃ P : Fin Rr → Fin Aa → Fin 3 →
+        PolyF2Gate ((Fin h ⊕ Fin h) × Fin 2),
+      (∀ r a, P r a = (transform C).poly) ∧
+      (∀ r a i, (P r a i).DegreeBound
+        (Fintype.card (Fin h ⊕ Fin h))) ∧
+      ∃ achoice : (Fin n → Bool) → Fin Rr → Fin Aa,
+        ∀ z r x,
+          (⟨(transform C).thr, P r (achoice z r),
+            (transform C).sumW, (transform C).sumT⟩ :
+            TransformedCircuit n (Fin h ⊕ Fin h)).eval x =
+            C.eval x := by
+  refine ⟨choiceFamilyPoly C, fun r a => rfl,
+    fun r a i => choiceFamily_degree C r a i,
+    fun _ _ => ⟨0, hAa⟩, ?_⟩
+  intro z r x
+  exact choiceFamily_eval C r ⟨0, hAa⟩ x
+
+/-- DISCHARGED (cost with both choice enumerations):
+`Rr ≤ 2^q`, `Aa ≤ 2^v`, `(q+v) + t' ≤ t` give total
+collective cost over all `Rr·Aa` choices `≤ 2^{n-t'}`
+on `BoundedWidth b`. Paper fit: `q ~ n^{ε/100}`,
+`v ~ 10 (log n)²` (resp. its Nat bound), `t ~ n^{ε/10}`:
+`q + v + t' ≤ t` eventually (record computation). -/
+theorem choiceFamily_totalCost_le {n h : Nat}
+    (C : XorThrThr2 n h) {b : Nat} (hb : BoundedWidth b C)
+    (I : Finset (Fin n)) {s t q v t' Rr Aa : Nat}
+    (hs : 3 * ((2 * b + 1) * 2 ^ (4 * b)) ≤ 2 ^ s)
+    (hst : s ≤ I.card - t) (htI : t ≤ I.card)
+    (hIn : I.card ≤ n)
+    (hR : Rr ≤ 2 ^ q) (hA : Aa ≤ 2 ^ v)
+    (hqt : (q + v) + t' ≤ t) :
+    collectiveTotalCost (Rr * Aa) C I ≤ 2 ^ (n - t') := by
+  apply collectiveTotalCost_le (Rr * Aa) C hb I hs hst htI
+    hIn _ hqt
+  calc Rr * Aa ≤ 2 ^ q * 2 ^ v := Nat.mul_le_mul hR hA
+    _ = 2 ^ (q + v) := (pow_add 2 _ _).symm
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -6741,6 +6865,14 @@ theorem exists_J_hsupp_of_hyperpack {n h : Nat}
 #print axioms exists_partition_support_ge
 #print axioms hsupp_of_support_ge
 #print axioms exists_J_hsupp_of_packaged
+#print axioms card_bad_support_le_moment
+#print axioms exists_partition_support_ge_hyper
+#print axioms exists_J_hsupp_of_hyperpack
+#print axioms choiceFamily_eval
+#print axioms choiceFamily_degree_of_width
+#print axioms eventually_two_mul_le_floor_rpow
+#print axioms exists_choice_family
+#print axioms choiceFamily_totalCost_le
 #print axioms sq_tendsto_zero_of_relations
 #print axioms paper_num_bound
 #print axioms paper_den_bound
