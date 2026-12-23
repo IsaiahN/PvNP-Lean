@@ -44,7 +44,7 @@ S1-S6 on the instrument:
   touching_bound (dial_51, S1) and rank-1 literal collapse (dial_53) -- both
   self-contained PROVED finite-counting inequalities.
 
-## Cycle 06 WATSON leg (WATSON-4, commit eea3006a)
+## Cycle 06 WATSON leg (WATSON-4, commits eea3006a + ad95bbc9 addendum)
 
 `papers/watson_tier3_batching.md`: the S5 batching object is NOT import-unavailable
 -- it is EXHIBITED verbatim in Nag 22774131: the FIXED-TRACE-MOMENT SIMULTANEOUS
@@ -52,6 +52,26 @@ MATRIX SAMPLER, inside the Hamming-star absorption frame (Tropp matrix Bernstein
 So S5 is SUPERSEDED as a route to the 3.5 wire exponent, and the frame is NAMED
 (not unavailable). Whether the mechanism PROVES S5 as stated (vs merely routes
 around it) is the dial_54 test.
+
+ADDENDUM (ad95bbc9) -- the sharpening, and the whole finding kept apart:
+- S5's LETTER (an in-frame fold of Delta(z) in the single-restriction frame) is
+  held by NO frame -> "import unavailable here" (names no frame). Group-by-value
+  is the information-optimal in-frame fold (log2 D = Theta(n)); a linear sketch
+  exact for all 2^k rank-one selectors forces M^T M = I hence r>=k (worse);
+  folded-RS regroups but preserves entropy; PRG fools but does not exact-count;
+  UTS is instance-universal. The one untested candidate (low-degree polynomial
+  representation of z -> Delta(z), degree f-1=3) is OPEN, not a resolution: the
+  S5 obstruction is on the y-SIDE (top gate Omega(sqrt R_lit)), not the z-side.
+- S5's INTENT (one-sided part free + one sampler for all selectors) IS held by
+  OBJECT-B in the Hamming-star TWO-HALF frame (Nag 22774131), which folds a
+  DIFFERENT object (mixed-difference surrogate Delta_i in {-1,0,1}) -> SUPERSEDES,
+  does NOT prove S5.
+- SHARPENING: the absorption REQUIRES a two-half cell; the single-restriction
+  frame has no second half, so the in-frame fold is STRUCTURALLY BLOCKED as
+  measured.
+- FALSIFIER (for dial_54): an in-frame (single-restriction) exact-score
+  decomposition killing the literal accumulation would PROVE S5's letter; or a
+  demonstration the star absorption applies at f_i~4, W~n^{3.5}.
 
 ## Route ledger (carried blocker)
 
