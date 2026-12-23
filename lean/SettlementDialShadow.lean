@@ -2940,6 +2940,58 @@ theorem cookReckhowForall_conditional {ProofSys : Type}
     (P : ProofSys) : lowerBound P :=
   H.forall_lb P
 
+/-! ## 24. loop_18: M7 finite-coherence and M8 TM2-overhead fields
+
+M7 (paper §1): RouteAObject fields restricted to lengths
+`≤ N` are simultaneously satisfiable for each finite N
+(hardcoded table code, fixed fuel exponent, code size
+`2^{Θ(N)}` bits — code size is not charged in the RouteAObject
+fields of SettlementShadow:50-57, replayed here in finite
+form). Uniform-in-N inhabitation is M7 itself, open.
+
+M8 (paper §2): TM2 overhead exponent field. The banked §32
+bridge (SlotIIAtom:4252-4261, theorem at 4267) preserves
+polynomial grade (poly∘poly); exponential-shape preservation
+needs overhead exponent `a = 0` in the field below (any
+`a ≥ 1` multiplies the exponent and breaks `2^{n−n^δ}`). -/
+
+/-- Finite Route A coherence field (named): code/fuel/correctness
+restricted to inputs of length at most `N`, fuel exponent `k`
+fixed for this finite instance. -/
+structure FiniteRouteAHyp (encode : List Bool → Nat)
+    (sat : List Bool → Prop) (N k : Nat) where
+  code : SlotIIAtom.OCode
+  fuel : List Bool → Nat
+  polyFuel_bounded : ∀ x : List Bool, x.length ≤ N →
+    fuel x ≤ (x.length + 2) ^ k
+  clocked_on : ∀ x : List Bool, x.length ≤ N →
+    SlotIIAtom.Clocked (fun _ => false) code (encode x) (fuel x)
+  correct_on : ∀ x : List Bool, x.length ≤ N →
+    sat x ↔ ∃ q : Nat,
+      SlotIIAtom.OEvalnQ (fun _ => false) (fuel x) code (encode x) = some (1, q)
+
+/-- CONDITIONAL projection of finite Route A coherence: the
+fuel bound on the finite instance range. -/
+theorem finiteRouteA_conditional {encode : List Bool → Nat}
+    {sat : List Bool → Prop} {N k : Nat}
+    (H : FiniteRouteAHyp encode sat N k) (x : List Bool)
+    (hx : x.length ≤ N) :
+    H.fuel x ≤ (x.length + 2) ^ k :=
+  H.polyFuel_bounded x hx
+
+/-- TM2 overhead exponent field (named): TM2 steps bounded by
+OCode steps to the power `a+1` (plus linear term). Shape
+preservation for `2^{n−n^δ}` needs `a = 0` (paper §2). -/
+structure MissingLemma_TM2OverheadHyp (opSteps tm2Steps : Nat → Nat)
+    (a : Nat) where
+  bound : ∀ t : Nat, tm2Steps t ≤ t ^ (a + 1) + t
+
+/-- CONDITIONAL projection of the TM2 overhead field. -/
+theorem tm2Overhead_conditional {opSteps tm2Steps : Nat → Nat} {a : Nat}
+    (H : MissingLemma_TM2OverheadHyp opSteps tm2Steps a) (t : Nat) :
+    tm2Steps t ≤ t ^ (a + 1) + t :=
+  H.bound t
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -3049,6 +3101,8 @@ theorem cookReckhowForall_conditional {ProofSys : Type}
 #print axioms nonempty_meta_iff_sepTC0Hyp
 #print axioms nonempty_sepTC0Hyp_of_depthReduction
 #print axioms nonempty_depthReduction_of_sepTC0Hyp
+#print axioms finiteRouteA_conditional
+#print axioms tm2Overhead_conditional
 #print axioms circuitSATSpeedup_conditional
 #print axioms nexpNpTransfer_conditional
 #print axioms efWitness_conditional
