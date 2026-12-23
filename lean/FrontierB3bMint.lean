@@ -7369,6 +7369,75 @@ theorem eventually_choice_family2_degree_floor {ε : ℝ}
   exact degreeBound_mono hn
     (choiceFamily2_degree_of_width C hb r a i)
 
+/-! ## Stage 33 (mint_12): Thm 4.5 search runtime accounting
+
+`MintHypD.runtime` (line: `runtime : Nat → Nat`) is a
+bare data field: no field of `MintHypD` relates it to
+`part`, so no search-cost theorem can discharge it
+without a new relation field (absent from MintHypF as
+banked). Cost accounting here is therefore for the
+named residual forms:
+
+- Enumeration search: `enumSearchCost n k perCand =
+  C(n,k)·perCand ≤ 2^n·perCand` (DISCHARGED). At
+  `k ~ n/2` this is `~2^n/√n`, far above the fragment
+  shape `2^{n/2+o(n)}`; at paper `k ~ n^{ε/10}`,
+  `C(n,k)` is already super-polynomial — enumeration
+  does not fit the fragment shape.
+- Sequential greedy: `greedySearchCost k n perStep =
+  k·n·perStep` (steps × candidates/position ×
+  potential evaluation). DISCHARGED bound shape: if
+  `perStep ≤ 2^{n-k}·(2h)` (full fiber recompute per
+  candidate: `2^{n-k}` specs × `2h` gates), total
+  `≤ (2h)·n²·2^{n-k}`. At paper parameters the
+  polynomial factor `(2h)n²` is `≪ 2^{k/2}` eventually
+  (same isLittleO method as Stage 31 — recorded, not
+  formalized as an eventual theorem here), giving
+  `≤ 2^{n-k/2}` saving shape — but NOT the fragment
+  `2^{n/2+o(n)}`: full-recompute greedy exponent is
+  `n-k+O(log n)`, not `n/2`.
+
+Exact residuals (verbatim): (i) greedy potential
+correctness (conditional-expectation identity over
+completions — a candidate choice not increasing the
+bad-completion potential exists at each step) is not
+formalized; (ii) `perStep ≤ 2^{n-k}·(2h)` fiber
+recompute bound is a cost-model hypothesis
+(incremental fiber updates not modelled); (iii)
+`MintHypD.runtime` relation field absent — discharging
+runtime requires a MintHypF field
+`runtime_bound : ∀ n, Hd.runtime n ≤ greedySearchCost …`
+not present in the banked structure. -/
+
+/-- Enumeration search cost model: all `C(n,k)`
+candidate partitions × per-candidate cost. -/
+def enumSearchCost (n k perCand : Nat) : Nat :=
+  n.choose k * perCand
+
+/-- DISCHARGED: enumeration cost `≤ 2^n · perCand`. -/
+theorem enumSearchCost_le (n k perCand : Nat) :
+    enumSearchCost n k perCand ≤ 2 ^ n * perCand :=
+  Nat.mul_le_mul (Nat.choose_le_two_pow n k) (Nat.le_refl _)
+
+/-- Sequential greedy cost model: `k` steps × `n`
+candidate positions × per-step potential cost. -/
+def greedySearchCost (k n perStep : Nat) : Nat :=
+  k * n * perStep
+
+/-- DISCHARGED (greedy cost shape, conditional on the
+per-step fiber-recompute bound): if
+`perStep ≤ 2^{n-k}·(2h)` and `k ≤ n`, total
+`≤ (2h)·n²·2^{n-k}`. -/
+theorem greedySearchCost_le {k n perStep h : Nat}
+    (hk : k ≤ n) (hper : perStep ≤ 2 ^ (n - k) * (2 * h)) :
+    greedySearchCost k n perStep ≤
+      (2 * h) * n * n * (2 ^ (n - k)) := by
+  unfold greedySearchCost
+  calc k * n * perStep
+      ≤ n * n * (2 ^ (n - k) * (2 * h)) :=
+        Nat.mul_le_mul (Nat.mul_le_mul hk (Nat.le_refl _)) hper
+    _ = (2 * h) * n * n * (2 ^ (n - k)) := by ring
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -7443,6 +7512,8 @@ theorem eventually_choice_family2_degree_floor {ε : ℝ}
 #print axioms choiceFamily2_eval
 #print axioms exists_choice_family2_of_boundedWidth
 #print axioms eventually_choice_family2_degree_floor
+#print axioms enumSearchCost_le
+#print axioms greedySearchCost_le
 #print axioms sq_tendsto_zero_of_relations
 #print axioms paper_num_bound
 #print axioms paper_den_bound
