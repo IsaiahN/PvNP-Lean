@@ -4429,6 +4429,160 @@ theorem capp12_gated_of_eoOf (Hd : MintHypD)
     · rw [Finset.card_empty, Nat.eq_zero_of_not_pos hk0]
     · simp [badSpecs_empty_card]
 
+/-! ## Stage 19 (mint_08): central binomial squared bound + fiber squares
+
+`choose_sq_mul_succ_le`: `(C(m', ⌊m'/2⌋))² · (m'+1) ≤ 4^{m'}`
+(even case by induction via
+`Nat.succ_mul_centralBinom_succ`, odd case via
+`choose_odd_le_two_mul_central`). This is the polynomial
+saving that the fiber route needs: `C(m',⌊m'/2⌋) ≤
+2^{m'}/√(m'+1)` in squared form, avoiding real square roots
+in the counting lemmas. -/
+
+/-- DISCHARGED: `(centralBinom r)² · (3r+1) ≤ 4^{2r}`. -/
+theorem centralBinom_sq_mul_le (r : Nat) :
+    (Nat.centralBinom r) ^ 2 * (3 * r + 1) ≤ 4 ^ (2 * r) := by
+  induction r with
+  | zero => simp [Nat.centralBinom_zero]
+  | succ r ih =>
+    have hrec := Nat.succ_mul_centralBinom_succ r
+    have hstep : ((r + 1) * Nat.centralBinom (r + 1)) ^ 2 *
+        (3 * r + 4) ≤ (r + 1) ^ 2 * 4 ^ (2 * (r + 1)) := by
+      rw [hrec]
+      calc (2 * (2 * r + 1) * Nat.centralBinom r) ^ 2 * (3 * r + 4)
+          = (4 * (2 * r + 1) ^ 2 * (3 * r + 4)) *
+              (Nat.centralBinom r) ^ 2 := by ring
+        _ ≤ (16 * (r + 1) ^ 2 * (3 * r + 1)) *
+              (Nat.centralBinom r) ^ 2 := by
+            apply Nat.mul_le_mul_right
+            have h1 : (2 * r + 1) ^ 2 * (3 * r + 4) ≤
+                4 * (r + 1) ^ 2 * (3 * r + 1) := by
+              ring_nf
+              omega
+            calc 4 * (2 * r + 1) ^ 2 * (3 * r + 4)
+                = 4 * ((2 * r + 1) ^ 2 * (3 * r + 4)) := by ring
+              _ ≤ 4 * (4 * (r + 1) ^ 2 * (3 * r + 1)) :=
+                  Nat.mul_le_mul_left _ h1
+              _ = 16 * (r + 1) ^ 2 * (3 * r + 1) := by ring
+        _ = (16 * (r + 1) ^ 2) *
+              ((Nat.centralBinom r) ^ 2 * (3 * r + 1)) := by ring
+        _ ≤ (16 * (r + 1) ^ 2) * 4 ^ (2 * r) :=
+            Nat.mul_le_mul_left _ ih
+        _ = (r + 1) ^ 2 * 4 ^ (2 * (r + 1)) := by
+            rw [show 2 * (r + 1) = 2 * r + 2 from by ring, pow_add]
+            ring
+    apply Nat.le_of_mul_le_mul_left ?_
+      (show (0 : ℕ) < (r + 1) ^ 2 by positivity)
+    calc (r + 1) ^ 2 *
+          ((Nat.centralBinom (r + 1)) ^ 2 * (3 * (r + 1) + 1))
+        = ((r + 1) * Nat.centralBinom (r + 1)) ^ 2 * (3 * r + 4) := by
+          ring
+      _ ≤ (r + 1) ^ 2 * 4 ^ (2 * (r + 1)) := hstep
+
+/-- DISCHARGED: odd central choice `C(2r+1, r) ≤ 2·C(2r, r)`. -/
+theorem choose_odd_le_two_mul_central (r : Nat) :
+    (2 * r + 1).choose r ≤ 2 * Nat.centralBinom r := by
+  rw [Nat.centralBinom_eq_two_mul_choose]
+  have h1 := Nat.add_one_mul_choose_eq (2 * r) r
+  have hsymm : (2 * r + 1).choose r = (2 * r + 1).choose (r + 1) := by
+    have h := Nat.choose_symm (n := 2 * r + 1) (k := r) (by omega)
+    rw [show (2 * r + 1) - r = r + 1 from by omega] at h
+    exact h.symm
+  apply Nat.le_of_mul_le_mul_left ?_ (show (0 : ℕ) < r + 1 by omega)
+  calc (r + 1) * (2 * r + 1).choose r
+      = (2 * r + 1) * (2 * r).choose r := by
+        rw [hsymm, mul_comm (r + 1), ← h1]
+    _ ≤ (r + 1) * (2 * (2 * r).choose r) := by
+        rw [← mul_assoc]
+        apply Nat.mul_le_mul_right
+        omega
+
+/-- DISCHARGED: `(C(m', ⌊m'/2⌋))² · (m'+1) ≤ 4^{m'}` for
+all `m'` (central binomial with polynomial saving). -/
+theorem choose_sq_mul_succ_le (m' : Nat) :
+    ((m'.choose (m' / 2)) ^ 2) * (m' + 1) ≤ 4 ^ m' := by
+  rcases Nat.even_or_odd m' with ⟨r, hr⟩ | ⟨r, hr⟩
+  · subst hr
+    have e1 : (r + r) / 2 = r := by omega
+    rw [e1, show r + r = 2 * r from by ring,
+      ← Nat.centralBinom_eq_two_mul_choose]
+    calc (Nat.centralBinom r) ^ 2 * (2 * r + 1)
+        ≤ (Nat.centralBinom r) ^ 2 * (3 * r + 1) := by
+          apply Nat.mul_le_mul_left
+          omega
+      _ ≤ 4 ^ (2 * r) := centralBinom_sq_mul_le r
+  · subst hr
+    have e1 : (2 * r + 1) / 2 = r := by omega
+    rw [e1]
+    rcases Nat.eq_zero_or_pos r with rfl | hrpos
+    · simp
+    · calc ((2 * r + 1).choose r) ^ 2 * ((2 * r + 1) + 1)
+          ≤ (2 * Nat.centralBinom r) ^ 2 * (2 * r + 2) := by
+            apply Nat.mul_le_mul_right
+            exact Nat.pow_le_pow_left
+              (choose_odd_le_two_mul_central r) 2
+        _ = 4 * ((Nat.centralBinom r) ^ 2 * (2 * r + 2)) := by ring
+        _ ≤ 4 * (4 ^ (2 * r)) := by
+            apply Nat.mul_le_mul_left
+            exact (Nat.mul_le_mul_left _
+              (show 2 * r + 2 ≤ 3 * r + 1 by omega)).trans
+              (centralBinom_sq_mul_le r)
+        _ = 4 ^ (2 * r + 1) := by rw [pow_succ]; ring
+
+/-- DISCHARGED: support + zero coordinates partition the
+outside set. -/
+theorem supp_add_zeros_card {n : Nat} (g : ThrGate n)
+    (I : Finset (Fin n)) :
+    (suppOutside g I).card + (zerosOutside g I).card =
+      n - I.card := by
+  have h := Finset.card_filter_add_card_filter_not
+    (s := Finset.univ \ I) (p := fun j => g.w j ≠ 0)
+  simp only [ne_eq, not_not] at h
+  unfold suppOutside zerosOutside
+  rw [h, Finset.card_sdiff_of_subset (Finset.subset_univ I),
+    Finset.card_univ, Fintype.card_fin]
+
+/-- DISCHARGED (squared fiber bound): a fiber of the
+absolute outside weight has `(fiber)² · (m'+1) ≤ 4^{n-|I|}`
+where `m' = |suppOutside|`. -/
+theorem fiberAbs_sq_mul_le {n : Nat} (g : ThrGate n)
+    (I : Finset (Fin n)) (s : ℤ) :
+    ((Finset.univ.filter (fun w : Spec I =>
+      weightAbsOutside g I (extendSpec w) = s)).card) ^ 2 *
+        ((suppOutside g I).card + 1) ≤
+      4 ^ (n - I.card) := by
+  have hfib := fiberAbs_card_le g I s
+  have hsq := choose_sq_mul_succ_le (suppOutside g I).card
+  have hcard := supp_add_zeros_card g I
+  calc ((Finset.univ.filter (fun w : Spec I =>
+          weightAbsOutside g I (extendSpec w) = s)).card) ^ 2 *
+        ((suppOutside g I).card + 1)
+      ≤ (2 ^ (zerosOutside g I).card *
+          ((suppOutside g I).card.choose
+            ((suppOutside g I).card / 2))) ^ 2 *
+          ((suppOutside g I).card + 1) := by
+        apply Nat.mul_le_mul_right
+        exact Nat.pow_le_pow_left hfib 2
+    _ = (2 ^ (zerosOutside g I).card) ^ 2 *
+          (((suppOutside g I).card.choose
+            ((suppOutside g I).card / 2)) ^ 2 *
+            ((suppOutside g I).card + 1)) := by ring
+    _ ≤ (2 ^ (zerosOutside g I).card) ^ 2 *
+          4 ^ ((suppOutside g I).card) :=
+        Nat.mul_le_mul_left _ hsq
+    _ = 4 ^ (n - I.card) := by
+        have h1 : (2 ^ (zerosOutside g I).card) ^ 2 *
+            4 ^ ((suppOutside g I).card) =
+            4 ^ ((zerosOutside g I).card +
+              (suppOutside g I).card) := by
+          rw [← pow_mul, show (4 : ℕ) = 2 ^ 2 from by norm_num,
+            ← pow_mul, ← pow_add, ← pow_mul]
+          congr 1
+          ring
+        rw [h1]
+        congr 1
+        omega
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -4479,6 +4633,9 @@ theorem capp12_gated_of_eoOf (Hd : MintHypD)
 #print axioms exists_large_weight_wsizeOf1
 #print axioms natAbs_lt_two_pow_wsizeOf_left
 #print axioms capp12_gated_of_eoOf
+#print axioms centralBinom_sq_mul_le
+#print axioms choose_sq_mul_succ_le
+#print axioms fiberAbs_sq_mul_le
 #print axioms avgEstimate_accurate
 #print axioms mintHypD_of_averaging
 #print axioms gated_accuracy_of_fastD
@@ -4493,6 +4650,9 @@ theorem capp12_gated_of_eoOf (Hd : MintHypD)
 #print axioms maj_degree_lower
 #print axioms symbolicOpCount_le
 #print axioms symbolicOpCount_le_of_mons
+#print axioms centralBinom_sq_mul_le
+#print axioms choose_sq_mul_succ_le
+#print axioms fiberAbs_sq_mul_le
 #print axioms transform_v2_of_boundedWidth
 #print axioms transformOpCount_of_boundedWidth
 #print axioms capp12_gated_of_boundedWidth
