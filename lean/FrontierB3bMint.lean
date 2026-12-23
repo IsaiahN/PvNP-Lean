@@ -5714,6 +5714,259 @@ theorem capp12_gated_of_eoOf_mint09 (Hd : MintHypD)
       simp only [Nat.cast_zero, zero_div]
       exact errBadFiber_nonneg _ _ _ _ W0 n
 
+/-! ## Stage 25 (mint_10): hsupp discharge routes + union bound
+
+`hsupp|𝒥` discharge routes DISCHARGED here:
+- Support-size route: if every hidden gate has support
+  `|suppAll g| ≥ m0 + k`, then EVERY `k`-partition has
+  outside support `≥ m0` (`suppOutsideCount_ge_of_support_ge`),
+  so `𝒥 = powersetCard k univ` works with no restriction.
+- Union/Markov route: per gate,
+  `(s_g - m0 + 1) · #{I : suppOutsideCount < m0} ≤
+  s_g · C(n-1,k-1)` (`card_bad_support_le`, double-counting
+  `∑_I |supp∩I| = s_g·C(n-1,k-1)` + Markov), and the union
+  bound over `2h` gates (`exists_partition_support_ge` under
+  the packaged hypothesis `2h·n·C(n-1,k-1) < C(n,k)`).
+  At paper parameters the packaged condition is
+  `2h·k < n`-equivalent (via `k·C(n,k) = n·C(n-1,k-1)`),
+  FALSE for `h ~ n^{2.5}`: Markov/union is insufficient
+  there — exact gap recorded (needs hypergeometric tail /
+  Thm 4.5 search, named). -/
+
+/-- Full support of a gate. -/
+def suppAll {n : Nat} (g : ThrGate n) : Finset (Fin n) :=
+  Finset.univ.filter (fun j => g.w j ≠ 0)
+
+/-- DISCHARGED: outside support is support minus inside. -/
+theorem suppOutsideCount_eq {n : Nat} (g : ThrGate n)
+    (I : Finset (Fin n)) :
+    (suppOutside g I).card =
+      (suppAll g).card - ((suppAll g) ∩ I).card := by
+  have hset : suppOutside g I = suppAll g \ I := by
+    ext j
+    simp only [suppOutside, suppAll, Finset.mem_filter,
+      Finset.mem_sdiff, Finset.mem_univ, true_and]
+    exact ⟨fun h => ⟨h.2, h.1⟩, fun h => ⟨h.2, h.1⟩⟩
+  rw [hset]
+  have h := Finset.card_sdiff_add_card_inter (suppAll g) I
+  omega
+
+/-- DISCHARGED (support-size route): if `|suppAll g| ≥ m0 + k`
+then every `k`-partition has outside support `≥ m0`. -/
+theorem suppOutsideCount_ge_of_support_ge {n : Nat}
+    (g : ThrGate n) {I : Finset (Fin n)} {k m0 : Nat}
+    (hk : I.card = k) (hsupp : m0 + k ≤ (suppAll g).card) :
+    m0 ≤ (suppOutside g I).card := by
+  have hle : ((suppAll g) ∩ I).card ≤ k := by
+    rw [← hk]
+    exact Finset.card_le_card Finset.inter_subset_right
+  rw [suppOutsideCount_eq]
+  omega
+
+/-- DISCHARGED (double count): `∑_{I:|I|=k} |supp∩I| =
+|s|·C(n-1,k-1)`. -/
+theorem sum_card_inter_powersetCard {n : Nat}
+    (T : Finset (Fin n)) {k : Nat} (hk : 0 < k) :
+    (∑ I ∈ Finset.powersetCard k Finset.univ, (T ∩ I).card) =
+      T.card * ((n - 1).choose (k - 1)) := by
+  have h1 : ∀ I : Finset (Fin n), (T ∩ I).card =
+      ∑ j ∈ T, (if j ∈ I then (1 : Nat) else 0) := by
+    intro I
+    rw [← Finset.filter_mem_eq_inter, Finset.card_filter]
+  rw [Finset.sum_congr rfl (fun I _ => h1 I), Finset.sum_comm]
+  calc (∑ j ∈ T, ∑ I ∈ Finset.powersetCard k Finset.univ,
+          (if j ∈ I then (1 : Nat) else 0))
+      = ∑ _j ∈ T, ((n - 1).choose (k - 1)) := by
+        apply Finset.sum_congr rfl
+        intro j _
+        rw [← Finset.card_filter, card_powersetCard_mem j hk]
+    _ = T.card * ((n - 1).choose (k - 1)) := by
+        rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
+
+/-- DISCHARGED (per-gate Markov bound): partitions with
+outside support `< m0` number at most
+`s_g·C(n-1,k-1)/(s_g-m0+1)` in product form. -/
+theorem card_bad_support_le {n : Nat} (g : ThrGate n)
+    {k m0 : Nat} (hk : 0 < k) (hm : m0 ≤ (suppAll g).card) :
+    ((Finset.powersetCard k Finset.univ).filter
+      (fun I => (suppOutside g I).card < m0)).card *
+      ((suppAll g).card - m0 + 1) ≤
+      (suppAll g).card * ((n - 1).choose (k - 1)) := by
+  have hmarkov : ∀ I ∈ Finset.powersetCard k Finset.univ,
+      (if (suppOutside g I).card < m0
+        then (suppAll g).card - m0 + 1 else 0) ≤
+        ((suppAll g) ∩ I).card := by
+    intro I _
+    by_cases hbad : (suppOutside g I).card < m0
+    · rw [if_pos hbad]
+      have heq := suppOutsideCount_eq g I
+      have hle : ((suppAll g) ∩ I).card ≤ (suppAll g).card :=
+        Finset.card_le_card Finset.inter_subset_left
+      have h2 : (suppAll g).card - ((suppAll g) ∩ I).card < m0 := by
+        rw [← heq]; exact hbad
+      omega
+    · rw [if_neg hbad]
+      exact Nat.zero_le _
+  calc ((Finset.powersetCard k Finset.univ).filter
+          (fun I => (suppOutside g I).card < m0)).card *
+        ((suppAll g).card - m0 + 1)
+      = ∑ I ∈ Finset.powersetCard k Finset.univ,
+          (if (suppOutside g I).card < m0
+            then (suppAll g).card - m0 + 1 else 0) := by
+        rw [← Finset.sum_filter]
+        simp [Finset.sum_const, nsmul_eq_mul]
+    _ ≤ ∑ I ∈ Finset.powersetCard k Finset.univ,
+          ((suppAll g) ∩ I).card :=
+        Finset.sum_le_sum hmarkov
+    _ = (suppAll g).card * ((n - 1).choose (k - 1)) :=
+        sum_card_inter_powersetCard (suppAll g) hk
+
+/-- DISCHARGED (union bound, packaged hypothesis form):
+under `(2h)·n·C(n-1,k-1) < C(n,k)` and per-gate support
+`≥ m0`, some `k`-partition has outside support `≥ m0` for
+every hidden gate. At paper parameters the packaged
+hypothesis is equivalent to `2h·k < n` (via
+`k·C(n,k) = n·C(n-1,k-1)`), which fails — Markov/union is
+insufficient there; exact gap recorded in loop file. -/
+theorem exists_partition_support_ge {n h : Nat}
+    (C : XorThrThr2 n h) {k m0 : Nat} (hk : 0 < k) (hkn : k ≤ n)
+    (hsuppAll : ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+      ∀ j, m0 ≤ (suppAll (D.hidden j)).card)
+    (hpack : (2 * h) * n * ((n - 1).choose (k - 1)) <
+      n.choose k) :
+    ∃ I : Finset (Fin n), I.card = k ∧
+      ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+      ∀ j, m0 ≤ (suppOutside (D.hidden j) I).card := by
+  have hgatebound : ∀ g : ThrGate n, m0 ≤ (suppAll g).card →
+      ((Finset.powersetCard k Finset.univ).filter
+        (fun I => (suppOutside g I).card < m0)).card ≤
+        n * ((n - 1).choose (k - 1)) := by
+    intro g hg
+    have h1 := card_bad_support_le g hk hg (m0 := m0)
+    have hsg : (suppAll g).card ≤ n := by
+      calc (suppAll g).card ≤ (Finset.univ : Finset (Fin n)).card :=
+            Finset.card_le_card (Finset.filter_subset _ _)
+        _ = n := by simp
+    have hpos : 0 < (suppAll g).card - m0 + 1 := by omega
+    calc ((Finset.powersetCard k Finset.univ).filter
+            (fun I => (suppOutside g I).card < m0)).card
+        ≤ ((Finset.powersetCard k Finset.univ).filter
+            (fun I => (suppOutside g I).card < m0)).card *
+          ((suppAll g).card - m0 + 1) :=
+          Nat.le_mul_of_pos_right _ hpos
+      _ ≤ (suppAll g).card * ((n - 1).choose (k - 1)) := h1
+      _ ≤ n * ((n - 1).choose (k - 1)) :=
+          Nat.mul_le_mul hsg (Nat.le_refl _)
+  set BadL : Fin h → Finset (Finset (Fin n)) := fun j =>
+    (Finset.powersetCard k Finset.univ).filter
+      (fun I => (suppOutside (C.left.hidden j) I).card < m0) with hBadLdef
+  set BadR : Fin h → Finset (Finset (Fin n)) := fun j =>
+    (Finset.powersetCard k Finset.univ).filter
+      (fun I => (suppOutside (C.right.hidden j) I).card < m0) with hBadRdef
+  set U : Finset (Finset (Fin n)) :=
+    (Finset.univ.biUnion BadL) ∪ (Finset.univ.biUnion BadR) with hUdef
+  have hboundL : (Finset.univ.biUnion BadL).card ≤
+      h * (n * ((n - 1).choose (k - 1))) := by
+    refine Finset.card_biUnion_le.trans ?_
+    refine (Finset.sum_le_card_nsmul _ _
+      (n * ((n - 1).choose (k - 1))) (fun j _ => ?_)).trans_eq ?_
+    · exact hgatebound _ (hsuppAll C.left (Or.inl rfl) j)
+    · simp
+  have hboundR : (Finset.univ.biUnion BadR).card ≤
+      h * (n * ((n - 1).choose (k - 1))) := by
+    refine Finset.card_biUnion_le.trans ?_
+    refine (Finset.sum_le_card_nsmul _ _
+      (n * ((n - 1).choose (k - 1))) (fun j _ => ?_)).trans_eq ?_
+    · exact hgatebound _ (hsuppAll C.right (Or.inr rfl) j)
+    · simp
+  have hUbound : U.card ≤ (2 * h) * n * ((n - 1).choose (k - 1)) := by
+    refine (Finset.card_union_le _ _).trans ?_
+    have h := Nat.add_le_add hboundL hboundR
+    refine h.trans_eq ?_
+    ring
+  have hcardpow : (Finset.powersetCard k
+        (Finset.univ : Finset (Fin n))).card = n.choose k := by
+    rw [Finset.card_powersetCard]
+    simp
+  have hex : ∃ I ∈ Finset.powersetCard k Finset.univ, I ∉ U := by
+    by_contra hnone
+    push_neg at hnone
+    have hsub : Finset.powersetCard k Finset.univ ⊆ U := hnone
+    have hle := Finset.card_le_card hsub
+    rw [hcardpow] at hle
+    omega
+  obtain ⟨I, hImem, hInot⟩ := hex
+  have hkI : I.card = k := (Finset.mem_powersetCard.mp hImem).2
+  refine ⟨I, hkI, ?_⟩
+  intro D hD j
+  by_contra hbad
+  push_neg at hbad
+  apply hInot
+  rw [hUdef, Finset.mem_union]
+  rcases hD with rfl | rfl
+  · left
+    rw [Finset.mem_biUnion]
+    exact ⟨j, Finset.mem_univ j, by
+      rw [hBadLdef]
+      exact Finset.mem_filter.mpr ⟨hImem, hbad⟩⟩
+  · right
+    rw [Finset.mem_biUnion]
+    exact ⟨j, Finset.mem_univ j, by
+      rw [hBadRdef]
+      exact Finset.mem_filter.mpr ⟨hImem, hbad⟩⟩
+
+/-- DISCHARGED (support-size route, `𝒥` form): if every hidden
+gate has `|suppAll g| ≥ m0 + k`, then `𝒥 = powersetCard k univ`
+is nonempty (given `0<k≤n`) and `hsupp|𝒥` holds for every
+`I ∈ 𝒥` — no restriction or density hypothesis needed. -/
+theorem hsupp_of_support_ge {n h : Nat} (C : XorThrThr2 n h)
+    {k m0 : Nat} (hk : 0 < k) (hkn : k ≤ n)
+    (hsuppAll : ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+      ∀ j, m0 + k ≤ (suppAll (D.hidden j)).card) :
+    ∃ 𝒥 : Finset (Finset (Fin n)),
+      𝒥 ⊆ Finset.powersetCard k Finset.univ ∧ 𝒥.Nonempty ∧
+      ∀ I ∈ 𝒥, ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+        ∀ j, m0 ≤ (suppOutside (D.hidden j) I).card := by
+  refine ⟨Finset.powersetCard k Finset.univ, Finset.Subset.refl _,
+    ?_, ?_⟩
+  · rw [← Finset.card_pos, Finset.card_powersetCard]
+    simp only [Finset.card_univ, Fintype.card_fin]
+    exact Nat.choose_pos hkn
+  · intro I hI D hD j
+    have hkI : I.card = k := (Finset.mem_powersetCard.mp hI).2
+    exact suppOutsideCount_ge_of_support_ge _ hkI
+      (hsuppAll D hD j)
+
+/-- DISCHARGED (union-route `𝒥` form): under the packaged
+hypothesis, the good-support family `𝒥` (partitions with
+outside support `≥ m0` at every hidden gate) is nonempty and
+`hsupp|𝒥` holds by construction. At paper parameters the
+packaged hypothesis is `2h·k < n`-shaped and fails (see loop
+record): this route is sufficient but not paper-feasible via
+Markov alone. -/
+theorem exists_J_hsupp_of_packaged {n h : Nat}
+    (C : XorThrThr2 n h) {k m0 : Nat} (hk : 0 < k) (hkn : k ≤ n)
+    (hsuppAll : ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+      ∀ j, m0 ≤ (suppAll (D.hidden j)).card)
+    (hpack : (2 * h) * n * ((n - 1).choose (k - 1)) <
+      n.choose k) :
+    ∃ 𝒥 : Finset (Finset (Fin n)),
+      𝒥 ⊆ Finset.powersetCard k Finset.univ ∧ 𝒥.Nonempty ∧
+      ∀ I ∈ 𝒥, ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+        ∀ j, m0 ≤ (suppOutside (D.hidden j) I).card := by
+  obtain ⟨I, hkI, hgood⟩ :=
+    exists_partition_support_ge C hk hkn hsuppAll hpack
+  refine ⟨{I}, ?_, Finset.singleton_nonempty I, ?_⟩
+  · intro x hx
+    rw [Finset.mem_singleton] at hx
+    rw [hx]
+    rw [Finset.mem_powersetCard]
+    exact ⟨Finset.subset_univ _, hkI⟩
+  · intro x hx D hD j
+    rw [Finset.mem_singleton] at hx
+    rw [hx]
+    exact hgood D hD j
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -5768,6 +6021,11 @@ theorem capp12_gated_of_eoOf_mint09 (Hd : MintHypD)
 #print axioms tendsto_errBadFiber_paper
 #print axioms collectiveOpCount_saving_shape
 #print axioms capp12_gated_of_eoOf_mint09
+#print axioms suppOutsideCount_ge_of_support_ge
+#print axioms card_bad_support_le
+#print axioms exists_partition_support_ge
+#print axioms hsupp_of_support_ge
+#print axioms exists_J_hsupp_of_packaged
 #print axioms centralBinom_sq_mul_le
 #print axioms choose_sq_mul_succ_le
 #print axioms fiberAbs_sq_mul_le
