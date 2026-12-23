@@ -6,7 +6,11 @@ Date: 2026-12-23. HEAD at write: **`172e2e98`** (`papers tier3_loop_cycle04:
 INSTRUMENT CORRECTION from dial_51 (fd84ae8e)`) + uncommitted tree (sister
 session's uncommitted `lean/SettlementDialShadow.lean` edit + untracked
 `lean/FrontierB3bShadow.olean`, `lean/buildlog.txt` present throughout,
-**untouched by this record**).
+**untouched by this record**). **§3 addendum:** dial_53 `4dabca09` landed after
+this record's first commit (`eea3006a`); §3 folds its exact findings in (S5
+fails on Nag's cyclic OR family, `D=2^{Theta(n)}`; S5 closes on `all4`/`grid`;
+new rank-1 collapse lemma). The §3 addendum's own commit is this record's second
+commit.
 
 Scope: **CARRIED-BLOCKER side-investigation.** Per user ruling 2026-12-23,
 TIER B (depth-2 THR∘THR CAPP) GOVERNS the frontier-link done-when; depth-3 TC0
@@ -503,6 +507,171 @@ not by a smaller per-column encoding.**
 
 ---
 
+## §3. ADDENDUM — dial_53 (commit `4dabca09`, `papers/loop_settlement_dial_53.md`)
+## reconciliation, and the three explicit questions
+
+Read this room: dial_53 built the **correct MIXED instrument** (support-4 gates
+`f_i=4`, high multiplicity `~4m/n`, Nag cyclic OR family; mixedness validated,
+brute diff `0`) and re-ran `S1..S6` on it. This section folds its exact findings
+into the batching verdict.
+
+**What dial_53 found (exact).**
+- `S1,S2,S4` hold 100%; `S3` holds with `c=1` (sup 0.38); `S6` conditional.
+  **The entire failure is in `S5`** — as intended.
+- `S5` **FAILS** on Nag's regular **cyclic OR** family: naive gap `+24..+121`
+  bits; the best concrete fold (group-by-`Delta(z)`-value, advice `log2 D`) still
+  `+10..+19` bits and **growing**; `D = #distinct Delta(z) = 2^{Theta(n)}`
+  (`log2 D ~ 0.64-0.75 n` for `k>=2`).
+- `S5` **CLOSES** on the complete support-4 (`all4`) and product/`grid`
+  structures: `Delta(z)` is **rank-1**, advice `log2 n`.
+- **Discriminator (structural, not parametric):** a sub-budget fold exists
+  **iff** `Delta(z)` collapses to few statistics. Nag's extremal family does
+  **not** collapse.
+- New PROVED sub-lemma: **rank-1 literal collapse** for the complete support-`f`
+  family (`Delta_j(z)=C(|Zset|,f-1)`), advice `k log2 R_lit -> log2 n`.
+- `22774131` **supersedes `S5` as a route to 3.5** (absorbs one-sided behavior
+  exactly), **does not prove `S5` as stated** (formally open).
+
+**Reconciliation with my §1.** My §1 said "the object `S5` names is EXHIBITED (the
+fixed-trace-moment sampler)." dial_53 sharpens this decisively: the exhibited
+sampler folds the **mixed-difference surrogate**
+`Delta_i = X_i(z,u,v)-X_i(z,u,0)-X_i(z,0,v)+X_i(z,0,0) in {-1,0,1}` (mass
+`O(r^{3/2}f/q^{3/2})`), **not** the restriction-route `Delta(z)`. The exhibition is
+real; the *literal* "fold `Delta(z)`" is **not** what the star sampler does. Both
+readings stand: the **effect-shape** object is built; the **literal in-frame**
+fold is not.
+
+### (1) Is there a batching object that folds `Delta(z)` for the EXTREMAL cyclic
+### family (`D=2^{Theta(n)}`), beyond group-by-value?
+
+**No — not as a compression of `Delta(z)`.** The obstruction is structural and is
+confirmed by the world classes:
+
+- **Group-by-value** is already the information-optimal fold of the *image*: it
+  needs `log2 D = Theta(n)` bits (dial_53, exact). No relabelling of the image
+  beats the image entropy.
+- **Linear sketch / subspace embedding** (Woodruff-Zhang OSE, arXiv:1305.5580):
+  exactness for all `2^k` rank-one selectors forces `MᵀM Delta = Delta` on a
+  spanning set, hence `MᵀM = I`, hence `r >= k` (dial_53 construction (E);
+  self-contained linear algebra). A linear sketch cannot go below `k` dimensions,
+  and each costs `log R` bits -> **worse** than group-by-value. This is the
+  world's own bound: a subspace embedding preserving all of `R^k` needs `>= k`
+  rows ("poly(d) rows", `d=k`).
+- **Folded Reed-Solomon / list decoding** (Guruswami-Rudra 2008; arXiv:2311.17841;
+  arXiv:2609.08005): folding **regroups** `k` evaluations into one larger-alphabet
+  symbol; it **preserves entropy** and gains only through **redundancy /
+  error-correction**, which the batching step does not have. No compression of a
+  `2^{Theta(n)}`-image.
+- **PRG / Nisan-Wigderson** (Trevisan, arXiv:cs/0601100): one seed fools a whole
+  test class, but **fooling is `eps`-indistinguishability, not exact counting**;
+  the seed must still resolve the test class, and for a `2^{Theta(n)}`-image
+  `Delta` the seed is `Theta(n)` bits. No gain for the exact CAPP.
+- **Universal traversal sequences** (Xin, arXiv:1204.5442): universal **over
+  instances** at poly length; the restriction-route `Delta(z)` is not an
+  instance-universal object.
+
+**The one candidate dial_53 did NOT test (flagged, not resolved).** A
+**low-degree polynomial / Fourier representation of the map `z -> Delta(z)`**.
+Here `Delta_j(z)=Sum_{i ni j} E_i(z)` with `E_i` an interval predicate on 4 fixed
+coords, so `z -> Delta(z)` is a **degree-`(f-1)=3` polynomial map**, and its
+*image size* (`2^{Theta(n)}`) is the **wrong invariant** — the *degree* is 3.
+**But this does not obviously help:** the `S5` obstruction lives on the **`y`-side**
+(the top gate's `Omega(sqrt(R_lit))` degree over the middle distribution), not on
+the `z`-side complexity of `Delta`; the `y`-degree of `<Delta(z),y>` is 1, and the
+degree that blows up is the top gate's. So a low-degree `Delta(z)` is a genuine
+**open candidate**, not a resolution. Marked: **unclosed gap** (Fig 8 :39, no
+absence proof).
+
+### (2) Does the `22774131` exact-score (mixed-difference) mechanism constitute
+### such a fold, and is `S5` thereby PROVED (not just superseded)?
+
+**It constitutes a batching object of the same EFFECT-SHAPE, but it is a fold of a
+DIFFERENT object, so it does NOT prove `S5`.**
+
+- The mechanism (verbatim): "the partition **absorbs arbitrary one-sided behavior
+  into exact scores** and charges only left-right coincidences"; "one fixed sampler
+  serves every selector." This is a genuine fold of the **one-sided part** — the
+  same role `Delta(z)` plays in the restriction route — plus one sampler for all
+  selectors. As an *effect-shape*, it is exactly what `S5` asks for.
+- But the object it folds is the **mixed-difference surrogate** on a **two-half
+  Hamming-star cell**, not the single-restriction-route `Delta(z)`.
+- `S5` is a **frame-specific** statement: that the restriction-route `Delta(z)`
+  fits `k - sigma log n` advice. The star route never forms or folds that
+  `Delta(z)`; it **circumvents** the need for it.
+- **Therefore: `S5` is NOT proved; it is superseded (circumvented).** The star
+  route achieves the *target* (3.5) and the *effect-shape object* — elsewhere.
+  **Sharpening:** the absorption **requires a two-half cell** (a second live half
+  to difference against). The single-restriction frame has **no second half**, so
+  the in-frame fold is not merely unproved — it is **structurally blocked as
+  measured** (the raw literal structure has no small-norm mixed-difference). This
+  is why `S5`'s letter is the wrong frame for its own intent.
+
+### (3) The exact shape of the missing batching object, and the frame
+
+Two objects, kept apart (the whole finding):
+
+```
+OBJECT-A (the LITERAL S5 object, in-frame).  An object that folds the
+  restriction-route Delta(z) (image D = 2^{Theta(n)}) into the top linear form
+  for ALL rank-one selectors within advice k - sigma log n.
+  SLOTS:   Delta(z) in [R_lit]^k (D = 2^{Theta(n)} distinct); the top linear form
+           <Delta(z),y>; the per-column advice (budget k - sigma log n); the 2^k
+           rank-one selectors y.
+  BONDS:   a fold/sketch relation Delta(z) -> (sub-budget object) preserving
+           <Delta(z),y> for ALL rank-one selectors (exactness for all selectors).
+  FALSIFIERS:  a linear sketch needs r >= k (M^T M = I; dial_53 (E));
+           group-by-value needs log2 D = Theta(n); the affine rank of the image is
+           k; so any object exact for all selectors must resolve k independent
+           coordinate functionals -> advice Theta(k log n), over budget.
+  PRICES:  bits (advice) vs actions (per-column poly-time computation); the fold
+           must be sub-budget in bits.  On the extremal family: NOT met.
+  FRAME:   none found.  "Import unavailable here" (names no frame) for OBJECT-A:
+           no frame we found holds an in-frame fold of the restriction-route Delta(z).
+
+OBJECT-B (the EFFECT-SHAPE object, adjacent frame).  The one fixed-trace-moment
+  matrix sampler + the mixed-difference exact-score absorption.
+  SLOTS:   a fixed shared sample list S of Q rank-one masks; Boolean state
+           matrices D_sigma(z); the mixed-difference residual Delta_i in {-1,0,1};
+           the all-rank-one-selector set.
+  BONDS:   the fixed 2h-th trace moment (Tropp matrix Bernstein) + the absorption
+           (one-sided costs nothing; only left-right coincidences charged).
+  FALSIFIERS:  a selector where the fixed list's operator error exceeds eps (any
+           dictionary/union bound); a cell where the mixed-difference mass exceeds
+           O(r^{3/2}f/q^{3/2}); over-budget Q/seed.
+  PRICES:  bits (sample list / seed / precision) vs actions (counting pass
+           2^{q-k/4}q^{O(1)}), not summed.
+  FRAME:   NAMED -- the Hamming-star partition / two-half mixed-difference frame
+           (Nag 22774131), imported from a closure that differs (Fig 6 :23).
+```
+
+**The one-line reconciliation:** `S5`'s **letter** (fold the restriction-route
+`Delta(z)` in-frame) is **not held by any frame -> "import unavailable here"**;
+`S5`'s **intent** (get the one-sided/literal part free, one sampler for all
+selectors) **is held by OBJECT-B in the star frame**, which folds a *different*
+object (the mixed-difference surrogate) and therefore **supersedes rather than
+proves** `S5`.
+
+**Tether re-read for this addendum.** The two-object split is Fig 6 :23 "the
+bound moves only on contact with a frame whose closure differs" (OBJECT-B is the
+differing-closure frame; OBJECT-A is not in the home closure and not found
+elsewhere). The absorption-is-two-half fact is Fig 12 :103-104 "Composition is
+recursive, and the level decides what is irreducible" — the *level* (one-half vs
+two-half cell) decides what can be absorbed. The discriminator (fold iff
+`Delta(z)` collapses) is Fig 5 :43 "A new term is worth having when stating it …
+costs less than what was unexplained before" — the fold is admitted only when the
+statistic collapses. The measured `D=2^{Theta(n)}` (not an absence proof) is
+Fig 8 :39. No figure is strained.
+
+**Updated verdict on `S5` (refines my §1).** **Formally OPEN as stated**
+(restriction frame, `k - sigma log n` advice on the extremal cyclic family,
+`D=2^{Theta(n)}`); **SUPERSEDED as a route** (3.5 proved by the star route); its
+**effect-shape object is BUILT** in the star frame (OBJECT-B); its **in-frame
+object (OBJECT-A) is unavailable in every frame searched**. My §1's "the object is
+exhibited" is thereby refined to: *the effect-shape object is exhibited in an
+adjacent frame; the in-frame object is not.*
+
+---
+
 ## VERDICT (from the figures)
 
 The figures decide; the world and the repo corroborate.
@@ -513,9 +682,12 @@ its object is built.**
 1. **Object, verbatim (Fig 12 priced arrangement; Fig 6 :32 instrument improved
    from a worse one).** Nag `22774131`: *"A matrix sampler with one fixed trace
    moment is accurate for all rank-one selectors simultaneously, so the absorbed
-   one-sided behavior never has to be enumerated."* This is the object `S5` asks
-   for, realised as the **improvement of a worse instrument** (per-column
-   `Delta(z)` enumeration) into a **shared fixed sample list**.
+   one-sided behavior never has to be enumerated."* This is the **effect-shape**
+   object `S5` asks for, realised as the **improvement of a worse instrument**
+   (per-column `Delta(z)` enumeration) into a **shared fixed sample list** — but
+   (§3, dial_53) it folds the **mixed-difference surrogate**, not the
+   restriction-route `Delta(z)`. So the effect-shape object is built; the literal
+   in-frame fold is not.
 2. **It is an import from a frame whose closure differs (Fig 6 :23; Fig 9 :19).**
    The star-partition absorption frame replaces the black-box-restriction frame
    of `22382524`; the 3.5 witness is imported from `22774131`.
@@ -531,10 +703,13 @@ its object is built.**
 **Answer to the brief's two questions:**
 
 - **(i) Is `S5` open or superseded by Hamming-star?** **Superseded as a route**
-  (the `7/2` wire exponent is proved by the star route, `22774131`), and its
-  **object is built** (the fixed-trace-moment simultaneous matrix sampler).
-  `S5` survives only as an **open sub-problem inside the superseded
-  black-box-restriction frame**, no longer load-bearing.
+  (the `7/2` wire exponent is proved by the star route, `22774131`); its
+  **effect-shape object is built** (the fixed-trace-moment simultaneous matrix
+  sampler, folding the mixed-difference surrogate); its **literal in-frame object
+  (fold the restriction-route `Delta(z)`) is not held by any frame searched**
+  (§3). `S5` survives only as an **open sub-problem inside the superseded
+  black-box-restriction frame** (formally open, `D=2^{Theta(n)}` on the extremal
+  cyclic family; dial_53), no longer load-bearing.
 - **(ii) The shape of the batching object** is the block above: **slots** = a
   fixed shared sample list `S` of `Q` rank-one masks + Boolean state matrices +
   the all-rank-one-selector set + the star absorption; **bonds** = the fixed
@@ -636,6 +811,8 @@ Fig 9 :19,:22,:60; Fig 6 :21,:23,:32; Fig 8 :39,:53; plus all-figures table
    Bernstein).
 
 **In-repo banked rows (read):** `papers/loop_settlement_dial_51.md`;
-`papers/tier3_loop_cycle04.md`; `papers/watson_tier3_import.md`;
+`papers/loop_settlement_dial_53.md` (commit `4dabca09`; §3 addendum);
+`papers/tier3_loop_cycle04.md`;
+`papers/watson_tier3_import.md`;
 `papers/watson_tier3_degree_relocated.md`; `papers/watson_tier3_parallels.md`;
 `papers/tier3_loop_cycle03.md`.
