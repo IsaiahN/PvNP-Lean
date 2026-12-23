@@ -4315,6 +4315,110 @@ theorem hashingEstimator_conditional {CircD : Nat → Type}
     |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
   H.accurate d c C hC
 
+/-! ## 41. loop_35: det3/perm3 catalecticant flattening
+diagonal certificates and the border-rank transfer field
+
+Flattening (paper §1): catalecticant matrix of partial
+derivatives. The chosen-monomial submatrix is diagonal with
+entries `±1` (det) resp. `1` (perm) — DISCHARGED by `decide`
+on all 81 entries (sums over `Perm (Fin 3)` evaluate in the
+kernel), so both catalecticant ranks are `9`: no gap at this
+flattening level. Border-rank transfer is the named field
+below (no opened transfer inequality at the needed form). -/
+
+/-- Smaller of the two indices different from `i` in `Fin 3`. -/
+def other1 (i : Fin 3) : Fin 3 := if i = 0 then 1 else 0
+
+/-- Larger of the two indices different from `i` in `Fin 3`. -/
+def other2 (i : Fin 3) : Fin 3 := if i = 2 then 1 else 2
+
+/-- Chosen complementary monomial first factor for variable `p`:
+smallest remaining row and column (increasing-complement choice,
+the python-verified diagonal certificate). -/
+def chosenA (p : Fin 3 × Fin 3) : Fin 3 × Fin 3 :=
+  (other1 p.1, other1 p.2)
+
+/-- Chosen complementary monomial second factor: largest
+remaining row and column. -/
+def chosenB (p : Fin 3 × Fin 3) : Fin 3 × Fin 3 :=
+  (other2 p.1, other2 p.2)
+
+/-- Column assigned to `row` by a permutation triple. -/
+def tripleCol (σ : Fin 3 × Fin 3 × Fin 3) (row : Fin 3) : Fin 3 :=
+  if row = 0 then σ.1 else if row = 1 then σ.2.1 else σ.2.2
+
+/-- The six permutation triples with signs (even +1, odd −1). -/
+def permTriplesSigned : List ((Fin 3 × Fin 3 × Fin 3) × ℤ) :=
+  [((0, 1, 2), 1), ((0, 2, 1), -1), ((1, 0, 2), -1),
+   ((1, 2, 0), 1), ((2, 0, 1), 1), ((2, 1, 0), -1)]
+
+/-- Catalecticant coefficient: coefficient of `X_a X_b` in the
+partial derivative `∂f/∂X_p` for the determinant polynomial,
+as an explicit sum over the six permutations. -/
+def catCoeffDet (p a b : Fin 3 × Fin 3) : ℤ :=
+  ((permTriplesSigned.filter (fun t =>
+    tripleCol t.1 p.1 = p.2 ∧ tripleCol t.1 a.1 = a.2 ∧
+      tripleCol t.1 b.1 = b.2 ∧ p.1 ≠ a.1 ∧ p.1 ≠ b.1 ∧ a.1 ≠ b.1)).map (fun t => t.2)).sum
+
+/-- Catalecticant coefficient for the permanent polynomial. -/
+def catCoeffPerm (p a b : Fin 3 × Fin 3) : ℤ :=
+  (permTriplesSigned.filter (fun t =>
+    tripleCol t.1 p.1 = p.2 ∧ tripleCol t.1 a.1 = a.2 ∧
+      tripleCol t.1 b.1 = b.2 ∧ p.1 ≠ a.1 ∧ p.1 ≠ b.1 ∧ a.1 ≠ b.1)).length
+
+/-- Diagonal certificate for det3 (DISCHARGED by decide on
+all 81 entries): the chosen-monomial submatrix is diagonal
+with entries `±1`. -/
+theorem catDet_diagonal :
+    ∀ p p' : Fin 3 × Fin 3,
+      catCoeffDet p (chosenA p') (chosenB p') =
+        if p = p' then catCoeffDet p (chosenA p) (chosenB p) else 0 := by
+  intro p p'
+  fin_cases p <;> fin_cases p' <;> decide
+
+/-- Diagonal entries for det3 are `±1` (DISCHARGED). -/
+theorem catDet_diag_pm :
+    ∀ p : Fin 3 × Fin 3,
+      catCoeffDet p (chosenA p) (chosenB p) = 1 ∨
+        catCoeffDet p (chosenA p) (chosenB p) = -1 := by
+  intro p
+  fin_cases p <;> decide
+
+/-- Diagonal certificate for perm3 (DISCHARGED by decide):
+chosen-monomial submatrix is diagonal with entries `1`. -/
+theorem catPerm_diagonal :
+    ∀ p p' : Fin 3 × Fin 3,
+      catCoeffPerm p (chosenA p') (chosenB p') =
+        if p = p' then catCoeffPerm p (chosenA p) (chosenB p) else 0 := by
+  intro p p'
+  fin_cases p <;> fin_cases p' <;> decide
+
+/-- Diagonal entries for perm3 are `1` (DISCHARGED). -/
+theorem catPerm_diag_one :
+    ∀ p : Fin 3 × Fin 3,
+      catCoeffPerm p (chosenA p) (chosenB p) = 1 := by
+  intro p
+  fin_cases p <;> decide
+
+/-- Border-rank transfer field (named, not inhabited): a
+flattening rank gap at some level implies a border
+multiplicity gap. The paper records that catalecticant ranks
+agree (both 9, certificates above), so this field receives
+no instance from the computed flattenings. -/
+structure MissingLemma_FlatteningTransferHyp
+    (rankPerm rankDet : Nat) (multPerm multDet : List Nat → Nat) where
+  transfer : rankDet < rankPerm →
+    ∃ lam : List Nat, multDet lam < multPerm lam
+
+/-- CONDITIONAL projection of the flattening transfer field. -/
+theorem flatteningTransfer_conditional
+    {rankPerm rankDet : Nat} {multPerm multDet : List Nat → Nat}
+    (H : MissingLemma_FlatteningTransferHyp rankPerm rankDet
+      multPerm multDet)
+    (h : rankDet < rankPerm) :
+    ∃ lam : List Nat, multDet lam < multPerm lam :=
+  H.transfer h
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -4473,6 +4577,11 @@ theorem hashingEstimator_conditional {CircD : Nat → Type}
 #print axioms algMeasure_extension_jump
 #print axioms algRankMeasure_conditional
 #print axioms gctBorderData_conditional
+#print axioms catDet_diagonal
+#print axioms catDet_diag_pm
+#print axioms catPerm_diagonal
+#print axioms catPerm_diag_one
+#print axioms flatteningTransfer_conditional
 #print axioms hashingEstimator_conditional
 #print axioms easyWitness_accurate_conditional
 #print axioms easyWitnessGeneral_conditional
