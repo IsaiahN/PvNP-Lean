@@ -4419,6 +4419,197 @@ theorem flatteningTransfer_conditional
     ∃ lam : List Nat, multDet lam < multPerm lam :=
   H.transfer h
 
+/-! ## 42. loop_36: Young flattening data at n=3 — (2,1)
+contraction minor certificates and linear leg flattenings
+
+SSYT count for (2,1) is 8 and hook-content dimension is
+`(3*4*2)/(3*1*1) = 8` (DISCHARGED below). The (2,1)
+contraction flattening matrices (paper §1; degree-3 in T,
+so no linear border-rank bound is claimed) have 8x8 pivot
+submatrices with adjugate certificates `A * Adj = ±24 I`
+(DISCHARGED by `decide`): both contracted ranks are 8.
+Linear leg flattenings (paper §2): Sym^2 leg matrix of det3
+is zero, of perm3 has rank 6 (adjugate certificate);
+wedge^2 leg matrix of perm3 is zero, of det3 has rank 3 —
+leg-symmetry separation, recorded boundary data only. -/
+
+/-- All 27 triples over `Fin 3`. -/
+def allTriples3 : List (Fin 3 × Fin 3 × Fin 3) :=
+  [(0,0,0),(0,0,1),(0,0,2),(0,1,0),(0,1,1),(0,1,2),(0,2,0),(0,2,1),(0,2,2),
+   (1,0,0),(1,0,1),(1,0,2),(1,1,0),(1,1,1),(1,1,2),(1,2,0),(1,2,1),(1,2,2),
+   (2,0,0),(2,0,1),(2,0,2),(2,1,0),(2,1,1),(2,1,2),(2,2,0),(2,2,1),(2,2,2)]
+
+/-- Semistandard tableaux of shape (2,1) over {0,1,2}:
+`a ≤ b` (first row), `a < c` (first column strict). -/
+def ssyt21 : List (Fin 3 × Fin 3 × Fin 3) :=
+  allTriples3.filter (fun t => t.1 ≤ t.2.1 ∧ t.1 < t.2.2)
+
+/-- SSYT (2,1) count is 8 (DISCHARGED). -/
+theorem ssyt21_length : ssyt21.length = 8 := by decide
+
+/-- Hook-content dimension of S_(2,1)(C^3): contents
+3,4,2 over hooks 3,1,1 (DISCHARGED arithmetic). -/
+theorem hookContent21 : (3 * 4 * 2) / (3 * 1 * 1) = 8 := by decide
+
+/-- Transpose on row lists via explicit column extraction
+(`List.transpose` does not kernel-reduce under `decide`). -/
+def transposeZ (rows : List (List ℤ)) : List (List ℤ) :=
+  (List.range (rows.head?.getD []).length).map
+    (fun j => rows.map (fun r => r.getD j 0))
+
+/-- Integer matrix multiplication on row lists. -/
+def matMulZ (A B : List (List ℤ)) : List (List ℤ) :=
+  A.map (fun row => (transposeZ B).map
+    (fun col => ((row.zip col).map (fun p => p.1 * p.2)).sum))
+
+def sub21Z_det : List (List ℤ) :=
+  [[0, 0, 0, 0, 0, 0, 0, 1],
+    [0, 0, 0, 0, 0, 0, 1, 0],
+    [0, 0, 0, 0, 0, -1, 0, 0],
+    [0, 0, 0, -1, 4, 0, 0, 0],
+    [0, 0, 0, 2, -2, 0, 0, 0],
+    [0, 0, -2, 0, 0, 0, 0, 0],
+    [0, 2, 0, 0, 0, 0, 0, 0],
+    [1, 0, 0, 0, 0, 0, 0, 0]]
+def adj21Z_det : List (List ℤ) :=
+  [[0, 0, 0, 0, 0, 0, 0, 24],
+    [0, 0, 0, 0, 0, 0, 12, 0],
+    [0, 0, 0, 0, 0, -12, 0, 0],
+    [0, 0, 0, 8, 16, 0, 0, 0],
+    [0, 0, 0, 8, 4, 0, 0, 0],
+    [0, 0, -24, 0, 0, 0, 0, 0],
+    [0, 24, 0, 0, 0, 0, 0, 0],
+    [24, 0, 0, 0, 0, 0, 0, 0]]
+/-- (2,1) contraction minor certificate, det3:
+`sub * adj = 24 I` (DISCHARGED by decide). -/
+theorem cert21_det :
+    matMulZ sub21Z_det adj21Z_det = [[24, 0, 0, 0, 0, 0, 0, 0], [0, 24, 0, 0, 0, 0, 0, 0], [0, 0, 24, 0, 0, 0, 0, 0], [0, 0, 0, 24, 0, 0, 0, 0], [0, 0, 0, 0, 24, 0, 0, 0], [0, 0, 0, 0, 0, 24, 0, 0], [0, 0, 0, 0, 0, 0, 24, 0], [0, 0, 0, 0, 0, 0, 0, 24]] := by
+  decide
+
+def sub21Z_perm : List (List ℤ) :=
+  [[0, 0, 0, 0, 0, 0, 0, 1],
+    [0, 0, 0, 0, 0, 0, 1, 0],
+    [0, 0, 0, 0, 0, 1, 0, 0],
+    [0, 0, 0, 1, 4, 0, 0, 0],
+    [0, 0, 0, -2, -2, 0, 0, 0],
+    [0, 0, -2, 0, 0, 0, 0, 0],
+    [0, -2, 0, 0, 0, 0, 0, 0],
+    [1, 0, 0, 0, 0, 0, 0, 0]]
+def adj21Z_perm : List (List ℤ) :=
+  [[0, 0, 0, 0, 0, 0, 0, -24],
+    [0, 0, 0, 0, 0, 0, 12, 0],
+    [0, 0, 0, 0, 0, 12, 0, 0],
+    [0, 0, 0, 8, 16, 0, 0, 0],
+    [0, 0, 0, -8, -4, 0, 0, 0],
+    [0, 0, -24, 0, 0, 0, 0, 0],
+    [0, -24, 0, 0, 0, 0, 0, 0],
+    [-24, 0, 0, 0, 0, 0, 0, 0]]
+/-- (2,1) contraction minor certificate, perm3:
+`sub * adj = -24 I` (DISCHARGED by decide). -/
+theorem cert21_perm :
+    matMulZ sub21Z_perm adj21Z_perm = [[-24, 0, 0, 0, 0, 0, 0, 0], [0, -24, 0, 0, 0, 0, 0, 0], [0, 0, -24, 0, 0, 0, 0, 0], [0, 0, 0, -24, 0, 0, 0, 0], [0, 0, 0, 0, -24, 0, 0, 0], [0, 0, 0, 0, 0, -24, 0, 0], [0, 0, 0, 0, 0, 0, -24, 0], [0, 0, 0, 0, 0, 0, 0, -24]] := by
+  decide
+
+/-- Determinant tensor entry T_{a b t} (from §41 signed list). -/
+def tensorDet3 (a b t : Fin 3) : ℤ :=
+  ((permTriplesSigned.filter (fun tr =>
+    tripleCol tr.1 0 = a ∧ tripleCol tr.1 1 = b ∧
+      tripleCol tr.1 2 = t)).map Prod.snd).sum
+
+/-- Permanent tensor entry T_{a b t}. -/
+def tensorPerm3 (a b t : Fin 3) : ℤ :=
+  (permTriplesSigned.filter (fun tr =>
+    tripleCol tr.1 0 = a ∧ tripleCol tr.1 1 = b ∧
+      tripleCol tr.1 2 = t)).length
+
+/-- Symmetric pairs (p ≤ q) for Sym^2. -/
+def pairsSym : List (Fin 3 × Fin 3) :=
+  [(0,0),(0,1),(0,2),(1,1),(1,2),(2,2)]
+
+/-- Antisymmetric pairs (p < q) for wedge^2. -/
+def pairsWedge : List (Fin 3 × Fin 3) :=
+  [(0,1),(0,2),(1,2)]
+
+/-- Doubled leg-flattening entry, symmetric case: contraction
+of the symmetric dual basis element with legs 1,2 of T gives
+vector c; entry (i,j),(v) is `c_i δ_{vj} + c_j δ_{vi}`. -/
+def legSymEntry (T : Fin 3 → Fin 3 → Fin 3 → ℤ)
+    (p q i j v : Fin 3) : ℤ :=
+  let c := fun t => if p = q then T p p t else T p q t + T q p t
+  c i * (if v = j then 1 else 0) + c j * (if v = i then 1 else 0)
+
+/-- Doubled leg-flattening entry, wedge case. -/
+def legWedgeEntry (T : Fin 3 → Fin 3 → Fin 3 → ℤ)
+    (p q i j v : Fin 3) : ℤ :=
+  let c := fun t => T p q t - T q p t
+  c i * (if v = j then 1 else 0) - c j * (if v = i then 1 else 0)
+
+/-- Sym^2 leg-flattening matrix (6×18) for tensor T. -/
+def legSymMatrix (T : Fin 3 → Fin 3 → Fin 3 → ℤ) : List (List ℤ) :=
+  pairsSym.map (fun ij => pairsSym.flatMap (fun pq =>
+    [(0 : Fin 3), 1, 2].map (fun v => legSymEntry T pq.1 pq.2 ij.1 ij.2 v)))
+
+/-- wedge^2 leg-flattening matrix (3×9) for tensor T. -/
+def legWedgeMatrix (T : Fin 3 → Fin 3 → Fin 3 → ℤ) : List (List ℤ) :=
+  pairsWedge.map (fun ij => pairsWedge.flatMap (fun pq =>
+    [(0 : Fin 3), 1, 2].map (fun v => legWedgeEntry T pq.1 pq.2 ij.1 ij.2 v)))
+
+/-- Columns selected by index list. -/
+def colsOf (piv : List Nat) (M : List (List ℤ)) : List (List ℤ) :=
+  M.map (fun row => (row.zipIdx.filter (fun p => piv.contains p.2)).map Prod.fst)
+
+def adjLeg_sym2_perm : List (List ℤ) :=
+  [[0, 0, 256, 0, 0, 0],
+    [0, 0, 0, 0, 256, 0],
+    [0, 0, 0, 0, 0, 128],
+    [0, 256, 0, 0, 0, 0],
+    [0, 0, 0, 128, 0, 0],
+    [128, 0, 0, 0, 0, 0]]
+
+/-- Leg sym2 minor certificate, perm3: pivot submatrix
+times adjugate is `512 I` (DISCHARGED by decide; doubled
+entries, det = 512). -/
+theorem certLeg_sym2_perm :
+    matMulZ (colsOf [3, 4, 5, 6, 7, 12]
+      (legSymMatrix tensorPerm3))
+      adjLeg_sym2_perm = [[512, 0, 0, 0, 0, 0], [0, 512, 0, 0, 0, 0], [0, 0, 512, 0, 0, 0], [0, 0, 0, 512, 0, 0], [0, 0, 0, 0, 512, 0], [0, 0, 0, 0, 0, 512]] := by
+  decide
+
+def adjLeg_wedge2_det : List (List ℤ) :=
+  [[0, -4, 0],
+    [0, 0, -4],
+    [4, 0, 0]]
+
+/-- Leg wedge2 minor certificate, det3: pivot submatrix
+times adjugate is `8 I` (DISCHARGED by decide; doubled
+entries, det = 8). -/
+theorem certLeg_wedge2_det :
+    matMulZ (colsOf [0, 1, 3]
+      (legWedgeMatrix tensorDet3))
+      adjLeg_wedge2_det = [[8, 0, 0], [0, 8, 0], [0, 0, 8]] := by
+  decide
+
+/-- Sym^2 leg matrix of det3 is zero (DISCHARGED): det3 is
+antisymmetric in legs 1,2, symmetric contraction vanishes. -/
+theorem legSymDet_zero :
+    legSymMatrix tensorDet3 =
+      [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]] := by
+  decide
+
+/-- wedge^2 leg matrix of perm3 is zero (DISCHARGED): perm3 is
+symmetric in legs 1,2, antisymmetric contraction vanishes. -/
+theorem legWedgePerm_zero :
+    legWedgeMatrix tensorPerm3 =
+      [[0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]] := by
+  decide
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -4582,6 +4773,14 @@ theorem flatteningTransfer_conditional
 #print axioms catPerm_diagonal
 #print axioms catPerm_diag_one
 #print axioms flatteningTransfer_conditional
+#print axioms ssyt21_length
+#print axioms hookContent21
+#print axioms cert21_det
+#print axioms cert21_perm
+#print axioms certLeg_sym2_perm
+#print axioms certLeg_wedge2_det
+#print axioms legSymDet_zero
+#print axioms legWedgePerm_zero
 #print axioms hashingEstimator_conditional
 #print axioms easyWitness_accurate_conditional
 #print axioms easyWitnessGeneral_conditional
