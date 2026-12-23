@@ -3180,6 +3180,481 @@ theorem symbolicOpCount_le_of_mons {n h : Nat}
   apply Nat.mul_le_mul_left
   exact hM
 
+/-! ## Stage 12 (mint_06): joint (I,w) fiber counting (Thm 4.5 route)
+
+Improvement over mint_04/05 pivotal-pair averaging: count
+`(I, w)` pairs jointly at spec level. For a gate `g` and
+partition `I`, a specification `w` is bad (gate non-constant
+on its column) only if the outside weight
+`B_I(w) = ∑_{j∉I} w_j·bit(w_j)` lies in the interval
+`[t - P_I, t - N_I - 1]` of length `W_I`
+(`P_I`/`N_I` = positive/negative inside weight sums,
+`W_I = ∑_{j∈I} |w_j|`): the column's attainable sums lie in
+`[B_I + N_I, B_I + P_I]`, and non-constancy straddles `t`.
+Hence `gateBadSpecs g I ≤ W_I · FmaxSpec g I` where
+`FmaxSpec` is the largest fiber of `B_I` over specs
+(`gateBadSpecs_le`, DISCHARGED). Averaging over `I`
+(`exists_good_partition_fiber`, DISCHARGED) gives a
+`C`-dependent partition whose bad-spec count is bounded by
+the fiber quantity — no `2^k` extension loss (specs, not
+full assignments). The remaining analytic input is the
+Erdős–Littlewood–Offord fiber bound, named exactly in
+`exists_good_partition_eo`'s hypothesis `heo`:
+`(W_I(g) + 1) · FmaxSpec g I ≤ eoBound` for all gates `I`.
+At unit weights Sperner/antichain gives
+`FmaxSpec ≤ C(n-|I|, ⌊(n-|I|)/2⌋)` (sign-flip reduction;
+not formalized here — no Sperner file in the local Mathlib
+tree checked this loop), whence fraction
+`≤ 2h·(k+1)·C(n-k,⌊(n-k)/2⌋)/((B+1)·2^{n-k})`, i.e.
+`~ 2h(k+1)/((B+1)√(n-k))` — at paper parameters
+`n^{-2ε/5}`-scale, NON-vacuous (record computation);
+general weights need `W_I`-aware EO (named `heo`).
+Fragment basis as in Stage 6 (Thm 4.5 truncated tail;
+search runtime unmodelled). -/
+
+/-- Outside weight sum of a gate at specification `w`
+(values on `Fin n` agreeing with `w` outside `I`). -/
+def weightOutside {n : Nat} (g : ThrGate n) (I : Finset (Fin n))
+    (z : Fin n → Bool) : ℤ :=
+  ∑ j ∈ Finset.univ.filter (fun j => j ∉ I),
+    g.w j * (if z j then (1 : ℤ) else 0)
+
+/-- Positive inside weight sum. -/
+def posWeightIn {n : Nat} (g : ThrGate n) (I : Finset (Fin n)) : ℤ :=
+  ∑ j ∈ I.filter (fun j => 0 < g.w j), g.w j
+
+/-- Negative inside weight sum. -/
+def negWeightIn {n : Nat} (g : ThrGate n) (I : Finset (Fin n)) : ℤ :=
+  ∑ j ∈ I.filter (fun j => g.w j < 0), g.w j
+
+/-- Total absolute inside weight. -/
+def absWeightIn {n : Nat} (g : ThrGate n) (I : Finset (Fin n)) :
+    Nat :=
+  ∑ j ∈ I, (g.w j).natAbs
+
+/-- Largest fiber of the outside weight over specifications. -/
+def FmaxSpec {n : Nat} (g : ThrGate n) (I : Finset (Fin n)) :
+    Nat :=
+  (Finset.univ.image
+    (fun w : Spec I => weightOutside g I (extendSpec w))).sup
+    (fun s => (Finset.univ.filter
+      (fun w : Spec I =>
+        weightOutside g I (extendSpec w) = s)).card)
+
+/-- Bad specifications of a single gate at `I`. -/
+def gateBadSpecs {n : Nat} (g : ThrGate n) (I : Finset (Fin n)) :
+    Nat :=
+  (Finset.univ.filter (fun w : Spec I =>
+    GateNonConstOnColumn g (Column n I (extendSpec w)))).card
+
+theorem sum_split_weight {n : Nat} (g : ThrGate n)
+    {I : Finset (Fin n)} {z x : Fin n → Bool}
+    (hx : x ∈ Column n I z) :
+    (∑ j, g.w j * (if x j then (1 : ℤ) else 0)) =
+      weightOutside g I z +
+        ∑ j ∈ I, g.w j * (if x j then (1 : ℤ) else 0) := by
+  have hfilter : Finset.univ.filter (fun j => j ∈ I) = I := by
+    ext j
+    simp
+  have hsum : (∑ j, g.w j * (if x j then (1 : ℤ) else 0)) =
+      (∑ j ∈ I, g.w j * (if x j then (1 : ℤ) else 0)) +
+        ∑ j ∈ Finset.univ.filter (fun j => j ∉ I),
+          g.w j * (if x j then (1 : ℤ) else 0) := by
+    rw [← Finset.sum_filter_add_sum_filter_not Finset.univ
+      (fun j => j ∈ I), hfilter]
+  rw [hsum, add_comm]
+  congr 1
+  unfold weightOutside
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [Finset.mem_filter] at hj
+  rw [(mem_column.mp hx) j hj.2]
+
+theorem inside_sum_bounds {n : Nat} (g : ThrGate n)
+    (I : Finset (Fin n)) (x : Fin n → Bool) :
+    negWeightIn g I ≤
+        ∑ j ∈ I, g.w j * (if x j then (1 : ℤ) else 0) ∧
+      (∑ j ∈ I, g.w j * (if x j then (1 : ℤ) else 0)) ≤
+        posWeightIn g I := by
+  constructor
+  · have hterm : ∀ j ∈ I,
+        (if g.w j < 0 then g.w j else 0) ≤
+          g.w j * (if x j then (1 : ℤ) else 0) := by
+      intro j _
+      by_cases hj : g.w j < 0
+      · rw [if_pos hj]
+        cases hb : x j <;> simp [hb, hj.le]
+      · rw [if_neg hj]
+        cases hb : x j <;> simp [hb, le_of_not_gt hj]
+    calc negWeightIn g I =
+          ∑ j ∈ I, (if g.w j < 0 then g.w j else 0) := by
+          unfold negWeightIn
+          rw [Finset.sum_filter]
+      _ ≤ ∑ j ∈ I, g.w j * (if x j then (1 : ℤ) else 0) :=
+          Finset.sum_le_sum hterm
+  · have hterm : ∀ j ∈ I,
+        g.w j * (if x j then (1 : ℤ) else 0) ≤
+          (if 0 < g.w j then g.w j else 0) := by
+      intro j _
+      by_cases hj : 0 < g.w j
+      · rw [if_pos hj]
+        cases hb : x j <;> simp [hb, hj.le]
+      · rw [if_neg hj]
+        cases hb : x j <;> simp [hb, le_of_not_gt hj]
+    calc (∑ j ∈ I, g.w j * (if x j then (1 : ℤ) else 0))
+        ≤ ∑ j ∈ I, (if 0 < g.w j then g.w j else 0) :=
+          Finset.sum_le_sum hterm
+      _ = posWeightIn g I := by
+          unfold posWeightIn
+          rw [Finset.sum_filter]
+
+theorem absWeightIn_cast {n : Nat} (g : ThrGate n)
+    (I : Finset (Fin n)) :
+    ((absWeightIn g I : ℕ) : ℤ) =
+      posWeightIn g I - negWeightIn g I := by
+  have hterm : ∀ j ∈ I, ((g.w j).natAbs : ℤ) =
+      (if 0 < g.w j then g.w j
+        else if g.w j < 0 then -(g.w j) else 0) := by
+    intro j _
+    rw [Int.natCast_natAbs]
+    rcases lt_trichotomy (g.w j) 0 with h | h | h
+    · rw [abs_of_neg h, if_neg (not_lt.mpr h.le), if_pos h]
+    · simp [h]
+    · rw [abs_of_pos h, if_pos h]
+  have hsplit : (∑ j ∈ I, ((g.w j).natAbs : ℤ)) =
+      (∑ j ∈ I.filter (fun j => 0 < g.w j), g.w j) +
+        (∑ j ∈ I.filter (fun j => g.w j < 0), -(g.w j)) := by
+    rw [Finset.sum_congr rfl hterm,
+      ← Finset.sum_filter_add_sum_filter_not I
+        (fun j => 0 < g.w j)]
+    congr 1
+    · apply Finset.sum_congr rfl
+      intro j hj
+      rw [Finset.mem_filter] at hj
+      rw [if_pos hj.2]
+    · rw [← Finset.sum_filter_add_sum_filter_not
+        (I.filter (fun j => ¬ 0 < g.w j)) (fun j => g.w j < 0)]
+      have hff : (I.filter (fun j => ¬ 0 < g.w j)).filter
+          (fun j => g.w j < 0) = I.filter (fun j => g.w j < 0) := by
+        ext j
+        simp only [Finset.mem_filter, not_lt]
+        constructor
+        · rintro ⟨⟨h1, -⟩, h2⟩
+          exact ⟨h1, h2⟩
+        · rintro ⟨h1, h2⟩
+          exact ⟨⟨h1, by omega⟩, h2⟩
+      rw [hff]
+      have h1 : (∑ j ∈ I.filter (fun j => g.w j < 0),
+          (if 0 < g.w j then g.w j
+            else if g.w j < 0 then -(g.w j) else 0)) =
+          ∑ j ∈ I.filter (fun j => g.w j < 0), -(g.w j) := by
+        apply Finset.sum_congr rfl
+        intro j hj
+        rw [Finset.mem_filter] at hj
+        rw [if_neg (by omega), if_pos hj.2]
+      have h2 : (∑ j ∈ (I.filter (fun j => ¬ 0 < g.w j)).filter
+            (fun j => ¬ g.w j < 0),
+          (if 0 < g.w j then g.w j
+            else if g.w j < 0 then -(g.w j) else 0)) = 0 := by
+        apply Finset.sum_eq_zero
+        intro j hj
+        rw [Finset.mem_filter, Finset.mem_filter] at hj
+        rw [if_neg hj.1.2, if_neg hj.2]
+      rw [h1, h2, add_zero]
+  unfold absWeightIn posWeightIn negWeightIn
+  rw [Nat.cast_sum, hsplit]
+  simp only [Finset.sum_neg_distrib, sub_eq_add_neg]
+
+/-- DISCHARGED (fiber bound): bad specs of one gate are
+contained in the weight interval of length `W_I + 1`, each
+fiber at most `FmaxSpec`. -/
+theorem gateBadSpecs_le {n : Nat} (g : ThrGate n)
+    (I : Finset (Fin n)) :
+    gateBadSpecs g I ≤
+      absWeightIn g I * FmaxSpec g I := by
+  have hsubset : Finset.univ.filter (fun w : Spec I =>
+        GateNonConstOnColumn g (Column n I (extendSpec w))) ⊆
+      Finset.univ.filter (fun w : Spec I =>
+        weightOutside g I (extendSpec w) ∈
+          Finset.Icc (g.t - posWeightIn g I)
+            (g.t - negWeightIn g I - 1)) := by
+    intro w hw
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      at hw ⊢
+    obtain ⟨x, hx, y, hy, hne⟩ := hw
+    have hSx := sum_split_weight g hx
+    have hSy := sum_split_weight g hy
+    obtain ⟨hxlo, hxhi⟩ := inside_sum_bounds g I x
+    obtain ⟨hylo, hyhi⟩ := inside_sum_bounds g I y
+    have hSfalse : ∀ u : Fin n → Bool, g.eval u = false →
+        (∑ j, g.w j * (if u j then (1 : ℤ) else 0)) < g.t := by
+      intro u hu
+      unfold ThrGate.eval at hu
+      rw [decide_eq_false_iff_not] at hu
+      omega
+    have hStrue : ∀ u : Fin n → Bool, g.eval u = true →
+        g.t ≤ ∑ j, g.w j * (if u j then (1 : ℤ) else 0) := by
+      intro u hu
+      unfold ThrGate.eval at hu
+      rwa [decide_eq_true_eq] at hu
+    have hval : (g.eval x = false ∧ g.eval y = true) ∨
+        (g.eval x = true ∧ g.eval y = false) := by
+      cases hx2 : g.eval x <;> cases hy2 : g.eval y <;> simp_all
+    rw [Finset.mem_Icc]
+    rcases hval with ⟨hxf, hyt⟩ | ⟨hxt, hyf⟩
+    · have h1 := hSfalse x hxf
+      have h2 := hStrue y hyt
+      constructor <;> omega
+    · have h1 := hStrue x hxt
+      have h2 := hSfalse y hyf
+      constructor <;> omega
+  calc gateBadSpecs g I
+      ≤ (Finset.univ.filter (fun w : Spec I =>
+          weightOutside g I (extendSpec w) ∈
+            Finset.Icc (g.t - posWeightIn g I)
+              (g.t - negWeightIn g I - 1))).card :=
+        Finset.card_le_card hsubset
+    _ = ∑ s ∈ Finset.Icc (g.t - posWeightIn g I)
+          (g.t - negWeightIn g I - 1),
+          (Finset.univ.filter (fun w : Spec I =>
+            weightOutside g I (extendSpec w) = s)).card := by
+        have hmaps : ∀ w ∈ Finset.univ.filter (fun w : Spec I =>
+            weightOutside g I (extendSpec w) ∈
+              Finset.Icc (g.t - posWeightIn g I)
+                (g.t - negWeightIn g I - 1)),
+            weightOutside g I (extendSpec w) ∈
+              Finset.Icc (g.t - posWeightIn g I)
+                (g.t - negWeightIn g I - 1) := by
+          intro w hw
+          exact (Finset.mem_filter.mp hw).2
+        rw [Finset.card_eq_sum_card_fiberwise hmaps]
+        apply Finset.sum_congr rfl
+        intro s hs
+        have hset : (Finset.univ.filter (fun w : Spec I =>
+              weightOutside g I (extendSpec w) ∈
+                Finset.Icc (g.t - posWeightIn g I)
+                  (g.t - negWeightIn g I - 1))).filter
+            (fun w => weightOutside g I (extendSpec w) = s) =
+            Finset.univ.filter (fun w : Spec I =>
+              weightOutside g I (extendSpec w) = s) := by
+          ext w
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+          constructor
+          · rintro ⟨-, h2⟩
+            exact h2
+          · intro h2
+            exact ⟨by rw [h2]; exact hs, h2⟩
+        rw [hset]
+    _ ≤ (Finset.Icc (g.t - posWeightIn g I)
+          (g.t - negWeightIn g I - 1)).card * FmaxSpec g I := by
+        refine (Finset.sum_le_card_nsmul _ _ (FmaxSpec g I) ?_).trans_eq ?_
+        · intro s _
+          by_cases hne : (Finset.univ.filter (fun w : Spec I =>
+              weightOutside g I (extendSpec w) = s)).Nonempty
+          · obtain ⟨w, hw⟩ := hne
+            have hseq : s = weightOutside g I (extendSpec w) :=
+              ((Finset.mem_filter.mp hw).2).symm
+            have hmem : s ∈ Finset.univ.image
+                (fun w : Spec I =>
+                  weightOutside g I (extendSpec w)) := by
+              rw [hseq]
+              exact Finset.mem_image_of_mem _ (Finset.mem_univ w)
+            rw [hseq] at hmem ⊢
+            unfold FmaxSpec
+            exact Finset.le_sup (f := fun s =>
+              (Finset.univ.filter (fun w : Spec I =>
+                weightOutside g I (extendSpec w) = s)).card) hmem
+          · rw [Finset.not_nonempty_iff_eq_empty.mp hne,
+              Finset.card_empty]
+            exact Nat.zero_le _
+        · simp only [nsmul_eq_mul, Nat.cast_id]
+    _ = absWeightIn g I * FmaxSpec g I := by
+        congr 1
+        have h2 : (g.t - negWeightIn g I - 1) + 1 -
+            (g.t - posWeightIn g I) =
+            ((absWeightIn g I : ℕ) : ℤ) := by
+          linear_combination -(absWeightIn_cast g I)
+        rw [Int.card_Icc, h2, Int.toNat_natCast]
+
+/-- DISCHARGED (existence via fiber averaging): some `I` of
+size `k` has bad-spec count bounded by the fiber quantity
+`∑_{I'} ∑_g (W_{I'}(g)+1)·FmaxSpec g I'` (Markov over specs
++ per-gate fiber bound). -/
+theorem exists_good_partition_fiber {n h : Nat}
+    (C : XorThrThr2 n h) {k B : Nat} (hk0 : 0 < k) (hkn : k ≤ n) :
+    ∃ I : Finset (Fin n), I.card = k ∧
+      (badSpecs C I B).card * (B + 1) * (n.choose k) ≤
+        ∑ I' ∈ Finset.powersetCard k Finset.univ,
+          ((∑ j, absWeightIn (C.left.hidden j) I' *
+            FmaxSpec (C.left.hidden j) I') +
+          (∑ j, absWeightIn (C.right.hidden j) I' *
+            FmaxSpec (C.right.hidden j) I')) := by
+  have hmarkov : ∀ I : Finset (Fin n),
+      (badSpecs C I B).card * (B + 1) ≤
+        ∑ w : Spec I, nonConstCount C I (extendSpec w) := by
+    intro I
+    have h1 : (badSpecs C I B).card * (B + 1) =
+        ∑ w ∈ Finset.univ.filter
+          (fun w : Spec I => ¬ GoodSpec C I B w), (B + 1) := by
+      unfold badSpecs
+      rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
+    rw [h1]
+    refine (Finset.sum_le_sum ?_).trans
+      (Finset.sum_le_sum_of_subset_of_nonneg
+        (Finset.filter_subset _ _)
+        (fun w _ _ => Nat.zero_le _))
+    intro w hw
+    rw [Finset.mem_filter] at hw
+    have h2 : ¬ nonConstCount C I (extendSpec w) ≤ B := hw.2
+    omega
+  have hgate : ∀ (D : ThrThr2 n h) (I : Finset (Fin n)),
+      (∑ w : Spec I, nonConstHiddenCount D I (extendSpec w)) ≤
+        ∑ j, absWeightIn (D.hidden j) I *
+          FmaxSpec (D.hidden j) I := by
+    intro D I
+    have h1 : ∀ w : Spec I, nonConstHiddenCount D I (extendSpec w) =
+        ∑ j, (if GateNonConstOnColumn (D.hidden j)
+          (Column n I (extendSpec w)) then (1 : Nat) else 0) := by
+      intro w
+      unfold nonConstHiddenCount
+      rw [Finset.card_filter]
+    have h2 : (∑ w : Spec I, nonConstHiddenCount D I (extendSpec w)) =
+        ∑ j, gateBadSpecs (D.hidden j) I := by
+      rw [Finset.sum_congr rfl (fun w _ => h1 w),
+        Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro j _
+      unfold gateBadSpecs
+      rw [Finset.card_filter]
+    rw [h2]
+    exact Finset.sum_le_sum (fun j _ =>
+      gateBadSpecs_le (D.hidden j) I)
+  have hsum : (∑ I ∈ Finset.powersetCard k Finset.univ,
+        (badSpecs C I B).card) * (B + 1) ≤
+      ∑ I' ∈ Finset.powersetCard k Finset.univ,
+        ((∑ j, absWeightIn (C.left.hidden j) I' *
+          FmaxSpec (C.left.hidden j) I') +
+        (∑ j, absWeightIn (C.right.hidden j) I' *
+          FmaxSpec (C.right.hidden j) I')) := by
+    rw [Finset.sum_mul]
+    refine Finset.sum_le_sum (fun I _ => ?_)
+    refine (hmarkov I).trans ?_
+    have hsplit : (∑ w : Spec I,
+          nonConstCount C I (extendSpec w)) =
+        (∑ w : Spec I,
+          nonConstHiddenCount C.left I (extendSpec w)) +
+        (∑ w : Spec I,
+          nonConstHiddenCount C.right I (extendSpec w)) := by
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro w _
+      rfl
+    rw [hsplit]
+    exact Nat.add_le_add (hgate C.left I) (hgate C.right I)
+  by_contra hcon
+  push_neg at hcon
+  have hcard : (Finset.powersetCard k
+      (Finset.univ : Finset (Fin n))).card = n.choose k := by
+    simp [Finset.card_powersetCard]
+  have hpos : 0 < (Finset.powersetCard k
+      (Finset.univ : Finset (Fin n))).card := by
+    rw [hcard]
+    exact Nat.choose_pos hkn
+  obtain ⟨I0, hI0⟩ := Finset.card_pos.mp hpos
+  have hlt : (∑ _I ∈ Finset.powersetCard k (Finset.univ : Finset (Fin n)),
+        ((∑ I' ∈ Finset.powersetCard k Finset.univ,
+          ((∑ j, absWeightIn (C.left.hidden j) I' *
+            FmaxSpec (C.left.hidden j) I') +
+          (∑ j, absWeightIn (C.right.hidden j) I' *
+            FmaxSpec (C.right.hidden j) I'))))) <
+      ∑ I ∈ Finset.powersetCard k Finset.univ,
+        (badSpecs C I B).card * (B + 1) * (n.choose k) :=
+    Finset.sum_lt_sum_of_nonempty ⟨I0, hI0⟩
+      (fun I hI => hcon I (Finset.mem_powersetCard.mp hI).2)
+  have hL : (∑ _I ∈ Finset.powersetCard k (Finset.univ : Finset (Fin n)),
+        ((∑ I' ∈ Finset.powersetCard k Finset.univ,
+          ((∑ j, absWeightIn (C.left.hidden j) I' *
+            FmaxSpec (C.left.hidden j) I') +
+          (∑ j, absWeightIn (C.right.hidden j) I' *
+            FmaxSpec (C.right.hidden j) I'))))) =
+      (n.choose k) * (∑ I' ∈ Finset.powersetCard k Finset.univ,
+        ((∑ j, absWeightIn (C.left.hidden j) I' *
+          FmaxSpec (C.left.hidden j) I') +
+        (∑ j, absWeightIn (C.right.hidden j) I' *
+          FmaxSpec (C.right.hidden j) I'))) := by
+    rw [Finset.sum_const, hcard]
+    simp only [nsmul_eq_mul, Nat.cast_id]
+  have hR : (∑ I ∈ Finset.powersetCard k Finset.univ,
+        (badSpecs C I B).card * (B + 1) * (n.choose k)) =
+      (∑ I ∈ Finset.powersetCard k Finset.univ,
+        (badSpecs C I B).card * (B + 1)) * (n.choose k) := by
+    rw [← Finset.sum_mul]
+  rw [hL, hR] at hlt
+  have hle : (∑ I ∈ Finset.powersetCard k Finset.univ,
+        (badSpecs C I B).card * (B + 1)) * (n.choose k) ≤
+      (n.choose k) * (∑ I' ∈ Finset.powersetCard k Finset.univ,
+        ((∑ j, absWeightIn (C.left.hidden j) I' *
+          FmaxSpec (C.left.hidden j) I') +
+        (∑ j, absWeightIn (C.right.hidden j) I' *
+          FmaxSpec (C.right.hidden j) I'))) := by
+    rw [mul_comm (n.choose k) _]
+    apply Nat.mul_le_mul_right
+    rw [← Finset.sum_mul]
+    exact hsum
+  exact lt_irrefl _ (hlt.trans_le hle)
+
+/-- CONDITIONAL (EO form): given the named fiber bound
+`heo : (W_I(g)+1)·FmaxSpec g I ≤ eoBound` for all gates `I`
+(Erdős–Littlewood–Offord/Sperner input, not formalized),
+some queue partition has
+`badSpecs·(B+1) ≤ 2h·eoBound`. Fraction form:
+`badSpecs/2^{n-k} ≤ 2h·eoBound/((B+1)·2^{n-k})`; at unit
+weights with Sperner `eoBound ≈ (k+1)·C(n-k,⌊(n-k)/2⌋)`,
+this is `~2h(k+1)/((B+1)√(n-k))`, non-vacuous at paper
+parameters (record computation in mint_06 loop file). -/
+theorem exists_good_partition_eo {n h : Nat}
+    (C : XorThrThr2 n h) {k B eoBound : Nat}
+    (hk0 : 0 < k) (hkn : k ≤ n)
+    (heo : ∀ (g : ThrGate n) (I : Finset (Fin n)),
+      absWeightIn g I * FmaxSpec g I ≤ eoBound) :
+    ∃ I : Finset (Fin n), I.card = k ∧
+      (badSpecs C I B).card * (B + 1) ≤ 2 * h * eoBound := by
+  obtain ⟨I, hkI, hineq⟩ := exists_good_partition_fiber C hk0 hkn
+  refine ⟨I, hkI, Nat.le_of_mul_le_mul_left ?_
+    (Nat.choose_pos hkn)⟩
+  have hcard : (Finset.powersetCard k
+      (Finset.univ : Finset (Fin n))).card = n.choose k := by
+    simp [Finset.card_powersetCard]
+  calc (n.choose k) * ((badSpecs C I B).card * (B + 1))
+      = (badSpecs C I B).card * (B + 1) * (n.choose k) := by
+        ring
+    _ ≤ ∑ I' ∈ Finset.powersetCard k Finset.univ,
+          ((∑ j, absWeightIn (C.left.hidden j) I' *
+            FmaxSpec (C.left.hidden j) I') +
+          (∑ j, absWeightIn (C.right.hidden j) I' *
+            FmaxSpec (C.right.hidden j) I')) := hineq
+    _ ≤ ∑ _I' ∈ Finset.powersetCard k (Finset.univ : Finset (Fin n)),
+          (2 * h * eoBound) := by
+        apply Finset.sum_le_sum
+        intro I' _
+        have hside : ∀ D : ThrThr2 n h,
+            (∑ j, absWeightIn (D.hidden j) I' *
+              FmaxSpec (D.hidden j) I') ≤ h * eoBound := by
+          intro D
+          refine (Finset.sum_le_card_nsmul _ _ eoBound
+            (fun j _ => heo _ _)).trans_eq ?_
+          simp
+        calc (∑ j, absWeightIn (C.left.hidden j) I' *
+              FmaxSpec (C.left.hidden j) I') +
+            (∑ j, absWeightIn (C.right.hidden j) I' *
+              FmaxSpec (C.right.hidden j) I')
+            ≤ h * eoBound + h * eoBound :=
+              Nat.add_le_add (hside C.left) (hside C.right)
+          _ = 2 * h * eoBound := by ring
+    _ = (n.choose k) * (2 * h * eoBound) := by
+        rw [Finset.sum_const, hcard]
+        simp only [nsmul_eq_mul, Nat.cast_id]
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -3218,6 +3693,9 @@ theorem symbolicOpCount_le_of_mons {n h : Nat}
 #print axioms naive_total_opCount
 #print axioms sharedOpCount_eq_naive
 #print axioms transformOpCount_le_of_deg_count
+#print axioms gateBadSpecs_le
+#print axioms exists_good_partition_fiber
+#print axioms exists_good_partition_eo
 #print axioms avgEstimate_accurate
 #print axioms mintHypD_of_averaging
 #print axioms gated_accuracy_of_fastD
