@@ -9373,6 +9373,98 @@ theorem sum_fiberUpdateCost_le {n h k : Nat} (hk : k ≤ n) :
         Nat.mul_le_mul_left _ hle
     _ = (2 * h) * n * 2 ^ (n + 1) := by ring
 
+/-! ## Stage 42 (mint_15): structured probabilistic family
+
+Explicit family: `r ∈ Finset.range (2^B)` bit patterns
+(mint_13/14 `liveSetOf`), correctness = live covers
+`oneHotSupport C x` (mint_14
+`choiceFamily3_correct_of_live`).
+
+DISCHARGED (refutation term): if some support code is
+`≥ B`, NO pattern in the family is correct
+(`choiceFamily3_good_count_eq_zero`) — the covering
+obstruction exact: patterns have bits only below `B`,
+support codes range to `4h`.
+
+DISCHARGED (fraction form, conditional on mint_14
+fields `hcount`/`hcodes` verbatim): correct fraction
+`≥ 1 - |supp|/2`, from `choiceFamily3_good_count`
+(mint_14) by division. At paper parameters the fields
+fail (Stage 39 verdict), so this is the conditional
+structured-family theorem: probability
+`≥ 1 - errBadFiber`-style form holds exactly under
+`hcount ∧ hcodes`, with `errBadFiber`-type term
+`|supp|/2` in place of the fiber fraction. -/
+
+/-- DISCHARGED (covering obstruction): a support code
+`≥ B` makes every pattern incorrect. -/
+theorem choiceFamily3_good_count_eq_zero {n h : Nat}
+    (C : XorThrThr2 n h) {B : Nat} (x : Fin n → Bool)
+    (hv : ∃ v ∈ oneHotSupport C x, B ≤ varCode v) :
+    ((Finset.range (2 ^ B)).filter (fun r =>
+      ∀ v ∈ oneHotSupport C x,
+        (r / 2 ^ varCode v) % 2 = 1)).card = 0 := by
+  obtain ⟨v, hvS, hvB⟩ := hv
+  rw [Finset.card_eq_zero, Finset.filter_false_of_mem]
+  intro r hr hgood
+  rw [Finset.mem_range] at hr
+  have hbit := hgood v hvS
+  have hdiv : r / 2 ^ varCode v = 0 :=
+    Nat.div_eq_of_lt (lt_of_lt_of_le hr
+      (Nat.pow_le_pow_right (by norm_num) hvB))
+  rw [hdiv] at hbit
+  simp at hbit
+
+/-- DISCHARGED (fraction form, conditional on mint_14
+`hcount`/`hcodes`): correct-pattern fraction
+`≥ 1 - |supp|/2`. -/
+theorem choiceFamily3_correct_fraction {n h : Nat}
+    (C : XorThrThr2 n h) {B : Nat} (hB : 1 ≤ B)
+    (x : Fin n → Bool)
+    (hcount : ∀ v : (Fin h ⊕ Fin h) × Fin 2,
+      ((Finset.range (2 ^ B)).filter
+        (fun r => (r / 2 ^ varCode v) % 2 = 0)).card ≤
+        2 ^ (B - 1))
+    (hcodes : ∀ v ∈ oneHotSupport C x, varCode v < B) :
+    1 - ((oneHotSupport C x).card : ℝ) / 2 ≤
+      (((Finset.range (2 ^ B)).filter (fun r =>
+        ∀ v ∈ oneHotSupport C x,
+          (r / 2 ^ varCode v) % 2 = 1)).card : ℝ) /
+        (2 : ℝ) ^ B := by
+  have hgood := choiceFamily3_good_count C hB x hcount hcodes
+  have h2Bpos : (0 : ℝ) < (2 : ℝ) ^ B := by positivity
+  rw [le_div_iff₀ h2Bpos]
+  have hNat : 2 ^ B ≤ ((Finset.range (2 ^ B)).filter (fun r =>
+        ∀ v ∈ oneHotSupport C x,
+          (r / 2 ^ varCode v) % 2 = 1)).card +
+      (oneHotSupport C x).card * 2 ^ (B - 1) := by omega
+  have hcast : (2 : ℝ) ^ B ≤
+      (((Finset.range (2 ^ B)).filter (fun r =>
+        ∀ v ∈ oneHotSupport C x,
+          (r / 2 ^ varCode v) % 2 = 1)).card : ℝ) +
+        ((oneHotSupport C x).card : ℝ) * (2 : ℝ) ^ (B - 1) := by
+    exact_mod_cast hNat
+  have h2B : (2 : ℝ) ^ B = 2 * (2 : ℝ) ^ (B - 1) := by
+    obtain ⟨m, rfl⟩ : ∃ m, B = m + 1 :=
+      ⟨B - 1, by omega⟩
+    rw [pow_succ]
+    simp only [Nat.add_sub_cancel]
+    ring
+  have hcast2 : (2 : ℝ) ^ B ≤
+      (((Finset.range (2 ^ B)).filter (fun r =>
+        ∀ v ∈ oneHotSupport C x,
+          (r / 2 ^ varCode v) % 2 = 1)).card : ℝ) +
+        ((oneHotSupport C x).card : ℝ) * (2 : ℝ) ^ (B - 1) := by
+    have hh := hcast
+    push_cast at hh
+    exact hh
+  have hdiv2 : (((oneHotSupport C x).card : ℝ) / 2) *
+      (2 : ℝ) ^ B =
+      ((oneHotSupport C x).card : ℝ) * (2 : ℝ) ^ (B - 1) := by
+    rw [h2B]
+    ring
+  linarith [hcast2, hdiv2]
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -9470,6 +9562,8 @@ theorem sum_fiberUpdateCost_le {n h k : Nat} (hk : k ≤ n) :
 #print axioms badSpecs_fraction_small_avg
 #print axioms spec_univ_card_le
 #print axioms sum_fiberUpdateCost_le
+#print axioms choiceFamily3_good_count_eq_zero
+#print axioms choiceFamily3_correct_fraction
 #print axioms sq_tendsto_zero_of_relations
 #print axioms paper_num_bound
 #print axioms paper_den_bound
