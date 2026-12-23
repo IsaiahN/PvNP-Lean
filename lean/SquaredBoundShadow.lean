@@ -15813,4 +15813,42 @@ theorem pair_hit_bound_compOuter_A' {o1 o2 i1 i2 : Nat}
 
 #print axioms pair_hit_bound_compOuter_A'
 
+/-! ## Prec seed transfer for SuccLayerK (sqbound_38 S3)
+
+`precRoundVal_layerK_seed_agree`: prec round values at
+two seeds `a1 a2` with equal `cf` seed values
+(`eVal cf a1 = eVal cf a2`, the seed `b`) and true-side
+agreement at `a + k`, under per-round interior regimes
+at both seeds, are equal for all rounds — direct
+corollary of sqbound_36 `precRoundVal_layerK_eq`.
+Composed with sqbound_18 `prec_rounds_eval_straight`
+(straight `cg` round evaluations, values forced to
+`precRoundVal`), prec values at agreeing seeds agree;
+a uniform prec pair hit bound still needs per-round
+all-true-prefix regime control at constructed round
+points (the D4 term, record): round inputs
+`pair s (rv s)` have regimes depending on `rv s`
+values, which vanishing prescriptions do not control
+in general (S1 counterexample mechanism). -/
+
+theorem precRoundVal_layerK_seed_agree {cf cg : OCode} {k : Nat}
+    (hlcg : SuccLayerK k cg) {a1 a2 : Nat}
+    (hseed : eVal cf a1 = eVal cf a2)
+    (hagree : ∀ q, (true :: q) ∈ layerCoordsK k cg →
+      pathVal q (a1 + k) = pathVal q (a2 + k))
+    (s : Nat)
+    (hint1 : ∀ i, i < s →
+      a1 + k < Nat.pair i (precRoundVal cg a1 (eVal cf a1) i))
+    (hint2 : ∀ i, i < s →
+      a2 + k < Nat.pair i (precRoundVal cg a2 (eVal cf a2) i)) :
+    precRoundVal cg a1 (eVal cf a1) s
+      = precRoundVal cg a2 (eVal cf a2) s := by
+  rw [← hseed]
+  exact precRoundVal_layerK_eq hlcg hagree s hint1
+    (fun i hi => by
+      have h := hint2 i hi
+      rwa [← hseed] at h ⊢)
+
+#print axioms precRoundVal_layerK_seed_agree
+
 end SquaredBoundShadow
