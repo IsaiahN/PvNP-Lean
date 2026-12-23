@@ -3470,6 +3470,80 @@ theorem sethRoute_conditional {seth speedupFalse : Prop}
     speedupFalse :=
   H.transfer hs
 
+/-! ## 30. loop_24: communication-complexity and iEF route fields
+
+Conditional implication shapes only (paper dial_24, opened
+quotes there): Karchmer–Wigderson communication lower bound
+⇒ monotone-depth separation (monotone predicate conclusion,
+no general conclusion bound); log-rank/sensitivity shapes
+bound with their exact gaps recorded in the paper. No
+instance claimed for any field. -/
+
+/-- Karchmer–Wigderson route field (named): a communication
+lower bound for the KW game implies separation from the
+monotone class predicate only (depth = communication for
+monotone formulas, opened theorem shape). -/
+structure KwRouteHyp (Lang : Type)
+    (memNEXP memMono : Lang → Prop) (commLB : Prop) where
+  transfer : commLB → ¬ ∀ L : Lang, memNEXP L → memMono L
+
+/-- CONDITIONAL projection of the KW route. -/
+theorem kwRoute_conditional {Lang : Type}
+    {memNEXP memMono : Lang → Prop} {commLB : Prop}
+    (H : KwRouteHyp Lang memNEXP memMono commLB) (h : commLB) :
+    ¬ ∀ L : Lang, memNEXP L → memMono L :=
+  H.transfer h
+
+/-- Log-rank route field (named): a deterministic
+communication lower bound premise (with the log-rank gap
+recorded in the paper: best upper `O(rank)`, lower
+`Ω̃((log rank)²)`, conjecture open) implies the P/poly-grade
+negated containment. Transfer is the named missing step. -/
+structure LogRankRouteHyp (Lang : Type)
+    (memNEXP memPPoly : Lang → Prop) (commLB : Prop) where
+  transfer : commLB → ¬ ∀ L : Lang, memNEXP L → memPPoly L
+
+/-- CONDITIONAL projection of the log-rank route. -/
+theorem logRankRoute_conditional {Lang : Type}
+    {memNEXP memPPoly : Lang → Prop} {commLB : Prop}
+    (H : LogRankRouteHyp Lang memNEXP memPPoly commLB) (h : commLB) :
+    ¬ ∀ L : Lang, memNEXP L → memPPoly L :=
+  H.transfer h
+
+/-- Sensitivity route field (named): a sensitivity lower-bound
+premise (Huang 2019 resolution quoted in the paper:
+sensitivity polynomially related to degree/block sensitivity)
+implies the P/poly-grade negated containment via the named
+transfer. -/
+structure SensitivityRouteHyp (Lang : Type)
+    (memNEXP memPPoly : Lang → Prop) (sensLB : Prop) where
+  transfer : sensLB → ¬ ∀ L : Lang, memNEXP L → memPPoly L
+
+/-- CONDITIONAL projection of the sensitivity route. -/
+theorem sensitivityRoute_conditional {Lang : Type}
+    {memNEXP memPPoly : Lang → Prop} {sensLB : Prop}
+    (H : SensitivityRouteHyp Lang memNEXP memPPoly sensLB) (h : sensLB) :
+    ¬ ∀ L : Lang, memNEXP L → memPPoly L :=
+  H.transfer h
+
+/-- iEF candidate field (named): superpolynomial iEF proof-size
+lower bound premise plus efficient iEF proof of derandomization
+hardness imply the #P-grade negated containment (Arteche et
+al. ICALP 2024 abstract shape, paper §2). -/
+structure IEFCandidateHyp (Lang : Type)
+    (memHash memFPPoly : Lang → Prop)
+    (efLB derandHardness : Prop) where
+  transfer : efLB → derandHardness →
+    ¬ ∀ L : Lang, memHash L → memFPPoly L
+
+/-- CONDITIONAL projection of the iEF candidate route. -/
+theorem iefCandidate_conditional {Lang : Type}
+    {memHash memFPPoly : Lang → Prop} {efLB derandHardness : Prop}
+    (H : IEFCandidateHyp Lang memHash memFPPoly efLB derandHardness)
+    (hlb : efLB) (hder : derandHardness) :
+    ¬ ∀ L : Lang, memHash L → memFPPoly L :=
+  H.transfer hlb hder
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -3566,6 +3640,10 @@ theorem sethRoute_conditional {seth speedupFalse : Prop}
 #print axioms gctRoute_conditional
 #print axioms monotoneRoute_conditional
 #print axioms sethRoute_conditional
+#print axioms kwRoute_conditional
+#print axioms logRankRoute_conditional
+#print axioms sensitivityRoute_conditional
+#print axioms iefCandidate_conditional
 #print axioms depth2Approx_accurate_conditional
 #print axioms depth2Construction_conditional
 #print axioms sepTC0Hyp_of_depthReduction
