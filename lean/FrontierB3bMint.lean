@@ -5967,6 +5967,202 @@ theorem exists_J_hsupp_of_packaged {n h : Nat}
     rw [hx]
     exact hgood D hD j
 
+
+/-! ## Stage 26 (mint_10): squared-growth abstract relations
+
+`MintHypD` alone does NOT entail squared-growth: its only
+sequence relation is `partK_le` (see
+`not_tendsto_sq_partK_le_sample`: `partK n = n`, constant
+other sequences give squared seq `n²`). The missing
+relations, exactly, are eventual numerator/denominator
+growth bounds (`sq_tendsto_zero_of_relations`): numerator
+`≤ C1·n^a`, denominator `≥ c·n^b`, `a < b`. The paper
+sequences satisfy them with `a = 5-2ε+ε/5`,
+`b = 5-ε`, `C1 = 4W0²`, `c = 1/2`
+(`paper_num_bound`, `paper_den_bound` DISCHARGED from the
+sequence definitions). Hence for a `MintHypD` whose
+sequences are identified with the paper sequences,
+`errBadFiber → 0` (`tendsto_errBadFiber_of_mintHypD_paper`). -/
+
+/-- DISCHARGED (relations form): eventual numerator /
+denominator growth bounds with `a < b` give squared-seq
+tendsto `0`. -/
+theorem sq_tendsto_zero_of_relations
+    {sizeBound partK boundB suppMin : Nat → Nat} {W0 : Nat}
+    {C1 c a b : ℝ} (hC1 : 0 ≤ C1) (hc : 0 < c) (hab : a < b)
+    (hnum : ∀ᶠ (n : Nat) in atTop,
+      (((sizeBound n * partK n * W0 : ℕ) : ℝ)) ^ 2 ≤
+        C1 * (n : ℝ) ^ a)
+    (hden : ∀ᶠ (n : Nat) in atTop,
+      c * (n : ℝ) ^ b ≤
+        (((boundB n : ℝ) + 1) ^ 2 * ((suppMin n : ℝ) + 1))) :
+    Tendsto (fun n : Nat =>
+      (((sizeBound n * partK n * W0 : ℕ) : ℝ)) ^ 2 /
+        (((boundB n : ℝ) + 1) ^ 2 * ((suppMin n : ℝ) + 1)))
+      atTop (nhds 0) := by
+  have hbound_tendsto : Tendsto
+      (fun n : Nat => (C1 / c) * (n : ℝ) ^ (a - b))
+      atTop (nhds 0) := by
+    have hba : (0 : ℝ) < b - a := by linarith
+    have h2 : Tendsto (fun n : Nat => ((n : ℝ) ^ (b - a))⁻¹)
+        atTop (nhds 0) :=
+      ((tendsto_rpow_atTop hba).comp
+        tendsto_natCast_atTop_atTop).inv_tendsto_atTop
+    have heq : (fun n : Nat => (C1 / c) * (n : ℝ) ^ (a - b)) =
+        fun n : Nat => (C1 / c) * (((n : ℝ) ^ (b - a))⁻¹) := by
+      funext n
+      rw [show a - b = -(b - a) by ring,
+        Real.rpow_neg (by positivity)]
+    rw [heq]
+    simpa using h2.const_mul (C1 / c)
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le'
+    tendsto_const_nhds hbound_tendsto ?_ ?_
+  · filter_upwards with n
+    positivity
+  · filter_upwards [hnum, hden, eventually_ge_atTop 1]
+      with n hn1 hn2 hn
+    have hnR : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+    have hn0 : (0 : ℝ) < (n : ℝ) := by linarith
+    calc (((sizeBound n * partK n * W0 : ℕ) : ℝ)) ^ 2 /
+          (((boundB n : ℝ) + 1) ^ 2 * ((suppMin n : ℝ) + 1))
+        ≤ (C1 * (n : ℝ) ^ a) / (c * (n : ℝ) ^ b) := by
+          gcongr
+      _ = (C1 / c) * ((n : ℝ) ^ a / (n : ℝ) ^ b) := by
+          have hnb : (n : ℝ) ^ b ≠ 0 :=
+            (Real.rpow_pos_of_pos hn0 _).ne'
+          field_simp
+      _ = (C1 / c) * (n : ℝ) ^ (a - b) := by
+          rw [← Real.rpow_sub hn0]
+
+/-- DISCHARGED: paper-sequence numerator growth bound. -/
+theorem paper_num_bound {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
+    (W0 : Nat) :
+    ∀ᶠ (n : Nat) in atTop,
+      (((sizeBoundSeq ε n * partKSeq ε n * W0 : ℕ) : ℝ)) ^ 2 ≤
+        (4 * (W0 : ℝ) ^ 2) * (n : ℝ) ^ (5 - 2 * ε + ε / 5) := by
+  filter_upwards [eventually_ge_atTop 1] with n hn
+  have hnR : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+  have hn0 : (0 : ℝ) < (n : ℝ) := by linarith
+  have hS1 : (1 : ℝ) ≤ (n : ℝ) ^ (5 / 2 - ε) :=
+    Real.one_le_rpow hnR (by linarith)
+  have hceil : ((sizeBoundSeq ε n : ℕ) : ℝ) ≤
+      2 * (n : ℝ) ^ (5 / 2 - ε) := by
+    unfold sizeBoundSeq
+    have h1 := Nat.ceil_lt_add_one
+      (show (0 : ℝ) ≤ (n : ℝ) ^ (5 / 2 - ε) by positivity)
+    linarith
+  have hfloor : ((partKSeq ε n : ℕ) : ℝ) ≤ (n : ℝ) ^ (ε / 10) := by
+    unfold partKSeq
+    exact Nat.floor_le (by positivity)
+  have hnum : (((sizeBoundSeq ε n * partKSeq ε n * W0 : ℕ) : ℝ)) ^ 2 ≤
+      (2 * (n : ℝ) ^ (5 / 2 - ε) * (n : ℝ) ^ (ε / 10) * (W0 : ℝ)) ^ 2 := by
+    push_cast [sizeBoundSeq, partKSeq]
+    apply pow_le_pow_left₀
+    · positivity
+    · exact mul_le_mul_of_nonneg_right
+        (mul_le_mul hceil hfloor (by positivity) (by positivity))
+        (by positivity)
+  refine hnum.trans_eq ?_
+  have hadd : (n : ℝ) ^ (5 / 2 - ε) * (n : ℝ) ^ (ε / 10) =
+      (n : ℝ) ^ (5 / 2 - ε + ε / 10) := (Real.rpow_add hn0 _ _).symm
+  calc (2 * (n : ℝ) ^ (5 / 2 - ε) * (n : ℝ) ^ (ε / 10) * (W0 : ℝ)) ^ 2
+      = 4 * (W0 : ℝ) ^ 2 *
+          ((n : ℝ) ^ (5 / 2 - ε) * (n : ℝ) ^ (ε / 10)) ^ 2 := by ring
+    _ = 4 * (W0 : ℝ) ^ 2 * ((n : ℝ) ^ (5 - 2 * ε + ε / 5)) := by
+        rw [hadd]
+        congr 1
+        rw [← Real.rpow_natCast, ← Real.rpow_mul hn0.le]
+        congr 1
+        ring
+    _ = (4 * (W0 : ℝ) ^ 2) * (n : ℝ) ^ (5 - 2 * ε + ε / 5) := by ring
+
+/-- DISCHARGED: paper-sequence denominator growth bound. -/
+theorem paper_den_bound {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) :
+    ∀ᶠ (n : Nat) in atTop,
+      (1 / 2) * (n : ℝ) ^ (5 - ε) ≤
+        (((boundBSeq ε n : ℕ) : ℝ) + 1) ^ 2 *
+          (((suppMinSeq n : ℕ) : ℝ) + 1) := by
+  filter_upwards [eventually_ge_atTop 1] with n hn
+  have hnR : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+  have hn0 : (0 : ℝ) < (n : ℝ) := by linarith
+  have hBge : (n : ℝ) ^ (2 - ε / 2) ≤
+      ((boundBSeq ε n : ℕ) : ℝ) + 1 := by
+    unfold boundBSeq
+    exact le_of_lt (Nat.lt_floor_add_one _)
+  have hSuppge : (n : ℝ) / 2 ≤ ((suppMinSeq n : ℕ) : ℝ) + 1 := by
+    unfold suppMinSeq
+    exact le_of_lt (Nat.lt_floor_add_one _)
+  have hden : ((n : ℝ) ^ (2 - ε / 2)) ^ 2 * ((n : ℝ) / 2) ≤
+      (((boundBSeq ε n : ℕ) : ℝ) + 1) ^ 2 *
+        (((suppMinSeq n : ℕ) : ℝ) + 1) := by
+    refine mul_le_mul ?_ hSuppge (by positivity) (sq_nonneg _)
+    apply pow_le_pow_left₀
+    · exact Real.rpow_nonneg hn0.le _
+    · exact hBge
+  have heq : ((n : ℝ) ^ (2 - ε / 2)) ^ 2 * ((n : ℝ) / 2) =
+      (1 / 2) * (n : ℝ) ^ (5 - ε) := by
+    calc ((n : ℝ) ^ (2 - ε / 2)) ^ 2 * ((n : ℝ) / 2)
+        = ((n : ℝ) ^ (4 - ε)) * ((n : ℝ) / 2) := by
+          rw [← Real.rpow_natCast, ← Real.rpow_mul hn0.le]
+          congr 2
+          ring
+      _ = (1 / 2) * ((n : ℝ) ^ (4 - ε) * (n : ℝ)) := by ring
+      _ = (1 / 2) * (n : ℝ) ^ (5 - ε) := by
+          rw [← Real.rpow_add_one hn0.ne']
+          congr 2
+          ring
+  rw [heq] at hden
+  exact hden
+
+/-- DISCHARGED (via relations): squared growth at paper
+sequences, from the two relation bounds above. -/
+theorem sq_tendsto_zero_paper_via_relations {ε : ℝ}
+    (hε0 : 0 < ε) (hε1 : ε < 1) (W0 : Nat) :
+    Tendsto (fun n : Nat =>
+      (((sizeBoundSeq ε n * partKSeq ε n * W0 : ℕ) : ℝ)) ^ 2 /
+        (((boundBSeq ε n : ℝ) + 1) ^ 2 *
+          ((suppMinSeq n : ℝ) + 1))) atTop (nhds 0) :=
+  sq_tendsto_zero_of_relations (by positivity) (by norm_num)
+    (show 5 - 2 * ε + ε / 5 < 5 - ε by linarith)
+    (paper_num_bound hε0 hε1 W0) (paper_den_bound hε0 hε1)
+
+/-- DISCHARGED: for a `MintHypD` identified with the paper
+sequences, `errBadFiber → 0`. The identification
+hypotheses are exactly the relations `MintHypD` omits. -/
+theorem tendsto_errBadFiber_of_mintHypD_paper {ε : ℝ}
+    (hε0 : 0 < ε) (hε1 : ε < 1) (W0 : Nat) (Hd : MintHypD)
+    (hS : Hd.sizeBound = sizeBoundSeq ε)
+    (hk : Hd.partK = partKSeq ε) (hB : Hd.boundB = boundBSeq ε)
+    {suppMin : Nat → Nat} (hm : suppMin = suppMinSeq) :
+    Tendsto (errBadFiber Hd.sizeBound Hd.partK Hd.boundB
+      suppMin W0) atTop (nhds 0) := by
+  rw [hS, hk, hB, hm]
+  exact tendsto_errBadFiber_paper hε0 hε1 W0
+
+/-- DISCHARGED (non-entailment): `partK_le` alone (sample:
+`partK n = n ≤ n`, other sequences constant) does not give
+squared-growth — the squared seq is `n²`. -/
+theorem not_tendsto_sq_partK_le_sample :
+    ¬ Tendsto (fun n : Nat =>
+      (((1 * n * 1 : ℕ) : ℝ)) ^ 2 /
+        (((0 : ℝ) + 1) ^ 2 * ((0 : ℝ) + 1))) atTop (nhds 0) := by
+  have heq : (fun n : Nat =>
+        (((1 * n * 1 : ℕ) : ℝ)) ^ 2 /
+          (((0 : ℝ) + 1) ^ 2 * ((0 : ℝ) + 1))) =
+      fun n : Nat => (n : ℝ) ^ 2 := by
+    funext n
+    norm_num
+  rw [heq]
+  intro h
+  have hlt : ∀ᶠ (n : Nat) in atTop, (n : ℝ) ^ 2 < 1 :=
+    h.eventually (Iio_mem_nhds zero_lt_one)
+  obtain ⟨n, hn1, hn2⟩ := (hlt.and (eventually_ge_atTop 2)).exists
+  have hge : (4 : ℝ) ≤ (n : ℝ) ^ 2 := by
+    have h2 : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn2
+    calc (4 : ℝ) = (2 : ℝ) ^ 2 := by norm_num
+      _ ≤ (n : ℝ) ^ 2 := pow_le_pow_left₀ (by norm_num) h2 2
+  linarith
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
