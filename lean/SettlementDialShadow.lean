@@ -2860,6 +2860,86 @@ theorem nonempty_depthReduction_of_sepTC0Hyp {CircD : Nat → Type}
       inputLen acceptProb acceptProb) :=
   ⟨depthReduction_of_sepTC0Hyp H⟩
 
+/-! ## 23. loop_17: census M-target fields (M1 speedup, M2
+transfer, M5 EF witness, M6 Cook–Reckhow forall)
+
+Statements are bound as ordinary terms (paper §2 sweep);
+each is refused-or-open as recorded there. No instance is
+claimed for any field below. -/
+
+/-- M1 field (named): a CircuitSAT speedup decider over the
+abstract circuit type: decision function with runtime in
+`Tc0RuntimeShape` (the `O(2^n/n^c)` form at skeleton grade)
+and correctness against `evalSat`. The paper §1 records the
+exponent-fit test on the dial_13 adversarial family. -/
+structure MissingLemma_CircuitSATSpeedupHyp (CircT : Type)
+    (inputLen : CircT → Nat) (evalSat : CircT → Prop) where
+  decideSAT : CircT → Bool
+  runtime : Nat → Nat
+  fast : Tc0RuntimeShape runtime
+  correct : ∀ C : CircT, decideSAT C = true ↔ evalSat C
+
+/-- CONDITIONAL projection of the M1 speedup field. -/
+theorem circuitSATSpeedup_conditional {CircT : Type}
+    {inputLen : CircT → Nat} {evalSat : CircT → Prop}
+    (H : MissingLemma_CircuitSATSpeedupHyp CircT inputLen evalSat) :
+    Tc0RuntimeShape H.runtime :=
+  H.fast
+
+/-- M2 field (named): an NEXP-to-NP transfer statement at
+abstract predicate grade: wire-bounded separation (dial_09
+`SepTc0Wire`) composed with a transfer to a P/poly-grade
+negated containment. The paper §2 records the stall term
+(wire budget vs general size). -/
+structure MissingLemma_NexpNpTransferHyp (Lang : Type)
+    (memNEXP memTc0Wire memPPoly : Lang → Prop) where
+  transfer : SepTc0Wire Lang memNEXP memTc0Wire →
+    ¬ ∀ L : Lang, memNEXP L → memPPoly L
+
+/-- CONDITIONAL projection of the M2 transfer field. -/
+theorem nexpNpTransfer_conditional {Lang : Type}
+    {memNEXP memTc0Wire memPPoly : Lang → Prop}
+    (H : MissingLemma_NexpNpTransferHyp Lang memNEXP memTc0Wire memPPoly)
+    (hsep : SepTc0Wire Lang memNEXP memTc0Wire) :
+    ¬ ∀ L : Lang, memNEXP L → memPPoly L :=
+  H.transfer hsep
+
+/-- M5 field (named): EF-witness premise shape. `efSize` is the
+(alleged) EF proof size function for the acceptance-statement
+family; conjunct (i) is stated as not-p-boundedness
+(`∀ k, ∃` circuit exceeding `n^k`), conjunct (ii) as a
+tautology predicate on the same family. The paper §3 records
+the PHP worked refutation of conjunct (i) for that choice. -/
+structure MissingLemma_EFWitnessHyp (CircD : Type)
+    (inputLen : CircD → Nat) (tautological : CircD → Prop) where
+  efSize : CircD → Nat
+  premise_not_polybounded : ∀ k : Nat, ∃ C : CircD,
+    (inputLen C) ^ k < efSize C
+  premise_tautological : ∀ C : CircD, tautological C
+
+/-- CONDITIONAL projection of the M5 witness field. -/
+theorem efWitness_conditional {CircD : Type}
+    {inputLen : CircD → Nat} {tautological : CircD → Prop}
+    (H : MissingLemma_EFWitnessHyp CircD inputLen tautological)
+    (k : Nat) :
+    ∃ C : CircD, (inputLen C) ^ k < H.efSize C :=
+  H.premise_not_polybounded k
+
+/-- M6 field (named): Cook–Reckhow forall discharge shape:
+for every proof system (abstract type with a simulation
+relation parameter), the lower-bound predicate holds. The
+paper §4 records the simulation-survival pre-test. -/
+structure MissingLemma_CookReckhowForallHyp (ProofSys : Type)
+    (lowerBound : ProofSys → Prop) where
+  forall_lb : ∀ P : ProofSys, lowerBound P
+
+/-- CONDITIONAL projection of the M6 forall field. -/
+theorem cookReckhowForall_conditional {ProofSys : Type}
+    {lowerBound : ProofSys → Prop}
+    (H : MissingLemma_CookReckhowForallHyp ProofSys lowerBound)
+    (P : ProofSys) : lowerBound P :=
+  H.forall_lb P
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -2969,5 +3049,9 @@ theorem nonempty_depthReduction_of_sepTC0Hyp {CircD : Nat → Type}
 #print axioms nonempty_meta_iff_sepTC0Hyp
 #print axioms nonempty_sepTC0Hyp_of_depthReduction
 #print axioms nonempty_depthReduction_of_sepTC0Hyp
+#print axioms circuitSATSpeedup_conditional
+#print axioms nexpNpTransfer_conditional
+#print axioms efWitness_conditional
+#print axioms cookReckhowForall_conditional
 
 end SettlementDialShadow
