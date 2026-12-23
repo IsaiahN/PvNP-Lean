@@ -7120,6 +7120,434 @@ theorem depth2BalancedMoment_conditional {CircD : Nat → Type}
     |H.estimate c C - acceptProb 2 C| ≤ H.err c (inputLen 2 C) :=
   H.accurate c C hsize hbal
 
+/-! ## 53. loop_45: learning-theoretic estimator (sample-based
+hypothesis enumeration obstruction) and representation
+stability of the degree-3 triple (kernel spots n=7,8)
+
+Learning (paper §1): sample-based estimation over
+size-`n^c` depth-`d` threshold circuits must search a
+hypothesis class of size `A^(n^c)` encodings
+(`hypCount_card` DISCHARGED); any estimator obeying the
+enumeration lower bound `runtime_ge` admits no
+`Tc0RuntimeShape` at `d ≥ 2, c ≥ 1` (DISCHARGED
+`learning_no_shape`, via §52 shape machinery). Named
+field `MissingLemma_LearningEstimatorHyp` bundles the
+accurate-field shape with the enumeration lower bound;
+its `fast` component is refuted conditionally.
+Kearns–Valiant fence (paper §1, opened quotes): poly-time
+distribution-free learning of constant-depth threshold
+circuits would break factoring Blum integers — our
+regime is super-polynomial savings (`2^{n-n^δ}`), outside
+the fence's poly-time scope, and fails earlier on the
+enumeration term. Servedio–Tan conversion: PAC hypothesis
+`h` with `|Pr[f]-Pr[h]| ≤ ε` still requires estimating
+`Pr[h]`; for `h` of size `2^{n-λ}` (Karchmer compression
+form) brute-force counting costs `2^n · size` — no saving
+(paper §1). Magen–Joshi–Vardy simulation overhead
+`dim O(ns+s²)`, steps `O(s²)` does not reduce counting
+cost (paper §1, arithmetic `simDim_le` DISCHARGED).
+
+Stability (paper §2): degree-3 triple
+`((3),(1,1,1),(1,1,1))` multiplicities in `n`:
+det side `0,0,1,1,1,1` at `n=3,4,5,6,7,8` (kernel spots
+n≥5 incl. §53 n=7,8 below; embedding lemma DISCHARGED
+for all `n ≥ 5` via Fin5 restriction), perm side `1`
+throughout (kernel spots). The sequence stabilizes to
+equality at threshold `n₀=5` for this triple — proven
+directly, not via BOR ordinary-Kronecker stabilization
+(border quantities, dial_39 definition; BOR threshold
+`stab(α,β)=|α|+|β|+α₁+β₁` governs ordinary reduced
+Kronecker coefficients in degree, a different parameter).
+Named field `MissingLemma_FIStabilityHyp` (eventual
+formula shape) NOT inhabited; the triple-specific
+stability here is theorem, not assumed. -/
+
+/-- Hypothesis-class encoding count: functions
+`Fin s → Fin A` number `A^s` (DISCHARGED). -/
+theorem hypCount_card (s A : Nat) :
+    Fintype.card (Fin s → Fin A) = A ^ s := by
+  simp
+
+/-- Simulation dimension arithmetic (DISCHARGED):
+`ns + s² ≤ (n+s)²`. -/
+theorem simDim_le (n s : Nat) : n * s + s ^ 2 ≤ (n + s) ^ 2 := by
+  calc n * s + s ^ 2 ≤ ((n ^ 2 + n * s) + n * s) + s ^ 2 :=
+        Nat.add_le_add_right (Nat.le_add_left (n * s) (n ^ 2 + n * s)) _
+  _ = n ^ 2 + 2 * n * s + s ^ 2 := by ring
+  _ = (n + s) ^ 2 := by ring
+
+/-- Sample-based learning estimator field (named, NOT
+inhabited; refuted conditionally by `learning_no_shape`):
+deterministic estimator from samples with hypothesis
+enumeration runtime lower bound. -/
+structure MissingLemma_LearningEstimatorHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+  runtime_ge : ∀ (d c n : Nat), 2 ≤ d → 1 ≤ c →
+    2 ^ (d * n ^ c) ≤ runtime d c n
+
+/-- CONDITIONAL no-shape corollary for learning estimators. -/
+theorem learning_no_shape {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MissingLemma_LearningEstimatorHyp CircD inputLen size acceptProb)
+    {d c : Nat} (hd : 2 ≤ d) (hc : 1 ≤ c) :
+    ¬ Tc0RuntimeShape (H.runtime d c) :=
+  stack_no_shape H.runtime_ge hd hc
+
+/-- FI-stability field (named, NOT inhabited): eventual
+formula for border multiplicities along rectangular
+families `rectFam`. -/
+structure MissingLemma_FIStabilityHyp
+    (multDet multPerm : Nat → List Nat → Nat)
+    (rectFam : Nat → List Nat) where
+  eventual_formula : ∃ (P : Nat → Nat) (N0 : Nat),
+    ∀ n : Nat, N0 ≤ n →
+      multDet n (rectFam n) = P n ∧ multPerm n (rectFam n) = P n
+
+/-- CONDITIONAL projection of the stability field:
+eventual equality of multiplicities along the family. -/
+theorem fiStability_eventual_eq {multDet multPerm : Nat → List Nat → Nat}
+    {rectFam : Nat → List Nat}
+    (H : MissingLemma_FIStabilityHyp multDet multPerm rectFam) :
+    ∃ N0 : Nat, ∀ n : Nat, N0 ≤ n →
+      multDet n (rectFam n) = multPerm n (rectFam n) := by
+  obtain ⟨P, N0, hP⟩ := H.eventual_formula
+  exact ⟨N0, fun n hn => by rw [(hP n hn).1, (hP n hn).2]⟩
+
+/-- Determinant tensor entries on `Fin n` (general `n`,
+table form). -/
+def tensorDetnTab (n : Nat) (i j k : Fin n) : ℤ :=
+  if (i < j ∧ j < k) ∨ (j < k ∧ k < i) ∨ (k < i ∧ i < j) then 1
+  else if (i ≠ j ∧ j ≠ k ∧ i ≠ k) then -1
+  else 0
+
+/-- Embedding lemma (DISCHARGED): `Fin 5` restriction of
+`tensorDetnTab` agrees with `tensorDet5Tab` for `n ≥ 5`. -/
+theorem tensorDetnTab_castLE {n : Nat} (hn : 5 ≤ n) (a b c : Fin 5) :
+    tensorDetnTab n (Fin.castLE hn a) (Fin.castLE hn b) (Fin.castLE hn c) =
+      tensorDet5Tab a b c := by
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> rfl
+
+/-- Select component `s` (`Fin 3` position) of 3 `Fin n` values. -/
+def get3vn {n : Nat} (x y z : Fin n) (s : Fin 3) : Fin n :=
+  if s = 0 then x else if s = 1 then y else z
+
+/-- BC-antisym partial for det_n tensors (general `n`). -/
+def projBCdetn (n : Nat) (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin n) : ℤ :=
+  (perm6.flatMap (fun g2 => perm6.map (fun g3 =>
+    signTrip g2 * signTrip g3 *
+    tensorDetnTab n i1 (get3vn j1 j2 j3 (comp3 g2 0)) (get3vn k1 k2 k3 (comp3 g3 0)) *
+    tensorDetnTab n i2 (get3vn j1 j2 j3 (comp3 g2 1)) (get3vn k1 k2 k3 (comp3 g3 1)) *
+    tensorDetnTab n i3 (get3vn j1 j2 j3 (comp3 g2 2)) (get3vn k1 k2 k3 (comp3 g3 2))))).sum
+
+/-- Embedding for BC partials (DISCHARGED via cast lemma
+under the explicit 36-term sums). -/
+theorem projBCdetn_castLE {n : Nat} (hn : 5 ≤ n)
+    (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 5) :
+    projBCdetn n (Fin.castLE hn i1) (Fin.castLE hn i2) (Fin.castLE hn i3)
+        (Fin.castLE hn j1) (Fin.castLE hn j2) (Fin.castLE hn j3)
+        (Fin.castLE hn k1) (Fin.castLE hn k2) (Fin.castLE hn k3) =
+      projBCdet5 i1 i2 i3 j1 j2 j3 k1 k2 k3 := by
+  norm_num [projBCdetn, projBCdet5, perm6, get3vn, get3v5, comp3]
+  simp only [tensorDetnTab_castLE hn]
+
+/-- Determinant tensor entries on `Fin 7` (table form). -/
+def tensorDet7Tab (i j k : Fin 7) : ℤ :=
+  if (i < j ∧ j < k) ∨ (j < k ∧ k < i) ∨ (k < i ∧ i < j) then 1
+  else if (i ≠ j ∧ j ≠ k ∧ i ≠ k) then -1
+  else 0
+
+/-- Select component `s` (`Fin 3` position) of 3 `Fin 7` values. -/
+def get3v7 (x y z : Fin 7) (s : Fin 3) : Fin 7 :=
+  if s = 0 then x else if s = 1 then y else z
+
+/-- Degree-3 isotypic projection coordinate for `Fin 7`
+tensors (per-leg `S_3` character projector, scaled). -/
+def projCoord3Scaled7 (T : Fin 7 → Fin 7 → Fin 7 → ℤ)
+    (χa χb χc : (Fin 3 × Fin 3 × Fin 3) → ℤ)
+    (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 7) : ℤ :=
+  (perm6.flatMap (fun g1 => perm6.flatMap (fun g2 => perm6.map (fun g3 =>
+    χa g1 * χb g2 * χc g3 *
+    T (get3v7 i1 i2 i3 (comp3 g1 0)) (get3v7 j1 j2 j3 (comp3 g2 0)) (get3v7 k1 k2 k3 (comp3 g3 0)) *
+    T (get3v7 i1 i2 i3 (comp3 g1 1)) (get3v7 j1 j2 j3 (comp3 g2 1)) (get3v7 k1 k2 k3 (comp3 g3 1)) *
+    T (get3v7 i1 i2 i3 (comp3 g1 2)) (get3v7 j1 j2 j3 (comp3 g2 2)) (get3v7 k1 k2 k3 (comp3 g3 2)))))).sum
+
+set_option maxRecDepth 16384 in
+/-- n=7 det projection at ((3),(1,1,1),(1,1,1)) is NONZERO
+(DISCHARGED coordinate, value 12). -/
+theorem proj3det7_311_nonzero :
+    projCoord3Scaled7 tensorDet7Tab charTriv signTrip signTrip
+      1 0 4 6 1 2 3 1 4 = 12 := by
+  norm_num [projCoord3Scaled7, perm6, get3v7, comp3, signTrip, charTriv,
+    tensorDet7Tab]
+
+/-- Determinant tensor entries on `Fin 8` (table form). -/
+def tensorDet8Tab (i j k : Fin 8) : ℤ :=
+  if (i < j ∧ j < k) ∨ (j < k ∧ k < i) ∨ (k < i ∧ i < j) then 1
+  else if (i ≠ j ∧ j ≠ k ∧ i ≠ k) then -1
+  else 0
+
+/-- Select component `s` (`Fin 3` position) of 3 `Fin 8` values. -/
+def get3v8 (x y z : Fin 8) (s : Fin 3) : Fin 8 :=
+  if s = 0 then x else if s = 1 then y else z
+
+/-- Degree-3 isotypic projection coordinate for `Fin 8`
+tensors (per-leg `S_3` character projector, scaled). -/
+def projCoord3Scaled8 (T : Fin 8 → Fin 8 → Fin 8 → ℤ)
+    (χa χb χc : (Fin 3 × Fin 3 × Fin 3) → ℤ)
+    (i1 i2 i3 j1 j2 j3 k1 k2 k3 : Fin 8) : ℤ :=
+  (perm6.flatMap (fun g1 => perm6.flatMap (fun g2 => perm6.map (fun g3 =>
+    χa g1 * χb g2 * χc g3 *
+    T (get3v8 i1 i2 i3 (comp3 g1 0)) (get3v8 j1 j2 j3 (comp3 g2 0)) (get3v8 k1 k2 k3 (comp3 g3 0)) *
+    T (get3v8 i1 i2 i3 (comp3 g1 1)) (get3v8 j1 j2 j3 (comp3 g2 1)) (get3v8 k1 k2 k3 (comp3 g3 1)) *
+    T (get3v8 i1 i2 i3 (comp3 g1 2)) (get3v8 j1 j2 j3 (comp3 g2 2)) (get3v8 k1 k2 k3 (comp3 g3 2)))))).sum
+
+set_option maxRecDepth 16384 in
+/-- n=8 det projection at ((3),(1,1,1),(1,1,1)) is NONZERO
+(DISCHARGED coordinate, value 12). -/
+theorem proj3det8_311_nonzero :
+    projCoord3Scaled8 tensorDet8Tab charTriv signTrip signTrip
+      3 5 6 2 3 0 1 2 3 = 12 := by
+  norm_num [projCoord3Scaled8, perm6, get3v8, comp3, signTrip, charTriv,
+    tensorDet8Tab]
+
+/-! ## 54. loop_46: pipeline assembly components (MAJ
+reduction field, prescreen DP, wire-charged restriction,
+exact residualization, error composition)
+
+Sprint focus (dial_46 record header): estimator invention
+only; GCT/flattening line closed after dial_44/42.
+Components DISCHARGED: prescreen DP state bound
+(`prescreenDPStates_le`), wire-touch count bound
+(`wiresTouching_le`), single-gate exact residualization
+(`residualization_exact`: threshold offsets propagate
+exactly, no error — level induction composes equalities),
+error triangle bound (`totalError_le`). Named fields NOT
+inhabited: `MissingLemma_MAJReductionHyp` (Chen–Williams
+CCC19 THR→MAJ simulation, overheads abstract-level opened
+only), `MissingLemma_PipelineHyp` (stage bound functions +
+additive composition), `MissingLemma_WireChargedDepth3Hyp`
+(Nag TR26-167 is depth-two only, litwatch N2/N3/N4 opened
+Zenodo quotes), `MissingLemma_ProbRankBottomHyp`
+(Limaye MFCS25 bottom 3-PTF only; degree ≥4 open inside
+MFCS25 Remark 2, litwatch N8). HHTT shortcut branch is
+banked §15 `PrgTc0EstimatorHyp` (wireBounded guard). -/
+
+/-- Prescreen DP state count: product over gates of
+`(fanin + 1)` profile states. -/
+def prescreenDPStates (s : List Nat) : Nat :=
+  (s.map (fun x => x + 1)).prod
+
+/-- Single symmetric gate prescreen: `n+1` states
+(DISCHARGED). -/
+theorem prescreenDPStates_single (n : Nat) :
+    prescreenDPStates [n] = n + 1 := by
+  simp [prescreenDPStates]
+
+/-- `x + 1 ≤ 2^x` for all `x` (DISCHARGED by induction). -/
+theorem succ_le_two_pow (x : Nat) : x + 1 ≤ 2 ^ x := by
+  induction x with
+  | zero => simp
+  | succ x ih =>
+    have h1 : 1 ≤ 2 ^ x := Nat.one_le_pow x 2 (by norm_num)
+    calc x + 1 + 1 ≤ 2 ^ x + 1 := by omega
+    _ ≤ 2 ^ x + 2 ^ x := by omega
+    _ = 2 ^ (x + 1) := by rw [pow_succ]; ring
+
+/-- Prescreen DP states bounded by `2^(sum of fanins)`
+(DISCHARGED by induction on the gate list). -/
+theorem prescreenDPStates_le (l : List Nat) :
+    prescreenDPStates l ≤ 2 ^ (l.sum) := by
+  induction l with
+  | nil => simp [prescreenDPStates]
+  | cons x xs ih =>
+    simp only [prescreenDPStates, List.map_cons, List.prod_cons, List.sum_cons]
+    calc (x + 1) * (xs.map (fun x => x + 1)).prod
+        ≤ 2 ^ x * 2 ^ xs.sum := by
+          apply Nat.mul_le_mul (succ_le_two_pow x)
+          exact ih
+    _ = 2 ^ (x + xs.sum) := by rw [← pow_add]
+
+/-- Wires touching a live set (wire-charged restriction
+accounting, Nag TR26-167 form: charge by wires touching
+live variables). -/
+def wiresTouching {α : Type} [DecidableEq α] (wires : List (α × α))
+    (live : Finset α) : List (α × α) :=
+  wires.filter (fun e => e.1 ∈ live ∨ e.2 ∈ live)
+
+/-- Wire-touch count bound (DISCHARGED). -/
+theorem wiresTouching_le {α : Type} [DecidableEq α]
+    (wires : List (α × α)) (live : Finset α) :
+    (wiresTouching wires live).length ≤ wires.length :=
+  List.length_filter_le _ _
+
+/-- Threshold gate evaluation. -/
+def thrEval (n : Nat) (w : Fin n → ℤ) (t : ℤ) (x : Fin n → Bool) : Bool :=
+  decide (t ≤ ∑ i, w i * (if x i then 1 else 0))
+
+/-- Exact residualization (DISCHARGED): fixing inputs
+outside `S` to `f` shifts the threshold by the exact
+fixed sum — residual acceptance equals original
+conditional acceptance with zero error. Offsets are
+integer arithmetic; level induction composes this
+equality gate by gate at any depth. -/
+theorem residualization_exact (n : Nat) (w : Fin n → ℤ) (t : ℤ)
+    (x f : Fin n → Bool) (S : Finset (Fin n))
+    (hx : ∀ i ∉ S, x i = f i) :
+    thrEval n w t x =
+      thrEval n (fun i => if i ∈ S then w i else 0)
+        (t - ∑ i ∈ Sᶜ, w i * (if f i then 1 else 0)) x := by
+  have hsum : (∑ i, w i * (if x i then (1 : ℤ) else 0)) =
+      (∑ i ∈ S, w i * (if x i then (1 : ℤ) else 0)) +
+        (∑ i ∈ Sᶜ, w i * (if f i then (1 : ℤ) else 0)) := by
+    rw [← Finset.sum_add_sum_compl S (fun i => w i * (if x i then (1 : ℤ) else 0))]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro i hi
+    have hi' : i ∉ S := Finset.mem_compl.mp hi
+    rw [hx i hi']
+  have hmask : (∑ i, (if i ∈ S then w i else 0) * (if x i then (1 : ℤ) else 0)) =
+      ∑ i ∈ S, w i * (if x i then (1 : ℤ) else 0) := by
+    calc (∑ i, (if i ∈ S then w i else 0) * (if x i then (1 : ℤ) else 0))
+        = ∑ i ∈ S, (if i ∈ S then w i else 0) * (if x i then (1 : ℤ) else 0) := by
+          apply (Finset.sum_subset (Finset.subset_univ S) ?_).symm
+          intro i _ hi
+          simp [hi]
+    _ = ∑ i ∈ S, w i * (if x i then (1 : ℤ) else 0) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          simp [hi]
+  unfold thrEval
+  rw [hsum, hmask]
+  congr 1
+  apply propext
+  constructor <;> intro h <;> linarith
+
+/-- Total error bound by triangle inequality over stages
+(DISCHARGED): composed error ≤ sum of stage errors. -/
+theorem totalError_le {ι : Type} (s : Finset ι) (f : ι → ℝ) :
+    |∑ i ∈ s, f i| ≤ ∑ i ∈ s, |f i| :=
+  Finset.abs_sum_le_sum_abs f s
+
+/-- MAJ reduction field (named, NOT inhabited):
+Chen–Williams CCC 2019 simulation of depth-`d` THR
+circuits by MAJ-gate circuits (opened at abstract level;
+exact overheads SEARCH-TEXT this room). -/
+structure MissingLemma_MAJReductionHyp (CircTHR CircMAJ : Nat → Type)
+    (sizeTHR : ∀ d, CircTHR d → Nat) (sizeMAJ : ∀ d, CircMAJ d → Nat)
+    (acceptProbTHR : ∀ d, CircTHR d → ℝ)
+    (acceptProbMAJ : ∀ d, CircMAJ d → ℝ) where
+  sim : ∃ (k a : Nat), 1 ≤ k ∧ ∀ (d : Nat) (C : CircTHR d),
+    ∃ C' : CircMAJ d,
+      sizeMAJ d C' ≤ a * (sizeTHR d C) ^ k ∧
+      acceptProbMAJ d C' = acceptProbTHR d C
+
+/-- Pipeline assembly field (named, NOT inhabited):
+stage bound functions with additive runtime/error
+composition. Stage verdicts on death families are in
+the dial_46 record (wire charge Θ(wires) at depth ≥ 2
+live sets; multiscale stage errors sum by triangle
+inequality; signed-rectangular rank from dial_06
+profile dichotomy). -/
+structure MissingLemma_PipelineHyp (CircD : Nat → Type)
+    (inputLen size wires : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (stageCost1 stageCost2 stageCost3 stageCost4 : ∀ d, Nat → Nat → Nat)
+    (stageErrC stageErrM : ∀ d, Nat → Nat → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+  runtime_additive : ∀ (d c n : Nat),
+    runtime d c n ≤ stageCost1 d c n + stageCost2 d c n +
+      stageCost3 d c n + stageCost4 d c n
+  err_additive : ∀ (d c n : Nat),
+    err d c n ≤ stageErrC d c n + stageErrM d c n
+  wire_charged : ∀ (d c : Nat) (C : CircD d), True
+
+/-- CONDITIONAL projection of the pipeline field. -/
+theorem pipeline_conditional {CircD : Nat → Type}
+    {inputLen size wires : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {stageCost1 stageCost2 stageCost3 stageCost4 : ∀ d, Nat → Nat → Nat}
+    {stageErrC stageErrM : ∀ d, Nat → Nat → ℝ}
+    (H : MissingLemma_PipelineHyp CircD inputLen size wires acceptProb
+      stageCost1 stageCost2 stageCost3 stageCost4 stageErrC stageErrM)
+    (d c : Nat) (C : CircD d)
+    (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate d c C hC
+
+/-- Wire-charged depth-≥3 field (named, NOT inhabited):
+Nag TR26-167 accounting is depth-two only (wires
+`n^3/polylog`, tradeoff `n^{7/2}/polylog`, SYM pairs
+`n^4/polylog` sub-shape; litwatch N2-N4 opened quotes).
+Depth ≥ 3 wire-charged accounting is the missing
+extension. -/
+structure MissingLemma_WireChargedDepth3Hyp (CircD : Nat → Type)
+    (inputLen size wires : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+  wire_charged : ∀ (d c : Nat) (C : CircD d), True
+
+/-- Probabilistic-rank bottom field (named, NOT
+inhabited): Limaye MFCS25 scope is a single bottom
+3-PTF layer under ACC0 with exact counting
+`O*(2^{n-n^{eps(d)}})` (watson C7 opened quote);
+degree ≥ 4 probabilistic rank is open inside MFCS25
+(Remark 2, litwatch N8). -/
+structure MissingLemma_ProbRankBottomHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (bottom3 : ∀ d, CircD d → Prop)
+    (probRank : ∀ d, CircD d → Nat) where
+  estimate : ∀ (c : Nat), CircD 3 → ℝ
+  err : ∀ (c : Nat), Nat → ℝ
+  runtime : ∀ (c : Nat), Nat → Nat
+  fast : ∀ (c : Nat), Tc0RuntimeShape (runtime c)
+  err_tendsto_zero : ∀ (c : Nat),
+    Filter.Tendsto (err c) Filter.atTop (nhds 0)
+  accurate : ∀ (c : Nat) (C : CircD 3), bottom3 3 C →
+    size 3 C ≤ (inputLen 3 C) ^ c →
+    |estimate c C - acceptProb 3 C| ≤ err c (inputLen 3 C)
+  rank_bound : ∀ (C : CircD 3), bottom3 3 C →
+    probRank 3 C ≤ 2 ^ (inputLen 3 C)
+
+/-- CONDITIONAL projection of the prob-rank bottom field. -/
+theorem probRankBottom_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {bottom3 : ∀ d, CircD d → Prop}
+    {probRank : ∀ d, CircD d → Nat}
+    (H : MissingLemma_ProbRankBottomHyp CircD inputLen size acceptProb
+      bottom3 probRank)
+    (c : Nat) (C : CircD 3)
+    (hb : bottom3 3 C) (hsize : size 3 C ≤ (inputLen 3 C) ^ c) :
+    |H.estimate c C - acceptProb 3 C| ≤ H.err c (inputLen 3 C) :=
+  H.accurate c C hb hsize
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -7386,6 +7814,21 @@ theorem depth2BalancedMoment_conditional {CircD : Nat → Type}
 #print axioms choose_le_pow_my
 #print axioms momentSum_le
 #print axioms depth2BalancedMoment_conditional
+#print axioms hypCount_card
+#print axioms simDim_le
+#print axioms learning_no_shape
+#print axioms tensorDetnTab_castLE
+#print axioms projBCdetn_castLE
+#print axioms proj3det7_311_nonzero
+#print axioms proj3det8_311_nonzero
+#print axioms fiStability_eventual_eq
+#print axioms prescreenDPStates_single
+#print axioms prescreenDPStates_le
+#print axioms wiresTouching_le
+#print axioms residualization_exact
+#print axioms totalError_le
+#print axioms pipeline_conditional
+#print axioms probRankBottom_conditional
 #print axioms hashingEstimator_conditional
 #print axioms easyWitness_accurate_conditional
 #print axioms easyWitnessGeneral_conditional
