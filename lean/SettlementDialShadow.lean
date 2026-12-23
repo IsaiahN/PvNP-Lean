@@ -1444,6 +1444,207 @@ theorem accMajSummary_prog_instance_final {CircD : Nat → Type}
   ⟨hsize, hsteps, hconsumed,
     sepAccMajSummary_of_estimator htransfer htierC.estimator, htm⟩
 
+/-! ## 12. loop_06: fibre-balanced bound field and profile-state
+shared estimator
+
+Fibre bound (paper §1): the dial_05 average argument extends
+from cosets to exactly those partitions with a global fibre
+split (fixed coordinates constant on every cell, varying
+coordinates balanced in every cell); outside that class the
+decision-tree partition is a counterexample with `μ = 0` and
+balanced cells. The named field below is the bound in its
+constant-suppressed form, scoped to the fibre-balanced class
+by its parameters. -/
+
+/-- Fibre-balanced bound field (named): for a partition with a
+global fibre split (`mv` varying coordinates), mixed mass `mu`
+satisfies `c·√mv ≤ mu·√n` for some `c > 0`. The paper proves
+the sharper expectation form `μ ≥ E_a[min(p_L,1−p_L)]` for
+fibre-balanced partitions and refutes it outside that class
+(decision-tree counterexample, `μ = 0`). -/
+structure MissingLemma_FibreBalancedBoundHyp (n mv : Nat) (mu : ℝ) where
+  bound_exists : ∃ c : ℝ, 0 < c ∧
+    c * Real.sqrt (mv : ℝ) ≤ mu * Real.sqrt (n : ℝ)
+
+/-- CONDITIONAL projection of the fibre-balanced bound field. -/
+theorem fibreBalancedBound_conditional (n mv : Nat) (mu : ℝ)
+    (H : MissingLemma_FibreBalancedBoundHyp n mv mu) :
+    ∃ c : ℝ, 0 < c ∧ c * Real.sqrt (mv : ℝ) ≤ mu * Real.sqrt (n : ℝ) :=
+  H.bound_exists
+
+/-! Profile-state enumeration (paper §2): the sufficient
+statistic of a shared assignment for the gates reading it is
+its profile (the vector of subset sums over gate read-sets).
+Profile count ranges from `s+1` (whole-block reads, dial_05
+summary states) to `2^s` (singleton/generic reads, naive
+enumeration recovered). The estimator below is the profile
+form of §10/§11, guarded by the profile-state budget;
+milestone-only. -/
+
+/-- Profile-state separation shape (loop_06, milestone-only). -/
+def SepAccMajProfile (Lang : Type) (memNEXP : Lang → Prop)
+    (memAccMajProfile : Lang → Prop) : Prop :=
+  ¬ ∀ L : Lang, memNEXP L → memAccMajProfile L
+
+/-- Profile-state estimator bundle (named, NOT inhabited in
+Lean): accuracy only under the `boundedProfile` guard
+(profile-state count within the savings budget). -/
+structure AccMajProfileEstimatorHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (profileStates : ∀ d, CircD d → Nat)
+    (boundedProfile : ∀ d, CircD d → Prop) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate_profile : ∀ (d c : Nat) (C : CircD d), boundedProfile d C →
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection: profile-state accuracy. -/
+theorem accMajProfileEstimator_accurate_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {profileStates : ∀ d, CircD d → Nat}
+    {boundedProfile : ∀ d, CircD d → Prop}
+    (H : AccMajProfileEstimatorHyp CircD inputLen size acceptProb
+      profileStates boundedProfile)
+    (d c : Nat) (C : CircD d) (hb : boundedProfile d C)
+    (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate_profile d c C hb hC
+
+/-- A profile-state estimator restricts to the shared-bounded
+bundle of §10 under `boundedShared ⇒ boundedProfile`.
+DISCHARGED construction. -/
+def accMajSharedEstimator_of_profile {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {sharedVars : ∀ d, CircD d → Nat}
+    {boundedShared boundedProfile : ∀ d, CircD d → Prop}
+    {profileStates : ∀ d, CircD d → Nat}
+    (himp : ∀ d (C : CircD d), boundedShared d C → boundedProfile d C)
+    (H : AccMajProfileEstimatorHyp CircD inputLen size acceptProb
+      profileStates boundedProfile) :
+    AccMajSharedEstimatorHyp CircD inputLen size acceptProb
+      sharedVars boundedShared :=
+  ⟨H.estimate, H.err, H.runtime, H.fast, H.err_tendsto_zero,
+    fun d c C hb hC => H.accurate_profile d c C (himp d C hb) hC⟩
+
+/-- Profile-state transfer field (named, not inhabited). -/
+structure AccMajProfileSepTransferHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (profileStates : ∀ d, CircD d → Nat)
+    (boundedProfile : ∀ d, CircD d → Prop)
+    (Lang : Type) (memNEXP memAccMajProfile : Lang → Prop) where
+  transfer : AccMajProfileEstimatorHyp CircD inputLen size acceptProb
+      profileStates boundedProfile →
+    SepAccMajProfile Lang memNEXP memAccMajProfile
+
+/-- Hierarchy step at the profile-state class (named). -/
+structure HierarchyStepAccMajProfileHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (profileStates : ∀ d, CircD d → Nat)
+    (boundedProfile : ∀ d, CircD d → Prop)
+    (Lang : Type) (memNEXP memAccMajProfile : Lang → Prop) where
+  step : (∀ L : Lang, memNEXP L → memAccMajProfile L) →
+    AccMajProfileEstimatorHyp CircD inputLen size acceptProb
+      profileStates boundedProfile → False
+
+/-- T4 implies profile-state transfer (replay). -/
+theorem transfer_of_hierarchyStep_AccMajProfile {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {profileStates : ∀ d, CircD d → Nat}
+    {boundedProfile : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMajProfile : Lang → Prop}
+    (H : HierarchyStepAccMajProfileHyp CircD inputLen size acceptProb
+      profileStates boundedProfile Lang memNEXP memAccMajProfile) :
+    AccMajProfileSepTransferHyp CircD inputLen size acceptProb
+      profileStates boundedProfile Lang memNEXP memAccMajProfile :=
+  ⟨fun hd hall => H.step hall hd⟩
+
+/-- Profile-state transfer implies T4 (replay). -/
+theorem hierarchyStep_of_transfer_AccMajProfile {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {profileStates : ∀ d, CircD d → Nat}
+    {boundedProfile : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMajProfile : Lang → Prop}
+    (H : AccMajProfileSepTransferHyp CircD inputLen size acceptProb
+      profileStates boundedProfile Lang memNEXP memAccMajProfile) :
+    HierarchyStepAccMajProfileHyp CircD inputLen size acceptProb
+      profileStates boundedProfile Lang memNEXP memAccMajProfile :=
+  ⟨fun hall hd => H.transfer hd hall⟩
+
+/-- Exactness at the profile-state class (replay). -/
+theorem transfer_iff_hierarchyStep_AccMajProfile {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {profileStates : ∀ d, CircD d → Nat}
+    {boundedProfile : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMajProfile : Lang → Prop} :
+    Nonempty (AccMajProfileSepTransferHyp CircD inputLen size acceptProb
+        profileStates boundedProfile Lang memNEXP memAccMajProfile) ↔
+      Nonempty (HierarchyStepAccMajProfileHyp CircD inputLen size acceptProb
+        profileStates boundedProfile Lang memNEXP memAccMajProfile) :=
+  ⟨fun ⟨H⟩ => ⟨hierarchyStep_of_transfer_AccMajProfile H⟩,
+   fun ⟨H⟩ => ⟨transfer_of_hierarchyStep_AccMajProfile H⟩⟩
+
+/-- CONDITIONAL derivation at the profile-state class:
+estimator plus named transfer give `SepAccMajProfile`
+(milestone-only). -/
+theorem sepAccMajProfile_of_estimator {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {profileStates : ∀ d, CircD d → Nat}
+    {boundedProfile : ∀ d, CircD d → Prop}
+    {Lang : Type} {memNEXP memAccMajProfile : Lang → Prop}
+    (htransfer : AccMajProfileSepTransferHyp CircD inputLen size acceptProb
+      profileStates boundedProfile Lang memNEXP memAccMajProfile)
+    (hest : AccMajProfileEstimatorHyp CircD inputLen size acceptProb
+      profileStates boundedProfile) :
+    SepAccMajProfile Lang memNEXP memAccMajProfile :=
+  htransfer.transfer hest
+
+/-- Profile-state pin bundle (replay of §8–§11 shape). -/
+structure AccMajProfilePinHypV3 (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (profileStates : ∀ d, CircD d → Nat)
+    (boundedProfile : ∀ d, CircD d → Prop)
+    (slotOk thrOk fpOk : Prop) where
+  bump : LockstepBumpHyp slotOk thrOk fpOk
+  estimator : AccMajProfileEstimatorHyp CircD inputLen size acceptProb
+    profileStates boundedProfile
+
+/-- **PROFILE-STATE FINAL INSTANCE (conditional,
+milestone-only).** Five-conjunct mirror; verdict conjuncts
+named as before. Not TC0, not general ACC0[MAJ]. -/
+theorem accMajProfile_prog_instance_final {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {profileStates : ∀ d, CircD d → Nat}
+    {boundedProfile : ∀ d, CircD d → Prop}
+    {LangT : Type} {memNEXPT memAccMajProfileT : LangT → Prop}
+    {slotOk thrOk fpOk : Prop}
+    {SizeEmpty StepsEmpty ConsumedForced TmPoly : Prop}
+    (htierC : AccMajProfilePinHypV3 CircD inputLen size acceptProb
+      profileStates boundedProfile slotOk thrOk fpOk)
+    (htransfer : AccMajProfileSepTransferHyp CircD inputLen size acceptProb
+      profileStates boundedProfile LangT memNEXPT memAccMajProfileT)
+    (hsize : SizeEmpty) (hsteps : StepsEmpty)
+    (hconsumed : ConsumedForced) (htm : TmPoly) :
+    SizeEmpty ∧ StepsEmpty ∧ ConsumedForced ∧
+      SepAccMajProfile LangT memNEXPT memAccMajProfileT ∧ TmPoly :=
+  ⟨hsize, hsteps, hconsumed,
+    sepAccMajProfile_of_estimator htransfer htierC.estimator, htm⟩
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -1498,5 +1699,11 @@ theorem accMajSummary_prog_instance_final {CircD : Nat → Type}
 #print axioms transfer_iff_hierarchyStep_AccMajSummary
 #print axioms sepAccMajSummary_of_estimator
 #print axioms accMajSummary_prog_instance_final
+#print axioms fibreBalancedBound_conditional
+#print axioms accMajProfileEstimator_accurate_conditional
+#print axioms accMajSharedEstimator_of_profile
+#print axioms transfer_iff_hierarchyStep_AccMajProfile
+#print axioms sepAccMajProfile_of_estimator
+#print axioms accMajProfile_prog_instance_final
 
 end SettlementDialShadow
