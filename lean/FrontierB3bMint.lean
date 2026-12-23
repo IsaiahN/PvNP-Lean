@@ -985,6 +985,220 @@ noncomputable def capp12OfMintHyp_only (H : MintHyp) :
     CappThrThr12Hyp :=
   capp12OfMint H claim611Hyp_proved
 
+/-! ## Stage 3 discharge attack (mint_02 stage C): MintHyp fields
+
+Dependency order: `Claim611Hyp` is discharged (Stage B). For
+`MintHyp`, fields split as follows (recorded in
+`papers/loop_frontierb3b_mint_02.md`):
+- `part`, `partCardBound`, `boundB`, `errBad`, `runtime`:
+  data choices, discharged trivially for any chosen values.
+- `strongPart`, `errBad_tendsto`, `errBad_nonneg`: provable
+  for degenerate choices (e.g. `part = ∅`, `errBad = 0`).
+- `bad_bound`: DISCHARGED for the degenerate partition
+  `I = ∅` (`bad_bound_degenerate` below: every column is a
+  singleton, every gate is constant on it, no bad specs).
+  For every `I` with an element `a ∈ I`, `bad_bound` at any
+  bound function `B n` is FALSE over all `XorThrThr2` circuits
+  (`exists_not_goodColumn_of_mem`: `B+1` copies of the
+  coordinate gate `x_a` are non-constant on every column), so
+  at faithful partition sizes the field genuinely needs the
+  paper's size gate (Thm 4.5 / collection size
+  `O(n^{2.5-ε})`, research_tcb_01 W2), which the minimal
+  datatype does not model. The degenerate discharge is
+  labelled as such; it is not the paper's partition.
+- `exponent_saving`: still NAMED. The discharged estimator
+  (`estimateColumn` enumeration inside `avgEstimate`) has no
+  runtime saving. The exact missing construction is
+  `MissingLemma_PerColumnFastEstimate` below (Thm 5.2
+  multi-output polynomials of degree `n^{1-ε/6}` with
+  randomized agreement `1hotSUM(C(x)) = P_{r,a(z,r)}(C(x))`
+  w.h.p. on good columns; Lemma 5.3 evaluation step at
+  `O(2^{n-n^{ε/50}})`; Claim 6.1.1 hypothesis exponents
+  `ε/100 → ε/200` — none of these exponents is modelled in
+  the parameterized statement). -/
+
+/-- DISCHARGED: no gate is non-constant on a singleton-shape
+column `Column(∅) z` (any two of its elements are equal). -/
+theorem gateConstOnEmptyColumn {n : Nat} (g : ThrGate n)
+    (z : Fin n → Bool) :
+    ¬ GateNonConstOnColumn g (Column n ∅ z) := by
+  rintro ⟨x, hx, y, hy, hxy⟩
+  apply hxy
+  rw [mem_column] at hx hy
+  have hxy' : x = y := funext fun i =>
+    (hx i (Finset.notMem_empty i)).trans
+      (hy i (Finset.notMem_empty i)).symm
+  rw [hxy']
+
+theorem nonConstHiddenCount_empty {n h : Nat}
+    (C : ThrThr2 n h) (z : Fin n → Bool) :
+    nonConstHiddenCount C ∅ z = 0 := by
+  unfold nonConstHiddenCount
+  rw [Finset.filter_false_of_mem
+    (fun j _ => gateConstOnEmptyColumn (C.hidden j) z),
+    Finset.card_empty]
+
+/-- DISCHARGED: at the degenerate partition `I = ∅`, every
+column is good at every bound `B`. -/
+theorem goodColumn_empty {n h : Nat} (C : XorThrThr2 n h)
+    (z : Fin n → Bool) (B : Nat) : GoodColumn C ∅ z B := by
+  show nonConstCount C ∅ z ≤ B
+  unfold nonConstCount
+  rw [nonConstHiddenCount_empty, nonConstHiddenCount_empty]
+  simp
+
+theorem badSpecs_empty_card {n h : Nat} (C : XorThrThr2 n h)
+    (B : Nat) : (badSpecs C ∅ B).card = 0 := by
+  have hempty : Finset.univ.filter
+      (fun w => ¬ GoodSpec C ∅ B w) = ∅ :=
+    Finset.filter_false_of_mem
+      (fun w _ hw => hw (goodColumn_empty C (extendSpec w) B))
+  unfold badSpecs
+  rw [hempty]
+  rfl
+
+/-- DISCHARGED (degenerate instance of `MintHyp.bad_bound`):
+at `I = ∅` there are no bad specs, so the bad-spec bound
+holds with `errBad = 0`. Labelled degenerate: `I = ∅` is not
+the paper's `n^{ε/10}`-sized partition. -/
+theorem bad_bound_degenerate {n h : Nat} (C : XorThrThr2 n h)
+    (B : Nat) :
+    ((badSpecs C ∅ B).card : ℝ) *
+        (2 : ℝ) ^ ((∅ : Finset (Fin n)).card) /
+          (2 : ℝ) ^ n ≤ 0 := by
+  rw [badSpecs_empty_card]
+  simp
+
+/-- Coordinate gate `x ↦ x a` (used for the counterexample). -/
+def coordGate {n : Nat} (a : Fin n) : ThrGate n :=
+  ⟨fun i => if i = a then (1 : Int) else 0, 1⟩
+
+/-- Constant-false gate. -/
+def constFalseGate (n : Nat) : ThrGate n :=
+  ⟨fun _ => 0, 1⟩
+
+theorem eval_coordGate {n : Nat} (a : Fin n) (x : Fin n → Bool) :
+    (coordGate a).eval x = x a := by
+  show decide ((1 : Int) ≤ ∑ i, (if i = a then (1 : Int) else 0) *
+    (if x i then (1 : Int) else 0)) = x a
+  rw [Finset.sum_eq_single a]
+  · cases hx : x a <;> simp [hx]
+  · intro i _ hia
+    simp [hia]
+  · simp
+
+theorem eval_constFalseGate {n : Nat} (x : Fin n → Bool) :
+    (constFalseGate n).eval x = false := by
+  show decide ((1 : Int) ≤ ∑ i, (0 : Int) *
+    (if x i then (1 : Int) else 0)) = false
+  simp
+
+/-- DISCHARGED: the coordinate gate at `a ∈ I` is non-constant
+on every `I`-column (flip coordinate `a` inside the column). -/
+theorem gateNonConst_coordGate {n : Nat} {I : Finset (Fin n)}
+    {a : Fin n} (ha : a ∈ I) (z : Fin n → Bool) :
+    GateNonConstOnColumn (coordGate a) (Column n I z) := by
+  refine ⟨Function.update z a false, ?_,
+    Function.update z a true, ?_, ?_⟩
+  · rw [mem_column]
+    intro i hi
+    have hne : i ≠ a := by
+      rintro rfl
+      exact hi ha
+    simp [Function.update_apply, hne]
+  · rw [mem_column]
+    intro i hi
+    have hne : i ≠ a := by
+      rintro rfl
+      exact hi ha
+    simp [Function.update_apply, hne]
+  · simp [eval_coordGate, Function.update_apply]
+
+theorem not_gateNonConst_constFalse {n : Nat}
+    (S : Finset (Fin n → Bool)) :
+    ¬ GateNonConstOnColumn (constFalseGate n) S := by
+  rintro ⟨x, -, y, -, hxy⟩
+  exact hxy (by simp [eval_constFalseGate])
+
+/-- Left counterexample circuit: `k` copies of the coordinate
+gate `x_a` as hidden gates. -/
+def badLeft {n : Nat} (a : Fin n) (k : Nat) : ThrThr2 n k :=
+  { hidden := fun _ => coordGate a, outW := fun _ => 1, outT := 1 }
+
+/-- Right counterexample circuit: constant-false hidden gates. -/
+def badRight (n k : Nat) : ThrThr2 n k :=
+  { hidden := fun _ => constFalseGate n, outW := fun _ => 1,
+    outT := 1 }
+
+theorem nonConstHiddenCount_badLeft {n : Nat}
+    {I : Finset (Fin n)} {a : Fin n} (ha : a ∈ I) (k : Nat)
+    (z : Fin n → Bool) :
+    nonConstHiddenCount (badLeft a k) I z = k := by
+  unfold nonConstHiddenCount badLeft
+  rw [Finset.filter_true_of_mem (fun j _ =>
+    gateNonConst_coordGate ha z)]
+  simp
+
+theorem nonConstHiddenCount_badRight {n : Nat}
+    (I : Finset (Fin n)) (k : Nat) (z : Fin n → Bool) :
+    nonConstHiddenCount (badRight n k) I z = 0 := by
+  unfold nonConstHiddenCount badRight
+  rw [Finset.filter_false_of_mem
+    (fun j _ => not_gateNonConst_constFalse _),
+    Finset.card_empty]
+
+/-- DISCHARGED (impossibility at faithful partitions):
+whenever `a ∈ I`, for every bound `B` there is a circuit
+(`B+1` copies of `x_a`) with NO good column at bound `B`.
+Hence `MintHyp.bad_bound` with error tending to `0` cannot
+hold over all circuits at any `|I| ≥ 1` partition choice;
+the paper's size restriction is load-bearing and is not
+modelled by the minimal datatype. -/
+theorem exists_not_goodColumn_of_mem {n : Nat}
+    {I : Finset (Fin n)} {a : Fin n} (ha : a ∈ I) (B : Nat) :
+    ∃ C : XorThrThr2 n (B + 1), ∀ z, ¬ GoodColumn C I z B := by
+  refine ⟨⟨badLeft a (B + 1), badRight n (B + 1)⟩, ?_⟩
+  intro z hgood
+  have hcnt : nonConstCount
+      ⟨badLeft a (B + 1), badRight n (B + 1)⟩ I z = B + 1 := by
+    show nonConstHiddenCount (badLeft a (B + 1)) I z +
+      nonConstHiddenCount (badRight n (B + 1)) I z = B + 1
+    rw [nonConstHiddenCount_badLeft ha,
+      nonConstHiddenCount_badRight]
+  have hle : nonConstCount
+      ⟨badLeft a (B + 1), badRight n (B + 1)⟩ I z ≤ B := hgood
+  rw [hcnt] at hle
+  omega
+
+/-- MISSING CONSTRUCTION (named Prop statement, NOT proved,
+no instance claimed) — the exact step `exponent_saving`
+needs: a per-column estimator accurate on good columns whose
+runtime has the Thm 1.2 saving shape. Fragment basis:
+Thm 5.2 (multi-output polynomials of degree `n^{1-ε/6}` with
+`1hotSUM(C(x)) = P_{r,a(z,r)}(C(x))` with probability
+`≥ 1 - 2^{-n^{ε/500}}` on good columns), Lemma 5.3
+(evaluation at `O(2^{n-n^{ε/50}})`), Claim 6.1.1 hypothesis
+(`O(2^{n-n^{ε/100}})` per column, error `1/n^{ω(1)}`).
+Formalizing the randomized multi-output polynomial
+evaluation (including the choice `a(z,r)`) is part of this
+missing construction; exponents are parameterized in the
+`ε < δ` shape of `exponent_saving`, not modelled exactly.
+Our discharged `estimateColumn` does NOT satisfy the runtime
+clause (it enumerates the column). -/
+def MissingLemma_PerColumnFastEstimate : Prop :=
+  ∃ (estCol : ∀ {n h : Nat}, XorThrThr2 n h →
+      (I : Finset (Fin n)) → Spec I → ℝ)
+    (colErr : Nat → ℝ) (colRuntime : Nat → Nat),
+    Tendsto colErr atTop (nhds 0) ∧
+    (∀ {n h : Nat} (C : XorThrThr2 n h) (I : Finset (Fin n))
+      (B : Nat) (w : Spec I), GoodSpec C I B w →
+      |estCol C I w - columnAcceptProb C I (extendSpec w)| ≤
+        colErr n) ∧
+    ∀ ε : ℝ, 0 < ε → ε < 1 →
+      ∃ (δ c₀ : ℝ) (M : Nat), ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+        ∀ n, (colRuntime n : ℝ) ≤
+          M * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -1005,5 +1219,8 @@ noncomputable def capp12OfMintHyp_only (H : MintHyp) :
 #print axioms spec_sum_identity_proved
 #print axioms claim611Hyp_proved
 #print axioms capp12OfMintHyp_only
+#print axioms goodColumn_empty
+#print axioms bad_bound_degenerate
+#print axioms exists_not_goodColumn_of_mem
 
 end FrontierB3bMint
