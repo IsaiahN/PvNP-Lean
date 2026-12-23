@@ -3544,6 +3544,119 @@ theorem iefCandidate_conditional {Lang : Type}
     ¬ ∀ L : Lang, memHash L → memFPPoly L :=
   H.transfer hlb hder
 
+/-! ## 31. loop_25: sensitivity/degree closure bounds and the
+rank-to-size transfer field
+
+Closure bounds (DISCHARGED): for `f : (Fin n → Bool) → Bool`,
+sensitivity at any input, Fourier degree (max support size with
+nonzero Walsh coefficient, integer-valued), and any family of
+pairwise disjoint sensitive blocks are all `≤ n` — so size
+lower bounds through sens/bs/deg alone are `≤ n` (poly), never
+superpolynomial. The size-from-degree inequality is carried as
+the named field below; even granting it, the cap applies. -/
+
+/-- Flip coordinate `i` of `x`. -/
+def flipAt {n : Nat} (x : Fin n → Bool) (i : Fin n) : Fin n → Bool :=
+  Function.update x i (!(x i))
+
+/-- Sensitivity of `f` at `x`: number of flippable coordinates. -/
+def sensAt {n : Nat} (f : (Fin n → Bool) → Bool) (x : Fin n → Bool) : Nat :=
+  (Finset.univ.filter (fun i => f (flipAt x i) ≠ f x)).card
+
+/-- Sensitivity is at most `n` (DISCHARGED: filter card ≤ univ). -/
+theorem sensAt_le {n : Nat} (f : (Fin n → Bool) → Bool) (x : Fin n → Bool) :
+    sensAt f x ≤ n := by
+  unfold sensAt
+  calc (Finset.univ.filter (fun i => f (flipAt x i) ≠ f x)).card
+      ≤ Finset.univ.card := Finset.card_filter_le _ _
+    _ = n := by simp
+
+/-- Flip every coordinate in block `B`. -/
+def flipBlock {n : Nat} (x : Fin n → Bool) (B : Finset (Fin n)) :
+    Fin n → Bool :=
+  fun i => if i ∈ B then !(x i) else x i
+
+/-- Any family of pairwise disjoint sensitive blocks has at
+most `n` members (DISCHARGED: choose one coordinate per block,
+injective by disjointness). -/
+theorem blockFamily_card_le {n : Nat} {f : (Fin n → Bool) → Bool}
+    {x : Fin n → Bool} (Fam : Finset (Finset (Fin n)))
+    (hsens : ∀ B ∈ Fam, f (flipBlock x B) ≠ f x)
+    (hdisj : ∀ B ∈ Fam, ∀ B' ∈ Fam, B ≠ B' → Disjoint B B') :
+    Fam.card ≤ n := by
+  have hex : ∀ B ∈ Fam, ∃ i, i ∈ B := by
+    intro B hB
+    by_contra hcon
+    push_neg at hcon
+    have hBempty : B = ∅ := Finset.eq_empty_iff_forall_notMem.mpr hcon
+    apply hsens B hB
+    rw [hBempty]
+    congr 1
+  have hex' : ∀ B : {B // B ∈ Fam}, ∃ i, i ∈ B.1 := fun B => hex B.1 B.2
+  choose ch hch using hex'
+  have hcard : Fam.attach.card ≤ (Finset.univ : Finset (Fin n)).card := by
+    apply Finset.card_le_card_of_injOn (f := ch)
+    · intro B _
+      exact Finset.mem_univ _
+    · intro B₁ _ B₂ _ hEq
+      apply Subtype.ext
+      by_contra hne
+      have hmem1 : ch B₁ ∈ B₁.1 := hch B₁
+      have hmem2 : ch B₁ ∈ B₂.1 := by rw [hEq]; exact hch B₂
+      exact (Finset.disjoint_left.mp (hdisj B₁.1 B₁.2 B₂.1 B₂.2 hne)) hmem1 hmem2
+  rw [Finset.card_attach] at hcard
+  simpa using hcard
+
+/-- Integer Walsh coefficient of `f` at set `S`. -/
+def walshCoeff {n : Nat} (f : (Fin n → Bool) → ℤ) (S : Finset (Fin n)) : ℤ :=
+  ∑ x : Fin n → Bool, f x * (∏ i ∈ S, if x i then -1 else 1)
+
+/-- Fourier degree: max |S| with nonzero Walsh coefficient. -/
+def fourierDeg {n : Nat} (f : (Fin n → Bool) → ℤ) : Nat :=
+  (Finset.univ.filter (fun S : Finset (Fin n) => walshCoeff f S ≠ 0)).sup
+    Finset.card
+
+/-- Fourier degree is at most `n` (DISCHARGED: every
+support has card ≤ n). Together with `sensAt_le` and
+`blockFamily_card_le`, every sens/bs/deg-based size bound
+is `≤ n` — superpolynomial size lower bounds cannot come
+from these measures alone (paper §1). -/
+theorem fourierDeg_le {n : Nat} (f : (Fin n → Bool) → ℤ) :
+    fourierDeg f ≤ n := by
+  unfold fourierDeg
+  apply Finset.sup_le
+  intro S _
+  calc S.card ≤ (Finset.univ : Finset (Fin n)).card :=
+        Finset.card_le_univ S
+    _ = n := by simp
+
+/-- Sensitivity-to-size field (named): the size≥degree
+inequality as a field (even granting it, `fourierDeg_le`
+caps the conclusion at `n`). -/
+structure MissingLemma_SensToSizeHyp (sizeOf : ∀ n, ((Fin n → Bool) → ℤ) → Nat) where
+  size_ge_deg : ∀ (n : Nat) (f : (Fin n → Bool) → ℤ),
+    fourierDeg f ≤ sizeOf n f
+
+/-- CONDITIONAL projection: degree/size inequality field. -/
+theorem sensToSize_conditional {sizeOf : ∀ n, ((Fin n → Bool) → ℤ) → Nat}
+    (H : MissingLemma_SensToSizeHyp sizeOf) (n : Nat)
+    (f : (Fin n → Bool) → ℤ) :
+    fourierDeg f ≤ sizeOf n f :=
+  H.size_ge_deg n f
+
+/-- Rank-to-size transfer field (named, REFUTED in the paper
+by the DISJ family: deterministic communication `Θ(n)` with
+circuit size `O(n)`, so no superpolynomial `g` in
+`size ≥ g(D(f))` form exists). -/
+structure MissingLemma_RankToSizeHyp (D sizeOf : Nat → Nat) where
+  size_ge : ∀ n : Nat, 2 ^ (D n) ≤ sizeOf n
+
+/-- CONDITIONAL projection of the rank-to-size field. -/
+theorem rankToSize_conditional {D sizeOf : Nat → Nat}
+    (H : MissingLemma_RankToSizeHyp D sizeOf) (n : Nat) :
+    2 ^ (D n) ≤ sizeOf n :=
+  H.size_ge n
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -3666,6 +3779,11 @@ theorem iefCandidate_conditional {Lang : Type}
 #print axioms encodeOCode_injective
 #print axioms card_codes_encode_le
 #print axioms tm2ReverseOverhead_conditional
+#print axioms sensAt_le
+#print axioms blockFamily_card_le
+#print axioms fourierDeg_le
+#print axioms sensToSize_conditional
+#print axioms rankToSize_conditional
 #print axioms easyWitness_accurate_conditional
 #print axioms easyWitnessGeneral_conditional
 #print axioms prgTc0Estimator_of_wireTrunc
