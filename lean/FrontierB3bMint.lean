@@ -5111,5 +5111,9 @@ theorem capp12_gated_of_eoOf_mint08 (Hd : MintHypD)
 #print axioms transform_v2_of_boundedWidth
 #print axioms transformOpCount_of_boundedWidth
 #print axioms capp12_gated_of_boundedWidth
+#print axioms tendsto_errBadFiber_of_sq
+#print axioms badSpecs_fraction_le_errBadFiber
+#print axioms mons_card_le_of_boundedWidth
+#print axioms symbolicOpCount_sub_le_of_boundedWidth
 
 end FrontierB3bMint
