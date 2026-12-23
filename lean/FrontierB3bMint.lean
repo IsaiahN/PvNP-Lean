@@ -5898,4 +5898,364 @@ theorem almanWilliamsSpecOnly_iff (ε : ℝ) :
 #print axioms thm45AvgCoverageBounded_of_unbounded
 #print axioms specOnlyChoice_val_lt
 #print axioms almanWilliamsSpecOnly_iff
+
+/-! ## Stage 64 (mint_23): mint_22's Alman-Williams engine REFUTED
+
+mint_22 REDUCED the paper-strength Thm 5.2 to `MissingLemma_AlmanWilliamsLowDegList`
+(spec-only `achoice`). mint_24 (643ad8e9) re-typed that engine as
+`MissingLemma_AlmanWilliamsLowDegListSpecOnly` and PROVED `almanWilliamsSpecOnly_iff`
+(definitional equality). This stage shows the engine is FALSE, so BOTH named fields
+are uninhabited for `0 < ε < 1`, and the paper-strength reduction
+`thm52SpecOnly_of_almanWilliams` is vacuous.
+
+Reason: the engine's target is `(transform C).poly i` = `indicatorPoly (outPredL C)`,
+the circuit's THRESHOLD OUTPUT, whose value on a good column is an arbitrary function
+of the (≤ B) non-constant gates. The refuter is the AND circuit (`n` coordinate gates
+per side, output AND of all `n`); on the full column its target bit `0` is the AND of
+`n` one-hot variables, of exact degree `n` (`andTarget_eval`, `outPredL_andCircuit`).
+A degree-`D` monomial-list gate with `D ≤ n^{1-ε/6} < n` cannot match it on the whole
+column: `poly_sum_zero` shows the full-cube sum of a low-degree monomial vanishes
+(`mono_sum_zero`, the `x ↦ update x j0 (!x j0)` involution with `Finset.sum_ninvolution`),
+while the AND target sums to `1` (`andTarget_sum`). So the r-filter is empty
+(`filter_false_of_mem`), the fraction is `0`, and `1 - errProb n ≤ 0` forces
+`errProb n ≥ 1` eventually — contradicting `errProb → 0`.
+
+The paper's ACTUAL engine is the Alman-Williams 2015 low-degree list approximation of
+`1hotSUM` itself (slides: "1hotSUM of m bits can be approximated by degree-Õ(√m)
+polynomials over F₂", pointwise, list size `n^{10 log n}`), NOT of the transform's
+threshold output. That engine is re-named `MissingLemma_AlmanWilliams1hotSUM` (NAMED,
+not proved). -/
+
+section AlmanWilliams
+
+def dup {n : Nat} (x : Fin n → Bool) : Fin n ⊕ Fin n → Bool := Sum.elim x x
+
+@[simp] theorem dup_inl {n : Nat} (x : Fin n → Bool) (j : Fin n) :
+    dup x (Sum.inl j) = x j := rfl
+
+@[simp] theorem dup_inr {n : Nat} (x : Fin n → Bool) (j : Fin n) :
+    dup x (Sum.inr j) = x j := rfl
+
+def coordOf {n : Nat} (p : (Fin n ⊕ Fin n) × Fin 2) : Fin n := p.1.elim id id
+
+theorem dup_apply_coordOf {n : Nat} (x : Fin n → Bool)
+    (p : (Fin n ⊕ Fin n) × Fin 2) : dup x p.1 = x (coordOf p) := by
+  rcases p with ⟨k, c⟩
+  rcases k with j | j <;> rfl
+
+theorem oneHotVec_dup_congr {n : Nat} {x y : Fin n → Bool}
+    (p : (Fin n ⊕ Fin n) × Fin 2) (h : x (coordOf p) = y (coordOf p)) :
+    oneHotVec (dup x) p = oneHotVec (dup y) p := by
+  unfold oneHotVec
+  rw [dup_apply_coordOf, dup_apply_coordOf, h]
+
+theorem update_coordOf_eq {n : Nat} (j0 : Fin n) (x : Fin n → Bool)
+    (p : (Fin n ⊕ Fin n) × Fin 2) (hp : coordOf p ≠ j0) :
+    (Function.update x j0 (!x j0)) (coordOf p) = x (coordOf p) := by
+  rw [Function.update_apply, if_neg hp]
+
+theorem prod_flip_invariant {n : Nat} (s : Finset ((Fin n ⊕ Fin n) × Fin 2))
+    (j0 : Fin n) (hj0 : ∀ p ∈ s, coordOf p ≠ j0) (x : Fin n → Bool) :
+    (∏ p ∈ s, oneHotVec (dup (Function.update x j0 (!x j0))) p) =
+      (∏ p ∈ s, oneHotVec (dup x) p) := by
+  apply Finset.prod_congr rfl
+  intro p hp
+  exact oneHotVec_dup_congr p (update_coordOf_eq j0 x p (hj0 p hp))
+
+theorem flip_ne {n : Nat} (j0 : Fin n) (x : Fin n → Bool) :
+    Function.update x j0 (!x j0) ≠ x := by
+  intro h
+  have := congrFun h j0
+  rw [Function.update_apply, if_pos rfl] at this
+  revert this; cases x j0 <;> simp
+
+theorem flip_involutive {n : Nat} (j0 : Fin n) (x : Fin n → Bool) :
+    Function.update (Function.update x j0 (!x j0)) j0
+      (!(Function.update x j0 (!x j0)) j0) = x := by
+  funext i
+  by_cases hi : i = j0
+  · subst hi
+    rw [Function.update_apply, if_pos rfl, Function.update_apply, if_pos rfl]
+    cases x i <;> rfl
+  · rw [Function.update_apply, if_neg hi, Function.update_apply, if_neg hi]
+
+/-- DISCHARGED: for a monomial `s` of fewer than `n` one-hot variables, the
+full-cube sum `∑_x ∏_{p∈s} oneHotVec (dup x) p` vanishes — some coordinate `j0`
+is absent from `s`, and the involution `x ↦ update x j0 (!x j0)` fixes the summand
+while moving every point (`Finset.sum_ninvolution`). -/
+theorem mono_sum_zero {n : Nat} (s : Finset ((Fin n ⊕ Fin n) × Fin 2))
+    (hs : s.card < n) :
+    (∑ x : Fin n → Bool, ∏ p ∈ s, oneHotVec (dup x) p) = 0 := by
+  have hcard : (s.image coordOf).card ≤ s.card := Finset.card_image_le
+  have hne : s.image coordOf ≠ (Finset.univ : Finset (Fin n)) := by
+    intro h
+    have : (s.image coordOf).card = n := by
+      rw [h, Finset.card_univ, Fintype.card_fin]
+    omega
+  have hstrict : s.image coordOf ⊂ (Finset.univ : Finset (Fin n)) :=
+    Finset.ssubset_iff_subset_ne.mpr ⟨Finset.subset_univ _, hne⟩
+  obtain ⟨j0, _, hj0mem⟩ := Finset.exists_of_ssubset hstrict
+  have hj0 : ∀ p ∈ s, coordOf p ≠ j0 := by
+    intro p hp h
+    exact hj0mem (h ▸ Finset.mem_image_of_mem coordOf hp)
+  refine Finset.sum_ninvolution (s := (Finset.univ : Finset (Fin n → Bool)))
+    (f := fun x => ∏ p ∈ s, oneHotVec (dup x) p)
+    (g := fun x => Function.update x j0 (!x j0)) ?_ ?_ ?_ ?_
+  · intro a
+    rw [prod_flip_invariant s j0 hj0 a]
+    exact CharTwo.add_self_eq_zero _
+  · intro a _ hga
+    exact flip_ne j0 a hga
+  · intro a
+    exact Finset.mem_univ _
+  · intro a
+    exact flip_involutive j0 a
+
+/-- DISCHARGED: any monomial-list gate of degree `< n` sums to `0` over the full
+cube of `dup`-one-hot inputs. -/
+theorem poly_sum_zero {n : Nat} (G : PolyF2Gate ((Fin n ⊕ Fin n) × Fin 2))
+    {D : Nat} (hdeg : G.DegreeBound D) (hD : D < n) :
+    (∑ x : Fin n → Bool, G.eval (oneHotVec (dup x))) = 0 := by
+  unfold PolyF2Gate.eval
+  rw [Finset.sum_comm]
+  exact Finset.sum_eq_zero (fun s hs =>
+    mono_sum_zero s ((hdeg s hs).trans_lt hD))
+
+def andCoordGate {n : Nat} (j : Fin n) : ThrGate n :=
+  ⟨fun i => if i = j then 1 else 0, 1⟩
+
+/-- The refuter circuit: `n` coordinate gates per side, output AND of all `n`
+(weights `1`, threshold `n`). -/
+def andCircuit (n : Nat) : XorThrThr2 n n where
+  left := ⟨fun j => andCoordGate j, fun _ => 1, (n : Int)⟩
+  right := ⟨fun j => andCoordGate j, fun _ => 1, (n : Int)⟩
+
+theorem coordGate_eval {n : Nat} (j : Fin n) (x : Fin n → Bool) :
+    (andCoordGate j).eval x = x j := by
+  unfold andCoordGate ThrGate.eval
+  have hsum : (∑ i : Fin n,
+      (if i = j then (1 : Int) else 0) * (if x i then (1 : Int) else 0))
+      = (if x j then (1 : Int) else 0) := by
+    simp only [ite_mul, zero_mul, one_mul]
+    rw [Finset.sum_ite_eq']
+    simp
+  rw [hsum]
+  cases x j <;> simp
+
+theorem hiddenBits_andCircuit {n : Nat} (x : Fin n → Bool) :
+    (transform (andCircuit n)).hiddenBits x = dup x := by
+  funext k
+  rcases k with j | j <;>
+    simp [TransformedCircuit.hiddenBits, transform, andCircuit, coordGate_eval]
+
+theorem sum_ite_eq_card_int {n : Nat} (x : Fin n → Bool) :
+    (∑ j : Fin n, (if x j then (1 : Int) else 0)) =
+      ((Finset.univ.filter (fun j => x j)).card : Int) := by
+  rw [Finset.card_filter, Nat.cast_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  by_cases h : x j <;> simp [h]
+
+theorem le_sum_ite_iff {n : Nat} (x : Fin n → Bool) :
+    ((n : Int) ≤ ∑ j : Fin n, (if x j then (1 : Int) else 0)) ↔
+      ∀ j, x j = true := by
+  rw [sum_ite_eq_card_int]
+  have hle : (Finset.univ.filter (fun j => x j)).card ≤ n := by
+    simpa [Finset.card_univ, Fintype.card_fin] using
+      (Finset.card_filter_le (s := (Finset.univ : Finset (Fin n)))
+        (p := fun j => x j))
+  constructor
+  · intro h
+    have h2 : (Finset.univ.filter (fun j => x j)).card = n := by
+      have hle' : ((Finset.univ.filter (fun j => x j)).card : Int) ≤ (n : Int) := by
+        exact_mod_cast hle
+      omega
+    have huniv : Finset.univ.filter (fun j => x j) = Finset.univ :=
+      Finset.eq_of_subset_of_card_le (Finset.filter_subset _ _)
+        (by rw [h2, Finset.card_univ, Fintype.card_fin])
+    intro j
+    have := Finset.eq_univ_iff_forall.mp huniv j
+    simpa using this
+  · intro h
+    have huniv : Finset.univ.filter (fun j => x j) = Finset.univ := by
+      ext j; simp [h j]
+    rw [huniv, Finset.card_univ, Fintype.card_fin]
+
+theorem outPredL_andCircuit {n : Nat} (x : Fin n → Bool) :
+    outPredL (andCircuit n) (dup x) ↔ ∀ j, x j = true := by
+  unfold outPredL andCircuit
+  simp only [dup_inl, one_mul]
+  exact le_sum_ite_iff x
+
+theorem andTarget_eval {n : Nat} (x : Fin n → Bool) :
+    ((transform (andCircuit n)).poly 0).eval (oneHotVec (dup x)) =
+      (if (∀ j, x j = true) then (1 : ZMod 2) else 0) := by
+  have hp : (transform (andCircuit n)).poly 0 = indicatorPoly (outPredL (andCircuit n)) := by
+    simp [transform]
+  rw [hp, eval_indicatorPoly_oneHot]
+  by_cases h : ∀ j, x j = true
+  · rw [if_pos ((outPredL_andCircuit x).mpr h), if_pos h]
+  · rw [if_neg (fun hp' => h ((outPredL_andCircuit x).mp hp')), if_neg h]
+
+theorem andTarget_sum {n : Nat} :
+    (∑ x : Fin n → Bool, (if (∀ j, x j = true) then (1 : ZMod 2) else 0)) = 1 := by
+  rw [sum_ite_eq_card_cast]
+  have hsingle : (Finset.univ.filter (fun x : Fin n → Bool => ∀ j, x j = true))
+      = {(fun _ => true : Fin n → Bool)} := by
+    ext x
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+    constructor
+    · intro h; funext j; exact h j
+    · intro h; rw [h]; intro j; rfl
+  rw [hsingle, Finset.card_singleton, Nat.cast_one]
+
+theorem eventually_two_mul_self_le_boundBSeq {ε : ℝ} (hε0 : 0 < ε) (hε2 : ε < 2) :
+    ∀ᶠ (n : Nat) in atTop, 2 * n ≤ boundBSeq ε n := by
+  have hexp : (0 : ℝ) < 1 - ε / 2 := by linarith
+  have hge := ((tendsto_rpow_atTop hexp).comp
+    tendsto_natCast_atTop_atTop).eventually_ge_atTop (2 : ℝ)
+  filter_upwards [hge, eventually_ge_atTop 1] with n hn2 hn1
+  unfold boundBSeq
+  apply Nat.le_floor
+  have hnR : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn1
+  have hgoal : (2 : ℝ) * (n : ℝ) ≤ (n : ℝ) ^ (2 - ε / 2) := by
+    rw [show (2 - ε / 2) = 1 + (1 - ε / 2) by ring, Real.rpow_add hnR, Real.rpow_one]
+    have h1 : (2 : ℝ) * (n : ℝ) ≤ (n : ℝ) ^ (1 - ε / 2) * (n : ℝ) :=
+      mul_le_mul_of_nonneg_right hn2 (le_of_lt hnR)
+    calc (2 : ℝ) * (n : ℝ) ≤ (n : ℝ) ^ (1 - ε / 2) * (n : ℝ) := h1
+      _ = (n : ℝ) * (n : ℝ) ^ (1 - ε / 2) := by ring
+  exact_mod_cast hgoal
+
+theorem eventually_two_mul_add_two_le_sizeBoundSeq {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) :
+    ∀ᶠ (n : Nat) in atTop, 2 * n + 2 ≤ sizeBoundSeq ε n := by
+  have hexp : (0 : ℝ) < 3 / 2 - ε := by linarith
+  have hge := ((tendsto_rpow_atTop hexp).comp
+    tendsto_natCast_atTop_atTop).eventually_ge_atTop (3 : ℝ)
+  filter_upwards [hge, eventually_ge_atTop 2] with n hn3 hn2
+  unfold sizeBoundSeq
+  have hnR : (0 : ℝ) < (n : ℝ) := by exact_mod_cast (by omega : 0 < n)
+  have hgoal : ((2 * n + 2 : Nat) : ℝ) ≤ (n : ℝ) ^ (5 / 2 - ε) := by
+    rw [show (5 / 2 - ε) = 1 + (3 / 2 - ε) by ring, Real.rpow_add hnR, Real.rpow_one]
+    have hcast : ((2 * n + 2 : Nat) : ℝ) ≤ 3 * (n : ℝ) := by
+      have : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn2
+      push_cast
+      linarith
+    have h3n : (3 : ℝ) * (n : ℝ) ≤ (n : ℝ) ^ (3 / 2 - ε) * (n : ℝ) :=
+      mul_le_mul_of_nonneg_right hn3 (le_of_lt hnR)
+    calc ((2 * n + 2 : Nat) : ℝ) ≤ 3 * (n : ℝ) := hcast
+      _ ≤ (n : ℝ) ^ (3 / 2 - ε) * (n : ℝ) := h3n
+      _ = (n : ℝ) * (n : ℝ) ^ (3 / 2 - ε) := by ring
+  have hceil := Nat.ceil_le_ceil hgoal
+  rwa [Nat.ceil_natCast] at hceil
+
+theorem eventually_rpow_lt_self {ε : ℝ} (hε0 : 0 < ε) :
+    ∀ᶠ (n : Nat) in atTop, (n : ℝ) ^ (1 - ε / 6) < (n : ℝ) := by
+  filter_upwards [eventually_ge_atTop 2] with n hn
+  have hnR : (1 : ℝ) < (n : ℝ) := by exact_mod_cast (by omega : 1 < n)
+  calc (n : ℝ) ^ (1 - ε / 6) < (n : ℝ) ^ (1 : ℝ) :=
+        Real.rpow_lt_rpow_of_exponent_lt hnR (by linarith)
+    _ = (n : ℝ) := Real.rpow_one _
+
+/-- REFUTED (mint_23): mint_22's engine def `MissingLemma_AlmanWilliamsLowDegList`
+is FALSE for `0 < ε < 1`. The AND circuit's target on the full column is an AND of
+`n` one-hot variables (degree `n`); no degree-`≤ n^{1-ε/6} < n` monomial-list gate
+matches it on the whole column, so the r-fraction is `0` and `errProb n ≥ 1`
+eventually. Hence `thm52SpecOnly_of_almanWilliams` is vacuous, and the paper's true
+engine (the Alman-Williams 1hotSUM list approximation) is a NEW named residue. -/
+theorem not_missingLemma_AlmanWilliamsLowDegList {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) :
+    ¬ MissingLemma_AlmanWilliamsLowDegList ε := by
+  rintro ⟨errProb, herr, hev⟩
+  have hev_lt1 : ∀ᶠ n in atTop, errProb n < 1 :=
+    herr.eventually (Iio_mem_nhds (show (0 : ℝ) < 1 by norm_num))
+  have hev_ge1 : ∀ᶠ n in atTop, 1 ≤ errProb n := by
+    filter_upwards [hev, eventually_two_mul_self_le_boundBSeq hε0 (by linarith),
+      eventually_two_mul_add_two_le_sizeBoundSeq hε0 hε1,
+      eventually_rpow_lt_self hε0] with n hn hB hS hD
+    have hC : sizeOf (andCircuit n) ≤ sizeBoundSeq ε n := by
+      simpa [sizeOf] using hS
+    obtain ⟨D, Rr, Aa, hRr, P, achoice, hdeg, hDmax, hcol⟩ := hn (andCircuit n) hC
+    let w0 : Spec (Finset.univ : Finset (Fin n)) := fun _ => false
+    have hg : GoodColumn (andCircuit n) Finset.univ (extendSpec w0) (boundBSeq ε n) :=
+      goodColumn_of_two_h_le (andCircuit n) Finset.univ (extendSpec w0) hB
+    have hb := hcol Finset.univ w0 hg
+    have hfilter : ((Finset.univ : Finset (Fin Rr)).filter
+        (fun r => ∀ x ∈ Column n Finset.univ (extendSpec w0), ∀ i : Fin 3,
+          (P r (achoice Finset.univ w0 r) i).eval
+              (oneHotVec ((transform (andCircuit n)).hiddenBits x)) =
+            ((transform (andCircuit n)).poly i).eval
+              (oneHotVec ((transform (andCircuit n)).hiddenBits x)))) = ∅ := by
+      apply Finset.filter_false_of_mem
+      intro r _ hr
+      have hDlt : D < n := by
+        have hlt : (D : ℝ) < (n : ℝ) := lt_of_le_of_lt hDmax hD
+        exact_mod_cast hlt
+      have hsum0 := poly_sum_zero (P r (achoice Finset.univ w0 r) 0)
+        (hdeg r (achoice Finset.univ w0 r) 0) hDlt
+      have hall : ∀ x : Fin n → Bool,
+          (P r (achoice Finset.univ w0 r) 0).eval (oneHotVec (dup x)) =
+            (if (∀ j, x j = true) then (1 : ZMod 2) else 0) := by
+        intro x
+        have h1 := hr x (by simp [Column]) (0 : Fin 3)
+        rw [hiddenBits_andCircuit] at h1
+        exact h1.trans (andTarget_eval x)
+      have hsum_eq : (∑ x : Fin n → Bool,
+            (P r (achoice Finset.univ w0 r) 0).eval (oneHotVec (dup x)))
+          = ∑ x : Fin n → Bool, (if (∀ j, x j = true) then (1 : ZMod 2) else 0) :=
+        Finset.sum_congr rfl (fun x _ => hall x)
+      rw [hsum_eq, andTarget_sum] at hsum0
+      exact zero_ne_one hsum0.symm
+    rw [hfilter, Finset.card_empty, Nat.cast_zero, zero_div] at hb
+    linarith
+  obtain ⟨n, h1, h2⟩ := (hev_ge1.and hev_lt1).exists
+  linarith
+
+end AlmanWilliams
+
+section RefuteSpecOnly
+
+/-- REFUTED (mint_23): mint_24's `MissingLemma_AlmanWilliamsLowDegListSpecOnly` is
+DEFINITIONALLY equal to mint_22's `MissingLemma_AlmanWilliamsLowDegList`
+(`almanWilliamsSpecOnly_iff`), so it is FALSE for `0 < ε < 1` as well. mint_24's
+"well-formed named field" is thus uninhabited, not merely open. -/
+theorem not_missingLemma_AlmanWilliamsLowDegListSpecOnly {ε : ℝ}
+    (hε0 : 0 < ε) (hε1 : ε < 1) :
+    ¬ MissingLemma_AlmanWilliamsLowDegListSpecOnly ε :=
+  fun h => not_missingLemma_AlmanWilliamsLowDegList hε0 hε1
+    ((almanWilliamsSpecOnly_iff ε).mpr h)
+
+/-- `1hotSUM` of `m` bits: the `m+1` bits of the integer sum `∑ x_i`. -/
+noncomputable def oneHotSumBits (m : Nat) (x : Fin m → Bool) : Fin (m + 1) → ZMod 2 :=
+  fun k => (((∑ i : Fin m, (if x i then 1 else 0)) / 2 ^ (k.val)) % 2 : Nat)
+
+/-- NAMED (the paper's ACTUAL engine; NOT proved, no instance claimed). The
+Alman-Williams 2015 pointwise LIST approximation of `1hotSUM` of `m` bits by
+degree-`Õ(√m)` `F₂` polynomials, on every subcube: a list `{P_r}` of degree-
+`≤ ⌈m^{1/2}⌉` gates such that, for each subcube spec, `≥ 1-errProb` of the list
+indices `r` match `oneHotSumBits m` on the WHOLE subcube. This is CTW STOC2026
+Lemma 5.1's engine (slides: "1hotSUM of m bits can be approximated by
+degree-Õ(√m) polynomials over F₂", pointwise, list size `n^{10 log n}`), which
+composes with the transform to give Thm 5.2 — and is DIFFERENT from mint_22's
+`MissingLemma_AlmanWilliamsLowDegList` (whose target is the transform's THRESHOLD
+OUTPUT, refuted above). -/
+def MissingLemma_AlmanWilliams1hotSUM : Prop :=
+  ∃ errProb : Nat → ℝ, Tendsto errProb atTop (nhds 0) ∧
+    ∀ᶠ (m : Nat) in atTop,
+      ∃ (D Rr : Nat) (_hRr : 0 < Rr)
+        (P : Fin Rr → Fin (m + 1) → PolyF2Gate (Fin m × Fin 2)),
+        (∀ r k, (P r k).DegreeBound D) ∧
+        (D : ℝ) ≤ (m : ℝ) ^ ((1 : ℝ) / 2) ∧
+        ∀ (I : Finset (Fin m)) (w : Spec I),
+          (1 : ℝ) - errProb m ≤
+            (((Finset.univ : Finset (Fin Rr)).filter
+              (fun r => ∀ x ∈ Column m I (extendSpec w),
+                (fun k => (P r k).eval (oneHotVec x)) = oneHotSumBits m x)).card : ℝ)
+              / (Rr : ℝ)
+
+#print axioms not_missingLemma_AlmanWilliamsLowDegList
+#print axioms not_missingLemma_AlmanWilliamsLowDegListSpecOnly
+#print axioms mono_sum_zero
+#print axioms poly_sum_zero
+
+end RefuteSpecOnly
+
 end FrontierB3bMint
