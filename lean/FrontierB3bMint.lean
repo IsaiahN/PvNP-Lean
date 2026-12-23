@@ -11638,6 +11638,317 @@ structure MintHypF4 where
     sizeOf C ≤ Hd.sizeBound n →
     Hd.runtime n ≤ (2 * h) * n * n * 2 ^ (n + 1)
 
+/-! ## Stage 53 (mint_19): block-pattern counting identity
+
+Patterns `q ∈ range (2^Nb)`; good iff every required
+block bit is `1`. Counting identity DISCHARGED by
+induction on `Nb` (split at top bit `Nb`):
+`#{q : ∀b ∈ Bz, bit_b(q)=1} = 2^{Nb-|Bz|}` for
+`Bz ⊆ range Nb`. This discharges mint_18's
+`hcountColor` field content for the block family:
+per-block zero counts are exactly `2^{Nb-1}`, and
+the covering count is exact — no field remains for
+the counting itself. -/
+
+/-- DISCHARGED (bit of sum with top power): adding
+`2^Nb` does not change bits below `Nb`. -/
+theorem bit_add_two_pow {q Nb b : Nat} (hb : b < Nb) :
+    ((q + 2 ^ Nb) / 2 ^ b) % 2 = (q / 2 ^ b) % 2 := by
+  have e : q + 2 ^ Nb = q + 2 ^ b * 2 ^ (Nb - b) := by
+    rw [← pow_add]
+    congr 2
+    omega
+  rw [e, Nat.add_mul_div_left _ _ (Nat.pow_pos (show (0 : ℕ) < 2 by norm_num) : (0 : ℕ) < 2 ^ b)]
+  have heven : (2 ^ (Nb - b)) % 2 = 0 := by
+    have hdvd : 2 ∣ 2 ^ (Nb - b) :=
+      dvd_pow_self 2 (show Nb - b ≠ 0 by omega)
+    exact Nat.mod_eq_zero_of_dvd hdvd
+  rw [Nat.add_mod, heven, add_zero, Nat.mod_mod]
+
+/-- DISCHARGED (bit of mod): bits below `Nb` are
+unchanged by taking `q % 2^Nb` (for `q < 2^{Nb+1}`). -/
+theorem bit_mod_two_pow {q Nb b : Nat} (hq : q < 2 ^ (Nb + 1))
+    (hb : b < Nb) :
+    ((q % 2 ^ Nb) / 2 ^ b) % 2 = (q / 2 ^ b) % 2 := by
+  have hdiv2 : q / 2 ^ Nb < 2 := by
+    rw [Nat.div_lt_iff_lt_mul (Nat.pow_pos (show (0 : ℕ) < 2 by norm_num) : (0 : ℕ) < 2 ^ Nb)]
+    rw [pow_succ] at hq
+    linarith [hq]
+  have hcases : q / 2 ^ Nb = 0 ∨ q / 2 ^ Nb = 1 :=
+    Nat.le_one_iff_eq_zero_or_eq_one.mp (Nat.lt_succ_iff.mp hdiv2)
+  have hdecomp : q = (q / 2 ^ Nb) * 2 ^ Nb + q % 2 ^ Nb := by
+    rw [mul_comm]
+    exact (Nat.div_add_mod q (2 ^ Nb)).symm
+  rcases hcases with hd | hd
+  · have hqeq : q % 2 ^ Nb = q := by
+      rw [hd] at hdecomp
+      simp at hdecomp
+      exact hdecomp.symm
+    rw [hqeq]
+  · have hqeq : q = q % 2 ^ Nb + 2 ^ Nb := by
+      rw [hd] at hdecomp
+      simp only [one_mul] at hdecomp
+      omega
+    calc ((q % 2 ^ Nb) / 2 ^ b) % 2
+        = ((q % 2 ^ Nb + 2 ^ Nb) / 2 ^ b) % 2 :=
+          (bit_add_two_pow hb).symm
+      _ = (q / 2 ^ b) % 2 := by rw [← hqeq]
+
+/-- DISCHARGED (counting identity): patterns covering
+`Bz` number `2^{Nb-|Bz|}`. -/
+theorem card_filter_bit_cover : ∀ (Nb : Nat) (Bz : Finset Nat),
+    Bz ⊆ Finset.range Nb →
+    ((Finset.range (2 ^ Nb)).filter
+      (fun q => ∀ b ∈ Bz, (q / 2 ^ b) % 2 = 1)).card =
+      2 ^ (Nb - Bz.card) := by
+  intro Nb
+  induction Nb with
+  | zero =>
+    intro Bz hBz
+    have hBz0 : Bz = ∅ :=
+      Finset.subset_empty.mp (by simpa using hBz)
+    subst hBz0
+    simp
+  | succ Nb ih =>
+    intro Bz hBz
+    have hpow2 : (2 : ℕ) ^ (Nb + 1) = 2 ^ Nb + 2 ^ Nb := by
+      rw [pow_succ]
+      ring
+    by_cases hNb : Nb ∈ Bz
+    · have hBz' : Bz.erase Nb ⊆ Finset.range Nb := by
+        intro b hb
+        have hb2 := (Finset.mem_erase.mp hb).2
+        have hbne := (Finset.mem_erase.mp hb).1
+        have hlt := Finset.mem_range.mp (hBz hb2)
+        rw [Finset.mem_range]
+        omega
+      have hge : ∀ q ∈ (Finset.range (2 ^ (Nb + 1))).filter
+            (fun q => ∀ b ∈ Bz, (q / 2 ^ b) % 2 = 1),
+          2 ^ Nb ≤ q ∧ (q / 2 ^ Nb) % 2 = 1 := by
+        intro q hq
+        rw [Finset.mem_filter] at hq
+        have hbit := hq.2 Nb hNb
+        have hdivlt : q / 2 ^ Nb < 2 := by
+          rw [Nat.div_lt_iff_lt_mul (Nat.pow_pos (show (0 : ℕ) < 2 by norm_num) : (0 : ℕ) < 2 ^ Nb)]
+          rw [Finset.mem_range] at hq
+          rw [hpow2] at hq
+          linarith [hq.1]
+        have hdiv1 : q / 2 ^ Nb = 1 := by
+          have h2 := Nat.mod_eq_of_lt hdivlt
+          rw [hbit] at h2
+          exact h2.symm
+        refine ⟨?_, hbit⟩
+        have hdecomp : q = (q / 2 ^ Nb) * 2 ^ Nb + q % 2 ^ Nb := by
+          rw [mul_comm]
+          exact (Nat.div_add_mod q (2 ^ Nb)).symm
+        rw [hdiv1] at hdecomp
+        simp only [one_mul] at hdecomp
+        omega
+      calc ((Finset.range (2 ^ (Nb + 1))).filter
+            (fun q => ∀ b ∈ Bz, (q / 2 ^ b) % 2 = 1)).card
+          = ((Finset.range (2 ^ Nb)).filter
+              (fun q => ∀ b ∈ Bz.erase Nb,
+                (q / 2 ^ b) % 2 = 1)).card := by
+            apply Finset.card_bij (fun q _ => q - 2 ^ Nb)
+            · intro q hq
+              rw [Finset.mem_filter] at hq ⊢
+              obtain ⟨hq1, hq2⟩ := hq
+              obtain ⟨hqge, -⟩ := hge q (Finset.mem_filter.mpr ⟨hq1, hq2⟩)
+              refine ⟨Finset.mem_range.mpr (by
+                have hlt : q < 2 ^ Nb + 2 ^ Nb := by
+                  rw [← hpow2]
+                  exact Finset.mem_range.mp hq1
+                omega), ?_⟩
+              intro b hb
+              have hbBz : b ∈ Bz := (Finset.mem_erase.mp hb).2
+              have hbNb : b < Nb := by
+                have h1 := Finset.mem_range.mp (hBz hbBz)
+                have h2 := (Finset.mem_erase.mp hb).1
+                omega
+              have hdecomp : q = q % 2 ^ Nb + 2 ^ Nb := by
+                have hdiv1 : q / 2 ^ Nb = 1 := by
+                  have hbit := hq2 Nb hNb
+                  have hdivlt : q / 2 ^ Nb < 2 := by
+                    rw [Nat.div_lt_iff_lt_mul
+                      (Nat.pow_pos (show (0 : ℕ) < 2 by norm_num) : (0 : ℕ) < 2 ^ Nb)]
+                    have hlt : q < 2 ^ Nb + 2 ^ Nb := by
+                      rw [← hpow2]
+                      exact Finset.mem_range.mp hq1
+                    linarith [hlt]
+                  have h2 := Nat.mod_eq_of_lt hdivlt
+                  rw [hbit] at h2
+                  exact h2.symm
+                have hdm := Nat.div_add_mod q (2 ^ Nb)
+                rw [hdiv1] at hdm
+                linarith [hdm]
+              have hsub : q - 2 ^ Nb = q % 2 ^ Nb := by
+                omega
+              rw [hsub]
+              have hbit2 := bit_mod_two_pow (Nb := Nb) (b := b)
+                (by
+                  have hlt : q < 2 ^ Nb + 2 ^ Nb := by
+                    rw [← hpow2]
+                    exact Finset.mem_range.mp hq1
+                  rw [hpow2]
+                  exact hlt) hbNb
+              rw [hbit2]
+              exact hq2 b hbBz
+            · intro q1 hq1 q2 hq2 hEq
+              obtain ⟨hq1ge, -⟩ := hge q1 hq1
+              obtain ⟨hq2ge, -⟩ := hge q2 hq2
+              omega
+            · intro r hr
+              rw [Finset.mem_filter] at hr
+              refine ⟨r + 2 ^ Nb, ?_, by omega⟩
+              rw [Finset.mem_filter]
+              refine ⟨Finset.mem_range.mpr (by
+                have hlt : r < 2 ^ Nb :=
+                  Finset.mem_range.mp hr.1
+                have h2pow : (2 : ℕ) ^ (Nb + 1) =
+                    2 ^ Nb + 2 ^ Nb := hpow2
+                omega), ?_⟩
+              intro b hb
+              by_cases hbNb : b = Nb
+              · have hdiv : (r + 2 ^ Nb) / 2 ^ Nb = 1 := by
+                  rw [show r + 2 ^ Nb = r + 2 ^ Nb * 1 by ring,
+                    Nat.add_mul_div_left _ _
+                      (Nat.pow_pos
+                        (show (0 : ℕ) < 2 by norm_num) : (0 : ℕ) < 2 ^ Nb),
+                    Nat.div_eq_of_lt (Finset.mem_range.mp hr.1)]
+                simp [hbNb, hdiv]
+              · have hbNb' : b < Nb := by
+                  have h1 := Finset.mem_range.mp (hBz hb)
+                  omega
+                have hberase : b ∈ Bz.erase Nb :=
+                  Finset.mem_erase.mpr ⟨hbNb, hb⟩
+                have hbit := bit_add_two_pow (q := r) hbNb'
+                rw [hbit]
+                exact hr.2 b hberase
+        _ = 2 ^ (Nb + 1 - Bz.card) := by
+            rw [ih (Bz.erase Nb) hBz', Finset.card_erase_of_mem hNb]
+            congr 1
+            have hcardpos : 0 < Bz.card :=
+              Finset.card_pos.mpr ⟨Nb, hNb⟩
+            omega
+    · have hBz' : Bz ⊆ Finset.range Nb := by
+        intro b hb
+        have h1 := Finset.mem_range.mp (hBz hb)
+        have hbne : b ≠ Nb := fun h => hNb (h ▸ hb)
+        rw [Finset.mem_range]
+        omega
+      calc ((Finset.range (2 ^ (Nb + 1))).filter
+            (fun q => ∀ b ∈ Bz, (q / 2 ^ b) % 2 = 1)).card
+          = (((Finset.range (2 ^ Nb)).filter
+              (fun q => ∀ b ∈ Bz, (q / 2 ^ b) % 2 = 1)) ×ˢ
+              (Finset.univ : Finset (Fin 2))).card := by
+            apply Finset.card_bij
+              (fun q _ => (q % 2 ^ Nb,
+                (⟨(q / 2 ^ Nb) % 2, Nat.mod_lt _ (by norm_num)⟩ :
+                  Fin 2)))
+            · intro q hq
+              rw [Finset.mem_filter] at hq
+              rw [Finset.mem_product]
+              refine ⟨Finset.mem_filter.mpr
+                ⟨Finset.mem_range.mpr (Nat.mod_lt _ (by positivity)),
+                  ?_⟩, Finset.mem_univ _⟩
+              intro b hb
+              have hbNb : b < Nb :=
+                Finset.mem_range.mp (hBz' hb)
+              have hlt : q < 2 ^ (Nb + 1) :=
+                Finset.mem_range.mp hq.1
+              rw [bit_mod_two_pow hlt hbNb]
+              exact hq.2 b hb
+            · intro q1 hq1 q2 hq2 hEq
+              rw [Finset.mem_filter] at hq1 hq2
+              have hlt1 : q1 < 2 ^ (Nb + 1) :=
+                Finset.mem_range.mp hq1.1
+              have hlt2 : q2 < 2 ^ (Nb + 1) :=
+                Finset.mem_range.mp hq2.1
+              have hd1 : q1 / 2 ^ Nb < 2 := by
+                rw [Nat.div_lt_iff_lt_mul (Nat.pow_pos (show (0 : ℕ) < 2 by norm_num) : (0 : ℕ) < 2 ^ Nb)]
+                rw [hpow2] at hlt1
+                linarith [hlt1]
+              have hd2 : q2 / 2 ^ Nb < 2 := by
+                rw [Nat.div_lt_iff_lt_mul (Nat.pow_pos (show (0 : ℕ) < 2 by norm_num) : (0 : ℕ) < 2 ^ Nb)]
+                rw [hpow2] at hlt2
+                linarith [hlt2]
+              have hmodEq : q1 % 2 ^ Nb = q2 % 2 ^ Nb :=
+                congrArg Prod.fst hEq
+              have hbitEq : (q1 / 2 ^ Nb) % 2 = (q2 / 2 ^ Nb) % 2 := by
+                have h := congrArg Prod.snd hEq
+                exact congrArg Fin.val h
+              have hdivEq : q1 / 2 ^ Nb = q2 / 2 ^ Nb := by
+                rw [← Nat.mod_eq_of_lt hd1, ← Nat.mod_eq_of_lt hd2]
+                exact hbitEq
+              have e1 := Nat.div_add_mod q1 (2 ^ Nb)
+              have e2 := Nat.div_add_mod q2 (2 ^ Nb)
+              rw [hmodEq, hdivEq] at e1
+              omega
+            · intro p hp
+              rw [Finset.mem_product] at hp
+              obtain ⟨hp1, -⟩ := hp
+              rw [Finset.mem_filter] at hp1
+              have hr1 : p.1 < 2 ^ Nb :=
+                Finset.mem_range.mp hp1.1
+              have hb01 : p.2.val = 0 ∨ p.2.val = 1 := by
+                have hlt2 := p.2.isLt
+                omega
+              refine ⟨p.1 + p.2.val * 2 ^ Nb, ?_, ?_⟩
+              · rw [Finset.mem_filter]
+                refine ⟨Finset.mem_range.mpr ?_, ?_⟩
+                · rcases hb01 with hb0 | hb1
+                  · rw [hb0]
+                    simp only [zero_mul, add_zero]
+                    exact hr1.trans_le
+                      (Nat.pow_le_pow_right (by norm_num) (by omega))
+                  · rw [hb1]
+                    simp only [one_mul]
+                    rw [hpow2]
+                    omega
+                · intro b hbB
+                  have hbNb : b < Nb :=
+                    Finset.mem_range.mp (hBz' hbB)
+                  rcases hb01 with hb0 | hb1
+                  · rw [hb0]
+                    simp only [zero_mul, add_zero]
+                    exact hp1.2 b hbB
+                  · rw [hb1]
+                    simp only [one_mul]
+                    rw [bit_add_two_pow hbNb]
+                    exact hp1.2 b hbB
+              · refine Prod.ext ?_ ?_
+                · rcases hb01 with hb0 | hb1
+                  · rw [hb0]
+                    simp only [zero_mul, add_zero]
+                    exact Nat.mod_eq_of_lt hr1
+                  · rw [hb1]
+                    simp only [one_mul]
+                    rw [Nat.add_mod_right]
+                    exact Nat.mod_eq_of_lt hr1
+                · apply Fin.ext
+                  rcases hb01 with hb0 | hb1
+                  · rw [hb0]
+                    simp only [zero_mul, add_zero]
+                    rw [Nat.div_eq_of_lt hr1]
+                  · rw [hb1]
+                    simp only [one_mul]
+                    rw [show p.1 + 2 ^ Nb = p.1 + 2 ^ Nb * 1 by ring,
+                      Nat.add_mul_div_left _ _
+                        (Nat.pow_pos (show (0 : ℕ) < 2 by norm_num) :
+                          (0 : ℕ) < 2 ^ Nb),
+                      Nat.div_eq_of_lt hr1]
+        _ = ((Finset.range (2 ^ Nb)).filter
+              (fun q => ∀ b ∈ Bz, (q / 2 ^ b) % 2 = 1)).card * 2 := by
+            rw [Finset.card_product, Finset.card_univ, Fintype.card_fin]
+        _ = 2 ^ (Nb + 1 - Bz.card) := by
+            rw [ih Bz hBz']
+            have hcardle : Bz.card ≤ Nb := by
+              have h1 := Finset.card_le_card hBz'
+              simpa using h1
+            rw [← pow_succ]
+            congr 1
+            omega
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -11792,4 +12103,9 @@ structure MintHypF4 where
 #print axioms mons_card_le_of_boundedWidth
 #print axioms symbolicOpCount_sub_le_of_boundedWidth
 
+#print axioms greedyStepCost_scaled_le
+#print axioms not_uniform_perStep_finalSpec
+#print axioms bit_add_two_pow
+#print axioms bit_mod_two_pow
+#print axioms card_filter_bit_cover
 end FrontierB3bMint
