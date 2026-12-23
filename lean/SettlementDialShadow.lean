@@ -6843,6 +6843,283 @@ theorem proj3det6_311_nonzero :
   norm_num [projCoord3Scaled6, perm6, get3v6, comp3, signTrip, charTriv,
     tensorDet6Tab]
 
+/-! ## 50. loop_44: sign-subset coherence and the named
+cancellation field (assembly obstruction exact)
+
+`signS4` restricted to permutations fixing a point agrees
+with the within-subset sign (DISCHARGED by decide over all
+quadruples): sign conventions of §48/§49 partials are
+coherent under `permSubMissOf`. The degree-4 assembly
+equality remains obstructed exactly as recorded in §49:
+differing-subset partials are nonzero individually
+(python counterexamples), so vanishing needs cancellation
+across conjugacy classes. The needed cancellation is
+named here verbatim as a field (python-verified identity
+`sum_miss_zero`, not inhabited). -/
+
+/-- Sign within subset, by missing position. -/
+def signSubMissOf (m : Fin 4) (σ : Fin 4 × Fin 4 × Fin 4 × Fin 4) : ℤ :=
+  if m = 0 then signSubMiss0 σ
+  else if m = 1 then signSubMiss1 σ
+  else if m = 2 then signSubMiss2 σ
+  else signSubMiss3 σ
+
+/-- `signS4` agrees with within-subset sign on subset
+permutations (DISCHARGED by fin_cases + decide). -/
+theorem signS4_eq_signSubMissOf :
+    ∀ (m : Fin 4) (σ : Fin 4 × Fin 4 × Fin 4 × Fin 4),
+      σ ∈ permSubMissOf m → signS4 σ = signSubMissOf m σ := by
+  intro m σ hσ
+  fin_cases m <;> fin_cases hσ <;> decide
+
+/-- Cancellation field (named, NOT inhabited): sum over
+missing positions of BC-sign partials with C-subset
+miss1 vanishes identically. Python-verified (exact
+integer sums on random tuples, dial_44 record); proof
+needs the `Σ_m` cofactor cancellation across subsets. -/
+structure MissingLemma_SumMissBCpartialHyp where
+  sum_miss_zero : ∀ (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3),
+    projBCsignPartial (permSubMissOf 0) permSubMiss1 signS4 signSubMiss1
+        a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 +
+    projBCsignPartial (permSubMissOf 1) permSubMiss1 signS4 signSubMiss1
+        a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 +
+    projBCsignPartial (permSubMissOf 2) permSubMiss1 signS4 signSubMiss1
+        a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 +
+    projBCsignPartial (permSubMissOf 3) permSubMiss1 signS4 signSubMiss1
+        a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 = 0
+
+/-- CONDITIONAL projection of the cancellation field. -/
+theorem sumMissBCpartial_conditional
+    (H : MissingLemma_SumMissBCpartialHyp)
+    (a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 : Fin 3) :
+    projBCsignPartial (permSubMissOf 0) permSubMiss1 signS4 signSubMiss1
+        a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 +
+    projBCsignPartial (permSubMissOf 1) permSubMiss1 signS4 signSubMiss1
+        a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 +
+    projBCsignPartial (permSubMissOf 2) permSubMiss1 signS4 signSubMiss1
+        a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 +
+    projBCsignPartial (permSubMissOf 3) permSubMiss1 signS4 signSubMiss1
+        a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 = 0 :=
+  H.sum_miss_zero a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4
+
+/-! ## 52. loop_42: MFCS25 stacking obstruction (kernel) and
+depth-2 balanced moment-closure conditional survivor
+
+Stacking (paper §1): MFCS25 exact counting for
+`ACC0 o 3-PTF` (single bottom PTF layer, ACC0 above;
+watson_tc0est_01 C7 quote) does not stack to depth-d TC0:
+the pattern-enumeration cost model `stackedCost c d n`
+recursions multiply a `2^(n^c)` pattern factor per level,
+giving runtime `≥ 2^(d * n^c)` (DISCHARGED lower bound
+for the cost model). Any stacked estimator whose runtime
+obeys the pattern lower bound `runtime_ge` has NO
+`Tc0RuntimeShape` at any `d ≥ 2, c ≥ 1` (DISCHARGED
+`stack_no_shape`): exponent `d*n^c` vs budget
+`n - c₀*n^δ` gap grows linearly. Exact break term:
+per-level pattern factor `2^(n^c)` compounded over `d`
+levels vs saving `n^δ`. Named field
+`MissingLemma_MFCSStackHyp` bundles accurate + pattern
+lower bound; its `fast` field is refuted conditionally.
+
+Depth-2 balanced heads (paper §2): moment closure of
+order `r` via Venn-region joint moments costs
+`Σ_{k≤r} C(m,k) 2^k ≤ (r+1)(2m)^r` (DISCHARGED
+`momentSum_le` + `choose_le_pow_my`), which at
+`r = n / log²n`, `m = n^c` is `exp(O(n/log n))` — inside
+`Tc0RuntimeShape` budget with room (numerics paper §2).
+Named conditional survivor `MissingLemma_Depth2BalancedMomentHyp`
+(milestone-only, NOT inhabited): LP-midpoint moment
+closure bias `δ_r/2` form, distinguished from dial_14
+Gaussian closure failure (bias Θ(1) on shifted
+thresholds) — moment LP vs Gaussian closure. -/
+
+/-- Stacked pattern-enumeration cost model (per level). -/
+def stackedCost (c : Nat) : Nat → Nat → Nat
+  | 0, _ => 1
+  | (d+1), n => 2 ^ (n ^ c) * stackedCost c d n
+
+/-- Stacked cost lower bound (DISCHARGED by induction). -/
+theorem stackedCost_ge (c d n : Nat) :
+    2 ^ (d * n ^ c) ≤ stackedCost c d n := by
+  induction d with
+  | zero => simp [stackedCost]
+  | succ d ih =>
+    have h1 : 2 ^ (n ^ c) * 2 ^ (d * n ^ c) ≤
+        2 ^ (n ^ c) * stackedCost c d n :=
+      Nat.mul_le_mul_left _ ih
+    have h2 : 2 ^ (n ^ c) * 2 ^ (d * n ^ c) = 2 ^ ((d + 1) * n ^ c) := by
+      rw [← pow_add]
+      congr 1
+      ring
+    simp only [stackedCost]
+    exact h2 ▸ h1
+
+/-- Pattern exponent exceeds the shape budget exponent
+(DISCHARGED arithmetic). -/
+theorem stacked_exponent_ge (d c n : Nat) (hd : 2 ≤ d) (hc : 1 ≤ c)
+    (hn : 1 ≤ n) : n + 1 ≤ d * n ^ c := by
+  have h1 : n ≤ n ^ c := by
+    calc n = n ^ 1 := (pow_one n).symm
+    _ ≤ n ^ c := Nat.pow_le_pow_right hn hc
+  have h2 : 1 ≤ n ^ c := Nat.one_le_pow c n hn
+  calc n + 1 ≤ n ^ c + n ^ c := by omega
+  _ = 2 * n ^ c := by ring
+  _ ≤ d * n ^ c := Nat.mul_le_mul_right _ hd
+
+/-- No-shape theorem for pattern-enumeration runtimes
+(DISCHARGED): any runtime obeying the per-level pattern
+lower bound at `d ≥ 2, c ≥ 1` admits no
+`Tc0RuntimeShape` certificate. -/
+theorem stack_no_shape {runtime : Nat → Nat → Nat → Nat}
+    (hge : ∀ d c n, 2 ≤ d → 1 ≤ c → 2 ^ (d * n ^ c) ≤ runtime d c n)
+    {d c : Nat} (hd : 2 ≤ d) (hc : 1 ≤ c) :
+    ¬ Tc0RuntimeShape (runtime d c) := by
+  intro h
+  obtain ⟨ε, δ, c₀, hε, hεδ, hδ, hc₀, M, hM⟩ := h
+  set n := M + 2 with hn_def
+  have hn1 : 1 ≤ n := by omega
+  have hn2 : 2 ≤ n := by omega
+  have hexp : n + (M + 1) ≤ d * n ^ c := by
+    have h1 : n ≤ n ^ c := by
+      calc n = n ^ 1 := (pow_one n).symm
+      _ ≤ n ^ c := Nat.pow_le_pow_right hn1 hc
+    have h2 : 2 * n ≤ d * n ^ c := by
+      calc 2 * n ≤ 2 * n ^ c := Nat.mul_le_mul_left 2 h1
+      _ ≤ d * n ^ c := Nat.mul_le_mul_right _ hd
+    omega
+  have hMn : M < 2 ^ n := by
+    calc M < n := by omega
+    _ < 2 ^ n := Nat.lt_two_pow_self
+  have hMnR : (M : ℝ) ≤ (2 : ℝ) ^ n := by
+    have hcast : ((M : ℕ) : ℝ) ≤ ((2 ^ n : ℕ) : ℝ) :=
+      by exact_mod_cast hMn.le
+    simpa using hcast
+  have hlt : ((M + 1 : ℕ) : ℝ) < (2 : ℝ) ^ (M + 1) := by
+    have hcast : ((M + 1 : ℕ) : ℝ) < ((2 ^ (M + 1) : ℕ) : ℝ) := by
+      exact_mod_cast Nat.lt_two_pow_self
+    simpa using hcast
+  have hbound := hM n
+  have hexp_le : (n : ℝ) - c₀ * (n : ℝ) ^ δ ≤ (n : ℝ) := by
+    have hnn : (0 : ℝ) ≤ c₀ * (n : ℝ) ^ δ :=
+      mul_nonneg hc₀.le (Real.rpow_nonneg (Nat.cast_nonneg n) δ)
+    linarith
+  have hrpow_le : (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) ≤ (2 : ℝ) ^ n := by
+    rw [← Real.rpow_natCast (2 : ℝ) n]
+    exact Real.rpow_le_rpow_of_exponent_le (by norm_num) hexp_le
+  have hupper : (runtime d c n : ℝ) ≤ (M + 1 : ℝ) * (2 : ℝ) ^ n := by
+    calc (runtime d c n : ℝ)
+        ≤ M * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M := hbound
+    _ ≤ M * (2 : ℝ) ^ n + (2 : ℝ) ^ n :=
+        add_le_add (mul_le_mul_of_nonneg_left hrpow_le (Nat.cast_nonneg M)) hMnR
+    _ = (M + 1 : ℝ) * (2 : ℝ) ^ n := by ring
+  have hlower : (2 : ℝ) ^ n * ((M : ℝ) + 1) < (runtime d c n : ℝ) := by
+    have hge1 : ((2 ^ (d * n ^ c) : ℕ) : ℝ) ≤ (runtime d c n : ℝ) := by
+      exact_mod_cast hge d c n hd hc
+    have hge2 : (2 : ℝ) ^ (n + (M + 1)) ≤ ((2 ^ (d * n ^ c) : ℕ) : ℝ) := by
+      have hcast : ((2 ^ (n + (M + 1)) : ℕ) : ℝ) ≤
+          ((2 ^ (d * n ^ c) : ℕ) : ℝ) := by
+        exact_mod_cast Nat.pow_le_pow_right (by norm_num) hexp
+      simpa using hcast
+    calc (2 : ℝ) ^ n * ((M : ℝ) + 1)
+        = (2 : ℝ) ^ n * ((M + 1 : ℕ) : ℝ) := by push_cast; ring
+    _ < (2 : ℝ) ^ n * (2 : ℝ) ^ (M + 1) := by
+        apply mul_lt_mul_of_pos_left hlt
+        positivity
+    _ = (2 : ℝ) ^ (n + (M + 1)) := by rw [← pow_add]
+    _ ≤ (runtime d c n : ℝ) := le_trans hge2 hge1
+  linarith [hupper, hlower]
+
+/-- MFCS stacking field (named, refuted conditionally):
+accurate estimator whose runtime obeys the per-level
+pattern-enumeration lower bound. `mfcsStack_no_shape`
+shows its runtime admits no `Tc0RuntimeShape` at
+`d ≥ 2, c ≥ 1` — the exact stacking break. -/
+structure MissingLemma_MFCSStackHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+  runtime_ge : ∀ (d c n : Nat), 2 ≤ d → 1 ≤ c →
+    2 ^ (d * n ^ c) ≤ runtime d c n
+
+/-- CONDITIONAL no-shape corollary for the stacking field. -/
+theorem mfcsStack_no_shape {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MissingLemma_MFCSStackHyp CircD inputLen size acceptProb)
+    {d c : Nat} (hd : 2 ≤ d) (hc : 1 ≤ c) :
+    ¬ Tc0RuntimeShape (H.runtime d c) :=
+  stack_no_shape H.runtime_ge hd hc
+
+/-- Binomial coefficient bound (DISCHARGED). -/
+theorem choose_le_pow_my (m r : Nat) : Nat.choose m r ≤ m ^ r := by
+  calc Nat.choose m r ≤ r.factorial * Nat.choose m r :=
+        Nat.le_mul_of_pos_left _ (Nat.factorial_pos r)
+  _ = m.descFactorial r := by
+        rw [Nat.descFactorial_eq_factorial_mul_choose]
+  _ ≤ m ^ r := Nat.descFactorial_le_pow m r
+
+/-- Moment-sum cost bound (DISCHARGED): joint moments of
+order ≤ r over `m` gates cost at most `(r+1)(2m)^r`
+Venn-region evaluations. -/
+theorem momentSum_le (m r : Nat) (hm : 1 ≤ m) :
+    (∑ k ∈ Finset.range (r + 1), Nat.choose m k * 2 ^ k) ≤
+      (r + 1) * (2 * m) ^ r := by
+  have hterm : ∀ k ∈ Finset.range (r + 1),
+      Nat.choose m k * 2 ^ k ≤ (2 * m) ^ r := by
+    intro k hk
+    have hkr : k ≤ r := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+    calc Nat.choose m k * 2 ^ k ≤ m ^ k * 2 ^ k :=
+          Nat.mul_le_mul_right _ (choose_le_pow_my m k)
+    _ = (2 * m) ^ k := by rw [mul_pow]; ring
+    _ ≤ (2 * m) ^ r := Nat.pow_le_pow_right (by omega) hkr
+  calc (∑ k ∈ Finset.range (r + 1), Nat.choose m k * 2 ^ k)
+      ≤ (Finset.range (r + 1)).card • ((2 * m) ^ r) :=
+        Finset.sum_le_card_nsmul _ _ _ hterm
+  _ = (r + 1) * (2 * m) ^ r := by simp
+
+/-- Depth-2 balanced-head moment-closure field (named,
+NOT inhabited; milestone-only conditional survivor):
+LP-midpoint moment closure at order `r = n / log²n`
+with Venn-region joint moments. Distinguished from
+dial_14 Gaussian closure (bias Θ(1) on shifted
+thresholds): this field asserts LP-midpoint bias
+`err ≤ log²n / n` form. -/
+structure MissingLemma_Depth2BalancedMomentHyp (CircD : Nat → Type)
+    (inputLen size gates kappa : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (c : Nat), CircD 2 → ℝ
+  err : ∀ (c : Nat), Nat → ℝ
+  runtime : ∀ (c : Nat), Nat → Nat
+  fast : ∀ (c : Nat), Tc0RuntimeShape (runtime c)
+  err_tendsto_zero : ∀ (c : Nat),
+    Filter.Tendsto (err c) Filter.atTop (nhds 0)
+  err_le : ∀ (c n : Nat), 4 ≤ n →
+    err c n ≤ (Nat.log2 n : ℝ) ^ 2 / n
+  runtime_le : ∀ (c n : Nat), 4 ≤ n →
+    runtime c n ≤ (n / (Nat.log2 n) ^ 2 + 1) * (2 * n ^ c) ^ (n / (Nat.log2 n) ^ 2)
+  accurate : ∀ (c : Nat) (C : CircD 2),
+    size 2 C ≤ (inputLen 2 C) ^ c → gates 2 C / 4 ≤ kappa 2 C →
+    |estimate c C - acceptProb 2 C| ≤ err c (inputLen 2 C)
+
+/-- CONDITIONAL projection of the depth-2 balanced
+moment field. -/
+theorem depth2BalancedMoment_conditional {CircD : Nat → Type}
+    {inputLen size gates kappa : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MissingLemma_Depth2BalancedMomentHyp CircD inputLen size gates kappa acceptProb)
+    (c : Nat) (C : CircD 2)
+    (hsize : size 2 C ≤ (inputLen 2 C) ^ c)
+    (hbal : gates 2 C / 4 ≤ kappa 2 C) :
+    |H.estimate c C - acceptProb 2 C| ≤ H.err c (inputLen 2 C) :=
+  H.accurate c C hsize hbal
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -7100,6 +7377,15 @@ theorem proj3det6_311_nonzero :
 #print axioms innerAC
 #print axioms innerAB
 #print axioms proj3det6_311_nonzero
+#print axioms signS4_eq_signSubMissOf
+#print axioms sumMissBCpartial_conditional
+#print axioms stackedCost_ge
+#print axioms stacked_exponent_ge
+#print axioms stack_no_shape
+#print axioms mfcsStack_no_shape
+#print axioms choose_le_pow_my
+#print axioms momentSum_le
+#print axioms depth2BalancedMoment_conditional
 #print axioms hashingEstimator_conditional
 #print axioms easyWitness_accurate_conditional
 #print axioms easyWitnessGeneral_conditional
