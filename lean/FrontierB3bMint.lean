@@ -3128,6 +3128,58 @@ theorem maj_degree_lower {m : Nat} (hm : 1 ≤ m)
   rw [hone] at hzero
   exact one_ne_zero hzero
 
+/-! ## Stage 11 (mint_05): symbolic shared evaluation op-count
+
+Symbolic shared evaluation: instead of evaluating polys per
+assignment, for each specification `w` (column) determine
+each monomial's restriction to the column once (a monomial
+over one-hot variables restricts to either `0` or the
+indicator of a single assignment of the column), and reuse
+across columns. Cost model discharged here as definitions
+and bounds only (`symbolicOpCount_le`,
+`symbolicOpCount_le_of_mons`): total
+`(#specs) · (total monomials) + 2^n`. Analysis (record):
+with our exact polys `total monomials ≤ 3·2^{2h}`, symbolic
+is worse than naive unless the `(D, M)` family fields of
+mint_04 Stage 2 supply `M(n)` with `log2 M(n) ≲ k`; the
+paper's Lemma 5.3 saving mechanism is collective summation
+over the Thm 5.2 choices `a(z, r)` (randomized multi-output
+polys over gate outputs), not monomial sharing, and remains
+the named `lemma53_saving` field. No saving is claimed from
+symbolic sharing for this poly family. -/
+
+/-- Symbolic shared-evaluation cost: per-specification
+monomial-restriction work plus one pass over all assignments. -/
+def symbolicOpCount {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) : Nat :=
+  (Fintype.card (Spec I)) *
+    (∑ i, ((transform C).poly i).mons.card) + 2 ^ n
+
+/-- DISCHARGED: symbolic cost in spec-count form. -/
+theorem symbolicOpCount_le {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) :
+    symbolicOpCount C I ≤
+      (2 : ℕ) ^ (n - I.card) *
+        (∑ i, ((transform C).poly i).mons.card) + 2 ^ n := by
+  unfold symbolicOpCount
+  rw [spec_card_nat]
+
+/-- DISCHARGED (conditional form): given a monomial-count
+bound `M` for the transform family of `C`, symbolic cost is
+at most `2^{n-|I|} · M + 2^n`. At paper parameters the
+saving form `2^{n-n^{ε/100}}` would require
+`log2 M ≲ |I| - n^{ε/100}` (named family input); with our
+exact polys `M ≤ 3·2^{2h}` this is false-shaped. -/
+theorem symbolicOpCount_le_of_mons {n h : Nat}
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) {M : Nat}
+    (hM : (∑ i, ((transform C).poly i).mons.card) ≤ M) :
+    symbolicOpCount C I ≤
+      (2 : ℕ) ^ (n - I.card) * M + 2 ^ n := by
+  refine (symbolicOpCount_le C I).trans ?_
+  apply Nat.add_le_add_right
+  apply Nat.mul_le_mul_left
+  exact hM
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -3178,5 +3230,7 @@ theorem maj_degree_lower {m : Nat} (hm : 1 ≤ m)
 #print axioms card_pattern_even
 #print axioms maj_count_odd
 #print axioms maj_degree_lower
+#print axioms symbolicOpCount_le
+#print axioms symbolicOpCount_le_of_mons
 
 end FrontierB3bMint
