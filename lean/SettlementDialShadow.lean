@@ -4254,6 +4254,67 @@ theorem algRankMeasure_conditional {n J : Nat}
     measure (expandedLine σ F) ≤ measure F + J :=
   H.jump_bound σ F
 
+/-! ## 40. loop_34: GCT border-multiplicity data field and
+hashing-bucket estimator field
+
+GCT (paper §1): degree-1 border multiplicities are equal
+(both orbit closures span the irreducible `Sym^3` — standard
+representation fact, recorded in the paper); degree ≥ 2
+values need the symmetric rectangular Kronecker equality
+formula, absent from opened text. Hashing (paper §2):
+per-hash bucket averaging is exact for every hash (buckets
+partition the cube), so total enumeration cost is the
+coverage term `|H| · 2^n` at brute-force residuals —
+no saving at any codimension. -/
+
+/-- GCT border-multiplicity data field (named): degree-1
+equality component plus a gap component. The degree-1
+component is the paper's proved-by-irreducibility value;
+the gap component is the open multiplicity obstruction. -/
+structure MissingLemma_GCTBorderDataHyp
+    (multPerm multDet : List Nat → Nat) where
+  deg1_equal : multPerm [3] = 1 ∧ multDet [3] = 1
+  gap_exists : ∃ lam : List Nat, multDet lam < multPerm lam
+
+/-- CONDITIONAL projection of the GCT border-data field. -/
+theorem gctBorderData_conditional
+    {multPerm multDet : List Nat → Nat}
+    (H : MissingLemma_GCTBorderDataHyp multPerm multDet) :
+    multPerm [3] = 1 ∧ multDet [3] = 1 ∧
+      ∃ lam : List Nat, multDet lam < multPerm lam :=
+  ⟨H.deg1_equal.1, H.deg1_equal.2, H.gap_exists⟩
+
+/-- Hashing-bucket estimator field (named, REFUSED in general
+by the paper's coverage term): explicit hash family size,
+bucket codimension, residual cost, total bound. -/
+structure MissingLemma_HashingEstimatorHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  numHashes : ∀ (d c : Nat), CircD d → Nat
+  codim : ∀ (d c : Nat), CircD d → Nat
+  residualCost : ∀ (d c : Nat), CircD d → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  total_bound : ∀ (d c : Nat) (C : CircD d),
+    numHashes d c C * 2 ^ (codim d c C) * residualCost d c C ≤
+      runtime d c (inputLen d C)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection of the hashing estimator field. -/
+theorem hashingEstimator_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MissingLemma_HashingEstimatorHyp CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate d c C hC
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -4411,6 +4472,8 @@ theorem algRankMeasure_conditional {n J : Nat}
 #print axioms algMeasure_mp_mono
 #print axioms algMeasure_extension_jump
 #print axioms algRankMeasure_conditional
+#print axioms gctBorderData_conditional
+#print axioms hashingEstimator_conditional
 #print axioms easyWitness_accurate_conditional
 #print axioms easyWitnessGeneral_conditional
 #print axioms prgTc0Estimator_of_wireTrunc
