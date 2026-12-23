@@ -258,7 +258,19 @@ unconditional o=0 comp-outer bound
 `Phi = (max m (a+I+1)+2)^(2^D)`) and succ first-hit
 bound for `rfind'` search (`hitBound1_comp_succ_plain`);
 all-true-prefix regime control for outer depth `>= 1`
-remains the exact open term (see loop_sqbound_37).
+remains the exact open term (see loop_sqbound_37), and
+(loop sqbound_38, PHASE 2 fill-in) control disposition
+(`compOuter_control_counterexample`: kernel counterexample
+— doubly-interior hit at `t0=4` for
+`comp (comp right right succ) right`, but the constructed
+zeroPoint point fails the interior inequality and the
+hit; vanishing prescriptions do not control regimes),
+weakened conditional bound (`pair_hit_bound_compOuter_A'`
+under all-true-prefix `hreg'`, same tower bound), and
+prec seed transfer (`precRoundVal_layerK_seed_agree`);
+two-sided prescription / per-round regime control for
+outer depth `>= 1` remains the exact open term (see
+loop_sqbound_38).
 
 DISCLOSED native chunks (axiom `Lean.ofReduceBool`, itemized;
 sqbound_11 housekeeping removed the sqbound_01 chunks (1) wideTree
