@@ -366,3 +366,39 @@ No P=NP/P!=NP claim is made. The pinned endpoint is not redefined: the tree
 records that the DONE-WHEN's "all bridge fields discharged unconditionally"
 and "transfer equivalence proved" and "final synthesis ... proof term"
 clauses are NOT yet met, with the exact open leaves named above.
+
+---
+
+## ADDENDUM 2026-12-23 (mint_20, commit 9df97c2e): N2.B.3-B.5 re-dispositioned
+
+`papers/loop_frontierb3b_mint_20.md` closes/reduces the three
+named-open N2.B fields. Kernel receipt: chain A->B->main EXIT=0,
+trio axioms, 0 sorryAx.
+
+- N2.B.3 `hL`: CLOSED (D). `oneHotSupport` is the hidden-bit graph
+  (`oneHotSupport_eq_image`), so `|blocks(supp x)| ≤ 2h`
+  (`blockSupport_card_le_two_h`) and `≤ Nb` given `hNb`
+  (`blockSupport_le_Nb`); `color_joint_fraction_of_hNb` removes the
+  named `hL` hypothesis. Paper-scale target is a shape obstruction
+  (`|Bz| ≥ 1` => fraction `≤ 1/2`), named under N2.B.4, not an `hL`
+  residue.
+- N2.B.4 Thm 5.2: PARTIAL. Exact-transform family correct with
+  probability 1 (`thm52_exact_family_correct_fraction`, D); the
+  restriction/color route REFUTED (`color_joint_good_fraction_le_half`:
+  joint fraction `≤ 1/2`, cannot reach `1-2^{-n^{ε/500}}`); remaining
+  field = `MissingLemma_Thm52LowDegreeFamily` (degree `≤ n^{1-ε/6}`,
+  correctness `≥ 1-errProb`, `errProb -> 0`).
+- N2.B.5 `sens_bound`: PARTIAL. Field DISCHARGED at trivial scale
+  (`sens_bound_field_trivial`); averaging route REFUTED for EVERY
+  admissible bound (`errBadOfAveraging_ge_one_of_two_pow_le`,
+  `not_tendsto_errBadOfAveraging_two_pow`, with the dictator circuit
+  giving `sensTotal ≥ 2^n` and size `4`,
+  `sensBound_ge_two_pow_of_field`); remaining field =
+  `MissingLemma_SensitivityPaper` (Thm-4.5-strength partition
+  selection).
+- N2.B.6 `dial_46`: O (unchanged, NOT landed).
+
+Updated N2.B open terms: 5 -> 3 named (`MissingLemma_Thm52LowDegreeFamily`,
+`MissingLemma_SensitivityPaper`, dial_46 pipeline); `hL` closed;
+Thm5.2 and sens_bound narrowed to their exact paper-strength
+residues. No P=NP/P!=NP claim.
