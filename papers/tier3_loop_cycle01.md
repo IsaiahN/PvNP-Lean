@@ -51,5 +51,40 @@ fundamental for the tail too (a genuine-absence / import statement, stop (b)).
 - build-out: tail-only candidate (a)/(b)/(c) -> dial_50 ground test.
 - relocated residual for WATSON-2: is the r >= n^{c(d-1)/2}/delta floor
   fundamental for threshold-circuit TAILS, or beatable by a non-moment object?
-- NOTE: dial_49 (K-cumulant density reconstruction, exact error-vs-K tables) is
-  a parallel leg of the same cycle 01 answer; consume with dial_50 when it lands.
+## Cycle 01 density leg (dial_49, commit 3ac55b59) — RE-HITS THE WALL, exact
+
+dial_49 built the K-cumulant object exactly (mu_k via Stirling-2nd-kind from
+dial_48 gate-product sums; validated 0.0 vs brute n<=16) and measured
+reconstruction error vs K on 10 death families (n=80). Verdict: NO n-independent
+K drives error->0. Two-sided EXACT dichotomy (every family defeats >=1 route):
+
+- LP route (sharp Chebyshev-Markov bound on P[S>=theta]): half-width at fixed K
+  is Theta(1) because support is {0..m}, m=n, so the LP is exact only at K=m=Theta(n).
+  Fails on spread/Gaussian-like families (ident/thrshift/exp/randSubEns/shared:
+  width .26-.45 at K=8); succeeds only on 2-atom families (repMaj/domtail, width 0
+  at K=2 -- unique 2-moment measure on [0,m]).
+- Edgeworth route: remainder phi(z)*lambda_K*He_{K-1}(z)/K! non-decaying because
+  standardized cumulants are O(1) on correlated families (domtail lambda3=1.155,
+  lambda4=-.667; repMaj lambda4=-1.968; shared lambda4=-.857). Fails on
+  non-Gaussian; succeeds only on CLT-like ident/thrshift (lambda4=-2/n->0).
+
+Spread-fixed-shape families (nested/exp/randSubEns/shared) kill BOTH.
+Gaussianity proxy correlation INVERTED: corr(|lambda4|, LP width)=-0.73 (LP wins
+on the MOST non-Gaussian 2-atom families; Edgeworth on the Gaussian ones).
+Coupling: dial_48 restriction is EXACTLY measure-preserving (n=8 enum diff 0.00)
+=> NULL coupling; restriction does not move families into the success region
+(zero-fix model resolves against the candidate). Required order grows with n,
+not depth d. Incompatible pair a survivor would need: (LP) K=n^o(1) pinning
+Theta(n)-support measures, vs (Edgeworth) lambda_k=o(1) for correlated middle
+gates -- cannot both hold. No survivor; no Lean skeleton. No P=NP/P!=NP claim.
+
+## Cycle 01 disposition (updated)
+
+- density leg: DEAD (dial_49, exact terms above). Confirms WATSON 7a445210 floor.
+- build-out: tail-only candidate (a)/(b)/(c) -> dial_50 ground test (CYCLE 02).
+- NEW structural fact for the residual: the two-sided LP/Edgeworth dichotomy +
+  NULL restriction coupling. Threaded into dial_50 and WATSON-2 as follow-ups.
+- relocated residual for WATSON-2 (cycle 02): is the r >= n^{c(d-1)/2}/delta floor
+  fundamental for TAILS, and does the LP/Edgeworth dichotomy hold for tail objects
+  (i.e. is a single object good on BOTH discrete and Gaussian regimes possible, or
+  is an import needed)?
