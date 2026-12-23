@@ -16322,4 +16322,351 @@ theorem twoSidedPoint_instance_counterexample :
 #print axioms twoSidedPoint_ineq_at
 #print axioms twoSidedPoint_instance_counterexample
 
+/-! ## Conditional comp-outer bound via two-sided construction (sqbound_39 S3)
+
+`CoordialPrefix coreF c`: every coordinate of `eVal coreF z`
+is the single coordinate `c ++ u` of `z` (e.g. `right`:
+`c = [false]`; `comp right right`: `c = [false, false]`).
+`pair_hit_bound_compOuter_twoSided`: comp-outer pairs
+with CoordialPrefix inners (snd-headed prefixes
+`false :: c_i'`), given a doubly-interior hit `t0`
+(`a + I < t0` and the translated interior inequalities
+`hhitint` at `t0`), a simultaneous hit within
+`bndTS O D (max m (a+I+O+1))` — no `t0` in the bound.
+Construction: `twoSidedPoint O D V_t L0` on `t'`:
+vanishing on composed false-projections (spec) and
+queried inequalities at all-true prefixes (S2
+`twoSidedPoint_ineq_at` at nodes `c_i' ++ replicate j`,
+translated through coordiality), under the explicit
+finite hypotheses `hV` (no composed path extends the
+queried false-branches) and length bounds `hc1len`/
+`hc2len`. `hhitint`/`hV` are the exact remaining
+discharge terms (record D3); on the sq38 instance they
+hold by computation (S2 validation). -/
+
+def CoordialPrefix (coreF : OCode) (c : List Bool) : Prop :=
+  ∀ (u : List Bool) (z : Nat),
+    pathVal u (eVal coreF z) = pathVal (c ++ u) z
+
+theorem pair_hit_bound_compOuter_twoSided {o1 o2 i1 i2 : Nat}
+    {cg1 cg2 f1 f2 : OCode} {c1' c2' : List Bool}
+    (hlcg1 : SuccLayerK o1 cg1) (hlf1 : SuccLayerK i1 f1)
+    (hlcg2 : SuccLayerK o2 cg2) (hlf2 : SuccLayerK i2 f2)
+    (hcoord1 : CoordialPrefix (stripSucc i1 f1) (false :: c1'))
+    (hcoord2 : CoordialPrefix (stripSucc i2 f2) (false :: c2'))
+    (hc1len : c1'.length + coordDepth (stripSucc o1 cg1)
+      < max (coordDepth (.comp cg1 f1)) (coordDepth (.comp cg2 f2)))
+    (hc2len : c2'.length + coordDepth (stripSucc o2 cg2)
+      < max (coordDepth (.comp cg1 f1)) (coordDepth (.comp cg2 f2)))
+    (a m t0 : Nat) (hm0 : m ≤ t0)
+    (hz1 : eVal (.comp cg1 f1) (Nat.pair a t0) = 0)
+    (hz2 : eVal (.comp cg2 f2) (Nat.pair a t0) = 0)
+    (hre : a + max i1 i2 < t0)
+    (hhitint1 : ∀ p ∈ zeroCoords (stripSucc o1 cg1),
+      ∀ (j : Nat) (sfx : List Bool),
+        List.replicate j true ++ sfx = p →
+        pathVal ((c1' ++ List.replicate j true) ++ [true]) t0 + o1
+          < pathVal ((c1' ++ List.replicate j true) ++ [false]) t0)
+    (hhitint2 : ∀ p ∈ zeroCoords (stripSucc o2 cg2),
+      ∀ (j : Nat) (sfx : List Bool),
+        List.replicate j true ++ sfx = p →
+        pathVal ((c2' ++ List.replicate j true) ++ [true]) t0 + o2
+          < pathVal ((c2' ++ List.replicate j true) ++ [false]) t0)
+    (hV1 : ∀ p ∈ zeroCoords (stripSucc o1 cg1),
+      ∀ (j : Nat) (sfx : List Bool),
+        List.replicate j true ++ sfx = p →
+        (∀ r ∈ ((compOuterCoords (stripSucc o1 cg1) (stripSucc i1 f1) o1
+              ++ compOuterCoords (stripSucc o2 cg2) (stripSucc i2 f2) o2).filterMap
+            (fun q => match q with
+              | false :: q' => some q'
+              | _ => none)),
+          ∀ sfx2, r ++ sfx2 ≠ c1' ++ List.replicate j true)
+        ∧ (∀ sfx2, ((c1' ++ List.replicate j true) ++ [false]) ++ sfx2
+            ∉ ((compOuterCoords (stripSucc o1 cg1) (stripSucc i1 f1) o1
+              ++ compOuterCoords (stripSucc o2 cg2) (stripSucc i2 f2) o2).filterMap
+            (fun q => match q with
+              | false :: q' => some q'
+              | _ => none)))
+        ∧ (∀ sfx2, ((c1' ++ List.replicate j true) ++ [false, true]) ++ sfx2
+            ∉ ((compOuterCoords (stripSucc o1 cg1) (stripSucc i1 f1) o1
+              ++ compOuterCoords (stripSucc o2 cg2) (stripSucc i2 f2) o2).filterMap
+            (fun q => match q with
+              | false :: q' => some q'
+              | _ => none))))
+    (hV2 : ∀ p ∈ zeroCoords (stripSucc o2 cg2),
+      ∀ (j : Nat) (sfx : List Bool),
+        List.replicate j true ++ sfx = p →
+        (∀ r ∈ ((compOuterCoords (stripSucc o1 cg1) (stripSucc i1 f1) o1
+              ++ compOuterCoords (stripSucc o2 cg2) (stripSucc i2 f2) o2).filterMap
+            (fun q => match q with
+              | false :: q' => some q'
+              | _ => none)),
+          ∀ sfx2, r ++ sfx2 ≠ c2' ++ List.replicate j true)
+        ∧ (∀ sfx2, ((c2' ++ List.replicate j true) ++ [false]) ++ sfx2
+            ∉ ((compOuterCoords (stripSucc o1 cg1) (stripSucc i1 f1) o1
+              ++ compOuterCoords (stripSucc o2 cg2) (stripSucc i2 f2) o2).filterMap
+            (fun q => match q with
+              | false :: q' => some q'
+              | _ => none)))
+        ∧ (∀ sfx2, ((c2' ++ List.replicate j true) ++ [false, true]) ++ sfx2
+            ∉ ((compOuterCoords (stripSucc o1 cg1) (stripSucc i1 f1) o1
+              ++ compOuterCoords (stripSucc o2 cg2) (stripSucc i2 f2) o2).filterMap
+            (fun q => match q with
+              | false :: q' => some q'
+              | _ => none)))) :
+    ∃ t', m ≤ t'
+      ∧ t' ≤ bndTS (max o1 o2)
+          (max (coordDepth (.comp cg1 f1)) (coordDepth (.comp cg2 f2)))
+          (max m (a + max i1 i2 + max o1 o2 + 1))
+      ∧ eVal (.comp cg1 f1) (Nat.pair a t') = 0
+      ∧ eVal (.comp cg2 f2) (Nat.pair a t') = 0 := by
+  set I := max i1 i2 with hIdef
+  set O := max o1 o2 with hOdef
+  set D := max (coordDepth (.comp cg1 f1)) (coordDepth (.comp cg2 f2))
+    with hDdef
+  have hc1 : plainB (stripSucc i1 f1) = true :=
+    SuccLayerK_plain_core i1 f1 hlf1
+  have hc2 : plainB (stripSucc i2 f2) = true :=
+    SuccLayerK_plain_core i2 f2 hlf2
+  have hre1 : a + i1 < t0 := by
+    have : i1 ≤ I := le_max_left _ _
+    omega
+  have hre2 : a + i2 < t0 := by
+    have : i2 ≤ I := le_max_right _ _
+    omega
+  have hhint1 : ∀ p ∈ zeroCoords (stripSucc o1 cg1),
+      ∀ (j : Nat) (sfx : List Bool),
+        List.replicate j true ++ sfx = p →
+        pathVal (List.replicate j true ++ [true])
+            (eVal (stripSucc i1 f1) (Nat.pair (a + i1) t0)) + o1
+          < pathVal (List.replicate j true ++ [false])
+            (eVal (stripSucc i1 f1) (Nat.pair (a + i1) t0)) := by
+    intro p hp j sfx hj
+    have e1 := hcoord1 (List.replicate j true ++ [true])
+      (Nat.pair (a + i1) t0)
+    have e2 := hcoord1 (List.replicate j true ++ [false])
+      (Nat.pair (a + i1) t0)
+    rw [e1, e2]
+    simp only [List.cons_append, List.append_assoc,
+      pathVal_false_cons_pair]
+    have hh := hhitint1 p hp j sfx hj
+    simp only [List.append_assoc] at hh
+    exact hh
+  have hhint2 : ∀ p ∈ zeroCoords (stripSucc o2 cg2),
+      ∀ (j : Nat) (sfx : List Bool),
+        List.replicate j true ++ sfx = p →
+        pathVal (List.replicate j true ++ [true])
+            (eVal (stripSucc i2 f2) (Nat.pair (a + i2) t0)) + o2
+          < pathVal (List.replicate j true ++ [false])
+            (eVal (stripSucc i2 f2) (Nat.pair (a + i2) t0)) := by
+    intro p hp j sfx hj
+    have e1 := hcoord2 (List.replicate j true ++ [true])
+      (Nat.pair (a + i2) t0)
+    have e2 := hcoord2 (List.replicate j true ++ [false])
+      (Nat.pair (a + i2) t0)
+    rw [e1, e2]
+    simp only [List.cons_append, List.append_assoc,
+      pathVal_false_cons_pair]
+    have hh := hhitint2 p hp j sfx hj
+    simp only [List.append_assoc] at hh
+    exact hh
+  have hfact1 := (eVal_comp_outer_A' hlcg1 hlf1 hre1 hhint1).mp hz1
+  have hfact2 := (eVal_comp_outer_A' hlcg2 hlf2 hre2 hhint2).mp hz2
+  set C1 := compOuterCoords (stripSucc o1 cg1) (stripSucc i1 f1) o1
+    with hC1def
+  set C2 := compOuterCoords (stripSucc o2 cg2) (stripSucc i2 f2) o2
+    with hC2def
+  set Vt := (C1 ++ C2).filterMap (fun p => match p with
+    | false :: q => some q
+    | _ => none) with hVtdef
+  have hFcond : ∀ q ∈ Vt, q.length ≤ D → pathVal q t0 = 0 := by
+    intro q hq _
+    rw [hVtdef] at hq
+    obtain ⟨p, hpZ, hpeq⟩ := List.mem_filterMap.mp hq
+    have hpZ' : p ∈ C1 ∨ p ∈ C2 := List.mem_append.mp hpZ
+    cases p with
+    | nil => simp at hpeq
+    | cons b p' =>
+      cases b with
+      | true => simp at hpeq
+      | false =>
+        obtain rfl : p' = q := Option.some.inj hpeq
+        cases hpZ' with
+        | inl hp1 =>
+          have h := hfact1 (false :: q) hp1
+          rwa [pathVal_false_cons_pair] at h
+        | inr hp2 =>
+          have h := hfact2 (false :: q) hp2
+          rwa [pathVal_false_cons_pair] at h
+  have hmle : max m (a + I + O + 1)
+      ≤ twoSidedPoint O D Vt (max m (a + I + O + 1)) := by
+    cases twoSidedPoint_ge_or_zero O D Vt (max m (a + I + O + 1)) with
+    | inl h => exact h
+    | inr hz0 =>
+      cases twoSidedPoint_eq_zero_forces O D Vt _ t0 hz0 hFcond with
+      | inl h0 =>
+        have hle : a + I + O + 1 ≤ max m (a + I + O + 1) :=
+          le_max_right _ _
+        omega
+      | inr ht00 => omega
+  have hhint1' : ∀ p ∈ zeroCoords (stripSucc o1 cg1),
+      ∀ (j : Nat) (sfx : List Bool),
+        List.replicate j true ++ sfx = p →
+        pathVal (List.replicate j true ++ [true])
+            (eVal (stripSucc i1 f1)
+              (Nat.pair (a + i1)
+                (twoSidedPoint O D Vt (max m (a + I + O + 1))))) + o1
+          < pathVal (List.replicate j true ++ [false])
+            (eVal (stripSucc i1 f1)
+              (Nat.pair (a + i1)
+                (twoSidedPoint O D Vt (max m (a + I + O + 1))))) := by
+    intro p hp j sfx hj
+    have e1 := hcoord1 (List.replicate j true ++ [true])
+      (Nat.pair (a + i1) (twoSidedPoint O D Vt (max m (a + I + O + 1))))
+    have e2 := hcoord1 (List.replicate j true ++ [false])
+      (Nat.pair (a + i1) (twoSidedPoint O D Vt (max m (a + I + O + 1))))
+    rw [e1, e2]
+    simp only [List.cons_append, List.append_assoc,
+      pathVal_false_cons_pair]
+    have hlen : (c1' ++ List.replicate j true).length < D := by
+      have hjlen : j ≤ p.length := by
+        have h2 := congrArg List.length hj
+        simp only [List.length_append, List.length_replicate] at h2
+        omega
+      have hple := zeroCoords_length_le (stripSucc o1 cg1) p hp
+      simp only [hDdef] at hc1len
+      simp only [List.length_append, List.length_replicate]
+      omega
+    have hineq := twoSidedPoint_ineq_at (o := O) (d := D) (V := Vt)
+      (lo := max m (a + I + O + 1)) (u := c1' ++ List.replicate j true)
+      hlen (hV1 p hp j sfx hj).1 (hV1 p hp j sfx hj).2.1
+      (hV1 p hp j sfx hj).2.2
+    have ho : o1 ≤ O := le_max_left _ _
+    simp only [List.append_assoc] at hineq ⊢
+    omega
+  have hhint2' : ∀ p ∈ zeroCoords (stripSucc o2 cg2),
+      ∀ (j : Nat) (sfx : List Bool),
+        List.replicate j true ++ sfx = p →
+        pathVal (List.replicate j true ++ [true])
+            (eVal (stripSucc i2 f2)
+              (Nat.pair (a + i2)
+                (twoSidedPoint O D Vt (max m (a + I + O + 1))))) + o2
+          < pathVal (List.replicate j true ++ [false])
+            (eVal (stripSucc i2 f2)
+              (Nat.pair (a + i2)
+                (twoSidedPoint O D Vt (max m (a + I + O + 1))))) := by
+    intro p hp j sfx hj
+    have e1 := hcoord2 (List.replicate j true ++ [true])
+      (Nat.pair (a + i2) (twoSidedPoint O D Vt (max m (a + I + O + 1))))
+    have e2 := hcoord2 (List.replicate j true ++ [false])
+      (Nat.pair (a + i2) (twoSidedPoint O D Vt (max m (a + I + O + 1))))
+    rw [e1, e2]
+    simp only [List.cons_append, List.append_assoc,
+      pathVal_false_cons_pair]
+    have hlen : (c2' ++ List.replicate j true).length < D := by
+      have hjlen : j ≤ p.length := by
+        have h2 := congrArg List.length hj
+        simp only [List.length_append, List.length_replicate] at h2
+        omega
+      have hple := zeroCoords_length_le (stripSucc o2 cg2) p hp
+      simp only [hDdef] at hc2len
+      simp only [List.length_append, List.length_replicate]
+      omega
+    have hineq := twoSidedPoint_ineq_at (o := O) (d := D) (V := Vt)
+      (lo := max m (a + I + O + 1)) (u := c2' ++ List.replicate j true)
+      hlen (hV2 p hp j sfx hj).1 (hV2 p hp j sfx hj).2.1
+      (hV2 p hp j sfx hj).2.2
+    have ho : o2 ≤ O := le_max_right _ _
+    simp only [List.append_assoc] at hineq ⊢
+    omega
+  have hhit1 : eVal (.comp cg1 f1)
+      (Nat.pair a (twoSidedPoint O D Vt (max m (a + I + O + 1)))) = 0 := by
+    have hre1' : a + i1
+        < twoSidedPoint O D Vt (max m (a + I + O + 1)) := by
+      have hk : i1 ≤ I := le_max_left _ _
+      have hle : a + I + O + 1 ≤ max m (a + I + O + 1) := le_max_right _ _
+      omega
+    apply (eVal_comp_outer_A' hlcg1 hlf1 hre1' hhint1').mpr
+    intro q hq
+    cases q with
+    | nil =>
+      exfalso
+      have hmem : ([] : List Bool) ∈ C1 := hq
+      rw [hC1def, compOuterCoords] at hmem
+      obtain ⟨p, hp, hqp⟩ := List.mem_flatMap.mp hmem
+      cases hsc : shiftCoords o1 [] p with
+      | some sc =>
+        obtain ⟨r, -, hr⟩ := List.mem_flatMap.mp hqp
+        exact not_mem_pullZ_nil _ r hr
+      | none =>
+        have hh := hfact1 [] hmem
+        simp only [pathVal] at hh
+        obtain ⟨-, h2⟩ := pair_eq_zero_iff.mp hh
+        omega
+    | cons b s =>
+      cases b with
+      | true =>
+        rw [pathVal_true_cons_pair]
+        have h := hfact1 (true :: s) hq
+        rwa [pathVal_true_cons_pair] at h
+      | false =>
+        rw [pathVal_false_cons_pair]
+        apply twoSidedPoint_spec
+        · exact List.mem_filterMap.mpr
+            ⟨false :: s, List.mem_append_left _ hq, rfl⟩
+        · have hlen := compOuterCoords_length_le hq
+          have hcd1 : coordDepth (stripSucc o1 cg1)
+              ≤ coordDepth cg1 := coordDepth_stripSucc_le o1 cg1
+          have hcd2 : coordDepth (stripSucc i1 f1)
+              ≤ coordDepth f1 := coordDepth_stripSucc_le i1 f1
+          simp only [hDdef, coordDepth] at hlen ⊢
+          omega
+  have hhit2 : eVal (.comp cg2 f2)
+      (Nat.pair a (twoSidedPoint O D Vt (max m (a + I + O + 1)))) = 0 := by
+    have hre2' : a + i2
+        < twoSidedPoint O D Vt (max m (a + I + O + 1)) := by
+      have hk : i2 ≤ I := le_max_right _ _
+      have hle : a + I + O + 1 ≤ max m (a + I + O + 1) := le_max_right _ _
+      omega
+    apply (eVal_comp_outer_A' hlcg2 hlf2 hre2' hhint2').mpr
+    intro q hq
+    cases q with
+    | nil =>
+      exfalso
+      have hmem : ([] : List Bool) ∈ C2 := hq
+      rw [hC2def, compOuterCoords] at hmem
+      obtain ⟨p, hp, hqp⟩ := List.mem_flatMap.mp hmem
+      cases hsc : shiftCoords o2 [] p with
+      | some sc =>
+        obtain ⟨r, -, hr⟩ := List.mem_flatMap.mp hqp
+        exact not_mem_pullZ_nil _ r hr
+      | none =>
+        have hh := hfact2 [] hmem
+        simp only [pathVal] at hh
+        obtain ⟨-, h2⟩ := pair_eq_zero_iff.mp hh
+        omega
+    | cons b s =>
+      cases b with
+      | true =>
+        rw [pathVal_true_cons_pair]
+        have h := hfact2 (true :: s) hq
+        rwa [pathVal_true_cons_pair] at h
+      | false =>
+        rw [pathVal_false_cons_pair]
+        apply twoSidedPoint_spec
+        · exact List.mem_filterMap.mpr
+            ⟨false :: s, List.mem_append_right _ hq, rfl⟩
+        · have hlen := compOuterCoords_length_le hq
+          have hcd1 : coordDepth (stripSucc o2 cg2)
+              ≤ coordDepth cg2 := coordDepth_stripSucc_le o2 cg2
+          have hcd2 : coordDepth (stripSucc i2 f2)
+              ≤ coordDepth f2 := coordDepth_stripSucc_le i2 f2
+          simp only [hDdef, coordDepth] at hlen ⊢
+          omega
+  have hbound := twoSidedPoint_le_bndTS O D Vt (max m (a + I + O + 1))
+  exact ⟨twoSidedPoint O D Vt (max m (a + I + O + 1)),
+    le_trans (le_max_left _ _) hmle, hbound, hhit1, hhit2⟩
+
+#print axioms pair_hit_bound_compOuter_twoSided
+
 end SquaredBoundShadow
