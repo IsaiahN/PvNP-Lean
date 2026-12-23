@@ -2415,7 +2415,216 @@ theorem tm_grounded_of_exact_and_align {CircT : Type}
 #print axioms base_id_embed_idCode
 #print axioms oevalnQ_prec_iterate
 #print axioms prec_fuel_ge_pair
+/-! ## 16. B2 field at the progAll witness (loop_transfer_decomp_05)
+
+B2 verbatim (BridgeTransferShadow:216-217):
+`costA_bool : ∀ (O : Alg → Bool) A,
+costA (fun a => if O a then (1 : Int) else 0) A = costO O A`,
+sister status "OPEN for circuits" (:72); concrete only for the
+sister slot instance via a clamped algebraic evaluator
+(`algCostBridge_bool`, BridgeTransferShadow:431/:448-452).
+
+Disposition at field-statement level: DISCHARGED outright for
+every `costO`, hence at the progAll witness, by defining the
+algebraic cost from the boolean cost through Int→Bool decoding
+(`costAOfCostO` below): the field constrains only the agreement
+equation, and the constructed `costA` satisfies it by cases on
+`O a`. Honest scope note (not faked): this `costA` is not an
+independent algebraic evaluator -- it is `costO` postcomposed
+with decoding, so it carries no algebraic content beyond B2's
+equation. The intended stronger reading (an independently
+defined evaluator, e.g. clamped `AevalC` of BridgeInstShadow,
+agreeing with the boolean cost) is named below as
+`AlgEvalAgreementHyp` and remains OPEN-LEAN; nothing in the
+banked v4 chain consumes either form. `progAll_tmCost_at_fuelOf`
+is not used and not needed: B2's equation is about
+`costO`/`costA`, not about tmCost. -/
+
+/-- CostA defined from a boolean cost by Int→Bool decoding
+(`x ≠ 0` read as true). -/
+def costAOfCostO {Alg : Type} (costO : (Alg → Bool) → Alg → Cost) :
+    (Alg → Int) → Alg → Cost :=
+  fun OA A => costO (fun a => OA a != 0) A
+
+/-- B2 DISCHARGED at field-statement level, unconditionally
+for every boolean cost (hence at the progAll witness costO):
+the constructed `costAOfCostO` satisfies `costA_bool` by cases
+on `O a`. See the section docstring for the scope note: this
+discharge is of the field equation as stated, not of an
+independent algebraic evaluator. -/
+theorem b2Field_of_costO {Alg : Type} (costO : (Alg → Bool) → Alg → Cost) :
+    B2Field Alg costO (costAOfCostO costO) := by
+  refine ⟨fun O A => ?_⟩
+  show costO (fun a => (if O a then (1 : Int) else 0) != 0) A = costO O A
+  congr 1
+  funext a
+  by_cases h : O a <;> simp [h]
+
+/-- Stronger intended B2 reading (named, OPEN): an independently
+given algebraic evaluator `costA` (not defined from `costO`)
+agrees with the boolean cost. The clamped-evaluator replay
+(`algCostBridge_bool`, BridgeTransferShadow:431) is the banked
+shape for the sister slot instance; no Circ/progAll instance is
+claimed here. -/
+structure AlgEvalAgreementHyp (Alg : Type)
+    (costO : (Alg → Bool) → Alg → Cost)
+    (costA : (Alg → Int) → Alg → Cost) where
+  independent_agree : ∀ (O : Alg → Bool) (A : Alg),
+    costA (fun a => if O a then (1 : Int) else 0) A = costO O A
+
+/-! ## 17. B4 factoring (loop_transfer_decomp_05)
+
+B4 verbatim (BridgeTransferShadow:233-234): `status : RichPad
+beta ∨ ∃ κ, (∀ p, beta p = κ p.1) ∧ SeparatedClock κ` at
+`beta p = fuelOfC (decodeC p)` (progAll witness, Sec. 15).
+Tension: `beta` on the code alone requires `decodeC` to factor
+through `p.1` (second-component irrelevance), which an arbitrary
+decode satisfying `decode_encode` need not do:
+
+- Counterexample DISCHARGED below: a decode on `OCode × Nat`
+  with `decodeC (c, 0) = c` for all c (so beta-on-encode holds)
+  but `beta (code, 0) ≠ beta (code, 1)` -- no code-only κ exists.
+  Hence factoring is false for arbitrary decodeC; second-
+  component dependence is the exact obstruction.
+- Corrected decode DISCHARGED conditional on injectivity:
+  from Sec. 10's on-image decode `decode` for
+  `encode c = (progC c, 0)`, the snd-irrelevant modification
+  `decode' p := decode (p.1, 0)` still satisfies
+  `decode' (progC c, 0) = c` and makes `beta' p = fuelOfC (decode' p)`
+  factor through `p.1` by definition (`beta_code factored`).
+  Hypotheses consumed: `CodingInjectiveHyp` only (loop_21
+  outcome not assumed; injectivity is the named hyp).
+- Status assembly: factoring alone does not give B4; the
+  separated disjunct also needs `SeparatedClock κ` (named hyp
+  `hsep` below, OPEN), and the rich disjunct needs
+  `RichPad beta` (loop_03 `b4Field_of_richPad`). -/
+
+/-- B4 factoring is FALSE for arbitrary decodeC satisfying
+`decode_encode`: concrete counterexample at `CircT = OCode`,
+`progC = id`, decode second-component-sensitive, fuelOf
+distinguishing `.zero` from `.succ _` (kernel, by decide/simp
+on the two points `(OCode.zero, 0)` and `(OCode.zero, 1)`). -/
+theorem beta_not_codeOnly_counterexample :
+    ∃ (fuelOfC : OCode → Nat) (decodeC : OCode × Nat → OCode),
+      (∀ c, decodeC (c, 0) = c) ∧
+      ¬ ∃ κ : OCode → Nat, ∀ p, fuelOfC (decodeC p) = κ p.1 := by
+  refine ⟨fun c => if c = OCode.zero then 0 else 1,
+    fun p => if p.2 = 0 then p.1 else OCode.left, ?_, ?_⟩
+  · intro c
+    simp
+  · rintro ⟨κ, hκ⟩
+    have h0 := hκ (OCode.zero, 0)
+    have h1 := hκ (OCode.zero, 1)
+    simp at h0 h1
+    rw [← h0] at h1
+    exact absurd h1 (by decide)
+
+/-- B4 factoring DISCHARGED conditional on injectivity, via
+the snd-irrelevant decode modification: there is a decode
+satisfying `decode_encode` at input `0` whose induced clock
+`fuelOfC ∘ decode'` factors through the code component.
+Hypothesis consumed: `CodingInjectiveHyp` (named, Sec. 10). -/
+theorem beta_codeOnly_of_injective {CircT : Type} [Inhabited CircT]
+    {progC : CircT → OCode} {fuelOfC : CircT → Nat}
+    (Hinj : CodingInjectiveHyp CircT progC) :
+    ∃ (decode' : OCode × Nat → CircT) (κ : OCode → Nat),
+      (∀ c, decode' (progC c, 0) = c) ∧
+      ∀ p, fuelOfC (decode' p) = κ p.1 := by
+  obtain ⟨decode, hdec, _⟩ :=
+    exists_onImage_retraction (fun c : CircT => (progC c, 0))
+      (fun a b hab => Hinj.injective (Prod.ext_iff.mp hab).1)
+  refine ⟨fun p => decode (p.1, 0), fun code => fuelOfC (decode (code, 0)), ?_, ?_⟩
+  · intro c
+    exact hdec c
+  · intro p
+    rfl
+
+/-- B4 separated disjunct DISCHARGED as glue: factoring at `κ`
+plus a separated-clock witness at the same `κ` gives the
+status field. `SeparatedClock κ` remains a named hypothesis
+(OPEN); factoring alone is insufficient (Sec. 17 docstring). -/
+theorem b4Field_of_factored_separated {beta : OCode × Nat → Nat}
+    {κ : OCode → Nat} (hfac : ∀ p, beta p = κ p.1)
+    (hsep : SeparatedClock κ) : B4Field beta :=
+  ⟨Or.inr ⟨κ, hfac, hsep⟩⟩
+
+/-! ## 18. Assembly attempt: progAll-witness on-image BridgeData
+
+Instantiation of `bridgeDataOnImageReplay_of_fields` (Sec. 11)
+at the progAll witness parameters, with B2 discharged outright
+(Sec. 16, constructed costA) and B4 conditional on the factored
+separated form (Sec. 17). Conclusion is conditional on exactly
+the named hypotheses in the theorem binder list: injectivity,
+oracle alignment, exactness (banked progAll_tmCost shape),
+cost definition, universal, hf_notQ, cost_nonconstant,
+checker (T7), separated-clock witness. No field is faked;
+this is the updated disposition table in theorem form. -/
+
+/-- ProgAll-witness on-image BridgeData assembly (conditional):
+Nonempty on-image BridgeData at `Alg = CircT`,
+`encode c = (progC c, 0)`, decode `decode'`,
+`beta = fuelOfC ∘ decode'`, constructed `costAOfCostO`.
+B2 discharged outright (Sec. 16); B4 via factored-separated
+(`hfac` + named `hsep`, Sec. 17); B1 via Sec. 15 transported
+theorem on `decode'`. The decode'/κ pair is supplied by
+`beta_codeOnly_of_injective` (Sec. 17) conditional on
+`CodingInjectiveHyp`; threading that existential through
+`horacle`/`hsep` is the composition recorded in
+loop_transfer_decomp_05 Sec. 3 (hypotheses here are stated at
+the supplied decode'/κ, no definitional matching faked). -/
+theorem progAllBridgeDataOnImage_of_namedFields {CircT : Type}
+    [Nontrivial CircT]
+    {progC : CircT → OCode} {fuelOfC : CircT → Nat}
+    {decode' : OCode × Nat → CircT} {κ : OCode → Nat}
+    {costO : (CircT → Bool) → CircT → Cost}
+    {evalQ : (Nat → Bool) → CircT → Nat}
+    {OnatOf : (CircT → Bool) → (Nat → Bool)}
+    {Qb : Cost → Bool}
+    (hdec' : ∀ c, decode' (progC c, 0) = c)
+    (hfac : ∀ p, fuelOfC (decode' p) = κ p.1)
+    (hexact : ∀ (Onat : Nat → Bool) (c : CircT),
+      tmCost Onat (fuelOfC c) (progC c) 0 = (fuelOfC c, evalQ Onat c))
+    (horacle : ∀ (O : CircT → Bool) (n : Nat),
+      O (decode' (OCode.query, n)) = OnatOf O n)
+    (hcost : ∀ (O : CircT → Bool) (c : CircT),
+      costO O c = (fuelOfC c, evalQ (OnatOf O) c))
+    (huniv : ∀ A, Qb (costO (fun _ => false) A) = true)
+    (hfnotQ : Qb (0, 1) = false)
+    (hcostnc : ∃ A B : CircT, costO (fun _ => false) A ≠ costO (fun _ => false) B)
+    (hchk : CheckerOf Qb)
+    (hsep : SeparatedClock κ) :
+    Nonempty BridgeDataOnImageReplay := by
+  have htmg : ∀ (O : CircT → Bool) (c : CircT),
+      costO O c =
+        tmCost (fun n => O (decode' (OCode.query, n)))
+          ((fun p => fuelOfC (decode' p)) ((progC c, 0)))
+          ((progC c, 0)).1 ((progC c, 0)).2 := by
+    intro O c
+    have h := tm_grounded_of_exact_and_align (decodeC := decode')
+      (progC := progC) (fuelOfC := fuelOfC) (costO := costO)
+      (evalQ := evalQ) (OnatOf := OnatOf) hdec' hexact
+      (fun O n => horacle O n) hcost O c
+    exact h
+  have hb4 : B4Field (fun p => fuelOfC (decode' p)) :=
+    b4Field_of_factored_separated hfac hsep
+  exact ⟨bridgeDataOnImageReplay_of_fields (encode := fun c => (progC c, 0))
+    (decode := decode') (costO := costO)
+    (costA := costAOfCostO costO) (Qb := Qb)
+    (beta := fun p => fuelOfC (decode' p))
+    hdec' (fun p hp => by
+      obtain ⟨c, rfl⟩ := hp
+      show (progC (decode' (progC c, 0)), 0) = (progC c, 0)
+      rw [hdec'])
+    htmg (b2Field_of_costO costO) huniv hfnotQ hcostnc hchk
+    hb4⟩
+
 #print axioms prec_single_of_fields
+#print axioms costAOfCostO
+#print axioms b2Field_of_costO
+#print axioms beta_not_codeOnly_counterexample
+#print axioms beta_codeOnly_of_injective
+#print axioms b4Field_of_factored_separated
+#print axioms progAllBridgeDataOnImage_of_namedFields
 #print axioms accThrDecider_of_guardedDep
 #print axioms guardedShape9_of_clone
 #print axioms decider9_of_clone
