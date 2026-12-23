@@ -11259,6 +11259,54 @@ theorem mintHypF3_fraction_tendsto_paper (H : MintHypF3) :
             Real.sqrt (2 * (n : ℝ))) := rfl
 
 
+/-! ## Stage 47 (mint_17): final-step cost at runtime_rel scale
+
+At the final greedy step `|P| = k-1`, completions of
+`insert x P` are singletons
+(`completionsCount_insert_card_eq_one`: count
+`C(n-k,0) = 1`). Badness of that single completion
+costs a column enumeration: `|Spec (insert x P)| =
+2^{n-k}` specs × `perEvalCost` (mint_14 model).
+`badCheckCost h n k := 2^{n-k} · perEvalCost h n`,
+total final step `≤ (2h)·n²·2^{n-k}` — exactly the
+`runtime_rel` shape (DISCHARGED,
+`finalStepCost_le`). Intermediate steps remain above
+this scale (mint_14/15 gap factors), so `runtime_rel`
+as a total-runtime bound is still conditional; the
+final-step form is discharged. -/
+
+/-- DISCHARGED: final-step completions are singletons. -/
+theorem completionsCount_insert_card_eq_one_final {n : Nat}
+    {P : Finset (Fin n)} {x : Fin n} {k : Nat}
+    (hP : (insert x P).card = k) :
+    (completionsCount (insert x P) k).card = 1 := by
+  have h1 := card_powersetCard_filter_subset (insert x P) hP
+    (le_refl k)
+  simpa [completionsCount] using h1
+
+/-- Badness-check cost at final-spec scale: column
+specs `2^{n-k}` × per-spec gate evals. -/
+def badCheckCostFinal (h n k : Nat) : Nat :=
+  2 ^ (n - k) * perEvalCost h n
+
+/-- DISCHARGED (final-step total at runtime_rel
+shape): all candidates at the final step cost
+`≤ (2h)·n²·2^{n-k}`. -/
+theorem finalStepCost_le_final {n h k : Nat} (P : Finset (Fin n)) :
+    (∑ _x ∈ Finset.univ \ P, badCheckCostFinal h n k) ≤
+      (2 * h) * n * n * 2 ^ (n - k) := by
+  calc (∑ _x ∈ Finset.univ \ P, badCheckCostFinal h n k)
+      = (Finset.univ \ P).card * badCheckCostFinal h n k := by
+        rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
+    _ ≤ n * badCheckCostFinal h n k := by
+        have hcardle : (Finset.univ \ P).card ≤ n := by
+          have h1 := Finset.card_le_univ (Finset.univ \ P)
+          simpa using h1
+        exact Nat.mul_le_mul hcardle (Nat.le_refl _)
+    _ = (2 * h) * n * n * 2 ^ (n - k) := by
+        unfold badCheckCostFinal perEvalCost
+        ring
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -11351,6 +11399,8 @@ theorem mintHypF3_fraction_tendsto_paper (H : MintHypF3) :
 #print axioms badSpecs_fraction_avg_sqrt2
 #print axioms tendsto_majorant_paper2
 #print axioms mintHypF3_fraction_tendsto_paper
+#print axioms completionsCount_insert_card_eq_one_final
+#print axioms finalStepCost_le_final
 #print axioms choiceFamily3_correct_of_live
 #print axioms choiceFamily3_good_count
 #print axioms eventually_hpackHyper_large
@@ -11359,6 +11409,8 @@ theorem mintHypF3_fraction_tendsto_paper (H : MintHypF3) :
 #print axioms choiceFamily3_joint_correct_fraction
 #print axioms mintHypF3_fraction_tendsto_conditional
 #print axioms not_tendsto_smallTerm_bound_paper
+#print axioms completionsCount_insert_card_eq_one_final
+#print axioms finalStepCost_le_final
 #print axioms choiceFamily3_joint_count_le_of_code_ge
 #print axioms absWeightIn_le_inter
 #print axioms absWeightIn_mul_FmaxSpec_le_inter
