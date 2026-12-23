@@ -7438,6 +7438,437 @@ theorem greedySearchCost_le {k n perStep h : Nat}
         Nat.mul_le_mul (Nat.mul_le_mul hk (Nat.le_refl _)) hper
     _ = (2 * h) * n * n * (2 ^ (n - k)) := by ring
 
+/-! ## Stage 34 (mint_13): MintHypF2 gated class + weakened margin
+
+`GateMarginOK ε C` is the gated-class predicate
+(margin `2k`, weakened from mint_12's `3k`: the mint_12
+proof needs `(n-t+1)(j0-t+1) ≥ c·(s_g·k)` with `c>1`
+any constant once `t→∞` beats `2h`; with `t=k/8`,
+`j0 ≥ 2k`, ratio `≥ (7/8)(15/8) = 105/64 > 1` —
+minimal margin at this `t` is `c > 71/56`, so `2k` is
+a clean sufficient form, `3k` was not minimal).
+`eventually_hpackHyper_paper2` re-proves the packaged
+condition at margin `2k` (ratio `105/64`).
+Non-vacuity: `suppMinSeq n + 2·partKSeq ε n ≤ n`
+eventually (since `partKSeq ~ n^{ε/10} ≪ n`), and the
+all-ones gate has `suppAll = univ`, so the gated
+class is nonempty at paper parameters.
+`MintHypF2` replaces MintHypF's `hpackHyper` hypothesis
+field by class membership (GateMarginOK as theorem
+hypothesis) and adds `runtime_rel` (named relation
+field, Stage 35 disposition). -/
+
+/-- Gated-class predicate (margin form, class
+definition — not a hypothesis field). -/
+def GateMarginOK (ε : ℝ) {n h : Nat} (C : XorThrThr2 n h) :
+    Prop :=
+  ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+    ∀ j, suppMinSeq n + 2 * partKSeq ε n ≤
+      (suppAll (D.hidden j)).card
+
+/-- DISCHARGED (non-vacuity arithmetic):
+`suppMinSeq n + 2·partKSeq ε n ≤ n` eventually. -/
+theorem eventually_suppMin_add_two_mul_partK_le {ε : ℝ}
+    (hε0 : 0 < ε) (hε1 : ε < 1) :
+    ∀ᶠ (n : Nat) in atTop,
+      suppMinSeq n + 2 * partKSeq ε n ≤ n := by
+  have hge := ((tendsto_rpow_atTop
+    (show (0 : ℝ) < 1 - ε / 10 by linarith)).comp
+    tendsto_natCast_atTop_atTop).eventually_ge_atTop (12 : ℝ)
+  filter_upwards [eventually_ge_atTop 1, hge]
+    with n hn1 hge12
+  have hnR : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn1
+  have hn0 : (0 : ℝ) < (n : ℝ) := by linarith
+  have hkR : ((partKSeq ε n : Nat) : ℝ) ≤ (n : ℝ) / 6 := by
+    have hf : ((partKSeq ε n : Nat) : ℝ) ≤
+        (n : ℝ) ^ (ε / 10) :=
+      Nat.floor_le (Real.rpow_nonneg hn0.le _)
+    refine hf.trans ?_
+    have hprod : (n : ℝ) ^ (ε / 10) *
+        (n : ℝ) ^ (1 - ε / 10) = (n : ℝ) := by
+      rw [← Real.rpow_add hn0,
+        show ε / 10 + (1 - ε / 10) = (1 : ℝ) by ring,
+        Real.rpow_one]
+    have hge12' : (12 : ℝ) ≤ (n : ℝ) ^ (1 - ε / 10) := hge12
+    have hle : (n : ℝ) ^ (ε / 10) ≤ (n : ℝ) / 12 := by
+      rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 12)]
+      have h := mul_le_mul_of_nonneg_left hge12' 
+        (Real.rpow_nonneg hn0.le (ε / 10))
+      rw [hprod] at h
+      linarith [h]
+    linarith
+  have hmR : ((suppMinSeq n : Nat) : ℝ) ≤ (n : ℝ) / 2 := by
+    unfold suppMinSeq
+    exact Nat.floor_le (by positivity)
+  have hsum : ((suppMinSeq n + 2 * partKSeq ε n : Nat) : ℝ) ≤
+      (n : ℝ) := by
+    push_cast
+    linarith [hmR, hkR]
+  exact_mod_cast hsum
+
+/-- DISCHARGED (gated class nonempty): the all-ones
+gate satisfies the margin predicate eventually. -/
+theorem eventually_exists_gate_margin {ε : ℝ}
+    (hε0 : 0 < ε) (hε1 : ε < 1) :
+    ∀ᶠ (n : Nat) in atTop,
+      ∃ g : ThrGate n, suppMinSeq n + 2 * partKSeq ε n ≤
+        (suppAll g).card := by
+  filter_upwards [eventually_suppMin_add_two_mul_partK_le
+    hε0 hε1] with n hn
+  refine ⟨⟨fun _ => 1, 0⟩, ?_⟩
+  have hcard : (suppAll (⟨fun _ => 1, 0⟩ : ThrGate n)).card =
+      n := by
+    simp [suppAll]
+  rw [hcard]
+  exact hn
+
+theorem eventually_hpackHyper_paper2 {ε : ℝ}
+    (hε0 : 0 < ε) (hε1 : ε < 1) :
+    ∀ᶠ (n : Nat) in atTop, ∀ {h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ sizeBoundSeq ε n →
+      (∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+        ∀ j, suppMinSeq n + 2 * partKSeq ε n ≤
+          (suppAll (D.hidden j)).card) →
+      ∃ t : Nat, t ≤ partKSeq ε n ∧ 0 < suppMinSeq n ∧
+        ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+        ∀ j, suppMinSeq n ≤ (suppAll (D.hidden j)).card ∧
+          t ≤ (suppAll (D.hidden j)).card - suppMinSeq n + 1 ∧
+          (2 * h) * (((suppAll (D.hidden j)).card *
+            partKSeq ε n) ^ t) <
+            (((n - t + 1) *
+              (((suppAll (D.hidden j)).card - suppMinSeq n + 1) -
+                t + 1)) ^ t) := by
+  obtain ⟨M, hM⟩ := exists_nat_gt (25 / ε)
+  have hMε : (5 / 2 : ℝ) ≤ (M : ℝ) * (ε / 10) := by
+    have h1 : (25 : ℝ) < (M : ℝ) * ε :=
+      (div_lt_iff₀ hε0).mp hM
+    have e : (M : ℝ) * (ε / 10) = ((M : ℝ) * ε) / 10 := by ring
+    rw [e]
+    linarith
+  have ht_tendsto : Tendsto (fun n : Nat => partKSeq ε n / 8)
+      atTop atTop := by
+    rw [tendsto_atTop_atTop]
+    intro b
+    have hge := ((tendsto_rpow_atTop
+      (show (0 : ℝ) < ε / 10 by linarith)).comp
+      tendsto_natCast_atTop_atTop).eventually_ge_atTop
+      (((8 * b + 8 : Nat)) : ℝ)
+    obtain ⟨N, hN⟩ := eventually_atTop.1 hge
+    refine ⟨N, fun n hn => ?_⟩
+    have hkn : 8 * b + 8 ≤ ⌊(n : ℝ) ^ (ε / 10)⌋₊ :=
+      Nat.le_floor (hN n hn)
+    unfold partKSeq
+    exact (Nat.le_div_iff_mul_le (by norm_num)).mpr (by omega)
+  have ho : (fun n : Nat => ((partKSeq ε n / 8 : Nat) : ℝ) ^ M)
+      =o[atTop] (fun n : Nat => ((105 / 64 : ℝ)) ^ (partKSeq ε n / 8)) := by
+    have h := isLittleO_pow_const_const_pow_of_one_lt (R := ℝ) M
+      (show (1 : ℝ) < 105 / 64 by norm_num)
+    have hcomp := h.comp_tendsto ht_tendsto
+    simpa [Function.comp_def] using hcomp
+  have h17 : ∀ᶠ (n : Nat) in atTop,
+      (17 * ((partKSeq ε n / 8 : Nat) : ℝ)) ^ M ≤
+        (1 / 4) * ((105 / 64 : ℝ)) ^ (partKSeq ε n / 8) := by
+    have hcpos : (0 : ℝ) < (4 * (17 : ℝ) ^ M)⁻¹ := by positivity
+    have hbound := ho.forall_isBigOWith hcpos
+    filter_upwards [hbound] with n hn
+    simp only [Real.norm_eq_abs,
+      abs_of_nonneg (by positivity : (0 : ℝ) ≤
+        ((partKSeq ε n / 8 : Nat) : ℝ) ^ M),
+      abs_of_nonneg (by positivity : (0 : ℝ) ≤
+        ((105 / 64 : ℝ)) ^ (partKSeq ε n / 8))] at hn
+    have h17pos : (0 : ℝ) < (17 : ℝ) ^ M := by positivity
+    calc (17 * ((partKSeq ε n / 8 : Nat) : ℝ)) ^ M
+        = (17 : ℝ) ^ M *
+            (((partKSeq ε n / 8 : Nat) : ℝ)) ^ M := by
+          rw [mul_pow]
+      _ ≤ (17 : ℝ) ^ M *
+            ((4 * (17 : ℝ) ^ M)⁻¹ *
+              ((105 / 64 : ℝ)) ^ (partKSeq ε n / 8)) :=
+          mul_le_mul_of_nonneg_left hn h17pos.le
+      _ = (1 / 4) * ((105 / 64 : ℝ)) ^ (partKSeq ε n / 8) := by
+          have hne : ((17 : ℝ)) ^ M ≠ 0 := ne_of_gt h17pos
+          field_simp
+  have hrpow8 : ∀ᶠ (n : Nat) in atTop,
+      (8 : ℝ) ≤ (n : ℝ) ^ (ε / 10) :=
+    ((tendsto_rpow_atTop (show (0 : ℝ) < ε / 10 by
+      linarith)).comp
+      tendsto_natCast_atTop_atTop).eventually_ge_atTop 8
+  filter_upwards [eventually_ge_atTop 2, h17, hrpow8]
+    with n hn2 h17n hrpow8n
+  intro h C hgate hmargin
+  have hnR : (1 : ℝ) ≤ (n : ℝ) := by
+    have : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn2
+    linarith
+  have hnR0 : (0 : ℝ) ≤ (n : ℝ) := by linarith
+  have hkge8 : 8 ≤ partKSeq ε n := by
+    have h1 : ((8 : Nat) : ℝ) ≤ (n : ℝ) ^ (ε / 10) := by
+      simpa using hrpow8n
+    exact Nat.le_floor h1
+  have hk1 : 1 ≤ partKSeq ε n := by omega
+  have ht1 : 1 ≤ partKSeq ε n / 8 := by omega
+  have htk : partKSeq ε n / 8 ≤ partKSeq ε n :=
+    Nat.div_le_self _ _
+  have hm0pos : 0 < suppMinSeq n := by
+    have h1 : ((1 : Nat) : ℝ) ≤ (n : ℝ) / 2 := by
+      have h2 : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn2
+      simp only [Nat.cast_one]
+      linarith
+    have h3 : 1 ≤ ⌊(n : ℝ) / 2⌋₊ := Nat.le_floor h1
+    unfold suppMinSeq
+    omega
+  have hklen : partKSeq ε n ≤ n := by
+    have h1 : ((partKSeq ε n : Nat) : ℝ) ≤ (n : ℝ) := by
+      have hf : ((partKSeq ε n : Nat) : ℝ) ≤ (n : ℝ) ^ (ε / 10) :=
+        Nat.floor_le (Real.rpow_nonneg hnR0 _)
+      refine hf.trans ?_
+      have h2 : (n : ℝ) ^ (ε / 10) ≤ (n : ℝ) ^ (1 : ℝ) :=
+        Real.rpow_le_rpow_of_exponent_le hnR (by linarith)
+      rwa [Real.rpow_one] at h2
+    exact_mod_cast h1
+  have hsizeSpec : ((sizeBoundSeq ε n : Nat) : ℝ) ≤
+      2 * (n : ℝ) ^ (5 / 2 : ℝ) := by
+    have hceil : ((sizeBoundSeq ε n : Nat) : ℝ) ≤
+        (n : ℝ) ^ (5 / 2 - ε) + 1 := by
+      unfold sizeBoundSeq
+      exact le_of_lt (Nat.ceil_lt_add_one (by positivity))
+    refine hceil.trans ?_
+    have hmono : (n : ℝ) ^ (5 / 2 - ε) ≤ (n : ℝ) ^ (5 / 2 : ℝ) :=
+      Real.rpow_le_rpow_of_exponent_le hnR (by linarith)
+    have h1 : (1 : ℝ) ≤ (n : ℝ) ^ (5 / 2 : ℝ) :=
+      Real.one_le_rpow hnR (by norm_num)
+    linarith
+  have hn52 : (n : ℝ) ^ (5 / 2 : ℝ) ≤
+      (17 * ((partKSeq ε n / 8 : Nat) : ℝ)) ^ M := by
+    calc (n : ℝ) ^ (5 / 2 : ℝ)
+        ≤ (n : ℝ) ^ ((M : ℝ) * (ε / 10)) :=
+          Real.rpow_le_rpow_of_exponent_le hnR hMε
+      _ = ((n : ℝ) ^ (ε / 10)) ^ M := by
+          rw [← Real.rpow_natCast, ← Real.rpow_mul hnR0]
+          congr 1
+          ring
+      _ ≤ (((partKSeq ε n : Nat) : ℝ) + 1) ^ M := by
+          apply pow_le_pow_left₀ (Real.rpow_nonneg hnR0 _)
+          have hf := Nat.lt_floor_add_one ((n : ℝ) ^ (ε / 10))
+          exact le_of_lt hf
+      _ ≤ (17 * ((partKSeq ε n / 8 : Nat) : ℝ)) ^ M := by
+          apply pow_le_pow_left₀ (by positivity)
+          have hk8 : partKSeq ε n ≤ 8 * (partKSeq ε n / 8) + 7 := by
+            omega
+          have hk8R : ((partKSeq ε n : Nat) : ℝ) ≤
+              8 * ((partKSeq ε n / 8 : Nat) : ℝ) + 7 := by
+            exact_mod_cast hk8
+          have ht1R : (1 : ℝ) ≤
+              ((partKSeq ε n / 8 : Nat) : ℝ) := by
+            exact_mod_cast ht1
+          linarith
+  have h2hNat : 2 * h ≤ sizeBoundSeq ε n := by
+    have hs : 2 * h + 2 ≤ sizeBoundSeq ε n := hgate
+    omega
+  have h2t : ((2 * h : Nat) : ℝ) <
+      ((105 / 64 : ℝ)) ^ (partKSeq ε n / 8) := by
+    have h2hR : ((2 * h : Nat) : ℝ) ≤
+        ((sizeBoundSeq ε n : Nat) : ℝ) := by exact_mod_cast h2hNat
+    have hpos2 : (0 : ℝ) < ((105 / 64 : ℝ)) ^ (partKSeq ε n / 8) := by
+      positivity
+    linarith [h2hR, hsizeSpec, hn52, h17n, hpos2]
+  refine ⟨partKSeq ε n / 8, htk, hm0pos, ?_⟩
+  intro D hD j
+  have hg := hmargin D hD j
+  refine ⟨le_trans (Nat.le_add_right _ _) hg, by omega, ?_⟩
+  have hsle : (suppAll (D.hidden j)).card ≤ n := by
+    have h1 := Finset.card_le_univ (suppAll (D.hidden j))
+    simpa using h1
+  have ht8 : 8 * ((partKSeq ε n / 8 : Nat) : ℝ) ≤
+      ((partKSeq ε n : Nat) : ℝ) := by
+    have h1 : (partKSeq ε n / 8) * 8 ≤ partKSeq ε n :=
+      Nat.div_mul_le_self _ _
+    have h2 : (((partKSeq ε n / 8) * 8 : Nat) : ℝ) ≤
+        ((partKSeq ε n : Nat) : ℝ) := by exact_mod_cast h1
+    push_cast at h2
+    linarith
+  have hDge : ((105 / 64 : ℝ)) * (((suppAll (D.hidden j)).card : ℝ) *
+        ((partKSeq ε n : Nat) : ℝ)) ≤
+      (((n - partKSeq ε n / 8 + 1 : Nat)) : ℝ) *
+        ((((suppAll (D.hidden j)).card - suppMinSeq n + 1) -
+          partKSeq ε n / 8 + 1 : Nat) : ℝ) := by
+    have hA : (7 / 8) * (n : ℝ) ≤
+        (((n - partKSeq ε n / 8 + 1 : Nat)) : ℝ) := by
+      have htlen : partKSeq ε n / 8 ≤ n :=
+        le_trans htk hklen
+      rw [Nat.cast_add, Nat.cast_sub htlen, Nat.cast_one]
+      have hklenR : ((partKSeq ε n : Nat) : ℝ) ≤ (n : ℝ) := by
+        exact_mod_cast hklen
+      push_cast
+      linarith
+    have hB : (15 / 8) * ((partKSeq ε n : Nat) : ℝ) ≤
+        ((((suppAll (D.hidden j)).card - suppMinSeq n + 1) -
+          partKSeq ε n / 8 + 1 : Nat) : ℝ) := by
+      have hNat : 2 * partKSeq ε n - partKSeq ε n / 8 + 2 ≤
+          ((suppAll (D.hidden j)).card - suppMinSeq n + 1) -
+            partKSeq ε n / 8 + 1 := by omega
+      have hcast : ((2 * partKSeq ε n - partKSeq ε n / 8 + 2 : Nat) : ℝ) ≤
+          ((((suppAll (D.hidden j)).card - suppMinSeq n + 1) -
+            partKSeq ε n / 8 + 1 : Nat) : ℝ) := by
+        exact_mod_cast hNat
+      have hsub : partKSeq ε n / 8 ≤ 2 * partKSeq ε n := by omega
+      set E := ((((suppAll (D.hidden j)).card - suppMinSeq n + 1) -
+          partKSeq ε n / 8 + 1 : Nat) : ℝ) with hEdef
+      rw [Nat.cast_add, Nat.cast_sub hsub, Nat.cast_mul] at hcast
+      push_cast at hcast
+      linarith
+    have hsleR : ((suppAll (D.hidden j)).card : ℝ) ≤ (n : ℝ) := by
+      exact_mod_cast hsle
+    have hprod := mul_le_mul hA hB (by positivity) (by positivity)
+    have hsk : ((suppAll (D.hidden j)).card : ℝ) *
+          ((partKSeq ε n : Nat) : ℝ) ≤
+        (n : ℝ) * ((partKSeq ε n : Nat) : ℝ) :=
+      mul_le_mul_of_nonneg_right hsleR (by positivity)
+    nlinarith [hprod, hsk,
+      mul_nonneg hnR0 (show (0 : ℝ) ≤
+        ((partKSeq ε n : Nat) : ℝ) by positivity)]
+  have hltR : ((2 * h : Nat) : ℝ) *
+        ((((suppAll (D.hidden j)).card : ℝ) *
+          ((partKSeq ε n : Nat) : ℝ)) ^ (partKSeq ε n / 8)) <
+      (((((n - partKSeq ε n / 8 + 1 : Nat)) : ℝ) *
+        ((((suppAll (D.hidden j)).card - suppMinSeq n + 1) -
+          partKSeq ε n / 8 + 1 : Nat) : ℝ)) ^
+        (partKSeq ε n / 8)) := by
+    calc ((2 * h : Nat) : ℝ) *
+          ((((suppAll (D.hidden j)).card : ℝ) *
+            ((partKSeq ε n : Nat) : ℝ)) ^
+            (partKSeq ε n / 8))
+        < ((105 / 64 : ℝ)) ^ (partKSeq ε n / 8) *
+            ((((suppAll (D.hidden j)).card : ℝ) *
+              ((partKSeq ε n : Nat) : ℝ)) ^
+              (partKSeq ε n / 8)) :=
+          mul_lt_mul_of_pos_right h2t
+            (pow_pos (by exact_mod_cast
+              Nat.mul_pos (by omega) hk1) _)
+      _ = (((105 / 64 : ℝ)) * (((suppAll (D.hidden j)).card : ℝ) *
+              ((partKSeq ε n : Nat) : ℝ))) ^
+            (partKSeq ε n / 8) := (mul_pow _ _ _).symm
+      _ ≤ (((((n - partKSeq ε n / 8 + 1 : Nat)) : ℝ) *
+            ((((suppAll (D.hidden j)).card - suppMinSeq n + 1) -
+              partKSeq ε n / 8 + 1 : Nat) : ℝ)) ^
+            (partKSeq ε n / 8)) :=
+          pow_le_pow_left₀ (by positivity) hDge _
+  exact_mod_cast hltR
+
+/-- MintHypF2 bundle: MintHypF fields minus the
+`hpackHyper` hypothesis (replaced by GateMarginOK
+class membership in the assembly), plus the named
+`runtime_rel` relation field. -/
+structure MintHypF2 where
+  ε : ℝ
+  hε0 : 0 < ε
+  hε1 : ε < 1
+  Hd : MintHypD
+  Hf : FastEstimateHyp
+  W0 : Nat
+  suppMin : Nat → Nat
+  hS : Hd.sizeBound = sizeBoundSeq ε
+  hk : Hd.partK = partKSeq ε
+  hB : Hd.boundB = boundBSeq ε
+  hm : suppMin = suppMinSeq
+  hW : ∀ {n h : Nat} (C : XorThrThr2 n h),
+    sizeOf C ≤ Hd.sizeBound n →
+    ∀ (D : ThrThr2 n h), D = C.left ∨ D = C.right →
+    ∀ j, BoundedWeight W0 (D.hidden j)
+  runtime_rel : ∀ {n h : Nat} (C : XorThrThr2 n h),
+    sizeOf C ≤ Hd.sizeBound n →
+    Hd.runtime n ≤ (2 * h) * n * n * 2 ^ (n - Hd.partK n)
+
+/-- CONDITIONAL composition (mint_13): like MintHypF
+but the fraction component is eventual and gated by
+`GateMarginOK` class membership; runtime component is
+the named `runtime_rel` field (per-step bound remains
+inside it; greedy potential correctness is Stage 35,
+`exists_completion_potential_le`). -/
+theorem capp12_gated_of_mintHypF2 (H : MintHypF2) :
+    (∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ H.Hd.sizeBound n →
+      |avgEstimate C (H.Hd.part C) (H.Hd.boundB n)
+          (claim611Hyp_proved.estCol C (H.Hd.part C)) -
+        C.acceptProb| ≤ H.Hd.errBad n) ∧
+    (∀ᶠ (n : Nat) in atTop, ∀ {h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ H.Hd.sizeBound n → GateMarginOK H.ε C →
+      ∃ I : Finset (Fin n), I.card = H.Hd.partK n ∧
+        ((badSpecs C I (H.Hd.boundB n)).card : ℝ) /
+            (2 : ℝ) ^ (n - H.Hd.partK n) ≤
+          errBadFiber H.Hd.sizeBound H.Hd.partK H.Hd.boundB
+            H.suppMin H.W0 n) ∧
+    Tendsto (errBadFiber H.Hd.sizeBound H.Hd.partK
+      H.Hd.boundB H.suppMin H.W0) atTop (nhds 0) ∧
+    (∀ {n h : Nat} (C : XorThrThr2 n h) {b : Nat},
+      BoundedWidth b C →
+      ∀ (I : Finset (Fin n)) {s t q v t' Rr Aa : Nat},
+      3 * ((2 * b + 1) * 2 ^ (4 * b)) ≤ 2 ^ s →
+      s ≤ I.card - t → t ≤ I.card → I.card ≤ n →
+      Rr ≤ 2 ^ q → Aa ≤ 2 ^ v → (q + v) + t' ≤ t →
+      collectiveTotalCost (Rr * Aa) C I ≤ 2 ^ (n - t')) ∧
+    (∀ ε : ℝ, 0 < ε → ε < 1 →
+      ∃ (δ c₀ : ℝ) (M' : Nat), ε < δ ∧ δ < 1 ∧ 0 < c₀ ∧
+        ∀ n, (H.Hf.runtime n : ℝ) ≤
+          M' * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M') ∧
+    (∀ {n h : Nat} (C : XorThrThr2 n h),
+      sizeOf C ≤ H.Hd.sizeBound n →
+      H.Hd.runtime n ≤
+        (2 * h) * n * n * 2 ^ (n - H.Hd.partK n)) := by
+  refine ⟨fun C hC => gated_accuracy_of_fastD H.Hd C hC, ?_,
+    tendsto_errBadFiber_of_mintHypD_paper H.hε0 H.hε1 H.W0
+      H.Hd H.hS H.hk H.hB H.hm,
+    fun C b hb I s t q v t' Rr Aa hs hst htI hIn hR hA hqt =>
+      choiceFamily_totalCost_le C hb I hs hst htI hIn hR hA hqt,
+    exponent_saving_of_fast H.Hf,
+    fun C hC => H.runtime_rel C hC⟩
+  filter_upwards [eventually_hpackHyper_paper2 H.hε0 H.hε1]
+    with n hn
+  intro h C hgate hmargin
+  have hgate' : sizeOf C ≤ sizeBoundSeq H.ε n := by
+    rw [← H.hS]
+    exact hgate
+  obtain ⟨t, htk, hm0pos, hpack⟩ := hn C hgate' hmargin
+  have hkEq : H.Hd.partK n = partKSeq H.ε n := congrFun H.hk n
+  have hmEq : H.suppMin n = suppMinSeq n := congrFun H.hm n
+  by_cases hk0 : 0 < H.Hd.partK n
+  · have hk0' : 0 < partKSeq H.ε n := by
+      rw [← hkEq]
+      exact hk0
+    have hkn' : partKSeq H.ε n ≤ n := by
+      rw [← hkEq]
+      exact H.Hd.partK_le n
+    obtain ⟨I, hkI, hgood⟩ :=
+      exists_partition_support_ge_hyper C hk0' hkn' hm0pos
+        htk hpack
+    have hkI2 : I.card = H.Hd.partK n := by
+      rw [hkEq]
+      exact hkI
+    have hsize : 2 * h ≤ H.Hd.sizeBound n := by
+      have hs : 2 * h + 2 ≤ H.Hd.sizeBound n := hgate
+      omega
+    have h𝒥sub : ({I} : Finset (Finset (Fin n))) ⊆
+        Finset.powersetCard (H.Hd.partK n) Finset.univ := by
+      intro x hx
+      rw [Finset.mem_singleton] at hx
+      rw [hx, Finset.mem_powersetCard]
+      exact ⟨Finset.subset_univ _, hkI2⟩
+    obtain ⟨I', hkI', hfrac⟩ :=
+      badSpecs_fraction_le_errBadFiber_supp C {I} h𝒥sub
+        (k := H.Hd.partK n) (B := H.Hd.boundB n) (W0 := H.W0)
+        (m0 := H.suppMin n) (S := H.Hd.sizeBound n)
+        (Finset.singleton_nonempty I) hk0 (H.Hd.partK_le n)
+        hsize (fun D hD j => H.hW C hgate D hD j)
+        (fun I' hI' D hD j => by
+          rw [Finset.mem_singleton] at hI'
+          rw [hI', hmEq]
+          exact hgood D hD j)
+    exact ⟨I', hkI', hfrac⟩
+  · refine ⟨∅, ?_, ?_⟩
+    · rw [Finset.card_empty, Nat.eq_zero_of_not_pos hk0]
+    · rw [badSpecs_empty_card]
+      simp only [Nat.cast_zero, zero_div]
+      exact errBadFiber_nonneg _ _ _ _ H.W0 n
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -7471,20 +7902,15 @@ theorem greedySearchCost_le {k n perStep h : Nat}
 #print axioms capp12_of_fast
 #print axioms exists_pivotal_pair_of_nonconst
 #print axioms sum_badFull_mul_le
-#print axioms exists_good_partition
 #print axioms sensTotal_le
 #print axioms naive_total_opCount
 #print axioms sharedOpCount_eq_naive
 #print axioms transformOpCount_le_of_deg_count
 #print axioms gateBadSpecs_le
-#print axioms exists_good_partition_fiber
-#print axioms exists_good_partition_eo
 #print axioms FmaxSpec_eq_FmaxSpecAbs
 #print axioms fiberAbs_card_le
 #print axioms absWeightIn_mul_FmaxSpec_le
-#print axioms exists_good_partition_eoOf
 #print axioms heo_of_boundedWeight
-#print axioms exists_good_partition_eoOf_of_gates
 #print axioms exists_large_weight_wsizeOf1
 #print axioms natAbs_lt_two_pow_wsizeOf_left
 #print axioms capp12_gated_of_eoOf_mint08
@@ -7514,6 +7940,10 @@ theorem greedySearchCost_le {k n perStep h : Nat}
 #print axioms eventually_choice_family2_degree_floor
 #print axioms enumSearchCost_le
 #print axioms greedySearchCost_le
+#print axioms eventually_suppMin_add_two_mul_partK_le
+#print axioms eventually_exists_gate_margin
+#print axioms eventually_hpackHyper_paper2
+#print axioms capp12_gated_of_mintHypF2
 #print axioms sq_tendsto_zero_of_relations
 #print axioms paper_num_bound
 #print axioms paper_den_bound
