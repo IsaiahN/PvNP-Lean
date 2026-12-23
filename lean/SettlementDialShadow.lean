@@ -2342,6 +2342,111 @@ theorem sepTC0_of_patternRealization {CircD : Nat → Type}
     SepTC0 Lang memNEXP memTC0 :=
   sepTC0_of_estimator htransfer (sepTC0Hyp_of_patternRealization H)
 
+/-! ## 19. loop_13: meta-estimator selection (pattern / weight-DP
+/ profile methods) and the general selection bound field
+
+Composition (paper §1): three method-cost upper bounds computed
+from circuit structure (pattern count via gate redundancy,
+frontier DP states via ordering width, profile counts via read
+structure dial_07), selection overhead poly(size). Runtime
+≤ min-method-cost + overhead (paper theorem; the field below
+carries the skeleton-grade sum form, min ≤ sum). The battery
+(§2) passes every banked family by some method and fails the
+random-subset adversarial family on all three costs
+simultaneously. Milestone-only. -/
+
+/-- Meta-estimator bundle (named): estimate/error/runtime with
+the three method costs and selection overhead explicit. The
+`runtime_bound` field is the selection theorem's skeleton
+form: runtime ≤ (sum of the three method bounds) + overhead,
+which the paper strengthens to min + overhead (min ≤ sum). -/
+structure MetaEstimatorHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  patCost : ∀ (d c : Nat), CircD d → Nat
+  dpCost : ∀ (d c : Nat), CircD d → Nat
+  profCost : ∀ (d c : Nat), CircD d → Nat
+  overhead : ∀ (d c : Nat), CircD d → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  runtime_bound : ∀ (d c : Nat) (C : CircD d),
+    runtime d c (inputLen d C) ≤
+      patCost d c C + dpCost d c C + profCost d c C + overhead d c C
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection: meta-estimator accuracy. -/
+theorem metaEstimator_accurate_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MetaEstimatorHyp CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate d c C hC
+
+/-- CONDITIONAL projection: meta-estimator runtime bound
+(selection theorem, sum form). -/
+theorem metaEstimator_runtime_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MetaEstimatorHyp CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) :
+    H.runtime d c (inputLen d C) ≤
+      H.patCost d c C + H.dpCost d c C + H.profCost d c C +
+        H.overhead d c C :=
+  H.runtime_bound d c C
+
+/-- General meta-selection field (named, REFUSED in general by
+the paper's random-subset adversarial family: all three method
+costs `2^{Ω(n)}` simultaneously). -/
+structure MissingLemma_MetaSelectionHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection of the general meta-selection field. -/
+theorem metaSelection_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MissingLemma_MetaSelectionHyp CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate d c C hC
+
+/-- A meta-estimator is a `SepTC0Hyp` estimator (method
+decomposition forgotten). DISCHARGED construction. -/
+def sepTC0Hyp_of_meta {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MetaEstimatorHyp CircD inputLen size acceptProb) :
+    SepTC0Hyp CircD inputLen size acceptProb :=
+  ⟨H.estimate, H.err, H.runtime, H.fast, H.err_tendsto_zero, H.accurate⟩
+
+/-- Meta-estimator plus named TC0 transfer give `SepTC0`
+(composition). Milestone-only. -/
+theorem sepTC0_of_meta {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {Lang : Type} {memNEXP memTC0 : Lang → Prop}
+    (htransfer : Tc0SepTransferHyp CircD inputLen size acceptProb Lang
+      memNEXP memTC0)
+    (H : MetaEstimatorHyp CircD inputLen size acceptProb) :
+    SepTC0 Lang memNEXP memTC0 :=
+  sepTC0_of_estimator htransfer (sepTC0Hyp_of_meta H)
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -2426,5 +2531,10 @@ theorem sepTC0_of_patternRealization {CircD : Nat → Type}
 #print axioms patternSearch_conditional
 #print axioms sepTC0Hyp_of_patternRealization
 #print axioms sepTC0_of_patternRealization
+#print axioms metaEstimator_accurate_conditional
+#print axioms metaEstimator_runtime_conditional
+#print axioms metaSelection_conditional
+#print axioms sepTC0Hyp_of_meta
+#print axioms sepTC0_of_meta
 
 end SettlementDialShadow
