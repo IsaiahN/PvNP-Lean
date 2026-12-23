@@ -587,3 +587,48 @@ are CLOSED (refuted); the paper's POINTWISE engine is NAMED
 Thm 5.2 is REDUCED to it (DISCHARGED); the Thm 4.5 bounded-weight fields and
 `dial_46` unchanged. No paper-strength residue is claimed discharged. No P=NP/P!=NP
 claim.
+
+---
+
+## ADDENDUM 2026-12-23 (mint_26): Thm 4.5 bounded-weight engine DISCHARGED unconditionally (universal `W0`); Stage 62 existential-`W` artifact diagnosed; unbounded-weight gap reduced to LTF weight-independent restriction
+
+`papers/loop_frontierb3b_mint_26.md` attempts the SECOND engine
+`MissingLemma_Thm45AvgCoverageBounded (ε)` (N2.B.5, mint_24 Stage 62). Kernel
+receipt: separate file `lean/FrontierB3bMint26.lean` built via the serialized
+slot (owner `mint-26`), `EXIT=0`, 0 warnings, 0 errors, 0 `sorryAx`, trio axioms
+`[propext, Classical.choice, Quot.sound]` (Lean `67c45668`).
+
+- N2.B.5 Stage 62 `MissingLemma_Thm45AvgCoverageBounded (ε)`: **DISCHARGED
+  (ARTIFACT)** (`thm45AvgCoverageBounded_artifact`,
+  `thm45PartitionSelectionBounded_artifact`). Stage 62 quantified `W : Nat → Nat`
+  existentially (`∃ part errAvg W, …`), so `W := fun _ => 0` forces all hidden
+  weights to `0` and `nonConstCount = 0`. Documented honestly as a quantifier-bug
+  artifact.
+- N2.B.5 NON-VACUOUS universal-`W0` bounded-weight engine
+  `MissingLemma_Thm45AvgCoverageUniform (ε) (W0)` and
+  `MissingLemma_Thm45PartitionSelectionUniform (ε) (W0)`: **DISCHARGED
+  UNCONDITIONALLY** for ALL `0 < ε < 1` and ALL `W0 : Nat`
+  (`thm45AvgCoverageUniform_discharged`,
+  `thm45PartitionSelectionUniform_discharged`), reusing the repo's already-banked
+  EO/Sperner + √-averaging machinery (`absWeightIn_mul_FmaxSpec_le_sqrt`,
+  `sum_card_inter_powersetCard`, `supp_div_sqrt_le`, `tendsto_majorant_paper2`,
+  `gateBadSpecs_le`). Zero external hypotheses needed for bounded-weight circuits
+  (and Stage 62's statement is also inhabited for any constant `W := fun _ => W0`
+  via `thm45AvgCoverageBounded_of_uniform`).
+- N2.B.5 UNBOUNDED `Int`-weight gap (`MissingLemma_Thm45AvgCoverage ε` /
+  `MissingLemma_Thm45PartitionSelection ε`): **REDUCED (CAPPED)** to the cited
+  external theorem `MissingLemma_LTFWeightIndepRestriction` (Peres 2004 / Kane
+  2014 / CTW STOC2026 weight-independent random-restriction non-constancy bound
+  `≤ C0 · k / √n` for arbitrary-weight LTFs); reductions
+  `thm45AvgCoverage_of_ltfWeightIndepRestriction` and
+  `thm45PartitionSelection_of_ltfWeightIndepRestriction` DISCHARGED.
+- N2.B.4 `MissingLemma_AlmanWilliamsPointwise` / `…1hotSUMPointwise` (mint_25):
+  unchanged.
+- N2.B.6 `dial_46`: O (unchanged, NOT landed).
+
+Updated N2.B open terms: 5 -> 4 named (`MissingLemma_AlmanWilliamsPointwise`,
+`MissingLemma_AlmanWilliams1hotSUMPointwise`,
+`MissingLemma_LTFWeightIndepRestriction`, `dial_46`). The bounded-weight Thm 4.5
+engine (`MissingLemma_Thm45AvgCoverageUniform` +
+`MissingLemma_Thm45PartitionSelectionUniform`) is CLOSED (DISCHARGED
+unconditionally). No P=NP/P!=NP claim.
