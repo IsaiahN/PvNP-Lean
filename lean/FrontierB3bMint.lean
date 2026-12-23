@@ -545,6 +545,290 @@ def MissingLemma_Transform32 : Prop :=
       (∀ x, T.eval x = C.eval x) ∧
         ∀ i, (T.poly i).DegreeBound D
 
+/-! ## Stage 2 (mint_02): transform construction
+
+Fragment basis (loop_frontierb3b_01 + hourly addendum +
+loop_research_tcb_01 W2, all SEARCH-TEXT-OPENED):
+- "SYM ⊆ POLYF2 [O(1)] ◦ 1hotSUM, where the SYM gate on the
+  left hand side may have poly(n) many wires to each input".
+- Hourly: "Apply Item 2 of Lemma 3.4 to C's middle layer, we
+  transform C into an ..." (truncated at fragment edge).
+- Thm 6.1 proof step 1 tail (research_tcb_01 W2): transform
+  to a circuit C* "where crucially each POLYF2[O(1)] gate has
+  only O(1) many different 1hotSUM" (truncated; what follows
+  "1hotSUM" is not in the fragment).
+- Thm 5.2 (research_tcb_01 W2): a collection of m =
+  O(n^{2.5-ε}) LTF gates and a partition I are given, and
+  multi-output polynomials of degree n^{1-ε/6} are output
+  with `1hotSUM(C(x)) = P_{r,a(z,r)}(C(x))` holding with
+  probability ≥ 1 - 2^{-n^{ε/500}} over the choice of r and
+  `x ∼ Column_z(I)` for good z. (Randomized agreement, not
+  exact identity; degree n^{1-ε/6}, not O(1).)
+
+DISCHARGED here: an explicit transform of EVERY
+`XorThrThr2` circuit (not only the symmetric subclass) into
+the `TransformedCircuit` shape of Stage 1, with acceptance
+preserved exactly (`eval_transform`, `acceptCount_transform`)
+and every POLY_F2 gate of degree at most `Fintype.card κ = 2h`
+(`transform_degreeBound`). Construction: the THR layer is
+all hidden gates of both sides; each output threshold gate
+(and their conjunction) is realized by the exact indicator
+polynomial over F₂ of its hidden-bit assignment set, evaluated
+on the one-hot expansion (`oneHotVec`); the integer SUM output
+gate computes `a + b - 2ab` (weights `![1,1,-2]`, threshold 1),
+which is XOR on bits.
+
+NOT discharged (named gap `MissingLemma_Transform32_v2`
+below): the O(1) degree clause and the "O(1) many different
+1hotSUM" per-gate clause of the fragment, the restriction to
+middle-layer SYM gates with poly(n) wires per input, and the
+paper's internal 1hotSUM definition (here `oneHotVec` is the
+minimal shape the construction needs; fields depending on
+that choice are UNGROUNDED-MINTING-TARGET). Our degree bound
+`2h` is exact-construction grade, not the paper's O(1). -/
+
+/-- The monomial selecting assignment `a`: the product over
+`j` of the one-hot variable matching `a j`. -/
+def monomialOf {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (a : κ → Bool) : Finset (κ × Fin 2) :=
+  Finset.univ.image (fun j => (j, if a j then (1 : Fin 2) else 0))
+
+theorem monomialOf_injective {κ : Type*} [Fintype κ] [DecidableEq κ] :
+    Function.Injective (monomialOf (κ := κ)) := by
+  intro a a' h
+  have key : ∀ (b : κ → Bool) (j : κ),
+      ((j, (1 : Fin 2)) ∈ monomialOf b) ↔ b j = true := by
+    intro b j
+    constructor
+    · intro hj
+      simp only [monomialOf, Finset.mem_image, Finset.mem_univ,
+        true_and] at hj
+      obtain ⟨i, hi⟩ := hj
+      have hij : i = j := congrArg Prod.fst hi
+      subst hij
+      have h2 := congrArg Prod.snd hi
+      cases hb : b i <;> simp [hb] at h2 ⊢
+    · intro hj
+      simp only [monomialOf, Finset.mem_image, Finset.mem_univ,
+        true_and]
+      exact ⟨j, by simp [hj]⟩
+  funext j
+  rw [Bool.eq_iff_iff, ← key a j, ← key a' j, h]
+
+/-- DISCHARGED: the monomial of `a` evaluated on the one-hot
+expansion of `b` is the exact indicator of `a = b` over F₂. -/
+theorem prod_monomialOf_oneHot {κ : Type*} [Fintype κ]
+    [DecidableEq κ] (a b : κ → Bool) :
+    ∏ i ∈ monomialOf a, oneHotVec b i =
+      (if a = b then (1 : ZMod 2) else 0) := by
+  have hinj : ∀ j ∈ (Finset.univ : Finset κ),
+      ∀ j' ∈ (Finset.univ : Finset κ),
+      (fun j => (j, if a j then (1 : Fin 2) else 0)) j =
+        (fun j => (j, if a j then (1 : Fin 2) else 0)) j' → j = j' :=
+    fun j _ j' _ h => congrArg Prod.fst h
+  rw [monomialOf, Finset.prod_image hinj]
+  have hfac : ∀ j : κ, oneHotVec b (j, if a j then (1 : Fin 2) else 0) =
+      (if a j = b j then (1 : ZMod 2) else 0) := by
+    intro j
+    cases ha : a j <;> cases hb : b j <;> simp [oneHotVec, ha, hb]
+  rw [Finset.prod_congr rfl (fun j _ => hfac j)]
+  by_cases hab : a = b
+  · subst hab
+    simp
+  · rw [if_neg hab]
+    obtain ⟨j, hj⟩ := not_forall.mp (fun hc => hab (funext hc))
+    exact Finset.prod_eq_zero (Finset.mem_univ j) (by simp [hj])
+
+/-- The exact indicator polynomial of a predicate on hidden
+assignments: monomials are the selecting monomials of the
+assignments satisfying the predicate. -/
+def indicatorPoly {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (P : (κ → Bool) → Prop) [DecidablePred P] :
+    PolyF2Gate (κ × Fin 2) where
+  mons := (Finset.univ.filter P).image monomialOf
+
+/-- DISCHARGED: on one-hot inputs, the indicator polynomial
+evaluates to the predicate's truth indicator over F₂. -/
+theorem eval_indicatorPoly_oneHot {κ : Type*} [Fintype κ]
+    [DecidableEq κ] (P : (κ → Bool) → Prop) [DecidablePred P]
+    (b : κ → Bool) :
+    (indicatorPoly P).eval (oneHotVec b) =
+      (if P b then (1 : ZMod 2) else 0) := by
+  have hsum : (indicatorPoly P).eval (oneHotVec b) =
+      ∑ a ∈ Finset.univ.filter P,
+        (if a = b then (1 : ZMod 2) else 0) := by
+    unfold PolyF2Gate.eval indicatorPoly
+    rw [Finset.sum_image (fun a _ a' _ h =>
+      monomialOf_injective h)]
+    exact Finset.sum_congr rfl (fun a _ => prod_monomialOf_oneHot a b)
+  rw [hsum, Finset.sum_ite_eq']
+  simp
+
+/-- DISCHARGED: every indicator-polynomial gate has degree at
+most `|κ|` (each monomial has one variable per hidden index). -/
+theorem degreeBound_indicatorPoly {κ : Type*} [Fintype κ]
+    [DecidableEq κ] (P : (κ → Bool) → Prop) [DecidablePred P] :
+    (indicatorPoly P).DegreeBound (Fintype.card κ) := by
+  intro s hs
+  simp only [indicatorPoly, Finset.mem_image] at hs
+  obtain ⟨a, _, rfl⟩ := hs
+  refine Finset.card_image_le.trans_eq ?_
+  simp [monomialOf]
+
+/-- Output predicate of the left circuit, as a predicate on
+combined hidden assignments `b : Fin h ⊕ Fin h → Bool`. -/
+abbrev outPredL {n h : Nat} (C : XorThrThr2 n h)
+    (b : Fin h ⊕ Fin h → Bool) : Prop :=
+  C.left.outT ≤ ∑ j, C.left.outW j *
+    (if b (Sum.inl j) then (1 : Int) else 0)
+
+/-- Output predicate of the right circuit. -/
+abbrev outPredR {n h : Nat} (C : XorThrThr2 n h)
+    (b : Fin h ⊕ Fin h → Bool) : Prop :=
+  C.right.outT ≤ ∑ j, C.right.outW j *
+    (if b (Sum.inr j) then (1 : Int) else 0)
+
+/-- The transform construction (DISCHARGED as a function):
+hidden gates of both sides as the THR layer; indicator
+polynomials for the left output, right output, and their
+conjunction; integer SUM gate with weights `![1,1,-2]`,
+threshold `1` (computes XOR of the two outputs). -/
+def transform {n h : Nat} (C : XorThrThr2 n h) :
+    TransformedCircuit n (Fin h ⊕ Fin h) where
+  thr := Sum.elim C.left.hidden C.right.hidden
+  poly := ![indicatorPoly (outPredL C), indicatorPoly (outPredR C),
+    indicatorPoly (fun b => outPredL C b ∧ outPredR C b)]
+  sumW := ![1, 1, -2]
+  sumT := 1
+
+theorem outPredL_hiddenBits {n h : Nat} (C : XorThrThr2 n h)
+    (x : Fin n → Bool) :
+    outPredL C ((transform C).hiddenBits x) ↔
+      C.left.eval x = true := by
+  unfold outPredL FrontierB3bShadow.ThrThr2.eval
+    TransformedCircuit.hiddenBits transform
+  rw [decide_eq_true_eq]
+  exact Iff.rfl
+
+theorem outPredR_hiddenBits {n h : Nat} (C : XorThrThr2 n h)
+    (x : Fin n → Bool) :
+    outPredR C ((transform C).hiddenBits x) ↔
+      C.right.eval x = true := by
+  unfold outPredR FrontierB3bShadow.ThrThr2.eval
+    TransformedCircuit.hiddenBits transform
+  rw [decide_eq_true_eq]
+  exact Iff.rfl
+
+/-- DISCHARGED (acceptance preservation, pointwise): the
+transformed circuit evaluates exactly as the original XOR
+circuit on every assignment. -/
+theorem eval_transform {n h : Nat} (C : XorThrThr2 n h)
+    (x : Fin n → Bool) :
+    (transform C).eval x = C.eval x := by
+  have eL : (indicatorPoly (outPredL C)).eval
+        (oneHotVec ((transform C).hiddenBits x)) =
+      (if C.left.eval x = true then (1 : ZMod 2) else 0) := by
+    rw [eval_indicatorPoly_oneHot]
+    by_cases hl : C.left.eval x = true
+    · have hP : outPredL C ((transform C).hiddenBits x) :=
+        (outPredL_hiddenBits C x).mpr hl
+      rw [if_pos hP, if_pos hl]
+    · have hP : ¬ outPredL C ((transform C).hiddenBits x) :=
+        fun hp => hl ((outPredL_hiddenBits C x).mp hp)
+      rw [if_neg hP, if_neg hl]
+  have eR : (indicatorPoly (outPredR C)).eval
+        (oneHotVec ((transform C).hiddenBits x)) =
+      (if C.right.eval x = true then (1 : ZMod 2) else 0) := by
+    rw [eval_indicatorPoly_oneHot]
+    by_cases hr : C.right.eval x = true
+    · have hP : outPredR C ((transform C).hiddenBits x) :=
+        (outPredR_hiddenBits C x).mpr hr
+      rw [if_pos hP, if_pos hr]
+    · have hP : ¬ outPredR C ((transform C).hiddenBits x) :=
+        fun hp => hr ((outPredR_hiddenBits C x).mp hp)
+      rw [if_neg hP, if_neg hr]
+  have eLR : (indicatorPoly
+        (fun b => outPredL C b ∧ outPredR C b)).eval
+        (oneHotVec ((transform C).hiddenBits x)) =
+      (if C.left.eval x = true ∧ C.right.eval x = true
+        then (1 : ZMod 2) else 0) := by
+    rw [eval_indicatorPoly_oneHot]
+    by_cases hl : C.left.eval x = true <;>
+      by_cases hr : C.right.eval x = true
+    · have hP : outPredL C ((transform C).hiddenBits x) ∧
+          outPredR C ((transform C).hiddenBits x) :=
+        ⟨(outPredL_hiddenBits C x).mpr hl,
+          (outPredR_hiddenBits C x).mpr hr⟩
+      rw [if_pos hP, if_pos ⟨hl, hr⟩]
+    · have hP : ¬ (outPredL C ((transform C).hiddenBits x) ∧
+          outPredR C ((transform C).hiddenBits x)) := by
+        rintro ⟨-, hp⟩
+        exact hr ((outPredR_hiddenBits C x).mp hp)
+      rw [if_neg hP, if_neg (fun hh => hr hh.2)]
+    · have hP : ¬ (outPredL C ((transform C).hiddenBits x) ∧
+          outPredR C ((transform C).hiddenBits x)) := by
+        rintro ⟨hp, -⟩
+        exact hl ((outPredL_hiddenBits C x).mp hp)
+      rw [if_neg hP, if_neg (fun hh => hl hh.1)]
+    · have hP : ¬ (outPredL C ((transform C).hiddenBits x) ∧
+          outPredR C ((transform C).hiddenBits x)) := by
+        rintro ⟨hp, -⟩
+        exact hl ((outPredL_hiddenBits C x).mp hp)
+      rw [if_neg hP, if_neg (fun hh => hl hh.1)]
+  have p0 : (transform C).poly (0 : Fin 3) =
+      indicatorPoly (outPredL C) := rfl
+  have p1 : (transform C).poly (1 : Fin 3) =
+      indicatorPoly (outPredR C) := rfl
+  have p2 : (transform C).poly (2 : Fin 3) =
+      indicatorPoly (fun b => outPredL C b ∧ outPredR C b) := rfl
+  have w0 : (transform C).sumW (0 : Fin 3) = (1 : Int) := rfl
+  have w1 : (transform C).sumW (1 : Fin 3) = (1 : Int) := rfl
+  have w2 : (transform C).sumW (2 : Fin 3) = (-2 : Int) := rfl
+  have t0 : (transform C).sumT = (1 : Int) := rfl
+  unfold TransformedCircuit.eval FrontierB3bShadow.XorThrThr2.eval
+  rw [Fin.sum_univ_three, p0, p1, p2, w0, w1, w2, t0, eL, eR, eLR]
+  cases hl : C.left.eval x <;> cases hr : C.right.eval x <;>
+    simp [hl, hr]
+
+/-- DISCHARGED: acceptance counts are preserved exactly by
+the transform. -/
+theorem acceptCount_transform {n h : Nat} (C : XorThrThr2 n h) :
+    (transform C).acceptCount = C.acceptCount := by
+  unfold TransformedCircuit.acceptCount XorThrThr2.acceptCount
+  congr 1
+  apply Finset.filter_congr
+  intro x _
+  rw [eval_transform]
+
+/-- DISCHARGED: every POLY_F2 gate of the transform has
+degree at most `Fintype.card (Fin h ⊕ Fin h) = 2h`. This is
+the exact-construction degree bound; the paper's O(1) clause
+is `MissingLemma_Transform32_v2` below, not proved here. -/
+theorem transform_degreeBound {n h : Nat} (C : XorThrThr2 n h)
+    (i : Fin 3) :
+    ((transform C).poly i).DegreeBound
+      (Fintype.card (Fin h ⊕ Fin h)) := by
+  fin_cases i
+  · exact degreeBound_indicatorPoly _
+  · exact degreeBound_indicatorPoly _
+  · exact degreeBound_indicatorPoly _
+
+/-- REFINED MISSING CLAUSE (named Prop statement, NOT proved,
+no instance claimed): the fragment's O(1) content —
+some constant `D` such that every symmetric `XorThrThr2`
+circuit (modelling choice as in mint_01) transforms into the
+shape with acceptance preserved exactly, every POLY_F2 gate
+of degree at most `D`, and every monomial mentioning at most
+`D` distinct hidden indices (formalization of the truncated
+"only O(1) many different 1hotSUM" clause; the index-count
+reading of that tail is UNGROUNDED-MINTING-TARGET). -/
+def MissingLemma_Transform32_v2 : Prop :=
+  ∃ D : Nat, ∀ {n h : Nat} (C : XorThrThr2 n h), SymmetricXor C →
+    ∃ T : TransformedCircuit n (Fin h ⊕ Fin h),
+      (∀ x, T.eval x = C.eval x) ∧
+        ∀ i, (T.poly i).DegreeBound D ∧
+          ∀ s ∈ (T.poly i).mons, (s.image Prod.fst).card ≤ D
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -553,5 +837,12 @@ def MissingLemma_Transform32 : Prop :=
 #print axioms estimateColumn_exact
 #print axioms claim611_conditional
 #print axioms capp12OfMint
+#print axioms monomialOf_injective
+#print axioms prod_monomialOf_oneHot
+#print axioms eval_indicatorPoly_oneHot
+#print axioms degreeBound_indicatorPoly
+#print axioms eval_transform
+#print axioms acceptCount_transform
+#print axioms transform_degreeBound
 
 end FrontierB3bMint
