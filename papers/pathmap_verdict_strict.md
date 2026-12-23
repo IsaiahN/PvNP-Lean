@@ -705,3 +705,26 @@ Updated Tier B open-field list:
 * `dial_46` pipeline — open
 
 No P=NP/P!=NP claim.
+
+## ADDENDUM 2026-12-23 (mint_29): scoped synthesis landed (conditional depth-2 frontier link)
+
+`papers/loop_frontierb3b_mint_29.md` records the scoped synthesis.
+
+Kernel receipt: `lean/FrontierB3bMint29.lean` built via wrapper
+`powershell -ExecutionPolicy Bypass -File C:\Users\Admin\Desktop\decode\lean-build-slot.ps1 -Mode Run -Owner mint-29 -Command "cd lean; lake env lean -R . FrontierB3bMint29.lean"`
+with `FrontierB3bMint25/26/27/28.olean` built first. EXIT=0, 0 sorryAx,
+trio axioms `[propext, Classical.choice, Quot.sound]`.
+
+Synthesis:
+* `synthesis_conditional_depth2_frontier` — depth-2 frontier-link statement
+  by name, conditional on the two cited engines plus the conditional CAPP
+  assembly; proof term wires `CAPP → Transfer_ThrThr_to_frontier` explicitly.
+* `Tc0OpenHyp` — Tier C depth-3 `SepTC0Hyp.accurate` blocker, named and NOT
+  inhabited; `synthesis_does_not_inhabit_Tc0OpenHyp` records this.
+* Correction: first attempt wrote to wrong root with `Tc0OpenHyp := False`
+  and a `trivial` proof; discarded and rewritten (see mint_29 record).
+
+Verdict: CONDITIONAL SYNTHESIS LANDED. `dial_46` DONE `6cdc6b92`
+(restriction stage fails at depth≥3; depth-2 path live via CTW/Nag).
+
+No P=NP/P!=NP claim.
