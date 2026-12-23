@@ -3949,6 +3949,60 @@ theorem pcrToEf_conditional {pcrDegLB simField efLB : Prop}
     (hdeg : pcrDegLB) (hsim : simField) : efLB :=
   H.transfer hdeg hsim
 
+/-! ## 36. loop_30: Krajíček-style measure jump example and GCT
+multiplicity-gap field
+
+Measure (paper §1): expanded cardinality under the
+substitution `σ` of the derivation. The cap `≤ n` and
+MP-monotonicity are dial_29 theorems; here the extension jump
+is exhibited exactly: a one-variable extension line can have
+expanded measure equal to any prescribed `|F|`
+(`extension_jump_example`, DISCHARGED), so the per-step jump
+budget `J` in `MeasureLBHyp` (§35) cannot be bounded below
+`n` in general — measure-gap bounds are `≤ n/J` trivial. -/
+
+/-- Expanded measure of a single line (replay of §33 expanded
+cardinality as the candidate Krajíček-style measure). -/
+def expandedMeasure {n : Nat} (σ : Fin n → Finset (Fin n))
+    (F : Finset (Fin n)) : Nat :=
+  (expandedLine σ F).card
+
+/-- Expanded measure is at most `n` (DISCHARGED). -/
+theorem expandedMeasure_le {n : Nat} (σ : Fin n → Finset (Fin n))
+    (F : Finset (Fin n)) :
+    expandedMeasure σ F ≤ n := by
+  unfold expandedMeasure expandedLine
+  exact le_trans (Finset.card_le_univ _) (by simp)
+
+/-- Extension jump example (DISCHARGED): for any prescribed
+variable-count `|F|` there is a substitution `σ` under which
+the one-variable extension line `{0}` has expanded measure
+exactly `|F|` — written width 1, expanded measure arbitrary
+(up to the cap `n`). -/
+theorem extension_jump_example {n : Nat} (hn : 0 < n)
+    (F : Finset (Fin n)) :
+    ∃ σ : Fin n → Finset (Fin n),
+      expandedMeasure σ {⟨0, hn⟩} = F.card := by
+  refine ⟨fun _ => F, ?_⟩
+  simp [expandedMeasure, expandedLine]
+
+/-- GCT multiplicity-gap field (named): partitions encoded as
+`List Nat`; a multiplicity obstruction at size `n` is a
+partition whose permanent multiplicity exceeds its
+determinant multiplicity. Occurrence obstructions (positive
+vs zero) are refuted in the opened literature (paper §2);
+the gap form here is the remaining shape. No instance claimed. -/
+structure MissingLemma_GCTMultiplicityGapHyp (n : Nat)
+    (multPerm multDet : List Nat → Nat) where
+  gap_exists : ∃ lam : List Nat, multDet lam < multPerm lam
+
+/-- CONDITIONAL projection of the GCT multiplicity-gap field. -/
+theorem gctMultiplicityGap_conditional {n : Nat}
+    {multPerm multDet : List Nat → Nat}
+    (H : MissingLemma_GCTMultiplicityGapHyp n multPerm multDet) :
+    ∃ lam : List Nat, multDet lam < multPerm lam :=
+  H.gap_exists
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -4089,6 +4143,9 @@ theorem pcrToEf_conditional {pcrDegLB simField efLB : Prop}
 #print axioms fourierDeg_le
 #print axioms sensToSize_conditional
 #print axioms rankToSize_conditional
+#print axioms expandedMeasure_le
+#print axioms extension_jump_example
+#print axioms gctMultiplicityGap_conditional
 #print axioms easyWitness_accurate_conditional
 #print axioms easyWitnessGeneral_conditional
 #print axioms prgTc0Estimator_of_wireTrunc
