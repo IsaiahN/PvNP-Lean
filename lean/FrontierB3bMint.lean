@@ -1199,6 +1199,161 @@ def MissingLemma_PerColumnFastEstimate : Prop :=
         ∀ n, (colRuntime n : ℝ) ≤
           M * (2 : ℝ) ^ ((n : ℝ) - c₀ * (n : ℝ) ^ δ) + M
 
+/-! ## Stage 4 (mint_03): size gate and exact bad_bound dichotomy
+
+Fragment basis for a gate-count size measure (SEARCH-TEXT-OPENED):
+- Cor 6.2 (frontierb3b_01): "ENP does not have THR ◦ THR circuits
+  with ≤ O(n2.5−ε) gates".
+- Thm 5.2 (research_tcb_01 W2): "a collection of m =
+  O(n^{2.5-eps}) linear threshold gates".
+- Thm 6.1 head: "⊕2 ◦THRO(n2.5−2ε) ◦THR".
+Minimal size measure (UNGROUNDED-MINTING-TARGET beyond gate
+count: wire count and weight bit-length are not modelled,
+research_tcb_01 residue G6): `sizeOf C = 2h+2` (h hidden gates
++ 1 output gate per side), and for the transformed shape
+`|κ| + 4` (THR gates + 3 POLY_F2 gates + 1 SUM gate).
+
+DISCHARGED here: the exact threshold deciding `bad_bound`
+over size-gated circuits at a FIXED partition `I` (any `I`):
+with `hmax = (S-2)/2`, either every size-≤`S` circuit is good
+on every column at bound `B` (when `2·hmax ≤ B`), or some
+size-≤`S` circuit is bad on EVERY column at bound `B` (when
+`B < 2·hmax`, witness: `hmax` copies of the coordinate gate
+`x_a`, `a ∈ I`, on both sides). Consequence recorded for
+Stage C: at paper parameter shapes (`S ~ n^{2.5}`, `B ~
+n^{2-ε/2}`, so `S ≫ B`) the second horn applies — a
+`C`-independent partition cannot make most columns good for
+all gated circuits; the paper's Thm 4.5 partition depends on
+the circuit/collection. `MintHyp.part` is `C`-independent by
+its banked shape, so its `bad_bound` field at faithful
+partitions is a genuine named residue (gate + `C`-dependent
+partition), not a missing proof. -/
+
+/-- Gate-count size of an `XorThrThr2` circuit (minimal
+measure; see section doc). -/
+def sizeOf {n h : Nat} (_C : XorThrThr2 n h) : Nat := 2 * h + 2
+
+/-- Gate-count size of a transformed circuit: THR gates plus
+the 4 upper gates (3 POLY_F2 + 1 SUM). -/
+def TransformedCircuit.sizeOf {n : Nat} {κ : Type*} [Fintype κ]
+    (T : TransformedCircuit n κ) : Nat :=
+  Fintype.card κ + 4
+
+/-- DISCHARGED: the transform's size is the original size
+plus the 2 extra upper gates (3 POLY_F2 + SUM vs 2 outputs). -/
+theorem sizeOf_transform {n h : Nat} (C : XorThrThr2 n h) :
+    (transform C).sizeOf = sizeOf C + 2 := by
+  unfold TransformedCircuit.sizeOf sizeOf
+  rw [Fintype.card_sum, Fintype.card_fin]
+  ring
+
+theorem nonConstHiddenCount_le {n h : Nat} (C : ThrThr2 n h)
+    (I : Finset (Fin n)) (z : Fin n → Bool) :
+    nonConstHiddenCount C I z ≤ h := by
+  unfold nonConstHiddenCount
+  refine (Finset.card_filter_le _ _).trans_eq ?_
+  simp
+
+/-- DISCHARGED: if `2h ≤ B` every column is good (both sides
+contribute at most `h` non-constant hidden gates). -/
+theorem goodColumn_of_two_h_le {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (z : Fin n → Bool) {B : Nat}
+    (hB : 2 * h ≤ B) : GoodColumn C I z B := by
+  show nonConstCount C I z ≤ B
+  unfold nonConstCount
+  have h1 := nonConstHiddenCount_le C.left I z
+  have h2 := nonConstHiddenCount_le C.right I z
+  omega
+
+theorem badSpecs_eq_empty_of_two_h_le {n h : Nat}
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) {B : Nat}
+    (hB : 2 * h ≤ B) : badSpecs C I B = ∅ := by
+  have hempty : Finset.univ.filter
+      (fun w => ¬ GoodSpec C I B w) = ∅ :=
+    Finset.filter_false_of_mem
+      (fun w _ hw => hw (goodColumn_of_two_h_le C I
+        (extendSpec w) hB))
+  unfold badSpecs
+  exact hempty
+
+/-- DISCHARGED (counterexample within the gate): `h0` copies
+of `x_a` on BOTH sides have size `2h0+2` and are bad on every
+column at bound `B` whenever `B < 2h0`. -/
+theorem exists_not_goodColumn_gated {n : Nat}
+    {I : Finset (Fin n)} {a : Fin n} (ha : a ∈ I)
+    {S B h0 : Nat} (hsize : 2 * h0 + 2 ≤ S) (hB : B < 2 * h0) :
+    ∃ C : XorThrThr2 n h0, sizeOf C ≤ S ∧
+      ∀ z, ¬ GoodColumn C I z B := by
+  refine ⟨⟨badLeft a h0, badLeft a h0⟩, ?_, ?_⟩
+  · show 2 * h0 + 2 ≤ S
+    exact hsize
+  · intro z hgood
+    have hcnt : nonConstCount
+        ⟨badLeft a h0, badLeft a h0⟩ I z = 2 * h0 := by
+      show nonConstHiddenCount (badLeft a h0) I z +
+        nonConstHiddenCount (badLeft a h0) I z = 2 * h0
+      rw [nonConstHiddenCount_badLeft ha]
+      ring
+    have hle : nonConstCount
+        ⟨badLeft a h0, badLeft a h0⟩ I z ≤ B := hgood
+    rw [hcnt] at hle
+    omega
+
+/-- DISCHARGED (exact size-gate dichotomy at a fixed
+partition): with `hmax = (S-2)/2`, `2·hmax ≤ B` iff every
+size-≤`S` circuit is good everywhere at bound `B`; otherwise
+some size-≤`S` circuit is bad everywhere. The threshold is
+exact: gate threshold `S` vs bound `B` decides via
+`2·((S-2)/2)` vs `B`. -/
+theorem sizeGate_dichotomy {n : Nat} {I : Finset (Fin n)}
+    {a : Fin n} (ha : a ∈ I) (S B : Nat) :
+    (2 * ((S - 2) / 2) ≤ B →
+      ∀ {h : Nat} (C : XorThrThr2 n h), sizeOf C ≤ S →
+        ∀ z, GoodColumn C I z B) ∧
+    (B < 2 * ((S - 2) / 2) →
+      ∃ C : XorThrThr2 n ((S - 2) / 2), sizeOf C ≤ S ∧
+        ∀ z, ¬ GoodColumn C I z B) := by
+  constructor
+  · intro hrel h C hsize z
+    apply goodColumn_of_two_h_le
+    have hh : h ≤ (S - 2) / 2 := by
+      have hs : 2 * h + 2 ≤ S := hsize
+      omega
+    omega
+  · intro hB
+    exact exists_not_goodColumn_gated ha (by omega) hB
+
+/-- DISCHARGED: a circuit bad on every column has all specs
+bad, so its bad fraction is `1` (the second dichotomy horn
+refutes any `bad_bound` with `errBad < 1` at that gate). -/
+theorem badSpecs_card_eq_full_of_not_good {n h : Nat}
+    (C : XorThrThr2 n h) (I : Finset (Fin n)) (B : Nat)
+    (hbad : ∀ z, ¬ GoodColumn C I z B) :
+    (badSpecs C I B).card = Fintype.card (Spec I) := by
+  unfold badSpecs
+  rw [Finset.filter_true_of_mem (fun w _ => hbad (extendSpec w)),
+    Finset.card_univ]
+
+/-- DISCHARGED (size-gated `bad_bound`, restated): under the
+gate relation `2·((S-2)/2) ≤ B`, every size-≤`S` circuit has
+no bad specs, so the `MintHyp.bad_bound` inequality holds
+with that `errBad`. Outside the relation the bound is false
+in general (dichotomy, second horn). -/
+theorem bad_bound_gated {n h : Nat} (C : XorThrThr2 n h)
+    (I : Finset (Fin n)) (B S : Nat) (errBad : ℝ)
+    (hsize : sizeOf C ≤ S) (hrel : 2 * ((S - 2) / 2) ≤ B)
+    (herr : 0 ≤ errBad) :
+    ((badSpecs C I B).card : ℝ) * (2 : ℝ) ^ I.card /
+      (2 : ℝ) ^ n ≤ errBad := by
+  have hh : h ≤ (S - 2) / 2 := by
+    have hs : 2 * h + 2 ≤ S := hsize
+    omega
+  have hempty : badSpecs C I B = ∅ :=
+    badSpecs_eq_empty_of_two_h_le C I (by omega)
+  rw [hempty]
+  simp only [Finset.card_empty, Nat.cast_zero, zero_mul, zero_div]
+  exact herr
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -1222,5 +1377,9 @@ def MissingLemma_PerColumnFastEstimate : Prop :=
 #print axioms goodColumn_empty
 #print axioms bad_bound_degenerate
 #print axioms exists_not_goodColumn_of_mem
+#print axioms sizeOf_transform
+#print axioms goodColumn_of_two_h_le
+#print axioms sizeGate_dichotomy
+#print axioms bad_bound_gated
 
 end FrontierB3bMint
