@@ -2498,6 +2498,156 @@ theorem capp12_gated_of_fastD (Hd : MintHypD)
   ⟨fun C hC => gated_accuracy_of_fastD Hd C hC,
     exponent_saving_of_fast Hf⟩
 
+/-! ## Stage 9 (mint_05): sens_bound at trivial exponent + exact non-vacuity computation
+
+DISCHARGED here:
+- `sens_bound_trivial`: `sensTotal C ≤ sizeBound n · n · 2^n`
+  for gated `C` (from `sensTotal_le`, mint_04) — the
+  `MintHypD.sens_bound` field at exponent `a` with
+  `sensTotal ≤ n^a · 2^n`-form coefficient `sizeBound·n`.
+- `errBadOfAveraging_eq`: the averaging error reduces to
+  `(k · 2^k · sensBound) / ((B+1) · n · 2^{n-k})`
+  (`k = partK n`, `B = boundB n`) via
+  `k · C(n,k) = n · C(n-1,k-1)`.
+- `errBadOfAveraging_trivial_ge_one` + 
+  `not_tendsto_errBadOfAveraging_trivial`: at the trivial
+  sensitivity bound, whenever `B+1 ≤ k · S · 2^{2k}`
+  (`S = sizeBound n`), `errBad ≥ 1` for all `n`, so
+  `errBad_tendsto` is REFUTED (not merely unproved) at that
+  sensitivity level. Non-vacuity computation (record):
+  fraction < 1 needs `sensBound < (B+1)·n/(k·2^{2k})`;
+  proved coefficient is `S·n`; gap factor
+  `S·k·2^{2k}/(B+1)`, superpolynomial at paper parameters
+  (`k ~ n^{ε/10}`) — dominated by the averaging `2^{2k}`
+  loss, not by the polynomial sensitivity exponent. Even
+  `sensBound = 1` (avg sensitivity ≤ 1 total) would need
+  `2^{2k} < (B+1)·n/k`, false at `k = n^{ε/10}`. Exact
+  required bound: `sensTotal ≤ 2^n · (B+1)·n/(k·2^{2k})`,
+  impossible since a single non-constant gate already has
+  `sensCount ≥ 2^n`-scale… precisely: required coefficient
+  `< 1` vs any non-constant gate contribution `≥ 1` in
+  units of `2^n` after averaging over its pivotal pairs is
+  itself `2^{k}`-lossy. Named residue:
+  `errBad_tendsto` at faithful shapes (Thm 4.5-strength
+  partition selection). -/
+
+/-- DISCHARGED (`MintHypD.sens_bound` at trivial exponent):
+gated sensitivity `sensTotal C ≤ sizeBound n · n · 2^n`. -/
+theorem sens_bound_trivial_at {n h : Nat} (C : XorThrThr2 n h)
+    (S : Nat) (hC : sizeOf C ≤ S) :
+    sensTotal C ≤ S * n * 2 ^ n := by
+  have h2h : 2 * h ≤ S := by
+    have hs : 2 * h + 2 ≤ S := hC
+    omega
+  calc sensTotal C ≤ 2 * h * (n * 2 ^ n) := sensTotal_le C
+    _ ≤ S * n * 2 ^ n := by
+        rw [show S * n * 2 ^ n = S * (n * 2 ^ n) by ring]
+        apply Nat.mul_le_mul_right
+        exact h2h
+
+/-- DISCHARGED: `errBadOfAveraging` in reduced form
+`k·2^k·sensBound / ((B+1)·n·2^{n-k})`. -/
+theorem errBadOfAveraging_eq {partK boundB sensBound : Nat → Nat}
+    {n : Nat} (hk0 : 0 < partK n) (hkn : partK n ≤ n) :
+    errBadOfAveraging partK boundB sensBound n =
+      ((partK n : ℝ) * (2 : ℝ) ^ (partK n) *
+        (sensBound n : ℝ)) /
+      (((boundB n : ℝ) + 1) * (n : ℝ) *
+        (2 : ℝ) ^ (n - partK n)) := by
+  have hn : 0 < n := by omega
+  have hchooseNat : n.choose (partK n) * (partK n) =
+      n * ((n - 1).choose (partK n - 1)) := by
+    obtain ⟨k', hk'⟩ : ∃ k', partK n = k' + 1 :=
+      ⟨partK n - 1, by omega⟩
+    rw [hk']
+    have h := Nat.add_one_mul_choose_eq (n - 1) k'
+    rw [Nat.sub_add_cancel hn] at h
+    rw [Nat.add_sub_cancel]
+    exact h.symm
+  have hchoose : (n.choose (partK n) : ℝ) * (partK n : ℝ) =
+      (n : ℝ) * ((n - 1).choose (partK n - 1) : ℝ) := by
+    exact_mod_cast hchooseNat
+  have hcpos : (0 : ℝ) < (n.choose (partK n) : ℝ) := by
+    exact_mod_cast Nat.choose_pos hkn
+  have hd1 : ((boundB n : ℝ) + 1) * (n.choose (partK n) : ℝ) *
+      (2 : ℝ) ^ (n - partK n) ≠ 0 := by
+    refine mul_ne_zero (mul_ne_zero ?_ ?_) ?_
+    · positivity
+    · exact_mod_cast (Nat.choose_pos hkn).ne'
+    · exact pow_ne_zero _ (by norm_num)
+  have hd2 : ((boundB n : ℝ) + 1) * (n : ℝ) *
+      (2 : ℝ) ^ (n - partK n) ≠ 0 := by
+    refine mul_ne_zero (mul_ne_zero ?_ ?_) ?_
+    · positivity
+    · exact_mod_cast hn.ne'
+    · exact pow_ne_zero _ (by norm_num)
+  unfold errBadOfAveraging
+  rw [div_eq_div_iff hd1 hd2]
+  linear_combination
+    (-(((boundB n : ℝ) + 1) * (2 : ℝ) ^ (partK n) *
+      (sensBound n : ℝ) * (2 : ℝ) ^ (n - partK n))) * hchoose
+
+/-- DISCHARGED (non-vacuity failure at trivial sensitivity):
+with `sensBound n = sizeBound n · n · 2^n`, the averaging
+error is `≥ 1` whenever `B+1 ≤ k · S · 2^{2k}`. -/
+theorem errBadOfAveraging_trivial_ge_one
+    {partK boundB sizeBound : Nat → Nat} {n : Nat}
+    (hk0 : 0 < partK n) (hkn : partK n ≤ n)
+    (hgap : boundB n + 1 ≤
+      partK n * sizeBound n * 2 ^ (2 * partK n)) :
+    1 ≤ errBadOfAveraging partK boundB
+      (fun n => sizeBound n * n * 2 ^ n) n := by
+  have hn : 0 < n := by omega
+  rw [errBadOfAveraging_eq hk0 hkn]
+  push_cast
+  rw [le_div_iff₀ (mul_pos (mul_pos (by positivity)
+    (by exact_mod_cast hn)) (by positivity))]
+  have hcast : ((boundB n : ℝ) + 1) ≤
+      (partK n : ℝ) * (sizeBound n : ℝ) *
+        (2 : ℝ) ^ (2 * partK n) := by
+    exact_mod_cast hgap
+  have h2 : (2 : ℝ) ^ (partK n) * (2 : ℝ) ^ n =
+      (2 : ℝ) ^ (2 * partK n) * (2 : ℝ) ^ (n - partK n) := by
+    rw [← pow_add, ← pow_add]
+    congr 1
+    omega
+  calc (1 : ℝ) * (((boundB n : ℝ) + 1) * (n : ℝ) *
+        (2 : ℝ) ^ (n - partK n))
+      = ((boundB n : ℝ) + 1) * ((n : ℝ) *
+          (2 : ℝ) ^ (n - partK n)) := by ring
+    _ ≤ ((partK n : ℝ) * (sizeBound n : ℝ) *
+          (2 : ℝ) ^ (2 * partK n)) * ((n : ℝ) *
+          (2 : ℝ) ^ (n - partK n)) :=
+        mul_le_mul_of_nonneg_right hcast (by positivity)
+    _ = (partK n : ℝ) * (2 : ℝ) ^ (partK n) *
+          ((sizeBound n : ℝ) * (n : ℝ) * (2 : ℝ) ^ n) := by
+        linear_combination
+          (-((partK n : ℝ) * (sizeBound n : ℝ) * (n : ℝ))) * h2
+
+/-- DISCHARGED (refutation): at the trivial sensitivity
+bound, if the gap condition `B+1 ≤ k·S·2^{2k}` holds for
+all `n`, then `errBadOfAveraging` does NOT tend to `0`.
+Hence `MintHypD.errBad_tendsto` at faithful parameters
+cannot come from this averaging bound at any sensitivity
+level with `sensBound ≥ sizeBound·n·2^n`-scale; the exact
+required coefficient is `< (B+1)·n/(k·2^{2k})`. -/
+theorem not_tendsto_errBadOfAveraging_trivial
+    {partK boundB sizeBound : Nat → Nat}
+    (hk0 : ∀ n, 0 < partK n) (hkn : ∀ n, partK n ≤ n)
+    (hgap : ∀ n, boundB n + 1 ≤
+      partK n * sizeBound n * 2 ^ (2 * partK n)) :
+    ¬ Tendsto (errBadOfAveraging partK boundB
+      (fun n => sizeBound n * n * 2 ^ n)) atTop (nhds 0) := by
+  intro ht
+  have hev := ht.eventually (Iio_mem_nhds
+    (show (0 : ℝ) < (1 : ℝ) / 2 by norm_num))
+  obtain ⟨n, hn⟩ := hev.exists
+  have hn' : errBadOfAveraging partK boundB
+      (fun n => sizeBound n * n * 2 ^ n) n < (1 : ℝ) / 2 := hn
+  have hge := errBadOfAveraging_trivial_ge_one (hk0 n) (hkn n)
+    (hgap n)
+  linarith
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -2540,5 +2690,9 @@ theorem capp12_gated_of_fastD (Hd : MintHypD)
 #print axioms mintHypD_of_averaging
 #print axioms gated_accuracy_of_fastD
 #print axioms capp12_gated_of_fastD
+#print axioms sens_bound_trivial_at
+#print axioms errBadOfAveraging_eq
+#print axioms errBadOfAveraging_trivial_ge_one
+#print axioms not_tendsto_errBadOfAveraging_trivial
 
 end FrontierB3bMint
