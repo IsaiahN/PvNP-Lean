@@ -2693,6 +2693,173 @@ theorem sepTC0_of_depthReduction {CircD CircD2 : Nat → Type}
     SepTC0 Lang memNEXP memTC0 :=
   sepTC0_of_estimator htransfer (sepTC0Hyp_of_depthReduction H hlen)
 
+/-! ## 22. loop_16: equivalence web — every general accurate field
+collapses to `SepTC0Hyp` at skeleton grade; restricted classes
+sit strictly below
+
+Constructions (all DISCHARGED): `SepTC0Hyp` restricts to every
+restricted-class estimator bundle of §§8–16 (guard dropped) and
+to the white-box/pattern/meta/depth-reduction forms (extra
+fields instantiated trivially: support size 0 budget, one
+pattern, zero method costs, identity approximant). Reverse
+constructions are banked in their sections. Hence at skeleton
+(field) grade: Nonempty(SepTC0Hyp) ↔ Nonempty(each general
+form). The mathematical content distinguishing the routes —
+which fields are *inhabited on which classes* — is in the
+banked papers, not in these transports; recorded as such. -/
+
+/-- `SepTC0Hyp` restricts to the summary-state bundle (§11):
+guard dropped. DISCHARGED. -/
+def accMajSummaryEstimator_of_sepTC0Hyp {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {summaryStates : ∀ d, CircD d → Nat}
+    {boundedSummary : ∀ d, CircD d → Prop}
+    (H : SepTC0Hyp CircD inputLen size acceptProb) :
+    AccMajSummaryEstimatorHyp CircD inputLen size acceptProb
+      summaryStates boundedSummary :=
+  ⟨H.estimate, H.err, H.runtime, H.fast, H.err_tendsto_zero,
+    fun d c C _ hC => H.accurate d c C hC⟩
+
+/-- `SepTC0Hyp` restricts to the profile-state bundle (§12):
+guard dropped. DISCHARGED. -/
+def accMajProfileEstimator_of_sepTC0Hyp {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {profileStates : ∀ d, CircD d → Nat}
+    {boundedProfile : ∀ d, CircD d → Prop}
+    (H : SepTC0Hyp CircD inputLen size acceptProb) :
+    AccMajProfileEstimatorHyp CircD inputLen size acceptProb
+      profileStates boundedProfile :=
+  ⟨H.estimate, H.err, H.runtime, H.fast, H.err_tendsto_zero,
+    fun d c C _ hC => H.accurate d c C hC⟩
+
+/-- `SepTC0Hyp` restricts to the PRG wire-bounded bundle (§15):
+guard dropped. DISCHARGED. -/
+def prgTc0Estimator_of_sepTC0Hyp {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {wireBounded : ∀ d, CircD d → Prop}
+    (H : SepTC0Hyp CircD inputLen size acceptProb) :
+    PrgTc0EstimatorHyp CircD inputLen size acceptProb wireBounded :=
+  ⟨H.estimate, H.err, H.runtime, H.fast, H.err_tendsto_zero,
+    fun d c C _ hC => H.accurate d c C hC⟩
+
+/-- `SepTC0Hyp` restricts to the wire-truncation bundle (§16):
+guard dropped. DISCHARGED. -/
+def wireTruncEstimator_of_sepTC0Hyp {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {truncBounded : ∀ d, CircD d → Prop}
+    (H : SepTC0Hyp CircD inputLen size acceptProb) :
+    WireTruncEstimatorHyp CircD inputLen size acceptProb truncBounded :=
+  ⟨H.estimate, H.err, H.runtime, H.fast, H.err_tendsto_zero,
+    fun d c C _ hC => H.accurate d c C hC⟩
+
+/-- `SepTC0Hyp` gives a white-box support estimator at skeleton
+grade: support size field is 0 (the skeleton field does not
+encode that the estimate is an average over the support —
+that semantic link is the paper's §17 normal-form assumption,
+named there). DISCHARGED construction. -/
+def whiteBoxSupport_of_sepTC0Hyp {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {budgetBits : ∀ d, CircD d → Nat}
+    (H : SepTC0Hyp CircD inputLen size acceptProb) :
+    WhiteBoxSupportEstimatorHyp CircD inputLen size acceptProb budgetBits :=
+  ⟨H.estimate, H.err, H.runtime, fun _ _ _ => 0, H.fast,
+    H.err_tendsto_zero, fun d c C => Nat.zero_le _, H.accurate⟩
+
+/-- `SepTC0Hyp` gives a pattern-realization estimator at
+skeleton grade: one pattern, search = full runtime, counting
+0. DISCHARGED construction. -/
+def patternRealization_of_sepTC0Hyp {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : SepTC0Hyp CircD inputLen size acceptProb) :
+    PatternRealizationEstimatorHyp CircD inputLen size acceptProb :=
+  ⟨H.estimate, H.err, H.runtime, fun _ _ _ => 1,
+    fun d c C => H.runtime d c (inputLen d C), fun _ _ _ => 0,
+    H.fast, H.err_tendsto_zero, fun d c C => by simp, H.accurate⟩
+
+/-- `SepTC0Hyp` gives a meta estimator at skeleton grade: all
+method costs 0, overhead = runtime. DISCHARGED construction. -/
+def metaEstimator_of_sepTC0Hyp {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : SepTC0Hyp CircD inputLen size acceptProb) :
+    MetaEstimatorHyp CircD inputLen size acceptProb :=
+  ⟨H.estimate, H.err, H.runtime, fun _ _ _ => 0, fun _ _ _ => 0,
+    fun _ _ _ => 0, fun d c C => H.runtime d c (inputLen d C),
+    H.fast, H.err_tendsto_zero, fun d c C => by simp, H.accurate⟩
+
+/-- `SepTC0Hyp` gives a depth-reduction estimator at skeleton
+grade: approximant = identity (CircD2 := CircD), approximation
+error 0, construction runtime 0. DISCHARGED construction. -/
+def depthReduction_of_sepTC0Hyp {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : SepTC0Hyp CircD inputLen size acceptProb) :
+    DepthReductionEstimatorHyp CircD CircD inputLen size inputLen
+      acceptProb acceptProb :=
+  ⟨fun _ C => C, H.estimate, fun _ _ _ => 0, H.err, H.runtime,
+    fun _ _ _ => 0, H.fast,
+    fun d c => by simpa using tendsto_const_nhds (x := (0 : ℝ)),
+    H.err_tendsto_zero, fun d c C => Nat.zero_le _,
+    fun d c C hC => by simpa using H.accurate d c C hC⟩
+
+/-- Equivalence (skeleton grade): the general estimator field
+and the white-box support field are inter-derivable. -/
+theorem nonempty_whiteBox_iff_sepTC0Hyp {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {budgetBits : ∀ d, CircD d → Nat} :
+    Nonempty (WhiteBoxSupportEstimatorHyp CircD inputLen size acceptProb
+        budgetBits) ↔
+      Nonempty (SepTC0Hyp CircD inputLen size acceptProb) :=
+  ⟨fun ⟨H⟩ => ⟨sepTC0Hyp_of_whiteBoxSupport H⟩,
+   fun ⟨H⟩ => ⟨whiteBoxSupport_of_sepTC0Hyp H⟩⟩
+
+/-- Equivalence (skeleton grade): pattern-realization form. -/
+theorem nonempty_pattern_iff_sepTC0Hyp {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ} :
+    Nonempty (PatternRealizationEstimatorHyp CircD inputLen size acceptProb) ↔
+      Nonempty (SepTC0Hyp CircD inputLen size acceptProb) :=
+  ⟨fun ⟨H⟩ => ⟨sepTC0Hyp_of_patternRealization H⟩,
+   fun ⟨H⟩ => ⟨patternRealization_of_sepTC0Hyp H⟩⟩
+
+/-- Equivalence (skeleton grade): meta-estimator form. -/
+theorem nonempty_meta_iff_sepTC0Hyp {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ} :
+    Nonempty (MetaEstimatorHyp CircD inputLen size acceptProb) ↔
+      Nonempty (SepTC0Hyp CircD inputLen size acceptProb) :=
+  ⟨fun ⟨H⟩ => ⟨sepTC0Hyp_of_meta H⟩,
+   fun ⟨H⟩ => ⟨metaEstimator_of_sepTC0Hyp H⟩⟩
+
+/-- Depth-reduction form (identity approximant specialization):
+`SepTC0Hyp` gives a depth-reduction estimator, and conversely
+any depth-reduction estimator with length preservation gives
+`SepTC0Hyp`. -/
+theorem nonempty_sepTC0Hyp_of_depthReduction {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : DepthReductionEstimatorHyp CircD CircD inputLen size inputLen
+      acceptProb acceptProb)
+    (hlen : ∀ d (C : CircD d),
+      inputLen d (H.approx d C) = inputLen d C) :
+    Nonempty (SepTC0Hyp CircD inputLen size acceptProb) :=
+  ⟨sepTC0Hyp_of_depthReduction H hlen⟩
+
+theorem nonempty_depthReduction_of_sepTC0Hyp {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : SepTC0Hyp CircD inputLen size acceptProb) :
+    Nonempty (DepthReductionEstimatorHyp CircD CircD inputLen size
+      inputLen acceptProb acceptProb) :=
+  ⟨depthReduction_of_sepTC0Hyp H⟩
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -2789,5 +2956,18 @@ theorem sepTC0_of_depthReduction {CircD CircD2 : Nat → Type}
 #print axioms depth2Construction_conditional
 #print axioms sepTC0Hyp_of_depthReduction
 #print axioms sepTC0_of_depthReduction
+#print axioms accMajSummaryEstimator_of_sepTC0Hyp
+#print axioms accMajProfileEstimator_of_sepTC0Hyp
+#print axioms prgTc0Estimator_of_sepTC0Hyp
+#print axioms wireTruncEstimator_of_sepTC0Hyp
+#print axioms whiteBoxSupport_of_sepTC0Hyp
+#print axioms patternRealization_of_sepTC0Hyp
+#print axioms metaEstimator_of_sepTC0Hyp
+#print axioms depthReduction_of_sepTC0Hyp
+#print axioms nonempty_whiteBox_iff_sepTC0Hyp
+#print axioms nonempty_pattern_iff_sepTC0Hyp
+#print axioms nonempty_meta_iff_sepTC0Hyp
+#print axioms nonempty_sepTC0Hyp_of_depthReduction
+#print axioms nonempty_depthReduction_of_sepTC0Hyp
 
 end SettlementDialShadow
