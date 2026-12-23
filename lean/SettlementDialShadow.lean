@@ -4189,6 +4189,71 @@ theorem gctMultiplicityValues_conditional
     ∃ lam : List Nat, multDet lam = 5 ∧ multPerm lam = 6 :=
   H.values_at_n3
 
+/-! ## 39. loop_33: algebraic (span) measure on lines — cap and
+extension jump exact, gap trivial
+
+Algebraic rank measure (paper §1): for an AND-line `F` the
+nested subformulas are its prefixes, linearly independent
+evaluation vectors, so span dimension is `|F| + 1` in this
+encoding (`algMeasureExp`). Cap `≤ n+1` and MP monotonicity
+are DISCHARGED; extension jump is exact
+(`algMeasure_extension_jump`): one extension variable can
+carry expanded measure `|F| + 1` (written measure 2 in the
+singleton-line count `|{e}| + 1`). Gap/J is therefore trivial
+at the extension step — dead in this encoding (paper §1). -/
+
+/-- Algebraic span measure of a line under substitution `σ`:
+expanded cardinality plus one (nested AND subformulas). -/
+def algMeasureExp {n : Nat} (σ : Fin n → Finset (Fin n))
+    (F : Finset (Fin n)) : Nat :=
+  (expandedLine σ F).card + 1
+
+/-- Algebraic measure cap (DISCHARGED). -/
+theorem algMeasureExp_le {n : Nat} (σ : Fin n → Finset (Fin n))
+    (F : Finset (Fin n)) :
+    algMeasureExp σ F ≤ n + 1 := by
+  unfold algMeasureExp expandedLine
+  have h : (F.biUnion σ).card ≤ n :=
+    le_trans (Finset.card_le_univ _) (by simp)
+  omega
+
+/-- MP monotonicity of algebraic measure (DISCHARGED). -/
+theorem algMeasure_mp_mono {n : Nat} (σ : Fin n → Finset (Fin n))
+    (A C : Finset (Fin n)) :
+    algMeasureExp σ C ≤ algMeasureExp σ (A ∪ C) := by
+  unfold algMeasureExp
+  exact Nat.add_le_add_right (expanded_mp_mono σ A C) 1
+
+/-- Extension jump (DISCHARGED): some substitution makes the
+singleton extension line `{0}` have algebraic measure
+`|F| + 1` — jump `|F| − 1` over its written measure `2`. -/
+theorem algMeasure_extension_jump {n : Nat} (hn : 0 < n)
+    (F : Finset (Fin n)) :
+    ∃ σ : Fin n → Finset (Fin n),
+      algMeasureExp σ {⟨0, hn⟩} = F.card + 1 := by
+  refine ⟨fun _ => F, ?_⟩
+  simp [algMeasureExp, expandedLine]
+
+/-- Algebraic measure field (named): cap + jump budget shape
+for a line measure. The paper records that both candidate
+measures (expanded cardinality dial_30, algebraic span here)
+force jump `Θ(n)` resp. `Θ(2^n)` against caps `n` resp. `2^n`
+— no small-cap/small-jump/large-gap triple exists in this
+family. -/
+structure MissingLemma_AlgRankMeasureHyp (n J : Nat)
+    (measure : Finset (Fin n) → Nat) where
+  cap_le : ∀ F : Finset (Fin n), measure F ≤ n + 1
+  jump_bound : ∀ (σ : Fin n → Finset (Fin n)) (F : Finset (Fin n)),
+    measure (expandedLine σ F) ≤ measure F + J
+
+/-- CONDITIONAL projection of the algebraic measure field. -/
+theorem algRankMeasure_conditional {n J : Nat}
+    {measure : Finset (Fin n) → Nat}
+    (H : MissingLemma_AlgRankMeasureHyp n J measure)
+    (σ : Fin n → Finset (Fin n)) (F : Finset (Fin n)) :
+    measure (expandedLine σ F) ≤ measure F + J :=
+  H.jump_bound σ F
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -4342,6 +4407,10 @@ theorem gctMultiplicityValues_conditional
 #print axioms subMeasure_mp_mono
 #print axioms subMeasure_extension_jump
 #print axioms gctMultiplicityValues_conditional
+#print axioms algMeasureExp_le
+#print axioms algMeasure_mp_mono
+#print axioms algMeasure_extension_jump
+#print axioms algRankMeasure_conditional
 #print axioms easyWitness_accurate_conditional
 #print axioms easyWitnessGeneral_conditional
 #print axioms prgTc0Estimator_of_wireTrunc
