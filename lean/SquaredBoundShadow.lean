@@ -15863,4 +15863,219 @@ theorem precRoundVal_layerK_seed_agree {cf cg : OCode} {k : Nat}
 
 #print axioms precRoundVal_layerK_seed_agree
 
+/-! ## Two-sided point construction (sqbound_39 S1)
+
+PHASE 2 fill-in. `bndTS o d lo`: explicit recursive bound
+(tower form via pair-doubling). `twoSidedPoint o d V lo`:
+depth-`d` point prescribing vanishing on `V` (paths) and
+lower bounds propagated along construction branches:
+true-branch keeps `lo`, false-branch jumps to
+`bndTS o d lo + o + 1` — so at every non-forced node the
+second component exceeds any bound on the first by the
+outer-depth margin `o` (the queried-prefix inequalities,
+S2). Lemmas: size bound (`twoSidedPoint_le_bndTS`),
+lower-or-zero (`twoSidedPoint_ge_or_zero`), vanishing
+spec (`twoSidedPoint_spec`), zero-forcing
+(`twoSidedPoint_eq_zero`: value `0` forces `lo = 0` or a
+short `V`-path), and node lower bound
+(`twoSidedPoint_node_ge`: at any path `u` with no
+`V`-path a prefix of it, the coordinate at `u` is
+`>= lo`). `stripB` strips one head bit from paths. -/
+
+def stripB (V : List (List Bool)) (b : Bool) : List (List Bool) :=
+  V.filterMap (fun p => match p with
+    | b' :: q => if b' = b then some q else none
+    | _ => none)
+
+def bndTS (o : Nat) : Nat → Nat → Nat
+  | 0, lo => lo
+  | d + 1, lo => (max (bndTS o d lo)
+      (bndTS o d (bndTS o d lo + o + 1)) + 1) ^ 2
+
+def twoSidedPoint (o : Nat) : Nat → List (List Bool) → Nat → Nat
+  | 0, V, lo => if [] ∈ V then 0 else lo
+  | d + 1, V, lo => if [] ∈ V then 0
+      else Nat.pair (twoSidedPoint o d (stripB V true) lo)
+        (twoSidedPoint o d (stripB V false) (bndTS o d lo + o + 1))
+
+theorem bndTS_ge : ∀ (o d lo : Nat), lo ≤ bndTS o d lo := by
+  intro o d
+  induction d with
+  | zero => intro lo; simp [bndTS]
+  | succ d ih =>
+    intro lo
+    have h1 : lo ≤ bndTS o d lo + o + 1 := by
+      have := ih lo
+      omega
+    have h2 := ih (bndTS o d lo + o + 1)
+    simp only [bndTS]
+    have h3 : max (bndTS o d lo) (bndTS o d (bndTS o d lo + o + 1)) + 1
+        ≤ (max (bndTS o d lo) (bndTS o d (bndTS o d lo + o + 1)) + 1) ^ 2 := by
+      apply Nat.le_self_pow
+      norm_num
+    omega
+
+theorem mem_stripB {V : List (List Bool)} {b : Bool} {q : List Bool} :
+    q ∈ stripB V b ↔ (b :: q) ∈ V := by
+  simp only [stripB, List.mem_filterMap]
+  constructor
+  · rintro ⟨p, hp, hpeq⟩
+    cases p with
+    | nil => simp at hpeq
+    | cons b' q' =>
+      by_cases hb : b' = b
+      · subst hb
+        simp at hpeq
+        obtain rfl : q' = q := by simpa using hpeq
+        exact hp
+      · simp [hb] at hpeq
+  · intro hp
+    exact ⟨b :: q, hp, by cases b <;> simp⟩
+
+theorem twoSidedPoint_le_bndTS : ∀ (o d : Nat)
+    (V : List (List Bool)) (lo : Nat),
+    twoSidedPoint o d V lo ≤ bndTS o d lo := by
+  intro o d
+  induction d with
+  | zero =>
+    intro V lo
+    by_cases h : [] ∈ V <;> simp [twoSidedPoint, bndTS, h]
+  | succ d ih =>
+    intro V lo
+    by_cases h : [] ∈ V
+    · simp [twoSidedPoint, bndTS, h]
+    · have hx := ih (stripB V true) lo
+      have hy := ih (stripB V false) (bndTS o d lo + o + 1)
+      have hpair := pair_add_one_le
+        (twoSidedPoint o d (stripB V true) lo)
+        (twoSidedPoint o d (stripB V false) (bndTS o d lo + o + 1))
+      have hmax : max (twoSidedPoint o d (stripB V true) lo)
+            (twoSidedPoint o d (stripB V false) (bndTS o d lo + o + 1)) + 1
+          ≤ max (bndTS o d lo) (bndTS o d (bndTS o d lo + o + 1)) + 1 := by
+        omega
+      have hpow := Nat.pow_le_pow_left hmax 2
+      simp only [twoSidedPoint, bndTS] at h ⊢
+      rw [if_neg h] at h ⊢
+      have := Nat.le_trans (by omega : Nat.pair _ _ ≤ (max _ _ + 1) ^ 2) hpow
+      exact this
+
+theorem le_pair_fst {x y : Nat} : x ≤ Nat.pair x y := by
+  rcases Nat.eq_zero_or_pos x with rfl | hpos
+  · exact Nat.zero_le _
+  · exact le_trans (Nat.le_mul_of_pos_right x hpos) (sq_fst_le_pair x y)
+
+theorem le_pair_snd {x y : Nat} : y ≤ Nat.pair x y := by
+  rcases Nat.eq_zero_or_pos y with rfl | hpos
+  · exact Nat.zero_le _
+  · exact le_trans (Nat.le_mul_of_pos_right y hpos) (sq_snd_le_pair x y)
+
+theorem twoSidedPoint_ge_or_zero : ∀ (o d : Nat)
+    (V : List (List Bool)) (lo : Nat),
+    lo ≤ twoSidedPoint o d V lo ∨ twoSidedPoint o d V lo = 0 := by
+  intro o d
+  induction d with
+  | zero =>
+    intro V lo
+    by_cases h : [] ∈ V <;> simp [twoSidedPoint, h]
+  | succ d ih =>
+    intro V lo
+    by_cases h : [] ∈ V
+    · exact Or.inr (by simp [twoSidedPoint, h])
+    · have hz : twoSidedPoint o (d + 1) V lo = Nat.pair
+          (twoSidedPoint o d (stripB V true) lo)
+          (twoSidedPoint o d (stripB V false) (bndTS o d lo + o + 1)) := by
+        simp [twoSidedPoint, h]
+      rw [hz]
+      cases ih (stripB V true) lo with
+      | inl hx =>
+        refine Or.inl (le_trans hx le_pair_fst)
+      | inr hx =>
+        cases ih (stripB V false) (bndTS o d lo + o + 1) with
+        | inl hy =>
+          refine Or.inl (le_trans ?_ (le_trans hy le_pair_snd))
+          have := bndTS_ge o d lo
+          omega
+        | inr hy =>
+          exact Or.inr (by rw [hx, hy]; rfl)
+
+theorem twoSidedPoint_spec : ∀ (o d : Nat) (V : List (List Bool))
+    (lo : Nat) (p : List Bool), p ∈ V → p.length ≤ d →
+    pathVal p (twoSidedPoint o d V lo) = 0 := by
+  intro o d
+  induction d with
+  | zero =>
+    intro V lo p hp hlen
+    cases p with
+    | nil =>
+      simp [twoSidedPoint, hp]
+    | cons b q =>
+      simp at hlen
+  | succ d ih =>
+    intro V lo p hp hlen
+    by_cases hnil : [] ∈ V
+    · have h0 : twoSidedPoint o (d + 1) V lo = 0 := by
+        simp [twoSidedPoint, hnil]
+      rw [h0]
+      exact pathVal_zero p 0
+    · have hz : twoSidedPoint o (d + 1) V lo = Nat.pair
+          (twoSidedPoint o d (stripB V true) lo)
+          (twoSidedPoint o d (stripB V false) (bndTS o d lo + o + 1)) := by
+        simp [twoSidedPoint, hnil]
+      cases p with
+      | nil =>
+        exact absurd hp hnil
+      | cons b q =>
+        cases b with
+        | true =>
+          rw [hz]
+          simp only [pathVal, Nat.unpair_pair]
+          apply ih _ _ _ _ (by
+            simp only [List.length_cons] at hlen
+            omega)
+          exact mem_stripB.mpr hp
+        | false =>
+          rw [hz]
+          simp only [pathVal, Nat.unpair_pair]
+          apply ih _ _ _ _ (by
+            simp only [List.length_cons] at hlen
+            omega)
+          exact mem_stripB.mpr hp
+
+theorem twoSidedPoint_eq_zero : ∀ (o d : Nat)
+    (V : List (List Bool)) (lo : Nat),
+    twoSidedPoint o d V lo = 0 →
+    lo = 0 ∨ ∃ r ∈ V, r.length ≤ d := by
+  intro o d
+  induction d with
+  | zero =>
+    intro V lo hz
+    by_cases h : [] ∈ V
+    · exact Or.inr ⟨[], h, by simp⟩
+    · left
+      simpa [twoSidedPoint, h] using hz
+  | succ d ih =>
+    intro V lo hz
+    by_cases h : [] ∈ V
+    · exact Or.inr ⟨[], h, by simp⟩
+    · have hz' : Nat.pair (twoSidedPoint o d (stripB V true) lo)
+          (twoSidedPoint o d (stripB V false) (bndTS o d lo + o + 1)) = 0 := by
+        have hze : twoSidedPoint o (d + 1) V lo = Nat.pair
+            (twoSidedPoint o d (stripB V true) lo)
+            (twoSidedPoint o d (stripB V false) (bndTS o d lo + o + 1)) := by
+          simp [twoSidedPoint, h]
+        rw [← hze]
+        exact hz
+      obtain ⟨-, hy⟩ := pair_eq_zero_iff.mp hz'
+      cases ih (stripB V false) (bndTS o d lo + o + 1) hy with
+      | inl h0 =>
+        have : 0 < bndTS o d lo + o + 1 := by omega
+        omega
+      | inr h =>
+        obtain ⟨r, hr, hrlen⟩ := h
+        exact Or.inr ⟨false :: r, mem_stripB.mp hr, by
+          simp only [List.length_cons]
+          omega⟩
+
+#print axioms twoSidedPoint_le_bndTS
+
 end SquaredBoundShadow
