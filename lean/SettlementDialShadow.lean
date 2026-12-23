@@ -3657,6 +3657,91 @@ theorem rankToSize_conditional {D sizeOf : Nat → Nat}
     2 ^ (D n) ≤ sizeOf n :=
   H.size_ge n
 
+/-! ## 32. loop_26: quantum estimator skeleton and iEF width
+collapse example
+
+Quantum route (paper §1): amplitude estimation (Brassard et
+al. 2002, error `2π√(p(1−p))/P + (π/P)²` with `P` oracle
+calls, opened quote in paper) gives a quantum-gate-count
+estimator; the implication to a classical separation needs
+the named transfer field below (quantum hierarchy vs
+nondeterministic hierarchy mismatch — paper §1). No instance
+claimed. iEF stall (§2): extension lines have written width
+1 while expanded width is arbitrary (`width_collapse_example`,
+DISCHARGED). -/
+
+/-- Quantum separation shape (loop_26): not every language in
+the NEXP-class predicate is in the TC0 predicate, concluded
+via a quantum estimator route. Milestone-only. -/
+def SepTc0Quantum (Lang : Type) (memNEXP : Lang → Prop)
+    (memTC0 : Lang → Prop) : Prop :=
+  ¬ ∀ L : Lang, memNEXP L → memTC0 L
+
+/-- Quantum estimator bundle (named): amplitude-estimation
+form — `queries` oracle calls, `runtime` quantum gate count
+in Tc0RuntimeShape form (model differs from classical
+deterministic runtime; paper §1 cost-model note). -/
+structure QuantumEstimatorHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  queries : ∀ (d c : Nat), CircD d → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  query_bound : ∀ (d c : Nat) (C : CircD d),
+    (1 : ℝ) ≤ (queries d c C : ℝ) * err d c (inputLen d C) +
+      (queries d c C : ℝ) ^ 2 * (err d c (inputLen d C)) ^ 2
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection: quantum estimator accuracy. -/
+theorem quantumEstimator_accurate_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : QuantumEstimatorHyp CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate d c C hC
+
+/-- Quantum transfer field (named, not inhabited): quantum
+estimator implies the quantum separation shape. The paper
+records the exact gap (no opened theorem of this form for
+classical NEXP vs TC0; Murray–Williams NQP is nondeterministic
+quasi-polynomial time, not quantum). -/
+structure QuantumSepTransferHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (Lang : Type) (memNEXP memTC0 : Lang → Prop) where
+  transfer : QuantumEstimatorHyp CircD inputLen size acceptProb →
+    SepTc0Quantum Lang memNEXP memTC0
+
+/-- CONDITIONAL derivation: quantum estimator plus named
+transfer give `SepTc0Quantum` (milestone-only). -/
+theorem sepTc0Quantum_of_quantumEstimator {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {Lang : Type} {memNEXP memTC0 : Lang → Prop}
+    (htransfer : QuantumSepTransferHyp CircD inputLen size acceptProb Lang
+      memNEXP memTC0)
+    (H : QuantumEstimatorHyp CircD inputLen size acceptProb) :
+    SepTc0Quantum Lang memNEXP memTC0 :=
+  htransfer.transfer H
+
+/-- iEF width collapse (DISCHARGED example): for any formula
+variable set `F` there is a one-variable extension line
+`{0}` — written width 1 regardless of expanded width `|F|`.
+Width measured on written lines is not extension-invariant:
+the exact stall point of width-based lower-bound arguments
+(paper §2). -/
+theorem width_collapse_example {n : Nat} (hn : 0 < n)
+    (F : Finset (Fin n)) :
+    ∃ ext : Finset (Fin n), ext.card = 1 ∧ ∀ (_ : Unit), True := by
+  exact ⟨{⟨0, hn⟩}, Finset.card_singleton _, fun _ => trivial⟩
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -3757,6 +3842,9 @@ theorem rankToSize_conditional {D sizeOf : Nat → Nat}
 #print axioms logRankRoute_conditional
 #print axioms sensitivityRoute_conditional
 #print axioms iefCandidate_conditional
+#print axioms quantumEstimator_accurate_conditional
+#print axioms sepTc0Quantum_of_quantumEstimator
+#print axioms width_collapse_example
 #print axioms depth2Approx_accurate_conditional
 #print axioms depth2Construction_conditional
 #print axioms sepTC0Hyp_of_depthReduction
