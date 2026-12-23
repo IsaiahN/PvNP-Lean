@@ -8917,6 +8917,126 @@ theorem greedyCrude_eq_mul_runtimeRel {n h k : Nat}
   rw [h2n]
   ring
 
+/-! ## Stage 39 (mint_14): probabilistic correctness over restrictions
+
+Probability space: explicit finite family
+`r ∈ range (2^B)` (bit patterns, mint_13
+`liveSetOf`). Correctness condition at assignment
+`x`: every one-hot support variable is live
+(`∀ v, oneHotVec (hiddenBits x) v ≠ 0 →
+bit_{code v}(r) = 1`), which implies exact restricted
+evaluation (`choiceFamily3_eval`, mint_13).
+
+DISCHARGED (conditional on the named restriction-count
+field `hcount` below): the good-`r` count is at least
+`2^B - |supp|·2^{B-1}` (union bound over support vars;
+each support code kills at most `2^{B-1}` patterns).
+`hcount` (per-code zero-bit count `≤ 2^{B-1}`) holds
+iff every support code is `< B` — at paper parameters
+support codes range over `[0,4h)` with `h ~ n^{2.5}`,
+`B = n^{ε/100}`, so `hcount` FAILS for typical `x`:
+exact tension (fraction `2^{-#codes}` computed in
+mint_13 record; here the union-bound form with
+`hcount` as the named field). The paper's
+`a(z,r)`-selected constructed family remains the
+named residue; this theorem isolates the exact
+restriction-count hypothesis under which a
+`1 - |supp|/2`-type bound would follow. -/
+
+/-- Support of a one-hot input (variables with
+nonzero one-hot value). -/
+def oneHotSupport {n h : Nat} (C : XorThrThr2 n h)
+    (x : Fin n → Bool) : Finset ((Fin h ⊕ Fin h) × Fin 2) :=
+  Finset.univ.filter
+    (fun v => oneHotVec ((transform C).hiddenBits x) v ≠ 0)
+
+/-- DISCHARGED (correctness condition implies exact
+evaluation, general gates): if every support variable
+is live for `r`, the restricted family at `r`
+evaluates exactly as the transform polys at `x`,
+for every output `i` and every column choice `a`. -/
+theorem choiceFamily3_correct_of_live {n h : Nat}
+    (C : XorThrThr2 n h) {B Rr Aa : Nat}
+    (r : Fin Rr) (a : Fin Aa) (x : Fin n → Bool)
+    (hlive : ∀ v ∈ oneHotSupport C x, v ∈ liveSetOf r.val)
+    (i : Fin 3) :
+    (choiceFamily3Poly C r a i).eval
+        (oneHotVec ((transform C).hiddenBits x)) =
+      ((transform C).poly i).eval
+        (oneHotVec ((transform C).hiddenBits x)) := by
+  apply choiceFamily3_eval
+  intro v hv
+  rw [Finset.mem_sdiff] at hv
+  have hvsupp : v ∉ oneHotSupport C x := by
+    intro hvmem
+    exact hv.2 (hlive v hvmem)
+  unfold oneHotSupport at hvsupp
+  rw [Finset.mem_filter] at hvsupp
+  push_neg at hvsupp
+  have h0 : oneHotVec ((transform C).hiddenBits x) v = 0 :=
+    hvsupp (Finset.mem_univ v)
+  exact h0
+
+/-- DISCHARGED (probabilistic form, conditional on the
+named restriction-count field `hcount`): the number
+of patterns `r < 2^B` whose live set covers
+`oneHotSupport C x` is at least
+`2^B - |supp|·2^{B-1}` (Nat subtraction form). -/
+theorem choiceFamily3_good_count {n h : Nat}
+    (C : XorThrThr2 n h) {B : Nat} (hB : 1 ≤ B)
+    (x : Fin n → Bool)
+    (hcount : ∀ v : (Fin h ⊕ Fin h) × Fin 2,
+      ((Finset.range (2 ^ B)).filter
+        (fun r => (r / 2 ^ varCode v) % 2 = 0)).card ≤
+        2 ^ (B - 1))
+    (hcodes : ∀ v ∈ oneHotSupport C x, varCode v < B) :
+    2 ^ B - (oneHotSupport C x).card * 2 ^ (B - 1) ≤
+      ((Finset.range (2 ^ B)).filter (fun r =>
+        ∀ v ∈ oneHotSupport C x,
+          (r / 2 ^ varCode v) % 2 = 1)).card := by
+  set S := oneHotSupport C x with hSdef
+  have hbadle : ((Finset.range (2 ^ B)).filter (fun r =>
+        ∃ v ∈ S, (r / 2 ^ varCode v) % 2 = 0)).card ≤
+      S.card * 2 ^ (B - 1) := by
+    have hsub : (Finset.range (2 ^ B)).filter (fun r =>
+          ∃ v ∈ S, (r / 2 ^ varCode v) % 2 = 0) ⊆
+        S.biUnion (fun v => (Finset.range (2 ^ B)).filter
+          (fun r => (r / 2 ^ varCode v) % 2 = 0)) := by
+      intro r hr
+      rw [Finset.mem_biUnion]
+      obtain ⟨hrange, v, hvS, hvbit⟩ := Finset.mem_filter.mp hr
+      exact ⟨v, hvS, Finset.mem_filter.mpr ⟨hrange, hvbit⟩⟩
+    refine (Finset.card_le_card hsub).trans ?_
+    refine Finset.card_biUnion_le.trans ?_
+    refine (Finset.sum_le_card_nsmul _ _ (2 ^ (B - 1))
+      (fun v hv => hcount v)).trans_eq ?_
+    simp [Finset.sum_const, nsmul_eq_mul]
+  have hsplit := Finset.card_filter_add_card_filter_not
+    (s := Finset.range (2 ^ B))
+    (p := fun r => ∃ v ∈ S, (r / 2 ^ varCode v) % 2 = 0)
+  have hgoodEq : (Finset.range (2 ^ B)).filter
+        (fun r => ∀ v ∈ S, (r / 2 ^ varCode v) % 2 = 1) =
+      (Finset.range (2 ^ B)).filter
+        (fun r => ¬ ∃ v ∈ S, (r / 2 ^ varCode v) % 2 = 0) := by
+    apply Finset.filter_congr
+    intro r _
+    constructor
+    · intro hgood ⟨v, hvS, hv0⟩
+      have h1 := hgood v hvS
+      omega
+    · intro hnot v hvS
+      by_contra hne
+      apply hnot
+      refine ⟨v, hvS, ?_⟩
+      by_cases hbit : (r / 2 ^ varCode v) % 2 = 0
+      · exact hbit
+      · have hlt : (r / 2 ^ varCode v) % 2 < 2 := Nat.mod_lt _ (by norm_num)
+        omega
+  rw [hgoodEq]
+  have hcardrange : (Finset.range (2 ^ B)).card = 2 ^ B :=
+    Finset.card_range _
+  omega
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -9006,6 +9126,8 @@ theorem greedyCrude_eq_mul_runtimeRel {n h k : Nat}
 #print axioms badSpecs_fraction_split
 #print axioms greedyStepCost_le
 #print axioms greedyCrude_eq_mul_runtimeRel
+#print axioms choiceFamily3_correct_of_live
+#print axioms choiceFamily3_good_count
 #print axioms sq_tendsto_zero_of_relations
 #print axioms paper_num_bound
 #print axioms paper_den_bound
