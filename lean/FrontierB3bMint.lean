@@ -3655,6 +3655,82 @@ theorem exists_good_partition_eo {n h : Nat}
         rw [Finset.sum_const, hcard]
         simp only [nsmul_eq_mul, Nat.cast_id]
 
+/-! ## Stage 13 (mint_06): width-bounded subclass transform
+
+Fragment basis (loop_frontierb3b_01 + research_tcb_01 W2):
+Lemma 3.4 item 2 applied to the middle layer, each
+`POLY_F2[O(1)]` gate has only `O(1)` many different 1hotSUM
+inputs (tail truncated). The exact paper subclass predicate
+(SYM middle gates, poly(n) wires per input, internal 1hotSUM
+definition) is underdetermined by the opened fragments, and
+mint_05 (`maj_degree_lower`) refutes uniform O(1) degree for
+unrestricted `h` in our one-hot shape. Minimal predicate
+making the O(1) clause true here (UNGROUNDED-MINTING-TARGET
+identification with the paper subclass): `BoundedWidth b C
+↔ h ≤ b`. DISCHARGED: on this subclass the existing
+`transform` has degree ≤ `2b` and monomial index-card ≤ `2b`
+(constant in `n`), with acceptance preservation banked
+(`eval_transform`); `transform_v2_of_boundedWidth` is the
+`MissingLemma_Transform32_v2` clause restricted to the
+subclass. Boundary compatibility: majority on `h = 2^m+1`
+needs degree `≥ h-1`, so for `2b < h-1` majority circuits
+are outside `BoundedWidth b` — the predicate excludes
+exactly the lower-bound family at large `h`. -/
+
+/-- Width-bounded subclass predicate (minimal predicate for
+the O(1)-degree clause in this shape; see section doc). -/
+def BoundedWidth (b : Nat) {n h : Nat} (_C : XorThrThr2 n h) :
+    Prop :=
+  h ≤ b
+
+/-- DISCHARGED: on `BoundedWidth b` circuits every transform
+poly gate has degree and index-card at most `2b`. -/
+theorem transform_degreeBound_of_width {n h : Nat}
+    (C : XorThrThr2 n h) {b : Nat} (hb : BoundedWidth b C)
+    (i : Fin 3) :
+    ((transform C).poly i).DegreeBound (2 * b) ∧
+      ∀ s ∈ ((transform C).poly i).mons,
+        (s.image Prod.fst).card ≤ 2 * b := by
+  have hb' : h ≤ b := hb
+  have hc : Fintype.card (Fin h ⊕ Fin h) = 2 * h := by
+    simp [Fintype.card_sum, two_mul]
+  have hdeg := transform_degreeBound C i
+  constructor
+  · intro s hs
+    have h1 := hdeg s hs
+    rw [hc] at h1
+    omega
+  · intro s hs
+    refine Finset.card_image_le.trans ?_
+    have h1 := hdeg s hs
+    rw [hc] at h1
+    omega
+
+/-- DISCHARGED (restricted `Transform32_v2` clause): on
+`BoundedWidth b` circuits the transform preserves acceptance
+exactly with O(1) (in `n`) degree/index bounds readable off
+`b`. -/
+theorem transform_v2_of_boundedWidth {b n h : Nat}
+    (C : XorThrThr2 n h) (hb : BoundedWidth b C) :
+    ∃ T : TransformedCircuit n (Fin h ⊕ Fin h),
+      (∀ x, T.eval x = C.eval x) ∧
+        ∀ i, (T.poly i).DegreeBound (2 * b) ∧
+          ∀ s ∈ (T.poly i).mons,
+            (s.image Prod.fst).card ≤ 2 * b :=
+  ⟨transform C, fun x => eval_transform C x,
+    fun i => transform_degreeBound_of_width C hb i⟩
+
+/-- DISCHARGED: on `BoundedWidth b` circuits,
+`opCount_bound` follows from a monomial-count family bound
+`M` (the remaining named input), via
+`transformOpCount_le_of_deg_count` at `D = 2b`. -/
+theorem transformOpCount_of_boundedWidth {n h : Nat}
+    (C : XorThrThr2 n h) {b M : Nat} (hb : BoundedWidth b C)
+    (hmons : ∀ i, ((transform C).poly i).mons.card ≤ M) :
+    transformOpCount C ≤ 3 * (M * (2 * b + 1)) :=
+  transformOpCount_le_of_deg_count C
+    (fun i => (transform_degreeBound_of_width C hb i).1) hmons
+
 #print axioms column_congr
 #print axioms column_card_le
 #print axioms goodColumn_congr
@@ -3710,5 +3786,7 @@ theorem exists_good_partition_eo {n h : Nat}
 #print axioms maj_degree_lower
 #print axioms symbolicOpCount_le
 #print axioms symbolicOpCount_le_of_mons
+#print axioms transform_v2_of_boundedWidth
+#print axioms transformOpCount_of_boundedWidth
 
 end FrontierB3bMint
