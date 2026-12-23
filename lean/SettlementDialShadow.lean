@@ -3096,6 +3096,114 @@ theorem tm2ReverseOverhead_conditional {opSteps tm2Steps : Nat → Nat}
     2 ^ n ≤ tm2Steps n ∧ opSteps n ≤ n + 1 :=
   ⟨H.lower n, H.upper_op n⟩
 
+/-! ## 26. loop_20: easy-witness estimator field and the
+wire+truncation composition field
+
+Easy-witness (paper §1): guess assignments to `w` pivotal/shared
+variables, count completions by DP on the residual circuit.
+Exactness is conditional on residuals being DP-tractable after
+fixing witnesses (the `boundedWitness` guard). On F_repMaj and
+nested families witnesses compress (w = 0 / w = n^δ); on the
+dial_13 random-subset family any witness leaving a tractable
+residual has w = n − O(1) (dense primal graph), so enumeration
+`2^w` alone breaks the budget — exact term in the paper. -/
+
+/-- Easy-witness estimator bundle (named): accuracy only under
+the `boundedWitness` guard (witness size within budget and
+residual completions DP-countable). -/
+structure EasyWitnessEstimatorHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ)
+    (witnessVars : ∀ d, CircD d → Nat)
+    (boundedWitness : ∀ d, CircD d → Prop) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate_witnessbounded : ∀ (d c : Nat) (C : CircD d),
+    boundedWitness d C → size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection: easy-witness accuracy. -/
+theorem easyWitness_accurate_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {witnessVars : ∀ d, CircD d → Nat}
+    {boundedWitness : ∀ d, CircD d → Prop}
+    (H : EasyWitnessEstimatorHyp CircD inputLen size acceptProb
+      witnessVars boundedWitness)
+    (d c : Nat) (C : CircD d) (hw : boundedWitness d C)
+    (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate_witnessbounded d c C hw hC
+
+/-- General easy-witness field (named, REFUSED in general by
+the paper: random-subset family forces w = n − O(1) for any
+tractable residual, enumeration term `2^w`). -/
+structure MissingLemma_EasyWitnessHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  witnessVars : ∀ (d : Nat), CircD d → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection of the general easy-witness field. -/
+theorem easyWitnessGeneral_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MissingLemma_EasyWitnessHyp CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate d c C hC
+
+/-- Wire-truncation estimator restricts to the PRG wire-bounded
+bundle under `wireBounded ⇒ truncBounded` (composition
+direction of dial_10 §16 into dial_09 §15 at skeleton grade;
+the paper records the stall term at c ≥ 1 for equal weights). -/
+def prgTc0Estimator_of_wireTrunc {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    {truncBounded wireBounded : ∀ d, CircD d → Prop}
+    (himp : ∀ d (C : CircD d), wireBounded d C → truncBounded d C)
+    (H : WireTruncEstimatorHyp CircD inputLen size acceptProb truncBounded) :
+    PrgTc0EstimatorHyp CircD inputLen size acceptProb wireBounded :=
+  ⟨H.estimate, H.err, H.runtime, H.fast, H.err_tendsto_zero,
+    fun d c C hw hC => H.accurate_truncbounded d c C (himp d C hw) hC⟩
+
+/-- General wire+truncation composition field (named, REFUSED
+in general by the paper: budget `W ~ n^{1+δ−c} ≤ n/2` forces
+majority-gate flip `1/2` exact at every c ≥ 1). -/
+structure MissingLemma_WireTruncCompositionHyp (CircD : Nat → Type)
+    (inputLen size : ∀ d, CircD d → Nat)
+    (acceptProb : ∀ d, CircD d → ℝ) where
+  estimate : ∀ (d c : Nat), CircD d → ℝ
+  err : ∀ (d c : Nat), Nat → ℝ
+  runtime : ∀ (d c : Nat), Nat → Nat
+  fast : ∀ (d c : Nat), Tc0RuntimeShape (runtime d c)
+  err_tendsto_zero : ∀ (d c : Nat),
+    Filter.Tendsto (err d c) Filter.atTop (nhds 0)
+  accurate : ∀ (d c : Nat) (C : CircD d),
+    size d C ≤ (inputLen d C) ^ c →
+    |estimate d c C - acceptProb d C| ≤ err d c (inputLen d C)
+
+/-- CONDITIONAL projection of the composition field. -/
+theorem wireTruncComposition_conditional {CircD : Nat → Type}
+    {inputLen size : ∀ d, CircD d → Nat}
+    {acceptProb : ∀ d, CircD d → ℝ}
+    (H : MissingLemma_WireTruncCompositionHyp CircD inputLen size acceptProb)
+    (d c : Nat) (C : CircD d) (hC : size d C ≤ (inputLen d C) ^ c) :
+    |H.estimate d c C - acceptProb d C| ≤ H.err d c (inputLen d C) :=
+  H.accurate d c C hC
+
 #print axioms sepTC0Hyp_accurate_conditional
 #print axioms sepTC0Hyp_runtime_conditional
 #print axioms sepTC0Hyp_err_conditional
@@ -3210,6 +3318,10 @@ theorem tm2ReverseOverhead_conditional {opSteps tm2Steps : Nat → Nat}
 #print axioms encodeOCode_injective
 #print axioms card_codes_encode_le
 #print axioms tm2ReverseOverhead_conditional
+#print axioms easyWitness_accurate_conditional
+#print axioms easyWitnessGeneral_conditional
+#print axioms prgTc0Estimator_of_wireTrunc
+#print axioms wireTruncComposition_conditional
 #print axioms circuitSATSpeedup_conditional
 #print axioms nexpNpTransfer_conditional
 #print axioms efWitness_conditional
