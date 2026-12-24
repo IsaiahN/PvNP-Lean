@@ -882,3 +882,54 @@ implied by `MissingLemma_SpectralLO`),
 `RemainingField_SymmThresholdBits` (capped, mint_33),
 `RemainingField_DNFThresholdWidth` (capped, mint_34); Tier C `Tc0OpenHyp`
 blocker unchanged. No P=NP/P!=NP claim.
+
+## Addendum — mint_37 (FrontierB3bMint37, Stage 77): PARTIAL (local-limit / Berry-Esseen / Stein route on `MissingLemma_LTFWeightIndepRestriction` — statement verified true as stated; characteristic function, ℓ₂ normalization and scale invariance discharged; minimal local-limit field named)
+
+`papers/loop_frontierb3b_mint_37.md` attempts a DISTINCT construction from
+mint_35's spectral window: the local-limit / Berry-Esseen / Stein route
+(`P(|Σ εᵢwᵢ| ≤ 1)` via max atom ≤ C/√(Σwᵢ²) plus explicit
+Berry-Esseen/Stein correction `ρ_J = Σ|w|³/‖w_J‖₂³`), without re-deriving
+mint_35's blocks (imported and reused). Kernel receipt: separate file
+`lean/FrontierB3bMint37.lean` (importing `FrontierB3bMint35`, namespace
+`FrontierB3bMint.Mint37`) built via the serialized slot (owner `mint-37`,
+from `PvNP-Lean/lean`): `EXIT=0`, 0 warnings, 0 errors, 0 `sorryAx`, trio
+axioms `[propext, Classical.choice, Quot.sound]`.
+
+- **Python truth check FIRST (no modelling bug):** exact enumeration
+  (n ≤ 10; majority / superincreasing / one-huge-plus-units at M = 10^3,
+  10^6 / 1..n / random weights) — the Mint26 average ratio
+  (bad fraction)/(k/√n) never exceeded ≈ 0.78, so the statement stands
+  TRUE AS STATED with no bounded-weight correction; the capped
+  scale-invariant local-limit majorant
+  `min(1, (1 + W_I/‖w_J‖₂)/√(m_J+1) + ρ_J)` (C1 = C2 = 1) dominates the true
+  bad fraction in every non-trivial regime (worst ratio ≈ 0.53), and the
+  characteristic function identity `E[e^{itS}] = ∏ cos(t·wᵢ)` holds to
+  ≈ 1e-16 with the atom bound `max atom ≤ 1/σ + ρ` at ratio ≤ 0.39.
+- **Discharged blocks:** `charFun` (`∏cos`) with `charFun_zero`,
+  `charFun_erase`, `charFun_scale`, `abs_charFun_le_one` (uniform
+  local-limit input via `Finset.prod_le_prod₀`); ℓ₂ normalization
+  (`sigmaOf`, `rhoOf`) with `sigmaOf_scale`, `rhoOf_scale` (Stein ratio
+  scale-invariant), `rhoOf_nonneg`, `outsideL2_scale`,
+  `suppOutside_scale`, `rhoOutside_scale`, `localLimitBound_scale`
+  (majorant dimensionless in the gate scale).
+- **Minimal remaining field (CAPPED):** `MissingLemma_LocalLimitLO` —
+  per-column local-limit LO bound
+  `gateBadSpecs ≤ localLimitBound C1 C2 g I` (local-limit atom term plus
+  Berry-Esseen/Stein correction, ℓ₂-normalized) plus its k-subset average
+  `≤ C0·k/√n·total` (uninhabited, no instance claimed). Independent second
+  priced route to the same LTF engine alongside mint_35's spectral field.
+- **Discharged reduction:** `ltfWeightIndep_of_localLimitLO` (field →
+  Mint26's `MissingLemma_LTFWeightIndepRestriction`) and
+  `thm45AvgCoverage_of_localLimitLO` /
+  `thm45PartitionSelection_of_localLimitLO` (→ Thm 4.5 both forms, via
+  mint_26's reductions).
+
+Updated Tier B open-field list: `MissingLemma_LocalLimitLO` (new, mint_37,
+capped — independent second route priced), `MissingLemma_SpectralLO`
+(capped, mint_35), `MissingLemma_LTFWeightIndepRestriction` (capped,
+mint_26; now implied by both fields),
+`MissingLemma_AlmanWilliams1hotSUMPointwiseTilde` (capped, mint_27),
+`MissingLemma_AlmanWilliamsPointwise` (superseded, unrefuted),
+`RemainingField_SymmThresholdBits` (capped, mint_33),
+`RemainingField_DNFThresholdWidth` (capped, mint_34); Tier C `Tc0OpenHyp`
+blocker unchanged. No P=NP/P!=NP claim.
