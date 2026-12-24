@@ -814,3 +814,21 @@ remaining external input is named `RemainingField_SymmThresholdBits γ`
 strictly weaker than the full vector engine and closes the corrected Tier B
 chain by `synthesis_from_remainingField`. Detail:
 `papers/loop_frontierb3b_mint_33.md`. No P=NP/P!=NP claim.
+
+## Addendum — mint_34 (FrontierB3bMint34, Stage 74): PARTIAL (discharged RS/DNF blocks + one named remaining sub-field)
+
+Attempt (B): a DISTINCT construction of Mint33's capped
+`RemainingField_SymmThresholdBits γ` via the Razborov–Smolensky OR +
+DNF-expansion symmetric-threshold route (Smolensky-style), without
+re-deriving Mint33's blocks (imported and reused). Discharged
+(kernel-checked, trio axioms, EXIT=0): DNF encoding (`DNFComputes`,
+`dnfOrBit`, exact pattern terms `dnfTermGate`, exact width-`m` DNF
+`exists_exact_DNF_width_m`), RS approximation of the DNF OR (`dnfRSGate`
+with degree `≤ k·w` and pointwise error `≤ (1/2)^k` via the flip counting
+lemma `card_dnfLinGate_eq_zero`), and wiring (`dnfField_implies_summ` ⇒
+Mint33's field, then Mint33's union bound and Mint32's corrected CAPP by
+`synthesis_from_dnfField`). The single remaining external input is named
+`RemainingField_DNFThresholdWidth γ` (per-sum-bit exact DNF with term width
+`w`, `k·w ≤ m^{1/2+γ}`, `(m+1)·err m → 0`); the exact width-`m` DNF shows
+the encoding is real and only the width budget is missing. Detail:
+`papers/loop_frontierb3b_mint_34.md`. No P=NP/P!=NP claim.
