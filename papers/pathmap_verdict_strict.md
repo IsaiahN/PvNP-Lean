@@ -780,3 +780,21 @@ equivalently `chargedSize = sizeOf + W0of` with universal cap `K`) with the
 reduction from `h1hot` DISCHARGED (`corrected_of_1hot`, `charged_of_1hot`).
 Build (owner `mint-31`): `EXIT=0`, 0 `sorryAx`, trio axioms. Detail:
 `papers/loop_frontierb3b_mint_31.md`. No P=NP/P!=NP claim.
+
+## Addendum — mint_32 (FrontierB3bMint32, Stage 72): WITNESS+WIRING DISCHARGED
+
+Mint_31's corrected hypothesis wired through the chain: choice recorded as the
+universal-`W0` form `Mint31.CorrectedPointwise ε W0` (cleanest mint_31 discharge;
+`corrected_capp_of_1hot` lands directly on Mint30's bounded-out-weight CAPP),
+with `charged_of_corrected` closing the corollary to the charged-size form.
+CAPP witness `capp_corrected_of_1hot` discharged from `h1hot` with no new fields
+(`m = B·W0` fixed since `W0` is an input); corrected frontier transfer
+`transfer_corrected_of_1hot` extends mint_28's shape with the corrected CAPP as
+hypothesis (the old unbounded mint_28 transfer is honestly not recovered);
+scoped synthesis `synthesis_corrected_of_1hot` extends mint_29's shape, with
+`Tc0OpenHyp` carried named NOT inhabited. Remaining Tier B fields: the two
+capped cited engines (`MissingLemma_AlmanWilliams1hotSUMPointwiseTilde`,
+`MissingLemma_LTFWeightIndepRestriction`), the superseded-but-unrefuted
+`MissingLemma_AlmanWilliamsPointwise ε`, and the Tier C `Tc0OpenHyp` blocker.
+Build (owner `mint-32`): `EXIT=0`, 0 `sorryAx`, trio axioms. Detail:
+`papers/loop_frontierb3b_mint_32.md`. No P=NP/P!=NP claim.
