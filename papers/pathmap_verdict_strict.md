@@ -832,3 +832,53 @@ Mint33's field, then Mint33's union bound and Mint32's corrected CAPP by
 `w`, `k·w ≤ m^{1/2+γ}`, `(m+1)·err m → 0`); the exact width-`m` DNF shows
 the encoding is real and only the width budget is missing. Detail:
 `papers/loop_frontierb3b_mint_34.md`. No P=NP/P!=NP claim.
+
+## Addendum — mint_35 (FrontierB3bMint35, Stage 75): PARTIAL (A)-path on `MissingLemma_LTFWeightIndepRestriction` — statement verified true as stated; EO fiber route REFUTED as weight-independent path; spectral window discharged; minimal spectral field named
+
+`papers/loop_frontierb3b_mint_35.md` attempts (A) the genuine Peres/Kane
+construction behind Mint26's `MissingLemma_LTFWeightIndepRestriction`
+(N2.B.5). Kernel receipt: separate file `lean/FrontierB3bMint35.lean`
+(importing `FrontierB3bMint26`, namespace `FrontierB3bMint.Mint35`) built via
+the serialized slot (owner `mint-35`, from `PvNP-Lean/lean`):
+`EXIT=0`, 0 warnings, 0 errors, 0 `sorryAx`, trio axioms
+`[propext, Classical.choice, Quot.sound]`.
+
+- **Python truth check FIRST (no modelling bug):** exact enumeration
+  (n ≤ 10; majority / superincreasing / one-huge-plus-units at M = 10^3,
+  10^6 / 1..n / random ±100 weights) — the Mint26 average ratio
+  (bad fraction)/(k/√n) never exceeded ≈ 0.78, so the statement stands
+  TRUE AS STATED with no bounded-weight correction; the capped
+  scale-invariant spectral majorant
+  `min(1, (1 + W_I/‖w_J‖₂)/√(m_J+1))` averaged to ≤ ≈ 0.97 and is
+  scale-invariant.
+- **EO fiber route REFUTED (kernel-checked):** `not_weightedFiberBound`
+  proves no uniform constant bounds the averaged `W_I·FmaxSpec` by
+  `C0·k/√n·total` — rescaling a gate by λ leaves `gateBadSpecs` invariant
+  (`eval_scaleGate`, `gateBadSpecs_scale`) but scales `W_I` by λ
+  (`absWeightIn_scale`, `FmaxSpec_pos`); the n = 1 dictator gives
+  λ ≤ C0 for all λ. Weight-independence cannot come from mint_06's raw
+  fiber bound; it needs the ℓ₂-normalized spectral window. (Python:
+  averaged weighted ratio ≈ 110 for (1000,1,…,1).)
+- **Discharged blocks:** `gateNonConstOnColumn_iff` (exact window
+  `[t-P_I, t-N_I-1]` via extremal `colLow`/`colHigh`),
+  `gateBadSpecs_le_totalSpecs` (spec cap `2^{n-|I|}`),
+  `sum_gateBadSpecs_le_of_large` (unconditional `C0 = 1` when `√n ≤ k`).
+- **Minimal remaining field (CAPPED):** `MissingLemma_SpectralLO` — per-column
+  spectral LO bound `gateBadSpecs ≤ min(total, C1·(1+W_I/‖w_J‖₂)·
+  total/√(m_J+1))` plus its k-subset average `≤ C0·k/√n·total`
+  (uninhabited, no instance claimed).
+- **Discharged reduction:** `ltfWeightIndep_of_spectralLO` (field ⇒
+  Mint26's `MissingLemma_LTFWeightIndepRestriction`) and
+  `thm45AvgCoverage_of_spectralLO` /
+  `thm45PartitionSelection_of_spectralLO` (⇒ Thm 4.5 both forms, via
+  mint_26's reductions).
+
+Updated Tier B open-field list: `MissingLemma_SpectralLO` (new, mint_35,
+capped — strictly the analytic core of the LTF engine),
+`MissingLemma_LTFWeightIndepRestriction` (capped, mint_26; now also
+implied by `MissingLemma_SpectralLO`),
+`MissingLemma_AlmanWilliams1hotSUMPointwiseTilde` (capped, mint_27),
+`MissingLemma_AlmanWilliamsPointwise` (superseded, unrefuted),
+`RemainingField_SymmThresholdBits` (capped, mint_33),
+`RemainingField_DNFThresholdWidth` (capped, mint_34); Tier C `Tc0OpenHyp`
+blocker unchanged. No P=NP/P!=NP claim.
