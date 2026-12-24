@@ -933,3 +933,43 @@ mint_26; now implied by both fields),
 `RemainingField_SymmThresholdBits` (capped, mint_33),
 `RemainingField_DNFThresholdWidth` (capped, mint_34); Tier C `Tc0OpenHyp`
 blocker unchanged. No P=NP/P!=NP claim.
+
+## Addendum - mint_36 (FrontierB3bMint36, Stage 76): PARTIAL (discharged Fourier/L2 blocks + one named remaining sub-field)
+
+Attempt (C): a DISTINCT construction of Mint34's capped
+`RemainingField_DNFThresholdWidth γ` via the Fourier/L2 method (symmetric
+thresholds have Fourier mass concentrated on low degrees; a width-`d` DNF
+term is a degree-`d` monomial), importing and reusing Mint34's discharged
+blocks (DNF encoding, RS OR degree/error, composition, wiring) without
+re-deriving them. Kernel receipt: separate file
+`lean/FrontierB3bMint36.lean` (importing `FrontierB3bMint34`, namespace
+`FrontierB3bMint.Mint36`) built via the serialized slot (owner `mint-36`,
+from `PvNP-Lean/lean`): `EXIT=0`, 0 errors, 0 `sorryAx`, trio axioms
+`[propext, Classical.choice, Quot.sound]`. Discharged: Fourier characters
+`fourierChar`, coefficients `fourierCoeff`, orthogonality
+(`sum_fourierChar_mul`, `sum_fourierChar_dual`), reconstruction
+(`fourier_reconstruction`), Parseval (`parseval`), truncation coefficients
+(`fourierCoeff_truncPoly`), exact L2 tail identity (`trunc_L2_error`: L2
+error of the degree-`d` truncation = `fourierTail`), tail monotonicity and
+`fourierTail_le_one_of_le_one`, plus the wiring
+`fourierField_implies_dnfField` (⇒ Mint34's DNF-width field, `w := d`),
+`fourierField_gives_L2_approximator`, `tilde_of_fourierField`,
+`synthesis_from_fourierField`, `transfer_from_fourierField`. Minimal
+remaining field (CAPPED): `RemainingField_FourierThresholdSpectrum γ` —
+per sum bit, low-degree Fourier mass concentration
+(`fourierTail (sumBitFn m kbit) d ≤ err m`) together with the width-`d` DNF
+it is supposed to supply, `k·d ≤ m^{1/2+γ}`, `(1/2)^k ≤ err m`,
+`(m+1)·err m → 0` (uninhabited, no instance claimed).
+
+Updated Tier B open-field list: `RemainingField_FourierThresholdSpectrum`
+(new, mint_36, capped — third priced route to the symmetric-threshold
+core), `RemainingField_DNFThresholdWidth` (capped, mint_34; now priced by
+the Fourier route), `RemainingField_SymmThresholdBits` (capped, mint_33;
+now priced by both the DNF and Fourier routes),
+`MissingLemma_AlmanWilliams1hotSUMPointwiseTilde` (capped, mint_27; derived
+from all three fields), `MissingLemma_LocalLimitLO` (capped, mint_37),
+`MissingLemma_SpectralLO` (capped, mint_35),
+`MissingLemma_LTFWeightIndepRestriction` (capped, mint_26),
+`MissingLemma_AlmanWilliamsPointwise` (superseded, unrefuted); Tier C
+`Tc0OpenHyp` blocker unchanged. Full record:
+`papers/loop_frontierb3b_mint_36.md`. No P=NP/P!=NP claim.
