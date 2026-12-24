@@ -765,3 +765,18 @@ Updated N2.B open terms: 4 -> 4 named, sharpened
 `MissingLemma_AlmanWilliamsPointwise ε` (exact remainder),
 `MissingLemma_LTFWeightIndepRestriction`, `dial_46` DONE `6cdc6b92`).
 No P=NP/P!=NP claim.
+
+## Addendum — mint_31 (FrontierB3bMint31, Stage 71): REFUTED + CORRECTED
+
+Root cause of mint_30's remaining field VERIFIED in the kernel:
+`sizeOf C := 2*h+2` does not charge for `Int` weights. Adversary
+`advCircuit n k` has `sizeOf = 4` and `W0of = 2^k` (`advSuper`: `2^{2^n}`),
+satisfying the paper size gate at `n = 16` (`sizeBoundSeq_16_ge_4`). Precise
+false instances DISCHARGED: `not_exists_universal_W0_size4`,
+`not_exists_universal_W0_paperGate16`, and `slotOf_unbounded_at_fixed_n`
+(`m = B·W0(C)` unbounded at fixed `n`, so no `n`-only slot/degree budget
+exists). Minimal corrected hypothesis (Mint26 pattern: universal `W0` input,
+equivalently `chargedSize = sizeOf + W0of` with universal cap `K`) with the
+reduction from `h1hot` DISCHARGED (`corrected_of_1hot`, `charged_of_1hot`).
+Build (owner `mint-31`): `EXIT=0`, 0 `sorryAx`, trio axioms. Detail:
+`papers/loop_frontierb3b_mint_31.md`. No P=NP/P!=NP claim.
