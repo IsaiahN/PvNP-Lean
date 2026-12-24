@@ -798,3 +798,19 @@ capped cited engines (`MissingLemma_AlmanWilliams1hotSUMPointwiseTilde`,
 `MissingLemma_AlmanWilliamsPointwise ε`, and the Tier C `Tc0OpenHyp` blocker.
 Build (owner `mint-32`): `EXIT=0`, 0 `sorryAx`, trio axioms. Detail:
 `papers/loop_frontierb3b_mint_32.md`. No P=NP/P!=NP claim.
+
+## Addendum — mint_33 (FrontierB3bMint33, Stage 73): PARTIAL (discharged blocks + one named remaining sub-field)
+
+Attempt (A): the genuine Alman–Williams 2015 Õ(√(m log(1/δ))) construction for
+`1hotSUM` over `ZMod 2`, time-boxed to one loop with capped reduce-loop.
+Discharged (kernel-checked, trio axioms, EXIT=0): degree arithmetic
+(`rpow_mono_half`, `hash_exponent_lt`, `two_mul_clog_degree_bound`), composition
+degree bounds (`compose_degree_le`, `subst_degree_le`, `two_side_error`), error
+amplification (`rs_error_tends_zero`, `rs_or_error`, union bound over the `m+1`
+sum bits), and wiring (`tilde_of_remainingField`,
+`synthesis_from_remainingField`, `transfer_from_remainingField`). The single
+remaining external input is named `RemainingField_SymmThresholdBits γ`
+(per-sum-bit symmetric-threshold pointwise approximation, AW 2015 §3); it is
+strictly weaker than the full vector engine and closes the corrected Tier B
+chain by `synthesis_from_remainingField`. Detail:
+`papers/loop_frontierb3b_mint_33.md`. No P=NP/P!=NP claim.
