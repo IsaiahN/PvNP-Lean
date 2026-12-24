@@ -728,3 +728,40 @@ Verdict: CONDITIONAL SYNTHESIS LANDED. `dial_46` DONE `6cdc6b92`
 (restriction stage fails at depth≥3; depth-2 path live via CTW/Nag).
 
 No P=NP/P!=NP claim.
+
+---
+
+## ADDENDUM 2026-12-23 (mint_30): conditional CAPP witness attempt — PARTIAL, bounded case discharged, unbounded named as the exact remaining field
+
+`papers/loop_frontierb3b_mint_30.md` attempts the witness for
+`Mint28.CAPP_ThrThr_depth2_conditional γ ε h1hot hltf`. Kernel receipt:
+separate file `lean/FrontierB3bMint30.lean` (imports `FrontierB3bMint28`,
+`FrontierB3bMint29`, existing files untouched) built via wrapper (owner
+`mint-30`), `BUILD-END owner=mint-30 EXIT=0`, 0 `sorryAx`, trio axioms
+`[propext, Classical.choice, Quot.sound]`.
+
+- **Bounded-output-weight CAPP DISCHARGED** from `h1hot`:
+  `capp_boundedOutWeight_of_1hot` (universal output-weight bound `W0`,
+  `0<ε<1`, `0<γ<ε/24`) via Mint27's
+  `almanWilliamsPointwiseOutBounded_of_1hotSUMTilde`. No hidden-weight bound
+  needed.
+- **Unbounded → CAPP reduction DISCHARGED**:
+  `capp_of_remainingField` — Mint25's paper-faithful pointwise engine
+  `MissingLemma_AlmanWilliamsPointwise ε` implies mint-28's conditional CAPP.
+- **Thm 4.5 side DISCHARGED**:
+  `thm45PartitionSelection_of_hltf` (Mint26 reduction) +
+  `thm45PartitionSelection_bounded_unconditional` (Mint26 universal-`W0`,
+  unconditional). `synthesis_of_remainingField` wires the named field into
+  mint-29's synthesis.
+- **REMAINING (CAPPED):**
+  `RemainingField_AlmanWilliamsPointwise_unboundedOut ε :=
+  Mint25.MissingLemma_AlmanWilliamsPointwise ε` (ε-generic; mint-28's
+  unbounded field is its `ε=0.5` instance). With `W0(C)` depending on `C`,
+  the slot count `m = B·W0(C)` is unbounded in `n`, so Mint27's degree
+  arithmetic breaks — `h1hot` alone cannot close CAPP.
+
+Updated N2.B open terms: 4 -> 4 named, sharpened
+(`MissingLemma_AlmanWilliams1hotSUMPointwiseTilde`,
+`MissingLemma_AlmanWilliamsPointwise ε` (exact remainder),
+`MissingLemma_LTFWeightIndepRestriction`, `dial_46` DONE `6cdc6b92`).
+No P=NP/P!=NP claim.
