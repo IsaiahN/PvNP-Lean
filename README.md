@@ -6,7 +6,7 @@
 > Open items are priced, not held. This file is the glanceable status board; the full derivation
 > history lives in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 
-Last updated: 23 Dec 2026 (the frontier-link programme; see the section below and [papers/findings_meaning.md](papers/findings_meaning.md). The prior status board — banked through Run 1794; the summary paper at v12; threads T1-T10 etc. — is retained beneath it. The run count is owned by the generated status.html, regenerated on every sync — never by this header)
+Last updated: 24 Dec 2026 (the frontier-link programme; see the section below and [papers/findings_meaning.md](papers/findings_meaning.md). The prior status board — banked through Run 1794; the summary paper at v12; threads T1-T10 etc. — is retained beneath it. The run count is owned by the generated status.html, regenerated on every sync — never by this header)
 
 ## The frontier-link programme (Tier A/B/C) — current
 
@@ -14,12 +14,20 @@ The remaining critical item of the programme is the **frontier link**: a fast
 CircuitSAT/CAPP algorithm beyond ACC0, formalized in-repo, in three tiers.
 
 - **Tier A (ACC0-THR decider import binding)** — **DONE** (kernel, commit `25de0394`).
-- **Tier B (depth-2 THR∘THR CAPP)** — the **live work**. The bridge chain is complete
-  (`bridge_equiv_prog_instance_v4`, zero hypotheses, commit `7ae61d9b`; T4 `0514f07c`). The
-  depth-2 algorithm ("the mint") is formalized stage by stage; `mint_20` (`9df97c2e`) **closed
-  the block-support bound `hL`** and **reduced** Thm 5.2 (probabilistic correctness) and
-  `sens_bound` to two named residues — the paper's own low-degree randomized family and the
-  Thm-4.5 partition selection. Transfer and a scoped depth-2 synthesis follow the algorithm.
+- **Tier B (depth-2 THR∘THR CAPP)** — **conditional milestone complete (kernel)**. The
+  bridge chain is complete (`bridge_equiv_prog_instance_v4`, zero hypotheses, commit
+  `7ae61d9b`; T4 `0514f07c`). The depth-2 algorithm: bounded-out-weight CAPP
+  **DISCHARGED** from the 1hotSUM engine (mint_30); the unbounded-weight engine
+  **REFUTED + CORRECTED** (`sizeOf` doesn't charge Int weights; corrected
+  `CorrectedPointwise`/`ChargedPointwise`, mint_31) and **wired through CAPP →
+  transfer → scoped synthesis** (mint_32). The two capped external engines were
+  then attempted by distinct constructions and ground-tested: DNF **refuted**
+  (mint_34 → dial_70), Fourier **killed by contrapositive** (mint_36), hash
+  **fails pointwise** (mint_33 → dial_71); cslib-frontier's Peres/Berry–Esseen/
+  anticoncentration composed by import (mint_38); the noise→restriction
+  conversion **refuted** (mint_39, AND counterexample). Remaining named fields:
+  `MissingLemma_SpectralLO_restriction` (restriction-native LO window bound) and
+  `Tc0OpenHyp` (Tier C). Snapshot hand-in to OpenGoat (Dec 24). No P=NP/P!=NP claim.
 - **Tier C (depth-3 TC0)** — a **scoped negative (Python exact computation, not a kernel
   proof)**. The depth-2→depth-3 boundary is the **exchangeability of the layer the recursion
   reads**; the exact state for state-based recursions is exponential (`2^{Theta(n)}`); **no
