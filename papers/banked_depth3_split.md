@@ -1,4 +1,4 @@
-# Banked finding: depth-3 CircuitSAT splits into traced (solved) and traceless (NOT solvable as far as anyone knows)
+# Banked finding: depth-3 CircuitSAT has no proven wall and no proven algorithm — the depth-3 step itself is the problem
 
 Status: banked as a **scoped classification with exact boundaries** (Python exact
 computation + kernel certificates where marked). Not a proof that traceless
@@ -6,17 +6,21 @@ families are unsolvable. PIL (practitioner instruction): the right-hand side
 is an open wall, not a solved side — do not read "solved" on either side of
 this split other than the instruments named on the traced side.
 
-## The split
+## The classification
 
-**Traced families (instrument-readable; the algorithm exists):**
+Depth-3 is not two problems (a bottom-wiring problem and a counting problem);
+it is one problem — the depth-3 counting step itself. Some circuits are
+readable by banked instruments on instances; the rest are not. The line is
+instrument-readability of whole circuits, not a separate bottom-wiring axis.
+
+**Instrument-readable depth-3 circuits (instruments exist on instances):**
 IRM-like (random-subset majority), block, nested, cyclic-Maj and low-rank
-common-cause down-wirings. The depth-2 outputs carry a small bond (count
-classes × low-dimensional labels); the counting recursion stays polynomial.
-Solved by named instruments: macro-conditioning on |x| (dial_64, collapse
-IRM), lattice proxy (dial_66, pays 6/7 families), tensor truncation at
-constant bond (dial_68), cslib Peres/Berry-Esseen composition (mint_37/38/40).
+common-cause wirings where the gap to composition is bridged. These are
+circuits where the instruments work; there is no separate bottom-wiring
+problem — the depth-3 counting question *is* the problem, and readable
+circuits are the ones where the instruments happen to work on instances.
 
-**Traceless families (NOT solvable — banked finding):**
+**Traceless depth-3 circuits (NOT solvable — banked finding):**
 Flat-spectrum bottom layers (Hadamard/ORTH, Walsh, expander-weighted LTFs):
 `W₁W₁ᵀ = nI`, every row weight `n/2`, maximally flat spectrum. See
 `papers/banked_orth_traceless.md` for the full refuted-instrument ledger.
