@@ -21,12 +21,18 @@ CircuitSAT/CAPP algorithm beyond ACC0, formalized in-repo, in three tiers.
   import; unconditional Thm 4.5 both forms). The whole-cube covering route is
   **refuted by counting** (mint_42, exponential `2^(m-B)` lower bound).
   Everything else kernel-checked through mint_44. No P=NP/P!=NP claim.
-- **Tier C (depth-3 TC0)** — a **scoped negative (Python exact computation, not a kernel
-  proof)**. The depth-2→depth-3 boundary is the **exchangeability of the layer the recursion
-  reads**; the exact state for state-based recursions is exponential (`2^{Theta(n)}`); **no
-  poly-size state in the tested candidate families works** for the general circuit (a scoped
-  barrier for a *class of methods*, **not** a universal impossibility proof, **not** a lower
-  bound, and **not** a P vs NP result). Full framework-free statement with scope/grade stamps:
+- **Tier C (depth-3 TC0)** — a **scoped negative with a characterization
+  (Python exact computation, not a kernel proof)**. **The generic dense-
+  overlap bottom wiring is traceless; the traced families (IRM-like, block,
+  nested, cyclic-Maj) are the exceptions** — the minority corridor where
+  macro-conditioning, truncation, or lattice proxies work (dial_66's "pays
+  on 6/7 families" counts families, not wiring measure; the corridor is
+  thin). Traceless families (flat-spectrum Hadamard/ORTH): every delimited
+  instrument class refuted with exact failing terms (dial_63–71; banked
+  non-redial instruction, `papers/banked_orth_traceless.md`). Remaining
+  object: the reading-transform `T` (discrete χ-class bond). **Not** a
+  universal impossibility proof, **not** a lower bound, and **not** a P vs NP
+  result. Full framework-free statement with scope/grade stamps:
   [papers/findings_meaning.md](papers/findings_meaning.md).
 
 Neither tier claims P = NP or P != NP. The terminal P=?NP receipt remains NOT DELIVERED.
