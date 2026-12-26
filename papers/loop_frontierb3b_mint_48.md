@@ -64,17 +64,21 @@ Mint47 named, and it is what the AW15 interpolation engine consumes.
   chain is `AW15_RecursiveConstruction → AW15_InterpEngine (discharged
   by Mint48) + AW15_SamplingConcentration`. Covering route remains
   refuted (Mint42).
-- Next minimal step: `AW15_SamplingConcentration` (Hoeffding,
-  AW15 Lemmas 3.3–3.4) — the only remaining named sub-field of the
-  AW15 Thm 1.1 construction.
+- Next minimal step: the remaining named sub-fields of the AW15
+  Thm 1.1 construction are Mint49's MGF machinery
+  (`AW15_MGFBound` / `AW15_HoeffdingBound` / `AW15_ChernoffForm33`,
+  which `AW15_SamplingConcentration` was reduced to by Mint49
+  (PARTIAL); its calibration + per-bit plug are discharged).
 - Sister files untouched (explicit-file commits only).
 
 ## Tier B open-field list (updated)
 
 1. `RemainingField_SymmThresholdBits γ` / `RemainingField_WholeCubeAssembly` —
    direct AW15 route: reduced to `Mint46.AW15_RecursiveConstruction`
-   (+ `AW15_SamplingConcentration` only; `AW15_InterpEngine` and
-   `AW15_BinomDetOne` discharged by Mint48). Covering route refuted (Mint42).
+   (+ Mint49's MGF fields `AW15_MGFBound` / `AW15_HoeffdingBound` /
+   `AW15_ChernoffForm33` in place of `AW15_SamplingConcentration`;
+   `AW15_InterpEngine` and `AW15_BinomDetOne` discharged by Mint48).
+   Covering route refuted (Mint42).
 2. `MissingLemma_SpectralLO_restriction` / `LocalLimitLO_restriction` — named;
    restriction side closed under mint_40 for `LTFWeightIndepRestriction` itself.
 3. `CorrectedPointwise`/`ChargedPointwise` (universal-W0 / charged size) — mint_31.
