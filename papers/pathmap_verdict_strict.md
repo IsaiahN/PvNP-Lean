@@ -973,3 +973,39 @@ from all three fields), `MissingLemma_LocalLimitLO` (capped, mint_37),
 `MissingLemma_AlmanWilliamsPointwise` (superseded, unrefuted); Tier C
 `Tc0OpenHyp` blocker unchanged. Full record:
 `papers/loop_frontierb3b_mint_36.md`. No P=NP/P!=NP claim.
+
+## Addendum — mint_50 (FrontierB3bMint50, Stage 90): PARTIAL (per-column scale-invariance DISCHARGED; `AvgConversionStep` identified with the spectral average — only the Stein Jensen gap remains)
+
+Receipt: `lean/FrontierB3bMint50.lean` (namespace `FrontierB3bMint.Mint50`,
+imports the in-repo olean `FrontierB3bMint44` only; no cslib-frontier
+imports). Build: serialized slot wrapper (owner mint-50),
+`lake env lean -R . FrontierB3bMint50.lean` → `BUILD-END EXIT=0`, 0 errors,
+0 warnings, 0 sorryAx; `#print axioms` for all 33 discharged theorems =
+trio `[propext, Classical.choice, Quot.sound]` (or axiom-free). Dependency
+oleans built first via the wrapper (in-repo only): `FrontierB3bMint44.olean`
+(missing; Mint37/35/32 present), then `FrontierB3bMint50.olean`.
+Discharged: `spectralRatio_scale` / `spectralBound_scale` /
+`windowMajorant_scale` / `localLimitBound_scale` + `perColumn_scale_transfer`
++ `scaleBehavior_summary` (per-column σ/ρ majorant is exactly
+scale-invariant; `λ = 0` degenerate end collapses to the pure cap, why
+`0 < λ` is load-bearing); `weightedForm_refuted` +
+`dictator_scale_counterexample` (naive un-normalized weight form refuted,
+kernel-checked; σ-normalized form is the corrected form);
+`spectralBound_eq_localLimitBound_zero` + `avgConversionStep_iff_spectralAvg`
+(mint_44's `AvgConversionStep` is verbatim Mint35's spectral average clause —
+not a new field) + `localLimitRestriction_of_spectralRestriction`
+(spectral field ⇒ local-limit field outright); B3 transport re-proved
+(`sum_powersetCard_eq_sum_subtype`); trivial regime `√n ≤ k` discharged
+unconditionally (`sum_le_of_le_total`, `rhoOutside_le_one`,
+`rhoAverage_trivial_regime`); `C2 > 0` split
+(`localLimitBound_le_add_rho` / `sum_localLimitBound_le_add_rho` /
+`largerMajorantAvg_of_fields` with constant `C0a + C2·Cρ`).
+New field (`RhoAverageField`, cited, capped): the `k`-average of
+`rhoOutside` — the Stein Jensen/power-mean gap (`x ↦ x^{-3/2}` convex, so
+Jensen bounds the wrong way; trivial regime discharged). Open-field
+changes: `AvgConversionStep` DISCHARGED modulo the spectral field;
+`MissingLemma_LocalLimitLO_restriction` REDUCED to modulo
+`MissingLemma_SpectralLO_restriction` (full `C2 > 0` form modulo
+`RhoAverageField`); per-column scale-invariance DISCHARGED. Tier C
+`Tc0OpenHyp` blocker unchanged. Full record:
+`papers/loop_frontierb3b_mint_50.md`. No P=NP/P!=NP claim.
