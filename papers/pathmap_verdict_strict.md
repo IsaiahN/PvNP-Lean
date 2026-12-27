@@ -1010,6 +1010,39 @@ changes: `AvgConversionStep` DISCHARGED modulo the spectral field;
 `Tc0OpenHyp` blocker unchanged. Full record:
 `papers/loop_frontierb3b_mint_50.md`. No P=NP/P!=NP claim.
 
+## Addendum — tierc-2 (FrontierTierC2): TierC1's gated exact field REFUTED (second refutation); minimal repair = computability-class restriction
+
+`papers/loop_frontier_tierc_2.md` attempts TierC1's
+`RemainingField_ExactDepth3Hardness adm K` (gated arbitrary-(c,K)
+exact-counting hardness). Kernel receipt: separate file
+`lean/FrontierTierC2.lean` (namespace `FrontierTierC.TierC2`,
+importing only in-repo `FrontierTierC1` → Mint56 → Mint45) built via
+the serialized slot (owner tierc-2): `BUILD-END EXIT=0`, 0 errors,
+0 warnings, 0 `sorryAx`, trio axioms `[propext, Classical.choice,
+Quot.sound]` (13 items). Dependency oleans built first via the
+wrapper (in-repo only): Mint45, Mint56, TierC1.
+
+- **REFUTED (second refutation):** TierC1's cost gate bounds a
+  `cost` function quantified independently of `est`, so
+  `est := adm, cost := 0, c := 0` inhabits `ExactPolyCount adm K`
+  for every `adm, K` (`exactPolyCount_trivial`);
+  `tierc1_remainingField_refuted`, `gated_trichotomy_uninhabitable`,
+  `tierc1_wiring_vacuous` (TierC1's gated trichotomy is empty, its
+  wiring vacuous). No cost-gate repair is possible in this model.
+- **Discharged:** estimator exhibit coexistence / non-transport
+  (`witness_coexists_with_trivial_counter`,
+  `ieEst_exact_yet_trivial_counter` — cost defeat of `ieEst` does
+  not imply hardness), the restricted-class reduction
+  (`P adm →` restricted counter inhabited; restricted hardness →
+  `¬ P adm`), and the restricted trichotomy wiring
+  (`trichotomy_restricted`, conditionally).
+- **Minimal named remaining field:** `RemainingField_PolyTimeExactHardness
+  adm K P` (genuine hardness over a poly-time computability class
+  `P`, `adm` a circuit count function) — OPEN; external content
+  (#P-hardness over circuit encodings) cited via
+  `CnfCountingReductionChain` (Mint56, never inhabited). `DetAddOpen`
+  still OPEN. No P=NP/P!=NP claim.
+
 ## Addendum - mint_107 (FrontierB3bMint107): PARTIAL (ComposedPointwise106 attempt)
 
 papers/loop_frontierb3b_mint_107.md attacks ComposedPointwise106 (= Mint73.ComposedPointwise73 Dfun89) and isolates ComposedPointwise107 as the sole remaining field. Kernel receipt: lean/FrontierB3bMint107.lean via wrapper owner mint-107, EXIT=0, 0 sorryAx, trio axioms [propext, Classical.choice, Quot.sound] (25 theorems). NEW in this mint: ullClosure107 (six-part: coin closure + absorption + envelope + budget + Dfun89 recursion) and onestep107_of_unpack107 (unpack data alone sufficient for OneStep107); unpack/pack roundtrip closed (composedUnpack107, composedPack107, unpackPackRoundtrip107). Updated Tier B open-field list: 1. ComposedPointwise107 (sole remaining direct-AW15 field) 2. MissingLemma_SpectralLO_restriction / LocalLimitLO_restriction 3. CorrectedPointwise/ChargedPointwise 4. Tc0OpenHyp. No P=NP/P!=NP claim.
