@@ -1047,3 +1047,33 @@ wrapper (in-repo only): Mint45, Mint56, TierC1.
 
 papers/loop_frontierb3b_mint_107.md attacks ComposedPointwise106 (= Mint73.ComposedPointwise73 Dfun89) and isolates ComposedPointwise107 as the sole remaining field. Kernel receipt: lean/FrontierB3bMint107.lean via wrapper owner mint-107, EXIT=0, 0 sorryAx, trio axioms [propext, Classical.choice, Quot.sound] (25 theorems). NEW in this mint: ullClosure107 (six-part: coin closure + absorption + envelope + budget + Dfun89 recursion) and onestep107_of_unpack107 (unpack data alone sufficient for OneStep107); unpack/pack roundtrip closed (composedUnpack107, composedPack107, unpackPackRoundtrip107). Updated Tier B open-field list: 1. ComposedPointwise107 (sole remaining direct-AW15 field) 2. MissingLemma_SpectralLO_restriction / LocalLimitLO_restriction 3. CorrectedPointwise/ChargedPointwise 4. Tc0OpenHyp. No P=NP/P!=NP claim.
 
+## Addendum — tierc-5 (FrontierTierC5): sharp index for `SharpPHardCircuitCountP`; Mint56 ungated field re-refuted; dischargeability calibrated
+
+`papers/loop_frontier_tierc_5.md` attempts TierC4's single remaining
+step, `SharpPHardCircuitCountP P := ¬ P admCircuit` (settled
+#P-hardness for the circuit-count exhibit `admCircuit`, Tier C EXACT
+arm). PARTIAL with one named sub-field: the field is wired both
+directions into TierC3's `CircuitCountTiedHardness` /
+`trichotomy_tied` — forward consumption into tied hardness at every
+`K`, `CircuitCountTiedHardness`, the reduction-chain site
+`consume_chain_of_sharpP`, and the restricted trichotomy
+`trichotomy_of_sharpP`; backward reflection as a discharged iff
+`sharpP_iff_tiedHardness` for `1 ≤ K` (via the exponent-1 pointwise
+bit-length bound `admCircuit_bitLen_le` and the `tiedHardness_imp_sharpP`
+padding). Also: Mint56's ungated `ExactCountingIsHardField` proved
+contradictory in-repo (`exactField_false`: `est := adm` itself
+witnesses the exactness premise), so `exactField_imp_sharpP`
+discharges by ex falso — hardness must be class-gated. Calibration:
+the field is inhabited by the degenerate empty class `PEmpty`
+(`sharpP_empty`, `adequate_empty`, `tiedHardness_empty`) and failed
+by the singleton class (`not_sharpP_singleton`), hence it cannot be
+discharged absolutely — its content is the joint identification of
+`P` with the genuine poly-time TM class together with settled
+#P-hardness of circuit counting (Valiant 1979 / #SAT), cited never
+inhabited. Kernel receipt: separate file `lean/FrontierTierC5.lean`
+(namespace `FrontierTierC.TierC5`, importing only in-repo
+`FrontierTierC4` → TierC3 → TierC2 → TierC1 → Mint56 → Mint45) built
+via the serialized slot (owner tierc-5): `BUILD-END EXIT=0`,
+0 errors, 0 `sorryAx`, trio axioms `[propext, Classical.choice,
+Quot.sound]` (16 items). `DetAddOpen` still OPEN. No P=NP/P!=NP claim.
+
