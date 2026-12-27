@@ -1009,3 +1009,8 @@ changes: `AvgConversionStep` DISCHARGED modulo the spectral field;
 `RhoAverageField`); per-column scale-invariance DISCHARGED. Tier C
 `Tc0OpenHyp` blocker unchanged. Full record:
 `papers/loop_frontierb3b_mint_50.md`. No P=NP/P!=NP claim.
+
+## Addendum - mint_107 (FrontierB3bMint107): PARTIAL (ComposedPointwise106 attempt)
+
+papers/loop_frontierb3b_mint_107.md attacks ComposedPointwise106 (= Mint73.ComposedPointwise73 Dfun89) and isolates ComposedPointwise107 as the sole remaining field. Kernel receipt: lean/FrontierB3bMint107.lean via wrapper owner mint-107, EXIT=0, 0 sorryAx, trio axioms [propext, Classical.choice, Quot.sound] (25 theorems). NEW in this mint: ullClosure107 (six-part: coin closure + absorption + envelope + budget + Dfun89 recursion) and onestep107_of_unpack107 (unpack data alone sufficient for OneStep107); unpack/pack roundtrip closed (composedUnpack107, composedPack107, unpackPackRoundtrip107). Updated Tier B open-field list: 1. ComposedPointwise107 (sole remaining direct-AW15 field) 2. MissingLemma_SpectralLO_restriction / LocalLimitLO_restriction 3. CorrectedPointwise/ChargedPointwise 4. Tc0OpenHyp. No P=NP/P!=NP claim.
+
