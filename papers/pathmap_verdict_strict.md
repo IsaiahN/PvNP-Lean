@@ -1077,3 +1077,11 @@ via the serialized slot (owner tierc-5): `BUILD-END EXIT=0`,
 0 errors, 0 `sorryAx`, trio axioms `[propext, Classical.choice,
 Quot.sound]` (16 items). `DetAddOpen` still OPEN. No P=NP/P!=NP claim.
 
+
+## Addendum — tierc-7 (FrontierTierC7): the joint at a genuinely #P-complete family is REFUTED — the StepClass identification swallows the hardness
+
+papers/loop_frontier_tierc_7.md (namespace FrontierTierC.TierC7, importing only in-repo FrontierTierC6 through Mint56) attempts the tierc-6 joint residue JointSharpField G K admSharp at a genuinely #P-complete cube-count family. REFUTED for every K ≥ 1: every 2^n-bounded count lies in StepClassK 1 (stepClassK_one_of_count), hence every cube-predicate-count family dmSharp C lies in StepClassK K for all K ≥ 1 (stepClassK_K_admSharp), so JointSharpField G K (admSharp C) is false for every G (
+ot_jointSharpField), even under the cited Mint56 CnfCountingReductionChain (
+ot_jointSharpField_under_chain), and tied hardness at genuineRuntimeK K is false (
+ot_tiedHardness_admSharp). The StepClass identification swallows the hardness because membership is poly output bit-length with no computability gate. Degenerate K = 0 is discharged and excluded (
+ot_stepClassK_zero_admAll: automatic exponent hardness, not #P). Kernel receipt: serialized slot (owner tierc-7): BUILD-END EXIT=0, 0 errors, 0 sorryAx, trio axioms [propext, Classical.choice, Quot.sound] (11 items). DetAddOpen still OPEN. No P=NP/P!=NP claim.
