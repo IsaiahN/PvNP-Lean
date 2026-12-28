@@ -170,7 +170,9 @@ theorem sharpP_completeness_chain40 :
       (∀ {α : Type} (enc : α ↪ List Bool) (f : α → ℕ),
         ComputableInPolyTime f enc encNat → f ∈ SharpP enc) :=
   ⟨CookLevin.SharpSAT_sharpPComplete, SharpThreeSAT_sharpPComplete,
-    zeroSatCount39_sharpPComplete, mem_SharpP_of_polyTime⟩
+    zeroSatCount39_sharpPComplete,
+    (fun {α : Type} (enc : α ↪ List Bool) (f : α → ℕ)
+      (hf : ComputableInPolyTime f enc encNat) => mem_SharpP_of_polyTime hf)⟩
 
 /-- DISCHARGED (TODA + ORACLE SPACE, the AVAILABLE direction):
     `#P = FP → P = NP` uniformly over encodings. Toda's theorem gives
