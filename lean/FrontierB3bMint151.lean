@@ -190,11 +190,11 @@ noncomputable def mvPolyToGate {m : Nat} (p : MvPolynomial (Fin m) (ZMod 2)) :
 the parity-filter projection. -/
 theorem zmod2_mul_eq_ite_one (c a : ZMod 2) :
     c * a = (if c = 1 then a else 0) := by
-  have hc : c = 0 ∨ c = 1 := by fin_cases c <;> simp
-  by_cases h : c = 1
-  · simp [h]
-  · have h0 : c = 0 := hc.resolve_right h
-    simp [h0, h]
+  fin_cases c
+  · change (0 : ZMod 2) * a = (if (0 : ZMod 2) = 1 then a else 0)
+    simp [show (0 : ZMod 2) ≠ 1 by decide]
+  · change (1 : ZMod 2) * a = (if (1 : ZMod 2) = 1 then a else 0)
+    simp
 
 /-- B1 (evaluation half): `mvPolyToGate` agrees with `MvPolynomial.eval` on
 every Boolean input under `oneHotVec`. -/
@@ -235,7 +235,6 @@ theorem mvPolyToGate_eval {m : Nat} (p : MvPolynomial (Fin m) (ZMod 2))
       rw [(Finset.mem_filter.mp hσ).2]
     rw [Finset.sum_congr rfl (fun σ hσ => by rw [hconst σ hσ])]
     rw [Finset.sum_mul]
-    rfl
   have hgroup :
       (∑ σ ∈ p.support, p.coeff σ * (∏ z ∈ monoSupportOneHot σ, oneHotVec x z)) =
         ∑ u ∈ p.support.image monoSupportOneHot,
