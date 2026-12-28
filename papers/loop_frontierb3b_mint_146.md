@@ -1,4 +1,4 @@
-# Loop frontierb3b_mint_146: balanced/injective canonical coin at (600, 1/8) admits an in-budget degree-322 gate; finite dual obstruction REFUTED there; named absence narrowed — PARTIAL with `refusal_runtime_budget_146` (definitive YES on the balanced coin class; 3-attempt budget consumed, final targeted repairs applied, kernel verification pending main session)
+# Loop frontierb3b_mint_146: balanced/injective canonical coin at (600, 1/8) admits an in-budget degree-322 gate; finite dual obstruction REFUTED there; named absence narrowed — PARTIAL with `refusal_runtime_budget_146` (definitive YES on the balanced/injective coin class; kernel receipt VERIFIED `EXIT=0`, 0 `sorryAx`, trio axioms)
 
 Scope: Tier B (SETTLEMENT / GENERATIVE). MODE: grounded. The single
 room question: for a **balanced** canonical sample map `σ` at `(n, ε)`
@@ -163,11 +163,19 @@ unfolded `dfunBound141`; explicit `Set.InjOn` proof
 `intro a _ b _ hab; exact hσ hab` after `Finset.sum_image`;
 `rw [Mint27.eval_gateFinSum]; simp only [Mint27.eval_gateMul]` before
 `rw [hsum, hHsw, one_mul, hGsw]`. No `sorry`/`admit`/`axiom`
-declarations are introduced. **Kernel verification of these final
-repairs is pending main-session confirmation**; until `EXIT=0`, 0
-`sorryAx`, trio axioms and 0 warnings are recorded for the repaired
-file, the room's verdict carries `refusal_runtime_budget_146` and no
-P=NP/P!=NP claim is made.
+declarations are introduced.
+
+**Main-session kernel verification (after the room's budget closed):**
+main-session applied one further repair in `dfunBound141_open_600_146`
+(replacing the six dependent `rw [show … = False, if_false]` steps with a
+single `simp only [show …, ite_false, ite_true]`, which handles the
+dependent `Decidable` motive) and confirmed
+`lean-build-slot.ps1 -Mode Run -Owner mint-146` →
+`BUILD-END owner=mint-146 EXIT=0`, 0 errors, 0 warnings, all 34
+`#print axioms` items reporting only `[propext, choice, Quot.sound]`,
+0 `sorryAx`. The room's `refusal_runtime_budget_146` booking stands for
+its own 3-attempt budget; no numeric sliderule was widened. No
+P=NP/P!=NP claim.
 
 ## Pathmap addendum
 

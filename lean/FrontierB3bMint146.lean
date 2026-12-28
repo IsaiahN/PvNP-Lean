@@ -185,12 +185,13 @@ theorem dfunBound141_open_600_146 :
     nlinarith only [hlog32]
   unfold Mint141.dfunBound141 Mint134.dfunBound134 Mint133.dfunBound133
     Mint132.dfunBound132 Mint131.dfunBound131 Mint130.dfunBound130
-  rw [show (10000000 ≤ 600) = False by norm_num, if_false]
-  rw [show (1000000 ≤ 600) = False by norm_num, if_false]
-  rw [show (100000 ≤ 600) = False by norm_num, if_false]
-  rw [show (10000 ≤ 600) = False by norm_num, if_false]
-  rw [show (1000 ≤ 600) = False by norm_num, if_false]
-  rw [show (100 ≤ 600) = True by norm_num, if_true]
+  simp only [show (10000000 ≤ 600) = False by norm_num,
+    show (1000000 ≤ 600) = False by norm_num,
+    show (100000 ≤ 600) = False by norm_num,
+    show (10000 ≤ 600) = False by norm_num,
+    show (1000 ≤ 600) = False by norm_num,
+    show (100 ≤ 600) = True by norm_num,
+    ite_false, ite_true]
   simp only [show 600 / 10 = 60 by norm_num,
     show 1 / (1 / 8 : ℝ) = 8 by norm_num,
     show 1 / ((1 / 8 : ℝ) / 4) = 32 by norm_num]
