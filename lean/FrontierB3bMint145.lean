@@ -186,12 +186,13 @@ theorem windowGood_witness_bounds145 (x : Fin 600 → Bool)
   · intro h599
     have hsw0 : Mint46.sampleWeight x Mint144.sigmaWitness144 = 0 := by
       rw [sampleWeight_sigmaWitness145, h599]
+      norm_num
     have hsamp : ¬ Mint65.windowDev 600 ((1 / 8 : ℝ) / 2) ≤
         (Mint43.weight x : ℝ) / 600 := by
       intro hbad
       apply hgood.1
       rw [hσ, Mint144.sampleBad_iff_windowDev_ge144, hsw0, hc]
-      simp only [Nat.cast_ofNat, zero_div, sub_zero]
+      simp only [Nat.cast_zero, zero_div, sub_zero]
       exact hbad
     have hlt : (Mint43.weight x : ℝ) / 600 <
         Mint65.windowDev 600 ((1 / 8 : ℝ) / 2) := not_le.mp hsamp
@@ -213,6 +214,7 @@ theorem windowGood_witness_bounds145 (x : Fin 600 → Bool)
   · intro h599
     have hsw60 : Mint46.sampleWeight x Mint144.sigmaWitness144 = 60 := by
       rw [sampleWeight_sigmaWitness145, h599]
+      norm_num
     have hupper := hgood.2
     unfold Mint112.UpperBad112 at hupper
     rw [hσ, hsw60, hc] at hupper

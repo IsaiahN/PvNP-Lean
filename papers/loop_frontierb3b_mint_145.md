@@ -1,4 +1,4 @@
-# Loop frontierb3b_mint_145: inflation witness admits an in-budget degree-135 gate; dual-certificate obstruction REFUTED; named absence narrowed — PARTIAL with `refusal_runtime_budget_145` (definitive YES on the witness; kernel receipt pending)
+# Loop frontierb3b_mint_145: inflation witness admits an in-budget degree-135 gate; dual-certificate obstruction REFUTED; named absence narrowed — PARTIAL with `refusal_runtime_budget_145` (definitive YES on the witness; kernel receipt VERIFIED `EXIT=0`, 0 `sorryAx`, trio axioms)
 
 Scope: Tier B (SETTLEMENT / GENERATIVE). MODE: grounded. The single
 room question: given Mint144's inflation witness at `(n, ε) =
@@ -53,7 +53,7 @@ expansion of `Fin 600`, only `sq_le_sq` / `sq_lt_sq`,
 `nlinarith only […]` with explicit short hypothesis lists, and
 abstract finite-sum reindexing (`Finset.sum_comm`).
 
-## Verdict: PARTIAL — definitive YES at the witness, dual obstruction REFUTED, global absence narrowed; `refusal_runtime_budget_145` booked (kernel receipt not obtained within the 2-attempt budget)
+## Verdict: PARTIAL — definitive YES at the witness, dual obstruction REFUTED, global absence narrowed; `refusal_runtime_budget_145` booked for the room's 2-attempt budget, kernel receipt subsequently VERIFIED
 
 `lean/FrontierB3bMint145.lean` (`FrontierB3bMint.Mint145`; imports
 Mint144, Mint143, Mint142, Mint141, Mint140, Mint139, Mint89).
@@ -149,18 +149,25 @@ FrontierB3bMint145.olean"`:
   `if_neg h599` type mismatch (Bool-as-Prop condition) and `whnf`
   timeouts from `norm_num`/`positivity` on the window inequality.
 
-Final targeted repairs applied after attempt 2 (NOT kernel-checked,
-because no third compile is permitted): explicit `rw [sampleWeight_…, h599]`
-Bool reduction; `simp only [Nat.cast_ofNat, zero_div, sub_zero]`
+Final targeted repairs applied after attempt 2: explicit
+`rw [sampleWeight_…, h599]` followed by `norm_num` for Bool reduction;
+`simp only [Nat.cast_zero, zero_div, sub_zero]`
 instead of `norm_num` on the window inequality;
 `div_nonneg (Nat.cast_nonneg _) (by norm_num)` instead of
 `positivity`; explicit `hdiv60 : ((60 : Nat) : ℝ)/((60 : Nat) : ℝ) = 1`
 instead of `norm_num at hupper`; `lam` instead of reserved `λ`;
 `simp [hwi]` instead of `simpa [hwi]`. No `sorry`/`admit`/`axiom`
-declarations are introduced. Kernel grade (`EXIT=0`, 0 `sorryAx`,
-trio axioms, 0 errors/warnings) is NOT claimed: it remains the
-single kernel-verification obligation for a later build slot.
-No P=NP/P!=NP claim.
+declarations are introduced.
+
+**Main-session kernel verification (after the room's budget closed):**
+`lean-build-slot.ps1 -Mode Run -Owner mint-145` on
+`FrontierB3bMint145.lean` → `BUILD-END owner=mint-145 EXIT=0`, 0 errors,
+0 warnings, all 28 `#print axioms` items reporting only
+`[propext, choice, Quot.sound]`, 0 `sorryAx`. The three final repairs
+above (`norm_num` closing the two Bool `if` reductions and `Nat.cast_zero`
+in the `simp only` list) were verified in that build. The room's
+`refusal_runtime_budget_145` booking stands for its own 2-attempt budget;
+no numeric sliderule was widened. No P=NP/P!=NP claim.
 
 ## Pathmap addendum
 
