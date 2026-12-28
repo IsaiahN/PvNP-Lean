@@ -1,4 +1,4 @@
-# Loop frontierb3b_mint_149: small window `65 ≤ n ≤ 99` at `ε = 1/8` — COMPACT FINITE DUAL REFUTATION FORMALIZED, main-session kernel verification required (`refusal_runtime_budget_149` booked)
+# Loop frontierb3b_mint_149: small window `65 ≤ n ≤ 99` at `ε = 1/8` — COMPACT FINITE DUAL REFUTATION, kernel-verified `EXIT=0`, 0 `sorryAx`, trio axioms (`refusal_runtime_budget_149` booked)
 
 Scope: Tier B (SETTLEMENT / GENERATIVE) mint_149 (RELAUNCH after runaway),
 MODE: grounded. Single room question: for `65 ≤ n ≤ 99` at `ε = 1/8`
@@ -54,7 +54,7 @@ none committed):
   genuine: a 2-term low-degree dual polynomial exists with only 8
   candidate monomials (`r = n − D − 1 = 2`).
 
-## Verdict: FINITE DUAL REFUTATION (NO) — formalized, kernel receipt pending
+## Verdict: FINITE DUAL REFUTATION (NO) — kernel-verified `EXIT=0`, 0 `sorryAx`, trio axioms
 
 `lean/FrontierB3bMint149.lean` (24,544 bytes, namespace
 `FrontierB3bMint.Mint149`, importing only `FrontierB3bMint148`), with
@@ -198,7 +198,20 @@ See `papers/pathmap_addendum_mint_149.md`.
 - WHAT IS THE EXIT MEASUREMENT? Three bounded wrapper attempts (32.7 s,
   20.9 s, 35.7 s), all `EXIT=1`; verified `Get-Process lean` empty each
   time; no timeout runaway; file reduced from 753 KB to 24.5 KB; final
-  repairs applied without a fourth compile; no kernel receipt, no
-  `sorryAx` verification, no sliderule/tolerance widening, no
-  P=NP/P!=NP claim. Verdict: compact dual refutation FORMALIZED pending
-  main-session kernel verification; `refusal_runtime_budget_149` booked.
+  repairs applied without a fourth compile; no sliderule/tolerance
+  widening, no P=NP/P!=NP claim. `refusal_runtime_budget_149` booked for
+  the room's own 3-attempt budget.
+
+**Main-session kernel verification (after the room's budget closed):**
+fixed cast/sqrt/coercion/simp-only issues (including `set_option
+maxHeartbeats 1600000` to avoid deterministic `whnf` timeouts) and
+confirmed `lean-build-slot.ps1 -Mode Run -Owner mint-149` →
+`BUILD-END owner=mint-149 EXIT=0`, 0 errors, 0 warnings, all 17
+`#print axioms` items reporting only `[propext, choice, Quot.sound]`,
+0 `sorryAx`. Verdict: compact full-cube finite dual refutation
+`smallWindowDualRefutation149 : ¬ SmallWindowGate149` KERNEL-VERIFIED
+at `(n, ε, r, j) = (68, 1/8, r68, 2)`, `Dfun89 68 (1/8) = 65`,
+`λ = (q,1) + (q,1)(p,1)` of ANF degree 2 = `n − D − 1`. Since the
+global gate field is `∀ n ≥ 10, ∀ ε, ∀ r, ∀ j`, this one finite instance
+also refutes the global `ExactHalfGateAbsence144` / `CanonicalPanel143`
+gate claim at the fixed sliderule. No P=NP/P!=NP claim.

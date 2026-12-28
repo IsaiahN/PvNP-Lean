@@ -82,7 +82,7 @@ open Filter Classical
 namespace Mint149
 
 set_option maxRecDepth 4096
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 1600000
 set_option linter.unusedSimpArgs false
 
 /-- The declared closure `closure(Γ)` (rule [D], DISCHARGED). -/
@@ -129,8 +129,8 @@ theorem dfun68_149 : Mint89.Dfun89 68 (1 / 8 : ℝ) = 65 := by
   rw [show 68 / 10 = 6 by norm_num,
     show 1 / (1 / 8 : ℝ) = 8 by norm_num]
   rw [Mint89.Dfun89_eq_lt 6 ((1 / 8 : ℝ) / 4) (by norm_num)]
+  change 3 * 6 + Nat.ceil (Real.sqrt ((68 : ℝ) * (Real.log 8 + 30))) = 65
   rw [ceil_sqrt_68_149]
-  norm_num
 
 /-- DISCHARGED: `(windowDev 68 (1/16))^2 = 10·log 16 / 68`. -/
 theorem windowDev68_sq_149 :
@@ -138,12 +138,15 @@ theorem windowDev68_sq_149 :
       (10 * Real.log (1 / ((1 / 8 : ℝ) / 2))) / 68 := by
   have hlog0 : 0 ≤ Real.log (1 / ((1 / 8 : ℝ) / 2)) := by
     norm_num
-    exact le_of_lt log16_gt_eight_thirds149
+    nlinarith [log16_gt_eight_thirds149]
   unfold Mint65.windowDev
-  rw [div_pow, mul_pow]
-  rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 10),
-    Real.sq_sqrt hlog0,
-    Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ (68 : ℝ))]
+  rw [div_pow, mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 10),
+    Real.sq_sqrt hlog0]
+  have hs68 : (Real.sqrt (68 : ℝ)) ^ 2 = 68 := Real.sq_sqrt (by norm_num)
+  change 10 * Real.log (1 / ((1 / 8 : ℝ) / 2)) /
+      (Real.sqrt (68 : ℝ)) ^ 2 =
+    10 * Real.log (1 / ((1 / 8 : ℝ) / 2)) / 68
+  rw [hs68]
 
 /-- DISCHARGED: the strict lower bound on the `1/16` window deviation at
 `n = 68`: `265/476 < windowDev 68 (1/16)`. -/
@@ -162,7 +165,8 @@ theorem windowDev68_gt_149 :
     positivity
   have habs : |(265 / 476 : ℝ)| <
       |Mint65.windowDev 68 ((1 / 8 : ℝ) / 2)| := (sq_lt_sq.mp hsq)
-  simpa [abs_of_nonneg ha, abs_of_nonneg hb] using habs
+  rw [abs_of_nonneg ha, abs_of_nonneg hb] at habs
+  exact habs
 
 /-! ## 2. The concrete canonical coin and its window-saturated subcube -/
 
@@ -180,7 +184,7 @@ def sigma68 : Fin (Mint57.ceilDiv10 68) → Fin 68 :=
   fun t => if (t : Nat) < 4 then q68 else p68
 
 /-- The canonical coin index for `sigma68` (`σOfCanon` enumerates all samples). -/
-def r68 : Fin (Mint111.RrCanon 68) :=
+noncomputable def r68 : Fin (Mint111.RrCanon 68) :=
   (finFunctionFinEquiv :
     (Fin (Mint57.ceilDiv10 68) → Fin 68) ≃
       Fin (68 ^ Mint57.ceilDiv10 68)) sigma68
@@ -261,9 +265,9 @@ theorem windowGood_subcube68 (x : Subcube68) :
   · intro hbad
     have hbad' : (Mint46.sampleWeight x.1 sigma68 : ℝ) /
           (Mint57.ceilDiv10 68 : ℝ) ≤
-        (Mint43.weight x.1 : ℝ) / 68 -
+        (Mint43.weight x.1 : ℝ) / ((68 : Nat) : ℝ) -
           Mint65.windowDev 68 ((1 / 8 : ℝ) / 2) := by
-      simpa [Mint73.SampleBad73, Mint65.windowDev] using hbad
+      simpa only [Mint73.SampleBad73, Mint65.windowDev] using hbad
     rw [hsw, ceilDiv10_68_149] at hbad'
     have hle : (Mint43.weight x.1 : ℝ) / 68 - 4 / 7 ≤ (265 / 476 : ℝ) := by
       have hwR : (Mint43.weight x.1 : ℝ) ≤ 67 := by exact_mod_cast hw.2
@@ -271,11 +275,11 @@ theorem windowGood_subcube68 (x : Subcube68) :
       linarith
     linarith
   · intro hbad
-    have hbad' : (Mint43.weight x.1 : ℝ) / 68 +
+    have hbad' : (Mint43.weight x.1 : ℝ) / ((68 : Nat) : ℝ) +
           Mint65.windowDev 68 ((1 / 8 : ℝ) / 2) ≤
         (Mint46.sampleWeight x.1 sigma68 : ℝ) /
           (Mint57.ceilDiv10 68 : ℝ) := by
-      simpa [Mint112.UpperBad112, Mint65.windowDev] using hbad
+      simpa only [Mint112.UpperBad112] using hbad
     rw [hsw, ceilDiv10_68_149] at hbad'
     have hle : (4 : ℝ) / 7 - (Mint43.weight x.1 : ℝ) / 68 ≤ (265 / 476 : ℝ) := by
       have hwR : (1 : ℝ) ≤ (Mint43.weight x.1 : ℝ) := by exact_mod_cast hw.1
