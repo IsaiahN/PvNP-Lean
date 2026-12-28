@@ -75,8 +75,12 @@
   `x`-dependence across the whole canonical family.
 
   Fixed sliderule ([A]): at most 3 compile attempts, each ≤ 180 s
-  wall-clock, `refusal_runtime_budget_147` booked on drift; no
-  `Dfun89` level added, no tolerance re-widened.  Fractional coverage
+  wall-clock, `refusal_runtime_budget_147` booked on drift; the
+  main-session repair round likewise booked
+  `refusal_runtime_budget_147b` on its 3-attempt drift (final
+  `Finset.card` dependent-instance repair applied with no fourth
+  compile, main-session kernel verification required); no `Dfun89`
+  level added, no tolerance re-widened.  Fractional coverage
   `ε/8 + ε/4 + ε/8 = ε/2` remains a Monty-Hall search note only ([B]).
   No P=NP / P!=NP claim.
 -/
@@ -126,26 +130,27 @@ theorem deg_pullback147 {ι κ : Type*} [DecidableEq ι] [DecidableEq κ]
     (φ : κ → ι) {D : Nat} {H : PolyF2Gate κ} (hH : H.DegreeBound D) :
     (pullback147 φ H).DegreeBound D := by
   intro u hu
-  simp only [pullback147, Finset.mem_filter] at hu
-  obtain ⟨⟨s, hs, hsimg⟩, _⟩ := hu
+  rw [pullback147] at hu
+  rcases Finset.mem_filter.mp hu with ⟨hu_img, _⟩
+  rcases Finset.mem_image.mp hu_img with ⟨s, hs, hsimg⟩
   rw [← hsimg]
   exact (Finset.card_image_le).trans (hH s hs)
 
-/-- DISCHARGED: pullback commutes with evaluation on one-hot vectors
-(the idempotency `v i * v i = v i` of `Mint27.zmod2_mul_self` makes
-repeated images cancel exactly as in `ZMod 2`). -/
+/-- DISCHARGED: pullback commutes with evaluation (the idempotency
+`a * a = a` of `Mint27.zmod2_mul_self` in `ZMod 2` makes repeated
+images cancel exactly, so `Mint27.prod_union_zmod2` applies to any
+`v : ι → ZMod 2`). -/
 theorem eval_pullback147 {ι κ : Type*} [DecidableEq ι] [DecidableEq κ]
-    (φ : κ → ι) (H : PolyF2Gate κ) (x : ι → Bool) :
-    (pullback147 φ H).eval (oneHotVec x) = H.eval (oneHotVec x ∘ φ) := by
+    (φ : κ → ι) (H : PolyF2Gate κ) (v : ι → ZMod 2) :
+    (pullback147 φ H).eval v = H.eval (v ∘ φ) := by
   classical
-  set v : ι → ZMod 2 := oneHotVec x
   have hprod_img : ∀ s : Finset κ,
       (∏ i ∈ s, v (φ i)) = ∏ j ∈ s.image φ, v j := by
     intro s
     induction s using Finset.induction_on with
     | empty => simp
     | @insert a s ha ih =>
-        rw [Finset.prod_insert ha, Finset.image_insert, ← ih]
+        rw [Finset.prod_insert ha, Finset.image_insert, ih]
         simpa using (Mint27.prod_union_zmod2 {φ a} (s.image φ) v)
   have hfiber : ∀ u ∈ H.mons.image (fun s => s.image φ),
       (∑ s ∈ H.mons.filter (fun s => s.image φ = u), ∏ i ∈ s.image φ, v i) =
@@ -173,8 +178,12 @@ theorem eval_pullback147 {ι κ : Type*} [DecidableEq ι] [DecidableEq κ]
             intro u hu
             exact (hfiber u hu).symm
     _ = ∑ s ∈ H.mons, ∏ i ∈ s.image φ, v i := by
-            rw [← Finset.sum_fiberwise_of_maps_to
-              (fun s hs => Finset.mem_image_of_mem (fun s => s.image φ) hs)]
+            exact (Finset.sum_fiberwise_of_maps_to
+              (g := fun s : Finset κ => s.image φ)
+              (s := H.mons)
+              (t := H.mons.image (fun s : Finset κ => s.image φ))
+              (fun s hs => Finset.mem_image_of_mem (fun s : Finset κ => s.image φ) hs)
+              (fun s : Finset κ => ∏ i ∈ s.image φ, v i))
     _ = ∑ s ∈ H.mons, ∏ i ∈ s, v (φ i) := by
             apply Finset.sum_congr rfl
             intro s hs
@@ -182,7 +191,7 @@ theorem eval_pullback147 {ι κ : Type*} [DecidableEq ι] [DecidableEq κ]
 
 /-- The Mint48 binomial interpolation coefficients for the exact
 sample-weight indicator `[sw' = sw]` on `sw' ∈ [0, 61)`. -/
-def sampleInterpCoeffs147 (sw : Nat) : Fin 61 → ZMod 2 :=
+noncomputable def sampleInterpCoeffs147 (sw : Nat) : Fin 61 → ZMod 2 :=
   Classical.choose (Mint47.exists_interpCoeffs Mint48.AW15_BinomDetOne_proved 61 0
     (fun i : Fin 61 => if i.val = sw then (1 : ZMod 2) else 0))
 
@@ -199,7 +208,7 @@ sw]`: the Mint47/Mint48 degree-`≤ 60` window-interpolation gate on the
 exact `ZMod 2` fibre parity.  Repeated coordinates are therefore
 counted with their multiplicities `c_i = #{t : σ t = i}`, unlike
 Mint146's `weightOn (image σ)` which collapses the image to a Finset. -/
-def sampleWeightSelector147 (σ : Fin (Mint57.ceilDiv10 600) → Fin 600)
+noncomputable def sampleWeightSelector147 (σ : Fin (Mint57.ceilDiv10 600) → Fin 600)
     (sw : Nat) : PolyF2Gate (Fin 600 × Fin 2) :=
   pullback147 (fun p : Fin 60 × Fin 2 => (σ p.1, p.2))
     (Mint47.windowGate (Finset.univ : Finset (Fin 60)) (sampleInterpCoeffs147 sw))
@@ -225,14 +234,15 @@ theorem eval_sampleWeightSelector147 (σ : Fin (Mint57.ceilDiv10 600) → Fin 60
       oneHotVec (fun i : Fin 60 => x (σ i)) := by
     funext p
     rcases p with ⟨i, b⟩
-    fin_cases b <;> simp [Function.comp_def, oneHotVec]
+    fin_cases b <;> simp [oneHotVec]
   rw [hcomp]
   have hwt : Mint47.weightOn (Finset.univ : Finset (Fin 60))
       (fun i : Fin 60 => x (σ i)) = Mint46.sampleWeight x σ := by
     unfold Mint47.weightOn Mint46.sampleWeight
-    change (∑ i : Fin 60, (if x (σ i) then 1 else 0)) =
-      ∑ i : Fin (Mint57.ceilDiv10 600), (if x (σ i) then 1 else 0)
-    rw [Mint144.ceilDiv10_600_144]
+    rw [← Finset.card_filter, ← Finset.card_filter]
+    congr 1
+    ext i
+    simp
   have hwle : Mint47.weightOn (Finset.univ : Finset (Fin 60))
       (fun i : Fin 60 => x (σ i)) ≤ 60 := by
     unfold Mint47.weightOn

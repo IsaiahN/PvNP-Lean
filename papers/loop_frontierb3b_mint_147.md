@@ -1,4 +1,4 @@
-# Loop frontierb3b_mint_147: non-injective coin class at (600, 1/8) — PARTIAL with `refusal_runtime_budget_147` (parity-exact multiplicity-aware selector repair applied after 3 bounded 180 s timeouts; main-session kernel verification required; no kernel EXIT=0 claimed in-room)
+# Loop frontierb3b_mint_147: non-injective coin class at (600, 1/8) — PARTIAL with `refusal_runtime_budget_147` and `refusal_runtime_budget_147b` (parity-exact multiplicity-aware selector repair applied after 3 bounded 180 s timeouts; main-session repair round reduced 6 errors to 1 and applied a final `Finset.card` repair without a 4th compile; main-session kernel verification required; no kernel EXIT=0 claimed)
 
 Scope: Tier B (SETTLEMENT / GENERATIVE). MODE: grounded. The single room
 question: at `(n, ε) = (600, 1/8)` and fixed budget `Dfun89 600 (1/8) ≤
@@ -38,7 +38,7 @@ build. Fractional coverage `ε/8 + ε/4 + ε/8 = ε/2`
 proof obligation. Between-room question [C] is applied as two independent
 moves: unbundle (selector construction) vs import (booked absence).
 
-## Verdict: PARTIAL — `refusal_runtime_budget_147` booked; definitive mathematical unbundling proposed, pending main-session kernel verification
+## Verdict: PARTIAL — `refusal_runtime_budget_147` and `refusal_runtime_budget_147b` booked; definitive mathematical unbundling proposed, pending main-session kernel verification
 
 `lean/FrontierB3bMint147.lean` (`FrontierB3bMint.Mint147`; imports Mint146,
 Mint145, Mint144, Mint141, Mint140, Mint139, Mint89, Mint48, Mint47,
@@ -139,6 +139,38 @@ introduced. The room's runtime refusal stands; **main-session kernel
 verification is required before any `EXIT=0` / axiom-trio claim.** No
 P=NP/P!=NP claim.
 
+### Main-session repair round: `refusal_runtime_budget_147b` booked
+
+Main-session kernel verification of commit `106eea55` returned
+`BUILD-END EXIT=1` with 6 errors (and cascade `sorry`): (1) quotient
+membership in `deg_pullback147` from `simp only` on `Finset.image`
+membership; (2) one-hot index type mismatch in `eval_pullback147`
+(`oneHotVec x : ι × Fin 2 → ZMod 2` vs `ι → ZMod 2`); (3)–(4) missing
+`noncomputable` on the two `choose`-dependent definitions; (5)–(6)
+cascade `sorry` in `eval_sampleWeightSelector147`. A second bounded
+budget (3 attempts × 180 s wall-clock, same wrapper, logs
+`mint147b_build1.log`, `mint147b_build2.log`, `mint147b_build3.log`,
+13.5–18.3 s per attempt) drove the errors monotonically down 6 → 3 → 1:
+explicit `Finset.mem_image.mp` in `deg_pullback147`; `eval_pullback147`
+generalized to arbitrary `v : ι → ZMod 2` (using
+`Mint27.zmod2_mul_self` inside `Mint27.prod_union_zmod2`) with the
+pullback map `φ : κ → ι` on one-hot variable indices; `noncomputable`
+on `sampleInterpCoeffs147` and `sampleWeightSelector147`; corrected
+`rw [ih]` direction in `hprod_img`; explicit
+`Finset.sum_fiberwise_of_maps_to` without `.symm`; dependent-safe
+`Finset.card_filter` proof of `hwt`.
+
+Attempt 3 left exactly one reflexive-looking dependent-instance error,
+`⊢ {x_1 | x (σ x_1) = true}.card = {x_1 | x (σ x_1) = true}.card`
+(the two filters come from `Fin 60` vs `Fin (ceilDiv10 600)` with
+distinct `DecidablePred` instances). The final repair
+(`rw [← Finset.card_filter, ← Finset.card_filter]; congr 1; ext i; simp`)
+was applied with no fourth compile: `refusal_runtime_budget_147b` is
+booked. **Main-session kernel verification of the final repair is
+required before claiming `EXIT=0`, 0 `sorryAx`, trio axioms.** No
+sliderule or tolerance widened; no `sorry`/`admit`/`axiom` introduced;
+no P=NP/P!=NP claim.
+
 ## Pathmap addendum
 
 Tier B mint_147 does NOT re-open the room-spent panel-reconciliation
@@ -227,9 +259,12 @@ absence `ExactHalfGateAbsence144` remains in `closure(Γ)`.
   `(600,1/8)` canonical coin; (f) UNMOVED (`importedPrefix147`,
   `familiesClause147_of_absence`); (g) ENFORCED by the 3-attempt /
   180 s budget and `refusal_runtime_budget_147`.
-- WHAT IS THE EXIT MEASUREMENT? Three bounded attempts (attempt 1
+- WHAT IS THE EXIT MEASUREMENT? Room: three bounded attempts (attempt 1
   misfired in job cwd, EXIT=1; attempts 2 and 3 each 180 s wall-clock,
   child `lean` killed, no diagnostics), no fourth room build, no
-  in-room `EXIT=0` receipt. `refusal_runtime_budget_147` booked; no
-  numeric sliderule or tolerance widened; main-session kernel
+  in-room `EXIT=0` receipt (`refusal_runtime_budget_147`). Main-session
+  repair round: three bounded attempts (18.3 s, 13.5 s, 12.8 s; errors
+  6 → 3 → 1), no fourth compile (`refusal_runtime_budget_147b`), final
+  `Finset.card` dependent-instance repair applied without verification.
+  No numeric sliderule or tolerance widened; main-session kernel
   verification is required before any CLOSED claim. No P=NP/P!=NP claim.
