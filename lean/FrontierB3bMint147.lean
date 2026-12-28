@@ -241,8 +241,6 @@ theorem eval_sampleWeightSelector147 (σ : Fin (Mint57.ceilDiv10 600) → Fin 60
     unfold Mint47.weightOn Mint46.sampleWeight
     rw [← Finset.card_filter, ← Finset.card_filter]
     congr 1
-    ext i
-    simp
   have hwle : Mint47.weightOn (Finset.univ : Finset (Fin 60))
       (fun i : Fin 60 => x (σ i)) ≤ 60 := by
     unfold Mint47.weightOn

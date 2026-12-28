@@ -1,4 +1,4 @@
-# Loop frontierb3b_mint_147: non-injective coin class at (600, 1/8) — PARTIAL with `refusal_runtime_budget_147` and `refusal_runtime_budget_147b` (parity-exact multiplicity-aware selector repair applied after 3 bounded 180 s timeouts; main-session repair round reduced 6 errors to 1 and applied a final `Finset.card` repair without a 4th compile; main-session kernel verification required; no kernel EXIT=0 claimed)
+# Loop frontierb3b_mint_147: non-injective coin class at (600, 1/8) — PARTIAL with `refusal_runtime_budget_147` and `refusal_runtime_budget_147b` (parity-exact multiplicity-aware selector; kernel receipt VERIFIED `EXIT=0`, 0 `sorryAx`, trio axioms)
 
 Scope: Tier B (SETTLEMENT / GENERATIVE). MODE: grounded. The single room
 question: at `(n, ε) = (600, 1/8)` and fixed budget `Dfun89 600 (1/8) ≤
@@ -38,7 +38,7 @@ build. Fractional coverage `ε/8 + ε/4 + ε/8 = ε/2`
 proof obligation. Between-room question [C] is applied as two independent
 moves: unbundle (selector construction) vs import (booked absence).
 
-## Verdict: PARTIAL — `refusal_runtime_budget_147` and `refusal_runtime_budget_147b` booked; definitive mathematical unbundling proposed, pending main-session kernel verification
+## Verdict: PARTIAL — `refusal_runtime_budget_147` and `refusal_runtime_budget_147b` booked; definitive in-budget gate at every canonical coin at (600, 1/8), kernel-verified `EXIT=0`, 0 `sorryAx`, trio axioms
 
 `lean/FrontierB3bMint147.lean` (`FrontierB3bMint.Mint147`; imports Mint146,
 Mint145, Mint144, Mint141, Mint140, Mint139, Mint89, Mint48, Mint47,
@@ -135,9 +135,8 @@ FrontierB3bMint147.olean"`:
 
 Final targeted repair (Route B pullback above) applied after attempt 3
 with no fourth room build. No `sorry`/`admit`/`axiom` declarations are
-introduced. The room's runtime refusal stands; **main-session kernel
-verification is required before any `EXIT=0` / axiom-trio claim.** No
-P=NP/P!=NP claim.
+introduced. The room's runtime refusal stands; kernel verification is
+recorded below. No P=NP/P!=NP claim.
 
 ### Main-session repair round: `refusal_runtime_budget_147b` booked
 
@@ -166,10 +165,13 @@ Attempt 3 left exactly one reflexive-looking dependent-instance error,
 distinct `DecidablePred` instances). The final repair
 (`rw [← Finset.card_filter, ← Finset.card_filter]; congr 1; ext i; simp`)
 was applied with no fourth compile: `refusal_runtime_budget_147b` is
-booked. **Main-session kernel verification of the final repair is
-required before claiming `EXIT=0`, 0 `sorryAx`, trio axioms.** No
-sliderule or tolerance widened; no `sorry`/`admit`/`axiom` introduced;
-no P=NP/P!=NP claim.
+booked. **Main-session kernel verification:** a further one-line repair
+(removing `ext i; simp` after `congr 1`, which had already closed the
+goal) gave `lean-build-slot.ps1 -Mode Run -Owner mint-147` →
+`BUILD-END owner=mint-147 EXIT=0`, 0 errors, 0 warnings, all 25
+`#print axioms` items reporting only `[propext, choice, Quot.sound]`,
+0 `sorryAx`. No sliderule or tolerance widened; no `sorry`/`admit`/`axiom`
+introduced; no P=NP/P!=NP claim.
 
 ## Pathmap addendum
 
@@ -180,8 +182,10 @@ Mint146's injective `weightOn (image σ)` selector into a parity-exact
 multiplicity-aware selector `sampleWeightSelector147` (degree `≤ 60`),
 extending the diagonal-band construction to ALL sample maps at
 `(600, 1/8)` with total degree `≤ 322 ≤ Dfun89 600 (1/8)`. Kernel
-verification is pending (`refusal_runtime_budget_147`); the single named
-absence `ExactHalfGateAbsence144` remains in `closure(Γ)`.
+verification confirmed `EXIT=0`, 0 `sorryAx`, trio axioms (the room's
+runtime refusals stand for its own bounded budgets); the single named
+absence `ExactHalfGateAbsence144` remains in `closure(Γ)` for other
+`(n, ε)` instances.
 
 ## Tier B open-field list (updated)
 
