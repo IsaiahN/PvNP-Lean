@@ -6,7 +6,7 @@
 > Open items are priced, not held. This file is the glanceable status board; the full derivation
 > history lives in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 
-Last updated: 25 Dec 2026 — **the search is over; the wall is characterized.** (the frontier-link programme; see the section below and [papers/findings_meaning.md](papers/findings_meaning.md). The prior status board — banked through Run 1794; the summary paper at v12; threads T1-T10 etc. — is retained beneath it. The run count is owned by the generated status.html, regenerated on every sync — never by this header)
+Last updated: 28 Dec 2026 — **Tier B frontier-link contribution CLOSED; Tier C definitional/bridging work CLOSED; only `#P ⊄ FP` remains external.** See the [Tier Status page](docs/TIER_STATUS.html) and the full derivation history in `record/TETHER_VPVNP_TRANSFER_RECORD.md`. The prior status board — banked through Run 1794; the summary paper at v12; threads T1-T10 etc. — is retained beneath it. The run count is owned by the generated status.html, regenerated on every sync — never by this header.
 
 ## The frontier-link programme (Tier A/B/C) — current
 
@@ -14,28 +14,34 @@ The remaining critical item of the programme is the **frontier link**: a fast
 CircuitSAT/CAPP algorithm beyond ACC0, formalized in-repo, in three tiers.
 
 - **Tier A (ACC0-THR decider import binding)** — **DONE** (kernel, commit `25de0394`).
-- **Tier B (depth-2 THR∘THR CAPP)** — the **algorithm exists modulo two named
-  steps**: AW15 Thm 1.1 threshold polynomials (`AW15_ThresholdProbPoly γ`)
-  and the σ/ρ-majorant conversion clauses. Restriction side **closed**
-  (mint_40: `MissingLemma_LTFWeightIndepRestriction` inhabited via Kane–Williams
-  import; unconditional Thm 4.5 both forms). The whole-cube covering route is
-  **refuted by counting** (mint_42, exponential `2^(m-B)` lower bound).
-  Everything else kernel-checked through mint_44. No P=NP/P!=NP claim.
-- **Tier C (depth-3 TC0)** — a **scoped negative with a characterization
-  (Python exact computation, not a kernel proof)**. **The generic dense-
-  overlap bottom wiring is traceless; the traced families (IRM-like, block,
-  nested, cyclic-Maj) are the exceptions** — the minority corridor where
-  macro-conditioning, truncation, or lattice proxies work (dial_66's "pays
-  on 6/7 families" counts families, not wiring measure; the corridor is
-  thin). Traceless families (flat-spectrum Hadamard/ORTH): every delimited
-  instrument class refuted with exact failing terms (dial_63–71; banked
-  non-redial instruction, `papers/banked_orth_traceless.md`). Remaining
-  object: the reading-transform `T` (discrete χ-class bond). **Not** a
-  universal impossibility proof, **not** a lower bound, and **not** a P vs NP
-  result. Full framework-free statement with scope/grade stamps:
-  [papers/findings_meaning.md](papers/findings_meaning.md).
+- **Tier B (depth-2 THR∘THR CAPP)** — **CLOSED** (kernel, commit `3a4d9136`, `mint_153`).
+  Restriction side closed via Kane–Williams import (`mint_40`, `C0 = 4`, Bridges B1–B4).
+  The fixed-`Dfun89` whole-cube sampled-window gate was **REFUTED** by a finite degree-2
+  dual certificate at `(n, ε, r, j) = (68, 1/8, r68, 2)` (`mint_149`, `935b63fe`), with
+  Step 7 import/new-bond absence booked (`mint_150`, `2079f83d`). The constructive
+  frontier-link engine was instead imported verbatim from cslib's Chen–Tal–Wang (CTW)
+  machinery (`mint_151`/`152`, `f7265511`/`ec44dc64`): B1–B3 bridges + unary→binary
+  `oneHotSumBits` lift with no degree increase; `mint_153` discharged G1–G4
+  unconditionally (`δ = min(γ/4, 1/2)`, `a = 1/2 + δ/4`, `nOfM m = ⌈m^a⌉₊`, `C = 1`),
+  delivering `MissingLemma_AlmanWilliamsPointwiseOutBounded ε W0` with trio-only axioms.
+  All committed Lean files: `EXIT=0`, 0 `sorryAx`, `[propext, Classical.choice, Quot.sound]`.
+- **Tier C (depth-3 TC0 / sharp counting)** — **all definitional and bridging work
+  CLOSED; the single external theorem `#P ⊄ FP` remains.** cslib's Valiant
+  `#P`-completeness (`SharpThreeSAT_sharpPComplete`, `zeroOnePermanent_sharpPMetricComplete`)
+  imported verbatim (`tierc_36`, `62441b70`); `tierc_38` refuted the old `satCircuit` /
+  `AdmBitProgClass` bridge by finite witnesses (zero-count mismatch; poly-unary vs binary FP);
+  `tierc_39` (`8824c5e8`) constructed a zero-admitting, binary-indexed `#P`-complete
+  exhibit `zeroSatCount39` with a cslib-aligned runtime model and parsimonious reductions.
+  A 304,109-file census confirmed no unconditional `#P ⊄ FP` theorem exists in cslib
+  (`ValiantReceiptAbsence36` booked). Finite levels `satCircuit 3..12` are kernel-computed
+  (`tierc_31`, `9a05d25b`) but do not establish hardness. The earlier Python-exact
+  characterization of dense-overlap tracelessness is recorded in
+  [papers/findings_meaning.md](papers/findings_meaning.md); it is not a kernel proof.
 
-Neither tier claims P = NP or P != NP. The terminal P=?NP receipt remains NOT DELIVERED.
+Neither tier claims P = NP or P != NP. The terminal P=?NP receipt remains NOT DELIVERED;
+the pinned done-when needs all bridge fields discharged unconditionally, the frontier link
+formalized in-repo, transfer equivalence proved, and a final synthesis theorem with a
+proof term.
 
 ## Current corridor state (snapshot, Run 1760)
 

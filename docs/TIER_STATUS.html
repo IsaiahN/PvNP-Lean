@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tier A/B/C Status - PvNP Lean</title>
+<link rel="stylesheet" href="assets/pvnp.css">
+<style>
+body { margin: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #334155; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #162033; }
+.closed { color: #4ade80; font-weight: 600; }
+.refuted { color: #f87171; font-weight: 600; }
+.external { color: #facc15; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="pvnp-banner" id="pvnp-banner">
+  <span class="q">P = NP ?</span>
+  <span class="a">OPEN - ACTIVELY WORKED</span>
+  <span class="spill progress">FRONTIER LINK: TIER B CLOSED (CTW IMPORT + G1-G4, MINT_153); TIER C BRIDGES CLOSED, ONLY #P NOT SUBSET FP EXTERNAL</span>
+</div>
+<main class="pvnp-doc">
+<h1>Tier A / B / C Status (28 Dec 2026)</h1>
+<p><b>P vs NP: OPEN.</b> No proof exists in either direction in this repository.
+Every closed item below carries a kernel receipt: <code>EXIT=0</code>, 0 <code>sorryAx</code>,
+axioms <code>[propext, Classical.choice, Quot.sound]</code> only. The pinned done-when
+(all bridge fields discharged unconditionally in Lean incl. frontier link formalized in-repo,
+transfer equivalence proved, final synthesis states the P vs NP theorem by name with proof term)
+is <span class="external">NOT DELIVERED</span>.</p>
+
+<h2>Tier A - ACC0-THR decider import binding</h2>
+<p><span class="closed">DONE</span> (kernel, commit <code>25de0394</code>).</p>
+
+<h2>Tier B - depth-2 THR&#8728;THR CAPP</h2>
+<p><span class="closed">CLOSED</span> (kernel, commit <code>3a4d9136</code>, <code>mint_153</code>).</p>
+<table>
+<tr><th>Piece</th><th>Receipt</th><th>Verdict</th></tr>
+<tr><td>Restriction side (<code>LTFWeightIndepRestriction</code>)</td><td><code>mint_40</code>, Kane–Williams import (<code>C0=4</code>, Bridges B1–B4)</td><td class="closed">CLOSED</td></tr>
+<tr><td>Fixed-<code>Dfun89</code> whole-cube sampled-window gate (<code>RestrictedGate141</code> &#8801; <code>CanonicalPanel143</code>)</td><td><code>mint_149</code> (<code>935b63fe</code>): degree-2 dual NO at <code>(68, 1/8, r68, 2)</code>; <code>mint_150</code> (<code>2079f83d</code>): Step 7 import + new-bond exhausted</td><td class="refuted">REFUTED + genuine absence booked in closure(&Gamma;)</td></tr>
+<tr><td>Parametric conditional gate (<code>ParametricWindowGate148</code>)</td><td><code>mint_148</code> (<code>4a61d318</code>)</td><td class="closed">CLOSED under explicit cost inequality</td></tr>
+<tr><td>cslib CTW import + bridges B1–B3; unary&#8594;binary <code>oneHotSumBits</code> lift</td><td><code>mint_151</code>/<code>152</code> (<code>f7265511</code>/<code>ec44dc64</code>), trio-only axioms</td><td class="closed">CLOSED</td></tr>
+<tr><td>G1–G4 + unconditional frontier-link instantiation</td><td><code>mint_153</code> (<code>3a4d9136</code>): <code>frontierShapeInstantiation153</code>, <code>ctwUnconditionalFrontierTransfer153</code></td><td class="closed">CLOSED</td></tr>
+</table>
+<p><b>Delivered theorem:</b> <code>MissingLemma_AlmanWilliamsPointwiseOutBounded &epsilon; W0</code>
+(= <code>FrontierLinkRequirement152 &epsilon; W0</code>) for <code>0 &lt; &epsilon; &lt; 1</code>,
+<code>0 &lt; &gamma; &lt; &epsilon;/24</code>, obtained by importing cslib's CTW machinery and
+instantiating <code>&delta; = min(&gamma;/4, 1/2)</code>, <code>a = 1/2 + &delta;/4</code>,
+<code>nOfM m = &#8968;m^a&#8969;</code>, <code>C = 1</code>. Description price (degree) and
+action/list price (<code>Rr</code>, <code>Aa</code>, <code>card/Rr</code>) kept separate; no
+sliderule or tolerance widened.</p>
+
+<h2>Tier C - depth-3 TC0 / sharp counting</h2>
+<p><span class="closed">All definitional and bridging work CLOSED</span>;
+<span class="external">one genuinely external theorem remains</span>.</p>
+<table>
+<tr><th>Piece</th><th>Receipt</th><th>Verdict</th></tr>
+<tr><td>Faithful class <code>AdmBitProgClass</code> (majority + <code>2^(n-1)</code>, honest runtime); parity monodromy broken; free-oracle atom refused</td><td><code>tierc_34</code>/<code>35</code> (<code>d88fbccc</code>/<code>204b4326</code>)</td><td class="closed">DISCHARGED / REFUSED</td></tr>
+<tr><td>cslib Valiant <code>#P</code>-completeness imported verbatim (<code>SharpThreeSAT_sharpPComplete</code>, <code>zeroOnePermanent_sharpPMetricComplete</code>) + bridges B1–B4</td><td><code>tierc_36</code> (<code>62441b70</code>)</td><td class="closed">CLOSED (conditional collapse)</td></tr>
+<tr><td>Canonical <code>G = AdmBitProgClass</code> witness is free (<code>admBitProgClass_witness_iff37</code>)</td><td><code>tierc_37</code> (<code>b024174b</code>)</td><td class="closed">CLOSED</td></tr>
+<tr><td>Old <code>satCircuit</code> / <code>AdmBitProgClass</code> bridge</td><td><code>tierc_38</code> (<code>78b11f73</code>): zero-count mismatch (<code>satCircuit_floor_pos38</code> vs <code>sharpThreeSAT_emptyClause38</code>); unary-vs-binary FP mismatch (<code>pow2_id_cost_poly38</code>/<code>eval38</code>)</td><td class="refuted">REFUTED by finite witnesses</td></tr>
+<tr><td>Zero-admitting, binary-indexed <code>#P</code>-complete exhibit <code>zeroSatCount39</code> + cslib-aligned runtime model + parsimonious reductions</td><td><code>tierc_39</code> (<code>8824c5e8</code>): <code>zeroSatCount39_emptyClause</code>, <code>zeroSatCount39_sharpPComplete</code>, <code>valiantReceiptAbsence_imp_zeroSatSharpCount39</code></td><td class="closed">CLOSED</td></tr>
+<tr><td>Unconditional <code>#P &#8849; FP</code> (<code>ValiantReceiptAbsence36</code>)</td><td>304,109-file cslib census: every <code>P_ne_NP</code> conditional or relativized; no unconditional counting lower bound</td><td class="external">EXTERNAL - BOOKED ABSENCE</td></tr>
+</table>
+
+<p><b>Boundary:</b> Tier B's NO at <code>n = 68</code> refutes the fixed-<code>Dfun89</code>
+sampled-window route only; Tier C's booked absence is relative to the declared
+<code>closure(&Gamma;)</code>. Neither is a P vs NP result, and no claim of P=NP or
+P&#8800;NP is made. Automations paused. Full journal: <code>REMAINING_TASKS.md</code> (edit-only,
+outside the repo); derivation history: <a href="record.html">record</a>;
+status board: <a href="status.html">status.html</a>.</p>
+</main>
+</body>
+</html>
