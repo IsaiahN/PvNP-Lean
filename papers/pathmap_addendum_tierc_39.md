@@ -1,0 +1,19 @@
+# Pathmap addendum — Tier C tierc-39 (`FrontierTierC39`)
+
+Room: `frontier_tierc_39` (SETTLEMENT / GENERATIVE NEW-BOND, Tier C, grounded). Landing: `lean/FrontierTierC39.lean` (16,107 bytes, 342 lines, namespace `FrontierTierC.TierC39`, importing `FrontierTierC38`, cslib `CNF.ModelCount.DenseRelabel`, `Problems.SharpThreeSAT`, `Classes.SharpP.Completeness`). Full record: `papers/loop_frontier_tierc_39.md`. Build: 3/3 compile attempts under the fixed 180 s cap, 0 timeouts, 0 `lean` PIDs left; **EXIT=1** on attempt 3 with 1 error in `zeroSatCount39_emptyClause`'s width-guard simplification, 0 warnings, 19/20 `#print axioms` lines trio-only with 0 `sorryAx`; `refusal_runtime_budget_39` booked, no fourth compile.
+
+Change to the Tier C map (no route re-opened, no sliderule widened, no new sharp field issued):
+
+- **Move 1 (UNBUNDLE / NEW-BOND — the zero-admitting, binary-indexed exhibit):**
+  - `encZeroSat39 := encCNF` and `zeroSatCount39 φ := φ.denseRelabel.modelCountOn (Finset.range φ.numVars)`: binary-indexed dense declared-variable counting, generalizing the in-repo `bruteAccept (satPred n)` shape from unary arity `n` to binary CNF description.
+  - `zeroSatCount39_eq_modelCount`, `zeroSatCount39_eq_sharpSAT`, `zeroSatCount39_eq_sharpThreeSAT_of_width` identify the exhibit with cslib `#SAT`/`#3SAT`; `zeroSatCount39_monoCnf` and `zeroSatCount39_monoCnf_pos` embed the old positive `satCircuit` family.
+  - `zeroSatCount39_emptyClause : zeroSatCount39 ([[]] : CNF ℕ) = 0` is the finite zero-admitting witness repairing tierc-38's M1; its single `simp` line is the room's named uncertified sub-field.
+  - `description_price39 : φ.numVars ≤ (encZeroSat39 φ).length` (description price) vs `ZeroSatFP39 f := ComputableInPolyTime f encZeroSat39 encNat` (action price), kept separate (Fig 14 :153-155). `ZeroSatRuntime39 G := ∀ f, G f → ZeroSatFP39 f` is the cslib-aligned runtime model repairing tierc-38's M2 without `AdmBitProg.cost` or a free oracle atom.
+  - `parsimoniousReducible_SharpSAT_zeroSatCount39` (identity), `parsimoniousReducible_SharpThreeSAT_zeroSatCount39` (via `guardThree39` and `computableInPolyTime_guardThree39`), `parsimoniousReducible_zeroSatCount39_SharpSAT`, `zeroSatCount39_mem_SharpP`, `zeroSatCount39_sharpPComplete` — explicit parsimonious reductions in both directions and unconditional `#P`-completeness of the new exhibit (modulo the one uncertified line in the audit).
+- **Move 2 (IMPORT-OR-ABSENCE — transfer of the carried external absence):**
+  - `ZeroSatSharpCount39 := ¬ ZeroSatFP39 zeroSatCount39` and `ZeroSatFrame39 G := ZeroSatRuntime39 G ∧ ¬ G zeroSatCount39` booked as formal conditions, never inhabited.
+  - `valiantReceiptAbsence_imp_zeroSatSharpCount39` and `alignedModel_excludes_zeroSatCount39` transfer `ValiantReceiptAbsence36` (`#P ⊄ FP`) to `¬ G zeroSatCount39` for every aligned model `G`; `zeroSatFrame39_of_absence` packages the conditional frame.
+
+## Updated Tier C open-field list (delta from tierc-38)
+
+Carried OPEN unchanged: `TierC15Sharp G`, `TierC15Joint G`, `TierC33Sharp G`, `TierC34SharpCount`, `TierC34FaithfulSharp`, `ValiantReceiptAbsence36`, `ValiantSharpBridge36`, `BinomialMajorityAtom38`; TierC16–TierC31 relabels. **NEW in tierc-39:** `ClosureGamma39` DISCHARGED (trio-only audited); `encZeroSat39`, `zeroSatCount39`, `ZeroSatFP39`, `ZeroSatRuntime39`, `ZeroSatSharpCount39`, `ZeroSatFrame39` DEFINED; 18 named theorems (including both parsimonious reductions, `#P`-completeness, description-price bound, aligned runtime model, and the external-absence transfer) audited trio-only with 0 `sorryAx` on attempt 3; `zeroSatCount39_emptyClause` and its 6 dependents UNCERTIFIED by one width-guard `simp` line; `refusal_runtime_budget_39` BOOKED under the fixed 3 × 180 s budget. `TierC34SharpCount` unchanged and OPEN; no `TierCSharp` re-issued; no `BinaryRuntimeAdequate` rebanding; no P=NP / P!=NP claim.
