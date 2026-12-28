@@ -40,7 +40,7 @@ not re-opened.
 `lean/FrontierB3bMint144.lean` (`FrontierB3bMint.Mint144`; imports
 Mint143, Mint142, Mint141, Mint140, Mint139, Mint126; kernel
 `EXIT=0`, 0 `sorryAx`, trio axioms only: `propext`,
-`Classical.choice`, `Quot.sound`; 0 errors, 0 warnings — 44
+`Classical.choice`, `Quot.sound`; 0 errors, 0 warnings — 41
 `#print axioms` items, all trio).
 
 **Move 1 (UNBUNDLE) — NEW ATOM `ToleranceInflationGap144` (DISCHARGED).**
@@ -132,7 +132,7 @@ no sliderule re-widening. `mint144_verdict` bundles the conjunction.
   `-R . FrontierB3bMint144.lean -o FrontierB3bMint144.olean`.
 - Dependency oleans: Mint126/139/140/141/142/143 `.olean` files were
   already present in `lean/`; no dependency build needed (in-repo Mint
-  files only). 0 `sorry`/`admit`/`axiom` declarations; 44 `#print
+  files only). 0 `sorry`/`admit`/`axiom` declarations; 41 `#print
   axioms` items, each `[propext, choice, Quot.sound]`, 0 `sorryAx`.
 - Explicit-file commit of `lean/FrontierB3bMint144.lean` and this
   paper only; no `.olean` committed; sister untracked/modified files
@@ -187,7 +187,7 @@ seven-level `Dfun89` budget (Mint141) is unchanged.
   inflation (`10·ln2/n`, instance `(600,1/8)`), monotone transfer
   REFUTED, absence booked; the panel field itself did not move.
 - WHAT TRACTION HAS BEEN FOUND? Settled: `ClosureGamma144`,
-  `ToleranceInflationGap144` (44 trio-only theorems),
+  `ToleranceInflationGap144` (41 trio-only `#print axioms` items),
   `windowGood_antiMono144`, `epsilonAnchor144_of_canonicalPanel143`,
   `toleranceInflationWitness144`,
   `not_halfWindowMonotonicityRefusal144`. Refused: monotone transfer
