@@ -1,0 +1,478 @@
+{
+  "room": "solved_problems_96",
+  "mode": "grounded",
+  "closure_formal_condition_D": "closure(Gamma_solved_96) = the 23 opened sources listed below + in-repo pinned anchors lean/FrontierTierC45.lean, FrontierTierC46.lean, FrontierTierC48.lean, FrontierTierC49.lean, lean/FrontierTranslation95.lean (commit c9dbb3df), papers/watson_promote_halflinetest_81.md :136 (C1..C48), papers/watson_trace_to_count_58.md :184-192 (Theorem 58.2), papers/translation_room_95.md, papers/candidate_likelihood_index_95.md, 16 verbatim figure rows; outside this closure the universe is unclosed and a compound of infinity.",
+  "opened_sources_count": 23,
+  "transferable_fix_semantics": "transferable_fix.value = true means a genuine restricted-model positive FIX component exists in the opened source (exact sign/equality/aggregation conversion or verified count estimator), NOT a crossing into our polynomial-time exact code-level interface; CROSSES = 0 for every entry.",
+  "crosses": 0,
+  "lean_builds": 0,
+  "git_commands": 0,
+  "edits_to_existing_files": 0,
+  "unreachable_or_misattributed": [
+    "https://arxiv.org/abs/1809.10232 (initially guessed for CLV 2019) is an unrelated stat.ML paper 'Preconditioner on Matrix Lie Group for SGD'; CLV verified instead at DROPS LIPIcs.CCC.2019.14 and ECCC TR18-206.",
+    "https://eccc.weizmann.ac.il/report/2022/152/download/ returned 503 (Weizmann server update); Pitassi-Shirley-Shraibman verified at DROPS LIPIcs.ITCS.2023.89 and its published PDF text.",
+    "Direct WebFetch on drops.dagstuhl.de/storage PDFs, lance.fortnow.com/papers/files/{gaps,counting,pptt}.pdf, ics.uci.edu/~vazirani/ValVaz.pdf, math.ucdavis.edu/.../mulmuley.vazirani.vazirani.pdf, pages.cs.wisc.edu/~dieter/Papers/isolation-ccc12.pdf and people.eecs.berkeley.edu/~sinclair/cs294/n4.pdf returned tool fetch errors; verbatim theorem text for those sources was read from search-indexed published PDF full-text extraction and is marked access_mode accordingly."
+  ],
+  "entries": [
+    {
+      "id": "S01",
+      "authors": "Arkadev Chattopadhyay, Shachar Lovett, Marc Vinyals",
+      "title": "Equality Alone Does not Simulate Randomness",
+      "venue": "34th Computational Complexity Conference (CCC 2019), LIPIcs vol. 137, pp. 14:1-14:11",
+      "year": 2019,
+      "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CCC.2019.14",
+      "access_mode": "WebFetch DROPS entity page + published PDF full-text extraction (LIPIcs.CCC.2019.14.pdf) + ECCC TR18-206 page",
+      "quote": "Abstract: 'we exhibit a total function on n bits with randomized one-sided communication complexity O(log n), but such that every deterministic protocol with access to \"Equality\" oracle needs Omega(n) cost to compute it.' Intro: 'giving access to an Equality oracle is equivalent to giving access to a Greater-Than oracle up to a logarithmic factor.' Theorem 1.2 (Main theorem, informal): 'For any t >= 6, the total function IIP_t on n bits can be computed with O(log n) bits of randomized communication but requires Omega(n) cost to be solved by P^EQ protocols.' Lemma 4.2: coRP protocol for IIP_{m,t} of cost O(t log m).",
+      "model": "Yao two-party communication with deterministic Equality (or Greater-Than) oracle, cost = number of oracle output bits; total function IIP_{m,t} (integer inner product zero test over [-M,M]^t, M=2^m, n=(m+1)t)",
+      "currency": "[communication bits] and [EQ/GT oracle calls] only; no [bits] of code(D), no [actions] of a polynomial-time decider, no [count] of #SAT, no [precision] at 2^(n-1)",
+      "shape_match": "SHAPE-2 / SHAPE-3 extended typed shape in effect terms only (Fig 6 :30): 'equality-only oracle cannot decide a threshold/majority-type predicate (IIP zero-test, EQ<->GT) within sublinear deterministic cost'. Positive sub-effect: EQ oracle <-> GT (order/threshold) oracle up to log factor in communication.",
+      "what_is_solved": "SOLVED (negative separation + positive restricted conversion): P^EQ ⊊ BPP for total functions; strict infinite hierarchy P ⊊ P^EQ ⊊ P^{IIP_t1} ⊊ ... ⊊ BPP; EQ and GT oracles equivalent up to a logarithmic factor in the communication model.",
+      "transferable_fix": {
+        "value": true,
+        "exact_part": "RESTRICTED-MODEL FIX ONLY (not a crossing): 'giving access to an Equality oracle is equivalent to giving access to a Greater-Than oracle up to a logarithmic factor' (§1), i.e. EQ->GT binary search and GT->EQ simulation. Transferable as an equality-to-order idea; does not build a degree-k code-level comparator consuming code(D) and cannot cover an exponential 2^n count range with O(log n) equality queries in our interface (C40/C46)."
+      },
+      "blocking_term": "Exact failing term: 'P^EQ(IIP_{m,t}) = Omega(n)' (Lemma 4.5) shows the oracle currency is strictly weaker than randomized search; our interface needs a deterministic poly-time code-level sign comparator NonRelativizingSignPreservingUpperBond56 hD -> PPEqP43 with zero sign collisions at 2^(n-1), which is not a two-party communication game (Theorem 58.2 full-read floor N=2^n actions on truth-table input; C14/C2/C5/C40/C46). Communication [bits] and [actions] do not add (Fig 12 :125).",
+      "c_refs": ["C1", "C2", "C5", "C14", "C31", "C37", "C40", "C46", "Theorem 58.2", "S1/S2 shadow worlds"]
+    },
+    {
+      "id": "S02",
+      "authors": "Toniann Pitassi, Morgan Shirley, Adi Shraibman",
+      "title": "The Strength of Equality Oracles in Communication",
+      "venue": "14th Innovations in Theoretical Computer Science Conference (ITCS 2023), LIPIcs vol. 251, pp. 89:1-89:19",
+      "year": 2023,
+      "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2023.89",
+      "access_mode": "WebFetch DROPS entity page + published PDF full-text extraction (LIPIcs.ITCS.2023.89.pdf)",
+      "quote": "Abstract: 'we focus on nondeterminisic communication equipped with an Equality oracle, which is a subclass of Merlin-Arthur communication. We show that this inclusion is strict by proving that the previously-studied Integer Inner Product function, which can be efficiently computed even with bounded-error randomness, cannot be computed using sublinear communication in the nondeterministic Equality model. ... A bonus result arises from these proofs: for the studied communication models, a single Equality oracle call suffices without loss of generality.'",
+      "model": "Nondeterministic and unambiguous nondeterministic two-party communication with Equality oracle; matrix-theoretic blocky-partition/blocky-cover number and Gamma_2 factorization norm",
+      "currency": "[communication bits] / [EQ oracle calls] / [blocky cover number]",
+      "shape_match": "SHAPE-3 extended typed shape in effect terms only (Fig 6 :30): exact-equality oracle is insufficient to certify a threshold/order-like predicate even with nondeterminism; also a restricted-model positive aggregation ('a single Equality oracle call suffices').",
+      "what_is_solved": "SOLVED (negative separation + positive normal form): bounded-error randomized communication strictly stronger than nondeterministic communication with EQ oracle (IIP witness); a single EQ oracle call is without loss of generality for the studied models; deterministic vs unambiguous nondeterminism separate in the presence of EQ oracles, contrasting Yannakakis without oracles.",
+      "transferable_fix": {
+        "value": false,
+        "exact_part": "No crossing. 'A single Equality oracle call suffices' is a restricted-model normal form, not a code-level equality-to-threshold comparator; the single call is to a nondeterministic blocky-cover oracle over communication matrices, not to EQOracle48 over #SAT counts."
+      },
+      "blocking_term": "Exact failing term: IIP 'cannot be computed using sublinear communication in the nondeterministic Equality model'; even one EQ query leaves a linear lower bound, mirroring C46 (adaptive rigid tie queries do not split the count range) and C40 (equality-to-order requires exponential anchor cover). Currency mismatch with Theorem 58.2/C14/C2/C5; S1/S2/Green-Rothe fourth-world falsifiers remain in force.",
+      "c_refs": ["C1", "C2", "C14", "C31", "C37", "C40", "C46", "Theorem 58.2"]
+    },
+    {
+      "id": "S03",
+      "authors": "Mika Goos, Nathaniel Harms, Artur Riazanov",
+      "title": "Equality is Far Weaker than Constant-Cost Communication",
+      "venue": "arXiv:2507.11162 [cs.CC] (2025); improves Fang-Goos-Harms-Hatami STOC 2025",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2507.11162",
+      "access_mode": "WebFetch arXiv HTML full text",
+      "quote": "Abstract: 'We exhibit an n-bit communication problem with a constant-cost randomized protocol but which requires n^{Omega(1)} deterministic (or even non-deterministic) queries to an Equality oracle. Therefore, even constant-cost randomized protocols cannot be efficiently \"derandomized\" using Equality oracles. ... It also gives a significantly simpler and quantitatively superior proof of the main result of Fang, Goos, Harms, and Hatami (STOC 2025), that constant-cost communication does not reduce to the k-Hamming Distance hierarchy.' Example 1 (Greater Than): 'They can perform binary search to find the highest-order bit where x and y differ, by querying the Equality oracle (check if the first half of their bits are equal, etc.), so D^Eq(GT_n)=O(log n)'. Theorem 1: 'There exists a communication problem F ... with R(F)=O(1) and D^Eq(F)=Theta(sqrt(n))' (HTML rendering of the abstract states n^{Omega(1)}; GHR25's own abstract and Goh-Hatami 2026 cite the lower bound as Omega~(sqrt(n))).",
+      "model": "Two-party public-coin randomized communication vs deterministic (and nondeterministic) Equality-oracle query protocols; RankOne_n over F_2, gamma_2 norm, blocky cover",
+      "currency": "[communication bits], [random coins], [Eq oracle queries], [gamma_2 norm]",
+      "shape_match": "SHAPE-3 / SHAPE-2 extended typed shape in effect terms only (Fig 6 :30): 'exact equality oracle cannot replace randomized/majority search'; extended positive typed sub-shape = D^Eq(GT_n)=O(log n) binary-search conversion of equality into threshold/order.",
+      "what_is_solved": "SOLVED (negative separation): BPP_0 ⊄ P^Eq and BPP_0 ⊄ NP^Eq via RankOne_n (rank <= 1 over F_2); Corollary 2 D^{HD_k}(F) >= Omega~(sqrt(n)); Corollary 15 approximate spectral norm O(1) vs exact spectral norm 2^{Omega(n)}; Corollary 16 randomized parity decision tree O(1) vs deterministic 2^{Omega(n)}.",
+      "transferable_fix": {
+        "value": true,
+        "exact_part": "RESTRICTED-MODEL FIX ONLY (not a crossing): Example 1 'D^Eq(GT_n)=O(log n)' by binary search on the highest differing bit (exact deterministic equality-to-order conversion in the communication oracle model). Transferable as a technique; Corollary 15 (approximate spectral norm O(1) but exact spectral norm 2^{Omega(n)}) is the companion barrier showing approximations cannot be sharpened into exact sign at 2^(n-1) (C2/C5)."
+      },
+      "blocking_term": "Exact failing term: 'BPP_0 not subset of P^Eq' and approximate-vs-exact spectral norm gap 2^{Omega(n)}; in our interface the analogous gap is C2 SignExactAtHalf_2^(n-1)_AdditiveHalfWidth<1/2 and C5 TP_PreservedAtEveryDownstreamQuotient, plus Theorem 58.2 (N=2^n full-read floor for trace-to-count) and C14 CodeLevelNonBlackBox; [communication bits] do not price [actions] on code(D) (Fig 12 :125).",
+      "c_refs": ["C1", "C2", "C5", "C14", "C30", "C31", "C35", "C40", "C46", "Theorem 58.2"]
+    },
+    {
+      "id": "S04",
+      "authors": "Marcel K. Goh, Hamed Hatami",
+      "title": "Communication complexity of point-line incidences over the reals",
+      "venue": "arXiv:2606.25192v2 [cs.CC] (2026)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2606.25192",
+      "access_mode": "WebFetch arXiv HTML full text",
+      "quote": "Abstract: 'We construct a point-line incidence problem over the reals whose randomized communication complexity is constant, but whose deterministic communication complexity is linear even when the players have access to an equality oracle. This is the strongest possible separation between these two measures'. Theorem 1.1: 'There exist sets U,V subset R^2 of arbitrarily large size |U|=|V|=2^n such that R(PL_{U,V})=O(1) and D^EQ(PL_{U,V})=Omega(n).' Equation (4): 'R(F) lesssim gamma~_2(F)^2 and D^EQ(F) >= (1/2) log ||F||_{gamma_2}.'",
+      "model": "Two-party point-line incidence PL_{U,V} over R^2 (algebraic identity ax+b-y=0), constant sign rank, totally real number fields; deterministic equality-oracle vs randomized communication",
+      "currency": "[communication bits], [Eq oracle queries], [gamma_2 factorization norm], [sign rank]",
+      "shape_match": "SHAPE-3 extended typed shape in effect terms only (Fig 6 :30): strongest negative separation for equality-oracle-only determination of a sign/threshold predicate, even at constant sign rank.",
+      "what_is_solved": "SOLVED (optimal negative separation): O(1) randomized vs Omega(n) deterministic equality-oracle cost; refutes Harms-Zamaraev's constant-sign-rank + constant-randomized => constant-D^EQ question; Theorem 4.1 gives gamma_2 >= N^{1/6-delta} with R=O_delta(1).",
+      "transferable_fix": {
+        "value": false,
+        "exact_part": "No crossing. Negative separation only; the algebraic-integer embedding is a finite-field/number-field approximation-style randomized protocol, not an exact sign-preserving code-level comparator (it is one-sided error and uses real embeddings, i.e. [precision] slack forbidden by C2/C5)."
+      },
+      "blocking_term": "Exact failing term: 'D^EQ(PL_{U,V})=Omega(n)' at constant sign rank, i.e. C35 SubstrateCapBarrier / C31 DeterministicCommunicationCap are non-separating proxies for our poly-size circuit count fiber; Theorem 58.2 requires N=2^n actions for trace-to-count, and C2/C5/C14/C37 remain unpaid; S1/S2/Green-Rothe shadows unchanged.",
+      "c_refs": ["C1", "C2", "C5", "C14", "C30", "C31", "C35", "C37", "C40", "C46", "Theorem 58.2"]
+    },
+    {
+      "id": "S05",
+      "authors": "Arkadev Chattopadhyay, Nikhil S. Mande",
+      "title": "A Short List of Equalities Induces Large Sign-Rank",
+      "venue": "SIAM Journal on Computing 51(3):820-848 (2022); preliminary version FOCS 2018",
+      "year": 2022,
+      "url": "https://epubs.siam.org/doi/10.1137/19M1271348",
+      "access_mode": "WebFetch SIAM abstract + published CWI PDF full-text extraction",
+      "quote": "Abstract: 'We exhibit a natural function F_n on n variables that can be computed by just a linear-size decision list of \"Equalities,\" but whose sign-rank is 2^{Omega(n^{1/4})}. ... The function F_n can be computed by linear-size depth-two threshold formulas when the weights of the threshold gates are unrestricted (THR o THR), but any THR o MAJ circuit ... requires size 2^{Omega(n^{1/4})}. ... F_n lies in the communication complexity class P^MA. Since F_n has large sign-rank, this implies P^MA not subset of UPP.' Definition 2.6: 'f(x) = -1 iff sum_i w_i x_i = t' defines exact threshold (ETHR) functions; EQ is AND o XOR_2 and is in ETHR.",
+      "model": "Exact-threshold / equality decision lists vs bounded-weight majority circuits; sign-rank and unbounded-error communication (Paturi-Simon: UPP(F)=log rk_pm(F) +/- O(1))",
+      "currency": "[circuit size], [weight magnitude], [sign rank], [unbounded-error communication bits]",
+      "shape_match": "SHAPE-3 extended typed shape in effect terms only (Fig 6 :30): a decision list of exact equalities cannot be simulated by a bounded-weight majority/threshold comparator without exponential blowup; exact equality (ETHR) vs majority sign separation.",
+      "what_is_solved": "SOLVED (negative separation): THR o THR vs THR o MAJ exponential separation; P^MA not subset of UPP; first exponential separation of those circuit classes; exact thresholds at the bottom are strictly stronger than polynomially bounded weights at the bottom.",
+      "transferable_fix": {
+        "value": false,
+        "exact_part": "No crossing. Negative separation only; shows why a majority/sign-based aggregation of equality answers (our C40/C46 attempt) is obstructed even in a restricted circuit model, rather than supplying a code-level fix."
+      },
+      "blocking_term": "Exact failing term: 'any THR o MAJ circuit ... requires size 2^{Omega(n^{1/4})}' and 'sign-rank 2^{Omega(n^{1/4})}' for a linear-size equality decision list; this is the restricted-model shadow of C40 EqualityToOrderRequiresExponentialAnchorCover and C46 AdaptiveRigidTieQueriesDoNotSplitTheCountRange. Does not touch C14/C2/C5 at code(D) or Theorem 58.2.",
+      "c_refs": ["C1", "C2", "C5", "C14", "C30", "C35", "C40", "C46", "Theorem 58.2"]
+    },
+    {
+      "id": "S06",
+      "authors": "Larry J. Stockmeyer",
+      "title": "The Complexity of Approximate Counting (preliminary version: The complexity of approximate counting)",
+      "venue": "STOC 1983, pp. 118-126; journal version 'On Approximation Algorithms for #P', SIAM J. Comput. 14(4):849-861 (1985)",
+      "year": 1983,
+      "url": "https://dl.acm.org/doi/10.1145/800061.808740",
+      "access_mode": "WebFetch SIAM journal page + published STOC 1983 full-text extraction",
+      "quote": "STOC 1983 Abstract: 'Instead of \"singleton sampling\" the algorithm is allowed to sample a large set S ample; U in one step; the information returned from the sample is whether S contains any element having the property being counted. We attempt to classify the complexity of computing approximate solutions to problems in #P. The classification is done in terms of the polynomial-time hierarchy'. Theorem 2.1 (All subsets samples): '(a) H(N, A_all, r, delta) = Omega(log log N). (b) H(N, A_all, r, delta) = O(log log N log log log N)'; '(a) H(N, A_all, 1, delta) = Omega(N). (b) H(N, A_all, r, 0) = Omega(N)'. Note: 'without approximation (i.e. r = 1) or without randomization (i.e. delta = 0), the obvious upper bound of N samples cannot be significantly improved, even using all subsets.'",
+      "model": "Decision/sampling oracle (OR over a sample set S of an #P witness indicator), randomized decision tree of sample height h, #P counting via hashing and k-fold power",
+      "currency": "[NP/SAT decision queries], [sample height], [random bits], [multiplicative approximation factor 1+/-1/q(n)]",
+      "shape_match": "SHAPE-2 extended typed shape (effect terms only, Fig 6 :30): 'majority/count threshold obtainable from a decision oracle via code-level hashing' — but with multiplicative slack, NOT the exact additive <1/2 at 2^(n-1) of HalfCertShape k / PPEqP43.",
+      "what_is_solved": "SOLVED (upper + matching lower bound in the approximate model): #P counts approximable within factor 1+/-1/q(n) in randomized polynomial time with O(log n) NP/SAT queries (Stockmeyer 1983; improved to O(log n) by Chakraborty-Meel-Vardi 2016), with matching Omega(log n) query lower bound for fixed epsilon; BPP^A subset Sigma_2^{p,A} relativization result complementing Sipser-Gacs.",
+      "transferable_fix": {
+        "value": true,
+        "exact_part": "PARTIAL FIX OF THE SEARCH PART ONLY: the pairwise-independent affine-hash k-fold-power estimator (copies k=7q(n), k-th root, majority over trials) genuinely solves decision-oracle -> approximate count in P^NP with high probability. This is a real transferable technique for building count-sensitive circuitry from a SAT decider's code, but NOT a crossing: it delivers multiplicative 1+1/q(n) and probability >= 1-2^{-n}, never exact additive <1/2 sign at half 2^(n-1)."
+      },
+      "blocking_term": "Exact failing term: 'without approximation (i.e. r = 1) or without randomization (i.e. delta = 0), the obvious upper bound of N samples cannot be significantly improved, even using all subsets' with N=2^n; in our interface this is C2 SignExactAtHalf_2^(n-1)_AdditiveHalfWidth<1/2 + C5 TP_PreservedAtEveryDownstreamQuotient + Theorem 58.2 (N=2^n actions, N(1+ceil(log2 N)) trace bits) + C14 CodeLevelNonBlackBox; the NP oracle is NOT code(D) and multiplicative slack is explicitly excluded ([A]/exclusion list, room 81 :161).",
+      "c_refs": ["C1", "C2", "C4", "C5", "C6", "C14", "C23", "Theorem 58.2"]
+    },
+    {
+      "id": "S07",
+      "authors": "Christian Reitwiessner (cslib-frontier maintainers), formalizing Larry Stockmeyer",
+      "title": "CslibFrontier.Computability.Complexity.Classes.SharpP.ApproximateCounting (Stockmeyer's approximate counting with an NP oracle)",
+      "venue": "pinned cslib-frontier rev 4e3058677529fddd9cbef66184387b976c00e4b0 (in-repo transitive cone)",
+      "year": 2026,
+      "url": "C:\\Users\\Admin\\Desktop\\decode\\PvNP-Lean\\lean\\.lake\\packages\\cslib-frontier\\CslibFrontier\\Computability\\Complexity\\Classes\\SharpP\\ApproximateCounting.lean",
+      "access_mode": "local primary Lean source read",
+      "quote": "Module docstring lines 39-42: 'Stockmeyer showed that the number #R(a) of witnesses of an NP relation R can be approximated within any factor 1 +/- 1 / q(n), q a positive polynomial and n the encoded length of a, by a probabilistic polynomial-time algorithm with an NP oracle [Stockmeyer1983]'. Theorem one_sub_inv_two_pow_le_dens_estimator (lines 514-518): '1 - (2 ^ ((enc a).length + 2))⁻¹ <= dens {r | #(R.witnessSet a) <= estimator R q (a, List.ofFn r) ∧ q.eval (enc a).length * estimator R q (a, List.ofFn r) <= (q.eval (enc a).length + 1) * #(R.witnessSet a)}'. Theorem SharpP.exists_approxCount_SAT (lines 775-781): 'ComputableInPolyTimeWithOracle (encCNF '' SAT) E (encProd enc encBits) encNat' with failure density <= (2 ^ (enc a).length)⁻¹. Theorem exists_deterministic_approxCount_of_NP_subset_P (lines 848-852): under NP subset P, deterministic A with 'f a <= A a ∧ q.eval (enc a).length * A a <= (q.eval (enc a).length + 1) * f a'.",
+      "model": "Multi-tape TM oracle computability in cslib-frontier; NP oracle = encCNF '' SAT; pairwise-independent affine hashes over k-fold powers of the witness set; Sipser-Lautemann Sigma_2 shift cover for deterministic levels",
+      "currency": "[bits] random seed length randomLengthPoly, [actions] polynomial-time oracle computation, [count] #R(a), [precision] 1/q(n) multiplicative",
+      "shape_match": "SHAPE-2 extended typed shape (effect terms only, Fig 6 :30): kernel-checked formal instance of 'decision oracle -> count-level threshold estimator', with an explicit deterministic branch under the extra hypothesis NP subset P (which is our hPP-type target, so it cannot be imported).",
+      "what_is_solved": "SOLVED IN LEAN (kernel-certified theorem, no new receipt produced in this room): Stockmeyer's approximate counting theorem for all FNP/#P functions with SAT oracle; Goldreich Exercise 6.34 NP-membership of sieve query; deterministic approximate counting under NP subset P via Sipser-Lautemann; requires no imported hard theorem.",
+      "transferable_fix": {
+        "value": true,
+        "exact_part": "PARTIAL FIX (machinery only): the verified k-fold-power affine-hash estimator (estimator, levelYes, estimateOf, computableInPolyTimeWithOracle_estimator) is an exact, inspectable blueprint for deriving count information from SAT decisions; its deterministic branch is conditional on the unproved hypothesis 'NP subset P' and therefore cannot inhabit hPP."
+      },
+      "blocking_term": "Exact failing term: estimator theorem guarantees '#(R.witnessSet a) <= E ∧ q * E <= (q+1) * #(R.witnessSet a)' i.e. multiplicative 1+1/q(n) with failure density up to 2^{-n}, and its deterministic theorem has premise '(h : forall {beta} (encB), NP encB subset P encB)' — the exact PPEqP43 / hPP target; there is no theorem with additive <1/2 at 2^(n-1) (C2), no TP sign preservation at every quotient (C5), no consumption of code(D) instead of a SAT oracle (C14), and no bypass of Theorem 58.2's N=2^n full-read floor.",
+      "c_refs": ["C1", "C2", "C4", "C5", "C6", "C14", "C23", "Theorem 58.2"]
+    },
+    {
+      "id": "S08",
+      "authors": "Michael Sipser",
+      "title": "A complexity theoretic approach to randomness",
+      "venue": "STOC 1983, pp. 330-335",
+      "year": 1983,
+      "url": "https://dl.acm.org/doi/10.1145/800061.808762",
+      "access_mode": "published ACM abstract (indexed extraction)",
+      "quote": "'We study a time bounded variant of Kolmogorov complexity. This notion, together with universal hashing, can be used to show that problems solvable probabilistically in polynomial time are all within the second level of the polynomial time hierarchy. We also discuss applications to the theory of probabilistic constructions.'",
+      "model": "Randomized polynomial time BPP, time-bounded Kolmogorov complexity, universal hashing, Sigma_2^p",
+      "currency": "[random bits], [PH alternations], [hash descriptions]",
+      "shape_match": "SHAPE-2 extended typed shape in effect terms only (Fig 6 :30): derandomization of randomized search by a counting/hashing quantifier over the second level of PH, i.e. majority search converted to an existential-universal condition.",
+      "what_is_solved": "SOLVED: BPP subset Sigma_2^p (Sipser-Gacs-Lautemann, with Gacs and Lautemann 1983); the hash-covering idea is the derandomization engine later used by cslib-frontier's deterministic Stockmeyer branch.",
+      "transferable_fix": {
+        "value": false,
+        "exact_part": "No crossing. Fix is a filter/derandomization of randomized acceptance into Sigma_2^p; it lives entirely in the PH/BPP currency and cannot yield additive <1/2 exact sign at half 2^(n-1) from code(D) (C2/C5/C14)."
+      },
+      "blocking_term": "Exact failing term: BPP subset Sigma_2^p is a conservative derandomization with bounded error, not a zero-error exact-count sign characterization; Sigma_2^p collapses to P only under NP subset P (hPP-type premise); blocked by C2, C5, C14, C23, Theorem 58.2.",
+      "c_refs": ["C1", "C2", "C5", "C6", "C14", "C23", "Theorem 58.2"]
+    },
+    {
+      "id": "S09",
+      "authors": "Holger Dell, John Lapinskas",
+      "title": "Fine-grained reductions from approximate counting to decision",
+      "venue": "STOC 2018 (arXiv:1707.04609 v3, 2020); DOI 10.1145/3188745.3188920",
+      "year": 2017,
+      "url": "https://arxiv.org/html/1707.04609",
+      "access_mode": "WebFetch arXiv abstract + published arXiv HTML full-text extraction",
+      "quote": "Abstract: 'we introduce a general framework for fine-grained reductions of approximate counting problems to their decision versions. (Thus we use an oracle that decides whether any witness exists to multiplicatively approximate the number of witnesses with minimal overhead.) This mirrors a foundational result of Sipser (STOC 1983) and Stockmeyer (SICOMP 1985) in the polynomial-time setting'. Theorem 1: 'There is a randomised algorithm A which, given a rational number epsilon with 0<epsilon<1 and oracle access to an n-vertex bipartite graph G, outputs an epsilon-approximation of |E(G)| with probability at least 2/3. Moreover, A runs in time epsilon^{-2} * O(n log^4 n log log n) and makes at most epsilon^{-2} * O(log^5 n log log n) calls to the independence oracle.' Abstract: 'ETH is equivalent to the seemingly-weaker statement that there is no algorithm to approximate #3-SAT to within a factor of 1 + epsilon in time 2^{o(n)}/epsilon^2'. ATTRIBUTION CORRECTION: this paper is by Dell and Lapinskas, NOT by Calabro-Impagliazzo-Kabanets (the latter, with Paturi, wrote 'The complexity of Unique k-SAT: An isolation lemma for k-CNFs', JCSS 74(3):386-393, 2008).",
+      "model": "Fine-grained exponential/subexponential time with randomized decision oracle (independence/SAT oracle), sparse hashing, Valiant-Vazirani-style isolation",
+      "currency": "[time exponent], [decision oracle calls], [multiplicative error epsilon], [random bits]",
+      "shape_match": "SHAPE-2 extended typed shape in effect terms only (Fig 6 :30): decision oracle -> multiplicative count approximation, in the fine-grained time-exponent currency rather than polynomial-time exact code-level interface.",
+      "what_is_solved": "SOLVED: fine-grained reductions from approximate counting to decision for Orthogonal Vectors, 3SUM, Negative-Weight Triangle, #k-SAT; ETH equivalent to its approximate-counting version; SETH-false => approximate #k-SAT in O((c+o(1))^n).",
+      "transferable_fix": {
+        "value": false,
+        "exact_part": "No crossing. Approximation-only (multiplicative 1+epsilon, probability >= 2/3) and exponential/subexponential time; explicitly a filter/negative-equivalence framework, not an exact sign-preserving polynomial-time fix."
+      },
+      "blocking_term": "Exact failing term: epsilon-approximation with failure probability >= 1/3 and running time epsilon^{-2} * O(2^{(pi_{k,s}+delta)n}); C2 additive half-width < 1/2 at exact half 2^(n-1), C5 TP at every quotient, C14 code-level polynomial time, and Theorem 58.2's N=2^n floor are all unpaid.",
+      "c_refs": ["C2", "C4", "C5", "C6", "C14", "Theorem 58.2"]
+    },
+    {
+      "id": "S10",
+      "authors": "Leslie G. Valiant, Vijay V. Vazirani",
+      "title": "NP is as easy as detecting unique solutions",
+      "venue": "Theoretical Computer Science 47(1):85-93 (1986); preliminary version STOC 1985, pp. 458-463",
+      "year": 1986,
+      "url": "https://ics.uci.edu/~vazirani/ValVaz.pdf",
+      "access_mode": "published PDF full-text extraction (WebFetch of PDF returned tool error)",
+      "quote": "Abstract: 'We show that the problems of distinguishing between instances of SAT having zero or one solution, or of finding solutions to instances of SAT having a unique solution, are as hard as SAT, under randomized reductions.' Theorem 1.1: 'There is a randomized polynomial-time reduction from SAT to USAT_Q that is valid for any predicate Q.' Corollary 1.2: 'If, for some predicate Q, USAT_Q in RP, then NP = RP.' Theorem 2.4: 'Let S subset {0,1}^n. Suppose w_1,...,w_n are chosen at random ... Then: (i) P_n(S) >= 1/4; (ii) if w_1,...,w_n are chosen to be linearly independent in addition, then P_n(S) >= 1/2.' Corollary 3.5: 'UNIQUE SAT is complete in D^P under randomized polynomial-time reductions.'",
+      "model": "Randomized polynomial-time reductions with GF[2] random linear hashing; uniqueness-promise search (USAT_Q), D^P-completeness",
+      "currency": "[random bits], [reduction time], [uniqueness probability Omega(1/n)], [no exact count]",
+      "shape_match": "SHAPE-3 extended typed shape in effect terms only (Fig 6 :30): multiplicity-to-unique isolation from the code of a CNF formula, a randomized weakening of 'exact equality of #SAT counts built from code'; also the C13 TieCert / exact-equality-tie boundary.",
+      "what_is_solved": "SOLVED: randomized isolation of satisfying assignments (with high probability some restriction has a unique solution), NP = RP if unique-SAT is in RP, UNIQUE SAT D^P-complete under randomized reductions, parity of #SAT NP-hard under randomized reductions.",
+      "transferable_fix": {
+        "value": false,
+        "exact_part": "No crossing. A genuine randomized FIX for uniqueness isolation in its own currency (GF[2] hashing), but it never produces an exact integer #SAT, never decides ExactEqualityDecider k, and is one-sided probabilistic (C13/C4/C5)."
+      },
+      "blocking_term": "Exact failing term: success probability only Omega(1/n) for a single restriction (Theorem 2.4 gives >= 1/4 for some i among n, i.e. >= 1/(4n) for a randomly chosen i), never certainty; NP = RP conclusion is conditional on USAT_Q in RP; blocked by C2/C4/C5/C13/C14 and Theorem 58.2, and by Dell-Kabanets-van Melkebeek-Watanabe 2012 (improving isolation success above 2/3 implies NP subset P/poly).",
+      "c_refs": ["C2", "C4", "C5", "C6", "C13", "C14", "C23", "Theorem 58.2"]
+    },
+    {
+      "id": "S11",
+      "authors": "Ketan Mulmuley, Umesh V. Vazirani, Vijay V. Vazirani",
+      "title": "Matching is as easy as matrix inversion",
+      "venue": "Combinatorica 7(1):105-113 (1987); preliminary version STOC 1987",
+      "year": 1987,
+      "url": "https://math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Mulmuley/mulmuley.vazirani.vazirani.pdf",
+      "access_mode": "published PDF full-text extraction (WebFetch of PDF returned tool error)",
+      "quote": "Abstract: 'At the heart of our algorithm lies a probabilistic lemma, the isolating lemma.' Lemma 1 (The isolating lemma): 'Let (S, F) be a set system whose elements are assigned integer weights chosen uniformly and independently from [1, 2n]. Then, Pr [There is a unique minimum weight set in F] >= 1/2.' Theorem: 'There is an RNC^3 parallel algorithm which finds a perfect matching in the given graph. It uses O(n^{3/2} m) processors.'",
+      "model": "Randomized parallel (RNC^2/RNC^3) algorithms, weighted set systems, Tutte matrix determinant over integer substitutions 2^{w_ij}",
+      "currency": "[processors], [parallel time], [random weights], [determinant/inversion arithmetic]",
+      "shape_match": "SHAPE-3 extended typed shape in effect terms only (Fig 6 :30): randomized isolation of a unique combinatorial object by min-weight perturbation — the arithmetic/algebraic cousin of multiplicity-to-unique sign isolation.",
+      "what_is_solved": "SOLVED: Isolation Lemma with probability >= 1/2; RNC^3 perfect matching and RNC^2 minimum-weight perfect matching (unary weights); simple proof of NP-hardness under randomized reductions of SAT with unique solutions.",
+      "transferable_fix": {
+        "value": false,
+        "exact_part": "No crossing. Randomized isolation is a genuine FIX for parallel search/uniqueness, not for exact #SAT equality or sign at half 2^(n-1); it requires random weights outside code(D) and has positive failure probability (C2/C4/C5/C6)."
+      },
+      "blocking_term": "Exact failing term: Lemma 1 gives only 'Pr[unique minimum weight set] >= 1/2' and the algorithm is RNC (randomized, parallel, arithmetic determinant), not deterministic polynomial-time sign-exact comparison at 2^(n-1); blocked by C2, C4, C5, C6, C14, Theorem 58.2.",
+      "c_refs": ["C2", "C4", "C5", "C6", "C13", "C14", "Theorem 58.2"]
+    },
+    {
+      "id": "S12",
+      "authors": "Holger Dell, Valentine Kabanets, Dieter van Melkebeek, Osamu Watanabe",
+      "title": "Is Valiant-Vazirani's Isolation Probability Improvable?",
+      "venue": "CCC 2012 (IEEE Complex Systems, pp. 152-161)",
+      "year": 2012,
+      "url": "https://pages.cs.wisc.edu/~dieter/Papers/isolation-ccc12.pdf",
+      "access_mode": "published PDF full-text extraction (WebFetch of PDF returned tool error)",
+      "quote": "Abstract: 'The Valiant-Vazirani Isolation Lemma ... provides an efficient procedure for isolating a satisfying assignment ... if C is satisfiable, then C0 has exactly one satisfying assignment ... with probability Omega(1/n). Is it possible to have an efficient deterministic witness isolating procedure? Or, at least, is it possible to improve the success probability of a randomized procedure to a large constant? We argue that the answer is likely \"No\". More precisely, we prove that there exists a non-uniform randomized polynomial-time witness-isolating procedure with success probability bigger than 2/3 if and only if NP subset of P/poly. Thus, an improved witness-isolating procedure would imply the collapse of the polynomial-time hierarchy.'",
+      "model": "Non-uniform randomized polynomial-time witness isolation, black-box isolation procedures, NP vs P/poly",
+      "currency": "[success probability], [non-uniform advice size], [reduction time]",
+      "shape_match": "SHAPE-3 extended typed shape in effect terms only (Fig 6 :30): NEGATIVE barrier on sharpening a randomized multiplicity-to-unique isolation into a high-confidence (hence sign-exact-like) procedure.",
+      "what_is_solved": "SOLVED (barrier/negative equivalence): improved isolation (>2/3 success) iff NP subset P/poly; upper bound O(1/n) on success probability for a natural class of black-box randomized isolation procedures; analogous results for odd-number-of-solutions isolation.",
+      "transferable_fix": {
+        "value": false,
+        "exact_part": "No crossing. Negative separation/barrier only: proves the isolation route cannot be derandomized or sharpened without a major collapse, which is why VV/MVV cannot be used as a C2/C5 fix."
+      },
+      "blocking_term": "Exact failing term: 'non-uniform randomized polynomial-time witness-isolating procedure with success probability bigger than 2/3 iff NP subset P/poly'; this bars promoting VV/MVV randomized isolation to C2 SignExactAtHalf_2^(n-1)_AdditiveHalfWidth<1/2 with C5 TP at every quotient, C6 quantifier order, and C14 code-level determinism.",
+      "c_refs": ["C2", "C4", "C5", "C6", "C8", "C13", "C14", "Theorem 58.2"]
+    },
+    {
+      "id": "S13",
+      "authors": "Stephen A. Fenner, Lance J. Fortnow, Stuart A. Kurtz",
+      "title": "Gap-definable counting classes",
+      "venue": "Journal of Computer and System Sciences 48(1):116-148 (1994); Structure in Complexity Theory 1991, pp. 30-42",
+      "year": 1994,
+      "url": "https://doi.org/10.1016/S0022-0000(05)80024-8",
+      "access_mode": "published gaps.pdf full-text extraction + ScienceDirect/ACM abstract",
+      "quote": "Abstract: 'To remedy this problem, we introduce the function class GapP as a natural alternative to #P. GapP is the closure of #P under subtraction, and has all the other useful closure properties of #P as well. We show that most previously studied counting classes, including PP, C_=P, and Mod_kP, are \"gap-definable,\" i.e., definable using the values of GapP functions alone.' Proposition 4.2: '1. L in PP iff (exists M)(forall x)[x in L iff gap_M(x) > 0]. 2. L in C_=P iff (exists M)(forall x)[x in L iff gap_M(x) = 0]. 3. L in Mod_kP iff (exists M)(forall x)[x in L iff gap_M(x) not equiv 0 mod k].' Proof remark: 'Given L in C_=P as witnessed by f in GapP, define g(x) = 1 - [f(x)]^2. Clearly, g in GapP, and for all x, x in L iff g(x) > 0.' Corollary 4.13: 'PP is closed under complement. C_=P subset PP.' Classification 4.12 (Fortnow survey restating FFK): 'PP consists of those languages L such that for some GapP function f ... if x in L then f(x) > 0; if x not in L then f(x) < 0.'",
+      "model": "Counting nondeterministic Turing machines (CM), GapP = #acc - #rej, gap-definability of language classes; unrelativized normal form lemma",
+      "currency": "[nondeterministic computation paths], [integer gap values], [FP threshold]",
+      "shape_match": "SHAPE-1 AND SHAPE-3 in effect terms only (Fig 6 :30): exact sign-of-gap characterization of PP (SHAPE-1 sign-exact majority) and exact equality-to-sign conversion g = 1 - f^2 for C_=P (SHAPE-3 exact equality -> threshold). Both live in GapP/NTM path-count currency, NOT our polynomial-time code-level interface.",
+      "what_is_solved": "SOLVED (exact sign-preserving conversion in restricted currency): PP = {gap_M > 0}, C_=P = {gap_M = 0}, SPP minimal gap-definable class = languages low for GapP; equality is converted to strict sign exactly by 1 - f(x)^2; C_=P subset PP and PP closed under complement; GapP is a ring closed under subtraction.",
+      "transferable_fix": {
+        "value": true,
+        "exact_part": "CLOSEST GENUINE RESTRICTED-MODEL FIX (sign-exact equality-to-threshold): 'g(x) = 1 - [f(x)]^2', which converts an exact equality f(x)=0 into a strict sign g(x)>0 with zero error and no additive slack, plus Classification 4.12 '2f(x)-1 has the same sign as f(x) for positive and negative f(x) and takes the value 1 for f(x)=0'. Transferable as a construction template inside GapP/NTM currency only; NOT a crossing into code(D)."
+      },
+      "blocking_term": "Exact failing term: FFK's construction requires building a GapP machine whose gap equals 2*#SAT(C) - 2^(n-1) (or 1 - f^2) — i.e. an NTM path-count-generating object whose sign is the exact half-line comparator. Producing that from code(D) without evaluating all 2^n assignments is precisely C23 GapPSignQuotientIsPPHard + C32 CountProducingObjectDirectEvalIsCircular + C14 CodeLevelNonBlackBox + Theorem 58.2; FFK's normal-form lemma is unrelativized and does not survive the Green/Rothe fourth world (C37).",
+      "c_refs": ["C1", "C2", "C5", "C13", "C14", "C23", "C24", "C32", "C37", "Theorem 58.2", "S1/S2/Green-Rothe shadow worlds"]
+    },
+    {
+      "id": "S14",
+      "authors": "Frederic Green",
+      "title": "On the power of deterministic reductions to C_=P",
+      "venue": "Mathematical Systems Theory 26(2):215-233 (1993); preliminary version IPL 37 (1991)",
+      "year": 1993,
+      "url": "https://commons.clarku.edu/faculty_computer_sciences/74/",
+      "access_mode": "WebFetch Clark University Digital Commons abstract + published abstract with LaTeX formulas (ResearchSolutions) + citeseer abstract",
+      "quote": "Abstract: 'The counting class C=P, which captures the notion of \"exact counting\", while extremely powerful under various nondeterministic reductions, is quite weak under polynomial-time deterministic reductions. ... Most importantly, we show that there exists an oracle A such that ⊕P^A ⊄ P^{C_=P^A} and BPP^A ⊄ P^{C_=P^A}. Therefore, techniques that would prove that C=P and PP are polynomial-time Turing equivalent, or that C=P is polynomial-time Turing hard for the polynomial-time hierarchy, would not relativize.'",
+      "model": "Relativized polynomial-time deterministic Turing reductions to a C_=P^A oracle; oracle construction using circuit lower bounds for exact counting",
+      "currency": "[deterministic oracle queries], [oracle A], [exact counting circuit lower bound]",
+      "shape_match": "SHAPE-3 extended typed shape in effect terms only (Fig 6 :30): NEGATIVE fourth-world separation for 'exact equality oracle (C_=P / EQOracle48) suffices to decide randomized/majority search'",
+      "what_is_solved": "SOLVED (oracle separation / barrier): ∃A with ⊕P^A ⊄ P^{C_=P^A} and BPP^A ⊄ P^{C_=P^A}; C_=P closure properties under forall; non-relativization of C_=P =_T PP and of PH ≤_T C_=P. ATTRIBUTION CORRECTION: Green's published theorem is about ⊕P^A and BPP^A vs P^{C_=P^A}, NOT directly PP^A ⊄ P^{C_=P^A}; the stronger PP-immunity version is Rothe 1999 / Spakowski-Thakur-Tripathi 2005 (entries S15, S21).",
+      "transferable_fix": {
+        "value": false,
+        "exact_part": "No crossing. Negative separation only: rules out any relativizing construction of thresholdComparisonEQ49 / PPEqP43 from exact equality oracles, hence cannot be a fix."
+      },
+      "blocking_term": "Exact failing term: '∃A such that BPP^A ⊄ P^{C_=P^A}' falsifies the relativized lift of PP^A ⊆ P^{C_=P^A} (via BPP^A ⊆ PP^A) in a fourth oracle world; this is the load-bearing C37 NonRelativizingOutsideNamedThreeWorldsStillFailsC1 / C1 NonRelativizingLiftFalsified / C12 shadow blocker for ExactEqualityFromCode56 and thresholdComparisonEQ49, on top of C2/C14/C40/C46 and Theorem 58.2.",
+      "c_refs": ["C1", "C2", "C5", "C14", "C37", "C40", "C46", "Theorem 58.2", "Green-Rothe fourth world"]
+    },
+    {
+      "id": "S15",
+      "authors": "Joerg (Jorg) Rothe",
+      "title": "Immunity and simplicity for exact counting and other counting classes",
+      "venue": "RAIRO Theoretical Informatics and Applications 33(2):159-176 (1999); arXiv:cs/9809001",
+      "year": 1999,
+      "url": "https://arxiv.org/abs/cs/9809001",
+      "access_mode": "WebFetch arXiv abstract + published numdam PDF full-text extraction",
+      "quote": "Abstract: 'Our main result is that there is an oracle A relative to which C_=P contains a set that is immune to BPP^{ParityP}. In particular, this C_=P^A set is immune to PH^A and to ParityP^A. Strengthening results of Toran and Green, we also show that, in suitable relativizations, NP contains a C_=P-immune set, and ParityP contains a PP^{PH}-immune set. ... Our proof technique requires a circuit lower bound for \"exact counting\" that is derived from Razborov's circuit lower bound for majority.' Theorem 3.1: 'There exists some oracle A such that C_=P^A contains a BPP^{⊕P^A}-immune set.' Theorem 4.2: 'There exists some oracle D such that ⊕P^D contains (and thus both P^{PP^D} and PSPACE^D contain) a PP^{PH^D}-immune set.' Theorem 4.4: 'For any d>=1, there exists some oracle F such that P^{Sigma_{d-1}^{p,F}} contains a PP_d-immune set.'",
+      "model": "Relativized counting class separations with immunity; Razborov majority circuit lower bound transferred to exact counting",
+      "currency": "[oracle immunity], [circuit size lower bound], [deterministic oracle queries]",
+      "shape_match": "SHAPE-3 extended typed shape in effect terms only (Fig 6 :30): NEGATIVE immunity separation proving exact counting (C_=P) is not even approximable by an infinite subset from BPP^{⊕P}/PH/P^{C_=P}-type deterministic reductions in a relativized world.",
+      "what_is_solved": "SOLVED (strong/oracle-immunity separations): settles all pairwise relativized strong separations among PH, PP, ⊕P, C_=P; C_=P^A contains a BPP^{⊕P^A}-immune set; ⊕P^D contains a PP^{PH^D}-immune set; first C_=P^B-simple set for some oracle B.",
+      "transferable_fix": {
+        "value": false,
+        "exact_part": "No crossing. Negative immunity separations only; provides no positive construction, and Razborov's majority lower bound is a circuit-size barrier, not a code-level sign comparator."
+      },
+      "blocking_term": "Exact failing term: 'C_=P^A contains a BPP^{⊕P^A}-immune set' and '⊕P^D contains a PP^{PH^D}-immune set'; C37 + C1 kill relativizing equality-to-majority or majority-to-equality reductions; C2/C5/C14/Theorem 58.2 remain unpaid for any unrelativized transplant.",
+      "c_refs": ["C1", "C2", "C5", "C14", "C23", "C35", "C37", "C40", "C46", "Theorem 58.2", "Green-Rothe fourth world"]
+    },
+    {
+      "id": "S16",
+      "authors": "Richard Beigel",
+      "title": "Perceptrons, PP, and the Polynomial Hierarchy",
+      "venue": "Computational Complexity 4(4):339-349 (1994); also Structures '92",
+      "year": 1994,
+      "url": "https://cis.temple.edu/~beigel/papers/delta2p-cc.html",
+      "access_mode": "WebFetch author primary page",
+      "quote": "Abstract: 'We construct a predicate that is computable by a perceptron with linear size, order 1, and exponential weights, but which cannot be computed by any perceptron having subexponential (2^{n^{o(1)}}) size, subpolynomial (n^{o(1)}) order and subexponential weights. A consequence is that there is an oracle relative to which P^{NP} is not contained in PP.'",
+      "model": "Perceptrons (threshold gates with bounded order and bounded weights) and oracle separation P^{NP^A} ⊄ PP^A",
+      "currency": "[perceptron size], [order], [weight magnitude], [oracle A]",
+      "shape_match": "SHAPE-1 extended typed shape in effect terms only (Fig 6 :30): NEGATIVE separation showing a Delta_2^p / P^NP threshold predicate cannot be realized by a bounded-weight majority sign test in a relativized world.",
+      "what_is_solved": "SOLVED: perceptron size/order/weight hierarchy and ∃A with P^{NP^A} ⊄ PP^A (S2 shadow world).",
+      "transferable_fix": {
+        "value": false,
+        "exact_part": "No crossing. Negative separation/barrier only; refutes P^NP subset PP relativizing and rules out weight-bounded sign aggregation as a universal route (C12/C30/C35)."
+      },
+      "blocking_term": "Exact failing term: 'there is an oracle relative to which P^{NP} is not contained in PP' (Beigel 1994 shadow world S2); for our hPP target this blocks any relativizing majority-sign aggregation, together with C1/C11/C12/C30/C35/C37 and Theorem 58.2; note also the in-repo hierarchy correction that P^NP subset PP is NOT a receipt.",
+      "c_refs": ["C1", "C2", "C5", "C11", "C12", "C14", "C30", "C35", "C37", "Theorem 58.2", "S2 shadow world"]
+    },
+    {
+      "id": "S17",
+      "authors": "Richard Beigel",
+      "title": "When do Extra Majority Gates Help? Polylog(n) Majority Gates are Equivalent to One",
+      "venue": "Computational Complexity 4(4):314-324 (1994); STOC 1992",
+      "year": 1994,
+      "url": "https://cis.temple.edu/~beigel/papers/extra-gates-cc.html",
+      "access_mode": "WebFetch author primary page",
+      "quote": "Abstract: 'Suppose that a Boolean function f is computed by a constant depth circuit with 2^m AND-, OR-, and NOT-gates — and m majority-gates. We prove that f is computed by a constant depth circuit with 2^{m^{O(1)}} AND-, OR-, and NOT-gates — and a single majority-gate, which is at the root. One consequence is that if f is computed by an AC^0 circuit plus polylog majority-gates, then f is computed by a probabilistic perceptron having polylog order. Another consequence is that if f agrees with the parity function on three-fourths of all inputs, then f cannot be computed by a constant depth circuit with 2^{n^{o(1)}} AND-, OR-, and NOT-gates, and n^{o(1)} majority-gates.'",
+      "model": "Constant-depth Boolean circuits with multiple majority gates, polynomial/rational sign-preserving aggregation, perceptrons",
+      "currency": "[gate count], [circuit depth], [number of majority gates], [perceptron order]",
+      "shape_match": "SHAPE-1 / SHAPE-2 extended typed shape in effect terms only (Fig 6 :30): exact aggregation of many threshold/majority sign bits into ONE majority sign bit, with zero sign error, in a restricted constant-depth circuit model.",
+      "what_is_solved": "SOLVED (positive exact aggregation + negative parity lower bound): polylog(n) majority gates collapse to a single root majority gate with 2^{m^{O(1)}} AND/OR/NOT size; AC^0 + polylog majority is computable by a polylog-order probabilistic perceptron; parity lower bound against AC^0 + n^{o(1)} majority gates.",
+      "transferable_fix": {
+        "value": true,
+        "exact_part": "CLOSEST GENUINE SIGN-EXACT AGGREGATION FIX (restricted model): the polynomial/rational-function construction that collapses m majority gates into one root majority gate without sign error. Transferable only as a majority-aggregation idea; NOT an inhabitant of NonRelativizingSignPreservingUpperBond56 because its input is a constant-depth majority circuit, not code(D) of a SAT decider, and the construction relativizes."
+      },
+      "blocking_term": "Exact failing term: the aggregation collapses majority GATES in AC^0 circuits, giving a single root majority over Boolean inputs of polynomial length — not an exact sign at half 2^(n-1) of a #SAT fiber from code(D); blocked by C1/C11 (relativizing; fails Green/Rothe C37), C2, C5, C14, C46, Theorem 58.2 (N=2^n full-read floor).",
+      "c_refs": ["C1", "C2", "C5", "C11", "C14", "C30", "C37", "C46", "Theorem 58.2"]
+    },
+    {
+      "id": "S18",
+      "authors": "Richard Beigel, Nick Reingold, Daniel Spielman",
+      "title": "PP is closed under intersection",
+      "venue": "STOC 1991, pp. 1-9; J. Comput. System Sci. 50(2):191-202 (1995)",
+      "year": 1991,
+      "url": "https://dl.acm.org/doi/10.1145/103418.103426",
+      "access_mode": "published ACM abstract (indexed extraction)",
+      "quote": "Abstract: 'In his seminal paper on probabilistic computation, Gill asked whether the class PP is closed under intersection and union. We give a positive answer to this question. We also show that PP is closed under a variety of polynomial-time truth-table reductions. Consequences in complexity theory include the definite collapse and (assuming P != PP) separation of certain query hierarchies over PP. Similar techniques allow us to combine several threshold gates into a single threshold gate. Consequences in circuits include the simulation of circuits with a small number of threshold gates by circuits having only a single threshold gate at the root (perceptrons), and a lower bound on the number of threshold gates needed to compute the parity function.'",
+      "model": "Low-degree polynomial / rational-function construction over GapP functions; PP truth-table closure and threshold-gate collapse",
+      "currency": "[GapP sign], [threshold gates], [truth-table queries]",
+      "shape_match": "SHAPE-1 extended typed shape in effect terms only (Fig 6 :30): exact sign-preserving combination of multiple majority/threshold predicates into a single threshold predicate.",
+      "what_is_solved": "SOLVED: PP closed under intersection, union, bounded-depth Boolean formula truth-table reductions, symmetric/multilinear reductions, O(log n) Turing queries; multiple threshold gates collapse to one root threshold gate; parity lower bound for threshold gates.",
+      "transferable_fix": {
+        "value": true,
+        "exact_part": "PARTIAL FIX (exact sign aggregation in GapP/PP currency): the BRS rational-function/polynomial interpolation that combines signs of multiple GapP functions into one sign without additive error. Not a crossing because it operates on GapP sign predicates, not on a degree-k code-level comparator consuming code(D), and relativizes (Fortnow survey Theorem 5.1)."
+      },
+      "blocking_term": "Exact failing term: BRS/Fortnow-Reingold closure is relativizing (Fortnow survey Theorem 5.1: 'For all oracles A, the class PP^A is closed under union ... the proof goes through without additional change') and BRS's own abstract states 'Relative to oracles, this collapse cannot be extended to a larger number of queries'; blocked by C1/C11/C12/C37, C2/C5/C14, Theorem 58.2.",
+      "c_refs": ["C1", "C2", "C5", "C11", "C12", "C14", "C23", "C37", "Theorem 58.2"]
+    },
+    {
+      "id": "S19",
+      "authors": "Lance Fortnow, Nick Reingold",
+      "title": "PP is closed under truth-table reductions",
+      "venue": "Structure in Complexity Theory '91, pp. 13-15; Information and Computation 124(1):1-6 (1996)",
+      "year": 1996,
+      "url": "https://doi.org/10.1006/inco.1996.0001",
+      "access_mode": "WebFetch DOI citation page + published paper full-text extraction",
+      "quote": "Abstract: 'Beigel, Reingold, and Spielman showed that PP is closed under intersection and a variety of special cases of polynomial-time truth-table closure. We extend their techniques to show that PP is closed under general polynomial-time truth-table reductions. We also show that PP is closed under constant-round truth-table reductions.'",
+      "model": "Polynomial-time truth-table reductions to PP, rational approximation of sign-combining polynomials",
+      "currency": "[truth-table queries], [GapP sign], [polynomial degree]",
+      "shape_match": "SHAPE-1 extended typed shape in effect terms only (Fig 6 :30): exact sign-preserving aggregation of arbitrarily many PP queries into one PP predicate.",
+      "what_is_solved": "SOLVED: PP closed under general polynomial-time truth-table reductions and constant-round truth-table reductions (completing Gill's question begun by BRS).",
+      "transferable_fix": {
+        "value": true,
+        "exact_part": "PARTIAL FIX (exact sign aggregation of many queries): the general truth-table closure construction. Not a crossing: it aggregates PP-oracle answers, not exact-equality answers into a half-line bit at 2^(n-1) from code(D), and it relativizes (C1/C11/C37)."
+      },
+      "blocking_term": "Exact failing term: PP-closure under truth-table reductions does NOT imply PP = P^{C_=P} (Green 1993 / Rothe 1999 / Spakowski et al. 2005 falsify relativized lifts); Fortnow survey Theorem 5.3-5.4: Beigel 1994 gives ∃A P^{NP^A} ⊄ PP^A, so 'PP is not closed under Turing reductions' relativized; blocked also by C2/C5/C14/C37 and Theorem 58.2.",
+      "c_refs": ["C1", "C2", "C5", "C11", "C12", "C14", "C23", "C37", "Theorem 58.2", "S2 shadow world"]
+    },
+    {
+      "id": "S20",
+      "authors": "Richard Beigel",
+      "title": "Relativized counting classes: Relations among thresholds, parity, and mods",
+      "venue": "Journal of Computer and System Sciences 42(1):87-116 (1991)",
+      "year": 1991,
+      "url": "https://doi.org/10.1016/0022-0000(91)90040-c",
+      "access_mode": "published PDF full-text extraction (indexed)",
+      "quote": "THEOREM 9: 'There exists an oracle A such that NP^A not subseteq C_=P^A.' Remark following Theorem 9: 'Since NP subseteq PP via a proof that relativizes, the oracle A in the preceding theorem has the property that PP^A not subseteq C_=P^A, as communicated to us by Toran.' Also: 'It is known that NP subseteq PP, co-NP subseteq C_=P subseteq PP, ...' and 'Because C_=P subseteq PP via a proof that relativizes, it follows that there exists an oracle A such that for all k, MOD_k P^A not subseteq C_=P^A.'",
+      "model": "Relativized counting classes defined by nondeterministic polynomial-time oracle machines; initial-segment oracle construction and reversing-order-of-summation counting trick",
+      "currency": "[oracle A], [accepting path counts], [FP threshold]",
+      "shape_match": "SHAPE-3 extended typed shape in effect terms only (Fig 6 :30): NEGATIVE separation showing the majority/threshold class PP is not contained in the exact-equality class C_=P under an oracle.",
+      "what_is_solved": "SOLVED (oracle separations): ∃A NP^A ⊄ C_=P^A and PP^A ⊄ C_=P^A; ∃A MOD_kP^A ⊄ C_=P^A for all k; simplifications of Toran/Blass-Gurevich separations; initial-segment method.",
+      "transferable_fix": {
+        "value": false,
+        "exact_part": "No crossing. Negative separation only; shows equality-oracle classes cannot absorb majority in a relativized world, complementary to Green's P^{C_=P^A} separation."
+      },
+      "blocking_term": "Exact failing term: 'PP^A not subseteq C_=P^A' (relativized), combined with Green 1993 / Rothe 1999 / Spakowski et al. 2005 'PP^A not subseteq P^{C_=P^A}', blocks any relativizing equality-to-threshold conversion (C1/C37/C40/C46) into thresholdComparisonEQ49; C2/C5/C14 and Theorem 58.2 remain unpaid.",
+      "c_refs": ["C1", "C2", "C5", "C14", "C23", "C37", "C40", "C46", "Theorem 58.2", "S1/S2/Green-Rothe shadow worlds"]
+    },
+    {
+      "id": "S21",
+      "authors": "Holger Spakowski, Mayur Thakur, Rahul S. Tripathi",
+      "title": "Quantum and classical complexity classes: Separations, collapses, and closure properties",
+      "venue": "Information and Computation 200(1):62-78 (2005)",
+      "year": 2005,
+      "url": "https://dl.acm.org/doi/10.1016/j.ic.2004.10.009",
+      "access_mode": "published journal full-text extraction (indexed)",
+      "quote": "Theorem 4.10 [Tarui, Green]: 'There exists an oracle A such that BPP^A not subseteq P^{C_=P^A}.' Theorem 4.12: 'There exists some oracle A such that for every complexity class C in {BPP, BQP, Sigma_2^p intersect Pi_2^p, AWPP, APP, C_=P, PP}, C^A contains a P^{C_=P^A}-immune set.' Section 1: 'Tarui used a lower bound technique in decision trees for a certain AC^0 function to show that BPP is not contained in P^{C_=P} in some relativized world. Green used circuit lower bound techniques to obtain the same result.'",
+      "model": "Relativized C-class representability, immunity separations, circuit lower bound for exact counting derived from Razborov majority lower bound",
+      "currency": "[oracle immunity], [C-class representability], [deterministic Turing queries to C_=P^A]",
+      "shape_match": "SHAPE-3 extended typed shape in effect terms only (Fig 6 :30): strongest NEGATIVE fourth-world separation directly falsifying the relativized lift of thresholdComparisonEQ49 (PP^A ⊆ P^{C_=P^A}) with immunity.",
+      "what_is_solved": "SOLVED: ∃A such that every class in {BPP, BQP, Sigma_2^p intersect Pi_2^p, AWPP, APP, C_=P, PP} relativized to A contains a P^{C_=P^A}-immune set; in particular PP^A ⊄ P^{C_=P^A} with immunity (strengthening Green 1993 / Tarui 1991 and Rothe 1999).",
+      "transferable_fix": {
+        "value": false,
+        "exact_part": "No crossing. Negative immunity separation only; this is the exact fourth-world falsifier of the naive relativizing route to thresholdComparisonEQ49."
+      },
+      "blocking_term": "Exact failing term: Theorem 4.12 'C^A contains a P^{C_=P^A}-immune set' for C = PP directly falsifies the relativized lift PP^A ⊆ P^{EQOracle48^A} = P^{C_=P^A}; anchors C37 NonRelativizingOutsideNamedThreeWorldsStillFailsC1, C1, C46, C40, plus C2/C5/C14 and Theorem 58.2; CROSSES = 0.",
+      "c_refs": ["C1", "C2", "C5", "C14", "C37", "C40", "C46", "Theorem 58.2", "Green-Rothe fourth world"]
+    },
+    {
+      "id": "S22",
+      "authors": "Sevag Gharibian, Jonas Kamminga",
+      "title": "BQP, Meet NP: Search-To-Decision Reductions and Approximate Counting",
+      "venue": "ICALP 2024, LIPIcs vol. 297, article 70; arXiv:2401.03943",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2401.03943",
+      "access_mode": "WebFetch arXiv abstract + published full-text extraction (indexed)",
+      "quote": "'Stockmeyer showed [Sto83] that an FBPP machine making O(log n log log n) NP queries suffices to approximate the number of solutions within a constant multiplicative factor, and that at least Omega(log n) queries are required. This gap was closed by Chakraborty, Meel, and Vardi, who improved the upper bound to O(log n) queries [CMV16]. Thus, the NP-query complexity of these two tasks is now well understood.' Theorem 15 (Approximate counting, [Sto83, CMV16]): 'Given a formula phi on n variables and parameters delta, epsilon > 0, there exists a randomized poly-time algorithm, making O((log n log(1/delta))/epsilon^2) queries to an NP-oracle, that outputs a value c such that Pr[ |sol(phi)|/(1+epsilon) <= c <= (1+epsilon)|sol(phi)| ] >= 1 - delta.'",
+      "model": "Existential-query black-box model (classical and quantum), NP oracle, multiplicative approximation of #SAT",
+      "currency": "[NP oracle queries], [random bits], [multiplicative 1+/-epsilon]",
+      "shape_match": "SHAPE-2 extended typed shape in effect terms only (Fig 6 :30): tight Theta(log n) decision-query complexity for multiplicative count approximation (search-to-count conversion).",
+      "what_is_solved": "SOLVED (tight bounds + quantum lower bound): classical approximate counting requires Theta(log n) existential queries; Corollary 4 quantum existential-query lower bound Omega(log log N) (N=2^n); black-box search-to-decision and approximate-counting equivalence.",
+      "transferable_fix": {
+        "value": false,
+        "exact_part": "No crossing. Tight multiplicative approximation bound; explicitly an approximation/lower-bound result, not an exact sign-preserving fix at half 2^(n-1)."
+      },
+      "blocking_term": "Exact failing term: multiplicative factor (1+epsilon) with failure probability delta and Theta(log n) existential queries cannot decide the exact sign of #SAT(C) - 2^(n-1) when the gap is 1 (C2 SignExact additive half-width < 1/2, C5 TP at every quotient); blocked also by C14/C4/Theorem 58.2.",
+      "c_refs": ["C2", "C4", "C5", "C14", "Theorem 58.2"]
+    },
+    {
+      "id": "S23",
+      "authors": "Diptarka Chakraborty, Sourav Chakraborty, Gunjan Kumar, Kuldeep S. Meel",
+      "title": "Approximate Model Counting: Is SAT Oracle More Powerful Than NP Oracle?",
+      "venue": "ICALP 2023, LIPIcs vol. 261, article 123, pp. 123:1-123:18",
+      "year": 2023,
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol261-icalp2023/LIPIcs.ICALP.2023.123/LIPIcs.ICALP.2023.123.pdf",
+      "access_mode": "published PDF full-text extraction (indexed; direct WebFetch of DROPS storage PDF failed)",
+      "quote": "'Stockmeyer showed that under the above-mentioned query model, log n calls to an NP oracle are necessary and sufficient (for a fixed epsilon and delta).' 'Stockmeyer provided a matching lower bound of Omega(log n) on the number of NP calls, which follows from the simple observation that for a fixed epsilon, there are Theta(n) possible outputs that an algorithm can return. Since every NP call returns an answer, Yes or No, the trace of an algorithm can be viewed as a binary tree such that every leaf represents a possible output value. Therefore, the height of the tree (i.e., the number of NP calls) must be Omega(log n).' Theorem 1.1: 'For any epsilon, delta in (0, 1), given a formula phi, computation of (epsilon, delta)-approximation of |sol(phi)| requires Omega~(log n) queries to a SAT oracle.' Theorem 1.2: 'For any epsilon < 1/2 and any delta <= 1/6, given a formula phi, computation of (epsilon, delta)-approximation of |sol(phi)| requires Omega~(log n) queries to a SAT-Sample oracle.'",
+      "model": "NP-oracle and SAT-oracle (returning satisfying assignments) query models for (epsilon, delta)-approximate model counting",
+      "currency": "[NP queries], [SAT oracle queries], [multiplicative 1+/-epsilon], [confidence delta]",
+      "shape_match": "SHAPE-2 extended typed shape in effect terms only (Fig 6 :30): decision-oracle-to-count-threshold conversion and its matching query-information lower bound (trace binary-tree height), i.e. an information-theoretic cousin of Theorem 58.2's trace-to-count floor.",
+      "what_is_solved": "SOLVED: SAT oracle is no more powerful than NP oracle for approximate model counting; Omega~(log n) lower bound for SAT and SAT-Sample oracles; matching Stockmeyer Omega(log n) NP-query lower bound and O(log n) upper bound.",
+      "transferable_fix": {
+        "value": false,
+        "exact_part": "No crossing. Lower-bound/approximation result only; the binary-tree trace argument is a transferable style of information-counting (analogous to Theorem 58.2) but yields a negative bound in the approximate query model, not an exact fix."
+      },
+      "blocking_term": "Exact failing term: 'Omega~(log n) queries to a SAT oracle' for (epsilon, delta)-approximation with epsilon > 0; exact counting (epsilon = 0, i.e. C2 additive half-width < 1/2 at 2^(n-1)) requires exponentially many binary queries on a 2^n-range count; blocked by C2, C4, C5, C14, Theorem 58.2 (N=2^n actions, N(1+ceil(log2 N)) trace bits).",
+      "c_refs": ["C2", "C4", "C5", "C14", "Theorem 58.2"]
+    }
+  ]
+}
